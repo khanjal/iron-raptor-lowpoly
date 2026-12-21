@@ -679,6 +679,7 @@
   "dark_brown": "Hooves"
  },
  "GN_Bear_faceted_01": {
+  "$first": "Coat",
   "shadow": "Belly and feet",
   "rubber": "Back"
  },
@@ -692,6 +693,7 @@
   "dark_brown": "Hooves"
  },
  "GN_DeerFawn_faceted_01": {
+  "paint_white": "Spots and tail",
   "cream": "Belly, throat and muzzle",
   "dark_brown": "Hooves"
  },
@@ -700,20 +702,19 @@
   "black": "Stockings and ear tips"
  },
  "GN_Opossum_faceted_01": {
+  "paint_white": "Face",
   "pink": "Nose, feet and tail",
   "alien_dark": "Legs",
-  "grey_suit": "Back",
   "hair_grey": "Belly"
  },
  "GN_Raccoon_faceted_01": {
-  "rubber": "Mask and tail rings",
-  "alien_dark": "Feet",
+  "paint_white": "Face",
+  "black": "Mask, feet and tail rings",
   "grey_suit": "Back",
   "wood_grey": "Belly"
  },
  "GN_Skunk_faceted_01": {
-  "paint_white": "Stripes, blaze and tail",
-  "shadow": "Shading"
+  "paint_white": "Stripes, blaze and tail"
  },
  "GN_TurkeyTom_faceted_01": {
   "dark_brown": "Breast, back and tail",

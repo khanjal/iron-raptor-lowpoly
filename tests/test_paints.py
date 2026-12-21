@@ -182,7 +182,7 @@ class PartNames(unittest.TestCase):
             self.assertIn(aid, catalog.ASSETS, aid)
             self.assertNotIn(aid, catalog.PAINTS, f"{aid}: its parts are named in catalog.PAINTS")
             for sw, name in mapping.items():
-                if sw != "$main":                   # "$main" names the first part, the model's main colour
+                if sw not in ("$main", "$first"):   # both name the first part, the model's main colour
                     self.assertIn(sw, swatches, f"{aid}: {sw}")
                 self.assertTrue(name.strip() and name != "Main", f"{aid}: {sw} -> {name!r}")
             self.assertEqual(len(set(mapping.values())), len(mapping), f"{aid}: two swatches with the same part name")
@@ -204,7 +204,7 @@ class PartNames(unittest.TestCase):
             if "$main" in mapping:
                 self.assertEqual(len(counts[aid]), 1, f"{aid}: '$main' is only for models with a single part (a model with several keeps Main)")
                 self.assertEqual(first[aid], mapping["$main"], f"{aid}: first part")
-            for sw, name in ((k, v) for k, v in mapping.items() if k != "$main"):
+            for sw, name in ((k, v) for k, v in mapping.items() if k not in ("$main", "$first")):
                 self.assertIn(sw, parts[aid], f"{aid}: {sw} is not one of the model's secondary parts, so the entry does nothing")
                 self.assertEqual(parts[aid][sw], name, f"{aid}: {sw}")
 

@@ -51,7 +51,7 @@ def _animal(name, colours, d, head, coat):
     net = head["net"]
     d = {**d, "net": net, "head": net.rings(), "ears": head["ears"], "eyes": head["eyes"], "mouth": "own", "feet": "hoof", "more": head["more"] + d["more"]}
     coat = {**coat, "head": head["coat"], "head_caps": head["caps"]}
-    return ps.pet(name, colours, d, coat)
+    return dict(ps.pet(name, colours, d, coat), flat_paw=True)          # they walk on the whole foot
 
 
 # ===== Raccoon (0.30 m at the hump of its back): hunched, a black mask under white brows, a bushy ringed tail, black hands =====================================
@@ -91,7 +91,7 @@ def _raccoon():
     }
     coat = {"hide": ["DAAAC"] * 8, "body": ["A"] * 5, "neck": ["A"] * 2,
             "front": PAW, "hind": PAW, "tail": ["A", "K", "A", "K", "A", "K"]}
-    return _animal("Raccoon", {"A": "fur_grey", "B": "alien_dark", "C": "wood_grey", "D": DARK_TOP, "E": "dark_brown", "K": K, "W": W, "H": "enamel_white"}, d, _raccoon_head(), coat)
+    return _animal("Raccoon", {"A": "fur_grey", "B": "black", "C": "wood_grey", "D": DARK_TOP, "E": "dark_brown", "K": "black", "W": W, "H": "enamel_white"}, d, _raccoon_head(), coat)
 
 
 # ===== Opossum (0.22 m): a long pointed white face, bare black ears, grizzled coat, pink hands and a long bare tail ===========================================
@@ -105,7 +105,7 @@ def _opossum_head():
         [(0, 11, 1.1), (0.6, 11, 1), (0.95, 11, 0.7), (1.15, 11, 0), (1.15, 11, -0.8), (0.7, 11, -1.3), (0, 11, -1.4)],
         [(0, 13.6, 0.7), (0.45, 13.6, 0.65), (0.65, 13.6, 0.45), (0.75, 13.6, 0), (0.7, 13.6, -0.5), (0.45, 13.6, -0.8), (0, 13.6, -0.9)]],
         (0, 0.3, 3.2))
-    look, eye, gaze = (0.75, 0.62, 0.25), (1.95, 5.6, 1.4), (0.75, 0.68)
+    look, eye, gaze = (0.75, 0.62, 0.25), (1.95, 5.6, 1.4), (0.92, 0.84)
     ear = [((2.9, -18.6, 18.0), (1.4, 0, -0.7), (0, 0.7, 0)), ((4.0, -18.4, 20.3), (1.8, 0, -0.9), (0, 0.7, 0)), ((4.6, -18.3, 22.1), (1.0, 0, -0.5), (0, 0.4, 0))]
     more = [fh.ears(ear, ["KK", "KK"]),
             farm._pebbles("nostrils", [((0, -30.4, 12.1), (0.85, 0.85, 0.75))], "P", ["Head"])]
@@ -131,7 +131,7 @@ def _opossum():
     legs = ["B"] * 7 + ["P"] * 2
     coat = {"hide": ["DAAAC"] * 8, "body": ["A"] * 5, "neck": ["A"] * 2,
             "front": legs, "hind": legs, "tail": ["A", "P", "P", "P", "P", "P"]}
-    return _animal("Opossum", {"A": "fur_grey", "B": "alien_dark", "C": "hair_grey", "D": DARK_TOP, "K": K, "P": "pink", "W": W, "H": "enamel_white"}, d, _opossum_head(), coat)
+    return _animal("Opossum", {"A": "grey_cat", "B": "alien_dark", "C": "hair_grey", "D": "grey_cat", "K": K, "P": "pink", "W": W, "H": "enamel_white"}, d, _opossum_head(), coat)
 
 
 # ===== Skunk (0.21 m): a small head with a white blaze, an arched back with two stripes and a great plume of a tail ===========================================
@@ -180,7 +180,7 @@ def _skunk():
     }
     coat = {"hide": ["KWAAA"] * 7, "body": ["A"] * 5, "neck": ["A"] * 2, "front": ["A"] * 9, "hind": ["A"] * 9,
             "tail": ["AAWAAW", "AAWAAW", "AAWWWW", "WAWWWW", "W", "W"]}
-    return _animal("Skunk", {"A": "black", "K": "shadow", "C": "tan", "N": "horn_cream", "P": "pink", "W": W, "H": "enamel_white"}, d, _skunk_head(), coat)
+    return _animal("Skunk", {"A": "black", "K": "black", "C": "tan", "N": "horn_cream", "P": "pink", "W": W, "H": "enamel_white"}, d, _skunk_head(), coat)
 
 
 CRITTERS = {"raccoon": _raccoon(), "opossum": _opossum(), "skunk": _skunk()}
