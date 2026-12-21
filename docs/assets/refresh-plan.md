@@ -89,6 +89,12 @@ A budget is a ceiling, not a target: a simple shape stays under it. The insects 
 2. Whether small props may grow this much. A scene has hundreds of them, so they matter more to speed than the animals do (#145).
 3. Whether the existing look may change for people who already use the models. The alternative is to publish the refresh as `_02` files beside the old ones, which doubles the library.
 
+## Fresh takes chosen, and people from pieces (2026-12-21)
+
+- The owner compared original, refresh and fresh take side by side for food, insects and people, and chose the **fresh takes as the base for every group**, to be refined from there. A fresh take is drawn by a builder that has not worked from the refresh. The refresh branches stay as a source of working parts, options, clip fixes and tests, not of shapes.
+- **People** are built from a few plain, mannequin-style base bodies on one skeleton, with hair, clothes, footwear and accessories as attached pieces and skin tone as a colour choice. Each existing person becomes a recipe (body, pieces, colours) under its existing id. Pieces hide the skin they cover, so that nothing shows through in motion. Two characters prove it before the rest are drawn.
+- The cow's head is drawn again from scratch.
+
 ## Food varieties (2026-12-21)
 
 Varieties are colour presets on one model where only the colour differs (grapes, icing, cereal flavours, apples, onions), and shown one at a time as options where a part differs (trial: donut topping, grape bunch, open or closed cereal box). New models, approved by the owner, once the existing foods are redrawn: filled donut, long john, twist, cruller, donut holes and a box of twelve; a bowl of cereal, loose cereal pieces and a cereal bag. Then, also approved: cut apple, orange, lemon and a watermelon slice, a bell pepper and a chili pepper, a croissant and a chocolate croissant. Toppings, one model with the topping switched: hot dog (plain, ketchup, mustard, cheese sauce, chili) and new fries (plain, ketchup, cheese sauce, chili cheese). Not approved yet: pineapple, bagel, muffin, cheese wheel, pizza slice, whole pizza, six-pack.
