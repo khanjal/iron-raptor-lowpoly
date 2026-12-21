@@ -94,6 +94,26 @@ A budget is a ceiling, not a target: a simple shape stays under it. The insects 
 - The owner compared original, refresh and fresh take side by side for food, insects and people, and chose the **fresh takes as the base for every group**, to be refined from there. A fresh take is drawn by a builder that has not worked from the refresh. The refresh branches stay as a source of working parts, options, clip fixes and tests, not of shapes.
 - **People** are built from a few plain, mannequin-style base bodies on one skeleton, with hair, clothes, footwear and accessories as attached pieces and skin tone as a colour choice. Each existing person becomes a recipe (body, pieces, colours) under its existing id. Pieces hide the skin they cover, so that nothing shows through in motion. Two characters prove it before the rest are drawn.
 - The cow's head is drawn again from scratch.
+- **Glass** is see-through and glossy wherever something is behind it; screens and panes with nothing behind them stay solid.
+- **Things that open hold things.** Trunks, truck beds, glove boxes, appliances and storage furniture are hollow and empty, with a marker for the free space, so that a game can put items in. Vehicles and ships have seats a person fits in (marked `Seat_1`, the driver, and on), ships have furnished interiors, and engines show their recognisable parts.
+
+### Wardrobe (after the 15 people are drawn from the kit)
+
+The owner approved the kit as a start and asked for a wide variety of clothes and accessories next. Every piece fits every base body and build, hides the skin it covers, and is checked for clipping in Walk, Run, Sit and Idle.
+
+| Group | Pieces |
+| --- | --- |
+| Tops | T-shirt, tank top, polo, button shirt, flannel, blouse, sweater, hoodie, turtleneck, vest |
+| Outerwear | denim jacket, leather jacket, puffer, raincoat, long coat, suit jacket, lab coat, hi-vis vest, poncho |
+| Bottoms | jeans, slacks, cargo trousers, shorts, leggings, overalls, short and long skirt |
+| Whole outfits | summer dress, evening dress, coveralls, spacesuit, hazmat suit, scrubs, pyjamas |
+| Footwear | trainers, work boots, cowboy boots, dress shoes, flats, sandals, wellingtons, slippers |
+| Headwear | baseball cap, beanie, cowboy hat, straw hat, fedora, hard hat, police hat, bucket hat, helmet, headscarf |
+| Hair | short, buzz cut, bob, long, ponytail, braid, bun, curly, afro, locs, mohawk, bald; beards and moustaches |
+| Accessories | glasses, sunglasses, scarf, tie, bow tie, belt, gloves, watch, necklace, earrings, backpack, handbag, satchel, tool belt, apron, headphones, face mask |
+
+Order: one or two pieces of each group first, then the rest in batches. New people made from them get new ids.
+
 
 ## Food varieties (2026-12-21)
 
