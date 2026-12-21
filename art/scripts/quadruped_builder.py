@@ -266,6 +266,7 @@ def build(sp, style="smooth", rig_name=None):
     coll = common.fresh_collection(name)
     rig = quadruped_rig.build(rig_name or f"{name}_Rig", skeleton(sp), coll)
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
+    rig["even_walk"] = int(sp.get("even_walk", False))               # the same
     parts, options = [], []
     ctx = Context(name, coll, rig, st, parts, options)
 

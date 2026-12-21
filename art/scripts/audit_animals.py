@@ -48,11 +48,12 @@ import quadruped_builder
 import animal_proportions
 import pet_shapes
 import farm_heads
+import species_farm
 import species_farm_dog
 import species_pets
 import species                       # first: it imports species_wild, which imports it back
 import species_wild
-for _m in (common, animal_proportions, quadruped_rig, pet_shapes, farm_heads, species_farm_dog, species_pets, species_wild, species, quadruped_builder):
+for _m in (common, animal_proportions, quadruped_rig, pet_shapes, farm_heads, species_farm, species_farm_dog, species_pets, species_wild, species, quadruped_builder):
     importlib.reload(_m)
 
 REQUIRED = {                        # the parts a species must have besides the common ones

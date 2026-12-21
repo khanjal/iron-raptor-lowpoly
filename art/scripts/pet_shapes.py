@@ -160,6 +160,7 @@ def fine_points(r, bulge=0.05, muscles=()):
     out = []
     for x, z in pts:
         push = sum(cm * math.exp(-((r.y - y) / ry) ** 2 - ((z - h) / rz) ** 2) for y, h, ry, rz, cm in muscles)
+        # always outwards, whatever the sign: the cats and dogs were drawn and approved with it (hide_points lets a negative muscle tuck in)
         out.append(Vector((x + math.copysign(push, x) * min(1.0, abs(x) / (0.6 * r.w)), r.y, z)) * CM)
     return out
 
@@ -547,7 +548,7 @@ def hide_points(section, muscles=()):
     for x, t in [*half, *((-x, t) for x, t in reversed(half))]:
         y, z = yb + (yt - yb) * t, zb + (zt - zb) * t
         push = sum(cm * math.exp(-((y - my) / ry) ** 2 - ((z - mz) / rz) ** 2) for my, mz, ry, rz, cm in muscles)
-        out.append(Vector((x + math.copysign(push, x) * min(1.0, abs(x) / (0.6 * w)), y, z)) * CM)
+        out.append(Vector((x + push * math.copysign(1.0, x) * min(1.0, abs(x) / (0.6 * w)), y, z)) * CM)
     return out
 
 
@@ -675,4 +676,4 @@ def pet(name, colours, d, coat):
             "front": _leg_metres(d["front"]), "hind": _leg_metres(d["hind"]), "tail": [(z * CM, y * CM, r * CM) for y, z, r in d["tail"]],
             "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8, "shapes": _shapes(p, d, coat),
             "body_bones": ["Hips", "Spine", "Chest", *(["Neck1", "Neck2"] if "hide" in d else [])], "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
-            "gait_leg": d["gait_leg"] * CM, "extras": _extras(p, d, coat)}
+            "gait_leg": d["gait_leg"] * CM, "even_walk": "hide" in d, "extras": _extras(p, d, coat)}
