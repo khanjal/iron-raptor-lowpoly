@@ -257,6 +257,9 @@ def build(sp, style="smooth", rig_name=None):
     coll = common.fresh_collection(name)
     rig = quadruped_rig.build(rig_name or f"{name}_Rig", skeleton(sp), coll)
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
+    for key in ("walk_flex", "walk_drop"):                           # a species' own walk: the front leg's fold in degrees, the body's drop as a share of the leg
+        if key in sp:
+            rig[key] = sp[key]
     parts, options = [], []
     ctx = Context(name, coll, rig, st, parts, options)
     side = lambda s: "R" if s < 0 else "L"

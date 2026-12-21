@@ -75,8 +75,10 @@ rig.hide_viewport = False                       # pose mode needs a visible rig
 rig.hide_set(False)
 ANIM_PREFIX = globals().get("ANIM_PREFIX", "Quadruped")
 LEG_LENGTH = rig.get("gait_leg", rig.data.bones["FrontUpper_L"].head_local.z)     # quadruped_builder.gait_leg (older rigs: the front leg's top)
+if GAIT == "walk" and "walk_flex" in rig:                   # quadruped_builder: a species with a straighter front leg
+    FLEX = {**FLEX, "Front": rig["walk_flex"]}
 if BODY_DROP is None:
-    BODY_DROP = round(0.098 * LEG_LENGTH, 3)            # 0.09 m for the cow
+    BODY_DROP = round(rig.get("walk_drop", 0.098) * LEG_LENGTH, 3)            # 0.09 m for the cow
 bpy.context.view_layer.objects.active = rig
 bpy.ops.object.mode_set(mode="POSE")
 pb = rig.pose.bones

@@ -114,20 +114,19 @@ The keels, set-in legs and bent hind legs above passed `check_shape`, and the do
 
 **Order.** One dog (the shepherd: the cleanest reference) and one deer (the buck) first, with the overlay and a sheet against the committed model each round; then the other dogs on the same builder.
 
-## Wild animals drawn again: the doe and the bear (trial, 2026-12-21)
+## Wild animals drawn again (2026-12-21)
 
-Drawn afresh in centimetres on `pet_shapes`' planes (`species_wild._doe`, `_bear`), from the top line and underline of PhyloPic side views (white-tailed doe `ccdfd1a8`, CC0; black bear `5a5dafa2`, CC0; viewed, not saved). The buck and the fawn still use the old tube deer.
+The deer and the bear (`species_wild._adult`, `_fawn`, `_bear`) and the three small ones (`species_critters.py`, heads on `farm_heads`' feature lines) are drawn afresh in centimetres. The doe's and the bear's top line and underline were taken from PhyloPic side views (white-tailed doe `ccdfd1a8`, CC0; black bear `5a5dafa2`, CC0; viewed, not saved); the fawn, raccoon, opossum and skunk have no traced reference and follow this brief's ratios. The fox is unchanged.
 
-| Part (cm) | Doe | Bear | Attaches to |
-| --- | --- | --- | --- |
-| trunk and neck, one skin | withers 93, rump 96, 32 wide, neck 9-12 thick | hump 94, rump 90, 57 wide | the root; the skull sits over its first section |
-| head | 32 long, 14 wide, to 123 high | 31 long, 31 wide, to 89 high | first section of the skin, inside it |
-| ears | 20 long, out, up and back | 14 high, round | roots inside the crown |
-| legs (ten rings) | thin, cloven hooves, stifle and hock bent | thick, flat paws, three claws each | top ring inside the flank |
-| tail | a 27 flag | a 12 stub | first ring inside the rump |
-| eyes, nose, lip | dark eyes in a pale ring, black nose | small eyes, black nose, tan muzzle | on the head's planes |
-
-The bear's low hump over the shoulders was asked for; a real black bear has none (that is the grizzly), and one number in the hide and body rows levels it.
+| Animal | Body | Head | Ears, tail | Feet, markings |
+| --- | --- | --- | --- | --- |
+| Doe | upright neck, withers 93 cm, rump 96 | long, fine; nose set in the muzzle | ears 20 cm; a white flag | cloven; pale eye ring, muzzle band, throat and belly |
+| Buck | the doe's, neck 38 % and chest 13 % wider, scale 1.04 | the doe's, with the antler sets set into the crown | as the doe | as the doe |
+| Fawn | short body on long legs | short, big eyes | big ears; short tail | two sides of white spots |
+| Black bear | level back, rump the highest, no shoulder hump | broad, tan muzzle, round ears | stub tail | flat paws, three short claws; black in three swatches by plane |
+| Raccoon | hunched back | black mask under pale brows | ringed bushy tail | four-fingered black hands |
+| Opossum | low, grizzled | long pointed white face | small round black ears; long bare tail | pink four-fingered hands |
+| Skunk | arched back, two white stripes | small, white blaze on the face and nape | a plume curled over the back | pale digging claws |
 
 ## Proportion table: the audit's ranges
 
