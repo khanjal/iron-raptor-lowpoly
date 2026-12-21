@@ -109,6 +109,7 @@ BUILD = {
     "food_canned": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ['Can_Soup', 'Can_Beans', 'Jar_Pickles', 'Jar_Jam', 'Ketchup', 'Mustard', 'PeanutButter']}, "ids": ['FD_Can_Soup_01', 'FD_Can_Beans_01', 'FD_Jar_Pickles_01', 'FD_Jar_Jam_01', 'FD_Ketchup_01', 'FD_Mustard_01', 'FD_PeanutButter_01']},
     "food_boxed": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ['CerealBox', 'PastaBox', 'CrackerBox', 'FlourSack', 'SugarBag', 'ChipsBag', 'CandyBar']}, "ids": ['FD_CerealBox_01', 'FD_PastaBox_01', 'FD_CrackerBox_01', 'FD_FlourSack_01', 'FD_SugarBag_01', 'FD_ChipsBag_01', 'FD_CandyBar_01']},
     "food_pet": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ['DogBone', 'CatFoodTin', 'HayFlake', 'SeedBag']}, "ids": ['FD_DogBone_01', 'FD_CatFoodTin_01', 'FD_HayFlake_01', 'FD_SeedBag_01']},
+    "food_new": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ["Donut_Filled", "LongJohn", "Twist", "Cruller", "DonutHoles", "DonutBox", "Croissant", "ChocolateCroissant", "CerealBowl", "CerealPieces", "CerealBag", "Apple_Cut", "Orange_Cut", "Lemon_Cut", "WatermelonSlice", "BellPepper", "ChiliPepper", "Fries"]}, "ids": ["FD_Donut_Filled_01", "FD_LongJohn_01", "FD_Twist_01", "FD_Cruller_01", "FD_DonutHoles_01", "FD_DonutBox_01", "FD_Croissant_01", "FD_ChocolateCroissant_01", "FD_CerealBowl_01", "FD_CerealPieces_01", "FD_CerealBag_01", "FD_Apple_Cut_01", "FD_Orange_Cut_01", "FD_Lemon_Cut_01", "FD_WatermelonSlice_01", "FD_BellPepper_01", "FD_ChiliPepper_01", "FD_Fries_01"]},
     "food_clothes": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ['Shirt_Hanger', 'Jacket_Hanger', 'Dress_Hanger', 'Pants_Folded', 'Towel_Folded', 'Shoes_Pair', 'Scarf']}, "ids": ['FD_Shirt_Hanger_01', 'FD_Jacket_Hanger_01', 'FD_Dress_Hanger_01', 'FD_Pants_Folded_01', 'FD_Towel_Folded_01', 'FD_Shoes_Pair_01', 'FD_Scarf_01']},
     "food_produce": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ["Apple_Green", "Apple_Yellow", "BananaBunch", "Lemon", "Pear", "Grapes_Purple", "Grapes_Green", "Strawberry"]},
                          "ids": ["FD_BananaBunch_01", "FD_Lemon_01", "FD_Pear_01",
@@ -193,42 +194,94 @@ ASSETS = {}
 # it (tools/paints.py check compares the two while that GLB is around, and the viewer keeps old links to it working). Only the base is built and shipped:
 # the viewer recolours a copy of the palette image, and a person can paint any part any colour. See tools/paints.py.
 PAINTS = {
+    "FD_Apple_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Leaf": "plant_green"}, "presets": {"Green": {"was": "FD_Apple_Green_01", "set": {"Skin": "#8FBF3A"}}, "Yellow": {"was": "FD_Apple_Yellow_01", "set": {"Skin": "#E8D25A"}}, "Rotten": {"was": "FD_Apple_Rotten_01", "set": {"Skin": "#6F7F4A", "Leaf": "#6F7F4A"}}}},
+    "FD_Apple_Cut_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Flesh": "cream"}, "presets": {"Green": {"set": {"Skin": "#8FBF3A"}}, "Yellow": {"set": {"Skin": "#E8D25A"}}}},
+    "FD_BananaBunch_01": {"base": "Fresh", "parts": {"Skin": "paint_yellow", "Stem": "banana_green"}, "presets": {"Rotten": {"was": "FD_BananaBunch_Rotten_01", "set": {"Skin": "#7A5A44", "Stem": "#6F7F4A"}}}},
+    "FD_Banana_01": {"base": "Fresh", "parts": {"Skin": "banana_yellow", "Neck": "corn_green", "Stalk end": "bark", "Tip": "black"}, "presets": {"Rotten": {"was": "FD_Banana_Rotten_01", "set": {"Neck": "#6F7F4A", "Skin": "#7A5A44"}}}},
+    "FD_Orange_01": {"base": "Fresh", "parts": {"Skin": "food_orange", "Leaf": "plant_green"}, "presets": {"Rotten": {"was": "FD_Orange_Rotten_01", "set": {"Leaf": "#6F7F4A", "Skin": "#6F7F4A"}}}},
+    "FD_Orange_Cut_01": {"base": "Fresh", "parts": {"Skin": "food_orange", "Flesh": "basket_orange", "Pith": "paper"}, "presets": {"Blood": {"set": {"Flesh": "#9A2F3A"}}}},
+    "FD_Carrot_01": {"base": "Fresh", "parts": {"Root": "food_orange", "Leaves": "plant_green"}, "presets": {"Rotten": {"was": "FD_Carrot_Rotten_01", "set": {"Leaves": "#6F7F4A", "Root": "#6F7F4A"}}}},
+    "FD_Tomato_01": {"base": "Fresh", "parts": {"Skin": "cloth_red", "Calyx": "plant_green"}, "presets": {"Rotten": {"was": "FD_Tomato_Rotten_01", "set": {"Skin": "#6F7F4A", "Calyx": "#6F7F4A"}}}},
+    "FD_Potato_01": {"base": "Fresh", "parts": {"Skin": "tan"}, "presets": {"Rotten": {"was": "FD_Potato_Rotten_01", "set": {"Skin": "#7A7064"}}}},
+    "FD_Onion_01": {"base": "Fresh", "parts": {"Skin": "golden", "Roots and tip": "dead_wood"}, "presets": {"Rotten": {"was": "FD_Onion_Rotten_01", "set": {"Skin": "#7A7064"}}}},
+    "FD_Corn_01": {"base": "Fresh", "parts": {"Stalk and outer husk": "corn_green", "Inner husk": "corn_leaf", "Kernels": "corn_cob", "Silk": "golden"}, "presets": {"Rotten": {"was": "FD_Corn_Rotten_01", "set": {"Stalk and outer husk": "#6F7F4A", "Inner husk": "#7A7064", "Kernels": "#7A5A44"}}}},
+    "FD_Lettuce_01": {"base": "Fresh", "parts": {"Leaves": "corn_leaf", "Heart": "lettuce_heart", "Outer leaves": "corn_green"}, "presets": {"Rotten": {"was": "FD_Lettuce_Rotten_01", "set": {"Leaves": "#7A7064", "Heart": "#7A7064"}}}},
+    "FD_Cabbage_01": {"base": "Fresh", "parts": {"Outer leaves": "leaf_dark", "Core, stem and ribs": "siding_green", "Middle leaves": "grass", "Second leaves": "corn_green", "Innermost leaves": "corn_leaf"}, "presets": {"Rotten": {"was": "FD_Cabbage_Rotten_01", "set": {"Middle leaves": "#6F7F4A", "Second leaves": "#6F7F4A", "Innermost leaves": "#7A7064", "Outer leaves": "#6F7F4A", "Core, stem and ribs": "#6F7F4A"}}}},
+    "FD_Watermelon_01": {"base": "Fresh", "parts": {"Rind": "grass", "Stripes": "leaf_dark", "Flesh": "berry_red"}, "presets": {"Rotten": {"was": "FD_Watermelon_Rotten_01", "set": {"Rind": "#6F7F4A", "Stripes": "#6F7F4A"}}}},
+    "FD_WatermelonSlice_01": {"base": "Fresh", "parts": {"Flesh": "berry_red", "Rind": "grass", "Dark rind": "leaf_dark", "Pale rind": "lettuce_heart"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
+    "FD_Pumpkin_01": {"base": "Fresh", "parts": {"Rind": "food_orange", "Stem": "plant_green"}, "presets": {"Rotten": {"was": "FD_Pumpkin_Rotten_01", "set": {"Stem": "#6F7F4A", "Rind": "#6F7F4A"}}}},
+    "FD_Lemon_01": {"base": "Fresh", "parts": {"Skin": "lemon", "Leaf": "plant_green"}, "presets": {"Unripe": {"set": {"Skin": "#B8C94A"}}}},
+    "FD_Lemon_Cut_01": {"base": "Fresh", "parts": {"Skin": "lemon", "Flesh": "banana_yellow", "Pith": "paper"}, "presets": {"Lime": {"set": {"Skin": "#7FA63A", "Flesh": "#A9C45A"}}}},
+    "FD_Pear_01": {"base": "Fresh", "parts": {"Skin": "pear_green", "Stalk": "bark", "Leaf": "plant_green"}, "presets": {"Yellow": {"set": {"Skin": "#E0C44A"}}}},
+    "FD_Strawberry_01": {"base": "Fresh", "parts": {"Skin": "berry_red", "Leaves": "plant_green", "Seeds": "golden"}, "presets": {"Unripe": {"set": {"Skin": "#C9D27A"}}}},
+    "FD_Grapes_01": {"base": "Green", "parts": {"Fruit": "grape_green", "Stem": "bark", "Leaf": "plant_green"}, "presets": {"Purple": {"was": "FD_Grapes_Purple_01", "set": {"Fruit": "#5A2E6B"}}, "Red": {"set": {"Fruit": "#A8384C"}}, "Black": {"set": {"Fruit": "#33284A"}}}},
+    "FD_BellPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}, "Orange": {"set": {"Skin": "#D9741F"}}}},
+    "FD_ChiliPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}}},
+    "FD_BreadLoaf_01": {"base": "Fresh", "parts": {"Crust": "crust", "Crumb": "dough"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Crumb": "#B0844F"}}}},
+    "FD_Baguette_01": {"base": "Fresh", "parts": {"Crust": "crust", "Cuts": "dough"}, "presets": {"Rotten": {"was": "FD_Baguette_Rotten_01", "set": {"Crust": "#7A7064", "Cuts": "#7A5A44"}}}},
+    "FD_Pie_01": {"base": "Fresh", "parts": {"Crust": "crust", "Filling": "berry_red", "Dish": "metal_galv", "Lattice": "dough"}, "presets": {"Apple": {"set": {"Filling": "#D9A420"}}}},
+    "FD_Cake_01": {"base": "Fresh", "parts": {"Top tier": "fabric_pink", "Base tier": "paint_white", "Plate": "metal_galv", "Cherry": "cloth_red", "Candles": "paint_yellow"}, "presets": {"Rotten": {"was": "FD_Cake_Rotten_01", "set": {"Base tier": "#7A7064", "Cherry": "#6F7F4A", "Candles": "#7A5A44", "Top tier": "#7A7064"}}}},
+    "FD_Croissant_01": {"base": "Fresh", "parts": {"Crust": "crust", "Layers": "dough"}, "presets": {"Dark bake": {"set": {"Crust": "#8A5A2E"}}}},
+    "FD_ChocolateCroissant_01": {"base": "Fresh", "parts": {"Crust": "crust", "Layers": "dough", "Chocolate": "dark_brown"}, "presets": {"White chocolate": {"set": {"Chocolate": "#EBDDB5"}}}},
+    "FD_Donut_01": {"base": "Pink", "parts": {"Dough": "crust", "Icing": "fabric_pink", "Pale ring": "dough", "Sprinkles": "label_white", "Yellow sprinkles": "paint_yellow"}, "presets": {"Rotten": {"was": "FD_Donut_Rotten_01", "set": {"Icing": "#7A7064", "Dough": "#7A7064", "Pale ring": "#7A5A44"}}, "Chocolate": {"set": {"Icing": "#4A3322"}}, "Vanilla": {"set": {"Icing": "#F4E8C6", "Sprinkles": "#B8443B", "Yellow sprinkles": "#2F6F9F"}}, "Maple": {"set": {"Icing": "#A8641E", "Sprinkles": "#EBDDB5"}}}},
+    "FD_Donut_Filled_01": {"base": "Raspberry", "parts": {"Dough": "crust", "Filling": "berry_red", "Pale ring": "dough", "Sugar": "label_white"}, "presets": {"Lemon": {"set": {"Filling": "#E8D25A"}}, "Custard": {"set": {"Filling": "#F4E8C6"}}}},
+    "FD_LongJohn_01": {"base": "Chocolate", "parts": {"Icing": "dark_brown", "Dough": "crust", "Pale ring": "dough"}, "presets": {"Maple": {"set": {"Icing": "#A8641E"}}, "Pink": {"set": {"Icing": "#EFB3AC"}}}},
+    "FD_Twist_01": {"base": "Sugar", "parts": {"Crust": "crust", "Dough": "dough", "Sugar": "label_white"}, "presets": {"Cinnamon": {"set": {"Sugar": "#8A4A24"}}}},
+    "FD_Cruller_01": {"base": "Glazed", "parts": {"Crust": "crust", "Dough": "dough"}, "presets": {"Chocolate": {"set": {"Crust": "#4A3322", "Dough": "#6B4A30"}}}},
+    "FD_DonutHoles_01": {"base": "Mixed", "parts": {"Chocolate": "dark_brown", "Pink": "fabric_pink", "Plain": "crust", "Pale": "dough", "Sugar": "label_white"}, "presets": {"All chocolate": {"set": {"Pink": "#4A3322", "Plain": "#6B4A30"}}}},
+    "FD_DonutBox_01": {"base": "Pink", "parts": {"Box": "fabric_pink", "Donuts": "crust", "Chocolate": "dark_brown", "Sprinkles": "paint_yellow", "Window": "paper"}, "presets": {"White": {"set": {"Box": "#F0EBDD"}}}},
+    "FD_CookieJar_01": {"base": "Terracotta", "parts": {"Lid": "terracotta", "Cookies": "crust", "Chips": "dark_brown"}, "presets": {"Green": {"set": {"Lid": "#3F7A3A"}}}},
+    "FD_CheeseWedge_01": {"base": "Fresh", "parts": {"Cut face": "cheese_cut", "Rind": "cheese_rind", "Holes": "cheese_hole"}, "presets": {"Rotten": {"was": "FD_CheeseWedge_Rotten_01", "set": {"Cut face": "#6F7F4A", "Rind": "#7A7064", "Holes": "#7A5A44"}}, "Cheddar": {"set": {"Cut face": "#E8912C", "Rind": "#C46A1C", "Holes": "#A85A14"}}, "Blue": {"set": {"Cut face": "#E9E4C8", "Rind": "#CFC7A0", "Holes": "#4F6F8A"}}}},
+    "FD_Butter_01": {"base": "Fresh", "parts": {"Butter": "paint_yellow", "Wrapper": "paint_white", "Knife": "metal_galv", "Handle": "dark_brown"}, "presets": {"Rotten": {"was": "FD_Butter_Rotten_01", "set": {"Wrapper": "#7A7064", "Butter": "#7A5A44"}}}},
+    "FD_MilkCarton_01": {"base": "Blue", "parts": {"Carton": "label_white", "Band": "label_blue"}, "presets": {"Red": {"set": {"Band": "#B8443B"}}, "Green": {"set": {"Band": "#3F7A3A"}}}},
+    "FD_MilkBottle_01": {"base": "Whole", "parts": {"Milk": "label_white", "Cap": "metal_galv", "Print": "label_blue"}, "presets": {"Chocolate": {"set": {"Milk": "#8A5A3A"}}}},
+    "FD_EggCarton_01": {"base": "Mixed", "parts": {"Carton": "stucco", "White eggs": "egg_white", "Brown eggs": "egg_brown", "Label": "label_red"}, "presets": {"Blue": {"set": {"Carton": "#8AA6B8"}}}},
+    "FD_JuiceBox_01": {"base": "Orange", "parts": {"Panel": "food_orange", "Box": "label_white", "Fruit": "paint_yellow", "Foil and straw": "paper"}, "presets": {"Apple": {"set": {"Panel": "#7FA63A", "Fruit": "#B8443B"}}, "Grape": {"set": {"Panel": "#5A2E6B", "Fruit": "#A8384C"}}}},
+    "FD_SodaCan_Red_01": {"base": "Red", "parts": {"Label": "label_red", "Can": "metal_galv", "Lid": "metal_dark", "Stripe": "label_white"}, "presets": {"Blue": {"was": "FD_SodaCan_Blue_01", "set": {"Label": "#2F6F9F"}}, "Green": {"was": "FD_SodaCan_Green_01", "set": {"Label": "#3F7A3A"}}, "Orange": {"set": {"Label": "#D9741F"}}, "Purple": {"set": {"Label": "#5A2E6B"}}}},
+    "FD_BeerCan_01": {"base": "Gold", "parts": {"Label": "paint_yellow", "Can": "metal_galv", "Lid": "metal_dark", "Crest": "golden", "Band": "label_white"}, "presets": {"Red": {"set": {"Label": "#B8443B"}}}},
+    "FD_BeerBottle_01": {"base": "Brown", "parts": {"Label": "label_white", "Beer": "golden", "Cap": "metal_galv"}, "presets": {"Pale": {"set": {"Beer": "#E8D25A"}}}},
+    "FD_WaterBottle_01": {"base": "Blue", "parts": {"Label and cap": "label_blue", "Water": "water_blue"}, "presets": {"Green": {"set": {"Label and cap": "#3F7A3A"}}}},
+    "FD_WineBottle_01": {"base": "Red", "parts": {"Label": "paper", "Wine": "roof_red", "Capsule": "cloth_red", "Print": "dark_brown"}, "presets": {"White": {"set": {"Wine": "#E0CF7A", "Capsule": "#C9A227"}}, "Rose": {"set": {"Wine": "#D98A8A", "Capsule": "#EFB3AC"}}}},
+    "FD_WhiskeyBottle_01": {"base": "Amber", "parts": {"Whiskey": "golden", "Label": "label_white", "Stopper": "black", "Print": "fabric_brown"}, "presets": {"Dark": {"set": {"Whiskey": "#8A4A1A"}}}},
+    "FD_CoffeeCan_01": {"base": "Red", "parts": {"Tin": "cloth_red", "Label": "label_white", "Lid": "black", "Beans": "dark_brown", "Cup": "fabric_brown"}, "presets": {"Blue": {"set": {"Tin": "#2F6F9F"}}}},
+    "FD_Can_Soup_01": {"base": "Tomato", "parts": {"Label": "label_red", "Band": "label_white", "Seal": "golden", "Can": "metal_galv", "Lid": "metal_dark"}, "presets": {"Mushroom": {"set": {"Label": "#8A6A48"}}, "Vegetable": {"set": {"Label": "#3F7A3A"}}, "Chicken": {"set": {"Label": "#D9A420"}}}},
+    "FD_Can_Beans_01": {"base": "Baked", "parts": {"Label": "tan", "Can": "metal_galv", "Lid": "metal_dark", "Beans": "fabric_brown", "Band": "label_white"}, "presets": {"Green beans": {"set": {"Label": "#3F7A3A", "Beans": "#7FA63A"}}}},
+    "FD_Jar_Pickles_01": {"base": "Dill", "parts": {"Pickles": "corn_green", "Label": "label_white", "Lid": "metal_galv", "Sprig": "plant_green"}, "presets": {"Red peppers": {"set": {"Pickles": "#B8443B"}}}},
+    "FD_Jar_Jam_01": {"base": "Strawberry", "parts": {"Jam": "roof_red", "Cloth": "cloth_red", "Label": "paper", "Leaf": "plant_green", "String": "tan"}, "presets": {"Apricot": {"set": {"Jam": "#D98B2A", "Cloth": "#E0B83A"}}, "Blueberry": {"set": {"Jam": "#3B3566", "Cloth": "#2F6F9F"}}, "Lime": {"set": {"Jam": "#7FA63A", "Cloth": "#3F7A3A"}}}},
+    "FD_Ketchup_01": {"base": "Red", "parts": {"Bottle": "cloth_red", "Cap and label": "label_white", "Stalk": "bark", "Leaf": "plant_green"}, "presets": {"Hot": {"set": {"Bottle": "#8A2A1A"}}}},
+    "FD_Mustard_01": {"base": "Yellow", "parts": {"Bottle": "paint_yellow", "Nozzle": "cloth_red", "Label": "label_white"}, "presets": {"Honey": {"set": {"Bottle": "#D9A420"}}}},
+    "FD_PeanutButter_01": {"base": "Smooth", "parts": {"Peanut butter": "tan", "Lid": "cloth_red", "Label": "label_white", "Peanut": "fabric_brown"}, "presets": {"Chocolate": {"set": {"Peanut butter": "#5A3A28"}}}},
+    "FD_CerealBox_01": {"base": "Honey", "parts": {"Box": "food_orange", "Front panel": "paint_yellow", "Title band": "label_blue", "Bowl": "cloth_red", "Cereal": "crust"}, "presets": {"Berry": {"set": {"Box": "#9A2F55", "Front panel": "#EFB3AC", "Title band": "#5A2E6B", "Bowl": "#2F6F9F", "Cereal": "#B8443B"}}, "Chocolate": {"set": {"Box": "#4A3322", "Front panel": "#C49A5E", "Title band": "#B8443B", "Bowl": "#E0B83A", "Cereal": "#6B3A28"}}, "Bran": {"set": {"Box": "#5E7F5A", "Front panel": "#E9DCC0", "Title band": "#3F7A3A", "Bowl": "#C0643A", "Cereal": "#9A5A3A"}}}},
+    "FD_CerealBowl_01": {"base": "Honey", "parts": {"Bowl": "cloth_red", "Cereal": "crust", "Milk": "label_white", "Spoon": "metal_galv"}, "presets": {"Berry": {"set": {"Cereal": "#B8443B", "Bowl": "#2F6F9F"}}, "Chocolate": {"set": {"Cereal": "#6B3A28", "Bowl": "#E0B83A"}}, "Bran": {"set": {"Cereal": "#9A5A3A", "Bowl": "#C0643A"}}}},
+    "FD_CerealPieces_01": {"base": "Honey", "parts": {"Cereal": "crust"}, "presets": {"Berry": {"set": {"Cereal": "#B8443B"}}, "Chocolate": {"set": {"Cereal": "#6B3A28"}}, "Bran": {"set": {"Cereal": "#9A5A3A"}}}},
+    "FD_CerealBag_01": {"base": "Honey", "parts": {"Cereal": "crust", "Bag": "paper", "Label": "cloth_red"}, "presets": {"Berry": {"set": {"Cereal": "#B8443B", "Label": "#2F6F9F"}}, "Chocolate": {"set": {"Cereal": "#6B3A28", "Label": "#E0B83A"}}, "Bran": {"set": {"Cereal": "#9A5A3A", "Label": "#C0643A"}}}},
+    "FD_PastaBox_01": {"base": "Blue", "parts": {"Box": "label_blue", "Pasta": "dough", "Panel": "paper", "Window": "glass", "Name": "cloth_red"}, "presets": {"Red": {"set": {"Box": "#B8443B", "Name": "#2F6F9F"}}, "Green": {"set": {"Box": "#3F7A3A"}}}},
+    "FD_CrackerBox_01": {"base": "Red", "parts": {"Box": "cloth_red", "Crackers": "dough", "Band": "crust", "Lettering": "paper"}, "presets": {"Blue": {"set": {"Box": "#2F6F9F"}}}},
+    "FD_FlourSack_01": {"base": "Plain", "parts": {"Sack": "label_white", "Label": "label_blue", "Wheat": "golden"}, "presets": {"Whole wheat": {"set": {"Sack": "#C9B089"}}}},
+    "FD_SugarBag_01": {"base": "White", "parts": {"Bag": "paint_white", "Label": "label_blue", "Cubes": "paper"}, "presets": {"Brown sugar": {"set": {"Bag": "#B0844F"}}}},
+    "FD_ChipsBag_01": {"base": "Yellow", "parts": {"Bag": "paint_yellow", "Label": "cloth_red", "Chips": "golden", "Pale chip": "dough", "Lettering": "paper"}, "presets": {"Red": {"set": {"Bag": "#B8443B", "Label": "#2F6F9F"}}, "Green": {"set": {"Bag": "#3F7A3A"}}}},
+    "FD_CandyBar_01": {"base": "Red", "parts": {"Chocolate": "fabric_brown", "Wrapper": "cloth_red", "Label": "paint_yellow", "Foil": "metal_galv"}, "presets": {"Blue": {"set": {"Wrapper": "#2F6F9F"}}, "Green": {"set": {"Wrapper": "#3F7A3A", "Label": "#E9DCC0"}}, "Purple": {"set": {"Wrapper": "#5A2E6B"}}}},
+    "FD_Steak_01": {"base": "Fresh", "parts": {"Meat": "meat_red", "Plate and fat": "paint_white", "Herbs": "leaf_dark", "Butter": "paint_yellow", "Grill marks": "dark_brown"}, "presets": {"Rotten": {"was": "FD_Steak_Rotten_01", "set": {"Plate and fat": "#7A7064", "Meat": "#6F7F4A"}}}},
+    "FD_Sausages_01": {"base": "Fresh", "parts": {"Sausages": "rust", "Plate": "paint_white", "Grill marks": "dark_brown"}, "presets": {"Rotten": {"was": "FD_Sausages_Rotten_01", "set": {"Sausages": "#6F7F4A", "Plate": "#7A7064"}}}},
+    "FD_Drumstick_01": {"base": "Fresh", "parts": {"Meat": "crust", "Bone": "horn_cream"}, "presets": {"Rotten": {"was": "FD_Drumstick_Rotten_01", "set": {"Meat": "#7A7064"}}}},
+    "FD_TurkeyRoast_01": {"base": "Fresh", "parts": {"Skin": "crust", "Tray": "metal_galv", "Leg bones": "paint_white", "Berries": "berry_red", "Leaves": "plant_green"}, "presets": {"Rotten": {"was": "FD_TurkeyRoast_Rotten_01", "set": {"Leg bones": "#7A7064", "Skin": "#7A7064"}}}},
+    "FD_Fish_01": {"base": "Fresh", "parts": {"Body": "fabric_grey", "Tail fin": "metal_galv", "Eye ring": "paint_white", "Eye": "black"}, "presets": {"Rotten": {"was": "FD_Fish_Rotten_01", "set": {"Body": "#6F7F4A"}}}},
+    "FD_Hamburger_01": {"base": "Fresh", "parts": {"Bun": "crust", "Patty": "fabric_brown", "Lettuce": "plant_green", "Cheese": "paint_yellow", "Tomato": "berry_red"}, "presets": {"Brioche": {"set": {"Bun": "#D9952F"}}}},
+    "FD_HotDog_01": {"base": "Fresh", "parts": {"Bun": "dough", "Crumb": "cream", "Sausage": "meat_red", "Mustard": "paint_yellow"}, "presets": {"Rotten": {"was": "FD_HotDog_Rotten_01", "set": {"Mustard": "#7A5A44", "Bun": "#7A5A44", "Sausage": "#6F7F4A", "Crumb": "#7A7064"}}}},
+    "FD_PizzaBox_01": {"base": "Brown", "parts": {"Box": "fabric_brown", "Sauce and print": "roof_red", "Cheese": "cheese_cut", "Crust": "crust", "Pepperoni": "barn_red"}, "presets": {"White": {"set": {"Box": "#F0EBDD"}}}},
+    "FD_Sandwich_01": {"base": "Fresh", "parts": {"Bread": "dough", "Crust": "crust", "Lettuce": "plant_green", "Filling": "meat_red", "Cheese": "cheese_cut"}, "presets": {"Rotten": {"was": "FD_Sandwich_Rotten_01", "set": {"Lettuce": "#6F7F4A", "Bread": "#7A5A44", "Filling": "#6F7F4A"}}}},
+    "FD_TVDinner_01": {"base": "Fresh", "parts": {"Tray": "label_blue", "Rim": "metal_galv", "Carrots": "food_orange", "Peas": "plant_green", "Meat": "fabric_brown"}, "presets": {"Red": {"set": {"Tray": "#B8443B"}}}},
+    "FD_Fries_01": {"base": "Red", "parts": {"Carton": "cloth_red", "Fries": "corn_cob", "Band": "paper"}, "presets": {"Yellow": {"set": {"Carton": "#E0B83A"}}}},
+    "FD_CatFoodTin_01": {"base": "Fish", "parts": {"Label": "fabric_pink", "Can": "metal_galv", "Lid": "metal_dark", "Fish": "label_white", "Eye": "black"}, "presets": {"Chicken": {"set": {"Label": "#E0B83A"}}}},
+    "FD_DogBone_01": {"base": "Bone", "parts": {"Bone": "label_white"}, "presets": {"Chew": {"set": {"Bone": "#B0844F"}}}},
+    "FD_HayFlake_01": {"base": "Hay", "parts": {"Hay": "hay", "Straw": "straw", "Twine": "wood_dark"}, "presets": {"Alfalfa": {"set": {"Hay": "#7F8A4A"}}}},
+    "FD_SeedBag_01": {"base": "Sunflower", "parts": {"Bag": "tan", "Panel": "plant_green", "Petals": "paint_yellow", "Centre": "dark_brown"}, "presets": {"Blue": {"set": {"Panel": "#2F6F9F"}}}},
     "GV_Sedan_01": {"base": "Blue", "parts": {"Body": "truck_blue"}, "presets": {
         "Red": {"was": "GV_Sedan_Red_01", "set": {"Body": "cloth_red"}}, "White": {"set": {"Body": "paint_white"}}, "Tan": {"set": {"Body": "tan"}},
         "Grey": {"set": {"Body": "fabric_grey"}}, "Green": {"set": {"Body": "tractor_green"}}, "Black": {"set": {"Body": "black"}}}},
     "GV_Tractor_01": {"base": "Green", "parts": {"Body": "tractor_green"}, "presets": {
         "Red": {"was": "GV_Tractor_Red_01", "set": {"Body": "cloth_red"}}, "Orange": {"set": {"Body": "orange_cat"}},
         "Blue": {"set": {"Body": "truck_blue"}}, "Yellow": {"set": {"Body": "paint_yellow"}}}},
-    "FD_Apple_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Leaf": "plant_green"}, "presets": {
-        "Green": {"was": "FD_Apple_Green_01", "set": {"Skin": "#8FBF3A"}}, "Yellow": {"was": "FD_Apple_Yellow_01", "set": {"Skin": "#E8D25A"}},
-        "Rotten": {"was": "FD_Apple_Rotten_01", "set": {"Skin": "#6F7F4A", "Leaf": "#6F7F4A"}}}},
-    "FD_BananaBunch_01": {"base": "Fresh", "parts": {"Skin": "paint_yellow", "Stem": "banana_green"}, "presets": {
-        "Rotten": {"was": "FD_BananaBunch_Rotten_01", "set": {"Skin": "#7A5A44", "Stem": "#6F7F4A"}}}},
-    "FD_Orange_01": {"base": "Fresh", "parts": {"Skin": "food_orange", "Leaf": "plant_green"}, "presets": {"Rotten": {"was": "FD_Orange_Rotten_01", "set": {"Leaf": "#6F7F4A", "Skin": "#6F7F4A"}}}},
-    "FD_Banana_01": {"base": "Fresh", "parts": {"Skin": "banana_yellow", "Neck": "corn_green", "Stalk end": "bark", "Tip": "black"}, "presets": {"Rotten": {"was": "FD_Banana_Rotten_01", "set": {"Neck": "#6F7F4A", "Skin": "#7A5A44"}}}},
-    "FD_Carrot_01": {"base": "Fresh", "parts": {"Root": "food_orange", "Leaves": "plant_green"}, "presets": {"Rotten": {"was": "FD_Carrot_Rotten_01", "set": {"Leaves": "#6F7F4A", "Root": "#6F7F4A"}}}},
-    "FD_Tomato_01": {"base": "Fresh", "parts": {"Skin": "cloth_red", "Calyx": "plant_green"}, "presets": {"Rotten": {"was": "FD_Tomato_Rotten_01", "set": {"Skin": "#6F7F4A", "Calyx": "#6F7F4A"}}}},
-    "FD_Potato_01": {"base": "Fresh", "parts": {"Skin": "tan"}, "presets": {"Rotten": {"was": "FD_Potato_Rotten_01", "set": {"Skin": "#7A7064"}}}},
-    "FD_Onion_01": {"base": "Fresh", "parts": {"Skin": "golden", "Roots and tip": "dead_wood"}, "presets": {"Rotten": {"was": "FD_Onion_Rotten_01", "set": {"Skin": "#7A7064"}}}},
-    "FD_Corn_01": {"base": "Fresh", "parts": {"Stalk and outer husk": "corn_green", "Inner husk": "corn_leaf", "Kernels": "corn_cob"}, "presets": {"Rotten": {"was": "FD_Corn_Rotten_01", "set": {"Stalk and outer husk": "#6F7F4A", "Inner husk": "#7A7064", "Kernels": "#7A5A44"}}}},
-    "FD_Lettuce_01": {"base": "Fresh", "parts": {"Leaves": "corn_leaf", "Heart": "lettuce_heart", "Outer leaf edges": "corn_green"}, "presets": {"Rotten": {"was": "FD_Lettuce_Rotten_01", "set": {"Outer leaf edges": "#6F7F4A", "Leaves": "#7A7064", "Heart": "#7A7064"}}}},
-    "FD_Cabbage_01": {"base": "Fresh", "parts": {"Outer leaves": "leaf_dark", "Core, stem and ribs": "siding_green", "Middle leaves": "grass", "Second leaves": "corn_green", "Innermost leaves": "corn_leaf"}, "presets": {"Rotten": {"was": "FD_Cabbage_Rotten_01", "set": {"Middle leaves": "#6F7F4A", "Second leaves": "#6F7F4A", "Innermost leaves": "#7A7064", "Outer leaves": "#6F7F4A", "Core, stem and ribs": "#6F7F4A"}}}},
-    "FD_Watermelon_01": {"base": "Fresh", "parts": {"Rind": "grass", "Stripes": "leaf_dark"}, "presets": {"Rotten": {"was": "FD_Watermelon_Rotten_01", "set": {"Rind": "#6F7F4A", "Stripes": "#6F7F4A"}}}},
-    "FD_Pumpkin_01": {"base": "Fresh", "parts": {"Rind": "food_orange", "Stem": "plant_green"}, "presets": {"Rotten": {"was": "FD_Pumpkin_Rotten_01", "set": {"Stem": "#6F7F4A", "Rind": "#6F7F4A"}}}},
-    "FD_Baguette_01": {"base": "Fresh", "parts": {"Crust": "crust", "Cuts": "dough"}, "presets": {"Rotten": {"was": "FD_Baguette_Rotten_01", "set": {"Crust": "#7A7064", "Cuts": "#7A5A44"}}}},
-    "FD_Cake_01": {"base": "Fresh", "parts": {"Top tier": "fabric_pink", "Base tier": "paint_white", "Plate": "metal_galv", "Cherry": "cloth_red", "Candles": "paint_yellow"}, "presets": {"Rotten": {"was": "FD_Cake_Rotten_01", "set": {"Base tier": "#7A7064", "Cherry": "#6F7F4A", "Candles": "#7A5A44", "Top tier": "#7A7064"}}}},
-    "FD_Donut_01": {"base": "Fresh", "parts": {"Dough": "crust", "Icing": "fabric_pink", "Hole": "black"}, "presets": {"Rotten": {"was": "FD_Donut_Rotten_01", "set": {"Icing": "#7A7064", "Dough": "#7A7064"}}}},
-    "FD_CheeseWedge_01": {"base": "Fresh", "parts": {"Cut face": "cheese_cut", "Rind": "cheese_rind", "Holes": "cheese_hole"}, "presets": {"Rotten": {"was": "FD_CheeseWedge_Rotten_01", "set": {"Cut face": "#6F7F4A", "Rind": "#7A7064", "Holes": "#7A5A44"}}}},
-    "FD_Butter_01": {"base": "Fresh", "parts": {"Butter": "paint_yellow", "Wrapper": "paint_white"}, "presets": {"Rotten": {"was": "FD_Butter_Rotten_01", "set": {"Wrapper": "#7A7064", "Butter": "#7A5A44"}}}},
-    "FD_Steak_01": {"base": "Fresh", "parts": {"Meat": "meat_red", "Plate and fat": "paint_white"}, "presets": {"Rotten": {"was": "FD_Steak_Rotten_01", "set": {"Plate and fat": "#7A7064", "Meat": "#6F7F4A"}}}},
-    "FD_Sausages_01": {"base": "Fresh", "parts": {"Sausages": "rust", "Plate": "paint_white"}, "presets": {"Rotten": {"was": "FD_Sausages_Rotten_01", "set": {"Sausages": "#6F7F4A", "Plate": "#7A7064"}}}},
-    "FD_Drumstick_01": {"base": "Fresh", "parts": {"Meat": "crust", "Bone": "horn_cream"}, "presets": {"Rotten": {"was": "FD_Drumstick_Rotten_01", "set": {"Meat": "#7A7064"}}}},
-    "FD_TurkeyRoast_01": {"base": "Fresh", "parts": {"Skin": "crust", "Tray": "metal_galv", "Leg bones": "paint_white"}, "presets": {"Rotten": {"was": "FD_TurkeyRoast_Rotten_01", "set": {"Leg bones": "#7A7064", "Skin": "#7A7064"}}}},
-    "FD_Fish_01": {"base": "Fresh", "parts": {"Body": "fabric_grey", "Tail fin": "metal_galv"}, "presets": {"Rotten": {"was": "FD_Fish_Rotten_01", "set": {"Body": "#6F7F4A"}}}},
-    "FD_HotDog_01": {"base": "Fresh", "parts": {"Bun": "dough", "Sausage": "meat_red", "Mustard": "paint_yellow"}, "presets": {"Rotten": {"was": "FD_HotDog_Rotten_01", "set": {"Mustard": "#7A5A44", "Bun": "#7A5A44", "Sausage": "#6F7F4A"}}}},
-    "FD_Sandwich_01": {"base": "Fresh", "parts": {"Bread": "dough", "Lettuce": "plant_green", "Filling": "meat_red"}, "presets": {"Rotten": {"was": "FD_Sandwich_Rotten_01", "set": {"Lettuce": "#6F7F4A", "Bread": "#7A5A44", "Filling": "#6F7F4A"}}}},
-    "FD_SodaCan_Red_01": {"base": "Red", "parts": {"Label": "label_red", "Can": "metal_galv", "Lid": "metal_dark"}, "presets": {"Blue": {"was": "FD_SodaCan_Blue_01", "set": {"Label": "#2F6F9F"}}, "Green": {"was": "FD_SodaCan_Green_01", "set": {"Label": "#3F7A3A"}}}},
-    "FD_Grapes_01": {"base": "Green", "parts": {"Fruit": "grape_green"}, "presets": {"Purple": {"was": "FD_Grapes_Purple_01", "set": {"Fruit": "#5A2E6B"}}}},
     "GN_Butterfly_01": {"base": "Blue", "parts": {"Wings": "wing_blue"}, "presets": {"Monarch": {"was": "GN_Butterfly_Monarch_01", "set": {"Wings": "#E8922A"}}}},
     "GK_Wall_Window_Barn_01": {"base": "Barn red", "parts": {"Siding": "barn_red"}, "presets": {"Clapboard": {"was": "GK_Wall_Window_Clapboard_01", "set": {"Siding": "#E6E2D6"}}}},
     # the solid cats of species_pets.CATS (black, orange, grey) are the tabby's mesh with the stripes and the white blocks in the coat's colour (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
@@ -535,6 +588,24 @@ _a("FD_HotDog_01", "Hot dog", "food/prepared/hot-dog", "fast-food diner fresh")
 _a("FD_PizzaBox_01", "Pizza box", "food/prepared/pizza-box", "fast-food box takeout fresh")
 _a("FD_Sandwich_01", "Sandwich", "food/prepared/sandwich", "bread lunch fresh")
 _a("FD_TVDinner_01", "TV dinner", "food/prepared/tv-dinner", "frozen meal tray fresh")
+_a("FD_Donut_Filled_01", "Filled donut", "food/bakery/donut", "baked dessert fresh diner")
+_a("FD_LongJohn_01", "Long John", "food/bakery/donut", "baked dessert fresh diner")
+_a("FD_Twist_01", "Twist donut", "food/bakery/donut", "baked dessert fresh diner")
+_a("FD_Cruller_01", "Cruller", "food/bakery/donut", "baked dessert fresh diner")
+_a("FD_DonutHoles_01", "Donut holes", "food/bakery/donut", "baked dessert fresh diner")
+_a("FD_DonutBox_01", "Box of a dozen donuts", "food/bakery/donut", "baked dessert box fresh diner")
+_a("FD_Croissant_01", "Croissant", "food/bakery/croissant", "baked breakfast fresh")
+_a("FD_ChocolateCroissant_01", "Chocolate croissant", "food/bakery/croissant", "baked breakfast chocolate fresh")
+_a("FD_CerealBowl_01", "Bowl of cereal", "food/boxed/cereal", "cereal breakfast bowl milk fresh")
+_a("FD_CerealPieces_01", "Loose cereal", "food/boxed/cereal", "cereal breakfast pieces fresh")
+_a("FD_CerealBag_01", "Bag of cereal", "food/boxed/cereal", "cereal breakfast bag new")
+_a("FD_Apple_Cut_01", "Cut apple", "food/produce/apple", "fruit cut fresh")
+_a("FD_Orange_Cut_01", "Cut orange", "food/produce/orange", "fruit citrus cut fresh")
+_a("FD_Lemon_Cut_01", "Cut lemon", "food/produce/lemon", "fruit citrus cut fresh")
+_a("FD_WatermelonSlice_01", "Watermelon slices", "food/produce/watermelon", "fruit cut slice fresh")
+_a("FD_BellPepper_01", "Bell pepper", "food/produce/pepper", "vegetable pepper fresh")
+_a("FD_ChiliPepper_01", "Chili peppers", "food/produce/pepper", "vegetable spicy fresh")
+_a("FD_Fries_01", "Fries", "food/prepared/fries", "fast-food diner fries fresh")
 # farm
 _a("GT_Barrel_01", "Barrel", "farm/props/barrel", "rural wood container new")
 _a("GT_Wheelbarrow_01", "Wheelbarrow", "farm/tools/wheelbarrow", "rural tool new")

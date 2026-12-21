@@ -9431,6 +9431,7 @@
    "name": "Hay flake",
    "type": "farm/feed/hay",
    "tags": [
+    "alfalfa",
     "feed",
     "hay",
     "new",
@@ -9438,7 +9439,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 348,
    "size": [
     0.4,
     0.124,
@@ -9451,14 +9452,33 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hay",
      "swatch": 45,
      "hex": "#D8BE6A"
     },
     {
-     "part": "Band",
+     "part": "Straw",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Twine",
      "swatch": 1,
      "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Hay",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Alfalfa",
+     "hex": "#7F8A4A",
+     "swap": {
+      "45": "#7F8A4A"
+     }
     }
    ]
   },
@@ -11448,7 +11468,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 200,
+   "triangles": 260,
    "size": [
     0.064,
     0.059,
@@ -11459,6 +11479,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Crust",
@@ -11495,11 +11532,12 @@
    "tags": [
     "baked",
     "brown",
+    "brown-bread",
     "fresh"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 176,
+   "triangles": 228,
    "size": [
     0.25,
     0.082,
@@ -11510,16 +11548,48 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Crust",
      "swatch": 95,
      "hex": "#C98A4B"
     },
     {
-     "part": "Dough",
+     "part": "Crumb",
      "swatch": 96,
      "hex": "#E8C98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Brown bread",
+     "hex": "#6B3A28",
+     "swap": {
+      "95": "#6B3A28",
+      "96": "#B0844F"
+     }
     }
    ]
   },
@@ -11535,7 +11605,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 176,
+   "triangles": 754,
    "size": [
     0.32,
     0.25,
@@ -11546,6 +11616,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Top tier",
@@ -11600,11 +11687,13 @@
     "baked",
     "cookies",
     "fresh",
-    "jar"
+    "green",
+    "jar",
+    "terracotta"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 136,
+   "triangles": 798,
    "size": [
     0.18,
     0.23,
@@ -11617,7 +11706,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Lid",
      "swatch": 79,
      "hex": "#C0643A"
     },
@@ -11625,6 +11714,388 @@
      "part": "Cookies",
      "swatch": 95,
      "hex": "#C98A4B"
+    },
+    {
+     "part": "Chips",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "79": "#3F7A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_ChocolateCroissant_01",
+   "name": "Chocolate croissant",
+   "type": "food/bakery/croissant",
+   "tags": [
+    "baked",
+    "breakfast",
+    "chocolate",
+    "fresh",
+    "white-chocolate"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 312,
+   "size": [
+    0.126,
+    0.054,
+    0.078
+   ],
+   "glb": "models/FD_ChocolateCroissant_01.glb",
+   "thumb": "thumbs/FD_ChocolateCroissant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Crust",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Layers",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Chocolate",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "White chocolate",
+     "hex": "#C98A4B",
+     "swap": {
+      "36": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Croissant_01",
+   "name": "Croissant",
+   "type": "food/bakery/croissant",
+   "tags": [
+    "baked",
+    "breakfast",
+    "dark-bake",
+    "fresh"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 760,
+   "size": [
+    0.137,
+    0.058,
+    0.085
+   ],
+   "glb": "models/FD_Croissant_01.glb",
+   "thumb": "thumbs/FD_Croissant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Crust",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Layers",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Dark bake",
+     "hex": "#8A5A2E",
+     "swap": {
+      "95": "#8A5A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Cruller_01",
+   "name": "Cruller",
+   "type": "food/bakery/donut",
+   "tags": [
+    "baked",
+    "chocolate",
+    "dessert",
+    "diner",
+    "fresh",
+    "glazed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 484,
+   "size": [
+    0.095,
+    0.037,
+    0.095
+   ],
+   "glb": "models/FD_Cruller_01.glb",
+   "thumb": "thumbs/FD_Cruller_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Crust",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Dough",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Glazed",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "95": "#4A3322",
+      "96": "#6B4A30"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_DonutBox_01",
+   "name": "Box of a dozen donuts",
+   "type": "food/bakery/donut",
+   "tags": [
+    "baked",
+    "box",
+    "dessert",
+    "diner",
+    "fresh",
+    "pink",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 660,
+   "size": [
+    0.24,
+    0.191,
+    0.234
+   ],
+   "glb": "models/FD_DonutBox_01.glb",
+   "thumb": "thumbs/FD_DonutBox_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Donuts",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Chocolate",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Sprinkles",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Window",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F0EBDD",
+     "swap": {
+      "66": "#F0EBDD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_DonutHoles_01",
+   "name": "Donut holes",
+   "type": "food/bakery/donut",
+   "tags": [
+    "all-chocolate",
+    "baked",
+    "dessert",
+    "diner",
+    "fresh",
+    "mixed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 634,
+   "size": [
+    0.103,
+    0.067,
+    0.086
+   ],
+   "glb": "models/FD_DonutHoles_01.glb",
+   "thumb": "thumbs/FD_DonutHoles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Chocolate",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Pink",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Plain",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Pale",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Sugar",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mixed",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "All chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "66": "#4A3322",
+      "95": "#6B4A30"
+     }
     }
    ]
   },
@@ -11634,14 +12105,18 @@
    "type": "food/bakery/donut",
    "tags": [
     "baked",
+    "chocolate",
     "dessert",
     "diner",
     "fresh",
-    "rotten"
+    "maple",
+    "pink",
+    "rotten",
+    "vanilla"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 592,
    "size": [
     0.09,
     0.045,
@@ -11652,6 +12127,38 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    },
+    {
+     "name": "Topping",
+     "default": "Sprinkles",
+     "none": "Plain glaze",
+     "choices": [
+      {
+       "name": "Sprinkles",
+       "node": "Topping_Sprinkles"
+      },
+      {
+       "name": "Drizzle",
+       "node": "Topping_Drizzle"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Dough",
@@ -11664,14 +12171,24 @@
      "hex": "#D9A0A8"
     },
     {
-     "part": "Hole",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Pale ring",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Sprinkles",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Yellow sprinkles",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Pink",
      "hex": "#C98A4B",
      "swap": {}
     },
@@ -11680,9 +12197,277 @@
      "hex": "#7A7064",
      "swap": {
       "66": "#7A7064",
-      "95": "#7A7064"
+      "95": "#7A7064",
+      "96": "#7A5A44"
      },
      "was": "FD_Donut_Rotten_01"
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#C98A4B",
+     "swap": {
+      "66": "#4A3322"
+     }
+    },
+    {
+     "name": "Vanilla",
+     "hex": "#C98A4B",
+     "swap": {
+      "66": "#F4E8C6",
+      "104": "#B8443B",
+      "42": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Maple",
+     "hex": "#C98A4B",
+     "swap": {
+      "66": "#A8641E",
+      "104": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Donut_Filled_01",
+   "name": "Filled donut",
+   "type": "food/bakery/donut",
+   "tags": [
+    "baked",
+    "custard",
+    "dessert",
+    "diner",
+    "fresh",
+    "lemon",
+    "raspberry"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 261,
+   "size": [
+    0.094,
+    0.049,
+    0.1
+   ],
+   "glb": "models/FD_Donut_Filled_01.glb",
+   "thumb": "thumbs/FD_Donut_Filled_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Dough",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Filling",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Pale ring",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Sugar",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Raspberry",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Lemon",
+     "hex": "#C98A4B",
+     "swap": {
+      "123": "#E8D25A"
+     }
+    },
+    {
+     "name": "Custard",
+     "hex": "#C98A4B",
+     "swap": {
+      "123": "#F4E8C6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_LongJohn_01",
+   "name": "Long John",
+   "type": "food/bakery/donut",
+   "tags": [
+    "baked",
+    "chocolate",
+    "dessert",
+    "diner",
+    "fresh",
+    "maple",
+    "pink"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 340,
+   "size": [
+    0.15,
+    0.045,
+    0.061
+   ],
+   "glb": "models/FD_LongJohn_01.glb",
+   "thumb": "thumbs/FD_LongJohn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Icing",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dough",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Pale ring",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Maple",
+     "hex": "#A8641E",
+     "swap": {
+      "36": "#A8641E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "36": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Twist_01",
+   "name": "Twist donut",
+   "type": "food/bakery/donut",
+   "tags": [
+    "baked",
+    "cinnamon",
+    "dessert",
+    "diner",
+    "fresh",
+    "sugar"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 432,
+   "size": [
+    0.147,
+    0.042,
+    0.043
+   ],
+   "glb": "models/FD_Twist_01.glb",
+   "thumb": "thumbs/FD_Twist_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Crust",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Dough",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Sugar",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sugar",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Cinnamon",
+     "hex": "#C98A4B",
+     "swap": {
+      "104": "#8A4A24"
+     }
     }
    ]
   },
@@ -11691,13 +12476,14 @@
    "name": "Pie",
    "type": "food/bakery/pie",
    "tags": [
+    "apple",
     "baked",
     "dessert",
     "fresh"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 140,
+   "triangles": 642,
    "size": [
     0.24,
     0.065,
@@ -11708,21 +12494,57 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Crust",
      "swatch": 95,
      "hex": "#C98A4B"
     },
     {
-     "part": "Metal galv",
+     "part": "Filling",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Dish",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Dough",
+     "part": "Lattice",
      "swatch": 96,
      "hex": "#E8C98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Apple",
+     "hex": "#C98A4B",
+     "swap": {
+      "123": "#D9A420"
+     }
     }
    ]
   },
@@ -11732,14 +12554,18 @@
    "type": "food/boxed/candy-bar",
    "tags": [
     "bar",
+    "blue",
     "candy",
+    "green",
     "new",
+    "purple",
+    "red",
     "snack",
     "sweet"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 116,
    "size": [
     0.14,
     0.024,
@@ -11752,7 +12578,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Chocolate",
      "swatch": 58,
      "hex": "#7A5A44"
     },
@@ -11760,6 +12586,203 @@
      "part": "Wrapper",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Label",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Foil",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7A5A44",
+     "swap": {
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#7A5A44",
+     "swap": {
+      "13": "#3F7A3A",
+      "42": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#7A5A44",
+     "swap": {
+      "13": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_CerealBag_01",
+   "name": "Bag of cereal",
+   "type": "food/boxed/cereal",
+   "tags": [
+    "bag",
+    "berry",
+    "bran",
+    "breakfast",
+    "cereal",
+    "chocolate",
+    "honey",
+    "new"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 614,
+   "size": [
+    0.167,
+    0.175,
+    0.11
+   ],
+   "glb": "models/FD_CerealBag_01.glb",
+   "thumb": "thumbs/FD_CerealBag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cereal",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Bag",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Label",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Berry",
+     "hex": "#B8443B",
+     "swap": {
+      "95": "#B8443B",
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#6B3A28",
+     "swap": {
+      "95": "#6B3A28",
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "Bran",
+     "hex": "#9A5A3A",
+     "swap": {
+      "95": "#9A5A3A",
+      "13": "#C0643A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_CerealBowl_01",
+   "name": "Bowl of cereal",
+   "type": "food/boxed/cereal",
+   "tags": [
+    "berry",
+    "bowl",
+    "bran",
+    "breakfast",
+    "cereal",
+    "chocolate",
+    "fresh",
+    "honey",
+    "milk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 820,
+   "size": [
+    0.205,
+    0.097,
+    0.167
+   ],
+   "glb": "models/FD_CerealBowl_01.glb",
+   "thumb": "thumbs/FD_CerealBowl_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Cereal",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Milk",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Spoon",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Berry",
+     "hex": "#2F6F9F",
+     "swap": {
+      "95": "#B8443B",
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#E0B83A",
+     "swap": {
+      "95": "#6B3A28",
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "Bran",
+     "hex": "#C0643A",
+     "swap": {
+      "95": "#9A5A3A",
+      "13": "#C0643A"
+     }
     }
    ]
   },
@@ -11768,14 +12791,18 @@
    "name": "Cereal box",
    "type": "food/boxed/cereal",
    "tags": [
+    "berry",
     "boxed",
+    "bran",
     "breakfast",
     "cereal",
+    "chocolate",
+    "honey",
     "new"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 640,
    "size": [
     0.2,
     0.3,
@@ -11786,9 +12813,26 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Top",
+     "default": "Open",
+     "none": null,
+     "choices": [
+      {
+       "name": "Open",
+       "node": "Top_Open"
+      },
+      {
+       "name": "Closed",
+       "node": "Top_Closed"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Box",
      "swatch": 100,
      "hex": "#E8922A"
     },
@@ -11801,6 +12845,119 @@
      "part": "Title band",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Bowl",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Cereal",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Berry",
+     "hex": "#9A2F55",
+     "swap": {
+      "100": "#9A2F55",
+      "42": "#EFB3AC",
+      "103": "#5A2E6B",
+      "13": "#2F6F9F",
+      "95": "#B8443B"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "100": "#4A3322",
+      "42": "#C49A5E",
+      "103": "#B8443B",
+      "13": "#E0B83A",
+      "95": "#6B3A28"
+     }
+    },
+    {
+     "name": "Bran",
+     "hex": "#5E7F5A",
+     "swap": {
+      "100": "#5E7F5A",
+      "42": "#E9DCC0",
+      "103": "#3F7A3A",
+      "13": "#C0643A",
+      "95": "#9A5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_CerealPieces_01",
+   "name": "Loose cereal",
+   "type": "food/boxed/cereal",
+   "tags": [
+    "berry",
+    "bran",
+    "breakfast",
+    "cereal",
+    "chocolate",
+    "fresh",
+    "honey",
+    "pieces"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 360,
+   "size": [
+    0.112,
+    0.02,
+    0.115
+   ],
+   "glb": "models/FD_CerealPieces_01.glb",
+   "thumb": "thumbs/FD_CerealPieces_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cereal",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Berry",
+     "hex": "#B8443B",
+     "swap": {
+      "95": "#B8443B"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#6B3A28",
+     "swap": {
+      "95": "#6B3A28"
+     }
+    },
+    {
+     "name": "Bran",
+     "hex": "#9A5A3A",
+     "swap": {
+      "95": "#9A5A3A"
+     }
     }
    ]
   },
@@ -11811,12 +12968,15 @@
    "tags": [
     "bag",
     "chips",
+    "green",
     "new",
-    "snack"
+    "red",
+    "snack",
+    "yellow"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 260,
+   "triangles": 372,
    "size": [
     0.2,
     0.267,
@@ -11829,7 +12989,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bag",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -11837,6 +12997,43 @@
      "part": "Label",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Chips",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Pale chip",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Lettering",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B",
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "42": "#3F7A3A"
+     }
     }
    ]
   },
@@ -11845,14 +13042,16 @@
    "name": "Cracker box",
    "type": "food/boxed/crackers",
    "tags": [
+    "blue",
     "boxed",
     "crackers",
     "new",
+    "red",
     "snack"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 348,
    "size": [
     0.16,
     0.2,
@@ -11865,14 +13064,38 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Box",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Front panel",
+     "part": "Crackers",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Band",
      "swatch": 95,
      "hex": "#C98A4B"
+    },
+    {
+     "part": "Lettering",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F"
+     }
     }
    ]
   },
@@ -11884,11 +13107,13 @@
     "baking",
     "flour",
     "new",
-    "sack"
+    "plain",
+    "sack",
+    "whole-wheat"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 212,
+   "triangles": 272,
    "size": [
     0.24,
     0.324,
@@ -11901,7 +13126,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Sack",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
@@ -11909,6 +13134,25 @@
      "part": "Label",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Wheat",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Plain",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Whole wheat",
+     "hex": "#C9B089",
+     "swap": {
+      "104": "#C9B089"
+     }
     }
    ]
   },
@@ -11917,13 +13161,16 @@
    "name": "Pasta box",
    "type": "food/boxed/pasta",
    "tags": [
+    "blue",
     "boxed",
+    "green",
     "new",
-    "pasta"
+    "pasta",
+    "red"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 132,
    "size": [
     0.1,
     0.24,
@@ -11936,9 +13183,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Box",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Pasta",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Panel",
+     "swatch": 77,
+     "hex": "#F0EBDD"
     },
     {
      "part": "Window",
@@ -11946,9 +13203,31 @@
      "hex": "#9FC8D8"
     },
     {
-     "part": "Pasta",
-     "swatch": 96,
-     "hex": "#E8C98A"
+     "part": "Name",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "103": "#B8443B",
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "103": "#3F7A3A"
+     }
     }
    ]
   },
@@ -11959,12 +13238,14 @@
    "tags": [
     "bag",
     "baking",
+    "brown-sugar",
     "new",
-    "sugar"
+    "sugar",
+    "white"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 212,
+   "triangles": 148,
    "size": [
     0.12,
     0.264,
@@ -11977,7 +13258,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bag",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -11985,6 +13266,25 @@
      "part": "Label",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Cubes",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Brown sugar",
+     "hex": "#B0844F",
+     "swap": {
+      "6": "#B0844F"
+     }
     }
    ]
   },
@@ -11993,15 +13293,17 @@
    "name": "Can of beans",
    "type": "food/canned/beans",
    "tags": [
+    "baked",
     "beans",
     "can",
     "canned",
+    "green-beans",
     "metal",
     "new"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 498,
    "size": [
     0.082,
     0.114,
@@ -12014,7 +13316,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Label",
      "swatch": 35,
      "hex": "#C49A5E"
     },
@@ -12027,6 +13329,31 @@
      "part": "Lid",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Beans",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Band",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Baked",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Green beans",
+     "hex": "#3F7A3A",
+     "swap": {
+      "35": "#3F7A3A",
+      "58": "#7FA63A"
+     }
     }
    ]
   },
@@ -12035,16 +13362,20 @@
    "name": "Jar of jam",
    "type": "food/canned/jam",
    "tags": [
+    "apricot",
+    "blueberry",
     "canned",
     "glass",
     "jam",
     "jar",
+    "lime",
     "new",
-    "red"
+    "red",
+    "strawberry"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 430,
    "size": [
     0.084,
     0.125,
@@ -12057,14 +13388,60 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Jam",
      "swatch": 90,
      "hex": "#8A3A2E"
     },
     {
-     "part": "Lid",
+     "part": "Cloth",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Label",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Leaf",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "String",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Strawberry",
+     "hex": "#8A3A2E",
+     "swap": {}
+    },
+    {
+     "name": "Apricot",
+     "hex": "#D98B2A",
+     "swap": {
+      "90": "#D98B2A",
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "Blueberry",
+     "hex": "#3B3566",
+     "swap": {
+      "90": "#3B3566",
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FA63A",
+     "swap": {
+      "90": "#7FA63A",
+      "13": "#3F7A3A"
+     }
     }
    ]
   },
@@ -12076,13 +13453,14 @@
     "bottle",
     "condiment",
     "diner",
+    "hot",
     "ketchup",
     "new",
     "red"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 279,
    "size": [
     0.07,
     0.205,
@@ -12095,14 +13473,38 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bottle",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Cap",
+     "part": "Cap and label",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Stalk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Leaf",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Hot",
+     "hex": "#8A2A1A",
+     "swap": {
+      "13": "#8A2A1A"
+     }
     }
    ]
   },
@@ -12114,13 +13516,14 @@
     "bottle",
     "condiment",
     "diner",
+    "honey",
     "mustard",
     "new",
     "yellow"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 248,
    "size": [
     0.06,
     0.175,
@@ -12133,14 +13536,33 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bottle",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Cap",
+     "part": "Nozzle",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Label",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Honey",
+     "hex": "#D9A420",
+     "swap": {
+      "42": "#D9A420"
+     }
     }
    ]
   },
@@ -12152,13 +13574,15 @@
     "brown",
     "butter",
     "canned",
+    "chocolate",
     "jar",
     "new",
-    "peanut"
+    "peanut",
+    "smooth"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 408,
    "size": [
     0.094,
     0.155,
@@ -12171,9 +13595,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Peanut butter",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Lid",
+     "swatch": 13,
+     "hex": "#B8443B"
     },
     {
      "part": "Label",
@@ -12181,9 +13610,23 @@
      "hex": "#F0EFE8"
     },
     {
-     "part": "Lid",
-     "swatch": 13,
-     "hex": "#B8443B"
+     "part": "Peanut",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Smooth",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#5A3A28",
+     "swap": {
+      "35": "#5A3A28"
+     }
     }
    ]
   },
@@ -12193,15 +13636,17 @@
    "type": "food/canned/pickles",
    "tags": [
     "canned",
+    "dill",
     "glass",
     "green",
     "jar",
     "new",
-    "pickles"
+    "pickles",
+    "red-peppers"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 168,
+   "triangles": 532,
    "size": [
     0.102,
     0.191,
@@ -12214,7 +13659,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pickles",
      "swatch": 48,
      "hex": "#6E9A3E"
     },
@@ -12227,6 +13672,25 @@
      "part": "Lid",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Sprig",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dill",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Red peppers",
+     "hex": "#B8443B",
+     "swap": {
+      "48": "#B8443B"
+     }
     }
    ]
   },
@@ -12237,14 +13701,18 @@
    "tags": [
     "can",
     "canned",
+    "chicken",
     "metal",
+    "mushroom",
     "new",
     "red",
-    "soup"
+    "soup",
+    "tomato",
+    "vegetable"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 372,
    "size": [
     0.082,
     0.104,
@@ -12257,9 +13725,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Label",
      "swatch": 102,
      "hex": "#C0392B"
+    },
+    {
+     "part": "Band",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Seal",
+     "swatch": 34,
+     "hex": "#D9A441"
     },
     {
      "part": "Can",
@@ -12270,6 +13748,34 @@
      "part": "Lid",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tomato",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Mushroom",
+     "hex": "#8A6A48",
+     "swap": {
+      "102": "#8A6A48"
+     }
+    },
+    {
+     "name": "Vegetable",
+     "hex": "#3F7A3A",
+     "swap": {
+      "102": "#3F7A3A"
+     }
+    },
+    {
+     "name": "Chicken",
+     "hex": "#D9A420",
+     "swap": {
+      "102": "#D9A420"
+     }
     }
    ]
   },
@@ -12285,7 +13791,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 100,
    "size": [
     0.1,
     0.058,
@@ -12296,6 +13802,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Butter",
@@ -12306,6 +13829,16 @@
      "part": "Wrapper",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Knife",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Handle",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ],
    "paints": [
@@ -12330,6 +13863,8 @@
    "name": "Cheese wedge",
    "type": "food/dairy/cheese",
    "tags": [
+    "blue",
+    "cheddar",
     "cheese",
     "dairy",
     "fresh",
@@ -12338,7 +13873,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 160,
+   "triangles": 332,
    "size": [
     0.095,
     0.052,
@@ -12349,6 +13884,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Cut face",
@@ -12381,6 +13933,24 @@
       "115": "#7A5A44"
      },
      "was": "FD_CheeseWedge_Rotten_01"
+    },
+    {
+     "name": "Cheddar",
+     "hex": "#E8912C",
+     "swap": {
+      "113": "#E8912C",
+      "114": "#C46A1C",
+      "115": "#A85A14"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#E9E4C8",
+     "swap": {
+      "113": "#E9E4C8",
+      "114": "#CFC7A0",
+      "115": "#4F6F8A"
+     }
     }
    ]
   },
@@ -12389,18 +13959,20 @@
    "name": "Egg carton",
    "type": "food/dairy/egg-carton",
    "tags": [
+    "blue",
     "carton",
     "dairy",
     "eggs",
-    "fresh"
+    "fresh",
+    "mixed"
    ],
    "rigged": false,
    "interactive": true,
    "triangles": 1104,
    "size": [
     0.313,
-    0.145,
-    0.181
+    0.144,
+    0.185
    ],
    "glb": "models/FD_EggCarton_01.glb",
    "thumb": "thumbs/FD_EggCarton_01.png",
@@ -12426,7 +13998,7 @@
    "interactions": "models/FD_EggCarton_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Carton",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
@@ -12436,14 +14008,28 @@
      "hex": "#F2EBDD"
     },
     {
-     "part": "Label",
-     "swatch": 102,
-     "hex": "#C0392B"
-    },
-    {
      "part": "Brown eggs",
      "swatch": 109,
      "hex": "#B97C4B"
+    },
+    {
+     "part": "Label",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mixed",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#8AA6B8",
+     "swap": {
+      "93": "#8AA6B8"
+     }
     }
    ]
   },
@@ -12452,15 +14038,17 @@
    "name": "Milk bottle",
    "type": "food/dairy/milk-bottle",
    "tags": [
+    "chocolate",
     "dairy",
     "fresh",
     "glass",
     "milk",
-    "white"
+    "white",
+    "whole"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 378,
    "size": [
     0.08,
     0.23,
@@ -12473,7 +14061,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Milk",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
@@ -12481,6 +14069,25 @@
      "part": "Cap",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Print",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Whole",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#8A5A3A",
+     "swap": {
+      "104": "#8A5A3A"
+     }
     }
    ]
   },
@@ -12489,14 +14096,17 @@
    "name": "Milk carton",
    "type": "food/dairy/milk-carton",
    "tags": [
+    "blue",
     "dairy",
     "fresh",
+    "green",
     "milk",
+    "red",
     "white"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 34,
+   "triangles": 141,
    "size": [
     0.07,
     0.25,
@@ -12509,14 +14119,35 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Carton",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Label",
+     "part": "Band",
      "swatch": 103,
      "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#F0EFE8",
+     "swap": {
+      "103": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#F0EFE8",
+     "swap": {
+      "103": "#3F7A3A"
+     }
     }
    ]
   },
@@ -12530,11 +14161,12 @@
     "brown",
     "drink",
     "glass",
-    "new"
+    "new",
+    "pale"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 462,
    "size": [
     0.067,
     0.257,
@@ -12547,14 +14179,33 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Label",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Beer",
+     "swatch": 34,
+     "hex": "#D9A441"
     },
     {
      "part": "Cap",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Pale",
+     "hex": "#F0EFE8",
+     "swap": {
+      "34": "#E8D25A"
+     }
     }
    ]
   },
@@ -12566,12 +14217,14 @@
     "beer",
     "can",
     "drink",
+    "gold",
     "metal",
-    "new"
+    "new",
+    "red"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 436,
    "size": [
     0.068,
     0.154,
@@ -12584,7 +14237,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Label",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -12597,6 +14250,30 @@
      "part": "Lid",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Crest",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Band",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B"
+     }
     }
    ]
   },
@@ -12605,6 +14282,7 @@
    "name": "Coffee can",
    "type": "food/drinks/coffee-can",
    "tags": [
+    "blue",
     "can",
     "coffee",
     "metal",
@@ -12613,7 +14291,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 344,
    "size": [
     0.153,
     0.211,
@@ -12626,7 +14304,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tin",
      "swatch": 13,
      "hex": "#B8443B"
     },
@@ -12639,6 +14317,30 @@
      "part": "Lid",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Beans",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Cup",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F"
+     }
     }
    ]
   },
@@ -12647,14 +14349,17 @@
    "name": "Juice box",
    "type": "food/drinks/juice-box",
    "tags": [
+    "apple",
     "carton",
     "drink",
     "fresh",
-    "juice"
+    "grape",
+    "juice",
+    "orange"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 146,
    "size": [
     0.06,
     0.13,
@@ -12667,14 +14372,47 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panel",
      "swatch": 100,
      "hex": "#E8922A"
     },
     {
-     "part": "Label",
+     "part": "Box",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Fruit",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Foil and straw",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Apple",
+     "hex": "#7FA63A",
+     "swap": {
+      "100": "#7FA63A",
+      "42": "#B8443B"
+     }
+    },
+    {
+     "name": "Grape",
+     "hex": "#5A2E6B",
+     "swap": {
+      "100": "#5A2E6B",
+      "42": "#A8384C"
+     }
     }
    ]
   },
@@ -12689,12 +14427,14 @@
     "green",
     "metal",
     "new",
+    "orange",
+    "purple",
     "red",
     "soda"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 280,
    "size": [
     0.068,
     0.124,
@@ -12720,6 +14460,11 @@
      "part": "Lid",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Stripe",
+     "swatch": 104,
+     "hex": "#F0EFE8"
     }
    ],
    "paints": [
@@ -12743,6 +14488,20 @@
       "102": "#3F7A3A"
      },
      "was": "FD_SodaCan_Green_01"
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9741F",
+     "swap": {
+      "102": "#D9741F"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "102": "#5A2E6B"
+     }
     }
    ]
   },
@@ -12751,15 +14510,17 @@
    "name": "Water bottle",
    "type": "food/drinks/water-bottle",
    "tags": [
+    "blue",
     "bottle",
     "drink",
+    "green",
     "new",
     "plastic",
     "water"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 474,
    "size": [
     0.071,
     0.232,
@@ -12775,6 +14536,25 @@
      "part": "Label and cap",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Water",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "103": "#3F7A3A"
+     }
     }
    ]
   },
@@ -12783,8 +14563,10 @@
    "name": "Whiskey bottle",
    "type": "food/drinks/whiskey-bottle",
    "tags": [
+    "amber",
     "bottle",
     "brown",
+    "dark",
     "drink",
     "glass",
     "new",
@@ -12792,7 +14574,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 260,
    "size": [
     0.093,
     0.27,
@@ -12805,7 +14587,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Whiskey",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -12815,9 +14597,28 @@
      "hex": "#F0EFE8"
     },
     {
-     "part": "Cap",
+     "part": "Stopper",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Print",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Amber",
+     "hex": "#D9A441",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#8A4A1A",
+     "swap": {
+      "34": "#8A4A1A"
+     }
     }
    ]
   },
@@ -12831,11 +14632,14 @@
     "glass",
     "green",
     "new",
+    "red",
+    "rose",
+    "white",
     "wine"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 472,
    "size": [
     0.083,
     0.347,
@@ -12848,14 +14652,47 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Label",
      "swatch": 77,
      "hex": "#F0EBDD"
+    },
+    {
+     "part": "Wine",
+     "swatch": 90,
+     "hex": "#8A3A2E"
     },
     {
      "part": "Capsule",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Print",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#F0EBDD",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F0EBDD",
+     "swap": {
+      "90": "#E0CF7A",
+      "13": "#C9A227"
+     }
+    },
+    {
+     "name": "Rose",
+     "hex": "#F0EBDD",
+     "swap": {
+      "90": "#D98A8A",
+      "13": "#EFB3AC"
+     }
     }
    ]
   },
@@ -12865,13 +14702,15 @@
    "type": "food/pet/cat-food",
    "tags": [
     "cat",
+    "chicken",
+    "fish",
     "new",
     "pet",
     "tin"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 361,
    "size": [
     0.082,
     0.039,
@@ -12884,12 +14723,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Label",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
     {
-     "part": "Tin",
+     "part": "Can",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -12897,6 +14736,30 @@
      "part": "Lid",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Fish",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Eye",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fish",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Chicken",
+     "hex": "#E0B83A",
+     "swap": {
+      "66": "#E0B83A"
+     }
     }
    ]
   },
@@ -12906,6 +14769,7 @@
    "type": "food/pet/dog-bone",
    "tags": [
     "bone",
+    "chew",
     "dog",
     "new",
     "pet",
@@ -12913,7 +14777,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 196,
+   "triangles": 140,
    "size": [
     0.173,
     0.032,
@@ -12930,6 +14794,20 @@
      "swatch": 104,
      "hex": "#F0EFE8"
     }
+   ],
+   "paints": [
+    {
+     "name": "Bone",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Chew",
+     "hex": "#B0844F",
+     "swap": {
+      "104": "#B0844F"
+     }
+    }
    ]
   },
   {
@@ -12939,13 +14817,15 @@
    "tags": [
     "bag",
     "bird",
+    "blue",
     "new",
     "pet",
-    "seed"
+    "seed",
+    "sunflower"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 138,
    "size": [
     0.16,
     0.2,
@@ -12958,14 +14838,38 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bag",
      "swatch": 35,
      "hex": "#C49A5E"
     },
     {
-     "part": "Label",
+     "part": "Panel",
      "swatch": 78,
      "hex": "#3F7A3A"
+    },
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Centre",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sunflower",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#2F6F9F"
+     }
     }
    ]
   },
@@ -12982,7 +14886,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 168,
+   "triangles": 186,
    "size": [
     0.196,
     0.072,
@@ -12993,6 +14897,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Meat",
@@ -13033,7 +14954,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 140,
+   "triangles": 156,
    "size": [
     0.36,
     0.056,
@@ -13044,6 +14965,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Body",
@@ -13054,6 +14992,16 @@
      "part": "Tail fin",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Eye ring",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Eye",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ],
    "paints": [
@@ -13073,17 +15021,115 @@
    ]
   },
   {
+   "id": "FD_Fries_01",
+   "name": "Fries",
+   "type": "food/prepared/fries",
+   "tags": [
+    "diner",
+    "fast-food",
+    "fresh",
+    "fries",
+    "red",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 326,
+   "size": [
+    0.088,
+    0.132,
+    0.053
+   ],
+   "glb": "models/FD_Fries_01.glb",
+   "thumb": "thumbs/FD_Fries_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    },
+    {
+     "name": "Topping",
+     "default": "Plain",
+     "none": null,
+     "choices": [
+      {
+       "name": "Plain",
+       "node": "Topping_Plain"
+      },
+      {
+       "name": "Ketchup",
+       "node": "Topping_Ketchup"
+      },
+      {
+       "name": "Cheese sauce",
+       "node": "Topping_Cheese_sauce"
+      },
+      {
+       "name": "Chili cheese",
+       "node": "Topping_Chili_cheese"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Carton",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Fries",
+     "swatch": 54,
+     "hex": "#E3C255"
+    },
+    {
+     "part": "Band",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Hamburger_01",
    "name": "Hamburger",
    "type": "food/prepared/hamburger",
    "tags": [
+    "brioche",
     "diner",
     "fast-food",
     "fresh"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 188,
+   "triangles": 656,
    "size": [
     0.108,
     0.08,
@@ -13094,26 +15140,62 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bun",
      "swatch": 95,
      "hex": "#C98A4B"
     },
     {
-     "part": "Fabric brown",
+     "part": "Patty",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Plant green",
+     "part": "Lettuce",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Paint yellow",
+     "part": "Cheese",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Tomato",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Brioche",
+     "hex": "#D9952F",
+     "swap": {
+      "95": "#D9952F"
+     }
     }
    ]
   },
@@ -13129,7 +15211,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 472,
    "size": [
     0.17,
     0.048,
@@ -13140,11 +15222,56 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    },
+    {
+     "name": "Topping",
+     "default": "Mustard",
+     "none": "Plain",
+     "choices": [
+      {
+       "name": "Mustard",
+       "node": "Topping_Mustard"
+      },
+      {
+       "name": "Ketchup",
+       "node": "Topping_Ketchup"
+      },
+      {
+       "name": "Cheese sauce",
+       "node": "Topping_Cheese_sauce"
+      },
+      {
+       "name": "Chili",
+       "node": "Topping_Chili"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Bun",
      "swatch": 96,
      "hex": "#E8C98A"
+    },
+    {
+     "part": "Crumb",
+     "swatch": 33,
+     "hex": "#E9DCC0"
     },
     {
      "part": "Sausage",
@@ -13169,7 +15296,8 @@
      "swap": {
       "42": "#7A5A44",
       "96": "#7A5A44",
-      "97": "#6F7F4A"
+      "97": "#6F7F4A",
+      "33": "#7A7064"
      },
      "was": "FD_HotDog_Rotten_01"
     }
@@ -13181,13 +15309,15 @@
    "type": "food/prepared/pizza-box",
    "tags": [
     "box",
+    "brown",
     "fast-food",
     "fresh",
-    "takeout"
+    "takeout",
+    "white"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 356,
    "size": [
     0.36,
     0.04,
@@ -13198,11 +15328,62 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Box",
+     "default": "Closed",
+     "none": null,
+     "choices": [
+      {
+       "name": "Closed",
+       "node": "Box_Closed"
+      },
+      {
+       "name": "Open",
+       "node": "Box_Open"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Box",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Sauce and print",
+     "swatch": 90,
+     "hex": "#8A3A2E"
+    },
+    {
+     "part": "Cheese",
+     "swatch": 113,
+     "hex": "#F5D26A"
+    },
+    {
+     "part": "Crust",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Pepperoni",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F0EBDD",
+     "swap": {
+      "58": "#F0EBDD"
+     }
     }
    ]
   },
@@ -13218,7 +15399,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 340,
    "size": [
     0.12,
     0.063,
@@ -13229,11 +15410,33 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Bread",
      "swatch": 96,
      "hex": "#E8C98A"
+    },
+    {
+     "part": "Crust",
+     "swatch": 95,
+     "hex": "#C98A4B"
     },
     {
      "part": "Lettuce",
@@ -13244,6 +15447,11 @@
      "part": "Filling",
      "swatch": 97,
      "hex": "#B04848"
+    },
+    {
+     "part": "Cheese",
+     "swatch": 113,
+     "hex": "#F5D26A"
     }
    ],
    "paints": [
@@ -13276,7 +15484,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 288,
+   "triangles": 590,
    "size": [
     0.2,
     0.035,
@@ -13287,6 +15495,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Sausages",
@@ -13297,6 +15522,11 @@
      "part": "Plate",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Grill marks",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ],
    "paints": [
@@ -13328,7 +15558,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 364,
    "size": [
     0.18,
     0.055,
@@ -13339,6 +15569,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Meat",
@@ -13349,6 +15596,21 @@
      "part": "Plate and fat",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Herbs",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Butter",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Grill marks",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ],
    "paints": [
@@ -13382,7 +15644,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 208,
+   "triangles": 792,
    "size": [
     0.44,
     0.198,
@@ -13393,6 +15655,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
@@ -13408,6 +15687,16 @@
      "part": "Leg bones",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Berries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
     }
    ],
    "paints": [
@@ -13435,11 +15724,12 @@
     "fresh",
     "frozen",
     "meal",
+    "red",
     "tray"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 446,
    "size": [
     0.2,
     0.037,
@@ -13450,14 +15740,31 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tray",
      "swatch": 103,
      "hex": "#2F6F9F"
     },
     {
-     "part": "Foil",
+     "part": "Rim",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -13470,6 +15777,25 @@
      "part": "Peas",
      "swatch": 78,
      "hex": "#3F7A3A"
+    },
+    {
+     "part": "Meat",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "103": "#B8443B"
+     }
     }
    ]
   },
@@ -13487,7 +15813,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 132,
+   "triangles": 274,
    "size": [
     0.082,
     0.09,
@@ -13498,6 +15824,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
@@ -13544,6 +15887,82 @@
    ]
   },
   {
+   "id": "FD_Apple_Cut_01",
+   "name": "Cut apple",
+   "type": "food/produce/apple",
+   "tags": [
+    "cut",
+    "fresh",
+    "fruit",
+    "green",
+    "red",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 275,
+   "size": [
+    0.141,
+    0.066,
+    0.075
+   ],
+   "glb": "models/FD_Apple_Cut_01.glb",
+   "thumb": "thumbs/FD_Apple_Cut_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Flesh",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "13": "#8FBF3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E8D25A",
+     "swap": {
+      "13": "#E8D25A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_BananaBunch_01",
    "name": "Bananas, bunch",
    "type": "food/produce/banana",
@@ -13557,7 +15976,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 414,
+   "triangles": 446,
    "size": [
     0.202,
     0.093,
@@ -13568,6 +15987,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
@@ -13610,7 +16046,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 232,
+   "triangles": 124,
    "size": [
     0.202,
     0.052,
@@ -13621,6 +16057,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
@@ -13672,7 +16125,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 560,
+   "triangles": 772,
    "size": [
     0.181,
     0.145,
@@ -13683,6 +16136,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Outer leaves",
@@ -13743,7 +16213,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 140,
+   "triangles": 288,
    "size": [
     0.039,
     0.206,
@@ -13754,6 +16224,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Root",
@@ -13797,7 +16284,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 810,
    "size": [
     0.143,
     0.207,
@@ -13808,6 +16295,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Stalk and outer husk",
@@ -13823,6 +16327,11 @@
      "part": "Kernels",
      "swatch": 54,
      "hex": "#E3C255"
+    },
+    {
+     "part": "Silk",
+     "swatch": 34,
+     "hex": "#D9A441"
     }
    ],
    "paints": [
@@ -13848,15 +16357,17 @@
    "name": "Grapes",
    "type": "food/produce/grapes",
    "tags": [
+    "black",
     "bunch",
     "fresh",
     "fruit",
     "green",
-    "purple"
+    "purple",
+    "red"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 620,
+   "triangles": 664,
    "size": [
     0.168,
     0.076,
@@ -13867,11 +16378,38 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Bunch",
+     "default": "Full",
+     "none": null,
+     "choices": [
+      {
+       "name": "Full",
+       "node": "Bunch_Full"
+      },
+      {
+       "name": "Small",
+       "node": "Bunch_Small"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Fruit",
      "swatch": 122,
      "hex": "#A8C86A"
+    },
+    {
+     "part": "Stem",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Leaf",
+     "swatch": 78,
+     "hex": "#3F7A3A"
     }
    ],
    "paints": [
@@ -13887,6 +16425,20 @@
       "122": "#5A2E6B"
      },
      "was": "FD_Grapes_Purple_01"
+    },
+    {
+     "name": "Red",
+     "hex": "#A8384C",
+     "swap": {
+      "122": "#A8384C"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#33284A",
+     "swap": {
+      "122": "#33284A"
+     }
     }
    ],
    "aliases": [
@@ -13901,11 +16453,12 @@
     "citrus",
     "fresh",
     "fruit",
+    "unripe",
     "yellow"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 94,
+   "triangles": 220,
    "size": [
     0.075,
     0.058,
@@ -13916,11 +16469,121 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
      "swatch": 119,
      "hex": "#F2DC3C"
+    },
+    {
+     "part": "Leaf",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#F2DC3C",
+     "swap": {}
+    },
+    {
+     "name": "Unripe",
+     "hex": "#B8C94A",
+     "swap": {
+      "119": "#B8C94A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Lemon_Cut_01",
+   "name": "Cut lemon",
+   "type": "food/produce/lemon",
+   "tags": [
+    "citrus",
+    "cut",
+    "fresh",
+    "fruit",
+    "lime"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 252,
+   "size": [
+    0.1,
+    0.043,
+    0.069
+   ],
+   "glb": "models/FD_Lemon_Cut_01.glb",
+   "thumb": "thumbs/FD_Lemon_Cut_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    },
+    {
+     "part": "Flesh",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    },
+    {
+     "part": "Pith",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#F2DC3C",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FA63A",
+     "swap": {
+      "119": "#7FA63A",
+      "111": "#A9C45A"
+     }
     }
    ]
   },
@@ -13937,7 +16600,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 556,
+   "triangles": 744,
    "size": [
     0.175,
     0.126,
@@ -13948,6 +16611,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Leaves",
@@ -13960,7 +16640,7 @@
      "hex": "#E2EDA0"
     },
     {
-     "part": "Outer leaf edges",
+     "part": "Outer leaves",
      "swatch": 48,
      "hex": "#6E9A3E"
     }
@@ -13975,7 +16655,6 @@
      "name": "Rotten",
      "hex": "#7A7064",
      "swap": {
-      "48": "#6F7F4A",
       "49": "#7A7064",
       "112": "#7A7064"
      },
@@ -13995,7 +16674,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 316,
    "size": [
     0.08,
     0.097,
@@ -14006,6 +16685,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
@@ -14047,7 +16743,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 142,
+   "triangles": 245,
    "size": [
     0.077,
     0.078,
@@ -14058,6 +16754,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
@@ -14088,17 +16801,91 @@
    ]
   },
   {
+   "id": "FD_Orange_Cut_01",
+   "name": "Cut orange",
+   "type": "food/produce/orange",
+   "tags": [
+    "blood",
+    "citrus",
+    "cut",
+    "fresh",
+    "fruit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 252,
+   "size": [
+    0.13,
+    0.05,
+    0.081
+   ],
+   "glb": "models/FD_Orange_Cut_01.glb",
+   "thumb": "thumbs/FD_Orange_Cut_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Flesh",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Pith",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Blood",
+     "hex": "#E8922A",
+     "swap": {
+      "124": "#9A2F3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Pear_01",
    "name": "Pear",
    "type": "food/produce/pear",
    "tags": [
     "fresh",
     "fruit",
-    "green"
+    "green",
+    "yellow"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 132,
+   "triangles": 232,
    "size": [
     0.074,
     0.123,
@@ -14109,21 +16896,212 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Skin",
      "swatch": 120,
      "hex": "#B5C24A"
     },
     {
-     "part": "Plant green",
-     "swatch": 78,
-     "hex": "#3F7A3A"
-    },
-    {
-     "part": "Bark",
+     "part": "Stalk",
      "swatch": 51,
      "hex": "#5A4630"
+    },
+    {
+     "part": "Leaf",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#B5C24A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0C44A",
+     "swap": {
+      "120": "#E0C44A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_BellPepper_01",
+   "name": "Bell pepper",
+   "type": "food/produce/pepper",
+   "tags": [
+    "fresh",
+    "green",
+    "orange",
+    "pepper",
+    "red",
+    "vegetable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    0.081,
+    0.118,
+    0.081
+   ],
+   "glb": "models/FD_BellPepper_01.glb",
+   "thumb": "thumbs/FD_BellPepper_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Stalk",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "13": "#3F7A3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9741F",
+     "swap": {
+      "13": "#D9741F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_ChiliPepper_01",
+   "name": "Chili peppers",
+   "type": "food/produce/pepper",
+   "tags": [
+    "fresh",
+    "green",
+    "red",
+    "spicy",
+    "vegetable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 248,
+   "size": [
+    0.129,
+    0.021,
+    0.069
+   ],
+   "glb": "models/FD_ChiliPepper_01.glb",
+   "thumb": "thumbs/FD_ChiliPepper_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Stalk",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "13": "#3F7A3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
     }
    ]
   },
@@ -14140,7 +17118,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 147,
    "size": [
     0.093,
     0.05,
@@ -14151,6 +17129,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
@@ -14187,7 +17182,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 234,
+   "triangles": 556,
    "size": [
     0.298,
     0.237,
@@ -14198,6 +17193,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Rind",
@@ -14235,11 +17247,12 @@
     "berry",
     "fresh",
     "fruit",
-    "red"
+    "red",
+    "unripe"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 152,
+   "triangles": 244,
    "size": [
     0.048,
     0.066,
@@ -14250,16 +17263,52 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Skin",
      "swatch": 123,
      "hex": "#C8243A"
     },
     {
-     "part": "Plant green",
+     "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
+    },
+    {
+     "part": "Seeds",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Unripe",
+     "hex": "#C9D27A",
+     "swap": {
+      "123": "#C9D27A"
+     }
     }
    ]
   },
@@ -14276,7 +17325,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 146,
+   "triangles": 306,
    "size": [
     0.077,
     0.062,
@@ -14287,6 +17336,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Skin",
@@ -14317,6 +17383,84 @@
    ]
   },
   {
+   "id": "FD_WatermelonSlice_01",
+   "name": "Watermelon slices",
+   "type": "food/produce/watermelon",
+   "tags": [
+    "cut",
+    "fresh",
+    "fruit",
+    "slice",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.265,
+    0.15,
+    0.199
+   ],
+   "glb": "models/FD_WatermelonSlice_01.glb",
+   "thumb": "thumbs/FD_WatermelonSlice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Flesh",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Rind",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark rind",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Pale rind",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fresh",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "123": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Watermelon_01",
    "name": "Watermelon",
    "type": "food/produce/watermelon",
@@ -14329,7 +17473,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 131,
+   "triangles": 528,
    "size": [
     0.36,
     0.25,
@@ -14340,6 +17484,23 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Condition",
+     "default": "Fresh",
+     "none": null,
+     "choices": [
+      {
+       "name": "Fresh",
+       "node": "Condition_Fresh"
+      },
+      {
+       "name": "Rotten",
+       "node": "Condition_Rotten"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Rind",
@@ -14350,6 +17511,11 @@
      "part": "Stripes",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Flesh",
+     "swatch": 123,
+     "hex": "#C8243A"
     }
    ],
    "paints": [
