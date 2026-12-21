@@ -7361,9 +7361,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 484,
    "size": [
-    0.302,
+    0.303,
     0.233,
     0.2
    ],
@@ -7379,12 +7379,12 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Metal dark",
+     "part": "Base and lid",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Black",
+     "part": "Handle",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -7402,11 +7402,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 40,
+   "triangles": 336,
    "size": [
-    0.11,
+    0.112,
     0.1,
-    0.08
+    0.082
    ],
    "glb": "models/GH_Mug_01.glb",
    "thumb": "thumbs/GH_Mug_01.png",
@@ -7415,9 +7415,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Mug",
+     "part": "Main",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Coffee",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Band",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     }
    ]
   },
@@ -7433,11 +7443,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 180,
+   "triangles": 736,
    "size": [
     0.22,
-    0.078,
-    0.209
+    0.087,
+    0.214
    ],
    "glb": "models/GH_Plates_01.glb",
    "thumb": "thumbs/GH_Plates_01.png",
@@ -7446,9 +7456,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Plates",
+     "part": "Main",
      "swatch": 59,
      "hex": "#EDEDE8"
+    },
+    {
+     "part": "Rim lines",
+     "swatch": 71,
+     "hex": "#7FB3C8"
     }
    ]
   },
@@ -7464,11 +7479,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 68,
+   "triangles": 380,
    "size": [
     0.335,
     0.211,
-    0.25
+    0.244
    ],
    "glb": "models/GH_Pot_01.glb",
    "thumb": "thumbs/GH_Pot_01.png",
@@ -7478,16 +7493,16 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Metal galv",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Black",
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Handle",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -7544,11 +7559,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 416,
    "size": [
     0.4,
     0.59,
-    0.4
+    0.39
    ],
    "glb": "models/GD_CeilingShade_01.glb",
    "thumb": "thumbs/GD_CeilingShade_01.png",
@@ -7564,7 +7579,7 @@
      "hex": "#E8D9A0"
     },
     {
-     "part": "Black",
+     "part": "Flex and rose",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -7626,11 +7641,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 388,
    "size": [
     0.18,
-    0.407,
-    0.305
+    0.404,
+    0.315
    ],
    "glb": "models/GD_DeskLamp_01.glb",
    "thumb": "thumbs/GD_DeskLamp_01.png",
@@ -7642,13 +7657,13 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Paint yellow",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -7665,11 +7680,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 796,
    "size": [
-    0.44,
+    0.442,
     1.74,
-    0.44
+    0.431
    ],
    "glb": "models/GD_FloorLamp_01.glb",
    "thumb": "thumbs/GD_FloorLamp_01.png",
@@ -7685,7 +7700,7 @@
      "hex": "#E8D9A0"
     },
     {
-     "part": "Metal dark",
+     "part": "Stand",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -7703,11 +7718,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 332,
    "size": [
     1.25,
-    0.09,
-    0.14
+    0.092,
+    0.142
    ],
    "glb": "models/GD_Fluorescent_01.glb",
    "thumb": "thumbs/GD_Fluorescent_01.png",
@@ -7718,9 +7733,19 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Fixture",
+     "part": "Main",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Tubes",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "End caps",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -7737,11 +7762,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 504,
    "size": [
-    0.12,
-    0.325,
-    0.12
+    0.119,
+    0.321,
+    0.108
    ],
    "glb": "models/GD_KeroseneLamp_01.glb",
    "thumb": "thumbs/GD_KeroseneLamp_01.png",
@@ -7752,9 +7777,14 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Metalwork",
+     "part": "Main",
      "swatch": 70,
      "hex": "#B06A3B"
+    },
+    {
+     "part": "Burner and bail",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -7816,11 +7846,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 780,
    "size": [
     1.0,
     0.35,
-    0.065
+    0.057
    ],
    "glb": "models/GD_NeonSign_01.glb",
    "thumb": "thumbs/GD_NeonSign_01.png",
@@ -7832,13 +7862,13 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Cloth red",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Board",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -8182,7 +8212,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 188,
    "size": [
     0.7,
     0.09,
@@ -8200,7 +8230,7 @@
      "hex": "#C9A43A"
     },
     {
-     "part": "Fabric red",
+     "part": "Stripes",
      "swatch": 64,
      "hex": "#9A3A38"
     }
@@ -8219,11 +8249,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 180,
+   "triangles": 604,
    "size": [
-    1.7,
+    1.697,
     2.015,
-    0.09
+    0.088
    ],
    "glb": "models/GH_Curtains_Closed_01.glb",
    "thumb": "thumbs/GH_Curtains_Closed_01.png",
@@ -8232,7 +8262,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Fabric",
+     "part": "Cloth",
      "swatch": 56,
      "hex": "#5E7F5A"
     }
@@ -8251,9 +8281,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 964,
    "size": [
-    1.7,
+    1.697,
     2.015,
     0.08
    ],
@@ -8264,7 +8294,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Fabric",
+     "part": "Cloth",
      "swatch": 56,
      "hex": "#5E7F5A"
     }
@@ -8318,11 +8348,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 12,
+   "triangles": 512,
    "size": [
-    0.5,
-    0.14,
-    0.3
+    0.501,
+    0.132,
+    0.302
    ],
    "glb": "models/GH_Pillow_01.glb",
    "thumb": "thumbs/GH_Pillow_01.png",
@@ -8350,9 +8380,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 504,
    "size": [
-    2.0,
+    2.002,
     0.022,
     1.4
    ],
@@ -8368,7 +8398,7 @@
      "hex": "#9A3A38"
     },
     {
-     "part": "Wallpaper",
+     "part": "Pattern",
      "swatch": 60,
      "hex": "#D9C9A8"
     }
@@ -8387,7 +8417,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 456,
    "size": [
     2.8,
     0.024,
@@ -8405,7 +8435,7 @@
      "hex": "#7A5A44"
     },
     {
-     "part": "Fabric mustard",
+     "part": "Mustard rings",
      "swatch": 57,
      "hex": "#C9A43A"
     }
@@ -8424,11 +8454,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 208,
+   "triangles": 476,
    "size": [
     1.6,
-    0.024,
-    1.56
+    0.022,
+    1.576
    ],
    "glb": "models/GH_Rug_03.glb",
    "thumb": "thumbs/GH_Rug_03.png",
@@ -8442,12 +8472,12 @@
      "hex": "#5E7F5A"
     },
     {
-     "part": "Cream",
+     "part": "Cream rings",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Terracotta",
+     "part": "Terracotta rings",
      "swatch": 79,
      "hex": "#C0643A"
     }
@@ -8466,10 +8496,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 396,
    "size": [
     0.8,
-    0.024,
+    0.025,
     2.4
    ],
    "glb": "models/GH_Rug_02.glb",
@@ -8484,7 +8514,7 @@
      "hex": "#56708F"
     },
     {
-     "part": "Cream",
+     "part": "Pattern",
      "swatch": 33,
      "hex": "#E9DCC0"
     }

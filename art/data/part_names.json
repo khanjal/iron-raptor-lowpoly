@@ -194,22 +194,24 @@
   "$main": "Case"
  },
  "GH_Mug_01": {
-  "$main": "Mug"
+  "horn_cream": "Band",
+  "dark_brown": "Coffee"
  },
  "GH_Plates_01": {
-  "$main": "Plates"
+  "tile_blue": "Rim lines"
  },
  "GD_Fluorescent_01": {
-  "$main": "Fixture"
+  "enamel_white": "Tubes",
+  "metal_galv": "End caps"
  },
  "GD_KeroseneLamp_01": {
-  "$main": "Metalwork"
+  "metal_dark": "Burner and bail"
  },
  "GH_Curtains_Closed_01": {
-  "$main": "Fabric"
+  "$main": "Cloth"
  },
  "GH_Curtains_Open_01": {
-  "$main": "Fabric"
+  "$main": "Cloth"
  },
  "GH_Cushion_01": {
   "horn_cream": "Piping"
@@ -765,5 +767,37 @@
  "GD_Laptop_01": {
   "screen": "Screen",
   "black": "Keys"
+ },
+ "GH_Kettle_01": {
+  "metal_dark": "Base and lid",
+  "black": "Handle"
+ },
+ "GH_Pot_01": {
+  "black": "Handle"
+ },
+ "GH_Blanket_01": {
+  "fabric_red": "Stripes"
+ },
+ "GH_Rug_01": {
+  "wallpaper": "Pattern"
+ },
+ "GH_Rug_02": {
+  "cream": "Pattern"
+ },
+ "GH_Rug_03": {
+  "cream": "Cream rings",
+  "terracotta": "Terracotta rings"
+ },
+ "GH_Rug_04": {
+  "fabric_mustard": "Mustard rings"
+ },
+ "GD_FloorLamp_01": {
+  "metal_dark": "Stand"
+ },
+ "GD_CeilingShade_01": {
+  "black": "Flex and rose"
+ },
+ "GD_NeonSign_01": {
+  "black": "Board"
  }
 }

@@ -52,11 +52,11 @@ SPECS = {
     # ----- lamps (decor.py) -----
     "TableLamp": ([light("Bulb", (0.5, 0.5, 0.8), range=5), switch("Switch", (0.6, 0.5, 0.25), ["Bulb"])], LAMP),
     "FloorLamp": ([light("Bulb", (0.5, 0.5, 0.88), range=6), switch("Switch", (0.5, 0.5, 0.7), ["Bulb"])], LAMP),
-    "DeskLamp": ([light("Bulb", (0.5, 0.3, 0.85), range=4, shape="spot"), switch("Switch", (0.5, 0.5, 0.1), ["Bulb"])], LAMP),
+    "DeskLamp": ([light("Bulb", (0.5, 0.25, 0.88), range=4, shape="spot"), switch("Switch", (0.5, 0.5, 0.1), ["Bulb"])], LAMP),
     "CeilingShade": ([light("Bulb", (0.5, 0.5, 0.3), range=6)], LAMP),
     "Fluorescent": ([light("Tube", (0.5, 0.5, 0.5), colour="cool", range=7, flicker=True), sound("Buzz", (0.5, 0.5, 0.5), "buzz", loop=True, loudness=0.1)], LAMP + ("noisy",)),
     "Chandelier": ([light("Bulbs", (0.5, 0.5, 0.36), range=8)], LAMP),
-    "KeroseneLamp": ([light("Flame", (0.5, 0.5, 0.65), colour="flame", range=4, flicker=True)], ()),
+    "KeroseneLamp": ([light("Flame", (0.5, 0.5, 0.53), colour="flame", range=4, flicker=True)], ()),
     "Candle": ([light("Flame", (0.5, 0.5, 0.95), colour="flame", range=2.5, flicker=True)], ()),
     "NeonSign": ([light("Glow", (0.5, 0.5, 0.5), colour="pink", range=5, flicker=True), sound("Buzz", (0.5, 0.5, 0.5), "neon_buzz", loop=True, loudness=0.15)], LAMP + ("noisy",)),
     "LightSwitch": ([switch("Toggle", (0.5, 0.5, 0.5), ["room_lights"], by=("human", "alien", "shadow_entity"))], ("power",)),

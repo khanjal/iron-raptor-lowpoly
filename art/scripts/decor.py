@@ -42,64 +42,6 @@ def table_lamp():
     return p
 
 
-@piece("lamps", "FloorLamp")
-def floor_lamp():
-    p = Prop("GD_FloorLamp_01")
-    p.cyl("metal_dark", (0, 0, 0.02), 0.17, 0.04, n=8)
-    p.cyl("metal_dark", (0, 0, 0.8), 0.02, 1.5, n=6)
-    p.cyl("lamp_shade", (0, 0, 1.6), 0.22, 0.28, n=8, top_radius=0.13)
-    return p
-
-
-@piece("lamps", "DeskLamp")
-def desk_lamp():
-    p = Prop("GD_DeskLamp_01")
-    p.cyl("metal_dark", (0, 0, 0.015), 0.09, 0.03, n=8)
-    p.box("metal_dark", (0, 0.02, 0.2), (0.02, 0.02, 0.34), rot=(15, 0, 0))
-    p.box("metal_dark", (0, -0.08, 0.37), (0.02, 0.2, 0.02), rot=(-15, 0, 0))
-    p.cyl("paint_yellow", (0, -0.17, 0.35), 0.06, 0.1, n=8, top_radius=0.03, rot=(20, 0, 0))
-    return p
-
-
-@piece("lamps", "CeilingShade")
-def ceiling_shade():                       # hangs from the origin at the ceiling
-    p = Prop("GD_CeilingShade_01")
-    p.cyl("black", (0, 0, -0.2), 0.008, 0.4, n=4)
-    p.cyl("lamp_shade", (0, 0, -0.5), 0.2, 0.18, n=8, top_radius=0.06)
-    p.cyl("glow_cyan", (0, 0, -0.56), 0.04, 0.06, n=6)
-    return p
-
-
-@piece("lamps", "Fluorescent")
-def fluorescent():                         # a ceiling fixture, origin at the ceiling
-    p = Prop("GD_Fluorescent_01")
-    p.box("metal_dark", (0, 0, -0.04), (1.25, 0.14, 0.06))
-    p.box("glow_cyan", (0, 0, -0.085), (1.2, 0.06, 0.03))
-    return p
-
-
-@piece("lamps", "KeroseneLamp")
-def kerosene_lamp():
-    p = Prop("GD_KeroseneLamp_01")
-    p.cyl("copper", (0, 0, 0.05), 0.06, 0.1, n=8)
-    p.cyl("clear_glass", (0, 0, 0.18), 0.045, 0.16, n=8)
-    p.cyl("glow_cyan", (0, 0, 0.16), 0.02, 0.08, n=6)
-    p.cyl("copper", (0, 0, 0.27), 0.03, 0.03, n=6)
-    p.box("copper", (0, 0, 0.32), (0.01, 0.1, 0.06), rot=(0, 90, 0))
-    return p
-
-
-@piece("lamps", "NeonSign")
-def neon_sign():
-    p = Prop("GD_NeonSign_01")
-    p.box("black", (0, 0.02, 0.0), (1.0, 0.04, 0.35))
-    p.box("glow_cyan", (0, -0.01, 0.1), (0.8, 0.03, 0.05))
-    p.box("cloth_red", (0, -0.01, -0.06), (0.6, 0.03, 0.05))
-    p.box("cloth_red", (-0.4, -0.01, 0.02), (0.04, 0.03, 0.22))
-    p.box("cloth_red", (0.4, -0.01, 0.02), (0.04, 0.03, 0.22))
-    return p
-
-
 # ===== Electronics (GE-) =======================================================================================
 @piece("electronics", "TV_Flat")
 def tv_flat():

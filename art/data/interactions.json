@@ -516,8 +516,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.1237,
-      0.3462
+      -0.1425,
+      0.3559
      ],
      "colour": "warm",
      "range": 4,
@@ -530,8 +530,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0626,
-      0.0407
+      -0.0637,
+      0.0404
      ],
      "controls": [
       "Bulb"
@@ -841,7 +841,7 @@
      "position": [
       0.0,
       0.0,
-      -0.055
+      -0.046
      ],
      "colour": "cool",
      "range": 7,
@@ -855,7 +855,7 @@
      "position": [
       0.0,
       0.0,
-      -0.055
+      -0.046
      ],
      "event": "buzz",
      "loop": true,
@@ -1149,7 +1149,7 @@
      "position": [
       0.0,
       0.0,
-      0.2112
+      0.1701
      ],
      "colour": "flame",
      "range": 4,
@@ -1670,7 +1670,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.0075,
+      0.0113,
       0.0
      ],
      "colour": "pink",
@@ -1684,7 +1684,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0075,
+      0.0113,
       0.0
      ],
      "event": "neon_buzz",

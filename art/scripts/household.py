@@ -20,7 +20,9 @@ import props_lib
 for _m in (common, props_lib):
     importlib.reload(_m)
 Prop = props_lib.Prop
-from decor_shapes import blob, tube  # noqa: E402
+from mathutils import Vector  # noqa: E402
+from props_lib import lathe  # noqa: E402
+from decor_shapes import blob, block, flat, oval, post, shell, side_prism, tube, turned  # noqa: E402
 
 PIECES = {}
 
@@ -624,36 +626,57 @@ def toaster():
 
 @piece("kitchen", "Kettle")
 def kettle():
+    """A whistling stovetop kettle: a squat steel dome, a curved spout with a whistle, an arched black handle."""
     p = Prop("GH_Kettle_01")
-    p.cyl("metal_galv", (0, 0, 0.1), 0.1, 0.2, n=8, top_radius=0.07)
-    p.box("metal_dark", (0.1, 0, 0.17), (0.04, 0.03, 0.12), rot=(0, -20, 0))
-    p.cyl("metal_galv", (-0.115, 0, 0.14), 0.02, 0.1, n=4, rot=(0, 40, 0))
-    p.cyl("black", (0, 0, 0.215), 0.03, 0.03, n=6)
+    lathe(p, "metal_dark", [(0.0, 0.082), (0.012, 0.090)], n=12)
+    lathe(p, "metal_galv", [(0.010, 0.096), (0.060, 0.100), (0.110, 0.084), (0.140, 0.058), (0.150, 0.040)], n=12)
+    lathe(p, "metal_dark", [(0.146, 0.046), (0.160, 0.040)], n=12)
+    blob(p, "black", (0, 0, 0.170), (0.017, 0.017, 0.014), n=8, rings=2)
+    tube(p, "metal_galv", [(-0.075, 0, 0.070), (-0.118, 0, 0.095), (-0.135, 0, 0.140), (-0.150, 0, 0.156)], [0.026, 0.017, 0.012, 0.010], n=7)
+    tube(p, "black", [(-0.146, 0, 0.153), (-0.156, 0, 0.162)], 0.013, n=7)
+    for x in (-0.068, 0.068):
+        post(p, "metal_dark", (x, 0, 0.120), (x, 0, 0.170), 0.008, 0.008)
+    tube(p, "black", [(-0.068, 0, 0.165), (-0.050, 0, 0.212), (-0.020, 0, 0.224), (0.020, 0, 0.224), (0.050, 0, 0.212), (0.068, 0, 0.165)], 0.009, n=6)
+    tube(p, "black", [(0.085, 0, 0.105), (0.125, 0, 0.096), (0.132, 0, 0.060), (0.094, 0, 0.044)], 0.0075, n=5)
     return p
 
 
 @piece("kitchen", "Pot")
 def pot():
+    """A saucepan with a lid and a long black handle."""
     p = Prop("GH_Pot_01")
-    p.cyl("metal_dark", (0, 0, 0.1), 0.12, 0.2, n=8)
-    p.cyl("metal_galv", (0, 0, 0.205), 0.125, 0.012, n=8)
-    p.box("black", (0.16, 0, 0.17), (0.1, 0.03, 0.02))
+    lathe(p, "metal_dark", [(0.0, 0.108), (0.012, 0.118), (0.140, 0.120)], n=14)
+    lathe(p, "metal_galv", [(0.136, 0.125), (0.152, 0.125)], n=14)
+    lathe(p, "metal_galv", [(0.150, 0.116), (0.170, 0.095), (0.182, 0.045), (0.184, 0.012)], n=14)
+    post(p, "metal_galv", (0, 0, 0.180), (0, 0, 0.194), 0.010, 0.010)
+    lathe(p, "black", [(0.192, 0.018), (0.204, 0.030), (0.211, 0.022)], n=10)
+    tube(p, "metal_galv", [(0.112, 0, 0.120), (0.140, 0, 0.130)], 0.014, n=6)
+    tube(p, "black", [(0.134, 0, 0.128), (0.170, 0, 0.140), (0.209, 0, 0.142)], [0.012, 0.015, 0.013], n=8)
     return p
 
 
 @piece("kitchen", "Plates")
 def plates():
+    """A stack of five plates with raised blue-lined rims."""
     p = Prop("GH_Plates_01")
     for k in range(5):
-        p.cyl("porcelain", (0, 0, 0.012 + k * 0.016), 0.11, 0.014, n=10)
+        z = k * 0.0165
+        lathe(p, "porcelain", [(z, 0.064), (z + 0.012, 0.106), (z + 0.017, 0.110)], n=14)
+    shell(p, "porcelain", [(0.081, 0.110), (0.086, 0.110), (0.086, 0.094), (0.081, 0.090)], n=14)
+    shell(p, "tile_blue", [(0.0855, 0.106), (0.0875, 0.106), (0.0875, 0.099), (0.0855, 0.099)], n=14)
+    shell(p, "tile_blue", [(0.0825, 0.054), (0.0845, 0.054), (0.0845, 0.046), (0.0825, 0.046)], n=14)
     return p
 
 
 @piece("kitchen", "Mug")
 def mug():
+    """A red mug of coffee with a round handle and a cream band."""
     p = Prop("GH_Mug_01")
-    p.cyl("cloth_red", (0, 0, 0.05), 0.04, 0.1, n=8)
-    p.box("cloth_red", (0.055, 0, 0.06), (0.03, 0.012, 0.06))
+    lathe(p, "cloth_red", [(0.0, 0.033), (0.006, 0.040)], n=12)
+    shell(p, "cloth_red", [(0.005, 0.040), (0.100, 0.040), (0.100, 0.034), (0.005, 0.034)], n=12)
+    lathe(p, "dark_brown", [(0.004, 0.035), (0.086, 0.035)], n=12)
+    shell(p, "horn_cream", [(0.030, 0.0412), (0.044, 0.0412), (0.044, 0.038), (0.030, 0.038)], n=12)
+    tube(p, "cloth_red", [(0.037, 0, 0.082), (0.060, 0, 0.076), (0.064, 0, 0.052), (0.056, 0, 0.032), (0.037, 0, 0.024)], 0.0065, n=6)
     return p
 
 
@@ -730,43 +753,67 @@ def towel_rail():
 
 
 # ===== Soft furnishings (GH-07) ================================================================================
+def _layers(p, colours, shapes, top=0.022):
+    """Rug layers from the floor up, each a flat shape standing a little above the one under it."""
+    step = top / (len(shapes) + 1)
+    for k, (colour, shape) in enumerate(zip(colours, shapes)):
+        flat(p, colour, shape, 0.0 if k == 0 else step * k, step * (k + 2))
+
+
+def _box2(w, d):
+    return turned(0, 0, w, d)
+
+
+def _fringe(p, width, y, count):
+    for s in (-1, 1):
+        for k in range(count):
+            x = -width / 2 + width * (k + 0.5) / count
+            p.box("horn_cream", (x, s * y, 0.004), (width / count * 0.55, 0.070, 0.008))
+
+
 @piece("soft", "Rug")
 def rug():
+    """A red patterned rug: a cream border line, a diamond medallion, corner pieces and a fringe."""
     p = Prop("GH_Rug_01")
-    p.box("fabric_red", (0, 0, 0.008), (2.0, 1.4, 0.016))
-    p.box("wallpaper", (0, 0, 0.018), (1.7, 1.1, 0.004))
-    p.box("fabric_red", (0, 0, 0.02), (1.4, 0.8, 0.004))
+    red, pale = "fabric_red", "wallpaper"
+    _layers(p, (red, pale, red, pale, red, pale), (_box2(1.88, 1.40), _box2(1.66, 1.18), _box2(1.54, 1.06), oval(0, 0, 0.56, 0.40, 4),
+                                                   oval(0, 0, 0.38, 0.27, 4), oval(0, 0, 0.15, 0.11, 8)))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            flat(p, pale, [(sx * 0.73, sy * 0.49), (sx * 0.49, sy * 0.49), (sx * 0.73, sy * 0.29)], 0.009, 0.0140)
+    for s in (-1, 1):
+        for k in range(16):
+            p.box("horn_cream", (s * 0.970, -0.66 + 0.088 * k, 0.003), (0.062, 0.044, 0.006))
     return p
 
 
 @piece("soft", "Rug_Runner")
 def rug_runner():
-    p = Prop("GH_Rug_02")                                                           # a hall runner: blue with a cream border, 0.8 x 2.4 m
-    p.box("fabric_blue", (0, 0, 0.008), (0.8, 2.4, 0.016))
-    p.box("cream", (0, 0, 0.018), (0.68, 2.28, 0.004))
-    p.box("fabric_blue", (0, 0, 0.02), (0.5, 2.1, 0.004))
-    for y in (-0.8, 0.0, 0.8):
-        p.box("fabric_mustard", (0, y, 0.022), (0.3, 0.12, 0.004))
+    """A long blue hall runner: a cream border, three diamonds, fringed ends."""
+    p = Prop("GH_Rug_02")
+    _layers(p, ("fabric_blue", "cream", "fabric_blue"), (_box2(0.80, 2.26), _box2(0.64, 2.10), _box2(0.52, 1.98)))
+    for y in (-0.64, 0.0, 0.64):
+        flat(p, "cream", oval(0, y, 0.20, 0.27, 4), 0.014, 0.0232)
+        flat(p, "fabric_mustard", oval(0, y, 0.09, 0.13, 4), 0.020, 0.0246)
+    _fringe(p, 0.80, 1.165, 12)
     return p
 
 
 @piece("soft", "Rug_Round")
 def rug_round():
-    p = Prop("GH_Rug_03")                                                           # a round braided rug, 1.6 m across
-    p.cyl("fabric_green", (0, 0, 0.008), 0.8, 0.016, n=14)
-    p.cyl("cream", (0, 0, 0.018), 0.65, 0.004, n=14)
-    p.cyl("terracotta", (0, 0, 0.02), 0.5, 0.004, n=14)
-    p.cyl("cream", (0, 0, 0.022), 0.2, 0.004, n=14)
+    """A round braided rug: rings of green, cream and terracotta."""
+    p = Prop("GH_Rug_03")
+    colours = ("fabric_green", "cream", "fabric_green", "terracotta", "cream", "fabric_green", "terracotta")
+    _layers(p, colours, [oval(0, 0, r, r, 18) for r in (0.80, 0.68, 0.60, 0.48, 0.34, 0.26, 0.12)])
     return p
 
 
 @piece("soft", "Rug_Oval")
 def rug_oval():
-    p = Prop("GH_Rug_04")                                                           # a big plain living-room carpet in mustard and brown, 2.8 x 1.9 m
-    p.box("fabric_brown", (0, 0, 0.008), (2.8, 1.9, 0.016))
-    p.box("fabric_mustard", (0, 0, 0.018), (2.5, 1.6, 0.004))
-    p.box("fabric_brown", (0, 0, 0.02), (2.2, 1.3, 0.004))
-    p.box("fabric_mustard", (0, 0, 0.022), (1.9, 1.0, 0.004))
+    """A big oval braided carpet in brown and mustard rings."""
+    p = Prop("GH_Rug_04")
+    colours = ("fabric_brown", "fabric_mustard", "fabric_brown", "fabric_mustard", "fabric_brown", "fabric_mustard")
+    _layers(p, colours, [oval(0, 0, rx, rz, 20) for rx, rz in ((1.40, 0.95), (1.22, 0.79), (1.10, 0.68), (0.86, 0.49), (0.70, 0.36), (0.40, 0.17))], 0.024)
     return p
 
 
@@ -814,61 +861,95 @@ def jar_shelf():
     return p
 
 
+def _drape(p, x0, x1, folds, shape):
+    """A pleated cloth hanging between x0 and x1: `shape` is (height, centre x, half width, depth) from the floor up."""
+    steps = folds * 4
+    loops = []
+    for z, cx, half, depth in shape:
+        front = [(cx - half + 2 * half * k / steps, depth * math.sin(math.pi / 2 * k), z) for k in range(steps + 1)]
+        loops.append(front + [(x, y + 0.012, z) for x, y, z in reversed(front)])
+    p.loft_rings("fabric_green", [[Vector(v) for v in loop] for loop in loops])
+
+
+def _rod(p):
+    tube(p, "wood_dark", [(-0.835, 0.012, 2.0), (0.835, 0.012, 2.0)], 0.013, n=6)
+    for x in (-0.835, 0.835):
+        blob(p, "wood_dark", (x, 0.012, 2.0), (0.015, 0.015, 0.015), n=6, rings=2)
+
+
 @piece("soft", "Curtains_Open")
 def curtains_open():
+    """Two curtains drawn back to the sides, each gathered by a mustard tie."""
     p = Prop("GH_Curtains_Open_01")
-    p.cyl("wood_dark", (0, 0, 2.0), 0.015, 1.7, n=4, axis="x")
     for s in (-1, 1):
-        for k in range(4):
-            p.box("fabric_green", (s * (0.6 + k * 0.05) , 0, 1.0), (0.08, 0.06 + (k % 2) * 0.02, 2.0), taper=1.0)
+        shape = [(z, s * cx, half, depth) for z, cx, half, depth in
+                 ((0.0, 0.640, 0.190, 0.034), (0.50, 0.690, 0.140, 0.030), (0.92, 0.730, 0.070, 0.022), (1.45, 0.660, 0.170, 0.030), (1.995, 0.620, 0.210, 0.026))]
+        _drape(p, -0.85, 0.85, 4, shape)
+        block(p, "fabric_mustard", (s * 0.730, 0.006), (0.175, 0.078), 0.030, 0.885, 0.955)
+    _rod(p)
     return p
 
 
 @piece("soft", "Curtains_Closed")
 def curtains_closed():
+    """Two curtains drawn shut in deep even pleats."""
     p = Prop("GH_Curtains_Closed_01")
-    p.cyl("wood_dark", (0, 0, 2.0), 0.015, 1.7, n=4, axis="x")
-    for k in range(14):
-        p.box("fabric_green", (-0.78 + k * 0.12, (k % 2) * 0.04, 1.0), (0.12, 0.05, 2.0))
+    for s in (-1, 1):
+        shape = [(z, s * 0.418, half, depth) for z, half, depth in ((0.0, 0.416, 0.038), (0.9, 0.405, 0.034), (1.995, 0.414, 0.022))]
+        _drape(p, -0.85, 0.85, 5, shape)
+    _rod(p)
     return p
 
 
 @piece("soft", "Pillow")
 def pillow():
+    """A plump bed pillow with a dent where a head lay and a flat hem all round."""
     p = Prop("GH_Pillow_01")
-    p.box("linen", (0, 0, 0.07), (0.5, 0.3, 0.14), taper=0.85)
+    edge = _puffed(p, "linen", (0.247, 0.147), 0.078, 0.058, 0.062, pinch=0.070, dent=0.022, power=0.34)
+    tube(p, "linen", edge, 0.0045, n=4, cap=False)
     return p
 
 
 @piece("soft", "Blanket")
 def blanket():
+    """A blanket folded in three, the round folds at the front, two red stripes over the top."""
     p = Prop("GH_Blanket_01")
-    p.box("fabric_mustard", (0, 0, 0.04), (0.7, 0.5, 0.08))
-    p.box("fabric_red", (0, 0, 0.085), (0.7, 0.5, 0.01))
+    layer = [(-0.228, 0.0), (0.243, 0.0), (0.250, 0.008), (0.243, 0.018), (-0.228, 0.018), (-0.245, 0.028), (-0.228, 0.0)]
+    for k in range(3):
+        z = 0.029 * k
+        fold = [(y, z + dz) for y, dz in ((-0.225, 0.0), (0.240, 0.0), (0.250, 0.012), (0.240, 0.029), (-0.225, 0.029), (-0.250, 0.0145))]
+        side_prism(p, "fabric_mustard", fold, 0.350 - 0.006 * k, 0.010)
+    for x in (-0.200, 0.200):
+        band = [(y, 0.076 + dz) for y, dz in ((-0.222, 0.0), (0.232, 0.0), (0.232, 0.014), (-0.222, 0.014))]
+        side_prism(p, "fabric_red", band, 0.035, 0.002, cx=x)
     return p
+
+
+def _puffed(p, colour, half, top, bottom, mid, pinch=0.0, n=8, dent=0.0, power=0.42):
+    """A stuffed case: two bulging sheets sewn round their edge at height mid, its sides pulled in by `pinch`. Returns the point function."""
+    def point(i, j, side):
+        u, v = math.sin(math.pi / 2 * (2 * i / n - 1)), math.sin(math.pi / 2 * (2 * j / n - 1))    # closer rows at the edges: a round shoulder
+        x = half[0] * u * (1 - pinch * (1 - v * v))
+        y = half[1] * v * (1 - pinch * (1 - u * u))
+        puff = max((1 - u * u) * (1 - v * v), 0.0) ** power
+        if side < 0:
+            return (x, y, mid - bottom * puff)
+        hollow = dent if (i, j) == (n // 2, n // 2) else 0.0
+        return (x, y, mid + top * puff - hollow)
+
+    for side in (1, -1):
+        p.quads(colour, [[point(i, j, side) for i in range(n + 1)] for j in range(n + 1)], facing=(0, 0, side))
+    edge = [point(i, 0, 1) for i in range(n)] + [point(n, j, 1) for j in range(n)]
+    return edge + [point(n - i, n, 1) for i in range(n)] + [point(0, n - j, 1) for j in range(n + 1)]
 
 
 @piece("soft", "Cushion")
 def cushion():
     """A scatter cushion: pinched corners, pulled-in sides, a puffed buttoned middle, cream piping."""
     p = Prop("GH_Cushion_01")
-    cover, trim = "fabric_mustard", "horn_cream"
-    n, half, mid = 8, 0.194, 0.076
-
-    def point(i, j, side):
-        u, v = math.sin(math.pi / 2 * (2 * i / n - 1)), math.sin(math.pi / 2 * (2 * j / n - 1))    # closer rows at the edges: a round shoulder
-        x = half * u * (1 - 0.110 * (1 - v * v))
-        y = half * v * (1 - 0.110 * (1 - u * u))
-        puff = max((1 - u * u) * (1 - v * v), 0.0) ** 0.42
-        dent = 0.016 if (i, j) == (n // 2, n // 2) else 0.0
-        return (x, y, mid + side * (0.086 if side > 0 else 0.056) * puff - (dent if side > 0 else 0.0))
-
-    for side in (1, -1):
-        p.quads(cover, [[point(i, j, side) for i in range(n + 1)] for j in range(n + 1)], facing=(0, 0, side))
-    edge = [point(i, 0, 1) for i in range(n)] + [point(n, j, 1) for j in range(n)]
-    edge += [point(n - i, n, 1) for i in range(n)] + [point(0, n - j, 1) for j in range(n + 1)]
-    tube(p, trim, edge, 0.0058, n=4, cap=False)
-    blob(p, trim, (0, 0, 0.146), (0.022, 0.022, 0.010), n=8, rings=1)
+    edge = _puffed(p, "fabric_mustard", (0.194, 0.194), 0.086, 0.056, 0.076, pinch=0.110, dent=0.016)
+    tube(p, "horn_cream", edge, 0.0058, n=4, cap=False)
+    blob(p, "horn_cream", (0, 0, 0.146), (0.022, 0.022, 0.010), n=8, rings=1)
     return p
 
 
