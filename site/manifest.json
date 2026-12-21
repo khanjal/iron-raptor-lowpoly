@@ -484,11 +484,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1936,
+   "triangles": 2156,
    "size": [
     0.397,
-    1.196,
-    1.375
+    1.214,
+    1.347
    ],
    "glb": "models/GN_Goat_faceted_01.glb",
    "thumb": "thumbs/GN_Goat_faceted_01.png",
@@ -505,7 +505,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Sides, blaze and beard",
+     "part": "Sides, stripes, muzzle and beard",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -578,11 +578,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1572,
+   "triangles": 1892,
    "size": [
     0.617,
     2.23,
-    2.69
+    2.691
    ],
    "glb": "models/GN_Horse_faceted_01.glb",
    "thumb": "thumbs/GN_Horse_faceted_01.png",
@@ -599,7 +599,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Mane, tail, legs and muzzle",
+     "part": "Mane, tail and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -619,11 +619,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1588,
+   "triangles": 1788,
    "size": [
     0.641,
-    0.88,
-    1.844
+    0.91,
+    1.818
    ],
    "glb": "models/GN_Pig_faceted_01.glb",
    "thumb": "thumbs/GN_Pig_faceted_01.png",

@@ -561,6 +561,9 @@ def _hide(p, d, coat):
 
 
 def _fine_head(p, d, coat):
+    if "net" in d:
+        return d["net"].skin(p, coat["head"], coat["head_caps"])
+
     def build(bm):
         rings = list(d["head"])
         if d["mouth"] == "jaw":                                            # the upper lip ends above the lower jaw
@@ -622,12 +625,14 @@ def _extras(p, d, coat):
     """The parts beside the body, the head, the legs and the tail."""
     def extras(ctx):
         head, neck = d["head"], d["neck"]
-        tree = head_tree(head)
+        net = d.get("net")                                                # a head with a skin of its own (farm_heads.py): its ears are among its own parts
+        tree = net.tree() if net else head_tree(head)
         if "hide" not in d:
             make_neck(ctx, p, neck, coat["neck"])
         if d.get("mane"):
             make_mane(ctx, p, neck, *d["mane"], coat["neck"][0])
-        make_ears(ctx, p, d["ears"], coat["ears"], d.get("ear_inner"), d.get("ears_right"), coat.get("ears_right"))
+        if not net:
+            make_ears(ctx, p, d["ears"], coat["ears"], d.get("ear_inner"), d.get("ears_right"), coat.get("ears_right"))
         make_eyes(ctx, p, tree, d["eyes"])
         if d.get("nose"):
             make_nose(ctx, p, head[-1], *d["nose"])
@@ -644,7 +649,7 @@ def _shapes(p, d, coat):
     tail = _lofted(p, coat, "tail", lambda: round_path(d["tail"]))
     if FINE:
         return {"body": _hide(p, d, coat) if "hide" in d else _fine_body(p, d, coat), "head": _fine_head(p, d, coat), "leg": _fine_leg(p, d, coat), "tail": tail}
-    return {"body": _hide(p, d, coat) if "hide" in d else _lofted(p, coat, "body", lambda: [points(r) for r in d["body"]]), "head": _lofted(p, coat, "head", lambda: [points(r) for r in d["head"]]),
+    return {"body": _hide(p, d, coat) if "hide" in d else _lofted(p, coat, "body", lambda: [points(r) for r in d["body"]]), "head": _fine_head(p, d, coat) if "net" in d else _lofted(p, coat, "head", lambda: [points(r) for r in d["head"]]),
             "leg": _plain_leg(p, d, coat), "tail": tail}
 
 
