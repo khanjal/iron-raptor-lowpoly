@@ -728,14 +728,14 @@
   "dark_brown": "Hooves"
  },
  "GN_Horse_faceted_01": {
-  "black": "Mane, tail, legs and muzzle"
+  "black": "Mane, tail and legs"
  },
  "GN_Sheep_faceted_01": {
   "black": "Face, ears and legs",
   "dark_brown": "Hooves"
  },
  "GN_Goat_faceted_01": {
-  "paint_white": "Sides, blaze and beard",
+  "paint_white": "Sides, stripes, muzzle and beard",
   "dark_brown": "Hooves",
   "horn_cream": "Horns"
  }

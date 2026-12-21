@@ -1,6 +1,6 @@
 # Refresh plan: every model in the library
 
-Status: **proposed 2026-12-21.** The style is settled (the finer cats and dogs) and step 2, the farm and wild animals, is approved and under way: the cow, the fox, the horse, the sheep, the pig and the goat are done. Nothing after step 2 is started or approved. It covers all 504 models in `site/manifest.json`. What good low-poly work does, and the weakest models of each category, are in [style-comparison.md](style-comparison.md) (October); this is the order, the size of each step and the rules. The levels below come from the 256 px thumbnails looked at again on 2026-12-21, not from opening each model.
+Status: **proposed 2026-12-21.** The style is settled (the finer cats and dogs) and step 2, the farm and wild animals, is approved and under way: the cow, the fox, the horse, the sheep, the pig and the goat are done. Later the same day the owner approved a fresh take on every model: each group is drawn anew from the real thing, not refined from its old measurements, and that new version is the base for later changes. Trials of a few models come first in each group. It covers all 504 models in `site/manifest.json`. What good low-poly work does, and the weakest models of each category, are in [style-comparison.md](style-comparison.md) (October); this is the order, the size of each step and the rules. The levels below come from the 256 px thumbnails looked at again on 2026-12-21, not from opening each model.
 
 ## Rules for every batch
 
@@ -88,3 +88,7 @@ A budget is a ceiling, not a target: a simple shape stays under it. The insects 
 1. The order above, and whether any category should move up.
 2. Whether small props may grow this much. A scene has hundreds of them, so they matter more to speed than the animals do (#145).
 3. Whether the existing look may change for people who already use the models. The alternative is to publish the refresh as `_02` files beside the old ones, which doubles the library.
+
+## Food varieties (2026-12-21)
+
+Varieties are colour presets on one model where only the colour differs (grapes, icing, cereal flavours, apples, onions), and shown one at a time as options where a part differs (trial: donut topping, grape bunch, open or closed cereal box). New models, approved by the owner, once the existing foods are redrawn: filled donut, long john, twist, cruller, donut holes and a box of twelve; a bowl of cereal, loose cereal pieces and a cereal bag. Then, also approved: cut apple, orange, lemon and a watermelon slice, a bell pepper and a chili pepper, a croissant and a chocolate croissant. Not approved yet: pineapple, bagel, muffin, cheese wheel, pizza slice, whole pizza, six-pack.
