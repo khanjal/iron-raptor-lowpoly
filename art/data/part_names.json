@@ -185,13 +185,11 @@
   "$main": "Bin"
  },
  "GD_ComputerTower_01": {
-  "$main": "Case"
- },
- "GD_MobilePhone_01": {
-  "$main": "Body"
+  "metal_dark": "Slots and vents"
  },
  "GD_Radio_CB_01": {
-  "$main": "Case"
+  "metal_dark": "Face and leads",
+  "metal_galv": "Knobs"
  },
  "GH_Mug_01": {
   "horn_cream": "Band",
@@ -559,7 +557,7 @@
   "metal_dark": "Lamp shade"
  },
  "GE_LandlinePhone_01": {
-  "metal_galv": "Dial"
+  "metal_galv": "Keys"
  },
  "GL_UtilityPole_01": {
   "wood_dark": "Crossarms, butt and cap",
@@ -799,5 +797,54 @@
  },
  "GD_NeonSign_01": {
   "black": "Board"
+ },
+ "GD_Radio_Handheld_01": {
+  "fabric_grey": "Screen, slats and keys"
+ },
+ "GD_RotaryPhone_01": {
+  "paint_white": "Dial"
+ },
+ "GD_SecurityCamera_01": {
+  "metal_dark": "Arm and lens ring"
+ },
+ "GD_LightSwitch_01": {
+  "fabric_grey": "Screws and slot"
+ },
+ "GD_Keyboard_01": {
+  "black": "Keys"
+ },
+ "GD_Intercom_01": {
+  "fabric_grey": "Speaker face",
+  "cloth_red": "Call button"
+ },
+ "GO_Workstation_01": {
+  "screen": "Screen",
+  "office_dark": "Stand",
+  "office_grey": "Keyboard and mouse"
+ },
+ "GO_Phone_01": {
+  "black": "Handset",
+  "office_grey": "Keys",
+  "screen": "Screen"
+ },
+ "GD_BookStack_01": {
+  "book_red": "Second book",
+  "fabric_brown": "Third book",
+  "book_green": "Top book",
+  "paper": "Pages"
+ },
+ "GD_OpenBook_01": {
+  "metal_dark": "Print",
+  "tile_blue": "Picture"
+ },
+ "GD_Newspaper_01": {
+  "black": "Masthead",
+  "fabric_grey": "Print"
+ },
+ "GD_MailPile_01": {
+  "paper": "Letter",
+  "paint_white": "Top letter",
+  "wallpaper": "Flaps",
+  "metal_dark": "Addresses"
  }
 }

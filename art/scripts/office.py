@@ -24,6 +24,7 @@ Prop = props_lib.Prop
 stack_fronts, front_rail = props_lib.stack_fronts, props_lib.front_rail
 SINK = props_lib.SINK
 rod, lathe, ball = props_lib.rod, props_lib.lathe, props_lib.ball
+from decor_shapes import blob, block, post, prism, side_prism, slab, tube, turned  # noqa: E402
 
 PIECES = {}
 
@@ -418,33 +419,46 @@ def wastebasket():
 # ===== Desktop ==================================================================================================
 @piece("desktop", "Workstation")
 def workstation():
-    """A flat monitor on a stand, a keyboard and a mouse."""
+    """A flat monitor showing a window with a title bar, a keyboard with rows of keys and a mouse."""
     p = Prop("GO_Workstation_01")
-    p.cyl("office_dark", (0, 0.1, 0.01), 0.1, 0.02, n=8)
-    p.box("office_dark", (0, 0.1, 0.12), (0.05, 0.03, 0.2))
-    p.box("black", (0, 0.1, 0.34), (0.56, 0.04, 0.34))
-    p.box("screen", (0, 0.078, 0.34), (0.52, 0.004, 0.3))
-    p.box("glow_cyan", (-0.17, 0.0755, 0.38), (0.12, 0.002, 0.02))
-    p.box("office_grey", (0, -0.2, 0.012), (0.44, 0.14, 0.024), taper=0.97)
-    for k in range(3):
-        p.box("office_dark", (0, -0.2 + (k - 1) * 0.04, 0.0245), (0.4, 0.028, 0.002))
-    p.box("office_grey", (0.32, -0.2, 0.014), (0.06, 0.1, 0.028), taper=0.9)
+    block(p, "office_dark", (0, 0.090), (0.240, 0.190), 0.060, 0.0, 0.018)
+    side_prism(p, "office_dark", [(0.110, 0.014), (0.095, 0.200), (0.130, 0.200), (0.152, 0.014)], 0.032, 0.006)
+    slab(p, "black", (0, 0.340), (0.560, 0.340), 0.016, 0.074, 0.112, 0.006, steps=1)
+    slab(p, "black", (0, 0.335), (0.300, 0.200), 0.040, 0.106, 0.140, 0.012, steps=1)
+    prism(p, "screen", turned(0, 0.345, 0.520, 0.296), 0.069, 0.078)
+    p.box("office_grey", (-0.070, 0.0690, 0.420), (0.280, 0.004, 0.026))
+    for k, wide in enumerate((0.200, 0.240, 0.160)):
+        p.box("office_grey", (-0.110 + wide / 2 - 0.040, 0.0690, 0.370 - 0.040 * k), (wide, 0.004, 0.012))
+    p.box("glow_green", (0.250, 0.073, 0.182), (0.016, 0.004, 0.008))
+    side_prism(p, "office_grey", [(-0.270, 0.0), (-0.270, 0.012), (-0.130, 0.022), (-0.130, 0.0)], 0.220, 0.006, cx=-0.050)
+    for r in range(4):
+        for c in range(11):
+            y = -0.250 + 0.031 * r
+            p.box("black", (-0.238 + 0.0376 * c, y, 0.0162 + 0.071 * (y + 0.250)), (0.029, 0.023, 0.006), rot=(4.1, 0, 0))
+    blob(p, "office_grey", (0.315, -0.190, 0.019), (0.035, 0.056, 0.019), n=10, rings=2)
+    p.box("office_dark", (0.315, -0.225, 0.0325), (0.008, 0.028, 0.006))
     return p
 
 
 @piece("desktop", "Phone")
 def phone():
-    """A desk telephone with its handset on the cradle and a keypad."""
+    """An office telephone: handset down the left, a tilted screen, a keypad and a column of lit line keys."""
     p = Prop("GO_Phone_01")
-    p.box("office_dark", (0, 0, 0.025), (0.2, 0.22, 0.05), taper=0.92)
-    p.box("black", (0, -0.05, 0.052), (0.12, 0.1, 0.004), rot=(-12, 0, 0))
-    for r in range(3):
-        p.box("office_grey", (0, -0.075 + r * 0.03, 0.056), (0.1, 0.014, 0.004), rot=(-12, 0, 0))
-    for s in (-1, 1):
-        p.box("office_dark", (s * 0.075, 0.07, 0.075), (0.03, 0.05, 0.05))             # the cradle's two posts
-        p.box("black", (s * 0.095, 0.07, 0.125), (0.05, 0.075, 0.05))                   # earpiece and mouthpiece
-    p.box("black", (0, 0.07, 0.145), (0.2, 0.05, 0.03))                                 # the handset
-    p.box("glow_green", (0.075, -0.09, 0.052), (0.01, 0.01, 0.004))
+    side_prism(p, "office_dark", [(-0.110, 0.0), (-0.110, 0.028), (0.104, 0.082), (0.110, 0.0)], 0.118, 0.010)
+    for r in range(4):
+        for c in range(3):
+            y = -0.080 + 0.028 * r
+            p.box("office_grey", (-0.012 + 0.030 * c, y, 0.0375 + 0.252 * (y + 0.080)), (0.021, 0.019, 0.007), rot=(14, 0, 0))
+    side_prism(p, "office_grey", [(0.030, 0.050), (0.052, 0.148), (0.066, 0.146), (0.052, 0.050)], 0.062, 0.004, cx=0.034)
+    side_prism(p, "screen", [(0.0385, 0.094), (0.0475, 0.136), (0.0520, 0.135), (0.0430, 0.093)], 0.050, 0.001, cx=0.034)
+    for k in range(3):
+        y = -0.070 + 0.032 * k
+        p.box("glow_green", (0.096, y, 0.0395 + 0.252 * (y + 0.080)), (0.018, 0.012, 0.007), rot=(14, 0, 0))
+    for y in (-0.072, 0.070):
+        p.box("office_dark", (-0.076, y, 0.066), (0.048, 0.036, 0.030))
+    post(p, "black", (-0.076, -0.076, 0.078), (-0.076, -0.076, 0.108), 0.029, 0.023, n=10)
+    post(p, "black", (-0.076, 0.072, 0.078), (-0.076, 0.072, 0.108), 0.029, 0.023, n=10)
+    tube(p, "black", [(-0.076, -0.076, 0.102), (-0.076, -0.040, 0.122), (-0.076, 0.036, 0.122), (-0.076, 0.072, 0.102)], 0.013, n=6)
     return p
 
 

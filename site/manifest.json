@@ -6673,11 +6673,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 136,
+   "triangles": 956,
    "size": [
-    0.63,
+    0.627,
     0.51,
-    0.47
+    0.455
    ],
    "glb": "models/GO_Workstation_01.glb",
    "thumb": "thumbs/GO_Workstation_01.png",
@@ -6687,23 +6687,23 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 61,
-     "hex": "#1E2A33"
-    },
-    {
-     "part": "Black",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Office dark",
-     "swatch": 130,
-     "hex": "#5C6066"
+     "part": "Screen",
+     "swatch": 61,
+     "hex": "#1E2A33"
     },
     {
-     "part": "Office grey",
+     "part": "Keyboard and mouse",
      "swatch": 129,
      "hex": "#B8BBBE"
+    },
+    {
+     "part": "Stand",
+     "swatch": 130,
+     "hex": "#5C6066"
     }
    ]
   },
@@ -6720,11 +6720,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 428,
    "size": [
-    0.2,
+    0.201,
     0.44,
-    0.46
+    0.467
    ],
    "glb": "models/GD_ComputerTower_01.glb",
    "thumb": "thumbs/GD_ComputerTower_01.png",
@@ -6735,9 +6735,14 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Case",
+     "part": "Main",
      "swatch": 65,
      "hex": "#8A8D91"
+    },
+    {
+     "part": "Slots and vents",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -6753,11 +6758,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 280,
    "size": [
     0.12,
     0.2,
-    0.044
+    0.043
    ],
    "glb": "models/GD_Intercom_01.glb",
    "thumb": "thumbs/GD_Intercom_01.png",
@@ -6772,12 +6777,12 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Fabric grey",
+     "part": "Speaker face",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Cloth red",
+     "part": "Call button",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -6795,11 +6800,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 772,
    "size": [
     0.44,
-    0.033,
-    0.161
+    0.029,
+    0.162
    ],
    "glb": "models/GD_Keyboard_01.glb",
    "thumb": "thumbs/GD_Keyboard_01.png",
@@ -6813,7 +6818,7 @@
      "hex": "#8A8D91"
     },
     {
-     "part": "Black",
+     "part": "Keys",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -6833,11 +6838,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 424,
    "size": [
-    0.25,
-    0.155,
-    0.245
+    0.244,
+    0.134,
+    0.239
    ],
    "glb": "models/GE_LandlinePhone_01.glb",
    "thumb": "thumbs/GE_LandlinePhone_01.png",
@@ -6852,7 +6857,7 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Dial",
+     "part": "Keys",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -6914,7 +6919,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 156,
    "size": [
     0.08,
     0.12,
@@ -6933,7 +6938,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Fabric grey",
+     "part": "Screws and slot",
      "swatch": 65,
      "hex": "#8A8D91"
     }
@@ -6952,10 +6957,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 296,
    "size": [
-    0.07,
-    0.009,
+    0.072,
+    0.01,
     0.14
    ],
    "glb": "models/GD_MobilePhone_01.glb",
@@ -6966,7 +6971,12 @@
    "interactions": "models/GD_MobilePhone_01.interactions.json",
    "paintable": [
     {
-     "part": "Body",
+     "part": "Main",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Black",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -7023,10 +7033,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 132,
+   "triangles": 404,
    "size": [
-    0.24,
-    0.16,
+    0.236,
+    0.148,
     0.22
    ],
    "glb": "models/GO_Phone_01.glb",
@@ -7041,14 +7051,19 @@
      "hex": "#5C6066"
     },
     {
-     "part": "Black",
+     "part": "Keys",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Handset",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Office grey",
-     "swatch": 129,
-     "hex": "#B8BBBE"
+     "part": "Screen",
+     "swatch": 61,
+     "hex": "#1E2A33"
     }
    ]
   },
@@ -7064,10 +7079,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 424,
    "size": [
     0.2,
-    0.07,
+    0.071,
     0.147
    ],
    "glb": "models/GD_Radio_CB_01.glb",
@@ -7078,9 +7093,19 @@
    "interactions": "models/GD_Radio_CB_01.interactions.json",
    "paintable": [
     {
-     "part": "Case",
+     "part": "Main",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Face and leads",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Knobs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -7097,11 +7122,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 280,
    "size": [
-    0.06,
+    0.064,
     0.34,
-    0.039
+    0.04
    ],
    "glb": "models/GD_Radio_Handheld_01.glb",
    "thumb": "thumbs/GD_Radio_Handheld_01.png",
@@ -7116,7 +7141,7 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Fabric grey",
+     "part": "Screen, slats and keys",
      "swatch": 65,
      "hex": "#8A8D91"
     }
@@ -7188,11 +7213,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 576,
    "size": [
-    0.27,
-    0.205,
-    0.24
+    0.264,
+    0.206,
+    0.218
    ],
    "glb": "models/GD_RotaryPhone_01.glb",
    "thumb": "thumbs/GD_RotaryPhone_01.png",
@@ -7207,7 +7232,7 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Paint white",
+     "part": "Dial",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -7226,11 +7251,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 332,
    "size": [
     0.08,
-    0.095,
-    0.29
+    0.105,
+    0.271
    ],
    "glb": "models/GD_SecurityCamera_01.glb",
    "thumb": "thumbs/GD_SecurityCamera_01.png",
@@ -7246,14 +7271,9 @@
      "hex": "#8A8D91"
     },
     {
-     "part": "Metal dark",
+     "part": "Arm and lens ring",
      "swatch": 3,
      "hex": "#4A525A"
-    },
-    {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
     }
    ]
   },
@@ -7885,11 +7905,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 240,
    "size": [
-    0.268,
-    0.14,
-    0.23
+    0.272,
+    0.142,
+    0.213
    ],
    "glb": "models/GD_BookStack_01.glb",
    "thumb": "thumbs/GD_BookStack_01.png",
@@ -7903,17 +7923,22 @@
      "hex": "#2E4A7A"
     },
     {
-     "part": "Book red",
+     "part": "Pages",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Second book",
      "swatch": 74,
      "hex": "#8A2E2E"
     },
     {
-     "part": "Fabric brown",
+     "part": "Third book",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Book green",
+     "part": "Top book",
      "swatch": 76,
      "hex": "#2E6A4A"
     }
@@ -7932,11 +7957,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 120,
    "size": [
-    0.289,
-    0.023,
-    0.192
+    0.295,
+    0.02,
+    0.197
    ],
    "glb": "models/GD_MailPile_01.glb",
    "thumb": "thumbs/GD_MailPile_01.png",
@@ -7950,14 +7975,24 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Paper",
+     "part": "Letter",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Paint white",
+     "part": "Top letter",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Flaps",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Addresses",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -7973,11 +8008,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 316,
    "size": [
-    0.4,
+    0.394,
     0.022,
-    0.3
+    0.294
    ],
    "glb": "models/GD_Newspaper_01.glb",
    "thumb": "thumbs/GD_Newspaper_01.png",
@@ -7991,12 +8026,12 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Fabric grey",
+     "part": "Print",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Black",
+     "part": "Masthead",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -8015,10 +8050,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 168,
    "size": [
     0.42,
-    0.026,
+    0.025,
     0.28
    ],
    "glb": "models/GD_OpenBook_01.glb",
@@ -8036,6 +8071,16 @@
      "part": "Paper",
      "swatch": 77,
      "hex": "#F0EBDD"
+    },
+    {
+     "part": "Picture",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Print",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },

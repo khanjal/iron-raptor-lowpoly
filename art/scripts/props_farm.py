@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import props_lib
+from decor_electronics import landline_phone  # noqa: E402
 from props_lib import Prop, wheel
 for _m in (common, props_lib):
     importlib.reload(_m)
@@ -313,16 +314,6 @@ def scarecrow():
     p.box("black", (0, -0.15, 1.74), (0.2, 0.01, 0.03))
     p.cyl("wood_dark", (0, 0, 1.88), 0.24, 0.02, n=10)
     p.cyl("wood_dark", (0, 0, 1.96), 0.12, 0.16, n=8)
-    return p
-
-
-def landline_phone():
-    p = Prop("GE_LandlinePhone_01")
-    p.box("black", (0, 0, 0.05), (0.22, 0.24, 0.1))
-    p.box("black", (0, 0, 0.115), (0.24, 0.07, 0.04))
-    p.box("black", (-0.1, 0, 0.13), (0.05, 0.09, 0.05))
-    p.box("black", (0.1, 0, 0.13), (0.05, 0.09, 0.05))
-    p.cyl("metal_galv", (0, -0.075, 0.1), 0.05, 0.012, n=8)
     return p
 
 

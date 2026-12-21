@@ -53,90 +53,6 @@ def tv_flat():
     return p
 
 
-@piece("electronics", "Radio_CB")
-def radio_cb():
-    p = Prop("GD_Radio_CB_01")
-    p.box("black", (0, 0, 0.04), (0.2, 0.14, 0.07))
-    p.box("glow_cyan", (-0.04, -0.072, 0.045), (0.07, 0.005, 0.025))
-    p.cyl("metal_galv", (0.06, -0.072, 0.045), 0.015, 0.01, n=6, axis="y")
-    return p
-
-
-@piece("electronics", "Radio_Handheld")
-def radio_handheld():
-    p = Prop("GD_Radio_Handheld_01")
-    p.box("black", (0, 0, 0.1), (0.06, 0.035, 0.2))
-    p.cyl("black", (0.02, 0, 0.27), 0.008, 0.14, n=4)
-    p.box("fabric_grey", (0, -0.019, 0.14), (0.04, 0.004, 0.05))
-    p.box("cloth_red", (0.02, -0.019, 0.2), (0.015, 0.004, 0.015))
-    return p
-
-
-@piece("electronics", "MobilePhone")
-def mobile_phone():
-    p = Prop("GD_MobilePhone_01")
-    p.box("black", (0, 0, 0.004), (0.07, 0.14, 0.008))
-    p.box("glow_cyan", (0, -0.005, 0.0085), (0.06, 0.1, 0.001))
-    return p
-
-
-@piece("electronics", "RotaryPhone")
-def rotary_phone():
-    p = Prop("GD_RotaryPhone_01")
-    p.box("black", (0, 0, 0.06), (0.2, 0.24, 0.12), taper=0.9)
-    p.cyl("paint_white", (0, -0.03, 0.125), 0.07, 0.01, n=10)
-    p.box("black", (0, 0.0, 0.16), (0.24, 0.06, 0.04))
-    for s in (-1, 1):
-        p.box("black", (s * 0.11, 0.0, 0.18), (0.05, 0.08, 0.05))
-    return p
-
-
-@piece("electronics", "SecurityCamera")
-def security_camera():
-    p = Prop("GD_SecurityCamera_01")
-    p.box("metal_dark", (0, 0.06, 0.0), (0.06, 0.04, 0.06))
-    p.box("metal_dark", (0, 0.0, 0.0), (0.04, 0.12, 0.04))
-    p.box("fabric_grey", (0, -0.12, -0.02), (0.08, 0.16, 0.08))
-    p.box("glass", (0, -0.205, -0.02), (0.05, 0.01, 0.05))
-    p.box("cloth_red", (0.03, -0.1, 0.03), (0.01, 0.01, 0.01))
-    return p
-
-
-@piece("electronics", "LightSwitch")
-def light_switch():
-    p = Prop("GD_LightSwitch_01")
-    p.box("paint_white", (0, 0, 0), (0.08, 0.012, 0.12))
-    p.box("fabric_grey", (0, -0.012, 0.0), (0.025, 0.012, 0.05), rot=(-15, 0, 0))
-    return p
-
-
-@piece("electronics", "Keyboard")
-def keyboard():
-    p = Prop("GD_Keyboard_01")
-    p.box("fabric_grey", (0, 0, 0.012), (0.44, 0.16, 0.024), rot=(-3, 0, 0))
-    for r in range(4):
-        p.box("black", (0, -0.05 + r * 0.035, 0.026), (0.4, 0.025, 0.006))
-    return p
-
-
-@piece("electronics", "ComputerTower")
-def computer_tower():
-    p = Prop("GD_ComputerTower_01")
-    p.box("fabric_grey", (0, 0, 0.22), (0.2, 0.45, 0.44))
-    p.box("black", (0, -0.226, 0.34), (0.16, 0.01, 0.04))
-    p.box("glow_cyan", (0.06, -0.232, 0.15), (0.02, 0.005, 0.02))
-    return p
-
-
-@piece("electronics", "Intercom")
-def intercom():
-    p = Prop("GD_Intercom_01")
-    p.box("metal_dark", (0, 0, 0), (0.12, 0.04, 0.2))
-    p.box("fabric_grey", (0, -0.022, 0.05), (0.08, 0.005, 0.06))
-    p.box("cloth_red", (0, -0.022, -0.06), (0.04, 0.005, 0.04))
-    return p
-
-
 # ===== Wall decor and story details (GH-08, GD-) ===============================================================
 def _frame(p, w, h, picture="paper"):
     p.box("wood_dark", (0, 0, 0), (w, 0.03, h))
@@ -346,43 +262,6 @@ def toy_blocks():
 
 
 # ===== Books and paper (GH-08) =================================================================================
-@piece("paper", "BookStack")
-def book_stack():
-    p = Prop("GD_BookStack_01")
-    z = 0.0
-    for k, c in enumerate(("book_red", "book_blue", "book_green", "fabric_brown")):
-        h = 0.03 + 0.01 * (k % 2)
-        p.box(c, (0.01 * (k % 2), 0, z + h / 2), (0.24 - 0.01 * k, 0.17, h), rot=(0, 0, (k * 9) % 20))
-        z += h
-    return p
-
-
-@piece("paper", "OpenBook")
-def open_book():
-    p = Prop("GD_OpenBook_01")
-    for s in (-1, 1):
-        p.box("paper", (s * 0.1, 0, 0.012), (0.2, 0.26, 0.012), rot=(0, s * 4, 0))
-    p.box("book_red", (0, 0, 0.004), (0.42, 0.28, 0.008))
-    return p
-
-
-@piece("paper", "Newspaper")
-def newspaper():
-    p = Prop("GD_Newspaper_01")
-    p.box("paper", (0, 0, 0.01), (0.4, 0.3, 0.02))
-    p.box("black", (0, -0.1, 0.021), (0.34, 0.03, 0.002))
-    p.box("fabric_grey", (0, 0.03, 0.021), (0.34, 0.14, 0.002))
-    return p
-
-
-@piece("paper", "MailPile")
-def mail_pile():
-    p = Prop("GD_MailPile_01")
-    for k, (x, y, r, c) in enumerate(((0, 0, 0, "paper"), (0.01, 0.02, 12, "paint_white"), (-0.02, -0.01, -9, "paint_yellow"), (0.02, 0.0, 22, "paper"))):
-        p.box(c, (x, y, 0.004 + k * 0.006), (0.23, 0.11, 0.005), rot=(0, 0, r))
-    return p
-
-
 # ===== Household clutter and clothing (GH-, GT-) ===============================================================
 @piece("clutter", "UmbrellaStand")
 def umbrella_stand():

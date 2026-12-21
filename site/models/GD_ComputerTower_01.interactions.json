@@ -8,9 +8,9 @@
   "Light_Led": {
    "kind": "light",
    "position": [
-    0.0,
-    -0.2345,
-    0.352
+    -0.0002,
+    -0.2415,
+    0.264
    ],
    "colour": "green",
    "range": 0.5,
@@ -22,8 +22,8 @@
   "Sound_Fan": {
    "kind": "sound",
    "position": [
-    0.0,
-    -0.0047,
+    -0.0002,
+    -0.0083,
     0.22
    ],
    "event": "fan",
