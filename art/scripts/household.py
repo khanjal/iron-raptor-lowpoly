@@ -17,7 +17,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import props_lib
-for _m in (common, props_lib):
+import appliance_kit
+import appliance_kitchen
+for _m in (common, props_lib, appliance_kit, appliance_kitchen):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
@@ -29,6 +31,9 @@ def piece(group, name):
         PIECES[name] = (fn, group)
         return fn
     return deco
+
+
+piece("kitchen", "Sink_Kitchen")(appliance_kitchen.sink_kitchen)
 
 
 def legs(p, colour, w, d, h, t=0.05, inset=0.03, cx=0.0, cy=0.0):
@@ -586,20 +591,6 @@ def fridge():
     p.box("metal_galv", (0.28, -0.37, 1.45), (0.03, 0.04, 0.3))
     p.box("metal_galv", (0.28, -0.37, 0.7), (0.03, 0.04, 0.3))
     p.box("metal_dark", (0, 0, 0.05), (0.66, 0.66, 0.06))
-    return p
-
-
-@piece("kitchen", "Sink_Kitchen")
-def sink_kitchen():
-    p = Prop("GH_Sink_Kitchen_01")
-    p.box("wood_light", (0, 0, 0.42), (1.2, 0.6, 0.8))
-    p.box("concrete", (0, 0, 0.85), (1.24, 0.64, 0.06))
-    p.box("metal_galv", (-0.2, -0.0, 0.86), (0.5, 0.4, 0.06))                              # basin
-    p.box("metal_dark", (-0.2, 0.0, 0.88), (0.42, 0.32, 0.02))
-    p.cyl("metal_galv", (-0.2, 0.22, 1.0), 0.02, 0.28, n=6)
-    p.box("metal_galv", (-0.2, 0.12, 1.12), (0.03, 0.2, 0.03))
-    for x in (0.1, 0.45):
-        p.box("wood_dark", (x, -0.305, 0.45), (0.5 if x < 0.3 else 0.25, 0.02, 0.62))
     return p
 
 

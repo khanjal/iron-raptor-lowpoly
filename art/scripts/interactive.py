@@ -28,7 +28,9 @@ import props_lib
 import household
 import decor
 import home_styles
-for _m in (common, props_lib, household, decor, home_styles):
+import appliance_kit
+import appliance_kitchen
+for _m in (common, props_lib, household, decor, home_styles, appliance_kit, appliance_kitchen):
     importlib.reload(_m)
 Prop = props_lib.Prop
 stack_fronts, front_rail = props_lib.stack_fronts, props_lib.front_rail
@@ -50,6 +52,15 @@ def item(group, name):
         ITEMS[name] = (fn, group)
         return fn
     return deco
+
+
+# ===== Appliances (their shapes are in appliance_*.py) ===========================================================
+for _name, _fn in (("Fridge", appliance_kitchen.fridge), ("FridgeDispenser", appliance_kitchen.fridge_dispenser), ("Stove", appliance_kitchen.stove),
+                   ("Microwave", appliance_kitchen.microwave), ("Toaster", appliance_kitchen.toaster), ("Counter_Kitchen", appliance_kitchen.counter_kitchen),
+                   ("BreadBox", appliance_kitchen.bread_box), ("Washer", appliance_kitchen.washer), ("Dryer", appliance_kitchen.dryer)):
+    item("kitchen", _name)(_fn)
+variant("Fridge", "Retro")(appliance_kitchen.fridge_retro)
+variant("Fridge", "Modern")(appliance_kitchen.fridge_modern)
 
 
 # ===== Building blocks ==========================================================================================
@@ -167,254 +178,6 @@ def lid_back(p, role, col, cx, y_back, z_top, w, d, thick, a, limit=-110, extra=
 
 
 # ===== Kitchen ==================================================================================================
-@item("kitchen", "Fridge")
-def fridge(a=0.0):
-    p = Prop("GI_Fridge_01")
-    w, d, h = 0.7, 0.7, 1.8
-    yf = -d / 2
-    p.box("metal_dark", (0, 0, 0.05), (0.66, 0.66, 0.1))
-    shell(p, "enamel_cream", w, d, h - 0.1, z0=0.1, inner="paint_white")
-    p.box("paint_white", (0, 0, 1.2), (w - 0.06, d - 0.06, 0.03))                      # the freezer floor
-    for z in (0.45, 0.75, 1.0, 1.5):
-        shelf(p, "clear_glass", w, d, z, t=0.015)
-    split, seal = 1.2, 0.003                                                            # the freezer floor; the reveal between the doors shows a dark seal
-    door(p, "Door", "right", "enamel_cream", -w / 2, w / 2, 0.1, split - seal / 2, yf, a, thick=0.04, limit=100)
-    door(p, "DoorFreezer", "right", "enamel_cream", -w / 2, w / 2, split + seal / 2, h, yf, a, thick=0.04, limit=100)
-    front_rail(p, "metal_dark", -w / 2 + 0.03, w / 2 - 0.03, split, yf, d=0.03)        # back to the freezer floor's front edge
-    p.slot("Crisper", (0, 0, 0.13), (0.6, 0.55, 0.3))
-    p.slot("Shelf1", (0, 0, 0.46), (0.6, 0.55, 0.27))
-    p.slot("Shelf2", (0, 0, 0.76), (0.6, 0.55, 0.22))
-    p.slot("Shelf3", (0, 0, 1.01), (0.6, 0.55, 0.17))
-    p.slot("Freezer1", (0, 0, 1.215), (0.6, 0.55, 0.27))
-    p.slot("Freezer2", (0, 0, 1.51), (0.6, 0.55, 0.27))
-    return p
-
-
-@variant("Fridge", "Retro")
-def fridge_retro(a=0.0):
-    """One tall rounded door with a single long handle (a 1950s fridge): the classic one is two doors with a freezer on top."""
-    p = Prop("GI_Fridge_01")
-    w, d, h, z0 = 0.72, 0.68, 1.5, 0.1
-    r, thick = 0.03, 0.06                       # the door's edges are half-round: a cylinder as thick as the door
-    yf = -d / 2
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.cyl("metal_galv", (sx * (w / 2 - 0.1), sy * (d / 2 - 0.12), z0 / 2), 0.035, z0, n=6, top_radius=0.025)      # round chrome feet
-    shell(p, "enamel_cream", w, d, h, z0=z0, inner="paint_white")
-    box_z = z0 + h - 0.03 - 0.14 + SINK                                                                                 # hung from the underside of the top
-    p.box("paint_white", (0, 0.05, box_z), (w - 0.12, d - 0.18, 0.28))                                                  # the little freezer box inside
-    p.box("metal_galv", (0, yf + 0.06, box_z), (w - 0.12, 0.01, 0.28))
-    for z in (0.4, 0.7, 1.0):
-        shelf(p, "clear_glass", w, d, z, t=0.015)
-    z_lo, z_hi = z0 + 0.02 + r, z0 + h - r
-    yc, zc = yf - thick / 2, (z_lo + z_hi) / 2
-
-    def rounded_edges():
-        for sx in (-1, 1):
-            p.cyl("enamel_cream", (sx * (w / 2 - r), yc, zc), r, z_hi - z_lo, n=8)                                      # the two upright edges
-        for z in (z_lo, z_hi):
-            p.cyl("enamel_cream", (0, yc, z), r, w - 2 * r, n=8, axis="x")                                               # the top and bottom edges
-        hx = -w / 2 + 0.08                                                                                              # one long chrome handle, away from the hinge
-        for z in (zc + 0.55, zc + 0.05):
-            p.box("metal_galv", (hx, yc - thick / 2 - 0.015, z), (0.02, 0.03, 0.03))
-        p.box("metal_galv", (hx, yc - thick / 2 - 0.035, zc + 0.3), (0.025, 0.02, 0.7))
-        p.box("metal_galv", (0, yc - thick / 2 - 0.002, z_hi - 0.12), (w - 0.1, 0.006, 0.03))                          # a chrome trim band and a badge
-        p.box("metal_galv", (0.17, yc - thick / 2 - 0.004, z_hi - 0.12), (0.12, 0.008, 0.05))
-
-    door(p, "Door", "right", "enamel_cream", -w / 2 + r, w / 2 - r, z_lo, z_hi, yf, a, thick=thick, limit=100, handle=None, extra=rounded_edges)
-    p.slot("Crisper", (0, 0, z0 + 0.03), (0.6, 0.55, 0.3))
-    p.slot("Shelf1", (0, 0, 0.41), (0.6, 0.55, 0.27))
-    p.slot("Shelf2", (0, 0, 0.71), (0.6, 0.55, 0.27))
-    p.slot("Shelf3", (0, 0, 1.01), (0.6, 0.55, 0.22))
-    p.slot("Freezer1", (0, 0.05, z0 + h - 0.32), (0.55, 0.45, 0.25))
-    return p
-
-
-def _french_door_fridge(name, a, dispenser=False):
-    p = Prop(name)
-    w, d, h = 0.9, 0.72, 1.85
-    yf = -d / 2
-    p.box("black", (0, 0, 0.05), (w - 0.06, d - 0.06, 0.1))
-    shell(p, "metal_galv", w, d, h - 0.1, z0=0.1, inner="paint_white")
-    p.box("paint_white", (0, 0, 0.64), (w - 0.06, d - 0.06, 0.03))                                                    # the floor of the fresh-food side
-    for z in (0.92, 1.22, 1.52):
-        shelf(p, "clear_glass", w, d, z, t=0.015)
-
-    def dispenser_parts():
-        """An ice and water dispenser in the left door: a dark recess, a paddle for the glass, a drip grille, a lit ice/water selector."""
-        yd = yf - 0.04                                                                                                # the door's front face
-        p.box("black", (-0.22, yd - 0.004, 1.3), (0.22, 0.008, 0.4))                                                  # the recess
-        p.box("metal_dark", (-0.22, yd - 0.016, 1.34), (0.1, 0.016, 0.16))                                            # the chute housing
-        p.box("metal_galv", (-0.22, yd - 0.03, 1.27), (0.07, 0.012, 0.09))                                            # the paddle the glass pushes
-        p.box("metal_galv", (-0.22, yd - 0.035, 1.12), (0.2, 0.07, 0.014))                                            # the drip tray
-        p.box("black", (-0.22, yd - 0.035, 1.123), (0.17, 0.05, 0.004))                                               # its grille
-        p.box("glow_cyan", (-0.22, yd - 0.01, 1.46), (0.1, 0.006, 0.035))                                             # the selector display
-
-    doors_z, seal = 0.66, 0.008                                                       # the doors' lower edge; the freezer drawer runs from the plinth up to it, a dark seal between
-    door(p, "DoorL", "left", "metal_galv", -w / 2, 0.0, doors_z, h, yf, a, thick=0.04, limit=100, handle="black",
-         extra=dispenser_parts if dispenser else None)
-    door(p, "DoorR", "right", "metal_galv", 0.0, w / 2, doors_z, h, yf, a, thick=0.04, limit=100, handle="black",
-         extra=lambda: p.box("glow_cyan", (0.26, yf - 0.04 - 0.003 + SINK, 1.5), (0.1, 0.006, 0.06)))                  # the display, on the door's face
-    drawer_lo = 0.11                                                                  # its box floor rests on the carcass's bottom wall (0.10 to 0.13)
-    drawer(p, "DrawerFreezer", "metal_galv", "paint_white", 0.0, (drawer_lo + doors_z - seal) / 2, w - 0.02, doors_z - seal - drawer_lo, d, yf, a, travel=0.4,
-           handle="black", pull="bar")
-    front_rail(p, "black", -w / 2 + 0.03, w / 2 - 0.03, doors_z - seal / 2, yf, d=0.03)    # back to the fresh-food floor's front edge
-    p.slot("Shelf1", (0, 0, 0.93), (0.8, 0.6, 0.27))
-    p.slot("Shelf2", (0, 0, 1.23), (0.8, 0.6, 0.27))
-    p.slot("Shelf3", (0, 0, 1.53), (0.8, 0.6, 0.27))
-    p.slot("Crisper", (0, 0, 0.66), (0.8, 0.6, 0.24))
-    if dispenser:
-        p.slot("DispenserGlass", (-0.22, yf - 0.1, 1.2), (0.12, 0.1, 0.16))                                        # where a glass stands under the chute
-    return p
-
-
-@variant("Fridge", "Modern")
-def fridge_modern(a=0.0):
-    """Two French doors on top and a pull-out freezer drawer below, in steel with black pulls."""
-    return _french_door_fridge("GI_Fridge_01", a)
-
-
-@item("kitchen", "FridgeDispenser")
-def fridge_dispenser(a=0.0):
-    """The French-door fridge with an ice and water dispenser in the left door (steel, black pulls)."""
-    return _french_door_fridge("GI_Fridge_Dispenser_01", a, dispenser=True)
-
-
-@item("kitchen", "Stove")
-def stove(a=0.0):
-    p = Prop("GI_Stove_01")
-    w, d = 0.6, 0.65
-    yf = -d / 2
-    t, body_h = 0.03, 0.74
-    shell(p, "enamel_white", w, d, body_h, t=t, z0=0.0, inner="metal_dark", top=False)
-    p.box("metal_galv", (0, 0.0, 0.3), (w - 2 * t, 0.5, 0.015))                                  # the oven rack, side to side
-    p.box("enamel_white", (0, 0, 0.82), (w, d, 0.16))
-    p.box("black", (0, 0, 0.905), (w - 0.04, d - 0.06, 0.012))
-    for x, y in ((-0.14, -0.12), (0.14, -0.12), (-0.14, 0.14), (0.14, 0.14)):
-        p.cyl("metal_dark", (x, y, 0.915), 0.09, 0.012, n=8)
-    p.box("enamel_white", (0, d / 2 - 0.025, 1.0), (w, 0.05, 0.2))
-    for x in (-0.2, -0.07, 0.07, 0.2):
-        p.cyl("black", (x, yf - 0.015, 0.8), 0.025, 0.03, n=6, axis="y")
-    hinge_z = 0.06                                                                  # high enough that the open door's handle clears the floor
-    p.box("enamel_white", (0, yf - 0.01, (t + hinge_z) / 2), (w - 2 * t, 0.02, hinge_z - t))   # the kick panel under the door, 2 cm behind its face
-    door(p, "Door", "bottom", "enamel_white", -w / 2 + t, w / 2 - t, hinge_z, body_h, yf, a, thick=0.04, limit=90, window="oven")   # up to the control box
-    p.slot("Oven", (0, 0, 0.31), (0.46, 0.46, 0.4))
-    p.slot("BurnerL", (-0.14, -0.12, 0.921), (0.2, 0.2, 0.3))
-    p.slot("BurnerR", (0.14, -0.12, 0.921), (0.2, 0.2, 0.3))
-    return p
-
-
-@item("kitchen", "Microwave")
-def microwave(a=0.0):
-    p = Prop("GI_Microwave_01")
-    w, d, h = 0.5, 0.38, 0.3
-    shell(p, "enamel_white", w, d, h, t=0.02, inner="metal_dark")
-    p.box("fabric_grey", (0.19, -d / 2 - 0.008, h / 2), (0.1, 0.016, 0.26))
-    p.box("black", (0.19, -d / 2 - 0.018, h * 0.7), (0.07, 0.006, 0.04))
-    door(p, "Door", "left", "enamel_white", -0.25, 0.14, 0.02, h - 0.02, -d / 2, a, thick=0.025, limit=105, window="glass", handle="black")
-    p.slot("Inside", (-0.05, 0, 0.04), (0.3, 0.28, 0.2))
-    return p
-
-
-@item("kitchen", "Toaster")
-def toaster(a=0.0):
-    p = Prop("GI_Toaster_01")
-    p.box("metal_galv", (0, 0, 0.09), (0.28, 0.16, 0.18), taper=0.94)
-    for x in (-0.06, 0.06):
-        p.box("black", (x, 0, 0.181), (0.03, 0.12, 0.008))
-    p.box("metal_dark", (0, 0, 0.005), (0.26, 0.15, 0.01))
-    with p.part("Lever", pivot=(0.14, 0, 0.14), kind="slide", axis="z", limit=-0.05, rest=0.0):
-        side = 0.14 * (1 - (1 - 0.94) * 0.14 / 0.18)                                            # the tapered body's half width at the lever's height
-        p.box("black", (side + 0.025, 0, 0.14), (0.02, 0.025, 0.012))                          # the knob
-        p.box("black", (side + 0.0075, 0, 0.14), (0.019, 0.01, 0.008))                          # the stem, from inside the body into the knob
-    p.slot("SlotL", (-0.06, 0, 0.1), (0.03, 0.11, 0.1))
-    p.slot("SlotR", (0.06, 0, 0.1), (0.03, 0.11, 0.1))
-    return p
-
-
-@item("kitchen", "Counter_Kitchen")
-def counter_kitchen(a=0.0):
-    p = Prop("GI_Counter_Kitchen_01")
-    w, d, h = 1.2, 0.6, 0.87
-    yf = -d / 2
-    t, div = 0.03, 0.03                                                                 # carcass walls; the divider between the drawers and the cupboard
-    shell(p, "wood_light", w, d, h, t=t, inner="wood_dark", top=False)
-    p.box("wood_light", (0, -t / 2, t + (h - t) / 2), (div, d - t, h - t))                # floor to worktop, front to the back wall
-    p.box("concrete", (0, 0, 0.89), (w + 0.04, d + 0.04, 0.04))
-    p.box("wood_light", (0.3, 0, 0.42), (0.55, d - 0.04, 0.02))
-    x0, x1 = -w / 2, -div / 2                                                           # the drawer fronts lie over the side's front edge
-    fronts, joints = stack_fronts(t, h, (0.24, 0.28, 0.24))
-    for k, (zc, fh) in enumerate(reversed(fronts)):                                     # Drawer1 is the top one
-        drawer(p, f"Drawer{k + 1}", "wood_dark", "wood_light", (x0 + x1) / 2, zc, x1 - x0, fh, d, yf, a, travel=0.4)
-    for z in joints:
-        front_rail(p, "wood_light", -w / 2 + t, x1, z, yf)
-    door(p, "Door", "right", "wood_dark", div / 2, w / 2, t, h, yf, a, limit=105)
-    p.slot("Cabinet", (0.3, 0, 0.03), (0.5, 0.5, 0.37))
-    p.slot("CabinetUpper", (0.3, 0, 0.43), (0.5, 0.5, 0.4))
-    p.slot("Top", (0, 0, 0.91), (1.1, 0.5, 0.4))
-    return p
-
-
-@item("kitchen", "BreadBox")
-def bread_box(a=0.0):
-    p = Prop("GI_BreadBox_01")
-    shell(p, "enamel_cream", 0.4, 0.25, 0.2, t=0.015, top=False, inner="paint_white", front=True)
-    lid_back(p, "Lid", "enamel_cream", 0, 0.125, 0.2, 0.4, 0.25, 0.03, a, limit=-100,
-             extra=lambda: p.box("metal_galv", (0, -0.12, 0.24), (0.06, 0.02, 0.02)))
-    p.slot("Inside", (0, 0, 0.015), (0.35, 0.2, 0.17))
-    return p
-
-
-@item("kitchen", "Washer")
-def washer(a=0.0):
-    p = Prop("GI_Washer_01")
-    w, d, h = 0.6, 0.65, 0.9
-    yf = -d / 2
-    shell(p, "enamel_white", w, d, h, inner="metal_dark")
-    t = 0.03                                                       # front panel around a square opening, 0.44 m, centred at z 0.4; 1 mm proud of the carcass edges
-    p.box("enamel_white", (0, yf + t / 2 - 0.001, 0.76), (w, t, 0.28))
-    p.box("enamel_white", (0, yf + t / 2 - 0.001, 0.09), (w, t, 0.18))
-    for sx in (-1, 1):
-        p.box("enamel_white", (sx * 0.26, yf + t / 2 - 0.001, 0.4), (0.08, t, 0.44))
-    p.box("fabric_grey", (0.0, yf - 0.006, 0.82), (0.5, 0.012, 0.1))
-    p.cyl("black", (0.2, yf - 0.012 - 0.01 + SINK, 0.82), 0.025, 0.02, n=6, axis="y")          # the dial, on the panel
-    # the round door is centred on the opening (x 0) and hinged on its left edge, 0.26 m from the middle; the pivot and the disc used to be
-    # given in different frames, which put the disc 0.26 m too far right (hanging past the machine's side) and made it swing about its own edge
-    door_t = 0.03                                                  # the disc lies on the front panel; the glass and handle on the disc
-    with p.part("Door", pivot=(-0.26, yf - door_t / 2, 0.4), kind="hinge", axis="z", limit=-110, rest=-110 * _ajar("Door") * a):
-        p.cyl("paint_white", (0.0, yf - door_t / 2, 0.4), 0.26, door_t, n=10, axis="y")
-        p.cyl("glass", (0.0, yf - door_t - 0.006 + SINK, 0.4), 0.2, 0.012, n=10, axis="y")
-        p.box("metal_galv", (0.2, yf - door_t - 0.015 + SINK, 0.4), (0.03, 0.03, 0.12))                       # the handle, on the free edge
-    p.slot("Drum", (0, 0, 0.04), (0.4, 0.5, 0.36))
-    return p
-
-
-@item("kitchen", "Dryer")
-def dryer(a=0.0):
-    """The washer's partner (they stand side by side): the same 0.6 x 0.65 x 0.9 m box, the door hinged on the right so
-    that the two doors open away from each other."""
-    p = Prop("GI_Dryer_01")
-    w, d, h = 0.6, 0.65, 0.9
-    yf = -d / 2
-    shell(p, "enamel_cream", w, d, h, inner="metal_dark")
-    t = 0.03
-    p.box("enamel_cream", (0, yf + t / 2 - 0.001, 0.76), (w, t, 0.28))
-    p.box("enamel_cream", (0, yf + t / 2 - 0.001, 0.09), (w, t, 0.18))
-    for sx in (-1, 1):
-        p.box("enamel_cream", (sx * 0.26, yf + t / 2 - 0.001, 0.4), (0.08, t, 0.44))
-    p.box("fabric_grey", (-0.1, yf - 0.006, 0.82), (0.3, 0.012, 0.1))                          # the display
-    for dx in (0.12, 0.22):
-        p.cyl("black", (dx, yf - 0.01 + SINK, 0.82), 0.025, 0.02, n=6, axis="y")                # two dials, on the front
-    p.box("metal_dark", (0.0, yf - 0.006, 0.08), (0.4, 0.012, 0.04))                           # the lint filter slot
-    door_t = 0.03                                                  # the disc lies on the front panel; the glass and handle on the disc
-    with p.part("Door", pivot=(0.26, yf - door_t / 2, 0.4), kind="hinge", axis="z", limit=110, rest=110 * _ajar("Door") * a):
-        p.cyl("paint_white", (0.0, yf - door_t / 2, 0.4), 0.26, door_t, n=10, axis="y")
-        p.cyl("glass", (0.0, yf - door_t - 0.006 + SINK, 0.4), 0.2, 0.012, n=10, axis="y")
-        p.box("metal_galv", (-0.2, yf - door_t - 0.015 + SINK, 0.4), (0.03, 0.03, 0.12))
-    p.slot("Drum", (0, 0, 0.04), (0.4, 0.5, 0.36))
-    return p
-
-
 # ===== Bedroom and storage ======================================================================================
 @item("storage", "Wardrobe")
 def wardrobe(a=0.0):
