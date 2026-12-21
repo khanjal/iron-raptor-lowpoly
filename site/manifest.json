@@ -484,9 +484,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2140,
+   "triangles": 1936,
    "size": [
-    0.409,
+    0.397,
     1.196,
     1.375
    ],
@@ -578,9 +578,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1752,
+   "triangles": 1572,
    "size": [
-    0.657,
+    0.617,
     2.23,
     2.69
    ],
@@ -619,10 +619,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1880,
+   "triangles": 1588,
    "size": [
-    0.706,
-    0.84,
+    0.641,
+    0.88,
     1.844
    ],
    "glb": "models/GN_Pig_faceted_01.glb",

@@ -528,12 +528,35 @@ def _woolly(sections, amount):
 def _fine_body(p, d, coat):
     def build(bm):
         rings, source = more_rings(d["body"])
-        muscles = _muscles(d)
+        muscles = d.get("muscles") or _muscles(d)
         sections = [fine_points(q, 0.045, muscles) for q in rings]
         if d.get("wool"):
             sections = _woolly(sections, d["wool"])
         p.begin()
         p.loft(bm, sections, coat.get("body_fine") or fine_rows(coat["body"], source), _caps(coat, "body"))
+    return build
+
+
+def hide_points(section, muscles=()):
+    """A section of a trunk and neck in one skin: (top (y, z), bottom (y, z), half width, share of the flat top, heights where the side starts and ends). It may
+    lean, so the same skin runs from the rump over the withers and up the neck. Twelve points, as fine_points; muscles push where they are, on the real (y, z)."""
+    from mathutils import Vector
+    (yt, zt), (yb, zb), w, tw, up, lo = section
+    half = [(w * tw, 1.0), (w * (tw + 1.0) / 2 + w * 0.05, (1.0 + up) / 2 + 0.02), (w, up), (w * 1.045, (up + lo) / 2), (w, lo), (w * 0.44, 0.0)]
+    out = []
+    for x, t in [*half, *((-x, t) for x, t in reversed(half))]:
+        y, z = yb + (yt - yb) * t, zb + (zt - zb) * t
+        push = sum(cm * math.exp(-((y - my) / ry) ** 2 - ((z - mz) / rz) ** 2) for my, mz, ry, rz, cm in muscles)
+        out.append(Vector((x + math.copysign(push, x) * min(1.0, abs(x) / (0.6 * w)), y, z)) * CM)
+    return out
+
+
+def _hide(p, d, coat):
+    """The trunk and the neck as one skin, its sections placed by hand: few, large planes, and no seam where the neck begins."""
+    def build(bm):
+        p.begin()
+        p.loft(bm, [hide_points(q, d.get("muscles", ())) for q in d["hide"]], fine_rows(coat["hide"], range(len(coat["hide"]))),
+               coat["hide"][0][0] + coat["hide"][-1][0])
     return build
 
 
@@ -574,7 +597,7 @@ def _fine_leg(p, d, coat):
     """The legs; d["feet"]: "cloven" (two claws), "hoof" (one, plain) or, left out, a paw with toes."""
     def build(bm, kind, s):
         leg, letter = d[kind], coat[kind][-1][0]
-        profile, source = more_rings(leg["profile"], (0, 1, 2))
+        profile, source = more_rings(leg["profile"], () if "hide" in d else (0, 1, 2))
         feet = d.get("feet", "paw")
         if feet == "cloven":                                               # the last stretch is drawn in between the claws
             z, dy, hx, hd, *_ = profile[-1]
@@ -600,7 +623,8 @@ def _extras(p, d, coat):
     def extras(ctx):
         head, neck = d["head"], d["neck"]
         tree = head_tree(head)
-        make_neck(ctx, p, neck, coat["neck"])
+        if "hide" not in d:
+            make_neck(ctx, p, neck, coat["neck"])
         if d.get("mane"):
             make_mane(ctx, p, neck, *d["mane"], coat["neck"][0])
         make_ears(ctx, p, d["ears"], coat["ears"], d.get("ear_inner"), d.get("ears_right"), coat.get("ears_right"))
@@ -619,13 +643,13 @@ def _extras(p, d, coat):
 def _shapes(p, d, coat):
     tail = _lofted(p, coat, "tail", lambda: round_path(d["tail"]))
     if FINE:
-        return {"body": _fine_body(p, d, coat), "head": _fine_head(p, d, coat), "leg": _fine_leg(p, d, coat), "tail": tail}
-    return {"body": _lofted(p, coat, "body", lambda: [points(r) for r in d["body"]]), "head": _lofted(p, coat, "head", lambda: [points(r) for r in d["head"]]),
+        return {"body": _hide(p, d, coat) if "hide" in d else _fine_body(p, d, coat), "head": _fine_head(p, d, coat), "leg": _fine_leg(p, d, coat), "tail": tail}
+    return {"body": _hide(p, d, coat) if "hide" in d else _lofted(p, coat, "body", lambda: [points(r) for r in d["body"]]), "head": _lofted(p, coat, "head", lambda: [points(r) for r in d["head"]]),
             "leg": _plain_leg(p, d, coat), "tail": tail}
 
 
 def _leg_metres(g):
-    return {"x": g["x"] * CM, "y": g["y"] * CM, "joints": g["joints"], "profile": [tuple(v * CM for v in r) for r in g["profile"]]}
+    return {"x": g["x"] * CM, "y": g["y"] * CM, "joints": g["joints"], "root": g.get("root", 0), "profile": [tuple(v * CM for v in r) for r in g["profile"]]}
 
 
 def pet(name, colours, d, coat):
@@ -639,5 +663,5 @@ def pet(name, colours, d, coat):
     return {"name": name, "body": [as_section(r) for r in d["body"]], "head": line + [as_section(r) for r in head[1:]],
             "front": _leg_metres(d["front"]), "hind": _leg_metres(d["hind"]), "tail": [(z * CM, y * CM, r * CM) for y, z, r in d["tail"]],
             "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8, "shapes": _shapes(p, d, coat),
-            "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
+            "body_bones": ["Hips", "Spine", "Chest", *(["Neck1", "Neck2"] if "hide" in d else [])], "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
             "gait_leg": d["gait_leg"] * CM, "extras": _extras(p, d, coat)}
