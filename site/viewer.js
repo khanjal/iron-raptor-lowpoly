@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
 const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUGHNESS)
-const GLASS_SHINE = 1.5; // how bright the sky is in the glass: a pane seen square on mirrors only 4% of it
+const GLASS_SHINE = 0.6; // how far the brightest reflection takes a pane towards white, seen square on (more at a slant, never all the way)
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
 const loader = new GLTFLoader();
 // emitter colour names (art/scripts/emitters.py) -> light colours
@@ -24,21 +24,23 @@ export function optionNodes(root, asset) {
   return groups;
 }
 
-// What the glass mirrors: a dim room with a few tall bright windows round it, blurred the way three.js wants reflections. Mostly dark, so a pane is
-// plain until a window swings into it; the windows reach below the horizon, where an upright side seen from above looks. One per renderer.
+// What the glass mirrors: soft slanting bright windows and dark gaps all the way round and from top to bottom, so some pane catches one from any side and a
+// large pane shows a diagonal across it. Grey only (the shader reads its brightness). One per renderer.
 const skies = new WeakMap();
 function glassSky(renderer) {
   let sky = skies.get(renderer);
   if (sky) return sky.texture;
+  const w = 256, h = 128;
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 128;
+  c.width = w; c.height = h;
   const g = c.getContext('2d');
-  const air = g.createLinearGradient(0, 0, 0, 128);
-  for (const [at, colour] of [[0, '#8796a1'], [0.45, '#4a545c'], [0.55, '#25282b'], [1, '#101112']]) air.addColorStop(at, colour);
-  g.fillStyle = air;
-  g.fillRect(0, 0, 256, 128);
-  g.fillStyle = '#e4ecf2';
-  for (const [x, w] of [[20, 22], [92, 10], [150, 30], [222, 10]]) g.fillRect(x, 24, w, 72);
+  const img = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const wave = Math.sin(2 * Math.PI * (6 * x / w + 2.5 * y / h)) + 0.35 * Math.sin(2 * Math.PI * (2 * x / w - 1.5 * y / h));
+    const v = Math.round(255 * Math.min(1, Math.max(0, 0.5 + 0.55 * wave)));
+    img.data.set([v, v, v, 255], 4 * (y * w + x));
+  }
+  g.putImageData(img, 0, 0);
   const flat = new THREE.CanvasTexture(c);
   flat.mapping = THREE.EquirectangularReflectionMapping;
   flat.colorSpace = THREE.SRGBColorSpace;
@@ -55,26 +57,35 @@ function releaseGlassSky(renderer) {
   skies.delete(renderer);
 }
 
-// The glass shader: the colour is blended as thin as the glass is, the reflection is added at full strength (as on a real pane), and the sky adds
-// reflections only, no light of its own, so the glass keeps the colour it has under the lamps.
+// The glass shader: the pane keeps the colour it has under the lamps (the sky lends it no light), and over that goes what it mirrors, drawn here rather
+// than by three's own reflection, which is too faint on a thin pane to see and then blows out. A bright patch of sky mixes the pane towards a pale
+// white and makes it less see-through; a dark patch shades it a little; the mix is capped, so it never turns solid white.
 function glassShader(shader) {
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\niblIrradiance = vec3( 0.0 );')
-    .replace('#include <opaque_fragment>', 'outgoingLight = totalDiffuse + totalEmissiveRadiance + totalSpecular / max( diffuseColor.a, 0.01 );\n#include <opaque_fragment>');
+    .replace('#include <opaque_fragment>', 'outgoingLight = totalDiffuse + totalEmissiveRadiance;\n#include <opaque_fragment>')
+    .replace('#include <premultiplied_alpha_fragment>', `
+float seen = pow( clamp( radiance.g, 0.0, 1.0 ), 0.4545 );
+float slant = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );
+float shine = min( smoothstep( 0.4, 0.95, seen ) * ${GLASS_SHINE.toFixed(2)} * ( 1.0 + slant * slant ), 0.75 );
+gl_FragColor.rgb *= 1.0 - 0.3 * smoothstep( 0.45, 0.05, seen );
+gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( 0.93, 0.96, 0.98 ), shine );
+gl_FragColor.a += ( 1.0 - gl_FragColor.a ) * shine * 0.5;
+#include <premultiplied_alpha_fragment>`);
 }
 
-// Makes a mesh's glass see-through and glossy: it blends over what is behind it and does not hide it, it is drawn after the solid parts, and it alone
-// reflects a sky, so the solid palette colours stay flat.
-export function glaze(mesh, renderer) {
+// Makes a mesh's glass see-through: it blends over what is behind it and does not hide it, and it is drawn after the solid parts. It is also glossy
+// (it alone reflects a sky, so the solid palette colours stay flat), except on an insect, whose wings are thin membranes and stay matte.
+export function glaze(mesh, renderer, asset) {
   const m = mesh.material;
   m.transparent = true;
-  m.premultipliedAlpha = true;
   m.depthWrite = false;
+  mesh.renderOrder = 1;
+  if (asset.type.startsWith('animals/insect/')) return;
+  m.premultipliedAlpha = true;
   m.roughness = GLASS_ROUGHNESS;
   m.envMap = glassSky(renderer);
-  m.envMapIntensity = GLASS_SHINE;
   m.onBeforeCompile = glassShader;
-  mesh.renderOrder = 1;
 }
 
 // material.clone() leaves out onBeforeCompile, which the glass needs.
@@ -218,7 +229,7 @@ export class Viewer {
       m.metalness = 0;
       m.side = THREE.FrontSide;
       if (m.name === GLASS) {
-        glaze(o, this.renderer);
+        glaze(o, this.renderer, asset);
         o.userData.glass = true;
       }
       if (m.map && this.glow.length) {

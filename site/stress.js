@@ -34,14 +34,14 @@ const state = { model: null, gltf: null, pieces: [], painted: new Map(), field: 
 
 // ---- the model ---------------------------------------------------------------------------------------------------------------------------
 // Flat palette colours as the viewer draws them; the glass twin of the palette blends and is drawn after the solid parts.
-function prepareMaterials(root) {
+function prepareMaterials(root, asset) {
   root.traverse((o) => {
     if (!o.isMesh) return;
     const m = o.material;
     m.flatShading = true;
     m.roughness = 1;
     m.metalness = 0;
-    if (m.name === GLASS) glaze(o, renderer);
+    if (m.name === GLASS) glaze(o, renderer, asset);
   });
 }
 
@@ -142,7 +142,7 @@ async function loadModel(a) {
   optionNodes(gltf.scene, a); // only the default choice of each option group (the buck's antlers) is shown and copied
   clearField();
   disposeModel();
-  prepareMaterials(gltf.scene);
+  prepareMaterials(gltf.scene, a);
   state.model = a;
   state.gltf = gltf;
   state.pieces = piecesOf(gltf);

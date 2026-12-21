@@ -49,9 +49,9 @@ class Glass(unittest.TestCase):
 
     def test_the_vendored_shader_has_the_lines_the_glass_shader_replaces(self):
         three = (ROOT / "site" / "vendor" / "three" / "build" / "three.module.js").read_text(encoding="utf-8")
-        for chunk in ("lights_fragment_maps", "opaque_fragment"):
+        for chunk in ("lights_fragment_maps", "opaque_fragment", "premultiplied_alpha_fragment"):
             self.assertIn(f"#include <{chunk}>", three)
-        for name in ("iblIrradiance", "totalDiffuse", "totalSpecular", "totalEmissiveRadiance"):
+        for name in ("iblIrradiance", "vec3 radiance", "totalDiffuse", "totalEmissiveRadiance", "vViewPosition"):
             self.assertIn(name, three)
 
 
