@@ -259,15 +259,27 @@ def _record_parts(name, objects):
             LAST_OPTIONS[key] = (o["option_group"], o["option"], bool(o["option_default"]))
 
 
+def _pin_leg_top(obj, z, trunk):
+    """The top of a leg drawn up the flank stays in the trunk: weighted by distance it rocks with the leg and comes out of the skin as a slab."""
+    for v in obj.data.vertices:
+        if v.co.z > z:
+            for g in obj.vertex_groups:
+                g.remove([v.index])
+            obj.vertex_groups[trunk].add([v.index], 1.0, "REPLACE")
+
+
 def _make_leg(ctx, sp, st, kind, s):
     """One leg, weighted to its three bones; a leg drawn up the flank (`root`) also follows the trunk bone it lies on."""
     K, side = kind.capitalize(), "R" if s < 0 else "L"
     bones = [f"{K}{p}_{side}" for p in ("Upper", "Lower", "Foot")]
-    if sp[kind].get("root"):
-        bones.append("Chest" if kind == "front" else "Hips")
+    root, trunk = sp[kind].get("root"), "Chest" if kind == "front" else "Hips"
+    if root:
+        bones.append(trunk)
     obj = ctx.make(f"leg_{kind}_{side.lower()}", _leg_shape(sp, st, kind, s), sp.get("leg_coat", sp["coat"]), bones)
+    if root:
+        _pin_leg_top(obj, sp[kind]["profile"][root][0] + 0.01, trunk)
     if sp.get("flat_paw"):
-        _bind_paw(obj, sp[kind], f"{kind.capitalize()}Foot_{side}")
+        _bind_paw(obj, sp[kind], f"{K}Foot_{side}")
 
 
 def build(sp, style="smooth", rig_name=None):

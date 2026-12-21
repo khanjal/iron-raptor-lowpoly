@@ -2808,14 +2808,14 @@
      "hex": "#7C8088"
     },
     {
-     "part": "Legs",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
      "part": "Nose, feet and tail",
      "swatch": 16,
      "hex": "#EFB3AC"
+    },
+    {
+     "part": "Legs",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     },
     {
      "part": "Belly",

@@ -113,9 +113,8 @@ def _cow():
     # eight letters: the patches differ left and right (pet_shapes); A white, B black, P pink
     coat = {
         # the Holstein's blotches, a row for each stretch of the skin: a black neck and shoulder, a white girth, a patch that starts sooner on the left, a black rump
-        "hide": ["BBBBBBBB", "BBBBBBBB", "BBBBBBBB", "BBAAABBB", "BBAAABBB", "BAAAAABB", "AAAAAAAA", "BBAAAAAB", "BBAAABBB", "BBAAABBB", "AAAAAAAA"],
-        "body": ["BBAAABBB", "BBBAAABB", "AAAAAAAB", "AAAAABBA", "BBAAABBB", "BBBAAABB", "AAAAAAAA"], "body_caps": "AA",
-        "neck": ["BBAAABBB", "BBBBBBBB"], "head": ["B", "BBBBBBBB", "BBBBBBBA", "BBAAABBA", "P", "P"], "head_caps": "BP",
+        "hide": ["BBBBBBBB", "BBBBBBBB", "BBBBBBBB", "BBBAABBB", "BBBAABBB", "BAAAAAAB", "AAAAAAAA", "BAAAAAAA", "BBAAABBB", "BBAAABBB", "AAAAAAAA"],
+        "head": ["B", "BBBBBBBB", "BBBBBBBA", "BBAAABBA", "P", "P"], "head_caps": "BP",
         "front": ["B"] * 2 + ["A"] * 6 + ["F"], "hind": ["B"] * 2 + ["A"] * 6 + ["F"], "tail": ["A", "A", "A", "B", "B", "B"], "ears": ["BBBB"] * 3,
     }
     return ps.pet("Cow", {"A": W, "B": B, "P": K, "F": "dark_brown", "K": "rubber", "H": "enamel_white"}, d, coat)

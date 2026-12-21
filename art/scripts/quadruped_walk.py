@@ -65,6 +65,8 @@ CFG = dict(GAITS[GAIT])
 if GAIT == "walk" and globals().get("SHOULDER_SLIDE"):
     # a walk for an animal whose legs are too short to take a real stride from the elbow (the dogs): the tops of the legs slide too, like the trot and run
     CFG.update(fps=60, slide=SHOULDER_SLIDE, linear_stance=True, max_cadence=1.4)
+if GAIT == "walk" and bpy.data.objects[RIG_NAME].get("even_walk"):
+    CFG["fps"] = 60                                              # the rate a GLB is sampled at: between keys further apart a placed hoof would leave its line
 FPS = CFG["fps"]
 OFFSET = CFG["offset"]
 STANCE = CFG["stance"]
@@ -82,6 +84,7 @@ if BODY_DROP is None:
     BODY_DROP = round(0.098 * LEG_LENGTH, 3)            # 0.09 m for the cow
 bpy.context.view_layer.objects.active = rig
 bpy.ops.object.mode_set(mode="POSE")
+SCALE = rig.matrix_world.to_scale().x             # the gait's lengths are the rig's own; what the probes measure is in the world
 pb = rig.pose.bones
 for b in pb:
     b.rotation_mode = "XYZ"
@@ -221,47 +224,50 @@ def even_drop(half_stride):
     return drop
 
 
+REST_X = {(kind, side): foot_tip(f"{kind}Foot_{side}").x for kind in ("Front", "Hind") for side in ("L", "R")}
+
+
 def _hoof_miss(kind, side, u, l, y):
+    """How far (x, y, z) the flat hoof is from its place on the ground at y with these leg angles."""
     set_rot(f"{kind}Upper_{side}", x=u)
     set_rot(f"{kind}Lower_{side}", x=l)
     set_rot(f"{kind}Foot_{side}", x=-(u + l))
     bpy.context.view_layer.update()
-    tip = foot_tip(f"{kind}Foot_{side}")
-    return Vector((tip.y - y, tip.z))
+    return foot_tip(f"{kind}Foot_{side}") - Vector((REST_X[(kind, side)], y, 0.0))
 
 
-def place_hoof(kind, side, y):
-    """(upper, lower) angles in degrees that put the flat hoof on the ground at y, a front leg's middle joint ahead of the leg, a hind leg's
-    on the side it has at rest (a front leg can stand a hair past straight, which says nothing about how it folds)."""
+def _bend_leg(kind, side, aim):
+    """(upper, lower) angles in degrees that take the hoof to aim (y, z) for a body that is not turned: a front leg's middle joint ahead of the leg, a hind
+    leg's on the side it has at rest (a front leg can stand a hair past straight, which says nothing about how it folds)."""
     ahead = kind == "Front" or REST_SIDE[kind] > 0
     top, _, _, _ = _joints(kind, side)
     r_top, r_mid, r_ankle, r_tip = REST_LEG[kind]
     a, b = (r_mid - r_top).length, (r_ankle - r_mid).length
-    reach = Vector((y, 0.0)) + (r_ankle - r_tip) - top
+    reach = aim + (r_ankle - r_tip) - top
     far = min(reach.length, 0.999 * (a + b))
     bend = math.acos(max(-1.0, min(1.0, (a * a + far * far - b * b) / (2 * a * far))))
-    line = math.atan2(reach.y, reach.x)
-    guesses = []
-    for sign in (1.0, -1.0):
-        knee = Vector((math.cos(line + sign * bend), math.sin(line + sign * bend))) * a
-        side_of = -(reach.x * knee.y - reach.y * knee.x)
-        turn = math.atan2(knee.y, knee.x) - math.atan2(r_mid.y - r_top.y, r_mid.x - r_top.x)
-        shin = reach - knee
-        turn_shin = math.atan2(shin.y, shin.x) - math.atan2(r_ankle.y - r_mid.y, r_ankle.x - r_mid.x)
-        guesses.append(((side_of > 0) == ahead, math.degrees(turn), math.degrees(turn_shin - turn)))
-    _, u, l = max(guesses)
-    for _ in range(6):                                           # the body sways a little: settle on the exact spot
+    line = math.atan2(reach.y, reach.x) + (-bend if ahead else bend)
+    knee = Vector((math.cos(line), math.sin(line))) * a
+    shin = reach - knee
+    turn = line - math.atan2(r_mid.y - r_top.y, r_mid.x - r_top.x)
+    turn_shin = math.atan2(shin.y, shin.x) - math.atan2(r_ankle.y - r_mid.y, r_ankle.x - r_mid.x)
+    return math.degrees(turn), math.degrees(turn_shin - turn)
+
+
+def place_hoof(kind, side, y, dy):
+    """(upper, lower, dx) that put the flat hoof on the ground at y with the top of the leg slid dy: the leg's two angles, and how far its top gives sideways
+    so that the hoof stays put under the swaying body."""
+    aim, dx = Vector((y, 0.0)), 0.0
+    for _ in range(16):                                          # the body is turned a little: aim off by what the hoof misses, on the same side of the leg
+        set_slide(kind, side, dy, dx)
+        bpy.context.view_layer.update()
+        u, l = _bend_leg(kind, side, aim)
         miss = _hoof_miss(kind, side, u, l, y)
-        if miss.length < 1e-5:
-            break
-        du = (_hoof_miss(kind, side, u + 0.5, l, y) - miss) / 0.5
-        dl = (_hoof_miss(kind, side, u, l + 0.5, y) - miss) / 0.5
-        det = du.x * dl.y - du.y * dl.x
-        if abs(det) < 1e-12:
-            break
-        u -= max(-8.0, min(8.0, (miss.x * dl.y - miss.y * dl.x) / det))
-        l -= max(-8.0, min(8.0, (du.x * miss.y - du.y * miss.x) / det))
-    return u, l
+        if miss.length < 5e-5:
+            return u, l, dx
+        dx -= miss.x / SCALE
+        aim -= Vector((miss.y, miss.z))
+    raise RuntimeError(f"even walk: the {kind.lower()} {side} hoof cannot reach its place at y {y:+.3f} m (misses it by {miss.length * 100:.1f} cm)")
 
 
 def hoof_y(kind, x):
@@ -274,10 +280,10 @@ SLIDE = {k: CFG["slide"] * LEG_LENGTH for k in ("Front", "Hind")}   # how far (m
 upper_rest = {n: pb[n].bone.matrix_local.to_3x3().inverted() for n in pb.keys() if "Upper" in n}
 
 
-def set_slide(kind, side, dy):
-    """Move the top of the leg along the body by dy metres (+Y is towards the tail)."""
+def set_slide(kind, side, dy, dx=0.0):
+    """Move the top of the leg along the body by dy metres (+Y is towards the tail), and sideways by dx."""
     name = f"{kind}Upper_{side}"
-    pb[name].location = upper_rest[name] @ Vector((0, dy, 0))
+    pb[name].location = upper_rest[name] @ Vector((dx, dy, 0))
 
 
 def stance_direction(kind):
@@ -352,36 +358,37 @@ CURL = 0.0 if rig.get("flat_paw") else 0.45                     # a long flat pa
 
 
 def leg_angles(kind, side, p):
-    """(upper, lower, foot, slide) for one leg at gait phase p in [0, 1); p = 0 is hoof strike. Angles in degrees, slide in metres."""
+    """(upper, lower, foot, slide, sideways) for one leg at gait phase p in [0, 1); p = 0 is hoof strike. Angles in degrees, slides in metres."""
     A = SWING_ANGLE[kind]
     stance = STANCE[kind]
     d = leg_angles.direction[kind] * SLIDE[kind]
     if EVEN and p < stance:
         x = p / stance
         dy = SLIDE[kind] * (2 * x - 1)
-        set_slide(kind, side, dy)
-        u, l = place_hoof(kind, side, hoof_y(kind, x))
-        return u, l, -(u + l), dy
+        u, l, dx = place_hoof(kind, side, hoof_y(kind, x), dy)
+        return u, l, -(u + l), dy, dx
     if p < stance:
         x = p / stance
         dy = d * (2 * x - 1)
         set_slide(kind, side, dy)
         u = stance_upper(kind, side, x, dy)
         l = solve_lower(kind, side, u)
-        return u, l, -(u + l), dy
+        return u, l, -(u + l), dy, 0.0
     s = (p - stance) / (1 - stance)
     u_start, u_end = leg_angles.swing.get((kind, side), (A, -A))
+    dx_start, dx_end = leg_angles.sideways.get((kind, side), (0.0, 0.0))
     l_start = leg_angles._ends[(kind, side)][1]            # lower angle at lift-off
     l_end = leg_angles._ends[(kind, side)][0]              # lower angle at the next strike
     u = u_start + (u_end - u_start) * smooth(s)
     l = l_start + (l_end - l_start) * smooth(s) + FLEX_SIGN[kind] * FLEX[kind] * math.sin(math.pi * s) ** 1.2
     c = 1.0 - CURL * math.sin(math.pi * s)                  # let the hoof curl a little while it is lifted
     dy = d * (1 - 2 * smooth(s))                            # the top of the leg comes forward again
-    return u, l, -(u + l) * c, dy
+    return u, l, -(u + l) * c, dy, dx_start + (dx_end - dx_start) * smooth(s)
 
 
 leg_angles.direction = {}
 leg_angles.swing = {}                                            # the even walk's upper angles at lift-off and at the next strike
+leg_angles.sideways = {}                                         # and how far the top of the leg has given sideways at both
 
 
 def stance_upper(kind, side, x, dy=0.0):
@@ -436,9 +443,7 @@ for kind in ("Front", "Hind"):
 max_travel = 0.97 * min(t for _, t in reach.values())
 
 if GAIT == "walk" and math.isclose(CFG["slide"], 0.0, abs_tol=1e-9):
-    STRIDE_FRAMES = STRIDE_FRAMES or max(16, round(36 * (LEG_LENGTH / 0.92) ** 0.5))   # small animals step faster
-    if EVEN:
-        STRIDE_FRAMES += STRIDE_FRAMES % 2                      # the GLB is sampled at 60 fps: an odd number of 24 fps frames ends between two samples and the loop does not close
+    STRIDE_FRAMES = STRIDE_FRAMES or max(round(FPS * 2 / 3), round(FPS * 1.5 * (LEG_LENGTH / 0.92) ** 0.5))   # small animals step faster
     if STRIDE_LENGTH is None:
         STRIDE_LENGTH = round(0.57 * LEG_LENGTH, 3)         # 0.52 m for the cow (leg 0.92 m)
 else:
@@ -459,11 +464,12 @@ else:
     STRIDE_LENGTH = min(STRIDE_LENGTH, speed * mean_stance * STRIDE_FRAMES / FPS)
 
 if EVEN:
+    STRIDE_LENGTH *= SCALE                                       # the hooves are placed in the world
     max_travel = STRIDE_LENGTH                                   # the body sinks as far as this stride needs
     for kind in ("Front", "Hind"):
-        SLIDE[kind] = SHOULDER * STRIDE_LENGTH / 2
+        SLIDE[kind] = SHOULDER * STRIDE_LENGTH / 2 / SCALE
         leg_angles.direction[kind] = 1.0
-    BODY_DROP = even_drop((1 - SHOULDER) * STRIDE_LENGTH / 2) + 0.013 * LEG_LENGTH    # and stays that low at the top of its bob
+    BODY_DROP = even_drop((1 - SHOULDER) * STRIDE_LENGTH / 2) / SCALE + 0.013 * LEG_LENGTH    # and stays that low at the top of its bob
     print(f"even walk: the body sits {BODY_DROP * 100:.1f} cm low")
 stride = min(STRIDE_LENGTH, max_travel)
 if stride < STRIDE_LENGTH:
@@ -514,12 +520,11 @@ for kind in ("Front", "Hind"):
         liftoff = solve_lower(kind, side, A)
         if EVEN:
             set_body(o % 1.0)
-            set_slide(kind, side, -SLIDE[kind])
-            u_strike, strike = place_hoof(kind, side, hoof_y(kind, 0.0))
+            u_strike, strike, dx_strike = place_hoof(kind, side, hoof_y(kind, 0.0), -SLIDE[kind])
             set_body((o + STANCE[kind]) % 1.0)
-            set_slide(kind, side, SLIDE[kind])
-            u_lift, liftoff = place_hoof(kind, side, hoof_y(kind, 1.0))
+            u_lift, liftoff, dx_lift = place_hoof(kind, side, hoof_y(kind, 1.0), SLIDE[kind])
             leg_angles.swing[(kind, side)] = (u_lift, u_strike)
+            leg_angles.sideways[(kind, side)] = (dx_lift, dx_strike)
         leg_angles._ends[(kind, side)] = (strike, liftoff)
         set_rot(f"{kind}Upper_{side}", x=0)
         set_rot(f"{kind}Lower_{side}", x=0)
@@ -538,6 +543,7 @@ bpy.context.scene.frame_end = STRIDE_FRAMES + 1
 
 KEYED = ["Hips", "Spine", "Chest", "Neck1", "Neck2", "Head", "Ear_L", "Ear_R", "Tail1", "Tail2", "Tail3"] + \
         [f"{k}{p}_{s}" for k in ("Front", "Hind") for p in ("Upper", "Lower", "Foot") for s in ("L", "R")]
+knee_log = {f"{k}Lower_{s}": [] for k in ("Front", "Hind") for s in ("L", "R")}      # the lower legs' angles, to find a knee that snaps
 foot_log = {n: [] for n in ("FrontFoot_L", "FrontFoot_R", "HindFoot_L", "HindFoot_R")}
 for frame in range(1, STRIDE_FRAMES + 2):
     t = ((frame - 1) % STRIDE_FRAMES) / STRIDE_FRAMES
@@ -545,8 +551,9 @@ for frame in range(1, STRIDE_FRAMES + 2):
     for kind in ("Front", "Hind"):
         for side in ("L", "R"):
             p = (t - OFFSET[f"{kind}Upper_{side}"]) % 1.0
-            u, l, f, dy = leg_angles(kind, side, p)
-            set_slide(kind, side, dy)
+            u, l, f, dy, dx = leg_angles(kind, side, p)
+            set_slide(kind, side, dy, dx)
+            knee_log[f"{kind}Lower_{side}"].append(l)
             set_rot(f"{kind}Upper_{side}", x=u)
             set_rot(f"{kind}Lower_{side}", x=l)
             set_rot(f"{kind}Foot_{side}", x=f)
@@ -601,6 +608,13 @@ def joint_side(kind):
     return min(seen), max(seen)
 
 
+if EVEN:
+    snap = max(abs(b - a) for angles in knee_log.values() for a, b in zip(angles, angles[1:])) * FPS
+    print(f"even walk: a knee turns at most {snap:.0f} degrees a second")
+    if snap > 900.0:                                             # the goat, the quickest of the four, reaches about 320; the pig whose knee flipped, 1,140
+        raise RuntimeError(f"even walk: a knee snaps: {snap:.0f} degrees a second")
+    if max(worst_drift, worst_height) > 0.1:
+        raise RuntimeError(f"even walk: a planted hoof slides {worst_drift:.2f} cm or stands {worst_height:.2f} cm off the ground")
 for kind in ("Front", "Hind"):
     lo_side, hi_side = joint_side(kind)
     # a straight leg stands a little either side of the line (a front leg locks a little past straight under load); the offsets are in world units, so is this

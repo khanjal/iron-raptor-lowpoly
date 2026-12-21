@@ -534,7 +534,7 @@ def _fine_body(p, d, coat):
         if d.get("wool"):
             sections = _woolly(sections, d["wool"])
         p.begin()
-        p.loft(bm, sections, coat.get("body_fine") or fine_rows(coat["body"], source), _caps(coat, "body"))
+        p.loft(bm, sections, fine_rows(coat["body"], source), _caps(coat, "body"))
     return build
 
 
