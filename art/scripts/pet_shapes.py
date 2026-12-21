@@ -621,6 +621,14 @@ def _plain_leg(p, d, coat):
     return build
 
 
+def _fine_face(ctx, p, d, coat):
+    """The mouth and the cheeks, which only the finer build has."""
+    if d["mouth"] in ("pads", "jaw"):
+        make_mouth(ctx, p, d, coat["head"][-1])
+    if d.get("cheeks"):
+        make_cheeks(ctx, p, d, row_letters(coat["head"][2], 8)[2])
+
+
 def _extras(p, d, coat):
     """The parts beside the body, the head, the legs and the tail."""
     def extras(ctx):
@@ -638,10 +646,8 @@ def _extras(p, d, coat):
             make_nose(ctx, p, head[-1], *d["nose"])
         for fn in d.get("more", ()):
             fn(ctx, p, tree)
-        if FINE and d["mouth"] in ("pads", "jaw"):
-            make_mouth(ctx, p, d, coat["head"][-1])
-        if FINE and d.get("cheeks"):
-            make_cheeks(ctx, p, d, row_letters(coat["head"][2], 8)[2])
+        if FINE:
+            _fine_face(ctx, p, d, coat)
     return extras
 
 

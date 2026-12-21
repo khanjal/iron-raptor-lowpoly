@@ -249,6 +249,15 @@ def _record_parts(name, objects):
             LAST_OPTIONS[key] = (o["option_group"], o["option"], bool(o["option_default"]))
 
 
+def _make_leg(ctx, sp, st, kind, s):
+    """One leg, weighted to its three bones; a leg drawn up the flank (`root`) also follows the trunk bone it lies on."""
+    K, side = kind.capitalize(), "R" if s < 0 else "L"
+    bones = [f"{K}{p}_{side}" for p in ("Upper", "Lower", "Foot")]
+    if sp[kind].get("root"):
+        bones.append("Chest" if kind == "front" else "Hips")
+    ctx.make(f"leg_{kind}_{side.lower()}", _leg_shape(sp, st, kind, s), sp.get("leg_coat", sp["coat"]), bones)
+
+
 def build(sp, style="smooth", rig_name=None):
     """Build the species in the given style; returns (mesh object, rig object). Exports nothing."""
     st = STYLES[style]
@@ -259,7 +268,6 @@ def build(sp, style="smooth", rig_name=None):
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
     parts, options = [], []
     ctx = Context(name, coll, rig, st, parts, options)
-    side = lambda s: "R" if s < 0 else "L"
 
     # a species can ask for its own number of sides, whatever the style (the farm dog's head and tail need theirs to read as a dog's; they do not follow the style's)
     body_n = sp.get("body_n", st["body_n"])
@@ -271,9 +279,7 @@ def build(sp, style="smooth", rig_name=None):
              sp.get("head_coat", sp["coat"]), sp.get("head_bones", ["Chest", "Neck1", "Neck2", "Head"]))
     for s in (-1, 1):
         for kind in ("front", "hind"):
-            K = kind.capitalize()
-            ctx.make(f"leg_{kind}_{side(s).lower()}", _leg_shape(sp, st, kind, s),
-                     sp.get("leg_coat", sp["coat"]), [f"{K}{p}_{side(s)}" for p in ("Upper", "Lower", "Foot")] + (["Chest" if kind == "front" else "Hips"] if sp[kind].get("root") else []))
+            _make_leg(ctx, sp, st, kind, s)
     ctx.make("tail", shapes.get("tail") or (lambda bm: common.loft(bm, [common.ring_z(z, 0, y, r, r, n=tail_n) for z, y, r in sp["tail"]])),
              sp.get("tail_coat", sp["coat"]), ["Tail1", "Tail2", "Tail3"], sub=0)
     if "extras" in sp:
