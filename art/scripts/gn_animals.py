@@ -25,7 +25,7 @@ import species_pets
 import species                       # first: it imports species_wild, which imports it back
 import species_wild
 import species_critters
-for m in (common, quadruped_rig, pet_shapes, farm_heads, species_farm_dog, species_pets, species_critters, species_wild, species_farm, species, quadruped_builder):
+for m in (common, quadruped_rig, pet_shapes, farm_heads, species_farm, species_farm_dog, species_pets, species_critters, species_wild, species, quadruped_builder):
     importlib.reload(m)
 
 names = globals().get("SPECIES_LIST") or list(species.SPECIES)

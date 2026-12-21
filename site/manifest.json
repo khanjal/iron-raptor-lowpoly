@@ -2521,6 +2521,11 @@
      "part": "Back",
      "swatch": 15,
      "hex": "#2E2E32"
+    },
+    {
+     "part": "Muzzle",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -2789,7 +2794,7 @@
    "interactive": false,
    "triangles": 1968,
    "size": [
-    0.172,
+    0.164,
     0.226,
     0.749
    ],
@@ -2907,7 +2912,7 @@
    "interactive": false,
    "triangles": 1420,
    "size": [
-    0.164,
+    0.161,
     0.439,
     0.528
    ],
