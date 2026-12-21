@@ -1,0 +1,393 @@
+"""What the ships are built with: colour names, closed solids and cuts, the framed door, the welled landing leg, the walk-in room and placing helpers.
+
+A door is built shut, filling its opening and flush with the face round it; a landing leg's foot is the lid of its own well. A room is cut out of the solid hull,
+so every wall has thickness and nothing of the hull reaches inside.
+"""
+
+import math
+from math import cos, radians, sin
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+import common
+import props_lib
+
+GREY, DARK, METAL, CYAN, GREEN, AMBER = "alien_grey", "alien_dark", "metal_dark", "glow_cyan", "glow_green", "glow_amber"
+VIOLET, GOLD, ACID, GLASS, CLEAR, SCREEN = "alien_violet", "alien_gold", "alien_green", "glass", "clear_glass", "screen"
+GALV, CONCRETE, BLUE, RED, YELLOW, RUST = "metal_galv", "concrete", "truck_blue", "barn_red", "paint_yellow", "rust"
+WOOD, DIRT, SHADOW, BLACK = "wood_dark", "dirt", "shadow", "black"
+RAMP, HINGE, SLIDE = "ShipRamp", "hinge", "slide"
+GAP = 0.012
+THICK = 0.12
+
+# ===== solids and cuts ===========================================================================================================
+
+
+def solid(rings):
+    """A closed bmesh lofted through rings of equal length."""
+    bm = bmesh.new()
+    common.loft(bm, [[Vector(v) for v in r] for r in rings])
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def box_bm(x0, x1, y0, y1, z0, z1):
+    bm = bmesh.new()
+    common.add_box(bm, ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), (x1 - x0, y1 - y0, z1 - z0))
+    return bm
+
+
+def prism(points, z0, z1):
+    """An upright prism over a polygon in x, y."""
+    return solid([[(x, y, z0) for x, y in points], [(x, y, z1) for x, y in points]])
+
+
+def yz_prism(points, x0, x1):
+    """A prism along X over a polygon in y, z."""
+    return solid([[(x0, y, z) for y, z in points], [(x1, y, z) for y, z in points]])
+
+
+def ngon(r, n, phase=0.0, front=None):
+    """A polygon of circumradius r; front clamps y so that nothing comes further forward than it."""
+    pts = [(r * cos(radians(phase) + math.tau * k / n), r * sin(radians(phase) + math.tau * k / n)) for k in range(n)]
+    return pts if front is None else [(x, max(y, front)) for x, y in pts]
+
+
+def round_solid(profile, n, phase=0.0, front=None):
+    return solid([[(x, y, z) for x, y in ngon(max(r, 0.03), n, phase, front)] for z, r in profile])
+
+
+def ring_solid(section, n, cx=0.0, cy=0.0, cz=0.0, phase=0.0):
+    """A closed ring: the (radius, z) polygon `section` swept round a vertical axis."""
+    bm = bmesh.new()
+    rows = []
+    for k in range(n):
+        a = radians(phase) + math.tau * k / n
+        rows.append([bm.verts.new((cx + r * cos(a), cy + r * sin(a), cz + z)) for r, z in section])
+    m = len(section)
+    for k in range(n):
+        a, b = rows[k], rows[(k + 1) % n]
+        for i in range(m):
+            bm.faces.new((a[i], a[(i + 1) % m], b[(i + 1) % m], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _object(bm, name):
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+def cut(bm, cutters):
+    """bm with every cutter taken out of it (exact boolean)."""
+    for cutter in cutters:
+        a, b = _object(bm, "cut_a"), _object(cutter.copy(), "cut_b")
+        mod = a.modifiers.new("cut", "BOOLEAN")
+        mod.operation, mod.solver, mod.object = "DIFFERENCE", "EXACT", b
+        bm = bmesh.new()
+        bm.from_object(a, bpy.context.evaluated_depsgraph_get())
+        for ob in (a, b):
+            me = ob.data
+            bpy.data.objects.remove(ob)
+            bpy.data.meshes.remove(me)
+    return bm
+
+
+def put(p, bm, colour, cutters=()):
+    """Add a solid to the prop, after cutting; colour is a swatch name or fn(centre, normal) -> name."""
+    if cutters:
+        bm = cut(bm, cutters)
+    bm.normal_update()
+    for f in bm.faces:
+        name = colour(f.calc_center_median(), f.normal) if callable(colour) else colour
+        dst = p._bm(name)
+        dst.faces.new([dst.verts.new(v.co) for v in f.verts])
+    bm.free()
+
+
+def face(p, colour, pts, out):
+    p.poly(colour, pts, facing=out)
+
+
+# ===== the door ==================================================================================================================
+
+def door(p, hinge_y, hinge_z, width, length, thick, front, colours, rest_open, bands=(), treads=7):
+    """The part `ShipRamp`, built shut: a slab standing in its frame with its outer face flush at y = hinge_y, hinged on its outer bottom edge.
+    front is -1 for a door in the front face, +1 for one in the rear. Returns the opening angle that puts its tip on the ground (z 0).
+    colours = (edge, panel, stripe, tread); bands are (u0, u1) heights of the stripe on the outer face."""
+    edge, panel, stripe, tread = colours
+    angle = math.degrees(math.acos(-hinge_z / length))
+    limit = angle if front < 0 else -angle
+    y_out, y_in = hinge_y, hinge_y - front * thick
+    w = width / 2
+    with p.part(RAMP, pivot=(0, hinge_y, hinge_z), kind=HINGE, axis="x", limit=round(limit, 3), rest=round(limit, 3) if rest_open else 0.0):
+        def quad(colour, y, x0, x1, u0, u1, out):
+            face(p, colour, [(x0, y, hinge_z + u0), (x1, y, hinge_z + u0), (x1, y, hinge_z + u1), (x0, y, hinge_z + u1)], (0, out, 0))
+        rim = 0.14
+        cuts = sorted({0.0, rim, length - rim, length, *[u for b in bands for u in b]})
+        for u0, u1 in zip(cuts, cuts[1:]):
+            mid = (u0 + u1) / 2
+            inner = stripe if any(a <= mid <= b for a, b in bands) else panel
+            if mid < rim or mid > length - rim:
+                quad(edge, y_out, -w, w, u0, u1, front)
+            else:
+                quad(edge, y_out, -w, -w + rim, u0, u1, front)
+                quad(inner, y_out, -w + rim, w - rim, u0, u1, front)
+                quad(edge, y_out, w - rim, w, u0, u1, front)
+        step = length / (2 * treads + 1)
+        for k in range(2 * treads + 1):
+            quad(tread if k % 2 else panel, y_in, -w + rim, w - rim, k * step, (k + 1) * step, -front)
+        for sx in (-1, 1):                                    # lit kerbs on the walking face
+            quad(edge, y_in, *sorted((sx * w, sx * (w - rim))), 0.0, length, -front)
+        for x, out in ((-w, -1), (w, 1)):
+            face(p, edge, [(x, y_out, hinge_z), (x, y_in, hinge_z), (x, y_in, hinge_z + length), (x, y_out, hinge_z + length)], (out, 0, 0))
+        for z, out in ((hinge_z, -1), (hinge_z + length, 1)):
+            face(p, edge, [(-w, y_out, z), (w, y_out, z), (w, y_in, z), (-w, y_in, z)], (0, 0, out))
+    return angle
+
+
+def turned(pts, x, y, angle):
+    c, s = cos(angle), sin(angle)
+    return [(x + u * c - v * s, y + u * s + v * c) for u, v in pts]
+
+
+def well(x, y, half, travel, angle=0.0):
+    """The cutter of a leg well: a square shaft open downwards, deep enough for the stowed leg."""
+    sq = turned([(-half, -half), (half, -half), (half, half), (-half, half)], x, y, angle)
+    return prism(sq, -1.0, 2 * travel + 0.25)
+
+
+def leg(p, index, x, y, half, travel, strut_colour, foot_colour, angle=0.0):
+    """ShipLeg_<index>: a foot plate that is the lid of its well, and a strut. Built stowed (`travel` up) and exported down, as the committed ships are."""
+    f = half - 0.01
+    z0 = travel
+    with p.part(f"ShipLeg_{index}", pivot=(x, y, 0.0), kind=SLIDE, axis="z", limit=-travel, rest=-travel):
+        put(p, prism(turned([(-f, -f), (f, -f), (f, f), (-f, f)], x, y, angle), z0, z0 + 0.16), foot_colour)
+        s = 0.2
+        put(p, prism(turned([(-s, -s), (s, -s), (s, s), (-s, s)], x, y, angle), z0 + 0.16, z0 + travel + 0.22), strut_colour)
+        put(p, prism(turned([(-s - .08, -s - .08), (s + .08, -s - .08), (s + .08, s + .08), (-s - .08, s + .08)], x, y, angle), z0 + 0.16, z0 + 0.34), strut_colour)
+    p.slot(f"ShipFoot_{index}", (x, y, 0.0), size=(2 * half, 2 * half, 0.0))
+
+
+# ===== a walk-in room behind a framed door ========================================================================================
+
+class Entry:
+    """A doorway in the front (front=-1, faces -Y) or the back (front=+1) of a hull: the face at y, a floor, a door `width` x `length`."""
+
+    def __init__(self, y, floor, width, length, front=-1):
+        self.y, self.floor, self.width, self.length, self.front = y, floor, width, length, front
+        self.hinge = floor - 0.06
+
+    def gate(self, depth, margin=0.25):
+        """The gate block, uncut: cut the hull by it too, so the two never leave one face twice."""
+        half, low, top = self.width / 2 + margin, max(0.02, self.floor - 0.4), self.hinge + self.length + margin
+        chamfer = margin
+        pts = [(-half, low), (half, low), (half, top - chamfer), (half - chamfer, top), (-half + chamfer, top), (-half, top - chamfer)]
+        back = self.y - self.front * depth
+        return solid([[(x, self.y, z) for x, z in pts], [(x, back, z) for x, z in pts]])
+
+    def cutters(self, reach):
+        """The door's own recess and the passage from behind it, `reach` m into the hull."""
+        inner = self.y - self.front * (THICK + 0.02)
+        ys = sorted((self.y + self.front * 3.0, inner))
+        frame = box_bm(-self.width / 2 - GAP, self.width / 2 + GAP, ys[0], ys[1], self.hinge - 0.01, self.hinge + self.length + GAP)
+        deep = sorted((self.y - self.front * THICK, self.y - self.front * reach))
+        passage = box_bm(-self.width / 2 - 0.02, self.width / 2 + 0.02, deep[0], deep[1], self.floor, self.hinge + self.length - 0.02)
+        return [frame, passage]
+
+    def door(self, p, colours, rest_open=False, bands=(), treads=5):
+        return door(p, self.y, self.hinge, self.width, self.length, THICK, self.front, colours, rest_open, bands=bands, treads=treads)
+
+
+def lined(inside, wall, floor, ceiling, outside):
+    """A colour function for a hull with a room in it: the room's floor, walls and ceiling, and `outside` (a name or fn) elsewhere."""
+    def colour(c, n):
+        if inside(c):
+            if n.z > 0.7:
+                return floor
+            return ceiling if n.z < -0.7 else wall
+        return outside(c, n) if callable(outside) else outside
+    return colour
+
+
+def in_box(x, y0, y1, z0, z1):
+    """Is a point inside |x|, y0..y1, z0..z1 (a little generous, so the room's own faces count)."""
+    def test(c):
+        return abs(c.x) <= x + 0.02 and y0 - 0.02 <= c.y <= y1 + 0.02 and z0 - 0.02 <= c.z <= z1 + 0.02
+    return test
+
+
+def any_of(*tests):
+    return lambda c: any(t(c) for t in tests)
+
+
+# ===== placing ===================================================================================================================
+
+class At:
+    """Draw in a frame of its own: origin (x, y, z) in the prop, turned `yaw` degrees about Z."""
+
+    def __init__(self, p, x=0.0, y=0.0, z=0.0, yaw=0.0):
+        self.p, self.o, self.yaw = p, Vector((x, y, z)), yaw
+
+    def v(self, point):
+        return tuple(self.o + Matrix.Rotation(radians(self.yaw), 3, "Z") @ Vector(point))
+
+    def box(self, colour, centre, size, tilt=(0.0, 0.0), taper=1.0):
+        self.p.box(colour, self.v(centre), size, rot=(tilt[0], tilt[1], self.yaw), taper=taper)
+
+    def rod(self, colour, a, b, width, height=None):
+        props_lib.rod(self.p, colour, self.v(a), self.v(b), width, height)
+
+    def cyl(self, colour, centre, radius, height, n=8, top=None):
+        self.p.cyl(colour, self.v(centre), radius, height, n=n, top_radius=top)
+
+
+# ===== small shapes ===============================================================================================================
+
+def chain(p, colour, points, width, height=None):
+    """A bent bar: straight beams from point to point (a cable, a strap, a leg)."""
+    for a, b in zip(points, points[1:]):
+        props_lib.rod(p, colour, a, b, width, height)
+
+
+def ring(p, colour, centre, r_in, r_out, height, n=8, phase=0.0):
+    """A flat closed ring standing on centre."""
+    put(p, ring_solid([(r_in, 0.0), (r_out, 0.0), (r_out, height), (r_in, height)], n, *centre, phase=phase), colour)
+
+
+def turned_solid(profile, centre=(0.0, 0.0, 0.0), n=8, axis="z", phase=0.0):
+    """A solid of revolution from (height, radius) pairs, about an axis through centre along z, y or x."""
+    bm = round_solid(profile, n, phase)
+    turn = {"z": Matrix.Identity(4), "y": Matrix.Rotation(radians(-90), 4, "X"), "x": Matrix.Rotation(radians(90), 4, "Y")}[axis]
+    bmesh.ops.transform(bm, matrix=Matrix.Translation(centre) @ turn, verts=bm.verts)
+    return bm
+
+
+def polar(radius, degrees):
+    return radius * cos(radians(degrees)), radius * sin(radians(degrees))
+
+
+def around(count, radius, phase=0.0):
+    """(angle in degrees, x, y) of `count` places evenly round a circle."""
+    for k in range(count):
+        deg = phase + 360 * k / count
+        yield deg, radius * cos(radians(deg)), radius * sin(radians(deg))
+
+
+# ===== the size each model had ====================================================================================================
+
+def fit(p, box):
+    """Stretch the finished body to exactly the box (x0, y0, z0, x1, y1, z1) the model has always had: same size, same origin, same back face."""
+    def settle(obj):
+        verts = obj.data.vertices
+        lo = [min(v.co[i] for v in verts) for i in range(3)]
+        hi = [max(v.co[i] for v in verts) for i in range(3)]
+        for v in verts:
+            for i in range(3):
+                v.co[i] = box[i] + (v.co[i] - lo[i]) * (box[i + 3] - box[i]) / (hi[i] - lo[i])
+    p.post = settle
+
+
+# ===== cockpits ===================================================================================================================
+
+COAMING = 0.85                                           # the cockpit's rim above its floor
+
+
+def tub(x, y, floor):
+    """The cutter of a cockpit whose sitter's origin is at (x, y, floor): footwell, elbow room, open upwards."""
+    return box_bm(x - 0.62, x + 0.62, y - 0.88, y + 0.46, floor, floor + 3.0)
+
+
+def in_tub(x, y, floor):
+    return lambda c: abs(c.x - x) <= 0.63 and y - 0.89 <= c.y <= y + 0.47 and floor - 0.01 <= c.z <= floor + COAMING + 0.01
+
+
+def canopy(p, x, y, floor, frame=METAL, open_degrees=65.0):
+    """The part `Canopy`: a clear bubble with a frame, hinged along its back edge on the coaming; it lifts to let the pilot in."""
+    base = floor + COAMING + 0.036
+    stations = ((-0.98, 0.52, 0.18), (-0.62, 0.7, 0.6), (-0.14, 0.72, 0.8), (0.34, 0.72, 0.8), (0.56, 0.66, 0.36))
+
+    def shell_at(shrink):
+        rings = []
+        for dy, half, high in stations:
+            w, h = half - shrink, high - shrink
+            rings.append([(x + u * w, y + dy, base + v * h) for u, v in ((-1, 0), (1, 0), (0.93, 0.62), (0.5, 1), (-0.5, 1), (-0.93, 0.62))])
+        return rings
+    pivot = (x, y + 0.56, base)
+    with p.part("Canopy", pivot=pivot, kind=HINGE, axis="x", limit=-open_degrees, rest=0.0):
+        outer = shell_at(0.0)
+        for a, b in zip(outer, outer[1:]):
+            for i in range(1, 6):
+                p.poly(CLEAR, [a[i], a[(i + 1) % 6], b[(i + 1) % 6], b[i]], away_from=(x, (a[0][1] + b[0][1]) / 2, base))
+        for end, out in ((outer[0], -1), (outer[-1], 1)):
+            p.poly(CLEAR, end, facing=(0, out, 0))
+        for i in (0, 1):                                 # the sill rails, and a hoop behind the pilot's head
+            chain(p, frame, [r[i] for r in outer], 0.05)
+        chain(p, frame, [outer[3][i] for i in (0, 5, 4, 3, 2, 1)], 0.05)
+
+
+def dome(p, rings, colour=CLEAR):
+    """One outward layer of panes between rings of equal length (no caps), so nothing blended lies behind it."""
+    for a, b in zip(rings, rings[1:]):
+        pts = [Vector(q) for q in a + b]
+        middle = sum(pts, Vector()) / len(pts)
+        for i in range(len(a)):
+            j = (i + 1) % len(a)
+            p.poly(colour, [a[i], a[j], b[j], b[i]], away_from=middle)
+
+
+def circle(radius, z, n, x=0.0, y=0.0, phase=0.0):
+    return [(x + radius * cos(radians(phase + 360 * k / n)), y + radius * sin(radians(phase + 360 * k / n)), z) for k in range(n)]
+
+
+# ===== registry and hulls with rooms ==============================================================================================
+
+PIECES = {}                                              # name -> (builder, group); ships.py and ship_parts.py fill it
+
+
+def piece(group, name):
+    def add(fn):
+        PIECES[name] = (fn, group)
+        return fn
+    return add
+
+
+def passage_test(entry, reach):
+    ys = sorted((entry.y - entry.front * THICK, entry.y - entry.front * reach))
+    return in_box(entry.width / 2 + 0.02, ys[0], ys[1], entry.floor, entry.hinge + entry.length - 0.02)
+
+
+def hull_with_door(p, entry, hulls, room, colours, gate_depth, reach, margin=0.25, extra=()):
+    """Put solids round a walk-in room behind a framed door. room = (cutter, inside test); colours = (wall, floor, ceiling, gate);
+    hulls = [(solid, outside colour)]; extra = more (cutter, inside test) pairs, open to the room."""
+    wall, floor, ceiling, frame = colours
+    inside = any_of(room[1], passage_test(entry, reach), *(test for _, test in extra))
+    cutters = [room[0], *(c for c, _ in extra), *entry.cutters(reach)]
+    gate = entry.gate(gate_depth, margin)
+    for bm, outside in hulls:
+        put(p, bm, lined(inside, wall, floor, ceiling, outside), cutters + [gate.copy()])
+    put(p, gate, lined(inside, wall, floor, ceiling, frame), cutters)
+
+
+def box_room(half, y0, y1, z0, z1):
+    return box_bm(-half, half, y0, y1, z0, z1), in_box(half, y0, y1, z0, z1)
+
+
+def in_bm(bm):
+    """Is a point in the box of a cutter (its faces count)."""
+    low = [min(v.co[i] for v in bm.verts) - 0.02 for i in range(3)]
+    high = [max(v.co[i] for v in bm.verts) + 0.02 for i in range(3)]
+    return lambda c: all(a <= v <= b for a, v, b in zip(low, c, high))
+
+
+def cockpit_hull(p, hull, x, y, floor, outside, frame=METAL, extra=(), open_degrees=65.0):
+    """Put a craft's hull with a cockpit tub in it (and any bay cutters), and the canopy over the tub."""
+    inside = any_of(in_tub(x, y, floor), *(in_bm(b) for b in extra))
+    put(p, hull, lined(inside, DARK, frame, DARK, outside), [tub(x, y, floor), *extra])
+    canopy(p, x, y, floor, frame, open_degrees)

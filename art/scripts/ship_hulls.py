@@ -1,27 +1,12 @@
-"""The crew's ship in several varieties (issue #212): one walkable interior shell, three outsides, each with a ramp and (two of them) landing legs that are named parts.
+"""The crew's ship in three varieties (issue #212): one walk-in interior, three outsides, each with a ramp and (two of them) landing legs as named parts.
 
 Run in Blender:  import runpy; runpy.run_path(r"<repo>/art/scripts/ship_hulls.py", run_name="__main__")
-Optional global HULL_LIST, e.g. ["egg"] (keys of HULLS). Each exports to Assets/Art/Global/Vehicles/<name>.fbx and its parts to art/data/interactions.json.
+Optional global HULL_LIST, e.g. ["egg"] (keys of HULLS). The saucer (GV_CrashedShip_01) is built here too and exported by vehicles.py.
 
-What every variety has in common, because the colliders are shared (Assets/Editor/FarmsteadBuilder.BuildLandedShip builds them from FarmsteadLayout's Ship*
-numbers and puts whichever outside the mission seed picks over them):
-  - the same walkable inside: a 12-sided deck at 0.5 m, a ring of 12 wall panels at r 5.2 (panel 0 is the doorway, 2.9 wide and 2.4 high, in front, -Y), a flat
-    ceiling at 3.4, two seats and a power core. Only the colours (THEMES) differ. The console (terminals.py) and the set dressing (ship_props.py) are models of
-    their own, placed by FarmsteadShipInterior.cs: those, not the hull, are what the interior TYPES change
-  - the doorway: a sill, jambs and a head between the wall ring and the skin, so the way in is a tunnel through the hull, centred on the front
-  - a ramp, 2.4 m wide, 3.6 m long, from the sill (y -5.95, 0.44 m up) down to the ground, like the collider
-
-What differs: the outside (a saucer is vehicles.py `crashed_ship`; here an egg (a tall rounded pod on four feet) and a freighter (a box with containers on top, a
-bridge and engines)), the colours, the glow and the way the landing gear folds.
-
-THE PARTS (for the arrival and take-off, issue #213; also listed in art/data/interactions.json and docs/art/ship-varieties.md). The model is EXPORTED OPEN, as the
-ship stands once it has landed: the ramp down, the legs out. Each part is an object of its own with its origin on its pivot:
-    ShipRamp   a hinge about X at the sill's outer edge, (0, -5.95, 0.44). Open = down to the ground (the exported pose). `limit` 85 degrees: closed it stands almost
-               upright in front of the doorway, closing it like a drawbridge
-    ShipLeg_n  (egg and freighter) a slide along Z: open = out to the ground (the exported pose), `limit` metres up into the hull (negative = the way it moves to open)
-The saucer has a ramp part and four fixed legs (the crashed ship sits on them: it settles).
-
-Models face -Y, origin on the ground at the centre, 1 unit = 1 m.
+Shared by all three (the game's colliders are built for it): deck top 0.5 m, a ring of 12 wall panels at r 5.2 with the doorway in front (-Y), ceiling at 3.4, two
+seats and a power core. The ramp is a door 2.4 x 3.6 m hinged at (0, -5.95, 0.44): shut it stands upright, filling its frame and flush with it; open its tip rests
+on the ground. A leg slides up into a well in the hull, where its foot is the lid. Models are exported open, legs down. What the game places in the room
+(terminals.py, ship_props.py) stands against the walls: the fixed fittings here keep inside r 3.8 and leave the walkway from the door clear.
 """
 
 import importlib
@@ -32,312 +17,407 @@ from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
-# Blender is shared by several sessions, each running scripts from its own checkout: a `common` another checkout imported first would make this one write
-# its FBX into that checkout. Drop modules that came from somewhere else so they are imported from here.
-for _n in ("common", "props_lib", "emitters"):
+# Blender is shared by several sessions, each running scripts from its own checkout: drop modules that came from somewhere else.
+for _n in ("common", "props_lib", "emitters", "ship_kit", "ship_engines", "ship_fittings"):
     _m = sys.modules.get(_n)
     if _m is not None and Path(getattr(_m, "__file__", "") or "").resolve().parent != _HERE:
         sys.modules.pop(_n, None)
 
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import common
 import props_lib
-for _m in (common, props_lib):
+import ship_kit
+import ship_engines as eng
+import ship_fittings as fit_
+for _m in (common, props_lib, ship_kit, eng, fit_):
     importlib.reload(_m)
+from ship_kit import (CLEAR, circle, dome, in_box, AMBER, BLACK, BLUE, CONCRETE, CYAN, DARK, DIRT, GALV, GAP, GOLD, GREEN, GREY, METAL, RED, RUST, VIOLET, WOOD, YELLOW, At, box_bm, door, leg,
+                      ngon, prism, put, ring_solid, round_solid, solid, turned_solid, well, yz_prism)
+
 Prop = props_lib.Prop
 rod = props_lib.rod
 lathe = props_lib.lathe
 
-# The walkable inside, shared with FarmsteadLayout.cs (Ship* constants) and vehicles.py: change all three
-SHIP_INNER_RADIUS = 5.2
-SHIP_WALL = 0.5
-SHIP_DECK = 0.5
-SHIP_CEILING = 3.4
-SHIP_PANELS = 12
-SHIP_DOOR_HEIGHT = 2.4
-SHIP_RAMP_RUN = 3.6
-SHIP_RAMP_WIDTH = 2.4
-RAMP_PIVOT = (0.0, -5.95, SHIP_DECK - 0.06)                 # the ramp's top edge: the hinge
-RAMP_OPEN_DEGREES = 85.0
-
-HULL_N = 40                                                  # sides of a round hull skin: 9 degrees each, so three of them are the width of the doorway
-HULL_PHASE = 4.5                                             # turned so a face is centred on the front (-Y)
-
-THEMES = {
-    # wall panels, the dark band round them, the glow colour, the seats' colour, the colour of the power core's caps
-    "saucer": {"wall": "alien_grey", "band": "alien_dark", "glow": "glow_cyan", "seat": "alien_dark", "cap": "alien_dark", "floor": "alien_grey"},
-    "egg": {"wall": "alien_gold", "band": "alien_violet", "glow": "glow_green", "seat": "alien_violet", "cap": "alien_dark", "floor": "alien_dark"},
-    "freighter": {"wall": "concrete", "band": "metal_dark", "glow": "glow_amber", "seat": "rust", "cap": "metal_dark", "floor": "metal_galv"},
-}
+R_IN, DECK, CEIL = 5.2, 0.5, 3.4
+DOOR_Y, DOOR_Z, DOOR_W, DOOR_L, DOOR_T = -5.95, 0.44, 2.4, 3.6, 0.12
+PANEL_W = 2 * R_IN * math.tan(radians(15)) + 0.06
 
 
-# ===== Pieces shared by every variety ============================================================================================
-
-def front_faces():
-    """The three faces of a HULL_N-sided skin (turned by HULL_PHASE) that are centred on the front (270 degrees): the doorway is cut out of them."""
-    front = int(round((270 - HULL_PHASE) / (360 / HULL_N) - 0.5))
-    return (front - 1, front, front + 1)
-
-
-def skin(p, colour, profile, n=HULL_N, phase=HULL_PHASE, cut_rings=(), cut_faces=(), cap=True, cap_bottom=None, cap_top=None):
-    """A solid of revolution skinned by hand so a doorway can be left out of it: faces k in cut_faces between the rings in cut_rings (the quad between ring i
-    and ring i + 1 is i) are not made. cap closes both ends; cap_bottom and cap_top override it for one end."""
-    c, s = cos(radians(phase)), sin(radians(phase))
-    bm = p._bm(colour)
-    vr = []
-    for z, r in profile:
-        ring = common.ring_z(z, 0.0, 0.0, max(r, 0.0001), max(r, 0.0001), n=n)
-        vr.append([bm.verts.new(Vector((pt.x * c - pt.y * s, pt.x * s + pt.y * c, pt.z))) for pt in ring])
-    for i in range(len(vr) - 1):
-        for k in range(n):
-            if i in cut_rings and k in cut_faces:
-                continue
-            a, b = vr[i], vr[i + 1]
-            bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
-    if cap if cap_bottom is None else cap_bottom:
-        bm.faces.new(vr[0])
-    if cap if cap_top is None else cap_top:
-        bm.faces.new(vr[-1][::-1])
-    bmesh.ops.delete(bm, geom=[v for ring in vr for v in ring if not v.link_faces], context="VERTS")      # the ring points of the cut faces, left with no face
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+def walk_cutters():
+    """The room, the doorway (door-sized, as deep as the door) and the passage behind it."""
+    room = prism(ngon(R_IN / cos(radians(15)), 12, 15), DECK - 0.05, CEIL + 0.05)
+    frame = box_bm(-DOOR_W / 2 - GAP, DOOR_W / 2 + GAP, -9.0, DOOR_Y + DOOR_T + 0.02, DOOR_Z - 0.01, DOOR_Z + DOOR_L + GAP)
+    passage = box_bm(-1.425, 1.425, DOOR_Y + DOOR_T, -4.9, DECK - 0.004, 2.9)
+    return [room, frame, passage]
 
 
-def profile_r(profile, z):
-    """The radius of a (z, r) profile at height z (linear between its points)."""
-    for (z0, r0), (z1, r1) in zip(profile, profile[1:]):
-        if z0 <= z <= z1:
-            return r0 + (r1 - r0) * (z - z0) / (z1 - z0) if z1 > z0 else r0
-    return profile[-1][1]
+def is_inside(c):
+    """A face of the hull that looks into the room or the passage."""
+    if not DECK - 0.06 <= c.z <= CEIL + 0.06:
+        return False
+    if abs(c.x) <= 1.43 and -5.84 <= c.y <= -4.9:
+        return True
+    return all(c.x * cos(radians(k * 30)) + c.y * sin(radians(k * 30)) <= R_IN + 0.02 for k in range(12))
 
 
-def door_side():
-    """The width of a wall panel (and of the doorway), a little over the chord of its 30 degrees."""
-    return 2 * SHIP_INNER_RADIUS * math.tan(math.radians(180 / SHIP_PANELS)) + 0.06
-
-
-def shell(p, th, deck_bottom=0.18, deck_radius_bottom=3.3):
-    """The walkable inside every variety has: the deck, the doorway's sill, jambs and head, the ring of 12 wall panels with its dark band, the ceiling with its
-    lit rim, two seats, the power core and a lit strip down the deck. th is a THEMES entry. Nothing here is a collider: the colliders are FarmsteadBuilder's."""
-    r_in, deck, ceil = SHIP_INNER_RADIUS, SHIP_DECK, SHIP_CEILING
-    side = door_side()
-    ph = 180 / SHIP_PANELS
-
-    # the deck, with a dark trim along its edge that follows its chamfer
-    lathe(p, th["floor"], [(deck_bottom, deck_radius_bottom), (deck, 5.9)], n=12, phase=ph)
-    lathe(p, "metal_dark", [(deck - 0.04, 5.60), (deck - 0.005, 5.915)], n=12, cap=False, phase=ph)
-
-    # a sill across the threshold, as wide as the doorway (the deck's front flat is at 5.70 m, the ramp starts at 5.95: without it a slot shows the ground there; its
-    # top is 1 mm under the deck's so the two never fight). Jambs and a head close the sides and the top of the doorway between the wall ring and the skin
-    p.box(th["floor"], (0, -5.9, deck - 0.061), (2.9, 0.5, 0.12))
-    for sx in (-1, 1):
-        p.box(th["wall"], (sx * (side / 2 - 0.05), -5.625, (deck + 3.0) / 2), (0.1, 0.85, 3.0 - deck))
-    p.box(th["wall"], (0, -5.625, 2.95), (side, 0.85, 0.1))
-
-    # the interior skin: a thin ring of panels at the inner radius, a dark band round it
-    for k in range(SHIP_PANELS):
-        a = math.radians(-90 + k * 360 / SHIP_PANELS)
+def shell(p, wall, band, glow, seat, cap, floor):
+    """Deck, wall ring, ceiling, seats, power core: the same places and sizes as the shell the game's colliders are built for."""
+    lathe(p, floor, [(0.18, 3.3), (DECK, 5.9)], n=12, phase=15)
+    for k in range(12):
+        a = radians(-90 + k * 30)
         rot = (0, 0, math.degrees(a) + 90)
         if k == 0:
-            h = ceil - (deck + SHIP_DOOR_HEIGHT)
-            p.box(th["wall"], (r_in * math.cos(a), r_in * math.sin(a), deck + SHIP_DOOR_HEIGHT + h / 2), (side, 0.06, h), rot=rot)
+            p.box(wall, (0, -R_IN, (DECK + 2.4 + CEIL) / 2), (PANEL_W, 0.06, CEIL - DECK - 2.4), rot=rot)
             continue
-        p.box(th["wall"], (r_in * math.cos(a), r_in * math.sin(a), (deck + ceil) / 2), (side, 0.06, ceil - deck), rot=rot)
-        p.box(th["band"], ((r_in - 0.05) * math.cos(a), (r_in - 0.05) * math.sin(a), deck + 1.1), (side - 0.4, 0.04, 0.5), rot=rot)
+        p.box(wall, (R_IN * cos(a), R_IN * sin(a), (DECK + CEIL) / 2), (PANEL_W, 0.06, CEIL - DECK), rot=rot)
+        p.box(band, ((R_IN - 0.05) * cos(a), (R_IN - 0.05) * sin(a), DECK + 1.1), (PANEL_W - 0.4, 0.04, 0.5), rot=rot)
+    lathe(p, wall, [(CEIL, R_IN + 0.05), (CEIL + 0.15, R_IN + 0.05)], n=12, phase=15)
+    lathe(p, glow, [(CEIL - 0.15, R_IN), (CEIL, R_IN)], n=12, cap=False, phase=15)
+    p.cyl(glow, (0, 0, CEIL - 0.02), 0.5, 0.04, n=6)
+    for sx in (1, -1):
+        fit_.station(p, (sx * 1.0, 2.6, DECK), seat, glow=glow)
+    p.box(glow, (0, 0, DECK), (0.05, 6.0, 0.02))
 
-    # the ceiling: a flat disc, a lit rim and a light
-    lathe(p, th["wall"], [(ceil, r_in + 0.05), (ceil + 0.15, r_in + 0.05)], n=12, phase=ph)
-    lathe(p, th["glow"], [(ceil - 0.15, r_in), (ceil + 0.0, r_in)], n=12, cap=False, phase=ph)
-    p.cyl(th["glow"], (0, 0, ceil - 0.02), 0.5, 0.04, n=6)
 
-    # two seats and a glowing power core (the console along the back wall is a model of its own: terminals.py)
+def gate_solid(top=4.4, half=1.65, shoulder=0.45, back=-4.6, low=0.08):
+    """The gate block, uncut: the hull is cut by it too, so the two never leave the same face twice in the passage."""
+    pts = [(-half, low), (half, low), (half, top - shoulder), (half - shoulder, top), (-half + shoulder, top), (-half, top - shoulder)]
+    return solid([[(x, DOOR_Y, z) for x, z in pts], [(x, back, z) for x, z in pts]])
+
+
+def gatehouse(p, colour, inner, floor, cutters):
+    """The framed opening: a gate block whose front face is the door's plane."""
+    def col(c, n):
+        if abs(c.z - DECK) < 0.02 and n.z > 0.9:
+            return floor
+        return inner if is_inside(c) else colour
+    put(p, gate_solid(), col, cutters)
+
+
+def walk_door(p, edge, panel, stripe, tread, bands):
+    return door(p, DOOR_Y, DOOR_Z, DOOR_W, DOOR_L, DOOR_T, -1, (edge, panel, stripe, tread), True, bands=bands)
+
+
+# ===== 2. egg ship ===============================================================================================================
+
+EGG = [(0.16, 5.0), (0.45, 6.05), (1.5, 6.35), (3.0, 6.45), (4.4, 6.2), (5.9, 5.55), (7.4, 4.65), (8.9, 3.5), (9.9, 2.4), (10.8, 1.3), (11.4, 0.35)]
+
+
+def egg_r(z):
+    for (z0, r0), (z1, r1) in zip(EGG, EGG[1:]):
+        if z0 <= z <= z1:
+            return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+    return EGG[-1][1]
+
+
+def egg():
+    """An egg wearing a wide halo ring, standing on four claws."""
+    p = Prop("GV_ShipEgg_01")
+    front = -5.85
+    travel, half = 1.2, 0.5
+    legs = [(5.2, 5.2), (-5.2, 5.2), (-5.2, -5.2), (5.2, -5.2)]
+    wells = [well(x, y, half + 0.01, travel, math.atan2(y, x)) for x, y in legs]
+    cutters = walk_cutters()
+
+    def hull_colour(c, n):
+        if is_inside(c):
+            return "alien_gold"
+        if abs(c.z - DECK) < 0.02 and n.z > 0.9:
+            return "alien_dark"
+        if c.z < 1.5:
+            return "alien_dark"
+        if 4.4 < c.z < 5.9 and int((math.degrees(math.atan2(c.y, c.x)) + 369) // 18) % 2:
+            return "glow_amber"                          # a band of lamps: it lies above the ceiling, so there is nothing to see into
+        if c.z > 9.8:
+            return "alien_violet"
+        return "alien_gold"
+    put(p, round_solid(EGG, 20, 9.0, front), hull_colour, cutters + [gate_solid()])
+    gatehouse(p, "alien_violet", "alien_gold", "alien_dark", cutters)
+    lathe(p, "alien_violet", [(0.09, 3.6), (0.19, 4.3)], n=20, cap=False, phase=9)
+    lathe(p, "glow_green", [(0.08, 2.6), (0.18, 2.9)], n=20, phase=9)
+    lathe(p, "alien_violet", [(9.7, egg_r(9.7) + 0.14), (10.05, egg_r(10.05) + 0.1)], n=20, phase=9)
+    rod(p, "alien_dark", (0, 0, 11.3), (0, 0, 13.2), 0.16)
+    p.cyl("glow_green", (0, 0, 13.25), 0.2, 0.26, n=6)
+
+    # the halo: a diamond-section ring on three blades
+    put(p, ring_solid([(7.0, 0.0), (7.45, 0.42), (7.95, 0.0), (7.45, -0.42)], 28, cz=6.5),
+        lambda c, n: "alien_violet" if n.z > 0 else "alien_dark")
+    put(p, ring_solid([(7.9, -0.07), (8.0, -0.07), (8.0, 0.07), (7.9, 0.07)], 28, cz=6.5), "glow_green")
+    for deg in (90, 210, 330):
+        a = radians(deg)
+        u, t = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0)) * 0.12
+        pts = [u * 4.7 + Vector((0, 0, 5.6)), u * 7.3 + Vector((0, 0, 6.35)), u * 7.3 + Vector((0, 0, 6.65)), u * 4.2 + Vector((0, 0, 7.6))]
+        put(p, solid([[q - t for q in pts], [q + t for q in pts]]), "alien_violet")
+
+    # four claws: each leg's well is in the flat underside of one
+    for i, (x, y) in enumerate(legs):
+        a = math.atan2(y, x)
+        u, t = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0))
+        section = [(5.7, travel), (8.2, travel), (8.3, 2.0), (7.9, 2.95), (6.6, 4.0), (5.4, 4.5)]
+        widths = [0.85, 0.8, 0.8, 0.75, 0.5, 0.4]
+        rings = [[u * r + t * s * w + Vector((0, 0, z)) for (r, z), w in zip(section, widths)] for s in (-1, 1)]
+        put(p, solid(rings), lambda c, n: "alien_dark" if c.z < 2.0 else "alien_violet", cutters + [wells[i]])
+        leg(p, i + 1, x, y, half, travel, "alien_dark", "alien_violet", angle=a)
+
+    fit_.cabinet(p, (3.6, 1.6, DECK), 1.0, 0.55, 1.7, "alien_violet", yaw=-90)
+    for start, stop in ((165, 222), (-42, 15)):
+        fit_.arc_bench(p, (0.0, 0.0, DECK), 3.2, start, stop, VIOLET, seats=3)
     for sx in (-1, 1):
-        p.box(th["seat"], (sx * 1.0, 2.6, deck + 0.3), (0.7, 0.7, 0.6))
-        p.box(th["seat"], (sx * 1.0, 2.25, deck + 0.9), (0.7, 0.1, 0.8))
-    p.cyl(th["glow"], (-3.6, 1.8, deck + 1.1), 0.3, 2.2, n=6)
-    p.cyl(th["cap"], (-3.6, 1.8, deck + 0.1), 0.45, 0.2, n=6)
-    p.cyl(th["cap"], (-3.6, 1.8, deck + 2.15), 0.45, 0.2, n=6)
-    p.box(th["glow"], (0, 0, deck), (0.05, 6.0, 0.02))                                           # a lit strip inlaid in the deck: 1 cm proud of it
+        fit_.tube(p, (sx * 2.2, -2.8, DECK), specimen=GREEN, base=VIOLET)
+    eng.reactor(p, (-3.6, 1.8, DECK), 2.9, radius=0.5, glow="glow_green")
+    eng.rail(p, [(-3.95, 0.85), (-2.75, 1.25), (-2.75, 2.45), (-3.5, 2.95)], DECK)
+    shell(p, "alien_gold", "alien_violet", "glow_green", "alien_violet", "alien_dark", "alien_dark")
+    walk_door(p, "alien_violet", "alien_gold", "glow_green", "alien_dark", bands=((1.3, 1.45), (2.7, 2.85)))
+    return fit_.done(p)
 
 
-def door_frame(p, colour, y=-6.1):
-    """Two glowing posts and a lintel round the doorway, at y (just outside the wall ring's jambs)."""
-    side = door_side()
-    for sx in (-1, 1):
-        p.box(colour, (sx * (side / 2 - 0.05), y, SHIP_DECK + SHIP_DOOR_HEIGHT / 2), (0.1, 0.1, SHIP_DOOR_HEIGHT))
-    p.box(colour, (0, y, SHIP_DECK + SHIP_DOOR_HEIGHT + 0.04), (side, 0.1, 0.1))
+# ===== Freighter =================================================================================================================
+
+def freighter_hull(p, cutters):
+    """The crew block with a low flat cargo deck aft and a raised wheelhouse deck forward."""
+    def octo(f, z):
+        return [(x * f, max(y * f, -5.85), z) for x, y in ((-3.3, -5.85), (3.3, -5.85), (5.8, -3.2), (5.8, 3.3), (3.3, 5.8), (-3.3, 5.8), (-5.8, 3.3), (-5.8, -3.2))]
+
+    def hull_colour(c, n):
+        if is_inside(c):
+            return CONCRETE
+        if c.z < 1.0:
+            return METAL
+        if 2.75 < c.z < 3.3 and abs(n.z) < 0.3:
+            return BLUE
+        return GALV
+    put(p, solid([octo(0.9, 0.16), octo(1.0, 0.7), octo(1.0, 2.75), octo(1.0, 3.3), octo(0.97, 3.65)]), hull_colour, cutters + [gate_solid()])
+    front = [(-3.0, -5.3), (3.0, -5.3), (4.9, -3.0), (4.9, -0.2), (-4.9, -0.2), (-4.9, -3.0)]
+    put(p, solid([[(x, y, 3.55) for x, y in front], [(x * 0.82, y * 0.9, 4.7) for x, y in front]]), GALV, cutters + [gate_solid()])
 
 
-def _hinge_x(point, pivot, degrees):
-    """A point turned about the X axis through pivot by degrees (right-handed: +y turns towards +z)."""
-    y, z = point[1] - pivot[1], point[2] - pivot[2]
-    c, s = cos(radians(degrees)), sin(radians(degrees))
-    return (point[0], pivot[1] + y * c - z * s, pivot[2] + y * s + z * c)
+def nacelle(p, sx, legs, travel, half):
+    def section(y, f):
+        pts = ((-0.45, 1.5), (0.45, 1.5), (0.8, 2.1), (0.8, 3.3), (0.45, 4.0), (-0.45, 4.0), (-0.8, 3.3), (-0.8, 2.1))
+        return [(sx * 7.0 + x * f, y, 2.75 + (z - 2.75) * f) for x, z in pts]
+    wells = [well(x, y, half + 0.01, travel) for x, y in legs if x * sx > 0]
+    hull = solid([section(-6.3, 0.55), section(-5.2, 1.0), section(6.9, 1.0), section(7.7, 0.75)])
+    put(p, hull, lambda c, n: BLUE if c.y < -5.1 or c.y > 6.85 else GALV, wells)
+    p.cyl(METAL, (sx * 7.0, -6.36, 2.75), 0.38, 0.14, n=8, axis="y")
+    eng.thruster(p, (sx * 7.0, 7.45, 2.75), 0.62)
+    for y in (-2.4, 3.4):
+        p.box(METAL, (sx * 6.0, y, 3.0), (0.9, 1.1, 0.45))
+    for y in (-0.8, 1.0, 2.0):
+        p.box(METAL, (sx * 7.79, y, 2.7), (0.1, 0.5, 0.8))
 
 
-def ramp(p, colour, rail_colour, edge_colour=None):
-    """The ramp as the part `ShipRamp`: a slab from the sill (RAMP_PIVOT) down to the ground 3.6 m out, with a lit rail along each edge, and for the freighter a
-    stripe of `edge_colour` across the foot. Built CLOSED (turned up about the hinge by RAMP_OPEN_DEGREES) and exported open (`rest` = `limit`): turning it by +limit
-    about +X lays it down, which is the pose in the model and the one the collider has."""
-    top = RAMP_PIVOT
-    bottom = (0.0, -5.95 - SHIP_RAMP_RUN, 0.0)
-
-    def closed(pt):
-        return _hinge_x(pt, top, -RAMP_OPEN_DEGREES)
-
-    with p.part("ShipRamp", pivot=top, kind="hinge", axis="x", limit=RAMP_OPEN_DEGREES, rest=RAMP_OPEN_DEGREES):
-        rod(p, colour, closed(top), closed(bottom), SHIP_RAMP_WIDTH, 0.12)
-        for sx in (-1, 1):
-            rod(p, rail_colour, closed((sx * 1.15, -5.95, SHIP_DECK + 0.02)), closed((sx * 1.15, -5.95 - SHIP_RAMP_RUN, 0.06)), 0.06, 0.05)
-        if edge_colour:
-            for t in (0.82, 0.9):                                                              # two cross stripes near the foot
-                a = (0.0, top[1] + (bottom[1] - top[1]) * t, top[2] + (bottom[2] - top[2]) * t + 0.062)
-                rod(p, edge_colour, closed((-1.0, a[1], a[2])), closed((1.0, a[1], a[2])), 0.1, 0.012)
+def cargo(p):
+    """Strapped containers on the aft deck and two drums carried high behind it."""
+    for x, y, z, colour in ((-1.3, 1.15, 3.65, RED), (1.3, 1.15, 3.65, YELLOW), (-1.3, 3.55, 3.65, BLUE), (1.3, 3.55, 3.65, RUST), (0.0, 2.35, 4.95, RED)):
+        fit_.crate(p, (x, y, z), (2.3, 2.15, 1.3), colour, strap=METAL)
+    p.box(METAL, (0, 7.9, 2.9), (1.6, 4.8, 1.8))
+    for y in (7.35, 9.95):
+        def disc(r, x0, x1, y=y):
+            return yz_prism([(y + r * cos(math.tau * k / 10), 4.55 + r * sin(math.tau * k / 10)) for k in range(10)], x0, x1)
+        put(p, disc(1.25, -4.6, 4.6), GALV)
+        for x in (-4.75, -2.3, 2.3, 4.75):
+            put(p, disc(1.35, x - 0.2, x + 0.2), BLUE if abs(x) > 3 else CONCRETE)
 
 
-def foot_anchor(p, index, x, y, width, depth):
-    """The contact anchor of a foot: an empty `Slot_ShipFoot_<index>` on the ground (z 0) under the middle of the pad, `width` x `depth` metres (the pad's footprint),
-    exported with the model in its landed pose and listed in art/data/interactions.json under `slots`. The game builds the dent in the ground under it
-    (Assets/Editor/FarmsteadShipMarks.cs), so the mark follows the ship wherever it lands, and a sequence that places the ship reads these to place its own. A variety
-    with no feet that settles on its hull has one anchor instead, `Slot_ShipBelly` (see `belly_anchor`). The names are part of the model's interface: keep them."""
-    p.slot(f"ShipFoot_{index}", (x, y, 0.0), size=(width, depth, 0.0))
+def bridge(p):
+    put(p, yz_prism([(-2.3, 4.55), (0.2, 4.55), (-1.2, 6.6), (-3.2, 6.6)], -4.0, -2.1), GALV)
+    cab = [(-4.9, 6.9), (-4.3, 6.4), (-0.6, 6.4), (-0.2, 7.0), (-0.2, 7.9), (-0.7, 8.35), (-3.6, 8.35), (-4.35, 7.85)]
+    def inside(c):
+        return abs(c.x + 3.0) <= 1.52 and -4.9 <= c.y <= -0.48 and 6.53 <= c.z <= 8.17
+    cut_outs = [box_bm(-4.5, -1.5, -4.2, -0.5, 6.55, 8.15), box_bm(-4.4, -1.6, -5.4, -4.0, 7.05, 7.7)]
+    put(p, yz_prism(cab, -4.7, -1.3), lambda c, n: DARK if inside(c) else (BLUE if c.z > 8.0 else GALV), cut_outs)
+    low, high = (-4.9 + 0.579 * 0.15 + 0.03, 7.05), (-4.9 + 0.579 * 0.8 + 0.03, 7.7)
+    p.poly(CLEAR, [(-4.4, *low), (-1.6, *low), (-1.6, *high), (-4.4, *high)], facing=(0, -1, 0.5))
+    rod(p, METAL, (-3.0, low[0] - 0.04, low[1]), (-3.0, high[0] - 0.04, high[1]), 0.08)
+    fit_.seat(p, (-3.6, -2.9, 6.55), DARK, yaw=0.0)
+    fit_.controls(p, (-3.6, -2.9, 6.55), yaw=0.0)
+    rod(p, METAL, (-1.8, -0.8, 8.25), (-1.8, -0.8, 8.6), 0.08)
+    p.cyl(AMBER, (-1.8, -0.8, 8.6), 0.1, 0.12, n=6)
 
 
-def belly_anchor(p, radius):
-    """The contact anchor of a variety that has no feet and settles on its hull: `Slot_ShipBelly`, on the ground under the middle of the hull, `radius` m of it touching."""
-    p.slot("ShipBelly", (0.0, 0.0, 0.0), size=(2 * radius, 2 * radius, 0.0))
-
-
-def leg(p, index, x, y, strut_colour, pad_colour, height, travel, strut=(0.3, 0.3), pad=(0.9, 0.9)):
-    """A landing leg as the part `ShipLeg_<index>`: a vertical strut with a foot pad, out (on the ground, `height` tall) in the exported pose and `travel` metres
-    higher, up into the hull, when it is retracted. A slide along Z (limit and rest are -travel: the way it moves to open)."""
-    with p.part(f"ShipLeg_{index}", pivot=(x, y, 0.0), kind="slide", axis="z", limit=-travel, rest=-travel):
-        z0 = travel                                                                            # built retracted: everything `travel` above where it ends up
-        p.box(strut_colour, (x, y, z0 + height / 2), (strut[0], strut[1], height))
-        p.box(pad_colour, (x, y, z0 + 0.06), (pad[0], pad[1], 0.12))
-    foot_anchor(p, index, x, y, pad[0], pad[1])                                                # on the body, not the part: where the pad stands when the leg is out
-
-
-# ===== The egg ===================================================================================================================
-
-EGG_BELLY = [(0.30, 5.40), (0.50, 6.00), (1.40, 6.05)]
-EGG_HULL = [(1.40, 6.05), (2.60, 6.20), (3.00, 6.22), (4.00, 6.35), (5.20, 6.25), (6.40, 5.70), (7.60, 4.80), (8.80, 3.60), (9.80, 2.30), (10.60, 1.10), (11.10, 0.0001)]
-
-
-def egg(name="GV_ShipEgg_01"):
-    """An egg: a tall rounded pod, gold plating over a dark skirt, a violet band and a ring of windows round its upper half, a spire, three fins and four feet that
-    fold up into its skirt. 12.7 m across, 11.1 m tall (13 with the spire). The doorway is cut out of the skirt and the plating; inside is the shared shell (gold walls, violet
-    trim, green light)."""
-    th = THEMES["egg"]
-    p = Prop(name)
-    door = front_faces()
-    skin(p, "alien_dark", EGG_BELLY, cut_rings=(0, 1), cut_faces=door, cap_top=False)
-    skin(p, "alien_gold", EGG_HULL, cut_rings=(0, 1), cut_faces=door, cap_bottom=False)
-    skin(p, "alien_violet", [(2.2, 6.28), (2.45, 6.28)], cut_rings=(0,), cut_faces=door, cap=False)             # a violet band round the waist
-    skin(p, "glow_green", [(6.5, profile_r(EGG_HULL, 6.5) + 0.03), (6.62, profile_r(EGG_HULL, 6.62) + 0.03)], cap=False)             # a thin lit ring over the windows, a little proud of the skin
-    r_win = profile_r(EGG_HULL, 5.9) * cos(radians(HULL_PHASE)) + 0.02
-    for k in range(12):                                                                                       # windows: dark panes round the upper half
-        a = math.radians(k * 30 + 15)
-        p.box("glass", (r_win * math.cos(a), r_win * math.sin(a), 5.9), (0.9, 0.08, 0.7), rot=(0, 0, math.degrees(a) + 90))
-    rod(p, "alien_violet", (0, 0, 10.9), (0, 0, 12.6), 0.14)                                                  # the spire
-    p.cyl("glow_green", (0, 0, 12.65), 0.16, 0.2, n=6)
-    for k in range(3):                                                                                        # three fins, swept, on the back half of the skirt
-        a = math.radians(90 + (k - 1) * 70)
-        p.box("alien_violet", (7.3 * math.cos(a), 7.3 * math.sin(a), 2.6), (0.16, 2.2, 3.2), rot=(0, 0, math.degrees(a) - 90))      # 2.2 m along the radius, from the skin (r 6.2) outwards: not through the wall ring
-    door_frame(p, "glow_green")
-    shell(p, th)
-    ramp(p, "alien_gold", "glow_green")
-    for index, (x, y) in enumerate(((4.5, 4.5), (-4.5, 4.5), (-4.5, -4.5), (4.5, -4.5))):                    # four feet against the skirt (r 6.4), the front two beside the ramp
-        leg(p, index + 1, x, y, "metal_dark", "alien_violet", height=1.5, travel=1.2, strut=(0.4, 0.4), pad=(1.0, 1.0))
-    return p
-
-
-# ===== The freighter =============================================================================================================
-
-FREIGHTER_X = 6.6            # half the width of the box
-FREIGHTER_FRONT = -6.2       # the front wall's outer face
-FREIGHTER_BACK = 8.6         # the back wall's outer face
-FREIGHTER_ROOF = 4.6         # the roof slab's underside
+def freighter_room(p):
+    """Cargo lashed on the left behind a net, bunks and a locker on the right, the middle clear."""
+    fit_.crate(p, (-3.0, -0.8, DECK), (1.1, 1.0, 0.9), RUST)
+    fit_.crate(p, (-3.0, 0.45, DECK), (1.0, 1.0, 0.8), BLUE)
+    fit_.crate(p, (-3.0, -0.8, DECK + 0.9), (0.8, 0.8, 0.6), YELLOW)
+    eng.reactor(p, (-2.7, 2.6, DECK), 2.2, radius=0.4, glow=AMBER)
+    eng.rail(p, [(-3.6, 1.8), (-1.95, 2.1), (-1.95, 3.2)], DECK)
+    fit_.net(p, (-2.3, -0.2, DECK + 0.02), 2.4, 1.8, yaw=90)
+    fit_.bunk(p, (3.05, -0.3, DECK), yaw=90)
+    fit_.cabinet(p, (3.3, 1.45, DECK), 1.0, 0.6, 1.8, BLUE, yaw=-90)
+    fit_.mess(p, (2.35, -2.55, DECK), BLUE)
+    for y in (-3.0, -2.05):
+        fit_.fold_seat(p, (-3.2, y, DECK), RUST, yaw=90.0)
+    fit_.hold(p, (0.0, -0.4, DECK), (2.6, 2.4, 2.2))
 
 
 def freighter(name="GV_ShipFreighter_01"):
-    """A freighter: a boxy hull, 13.2 m wide and 14.8 long, with a bridge block at the front, three cargo containers on the roof, a big engine block with three
-    lit nozzles at the back, hazard stripes along the skirt and four landing legs that fold up beside the hull. The doorway is a cargo hatch cut in the front wall
-    and the ramp a cargo ramp; inside is the shared shell (concrete walls, an amber light). The box is hollow round the shell: you only see the walls of the shell."""
-    th = THEMES["freighter"]
+    """A hauler: crew block, two long outrigger engine hulls that hold the legs, a bridge on a neck to one side, containers on deck and two big drums behind."""
     p = Prop(name)
-    X, f, b, roof = FREIGHTER_X, FREIGHTER_FRONT, FREIGHTER_BACK, FREIGHTER_ROOF
-    side = door_side()
-    hull, trim = "metal_galv", "metal_dark"
-    # the box: the floor plate, two side walls, the back wall, the front wall in three pieces round the hatch, the roof
-    p.box(trim, (0, (f + b) / 2, 0.27), (2 * X, b - f, 0.06))
+    travel, half = 1.5, 0.55
+    legs = [(7.0, -4.2), (-7.0, -4.2), (7.0, 6.0), (-7.0, 6.0)]
+    cutters = walk_cutters()
+    freighter_hull(p, cutters)
+    gatehouse(p, BLUE, CONCRETE, GALV, cutters)
     for sx in (-1, 1):
-        p.box(hull, (sx * (X - 0.15), (f + b) / 2, (0.3 + roof) / 2), (0.3, b - f, roof - 0.3))
-    p.box(hull, (0, b - 0.15, (0.3 + roof) / 2), (2 * X, 0.3, roof - 0.3))
-    half = side / 2 - 0.05
-    for sx in (-1, 1):                                                                           # the front wall on either side of the hatch
-        w = X - half
-        p.box(hull, (sx * (half + w / 2), f + 0.15, (0.3 + roof) / 2), (w, 0.3, roof - 0.3))
-    p.box(hull, (0, f + 0.15, (3.0 + roof) / 2), (2 * half, 0.3, roof - 3.0))                    # over the hatch
-    p.box(hull, (0, (f + b) / 2, roof + 0.1), (2 * X, b - f, 0.2))                               # the roof
-    for sx in (-1, 1):                                                                           # the hatch's sides, from the front wall to the wall ring
-        p.box(trim, (sx * (half + 0.02), (f - 5.2) / 2, (0.3 + 3.0) / 2), (0.1, abs(f + 5.2), 3.0 - 0.3))
-    # hazard stripes along the skirt: yellow bars on the side walls and across the front
-    for sx in (-1, 1):
-        for k in range(9):
-            p.box("paint_yellow", (sx * (X + 0.005), -5.4 + k * 1.6, 0.75), (0.02, 0.7, 0.4))
-    for k in range(4):
-        for sx in (-1, 1):
-            p.box("paint_yellow", (sx * (2.4 + k * 1.0), f - 0.005, 0.75), (0.7, 0.02, 0.4))
-    p.box("glow_amber", (0, f - 0.01, 3.35), (2 * half, 0.03, 0.05))                              # a lit lintel over the hatch
-    door_frame(p, "glow_amber", y=f - 0.05)
-    # the roof: three containers in two colours, a bridge block with windows at the front, antennas
-    for k, (cx, cy, colour) in enumerate(((-3.4, 2.4, "truck_blue"), (0.0, 2.4, "cloth_red"), (3.4, 2.4, "paint_yellow"), (-3.4, 6.2, "rust"), (3.4, 6.2, "truck_blue"))):
-        p.box(colour, (cx, cy, roof + 0.2 + 1.3), (3.0, 3.4, 2.6))
-        for r in (-1, 1):
-            p.box(trim, (cx + r * 0.9, cy, roof + 0.2 + 1.3), (0.06, 3.42, 2.62))                 # ribs
-    p.box(hull, (0, f + 2.4, roof + 0.2 + 1.0), (5.6, 4.4, 2.0))                                 # the bridge block
-    p.box("glass", (0, f + 0.22, roof + 0.2 + 1.35), (5.0, 0.06, 0.7))
-    p.box("glow_amber", (0, f + 0.2, roof + 0.2 + 0.7), (5.0, 0.04, 0.05))
-    rod(p, trim, (2.4, f + 2.8, roof + 1.2), (2.4, f + 2.8, roof + 3.4), 0.1)
-    p.cyl("glow_amber", (2.4, f + 2.8, roof + 3.45), 0.1, 0.12, n=6)
-    # the engine block at the back with three lit nozzles
-    p.box(trim, (0, b + 1.0, (0.3 + roof) / 2 + 0.2), (2 * X - 1.0, 2.0, roof - 0.5))
-    for sx in (-1, 0, 1):
-        p.cyl("metal_dark", (sx * 3.6, b + 2.2, 2.4), 1.1, 0.8, n=8, axis="y")
-        p.cyl("glow_amber", (sx * 3.6, b + 2.64, 2.4), 0.8, 0.08, n=8, axis="y")
-    shell(p, th)
-    ramp(p, "metal_galv", "glow_amber", edge_colour="paint_yellow")
-    for index, (x, y) in enumerate(((7.0, -4.2), (-7.0, -4.2), (7.0, 6.0), (-7.0, 6.0))):          # four legs, outside the side walls
-        leg(p, index + 1, x, y, "metal_dark", "paint_yellow", height=1.9, travel=1.5, strut=(0.4, 0.4), pad=(1.1, 1.1))
-    return p
+        nacelle(p, sx, legs, travel, half)
+    for i, (x, y) in enumerate(legs):
+        leg(p, i + 1, x, y, half, travel, METAL, CONCRETE)
+    bridge(p)
+    cargo(p)
+    shell(p, CONCRETE, METAL, AMBER, RUST, METAL, GALV)
+    freighter_room(p)
+    walk_door(p, BLUE, GALV, AMBER, METAL, bands=((0.9, 1.25), (1.65, 2.0), (2.4, 2.75)))
+    return fit_.done(p)
+
+
+# ===== Crashed saucer ============================================================================================================
+
+SIDES, SLOPE, RIM = 20, 0.38, 6.5
+
+
+def rim_height(a):
+    """The height of the saucer's rim at angle a: the plane it lies on is tipped, +X dug in and -X reared up."""
+    return 2.0 - RIM * cos(a) * SLOPE
+
+
+def surface(a, ring):
+    """The point of ring `ring` (0 belly .. 7 crown) of the saucer's skin at angle a."""
+    rz, lean = rim_height(a), -cos(a) * SLOPE
+    radius, z = ((4.6, 0.0), (5.7, 0.15), (5.75, min(2.9, max(0.15, rz - 1.2))), (RIM, max(0.0, rz - 0.3)), (RIM, max(0.3, rz + 0.1)),
+                 (5.65, max(3.6, rz + 0.55)), (3.8, 4.55 + 1.2 * lean), (2.0, 5.1 + 0.6 * lean))[ring]
+    return (radius * cos(a), max(radius * sin(a), -5.85), z)
+
+
+def saucer_hull(p, cutters):
+    hole_plan = [(-6.9, -0.8), (-4.6, -1.5), (-4.9, -2.6), (-3.2, -2.9), (-3.5, -4.0), (-2.3, -4.4), (-3.4, -5.7), (-6.9, -4.0)]
+    hole = prism(hole_plan, 3.75, 9.0)
+    rings = [[surface(math.radians(9 + 360 * k / SIDES), r) for k in range(SIDES)] for r in range(8)]
+
+    def colour(c, n):
+        if is_inside(c):
+            return GREY
+        if 3.72 < c.z < 3.8 and n.z > 0.9:
+            return DARK
+        a = math.atan2(c.y, c.x)
+        if n.z < -0.05 or c.z < min(2.9, rim_height(a) - 1.0):
+            return DARK
+        return METAL if rim_height(a) - 0.35 < c.z < rim_height(a) + 0.15 and math.hypot(c.x, c.y) > 6.3 else GREY
+    put(p, solid(rings), colour, cutters + [hole, gate_solid()])
+    for deg in (193, 210, 227):
+        a = math.radians(deg)
+        pts = [surface(a, r) for r in (7, 6, 5, 4)]
+        for start, end in zip(pts, pts[1:]):
+            rod(p, GREY, start, end, 0.2)
+    rod(p, METAL, surface(math.radians(188), 6), surface(math.radians(232), 6), 0.12)
+    for k in range(0, SIDES, 2):
+        a = math.radians(9 + 360 * k / SIDES)
+        if not 170 < math.degrees(a) < 310:
+            x, y, z = surface(a, 4)
+            p.cyl(CYAN, (x * 0.96, y * 0.96, z + 0.03), 0.22, 0.14, n=6)
+
+
+def crown(p):
+    lean = Matrix.Translation((0, 0, 5.0)) @ Matrix.Rotation(math.radians(19), 4, "Y") @ Matrix.Translation((0, 0, -5.0))
+    def tilted(profile):
+        return [[tuple(lean @ Vector(q)) for q in circle(r, z, 12)] for z, r in profile]
+    bm = round_solid([(4.6, 2.3), (5.45, 1.75)], 12)
+    bmesh.ops.transform(bm, matrix=lean, verts=bm.verts)
+    put(p, bm, METAL)
+    dome(p, tilted([(5.4, 1.55), (6.0, 1.2), (6.4, 0.6), (6.5, 0.05)]))
+    p.cyl(CYAN, tuple(lean @ Vector((0, 0, 5.75))), 0.45, 0.6, n=6)
+    rod(p, METAL, (0.9, 1.6, 4.8), (1.6, 2.2, 6.5), 0.16)
+    rod(p, METAL, (1.6, 2.2, 6.5), (3.2, 2.7, 7.0), 0.11)
+    p.cyl(CYAN, (3.25, 2.72, 7.0), 0.14, 0.2, n=6)
+
+
+def ridge_point(deg, radius, z):
+    a = math.radians(deg)
+    return (radius * cos(a), radius * sin(a), z)
+
+
+def furrow(p):
+    """The earth it shoved up: a ridge round the buried edge and two low banks trailing back along the track."""
+    degrees = (-78, -55, -30, -8, 16, 40, 62, 80)
+    heights = (0.25, 0.8, 1.15, 1.5, 1.2, 1.35, 0.7, 0.2)
+    rings = []
+    for deg, h in zip(degrees, heights):
+        rings.append([ridge_point(deg, 5.9, 0.0), ridge_point(deg, 7.2, 0.0), ridge_point(deg, 6.9, h * 0.75), ridge_point(deg, 6.45, h)])
+    for a, b in zip(rings, rings[1:]):
+        put(p, solid([a, b]), DIRT)
+    for y in (-6.6, 6.0):
+        put(p, solid([[(x, y - 0.5, 0.0), (x, y + 0.5, 0.0), (x, y, h)] for x, h in ((0.6, 0.12), (3.0, 0.55), (4.6, 0.3))]), DIRT)
+    for x, y, s in ((6.4, -4.6, 0.55), (5.6, 5.0, 0.45), (6.7, 2.0, 0.35), (3.6, -7.0, 0.4)):
+        put(p, solid([[(x - s, y - s, 0.0), (x + s, y - s * 0.6, 0.0), (x + s * 0.5, y + s, 0.0)], [(x - s * 0.3, y - s * 0.2, s * 0.7), (x + s * 0.4, y - s * 0.2, s * 0.5), (x, y + s * 0.4, s * 0.6)]]), DIRT)
+
+
+def wreckage(p):
+    """Torn plates on the ground, the broken legs at the four dent marks and the engines at the back."""
+    for x, y, yaw, lift in ((-5.6, -6.6, 25, 0.5), (-6.0, 5.6, -40, 0.3), (4.6, 6.3, 70, 0.7), (-3.4, -7.4, -12, 0.12)):
+        a = At(p, x, y, 0.0, yaw)
+        put(p, solid([[a.v((-0.7, -0.45, 0.0)), a.v((0.7, -0.3, 0.0)), a.v((0.35, 0.5, lift))], [a.v((-0.7, -0.45, 0.1)), a.v((0.7, -0.3, 0.1)), a.v((0.35, 0.5, lift + 0.1))]]),
+            GREY if lift > 0.2 else DARK)
+    for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        x, y = 4.5962 * sx, 4.5962 * sy
+        p.cyl(METAL, (x, y, 0.07), 0.4, 0.14, n=8)
+        if sx < 0:
+            knee = (x * 0.86 - 0.4, y * 0.98, 1.3)
+            rod(p, METAL, (x * 0.84, y * 0.84, 2.3), knee, 0.24)
+            rod(p, METAL, knee, (x, y, 0.14), 0.2)
+        else:
+            rod(p, METAL, (x * 0.8, y * 0.8, 0.45), (x, y, 0.17), 0.26)
+        p.slot(f"ShipFoot_{i + 1}", (x, y, 0.0), size=(0.8, 0.8, 0.0))
+    eng.broken_drive(p, (2.4, 6.1, 1.0), 1.0, 10)
+    x, y = 6.0 * cos(math.radians(118)), 6.0 * sin(math.radians(118))
+    eng.bell(p, (x, y, 2.3), 0.75, 0.9, glow=BLACK)
+
+
+def thrown_about(p):
+    """The saucer's room after the landing: cables down, a sparking panel, a chair torn loose, a ceiling plate on the floor."""
+    fit_.hanging(p, (-1.9, 0.4, CEIL), [(-2.1, 0.5, 2.6), (-1.7, 0.3, 2.0)])
+    fit_.hanging(p, (2.3, -1.4, CEIL), [(2.2, -1.2, 2.5), (2.6, -1.5, 1.9)])
+    p.box(GREY, (3.3, 0.6, DECK + 0.62), (0.08, 1.2, 1.3), rot=(0, 24, 0))
+    p.box(METAL, (3.0, 0.6, DECK + 0.05), (0.5, 1.2, 0.1))
+    fit_.hanging(p, (3.45, 0.6, DECK + 1.2), [(2.9, 0.9, DECK + 0.75), (2.75, 1.0, DECK + 0.4)])
+    loose = At(p, 2.2, -2.2, DECK, 35)
+    loose.box(DARK, (0, 0, 0.27), (0.52, 0.78, 0.08), tilt=(0, 70))
+    loose.box(DARK, (0.25, 0, 0.1), (0.5, 0.45, 0.08), tilt=(0, -20))
+    loose.box(METAL, (0.55, 0.05, 0.12), (0.22, 0.22, 0.2))
+    p.box(METAL, (-2.4, -1.9, DECK + 0.09), (1.3, 0.9, 0.06), rot=(6, -5, 28))
+
+
+def crashed(name="GV_CrashedShip_01"):
+    """A saucer that came down: its rim dug into a furrow, the far rim high, a hole torn in the top. Its floor stays level and its ramp usable."""
+    p = Prop(name)
+    cutters = walk_cutters()
+    saucer_hull(p, cutters)
+    gatehouse(p, GREY, GREY, GREY, cutters)
+    crown(p)
+    furrow(p)
+    wreckage(p)
+    shell(p, GREY, DARK, CYAN, DARK, DARK, GREY)
+    thrown_about(p)
+    fit_.cabinet(p, (-3.7, 0.9, DECK), 1.0, 0.55, 1.7, GREY, yaw=90)
+    walk_door(p, GREY, METAL, CYAN, DARK, bands=((2.5, 2.75),))
+    return fit_.done(p)
 
 
 # ===== Build and export ==========================================================================================================
 
-HULLS = {"egg": (egg, "Global/Vehicles"), "freighter": (freighter, "Global/Vehicles")}
+HULLS = {"egg": (egg, "Global"), "freighter": (freighter, "Global")}
 
 
 def run():
-    names = globals().get("HULL_LIST") or list(HULLS)
-    x = 40.0
-    out = {}
-    for key in names:
+    for key in globals().get("HULL_LIST") or list(HULLS):
         fn, area = HULLS[key]
         prop = fn()
         obj, coll = prop.finish()
         print(common.stats(obj))
-        common.export_fbx(coll, f"Assets/Art/{area}/{prop.name}.fbx")
-        obj.location.x = x
-        x += obj.dimensions.x + 8
-        out[key] = obj
+        common.export_fbx(coll, f"Assets/Art/{area}/Vehicles/{prop.name}.fbx")
     props_lib.write_interactions()
-    print("hulls done", names)
-    return out
 
 
 if __name__ == "__main__":
     run()
-    for _n in ("common", "props_lib", "emitters"):          # leave the next session's import to find its own copy
-        sys.modules.pop(_n, None)
