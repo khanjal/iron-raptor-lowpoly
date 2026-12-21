@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { optionNodes, paintedTexture } from './viewer.js';
+import { copyMaterial, glaze, optionNodes, paintedTexture } from './viewer.js';
 
 const GLASS = 'GlobalPaletteGlass';
 const GOLDEN = Math.PI * (3 - Math.sqrt(5)); // turns each copy by the golden angle, so a field of them does not all face one way
@@ -41,7 +41,7 @@ function prepareMaterials(root) {
     m.flatShading = true;
     m.roughness = 1;
     m.metalness = 0;
-    if (m.name === GLASS) { m.transparent = true; m.depthWrite = false; o.renderOrder = 1; }
+    if (m.name === GLASS) glaze(o, renderer);
   });
 }
 
@@ -107,7 +107,7 @@ function paintedMaterials(gltf, swap) {
   gltf.scene.traverse((o) => {
     const m = o.material;
     if (!o.isMesh || !m.map || out.has(m)) return;
-    const copy = m.clone();
+    const copy = copyMaterial(m);
     copy.map = paintedTexture(m.map, swap);
     out.set(m, copy);
   });

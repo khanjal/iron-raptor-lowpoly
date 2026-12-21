@@ -5,6 +5,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
+const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUGHNESS)
+const GLASS_SHINE = 1.5; // how bright the sky is in the glass: a pane seen square on mirrors only 4% of it
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
 const loader = new GLTFLoader();
 // emitter colour names (art/scripts/emitters.py) -> light colours
@@ -20,6 +22,66 @@ export function optionNodes(root, asset) {
     groups.set(g.name, nodes);
   }
   return groups;
+}
+
+// What the glass mirrors: a dim room with a few tall bright windows round it, blurred the way three.js wants reflections. Mostly dark, so a pane is
+// plain until a window swings into it; the windows reach below the horizon, where an upright side seen from above looks. One per renderer.
+const skies = new WeakMap();
+function glassSky(renderer) {
+  let sky = skies.get(renderer);
+  if (sky) return sky.texture;
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 128;
+  const g = c.getContext('2d');
+  const air = g.createLinearGradient(0, 0, 0, 128);
+  for (const [at, colour] of [[0, '#8796a1'], [0.45, '#4a545c'], [0.55, '#25282b'], [1, '#101112']]) air.addColorStop(at, colour);
+  g.fillStyle = air;
+  g.fillRect(0, 0, 256, 128);
+  g.fillStyle = '#e4ecf2';
+  for (const [x, w] of [[20, 22], [92, 10], [150, 30], [222, 10]]) g.fillRect(x, 24, w, 72);
+  const flat = new THREE.CanvasTexture(c);
+  flat.mapping = THREE.EquirectangularReflectionMapping;
+  flat.colorSpace = THREE.SRGBColorSpace;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  sky = pmrem.fromEquirectangular(flat);
+  pmrem.dispose();
+  flat.dispose();
+  skies.set(renderer, sky);
+  return sky.texture;
+}
+
+function releaseGlassSky(renderer) {
+  skies.get(renderer)?.dispose();
+  skies.delete(renderer);
+}
+
+// The glass shader: the colour is blended as thin as the glass is, the reflection is added at full strength (as on a real pane), and the sky adds
+// reflections only, no light of its own, so the glass keeps the colour it has under the lamps.
+function glassShader(shader) {
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\niblIrradiance = vec3( 0.0 );')
+    .replace('#include <opaque_fragment>', 'outgoingLight = totalDiffuse + totalEmissiveRadiance + totalSpecular / max( diffuseColor.a, 0.01 );\n#include <opaque_fragment>');
+}
+
+// Makes a mesh's glass see-through and glossy: it blends over what is behind it and does not hide it, it is drawn after the solid parts, and it alone
+// reflects a sky, so the solid palette colours stay flat.
+export function glaze(mesh, renderer) {
+  const m = mesh.material;
+  m.transparent = true;
+  m.premultipliedAlpha = true;
+  m.depthWrite = false;
+  m.roughness = GLASS_ROUGHNESS;
+  m.envMap = glassSky(renderer);
+  m.envMapIntensity = GLASS_SHINE;
+  m.onBeforeCompile = glassShader;
+  mesh.renderOrder = 1;
+}
+
+// material.clone() leaves out onBeforeCompile, which the glass needs.
+export function copyMaterial(m) {
+  const copy = m.clone();
+  copy.onBeforeCompile = m.onBeforeCompile;
+  return copy;
 }
 
 // A copy of the palette texture `base` with every swatch in `swap` ({index: '#rrggbb'}) painted over: a new texture, so whatever uses it is a new material
@@ -156,10 +218,7 @@ export class Viewer {
       m.metalness = 0;
       m.side = THREE.FrontSide;
       if (m.name === GLASS) {
-        // see-through: it blends over what is behind it and does not hide it, and it is drawn after the solid parts
-        m.transparent = true;
-        m.depthWrite = false;
-        o.renderOrder = 1;
+        glaze(o, this.renderer);
         o.userData.glass = true;
       }
       if (m.map && this.glow.length) {
@@ -285,7 +344,7 @@ export class Viewer {
       if (d.kind !== 'spin') st.s = st.target = d.limit ? rest / d.limit : 0;
       node.traverse((o) => {
         if (!o.isMesh) return;
-        o.material = o.material.clone(); // own material, so hovering one part does not light the whole model
+        o.material = copyMaterial(o.material); // own material, so hovering one part does not light the whole model
         st.meshes.push(o);
       });
       node.userData.part = role;
@@ -484,6 +543,7 @@ export class Viewer {
     cancelAnimationFrame(this._raf);
     this._ro.disconnect();
     this._clear();
+    releaseGlassSky(this.renderer);
     this.renderer.dispose();
   }
 }
