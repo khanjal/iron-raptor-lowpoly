@@ -18,17 +18,18 @@ What "interactive" means in the model
 
 import importlib
 import json
-import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
+import furniture_shapes
+import furniture_storage
 import props_lib
 import household
 import decor
 import home_styles
-for _m in (common, props_lib, household, decor, home_styles):
+for _m in (common, props_lib, furniture_shapes, furniture_storage, household, decor, home_styles):
     importlib.reload(_m)
 Prop = props_lib.Prop
 stack_fronts, front_rail = props_lib.stack_fronts, props_lib.front_rail
@@ -53,11 +54,6 @@ def item(group, name):
 
 
 # ===== Building blocks ==========================================================================================
-def _ajar(role):
-    """How far open a part hangs in the Damaged pose, as a fraction of its limit: different for every part, the same every run."""
-    return 0.35 + 0.15 * (sum(ord(c) for c in role) % 4)
-
-
 def shell(p, col, w, d, h, t=0.03, z0=0.0, inner=None, top=True, bottom=True, front=False):
     """An open-fronted box: two sides, back, top and bottom, w x d x h with its base at z0. The front (-Y) is left open for doors.
 
@@ -125,7 +121,7 @@ def door(p, role, side, col, x0, x1, z0, z1, yf, a, thick=0.03, limit=105, handl
     cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
     w, h = x1 - x0, z1 - z0
     pivot, axis, lim = _door_hinge(side, x0, x1, z0, z1, yc, limit)
-    with p.part(role, pivot=pivot, kind="hinge", axis=axis, limit=lim, rest=lim * _ajar(role) * a):
+    with p.part(role, pivot=pivot, kind="hinge", axis=axis, limit=lim, rest=lim * furniture_shapes.ajar(role) * a):
         p.box(col, (cx, yc, cz), (w, thick, h))
         fy = yf - thick - 0.01
         if window is not None:
@@ -141,7 +137,7 @@ def door(p, role, side, col, x0, x1, z0, z1, yf, a, thick=0.03, limit=105, handl
 def drawer(p, role, col, inner, cx, zc, w, h, d, yf, a, travel=0.35, thick=0.025, handle="metal_galv", pull="bar"):  # NOSONAR
     """A drawer whose front sits flush with a body front at y = yf and runs back d metres; slides out towards -Y by `travel`."""
     depth = d - 0.06
-    with p.part(role, pivot=(cx, yf, zc), kind="slide", axis="y", limit=-travel, rest=-travel * _ajar(role) * a):
+    with p.part(role, pivot=(cx, yf, zc), kind="slide", axis="y", limit=-travel, rest=-travel * furniture_shapes.ajar(role) * a):
         p.box(col, (cx, yf - thick / 2, zc), (w, thick, h))
         tw, th = w - 0.08, h * 0.72
         z_floor = zc - h / 2 + 0.03
@@ -160,7 +156,7 @@ def drawer(p, role, col, inner, cx, zc, w, h, d, yf, a, travel=0.35, thick=0.025
 
 def lid_back(p, role, col, cx, y_back, z_top, w, d, thick, a, limit=-110, extra=None, taper=1.0):
     """A lid hinged along the back top edge, y = y_back, resting on a body whose rim is at z_top; opens up and back."""
-    with p.part(role, pivot=(cx, y_back, z_top), kind="hinge", axis="x", limit=limit, rest=limit * _ajar(role) * a):
+    with p.part(role, pivot=(cx, y_back, z_top), kind="hinge", axis="x", limit=limit, rest=limit * furniture_shapes.ajar(role) * a):
         p.box(col, (cx, y_back - d / 2, z_top + thick / 2), (w, d, thick), taper=taper)
         if extra is not None:
             extra()
@@ -381,7 +377,7 @@ def washer(a=0.0):
     # the round door is centred on the opening (x 0) and hinged on its left edge, 0.26 m from the middle; the pivot and the disc used to be
     # given in different frames, which put the disc 0.26 m too far right (hanging past the machine's side) and made it swing about its own edge
     door_t = 0.03                                                  # the disc lies on the front panel; the glass and handle on the disc
-    with p.part("Door", pivot=(-0.26, yf - door_t / 2, 0.4), kind="hinge", axis="z", limit=-110, rest=-110 * _ajar("Door") * a):
+    with p.part("Door", pivot=(-0.26, yf - door_t / 2, 0.4), kind="hinge", axis="z", limit=-110, rest=-110 * furniture_shapes.ajar("Door") * a):
         p.cyl("paint_white", (0.0, yf - door_t / 2, 0.4), 0.26, door_t, n=10, axis="y")
         p.cyl("glass", (0.0, yf - door_t - 0.006 + SINK, 0.4), 0.2, 0.012, n=10, axis="y")
         p.box("metal_galv", (0.2, yf - door_t - 0.015 + SINK, 0.4), (0.03, 0.03, 0.12))                       # the handle, on the free edge
@@ -407,7 +403,7 @@ def dryer(a=0.0):
         p.cyl("black", (dx, yf - 0.01 + SINK, 0.82), 0.025, 0.02, n=6, axis="y")                # two dials, on the front
     p.box("metal_dark", (0.0, yf - 0.006, 0.08), (0.4, 0.012, 0.04))                           # the lint filter slot
     door_t = 0.03                                                  # the disc lies on the front panel; the glass and handle on the disc
-    with p.part("Door", pivot=(0.26, yf - door_t / 2, 0.4), kind="hinge", axis="z", limit=110, rest=110 * _ajar("Door") * a):
+    with p.part("Door", pivot=(0.26, yf - door_t / 2, 0.4), kind="hinge", axis="z", limit=110, rest=110 * furniture_shapes.ajar("Door") * a):
         p.cyl("paint_white", (0.0, yf - door_t / 2, 0.4), 0.26, door_t, n=10, axis="y")
         p.cyl("glass", (0.0, yf - door_t - 0.006 + SINK, 0.4), 0.2, 0.012, n=10, axis="y")
         p.box("metal_galv", (-0.2, yf - door_t - 0.015 + SINK, 0.4), (0.03, 0.03, 0.12))
@@ -416,92 +412,6 @@ def dryer(a=0.0):
 
 
 # ===== Bedroom and storage ======================================================================================
-@item("storage", "Wardrobe")
-def wardrobe(a=0.0):
-    p = Prop("GI_Wardrobe_01")
-    w, d, h = 1.0, 0.55, 1.9
-    yf = -d / 2
-    shell(p, "wood_dark", w, d, h, inner="wood_light")
-    shelf(p, "wood_light", w, d, 0.5)
-    p.cyl("metal_galv", (0, 0.0, 1.72), 0.015, w - 2 * 0.03 + 2 * SINK, n=5, axis="x")      # the hanging rail, side wall to side wall
-    door(p, "DoorL", "left", "wood_light", -0.5, 0.0, 0.03, 1.88, yf, a, thick=0.025, limit=110)
-    door(p, "DoorR", "right", "wood_light", 0.0, 0.5, 0.03, 1.88, yf, a, thick=0.025, limit=110)
-    p.slot("Rail", (0, 0, 0.98), (0.9, 0.4, 0.74))                      # hung clothes: base 0.74 m below the rail
-    p.slot("Shelf", (0, 0, 0.51), (0.9, 0.45, 0.45))
-    p.slot("Floor", (0, 0, 0.06), (0.9, 0.45, 0.42))
-    return p
-
-
-@item("storage", "Dresser")
-def dresser(a=0.0):
-    p = Prop("GI_Dresser_01")
-    w, d, h = 1.2, 0.5, 0.88
-    yf = -d / 2
-    t, div = 0.03, 0.02
-    shell(p, "wood_dark", w, d, h, t=t, inner="wood_light", top=False)
-    dividers = (0.31, 0.59)
-    for z in dividers:
-        p.box("wood_dark", (0, -t / 2, z), (w - 2 * t, d - t, div))                        # front to the back wall: the rails between the drawers
-    p.box("wood_light", (0, 0, h + 0.02), (w + 0.04, d + 0.04, 0.04))
-    edges = [t] + [e for z in dividers for e in (z - div / 2, z + div / 2)] + [h]
-    for k in range(3):
-        lo, hi = edges[2 * k], edges[2 * k + 1]
-        drawer(p, f"Drawer{k + 1}", "wood_light", "wood_dark", 0, (lo + hi) / 2, w - 2 * t, hi - lo, d, yf, a, travel=0.38, pull="knob")
-    p.slot("Top", (0, 0, 0.92), (1.1, 0.4, 0.4))
-    return p
-
-
-@item("storage", "Nightstand")
-def nightstand(a=0.0):
-    p = Prop("GI_Nightstand_01")
-    w, d, h = 0.45, 0.4, 0.56
-    yf = -d / 2
-    t, top_t, div_z, div = 0.03, 0.03, 0.3, 0.02
-    shell(p, "wood_light", w, d, h, t=t, inner="wood_dark", top=False)
-    p.box("wood_light", (0, 0, h + top_t / 2), (w + 0.03, d + 0.03, top_t))             # the top, on the carcass
-    p.box("wood_light", (0, -t / 2, div_z), (w - 2 * t, d - t, div))                       # the divider, front to the back wall
-    lo, hi = div_z + div / 2, h
-    front_w = 0.42                                                                       # the drawer and the door both lie over the sides' front edges
-    drawer(p, "Drawer1", "wood_dark", "wood_light", 0, (lo + hi) / 2, front_w, hi - lo, d, yf, a, travel=0.3, pull="knob")
-    door(p, "Door", "right", "wood_dark", -front_w / 2, front_w / 2, t, div_z - div / 2, yf, a, thick=0.02, limit=100)
-    p.slot("Shelf", (0, 0, 0.04), (0.36, 0.3, 0.25))
-    p.slot("Top", (0, 0, h + top_t), (0.4, 0.35, 0.3))
-    return p
-
-
-@item("storage", "Cabinet")
-def cabinet(a=0.0):
-    p = Prop("GI_Cabinet_01")
-    w, d, h = 0.8, 0.38, 1.2
-    yf = -d / 2
-    shell(p, "wood_light", w, d, h, inner="paint_white")
-    split = 0.6                                                          # the shelf: the upper and lower doors meet in front of it
-    shelf(p, "wood_light", w, d, split)
-    door(p, "DoorUL", "left", "wood_light", -0.4, 0.0, split, 1.17, yf, a, thick=0.025, limit=105, window="glass")
-    door(p, "DoorUR", "right", "wood_light", 0.0, 0.4, split, 1.17, yf, a, thick=0.025, limit=105, window="glass")
-    door(p, "DoorLL", "left", "wood_dark", -0.4, 0.0, 0.03, split, yf, a, thick=0.025, limit=105)
-    door(p, "DoorLR", "right", "wood_dark", 0.0, 0.4, 0.03, split, yf, a, thick=0.025, limit=105)
-    p.slot("ShelfUpper", (0, 0, 0.61), (0.7, 0.3, 0.5))
-    p.slot("ShelfLower", (0, 0, 0.03), (0.7, 0.3, 0.55))
-    p.slot("Top", (0, 0, 1.2), (0.7, 0.3, 0.3))
-    return p
-
-
-@item("storage", "Locker")
-def locker(a=0.0):
-    p = Prop("GI_Locker_01")
-    w, d, h = 0.4, 0.5, 1.8
-    yf = -d / 2
-    shell(p, "tractor_green", w, d, h, inner="metal_dark")
-    shelf(p, "metal_galv", w, d, 1.4)
-    p.cyl("metal_galv", (0, 0, 1.3), 0.012, w - 0.06, n=5, axis="x")
-    door(p, "Door", "right", "tractor_green", -w / 2 + 0.01, w / 2, 0.02, 1.78, yf, a, thick=0.025, limit=110,
-         extra=lambda: [p.box("metal_dark", (0, yf - 0.03, z), (0.3, 0.012, 0.16)) for z in (1.45, 0.4)])
-    p.slot("Shelf", (0, 0, 1.41), (0.32, 0.4, 0.35))
-    p.slot("Floor", (0, 0, 0.03), (0.32, 0.4, 1.25))
-    return p
-
-
 @item("storage", "FilingCabinet")
 def filing_cabinet(a=0.0):
     p = Prop("GI_FilingCabinet_01")
@@ -514,47 +424,6 @@ def filing_cabinet(a=0.0):
     for k, zc in enumerate((0.22, 0.65, 1.08)):
         drawer(p, f"Drawer{k + 1}", "metal_galv", "fabric_grey", 0, zc, w - 0.06, 0.4, d, yf, a, travel=0.5, handle="black")
     p.slot("Top", (0, 0, 1.335), (0.4, 0.5, 0.3))
-    return p
-
-
-@item("storage", "Safe")
-def safe(a=0.0):
-    p = Prop("GI_Safe_01")
-    w, d, h = 0.5, 0.5, 0.6
-    yf = -d / 2
-    shell(p, "metal_dark", w, d, h, t=0.06, inner="fabric_grey")
-    door(p, "Door", "right", "metal_galv", -0.22, 0.25, 0.04, h - 0.04, yf, a, thick=0.05, limit=110, handle=None,
-         extra=lambda: (p.cyl("black", (0.0, yf - 0.065, 0.3), 0.08, 0.03, n=8, axis="y"),
-                        p.box("metal_dark", (-0.14, yf - 0.05 - 0.015 + SINK, 0.3), (0.03, 0.03, 0.2))))   # the handle bar, on the door's face
-    p.slot("Inside", (0, 0, 0.065), (0.34, 0.34, 0.35))
-    return p
-
-
-@item("storage", "Chest")
-def chest(a=0.0):
-    p = Prop("GI_Chest_01")
-    w, d, h = 0.9, 0.5, 0.44
-    shell(p, "wood_dark", w, d, h, t=0.04, top=False, inner="wood_light", front=True)
-    for x in (-0.3, 0.3):
-        for sy in (-1, 1):
-            p.box("metal_dark", (x, sy * (d / 2 + 0.005), 0.22), (0.06, 0.012, h))              # straps on the outside only
-    p.box("metal_galv", (0, -d / 2 - 0.005, h - 0.1), (0.08, 0.02, 0.1))                          # the latch stays on the body
-    lid_back(p, "Lid", "wood_light", 0, d / 2, h, w, d, 0.12, a, limit=-110, taper=0.85,
-             extra=lambda: (p.box("metal_dark", (-0.3, -d / 2, 0.06 + h), (0.06, 0.02, 0.13)),
-                            p.box("metal_dark", (0.3, -d / 2, 0.06 + h), (0.06, 0.02, 0.13))))
-    p.slot("Inside", (0, 0, 0.04), (0.8, 0.4, 0.38))
-    return p
-
-
-@item("storage", "Suitcase")
-def suitcase(a=0.0):
-    p = Prop("GI_Suitcase_01")
-    w, d, h = 0.6, 0.4, 0.14
-    shell(p, "fabric_brown", w, d, h, t=0.02, top=False, inner="fabric_mustard", front=True)
-    lid_back(p, "Lid", "fabric_brown", 0, d / 2, h, w, d, 0.08, a, limit=-115,
-             extra=lambda: [p.box("metal_galv", (x, -d / 2 - 0.005, h + 0.03), (0.04, 0.015, 0.05)) for x in (-0.2, 0.2)])
-    p.box("black", (0, -d / 2 - 0.01, h - 0.02), (0.14, 0.03, 0.03))
-    p.slot("Inside", (0, 0, 0.02), (0.52, 0.32, 0.12))
     return p
 
 
@@ -571,20 +440,6 @@ def toolbox(a=0.0):
         p.box("metal_dark", (0, 0.0, lid_top + 0.025 + 0.015 - 2 * SINK), (0.24, 0.03, 0.03))  # the grip, on the posts
     lid_back(p, "Lid", "cloth_red", 0, 0.11, 0.14, 0.5, 0.22, 0.05, a, limit=-110, extra=handle)
     p.slot("Inside", (0, 0, 0.02), (0.44, 0.18, 0.1))
-    return p
-
-
-@item("storage", "MedicineCabinet")
-def medicine_cabinet(a=0.0):
-    p = Prop("GI_MedicineCabinet_01")
-    w, d, h = 0.4, 0.14, 0.55
-    shell(p, "paint_white", w, d, h, t=0.015, z0=-h / 2, inner="fabric_grey")
-    shelf(p, "clear_glass", w, d, -0.07, t=0.01, inset=0.015)
-    shelf(p, "clear_glass", w, d, 0.1, t=0.01, inset=0.015)
-    door(p, "Door", "left", "paint_white", -0.2, 0.2, -h / 2 + 0.015, h / 2 - 0.015, -d / 2, a, thick=0.02, limit=110, handle="metal_galv",
-         extra=lambda: p.box("clear_glass", (0, -d / 2 - 0.021, 0), (0.34, 0.006, 0.46)))
-    p.slot("ShelfLow", (0, 0, -0.06), (0.34, 0.1, 0.15))
-    p.slot("ShelfHigh", (0, 0, 0.11), (0.34, 0.1, 0.15))
     return p
 
 
@@ -663,7 +518,7 @@ def trash_can(a=0.0):
     p = Prop("GI_TrashCan_01")
     lathe(p, "metal_galv", [(0.0, 0.0001), (0.0, 0.22), (0.58, 0.26), (0.58, 0.24), (0.03, 0.2), (0.03, 0.0001)], n=8)
     p.cyl("metal_dark", (0, 0, 0.45), 0.262, 0.03, n=8)
-    with p.part("Lid", pivot=(0, 0.26, 0.6), kind="hinge", axis="x", limit=-100, rest=-100 * _ajar("Lid") * a):
+    with p.part("Lid", pivot=(0, 0.26, 0.6), kind="hinge", axis="x", limit=-100, rest=-100 * furniture_shapes.ajar("Lid") * a):
         p.cyl("metal_dark", (0, 0.0, 0.615), 0.27, 0.03, n=8)
         p.box("black", (0, -0.2, 0.64), (0.1, 0.03, 0.03))
     p.slot("Inside", (0, 0, 0.04), (0.38, 0.38, 0.5))
@@ -683,6 +538,11 @@ def mailbox(a=0.0):
 
 
 # ===== Build all, in every style ===============================================================================
+# the furniture that opens is drawn in furniture_storage.py; the ruined wardrobe has its own wreck of a shape
+for _name, _id, _fn in furniture_storage.INTERACTIVE:
+    ITEMS[_name] = (furniture_shapes.maker(_id, _fn), "storage")
+VARIANTS[("Wardrobe", "Damaged")] = furniture_shapes.maker("GI_Wardrobe_01", furniture_storage.wardrobe_damaged)
+
 STYLES = ("Classic", "Modern", "Retro", "Damaged")
 
 
