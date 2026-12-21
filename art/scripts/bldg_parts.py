@@ -1,0 +1,165 @@
+"""Parts the buildings share: hollow walls with openings, framed clear windows, plank and panel doors, gable roofs, porches.
+
+Colours are logical slots (@wall, @trim...) that buildings.py maps to palette colours, one mapping per skin.
+"""
+
+from collections import namedtuple
+
+import props_lib
+from shapes import CLEAR_GLASS, CONCRETE, METAL_GALV, WOOD_GREY, hull, prism_x, prism_y
+
+SLOT_TRIM = "@trim"
+SLOT_ROOF = "@roof"
+SLOT_DOOR = "@door"
+SLOT_WALL = "@wall"
+SLOT_BASE = "@base"
+SLOT_FLOOR = "@floor"
+
+THICK = props_lib.T
+rod = props_lib.rod
+
+Plan = namedtuple("Plan", "w d z0")          # a rectangular footprint and the height its walls start at
+
+
+def win(off, w=1.0, sill=0.9, h=1.2):
+    """A window opening: offset along its wall, width, sill height, height."""
+    return (off, w, sill, h)
+
+
+def face(plan, side):
+    """at(u, out, z) and size(du, depth, dz) for one wall: u runs along it as its openings are measured, out points away from the house."""
+    hw, hd = plan.w / 2, plan.d / 2
+    frames = {"front": ((-hw, -hd), (1, 0), (0, -1)), "back": ((hw, hd), (-1, 0), (0, 1)),
+              "left": ((-hw, hd), (0, -1), (-1, 0)), "right": ((hw, -hd), (0, 1), (1, 0))}
+    (x0, y0), (ux, uy), (ox, oy) = frames[side]
+
+    def at(u, out, z):
+        return (x0 + ux * u + ox * out, y0 + uy * u + oy * out, plan.z0 + z)
+
+    def size(du, depth, dz):
+        return (du, depth, dz) if ux else (depth, du, dz)
+
+    return at, size, (ox, oy, 0)
+
+
+def walls(p, plan, height, sides, thick=THICK, colour=SLOT_WALL):
+    """Four hollow walls with bare holes. `sides` maps front, back, left and right to openings; corners are shared without overlapping faces."""
+    hw, hd, h = plan.w / 2, plan.d / 2, thick / 2
+    runs = (("front", (-hw - h, -hd), (hw + h, -hd), h), ("back", (hw + h, hd), (-hw - h, hd), h),
+            ("left", (-hw, hd - h), (-hw, -hd + h), -h), ("right", (hw, -hd + h), (hw, hd - h), -h))
+    for side, a, b, shift in runs:
+        openings = [(off + shift, w, sill, oh) for off, w, sill, oh in sides.get(side, ())]
+        props_lib.wall_run(p, colour, a, b, plan.z0, height, openings, thick=thick, fill=False, frame=False)
+
+
+def window(p, plan, side, opening, thick=THICK, trim=SLOT_TRIM):
+    """A framed window: one outward pane of clear glass, a cross of glazing bars, jambs, a lintel and a proud sill."""
+    off, w, sill, h = opening
+    at, size, out = face(plan, side)
+    t = thick / 2
+    mid = off + w / 2
+    pane = [at(off, t - 0.065, sill), at(off + w, t - 0.065, sill), at(off + w, t - 0.065, sill + h), at(off, t - 0.065, sill + h)]
+    p.poly(CLEAR_GLASS, pane, facing=out)
+    for u0, u1, z0, z1 in ((mid - 0.03, mid + 0.03, sill, sill + h), (off, mid - 0.03, sill + h * 0.53, sill + h * 0.53 + 0.06),
+                           (mid + 0.03, off + w, sill + h * 0.53, sill + h * 0.53 + 0.06)):
+        p.poly(trim, [at(u0, t - 0.06, z0), at(u1, t - 0.06, z0), at(u1, t - 0.06, z1), at(u0, t - 0.06, z1)], facing=out)
+    for u in (off, off + w):
+        p.box(trim, at(u, t - 0.01, sill + h / 2), size(0.09, 0.09, h))
+    p.box(trim, at(mid, t - 0.002, sill + h + 0.03), size(w + 0.22, 0.11, 0.12))
+    p.box(trim, at(mid, t + 0.01, sill - 0.03), size(w + 0.26, 0.13, 0.08))
+
+
+def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM):
+    """A closed door in its frame: a leaf with two raised panels and a knob."""
+    off, w, _, h = opening
+    at, size, _ = face(plan, side)
+    t = thick / 2
+    mid = off + w / 2
+    p.box(colour, at(mid, t - 0.08, h / 2), size(w - 0.02, 0.06, h - 0.02))
+    for z, high in ((h * 0.27, h * 0.36), (h * 0.72, h * 0.38)):
+        p.box(colour, at(mid, t - 0.047, z), size(w * 0.64, 0.02, high))
+    p.box(METAL_GALV, at(off + w * 0.86, t - 0.025, h * 0.48), size(0.07, 0.06, 0.07))
+    for u in (off, off + w):
+        p.box(trim, at(u, t - 0.012, h / 2), size(0.12, 0.1, h))
+    p.box(trim, at(mid, t - 0.004, h + 0.04), size(w + 0.26, 0.12, 0.12))
+
+
+def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR):
+    """Fill every opening of a floor: a door where the sill is 0, else a window."""
+    for side, openings in sides.items():
+        for opening in openings:
+            if opening[2] == 0:
+                door(p, plan, side, opening, thick=thick, colour=door_colour, trim=trim)
+            else:
+                window(p, plan, side, opening, thick=thick, trim=trim)
+
+
+def floors(p, plan, heights, colour=SLOT_FLOOR):
+    """Slabs inside the walls, one with its top at each height, so a room seen through a window has a floor and a ceiling."""
+    for z in heights:
+        p.box(colour, (0, 0, plan.z0 + z - 0.06), (plan.w - THICK / 2, plan.d - THICK / 2, 0.12))
+
+
+def corner_boards(p, plan, height, width=0.24, colour=SLOT_TRIM):
+    for x in (-1, 1):
+        for y in (-1, 1):
+            p.box(colour, (x * (plan.w / 2 + 0.07), y * (plan.d / 2 + 0.07), plan.z0 + height / 2), (width, width, height))
+
+
+Roof = namedtuple("Roof", "z_eave rise over along")
+
+
+def gable(p, plan, roof, thick=0.18):
+    """Two roof slabs, a ridge cap, the gable walls under them and white barge boards. Outer size: the footprint plus the overhang."""
+    along_x = roof.along == "x"
+    span, run = (plan.d, plan.w) if along_x else (plan.w, plan.d)
+    half, end = span / 2 + roof.over, run / 2 + roof.over
+    ze, top = plan.z0 + roof.z_eave, plan.z0 + roof.z_eave + roof.rise
+    prism = prism_x if along_x else prism_y
+    for s in (-1, 1):
+        prism(p, SLOT_ROOF, [(s * half, ze), (0, top), (0, top - thick), (s * half, ze - thick)], -end, end)
+        for x0 in (-end - 0.012, end - 0.098):
+            prism(p, SLOT_TRIM, [(s * (half + 0.012), ze - 0.012), (0, top - 0.012), (0, top - thick - 0.07), (s * (half + 0.012), ze - thick - 0.07)],
+                  x0, x0 + 0.11)
+    wall_top = top - thick + 0.03
+    for s in (-1, 1):
+        centre = s * run / 2
+        prism(p, SLOT_WALL, [(-span / 2, ze - 0.05), (span / 2, ze - 0.05), (0, wall_top - 0.02)], centre - THICK / 2 + 0.004, centre + THICK / 2 - 0.004)
+    prism(p, SLOT_ROOF, [(-0.2, top - 0.1), (0.2, top - 0.1), (0, top - 0.004)], -end + 0.12, end - 0.12)
+
+
+def porch(p, x0, x1, y_wall, depth, posts, eave_z):
+    """A boarded deck in front of a wall with square posts, a sloping roof and a rail between the outer posts."""
+    y_out = y_wall - depth
+    p.box(WOOD_GREY, ((x0 + x1) / 2, (y_wall + y_out) / 2, 0.125), (x1 - x0, depth, 0.25))
+    for x in posts:
+        p.box(SLOT_TRIM, (x, y_out + 0.18, (0.2 + eave_z) / 2), (0.18, 0.18, eave_z - 0.2))
+        p.box(SLOT_TRIM, (x, y_out + 0.18, 0.4), (0.28, 0.28, 0.32))
+    prism_x(p, SLOT_ROOF, [(y_out - 0.2, eave_z - 0.08), (y_out - 0.2, eave_z + 0.08), (y_wall - 0.02, eave_z + 0.42), (y_wall - 0.02, eave_z + 0.26)],
+            x0 - 0.2, x1 + 0.2)
+    p.box(SLOT_TRIM, ((x0 + x1) / 2, y_out + 0.18, eave_z - 0.04), (x1 - x0 - 0.1, 0.12, 0.16))
+
+
+def rail(p, a, b, z=1.05, gap=0.8):
+    """A porch or landing rail from a to b (x, y): a top rail on balusters."""
+    length = abs(b[0] - a[0]) + abs(b[1] - a[1])
+    n = max(int(length / gap), 1)
+    rod(p, SLOT_TRIM, (a[0], a[1], z), (b[0], b[1], z), 0.09, 0.07)
+    for i in range(n + 1):
+        x, y = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
+        p.box(SLOT_TRIM, (x, y, (z + 0.2) / 2), (0.05, 0.05, z - 0.2))
+
+
+def steps(p, x, y_top, width, count, rise, run=0.3, colour=WOOD_GREY):
+    """Steps running out toward -Y from y_top."""
+    for i in range(count):
+        high = rise * (count - i)
+        p.box(colour, (x, y_top - run * (i + 0.5), high / 2), (width, run, high))
+
+
+def chimney(p, x, y, z0, z1, side=1.1, colour="brick"):
+    """A brick stack with a corbelled cap and a flue."""
+    p.box(colour, (x, y, (z0 + z1 - 0.3) / 2), (side, side, z1 - 0.3 - z0))
+    p.box(colour, (x, y, z1 - 0.22), (side + 0.18, side + 0.18, 0.2))
+    p.box(CONCRETE, (x, y, z1 - 0.1), (side + 0.05, side + 0.05, 0.08))
+    hull(p, "black", [(x + a, y + b, c) for a in (-side / 4, side / 4) for b in (-side / 4, side / 4) for c in (z1 - 0.08, z1)])

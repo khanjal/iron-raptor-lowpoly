@@ -28,7 +28,9 @@ import props_lib
 import household
 import decor
 import home_styles
-for _m in (common, props_lib, household, decor, home_styles):
+import shapes
+import yard_props
+for _m in (common, props_lib, household, decor, home_styles, shapes, yard_props):
     importlib.reload(_m)
 Prop = props_lib.Prop
 stack_fronts, front_rail = props_lib.stack_fronts, props_lib.front_rail
@@ -560,18 +562,7 @@ def suitcase(a=0.0):
 
 @item("storage", "Toolbox")
 def toolbox(a=0.0):
-    p = Prop("GI_Toolbox_01")
-    shell(p, "cloth_red", 0.5, 0.22, 0.14, t=0.015, top=False, inner="metal_dark", front=True)
-    p.box("metal_dark", (0, 0.0, 0.1), (0.015, 0.2, 0.08))
-    lid_top = 0.14 + 0.05
-
-    def handle():
-        for x in (-0.1, 0.1):
-            p.box("metal_dark", (x, 0.0, lid_top + 0.0125 - SINK), (0.02, 0.02, 0.025))        # the posts, on the lid
-        p.box("metal_dark", (0, 0.0, lid_top + 0.025 + 0.015 - 2 * SINK), (0.24, 0.03, 0.03))  # the grip, on the posts
-    lid_back(p, "Lid", "cloth_red", 0, 0.11, 0.14, 0.5, 0.22, 0.05, a, limit=-110, extra=handle)
-    p.slot("Inside", (0, 0, 0.02), (0.44, 0.18, 0.1))
-    return p
+    return yard_props.toolbox()
 
 
 @item("storage", "MedicineCabinet")
@@ -672,14 +663,7 @@ def trash_can(a=0.0):
 
 @item("outdoor", "Mailbox")
 def mailbox(a=0.0):
-    p = Prop("GI_Mailbox_01")
-    p.box("wood_dark", (0, 0.0, 0.525), (0.08, 0.08, 1.05))
-    shell(p, "metal_dark", 0.2, 0.4, 0.2, t=0.012, z0=1.05, inner="fabric_grey")
-    door(p, "Flap", "bottom", "metal_dark", -0.1, 0.1, 1.05, 1.25, -0.2, a, thick=0.012, limit=90, handle=None)
-    with p.part("Flag", pivot=(0.1, 0.0, 1.2), kind="hinge", axis="y", limit=90, rest=0.0):           # on the box's side: raised, it still touches it
-        p.box("cloth_red", (0.1 + 0.006 - SINK / 2, 0.0, 1.27), (0.012, 0.03, 0.14))     # on the box's side
-    p.slot("Inside", (0, 0, 1.062), (0.16, 0.34, 0.15))
-    return p
+    return yard_props.mailbox()
 
 
 # ===== Build all, in every style ===============================================================================

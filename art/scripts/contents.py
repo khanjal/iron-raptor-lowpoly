@@ -20,7 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import props_lib
 import food_shapes
-for _m in (common, props_lib, food_shapes):
+import shapes
+import yard_props
+for _m in (common, props_lib, food_shapes, shapes, yard_props):
     importlib.reload(_m)
 Prop = props_lib.Prop
 lathe, ball = props_lib.lathe, props_lib.ball
@@ -463,7 +465,7 @@ def cat_food_tin():
 
 @item("pet", "HayFlake")
 def hay_flake():
-    p = Prop("FD_HayFlake_01"); p.box("hay", (0, 0, 0.06), (0.4, 0.2, 0.12)); p.box("wood_dark", (0.1, 0, 0.062), (0.012, 0.21, 0.124)); return p
+    return yard_props.hay_flake()
 
 
 @item("pet", "SeedBag")
