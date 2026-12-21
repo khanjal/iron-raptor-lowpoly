@@ -90,6 +90,11 @@ def _cow():
     d = {
         # a deep barrel, level along the back, the hip bones wide and square above the thighs
         "body": [b(-88, 131, 76, 18), b(-66, 143, 66, 29), b(-34, 145, 63, 33), b(2, 141, 61, 35), b(36, 141, 66, 34), b(66, 144, 74, 32), b(86, 138, 86, 24), b(93, 126, 98, 11)],
+        # trunk and neck in one skin: a level back, a deep belly, the brisket low between the legs, hip bones wide and square
+        "hide": [((-109, 136), (-111, 106), 12, 0.50, 0.68, 0.32), ((-98, 137), (-102, 98), 13, 0.40, 0.66, 0.34), ((-84, 139), (-92, 86), 16.5, 0.32, 0.64, 0.34), ((-70, 143), (-80, 73), 22, 0.26, 0.62, 0.32),
+                 ((-52, 146), (-58, 63), 28, 0.24, 0.62, 0.32), ((-34, 144), (-34, 61), 32, 0.30, 0.62, 0.34), ((-4, 141), (-2, 58.5), 36, 0.36, 0.60, 0.36), ((28, 141.5), (30, 61), 36, 0.42, 0.64, 0.36),
+                 ((52, 146), (56, 70), 32.5, 0.62, 0.80, 0.32), ((74, 143.5), (78, 84), 25, 0.50, 0.76, 0.30), ((88, 139), (88, 98), 15, 0.44, 0.70, 0.32), ((93, 126), (91, 106), 7, 0.50, 0.66, 0.34)],
+        "muscles": ((32, 100, 10, 24, -2.5), (-28, 92, 10, 22, -1.5)),
         "neck": [(-64, 110, 25, 33, 14), (-90, 116, 18.5, 26, 18), (-109, 121, 13.5, 18, 22)],
         # the long head tipped down to a muzzle wider than its bridge
         "head": [h(-101, 131, 107, 10), h(-110, 138, 103, 14.5), h(-124, 131, 95, 16.0), h(-140, 116, 86, 11.2), h(-152, 106, 79.5, 10.6), h(-161, 100, 76, 13.2, tw=0.62, bw=0.6),
@@ -97,22 +102,21 @@ def _cow():
         "ears": [((12.0, -110, 127.5), (0, 0.8, 3.4), (0, 1.8, -0.4)), ((21.5, -108, 128.5), (0, 1.0, 6.4), (0, 1.5, -0.2)), ((31.0, -106, 125.5), (0, 0.7, 4.8), (0, 1.0, -0.1)),
                  ((37.0, -105, 121.5), (0, 0.2, 0.9), (0, 0.5, 0))],
         "ear_inner": ("P", 0.66),
-        "front": {"x": 20, "y": -50, "joints": (3, 5), "profile": [(102, 4, 10, 15, -6), (86, 2, 11.4, 15.5), (66, 1, 9.0, 11.4), (46, -0.6, 7.9, 9.2), (29, 0, 5.8, 6.7), (14, 0, 6.4, 7.4),
-                                                                (10, -0.6, 7.0, 8.2), (0, -1.6, 8.0, 9.8)]},
-        "hind": {"x": 19, "y": 58, "joints": (3, 5), "profile": [(110, 0, 12, 18, -6), (92, -2, 15, 21.5), (68, -7, 10.4, 13.6), (48, 8, 6.8, 9.6), (30, 6, 5.6, 7.0), (14, 2.4, 6.2, 7.2),
-                                                              (10, 1.4, 6.8, 8.0), (0, 0, 7.8, 9.8)]},
+        "front": {"x": 20, "y": -50, "joints": (5, 7), "root": 1, "profile": [(128, 6, 4, 10, -5), (108, -2, 8, 18, 4.5), (88, -4, 11, 17, 3), (74, -1, 11, 14, 0.5), (60, 0, 8.6, 11.0), (46, -0.6, 7.6, 9.0),
+                                                                           (29, 0, 5.6, 6.6), (14, 0, 6.2, 7.3), (10, -0.6, 6.9, 8.1), (0, -1.6, 8.0, 9.8)]},
+        "hind": {"x": 19, "y": 58, "joints": (5, 7), "root": 1, "profile": [(134, 4, 5, 14, -1), (114, 4, 9, 22, 7), (94, 3, 12, 22, 4), (76, -4, 11.5, 16.5, 1), (61, 3, 8.4, 12.0), (48, 8, 6.6, 9.4),
+                                                                         (30, 6, 5.4, 6.8), (14, 2.4, 6.0, 7.1), (10, 1.4, 6.7, 7.9), (0, 0, 7.8, 9.8)]},
         "tail": [(85, 131, 3.4), (95, 122, 3.6), (99, 100, 2.8), (100, 74, 2.5), (100, 60, 4.6), (100, 42, 5.4), (99, 27, 1.2)],
         "eyes": {"x": 15, "y": -124, "z": 121, "out": 62, "up": 10, "w": 2.5, "h": 2.6, "rim": 0.55, "rim_c": "A", "dome": 1.4, "iris": "K", "pupil": (0.0, 0.0), "glint": 0.34},
         "feet": "cloven", "mouth": "muzzle", "gait_leg": 86.0, "more": [_cow_details],
     }
     # eight letters: the patches differ left and right (pet_shapes); A white, B black, P pink
     coat = {
-        # the Holstein's blotches, a row for each of the fine trunk's fourteen stretches: left bevel and side (4), low and belly (3), right side and bevel (4), top
-        "body_fine": ["BBBAAAAABBBB", "BBBBAAABBBBB", "BBBAAAABBBBB", "BBAAAAAABBBB", "BAAAAAAAABBB", "AAAAAAAAAAAA", "AAAAAAAAAAAA",
-                      "AABBAAAAAAAA", "ABBBBAAAABAA", "BBBBBAAABBBA", "BBBBAAABBBBB", "BBBAAAABBBBB", "ABAAAAAABBBB", "AAAAAAAAABBA"],
+        # the Holstein's blotches, a row for each stretch of the skin: a black neck and shoulder, a white girth, a patch that starts sooner on the left, a black rump
+        "hide": ["BBBBBBBB", "BBBBBBBB", "BBBBBBBB", "BBAAABBB", "BBAAABBB", "BAAAAABB", "AAAAAAAA", "BBAAAAAB", "BBAAABBB", "BBAAABBB", "AAAAAAAA"],
         "body": ["BBAAABBB", "BBBAAABB", "AAAAAAAB", "AAAAABBA", "BBAAABBB", "BBBAAABB", "AAAAAAAA"], "body_caps": "AA",
         "neck": ["BBAAABBB", "BBBBBBBB"], "head": ["B", "BBBBBBBB", "BBBBBBBA", "BBAAABBA", "P", "P"], "head_caps": "BP",
-        "front": ["A", "A", "A", "A", "A", "A", "F"], "hind": ["A", "A", "A", "A", "A", "A", "F"], "tail": ["A", "A", "A", "B", "B", "B"], "ears": ["BBBB"] * 3,
+        "front": ["B"] * 2 + ["A"] * 6 + ["F"], "hind": ["B"] * 2 + ["A"] * 6 + ["F"], "tail": ["A", "A", "A", "B", "B", "B"], "ears": ["BBBB"] * 3,
     }
     return ps.pet("Cow", {"A": W, "B": B, "P": K, "F": "dark_brown", "K": "rubber", "H": "enamel_white"}, d, coat)
 
