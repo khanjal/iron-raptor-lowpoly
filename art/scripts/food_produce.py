@@ -217,11 +217,14 @@ def potato(f):
     f.condition(_potato, sag=0.15, mould=4, spore=WHITE_MOULD, seed=291)
 
 
+PAPERY = "crust"
+
+
 def _onion(f):
-    profile = [(0.004, 0.012), (0.000, 0.022), (0.012, 0.036), (0.028, 0.040), (0.046, 0.034), (0.060, 0.020), (0.072, 0.009), (0.084, 0.005)]
-    f.lathe(GOLD, profile, n=14, wave=lambda _i, k: 1.0 - 0.05 * (k % 2))
-    for k, (dx, dy, h) in enumerate(((0.008, 0.002, 0.097), (-0.006, 0.004, 0.093), (0.000, -0.005, 0.090))):
-        f.tube(DRY, [(0, 0, 0.081), (dx, dy, h)], [0.0038 - 0.0006 * k, 0.0006], n=4)
+    profile = [(0.004, 0.014), (0.000, 0.026), (0.012, 0.040), (0.030, 0.047), (0.048, 0.044), (0.063, 0.031), (0.074, 0.014), (0.086, 0.005)]
+    f.lathe(lambda _i, k: PAPERY if k % 3 == 0 else GOLD, profile, n=15)
+    for k, (dx, dy, h) in enumerate(((0.008, 0.002, 0.099), (-0.006, 0.004, 0.095), (0.000, -0.005, 0.092))):
+        f.tube(DRY, [(0, 0, 0.083), (dx, dy, h)], [0.0038 - 0.0006 * k, 0.0006], n=4)
     for k in range(7):
         a = TAU * k / 7
         f.tube(DRY, [(0.008 * math.cos(a), 0.008 * math.sin(a), 0.004), (0.022 * math.cos(a + 0.3), 0.022 * math.sin(a + 0.3), 0.001)],
@@ -229,25 +232,36 @@ def _onion(f):
 
 
 def onion(f):
-    """Reads by: a golden bulb with ribs, a dry twisted neck and whiskery roots."""
+    """Reads by: a round golden bulb with papery stripes, a dry twisted neck and whiskery roots."""
     f.condition(_onion, sag=0.14, mould=4, seed=301)
 
 
 def _cob(f):
-    zs = [0.020 + 0.0112 * i for i in range(14)]
-    profile = [(z, 0.031 - 0.000011 * (i - 4) ** 2 * 18) for i, z in enumerate(zs)]
-    f.lathe(KERNEL, profile + [(0.182, 0.006)], n=12, wave=lambda i, k: 1.0 - 0.09 * ((i + k) % 2))
+    """A long ear: every other column of kernels a deeper yellow, each kernel a bump."""
+    zs = [0.030 + 0.0125 * i for i in range(13)]
+    profile = [(z, 0.0285 * (1.0 - (max(i - 6, 0) / 8.0) ** 2)) for i, z in enumerate(zs)]
+    f.lathe(lambda _i, k: KERNEL if k % 2 else GOLD, profile + [(0.190, 0.006)], n=14, wave=lambda i, _k: 1.0 - 0.10 * (i % 2))
+
+
+def _husk(f, colour, turn, reach, drop):
+    """A husk leaf peeled back from the foot of the ear, its tip lying low and out."""
+    with f.moved(turn=turn):
+        path = ((0.022, 0.026, 0.012), (0.034, 0.062, 0.021), (reach * 0.72, 0.056, 0.019), (reach, drop, 0.002))
+        rows = [[V((r - 0.004, -half, z)), V((r, 0, z + 0.002)), V((r - 0.004, half, z))] for r, z, half in path]
+        for a, b in zip(rows, rows[1:]):
+            for j in range(2):
+                f.two_sided(colour, [a[j], a[j + 1], b[j + 1], b[j]])
 
 
 def _corn(f):
     _cob(f)
-    for turn, colour, tall in ((20, BLADE, 0.150), (140, BLADE, 0.130), (262, BLADE, 0.112)):
-        _cup(f, colour, turn, 0.037, tall, 0.030)
-    for turn, tall in ((80, 0.085), (200, 0.068), (320, 0.098)):
-        _cup(f, STEM, turn, 0.056, tall, 0.030)
-    f.lathe(STEM, [(0.000, 0.013), (0.024, 0.016)], n=7)
+    for turn, reach, drop in ((10, 0.074, 0.010), (130, 0.070, 0.016), (250, 0.072, 0.006)):
+        _husk(f, BLADE, turn, reach, drop)
+    for turn, reach, drop in ((70, 0.062, 0.028), (190, 0.058, 0.022), (310, 0.064, 0.034)):
+        _husk(f, STEM, turn, reach, drop)
+    f.lathe(STEM, [(0.000, 0.012), (0.018, 0.022), (0.036, 0.031)], n=8, top=False)
     for dx, dy in ((0.012, 0.000), (-0.008, 0.008), (-0.002, -0.011)):
-        f.tube(GOLD, [(0, 0, 0.180), (dx * 0.6, dy * 0.6, 0.198), (dx * 1.6, dy * 1.6, 0.206)], [0.0022, 0.0014, 0.0005], n=3)
+        f.tube(GOLD, [(0, 0, 0.188), (dx * 0.6, dy * 0.6, 0.206), (dx * 1.6, dy * 1.6, 0.214)], [0.0022, 0.0014, 0.0005], n=3)
 
 
 def corn(f):
@@ -321,9 +335,6 @@ def pumpkin(f):
 BR = 0.0142
 FULL = ((-0.069, 1, 0, 0, 0.004), (-0.050, 4, 0.012, 0.75, 0), (-0.029, 6, 0.019, 0.2, 0), (-0.006, 7, 0.023, 0.55, 0), (0.017, 7, 0.023, 0.05, 0),
         (0.040, 5, 0.018, 0.4, 0))
-SMALL = ((-0.030, 1, 0, 0, 0.004), (-0.012, 4, 0.011, 0.75, 0), (0.010, 5, 0.015, 0.2, 0), (0.032, 5, 0.016, 0.55, 0))
-
-
 def _berries(rows, colour):
     def build(f):
         rng = Random(11)
@@ -338,10 +349,12 @@ def _berries(rows, colour):
 
 def _bunch(f, colour):
     """Reads by: a tapering heap of round berries on a woody stalk with one small leaf."""
-    f.tube(BARK, [(-0.038, 0, 0.038), (-0.060, 0, 0.046), (-0.070, -0.004, 0.058), (-0.082, -0.010, 0.062)], [0.0050, 0.0044, 0.0036, 0.0034], n=5)
-    f.leaf(GREEN, (-0.064, -0.004, 0.050), (-0.072, -0.036, 0.030), 0.022, fold=0.2)
-    f.option("Bunch", "Full", _berries(FULL, colour), default=True)
-    f.option("Bunch", "Small", _berries(SMALL, colour))
+    def build(q):
+        q.tube(BARK, [(-0.038, 0, 0.038), (-0.060, 0, 0.046), (-0.070, -0.004, 0.058), (-0.082, -0.010, 0.062)], [0.0050, 0.0044, 0.0036, 0.0034], n=5)
+        q.leaf(GREEN, (-0.064, -0.004, 0.050), (-0.072, -0.036, 0.030), 0.022, fold=0.2)
+        _berries(FULL, colour)(q)
+
+    f.condition(build, sag=0.12, mould=4, spore=WHITE_MOULD, seed=351)
 
 
 def grapes(f):

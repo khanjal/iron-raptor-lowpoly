@@ -4,7 +4,7 @@ from random import Random
 
 from mathutils.geometry import tessellate_polygon
 
-from food_kit import (TOPPING, BARN, BERRY, BLACK, BLUE_MOULD, BROWN, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, HORN, LABEL_BLUE, LABEL_WHITE, LEAF,
+from food_kit import (SAUCE_CHEESE, KETCHUP, BEAN, CHILI, TOPPING, BARN, BERRY, BLACK, BLUE_MOULD, BROWN, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, HORN, LABEL_BLUE, LABEL_WHITE, LEAF,
                       MEAT, METAL, ORANGE, PINK, RED, RUST, TAU, V, WHITE, WHITE_MOULD, YELLOW)
 
 AMBER = "glow_amber"
@@ -106,12 +106,13 @@ def _bun(f):
 
 
 SAUSAGE_Z = 0.0265
+FRANK = "brick"
 
 
 def _frank(f):
     _bun(f)
     xs = [-0.085, -0.080, -0.062, -0.03, 0, 0.03, 0.062, 0.080, 0.085]
-    f.tube(MEAT, [(x, 0, SAUSAGE_Z + _lift(x)) for x in xs], [0.004, 0.0085, 0.0105, 0.0105, 0.0105, 0.0105, 0.0105, 0.0085, 0.004], n=8)
+    f.tube(FRANK, [(x, 0, SAUSAGE_Z + _lift(x)) for x in xs], [0.004, 0.0085, 0.0105, 0.0105, 0.0105, 0.0105, 0.0105, 0.0085, 0.004], n=8)
 
 
 def _zigzag(f, colour):
@@ -123,31 +124,57 @@ def _zigzag(f, colour):
     f.tube(colour, path, [0.0028] * len(path), n=4)
 
 
+def _ketchup(f):
+    """A fat raised zigzag that swings from one lip of the bun to the other."""
+    path = []
+    for i in range(17):
+        x = -0.060 + 0.0075 * i
+        y = (0.0, 0.0105, 0.0, -0.0105)[i % 4]
+        path.append((x, y, SAUSAGE_Z + _lift(x) + 0.0118 + 0.0022 * (i % 2 == 0)))
+    f.tube(KETCHUP, path, [0.0024] + [0.0042] * 15 + [0.0024], n=5)
+
+
+def _drip(f, colour, top, out, drop, fat):
+    """A thick run of sauce from `top`, leaning `out` in y and ending in a bead `drop` below."""
+    x, y, z = top
+    path = [(x, y - out, z), (x, y + out * 0.2, z - drop * 0.35), (x, y + out * 0.45, z - drop * 0.8), (x, y + out * 0.45, z - drop)]
+    f.tube(colour, path, [fat, fat * 0.8, fat * 0.95, fat * 0.45], n=5)
+
+
 def _cheese_pour(f):
-    xs = [-0.062 + 0.0124 * i for i in range(11)]
-    f.tube(CHEESE, [(x, 0.001 * (-1) ** i, SAUSAGE_Z + _lift(x) + 0.0085) for i, x in enumerate(xs)],
-           [0.003] + [0.0065 - 0.0012 * (i % 2) for i in range(9)] + [0.003], n=6)
-    for x, side in ((-0.035, -1), (0.012, -1), (0.040, 1), (-0.012, 1)):
-        z = SAUSAGE_Z + _lift(x)
-        f.tube(CHEESE, [(x, side * 0.006, z + 0.010), (x, side * 0.0112, z + 0.003), (x, side * 0.0118, z - 0.004)], [0.003, 0.0026, 0.0014], n=4)
+    """A wide band of cheese sauce over the sausage and both lips of the bun, running down the sides."""
+    section = [(-0.0235, 0.031), (-0.0195, 0.0400), (-0.009, 0.0425), (0, 0.0440), (0.009, 0.0425), (0.0195, 0.0400), (0.0235, 0.031),
+               (0.017, 0.032), (0.008, 0.034), (0, 0.035), (-0.008, 0.034), (-0.017, 0.032)]
+    rings = []
+    for x, wide in ((-0.056, 0.45), (-0.046, 0.95), (-0.028, 0.86), (-0.008, 1.04), (0.014, 0.88), (0.034, 1.02), (0.048, 0.90), (0.057, 0.45)):
+        rings.append([V((x, y * wide, z + _lift(x))) for y, z in section])
+    f.loft(SAUCE_CHEESE, rings)
+    for x, side, drop in ((-0.040, -1, 0.017), (-0.008, -1, 0.022), (0.034, -1, 0.014), (-0.026, 1, 0.015), (0.022, 1, 0.020)):
+        _drip(f, SAUCE_CHEESE, (x, side * 0.0222, 0.0345 + _lift(x)), side * 0.0028, drop, 0.0046)
 
 
 def _chili(f):
-    rng = Random(9)
-    for i in range(16):
-        x = -0.056 + 0.0075 * i + rng.uniform(-0.002, 0.002)
-        y = rng.uniform(-0.006, 0.006)
-        f.ico(DARK, (x, y, SAUSAGE_Z + _lift(x) + 0.0098), 0.0056, scale=(1.2, 1, 0.75), turn=rng.uniform(0, 3))
-    for i in range(7):
-        x = -0.048 + 0.016 * i
-        f.ico("rust_dark", (x, 0.004 * (-1) ** i, SAUSAGE_Z + _lift(x) + 0.0140), 0.0032, scale=(1.4, 1, 0.9), turn=i)
+    """One mound of chili the length of the sausage, with beans bedded in it and a little cheese on top."""
+    rings = []
+    for i in range(12):
+        x = -0.058 + 0.01055 * i
+        swell = (0.55 if i in (0, 11) else 1.0) * (1.0 + 0.09 * (-1) ** i)
+        arc = ((-0.0165, 0.033), (-0.0150, 0.043), (-0.007, 0.050), (0.001, 0.052), (0.009, 0.049), (0.0160, 0.042), (0.0170, 0.033), (0, 0.031))
+        rings.append([V((x, y * swell, 0.033 + (z - 0.033) * swell + _lift(x))) for y, z in arc])
+    f.loft(CHILI, rings)
+    for i, (x, y, z) in enumerate(((-0.042, -0.010, 0.0465), (-0.022, 0.005, 0.0515), (-0.004, -0.012, 0.0465), (0.020, -0.002, 0.0525),
+                                   (0.036, -0.011, 0.0455), (0.008, 0.012, 0.0465), (-0.034, 0.011, 0.0465))):
+        f.ico(BEAN, (x, y, z + _lift(x)), 0.0042, scale=(1.5, 1, 0.8), turn=i * 1.3)
+    for i, x in enumerate((-0.032, -0.012, 0.008, 0.028, 0.045)):
+        with f.moved(at=(x, 0.002 * (-1) ** i, 0.0525 + _lift(x)), turn=50 * (-1) ** i + 15 * i):
+            f.box(YELLOW, (0, 0, 0), (0.013, 0.0024, 0.0022))
 
 
 def hot_dog(f):
     """Reads by: a sausage longer than the V-split bun it sits down in, with a topping along the top."""
     f.condition(_frank, sag=0.0, mould=4, bruise=1, spore=WHITE_MOULD, seed=21)
     f.option(TOPPING, "Mustard", lambda q: _zigzag(q, YELLOW), default=True, none="Plain")
-    f.option(TOPPING, "Ketchup", lambda q: _zigzag(q, RED))
+    f.option(TOPPING, "Ketchup", _ketchup)
     f.option(TOPPING, "Cheese sauce", _cheese_pour)
     f.option(TOPPING, "Chili", _chili)
 
@@ -434,7 +461,7 @@ def _sandwich(f):
 
 def sandwich(f):
     """Reads by: two triangles side by side, their stripy overfilled cut sides to the front."""
-    f.condition(_sandwich, sag=0.1, mould=4, seed=81)
+    f.condition(_sandwich, sag=0.0, mould=4, seed=81)
 
 
 # ===== Bread ===================================================================================================
@@ -467,7 +494,7 @@ def _bread(f):
 
 def bread_loaf(f):
     """Reads by: a mushroom-topped slashed loaf with pale slices falling off the cut end."""
-    f.condition(_bread, sag=0.1, mould=5, seed=91)
+    f.condition(_bread, sag=0.0, mould=5, seed=91)
 
 
 def _baguette(f):

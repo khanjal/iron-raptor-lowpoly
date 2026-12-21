@@ -2,7 +2,7 @@
 import math
 from random import Random
 
-from food_kit import (TOPPING, BARK, BERRY, BLUE_MOULD, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, LABEL_WHITE, ORANGE, PAPER,
+from food_kit import (SAUCE_CHEESE, KETCHUP, BEAN, CHILI, TOPPING, BARK, BERRY, BLUE_MOULD, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, LABEL_WHITE, ORANGE, PAPER,
                       PINK, RED, TAU, V, WHITE_MOULD, YELLOW)
 from food_produce import melon_slice
 
@@ -334,25 +334,25 @@ def croissant(f):
     f.condition(_croissant, sag=0.14, mould=4, spore=BLUE_MOULD, seed=511)
 
 
+def _fold(f, colour, hx, hy, z0, z1):
+    """One layer of the pastry: a rounded slab."""
+    f.loft(colour, [_pill(-hx, hy * 0.90, z0, z1), _pill(-hx * 0.86, hy, z0, z1), _pill(hx * 0.86, hy, z0, z1), _pill(hx, hy * 0.90, z0, z1)])
+
+
 def _choc(f):
-    """Rolled straight: a squarish pillow of layers with two chocolate sticks showing at each end and stripes across the top."""
-    shape = [(-0.060, 0.030, 0.004, 0.040), (-0.052, 0.036, 0.000, 0.046), (-0.022, 0.038, 0.000, 0.052), (-0.018, 0.034, 0.002, 0.048),
-             (0.000, 0.039, 0.000, 0.054), (0.018, 0.034, 0.002, 0.048), (0.022, 0.038, 0.000, 0.052), (0.052, 0.036, 0.000, 0.046),
-             (0.060, 0.030, 0.004, 0.040)]
-    f.loft(_choc_paint, [_pill(*s, n=16) for s in shape])
-    for y in (-0.014, 0.014):
-        f.box(ICING, (0, y, 0.022), (0.126, 0.012, 0.010))
-
-
-def _choc_paint(band, column):
-    """Chocolate stripes across the top, pale folds either side of the middle."""
-    if band in (1, 4, 6) and 3 <= column <= 5:
-        return ICING
-    return DOUGH if band in (2, 5) else CRUST
+    """Flat folded layers, crust and pale dough in turn, a domed top and two bars of chocolate out of each end."""
+    for colour, hx, hy, z0, z1 in ((CRUST, 0.052, 0.040, 0.000, 0.013), (DOUGH, 0.050, 0.037, 0.011, 0.018),
+                                   (CRUST, 0.053, 0.041, 0.016, 0.029), (DOUGH, 0.050, 0.037, 0.027, 0.034)):
+        _fold(f, colour, hx, hy, z0, z1)
+    f.loft(CRUST, [_pill(-0.050, 0.030, 0.032, 0.043), _pill(-0.034, 0.040, 0.031, 0.056), _pill(0.000, 0.034, 0.031, 0.050),
+                   _pill(0.034, 0.040, 0.031, 0.056), _pill(0.050, 0.030, 0.032, 0.043)])
+    for x in (-0.056, 0.056):
+        for y in (-0.017, 0.017):
+            f.box(ICING, (x, y, 0.022), (0.016, 0.017, 0.015))
 
 
 def chocolate_croissant(f):
-    """Reads by: a square-rolled pastry with dark chocolate at the ends and a zigzag on top."""
+    """Reads by: a squared roll of flaky layers with two bars of dark chocolate out of each end."""
     f.condition(_choc, sag=0.14, mould=4, seed=521)
 
 
@@ -387,29 +387,48 @@ def _fries(seed, count, low, high):
 TOP_FRIES = _fries(16, 9, 0.108, 0.132)
 
 
-def _sauce(f, colour, width):
-    path = [(-0.032 + 0.0107 * i, -0.010 + 0.012 * (i % 3), 0.108 + 0.004 * (i % 2)) for i in range(7)]
-    f.tube(colour, path, [width * 0.6] + [width] * 5 + [width * 0.6], n=5)
+def _puddle(f, colour, z, rx, ry, thick):
+    """One wavy-edged pool of sauce, domed, lying across whatever pokes up through it."""
+    n = 14
+    rings = []
+    for level, reach in ((-0.45, 0.62), (0.0, 1.0), (0.55, 0.86), (1.0, 0.45)):
+        ring = []
+        for k in range(n):
+            a = TAU * k / n
+            wave = reach * (1.0 + 0.11 * math.sin(3 * a + 1) + 0.06 * math.sin(5 * a))
+            ring.append(V((rx * wave * math.cos(a), ry * wave * math.sin(a), z + thick * level + 0.002 * math.sin(2 * a + level))))
+        rings.append(ring)
+    f.loft(colour, rings)
+
+
+def _run(f, colour, x, side, drop):
+    """A thick drip from the edge of the puddle down between the fries."""
+    y = side * 0.0235
+    path = [(x * 0.8, y * 0.55, 0.114), (x, y, 0.108), (x * 1.04, y * 1.12, 0.108 - drop * 0.6), (x * 1.04, y * 1.12, 0.108 - drop)]
+    f.tube(colour, path, [0.0062, 0.0058, 0.0048, 0.0064], n=5)
+
+
+def _sauce(f, colour):
+    TOP_FRIES(f)
+    _puddle(f, colour, 0.113, 0.041, 0.024, 0.012)
+    for x, side, drop in ((-0.028, -1, 0.026), (-0.004, -1, 0.038), (0.022, -1, 0.022), (0.031, 1, 0.028), (-0.020, 1, 0.022)):
+        _run(f, colour, x, side, drop)
 
 
 def _fries_ketchup(f):
-    TOP_FRIES(f)
-    _sauce(f, RED, 0.0055)
+    _sauce(f, KETCHUP)
 
 
 def _fries_cheese(f):
-    TOP_FRIES(f)
-    _sauce(f, CHEESE, 0.0080)
-    for x, y in ((-0.020, -0.016), (0.014, -0.014), (0.028, -0.004)):
-        f.tube(CHEESE, [(x, y, 0.108), (x * 1.1, y - 0.008, 0.090), (x * 1.1, y - 0.009, 0.076)], [0.0046, 0.0036, 0.0016], n=4)
+    _sauce(f, SAUCE_CHEESE)
 
 
 def _fries_chili(f):
     _fries_cheese(f)
-    rng = Random(17)
-    for i in range(14):
-        x, y = -0.028 + 0.0043 * i, rng.uniform(-0.016, 0.012)
-        f.ico(ICING, (x, y, 0.116 + rng.uniform(-0.002, 0.004)), 0.0064, scale=(1.2, 1, 0.8), turn=i)
+    _puddle(f, CHILI, 0.127, 0.027, 0.016, 0.012)
+    for i, (x, y, z) in enumerate(((-0.014, -0.008, 0.1370), (0.002, 0.004, 0.1395), (0.015, -0.006, 0.1370), (-0.004, -0.011, 0.1345),
+                                   (0.012, 0.008, 0.1360))):
+        f.ico(BEAN, (x, y, z), 0.0046, scale=(1.5, 1, 0.8), turn=i * 1.4)
 
 
 def fries(f):

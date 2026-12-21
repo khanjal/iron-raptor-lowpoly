@@ -54,6 +54,7 @@ TRAY = "porcelain"
 
 # what each colour of food turns into when it goes off (colours not listed, trays and tins among them, keep theirs)
 DRIED, SPOILT, OLIVE = "fabric_mustard", "rust_dark", "mould"      # what yellows, reds and greens turn
+KETCHUP, SAUCE_CHEESE, CHILI, BEAN = "berry_red", "food_orange", "rust_dark", "meat_red"        # sauces
 TOPPING = "Topping"                                                # the option group of what goes on top
 GONE_OFF = {CRUST: BROWN, DOUGH: TAN, CREAM: TAN, BROWN: DARK, YELLOW: DRIED, BANANA: BROWN, GOLD: BROWN, ORANGE: RUST, TAN: BROWN,
             RED: SPOILT, BERRY: SPOILT, BARN: SPOILT, PINK: TAN, MEAT: BROWN, RUST: DARK, GREEN: OLIVE, LEAF: "dirt",

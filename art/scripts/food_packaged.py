@@ -228,9 +228,9 @@ def whiskey_bottle(f):
 
 
 def milk_bottle(f):
-    """Reads by: an old glass bottle full of milk with a wide neck and a foil cap."""
+    """Reads by: an old glass bottle full of white milk with a wide neck and a foil cap."""
     f.lathe(CLEAR, [(0, 0.032), (0.010, 0.040), (0.140, 0.040), (0.172, 0.027), (0.222, 0.0255)], n=14, top=False)
-    f.lathe(LABEL_WHITE, [(0.0015, 0.030), (0.011, 0.0375), (0.139, 0.0375), (0.170, 0.0250), (0.196, 0.0232)], n=14)
+    f.lathe(LABEL_WHITE, [(0.0012, 0.0312), (0.0108, 0.0392), (0.1398, 0.0392), (0.1715, 0.0262), (0.208, 0.0248)], n=14)
     f.lathe(METAL, [(0.215, 0.028), (0.230, 0.027)], n=14)
     for k in range(3):
         _round_front(f, LABEL_BLUE, -0.010 + 0.010 * k, 0.085 + 0.006 * (k % 2), 0.010, -0.0397 + 0.0006 * (k != 1), out=0.0022 + 0.0004 * k, n=8)
