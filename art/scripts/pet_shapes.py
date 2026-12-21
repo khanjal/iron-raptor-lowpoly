@@ -373,7 +373,7 @@ def fine_bands(ctx, p, d, bands, letter):
     n = len(pts[0])
     tree = BVHTree.FromPolygons([q for r in pts for q in r], [(i * n + j, i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j) for i in range(len(pts) - 1) for j in range(n)])
 
-    corners = [q for q in fine_points(ring_at([*rings], (rings[0].y + rings[-1].y) / 2), 0.045)[:4]]          # the edges that run along the back's side
+    corners = fine_points(ring_at(rings, (rings[0].y + rings[-1].y) / 2), 0.045)[:4]          # the edges that run along the back's side
     lift = 0.00044 * max(q.w for q in rings)                          # 2.8 mm on a grown cat
     r0 = ring_at(rings, (rings[0].y + rings[-1].y) / 2)
     edges = [math.atan2(q.x / CM, q.z / CM - (r0.top + r0.bottom) / 2) for q in corners]
@@ -402,32 +402,30 @@ def fine_bands(ctx, p, d, bands, letter):
     ctx.make("stripes", build, p.next, ["Hips", "Spine", "Chest"], sub=0, smooth=False)
 
 
+def _half_band(p, bm, body, band, letter, s):
+    """One side (s: 1 left, -1 right) of a stripe; gives back its two vertices on the back, where the other side joins it."""
+    from mathutils import Vector
+    y0, y1, reach = band
+    mid, squeeze, lift = (y0 + y1) / 2, (y1 - y0) * 0.12, 0.15
+    a, b, m = (octagon(ring_at(body, y)) for y in (y0, y1, mid))
+    aa, bb = octagon(ring_at(body, y0 + squeeze)), octagon(ring_at(body, y1 - squeeze))
+    v = [bm.verts.new(q * CM) for q in (
+        Vector((s * a[0][0], y0, a[0][1] + lift)), Vector((s * b[0][0], y1, b[0][1] + lift)),
+        Vector((s * (aa[1][0] + lift), y0 + squeeze, aa[1][1])), Vector((s * (bb[1][0] + lift), y1 - squeeze, bb[1][1])),
+        Vector((s * (m[1][0] + lift), mid, m[1][1] + (m[2][1] - m[1][1]) * reach)))]
+    for q in ((v[0], v[1], v[3], v[2]), (v[2], v[3], v[4])):
+        out = (q[1].co - q[0].co).cross(q[2].co - q[0].co)
+        p.face(bm, q if out.x * s > 0 else q[::-1], letter)
+    return v[:2]
+
+
 def make_bands(ctx, p, body, bands, letter):
     """Stripes over the back: each (y front, y rear, reach) lies 1.5 mm over the body and tapers to a point down each side; reach: how far down the side plane, 0-1."""
-    from mathutils import Vector
-
     def build(bm):
         p.begin()
-        for y0, y1, reach in bands:
-            mid = (y0 + y1) / 2
-            a, b = octagon(ring_at(body, y0)), octagon(ring_at(body, y1))
-            m = octagon(ring_at(body, mid))
-            lift = 0.15
-            for s in (1, -1):
-                top = [Vector((s * a[0][0], y0, a[0][1] + lift)), Vector((s * b[0][0], y1, b[0][1] + lift))]
-                squeeze = (y1 - y0) * 0.12
-                aa, bb = octagon(ring_at(body, y0 + squeeze)), octagon(ring_at(body, y1 - squeeze))
-                side = [Vector((s * (aa[1][0] + lift), y0 + squeeze, aa[1][1])), Vector((s * (bb[1][0] + lift), y1 - squeeze, bb[1][1]))]
-                point = Vector((s * (m[1][0] + lift), mid, m[1][1] + (m[2][1] - m[1][1]) * reach))
-                v = [bm.verts.new(q * CM) for q in (*top, *side, point)]
-                quads = [(v[0], v[1], v[3], v[2]), (v[2], v[3], v[4])]
-                for q in quads:
-                    out = (q[1].co - q[0].co).cross(q[2].co - q[0].co)
-                    p.face(bm, q if out.x * s > 0 else q[::-1], letter)
-                if s == 1:
-                    first = v[:2]
-                else:
-                    p.face(bm, (first[0], v[0], v[1], first[1]) if y1 > y0 else (first[1], v[1], v[0], first[0]), letter)
+        for band in bands:
+            left, right = (_half_band(p, bm, body, band, letter, s) for s in (1, -1))
+            p.face(bm, (left[0], right[0], right[1], left[1]), letter)
         for f in bm.faces:
             f.normal_update()
             if abs(f.normal.x) < 0.2 and f.normal.z < 0:
@@ -506,61 +504,89 @@ def _muscles(d):
 
 
 # ---- the species dict -----------------------------------------------------------------------------------------------------------------------------------------
-def pet(name, colours, d, coat):
-    """A species dict for quadruped_builder from a drawing `d` (body, neck, head: rings; front, hind: {"x", "y", "joints", "profile"} in cm; tail: a path; ears, eyes,
-    nose...) and a coat (tables of letters: body, neck, head, front, hind, tail, ears; each with its caps)."""
-    p = Painter(colours)
-    body, neck, head = d["body"], d["neck"], d["head"]
-    fine = FINE
-    muscles = _muscles(d) if fine else ()
+def _caps(coat, key):
+    """The colours of a part's two ends: its own, or those of its first and last stretch."""
+    return coat.get(key + "_caps") or coat[key][0][0] + coat[key][-1][0]
 
-    def lofted(rings, key):
-        def build(bm):
-            p.begin()
-            p.loft(bm, rings(), coat[key], coat.get(key + "_caps") or coat[key][0][0] + coat[key][-1][0])
-        return build
 
-    def fine_body(bm):
-        rings, source = more_rings(body)
+def _lofted(p, coat, key, rings):
+    def build(bm):
         p.begin()
-        p.loft(bm, [fine_points(q, 0.045, muscles) for q in rings], coat.get("body_fine") or fine_rows(coat["body"], source), coat.get("body_caps") or coat["body"][0][0] + coat["body"][-1][0])
+        p.loft(bm, rings(), coat[key], _caps(coat, key))
+    return build
 
-    def fine_head(bm):
-        rings = list(head)
+
+def _fine_body(p, d, coat):
+    def build(bm):
+        rings, source = more_rings(d["body"])
+        muscles = _muscles(d)
+        p.begin()
+        p.loft(bm, [fine_points(q, 0.045, muscles) for q in rings], coat.get("body_fine") or fine_rows(coat["body"], source), _caps(coat, "body"))
+    return build
+
+
+def _fine_head(p, d, coat):
+    def build(bm):
+        rings = list(d["head"])
         if d["mouth"] == "jaw":                                            # the upper lip ends above the lower jaw
             rings[-2:] = [SimpleNamespace(**{**vars(q), "bottom": q.bottom + (q.top - q.bottom) * 0.30}) for q in rings[-2:]]
         rings, source = more_rings(rings, (0, 3))
         p.begin()
-        p.loft(bm, [fine_points(q, 0.03) for q in rings], fine_rows(coat["head"], source), coat.get("head_caps") or coat["head"][0][0] + coat["head"][-1][0])
+        p.loft(bm, [fine_points(q, 0.03) for q in rings], fine_rows(coat["head"], source), _caps(coat, "head"))
+    return build
 
-    def fine_leg(bm, kind, s):
-        import common
-        leg = d[kind]
+
+def _leg_rings(leg, profile, s, n, p):
+    import common
+    return [[q * CM for q in common.ring_z(r[0], s * (leg["x"] + (r[4] if len(r) > 4 else 0.0)), leg["y"] + r[1], r[2], r[3], n=n, p=p)] for r in profile]
+
+
+def _claws(p, bm, leg, letter, s):
+    """A split hoof: two claws side by side."""
+    import common
+    z = leg["profile"][-2][0]
+    _, dy, hx, hd = leg["profile"][-1][:4]
+    for t in (-0.52, 0.52):
+        p.loft(bm, [[q * CM for q in common.ring_z(h, s * leg["x"] + t * hx, leg["y"] + dy - ahead, hx * f, hd * f1, n=6, p=2.4)]
+                    for h, f, f1, ahead in ((z * 1.02, 0.42, 0.80, 0.0), (0.0, 0.47, 1.0, 0.6))], [letter], letter * 2)
+
+
+def _toes(p, bm, leg, letter, s):
+    """Three toes at the front of the paw."""
+    z, dy, hx, hd = leg["profile"][-2][:4]
+    for t in (-0.60, 0.0, 0.60):
+        pebble(p, bm, (s * leg["x"] + t * hx, leg["y"] + dy - hd * (0.80 if t else 0.94), z * 0.55), (hx * 0.34, hd * 0.34, z * 0.54), letter, n=5)
+
+
+def _fine_leg(p, d, coat):
+    """The legs; d["feet"]: "cloven" (two claws), "hoof" (one, plain) or, left out, a paw with toes."""
+    def build(bm, kind, s):
+        leg, letter = d[kind], coat[kind][-1][0]
         profile, source = more_rings(leg["profile"], (0, 1, 2))
-        if d.get("feet") == "cloven":
+        feet = d.get("feet", "paw")
+        if feet == "cloven":                                               # the last stretch is drawn in between the claws
             z, dy, hx, hd, *_ = profile[-1]
             profile[-1] = (z, dy, hx * 0.72, hd * 0.80)
         p.begin()
-        p.loft(bm, [[q * CM for q in common.ring_z(r[0], s * (leg["x"] + (r[4] if len(r) > 4 else 0.0)), leg["y"] + r[1], r[2], r[3], n=8, p=2.4)] for r in profile],
-               [coat[kind][i] for i in source], coat[kind][0][0] + coat[kind][-1][0])
-        z, dy, hx, hd = leg["profile"][-2][:4]
-        if d.get("feet") == "cloven":                                      # two claws side by side, the last stretch drawn in between them
-            _, dy, hx, hd = leg["profile"][-1][:4]
-            for t in (-0.52, 0.52):
-                p.loft(bm, [[q * CM for q in common.ring_z(h, s * leg["x"] + t * hx, leg["y"] + dy - ahead, hx * f, hd * f1, n=6, p=2.4)]
-                            for h, f, f1, ahead in ((z * 1.02, 0.42, 0.80, 0.0), (0.0, 0.47, 1.0, 0.6))], [coat[kind][-1][0]], coat[kind][-1][0] * 2)
-            return
-        for t in (-0.60, 0.0, 0.60):                                       # three toes at the front of the paw
-            pebble(p, bm, (s * leg["x"] + t * hx, leg["y"] + dy - hd * (0.80 if t else 0.94), z * 0.55), (hx * 0.34, hd * 0.34, z * 0.54), coat[kind][-1][0], n=5)
+        p.loft(bm, _leg_rings(leg, profile, s, 8, 2.4), [coat[kind][i] for i in source], coat[kind][0][0] + letter)
+        if feet == "cloven":
+            _claws(p, bm, leg, letter, s)
+        elif feet == "paw":
+            _toes(p, bm, leg, letter, s)
+    return build
 
-    def leg_shape(bm, kind, s):
-        import common
-        leg = d[kind]
+
+def _plain_leg(p, d, coat):
+    def build(bm, kind, s):
         p.begin()
-        p.loft(bm, [[q * CM for q in common.ring_z(r[0], s * (leg["x"] + (r[4] if len(r) > 4 else 0.0)), leg["y"] + r[1], r[2], r[3], n=6, p=2.6)] for r in leg["profile"]],
-               coat[kind], coat[kind][0][0] + coat[kind][-1][0])
+        p.loft(bm, _leg_rings(d[kind], d[kind]["profile"], s, 6, 2.6), coat[kind], _caps(coat, kind))
+    return build
 
+
+def _extras(p, d, coat):
+    """The parts beside the body, the head, the legs and the tail."""
     def extras(ctx):
+        head, neck = d["head"], d["neck"]
         tree = head_tree(head)
         make_neck(ctx, p, neck, coat["neck"])
         if d.get("mane"):
@@ -571,25 +597,35 @@ def pet(name, colours, d, coat):
             make_nose(ctx, p, head[-1], *d["nose"])
         for fn in d.get("more", ()):
             fn(ctx, p, tree)
-        if fine and d["mouth"] in ("pads", "jaw"):
+        if FINE and d["mouth"] in ("pads", "jaw"):
             make_mouth(ctx, p, d, coat["head"][-1])
-        if fine and d.get("cheeks"):
-            row = coat["head"][2]
-            make_cheeks(ctx, p, d, row[2] if len(row) == 8 else row[-1])
+        if FINE and d.get("cheeks"):
+            make_cheeks(ctx, p, d, row_letters(coat["head"][2], 8)[2])
+    return extras
 
-    def leg(kind):
-        g = d[kind]
-        return {"x": g["x"] * CM, "y": g["y"] * CM, "joints": g["joints"], "profile": [tuple(v * CM for v in r) for r in g["profile"]]}
 
-    crown = as_section(head[1])
-    first = d["ears"][0][0]
+def _shapes(p, d, coat):
+    tail = _lofted(p, coat, "tail", lambda: round_path(d["tail"]))
+    if FINE:
+        return {"body": _fine_body(p, d, coat), "head": _fine_head(p, d, coat), "leg": _fine_leg(p, d, coat), "tail": tail}
+    return {"body": _lofted(p, coat, "body", lambda: [points(r) for r in d["body"]]), "head": _lofted(p, coat, "head", lambda: [points(r) for r in d["head"]]),
+            "leg": _plain_leg(p, d, coat), "tail": tail}
+
+
+def _leg_metres(g):
+    return {"x": g["x"] * CM, "y": g["y"] * CM, "joints": g["joints"], "profile": [tuple(v * CM for v in r) for r in g["profile"]]}
+
+
+def pet(name, colours, d, coat):
+    """A species dict for quadruped_builder from a drawing `d` (body, neck, head: rings; front, hind: {"x", "y", "joints", "profile"} in cm; tail: a path; ears, eyes,
+    nose...) and a coat (tables of letters: body, neck, head, front, hind, tail, ears; each with its caps)."""
+    p = Painter(colours)
+    neck, head = d["neck"], d["head"]
+    crown, first = as_section(head[1]), d["ears"][0][0]
     # the skeleton and the measurements see the neck's root and middle, then the skull (from the ring the ears stand on) to the nose
-    line = [(neck[0][0] * CM, neck[0][1] * CM, neck[0][2] * CM, neck[0][3] * CM), (neck[1][0] * CM, neck[1][1] * CM, neck[1][2] * CM, neck[1][3] * CM)]
-    return {"name": name, "body": [as_section(r) for r in body], "head": line + [as_section(r) for r in head[1:]],
-            "front": leg("front"), "hind": leg("hind"), "tail": [(z * CM, y * CM, r * CM) for y, z, r in d["tail"]],
-            "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8,
-            "shapes": {"body": fine_body if fine else lofted(lambda: [points(r) for r in body], "body"),
-                       "head": fine_head if fine else lofted(lambda: [points(r) for r in head], "head"),
-                       "leg": fine_leg if fine else leg_shape, "tail": lofted(lambda: round_path(d["tail"]), "tail")},
+    line = [tuple(v * CM for v in section[:4]) for section in neck[:2]]
+    return {"name": name, "body": [as_section(r) for r in d["body"]], "head": line + [as_section(r) for r in head[1:]],
+            "front": _leg_metres(d["front"]), "hind": _leg_metres(d["hind"]), "tail": [(z * CM, y * CM, r * CM) for y, z, r in d["tail"]],
+            "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8, "shapes": _shapes(p, d, coat),
             "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
-            "gait_leg": d["gait_leg"] * CM, "extras": extras}
+            "gait_leg": d["gait_leg"] * CM, "extras": _extras(p, d, coat)}

@@ -228,6 +228,27 @@ def _jitter_uvs(mesh):
             uv[li].uv = (uv[li].uv[0] + du, uv[li].uv[1] + dv)
 
 
+def _leg_shape(sp, st, kind, s):
+    """The function that builds one leg's mesh: the species' own, or a loft of its profile."""
+    own = sp.get("shapes", {}).get("leg")
+    if own:
+        return lambda bm: own(bm, kind, s)
+    leg, n = sp[kind], sp.get("leg_n", st["leg_n"])
+    return lambda bm: common.loft(bm, [common.ring_z(r[0], s * (leg["x"] + _leg_dx(r)), leg["y"] + r[1], r[2], r[3], n=n) for r in leg["profile"]])
+
+
+def _record_parts(name, objects):
+    """What the parts were, for audit_animals.py: name -> (world vertices, triangles), taken before they are joined into one mesh."""
+    LAST_PARTS.clear()
+    LAST_OPTIONS.clear()
+    for o in objects:
+        o.data.calc_loop_triangles()
+        key = o.name[len(name) + 1:].split(".")[0]
+        LAST_PARTS[key] = ([o.matrix_world @ v.co for v in o.data.vertices], [tuple(t.vertices) for t in o.data.loop_triangles])
+        if "option_group" in o:
+            LAST_OPTIONS[key] = (o["option_group"], o["option"], bool(o["option_default"]))
+
+
 def build(sp, style="smooth", rig_name=None):
     """Build the species in the given style; returns (mesh object, rig object). Exports nothing."""
     st = STYLES[style]
@@ -250,11 +271,8 @@ def build(sp, style="smooth", rig_name=None):
              sp.get("head_coat", sp["coat"]), sp.get("head_bones", ["Chest", "Neck1", "Neck2", "Head"]))
     for s in (-1, 1):
         for kind in ("front", "hind"):
-            leg = sp[kind]
             K = kind.capitalize()
-            ctx.make(f"leg_{kind}_{side(s).lower()}",
-                     (lambda bm, kind=kind, s=s: shapes["leg"](bm, kind, s)) if "leg" in shapes else lambda bm, l=leg, s=s: common.loft(
-                         bm, [common.ring_z(r[0], s * (l["x"] + _leg_dx(r)), l["y"] + r[1], r[2], r[3], n=sp.get("leg_n", st["leg_n"])) for r in l["profile"]]),
+            ctx.make(f"leg_{kind}_{side(s).lower()}", _leg_shape(sp, st, kind, s),
                      sp.get("leg_coat", sp["coat"]), [f"{K}{p}_{side(s)}" for p in ("Upper", "Lower", "Foot")])
     ctx.make("tail", shapes.get("tail") or (lambda bm: common.loft(bm, [common.ring_z(z, 0, y, r, r, n=tail_n) for z, y, r in sp["tail"]])),
              sp.get("tail_coat", sp["coat"]), ["Tail1", "Tail2", "Tail3"], sub=0)
@@ -262,16 +280,7 @@ def build(sp, style="smooth", rig_name=None):
         sp["extras"](ctx)
     _eyes_and_nose(ctx, sp)
 
-    # what the parts were, for audit_animals.py: name -> (world vertices, triangles), taken before they are joined into one mesh
-    LAST_PARTS.clear()
-    LAST_OPTIONS.clear()
-    for o in parts + options:
-        o.data.calc_loop_triangles()
-        key = o.name[len(name) + 1:].split(".")[0]
-        LAST_PARTS[key] = ([o.matrix_world @ v.co for v in o.data.vertices], [tuple(t.vertices) for t in o.data.loop_triangles])
-        if "option_group" in o:
-            LAST_OPTIONS[key] = (o["option_group"], o["option"], bool(o["option_default"]))
-
+    _record_parts(name, parts + options)
     mesh = common.join(parts, name)
     mesh.location = (0, 0, 0)
     if sp.get("uv_jitter"):

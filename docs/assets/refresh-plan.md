@@ -65,6 +65,24 @@ Steps 2 and 3 come first because living things are where a wrong shape is notice
 | Buildings | about 100-970 | as today, up to about 3,000 |
 | Vehicles and ships | about 400-2,060 | 3,000 |
 
+### A budget per model, from size and use (owner's idea, 2026-12-21; the numbers are proposed)
+
+Instead of one ceiling for a whole group, each model gets its budget from three questions:
+
+1. **How big is it on screen?** What counts is its size in the picture at the distance it is normally seen from, not its size in metres: a car across the street and a cat at your feet can fill the same space.
+2. **How many are on screen at once?** Insects, fruit, bottles, fence panels and other things that come in dozens stay low, so that a scene can hold many.
+3. **How complex is its shape?** A face, a mouth, paws and joints that bend need triangles; a crate does not, however large it is.
+
+| Tier | For | Triangles | Examples |
+| --- | --- | --- | --- |
+| Swarm | many at once, small on screen | 150-400 | flies, ants, bees; fruit, bottles |
+| Prop | several at once, simple shapes | 50-400 | crates, cushions, hand tools, plates |
+| Feature | a few at once, looked at closely, or a more complex shape | 400-1,000 | large spiders and butterflies, sofas, sinks, prepared food |
+| Character | one to ten at once, a face, bends | 2,000-2,500 | cats, dogs, farm animals, people |
+| Set piece | one to three at once, large | 1,000-3,000 | cars, ships, buildings |
+
+A budget is a ceiling, not a target: a simple shape stays under it. The insects are at 268 to 922 today, so the swarming ones would come down a little and only the large ones would keep more.
+
 ## Decisions for the owner
 
 1. The order above, and whether any category should move up.
