@@ -56,7 +56,7 @@ def bell(p, centre, radius, length, axis="y", n=8, skin=METAL, glow=AMBER):
     disc(p, glow, inner_back, axis)
     disc(p, skin, outer_back, axis)
     spike = Vector(centre) + AXES[axis][2] * (length * 0.62)
-    low = loop(centre, radius * 0.18, length * 0.2 + 0.01, axis, 5)
+    low = loop(centre, radius * 0.18, length * 0.2 - 0.008, axis, 5)
     for i in range(5):
         p.poly(METAL, [low[i], low[(i + 1) % 5], spike], away_from=Vector(centre) + AXES[axis][2] * (length * 0.25))
 

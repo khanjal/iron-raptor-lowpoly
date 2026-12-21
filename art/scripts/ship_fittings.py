@@ -15,9 +15,9 @@ SEAT_BACK = 0.04
 def seat(p, where, colour, frame=METAL, yaw=180.0):
     """A pilot's chair: pedestal, cushion, leaning-height back."""
     a = At(p, *where, yaw=yaw)
-    a.box(frame, (0, 0.07, 0.21), (0.22, 0.22, 0.42))
+    a.box(frame, (0, 0.07, 0.23), (0.22, 0.22, 0.46))
     a.box(colour, (0, 0.04, SEAT_HEIGHT - 0.03), (0.52, 0.42, 0.06))
-    a.box(colour, (0, 0.29, 0.88), (0.5, 0.08, 0.78))
+    a.box(colour, (0, 0.28, 0.87), (0.5, 0.1, 0.8))
     a.box(frame, (0, 0.29, 1.31), (0.3, 0.1, 0.08))
 
 
@@ -203,7 +203,7 @@ def arc_bench(p, centre, radius, start, stop, colour, base=DARK, seats=4):
         a = At(p, centre[0] + x, centre[1] + y, centre[2], yaw=deg - 90)
         width = radius * step * 0.0165
         a.box(base, (0, 0, 0.2), (width - 0.14, 0.34, 0.4))
-        a.box(colour, (0, -0.03, 0.44), (width, 0.48, 0.08))
+        a.box(colour, (0, 0.0, 0.44), (width, 0.54, 0.08))
         a.box(colour, (0, 0.3, 0.74), (width - 0.06, 0.1, 0.55))
         seat_at(a, size=(width, 0.48, 0.0))
 

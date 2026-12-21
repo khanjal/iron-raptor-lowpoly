@@ -344,12 +344,12 @@ def furrow(p):
     heights = (0.25, 0.8, 1.15, 1.5, 1.2, 1.35, 0.7, 0.2)
     rings = []
     for deg, h in zip(degrees, heights):
-        rings.append([ridge_point(deg, 5.9, 0.0), ridge_point(deg, 7.2, 0.0), ridge_point(deg, 6.9, h * 0.75), ridge_point(deg, 6.45, h)])
+        rings.append([ridge_point(deg, 5.4, 0.0), ridge_point(deg, 6.6, 0.0), ridge_point(deg, 6.35, h * 0.75), ridge_point(deg, 5.9, h)])
     for a, b in zip(rings, rings[1:]):
         put(p, solid([a, b]), DIRT)
     for y in (-6.6, 6.0):
         put(p, solid([[(x, y - 0.5, 0.0), (x, y + 0.5, 0.0), (x, y, h)] for x, h in ((0.6, 0.12), (3.0, 0.55), (4.6, 0.3))]), DIRT)
-    for x, y, s in ((6.4, -4.6, 0.55), (5.6, 5.0, 0.45), (6.7, 2.0, 0.35), (3.6, -7.0, 0.4)):
+    for x, y, s in ((5.8, -4.6, 0.55), (5.2, 5.0, 0.45), (6.2, 2.0, 0.35), (3.6, -7.0, 0.4)):
         put(p, solid([[(x - s, y - s, 0.0), (x + s, y - s * 0.6, 0.0), (x + s * 0.5, y + s, 0.0)], [(x - s * 0.3, y - s * 0.2, s * 0.7), (x + s * 0.4, y - s * 0.2, s * 0.5), (x, y + s * 0.4, s * 0.6)]]), DIRT)
 
 

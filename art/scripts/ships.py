@@ -118,7 +118,7 @@ def probe_drone():
     """An uncrewed eye: a ball with one great lens, two sensor paddles, a small thruster and three trailing antennae."""
     p = Prop("SH_ProbeDrone_01")
     put(p, turned_solid([(-0.62, 0.15), (-0.45, 0.48), (0.0, 0.66), (0.45, 0.48), (0.62, 0.15)], (0, 0, 1.7), n=12), METAL)
-    put(p, turned_solid([(0.55, 0.42), (0.72, 0.34), (0.78, 0.34)], (0, 0, 1.7), n=12, axis="y"), GREY)
+    put(p, turned_solid([(-0.8, 0.34), (-0.72, 0.34), (-0.55, 0.42)], (0, 0, 1.7), n=12, axis="y"), GREY)
     p.cyl(CYAN, (0, -0.8, 1.7), 0.2, 0.05, n=10, axis="y")
     for sx in (-1, 1):
         rod(p, GREY, (sx * 0.55, 0, 1.75), (sx * 0.85, 0, 1.75), 0.1)
@@ -152,7 +152,7 @@ def drop_ship():
         return DARK if c.z < 0.75 else GREY
     cab = ((box_bm(-0.95, 0.95, -3.2, -1.44, 0.6, 3.0), lambda c: abs(c.x) <= 0.97 and -3.22 <= c.y <= -1.2 and c.z >= 0.58),
            (box_bm(-0.95, 0.95, -1.5, -1.2, 0.6, 2.5), lambda c: False))
-    ship_kit.hull_with_door(p, entry, [(hold, skin), (solid(nose), skin)], box_room(1.1, -1.3, 3.36, 0.6, 2.6), (METAL, DARK, METAL, GREY), 0.3, 0.3,
+    ship_kit.hull_with_door(p, entry, [(hold, skin), (solid(nose), skin)], box_room(1.1, -1.3, 3.36, 0.6, 2.6), (GREY, DARK, GREY, GREY), 0.3, 0.3,
                             margin=0.12, extra=cab)
     drop_bubble(p)
     for sx in (-1, 1):
@@ -209,7 +209,7 @@ def scout():
     p = Prop("SH_Scout_01")
     entry = Entry(-2.9, 1.2, 1.2, 2.6)
     body = round_solid([(0.9, 1.0), (1.05, 2.5), (1.9, 3.0), (3.45, 2.75), (4.0, 1.7), (4.2, 0.6)], 12, 15.0, front=-2.6)
-    ship_kit.hull_with_door(p, entry, [(body, lambda c, n: DARK if c.z < 1.7 else METAL)], box_room(1.6, -1.75, 1.8, 1.2, 3.35), (GREY, DARK, GREY, GREY), 1.2, 1.4,
+    ship_kit.hull_with_door(p, entry, [(body, lambda c, n: DARK if c.z < 1.7 else METAL)], box_room(1.6, -1.75, 1.8, 1.2, 3.35), (METAL, DARK, METAL, METAL), 1.2, 1.4,
                             margin=0.15)
     eng.antigrav(p, (0, 0.45, 0.72), 1.15, 8, coil_size=0.24)
     p.cyl(METAL, (0, 0.45, 0.82), 0.5, 0.2, n=8)
@@ -233,7 +233,7 @@ def scout():
     return fit_.done(p)
 
 
-def oval(y, w, z=3.31, squash=0.896, n=14):
+def oval(y, w, z=3.31, squash=0.815, n=14):
     return [(w * cos(math.tau * k / n), y, z + w * squash * sin(math.tau * k / n)) for k in range(n)]
 
 
@@ -282,8 +282,8 @@ def escape_pod():
     for deg in (20, 160):
         x, y = polar(1.0, deg)
         p.box(METAL, (x * 1.12, y * 1.12, 0.75), (0.14, 0.5, 0.9), rot=(0, 0, deg))
-    eng.rocket(p, (0.0, 1.47, 0.62), 0.3, axis="-z")
-    p.box(METAL, (0.0, 1.27, 1.2), (0.5, 0.3, 0.12))
+    eng.rocket(p, (0.0, 1.17, 0.6), 0.22, axis="-z")
+    p.box(METAL, (0.0, 1.12, 1.1), (0.4, 0.16, 0.1))
     fit_.station(p, (-0.12, 0.1, 0.55), DARK, yaw=90.0)
     entry.door(p, (METAL, GREY, YELLOW, DARK), bands=((1.2, 1.35),), treads=4)
     return fit_.done(p)
@@ -295,7 +295,7 @@ def mothership():
     p = Prop("SH_Mothership_01")
     entry = Entry(-37.0, 2.0, 8.0, 8.0)
     disc = round_solid([(0.0, 8.0), (0.7, 22.0), (3.0, 34.0), (6.0, 36.5), (9.0, 33.0), (11.5, 24.0), (13.0, 15.0)], 24, 7.5, front=-36.5)
-    ship_kit.hull_with_door(p, entry, [(disc, lambda c, n: METAL if c.z < 6.0 else GREY)], box_room(13.0, -13.0, 13.0, 2.0, 9.2), (GREY, METAL, GREY, METAL),
+    ship_kit.hull_with_door(p, entry, [(disc, lambda c, n: GREY if c.z < 3.0 else METAL)], box_room(13.0, -13.0, 13.0, 2.0, 9.2), (METAL, METAL, METAL, METAL),
                             9.0, 25.0, margin=0.6)
     for z0, z1, r0, r1, colour in ((12.6, 17.0, 12.0, 10.0, METAL), (17.0, 22.0, 8.0, 7.0, GREY), (22.0, 27.0, 5.0, 4.0, METAL), (27.0, 29.0, 6.5, 6.5, GREY)):
         put(p, round_solid([(z0, r0), (z1, r1)], 12), colour)

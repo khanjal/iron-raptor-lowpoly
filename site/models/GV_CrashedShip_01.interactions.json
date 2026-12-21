@@ -3,6 +3,17 @@
  "id": "GV_CrashedShip_01",
  "space": "blender",
  "parts": {
+  "LockerDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -3.405,
+    0.4,
+    1.35
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  },
   "ShipRamp": {
    "kind": "hinge",
    "axis": "x",
@@ -11,8 +22,8 @@
     -5.95,
     0.44
    ],
-   "limit": 85.0,
-   "rest": 85.0
+   "limit": 97.02,
+   "rest": 97.02
   }
  },
  "slots": {
@@ -65,6 +76,58 @@
     0.8,
     0.8,
     0.0
+   ],
+   "part": null
+  },
+  "Seat_1": {
+   "position": [
+    1.0,
+    2.56,
+    0.98
+   ],
+   "size": [
+    0.52,
+    0.42,
+    0.0
+   ],
+   "part": null
+  },
+  "Seat_2": {
+   "position": [
+    -1.0,
+    2.56,
+    0.98
+   ],
+   "size": [
+    0.52,
+    0.42,
+    0.0
+   ],
+   "part": null
+  },
+  "Cargo_1": {
+   "position": [
+    -3.68,
+    0.9,
+    0.54
+   ],
+   "size": [
+    0.51,
+    0.92,
+    0.78
+   ],
+   "part": null
+  },
+  "Cargo_2": {
+   "position": [
+    -3.68,
+    0.9,
+    1.35
+   ],
+   "size": [
+    0.51,
+    0.92,
+    0.78
    ],
    "part": null
   }

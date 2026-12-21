@@ -22855,6 +22855,55 @@
     }
    }
   },
+  "GV_ShipHelm_01": {
+   "parts": {},
+   "slots": {
+    "Seat_1": {
+     "position": [
+      -0.0,
+      -0.77,
+      0.48
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    }
+   }
+  },
+  "GV_ShipMess_01": {
+   "parts": {},
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.4,
+      -0.59,
+      0.48
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -0.4,
+      -0.59,
+      0.48
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    }
+   }
+  },
   "GV_Taxi_Checker_01": {
    "parts": {
     "Hood": {
