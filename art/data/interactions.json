@@ -3128,7 +3128,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0038,
+      -0.0035,
       0.0
      ],
      "event": "ac_hum",
@@ -3289,7 +3289,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.03,
+      0.021,
       0.7708
      ],
      "event": "boiler",
@@ -3518,7 +3518,21 @@
   },
   "GH_Fireplace_01": {
    "parts": {},
-   "slots": {},
+   "slots": {
+    "Firebox": {
+     "position": [
+      0,
+      0.0,
+      0.11
+     ],
+     "size": [
+      0.6,
+      0.24,
+      0.4
+     ],
+     "part": null
+    }
+   },
    "emitters": {
     "Light_Fire": {
      "kind": "light",
@@ -4459,7 +4473,7 @@
     "Sound_Tick": {
      "kind": "sound",
      "position": [
-      0.0,
+      0.007,
       0.0,
       0.365
      ],
@@ -4683,7 +4697,7 @@
      "kind": "sound",
      "position": [
       -0.005,
-      0.065,
+      0.0495,
       1.6
      ],
      "event": "shower",
@@ -4695,7 +4709,7 @@
      "kind": "switch",
      "position": [
       -0.005,
-      0.477,
+      0.4619,
       1.0
      ],
      "controls": [
@@ -4827,13 +4841,27 @@
   },
   "GH_Sink_Bath_01": {
    "parts": {},
-   "slots": {},
+   "slots": {
+    "Plug": {
+     "position": [
+      0,
+      -0.05,
+      0.817
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.02
+     ],
+     "part": null
+    }
+   },
    "emitters": {
     "Sound_Water": {
      "kind": "sound",
      "position": [
       0.0,
-      0.042,
+      0.0388,
       0.836
      ],
      "event": "tap_water",
@@ -4845,7 +4873,7 @@
      "kind": "switch",
      "position": [
       0.0,
-      0.126,
+      0.1244,
       0.9405
      ],
      "controls": [
@@ -5489,15 +5517,27 @@
    ]
   },
   "GH_Toilet_01": {
-   "parts": {},
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.07,
+      0.414
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
    "slots": {},
    "emitters": {
     "Sound_Flush": {
      "kind": "sound",
      "position": [
       0.0,
-      0.188,
-      0.52
+      0.169,
+      0.5248
      ],
      "event": "flush",
      "loop": false,
@@ -5508,8 +5548,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      0.244,
-      0.52
+      0.2245,
+      0.5248
      ],
      "controls": [
       "Flush"
@@ -5640,7 +5680,21 @@
   },
   "GH_Tub_01": {
    "parts": {},
-   "slots": {},
+   "slots": {
+    "Plug": {
+     "position": [
+      0,
+      0,
+      0.23
+     ],
+     "size": [
+      0.07,
+      0.07,
+      0.02
+     ],
+     "part": null
+    }
+   },
    "emitters": {
     "Sound_Water": {
      "kind": "sound",
@@ -5994,8 +6048,8 @@
     "Sound_Rumble": {
      "kind": "sound",
      "position": [
-      0.0,
-      0.0275,
+      0.016,
+      0.0235,
       0.622
      ],
      "event": "boiler",
@@ -6077,14 +6131,40 @@
    ]
   },
   "GH_WoodStove_01": {
-   "parts": {},
-   "slots": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.19,
+      -0.1955,
+      0.42
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Firebox": {
+     "position": [
+      0,
+      -0.025,
+      0.283
+     ],
+     "size": [
+      0.28,
+      0.27,
+      0.27
+     ],
+     "part": null
+    }
+   },
    "emitters": {
     "Light_Fire": {
      "kind": "light",
      "position": [
       0.0,
-      -0.2405,
+      -0.233,
       0.54
      ],
      "colour": "flame",
@@ -6098,7 +6178,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0078,
+      -0.0015,
       0.54
      ],
      "event": "fire_crackle",

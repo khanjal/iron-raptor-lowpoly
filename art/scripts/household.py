@@ -19,7 +19,8 @@ import common
 import props_lib
 import appliance_kit
 import appliance_kitchen
-for _m in (common, props_lib, appliance_kit, appliance_kitchen):
+import appliance_home
+for _m in (common, props_lib, appliance_kit, appliance_kitchen, appliance_home):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
@@ -34,6 +35,14 @@ def piece(group, name):
 
 
 piece("kitchen", "Sink_Kitchen")(appliance_kitchen.sink_kitchen)
+
+
+for _group, _name, _fn in (("bath", "Toilet", appliance_home.toilet), ("bath", "Sink_Bath", appliance_home.sink_bath), ("bath", "Tub", appliance_home.tub),
+                           ("bath", "Shower", appliance_home.shower), ("bath", "Mirror", appliance_home.mirror), ("bath", "TowelRail", appliance_home.towel_rail),
+                           ("utilities", "Fireplace", appliance_home.fireplace), ("utilities", "WoodStove", appliance_home.wood_stove),
+                           ("utilities", "Boiler", appliance_home.boiler), ("utilities", "WaterHeater", appliance_home.water_heater),
+                           ("utilities", "Radiator", appliance_home.radiator), ("utilities", "AirConditioner", appliance_home.air_conditioner)):
+    piece(_group, _name)(_fn)
 
 
 def legs(p, colour, w, d, h, t=0.05, inset=0.03, cx=0.0, cy=0.0):
@@ -656,69 +665,6 @@ def bread_box():
 
 
 # ===== Bathroom (GH-06) ========================================================================================
-@piece("bath", "Toilet")
-def toilet():
-    p = Prop("GH_Toilet_01")
-    p.box("porcelain", (0, 0.2, 0.43), (0.38, 0.2, 0.4))                                  # cistern
-    p.cyl("porcelain", (0, -0.05, 0.2), 0.17, 0.4, n=8, top_radius=0.2)
-    p.cyl("porcelain", (0, -0.05, 0.4), 0.21, 0.04, n=8)
-    p.cyl("enamel_white", (0, 0.2, 0.64), 0.05, 0.02, n=6)
-    return p
-
-
-@piece("bath", "Sink_Bath")
-def sink_bath():
-    p = Prop("GH_Sink_Bath_01")
-    p.cyl("porcelain", (0, 0.06, 0.42), 0.07, 0.84, n=6)
-    p.box("porcelain", (0, 0, 0.86), (0.55, 0.42, 0.14))
-    p.box("metal_galv", (0, 0.1, 0.98), (0.04, 0.04, 0.1))
-    p.box("metal_galv", (0, 0.04, 1.03), (0.03, 0.14, 0.03))
-    return p
-
-
-@piece("bath", "Tub")
-def tub():
-    p = Prop("GH_Tub_01")
-    p.box("porcelain", (0, 0, 0.28), (1.7, 0.75, 0.56))
-    p.box("tile_blue", (0, 0, 0.5), (1.5, 0.55, 0.1))
-    p.box("metal_galv", (0.7, 0.3, 0.68), (0.04, 0.04, 0.14))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.box("metal_galv", (sx * 0.75, sy * 0.3, 0.03), (0.07, 0.07, 0.06))
-    return p
-
-
-@piece("bath", "Shower")
-def shower():
-    p = Prop("GH_Shower_01")
-    p.box("porcelain", (0, 0, 0.04), (0.9, 0.9, 0.08))
-    for k, (x, y, w, d) in enumerate(((0, 0.44, 0.9, 0.04), (-0.44, 0, 0.04, 0.9))):
-        p.box("tile_blue", (x, y, 1.0), (w, d, 2.0))
-    p.box("clear_glass", (0.44, 0, 1.0), (0.02, 0.88, 1.9))
-    p.box("clear_glass", (0, -0.44, 1.0), (0.88, 0.02, 1.9))
-    p.cyl("metal_galv", (-0.3, 0.38, 1.9), 0.01, 0.4, n=4, axis="y")
-    p.cyl("metal_galv", (-0.3, 0.28, 1.88), 0.07, 0.03, n=8, axis="y")
-    return p
-
-
-@piece("bath", "Mirror")
-def mirror():
-    p = Prop("GH_Mirror_01")
-    p.box("wood_dark", (0, 0, 0.0), (0.5, 0.03, 0.7))
-    p.box("glass", (0, -0.016, 0.0), (0.42, 0.01, 0.62))
-    return p
-
-
-@piece("bath", "TowelRail")
-def towel_rail():
-    p = Prop("GH_TowelRail_01")
-    p.box("metal_galv", (0, 0, 0.0), (0.7, 0.04, 0.03))
-    for x in (-0.33, 0.33):
-        p.box("metal_galv", (x, 0.04, 0.0), (0.03, 0.1, 0.03))
-    p.box("fabric_blue", (0, -0.02, -0.18), (0.5, 0.02, 0.36))
-    return p
-
-
 # ===== Soft furnishings (GH-07) ================================================================================
 @piece("soft", "Rug")
 def rug():
@@ -846,63 +792,6 @@ def cushion():
 
 
 # ===== Heating and utilities (GH-09) ===========================================================================
-@piece("utilities", "Fireplace")
-def fireplace():
-    p = Prop("GH_Fireplace_01")
-    p.box("brick", (0, 0.1, 1.0), (1.8, 0.5, 2.0))
-    p.box("black", (0, -0.16, 0.5), (0.9, 0.04, 0.8))                                       # the firebox opening
-    p.box("wood_dark", (0, -0.2, 1.1), (2.0, 0.34, 0.1))                                    # mantel
-    p.box("concrete", (0, -0.4, 0.04), (1.6, 0.6, 0.08))                                    # hearth
-    p.box("rust_dark", (-0.2, -0.1, 0.12), (0.5, 0.06, 0.06), rot=(0, 0, 20))               # logs
-    p.box("rust_dark", (0.1, -0.1, 0.14), (0.5, 0.06, 0.06), rot=(0, 0, -15))
-    p.box("glow_cyan", (0, -0.1, 0.28), (0.3, 0.05, 0.16), taper=0.3)
-    p.box("brick", (0, 0.2, 2.6), (0.8, 0.5, 1.2))
-    return p
-
-
-@piece("utilities", "WoodStove")
-def wood_stove():
-    p = Prop("GH_WoodStove_01")
-    p.box("black", (0, 0, 0.45), (0.55, 0.45, 0.6))
-    p.box("metal_dark", (0, -0.231, 0.45), (0.28, 0.01, 0.3))
-    p.box("glow_cyan", (0, -0.238, 0.45), (0.2, 0.005, 0.18))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.box("black", (sx * 0.22, sy * 0.17, 0.08), (0.05, 0.05, 0.16))
-    p.cyl("black", (0, 0.1, 1.2), 0.07, 1.2, n=6)
-    return p
-
-
-def pipe_to_wall(p, x, y0, z_from, z_to, y_wall, r=0.025):
-    """A copper pipe from the top of a tank straight up to z_to, then back (+Y) to the wall at y_wall and into a round flange there, so the pipe
-    ends in the wall, not in the air. Everything is built so that the pipe's last face is the model's back: placed against a wall, the flange touches it."""
-    p.cyl("copper", (x, y0, (z_from + z_to) / 2), r, z_to - z_from, n=6)                            # up
-    p.box("copper", (x, y0, z_to), (2 * r, 2 * r, 2 * r))                                           # the elbow
-    p.cyl("copper", (x, (y0 + y_wall) / 2, z_to), r, y_wall - y0, n=6, axis="y")                   # back
-    p.cyl("metal_galv", (x, y_wall - 0.006, z_to), r * 2.2, 0.012, n=8, axis="y")                  # the escutcheon plate on the wall
-
-
-@piece("utilities", "Boiler")
-def boiler():
-    p = Prop("GH_Boiler_01")
-    p.cyl("enamel_cream", (0, 0, 0.7), 0.35, 1.4, n=10)
-    p.cyl("metal_dark", (0, 0, 1.42), 0.36, 0.04, n=10)
-    pipe_to_wall(p, 0.15, 0.1, 1.44, 1.85, 0.42, r=0.035)                                           # the flow pipe: up, then back into the wall
-    pipe_to_wall(p, -0.12, 0.1, 1.44, 1.65, 0.42, r=0.03)                                           # the return
-    p.box("metal_dark", (0, -0.34, 0.9), (0.16, 0.04, 0.2))
-    return p
-
-
-@piece("utilities", "WaterHeater")
-def water_heater():
-    p = Prop("GH_WaterHeater_01")
-    p.cyl("enamel_white", (0, 0, 0.6), 0.26, 1.2, n=10)
-    p.box("black", (0, -0.26, 0.3), (0.14, 0.03, 0.1))
-    pipe_to_wall(p, -0.1, 0.0, 1.2, 1.5, 0.33)                                                      # cold in
-    pipe_to_wall(p, 0.1, 0.0, 1.2, 1.35, 0.33)                                                      # hot out
-    return p
-
-
 @piece("utilities", "FuseBox")
 def fuse_box():
     p = Prop("GH_FuseBox_01")
@@ -911,26 +800,6 @@ def fuse_box():
     for k in range(6):
         p.box("black", (-0.1 + (k % 2) * 0.2, -0.065, 0.14 - (k // 2) * 0.1), (0.07, 0.01, 0.05))
     p.box("cloth_red", (0.1, -0.066, -0.18), (0.08, 0.012, 0.05))
-    return p
-
-
-@piece("utilities", "Radiator")
-def radiator():
-    p = Prop("GH_Radiator_01")
-    for k in range(10):
-        p.box("enamel_white", (-0.45 + k * 0.1, 0, 0.35), (0.08, 0.1, 0.6))
-    p.box("enamel_white", (0, 0, 0.66), (1.0, 0.1, 0.04))
-    p.box("enamel_white", (0, 0, 0.1), (1.0, 0.1, 0.04))
-    return p
-
-
-@piece("utilities", "AirConditioner")
-def air_conditioner():
-    p = Prop("GH_AirConditioner_01")
-    p.box("enamel_cream", (0, 0, 0.0), (0.6, 0.45, 0.4))
-    for k in range(5):
-        p.box("metal_dark", (0, -0.226, -0.12 + k * 0.06), (0.5, 0.005, 0.025))
-    p.box("fabric_grey", (0, -0.23, 0.14), (0.4, 0.005, 0.07))
     return p
 
 

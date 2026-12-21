@@ -187,7 +187,7 @@ def add_option(p, group, choice, default, order, builder):
     def post(body):
         if earlier is not None:
             earlier(body)
-        q = prop(f"{p.name}_{choice.replace('-', '')}")
+        q = prop(f"{choice.replace('-', '')}_{p.name}")
         builder(q)
         obj, coll = q.finish()
         home = body.users_collection[0]
