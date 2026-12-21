@@ -846,5 +846,65 @@
   "paint_white": "Top letter",
   "wallpaper": "Flaps",
   "metal_dark": "Addresses"
+ },
+ "GD_Frame_Landscape_02": {
+  "paper": "Mount",
+  "tile_blue": "Sky",
+  "rock": "Peaks",
+  "pine": "Trees"
+ },
+ "GD_Frame_Landscape_03": {
+  "pink": "Sky",
+  "tile_blue": "Sea"
+ },
+ "GD_Frame_Portrait_01": {
+  "wallpaper": "Backdrop",
+  "fabric_brown": "Coat and hair",
+  "skin": "Skin"
+ },
+ "GD_Frame_Portrait_02": {
+  "paper": "Backdrop and pearls",
+  "hair_black": "Hair",
+  "cloth_red": "Dress",
+  "skin": "Skin"
+ },
+ "GD_KidDrawing_01": {
+  "alien_grey": "Saucer and pilot"
+ },
+ "GD_KidDrawing_02": {
+  "barn_red": "House",
+  "wood_dark": "Roof and trunk",
+  "grass": "Grass and leaves"
+ },
+ "GD_PhotoFrame_01": {
+  "paper": "Mount",
+  "tile_blue": "Sky"
+ },
+ "GD_Calendar_01": {
+  "tile_blue": "Picture sky",
+  "fabric_grey": "Days and rings",
+  "cloth_red": "Month bar"
+ },
+ "GD_BulletinBoard_01": {
+  "paper": "Notes",
+  "paint_yellow": "Yellow notes",
+  "fabric_pink": "Pink note"
+ },
+ "GD_NewspaperClippings_01": {
+  "black": "Headlines",
+  "fabric_grey": "Photos and print"
+ },
+ "GD_Poster_01": {
+  "lamp_shade": "Beam"
+ },
+ "GD_DeerTrophy_01": {
+  "horn_cream": "Antlers"
+ },
+ "GD_HandLetteredSign_01": {
+  "wood_dark": "Battens",
+  "black": "Upper word"
+ },
+ "GD_TinfoilPane_01": {
+  "fabric_grey": "Tape"
  }
 }

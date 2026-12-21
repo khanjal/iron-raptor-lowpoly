@@ -6243,11 +6243,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 108,
    "size": [
-    0.6,
-    0.3,
-    0.034
+    0.599,
+    0.307,
+    0.045
    ],
    "glb": "models/GD_HandLetteredSign_01.glb",
    "thumb": "thumbs/GD_HandLetteredSign_01.png",
@@ -6261,14 +6261,14 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Battens",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     },
     {
-     "part": "Cloth red",
-     "swatch": 13,
-     "hex": "#B8443B"
+     "part": "Upper word",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -6561,11 +6561,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 144,
    "size": [
     0.9,
     1.1,
-    0.016
+    0.018
    ],
    "glb": "models/GD_TinfoilPane_01.glb",
    "thumb": "thumbs/GD_TinfoilPane_01.png",
@@ -6579,7 +6579,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Fabric grey",
+     "part": "Tape",
      "swatch": 65,
      "hex": "#8A8D91"
     }
@@ -8750,11 +8750,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 338,
    "size": [
     0.9,
     0.6,
-    0.042
+    0.036
    ],
    "glb": "models/GD_BulletinBoard_01.glb",
    "thumb": "thumbs/GD_BulletinBoard_01.png",
@@ -8773,19 +8773,19 @@
      "hex": "#B06A3B"
     },
     {
-     "part": "Paper",
+     "part": "Notes",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Fabric pink",
-     "swatch": 66,
-     "hex": "#D9A0A8"
-    },
-    {
-     "part": "Paint yellow",
+     "part": "Yellow notes",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Pink note",
+     "swatch": 66,
+     "hex": "#D9A0A8"
     }
    ]
   },
@@ -8801,11 +8801,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 155,
    "size": [
     0.3,
-    0.42,
-    0.013
+    0.421,
+    0.011
    ],
    "glb": "models/GD_Calendar_01.glb",
    "thumb": "thumbs/GD_Calendar_01.png",
@@ -8819,12 +8819,17 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Fabric grey",
+     "part": "Picture sky",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Days and rings",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Cloth red",
+     "part": "Month bar",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -8884,11 +8889,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 546,
    "size": [
-    0.384,
-    0.495,
-    0.215
+    0.38,
+    0.494,
+    0.235
    ],
    "glb": "models/GD_DeerTrophy_01.glb",
    "thumb": "thumbs/GD_DeerTrophy_01.png",
@@ -8907,7 +8912,7 @@
      "hex": "#A9784A"
     },
     {
-     "part": "Horn cream",
+     "part": "Antlers",
      "swatch": 17,
      "hex": "#E8DDBE"
     }
@@ -8927,7 +8932,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 138,
+   "triangles": 69,
    "size": [
     0.6,
     0.45,
@@ -8978,7 +8983,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 67,
    "size": [
     0.6,
     0.45,
@@ -8999,17 +9004,22 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Paper",
+     "part": "Mount",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Rock",
+     "part": "Sky",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Peaks",
      "swatch": 53,
      "hex": "#8A8A85"
     },
     {
-     "part": "Pine",
+     "part": "Trees",
      "swatch": 52,
      "hex": "#2F5A3A"
     }
@@ -9029,7 +9039,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 67,
    "size": [
     0.5,
     0.4,
@@ -9050,12 +9060,12 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Pink",
+     "part": "Sky",
      "swatch": 16,
      "hex": "#EFB3AC"
     },
     {
-     "part": "Tile blue",
+     "part": "Sea",
      "swatch": 71,
      "hex": "#7FB3C8"
     }
@@ -9075,7 +9085,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 79,
    "size": [
     0.36,
     0.5,
@@ -9095,12 +9105,12 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Wallpaper",
+     "part": "Backdrop",
      "swatch": 60,
      "hex": "#D9C9A8"
     },
     {
-     "part": "Fabric brown",
+     "part": "Coat and hair",
      "swatch": 58,
      "hex": "#7A5A44"
     },
@@ -9125,11 +9135,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 106,
    "size": [
     0.36,
     0.5,
-    0.038
+    0.036
    ],
    "glb": "models/GD_Frame_Portrait_02.glb",
    "thumb": "thumbs/GD_Frame_Portrait_02.png",
@@ -9145,19 +9155,19 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Paper",
+     "part": "Backdrop and pearls",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Cloth red",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
-     "part": "Hair black",
+     "part": "Hair",
      "swatch": 29,
      "hex": "#1F1A17"
+    },
+    {
+     "part": "Dress",
+     "swatch": 13,
+     "hex": "#B8443B"
     },
     {
      "part": "Skin",
@@ -9179,11 +9189,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 87,
    "size": [
     0.321,
-    0.415,
-    0.009
+    0.42,
+    0.006
    ],
    "glb": "models/GD_KidDrawing_01.glb",
    "thumb": "thumbs/GD_KidDrawing_01.png",
@@ -9199,7 +9209,7 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Alien grey",
+     "part": "Saucer and pilot",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -9218,11 +9228,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 53,
    "size": [
     0.321,
-    0.415,
-    0.008
+    0.42,
+    0.007
    ],
    "glb": "models/GD_KidDrawing_02.glb",
    "thumb": "thumbs/GD_KidDrawing_02.png",
@@ -9238,17 +9248,17 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Barn red",
-     "swatch": 5,
-     "hex": "#8E2F2A"
-    },
-    {
-     "part": "Grass",
+     "part": "Grass and leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
     },
     {
-     "part": "Wood dark",
+     "part": "House",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Roof and trunk",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -9267,11 +9277,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 54,
    "size": [
     0.6,
     0.9,
-    0.034
+    0.036
    ],
    "glb": "models/GD_Mirror_Wall_01.glb",
    "thumb": "thumbs/GD_Mirror_Wall_01.png",
@@ -9304,11 +9314,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 232,
    "size": [
-    0.766,
-    0.554,
-    0.007
+    0.753,
+    0.539,
+    0.022
    ],
    "glb": "models/GD_NewspaperClippings_01.glb",
    "thumb": "thumbs/GD_NewspaperClippings_01.png",
@@ -9322,12 +9332,12 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Fabric grey",
+     "part": "Photos and print",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Black",
+     "part": "Headlines",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -9347,11 +9357,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 72,
    "size": [
     0.2,
-    0.186,
-    0.107
+    0.174,
+    0.103
    ],
    "glb": "models/GD_PhotoFrame_01.glb",
    "thumb": "thumbs/GD_PhotoFrame_01.png",
@@ -9365,9 +9375,14 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Paper",
+     "part": "Mount",
      "swatch": 77,
      "hex": "#F0EBDD"
+    },
+    {
+     "part": "Sky",
+     "swatch": 71,
+     "hex": "#7FB3C8"
     }
    ]
   },
@@ -9383,11 +9398,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 68,
+   "triangles": 87,
    "size": [
     0.5,
     0.7,
-    0.009
+    0.011
    ],
    "glb": "models/GD_Poster_01.glb",
    "thumb": "thumbs/GD_Poster_01.png",
@@ -9397,18 +9412,18 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 40,
-     "hex": "#2F5F8F"
-    },
-    {
-     "part": "Paper",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Truck blue",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Beam",
+     "swatch": 73,
+     "hex": "#E8D9A0"
     }
    ]
   },
