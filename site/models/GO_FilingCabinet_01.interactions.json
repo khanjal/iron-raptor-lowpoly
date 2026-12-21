@@ -12,7 +12,7 @@
     0.1778
    ],
    "limit": -0.5,
-   "rest": 0.0
+   "rest": -0.0
   },
   "Drawer2": {
    "kind": "slide",
@@ -23,7 +23,7 @@
     0.4992
    ],
    "limit": -0.5,
-   "rest": 0.0
+   "rest": -0.0
   },
   "Drawer3": {
    "kind": "slide",
@@ -34,7 +34,7 @@
     0.8207
    ],
    "limit": -0.5,
-   "rest": 0.0
+   "rest": -0.0
   },
   "Drawer4": {
    "kind": "slide",
@@ -45,8 +45,61 @@
     1.1422
    ],
    "limit": -0.5,
-   "rest": 0.0
+   "rest": -0.0
   }
  },
- "slots": {}
+ "slots": {
+  "Drawer1": {
+   "position": [
+    0,
+    -0.024,
+    0.0648
+   ],
+   "size": [
+    0.35,
+    0.57,
+    0.26
+   ],
+   "part": "Drawer1"
+  },
+  "Drawer2": {
+   "position": [
+    0,
+    -0.024,
+    0.3862
+   ],
+   "size": [
+    0.35,
+    0.57,
+    0.26
+   ],
+   "part": "Drawer2"
+  },
+  "Drawer3": {
+   "position": [
+    0,
+    -0.024,
+    0.7077
+   ],
+   "size": [
+    0.35,
+    0.57,
+    0.26
+   ],
+   "part": "Drawer3"
+  },
+  "Drawer4": {
+   "position": [
+    0,
+    -0.024,
+    1.0292
+   ],
+   "size": [
+    0.35,
+    0.57,
+    0.26
+   ],
+   "part": "Drawer4"
+  }
+ }
 }
