@@ -119,7 +119,7 @@ def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white",
     if pattern == "tabby":
         along = size * build.get("body_len", 1.0)
         d["more"] = [partial(_tabby_marks, d, [(y0 * along, y1 * along, reach) for y0, y1, reach in _BANDS])]
-    colours = {"A": c1, "B": c2, "C": c3, "K": "black", "H": "enamel_white", "P": "pink", "E": iris}
+    colours = {"A": c1, "B": c2, "C": c3, "K": "rubber", "H": "enamel_white", "P": "pink", "E": iris}
     if pattern == "solid" and c1 == "black" or pattern == "tuxedo":
         d["eyes"]["rim_c"] = "R"
     colours["R"] = "rubber"

@@ -11,7 +11,7 @@ these are built differently:
 
 A row of a coat table has five letters, "TUSLB": the top, the upper bevel, the side, the lower bevel and the bottom (both sides alike), or eight for a coat that
 differs left and right: upper bevel, side, lower bevel (left), bottom, lower bevel, side, upper bevel (right), top. The letters are looked up in the coat's own
-colours. Sizes are in centimetres, as a species is drawn; `k` turns them into metres. The animal faces -Y, +X is its left.
+colours. Sizes are in centimetres, as a species is drawn; `CM` turns them into metres. The animal faces -Y, +X is its left.
 """
 
 import math
@@ -80,6 +80,13 @@ def round_path(path, n=6, flat=1.0):
     return out
 
 
+def row_letters(row, n):
+    """A coat row as one letter for each of the section's n planes: a single letter covers them all, five are the same on both sides (COLUMNS)."""
+    if len(row) == 1:
+        return row * n
+    return "".join(row[c] for c in COLUMNS) if len(row) == 5 else row
+
+
 class Painter:
     """Builds faces and remembers the colour each was given; paint_faces asks for them back in the same order (a mesh keeps the order its faces were made in)."""
 
@@ -105,8 +112,7 @@ class Painter:
         if len(rows) != len(rings) - 1:
             raise ValueError(f"{len(rows)} coat rows for {len(rings) - 1} stretches")
         for a, b, row in zip(vr, vr[1:], rows):
-            for j in range(n):
-                letter = row[0] if len(row) == 1 else row[COLUMNS[j]] if len(row) == 5 else row[j]
+            for j, letter in enumerate(row_letters(row, n)):
                 self.face(bm, (a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]), letter)
         self.face(bm, vr[0], caps[0])
         self.face(bm, vr[-1][::-1], caps[1])
@@ -159,7 +165,7 @@ def fine_points(r, bulge=0.05, muscles=()):
 
 
 def fine_rows(rows, source):
-    eight = [row * 8 if len(row) == 1 else "".join(row[c] for c in COLUMNS) if len(row) == 5 else row for row in rows]
+    eight = [row_letters(row, 8) for row in rows]
     return ["".join(eight[i][j] for j in SPLIT) for i in source]
 
 
@@ -376,7 +382,7 @@ def fine_bands(ctx, p, d, bands, letter):
         r = ring_at(d["body"], y)
         look = Vector((math.sin(angle), 0, math.cos(angle)))
         mid = Vector((0, y, (r.top + r.bottom) / 2)) * CM
-        hit, nrm, _, _ = tree.ray_cast(mid + look, -look)
+        hit, _, _, _ = tree.ray_cast(mid + look, -look)
         return hit + look * lift
 
     def build(bm):
@@ -584,6 +590,6 @@ def pet(name, colours, d, coat):
             "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8,
             "shapes": {"body": fine_body if fine else lofted(lambda: [points(r) for r in body], "body"),
                        "head": fine_head if fine else lofted(lambda: [points(r) for r in head], "head"),
-                       "leg": fine_leg if fine else leg_shape, "tail": lofted(lambda: round_path(d["tail"], 6, d.get("tail_flat", 1.0)), "tail")},
+                       "leg": fine_leg if fine else leg_shape, "tail": lofted(lambda: round_path(d["tail"]), "tail")},
             "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
             "gait_leg": d["gait_leg"] * CM, "extras": extras}

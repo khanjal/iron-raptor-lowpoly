@@ -459,14 +459,14 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Hooves and nostrils",
-     "swatch": 15,
-     "hex": "#2E2E32"
-    },
-    {
      "part": "Muzzle and udder",
      "swatch": 16,
      "hex": "#EFB3AC"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -2723,7 +2723,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Stockings, ear tips and nose",
+     "part": "Stockings and ear tips",
      "swatch": 7,
      "hex": "#1B1B1E"
     }

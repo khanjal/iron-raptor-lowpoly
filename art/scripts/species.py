@@ -11,8 +11,6 @@ Each entry gives, in metres:
     extras(ctx) optional hook that adds parts with ctx.make(name, build(bm), colour, bones)
 """
 
-import math
-
 import common
 import pet_shapes as ps
 
@@ -44,7 +42,7 @@ def tube(bm, points, radii, n=6):
 
 
 # ===== Cow (Holstein), 1.45 m at the withers: drawn in cm on pet_shapes' planes ===============================
-def _cow_details(ctx, p, tree):
+def _cow_details(ctx, p, _tree):
     from mathutils import Vector
     c = ctx.common
     # the top ring is inside the belly, so the udder grows out of the body and does not hang under it
@@ -113,10 +111,10 @@ def _cow():
         "body_fine": ["BBBAAAAABBBB", "BBBBAAABBBBB", "BBBAAAABBBBB", "BBAAAAAABBBB", "BAAAAAAAABBB", "AAAAAAAAAAAA", "AAAAAAAAAAAA",
                       "AABBAAAAAAAA", "ABBBBAAAABAA", "BBBBBAAABBBA", "BBBBAAABBBBB", "BBBAAAABBBBB", "ABAAAAAABBBB", "AAAAAAAAABBA"],
         "body": ["BBAAABBB", "BBBAAABB", "AAAAAAAB", "AAAAABBA", "BBAAABBB", "BBBAAABB", "AAAAAAAA"], "body_caps": "AA",
-        "neck": ["BBBAABBB", "BBBBBBBB"], "head": ["B", "BBBBBBBB", "BBBBBBBA", "BBAAABBA", "P", "P"], "head_caps": "BP",
-        "front": ["A", "A", "A", "A", "A", "A", "K"], "hind": ["A", "A", "A", "A", "A", "A", "K"], "tail": ["A", "A", "A", "B", "B", "B"], "ears": ["BBBB"] * 3,
+        "neck": ["BBAAABBB", "BBBBBBBB"], "head": ["B", "BBBBBBBB", "BBBBBBBA", "BBAAABBA", "P", "P"], "head_caps": "BP",
+        "front": ["A", "A", "A", "A", "A", "A", "F"], "hind": ["A", "A", "A", "A", "A", "A", "F"], "tail": ["A", "A", "A", "B", "B", "B"], "ears": ["BBBB"] * 3,
     }
-    return ps.pet("Cow", {"A": W, "B": B, "P": K, "K": "rubber", "H": "enamel_white"}, d, coat)
+    return ps.pet("Cow", {"A": W, "B": B, "P": K, "F": "dark_brown", "K": "rubber", "H": "enamel_white"}, d, coat)
 
 
 COW = _cow()

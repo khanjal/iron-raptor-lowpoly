@@ -195,7 +195,8 @@ BREED_SKINS = {
                    ["AAABB", "AABBBAAA", "CCBBBAAC", "CABBBAAC", "AABBBAAA", "AAABAACC", "AAAAAACC"], ["AAABB", "AAABB"], ["A", "AAAAB", "CCBBBAAA", "BABBB"], "AAAABB", "AAAABBB",
                    ["A", "A", "A", "A", "B"], ["CCCC", "CCCC", "CCCC"], body_caps="BA", head_caps="AB"),
 }
-_FIXED = {"K": "black", "H": "enamel_white"}
+# the eyes, the nose and the mouth line are not the coat's black: painting a black coat in the site's viewer must leave the face alone
+_FIXED = {"K": "rubber", "H": "enamel_white"}
 
 
 def _dog(name, d, size, colours, table):

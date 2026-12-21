@@ -223,7 +223,7 @@ For every rebuilt animal, in Blender with `look` (mode `angles`) and again in th
 
 ## Budget and markers
 
-The cats and dogs are about 2,000-2,400 triangles since 2026-12-21 (`pet_shapes.FINE`); the other faceted animals are 500-1500 triangles (`docs/from-game/asset-list.md` class table); the rebuild may add up to about 30 % for the head, chest and paws. The husky is the exception: it moved from the simple dog builder (660 triangles) to the farm dog's builder (1048 triangles, the same as the collie), for the shoulders, haunches, ruff, lips and eye highlights that make a dog read as a dog. No hinge, slide, light or sound markers: the animals are rigged (`quadruped_rig.py`), not marked.
+The cats, the dogs, the cow and the fox are about 2,000-2,400 triangles since 2026-12-21 (`pet_shapes.FINE`); the other faceted animals are 500-1500 triangles (`docs/from-game/asset-list.md` class table); the rebuild may add up to about 30 % for the head, chest and paws. No hinge, slide, light or sound markers: the animals are rigged (`quadruped_rig.py`), not marked.
 
 ## Verdicts
 
