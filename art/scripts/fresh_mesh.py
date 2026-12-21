@@ -18,10 +18,12 @@ class Skin:
 
     def __init__(self):
         self.verts, self.weights, self.faces, self.colours = [], [], [], []
+        self.layers, self.layer = [], 0          # which piece each vertex belongs to (0 the skin)
 
     def vert(self, co, weights):
         self.verts.append(Vector(co))
         self.weights.append({weights: 1.0} if isinstance(weights, str) else weights)
+        self.layers.append(self.layer)
         return len(self.verts) - 1
 
     def face(self, indices, colour):
@@ -61,12 +63,12 @@ class Skin:
         self.solid(pts, faces, colour, weights)
 
     def shell(self, first, chosen, colour, thick, weights):
-        """A layer over some faces already made (hair, a vest): the faces for which chosen(centre) is true, counting from face `first`, pushed out along
+        """A layer over some faces already made (hair): those for which chosen(centre, face number) is true, counting from face `first`, pushed out along
         their normals by thick and closed round the edge. Faces must already wind outwards."""
         sel = []
-        for f in self.faces[first:]:
+        for number, f in enumerate(self.faces[first:], first):
             c = sum((self.verts[i] for i in f), Vector()) / len(f)
-            if chosen(c):
+            if chosen(c, number):
                 sel.append(f)
         normals = {}
         for f in sel:
@@ -100,13 +102,16 @@ class Skin:
 
         return hit
 
-    def make(self, name, coll):
-        """The mesh object, flat shaded, normals out, painted from the palette and grouped by bone."""
+    def make(self, name, coll, hidden=()):
+        """The mesh object, flat shaded, normals out, painted from the palette and grouped by bone. hidden: face numbers to leave out."""
         me = bpy.data.meshes.new(name)
-        me.from_pydata([v[:] for v in self.verts], [], self.faces)
+        shown = [i for i in range(len(self.faces)) if i not in set(hidden)]
+        used = sorted({v for i in shown for v in self.faces[i]})
+        new = {old: at for at, old in enumerate(used)}
+        me.from_pydata([self.verts[v][:] for v in used], [], [[new[v] for v in self.faces[i]] for i in shown])
         me.update()
         uv = me.uv_layers.new(name="UVMap").data
-        for poly, colour in zip(me.polygons, self.colours):
+        for poly, colour in zip(me.polygons, (self.colours[i] for i in shown)):
             poly.use_smooth = False
             idx = common.swatch_index(colour)
             u, v = (idx % common.GRID + 0.5) / common.GRID, 1.0 - (idx // common.GRID + 0.5) / common.GRID
@@ -119,8 +124,9 @@ class Skin:
         bm.free()
         me.materials.append(common.palette_material())
         obj = bpy.data.objects.new(name, me)
+        obj["layers"] = [self.layers[v] for v in used]
         coll.objects.link(obj)
-        for i, w in enumerate(self.weights):
+        for i, w in enumerate(self.weights[v] for v in used):
             total = sum(w.values())
             for bone, value in w.items():
                 group = obj.vertex_groups.get(bone) or obj.vertex_groups.new(name=bone)
