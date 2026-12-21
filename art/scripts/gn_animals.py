@@ -17,11 +17,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import quadruped_rig
 import quadruped_builder
+import pet_shapes
 import species_farm_dog
 import species_pets
 import species                       # first: it imports species_wild, which imports it back
 import species_wild
-for m in (common, quadruped_rig, species_farm_dog, species_pets, species_wild, species, quadruped_builder):
+for m in (common, quadruped_rig, pet_shapes, species_farm_dog, species_pets, species_wild, species, quadruped_builder):
     importlib.reload(m)
 
 names = globals().get("SPECIES_LIST") or list(species.SPECIES)

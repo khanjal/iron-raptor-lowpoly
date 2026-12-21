@@ -229,9 +229,10 @@ def set_body(t):
         set_rot("Head", x=-3.0 * math.sin(w - 1.4))
         set_rot("Ear_L", z=4.0 * math.sin(2 * w + 0.5))
         set_rot("Ear_R", z=-4.0 * math.sin(2 * w + 2.1))
-        set_rot("Tail1", z=10.0 * math.sin(w - 1.0), x=2.0 * math.sin(2 * w))
-        set_rot("Tail2", z=13.0 * math.sin(w - 1.8))
-        set_rot("Tail3", z=15.0 * math.sin(w - 2.6))
+        cat = globals().get("TAIL_MOTION") == "cat"                # a cat's tail trails the hips in a wave that grows towards the tip
+        set_rot("Tail1", z=10.0 * math.sin(w - 1.0), x=(3.0 if cat else 2.0) * math.sin(2 * w))
+        set_rot("Tail2", z=(16.0 if cat else 13.0) * math.sin(w - 1.8), x=4.0 * math.sin(2 * w - 0.8) if cat else 0.0)
+        set_rot("Tail3", z=(22.0 if cat else 15.0) * math.sin(w - 2.6), x=7.0 * math.sin(2 * w - 1.6) if cat else 0.0)
     elif GAIT == "trot":
         # highest in the brief flights (t = 0.48, 0.98), lowest in mid stance; the diagonal pairs make the hips and shoulders roll against each other
         bob = 0.5 * math.cos(2 * w - 2 * math.pi * 0.98)

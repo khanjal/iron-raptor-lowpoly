@@ -40,7 +40,7 @@ Contents: [How a model is made](#how-a-model-is-made) · [Categories and tags](#
    ```
 
 2. **Colours come from one palette**, `common.PALETTE`: 256 slots in a 16 x 16 grid, each swatch 4 x 4 pixels of the 64 x 64 texture `GlobalPalette.png`. A script names a colour (`"wood_dark"`), never an RGB value; every UV of a face points at the middle of one swatch, so a model needs no unwrapping and a variant is a colour remap. The palette is **append-only**: indices are baked into the UVs of every exported model. A few swatches glow (`glow_cyan`, `glow_green`, `glow_red`, `glow_amber`): they are ordinary colours in the texture, and an engine can light them up with an emissive mask (the asset browser does).
-3. **Flat shading.** Every model is faceted: hard edges, no smoothing groups, no subdivision (about 60 to 700 triangles for a prop or a vehicle, 500 to 1,000 for an animal or a person). The exported normals are per face.
+3. **Flat shading.** Every model is faceted: hard edges, no smoothing groups, no subdivision (about 60 to 700 triangles for a prop or a vehicle, 500 to 1,000 for an animal or a person, about 2,000 to 2,400 for the cats, the dogs, the cow and the fox). The exported normals are per face.
 4. **Variants are data, not copies.** Modern / Retro / Damaged furniture, paint jobs, building skins and Rotten food are one definition with a colour remap and, where the shape differs, its own function (`art/README.md`, "Variants").
 5. **Conventions** (units, axes, origin): see [Using the models in your engine](#using-the-models-in-your-engine). Details of the pipeline, the checks (`audit.py`, `audit_props.py`) and the traps: `art/README.md`.
 

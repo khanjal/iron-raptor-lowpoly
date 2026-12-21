@@ -1,0 +1,589 @@
+"""The shapes the cats and dogs are made of: a small kit of authored planes, used by species_pets.py and species_farm_dog.py on quadruped_builder.
+
+The other animals' bodies and heads are rounded tubes swept from the neck to the nose, coloured by where a face happens to be. A pet is judged by its face, so
+these are built differently:
+
+    * every cross-section is an octagon with a flat top, flat sides and a flat underside (`Ring`): the facets are a few planes that follow the form, not a tube's
+    * the **skull and muzzle** are one part and the **neck** another, swept along its own slope from the chest into the back of the skull. The step from the wide
+      brow ring to the narrow muzzle ring makes a broad plane that looks forward and out, and the eyes lie on it: they show from the front and from the side
+    * **colour belongs to a facet**, not to a place: a coat is a table with one row per stretch between two rings and one letter per plane, so a marking always
+      ends on an edge of the model (`Painter`)
+
+A row of a coat table has five letters, "TUSLB": the top, the upper bevel, the side, the lower bevel and the bottom (both sides alike), or eight for a coat that
+differs left and right: upper bevel, side, lower bevel (left), bottom, lower bevel, side, upper bevel (right), top. The letters are looked up in the coat's own
+colours. Sizes are in centimetres, as a species is drawn; `k` turns them into metres. The animal faces -Y, +X is its left.
+"""
+
+import math
+import os
+from types import SimpleNamespace
+
+CM = 0.01
+FINE = os.environ.get("LOWPOLY_FINE", "1") == "1"       # the finer version of every pet (about 2,000 triangles); LOWPOLY_FINE=0 builds the plain one (about 1,000)
+COLUMNS = (1, 2, 3, 4, 3, 2, 1, 0)       # the letter of a five-letter row that each of the octagon's eight planes takes
+
+
+def ring(y, top, bottom, w, tw=0.52, bw=0.55, up=0.70, lo=0.34):
+    """An octagonal section across Y: w its half width, tw and bw the half widths of the flat top and bottom as shares of w, up and lo the heights (shares of the
+    section's height) between which the sides are upright."""
+    return SimpleNamespace(y=y, top=top, bottom=bottom, w=w, tw=tw, bw=bw, up=up, lo=lo)
+
+
+def as_section(r):
+    """The ring as quadruped_builder's (y, centre height, half width, half height)."""
+    return (r.y * CM, (r.top + r.bottom) / 2 * CM, r.w * CM, (r.top - r.bottom) / 2 * CM)
+
+
+def between(a, b, y):
+    """The section at y between two rings."""
+    t = (y - a.y) / (b.y - a.y)
+    return SimpleNamespace(**{key: v + (getattr(b, key) - v) * t for key, v in vars(a).items()})
+
+
+def ring_at(rings, y):
+    for a, b in zip(rings, rings[1:]):
+        if min(a.y, b.y) <= y <= max(a.y, b.y):
+            return between(a, b, y)
+    return rings[0] if abs(y - rings[0].y) < abs(y - rings[-1].y) else rings[-1]
+
+
+def octagon(r):
+    """The ring's eight points (x, z), from the left end of the flat top down the left side and up the right."""
+    h = r.top - r.bottom
+    up, lo = r.bottom + r.up * h, r.bottom + r.lo * h
+    half = [(r.w * r.tw, r.top), (r.w, up), (r.w, lo), (r.w * r.bw, r.bottom)]
+    return half + [(-x, z) for x, z in reversed(half)]
+
+
+def points(r):
+    from mathutils import Vector
+    return [Vector((x, r.y, z)) * CM for x, z in octagon(r)]
+
+
+def sloped(y, z, w, d, angle, tw=0.55, bw=0.55):
+    """A section of a neck: centred at (y, z), half width w, half depth d, swept forward and up at `angle` degrees from the level (its top is the nape)."""
+    from mathutils import Vector
+    a = math.radians(angle)
+    r = ring(0, d, -d, w, tw, bw, 0.68, 0.32)
+    return [Vector((x, y + h * math.sin(a), z + h * math.cos(a))) * CM for x, h in octagon(r)]
+
+
+def round_path(path, n=6, flat=1.0):
+    """Rings of n points square to a path of (y, z, radius) in the middle plane: a tail. flat scales its width."""
+    from mathutils import Vector
+    out = []
+    for i, (y, z, r) in enumerate(path):
+        (y0, z0, _), (y1, z1, _) = path[max(0, i - 1)], path[min(len(path) - 1, i + 1)]
+        ln = math.hypot(y1 - y0, z1 - z0)
+        ny, nz = -(z1 - z0) / ln, (y1 - y0) / ln
+        out.append([Vector((r * flat * math.cos(t), y + ny * r * math.sin(t), z + nz * r * math.sin(t))) * CM for t in (math.tau * (j + 0.5) / n for j in range(n))])
+    return out
+
+
+class Painter:
+    """Builds faces and remembers the colour each was given; paint_faces asks for them back in the same order (a mesh keeps the order its faces were made in)."""
+
+    def __init__(self, colours):
+        self.colours, self.queue = colours, []
+
+    def begin(self):
+        self.queue = []
+
+    def next(self, _centre=None, _normal=None):
+        return self.colours[self.queue.pop(0)]
+
+    def face(self, bm, verts, letter):
+        bm.faces.new(verts)
+        self.queue.append(letter)
+
+    def loft(self, bm, rings, rows, caps):
+        """Skin the rings; rows: a string per stretch (one letter: all of it; five or eight: see the module's text; else one per plane); caps: the two ends' letters."""
+        import bmesh
+        first = len(bm.faces)
+        vr = [[bm.verts.new(p) for p in r] for r in rings]
+        n = len(vr[0])
+        if len(rows) != len(rings) - 1:
+            raise ValueError(f"{len(rows)} coat rows for {len(rings) - 1} stretches")
+        for a, b, row in zip(vr, vr[1:], rows):
+            for j in range(n):
+                letter = row[0] if len(row) == 1 else row[COLUMNS[j]] if len(row) == 5 else row[j]
+                self.face(bm, (a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]), letter)
+        self.face(bm, vr[0], caps[0])
+        self.face(bm, vr[-1][::-1], caps[1])
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[first:])
+
+
+# ---- the finer version: rounder planes, muscle, a mouth and toes --------------------------------------------------------------------------------------------
+SPLIT = (0, 0, 1, 1, 2, 3, 4, 5, 5, 6, 6, 7)       # the octagon's plane each of the fine section's twelve planes comes from
+
+
+def curve(a, b, c, d):
+    """The Catmull-Rom point half way between b and c."""
+    return (9 * (b + c) - a - d) / 16
+
+
+def more_rings(rings, stretches=None):
+    """The rings with one more on the curve through them in each stretch (or only in `stretches`), and the stretch each new one belongs to."""
+    out, source = [rings[0]], []
+    for i, (b, c) in enumerate(zip(rings, rings[1:])):
+        a, d = rings[max(0, i - 1)], rings[min(len(rings) - 1, i + 2)]
+        if stretches is None or i in stretches:
+            if isinstance(b, tuple):
+                n = max(len(q) for q in (a, b, c, d))
+                out.append(tuple(curve(*(q[j] if j < len(q) else 0.0 for q in (a, b, c, d))) for j in range(n)))
+            else:
+                out.append(SimpleNamespace(**{key: curve(*(getattr(q, key) for q in (a, b, c, d))) for key in vars(b)}))
+            source.append(i)
+        out.append(c)
+        source.append(i)
+    return out, source
+
+
+def fine_points(r, bulge=0.05, muscles=()):
+    """The ring's twelve points: the octagon with its upper bevels and its sides broken in two and pushed out by `bulge` of the width. muscles: (y, z, reach along Y,
+    reach along Z, cm outwards)."""
+    from mathutils import Vector
+    o = octagon(r)
+    pts = []
+    for j, (x, z) in enumerate(o):
+        pts.append((x, z))
+        if j in (0, 1, 5, 6):
+            (x1, z1), up = o[j + 1], bulge * r.w * (0.7 if j in (0, 6) else 0)
+            pts.append(((x + x1) / 2 + math.copysign(bulge * r.w, x + x1), (z + z1) / 2 + up))
+    out = []
+    for x, z in pts:
+        push = sum(cm * math.exp(-((r.y - y) / ry) ** 2 - ((z - h) / rz) ** 2) for y, h, ry, rz, cm in muscles)
+        out.append(Vector((x + math.copysign(push, x) * min(1.0, abs(x) / (0.6 * r.w)), r.y, z)) * CM)
+    return out
+
+
+def fine_rows(rows, source):
+    eight = [row * 8 if len(row) == 1 else "".join(row[c] for c in COLUMNS) if len(row) == 5 else row for row in rows]
+    return ["".join(eight[i][j] for j in SPLIT) for i in source]
+
+
+def pebble(p, bm, centre, radius, letter, n=6):
+    """A small rounded lump, long along Y (a lip, a chin, a toe)."""
+    from mathutils import Vector
+    (cx, cy, cz), (rx, ry, rz) = centre, radius
+    rings = [[Vector((cx + rx * f * math.cos(t), cy + ry * y, cz + rz * f * math.sin(t))) * CM for t in (math.tau * (j + 0.5) / n for j in range(n))]
+             for y, f in ((1.0, 0.70), (0.1, 1.0), (-0.65, 0.82), (-1.0, 0.40))]
+    p.loft(bm, rings, [letter] * 3, letter * 2)
+
+
+def make_mouth(ctx, p, d, row):
+    """A cat's two lip pads and chin, or a dog's lower jaw under a dark line. row: the muzzle's coat row (five or eight letters)."""
+    from mathutils import Vector
+    root, tip = d["head"][-2:]
+    row = row * 5 if len(row) == 1 else row
+    lip, under = (row[2], row[4]) if len(row) == 5 else (row[1], row[3])
+    w, h = tip.w, tip.top - tip.bottom
+
+    def pads(bm):
+        p.begin()
+        for s in (1, -1):
+            pebble(p, bm, (s * w * 0.42, tip.y - 0.02 * h, tip.bottom + h * 0.42), (w * 0.50, h * 0.36, h * 0.35), lip)
+        pebble(p, bm, (0, tip.y + h * 0.22, tip.bottom + h * 0.02), (w * 0.46, h * 0.38, h * 0.26), under)
+
+    def jaw(bm):
+        p.begin()
+        for letter, share, z0, z1, short in (("K", 0.90, 0.24, 0.36, 0.10), (under, 0.84, 0.0, 0.25, 0.14)):
+            rings = []
+            for r, back in ((root, 2.6), (tip, 0.0)):
+                hh, y = r.top - r.bottom, r.y + back + (0.0 if back else abs(tip.y - root.y) * short)
+                a, b, ww = r.bottom + hh * z0, r.bottom + hh * z1, r.w * share
+                rings.append([Vector(q) * CM for q in ((ww, y, b), (ww, y, a + (b - a) * 0.4), (ww * 0.6, y, a), (-ww * 0.6, y, a), (-ww, y, a + (b - a) * 0.4), (-ww, y, b))])
+            p.loft(bm, rings, [letter], letter * 2)
+    ctx.make("mouth", pads if d["mouth"] == "pads" else jaw, p.next, ["Head"], sub=0, smooth=False)
+
+
+def make_cheeks(ctx, p, d, letter):
+    """A point of fur at each cheek, down and back from the widest ring of the face."""
+    from mathutils import Vector
+    r = d["head"][2]
+    h = r.top - r.bottom
+
+    def build(bm):
+        p.begin()
+        for s in (1, -1):
+            foot = [(r.w * 0.93, r.y - 0.02 * h, r.bottom + h * 0.52), (r.w * 0.60, r.y - 0.10 * h, r.bottom + h * 0.06), (r.w * 0.70, r.y + 0.42 * h, r.bottom + h * 0.16),
+                    (r.w * 0.93, r.y + 0.36 * h, r.bottom + h * 0.50)]
+            vs = [bm.verts.new(Vector((s * x, y, z)) * CM) for x, y, z in foot]
+            end = bm.verts.new(Vector((s * r.w * 1.17, r.y + 0.36 * h, r.bottom + h * 0.08)) * CM)
+            for a, b in zip(vs, vs[1:] + vs[:1]):
+                p.face(bm, (a, b, end), letter)
+            p.face(bm, vs[::-1], letter)
+        import bmesh
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ctx.make("cheeks", build, p.next, ["Head"], sub=0, smooth=False)
+
+
+def slab(stations):
+    """Four-sided rings of an ear: each station is (centre, half width vector, half thickness vector) in cm; the planes run edge, back/outer, edge, front/inner."""
+    from mathutils import Vector
+    out = []
+    for c, w, t in stations:
+        c, w, t = Vector(c), Vector(w), Vector(t)
+        out.append([(c + w - t) * CM, (c + w + t) * CM, (c - w + t) * CM, (c - w - t) * CM])
+    return out
+
+
+def mirrored(rings):
+    from mathutils import Vector
+    return [[Vector((-p.x, p.y, p.z)) for p in r] for r in rings]
+
+
+def head_tree(rings):
+    """A ray target of the head's surface, to lay the eyes and the markings on it."""
+    from mathutils.bvhtree import BVHTree
+    pts = [points(r) for r in rings]          # the octagons: the fine head's split planes stand a little proud of them, but not the brow's, which carries the eyes
+    verts = [p for r in pts for p in r]
+    quads = [(i * 8 + j, i * 8 + (j + 1) % 8, i * 8 + 8 + (j + 1) % 8, i * 8 + 8 + j) for i in range(len(rings) - 1) for j in range(8)]
+    ends = [tuple(range(8)), tuple(range(len(verts) - 8, len(verts)))]
+    return BVHTree.FromPolygons(verts, quads + ends)
+
+
+def on_surface(tree, aim, look):
+    """Where the line towards `aim` (cm) from the direction `look` meets the head, and the unit look."""
+    from mathutils import Vector
+    d = Vector(look).normalized()
+    hit = tree.ray_cast(Vector(aim) * CM + d, -d)
+    if hit[0] is None:
+        raise ValueError(f"nothing of the head at {aim} seen from {look}")
+    return hit[0], hit[1] if hit[1].dot(d) > 0 else -hit[1]
+
+
+def disc(painter, bm, centre, normal, rx, rz, low, high, letter, n=8, top=0.72, slant=0.0):
+    """A faceted button: an n-sided oval (rx, rz, cm) from `low` to `high` cm along the normal, its face `top` of its foot; slant tips its long axis (degrees)."""
+    from mathutils import Vector
+    side = Vector((0, 0, 1)).cross(normal).normalized()
+    up = normal.cross(side)
+    s = math.radians(slant)
+    rings = []
+    for h, f in ((low, 1.0), (low + (high - low) * 0.45, 0.97), (high, top)):
+        pts = []
+        for j in range(n):
+            t = math.tau * (j + 0.5) / n
+            a, b = rx * f * math.cos(t), rz * f * math.sin(t)
+            pts.append(centre + (side * (a * math.cos(s) - b * math.sin(s)) + up * (a * math.sin(s) + b * math.cos(s)) + normal * h) * CM)
+        rings.append(pts)
+    painter.loft(bm, rings, [letter, letter], letter * 2)
+
+
+# ---- the parts ------------------------------------------------------------------------------------------------------------------------------------------------
+def make_eyes(ctx, p, tree, e):
+    """The eyes: a dark rim lying on the face's plane, the iris in it, the pupil and a highlight. e: x, y, z (cm: the point aimed at), out (how far they look
+    outwards, degrees), up, w and h (the iris' half width and height), rim, dome, pupil ((w, h) shares of the iris), slant and the letters."""
+    from mathutils import Vector
+    a, lift = math.radians(e["out"]), math.radians(e.get("up", 6))
+    seats = []
+    for s in (-1, 1):
+        look = (s * math.sin(a) * math.cos(lift), -math.cos(a) * math.cos(lift), math.sin(lift))
+        at, facet = on_surface(tree, (s * e["x"], e["y"], e["z"]), look)
+        seats.append((s, at, (Vector(look) * 0.5 + facet * 0.5).normalized()))
+    dome, rim, slant = e.get("dome", 0.55), e.get("rim", 0.35), e.get("slant", 0.0)
+    pw, ph = e.get("pupil", (0.6, 0.6))
+
+    def part(name, letter, fn):
+        def build(bm):
+            p.begin()
+            for s, at, nrm in seats:
+                fn(bm, s, at, nrm, letter)
+        ctx.make(name, build, p.next, ["Head"], sub=0, smooth=False)
+
+    if rim:
+        part("eye_rims", e.get("rim_c", "K"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] + rim, e["h"] + rim, -0.9, dome * 0.45, c, slant=s * slant, top=0.92))
+    part("eyes", e.get("iris", "E"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"], e["h"], -0.6, dome, c, slant=s * slant, top=0.80 if pw else 0.45))      # an eye with no iris is a dark bead
+    if pw:
+        part("pupils", "K", lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] * pw, e["h"] * ph, dome * 0.5, dome + 0.10, c, slant=s * slant, top=0.92))
+
+    def glint(bm, s, at, n, c):
+        side = Vector((0, 0, 1)).cross(n).normalized()
+        g = e.get("glint", 0.26) * e["h"]
+        disc(p, bm, at + (-side * 0.30 * e["w"] + n.cross(side) * 0.38 * e["h"]) * CM, n, g, g, dome * 0.5, dome + 0.20, c, n=4)
+    part("glints", "H", glint)
+
+
+def make_neck(ctx, p, neck, rows):
+    """neck: sections (y, z, half width, half depth, angle) from inside the chest to inside the skull."""
+    def build(bm):
+        p.begin()
+        p.loft(bm, [sloped(*s) for s in neck], rows, rows[0][0] + rows[-1][0])
+    ctx.make("neck", build, p.next, ["Chest", "Neck1", "Neck2", "Head"], sub=0, smooth=False)
+
+
+def make_ears(ctx, p, stations, rows, inner=None, right=None, right_rows=None):
+    """The pair of ears from the left one's stations (see slab); rows: four letters a stretch (edge, back or outside, edge, front or inside). inner: the letter and size of
+    a second, smaller plate just in front of the ear's front; right: the right ear's stations (drawn as a left ear's) when it is held differently, right_rows its coat."""
+    left = slab(stations)
+    pair = (left, mirrored(slab(right) if right else left))
+
+    def build(bm):
+        p.begin()
+        for rings, table in zip(pair, (rows, right_rows or rows)):
+            coat = [table[min(i, len(table) - 1)] for i in range(len(rings) - 1)]            # a shorter table goes on with its last row
+            p.loft(bm, rings, coat, coat[0][1 % len(coat[0])] + coat[-1][1 % len(coat[-1])])
+    ctx.make("ears", build, p.next, ["Ear_L", "Ear_R"], sub=0, smooth=False)
+    if not inner:
+        return
+    letter, share = inner
+
+    def plate(bm):
+        p.begin()
+        for rings in pair:
+            front = [(r[0], r[3]) for r in rings]
+            foot, tip = (front[0][0] + front[0][1]) / 2, (front[-1][0] + front[-1][1]) / 2
+            out = (front[0][1] - front[0][0]).cross(tip - foot).normalized()
+            if out.y > 0:
+                out = -out
+            heart = foot + (tip - foot) * 0.40
+            corners = [front[0][0], front[0][1], front[-1][1], front[-1][0]]
+            vs = [bm.verts.new(heart + (c - heart) * share + out * 0.0012) for c in corners]
+            nrm = (vs[1].co - vs[0].co).cross(vs[2].co - vs[0].co)
+            p.face(bm, vs if nrm.dot(out) > 0 else vs[::-1], letter)
+    ctx.make("ear_inner", plate, p.next, ["Ear_L", "Ear_R"], sub=0, smooth=False)
+
+
+def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0):
+    """The nose pad: a wedge on the top of the muzzle's end, wide above and narrow below."""
+    from mathutils import Vector
+    top = tip.top + 0.25 - drop
+
+    def build(bm):
+        p.begin()
+        rings = [[Vector((x * f, y, top + z)) * CM for x, z in ((w, 0), (w * 0.95, -h * 0.45), (w * 0.35, -h), (-w * 0.35, -h), (-w * 0.95, -h * 0.45), (-w, 0))]
+                 for y, f in ((tip.y + d, 1.0), (tip.y - d * 0.55, 0.95), (tip.y - d, 0.72))]
+        p.loft(bm, rings, [letter, letter], letter * 2)
+    ctx.make("nose", build, p.next, ["Head"], sub=0, smooth=False)
+
+
+def fine_bands(ctx, p, d, bands, letter):
+    """Stripes laid on the rounded body: a strip of short pieces over the back, ending in a point down each side."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    rings, _ = more_rings(d["body"])
+    pts = [fine_points(q, 0.045, _muscles(d)) for q in rings]
+    n = len(pts[0])
+    tree = BVHTree.FromPolygons([q for r in pts for q in r], [(i * n + j, i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j) for i in range(len(pts) - 1) for j in range(n)])
+
+    corners = [q for q in fine_points(ring_at([*rings], (rings[0].y + rings[-1].y) / 2), 0.045)[:4]]          # the edges that run along the back's side
+    lift = 0.00044 * max(q.w for q in rings)                          # 2.8 mm on a grown cat
+    r0 = ring_at(rings, (rings[0].y + rings[-1].y) / 2)
+    edges = [math.atan2(q.x / CM, q.z / CM - (r0.top + r0.bottom) / 2) for q in corners]
+
+    def at(y, angle):
+        r = ring_at(d["body"], y)
+        look = Vector((math.sin(angle), 0, math.cos(angle)))
+        mid = Vector((0, y, (r.top + r.bottom) / 2)) * CM
+        hit, nrm, _, _ = tree.ray_cast(mid + look, -look)
+        return hit + look * lift
+
+    def build(bm):
+        p.begin()
+        for y0, y1, reach in bands:
+            mid, half = (y0 + y1) / 2, (y1 - y0) / 2
+            end = 0.9 + reach * 1.1                                       # radians from the top of the back
+            side = [a for a in edges if a < end - 0.1]                    # it bends where the back bends, so it never sinks into it
+            across = [(-a, 1.0 - 0.6 * (a / end) ** 2) for a in reversed(side)] + [(a, 1.0 - 0.6 * (a / end) ** 2) for a in side]
+            cols = [[bm.verts.new(at(mid + half * f * e, a)) for e in (-1, 0, 1)] for a, f in across]
+            tips = [bm.verts.new(at(mid, a)) for a in (-end, end)]
+            faces = [(a[i], b[i], b[i + 1], a[i + 1]) for a, b in zip(cols, cols[1:]) for i in (0, 1)]
+            faces += [(tip, col[i], col[i + 1]) for tip, col in zip(tips, (cols[0], cols[-1])) for i in (0, 1)]
+            for f in faces:
+                c = sum((v.co for v in f), Vector()) / len(f) - Vector((0, mid, ring_at(d["body"], mid).bottom + 6)) * CM
+                p.face(bm, f if (f[1].co - f[0].co).cross(f[2].co - f[0].co).dot(c) > 0 else f[::-1], letter)
+    ctx.make("stripes", build, p.next, ["Hips", "Spine", "Chest"], sub=0, smooth=False)
+
+
+def make_bands(ctx, p, body, bands, letter):
+    """Stripes over the back: each (y front, y rear, reach) lies 1.5 mm over the body and tapers to a point down each side; reach: how far down the side plane, 0-1."""
+    from mathutils import Vector
+
+    def build(bm):
+        p.begin()
+        for y0, y1, reach in bands:
+            mid = (y0 + y1) / 2
+            a, b = octagon(ring_at(body, y0)), octagon(ring_at(body, y1))
+            m = octagon(ring_at(body, mid))
+            lift = 0.15
+            for s in (1, -1):
+                top = [Vector((s * a[0][0], y0, a[0][1] + lift)), Vector((s * b[0][0], y1, b[0][1] + lift))]
+                squeeze = (y1 - y0) * 0.12
+                aa, bb = octagon(ring_at(body, y0 + squeeze)), octagon(ring_at(body, y1 - squeeze))
+                side = [Vector((s * (aa[1][0] + lift), y0 + squeeze, aa[1][1])), Vector((s * (bb[1][0] + lift), y1 - squeeze, bb[1][1]))]
+                point = Vector((s * (m[1][0] + lift), mid, m[1][1] + (m[2][1] - m[1][1]) * reach))
+                v = [bm.verts.new(q * CM) for q in (*top, *side, point)]
+                quads = [(v[0], v[1], v[3], v[2]), (v[2], v[3], v[4])]
+                for q in quads:
+                    out = (q[1].co - q[0].co).cross(q[2].co - q[0].co)
+                    p.face(bm, q if out.x * s > 0 else q[::-1], letter)
+                if s == 1:
+                    first = v[:2]
+                else:
+                    p.face(bm, (first[0], v[0], v[1], first[1]) if y1 > y0 else (first[1], v[1], v[0], first[0]), letter)
+        for f in bm.faces:
+            f.normal_update()
+            if abs(f.normal.x) < 0.2 and f.normal.z < 0:
+                f.normal_flip()
+    ctx.make("stripes", build, p.next, ["Hips", "Spine", "Chest"], sub=0, smooth=False)
+
+
+def make_marks(ctx, p, tree, marks, letter, name="marks"):
+    """Small flat markings on the head, each inside one of its planes: (points (x, y, z), look), aimed at the head from `look` and lifted 1.2 mm; one that does not
+    cross the middle is made on both sides."""
+    from mathutils import Vector
+
+    def build(bm):
+        p.begin()
+        for poly, look in marks:
+            for s in ((1, -1) if min(q[0] for q in poly) >= 0.0 else (1,)):
+                pts = [at + nrm * 0.0012 for at, nrm in (on_surface(tree, (s * x, y, z), look) for x, y, z in poly)]
+                vs = [bm.verts.new(q) for q in pts]
+                nrm = (pts[1] - pts[0]).cross(pts[2] - pts[0])
+                p.face(bm, vs if nrm.dot(Vector(look)) > 0 else vs[::-1], letter)
+    ctx.make(name, build, p.next, ["Head"], sub=0, smooth=False)
+
+
+def make_mane(ctx, p, neck, flare, reach, row):
+    """A collar of fur: a sleeve on the neck, from its middle section to its root, that flares out (`flare` times the root) and ends in a point of fur over each
+    plane, `reach` cm long. row: a five-letter coat row."""
+    from mathutils import Vector
+    (y0, z0, w0, d0, a0), (y1, z1, w1, d1, a1) = neck[0], neck[1]
+
+    def build(bm):
+        p.begin()
+        top = sloped(y1, z1, w1 * 1.02, d1 * 1.02, a1)
+        rim, inner = sloped(y0, z0, w0 * flare, d0 * flare, a0), sloped(y0, z0, w0 * flare * 0.86, d0 * flare * 0.86, a0)
+        back = Vector((0, math.cos(math.radians(a0)), -math.sin(math.radians(a0)))) * CM
+        mid = Vector((0, y0, z0)) * CM
+        va, vb, vc = ([bm.verts.new(q) for q in ring_] for ring_ in (top, rim, inner))
+        n = len(va)
+        for j in range(n):
+            m, letter = (j + 1) % n, row[COLUMNS[j]]
+            between_ = (rim[j] + rim[m]) / 2
+            tip = bm.verts.new(mid + (between_ - mid) * 1.10 + back * reach)
+            p.face(bm, (va[j], va[m], vb[m], vb[j]), letter)
+            for tri in ((vb[j], vb[m], tip), (vb[m], vc[m], tip), (vc[m], vc[j], tip), (vc[j], vb[j], tip)):
+                p.face(bm, tri, letter)
+        p.face(bm, va, row[0])
+        p.face(bm, vc[::-1], row[0])
+        import bmesh
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ctx.make("mane", build, p.next, ["Chest", "Neck1", "Neck2"], sub=0, smooth=False)
+
+
+def scaled(d, k):
+    """The drawing at k times its size (a kitten): every length in it."""
+    d = dict(d)
+    for key in ("body", "head"):
+        d[key] = [SimpleNamespace(**{**vars(r), "y": r.y * k, "top": r.top * k, "bottom": r.bottom * k, "w": r.w * k}) for r in d[key]]
+    d["neck"] = [(*(v * k for v in s[:4]), s[4]) for s in d["neck"]]
+    d["ears"] = [tuple(tuple(v * k for v in vec) for vec in st) for st in d["ears"]]
+    for kind in ("front", "hind"):
+        g = d[kind]
+        d[kind] = {**g, "x": g["x"] * k, "y": g["y"] * k, "profile": [tuple(v * k for v in r) for r in g["profile"]]}
+    d["tail"] = [tuple(v * k for v in q) for q in d["tail"]]
+    d["eyes"] = {key: v * k if key in ("x", "y", "z", "w", "h", "rim", "dome") else v for key, v in d["eyes"].items()}
+    d["nose"] = tuple(v * k if isinstance(v, float) else v for v in d["nose"])
+    d["gait_leg"] = d["gait_leg"] * k
+    return d
+
+
+def _muscles(d):
+    """Where the trunk swells and where it is tucked in: the shoulder blade, the haunch and the flank between the ribs and the thigh, sized by the trunk."""
+    w = max(r.w for r in d["body"])
+    top, low = max(r.top for r in d["body"]), min(r.bottom for r in d["body"])
+    h, span = top - low, d["hind"]["y"] - d["front"]["y"]
+    return ((d["front"]["y"] + 0.04 * span, low + 0.62 * h, 0.20 * span, 0.34 * h, 0.11 * w), (d["hind"]["y"] - 0.02 * span, low + 0.62 * h, 0.22 * span, 0.36 * h, 0.16 * w),
+            (d["hind"]["y"] - 0.36 * span, low + 0.45 * h, 0.14 * span, 0.40 * h, -0.09 * w))
+
+
+# ---- the species dict -----------------------------------------------------------------------------------------------------------------------------------------
+def pet(name, colours, d, coat):
+    """A species dict for quadruped_builder from a drawing `d` (body, neck, head: rings; front, hind: {"x", "y", "joints", "profile"} in cm; tail: a path; ears, eyes,
+    nose...) and a coat (tables of letters: body, neck, head, front, hind, tail, ears; each with its caps)."""
+    p = Painter(colours)
+    body, neck, head = d["body"], d["neck"], d["head"]
+    fine = FINE
+    muscles = _muscles(d) if fine else ()
+
+    def lofted(rings, key):
+        def build(bm):
+            p.begin()
+            p.loft(bm, rings(), coat[key], coat.get(key + "_caps") or coat[key][0][0] + coat[key][-1][0])
+        return build
+
+    def fine_body(bm):
+        rings, source = more_rings(body)
+        p.begin()
+        p.loft(bm, [fine_points(q, 0.045, muscles) for q in rings], coat.get("body_fine") or fine_rows(coat["body"], source), coat.get("body_caps") or coat["body"][0][0] + coat["body"][-1][0])
+
+    def fine_head(bm):
+        rings = list(head)
+        if d["mouth"] == "jaw":                                            # the upper lip ends above the lower jaw
+            rings[-2:] = [SimpleNamespace(**{**vars(q), "bottom": q.bottom + (q.top - q.bottom) * 0.30}) for q in rings[-2:]]
+        rings, source = more_rings(rings, (0, 3))
+        p.begin()
+        p.loft(bm, [fine_points(q, 0.03) for q in rings], fine_rows(coat["head"], source), coat.get("head_caps") or coat["head"][0][0] + coat["head"][-1][0])
+
+    def fine_leg(bm, kind, s):
+        import common
+        leg = d[kind]
+        profile, source = more_rings(leg["profile"], (0, 1, 2))
+        if d.get("feet") == "cloven":
+            z, dy, hx, hd, *_ = profile[-1]
+            profile[-1] = (z, dy, hx * 0.72, hd * 0.80)
+        p.begin()
+        p.loft(bm, [[q * CM for q in common.ring_z(r[0], s * (leg["x"] + (r[4] if len(r) > 4 else 0.0)), leg["y"] + r[1], r[2], r[3], n=8, p=2.4)] for r in profile],
+               [coat[kind][i] for i in source], coat[kind][0][0] + coat[kind][-1][0])
+        z, dy, hx, hd = leg["profile"][-2][:4]
+        if d.get("feet") == "cloven":                                      # two claws side by side, the last stretch drawn in between them
+            _, dy, hx, hd = leg["profile"][-1][:4]
+            for t in (-0.52, 0.52):
+                p.loft(bm, [[q * CM for q in common.ring_z(h, s * leg["x"] + t * hx, leg["y"] + dy - ahead, hx * f, hd * f1, n=6, p=2.4)]
+                            for h, f, f1, ahead in ((z * 1.02, 0.42, 0.80, 0.0), (0.0, 0.47, 1.0, 0.6))], [coat[kind][-1][0]], coat[kind][-1][0] * 2)
+            return
+        for t in (-0.60, 0.0, 0.60):                                       # three toes at the front of the paw
+            pebble(p, bm, (s * leg["x"] + t * hx, leg["y"] + dy - hd * (0.80 if t else 0.94), z * 0.55), (hx * 0.34, hd * 0.34, z * 0.54), coat[kind][-1][0], n=5)
+
+    def leg_shape(bm, kind, s):
+        import common
+        leg = d[kind]
+        p.begin()
+        p.loft(bm, [[q * CM for q in common.ring_z(r[0], s * (leg["x"] + (r[4] if len(r) > 4 else 0.0)), leg["y"] + r[1], r[2], r[3], n=6, p=2.6)] for r in leg["profile"]],
+               coat[kind], coat[kind][0][0] + coat[kind][-1][0])
+
+    def extras(ctx):
+        tree = head_tree(head)
+        make_neck(ctx, p, neck, coat["neck"])
+        if d.get("mane"):
+            make_mane(ctx, p, neck, *d["mane"], coat["neck"][0])
+        make_ears(ctx, p, d["ears"], coat["ears"], d.get("ear_inner"), d.get("ears_right"), coat.get("ears_right"))
+        make_eyes(ctx, p, tree, d["eyes"])
+        if d.get("nose"):
+            make_nose(ctx, p, head[-1], *d["nose"])
+        for fn in d.get("more", ()):
+            fn(ctx, p, tree)
+        if fine and d["mouth"] in ("pads", "jaw"):
+            make_mouth(ctx, p, d, coat["head"][-1])
+        if fine and d.get("cheeks"):
+            row = coat["head"][2]
+            make_cheeks(ctx, p, d, row[2] if len(row) == 8 else row[-1])
+
+    def leg(kind):
+        g = d[kind]
+        return {"x": g["x"] * CM, "y": g["y"] * CM, "joints": g["joints"], "profile": [tuple(v * CM for v in r) for r in g["profile"]]}
+
+    crown = as_section(head[1])
+    first = d["ears"][0][0]
+    # the skeleton and the measurements see the neck's root and middle, then the skull (from the ring the ears stand on) to the nose
+    line = [(neck[0][0] * CM, neck[0][1] * CM, neck[0][2] * CM, neck[0][3] * CM), (neck[1][0] * CM, neck[1][1] * CM, neck[1][2] * CM, neck[1][3] * CM)]
+    return {"name": name, "body": [as_section(r) for r in body], "head": line + [as_section(r) for r in head[1:]],
+            "front": leg("front"), "hind": leg("hind"), "tail": [(z * CM, y * CM, r * CM) for y, z, r in d["tail"]],
+            "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8,
+            "shapes": {"body": fine_body if fine else lofted(lambda: [points(r) for r in body], "body"),
+                       "head": fine_head if fine else lofted(lambda: [points(r) for r in head], "head"),
+                       "leg": fine_leg if fine else leg_shape, "tail": lofted(lambda: round_path(d["tail"], 6, d.get("tail_flat", 1.0)), "tail")},
+            "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
+            "gait_leg": d["gait_leg"] * CM, "extras": extras}

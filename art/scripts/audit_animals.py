@@ -46,11 +46,12 @@ import common
 import quadruped_rig
 import quadruped_builder
 import animal_proportions
+import pet_shapes
 import species_farm_dog
 import species_pets
 import species                       # first: it imports species_wild, which imports it back
 import species_wild
-for _m in (common, animal_proportions, quadruped_rig, species_farm_dog, species_pets, species_wild, species, quadruped_builder):
+for _m in (common, animal_proportions, quadruped_rig, pet_shapes, species_farm_dog, species_pets, species_wild, species, quadruped_builder):
     importlib.reload(_m)
 
 REQUIRED = {                        # the parts a species must have besides the common ones
@@ -58,7 +59,6 @@ REQUIRED = {                        # the parts a species must have besides the 
     "horse": ["mane"],
     "goat": ["horns", "beard"],
     "skunk": ["blaze"],
-    "fox": ["ear_tips"],
     "deer_buck": ["antlers"],       # an option group: met by its choices (Antlers_Spike ... Antlers_10pt)
 }
 # Real-world sizes in metres (docs/art/animal-notes.md has the sources): (shoulder height, head-and-body length, tail length); None = not checked.

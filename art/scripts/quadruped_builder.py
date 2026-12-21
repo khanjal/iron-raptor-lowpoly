@@ -243,19 +243,20 @@ def build(sp, style="smooth", rig_name=None):
     # a species can ask for its own number of sides, whatever the style (the farm dog's head and tail need theirs to read as a dog's; they do not follow the style's)
     body_n = sp.get("body_n", st["body_n"])
     head_n, tail_n = sp.get("head_n", st["head_n"]), sp.get("tail_n", st["tail_n"])
-    ctx.make("body", lambda bm: common.loft(bm, _sections(sp, "body", body_n)),
+    shapes = sp.get("shapes", {})                                    # a species may build a part's mesh itself (the pets, pet_shapes.py): {"body": build(bm), "head", "tail", "leg": build(bm, kind, side sign)}
+    ctx.make("body", shapes.get("body") or (lambda bm: common.loft(bm, _sections(sp, "body", body_n))),
              sp["coat"], ["Hips", "Spine", "Chest"], sub=st["sub_body"])
-    ctx.make("head", lambda bm: common.loft(bm, _sections(sp, "head", head_n)),
-             sp.get("head_coat", sp["coat"]), ["Chest", "Neck1", "Neck2", "Head"])
+    ctx.make("head", shapes.get("head") or (lambda bm: common.loft(bm, _sections(sp, "head", head_n))),
+             sp.get("head_coat", sp["coat"]), sp.get("head_bones", ["Chest", "Neck1", "Neck2", "Head"]))
     for s in (-1, 1):
         for kind in ("front", "hind"):
             leg = sp[kind]
             K = kind.capitalize()
             ctx.make(f"leg_{kind}_{side(s).lower()}",
-                     lambda bm, l=leg, s=s: common.loft(
+                     (lambda bm, kind=kind, s=s: shapes["leg"](bm, kind, s)) if "leg" in shapes else lambda bm, l=leg, s=s: common.loft(
                          bm, [common.ring_z(r[0], s * (l["x"] + _leg_dx(r)), l["y"] + r[1], r[2], r[3], n=sp.get("leg_n", st["leg_n"])) for r in l["profile"]]),
                      sp.get("leg_coat", sp["coat"]), [f"{K}{p}_{side(s)}" for p in ("Upper", "Lower", "Foot")])
-    ctx.make("tail", lambda bm: common.loft(bm, [common.ring_z(z, 0, y, r, r, n=tail_n) for z, y, r in sp["tail"]]),
+    ctx.make("tail", shapes.get("tail") or (lambda bm: common.loft(bm, [common.ring_z(z, 0, y, r, r, n=tail_n) for z, y, r in sp["tail"]])),
              sp.get("tail_coat", sp["coat"]), ["Tail1", "Tail2", "Tail3"], sub=0)
     if "extras" in sp:
         sp["extras"](ctx)

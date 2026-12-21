@@ -651,18 +651,19 @@
  },
  "GN_CatKitten_faceted_01": {
   "tan": "Stripes",
-  "paint_white": "Chest, belly, socks and muzzle",
-  "paint_yellow": "Eyes"
+  "paint_white": "Chest, belly, socks and muzzle"
  },
  "GN_DogRetriever_faceted_01": {
-  "$main": "Coat"
+  "cream": "Chest and muzzle",
+  "tan": "Ears"
  },
  "GN_DogDachshund_faceted_01": {
-  "$main": "Coat"
+  "copper": "Tan points"
  },
  "GN_DogBeagle_faceted_01": {
   "paint_white": "White markings",
-  "black": "Saddle"
+  "black": "Saddle",
+  "brown_coat": "Ears"
  },
  "GN_DogBulldog_faceted_01": {
   "tan": "Patches and ears"
@@ -713,5 +714,16 @@
  "GN_TurkeyHen_faceted_01": {
   "tan": "Tail band",
   "pink": "Legs"
+ },
+ "GN_DogCollie_faceted_01": {
+  "black": "Coat"
+ },
+ "GN_DogHusky_faceted_01": {
+  "grey_suit": "Coat"
+ },
+ "GN_Cow_faceted_01": {
+  "black": "Patches, head and tail tip",
+  "rubber": "Hooves and nostrils",
+  "pink": "Muzzle and udder"
  }
 }

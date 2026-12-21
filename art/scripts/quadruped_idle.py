@@ -26,6 +26,7 @@ importlib.reload(quadruped_rig)
 RIG_NAME = globals().get("RIG_NAME", "GN_Cow_Rig")
 ACTION = "Quadruped_Idle"
 LOOP_FRAMES = 96
+TAIL_MOTION = globals().get("TAIL_MOTION", "")      # "cat": a slow wave that grows towards the tip, curling and uncurling; "" the common swish
 
 rig = bpy.data.objects[RIG_NAME]
 rig.hide_viewport = False                       # pose mode needs a visible rig
@@ -65,10 +66,14 @@ for frame in range(1, LOOP_FRAMES + 2):
     flick_r = bump(t, 0.74) * math.sin(2 * math.pi * 12 * ((t - 0.74 + 0.5) % 1.0 - 0.5))
     R("Ear_L", z=3.0 * math.sin(w + 0.5) + 20.0 * flick_l, x=6.0 * bump(t, 0.28, 0.05))
     R("Ear_R", z=-3.0 * math.sin(w + 2.0) - 20.0 * flick_r, x=6.0 * bump(t, 0.74, 0.05))
-    tail_flick = bump(t, 0.55, 0.05)
-    R("Tail1", z=7.0 * math.sin(w - 0.5) + 14.0 * tail_flick, x=2.0 * math.sin(2 * w))
-    R("Tail2", z=9.0 * math.sin(w - 1.2) + 16.0 * bump(t, 0.58, 0.05))
-    R("Tail3", z=11.0 * math.sin(w - 1.9) + 18.0 * bump(t, 0.61, 0.05))
+    if TAIL_MOTION == "cat":
+        R("Tail1", z=11.0 * math.sin(w), x=3.0 * math.sin(w - 0.6))
+        R("Tail2", z=19.0 * math.sin(w - 0.9), x=6.0 * math.sin(w - 1.4))
+        R("Tail3", z=27.0 * math.sin(w - 1.8) + 24.0 * (bump(t, 0.60, 0.035) - bump(t, 0.70, 0.035)), x=12.0 * math.sin(w - 2.2))          # and a flick of the tip
+    else:
+        R("Tail1", z=7.0 * math.sin(w - 0.5) + 14.0 * bump(t, 0.55, 0.05), x=2.0 * math.sin(2 * w))
+        R("Tail2", z=9.0 * math.sin(w - 1.2) + 16.0 * bump(t, 0.58, 0.05))
+        R("Tail3", z=11.0 * math.sin(w - 1.9) + 18.0 * bump(t, 0.61, 0.05))
     bpy.context.view_layer.update()
     for name in KEYED:
         rig.pose.bones[name].keyframe_insert("rotation_euler", frame=frame)
