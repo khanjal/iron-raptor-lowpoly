@@ -484,11 +484,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 888,
+   "triangles": 2140,
    "size": [
-    0.351,
-    1.186,
-    1.416
+    0.409,
+    1.196,
+    1.375
    ],
    "glb": "models/GN_Goat_faceted_01.glb",
    "thumb": "thumbs/GN_Goat_faceted_01.png",
@@ -505,12 +505,17 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Paint white",
+     "part": "Sides, blaze and beard",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Horn cream",
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Horns",
      "swatch": 17,
      "hex": "#E8DDBE"
     }
@@ -573,11 +578,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 912,
+   "triangles": 1752,
    "size": [
-    0.54,
-    2.201,
-    2.596
+    0.657,
+    2.23,
+    2.69
    ],
    "glb": "models/GN_Horse_faceted_01.glb",
    "thumb": "thumbs/GN_Horse_faceted_01.png",
@@ -594,7 +599,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Black",
+     "part": "Mane, tail, legs and muzzle",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -614,11 +619,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 784,
+   "triangles": 1880,
    "size": [
-    0.6,
-    0.81,
-    1.861
+    0.706,
+    0.84,
+    1.844
    ],
    "glb": "models/GN_Pig_faceted_01.glb",
    "thumb": "thumbs/GN_Pig_faceted_01.png",
@@ -630,9 +635,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Skin",
+     "part": "Main",
      "swatch": 16,
      "hex": "#EFB3AC"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -651,11 +661,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 776,
+   "triangles": 2060,
    "size": [
-    0.44,
-    0.887,
-    1.306
+    0.576,
+    0.889,
+    1.301
    ],
    "glb": "models/GN_Sheep_faceted_01.glb",
    "thumb": "thumbs/GN_Sheep_faceted_01.png",
@@ -672,9 +682,14 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
+     "part": "Face, ears and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },

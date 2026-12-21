@@ -516,12 +516,24 @@ def _lofted(p, coat, key, rings):
     return build
 
 
+def _woolly(sections, amount):
+    """A fleece: every other point of the trunk pushed out and the ones between drawn in (`amount`: a share of the half width), the same on both sides."""
+    n, out = len(sections[0]), [sections[0]]
+    for i, section in enumerate(sections[1:-1]):
+        mid = sum(section[1:], section[0]) / n
+        out.append([mid + (q - mid) * (1 + (amount if (i + min(j, n - 1 - j)) % 2 else -amount * 0.35)) for j, q in enumerate(section)])
+    return [*out, sections[-1]]
+
+
 def _fine_body(p, d, coat):
     def build(bm):
         rings, source = more_rings(d["body"])
         muscles = _muscles(d)
+        sections = [fine_points(q, 0.045, muscles) for q in rings]
+        if d.get("wool"):
+            sections = _woolly(sections, d["wool"])
         p.begin()
-        p.loft(bm, [fine_points(q, 0.045, muscles) for q in rings], coat.get("body_fine") or fine_rows(coat["body"], source), _caps(coat, "body"))
+        p.loft(bm, sections, coat.get("body_fine") or fine_rows(coat["body"], source), _caps(coat, "body"))
     return build
 
 

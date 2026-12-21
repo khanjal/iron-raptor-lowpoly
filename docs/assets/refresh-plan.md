@@ -1,6 +1,6 @@
 # Refresh plan: every model in the library
 
-Status: **proposed 2026-12-21.** The style is settled (the finer cats and dogs) and step 2, the farm and wild animals, is approved and under way: the cow and the fox are done. Nothing after step 2 is started or approved. It covers all 504 models in `site/manifest.json`. What good low-poly work does, and the weakest models of each category, are in [style-comparison.md](style-comparison.md) (October); this is the order, the size of each step and the rules. The levels below come from the 256 px thumbnails looked at again on 2026-12-21, not from opening each model.
+Status: **proposed 2026-12-21.** The style is settled (the finer cats and dogs) and step 2, the farm and wild animals, is approved and under way: the cow, the fox, the horse, the sheep, the pig and the goat are done. Nothing after step 2 is started or approved. It covers all 504 models in `site/manifest.json`. What good low-poly work does, and the weakest models of each category, are in [style-comparison.md](style-comparison.md) (October); this is the order, the size of each step and the rules. The levels below come from the 256 px thumbnails looked at again on 2026-12-21, not from opening each model.
 
 ## Rules for every batch
 
