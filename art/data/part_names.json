@@ -182,7 +182,7 @@
   "dark_brown": "Straps and corners"
  },
  "GD_TrashCan_01": {
-  "$main": "Bin"
+  "metal_dark": "Bands and ribs"
  },
  "GD_ComputerTower_01": {
   "metal_dark": "Slots and vents"
@@ -906,5 +906,95 @@
  },
  "GD_TinfoilPane_01": {
   "fabric_grey": "Tape"
+ },
+ "GD_PottedPlant_01": {
+  "terracotta": "Pot",
+  "dirt": "Soil",
+  "grass": "Young leaves"
+ },
+ "GD_Cactus_01": {
+  "terracotta": "Pot",
+  "dirt": "Soil",
+  "pine": "Ribs"
+ },
+ "GD_HangingPlant_01": {
+  "terracotta": "Pot",
+  "dirt": "Soil",
+  "tan": "Cords",
+  "grass": "Young leaves"
+ },
+ "GD_Doll_01": {
+  "skin": "Skin",
+  "black": "Eyes and shoes",
+  "paint_white": "Hem"
+ },
+ "GD_ToyBlocks_01": {
+  "truck_blue": "Blue block",
+  "paint_yellow": "Yellow block",
+  "tractor_green": "Top block",
+  "paint_white": "Shapes"
+ },
+ "GD_Backpack_01": {
+  "pine": "Flap",
+  "black": "Straps"
+ },
+ "GD_BootsPair_01": {
+  "rubber": "Soles",
+  "fabric_brown": "Cuffs"
+ },
+ "GD_Broom_01": {
+  "wood_light": "Handle",
+  "cloth_red": "Bindings",
+  "wood_dark": "Collar"
+ },
+ "GD_CoatHooks_01": {
+  "wood_dark": "Rail",
+  "fabric_blue": "Blue coat",
+  "fabric_mustard": "Scarf",
+  "tan": "Hat"
+ },
+ "GD_Doormat_01": {
+  "fabric_mustard": "Pattern"
+ },
+ "GD_FireExtinguisher_01": {
+  "black": "Lever and hose",
+  "horn_cream": "Label",
+  "metal_galv": "Valve"
+ },
+ "GD_FirstAidKit_01": {
+  "cloth_red": "Cross",
+  "fabric_grey": "Seam"
+ },
+ "GD_Flashlight_01": {
+  "metal_galv": "Bezel"
+ },
+ "GD_IroningBoard_01": {
+  "metal_dark": "Feet",
+  "fabric_blue": "Stripes"
+ },
+ "GD_LaundryBasket_01": {
+  "linen": "White clothes",
+  "fabric_blue": "Blue clothes"
+ },
+ "GD_Lunchbox_01": {
+  "metal_dark": "Handle and catches",
+  "horn_cream": "Label"
+ },
+ "GD_MopBucket_01": {
+  "wood_light": "Handle",
+  "horn_cream": "Mop head",
+  "water_blue": "Water"
+ },
+ "GD_PicnicBasket_01": {
+  "wood_dark": "Lids and handle"
+ },
+ "GD_Thermos_01": {
+  "metal_galv": "Cup and bands",
+  "black": "Handle"
+ },
+ "GD_UmbrellaStand_01": {
+  "copper": "Bands",
+  "truck_blue": "Blue umbrella",
+  "cloth_red": "Red umbrella"
  }
 }

@@ -5930,11 +5930,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 464,
    "size": [
     0.3,
-    0.4,
-    0.225
+    0.421,
+    0.236
    ],
    "glb": "models/GD_Backpack_01.glb",
    "thumb": "thumbs/GD_Backpack_01.png",
@@ -5948,7 +5948,12 @@
      "hex": "#3F7D3A"
     },
     {
-     "part": "Black",
+     "part": "Flap",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Straps",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -5967,11 +5972,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 512,
    "size": [
-    0.265,
-    0.2,
-    0.3
+    0.315,
+    0.296,
+    0.25
    ],
    "glb": "models/GD_BootsPair_01.glb",
    "thumb": "thumbs/GD_BootsPair_01.png",
@@ -5985,9 +5990,14 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Rubber",
+     "part": "Soles",
      "swatch": 15,
      "hex": "#2E2E32"
+    },
+    {
+     "part": "Cuffs",
+     "swatch": 58,
+     "hex": "#7A5A44"
     }
    ]
   },
@@ -6003,11 +6013,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 360,
    "size": [
-    0.32,
-    1.35,
-    0.06
+    0.31,
+    1.359,
+    0.08
    ],
    "glb": "models/GD_Broom_01.glb",
    "thumb": "thumbs/GD_Broom_01.png",
@@ -6021,12 +6031,17 @@
      "hex": "#D9B957"
     },
     {
-     "part": "Wood light",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Bindings",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Collar",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -6045,11 +6060,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 904,
    "size": [
-    1.07,
+    1.051,
     0.95,
-    0.13
+    0.256
    ],
    "glb": "models/GD_CoatHooks_01.glb",
    "thumb": "thumbs/GD_CoatHooks_01.png",
@@ -6063,19 +6078,24 @@
      "hex": "#7A5A44"
     },
     {
-     "part": "Fabric blue",
+     "part": "Blue coat",
      "swatch": 63,
      "hex": "#56708F"
     },
     {
-     "part": "Tan",
-     "swatch": 35,
-     "hex": "#C49A5E"
-    },
-    {
-     "part": "Wood dark",
+     "part": "Rail",
      "swatch": 1,
      "hex": "#6B4A2E"
+    },
+    {
+     "part": "Scarf",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Hat",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -6091,10 +6111,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 168,
    "size": [
     0.7,
-    0.024,
+    0.025,
     0.45
    ],
    "glb": "models/GD_Doormat_01.glb",
@@ -6109,7 +6129,7 @@
      "hex": "#7A5A44"
     },
     {
-     "part": "Fabric mustard",
+     "part": "Pattern",
      "swatch": 57,
      "hex": "#C9A43A"
     }
@@ -6128,11 +6148,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 336,
    "size": [
-    0.215,
-    0.51,
-    0.14
+    0.214,
+    0.489,
+    0.144
    ],
    "glb": "models/GD_FireExtinguisher_01.glb",
    "thumb": "thumbs/GD_FireExtinguisher_01.png",
@@ -6146,14 +6166,19 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Black",
+     "part": "Label",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Lever and hose",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Valve",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -6171,11 +6196,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 296,
    "size": [
-    0.26,
-    0.2,
-    0.094
+    0.264,
+    0.209,
+    0.097
    ],
    "glb": "models/GD_FirstAidKit_01.glb",
    "thumb": "thumbs/GD_FirstAidKit_01.png",
@@ -6189,7 +6214,12 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Cloth red",
+     "part": "Seam",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Cross",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -6207,11 +6237,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 476,
    "size": [
-    0.06,
-    0.053,
-    0.245
+    0.065,
+    0.065,
+    0.25
    ],
    "glb": "models/GD_Flashlight_01.glb",
    "thumb": "thumbs/GD_Flashlight_01.png",
@@ -6221,13 +6251,18 @@
    "paintable": [
     {
      "part": "Main",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Black",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Bezel",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -6285,11 +6320,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 252,
    "size": [
-    1.2,
-    0.863,
-    0.396
+    1.205,
+    0.867,
+    0.33
    ],
    "glb": "models/GD_IroningBoard_01.glb",
    "thumb": "thumbs/GD_IroningBoard_01.png",
@@ -6299,13 +6334,23 @@
    "paintable": [
     {
      "part": "Main",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Fabric grey",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Stripes",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Feet",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -6322,11 +6367,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 468,
    "size": [
-    0.55,
-    0.606,
-    0.385
+    0.542,
+    0.598,
+    0.431
    ],
    "glb": "models/GD_LaundryBasket_01.glb",
    "thumb": "thumbs/GD_LaundryBasket_01.png",
@@ -6336,18 +6381,23 @@
    "paintable": [
     {
      "part": "Main",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Wood light",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Linen",
-     "swatch": 62,
-     "hex": "#E6DFCF"
-    },
-    {
-     "part": "Fabric blue",
+     "part": "Blue clothes",
      "swatch": 63,
      "hex": "#56708F"
+    },
+    {
+     "part": "White clothes",
+     "swatch": 62,
+     "hex": "#E6DFCF"
     }
    ]
   },
@@ -6363,11 +6413,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 168,
    "size": [
     0.25,
-    0.24,
-    0.1
+    0.244,
+    0.112
    ],
    "glb": "models/GD_Lunchbox_01.glb",
    "thumb": "thumbs/GD_Lunchbox_01.png",
@@ -6377,18 +6427,23 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Cloth red",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Metal dark",
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Handle and catches",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Label",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     }
    ]
   },
@@ -6405,11 +6460,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 618,
    "size": [
-    0.391,
-    1.346,
-    0.391
+    0.4,
+    1.342,
+    0.412
    ],
    "glb": "models/GD_MopBucket_01.glb",
    "thumb": "thumbs/GD_MopBucket_01.png",
@@ -6423,14 +6478,19 @@
      "hex": "#2F5F8F"
     },
     {
-     "part": "Wood light",
-     "swatch": 0,
-     "hex": "#C9A06A"
+     "part": "Mop head",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     },
     {
-     "part": "Paint white",
-     "swatch": 6,
-     "hex": "#E6E2D6"
+     "part": "Water",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    },
+    {
+     "part": "Handle",
+     "swatch": 0,
+     "hex": "#C9A06A"
     }
    ]
   },
@@ -6447,11 +6507,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 432,
    "size": [
-    0.495,
-    0.37,
-    0.33
+    0.484,
+    0.377,
+    0.35
    ],
    "glb": "models/GD_PicnicBasket_01.glb",
    "thumb": "thumbs/GD_PicnicBasket_01.png",
@@ -6461,18 +6521,18 @@
    "paintable": [
     {
      "part": "Main",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Wood light",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Lids and handle",
      "swatch": 1,
      "hex": "#6B4A2E"
-    },
-    {
-     "part": "Fabric red",
-     "swatch": 64,
-     "hex": "#9A3A38"
     }
    ]
   },
@@ -6524,11 +6584,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 56,
+   "triangles": 276,
    "size": [
-    0.09,
-    0.31,
-    0.09
+    0.131,
+    0.308,
+    0.095
    ],
    "glb": "models/GD_Thermos_01.glb",
    "thumb": "thumbs/GD_Thermos_01.png",
@@ -6542,9 +6602,14 @@
      "hex": "#3F7D3A"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Cup and bands",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Handle",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -6597,11 +6662,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 40,
+   "triangles": 380,
    "size": [
-    0.4,
+    0.404,
     0.42,
-    0.4
+    0.404
    ],
    "glb": "models/GD_TrashCan_01.glb",
    "thumb": "thumbs/GD_TrashCan_01.png",
@@ -6610,9 +6675,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Bin",
+     "part": "Main",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Bands and ribs",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -6629,10 +6699,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 64,
+   "triangles": 452,
    "size": [
-    0.24,
-    0.94,
+    0.307,
+    0.916,
     0.24
    ],
    "glb": "models/GD_UmbrellaStand_01.glb",
@@ -6647,14 +6717,19 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Navy",
-     "swatch": 20,
-     "hex": "#2B3A55"
+     "part": "Blue umbrella",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     },
     {
-     "part": "Cloth red",
+     "part": "Red umbrella",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Bands",
+     "swatch": 70,
+     "hex": "#B06A3B"
     }
    ]
   },
@@ -8096,11 +8171,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 676,
    "size": [
-    0.215,
-    0.41,
-    0.16
+    0.217,
+    0.441,
+    0.164
    ],
    "glb": "models/GD_Cactus_01.glb",
    "thumb": "thumbs/GD_Cactus_01.png",
@@ -8114,9 +8189,19 @@
      "hex": "#3F7A3A"
     },
     {
-     "part": "Terracotta",
+     "part": "Pot",
      "swatch": 79,
      "hex": "#C0643A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
     }
    ]
   },
@@ -8133,11 +8218,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 994,
    "size": [
-    0.26,
-    0.851,
-    0.26
+    0.339,
+    0.857,
+    0.336
    ],
    "glb": "models/GD_HangingPlant_01.glb",
    "thumb": "thumbs/GD_HangingPlant_01.png",
@@ -8151,9 +8236,24 @@
      "hex": "#3F7A3A"
     },
     {
-     "part": "Terracotta",
+     "part": "Pot",
      "swatch": 79,
      "hex": "#C0643A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Cords",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Young leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
     }
    ]
   },
@@ -8169,11 +8269,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 140,
+   "triangles": 476,
    "size": [
-    0.346,
-    0.736,
-    0.353
+    0.352,
+    0.766,
+    0.335
    ],
    "glb": "models/GD_PottedPlant_01.glb",
    "thumb": "thumbs/GD_PottedPlant_01.png",
@@ -8187,12 +8287,17 @@
      "hex": "#3F7A3A"
     },
     {
-     "part": "Terracotta",
+     "part": "Pot",
      "swatch": 79,
      "hex": "#C0643A"
     },
     {
-     "part": "Dirt",
+     "part": "Young leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Soil",
      "swatch": 9,
      "hex": "#7A5C3E"
     }
@@ -8577,11 +8682,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 864,
    "size": [
-    0.18,
-    0.345,
-    0.104
+    0.194,
+    0.328,
+    0.141
    ],
    "glb": "models/GD_Doll_01.glb",
    "thumb": "thumbs/GD_Doll_01.png",
@@ -8591,6 +8696,11 @@
    "paintable": [
     {
      "part": "Main",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Fabric pink",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
@@ -8600,9 +8710,14 @@
      "hex": "#D9A98B"
     },
     {
-     "part": "Paint yellow",
-     "swatch": 42,
-     "hex": "#E0B83A"
+     "part": "Eyes and shoes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hem",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -8656,11 +8771,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 324,
    "size": [
-    0.2,
-    0.12,
-    0.11
+    0.192,
+    0.122,
+    0.078
    ],
    "glb": "models/GD_ToyBlocks_01.glb",
    "thumb": "thumbs/GD_ToyBlocks_01.png",
@@ -8670,23 +8785,28 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 40,
-     "hex": "#2F5F8F"
+     "swatch": 13,
+     "hex": "#B8443B"
     },
     {
-     "part": "Paint yellow",
+     "part": "Yellow block",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Tractor green",
+     "part": "Top block",
      "swatch": 39,
      "hex": "#3F7D3A"
     },
     {
-     "part": "Cloth red",
-     "swatch": 13,
-     "hex": "#B8443B"
+     "part": "Blue block",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Shapes",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
