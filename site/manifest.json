@@ -433,11 +433,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2020,
+   "triangles": 2228,
    "size": [
-    0.752,
-    1.552,
-    2.724
+    0.802,
+    1.547,
+    2.522
    ],
    "glb": "models/GN_Cow_faceted_01.glb",
    "thumb": "thumbs/GN_Cow_faceted_01.png",
@@ -459,14 +459,14 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Muzzle and udder",
-     "swatch": 16,
-     "hex": "#EFB3AC"
-    },
-    {
      "part": "Hooves",
      "swatch": 36,
      "hex": "#4A3322"
+    },
+    {
+     "part": "Muzzle and udder",
+     "swatch": 16,
+     "hex": "#EFB3AC"
     }
    ]
   },

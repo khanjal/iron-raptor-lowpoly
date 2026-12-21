@@ -1,4 +1,4 @@
-"""The heads of the horse, the pig and the goat, drawn on feature lines; species_farm.py puts them on its animals.
+"""The heads of the cow, the horse, the pig and the goat, drawn on feature lines; species.py and species_farm.py put them on their animals.
 
 The other heads are rings swept from the nape to the nose, so whatever a head does, it does all the way round at one place along it. A horse's jowl, a goat's brow and a
 pig's cheek do not work like that: each belongs to a line that runs down the head. Here a head is a net of seven such lines on each side,
@@ -275,14 +275,16 @@ def pig():
 
 
 # ===== Goat: a narrow triangle of a face under heavy brows, striped from the horns to the muzzle ==============================================================
-def _horns(ctx, _p, _tree):
-    from species import tube
-    path = [(2.6, -58.8, 89, 2.1), (3.7, -60.6, 98, 2.9), (4.6, -59.5, 104, 2.6), (5.8, -56.5, 110, 2.4), (7.6, -52, 115, 2.1), (10, -46, 118.5, 1.8), (12.8, -39.5, 120, 1.4), (15.6, -33, 119, 0.5)]
+def horns(path):
+    """A pair of horns along a path of (x, y, z, radius) in cm, the left one's."""
+    def make(ctx, _p, _tree):
+        from species import tube
 
-    def build(bm):
-        for s in (-1, 1):
-            tube(bm, [(s * x * ps.CM, y * ps.CM, z * ps.CM) for x, y, z, _ in path], [r * ps.CM for *_, r in path], n=6)
-    ctx.make("horns", build, lambda _c, _n: "horn_cream", ["Head"], sub=0, smooth=False)
+        def build(bm):
+            for s in (-1, 1):
+                tube(bm, [(s * x * ps.CM, y * ps.CM, z * ps.CM) for x, y, z, _ in path], [r * ps.CM for *_, r in path], n=6)
+        ctx.make("horns", build, lambda _c, _n: "horn_cream", ["Head"], sub=0, smooth=False)
+    return make
 
 
 def goat():
@@ -302,7 +304,9 @@ def goat():
     _, y, z = f(0, 25, -11)
     beard = [[(w, -y0, h), (0, -y0 + d, h), (-w, -y0, h), (0, -y0 - d, h)] for w, d, y0, h in ((2.4, 2.4, y, z + 2), (2.7, 2.6, y + 0.4, z - 3), (1.8, 2.0, y + 1.6, z - 9), (0.3, 0.3, y + 3.6, z - 16))]
     more = [
-        _horns, ears(ear, ["AP", "AP", "AP"]),
+        horns([(2.6, -58.8, 89, 2.1), (3.7, -60.6, 98, 2.9), (4.6, -59.5, 104, 2.6), (5.8, -56.5, 110, 2.4), (7.6, -52, 115, 2.1), (10, -46, 118.5, 1.8),
+               (12.8, -39.5, 120, 1.4), (15.6, -33, 119, 0.5)]),
+        ears(ear, ["AP", "AP", "AP"]),
         lids(f, eye, look, gaze, 12, "A", droop=0.55, dome=0.8),
         nostrils(f, (2.8, 29.0, -2.4), (0.8, 0.8, 0.6), [(-1.5, -0.9), (-0.9, 0.2), (0.4, 0.9), (1.5, 0.9), (1.2, 0.1), (0.0, -0.5)]),
         lofted("jaw", f, lip([(20, 2.6, -8, -11), (25.5, 3.0, -7.8, -11.8), (28.6, 2.2, -8, -11)]), "BB"),
@@ -310,3 +314,36 @@ def goat():
         seam("mouth", f, [([(2.4, 29.8, -7.9), (3.6, 27.2, -7.9), (3.9, 23, -7.6)], (1, 0.2, -0.1), 0.5), ([(0, 30.6, -3.4), (0, 30.2, -5.6), (0, 29.7, -8)], (0, 1, 0.1), 0.6)], "K")]
     return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="K", dome=0.8, iris="E", pupil=(0.78, 0.32), glint=0.22),
             "coat": ["AAAAAA", "ABAAAA", "ABAAAA", "ABAAAA", "ABAAAA", "BBBBBB", "BBBBBB"], "caps": "AB"}
+
+
+# ===== Cow (Holstein): a broad flat forehead under the poll, the eyes on planes that look out and forward, a deep round cheek and a wide soft muzzle ===========
+# measured on photographs of Holsteins, then drawn a quarter broader so it reads small: head to body 0.32 of the trunk's length; forehead 0.45-0.5 of the head's length;
+# muzzle 0.7 of the forehead; the eye 0.4 of the way from the poll to the nose; ear 0.75 of the forehead's width, held level under the horns; cheek 0.5 and muzzle 0.33
+# of the length deep; horns 0.3 of it; the face 45-50 degrees below the level.
+def cow():
+    f = Frame(-108, 139.5, 45, (0.90, 1.16, 1.0))
+    net = Net(f, [
+        [(0, -5, -7), (6, -4.5, -7.5), (11, -2, -10), (12.5, 4, -14.5), (13, 9, -19), (10.5, 14, -25), (0, 15, -26)],
+        [(0, -1.5, 1.5), (8, -1, 1.2), (15.5, 1.5, -3), (16.5, 6, -10), (16.5, 11, -18), (13, 17, -28), (0, 18, -29.5)],                  # the poll
+        [(0, 5.5, 3), (8, 5.5, 2.6), (18, 7.5, -1.6), (18, 10, -10), (17.5, 15, -19), (13, 22, -29), (0, 23, -30)],                       # the forehead
+        [(0, 13, 2.4), (8, 13, 2), (14.6, 13, 0), (18.2, 15, -8.6), (16.6, 20.5, -18), (12, 27.5, -27.5), (0, 28.5, -28)],                # the eyes, below here
+        [(0, 24, 0.8), (7.4, 24, 0.3), (11.6, 24, -2), (14.6, 26, -10), (13.8, 29.5, -16.5), (10, 34.5, -23.5), (0, 35, -24)],
+        [(0, 33, 0), (7.4, 33, -0.5), (12.2, 33, -3.8), (13.6, 35, -10.5), (13, 37, -16.5), (9.5, 39.5, -21), (0, 40, -21.5)],            # the bridge
+        [(0, 40, 1), (8.4, 39.6, 0.5), (14.6, 39.2, -3), (15.6, 40.8, -10.5), (14.2, 42.5, -17), (10.5, 43.5, -20.5), (0, 44, -20.5)],
+        [(0, 46, 0.4), (8, 45, -0.2), (14.4, 44.4, -4), (14.9, 46.4, -11), (13.2, 46.6, -16.4), (9.6, 46, -19.4), (0, 46, -19.4)],        # the nostrils, below here
+        [(0, 50.4, -3.6), (7.2, 50.4, -4.1), (11.4, 50.2, -6.8), (12, 49.8, -11.6), (10.8, 49.4, -15.6), (7.6, 48.8, -18), (0, 48.8, -18)]],
+        (4, -13, 18))
+    look, eye, gaze = (1.0, 0.1, 0.62), (15.6, 18.6, -5), (3.5, 3.5)
+    ear = [((9.5, -104.5, 129), (0, 0, 2.8), (0, 1.7, 0)), ((19.5, -103.5, 130.5), (0, -1.4, 6.0), (0, 2.8, 0.6)), ((27, -103, 129.5), (0.6, -1.4, 7.0), (0, 2.6, 0.6)),
+           ((34.5, -102.5, 126.5), (1.2, -1.0, 6.0), (0, 1.9, 0.3)), ((39.5, -102, 123.5), (0.6, -0.2, 2.4), (0, 0.8, 0))]
+    more = [
+        horns([(10, -104, 138, 4.0), (17, -104, 141, 3.8), (22.5, -106, 146, 2.9), (23.5, -108, 151.5, 1.7), (22.6, -109, 154.5, 0.5)]),
+        ears(ear, ["BE", "BE", "BE", "BB"]),
+        lids(f, eye, look, gaze, -4, "B", droop=0.6, dome=1.5),
+        nostrils(f, (10.5, 47.4, -3.6), (0.5, 0.58, 0.68), [(-2.9, -1.9), (-3.0, 0.3), (-1.5, 1.9), (0.9, 2.1), (2.5, 1.1), (2.2, -0.3), (-0.3, -1.2)]),
+        lofted("jaw", f, lip([(31, 8.5, -15, -23), (38.5, 11, -16.5, -24.6), (45, 10.6, -17.5, -24), (48.6, 7.6, -18, -22)]), "AAA"),
+        seam("mouth", f, [([(6, 48.2, -17.8), (11, 46.4, -18.2), (12.2, 42.5, -18), (12.2, 37, -18)], (1, 0.1, -0.2), 1.0)], "K"),
+        lofted("poll", f, [[(w, t, u), (0, t1, u + d), (-w, t, u), (0, t, low)] for w, t, t1, u, d, low in
+                           ((7, -6, -6, -1, 3.4, -5), (9.5, -2, -2, 1, 4.4, -4), (8.8, 2.4, 2.8, 2.6, 2.8, -2), (8.3, 5.2, 7.4, 3.3, 0.5, 0.5))], "BBB")]
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.5, rim_c="R", dome=1.4, iris="K", pupil=(0.0, 0.0), glint=0.36),
+            "coat": ["BBBBBB", "BBBBBB", "ABBBBB", "AAABBB", "AAAAAB", "AAAAAA", "PPPAAA", "PPPPAA"], "caps": "BP"}
