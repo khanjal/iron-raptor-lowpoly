@@ -1,6 +1,6 @@
 # The wider cast of insects and arachnids, batches 1 and 2 (issue #80, 2026-10-24)
 
-The list comes from the creatures of the game Grounded and Grounded 2 (see the comment on #80), as real species. Sixteen new creatures in `art/scripts/insects.py` (eight insects in batch 1, four beetle-like insects and four arachnids in batch 2), rigged and keyed by `insect_anim.py` like the others (head to -Y, feet on z = 0, built in millimetres):
+The list comes from the creatures of the game Grounded and Grounded 2 (see the comment on #80), as real species. Sixteen new creatures (redrawn since: see `insects.md`), listed by `art/scripts/insects.py` (eight insects in batch 1, four beetle-like insects and four arachnids in batch 2), rigged and keyed by `insect_anim.py` like the others (head to -Y, feet on z = 0, built in millimetres):
 
 | Model | Real size and anatomy | Parts and clips |
 |---|---|---|

@@ -216,11 +216,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 452,
+   "triangles": 430,
    "size": [
     0.011,
-    0.004,
-    0.009
+    0.005,
+    0.01
    ],
    "glb": "models/GN_JumpingSpider_01.glb",
    "thumb": "thumbs/GN_JumpingSpider_01.png",
@@ -245,6 +245,11 @@
      "part": "Abdomen",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Markings",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -264,11 +269,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 436,
+   "triangles": 610,
    "size": [
     0.04,
-    0.017,
-    0.027
+    0.018,
+    0.029
    ],
    "glb": "models/GN_OrbWeaver_01.glb",
    "thumb": "thumbs/GN_OrbWeaver_01.png",
@@ -306,10 +311,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 604,
+   "triangles": 698,
    "size": [
     0.034,
-    0.021,
+    0.023,
     0.055
    ],
    "glb": "models/GN_Scorpion_01.glb",
@@ -349,10 +354,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 364,
+   "triangles": 387,
    "size": [
     0.027,
-    0.008,
+    0.011,
     0.016
    ],
    "glb": "models/GN_Spider_01.glb",
@@ -391,11 +396,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 412,
+   "triangles": 634,
    "size": [
     0.044,
-    0.014,
-    0.034
+    0.013,
+    0.037
    ],
    "glb": "models/GN_WolfSpider_01.glb",
    "thumb": "thumbs/GN_WolfSpider_01.png",
@@ -415,6 +420,11 @@
      "part": "Abdomen",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -793,10 +803,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 368,
+   "triangles": 514,
    "size": [
-    0.006,
-    0.004,
+    0.01,
+    0.005,
     0.014
    ],
    "glb": "models/GN_Ant_01.glb",
@@ -834,10 +844,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 268,
+   "triangles": 342,
    "size": [
-    0.002,
-    0.002,
+    0.004,
+    0.003,
     0.005
    ],
    "glb": "models/GN_Aphid_01.glb",
@@ -883,10 +893,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 428,
+   "triangles": 612,
    "size": [
-    0.016,
-    0.012,
+    0.022,
+    0.009,
     0.016
    ],
    "glb": "models/GN_Honeybee_01.glb",
@@ -907,6 +917,11 @@
      "part": "Black",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Thorax fur",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -924,10 +939,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 372,
+   "triangles": 535,
    "size": [
-    0.02,
-    0.011,
+    0.027,
+    0.012,
     0.03
    ],
    "glb": "models/GN_Beetle_01.glb",
@@ -971,11 +986,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 468,
+   "triangles": 686,
    "size": [
     0.081,
-    0.025,
-    0.053
+    0.021,
+    0.047
    ],
    "glb": "models/GN_Butterfly_01.glb",
    "thumb": "thumbs/GN_Butterfly_01.png",
@@ -1025,10 +1040,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 684,
    "size": [
-    0.005,
-    0.006,
+    0.007,
+    0.009,
     0.036
    ],
    "glb": "models/GN_Caterpillar_01.glb",
@@ -1051,14 +1066,14 @@
      "hex": "#8DB752"
     },
     {
-     "part": "Paint yellow",
-     "swatch": 42,
-     "hex": "#E0B83A"
-    },
-    {
      "part": "Cloth red",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Paint yellow",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -1075,9 +1090,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 360,
+   "triangles": 494,
    "size": [
-    0.032,
+    0.037,
     0.009,
     0.055
    ],
@@ -1116,10 +1131,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 312,
+   "triangles": 566,
    "size": [
-    0.015,
-    0.013,
+    0.028,
+    0.019,
     0.038
    ],
    "glb": "models/GN_Cricket_01.glb",
@@ -1162,10 +1177,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 564,
+   "triangles": 666,
    "size": [
-    0.044,
-    0.012,
+    0.07,
+    0.014,
     0.061
    ],
    "glb": "models/GN_Dragonfly_01.glb",
@@ -1213,10 +1228,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 336,
+   "triangles": 480,
    "size": [
-    0.009,
-    0.003,
+    0.012,
+    0.004,
     0.022
    ],
    "glb": "models/GN_Earwig_01.glb",
@@ -1260,9 +1275,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 332,
+   "triangles": 462,
    "size": [
-    0.007,
+    0.008,
     0.004,
     0.013
    ],
@@ -1308,10 +1323,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 392,
+   "triangles": 442,
    "size": [
-    0.01,
-    0.005,
+    0.009,
+    0.004,
     0.007
    ],
    "glb": "models/GN_Housefly_01.glb",
@@ -1355,10 +1370,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 662,
    "size": [
-    0.017,
-    0.017,
+    0.022,
+    0.02,
     0.052
    ],
    "glb": "models/GN_Grasshopper_01.glb",
@@ -1407,10 +1422,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 922,
+   "triangles": 634,
    "size": [
-    0.011,
-    0.004,
+    0.012,
+    0.005,
     0.012
    ],
    "glb": "models/GN_Ladybug_01.glb",
@@ -1448,10 +1463,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 396,
+   "triangles": 464,
    "size": [
-    0.023,
-    0.018,
+    0.034,
+    0.035,
     0.062
    ],
    "glb": "models/GN_Mantis_01.glb",
@@ -1495,9 +1510,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 384,
+   "triangles": 440,
    "size": [
-    0.007,
+    0.008,
     0.004,
     0.008
    ],
@@ -1536,10 +1551,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 336,
+   "triangles": 662,
    "size": [
     0.048,
-    0.006,
+    0.007,
     0.028
    ],
    "glb": "models/GN_Moth_01.glb",
@@ -1557,14 +1572,14 @@
      "hex": "#7A7064"
     },
     {
-     "part": "Linen",
-     "swatch": 62,
-     "hex": "#E6DFCF"
-    },
-    {
      "part": "Wood grey",
      "swatch": 38,
      "hex": "#8B8578"
+    },
+    {
+     "part": "Linen",
+     "swatch": 62,
+     "hex": "#E6DFCF"
     }
    ]
   },
@@ -1582,10 +1597,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 348,
+   "triangles": 466,
    "size": [
-    0.032,
-    0.012,
+    0.029,
+    0.01,
     0.027
    ],
    "glb": "models/GN_Scarab_01.glb",
@@ -1624,10 +1639,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 530,
    "size": [
-    0.029,
-    0.012,
+    0.03,
+    0.009,
     0.043
    ],
    "glb": "models/GN_StagBeetle_01.glb",
@@ -1665,9 +1680,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 300,
+   "triangles": 390,
    "size": [
-    0.014,
+    0.019,
     0.006,
     0.02
    ],
@@ -1686,14 +1701,14 @@
      "hex": "#7A5A44"
     },
     {
-     "part": "Head and legs",
-     "swatch": 36,
-     "hex": "#4A3322"
-    },
-    {
      "part": "Pronotum",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Head and legs",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -1713,10 +1728,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 532,
+   "triangles": 608,
    "size": [
     0.023,
-    0.011,
+    0.009,
     0.021
    ],
    "glb": "models/GN_Wasp_01.glb",
@@ -1754,9 +1769,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 336,
+   "triangles": 390,
    "size": [
-    0.005,
+    0.007,
     0.004,
     0.011
    ],

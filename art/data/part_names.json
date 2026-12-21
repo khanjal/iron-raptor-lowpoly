@@ -483,13 +483,18 @@
  "GN_Scorpion_01": {
   "dark_brown": "Claws and stinger"
  },
+ "GN_Honeybee_01": {
+  "dark_brown": "Thorax fur"
+ },
  "GN_WolfSpider_01": {
+  "tan": "Stripes",
   "fabric_brown": "Abdomen"
  },
  "GN_OrbWeaver_01": {
   "fabric_brown": "Abdomen"
  },
  "GN_JumpingSpider_01": {
+  "paint_white": "Markings",
   "black": "Cephalothorax and eyes",
   "fabric_brown": "Abdomen"
  },
