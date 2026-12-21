@@ -114,6 +114,21 @@ The keels, set-in legs and bent hind legs above passed `check_shape`, and the do
 
 **Order.** One dog (the shepherd: the cleanest reference) and one deer (the buck) first, with the overlay and a sheet against the committed model each round; then the other dogs on the same builder.
 
+## Wild animals drawn again: the doe and the bear (trial, 2026-12-21)
+
+Drawn afresh in centimetres on `pet_shapes`' planes (`species_wild._doe`, `_bear`), from the top line and underline of PhyloPic side views (white-tailed doe `ccdfd1a8`, CC0; black bear `5a5dafa2`, CC0; viewed, not saved). The buck and the fawn still use the old tube deer.
+
+| Part (cm) | Doe | Bear | Attaches to |
+| --- | --- | --- | --- |
+| trunk and neck, one skin | withers 93, rump 96, 32 wide, neck 9-12 thick | hump 94, rump 90, 57 wide | the root; the skull sits over its first section |
+| head | 32 long, 14 wide, to 123 high | 31 long, 31 wide, to 89 high | first section of the skin, inside it |
+| ears | 20 long, out, up and back | 14 high, round | roots inside the crown |
+| legs (ten rings) | thin, cloven hooves, stifle and hock bent | thick, flat paws, three claws each | top ring inside the flank |
+| tail | a 27 flag | a 12 stub | first ring inside the rump |
+| eyes, nose, lip | dark eyes in a pale ring, black nose | small eyes, black nose, tan muzzle | on the head's planes |
+
+The bear's low hump over the shoulders was asked for; a real black bear has none (that is the grizzly), and one number in the hide and body rows levels it.
+
 ## Proportion table: the audit's ranges
 
 These are the ranges in `animal_proportions.RANGES` (the test checks that the script and this table agree). Every four-legged animal fails the audit outside them. The horse's depth and elbow ranges start at 0.48 and 0.47: the horseman's rule is that the girth is as deep as the leg is long from the elbow, so both are about half the height (the first estimate of 0.50 and 0.55 was too high). The wildlife's rows (#125) are estimates from wildlife references and photographs, like the dogs'; the fawn is checked against the deer's row. The breeds' rows (#125) are estimates from the American Kennel Club standards' heights and photographs, like the collie's; the stray is checked against the collie's row. The hen is a biped and has its own table below.

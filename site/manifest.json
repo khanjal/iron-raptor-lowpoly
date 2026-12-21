@@ -2492,11 +2492,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 736,
+   "triangles": 2028,
    "size": [
-    0.653,
-    0.989,
-    1.928
+    0.601,
+    0.99,
+    1.599
    ],
    "glb": "models/GN_Bear_faceted_01.glb",
    "thumb": "thumbs/GN_Bear_faceted_01.png",
@@ -2612,11 +2612,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 1684,
    "size": [
-    0.316,
-    1.425,
-    1.678
+    0.349,
+    1.364,
+    1.372
    ],
    "glb": "models/GN_DeerDoe_faceted_01.glb",
    "thumb": "thumbs/GN_DeerDoe_faceted_01.png",
@@ -2639,6 +2639,11 @@
      "part": "Belly, throat and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
