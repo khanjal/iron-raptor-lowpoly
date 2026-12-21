@@ -88,3 +88,7 @@ A budget is a ceiling, not a target: a simple shape stays under it. The insects 
 1. The order above, and whether any category should move up.
 2. Whether small props may grow this much. A scene has hundreds of them, so they matter more to speed than the animals do (#145).
 3. Whether the existing look may change for people who already use the models. The alternative is to publish the refresh as `_02` files beside the old ones, which doubles the library.
+
+## Food varieties (2026-12-21)
+
+Varieties are colour presets on one model where only the colour differs (grapes, icing, cereal flavours, apples, onions), and shown one at a time as options where a part differs (trial: donut topping, grape bunch, open or closed cereal box). New models, approved by the owner, once the existing foods are redrawn: filled donut, long john, twist, cruller, donut holes and a box of twelve; a bowl of cereal, loose cereal pieces and a cereal bag. Not approved yet: cut fruit, peppers, pineapple, croissant, bagel, muffin, cheese wheel, pizza slice, whole pizza, six-pack.
