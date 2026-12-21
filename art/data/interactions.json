@@ -94,7 +94,7 @@
     "Light_Flame": {
      "kind": "light",
      "position": [
-      0.0,
+      0.0087,
       0.0,
       0.209
      ],
@@ -274,7 +274,7 @@
      "position": [
       0.0,
       0.0,
-      -0.36
+      -0.384
      ],
      "colour": "warm",
      "range": 8,
@@ -1229,7 +1229,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.097,
+      0.0968,
       0.1464
      ],
      "colour": "cool",
@@ -1524,8 +1524,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.11,
-      0.326
+      -0.1,
+      0.273
      ],
      "colour": "cool",
      "range": 3,
@@ -1538,8 +1538,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.022,
-      0.188
+      0.02,
+      0.1365
      ],
      "event": "fan",
      "loop": true,
@@ -2143,9 +2143,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0445,
-      0.2596
+      -0.076,
+      -0.0888,
+      0.1401
      ],
      "event": "radio",
      "loop": true,
@@ -2155,9 +2155,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.12,
-      -0.1,
-      0.2596
+      0.14,
+      -0.098,
+      0.0779
      ],
      "controls": [
       "Audio"
@@ -2504,9 +2504,9 @@
     "Light_Screen": {
      "kind": "light",
      "position": [
-      -0.03,
-      -0.25,
-      0.462
+      -0.06,
+      -0.253,
+      0.5628
      ],
      "colour": "cool",
      "range": 4,
@@ -2518,9 +2518,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      -0.03,
-      -0.061,
-      0.42
+      0.198,
+      -0.2213,
+      0.4788
      ],
      "event": "tv",
      "loop": true,
@@ -2530,9 +2530,9 @@
     "Switch_Power": {
      "kind": "switch",
      "position": [
-      0.21,
-      -0.25,
-      0.126
+      0.198,
+      -0.253,
+      0.6804
      ],
      "controls": [
       "Screen",
@@ -2835,7 +2835,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.105,
+      -0.112,
       0.4975
      ],
      "colour": "cool",
@@ -2849,7 +2849,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0165,
+      0.0116,
       0.4975
      ],
      "event": "tv",
@@ -2861,7 +2861,7 @@
      "kind": "switch",
      "position": [
       0.64,
-      -0.105,
+      -0.112,
       0.0498
      ],
      "controls": [

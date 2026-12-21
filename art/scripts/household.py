@@ -20,6 +20,7 @@ import props_lib
 for _m in (common, props_lib):
     importlib.reload(_m)
 Prop = props_lib.Prop
+from decor_shapes import blob, tube  # noqa: E402
 
 PIECES = {}
 
@@ -849,8 +850,25 @@ def blanket():
 
 @piece("soft", "Cushion")
 def cushion():
+    """A scatter cushion: pinched corners, pulled-in sides, a puffed buttoned middle, cream piping."""
     p = Prop("GH_Cushion_01")
-    p.box("fabric_mustard", (0, 0, 0.09), (0.4, 0.4, 0.14), taper=0.8, rot=(0, 0, 0))
+    cover, trim = "fabric_mustard", "horn_cream"
+    n, half, mid = 8, 0.194, 0.076
+
+    def point(i, j, side):
+        u, v = math.sin(math.pi / 2 * (2 * i / n - 1)), math.sin(math.pi / 2 * (2 * j / n - 1))    # closer rows at the edges: a round shoulder
+        x = half * u * (1 - 0.110 * (1 - v * v))
+        y = half * v * (1 - 0.110 * (1 - u * u))
+        puff = max((1 - u * u) * (1 - v * v), 0.0) ** 0.42
+        dent = 0.016 if (i, j) == (n // 2, n // 2) else 0.0
+        return (x, y, mid + side * (0.086 if side > 0 else 0.056) * puff - (dent if side > 0 else 0.0))
+
+    for side in (1, -1):
+        p.quads(cover, [[point(i, j, side) for i in range(n + 1)] for j in range(n + 1)], facing=(0, 0, side))
+    edge = [point(i, 0, 1) for i in range(n)] + [point(n, j, 1) for j in range(n)]
+    edge += [point(n - i, n, 1) for i in range(n)] + [point(0, n - j, 1) for j in range(n + 1)]
+    tube(p, trim, edge, 0.0058, n=4, cap=False)
+    blob(p, trim, (0, 0, 0.146), (0.022, 0.022, 0.010), n=8, rings=1)
     return p
 
 

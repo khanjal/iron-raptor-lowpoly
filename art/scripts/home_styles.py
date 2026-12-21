@@ -30,6 +30,8 @@ import household
 import decor
 for _m in (common, props_lib, household, decor):
     importlib.reload(_m)
+from mathutils import Vector
+from decor_shapes import *  # noqa: E402,F403  NOSONAR: the shapes and colour names the decor pieces share
 Prop = props_lib.Prop
 
 THEMES = {
@@ -168,12 +170,25 @@ def bed_double_modern():
 
 @variant("TV_Flat", "Modern")
 def tv_modern():
+    """A wide thin screen on a splayed foot over a long low unit: two doors, an open shelf with a console."""
     p = Prop("GD_TV_Flat_Modern_01")
-    p.box("black", (0, 0, 0.62), (1.3, 0.04, 0.75))
-    p.box("screen", (0, -0.022, 0.62), (1.28, 0.01, 0.73))
-    p.box("wood_light", (0, 0.1, 0.18), (1.6, 0.4, 0.36))                      # the media unit
-    p.box("black", (0, -0.1, 0.18), (1.5, 0.01, 0.2))
-    p.box("black", (0, 0.1, 0.38), (0.4, 0.14, 0.03))
+    slab(p, "black", (0, 0.625), (1.30, 0.74), 0.014, -0.022, 0.020, 0.006)
+    prism(p, "screen", turned(0, 0.630, 1.262, 0.700), -0.026, -0.018)
+    block(p, "black", (0, 0.045), (0.09, 0.05), 0.012, 0.355, 0.300 + 0.160)
+    for sx in (-1, 1):
+        flat(p, "black", [(sx * 0.02, 0.030), (sx * 0.02, 0.075), (sx * 0.30, -0.040), (sx * 0.30, -0.070)], 0.359, 0.374)
+    block(p, "wood_light", (0, 0.10), (1.60, 0.40), 0.020, 0.095, 0.125)
+    block(p, "wood_light", (0, 0.10), (1.60, 0.40), 0.020, 0.330, 0.360)
+    p.box("wood_light", (0, 0.28, 0.228), (1.50, 0.03, 0.210))
+    for x in (-0.535, 0.535):
+        block(p, "wood_light", (x, 0.090), (0.530, 0.370), 0.012, 0.118, 0.337)
+        slab(p, "wood_light", (x, 0.228), (0.470, 0.180), 0.010, -0.105, -0.092, 0.005)
+        p.box("black", (x, -0.108, 0.290), (0.16, 0.008, 0.016))
+    p.box("black", (-0.16, 0.06, 0.160), (0.34, 0.24, 0.070))
+    p.box("black", (0.20, 0.06, 0.150), (0.12, 0.20, 0.050))
+    for x in (-0.73, 0.73):
+        for y in (-0.050, 0.250):
+            post(p, "black", (x * 1.03, y, 0.0), (x, y, 0.100), 0.013, 0.024)
     return p
 
 
@@ -412,11 +427,25 @@ def floor_lamp_retro():                                                        #
 
 
 @variant("TableLamp", "Retro")
-def table_lamp_retro():                                                        # a ceramic gourd lamp
+def table_lamp_retro():
     p = Prop("GD_TableLamp_Retro_01")
-    p.cyl("tractor_green", (0, 0, 0.12), 0.1, 0.24, n=8, top_radius=0.06)
-    p.cyl("rust_dark", (0, 0, 0.02), 0.09, 0.04, n=8)
-    p.cyl("paint_yellow", (0, 0, 0.34), 0.17, 0.22, n=8, top_radius=0.12)
+    green = "tractor_green"
+    lathe(p, TRIM, [(0, 0.088), (0.016, 0.092), (0.026, 0.078)], n=12)
+    gourd = [(0.022, 0.060), (0.050, 0.100), (0.092, 0.104), (0.140, 0.062), (0.178, 0.030), (0.212, 0.026), (0.232, 0.036)]
+    lathe(p, green, gourd, n=10)
+    lathe(p, TRIM, [(0.228, 0.018), (0.300, 0.012), (0.415, 0.008)], n=8)
+
+    def band(colour, rings, thick):
+        p.quads(colour, [common.ring_z(z, 0, 0, r, r, n=12) for z, r in rings], thick=thick, wrap=True, away_from=(0, 0, 0.34))
+
+    band(YELLOW, [(0.250, 0.166), (0.440, 0.114)], 0.005)
+    band(TRIM, [(0.248, 0.170), (0.266, 0.1652)], 0.012)
+    band(TRIM, [(0.424, 0.1218), (0.442, 0.117)], 0.012)
+    blob(p, SHADE, (0, 0, 0.350), (0.034, 0.034, 0.042))
+    for k in range(3):
+        a = radians(90 + 120 * k)
+        tube(p, TRIM, [(0, 0, 0.408), (0.114 * cos(a), 0.114 * sin(a), 0.433)], 0.003, n=4)
+    lathe(p, TRIM, [(0.412, 0.006), (0.437, 0.012), (0.450, 0.003)], n=6)
     return p
 
 
@@ -450,15 +479,31 @@ def stove_retro():
 
 
 @variant("Clock_Wall", "Retro")
-def clock_retro():                                                             # a sunburst clock
+def clock_retro():
     p = Prop("GD_Clock_Wall_Retro_01")
-    p.cyl("copper", (0, 0, 0), 0.1, 0.03, n=12, axis="y")
-    p.cyl("paint_white", (0, -0.017, 0), 0.085, 0.006, n=12, axis="y")
     for k in range(12):
-        a = k * 30
-        p.box("paint_yellow", (0.19 * math.sin(math.radians(a)), 0.0, 0.19 * math.cos(math.radians(a))), (0.025, 0.012, 0.18), rot=(0, a, 0), taper=0.5)
-    p.box("black", (0, -0.025, 0.035), (0.01, 0.004, 0.07))
-    p.box("black", (0.03, -0.025, 0.0), (0.06, 0.004, 0.01))
+        a = radians(30 * k)
+        reach, wide = (0.280, 0.026) if k % 3 == 0 else (0.215, 0.015)
+        d = Vector((cos(a), sin(a)))
+        side = Vector((-d.y, d.x))
+        pts = [d * 0.100 + side * 0.007, d * 0.100 - side * 0.007, d * (reach - 0.060) - side * wide,
+               d * reach, d * (reach - 0.060) + side * wide]
+        prism(p, YELLOW, [(v.x, v.y) for v in pts], -0.008, 0.008)
+    def disc(colour, rings):
+        p.loft_rings(colour, [common.ring_y(y, 0, 0, r, r, n=16, p=2.0) for y, r in rings])
+
+    disc(COPPER, [(0.015, 0.118), (-0.012, 0.124), (-0.021, 0.108)])
+    disc(WHITE, [(-0.010, 0.100), (-0.024, 0.096)])
+    for k in range(12):
+        a = radians(30 * k)
+        long = 0.022 if k % 3 == 0 else 0.011
+        r = 0.086 - long / 2
+        p.box(BLACK, (r * cos(a), -0.0243, r * sin(a)), (long, 0.0026, 0.007), rot=(0, -30 * k, 0))
+    for colour, deg, length, width, y in ((BLACK, 150, 0.052, 0.013, -0.0250), (BLACK, 60, 0.074, 0.008, -0.0265)):
+        a = radians(deg)
+        mid = length / 2 - 0.006
+        p.box(colour, (mid * cos(a), y, mid * sin(a)), (length, 0.003, width), rot=(0, -deg, 0))
+    p.cyl(COPPER, (0, -0.0270, 0), 0.012, 0.006, n=8, axis="y")
     return p
 
 

@@ -18,18 +18,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import props_lib
+import decor_shapes
+import decor_lamps
+import decor_electronics
+import decor_wall
+import decor_things
 for _m in (common, props_lib):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
-PIECES = {}
-
-
-def piece(group, name):
-    def deco(fn):
-        PIECES[name] = (fn, group)
-        return fn
-    return deco
+for _m in (decor_shapes, decor_lamps, decor_electronics, decor_wall, decor_things):
+    importlib.reload(_m)                        # decor_shapes first: it empties the registry the others fill again
+PIECES, piece = decor_shapes.PIECES, decor_shapes.piece
 
 
 # ===== Lamps (GL-06, GL-07, GL-09) =============================================================================
@@ -78,19 +78,6 @@ def fluorescent():                         # a ceiling fixture, origin at the ce
     return p
 
 
-@piece("lamps", "Chandelier")
-def chandelier():
-    p = Prop("GD_Chandelier_01")
-    p.cyl("black", (0, 0, -0.25), 0.01, 0.5, n=4)
-    p.cyl("copper", (0, 0, -0.55), 0.05, 0.1, n=6)
-    for a in range(6):
-        x, y = 0.3 * math.cos(math.radians(a * 60)), 0.3 * math.sin(math.radians(a * 60))
-        p.box("copper", (x / 2, y / 2, -0.58), (0.3, 0.02, 0.02), rot=(0, 0, a * 60))
-        p.cyl("paint_white", (x, y, -0.55), 0.015, 0.1, n=4)
-        p.cyl("glow_cyan", (x, y, -0.49), 0.015, 0.03, n=4)
-    return p
-
-
 @piece("lamps", "KeroseneLamp")
 def kerosene_lamp():
     p = Prop("GD_KeroseneLamp_01")
@@ -99,15 +86,6 @@ def kerosene_lamp():
     p.cyl("glow_cyan", (0, 0, 0.16), 0.02, 0.08, n=6)
     p.cyl("copper", (0, 0, 0.27), 0.03, 0.03, n=6)
     p.box("copper", (0, 0, 0.32), (0.01, 0.1, 0.06), rot=(0, 90, 0))
-    return p
-
-
-@piece("lamps", "Candle")
-def candle():
-    p = Prop("GD_Candle_01")
-    p.cyl("copper", (0, 0, 0.01), 0.05, 0.02, n=8)
-    p.cyl("paint_white", (0, 0, 0.1), 0.02, 0.16, n=6)
-    p.cyl("paint_yellow", (0, 0, 0.2), 0.012, 0.04, n=4, top_radius=0.002)
     return p
 
 
@@ -123,17 +101,6 @@ def neon_sign():
 
 
 # ===== Electronics (GE-) =======================================================================================
-@piece("electronics", "TV_CRT")
-def tv_crt():
-    p = Prop("GD_TV_CRT_01")
-    p.box("wood_dark", (0, 0, 0.2), (0.6, 0.5, 0.4))                                  # a little cabinet under it
-    p.box("fabric_grey", (0, 0.0, 0.62), (0.56, 0.46, 0.44), taper=0.9)
-    p.box("screen", (-0.04, -0.235, 0.62), (0.4, 0.02, 0.32))
-    p.box("black", (0.22, -0.235, 0.62), (0.07, 0.02, 0.3))
-    p.box("metal_dark", (0, 0.28, 0.62), (0.3, 0.2, 0.3), taper=0.5)
-    return p
-
-
 @piece("electronics", "TV_Flat")
 def tv_flat():
     p = Prop("GD_TV_Flat_01")
@@ -141,18 +108,6 @@ def tv_flat():
     p.box("screen", (0, -0.026, 0.5), (0.9, 0.01, 0.52))
     p.box("black", (0, 0.04, 0.03), (0.35, 0.18, 0.04))
     p.box("black", (0, 0.04, 0.12), (0.06, 0.04, 0.2))
-    return p
-
-
-@piece("electronics", "Radio_Retro")
-def radio_retro():
-    p = Prop("GD_Radio_Retro_01")
-    p.box("wood_light", (0, 0, 0.14), (0.4, 0.17, 0.28))
-    p.box("lamp_shade", (-0.06, -0.09, 0.15), (0.18, 0.01, 0.12))
-    p.cyl("black", (0.12, -0.09, 0.18), 0.025, 0.02, n=6, axis="y")
-    p.cyl("black", (0.12, -0.09, 0.1), 0.025, 0.02, n=6, axis="y")
-    p.cyl("black", (-0.06, -0.09, 0.07), 0.025, 0.02, n=6, axis="y")
-    p.box("metal_galv", (0.1, 0.0, 0.4), (0.01, 0.01, 0.25), rot=(0, 20, 0))
     return p
 
 
@@ -213,15 +168,6 @@ def light_switch():
     return p
 
 
-@piece("electronics", "Monitor")
-def monitor():
-    p = Prop("GD_Monitor_01")
-    p.box("fabric_grey", (0, 0.0, 0.32), (0.46, 0.18, 0.38), taper=0.95)
-    p.box("screen", (0, -0.092, 0.32), (0.38, 0.01, 0.3))
-    p.box("fabric_grey", (0, 0.0, 0.07), (0.26, 0.22, 0.04))
-    return p
-
-
 @piece("electronics", "Keyboard")
 def keyboard():
     p = Prop("GD_Keyboard_01")
@@ -240,15 +186,6 @@ def computer_tower():
     return p
 
 
-@piece("electronics", "Laptop")
-def laptop():
-    p = Prop("GD_Laptop_01")
-    p.box("fabric_grey", (0, 0, 0.01), (0.34, 0.24, 0.02))
-    p.box("fabric_grey", (0, 0.12, 0.13), (0.34, 0.015, 0.23), rot=(-12, 0, 0))
-    p.box("screen", (0, 0.108, 0.13), (0.3, 0.005, 0.2), rot=(-12, 0, 0))
-    return p
-
-
 @piece("electronics", "Intercom")
 def intercom():
     p = Prop("GD_Intercom_01")
@@ -262,15 +199,6 @@ def intercom():
 def _frame(p, w, h, picture="paper"):
     p.box("wood_dark", (0, 0, 0), (w, 0.03, h))
     p.box(picture, (0, -0.016, 0), (w - 0.06, 0.005, h - 0.06))
-
-
-@piece("walldecor", "Frame_Landscape")
-def frame_landscape():
-    p = Prop("GD_Frame_Landscape_01")
-    _frame(p, 0.6, 0.45, "tile_blue")
-    p.box("grass", (0, -0.019, -0.1), (0.54, 0.004, 0.14))
-    p.box("paint_yellow", (0.15, -0.019, 0.08), (0.06, 0.004, 0.06))
-    return p
 
 
 @piece("walldecor", "Frame_Portrait")
@@ -437,16 +365,6 @@ def cactus():
     return p
 
 
-@piece("plants", "VaseFlowers")
-def vase_flowers():
-    p = Prop("GD_VaseFlowers_01")
-    p.cyl("clear_glass", (0, 0, 0.1), 0.06, 0.2, n=8, top_radius=0.045)
-    for k, (x, y, c) in enumerate(((0, 0, "cloth_red"), (0.04, 0.02, "paint_yellow"), (-0.04, 0.02, "fabric_pink"), (0.0, -0.05, "paint_white"))):
-        p.cyl("plant_green", (x, y, 0.3), 0.004, 0.2, n=3)
-        p.box(c, (x, y, 0.41 + (k % 2) * 0.03), (0.06, 0.06, 0.04))
-    return p
-
-
 @piece("plants", "HangingPlant")
 def hanging_plant():
     p = Prop("GD_HangingPlant_01")
@@ -458,19 +376,6 @@ def hanging_plant():
 
 
 # ===== Toys (GT-07) ============================================================================================
-@piece("toys", "TeddyBear")
-def teddy():
-    p = Prop("GD_TeddyBear_01")
-    p.box("teddy", (0, 0, 0.14), (0.16, 0.12, 0.18))
-    p.box("teddy", (0, 0, 0.29), (0.12, 0.11, 0.11))
-    for s in (-1, 1):
-        p.box("teddy", (s * 0.07, 0, 0.35), (0.04, 0.04, 0.04))
-        p.box("teddy", (s * 0.11, 0, 0.16), (0.05, 0.06, 0.13))
-        p.box("teddy", (s * 0.045, -0.02, 0.04), (0.06, 0.08, 0.08))
-    p.box("black", (0, -0.06, 0.29), (0.03, 0.02, 0.025))
-    return p
-
-
 @piece("toys", "Doll")
 def doll():
     p = Prop("GD_Doll_01")
@@ -480,17 +385,6 @@ def doll():
     for s in (-1, 1):
         p.box("skin", (s * 0.075, 0, 0.17), (0.03, 0.03, 0.12))
         p.box("skin", (s * 0.03, 0, 0.01), (0.03, 0.03, 0.06))
-    return p
-
-
-@piece("toys", "ToyTruck")
-def toy_truck():
-    p = Prop("GD_ToyTruck_01")
-    p.box("paint_yellow", (0, 0.04, 0.07), (0.1, 0.18, 0.08))
-    p.box("cloth_red", (0, -0.07, 0.09), (0.1, 0.08, 0.12))
-    for sx in (-1, 1):
-        for y in (-0.07, 0.08):
-            p.cyl("rubber", (sx * 0.055, y, 0.025), 0.025, 0.02, n=6, axis="x")
     return p
 
 
@@ -684,17 +578,6 @@ def lunchbox():
     p.box("metal_galv", (0, 0, 0.09), (0.25, 0.1, 0.18))
     p.box("cloth_red", (0, 0, 0.2), (0.25, 0.1, 0.04), taper=0.85)
     p.box("metal_dark", (0, 0, 0.23), (0.14, 0.02, 0.02))
-    return p
-
-
-@piece("clutter", "Suitcase")
-def suitcase():
-    p = Prop("GD_Suitcase_01")
-    p.box("fabric_brown", (0, 0, 0.25), (0.6, 0.22, 0.5))
-    p.box("metal_dark", (0, -0.115, 0.4), (0.4, 0.01, 0.02))
-    for s in (-1, 1):
-        p.box("metal_galv", (s * 0.12, -0.115, 0.5), (0.04, 0.02, 0.02))
-    p.box("black", (0, 0, 0.54), (0.16, 0.03, 0.05))
     return p
 
 

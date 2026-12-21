@@ -179,7 +179,7 @@
   "$main": "Casing"
  },
  "GD_Suitcase_01": {
-  "$main": "Case"
+  "dark_brown": "Straps and corners"
  },
  "GD_TrashCan_01": {
   "$main": "Bin"
@@ -212,13 +212,13 @@
   "$main": "Fabric"
  },
  "GH_Cushion_01": {
-  "$main": "Cover"
+  "horn_cream": "Piping"
  },
  "GH_Pillow_01": {
   "$main": "Pillowcase"
  },
  "GD_TeddyBear_01": {
-  "$main": "Fur"
+  "horn_cream": "Muzzle, belly and paws"
  },
  "GH_Toilet_01": {
   "$main": "Porcelain"
@@ -713,5 +713,57 @@
  "GN_TurkeyHen_faceted_01": {
   "tan": "Tail band",
   "pink": "Legs"
+ },
+ "GD_ToyTruck_01": {
+  "cloth_red": "Cab",
+  "rubber": "Wheels and chassis",
+  "glass": "Windows"
+ },
+ "GD_Chandelier_01": {
+  "paint_white": "Candles",
+  "black": "Chain"
+ },
+ "GD_TableLamp_Retro_01": {
+  "tractor_green": "Base",
+  "rust_dark": "Trim and neck"
+ },
+ "GD_Candle_01": {
+  "paint_white": "Wax"
+ },
+ "GD_TV_CRT_01": {
+  "fabric_grey": "Set",
+  "metal_dark": "Knobs and bezel",
+  "screen": "Screen"
+ },
+ "GD_Radio_Retro_01": {
+  "lamp_shade": "Grille and dial",
+  "black": "Knobs and handle",
+  "copper": "Dial rim",
+  "wood_dark": "Grille slats"
+ },
+ "GD_Clock_Wall_Retro_01": {
+  "copper": "Rim",
+  "paint_white": "Face"
+ },
+ "GD_VaseFlowers_01": {
+  "cloth_red": "Tulips",
+  "fabric_pink": "Pompom",
+  "paint_white": "Daisies"
+ },
+ "GD_Frame_Landscape_01": {
+  "tile_blue": "Sky",
+  "grass": "Far hill",
+  "pine": "Near hill"
+ },
+ "GD_TV_Flat_Modern_01": {
+  "black": "Case and legs",
+  "screen": "Screen"
+ },
+ "GD_Monitor_01": {
+  "screen": "Screen"
+ },
+ "GD_Laptop_01": {
+  "screen": "Screen",
+  "black": "Keys"
  }
 }

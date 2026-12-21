@@ -6488,11 +6488,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 600,
    "size": [
     0.6,
-    0.565,
-    0.235
+    0.564,
+    0.238
    ],
    "glb": "models/GD_Suitcase_01.glb",
    "thumb": "thumbs/GD_Suitcase_01.png",
@@ -6501,9 +6501,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Case",
+     "part": "Main",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Straps and corners",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -6865,7 +6870,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 592,
    "size": [
     0.34,
     0.244,
@@ -6888,6 +6893,11 @@
      "part": "Screen",
      "swatch": 61,
      "hex": "#1E2A33"
+    },
+    {
+     "part": "Keys",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -6974,11 +6984,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 360,
    "size": [
     0.46,
-    0.46,
-    0.22
+    0.455,
+    0.2
    ],
    "glb": "models/GD_Monitor_01.glb",
    "thumb": "thumbs/GD_Monitor_01.png",
@@ -7125,11 +7135,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 646,
    "size": [
     0.4,
     0.519,
-    0.185
+    0.183
    ],
    "glb": "models/GD_Radio_Retro_01.glb",
    "thumb": "thumbs/GD_Radio_Retro_01.png",
@@ -7144,14 +7154,24 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Lamp shade",
+     "part": "Grille and dial",
      "swatch": 73,
      "hex": "#E8D9A0"
     },
     {
-     "part": "Black",
+     "part": "Knobs and handle",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Dial rim",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Grille slats",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -7250,11 +7270,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 912,
    "size": [
     1.6,
     0.995,
-    0.405
+    0.412
    ],
    "glb": "models/GD_TV_Flat_Modern_01.glb",
    "thumb": "thumbs/GD_TV_Flat_Modern_01.png",
@@ -7270,7 +7290,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Black",
+     "part": "Case and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -7293,11 +7313,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 948,
    "size": [
     0.6,
     0.84,
-    0.63
+    0.633
    ],
    "glb": "models/GD_TV_CRT_01.glb",
    "thumb": "thumbs/GD_TV_CRT_01.png",
@@ -7313,12 +7333,12 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Fabric grey",
+     "part": "Set",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Metal dark",
+     "part": "Knobs and bezel",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -7485,11 +7505,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 448,
    "size": [
-    0.1,
+    0.103,
     0.22,
-    0.1
+    0.082
    ],
    "glb": "models/GD_Candle_01.glb",
    "thumb": "thumbs/GD_Candle_01.png",
@@ -7505,14 +7525,9 @@
      "hex": "#B06A3B"
     },
     {
-     "part": "Paint white",
+     "part": "Wax",
      "swatch": 6,
      "hex": "#E6E2D6"
-    },
-    {
-     "part": "Paint yellow",
-     "swatch": 42,
-     "hex": "#E0B83A"
     }
    ]
   },
@@ -7567,11 +7582,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 242,
+   "triangles": 972,
    "size": [
-    0.63,
+    0.634,
     0.6,
-    0.55
+    0.549
    ],
    "glb": "models/GD_Chandelier_01.glb",
    "thumb": "thumbs/GD_Chandelier_01.png",
@@ -7587,12 +7602,12 @@
      "hex": "#B06A3B"
     },
     {
-     "part": "Paint white",
+     "part": "Candles",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
+     "part": "Chain",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -7755,7 +7770,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 680,
    "size": [
     0.34,
     0.45,
@@ -7775,14 +7790,14 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Tractor green",
-     "swatch": 39,
-     "hex": "#3F7D3A"
-    },
-    {
-     "part": "Rust dark",
+     "part": "Trim and neck",
      "swatch": 47,
      "hex": "#6B3A28"
+    },
+    {
+     "part": "Base",
+     "swatch": 39,
+     "hex": "#3F7D3A"
     }
    ]
   },
@@ -8121,11 +8136,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 670,
    "size": [
-    0.14,
+    0.138,
     0.46,
-    0.14
+    0.142
    ],
    "glb": "models/GD_VaseFlowers_01.glb",
    "thumb": "thumbs/GD_VaseFlowers_01.png",
@@ -8135,28 +8150,23 @@
    "paintable": [
     {
      "part": "Main",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Tulips",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Paint yellow",
-     "swatch": 42,
-     "hex": "#E0B83A"
-    },
-    {
-     "part": "Fabric pink",
-     "swatch": 66,
-     "hex": "#D9A0A8"
-    },
-    {
-     "part": "Paint white",
+     "part": "Daisies",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Plant green",
-     "swatch": 78,
-     "hex": "#3F7A3A"
+     "part": "Pompom",
+     "swatch": 66,
+     "hex": "#D9A0A8"
     }
    ]
   },
@@ -8272,11 +8282,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 12,
+   "triangles": 556,
    "size": [
-    0.4,
-    0.14,
-    0.4
+    0.398,
+    0.137,
+    0.398
    ],
    "glb": "models/GH_Cushion_01.glb",
    "thumb": "thumbs/GH_Cushion_01.png",
@@ -8285,9 +8295,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Cover",
+     "part": "Main",
      "swatch": 57,
      "hex": "#C9A43A"
+    },
+    {
+     "part": "Piping",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     }
    ]
   },
@@ -8529,11 +8544,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 980,
    "size": [
-    0.27,
+    0.247,
     0.37,
-    0.13
+    0.141
    ],
    "glb": "models/GD_TeddyBear_01.glb",
    "thumb": "thumbs/GD_TeddyBear_01.png",
@@ -8542,9 +8557,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Fur",
+     "part": "Main",
      "swatch": 80,
      "hex": "#A9784A"
+    },
+    {
+     "part": "Muzzle, belly and paws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     }
    ]
   },
@@ -8608,11 +8628,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 104,
+   "triangles": 564,
    "size": [
-    0.13,
-    0.147,
-    0.24
+    0.136,
+    0.145,
+    0.241
    ],
    "glb": "models/GD_ToyTruck_01.glb",
    "thumb": "thumbs/GD_ToyTruck_01.png",
@@ -8626,14 +8646,19 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Cloth red",
+     "part": "Wheels and chassis",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Cab",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Windows",
+     "swatch": 41,
+     "hex": "#9FC8D8"
     }
    ]
   },
@@ -8742,11 +8767,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 256,
+   "triangles": 540,
    "size": [
     0.56,
     0.56,
-    0.042
+    0.045
    ],
    "glb": "models/GD_Clock_Wall_Retro_01.glb",
    "thumb": "thumbs/GD_Clock_Wall_Retro_01.png",
@@ -8760,12 +8785,12 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Copper",
+     "part": "Rim",
      "swatch": 70,
      "hex": "#B06A3B"
     },
     {
-     "part": "Paint white",
+     "part": "Face",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -8827,7 +8852,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 138,
    "size": [
     0.6,
     0.45,
@@ -8848,14 +8873,19 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Tile blue",
+     "part": "Sky",
      "swatch": 71,
      "hex": "#7FB3C8"
     },
     {
-     "part": "Grass",
+     "part": "Far hill",
      "swatch": 8,
      "hex": "#5E8C4A"
+    },
+    {
+     "part": "Near hill",
+     "swatch": 52,
+     "hex": "#2F5A3A"
     }
    ]
   },
