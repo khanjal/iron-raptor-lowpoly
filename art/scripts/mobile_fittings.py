@@ -8,7 +8,7 @@ Parts (size in m, what each sits on):
   louver        frame 0.05, six glass slats on thin level bars, in the reveal
   coach lamp    0.14 x 0.14 x 0.28 on a back plate, 1.9 over the floor, beside each outside door
   conditioner   0.60 x 0.40, 0.35 out and 0.12 in, in the lower half of a window, a filler beside it, two brackets to the wall
-  meter         0.30 x 0.45 with a pipe up to the eave, on an end wall
+  meter         0.30 x 0.45 with a pipe on two straps up to a weatherhead with three wire ends, on an end wall
   door awning   1.9 x 1.2, a sheet with a rolled edge on two braces, under the roof's edge
   patio awning  6.0 x 2.8, ribbed, scalloped, from 3.44 at the wall to 3.05, on three thin posts on pads
 """
@@ -135,11 +135,18 @@ def conditioner(body, loc, width, depth, colours):
 
 
 def meter(body, face, u, z, colours):
-    """The meter box with its dial, its foot at z[0], and the pipe from it up to z[1]."""
+    """The meter box with its dial, its foot at z[0], and the pipe from it on two straps up to a weatherhead under z[1]: a hood bent out from the
+    wall, with the ends of three wires hanging from its mouth."""
     low, top = z
     face.box(body, (u - 0.15, u + 0.15), (-hp.SINK, 0.11), (low, low + 0.45), colours["meter"])
     face.box(body, (u - 0.08, u + 0.08), (0.108, 0.135), (low + 0.2, low + 0.36), colours[K_HARDWARE])
-    face.box(body, (u - 0.025, u + 0.025), (0.03, 0.08), (low + 0.448, top), colours[K_PIPE])
+    face.box(body, (u - 0.025, u + 0.025), (0.03, 0.08), (low + 0.448, top - 0.2), colours[K_PIPE])
+    for strap in (low + 0.75, top - 0.4):
+        face.box(body, (u - 0.055, u + 0.055), (-hp.SINK, 0.086), (strap, strap + 0.03), colours[K_HARDWARE])
+    hood = [(0.015, top - 0.22), (0.1, top - 0.22), (0.2, top - 0.17), (0.2, top - 0.12), (0.11, top - 0.06), (0.03, top - 0.06), (0.015, top - 0.09)]
+    hp.solid(body, [[face.at(u + a, b, h) for b, h in hood] for a in (-0.055, 0.055)], colours[K_HARDWARE])
+    for a in (-0.03, 0.0, 0.03):
+        hc.bar(body, face.at(u + a, 0.165, top - 0.17), face.at(u + a, 0.2, top - 0.3), colours["tyre"], 0.012)
 
 
 def door_awning(body, face, u, floor, colours):

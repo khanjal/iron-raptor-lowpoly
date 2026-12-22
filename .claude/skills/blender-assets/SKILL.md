@@ -192,6 +192,10 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 82. **A brace ends on a timber.** Both ends of every brace, rail and stringer lie in a post, beam or pad, and a post's pad does not stand in the way of the stair's foot (`tests/test_camp_lookout.py`).
 83. **What is shut looks shut from below too.** A hatch in a deck that does not open has boards, battens and a frame on its underside; a dark square there reads as a hole.
 84. **A cut for a moving part's swing stays inside the skin, and a dark patch reads as a hole.** The trough a saucer's ramp rolls in broke through its pod's chamfered foot, and the lit room showed from below; flat black lens marks on the belly read as openings. Look from below and all round with every part in and out (`test_the_saucers_pod_is_not_cut_open_from_below` in `tests/test_ship_shut.py`).
+92. **Clear ways are measured with the doors open, and exactly.** An open outside door leaf stood 0.89 m from a wall in a mobile home whose hall and doorways were all wide enough. Measure in the built model, every leaf open; a walker on a 0.1 m grid is too coarse to judge a width near its own (`tests/mobile_checks.py`).
+93. **Boards of two open rooms meet.** Where one room opens into the next without a wall, the baseboard of the wall they share runs through; a wall that ends there from the other side does not break it (`house_trim._corner`).
+94. **A door sill is not the siding.** The bottom of an outside doorway gets a threshold in metal, stone or wood; the wall's own color there shows as a painted stripe in the floor.
+95. **Nothing stands before steps.** Awning and porch posts, lamps and windows keep clear of the way up to a door and of its trim.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

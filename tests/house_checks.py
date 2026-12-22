@@ -79,7 +79,7 @@ HOUSES = {
         "stair": {"x": (-1.1, 1.1), "y": (-2.2, 0.7), "z": (0.45, 3.25)},
         "corners": [((x, way * 4.73, 5.89), (0.0, -way, 0.0)) for x in (-6.2, 6.2) for way in (-1, 1)],
         "firebox": [(-5.2, -0.1, 0.41), (5.2, -0.65, 0.41)],
-        "woodwork": woodwork(5.7, (-3.035, 1.81), (-1.2, 0.41)),
+        "woodwork": woodwork(5.7, (-3.035, 1.81), (-1.2, 0.41)) + [((1.21, 0.764, 3.29), (-1.0, 0.0, 0.0))],
         "stand": NONE, "roof": NONE, "dormers": NONE, "porch": NONE, "party": NONE,
         "newels": [(-0.157, -2.2, 1.28), (-0.157, -0.38, 2.54), (0.158, -0.38, 2.72), (0.158, -2.2, 3.98)],
     },
@@ -91,14 +91,14 @@ HOUSES = {
         "dormers": [(0.0, -1)],
         "corners": NONE, "stand": NONE, "firebox": NONE, "party": NONE,
         "newels": [(-1.4, -0.208, 1.46), (-3.22, -0.208, 2.72), (-3.22, 0.207, 2.9), (-1.4, 0.207, 4.16)],
-        "woodwork": woodwork(4.4, (-3.285, 1.99), (-1.8, 0.59)),
+        "woodwork": woodwork(4.4, (-3.285, 1.99), (-1.8, 0.59)) + [((0.036, -0.79, 3.47), (0.0, -1.0, 0.0)), ((0.036, 0.79, 3.47), (0.0, 1.0, 0.0))],
         "porch": {"posts": [(x - 4.4, -6.55) for x in (0.12, 2.15, 4.4, 6.65, 8.68)], "deck": 0.54, "beam": 2.77},
     },
     "GB_House_RowHouse_01": {
         "behind": rooms_behind("DoorBath2", "DoorBath3", "DoorBedroom2", "DoorBedroom2B", "DoorBedroom3", "DoorBedroom3B"),
         "cuts": {"Storey1": 2.6, "Storey2": 2.6, "Storey3": 2.6},
         "stair": {"x": (-2.9, -0.7), "y": (-1.75, 1.5), "z": (1.0, 6.7)},
-        "woodwork": [((-0.135, -5.75, 2.4), (0.0, -1.0, 0.0)), ((2.3, -5.75, 0.95), (0.0, -1.0, 0.0))],
+        "woodwork": [((-0.135, -5.75, 2.4), (0.0, -1.0, 0.0)), ((2.3, -5.75, 0.95), (0.0, -1.0, 0.0)), ((-0.73, 1.66, 0.95), (0.0, -1.0, 0.0))],
         "party": 3.0,
         "corners": NONE, "stand": NONE, "roof": NONE, "dormers": NONE, "firebox": NONE, "porch": NONE,
         "newels": [(-1.918, -1.35, 1.82), (-1.918, 0.47, 3.08), (-1.643, 0.47, 3.26), (-1.643, -1.35, 4.52),
@@ -107,9 +107,9 @@ HOUSES = {
 }
 
 
-def mobile_home(behind, porch=NONE):
+def mobile_home(behind, porch=NONE, woodwork=NONE):
     """A mobile home's row: one storey with its lower ceiling; no stair, chimney or dormer."""
-    return dict(dict.fromkeys(KEYS, NONE), behind=behind, cuts={"Storey1": 2.5}, porch=porch)
+    return dict(dict.fromkeys(KEYS, NONE), behind=behind, cuts={"Storey1": 2.5}, porch=porch, woodwork=woodwork)
 
 
 # the mobile homes, checked by tests/mobile_checks.py as well. A room with an outside door of its own is not shut off by its room door
@@ -119,7 +119,8 @@ HOUSES.update({
     "GB_MobileHome_Single_03": mobile_home(rooms_behind("DoorBath")),
     "GB_MobileHome_Double_01": mobile_home(
         dict(rooms_behind("DoorBath", "DoorBath2", "DoorBedroom2", "DoorBedroom3"), DoorBedroom1=("Room_Bedroom1", "Room_Bath")),
-        porch={"posts": [(x - 8.2, -5.75) for x in (5.43, 7.77)], "deck": 0.95, "beam": 3.48}),
+        porch={"posts": [(x - 8.2, -5.75) for x in (5.43, 7.77)], "deck": 0.95, "beam": 3.48},
+        woodwork=[((3.0, 0.51, 1.0), (0.0, 1.0, 0.0))]),
 })
 TRIANGLES = {1: 12000, 2: 20000, 3: 20000}          # by the number of storeys
 LARGER = {"GB_House_Ranch_01": 14000}                # the ranch's own limit: its garage, porch, gable and chimney

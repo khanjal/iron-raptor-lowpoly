@@ -97,6 +97,13 @@ def _newel(root, x, y, floor, colour):
     root.box((x - h - 0.012, x + h + 0.012), (y - h - 0.012, y + h + 0.012), (floor + RAIL_H + 0.039, floor + RAIL_H + 0.065), colour)
 
 
+def _wall_post(root, x, floor, colour):
+    """Half a newel on the house wall, where a side rail ends."""
+    h = NEWEL / 2
+    root.box((x - h, x + h), (-OUT - 0.07, -OUT), (floor - 0.002, floor + RAIL_H + 0.04), colour)
+    root.box((x - h - 0.012, x + h + 0.012), (-OUT - 0.082, -OUT), (floor + RAIL_H + 0.039, floor + RAIL_H + 0.065), colour)
+
+
 def _deck(root, spec, floor, colours):
     x0, x1 = spec["x"]
     y0 = -OUT - spec[K_DEPTH]
@@ -139,6 +146,8 @@ def _rails(root, spec, floor, colour):
                 _step_posts(root, (u0, u1), gap, (y_front, floor), colour)
     for x in (marks[0], marks[-1]):
         _rail(root, y_front + half_post, -OUT - 0.03, x, floor, "y", colour)
+        if spec.get("open"):
+            _wall_post(root, x, floor, colour)
 
 
 def deck_and_posts(root, spec, floor, colours):

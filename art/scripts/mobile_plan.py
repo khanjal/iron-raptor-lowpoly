@@ -27,7 +27,8 @@ def mobile_style(colours, inside="linen"):
         "plinth": colours[WALL], "rim": colours.get("plinth", colours[WALL]), "stone": colours["step"], "deck": colours["step"],
         "post": colours[TRIM], "skirt": "fabric_grey", "frame": "wood_light",
         # what no paint changes
-        "pier": "concrete", "chassis": "metal_dark", "pipe": "metal_dark", "vent": "metal_dark", "ac": "enamel_white", "meter": "office_dark", "sill": "metal_galv",
+        "pier": "concrete", "chassis": "metal_dark", "pipe": "metal_dark", "vent": "metal_dark", "ac": "enamel_white", "meter": "office_dark",
+        "sill": "metal_galv",
         "tyre": "rubber", "hub": "metal_galv", "iron": "black",
     }
     return style(FLOOR, dict(every, **colours), inside=inside)
