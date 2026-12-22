@@ -191,8 +191,7 @@ def build_animals(g):
             for clip in clips:
                 add_clip(rig, anim_prefix, clip, key, report)
             import species_small
-            if key in species_small.SMALL:                                      # drawn large, shrunk once its clips are keyed
-                species_small.finish(rig, ns["mesh"])
+            species_small.finish(key, rig, ns["mesh"])                        # a small one is drawn large, shrunk once its clips are keyed
             common.export_glb(coll, aid)
             purge_collection(coll)
         common.configure(reset=True)

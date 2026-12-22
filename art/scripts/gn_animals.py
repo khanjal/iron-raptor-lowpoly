@@ -38,7 +38,8 @@ for style in styles:
         sp = species.SPECIES[key]
         mesh, rig, coll = quadruped_builder.build(sp, style)
         print(common.stats(mesh))
-        out = common.export_fbx(coll, f"Assets/Art/Global/Animals/GN_{sp['name']}_{style}_01.fbx", rigged=True)
+        with species_small.real_size(key, rig, mesh):                          # a small species is drawn large: its file is its real size
+            common.export_fbx(coll, f"Assets/Art/Global/Animals/GN_{sp['name']}_{style}_01.fbx", rigged=True)
         mesh.location.x = rig.location.x = 3.2 * row
         mesh.location.y = rig.location.y = 3.0 * styles.index(style)
         row += 1

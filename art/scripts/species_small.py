@@ -9,6 +9,8 @@ The real sizes: docs/assets/briefs/animals.md.
 """
 
 import math
+import runpy
+from contextlib import contextmanager
 
 import farm_heads as fh
 import pet_shapes as ps
@@ -152,17 +154,65 @@ def _busier_idle(rig, action):
     rig.animation_data.action = None
 
 
-def finish(rig, mesh):
-    """After the clips are keyed and stashed: the idle's own movements, then the whole animal (skin, bones and the clips' moves) at its real size."""
+def _resize(rig, mesh, actions, factor):
+    """Skin, bones and the clips' moves at `factor` times their size (mesh None: the bones and clips only)."""
+    import bpy
     from mathutils import Matrix
-    actions = {track.name: track.strips[0].action for track in rig.animation_data.nla_tracks}
-    _busier_idle(rig, actions["Idle"])
-    shrink = Matrix.Scale(1.0 / DRAWN, 4)
-    mesh.data.transform(shrink)
-    rig.data.transform(shrink)
-    for action in actions.values():
+    scale = Matrix.Scale(factor, 4)
+    if mesh is not None:
+        mesh.data.transform(scale)
+    rig.data.transform(scale)
+    for action in actions:
         for curve in _curves(action):
             if curve.data_path.endswith(".location"):
                 for key in curve.keyframe_points:
                     for point in (key.co, key.handle_left, key.handle_right):
-                        point.y /= DRAWN
+                        point.y *= factor
+    rig.data.update_tag()                       # the pose still holds the old rest bones until the file is re-evaluated: an export would write those
+    bpy.context.view_layer.update()
+
+
+@contextmanager
+def real_size(key, rig, mesh=None, actions=()):
+    """The species `key` at its real size for as long as an export takes, then as drawn again (the clip scripts work on the drawn size). Others are left alone."""
+    factor = 1.0 / DRAWN if key in SMALL else None
+    if factor:
+        _resize(rig, mesh, actions, factor)
+    try:
+        yield
+    finally:
+        if factor:
+            _resize(rig, mesh, actions, DRAWN)
+
+
+def finish(key, rig, mesh):
+    """For a model whose clips are keyed and stashed (the site's GLB): the idle's own movements, then the whole animal at its real size, for good."""
+    if key not in SMALL:
+        return
+    actions = {track.name: track.strips[0].action for track in rig.animation_data.nla_tracks}
+    _busier_idle(rig, actions["Idle"])
+    _resize(rig, mesh, actions.values(), 1.0 / DRAWN)
+
+
+def run_clip(script, key, clip, init):
+    """Run a clip script for gn_animal_clips.py. A small species gets its own gait, its idle's movements and an FBX at its real size."""
+    if key not in SMALL:
+        runpy.run_path(str(script), init_globals=init, run_name="__main__")
+        return
+    import bpy
+    import common
+    import quadruped_rig
+    runpy.run_path(str(script), init_globals={**init, **GAIT.get(key, {}), "EXPORT": False, "KEEP": True}, run_name="__main__")
+    if bpy.context.object is not None and bpy.context.object.mode != "OBJECT":
+        bpy.ops.object.mode_set(mode="OBJECT")
+    rig = bpy.data.objects[init["RIG_NAME"]]
+    action = rig.animation_data.action
+    if clip == "idle":
+        _busier_idle(rig, action)
+        rig.animation_data.action = action
+    if init.get("EXPORT", True):
+        with real_size(key, rig, actions=[action]):
+            common.export_anim_fbx(rig, f"Assets/Art/Global/Animals/Anims/{init['ANIM_PREFIX']}@{clip.capitalize()}.fbx", only_active=True)
+    quadruped_rig.rest_pose(rig)
+    rig.animation_data.action = None
+    bpy.data.actions.remove(action)
