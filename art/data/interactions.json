@@ -120,7 +120,7 @@
      "position": [
       0.0,
       0.0,
-      0.3
+      0.26
      ],
      "colour": "flame",
      "range": 6,
@@ -566,52 +566,37 @@
    "parts": {},
    "slots": {},
    "emitters": {
-    "Light_OvenLight": {
+    "Light_Flame": {
      "kind": "light",
      "position": [
-      0.0086,
-      -0.0149,
-      0.0745
+      0.0,
+      0.0,
+      0.172
      ],
-     "colour": "warm",
+     "colour": "flame",
      "range": 1.0,
      "intensity": 1.0,
-     "flicker": false,
+     "flicker": true,
      "when": "on",
      "shape": "point"
     },
-    "Sound_Click": {
-     "kind": "sound",
-     "position": [
-      0.0086,
-      -0.055,
-      0.1491
-     ],
-     "event": "knob_click",
-     "loop": false,
-     "loudness": 0.1,
-     "when": "trigger"
-    },
-    "Switch_Knob": {
+    "Switch_Valve": {
      "kind": "switch",
      "position": [
-      0.0086,
-      -0.055,
-      0.1491
+      0.0695,
+      0.0,
+      0.106
      ],
      "controls": [
-      "OvenLight"
+      "Flame"
      ],
-     "action": "press",
+     "action": "toggle",
      "by": [
       "human",
       "alien"
      ]
     }
-   },
-   "traits": [
-    "power"
-   ]
+   }
   },
   "CP_Stove_02": {
    "parts": {
@@ -627,7 +612,69 @@
      "rest": -105
     }
    },
-   "slots": {}
+   "slots": {},
+   "emitters": {
+    "Light_FlameLeft": {
+     "kind": "light",
+     "position": [
+      -0.13,
+      0.0,
+      0.077
+     ],
+     "colour": "flame",
+     "range": 1.0,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_ValveLeft": {
+     "kind": "switch",
+     "position": [
+      -0.13,
+      -0.182,
+      0.055
+     ],
+     "controls": [
+      "FlameLeft"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Light_FlameRight": {
+     "kind": "light",
+     "position": [
+      0.13,
+      0.0,
+      0.077
+     ],
+     "colour": "flame",
+     "range": 1.0,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_ValveRight": {
+     "kind": "switch",
+     "position": [
+      0.13,
+      -0.182,
+      0.055
+     ],
+     "controls": [
+      "FlameRight"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
   },
   "CP_TackleBox_01": {
    "parts": {
@@ -696,7 +743,7 @@
       0.93160713
      ],
      "pivot": [
-      -0.557,
+      -0.585,
       -1.1982,
       0.0
      ],
@@ -716,11 +763,11 @@
       0.93160713
      ],
      "pivot": [
-      -0.557,
+      -0.585,
       -0.7982,
       0.0
      ],
-     "limit": -55,
+     "limit": -54,
      "rest": 0.0
     }
    },

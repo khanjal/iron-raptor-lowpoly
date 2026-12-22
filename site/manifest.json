@@ -10777,6 +10777,7 @@
     "CP_Stove_01"
    ],
    "interactions": "models/CP_Stove_02.interactions.json",
+   "lights": 2,
    "paintable": [
     {
      "part": "Case",
@@ -15259,7 +15260,7 @@
       -0.32509467
      ],
      "pivot": [
-      -0.557,
+      -0.585,
       0.0,
       1.1982
      ],
@@ -15372,11 +15373,11 @@
       -0.32509467
      ],
      "pivot": [
-      -0.557,
+      -0.585,
       0.0,
       0.7982
      ],
-     "limit": -55,
+     "limit": -54,
      "rest": 0.0
     }
    },
@@ -15599,9 +15600,9 @@
    "interactive": true,
    "triangles": 522,
    "size": [
-    1.569,
+    1.572,
     0.939,
-    3.026
+    3.024
    ],
    "glb": "models/CP_TentSolo_01.glb",
    "thumb": "thumbs/CP_TentSolo_01.png",
@@ -15719,7 +15720,7 @@
    "interactive": true,
    "triangles": 496,
    "size": [
-    2.437,
+    2.438,
     1.28,
     3.104
    ],

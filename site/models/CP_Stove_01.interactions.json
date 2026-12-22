@@ -5,50 +5,35 @@
  "parts": {},
  "slots": {},
  "emitters": {
-  "Light_OvenLight": {
+  "Light_Flame": {
    "kind": "light",
    "position": [
-    0.0086,
-    -0.0149,
-    0.0745
+    0.0,
+    0.0,
+    0.172
    ],
-   "colour": "warm",
+   "colour": "flame",
    "range": 1.0,
    "intensity": 1.0,
-   "flicker": false,
+   "flicker": true,
    "when": "on",
    "shape": "point"
   },
-  "Sound_Click": {
-   "kind": "sound",
-   "position": [
-    0.0086,
-    -0.055,
-    0.1491
-   ],
-   "event": "knob_click",
-   "loop": false,
-   "loudness": 0.1,
-   "when": "trigger"
-  },
-  "Switch_Knob": {
+  "Switch_Valve": {
    "kind": "switch",
    "position": [
-    0.0086,
-    -0.055,
-    0.1491
+    0.0695,
+    0.0,
+    0.106
    ],
    "controls": [
-    "OvenLight"
+    "Flame"
    ],
-   "action": "press",
+   "action": "toggle",
    "by": [
     "human",
     "alien"
    ]
   }
- },
- "traits": [
-  "power"
- ]
+ }
 }

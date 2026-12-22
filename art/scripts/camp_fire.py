@@ -182,6 +182,13 @@ def _glows(segment, k, rng):
     return segment < 4 and k % 3 == 0 and rng.random() < 0.65
 
 
+def _black_colour(segment, k, glowing):
+    """The colour of a face that does not glow."""
+    if not glowing and segment == 1:
+        return "grey_suit"
+    return CHAR if (segment + k // 3) % 3 else BURNT
+
+
 def _char_colour(angles, rng, glowing, outer_bark):
     """The colour of face k of a charred log's segment; `angles` are its corners, so only faces that look up glow."""
     def colour(segment, k):
@@ -189,9 +196,7 @@ def _char_colour(angles, rng, glowing, outer_bark):
             return BARK if k % 3 else "log"
         if glowing and sin(angles[k] + radians(12)) > -0.35 and _glows(segment, k, rng):
             return AMBER if rng.random() < 0.35 else RED
-        if not glowing and segment == 1:
-            return "grey_suit"
-        return CHAR if (segment + k // 3) % 3 else BURNT
+        return _black_colour(segment, k, glowing)
     return colour
 
 
@@ -443,7 +448,7 @@ def lay_cabin():
             if course % 2:
                 ends = ((-half, side * at + a, z), (half, side * at + b, z))
             stick(p, ends[0], ends[1], r, 500 + course * 2 + i)
-    markers(p, 0.3, 6)
+    markers(p, 0.26, 6)
     return p
 
 

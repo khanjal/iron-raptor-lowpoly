@@ -66,6 +66,7 @@ Vessels are hollow with a wall that shows at the rim; blackened feet, dark rims 
 | Stove_02 | case on 4 feet, hollow | 0.56 x 0.34 x 0.10 | feet on the floor |
 | | 2 burners, grate wires | grate at 0.094 | burners on the case floor, wires end in the walls |
 | | 2 knobs, latch | | front wall |
+| | fittings: a flame light at each burner, its knob the switch (Stove_01: flame and valve); no power trait | | |
 | | `Lid` (hinge about x, -105 degrees, exported open) | 0.56 x 0.34 x 0.04 | two knuckle pairs along the back edge |
 | GasCanister_01 | canister and cap | 0.11 x 0.107 | floor |
 | GasCanister_02 | foot ring, bottle, collar, valve | 0.075 x 0.26 | floor |
@@ -142,8 +143,8 @@ Metres, door toward -Y, ground z = 0. Every cloth piece is one closed sheet (ten
 |---|---|---|---|
 | TentDome_01 | fly and walls, one sheet; floor tray | ring half-width 1.09 cos(t)^0.85, height 1.26 sin(t)^0.95; side panels drawn in 11%; a trapezoid doorway in the curved front | floor slab 1.2 cm inside the foot of the walls |
 | | 2 poles, r 0.012 | corner to corner over the apex, the second 2 cm higher (top 1.30) | 9 mm outside the corner seams |
-| | 4 corner cords and pegs; `Door` (curved panel on a tilted hinge along its left seam, -120) | | pole feet; curved flap over the opening |
-| TentDome_02 | the dome, centre y = +0.4; porch fly; porch hoop | hoop 1.8 wide, 1.25 high at y = -1.5 | fly from the dome's front poles to the hoop; `Door` -55 (the porch fly limits it) |
+| | 4 corner cords and pegs; `Door` (curved panel between two straight seams, on a tilted hinge 2.8 cm outside its left edge, -120) | | pole feet; curved flap over the opening |
+| TentDome_02 | the dome, centre y = +0.4; porch fly; porch hoop | hoop 1.8 wide, 1.25 high at y = -1.5 | fly from the dome's front poles to the hoop; `Door` -54 (the porch fly limits it) |
 | TentRidge_01 | slopes and end walls, one sheet | half-width 0.75, ridge 1.17, length 2.1; doorway 0.6 x 0.98 | floor slab inside |
 | | 2 A pole pairs; apex guys; corner pegs; `DoorLeft`, `DoorRight` (hinge z at the outer sides, 105) | poles 2.2 cm apart in y, side by side | along the end walls' edges, crossing at the ridge |
 | TentSolo_01 | tunnel sheet with both ends; 3 hoops; `Door` (-105) | sections: 0.9 x 0.92 front, 0.86 x 0.78 middle, 0.78 x 0.55 back, 2.2 long | hoops on the seams; guys from the front shoulders and the back |
@@ -159,7 +160,7 @@ Metres, door toward -Y, ground z = 0. Every cloth piece is one closed sheet (ten
 | | front A poles, two loose back poles, `DoorRight` only | | back poles from the sunk end to the ground |
 | Tarp_01 | tarp; 2 poles; 4 guys, 3 pegs | 2.4 wide, 1.7 high in front, to the ground 2.0 back, sag 9 cm | corners through the pole tops |
 | Tarp_02 | 2 triangle wings; ridge rope; 2 poles; 4 guys | ridge 1.45, side corners 0.32 high at x = 1.2 | cloth rides on the rope |
-| ScreenHouse_01 | corner and door posts, eave tubes, low skirt, mesh, peaked roof, floor; `Door` (-100), 0.84 wide, its stiles just short of the jamb posts | 2.94 square, eave 1.85, peak 2.1 | roof on the eave tubes; two knuckles hang the door on the left jamb |
+| ScreenHouse_01 | corner and door posts, eave tubes, low skirt, mesh, peaked roof, floor; `Door` (-100), 0.84 wide, its stiles just short of the jamb posts, 4 mm clear of the floor and the eave tube | 2.94 square, eave 1.85, peak 2.1 | roof on the eave tubes; two knuckles hang the door on the left jamb |
 | | `Door` 0.86 x 1.78 (-100): frame, kick panel, mesh, handle | | hinge beside the left door post |
 | Canopy_01 | 4 legs on foot plates, 4 scissor sides with pivots, 4 rafters, top with valance | 2.94 square, valance foot 1.85, peak 2.58 | crossing tubes 1.6 cm apart on a pin |
 | Hammock_01 | sling, 2 posts with collars, eyes and ropes | posts at x = +-1.54, 1.36 high; sling low point 0.45 | ropes from the gathered ends to the eyes |

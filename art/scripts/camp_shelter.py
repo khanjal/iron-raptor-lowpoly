@@ -65,9 +65,19 @@ def _dome_point(cy, t, side, u):
     return Vector((x, cy + y, z * (1 - pinch * 0.7)))
 
 
+def _seam(cy, t, u):
+    """A front point of the ring. Up the doorway's two sides (u a quarter or three quarters) the seam runs straight in x from the foot
+    to the head of the opening, so the door can turn about a line along its own edge without cutting into the fly."""
+    point = _dome_point(cy, t, 0, u)
+    if u in (0.25, 0.75) and t <= LEVELS[3]:
+        foot, head = _dome_point(cy, 0, 0, u), _dome_point(cy, LEVELS[3], 0, u)
+        point.x = foot.x + (head.x - foot.x) * point.z / head.z
+    return point
+
+
 def _dome_cloth(p, cy, colour, top):
     """The fly and walls as one sheet, with a doorway left open in the curved front: half the front, four fifths up."""
-    rows = [[_dome_point(cy, t, s // 4, (s % 4) / 4) for s in range(16)] for t in LEVELS]
+    rows = [[_seam(cy, t, s / 4) if s < 4 else _dome_point(cy, t, s // 4, (s % 4) / 4) for s in range(16)] for t in LEVELS]
     rows = [row + row[:1] for row in rows]
 
     def paint(i, _):
@@ -96,17 +106,18 @@ def _dome_poles(p, cy):
 
 def _door_edge(cy):
     """The doorway's right side as points up the dome's front: the three levels of the opening and a lap above it."""
-    edge = [_dome_point(cy, t, 0, 0.75) for t in LEVELS[:4]]
+    edge = [_seam(cy, t, 0.75) for t in LEVELS[:4]]
     above = edge[-1].lerp(_dome_point(cy, LEVELS[4], 0, 0.75), 0.07)
     return edge + [above]
 
 
 def _door_hinge(cy):
-    """The door's hinge line: the chord of its left seam, set forward to the seam's furthest bulge so nothing swings back."""
-    seam = [_dome_point(cy, t, 0, 0.25) for t in LEVELS[:4]]
+    """The door's hinge line: beside its straight left seam, 2.8 cm out from the door's edge and set forward to the seam's furthest bulge,
+    so the edge lifts off the fly instead of cutting into it."""
+    seam = [_seam(cy, t, 0.25) for t in LEVELS[:4]]
     foot, head = seam[0], seam[-1]
     bulge = max(foot.lerp(head, q.z / head.z).y - q.y for q in seam)
-    pivot = foot + Vector((-0.012, -bulge - FLAP, 0))
+    pivot = foot + Vector((-0.04, -bulge - FLAP, 0))
     return pivot, (head - foot).normalized()
 
 
@@ -138,12 +149,11 @@ def dome_porch():
     cy, front = 0.4, -1.5
     _dome_cloth(p, cy, GREEN, TAN)
     _dome_poles(p, cy)
-    _dome_door(p, cy, TAN, -55)
-    half = [(-DOME_R, 0.0, 0.0), (-0.0, 0.0, 0.0)]
+    _dome_door(p, cy, TAN, -54)
     hoop_line = [(-0.9, 0.0), (-0.89, 0.66), (-0.76, 1.08), (-0.45, 1.21), (0.0, 1.25)]
     back = [_dome_point(cy, t, 0, 0.0) + Vector((-0.008, -0.008, 0.014)) for t in LEVELS[1:-1]]
     back = [_dome_point(cy, 0, 0, 0.0) + Vector((-0.008, -0.008, 0.0))] + back[1:]
-    back.append(Vector((0.0, cy, half[1][2] + DOME_H + 0.035)))
+    back.append(Vector((0.0, cy, DOME_H + 0.035)))
     ahead = [Vector((x, front, z)) for x, z in hoop_line]
     rows = [line + [Vector((-v.x, v.y, v.z)) for v in line[-2::-1]] for line in (ahead, back)]
     middle = [a.lerp(b, 0.5) - Vector((0, 0, 0.0 if k in (0, len(rows[0]) - 1) else -0.025)) for k, (a, b) in enumerate(zip(*rows))]
@@ -248,7 +258,7 @@ def solo_tent():
         line = rows[k]
         tube(p, ALU, [v * 1.0 + Vector((v.x * 0.02, inset, 0.008 if v.z else 0.0)) for v in line], 0.011)
     for s in (-1, 1):
-        guy(p, (s * 0.35, -1.092, 0.76), (s * 0.75, -1.45))
+        guy(p, (s * 0.295, -1.092, 0.752), (s * 0.75, -1.45))
     guy(p, (0, 1.1, 0.555), (0, 1.5))
     for s in (-1, 1):
         guy(p, (s * 0.455, -1.092, 0.02), (s * 0.6, -1.2))
@@ -363,13 +373,13 @@ def _wall_gables(cloth):
 
 def _wall_fittings(p):
     """Wooden ridge and upright poles, the rolled side tied under the eave, and the collar for a stove pipe."""
-    tube(p, WOOD, [(0, WD - 0.07, 0), (0, WD - 0.07, WR - 0.07)], 0.03, n=6)
+    tube(p, WOOD, [(0, WD - 0.07, 0), (0, WD - 0.07, WR - 0.08)], 0.03, n=6)
     y = -(WD - 0.07)
     for s in (-1, 1):
-        post = (s * (WDOOR + 0.05), y, 1.81)
+        post = (s * (WDOOR + 0.05), y, 1.80)
         tube(p, WOOD, [(post[0], y, 0), post], 0.03, n=6)
-        tube(p, WOOD, [post, (0, y, WR - 0.07)], 0.028, n=6)
-    tube(p, WOOD, [(0, -WD - 0.14, WR - 0.058), (0, WD + 0.14, WR - 0.058)], 0.048, n=6)
+        tube(p, WOOD, [post, (0, y, WR - 0.08)], 0.028, n=6)
+    tube(p, WOOD, [(0, -WD - 0.14, WR - 0.066), (0, WD + 0.14, WR - 0.066)], 0.048, n=6)
     tube(p, CREAM, [(WW + 0.045, -0.64, 0.925), (WW + 0.045, 0.64, 0.925)], 0.062, n=8)
     for y in (-0.35, 0.35):
         hoop(p, "wood_dark", (WW + 0.045, y, 0.925), 0.062, 0.008, (0, 1, 0))
@@ -520,7 +530,7 @@ def torn_tent():
     guy(p, (0, -L - 0.02, H + 0.015), (0, -L - 0.65))
     for s in (-1, 1):
         guy(p, (s * A, -L + 0.02, 0.012), (s * (A + 0.14), -L - 0.1))
-    guy(p, (-A - 0.12, L - 0.02, 0.012), (-A - 0.3, L + 0.15))
+    guy(p, (-A - 0.095, L - 0.02, 0.012), (-A - 0.3, L + 0.15))
     return p
 
 
@@ -609,15 +619,15 @@ def _screen_door(p):
     x, y = 0.422, -SH           # the stiles stop just short of the jamb posts; two knuckles hang the door on the left one
     with p.part("Door", pivot=(-x, y, 0), kind=HINGE, axis="z", limit=-100):
         for s in (-1, 1):
-            tube(p, ALU, [(s * x, y, 0.025), (s * x, y, 1.8)], 0.018)
+            tube(p, ALU, [(s * x, y, 0.012), (s * x, y, 1.824)], 0.018)
         for z in (0.2, 1.55):
             tube(p, DARK, [(-x, y, z), (-x, y, z + 0.08)], 0.0196, n=8)
-        for z in (0.04, 0.5, 1.785):
+        for z in (0.027, 0.5, 1.809):
             tube(p, ALU, [(-x, y, z), (x, y, z)], 0.016)
         cloth = Cloth()
-        cloth.grid([[Vector((a, y - 0.004, z)) for a in (-x, x)] for z in (0.04, 0.5)], GREEN)
+        cloth.grid([[Vector((a, y - 0.004, z)) for a in (-x, x)] for z in (0.027, 0.5)], GREEN)
         cloth.commit(p, inside=(0, 0, 0.3))
-        mesh_window(p, (0, y, 1.14), (2 * x, 1.29), "y")
+        mesh_window(p, (0, y, 1.1545), (2 * x, 1.309), "y")
         p.box(DARK, (x - 0.06, y - 0.02, 1.0), (0.03, 0.02, 0.1))
         p.box(DARK, (x - 0.03, y - 0.008, 1.0), (0.06, 0.012, 0.025))
 

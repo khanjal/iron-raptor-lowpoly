@@ -156,6 +156,12 @@ def squat_canister(p):
     turned(p, [(0.081, 0.016), (0.092, 0.016), (0.096, 0.012)], STEEL, n=10)
 
 
+def _gas_ring(p, name, flame, valve):
+    """A burner's flame light and the valve that turns it up and off (its own entry: a camp stove is no kitchen cooker)."""
+    p.emit("light", f"Flame{name}", pos=flame, colour="flame", range=1.0, intensity=1.0, flicker=True, when="on", shape="point")
+    p.emit("switch", f"Valve{name}", pos=valve, controls=[f"Flame{name}"], action="toggle", by=["human", "alien"])
+
+
 @piece("Stove01")
 def stove_canister():
     """A one-burner stove screwed onto its canister: valve with a wire key, burner head and three folding pot supports."""
@@ -173,6 +179,7 @@ def stove_canister():
         path = [way * 0.013 + UP * 0.118, way * 0.048 + UP * 0.132, way * 0.062 + UP * 0.163, way * 0.075 + UP * 0.182]
         tube(p, STEEL, path, (0.0055, 0.005, 0.005, 0.0045), n=4)
         tube(p, STEEL, [way * 0.064 + UP * 0.173, way * 0.03 + UP * 0.183], (0.0045, 0.0035), n=4)
+    _gas_ring(p, "", (0.0, 0.0, 0.172), (0.0695, 0.0, 0.106))
     return p
 
 
@@ -216,6 +223,8 @@ def stove_case():
         tube(p, DARK, [(x, -hy + 0.004, 0.055), (x, -hy - 0.012, 0.055)], 0.022, n=8)
         block(p, LABEL, (x - 0.003, -hy - 0.017, 0.056), (x + 0.003, -hy - 0.01, 0.074))
     block(p, IRON, (-0.02, -hy - 0.006, top - 0.028), (0.02, -hy + 0.004, top - 0.006))
+    for name, x in (("Left", -0.13), ("Right", 0.13)):
+        _gas_ring(p, name, (x, 0.0, floor + 0.037), (x, -hy - 0.012, 0.055))
     pivot_y = hy + 0.006
     for x in (-0.2, 0.2):
         tube(p, IRON, [(x - 0.03, pivot_y, top), (x + 0.03, pivot_y, top)], 0.008, n=4)

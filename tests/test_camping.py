@@ -1,17 +1,21 @@
 """The camping models (art/scripts/camp_*.py, docs/assets/briefs/camping.md) as they are on the site: closed, held up, free of
 flicker, their brief's size, within their triangles, hinged parts clear all the way, seats at sitting height, the tripod's pot free, a bag fitting every tent, doorways a person walks
-through, the pad taking every tent and each guy line ending at a peg.
+through, the pad taking every tent, each guy line running from the tent to a peg, poles under the cloth, shut doors without daylight round
+them, and lights, sounds, switches, slots and traits that fit the kind of thing each model is.
 
 A further camping group adds its rows to SIZES, and to CEILINGS, SCATTERED, HANGING or SEATS where it needs them.
 """
 import itertools
+import json
 import math
 import unittest
 
 from tests import glbflicker
+from tests.glbrig import RAY, hit
 from tests import test_nature as nature
 from tests.test_flush_marks import triangles
-from tests.test_outdoor_doors import load
+from tests.test_furniture_hinges import near
+from tests.test_outdoor_doors import load, posed, prepared
 from tests.test_street_joints import crossings, joined, loose, riding, shells, span, surroundings
 from tools import paints
 
@@ -85,8 +89,41 @@ GUYED = ("CP_TentDome_01", "CP_TentDome_02", "CP_TentRidge_01", "CP_TentSolo_01"
 CORD, PEG = "paint_white", "metal_galv"
 # parts that move with another one (the GLB nests them; the sidecar does not say): (carrier, rider)
 RIDDEN = {"CP_TentCabin_01": (("Door", "ZipPull"),)}
-# the dome doors lie in the curve of the fly and lap its seam until they have swung this far (degrees); it does not show
-SEAM_LAP = {"CP_TentDome_01": 31.0, "CP_TentDome_02": 31.0}
+# the dome doors lie in the curve of the fly and lap its seam until they have swung this far (degrees), never deeper than LAP_DEPTH
+SEAM_LAP = {"CP_TentDome_01": 10.0, "CP_TentDome_02": 10.0}
+LAP_DEPTH = 0.005
+DAYLIGHT = 0.005      # m: the widest gap round a shut door
+# a side of a door with nothing beside it, and why: (model, role, -1 for its -X side, +1 for +X)
+OPEN_SIDES = {("CP_TentTorn_01", "DoorRight", -1): "the other flap is torn off"}
+# the tents and tarps and the colour of their poles
+POLES = {"CP_TentDome_01": "metal_galv", "CP_TentDome_02": "metal_galv", "CP_TentRidge_01": "metal_galv", "CP_TentSolo_01": "metal_galv",
+         "CP_TentCabin_01": "metal_dark", "CP_TentWall_01": "log", "CP_TentCollapsed_01": "metal_galv", "CP_TentTorn_01": "metal_galv",
+         "CP_Tarp_01": "log", "CP_Tarp_02": "log"}
+# poles that are meant to be seen outside the cloth
+OUTSIDE = {"CP_TentDome_01": "the two poles cross over the fly", "CP_TentDome_02": "the poles cross over the fly and hoop the porch",
+           "CP_TentRidge_01": "an A of poles stands over each end", "CP_TentSolo_01": "the hoops run over the tunnel",
+           "CP_TentCabin_01": "an outside frame", "CP_TentCollapsed_01": "a broken pole pokes up through the heap",
+           "CP_TentTorn_01": "the end poles and the fallen ones are bare"}
+TIPS = {"CP_Tarp_01": 0.085}     # m: how far a pole's tip stands up through the cloth where that is meant
+
+# what each model with fittings has: {label: the box (low, high; Blender axes, metres) of the part it belongs to, or None for the whole
+# model}, and its traits. A model not named here has no light, sound, switch, slot or trait.
+FIRE_FITTINGS = ({"Light_Fire": None, "Sound_Crackle": None}, ["noisy"])
+GLOBE = ((-0.046, -0.046, 0.05), (0.046, 0.046, 0.17))
+FITTINGS = {
+    **{f"CP_FireRing_{n:02d}": FIRE_FITTINGS for n in range(1, 6)},
+    **{f"CP_FireLay_{n:02d}": FIRE_FITTINGS for n in range(1, 4)},
+    "CP_FirePit_01": FIRE_FITTINGS,
+    "CP_LanternGas_01": ({"Light_Lamp": ((-0.062, -0.062, 0.095), (0.062, 0.062, 0.212))}, []),
+    "CP_LanternElectric_01": ({"Light_Lamp": GLOBE}, []),
+    "CP_LanternElectric_02": ({"Light_Lamp": GLOBE}, []),
+    "CP_Headlamp_01": ({"Light_Lamp": ((-0.036, -0.137, 0.0), (0.036, -0.096, 0.046))}, []),
+    "CP_Stove_01": ({"Light_Flame": ((-0.035, -0.035, 0.14), (0.035, 0.035, 0.162)),
+                     "Switch_Valve": ((0.012, -0.012, 0.094), (0.082, 0.012, 0.12))}, []),
+    "CP_Stove_02": ({f"{label}{side}": box for side, x in (("Left", -0.13), ("Right", 0.13))
+                     for label, box in (("Light_Flame", ((x - 0.036, -0.036, 0.039), (x + 0.036, 0.036, 0.069))),
+                                        ("Switch_Valve", ((x - 0.022, -0.188, 0.033), (x + 0.022, -0.166, 0.077))))}, []),
+}
 
 
 def camping():
@@ -112,21 +149,23 @@ def held_faults(tris, colours, scattered=False, hanging=False):
     return [f for f in found if "nothing under it" not in f] + [f"nothing holds the shell at {box[0]}" for box in loose(upright, True)]
 
 
+def height_on(tri, x, z):
+    """The height of the triangle at (x, z), glTF axes, or None beside it."""
+    a, b, c = tri
+    area = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
+    if abs(area) < 1e-12:
+        return None
+    u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / area
+    v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / area
+    if min(u, v, 1 - u - v) < -1e-9:
+        return None
+    return u * a[1] + v * b[1] + (1 - u - v) * c[1]
+
+
 def height_at(tris, x, z):
     """The highest surface under UNDER at (x, z), glTF axes; None where there is none."""
-    best = None
-    for a, b, c in tris:
-        area = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
-        if abs(area) < 1e-12:
-            continue
-        u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / area
-        v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / area
-        if min(u, v, 1 - u - v) < -1e-9:
-            continue
-        y = u * a[1] + v * b[1] + (1 - u - v) * c[1]
-        if y < UNDER and (best is None or y > best):
-            best = y
-    return best
+    found = [y for y in (height_on(t, x, z) for t in tris) if y is not None and y < UNDER]
+    return max(found, default=None)
 
 
 def seat_faults(tris, seat):
@@ -224,23 +263,205 @@ def of_colour(path, name):
     return [tri for swatch, tri in triangles(path) if swatch == cell]
 
 
-def peg_heads(metal):
-    """The points at the top of each peg."""
-    pegs = [s for s in shells(metal) if extent(s, 1)[0] < 0.003 and extent(s, 1)[1] < 0.12]
-    return [p for s in pegs for t in s for p in t if p[1] > 0.05]
+def is_peg(shell):
+    """A short shell standing on the ground."""
+    return extent(shell, 1)[0] < 0.003 and extent(shell, 1)[1] < 0.12
 
 
-def reaches(cord, points):
-    return any(math.dist(q, p) < 0.03 for t in cord for q in t for p in points)
+def ends(cord):
+    """The two ends of a cord: the corners nearer each of its two farthest-apart corners, with their middle."""
+    points = list({p for t in cord for p in t})
+    one, other = max(itertools.combinations(points, 2), key=lambda pair: math.dist(*pair))
+    groups = [[p for p in points if (math.dist(p, one) <= math.dist(p, other)) == first] for first in (True, False)]
+    return [group + [tuple(sum(p[k] for p in group) / max(1, len(group)) for k in range(3))] for group in groups]
 
 
-def guy_faults(cords, metal):
-    """Each cord has an end at the head of a peg: a short metal shell standing on the ground."""
-    heads = peg_heads(metal)
-    loose_cords = [cord for cord in shells(cords) if not reaches(cord, heads)]
-    lows = [min((p for t in cord for p in t), key=lambda p: p[1]) for cord in loose_cords]
-    out = [f"a cord ends at {tuple(round(v, 2) for v in low)} with no peg" for low in lows]
+def inside(point, shell):
+    """Whether the point is within a closed shell: a ray from it goes through the surface an odd number of times."""
+    found = (hit(point, RAY, t) for t in shell)
+    return sum(1 for t in found if t is not None and t > 0.0) % 2 == 1
+
+
+def touches(end, tris):
+    """Whether a cord's end is within 5 mm of the surface, or its middle is buried in one of the closed shells."""
+    return any(near(p, tris) <= 0.005 for p in end) or any(inside(end[-1], shell) for shell in shells(tris))
+
+
+def guy_faults(cords, metal, rest):
+    """Each cord runs from the tent or a pole (`rest`: all that is neither cord nor peg) to a peg: a short metal shell on the ground."""
+    pegs = [t for s in shells(metal) if is_peg(s) for t in s]
+    out = []
+    for cord in shells(cords):
+        one, other = ends(cord)
+        if not (touches(one, pegs) and touches(other, rest) or touches(other, pegs) and touches(one, rest)):
+            out.append(f"the cord from {tuple(round(v, 2) for v in one[-1])} to {tuple(round(v, 2) for v in other[-1])} is loose")
     return out if cords else ["no cords"]
+
+
+def guyed_model(model):
+    """(the cords, the metal, everything that is neither a cord nor a peg) of a model."""
+    path = model_path(model)
+    cords, metal = of_colour(path, CORD), of_colour(path, PEG)
+    pegs = {t for s in shells(metal) if is_peg(s) for t in s}
+    cord_set = set(cords)
+    return cords, metal, [t for _, t in triangles(path) if t not in pegs and t not in cord_set]
+
+
+def top_at(tris, x, z):
+    """The highest point of the surfaces at (x, z), glTF axes, or None."""
+    found = [y for y in (height_on(t, x, z) for t in tris) if y is not None]
+    return max(found, default=None)
+
+
+def pole_faults(poles, cloth, tip=0.0):
+    """The corners of the poles that stand up through the cloth, by more than `tip`."""
+    out = []
+    for point in sorted({p for t in poles for p in t}):
+        top = top_at(cloth, point[0], point[2])
+        if top is not None and point[1] > top + max(0.0005, tip):
+            out.append(tuple(round(v, 3) for v in point))
+    return [f"a pole stands out of the cloth at {out[:3]}"] if out else []
+
+
+def poles_and_cloth(model, colour):
+    path = model_path(model)
+    cells = [n for n, _ in paints.palette_entries()]
+    skip = {cells.index(colour), cells.index(CORD), cells.index("straw")}      # straw: a ridge rope
+    return of_colour(path, colour), [t for swatch, t in triangles(path) if swatch not in skip]
+
+
+def span_on_line(tri, axis, at):
+    """Where the triangle, seen from the front, covers the line on which coordinate `axis` (0 x, 1 y) is `at`: (low, high) of the other."""
+    hits = []
+    for a, b in zip(tri, tri[1:] + tri[:1]):
+        if min(a[axis], b[axis]) <= at <= max(a[axis], b[axis]) and a[axis] != b[axis]:
+            share = (at - a[axis]) / (b[axis] - a[axis]) if b[axis] - a[axis] else 0.0
+            hits.append(a[1 - axis] + (b[1 - axis] - a[1 - axis]) * share)
+    return (min(hits), max(hits)) if hits else None
+
+
+def merged(spans):
+    out = []
+    for low, high in sorted(spans):
+        if out and low <= out[-1][1] + 1e-6:
+            out[-1][1] = max(out[-1][1], high)
+        else:
+            out.append([low, high])
+    return out
+
+
+def side_gap(covered, backing, edge, side):
+    """The width of the open stretch right beyond a door's `edge` on a line, toward `side` (-1 or 1); 0 where something covers on,
+    or where nothing follows and the body (`backing`) lies behind the edge, as at the corner of a cupboard."""
+    for low, high in covered:
+        if low - 1e-6 <= edge <= high + 1e-6 and ((high - edge) if side > 0 else (edge - low)) > 1e-6:
+            return 0.0
+    beyond = [(low - edge) if side > 0 else (edge - high) for low, high in covered if (low > edge if side > 0 else high < edge)]
+    if not beyond and any(low <= edge - side * 0.005 <= high for low, high in backing):
+        return 0.0
+    return min(beyond, default=math.inf)
+
+
+def line_gaps(doors, body, axis, at, skip):
+    """The open stretches wider than DAYLIGHT beside the doors on one line."""
+    spans = {role: [s for s in (span_on_line(t, axis, at) for t in tris) if s] for role, tris in doors.items()}
+    ground = [(-1.0, 0.0)] if axis == 0 else []       # on an upright line the ground closes what is under a door
+    backing = [s for s in (span_on_line(t, axis, at) for t in body) if s]
+    covered = merged(ground + [s for found in spans.values() for s in found] + backing)
+    out = []
+    for role, found in spans.items():
+        if not found:
+            continue
+        for side, edge in ((-1, min(low for low, _ in found)), (1, max(high for _, high in found))):
+            gap = side_gap(covered, backing, edge, side)
+            if gap > DAYLIGHT + 1e-4 and not (axis == 1 and (role, side) in skip):
+                out.append(f"{gap * 1000:.0f} mm beside {role} at {'xy'[axis]} {at:.2f}")
+    return out
+
+
+def daylight_faults(doors, body, skip=()):
+    """Daylight round shut doors, looked for along level and upright lines 7 cm apart, seen from the front (glTF axes)."""
+    every = [t for tris in doors.values() for t in tris]
+    depth = extent(every, 2)
+    close = [t for t in body if min(p[2] for p in t) <= depth[1] + 0.05 and max(p[2] for p in t) >= depth[0] - 0.05]
+    out = []
+    for axis in (0, 1):
+        low, high = extent(every, axis)
+        at = low + 0.03
+        while at < high - 0.03:
+            out.extend(line_gaps(doors, close, axis, at, skip))
+            at += 0.07
+    return out[:4]
+
+
+def doors_of(model, roles):
+    """({door role: its triangles}, the rest) of a model with these parts."""
+    path = model_path(model)
+    everything = [t for _, t in triangles(path)]
+    doors = {}
+    for role in roles:
+        others = {tuple(t) for _, t in triangles(path, (role,))}
+        doors[role] = [t for t in everything if tuple(t) not in others]
+    held = {tuple(t) for tris in doors.values() for t in tris}
+    return doors, [t for _, t in triangles(path, ("ZipPull",)) if tuple(t) not in held]
+
+
+def lap_faults(door, body, entry, angles, depth=LAP_DEPTH):
+    """How deep the door's surface goes behind the cloth it laps as it swings (Blender axes, as load() gives them)."""
+    faces = [f for f in map(prepared, body) if f and abs(f[3][2]) < 0.999 and min(f[0][2], f[1][2]) >= 0.02]
+    out = []
+    for angle in angles:
+        moved = posed(door, entry, angle / max(1.0, abs(entry["limit"])))
+        worst = max(behind(p, faces) for t in moved for p in itertools.chain(t, [middle(t)]))
+        if worst > depth:
+            out.append(f"{worst * 1000:.1f} mm into the cloth at {angle} degrees")
+    return out
+
+
+def middle(tri):
+    return tuple(sum(p[k] for p in tri) / 3 for k in range(3))
+
+
+def behind(point, faces):
+    """How far the point is behind the outward face it lies over (within 3.5 cm), or 0. Outward is away from the tent's middle."""
+    best = None
+    for low, high, corners, normal, offset, edges in faces:
+        if any(point[k] < low[k] - 0.04 or point[k] > high[k] + 0.04 for k in range(3)):
+            continue
+        away = sum(normal[k] * (sum(c[k] for c in corners) / 3 - (0.0, 0.0, 0.3)[k]) for k in range(3))
+        over = sum(n * p for n, p in zip(normal, point)) - offset
+        if away > 0 and abs(over) < 0.035 and all(sum(e[k] * point[k] for k in range(3)) > limit - 0.0005 for e, limit in edges):
+            best = over if best is None or abs(over) < abs(best) else best
+    return max(0.0, -best) if best is not None else 0.0
+
+
+def fitting_faults(found, expected, points):
+    """What is wrong with a model's lights, sounds, switches, slots and traits (`found`: its sidecar) against its row of FITTINGS."""
+    labels, traits = expected
+    emitters = found.get("emitters") or {}
+    out = []
+    if sorted(emitters) != sorted(labels):
+        out.append(f"has {sorted(emitters)}, not {sorted(labels)}")
+    if found.get("slots"):
+        out.append(f"has slots {sorted(found['slots'])}")
+    if sorted(found.get("traits") or []) != traits:
+        out.append(f"has traits {found.get('traits')}, not {traits}")
+    for label, entry in emitters.items():
+        low, high = labels.get(label) or tuple(tuple(pick(p[k] for p in points) for k in range(3)) for pick in (min, max))
+        if entry["kind"] != label.split("_")[0].lower():
+            out.append(f"{label} is a {entry['kind']}")
+        if not all(low[k] - 0.05 <= entry["position"][k] <= high[k] + 0.05 for k in range(3)):
+            out.append(f"{label} is more than 5 cm from its part")
+        if labels.get(label) and not any(all(low[k] - 0.002 <= p[k] <= high[k] + 0.002 for k in range(3)) for p in points):
+            out.append(f"there is no part at {label}")
+        out.extend(f"{label} controls {name}, which it has not" for name in entry.get("controls", ())
+                   if not any(other.split("_", 1)[1] == name for other in emitters))
+    return out
+
+
+def sidecar(model):
+    path = nature.ROOT / "site" / "models" / f"{model}.interactions.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def model_path(model):
@@ -303,7 +524,34 @@ class CampingModels(unittest.TestCase):
     def test_guy_lines_end_at_pegs(self):
         for model in GUYED:
             with self.subTest(model):
-                self.assertEqual(guy_faults(of_colour(model_path(model), CORD), of_colour(model_path(model), PEG)), [])
+                self.assertEqual(guy_faults(*guyed_model(model)), [])
+
+    def test_poles_stay_under_the_cloth(self):
+        for model, colour in POLES.items():
+            if model not in OUTSIDE:
+                with self.subTest(model):
+                    self.assertEqual(pole_faults(*poles_and_cloth(model, colour), tip=TIPS.get(model, 0.0)), [])
+
+    def test_shut_doors_show_no_daylight(self):
+        for a in camping():
+            roles = [r for r in a["parts"] if r.startswith("Door")]
+            if roles:
+                with self.subTest(a["id"]):
+                    skip = {(role, side) for model, role, side in OPEN_SIDES if model == a["id"]}
+                    self.assertEqual(daylight_faults(*doors_of(a["id"], roles), skip), [])
+
+    def test_the_dome_doors_only_brush_their_seam(self):
+        for model, angle in SEAM_LAP.items():
+            with self.subTest(model):
+                parts, body, spec = load(model)
+                self.assertEqual(lap_faults(parts["Door"], body, spec["Door"], (0, angle / 2, angle)), [])
+
+    def test_fittings_fit_the_kind(self):
+        for a in camping():
+            with self.subTest(a["id"]):
+                found = sidecar(a["id"])
+                points = [(x, -z, y) for t in read_model(a)[0] for x, y, z in t] if found.get("emitters") else []
+                self.assertEqual(fitting_faults(found, FITTINGS.get(a["id"], ({}, [])), points), [])
 
 
 class TheCampingChecksFail(unittest.TestCase):
@@ -352,8 +600,38 @@ class TheCampingChecksFail(unittest.TestCase):
 
     def test_a_cord_that_ends_in_the_air(self):
         peg = nature.box((-0.01, 0.0, -0.01), (0.01, 0.09, 0.01))
-        self.assertEqual(guy_faults(nature.box((-0.004, 0.07, -0.004), (0.004, 0.6, 0.004)), peg), [])
-        self.assertTrue(guy_faults(nature.box((0.2, 0.3, 0.0), (0.21, 0.6, 0.01)), peg))
+        wall = nature.box((-0.1, 0.6, -0.1), (0.1, 0.7, 0.1))
+        self.assertEqual(guy_faults(nature.box((-0.004, 0.09, -0.004), (0.004, 0.6, 0.004)), peg, wall), [])
+        self.assertTrue(guy_faults(nature.box((0.2, 0.3, 0.0), (0.21, 0.6, 0.01)), peg, wall))
+
+    def test_a_cord_pulled_off_the_ridge_tent(self):
+        cords, metal, rest = guyed_model("CP_TentRidge_01")
+        first = shells(cords)[0]
+        high = max((p for t in first for p in t), key=lambda p: p[1])[1]
+        moved = [tuple((x + 0.4, y, z) if y > high - 0.05 else (x, y, z) for x, y, z in t) for t in first]
+        self.assertEqual(guy_faults([t for s in shells(cords) for t in s], metal, rest), [])
+        self.assertTrue(guy_faults(moved, metal, rest))
+
+    def test_a_pole_through_the_roof(self):
+        roof = nature.box((-1, 0.98, -1), (1, 1.0, 1))
+        self.assertTrue(pole_faults(nature.box((-0.02, 0, -0.02), (0.02, 1.004, 0.02)), roof))
+        self.assertEqual(pole_faults(nature.box((-0.02, 0, -0.02), (0.02, 0.97, 0.02)), roof), [])
+
+    def test_daylight_over_a_door(self):
+        frame = nature.box((-0.6, 0, 0), (-0.5, 2, 0.05)) + nature.box((0.5, 0, 0), (0.6, 2, 0.05))
+        frame += nature.box((-0.6, 1.9, 0), (0.6, 2, 0.05)) + nature.box((-0.6, -0.1, 0), (0.6, 0, 0.05))
+        self.assertEqual(daylight_faults({"Door": nature.box((-0.497, 0.003, 0), (0.497, 1.897, 0.02))}, frame), [])
+        self.assertTrue(daylight_faults({"Door": nature.box((-0.497, 0.003, 0), (0.497, 1.87, 0.02))}, frame))
+
+    def test_a_door_sunk_in_its_cloth(self):
+        cloth = [((-1.0, -0.5, 0.1), (1.0, -0.5, 0.1), (0.0, -0.5, 1.5))]
+        door = nature.box((-0.1, -0.49, 0.3), (0.1, -0.48, 0.5))
+        entry = {"kind": "hinge", "axis": "z", "pivot": [0, 0, 0], "limit": 90, "rest": 0.0}
+        self.assertTrue(lap_faults(door, cloth, entry, (0,)))
+
+    def test_a_cooker_fitting_on_a_camp_stove(self):
+        found = {"emitters": {"Light_OvenLight": {"kind": "light", "position": [0, 0, 0.07]}}, "traits": ["power"]}
+        self.assertTrue(fitting_faults(found, FITTINGS["CP_Stove_01"], [(0.0, 0.0, 0.15)]))
 
 
 if __name__ == "__main__":

@@ -15,5 +15,67 @@
    "rest": -105
   }
  },
- "slots": {}
+ "slots": {},
+ "emitters": {
+  "Light_FlameLeft": {
+   "kind": "light",
+   "position": [
+    -0.13,
+    0.0,
+    0.077
+   ],
+   "colour": "flame",
+   "range": 1.0,
+   "intensity": 1.0,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_ValveLeft": {
+   "kind": "switch",
+   "position": [
+    -0.13,
+    -0.182,
+    0.055
+   ],
+   "controls": [
+    "FlameLeft"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  },
+  "Light_FlameRight": {
+   "kind": "light",
+   "position": [
+    0.13,
+    0.0,
+    0.077
+   ],
+   "colour": "flame",
+   "range": 1.0,
+   "intensity": 1.0,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_ValveRight": {
+   "kind": "switch",
+   "position": [
+    0.13,
+    -0.182,
+    0.055
+   ],
+   "controls": [
+    "FlameRight"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
 }
