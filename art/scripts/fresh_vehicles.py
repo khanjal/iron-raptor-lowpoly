@@ -1,6 +1,6 @@
 """From-scratch trial of five road and farm vehicles with real seats, cargo space, glove boxes and engines.
 
-Run: python art/scripts/fresh_vehicles.py   (headless bpy), writes GLB to out/fresh/ and facts to out/fresh/facts.json.
+The shared parts and the pickup, ambulance, motorcycle and tractor; the sedans are in fresh_sedans.py. Built by fresh_build.py.
 
 All face -Y, wheels on the ground, 1 unit = 1 m. Driver side is -X, the front passenger sits at +X; role names keep L for +X.
 Seat_N markers are the hip point on the cushion, Cargo_N and Glove_1 markers the middle of a floor with its free size.
@@ -8,8 +8,6 @@ Parts (shared): wheel (spin), side panel with arch, door (leaning window frame, 
 pedals, engine bay (engines.py).
 """
 
-import importlib
-import json
 import math
 import sys
 from contextlib import contextmanager
@@ -25,11 +23,6 @@ import common  # noqa: E402
 import engines  # noqa: E402
 import props_lib  # noqa: E402
 
-for _m in (common, props_lib, engines):
-    importlib.reload(_m)
-
-ROOT = _HERE.parents[1]
-OUT = ROOT / "out" / "fresh"
 
 GLASS = "clear_glass"
 TYRE = "rubber"
@@ -301,11 +294,11 @@ def mirror(p, colour, s, x, y, z):
     span(p, TRIM, s * (x + 0.005), s * (x + 0.07), y + 0.045, y + 0.055, z + 0.012, z + 0.108)
 
 
-def door(p, role, s, colour, pivot, bottom, belt, window, limit=70.0, mirror_at=None):
+def door(p, role, s, colour, pivot, bottom, belt, window, limit=70.0, mirror_at=None, extra=None):
     """A door hinged upright at `pivot`: skin with a shoulder, inner card, handle and a window in a leaning frame.
 
     bottom: the lower edge as (y, z) points from front to back. window: (x_low, x_high, roof_z, [y front low, y front high, y back high,
-    y back low]) or None."""
+    y back low]) or None. extra: called with (p, s, x_out, y0, y1) inside the door, for whatever is painted or stuck on it."""
     x_out = s * (abs(pivot[0]) + DOOR_R)
     y0, y1 = bottom[0][0], bottom[-1][0]
     with p.part(role, pivot=pivot, kind=HINGE, axis="z", limit=-limit * s):
@@ -323,6 +316,8 @@ def door(p, role, s, colour, pivot, bottom, belt, window, limit=70.0, mirror_at=
         zl = max(z for _, z in bottom) + 0.06
         span(p, CABIN, x_out - s * 0.072, x_out - s * 0.055, y0 + 0.06, y1 - 0.06, zl, interp(belt, (y0 + y1) / 2) - 0.08)
         span(p, CABIN, x_out - s * 0.11, x_out - s * 0.07, (y0 + y1) / 2 - 0.16, (y0 + y1) / 2 + 0.12, zl + 0.12, zl + 0.16)
+        if extra:
+            extra(p, s, x_out, y0 + DOOR_R, y1)
         span(p, TRIM, x_out - s * 0.008, x_out + s * 0.012, y1 - 0.2, y1 - 0.08, interp(belt, y1) - 0.21, interp(belt, y1) - 0.175)
         if window:
             _window(p, s, window, belt)
@@ -385,6 +380,30 @@ def arch_lip(p, x_out, yc, zc, r, zb):
         _rod(p, BLK, (x_out + s * 0.004, u[0], u[1]), (x_out + s * 0.004, w[0], w[1]), 0.035)
 
 
+def wheel_liner(p, x_in, x_out, yc, zc, r, zb):
+    """A dark well round the upper half of a wheel: a back wall and a lining under the arch, so nothing shows past the tyre. x_in, x_out signed."""
+    a = math.asin(max(-1.0, min(1.0, (zb - zc) / (r + 0.01))))
+    pts = [(yc + (r + 0.01) * math.cos(t), zc + (r + 0.01) * math.sin(t))
+           for t in (math.pi - a + (2 * a - math.pi) * k / 8 for k in range(9))]
+    s = 1 if x_out > 0 else -1
+    prism(p, BLK, pts, x_in, x_in + s * 0.02)
+    for u, w in zip(pts, pts[1:]):
+        slope(p, BLK, x_in + s * 0.019, x_out, u, w, 0.012)
+
+
+def crease(p, colour, s, x_out, line):
+    """A narrow raised line along a side through the (y, z) points `line`: the body's shoulder. x_out is the panel's face (unsigned)."""
+    for (ya, za), (yb, zb) in zip(line, line[1:]):
+        rings = [[(s * (x_out - 0.004), y, z - 0.022), (s * (x_out + 0.012), y, z), (s * (x_out - 0.004), y, z + 0.022)]
+                 for y, z in ((ya, za), (yb, zb))]
+        hexa(p, colour, rings[0], rings[1])
+
+
+def shoulder(belt, y0, y1, drop=0.14):
+    """The crease's (y, z) points from y0 to y1: `drop` under the belt line."""
+    return [(y, interp(belt, y) - drop) for y in stations(belt, y0, y1)]
+
+
 def bumper(p, half_w, y_body, way, z0, z1):
     """A separate bumper standing proud of the body on two irons; way is -1 at the nose, 1 at the tail."""
     y_in, y_out = y_body + way * 0.022, y_body + way * 0.075
@@ -421,125 +440,6 @@ def exhaust_run(p, start, down_to, y_end, x_end):
     for u, w in ((start, a), (a, b), (b, c)):
         _rod(p, DARK, u, w, 0.055)
     p.cyl(TRIM, (x_end, y_end - 0.7, down_to), 0.075, 0.45, n=8, axis="y")
-
-
-# ===== sedan ======================================================================================================================
-SEDAN_SCREEN = ((-0.935, 0.975), (-0.69, 1.335))
-
-
-def sedan(body=BODY_BLUE, name="GV_Sedan_01"):
-    p = props_lib.Prop(name)
-    belt = [(-2.40, 0.76), (-2.0, 0.88), (-0.95, 0.98), (1.36, 0.98), (2.25, 0.97), (2.40, 0.90)]
-    hw, floor, roof = 0.89, 0.22, 1.335
-    hip_z = floor + SEAT_DROP
-    four_wheels(p, 0.8, -1.35, 1.35, 0.33, 0.24)
-    for s in (-1, 1):
-        _sedan_side(p, body, s, hw, belt)
-    _sedan_front(p, body, hw, belt)
-    _sedan_cabin(p, floor, hip_z, roof)
-    _sedan_trunk(p, body, hw, belt)
-    with tag(p, "roof"):
-        hexa(p, body, [(-0.72, -0.69, roof), (0.72, -0.69, roof), (0.72, 1.0, roof), (-0.72, 1.0, roof)],
-             [(-0.66, -0.59, roof + 0.045), (0.66, -0.59, roof + 0.045), (0.66, 0.9, roof + 0.045), (-0.66, 0.9, roof + 0.045)])
-    FACTS[name][CEILING] = roof
-    return p
-
-
-def _sedan_side(p, body, s, hw, belt):
-    side = "L" if s > 0 else "R"
-    side_body(p, body, s * hw, -2.40, -1.765, 0.36, belt)
-    side_body(p, body, s * hw, -1.765, -0.824 - DOOR_R - GAP, 0.24, belt, arch=(-1.35, 0.33, 0.41))
-    side_body(p, body, s * hw, 0.915, 1.765, 0.24, belt, arch=(1.35, 0.33, 0.41))
-    side_body(p, body, s * hw, 1.765, 2.40, 0.36, belt)
-    for y in (-1.35, 1.35):
-        arch_lip(p, s * hw, y, 0.33, 0.41, 0.25)
-    span(p, BLK, s * 0.78, s * 0.875, -0.90, 0.93, 0.19, 0.232)
-    door(p, f"{FRONT_DOOR}{side}", s, body, (s * 0.86, -0.824, 0.63), [(-0.824, 0.24), (-0.092, 0.24)], belt,
-         (0.855, 0.715, 1.295, (-0.79, -0.56, -0.12, -0.12)), mirror_at=(body, 0.88, -0.74, 0.985))
-    door(p, f"Door_R{side}", s, body, (s * 0.86, -0.024, 0.63), [(-0.024, 0.24), (0.90, 0.24)], belt,
-         (0.855, 0.715, 1.295, (0.04, 0.04, 0.76, 0.875)))
-    _rod(p, body, (s * 0.845, -0.915, 0.975), (s * 0.70, -0.66, 1.34), 0.065)
-    side_body(p, body, s * hw, -0.024 - DOOR_R - GAP - 0.03, -0.024 - DOOR_R - GAP, 0.23, belt)
-    _rod(p, BLK, (s * 0.735, -0.02, 0.24), (s * 0.735, -0.02, 0.98), 0.06)
-    _rod(p, BLK, (s * 0.74, -0.02, 0.97), (s * 0.61, -0.02, 1.34), 0.05)
-    prism_x = [(0.84, 0.93, 0.975), (0.86, 1.37, 0.975), (0.715, 1.0, 1.34), (0.715, 0.83, 1.34)]
-    hexa(p, body, [(s * x, y, z) for x, y, z in prism_x], [(s * (x - 0.045), y, z) for x, y, z in prism_x])
-
-
-def _sedan_front(p, body, hw, belt):
-    for s in (-1, 1):
-        for ya, yb in ((-2.394, -2.0), (-2.0, -0.955)):
-            slope(p, body, s * 0.66, s * (hw - 0.035), (ya, interp(belt, ya) - 0.002), (yb, interp(belt, yb) - 0.002), 0.035)
-    _hood_cowl(p, body, -0.975, interp(belt, -0.975), 0.652)
-    with p.part("Hood", pivot=(0, -0.975, interp(belt, -0.975) - LID_R), kind=HINGE, axis="x", limit=-60.0):
-        hinge(p, "Hood", "x", (0, -0.975, interp(belt, -0.975) - LID_R), LID_R, 1.30, (-0.45, 0.45), body)
-        for ya, yb in ((-2.40, -2.0), (-2.0, -0.975)):
-            a, b = (ya, interp(belt, ya)), (yb, interp(belt, yb))
-            rise = 0.022 if yb < -1.5 else 0.0
-            for s in (-1, 1):
-                hexa(p, body, [(0.0, a[0], a[1] + 0.022), (s * 0.652, a[0], a[1]), (s * 0.652, a[0], a[1] - 0.028), (0.0, a[0], a[1] - 0.006)],
-                     [(0.0, b[0], b[1] + rise), (s * 0.652, b[0], b[1]), (s * 0.652, b[0], b[1] - 0.028), (0.0, b[0], b[1] - 0.006)])
-    span(p, body, -hw + 0.061, hw - 0.061, -2.40, -2.345, 0.40, 0.725)
-    grille(p, 0.30, -2.405, 0.52, 0.66, bars=2)
-    lamps_front(p, 0.56, -2.40, 0.655, w=0.30, h=0.075)
-    bumper(p, hw + 0.012, -2.395, -1, 0.36, 0.48)
-    span(p, BLK, -0.80, 0.80, -2.38, -2.33, 0.28, 0.41)
-    engine_bay(p, body, 0.645, -2.33, -0.95, 0.25, belt)
-    with tag(p, ENGINE):
-        engines.place(p, "inline_four", (0.02, -1.52, 0.29), turn=True)
-        engines.radiator(p, (0, -2.19, 0.248), 0.80, 0.45)
-        engines.battery(p, (-0.50, -1.95, 0.45))
-        span(p, DARK, -0.644, -0.37, -2.08, -1.82, 0.42, 0.452)
-        engines.hose(p, [(0.22, -2.17, 0.66), (0.30, -1.90, 0.66), (0.28, -1.66, 0.62)])
-        span(p, BLUE, 0.45, 0.646, -1.15, -0.99, 0.55, 0.72)
-        p.cyl(LAMP, (0.535, -1.07, 0.735), 0.03, 0.03, n=8)
-    exhaust_run(p, engines.outlet("inline_four", (0.02, -1.52, 0.29), turn=True), 0.17, 2.34, 0.33)
-
-
-def _sedan_cabin(p, floor, hip_z, roof):
-    span(p, FLOOR, -0.822, 0.822, -0.93, 1.0, floor - 0.035, floor)
-    y_front, y_rear, x = -0.25, 0.66, 0.42
-    with tag(p, CABIN_TAG):
-        dashboard(p, 0.795, -0.93, -0.775, hip_z, x, SEDAN_SCREEN)
-        steering_wheel(p, (-x, -0.68, hip_z + 0.36), 0.165, (-x, -0.78, hip_z + 0.25))
-        pedals(p, -x, -0.93, floor)
-        for s in (-1, 1):
-            bucket_seat(p, (s * x, y_front, hip_z), floor, 0.42, 0.60)
-        rear = [(k * x, y_rear, hip_z) for k in (-1, 0, 1)]
-        bench_seat(p, rear, floor, 0.40, 0.61, 0.70, base_from=-0.19)
-        span(p, CABIN, -0.055, 0.055, -0.60, 0.05, floor - 0.002, hip_z - 0.16)
-        _rod(p, BLK, (0, -0.42, hip_z - 0.17), (0, -0.46, hip_z - 0.04), 0.03)
-    for n, hip in enumerate([(-x, y_front, hip_z), (x, y_front, hip_z)] + rear, 1):
-        seat_mark(p, n, hip)
-    pane(p, 0.815, 0.68, *SEDAN_SCREEN, -1)
-    pane(p, 0.80, 0.665, (1.321, 0.978), (0.98, 1.335), 1)
-    span(p, BLK, -0.16, 0.16, -0.65, -0.61, roof - 0.07, roof - 0.001)
-
-
-def _sedan_trunk(p, body, hw, belt):
-    span(p, CABIN, -0.83, 0.83, 0.975, 1.0, 0.222, 0.93)
-    span(p, CABIN, -0.79, 0.79, 0.99, 1.34, 0.93, 0.95)
-    span(p, DARK, -0.84, 0.84, 1.0, 2.33, 0.385, 0.42)
-    for s in (-1, 1):
-        span(p, DARK, s * 0.62, s * 0.832, 1.0, 1.80, 0.42, 0.775)
-        for ya, yb in ((1.362, 2.25), (2.25, 2.394)):
-            slope(p, body, s * 0.79, s * (hw - 0.035), (ya, interp(belt, ya) - 0.002), (yb, interp(belt, yb) - 0.002), 0.035)
-    z_hinge = interp(belt, 1.362) - LID_R
-    span(p, body, -0.80, 0.80, 1.362 - LID_R - GAP - 0.028, 1.362 - LID_R - GAP, z_hinge - 0.022, z_hinge + 0.008)
-    with p.part("Trunk", pivot=(0, 1.362, z_hinge), kind=HINGE, axis="x", limit=60.0):
-        hinge(p, "Trunk", "x", (0, 1.362, z_hinge), LID_R, 1.56, (-0.55, 0.55), body)
-        for ya, yb in ((1.362, 2.25), (2.25, 2.405)):
-            slope(p, body, -0.782, 0.782, (ya, interp(belt, ya)), (yb, interp(belt, yb)), 0.028)
-        span(p, body, -0.75, 0.75, 2.372, 2.40, 0.745, 0.885)
-        span(p, TRIM, -0.12, 0.12, 2.398, 2.41, 0.80, 0.83)
-    span(p, body, -hw + 0.061, hw - 0.061, 2.345, 2.40, 0.40, 0.737)
-    bumper(p, hw + 0.012, 2.395, 1, 0.36, 0.48)
-    span(p, BLK, -0.80, 0.80, 2.30, 2.37, 0.30, 0.41)
-    span(p, WHITE, -0.2, 0.2, 2.396, 2.412, 0.50, 0.66)
-    for s in (-1, 1):
-        span(p, BLK, s * 0.50, s * 0.86, 2.39, 2.412, 0.56, 0.72)
-        span(p, RED, s * 0.52, s * 0.84, 2.40, 2.425, 0.58, 0.70)
-    mark(p, CARGO, CARGO_1, (0, 1.68, 0.42), (1.22, 1.30, 0.50))
 
 
 # ===== pickup =====================================================================================================================
@@ -1075,35 +975,4 @@ def _tractor_rear(p, body):
     mark(p, CARGO, CARGO_1, (-0.61, 0.625, z0 + 0.02), (0.28, 0.31, 0.18))
 
 
-MODELS = {"GV_Sedan_01": sedan, "GV_Pickup_01": pickup, "GV_Ambulance_White_01": ambulance,
-          "GV_Motorcycle_01": motorcycle, "GV_Tractor_01": tractor}
-
-
-def build(name):
-    FACTS[name] = {"tags": {}}
-    obj, coll = MODELS[name](name=name).finish()
-    return obj, coll
-
-
-def main(names=None):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    common.configure(out=str(ROOT / "out"), glb=str(OUT), reset=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    interactions = {}
-    for name in names or MODELS:
-        _, coll = build(name)
-        common.export_glb(coll, name)
-        reg = props_lib.INTERACTIONS.get(name, {})
-        interactions[name] = reg
-        (OUT / f"{name}.interactions.json").write_text(json.dumps(reg, indent=1), encoding="utf-8")
-        tris = sum(len(q.vertices) - 2 for o in coll.all_objects if o.type == "MESH" for q in o.data.polygons)
-        FACTS[name]["triangles"] = tris
-        for o in list(coll.all_objects):
-            bpy.data.objects.remove(o, do_unlink=True)
-    (OUT / "facts.json").write_text(json.dumps(FACTS), encoding="utf-8")
-    for name, f in FACTS.items():
-        print("FACT", name, f["triangles"], {k: len(v) for k, v in f["tags"].items()})
-
-
-if __name__ == "__main__":
-    main(sys.argv[1:] or None)
+MODELS = {"GV_Pickup_01": pickup, "GV_Ambulance_White_01": ambulance, "GV_Motorcycle_01": motorcycle, "GV_Tractor_01": tractor}
