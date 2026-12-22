@@ -30,7 +30,9 @@ import decor
 import home_styles
 import appliance_kit
 import appliance_kitchen
-for _m in (common, props_lib, household, decor, home_styles, appliance_kit, appliance_kitchen):
+import appliance_service
+import appliance_outdoor
+for _m in (common, props_lib, household, decor, home_styles, appliance_kit, appliance_kitchen, appliance_service, appliance_outdoor):
     importlib.reload(_m)
 Prop = props_lib.Prop
 stack_fronts, front_rail = props_lib.stack_fronts, props_lib.front_rail
@@ -59,6 +61,10 @@ for _name, _fn in (("Fridge", appliance_kitchen.fridge), ("FridgeDispenser", app
                    ("Microwave", appliance_kitchen.microwave), ("Toaster", appliance_kitchen.toaster), ("Counter_Kitchen", appliance_kitchen.counter_kitchen),
                    ("BreadBox", appliance_kitchen.bread_box), ("Washer", appliance_kitchen.washer), ("Dryer", appliance_kitchen.dryer)):
     item("kitchen", _name)(_fn)
+for _group, _name, _fn in (("utilities", "FuseBox", appliance_service.fuse_box), ("service", "VendingMachine", appliance_service.vending_machine),
+                           ("service", "Cooler", appliance_service.cooler), ("outdoor", "Dumpster", appliance_outdoor.dumpster),
+                           ("outdoor", "TrashCan", appliance_outdoor.trash_can)):
+    item(_group, _name)(_fn)
 variant("Fridge", "Retro")(appliance_kitchen.fridge_retro)
 variant("Fridge", "Modern")(appliance_kitchen.fridge_modern)
 
@@ -352,87 +358,6 @@ def medicine_cabinet(a=0.0):
 
 
 # ===== Utilities and service ====================================================================================
-@item("utilities", "FuseBox")
-def fuse_box(a=0.0):
-    p = Prop("GI_FuseBox_01")
-    w, d, h = 0.4, 0.1, 0.5
-    shell(p, "metal_dark", w, d, h, t=0.015, z0=-h / 2, inner="fabric_grey")
-    back = d / 2 - 0.015                                                                # the back wall's inner face
-    for k in range(6):
-        p.box("black", (-0.1 + (k % 2) * 0.2, back - 0.03 + SINK, 0.14 - (k // 2) * 0.1), (0.07, 0.06, 0.05))   # breakers, 6 cm out from the back
-    door(p, "Door", "left", "metal_dark", -0.2, 0.2, -h / 2, h / 2, -d / 2, a, thick=0.015, limit=110, handle="metal_galv",
-         extra=lambda: p.box("cloth_red", (0.1, -d / 2 - 0.015 - 0.004 + SINK / 2, -0.18), (0.08, 0.008, 0.05)))   # the label, on the door's face
-    p.slot("Inside", (0, 0.0, -0.23), (0.3, 0.06, 0.1))
-    return p
-
-
-@item("service", "VendingMachine")
-def vending_machine(a=0.0):
-    p = Prop("GI_VendingMachine_01")
-    w, d, h = 0.85, 0.8, 1.9
-    yf = -d / 2
-    shell(p, "cloth_red", w, d, h, inner="metal_dark")
-    rows = (0.55, 0.85, 1.15, 1.45)
-    for z in rows:
-        shelf(p, "metal_galv", w, d, z, t=0.015)
-    p.box("cloth_red", (0.3, yf - 0.01, 1.1), (0.25, 0.02, 1.2))
-    p.box("black", (0.3, yf - 0.025, 1.3), (0.16, 0.012, 0.3))
-    p.box("cloth_red", (0, yf - 0.01, 0.41), (w - 0.06, 0.02, 0.18))             # lower front, open where the flap is (x -0.3..0.1)
-    p.box("cloth_red", (-0.35, yf - 0.01, 0.175), (0.1, 0.02, 0.29))
-    p.box("cloth_red", (0.25, yf - 0.01, 0.175), (0.3, 0.02, 0.29))
-    p.box("cloth_red", (0, yf - 0.01, 1.785), (w - 0.06, 0.02, 0.17))             # the header over the door, up to the top
-    p.box("glow_cyan", (0, yf - 0.02 - 0.006 + SINK / 2, 1.8), (0.5, 0.012, 0.1))  # the lit sign, on the header
-    door(p, "Door", "left", "cloth_red", -w / 2, 0.175, 0.5, 1.7, yf, a, thick=0.03, limit=100, handle="metal_galv",
-         extra=lambda: (p.box("glass", (-0.105, yf - 0.032, 1.1), (0.5, 0.008, 1.1)),))
-    door(p, "Flap", "top", "black", -0.3, 0.1, 0.03, 0.32, yf - 0.02, a, thick=0.02, limit=60, handle=None)   # the lower panels' height
-    for k, z in enumerate(rows):
-        p.slot(f"Row{k + 1}", (-0.1, 0, z + 0.0075), (0.5, 0.55, 0.27))
-    p.slot("Tray", (-0.1, yf + 0.15, 0.04), (0.3, 0.2, 0.2))
-    return p
-
-
-@item("service", "Cooler")
-def cooler(a=0.0):
-    p = Prop("GI_Cooler_01")
-    w, d, h = 0.7, 0.4, 0.4
-    shell(p, "truck_blue", w, d, h, t=0.04, top=False, inner="paint_white", front=True)
-    for sx in (-1, 1):
-        p.box("metal_dark", (sx * 0.37, 0, 0.3), (0.04, 0.14, 0.04))
-    lid_back(p, "Lid", "paint_white", 0, d / 2, h, w + 0.02, d + 0.02, 0.06, a, limit=-110)
-    p.slot("Inside", (0, 0, 0.04), (0.6, 0.3, 0.34))
-    return p
-
-
-@item("outdoor", "Dumpster")
-def dumpster(a=0.0):
-    p = Prop("GI_Dumpster_01")
-    w, d, h = 1.8, 0.9, 0.9
-    z0 = 0.14
-    shell(p, "tractor_green", w, d, h, t=0.05, z0=z0, top=False, inner="metal_dark", front=True)
-    p.box("metal_dark", (0, -d / 2 - 0.005, z0 + h - 0.05), (w, 0.03, 0.06))
-    p.box("metal_dark", (0, d / 2 + 0.005, z0 + h - 0.05), (w, 0.03, 0.06))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.cyl("rubber", (sx * (w / 2 - 0.12), sy * (d / 2 - 0.12), 0.07), 0.07, 0.05, n=8, axis="x")
-    top = z0 + h
-    lid_back(p, "LidL", "black", -w / 4, d / 2 + 0.02, top, w / 2, d + 0.04, 0.04, a, limit=-115)          # the two lids meet in the middle
-    lid_back(p, "LidR", "black", w / 4, d / 2 + 0.02, top, w / 2, d + 0.04, 0.04, a, limit=-115)
-    p.slot("Inside", (0, 0, z0 + 0.05), (1.6, 0.8, 0.7))
-    return p
-
-
-@item("outdoor", "TrashCan")
-def trash_can(a=0.0):
-    p = Prop("GI_TrashCan_01")
-    lathe(p, "metal_galv", [(0.0, 0.0001), (0.0, 0.22), (0.58, 0.26), (0.58, 0.24), (0.03, 0.2), (0.03, 0.0001)], n=8)
-    p.cyl("metal_dark", (0, 0, 0.45), 0.262, 0.03, n=8)
-    with p.part("Lid", pivot=(0, 0.26, 0.6), kind="hinge", axis="x", limit=-100, rest=-100 * _ajar("Lid") * a):
-        p.cyl("metal_dark", (0, 0.0, 0.615), 0.27, 0.03, n=8)
-        p.box("black", (0, -0.2, 0.64), (0.1, 0.03, 0.03))
-    p.slot("Inside", (0, 0, 0.04), (0.38, 0.38, 0.5))
-    return p
-
-
 @item("outdoor", "Mailbox")
 def mailbox(a=0.0):
     p = Prop("GI_Mailbox_01")
