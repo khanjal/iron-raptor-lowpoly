@@ -14,6 +14,8 @@ from kit_hands import hand
 TORSO, ARM, LEG, NECK, FOOT, HAND = "torso", "arm", "leg", "neck", "foot", "hand"
 OVERLAP = .015                 # how far the skin goes on under the open edge of a piece
 PELVIS, SPINE_TOP = "pelvis", "spine_03"
+# swatches of the face that no clothes use, so that repainting clothes never repaints an eye
+WHITE, PUPIL = "label_white", "shadow"
 
 # head rings: (z above the chin, [seven (x, y, dz)] from the front centre to the back centre). The brow stands out only a little, so no shadow hides the eyes.
 FACE_HEAD = [
@@ -28,16 +30,16 @@ FACE_HEAD = [
 
 # torso: z, half width, front y, back y. Rows: crotch, hips, waist, ribs, chest, shoulders, neck base, neck root
 TORSOS = {
-    "man": [(.86, .105, -.062, .082), (.94, .160, -.102, .122), (1.07, .134, -.092, .092), (1.20, .166, -.122, .106), (1.33, .204, -.136, .130),
-            (1.43, .212, -.100, .136), (1.505, .100, -.058, .088), (1.53, .060, -.046, .066)],
+    "man": [(.86, .105, -.062, .082), (.94, .154, -.100, .120), (1.07, .158, -.096, .096), (1.20, .184, -.124, .110), (1.33, .212, -.138, .132),
+            (1.43, .218, -.100, .138), (1.505, .100, -.058, .088), (1.53, .060, -.046, .066)],
     "woman": [(.86, .100, -.058, .080), (.94, .166, -.096, .122), (1.07, .108, -.078, .078), (1.20, .126, -.102, .086), (1.33, .158, -.144, .100),
               (1.43, .172, -.092, .110), (1.505, .078, -.046, .074), (1.53, .048, -.036, .056)],
     "kid": [(.86, .096, -.064, .080), (.94, .134, -.098, .106), (1.07, .124, -.096, .092), (1.20, .130, -.098, .092), (1.33, .146, -.100, .100),
             (1.43, .162, -.084, .104), (1.505, .080, -.050, .074), (1.53, .048, -.038, .056)],
 }
 # an older body, by shape alone: narrow dropped shoulders, a rounded upper back, a sunken chest and a soft belly
-TORSOS["elder"] = [(.86, .105, -.062, .082), (.94, .156, -.108, .120), (1.07, .146, -.130, .090), (1.20, .146, -.120, .116), (1.33, .170, -.100, .158),
-                   (1.43, .172, -.064, .172), (1.505, .090, -.048, .096), (1.53, .056, -.044, .070)]
+TORSOS["elder"] = [(.86, .105, -.062, .082), (.94, .160, -.108, .122), (1.07, .160, -.136, .096), (1.20, .154, -.120, .140), (1.33, .162, -.096, .196),
+                   (1.40, .172, -.070, .200), (1.47, .112, -.052, .150), (1.53, .054, -.044, .074)]
 FACTOR_Z = (.94, 1.07, 1.20, 1.33, 1.43, 1.505)      # where the six build factors of builds.json apply
 # arm: |x|, radius. leg: z, centre y, radius x, radius y
 ARMS = {"man": [(.13, .058), (.195, .072), (.29, .056), (.42, .042), (.47, .042), (.54, .050), (.64, .038), (.74, .026)],
@@ -50,7 +52,8 @@ LEGS = {"man": [(.98, .006, .072, .086), (.88, .004, .088, .096), (.74, .004, .0
                   (.49, .008, .042, .046), (.39, .022, .052, .058), (.27, .032, .036, .040), (.16, .034, .029, .032), (.10, .036, .031, .035)]}
 LEGS["elder"] = LEGS["kid"] = LEGS["man"]
 HEAD_SIZE = {"man": 1.17, "woman": 1.16, "elder": 1.16, "kid": 1.55}
-STOOP = {"elder": .055}
+STOOP = {"elder": .075}
+SLUMP = {"elder": .032}                 # how far an older head has sunk into its shoulders
 ARM_THICK = {"man": 1.10, "woman": 1.14, "elder": .90, "kid": 1.16}     # on the radii of the tables above
 LEG_THICK = {"man": 1.08, "woman": 1.08, "elder": .88, "kid": 1.14}
 # how much further than builds.json the kit goes from the average build, so the three read apart as black outlines
@@ -70,13 +73,17 @@ def interpolate(value, rows):
     return rows[-1][1:]
 
 
-def contrasted(region):
-    """builds.json's factors with their distance from 1 (the belly: from 0) stretched by CONTRAST."""
+def contrasted(region, straight):
+    """builds.json's factors with their distance from 1 (the belly: from 0) stretched by CONTRAST. straight: the waist is never narrower than the
+    line from hips to ribs, as a man's is not."""
     out = dict(region)
     for name, k in CONTRAST.items():
         home = 0.0 if name == "belly" else 1.0
         value = region[name]
         out[name] = [home + (v - home) * k for v in value] if isinstance(value, list) else home + (value - home) * k
+    if straight:
+        width = out["torsoWidth"]
+        out["torsoWidth"] = [width[0], max(width[1], (width[0] + width[2]) / 2), *width[2:]]
     return out
 
 
@@ -86,7 +93,7 @@ class Figure(Body):
     def __init__(self, base, mf, pieces):
         super().__init__()
         self.base = base
-        self.factor = contrasted(builds.region(mf))
+        self.factor = contrasted(builds.region(mf), base != "woman")
         self.pieces = pieces
         self.stoop = STOOP.get(base, 0.0)
 
@@ -94,6 +101,9 @@ class Figure(Body):
     def lean(self, z):
         """How far forward (-y) an older back has come at height z."""
         return -self.stoop * max(0.0, min(1.0, (z - 1.05) / .45))
+
+    def chin(self):
+        return 1.560 - SLUMP.get(self.base, 0.0)
 
     def torso_at(self, z):
         """(half width, front y, back y) of the skin at height z."""
@@ -133,7 +143,7 @@ class Figure(Body):
 
     def outward(self, p):
         """The direction from the bone under a point on the body to the point: which way is "out" there."""
-        if abs(p.x) > .19 and p.z > 1.30:
+        if (abs(p.x) > .15 and p.z > 1.33) or (abs(p.x) > .11 and p.z > 1.47):      # the arm, and the top of the shoulder
             return Vector((0.0, p.y - .067, p.z - 1.441)).normalized()
         if p.z < .90:
             return Vector((p.x - self.leg_x() * (1 if p.x > 0 else -1), p.y - self.leg_at(p.z)[0], 0.0)).normalized()
@@ -141,7 +151,7 @@ class Figure(Body):
 
     def socket(self, name):
         """(point, bone) where something worn is fixed. Head points are given before the head is scaled, as the head itself is."""
-        chin, y0, w = 1.560, -.004 + self.lean(1.6), self.factor["face"]
+        chin, y0, w = self.chin(), -.004 + self.lean(1.6), self.factor["face"]
         waist_w, front, back = self.torso_at(1.06)
         chest = self.torso_at(1.33)
         wrist = self.arm_radius(.70)
@@ -222,7 +232,7 @@ class Figure(Body):
     # ------------------------------------------------------------ head and face
     def face(self, look):
         """The head with its face. look: skin, brow, mouth (swatch names). Returns what head pieces need."""
-        chin = 1.560
+        chin = self.chin()
         head = {"chin": chin, "size": (self.factor["face"] * (.98 if self.base == "woman" else 1.02), 1.0, 1.0), "y": -.004 + self.lean(1.6)}
         first = self.head(FACE_HEAD, head, look["skin"])
         head["skull"] = len(self.s.faces)
@@ -251,13 +261,13 @@ class Figure(Body):
             pts = [Vector((x + u, hit(x + u, z + v, hit(x, z)) - lift, z + v)) for u, v in points]
             self.s.plate(pts, (0, lift + .010, 0), colour, HEAD)
 
-        lay(((-w, 0), (-w * .50, h), (w * .45, h), (w, 0), (w * .45, -h), (-w * .50, -h)), .002, "paint_white")
-        lay(((-.0105, .001), (-.0070, h), (.0070, h), (.0105, .001), (.0065, -h), (-.0065, -h)), .0035, "black")
-        lay(((.0015, .0045), (.0050, .0010), (.0085, .0045), (.0050, .0080)), .0048, "paint_white")
+        lay(((-w, 0), (-w * .50, h), (w * .45, h), (w, 0), (w * .45, -h), (-w * .50, -h)), .002, WHITE)
+        lay(((-.0105, .001), (-.0070, h), (.0070, h), (.0105, .001), (.0065, -h), (-.0065, -h)), .0035, PUPIL)
+        lay(((.0015, .0045), (.0050, .0010), (.0085, .0045), (.0050, .0080)), .0048, WHITE)
         lid = ((-w * 1.10, .0010), (-w * .50, h - .0022), (w * .45, h - .0022), (w * 1.10, .0010), (w * .50, h + .0060), (-w * .55, h + .0060))
         lay(lid, .0062, skin)
         for (u0, v0), (u1, v1) in zip(lid[:3], lid[1:4]):
-            self.bar(hit, x + u0, z + v0, x + u1, z + v1, .0017, "black", proud=.0068)
+            self.bar(hit, x + u0, z + v0, x + u1, z + v1, .0017, PUPIL, proud=.0068)
 
     def nose(self, hit, head, colour):
         """A short nose with a blunt tip."""

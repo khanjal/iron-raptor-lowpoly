@@ -46,7 +46,7 @@ def work_shirt(colour="flannel", trim="barn_red"):
 
     def draw(f, _head):
         start = len(f.s.faces)
-        torso_tube(f, steps([1.07, 1.20, 1.33, 1.43, 1.505], hem, 1.53), SHIRT_EASE, colour)
+        torso_tube(f, steps([1.10, 1.20, 1.33, 1.43, 1.505], hem, 1.53), SHIRT_EASE, colour)
         hit = f.s.surface(start)
         shirt_front(f, hit, trim)
         for side, sgn in SIDES:

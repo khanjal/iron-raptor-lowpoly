@@ -38,21 +38,21 @@ RECIPES = {
                "look": {"skin": "skin_tan", "brow": "hair_grey"},
                "pieces": [FARMER_CAP, WEAR["short_hair"]("hair_grey"), WEAR["full_beard"]("hair_grey", "wood_dark"), FARMER_SHIRT, JEANS, FARMER_BOOTS]},
     "farmer_spouse": {"id": "GP_FarmerSpouse_01", "height": 1.690, "role": "Spouse", "base": "woman",
-                      "look": {"skin": "skin_pale", "brow": "hair_blond", "mouth": "cloth_red"},
+                      "look": {"skin": "skin_pale", "brow": "hair_blond", "mouth": "meat_red"},
                       "pieces": [WEAR["braid_hair"]("hair_blond", "wood_dark"), WEAR["dress_top"]("cream", "wood_dark"),
                                  WEAR["long_skirt"]("cream", "wood_dark"), WEAR["boots"]("wood_dark", "wood_dark", size=.80)]},
     "kid": {"id": "GP_FarmerKid_01", "height": 1.382, "role": "Kid", "base": "kid",
-            "look": {"skin": "skin_pale", "brow": "hair_blond", "mouth": "cloth_red"},
+            "look": {"skin": "skin_pale", "brow": "hair_blond", "mouth": "meat_red"},
             "pieces": [WEAR["mop_hair"]("hair_blond"), WEAR["tee"]("rust", "cream"), WEAR["trousers"]("denim"),
                        WEAR["boots"]("rubber", "paint_white", top=.22, size=.90)]},
 }
 # the proof of swapping: the farmer's hat, shirt and boots on the other base
 RECIPES["crossed"] = {"id": "GP_Crossed_Test", "height": 1.720, "role": "Spouse", "base": "woman",
-                      "look": {"skin": "skin_dark", "brow": "hair_black", "mouth": "cloth_red"},
+                      "look": {"skin": "skin_dark", "brow": "hair_black", "mouth": "meat_red"},
                       "pieces": [FARMER_CAP, WEAR["braid_hair"]("hair_black", "cloth_red"), FARMER_SHIRT, JEANS, FARMER_BOOTS]}
 # the proof of the layers: a jacket over the shirt, a hat over the braid, glasses, boots over the trousers
 RECIPES["layers"] = {"id": "GP_Layers_Test", "height": 1.720, "role": "Spouse", "base": "woman",
-                     "look": {"skin": "skin", "brow": "dark_brown", "mouth": "cloth_red"},
+                     "look": {"skin": "skin", "brow": "dark_brown", "mouth": "meat_red"},
                      "pieces": [WEAR["braid_hair"]("dark_brown", "cloth_red"), WEAR["brim_hat"](), WEAR["glasses"](),
                                 WEAR["work_shirt"]("cream", "straw"), WEAR["jacket"]("denim", "wood_dark"), WEAR["trousers"]("tan"),
                                 WEAR["boots"]("rubber", "wood_dark", top=.30, over=True)]}
@@ -77,15 +77,19 @@ def under_cloth(figure, pieces):
     hidden = set()
     for low in sorted(set(layer) & set(clothing)):
         outer = [face for i, face in enumerate(s.faces) if layer[i] in clothing and layer[i] > low and i not in figure.hidden]
+        above = {layer[i] for i in range(len(s.faces)) if layer[i] in clothing and layer[i] > low}
         if not outer:
             continue
         tree = BVHTree.FromPolygons(s.verts, outer)
         for i, face in enumerate(s.faces):
             if layer[i] != low:
                 continue
-            points = [s.verts[v] for v in face]
-            points.append(sum(points, Vector()) / len(points))
-            if all(tree.ray_cast(p, figure.outward(p), .06)[0] is not None for p in points):
+            corners = [s.verts[v] for v in face]
+            middle = sum(corners, Vector()) / len(corners)
+            under = [tree.ray_cast(p, figure.outward(p), .07)[0] is not None for p in corners]
+            # outerwear hides what it mostly covers; other cloth only what it covers wholly
+            enough = any(under) if kit_pieces.LAYERS["outer"] in above else all(under)
+            if enough and tree.ray_cast(middle, figure.outward(middle), .07)[0] is not None:
                 hidden.add(i)
     return hidden
 

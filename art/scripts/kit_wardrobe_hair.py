@@ -24,7 +24,7 @@ def braid_hair(colour="hair_blond", tie="wood_dark"):
         def chosen(c):
             z = c.z - chin
             # the fringe is the skull's own front, lower on one side
-            return z > .222 or (c.x < .01 and z > .205) or (c.y > y0 - .045 and z > .100) or (c.y > y0 + .030 and z > .050)
+            return z > .200 or (z > .185 and abs(c.x) > .055) or (c.y > y0 - .060 and z > .100) or (c.y > y0 + .030 and z > .050)
 
         head_cover(f, head, chosen, colour, .019)
         stops = [(1.45, "spine_03"), (1.60, HEAD)]
@@ -48,14 +48,20 @@ def mop_hair(colour="hair_blond"):
 
         def chosen(c):
             z = c.z - chin
-            return z > .222 or (c.y > y0 - .040 and z > .105) or (c.y > y0 + .030 and z > .050) or (c.x < -.020 and z > .190)
+            return z > .200 or (z > .185 and abs(c.x) > .055) or (c.y > y0 - .060 and z > .105) or (c.y > y0 + .030 and z > .050)
 
-        head_cover(f, head, chosen, colour, .026)
+        # a parting: the two sides of it lie at different heights
+        head_cover(f, head, lambda c: chosen(c) and c.x < .025, colour, .036)
+        head_cover(f, head, lambda c: chosen(c) and c.x >= .025, colour, .016)
         if head["hat"] < NO_HAT:
             return
-        for x in (-.055, -.010, .040):
-            tuft = ((x - .022, -.112, .236), (x + .026, -.112, .236), (x + .008, -.122, .196))
-            f.s.plate([(px, py + y0, chin + pz) for px, py, pz in tuft], (0, .022, 0), colour, HEAD)
+        # broken edges: locks over the forehead and round the nape, no two alike
+        for x, drop, y in ((-.064, .066, -.140), (-.030, .080, -.150), (.004, .046, -.150), (.068, .062, -.134)):
+            lock = ((x - .022, y + .008, .236), (x + .024, y + .006, .232), (x - .006, y - .008, .236 - drop))
+            f.s.plate([(px, py + y0, chin + pz) for px, py, pz in lock], (0, .022, 0), colour, HEAD)
+        for x, drop, y in ((-.070, .050, .086), (-.020, .066, .108), (.042, .044, .104)):
+            lock = ((x - .026, y, .070), (x + .026, y, .070), (x + .006, y + .006, .070 - drop))
+            f.s.plate([(px, py + y0, chin + pz) for px, py, pz in lock], (0, -.022, 0), colour, HEAD)
 
     return Piece(draw, (), ("hair",), LAYERS["worn"])
 

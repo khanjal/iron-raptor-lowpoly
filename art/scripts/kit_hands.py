@@ -16,10 +16,13 @@ BONES = {bone["name"]: bone for bone in SKELETON["bones"]}
 FINGERS = ("index", "middle", "ring", "pinky")
 DIGITS = ("thumb", *FINGERS)
 # half thickness at the base and at the tip
-RADIUS = {"thumb": (.0200, .0110), "index": (.0128, .0094), "middle": (.0132, .0096), "ring": (.0126, .0092), "pinky": (.0114, .0086)}
+RADIUS = {"thumb": (.0230, .0150), "index": (.0147, .0112), "middle": (.0152, .0115), "ring": (.0145, .0110), "pinky": (.0131, .0102)}
 CURL = (0.0, -.003, -.009, -.017)          # the rest mesh droops a little, so an idle hand is not a rake
 TUCK = (0.0, .006, .012, .020)             # and its thumb lies closer to the hand than the joints do
-SHORT = .50                                # the thumb's mesh ends this far from its last joint to the skeleton's leaf
+THUMB_SHORT = .05                          # the thumb's mesh ends this far from its last joint to the skeleton's leaf
+FINGER_SHORT = .55                         # and a finger's this far
+SPREAD = {"index": -.005, "middle": -.001, "ring": .007, "pinky": .010}     # the meshes stand a little further apart than the joints
+KNUCKLE = 1.22                             # the thumb's middle joint stands out by this
 ACROSS, UP, ALONG = (0, 1, 0), (0, 0, 1), (1, 0, 0)
 
 
@@ -36,11 +39,12 @@ def digit_mesh(f, digit, sgn, colour, thick):
     points, bones = joints(digit, sgn)
     base, tip = RADIUS[digit]
     if digit == "thumb":
-        points[3] = points[2].lerp(points[3], SHORT)
+        points[3] = points[2].lerp(points[3], THUMB_SHORT)
         points = [p + Vector((0, d, 0)) for p, d in zip(points, TUCK)]
     else:
-        points = [p + Vector((0, 0, d)) for p, d in zip(points, CURL)]
-    start = points[0] + (points[0] - points[1]) * .30          # inside the palm
+        points[3] = points[2].lerp(points[3], FINGER_SHORT)
+        points = [p + Vector((0, SPREAD[digit], d)) for p, d in zip(points, CURL)]
+    start = points[0] + (points[0] - points[1]) * (.12 if digit == "thumb" else .30)          # inside the palm
     path = [start, points[1], points[2], points[3]]
     weights = [{bones[0]: 1.0}, {bones[0]: .5, bones[1]: .5}, {bones[1]: .5, bones[2]: .5}, {bones[2]: 1.0}]
     rows = []
@@ -48,7 +52,7 @@ def digit_mesh(f, digit, sgn, colour, thick):
         along = (path[min(k + 1, 3)] - path[max(k - 1, 0)]).normalized()
         across = along.cross(Vector(UP)).normalized()
         up = across.cross(along).normalized()
-        r = (base + (tip - base) * k / 3) * thick[0] + thick[1]
+        r = (base + (tip - base) * k / 3) * thick[0] * (KNUCKLE if digit == "thumb" and k == 2 else 1.0) + thick[1]
         rows.append([f.s.vert(q, weight) for q in ellipse(point, r, r * .92, 4, across, up)])
     for low, high in zip(rows, rows[1:]):
         for k in range(4):
@@ -78,7 +82,7 @@ def finger(curls, spread=0.0):
     return [aim(c, spread) for c in curls]
 
 
-CURLED = (72, 152, 210)
+CURLED = (68, 142, 188)
 STRAIGHT = (-2, 0, 2)
 TUCKED = [Vector((.80, -.05, -.60)), Vector((.45, .75, -.48)), Vector((.15, .98, -.12))]      # the thumb across the curled fingers
 # name -> (roll of the hand about the arm in degrees, the three directions of each digit)
@@ -92,7 +96,7 @@ POSES = {
     "vulcan": (0, {"thumb": [Vector((.80, -.60, -.08))] * 3, "index": finger(STRAIGHT, -13), "middle": finger(STRAIGHT, -9),
                    "ring": finger(STRAIGHT, 13), "pinky": finger(STRAIGHT, 17)}),
     "grip": (0, {"thumb": [Vector((.62, -.30, -.72)), Vector((.62, .20, -.76)), Vector((.40, .55, -.73))],
-                 **{name: finger((40, 105, 160)) for name in FINGERS}}),
+                 **{name: finger((34, 92, 138)) for name in FINGERS}}),
 }
 
 

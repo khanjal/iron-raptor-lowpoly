@@ -22,7 +22,7 @@ def trousers(colour="denim", belt="wood_dark", buckle="straw"):
     def draw(f, _head):
         hem = max(low, f.rise - .035)        # tucked into footwear that is worn over them
         seat = [.86, .94, 1.04, waist]
-        rings = [f.torso_skin(z, TROUSER_EASE) for z in seat]
+        rings = [f.torso_skin(z, TROUSER_EASE + (.007 if z > 1.0 else 0.0)) for z in seat]
         f.s.loft(rings, lambda band, _s: belt if band == len(seat) - 2 else colour, f.torso_weights, caps=(True, False))
         w, front, back = f.torso_at(waist)
         lip(f, rings[-1], (0, (front + back) / 2, waist), TROUSER_EASE + .004, (0, 0, -.02), belt, f.torso_weights)

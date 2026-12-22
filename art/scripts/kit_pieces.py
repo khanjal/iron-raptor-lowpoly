@@ -19,7 +19,7 @@ SPINE = "spine_03"
 # what lies under what: a higher layer is outside, and faces of a lower one that are wholly under it are dropped
 LAYERS = {"skin": 0, "under": 1, "tucked": 2, "bottom": 3, "top": 4, "outer": 5, "worn": 6}
 # how far off the skin each layer's cloth lies, so that an outer piece clears any inner one
-UNDER_EASE, SHIRT_EASE, TROUSER_EASE, TOP_EASE, OUTER_EASE = .004, .010, .022, .027, .038
+UNDER_EASE, SHIRT_EASE, TROUSER_EASE, TOP_EASE, OUTER_EASE = .004, .010, .022, .029, .040
 HAT_ROOM = .012              # hair under a hat is no thicker than this, and a hat is built to clear it
 NO_HAT = 9.0
 WARDROBE = {}                # name -> (group, function)
