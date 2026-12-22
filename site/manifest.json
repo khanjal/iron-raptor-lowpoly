@@ -27432,6 +27432,3502 @@
    ]
   },
   {
+   "id": "NT_Bramble_01",
+   "name": "Bramble, small",
+   "type": "nature/clutter/bramble",
+   "tags": [
+    "autumn",
+    "berry",
+    "blackberry",
+    "bramble",
+    "clutter",
+    "dry",
+    "frost",
+    "ground",
+    "hedge",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "thorn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 702,
+   "size": [
+    0.6,
+    0.339,
+    0.523
+   ],
+   "glb": "models/NT_Bramble_01.glb",
+   "thumb": "thumbs/NT_Bramble_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bramble_02",
+    "NT_Bramble_03"
+   ],
+   "paintable": [
+    {
+     "part": "Red berries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Black berries",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Canes",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "47": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bramble_02",
+   "name": "Bramble bush",
+   "type": "nature/clutter/bramble",
+   "tags": [
+    "autumn",
+    "berry",
+    "blackberry",
+    "bramble",
+    "clutter",
+    "dry",
+    "frost",
+    "ground",
+    "hedge",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "thorn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1124,
+   "size": [
+    1.191,
+    0.62,
+    1.199
+   ],
+   "glb": "models/NT_Bramble_02.glb",
+   "thumb": "thumbs/NT_Bramble_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bramble_01",
+    "NT_Bramble_03"
+   ],
+   "paintable": [
+    {
+     "part": "Red berries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Black berries",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Canes",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "47": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bramble_03",
+   "name": "Bramble, long strip",
+   "type": "nature/clutter/bramble",
+   "tags": [
+    "autumn",
+    "berry",
+    "blackberry",
+    "bramble",
+    "clutter",
+    "dry",
+    "frost",
+    "ground",
+    "hedge",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "thorn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1264,
+   "size": [
+    2.0,
+    0.59,
+    0.65
+   ],
+   "glb": "models/NT_Bramble_03.glb",
+   "thumb": "thumbs/NT_Bramble_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bramble_01",
+    "NT_Bramble_02"
+   ],
+   "paintable": [
+    {
+     "part": "Red berries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Black berries",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Canes",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "47": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_DirtPatch_01",
+   "name": "Bare earth, small",
+   "type": "nature/clutter/dirt-patch",
+   "tags": [
+    "brown",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "ground",
+    "mud",
+    "outdoor",
+    "patch",
+    "red-earth",
+    "sandy",
+    "soil",
+    "terrain",
+    "wet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 486,
+   "size": [
+    0.6,
+    0.132,
+    0.564
+   ],
+   "glb": "models/NT_DirtPatch_01.glb",
+   "thumb": "thumbs/NT_DirtPatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_DirtPatch_02",
+    "NT_DirtPatch_03"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Dark earth",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Clods",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Dry blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "58": "#B79A6A",
+      "1": "#7A4A2E",
+      "10": "#D9B957",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "58": "#1F1A17",
+      "1": "#1B1B1E",
+      "10": "#D9B957",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "58": "#C49A5E",
+      "1": "#C9A06A",
+      "10": "#D9B957",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "58": "#9A5A3A",
+      "1": "#6B3A28",
+      "10": "#D9B957",
+      "53": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_DirtPatch_02",
+   "name": "Bare earth, medium",
+   "type": "nature/clutter/dirt-patch",
+   "tags": [
+    "brown",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "ground",
+    "mud",
+    "outdoor",
+    "patch",
+    "red-earth",
+    "sandy",
+    "soil",
+    "terrain",
+    "wet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 772,
+   "size": [
+    1.2,
+    0.137,
+    1.061
+   ],
+   "glb": "models/NT_DirtPatch_02.glb",
+   "thumb": "thumbs/NT_DirtPatch_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_DirtPatch_01",
+    "NT_DirtPatch_03"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Dark earth",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Clods",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Dry blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "58": "#B79A6A",
+      "1": "#7A4A2E",
+      "10": "#D9B957",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "58": "#1F1A17",
+      "1": "#1B1B1E",
+      "10": "#D9B957",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "58": "#C49A5E",
+      "1": "#C9A06A",
+      "10": "#D9B957",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "58": "#9A5A3A",
+      "1": "#6B3A28",
+      "10": "#D9B957",
+      "53": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_DirtPatch_03",
+   "name": "Bare earth, large",
+   "type": "nature/clutter/dirt-patch",
+   "tags": [
+    "brown",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "ground",
+    "mud",
+    "outdoor",
+    "patch",
+    "red-earth",
+    "sandy",
+    "soil",
+    "terrain",
+    "wet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1086,
+   "size": [
+    1.695,
+    0.134,
+    2.0
+   ],
+   "glb": "models/NT_DirtPatch_03.glb",
+   "thumb": "thumbs/NT_DirtPatch_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_DirtPatch_01",
+    "NT_DirtPatch_02"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Dark earth",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Clods",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Dry blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "58": "#B79A6A",
+      "1": "#7A4A2E",
+      "10": "#D9B957",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "58": "#1F1A17",
+      "1": "#1B1B1E",
+      "10": "#D9B957",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "58": "#C49A5E",
+      "1": "#C9A06A",
+      "10": "#D9B957",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "58": "#9A5A3A",
+      "1": "#6B3A28",
+      "10": "#D9B957",
+      "53": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Gravel_01",
+   "name": "Gravel, small patch",
+   "type": "nature/clutter/gravel",
+   "tags": [
+    "clutter",
+    "dry-earth",
+    "gravel",
+    "grey",
+    "ground",
+    "outdoor",
+    "path",
+    "red-earth",
+    "road",
+    "sandy",
+    "stones",
+    "terrain",
+    "wet",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 612,
+   "size": [
+    0.458,
+    0.054,
+    0.5
+   ],
+   "glb": "models/NT_Gravel_01.glb",
+   "thumb": "thumbs/NT_Gravel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Gravel_02"
+   ],
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Light stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Sandy stones",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Dark stones",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF",
+      "35": "#E9DCC0",
+      "55": "#8B8578"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8A85",
+      "35": "#7A4A2E",
+      "55": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#B79A6A",
+     "swap": {
+      "53": "#B79A6A",
+      "46": "#D9CDB5",
+      "35": "#D8BE6A",
+      "55": "#C9A06A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#A8553F",
+      "35": "#9A5A3A",
+      "55": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Gravel_02",
+   "name": "Gravel, wide patch",
+   "type": "nature/clutter/gravel",
+   "tags": [
+    "clutter",
+    "dry-earth",
+    "gravel",
+    "grey",
+    "ground",
+    "outdoor",
+    "path",
+    "red-earth",
+    "road",
+    "sandy",
+    "stones",
+    "terrain",
+    "wet",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 666,
+   "size": [
+    1.0,
+    0.091,
+    0.751
+   ],
+   "glb": "models/NT_Gravel_02.glb",
+   "thumb": "thumbs/NT_Gravel_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Gravel_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Light stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Sandy stones",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Dark stones",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF",
+      "35": "#E9DCC0",
+      "55": "#8B8578"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8A85",
+      "35": "#7A4A2E",
+      "55": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#B79A6A",
+     "swap": {
+      "53": "#B79A6A",
+      "46": "#D9CDB5",
+      "35": "#D8BE6A",
+      "55": "#C9A06A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#A8553F",
+      "35": "#9A5A3A",
+      "55": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ivy_01",
+   "name": "Ivy mat",
+   "type": "nature/clutter/ivy",
+   "tags": [
+    "autumn",
+    "climbing",
+    "clutter",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "green",
+    "ground",
+    "ivy",
+    "leaves",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "vine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 770,
+   "size": [
+    0.8,
+    0.091,
+    0.68
+   ],
+   "glb": "models/NT_Ivy_01.glb",
+   "thumb": "thumbs/NT_Ivy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ivy_02",
+    "NT_Ivy_03",
+    "NT_Ivy_04"
+   ],
+   "paintable": [
+    {
+     "part": "Deep leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Runners",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E9A3E",
+     "swap": {
+      "52": "#6E9A3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A4A2E",
+     "swap": {
+      "52": "#7A4A2E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A9B5A4",
+     "swap": {
+      "52": "#A9B5A4",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ivy_02",
+   "name": "Ivy on a wall",
+   "type": "nature/clutter/ivy",
+   "tags": [
+    "autumn",
+    "climbing",
+    "clutter",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "green",
+    "ground",
+    "ivy",
+    "leaves",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "vine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1134,
+   "size": [
+    1.0,
+    1.254,
+    0.072
+   ],
+   "glb": "models/NT_Ivy_02.glb",
+   "thumb": "thumbs/NT_Ivy_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ivy_01",
+    "NT_Ivy_03",
+    "NT_Ivy_04"
+   ],
+   "paintable": [
+    {
+     "part": "Deep leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Runners",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E9A3E",
+     "swap": {
+      "52": "#6E9A3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A4A2E",
+     "swap": {
+      "52": "#7A4A2E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A9B5A4",
+     "swap": {
+      "52": "#A9B5A4",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ivy_03",
+   "name": "Ivy up a post",
+   "type": "nature/clutter/ivy",
+   "tags": [
+    "autumn",
+    "climbing",
+    "clutter",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "green",
+    "ground",
+    "ivy",
+    "leaves",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "vine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1050,
+   "size": [
+    0.328,
+    1.18,
+    0.385
+   ],
+   "glb": "models/NT_Ivy_03.glb",
+   "thumb": "thumbs/NT_Ivy_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ivy_01",
+    "NT_Ivy_02",
+    "NT_Ivy_04"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Runners",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Post",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44",
+      "38": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ivy_04",
+   "name": "Ivy in a corner",
+   "type": "nature/clutter/ivy",
+   "tags": [
+    "autumn",
+    "climbing",
+    "clutter",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "green",
+    "ground",
+    "ivy",
+    "leaves",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "vine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1168,
+   "size": [
+    0.827,
+    1.135,
+    0.704
+   ],
+   "glb": "models/NT_Ivy_04.glb",
+   "thumb": "thumbs/NT_Ivy_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ivy_01",
+    "NT_Ivy_02",
+    "NT_Ivy_03"
+   ],
+   "paintable": [
+    {
+     "part": "Deep leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Runners",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E9A3E",
+     "swap": {
+      "52": "#6E9A3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A4A2E",
+     "swap": {
+      "52": "#7A4A2E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A9B5A4",
+     "swap": {
+      "52": "#A9B5A4",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LeafLitter_01",
+   "name": "Leaf litter, small",
+   "type": "nature/clutter/leaf-litter",
+   "tags": [
+    "autumn",
+    "brown",
+    "clutter",
+    "dry",
+    "fallen",
+    "floor",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "leaf",
+    "leaves",
+    "litter",
+    "outdoor",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.492,
+    0.055,
+    0.5
+   ],
+   "glb": "models/NT_LeafLitter_01.glb",
+   "thumb": "thumbs/NT_LeafLitter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LeafLitter_02",
+    "NT_LeafLitter_03"
+   ],
+   "paintable": [
+    {
+     "part": "Orange leaves",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Red leaves",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Brown leaves",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "100": "#5E8C4A",
+      "4": "#4F7A32",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "100": "#C49A5E",
+      "4": "#7A4A2E",
+      "58": "#C9A06A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "100": "#E6DFCF",
+      "4": "#8B8578",
+      "58": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LeafLitter_02",
+   "name": "Leaf litter, wide",
+   "type": "nature/clutter/leaf-litter",
+   "tags": [
+    "autumn",
+    "brown",
+    "clutter",
+    "dry",
+    "fallen",
+    "floor",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "leaf",
+    "leaves",
+    "litter",
+    "outdoor",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 748,
+   "size": [
+    0.994,
+    0.088,
+    1.0
+   ],
+   "glb": "models/NT_LeafLitter_02.glb",
+   "thumb": "thumbs/NT_LeafLitter_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LeafLitter_01",
+    "NT_LeafLitter_03"
+   ],
+   "paintable": [
+    {
+     "part": "Orange leaves",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Red leaves",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Brown leaves",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "100": "#5E8C4A",
+      "4": "#4F7A32",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "100": "#C49A5E",
+      "4": "#7A4A2E",
+      "58": "#C9A06A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "100": "#E6DFCF",
+      "4": "#8B8578",
+      "58": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LeafLitter_03",
+   "name": "Leaf heap",
+   "type": "nature/clutter/leaf-litter",
+   "tags": [
+    "autumn",
+    "brown",
+    "clutter",
+    "dry",
+    "fallen",
+    "floor",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "leaf",
+    "leaves",
+    "litter",
+    "outdoor",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 734,
+   "size": [
+    0.6,
+    0.236,
+    0.53
+   ],
+   "glb": "models/NT_LeafLitter_03.glb",
+   "thumb": "thumbs/NT_LeafLitter_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LeafLitter_01",
+    "NT_LeafLitter_02"
+   ],
+   "paintable": [
+    {
+     "part": "Orange leaves",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Red leaves",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Brown leaves",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "100": "#5E8C4A",
+      "4": "#4F7A32",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "100": "#C49A5E",
+      "4": "#7A4A2E",
+      "58": "#C9A06A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "100": "#E6DFCF",
+      "4": "#8B8578",
+      "58": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LowShrub_01",
+   "name": "Heather cushion",
+   "type": "nature/clutter/low-shrub",
+   "tags": [
+    "autumn",
+    "bush",
+    "clutter",
+    "dry",
+    "frost",
+    "garden",
+    "ground",
+    "heath",
+    "low",
+    "outdoor",
+    "plant",
+    "shrub",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 682,
+   "size": [
+    0.622,
+    0.289,
+    0.647
+   ],
+   "glb": "models/NT_LowShrub_01.glb",
+   "thumb": "thumbs/NT_LowShrub_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LowShrub_02",
+    "NT_LowShrub_03",
+    "NT_LowShrub_04"
+   ],
+   "paintable": [
+    {
+     "part": "Blossom",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Violet blossom",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Deep blossom",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LowShrub_02",
+   "name": "Juniper, spreading",
+   "type": "nature/clutter/low-shrub",
+   "tags": [
+    "autumn",
+    "bush",
+    "clutter",
+    "dry",
+    "frost",
+    "garden",
+    "ground",
+    "heath",
+    "low",
+    "outdoor",
+    "plant",
+    "shrub",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    0.9,
+    0.3,
+    0.803
+   ],
+   "glb": "models/NT_LowShrub_02.glb",
+   "thumb": "thumbs/NT_LowShrub_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LowShrub_01",
+    "NT_LowShrub_03",
+    "NT_LowShrub_04"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Grey needles",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Root",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E9A3E",
+     "swap": {
+      "52": "#6E9A3E",
+      "56": "#6E9A3E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A4A2E",
+     "swap": {
+      "52": "#7A4A2E",
+      "56": "#7A4A2E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "56": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A9B5A4",
+     "swap": {
+      "52": "#A9B5A4",
+      "56": "#A9B5A4",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LowShrub_03",
+   "name": "Leafy shrub, rounded",
+   "type": "nature/clutter/low-shrub",
+   "tags": [
+    "autumn",
+    "bush",
+    "clutter",
+    "dry",
+    "frost",
+    "garden",
+    "ground",
+    "heath",
+    "low",
+    "outdoor",
+    "plant",
+    "shrub",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 864,
+   "size": [
+    0.738,
+    0.55,
+    0.75
+   ],
+   "glb": "models/NT_LowShrub_03.glb",
+   "thumb": "thumbs/NT_LowShrub_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LowShrub_01",
+    "NT_LowShrub_02",
+    "NT_LowShrub_04"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "51": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LowShrub_04",
+   "name": "Bare twig shrub",
+   "type": "nature/clutter/low-shrub",
+   "tags": [
+    "bleached",
+    "bush",
+    "clutter",
+    "dark",
+    "garden",
+    "ground",
+    "heath",
+    "low",
+    "outdoor",
+    "plant",
+    "shrub",
+    "terrain",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 600,
+   "size": [
+    0.564,
+    0.55,
+    0.6
+   ],
+   "glb": "models/NT_LowShrub_04.glb",
+   "thumb": "thumbs/NT_LowShrub_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LowShrub_01",
+    "NT_LowShrub_02",
+    "NT_LowShrub_03"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Weathered",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Bleached",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "55": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "55": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Moss_01",
+   "name": "Moss cushion",
+   "type": "nature/clutter/moss",
+   "tags": [
+    "autumn",
+    "clutter",
+    "damp",
+    "dry",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "moss",
+    "outdoor",
+    "rock",
+    "shade",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 358,
+   "size": [
+    0.3,
+    0.088,
+    0.255
+   ],
+   "glb": "models/NT_Moss_01.glb",
+   "thumb": "thumbs/NT_Moss_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Moss_02",
+    "NT_Moss_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Moss_02",
+   "name": "Moss cushion, wide",
+   "type": "nature/clutter/moss",
+   "tags": [
+    "autumn",
+    "clutter",
+    "damp",
+    "dry",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "moss",
+    "outdoor",
+    "rock",
+    "shade",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 542,
+   "size": [
+    0.6,
+    0.133,
+    0.553
+   ],
+   "glb": "models/NT_Moss_02.glb",
+   "thumb": "thumbs/NT_Moss_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Moss_01",
+    "NT_Moss_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Moss_03",
+   "name": "Moss strip",
+   "type": "nature/clutter/moss",
+   "tags": [
+    "autumn",
+    "clutter",
+    "damp",
+    "dry",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "moss",
+    "outdoor",
+    "rock",
+    "shade",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 914,
+   "size": [
+    1.0,
+    0.09,
+    0.17
+   ],
+   "glb": "models/NT_Moss_03.glb",
+   "thumb": "thumbs/NT_Moss_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Moss_01",
+    "NT_Moss_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_PineNeedles_01",
+   "name": "Pine needles with cones, small",
+   "type": "nature/clutter/pine-needles",
+   "tags": [
+    "brown",
+    "clutter",
+    "cone",
+    "fallen",
+    "floor",
+    "forest",
+    "fresh",
+    "ground",
+    "needles",
+    "old",
+    "outdoor",
+    "pine",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    0.438,
+    0.067,
+    0.5
+   ],
+   "glb": "models/NT_PineNeedles_01.glb",
+   "thumb": "thumbs/NT_PineNeedles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PineNeedles_02"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Light needles",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Red needles",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Cones",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Cone scales",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fallen",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Fresh",
+     "hex": "#4F7A32",
+     "swap": {
+      "58": "#4F7A32",
+      "126": "#5E8C4A",
+      "4": "#2F5A3A",
+      "36": "#7A5A44",
+      "1": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Old",
+     "hex": "#8B8578",
+     "swap": {
+      "58": "#8B8578",
+      "126": "#B9B6B0",
+      "4": "#7A7064",
+      "36": "#1B1B1E",
+      "1": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_PineNeedles_02",
+   "name": "Pine needles with cones, wide",
+   "type": "nature/clutter/pine-needles",
+   "tags": [
+    "brown",
+    "clutter",
+    "cone",
+    "fallen",
+    "floor",
+    "forest",
+    "fresh",
+    "ground",
+    "needles",
+    "old",
+    "outdoor",
+    "pine",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 996,
+   "size": [
+    1.0,
+    0.054,
+    0.92
+   ],
+   "glb": "models/NT_PineNeedles_02.glb",
+   "thumb": "thumbs/NT_PineNeedles_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PineNeedles_01"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Light needles",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Red needles",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Cones",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Cone scales",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fallen",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Fresh",
+     "hex": "#4F7A32",
+     "swap": {
+      "58": "#4F7A32",
+      "126": "#5E8C4A",
+      "4": "#2F5A3A",
+      "36": "#7A5A44",
+      "1": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Old",
+     "hex": "#8B8578",
+     "swap": {
+      "58": "#8B8578",
+      "126": "#B9B6B0",
+      "4": "#7A7064",
+      "36": "#1B1B1E",
+      "1": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SmallFern_01",
+   "name": "Small fern, open",
+   "type": "nature/clutter/small-fern",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dry",
+    "fern",
+    "forest",
+    "fronds",
+    "frost",
+    "green",
+    "ground",
+    "outdoor",
+    "plant",
+    "shade",
+    "small",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 298,
+   "size": [
+    0.345,
+    0.185,
+    0.35
+   ],
+   "glb": "models/NT_SmallFern_01.glb",
+   "thumb": "thumbs/NT_SmallFern_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_SmallFern_02",
+    "NT_SmallFern_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Root crown",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SmallFern_02",
+   "name": "Small fern, sparse",
+   "type": "nature/clutter/small-fern",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dry",
+    "fern",
+    "forest",
+    "fronds",
+    "frost",
+    "green",
+    "ground",
+    "outdoor",
+    "plant",
+    "shade",
+    "small",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 258,
+   "size": [
+    0.35,
+    0.185,
+    0.323
+   ],
+   "glb": "models/NT_SmallFern_02.glb",
+   "thumb": "thumbs/NT_SmallFern_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_SmallFern_01",
+    "NT_SmallFern_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Root crown",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SmallFern_03",
+   "name": "Small fern, full",
+   "type": "nature/clutter/small-fern",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dry",
+    "fern",
+    "forest",
+    "fronds",
+    "frost",
+    "green",
+    "ground",
+    "outdoor",
+    "plant",
+    "shade",
+    "small",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 298,
+   "size": [
+    0.323,
+    0.185,
+    0.35
+   ],
+   "glb": "models/NT_SmallFern_03.glb",
+   "thumb": "thumbs/NT_SmallFern_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_SmallFern_01",
+    "NT_SmallFern_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Root crown",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Twigs_01",
+   "name": "Twigs, small",
+   "type": "nature/clutter/twigs",
+   "tags": [
+    "bleached",
+    "clutter",
+    "dark",
+    "dead",
+    "floor",
+    "forest",
+    "ground",
+    "outdoor",
+    "sticks",
+    "terrain",
+    "twigs",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 280,
+   "size": [
+    0.5,
+    0.039,
+    0.454
+   ],
+   "glb": "models/NT_Twigs_01.glb",
+   "thumb": "thumbs/NT_Twigs_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Twigs_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Grey sticks",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Broken ends",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Weathered",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Bleached",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "38": "#D9C9A8",
+      "55": "#B9B6B0",
+      "0": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "38": "#7A7064",
+      "55": "#1B1B1E",
+      "0": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Twigs_02",
+   "name": "Twigs, wide",
+   "type": "nature/clutter/twigs",
+   "tags": [
+    "bleached",
+    "clutter",
+    "dark",
+    "dead",
+    "floor",
+    "forest",
+    "ground",
+    "outdoor",
+    "sticks",
+    "terrain",
+    "twigs",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 680,
+   "size": [
+    0.9,
+    0.114,
+    0.862
+   ],
+   "glb": "models/NT_Twigs_02.glb",
+   "thumb": "thumbs/NT_Twigs_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Twigs_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Grey sticks",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Broken ends",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Weathered",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Bleached",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "38": "#D9C9A8",
+      "55": "#B9B6B0",
+      "0": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "38": "#7A7064",
+      "55": "#1B1B1E",
+      "0": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_WornPath_01",
+   "name": "Worn path, straight",
+   "type": "nature/clutter/worn-path",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "frost",
+    "ground",
+    "modular",
+    "outdoor",
+    "path",
+    "red-earth",
+    "sandy",
+    "spring",
+    "terrain",
+    "track",
+    "trail",
+    "trodden",
+    "wet",
+    "worn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1038,
+   "size": [
+    2.015,
+    0.184,
+    0.89
+   ],
+   "glb": "models/NT_WornPath_01.glb",
+   "thumb": "thumbs/NT_WornPath_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_WornPath_02",
+    "NT_WornPath_03"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#A8553F"
+     }
+    },
+    {
+     "name": "Spring",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "53": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_WornPath_02",
+   "name": "Worn path, bend",
+   "type": "nature/clutter/worn-path",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "frost",
+    "ground",
+    "modular",
+    "outdoor",
+    "path",
+    "red-earth",
+    "sandy",
+    "spring",
+    "terrain",
+    "track",
+    "trail",
+    "trodden",
+    "wet",
+    "worn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 942,
+   "size": [
+    1.365,
+    0.191,
+    1.397
+   ],
+   "glb": "models/NT_WornPath_02.glb",
+   "thumb": "thumbs/NT_WornPath_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_WornPath_01",
+    "NT_WornPath_03"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#A8553F"
+     }
+    },
+    {
+     "name": "Spring",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "53": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_WornPath_03",
+   "name": "Worn path, end",
+   "type": "nature/clutter/worn-path",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "frost",
+    "ground",
+    "modular",
+    "outdoor",
+    "path",
+    "red-earth",
+    "sandy",
+    "spring",
+    "terrain",
+    "track",
+    "trail",
+    "trodden",
+    "wet",
+    "worn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1160,
+   "size": [
+    1.719,
+    0.168,
+    0.78
+   ],
+   "glb": "models/NT_WornPath_03.glb",
+   "thumb": "thumbs/NT_WornPath_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_WornPath_01",
+    "NT_WornPath_02"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#A8553F"
+     }
+    },
+    {
+     "name": "Spring",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "53": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_Buttercup_01",
    "name": "Buttercup, single",
    "type": "nature/flowers/buttercup",
