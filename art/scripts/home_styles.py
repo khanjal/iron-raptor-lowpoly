@@ -31,7 +31,9 @@ import decor
 for _m in (common, props_lib, household, decor):
     importlib.reload(_m)
 from mathutils import Vector
-from decor_shapes import *  # noqa: E402,F403  NOSONAR: the shapes and colour names the decor pieces share
+from math import cos, radians, sin
+from props_lib import lathe
+from decor_shapes import (BLACK, COPPER, SHADE, TRIM, WHITE, YELLOW, blob, block, flat, post, prism, slab, tube, turned)  # noqa: E402
 Prop = props_lib.Prop
 
 THEMES = {

@@ -16,7 +16,8 @@ from mathutils import Vector
 
 import common
 from props_lib import Prop, lathe
-from decor_shapes import *  # noqa: F403  NOSONAR: the shared shapes and colour names
+from decor_shapes import (BLACK, COPPER, CREAM, GALV, GRASS, GREY, METAL, PAPER, PAPERWORK, RED, TEDDY, TILE, TRIM, WALL, WALLPAPER, WHITE,
+                          WOOD_DARK, WOOD_GREY, WOOD_LIGHT, YELLOW, blob, block, flat, hoop, oval, piece, prism, side_prism, star, tube, turned)
 
 
 def _framed(p, w, h, background, frame=WOOD_DARK, border=0.046):
@@ -61,21 +62,21 @@ def _word(p, colour, text, z, height, base):
             _stroke(p, colour, (x + ax * unit, z + az * unit), (x + bx * unit, z + bz * unit), unit * 0.62, k + 1, base)
 
 
-@piece("walldecor", "Frame_Landscape")
+@piece(WALL, "Frame_Landscape")
 def frame_landscape():
     p = Prop("GD_Frame_Landscape_01")
-    _framed(p, 0.60, 0.45, "tile_blue")
-    _paint(p, "grass", [(-0.259, -0.184), (0.259, -0.184), (0.259, 0.006), (0.150, 0.066), (0.020, -0.016), (-0.120, -0.052), (-0.259, -0.030)], 1)
+    _framed(p, 0.60, 0.45, TILE)
+    _paint(p, GRASS, [(-0.259, -0.184), (0.259, -0.184), (0.259, 0.006), (0.150, 0.066), (0.020, -0.016), (-0.120, -0.052), (-0.259, -0.030)], 1)
     _paint(p, "pine", [(-0.257, -0.182), (0.257, -0.182), (0.257, -0.096), (0.060, -0.062), (-0.110, 0.022), (-0.257, -0.058)], 3)
     _paint(p, YELLOW, oval(-0.100, 0.100, 0.040, 0.040, 12), 2)
     return p
 
 
-@piece("walldecor", "Frame_Landscape_02")
+@piece(WALL, "Frame_Landscape_02")
 def frame_landscape_02():
     p = Prop("GD_Frame_Landscape_02")
     _framed(p, 0.60, 0.45, PAPER)
-    _paint(p, "tile_blue", turned(0, 0.0, 0.460, 0.310), 1)
+    _paint(p, TILE, turned(0, 0.0, 0.460, 0.310), 1)
     for peak, high, half in ((-0.085, 0.100, 0.135), (0.080, 0.062, 0.145)):
         layer = 2 if peak < 0 else 4
         _paint(p, "rock", [(peak - half, -0.100), (peak + half, -0.100), (peak, high)], layer)
@@ -88,12 +89,12 @@ def frame_landscape_02():
     return p
 
 
-@piece("walldecor", "Frame_Landscape_03")
+@piece(WALL, "Frame_Landscape_03")
 def frame_landscape_03():
     p = Prop("GD_Frame_Landscape_03")
     _framed(p, 0.50, 0.40, "pink")
     _paint(p, YELLOW, [(0.090 + 0.055 * cos(radians(a)), -0.040 + 0.055 * sin(radians(a))) for a in range(0, 181, 30)], 1)
-    _paint(p, "tile_blue", turned(0, -0.098, 0.416, 0.118), 2)
+    _paint(p, TILE, turned(0, -0.098, 0.416, 0.118), 2)
     for k, (x, z) in enumerate(((0.090, -0.068), (0.080, -0.100), (-0.070, -0.130))):
         _paint(p, PAPER, turned(x, z, 0.100 - 0.020 * k, 0.010), 3)
     _paint(p, TRIM, [(-0.135, -0.040), (-0.005, -0.040), (-0.030, -0.070), (-0.110, -0.070)], 4)
@@ -102,10 +103,10 @@ def frame_landscape_03():
     return p
 
 
-@piece("walldecor", "Frame_Portrait")
+@piece(WALL, "Frame_Portrait")
 def frame_portrait():
     p = Prop("GD_Frame_Portrait_01")
-    _framed(p, 0.36, 0.50, "wallpaper")
+    _framed(p, 0.36, 0.50, WALLPAPER)
     brown, skin = "fabric_brown", "skin"
     _paint(p, brown, [(-0.125, -0.208), (0.125, -0.208), (0.105, -0.105), (0.040, -0.070), (-0.040, -0.070), (-0.105, -0.105)], 1)
     _paint(p, WHITE, [(-0.030, -0.071), (0.030, -0.071), (0.0, -0.140)], 2)
@@ -114,11 +115,11 @@ def frame_portrait():
     _paint(p, skin, oval(0, 0.028, 0.060, 0.078, 10), 5)
     for x in (-0.023, 0.023):
         _paint(p, BLACK, turned(x, 0.038, 0.014, 0.012), 6)
-    _paint(p, "cloth_red", turned(0, -0.012, 0.028, 0.008), 6)
+    _paint(p, RED, turned(0, -0.012, 0.028, 0.008), 6)
     return p
 
 
-@piece("walldecor", "Frame_Portrait_02")
+@piece(WALL, "Frame_Portrait_02")
 def frame_portrait_02():
     p = Prop("GD_Frame_Portrait_02")
     _framed(p, 0.36, 0.50, PAPER)
@@ -137,7 +138,7 @@ def frame_portrait_02():
     return p
 
 
-@piece("walldecor", "Clock_Wall")
+@piece(WALL, "Clock_Wall")
 def clock_wall():
     """A round wall clock: a deep wooden rim, a white face with twelve marks, black hands at ten past ten, a glass front."""
     p = Prop("GD_Clock_Wall_01")
@@ -169,17 +170,17 @@ def _sheet(p, colour, centre, size, turn=0.0, depth=0.0, thick=0.004):
 
 
 def _tape(p, x, z, turn, base):
-    _paint(p, "wallpaper", turned(x, z, 0.060, 0.024, turn), 2, base)
+    _paint(p, WALLPAPER, turned(x, z, 0.060, 0.024, turn), 2, base)
 
 
-@piece("walldecor", "KidDrawing")
+@piece(WALL, "KidDrawing")
 def kid_drawing():
     """A child's crayon drawing of a saucer and its big-eyed pilot, taped up at two corners."""
     p = Prop("GD_KidDrawing_01")
     _sheet(p, PAPER, (0, 0), (0.310, 0.400), 1.5, 0.002)
     base, grey = -0.002, "alien_grey"
     _paint(p, grey, oval(0, 0.075, 0.115, 0.034, 12), 1, base)
-    _paint(p, "tile_blue", [(0.052 * cos(radians(a)), 0.100 + 0.050 * sin(radians(a))) for a in range(0, 181, 30)], 2, base)
+    _paint(p, TILE, [(0.052 * cos(radians(a)), 0.100 + 0.050 * sin(radians(a))) for a in range(0, 181, 30)], 2, base)
     for k, x in enumerate((-0.060, 0.0, 0.060)):
         _paint(p, YELLOW, oval(x, 0.073, 0.013, 0.013, 8), 3, base)
         _stroke(p, YELLOW, (x * 0.8, 0.036), (x * 1.6, -0.030), 0.010, 1, base)
@@ -188,32 +189,32 @@ def kid_drawing():
         _paint(p, BLACK, oval(x, -0.074, 0.013, 0.019, 8), 4, base)
     for a, b in (((-0.030, -0.122), (-0.030, -0.165)), ((-0.070, -0.135), (0.012, -0.135))):
         _stroke(p, grey, a, b, 0.010, 1 if a[0] == b[0] else 2, base)
-    _paint(p, "cloth_red", star(0.085, -0.100, 0.035, 0.015, 5, pi / 2), 2, base)
+    _paint(p, RED, star(0.085, -0.100, 0.035, 0.015, 5, pi / 2), 2, base)
     for x, turn in ((-0.130, 40), (0.130, -40)):
         _tape(p, x, 0.188, turn, base)
     return p
 
 
-@piece("walldecor", "KidDrawing_02")
+@piece(WALL, "KidDrawing_02")
 def kid_drawing_02():
     """A child's drawing of the farm: a red house, a tree, a stick person on green grass."""
     p = Prop("GD_KidDrawing_02")
     _sheet(p, PAPER, (0, 0), (0.310, 0.400), -1.5, 0.002)
     base = -0.002
-    _paint(p, "grass", [(-0.140, -0.180), (0.140, -0.180), (0.140, -0.110), (0.080, -0.095), (0.0, -0.115), (-0.070, -0.095), (-0.140, -0.112)], 1, base)
+    _paint(p, GRASS, [(-0.140, -0.180), (0.140, -0.180), (0.140, -0.110), (0.080, -0.095), (0.0, -0.115), (-0.070, -0.095), (-0.140, -0.112)], 1, base)
     _paint(p, "barn_red", turned(-0.050, -0.055, 0.130, 0.105), 2, base)
     _paint(p, WOOD_DARK, [(-0.128, -0.004), (0.028, -0.004), (-0.050, 0.070)], 3, base)
     _paint(p, WOOD_DARK, turned(-0.050, -0.080, 0.032, 0.052), 4, base)
     _paint(p, YELLOW, turned(-0.085, -0.035, 0.028, 0.028), 5, base)
     _paint(p, WOOD_DARK, turned(0.080, -0.050, 0.022, 0.100), 2, base)
-    _paint(p, "grass", oval(0.080, 0.030, 0.050, 0.055, 9), 3, base)
+    _paint(p, GRASS, oval(0.080, 0.030, 0.050, 0.055, 9), 3, base)
     _paint(p, YELLOW, star(0.085, 0.135, 0.042, 0.024, 9), 1, base)
     for x, turn in ((-0.130, 40), (0.130, -40)):
         _tape(p, x, 0.188, turn, base)
     return p
 
 
-@piece("walldecor", "PhotoFrame")
+@piece(WALL, "PhotoFrame")
 def photo_frame():
     """A standing photo frame with a snapshot of two people, propped on a back strut."""
     p = Prop("GD_PhotoFrame_01")
@@ -230,27 +231,27 @@ def photo_frame():
 
     plate(WOOD_DARK, turned(0, h / 2, w, h), -0.004, 0.010)
     plate(PAPER, turned(0, h / 2, w - 0.040, h - 0.040), -0.006, -0.002)
-    paint("tile_blue", turned(0, h / 2, w - 0.060, h - 0.060), -0.0068)
-    paint("grass", turned(0, 0.047, w - 0.062, 0.032), -0.0074)
-    for x, tall, coat, layer in ((-0.028, 0.074, "cloth_red", 0), (0.026, 0.084, "navy", 1)):
+    paint(TILE, turned(0, h / 2, w - 0.060, h - 0.060), -0.0068)
+    paint(GRASS, turned(0, 0.047, w - 0.062, 0.032), -0.0074)
+    for x, tall, coat, layer in ((-0.028, 0.074, RED, 0), (0.026, 0.084, "navy", 1)):
         paint(coat, [(x - 0.028, 0.032), (x + 0.028, 0.032), (x + 0.018, tall), (x - 0.018, tall)], -0.0080 - 0.0006 * layer)
         paint("skin", oval(x, tall + 0.015, 0.016, 0.018, 8), -0.0087 - 0.0006 * layer)
     side_prism(p, WOOD_DARK, [(0.004, 0.110), (0.015, 0.108), (0.081, 0.0), (0.067, 0.0)], 0.022, 0.002)
     return p
 
 
-@piece("walldecor", "Calendar")
+@piece(WALL, "Calendar")
 def calendar():
     """A wall calendar: a picture leaf above, a red month bar, big day squares with one ringed, hung by two loops."""
     p = Prop("GD_Calendar_01")
     _sheet(p, PAPER, (0, -0.006), (0.300, 0.408), 0.0, 0.004, 0.008)
     base = -0.004
-    _paint(p, "tile_blue", turned(0, 0.100, 0.264, 0.150), 1, base)
+    _paint(p, TILE, turned(0, 0.100, 0.264, 0.150), 1, base)
     _paint(p, GREY, [(-0.130, 0.027), (0.130, 0.027), (0.040, 0.130), (-0.005, 0.080), (-0.050, 0.115)], 2, base)
-    _paint(p, "cloth_red", turned(0, -0.004, 0.264, 0.038), 1, base)
+    _paint(p, RED, turned(0, -0.004, 0.264, 0.038), 1, base)
     for r in range(4):
         for c in range(5):
-            colour = "cloth_red" if (r, c) == (1, 2) else GREY
+            colour = RED if (r, c) == (1, 2) else GREY
             _paint(p, colour, turned(-0.104 + 0.052 * c, -0.052 - 0.042 * r, 0.034, 0.028), 1, base)
     for x in (-0.070, 0.070):
         hoop(p, GREY, (x, -0.004, 0.198), 0.010, 0.012, 0.003)
@@ -261,7 +262,7 @@ def _pin(p, x, z, colour, base):
     p.cyl(colour, (x, base - 0.006, z), 0.012, 0.012, n=8, axis="y")
 
 
-@piece("walldecor", "BulletinBoard")
+@piece(WALL, "BulletinBoard")
 def bulletin_board():
     """A cork board in a wooden frame, crowded with pinned notes, a photo and a red string."""
     p = Prop("GD_BulletinBoard_01")
@@ -278,7 +279,7 @@ def bulletin_board():
     return p
 
 
-@piece("walldecor", "NewspaperClippings")
+@piece(WALL, "NewspaperClippings")
 def clippings():
     """A cluster of cuttings pinned up crooked, headlines and photos, joined by red string."""
     p = Prop("GD_NewspaperClippings_01")
@@ -304,7 +305,7 @@ def clippings():
     return p
 
 
-@piece("walldecor", "Poster")
+@piece(WALL, "Poster")
 def poster():
     """A flying-saucer poster: a blue night sky, the saucer and its beam, stars and a heavy headline."""
     p = Prop("GD_Poster_01")
@@ -313,7 +314,7 @@ def poster():
     _paint(p, "truck_blue", turned(0, 0.035, 0.450, 0.580), 1, base)
     _paint(p, "lamp_shade", [(-0.055, 0.080), (0.055, 0.080), (0.150, -0.200), (-0.150, -0.200)], 2, base)
     _paint(p, grey, [(-0.175, 0.100), (-0.075, 0.140), (0.075, 0.140), (0.175, 0.100), (0.070, 0.070), (-0.070, 0.070)], 4, base)
-    _paint(p, "tile_blue", [(0.070 * cos(radians(a)), 0.138 + 0.065 * sin(radians(a))) for a in range(0, 181, 30)], 3, base)
+    _paint(p, TILE, [(0.070 * cos(radians(a)), 0.138 + 0.065 * sin(radians(a))) for a in range(0, 181, 30)], 3, base)
     for x in (-0.085, 0.0, 0.085):
         _paint(p, YELLOW, oval(x, 0.102, 0.016, 0.016, 8), 5, base)
     _paint(p, BLACK, oval(0, -0.130, 0.020, 0.024, 8), 3, base)
@@ -325,19 +326,19 @@ def poster():
     return p
 
 
-@piece("walldecor", "DeerTrophy")
+@piece(WALL, "DeerTrophy")
 def deer_trophy():
     """A stag's head on a shield-shaped plaque: a long muzzle, wide ears and branching antlers."""
     p = Prop("GD_DeerTrophy_01")
     shield = [(-0.140, 0.085), (-0.060, 0.115), (0.060, 0.115), (0.140, 0.085), (0.120, -0.085), (0.0, -0.175), (-0.120, -0.085)]
     prism(p, WOOD_DARK, shield, 0.008, 0.035)
-    tube(p, "teddy", [(0, 0.015, -0.055), (0, -0.040, -0.005), (0, -0.072, 0.065)], [0.062, 0.049, 0.042], n=7)
-    blob(p, "teddy", (0, -0.082, 0.088), (0.055, 0.052, 0.056), n=8, rings=3)
-    tube(p, "teddy", [(0, -0.090, 0.078), (0, -0.168, 0.028)], [0.038, 0.022], n=7)
+    tube(p, TEDDY, [(0, 0.015, -0.055), (0, -0.040, -0.005), (0, -0.072, 0.065)], [0.062, 0.049, 0.042], n=7)
+    blob(p, TEDDY, (0, -0.082, 0.088), (0.055, 0.052, 0.056), n=8, rings=3)
+    tube(p, TEDDY, [(0, -0.090, 0.078), (0, -0.168, 0.028)], [0.038, 0.022], n=7)
     blob(p, BLACK, (0, -0.168, 0.032), (0.022, 0.012, 0.016), n=8, rings=2)
     for s in (-1, 1):
         blob(p, BLACK, (s * 0.044, -0.112, 0.102), (0.010, 0.009, 0.010), n=6, rings=1)
-        tube(p, "teddy", [(s * 0.040, -0.070, 0.112), (s * 0.084, -0.068, 0.134), (s * 0.122, -0.070, 0.136)], [0.014, 0.026, 0.004], n=5)
+        tube(p, TEDDY, [(s * 0.040, -0.070, 0.112), (s * 0.084, -0.068, 0.134), (s * 0.122, -0.070, 0.136)], [0.014, 0.026, 0.004], n=5)
         beam = [(s * 0.024, -0.072, 0.128), (s * 0.060, -0.060, 0.190), (s * 0.130, -0.065, 0.225), (s * 0.170, -0.080, 0.275), (s * 0.160, -0.092, 0.318)]
         tube(p, CREAM, beam, [0.014, 0.013, 0.011, 0.008, 0.003], n=6)
         tube(p, CREAM, [beam[1], (s * 0.040, -0.095, 0.245)], [0.009, 0.002], n=5)
@@ -346,7 +347,7 @@ def deer_trophy():
     return p
 
 
-@piece("walldecor", "Mirror_Wall")
+@piece(WALL, "Mirror_Wall")
 def mirror_wall():
     """A tall wall mirror in a broad light-wood frame, two bright glints across the glass."""
     p = Prop("GD_Mirror_Wall_01")
@@ -411,7 +412,7 @@ def _book(p, z, size, high, cover, turn, shift=(0.0, 0.0)):
     flat(p, YELLOW, shape(-w * 0.22, w * 0.22, -d / 2 - 0.0015, -d / 2 + 0.006), z + high * 0.35, z + high * 0.65)
 
 
-@piece("paper", "BookStack")
+@piece(PAPERWORK, "BookStack")
 def book_stack():
     """A stack of four books of different sizes and colours, set down askew, pages showing."""
     p = Prop("GD_BookStack_01")
@@ -422,7 +423,7 @@ def book_stack():
     return p
 
 
-@piece("paper", "OpenBook")
+@piece(PAPERWORK, "OpenBook")
 def open_book():
     """A book lying open: a red cover, two thick curved pages, a picture and a few bold lines of text, a ribbon."""
     p = Prop("GD_OpenBook_01")
@@ -437,15 +438,15 @@ def open_book():
 
     for k, wide in enumerate((0.110, 0.100, 0.110, 0.070)):
         on_page(METAL, -0.110, 0.080 - 0.040 * k, wide, 0.012)
-    on_page("tile_blue", 0.112, 0.045, 0.110, 0.100)
-    on_page("grass", 0.112, 0.008, 0.108, 0.028, lift=0.0008)
+    on_page(TILE, 0.112, 0.045, 0.110, 0.100)
+    on_page(GRASS, 0.112, 0.008, 0.108, 0.028, lift=0.0008)
     for k, wide in enumerate((0.110, 0.080)):
         on_page(METAL, 0.110, -0.050 - 0.036 * k, wide, 0.012)
-    tube(p, "cloth_red", [(0.004, 0.090, 0.015), (0.008, -0.100, 0.019), (0.012, -0.139, 0.007)], 0.0045, n=4)
+    tube(p, RED, [(0.004, 0.090, 0.015), (0.008, -0.100, 0.019), (0.012, -0.139, 0.007)], 0.0045, n=4)
     return p
 
 
-@piece("paper", "Newspaper")
+@piece(PAPERWORK, "Newspaper")
 def newspaper():
     """A folded newspaper: thick folded sheets, a heavy masthead, one big headline photo and two columns."""
     p = Prop("GD_Newspaper_01")
@@ -476,14 +477,14 @@ def _envelope(p, colour, centre, size, turn, z, stamp=True):
 
     flat(p, colour, place(((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))), z, z + 0.006)
     top = z + 0.0075
-    flat(p, "wallpaper", place(((-w / 2 + 0.004, d / 2 - 0.004), (w / 2 - 0.004, d / 2 - 0.004), (0, 0.004))), z + 0.004, top)
+    flat(p, WALLPAPER, place(((-w / 2 + 0.004, d / 2 - 0.004), (w / 2 - 0.004, d / 2 - 0.004), (0, 0.004))), z + 0.004, top)
     flat(p, METAL, place(((-w * 0.18, -d * 0.30), (w * 0.22, -d * 0.30), (w * 0.22, -d * 0.22), (-w * 0.18, -d * 0.22))), z + 0.004, top)
     if stamp:
         x, y = w / 2 - 0.030, -d / 2 + 0.030
-        flat(p, "cloth_red", place(((x - 0.018, y - 0.020), (x + 0.018, y - 0.020), (x + 0.018, y + 0.020), (x - 0.018, y + 0.020))), z + 0.004, top + 0.0005)
+        flat(p, RED, place(((x - 0.018, y - 0.020), (x + 0.018, y - 0.020), (x + 0.018, y + 0.020), (x - 0.018, y + 0.020))), z + 0.004, top + 0.0005)
 
 
-@piece("paper", "MailPile")
+@piece(PAPERWORK, "MailPile")
 def mail_pile():
     """A fan of post: a manila envelope under two white letters, with flaps, addresses and red stamps."""
     p = Prop("GD_MailPile_01")

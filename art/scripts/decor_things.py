@@ -11,7 +11,8 @@ from mathutils import Vector
 
 import common
 from props_lib import Prop, lathe
-from decor_shapes import *  # noqa: F403  NOSONAR: the shared shapes and colour names
+from decor_shapes import (BLACK, CREAM, GALV, LEAF, RED, RUBBER, SHADE, STRAP, WHITE, YELLOW, blob, piece, prism, rect_loop, rrect, side_prism, slab,
+                          star, tube)
 
 
 @piece("toys", "TeddyBear")

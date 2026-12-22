@@ -27,8 +27,9 @@ from math import cos, pi, radians, sin
 
 from mathutils import Vector
 
-from decor_shapes import (BLACK, BLUE, COPPER, CREAM, GALV, GREEN, GREY, LEAF, METAL, MUSTARD, RED, RUBBER, TRIM, WHITE, WOOD_DARK, WOOD_LIGHT,
-                          YELLOW, blob, block, flat, hoop, oval, piece, post, prism, rrect, shell, side_prism, slab, star, tube, turned)
+from decor_shapes import (BLACK, BLUE, CLUTTER, COPPER, CREAM, GALV, GRASS, GREEN, GREY, LEAF, METAL, MUSTARD, PLANTS, RED, RUBBER, TRIM, WHITE,
+                          WOOD_DARK, WOOD_LIGHT, YELLOW, blob, block, flat, hoop, oval, piece, post, prism, rrect, shell, side_prism, slab, star,
+                          tube, turned)
 from props_lib import Prop, lathe
 
 SKIN = "skin"
@@ -56,7 +57,7 @@ def _leaf(p, root, bearing, out, rise, wide, colour=LEAF):
     p.loft_rings(colour, loops)
 
 
-@piece("plants", "PottedPlant")
+@piece(PLANTS, "PottedPlant")
 def potted_plant():
     p = Prop("GD_PottedPlant_01")
     lathe(p, TERRACOTTA, [(0.0, 0.115), (0.215, 0.158), (0.215, 0.174), (0.262, 0.176)], n=10)
@@ -64,8 +65,8 @@ def potted_plant():
     for k in range(7):
         _leaf(p, (0, 0, 0.265), 51.4 * k, 0.170, 0.190 + 0.035 * (k % 2), 0.050)
     for k in range(5):
-        _leaf(p, (0, 0, 0.268), 72 * k + 25, 0.100, 0.340 + 0.040 * (k % 2), 0.046, "plant_green" if k % 2 else "grass")
-    _leaf(p, (0, 0, 0.270), 200, 0.030, 0.490, 0.036, "grass")
+        _leaf(p, (0, 0, 0.268), 72 * k + 25, 0.100, 0.340 + 0.040 * (k % 2), 0.046, "plant_green" if k % 2 else GRASS)
+    _leaf(p, (0, 0, 0.270), 200, 0.030, 0.490, 0.036, GRASS)
     return p
 
 
@@ -80,7 +81,7 @@ def _ribbed(p, path, radius, n=8):
         tube(p, "pine", [foot + inset, head - inset], 0.0055, n=3)
 
 
-@piece("plants", "Cactus")
+@piece(PLANTS, "Cactus")
 def cactus():
     p = Prop("GD_Cactus_01")
     lathe(p, TERRACOTTA, [(0.0, 0.056), (0.095, 0.074), (0.095, 0.086), (0.125, 0.086)], n=10)
@@ -93,7 +94,7 @@ def cactus():
     return p
 
 
-@piece("plants", "HangingPlant")
+@piece(PLANTS, "HangingPlant")
 def hanging_plant():
     p = Prop("GD_HangingPlant_01")
     hoop(p, METAL, (0, 0, -0.022), 0.018, 0.022, 0.0045, n=8)
@@ -111,7 +112,7 @@ def hanging_plant():
                 d * 0.130 + Vector((0, 0, -0.505 - drop))]
         tube(p, LEAF, vine, 0.0045, n=4)
         for i, pt in enumerate(vine[1:]):
-            blob(p, "grass" if i % 2 else LEAF, tuple(pt + d * 0.008), (0.026, 0.026, 0.017), n=6, rings=1, rot=(20, 15 * i, 72 * k))
+            blob(p, GRASS if i % 2 else LEAF, tuple(pt + d * 0.008), (0.026, 0.026, 0.017), n=6, rings=1, rot=(20, 15 * i, 72 * k))
     return p
 
 
@@ -164,7 +165,7 @@ def toy_blocks():
     return p
 
 
-@piece("clutter", "Backpack")
+@piece(CLUTTER, "Backpack")
 def backpack():
     p = Prop("GD_Backpack_01")
     slab(p, GREEN, (0, 0.190), (0.300, 0.380), 0.110, -0.070, 0.070, 0.022, steps=3)
@@ -200,7 +201,7 @@ def _boot(p, x, turn, y):
         tube(p, CANVAS, [at(-0.026, -0.040 - 0.002 * k, z), at(0.026, -0.040 - 0.002 * k, z + 0.014)], 0.0055, n=4)
 
 
-@piece("clutter", "BootsPair")
+@piece(CLUTTER, "BootsPair")
 def boots_pair():
     p = Prop("GD_BootsPair_01")
     _boot(p, -0.078, 0.0, 0.020)
@@ -208,7 +209,7 @@ def boots_pair():
     return p
 
 
-@piece("clutter", "Broom")
+@piece(CLUTTER, "Broom")
 def broom():
     p = Prop("GD_Broom_01")
     tube(p, WOOD_LIGHT, [(0, 0, 0.270), (0, 0, 1.340)], 0.015, n=8)
@@ -238,7 +239,7 @@ def _coat(p, colour, x, long, wide, depth):
         p.cyl(METAL, (x, depth - 0.031, top - 0.17 - 0.13 * k), 0.014, 0.010, n=8, axis="y")
 
 
-@piece("clutter", "CoatHooks")
+@piece(CLUTTER, "CoatHooks")
 def coat_hooks():
     """Against a wall, origin at the centre of the rail."""
     p = Prop("GD_CoatHooks_01")
@@ -255,7 +256,7 @@ def coat_hooks():
     return p
 
 
-@piece("clutter", "Doormat")
+@piece(CLUTTER, "Doormat")
 def doormat():
     p = Prop("GD_Doormat_01")
     block(p, BROWN, (0, 0), (0.700, 0.450), 0.030, 0.0, 0.020, 0.005, steps=1)
@@ -266,7 +267,7 @@ def doormat():
     return p
 
 
-@piece("clutter", "FireExtinguisher")
+@piece(CLUTTER, "FireExtinguisher")
 def fire_extinguisher():
     p = Prop("GD_FireExtinguisher_01")
     lathe(p, RED, [(0.0, 0.060), (0.018, 0.070), (0.350, 0.070), (0.392, 0.055), (0.415, 0.026)], n=12)
@@ -282,7 +283,7 @@ def fire_extinguisher():
     return p
 
 
-@piece("clutter", "FirstAidKit")
+@piece(CLUTTER, "FirstAidKit")
 def first_aid():
     p = Prop("GD_FirstAidKit_01")
     slab(p, WHITE, (0, -0.012), (0.260, 0.176), 0.024, -0.045, 0.045, 0.008)
@@ -296,7 +297,7 @@ def first_aid():
     return p
 
 
-@piece("clutter", "Flashlight")
+@piece(CLUTTER, "Flashlight")
 def flashlight():
     """Lying on the floor, the lens towards the front."""
     p = Prop("GD_Flashlight_01")
@@ -316,7 +317,7 @@ def flashlight():
     return p
 
 
-@piece("clutter", "IroningBoard")
+@piece(CLUTTER, "IroningBoard")
 def ironing_board():
     p = Prop("GD_IroningBoard_01")
     outline = [(0.600, 0.130), (0.200, 0.160), (-0.260, 0.135), (-0.520, 0.060), (-0.600, 0.000), (-0.520, -0.060), (-0.260, -0.135), (0.200, -0.160), (0.600, -0.130)]
@@ -332,7 +333,7 @@ def ironing_board():
     return p
 
 
-@piece("clutter", "LaundryBasket")
+@piece(CLUTTER, "LaundryBasket")
 def laundry_basket():
     p = Prop("GD_LaundryBasket_01")
 
@@ -352,7 +353,7 @@ def laundry_basket():
     return p
 
 
-@piece("clutter", "Lunchbox")
+@piece(CLUTTER, "Lunchbox")
 def lunchbox():
     p = Prop("GD_Lunchbox_01")
     slab(p, GALV, (0, 0.072), (0.250, 0.144), 0.018, -0.050, 0.050, 0.008, steps=1)
@@ -365,7 +366,7 @@ def lunchbox():
     return p
 
 
-@piece("clutter", "MopBucket")
+@piece(CLUTTER, "MopBucket")
 def mop_bucket():
     p = Prop("GD_MopBucket_01")
     shell(p, BLUE, [(0.0, 0.140), (0.300, 0.188), (0.318, 0.200), (0.334, 0.188), (0.300, 0.172), (0.030, 0.128)], n=12)
@@ -382,7 +383,7 @@ def mop_bucket():
     return p
 
 
-@piece("clutter", "PicnicBasket")
+@piece(CLUTTER, "PicnicBasket")
 def picnic_basket():
     p = Prop("GD_PicnicBasket_01")
 
@@ -402,7 +403,7 @@ def picnic_basket():
     return p
 
 
-@piece("clutter", "Thermos")
+@piece(CLUTTER, "Thermos")
 def thermos():
     p = Prop("GD_Thermos_01")
     lathe(p, GREEN, [(0.0, 0.040), (0.014, 0.046), (0.200, 0.046), (0.232, 0.034), (0.246, 0.034)], n=12)
@@ -413,7 +414,7 @@ def thermos():
     return p
 
 
-@piece("clutter", "TrashCan_Indoor")
+@piece(CLUTTER, "TrashCan_Indoor")
 def trash_can():
     p = Prop("GD_TrashCan_01")
     lathe(p, GALV, [(0.0, 0.155), (0.022, 0.165), (0.320, 0.190)], n=12)
@@ -427,7 +428,7 @@ def trash_can():
     return p
 
 
-@piece("clutter", "UmbrellaStand")
+@piece(CLUTTER, "UmbrellaStand")
 def umbrella_stand():
     p = Prop("GD_UmbrellaStand_01")
     shell(p, METAL, [(0.0, 0.112), (0.470, 0.112), (0.482, 0.126), (0.500, 0.112), (0.480, 0.096), (0.030, 0.096)], n=10)

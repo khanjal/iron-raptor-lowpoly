@@ -15,7 +15,8 @@ from mathutils import Vector
 
 import common
 from props_lib import Prop, lathe
-from decor_shapes import *  # noqa: F403  NOSONAR: the shared shapes and colour names
+from decor_shapes import (BLACK, COPPER, FLAME, GALV, LAMPS, METAL, RED, SHADE, WHITE, YELLOW, blob, block, flame, hoop, piece, post, rrect, shell,
+                          side_prism, slab, tube)
 
 
 def _chandelier_arm(p, angle):
@@ -32,7 +33,7 @@ def _chandelier_arm(p, angle):
     flame(p, (x, y, -0.325), 0.016, 0.060, n=4)
 
 
-@piece("lamps", "Chandelier")
+@piece(LAMPS, "Chandelier")
 def chandelier():
     p = Prop("GD_Chandelier_01")
     lathe(p, COPPER, [(-0.040, 0.022), (-0.022, 0.060), (0.0, 0.068)], n=8)
@@ -47,7 +48,7 @@ def chandelier():
     return p
 
 
-@piece("lamps", "Candle")
+@piece(LAMPS, "Candle")
 def candle():
     p = Prop("GD_Candle_01")
     dish = [(0, 0.030), (0.008, 0.041), (0.020, 0.043), (0.020, 0.037), (0.009, 0.031)]
@@ -63,7 +64,7 @@ def candle():
     return p
 
 
-@piece("lamps", "FloorLamp")
+@piece(LAMPS, "FloorLamp")
 def floor_lamp():
     """A standard lamp: a domed foot, a slim pole with brass collars, a hollow drum shade on three spokes."""
     p = Prop("GD_FloorLamp_01")
@@ -83,7 +84,7 @@ def floor_lamp():
     return p
 
 
-@piece("lamps", "DeskLamp")
+@piece(LAMPS, "DeskLamp")
 def desk_lamp():
     """A jointed desk lamp: round foot, two thin arms with round joints, a yellow cone head looking down."""
     p = Prop("GD_DeskLamp_01")
@@ -103,7 +104,7 @@ def desk_lamp():
     return p
 
 
-@piece("lamps", "CeilingShade")
+@piece(LAMPS, "CeilingShade")
 def ceiling_shade():
     """A pendant: a ceiling rose, a flex, a wide domed shade open underneath with the bulb showing."""
     p = Prop("GD_CeilingShade_01")
@@ -117,7 +118,7 @@ def ceiling_shade():
     return p
 
 
-@piece("lamps", "Fluorescent")
+@piece(LAMPS, "Fluorescent")
 def fluorescent():
     """A ceiling strip light: a long metal tray with end caps and two white tubes under it."""
     p = Prop("GD_Fluorescent_01")
@@ -131,7 +132,7 @@ def fluorescent():
     return p
 
 
-@piece("lamps", "KeroseneLamp")
+@piece(LAMPS, "KeroseneLamp")
 def kerosene_lamp():
     """A hurricane-style oil lamp: copper font, a flame inside a clear glass chimney, a wire bail over the top."""
     p = Prop("GD_KeroseneLamp_01")

@@ -22,7 +22,7 @@ for _m in (common, props_lib):
 Prop = props_lib.Prop
 from mathutils import Vector  # noqa: E402
 from props_lib import lathe  # noqa: E402
-from decor_shapes import blob, block, flat, oval, post, shell, side_prism, tube, turned  # noqa: E402
+from decor_shapes import (CREAM, TILE, blob, block, flat, oval, post, shell, side_prism, tube, turned)  # noqa: E402
 
 PIECES = {}
 
@@ -663,8 +663,8 @@ def plates():
         z = k * 0.0165
         lathe(p, "porcelain", [(z, 0.064), (z + 0.012, 0.106), (z + 0.017, 0.110)], n=14)
     shell(p, "porcelain", [(0.081, 0.110), (0.086, 0.110), (0.086, 0.094), (0.081, 0.090)], n=14)
-    shell(p, "tile_blue", [(0.0855, 0.106), (0.0875, 0.106), (0.0875, 0.099), (0.0855, 0.099)], n=14)
-    shell(p, "tile_blue", [(0.0825, 0.054), (0.0845, 0.054), (0.0845, 0.046), (0.0825, 0.046)], n=14)
+    shell(p, TILE, [(0.0855, 0.106), (0.0875, 0.106), (0.0875, 0.099), (0.0855, 0.099)], n=14)
+    shell(p, TILE, [(0.0825, 0.054), (0.0845, 0.054), (0.0845, 0.046), (0.0825, 0.046)], n=14)
     return p
 
 
@@ -675,7 +675,7 @@ def mug():
     lathe(p, "cloth_red", [(0.0, 0.033), (0.006, 0.040)], n=12)
     shell(p, "cloth_red", [(0.005, 0.040), (0.100, 0.040), (0.100, 0.034), (0.005, 0.034)], n=12)
     lathe(p, "dark_brown", [(0.004, 0.035), (0.086, 0.035)], n=12)
-    shell(p, "horn_cream", [(0.030, 0.0412), (0.044, 0.0412), (0.044, 0.038), (0.030, 0.038)], n=12)
+    shell(p, CREAM, [(0.030, 0.0412), (0.044, 0.0412), (0.044, 0.038), (0.030, 0.038)], n=12)
     tube(p, "cloth_red", [(0.037, 0, 0.082), (0.060, 0, 0.076), (0.064, 0, 0.052), (0.056, 0, 0.032), (0.037, 0, 0.024)], 0.0065, n=6)
     return p
 
@@ -713,7 +713,7 @@ def sink_bath():
 def tub():
     p = Prop("GH_Tub_01")
     p.box("porcelain", (0, 0, 0.28), (1.7, 0.75, 0.56))
-    p.box("tile_blue", (0, 0, 0.5), (1.5, 0.55, 0.1))
+    p.box(TILE, (0, 0, 0.5), (1.5, 0.55, 0.1))
     p.box("metal_galv", (0.7, 0.3, 0.68), (0.04, 0.04, 0.14))
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -726,7 +726,7 @@ def shower():
     p = Prop("GH_Shower_01")
     p.box("porcelain", (0, 0, 0.04), (0.9, 0.9, 0.08))
     for k, (x, y, w, d) in enumerate(((0, 0.44, 0.9, 0.04), (-0.44, 0, 0.04, 0.9))):
-        p.box("tile_blue", (x, y, 1.0), (w, d, 2.0))
+        p.box(TILE, (x, y, 1.0), (w, d, 2.0))
     p.box("clear_glass", (0.44, 0, 1.0), (0.02, 0.88, 1.9))
     p.box("clear_glass", (0, -0.44, 1.0), (0.88, 0.02, 1.9))
     p.cyl("metal_galv", (-0.3, 0.38, 1.9), 0.01, 0.4, n=4, axis="y")
@@ -768,7 +768,7 @@ def _fringe(p, width, y, count):
     for s in (-1, 1):
         for k in range(count):
             x = -width / 2 + width * (k + 0.5) / count
-            p.box("horn_cream", (x, s * y, 0.004), (width / count * 0.55, 0.070, 0.008))
+            p.box(CREAM, (x, s * y, 0.004), (width / count * 0.55, 0.070, 0.008))
 
 
 @piece("soft", "Rug")
@@ -783,7 +783,7 @@ def rug():
             flat(p, pale, [(sx * 0.73, sy * 0.49), (sx * 0.49, sy * 0.49), (sx * 0.73, sy * 0.29)], 0.009, 0.0140)
     for s in (-1, 1):
         for k in range(16):
-            p.box("horn_cream", (s * 0.970, -0.66 + 0.088 * k, 0.003), (0.062, 0.044, 0.006))
+            p.box(CREAM, (s * 0.970, -0.66 + 0.088 * k, 0.003), (0.062, 0.044, 0.006))
     return p
 
 
@@ -948,8 +948,8 @@ def cushion():
     """A scatter cushion: pinched corners, pulled-in sides, a puffed buttoned middle, cream piping."""
     p = Prop("GH_Cushion_01")
     edge = _puffed(p, "fabric_mustard", (0.194, 0.194), 0.086, 0.056, 0.076, pinch=0.110, dent=0.016)
-    tube(p, "horn_cream", edge, 0.0058, n=4, cap=False)
-    blob(p, "horn_cream", (0, 0, 0.146), (0.022, 0.022, 0.010), n=8, rings=1)
+    tube(p, CREAM, edge, 0.0058, n=4, cap=False)
+    blob(p, CREAM, (0, 0, 0.146), (0.022, 0.022, 0.010), n=8, rings=1)
     return p
 
 

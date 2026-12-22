@@ -10,6 +10,20 @@ from props_lib import lathe
 
 PIECES = {}
 
+# the groups DECOR_LIST picks from
+CLUTTER = "clutter"
+PLANTS = "plants"
+ELECTRONICS = "electronics"
+LAMPS = "lamps"
+WALL = "walldecor"
+PAPERWORK = "paper"
+
+TILE = "tile_blue"
+GRASS = "grass"
+GLOW_GREEN = "glow_green"
+WALLPAPER = "wallpaper"
+TEDDY = "teddy"
+
 WOOD_DARK = "wood_dark"
 WOOD_LIGHT = "wood_light"
 WOOD_GREY = "wood_grey"

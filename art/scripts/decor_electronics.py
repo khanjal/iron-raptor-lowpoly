@@ -17,10 +17,11 @@ from mathutils import Vector
 
 import common
 from props_lib import Prop, lathe
-from decor_shapes import *  # noqa: F403  NOSONAR: the shared shapes and colour names
+from decor_shapes import (BLACK, COPPER, ELECTRONICS, GALV, GLOW_GREEN, GREY, METAL, RED, SCREEN, SHADE, TRIM, WHITE, WOOD_DARK, WOOD_LIGHT, YELLOW,
+                          blob, block, flat, piece, post, prism, rrect, side_prism, slab, tube, turned)
 
 
-@piece("electronics", "TV_CRT")
+@piece(ELECTRONICS, "TV_CRT")
 def tv_crt():
     p = Prop("GD_TV_CRT_01")
     for sx in (-1, 1):
@@ -51,7 +52,7 @@ def tv_crt():
     return p
 
 
-@piece("electronics", "Radio_Retro")
+@piece(ELECTRONICS, "Radio_Retro")
 def radio_retro():
     p = Prop("GD_Radio_Retro_01")
     for sx in (-1, 1):
@@ -75,7 +76,7 @@ def radio_retro():
     return p
 
 
-@piece("electronics", "Monitor")
+@piece(ELECTRONICS, "Monitor")
 def monitor():
     p = Prop("GD_Monitor_01")
     block(p, GREY, (0, 0), (0.260, 0.200), 0.070, 0.0, 0.020, steps=3)
@@ -83,11 +84,11 @@ def monitor():
     slab(p, GREY, (0, 0.300), (0.460, 0.310), 0.020, -0.010, 0.030, 0.006)
     slab(p, GREY, (0, 0.295), (0.260, 0.180), 0.050, 0.022, 0.060, 0.014)
     prism(p, SCREEN, turned(0, 0.308, 0.424, 0.262), -0.014, -0.006)
-    p.box("glow_green", (0.190, -0.011, 0.160), (0.014, 0.004, 0.006))
+    p.box(GLOW_GREEN, (0.190, -0.011, 0.160), (0.014, 0.004, 0.006))
     return p
 
 
-@piece("electronics", "Laptop")
+@piece(ELECTRONICS, "Laptop")
 def laptop():
     p = Prop("GD_Laptop_01")
     block(p, GREY, (0, 0), (0.340, 0.240), 0.018, 0.0, 0.018, 0.004)
@@ -110,7 +111,7 @@ def _buttons(p, colour, x0, y0, z, cols, rows, pitch, size, slope=0.0):
             p.box(colour, (x0 + c * pitch[0], y, z + slope * (y - y0)), (size[0], size[1], 0.006))
 
 
-@piece("electronics", "Radio_CB")
+@piece(ELECTRONICS, "Radio_CB")
 def radio_cb():
     """A vehicle CB set: a squat black box with a channel window and knobs, and a hand microphone on a coiled lead."""
     p = Prop("GD_Radio_CB_01")
@@ -128,13 +129,13 @@ def radio_cb():
     return p
 
 
-@piece("electronics", "Radio_Handheld")
+@piece(ELECTRONICS, "Radio_Handheld")
 def radio_handheld():
     """A walkie-talkie: a tall black body, a long rubber aerial, a knob on top, a small screen, speaker slats and a side key."""
     p = Prop("GD_Radio_Handheld_01")
     slab(p, BLACK, (0, 0.098), (0.060, 0.196), 0.012, -0.018, 0.018, 0.005, steps=1)
     prism(p, GREY, turned(0, 0.140, 0.044, 0.038), -0.0205, -0.016)
-    p.box("glow_green", (-0.004, -0.021, 0.142), (0.026, 0.003, 0.016))
+    p.box(GLOW_GREEN, (-0.004, -0.021, 0.142), (0.026, 0.003, 0.016))
     for k in range(5):
         p.box(GREY, (0, -0.019, 0.040 + 0.014 * k), (0.042, 0.004, 0.006))
     p.box(GREY, (-0.0305, 0, 0.120), (0.006, 0.016, 0.044))
@@ -145,13 +146,13 @@ def radio_handheld():
     return p
 
 
-@piece("electronics", "MobilePhone")
+@piece(ELECTRONICS, "MobilePhone")
 def mobile_phone():
     """A smartphone lying face up: rounded corners, a dark screen with three lit app rows, a camera dot."""
     p = Prop("GD_MobilePhone_01")
     block(p, BLACK, (0, 0), (0.070, 0.140), 0.012, 0.0, 0.0085, 0.002, steps=2)
     flat(p, SCREEN, rrect(0, -0.001, 0.062, 0.126, 0.008), 0.0075, 0.0095)
-    for row, colour in enumerate(("glow_green", "glow_amber", "glow_red")):
+    for row, colour in enumerate((GLOW_GREEN, "glow_amber", "glow_red")):
         for c in range(3):
             p.box(colour, (-0.018 + 0.018 * c, -0.012 + 0.020 * row, 0.0095), (0.011, 0.011, 0.001))
     p.box(WHITE, (0, 0.046, 0.0095), (0.040, 0.008, 0.001))
@@ -178,7 +179,7 @@ def _cord(p, colour, start, end, turns=14, wide=0.007):
     tube(p, colour, path, 0.0032, n=4)
 
 
-@piece("electronics", "RotaryPhone")
+@piece(ELECTRONICS, "RotaryPhone")
 def rotary_phone():
     """A black rotary telephone: sloped body, a white dial with finger holes, the handset across two cradle horns, a coiled cord."""
     p = Prop("GD_RotaryPhone_01")
@@ -213,7 +214,7 @@ def landline_phone():
     return p
 
 
-@piece("electronics", "SecurityCamera")
+@piece(ELECTRONICS, "SecurityCamera")
 def security_camera():
     """A wall-mounted bullet camera: a plate and arm, a white-grey body with a sun hood, a glass lens and a red light."""
     p = Prop("GD_SecurityCamera_01")
@@ -231,7 +232,7 @@ def security_camera():
     return p
 
 
-@piece("electronics", "LightSwitch")
+@piece(ELECTRONICS, "LightSwitch")
 def light_switch():
     """A wall light switch: a bevelled white plate, two screws and a rocker lever thrown up."""
     p = Prop("GD_LightSwitch_01")
@@ -243,7 +244,7 @@ def light_switch():
     return p
 
 
-@piece("electronics", "Keyboard")
+@piece(ELECTRONICS, "Keyboard")
 def keyboard():
     """A desktop keyboard: a sloped grey base with rows of dark keys, a long space bar and a number block."""
     p = Prop("GD_Keyboard_01")
@@ -262,7 +263,7 @@ def keyboard():
     return p
 
 
-@piece("electronics", "ComputerTower")
+@piece(ELECTRONICS, "ComputerTower")
 def computer_tower():
     """A beige-grey tower case: a front bezel with a disc drive, slots, a round power button with a green light, vents on the side."""
     p = Prop("GD_ComputerTower_01")
@@ -274,7 +275,7 @@ def computer_tower():
     for k in range(5):
         p.box(METAL, (0, -0.2355, 0.070 + 0.022 * k), (0.130, 0.004, 0.009))
     p.cyl(METAL, (0, -0.236, 0.264), 0.024, 0.006, n=12, axis="y")
-    p.cyl("glow_green", (0, -0.2395, 0.264), 0.011, 0.004, n=10, axis="y")
+    p.cyl(GLOW_GREEN, (0, -0.2395, 0.264), 0.011, 0.004, n=10, axis="y")
     for k in range(6):
         p.box(METAL, (-0.0985, 0.030 + 0.026 * k, 0.140), (0.004, 0.010, 0.120))
     for x in (-0.075, 0.075):
@@ -283,7 +284,7 @@ def computer_tower():
     return p
 
 
-@piece("electronics", "Intercom")
+@piece(ELECTRONICS, "Intercom")
 def intercom():
     """A wall intercom: a dark backing plate, a grey speaker face with slats and a big red call button."""
     p = Prop("GD_Intercom_01")
@@ -293,5 +294,5 @@ def intercom():
         p.box(METAL, (0, -0.013, -0.012 + 0.019 * k), (0.064, 0.004, 0.008))
     p.cyl(GREY, (0, -0.004, -0.058), 0.026, 0.010, n=12, axis="y")
     p.cyl(RED, (0, -0.015, -0.058), 0.019, 0.016, n=12, axis="y")
-    p.box("glow_green", (0.030, -0.001, 0.090), (0.012, 0.004, 0.008))
+    p.box(GLOW_GREEN, (0.030, -0.001, 0.090), (0.012, 0.004, 0.008))
     return p
