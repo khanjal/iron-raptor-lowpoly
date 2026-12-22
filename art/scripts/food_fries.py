@@ -43,7 +43,9 @@ def _lay(f, rng, at, turn, floor, cap, limp=False):
         return
     mid = (ends[0] + ends[1]) / 2
     spoil = Random(round(x * 1e5) * 7919 + round(y * 1e5))      # its own dice: the layout is the fresh one's, so a topping still lies on it
-    bend = V((-dy, dx, 0)).normalized() * spoil.choice((-1, 1)) * spoil.uniform(0.004, 0.008)
+    bend = V((-dy, dx, 0)).normalized() * spoil.uniform(0.004, 0.008)
+    if bend.x * mid.x + bend.y * mid.y > 0:                                            # kinked inwards: never out through a wall
+        bend = -bend
     f.tube(spoil.choice(SPOILT_FRY), [ends[0], mid + bend, ends[1]], [FRY_R * 0.72, FRY_R, FRY_R * 0.64], n=4)
 
 

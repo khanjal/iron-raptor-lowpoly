@@ -394,6 +394,30 @@ class FoodNames(unittest.TestCase):
         self.assertEqual(numbered, [])
 
 
+# half width and half depth inside each serving of fries: (at its floor, at its rim, the rim's height)
+FRY_ROOM = {
+    "FD_Fries_Tray_01": ((0.056, 0.038), (0.078, 0.056), 0.026),
+    "FD_Fries_Plate_01": ((0.074, 0.074), (0.108, 0.108), 0.015),
+    "FD_Fries_Clamshell_01": ((0.083, 0.060), (0.092, 0.066), 0.030),
+}
+
+
+class FoodStaysInItsDish(unittest.TestCase):
+    def test_no_fry_leaves_its_tray_plate_or_box_in_any_state(self):
+        out = []
+        for entry in food_entries():
+            if entry["id"] not in FRY_ROOM:
+                continue
+            low, high, rim = FRY_ROOM[entry["id"]]
+            for tag, triangle, _ in load(entry):
+                for x, up, deep in triangle if tag else ():
+                    share = min(max(up / rim, 0.0), 1.0)
+                    wide, far = (a + (b - a) * share for a, b in zip(low, high))
+                    if abs(x) > wide or abs(deep) > far:
+                        out.append(f"{entry['id']} {tag}: {x * 1000:.0f}, {up * 1000:.0f}, {deep * 1000:.0f} mm")
+        self.assertEqual(out[:8], [])
+
+
 class FoodPartLists(unittest.TestCase):
     def test_every_listed_part_is_on_its_model(self):
         entries = paints.palette_entries()
