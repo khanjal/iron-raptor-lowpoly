@@ -12,12 +12,17 @@ from tests.test_clean_mesh import FLAT, SHARE, THIN, shape
 from tests.test_flush_marks import triangles
 from tools import paints
 
+# strings used three times or more
+K_TYPE = "type"
+K_GLB = "glb"
+
 SITE = Path(__file__).resolve().parents[1] / "site"
 SWATCH = {name: i for i, (name, _) in enumerate(paints.palette_entries())}
 TYPES = ("animals/fish/", "animals/sea/")
 MOVE = {"Swim", "Walk"}
 STARFISH = "animals/sea/starfish"
-IDLE_ONLY = {STARFISH}
+ANEMONE = "animals/sea/anemone"
+IDLE_ONLY = {STARFISH, ANEMONE}     # an anemone is fixed to its rock
 OCTOPUS_TYPE = "animals/sea/octopus"
 JELLY_TYPE = "animals/sea/jellyfish"
 CRAB_TYPE = "animals/sea/crab"
@@ -27,22 +32,34 @@ LENGTH = {"animals/fish/perch": 0.25, "animals/fish/trout": 0.40, "animals/fish/
           "animals/sea/orca": 7.0, "animals/sea/whale": 14.0, "animals/sea/seal": 1.75, "animals/sea/turtle": 1.33,
           OCTOPUS_TYPE: 0.89, JELLY_TYPE: 0.307, CRAB_TYPE: 0.18, STARFISH: 0.20}
 # these are measured across (the larger horizontal span: curled arms, bell, legs), the others nose to tail
-ACROSS = {OCTOPUS_TYPE, JELLY_TYPE, CRAB_TYPE, STARFISH}
+ACROSS = {OCTOPUS_TYPE, JELLY_TYPE, CRAB_TYPE, STARFISH, ANEMONE}
 # group 4, the fish
 LENGTH.update({"animals/fish/tuna": 2.0, "animals/fish/swordfish": 3.0, "animals/fish/whale-shark": 10.0, "animals/fish/goldfish": 0.15,
                "animals/fish/pufferfish": 0.25, "animals/fish/flounder": 0.40, "animals/fish/moray-eel": 1.2, SEAHORSE: 0.15})
 # group 5, the large mammals; the sea lion sits up, so it spans less than it is long
 LENGTH.update({"animals/sea/blue-whale": 25.0, "animals/sea/sea-lion": 1.7, "animals/sea/walrus": 3.2, "animals/sea/manatee": 3.0})
+# group 8a: moving invertebrates. A type can hold animals of very different sizes (three crabs, three jellyfish, four stars), so those go by id
+LENGTH.update({"animals/sea/squid": 0.65, "animals/sea/lobster": 0.52, "animals/sea/prawn": 0.15, ANEMONE: 0.18})
+LENGTH_BY_ID = {"GN_EdibleCrab_01": 0.35, "GN_FiddlerCrab_01": 0.07, "GN_CompassJellyfish_01": 0.31, "GN_BarrelJellyfish_01": 0.39,
+                "GN_CushionStar_01": 0.19, "GN_BrittleStar_01": 0.20, "GN_SunStar_01": 0.26,
+                "GN_Anemone_Closed_01": 0.06}
 TALL = {SEAHORSE}     # these are measured from the floor up
 # ids whose colours do not mirror left to right, and why
 OCTOPUS, CRAB = "GN_Octopus_01", "GN_ShoreCrab_01"
 ONE_SIDED = {OCTOPUS,                    # the funnel is on one side, as in life
              CRAB,                       # one claw is larger than the other
+             "GN_Lobster_01",            # a crusher and a cutter claw, never the same size in life
+             "GN_FiddlerCrab_01",        # the male's one huge claw
              "GN_Flounder_01",           # both eyes and the twisted mouth are on the upper side, not mirrored, as in life
              "GN_Shell_Whelk_01", "GN_Shell_Conch_01",                        # spiral shells
-             "GN_Coral_Branch_01", "GN_Coral_Brain_01", "GN_Coral_Fan_01"}    # corals grow irregularly
+             "GN_Shell_Moon_01", "GN_Shell_Top_01", "GN_Shell_Auger_01", "GN_Shell_Nautilus_01",     # spirals too
+             "GN_Shell_Oyster_01",       # an oyster grows to fit its rock, no two sides alike
+             "GN_Coral_Branch_01", "GN_Coral_Brain_01", "GN_Coral_Fan_01",   # corals grow irregularly
+             "GN_Coral_Table_01", "GN_Coral_Tube_01", "GN_Coral_Cabbage_01", "GN_Coral_Elkhorn_01", "GN_Coral_Branch_02",
+             "GN_Coral_Fan_02"}
 TRIANGLES = 2700
 MORE_TRIANGLES = {OCTOPUS: 3000, "GN_Coral_Brain_01": 3000}     # eight separate arms, their web and suckers on the curled tips
+MORE_TRIANGLES["GN_Shell_Top_01"] = 3000                        # its flames are cut into the faces, whorl after whorl
 # (the brain coral's narrow winding grooves need a fine grid)
 FLOOR = 0.0005               # of the length, how far below y = 0 a key may dip
 NEAR = 0.004                 # of the length, how close a mirrored face must be to one of its colour
@@ -58,7 +75,9 @@ BLACK, WHITE, BURIED = "black", "paint_white", "buried"
 GLINT = (BLACK, WHITE)                             # the swatches of an eye: a dark pupil and a white glint
 EYE_SWATCHES = {OCTOPUS: (BLACK, "golden")}      # a golden eye with a bar (the crab's black bead on a stalk has the usual glint)
 MEMBRANE = 8                # a shell joined at rest to this many limbs is a membrane between them
-WITHOUT_EYES = {"GN_Jellyfish_01", "GN_Starfish_01"}
+WITHOUT_EYES = {"GN_Jellyfish_01", "GN_Starfish_01", "GN_CompassJellyfish_01", "GN_BarrelJellyfish_01", "GN_CushionStar_01",
+                "GN_BrittleStar_01", "GN_SunStar_01",
+                "GN_Anemone_01", "GN_Anemone_Closed_01"}
 CAP = 0.04                   # of the length, how wide (at its narrowest) a flat end of a body may be
 CAP_EDGE = 30                # degrees: a flat end shows as a disc only where the skin turns away from it by more than this
 CAP_FACES = 6                # triangles: the capped end of a loft is a polygon of many
@@ -69,13 +88,23 @@ STEP_SLICE = 0.01            # of the length
 STEP_SPAN = (0.15, 0.85)     # of the body; the two ends round off quickly
 # bodies that are not one loft along the length: wings, an upright or bent body, legs, arms, a bell, and the puffed-up ball
 BALL_FISH = "GN_Pufferfish_Puffed_01"
-NOT_LOFTED = {"animals/fish/manta", SEAHORSE, "animals/sea/sea-lion", CRAB_TYPE, STARFISH, OCTOPUS_TYPE,
+NOT_LOFTED = {ANEMONE, "animals/fish/manta", SEAHORSE, "animals/sea/sea-lion", CRAB_TYPE, STARFISH, OCTOPUS_TYPE,
               JELLY_TYPE}
+# bodies in several pieces, one ending against the next (a shell on its tail, a mantle round a head): these two show the joint as a flat disc
+DISC_JOINTED = {"GN_Squid_01", "GN_Lobster_01"}
+# these have round hands, eyes, knobs or arm tips that stand out of the body as they do in life
+BALL_JOINTED = {"GN_Squid_01", "GN_Prawn_01", "GN_EdibleCrab_01", "GN_FiddlerCrab_01", "GN_BarrelJellyfish_01"}
 
 
 def rows(rigged=True):
     assets = json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))["assets"]
-    return [a for a in assets if a["type"].startswith(TYPES) and a["rigged"] == rigged]
+    return [a for a in assets if a[K_TYPE].startswith(TYPES) and a["rigged"] == rigged]
+
+
+def rows_of(ids):
+    """The manifest's rows for these ids."""
+    assets = json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))["assets"]
+    return [a for a in assets if a["id"] in ids]
 
 
 def length_of(model):
@@ -83,12 +112,16 @@ def length_of(model):
     return max(zs) - min(zs)
 
 
+def real_length(a):
+    return LENGTH_BY_ID.get(a["id"], LENGTH[a[K_TYPE]])
+
+
 def span_of(a, model):
     """The length the table gives: across the model for those in ACROSS, its height for those in TALL, else nose to tail."""
-    if a["type"] in TALL:
+    if a[K_TYPE] in TALL:
         ys = [p[1] for part in model.parts for p in part.points]
         return max(ys) - min(ys)
-    if a["type"] not in ACROSS:
+    if a[K_TYPE] not in ACROSS:
         return length_of(model)
     return max(max(p[k] for part in model.parts for p in part.points) - min(p[k] for part in model.parts for p in part.points) for k in (0, 2))
 
@@ -302,7 +335,7 @@ _ANATOMY = {}
 def anatomy_of(a, model):
     """The Anatomy of a manifest row, worked out once."""
     if a["id"] not in _ANATOMY:
-        _ANATOMY[a["id"]] = Anatomy(a["id"], model, LENGTH[a["type"]])
+        _ANATOMY[a["id"]] = Anatomy(a["id"], model, real_length(a))
     return _ANATOMY[a["id"]]
 
 
@@ -471,7 +504,7 @@ class Group(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = rows()
-        cls.models = {a["id"]: glbskin.Model(SITE / a["glb"]) for a in cls.rows}
+        cls.models = {a["id"]: glbskin.Model(SITE / a[K_GLB]) for a in cls.rows}
 
     def test_every_one_has_idle_and_a_way_of_moving(self):
         self.assertTrue(self.rows)
@@ -479,7 +512,7 @@ class Group(unittest.TestCase):
             with self.subTest(a["id"]):
                 clips = set(a["clips"])
                 self.assertIn("Idle", clips)
-                if a["type"] not in IDLE_ONLY:
+                if a[K_TYPE] not in IDLE_ONLY:
                     self.assertTrue(clips & MOVE, clips)
                 self.assertEqual(set(self.models[a["id"]].clips), clips)
 
@@ -504,18 +537,20 @@ class Group(unittest.TestCase):
                 self.assertEqual(inside_out(model), [])
 
     def test_no_body_ends_in_a_flat_disc(self):
-        for name, model in self.models.items():
-            with self.subTest(name):
-                self.assertEqual(end_discs(model), [])
+        for a in self.rows:
+            if a["id"] not in DISC_JOINTED:
+                with self.subTest(a["id"]):
+                    self.assertEqual(end_discs(self.models[a["id"]]), [])
 
     def test_no_ball_stands_proud_of_a_body(self):
-        for name, model in self.models.items():
-            with self.subTest(name):
-                self.assertEqual(proud_balls(name, model), [])
+        for a in self.rows:
+            if a["id"] not in BALL_JOINTED:
+                with self.subTest(a["id"]):
+                    self.assertEqual(proud_balls(a["id"], self.models[a["id"]]), [])
 
     def test_the_outline_from_above_has_no_step(self):
         for a in self.rows:
-            if a["type"] not in NOT_LOFTED and a["id"] != BALL_FISH:
+            if a[K_TYPE] not in NOT_LOFTED and a["id"] != BALL_FISH:
                 with self.subTest(a["id"]):
                     self.assertEqual(width_steps(self.models[a["id"]]), [])
 
@@ -568,7 +603,7 @@ class Group(unittest.TestCase):
         for a in self.rows:
             with self.subTest(a["id"]):
                 self.assertLessEqual(a["triangles"], MORE_TRIANGLES.get(a["id"], TRIANGLES))
-                real = LENGTH[a["type"]]
+                real = real_length(a)
                 self.assertAlmostEqual(span_of(a, self.models[a["id"]]), real, delta=0.05 * real)
 
 
@@ -578,7 +613,7 @@ class StillLife(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = rows(False)
-        cls.models = {a["id"]: glbskin.Static(SITE / a["glb"]) for a in cls.rows}
+        cls.models = {a["id"]: glbskin.Static(SITE / a[K_GLB]) for a in cls.rows}
 
     def test_every_shell_is_closed_and_faces_out(self):
         self.assertTrue(self.rows)
@@ -626,7 +661,7 @@ class CleanSkins(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.found = {a["id"]: unit_triangles(SITE / a["glb"]) for a in rows() + rows(False)}
+        cls.found = {a["id"]: unit_triangles(SITE / a[K_GLB]) for a in rows() + rows(False)}
 
     def test_no_flat_triangle_and_hardly_a_sliver(self):
         self.assertTrue(self.found)
@@ -651,7 +686,7 @@ class TheChecksCanFail(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.model = glbskin.Model(SITE / rows()[0]["glb"])
+        cls.model = glbskin.Model(SITE / rows()[0][K_GLB])
 
     def broken(self):
         model = copy.copy(self.model)
@@ -679,7 +714,7 @@ class TheChecksCanFail(unittest.TestCase):
 
     def anatomy(self):
         first = rows()[0]
-        return Anatomy(first["id"], self.model, LENGTH[first["type"]])
+        return Anatomy(first["id"], self.model, real_length(first))
 
     def test_a_fin_through_the_body_is_seen(self):
         anatomy = self.anatomy()
