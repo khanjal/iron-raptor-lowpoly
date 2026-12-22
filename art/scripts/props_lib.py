@@ -132,6 +132,7 @@ class Prop:
         kind   hinge (turns about `axis` through the pivot, `limit` degrees to open; the sign picks the swing direction),
                slide (moves along `axis`, `limit` metres to open) or
                spin (a wheel: turns freely about `axis` through the pivot; limit is 360 and rest 0)
+        axis   "x", "y" or "z"; a spin part may give a unit vector instead (a turnstile's slanted hub)
         rest   how far open the part is in the exported model (0 = shut); a damaged fridge can hang ajar
 
             with p.part("Door", pivot=(-0.3, -0.35, 0.9), kind="hinge", axis="z", limit=105):
@@ -381,8 +382,8 @@ class Prop:
             v.co -= piv
         part_obj.location = piv
         part_obj.parent = obj
-        idx = {"x": 0, "y": 1, "z": 2}[g["axis"]]
         if g["rest"]:
+            idx = {"x": 0, "y": 1, "z": 2}[g["axis"]]                  # a slanted (vector) axis has no rest pose
             if g["kind"] == "hinge":
                 e = list(part_obj.rotation_euler); e[idx] = radians(g["rest"]); part_obj.rotation_euler = e
             else:

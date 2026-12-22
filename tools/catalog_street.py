@@ -1,6 +1,7 @@
 """Containers and street furniture (art/scripts/fresh_drums.py, fresh_boxes.py, fresh_container.py,
 fresh_roadside.py, fresh_signs.py, fresh_street.py, fresh_shelter.py, fresh_tanks.py, fresh_cartons.py, fresh_baskets.py,
-fresh_bins.py, fresh_signs_more.py, fresh_lights.py): how they are built, described and painted.
+fresh_bins.py, fresh_signs_more.py, fresh_lights.py,
+fresh_barriers.py, fresh_fences.py, fresh_posts.py): how they are built, described and painted.
 
 Plain data like catalog_rooms.py and catalog.PAINTS; catalog.py merges BUILD_STREET, ASSETS_STREET and PAINTS_STREET at its end.
 """
@@ -27,6 +28,9 @@ NEW_BEAM, OLD_BEAM = "teddy", "dead_wood"
 # preset names and the swatches they stand for
 BLACK_NAME, BLUE_NAME, BROWN_NAME, GREEN_NAME, GREY_NAME, RED_NAME, WHITE_NAME = "Black", "Blue", "Brown", "Green", "Grey", "Red", "White"
 ORANGE_NAME, YELLOW_NAME, ORANGE = "Orange", "Yellow", "basket_orange"
+TAN_NAME = "Tan"
+LIME_NAME, HI_VIS, GALVANISED = "Lime", "hi_vis", "Galvanised"
+STRIPES, SLATS, BOARDS, FRAME = "Stripes", "Slats", "Boards", "Frame"
 BLACK, BLUE, RED, GREEN, WHITE, GREY = "black", "truck_blue", "cloth_red", "tractor_green", "paint_white", "fabric_grey"
 BROWN, YELLOW, GALV, TAN, NEW, OLD, TOTE = "fabric_brown", "paint_yellow", "metal_galv", "tan", "wood_light", "wood_grey", "office_grey"
 
@@ -155,7 +159,31 @@ LIGHT_ROWS = {
     "GR_TrafficLight_Hanging_01": _row("Hanging traffic light", SIGNAL_TYPE, "new traffic light signal hanging wire"),
     "GR_ParkingMeter_Double_01": _row("Double parking meter", FURNITURE_TYPE + "parking-meter", "new parking meter double coin kerb"),
 }
-ASSETS_STREET = {**DRUM_ROWS, **TANK_ROWS, **BOX_ROWS, **CARTON_ROWS, **CONTAINER_ROWS, **ROADSIDE_ROWS, **SIGN_ROWS, **FURNITURE_ROWS, **SHELTER_ROWS, **BASKET_ROWS, **BIN_ROWS, **SIGN_MORE_ROWS, **LIGHT_ROWS}
+FENCE_TYPE = "street/fences/"
+BARRIER_ROWS = {
+    "GR_TrafficDrum_01": _row("Traffic drum", BARRIER_TYPE + "drum", "new traffic drum barrel road works construction"),
+    "GR_Barricade_Wide_01": _row("Wide road barricade", BARRIER_TYPE + "barricade", "new barricade road closed stripes sandbag works"),
+    "GR_Barrier_Plastic_01": _row("Water-filled barrier", BARRIER_TYPE + "plastic", "new barrier plastic water filled road works"),
+    "GR_Delineator_01": _row("Delineator post", BARRIER_TYPE + "delineator", "new delineator post lane marker road works"),
+    "GR_CrowdBarrier_01": _row("Crowd control barrier", BARRIER_TYPE + "crowd", "new crowd control barrier event queue steel"),
+    "GR_GuardRail_01": _row("Highway guard rail", BARRIER_TYPE + "guard-rail", "new guard rail highway road steel beam"),
+}
+FENCE_ROWS = {
+    "GR_Fence_Picket_01": _row("Picket fence", FENCE_TYPE + "picket", "new fence picket yard garden wood panel"),
+    "GR_Fence_Picket_Gate_01": _row("Picket gate", FENCE_TYPE + "picket", "new fence gate picket yard garden latch"),
+    "GR_Fence_ChainLink_01": _row("Chain link fence", FENCE_TYPE + "chain-link", "new fence chain link wire mesh security panel"),
+    "GR_Fence_ChainLink_Gate_01": _row("Chain link gate", FENCE_TYPE + "chain-link", "new fence gate chain link wire mesh latch"),
+    "GR_Fence_Privacy_01": _row("Privacy fence", FENCE_TYPE + "privacy", "new fence privacy wood boards yard panel"),
+}
+POST_ROWS = {
+    "GR_Bollard_Classic_01": _row("Classic iron bollard", BARRIER_TYPE + "bollard", "new bollard post cast iron ring victorian"),
+    "GR_Bollards_Chain_01": _row("Bollards with chain", BARRIER_TYPE + "bollard", "new bollard post chain cast iron barrier"),
+    "GR_Turnstile_01": _row("Tripod turnstile", FURNITURE_TYPE + "turnstile", "new turnstile gate entry tripod ticket station"),
+    "GR_Bench_Backless_01": _row("Backless slat bench", FURNITURE_TYPE + "bench", "new bench seat slats steel park locker"),
+    "GR_Bench_Concrete_01": _row("Concrete bench", FURNITURE_TYPE + "bench", "new bench seat concrete stone plaza"),
+}
+ASSETS_STREET = {**DRUM_ROWS, **TANK_ROWS, **BOX_ROWS, **CARTON_ROWS, **CONTAINER_ROWS, **ROADSIDE_ROWS, **SIGN_ROWS, **FURNITURE_ROWS, **SHELTER_ROWS, **BASKET_ROWS, **BIN_ROWS, **SIGN_MORE_ROWS, **LIGHT_ROWS,
+                 **BARRIER_ROWS, **FENCE_ROWS, **POST_ROWS}
 
 
 def _group(script, rows):
@@ -176,6 +204,9 @@ BUILD_STREET = {
     "street_bins": _group("fresh_bins.py", BIN_ROWS),
     "street_signs_more": _group("fresh_signs_more.py", SIGN_MORE_ROWS),
     "street_lights": _group("fresh_lights.py", LIGHT_ROWS),
+    "street_barriers": _group("fresh_barriers.py", BARRIER_ROWS),
+    "street_fences": _group("fresh_fences.py", FENCE_ROWS),
+    "street_posts": _group("fresh_posts.py", POST_ROWS),
 }
 
 
@@ -205,10 +236,13 @@ _SIGNAL_PRESETS = {"Amber lit": {RED_LENS: "book_red", AMBER_LENS: "glow_amber"}
                    "Green lit": {RED_LENS: "book_red", GREEN_LENS: "glow_green"},
                    "Black head": {BODY: BLACK}, "Green head": {BODY: GREEN}}
 _STREET_COLOURS = ((RED_NAME, RED), (GREEN_NAME, GREEN), (GREY_NAME, GREY))
+_PICKET = _paint(WHITE_NAME, {BODY: WHITE}, _bodies((BROWN_NAME, BROWN), (GREEN_NAME, GREEN), (GREY_NAME, GREY)))
+_WIRE = _paint(GALVANISED, {BODY: GALV}, _bodies((BLACK_NAME, BLACK), (GREEN_NAME, GREEN)))
+_BOLLARD = _paint(BLACK_NAME, {BODY: BLACK}, _bodies((GREEN_NAME, GREEN), (GREY_NAME, GREY), (RED_NAME, RED)))
 
 PAINTS_STREET = {
-    "GR_TrafficCone_01": _paint(ORANGE_NAME, {BODY: ORANGE}, _bodies(("Lime", "hi_vis"), (YELLOW_NAME, YELLOW))),
-    "GR_Barricade_01": _paint(ORANGE_NAME, {"Stripes": ORANGE}, _bodies((RED_NAME, RED), (YELLOW_NAME, YELLOW), part="Stripes")),
+    "GR_TrafficCone_01": _paint(ORANGE_NAME, {BODY: ORANGE}, _bodies((LIME_NAME, HI_VIS), (YELLOW_NAME, YELLOW))),
+    "GR_Barricade_01": _paint(ORANGE_NAME, {STRIPES: ORANGE}, _bodies((RED_NAME, RED), (YELLOW_NAME, YELLOW), part=STRIPES)),
     "GR_JerseyBarrier_01": _paint("Concrete", {BODY: "concrete"},
                                   _bodies((WHITE_NAME, WHITE), (ORANGE_NAME, ORANGE), (YELLOW_NAME, YELLOW))),
     "GR_Bollard_01": _paint(YELLOW_NAME, {BODY: YELLOW, BANDS: BLACK},
@@ -224,7 +258,7 @@ PAINTS_STREET = {
                                  _SIGNAL_PRESETS),
     "GR_ParkingMeter_01": _paint(DARK_GREY, {BODY: IRON}, _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), (BLUE_NAME, BLUE),
                                                                           (RED_NAME, RED))),
-    "GR_ParkBench_01": _paint("Wood", {"Slats": NEW}, _bodies(*_STREET_COLOURS, part="Slats")),
+    "GR_ParkBench_01": _paint(WOOD, {SLATS: NEW}, _bodies(*_STREET_COLOURS, part=SLATS)),
     "GR_CollectionBox_01": _paint(BLUE_NAME, {BODY: BLUE}, _bodies(*_STREET_COLOURS)),
     "GR_BusShelter_01": _paint(DARK_GREY, {BODY: IRON}, _bodies((GREEN_NAME, GREEN), (BLUE_NAME, BLUE), (WHITE_NAME, WHITE),
                                                                         (GREY_NAME, GREY))),
@@ -273,7 +307,7 @@ PAINTS_STREET = {
     "GC_OilCan_01": _paint(RED_NAME, {"Can": RED, "Funnel": GALV},
                            _bodies((GREEN_NAME, GREEN), (BLUE_NAME, BLUE), (BLACK_NAME, BLACK), (YELLOW_NAME, YELLOW), part="Can")),
     "GC_AmmoCan_01": _paint("Army green", {BODY: ROOF, "Fittings": IRON},
-                            _bodies((GREY_NAME, GREY), ("Tan", TAN), (BLACK_NAME, BLACK), (BROWN_NAME, BROWN))),
+                            _bodies((GREY_NAME, GREY), (TAN_NAME, TAN), (BLACK_NAME, BLACK), (BROWN_NAME, BROWN))),
     "GC_Box_Crushed_01": _paint(KRAFT, {CARD: TAN, TAPE: CRUST},
                                 {WHITE_NAME: {CARD: WHITE, TAPE: FUR}, "Pale": {CARD: LINEN, TAPE: TAN}}),
     "GC_Parcel_01": _TAPED, "GC_BoxStack_01": _TAPED,
@@ -284,7 +318,7 @@ PAINTS_STREET = {
                                  _bodies((WEATHERED, OLD), (GREEN_NAME, GREEN), (RED_NAME, RED), (BLUE_NAME, BLUE), part=WOOD)),
     "GC_StorageBox_01": _paint(BLUE_NAME, {"Lid": BLUE},
                                _bodies((RED_NAME, RED), (GREEN_NAME, GREEN), (BLACK_NAME, BLACK), (GREY_NAME, GREY), part="Lid")),
-    "GC_LaundryCart_01": _paint("Natural canvas", {"Canvas": LINEN, "Frame": GALV},
+    "GC_LaundryCart_01": _paint("Natural canvas", {"Canvas": LINEN, FRAME: GALV},
                                 _bodies((BLUE_NAME, SOFT_BLUE), (GREEN_NAME, "fabric_green"), (RED_NAME, RED), (GREY_NAME, GREY), part="Canvas")),
     "GC_Hamper_01": _paint("Natural wood", {WOOD: NEW, LINER: "paper"},
                            {"Dark stain": {WOOD: DARK_WOOD}, WHITE_NAME: {WOOD: WHITE, LINER: SOFT_BLUE},
@@ -319,4 +353,18 @@ PAINTS_STREET = {
     "GR_TrafficLight_Hanging_01": _paint(RED_LIT_NAME, {BODY: YELLOW, RED_LENS: RED_ON, AMBER_LENS: AMBER_OFF,
                                                      GREEN_LENS: GREEN_OFF}, _SIGNAL_PRESETS),
     "GR_ParkingMeter_Double_01": _paint(DARK_GREY, {BODY: IRON}, _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), (BLUE_NAME, BLUE))),
+    "GR_TrafficDrum_01": _paint(ORANGE_NAME, {BODY: ORANGE, BANDS: WHITE}, _bodies((LIME_NAME, HI_VIS), (YELLOW_NAME, YELLOW))),
+    "GR_Barricade_Wide_01": _paint(ORANGE_NAME, {STRIPES: ORANGE}, _bodies((RED_NAME, RED), (YELLOW_NAME, YELLOW), part=STRIPES)),
+    "GR_Barrier_Plastic_01": _paint(ORANGE_NAME, {BODY: ORANGE}, _bodies((WHITE_NAME, WHITE), (RED_NAME, RED), (YELLOW_NAME, YELLOW))),
+    "GR_Delineator_01": _paint(ORANGE_NAME, {BODY: ORANGE, BANDS: WHITE}, _bodies((LIME_NAME, HI_VIS), (YELLOW_NAME, YELLOW))),
+    "GR_CrowdBarrier_01": _paint(GALVANISED, {BODY: GALV}, _bodies((BLACK_NAME, BLACK), (YELLOW_NAME, YELLOW), (RED_NAME, RED))),
+    "GR_GuardRail_01": _paint(GALVANISED, {BODY: GALV, "Blocks": OLD}, {"Rusty": {BODY: "rust"}, "Wood blocks": {"Blocks": NEW}}),
+    "GR_Fence_Picket_01": _PICKET, "GR_Fence_Picket_Gate_01": _PICKET,
+    "GR_Fence_ChainLink_01": _WIRE, "GR_Fence_ChainLink_Gate_01": _WIRE,
+    "GR_Fence_Privacy_01": _paint("Pine and dark posts", {BOARDS: NEW, FRAME: DARK_WOOD},
+                                  {WEATHERED: {BOARDS: OLD, FRAME: OLD_BEAM}, "Painted white": {BOARDS: WHITE, FRAME: WHITE}}),
+    "GR_Bollard_Classic_01": _BOLLARD, "GR_Bollards_Chain_01": _BOLLARD,
+    "GR_Turnstile_01": _paint("Steel", {BODY: TOTE, "Arms": GALV}, _bodies((DARK_GREY, IRON), (BLUE_NAME, BLUE), (BLACK_NAME, BLACK))),
+    "GR_Bench_Backless_01": _paint(WOOD, {SLATS: NEW}, _bodies(*_STREET_COLOURS, part=SLATS)),
+    "GR_Bench_Concrete_01": _paint("Concrete", {BODY: "concrete"}, _bodies((WHITE_NAME, WHITE), (TAN_NAME, TAN))),
 }

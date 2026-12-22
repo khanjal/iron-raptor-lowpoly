@@ -15021,6 +15021,58 @@
    },
    "slots": {}
   },
+  "GR_Fence_ChainLink_Gate_01": {
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.645,
+      -0.04,
+      0.92
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GR_Fence_Picket_Gate_01": {
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.495,
+      -0.058,
+      0.475
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GR_Turnstile_01": {
+   "parts": {
+    "Rotor": {
+     "kind": "spin",
+     "axis": [
+      0.7071067690849304,
+      0.0,
+      -0.7071067690849304
+     ],
+     "pivot": [
+      0.1254,
+      0.0,
+      0.7246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GS_Skateboard_01": {
    "parts": {
     "WheelsFront": {

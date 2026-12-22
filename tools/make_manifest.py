@@ -49,7 +49,10 @@ def glow_swatches():
 
 def convert_part(p):
     """One part of art/data/interactions.json (Blender space) as the manifest stores it (glTF space)."""
-    return {"kind": p["kind"], "axis": AXES[p["axis"]], "pivot": to_gltf(p["pivot"]), "limit": p["limit"], "rest": p["rest"]}
+    axis = p["axis"]
+    if not isinstance(axis, str):                                  # a slanted unit vector, turned into glTF space like a point
+        axis = [round(axis[0], 8), round(axis[2], 8), round(-axis[1], 8)]
+    return {"kind": p["kind"], "axis": AXES[axis] if isinstance(axis, str) else axis, "pivot": to_gltf(p["pivot"]), "limit": p["limit"], "rest": p["rest"]}
 
 
 def size_of(meta):

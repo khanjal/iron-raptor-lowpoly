@@ -1,0 +1,211 @@
+"""A picket fence and gate, a chain link fence and gate, and a board privacy fence (docs/assets/briefs/containers-street.md).
+
+Run through tools/build_site_assets.py, group "street_fences".
+
+Fence panels repeat along X with no gap: picket and privacy at a pitch of 2.4 m, chain link at 3.0 m. Each panel has two posts
+half a pitch apart, so a row of panels has evenly spaced posts and none doubled.
+"""
+
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fresh_inlay as inlay
+import fresh_lib as lib
+from fresh_lib import Prop, block, lathe, prism, sweep
+
+WHITE, IRON, GALV, BOARD, RAIL, DARK = "paint_white", "metal_dark", "metal_galv", "wood_light", "wood_dark", "shadow"
+HINGE = "hinge"
+GATE, LATCH_SWING = "Gate", -90
+
+PIECES, piece = lib.registry()
+
+
+def _square_post(p, colour, x, top, front=-0.021):
+    """A square post with an overhanging pyramid cap; `top` is the top of the cap."""
+    y = front + 0.045
+    block(p, colour, (x - 0.045, front, 0.0), (x + 0.045, front + 0.09, top - 0.045), cut=0.006)
+    cap = [(x - 0.055, y - 0.055), (x + 0.055, y - 0.055), (x + 0.055, y + 0.055), (x - 0.055, y + 0.055)]
+    rings = [[(u, v, z) for u, v in cap] for z in (top - 0.05, top - 0.028)]
+    rings.append([(x + (u - x) * 0.04, y + (v - y) * 0.04, top) for u, v in cap])
+    lib.skin(p, colour, rings)
+
+
+def _picket(p, x, y0, y1):
+    outline = [(x - 0.035, 0.05), (x + 0.035, 0.05), (x + 0.035, 0.9), (x, 0.95), (x - 0.035, 0.9)]
+    prism(p, WHITE, outline, y0, y1, plane="y")
+
+
+@piece("Fence_Picket")
+def picket_fence():
+    """Pointed pickets in front of two rails let into two capped posts (pitch 2.4 m)."""
+    p = Prop("GR_Fence_Picket_01")
+    for k in range(20):
+        _picket(p, -1.14 + 0.12 * k, -0.038, -0.02)
+    for z in (0.25, 0.7):
+        block(p, WHITE, (-1.2, -0.022, z - 0.045), (1.2, 0.022, z + 0.045))
+    for x in (-0.6, 0.6):
+        _square_post(p, WHITE, x, 1.0)
+    return p
+
+
+_PIVOT = (-0.495, -0.058)
+
+
+def _picket_hinge(p, z):
+    """A strap hinge: the pintle on the post, the knuckle and long strap on the gate."""
+    px, py = _PIVOT
+    lathe(p, IRON, [(z - 0.03, 0.009), (z, 0.009)], centre=(px, py), n=8)
+    block(p, IRON, (px - 0.03, py + 0.002, z - 0.03), (px - 0.004, -0.043, z - 0.006))
+    with p.part(GATE, pivot=(px, py, 0.475), kind=HINGE, axis="z", limit=LATCH_SWING):
+        lathe(p, IRON, [(z - 0.001, 0.009), (z + 0.04, 0.009)], centre=(px, py), n=8)
+        block(p, IRON, (px, -0.054, z), (-0.19, -0.047, z + 0.038), cut=0.002)
+
+
+def _picket_leaf(p):
+    for k in range(8):
+        _picket(p, -0.455 + 0.13 * k, -0.048, -0.028)
+    for z in (0.25, 0.7):
+        block(p, WHITE, (-0.488, -0.03, z - 0.045), (0.488, 0.012, z + 0.045))
+    brace = [(-0.46, 0.294), (-0.36, 0.294), (0.46, 0.656), (0.36, 0.656)]
+    prism(p, WHITE, brace, -0.029, 0.01, plane="y")
+
+
+@piece("Picket_Gate")
+def picket_gate():
+    """A braced picket gate on two strap hinges between its own posts, a latch bar dropping onto a keeper."""
+    p = Prop("GR_Fence_Picket_Gate_01")
+    for x in (-0.545, 0.545):
+        _square_post(p, WHITE, x, 1.0, front=-0.045)
+    px, py = _PIVOT
+    with p.part(GATE, pivot=(px, py, 0.475), kind=HINGE, axis="z", limit=LATCH_SWING):
+        _picket_leaf(p)
+        block(p, IRON, (0.38, -0.057, 0.745), (0.525, -0.047, 0.77), cut=0.002)
+        block(p, IRON, (0.4, -0.063, 0.735), (0.43, -0.047, 0.78), cut=0.003)
+    for z in (0.22, 0.68):
+        _picket_hinge(p, z)
+    block(p, IRON, (0.503, -0.062, 0.72), (0.53, -0.043, 0.745), cut=0.002)
+    block(p, IRON, (0.515, -0.062, 0.74), (0.53, -0.055, 0.79))
+    return p
+
+
+# ===== Chain link ===============================================================================================
+def _clip_line(start, along, outline):
+    """The stretch (t0, t1) of the line start + t*along inside a convex counter-clockwise outline, or None."""
+    lo, hi = -10.0, 10.0
+    for a, b in zip(outline, outline[1:] + outline[:1]):
+        nx, ny = a[1] - b[1], b[0] - a[0]
+        side = nx * (start[0] - a[0]) + ny * (start[1] - a[1])
+        rate = nx * along[0] + ny * along[1]
+        if rate > 1e-9:
+            lo = max(lo, -side / rate)
+        elif rate < -1e-9:
+            hi = min(hi, -side / rate)
+        elif side < 0:
+            return None
+    return (lo, hi) if hi - lo > 0.012 else None
+
+
+def _mesh(p, outline, step, y=0.0):
+    """Diamond wire at 45 degrees clipped to a convex outline in XZ; the two directions lie a wire apart, as woven."""
+    for slant, depth in ((1, -0.0028), (-1, 0.0028)):
+        for k in range(-32, 32):
+            start = (k * step + step / 2, 0.0)
+            along = (slant * 2 ** -0.5, 2 ** -0.5)
+            span = _clip_line(start, along, outline)
+            if span:
+                ends = [(start[0] + along[0] * t, y + depth, along[1] * t) for t in span]
+                sweep(p, GALV, ends, 0.0036, n=3)
+
+
+def _pipe_post(p, x, y, top, radius):
+    lathe(p, GALV, [(0.0, radius), (top - 0.045, radius)], centre=(x, y), n=10)
+    cap = radius + 0.006
+    lathe(p, GALV, [(top - 0.052, cap), (top - 0.028, cap), (top - 0.01, cap * 0.7), (top, cap * 0.2)], centre=(x, y), n=10)
+
+
+@piece("Fence_ChainLink")
+def chain_link_fence():
+    """Diamond wire in a pipe frame on two posts with domed caps, a tension bar at each end (pitch 3.0 m)."""
+    p = Prop("GR_Fence_ChainLink_01")
+    low, high = 0.08, 1.74
+    for z in (low, high):
+        lib.tube(p, GALV, "x", [(-1.5, 0.022, 0.022, 0.0, z), (1.5, 0.022, 0.022, 0.0, z)], n=8)
+    _mesh(p, inlay.rect(-1.492, low, 1.492, high), 0.12)
+    for x in (-1.492, 1.492):
+        block(p, IRON, (x - 0.006, -0.008, low), (x + 0.006, 0.008, high))
+    for x in (-0.75, 0.75):
+        _pipe_post(p, x, 0.035, 1.8, 0.03)
+    return p
+
+
+_CHAIN_PIVOT = (-0.645, -0.04)
+_CHAIN_POST = 0.69                  # each gate post from the middle
+
+
+def _chain_hinge(p, z):
+    """A collar on the post carrying the pin, and the gate's arm turning on it."""
+    px, py = _CHAIN_PIVOT
+    lathe(p, IRON, [(z - 0.04, 0.042), (z, 0.042)], centre=(-_CHAIN_POST, 0.0), n=10)
+    inlay.bar(p, IRON, [(-0.672, -0.016, z - 0.02), (px, py, z - 0.02)], 0.011)
+    lathe(p, IRON, [(z - 0.03, 0.01), (z, 0.01)], centre=(px, py), n=8)
+    with p.part(GATE, pivot=(px, py, 0.92), kind=HINGE, axis="z", limit=LATCH_SWING):
+        lathe(p, IRON, [(z - 0.001, 0.012), (z + 0.04, 0.012)], centre=(px, py), n=8)
+        lathe(p, IRON, [(z + 0.038, 0.0045), (z + 0.11, 0.0045)], centre=(px, py), n=8)      # the top of the hinge pin
+        inlay.bar(p, IRON, [(px, py, z + 0.02), (-0.595, 0.0, z + 0.02)], 0.011)
+
+
+def _fork_latch(p, z):
+    """A fork on the gate, one prong above and one below a catch tab on the latch post."""
+    for z0 in (z - 0.02, z + 0.006):
+        block(p, IRON, (0.6, -0.012, z0), (0.652, 0.012, z0 + 0.014))
+    block(p, IRON, (0.575, -0.028, z - 0.03), (0.605, 0.028, z + 0.03), cut=0.004)
+
+
+@piece("ChainLink_Gate")
+def chain_link_gate():
+    """A wire gate in its own pipe frame, hinged on one post, its fork closing on a catch on the other."""
+    p = Prop("GR_Fence_ChainLink_Gate_01")
+    for x in (-_CHAIN_POST, _CHAIN_POST):
+        _pipe_post(p, x, 0.0, 1.8, 0.035)
+    x0, x1, z0, z1, cut = -0.595, 0.595, 0.1, 1.74, 0.07
+    outline = [(x0 + cut, z0), (x1 - cut, z0), (x1, z0 + cut), (x1, z1 - cut), (x1 - cut, z1), (x0 + cut, z1),
+               (x0, z1 - cut), (x0, z0 + cut)]
+    px, py = _CHAIN_PIVOT
+    with p.part(GATE, pivot=(px, py, 0.92), kind=HINGE, axis="z", limit=LATCH_SWING):
+        sweep(p, GALV, [(u, 0.0, v) for u, v in outline], 0.02, n=8, closed=True)
+        _mesh(p, outline, 0.11)
+        _fork_latch(p, 1.0)
+    block(p, IRON, (0.636, -0.01, 0.994), (0.665, 0.01, 1.006))
+    lathe(p, IRON, [(0.975, 0.041), (1.025, 0.041)], centre=(_CHAIN_POST, 0.0), n=10)
+    for z in (0.38, 1.5):
+        _chain_hinge(p, z)
+    return p
+
+
+# ===== Privacy fence ============================================================================================
+# how much lower than the tallest each board's top is
+_DIP = (0.004, 0.012, 0.0, 0.008, 0.015, 0.003, 0.01, 0.001, 0.013, 0.006, 0.0, 0.011, 0.005, 0.014, 0.002, 0.009)
+
+
+@piece("Fence_Privacy")
+def privacy_fence():
+    """Upright boards with thin dark joints, tops a little uneven, three rails behind them and two capped posts (pitch 2.4 m)."""
+    p = Prop("GR_Fence_Privacy_01")
+    for k, dip in enumerate(_DIP):
+        x0 = -1.2 + 0.15 * k + 0.004
+        x1, top = x0 + 0.142, 1.77 - dip
+        outline = [(x0, 0.03), (x1, 0.03), (x1, top - 0.025), (x1 - 0.025, top), (x0 + 0.025, top), (x0, top - 0.025)]
+        prism(p, BOARD, outline, -0.04, -0.02, plane="y")
+    for k in range(17):
+        x = -1.2 + 0.15 * k
+        block(p, DARK, (max(x - 0.006, -1.199), -0.028, 0.04), (min(x + 0.006, 1.199), -0.022, 1.72))
+    for z in (0.25, 0.95, 1.6):
+        block(p, RAIL, (-1.2, -0.023, z - 0.045), (1.2, 0.022, z + 0.045))
+    for x in (-0.6, 0.6):
+        _square_post(p, RAIL, x, 1.8)
+    return p
+
+
+if __name__ == "__main__":
+    lib.run(PIECES, "Props")

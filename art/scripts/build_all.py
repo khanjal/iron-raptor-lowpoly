@@ -9,7 +9,8 @@ that nothing has rotted. Groups: bucket, base, animals, birds, people, props, ve
 fresh_tools, fresh_garden, fresh_household, fresh_workshop, fresh_sports, fresh_nets, fresh_balls,
 fresh_drums, fresh_boxes, fresh_pallets, fresh_cases, fresh_container, fresh_roadside, fresh_signs, fresh_street, fresh_shelter,
 fresh_tanks, fresh_cartons, fresh_baskets, fresh_bins,
-fresh_signs_more, fresh_lights.
+fresh_signs_more, fresh_lights,
+fresh_barriers, fresh_fences, fresh_posts.
 Not in any group (run each directly, they export their own FBX): insectoid.py (the Insectoid with its clips) and gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 
@@ -32,7 +33,7 @@ SCRIPTS = {
     **{f"fresh_{n}": f"fresh_{n}.py" for n in ("tools", "garden", "household", "workshop", "sports", "nets", "balls",
                                               "drums", "boxes", "pallets", "cases", "container", "roadside", "signs", "street", "shelter",
                                               "tanks", "cartons", "baskets", "bins",
-                                              "signs_more", "lights")},
+                                              "signs_more", "lights", "barriers", "fences", "posts")},
 }
 groups = globals().get("GROUPS") or list(SCRIPTS)
 if not globals().get("GROUPS"):
