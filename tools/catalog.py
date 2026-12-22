@@ -101,6 +101,10 @@ def site_id(generator_id):
     return SITE_IDS.get(generator_id, generator_id)
 
 
+# clips that play once; every other clip loops (tools/clip_check.py, art/scripts/film_strip.py)
+ONE_SHOT_CLIPS = ("RearUp",)
+
+
 # ===== How to build ==============================================================================================
 # kind "static": run the art script `script` with `globals`, keep the models in `ids`.
 # kind "people" / "animals" / "critters": one model at a time, then its clips; the dict maps the art script's key to the model id.

@@ -10134,8 +10134,17 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Eat",
+    "RearUp"
    ],
+   "gaits": {
+    "Run": {
+     "speed": 6.4,
+     "seconds": 0.5167
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -10208,8 +10217,17 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Alert",
+    "Bolt"
    ],
+   "gaits": {
+    "Bolt": {
+     "speed": 9.51,
+     "seconds": 0.4167
+    }
+   },
    "variants": [
     "GN_DeerDoe_faceted_01",
     "GN_DeerFawn_faceted_01"
@@ -10322,8 +10340,17 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Alert",
+    "Bolt"
    ],
+   "gaits": {
+    "Bolt": {
+     "speed": 9.15,
+     "seconds": 0.4167
+    }
+   },
    "variants": [
     "GN_DeerBuck_faceted_01",
     "GN_DeerFawn_faceted_01"
@@ -10405,8 +10432,17 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Alert",
+    "Bolt"
    ],
+   "gaits": {
+    "Bolt": {
+     "speed": 7.0,
+     "seconds": 0.35
+    }
+   },
    "variants": [
     "GN_DeerDoe_faceted_01",
     "GN_DeerBuck_faceted_01"
