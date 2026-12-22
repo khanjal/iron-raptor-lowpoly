@@ -42,6 +42,14 @@ def project(point, side):
     return focal * across / depth, focal * (y - EYE) / depth, 1.0 / depth
 
 
+def weights(corners, area, px, py):
+    """The shares the three corners have in the point (px, py); all of them positive inside the triangle."""
+    (x0, y0, _), (x1, y1, _), (x2, y2, _) = corners
+    a = ((x1 - px) * (y2 - py) - (y1 - py) * (x2 - px)) / area
+    b = ((x2 - px) * (y0 - py) - (y2 - py) * (x0 - px)) / area
+    return a, b, 1 - a - b
+
+
 def fill(image, corners, colour):
     """Draw one projected triangle into {(column, row): (nearness, colour)}, keeping what is nearest."""
     (x0, y0, w0), (x1, y1, w1), (x2, y2, w2) = corners
@@ -50,13 +58,10 @@ def fill(image, corners, colour):
         return
     for j in range(int(min(y0, y1, y2) // 1), int(max(y0, y1, y2) // 1) + 1):
         for i in range(int(min(x0, x1, x2) // 1), int(max(x0, x1, x2) // 1) + 1):
-            px, py = i + 0.5, j + 0.5
-            a = ((x1 - px) * (y2 - py) - (y1 - py) * (x2 - px)) / area
-            b = ((x2 - px) * (y0 - py) - (y2 - py) * (x0 - px)) / area
-            if a >= 0 and b >= 0 and a + b <= 1:
-                near = a * w0 + b * w1 + (1 - a - b) * w2
-                if (i, j) not in image or near > image[i, j][0]:
-                    image[i, j] = (near, colour)
+            a, b, c = weights(corners, area, i + 0.5, j + 0.5)
+            near = a * w0 + b * w1 + c * w2
+            if min(a, b, c) >= 0 and ((i, j) not in image or near > image[i, j][0]):
+                image[i, j] = (near, colour)
 
 
 def draw(lit, side):

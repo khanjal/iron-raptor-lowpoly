@@ -6,7 +6,6 @@ wall with its origin at the mount's middle and its back on y = 0, as GL_ServiceE
 """
 
 import sys
-from math import cos, pi, sin
 from pathlib import Path
 from random import Random
 

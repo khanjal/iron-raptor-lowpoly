@@ -6,6 +6,7 @@ repeats, moving parts that stay clear at both ends, slots with nothing in them, 
 """
 import json
 import unittest
+from itertools import product
 from math import cos, pi, radians, sin
 
 from tests import farlod
@@ -91,14 +92,13 @@ def shown(origin, way, tris):
 def holes(aid):
     """The places behind a hedge that show through it, seen from eight sides."""
     tris, found = model(aid)[0], []
-    for k in range(8):
+    widths = [i * SHOULDERS / 12 - SHOULDERS / 2 for i in range(13)]
+    heights = [0.03 + j * (CROUCH - 0.03) / 14 for j in range(15)]
+    for k, u, y in product(range(8), widths, heights):
         way = (cos(k * pi / 4), 0.0, sin(k * pi / 4))
-        across = (-way[2], 0.0, way[0])
-        for u in (i * SHOULDERS / 12 - SHOULDERS / 2 for i in range(13)):
-            for y in (0.03 + j * (CROUCH - 0.03) / 14 for j in range(15)):
-                origin = (across[0] * u - way[0] * 5, y, across[2] * u - way[2] * 5)
-                if not shown(origin, way, tris):
-                    found.append((k * 45, round(u, 2), round(y, 2)))
+        origin = (-way[2] * u - way[0] * 5, y, way[0] * u - way[2] * 5)
+        if not shown(origin, way, tris):
+            found.append((k * 45, round(u, 2), round(y, 2)))
     return found
 
 
@@ -127,6 +127,13 @@ def off_axis(point, pivot, axis):
     return sum((a - along * b) ** 2 for a, b in zip(d, axis)) ** 0.5
 
 
+def crossings(start, end, faces):
+    """The places where the edge from `start` to `end` runs through one of `faces`."""
+    way = tuple(q - p for p, q in zip(start, end))
+    along = (hit(start, way, face) for face in faces)
+    return [tuple(p + t * w for p, w in zip(start, way)) for t in along if t is not None and 0 <= t <= 1]
+
+
 def cuts(aid, role, angle):
     """Where the edges of a part turned by `angle` degrees run through the body, away from its hinge."""
     body, parts = pieces_of(aid)
@@ -138,14 +145,21 @@ def cuts(aid, role, angle):
     for tri in tris:
         a, b, c = (add(rotate(turn, v), pivot) for v in tri)
         for start, end in ((a, b), (b, c), (c, a)):
-            way = tuple(q - p for p, q in zip(start, end))
-            for face in body:
-                t = hit(start, way, face)
-                if t is not None and 0 <= t <= 1:
-                    at = tuple(p + t * w for p, w in zip(start, way))
-                    if off_axis(at, pivot, axis) > HINGE_ROOM:
-                        found.append(at)
+            found += [at for at in crossings(start, end, body) if off_axis(at, pivot, axis) > HINGE_ROOM]
     return found
+
+
+def cut_off(shape, k, bound, sign):
+    """The part of a polygon on the `sign` side of the plane where coordinate k is `bound`."""
+    kept = []
+    for a, b in zip(shape, shape[1:] + shape[:1]):
+        inside = [(p[k] - bound) * sign > 0 for p in (a, b)]
+        if inside[0]:
+            kept.append(a)
+        if inside[0] != inside[1]:
+            share = (bound - a[k]) / (b[k] - a[k])
+            kept.append(tuple(p + share * (q - p) for p, q in zip(a, b)))
+    return kept
 
 
 def clipped_area(tri, low, high):
@@ -153,18 +167,8 @@ def clipped_area(tri, low, high):
     shape = list(tri)
     for k in range(3):
         for bound, sign in ((low[k], 1), (high[k], -1)):
-            kept = []
-            for a, b in zip(shape, shape[1:] + shape[:1]):
-                inside = [(p[k] - bound) * sign > 0 for p in (a, b)]
-                if inside[0]:
-                    kept.append(a)
-                if inside[0] != inside[1]:
-                    share = (bound - a[k]) / (b[k] - a[k])
-                    kept.append(tuple(p + share * (q - p) for p, q in zip(a, b)))
-            shape = kept
-            if not shape:
-                return False
-    return True
+            shape = cut_off(shape, k, bound, sign)
+    return bool(shape)
 
 
 def slots(aid):

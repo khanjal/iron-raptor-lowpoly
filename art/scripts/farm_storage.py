@@ -7,7 +7,6 @@ is the clear height above a shelf, or below a hook.
 """
 
 import sys
-from math import cos, pi, radians, sin
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
