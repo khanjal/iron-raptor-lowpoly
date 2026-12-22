@@ -666,3 +666,4 @@ Not checked: no person model was walked through the bus or sat at the furniture;
 ## FBX nested parts and options, sizes from vertices (branch `fix/fbx-export`)
 
 `common.export_fbx` keeps a part hung on another part in its place (Blender's exporter only gets a baked child right when its parent has none) and writes only an option group's shown choice. `common._measure` takes sizes from vertices, not from the corners of each mesh's box: 17 manifest sizes changed, no GLB did. A person's manifest size is taken with the arms down while the GLB rests with them out, so `tests/test_model_sizes.py` compares only their height.
+A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.

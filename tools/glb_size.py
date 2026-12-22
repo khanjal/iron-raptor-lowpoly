@@ -1,9 +1,15 @@
-"""The size of a model as its GLB draws it, measured from the vertices. Standard library only."""
-import json
+"""The size of a model as its GLB draws it, measured from the vertices, for tools/make_manifest.py --sizes and tests/test_model_sizes.py. No Blender; standard
+library only (the GLB reading is tests/glbrig.py's)."""
+import sys
+from pathlib import Path
 
-from tests import glbrig
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tests import glbrig  # noqa: E402
 
 IDENTITY = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
+TOLERANCE = 0.0021                    # 2 mm, and the float noise of a difference of two rounded numbers
 
 
 def _local(node):
@@ -48,5 +54,19 @@ def hidden_nodes(entry):
     return {c["node"] for g in entry.get("options", []) for c in g["choices"] if c["name"] != g["default"]}
 
 
-def manifest_entries(root):
-    return json.loads((root / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]
+def differs(a, b, axes=range(3)):
+    """Whether two sizes are more than TOLERANCE apart on any of the axes."""
+    return any(abs(a[i] - b[i]) > TOLERANCE for i in axes)
+
+
+def correct(entries, site):
+    """Give every static entry whose size is not its GLB's the GLB's (a rigged model's size is taken posed, so it is left to a rebuild); the ids changed."""
+    changed = []
+    for entry in entries:
+        if entry["rigged"]:
+            continue
+        mesh = size(site / entry["glb"], hidden_nodes(entry))
+        if differs(entry["size"], mesh):
+            entry["size"] = mesh
+            changed.append(entry["id"])
+    return changed
