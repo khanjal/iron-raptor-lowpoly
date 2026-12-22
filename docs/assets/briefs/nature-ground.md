@@ -1,0 +1,81 @@
+# Grass, weeds, wildflowers and ground clutter (issue 139, third part)
+
+What a game scatters by the hundred so that open ground is not bland. Continues `nature.md`. The catalogue had none of these before (only cut flowers in a vase and houseplants). Generators: `art/scripts/scatter_lib.py` (blades, leaves, flower heads, layouts), `nature_grass.py`, `nature_weeds.py`, `nature_flowers.py`, `nature_clutter.py`. Sizes are of common North American and European plants from general knowledge, not looked up one by one; blades and stems are 2-3 times real thickness, because a true 4 mm blade vanishes at game distance.
+
+## Rules for everything scattered
+- **Budget**: a single plant 30-150 triangles, a patch or strip 300-800. One material (the palette).
+- **Solid**: blades and leaves are closed solids (a three-sided blade is 4 triangles straight, 10 with one bend), never flat cards or pictures, so nothing vanishes from behind.
+- **Origin on the ground at z = 0, roots below it**: single plants go down to -0.05, patches of 0.5 and 1 m to -0.08, of 2 m and strips to -0.12, so that a slope shows no gap. The part below ground is only the lower end of blades and stems.
+- **No visible edge**: a patch's outline is ragged, it is densest and tallest in the middle, thins out and gets shorter towards the rim, and single blades stand outside it. No patch looks square or round from above; turned copies placed 60 % of a patch apart close up.
+- **No grid, no rosette**: turns by the golden angle with jitter, three blade lengths at least, a common lean (wind) of 5-15 degrees with exceptions.
+- **Seasons are paints**, not models: Spring, Summer (as built), Dry, Autumn, Frost. All kinds share the same part names (`Blades`, `Shaded blades`, `Seed heads`, `Stems`, `Leaves`, `Petals`, `Flower centre`), so that a game can switch them together.
+- **Wind is the game's**: no Sway clip. A rig would stop the engine from drawing hundreds of copies in one call (README, "Instancing and batching"). Bend a vertex by its height above the origin, squared; roots at or below 0 do not move. This works because every plant's origin is on the ground.
+
+## Group 5: grass (`nature/grass/<kind>`), 60 models
+Nine kinds, each with three single tufts (`_01` to `_03`: different blade count, spread and lean) and three patches (`_Patch_01` 0.5 m, `_02` 1 m, `_03` 2 m).
+
+| Kind, id | Height (m) | What tells it apart |
+|---|---|---|
+| Lawn `NT_GrassLawn` | 0.06-0.09 | short, upright, even, blunt mown tips |
+| Medium `NT_GrassMedium` | 0.18-0.28 | soft arcs in all directions |
+| Meadow `NT_GrassMeadow` | 0.45-0.7 | tall thin blades of mixed length, a few stems with narrow heads |
+| Dry `NT_GrassDry` | 0.25-0.4 | `straw` and `hay`, stiff, some blades broken over |
+| Wind-bent `NT_GrassWind` | 0.3-0.45 | every blade swept one way in a strong curve |
+| Tussock `NT_GrassTussock` | 0.35-0.5 | a dense fountain on a raised brown foot |
+| Seeding `NT_GrassSeed` | 0.5-0.8 | thin stems with loose drooping seed heads above low blades |
+| Wild wheat `NT_GrassWheat` | 0.6-0.8 | upright ears with short bristles, golden |
+| Marsh `NT_GrassMarsh` | 0.6-0.9 | broad stiff dark blades, folded, some with a small brown bead cluster (sedge) |
+
+Strips (`NT_GrassStrip_01` to `_06`), ends ragged so that they follow on from each other: 01 short, 1 x 0.12 m, and 02 short, 2 m, for path edges (one straight-cut side); 03 medium, 1 m, and 04 tall, 2 m, for walls (flat back, leaning out); 05 dry, 2 m, and 06 meadow, 2 m, for fence lines (both sides ragged, taller at the middle line).
+
+## Group 6: weeds (`nature/weeds/<kind>`), 26 models
+| Id | Size (m) | Recognised by |
+|---|---|---|
+| `NT_Dandelion_01..04` | 0.2 wide, 0.18-0.25 high | toothed flat rosette with 01 yellow flowers, 02 clocks (a see-through globe of spokes), 03 bud, flower and clock together, 04 rosette only |
+| `NT_Thistle_01..03` | 1.0 / 0.6 / 0.12 high | purple brush on a spiny cup: 01 branched, 02 single, 03 flat first-year star |
+| `NT_Dock_01..02` | 0.9 / 0.3 high | long wavy leaves, rust-red seed spire; 02 leaves only |
+| `NT_Plantain_01..02` | 0.2 wide | oval ribbed leaves flat on the ground, thin rat-tail spikes; 02 narrow-leaved |
+| `NT_Nettle_01..02` | 0.8 / 0.45 high | square stem, opposite toothed leaves in crossed pairs, shrinking upwards; 02 a clump |
+| `NT_Burdock_01..02` | 1.2 / 0.35 high | huge heart-shaped leaves, round burs; 02 first year |
+| `NT_Ragweed_01..02` | 0.8 / 0.4 high | deeply cut leaves, green flower spikes |
+| `NT_Chickweed_01..02` | 0.3 / 0.5 wide, 0.06 high | low mat of tiny paired leaves, white star flowers |
+| `NT_Bindweed_01..02` | post 1.1 high / 0.6 wide | arrow leaves and white trumpets winding up a wooden post; 02 creeping |
+| `NT_Crabgrass_01..02` | 0.4 / 0.6 wide | flat star of jointed stems, finger-like seed heads |
+| `NT_CrackWeeds_01..03` | 0.5-1.0 long | a crooked line of weeds with nothing under it but their own roots, to lay on a crack: 01 grass, 02 mixed, 03 round an inside corner |
+
+## Group 7: wildflowers (`nature/flowers/<kind>`), 28 models
+Each kind: `_01` single, `_02` a second single of another shape (age, height), `_03` a clump of 4-7.
+
+| Kind, id | Height (m) | Recognised by |
+|---|---|---|
+| Daisy `NT_Daisy` | 0.3 | white rays, yellow domed centre |
+| Poppy `NT_Poppy` | 0.45 | four crumpled red bowl petals, dark centre; hanging hairy bud, seed capsule |
+| Clover `NT_Clover` | 0.12 | three-part leaves with a pale chevron, pink-white globes |
+| Cornflower `NT_Cornflower` | 0.55 | fringed blue ray over a scaly bulb, thin grey-green leaves |
+| Buttercup `NT_Buttercup` | 0.35 | five glossy yellow cupped petals, split leaves |
+| Lupin `NT_Lupin` | 0.8 | tapering spire of whorled flowers, wheel-shaped leaves |
+| Goldenrod `NT_Goldenrod` | 0.9 | arching one-sided yellow plumes, narrow leaves |
+| Yarrow `NT_Yarrow` | 0.5 | flat white plates of tiny flowers, feathery leaves |
+
+Mixed patches with some grass: `NT_FlowerPatch_01` 0.5 m, `_02` 1 m, `_03` 2 m summer mix (daisy, poppy, cornflower), `_04` 1 m gold (goldenrod, yarrow, buttercup). A patch has at most three flower colours, clustered in twos and threes, not one of each evenly mixed.
+
+## Group 8: ground clutter (`nature/clutter/<kind>`), 32 models
+| Id | Size (m) | Recognised by |
+|---|---|---|
+| `NT_LeafLitter_01..03` | 0.5 / 1.0 / heap 0.6 | curled single leaves of three shapes and three colours, some on edge |
+| `NT_Twigs_01..02` | 0.5 / 0.9 | forked sticks lying across each other, each on the ground or on another |
+| `NT_Gravel_01..02` | 0.5 / 1.0 | angular small stones, thinning outwards (`NT_Pebbles_01` is the river kind) |
+| `NT_PineNeedles_01..02` | 0.5 / 1.0 | thin needle pairs in a low mat with two cones |
+| `NT_SmallFern_01..03` | 0.35 wide | 5-7 simple fronds under 150 triangles each |
+| `NT_Moss_01..03` | 0.3 / 0.6 / strip 1.0 | merged low domes in two greens |
+| `NT_Ivy_01..04` | mat 0.8, wall 1.0 x 1.2, post 1.1, corner | five-pointed lobed leaves on brown runners |
+| `NT_Bramble_01..03` | 0.6 / 1.2 / 2.0 strip | arching thorny canes that root again, three-part leaves, red and black berries |
+| `NT_LowShrub_01..04` | 0.4-0.7 high | 01 heather-like, 02 juniper spreading flat, 03 rounded leafy, 04 bare twigs |
+| `NT_DirtPatch_01..03` | 0.6 / 1.2 / 2.0 | thin irregular earth, 1-2 cm proud, feather edge, clods and a few blades |
+| `NT_WornPath_01..03` | 2.0 x 0.8 straight, bend, end | trodden earth between ragged grass rims; the joining ends are the same outline |
+
+## The meadow
+`out/meadow.py` (scratch) sets a 6 x 6 m meadow only from these models, random turn and size 0.85-1.15, with one worn path through it, and prints the instances and the triangle total. It is judged from eye height (1.7 m), from a game camera at 45 degrees and from above: no repeats that catch the eye, no patch edges, no bare squares, colour in drifts.
+
+## Colours
+Blades `grass`, `leaf_dark`, `corn_leaf`; dry `straw`, `hay`, `tan`; heads `hay`, `fabric_brown`; petals `label_white`, `label_red`, `paint_yellow`, `wing_blue`, `alien_violet`, `pink`; earth `dirt`, `dark_brown`; litter `rust`, `food_orange`, `fabric_brown`. Seasons as swaps: Spring `apple_green` / `corn_green`; Dry `straw` / `hay`; Autumn `golden` / `rust`; Frost `siding_green` / `label_white`.
