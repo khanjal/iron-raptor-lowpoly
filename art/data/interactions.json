@@ -9431,6 +9431,108 @@
     }
    }
   },
+  "GB_RangerCabin_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.643,
+      -3.188,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.643,
+      3.188,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBunk": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.072,
+      0.043,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.072,
+      0.757,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Office": {
+     "position": [
+      -1.7,
+      0.0,
+      0.36
+     ],
+     "size": [
+      5.28,
+      6.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bunk": {
+     "position": [
+      2.7,
+      -1.4,
+      0.36
+     ],
+     "size": [
+      3.28,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      2.7,
+      1.8,
+      0.36
+     ],
+     "size": [
+      3.28,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Fireplace": {
+     "position": [
+      -3.65,
+      0.0,
+      0.43
+     ],
+     "size": [
+      0.4,
+      1.4,
+      0.5
+     ],
+     "part": null
+    }
+   }
+  },
   "GB_SchoolWing_01": {
    "parts": {
     "MainDoor_L": {

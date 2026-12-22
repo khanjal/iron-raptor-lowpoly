@@ -14034,6 +14034,245 @@
    ]
   },
   {
+   "id": "GB_RangerCabin_01",
+   "name": "Ranger station",
+   "type": "building/camp/ranger-station",
+   "tags": [
+    "cabin",
+    "campground",
+    "camping",
+    "chimney",
+    "dark-and-green",
+    "dark-and-rust",
+    "enterable",
+    "fireplace",
+    "forest",
+    "gray-and-brown",
+    "gray-and-rust",
+    "grey-and-brown",
+    "grey-and-rust",
+    "honey-and-brown",
+    "honey-and-green",
+    "honey-and-rust",
+    "interior",
+    "log",
+    "new",
+    "one-story",
+    "park",
+    "porch",
+    "ranger",
+    "rural",
+    "station",
+    "walk-through"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 14118,
+   "size": [
+    10.45,
+    6.31,
+    11.37
+   ],
+   "glb": "models/GB_RangerCabin_01.glb",
+   "thumb": "thumbs/GB_RangerCabin_01.png",
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.643,
+      0.36,
+      3.188
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.643,
+      0.36,
+      -3.188
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBunk": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.072,
+      0.36,
+      -0.043
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bunk",
+     "short": "Bunk",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.072,
+      0.36,
+      -0.757
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_RangerCabin_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Logs",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Log ends",
+     "swatch": 30,
+     "hex": "#C9A25A"
+    },
+    {
+     "part": "Roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Log joints",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Outer trim",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Front door",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Window frames",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 0,
+     "hex": "#C9A06A",
+     "with": [
+      35
+     ]
+    },
+    {
+     "part": "Room floors",
+     "swatch": 58,
+     "hex": "#7A5A44",
+     "with": [
+      1
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey and green",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Honey and brown",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Honey and rust",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#8A4A30"
+     }
+    },
+    {
+     "name": "Dark and green",
+     "hex": "#5A3E28",
+     "swap": {
+      "80": "#5A3E28",
+      "30": "#9A7A50"
+     }
+    },
+    {
+     "name": "Dark and rust",
+     "hex": "#5A3E28",
+     "swap": {
+      "80": "#5A3E28",
+      "30": "#9A7A50",
+      "91": "#8A4A30"
+     }
+    },
+    {
+     "name": "Gray and brown",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "30": "#B9B3A6",
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Gray and rust",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "30": "#B9B3A6",
+      "91": "#8A4A30"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_Hospital_01",
    "name": "Community hospital",
    "type": "building/civic/hospital",

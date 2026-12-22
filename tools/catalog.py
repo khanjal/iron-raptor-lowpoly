@@ -1757,3 +1757,12 @@ BUILD.update(catalog_farm.BUILD_FARM)
 PAINTS.update(catalog_farm.PAINTS_FARM)
 for _id, _r in catalog_farm.ASSETS_FARM.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Campground buildings (tools/catalog_camp_buildings.py) =========================================================
+import catalog_camp_buildings  # noqa: E402
+
+BUILD.update(catalog_camp_buildings.BUILD_CAMP_BUILDINGS)
+PAINTS.update(catalog_camp_buildings.PAINTS_CAMP_BUILDINGS)
+for _id, _r in catalog_camp_buildings.ASSETS_CAMP_BUILDINGS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
