@@ -155,7 +155,7 @@ def barn_crown(p):
         for s in (-1, 1):
             p.box(METAL_DARK, (0, y + s * 1.36, 10.3), (1.9, 0.06, 0.44))
             p.box(METAL_DARK, (s * 1.36, y, 10.3), (0.06, 1.9, 0.44))
-        hull(p, METAL_DARK, [(x, y + d, 10.6) for x in (-1.75, 1.75) for d in (-1.75, 1.75)] + [(0, y, 11.0)])
+        hull(p, SLOT_WALL, [(x, y + d, 10.6) for x in (-1.55, 1.55) for d in (-1.55, 1.55)] + [(0, y, 11.0)])
 
 
 def barn():
