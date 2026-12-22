@@ -224,7 +224,11 @@ def slab(stations):
     """Four-sided rings of an ear: each station is (centre, half width vector, half thickness vector) in cm; the planes run edge, back/outer, edge, front/inner."""
     from mathutils import Vector
     out = []
-    for c, w, t in stations:
+    for station in stations:
+        if len(station) == 4:                                            # its four corners, placed by hand
+            out.append([Vector(q) * CM for q in station])
+            continue
+        c, w, t = station
         c, w, t = Vector(c), Vector(w), Vector(t)
         out.append([(c + w - t) * CM, (c + w + t) * CM, (c - w + t) * CM, (c - w - t) * CM])
     return out
@@ -446,34 +450,67 @@ def _remake(bm, skin, outlines, inks, reach):
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
 
 
-def oval(centre, normal, rx, rz, n=10, slant=0.0):
-    """The corners of an oval (rx, rz, cm) facing `normal`; slant as disc()."""
+def oval(centre, normal, rx, rz, n=10, slant=0.0, almond=0.0):
+    """The corners of an oval (rx, rz, cm) facing `normal`; slant as disc(); almond draws its two ends in towards corners."""
     from mathutils import Vector
     side = Vector((0, 0, 1)).cross(normal).normalized()
     up, s = normal.cross(side), math.radians(slant)
     turns = [math.tau * (j + 0.5) / n for j in range(n)]
-    return [centre + (side * (rx * math.cos(t) * math.cos(s) - rz * math.sin(t) * math.sin(s)) + up * (rx * math.cos(t) * math.sin(s) + rz * math.sin(t) * math.cos(s))) * CM
-            for t in turns]
+    flat = [(rx * math.cos(t), rz * math.sin(t) * (1 - almond * math.cos(t) ** 2)) for t in turns]
+    return [centre + (side * (a * math.cos(s) - b * math.sin(s)) + up * (a * math.sin(s) + b * math.cos(s))) * CM for a, b in flat]
 
 
 def paint_face(p, bm, d):
     """A head's eyes (d["eyes"] "inlaid": rim, iris, pupil and highlight, each cut into the one before) and its flat markings (d["face_marks"]: (points (x, y, z),
     look, letter), one that does not cross the middle made on both sides) as colour in the head's own faces."""
     from mathutils import Vector
-    e, marks = d["eyes"], d.get("face_marks", ())
-    if not (e.get("inlaid") or marks):
+    e, marks, lips, mask = d["eyes"], d.get("face_marks", ()), d.get("lips"), d.get("mask")
+    if not (e.get("inlaid") or marks or lips or mask):
         return
     letters = bm.faces.layers.int.new("letter")
     for face, letter in zip(bm.faces, p.queue):
         face[letters] = ord(letter)
     tree = head_tree(d["head"])
+    if mask:
+        _cut_mask(bm, letters, *mask)
     for poly, look, letter in marks:
         for side in ((1, -1) if min(q[0] for q in poly) >= 0.0 else (1,)):
             aim = Vector((side * look[0], look[1], look[2]))
             emboss(bm, letters, [([on_surface(tree, (side * x, y, z), aim)[0] for x, y, z in poly], letter)], aim)
+    if lips:
+        _cut_lips(bm, letters, d["head"][-1], lips)
     if e.get("inlaid"):
         _cut_eyes(bm, letters, tree, e)
     p.queue = [chr(face[letters]) for face in bm.faces]
+
+
+def _cut_mask(bm, letters, planes, letter):
+    """A mask: everything ahead of a plane ((point in cm, normal towards the front), given for the left side and mirrored), cut into the skin, so its edge is one clean line."""
+    import bmesh
+    from mathutils import Vector
+
+    def cut(at, normal, side):
+        faces = [f for f in bm.faces if side * f.calc_center_median().x >= 0 or not side]
+        geom = [*faces, *{e for f in faces for e in f.edges}, *{v for f in faces for v in f.verts}]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=normal, dist=SNAP / 2)
+
+    cut(Vector((0, 0, 0)), Vector((1, 0, 0)), 0)
+    for side in (1, -1):
+        for at, normal in planes:
+            cut(Vector((side * at[0], at[1], at[2])) * CM, Vector((side * normal[0], normal[1], normal[2])).normalized(), side)
+    for face in bm.faces:
+        c = face.calc_center_median()
+        side = 1 if c.x > 0 else -1
+        if all((c - Vector((side * at[0], at[1], at[2])) * CM).dot(Vector((side * n[0], n[1], n[2]))) > 0 for at, n in planes):
+            face[letters] = ord(letter)
+    _merge_close(bm)
+
+
+def _cut_lips(bm, letters, end, lips):
+    """A cat's mouth: one outline of (x, z) in cm, cut into the muzzle's end and the planes beside it as they are seen from the front."""
+    from mathutils import Vector
+    outline = [Vector((x, end.y, z)) * CM for x, z in lips["outline"]]
+    emboss(bm, letters, [(outline, lips.get("letter", "K"))], Vector((0, -1, 0)), min(SNAP, lips["width"] * CM / 4))
 
 
 def _seats(tree, e):
@@ -512,8 +549,10 @@ def _glint(e, at, n):
 def _cut_eyes(bm, letters, tree, e):
     rim, slant, (pw, ph) = e.get("rim", 0.35), e.get("slant", 0.0), e["pupil"]
     for s, at, n in _seats(tree, e):
-        rings = ((e["w"] + rim, e["h"] + rim, e.get("rim_c", "K")), (e["w"], e["h"], e.get("iris", "E")), (e["w"] * pw, e["h"] * ph, "K"))
-        patches = [(oval(at, n, rx, rz, slant=s * slant), letter) for rx, rz, letter in rings]
+        sides, almond, upright = e.get("sides", 10), e.get("almond", 0.0), e.get("pupil_slant", slant)
+        rings = ((e["w"] + rim, e["h"] + rim, e.get("rim_c", "K"), slant), (e["w"], e["h"], e.get("iris", "E"), slant))
+        patches = [(oval(at, n, rx, rz, sides, s * turn, almond), letter) for rx, rz, letter, turn in rings]
+        patches.append((oval(at, n, e["w"] * pw, e["h"] * ph, slant=s * upright), "K"))
         centre, g = _glint(e, at, n)
         emboss(bm, letters, [*patches, (oval(centre, n, g, g, n=4), "H")], n, min(SNAP, rim * CM / 4))          # a small head has a narrow rim
 
@@ -624,18 +663,28 @@ def _lined_ear(p, bm, rings, coat, caps, letter, share):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[first:])
 
 
-def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4):
-    """The nose pad: a wedge on the top of the muzzle's end, wide above and narrow below; its front stands `out` of d in front of the muzzle."""
+NOSE_FACE = ((1, 0), (0.95, -0.45), (0.35, -1), (-0.35, -1), (-0.95, -0.45), (-1, 0))          # shares of the pad's w and h
+
+
+def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4, shape=NOSE_FACE, flat=None):
+    """The nose pad: a wedge on the top of the muzzle's end, wide above and narrow below; its front stands `out` of d in front of the muzzle. flat: (lean, rise, proud)
+    lays it on a muzzle's end that leans back by `lean`, its top running on from a bridge that climbs by `rise`, its front only `proud` cm in front."""
     from mathutils import Vector
     top = tip.top + 0.25 - drop
 
     def build(bm):
         p.begin()
-        face = ((w, 0), (w * 0.95, -h * 0.45), (w * 0.35, -h), (-w * 0.35, -h), (-w * 0.95, -h * 0.45), (-w, 0))
+        face = [(w * x, h * z) for x, z in shape]
         # rounded from the side: each section further forward is smaller about the pad's middle
         rings = [[Vector((x * f, y, top - h * 0.4 + (z + h * 0.4) * f)) * CM for x, z in face]
                  for y, f in ((tip.y + d, 1.0), (tip.y, 1.0), (tip.y - d * out * 0.65, 0.86), (tip.y - d * out, 0.55))]
-        p.loft(bm, rings, [letter] * 3, letter * 2)
+        if flat:
+            lean, rise, proud, *rounded = flat
+            ahead = ((tip.y - proud * 0.6, 0.9), (tip.y - proud, 0.55)) if rounded else ((tip.y - proud, 0.85),)          # a blunt end
+            rings = [[Vector((x * f, y + lean * (h * 0.4 - (z + h * 0.4) * f - 0.04),
+                              tip.top + 0.04 - h * 0.4 + (z + h * 0.4) * f + rise * max(0.0, y - tip.y))) * CM for x, z in face]
+                     for y, f in ((tip.y + d, 1.0), *ahead)]
+        p.loft(bm, rings, [letter] * (len(rings) - 1), letter * 2)
     ctx.make("nose", build, p.next, ["Head"], sub=0, smooth=False)
 
 
@@ -863,6 +912,15 @@ def scaled(d, k):
     d["tail"] = [tuple(v * k for v in q) for q in d["tail"]]
     d["eyes"] = {key: v * k if key in ("x", "y", "z", "w", "h", "rim", "dome") else v for key, v in d["eyes"].items()}
     d["nose"] = tuple(v * k if isinstance(v, float) else v for v in d["nose"])
+    if "bones_head" in d:
+        d["bones_head"] = [SimpleNamespace(**{**vars(r), "y": r.y * k, "top": r.top * k, "bottom": r.bottom * k, "w": r.w * k}) for r in d["bones_head"]]
+        d["bones_ear"] = tuple(tuple(v * k for v in vec) for vec in d["bones_ear"])
+    if "nose_flat" in d:
+        d["nose_flat"] = (*d["nose_flat"][:2], d["nose_flat"][2] * k, *d["nose_flat"][3:])
+    if "mask" in d:
+        d["mask"] = ([(tuple(v * k for v in at), normal) for at, normal in d["mask"][0]], d["mask"][1])
+    if "lips" in d:
+        d["lips"] = {**d["lips"], "outline": [(x * k, z * k) for x, z in d["lips"]["outline"]], "width": d["lips"]["width"] * k}
     d["gait_leg"] = d["gait_leg"] * k
     return d
 
@@ -955,9 +1013,12 @@ def _fine_head(p, d, coat):
         return d["net"].skin(p, coat["head"], coat["head_caps"])
 
     def build(bm):
-        rings, source = more_rings(d["head"], (0, 3))
+        rings, source = more_rings(d["head"], d.get("head_fine", (0, 3)))
+        sections = [fine_points(q, d.get("head_bulge", 0.03)) for q in rings]
+        for q in sections[-1]:                                       # the muzzle's end leans back under the nose, down to a chin (still flat)
+            q.y += d.get("chin", 0.0) * (rings[-1].top * CM - q.z)
         p.begin()
-        p.loft(bm, [fine_points(q, 0.03) for q in rings], fine_rows(coat["head"], source), _caps(coat, "head"))
+        p.loft(bm, sections, fine_rows(coat["head"], source), _caps(coat, "head"))
         paint_face(p, bm, d)
         if d.get("marks_on_nose"):
             mark_muzzle(p, bm, d["marks_on_nose"])
@@ -1088,7 +1149,7 @@ def _extras(p, d, coat):
             make_ears(ctx, p, d["ears"], coat["ears"], d.get("ear_inner"), d.get("ears_right"), coat.get("ears_right"))
         make_eyes(ctx, p, tree, d["eyes"])
         if d.get("nose"):
-            make_nose(ctx, p, head[-1], *d["nose"], out=d.get("nose_out", 0.4))
+            make_nose(ctx, p, head[-1], *d["nose"], out=d.get("nose_out", 0.4), shape=d.get("nose_face", NOSE_FACE), flat=d.get("nose_flat"))
         for fn in d.get("more", ()):
             fn(ctx, p, tree)
         _fine_face(ctx, p, d, coat)
@@ -1116,8 +1177,8 @@ def pet(name, colours, d, coat):
     """A species dict for quadruped_builder from a drawing `d` (body, neck, head: rings; front, hind: {"x", "y", "joints", "profile"} in cm; tail: a path; ears, eyes,
     nose...) and a coat (tables of letters: body, neck, head, front, hind, tail, ears; each with its caps)."""
     p = Painter(colours)
-    neck, head = d["neck"], d["head"]
-    crown, first = as_section(head[1]), d["ears"][0][0]
+    neck, head = d["neck"], d.get("bones_head", d["head"])          # a redrawn face leaves the bones where they were
+    crown, first = as_section(head[1]), d.get("bones_ear", d["ears"][0])[0]
     # the skeleton and the measurements see the neck's root and middle, then the skull (from the ring the ears stand on) to the nose
     line = [tuple(v * CM for v in section[:4]) for section in neck[:2]]
     return {"name": name, "body": [as_section(r) for r in d["body"]], "head": line + [as_section(r) for r in head[1:]],
