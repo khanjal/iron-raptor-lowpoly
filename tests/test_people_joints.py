@@ -206,6 +206,11 @@ class PeopleJoints(unittest.TestCase):
                     shift = tuple(b - a for a, b in zip(start, keys[key]))
                     self.assertEqual(off_the_eye(model, own, rest, eye, shift), [], f"{name} {eye} key {key}")
 
+    def test_spectacle_lenses_are_see_through(self):
+        doc = glbrig.read(ROOT / "site" / "models" / "GP_Grandparent_01.glb")[0]
+        glass = [p for m in doc["meshes"] for p in m["primitives"] if doc["materials"][p["material"]].get("alphaMode") == "BLEND"]
+        self.assertTrue(glass, "the glasses hide the eyes")
+
 
 def off_the_eye(model, own, rest, eye, shift):
     """The eye's points that showed at rest and, slid by shift, stand 16 mm off the head or have sunk into it (or left it)."""

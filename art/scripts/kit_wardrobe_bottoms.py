@@ -178,7 +178,8 @@ def short_skirt(colour="denim", belt="leather_brown"):
 def tube(f, rows, paints, border):
     """A skirt's two walls and the strips that close them at the waist and hem."""
     outer = [f.torso_ring(*row) for row in rows]
-    inner = [f.torso_ring(z, a - .012, b + .012, c - .012) for z, a, b, c in rows]
+    walls = [.022] + [.012] * (len(rows) - 1)         # deeper at the waist, so the top edge reaches into whatever is worn inside it
+    inner = [f.torso_ring(z, a - d, b + d, c - d) for (z, a, b, c), d in zip(rows, walls)]
     outer_ids = [[f.s.vert(p, skirt_weights(p)) for p in ring] for ring in outer]
     # an inner vertex moves exactly as the outer one beside it, so the two walls never cross
     inner_ids = [[f.s.vert(p, skirt_weights(q)) for p, q in zip(ring, twin)] for ring, twin in zip(inner, outer)]

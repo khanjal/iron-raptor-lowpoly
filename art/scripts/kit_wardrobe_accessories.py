@@ -6,7 +6,7 @@ from fresh_people import HEAD
 from kit_body import HAND
 from kit_hands import hand
 from kit_pieces import LAYERS, OUTER_EASE, SHIRT_EASE, SIDES, TOP_EASE, UNDER_EASE, Piece, laid, piece
-from kit_wardrobe_bottoms import skirt_rows, skirt_wall, skirt_weights
+from kit_wardrobe_bottoms import skirt_rows, skirt_waist, skirt_wall, skirt_weights
 
 
 def stroke(f, start, end, thick, colour):
@@ -107,7 +107,10 @@ def apron(colour="paint_white"):
                                                                                                              range(len(rows) - 2, 0, -1)]
         for (i, k), (j, m) in zip(round_edge, round_edge[1:] + round_edge[:1]):
             f.s.face((front[i][k], front[j][m], back[j][m], back[i][k]), colour)
-        string = [f.torso_skin(z, TOP_EASE + .004) for z in (1.078, 1.102)]       # clear of a skirt that flares from its waist
-        f.s.loft(string, colour, f.torso_weights, caps=(False, False))
+        # a closed band round the outside of the skirt whose inside is buried in the dress, so nothing is seen between them
+        out = skirt_waist(f)[1] + .006
+        string = [f.torso_skin(z, ease) for z, ease in ((1.078, UNDER_EASE), (1.078, out), (1.102, out), (1.102, UNDER_EASE))]
+        rows = f.s.loft(string, colour, f.torso_weights, caps=(False, False))
+        f.s.bridge(rows[-1], rows[0], colour)
 
     return Piece(draw, (), ("apron",), LAYERS["top"])

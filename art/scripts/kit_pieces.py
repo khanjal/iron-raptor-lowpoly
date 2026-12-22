@@ -117,18 +117,21 @@ def neck_closed(figure, ring, colour):
     figure.s.aim(start, (0, 0, 1))
 
 
-def armholes(figure, body, ease, colour):
+def armholes(figure, body, colour):
     """A sleeveless garment's armholes: an edge turned in from each, down to the skin."""
     zs, _rows, group = body
-    skin = figure.upper(zs, max(ease - .020, .002), colour, shown=lambda _a, _b: False)
+    skin = figure.upper(zs, UNDER_EASE, colour, shown=lambda _a, _b: False)
     for sgn in (1, -1):
         figure.s.group = group
         outer, inner = figure.armhole(body, sgn), figure.armhole(skin, sgn)
-        start = len(figure.s.faces)
+        middle = sum((figure.s.verts[i] for i in outer), Vector()) / len(outer)
         for k in range(len(outer)):
             t = (k + 1) % len(outer)
-            figure.s.face((outer[k], outer[t], inner[t], inner[k]), colour)
-        figure.s.aim(start, (sgn, 0, 0))
+            corners = (outer[k], outer[t], inner[t], inner[k])
+            figure.s.face(corners, colour)
+            # each strip of the lining looks out of the armhole and across it, so the floor looks up and the roof down
+            across = middle - sum((figure.s.verts[i] for i in corners), Vector()) / 4
+            figure.s.aim(len(figure.s.faces) - 1, across.normalized() + Vector((sgn * .3, 0, 0)))
 
 
 def square(x0, x1, z0, z1):

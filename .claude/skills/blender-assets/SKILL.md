@@ -123,6 +123,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 21. **Trunk and legs are one skin.** Legs lofted as tubes of their own leave a rim and a notch round the hip: the hips are the widest part and fork into both thighs (`Skin.fork`).
 22. **A small flat thing follows what it is fixed to** (badge, button, buckle, cap patch): tilted with the slope, edge sunk (`kit_pieces.laid`), never an upright plate.
 23. **What slides on a surface slides, not turns.** A plate turned about a point behind it tips one edge into the surface; the eye bones are keyed by position, square to the face.
+24. **An edge turned in reaches what is under it.** A vest's armhole and front, a skirt's waist and an apron string end inside the layer beneath, never a few millimetres above it (that slot shows the inside of the garment, and the background), and a lining's floor faces up and its roof down (aim each strip across the opening, not all the same way).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

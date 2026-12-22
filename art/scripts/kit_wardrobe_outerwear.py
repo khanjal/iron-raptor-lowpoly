@@ -1,7 +1,7 @@
 """Outerwear: jackets and coats, over any top (see kit_pieces)."""
 
 from kit_body import ARM
-from kit_pieces import LAYERS, OUTER_EASE, Piece, armholes, piece, steps, torso_tube
+from kit_pieces import LAYERS, OUTER_EASE, UNDER_EASE, Piece, armholes, piece, steps, torso_tube
 from kit_wardrobe_bottoms import worn_over
 
 
@@ -50,7 +50,7 @@ def coat(f, colour, look):
     if end:
         f.sleeves(body, end, lambda x: out - .006 if x < .3 else out - .018, lambda x: (facing or colour) if x > end - .045 else colour)
     else:
-        armholes(f, body, OUTER_EASE, colour)
+        armholes(f, body, colour)
     return hit
 
 
@@ -95,10 +95,10 @@ def hivis_vest(colour="hi_vis", stripe="metal_galv"):
         zs = [1.00, 1.035, 1.07, 1.20, 1.235, 1.33, 1.43, 1.505, 1.525]
         body = torso_tube(f, zs, OUTER_EASE, lambda z: stripe if z < 1.035 or 1.20 < z < 1.235 else colour, gap)
         heights, rows, group = body
-        inside = f.upper(heights, OUTER_EASE - .016, colour, gap, shown=lambda _a, _b: False)[1]
+        inside = f.upper(heights, UNDER_EASE, colour, gap, shown=lambda _a, _b: False)[1]       # down to the skin: no slot between vest and shirt
         f.s.group = group
         edges(f, rows, inside, (stripe, stripe, stripe))
-        armholes(f, body, OUTER_EASE, colour)
+        armholes(f, body, colour)
 
     return Piece(draw, (), ("outer",), LAYERS["outer"])
 
