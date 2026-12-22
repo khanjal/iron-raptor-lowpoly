@@ -259,6 +259,16 @@ def _pin_leg_top(obj, z, trunk):
             obj.vertex_groups[trunk].add([v.index], 1.0, "REPLACE")
 
 
+def _pin_paw(obj, below, foot):
+    """The paw follows its foot bone alone, so that it stays flat on the floor however the joints above it bend."""
+    group = obj.vertex_groups[foot]
+    for v in obj.data.vertices:
+        if v.co.z < below:
+            for g in obj.vertex_groups:
+                g.remove([v.index])
+            group.add([v.index], 1.0, "REPLACE")
+
+
 def _make_leg(ctx, sp, st, kind, s):
     """One leg, weighted to its three bones; a leg drawn up the flank (`root`) also follows the trunk bone it lies on."""
     K, side = kind.capitalize(), "R" if s < 0 else "L"
@@ -272,6 +282,8 @@ def _make_leg(ctx, sp, st, kind, s):
         leg_weld.skin(next(o for o in ctx._parts if o.name.endswith("_body")), obj, weld, bones[0])
     elif root:
         _pin_leg_top(obj, sp[kind]["profile"][root][0] + 0.01, trunk)
+    if quadruped_rig.paw_limit(sp["name"]):
+        _pin_paw(obj, 0.6 * sp[kind]["profile"][sp[kind]["joints"][1]][0], bones[2])
 
 
 def build(sp, style="smooth", rig_name=None):
@@ -281,6 +293,7 @@ def build(sp, style="smooth", rig_name=None):
     common.setup_scene()
     coll = common.fresh_collection(name)
     rig = quadruped_rig.build(rig_name or f"{name}_Rig", skeleton(sp), coll)
+    rig["paw_limit"] = quadruped_rig.paw_limit(sp["name"])           # read by quadruped_walk.py
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
     rig["even_walk"] = int(sp.get("even_walk", False))               # the same
     parts, options = [], []

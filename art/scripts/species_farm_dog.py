@@ -145,8 +145,8 @@ AREAS = {
     "tail": ["TTTTTT", "TTTDDT", "TTTDDT", "TTTDDT", "I"], "ears": ["EEEF", "EEEF", "EEEE"],
 }
 SKINS = {
-    "black_tan":   {"body": "black", "under": "tan", "legs": "tan", "sock": "tan", "ruff": "black", "chest": "tan", "blaze": "black", "brows": "tan", "muzzle": "tan", "jaw": "tan",
-                    "ears": "black", "ear_front": "rubber", "tail_under": "tan", "tip": "black", "label": "a black and tan shepherd cross"},
+    "black_tan":   {"body": "black", "under": "tan", "legs": "tan", "sock": W, "ruff": W, "chest": W, "blaze": W, "brows": "tan", "muzzle": "tan", "jaw": W,
+                    "ears": "black", "ear_front": "rubber", "tail_under": "tan", "tip": W, "label": "a tricolour collie: black and tan with a white collar, chest, paws and tail tip"},
     "brown_white": {"body": "brown_coat", "under": W, "legs": W, "sock": W, "ruff": W, "chest": W, "blaze": W, "brows": "brown_coat", "muzzle": W, "jaw": W,
                     "ears": "brown_coat", "ear_front": "pink", "tail_under": "brown_coat", "tip": W, "label": "a brown and white collie"},
     "grey_merle":  {"body": "grey_cat", "pattern": ("black", "grey_suit"), "under": W, "legs": "tan", "sock": W, "ruff": W, "chest": W, "blaze": W, "brows": "tan", "muzzle": "grey_cat", "jaw": W,

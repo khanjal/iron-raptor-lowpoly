@@ -58,6 +58,14 @@ def parent_of(name, hierarchy=None):
     return h[name]
 
 
+def paw_limit(name):
+    """How far (m) a planted paw of this species may drift or sink in a gait clip; 0 for the animals whose clips do not place their paws this way.
+    The dogs' other coats are named Dog... too."""
+    if name in ("DogBeagle", "DogBulldog", "DogDachshund", "Fox"):
+        return 0.005
+    return 0.01 if name.startswith("Dog") or name == "Sheep" else 0.0
+
+
 def build(rig_name, spec, collection, hierarchy=None):
     """Create the armature object in collection from spec (bone -> (head, tail)); returns it.
 

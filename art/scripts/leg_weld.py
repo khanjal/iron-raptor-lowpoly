@@ -19,6 +19,7 @@ The points of a ring, and of the opening, go round the leg: ORDER.
 
 ORDER = ("outer", "outer rear", "rear", "inner rear", "inner", "inner front", "front", "outer front")
 CM = 0.01
+SAME = 1e-5                                # metres: two points no further apart are one
 SWELL = (1.0, 0.8, 0.3, 0.0, 0.0, 0.0, 0.2, 0.8)              # how much of the swelling each point of ORDER takes
 TOP, SIDE, LOW = 3, 4, 5                  # the opening's points on a trunk section (of its twelve; j's twin on the right is 11 - j): the middle of the side, where it turns under, the belly's edge
 PLANES = {1: (TOP, SIDE), -1: (11 - LOW, 11 - SIDE)}          # the two planes (of twelve) left open on the left and on the right
@@ -83,7 +84,10 @@ def skin(body, leg, weld, upper):
     """Give the opening the same weights on both sides of the seam, and let the leg's first rings pass from the trunk's bones to the leg's upper bone (`upper`)."""
     for k in range(8):
         co = leg.data.vertices[k].co
-        seam = min(body.data.vertices, key=lambda v: (v.co - co).length).index
+        nearest = min(body.data.vertices, key=lambda v: (v.co - co).length)
+        if (nearest.co - co).length > SAME:
+            raise ValueError(f"{leg.name}: point {k} of the first ring is {(nearest.co - co).length * 100:.2f} cm from the trunk's opening")
+        seam = nearest.index
         trunk = _weights(body, seam)
         shared = _mixed(trunk, upper, weld["pull"][k])
         _set_weights(body, seam, shared)
@@ -94,11 +98,18 @@ def skin(body, leg, weld, upper):
 
 
 def close_seams(mesh, seam):
-    """Make the opening's points and the legs' first rings one: seam: the places (metres) of the legs' first rings."""
+    """Make the opening's points and the legs' first rings one (seam: the places, in metres, of the legs' first rings) and drop the trunk's points the openings
+    left with no face."""
     import bmesh
     bm = bmesh.new()
     bm.from_mesh(mesh.data)
-    near = [v for v in bm.verts if any((v.co - q).length < 1e-5 for q in seam)]
-    bmesh.ops.remove_doubles(bm, verts=near, dist=1e-5)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    near = [v for v in bm.verts if any((v.co - q).length < SAME for q in seam)]
+    before = len(bm.verts)
+    bmesh.ops.remove_doubles(bm, verts=near, dist=SAME)
+    if before - len(bm.verts) != len(seam):
+        merged = before - len(bm.verts)
+        bm.free()
+        raise ValueError(f"{mesh.name}: {merged} of the {len(seam)} points of the legs' first rings met the trunk's opening")
     bm.to_mesh(mesh.data)
     bm.free()

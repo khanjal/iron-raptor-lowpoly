@@ -680,7 +680,7 @@
    "size": [
     0.576,
     0.889,
-    1.301
+    1.297
    ],
    "glb": "models/GN_Sheep_faceted_01.glb",
    "thumb": "thumbs/GN_Sheep_faceted_01.png",
@@ -2249,14 +2249,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 35,
-     "hex": "#C49A5E"
+     "part": "Collar, chest and paws",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
      "part": "Coat",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Tan",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
