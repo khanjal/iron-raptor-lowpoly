@@ -86584,7 +86584,7 @@
       1.2,
       0.445
      ],
-     "limit": 80,
+     "limit": 87,
      "rest": 0.0,
      "label": "Hinge door",
      "short": "Hinge",
@@ -86602,7 +86602,7 @@
       1.2,
       0.46
      ],
-     "limit": -160,
+     "limit": -174,
      "rest": 0.0,
      "label": "Fold door",
      "short": "Fold",
@@ -86737,7 +86737,7 @@
       1.2,
       0.445
      ],
-     "limit": 80,
+     "limit": 87,
      "rest": 0.0,
      "label": "Hinge door",
      "short": "Hinge",
@@ -86755,7 +86755,7 @@
       1.2,
       0.46
      ],
-     "limit": -160,
+     "limit": -174,
      "rest": 0.0,
      "label": "Fold door",
      "short": "Fold",
@@ -95371,7 +95371,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9060,
+   "triangles": 9120,
    "size": [
     3.04,
     3.9,

@@ -23,6 +23,7 @@ PAINT = "label_blue"                                   # the kick panels and the
 LIT, RED = "glow_white", "label_red"
 FRONT_PLANE, LEAF = -0.445, 0.015                    # the door's middle and half its thickness
 EDGE = 0.415                                          # inner face of the front posts
+SWING = 87        # degrees the hinged leaf opens; the other folds twice as far, so that both stand by the jamb and leave the way in
 
 
 def _glass(p, lo, hi):
@@ -112,10 +113,10 @@ def _doors(p):
     pivot_a = (-EDGE + LEAF, FRONT_PLANE, 1.2)
     joint = (0.0, FRONT_PLANE - LEAF, 1.2)
     kit.knuckles(p, "fur_grey", "z", pivot_a, (0.3, 2.1), LEAF, (-1, 0, 0), 0.02, length=0.06)
-    with p.part("HingeDoor", pivot=pivot_a, axis="z", limit=80):
+    with p.part("HingeDoor", pivot=pivot_a, axis="z", limit=SWING):
         kit.barrel(p, "fur_grey", "z", pivot_a, 0.3, 2.1, LEAF)
         _leaf(p, pivot_a[0], -0.0015)
-    with p.part("FoldDoor", pivot=joint, axis="z", limit=-160, on="HingeDoor"):
+    with p.part("FoldDoor", pivot=joint, axis="z", limit=-2 * SWING, on="HingeDoor"):
         _leaf(p, 0.0015, EDGE - 0.0035)
         for z in (0.45, 1.2, 1.95):
             kit.disc(p, "fur_grey", (0.0, joint[1], z), 0.009, 0.14, n=8, axis="z")
@@ -400,10 +401,10 @@ def phone_booth_wood():
     _handset(p, -0.15, 0.35, 1.36, 1.6)
     pivot_a, joint = (-WOOD_EDGE + 0.015, -0.445, 1.2), (0.0, -0.46, 1.2)
     kit.knuckles(p, WOOD, "z", pivot_a, (0.3, 2.1), 0.015, (-1, 0, 0), 0.025, length=0.06)
-    with p.part("HingeDoor", pivot=pivot_a, axis="z", limit=80):
+    with p.part("HingeDoor", pivot=pivot_a, axis="z", limit=SWING):
         kit.barrel(p, WOOD, "z", pivot_a, 0.3, 2.1, 0.015)
         _wood_leaf(p, pivot_a[0], -0.0015)
-    with p.part("FoldDoor", pivot=joint, axis="z", limit=-160, on="HingeDoor"):
+    with p.part("FoldDoor", pivot=joint, axis="z", limit=-2 * SWING, on="HingeDoor"):
         _wood_leaf(p, 0.0015, WOOD_EDGE - 0.0035)
         for z in (0.45, 1.2, 1.95):
             kit.disc(p, "gold", joint[:2] + (z,), 0.009, 0.14, n=8, axis="z")

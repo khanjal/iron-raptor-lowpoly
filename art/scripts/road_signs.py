@@ -195,7 +195,10 @@ def billboard():
 
 # ===== shared by the signs ======================================================================================
 def face_plate(p, base, outline, marks, y, side=-1, thick=0.02):
-    """A painted plate whose face is at y looking to -Y (side -1) or +Y (side 1, mirrored so that it reads from behind)."""
+    """A painted plate whose face is at y looking to -Y (side -1) or +Y (side 1).
+
+    u runs to the right of whoever looks at that face, so writing given once reads from either side: never mirror it. On the back an
+    outline or a picture that must lie where the front's does (a lopsided panel, an arrow) needs its u negated by the caller."""
     road.card(p, base, outline, marks, lambda u, v: (-side * u, y, v), (0, side, 0), (0, -side * thick, 0))
 
 
@@ -211,18 +214,13 @@ def drop(cu, cv, r):
     return belly + [(cu, cv + 2.1 * r)]
 
 
-def mirrored(marks):
-    """The marks for the back of a sign, so that they read from there as they do from the front."""
-    return [(c, [(-u, v) for u, v in poly]) for c, poly in marks]
-
-
 def cabinet(p, base, lo, hi, marks, depth):
     """A sign case between (x0, z0) and (x1, z1), `depth` thick about y = 0, with the same painted face on both sides."""
     (x0, z0), (x1, z1) = lo, hi
     kit.block(p, "metal_galv", (x0, -depth / 2, z0), (x1, depth / 2, z1), r=0.05, bev=0.02)
     outline = kit.rrect(x0 + 0.06, x1 - 0.06, z0 + 0.06, z1 - 0.06, 0.03, seg=1)
-    face_plate(p, base, outline, marks, -(depth / 2 + 0.012), -1, 0.016)
-    face_plate(p, base, [(-u, v) for u, v in outline], mirrored(marks), depth / 2 + 0.012, 1, 0.016)
+    for side in (-1, 1):
+        face_plate(p, base, outline, marks, side * (depth / 2 + 0.012), side, 0.016)
 
 
 # ===== timber poster boards =====================================================================================
@@ -547,7 +545,7 @@ def lollipop_sign():
     marks = [("cream", road.circle(0.0, z, 0.52, 24)), ("leaf_dark", [(u, z + v) for u, v in cactus]),
              ("leaf_dark", road.rect(-0.28, z - 0.4, 0.28, z - 0.345))]
     for side in (-1, 1):
-        face_plate(p, "trailer_teal", road.circle(0.0, z, 0.68, 24), marks if side < 0 else mirrored(marks), side * 0.185, side)
+        face_plate(p, "trailer_teal", road.circle(0.0, z, 0.68, 24), marks, side * 0.185, side)
     figures = road.block_marks("black", "enamel_cream", "31.9", 0.0, 3.3, 0.4)
     cabinet(p, "enamel_cream", (-0.62, 3.2), (0.62, 3.8), figures, 0.2)
     return p
@@ -766,9 +764,11 @@ def _smooth(points, steps=4):
 
 
 def _panel(p, base, outline, marks, depth):
-    """A sign body with a painted face on both sides and a trim colored edge."""
+    """A sign body with a painted face on both sides and a trim colored edge. Both faces carry their shapes at the same places in space,
+    so an arrow points the same way from either side; nothing on them may be writing."""
     face_plate(p, base, outline, marks, -depth / 2, -1, depth / 2 + 0.004)
-    face_plate(p, base, [(-u, v) for u, v in outline], mirrored(marks), depth / 2, 1, depth / 2 + 0.004)
+    face_plate(p, base, [(-u, v) for u, v in outline], [(c, [(-u, v) for u, v in poly]) for c, poly in marks], depth / 2, 1,
+               depth / 2 + 0.004)
 
 
 def boomerang_sign():

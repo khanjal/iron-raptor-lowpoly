@@ -20,6 +20,7 @@ RS_SemiTruck_01, parts (size in m, where, what carries them):
   fairing         2.24 x 2.50 x 1.15    -0.70..1.80, 2.75..3.90       cab and sleeper roofs
   fuel tanks      r 0.30 x 2.20         -1.45..0.75, 0.38..0.98       straps and irons on the rails
   side boxes      0.71 x 1.05 x 0.53    0.90..1.95, 0.45..0.98        irons on the rails
+  hatch boxes     1.11 x 0.735 x 0.45   0.99..1.73, 1.25..1.70        sleeper floor, bunk, wall panels; partition at x 0
   stacks          r 0.075 x 2.50        y 1.95, x +-1.00, 1.05..3.55  elbows of the cross pipe, clamps on the sleeper
   fifth wheel     0.96 x 1.08 x 0.17    3.28..4.36, top 1.19          angle plate on the rails
   mud flaps       0.58 x 0.02 x 0.75    4.935..4.95, 0.22..0.975      arm on the rail ends
@@ -85,6 +86,8 @@ HOOD_Y0, HOOD_Y1 = -3.60, -1.624
 HOOD_W = ((HOOD_Y0, 0.62), (-2.45, 0.76), (HOOD_Y1, 0.76))       # the hood's half width along the truck
 HOOD_TOP = ((HOOD_Y0, 1.78), (HOOD_Y1, 2.06))                    # its crown
 HATCH_Y, HATCH_Z = (1.00, 1.68), (1.24, 1.71)
+BOX_Y, BOX_WALL = (0.991, 1.726), 0.006   # the boxes behind the hatches: from the bunk's front board to under its back edge
+BOX_FLOOR, BOX_TOP = 1.253, 1.695
 
 
 # ===== small solids ===============================================================================================================
@@ -902,7 +905,20 @@ def _hatches(p):
             panel(p, s, HATCH_Y[0], HATCH_Y[1] - 0.001, HATCH_Z[0], HATCH_Z[1], x_in=CAB_X - 0.035)
             hinge(p, "z", pivot, fv.LID_R, HATCH_Z[1] - HATCH_Z[0], (), BODY, (0, -1, 0))
             box(p, HARDWARE, s * (CAB_X - 0.001), s * (CAB_X + 0.022), HATCH_Y[1] - 0.12, HATCH_Y[1] - 0.05, 1.64, 1.67)
-        fv.mark(p, CARGO, f"Cargo_{1 if s > 0 else 2}", (s * 0.84, 1.36, FLOOR), (0.52, 0.72, 0.44))
+        fv.mark(p, CARGO, f"Cargo_{1 if s > 0 else 2}", (s * 0.84, 1.357, BOX_FLOOR), (0.52, 0.71, 0.44))
+    _hatch_boxes(p)
+
+
+def _hatch_boxes(p):
+    """A storage box behind each hatch, under the bunk: one floor, ceiling, front wall and back wall from hatch to hatch, each sunk
+    into the wall panels, and a partition in the middle."""
+    x, y0, y1 = WALL_IN + 0.0002, BOX_Y[0], BOX_Y[1]
+    low, high = BOX_FLOOR, BOX_TOP
+    box(p, STORE, -x, x, y0, y1, FLOOR - 0.001, low)                    # on the sleeper's floor
+    box(p, STORE, -x, x, y0, y1, high, 1.7005)                          # up into the bunk
+    for a, b in ((y0, y0 + BOX_WALL), (y1 - BOX_WALL, y1)):
+        box(p, STORE, -x, x, a, b, low - EPS, high + EPS)
+    box(p, STORE, -BOX_WALL / 2, BOX_WALL / 2, y0 + BOX_WALL - EPS, y1 - BOX_WALL + EPS, low - EPS, high + EPS)
 
 
 # ===== inside =====================================================================================================================
@@ -986,7 +1002,7 @@ def _curtain(p, s):
 
 def _liners(p):
     """The floor and the headliners; the sleeper's walls are lined by their own inner faces."""
-    box(p, CABIN, -WALL_IN + EPS, WALL_IN - EPS, -1.552, SLEEPER_Y1 - 0.058, FLOOR - 0.08, FLOOR)
+    box(p, CABIN, -WALL_IN + EPS, WALL_IN - EPS, -1.552, SLEEPER_Y1 - 0.058, 1.102, FLOOR)   # down to the skirt's edge
     box(p, LINER, -1.062, 1.062, -1.47, CAB_Y1 - 0.001, ROOF_IN - 0.014, ROOF_IN + 0.001)
     box(p, LINER, -WALL_IN, WALL_IN, 0.0, SLEEPER_Y1 - 0.058, SLEEPER_IN - 0.015, SLEEPER_IN + 0.001)
 

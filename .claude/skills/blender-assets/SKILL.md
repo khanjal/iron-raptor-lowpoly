@@ -160,6 +160,9 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 52. **A spring or coil shows.** It has loops one can see, clear of what it hangs beside, and tapers into both ends instead of stopping in mid-air.
 53. **An invented emblem is nobody's.** Compare it with the real brands of its kind (shape and colors together): a shell, a star in a ring or a winged mark on a pump or grille is read as theirs.
 54. **A post stands behind what it holds.** No post or pole stands in front of a sign's plate or passes through a panel.
+55. **Writing reads from each side.** A two-sided face is given its writing once, in its viewer's own left-to-right, never mirrored again for the back (`face_plate` already turns u round); an arrow or lopsided outline points the same way in the world from both sides. Look at it straight on from behind and from the sides (`tests/test_mirrored_writing.py`: add the text of a new model to its table).
+56. **Open every hatch and look in.** Behind a hatch, box lid or cabinet door is a closed space with a floor, a ceiling and walls, never daylight through the body or the back of a face. Open both sides at once and look straight through (against a loud background).
+57. **An open door leaves the way free.** Judge a doorway with its leaves in their open pose, not taken away: a folded leaf must not stand in it (`test_a_tall_person_walks_into_the_booths`).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

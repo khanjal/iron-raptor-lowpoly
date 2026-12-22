@@ -24,7 +24,7 @@ OUT = ROOT / "out" / "road" / "glb"
 NAMES = ("road_fuel", "road_shop", "road_vend", "road_street", "road_outside", "road_diner", "road_display", "road_counter", "road_tableware", "road_signs", "road_highway", "road_garage", "road_tires", "road_kitchen", "road_trucks",
          "road_trailers", "road_trucks2", "road_trucks3")
 # triangle ceilings from the brief
-BUDGET = {"RS_FuelPump_01": 3500, "RS_FuelPump_03": 3500, "RS_PhoneBooth_01": 2500, "RS_Booth_01": 1400, "RS_DinerStool_01": 1400,
+BUDGET = {"RS_FuelPump_01": 3500, "RS_FuelPump_03": 3500, "RS_PhoneBooth_01": 3500, "RS_Booth_01": 1400, "RS_DinerStool_01": 1400,
           "RS_PieCase_01": 900, "RS_MilkshakeMixer_01": 900, "RS_Billboard_01": 3000}
 
 

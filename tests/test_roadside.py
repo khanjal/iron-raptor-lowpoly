@@ -1,16 +1,17 @@
 """The roadside models (art/scripts/road_*.py, docs/assets/briefs/roadside.md) as they are on the site: their brief's size, within their
-triangles, held together and free of flicker, their moving parts present and clear, wall pieces flat on the wall, trailers coupling to
+triangles, held together and free of flicker, their moving parts named, clear and still carried when open, wall pieces flat on the wall, trailers coupling to
 tractors, counter sections joining flush, room for a tall person where one sits or stands, and the shared digit and coil shapes.
 
-Ids here are written without RS_. A further model adds its row to SIZES and CEILINGS, and to MOVES, WALL or SEATS where it needs them.
+Ids here are written without RS_. A further model adds its row to SIZES and CEILINGS, and to WALL or SEATS where it needs them. Every model is in MOVES or STILL.
 """
 import ast
 import json
 import math
 import unittest
+from functools import lru_cache
 from pathlib import Path
 
-from tests import glbflicker
+from tests import glbflicker, glbrig, touching
 from tests import test_nature as nature
 from tests import test_outdoor_doors as doors
 from tests.glbrig import hit
@@ -113,30 +114,63 @@ CEILINGS |= {
     "TicketRail_01": 1155, "SandwichUnit_01": 3990, "KitchenFridge_01": 4410, "DishStation_01": 3780,
 }
 
-# the moving parts the brief names
+WHEELS = "Wheel_FL Wheel_FR Wheel_RL Wheel_RR "                    # one wheel or pair a corner
+TANDEMS = WHEELS + "Wheel_ML Wheel_MR "                            # and a middle axle
+
+# every moving part of every model that has one, no more and no fewer
 MOVES = {
     "FuelPump_01": "NozzleFront NozzleBack PanelFront", "FuelPump_02": "Nozzle", "FuelPump_03": "Nozzle Door Crank", "FuelPump_04": "Lever Nozzle",
     "FuelPump_05": "Nozzle Door", "FuelPump_06": "Door", "AirPump_01": "Door", "AirPump_02": "Crank", "CarVacuum_01": "Lid",
     "SqueegeeStand_01": "Squeegee", "TankLids_01": "Lid", "AttendantBooth_01": "Door Tray", "IceChest_01": "DoorLeft DoorRight",
     "IceChest_02": "Door", "PropaneCage_01": "DoorLeft DoorRight", "PropaneCage_02": "Door", "SodaChest_01": "LidLeft LidRight",
     "SodaMachine_01": "Door BottleDoor", "SnackMachine_01": "Door Flap", "CoffeeVendor_01": "Door Flap", "GumballMachine_01": "Knob Chute",
-    "GumballMachine_02": "Knob_1 Knob_2 Knob_3", "NewsRack_01": "Door_1 Door_2 Door_3", "Atm_01": "Door", "CoinRide_01": "Rocket",
+    "GumballMachine_02": "Knob_1 Knob_2 Knob_3 Chute_1 Chute_2 Chute_3", "NewsRack_01": "Door_1 Door_2 Door_3", "Atm_01": "Door", "CoinRide_01": "Rocket",
     "CoinViewer_01": "Head", "Payphone_01": "Handset CoinDoor", "Payphone_02": "Handset", "PhoneBooth_01": "HingeDoor FoldDoor",
     "PhoneBooth_02": "HingeDoor FoldDoor", "PostcardRack_01": "Rack", "CarLift_01": "ArmsLeft ArmsRight", "TireChanger_01": "Arm Table",
     "FloorJack_01": "Handle Saddle", "JackStands_01": "Post_1 Post_2", "ToolCart_01": "Drawer_1 Drawer_2 Drawer_3 Drawer_4 Drawer_5 Lid",
     "OilDrain_01": "Funnel", "DinerStool_01": "Seat", "DinerStool_02": "Seat", "DinerCounter_04": "Flap Gate",
     "BackCounter_01": "Door_1 Door_2 Drawer_1 Drawer_2", "PassWindow_01": "Wheel Shutter", "PieCase_01": "Door", "PieCase_02": "Door Shelves",
     "MenuBoard_02": "Leaf", "HostStand_01": "Drawer", "CoffeeBrewer_01": "Basket Pot_1 Pot_2", "CoffeeUrn_01": "Lid_1 Lid_2",
-    "MilkshakeMixer_01": "Cup_1 Cup_2 Cup_3", "MilkshakeMixer_02": "Cup", "SodaFountain_01": "Lever_1 Lever_2 Lever_3 Lever_4 Lever_5 Lever_6",
+    "MilkshakeMixer_01": "Cup_1 Cup_2 Cup_3", "MilkshakeMixer_02": "Cup", "SodaFountain_01": "Lever_1 Lever_2 Lever_3 Lever_4 Lever_5 Lever_6 Lid",
+    "SodaFountain_02": "Lever_1 Lever_2 Lever_3", "EspressoMachine_01": "Lever_1 Lever_2", "KitchenFridge_01": "DoorLeft DoorRight",
+    "DinerClock_01": "HourHand MinuteHand", "EngineHoist_01": "Boom Load Ram",
     "IceCreamFreezer_01": "Lid_1 Lid_2", "CashRegister_01": "Drawer Crank", "CashRegister_02": "Drawer", "TableJukebox_01": "Pages",
     "ServiceBell_01": "Plunger", "SugarPourer_01": "Flap", "Creamer_01": "Lid", "StrawJar_01": "Lid", "CakeStand_01": "Dome",
     "Griddle_01": "Drawer", "DeepFryer_01": "Basket_1 Basket_2 Door", "RangeCooker_01": "OvenDoor_1 OvenDoor_2", "PrepTable_01": "Drawer",
     "SandwichUnit_01": "Door_1 Door_2 Lid", "DishMachine_01": "Hood", "WaffleIron_01": "Lid", "CallBox_01": "Door", "ArrowBoard_01": "Board",
-    "SemiTruck_01": "Hood Door_FL Door_FR Hatch_L Hatch_R", "SemiTruck_02": "Cab Door_FL Door_FR", "SemiTruck_03": "HoodLeft HoodRight Door_FL Door_FR",
-    "TowTruck_01": "Hood Door_FL Door_FR ToolDoor_1 ToolDoor_2 ToolDoor_3 ToolDoor_4 Boom Hook",
-    "FuelTruck_01": "Hood Door_FL Door_FR HoseDoor HoseReel",
-    "Trailer_Reefer_01": "DoorLeft DoorRight Legs", "Trailer_Dry_01": "Door Legs", "Trailer_Cattle_01": "Ramp Door Gate",
-    "Trailer_Tanker_01": "Lid1",
+    "SemiTruck_01": TANDEMS + "Hood Door_FL Door_FR Hatch_L Hatch_R GloveBox CabinetDoor_1 CabinetDoor_2",
+    "SemiTruck_02": TANDEMS + "Cab Door_FL Door_FR", "SemiTruck_03": WHEELS + "HoodLeft HoodRight Door_FL Door_FR",
+    "TowTruck_01": WHEELS + "Hood Door_FL Door_FR ToolDoor_1 ToolDoor_2 ToolDoor_3 ToolDoor_4 Boom Hook",
+    "FuelTruck_01": TANDEMS + "Hood Door_FL Door_FR HoseDoor HoseReel",
+    "Trailer_Reefer_01": WHEELS + "DoorLeft DoorRight VentDoor ServiceDoor Load Legs", "Trailer_Dry_01": "Wheel_L Wheel_R Door Legs",
+    "Trailer_Cattle_01": WHEELS + "Ramp Door Gate Legs", "Trailer_Tanker_01": WHEELS + "Lid1 Lid2 Lid3 Lid4 ValveDoor Legs",
+    "Trailer_Tanker_02": WHEELS + "Lid1 DoorLeft DoorRight Legs", "Trailer_Flatbed_01": WHEELS + "Load Legs",
+    "Trailer_Stock_01": WHEELS + "Door SlideDoor Gate Legs",
+}
+# the models with no moving part
+STILL = """
+AirCompressor_01 AnimalSign_01 AnimalSign_02 BatteryCharger_01 Billboard_01 Billboard_02 Billboard_03 Billboard_04 BluePlate_01
+BoothSet_01 Booth_01 Booth_02 Booth_03 Booth_04 Booth_05 Breakfast_01 Breakfast_02 Breakfast_03 BusCart_01 CableRail_01
+CardTerminal_01 CoffeeCup_01 CoffeePot_01 CondimentCaddy_01 CondimentCaddy_02 Creeper_01 DinerChair_01 DinerCounter_01
+DinerCounter_02 DinerCounter_03 DinerMenu_01 DinerTable_01 DinerTable_02 DinerTable_03 DishStation_01 ExitSign_01
+FirewoodRack_01 FuelCanopy_01 FuelCanopy_02 GuardRailEnd_01 GuardRailEnd_02 GuestCheck_01 GuideSign_01 HighChair_01
+HistoryMarker_01 MenuBoard_01 MileMarker_01 MileMarker_02 Milkshake_01 Milkshake_02 NapkinDispenser_01 NapkinDispenser_02
+NeonSign_01 NeonSign_02 NeonSign_03 NeonSign_04 NeonSign_05 NeonSign_06 OilRack_01 OilRack_02 OverheadSign_01 PriceSign_01
+PriceSign_02 PriceSign_03 PumpIsland_01 RangeHood_01 RoadsideSign_01 RoadsideSign_02 RouteMarker_01 RouteMarker_02
+RouteMarker_03 RouteMarker_04 SaltPepper_01 ServiceSign_01 ServingTray_01 SqueezeBottles_01 TankVents_01 TicketRail_01
+TipJar_01 TireRack_01 TireStack_01 TireStack_02 Tire_01 Tire_02 Tire_03 Tire_04 ToasterConveyor_01 WaitBench_01
+WheelChocks_01 WireShelf_01
+"""
+MOVES |= dict.fromkeys(STILL.split(), "")
+# parts whose travel is coming off what carries them, by model: (the parts, why); they are still looked at where they are shipped
+COMES_OFF = {
+    "SqueegeeStand_01": (("Squeegee",), "the squeegee is lifted out of its bucket (brief)"),
+    "CoffeeBrewer_01": (("Basket", "Pot_1", "Pot_2"), "the filter basket and the pots slide off (brief)"),
+    "StrawJar_01": (("Lid",), "the lid is lifted off with the straws (brief)"),
+    "CakeStand_01": (("Dome",), "the glass dome is lifted off the cake"),
+    "DeepFryer_01": (("Basket_1", "Basket_2"), "the baskets are lifted out of the wells (brief)"),
+    "Trailer_Reefer_01": (("Load",), "the pallets are lifted off the floor"),
+    "Trailer_Flatbed_01": (("Load",), "the pipe load is lifted off the deck"),
 }
 # parts that move with another one, as COUPLED in the builders: (carrier, rider)
 COUPLED = {
@@ -181,6 +215,55 @@ def sidecar(model):
     """The model's sidecar; the site has none for a model with nothing to do with it."""
     path = MODELS / f"RS_{model}.interactions.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"parts": {}}
+
+
+@lru_cache(maxsize=None)
+def loaded(model):
+    """({moving part: its triangles}, the body's triangles, the parts' entries), Blender axes; read once for every check."""
+    if not sidecar(model)["parts"]:
+        return {}, [tuple((x, -z, y) for x, y, z in tri) for _, tri in triangles(model_path(model))], {}
+    before, doors.MODELS = doors.MODELS, MODELS
+    try:
+        return doors.load(f"RS_{model}")
+    finally:
+        doors.MODELS = before
+
+
+def mesh_names(model):
+    """The names of a GLB's meshed nodes other than the root: its moving parts."""
+    doc, _ = glbrig.read(model_path(model))
+    return {node.get("name", "").split(".")[0] for node in doc["nodes"] if "mesh" in node} - {f"RS_{model}"}
+
+
+def moving_faults(named, parts, nodes):
+    """What differs between the parts the table names, the sidecar's and the GLB's."""
+    named = set(named.split())
+    out = [f"{name} moves and is not named" for name in sorted((parts | nodes) - named)]
+    out += [f"{name} is named and has no entry in the sidecar" for name in sorted(named - parts)]
+    return out + [f"{name} has no mesh in the GLB" for name in sorted(named - nodes)]
+
+
+def opened(parts, body, spec, coupled=()):
+    """A model with its door leaves fully open, a riding leaf carried along, in glTF axes."""
+    carried = {rider: carrier for carrier, rider in coupled}
+    out = list(body)
+    for role, tris in parts.items():
+        if "Door" in role:
+            tris = doors.posed(tris, spec[role], 1.0)
+            if role in carried:
+                tris = doors.posed(tris, spec[carried[role]], 1.0)
+        out += tris
+    return [tuple((x, z, -y) for x, y, z in t) for t in out]
+
+
+def contact_faults(model, parts, body, spec):
+    """The moving parts that nothing carries at full travel, and the COMES_OFF names that excuse nothing."""
+    mount = touching.WALL if model in WALL else touching.FLOOR
+    free, why = COMES_OFF.get(model, ((), ""))
+    found = touching.let_go({"": body, **parts}, spec, COUPLED.get(model, ()), mount, doors.posed)
+    out = [f"{name} {state} lets go of {sorted(groups)} at {corners}" for name, state, groups, corners in found if name not in free]
+    idle = sorted(set(free) - {name for name, *_ in found})
+    return out + [f"{name} stays held, so it needs no excuse ({why})" for name in idle]
 
 
 def size_faults(tris, size):
@@ -452,6 +535,11 @@ def digit_faults(space, height=1.0):
     return out
 
 
+def touching_cube(low, high):
+    """A box's triangles for the synthetic models, its corners shared so that it is one piece."""
+    return [tuple(tuple(p) for p in t) for t in nature.box(low, high)]
+
+
 class RoadsideModels(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -475,20 +563,24 @@ class RoadsideModels(unittest.TestCase):
             with self.subTest(m):
                 self.assertEqual(sound_faults(*self.read[m], wall=m in WALL), [])
 
-    def test_the_briefs_moving_parts_are_there(self):
-        for m, names in MOVES.items():
+    def test_every_moving_part_is_named(self):
+        self.assertEqual(sorted(self.ids), sorted(MOVES))
+        for m in self.ids:
             with self.subTest(m):
-                self.assertEqual(sorted(set(names.split()) - set(sidecar(m)["parts"])), [])
+                self.assertEqual(moving_faults(MOVES[m], set(sidecar(m)["parts"]), mesh_names(m)), [])
 
     def test_moving_parts_swing_clear(self):
-        doors_at, doors.MODELS = doors.MODELS, MODELS
-        try:
-            for m in self.ids:
-                if sidecar(m)["parts"]:
-                    with self.subTest(m):
-                        self.assertEqual(hinge_faults(*doors.load(f"RS_{m}"), coupled=COUPLED.get(m, ())), [])
-        finally:
-            doors.MODELS = doors_at
+        for m in self.ids:
+            if sidecar(m)["parts"]:
+                with self.subTest(m):
+                    self.assertEqual(hinge_faults(*loaded(m), coupled=COUPLED.get(m, ())), [])
+
+    def test_moving_parts_are_carried_when_open(self):
+        self.assertEqual(sorted(set(COMES_OFF) - set(self.ids)), [])
+        for m in self.ids:
+            if sidecar(m)["parts"]:
+                with self.subTest(m):
+                    self.assertEqual(contact_faults(m, *loaded(m)), [])
 
     def test_wall_pieces_lie_on_the_wall(self):
         for m in WALL:
@@ -526,9 +618,7 @@ class RoadsideModels(unittest.TestCase):
     def test_a_tall_person_walks_into_the_booths(self):
         for m, axis, wall, middle in DOORWAYS:
             with self.subTest(m):
-                leaves = tuple(r for r in sidecar(m)["parts"] if "Door" in r)
-                body = [t for _, t in triangles(model_path(m), leaves)]
-                self.assertEqual(door_faults(body, axis, wall, middle), [])
+                self.assertEqual(door_faults(opened(*loaded(m), coupled=COUPLED.get(m, ())), axis, wall, middle), [])
                 self.assertGreaterEqual(above(self.read[m][0], (0.0, 0.2, 0.0)) + 0.2, INSIDE)
 
     def test_counter_sections_join_flush(self):
@@ -570,6 +660,26 @@ class TheRoadsideChecksFail(unittest.TestCase):
     def test_a_beam_across_a_doorway(self):
         self.assertTrue(door_faults(nature.box((-0.5, 2.0, 0.45), (0.5, 2.1, 0.55)), 2, 0.5))
         self.assertEqual(door_faults(nature.box((-0.5, 2.4, 0.45), (0.5, 2.5, 0.55)), 2, 0.5), [])
+
+    def test_a_part_the_table_leaves_out_or_makes_up(self):
+        self.assertTrue(moving_faults("Lid", {"Lid", "Door"}, {"Lid", "Door"}))
+        self.assertTrue(moving_faults("Lid Door", {"Lid"}, {"Lid"}))
+        self.assertTrue(moving_faults("", set(), {"Lid"}))
+        self.assertEqual(moving_faults("Lid", {"Lid"}, {"Lid"}), [])
+
+    def test_a_leaf_left_across_a_doorway(self):
+        leaf = touching_cube((-0.3, -0.52, 0.0), (0.3, -0.48, 2.2))           # Blender axes: in the doorway at glTF z 0.5
+        spec = {"Door": {"kind": "slide", "axis": "x", "limit": 0.05}}
+        self.assertTrue(door_faults(opened({"Door": leaf}, [], spec), 2, 0.5))
+        spec["Door"]["limit"] = 1.0
+        self.assertEqual(door_faults(opened({"Door": leaf}, [], spec), 2, 0.5), [])
+
+    def test_a_drawer_that_runs_off_its_guide(self):
+        guide = touching_cube((0.0, 0.0, 0.0), (0.4, 0.4, 0.5))
+        drawer = touching_cube((0.1, 0.1, 0.4), (0.2, 0.2, 0.7))
+        for travel, want in ((0.09, 0), (0.2, 1)):
+            spec = {"Drawer": {"kind": "slide", "axis": "z", "limit": travel}}
+            self.assertEqual(len(contact_faults("none", {"Drawer": drawer}, guide, spec)), want)
 
     def test_a_high_kingpin_and_a_cab_in_the_way(self):
         slots = {"FifthWheel": {"position": [0, 1.0, 1.3]}, "Kingpin": {"position": [0, 0.0, 1.19]}}
