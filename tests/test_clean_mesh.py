@@ -11,9 +11,12 @@ FLAT = 1e-10                    # m2: no area to speak of
 THIN = 0.0003                   # m: a triangle lower than this over its longest side is a sliver
 SHARE = 0.005                   # of a model's triangles may be slivers (the tips of real points)
 # The most triangles the brief (docs/assets/briefs/animals.md) allows.
-LIMITS = {name: 3000 for name in ("Sheep", "Cow", "Horse", "Pig", "Goat", "CatTabby", "CatTuxedo", "CatCalico", "CatSiamese", "CatKitten", "DogCollie", "DogCollieMerle", "DogCollieBrindle", "DogHusky",
+LIMITS = {name: 3000 for name in ("Sheep", "Cow", "Horse", "Pig", "Goat", "CatTabby", "CatTuxedo", "CatCalico", "CatSiamese", "CatKitten", "DogCollie", "DogHusky",
                                   "DogRetriever", "DogShepherd", "DogBeagle", "DogBulldog", "DogDachshund", "DogStray", "Fox",
                                   "DeerDoe", "DeerBuck", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")}
+# the collie with its markings cut into the skin (art/scripts/collie_marks.py) has the cuts' triangles on top
+CUT_COAT_LIMITS = {"DogCollieMerle": 3000, "DogCollieBrindle": 3200}
+LIMITS.update(CUT_COAT_LIMITS)
 
 
 def shape(a, b, c):

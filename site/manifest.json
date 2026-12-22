@@ -3277,7 +3277,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2094,
+   "triangles": 3152,
    "size": [
     0.332,
     0.759,
@@ -3303,14 +3303,14 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "Dark brown",
-     "swatch": 36,
-     "hex": "#4A3322"
-    },
-    {
      "part": "Paint white",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Dark brown",
+     "swatch": 36,
+     "hex": "#4A3322"
     },
     {
      "part": "Cream",
@@ -3342,7 +3342,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2094,
+   "triangles": 2708,
    "size": [
     0.332,
     0.759,

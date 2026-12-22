@@ -27,7 +27,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 import common
 import catalog
 import rename_glb
-import match_mesh
 importlib.reload(common)
 importlib.reload(catalog)
 
@@ -192,8 +191,6 @@ def build_animals(g):
             common.export_glb(coll, aid)
             purge_collection(coll)
         common.configure(reset=True)
-        if key in g.get("coats_of", {}):                                      # a coat of another model: its vertex order
-            match_mesh.match(MODELS / f"{g['animals'][g['coats_of'][key]]}.glb", MODELS / f"{aid}.glb")
         done.append(aid)
     return done
 

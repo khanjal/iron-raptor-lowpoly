@@ -193,7 +193,6 @@ BUILD = {
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",
                            "nordic": "GP_Nordic_01", "shadow": "GP_Shadow_01", "reptilian": "GP_Reptilian_01"}},
     "animals": {"kind": "animals", "clips": ["Idle", "Walk"], "dog_clips": ["Trot", "Run"],
-                    "coats_of": {"dog_collie_merle": "dog_collie", "dog_collie_brindle": "dog_collie"},
                     "animals": {"cow": "GN_Cow_faceted_01", "horse": "GN_Horse_faceted_01", "dog_collie": "GN_DogCollie_faceted_01",
                              "dog_collie_merle": "GN_DogCollieMerle_faceted_01", "dog_collie_brindle": "GN_DogCollieBrindle_faceted_01",
                              "dog_husky": "GN_DogHusky_faceted_01", "cat_tabby": "GN_CatTabby_faceted_01",

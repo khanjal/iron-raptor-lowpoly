@@ -13,7 +13,7 @@ import pet_shapes as ps
 import species_farm_dog
 from pet_shapes import ring
 
-# the two of the collie's coats that are models of their own on the site, with its clips
+# the two of the collie's coats that are models of their own on the site, with its bones and clips; their markings are cut into the skin (collie_marks.py)
 _PATTERNS = {"dog_collie_" + skin: species_farm_dog.make_farm_dog("DogCollie" + skin.capitalize(), skin) for skin in ("merle", "brindle")}
 DOGS = {**species_farm_dog.DOGS, **_PATTERNS}
 

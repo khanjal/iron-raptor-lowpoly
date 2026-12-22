@@ -236,9 +236,8 @@ FARM_DOG = {"ears": "fold", "ear_k": 1.05, "ruff": 1.30, "neck_w": 1.10, "muzzle
 def make_farm_dog(name, skin=DEFAULT_SKIN):
     """The farm dog, a collie / shepherd cross, in one of SKINS' coats."""
     sp = _dog(name, _dog_drawing(**FARM_DOG), 1.0, _farm_colours(SKINS[skin]), AREAS)
-    sp["uv_jitter"] = "every face"                                   # the collie's coats swap meshes
     if "marks" in SKINS[skin]:
-        sp["marks"] = SKINS[skin]["marks"]                           # (the coat's swatch, the marking's, its shape): quadruped_builder paints the chosen faces
+        sp["marks"] = SKINS[skin]["marks"]                           # (the coat's swatch, the marking's, its pattern): quadruped_builder cuts it in
     return sp
 
 

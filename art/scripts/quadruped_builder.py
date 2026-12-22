@@ -22,8 +22,8 @@ import math
 
 import bmesh
 import bpy
-from mathutils import Vector, noise
 
+import collie_marks
 import common
 import leg_weld
 import quadruped_rig
@@ -217,43 +217,15 @@ def _eyes_and_nose(ctx, sp):
         ctx.make("nostrils", nostrils, lambda c, n: "black", ["Head"], sub=0, smooth=False)
 
 
-def _stripes(c):
-    """Leaning bands a face or two wide: down the trunk, round the legs (below 0.24 m)."""
-    along = c.z if c.z < 0.24 else c.y + 0.2 * c.z
-    return math.sin(2 * math.pi * along / 0.11) > 0.45
-
-
-def _blotches(c):
-    """Irregular patches from noise, which differs from one side to the other."""
-    return noise.noise(c * 8.0 + Vector((3.1, 7.7, 1.3))) + 0.3 * noise.noise(c * 19.0) > 0.16
-
-
-_MARKS = {"stripes": _stripes, "blotches": _blotches}
-
-
-def _paint_marks(mesh, coat, mark, shape):
-    """Paint the faces of the colour `coat` that the shape picks with the colour `mark`: only their UVs change."""
-    on, index = common.swatch_index(coat), common.swatch_index(mark)
-    spot = ((index % common.GRID + 0.5) / common.GRID, 1.0 - (index // common.GRID + 0.5) / common.GRID)
-    uv = mesh.data.uv_layers.active.data
-    for poly in mesh.data.polygons:
-        if common.swatch_of_uv(*uv[poly.loop_start].uv) == on and _MARKS[shape](poly.center):
-            for li in poly.loop_indices:
-                uv[li].uv = spot
-
-
-def _jitter_uvs(mesh, every_face=False):
+def _jitter_uvs(mesh):
     """Move each face's UVs a hair (under 0.004 of the palette, inside its swatch) by its index, so that neighbouring faces (their indices differ by less than 25, which they do in a loft) do not share a corner's attributes.
     Unity merges the corners of a model that have the same position, normal and UV, so a model whose coats are the same mesh painted differently ends up with a different
     vertex count in each coat (a flat stretch of two neighbours is one vertex in a coat where they are the same colour and two in another): this keeps every coat's
-    vertex order and count the same (species_farm_dog.py; the game swaps one coat's mesh for another's, DogSkin).
-    every_face: no two faces alike, for a coat whose markings cut across neighbouring faces (two faces of one colour that are 25 apart would be merged in one coat and not in another)."""
+    vertex order and count the same (species_farm_dog.py; the game swaps one coat's mesh for another's, DogSkin)."""
     uv = mesh.data.uv_layers.active.data
     for poly in mesh.data.polygons:
-        if every_face:
-            du, dv = (poly.index % 64 - 31.5) * 0.0004, (poly.index // 64 % 64 - 31.5) * 0.0004
-        else:
-            du, dv = ((poly.index % 5) - 2) * 0.0015, (((poly.index // 5) % 5) - 2) * 0.0015
+        du = ((poly.index % 5) - 2) * 0.0015
+        dv = (((poly.index // 5) % 5) - 2) * 0.0015
         for li in poly.loop_indices:
             uv[li].uv = (uv[li].uv[0] + du, uv[li].uv[1] + dv)
 
@@ -352,15 +324,17 @@ def build(sp, style="smooth", rig_name=None):
 
     _record_parts(name, parts + options)
     seam = [v.co.copy() for o in parts if sp.get("weld") and "_leg_" in o.name for v in o.data.vertices[:8]]
+    if "marks" in sp:
+        collie_marks.tag(parts)
     mesh = common.join(parts, name)
     if seam:
         leg_weld.close_seams(mesh, seam)
     mesh.location = (0, 0, 0)
-    if "marks" in sp:
-        _paint_marks(mesh, *sp["marks"])
-    if sp.get("uv_jitter"):
-        _jitter_uvs(mesh, sp["uv_jitter"] == "every face")
     quadruped_rig.bind(mesh, rig)
+    if "marks" in sp:
+        collie_marks.apply(mesh, *sp["marks"])
+    if sp.get("uv_jitter"):
+        _jitter_uvs(mesh)
     for o in options:                                                               # each option choice skinned on its own, beside the joined animal
         quadruped_rig.bind(o, rig)
     if not math.isclose(sp.get("scale", 1.0), 1.0):                                 # the drawn animal scaled to its real size (the wildlife, the fawn)
