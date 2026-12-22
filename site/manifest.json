@@ -167267,7 +167267,7 @@
    "size": [
     0.966,
     1.63,
-    0.974
+    0.963
    ],
    "glb": "models/SF_TrophyStandClean_01.glb",
    "thumb": "thumbs/SF_TrophyStandClean_01.png",
@@ -167282,7 +167282,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -167314,7 +167314,7 @@
    "size": [
     0.966,
     1.63,
-    0.974
+    0.963
    ],
    "glb": "models/SF_TrophyStandGrown_01.glb",
    "thumb": "thumbs/SF_TrophyStandGrown_01.png",
@@ -167329,12 +167329,12 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Horn cream",
+     "part": "Bone arms",
      "swatch": 17,
      "hex": "#E8DDBE"
     }
@@ -167366,7 +167366,7 @@
    "size": [
     0.966,
     1.63,
-    0.974
+    0.963
    ],
    "glb": "models/SF_TrophyStandRoyal_01.glb",
    "thumb": "thumbs/SF_TrophyStandRoyal_01.png",
@@ -167381,12 +167381,12 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien gold",
+     "part": "Trim",
      "swatch": 83,
      "hex": "#C9A94A"
     }
@@ -167418,7 +167418,7 @@
    "size": [
     0.966,
     1.63,
-    0.974
+    0.963
    ],
    "glb": "models/SF_TrophyStandSalvage_01.glb",
    "thumb": "thumbs/SF_TrophyStandSalvage_01.png",
@@ -167433,12 +167433,12 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Metal galv",
+     "part": "Arms and claws",
      "swatch": 2,
      "hex": "#A9B4BC"
     }

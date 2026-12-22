@@ -127,7 +127,7 @@ class Trophies(unittest.TestCase):
             x, y, z = data["slots"]["Tall"]["position"]
             self.assertEqual(set(data["surfaces"]), {"Lamp_Tall"}, model)
             furniture = boxed(tri for _, tri in triangles(MODELS / f"{model}.glb"))
-            self.assertAlmostEqual(max(high for tri, _ in furniture for px, high, pz in tri if math.hypot(px, pz) < 0.1 and high < 1), z, 3, model)
+            self.assertAlmostEqual(max(high for tri, _ in furniture for px, high, pz in tri if math.hypot(px, pz) < 0.28 and high < 0.485), z, 3, model)
             placed = [[(px + x, py + z + 0.0015, pz - y) for px, py, pz in tri] for tri in sign]
             self.assertFalse(collide(placed, furniture), model)
             self.assertLessEqual(max(math.hypot(px, pz) for px, _, pz in points(model)), 0.501, model)

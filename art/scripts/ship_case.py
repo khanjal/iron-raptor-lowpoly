@@ -367,7 +367,7 @@ def stand(style):
         props_lib.lathe(p, shell, [(0.05, 0.34), (0.10, 0.24)], n=14)
         lib.hoop(p, glow, 0.17, 0.20, 0.098, 0.108, 14)
         for a in (90, 25, 155):
-            lib.horn(p, trim, [pol(a, 0.37, 0.04), pol(a, 0.43, 0.30), pol(a, 0.36, 0.66), pol(a, 0.34, 1.00), pol(a, 0.24, 1.18), pol(a, 0.03, 1.22)],
+            lib.horn(p, trim, [pol(a, 0.37, 0.04), pol(a, 0.42, 0.30), pol(a, 0.36, 0.66), pol(a, 0.34, 1.00), pol(a, 0.24, 1.18), pol(a, 0.03, 1.22)],
                      [0.07, 0.055, 0.03, 0.035, 0.04, 0.035])
         lib.disc(p, trim, 0.07, 1.19, 1.25, 8)
     with lib.surface(p, "Lamp_Tall", pivot=(0, 0, BASE_H + 1.17)), placed(p, BASE_H):
