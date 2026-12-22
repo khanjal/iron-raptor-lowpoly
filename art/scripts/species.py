@@ -12,6 +12,7 @@ Each entry gives, in metres:
 """
 
 import common
+import farm_heads
 import pet_shapes as ps
 
 B, W, K = "black", "paint_white", "pink"
@@ -42,8 +43,7 @@ def tube(bm, points, radii, n=6):
 
 
 # ===== Cow (Holstein), 1.45 m at the withers: drawn in cm on pet_shapes' planes ===============================
-def _cow_details(ctx, p, _tree):
-    from mathutils import Vector
+def _cow_udder(ctx, _p, _tree):
     c = ctx.common
     # the top ring is inside the belly, so the udder grows out of the body and does not hang under it
     ctx.make("udder", lambda bm: c.loft(bm, [c.ring_z(0.82, 0, 0.62, 0.12, 0.15, n=8), c.ring_z(0.64, 0, 0.62, 0.145, 0.18, n=8),
@@ -55,38 +55,12 @@ def _cow_details(ctx, p, _tree):
                 c.loft(bm, [c.ring_z(0.49, dx, dy, 0.02, 0.02, n=6), c.ring_z(0.39, dx, dy, 0.016, 0.016, n=6)])
     ctx.make("teats", teats, lambda c_, n: K, ["Hips"], sub=0, smooth=False)
 
-    def horns(bm):                                                     # out, forward and up
-        for s in (-1, 1):
-            tube(bm, [(s * 0.08, -1.09, 1.35), (s * 0.17, -1.10, 1.41), (s * 0.23, -1.14, 1.47), (s * 0.235, -1.17, 1.55)], [0.036, 0.032, 0.024, 0.007])
-    ctx.make("horns", horns, lambda c_, n: "horn_cream", ["Head"], sub=0, smooth=False)
-
-    def poll(bm):                                                      # the tuft between the horns
-        p.begin()
-        ps.pebble(p, bm, (0, -110, 137), (7.5, 8, 5.5), "B")
-    ctx.make("poll", poll, p.next, ["Head"], sub=0, smooth=False)
-
-    def nostrils(bm):
-        p.begin()
-        for s in (-1, 1):
-            ps.pebble(p, bm, (s * 6.4, -164.6, 91.5), (2.0, 2.4, 1.6), "K")
-    ctx.make("nostrils", nostrils, p.next, ["Head"], sub=0, smooth=False)
-
-    def mouth(bm):                                                     # a dark line under the muzzle, and the chin below it
-        p.begin()
-        for letter, half, top, bottom, y0, y1 in (("K", 9.6, 81.5, 75.4, -163.0, -141), ("P", 9.0, 78.5, 72.8, -160.5, -141)):
-            rise = 9.0
-            rings = [[Vector(q) * ps.CM for q in ((half * f, y, top + up), (half * f * 0.8, y, bottom + up), (-half * f * 0.8, y, bottom + up), (-half * f, y, top + up))]
-                     for y, f, up in ((y1, 0.80, rise), (y0, 1.0, 0.0))]
-            p.loft(bm, rings, [letter], letter * 2)
-    ctx.make("mouth", mouth, p.next, ["Head"], sub=0, smooth=False)
-
 
 def _cow():
     def b(y, top, bottom, w):
         return ps.ring(y, top, bottom, w, tw=0.42, bw=0.46, up=0.72, lo=0.32)
 
-    def h(y, top, bottom, w, **kw):
-        return ps.ring(y, top, bottom, w, **{"tw": 0.55, "bw": 0.5, "up": 0.66, "lo": 0.30, **kw})
+    head = farm_heads.cow()
     d = {
         # a deep barrel, level along the back, the hip bones wide and square above the thighs
         "body": [b(-88, 131, 76, 18), b(-66, 143, 66, 29), b(-34, 145, 63, 33), b(2, 141, 61, 35), b(36, 141, 66, 34), b(66, 144, 74, 32), b(86, 138, 86, 24), b(93, 126, 98, 11)],
@@ -96,28 +70,22 @@ def _cow():
                  ((52, 146), (56, 70), 32.5, 0.62, 0.80, 0.32), ((74, 143.5), (78, 84), 25, 0.50, 0.76, 0.30), ((88, 139), (88, 98), 15, 0.44, 0.70, 0.32), ((93, 126), (91, 106), 7, 0.50, 0.66, 0.34)],
         "muscles": ((32, 100, 10, 24, -2.5), (-28, 92, 10, 22, -1.5)),
         "neck": [(-64, 110, 25, 33, 14), (-90, 116, 18.5, 26, 18), (-109, 121, 13.5, 18, 22)],
-        # the long head tipped down to a muzzle wider than its bridge
-        "head": [h(-101, 131, 107, 10), h(-110, 138, 103, 14.5), h(-124, 131, 95, 16.0), h(-140, 116, 86, 11.2), h(-152, 106, 79.5, 10.6), h(-161, 100, 76, 13.2, tw=0.62, bw=0.6),
-                 h(-166, 95, 78, 11.0, tw=0.62, bw=0.6)],
-        "ears": [((12.0, -110, 127.5), (0, 0.8, 3.4), (0, 1.8, -0.4)), ((21.5, -108, 128.5), (0, 1.0, 6.4), (0, 1.5, -0.2)), ((31.0, -106, 125.5), (0, 0.7, 4.8), (0, 1.0, -0.1)),
-                 ((37.0, -105, 121.5), (0, 0.2, 0.9), (0, 0.5, 0))],
-        "ear_inner": ("P", 0.66),
+        "net": head["net"], "head": head["net"].rings(), "ears": head["ears"], "eyes": head["eyes"],
         "front": {"x": 20, "y": -50, "joints": (5, 7), "root": 1, "profile": [(128, 6, 4, 10, -5), (108, -2, 8, 18, 4.5), (88, -4, 11, 17, 3), (74, -1, 11, 14, 0.5), (60, 0, 8.6, 11.0), (46, -0.6, 7.6, 9.0),
                                                                            (29, 0, 5.6, 6.6), (14, 0, 6.2, 7.3), (10, -0.6, 6.9, 8.1), (0, -1.6, 8.0, 9.8)]},
         "hind": {"x": 19, "y": 58, "joints": (5, 7), "root": 1, "profile": [(123, 1, 5, 12.6, -6.8), (110, 4, 9, 22, 7), (94, 3, 12, 23.2, 7), (76, -4, 11.5, 16.5, 1.2), (61, 3, 8.4, 12.0), (48, 8, 6.6, 9.4),
                                                                          (30, 6, 5.4, 6.8), (14, 2.4, 6.0, 7.1), (10, 1.4, 6.7, 7.9), (0, 0, 7.8, 9.8)]},
         "tail": [(85, 131, 3.4), (95, 122, 3.6), (99, 100, 2.8), (100, 74, 2.5), (100, 60, 4.6), (100, 42, 5.4), (99, 27, 1.2)],
-        "eyes": {"x": 15, "y": -124, "z": 121, "out": 62, "up": 10, "w": 2.5, "h": 2.6, "rim": 0.55, "rim_c": "A", "dome": 1.4, "iris": "K", "pupil": (0.0, 0.0), "glint": 0.34},
-        "feet": "cloven", "mouth": "muzzle", "gait_leg": 86.0, "more": [_cow_details],
+        "feet": "cloven", "mouth": "own", "gait_leg": 86.0, "more": [_cow_udder, *head["more"]],
     }
     # eight letters: the patches differ left and right (pet_shapes); A white, B black, P pink
     coat = {
         # the Holstein's blotches, a row for each stretch of the skin: a black neck and shoulder, a white girth, a patch that starts sooner on the left, a black rump
         "hide": ["BBBBBBBB", "BBBBBBBB", "BBBBBBBB", "BBBAABBB", "BBBAABBB", "BAAAAAAB", "AAAAAAAA", "BAAAAAAA", "BBAAABBB", "BBAAABBB", "AAAAAAAA"],
-        "head": ["B", "BBBBBBBB", "BBBBBBBA", "BBAAABBA", "P", "P"], "head_caps": "BP",
-        "front": ["B"] * 2 + ["A"] * 6 + ["F"], "hind": ["B"] * 2 + ["A"] * 6 + ["F"], "tail": ["A", "A", "A", "B", "B", "B"], "ears": ["BBBB"] * 3,
+        "head": head["coat"], "head_caps": head["caps"],
+        "front": ["B"] * 2 + ["A"] * 6 + ["F"], "hind": ["B"] * 2 + ["A"] * 6 + ["F"], "tail": ["A", "A", "A", "B", "B", "B"],
     }
-    return ps.pet("Cow", {"A": W, "B": B, "P": K, "F": "dark_brown", "K": "rubber", "H": "enamel_white"}, d, coat)
+    return ps.pet("Cow", {"A": W, "B": B, "P": K, "E": "fabric_pink", "F": "dark_brown", "R": "bark", "K": "rubber", "H": "enamel_white"}, d, coat)
 
 
 COW = _cow()
