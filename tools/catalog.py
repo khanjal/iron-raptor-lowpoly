@@ -13,6 +13,10 @@ CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
 FRIDGE_TYPE = "appliances/kitchen/fridge"
 CAT_PALE = "Chest, belly, socks and muzzle"        # the tabby's pale part (art/data/part_names.json names it the same)
 SOFA_TYPE = "furniture/seating/sofa"
+DEER_SUMMER = "Summer red-brown"
+DEER_WINTER = "Winter grey-brown"
+DEER_PALE = "Belly, throat and muzzle"
+DEER_MARKS = "Face and ear markings"
 CAT_TYPE = "animals/pet/cat"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
@@ -326,6 +330,14 @@ PAINTS = {
         "Grey": {"set": {"Coat": "grey_cat", "Stripes": "grey_cat", CAT_PALE: "grey_cat"}}}},
     "GS_BaseballBat_Metal_01": {"base": "Metal", "parts": {"Barrel": "truck_blue", "Grip": "rubber"}, "presets": {
         "Wood": {"was": "GS_BaseballBat_Wood_01", "set": {"Barrel": "#C9A06A", "Grip": "#1B1B1E"}}}},
+    # the wild animals: the coat is one swatch, so a preset or a colour of one's own takes all of it
+    "GN_DeerDoe_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
+    "GN_DeerBuck_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Antlers": "horn_cream", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
+    "GN_DeerFawn_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Spots and tail": "paint_white", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
+    "GN_Bear_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Muzzle": "tan", "Ear linings": "dark_brown"}, "presets": {"Cinnamon": {"set": {"Coat": "#8A4B2A"}}, "Blonde": {"set": {"Coat": "#C9A36A"}}}},
+    "GN_Raccoon_faceted_01": {"base": "Grey", "parts": {"Coat": "fur_grey", "Mask, feet and tail rings": "black", "Face": "paint_white"}, "presets": {"Pale": {"set": {"Coat": "#C4BEB0"}}, "Dark": {"set": {"Coat": "#55534F"}}}},
+    "GN_Opossum_faceted_01": {"base": "Grey", "parts": {"Coat": "grey_cat", "Face": "paint_white", "Legs": "alien_dark", "Nose, feet and tail": "pink"}, "presets": {"Pale": {"set": {"Coat": "#C9C6BE"}}, "Dark": {"set": {"Coat": "#4A4A4E"}}}},
+    "GN_Skunk_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Stripes, blaze and tail": "paint_white"}, "presets": {"Brown": {"set": {"Coat": "#5A3A28"}}, "Pale": {"set": {"Coat": "#9A8A72"}}}},
 }
 
 # nature: rocks, cave and ice (the colour table of docs/assets/briefs/nature.md)

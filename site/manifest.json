@@ -4273,6 +4273,8 @@
     "bear",
     "big",
     "black",
+    "blonde",
+    "cinnamon",
     "mountain",
     "quadruped",
     "wild",
@@ -4280,11 +4282,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 736,
+   "triangles": 1912,
    "size": [
-    0.653,
-    0.989,
-    1.928
+    0.591,
+    0.958,
+    1.584
    ],
    "glb": "models/GN_Bear_faceted_01.glb",
    "thumb": "thumbs/GN_Bear_faceted_01.png",
@@ -4297,8 +4299,39 @@
    "paintable": [
     {
      "part": "Coat",
-     "swatch": 29,
-     "hex": "#1F1A17"
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Muzzle",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Ear linings",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Cinnamon",
+     "hex": "#8A4B2A",
+     "swap": {
+      "7": "#8A4B2A"
+     }
+    },
+    {
+     "name": "Blonde",
+     "hex": "#C9A36A",
+     "swap": {
+      "7": "#C9A36A"
+     }
     }
    ]
   },
@@ -4314,17 +4347,19 @@
     "quadruped",
     "rural",
     "stag",
+    "summer-red-brown",
     "tan",
     "wild",
+    "winter-grey-brown",
     "woodland"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1056,
+   "triangles": 1884,
    "size": [
-    0.361,
-    1.763,
-    1.76
+    0.393,
+    1.69,
+    1.419
    ],
    "glb": "models/GN_DeerBuck_faceted_01.glb",
    "thumb": "thumbs/GN_DeerBuck_faceted_01.png",
@@ -4368,9 +4403,14 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Antlers",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     },
     {
      "part": "Belly, throat and muzzle",
@@ -4378,9 +4418,35 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Antlers",
-     "swatch": 17,
-     "hex": "#E8DDBE"
+     "part": "Face and ear markings",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Summer red-brown",
+     "hex": "#B0602E",
+     "swap": {
+      "35": "#B0602E"
+     }
+    },
+    {
+     "name": "Winter grey-brown",
+     "hex": "#8A7A66",
+     "swap": {
+      "35": "#8A7A66"
+     }
     }
    ]
   },
@@ -4394,17 +4460,19 @@
     "doe",
     "quadruped",
     "rural",
+    "summer-red-brown",
     "tan",
     "wild",
+    "winter-grey-brown",
     "woodland"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 1652,
    "size": [
-    0.316,
-    1.425,
-    1.678
+    0.349,
+    1.364,
+    1.365
    ],
    "glb": "models/GN_DeerDoe_faceted_01.glb",
    "thumb": "thumbs/GN_DeerDoe_faceted_01.png",
@@ -4419,7 +4487,7 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
      "hex": "#C49A5E"
     },
@@ -4427,6 +4495,37 @@
      "part": "Belly, throat and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
+    },
+    {
+     "part": "Face and ear markings",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Summer red-brown",
+     "hex": "#B0602E",
+     "swap": {
+      "35": "#B0602E"
+     }
+    },
+    {
+     "name": "Winter grey-brown",
+     "hex": "#8A7A66",
+     "swap": {
+      "35": "#8A7A66"
+     }
     }
    ]
   },
@@ -4442,18 +4541,20 @@
     "rural",
     "small",
     "spotted",
+    "summer-red-brown",
     "tan",
     "wild",
+    "winter-grey-brown",
     "woodland",
     "young"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 2100,
    "size": [
-    0.193,
-    0.869,
-    1.023
+    0.231,
+    0.927,
+    0.695
    ],
    "glb": "models/GN_DeerFawn_faceted_01.glb",
    "thumb": "thumbs/GN_DeerFawn_faceted_01.png",
@@ -4468,9 +4569,14 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Spots and tail",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
      "part": "Belly, throat and muzzle",
@@ -4478,9 +4584,35 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Spots and tail",
-     "swatch": 6,
-     "hex": "#E6E2D6"
+     "part": "Face and ear markings",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Summer red-brown",
+     "hex": "#B0602E",
+     "swap": {
+      "35": "#B0602E"
+     }
+    },
+    {
+     "name": "Winter grey-brown",
+     "hex": "#8A7A66",
+     "swap": {
+      "35": "#8A7A66"
+     }
     }
    ]
   },
@@ -4538,8 +4670,10 @@
    "type": "animals/wild/opossum",
    "tags": [
     "animal",
+    "dark",
     "grey",
     "opossum",
+    "pale",
     "pink",
     "possum",
     "quadruped",
@@ -4550,11 +4684,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 752,
+   "triangles": 1880,
    "size": [
-    0.136,
-    0.214,
-    0.696
+    0.15,
+    0.226,
+    0.749
    ],
    "glb": "models/GN_Opossum_faceted_01.glb",
    "thumb": "thumbs/GN_Opossum_faceted_01.png",
@@ -4566,7 +4700,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 37,
      "hex": "#7C8088"
     },
@@ -4576,9 +4710,35 @@
      "hex": "#E6E2D6"
     },
     {
+     "part": "Legs",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
      "part": "Nose, feet and tail",
      "swatch": 16,
      "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#7C8088",
+     "swap": {}
+    },
+    {
+     "name": "Pale",
+     "hex": "#C9C6BE",
+     "swap": {
+      "37": "#C9C6BE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A4A4E",
+     "swap": {
+      "37": "#4A4A4E"
+     }
     }
    ]
   },
@@ -4588,8 +4748,10 @@
    "type": "animals/wild/raccoon",
    "tags": [
     "animal",
+    "dark",
     "grey",
     "mask",
+    "pale",
     "quadruped",
     "raccoon",
     "ringed-tail",
@@ -4599,11 +4761,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 732,
+   "triangles": 1992,
    "size": [
-    0.216,
-    0.313,
-    0.803
+    0.234,
+    0.308,
+    0.822
    ],
    "glb": "models/GN_Raccoon_faceted_01.glb",
    "thumb": "thumbs/GN_Raccoon_faceted_01.png",
@@ -4615,7 +4777,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 19,
      "hex": "#8C8C88"
     },
@@ -4623,6 +4785,32 @@
      "part": "Mask, feet and tail rings",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Face",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8C8C88",
+     "swap": {}
+    },
+    {
+     "name": "Pale",
+     "hex": "#C4BEB0",
+     "swap": {
+      "19": "#C4BEB0"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#55534F",
+     "swap": {
+      "19": "#55534F"
+     }
     }
    ]
   },
@@ -4633,6 +4821,8 @@
    "tags": [
     "animal",
     "black",
+    "brown",
+    "pale",
     "quadruped",
     "skunk",
     "striped",
@@ -4643,11 +4833,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 744,
+   "triangles": 1304,
    "size": [
-    0.16,
-    0.384,
-    0.621
+    0.161,
+    0.439,
+    0.528
    ],
    "glb": "models/GN_Skunk_faceted_01.glb",
    "thumb": "thumbs/GN_Skunk_faceted_01.png",
@@ -4659,7 +4849,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -4667,6 +4857,27 @@
      "part": "Stripes, blaze and tail",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#5A3A28",
+     "swap": {
+      "7": "#5A3A28"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#9A8A72",
+     "swap": {
+      "7": "#9A8A72"
+     }
     }
    ]
   },

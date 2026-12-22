@@ -295,10 +295,12 @@ def build(sp, style="smooth", rig_name=None):
     rig = quadruped_rig.build(rig_name or f"{name}_Rig", skeleton(sp), coll)
     rig["paw_limit"] = quadruped_rig.paw_limit(sp["name"])
     rig["stride_share"] = quadruped_rig.stride_share(sp["name"])           # read by quadruped_walk.py
+    rig["walk_drop"] = quadruped_rig.walk_drop(sp["name"])
     rig["idle_trunk"] = quadruped_rig.idle_trunk(sp["name"])
     rig["tail_swing"], rig["tail_lift"] = quadruped_rig.tail_carry(sp["name"])          # the same
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
     rig["even_walk"] = int(sp.get("even_walk", False))               # the same
+    rig["flat_paw"] = int(sp.get("flat_paw", False))                 # the same
     parts, options = [], []
     ctx = Context(name, coll, rig, st, parts, options)
 

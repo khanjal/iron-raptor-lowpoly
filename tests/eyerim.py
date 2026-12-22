@@ -1,4 +1,4 @@
-"""How wide the dark rim round a coloured iris shows, seen as the eye looks: from each point of the iris' outline outwards until something not dark is in front."""
+"""How wide the rim round an iris shows, seen as the eye looks: from each point of the iris' outline outwards until something not of the rim's colour is in front."""
 import math
 import statistics
 from pathlib import Path
@@ -63,7 +63,7 @@ class _Eye:
         reach = max(math.hypot(*q) for q in flat) + FAR
         self.around = [(t, ink) for t, ink in around if min(math.dist(p, self.at) for p in t) < reach]
 
-    def dark_at(self, x, y):
+    def rim_at(self, x, y):
         origin = [self.at[k] + self.side[k] * x + self.up[k] * y + self.normal[k] * 0.05 for k in range(3)]
         back = [-v for v in self.normal]
         hits = [(h, ink) for t, ink in self.around if (h := glbrig.hit(origin, back, t)) is not None]
@@ -81,19 +81,20 @@ class _Eye:
                 if y > 0 and not above:
                     continue
                 wide = 0
-                while wide * STEP < WIDE and self.dark_at(x + nx * (wide + 0.5) * STEP, y + ny * (wide + 0.5) * STEP):
+                while wide * STEP < WIDE and self.rim_at(x + nx * (wide + 0.5) * STEP, y + ny * (wide + 0.5) * STEP):
                     wide += 1
                 out.append(wide * STEP)
         return out
 
 
-def rims(name, iris, above=True):
-    """{side: [rim widths round the outline]} for the two eyes of an animal whose iris is that palette colour. above=False leaves out the half under an eyelid."""
+def rims(name, iris, above=True, rim=("rubber", "black")):
+    """{side: [rim widths round the outline]} for the two eyes of an animal whose iris is that palette colour. above=False leaves out the half under an eyelid;
+    rim: the colours that count as the rim."""
     path = Path(path_of(name))
     names = [n for n, _ in paints.palette_entries()]
     skin = Skin(path)
     triangles = [([skin.vertices[i][0] for i in t], names[sw], skin.bone_of(skin.vertices[t[0]])) for t, sw in zip(skin.triangles, swatches(path))]
-    head = [(t, colour in ("rubber", "black")) for t, colour, bone in triangles if bone == "Head"]
+    head = [(t, colour in rim) for t, colour, bone in triangles if bone == "Head"]
     points = [p for t, _ in head for p in t]
     middle = [sum(p[k] for p in points) / len(points) for k in range(3)]
     out = {}
