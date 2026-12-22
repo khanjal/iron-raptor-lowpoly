@@ -6,7 +6,7 @@ Rows run along x and end flat, so that the next one carries straight on.
 """
 
 import sys
-from math import cos, pi, sin
+from math import cos, pi
 from pathlib import Path
 from random import Random
 
@@ -28,27 +28,72 @@ PIECES, piece = lib.registry()
 
 # ---- cabbage -------------------------------------------------------------------------------------------------------------------------
 
-def cabbage_head(p, at, radius, rng):
-    """The tight ball: two six-sided rings between a flat foot and a flat crown."""
+# a head's outline from foot to crown: (share of its radius, height in radii); above the last ring it closes to a point
+ROUND = ((0.6, 0.0), (0.96, 0.4), (1.0, 0.95), (0.7, 1.5))
+CROWN = 1.72
+
+
+def head_radius(z):
+    """The share of the radius a round head has at the height `z` (in radii)."""
+    levels = (*ROUND, (0.0, CROWN))
+    for (a, low), (b, high) in zip(levels, levels[1:]):
+        if z <= high:
+            return a + (b - a) * (z - low) / (high - low)
+    return 0.0
+
+
+def cabbage_head(p, at, radius, rng, sides, profile):
+    """The tight ball, round and closed."""
     turn = rng.uniform(0, pi)
-    rings = []
-    for share, z in ((0.82, 0.02), (1.0, 0.55), (0.55, 1.35)):
-        rings.append([at + bearing(turn + pi * k / 3) * radius * share * rng.uniform(0.9, 1.1) + UP * radius * z for k in range(6)])
-    nat.Shell().loft(rings, HEAD).commit(p, top=HEART, up=0.8)
+    shell = nat.Shell()
+    rings = [[shell.vert(at + bearing(turn + 2 * pi * k / sides) * radius * share * rng.uniform(0.95, 1.05) + UP * radius * z)
+              for k in range(sides)] for share, z in profile]
+    crown = shell.vert(at + UP * radius * CROWN)
+    for low, high in zip(rings, rings[1:]):
+        for k in range(sides):
+            m = (k + 1) % sides
+            shell.face((low[k], low[m], high[m], high[k]), HEAD)
+    for k in range(sides):
+        shell.face((rings[-1][k], rings[-1][(k + 1) % sides], crown), HEAD)
+    shell.face(rings[0][::-1], HEAD)
+    shell.commit(p)
+
+
+def wrapper(p, at, radius, angle):
+    """A leaf wrapping from the side of a head over its crown: hugging it, with pale edges."""
+    def point(turn, z, lift):
+        r = radius * head_radius(z) + lift
+        return at + bearing(angle + turn) * r + UP * (radius * z + lift * (z > 1.2))
+
+    shell = nat.Shell()
+    rim = [shell.vert(point(t, z, 0.012)) for t, z in ((0.0, 0.3), (0.75, 0.8), (0.7, 1.35), (0.0, 1.68), (-0.7, 1.35), (-0.75, 0.8))]
+    mid = [shell.vert(point(0.0, z, 0.024)) for z in (0.8, 1.35)]
+    back = shell.vert(point(0.0, 1.0, -0.012))
+    low, high = mid
+    for face, colour in (((rim[0], rim[1], low), HEART), ((rim[1], rim[2], low), HEART), ((low, rim[2], high), HEAD),
+                         ((rim[2], rim[3], high), HEART), ((rim[3], rim[4], high), HEART), ((high, rim[4], low), HEAD),
+                         ((rim[4], rim[5], low), HEART), ((rim[5], rim[0], low), HEART)):
+        shell.face(face, colour)
+    for k in range(6):
+        shell.face((rim[(k + 1) % 6], rim[k], back), HEAD)
+    shell.commit(p)
 
 
 def cabbage(p, x, y, rng, leaves=7, full=True):
-    """A head in a cup of broad outer leaves."""
+    """A round head with leaves wrapping over it, in a cup of broad outer leaves."""
     base = Vector((x, y, kit.FOOT))
-    cabbage_head(p, base + UP * 0.02, rng.uniform(0.135, 0.155), rng)
+    radius = rng.uniform(0.118, 0.132)
+    cabbage_head(p, base + UP * 0.02, radius, rng, 8 if full else 6, ROUND if full else (ROUND[0], ROUND[2], ROUND[3]))
     turn = rng.uniform(0, 2 * pi)
+    if full:
+        for k in range(3):
+            wrapper(p, base + UP * 0.02, radius, turn + 2 * pi * k / 3 + rng.uniform(-0.2, 0.2))
+    else:
+        kit.tip(p, base + bearing(turn) * radius * 0.9 + UP * radius * 1.1, base + UP * (radius * CROWN + 0.035), 0.11, HEART, cup=0.3)
     for k in range(leaves):
-        angle = turn + 2 * pi * k / leaves + rng.uniform(-0.2, 0.2)
-        reach = rng.uniform(0.21, 0.26)
-        if full:
-            kit.blade(p, base, angle, reach, 0.22, 0.09 + 0.02 * (k % 2), -0.04, OUTER)
-        else:
-            kit.tip(p, base, base + bearing(angle) * reach + UP * 0.13, 0.2, OUTER)
+        angle = turn + 0.5 + 2 * pi * k / leaves + rng.uniform(-0.2, 0.2)
+        reach = rng.uniform(0.2, 0.245)
+        kit.tip(p, base, base + bearing(angle) * reach + UP * rng.uniform(0.15, 0.19), 0.21, OUTER, cup=-0.3)
 
 
 # ---- lettuce -------------------------------------------------------------------------------------------------------------------------
@@ -156,7 +201,7 @@ def cabbage_one():
 
 @piece("CabbageRow_01")
 def cabbage_row():
-    return row("NT_CabbageRow_01", 5102, cabbage, 4, 2.0, leaves=8)
+    return row("NT_CabbageRow_01", 5102, cabbage, 4, 2.0, leaves=7)
 
 
 @piece("CabbageField_01")

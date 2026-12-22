@@ -91,13 +91,13 @@ shared in `farm_garden_kit.py`). Repeating strips run along x, end flat at half 
 
 | Model | Parts | Size (m) | Triangles at most |
 | --- | --- | --- | --- |
-| Cabbage_01, CabbageRow_01, CabbageField_01 | six-sided head in a cup of broad outer leaves; soil mound or ridge | plant 0.45 wide; rows 2 and 4 long | 600, 600, 500 |
+| Cabbage_01, CabbageRow_01, CabbageField_01 | round closed head (six-sided in the field row), pale-edged leaves wrapping over it, cupped outer leaves; soil mound or ridge | plant 0.45 wide; rows 2 and 4 long | 600, 600, 500 |
 | Lettuce_01, LettuceRow_01, LettuceField_01 | frilled outer ring, upright inner ring, pale heart (field: outer ring and heart) | 0.4 wide | 600, 600, 500 |
 | CarrotTop_01, CarrotRow_01, CarrotField_01 | orange shoulder, feathery fronds with leaflets (field: fronds only) | 0.36 high | 600, 600, 500 |
 | PumpkinVine_01, PumpkinRow_01, PumpkinPatch_01 | ribbed pumpkins with stalks, trailing stem, broad leaves; patch on a 4 x 2 m bed | pumpkins 0.2 to 0.45 | 600 |
-| Tomato_01, TomatoRow_01 | stake, single folded leaves from the ground up, red fruit at leaf ends | 1.66 high, row 2 | 600 |
-| Beans_01, BeanRow_01 | pole, leaves, hanging pods; row with a top rail | 1.8 high, row 2 | 600 |
-| CoverGrass_01, _02 | uncut hay; meadow grass: broad blades and seed heads | 1.25 high, 1.3 wide | 200 |
+| Tomato_01, TomatoRow_01 | stake, single folded leaves from the ground up, trusses of 3 to 5 red, orange and green fruit at several heights all round | 1.66 high, row 2 | 600 |
+| Beans_01, BeanRow_01 | pole, leaves, bunches of pale hanging pods; row with a top rail | 1.8 high, row 2 | 600 |
+| CoverGrass_01, _02 | uncut hay; meadow grass: blades each from its own spot, a ragged skirt of short ones, seed heads | 1.25 high, 1.3 wide | 200 |
 | CoverWeeds_01, _02 | broad upright leaves and docks, seed stems | 1.25 high, 1.1 to 1.3 wide | 200 |
 | CoverBracken_01, _02 | stems with notched triangular fronds, leaves at the foot | 1.2 to 1.25 high | 200 |
 | FlowerBed_01 | soil ridge, 14 plants: two broad leaves, an upright leaf, a four-petal bloom; three color mixes | 2.0 x 0.5, 0.4 to 0.6 high | 300 |
@@ -133,9 +133,9 @@ moves. The gnome is our own design.
 
 | id | parts | size (m) | triangles |
 |---|---|---|---|
-| NT_Rose_01 | bulging form, leaves, 18 blooms | 1.2 across, 1.2 high | 725 |
-| NT_Hydrangea_01 | bulging form, leaves, 11 mopheads | 1.45 x 1.4, 1.1 high | 812 |
-| NT_Sunflower_01 | soil heap, stalk, leaves, head | 2.0 high | 184 |
+| NT_Rose_01 | arching canes, leaves, blooms at the tips and below, open at the foot | 1.0 across, 1.35 high | 760 |
+| NT_Hydrangea_01 | arching canes, broad leaves, 10 domed heads, open at the foot | 1.5 across, 1.05 high | 840 |
+| NT_Sunflower_01 | soil heap, thick stalk, heart-shaped leaves in turn, head tipped forward | 2.0 high | 184 |
 | NT_SunflowerClump_01 | the same, seven stalks | 1.2 across, 2.0 high | 1120 |
 | GT_RaisedBed_01 / Planted | posts, two courses of boards, soil, plants | 2.0 x 1.0, 0.42 high | 156 / 436 |
 | GT_SoilStrip_01 | bed and three furrow ridges, repeats along x | 2.0 x 0.8 | 48 |

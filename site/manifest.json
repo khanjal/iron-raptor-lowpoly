@@ -56118,12 +56118,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pedestal and bowl",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Water blue",
+     "part": "Bath water",
      "swatch": 132,
      "hex": "#8CC8E8"
     }
@@ -56255,22 +56255,22 @@
    "interactions": "models/GT_ColdFrame_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Soil bed",
      "swatch": 9,
      "hex": "#7A5C3E"
     },
     {
-     "part": "Wood grey",
+     "part": "Box boards",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Paint white",
+     "part": "Lid frame",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Corn green",
+     "part": "Seedlings",
      "swatch": 48,
      "hex": "#6E9A3E"
     }
@@ -56321,7 +56321,7 @@
      "hex": "#D9A441"
     },
     {
-     "part": "Trousers",
+     "part": "Pants",
      "swatch": 20,
      "hex": "#2B3A55"
     },
@@ -56388,27 +56388,27 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Side boards",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Dirt",
+     "part": "Soil bed",
      "swatch": 9,
      "hex": "#7A5C3E"
     },
     {
-     "part": "Corn green",
+     "part": "Front plants",
      "swatch": 48,
      "hex": "#6E9A3E"
     },
     {
-     "part": "Wood dark",
+     "part": "Corner posts",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Leaf dark",
+     "part": "Back plants",
      "swatch": 50,
      "hex": "#4F7A32"
     }
@@ -56448,17 +56448,17 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Side boards",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Dirt",
+     "part": "Soil bed",
      "swatch": 9,
      "hex": "#7A5C3E"
     },
     {
-     "part": "Wood dark",
+     "part": "Corner posts",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -72138,11 +72138,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 600,
+   "triangles": 580,
    "size": [
-    2.444,
-    1.8,
-    0.867
+    2.647,
+    1.811,
+    1.047
    ],
    "glb": "models/NT_BeanRow_01.glb",
    "thumb": "thumbs/NT_BeanRow_01.png",
@@ -72154,8 +72154,8 @@
    "paintable": [
     {
      "part": "Pods",
-     "swatch": 116,
-     "hex": "#8FBF3A"
+     "swatch": 112,
+     "hex": "#E2EDA0"
     },
     {
      "part": "Stakes",
@@ -72181,14 +72181,14 @@
    "paints": [
     {
      "name": "Green",
-     "hex": "#8FBF3A",
+     "hex": "#E2EDA0",
      "swap": {}
     },
     {
      "name": "Yellow",
      "hex": "#F0CE3C",
      "swap": {
-      "116": "#F0CE3C",
+      "112": "#F0CE3C",
       "0": "#C9A06A",
       "50": "#4F7A32",
       "48": "#6E9A3E",
@@ -72199,7 +72199,7 @@
      "name": "Purple",
      "hex": "#5A2E6B",
      "swap": {
-      "116": "#5A2E6B",
+      "112": "#5A2E6B",
       "0": "#C9A06A",
       "50": "#4F7A32",
       "48": "#6E9A3E",
@@ -72231,11 +72231,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 484,
+   "triangles": 544,
    "size": [
     0.897,
     1.8,
-    0.885
+    0.882
    ],
    "glb": "models/NT_Beans_01.glb",
    "thumb": "thumbs/NT_Beans_01.png",
@@ -72247,8 +72247,8 @@
    "paintable": [
     {
      "part": "Pods",
-     "swatch": 116,
-     "hex": "#8FBF3A"
+     "swatch": 112,
+     "hex": "#E2EDA0"
     },
     {
      "part": "Stakes",
@@ -72274,14 +72274,14 @@
    "paints": [
     {
      "name": "Green",
-     "hex": "#8FBF3A",
+     "hex": "#E2EDA0",
      "swap": {}
     },
     {
      "name": "Yellow",
      "hex": "#F0CE3C",
      "swap": {
-      "116": "#F0CE3C",
+      "112": "#F0CE3C",
       "0": "#C9A06A",
       "50": "#4F7A32",
       "48": "#6E9A3E",
@@ -72292,7 +72292,7 @@
      "name": "Purple",
      "hex": "#5A2E6B",
      "swap": {
-      "116": "#5A2E6B",
+      "112": "#5A2E6B",
       "0": "#C9A06A",
       "50": "#4F7A32",
       "48": "#6E9A3E",
@@ -72324,11 +72324,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 428,
+   "triangles": 476,
    "size": [
     4.0,
-    0.255,
-    0.492
+    0.291,
+    0.463
    ],
    "glb": "models/NT_CabbageField_01.glb",
    "thumb": "thumbs/NT_CabbageField_01.png",
@@ -72411,11 +72411,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 332,
+   "triangles": 540,
    "size": [
     2.0,
-    0.251,
-    0.504
+    0.283,
+    0.449
    ],
    "glb": "models/NT_CabbageRow_01.glb",
    "thumb": "thumbs/NT_CabbageRow_01.png",
@@ -72496,11 +72496,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 102,
+   "triangles": 160,
    "size": [
-    0.425,
-    0.247,
-    0.464
+    0.422,
+    0.273,
+    0.433
    ],
    "glb": "models/NT_Cabbage_01.glb",
    "thumb": "thumbs/NT_Cabbage_01.png",
@@ -73936,9 +73936,9 @@
    "interactive": false,
    "triangles": 1120,
    "size": [
-    1.195,
-    1.963,
-    1.129
+    1.22,
+    1.977,
+    1.117
    ],
    "glb": "models/NT_SunflowerClump_01.glb",
    "thumb": "thumbs/NT_SunflowerClump_01.png",
@@ -74038,9 +74038,9 @@
    "interactive": false,
    "triangles": 184,
    "size": [
-    0.633,
-    1.993,
-    0.676
+    0.574,
+    2.006,
+    0.595
    ],
    "glb": "models/NT_Sunflower_01.glb",
    "thumb": "thumbs/NT_Sunflower_01.png",
@@ -74139,11 +74139,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 588,
+   "triangles": 572,
    "size": [
-    2.322,
+    2.403,
     1.66,
-    0.898
+    1.008
    ],
    "glb": "models/NT_TomatoRow_01.glb",
    "thumb": "thumbs/NT_TomatoRow_01.png",
@@ -74232,11 +74232,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 420,
+   "triangles": 500,
    "size": [
-    0.849,
+    0.826,
     1.66,
-    0.92
+    0.863
    ],
    "glb": "models/NT_Tomato_01.glb",
    "thumb": "thumbs/NT_Tomato_01.png",
@@ -89579,9 +89579,9 @@
    "interactive": false,
    "triangles": 200,
    "size": [
-    1.141,
-    1.25,
-    1.091
+    1.167,
+    1.245,
+    1.03
    ],
    "glb": "models/NT_CoverGrass_01.glb",
    "thumb": "thumbs/NT_CoverGrass_01.png",
@@ -89656,9 +89656,9 @@
    "interactive": false,
    "triangles": 200,
    "size": [
-    1.079,
-    1.228,
-    1.103
+    1.149,
+    1.235,
+    1.142
    ],
    "glb": "models/NT_CoverGrass_02.glb",
    "thumb": "thumbs/NT_CoverGrass_02.png",
@@ -90120,11 +90120,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 812,
+   "triangles": 840,
    "size": [
-    1.451,
-    1.13,
-    1.434
+    1.483,
+    1.043,
+    1.595
    ],
    "glb": "models/NT_Hydrangea_01.glb",
    "thumb": "thumbs/NT_Hydrangea_01.png",
@@ -90231,11 +90231,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 725,
+   "triangles": 760,
    "size": [
-    1.171,
-    1.171,
-    1.196
+    0.829,
+    1.35,
+    0.961
    ],
    "glb": "models/NT_Rose_01.glb",
    "thumb": "thumbs/NT_Rose_01.png",

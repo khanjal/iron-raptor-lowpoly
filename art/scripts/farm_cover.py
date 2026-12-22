@@ -5,7 +5,7 @@ Sizes and parts are in docs/assets/briefs/farm-extras.md. One mesh each, closed 
 """
 
 import sys
-from math import cos, pi, sin
+from math import pi
 from pathlib import Path
 from random import Random
 
@@ -45,17 +45,32 @@ def sheaf(p, root, angle, height, width, lean, colour):
     shell.commit(p)
 
 
+def waisted(p, root, angle, shape, colour):
+    """One grass blade from a point on the ground, broadest part of the way up: four triangles. `shape` is (height, width, lean,
+    the share of the height at which it is broadest)."""
+    height, width, lean, waist = shape
+    root = Vector(root)
+    out, side = bearing(angle), bearing(angle + pi / 2) * width / 2
+    middle = root + out * lean * waist * 0.6 + UP * height * waist
+    shell = nat.Shell()
+    r, a, b, t = (shell.vert(q) for q in (root, middle - side, middle + side + out * width * 0.18, root + out * lean + UP * height))
+    for face in ((r, a, b), (t, b, a), (r, t, a), (r, b, t)):
+        shell.face(face, colour)
+    shell.commit(p)
+
+
 def grass_clump(p, seed, colours, radius, tall):
-    """Broad upright blades packed in the middle, arching ones round them and three seed heads over the top."""
+    """Tufts of two blades, each from its own spot on the ground, with short blades round the foot and three seed heads."""
     rng = Random(seed)
-    for k in range(32):
-        at, angle = ring_spot(k, 32, radius * 0.66, rng)
-        sheaf(p, at, angle + rng.uniform(-0.5, 0.5), tall * rng.uniform(0.86, 1.0), rng.uniform(0.24, 0.3),
-              rng.uniform(0.02, 0.14), colours[k % len(colours)])
-    for k in range(6):
-        at, angle = ring_spot(k, 6, radius * 0.55, rng)
-        kit.blade(p, at, angle, rng.uniform(0.3, 0.4), 0.14, tall * rng.uniform(0.62, 0.8), rng.uniform(0.1, 0.3),
-                  colours[(k + 1) % len(colours)])
+    spots = [ring_spot(k, 14, radius * 0.74, rng) for k in range(14)]
+    for k in range(28):
+        at, angle = spots[k // 2]
+        shape = (tall * rng.uniform(0.84, 1.0), rng.uniform(0.28, 0.35), rng.uniform(0.02, 0.16), rng.uniform(0.2, 0.42))
+        waisted(p, at, angle + pi / 2 * (k % 2) + rng.uniform(-0.6, 0.6), shape, colours[k % len(colours)])
+    for k in range(13):
+        at, angle = spots[13 - k]
+        shape = (tall * rng.uniform(0.24, 0.52), rng.uniform(0.22, 0.3), rng.uniform(0.08, 0.22), rng.uniform(0.25, 0.45))
+        waisted(p, at, angle + rng.uniform(-1.2, 1.2), shape, colours[(k + 1) % len(colours)])
     for k in range(3):
         at, angle = ring_spot(k, 3, radius * 0.6, rng)
         low = at + bearing(angle) * 0.08 + UP * tall * rng.uniform(0.82, 0.86)

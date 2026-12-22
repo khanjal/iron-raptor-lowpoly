@@ -2606,5 +2606,27 @@
   "office_grey": "Crater rims",
   "porcelain": "Tycho and its rays",
   "rock": "Crater floors"
+ },
+ "GT_BirdBath_01": {
+  "$main": "Pedestal and bowl",
+  "water_blue": "Bath water"
+ },
+ "GT_ColdFrame_01": {
+  "$main": "Soil bed",
+  "wood_grey": "Box boards",
+  "paint_white": "Lid frame",
+  "corn_green": "Seedlings"
+ },
+ "GT_RaisedBed_01": {
+  "$main": "Side boards",
+  "dirt": "Soil bed",
+  "wood_dark": "Corner posts"
+ },
+ "GT_RaisedBedPlanted_01": {
+  "$main": "Side boards",
+  "dirt": "Soil bed",
+  "wood_dark": "Corner posts",
+  "corn_green": "Front plants",
+  "leaf_dark": "Back plants"
  }
 }

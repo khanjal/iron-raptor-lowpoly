@@ -26,7 +26,7 @@ MODELS = {
 FRAME = "GT_ColdFrame_01"
 # the yard set (farm_blooms.py, farm_yard.py): most triangles and height
 YARD = {
-    "NT_Rose_01": (800, 1.2), "NT_Hydrangea_01": (850, 1.13), "NT_Sunflower_01": (200, 2.0), "NT_SunflowerClump_01": (1200, 1.97),
+    "NT_Rose_01": (800, 1.35), "NT_Hydrangea_01": (850, 1.04), "NT_Sunflower_01": (200, 2.0), "NT_SunflowerClump_01": (1200, 1.98),
     "GT_RaisedBed_01": (200, 0.42), "GT_RaisedBedPlanted_01": (500, 0.51), "GT_SoilStrip_01": (60, 0.09),
     "GT_TrellisClematis_01": (1250, 1.9), "GT_TrellisRose_01": (1250, 1.91), "GT_BirdBath_01": (300, 0.75),
     "GT_BirdHouse_01": (150, 1.82), "GT_GardenArch_01": (400, 2.27), FRAME: (320, 0.46), "GT_Gnome_01": (650, 0.68),

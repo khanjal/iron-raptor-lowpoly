@@ -189,7 +189,7 @@ _PUMPKIN = (("Pumpkins", "food_orange", "egg_white", "banana_green"), ("Leaves",
 _STAKED = ((_STAKES, "wood_light", "wood_light", "wood_light"), ("Shaded leaves", "leaf_dark", "leaf_dark", "leaf_dark"),
            ("Leaves", "corn_green", "corn_green", "corn_green"), _BED)
 _TOMATOES = (("Tomatoes", "berry_red", "apple_green", "paint_yellow"), *_STAKED)
-_BEAN_PODS = (("Pods", "apple_green", "banana_yellow", "grape_purple"), *_STAKED)
+_BEAN_PODS = (("Pods", "lettuce_heart", "banana_yellow", "grape_purple"), *_STAKED)
 
 
 def _crop(table, base, *names):
@@ -288,7 +288,7 @@ _PAINTS_YARD = {
     "GT_TrellisRose_01": _paint("Pink", {"Flowers": "fabric_pink", **_TRELLIS},
                                 Red_flowers={"Flowers": "berry_red"}, Yellow_flowers={"Flowers": "paint_yellow"},
                                 Autumn_leaves={"Leaves": "golden", "Shaded leaves": "rust"}),
-    "GT_Gnome_01": _paint("Teal hat", {"Hat": "tile_green", "Smock": "golden", "Trousers": "navy", "Beard": "paint_white"},
+    "GT_Gnome_01": _paint("Teal hat", {"Hat": "tile_green", "Smock": "golden", "Pants": "navy", "Beard": "paint_white"},
                           Red_hat={"Hat": "cloth_red", "Smock": "fabric_blue"}, Green_smock={"Smock": "book_green", "Hat": "barn_red"}),
     "GT_BirdHouse_01": _paint("Blue", {"House": "tile_blue", "Roof": "barn_red", "Post": "wood_dark"},
                               Yellow_house={"House": "paint_yellow", "Roof": "book_green"}, White_house={"House": "paint_white"}),
