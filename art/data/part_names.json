@@ -547,18 +547,19 @@
  },
  "GN_CatKitten_faceted_01": {
   "tan": "Stripes",
-  "paint_white": "Chest, belly, socks and muzzle",
-  "paint_yellow": "Eyes"
+  "paint_white": "Chest, belly, socks and muzzle"
  },
  "GN_DogRetriever_faceted_01": {
-  "$main": "Coat"
+  "cream": "Chest and muzzle",
+  "tan": "Ears"
  },
  "GN_DogDachshund_faceted_01": {
-  "$main": "Coat"
+  "copper": "Tan points"
  },
  "GN_DogBeagle_faceted_01": {
   "paint_white": "White markings",
-  "black": "Saddle"
+  "black": "Saddle",
+  "brown_coat": "Ears"
  },
  "GN_DogBulldog_faceted_01": {
   "tan": "Patches and ears"
@@ -571,7 +572,7 @@
   "dark_brown": "Patches and ears"
  },
  "GN_Pig_faceted_01": {
-  "$main": "Skin"
+  "dark_brown": "Hooves"
  },
  "GN_Bear_faceted_01": {
   "$main": "Coat"
@@ -589,7 +590,7 @@
  },
  "GN_Fox_faceted_01": {
   "paint_white": "Chest, cheeks and tail tip",
-  "black": "Stockings, ear tips and nose"
+  "black": "Stockings and ear tips"
  },
  "GN_Opossum_faceted_01": {
   "paint_white": "Face",
@@ -1878,6 +1879,37 @@
   "berry_red": "Tomato",
   "cheese_cut": "Cheese"
  },
+ "GN_Cow_faceted_01": {
+  "black": "Patches, head and tail tip",
+  "pink": "Muzzle and udder",
+  "dark_brown": "Hooves"
+ },
+ "GN_Horse_faceted_01": {
+  "black": "Mane, tail and legs",
+  "dark_brown": "Hooves"
+ },
+ "GN_DogCollie_faceted_01": {
+  "$main": "Collar, chest and paws",
+  "black": "Coat"
+ },
+ "GN_Sheep_faceted_01": {
+  "black": "Face, ears and legs",
+  "dark_brown": "Hooves"
+ },
+ "GN_DogHusky_faceted_01": {
+  "grey_suit": "Coat"
+ },
+ "GN_Goat_faceted_01": {
+  "paint_white": "Sides, stripes, muzzle and beard",
+  "dark_brown": "Hooves",
+  "horn_cream": "Horns"
+ },
+ "NT_IceBlock_02": {
+  "$main": "Snow"
+ },
+ "NT_IceBlock_01": {
+  "$main": "Cloudy core"
+ },
  "NT_Pebbles_01": {
   "$main": "Brown pebbles",
   "stucco": "Buff pebbles",
@@ -1891,11 +1923,5 @@
   "stucco": "Buff stone",
   "shingle": "Slate stone",
   "hair_grey": "Weathered top"
- },
- "NT_IceBlock_01": {
-  "$main": "Cloudy core"
- },
- "NT_IceBlock_02": {
-  "$main": "Snow"
  }
 }

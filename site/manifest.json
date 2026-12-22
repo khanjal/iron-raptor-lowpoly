@@ -463,11 +463,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1040,
+   "triangles": 2108,
    "size": [
-    0.672,
-    1.49,
-    2.626
+    0.802,
+    1.547,
+    2.522
    ],
    "glb": "models/GN_Cow_faceted_01.glb",
    "thumb": "thumbs/GN_Cow_faceted_01.png",
@@ -484,12 +484,17 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
+     "part": "Patches, head and tail tip",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Pink",
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Muzzle and udder",
      "swatch": 16,
      "hex": "#EFB3AC"
     }
@@ -509,11 +514,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 888,
+   "triangles": 2036,
    "size": [
-    0.351,
-    1.186,
-    1.416
+    0.397,
+    1.214,
+    1.347
    ],
    "glb": "models/GN_Goat_faceted_01.glb",
    "thumb": "thumbs/GN_Goat_faceted_01.png",
@@ -530,12 +535,17 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Paint white",
+     "part": "Sides, stripes, muzzle and beard",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Horn cream",
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Horns",
      "swatch": 17,
      "hex": "#E8DDBE"
     }
@@ -598,11 +608,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 912,
+   "triangles": 1772,
    "size": [
-    0.54,
-    2.201,
-    2.596
+    0.617,
+    2.23,
+    2.691
    ],
    "glb": "models/GN_Horse_faceted_01.glb",
    "thumb": "thumbs/GN_Horse_faceted_01.png",
@@ -619,9 +629,14 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Black",
+     "part": "Mane, tail and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -639,11 +654,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 784,
+   "triangles": 1668,
    "size": [
-    0.6,
-    0.81,
-    1.861
+    0.627,
+    0.91,
+    1.818
    ],
    "glb": "models/GN_Pig_faceted_01.glb",
    "thumb": "thumbs/GN_Pig_faceted_01.png",
@@ -655,9 +670,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Skin",
+     "part": "Main",
      "swatch": 16,
      "hex": "#EFB3AC"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -676,11 +696,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 776,
+   "triangles": 1818,
    "size": [
-    0.44,
-    0.887,
-    1.306
+    0.576,
+    0.889,
+    1.297
    ],
    "glb": "models/GN_Sheep_faceted_01.glb",
    "thumb": "thumbs/GN_Sheep_faceted_01.png",
@@ -697,9 +717,14 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
+     "part": "Face, ears and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -1837,11 +1862,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2136,
    "size": [
-    0.16,
-    0.379,
-    0.605
+    0.164,
+    0.426,
+    0.7
    ],
    "glb": "models/GN_CatCalico_faceted_01.glb",
    "thumb": "thumbs/GN_CatCalico_faceted_01.png",
@@ -1890,11 +1915,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2686,
    "size": [
-    0.088,
-    0.219,
-    0.331
+    0.105,
+    0.228,
+    0.275
    ],
    "glb": "models/GN_CatKitten_faceted_01.glb",
    "thumb": "thumbs/GN_CatKitten_faceted_01.png",
@@ -1919,11 +1944,6 @@
      "part": "Stripes",
      "swatch": 35,
      "hex": "#C49A5E"
-    },
-    {
-     "part": "Eyes",
-     "swatch": 42,
-     "hex": "#E0B83A"
     }
    ]
   },
@@ -1943,11 +1963,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2144,
    "size": [
-    0.168,
-    0.398,
-    0.635
+    0.156,
+    0.471,
+    0.573
    ],
    "glb": "models/GN_CatSiamese_faceted_01.glb",
    "thumb": "thumbs/GN_CatSiamese_faceted_01.png",
@@ -1992,11 +2012,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2644,
    "size": [
-    0.16,
-    0.379,
-    0.605
+    0.164,
+    0.428,
+    0.554
    ],
    "glb": "models/GN_CatTabby_faceted_01.glb",
    "thumb": "thumbs/GN_CatTabby_faceted_01.png",
@@ -2084,11 +2104,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2136,
    "size": [
-    0.16,
-    0.379,
-    0.605
+    0.164,
+    0.426,
+    0.567
    ],
    "glb": "models/GN_CatTuxedo_faceted_01.glb",
    "thumb": "thumbs/GN_CatTuxedo_faceted_01.png",
@@ -2133,11 +2153,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1136,
+   "triangles": 2022,
    "size": [
-    0.179,
-    0.488,
-    0.758
+    0.211,
+    0.554,
+    0.706
    ],
    "glb": "models/GN_DogBeagle_faceted_01.glb",
    "thumb": "thumbs/GN_DogBeagle_faceted_01.png",
@@ -2164,6 +2184,11 @@
      "part": "Saddle",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Ears",
+     "swatch": 18,
+     "hex": "#7A4A2E"
     }
    ]
   },
@@ -2182,11 +2207,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1120,
+   "triangles": 2060,
    "size": [
-    0.296,
-    0.426,
-    0.641
+    0.324,
+    0.475,
+    0.615
    ],
    "glb": "models/GN_DogBulldog_faceted_01.glb",
    "thumb": "thumbs/GN_DogBulldog_faceted_01.png",
@@ -2226,11 +2251,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1164,
+   "triangles": 2094,
    "size": [
-    0.224,
-    0.726,
-    1.111
+    0.332,
+    0.759,
+    1.126
    ],
    "glb": "models/GN_DogCollie_faceted_01.glb",
    "thumb": "thumbs/GN_DogCollie_faceted_01.png",
@@ -2244,14 +2269,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 35,
-     "hex": "#C49A5E"
+     "part": "Collar, chest and paws",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
+     "part": "Coat",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Tan",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -2271,11 +2301,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1136,
+   "triangles": 2014,
    "size": [
-    0.127,
-    0.299,
-    0.751
+    0.146,
+    0.297,
+    0.756
    ],
    "glb": "models/GN_DogDachshund_faceted_01.glb",
    "thumb": "thumbs/GN_DogDachshund_faceted_01.png",
@@ -2289,9 +2319,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Coat",
+     "part": "Main",
      "swatch": 36,
      "hex": "#4A3322"
+    },
+    {
+     "part": "Tan points",
+     "swatch": 70,
+     "hex": "#B06A3B"
     }
    ]
   },
@@ -2310,11 +2345,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1164,
+   "triangles": 2306,
    "size": [
-    0.242,
-    0.736,
-    1.027
+    0.29,
+    0.78,
+    0.957
    ],
    "glb": "models/GN_DogHusky_faceted_01.glb",
    "thumb": "thumbs/GN_DogHusky_faceted_01.png",
@@ -2329,18 +2364,13 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 37,
-     "hex": "#7C8088"
-    },
-    {
-     "part": "Paint white",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Coat",
+     "swatch": 26,
+     "hex": "#5A5F66"
     }
    ]
   },
@@ -2359,11 +2389,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1136,
+   "triangles": 2022,
    "size": [
-    0.273,
-    0.707,
-    1.12
+    0.317,
+    0.742,
+    1.274
    ],
    "glb": "models/GN_DogRetriever_faceted_01.glb",
    "thumb": "thumbs/GN_DogRetriever_faceted_01.png",
@@ -2377,9 +2407,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Coat",
+     "part": "Main",
      "swatch": 34,
      "hex": "#D9A441"
+    },
+    {
+     "part": "Chest and muzzle",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Ears",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -2400,11 +2440,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1164,
+   "triangles": 2058,
    "size": [
-    0.261,
-    0.887,
-    1.226
+    0.313,
+    0.949,
+    1.231
    ],
    "glb": "models/GN_DogShepherd_faceted_01.glb",
    "thumb": "thumbs/GN_DogShepherd_faceted_01.png",
@@ -2447,11 +2487,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1120,
+   "triangles": 2014,
    "size": [
-    0.197,
-    0.639,
-    0.978
+    0.222,
+    0.702,
+    0.851
    ],
    "glb": "models/GN_DogStray_faceted_01.glb",
    "thumb": "thumbs/GN_DogStray_faceted_01.png",
@@ -2717,11 +2757,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 796,
+   "triangles": 2302,
    "size": [
-    0.194,
-    0.603,
-    1.255
+    0.198,
+    0.629,
+    1.007
    ],
    "glb": "models/GN_Fox_faceted_01.glb",
    "thumb": "thumbs/GN_Fox_faceted_01.png",
@@ -2743,7 +2783,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Stockings, ear tips and nose",
+     "part": "Stockings and ear tips",
      "swatch": 7,
      "hex": "#1B1B1E"
     }

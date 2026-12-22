@@ -1,4 +1,4 @@
-"""Functions whose nested conditional expressions became if-chains answer exactly as before: vehicles.wheel_role (which side a wheel is on) and species._horse_head (the horse's head colours)."""
+"""Functions whose nested conditional expressions became if-chains answer exactly as before: vehicles.wheel_role (which side a wheel is on) and pet_shapes.row_letters (the colour of each plane of an animal's coat)."""
 
 import sys
 import types
@@ -14,16 +14,11 @@ for _n in _stubs:
 sys.modules["mathutils"].Vector = lambda *a: a
 sys.modules["mathutils"].Matrix = sys.modules["mathutils"].Euler = object
 try:
-    import species
+    import pet_shapes
     import vehicles
 finally:
     for _n in _stubs:
         sys.modules.pop(_n, None)
-
-
-class Point:
-    def __init__(self, y):
-        self.y = y
 
 
 class Conditionals(unittest.TestCase):
@@ -35,9 +30,13 @@ class Conditionals(unittest.TestCase):
         self.assertEqual(vehicles.wheel_role(-0.9, -2.5), "Wheel@R@-2.5")
         self.assertEqual(vehicles.wheel_role(-0.05, 2.0), "Wheel@R@2.0")
 
-    def test_horse_head_is_black_only_on_the_muzzle(self):
-        for y, colour in ((0.0, "brown_coat"), (-1.26, "brown_coat"), (-1.2601, "brown_coat"), (-1.45, "brown_coat"), (-1.4501, "black"), (-2.0, "black")):
-            self.assertEqual(species._horse_head(Point(y), 0), colour, y)
+    def test_a_coat_row_gives_every_plane_a_letter(self):
+        self.assertEqual(pet_shapes.row_letters("A", 8), "A" * 8)
+        self.assertEqual(pet_shapes.row_letters("A", 6), "A" * 6)
+        self.assertEqual(pet_shapes.row_letters("ABCDEFGH", 8), "ABCDEFGH")
+        five = pet_shapes.row_letters("TUSLB", 8)                     # top, upper bevel, side, lower bevel, belly: the same on both sides
+        self.assertEqual(five, "USLBLSUT")
+        self.assertEqual(five[:7], five[6::-1])
 
 
 if __name__ == "__main__":
