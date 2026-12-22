@@ -726,9 +726,13 @@ marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game 
   behind a lamp is lit. The game has to honour it.
 - US ambulances run red, not red and blue: the ambulance has red lamps with a clear one in front and red, amber, red at the back.
 - The tow truck's amber bar is split the same way. The site lights a lamp's lens in the color of its marker.
-- The site goes to 1,667 models.
+- The site goes to 1,669 models.
 - Known from `audit.py` with `AUDIT_CLIP`, in the car bodies these share with `main` (not changed here): the sheriff's car reports the
   same 444 findings there and here, the ambulance's body the same 405. They are parts seated in each other by construction, and five
   coplanar pairs: the quarter panels against the rear pillar (same color), the rear bumper irons against the tail panel's underside
   (seen only from under the car) and the driveshaft in the differential (same color). The new cars built on those bodies add seating
   of the same kind.
+
+## Ranger cabin and lookout tower (2026-12-22)
+
+GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by stairs only, no ladder; a hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture; the bathhouse and the pavilion of the brief are not built yet.

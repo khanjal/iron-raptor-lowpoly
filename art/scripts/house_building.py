@@ -16,6 +16,7 @@ Further plan keys, all but porch_steps left out where the house has none:
   wainscot     brick up to this height over the floor, round the house
   board        the height of a clapboard row, None for a plain wall (no boards, no corner boards)
   brackets     True: braces under the gable ends' eaves
+  trim_proud   how far window and door trim stands off the wall, where the wall's skin is deeper than clapboards
   flush        True: nothing stands out past the side walls (they are party walls)
 An outer window may carry a sixth value: True for shutters, "picture" for a picture window. An outer opening ("garage", u, width, height) is a
 door that tips up.
@@ -120,6 +121,10 @@ class House(Building):
             out += [(*span, low, low + h) for span in hp.shutter_spans(u0, width)]
         return out
 
+    def _proud(self):
+        """How far the trim round the windows and outside doors stands off the wall (plan "trim_proud")."""
+        return self.plan.get("trim_proud", hp.PROUD)
+
     def _door_half(self, opening):
         return self._clear(opening) / 2 + bp.LINING
 
@@ -176,9 +181,9 @@ class House(Building):
         (hp.picture_window if kind == "picture" else hp.sash_window)(body, loc, (width, h), spec[K_DEPTH], self.colours)
         low = z + opening[3]
         under_roof = self.under_roof(self._level_of(z))
-        hp.window_trim(body, loc, (width, h), self.colours, head=not under_roof)
+        hp.window_trim(body, loc, (width, h), self.colours, head=not under_roof, proud=self._proud())
         if under_roof:                                          # the window reaches the cut: its head goes with the roof
-            hp.window_head(self.levels[self.n], bp.Local(loc.origin, loc.du, loc.dv, low), (width, h), self.colours)
+            hp.window_head(self.levels[self.n], bp.Local(loc.origin, loc.du, loc.dv, low), (width, h), self.colours, self._proud())
         head = self.levels[self.n] if under_roof else body
         ht.casing(body, head, loc, -2 * HALF, (width, h), self.colours[K_FRAME])
         if side == K_BACK and self.plan.get(K_LINTELS):
@@ -212,7 +217,7 @@ class House(Building):
         face = self.face(side)
         loc = bp.Local(face.point(opening[2], 0.0), face.du, face.dv, z)
         half, height = self._door_half(opening), self.leaf_size(opening[1])[1] + bp.HEAD_GAP + bp.LINING
-        hp.door_trim(body, loc, half, height, self.colours)
+        hp.door_trim(body, loc, half, height, self.colours, self._proud())
         if side == K_BACK and self.plan.get(K_LINTELS):
             loc.box(body, (-half - 0.22, half + 0.22), (0.0, 0.1), (height + 0.219, height + 0.38), self.colours[K_TRIM])
         if self.plan.get("pediment") and side == K_FRONT:

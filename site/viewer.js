@@ -429,7 +429,7 @@ export class Viewer {
         root.add(light.target);
       }
       root.add(light);
-      this.lights.push({ light, base: light.intensity, flicker: !!e.flicker, when: e.when || 'on', phase: Math.random() * 10 }); // NOSONAR: visual flicker phase, not security
+      this.lights.push({ light, base: light.intensity, flicker: !!e.flicker, when: e.when || 'on', option: e.option, phase: Math.random() * 10 }); // NOSONAR: visual flicker phase, not security
     }
   }
 
@@ -442,11 +442,12 @@ export class Viewer {
 
   // Lights on: the room gets dim enough for them to show. Lights off: back to the even light the palette colours are judged in.
   _applyLights() {
-    const dim = this.lightsOn && !this.evenLight && this.lights.length ? 0.28 : 1;
+    const there = (l) => !l.option || !!this.options[l.option[0]]?.nodes.get(l.option[1])?.some((n) => n.visible); // a fire's lamp goes with its flames
+    const dim = this.lightsOn && !this.evenLight && this.lights.some(there) ? 0.28 : 1;
     for (const [l, v] of this.ambient) l.intensity = v * dim;
     const open = Object.values(this.parts).some((p) => p.kind !== 'spin' && p.target > 0.5);
     for (const l of this.lights) {
-      l.light.visible = this.lightsOn && (l.when !== 'door_open' || open);
+      l.light.visible = this.lightsOn && there(l) && (l.when !== 'door_open' || open);
       l.light.intensity = l.base * this._lampShare();
     }
     // a lit lamp shines in its own palette colours, kept to the colour of its light (brightened, a pale lens would turn white); unlit it has the glow map every other part has
@@ -471,6 +472,7 @@ export class Viewer {
     const st = this.options[group];
     if (!st) return;
     for (const [name, shown] of st.nodes) for (const node of shown) node.visible = name === choice;
+    this._applyLights();
   }
 
   // ---- storeys ---------------------------------------------------------------------------------------------------------------------------
