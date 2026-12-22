@@ -1638,6 +1638,15 @@ for _id, _r in catalog_camp.ASSETS_CAMP.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 
+# ===== Roadside (tools/catalog_road.py) ===============================================================================
+import catalog_road  # noqa: E402
+
+BUILD.update(catalog_road.BUILD_ROAD)
+PAINTS.update(catalog_road.PAINTS_ROAD)
+for _id, _r in catalog_road.ASSETS_ROAD.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
 # ===== Terrain and water (tools/catalog_terrain.py) ====================================================================
 import catalog_terrain  # noqa: E402
 

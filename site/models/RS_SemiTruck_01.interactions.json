@@ -1,0 +1,269 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_SemiTruck_01",
+ "space": "blender",
+ "parts": {
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    1.02,
+    -2.8,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_ML": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.915,
+    3.22,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.915,
+    4.4,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -1.02,
+    -2.8,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_MR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.915,
+    3.22,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.915,
+    4.4,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Hood": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -3.6,
+    0.84
+   ],
+   "limit": 65.0,
+   "rest": 0.0
+  },
+  "Door_FL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.14,
+    -1.49,
+    1.56
+   ],
+   "limit": -72.0,
+   "rest": 0.0
+  },
+  "Door_FR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.14,
+    -1.49,
+    1.56
+   ],
+   "limit": 72.0,
+   "rest": 0.0
+  },
+  "Hatch_L": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.155,
+    1.0,
+    1.475
+   ],
+   "limit": -92.0,
+   "rest": 0.0
+  },
+  "Hatch_R": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.155,
+    1.0,
+    1.475
+   ],
+   "limit": 92.0,
+   "rest": 0.0
+  },
+  "GloveBox": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.61,
+    -1.349,
+    1.87
+   ],
+   "limit": -80.0,
+   "rest": 0.0
+  },
+  "CabinetDoor_1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.09,
+    1.4,
+    3.0
+   ],
+   "limit": 88.0,
+   "rest": 0.0
+  },
+  "CabinetDoor_2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.09,
+    1.4,
+    3.0
+   ],
+   "limit": -88.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Cargo_1": {
+   "position": [
+    0.84,
+    1.357,
+    1.253
+   ],
+   "size": [
+    0.52,
+    0.71,
+    0.44
+   ],
+   "part": null
+  },
+  "Cargo_2": {
+   "position": [
+    -0.84,
+    1.357,
+    1.253
+   ],
+   "size": [
+    0.52,
+    0.71,
+    0.44
+   ],
+   "part": null
+  },
+  "Glove_1": {
+   "position": [
+    -0.61,
+    -1.45,
+    1.875
+   ],
+   "size": [
+    0.3,
+    0.17,
+    0.1
+   ],
+   "part": null
+  },
+  "Seat_2": {
+   "position": [
+    -0.55,
+    -0.7,
+    1.695
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_1": {
+   "position": [
+    0.55,
+    -0.7,
+    1.695
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Bunk_1": {
+   "position": [
+    0.0,
+    1.35,
+    1.9
+   ],
+   "size": [
+    2.1,
+    0.75,
+    0.6
+   ],
+   "part": null
+  },
+  "Cargo_3": {
+   "position": [
+    0.0,
+    1.57,
+    2.75
+   ],
+   "size": [
+    2.0,
+    0.3,
+    0.22
+   ],
+   "part": null
+  },
+  "FifthWheel": {
+   "position": [
+    0.0,
+    3.7,
+    1.19
+   ],
+   "size": [
+    0.96,
+    0.96,
+    0.1
+   ],
+   "part": null
+  }
+ }
+}

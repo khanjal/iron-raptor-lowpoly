@@ -1,0 +1,110 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_Trailer_Stock_01",
+ "space": "blender",
+ "parts": {
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    1.02,
+    0.55,
+    0.36
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -1.02,
+    0.55,
+    0.36
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    1.02,
+    1.4,
+    0.36
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -1.02,
+    1.4,
+    0.36
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Legs": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    -1.895,
+    0.6
+   ],
+   "limit": 0.36,
+   "rest": 0.0
+  },
+  "Gate": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.815,
+    0.55,
+    0.68
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Door": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.92,
+    3.31,
+    0.62
+   ],
+   "limit": -250.0,
+   "rest": 0.0
+  },
+  "SlideDoor": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    -0.855,
+    3.3,
+    0.62
+   ],
+   "limit": 0.74,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "GooseneckBall": {
+   "position": [
+    0.0,
+    -2.55,
+    0.95
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "part": null
+  }
+ }
+}
