@@ -9,7 +9,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.0,
+    -0.0006,
     0.6
    ],
    "event": "generator",
@@ -21,7 +21,7 @@
    "kind": "switch",
    "position": [
     0.0,
-    -0.4,
+    -0.4063,
     0.84
    ],
    "controls": [
