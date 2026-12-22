@@ -27,7 +27,7 @@ Continues `nature.md` (same style, colour rules, checks and `NT_` ids). Generato
 | `NT_Hill_Slope_01` | modular grass slope, 3.0 x 3.0 x 1.0 | rises from 0 at the front to 1.0 at the back; ends butt | 80 | 44: 3 x 3 x 1 |
 | `NT_Hill_Corner_01` | outer corner of the slope, 3.0 x 3.0 x 1.0 | falls to 0 on two sides | 80 | 56: 3 x 3 x 1 |
 | `NT_Hill_Mound_01` | free grass knoll, 4.5 x 3.6 x 1.0 | irregular soft mound, a stone breaking through | 200 | 192: 4.5 x 3.6 x 1 |
-| `NT_MudPatch_01` | mud with a puddle, 2.0 x 1.5 x 0.05 | dark wet middle, two boot-sized dents, raised soft rim | 200 | 240: 2 x 1.5 x 0.05 |
+| `NT_MudPatch_01` | mud with a puddle, 2.0 x 1.5 x 0.05 | dark wet middle, two boot-sized dents, raised soft rim | 250 | 240: 2 x 1.5 x 0.05 |
 | `NT_MudPatch_02` | rutted track, 2.4 x 1.0 x 0.07 (added) | two tyre ruts holding water, tread marks | 250 | 242: 2.4 x 1 x 0.07 |
 
 ## Group 10: ground cover and the water's edge

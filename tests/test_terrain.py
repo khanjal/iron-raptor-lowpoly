@@ -99,6 +99,42 @@ def read(aid):
     return nature.coloured(GLB / f"{aid}.glb")
 
 
+def cell(swatch):
+    """The palette cell of a swatch, as nature.coloured gives it."""
+    index = [name for name, _ in paints.palette_entries()].index(swatch)
+    return index % 16, index // 16
+
+
+GRASS_CELLS = (cell("grass"), cell("leaf_dark"))
+LIP = 0.65                                               # m: how far below a model's top its turf hangs, at most
+AREA = 1e-9                                              # m2: a triangle smaller than this has no area
+RIM = 0.02                                               # m: the thinned rim of a piece on open ground, never looked under
+
+
+def grass_faults(tris, colours):
+    """Grass on a face that does not look up and is no part of the hanging lip: below the lip, or in a flat side of the model. A
+    face of the rim on the floor is never looked under."""
+    points = [p for tri in tris for p in tri]
+    top = max(p[1] for p in points)
+    sides = [(k, end(p[k] for p in points)) for k in (0, 2) for end in (min, max)]
+    out = []
+    for (a, b, c), colour in zip(tris, colours):
+        n = nature.cross(nature.sub(b, a), nature.sub(c, a))
+        if colour not in GRASS_CELLS or n[1] > 0.3 * nature.dot(n, n) ** 0.5 or max(a[1], b[1], c[1]) <= RIM:
+            continue
+        flat = any(all(abs(p[k] - at) < 1e-4 for p in (a, b, c)) for k, at in sides)
+        if flat or min(a[1], b[1], c[1]) < top - LIP:
+            out.append(f"grass on a face that does not look up, at height {min(a[1], b[1], c[1]):.2f}")
+    return out
+
+
+def area_faults(tris):
+    """Triangles with no area."""
+    found = [1 for a, b, c in tris
+             if nature.dot(*[nature.cross(nature.sub(b, a), nature.sub(c, a))] * 2) ** 0.5 / 2 < AREA]
+    return [f"{len(found)} triangles with no area"] if found else []
+
+
 class TerrainCatalogue(unittest.TestCase):
     def test_every_model_of_the_script_has_a_row_a_budget_and_a_build(self):
         text = (ROOT / "art" / "scripts" / "nature_terrain.py").read_text(encoding="utf-8")
@@ -123,6 +159,16 @@ class TerrainModels(unittest.TestCase):
             with self.subTest(aid):
                 tris, colours = read(aid)
                 self.assertEqual(budget_faults(tris, budget) + size_faults(tris, size) + shape_faults(tris, colours), [])
+
+    def test_grass_lies_on_top(self):
+        for aid in [*SPEC, *catalog.BUILD["nature_rocks"]["ids"]]:
+            with self.subTest(aid):
+                self.assertEqual(grass_faults(*read(aid)), [])
+
+    def test_every_triangle_has_an_area(self):
+        for aid in [*SPEC, *WATER_SPEC]:
+            with self.subTest(aid):
+                self.assertEqual(area_faults(read(aid)[0]), [])
 
     def test_a_person_gets_through(self):
         for aid, way in OPEN.items():
@@ -155,6 +201,25 @@ class TheRulesFail(unittest.TestCase):
                              ("hair-thin", BOX + [((0.0, 1.0, 0.0), (0.4, 1.0, 0.0), (0.2, 1.0, 0.0001))])):
             found = shape_faults(tris)
             self.assertTrue(any(expect in f for f in found), (expect, found))
+
+    def test_grass(self):
+        def faults_of(tris):
+            return grass_faults(tris, [GRASS_CELLS[0]] * len(tris))
+        def on(axis, at):                                    # the box's two triangles in one of its sides
+            return [t for t in BOX if all(abs(p[axis] - at) < 1e-9 for p in t)]
+
+        def in_box(tri):                                     # one grass triangle among faces of another colour
+            return grass_faults(BOX + [tri], [(0, 0)] * len(BOX) + [GRASS_CELLS[1]])
+        self.assertEqual(faults_of(on(1, 1.0) + on(1, 0.0)), [])                  # the top, and what lies on the floor
+        self.assertTrue(faults_of(on(2, -0.5)))                                   # a back wall
+        lip = ((0.0, 0.8, 0.3), (0.2, 0.8, 0.3), (0.1, 0.7, 0.4))                 # high up, looking down
+        self.assertEqual(in_box(lip), [])
+        self.assertTrue(in_box(tuple((x, y - 0.6, z) for x, y, z in lip)))        # the same low down
+        self.assertTrue(in_box(((-0.5, 0.8, 0.0), (-0.5, 0.7, 0.1), (-0.5, 0.8, 0.2))))        # in a flat end
+
+    def test_area(self):
+        self.assertEqual(area_faults(BOX), [])
+        self.assertTrue(area_faults(BOX + [((0.0, 1.0, 0.0), (0.2, 1.0, 0.0), (0.4, 1.0, 0.0))]))
 
     def test_opening(self):
         posts = nature.box((-1.0, 0.0, -0.5), (-0.7, 2.5, 0.5)) + nature.box((0.7, 0.0, -0.5), (1.0, 2.5, 0.5))

@@ -50146,17 +50146,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dark earth",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Dirt",
+     "part": "Earth",
      "swatch": 9,
      "hex": "#7A5C3E"
     },
     {
-     "part": "Black",
+     "part": "Scorched middle",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -50501,10 +50501,13 @@
    "type": "nature/terrain/mud",
    "tags": [
     "boot",
+    "brown-mud",
+    "grey-mud",
     "mud",
     "nature",
     "prints",
     "puddle",
+    "red-clay",
     "terrain",
     "wet"
    ],
@@ -50523,19 +50526,51 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 9,
-     "hex": "#7A5C3E"
-    },
-    {
-     "part": "Dark brown",
+     "part": "Mud",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Shingle",
+     "part": "Rim",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Water",
      "swatch": 92,
      "hex": "#5B5F66"
+    },
+    {
+     "part": "Prints and ruts",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown mud",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Red clay",
+     "hex": "#6B3A28",
+     "swap": {
+      "36": "#6B3A28",
+      "9": "#9A5A3A",
+      "92": "#9A5530",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Grey mud",
+     "hex": "#5C6066",
+     "swap": {
+      "36": "#5C6066",
+      "9": "#7A7064",
+      "92": "#8A8D91",
+      "7": "#2E2E32"
+     }
     }
    ]
   },
@@ -50544,8 +50579,11 @@
    "name": "Rutted mud track",
    "type": "nature/terrain/mud",
    "tags": [
+    "brown-mud",
+    "grey-mud",
     "mud",
     "nature",
+    "red-clay",
     "ruts",
     "terrain",
     "track",
@@ -50567,19 +50605,51 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 9,
-     "hex": "#7A5C3E"
-    },
-    {
-     "part": "Dark brown",
+     "part": "Mud",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Black",
+     "part": "Rim",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Water",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Prints and ruts",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown mud",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Red clay",
+     "hex": "#6B3A28",
+     "swap": {
+      "36": "#6B3A28",
+      "9": "#9A5A3A",
+      "92": "#9A5530",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Grey mud",
+     "hex": "#5C6066",
+     "swap": {
+      "36": "#5C6066",
+      "9": "#7A7064",
+      "92": "#8A8D91",
+      "7": "#2E2E32"
+     }
     }
    ]
   },
@@ -50588,6 +50658,9 @@
    "name": "Wind drift",
    "type": "nature/terrain/snow",
    "tags": [
+    "blue-shade",
+    "clean-snow",
+    "dirty-snow",
     "drift",
     "nature",
     "snow",
@@ -50609,14 +50682,37 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Snow",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Siding grey",
+     "part": "Snow shade",
      "swatch": 88,
      "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Clean snow",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Dirty snow",
+     "hex": "#B9B6B0",
+     "swap": {
+      "104": "#B9B6B0",
+      "88": "#8B8578"
+     }
+    },
+    {
+     "name": "Blue shade",
+     "hex": "#BFE0EC",
+     "swap": {
+      "104": "#BFE0EC",
+      "88": "#8FAEC4"
+     }
     }
    ]
   },
@@ -50625,6 +50721,9 @@
    "name": "Shovelled snow heap",
    "type": "nature/terrain/snow",
    "tags": [
+    "blue-shade",
+    "clean-snow",
+    "dirty-snow",
     "heap",
     "nature",
     "shovelled",
@@ -50650,6 +50749,27 @@
      "part": "Snow",
      "swatch": 104,
      "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Clean snow",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Dirty snow",
+     "hex": "#B9B6B0",
+     "swap": {
+      "104": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Blue shade",
+     "hex": "#BFE0EC",
+     "swap": {
+      "104": "#BFE0EC"
+     }
     }
    ]
   },

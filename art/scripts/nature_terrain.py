@@ -68,6 +68,14 @@ def cliff_colour(band):
     return TURF if band >= 6 else STONE
 
 
+def straight_colour(_segment, k):
+    """The colour round a section of a straight cliff: the face's bands, the turf of the top, then the back and the bottom in rock."""
+    top = len(PROFILE) - 1
+    if k == top:
+        return TURF
+    return cliff_colour(k) if k < top else STONE
+
+
 def column(z1, z2, d, hang=0.0):
     """The nine (height, y) rows of one block of cliff: ledge heights z1 and z2, the face's y below, between and above them (`d`),
     and how far the turf hangs down over it. Two equal depths make no ledge."""
@@ -132,7 +140,7 @@ def scree(p, stones):
 
 def cliff(name, stations, seed, stones):
     p = Prop(name)
-    shell = nat.Shell().loft(stations, lambda _s, k: cliff_colour(k) if k < len(PROFILE) - 1 else TURF, caps=(STONE, STONE))
+    shell = nat.Shell().loft(stations, straight_colour, caps=(STONE, STONE))
     ledge_tops(shell)
     second_grey(shell, seed)
     shell.commit(p)
@@ -313,7 +321,7 @@ def mouth_shell(chain, colours, hollow):
     end, middle = ids[-1], shell.vert(hollow)
     for k in range(len(end) - 1):
         shell.face((end[k], end[k + 1], middle), "black")
-    shell.face([row[0] for row in ids] + [end[0]] * 0 + [middle] + [row[-1] for row in reversed(ids)], FOOT)
+    shell.face([row[0] for row in ids] + [middle] + [row[-1] for row in reversed(ids)], FOOT)
     return shell
 
 

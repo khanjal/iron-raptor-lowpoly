@@ -140,6 +140,7 @@ def _edge_cuts(a, b, patches):
 
 
 SNAP = 1e-3
+FLAT = 1e-9                                                   # m2: a triangle smaller than this has no area
 
 
 class Painted(nat.Shell):
@@ -192,6 +193,26 @@ def _paint_face(out, corners, boundary, normal, stone, patches):
         out.face(face, found[-1] if found else stone)
 
 
+def _close_flat(shell):
+    """A triangle with no area (three points in a line) is taken out and the triangle across its long side is cut in two at the
+    middle point, so that the surface stays closed."""
+    def area(loop):
+        a, b, c = (shell.verts[i] for i in loop)
+        return (b - a).cross(c - a).length / 2
+
+    def side(loop, k):
+        return (shell.verts[loop[k]] - shell.verts[loop[(k + 1) % 3]]).length
+    for flat in [face for face in shell.faces if area(face[0]) < FLAT]:
+        loop = flat[0]
+        k = max(range(3), key=lambda n: side(loop, n))
+        a, b, middle = loop[k], loop[(k + 1) % 3], loop[(k + 2) % 3]
+        shell.faces.remove(flat)
+        other, n = next((face, n) for face in shell.faces for n in range(3) if (face[0][n], face[0][(n + 1) % 3]) == (b, a))
+        far = other[0][(n + 2) % 3]
+        other[0] = [b, middle, far]
+        shell.face((middle, a, far), other[1])
+
+
 def paint_lichen(shell, patches):
     """The stone with the patches in its surface: every face is made anew, round them and across the edges. Later patches lie
     over earlier ones."""
@@ -212,6 +233,7 @@ def paint_lichen(shell, patches):
             boundary.append(shell.verts[a])
             boundary.extend(cuts if a < b else cuts[::-1])
         _paint_face(out, corners, boundary, normal, stone, mine)
+    _close_flat(out)
     return out
 
 
@@ -530,8 +552,8 @@ def tide_pool():
     weed(p, (0.23, 0.13, 0.04), 2, 3, 0.14, "rust_dark")
     weed(p, (0.04, 0.2, 0.04), 5, 2, 0.12, "corn_green")
     anemone(p, (0.1, -0.11, 0.043), 0.065, 9)
-    for n, (x, y, r) in enumerate(((-0.2, -0.13, 0.036),)):
-        _pebble(p, (x, y, 0.045 + r * 0.4), r, ("fur_grey", "tan", PALE_ROCK, "fabric_brown")[n])
+    radius = 0.036
+    _pebble(p, (-0.2, -0.13, 0.045 + radius * 0.4), radius, "fur_grey")
     basin.water(p, 0.14)
     return p
 
@@ -687,8 +709,10 @@ def _corner_place(distance, shift, t):
     if distance >= 3.0:
         return (-1.5 + 6.0 * t, -1.5) if t <= 0.5 else (1.5, -1.5 + 6.0 * (t - 0.5))
     reach = distance + shift
-    if t in (0.0, 1.0):
-        return (-1.5, 1.5 - reach) if t == 0.0 else (-1.5 + reach, 1.5)
+    if t <= 0.0:
+        return -1.5, 1.5 - reach
+    if t >= 1.0:
+        return -1.5 + reach, 1.5
     power = 1.0 if distance < 2.0 else 2.0 / 2.8
     a = t * pi / 2
     return -1.5 + reach * sin(a) ** power, 1.5 - reach * cos(a) ** power
@@ -720,6 +744,18 @@ BANK = ((-0.42, 0.0), (-0.3, 0.13), (-0.12, 0.27), (0.06, 0.4), (0.24, 0.45), (0
 DAM_HEIGHT = 0.9
 
 
+def _bank_point(rng, row, x, tall, wide, end):
+    """One point of the bank's cross-section (row `row` of BANK) at x; inside the ends it is shaken."""
+    y, z = BANK[row]
+    shake, slip = 1.0, 0.0
+    if not end:
+        shake = rng.uniform(0.7, 1.2)
+        spread = 1.0 if z <= 0 else 0.6
+        slip = rng.uniform(-0.09, 0.09) * spread
+    keel = 0.0015 if tall < 0.1 and row == 2 else 0.0                # off the line of its neighbours: no needle in the cap
+    return Vector((x, max(-0.7, min(0.7, y * wide + slip)), z * tall * shake + keel))
+
+
 def mud_bank(p, stations):
     """The packed mud: the cross-section carried along x, lumpy and uneven at its edges between the ends. `stations` are
     (x, height share, width share)."""
@@ -727,13 +763,7 @@ def mud_bank(p, stations):
     rings = []
     for n, (x, tall, wide) in enumerate(stations):
         end = n in (0, len(stations) - 1)
-        ring = []
-        for y, z in BANK:
-            shake = 1.0 if end else rng.uniform(0.7, 1.2)
-            slip = 0.0 if end else rng.uniform(-0.09, 0.09) * (1.0 if z == 0 else 0.6)
-            keel = 0.0015 if tall < 0.1 and y == BANK[2][0] else 0.0       # off the line of its neighbours: no needle in the cap
-            ring.append(Vector((x, max(-0.7, min(0.7, y * wide + slip)), z * tall * shake + keel)))
-        rings.append(ring)
+        rings.append([_bank_point(rng, row, x, tall, wide, end) for row in range(len(BANK))])
     nat.Shell().loft(rings, lambda band, k: EARTH if (3 * band + 5 * k) % 11 == 4 else MUD, caps=(MUD, MUD)).commit(p)
 
 
