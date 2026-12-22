@@ -351,15 +351,15 @@ class _Skin:
                 creases.append(edge)
         return rim, creases
 
-    def snapped(self, q, creases):
-        """q on the skin's nearest corner or crease, if one is within SNAP."""
+    def snapped(self, q, creases, reach):
+        """q on the skin's nearest corner or crease, if one is within `reach` (m)."""
         corners = [self.flat(v.co) for f in self.faces for v in f.verts]
         best = min(corners, key=lambda c: (c - q).length)
-        if (best - q).length < SNAP:
+        if (best - q).length < reach:
             return best
         near = [_to_segment(q, *(self.flat(v.co) for v in e.verts)) for e in creases]
         best = min(near, key=lambda c: (c - q).length, default=None)
-        return best if best is not None and (best - q).length < SNAP else q
+        return best if best is not None and (best - q).length < reach else q
 
 
 def _run_on(under, outlines, flat, normal):
@@ -376,10 +376,11 @@ def _run_on(under, outlines, flat, normal):
     return list(found)
 
 
-def emboss(bm, letters, patches, normal):
+def emboss(bm, letters, patches, normal, reach=SNAP):
     """Colour patches into the surface: the faces under them are made anew, as the fewest triangles that keep the skin's creases and carry the patches' outlines, so
     that nothing stands on the surface, no edge is open and no sliver is left. patches: (corners seen along `normal`, mesh coordinates; letter), a later one over an
-    earlier one."""
+    earlier one.
+    reach: how far a corner may move to sit on the skin's own; less than a quarter of the narrowest band between two outlines, or it closes up."""
     from mathutils import Vector
     normal = normal.normalized()
     centre = sum(patches[0][0], Vector()) / len(patches[0][0])
@@ -390,7 +391,7 @@ def emboss(bm, letters, patches, normal):
     under = [f for f in bm.faces if f.normal.dot(normal) >= 0.25 and abs((f.calc_center_median() - centre).dot(normal)) <= 0.02
              and any(_meet([flat(v.co) for v in f.verts], outline, 0.002) for outline in outlines)]
     under = _run_on(under, outlines, flat, normal)
-    _remake(bm, _Skin(bm, letters, under, normal), outlines, [ord(letter) for _, letter in patches])
+    _remake(bm, _Skin(bm, letters, under, normal), outlines, [ord(letter) for _, letter in patches], reach)
 
 
 def _inked(skin, found, triangles, rim, outlines, inks):
@@ -413,7 +414,7 @@ def _new_face(bm, skin, verts, ink):
         face.normal_flip()
 
 
-def _remake(bm, skin, outlines, inks):
+def _remake(bm, skin, outlines, inks, reach):
     """Replace the faces of `skin` with triangles that follow its rim, its creases and the outlines."""
     import bmesh
     from mathutils.geometry import delaunay_2d_cdt
@@ -429,7 +430,7 @@ def _remake(bm, skin, outlines, inks):
     edges += [(point(e.verts[0]), point(e.verts[1])) for e in (*rim, *creases)]
     for outline in outlines:
         first = len(points)
-        points += [skin.snapped(q, creases) for q in outline]
+        points += [skin.snapped(q, creases, reach) for q in outline]
         edges += [(first + i, first + (i + 1) % len(outline)) for i in range(len(outline))]
     found, _, triangles, sources, _, _ = delaunay_2d_cdt(points, edges, [], 0, 0.0004)
     vert_of = {i: v for v, i in known.items()}
@@ -488,6 +489,17 @@ def _seats(tree, e):
     return seats
 
 
+def _clear(tree, e, at, n, slant):
+    """`at` moved out along the eye's normal until the skin covers no part of the rim: its face stands dome * 0.45 above `at`."""
+    rim = e.get("rim", 0.35)
+    over = [0.0]
+    for q in oval(at, n, e["w"] + rim * 0.6, e["h"] + rim * 0.6, n=24, slant=slant):
+        hit = tree.ray_cast(q + n * 0.03, -n, 0.06)[0]
+        if hit is not None:
+            over.append((hit - at).dot(n) - (e.get("dome", 0.55) * 0.45 - 0.1) * CM)
+    return at + n * max(over)
+
+
 def _glint(e, at, n):
     """Where an eye's highlight goes, and its half width: up and to one side within the flat top of the iris (a bead's is small)."""
     from mathutils import Vector
@@ -503,7 +515,7 @@ def _cut_eyes(bm, letters, tree, e):
         rings = ((e["w"] + rim, e["h"] + rim, e.get("rim_c", "K")), (e["w"], e["h"], e.get("iris", "E")), (e["w"] * pw, e["h"] * ph, "K"))
         patches = [(oval(at, n, rx, rz, slant=s * slant), letter) for rx, rz, letter in rings]
         centre, g = _glint(e, at, n)
-        emboss(bm, letters, [*patches, (oval(centre, n, g, g, n=4), "H")], n)
+        emboss(bm, letters, [*patches, (oval(centre, n, g, g, n=4), "H")], n, min(SNAP, rim * CM / 4))          # a small head has a narrow rim
 
 
 # ---- the parts ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -513,8 +525,10 @@ def make_eyes(ctx, p, tree, e):
     from mathutils import Vector
     if e.get("inlaid"):
         return                                                       # colour in the head's own faces (paint_face)
-    seats = _seats(tree, e)
     dome, rim, slant = e.get("dome", 0.55), e.get("rim", 0.35), e.get("slant", 0.0)
+    seats = _seats(tree, e)
+    if e.get("clear"):
+        seats = [(s, _clear(tree, e, at, n, s * slant), n) for s, at, n in seats]
     pw, ph = e.get("pupil", (0.6, 0.6))
 
     def part(name, letter, fn):

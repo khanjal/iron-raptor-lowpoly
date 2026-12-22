@@ -139,7 +139,7 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
     eyes = {"x": sw * 0.60 * head * eye_x, "y": hy - (6.4 if lips else 3.6) * head, "z": hz + (up - 4.4) * head, "out": 34, "up": 8, "w": 1.5 * head * eye, "h": 1.65 * head * eye, "rim": 0.0,
             "dome": 0.75, "pupil": (0.0, 0.0), "glint": 0.34, "iris": "K"}
     if iris:
-        eyes.update(iris="E", rim=0.38, pupil=(0.55, 0.55), glint=0.26)
+        eyes.update(iris="E", rim=0.38, pupil=(0.55, 0.55), glint=0.26, clear=True)
     crown = face[1]
     out = {"body": trunk, "neck": collar, "head": face, "ears": _ears(ears, crown, ear_k * head), "ear_inner": ear_inner, "front": front, "hind": hind, "tail": path, "eyes": eyes,
            "nose": (mw * 0.56 * head * nose, 2.7 * head * nose, 1.5 * head, "K"), "gait_leg": leg + 3.0}
