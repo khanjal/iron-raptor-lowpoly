@@ -15,8 +15,6 @@ STILL = [[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]]     # the pose of a model w
 
 TRUNK = re.compile(r"(Root|Body|Spine\d*|Neck|Head|Mantle|Tail\d*|Rear\d*|Rim\d*|Pump\w)")
 OUTER = .10         # of a limb's reach from where its chain starts: nearer than that limbs spring from the same place
-# first sea group, not changed here: arms that do cross; a model leaves this list when it is fixed (the test says so)
-CROSSING = {"GN_Octopus_01", "GN_Jellyfish_01"}
 MEMBRANE = 8        # one shell that follows this many limbs is skin stretched between them (the octopus's web): they go into it as they close
 
 
@@ -130,10 +128,7 @@ class SeaLimbs(unittest.TestCase):
         for a in animals:
             found = crossed(glbskin.Model(SITE / a[K_GLB]))
             with self.subTest(a["id"]):
-                if a["id"] in CROSSING:
-                    self.assertTrue(found, "no longer crosses: take it off CROSSING")
-                else:
-                    self.assertEqual(sorted(found.items(), key=str)[:6], [])
+                self.assertEqual(sorted(found.items(), key=str)[:6], [])
 
     def test_a_limb_moved_into_another_is_seen(self):
         model = glbskin.Model(SITE / next(a for a in rows() if a["id"] == "GN_Squid_01")[K_GLB])
