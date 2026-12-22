@@ -7,18 +7,21 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { fitDistance } from './framing.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
+const SMOKE = 'GlobalPaletteSmoke'; // smoked windows: the same, far less see-through (common.py SMOKE_ALPHA)
+const SMOKE_SHINE = 0.12; // and mirroring far less, so a dark pane stays dark
+export const isPane = (name) => name === GLASS || name === SMOKE;
 const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUGHNESS)
 const GLASS_SHINE = 0.6; // how far the brightest reflection takes a pane towards white, seen square on (more at a slant, never all the way)
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
 const loader = new GLTFLoader();
-const LAMP_SHINE = 2.5; // how far a lit lamp's own colour is brightened
+const LAMP_SHINE = 4; // how far a lit lamp's own colour is brightened
 const FADE = 0.8; // how far the swatches that are not highlighted go towards the neutral
 const NEUTRAL = { light: '#c4c8cb', dark: '#454d55' }; // one that suits the stage in each scheme
 
 // The swatch a UV points at: column u, row v from the top, as tools/paints.py counts them.
 const swatchAt = (u, v) => Math.floor(u * GRID) + GRID * Math.floor(v * GRID);
 // emitter colour names (art/scripts/emitters.py) -> light colours
-const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, pink: 0xff6fb5 };
+const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, blue: 0x3b7cff, pink: 0xff6fb5 };
 
 // The nodes of a model's option groups (manifest `options`: separate meshes shown one at a time, the buck's antler sets): group -> (choice -> node).
 // Each group starts on its default choice, the others hidden; the stress page shows models this way too.
@@ -65,19 +68,23 @@ function releaseGlassSky(renderer) {
 // The glass shader: the pane keeps the colour it has under the lamps (the sky lends it no light), and over that goes what it mirrors, drawn here rather
 // than by three's own reflection, which is too faint on a thin pane to see and then blows out. A bright patch of sky mixes the pane towards a pale
 // white and makes it less see-through; a dark patch shades it a little; the mix is capped, so it never turns solid white.
-function glassShader(shader) {
+function paneShader(shader, most) {
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\niblIrradiance = vec3( 0.0 );')
     .replace('#include <opaque_fragment>', 'outgoingLight = totalDiffuse + totalEmissiveRadiance;\n#include <opaque_fragment>')
     .replace('#include <premultiplied_alpha_fragment>', `
 float seen = pow( clamp( radiance.g, 0.0, 1.0 ), 0.4545 );
 float slant = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );
-float shine = min( smoothstep( 0.4, 0.95, seen ) * ${GLASS_SHINE.toFixed(2)} * ( 1.0 + slant * slant ), 0.75 );
+float shine = min( smoothstep( 0.4, 0.95, seen ) * ${most.toFixed(2)} * ( 1.0 + slant * slant ), 0.75 );
 gl_FragColor.rgb *= 1.0 - 0.3 * ( 1.0 - smoothstep( 0.05, 0.45, seen ) );
 gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( 0.93, 0.96, 0.98 ), shine );
 gl_FragColor.a += ( 1.0 - gl_FragColor.a ) * shine * 0.5;
 #include <premultiplied_alpha_fragment>`);
 }
+
+// (two functions, not two closures: three.js keeps one program per source text of onBeforeCompile)
+function glassShader(shader) { paneShader(shader, GLASS_SHINE); }
+function smokeShader(shader) { paneShader(shader, SMOKE_SHINE); }
 
 // Makes a mesh's glass see-through: it blends over what is behind it and does not hide it, and it is drawn after the solid parts. It is also glossy
 // (it alone reflects a sky, so the solid palette colours stay flat), except on an insect, whose wings are thin membranes and stay matte.
@@ -90,7 +97,7 @@ export function glaze(mesh, renderer, asset) {
   m.premultipliedAlpha = true;
   m.roughness = GLASS_ROUGHNESS;
   m.envMap = glassSky(renderer);
-  m.onBeforeCompile = glassShader;
+  m.onBeforeCompile = m.name === SMOKE ? smokeShader : glassShader;
 }
 
 // material.clone() leaves out onBeforeCompile, which the glass needs.
@@ -285,7 +292,7 @@ export class Viewer {
       m.roughness = 1;
       m.metalness = 0;
       m.side = THREE.FrontSide;
-      if (m.name === GLASS) {
+      if (isPane(m.name)) {
         glaze(o, this.renderer, asset);
         o.userData.glass = true;
       }
@@ -406,10 +413,14 @@ export class Viewer {
       const colour = LIGHT_COLOURS[e.colour] || LIGHT_COLOURS.warm;
       const spot = e.shape === 'spot';
       const base = 3.2 * size * size * (e.intensity || 1);
-      const light = spot ? new THREE.SpotLight(colour, base * 2, e.range, 0.9, 0.55, 2) : new THREE.PointLight(colour, base, e.range, 2);
+      const light = spot ? new THREE.SpotLight(colour, base * 2, e.range, e.angle || 0.9, 0.55, 2) : new THREE.PointLight(colour, base, e.range, 2);
       const [x, y, z] = e.position;
       light.position.set(x, z, -y);
-      if (spot) { light.target.position.set(x, z - 1, -y); root.add(light.target); }
+      if (spot) {
+        const [ax, ay, az] = e.aim || [0, 0, -1]; // straight down unless the marker says where (model space, as its position)
+        light.target.position.set(x + ax, z + az, -(y + ay));
+        root.add(light.target);
+      }
       root.add(light);
       this.lights.push({ light, base: light.intensity, flicker: !!e.flicker, when: e.when || 'on', phase: Math.random() * 10 }); // NOSONAR: visual flicker phase, not security
     }

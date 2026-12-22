@@ -23,7 +23,32 @@ light bar is 1.1 to 1.4 m wide with red on the driver's side and blue on the oth
 | Tow truck | as it is | Light_L, Light_R | roof beacon, split |
 | Work lamp on a stand | new, about 1.0 m | one lamp head | tripod or post with a foot |
 
-MIB vehicles: black, smoked see-through glass, black wheels and bumpers, no writing, no badge, no roof bar.
+MIB vehicles: black paint (`rubber_b`), smoked glass (`clear_smoke`, 78 % opaque), a thin dark chrome line, pale headlamps, black wheels and bumpers, no writing, no badge, no roof bar.
+
+## SUVs, part by part (m)
+
+| Part | Size | Place | Attached to |
+| --- | --- | --- | --- |
+| platform, doors, hood, engine, cabin | the sedan's, belt 0.15 higher | as the sedan | each other |
+| wheels | 0.38 radius x 0.28 | y +-1.35 | axles, as the sedan |
+| roof | 1.55 x 2.87, top at 1.83 | y -0.53 to 2.34 | windshield header and posts |
+| middle and rear posts | 4.5 cm | behind the rear door and at the tail | side panels and roof |
+| quarter windows | 1.2 long | over the load floor | posts, side panel, roof |
+| load floor and its front board | 1.72 x 1.19 | z 0.81 to 0.84 | side panels |
+| Liftgate (hinge at the roof, 80 degrees) | 1.58 x 1.05 with a window | tail | two brackets under the roof |
+| roof bar (deputy) | as the sheriff's | on the roof | two feet |
+
+## Work lamp (GL_WorkLamp_01, 0.6 x 0.55 x 1.03)
+
+| Part | Size | Place | Attached to |
+| --- | --- | --- | --- |
+| foot: two runners, a cross tube, four rubber ends | 0.40 x 0.50 | on the floor | each other |
+| post and height clamp | 3.6 cm tube | z 0 to 0.70 | cross tube |
+| yoke | 0.38 wide | z 0.69 to 0.89 | post |
+| two pivot knobs | 4 cm | sides of the head | yoke and shell |
+| shell, rear hump, dark face, lens (`Light_C`) | 0.29 x 0.22 x 0.12 | z 0.87 | knobs |
+| wire guard, handle | 1 and 2 cm rod | front, top | shell |
+| cable and plug | 1.6 cm | back of the head, down the post, on the floor | hump |
 
 ## MIB sedan, part by part (m; -Y is forward, +X the driver's side)
 
@@ -34,5 +59,5 @@ MIB vehicles: black, smoked see-through glass, black wheels and bumpers, no writ
 | headlamps | 0.34 x 0.10 each | |x| 0.45 to 0.79 | nose panel |
 | bumpers, front and rear | full width x 0.13 | z 0.37 to 0.50, dark | two irons each |
 | grille lamps | 0.20 x 0.035 each | |x| 0.07 to 0.27, on the slats | grille (Light_L / Light_R) |
-| windshield lamps | 0.30 x 0.05 x 0.085 | behind the glass at z 1.42, |x| 0.14 to 0.44 | roof front edge |
+| windshield lamps | 0.30 x 0.05 x 0.085 | under the roof edge at z 1.42, |x| 0.14 to 0.44 | roof front edge |
 | shelf lamps | 0.30 x 0.05 x 0.037 | parcel shelf, |x| 0.14 to 0.44 | shelf |

@@ -23,6 +23,7 @@ from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import common  # noqa: E402
 import engines  # noqa: E402
+import vehicle_lamps as lamp  # noqa: E402
 import props_lib  # noqa: E402
 
 
@@ -1140,8 +1141,10 @@ def _ambulance_cab(p, body, floor, hip_z):
         span(p, body, -0.975, 0.975, -1.22, 2.75, 2.38, 2.43)
     for s in (-1, 1):
         prism(p, body, [(-1.58, 2.13), (-0.90, 2.13), (-0.90, 2.385), (-1.22, 2.385)], s * 0.90, s * 0.945)
-    for s, colour in ((-1, RED), (1, BODY_BLUE)):
-        span(p, colour, s * 0.03, s * 0.55, -1.12, -0.92, 2.43, 2.52)
+    for s, side, colour, glow in ((-1, "R", RED, "red"), (1, "L", BODY_BLUE, "blue")):
+        with lamp.node(p, side, (s * 0.29, -1.02, 2.43)):
+            span(p, colour, s * 0.03, s * 0.55, -1.12, -0.92, 2.43, 2.52)
+        lamp.marker(p, "Roof", side, (s * 0.29, -1.02, 2.55), glow, 1.0, 0.05)
     span(p, TRIM, -0.03, 0.03, -1.12, -0.92, 2.43, 2.50)
 
 

@@ -254,12 +254,18 @@
     0.709
    ],
    "colour": "green",
-   "range": 2.0,
-   "intensity": 1.0,
+   "range": 2.5,
+   "intensity": 0.05,
    "flicker": false,
    "when": "on",
-   "shape": "point",
-   "part": "Light_L"
+   "shape": "spot",
+   "part": "Light_L",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.45
+   ],
+   "angle": 0.8
   },
   "Light_Screen_L": {
    "kind": "light",
@@ -269,27 +275,39 @@
     1.424
    ],
    "colour": "green",
-   "range": 2.0,
-   "intensity": 1.0,
+   "range": 2.5,
+   "intensity": 0.15,
    "flicker": false,
    "when": "on",
-   "shape": "point",
-   "part": "Light_L"
+   "shape": "spot",
+   "part": "Light_L",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.3
+   ],
+   "angle": 0.5
   },
   "Light_Shelf_L": {
    "kind": "light",
    "position": [
     0.29,
     1.335,
-    0.97
+    0.982
    ],
    "colour": "green",
-   "range": 2.0,
-   "intensity": 1.0,
+   "range": 1.5,
+   "intensity": 0.1,
    "flicker": false,
    "when": "on",
-   "shape": "point",
-   "part": "Light_L"
+   "shape": "spot",
+   "part": "Light_L",
+   "aim": [
+    0.0,
+    1.0,
+    -0.2
+   ],
+   "angle": 0.6
   },
   "Light_Grille_R": {
    "kind": "light",
@@ -299,12 +317,18 @@
     0.709
    ],
    "colour": "green",
-   "range": 2.0,
-   "intensity": 1.0,
+   "range": 2.5,
+   "intensity": 0.05,
    "flicker": false,
    "when": "on",
-   "shape": "point",
-   "part": "Light_R"
+   "shape": "spot",
+   "part": "Light_R",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.45
+   ],
+   "angle": 0.8
   },
   "Light_Screen_R": {
    "kind": "light",
@@ -314,27 +338,39 @@
     1.424
    ],
    "colour": "green",
-   "range": 2.0,
-   "intensity": 1.0,
+   "range": 2.5,
+   "intensity": 0.15,
    "flicker": false,
    "when": "on",
-   "shape": "point",
-   "part": "Light_R"
+   "shape": "spot",
+   "part": "Light_R",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.3
+   ],
+   "angle": 0.5
   },
   "Light_Shelf_R": {
    "kind": "light",
    "position": [
     -0.29,
     1.335,
-    0.97
+    0.982
    ],
    "colour": "green",
-   "range": 2.0,
-   "intensity": 1.0,
+   "range": 1.5,
+   "intensity": 0.1,
    "flicker": false,
    "when": "on",
-   "shape": "point",
-   "part": "Light_R"
+   "shape": "spot",
+   "part": "Light_R",
+   "aim": [
+    0.0,
+    1.0,
+    -0.2
+   ],
+   "angle": 0.6
   }
  }
 }

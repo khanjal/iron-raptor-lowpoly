@@ -675,5 +675,13 @@ below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED
 
 ## Emergency lights and agency cars (2026-12-22)
 
-Lamp groups are nodes of their own (`Light_L`, `Light_R`), modelled unlit, with a `light` marker on each lamp
-(`docs/assets/briefs/emergency-lights.md`). First of the set: the unmarked black sedan. The site goes to 1,430 models.
+Lamp groups are parts of kind `lamp` (`Light_L`, `Light_R`, `Light_C`): nothing to open, modelled unlit, each lamp with a `light`
+marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game lights them; the site's Lights switch shows it.
+
+- New: the MIB sedan and SUV, the FBI SUV, the deputy's SUV, the state police car and a work lamp on a stand. The sheriff's car,
+  ambulance and FBI van have their roof lamps split into lamp parts (their red swatches no longer shine by themselves).
+- Smoked windows are palette slot `clear_smoke` on their own material, `GlobalPaletteSmoke`.
+- A marker may be a spot with `aim` (model space) and `angle` (half angle, radians): the hidden lamps use it so that nothing
+  behind a lamp is lit. The game has to honour it.
+- Not done: the tow truck's beacon (the truck is on `main`, not yet in this branch).
+- The site goes to 1,435 models.

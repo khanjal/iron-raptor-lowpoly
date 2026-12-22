@@ -9,6 +9,7 @@ import math
 
 import engines
 import props_lib
+import vehicle_lamps as lamp
 from fresh_vehicles import (AMBER, BLK, CABIN, CABIN_TAG, CARGO, CARGO_1, CEILING, DARK, DOOR_R, ENGINE, FACTS, FLOOR, FRONT_DOOR, GAP,
                             HINGE, LAMP, LID_R, RED, TRIM, WHITE, FOUR_SIZE, V8_SIZE, _hood_cowl, _rod, _roof_rails, bay_fittings, hinge_arm, hinge_bracket, under_frame, arch_lip, belt_strap, bench_seat, bucket_seat, bumper,
                             crease, dashboard, disc, door, driveline, engine_bay, exhaust_run, fuel_flap, grille, hexa, hinge, inlay, interp, mark, pane, pedals, plate, prism, rect, screen_pillar, seat_mark,
@@ -394,9 +395,13 @@ class Police(Sedan):
         for x in (-0.48, 0.48):
             span(p, DARK, x - 0.05, x + 0.05, 0.14, 0.34, top - 0.002, top + 0.03)
         span(p, BLK, -0.68, 0.68, 0.12, 0.36, top + 0.028, top + 0.055)
-        for s, col in ((-1, RED), (1, "tile_blue")):
-            span(p, col, s * 0.16, s * 0.66, 0.14, 0.34, top + 0.055, top + 0.14)
-        span(p, TRIM, -0.155, 0.155, 0.15, 0.33, top + 0.055, top + 0.12)
+        for s, side, col, glow in ((-1, "R", RED, "red"), (1, "L", "tile_blue", "blue")):
+            with lamp.node(p, side, (s * 0.41, 0.24, top + 0.055)):
+                span(p, col, s * 0.16, s * 0.66, 0.14, 0.34, top + 0.055, top + 0.14)
+            lamp.marker(p, "Bar", side, (s * 0.41, 0.24, top + 0.17), glow, 1.0, 0.05)
+        with lamp.node(p, "C", (0.0, 0.24, top + 0.055)):
+            span(p, TRIM, -0.155, 0.155, 0.15, 0.33, top + 0.055, top + 0.12)
+        lamp.marker(p, "Bar", "C", (0.0, 0.24, top + 0.15), "cool", 1.0, 0.03)
 
     def spotlight(self):
         p = self.p

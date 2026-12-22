@@ -10,7 +10,7 @@ What it checks:
              Blender -> glTF, counting the translations of the nodes above it) plus `rest` along the axis for a slide
   storeys    a building's storey nodes have their own names and are in the GLB
   interactions  an entry's `interactions` file exists, is the model's own and agrees with `parts` and `lights`
-  materials  only GlobalPaletteGlass is blended (see-through), and anything blended is called that
+  materials  only GlobalPaletteGlass and GlobalPaletteSmoke are blended (see-through), and anything blended is called one of them
   variants   name existing ids, and are symmetric
   pages      index.html and stress.html: every script, stylesheet and import-map target exists; every id the page's own script (app.js, stress.js) looks up
              exists in the page; the scripts import files that exist
@@ -35,6 +35,7 @@ TYPE_RE = re.compile(r"^[a-z0-9-]+(/[a-z0-9-]+)+$")
 TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 FIELDS = {"id": str, "name": str, "type": str, "tags": list, "rigged": bool, "interactive": bool, "triangles": int, "size": list, "glb": str, "thumb": str, "parts": dict, "clips": list, "variants": list}
 GLASS_MATERIAL = "GlobalPaletteGlass"   # art/scripts/common.py GLASS_MATERIAL_NAME
+SMOKE_MATERIAL = "GlobalPaletteSmoke"   # art/scripts/common.py SMOKE_MATERIAL_NAME
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
@@ -364,8 +365,8 @@ def check_materials(doc, err):
     """Only the glass twin of the palette is see-through."""
     for m in doc.get("materials", []):
         blended = m.get("alphaMode") == "BLEND"
-        if blended != (m.get("name") == GLASS_MATERIAL):
-            err(f"material {m.get('name')!r} is {'blended' if blended else 'opaque'}; only {GLASS_MATERIAL} should be blended")
+        if blended != (m.get("name") in (GLASS_MATERIAL, SMOKE_MATERIAL)):
+            err(f"material {m.get('name')!r} is {'blended' if blended else 'opaque'}; only {GLASS_MATERIAL} and {SMOKE_MATERIAL} should be blended")
 
 
 def check_part_nodes(a, doc, err):
