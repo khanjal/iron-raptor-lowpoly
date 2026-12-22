@@ -1,5 +1,6 @@
 // The asset browser: search, categories, tag chips, a grid of thumbnails and the viewer panel. Reads manifest.json; deep links use the URL hash (#GV_Sedan_01).
 import { Viewer } from './viewer.js';
+import { reportWords } from './report.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
@@ -286,12 +287,17 @@ function issueUrl(template, fields) {
 // setupLook and setupOptions, so a redesigned panel only has to keep those two.
 function chosenWords(a) {
   if (state.loaded !== a.id) return '';
-  const v = state.viewer, open = v.partStates().filter((p) => p.open).map((p) => p.role);
-  return [...state.optionWords(), ...state.lookWords(), a.clips.length ? 'Clip: ' + v.clip : '', open.length ? 'Open: ' + open.join(', ') : ''].filter(Boolean).join('; ');
+  const v = state.viewer;
+  return reportWords({
+    options: state.optionWords(), look: state.lookWords(), clip: a.clips.length ? v.clip : '', startClip: a.clips.length ? state.startClip : '',
+    parts: v.partStates().map((p) => ({ ...p, atStart: state.startOpen.has(p.role) })),
+  });
 }
 
 function updateReportLinks() {
-  $('site-report').href = issueUrl('site_problem.yml', { url: location.href });
+  // Without the query: it holds the search text and filters, and nothing a person typed goes along. The model only if it is a real one.
+  const page = location.origin + location.pathname + (state.current ? '#' + state.current : '');
+  $('site-report').href = issueUrl('site_problem.yml', { url: page });
   const a = state.byId.get(state.current);
   if (!a) return;
   const title = `${a.name}: `, words = chosenWords(a);
@@ -306,8 +312,14 @@ function open(id) {
   else syncFromHash();
 }
 
+// The model named in the address. A hash that does not decode (#%E0%) is left as it is: an unknown id.
+function hashId() {
+  const raw = location.hash.slice(1);
+  try { return decodeURIComponent(raw); } catch (e) { console.warn('Not a model id:', e.message); return raw; }
+}
+
 function syncFromHash() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const id = hashId();
   let a = state.byId.get(id);
   if (!a && state.was.has(id)) { const w = state.was.get(id); a = w.asset; state.wantPaint = w.paint; state.wantTheme = w.theme; history.replaceState(null, '', location.pathname + location.search + '#' + a.id); }
   if (!a) { closeViewer(false); return; }
@@ -512,6 +524,8 @@ function setupControls(a, info) {
   $('speed-out').textContent = v.speed.toFixed(1) + '×';
   $('play').textContent = v.playing ? 'Pause' : 'Play';
   state.loaded = a.id;
+  state.startClip = v.clip;
+  state.startOpen = new Set(v.partStates().filter((p) => p.open).map((p) => p.role));
   updateReportLinks();
 }
 
@@ -555,7 +569,7 @@ $('play').addEventListener('click', () => {
   $('play').textContent = v.playing ? 'Pause' : 'Play';
 });
 // Read the address again as a link is about to be used, however it was changed.
-for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus']) $(id).addEventListener(type, updateReportLinks);
+for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus', 'click']) $(id).addEventListener(type, updateReportLinks);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) { if (state.max) setMax(false); else closeViewer(); } });
 
 try { state.max = localStorage.getItem('lowpoly-max') === '1'; } catch (e) { /* no storage: not maximised */ }
