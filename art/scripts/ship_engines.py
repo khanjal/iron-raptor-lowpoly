@@ -82,6 +82,7 @@ def thruster(p, centre, radius, axis="y", lines=RED, glow=AMBER):
     o = Vector(centre)
     front, back = loop(centre, radius, 0.0, axis, 10), loop(centre, radius, radius * 0.9, axis, 10)
     band(p, GREY, front, back)
+    p.poly(DARK, front, facing=tuple(-w))
     disc(p, DARK, back, axis)
     bell(p, tuple(o + w * (radius * 0.9)), radius * 0.86, radius * 0.95, axis, glow=glow)
     pump = o + w * (radius * 0.25) + v * (radius * 1.08)
@@ -93,11 +94,12 @@ def thruster(p, centre, radius, axis="y", lines=RED, glow=AMBER):
 
 def rocket(p, throat, size, axis="y"):
     """A small solid motor: tank, chamber, bell, feed pipe and igniter; `throat` is where the bell starts."""
-    u, v, w = AXES[axis]
+    _, v, w = AXES[axis]
     o = Vector(throat)
     bell(p, throat, size, size * 1.3, axis)
     chamber = [loop(throat, size * 0.5, -size * 0.7, axis, 8), loop(throat, size * 0.5, 0.0, axis, 8)]
     band(p, DARK, *chamber)
+    p.poly(DARK, chamber[0], facing=tuple(-w))
     tank = [loop(throat, size * f, -size * a, axis, 8) for f, a in ((0.3, 2.3), (0.82, 1.9), (0.82, 1.1), (0.3, 0.7))]
     for a, b in zip(tank, tank[1:]):
         band(p, RED, a, b)
@@ -140,21 +142,32 @@ def reactor(p, where, height, radius=0.36, glow=CYAN, pipes=True):
             chain(p, AMBER, [(x, y + s * radius * 0.7, z + height - 0.3), (x, y + s * radius * 1.35, z + height - 0.45), (x, y + s * radius * 1.35, z + 0.02)], 0.09)
 
 
+def half_housing(p, centre, radius):
+    """Half of a drum casing with a wall of some thickness, every edge of it closed."""
+    mid = Vector(centre)
+    back = loop(centre, radius, -radius * 0.7, "y", 10)[:6]
+    front = loop(centre, radius, radius * 0.5, "y", 10)[:6]
+    rows = [[back[k], front[k]] for k in range(6)]
+    inner = [[q + (Vector((mid.x, q.y, mid.z)) - q) * 0.08 for q in row] for row in rows]
+    for k in range(5):
+        p.poly(GREY, [rows[k][0], rows[k + 1][0], rows[k + 1][1], rows[k][1]], away_from=mid)
+        p.poly(DARK, [inner[k][0], inner[k + 1][0], inner[k + 1][1], inner[k][1]], toward=mid)
+        for end, way in ((0, -1), (1, 1)):
+            p.poly(GREY, [rows[k][end], rows[k + 1][end], inner[k + 1][end], inner[k][end]], facing=(0, way, 0))
+    for k in (0, 5):
+        p.poly(GREY, [rows[k][0], rows[k][1], inner[k][1], inner[k][0]], facing=(0, 0, -1))
+
+
 def broken_drive(p, centre, radius, yaw):
     """A drive thrown open: half its housing, a turbine wheel with bent blades and torn pipes, lying at `centre`."""
     x, y, z = centre
-    back = loop((x, y, z), radius, -radius * 0.7, "y", 10)[:6]
-    front = loop((x, y, z), radius, radius * 0.5, "y", 10)[:6]
-    for a0, a1, b0, b1 in zip(back, back[1:], front, front[1:]):
-        p.poly(GREY, [a0, a1, b1, b0], away_from=Vector(centre))
-        p.poly(DARK, [a0 + (Vector(centre) - a0) * 0.06, a1 + (Vector(centre) - a1) * 0.06, b1 + (Vector(centre) - b1) * 0.06,
-                      b0 + (Vector(centre) - b0) * 0.06], toward=Vector(centre))
+    half_housing(p, (x, y, z), radius)
     p.cyl(METAL, (x, y, z), radius * 0.28, radius * 0.5, n=8, axis="y")
     p.cyl(BLACK, (x, y - radius * 0.3, z), radius * 0.16, 0.1, n=8, axis="y")
     for k in range(9):
         deg = k * 40 + yaw
         dx, dz = polar(radius * 0.6, deg)
-        p.box(METAL if k % 4 else AMBER, (x + dx, y - radius * 0.12 * (k % 3), z + dz), (radius * 0.6, 0.06, radius * 0.18), rot=(20, -deg, 0))
+        p.box(METAL if k % 4 else AMBER, (x + dx, y - radius * 0.12 * (k % 3), z + dz), (radius * 0.7, 0.06, radius * 0.18), rot=(20, -deg, 0))
     for k, (dx, dz) in enumerate(((-1.25, 0.2), (1.2, -0.1), (0.3, 1.35))):
         chain(p, RED if k else AMBER, [(x, y + radius * 0.3, z), (x + dx * radius * 0.7, y + radius * 0.6, z + dz * radius * 0.8),
                                        (x + dx * radius, y + radius * (0.2 + 0.3 * k), max(0.05, z + dz * radius * 0.5))], radius * 0.14)

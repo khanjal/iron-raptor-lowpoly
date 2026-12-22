@@ -6,14 +6,16 @@ A pilot station fits a seated person of GP_Farmer_01's size in the Sit clip (hea
 `Seat_<name>` is the middle of the cushion's top: a sitter's origin is SEAT_HEIGHT below it and SEAT_BACK behind it, facing the station's way.
 """
 
-from ship_kit import (barrel_z, ACID, AMBER, BLUE, CYAN, DARK, GREY, METAL, RUST, WOOD, YELLOW, At, chain, polar, put, ring, turned_solid, circle, dome)
+from mathutils import Vector
+
+from ship_kit import (barrel_z, ACID, AMBER, BLUE, CLEAR, CYAN, DARK, GREY, METAL, RUST, SCREEN, WOOD, YELLOW, At, chain, polar, put, ring, turned_solid, circle, dome)
 
 SEATS = "leather_brown"                                   # every chair and bench, so seats are one paint part
 SEAT_HEIGHT = 0.48
 SEAT_BACK = 0.04
 
 
-def seat(p, where, colour, frame=METAL, yaw=180.0):
+def seat(p, where, frame=METAL, yaw=180.0):
     """A pilot's chair: pedestal, cushion, leaning-height back."""
     a = At(p, *where, yaw=yaw)
     a.box(frame, (0, 0.07, 0.23), (0.22, 0.22, 0.46))
@@ -35,6 +37,37 @@ def controls(p, where, frame=METAL, glow=CYAN, yaw=180.0):
         a.box(frame, (sx * 0.11, -0.66, 0.06), (0.11, 0.08, 0.12))
 
 
+def viewscreen(p, where, width=1.3, yaw=0.0, reach=0.98, frame=METAL, broken=False):
+    """A large glossy view screen at a seated pilot's eye height, `reach` m ahead of the station at `where`, on two posts: a picture of what lies
+    ahead (ground, horizon, stars) under one clear pane, which is what makes it glossy. broken leaves the picture dark and cracked."""
+    a = At(p, *where, yaw=yaw)
+    half, y, low, high = width / 2, -reach, 1.06, 1.76
+    for sx in (-1, 1):
+        a.box(frame, (sx * (half - 0.04), y, low / 2), (0.06, 0.06, low))
+    a.box(DARK, (0, y - 0.01, (low + high) / 2), (width, 0.05, high - low))
+    for z in (low, high):
+        a.box(frame, (0, y + 0.015, z), (width + 0.06, 0.09, 0.05))
+    for sx in (-1, 1):
+        a.box(frame, (sx * (half + 0.005), y + 0.015, (low + high) / 2), (0.05, 0.09, high - low - 0.05))
+
+    def patch(colour, x0, x1, z0, z1, depth):
+        a.p.poly(colour, [a.v((x0, y + depth, z0)), a.v((x1, y + depth, z0)), a.v((x1, y + depth, z1)), a.v((x0, y + depth, z1))],
+                 facing=tuple(Vector(a.v((0, 1, 0))) - Vector(a.v((0, 0, 0)))))
+
+    inner = half - 0.03
+    if broken:
+        patch(SCREEN, -inner, inner, low + 0.04, high - 0.04, 0.018)
+        for x0, z0, x1, z1 in ((-0.3, 1.2, 0.02, 1.45), (0.02, 1.45, 0.3, 1.68), (0.02, 1.45, -0.18, 1.7)):
+            a.rod(GREY, (x0 * width / 1.3, y + 0.024, z0), (x1 * width / 1.3, y + 0.024, z1), 0.008)
+    else:
+        patch(SCREEN, -inner, inner, 1.38, high - 0.04, 0.018)
+        patch(BLUE, -inner, inner, low + 0.04, 1.34, 0.018)
+        patch(CYAN, -inner, inner, 1.34, 1.38, 0.018)
+        for dx, z in ((-0.7, 1.62), (-0.35, 1.5), (0.1, 1.68), (0.45, 1.55), (0.72, 1.66)):
+            patch(GREY, dx * inner - 0.012, dx * inner + 0.012, z, z + 0.024, 0.02)
+    patch(CLEAR, -inner, inner, low + 0.04, high - 0.04, 0.045)
+
+
 def seat_at(a, local_y=SEAT_BACK, height=SEAT_HEIGHT, size=(0.52, 0.42, 0.0)):
     """Remember a sitting spot (the hip point on the cushion) in the frame `a`; number_seats() turns them into slots."""
     spots = getattr(a.p, "seat_spots", [])
@@ -50,9 +83,9 @@ def number_seats(p):
     return p
 
 
-def station(p, where, colour, frame=METAL, glow=CYAN, yaw=180.0):
+def station(p, where, frame=METAL, glow=CYAN, yaw=0.0):
     """A whole pilot station and its sitting spot."""
-    seat(p, where, colour, frame, yaw)
+    seat(p, where, frame, yaw)
     controls(p, where, frame, glow, yaw)
     seat_at(At(p, *where, yaw=yaw))
 
@@ -66,7 +99,7 @@ def mess(p, where, colour, top=GREY, frame=METAL):
     p.cyl(AMBER, (x, y - 0.18, z + 0.79), 0.06, 0.1, n=6)
     for sx in (-1, 1):
         spot = (x + sx * 1.02, y, z)
-        seat(p, spot, colour, frame, yaw=sx * -90.0)
+        seat(p, spot, frame, yaw=sx * -90.0)
         seat_at(At(p, *spot, yaw=sx * -90.0))
 
 
@@ -210,7 +243,7 @@ def core(p, where, glow=CYAN, cap=DARK, height=1.9):
         ring(p, METAL, (x, y, z + height * k), 0.22, 0.3, 0.06, n=6)
 
 
-def arc_bench(p, centre, radius, start, stop, colour, base=DARK, seats=4):
+def arc_bench(p, centre, radius, start, stop, base=DARK, seats=4):
     """A curved bench: `seats` straight seats round `centre` from angle `start` to `stop`, backs outward."""
     step = (stop - start) / seats
     for k in range(seats):
@@ -224,11 +257,11 @@ def arc_bench(p, centre, radius, start, stop, colour, base=DARK, seats=4):
         seat_at(a, size=(width, 0.48, 0.0))
 
 
-def fold_seat(p, where, colour, yaw=0.0):
+def fold_seat(p, where, yaw=0.0):
     """A fold-down seat hinged to the wall behind it, on a prop, with a back pad."""
     a = At(p, *where, yaw=yaw)
     a.box(SEATS, (0, -0.02, 0.45), (0.56, 0.4, 0.07))
-    a.box(SEATS, (0, 0.18, 0.95), (0.5, 0.06, 0.6))
+    a.box(SEATS, (0, 0.2, 0.95), (0.5, 0.08, 0.6))
     a.rod(METAL, (0, -0.14, 0.43), (0, 0.19, 0.12), 0.05)
     a.box(METAL, (0, 0.205, 0.45), (0.56, 0.05, 0.1))
     seat_at(a, local_y=-0.04, height=0.485, size=(0.56, 0.4, 0.0))

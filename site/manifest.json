@@ -18437,7 +18437,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 140,
+   "triangles": 152,
    "size": [
     0.14,
     0.28,
@@ -23516,7 +23516,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Seat",
+     "part": "Seats",
      "swatch": 126,
      "hex": "#9A5530"
     },
@@ -23705,7 +23705,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Stool seats",
+     "part": "Seats",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -24063,7 +24063,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4278,
+   "triangles": 4292,
    "size": [
     7.128,
     3.65,
@@ -24080,9 +24080,9 @@
       0
      ],
      "pivot": [
-      -1.305,
+      -1.2,
       1.1,
-      1.42
+      -1.455
      ],
      "limit": -90.0,
      "rest": 0.0
@@ -24121,6 +24121,11 @@
      "part": "Belly",
      "swatch": 84,
      "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24139,7 +24144,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1024,
+   "triangles": 1064,
    "size": [
     6.76,
     2.05,
@@ -24182,6 +24187,11 @@
      "part": "Engine fittings",
      "swatch": 84,
      "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24201,30 +24211,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3150,
+   "triangles": 3314,
    "size": [
     5.6,
-    4.57,
-    17.521
+    4.47,
+    18.2
    ],
    "glb": "models/SH_Cigar_01.glb",
    "thumb": "thumbs/SH_Cigar_01.png",
    "parts": {
-    "LockerDoor": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      1.08,
-      2.9,
-      -3.8
-     ],
-     "limit": -90.0,
-     "rest": 0.0
-    },
     "ShipRamp": {
      "kind": "hinge",
      "axis": [
@@ -24234,10 +24229,25 @@
      ],
      "pivot": [
       0.0,
-      2.04,
-      -6.9
+      1.32,
+      -1.6
      ],
-     "limit": -129.606,
+     "limit": -22.5,
+     "rest": 0.0
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.15,
+      2.9,
+      -3.8
+     ],
+     "limit": -90.0,
      "rest": 0.0
     }
    },
@@ -24254,6 +24264,16 @@
      "part": "Collars and hatch",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Decks and ramp treads",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24277,11 +24297,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3585,
+   "triangles": 5052,
    "size": [
-    13.375,
-    7.13,
-    16.513
+    13.597,
+    7.12,
+    17.92
    ],
    "glb": "models/GV_CrashedShip_01.glb",
    "thumb": "thumbs/GV_CrashedShip_01.png",
@@ -24294,9 +24314,9 @@
       0
      ],
      "pivot": [
-      -3.405,
+      -4.305,
       1.35,
-      -0.4
+      0.1
      ],
      "limit": -90.0,
      "rest": 0.0
@@ -24327,12 +24347,12 @@
      "hex": "#A9B5A4"
     },
     {
-     "part": "Belly",
+     "part": "Decks and consoles",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Struts and rim",
+     "part": "Belly and struts",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -24340,6 +24360,11 @@
      "part": "Earth",
      "swatch": 9,
      "hex": "#7A5C3E"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24358,10 +24383,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 848,
+   "triangles": 830,
    "size": [
     5.82,
-    1.761,
+    1.811,
     7.21
    ],
    "glb": "models/SH_Dart_01.glb",
@@ -24401,6 +24426,11 @@
      "part": "Engine nozzles",
      "swatch": 84,
      "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24505,7 +24535,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4360,
+   "triangles": 4564,
    "size": [
     16.0,
     13.41,
@@ -24623,6 +24653,11 @@
      "part": "Ring, cap and legs",
      "swatch": 81,
      "hex": "#6E4FA0"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24643,7 +24678,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1181,
+   "triangles": 1469,
    "size": [
     2.407,
     2.775,
@@ -24691,6 +24726,11 @@
      "part": "Stripe",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24714,10 +24754,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5190,
+   "triangles": 5240,
    "size": [
     15.68,
-    8.69,
+    8.99,
     20.838
    ],
    "glb": "models/GV_ShipFreighter_01.glb",
@@ -24839,9 +24879,91 @@
      "hex": "#2F5F8F"
     },
     {
-     "part": "Window frame",
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ]
+  },
+  {
+   "id": "SH_Lander_01",
+   "name": "Lander",
+   "type": "vehicles/ship/lander",
+   "tags": [
+    "alien",
+    "four",
+    "lander",
+    "legs",
+    "new",
+    "sci-fi",
+    "ship",
+    "walk-in"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3142,
+   "size": [
+    9.7,
+    5.024,
+    9.7
+   ],
+   "glb": "models/SH_Lander_01.glb",
+   "thumb": "thumbs/SH_Lander_01.png",
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.03,
+      2.0,
+      -1.5
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.14,
+      2.9
+     ],
+     "limit": 116.006,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SH_Lander_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Legs",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Belly",
      "swatch": 84,
      "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24860,7 +24982,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 7312,
+   "triangles": 9396,
    "size": [
     81.0,
     34.0,
@@ -24879,7 +25001,7 @@
      "pivot": [
       11.93,
       3.2,
-      -8.0
+      -8.2
      ],
      "limit": -90.0,
      "rest": 0.0
@@ -24894,7 +25016,7 @@
      "pivot": [
       -11.93,
       3.2,
-      -6.0
+      -6.2
      ],
      "limit": -90.0,
      "rest": 0.0
@@ -24928,6 +25050,11 @@
      "part": "Pods and tower",
      "swatch": 43,
      "hex": "#A9B5A4"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -24988,31 +25115,16 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2938,
+   "triangles": 1816,
    "size": [
-    9.7,
-    5.024,
-    9.7
+    9.161,
+    5.0,
+    9.161
    ],
    "glb": "models/SH_Scout_01.glb",
    "thumb": "thumbs/SH_Scout_01.png",
    "parts": {
-    "LockerDoor": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      1.55,
-      2.0,
-      1.03
-     ],
-     "limit": -90.0,
-     "rest": 0.0
-    },
-    "ShipRamp": {
+    "Canopy": {
      "kind": "hinge",
      "axis": [
       1,
@@ -25021,10 +25133,10 @@
      ],
      "pivot": [
       0.0,
-      1.14,
-      2.9
+      3.086,
+      -0.71
      ],
-     "limit": 116.006,
+     "limit": -65.0,
      "rest": 0.0
     }
    },
@@ -25034,18 +25146,23 @@
    "paintable": [
     {
      "part": "Hull",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Legs and door frame",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Belly",
+     "part": "Belly and frames",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Rim and cockpit",
      "swatch": 84,
      "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -25123,6 +25240,11 @@
      "part": "Engine fittings",
      "swatch": 84,
      "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   }

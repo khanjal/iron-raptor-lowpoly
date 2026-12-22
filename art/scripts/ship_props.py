@@ -104,7 +104,7 @@ def jars(name="GV_ShipJars_01"):
     p = made(name, (-1.02, -0.341, 0, 1.02, 0.33, 1.8))
     p.box(METAL, (0, 0.02, 0.4), (1.96, 0.56, 0.8))
     p.box(DARK, (0, -0.265, 0.4), (1.8, 0.02, 0.5))
-    p.box(CYAN, (0, -0.28, 0.7), (1.8, 0.012, 0.04))
+    p.box(CYAN, (0, -0.265, 0.7), (1.8, 0.012, 0.04))
     for k, (colour, tall) in enumerate(((ACID, 0.95), (VIOLET, 0.8), (ACID, 0.7))):
         x = (k - 1) * 0.66
         p.cyl(DARK, (x, 0, 0.85), 0.27, 0.1, n=8)
@@ -196,7 +196,7 @@ def sample_rack(name="GV_ShipSampleRack_01"):
 def helm(name="GV_ShipHelm_01"):
     """A pilot's chair before a wrap console and screen."""
     p = made(name)
-    fit_.station(p, (0.0, -0.73, 0.0), DARK, yaw=180.0)
+    fit_.station(p, (0.0, -0.73, 0.0), yaw=180.0)
     backplate(p, 1.44, 0.29, 1.0, METAL)
     for sx in (-1, 1):
         p.box(DARK, (sx * 0.66, -0.05, 0.4), (0.14, 0.6, 0.8))
@@ -222,7 +222,7 @@ def navscreen(name="GV_ShipNavScreen_01"):
         p.box(colour, q, (0.08, 0.04, 0.08))
     p.box(METAL, (0, 0.18, 0.5), (0.3, 0.14, 1.0))
     p.box(METAL, (0, 0.05, 0.05), (1.0, 0.4, 0.1))
-    p.box(DARK, (0, -0.1, 0.72), (1.2, 0.26, 0.1))
+    p.box(DARK, (0, -0.04, 0.72), (1.2, 0.38, 0.1))
     for k in range(6):
         p.box((AMBER, ACID)[k % 2], (-0.4 + 0.16 * k, -0.18, 0.79), (0.08, 0.08, 0.04))
     return p

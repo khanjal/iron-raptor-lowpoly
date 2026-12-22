@@ -81,13 +81,15 @@ def abduction_ufo():
     for deg in (90, 210, 330):
         talon(p, deg)
     for sx in (1, -1):
-        fit_.station(p, (sx * 0.45, 0.85, FLOOR), DARK, yaw=180.0)
-    fit_.table(p, (1.45, -0.6, FLOOR))
-    for x, y in ((-1.7, -0.3), (-1.7, 0.55), (-1.45, 1.35)):
+        where = (sx * 1.05, -0.7, FLOOR)
+        fit_.station(p, where)
+        fit_.viewscreen(p, where, width=0.8)
+    fit_.table(p, (0.0, 1.0, FLOOR))
+    for x, y in ((-1.8, 0.15), (1.85, 0.0)):
         fit_.tube(p, (x, y, FLOOR), height=1.7, radius=0.3)
     eng.reactor(p, (1.55, 1.15, FLOOR), 2.0, radius=0.3)
     eng.rail(p, [(0.98, 1.55), (1.0, 0.65), (2.05, 0.62)], FLOOR)
-    fit_.cabinet(p, (-1.55, -1.02, FLOOR), 0.8, 0.45, 1.3, METAL, yaw=90)
+    fit_.cabinet(p, (-0.8, 1.7, FLOOR), 0.8, 0.45, 1.3, METAL)
     fit_.hold(p, (0.0, -1.3, FLOOR), (1.0, 0.8, 1.9))
     entry.door(p, (METAL, GREY, CYAN, DARK), bands=((0.95, 1.1),), treads=5)
     return fit_.done(p)

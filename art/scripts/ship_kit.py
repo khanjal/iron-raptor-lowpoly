@@ -84,12 +84,12 @@ def _object(bm, name):
     return ob
 
 
-def cut(bm, cutters):
-    """bm with every cutter taken out of it (exact boolean)."""
+def cut(bm, cutters, operation="DIFFERENCE"):
+    """bm with every cutter taken out of it (exact boolean), or with "INTERSECT" only what lies inside each."""
     for cutter in cutters:
         a, b = _object(bm, "cut_a"), _object(cutter.copy(), "cut_b")
         mod = a.modifiers.new("cut", "BOOLEAN")
-        mod.operation, mod.solver, mod.object = "DIFFERENCE", "EXACT", b
+        mod.operation, mod.solver, mod.object = operation, "EXACT", b
         bm = bmesh.new()
         bm.from_object(a, bpy.context.evaluated_depsgraph_get())
         for ob in (a, b):
@@ -146,41 +146,92 @@ def hinge_lugs(p, colour, half, y, z, radius, leaf=0.0):
             put(p, box_bm(span[0] + 0.001, span[1] - 0.001, y - radius * 0.7, y + radius * 0.7, z - leaf, z), colour)
 
 
-def door(p, hinge_y, hinge_z, width, length, thick, front, colours, rest_open, bands=(), treads=7):
+def split(x0, x1, u0, u1, window):
+    """The rectangle x0..x1 by u0..u1 with the window (u0, u1, half width) taken out of it, as up to four rectangles."""
+    if window is None or u1 <= window[0] or u0 >= window[1]:
+        return [(x0, x1, u0, u1)]
+    low, high, half = window
+    a, b = max(u0, low), min(u1, high)
+    out = [(x0, x1, u0, a), (x0, x1, b, u1), (x0, min(x1, -half), a, b), (max(x0, half), x1, a, b)]
+    return [r for r in out if r[1] - r[0] > 1e-6 and r[3] - r[2] > 1e-6]
+
+
+class Slab:
+    """A door's slab, standing on its hinge line: flat rectangles on its two faces, with an optional window through it."""
+
+    def __init__(self, p, hinge_y, hinge_z, front, thick, window):
+        self.p, self.z, self.front, self.window = p, hinge_z, front, window
+        self.y_out, self.y_in = hinge_y, hinge_y - front * thick
+
+    def quad(self, colour, y, x0, x1, u0, u1, out):
+        face(self.p, colour, [(x0, y, self.z + u0), (x1, y, self.z + u0), (x1, y, self.z + u1), (x0, y, self.z + u1)], (0, out, 0))
+
+    def outer(self, colour, x0, x1, u0, u1):
+        for rect in split(x0, x1, u0, u1, self.window):
+            self.quad(colour, self.y_out, *rect, self.front)
+
+    def inner(self, colour, x0, x1, u0, u1):
+        for rect in split(x0, x1, u0, u1, self.window):
+            self.quad(colour, self.y_in, *rect, -self.front)
+
+    def glaze(self, frame):
+        """One clear pane in the window, and the window's four reveals."""
+        low, high, half = self.window
+        self.quad(CLEAR, (self.y_out + self.y_in) / 2, -half, half, low, high, self.front)
+        for x, out in ((-half, 1), (half, -1)):
+            face(self.p, frame, [(x, self.y_out, self.z + low), (x, self.y_in, self.z + low), (x, self.y_in, self.z + high), (x, self.y_out, self.z + high)], (out, 0, 0))
+        for u, out in ((low, 1), (high, -1)):
+            face(self.p, frame, [(-half, self.y_out, self.z + u), (half, self.y_out, self.z + u), (half, self.y_in, self.z + u), (-half, self.y_in, self.z + u)], (0, 0, out))
+
+
+def door_front(slab, w, length, edge, panel, stripe, bands, rim=0.14):
+    cuts = sorted({0.0, rim, length - rim, length, *[u for b in bands for u in b]})
+    for u0, u1 in zip(cuts, cuts[1:]):
+        mid = (u0 + u1) / 2
+        if mid < rim or mid > length - rim:
+            slab.outer(edge, -w, w, u0, u1)
+            continue
+        inner = stripe if any(a <= mid <= b for a, b in bands) else panel
+        slab.outer(edge, -w, -w + rim, u0, u1)
+        slab.outer(inner, -w + rim, w - rim, u0, u1)
+        slab.outer(edge, w - rim, w, u0, u1)
+
+
+def door_back(slab, w, length, edge, panel, tread, treads, rim=0.14):
+    """The walking face: treads, and lit kerbs on both sides."""
+    step = length / (2 * treads + 1)
+    for k in range(2 * treads + 1):
+        slab.inner(tread if k % 2 else panel, -w + rim, w - rim, k * step, (k + 1) * step)
+    for sx in (-1, 1):
+        slab.inner(edge, *sorted((sx * w, sx * (w - rim))), 0.0, length)
+
+
+def door_edges(p, slab, w, length, edge):
+    y_out, y_in, z0 = slab.y_out, slab.y_in, slab.z
+    for x, out in ((-w, -1), (w, 1)):
+        face(p, edge, [(x, y_out, z0), (x, y_in, z0), (x, y_in, z0 + length), (x, y_out, z0 + length)], (out, 0, 0))
+    for z, out in ((z0, -1), (z0 + length, 1)):
+        face(p, edge, [(-w, y_out, z), (w, y_out, z), (w, y_in, z), (-w, y_in, z)], (0, 0, out))
+
+
+def door(p, hinge_y, hinge_z, width, length, thick, front, colours, rest_open, bands=(), treads=7, window=None):
     """The part `ShipRamp`, built shut: a slab standing in its frame with its outer face flush at y = hinge_y, hinged on its outer bottom edge.
     front is -1 for a door in the front face, +1 for one in the rear. Returns the opening angle that puts its tip on the ground (z 0).
-    colours = (edge, panel, stripe, tread); bands are (u0, u1) heights of the stripe on the outer face."""
+    colours = (edge, panel, stripe, tread); bands are (u0, u1) heights of the stripe on the outer face; window = (u0, u1, half width) of a port."""
     edge, panel, stripe, tread = colours
     angle = math.degrees(math.acos(-hinge_z / length))
     limit = angle if front < 0 else -angle
-    y_out, y_in = hinge_y, hinge_y - front * thick
     w = width / 2
     hinge_lugs(p, edge, w, hinge_y, hinge_z, KNUCKLE)
     with p.part(RAMP, pivot=(0, hinge_y, hinge_z), kind=HINGE, axis="x", limit=round(limit, 3), rest=round(limit, 3) if rest_open else 0.0):
-        def quad(colour, y, x0, x1, u0, u1, out):
-            face(p, colour, [(x0, y, hinge_z + u0), (x1, y, hinge_z + u0), (x1, y, hinge_z + u1), (x0, y, hinge_z + u1)], (0, out, 0))
         for sx in (-1, 1):
             put(p, barrel_x(*sorted((sx * (w - 0.24), sx * w)), hinge_y, hinge_z), edge)
-        rim = 0.14
-        cuts = sorted({0.0, rim, length - rim, length, *[u for b in bands for u in b]})
-        for u0, u1 in zip(cuts, cuts[1:]):
-            mid = (u0 + u1) / 2
-            inner = stripe if any(a <= mid <= b for a, b in bands) else panel
-            if mid < rim or mid > length - rim:
-                quad(edge, y_out, -w, w, u0, u1, front)
-            else:
-                quad(edge, y_out, -w, -w + rim, u0, u1, front)
-                quad(inner, y_out, -w + rim, w - rim, u0, u1, front)
-                quad(edge, y_out, w - rim, w, u0, u1, front)
-        step = length / (2 * treads + 1)
-        for k in range(2 * treads + 1):
-            quad(tread if k % 2 else panel, y_in, -w + rim, w - rim, k * step, (k + 1) * step, -front)
-        for sx in (-1, 1):                                    # lit kerbs on the walking face
-            quad(edge, y_in, *sorted((sx * w, sx * (w - rim))), 0.0, length, -front)
-        for x, out in ((-w, -1), (w, 1)):
-            face(p, edge, [(x, y_out, hinge_z), (x, y_in, hinge_z), (x, y_in, hinge_z + length), (x, y_out, hinge_z + length)], (out, 0, 0))
-        for z, out in ((hinge_z, -1), (hinge_z + length, 1)):
-            face(p, edge, [(-w, y_out, z), (w, y_out, z), (w, y_in, z), (-w, y_in, z)], (0, 0, out))
+        slab = Slab(p, hinge_y, hinge_z, front, thick, window)
+        door_front(slab, w, length, edge, panel, stripe, bands)
+        door_back(slab, w, length, edge, panel, tread, treads)
+        door_edges(p, slab, w, length, edge)
+        if window:
+            slab.glaze(edge)
     return angle
 
 
@@ -233,8 +284,8 @@ class Entry:
         passage = box_bm(-self.width / 2 - 0.02, self.width / 2 + 0.02, deep[0], deep[1], self.floor, self.hinge + self.length - 0.02)
         return [frame, passage, *hinge_sockets(self.y, self.hinge, self.width)]
 
-    def door(self, p, colours, rest_open=False, bands=(), treads=5):
-        return door(p, self.y, self.hinge, self.width, self.length, THICK, self.front, colours, rest_open, bands=bands, treads=treads)
+    def door(self, p, colours, rest_open=False, bands=(), treads=5, window=None):
+        return door(p, self.y, self.hinge, self.width, self.length, THICK, self.front, colours, rest_open, bands=bands, treads=treads, window=window)
 
 
 def lined(inside, wall, floor, ceiling, outside):

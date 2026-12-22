@@ -126,12 +126,14 @@ def apply_paints(assets, paint_specs, entries, models=None):
     (palette.common) for its first part and a colour box for each part. A GLB that is not there leaves the model without."""
     ids = {a["id"] for a in assets}
     models = Path(models or ROOT / "site" / "models")
+    names = paints_tool.part_names()
     for a in assets:
         a["variants"] = [v for v in a["variants"] if v in ids]
         spec = paint_specs.get(a["id"])
         if not spec:
             glb = models / f"{a['id']}.glb"
-            parts = paints_tool.auto_parts(glb, entries) if glb.is_file() else []
+            keep = [sw for sw, name in names.get(a["id"], {}).items() if name == "Seats"]        # seats can always be painted, however small
+            parts = paints_tool.auto_parts(glb, entries, keep) if glb.is_file() else []
             if parts:
                 a["paintable"] = parts
             continue

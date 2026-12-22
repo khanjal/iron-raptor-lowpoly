@@ -3,92 +3,29 @@
  "id": "SH_Scout_01",
  "space": "blender",
  "parts": {
-  "LockerDoor": {
-   "kind": "hinge",
-   "axis": "z",
-   "pivot": [
-    1.55,
-    -1.03,
-    2.0
-   ],
-   "limit": -90.0,
-   "rest": 0.0
-  },
-  "ShipRamp": {
+  "Canopy": {
    "kind": "hinge",
    "axis": "x",
    "pivot": [
     0.0,
-    -2.9,
-    1.14
+    0.71,
+    3.086
    ],
-   "limit": 116.006,
+   "limit": -65.0,
    "rest": 0.0
   }
  },
  "slots": {
   "Seat_1": {
    "position": [
-    0.56,
-    0.46,
-    1.68
-   ],
-   "size": [
-    0.52,
-    0.42,
-    0.0
-   ],
-   "part": null
-  },
-  "Seat_2": {
-   "position": [
-    -0.56,
-    0.46,
-    1.68
-   ],
-   "size": [
-    0.52,
-    0.42,
-    0.0
-   ],
-   "part": null
-  },
-  "Cargo_1": {
-   "position": [
-    1.2,
-    -1.28,
-    1.24
-   ],
-   "size": [
-    0.62,
-    0.46,
-    0.73
-   ],
-   "part": null
-  },
-  "Cargo_2": {
-   "position": [
-    1.2,
-    -1.28,
-    2.0
-   ],
-   "size": [
-    0.62,
-    0.46,
-    0.73
-   ],
-   "part": null
-  },
-  "Cargo_3": {
-   "position": [
     0.0,
-    -0.9,
-    1.2
+    0.19,
+    2.68
    ],
    "size": [
-    1.0,
-    0.9,
-    1.9
+    0.52,
+    0.42,
+    0.0
    ],
    "part": null
   }

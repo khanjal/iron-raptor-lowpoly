@@ -15,7 +15,6 @@ import math
 from math import radians
 from pathlib import Path
 
-import bmesh
 from mathutils import Vector
 
 _HERE = Path(__file__).resolve().parent
