@@ -1,22 +1,23 @@
 """The arachnids: house spider, wolf spider, orb-weaver, jumping spider and scorpion (shapes: insect_shapes.py; the brief: docs/assets/briefs/insects.md)."""
 
-from insect_shapes import (BLACK, BROWN, DARK, RUST, TAN, V, WHITE, ball, body, critter, dot, eye, legs, loft, moving, ring, side_tag, tube)
+from insect_shapes import (BLACK, BROWN, DARK, RUST, TAN, V, WHITE, ball, body, critter, disc, eye, glint_mark, legs, loft, moving, ring, side,
+                           side_tag, tube)
 
 GROUP = "arachnids"
 SPIDER = "spider"                                              # the motion insect_anim keys
-ORANGE = "food_orange"
+PALE = "skin"                                                  # the pale orange of an orb-weaver's cross
 
 
 @critter(GROUP, "Spider", "GN_Spider_01", SPIDER, 26.7, -0.9, span=True)
 def house_spider(p):
     """The cellar spider: a small pale-marked body slung low between eight needle legs whose knees stand far above it."""
-    body(p, lambda i, j: TAN if j == 0 and i == 1 else DARK,
+    body(p, lambda i, j: TAN if side(8, j) == 0 and i == 1 else DARK,
          [(0.5, 5.8, 0.7, 0.7), (2.0, 6.3, 2.4, 2.4, 2.1), (4.4, 6.8, 3.2, 3.2, 2.7), (7.0, 6.8, 2.7, 2.7, 2.3), (8.8, 6.5, 0, 0)])
-    body(p, DARK, [(-3.9, 5.4, 0.9, 0.9), (-2.7, 5.9, 2.4, 1.9, 1.5), (-0.3, 5.8, 2.3, 1.7, 1.4), (1.1, 5.7, 0.7, 0.7)])
-    dot(p, TAN, (0, -1.6, 7.6), (0, -0.2, 1), 0.6, n=5)
+    body(p, DARK, [(-3.9, 5.4, 0.9, 0.9), (-2.7, 5.9, 2.4, 1.9, 1.5), (-0.3, 5.8, 2.3, 1.7, 1.4), (1.1, 5.7, 0.7, 0.7)],
+         marks=[disc(TAN, (0, -1.5, 7.65), (0, 0, 1), 0.65, n=6, long=1.3)])
     for s in (-1, 1):
-        ball(p, BLACK, (s * 1.0, -3.4, 6.7), (0.85, 0.85, 0.85), rings=1)
-        dot(p, WHITE, (s * 1.18, -4.1, 7.05), (s * 0.3, -1, 0.3), 0.3, n=4, rise=0.06)
+        at, radii = (1.0, -3.4, 6.7), (0.85, 0.85, 0.85)
+        ball(p, BLACK, (s * at[0], at[1], at[2]), radii, rings=1, marks=[glint_mark(s, at, radii, 0.3)])
         tube(p, BLACK, [(s * 0.55, -3.2, 5.0), (s * 0.7, -4.2, 3.6), (s * 0.2, -4.3, 2.6)], [0.45, 0.35, 0])
         tube(p, DARK, [(s * 1.2, -2.8, 5.0), (s * 2.6, -5.4, 5.8), (s * 2.4, -6.6, 3.4)], [0.3, 0.27, 0.22])
     table = []
@@ -41,12 +42,15 @@ def banded_legs(p, table, hip_x, hip_z, knee_z, radii, colours):
 @critter(GROUP, "WolfSpider", "GN_WolfSpider_01", SPIDER, 44.3, -0.84, span=True)
 def wolf_spider(p):
     """Low, heavy and hairy: a pale stripe down the head and a pale pattern down a fat abdomen, two big forward eyes over a row of small ones, dark fangs."""
-    loft(p, lambda i, j: TAN if j in (0, 7) else DARK,
+    loft(p, lambda i, j: TAN if side(8, j) == 0 else DARK,
          [ring(-7.8, 6.2, 2.3, 2.4, 1.8), ring(-6.0, 6.4, 3.7, 3.2, 2.2), ring(-2.0, 6.3, 4.6, 3.0, 2.3), ring(2.0, 5.9, 3.9, 2.3, 2.0), ring(4.0, 5.6, 1.5, 1.2)])
-    pattern = {(0, 0): TAN, (0, 7): TAN, (1, 0): TAN, (1, 7): TAN, (3, 0): TAN, (3, 7): TAN, (1, 1): DARK, (1, 6): DARK, (2, 1): DARK, (2, 6): DARK,
-               (3, 1): DARK, (3, 6): DARK}
+    def pattern(i, j):                                                                  # a pale line down the middle, dark flanks beside it
+        if side(8, j) == 0 and i != 2:
+            return TAN
+        return DARK if side(8, j) == 1 and i in (1, 2, 3) else BROWN
+
     stations = [(3.4, 6.0, 1.4, 1.4), (5.4, 6.9, 5.0, 3.8), (9.0, 7.6, 6.7, 4.9), (12.8, 7.4, 6.2, 4.5), (15.9, 6.5, 3.9, 3.0)]
-    loft(p, lambda i, j: pattern.get((i, j), BROWN), [ring(*s) for s in stations] + [ring(18.0, 5.8, 0, 0)])
+    loft(p, pattern, [ring(*s) for s in stations] + [ring(18.0, 5.8, 0, 0)])
     for s in (-1, 1):
         tube(p, DARK, [(s * 0.9, 16.8, 5.6), (s * 1.3, 19.0, 4.9)], [0.5, 0])
         eye(p, s, (1.45, -7.6, 7.8), (1.45, 1.2, 1.45), BLACK, glint=0.45)
@@ -61,13 +65,12 @@ def wolf_spider(p):
 @critter(GROUP, "OrbWeaver", "GN_OrbWeaver_01", SPIDER, 39.7, -3.04, span=True)
 def orb_weaver(p):
     """A great round abdomen carried high with a pale cross on it, a small head, thin legs banded brown and held in pairs fore and aft."""
-    body(p, lambda i, j: RUST if j in (2, 3, 4, 5) or i == 3 else BROWN,
+    spots = [(0.0, 2.3, 0.7), (0.0, 3.95, 0.7), (0.0, 6.15, 1.1), (0.0, 7.9, 0.4), (0.0, 9.5, 0.65)]           # the cross: down the middle
+    spots += [(s * x, 6.15, r) for s in (-1, 1) for x, r in ((1.95, 0.65), (4.3, 0.95))]                         # and across the widest part
+    cross = [disc(PALE, (x, y, 14.0), (0, 0, 1), r, n=6, long=1.15, reach=4.0) for x, y, r in spots]
+    body(p, lambda i, j: RUST if side(8, j) >= 3 or i == 3 else BROWN,
          [(-0.6, 7.6, 1.6, 1.8), (1.4, 8.8, 5.6, 4.8, 3.6), (4.8, 9.6, 7.4, 6.4, 4.8), (8.4, 9.4, 6.6, 5.6, 4.4), (11.0, 8.4, 3.8, 3.4, 3.0),
-          (12.6, 7.8, 0, 0)])
-    for y, z, r in ((0.9, 12.85, 1.1), (3.2, 14.6, 1.4), (5.8, 15.5, 1.5), (8.6, 14.65, 1.2)):
-        dot(p, ORANGE, (0, y, z), (0, (y - 5.0) * 0.12, 1), r, n=4, rise=0.3)
-    for s in (-1, 1):
-        dot(p, ORANGE, (s * 2.9, 3.6, 14.9), (s * 0.4, -0.2, 1), 1.3, n=4, rise=0.3)
+          (12.6, 7.8, 0, 0)], marks=cross)
     body(p, RUST, [(-7.4, 6.6, 1.3, 1.3), (-5.8, 6.9, 2.8, 2.2, 1.8), (-2.6, 6.9, 3.1, 2.2, 1.9), (-0.2, 7.0, 1.4, 1.4)])
     for s in (-1, 1):
         eye(p, s, (1.0, -7.2, 7.8), (0.85, 0.8, 0.85), BLACK, glint=0.3)
@@ -82,7 +85,7 @@ def jumping_spider(p):
     """A square furry head that is nearly all face: two enormous eyes, two small ones beside them, white moustache palps and short stout legs."""
     loft(p, BLACK, [ring(-2.9, 3.0, 1.9, 1.5, 1.2), ring(-2.2, 3.2, 2.35, 2.0, 1.3), ring(-0.4, 3.1, 2.2, 1.8, 1.3), ring(0.8, 2.8, 1.2, 1.0)])
     stations = [(0.6, 2.6, 0.7, 0.7), (1.4, 2.9, 1.7, 1.5, 1.2), (2.9, 3.0, 2.0, 1.75, 1.35), (4.3, 2.7, 1.3, 1.2, 0.9), (5.0, 2.5, 0, 0)]
-    loft(p, lambda i, j: WHITE if j in (0, 7) and i == 1 else BROWN, [ring(*s) for s in stations])
+    loft(p, lambda i, j: WHITE if side(8, j) == 0 and i == 1 else BROWN, [ring(*s) for s in stations])
     for s in (-1, 1):
         eye(p, s, (0.85, -2.85, 3.55), (0.9, 0.65, 0.9), BLACK, glint=0.5)
         eye(p, s, (1.95, -2.35, 4.15), (0.45, 0.42, 0.45), BLACK, glint=0.2)
