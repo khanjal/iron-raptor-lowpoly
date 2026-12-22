@@ -1,0 +1,43 @@
+"""Headwear: each says in hat_line how high the hair under it still shows, and clears hair HAT_ROOM thick (see kit_pieces)."""
+
+from mathutils import Vector
+
+from fresh_people import HEAD
+from kit_pieces import LAYERS, Piece, lip, piece
+
+
+@piece
+def cap(colour="flannel", badge="straw"):
+    """A feed cap: a tall front panel and a short peak tipped up, so it does not shade the eyes."""
+    def draw(f, head):
+        chin, y0, w = head["chin"], head["y"], head["size"][0]
+        outline = ((0, -.120), (.070, -.108), (.114, -.040), (.116, .050), (.074, .118), (0, .134), (-.074, .118), (-.116, .050), (-.114, -.040), (-.070, -.108))
+        rings = [[Vector((x * k * w, yy * k + y0 + dy, chin + z + (-.012 if yy > 0 else 0) + (lift if yy < -.05 else 0))) for x, yy in outline]
+                 for z, k, dy, lift in ((.228, 1.01, 0, .004), (.272, 1.01, 0, .012), (.320, .76, .010, .020), (.340, .34, .012, .010))]
+        f.s.loft(rings, colour, HEAD, caps=(False, True))
+        lip(f, rings[0], (0, y0, chin + .228), .012, (0, 0, .018), colour, HEAD)
+        peak = [(-.082, -.100, .234), (-.070, -.168, .244), (-.030, -.190, .247), (.030, -.190, .247), (.070, -.168, .244), (.082, -.100, .234), (0, -.112, .244)]
+        f.s.plate([(x * w, y + y0, chin + z) for x, y, z in peak], (0, 0, -.012), colour, HEAD)
+        f.s.plate([(x, -.124 + y0, chin + z) for x, z in ((-.030, .248), (.030, .248), (.024, .292), (-.024, .292))], (0, .016, 0), badge, HEAD)
+
+    return Piece(draw, (), ("headwear",), LAYERS["worn"], hat_line=.226)
+
+
+OUTLINE = ((0, -.120), (.070, -.108), (.114, -.040), (.118, .050), (.076, .122), (0, .138), (-.076, .122), (-.118, .050), (-.114, -.040), (-.070, -.108))
+
+
+@piece
+def brim_hat(colour="straw", band="wood_dark"):
+    """A wide-brimmed hat, tipped back a little so that the eyes stay in the light."""
+    def draw(f, head):
+        chin, y0, w = head["chin"], head["y"], head["size"][0]
+
+        def ring(z, k, tip=0.0):
+            return [Vector((x * k * w, y * k + y0, chin + z - tip * y)) for x, y in OUTLINE]
+
+        brim = [ring(.228, 1.01, .15), ring(.224, 1.62, .15), ring(.236, 1.62, .15), ring(.242, 1.04, .15)]
+        f.s.loft(brim, colour, HEAD, caps=(False, False))
+        crown = [ring(.228, 1.03, .15), ring(.272, 1.02, .08), ring(.315, .92), ring(.345, .60)]
+        f.s.loft(crown, lambda row, _s: band if row == 0 else colour, HEAD, caps=(False, True))
+
+    return Piece(draw, (), ("headwear",), LAYERS["worn"], hat_line=.226)

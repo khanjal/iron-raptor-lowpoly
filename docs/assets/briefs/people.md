@@ -72,3 +72,16 @@ The ranges `art/scripts/people_proportions.py` checks on `gp_builder.py`'s table
 ## Missing family members (not in this PR)
 
 A teenager, a toddler, a woman in trousers and a heavier older man are the gaps; each is a few arguments to `gp_builder.build` once the body is right. Hair and hat shapes are untouched.
+
+## The kit: bases and pieces (`art/scripts/kit_*.py`)
+
+A person is a recipe: a base body (man, woman, elder, kid), a build (the mass factor of `builds.json`, its spread stretched by `kit_body.CONTRAST`), a skin and a list of pieces, on the one human skeleton. The kid is only ever built fully dressed.
+
+- **One function per piece**, decorated `@piece`, in `kit_wardrobe_<group>.py`; its arguments are its colours and their defaults the default colours. `kit_pieces.load()` imports every such file, so a new piece or group edits no shared file. The function returns a `Piece`: the body stretches it `covers` (that skin is not exported), what it `fills` (two pieces filling the same thing cannot be worn together; a whole outfit fills `top` and `bottom`), its `layer`, `hat_line` and `rise`.
+- **Layers**, inner to outer: skin, under, tucked top, bottom, top, outer, worn (head, hands, accessories). Each cloth layer has its own distance off the body (`UNDER_EASE` .. `OUTER_EASE`), so an outer piece clears any inner one. Faces of a lower layer wholly under a higher one are dropped. Footwear goes under the trousers, or over them with `over=True` (the trousers then end inside it, without turn-ups).
+- **Hats and hair:** a hat states `hat_line`, the height above which hair is left out; `head_cover` cuts every hair there and makes it thin under a hat, so any hat fits any hair. A hat clears hair `HAT_ROOM` thick. Anything a hair adds beyond `head_cover` must check `head["hat"]`.
+- **Sockets** (`Figure.socket`): `face`, `ear_l/r`, `neck`, `wrist_l/r`, `hand_l/r`, `belt_front/back/side`, `back`, each a point and the bone to weight to.
+- **Hands:** thumb and four fingers on the skeleton's finger joints (`kit_hands.py`), with poses `open`, `point`, `fist`, `thumbs_up`, `vulcan`, `grip`. A glove is the same hand with ease.
+- **Check:** `python art/scripts/kit_check.py piece <name> ...` wears each piece on every base and build over a plain outfit through Idle, Walk, Run and Sit, and prints the worst clipping in mm (about 10 s a piece).
+- **Swapping clothes in the site (not built):** export each outfit as its own skinned mesh, visible skin included, as choices of one option group beside a shared head; the viewer's option switch already works on rigged models. Hidden faces then stay per outfit and no body regions need splitting. Cost, measured: about 195 KB for each extra outfit (608 KB with one, 803 KB with two, four clips included).
+- **Clips still to add:** Wave (raise the upper arm, swing the forearm, `open`), Point (arm forward, `point`), Thumbs-up (forearm up, `thumbs_up`), Salute (forearm up, `vulcan`). Each is a pose function in `gp_clips.py` that sets the arm bones and calls `kit_hands.pose`; the clips are already keyed on every bone.

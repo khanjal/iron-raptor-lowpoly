@@ -1,0 +1,95 @@
+"""Tops: shirts and blouses (see kit_pieces)."""
+
+from fresh_mesh import blend, ellipse
+from fresh_people import TORSO_STOPS, X
+from kit_body import ARM, NECK, TORSO
+from kit_pieces import LAYERS, SHIRT_EASE, SIDES, SPINE, TOP_EASE, Piece, piece, sleeve, square, steps, torso_tube
+
+
+def patch(f, hit, corners, proud, colour):
+    """A flat patch lying on a garment's front (hit: the ray finder over that garment)."""
+    f.s.plate([(x, hit(x, z) - proud, z) for x, z in corners], (0, proud + .016, 0), colour, SPINE)
+
+
+def shirt_front(f, hit, trim):
+    """The placket with its buttons."""
+    front = [(z, hit(0.0, z)) for z in (1.06, 1.20, 1.33, 1.44)]
+    for (z0, y0), (z1, y1) in zip(front, front[1:]):
+        pts = [(-.015, y0 - .006, z0), (.015, y0 - .006, z0), (.015, y1 - .006, z1), (-.015, y1 - .006, z1)]
+        f.s.plate(pts, (0, .016, 0), trim, blend((z0 + z1) / 2, TORSO_STOPS))
+    for z in (1.11, 1.22, 1.33):
+        y = hit(0.0, z) - .011
+        f.s.plate([(x, y, zz) for x, zz in square(-.007, .007, z - .007, z + .007)], (0, .010, 0), "straw", blend(z, TORSO_STOPS))
+
+
+def shirt_chest(f, hit, sgn, colour, trim):
+    """One chest pocket with its flap, and one wing of the open collar."""
+    pocket = [(sgn * x, z) for x, z in square(.045, .125, 1.265, 1.345)]
+    patch(f, hit, pocket, .009, colour)
+    patch(f, hit, [(sgn * x, z) for x, z in square(.040, .130, 1.343, 1.368)], .015, trim)
+    neck, lean = f.factor["neck"], f.lean(1.5)
+    flap = [(sgn * .004, -.056 + lean, 1.545), (sgn * .072 * neck, -.040 + lean, 1.553), (sgn * .095, hit(sgn * .095, 1.475) - .012, 1.475),
+            (sgn * .030, hit(sgn * .030, 1.465) - .012, 1.462)]
+    f.s.plate(flap, (0, .022, .006), trim, SPINE)
+
+
+def shirt_sleeve(f, side, sgn, end, colour, trim):
+    sleeve(f, side, sgn, end, .009, colour)
+    band = [f.arm_skin(sgn, x, ease) for x, ease in ((.690, .008), (.694, .018), (.736, .010))]
+    f.s.loft(band, trim, f.arm_weights(side), caps=(False, False))
+
+
+@piece
+def work_shirt(colour="flannel", trim="barn_red"):
+    """A long-sleeved shirt, tucked in: placket, buttons, two chest pockets and an open collar."""
+    hem, end = 1.05, .725
+
+    def draw(f, _head):
+        start = len(f.s.faces)
+        torso_tube(f, steps([1.07, 1.20, 1.33, 1.43, 1.505], hem, 1.53), SHIRT_EASE, colour)
+        hit = f.s.surface(start)
+        shirt_front(f, hit, trim)
+        for side, sgn in SIDES:
+            if not f.has("outer"):
+                shirt_chest(f, hit, sgn, colour, trim)
+            shirt_sleeve(f, side, sgn, end, colour, trim)
+
+    return Piece(draw, ((TORSO, hem, 1.53), (ARM, 0.0, end), (NECK, 1.0, 1.515)), ("top",), LAYERS["tucked"])
+
+
+@piece
+def dress_top(colour="cream", bodice="wood_dark"):
+    """A blouse with puffed short sleeves under a laced bodice."""
+    hem, end, waist = 1.05, .31, 1.285
+
+    def draw(f, _head):
+        zs = steps([1.07, 1.13, 1.20, waist, 1.33, 1.38, 1.43, 1.47, 1.505], hem, 1.512)
+        torso_tube(f, zs, SHIRT_EASE, lambda z: bodice if z < waist else colour)
+        rings = [f.torso_skin(1.512, SHIRT_EASE), f.torso_skin(1.512, -.008)]
+        f.s.loft(rings, colour, f.torso_weights, caps=(False, False))
+        for side, sgn in SIDES:
+            sleeve(f, side, sgn, end, .006, colour, puff=.022)
+            band = [f.arm_skin(sgn, x, ease) for x, ease in ((end - .03, .006), (end - .026, .014), (end + .002, .012), (end + .004, .003))]
+            f.s.loft(band, bodice, f.arm_weights(side), caps=(False, False))
+            path = [(z, x) for z, x in ((waist - .01, .062), (1.36, .078), (1.435, .090), (1.50, .072))]
+            strap = [ellipse((sgn * x, f.torso_at(z)[1] - SHIRT_EASE, z), .015, .009, 4, X, (0, .5, .5)) for z, x in path]
+            f.s.loft(strap, bodice, f.torso_weights)
+
+    return Piece(draw, ((TORSO, hem, 1.53), (ARM, 0.0, end)), ("top",), LAYERS["tucked"])
+
+
+@piece
+def tee(colour="rust", trim="cream"):
+    """A short-sleeved top worn over the waistband, with a contrast neck and sleeve bands."""
+    hem, end = 1.02, .36
+
+    def draw(f, _head):
+        torso_tube(f, steps([1.07, 1.20, 1.33, 1.43, 1.505], hem, 1.53), TOP_EASE, colour)
+        neck = [f.torso_skin(z, ease) for z, ease in ((1.522, TOP_EASE + .006), (1.537, SHIRT_EASE))]
+        f.s.loft(neck, trim, SPINE, caps=(False, False))
+        for side, sgn in SIDES:
+            sleeve(f, side, sgn, end, .010, colour)
+            band = [f.arm_skin(sgn, x, ease) for x, ease in ((end - .030, .012), (end, .014))]
+            f.s.loft(band, trim, f.arm_weights(side), caps=(False, False))
+
+    return Piece(draw, ((TORSO, hem, 1.53), (ARM, 0.0, end), (NECK, 1.0, 1.515)), ("top",), LAYERS["top"])
