@@ -1701,14 +1701,14 @@
      "hex": "#7A5A44"
     },
     {
-     "part": "Pronotum",
-     "swatch": 35,
-     "hex": "#C49A5E"
-    },
-    {
      "part": "Head and legs",
      "swatch": 36,
      "hex": "#4A3322"
+    },
+    {
+     "part": "Pronotum",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },

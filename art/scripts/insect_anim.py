@@ -68,12 +68,15 @@ def sides(rig, prefix):
 # The poses (t runs 0..1 over the loop; w is the same as an angle)
 # ----------------------------------------------------------------------------------------------------------------------
 
+CLEARANCE = 0.00008                                            # metres
+
+
 def grounded(rig):
     """Lift the whole animal by however far its lowest point is under the floor in this pose (a pitched body or hanging legs would dip through it)."""
     dg = bpy.context.evaluated_depsgraph_get()
     low = min((_lowest(o, dg) for o in rig.children if o.type == "MESH"), default=0.0)
     if low < 0.0:
-        turn(rig, "Body", shift=(0, 0, -low))
+        turn(rig, "Body", shift=(0, 0, CLEARANCE - low))                  # a hair over, so the frames between keys stay above too
 
 
 def _lowest(obj, dg):
@@ -166,10 +169,8 @@ def fly(rig, t, amp, base, bob, pitch, counter=False):
 
 
 def idle_walker(rig, t):
-    """Standing: only the feelers move and the body rises a hair, so the feet stay put."""
-    w = 2 * math.pi * t
-    turn(rig, "Body", shift=(0, 0, 0.00015 * (0.5 - 0.5 * math.cos(w))))
-    antennae(rig, w, amp=9.0)
+    """Standing: only the feelers move, so every foot stays planted."""
+    antennae(rig, 2 * math.pi * t, amp=9.0)
 
 
 def walk(rig, t, swing=16.0, lift=16.0):
@@ -184,7 +185,7 @@ def walk(rig, t, swing=16.0, lift=16.0):
 
 
 def idle_spider(rig, t):
-    """Standing: the body rises a hair, the front pair feels the air."""
+    """Standing: the feelers move and the front pair feels the air."""
     w = 2 * math.pi * t
     idle_walker(rig, t)
     for name, s in sides(rig, "Leg"):
@@ -228,7 +229,7 @@ def hop(rig, t):
     u = (t - 0.25) / 0.5 if 0.25 <= t < 0.75 else 0.0
     air = math.sin(math.pi * u)
     settle = math.sin(math.pi * (t - 0.75) / 0.25) if t >= 0.75 else 0.0
-    turn(rig, "Body", x=-4.0 * crouch - 16.0 * math.sin(2 * math.pi * u), shift=(0, 0, 0.022 * air + 0.0004 * (crouch + settle)))
+    turn(rig, "Body", x=-4.0 * crouch - 16.0 * math.sin(2 * math.pi * u), shift=(0, 0, 0.022 * air + 0.0004 * (crouch + settle) + 2 * CLEARANCE * math.sin(math.pi * t)))
     antennae(rig, w, amp=6.0)
     for name, s in sides(rig, "Hind"):
         turn(rig, name, x=4.0 * crouch - 32.0 * air + 1.0 * settle)
@@ -250,13 +251,13 @@ def _pairs(back, down, spread, lift, gap, prefixes=WING_PAIRS):
 MOTIONS = {
     "butterfly": ((IDLE, idle_butterfly, 48, 24), (FLY, partial(fly, amp=38.0, base=14.0, bob=0.0015, pitch=3.0), 8, 24)),
     "moth": ((IDLE, idle_flyer, 48, 24), (FLY, partial(fly, amp=34.0, base=12.0, bob=0.001, pitch=2.5), 6, 24)),
-    "bee": ((IDLE, folded(*_pairs(70.0, 6.0, -0.3, 1.0, 0.3)), 48, 24), (FLY, BEAT, 4, 24)),
-    "wasp": ((IDLE, folded(*_pairs(62.0, 8.0, -0.3, 0.9, 0.3)), 48, 24), (FLY, BEAT, 4, 24)),
-    "fold": ((IDLE, folded(*_pairs(48.0, 10.0, -0.3, 0.2, 0.2, ("Wing",))), 48, 24), (FLY, BEAT, 4, 24)),
-    "mosquito": ((IDLE, folded(*_pairs(64.0, 6.0, -0.2, 0.2, 0.15, ("Wing",))), 48, 24), (FLY, partial(fly_hanging_legs, amp=38.0, base=12.0), 4, 24)),
+    "bee": ((IDLE, folded(*_pairs(70.0, 6.0, -0.3, 0.15, 0.12)), 48, 24), (FLY, BEAT, 4, 24)),
+    "wasp": ((IDLE, folded(*_pairs(62.0, 8.0, -0.3, 0.15, 0.12)), 48, 24), (FLY, BEAT, 4, 24)),
+    "fold": ((IDLE, folded(*_pairs(48.0, 10.0, -0.3, 0.0, 0.15, ("Wing",))), 48, 24), (FLY, BEAT, 4, 24)),
+    "mosquito": ((IDLE, folded(*_pairs(64.0, 6.0, -0.2, 0.0, 0.12, ("Wing",))), 48, 24), (FLY, partial(fly_hanging_legs, amp=38.0, base=12.0), 4, 24)),
     "dragonfly": ((IDLE, idle_flyer, 48, 24), (FLY, partial(fly, amp=26.0, base=4.0, bob=0.0, pitch=0.0, counter=True), 6, 24)),
     "walk": WALKER,
-    "spider": ((IDLE, idle_spider, 48, 24), (WALK, partial(walk, swing=13.0, lift=14.0), 24, 24)),
+    "spider": ((IDLE, idle_spider, 48, 24), (WALK, partial(walk, swing=9.0, lift=12.0), 24, 24)),
     "caterpillar": ((IDLE, idle_caterpillar, 48, 24), (WALK, walk_caterpillar, 36, 24)),
     "ladybug": WALKER + (("Open", open_ladybug, 48, 24),),
     "hop": ((IDLE, idle_walker, 48, 24), ("Hop", hop, 36, 24)),

@@ -14,6 +14,8 @@ import props_lib
 
 V = Vector
 MM = 0.001
+DEEPEST = 0.8                  # and never further than this (mm): a long leg would otherwise come out of the other side
+SUNK = 0.35                    # of a limb's first segment, how far its root is drawn back into the body
 CRITTERS = {}                   # key -> (make(), group)
 STATE = {"rigged": False}       # True while insect_anim.py builds the rigged models: moving() then makes separate pieces
 
@@ -230,11 +232,17 @@ def eye(p, s, at, radii, colour=BLACK, glint=0.0):
         dot(p, WHITE, (s * (x + radii[0] * 0.45), y - radii[1] * 0.65, z + radii[2] * 0.45), (s * 0.5, -0.7, 0.5), glint, n=4, rise=0.06)
 
 
+def buried(pts):
+    """The limb path with its first point drawn back past the joint, so the root stays sunk in the body it grows from."""
+    out = pts[0] - pts[1]
+    return [pts[0] + out.normalized() * min(out.length * SUNK, DEEPEST)] + pts[1:]
+
+
 def antenna(p, s, pts, radius, colour=BLACK, club=0.0):
     """A feeler through pts (their x given for the left side), a bone at its root."""
     path = [V((s * q[0], q[1], q[2])) for q in pts]
     with part(p, "Antenna", s, path[0]):
-        tube(p, colour, path, [radius] * len(path))
+        tube(p, colour, buried(path), [radius] * len(path))
         if club:
             ball(p, colour, path[-1], (club, club * 1.2, club), n=5, rings=1)
 
@@ -246,7 +254,7 @@ def legs(p, table, radii, colour=BLACK, moves=True):
         for i, row in enumerate(table):
             pts = [V((s * q[0], q[1], q[2])) for q in row]
             with moving_leg(p, moves, s, i, pts[0]):
-                tube(p, colour, pts, radii)
+                tube(p, colour, buried(pts), radii)
 
 
 def moving_leg(p, moves, s, i, hip):
