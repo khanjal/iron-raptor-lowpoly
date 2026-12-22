@@ -26,7 +26,6 @@ def trailer_shell(p, plan):
     walls(p, plan, 2.5, sides)
     dress(p, plan, sides, floor=0.01, front=("trailer", "porcelain"))
     floors(p, plan, (0.01, 2.5))
-    hw, hd = plan.w / 2, plan.d / 2
     trailer_skirt(p, plan)
     top = plan.z0 + 2.5
     trailer_roof(p, top)
