@@ -443,6 +443,11 @@ Sizes that differ by more than 15 % on an axis from before the redraw, all kept:
 
 Weak or unchecked: the barn's cupolas are small at thumbnail size, because the height is fixed at 11 m; its upper roof slope is shallow (about 8 degrees) for the same reason. Engine exports were not opened in a game engine; most references were not viewed.
 
+## Appliances, fixtures and arcade machines redrawn (2026-12-21)
+
+49 appliances, fixtures and pieces of equipment were redrawn from scratch in `art/scripts/appliance_*.py` (real hinge lines, drawers on runners, glass over real interiors, slots for what a game puts in), and ten arcade machines added (five cabinets counting the racer, two pinball tables, air hockey, claw machine, skee-ball). Brief with sizes, parts and room inside: `docs/assets/briefs/appliances-fixtures.md`. The site goes to 514 models. `Prop.part(..., on=role)` hangs one moving part from another (the claw from its trolley, the trolley from its carriage). **Not done:** nothing was checked in Unity, Godot or Unreal; the game's FBX exports were not regenerated; a blender and a dishwasher have no model; the lab bench's sink-side front is fixed, as the bowl is behind it. The pinball tables, air hockey and skee-ball are laid out so that a ball or puck can travel; `tests/test_arcade_paths.py` rolls one through the built GLBs. Leads, hoses, ducts and pipes are in one table, `appliance_kit.BACKS`; art and lines are painted into faces with `appliance_kit.painted()`.
+
+
 ## Tools and sports equipment drawn again from scratch (2026-12-21, branch `fresh/tools`)
 
 All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the goals and nets (52 models) were drawn again in `art/scripts/fresh_*.py`; ids, names and origins are kept. The flashlight and the wheelbarrow belong to other branches. The eight balls (`fresh_balls.py`, 420 to 1,620 triangles, seams following the real patterns) came over unchanged in shape from the earlier refresh; `sports.py` is gone too. `hand_tools.py`, `tools_more.py` and `tools_extra.py` are gone (the batch notes above describe what they built).

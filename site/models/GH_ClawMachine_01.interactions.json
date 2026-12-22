@@ -1,0 +1,196 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_ClawMachine_01",
+ "space": "blender",
+ "parts": {
+  "Flap": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.2,
+    -0.44,
+    0.565
+   ],
+   "limit": -60,
+   "rest": 0.0
+  },
+  "Carriage": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.22,
+    -0.27,
+    1.561
+   ],
+   "limit": 0.53,
+   "rest": 0.0
+  },
+  "Trolley": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    -0.22,
+    -0.27,
+    1.578
+   ],
+   "limit": 0.48,
+   "rest": 0.0
+  },
+  "Claw": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.22,
+    -0.27,
+    1.45
+   ],
+   "limit": -0.3,
+   "rest": 0.0
+  },
+  "Prong1": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -0.178,
+    -0.27,
+    1.35
+   ],
+   "limit": -30,
+   "rest": 0.0
+  },
+  "Prong2": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.22,
+    -0.228,
+    1.35
+   ],
+   "limit": 30,
+   "rest": 0.0
+  },
+  "Prong3": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -0.262,
+    -0.27,
+    1.35
+   ],
+   "limit": 30,
+   "rest": 0.0
+  },
+  "Prong4": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.22,
+    -0.312,
+    1.35
+   ],
+   "limit": -30,
+   "rest": 0.0
+  },
+  "Stick": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.08,
+    -0.5,
+    0.859
+   ],
+   "limit": 18,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.19,
+    -0.482,
+    0.5
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  },
+  "Prize": {
+   "position": [
+    -0.2,
+    -0.33,
+    0.4
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.14
+   ],
+   "part": null
+  },
+  "Pile": {
+   "position": [
+    0.0,
+    0.1,
+    1.12
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.14
+   ],
+   "part": null
+  }
+ },
+ "emitters": {
+  "Light_Header": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.56,
+    1.748
+   ],
+   "colour": "warm",
+   "range": 3,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Attract": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    -0.046,
+    0.95
+   ],
+   "event": "arcade",
+   "loop": true,
+   "loudness": 0.4,
+   "when": "on"
+  },
+  "Switch_Start": {
+   "kind": "switch",
+   "position": [
+    0.287,
+    -0.5086,
+    0.855
+   ],
+   "controls": [
+    "Light_Header",
+    "Sound_Attract"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ },
+ "traits": [
+  "noisy",
+  "power"
+ ]
+}

@@ -2,15 +2,65 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GH_Sink_Kitchen_01",
  "space": "blender",
- "parts": {},
- "slots": {},
+ "parts": {
+  "DoorL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.586,
+    -0.316,
+    0.45
+   ],
+   "limit": -105,
+   "rest": 0.0
+  },
+  "DoorR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.586,
+    -0.316,
+    0.45
+   ],
+   "limit": 105,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Cabinet": {
+   "position": [
+    0.0,
+    0.0,
+    0.092
+   ],
+   "size": [
+    1.0,
+    0.46,
+    0.5
+   ],
+   "part": null
+  },
+  "Plug": {
+   "position": [
+    -0.2,
+    0.0,
+    0.722
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.02
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Sound_Water": {
    "kind": "sound",
    "position": [
     -0.248,
-    0.064,
-    1.028
+    0.06,
+    1.008
    ],
    "event": "tap_water",
    "loop": true,
@@ -21,8 +71,8 @@
    "kind": "switch",
    "position": [
     -0.248,
-    0.192,
-    1.084
+    0.19,
+    1.064
    ],
    "controls": [
     "Water"
