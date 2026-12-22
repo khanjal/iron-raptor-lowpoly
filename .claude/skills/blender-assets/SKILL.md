@@ -174,6 +174,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 66. **`decor_shapes.paint` does nothing on a surface made with `appliance_kit`** unless the colour is given as `common.swatch_index(name)`: look for the mark in the built model.
 67. **Nothing floats, shut or open.** Every separate piece touches something that leads to the floor, the wall or the ceiling, at rest and at both ends of each moving part: a basket hangs from its frame, a mirror stalk has a foot, a drawer keeps its back end on runners, a door keeps its knuckles on the pin, a pulled rod stays in its valve (`tests/test_school_contact.py`; its exemptions need a reason).
 68. **Fold a slanted leg and it goes through the floor.** Look at the whole travel, not only the two ends (`tests/test_school_moving.py`, `floor_faults`); keep the leg fixed when nothing needs it to fold.
+69. **A size is measured from vertices, and an FBX is read back.** The corners of a turned mesh's own box reach past the mesh (17 sizes were too big, by up to 11 cm), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, which needs `bpy`).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
