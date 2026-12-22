@@ -36,8 +36,9 @@ def blender_points(model, node, without=None):
 
 
 def cover_half_angle(model):
-    """How far the carousel's cover reaches either side of straight back, in degrees: its inner wall stands 0.488 from the axis."""
-    wall = [(x, y) for x, y, height in blender_points(model, "ROOT") if abs(math.hypot(x, y) - 0.488) < 0.0015]
+    """How far the carousel's cover reaches either side of straight back, in degrees: its inner wall stands 0.488 from the axis, above the base
+    (whose claws have corners as far out)."""
+    wall = [(x, y) for x, y, height in blender_points(model, "ROOT") if height > 0.3 and abs(math.hypot(x, y) - 0.488) < 0.0015]
     return max(abs((math.degrees(math.atan2(y, x)) - 90 + 180) % 360 - 180) for x, y in wall)
 
 

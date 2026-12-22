@@ -40,4 +40,4 @@ BUILD_SHIP["ship_helm"] = {"script": "ship_helm.py", "ids": list(_HELMS)}
 _RANKS = {"base": "Gold", "parts": {"Rank metal": "gold"},
           "presets": {name: {"set": {"Rank metal": swatch}} for name, swatch in (("Bronze", "copper"), ("Silver", "metal_galv"), ("Alien", "glow_white"))}}
 
-PAINTS_SHIP = dict.fromkeys(BUILD_SHIP["ship_trophies"]["ids"], _RANKS)
+PAINTS_SHIP = {aid: dict(_RANKS) for aid in BUILD_SHIP["ship_trophies"]["ids"]}
