@@ -759,3 +759,7 @@ tried in a game engine; the game's reach and camera were not tried at the case.
 Helm consoles: three styles with the same controls, screens and use point (`art/scripts/ship_helm.py`). Lamps and screens on these and on
 the trophy cases are meshes of their own listed as `surfaces` in `interactions.json`, so `tools/make_manifest.py` accepts them without
 offering them as moving parts. Not done: the reach of each control was chosen for crew from 1.4 to 2.1 tall and not tried with a posed rig.
+
+## People's eyes (2026-12-22)
+
+**People's eyes** are built at 80 % (`EYE_SIZE` in `art/scripts/kit_body.py`: white, iris, lids, the eye's slide and the brows' height), the owner's pick from a comparison at 100, 80 and 65 %; the sheriff's and worker's own eye factors are 1.05 so that no human's eye falls under 0.16 of the face's width, and the Nordic's is 1.12 (from 1.15) so that it stays under 0.23 (`tests/test_people_eye_size.py`). The aliens' own eyes are unchanged; the Nordic is built with the human ones and has the change.
