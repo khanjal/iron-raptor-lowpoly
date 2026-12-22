@@ -274,12 +274,12 @@ footer { padding: 1rem; color: var(--muted); font-size: .85rem; border-top: 1px 
   }
   #filters.open { transform: none; box-shadow: 0 0 30px rgba(0, 0, 0, .35); }
   /* the sheet itself does not scroll: the model keeps its place and only the settings under it scroll, so nothing ever slides behind the model.
-     dvh is the height that is really visible, with the browser's own bars taken off. */
+     dvh is the height that is really visible, with the browser's own bars taken off; vh is for browsers that do not know it. */
   .viewer, .viewer.max {
-    position: fixed; z-index: 40; inset: 0 0 auto; height: 100dvh; max-height: none; border: 0;
+    position: fixed; z-index: 40; inset: 0 0 auto; height: 100vh; height: 100dvh; max-height: none; border: 0;
     display: flex; flex-direction: column; overflow: hidden;
   }
-  .stage, .viewer.max .stage { aspect-ratio: auto; height: auto; flex: 0 0 42%; min-width: 0; }
+  .stage, .viewer.max .stage { aspect-ratio: auto; height: auto; flex: 0 0 42%; min-width: 0; min-height: 0; }   /* min-height: else the canvas keeps an expanded stage big */
   .viewer.max .stage { flex-basis: 60%; }   /* expanded: a bigger model, still with room to use the settings */
   .panel, .viewer.max .panel { flex: 1; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; border-left: 0; }
   .top { gap: .5rem; padding: .5rem .7rem; }
