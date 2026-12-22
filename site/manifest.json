@@ -790,6 +790,157 @@
    ]
   },
   {
+   "id": "GN_GreatWhiteShark_01",
+   "name": "Great white shark",
+   "type": "animals/fish/great-white",
+   "tags": [
+    "animal",
+    "big",
+    "blue-grey",
+    "fish",
+    "grey",
+    "ocean",
+    "sea",
+    "shark",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1752,
+   "size": [
+    2.268,
+    1.539,
+    4.518
+   ],
+   "glb": "models/GN_GreatWhiteShark_01.glb",
+   "thumb": "thumbs/GN_GreatWhiteShark_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back",
+     "swatch": 37,
+     "hex": "#7C8088"
+    },
+    {
+     "part": "Belly",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Gills and fin tips",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 97,
+     "hex": "#B04848"
+    },
+    {
+     "part": "Teeth",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#7C8088",
+     "swap": {}
+    },
+    {
+     "name": "Blue-grey",
+     "hex": "#5E7388",
+     "swap": {
+      "37": "#5E7388",
+      "3": "#35475A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Perch_01",
+   "name": "Yellow perch",
+   "type": "animals/fish/perch",
+   "tags": [
+    "animal",
+    "fish",
+    "freshwater",
+    "lake",
+    "river",
+    "river-green",
+    "sea",
+    "water",
+    "wild",
+    "yellow"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1540,
+   "size": [
+    0.048,
+    0.107,
+    0.25
+   ],
+   "glb": "models/GN_Perch_01.glb",
+   "thumb": "thumbs/GN_Perch_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sides",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Back",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Belly",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Bars",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Lower fins",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "River green",
+     "hex": "#8FA04A",
+     "swap": {
+      "42": "#8FA04A",
+      "101": "#4F6A32",
+      "100": "#C8762A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Ant_01",
    "name": "Ant",
    "type": "animals/insect/ant",
@@ -2458,6 +2609,182 @@
      "part": "Patches and ears",
      "swatch": 36,
      "hex": "#4A3322"
+    }
+   ]
+  },
+  {
+   "id": "GN_Dolphin_01",
+   "name": "Bottlenose dolphin",
+   "type": "animals/sea/dolphin",
+   "tags": [
+    "animal",
+    "dark",
+    "dolphin",
+    "grey",
+    "mammal",
+    "ocean",
+    "river-pink",
+    "sea",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1280,
+   "size": [
+    0.848,
+    0.797,
+    2.59
+   ],
+   "glb": "models/GN_Dolphin_01.glb",
+   "thumb": "thumbs/GN_Dolphin_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sides",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Back and fins",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Belly",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Mouth line and blowhole",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Eye patches",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {}
+    },
+    {
+     "name": "River pink",
+     "hex": "#E0A9A6",
+     "swap": {
+      "65": "#E0A9A6",
+      "130": "#C98C8E",
+      "104": "#F2D4CE",
+      "3": "#8A5A60",
+      "46": "#EBC2BC"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#565B62",
+     "swap": {
+      "65": "#565B62",
+      "130": "#34383E",
+      "46": "#6E7276"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_SeaTurtle_01",
+   "name": "Green sea turtle",
+   "type": "animals/sea/turtle",
+   "tags": [
+    "animal",
+    "green",
+    "leatherback-dark",
+    "loggerhead",
+    "ocean",
+    "reptile",
+    "sea",
+    "turtle",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2434,
+   "size": [
+    1.557,
+    0.311,
+    1.332
+   ],
+   "glb": "models/GN_SeaTurtle_01.glb",
+   "thumb": "thumbs/GN_SeaTurtle_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell plates",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Alternate plates",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Shell rim",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Skin",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6F7F4A",
+     "swap": {}
+    },
+    {
+     "name": "Loggerhead",
+     "hex": "#9A5A30",
+     "swap": {
+      "101": "#9A5A30",
+      "50": "#B0703C",
+      "1": "#7A4422",
+      "58": "#C08A58",
+      "33": "#E8CF8A"
+     }
+    },
+    {
+     "name": "Leatherback-dark",
+     "hex": "#2C2F36",
+     "swap": {
+      "101": "#2C2F36",
+      "50": "#353941",
+      "1": "#22252B",
+      "58": "#30343C",
+      "33": "#C9C6BE"
+     }
     }
    ]
   },

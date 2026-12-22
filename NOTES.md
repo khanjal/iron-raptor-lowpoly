@@ -406,3 +406,9 @@ Each model's panel links to the problem and suggestion issue forms, and the foot
 
 ## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
 `.viewer.max` sets a `display`, which beat `.viewer[hidden]`: Back closed an expanded model but left it on screen, and Esc then did nothing. Back and Esc now shrink an expanded viewer first and close a normal one (on a narrow screen, where both fill the page, they close at once); the home link and the browser's back button close it from either size.
+
+## Sea life (issue #127)
+Built: a kit and rig (`art/scripts/sea_*.py`) and four animals, yellow perch, great white shark, bottlenose dolphin and green turtle, each one smooth-skinned mesh with Swim and Idle. Paints: at most five areas each.
+Checked: Workbench sheets from the side, above, front, below and the head, with Swim and Idle strips; `tests/test_sea_life.py` (floor, shells joined and facing out, colours mirrored, size, budget, real blended skinning from the GLB); thumbnails looked at.
+Known limits: nothing was tried in a game engine or in the viewer's 3D view; the turtle's underside seams (`horn_cream` on `cream`) hardly show; the shark keeps a small ledge at the mouth corner and the dolphin a crease where the beak meets the head.
+Not done: the other animals in the brief (trout, clownfish, blue tang, hammerhead, manta, orca, whale, seal, octopus, jellyfish, crab, starfish, shell, coral).

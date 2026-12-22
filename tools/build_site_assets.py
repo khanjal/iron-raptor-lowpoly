@@ -217,11 +217,33 @@ def build_critters(g):
     return done
 
 
+def build_sea(g):
+    """The sea animals: sea_life.py builds each as one skinned mesh and keys its Swim and Idle; one model at a time under the build prefix."""
+    import sea_life
+    importlib.reload(sea_life)
+    done = []
+    for key, aid in g["sea"].items():
+        if ONLY and key not in ONLY:
+            continue
+        common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={aid}, prefix=PREFIX)
+        try:
+            with SceneGuard():
+                _, rig, coll, clips = sea_life.build_rigged(key)
+                sea_life.key_clips(rig, clips)
+                common.export_glb(coll, aid)
+                purge_collection(coll)
+        finally:
+            purge_prefix(PREFIX)
+            common.configure(reset=True)
+        done.append(aid)
+    return done
+
+
 if __name__ == "__main__":
     wanted = globals().get("GROUPS") or list(catalog.BUILD)
     for name in wanted:
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
-        ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters}[kind](g)
+        ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters, "sea": build_sea}[kind](g)
         ids = rename_glb.rename_group(ids, catalog.SITE_IDS)         # the generator's name -> the browser's id
         print("built", name, len(ids), "models")

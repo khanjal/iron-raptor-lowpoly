@@ -1,0 +1,382 @@
+"""The shared shapes of the sea animals: closed faceted shells (head to -Y, +X its left, +Z up), each with face colours and the bone weights of its vertices.
+
+A model is a `Sea` object: a list of `Shell`s and the bones and clips sea_rig.py gives it. Tables are in shares of the length L: a point is (x, s, z) with
+s running from the nose (0) to the tail (1), so y = (s - 0.5) * L. Markings are colour on whole faces: a station is inserted at every colour edge.
+"""
+
+from dataclasses import dataclass, field
+from math import cos, pi, sin
+
+import bmesh
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+V = Vector
+X = V((1.0, 0.0, 0.0))
+Y = V((0.0, 1.0, 0.0))
+Z = V((0.0, 0.0, 1.0))
+
+BODY = "body"                        # the name of the shell the others are joined to
+FIN = "fin"                          # kinds of shell
+EYE = "eye"
+JAW = "jaw"
+TOOTH = "tooth"
+
+# colours (common.PALETTE names) used in more than one module
+BLACK, WHITE, IVORY, PORCELAIN, CREAM = "black", "paint_white", "label_white", "porcelain", "cream"
+GREY, DARK_GREY, PALE_GREY, METAL = "fabric_grey", "office_dark", "concrete", "metal_dark"
+DARK, BROWN, GOLD, YELLOW, ORANGE, RED = "dark_brown", "fabric_brown", "golden", "paint_yellow", "food_orange", "meat_red"
+OLIVE, LEAF_DARK = "mould", "leaf_dark"
+
+
+@dataclass
+class Shell:
+    """One closed surface: welded verts, faces as index lists, a colour per face and skin(co) -> {bone: weight}."""
+    name: str
+    verts: list
+    faces: list
+    colours: list
+    kind: str = BODY
+    on: str = ""                     # the shell this one is joined to
+    skin: object = None
+    tags: dict = field(default_factory=dict)
+
+
+@dataclass
+class Sea:
+    """A model: its shells, its bones (name, head, parent) and its clips (name, pose, frames, fps)."""
+    name: str
+    length: float
+    shells: list = field(default_factory=list)
+    bones: list = field(default_factory=list)
+    clips: list = field(default_factory=list)
+
+    def pt(self, x, s, z):
+        """A point given in shares of the length."""
+        return V((x * self.length, (s - 0.5) * self.length, z * self.length))
+
+    def add(self, shell, skin=None):
+        if skin is not None:
+            shell.skin = skin
+        self.shells.append(shell)
+        return shell
+
+    def shell(self, name):
+        return next(sh for sh in self.shells if sh.name == name)
+
+
+class _Weld:
+    def __init__(self):
+        self.verts, self.index = [], {}
+
+    def add(self, p):
+        key = tuple(round(c, 5) for c in p)
+        if key not in self.index:
+            self.index[key] = len(self.verts)
+            self.verts.append(V(p))
+        return self.index[key]
+
+
+def make_shell(name, faces, kind=BODY, on="", skin=None):
+    """faces: [(colour, [points])] of one closed surface. Coincident points are welded and the normals turned outwards. Raises if it is not closed."""
+    weld, idx, colours = _Weld(), [], []
+    for colour, pts in faces:
+        loop = []
+        for p in pts:
+            i = weld.add(p)
+            if i not in loop:
+                loop.append(i)
+        if len(loop) >= 3:
+            idx.append(loop)
+            colours.append(colour)
+    sh = Shell(name, weld.verts, idx, colours, kind, on, skin)
+    _outward(sh)
+    _closed(sh)
+    return sh
+
+
+def _outward(sh):
+    bm = bmesh.new()
+    verts = [bm.verts.new(v) for v in sh.verts]
+    made = [bm.faces.new([verts[i] for i in f]) for f in sh.faces]
+    bm.verts.index_update()
+    bmesh.ops.recalc_face_normals(bm, faces=made)
+    sh.faces = [[v.index for v in f.verts] for f in made]
+    bm.free()
+    if volume(sh.verts, sh.faces) < 0:
+        sh.faces = [f[::-1] for f in sh.faces]
+
+
+def volume(verts, faces):
+    """The signed volume of a closed surface: positive when the normals point out."""
+    total = 0.0
+    for f in faces:
+        a = verts[f[0]]
+        for i, j in zip(f[1:], f[2:]):
+            total += a.dot(verts[i].cross(verts[j]))
+    return total / 6.0
+
+
+def _closed(sh):
+    edges = {}
+    for f in sh.faces:
+        for a, b in zip(f, f[1:] + f[:1]):
+            key = (min(a, b), max(a, b))
+            edges[key] = edges.get(key, 0) + 1
+    bad = [k for k, c in edges.items() if c != 2]
+    if bad:
+        where = [tuple(round(c, 3) for c in sh.verts[i]) for i in bad[0]]
+        raise ValueError(f"shell {sh.name} is not closed: {len(bad)} edges, first at {where}")
+
+
+def hit(sh, origin, direction):
+    """(point, normal, face index) where a ray first meets the shell, or None."""
+    tree = BVHTree.FromPolygons(sh.verts, sh.faces)
+    point, normal, index, _ = tree.ray_cast(origin, direction.normalized())
+    return None if point is None else (point, normal, index)
+
+
+def mirrored(sh, name):
+    """The same shell on the other side (x -> -x), its winding put right."""
+    verts = [V((-v.x, v.y, v.z)) for v in sh.verts]
+    return Shell(name, verts, [f[::-1] for f in sh.faces], list(sh.colours), sh.kind, sh.on, sh.skin, dict(sh.tags))
+
+
+def inset(sh, index, scale, colour, shift=None):
+    """Split face `index` into a rim (keeping its colour) and an inner polygon in the same plane: a spot, scale or plate with no height."""
+    face = sh.faces[index]
+    pts = [sh.verts[i] for i in face]
+    mid = sum(pts, V()) / len(pts)
+    centre = mid + (shift or V())
+    first = len(sh.verts)
+    sh.verts.extend(centre + (p - mid) * scale for p in pts)
+    inner = list(range(first, first + len(face)))
+    rim_colour = sh.colours[index]
+    for k, (a, b) in enumerate(zip(face, face[1:] + face[:1])):
+        sh.faces.append([a, b, inner[(k + 1) % len(face)], inner[k]])
+        sh.colours.append(rim_colour)
+    sh.faces[index] = inner
+    sh.colours[index] = colour
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Lofted bodies
+# ----------------------------------------------------------------------------------------------------------------------
+@dataclass
+class Station:
+    """A cross-section at s: top and bottom heights, half width, superellipse powers and the height of the widest line, all in shares of L."""
+    s: float
+    top: float
+    bot: float
+    w: float
+    p: float = 2.0
+    axis: float = None
+    low: float = None                # the power of the lower half, when it differs
+
+    def __post_init__(self):
+        if self.axis is None:
+            self.axis = (self.top + self.bot) / 2
+        if self.low is None:
+            self.low = self.p
+
+
+def stations(table, p):
+    """Stations from rows of (s, top, bot, halfwidth)."""
+    return [Station(*row, p=p) for row in table]
+
+
+def _catmull(a, b, c, d, t):
+    return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
+
+
+def at(table, s):
+    """The station at s, by Catmull-Rom through the table."""
+    i = max(0, min(len(table) - 2, sum(1 for st in table if st.s <= s) - 1))
+    a, b, c, d = (table[max(0, min(len(table) - 1, i + k))] for k in (-1, 0, 1, 2))
+    t = (s - b.s) / (c.s - b.s)
+    top, bot, w = (_catmull(getattr(a, n), getattr(b, n), getattr(c, n), getattr(d, n), t) for n in ("top", "bot", "w"))
+    return Station(s, top, bot, max(w, 0.001), p=b.p + (c.p - b.p) * t)
+
+
+def refine(table, ys):
+    """The table with a station added at every s in ys (those already there are kept)."""
+    extra = [at(table, s) for s in ys if all(abs(s - st.s) > 0.002 for st in table)]
+    return sorted(table + extra, key=lambda st: st.s)
+
+
+def _super(c, p):
+    return abs(c) ** (2.0 / p) * (1 if c >= 0 else -1)
+
+
+def ring(sea, st, n, lean=None, warp=None):
+    """A superellipse section with vertices at half steps, so there is one flat face on top and one underneath. lean(s, z) shifts a vertex along the body.
+    warp(s, j) turns vertex j round the section, in radians."""
+    pts = []
+    for j in range(n):
+        t = 2 * pi * (j + 0.5) / n + (warp(st.s, j) if warp else 0.0)
+        c, up = cos(t), cos(t) > 0
+        power = st.p if up else st.low
+        z = st.axis + ((st.top - st.axis) if up else (st.axis - st.bot)) * _super(c, power)
+        s = st.s + (lean(st.s, z) if lean else 0.0)
+        pts.append(sea.pt(st.w * _super(sin(t), power), s, z))
+    return pts
+
+
+def band_of(j, n):
+    """The band of face j of a ring: 0 the top face, n / 2 the bottom one, the same on both sides."""
+    k = (j + 1) % n
+    return min(k, n - k)
+
+
+def _slanted(colours, upper_front, lower_front, upper_back, lower_back):
+    upper, lower, rising = colours
+    if rising:
+        return [(upper, [upper_front, upper_back, lower_front]), (lower, [upper_back, lower_back, lower_front])]
+    return [(upper, [upper_front, upper_back, lower_back]), (lower, [upper_front, lower_back, lower_front])]
+
+
+def body(sea, table, coat, n, lean=None, name=BODY, kind=BODY, on="", cap=None, warp=None):
+    """A closed loft through the stations. coat(s_mid, band) -> colour, or (upper, lower, rising) to split the face along a diagonal, so that a colour
+    edge climbs (rising) or drops towards the tail; the ends are capped."""
+    rings = [ring(sea, st, n, lean, warp) for st in table]
+    faces = []
+    for i, (a, b) in enumerate(zip(rings, rings[1:])):
+        s = (table[i].s + table[i + 1].s) / 2
+        for j in range(n):
+            k = (j + 1) % n
+            colour = coat(s, band_of(j, n))
+            if isinstance(colour, str):
+                faces.append((colour, [a[j], a[k], b[k], b[j]]))
+            else:
+                top, low = (j, k) if (j + 1) % n <= n // 2 else (k, j)
+                faces.extend(_slanted(colour, a[top], a[low], b[top], b[low]))
+    for end, st in ((rings[0], table[0]), (rings[-1], table[-1])):
+        faces.append((cap or coat(st.s, n // 4), list(end)))
+    return make_shell(name, faces, kind, on)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Fins and eyes
+# ----------------------------------------------------------------------------------------------------------------------
+def fan(name, base, edge, thick, rows, normal, rim=0.62, on=BODY):
+    """A membrane fin from a base polyline (sunk in the body) to an edge polyline with as many points: two sides `thick` apart at the base that meet at the
+    edge. rows: (inner colour, rim colour), split by a middle line at the share `rim` of the way out."""
+    off = V(normal).normalized() * (thick / 2)
+    mid = [b.lerp(e, rim) for b, e in zip(base, edge)]
+    sides = []
+    for s in (1, -1):
+        sides.append(([b + off * s for b in base], [m + off * (s * (1 - rim)) for m in mid]))
+    faces = []
+    for low, high in sides:
+        for i in range(len(base) - 1):
+            faces.append((rows[0], [low[i], low[i + 1], high[i + 1], high[i]]))
+            faces.append((rows[1], [high[i], high[i + 1], edge[i + 1], edge[i]]))
+    (a_base, a_mid), (b_base, b_mid) = sides
+    for i in range(len(base) - 1):
+        faces.append((rows[0], [a_base[i], a_base[i + 1], b_base[i + 1], b_base[i]]))
+    for i in (0, len(base) - 1):
+        faces.append((rows[0], [a_base[i], a_mid[i], edge[i], b_mid[i], b_base[i]]))
+    return make_shell(name, faces, FIN, on)
+
+
+def blade(name, rows, up, top, under=None, tip=None, on=BODY):
+    """A hydrofoil fin through stations root to tip, each (leading point, trailing point, thickness): the leading edge, the thickest line at 35 % of the
+    chord on both sides, the trailing edge. tip: the colour under the last segment. The faces of the top are in tags["top"]."""
+    lift = V(up).normalized()
+    sections = []
+    for lead, trail, thick in rows:
+        middle = lead.lerp(trail, 0.35)
+        sections.append([lead, middle + lift * (thick / 2), trail, middle - lift * (thick / 2)])
+    under = under or top
+    faces = []
+    last = len(sections) - 2
+    for i, (a, b) in enumerate(zip(sections, sections[1:])):
+        low = tip if tip and i == last else under
+        for j, colour in enumerate((top, top, low, low)):
+            k = (j + 1) % 4
+            faces.append((colour, [a[j], a[k], b[k], b[j]]))
+    faces.append((top, sections[0]))
+    faces.append((tip or top, sections[-1]))
+    sh = make_shell(name, faces, FIN, on)
+    sh.tags["top"] = [i for i, f in enumerate(sh.faces)
+                      if len(f) == 4 and i < 4 * (len(sections) - 1) and i % 4 < 2]
+    return sh
+
+
+def _circle(centre, u, v, r, n):
+    return [centre + u * (r * cos(2 * pi * (j + 0.5) / n)) + v * (r * sin(2 * pi * (j + 0.5) / n)) for j in range(n)]
+
+
+def _onto(hosts, p, out, reach):
+    """The point of the outermost host surface straight below p (seen along -out); p itself where the ray misses."""
+    best = None
+    for host in hosts:
+        found = hit(host, p + out * reach, -out)
+        if found and (found[0] - p).length < reach and (best is None or found[0].dot(out) > best.dot(out)):
+            best = found[0]
+    return p if best is None else best
+
+
+EYE_LEVELS = ((1.0, -0.14), (0.88, 0.14), (0.72, 0.24), (0.56, 0.29))     # (radius, height), in eye radii
+
+
+def eye(name, where, normal, r, iris, pupil, host, rim=None):
+    """A low dome lying on the host: a sunk rim, iris ring and a pupil with one small white glint facet. Every point is laid on the skin."""
+    out = V(normal).normalized()
+    u = out.cross(Z).normalized()
+    v = u.cross(out).normalized()
+    if v.z < 0:
+        v = -v
+    front = u if u.y < 0 else -u          # towards the nose, on either side
+    n = 8
+
+    def laid(points, height):
+        return [_onto((host,), p, out, 3 * r) + out * (r * height) for p in points]
+
+    colours = (rim or iris, rim or iris, iris, pupil)
+    rings = [laid(_circle(where, u, v, r * k, n), h) for k, h in EYE_LEVELS]
+    glint = laid(_circle(where + (front + v) * (r * 0.17), u, v, r * 0.19, n), 0.32)
+    back = laid(_circle(where, u, v, r * 0.8, n), -0.5)
+    faces = [(colours[0], back)]
+    bands = [(back, rings[0], colours[0])] + [(rings[i], rings[i + 1], colours[i + 1]) for i in range(3)] + [(rings[3], glint, pupil)]
+    for a, b, colour in bands:
+        for j in range(n):
+            k = (j + 1) % n
+            faces.append((colour, [a[j], a[k], b[k], b[j]]))
+    faces.append((WHITE, glint))
+    return make_shell(name, faces, EYE, host.name)
+
+
+def eyes(sea, host, s, z, r, iris, pupil, skin, rim=None):
+    """A pair of eyes on the sides of `host` at s and height z (shares of L), facing along the skin's normal there."""
+    shell = sea.shell(host)
+    point, normal, _ = hit(shell, sea.pt(1.0, s, z), -X)
+    left = eye("eye_L", point, normal, r * sea.length, iris, pupil, shell, rim)
+    sea.add(left, skin)
+    sea.add(mirrored(left, "eye_R"), skin)
+
+
+def strip(name, hosts, path, width, colour):
+    """A thin ridge lying on the side (+X) of the hosts along the path of points: a line in the skin (a mouth). path points are (y, z) in metres."""
+    sections = []
+    reach = width * 40
+    for y, z in path:
+        sec = []
+        for dz, lift in ((width / 2, -0.25), (0.0, 0.2), (-width / 2, -0.25)):
+            sec.append(_onto(hosts, V((reach / 2, y, z + dz)), X, reach) + X * (width * lift))
+        sections.append(sec)
+    faces = []
+    for a, b in zip(sections, sections[1:]):
+        for j in range(3):
+            k = (j + 1) % 3
+            faces.append((colour, [a[j], a[k], b[k], b[j]]))
+    faces.extend((colour, list(sec)) for sec in (sections[0], sections[-1]))
+    return make_shell(name, faces, EYE, hosts[0].name)
+
+
+def pair(sea, shell, skin_for):
+    """Add a shell built for the left side and its mirror; skin_for(tag) gives the skin of side "L" or "R"."""
+    name = shell.name
+    shell.name = f"{name}_L"
+    sea.add(shell, skin_for("L"))
+    sea.add(mirrored(shell, f"{name}_R"), skin_for("R"))
