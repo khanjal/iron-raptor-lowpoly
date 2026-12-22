@@ -14,7 +14,7 @@ GLINT, IRIS, NOSE, MOUTH = "enamel_white", "dark_brown", "rubber", "hair_black"
 # the swatches that are no part, and the most of the surface (percent) each may cover: more means fur was left in it
 DEER = {NOSE: 1.2, "black": 0.5, GLINT: 0.1}                                # nose and mouth; eyes
 DOG = {NOSE: 1.0, MOUTH: 0.1, GLINT: 0.1}                                   # nose and eyes; the mouth's line
-CAT = {NOSE: 0.4, "pink": 0.7, GLINT: 0.1}                                  # eyes and rims; ears' insides and nose
+CAT = {NOSE: 0.4, "rubber_b": 0.2, "pink": 0.7, GLINT: 0.1}                 # eyes and rims; the mouth's line; ears' insides and nose
 HOOF = "dark_brown"
 WILD = {"DeerDoe", "DeerBuck", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk"}
 NOT_FUR = {"DeerDoe": DEER, "DeerBuck": DEER, "DeerFawn": DEER,

@@ -62,7 +62,7 @@ def _box(at, wide, thick):
 def _inside(x, z, ring):
     """Whether (x, z) is within the octagon of `ring`."""
     o = ps.octagon(ring)
-    return ps._in_outline(SimpleNamespace(x=x, y=z), [SimpleNamespace(x=a, y=b) for a, b in o])
+    return ps.in_outline(SimpleNamespace(x=x, y=z), [SimpleNamespace(x=a, y=b) for a, b in o])
 
 
 def _seated(skull, corners, reach):
@@ -151,14 +151,11 @@ def _lips(end, head, line):
 
 
 def _nose_and_mouth(head, face, pads, end):
-    """The nose pad, lying on the muzzle's end with its top the end of the bridge's line, and the mouth cut below it (pink on a siamese, so it shows on every point
-    colour)."""
+    """The nose pad, lying on the muzzle's end with its top the end of the bridge's line, and the mouth cut below it: pink on a siamese, so it shows on every point
+    colour, else a dark swatch of its own ("M"), which the black coats lighten."""
     k = head * {_KITTEN: 0.86, _WEDGE: 0.92}.get(face, 1.0)
     size = (0.95 * k, 1.0 * k, 0.5 * k) if face == _WEDGE else (1.1 * k, 1.05 * k, 0.5 * k)
-    if face == _WEDGE:
-        lips = {**_lips(end, head, 0.28), "letter": "P"}
-    else:
-        lips = _lips(end, head * 0.9 if face == _KITTEN else head, 0.28)
+    lips = {**_lips(end, head * 0.9 if face == _KITTEN else head, 0.28), "letter": "P" if face == _WEDGE else "M"}
     return {"nose": (*size, "P", 0.15), "nose_face": ((1, 0), (0.85, -0.3), (0.16, -1), (-0.16, -1), (-0.85, -0.3), (-1, 0)),
             "nose_flat": (0.12, (pads.top - end.top) / (pads.y - end.y), 0.19 * head), "lips": lips}
 
@@ -301,6 +298,7 @@ def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white",
     if pattern == "solid" and c1 == "black" or pattern == "tuxedo":
         d["eyes"]["rim_c"] = "R"
     colours["R"] = "rubber"
+    colours["M"] = "pink" if pattern == "solid" and c1 == "black" else "rubber_b"            # the mouth: a dark line would not show on a black cat
     coat = dict(_CAT_COATS[pattern])
     coat["head"] = [coat["head"][i] for i in _HEAD_ROWS]
     _cat_markings(d, coat["head"], pattern)

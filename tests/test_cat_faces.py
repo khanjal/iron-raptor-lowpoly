@@ -10,7 +10,7 @@ from tests.test_profile_and_stripes import swatches
 from tools import paints
 
 CATS = ("CatTabby", "CatTuxedo", "CatCalico", "CatSiamese", "CatKitten")
-INKS = ("rubber", "pink")
+INKS = ("rubber_b", "pink")
 # shares of the head's width
 PROUD = 0.005               # what may stand in front of the nose
 LIPS = 0.05                 # how far behind the nose's front the lips may be: a few mm

@@ -264,7 +264,7 @@ def disc(painter, bm, centre, normal, rx, rz, low, high, letter, n=8, top=0.72, 
 SNAP = 0.0015                       # m: a patch's corner this near a corner or a crease of the skin sits on it, so no sliver is left between the two
 
 
-def _in_outline(q, outline):
+def in_outline(q, outline):
     """Whether the flat point q is inside the outline (even-odd)."""
     inside = False
     for a, b in zip(outline, outline[1:] + outline[:1]):
@@ -282,7 +282,7 @@ def _to_segment(q, a, b):
 
 def _meet(first, second, apart):
     """Whether two flat outlines overlap or come within `apart` of each other."""
-    if any(_in_outline(q, second) for q in first) or any(_in_outline(q, first) for q in second):
+    if any(in_outline(q, second) for q in first) or any(in_outline(q, first) for q in second):
         return True
     for one, other in ((first, second), (second, first)):
         if any((q - _to_segment(q, a, b)).length < apart for q in one for a, b in zip(other, other[1:] + other[:1])):
@@ -320,7 +320,7 @@ class _Skin:
         """The face that lies under the flat point q (or nearest to it)."""
         def off(face):
             ring = self.outline(face)
-            return 0.0 if _in_outline(q, ring) else min((q - _to_segment(q, a, b)).length for a, b in zip(ring, ring[1:] + ring[:1]))
+            return 0.0 if in_outline(q, ring) else min((q - _to_segment(q, a, b)).length for a, b in zip(ring, ring[1:] + ring[:1]))
         return min(self.faces, key=off)
 
     def lift(self, q):
@@ -390,7 +390,7 @@ def _inked(skin, found, triangles, rim, outlines, inks):
     for triangle in triangles:
         middle = (found[triangle[0]] + found[triangle[1]] + found[triangle[2]]) / 3
         if sum((a.y > middle.y) != (b.y > middle.y) and middle.x < a.x + (middle.y - a.y) / (b.y - a.y) * (b.x - a.x) for a, b in border) % 2:
-            painted = [ink for outline, ink in zip(outlines, inks) if _in_outline(middle, outline)]
+            painted = [ink for outline, ink in zip(outlines, inks) if in_outline(middle, outline)]
             faces.append((triangle, painted[-1] if painted else skin.under(middle)[skin.letters]))
     return faces
 
