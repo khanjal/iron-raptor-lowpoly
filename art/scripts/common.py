@@ -53,12 +53,12 @@ def configure(out=None, glb=None, formats=None, only=None, prefix=None, reset=Fa
 def out_dir():
     """The output folder every relative export path is under (default out/ in the repo root)."""
     v = bpy.app.driver_namespace.get("lowpoly_out") or os.environ.get("LOWPOLY_OUT")
-    return Path(v) if v else REPO / "out"
+    return Path(v).absolute() if v else REPO / "out"      # absolute: Blender reads a relative path from the top of the drive (C:\\out)
 
 
 def glb_dir():
     v = bpy.app.driver_namespace.get("lowpoly_glb") or os.environ.get("LOWPOLY_GLB")
-    return Path(v) if v else out_dir() / "glb"
+    return Path(v).absolute() if v else out_dir() / "glb"
 
 
 def formats():
