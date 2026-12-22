@@ -1,4 +1,4 @@
-"""Legs stay inside long clothes: at every second key of every clip (the long, slow ones at two dozen or more keys), no corner or edge of a leg (trousers, stocking or skin) shows through a skirt, a robe
+"""Legs stay inside long clothes: at every second key of every clip, no corner or edge of a leg (trousers, stocking or skin) shows through a skirt, a robe
 or a coat. A place shows through when the cloth lies between it and the bone it turns on and there is no more cloth beyond it."""
 
 import math
@@ -8,9 +8,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
+from fastskin import Skinning  # noqa: E402
 from peoplerig import ROOT, SKIRTED, Skinned, surfaces  # noqa: E402
 
 LEG_BONES = ("thigh", "calf", "foot", "ball")
+CUBES = 10.0          # cubes to a metre: 10 cm ones
 # the long garments, by "id#mesh" (the outfit) and the swatch of their cloth
 LONG = {"GP_Waitress_01#0": "cloth_red", "GP_FarmerSpouse_01#0": "cream", "GP_Nordic_01#0": "linen", "GP_FbiAgent_01#0": "navy",
         "GP_FbiAgentF_01#0": "navy", "GP_Mib_01#0": "black", "GP_Grandparent_01#0": "grey_suit", "GP_Worker_01#0": "hi_vis"}
@@ -67,23 +69,27 @@ class Cloth:
 
     def __init__(self, triangles):
         self.all, self.cubes = [], {}
-        for tri in triangles:
-            low, high = [min(c) for c in zip(*tri)], [max(c) for c in zip(*tri)]
-            entry = (low, high, tri)
+        for index, tri in enumerate(triangles):
+            (ax, ay, az), (bx, by, bz), (cx, cy, cz) = tri          # written out: this is done for every face of every pose
+            low, high = (min(ax, bx, cx), min(ay, by, cy), min(az, bz, cz)), (max(ax, bx, cx), max(ay, by, cy), max(az, bz, cz))
+            entry = (*low, *high, tri)
             for cube in cubes(low, high):
-                self.cubes.setdefault(cube, []).append(len(self.all))
+                self.cubes.setdefault(cube, []).append(index)
             self.all.append(entry)
-        self.floor = min(low[1] for low, _high, _tri in self.all)
+        self.floor = min(entry[1] for entry in self.all)
+
+    def near(self, low, high):
+        """The entries filed in the cubes of a box: every face that meets the box is among them."""
+        found = set()
+        for cube in cubes(low, high):
+            found.update(self.cubes.get(cube, ()))
+        return [self.all[i] for i in found]
 
     def met(self, start, way, end, short):
         """How far along the line (in lengths of way) each face near the stretch start-end crosses it."""
-        low = [min(a, b) for a, b in zip(start, end)]
-        high = [max(a, b) for a, b in zip(start, end)]
-        some = self.all
-        if short:
-            some = [self.all[i] for i in {i for cube in cubes(low, high) for i in self.cubes.get(cube, ())}]
-        near = (tri for lo, hi, tri in some if lo[0] <= high[0] and hi[0] >= low[0] and lo[1] <= high[1] and hi[1] >= low[1]
-                and lo[2] <= high[2] and hi[2] >= low[2])
+        lx, ly, lz, hx, hy, hz = box = bounds(start, end)
+        some = self.near(box[:3], box[3:]) if short else self.all
+        near = (tri for ax, ay, az, bx, by, bz, tri in some if ax <= hx and bx >= lx and ay <= hy and by >= ly and az <= hz and bz >= lz)
         return [t for t in (glbrig.hit(start, way, tri) for tri in near) if t is not None]
 
     def shows(self, axis, p):
@@ -92,26 +98,71 @@ class Cloth:
         if not any(.02 < t < 1.0 for t in self.met(axis, way, p, True)):
             return False
         far = tuple(a + 12.0 * w for a, w in zip(axis, way))
-        return not any(t >= 1.0 for t in self.met(axis, way, far, False))
+        return not any(meets(entry, axis, far) and self.beyond(axis, way, entry[6]) for entry in self.all)
+
+    def beyond(self, axis, way, tri):
+        """Whether the face crosses the line past the place."""
+        t = glbrig.hit(axis, way, tri)
+        return t is not None and t >= 1.0
+
+
+def bounds(*points):
+    """(lowest x, y, z, highest x, y, z) of some points."""
+    xs, ys, zs = zip(*points)
+    return min(xs), min(ys), min(zs), max(xs), max(ys), max(zs)
+
+
+def meets(entry, start, end):
+    """Whether an entry's box meets the box of the stretch start-end."""
+    lx, ly, lz, hx, hy, hz = bounds(start, end)
+    return entry[0] <= hx and entry[3] >= lx and entry[1] <= hy and entry[4] >= ly and entry[2] <= hz and entry[5] >= lz
 
 
 def cubes(low, high):
-    """The 8 cm cubes a box lies in."""
-    x, y, z = (range(int(a // .08), int(b // .08) + 1) for a, b in zip(low, high))
-    return [(i, j, k) for i in x for j in y for k in z]
+    """The cubes a box lies in, each by one number."""
+    i, j, k = (int(v * CUBES + 1000.0) for v in low)
+    a, b, c = (int(v * CUBES + 1000.0) for v in high)
+    if i == a and j == b and k == c:
+        return (i * 4000000 + j * 2000 + k,)
+    return [x * 4000000 + y * 2000 + z for x in range(i, a + 1) for y in range(j, b + 1) for z in range(k, c + 1)]
 
 
-def through(model, cloth, spots, matrices):
-    """The places of the legs that show through the cloth in one pose."""
+def ready(segments):
+    """Each segment as (start, way, the way's length squared), for nearest()."""
+    ways = ((start, glbrig.sub(end, start)) for start, end in segments)
+    return [(*start, *way, glbrig.dot(way, way)) for start, way in ways]
+
+
+def nearest(p, segments):
+    """The point of the leg's segments (as ready() gives them) that is nearest to p, the first of equals: along(), written out."""
+    px, py, pz = p
+    best, found = math.inf, None
+    for sx, sy, sz, wx, wy, wz, square in segments:
+        t = ((px - sx) * wx + (py - sy) * wy + (pz - sz) * wz) / square
+        t = max(0.0, min(1.0, t))
+        q = (sx + t * wx, sy + t * wy, sz + t * wz)
+        away = math.dist(p, q)
+        if away < best:
+            best, found = away, q
+    return found
+
+
+def skinning(model, cloth, spots):
+    """What moves the cloth and the places."""
     used = {i for pair in spots for i in pair} | {i for f in cloth for i in f}
-    points = {i: model.moved(matrices, i) for i in used}
+    return Skinning(model.points, model.held, used)
+
+
+def through(model, cloth, spots, matrices, moving=None):
+    """The places of the legs that show through the cloth in one pose."""
+    points = (moving or skinning(model, cloth, spots)).place(matrices)
     worn = Cloth([[points[i] for i in f] for f in cloth])
-    legs = bones(model, matrices)
+    legs = {side: ready(segments) for side, segments in bones(model, matrices).items()}
     out = []
     for a, b in spots:
-        p = tuple((u + v) / 2 for u, v in zip(points[a], points[b]))
-        side = model.lead[a].rsplit("_", 1)[1]
-        axis = min((along(p, *segment) for segment in legs[side]), key=lambda q, p=p: sum((u - v) ** 2 for u, v in zip(p, q)))
+        (ax, ay, az), (bx, by, bz) = points[a], points[b]
+        p = ((ax + bx) / 2, (ay + by) / 2, (az + bz) / 2)
+        axis = nearest(p, legs[model.lead[a].rsplit("_", 1)[1]])
         if max(p[1], axis[1]) >= worn.floor and worn.shows(axis, p):          # under the lowest of the cloth nothing can lie between
             out.append(p)
     return out
@@ -123,16 +174,28 @@ def faults(model, swatch):
     if not cloth or not legs:
         raise AssertionError(f"no cloth or no legs found for {swatch}")
     spots, found = places(legs), {}
+    moving, known = skinning(model, cloth, spots), {}
+    feet = [model.model.names.index(f"{n}_{side}") for n in LEG_BONES for side in "lr"]
+
+    def count(matrices):
+        """The number of places through, worked out once for all the keys that hold the cloth and the legs alike."""
+        state = moving.state(matrices, feet)
+        if state not in known:
+            known[state] = len(through(model, cloth, spots, matrices, moving))
+        return known[state]
+
     for clip in model.model.clips:
-        counts = [len(through(model, cloth, spots, model.pose(clip, key))) for key in range(0, model.model.keys(clip), max(2, model.model.keys(clip) // 24))]
+        counts = [count(model.pose(clip, key)) for key in range(0, model.model.keys(clip), 2)]
         if any(counts):
             found[clip] = (sum(1 for n in counts if n), max(counts))
     return found
 
 
 class PeopleCloth(unittest.TestCase):
+    NAMES = tuple(LONG)[:3]          # the skirts and the robe: test_people_cloth_coats.py walks the others, and the runner runs the two side by side
+
     def test_no_leg_shows_through_a_long_garment(self):
-        for name, swatch in LONG.items():
+        for name, swatch in ((n, LONG[n]) for n in self.NAMES):
             person, mesh = name.split("#")
             with self.subTest(name):
                 model = Skinned(ROOT / "site" / "models" / f"{person}.glb", int(mesh))
