@@ -114,6 +114,9 @@ main { padding: 1rem; min-width: 0; }
 /* chips */
 .chip-group { margin-bottom: .9rem; }
 .chips, .pills { display: flex; flex-wrap: wrap; gap: .35rem; }
+/* a building's storey can have dozens of doors */
+.pills.scrolls { max-height: 9rem; overflow-y: auto; }
+#v-part-list.scrolls { max-height: 14rem; overflow-y: auto; }
 .chip {
   font: inherit; font-size: .85rem; color: inherit;
   background: var(--chip); border: 1px solid var(--line); border-radius: 999px;

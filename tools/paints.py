@@ -140,11 +140,14 @@ REALISTIC = {
     "street": ["Yellow", "Orange", "Red", "Black", "Green", "Gray", "White"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
+MAX_STOREY_PARTS = 10  # a walk-through building (storeys), painted inside as well as out
 MAX_PEOPLE_PARTS = 6   # a person (a GP_* model, its parts listed in part_names.json): skin, hair, top, bottoms, shoes and one more
 
 
-def max_parts(asset_id):
+def max_parts(asset_id, storeys=False):
     """The most colour boxes a model may offer."""
+    if storeys:
+        return MAX_STOREY_PARTS
     return MAX_PEOPLE_PARTS if asset_id.startswith("GP_") else MAX_PARTS
 MIN_SHARE = 0.03       # a swatch that covers less of the surface than this is not offered
 

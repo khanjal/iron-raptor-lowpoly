@@ -1,5 +1,6 @@
 // The 3D viewer: loads one GLB, frames it from the manifest's size, lights the flat palette colours, lets the visitor open the moving parts
-// (doors, drawers, lids) and play a rig's clips. No framework; three.js is vendored under vendor/three.
+// (doors, drawers, lids) and play a rig's clips; a walk-through building can be cut down to its lower storeys. No framework; three.js is vendored under
+// vendor/three.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -117,6 +118,12 @@ export function paintedTexture(base, swap, fade = null) {
   return t;
 }
 
+// The meshes under a part's node without the parts that ride on it: a lift car's own, which must not light its doors.
+function partMeshes(node, defs) {
+  if (node.isMesh) return [node, ...node.children.filter((c) => !(c.name in defs)).flatMap((c) => partMeshes(c, defs))];
+  return node.children.filter((c) => !(c.name in defs)).flatMap((c) => partMeshes(c, defs));
+}
+
 // How far open (0..1) a hinged part must be to clear the parts under it: past upright.
 const clearOf = (st) => Math.min(1, 100 / Math.abs(st.limit));
 
@@ -159,6 +166,9 @@ export class Viewer {
     this.playing = true;
     this.parts = {}; // role -> state
     this.options = {}; // option group -> { nodes: choice name -> node, choice }
+    this.storeys = []; // a walk-through building's storey nodes, bottom first (manifest `storeys`)
+    this.cut = Infinity; // the height from which a lift car is not shown
+    this._painted = []; // the palettes and glow maps of the last repaint
     this.hover = null; // {role, swatch} under the mouse
     this.paint = {}; // swatch -> '#RRGGBB', as last given to setPaint
     this.highlight = null; // swatches that keep their colour while the rest are faded, or null
@@ -212,6 +222,7 @@ export class Viewer {
     this.root = root;
     this.scene.add(root);
     this._materials(root, asset);
+    this.storeys = (asset.storeys || []).map((s) => root.getObjectByName(s.node));
     this._swatches(root);
     root.traverse((o) => { if (o.isSkinnedMesh) o.frustumCulled = false; }); // three.js measures a skinned mesh once, a clip can move it out of that
     this.listed = new Set((asset.paintable || []).flatMap((p) => [p.swatch, ...(p.with || [])]));
@@ -232,6 +243,8 @@ export class Viewer {
     this.clip = null;
     this.parts = {};
     this.options = {};
+    this.storeys = [];
+    this.cut = Infinity;
     this.lights = [];
     this.hover = null;
     this.paint = {};
@@ -242,7 +255,8 @@ export class Viewer {
     if (this.root) {
       this.scene.remove(this.root);
       const seen = new Set();
-      const textures = new Set(); // the originals too: a painted or faded material has copies in their place
+      const textures = new Set(this._painted); // and the originals: a painted or faded material has copies in their place
+      this._painted = [];
       this.root.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
         if (o.isSkinnedMesh) o.skeleton.dispose(); // its bone texture
@@ -287,6 +301,7 @@ export class Viewer {
 
   // A colour variant of the model: every swatch in `swap` ({index: '#rrggbb'}) is painted over on a copy of the palette image, so the same mesh shows
   // another paint. An empty swap puts the original palette back. A painted palette gets its own glow map, so a repainted light shines in its new colour.
+  // Materials are per part (a tower has hundreds) but the pictures are not: one painted palette and glow map per base map, for all that use it.
   setPaint(swap) {
     this.paint = swap || {};
     this._repaint();
@@ -305,24 +320,22 @@ export class Viewer {
     const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const fade = this.highlight && { keep: this.highlight, colour: dark ? NEUTRAL.dark : NEUTRAL.light };
     const painted = Object.keys(this.paint).length > 0 || !!fade;
+    const made = new Map(); // base palette -> {map, glow}
     this.root.traverse((o) => {
       if (!o.isMesh || !o.material?.map) return;
       const m = o.material;
-      if (!m.userData.basePalette) m.userData.basePalette = m.map;
+      m.userData.basePalette ||= m.map;
+      m.userData.baseGlow ||= m.emissiveMap;
       const base = m.userData.basePalette;
-      if (m.map !== base) { m.map.dispose(); m.map = base; }
-      if (painted) m.map = paintedTexture(base, this.paint, fade);
-      if (m.emissiveMap) this._paintGlow(m, painted);
-      m.needsUpdate = true;
+      let p = made.get(base);
+      if (!p) { p = { map: painted ? paintedTexture(base, this.paint, fade) : base, glow: null }; made.set(base, p); }
+      m.map = p.map; // one picture for another: the shader stays
+      if (!m.userData.baseGlow) return;
+      if (painted) p.glow ||= this._glowMap(p.map, this.highlight); // a faded swatch does not glow
+      m.emissiveMap = p.glow || m.userData.baseGlow;
     });
-  }
-
-  // The glow map that goes with the material's palette: the painted one's own, or the original's when there is no paint. A faded swatch does not glow.
-  _paintGlow(m, painted) {
-    if (!m.userData.baseGlow) m.userData.baseGlow = m.emissiveMap;
-    const base = m.userData.baseGlow;
-    if (m.emissiveMap !== base) m.emissiveMap.dispose();
-    m.emissiveMap = painted ? this._glowMap(m.map, this.highlight) : base;
+    for (const t of this._painted || []) t.dispose(); // the last call's, now on no material
+    this._painted = painted ? [...made.values()].flatMap((p) => [p.map, p.glow]).filter(Boolean) : [];
   }
 
   // Which swatches each mesh uses, worked out once from its UVs.
@@ -431,6 +444,27 @@ export class Viewer {
     for (const [name, node] of st.nodes) if (node) node.visible = name === choice;
   }
 
+  // ---- storeys ---------------------------------------------------------------------------------------------------------------------------
+  // Show the storeys up to `top` (an index into the manifest's `storeys`) and hide everything above it; null shows the whole building.
+  setStorey(top) {
+    this.storeys.forEach((node, i) => { if (node) node.visible = top === null || i <= top; });
+    // the floor of the lowest hidden storey, from the doors that stand on it: a lift car from there up is not shown (it is a child of the first storey)
+    const above = Object.values(this.parts).filter((p) => top !== null && p.storey !== null && p.storey > top);
+    this.cut = Math.min(Infinity, ...above.map((p) => p.node.getWorldPosition(new THREE.Vector3()).y));
+    for (const st of Object.values(this.parts)) if (st.kind === 'lift') this._hideAboveCut(st);
+    this._setHover(null);
+  }
+
+  _hideAboveCut(st) {
+    st.node.visible = st.node.getWorldPosition(new THREE.Vector3()).y < this.cut - 1;
+  }
+
+  // The index of the storey a node is in, or null.
+  _storeyOf(node) {
+    for (let o = node; o; o = o.parent) if (this.storeys.includes(o)) return this.storeys.indexOf(o);
+    return null;
+  }
+
   // ---- moving parts ----------------------------------------------------------------------------------------------------------------------
   _parts(root, asset) {
     const defs = asset.parts || {};
@@ -439,27 +473,36 @@ export class Viewer {
       if (!node) continue;
       const axis = new THREE.Vector3(...d.axis).normalize();
       const rest = d.rest || 0;
-      const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, under: d.under || [], meshes: [], s: 0, target: 0 };
-      if (d.kind === 'spin') {
-        // a wheel: turns about its axis for as long as it is switched on (limit is one turn, 360, and does not matter here)
-        st.baseQuat = node.quaternion.clone();
-        st.angle = 0;
-        st.s = st.target = 0;
-      } else if (d.kind === 'hinge') {
-        // the exported pose may already be a little open (the Damaged styles); take that out to get the shut pose, then s runs 0 (shut) .. 1 (open by `limit`)
-        st.baseQuat = node.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(axis, THREE.MathUtils.degToRad(-rest)));
-      } else {
-        st.basePos = node.position.clone().addScaledVector(axis, -rest);
-      }
-      if (d.kind !== 'spin') st.s = st.target = d.limit ? rest / d.limit : 0;
-      node.traverse((o) => {
-        if (!o.isMesh) return;
+      const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, under: d.under || [], meshes: [], s: 0, target: 0, storey: this._storeyOf(node) };
+      this._shutPose(st);
+      // what rides on a hinged or sliding part (a claw's prongs, a zip pull, a latch) lights with it; a car's doors are on their own
+      const meshes = d.kind === 'lift' ? partMeshes(node, defs) : [];
+      if (d.kind !== 'lift') node.traverse((o) => { if (o.isMesh) meshes.push(o); });
+      for (const o of meshes) {
         o.material = copyMaterial(o.material); // own material, so hovering one part does not light the whole model
         st.meshes.push(o);
-      });
+      }
       node.userData.part = role;
       this.parts[role] = st;
     }
+  }
+
+  // The pose a part's `s` is measured from, and where it is on the way from it now.
+  _shutPose(st) {
+    const { node, axis, rest, limit } = st;
+    if (st.kind === 'spin') {
+      // a wheel: turns about its axis for as long as it is switched on (limit is one turn, 360, and does not matter here)
+      st.baseQuat = node.quaternion.clone();
+      st.angle = 0;
+      return;
+    }
+    if (st.kind === 'hinge') {
+      // the exported pose may already be a little open (the Damaged styles); take that out to get the shut pose, then s runs 0 (shut) .. 1 (open by `limit`)
+      st.baseQuat = node.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(axis, THREE.MathUtils.degToRad(-rest)));
+    } else {
+      st.basePos = node.position.clone().addScaledVector(axis, -rest);
+    }
+    st.s = st.target = limit ? rest / limit : 0;
   }
 
   _applyPart(st) {
@@ -471,6 +514,7 @@ export class Viewer {
     } else {
       st.node.position.copy(st.basePos).addScaledVector(st.axis, amount);
     }
+    if (st.kind === 'lift') this._hideAboveCut(st);
   }
 
   togglePart(role) {
@@ -482,13 +526,14 @@ export class Viewer {
   }
 
   setAllParts(open) {
-    for (const st of Object.values(this.parts)) if (st.kind !== 'spin') st.target = open ? 1 : 0; // wheels are switched on one by one
+    // wheels are switched on one by one, and a lift car goes where it is sent
+    for (const st of Object.values(this.parts)) if (st.kind !== 'spin' && st.kind !== 'lift') st.target = open ? 1 : 0;
     this.onPartsChanged(this.partStates());
     this._applyLights();
   }
 
   partStates() {
-    return Object.values(this.parts).map((p) => ({ role: p.role, kind: p.kind, open: p.target > 0.5 }));
+    return Object.values(this.parts).map((p) => ({ role: p.role, kind: p.kind, open: p.target > 0.5, storey: p.storey }));
   }
 
   // What is under the pointer: {role, swatch} (role: the moving part, or null), or null. A hidden option's mesh is not there to the pointer, and glass
@@ -502,7 +547,7 @@ export class Viewer {
     this.root.traverse((o) => { if (o.isSkinnedMesh) o.boundingBox = o.boundingSphere = null; });
     let through = null;
     for (const h of this.ray.intersectObject(this.root, true)) {
-      if (!this._shown(h.object)) continue;
+      if (!this._shown(h.object)) continue; // three.js hits hidden meshes too: a storey that is taken off is not there
       const role = this._roleOf(h.object);
       const swatch = h.uv ? swatchAt(h.uv.x, h.uv.y) : null;
       if (h.object.userData.glass && !this.listed.has(swatch)) { through = through || role; continue; }
@@ -579,7 +624,7 @@ export class Viewer {
     // with the rig's origin (the middle of the feet) on the floor, raised by the gap under a hovering one.
     const box = asset.rigged ? new THREE.Box3() : new THREE.Box3().setFromObject(this.root);
     const centre = asset.rigged || box.isEmpty() ? new THREE.Vector3(0, h / 2 + this._hoverGap(), 0) : box.getCenter(new THREE.Vector3());
-    this.controls.minDistance = radius * 0.35;
+    this.controls.minDistance = asset.storeys ? 0.5 : radius * 0.35; // into a building's rooms
     this.controls.maxDistance = radius * 10;
     this._home = { size: this._reach(asset.size, centre), radius, target: centre.clone(), pos: new THREE.Vector3(), dist: 0 };
     this._placeHome();
@@ -713,7 +758,16 @@ export class Viewer {
     this._flickerLights();
     if (this._hoverPending) { this._setHover(this._hitAt(this._hoverPending)); this._hoverPending = null; }
     this.controls.update();
+    if (this.storeys.length && this._home) this._followNear(); // (a first load has storeys before it is framed)
     this.renderer.render(this.scene, this.camera);
+  }
+
+  // A building can be zoomed into: the near plane comes in with the camera, or it would cut away the room being looked at. From far off it is as framed.
+  _followNear() {
+    const near = Math.max(0.02, Math.min(this._home.dist, this.camera.position.distanceTo(this.controls.target)) / 200);
+    if (near === this.camera.near) return;
+    this.camera.near = near;
+    this.camera.updateProjectionMatrix();
   }
 
   // A PNG of what the camera sees now (for the thumbnails: tools/thumbs.html).

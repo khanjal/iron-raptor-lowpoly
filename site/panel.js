@@ -1,4 +1,4 @@
-// The settings under the model: Variation (styles, options, other versions), Colors, Moving parts, Lights, Animation and "Start over". This file imports
+// The settings under the model: Variation (styles, options, other versions), Colors, Show (a building's storeys), Moving parts, Lights, Animation and "Start over". This file imports
 // nothing, so the tests can run its pure functions in node (tests/test_site_panel.py); app.js hands it the viewer.
 
 export const el = (tag, attrs = {}, ...kids) => {
@@ -138,6 +138,8 @@ export class Panel {
     this.theme = '';
     this.options = [];
     this.picked = new Map();
+    this.storey = null;
+    this.storeyButtons = [];
     this.colorRows = [];
     this.openRow = null;
     this.pointed = null;
@@ -180,7 +182,9 @@ export class Panel {
     this.buildOptions();
     this.buildPresets();
     this.buildColors();
-    this.buildParts(info.parts);
+    this.roles = info.parts;
+    this.buildStoreys();
+    this.buildParts();
     this.buildClips(info);
     this.apply();
     this.syncVisible();
@@ -446,7 +450,7 @@ export class Panel {
 
   hover(hit) {
     if (hit?.role) {
-      const verb = this.viewer.parts[hit.role]?.kind === 'spin' ? 'start or stop' : 'open or close';
+      const verb = { spin: 'start or stop', lift: 'send up or down' }[this.viewer.parts[hit.role]?.kind] || 'open or close';
       this.setHint(`Click to ${verb}: ${this.partLabel(hit.role)}`);
       return;
     }
@@ -454,17 +458,44 @@ export class Panel {
     this.setHint(row ? 'Click to color: ' + row.part.part : '');
   }
 
+  // ---- storeys ---------------------------------------------------------------------------------------------------------------------------
+  // A walk-through building: "Whole building" or up to a storey, with everything above it hidden (never the roof alone: that is the whole building).
+  buildStoreys() {
+    const storeys = this.asset.storeys || [];
+    $('v-storeys').hidden = storeys.length === 0;
+    const tops = storeys.length ? [null, ...storeys.slice(0, -1).map((s, i) => i)] : [];
+    this.storeyButtons = tops.map((top) => el('button', { class: 'pill', type: 'button', 'aria-pressed': top === null, onclick: () => this.setStorey(top) }, top === null ? 'Whole building' : storeys[top].name));
+    $('v-storey-list').classList.toggle('scrolls', storeys.length > 8);
+    $('v-storey-list').replaceChildren(...this.storeyButtons);
+  }
+
+  setStorey(top) {
+    this.storey = top;
+    this.viewer.setStorey(top);
+    this.storeyButtons.forEach((b, i) => b.setAttribute('aria-pressed', (i ? i - 1 : null) === top));
+    this.buildParts();
+    this.syncParts();
+  }
+
+  storeyWords() {
+    return this.storey === null ? [] : ['Show: ' + this.asset.storeys[this.storey].name];
+  }
+
   // ---- moving parts ----------------------------------------------------------------------------------------------------------------------
   partLabel(role) {
     return partNames(role, this.asset?.parts?.[role]).label;
   }
 
-  buildParts(roles) {
+  // A building has too many parts for one list: only those of the top storey shown, and none with the whole building ("Open all" stays).
+  buildParts() {
+    const building = !!this.asset.storeys;
+    const roles = building ? this.roles.filter((r) => this.viewer.parts[r].storey === this.storey) : this.roles;
     this.partButtons = [];
     this.spinAll = [];
     const list = $('v-part-list');
     const named = partOrder(roles.map((role) => ({ role, ...partNames(role, this.asset.parts[role]) })));
-    $('v-parts').hidden = roles.length === 0;
+    $('v-parts').hidden = this.roles.length === 0;
+    list.classList.toggle('scrolls', building);
     if (named.length <= 4) {
       list.replaceChildren(el('div', { class: 'pills' }, ...named.map((n) => this.partButton(n, n.label))));
       return;
@@ -500,14 +531,19 @@ export class Panel {
     for (const role of roles) if (this.isOpen(role) !== on) this.viewer.togglePart(role);
   }
 
+  // Wheels are switched on one by one, and an elevator car goes where it is sent: "Open all" is for the doors, drawers and lids.
+  swinging() {
+    return this.viewer.partStates().filter((s) => s.kind !== 'spin' && s.kind !== 'lift');
+  }
+
   openAll() {
-    this.viewer.setAllParts(this.viewer.partStates().some((s) => s.kind !== 'spin' && !s.open));
+    this.viewer.setAllParts(this.swinging().some((s) => !s.open));
   }
 
   syncParts() {
     for (const b of this.partButtons || []) b.setAttribute('aria-pressed', this.isOpen(b.dataset.role));
     for (const s of this.spinAll || []) s.button.setAttribute('aria-pressed', s.roles.every((r) => this.isOpen(r)));
-    const swinging = this.viewer.partStates().filter((s) => s.kind !== 'spin');
+    const swinging = this.swinging();
     $('open-all').hidden = swinging.length === 0; // a model with only wheels has nothing to open
     $('open-all').textContent = swinging.some((s) => !s.open) ? 'Open all' : 'Close all';
     this.syncStartOver();
@@ -566,7 +602,7 @@ export class Panel {
     const options = this.options.some((g) => this.picked.has(g.name) && this.picked.get(g.name) !== g.default);
     const parts = v.partStates().some((p) => p.open !== s.open.has(p.role));
     const clip = v.clip !== s.clip || v.speed !== s.speed || v.playing !== s.playing;
-    return colors || options || parts || clip || (this.hasLights && v.lightsOn !== s.lights);
+    return colors || options || parts || clip || this.storey !== null || (this.hasLights && v.lightsOn !== s.lights);
   }
 
   syncStartOver() {
@@ -585,6 +621,7 @@ export class Panel {
     this.theme = s.theme;
     this.syncVisible();
     this.apply();
+    if (this.storey !== null) this.setStorey(null);
     for (const p of v.partStates()) if (p.open !== s.open.has(p.role)) v.togglePart(p.role);
     if (s.clip && v.clip !== s.clip) v.setClip(s.clip);
     if (s.clip) $('clip').value = s.clip;
