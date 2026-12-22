@@ -33,13 +33,13 @@ Continues `nature.md` (same style, colour rules, checks and `NT_` ids). Generato
 ## Group 10: ground cover and the water's edge
 | Id | What it is, size (m) | Recognised by | Budget | Built (triangles: w x d x h) |
 |---|---|---|---|---|
-| `NT_Lichen_01` | lichen on a flat rock, 0.4 x 0.35 x 0.12 | grey-green, ochre and orange lichen crusts as colour in the stone's top | 350 | 348: 0.4 x 0.35 x 0.12 |
-| `NT_Lichen_02` | lichen on a small boulder, 0.55 x 0.45 x 0.5 (added) | crusts on the top and the front face | 350 | 342: 0.55 x 0.45 x 0.5 |
+| `NT_Lichen_01` | lichen on a flat rock, 0.4 x 0.35 x 0.12 | grey-green, ochre and orange lichen crusts as colour in the stone's top | 350 | 334: 0.4 x 0.35 x 0.12 |
+| `NT_Lichen_02` | lichen on a small boulder, 0.55 x 0.45 x 0.5 (added) | crusts on the top and the front face | 350 | 330: 0.55 x 0.45 x 0.5 |
 | `NT_Sapling_01` | young broadleaf, 1.6 high | thin stem, few alternate branches, single large leaves | 500 | 436: 1.033 x 1.043 x 1.6 |
-| `NT_Sapling_02` | seedling, 0.25 high | two seed leaves and a pair of true leaves | 120 | 92: 0.119 x 0.15 x 0.25 |
+| `NT_Sapling_02` | seedling, 0.25 high | two smooth seed leaves, two crosswise pairs of pointed true leaves and a shoot of two leaflets | 120 | 120: 0.108 x 0.105 x 0.25 |
 | `NT_SteppingStones_01` | path, five stones, 0.5 x 2.4 x 0.06 | uneven flat stones at a walking pace of 0.45-0.5 m, zigzag | 300 | 220: 0.5 x 2.4 x 0.06 |
 | `NT_SteppingStones_02` | across water, three high stones, 0.6 x 1.8 x 0.3 | tall flat-topped rocks with a dark wet foot | 250 | 204: 0.6 x 1.8 x 0.3 |
-| `NT_RockPool_01` | tide pool, 1.6 x 1.3 x 0.35 | ring of rocks round clear water, sandy floor one sees through it, weed | 600 | 600: 1.458 x 1.244 x 0.35 |
+| `NT_RockPool_01` | tide pool, 1.6 x 1.3 x 0.35 | ring of rocks round clear water, sandy floor one sees through it, weed | 600 | 598: 1.458 x 1.244 x 0.35 |
 | `NT_RockPool_02` | small pool in one slab, 0.9 x 0.7 x 0.2 | a basin in the stone, limpets and an anemone | 450 | 352: 0.899 x 0.699 x 0.2 |
 | `NT_Shore_Straight_01` | shoreline, modular, 3.0 x 3.0 x 0.3 | sand to wet sand to shallow water with a foam line; ends butt | 200 | 180: 3 x 3 x 0.3 |
 | `NT_Shore_Corner_01` | its outer corner | same cross-section turned 90 degrees | 200 | 176: 3 x 3 x 0.3 |

@@ -47071,7 +47071,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 348,
+   "triangles": 334,
    "size": [
     0.4,
     0.12,
@@ -47146,7 +47146,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 342,
+   "triangles": 330,
    "size": [
     0.55,
     0.5,
@@ -48567,11 +48567,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 92,
+   "triangles": 120,
    "size": [
-    0.119,
+    0.108,
     0.25,
-    0.15
+    0.105
    ],
    "glb": "models/NT_Sapling_02.glb",
    "thumb": "thumbs/NT_Sapling_02.png",
@@ -50922,7 +50922,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 600,
+   "triangles": 598,
    "size": [
     1.458,
     0.35,

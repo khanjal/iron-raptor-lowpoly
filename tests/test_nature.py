@@ -18,8 +18,6 @@ SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01", "NT_LogPile_02",     # loose ston
              "NT_SteppingStones_01", "NT_SteppingStones_02")
 # the terrain pieces and the water's edge: their budgets and sizes are in tests/test_terrain.py
 TERRAIN = ("nature/terrain/", "nature/ground/", "nature/water/", "nature/plants/sapling")
-# painted crusts, a pebble and a stick that end in a hair-thin triangle
-THIN = ("NT_Lichen_01", "NT_Lichen_02", "NT_RockPool_01", "NT_BeaverDam_02")
 RAY = (0.3713, 0.5571, 0.7431)
 # width, depth, height in metres, as the brief's table has them; None where it gives no number
 SIZES = {
@@ -426,8 +424,7 @@ class NatureModels(unittest.TestCase):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
                 size = (None, None, None) if a["type"].startswith(TERRAIN) else SIZES[a["id"]]
                 self.assertEqual(faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
-                if a["id"] not in THIN:
-                    self.assertEqual(slivers(welded(tris)), [])
+                self.assertEqual(slivers(welded(tris)), [])
                 if a["id"] in LOOSE:
                     self.assertEqual(heap_faults(tris), [])
                 self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])

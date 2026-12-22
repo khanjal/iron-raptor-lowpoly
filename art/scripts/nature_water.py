@@ -10,7 +10,7 @@ end outlines of both pieces are the same points.
 Parts of each kind (part, size in m, what it rests on or attaches to):
   Lichen       a flat stone 0.4 x 0.35 x 0.12, or an upright boulder 0.55 x 0.45 x 0.5 (ground); crusts of small patches 2-9 cm in two tones, crumbs (its faces and one edge)
   Sapling 01   stem 1.6 high, 2.8 cm thick at the foot (ground); 6 alternate branches (stem); single leaves 15-21 cm (stem, branches)
-  Sapling 02   stem 0.21 (ground); two oval seed leaves, two larger pointed true leaves above them (stem)
+  Sapling 02   stem 0.215 (ground); two oval seed leaves, two crosswise pairs of pointed true leaves, a shoot of two leaflets (stem)
   Stepping     01 five flat stones 0.34 x 0.36 x 0.06 at a 0.5 pace (ground); 02 three rocks 0.5 x 0.5 x 0.3, dark wet foot (ground)
   RockPool     bedrock basin (ground); boulders (sunk into its rim); water (basin); weed, anemone, pebbles (floor); limpets (slab top)
   Shore        sand bed 0.30 falling to 0.02 (ground); water sheet with a foam strip in its top (its edge on the wet sand); skirt on the sea sides
@@ -139,12 +139,15 @@ def _edge_cuts(a, b, patches):
     return out
 
 
+SNAP = 1e-3
+
+
 class Painted(nat.Shell):
     """A shell that takes a point once, however many faces bring it."""
 
     def point(self, at):
         for n, other in enumerate(self.verts):
-            if (other - at).length < 1e-4:
+            if (other - at).length < SNAP:     # nearer than this would make a needle triangle
                 return n
         return self.vert(at)
 
@@ -324,8 +327,8 @@ def lichen_boulder():
 
 # half an ovate leaf: (share along the midrib, half width, lift)
 OVATE = ((0.1, 0.55, 0.08), (0.3, 1.0, 0.18), (0.55, 0.92, 0.16), (0.8, 0.5, 0.06))
-SEED_LEAF = ((0.18, 0.75), (0.55, 1.0), (0.86, 0.66))
-TRUE_LEAF = ((0.16, 0.7), (0.42, 1.0), (0.6, 0.68), (0.66, 0.74))
+SEED_LEAF = ((0.25, 0.95), (0.75, 0.9))                        # a smooth oval
+TRUE_LEAF = ((0.18, 0.72), (0.45, 1.0), (0.72, 0.62))          # an oval drawn out to a point
 GREENS = (("plant_green", "plant_green", "corn_leaf", "corn_leaf"), ("plant_green", "grass", "corn_leaf", "corn_leaf"),
           ("grass", "corn_green", "corn_leaf", "corn_leaf"))
 
@@ -364,15 +367,23 @@ def sapling():
 
 @piece("Sapling02")
 def seedling():
-    """A seedling: two smooth seed leaves, and above them the first pair of true leaves, turned a quarter."""
+    """A young tree plant: two smooth pale seed leaves, two pairs of pointed true leaves crosswise above them, and the stem
+    ending in a shoot of two upright leaflets."""
     p = lib.Prop("NT_Sapling_02")
-    stem = ((0, 0, 0), (0, 0, 0.07), (0.006, 0, 0.14), (0.004, 0, 0.21))
-    sc.stalk(stem, 0.0055, "corn_green", taper=0.55).commit(p)
-    for turn in (0.5, 0.5 + pi):
-        one_leaf(p, (0.004, 0, 0.11), turn + 0.15, 0.22, 0.07, 0.046, ("corn_leaf", "corn_leaf", "corn_green", "corn_leaf"),
-                 outline=SEED_LEAF, mids=(0.5,))
-    for turn in (0.5 + pi / 2, 0.5 + 3 * pi / 2):
-        one_leaf(p, (0.004, 0, 0.2), turn + 0.1, 0.65, 0.095, 0.062, GREENS[1], outline=TRUE_LEAF, mids=(0.45,))
+    face = 1.3                              # the first pair's azimuth: no pair is seen end on from the front quarter
+    stem = sc.Line([Vector(pt) for pt in ((0, 0, 0), (0, 0, 0.07), (0.005, 0, 0.14), (0.003, 0, 0.215))])
+    sc.stalk(stem.points, 0.0055, "corn_green", taper=0.5).commit(p)
+    for turn in (face, face + pi):
+        one_leaf(p, stem.at(0.32), turn, 0.22, 0.056, 0.042, ("corn_leaf",) * 4, outline=SEED_LEAF, mids=(0.5,))
+    # (height on the stem, first azimuth, first rise, length, width, colours)
+    for share, first, rise, long, wide, colours in ((0.61, face + pi / 2, 0.88, 0.07, 0.04, GREENS[0]),
+                                                    (0.83, face, 1.02, 0.052, 0.031, GREENS[1])):
+        for turn in (first, first + pi):
+            one_leaf(p, stem.at(share), turn, rise, long, wide, colours, outline=TRUE_LEAF, mids=(0.45,))
+    tip = stem.points[-1]
+    for turn in (face + pi / 2, face + 3 * pi / 2):
+        end = tip + sc.bearing(turn) * 0.011 + UP * 0.033
+        sc.leaf((tip - UP * 0.004, end), ((0.5, 1.0),), 0.011, ("grass",) * 4, keel=False).commit(p)
     _raise_to(p, 0.25)
     return p
 
@@ -494,7 +505,7 @@ def anemone(p, centre, radius, arms):
 
 def boulder(p, centre, size, seed, turn, colour):
     """One stone of the ring, turned and stood at `centre`."""
-    points = nat.rock_points(size, seed, 7, depth=(0.95, 1.12), sink=0.24)
+    points = nat.weld(nat.rock_points(size, seed, 7, depth=(0.95, 1.12), sink=0.24), 0.01)   # no needle faces
     spin = Matrix.Rotation(radians(turn), 3, "Z")
     nat.add_stone(p, [spin @ pt + Vector(centre) for pt in points], colour, top="fur_grey" if colour == ROCK else ROCK)
 
@@ -720,7 +731,8 @@ def mud_bank(p, stations):
         for y, z in BANK:
             shake = 1.0 if end else rng.uniform(0.7, 1.2)
             slip = 0.0 if end else rng.uniform(-0.09, 0.09) * (1.0 if z == 0 else 0.6)
-            ring.append(Vector((x, max(-0.7, min(0.7, y * wide + slip)), z * tall * shake)))
+            keel = 0.0015 if tall < 0.1 and y == BANK[2][0] else 0.0       # off the line of its neighbours: no needle in the cap
+            ring.append(Vector((x, max(-0.7, min(0.7, y * wide + slip)), z * tall * shake + keel)))
         rings.append(ring)
     nat.Shell().loft(rings, lambda band, k: EARTH if (3 * band + 5 * k) % 11 == 4 else MUD, caps=(MUD, MUD)).commit(p)
 
