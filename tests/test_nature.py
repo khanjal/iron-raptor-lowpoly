@@ -9,7 +9,7 @@ from tests.test_furniture_hinges import ROOT, triangles
 MOUNT = 0.002       # m: how near the floor, or a hanging model's mount, a model has to reach
 SHARE = 0.15        # how far a size may be from the brief's
 HANGING = ("nature/cave/stalactite", "nature/ice/icicles")
-SCATTERED = ("NT_Pebbles_01",)      # loose stones lying apart: each on the floor
+SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01")      # loose stones or pads lying apart: each on the floor
 RAY = (0.3713, 0.5571, 0.7431)
 # width, depth, height in metres, as the brief's table has them; None where it gives no number
 SIZES = {
@@ -27,6 +27,11 @@ SIZES = {
     "NT_Morel_02": (None, None, 0.11), "NT_BracketFungus_01": (0.8, None, None), "NT_BracketFungus_02": (None, None, 0.8),
     "NT_Puffball_01": (0.32, 0.32, 0.26), "NT_Puffball_02": (None, None, 0.06), "NT_MushroomCluster_01": (0.2, None, 0.14),
     "NT_MushroomCluster_02": (0.16, None, 0.18),
+    "NT_Fern_01": (1.1, 1.1, 0.9), "NT_Fern_02": (0.5, 0.5, 0.4), "NT_Reeds_01": (None, None, 2.3),
+    "NT_Reeds_02": (None, None, 1.5), "NT_Cattail_01": (None, None, 2.0), "NT_Cattail_02": (None, None, 1.4),
+    "NT_LilyPad_01": (None, None, None), "NT_LilyPad_02": (0.3, None, None), "NT_Cactus_Saguaro_01": (None, None, 4.5),
+    "NT_Cactus_Saguaro_02": (None, None, 1.6), "NT_Cactus_PricklyPear_01": (1.1, None, 0.9),
+    "NT_Cactus_PricklyPear_02": (0.8, None, 0.35), "NT_Tumbleweed_01": (0.7, 0.7, 0.7), "NT_Tumbleweed_02": (0.9, 0.7, 0.45),
 }
 
 
@@ -81,18 +86,50 @@ def inside(point, solid):
     return sum((hit(point, RAY, tri) or -1) > 0 for tri in solid) % 2 == 1
 
 
+SLACK = 1e-9        # boxes this far apart cannot touch
+
+
+def box_of(points):
+    xs, ys, zs = zip(*points)
+    return min(xs) - SLACK, min(ys) - SLACK, min(zs) - SLACK, max(xs) + SLACK, max(ys) + SLACK, max(zs) + SLACK
+
+
+def apart(a, b):
+    """Whether two boxes (from `box_of`) have nothing in common: then nothing in them can cross."""
+    return a[3] < b[0] or b[3] < a[0] or a[4] < b[1] or b[4] < a[1] or a[5] < b[2] or b[5] < a[2]
+
+
+class Solid:
+    """A solid with the boxes round it, its triangles and its edges."""
+
+    def __init__(self, tris):
+        self.tris = tris
+        self.box = box_of([p for tri in tris for p in tri])
+        self.faces = [(tri, box_of(tri)) for tri in tris]
+        self.edges = [(p, sub(q, p), box_of((p, q))) for p, q in {e for tri in tris for e in edges(tri)}]
+
+
 def pierces(a, b):
     """Whether an edge of solid a crosses a face of solid b."""
-    for p, q in {e for tri in a for e in edges(tri)}:
-        for tri in b:
-            t = hit(p, sub(q, p), tri)
-            if t is not None and 0 <= t <= 1:
-                return True
+    for p, way, around in a.edges:
+        if apart(around, b.box):
+            continue
+        for tri, face in b.faces:
+            if not apart(around, face):
+                t = hit(p, way, tri)
+                if t is not None and 0 <= t <= 1:
+                    return True
     return False
 
 
+def holds(solid, point):
+    return not apart(box_of((point,)), solid.box) and inside(point, solid.tris)
+
+
 def touches(a, b):
-    return pierces(a, b) or pierces(b, a) or inside(a[0][0], b) or inside(b[0][0], a)
+    if apart(a.box, b.box):
+        return False
+    return pierces(a, b) or pierces(b, a) or holds(b, a.tris[0][0]) or holds(a, b.tris[0][0])
 
 
 def heights(solid):
@@ -107,8 +144,9 @@ def supported(solid, hanging):
 def loose(parts, hanging, scattered):
     """The numbers of the solids that touch nothing they should."""
     out = []
+    boxed = [Solid(part) for part in parts]
     for i, part in enumerate(parts):
-        if len(parts) == 1 or any(touches(part, other) for j, other in enumerate(parts) if j != i):
+        if len(parts) == 1 or any(touches(boxed[i], other) for j, other in enumerate(boxed) if j != i):
             continue
         if not (scattered and supported(part, hanging)):
             out.append(i)

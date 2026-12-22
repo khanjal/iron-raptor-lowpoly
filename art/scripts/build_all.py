@@ -7,7 +7,7 @@ which do not depend on the palette and are slow).
 Needed whenever common.py's palette changes shape (a new grid size moves every swatch in the texture), and a handy way to check
 that nothing has rotted. Groups: bucket, base, animals, birds, people, props, vehicles, buildings, kit, vegetation, aliens, household, decor, homestyles (about a minute), ships, cars, other_vehicles, ground, contents, interactive (about a minute), terminals, ship_props, ship_hulls,
 fresh_tools, fresh_garden, fresh_household, fresh_workshop, fresh_sports, fresh_nets, fresh_balls,
-nature_rocks, nature_wood, nature_fungi.
+nature_rocks, nature_wood, nature_fungi, nature_plants, nature_desert.
 Not in any group (run each directly, they export their own FBX): insectoid.py (the Insectoid with its clips) and gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 
@@ -29,7 +29,7 @@ SCRIPTS = {
     "ship_props": "ship_props.py", "ship_hulls": "ship_hulls.py",
     **{f"fresh_{n}": f"fresh_{n}.py" for n in ("tools", "garden", "household", "workshop", "sports", "nets", "balls")},
     "nature_rocks": "nature_rocks.py", "nature_wood": "nature_wood.py",
-    "nature_fungi": "nature_fungi.py",
+    "nature_fungi": "nature_fungi.py", "nature_plants": "nature_plants.py", "nature_desert": "nature_desert.py",
 }
 groups = globals().get("GROUPS") or list(SCRIPTS)
 if not globals().get("GROUPS"):

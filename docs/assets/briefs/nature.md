@@ -1,6 +1,6 @@
 # Nature and terrain, first batch (issue 139)
 
-Rocks, cave and ice pieces, dead wood, fungi and small wild plants. Trees, bushes, crops and garden flowers are not here (they belong to the outdoors group). Generators: `art/scripts/nature_lib.py` (shared shapes), `nature_rocks.py`, `nature_wood.py`, `nature_plants.py`. Ids start with `NT_`.
+Rocks, cave and ice pieces, dead wood, fungi and small wild plants. Trees, bushes, crops and garden flowers are not here (they belong to the outdoors group). Generators: `art/scripts/nature_lib.py` (shared shapes), `nature_rocks.py`, `nature_wood.py`, `nature_fungi.py`, `nature_plants.py`, `nature_desert.py`. Ids start with `NT_`.
 
 United States reference. 1 unit = 1 m, front -Y, origin on the floor at the middle of the footprint; **what hangs (stalactites, icicles) has its origin at the middle of its mount and hangs below it**. No moving parts, lights or sounds. No collision with the shared palette: no new swatches.
 
@@ -55,20 +55,20 @@ Sizes w x d x h in metres. Budget in triangles.
 | `NT_Puffball_02` | common puffballs, 0.04-0.06 high | four squat pear shapes, one ripe and brown with a torn hole on top | 400 |
 | `NT_MushroomCluster_01` | honey fungus tuft, 0.2 wide, 0.14 high | nine honey caps on thin stems from one foot | 900 |
 | `NT_MushroomCluster_02` | ink caps, 0.16 wide, 0.18 high | five tall bell caps, pale, dark lower edge | 600 |
-| `NT_Fern_01` | ostrich fern, 1.1 wide, 0.9 high | a vase of eleven arching fronds, widest above the middle, toothed edge | 1100 |
-| `NT_Fern_02` | young fern, 0.5 wide, 0.4 high | five open fronds and three fiddleheads curled in a spiral | 900 |
-| `NT_Reeds_01` | common reed, 2.3 high | nine thin stems, long blades off the stem to alternate sides, drooping purple-brown plumes | 800 |
-| `NT_Reeds_02` | bent, winter reeds, 1.5 high | straw coloured, two stems snapped over | 700 |
-| `NT_Cattail_01` | broadleaf cattail, 2.0 high | brown sausage spikes 0.17 long with the thin male spike straight on top, tall strap leaves | 700 |
-| `NT_Cattail_02` | small, going to seed, 1.4 high | three spikes, one burst into pale fluff | 600 |
-| `NT_LilyPad_01` | three pads, 0.16-0.25 each | round with a narrow notch to the middle, pale veins, red-brown underside and edge | 250 |
-| `NT_LilyPad_02` | one big pad with its rim curled, 0.3, and a rolled young leaf | rim turned up, notch, a spear of a new leaf | 200 |
-| `NT_Cactus_Saguaro_01` | grown saguaro, 4.5 high, trunk 0.45 | 12 ribs, two arms that leave sideways and turn up at different heights | 800 |
-| `NT_Cactus_Saguaro_02` | young, 1.6 high | a single ribbed club, widest above the middle | 300 |
-| `NT_Cactus_PricklyPear_01` | Engelmann type, 1.1 wide, 0.9 high, pads 0.25 | upright oval pads growing from the rims of others, spine dots, red fruit on the rims | 1000 |
-| `NT_Cactus_PricklyPear_02` | low creeping one, 0.8 wide, 0.35 high | six pads leaning along the ground, no fruit | 500 |
-| `NT_Tumbleweed_01` | round, 0.7 | a globe of forking dry stems one can see through | 1200 |
-| `NT_Tumbleweed_02` | wind-flattened, 0.9 x 0.7 x 0.45 | lopsided, broken stem at one side | 1000 |
+| `NT_Fern_01` | ostrich fern, 1.1 wide, 0.9 high | a vase of eleven arching fronds, widest above the middle, toothed edge | 1500 |
+| `NT_Fern_02` | young fern, 0.5 wide, 0.4 high | five open fronds and three fiddleheads curled in a spiral | 1100 |
+| `NT_Reeds_01` | common reed, 2.3 high | nine thin stems, long blades off the stem to alternate sides, drooping purple-brown plumes | 1700 |
+| `NT_Reeds_02` | bent, winter reeds, 1.5 high | straw coloured, two stems snapped over | 1450 |
+| `NT_Cattail_01` | broadleaf cattail, 2.0 high | brown sausage spikes 0.17 long with the thin male spike straight on top, tall strap leaves | 1100 |
+| `NT_Cattail_02` | small, going to seed, 1.4 high | three spikes, one burst into pale fluff | 900 |
+| `NT_LilyPad_01` | three pads, 0.16-0.25 each | round with a narrow notch to the middle, pale veins, red-brown underside and edge | 320 |
+| `NT_LilyPad_02` | one big pad with its rim curled, 0.3, and a rolled young leaf | rim turned up, notch, a spear of a new leaf | 260 |
+| `NT_Cactus_Saguaro_01` | grown saguaro, 4.5 high, trunk 0.45 | 12 ribs, two arms that leave sideways and turn up at different heights | 1800 |
+| `NT_Cactus_Saguaro_02` | young, 1.6 high | a single ribbed club, widest above the middle | 650 |
+| `NT_Cactus_PricklyPear_01` | Engelmann type, 1.1 wide, 0.9 high, pads 0.25 | upright oval pads growing from the rims of others, spine dots, red fruit on the rims | 1400 |
+| `NT_Cactus_PricklyPear_02` | low creeping one, 0.8 wide, 0.35 high | six pads leaning along the ground, no fruit | 850 |
+| `NT_Tumbleweed_01` | round, 0.7 | a globe of forking dry stems one can see through | 1900 |
+| `NT_Tumbleweed_02` | wind-flattened, 0.9 x 0.7 x 0.45 | lopsided, broken stem at one side | 1850 |
 
 53 models of 26 kinds: every kind has two shapes, boulders three.
 
@@ -84,8 +84,9 @@ Sizes w x d x h in metres. Budget in triangles.
 | Driftwood | `wood_grey`, `dead_wood` | Bleached, Dark |
 | Fly agaric | `label_red`, `label_white`, `linen`, gills `siding_grey` | Orange (var. guessowii is yellow: Yellow) |
 | Other fungi | `tan`, `cream`, `brown_coat`, `linen`, `wood_light`, `golden`, `straw`, `dark_brown`, `fabric_brown` | per kind |
-| Plants | `plant_green`, `leaf_dark`, `corn_leaf`, `straw`, `brown_coat` | Autumn |
-| Cacti | `fabric_green` ribs, `leaf_dark` grooves, `straw` spines, `berry_red` fruit | Blue-green |
+| Plants | `plant_green`, `leaf_dark`, `corn_leaf`, `straw`, `brown_coat`, `fabric_brown`, `tan`, `wood_light`, `cream`, `terracotta`, `dirt` | Autumn, Dry; winter reeds Grey, Brown |
+| Tumbleweeds | `straw` twigs, `tan` branches, `wood_grey` old stems, `wood_light` broken root | Grey, Brown |
+| Cacti | `fabric_green` ribs, `leaf_dark` grooves, `straw` spines, `berry_red` fruit, `fabric_brown` old wood, `brown_coat` fruit tops | Blue-green; saguaro Dry; yellow fruit |
 
 ## Parts, and what each touches
 Positions are derived from the neighbour, never typed twice; every joint is sunk by at least the thinner part's radius or 5 mm.

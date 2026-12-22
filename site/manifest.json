@@ -19818,6 +19818,1097 @@
    ]
   },
   {
+   "id": "NT_Cactus_PricklyPear_01",
+   "name": "Prickly pear",
+   "type": "nature/plants/cactus",
+   "tags": [
+    "blue-green",
+    "cactus",
+    "desert",
+    "fruit",
+    "green",
+    "outdoor",
+    "pads",
+    "pear",
+    "plant",
+    "prickly",
+    "yellow-fruit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1364,
+   "size": [
+    1.1,
+    0.9,
+    0.521
+   ],
+   "glb": "models/NT_Cactus_PricklyPear_01.glb",
+   "thumb": "thumbs/NT_Cactus_PricklyPear_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cactus_PricklyPear_02"
+   ],
+   "paintable": [
+    {
+     "part": "Pads",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pad edges",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spines",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Fruit",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue green",
+     "hex": "#7FA98A",
+     "swap": {
+      "56": "#7FA98A",
+      "50": "#5E7F5A",
+      "10": "#E9DCC0",
+      "123": "#C8243A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Yellow fruit",
+     "hex": "#5E7F5A",
+     "swap": {
+      "56": "#5E7F5A",
+      "50": "#4F7A32",
+      "10": "#D9B957",
+      "123": "#E0B83A",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cactus_PricklyPear_02",
+   "name": "Prickly pear, creeping",
+   "type": "nature/plants/cactus",
+   "tags": [
+    "blue-green",
+    "cactus",
+    "desert",
+    "green",
+    "low",
+    "outdoor",
+    "pads",
+    "pear",
+    "plant",
+    "prickly"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 828,
+   "size": [
+    0.8,
+    0.35,
+    0.481
+   ],
+   "glb": "models/NT_Cactus_PricklyPear_02.glb",
+   "thumb": "thumbs/NT_Cactus_PricklyPear_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cactus_PricklyPear_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pads",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pad edges",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spines",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue green",
+     "hex": "#7FA98A",
+     "swap": {
+      "56": "#7FA98A",
+      "50": "#5E7F5A",
+      "10": "#E9DCC0",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cactus_Saguaro_01",
+   "name": "Saguaro, grown",
+   "type": "nature/plants/cactus",
+   "tags": [
+    "arms",
+    "blue-green",
+    "cactus",
+    "desert",
+    "dry",
+    "green",
+    "outdoor",
+    "plant",
+    "saguaro",
+    "west"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1758,
+   "size": [
+    1.36,
+    4.5,
+    0.869
+   ],
+   "glb": "models/NT_Cactus_Saguaro_01.glb",
+   "thumb": "thumbs/NT_Cactus_Saguaro_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cactus_Saguaro_02"
+   ],
+   "paintable": [
+    {
+     "part": "Ribs",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Grooves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spines",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue green",
+     "hex": "#7FA98A",
+     "swap": {
+      "56": "#7FA98A",
+      "50": "#5E7F5A",
+      "10": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "56": "#B79A6A",
+      "50": "#7A5A44",
+      "10": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cactus_Saguaro_02",
+   "name": "Saguaro, young",
+   "type": "nature/plants/cactus",
+   "tags": [
+    "blue-green",
+    "cactus",
+    "desert",
+    "dry",
+    "green",
+    "outdoor",
+    "plant",
+    "saguaro",
+    "west",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 610,
+   "size": [
+    0.455,
+    1.6,
+    0.455
+   ],
+   "glb": "models/NT_Cactus_Saguaro_02.glb",
+   "thumb": "thumbs/NT_Cactus_Saguaro_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cactus_Saguaro_01"
+   ],
+   "paintable": [
+    {
+     "part": "Ribs",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Grooves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spines",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue green",
+     "hex": "#7FA98A",
+     "swap": {
+      "56": "#7FA98A",
+      "50": "#5E7F5A",
+      "10": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "56": "#B79A6A",
+      "50": "#7A5A44",
+      "10": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cattail_01",
+   "name": "Cattails",
+   "type": "nature/plants/cattail",
+   "tags": [
+    "autumn",
+    "bulrush",
+    "cattail",
+    "dry",
+    "green",
+    "marsh",
+    "outdoor",
+    "plant",
+    "pond",
+    "water",
+    "wetland"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1060,
+   "size": [
+    1.05,
+    2.0,
+    0.688
+   ],
+   "glb": "models/NT_Cattail_01.glb",
+   "thumb": "thumbs/NT_Cattail_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cattail_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Pale leaves and stems",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spikes",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Male spikes",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "50": "#C49A5E",
+      "18": "#4A3322",
+      "35": "#C9A06A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#7A7064",
+      "18": "#7A5A44",
+      "35": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cattail_02",
+   "name": "Cattails going to seed",
+   "type": "nature/plants/cattail",
+   "tags": [
+    "autumn",
+    "bulrush",
+    "cattail",
+    "dry",
+    "fluff",
+    "green",
+    "outdoor",
+    "pond",
+    "seed",
+    "wetland"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 868,
+   "size": [
+    1.041,
+    1.4,
+    0.731
+   ],
+   "glb": "models/NT_Cattail_02.glb",
+   "thumb": "thumbs/NT_Cattail_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cattail_01"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Pale leaves and stems",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spikes",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Seed fluff",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "50": "#C49A5E",
+      "18": "#4A3322",
+      "33": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#7A7064",
+      "18": "#7A5A44",
+      "33": "#D9C9A8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Fern_01",
+   "name": "Ostrich fern",
+   "type": "nature/plants/fern",
+   "tags": [
+    "autumn",
+    "dry",
+    "fern",
+    "forest",
+    "fronds",
+    "green",
+    "ostrich",
+    "outdoor",
+    "plant",
+    "shade"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1490,
+   "size": [
+    1.1,
+    0.9,
+    1.1
+   ],
+   "glb": "models/NT_Fern_01.glb",
+   "thumb": "thumbs/NT_Fern_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Fern_02"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Ribs and undersides",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Crown",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "18": "#4A3322"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "18": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Fern_02",
+   "name": "Young fern with fiddleheads",
+   "type": "nature/plants/fern",
+   "tags": [
+    "autumn",
+    "dry",
+    "fern",
+    "fiddlehead",
+    "forest",
+    "green",
+    "outdoor",
+    "plant",
+    "spring",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1064,
+   "size": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "glb": "models/NT_Fern_02.glb",
+   "thumb": "thumbs/NT_Fern_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Fern_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Ribs and undersides",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Crown",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "18": "#4A3322"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "18": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LilyPad_01",
+   "name": "Lily pads",
+   "type": "nature/plants/lily-pad",
+   "tags": [
+    "autumn",
+    "floating",
+    "green",
+    "leaf",
+    "lily",
+    "outdoor",
+    "pad",
+    "pond",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 312,
+   "size": [
+    0.411,
+    0.006,
+    0.376
+   ],
+   "glb": "models/NT_LilyPad_01.glb",
+   "thumb": "thumbs/NT_LilyPad_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LilyPad_02"
+   ],
+   "paintable": [
+    {
+     "part": "Pads",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Veins",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Edges",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Undersides",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "79": "#9A5A3A",
+      "18": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LilyPad_02",
+   "name": "Lily pad, curled",
+   "type": "nature/plants/lily-pad",
+   "tags": [
+    "autumn",
+    "curled",
+    "floating",
+    "green",
+    "leaf",
+    "lily",
+    "outdoor",
+    "pad",
+    "pond",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 260,
+   "size": [
+    0.341,
+    0.123,
+    0.287
+   ],
+   "glb": "models/NT_LilyPad_02.glb",
+   "thumb": "thumbs/NT_LilyPad_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LilyPad_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pads",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Veins",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Edges",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Undersides",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Young leaf shade",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "79": "#9A5A3A",
+      "18": "#4A3322",
+      "50": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Reeds_01",
+   "name": "Common reed",
+   "type": "nature/plants/reeds",
+   "tags": [
+    "autumn",
+    "dry",
+    "grass",
+    "green",
+    "marsh",
+    "outdoor",
+    "plume",
+    "pond",
+    "reeds",
+    "water",
+    "wetland"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1694,
+   "size": [
+    0.993,
+    2.3,
+    0.993
+   ],
+   "glb": "models/NT_Reeds_01.glb",
+   "thumb": "thumbs/NT_Reeds_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Reeds_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Stems",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Plumes",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Plume shade",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Straw",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "58": "#C0643A",
+      "18": "#9A5A3A",
+      "10": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "58": "#7A7064",
+      "18": "#8B8578",
+      "10": "#D8BE6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Reeds_02",
+   "name": "Winter reeds",
+   "type": "nature/plants/reeds",
+   "tags": [
+    "brown",
+    "dry",
+    "grass",
+    "grey",
+    "marsh",
+    "outdoor",
+    "reeds",
+    "straw",
+    "wetland",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1402,
+   "size": [
+    1.216,
+    1.5,
+    0.871
+   ],
+   "glb": "models/NT_Reeds_02.glb",
+   "thumb": "thumbs/NT_Reeds_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Reeds_01"
+   ],
+   "paintable": [
+    {
+     "part": "Straw",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Dead stems",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Plume tips",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8B8578",
+     "swap": {
+      "10": "#8B8578",
+      "35": "#7A7064",
+      "0": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "10": "#A9784A",
+      "35": "#7A4A2E",
+      "0": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Tumbleweed_01",
+   "name": "Tumbleweed",
+   "type": "nature/plants/tumbleweed",
+   "tags": [
+    "ball",
+    "brown",
+    "desert",
+    "dry",
+    "grey",
+    "outdoor",
+    "straw",
+    "tumbleweed",
+    "twigs",
+    "west"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1970,
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "glb": "models/NT_Tumbleweed_01.glb",
+   "thumb": "thumbs/NT_Tumbleweed_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Tumbleweed_02"
+   ],
+   "paintable": [
+    {
+     "part": "Twigs",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Branches",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Old stems",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "10": "#B9B6B0",
+      "35": "#8B8578",
+      "38": "#7A7064"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "10": "#A9784A",
+      "35": "#7A4A2E",
+      "38": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Tumbleweed_02",
+   "name": "Tumbleweed, flattened",
+   "type": "nature/plants/tumbleweed",
+   "tags": [
+    "brown",
+    "desert",
+    "dry",
+    "flattened",
+    "grey",
+    "outdoor",
+    "straw",
+    "tumbleweed",
+    "twigs",
+    "west"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1850,
+   "size": [
+    0.9,
+    0.45,
+    0.7
+   ],
+   "glb": "models/NT_Tumbleweed_02.glb",
+   "thumb": "thumbs/NT_Tumbleweed_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Tumbleweed_01"
+   ],
+   "paintable": [
+    {
+     "part": "Twigs",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Branches",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Old stems",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "10": "#B9B6B0",
+      "35": "#8B8578",
+      "38": "#7A7064"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "10": "#A9784A",
+      "35": "#7A4A2E",
+      "38": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_Boulder_01",
    "name": "Boulder, round",
    "type": "nature/rocks/boulder",

@@ -17,6 +17,8 @@ SOFA_TYPE = "furniture/seating/sofa"
 CAT_TYPE = "animals/pet/cat"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
+BOULDER_TYPE = "nature/rocks/boulder"
+CACTUS_TYPE = "nature/plants/cactus"
 
 
 # ===== Ids ===========================================================================================================
@@ -190,6 +192,12 @@ BUILD = {
     "nature_fungi": {"script": "nature_fungi.py", "ids": [
         "NT_FlyAgaric_01", "NT_FlyAgaric_02", "NT_Morel_01", "NT_Morel_02", "NT_BracketFungus_01", "NT_BracketFungus_02",
         "NT_Puffball_01", "NT_Puffball_02", "NT_MushroomCluster_01", "NT_MushroomCluster_02"]},
+    "nature_plants": {"script": "nature_plants.py", "ids": [
+        "NT_Fern_01", "NT_Fern_02", "NT_Reeds_01", "NT_Reeds_02", "NT_Cattail_01", "NT_Cattail_02", "NT_LilyPad_01",
+        "NT_LilyPad_02"]},
+    "nature_desert": {"script": "nature_desert.py", "ids": [
+        "NT_Cactus_Saguaro_01", "NT_Cactus_Saguaro_02", "NT_Cactus_PricklyPear_01", "NT_Cactus_PricklyPear_02",
+        "NT_Tumbleweed_01", "NT_Tumbleweed_02"]},
 }
 
 
@@ -351,6 +359,37 @@ PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_NT_AGARIC, ("FlyAgaric_01", "FlyAgaric_02")), (_NT_MOREL, ("Morel_01", "Morel_02")), (_NT_CONK, ("BracketFungus_01",)),
     (_NT_TAIL, ("BracketFungus_02",)), (_NT_GIANT, ("Puffball_01",)), (_NT_PUFFS, ("Puffball_02",)),
     (_NT_HONEY, ("MushroomCluster_01",)), (_NT_INK, ("MushroomCluster_02",))) for kind in kinds})
+
+# nature: wild plants, cacti and tumbleweeds (same form as the fungi)
+_NT_FERN = _fungus("Green", ("Autumn", "Dry"), ("Fronds", "plant_green", "golden", "tan"),
+                   ("Ribs and undersides", "corn_leaf", "straw", "wood_light"), ("Crown", "brown_coat", "dark_brown", "fabric_brown"))
+_NT_REED = _fungus("Green", ("Autumn", "Dry"), ("Leaves", "plant_green", "golden", "tan"), ("Stems", "corn_leaf", "straw", "wood_light"),
+                   ("Plumes", "fabric_brown", "terracotta", "dead_wood"), ("Plume shade", "brown_coat", "rust", "wood_grey"),
+                   ("Straw", "straw", "tan", "hay"))
+_NT_WINTER = _fungus("Straw", ("Grey", "Brown"), ("Straw", "straw", "wood_grey", "teddy"), ("Dead stems", "tan", "dead_wood", "brown_coat"),
+                     ("Plume tips", "wood_light", "hair_grey", "fabric_brown"))
+_NT_CATTAIL = [("Leaves", "plant_green", "golden", "tan"), ("Pale leaves and stems", "corn_leaf", "straw", "wood_light"),
+               ("Dark leaves", "leaf_dark", "tan", "dead_wood"), ("Spikes", "brown_coat", "dark_brown", "fabric_brown")]
+_NT_LILY = [("Pads", "plant_green", "golden"), ("Veins", "corn_leaf", "straw"), ("Edges", "terracotta", "rust"),
+            ("Undersides", "brown_coat", "dark_brown")]
+_NT_SAGUARO = _fungus("Green", ("Blue_green", "Dry"), ("Ribs", "fabric_green", "tile_green", "tan_uniform"),
+                      ("Grooves", "leaf_dark", "fabric_green", "fabric_brown"), ("Spines", "straw", "cream", "cream"))
+_NT_PADS = [("Pads", "fabric_green", "tile_green", "fabric_green"), ("Pad edges", "leaf_dark", "fabric_green", "leaf_dark"),
+            ("Spines", "straw", "cream", "straw")]
+_NT_WEED = _fungus("Straw", ("Grey", "Brown"), ("Twigs", "straw", "hair_grey", "teddy"), ("Branches", "tan", "wood_grey", "brown_coat"),
+                   ("Old stems", "wood_grey", "dead_wood", "dark_brown"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_FERN, ("Fern_01", "Fern_02")), (_NT_REED, ("Reeds_01",)), (_NT_WINTER, ("Reeds_02",)),
+    (_fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Male spikes", "tan", "wood_light", "wood_grey")), ("Cattail_01",)),
+    (_fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Seed fluff", "cream", "linen", "wallpaper")), ("Cattail_02",)),
+    (_fungus("Green", ("Autumn",), *_NT_LILY), ("LilyPad_01",)),
+    (_fungus("Green", ("Autumn",), *_NT_LILY, ("Young leaf shade", "leaf_dark", "tan")), ("LilyPad_02",)),
+    (_NT_SAGUARO, ("Cactus_Saguaro_01", "Cactus_Saguaro_02")),
+    (_fungus("Green", ("Blue_green", "Yellow_fruit"), *_NT_PADS, ("Fruit", "berry_red", "berry_red", "paint_yellow"),
+             ("Old wood", "fabric_brown", "fabric_brown", "fabric_brown")), ("Cactus_PricklyPear_01",)),
+    (_fungus("Green", ("Blue_green",), *(row[:3] for row in _NT_PADS), ("Old wood", "fabric_brown", "fabric_brown")),
+     ("Cactus_PricklyPear_02",)),
+    (_NT_WEED, ("Tumbleweed_01", "Tumbleweed_02"))) for kind in kinds})
 
 
 def _a(id, name, type, tags, group=None):
@@ -739,9 +778,9 @@ _a("GK_Door_Exterior_01", "Exterior door", "building/kit/door", "classic wood ne
 _a("FM_TreeOak_01", "Oak tree", "nature/trees/oak", "rural tree green plant big")
 _a("FM_TreePine_01", "Pine tree", "nature/trees/pine", "rural tree green plant conifer")
 # nature: rocks, wood, fungi and small plants (docs/assets/briefs/nature.md)
-_a("NT_Boulder_01", "Boulder, round", "nature/rocks/boulder", "rock stone boulder grey rounded erratic glacial outdoor terrain", "nt-boulder")
-_a("NT_Boulder_02", "Boulder, split", "nature/rocks/boulder", "rock stone boulder grey split cracked frost outdoor terrain", "nt-boulder")
-_a("NT_Boulder_03", "Boulder, layered sandstone", "nature/rocks/boulder", "rock stone boulder sandstone layered tan desert outdoor terrain", "nt-boulder")
+_a("NT_Boulder_01", "Boulder, round", BOULDER_TYPE, "rock stone boulder grey rounded erratic glacial outdoor terrain", "nt-boulder")
+_a("NT_Boulder_02", "Boulder, split", BOULDER_TYPE, "rock stone boulder grey split cracked frost outdoor terrain", "nt-boulder")
+_a("NT_Boulder_03", "Boulder, layered sandstone", BOULDER_TYPE, "rock stone boulder sandstone layered tan desert outdoor terrain", "nt-boulder")
 _a("NT_RockCluster_01", "Field stones", "nature/rocks/cluster", "rock stones cluster grey field pile outdoor terrain", "nt-cluster")
 _a("NT_RockCluster_02", "Rock outcrop", "nature/rocks/cluster", "rock outcrop slabs strata grey mountain outdoor terrain", "nt-cluster")
 _a("NT_FlatStone_01", "Stepping stone", "nature/rocks/flat-stone", "rock stone flat stepping path garden grey outdoor", "nt-flat-stone")
@@ -778,6 +817,20 @@ _a("NT_Puffball_01", "Giant puffball", "nature/fungi/puffball", "mushroom fungus
 _a("NT_Puffball_02", "Puffballs, common", "nature/fungi/puffball", "mushroom fungus puffball group burst forest outdoor", "nt-puffball")
 _a("NT_MushroomCluster_01", "Honey fungus tuft", "nature/fungi/cluster", "mushroom fungus honey cluster tuft forest outdoor", "nt-mushroom-cluster")
 _a("NT_MushroomCluster_02", "Ink caps", "nature/fungi/cluster", "mushroom fungus ink cap cluster bell forest outdoor", "nt-mushroom-cluster")
+_a("NT_Fern_01", "Ostrich fern", "nature/plants/fern", "fern ostrich plant fronds green forest shade outdoor", "nt-fern")
+_a("NT_Fern_02", "Young fern with fiddleheads", "nature/plants/fern", "fern young fiddlehead plant green forest spring outdoor", "nt-fern")
+_a("NT_Reeds_01", "Common reed", "nature/plants/reeds", "reeds grass plume wetland pond marsh water outdoor", "nt-reeds")
+_a("NT_Reeds_02", "Winter reeds", "nature/plants/reeds", "reeds grass dry straw winter wetland marsh outdoor", "nt-reeds")
+_a("NT_Cattail_01", "Cattails", "nature/plants/cattail", "cattail bulrush plant wetland pond marsh water outdoor", "nt-cattail")
+_a("NT_Cattail_02", "Cattails going to seed", "nature/plants/cattail", "cattail bulrush seed fluff wetland pond autumn outdoor", "nt-cattail")
+_a("NT_LilyPad_01", "Lily pads", "nature/plants/lily-pad", "lily pad water pond leaf floating outdoor", "nt-lily-pad")
+_a("NT_LilyPad_02", "Lily pad, curled", "nature/plants/lily-pad", "lily pad water pond leaf floating curled outdoor", "nt-lily-pad")
+_a("NT_Cactus_Saguaro_01", "Saguaro, grown", CACTUS_TYPE, "cactus saguaro desert arms plant west outdoor", "nt-saguaro")
+_a("NT_Cactus_Saguaro_02", "Saguaro, young", CACTUS_TYPE, "cactus saguaro young desert plant west outdoor", "nt-saguaro")
+_a("NT_Cactus_PricklyPear_01", "Prickly pear", CACTUS_TYPE, "cactus prickly pear fruit pads desert plant outdoor", "nt-prickly-pear")
+_a("NT_Cactus_PricklyPear_02", "Prickly pear, creeping", CACTUS_TYPE, "cactus prickly pear low pads desert plant outdoor", "nt-prickly-pear")
+_a("NT_Tumbleweed_01", "Tumbleweed", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs ball outdoor", "nt-tumbleweed")
+_a("NT_Tumbleweed_02", "Tumbleweed, flattened", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs flattened outdoor", "nt-tumbleweed")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================
