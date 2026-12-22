@@ -77,7 +77,8 @@ class Stairs:
         up = self.flight_up(frame.spec, k)
         if up:
             here, above = bp.Solids(), bp.Solids()
-            bp.stair(here, above, u0, u1, first, z, back, width, self.colours, self.risers)
+            solid = self.style.get("stair_guard") == "solid"
+            bp.stair(here, above, u0, u1, first, z, back, width, self.colours, self.risers, solid)
             frame.turn(self.steps[k], here)
             frame.turn(self.steps[k + 1], above)
         if k:
@@ -85,7 +86,7 @@ class Stairs:
             if k == self.n:
                 guard_from = frame.u0 + self.outer_thickness / 2
             soup = bp.Solids()
-            bp.guard(soup, guard_from, u1 - width, first, z, self.colours)
+            bp.guard(soup, guard_from, u1 - width, first, z, self.colours, self.style.get("stair_guard") == "solid")
             frame.turn(self.steps[k], soup)
 
     def stair_liners(self, k, height, outline):

@@ -227,6 +227,8 @@ PALETTE = [
     ("clear_brown",  "7A4F2A"),   # 134 see-through beer bottles
     ("clear_green",  "3E8F55"),   # 135 see-through wine bottles
     ("clear_water",  "5DAEDC"),   # 136 see-through water: the level in a cooler jug
+    ("clear_tint",   "8FAFC6"),   # 137 see-through blue-grey: a tower's curtain glass
+    ("curtain_dark", "41576B"),   # 138 the dark glass band over each floor of a curtain wall
 ]
 GRID = 16
 SWATCH_PX = 4

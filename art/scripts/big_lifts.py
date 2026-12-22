@@ -2,7 +2,7 @@
 with a frame on every storey.
 
 A lift is {"tag", "shaft": (x0, x1, y0, y1) on the walls' centre lines, "door": the doors' middle along the door wall, "side": which side of the shaft
-they are on ("-x", "+x", "-y", "+y"), "car": "passenger" or "bed"}. Everything is worked out in the door's own axes: a along the door wall, b from the
+they are on ("-x", "+x", "-y", "+y"), "car": "passenger" or "bed", "top": the last storey it serves, counted from 0, the top one unless said}. Everything is worked out in the door's own axes: a along the door wall, b from the
 wall's centre line into the shaft.
 """
 
@@ -70,7 +70,7 @@ class Lifts:
         car = CARS[lift.get("car", PASSENGER)]
         front = self.inner_thickness / 2 + 0.07 + CAR_GAP
         loc = self.lift_local(lift, self.floor_z(0))
-        travel = (self.n - 1) * self.rise
+        travel = lift.get("top", self.n - 1) * self.rise
         body, parent = self.levels[0], 0
         if travel:
             x, y = loc.point(0.0, front)
@@ -107,6 +107,8 @@ class Lifts:
         body = self.levels[k]
         half = self.inner_thickness / 2
         for lift in self.lifts():
+            if k > lift.get("top", self.n - 1):              # over the top storey a lift serves, its shaft has a floor
+                continue
             x0, x1, y0, y1 = lift["shaft"]
             colour = self.style["inside"]["lift"]
             short = (height[0], height[1] - 0.1)

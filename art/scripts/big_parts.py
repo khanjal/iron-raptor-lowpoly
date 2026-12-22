@@ -571,7 +571,26 @@ def level_guard(solids, x0, x1, y, z, colours):
         _upright(solids, x, y, (z + LOW_RAIL - 0.02, z + GUARD_H - 0.027), rail)
 
 
-def stair(solids, upper, x0, x1, y0, z0, back, width, colours, risers=RISERS):
+def panel_guard(solids, x_wall, x_well, inward, flight, colours, risers=RISERS):
+    """One flight's rails with a solid panel at the well instead of balusters: a fire stair's, and far fewer faces. As stair_rails."""
+    y0, z0, way = flight
+    rail, run = colours[RAIL], run_of(risers)
+    wall_rail(solids, x_wall, inward, flight, colours, run)
+    sx = x_well - inward * 0.04
+
+    def nosing(d, height):
+        return z0 + RISER + d * SLOPE + height
+
+    pts = [(y0, nosing(0.0, -0.1)), (y0 + way * run, nosing(run, -0.1)), (y0 + way * run, nosing(run, GUARD_H)), (y0, nosing(0.0, GUARD_H))]
+    solids.extrude_x(pts if way > 0 else pts[::-1], sx - 0.02, sx + 0.02, colours["stair_guard"])
+
+
+def panel_level(solids, x0, x1, y, z, colours):
+    """A solid level guard along y from x0 to x1 on the floor z."""
+    solids.box((x0, x1), (y - 0.02, y + 0.02), (z, z + GUARD_H), colours["stair_guard"])
+
+
+def stair(solids, upper, x0, x1, y0, z0, back, width, colours, risers=RISERS, solid=False):
     """A half-turn stair in the hall x0..x1: flight A up towards `back` from y0 on the floor z0, a half landing against the back wall and flight B
     back to y0, one storey up. Flight B and its rails go into `upper`, the soups of the storey it arrives at, so that they are hidden with it."""
     step = colours["stair"]
@@ -581,17 +600,21 @@ def stair(solids, upper, x0, x1, y0, z0, back, width, colours, risers=RISERS):
     solids.extrude_x(flight_outline(y0, z0, 1, risers), x0, a1, step)
     solids.box((x0, x1), (y0 + run, back), (half - LANDING_T, half), step)
     upper.extrude_x(flight_outline(y0 + run, half, -1, risers), b0, x1, step)
-    stair_rails(solids, x0, a1, 1, (y0, z0, 1), colours, risers)
-    stair_rails(upper, x1, b0, -1, (y0 + run, half, -1), colours, risers)
+    rails = panel_guard if solid else stair_rails
+    rails(solids, x0, a1, 1, (y0, z0, 1), colours, risers)
+    rails(upper, x1, b0, -1, (y0 + run, half, -1), colours, risers)
     edge = y0 + run + 0.042
-    level_guard(solids, a1 - 0.06, b0 + 0.06, edge, half, colours)
-    for x in (a1 - 0.04, b0 + 0.04):
+    (panel_level if solid else level_guard)(solids, a1 - 0.06, b0 + 0.06, edge, half, colours)
+    for x in () if solid else (a1 - 0.04, b0 + 0.04):
         _upright(solids, x, edge, (half, half + GUARD_H - 0.02), colours[RAIL], 0.03)
 
 
-def guard(solids, x0, x1, y, z, colours):
+def guard(solids, x0, x1, y, z, colours, solid=False):
     """A guard across an open floor edge at y (the floor is at -y of it): a level guard between posts."""
     y -= 0.035
+    if solid:
+        panel_level(solids, x0 + 0.002, x1 - 0.002, y, z, colours)
+        return
     level_guard(solids, x0 + 0.002, x1 - 0.002, y, z, colours)
     for x in _spread(x0 + 0.024, x1 - 0.024, 1.6):                   # inside the guard's ends by half a post: not into the wall
         _upright(solids, x, y, (z, z + GUARD_H - 0.02), colours[RAIL], 0.046)

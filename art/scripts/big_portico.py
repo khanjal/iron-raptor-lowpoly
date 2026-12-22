@@ -8,8 +8,11 @@ the walls of a room taller than a storey, and a roof hatch with its ladder. Each
   plan["guards"]   {level: [((x, y), (x, y))]}: guards on open floor edges
   plan["liners"]   {level: [(axis, line, (u0, u1), side, kind)]}: walls through the floor's depth beside an opening in it
   plan["hatch"]    {"level": storey, "at": (x, y of the ladder's foot on the wall)}
+  plan["niches"]   {side: [(level, u, width, sill, height)]}: blind windows
+  plan["pilasters"] {"sides": {side: [(u0, u1)]}, "depth", "top", "cornice"}: flat pilasters and a cornice on the walls of a lower wing
   style["strings"] {"levels": [k], "cornice": bool}: the pale band at those floors and the cornice under the roof
   style["hip"]     {"over", "rise", "eave"}: a hipped roof instead of the parapet on the top storey
+  style["cupola"]  {"base", "stage"}: the widths of a louvred cupola astride the middle of the ridge
 """
 
 import math
@@ -44,10 +47,24 @@ def classical_entrance(body, upper, leaves, loc, spec, colours):
     loc.ring(body, (-half, half, over, top), (-half + 0.05, half - 0.05, over + 0.05, top - 0.05), (-0.1, -0.04), frame)
     loc.box(body, (-half + 0.04, half - 0.04), (-0.076, -0.064), (over + 0.04, top - 0.04), colours[GLASS])
     loc.box(body, (-0.03, 0.03), (-0.1, -0.04), (over + 0.04, top - 0.04), frame)
-    for side in (-1, 1):
-        loc.box(body, tuple(sorted((side * half, side * (half + 0.2)))), (0.0, 0.11), (0.0, top), trim)
-    loc.box(body, (-half - 0.3, half + 0.3), (0.0, 0.17), (top, top + 0.16), trim)
+    _door_surround(body, upper or body, loc, spec, trim)
     return pivots
+
+
+def _door_surround(body, upper, loc, spec, trim):
+    """Stone jambs on base blocks, a frieze over them and a flat hood on two consoles. The hood lies over the ceiling plane: it goes into `upper`."""
+    half, top, cut = spec["opening"] / 2, spec["height"], spec["ceiling"]
+    for side in (-1, 1):
+        loc.box(body, tuple(sorted((side * half, side * (half + 0.2)))), (0.0, 0.13), (0.0, top), trim)
+        loc.box(body, tuple(sorted((side * (half - 0.015), side * (half + 0.215)))), (0.0, 0.17), (0.0, 0.3), trim)
+        console = tuple(sorted((side * (half + 0.04), side * (half + 0.17))))
+        loc.box(body, console, (0.13, 0.28), (top - 0.34, top), trim)
+        loc.box(body, console, (0.28, 0.44), (top - 0.14, top), trim)
+    loc.box(body, (-half - 0.2, half + 0.2), (0.0, 0.16), (top, cut), trim)
+    for side in (-1, 1):
+        loc.box(body, tuple(sorted((side * (half + 0.04), side * (half + 0.17)))), (0.16, 0.46), (top, cut), trim)
+    loc.box(upper, (-half - 0.32, half + 0.32), (0.0, 0.58), (cut, cut + 0.11), trim)
+    loc.box(upper, (-half - 0.37, half + 0.37), (0.0, 0.63), (cut + 0.11, cut + 0.19), trim)
 
 
 bp.ENTRANCES["classical"] = classical_entrance
@@ -63,6 +80,17 @@ class Portico:
         for a in ((-0.1, 0.0), (w, w + 0.1)):
             loc.box(body, a, (0.0, 0.05), (0.0, h), trim)
         loc.box(body, (-0.15, w + 0.15), (0.0, 0.09), (h, h + 0.14), trim)
+
+    def niches(self):
+        """Blind windows: the stone surround and sill round a field in the colour of the stone's joints. plan["niches"] = {side: [(level, u,
+        width, sill, height)]}."""
+        for side, found in self.plan["niches"].items():
+            face = self._side_face(side)
+            for k, u, w, sill, h in found:
+                loc = bp.Local(face.point(u - w / 2, 0.0), face.du, face.dv, self.floor_z(k) + sill)
+                loc.box(self.levels[k], (0.0, w), (0.0, 0.012), (0.0, h), self.colours["joint"])
+                bp.window_sill(self.levels[k], loc, w, 0.0, self.colours)
+                self.surround(self.levels[k], loc, (w, h))
 
     # ----- guards ----------------------------------------------------------------------------------------------------
     def guard_line(self, solids, start, end, z0, z1, colour):
@@ -215,6 +243,77 @@ class Portico:
             self._ring_course(body, self.n - 1, (z - 0.46, z - 0.28), 0.12)
             self._ring_course(body, self.n - 1, (z - 0.28, z), 0.3)
 
+    # ----- pilasters ---------------------------------------------------------------------------------------------------------
+    def pilasters(self):
+        """Flat pilasters from the plinth to a cornice under a lower roof, cut at each storey's ceiling so that each part goes with its storey.
+        plan["pilasters"] = {"sides": {side: [(u0, u1)]}, "depth", "top": the level whose floor is that roof, "cornice": how far it stands out}."""
+        spec = self.plan["pilasters"]
+        trim, top = self.colours[TRIM], spec["top"]
+        roof = self.floor_z(top)
+        cuts = [self.style["plinth"]["height"], *[self.floor_z(k) + self.ceiling for k in range(top)], roof - 0.28]
+        for side, spans in spec["sides"].items():
+            loc = self._side_face(side)
+            for level, (low, high) in enumerate(zip(cuts, cuts[1:])):
+                for span in spans:
+                    loc.box(self.levels[level], span, (0.0, spec["depth"]), (low, high), trim)
+        self._wing_cornice(spec, roof, trim)
+
+    def _wing_cornice(self, spec, roof, trim):
+        out = spec["cornice"]
+        for side in spec["sides"]:
+            seg = next(s for s in self.outline(0) if self.side(s) == side)
+            # along x the band runs over the corners; along y it starts at the face of the wall the wing stands against and stops at the back one's
+            span = (seg.a - HALF - out, seg.b + HALF + out) if seg.axis == "x" else (seg.a + HALF, seg.b + HALF)
+            self._face(seg).box(self.levels[spec["top"]], span, (0.0, out), (roof - 0.28, roof - 0.003), trim)
+
+    # ----- the cupola ---------------------------------------------------------------------------------------------------------
+    def cupola(self):
+        """A square stone base astride the middle of the hipped roof's ridge, four louvred openings, a small pyramid roof and a finial."""
+        spec = self.style["cupola"]
+        body = self.levels[self.n]
+        x0, x1, y0, y1 = self.footprint(self.n - 1)[0]
+        x, y = (x0 + x1) / 2, (y0 + y1) / 2
+        ridge = self.floor_z(self.n) + self.style[K_HIP]["eave"] + self.style[K_HIP]["rise"]
+        stone, trim, dark = self.colours["wall"], self.colours[TRIM], self.colours["ridge"]
+
+        def square(r, z, colour):
+            body.box((x - r, x + r), (y - r, y + r), z, colour)
+
+        base, stage = spec["base"] / 2, spec["stage"] / 2
+        square(base, (ridge - 0.7, ridge + 0.55), stone)                  # its foot is under the slates all round
+        square(base + 0.1, (ridge + 0.55, ridge + 0.7), trim)
+        low, high = ridge + 0.7, ridge + 2.0
+        for side_x in (-1, 1):
+            for side_y in (-1, 1):
+                a, b = sorted((x + side_x * stage, x + side_x * (stage - 0.24)))
+                c, d = sorted((y + side_y * stage, y + side_y * (stage - 0.24)))
+                body.box((a, b), (c, d), (low, high), stone)
+        square(stage - 0.17, (low, high), dark)                           # the dark behind the louvres
+        self._louvres(body, (x, y), stage, (low, high), trim)
+        square(stage + 0.02, (high - 0.2, high), stone)
+        square(stage + 0.14, (high, high + 0.16), trim)
+        eave, apex = stage + 0.08, high + 1.25
+        loops = [[(x + sx * r, y + sy * r, z) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+                 for r, z in ((eave, high + 0.16), (0.04, apex))]
+        body.closed_loft(loops, self.colours["roof"])
+        self._round(body, x, y, [(0.035, apex - 0.1), (0.035, apex + 0.25), (0.13, apex + 0.36), (0.13, apex + 0.46), (0.02, apex + 0.58),
+                                 (0.012, apex + 0.95)], self.colours["hardware"])
+
+    @staticmethod
+    def _louvres(body, middle, stage, rows, colour):
+        """Slats that fall outwards across each of the four openings, their ends in the corner posts."""
+        x, y = middle
+        half = stage - 0.23
+        for axis, way in ((0, -1), (0, 1), (1, -1), (1, 1)):
+            z = rows[0] + 0.08
+            while z + 0.14 < rows[1] - 0.2:
+                rings = []
+                for u in (-half, half):
+                    pts = [(stage - 0.18, z + 0.1), (stage - 0.03, z), (stage - 0.03, z + 0.035), (stage - 0.18, z + 0.135)]
+                    rings.append([(x + u, y + way * v, h) if axis == 0 else (x + way * v, y + u, h) for v, h in pts])
+                body.closed_loft(rings, colour)
+                z += 0.19
+
     # ----- the hipped roof -----------------------------------------------------------------------------------------------
     def hip_roof(self):
         """Four slopes of slate over the top storey's rectangle, with a fascia, a soffit and capped ridge and hips."""
@@ -294,6 +393,12 @@ class Portico:
             self.portico()
         if K_STRINGS in self.style:
             self.strings()
+        if "niches" in self.plan:
+            self.niches()
+        if "pilasters" in self.plan:
+            self.pilasters()
+        if "cupola" in self.style:
+            self.cupola()
         self.open_edges()
         if "hatch" in self.plan:
             self.hatch()

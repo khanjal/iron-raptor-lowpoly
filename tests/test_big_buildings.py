@@ -2,7 +2,8 @@
 
 A person can walk from outside to every room, the roof and the lift cars with the doors open, and to none with them shut; every door swings or
 slides without crossing anything, shuts without daylight and opens wide enough; the stairs are stairs; panes are see-through and each storey's
-node holds its own doors. The classes here run on the school wing; test_big_hospital.py and test_big_university.py run them again on the others.
+node holds its own doors. The classes here run on the school wing; test_big_hospital.py, test_big_university.py and test_big_tower*.py run them
+again on the others.
 """
 import functools
 import json
@@ -23,7 +24,8 @@ UP_Y = ((1, 0), (0, 1))
 CLIMB, WIDTH, RISERS = "climb", "width", "risers"
 STAIRS = {"GB_SchoolWing_01": {CLIMB: {"Room_Stair": UP_Y}, WIDTH: 1.45, RISERS: 12},
           "GB_Hospital_01": {CLIMB: {"Room_StairW": ((0, 1), (-1, 0)), "Room_StairE": ((0, -1), (1, 0))}, WIDTH: 1.8, RISERS: 13},
-          "GB_UniversityHall_01": {CLIMB: {"Room_Stair": UP_Y}, WIDTH: 1.45, RISERS: 13}}
+          "GB_UniversityHall_01": {CLIMB: {"Room_Stair": UP_Y}, WIDTH: 1.45, RISERS: 13},
+          "GB_Skyscraper_01": {CLIMB: {"Room_StairW": UP_Y, "Room_StairE": ((-1, 0), (0, -1))}, WIDTH: 1.4, RISERS: 12}}
 CAR = "LiftCar"
 CAR_DOOR = "LiftCarDoor"
 CLEAR = 0.8
@@ -436,6 +438,7 @@ def child_names(doc, node):
 
 class PanesAndStoreys(unittest.TestCase):
     IDS = SCHOOL
+    GLASS = {GLASS_SWATCH}            # the see-through swatches a building's panes use
 
     def test_every_pane_is_see_through(self):
         for model in self.IDS:
@@ -445,9 +448,9 @@ class PanesAndStoreys(unittest.TestCase):
                 for prim in mesh["primitives"]:
                     found = swatches(doc, binary, prim)
                     if names[prim["material"]] == GLASS_MATERIAL:
-                        self.assertEqual({GLASS_SWATCH}, found, mesh.get("name"))
+                        self.assertTrue(found and found <= self.GLASS, mesh.get("name"))
                     else:
-                        self.assertNotIn(GLASS_SWATCH, found, mesh.get("name"))
+                        self.assertFalse(found & self.GLASS, mesh.get("name"))
 
     def test_each_storey_holds_its_own_doors(self):
         for model in self.IDS:

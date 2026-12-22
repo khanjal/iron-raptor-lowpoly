@@ -695,8 +695,9 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         self._wall(body, min(k, self.n - 1), (seg.axis, seg.line, OUTER), bo.span(seg, outline, OUTER / 2), (z - (self.rise - CEILING), z),
                    [self._hole(o, below) for o in holes], dado=False, skin=(look, seg) if look else None,
                    under=None if seg in under else self.colours["ceiling"], out=seg.out)
+        stone = self.style.get("stair_window", {}).get("stone", False)
         for o in holes:
-            self._window(body, seg, o, below, sill_stone=False)
+            self._window(body, seg, o, below, sill_stone=stone)
 
     def band(self, k):
         """What is between the ceiling of storey k-1 and floor k: the outside wall, the stair windows, the band course and the walls of the shafts."""
@@ -894,7 +895,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
             x, y = centre[0] + normal[0] * 0.05, centre[1] + normal[1] * 0.05
             return inside if x0 + half - 0.01 < x < x1 - half + 0.01 and y0 + half - 0.01 < y < y1 - half + 0.01 else self.colours["wall"]
 
-        rows = (deck, deck + CEILING)
+        rows = (deck, deck + self.plan["roof"].get("house", CEILING))
         a, b, lo, hi = self._hole(door, deck)
         a, b = sorted(frame.local(*at(axis, line, u))[0] for u in (a, b))
         cuts = ((), (line,), ()) if axis == "x" else ((line,), (), ())
@@ -920,7 +921,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         rect, run, lo = self._house_walls(body, frame, door)
         self._door(body, self.n, run, door, lo)
         x, y = rect[:2], rect[2:]
-        self._house_roof(body, x, y, self.floor_z(self.n) + CEILING)
+        self._house_roof(body, x, y, self.floor_z(self.n) + self.plan["roof"].get("house", CEILING))
         half = OUTER / 2
         for seg in self.outline(self.n - 1):
             span, across = (x, y) if seg.axis == "x" else (y, x)
@@ -1183,7 +1184,8 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         nodes = {}
         for k, (name, solids) in enumerate(zip(names, self.levels)):
             origin = (self.width / 2, self.depth / 2, self.floor_z(k))
-            obj, where = self._object(name, solids, origin, coll)
+            # a tower's floors are alike too: share_floors shares their meshes
+            obj, where = self._object(name, solids, origin, coll, shared if self.plan.get("share_floors") else None)
             obj.parent, obj.location = root, where
             obj["storey"], obj["storey_name"] = k, "Roof" if k == self.n else f"Floor {k + 1}"
             nodes[k] = (obj, where)

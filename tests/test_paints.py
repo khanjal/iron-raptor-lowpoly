@@ -143,8 +143,10 @@ class AutoColours(unittest.TestCase):
     def test_no_glowing_or_see_through_swatch_is_offered(self):
         names = {i: n for i, (n, _) in enumerate(ENTRIES)}
         for a in json.loads((ROOT / "site" / "manifest.json").read_text())["assets"]:
+            declared = set(catalog.PAINTS.get(a["id"], {}).get("parts", {}).values())      # a curtain wall's glass tint is chosen by name
             for p in a.get("paintable", []):
-                self.assertFalse(names[p["swatch"]].startswith(("glow_", "clear_")), a["id"])
+                self.assertFalse(names[p["swatch"]].startswith("glow_"), a["id"])
+                self.assertFalse(names[p["swatch"]].startswith("clear_") and names[p["swatch"]] not in declared, a["id"])
                 self.assertLessEqual(len(a["paintable"]), paints.MAX_STOREY_PARTS if a.get("storeys") else paints.MAX_PARTS, a["id"])
 
     def test_a_model_without_presets_gets_parts_only(self):

@@ -51,7 +51,11 @@ CORRIDOR, STAIR, LIFT, TOILET, HALL, GALLERY, SEMINAR, OFFICE, FOYER, THEATRE, V
 DOOR, DOUBLE, WINDOW, GLAZED, OPEN, SUNK = "door", "double", "window", "glazed", "open", "sunk"
 SOLID = "solid"
 
-SILL, WINDOW_H = 0.9, 1.8
+SILL, WINDOW_H = 0.7, 2.0                                  # storeys 1 and 2: the head at 2.7
+TOP_SILL, TOP_H = 0.9, 1.7                                 # storey 3 a little shorter (and its sills clear the pediment)
+WIDE = 1.4
+STAIR_SIDE, BLIND = 14.0, 17.7                             # the stair halls' side walls: a window over the floor landing, short of the
+                                                           # flights, and beyond it, where a flight runs along the wall, a blind niche
 # the middles of the front's windows: six bays each side of the portico, five between the columns
 WEST_BAYS = (1.6, 4.75, 7.9, 11.1, 14.25, 17.4)
 EAST_BAYS = tuple(round(WIDTH - u, 2) for u in reversed(WEST_BAYS))
@@ -60,8 +64,13 @@ COLUMNS = (19.4, 21.24, 23.08, 24.92, 26.76, 28.6)
 EXIT_Y = 32.2                                              # the theatre's lower doors, along its side walls
 
 
-def window(u, width=1.5, sill=SILL, height=WINDOW_H):
+def window(u, width=WIDE, sill=SILL, height=WINDOW_H):
     return (WINDOW, u, width, sill, height)
+
+
+def tall(u, width=WIDE):
+    """A window of the third storey."""
+    return window(u, width, TOP_SILL, TOP_H)
 
 
 def high(u):
@@ -111,13 +120,13 @@ def service_doors():
             double(46.18, 1, K_STAIR, -1)]
 
 
-def side_walls(front_openings):
-    """The two end walls of the block: two windows to a front room and what ends the corridor."""
-    return [window(2.6, 1.5), window(6.2, 1.5), *front_openings]
+def side_walls(end, unit):
+    """An end wall of the block: two windows to a front room, what ends the corridor and a window to the stair hall."""
+    return [unit(2.6), unit(6.2), end, unit(STAIR_SIDE, 1.2)]
 
 
-def outer(front, back, west_end, east_end, more=None):
-    return {FRONT: front, BACK: back, "west": side_walls([west_end]), "east": side_walls([east_end]), **(more or {})}
+def outer(front, back, west_end, east_end, more=None, unit=window):
+    return {FRONT: front, BACK: back, "west": side_walls(west_end, unit), "east": side_walls(east_end, unit), **(more or {})}
 
 
 # ----- storey 1 --------------------------------------------------------------------------------------------------------
@@ -219,17 +228,30 @@ def top():
         *walls_across((*LOW_OFFICES[1:-1], 17.0, *MID_OFFICES[1:-1]), BACK_START, BLOCK_DEPTH),
         *service_walls(),
     ]
-    front = [window(u) for u in (*WEST_BAYS, *EAST_BAYS)] + [window(u, 1.0) for u in HALL_BAYS]
-    back = [window((a + b) / 2, 1.3) for a, b in (*pairs(LOW_OFFICES), *pairs(MID_OFFICES))]
-    back += [high(15.0), high(33.0), window(39.6), window(42.4)]
+    front = [tall(u) for u in (*WEST_BAYS, *EAST_BAYS)] + [tall(u, 1.0) for u in HALL_BAYS]
+    back = [tall((a + b) / 2, 1.3) for a, b in (*pairs(LOW_OFFICES), *pairs(MID_OFFICES))]
+    back += [high(15.0), high(33.0), tall(39.6), tall(42.4)]
     return {"footprint": [(0.0, WIDTH, 0.0, BLOCK_DEPTH)], "rooms": rooms, "walls": walls,
-            "outer": outer(front, back, window(CORRIDOR_MID, 1.6), window(CORRIDOR_MID, 1.6))}
+            "outer": outer(front, back, tall(CORRIDOR_MID, 1.6), tall(CORRIDOR_MID, 1.6), unit=tall)}
 
 
 GROUND = 0.6
 RISE = 26 * big_parts.RISER
 CEILING = big_building.CEILING
 HALL_TOP = GROUND + RISE + CEILING                          # the ceiling of the second storey: the beam on the columns
+
+PILASTER_W, PILASTER_D = 0.5, 0.07
+FACE = 0.15                                                 # from a wall's centre line to its face
+
+
+def pilasters():
+    """The theatre wing's three sides, evenly spaced, clear of the two doors and their wells; the back ones run over the corners."""
+    end = DEPTH + FACE
+    sides = [(u - PILASTER_W / 2, u + PILASTER_W / 2) for u in (23.15, 26.6, 30.05)] + [(end - PILASTER_W, end)]
+    back = [(u - PILASTER_W / 2, u + PILASTER_W / 2) for u in (20.5, 24.0, 27.5)]
+    back += [(WING[0] - FACE - PILASTER_D, WING[0] - FACE + PILASTER_W), (WING[1] + FACE - PILASTER_W, WING[1] + FACE + PILASTER_D)]
+    return {("y", WING[0]): sides, ("y", WING[1]): sides, "back": back}
+
 
 PLAN = {
     "size": (WIDTH, DEPTH),
@@ -254,6 +276,9 @@ PLAN = {
     # through the floor's depth: the walls of the entrance hall under the second storey, and the theatre's back wall
     "liners": {1: [("y", 19.0, (0.15, 6.8), 1, HALL), ("y", 29.0, (0.15, 6.8), -1, HALL),
                    ("x", BLOCK_DEPTH, (WING[0] + 0.15, WING[1] - 0.15), 1, THEATRE)]},
+    # "top": the level whose floor is the wing's flat roof
+    "pilasters": {"sides": pilasters(), "depth": PILASTER_D, "top": 2, "cornice": 0.14},
+    "niches": {side: [(k, BLIND, 1.2, *((TOP_SILL, TOP_H) if k == 2 else (SILL, WINDOW_H))) for k in range(3)] for side in ("west", "east")},
     "hatch": {"level": 2, "at": (36.3, BLOCK_DEPTH - 0.15)},
     "roof": {"units": [], "scuppers": [], "door": None},
     "decks": {2: {"units": [(21.0, 30.0), (27.0, 30.0)]}},
@@ -284,10 +309,11 @@ STYLE = {
                LOUNGE: (3, 1), PROJECTION: (1, 1), LAB: (3, 2), PREP: (1, 2), MEETING: (2, 2), TOILET: (1, 2), UTILITY: (1, 1)},
     "window": {"type": "grid", "frame": 0.06, "light": 0.8, "transom": 0.68, "transom_over": 1.0, "transom_wider": 0.5, "depth": 0.14,
                "sill": True, "surround": True},
-    "stair_window": {K_WIDTH: 1.5, K_HEIGHT: 1.1},
+    "stair_window": {K_WIDTH: WIDE, K_HEIGHT: 1.0, "stone": True},
     "entrance": {"type": "classical", "opening": big_portico.ENTRANCE_OPENING, K_HEIGHT: 2.75, "landing": 4.0},
     "skin": {"courses": (GROUND + RISE - 0.3, 0.43)},
     "strings": {"levels": [1], "cornice": True},
+    "cupola": {"base": 1.9, "stage": 1.5},
     "hip": {"over": 0.45, "rise": 4.2, "eave": 0.16},
     "roof": {"type": "parapet", K_HEIGHT: 0.8, "cap_out": 0.08},
 }

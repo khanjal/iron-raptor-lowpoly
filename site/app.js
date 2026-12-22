@@ -418,7 +418,7 @@ function fillDetails(a) {
   $('v-tris').textContent = a.triangles.toLocaleString();
   $('v-size').textContent = `${fmt(a.size[0])} × ${fmt(a.size[2])} × ${fmt(a.size[1])} m (width × depth × height)`;
   $('v-id').textContent = a.id;
-  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? 'moving parts: ' + Object.keys(a.parts).join(', ') : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
+  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? movingText(Object.keys(a.parts)) : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
   $('v-download').href = a.glb;
   $('v-download').setAttribute('download', a.id + '.glb');
   state.loaded = null;      // the panel still shows the last model until this one has loaded
@@ -517,7 +517,13 @@ function setupStoreys(a) {
       fillParts(a);
     };
   });
+  $('v-storey-list').classList.toggle('scrolls', storeys.length > 8);
   $('v-storey-list').replaceChildren(...pills);
+}
+
+// The moving parts by name in the details; a building's run to hundreds, so those are only counted (its storeys list them as pills).
+function movingText(roles) {
+  return roles.length > 60 ? `${roles.length} moving parts` : 'moving parts: ' + roles.join(', ');
 }
 
 // The pills of the moving parts. A building has too many for one list: only those of the top storey shown, and none with the whole building

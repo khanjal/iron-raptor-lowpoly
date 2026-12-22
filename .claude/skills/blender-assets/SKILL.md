@@ -114,6 +114,10 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 14. **One wall in one place.** Where an upper outline runs on past a shorter lower one (either side of a wing), the band between them must be one wall: two on top of each other render black and flicker.
 15. **What is dug in has walls all round and a way out.** A floor below ground needs pit walls up to floor 1 along every side, a sunk landing whose steps reach the ground, and a guard on the open sides; the walk test climbs out with only that door open.
 16. **A storey that opens into the one below fills the floor's depth.** A room two storeys high has no floor cells, so the walls beside it need liners through that depth, and its open edge a guard.
+17. **Two walls in line that meet at a corner are one wall.** Each runs on to the far face of the crossing wall, so they overlap and show a black line. Join them in the plan.
+18. **Posts and columns stop a few millimetres short of the walls' cut tops**, or the two share a face where a wall runs into one.
+19. **A turning leaf inside a segmented drum is measured to the flat pieces**, not to the circle: the chords are nearer the middle.
+20. **A door in a wall with no plinth still has a sill**: the wall goes down to the ground, or there is daylight under the door.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

@@ -154,6 +154,7 @@ BUILD = {
     "big_school": {"script": "school_wing.py", "ids": ["GB_SchoolWing_01"]},
     "big_hospital": {"script": "hospital.py", "ids": ["GB_Hospital_01"]},
     "big_university": {"script": "university_hall.py", "ids": ["GB_UniversityHall_01"]},
+    "big_tower": {"script": "glass_tower.py", "ids": ["GB_Skyscraper_01"]},
     "veg": {"script": "vegetation.py", "globals": {"VEG_LIST": ["oak", "pine"]}, "ids": ["FM_TreeOak_01", "FM_TreePine_01"]},
     "insects": {"kind": "critters", "clips": ["Idle"],      # the clips come from art/scripts/insect_anim.py: Fly, Walk or Hop as well, by what the insect does
                     "critters": {"Ladybug": "GN_Ladybug_01", "Beetle": "GN_Beetle_01", "Firefly": "GN_Firefly_01", "Honeybee": "GN_Honeybee_01", "Butterfly_Blue": "GN_Butterfly_Blue_01",
@@ -207,6 +208,15 @@ PAINTS = {
                                    "Terracotta": {"set": {"Walls": "#C47A58", "Panel joints": "#A45C3E"}},
                                    "Sage": {"set": {"Walls": "#AFC0A4", "Panel joints": "#8CA083"}},
                                    "Sky blue": {"set": {"Walls": "#BCD3E3", "Panel joints": "#93B0C6"}}}},
+    "GB_Skyscraper_01": {"base": "Blue steel", "parts": {"Glass": "clear_tint", "Glass bands": "curtain_dark", "Mullions": "metal_dark",
+                                                         "Stone": "stucco", "Columns": "paint_white", "Inside walls": "linen",
+                                                         "Carpet": "fabric_grey", "Room doors": "wood_light", "Exit doors": "book_blue",
+                                                         "Stair guards": "siding_grey"},
+                         "presets": {"Green glass": {"set": {"Glass": "#86BFA6", "Glass bands": "#2F5A4E", "Mullions": "#9DA6A8"}},
+                                     "Bronze": {"set": {"Glass": "#B89468", "Glass bands": "#5A4534", "Mullions": "#6B4F3A"}},
+                                     "Silver": {"set": {"Glass": "#D3E0E8", "Glass bands": "#7C8A94", "Mullions": "#D9DEE2"}},
+                                     "Black glass": {"set": {"Glass": "#6B7C88", "Glass bands": "#1F2830", "Mullions": "#22262B"}},
+                                     "Gold": {"set": {"Glass": "#D8BC72", "Glass bands": "#8A6A2C", "Mullions": "#C9B27A"}}}},
     "GB_UniversityHall_01": {"base": "Pale stone", "parts": {"Walls": "stucco", "Stone joints": "wood_grey", "Columns and trim": "paint_white",
                                                              "Base": "concrete", "Roof": "shingle", "Exit doors": "book_blue", "Room doors": "wood_light",
                                                              "Inside walls": "linen", "Corridor band": "tile_green", "Theatre platforms": "fabric_brown"},
@@ -666,6 +676,7 @@ _a("GB_Diner_Damaged_01", "Diner, wrecked", "building/town/diner", "retro town r
 # building kit and nature
 _a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-storey interior enterable walk-through stairs lift new")
 _a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theatre stone columns three-storey interior enterable walk-through stairs lift new")
+_a("GB_Skyscraper_01", "Glass tower", "building/civic/skyscraper", "urban office skyscraper tower glass twenty-four-storey interior enterable walk-through stairs lifts terrace new")
 _a("GB_Hospital_01", "Community hospital", "building/civic/hospital", "town hospital emergency four-storey interior enterable walk-through stairs lifts helipad new")
 _a("GK_Wall_Window_Brick_01", "Window wall, brick", "building/kit/wall-window", "urban brick red new modular", "wall-window")
 _a("GK_Wall_Window_Barn_01", "Window wall, siding", "building/kit/wall-window", "rural barn red new modular", "wall-window")
