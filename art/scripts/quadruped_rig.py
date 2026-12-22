@@ -58,6 +58,12 @@ def parent_of(name, hierarchy=None):
     return h[name]
 
 
+def stride_share(name):
+    """The share of the stride its legs could reach that a species takes in the walk and the trot: less where a hind paw would land through a front one."""
+    apart = ("DogBulldog", "DogDachshund")                       # their paws stay apart at the full stride
+    return 0.8 if name == "Sheep" or (name.startswith("Dog") and name not in apart) else 1.0
+
+
 def paw_limit(name):
     """How far (m) a planted paw of this species may drift or sink in a gait clip; 0 for the animals whose clips do not place their paws this way.
 

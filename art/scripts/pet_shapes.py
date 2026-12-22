@@ -283,8 +283,76 @@ def disc(painter, bm, centre, normal, rx, rz, low, high, letter, n=8, top=0.72, 
     painter.loft(bm, rings, [letter, letter], letter * 2)
 
 
+def _side_of(point, edge, frame):
+    """Positive when the point is inside the edge of an oval drawn in frame (centre, side, up): to its left."""
+    centre, side, up = frame
+    (u0, v0), (u1, v1) = edge
+    u, v = (point - centre).dot(side), (point - centre).dot(up)
+    return (u1 - u0) * (v - v0) - (v1 - v0) * (u - u0)
+
+
+def _cut(polygon, edges, frame):
+    """The part of the polygon inside the convex outline."""
+    for edge in edges:
+        sides = [_side_of(q, edge, frame) for q in polygon]
+        out = []
+        for i, b in enumerate(polygon):
+            a, da, db = polygon[i - 1], sides[i - 1], sides[i]
+            if da * db < 0:
+                out.append(a.lerp(b, da / (da - db)))
+            if db >= 0:
+                out.append(b)
+        polygon = out
+    return [q for i, q in enumerate(polygon) if (q - polygon[i - 1]).length > 2e-5]
+
+
+def _piece(painter, bm, piece, edges, frame, normal, lift, letter):
+    """One cut triangle, lifted, with a side down into the skin wherever it ends on the oval's edge."""
+    from mathutils import Vector
+    if len(piece) < 3 or sum((piece[i] - piece[0]).cross(piece[i + 1] - piece[0]).length for i in range(1, len(piece) - 1)) < 2e-8:
+        return
+    top = [bm.verts.new(Vector(q) + normal * lift * CM) for q in piece]
+    painter.face(bm, top, letter)
+    for i, a in enumerate(piece):
+        b = piece[(i + 1) % len(piece)]
+        if any(abs(_side_of(a, e, frame)) < 1e-9 and abs(_side_of(b, e, frame)) < 1e-9 for e in edges):
+            low = [bm.verts.new(q - normal * 0.0005) for q in (b, a)]
+            painter.face(bm, (top[i], low[1], low[0], top[(i + 1) % len(top)]), letter)
+
+
+def inlay(painter, bm, skin, centre, normal, rx, rz, lift, letter, n=12, slant=0.0):
+    """An oval patch (rx, rz, cm) that is the skin's own triangles cut to the oval, `lift` cm proud of them with its edge sunk: colour in the surface, not a disc on
+    it. skin: the triangles of the head's mesh; slant as disc()."""
+    from mathutils import Vector
+    side = Vector((0, 0, 1)).cross(normal).normalized()
+    frame = (centre, side, normal.cross(side))
+    s = math.radians(slant)
+    turns = [math.tau * (j + 0.5) / n for j in range(n)]
+    outline = [((rx * math.cos(t) * math.cos(s) - rz * math.sin(t) * math.sin(s)) * CM, (rx * math.cos(t) * math.sin(s) + rz * math.sin(t) * math.cos(s)) * CM) for t in turns]
+    edges = list(zip(outline, outline[1:] + outline[:1]))
+    for tri in skin:
+        facing = (tri[1] - tri[0]).cross(tri[2] - tri[0]).normalized()
+        if facing.dot(normal) >= 0.25 and abs((sum(tri, Vector()) / 3 - centre).dot(normal)) <= 0.015:
+            _piece(painter, bm, _cut(list(tri), edges, frame), edges, frame, normal, lift, letter)
+
+
 # ---- the parts ------------------------------------------------------------------------------------------------------------------------------------------------
-def make_eyes(ctx, p, tree, e):
+def _inlaid_eyes(p, part, skin, e, glint_at):
+    """The cats' eyes: rim, iris, pupil and highlight are colour in the face, half a millimetre one above another."""
+    rim, slant = e.get("rim", 0.35), e.get("slant", 0.0)
+    pw, ph = e["pupil"]
+
+    def glint(bm, s, at, n, c):
+        centre, g = glint_at(s, at, n)
+        inlay(p, bm, skin, centre, n, g, g, 0.19, c, n=4)
+
+    part("eye_rims", e.get("rim_c", "K"), lambda bm, s, at, n, c: inlay(p, bm, skin, at, n, e["w"] + rim, e["h"] + rim, 0.05, c, slant=s * slant))
+    part("eyes", e.get("iris", "E"), lambda bm, s, at, n, c: inlay(p, bm, skin, at, n, e["w"], e["h"], 0.10, c, slant=s * slant))
+    part("pupils", "K", lambda bm, s, at, n, c: inlay(p, bm, skin, at, n, e["w"] * pw, e["h"] * ph, 0.15, c, slant=s * slant))
+    part("glints", "H", glint)
+
+
+def make_eyes(ctx, p, tree, e, skin=()):
     """The eyes: a dark rim lying on the face's plane, the iris in it, the pupil and a highlight. e: x, y, z (cm: the point aimed at), out (how far they look
     outwards, degrees), up, w and h (the iris' half width and height), rim, dome, pupil ((w, h) shares of the iris), slant and the letters."""
     from mathutils import Vector
@@ -293,7 +361,8 @@ def make_eyes(ctx, p, tree, e):
     for s in (-1, 1):
         look = (s * math.sin(a) * math.cos(lift), -math.cos(a) * math.cos(lift), math.sin(lift))
         at, facet = on_surface(tree, (s * e["x"], e["y"], e["z"]), look)
-        seats.append((s, at, (Vector(look) * 0.5 + facet * 0.5).normalized()))
+        lean = e.get("lean", 0.5)                                    # 0: lying flat on the face's plane
+        seats.append((s, at, (Vector(look) * lean + facet * (1 - lean)).normalized()))
     dome, rim, slant = e.get("dome", 0.55), e.get("rim", 0.35), e.get("slant", 0.0)
     pw, ph = e.get("pupil", (0.6, 0.6))
 
@@ -304,6 +373,14 @@ def make_eyes(ctx, p, tree, e):
                 fn(bm, s, at, nrm, letter)
         ctx.make(name, build, p.next, ["Head"], sub=0, smooth=False)
 
+    def glint_at(s, at, n):
+        """Where the highlight goes, and its half width: up and to one side within the flat top of the iris (a bead's is small)."""
+        side = Vector((0, 0, 1)).cross(n).normalized()
+        x, z = (0.30, 0.38) if pw else (0.15, 0.18)
+        return at + (-side * x * e["w"] + n.cross(side) * z * e["h"]) * CM, min(e.get("glint", 0.26), 0.26 if pw else 0.22) * e["h"]
+
+    if e.get("inlaid"):
+        return _inlaid_eyes(p, part, skin, e, glint_at)
     if rim:
         part("eye_rims", e.get("rim_c", "K"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] + rim, e["h"] + rim, -0.9, dome * 0.45, c, slant=s * slant, top=0.92))
     part("eyes", e.get("iris", "E"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"], e["h"], -0.6, dome, c, slant=s * slant, top=0.80 if pw else 0.45))      # an eye with no iris is a dark bead
@@ -311,11 +388,8 @@ def make_eyes(ctx, p, tree, e):
         part("pupils", "K", lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] * pw, e["h"] * ph, dome * 0.5, dome + 0.05, c, slant=s * slant, top=0.92))
 
     def glint(bm, s, at, n, c):
-        side = Vector((0, 0, 1)).cross(n).normalized()
-        # a highlight in the eye's surface, not a block on it: it lies within the flat top of the iris (a bead's is small) and stands 0.3 to 0.8 mm proud
-        g = min(e.get("glint", 0.26), 0.26 if pw else 0.22) * e["h"]
-        x, z = (0.30, 0.38) if pw else (0.15, 0.18)
-        disc(p, bm, at + (-side * x * e["w"] + n.cross(side) * z * e["h"]) * CM, n, g, g, dome - 0.1, dome + (0.08 if pw else 0.03), c, n=4, top=1.0)
+        centre, g = glint_at(s, at, n)                               # in the eye's surface, not a block on it: 0.3 to 0.8 mm proud
+        disc(p, bm, centre, n, g, g, dome - 0.1, dome + (0.08 if pw else 0.03), c, n=4, top=1.0)
     part("glints", "H", glint)
 
 
@@ -366,9 +440,11 @@ def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4):
 
     def build(bm):
         p.begin()
-        rings = [[Vector((x * f, y, top + z)) * CM for x, z in ((w, 0), (w * 0.95, -h * 0.45), (w * 0.35, -h), (-w * 0.35, -h), (-w * 0.95, -h * 0.45), (-w, 0))]
-                 for y, f in ((tip.y + d, 1.0), (tip.y - d * out * 0.4, 0.95), (tip.y - d * out, 0.72))]
-        p.loft(bm, rings, [letter, letter], letter * 2)
+        face = ((w, 0), (w * 0.95, -h * 0.45), (w * 0.35, -h), (-w * 0.35, -h), (-w * 0.95, -h * 0.45), (-w, 0))
+        # rounded from the side: each section further forward is smaller about the pad's middle
+        rings = [[Vector((x * f, y, top - h * 0.4 + (z + h * 0.4) * f)) * CM for x, z in face]
+                 for y, f in ((tip.y + d, 1.0), (tip.y, 1.0), (tip.y - d * out * 0.65, 0.86), (tip.y - d * out, 0.55))]
+        p.loft(bm, rings, [letter] * 3, letter * 2)
     ctx.make("nose", build, p.next, ["Head"], sub=0, smooth=False)
 
 
@@ -382,7 +458,7 @@ def fine_bands(ctx, p, d, bands, letter):
     tree = BVHTree.FromPolygons([q for r in pts for q in r], [(i * n + j, i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j) for i in range(len(pts) - 1) for j in range(n)])
 
     corners = fine_points(ring_at(rings, (rings[0].y + rings[-1].y) / 2), 0.045)[:4]          # the edges that run along the back's side
-    lift = 0.00044 * max(q.w for q in rings)                          # 2.8 mm on a grown cat
+    lift = 0.0001 * max(q.w for q in rings)                           # 0.6 mm on a grown cat: paint, not a strip laid on it
     r0 = ring_at(rings, (rings[0].y + rings[-1].y) / 2)
     edges = [math.atan2(q.x / CM, q.z / CM - (r0.top + r0.bottom) / 2) for q in corners]
 
@@ -442,7 +518,7 @@ def make_bands(ctx, p, body, bands, letter):
 
 
 def make_marks(ctx, p, tree, marks, letter, name="marks"):
-    """Small flat markings on the head, each inside one of its planes: (points (x, y, z), look), aimed at the head from `look` and lifted 1.2 mm; one that does not
+    """Small flat markings on the head, each inside one of its planes: (points (x, y, z), look), aimed at the head from `look` and lifted 0.5 mm; one that does not
     cross the middle is made on both sides."""
     from mathutils import Vector
 
@@ -450,7 +526,7 @@ def make_marks(ctx, p, tree, marks, letter, name="marks"):
         p.begin()
         for poly, look in marks:
             for s in ((1, -1) if min(q[0] for q in poly) >= 0.0 else (1,)):
-                pts = [at + nrm * 0.0012 for at, nrm in (on_surface(tree, (s * x, y, z), look) for x, y, z in poly)]
+                pts = [at + nrm * 0.0005 for at, nrm in (on_surface(tree, (s * x, y, z), look) for x, y, z in poly)]
                 vs = [bm.verts.new(q) for q in pts]
                 nrm = (pts[1] - pts[0]).cross(pts[2] - pts[0])
                 p.face(bm, vs if nrm.dot(Vector(look)) > 0 else vs[::-1], letter)
@@ -609,7 +685,7 @@ def mark_muzzle(p, bm, marks):
         face[letters] = ord(letter)
     end = list(bm.faces)[-1]
     y, colour = end.verts[0].co.y, end[letters]
-    edge = [v for v in end.verts]
+    edge = list(end.verts)
     outlines = [[Vector((x * CM, y, z * CM)) for x, z in outline] for outline in marks["cap"]]
     bm.faces.remove(end)
     holes = [[bm.verts.new(q) for q in outline] for outline in outlines]
@@ -702,6 +778,13 @@ def _fine_face(ctx, p, d, coat):
         make_cheeks(ctx, p, d, row_letters(coat["head"][2], 8)[2])
 
 
+def _skin_of(ctx, part):
+    """The triangles of an animal's part as built (mesh coordinates)."""
+    mesh = next(o for o in ctx._parts if o.name == f"{ctx.name}_{part}").data
+    mesh.calc_loop_triangles()
+    return [[mesh.vertices[i].co.copy() for i in t.vertices] for t in mesh.loop_triangles]
+
+
 def _extras(p, d, coat):
     """The parts beside the body, the head, the legs and the tail."""
     def extras(ctx):
@@ -714,7 +797,7 @@ def _extras(p, d, coat):
             make_mane(ctx, p, neck, *d["mane"], coat["neck"][0])
         if not net:
             make_ears(ctx, p, d["ears"], coat["ears"], d.get("ear_inner"), d.get("ears_right"), coat.get("ears_right"))
-        make_eyes(ctx, p, tree, d["eyes"])
+        make_eyes(ctx, p, tree, d["eyes"], _skin_of(ctx, "head") if d["eyes"].get("inlaid") else ())
         if d.get("nose"):
             make_nose(ctx, p, head[-1], *d["nose"], out=d.get("nose_out", 0.4))
         for fn in d.get("more", ()):

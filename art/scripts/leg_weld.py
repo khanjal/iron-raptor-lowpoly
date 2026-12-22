@@ -84,7 +84,7 @@ def skin(body, leg, weld, upper):
     """Give the opening the same weights on both sides of the seam, and let the leg's first rings pass from the trunk's bones to the leg's upper bone (`upper`)."""
     for k in range(8):
         co = leg.data.vertices[k].co
-        nearest = min(body.data.vertices, key=lambda v: (v.co - co).length)
+        nearest = min(body.data.vertices, key=lambda v, at=co: (v.co - at).length)
         if (nearest.co - co).length > SAME:
             raise ValueError(f"{leg.name}: point {k} of the first ring is {(nearest.co - co).length * 100:.2f} cm from the trunk's opening")
         seam = nearest.index

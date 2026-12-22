@@ -14,8 +14,9 @@ to clear the ground. During stance the lower-leg angle is solved every frame so 
 An animal with rig["even_walk"] (legs drawn up the flank, pet_shapes.py's "hide") has its planted hooves placed on a straight line at the body's speed instead
 of swung at a constant angle, and its body sinks only as far as the stride needs.
 
-An animal with rig["paw_limit"] (the dogs, the fox, the sheep) swings its legs as below in every gait, but each planted paw is then turned flat and placed on a
-straight line at the clip's speed by moving the top of its leg a little; the build fails when one drifts past the limit. tests/test_paw_slide.py measures it on the GLBs.
+An animal with rig["paw_limit"] (the dogs, the cats, the fox, the sheep) swings its legs as below while a paw is planted, in every gait, but each planted paw is
+then turned flat and placed on a straight line at the clip's speed by moving the top of its leg a little; the build fails when one drifts past the limit. In the
+swing the wrist folds and the paw is lifted clear (swing_leg). tests/test_paw_slide.py measures both on the GLBs.
 
 The trot (60 fps): diagonal pairs (front left + hind right, front right + hind left) move together, each on the ground for 46% of the cycle,
 so there is a brief moment with all four feet in the air; the body bobs twice a stride, the legs fold higher in the swing.
@@ -71,6 +72,9 @@ if GAIT == "walk" and globals().get("SHOULDER_SLIDE"):
 if GAIT == "walk" and bpy.data.objects[RIG_NAME].get("even_walk"):
     CFG["fps"] = 60                                              # the rate a GLB is sampled at: between keys further apart a placed hoof would leave its line
 PAW_LIMIT = bpy.data.objects[RIG_NAME].get("paw_limit", 0.0)     # the dogs, the fox and the sheep: how far a planted paw may drift (m)
+STRIDE_SHARE = bpy.data.objects[RIG_NAME].get("stride_share", 1.0)   # quadruped_rig.stride_share
+if GAIT == "trot" and STRIDE_SHARE < 1:
+    STRIDE_SHARE -= 0.1                                          # the diagonal pairs' paws pass closer than the walk's
 FINER = 60 / 24 if PAW_LIMIT and CFG["fps"] == 24 else 1        # a placed paw is keyed at the rate a GLB is sampled at, over the same stride time
 CFG["fps"] = round(CFG["fps"] * FINER)
 FPS = CFG["fps"]
@@ -357,6 +361,13 @@ def set_body(t):
         set_rot("Tail3", z=10.0 * math.sin(w - 2.6), x=-6.0)
 
 
+# A placed paw's swing (swing_leg): how far the wrist (hind: the stifle) folds at its most, degrees, and how far the paw clears the floor, m.
+FOLD = dict(zip(("Front", "Hind"), {"walk": (65.0, 30.0), "trot": (72.0, 28.0), "run": (78.0, 40.0)}[GAIT]))
+_CANNON = rig.data.bones["FrontLower_L"].length / rig.data.bones["FrontUpper_L"].length
+FOLD["Front"] *= min(1.0, 0.3 / _CANNON)                         # a long bone below the wrist (a sheep's cannon) lifts the hoof far with a small fold
+LIFT = {kind: share * (rig.matrix_world @ rig.data.bones["FrontUpper_L"].head_local).z for kind, share in (("Front", 0.075), ("Hind", 0.042))}
+
+
 RUN_SPINE = globals().get("RUN_SPINE", {"Hips": -4.0, "Spine": 8.0, "Chest": 3.0})      # degrees of pitch at the gathered moment (the back arching; the stretch is the opposite)
 
 
@@ -446,19 +457,20 @@ for kind in ("Front", "Hind"):
 max_travel = 0.97 * min(t for _, t in reach.values())
 
 if GAIT == "walk" and math.isclose(CFG["slide"], 0.0, abs_tol=1e-9):
-    STRIDE_FRAMES = STRIDE_FRAMES or round(FINER * max(round(FPS / FINER * 2 / 3), round(FPS / FINER * 1.5 * (LEG_LENGTH / 0.92) ** 0.5)))   # small animals step faster
+    STRIDE_FRAMES = STRIDE_FRAMES or round(FINER * max(round(FPS / FINER * 2 / 3), round(FPS / FINER * 1.5 * (LEG_LENGTH / 0.92) ** 0.5)) * STRIDE_SHARE)   # small animals step faster
     if STRIDE_LENGTH is None:
-        STRIDE_LENGTH = round(0.57 * LEG_LENGTH, 3)         # 0.52 m for the cow (leg 0.92 m)
+        STRIDE_LENGTH = round(0.57 * LEG_LENGTH * STRIDE_SHARE, 3)         # 0.52 m for the cow (leg 0.92 m)
 else:
     # the stride is as long as the legs reach, the speed is the target unless the cadence would pass what a body of this size can do
     if STRIDE_LENGTH is None:
         STRIDE_LENGTH = round(max_travel, 3)
     STRIDE_LENGTH = min(STRIDE_LENGTH, max_travel)
+    STRIDE_LENGTH *= STRIDE_SHARE                            # shorter, quicker steps where a long one would take a hind paw through a front one
     mean_stance = (STANCE["Front"] + STANCE["Hind"]) / 2
     # the speeds are for the collie (legs 0.28 m); a smaller or larger dog goes slower or faster by the square root of its leg (Froude)
     speed = TARGET_SPEED or {"walk": 1.1, "trot": 3.0, "run": 7.0}[GAIT] * (LEG_LENGTH / 0.28) ** 0.5
     cadence = speed * mean_stance / STRIDE_LENGTH           # strides per second for the planted hoof to cover STRIDE_LENGTH while the body goes at `speed`
-    cadence_limit = CFG["max_cadence"] * (0.28 / max(LEG_LENGTH, 0.1)) ** 0.5   # smaller legs can turn over faster (Froude: cadence ~ leg ** -0.5; the collie's leg is 0.28 m)
+    cadence_limit = CFG["max_cadence"] / STRIDE_SHARE * (0.28 / max(LEG_LENGTH, 0.1)) ** 0.5   # smaller legs can turn over faster (Froude: cadence ~ leg ** -0.5; the collie's leg is 0.28 m)
     if cadence > cadence_limit:
         print(f"{GAIT}: {speed:.2f} m/s would need {cadence:.2f} strides/s (limit {cadence_limit:.2f}): slowed to fit the legs")
         cadence = cadence_limit
@@ -534,13 +546,13 @@ for kind in ("Front", "Hind"):
         set_rot(f"{kind}Foot_{side}", x=0)
 
 # --- Placed paws (rig["paw_limit"]) ------------------------------------------------------------------------------
-# The legs swing as above, but the top of each turns about an axis square to the body: it splays outwards, so its own X axis leans and carries the paw sideways. Then each planted paw is turned flat to the floor and the top of its leg is moved by what the paw misses its place by: a straight line
-# back along the floor at the clip's speed, level with where it stands at rest. In the swing the two corrections pass from the lift-off's to the next strike's.
+# A planted leg swings as above, but the top of each turns about an axis square to the body: it splays outwards, so its own X axis leans and carries the paw sideways. Then each planted paw is turned flat to the floor and the top of its leg is moved by what the paw misses its place by: a straight line
+# back along the floor at the clip's speed, level with where it stands at rest. In the swing the leg passes from its pose at lift-off to the one at the next strike (swing_leg).
 LEGS = [(kind, side) for kind in ("Front", "Hind") for side in ("L", "R")]
 
 
 def paw_points(kind, side):
-    """The sole of a paw at rest, in the armature's space: the lowest vertices that follow its foot bone."""
+    """A paw at rest, in the armature's space: all the vertices that follow its foot bone, and the lowest of them (the sole)."""
     name = f"{kind}Foot_{side}"
     found = []
     for o in rig.children:
@@ -550,13 +562,13 @@ def paw_points(kind, side):
         to_rig = rig.matrix_world.inverted() @ o.matrix_world
         found += [to_rig @ v.co for v in o.data.vertices if any(g.group == group.index and g.weight > 0.5 for g in v.groups)]
     low = min(p.z for p in found)
-    return [p for p in found if p.z < low + 0.006 / SCALE]
+    return found, [p for p in found if p.z < low + 0.006 / SCALE]
 
 
-def lowest_paw(kind, side):
+def lowest_paw(kind, side, points=None):
     name = f"{kind}Foot_{side}"
     m = rig.matrix_world @ pb[name].matrix @ pb[name].bone.matrix_local.inverted()
-    return min((m @ p).z for p in SOLE[(kind, side)])
+    return min((m @ p).z for p in (points or SOLE[(kind, side)]))
 
 
 def shift_top(kind, side, delta):
@@ -589,7 +601,7 @@ def square_up(kind, side):
 
 
 def plant(kind, side, x):
-    """Turn the paw flat and move it to its place a fraction x of the way through the stance; returns (how the top of the leg moved, how the foot turned)."""
+    """Turn the paw flat and move it to its place a fraction x of the way through the stance; returns how the top of the leg moved."""
     foot = pb[f"{kind}Foot_{side}"]
     before = foot.rotation_euler.copy()
     flat = Matrix.Translation(foot.head) @ foot.bone.matrix_local.to_3x3().to_4x4()
@@ -600,40 +612,52 @@ def plant(kind, side, x):
     target = Vector((REST_X[(kind, side)], centre + speed * (x - 0.5) * STANCE[kind] * STRIDE_SECONDS, REST_Z[(kind, side)]))
     move = target - foot_tip(f"{kind}Foot_{side}")
     shift_top(kind, side, move)
-    return move, Vector(foot.rotation_euler) - Vector(before)
+    return move
+
+
+def leg_key(kind, side):
+    """The pose of one leg: its three bones' angles and where its top is."""
+    bones = [pb[f"{kind}{part}_{side}"] for part in ("Upper", "Lower", "Foot")]
+    return [Vector(b.rotation_euler) for b in bones] + [bones[0].location.copy()]
+
+
+def swing_leg(kind, side, s):
+    """A leg in the air, a fraction s of the way from lift-off to the next strike. It passes from the one planted pose to the other; on the way the wrist (hind:
+    the stifle) folds, so that the paw trails with its pads facing back, and the top of the leg rises until the whole paw is LIFT clear of the floor."""
+    off, on = ENDS[(kind, side)]
+    e = smooth(s)
+    for part, i in (("Upper", 0), ("Lower", 1), ("Foot", 2)):
+        pb[f"{kind}{part}_{side}"].rotation_euler = off[i].lerp(on[i], e)
+    pb[f"{kind}Upper_{side}"].location = off[3].lerp(on[3], e)
+    fold = math.sin(math.pi * s ** 0.8)                          # quickest to fold after the push off, open again as it lands
+    pb[f"{kind}Lower_{side}"].rotation_euler.x += FLEX_SIGN[kind] * rad(FOLD[kind]) * fold
+    bpy.context.view_layer.update()
+    short = REST_LOW[(kind, side)] + LIFT[kind] * math.sin(math.pi * s) - lowest_paw(kind, side, PAW[(kind, side)])
+    if short > 0:
+        shift_top(kind, side, Vector((0, 0, short)))
+    return math.degrees(pb[f"{kind}Lower_{side}"].rotation_euler.x)
 
 
 def pose_leg(kind, side, t):
     """One leg at cycle time t, the body already set; returns the lower leg's angle."""
     p = (t - OFFSET[f"{kind}Upper_{side}"]) % 1.0
+    if PAW_LIMIT and p >= STANCE[kind] - 1e-6:
+        return swing_leg(kind, side, max(0.0, (p - STANCE[kind]) / (1 - STANCE[kind])))
     lower = swung(kind, side, p)
-    if not PAW_LIMIT:
-        return lower
-    square_up(kind, side)
-    stance = STANCE[kind]
-    if p < stance - 1e-6:
-        move, _ = plant(kind, side, p / stance)
-    else:
-        s = smooth(max(0.0, (p - stance) / (1 - stance)))
-        (move_off, turn_off), (move_on, turn_on) = ENDS[(kind, side)]
-        move = move_off.lerp(move_on, s)
-        foot = pb[f"{kind}Foot_{side}"]
-        foot.rotation_euler = Vector(foot.rotation_euler) + turn_off.lerp(turn_on, s)
-        shift_top(kind, side, move)
-        sunk = REST_LOW[(kind, side)] - lowest_paw(kind, side)
-        if sunk > 0:                                             # a swinging paw clears the floor
-            shift_top(kind, side, Vector((0, 0, sunk)))
-    top_moved[(kind, side)] = max(top_moved.get((kind, side), 0.0), move.length)
+    if PAW_LIMIT:
+        square_up(kind, side)
+        move = plant(kind, side, p / STANCE[kind])
+        top_moved[(kind, side)] = max(top_moved.get((kind, side), 0.0), move.length)
     return lower
 
 
 STRIDE_SECONDS = STRIDE_FRAMES / FPS
-PLACE, ENDS, SOLE, REST_Z, REST_LOW, top_moved = {}, {}, {}, {}, {}, {}
+PLACE, ENDS, SOLE, PAW, REST_Z, REST_LOW, top_moved = {}, {}, {}, {}, {}, {}, {}
 if PAW_LIMIT:
     quadruped_rig.rest_pose(rig)
     bpy.context.view_layer.update()
     for kind, side in LEGS:
-        SOLE[(kind, side)] = paw_points(kind, side)
+        PAW[(kind, side)], SOLE[(kind, side)] = paw_points(kind, side)
         REST_Z[(kind, side)] = foot_tip(f"{kind}Foot_{side}").z
         REST_LOW[(kind, side)] = lowest_paw(kind, side)
     lines = {}
@@ -660,7 +684,8 @@ if PAW_LIMIT:
             set_body((OFFSET[f"{kind}Upper_{side}"] + p) % 1.0)
             swung(kind, side, p)
             square_up(kind, side)
-            ends.append(plant(kind, side, x))
+            plant(kind, side, x)
+            ends.append(leg_key(kind, side))
         ENDS[(kind, side)] = ends
 
 # --- Keyframe the whole cycle -------------------------------------------------------------------------------

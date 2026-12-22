@@ -72,7 +72,7 @@ def _cat_drawing(slim=1.0, head=1.06, wedge=0.0, leg=1.0, body_len=1.0, ear=1.0,
                         (5.6 * leg, 3.2, 1.8 * slim, 2.1), (2.9, 2.7, 1.8, 2.1), (1.6, 1.4, 2.3, 3.2), (0.0, 1.6, 2.4, 3.5)]}
     ty, tz, t = body[-1].y, body[-1].top - 2.2, tail
     path = [(ty + y * t if y > 0 else ty + y, tz + z * t, r) for y, z, r in CAT_TAILS[tail_shape]]
-    eyes = {"x": 3.9 * head * n, "y": hy - 4.4 * head, "z": hz + 1.5 * head, "out": 30, "up": 4, "w": 1.55 * head * eye, "h": 1.65 * head * eye, "rim": 0.32 * head, "dome": 0.62 * head,
+    eyes = {"x": 3.9 * head * n, "y": hy - 4.4 * head, "z": hz + 1.5 * head, "out": 30, "up": 4, "w": 1.55 * head * eye, "h": 1.65 * head * eye, "rim": 0.32 * head, "lean": 0.0, "inlaid": True,
             "pupil": (0.42, 0.80), "slant": 14, "glint": 0.24}
     return {"body": body, "neck": neck, "head": skull, "ears": ears, "ear_inner": ("P", 0.66), "front": front, "hind": hind, "tail": path, "eyes": eyes,
             "nose": (1.0 * head, 1.1 * head, 0.5 * head, "P", 0.15), "gait_leg": 20.0, "mouth": "pads"}

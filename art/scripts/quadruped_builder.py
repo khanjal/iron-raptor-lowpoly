@@ -283,7 +283,7 @@ def _make_leg(ctx, sp, st, kind, s):
     elif root:
         _pin_leg_top(obj, sp[kind]["profile"][root][0] + 0.01, trunk)
     if quadruped_rig.paw_limit(sp["name"]):
-        _pin_paw(obj, 0.6 * sp[kind]["profile"][sp[kind]["joints"][1]][0], bones[2])
+        _pin_paw(obj, max(0.6 * sp[kind]["profile"][sp[kind]["joints"][1]][0], 0.022 / sp.get("scale", 1.0)), bones[2])
 
 
 def build(sp, style="smooth", rig_name=None):
@@ -293,7 +293,8 @@ def build(sp, style="smooth", rig_name=None):
     common.setup_scene()
     coll = common.fresh_collection(name)
     rig = quadruped_rig.build(rig_name or f"{name}_Rig", skeleton(sp), coll)
-    rig["paw_limit"] = quadruped_rig.paw_limit(sp["name"])           # read by quadruped_walk.py
+    rig["paw_limit"] = quadruped_rig.paw_limit(sp["name"])
+    rig["stride_share"] = quadruped_rig.stride_share(sp["name"])           # read by quadruped_walk.py
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
     rig["even_walk"] = int(sp.get("even_walk", False))               # the same
     parts, options = [], []
