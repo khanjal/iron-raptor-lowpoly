@@ -118,6 +118,7 @@ BUILD = {
     "ships_more": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Cigar", "Triangle", "EscapePod", "ProbeDrone", "DropShip", "MIBCraft", "Mothership"]},
                        "ids": ["SH_Cigar_01", "SH_Triangle_01", "SH_EscapePod_01", "SH_ProbeDrone_01", "SH_DropShip_01", "SH_MIBCraft_01", "SH_Mothership_01"]},
     "ship_ufo": {"script": "ufo.py", "ids": ["SH_AbductionUfo_01"]},
+    "ship_grey_saucer": {"script": "saucer.py", "ids": ["SH_GreySaucer_01"]},
     "planets": {"script": "planets.py", "ids": ["SP_Earth_Day_01", "SP_Earth_Night_01", "SP_Moon_01"]},
     "ship_saucer": {"script": "vehicles.py", "globals": {"VEHICLE_LIST": ["ship"]}, "ids": ["GV_CrashedShip_01"]},
     "ship_hulls": {"script": "ship_hulls.py", "ids": ["GV_ShipEgg_01", "GV_ShipFreighter_01"]},
@@ -1191,6 +1192,7 @@ _a("SH_DropShip_01", "Drop ship", "vehicles/ship/drop-ship", "sci-fi alien ship 
 _a("SH_MIBCraft_01", "Agency craft", "vehicles/ship/agency-craft", "sci-fi ship government black agency craft new")
 _a("SH_Mothership_01", "Mothership", "vehicles/ship/mothership", "sci-fi alien ship huge orbiting carrier new")
 _a("SH_AbductionUfo_01", "Abduction UFO", "vehicles/ship/abduction-ufo", "sci-fi alien ship flying saucer ufo beam cyan small new")
+_a("SH_GreySaucer_01", "Grey saucer shuttle", "vehicles/ship/grey-saucer", "sci-fi alien ship flying saucer ufo grey silver shuttle walk-in ramp lift legs new")
 _a("SP_Earth_Day_01", "Earth by day", "space/planet/earth", "space planet earth globe world day continents clouds sky orbit blue new", "sp-earth")
 _a("SP_Earth_Night_01", "Earth at night", "space/planet/earth", "space planet earth globe world night city lights clouds orbit dark new", "sp-earth")
 _a("SP_Moon_01", "Moon", "space/moon/moon", "space moon lunar craters seas sky orbit grey new")
@@ -1762,6 +1764,12 @@ PAINTS.update(catalog_farm.PAINTS_FARM)
 for _id, _r in catalog_farm.ASSETS_FARM.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== Agency vehicles (tools/catalog_emergency.py) =======================================================================
+import catalog_emergency  # noqa: E402
+
+BUILD.update(catalog_emergency.BUILD_EMERGENCY)
+for _id, _r in catalog_emergency.ASSETS_EMERGENCY.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 # ===== Campground buildings (tools/catalog_camp_buildings.py) =========================================================
 import catalog_camp_buildings  # noqa: E402
@@ -1769,4 +1777,20 @@ import catalog_camp_buildings  # noqa: E402
 BUILD.update(catalog_camp_buildings.BUILD_CAMP_BUILDINGS)
 PAINTS.update(catalog_camp_buildings.PAINTS_CAMP_BUILDINGS)
 for _id, _r in catalog_camp_buildings.ASSETS_CAMP_BUILDINGS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Alien ship inside pieces (tools/catalog_ship.py) ===============================================================
+import catalog_ship  # noqa: E402
+
+BUILD.update(catalog_ship.BUILD_SHIP)
+PAINTS.update(catalog_ship.PAINTS_SHIP)
+for _id, _r in catalog_ship.ASSETS_SHIP.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Alien devices (tools/catalog_alien_tech.py) ===================================================================
+import catalog_alien_tech  # noqa: E402
+
+BUILD.update(catalog_alien_tech.BUILD_ALIEN_TECH)
+PAINTS.update(catalog_alien_tech.PAINTS_ALIEN_TECH)
+for _id, _r in catalog_alien_tech.ASSETS_ALIEN_TECH.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

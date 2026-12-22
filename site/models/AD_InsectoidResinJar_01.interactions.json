@@ -1,0 +1,35 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "AD_InsectoidResinJar_01",
+ "space": "blender",
+ "parts": {
+  "Cap": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.052,
+    0.282
+   ],
+   "limit": -105,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Resin": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "colour": "warm",
+   "range": 0.203,
+   "intensity": 0.25,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  }
+ }
+}
