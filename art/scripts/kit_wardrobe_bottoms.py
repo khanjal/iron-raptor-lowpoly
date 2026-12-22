@@ -108,7 +108,7 @@ def leggings(colour="metal_dark"):
 
 
 KNEE, BEHIND = (.485, .580), .03        # the stops the knee bends between, and how far up they move at the back
-PART = .045                 # half the width of the strip of a skirt that both legs share
+PART = .03                  # half the width of the strip of a skirt that both legs share
 
 
 def skirt_waist(f):

@@ -114,7 +114,7 @@ def hivis_vest(colour="hi_vis", stripe="metal_galv"):
 @piece
 def vest(colour="leather_brown", trim="wood_dark"):
     """A sleeveless waistcoat, open down the front."""
-    return open_coat(colour, (1.00, 0.0, None, trim))
+    return open_coat(colour, (.98, 0.0, None, trim))
 
 
 @piece

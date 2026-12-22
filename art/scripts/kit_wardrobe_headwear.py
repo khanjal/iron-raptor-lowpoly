@@ -70,7 +70,7 @@ def crowned(f, head, colour, band, brim, rows):
         f.s.loft(disc, colour, HEAD, caps=(False, False))
     crown = [shaped(head, scale, z, tip if z < .26 else 0.0) for scale, z in rows]
     f.s.loft(crown, lambda row, _s: band if row == 0 else colour, HEAD, caps=(False, True))
-    lining(f, shaped(head, rows[0][0], rows[0][1] + .002, tip), colour)
+    lining(f, shaped(head, rows[0][0], rows[0][1], tip), colour)
 
 
 def hat(brim, rows, colour, band):
