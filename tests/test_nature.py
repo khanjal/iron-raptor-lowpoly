@@ -394,21 +394,29 @@ def slivers(tris):
     return out
 
 
-def faults(tris, size, hanging=False, scattered=False, colours=None):
+def faults(tris, size, hanging=False, scattered=False, colours=None, leafy=False):
     """What is wrong with a model made of `tris` (glTF axes), each with its colour."""
     tris = welded(tris)
     colour_of = dict(zip(tris, colours or [0] * len(tris)))
     end = max(heights(tris)) if hanging else min(heights(tris))
     out = [f"the {'mount' if hanging else 'foot'} is at {end:.3f}"] if abs(end) > MOUNT else []
     parts = solids(tris)
+    if leafy:           # a leaf is an open pair of triangles, and leaves, cores and blossom need not touch
+        parts = [part for part in parts if closed(part) or len(part) > 2]
     boxed = [Solid(part) for part in parts]
     out += surface_faults(parts)
-    out += [f"solid {i} {why}" for i, why in sorted(loose(boxed, hanging, scattered).items())]
+    if not leafy:
+        out += [f"solid {i} {why}" for i, why in sorted(loose(boxed, hanging, scattered).items())]
     found = flicker(parts, colour_of, boxed)
     if found:
         worst = max(found, key=lambda f: f[2])
         out.append(f"{len(found)} overlapping coplanar faces, the worst {worst[2]:.0f} mm2 of solids {worst[0]} and {worst[1]} at {worst[3]}")
     return out + size_faults(tris, size)
+
+
+def has_leaves(path):
+    """Whether the model wears the double-sided leaf material (art/scripts/leaf_lib.py)."""
+    return any(m.get("name") == "GlobalPaletteLeaf" for m in read(path)[0].get("materials", []))
 
 
 def box(lo, hi):
@@ -419,6 +427,12 @@ def box(lo, hi):
 
 
 class NatureModels(unittest.TestCase):
+    def test_open_leaves_pass_only_on_a_leafy_model(self):
+        block = box((-0.5, 0, -0.5), (0.5, 1, 0.5))
+        leaf = [((0, 1.2, 0), (0.2, 1.3, 0), (0.1, 1.2, 0.1)), ((0, 1.2, 0), (0.1, 1.2, -0.1), (0.2, 1.3, 0))]
+        self.assertTrue(any("open" in f for f in faults(block + leaf, (1.0, 1.0, 1.3))))
+        self.assertEqual(faults(block + leaf, (1.0, 1.0, 1.3), leafy=True), [])
+
     def test_every_model_has_its_size(self):
         tabled = [aid for table in (SIZES, *terrain_tables()) for aid in table]
         self.assertEqual(sorted(a["id"] for a in models()), sorted(tabled))          # each in exactly one table
@@ -429,7 +443,8 @@ class NatureModels(unittest.TestCase):
             with self.subTest(a["id"]):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
                 size = (None, None, None) if a["id"] in elsewhere else SIZES[a["id"]]
-                self.assertEqual(faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
+                self.assertEqual(faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours,
+                                        has_leaves(ROOT / "site" / a["glb"])), [])
                 self.assertEqual(slivers(welded(tris)), [])
                 if a["id"] in LOOSE:
                     self.assertEqual(heap_faults(tris), [])

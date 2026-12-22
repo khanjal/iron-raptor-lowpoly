@@ -262,6 +262,7 @@ MATERIAL_NAME = "GlobalPalette"
 # without has one, as before. (Like the glow_ swatches, which the web viewer lights up: the name is the switch.)
 GLASS_PREFIXES = ("clear_",)
 GLASS_MATERIAL_NAME = "GlobalPaletteGlass"
+LEAF_MATERIAL_NAME = "GlobalPaletteLeaf"      # opaque and double-sided, for single-face leaves (leaf_lib.py)
 GLASS_ALPHA = 0.4
 GLASS_ROUGHNESS = 0.08                                 # glossy: a pane catches the light, where the solid palette material (0.85) is matte
 
@@ -360,6 +361,18 @@ def glass_material():
     return mat
 
 
+def leaf_material():
+    """palette_material() seen from both sides (glTF doubleSided), for a model whose object says "two_sided"."""
+    mat = bpy.data.materials.get(LEAF_MATERIAL_NAME)
+    if mat is None:
+        mat = palette_material().copy()
+        mat.name = LEAF_MATERIAL_NAME
+    else:
+        _refill_image(mat, palette_image())
+    mat.use_backface_culling = False
+    return mat
+
+
 def _set_glass(mat):
     """What tells the glass material from the palette one."""
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -375,11 +388,11 @@ def _set_glass(mat):
     mat.use_backface_culling = True
 
 
-def _sync_mesh_materials(me):
+def _sync_mesh_materials(me, solid):
     """sync_materials for one mesh's data."""
     uv = me.uv_layers.active.data
     glass = [is_glass(swatch_of_uv(*uv[p.loop_start].uv)) for p in me.polygons]
-    want = [palette_material()] + ([glass_material()] if any(glass) else [])
+    want = [solid()] + ([glass_material()] if any(glass) else [])
     if list(me.materials) != want:
         me.materials.clear()
         for m in want:
@@ -393,7 +406,7 @@ def sync_materials(objs):
     right one (read from its UV, so it does not matter how the face was painted). Called when a model is exported; safe to call again."""
     for o in objs:
         if o.type == "MESH" and o.data.uv_layers:
-            _sync_mesh_materials(o.data)
+            _sync_mesh_materials(o.data, leaf_material if o.get("two_sided") else palette_material)
 
 
 def set_swatch(obj, name_or_index):
