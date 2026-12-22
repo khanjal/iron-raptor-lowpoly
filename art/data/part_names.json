@@ -794,19 +794,6 @@
   "tan": "Tail band",
   "pink": "Legs"
  },
- "FM_Barn_01": {
-  "$main": "Doors and stalls",
-  "metal_galv": "Roof",
-  "barn_red": "Walls",
-  "concrete": "Foundation",
-  "paint_white": "Trim"
- },
- "FM_Barn_Damaged_01": {
-  "$main": "Doors and stalls",
-  "metal_galv": "Roof",
-  "fabric_red": "Walls",
-  "concrete": "Foundation"
- },
  "FM_ChickenCoop_01": {
   "$main": "Walls",
   "metal_galv": "Roof",
@@ -814,34 +801,12 @@
   "hay": "Straw",
   "wood_dark": "Nest box and roosts"
  },
- "FM_Farmhouse_01": {
-  "$main": "Foundation and floors",
-  "metal_dark": "Roof",
-  "paint_white": "Walls"
- },
- "FM_Farmhouse_Damaged_01": {
-  "$main": "Foundation and floors",
-  "stucco": "Walls",
-  "metal_dark": "Roof"
- },
  "FM_Outhouse_01": {
   "$main": "Walls",
   "rust": "Roof",
   "dead_wood": "Trim",
   "wood_dark": "Door",
   "wood_light": "Door braces and seat"
- },
- "FM_Shed_01": {
-  "$main": "Roof",
-  "wood_grey": "Walls",
-  "concrete": "Foundation",
-  "dead_wood": "Trim"
- },
- "FM_Shed_Damaged_01": {
-  "$main": "Walls",
-  "rust": "Roof",
-  "concrete": "Foundation",
-  "dead_wood": "Trim"
  },
  "FM_Silo_01": {
   "$main": "Tank",
@@ -863,19 +828,6 @@
   "concrete": "Footings",
   "glass": "Water"
  },
- "FM_Workshop_01": {
-  "$main": "Foundation and floor",
-  "metal_galv": "Walls",
-  "shingle": "Roof",
-  "metal_dark": "Hinges and handle"
- },
- "FM_Workshop_Damaged_01": {
-  "$main": "Foundation and floor",
-  "metal_galv": "Walls",
-  "shingle": "Roof",
-  "rust": "Rust stains",
-  "metal_dark": "Hinges and handle"
- },
  "GK_Door_Exterior_01": {
   "$main": "Door",
   "wood_light": "Panels"
@@ -883,20 +835,6 @@
  "GK_Wall_Window_Brick_01": {
   "$main": "Wall",
   "paint_white": "Window trim"
- },
- "GB_Diner_01": {
-  "$main": "Foundation and floor",
-  "stucco": "Walls",
-  "roof_red": "Roof",
-  "metal_galv": "Stainless trim",
-  "cloth_red": "Red trim and booths"
- },
- "GB_Diner_Damaged_01": {
-  "$main": "Foundation and floor",
-  "stucco": "Walls",
-  "roof_red": "Roof",
-  "metal_galv": "Stainless trim",
-  "cloth_red": "Red trim and booths"
  },
  "GB_Garage_01": {
   "$main": "Walls",
@@ -911,30 +849,6 @@
   "concrete": "Foundation",
   "linen": "Trim",
   "fabric_brown": "Doors"
- },
- "GB_TownHouse_01": {
-  "$main": "Walls and chimney",
-  "concrete": "Foundation and floors",
-  "shingle": "Roof",
-  "paint_white": "Trim"
- },
- "GB_TownHouse_Damaged_01": {
-  "$main": "Walls and chimney",
-  "concrete": "Foundation and floors",
-  "shingle": "Roof",
-  "stucco": "Trim"
- },
- "GB_Trailer_01": {
-  "$main": "Floor",
-  "wallpaper": "Walls",
-  "paint_white": "Trim and skirt",
-  "siding_grey": "Roof"
- },
- "GB_Trailer_Damaged_01": {
-  "$main": "Floor and piers",
-  "wallpaper": "Walls",
-  "siding_grey": "Roof",
-  "stucco": "Trim and skirt"
  },
  "GT_Barrel_01": {
   "$main": "Staves",

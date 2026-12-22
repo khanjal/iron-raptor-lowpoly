@@ -33,7 +33,7 @@ def farmhouse():
             "left": [win(5.0), win(11.0)], "right": [win(5.0), win(11.0)]}
     for level, sides in ((plan, low), (up, high)):
         walls(p, level, 2.7, sides)
-        dress(p, level, sides, floor=0.25)
+        dress(p, level, sides, floor=0.25, front=("farmhouse", "barn_red"))
     floors(p, plan, (0.25, 2.76, 5.4))
     corner_boards(p, plan, 5.4)
     gable(p, plan, Roof(5.4, 3.6, 0.7, "x"))
@@ -233,7 +233,7 @@ def workshop():
     slab(p, 12.4, 10.4, -0.3, 0.1)
     sides = {"front": [(2.5, 1.2, 0, 2.2), (6.6, 2.4, 1.0, 1.2)], "back": [(8.0, 1.0, 1.0, 1.2)]}
     walls(p, plan, 3.2, sides)
-    dress(p, plan, sides, floor=0.12)
+    dress(p, plan, sides, floor=0.12, front=("workshop", "truck_blue"))
     floors(p, plan, (0.12,), colour="concrete")
     corner_boards(p, plan, 3.2)
     gable(p, plan, Roof(3.2, 1.7, 0.5, "x"))
@@ -258,7 +258,7 @@ def shed():
     opening = (0.9, 1.2, 0, 2.08)
     walls(p, plan, 2.4, {"front": [opening], "left": [win(1.0, 0.8, 1.0, 0.6)]})
     window(p, plan, "left", win(1.0, 0.8, 1.0, 0.6))
-    door(p, plan, "front", opening, floor=0.05, plank=True)
+    door(p, plan, "front", opening, floor=0.05)
     for x in (-1.3, -0.95, 0.95, 1.3):
         if (-1, -1) in wrecks.ACTIVE.get("no_corner", ()) and x < 0:
             continue
@@ -521,7 +521,7 @@ def silo_door(p, n):
     def size(du, depth, dz):
         return (du, depth, dz)
 
-    doors.swing_door(p, at, size, (0.003, xb - xa - 0.006, 0, 2.11), 0.05, 0.0, SLOT_DOOR, SLOT_TRIM, detail=SLOT_TRIM, plank=True)
+    doors.swing_door(p, at, size, (0.003, xb - xa - 0.006, 0, 2.11), 0.05, 0.0, SLOT_DOOR, SLOT_TRIM, detail=SLOT_TRIM)
 
 
 def silo():

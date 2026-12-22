@@ -4473,18 +4473,21 @@
    "name": "Barn",
    "type": "building/farm/barn",
    "tags": [
+    "as-built",
     "exterior",
     "farm",
+    "green",
     "hayloft",
     "livestock",
     "new",
     "red",
     "rural",
-    "storage"
+    "storage",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2594,
+   "triangles": 2914,
    "size": [
     27.624,
     11.4,
@@ -4531,6 +4534,11 @@
    "interactions": "models/FM_Barn_01.interactions.json",
    "paintable": [
     {
+     "part": "Walls",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
      "part": "Doors and stalls",
      "swatch": 1,
      "hex": "#6B4A2E"
@@ -4541,12 +4549,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Walls",
-     "swatch": 5,
-     "hex": "#8E2F2A"
-    },
-    {
-     "part": "Foundation",
+     "part": "Floor",
      "swatch": 46,
      "hex": "#9A9A94"
     },
@@ -4554,6 +4557,27 @@
      "part": "Trim",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "5": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "5": "#3F5F46"
+     }
     }
    ],
    "aliases": [
@@ -4566,18 +4590,21 @@
    "type": "building/farm/barn",
    "tags": [
     "abandoned",
+    "as-built",
     "damaged",
     "exterior",
     "farm",
+    "green",
     "hayloft",
     "livestock",
     "ruined",
     "rural",
-    "storage"
+    "storage",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2686,
+   "triangles": 3006,
    "size": [
     29.102,
     11.4,
@@ -4609,6 +4636,11 @@
    "interactions": "models/FM_Barn_Damaged_01.interactions.json",
    "paintable": [
     {
+     "part": "Walls",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
      "part": "Doors and stalls",
      "swatch": 58,
      "hex": "#7A5A44"
@@ -4619,14 +4651,35 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Walls",
-     "swatch": 64,
-     "hex": "#9A3A38"
-    },
-    {
-     "part": "Foundation",
+     "part": "Floor",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Trim",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A3A38",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "64": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "64": "#3F5F46"
+     }
     }
    ],
    "aliases": [
@@ -4712,19 +4765,23 @@
    "name": "Farmhouse",
    "type": "building/farm/farmhouse",
    "tags": [
+    "as-built",
+    "blue",
     "exterior",
     "farm",
+    "green",
     "house",
     "new",
     "porch",
     "rural",
     "siding",
     "two-storey",
-    "white"
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3926,
+   "triangles": 5302,
    "size": [
     25.424,
     10.1,
@@ -4756,9 +4813,14 @@
    "interactions": "models/FM_Farmhouse_01.interactions.json",
    "paintable": [
     {
-     "part": "Foundation and floors",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Front door",
+     "swatch": 5,
+     "hex": "#8E2F2A"
     },
     {
      "part": "Roof",
@@ -4766,9 +4828,42 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Walls",
-     "swatch": 6,
-     "hex": "#E6E2D6"
+     "part": "Floors and foundation",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Trim",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "6": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "6": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "6": "#A8BDA0"
+     }
     }
    ],
    "aliases": [
@@ -4781,18 +4876,22 @@
    "type": "building/farm/farmhouse",
    "tags": [
     "abandoned",
+    "as-built",
+    "blue",
     "damaged",
     "exterior",
     "farm",
+    "green",
     "house",
     "porch",
     "ruined",
     "rural",
-    "two-storey"
+    "two-storey",
+    "yellow"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4250,
+   "triangles": 5350,
    "size": [
     26.657,
     9.4,
@@ -4824,19 +4923,57 @@
    "interactions": "models/FM_Farmhouse_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Foundation and floors",
-     "swatch": 46,
-     "hex": "#9A9A94"
-    },
-    {
      "part": "Walls",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
     {
+     "part": "Front door",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
      "part": "Roof",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Floors and foundation",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Trim",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "93": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "93": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "93": "#A8BDA0"
+     }
     }
    ],
    "aliases": [
@@ -4921,16 +5058,19 @@
    "name": "Shed",
    "type": "building/farm/shed",
    "tags": [
+    "as-built",
+    "brown",
     "exterior",
     "farm",
     "garden",
     "new",
+    "red",
     "rural",
     "storage"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 882,
+   "triangles": 922,
    "size": [
     3.824,
     3.5,
@@ -4962,24 +5102,50 @@
    "interactions": "models/FM_Shed_01.interactions.json",
    "paintable": [
     {
-     "part": "Roof",
-     "swatch": 4,
-     "hex": "#9A5A3A"
-    },
-    {
      "part": "Walls",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Foundation",
+     "part": "Door",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Roof",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Floor",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Trim",
+     "part": "Battens",
      "swatch": 55,
      "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8B8578",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "38": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7B5A3C",
+     "swap": {
+      "38": "#7B5A3C"
+     }
     }
    ],
    "aliases": [
@@ -4992,10 +5158,13 @@
    "type": "building/farm/shed",
    "tags": [
     "abandoned",
+    "as-built",
+    "brown",
     "damaged",
     "exterior",
     "farm",
     "garden",
+    "red",
     "ruined",
     "rural",
     "storage"
@@ -5039,19 +5208,45 @@
      "hex": "#8B8578"
     },
     {
+     "part": "Door",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
      "part": "Roof",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
     {
-     "part": "Foundation",
+     "part": "Floor",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Trim",
+     "part": "Battens",
      "swatch": 55,
      "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8B8578",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "38": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7B5A3C",
+     "swap": {
+      "38": "#7B5A3C"
+     }
     }
    ],
    "aliases": [
@@ -5246,17 +5441,20 @@
    "name": "Workshop",
    "type": "building/farm/workshop",
    "tags": [
+    "as-built",
     "exterior",
     "farm",
     "garage",
+    "green",
     "metal",
     "new",
+    "red",
     "rural",
     "tools"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 996,
+   "triangles": 1268,
    "size": [
     13.024,
     5.2,
@@ -5288,14 +5486,14 @@
    "interactions": "models/FM_Workshop_01.interactions.json",
    "paintable": [
     {
-     "part": "Foundation and floor",
-     "swatch": 46,
-     "hex": "#9A9A94"
-    },
-    {
      "part": "Walls",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Front door",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     },
     {
      "part": "Roof",
@@ -5303,9 +5501,35 @@
      "hex": "#5B5F66"
     },
     {
-     "part": "Hinges and handle",
+     "part": "Floor and foundation",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Hinges and wire",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "2": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "2": "#A8BDA0"
+     }
     }
    ],
    "aliases": [
@@ -5318,18 +5542,21 @@
    "type": "building/farm/workshop",
    "tags": [
     "abandoned",
+    "as-built",
     "damaged",
     "exterior",
     "farm",
     "garage",
+    "green",
     "metal",
+    "red",
     "ruined",
     "rural",
     "tools"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1410,
+   "triangles": 1610,
    "size": [
     13.024,
     5.2,
@@ -5361,14 +5588,14 @@
    "interactions": "models/FM_Workshop_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Foundation and floor",
-     "swatch": 46,
-     "hex": "#9A9A94"
-    },
-    {
      "part": "Walls",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Front door",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     },
     {
      "part": "Roof",
@@ -5376,14 +5603,35 @@
      "hex": "#5B5F66"
     },
     {
-     "part": "Rust stains",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "part": "Floor and foundation",
+     "swatch": 46,
+     "hex": "#9A9A94"
     },
     {
-     "part": "Hinges and handle",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Rust patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "2": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "2": "#A8BDA0"
+     }
     }
    ],
    "aliases": [
@@ -5402,7 +5650,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 224,
+   "triangles": 232,
    "size": [
     1.1,
     2.1,
@@ -5521,16 +5769,19 @@
    "name": "Diner",
    "type": "building/town/diner",
    "tags": [
+    "as-built",
+    "blue",
     "cream",
     "exterior",
     "new",
     "restaurant",
     "retro",
-    "town"
+    "town",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2456,
+   "triangles": 2784,
    "size": [
     18.6,
     7.4,
@@ -5562,29 +5813,50 @@
    "interactions": "models/GB_Diner_01.interactions.json",
    "paintable": [
     {
-     "part": "Foundation and floor",
-     "swatch": 46,
-     "hex": "#9A9A94"
-    },
-    {
      "part": "Walls",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
     {
-     "part": "Roof",
+     "part": "Front door",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Roof band",
      "swatch": 90,
      "hex": "#8A3A2E"
     },
     {
-     "part": "Stainless trim",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Floor and foundation",
+     "swatch": 46,
+     "hex": "#9A9A94"
     },
     {
-     "part": "Red trim and booths",
+     "part": "Stripe and seats",
      "swatch": 13,
      "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "93": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "93": "#8FAEC4"
+     }
     }
    ],
    "aliases": [
@@ -5597,16 +5869,19 @@
    "type": "building/town/diner",
    "tags": [
     "abandoned",
+    "as-built",
+    "blue",
     "damaged",
     "exterior",
     "restaurant",
     "retro",
     "ruined",
-    "town"
+    "town",
+    "white"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 2384,
+   "interactive": true,
+   "triangles": 2956,
    "size": [
     18.98,
     7.837,
@@ -5614,36 +5889,74 @@
    ],
    "glb": "models/GB_Diner_Damaged_01.glb",
    "thumb": "thumbs/GB_Diner_Damaged_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.1985,
+      0.0,
+      3.863
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
    "clips": [],
    "variants": [
     "GB_Diner_01"
    ],
+   "interactions": "models/GB_Diner_Damaged_01.interactions.json",
    "paintable": [
-    {
-     "part": "Foundation and floor",
-     "swatch": 46,
-     "hex": "#9A9A94"
-    },
     {
      "part": "Walls",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
     {
-     "part": "Roof",
+     "part": "Front door",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Roof band",
      "swatch": 90,
      "hex": "#8A3A2E"
     },
     {
-     "part": "Stainless trim",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Floor and foundation",
+     "swatch": 46,
+     "hex": "#9A9A94"
     },
     {
-     "part": "Red trim and booths",
+     "part": "Stripe and seats",
      "swatch": 13,
      "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "93": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "93": "#8FAEC4"
+     }
     }
    ],
    "aliases": [
@@ -5664,7 +5977,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1104,
+   "triangles": 1536,
    "size": [
     7.224,
     4.3,
@@ -5740,7 +6053,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1278,
+   "triangles": 1442,
    "size": [
     8.323,
     4.3,
@@ -5806,16 +6119,19 @@
    "name": "Town house",
    "type": "building/town/house",
    "tags": [
+    "as-built",
     "brick",
     "exterior",
+    "green",
     "new",
+    "stone",
     "town",
     "two-storey",
     "urban"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1694,
+   "triangles": 2250,
    "size": [
     11.024,
     6.65,
@@ -5847,14 +6163,14 @@
    "interactions": "models/GB_TownHouse_01.interactions.json",
    "paintable": [
     {
-     "part": "Walls and chimney",
+     "part": "Walls",
      "swatch": 67,
      "hex": "#A8553F"
     },
     {
-     "part": "Foundation and floors",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "part": "Front door",
+     "swatch": 20,
+     "hex": "#2B3A55"
     },
     {
      "part": "Roof",
@@ -5862,9 +6178,35 @@
      "hex": "#5B5F66"
     },
     {
+     "part": "Floors and foundation",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
      "part": "Trim",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Stone",
+     "hex": "#8A8A85",
+     "swap": {
+      "67": "#8A8A85"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "67": "#A8BDA0"
+     }
     }
    ],
    "aliases": [
@@ -5877,16 +6219,19 @@
    "type": "building/town/house",
    "tags": [
     "abandoned",
+    "as-built",
     "damaged",
     "exterior",
+    "green",
     "ruined",
+    "stone",
     "town",
     "two-storey",
     "urban"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2126,
+   "triangles": 2542,
    "size": [
     11.997,
     6.18,
@@ -5918,14 +6263,14 @@
    "interactions": "models/GB_TownHouse_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Walls and chimney",
+     "part": "Walls",
      "swatch": 67,
      "hex": "#A8553F"
     },
     {
-     "part": "Foundation and floors",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "part": "Front door",
+     "swatch": 20,
+     "hex": "#2B3A55"
     },
     {
      "part": "Roof",
@@ -5933,9 +6278,35 @@
      "hex": "#5B5F66"
     },
     {
+     "part": "Floors and foundation",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
      "part": "Trim",
      "swatch": 93,
      "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Stone",
+     "hex": "#8A8A85",
+     "swap": {
+      "67": "#8A8A85"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "67": "#A8BDA0"
+     }
     }
    ],
    "aliases": [
@@ -5947,16 +6318,20 @@
    "name": "Mobile home",
    "type": "building/town/trailer",
    "tags": [
+    "as-built",
     "beige",
+    "blue",
     "exterior",
+    "green",
     "home",
     "new",
     "single-wide",
-    "trailer-park"
+    "trailer-park",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2108,
+   "triangles": 2484,
    "size": [
     17.7,
     3.95,
@@ -5988,24 +6363,57 @@
    "interactions": "models/GB_Trailer_01.interactions.json",
    "paintable": [
     {
-     "part": "Floor",
-     "swatch": 46,
-     "hex": "#9A9A94"
-    },
-    {
      "part": "Walls",
      "swatch": 60,
      "hex": "#D9C9A8"
     },
     {
-     "part": "Trim and skirt",
-     "swatch": 6,
-     "hex": "#E6E2D6"
+     "part": "Front door",
+     "swatch": 59,
+     "hex": "#EDEDE8"
     },
     {
-     "part": "Roof",
+     "part": "Roof and skirt",
      "swatch": 88,
      "hex": "#9EA3A6"
+    },
+    {
+     "part": "Floor",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Trim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "60": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "60": "#A8BDA0"
+     }
     }
    ],
    "aliases": [
@@ -6018,16 +6426,20 @@
    "type": "building/town/trailer",
    "tags": [
     "abandoned",
+    "as-built",
+    "blue",
     "damaged",
     "exterior",
+    "green",
     "home",
     "ruined",
     "single-wide",
-    "trailer-park"
+    "trailer-park",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2614,
+   "triangles": 2850,
    "size": [
     17.7,
     4.224,
@@ -6059,24 +6471,57 @@
    "interactions": "models/GB_Trailer_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Floor and piers",
-     "swatch": 46,
-     "hex": "#9A9A94"
-    },
-    {
      "part": "Walls",
      "swatch": 60,
      "hex": "#D9C9A8"
     },
     {
-     "part": "Roof",
+     "part": "Front door",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Roof and skirt",
      "swatch": 88,
      "hex": "#9EA3A6"
     },
     {
-     "part": "Trim and skirt",
+     "part": "Floor and piers",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Trim",
      "swatch": 93,
      "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "60": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "60": "#A8BDA0"
+     }
     }
    ],
    "aliases": [
@@ -9940,7 +10385,7 @@
    "triangles": 232,
    "size": [
     1.128,
-    0.932,
+    0.93,
     1.085
    ],
    "glb": "models/GT_ChoppingBlock_01.glb",

@@ -93,7 +93,7 @@ PLANS = {
         "windows": {(FRONT, 1.0, 0.0): "boarded", (FRONT, 7.0, 0.0): "broken", (LEFT, 2.0, 0.0): "broken", (LEFT, 5.5, 0.0): "boarded"},
         "extras": town_house_extras},
     "diner": {
-        "diner": True, "doors": {(FRONT, 7.8): "gone"},
+        "diner": True, "doors": {(FRONT, 7.8): "hanging"},
         "windows": {(FRONT, 1.0, 0.0): "boarded", (FRONT, 3.8, 0.0): "broken", (FRONT, 10.2, 0.0): "broken", (FRONT, 13.6, 0.0): "boarded",
                     (LEFT, 3.0, 0.0): "broken"},
         "extras": diner_extras},

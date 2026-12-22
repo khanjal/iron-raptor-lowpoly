@@ -436,7 +436,7 @@ def chopping_block():
     tube(p, WOOD_DARK, [(0.01, 0, 0.47), (0.12, 0, 0.66), (0.24, 0, 0.92)], [0.022, 0.018, 0.025], n=5)
     for x, y, yaw, lie in ((0.52, 0.3, 20, True), (0.68, -0.08, 80, True), (0.46, -0.38, 150, True)):
         split_log(p, WOOD_GREY, (x, y, 0.066), 0.075, 0.38, yaw=yaw, lie=lie)
-    return p
+    return grounded(p)
 
 
 # ===== fences, posts, houses for animals ========================================================================

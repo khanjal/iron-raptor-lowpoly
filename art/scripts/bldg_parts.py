@@ -72,14 +72,13 @@ def window(p, plan, side, opening, thick=THICK, trim=SLOT_TRIM):
     if state == "boarded":
         wrecks.boards(p, at, off, sill, w, h, t)
         return
-    pane = [at(off, t - 0.065, sill), at(off + w, t - 0.065, sill), at(off + w, t - 0.065, sill + h), at(off, t - 0.065, sill + h)]
-    p.poly(CLEAR_GLASS, pane, facing=out)
+    p.box(CLEAR_GLASS, at(mid, t - 0.069, sill + h / 2), size(w, 0.008, h))
     for u0, u1, z0, z1 in ((mid - 0.03, mid + 0.03, sill, sill + h), (off, mid - 0.03, sill + h * 0.53, sill + h * 0.53 + 0.06),
                            (mid + 0.03, off + w, sill + h * 0.53, sill + h * 0.53 + 0.06)):
-        p.poly(trim, [at(u0, t - 0.06, z0), at(u1, t - 0.06, z0), at(u1, t - 0.06, z1), at(u0, t - 0.06, z1)], facing=out)
+        p.box(trim, at((u0 + u1) / 2, t - 0.061, (z0 + z1) / 2), size(u1 - u0, 0.01, z1 - z0))
 
 
-def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, floor=0.15, plank=False):
+def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, floor=0.15, design=None):
     """A doorway in its frame: the front one opens (doors.swing_door), the others are closed leaves with two raised panels and a knob."""
     off, w, _, h = opening
     at, size, _ = face(plan, side)
@@ -94,7 +93,7 @@ def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, 
             doors.threshold(p, at, size, off, w, floor, thick, trim)
         return
     if side == "front":
-        doors.swing_door(p, at, size, opening, floor, thick, colour, trim, detail=SLOT_FLOOR, plank=plank, broken=state == "hanging")
+        doors.swing_door(p, at, size, opening, floor, thick, colour, trim, detail=SLOT_FLOOR, design=design, broken=state == "hanging")
         return
     p.box(colour, at(mid, t - 0.08, h / 2), size(w - 0.02, 0.06, h - 0.02))
     for z, high in ((h * 0.27, h * 0.36), (h * 0.72, h * 0.38)):
@@ -102,12 +101,13 @@ def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, 
     p.box(METAL_GALV, at(off + w * 0.86, t - 0.025, h * 0.48), size(0.07, 0.06, 0.07))
 
 
-def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR, floor=0.15):
+def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR, floor=0.15, front=None):
     """Fill every opening of a floor: a door where the sill is 0 (floor is the inside floor's height there), else a window."""
     for side, openings in sides.items():
         for opening in openings:
             if opening[2] == 0:
-                door(p, plan, side, opening, thick=thick, colour=door_colour, trim=trim, floor=floor)
+                design, colour = front if front and side == "front" else (None, door_colour)
+                door(p, plan, side, opening, thick=thick, colour=colour, trim=trim, floor=floor, design=design)
             else:
                 window(p, plan, side, opening, thick=thick, trim=trim)
 
@@ -115,7 +115,7 @@ def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR, fl
 def floors(p, plan, heights, colour=SLOT_FLOOR):
     """Slabs inside the walls, one with its top at each height, so a room seen through a window has a floor and a ceiling."""
     for z in heights:
-        p.box(colour, (0, 0, plan.z0 + z - 0.06), (plan.w - THICK / 2, plan.d - THICK / 2, 0.12))
+        p.box(colour, (0, 0, plan.z0 + z - 0.0605), (plan.w - THICK / 2, plan.d - THICK / 2, 0.117))      # its top 2 mm shy of the wall tops
 
 
 def corner_boards(p, plan, height, width=0.24, colour=SLOT_TRIM):
@@ -168,7 +168,7 @@ def porch(p, x0, x1, y_wall, depth, posts, eave_z):
     p.box(SLOT_TRIM, ((x0 + x1) / 2, y_out + 0.18, eave_z - 0.04), (x1 - x0 - 0.1, 0.12, 0.16))
 
 
-def rail(p, a, b, z=1.05, gap=0.8, base=0.2):
+def rail(p, a, b, z=1.05, gap=0.8, base=0.203):
     """A porch or landing rail from a to b (x, y): a top rail on balusters (gone when the porch has sagged)."""
     if wrecks.ACTIVE.get("porch"):
         return

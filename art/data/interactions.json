@@ -669,6 +669,22 @@
    },
    "slots": {}
   },
+  "GB_Diner_Cream_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
   "GB_Garage_White_01": {
    "parts": {
     "Door": {

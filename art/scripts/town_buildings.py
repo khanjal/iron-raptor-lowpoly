@@ -24,7 +24,7 @@ def trailer_shell(p, plan):
     sides = {"front": [(2.0, 1.0, 0, 2.06), win(5.0, 1.2), win(9.0, 1.2), win(12.0, 0.9)],
              "back": [win(2.0, 1.0), win(6.0, 1.2), win(10.0, 1.2)], "left": [win(1.0, 1.0, 1.0, 1.0)], "right": [(1.2, 0.9, 0, 2.0)]}
     walls(p, plan, 2.5, sides)
-    dress(p, plan, sides, floor=0.01)
+    dress(p, plan, sides, floor=0.01, front=("trailer", "porcelain"))
     floors(p, plan, (0.01, 2.5))
     hw, hd = plan.w / 2, plan.d / 2
     for y in (-hd - 0.13, hd + 0.13):
@@ -113,9 +113,14 @@ def rollup_door(p):
     with p.part("Door", pivot=(0.1, y, z), kind=HINGE, axis="x", limit=90.0):
         hinge_barrel(p, METAL_GALV, (-2.39, y, z), (2.59, y, z), pin, True, knuckles=9)
         hull(p, SLOT_DOOR, [(x, d, h) for x, low in ((-2.397, lows[0]), (2.597, lows[1])) for d in (-2.935, -2.875) for h in (low, z - 0.0015)])
-        for rib in (0.55, 1.0, 1.55):
-            if rib > max(lows):
-                p.box(SLOT_DOOR, (0.1, -2.94, rib), (4.9, 0.016, 0.07))
+        for joint in (0.66, 1.21, 1.76):                                   # the lines between its sections
+            if joint > max(lows):
+                p.box(METAL_DARK, (0.1, -2.9365, joint), (4.99, 0.005, 0.022))
+        for x, way in ((-2.397, -1), (2.597, 1)):                          # a roller on a stub axle at each section
+            for level in (0.3, 0.93, 1.48, 2.05):
+                if level > max(lows):
+                    p.box(METAL_GALV, (x, -2.849, level), (0.07, 0.0515, 0.03))
+                    p.cyl(RUBBER, (x + way * 0.05, -2.832, level), 0.034, 0.032, n=8, axis="x")
         for i in range(4):
             x = -1.75 + i * 1.23
             p.box(SLOT_TRIM, (x, -2.945, 2.0), (0.9, 0.024, 0.3))
@@ -124,9 +129,19 @@ def rollup_door(p):
             p.box(METAL_GALV, (0.1, -2.95, 0.6), (0.3, 0.04, 0.06))
     if wrecked:                                                            # the torn-off foot of the door, propped beside the doorway
         rod(p, SLOT_DOOR, (-3.0, -4.2, 0.12), (-2.95, -3.14, 1.7), 0.5, 0.08)
+    for x, way in ((-2.397, -1), (2.597, 1)):
+        garage_track(p, x + way * 0.085, way)
     for x in (-2.47, 2.67):
         p.box(SLOT_TRIM, (x, -3.1, 1.16), (0.18, 0.14, 2.32))
     p.box(SLOT_TRIM, (0.1, -3.11, 2.41), (5.4, 0.15, 0.2))
+
+
+def garage_track(p, x, way):
+    """The rail the rollers run beside: up the inside of the jamb, then back under the roof, braced to the side wall."""
+    p.box(METAL_GALV, (x, -2.832, 1.19), (0.016, 0.088, 2.18))
+    p.box(METAL_GALV, (x, -1.75, 2.321), (0.016, 2.26, 0.088))
+    wall = way * 3.08 + 0.0
+    p.box(METAL_GALV, ((x + wall) / 2, -0.7, 2.321), (abs(wall - x), 0.05, 0.04))
 
 
 def garage():
@@ -156,7 +171,7 @@ def town_house():
     sides = {"front": [(1.0, 1.0, 0.9, 1.2), (3.8, 1.2, 0, 2.35), (7.0, 1.0, 0.9, 1.2)], "back": [win(2.0), win(6.0)],
              "left": [win(2.0), win(5.5)], "right": [win(2.0), win(5.5)]}
     walls(p, plan, 2.8, sides)
-    dress(p, plan, sides, floor=0.25)
+    dress(p, plan, sides, floor=0.25, front=("craftsman", "navy"))
     floors(p, plan, (0.25, 2.8))
     for off in (1.0, 7.0):
         for u in (off - 0.33, off + 1.33):
@@ -250,7 +265,7 @@ def diner():
     sides = {"front": [(7.8, 1.6, 0, 2.2), win(1.0, 2.5, 0.8, 1.8), win(3.8, 3.0, 0.8, 1.8), win(10.2, 3.0, 0.8, 1.8), win(13.6, 3.0, 0.8, 1.8)],
              "back": [(3.0, 1.2, 0, 2.2), win(8.0, 1.0)], "left": [win(3.0, 1.2)], "right": [win(3.0, 1.2)]}
     walls(p, plan, 3.4, sides)
-    dress(p, plan, sides, trim=METAL_GALV, floor=0.15)
+    dress(p, plan, sides, trim=METAL_GALV, floor=0.15, front=("diner", "office_grey"))
     p.box(CONCRETE, (-0.4, -4.35, 0.075), (1.9, 0.3, 0.15))
     floors(p, plan, (0.15,))
     diner_roof(p)

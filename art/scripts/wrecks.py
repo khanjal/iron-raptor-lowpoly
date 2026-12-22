@@ -34,10 +34,9 @@ def boards(p, at, off, sill, w, h, t):
 def shards(p, at, out, off, sill, w, h, t):
     """What is left of a pane: two jagged triangles of glass still in the frame, and one glazing bar hanging."""
     face = t - 0.065
-    back = tuple(-v for v in out)
-    for depth, facing in ((face, out), (face - 0.004, back)):              # loose glass is seen from both sides
-        p.poly(CLEAR_GLASS, [at(off, depth, sill), at(off + w * 0.62, depth, sill), at(off, depth, sill + h * 0.55)], facing=facing)
-        p.poly(CLEAR_GLASS, [at(off + w, depth, sill + h), at(off + w * 0.45, depth, sill + h), at(off + w, depth, sill + h * 0.4)], facing=facing)
+    for corners in (((off, sill), (off + w * 0.62, sill), (off, sill + h * 0.55)),
+                    ((off + w, sill + h), (off + w * 0.45, sill + h), (off + w, sill + h * 0.4))):
+        hull(p, CLEAR_GLASS, [at(u, depth, z) for u, z in corners for depth in (face, face - 0.008)])
     rod(p, METAL_DARK, at(off + w * 0.5, face + 0.01, sill + h), at(off + w * 0.2, face + 0.01, sill + h * 0.35), 0.05, 0.02)
 
 

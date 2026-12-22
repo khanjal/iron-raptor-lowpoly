@@ -42,3 +42,7 @@ Footprints, openings, floor levels and heights are unchanged. Windows with a roo
 - Silo: banded tower, domed cap, ladder chute. Windmill: many-bladed wheel, red-tipped tail, braced tower.
 - Trailer: long rounded-eave box, stripe, steps, hitch. Garage: ribbed sectional door with lights.
 - Town house: steep side gable, covered stoop, shutters, chimney. Diner: stainless bands, window wall onto booths, pole sign.
+
+## Triangle limits
+
+Buildings: up to 3,200 triangles; the farmhouse: up to 5,500. Higher than the 2,500 and 3,600 used before, because a building is walked up to and into: every front door is a modelled door (panels, panes, handles on both faces), every window pane and glazing bar is a closed solid seen from both sides, and there is an interior behind it. One building is on screen far less often than a prop.
