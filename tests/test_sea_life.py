@@ -10,7 +10,9 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 TYPES = ("animals/fish/", "animals/sea/")
 MOVE = {"Swim", "Walk"}
 IDLE_ONLY = {"animals/sea/starfish"}
-LENGTH = {"animals/fish/perch": 0.25, "animals/fish/great-white": 4.5, "animals/sea/dolphin": 2.6, "animals/sea/turtle": 1.33}   # metres, nose to tail
+LENGTH = {"animals/fish/perch": 0.25, "animals/fish/trout": 0.40, "animals/fish/clownfish": 0.10, "animals/fish/blue-tang": 0.25,   # metres, nose to tail
+          "animals/fish/great-white": 4.5, "animals/fish/hammerhead": 3.0, "animals/fish/manta": 2.85, "animals/sea/dolphin": 2.6,
+          "animals/sea/orca": 7.0, "animals/sea/whale": 14.0, "animals/sea/seal": 1.75, "animals/sea/turtle": 1.33}
 ONE_SIDED = set()            # ids whose colours do not mirror left to right
 TRIANGLES = 2700
 FLOOR = 0.0005               # of the length, how far below y = 0 a key may dip

@@ -1,4 +1,4 @@
-"""The sharks: the great white. Sizes and recognisable details are in docs/assets/briefs/sea-life.md."""
+"""The sharks: the great white and the scalloped hammerhead. Sizes and recognisable details are in docs/assets/briefs/sea-life.md."""
 
 from math import pi, radians, sin
 
@@ -15,7 +15,7 @@ GREAT_WHITE = [(0, .004, -.006, .006), (.025, .024, -.022, .0264), (.06, .0456, 
 SLITS = (.197, .209, .221, .233, .245)
 SLIT = .0042
 ROOF = ((.058, -.014), (.075, -.019), (.10, -.026), (.122, -.033))
-CHIN = ((.132, -.053), (.148, -.058), (.16, -.065))   # the throat behind the mouth, just inside the lower jaw
+CHIN = ((.125, -.052), (.132, -.056), (.148, -.063), (.16, -.068))   # the throat behind the mouth, just inside the lower jaw
 
 
 # the grey's lower edge wanders: (s, degrees the edge vertex is turned towards the belly)
@@ -76,7 +76,7 @@ def _table():
     table = S.stations(GREAT_WHITE, 2.0)
     next(st for st in table if st.s == .86).p = 1.3
     next(st for st in table if st.s == .86).low = 1.3
-    cuts = [c for a in SLITS for c in (a, a + SLIT)] + [.036, .046, .052, ROOF[0][0], .08, .122, .132, .148, .16]
+    cuts = [c for a in SLITS for c in (a, a + SLIT)] + [.036, .046, .052, ROOF[0][0], .08, .122, .125, .132, .148, .16]
     full = S.refine(table, cuts)
     for st in full:
         _shape_mouth(st)
@@ -84,8 +84,8 @@ def _table():
 
 
 def _jaw(sea):
-    rows = [(.064, -.031, -.037, .016), (.072, -.031, -.042, .028), (.088, -.033, -.049, .041), (.105, -.033, -.051, .056),
-            (.125, -.028, -.055, .065), (.148, -.032, -.056, .060), (.17, -.044, -.056, .030)]
+    rows = [(.064, -.031, -.037, .016), (.072, -.031, -.042, .028), (.088, -.033, -.049, .041), (.105, -.033, -.050, .054),
+            (.125, -.028, -.052, .056), (.14, -.032, -.051, .044), (.155, -.040, -.050, .022), (.168, -.046, -.050, .006)]
     jaw = [S.Station(*r, p=2.4) for r in rows]
 
     def coat(s, band):
@@ -132,21 +132,23 @@ def _rows(sea, spec):
     return [(sea.pt(*lead), sea.pt(*trail), thick * sea.length) for lead, trail, thick in spec]
 
 
-def _mid(sea, name, spec):
+def _mid(sea, name, spec, back=BACK):
     """A blade on the midline from (lead s, lead z, trail s, trail z, thickness)."""
     rows = [((0, a, b), (0, c, d), t) for a, b, c, d, t in spec]
-    return S.blade(name, _rows(sea, rows), S.X, BACK)
+    return S.blade(name, _rows(sea, rows), S.X, back)
+
+
+SECOND = [(.705, .034, .738, .034, .006), (.722, .058, .743, .048, .003), (.738, .065, .744, .062, .001)]
+ANAL = [(.735, -.026, .770, -.028, .006), (.752, -.050, .773, -.042, .003), (.768, -.058, .774, -.055, .001)]
 
 
 def _median_fins(sea, spine):
     dorsal = [(.338, .082, .488, .088, .018), (.372, .130, .500, .115, .014), (.404, .170, .490, .142, .011),
               (.438, .200, .496, .175, .008), (.466, .216, .500, .200, .005), (.484, .220, .498, .212, .003)]
-    second = [(.705, .034, .738, .034, .006), (.722, .058, .743, .048, .003), (.738, .065, .744, .062, .001)]
-    anal = [(.735, -.026, .770, -.028, .006), (.752, -.050, .773, -.042, .003), (.768, -.058, .774, -.055, .001)]
     tail = [(.978, -.122, .983, -.119, .002), (.922, -.088, .968, -.074, .007), (.868, -.051, .945, -.022, .014),
             (.834, -.007, .925, .005, .020), (.864, .041, .948, .026, .016), (.906, .085, .970, .064, .011), (.950, .125, .990, .108, .006),
             (.996, .153, 1.004, .147, .002)]
-    for name, spec in (("dorsal", dorsal), ("dorsal2", second), ("anal", anal), ("tail", tail)):
+    for name, spec in (("dorsal", dorsal), ("dorsal2", SECOND), ("anal", ANAL), ("tail", tail)):
         sea.add(_mid(sea, name, spec), spine.skin)
 
 
@@ -157,10 +159,10 @@ def _pectoral(sea):
     return S.blade("pectoral", _rows(sea, spec), (.45, 0, 1), BACK, S.PORCELAIN, S.METAL)
 
 
-def _pelvic(sea):
+def _pelvic(sea, back=BACK):
     spec = [((.022, .595, -.052), (.022, .645, -.056), .008), ((.045, .618, -.072), (.040, .652, -.072), .004),
             ((.064, .648, -.082), (.060, .655, -.082), .0015)]
-    return S.blade("pelvic", _rows(sea, spec), (.4, 0, 1), BACK, S.PORCELAIN)
+    return S.blade("pelvic", _rows(sea, spec), (.4, 0, 1), back, S.PORCELAIN)
 
 
 def _fin_skin(sea, spine, name, tag, root, tip, bones):
@@ -199,5 +201,89 @@ def great_white(ident):
     _median_fins(sea, spine)
     S.pair(sea, _pectoral(sea), lambda tag: _fin_skin(sea, spine, f"Pectoral_{tag}", tag, (.07, .295, -.048), (.25, .45, -.115), 2))
     S.pair(sea, _pelvic(sea), lambda tag: spine.skin)
+    sea.clips = [("Swim", _swim(spine, .10, .8, 3), 48, sea_rig.FPS), ("Idle", _swim(spine, .05, .8, 2), 72, sea_rig.FPS)]
+    return sea
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Scalloped hammerhead
+# ----------------------------------------------------------------------------------------------------------------------
+HAMMER_L = 3.0
+SLIM = .88                           # of the great white's section
+BRONZE = "rock"
+HAMMER = "hammer"
+# the head behind the hammer and the belly behind it: (s, top, bot, halfwidth), rising in one slope into the back
+HEAD_ROWS = [(.045, .014, -.014, .032), (.07, .028, -.026, .046), (.115, .048, -.043, .063), (.17, .068, -.058, .075), (.23, .081, -.068, .081),
+             (.31, .091, -.078, .089), (.40, .095, -.086, .091)]
+# the hammer from the middle outwards: (half width, leading s, trailing s, thickness): a bowed front with a notch in the middle and one each side
+HAMMER_ROWS = [(0, .010, .112, .045), (.014, .004, .108, .045), (.032, .006, .100, .042), (.050, .012, .097, .039), (.062, .018, .099, .037),
+               (.076, .017, .101, .036), (.092, .022, .104, .034), (.106, .028, .107, .032), (.118, .035, .108, .031), (.128, .046, .106, .030)]
+MOUTH = (.086, .095)                 # the dark crescent under the head, at its middle
+MOUTH_FLOOR = -.033                  # the height from which the mouth's corners are drawn back
+
+
+def _hammer_coat(s, band):
+    if MOUTH[0] < s < MOUTH[1] and band >= 6:
+        return S.METAL
+    if 4 <= band <= 6 and any(a < s < a + SLIT for a in SLITS):
+        return S.METAL
+    return BRONZE if band <= 4 else S.PORCELAIN
+
+
+def _hammer_lean(s, z):
+    """The gill slits lean back; the mouth's corners trail behind its middle, so it is a crescent."""
+    if s > .16:
+        return _lean(s, z)
+    near = min(1.0, max(0.0, (s - .045) / .035), max(0.0, (.145 - s) / .03))
+    high = z - MOUTH_FLOOR              # back to nothing higher up, so only the underside moves
+    return .9 * max(0.0, min(high, .03 - high)) * near
+
+
+def _hammer_section(sea, x, lead, trail, thick):
+    """Six points: the leading edge, two on top, the trailing edge and two underneath."""
+    half, chord = thick / 2, trail - lead
+    front, back = lead + .3 * chord, lead + .65 * chord
+    top = [(lead, 0), (front, half), (back, half), (trail, .001)]
+    low = [(back, -.8 * half), (front, -.8 * half)]
+    return [sea.pt(x, s, z) for s, z in top + low]
+
+
+def _hammer(sea):
+    rows = [(-x, a, b, t) for x, a, b, t in HAMMER_ROWS[:0:-1]] + HAMMER_ROWS
+    sections = [_hammer_section(sea, *row) for row in rows]
+    return S.loft(HAMMER, sections, lambda i, j: BRONZE if j < 3 else S.PORCELAIN, on=S.BODY)
+
+
+def _hammer_table():
+    rows = [(s, top * SLIM, bot * SLIM, w * SLIM) for s, top, bot, w in GREAT_WHITE if s > .45]
+    table = S.stations(HEAD_ROWS + rows, 2.0)
+    cuts = [c for a in SLITS for c in (a, a + SLIT)] + list(MOUTH)
+    return S.refine(table, cuts)
+
+
+def _hammer_fins(sea, spine):
+    dorsal = [(.268, .066, .372, .070, .016), (.296, .128, .372, .118, .011), (.328, .176, .384, .162, .007), (.360, .206, .400, .198, .004),
+              (.394, .222, .410, .220, .0016)]
+    tail = [(.936, -.094, .944, -.092, .002), (.896, -.066, .936, -.054, .007), (.856, -.032, .924, -.016, .013),
+            (.846, .004, .912, .006, .018), (.880, .045, .945, .026, .014), (.918, .086, .962, .066, .010), (.950, .122, .962, .108, .007),
+            (.965, .140, 1.000, .126, .006), (.996, .165, 1.004, .161, .002)]
+    for name, spec in (("dorsal", dorsal), ("dorsal2", SECOND), ("anal", ANAL), ("tail", tail)):
+        sea.add(_mid(sea, name, spec, BRONZE), spine.skin)
+    spec = [((.050, .250, -.038), (.050, .340, -.050), .022), ((.092, .264, -.057), (.090, .340, -.068), .016),
+            ((.140, .298, -.074), (.130, .362, -.082), .011), ((.186, .342, -.088), (.174, .380, -.092), .007),
+            ((.218, .388, -.097), (.212, .397, -.097), .002)]
+    fin = S.blade("pectoral", _rows(sea, spec), (.45, 0, 1), BRONZE, S.PORCELAIN, S.METAL)
+    S.pair(sea, fin, lambda tag: _fin_skin(sea, spine, f"Pectoral_{tag}", tag, (.06, .29, -.045), (.216, .392, -.097), 2))
+    S.pair(sea, _pelvic(sea, BRONZE), lambda tag: spine.skin)
+
+
+def hammerhead(ident):
+    sea = S.Sea(ident, HAMMER_L)
+    spine = sea_rig.Spine(sea, [0, .2, .36, .50, .62, .72, .80, .88, .94], lambda s: 0.0)
+    head = sea_rig.rigid(spine.names[0])
+    sea.add(S.body(sea, _hammer_table(), _hammer_coat, N, _hammer_lean), spine.skin)
+    sea.add(_hammer(sea), head)
+    S.eyes(sea, HAMMER, .072, .0005, .0092, S.BLACK, S.BLACK, head)
+    _hammer_fins(sea, spine)
     sea.clips = [("Swim", _swim(spine, .10, .8, 3), 48, sea_rig.FPS), ("Idle", _swim(spine, .05, .8, 2), 72, sea_rig.FPS)]
     return sea

@@ -15,7 +15,7 @@ EDGE = .025                          # the thickness of the rim's edge
 NECK, HEAD, HEAD_SHELL = "Neck", "Head", "head"
 SKIN, SEAM, PLASTRON = S.BROWN, "linen", S.CREAM   # each area has a swatch of its own, so it can be painted apart
 RIM_COLOUR = "wood_dark"
-TAN = "horn_cream"
+UNDER_SEAM = "tan"
 
 
 def _interp(table, u):
@@ -170,7 +170,7 @@ def _cross_seam(k, j, colour, quad):
         return [(colour, [a, b, right, c, d])]
     if j == 4:
         return [(colour, [a, b, c, d, left])]
-    return [(TAN, [a, b, right, left]), (colour, [left, right, c, d])]
+    return [(UNDER_SEAM, [a, b, right, left]), (colour, [left, right, c, d])]
 
 
 def _underside(dome, left):
@@ -191,7 +191,7 @@ def _underside(dome, left):
         return [dome.point((x, u), EDGE)] + [sea.pt(v, inner[1], deep) for v in xs] + [dome.point((-x, u), EDGE)]
 
     rows = [row(p) for p in left[1:-1]]
-    colours = (PLASTRON, PLASTRON, TAN, PLASTRON, PLASTRON)
+    colours = (PLASTRON, PLASTRON, UNDER_SEAM, PLASTRON, PLASTRON)
     for k, (a, b) in enumerate(zip(rows, rows[1:])):
         for j, colour in enumerate(colours):
             faces.extend(_cross_seam(k, j, colour, (a[j], a[j + 1], b[j + 1], b[j])))

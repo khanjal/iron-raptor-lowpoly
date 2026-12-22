@@ -5,7 +5,7 @@ s running from the nose (0) to the tail (1), so y = (s - 0.5) * L. Markings are 
 """
 
 from dataclasses import dataclass, field
-from math import cos, pi, sin
+from math import acos, atan2, cos, pi, radians, sin
 
 import bmesh
 from mathutils import Vector
@@ -139,7 +139,7 @@ def hit(sh, origin, direction):
 def mirrored(sh, name):
     """The same shell on the other side (x -> -x), its winding put right."""
     verts = [V((-v.x, v.y, v.z)) for v in sh.verts]
-    return Shell(name, verts, [f[::-1] for f in sh.faces], list(sh.colours), sh.kind, sh.on, sh.skin, dict(sh.tags))
+    return Shell(name, verts, [f[:1] + f[:0:-1] for f in sh.faces], list(sh.colours), sh.kind, sh.on, sh.skin, dict(sh.tags))
 
 
 def inset(sh, index, scale, colour, shift=None):
@@ -222,6 +222,24 @@ def ring(sea, st, n, lean=None, warp=None):
     return pts
 
 
+def level_warp(n, levels, p=2.0):
+    """A warp for body() that puts the vertices of each side at chosen heights, so that a colour edge follows a smooth line. levels(s) -> n / 2 heights
+    falling from near 1 (the top) to near -1 (the bottom), 0 the axis."""
+    def warp(s, j):
+        left = j < n // 2
+        k = j if left else n - 1 - j
+        h = levels(s)[k]
+        turn = acos(_super(h, 4.0 / p)) - 2 * pi * (k + 0.5) / n
+        return turn if left else -turn
+
+    return warp
+
+
+def _handed(quad):
+    """On the right side the quad starts one corner on, so a twisted face is split along the mirror image of its twin's diagonal."""
+    return quad[1:] + quad[:1] if sum(p.x for p in quad) < -1e-9 else quad
+
+
 def band_of(j, n):
     """The band of face j of a ring: 0 the top face, n / 2 the bottom one, the same on both sides."""
     k = (j + 1) % n
@@ -246,7 +264,7 @@ def body(sea, table, coat, n, lean=None, name=BODY, kind=BODY, on="", cap=None, 
             k = (j + 1) % n
             colour = coat(s, band_of(j, n))
             if isinstance(colour, str):
-                faces.append((colour, [a[j], a[k], b[k], b[j]]))
+                faces.append((colour, _handed([a[j], a[k], b[k], b[j]])))
             else:
                 top, low = (j, k) if (j + 1) % n <= n // 2 else (k, j)
                 faces.extend(_slanted(colour, a[top], a[low], b[top], b[low]))
@@ -258,9 +276,51 @@ def body(sea, table, coat, n, lean=None, name=BODY, kind=BODY, on="", cap=None, 
 # ----------------------------------------------------------------------------------------------------------------------
 # Fins and eyes
 # ----------------------------------------------------------------------------------------------------------------------
+def loft(name, sections, colour, on=BODY, kind=BODY):
+    """A closed loft through rings of equally many points, capped at both ends. colour(i, j) paints the face after point j of the stretch after ring i
+    (i = -1 and len(sections) - 1 are the caps, j 0)."""
+    faces = [(colour(-1, 0), sections[0]), (colour(len(sections) - 1, 0), sections[-1])]
+    for i, (a, b) in enumerate(zip(sections, sections[1:])):
+        for j in range(len(a)):
+            k = (j + 1) % len(a)
+            faces.append((colour(i, j), _handed([a[j], a[k], b[k], b[j]])))
+    return make_shell(name, faces, kind, on)
+
+
+def spot(sh, index, colour, size, axes=(Y, Z), at_=(0.5, 0.5)):
+    """Cut an eight-sided patch into the four-cornered face `index`, without height. size = (along, across) half widths and at_ the centre, as shares
+    of the face along the two axes. The corners are told apart by the axes, so mirrored faces get mirrored patches."""
+    face = sh.faces[index]
+    pts = [sh.verts[i] for i in face]
+    order = sorted(range(4), key=lambda k: pts[k].dot(axes[0]))
+    place = {}
+    for u, pair_ in enumerate((order[:2], order[2:])):
+        for v, k in enumerate(sorted(pair_, key=lambda k: pts[k].dot(axes[1]))):
+            place[k] = (u, v)
+    grid = {uv: pts[k] for k, uv in place.items()}
+    angles = [atan2(place[k][1] - 0.5, place[k][0] - 0.5) for k in range(4)]
+    sense = 1 if sin(angles[1] - angles[0]) > 0 else -1
+
+    def point(a):
+        u, v = at_[0] + size[0] * cos(a), at_[1] + size[1] * sin(a)
+        return grid[0, 0].lerp(grid[1, 0], u).lerp(grid[0, 1].lerp(grid[1, 1], u), v)
+
+    first = len(sh.verts)
+    sh.verts.extend(point(angles[k] + sense * radians(t)) for k in range(4) for t in (-22.5, 22.5))
+    rim = sh.colours[index]
+    for k in range(4):
+        a, b = face[k], face[(k + 1) % 4]
+        near, far, after = first + 2 * k, first + 2 * k + 1, first + 2 * ((k + 1) % 4)
+        sh.faces.extend(([a, b, after, far], [a, far, near]))
+        sh.colours.extend((rim, rim))
+    sh.faces[index] = list(range(first, first + 8))
+    sh.colours[index] = colour
+
+
 def fan(name, base, edge, thick, rows, normal, rim=0.62, on=BODY):
     """A membrane fin from a base polyline (sunk in the body) to an edge polyline with as many points: two sides `thick` apart at the base that meet at the
-    edge. rows: (inner colour, rim colour), split by a middle line at the share `rim` of the way out."""
+    edge. rows: (inner colour, rim colour), or one such pair per segment, split by a middle line at the share `rim` of the way out."""
+    per = rows if isinstance(rows[0], tuple) else [rows] * (len(base) - 1)
     off = V(normal).normalized() * (thick / 2)
     mid = [b.lerp(e, rim) for b, e in zip(base, edge)]
     sides = []
@@ -269,13 +329,13 @@ def fan(name, base, edge, thick, rows, normal, rim=0.62, on=BODY):
     faces = []
     for low, high in sides:
         for i in range(len(base) - 1):
-            faces.append((rows[0], [low[i], low[i + 1], high[i + 1], high[i]]))
-            faces.append((rows[1], [high[i], high[i + 1], edge[i + 1], edge[i]]))
+            faces.append((per[i][0], [low[i], low[i + 1], high[i + 1], high[i]]))
+            faces.append((per[i][1], [high[i], high[i + 1], edge[i + 1], edge[i]]))
     (a_base, a_mid), (b_base, b_mid) = sides
     for i in range(len(base) - 1):
-        faces.append((rows[0], [a_base[i], a_base[i + 1], b_base[i + 1], b_base[i]]))
-    for i in (0, len(base) - 1):
-        faces.append((rows[0], [a_base[i], a_mid[i], edge[i], b_mid[i], b_base[i]]))
+        faces.append((per[i][0], [a_base[i], a_base[i + 1], b_base[i + 1], b_base[i]]))
+    for i, end in ((0, per[0]), (len(base) - 1, per[-1])):
+        faces.append((end[0], [a_base[i], a_mid[i], edge[i], b_mid[i], b_base[i]]))
     return make_shell(name, faces, FIN, on)
 
 
@@ -356,11 +416,12 @@ def eyes(sea, host, s, z, r, iris, pupil, skin, rim=None):
     sea.add(mirrored(left, "eye_R"), skin)
 
 
-def strip(name, hosts, path, width, colour):
+def strip(name, hosts, path, width, colour, steps=3):
     """A thin ridge lying on the side (+X) of the hosts along the path of points: a line in the skin (a mouth). path points are (y, z) in metres."""
     sections = []
     reach = width * 40
-    for y, z in path:
+    fine = [(a[0] + (b[0] - a[0]) * i / steps, a[1] + (b[1] - a[1]) * i / steps) for a, b in zip(path, path[1:]) for i in range(steps)]
+    for y, z in fine + [path[-1]]:
         sec = []
         for dz, lift in ((width / 2, -0.25), (0.0, 0.2), (-width / 2, -0.25)):
             sec.append(_onto(hosts, V((reach / 2, y, z + dz)), X, reach) + X * (width * lift))

@@ -28,7 +28,7 @@ def rigid(bone):
     return lambda co: {bone: 1.0}
 
 
-def _between(centres, names, value):
+def between(centres, names, value):
     """Weights of the two entries whose centres lie round value, linear."""
     i = bisect_right(centres, value)
     if i == 0:
@@ -54,7 +54,7 @@ class Spine:
             parent = name
 
     def skin(self, co):
-        return _between(self.centres, self.names, co.y)
+        return between(self.centres, self.names, co.y)
 
     def bone_at(self, s):
         return self.names[max(0, bisect_right(self.ss, s) - 1)]
@@ -73,7 +73,7 @@ def limb(sea, name, points, parent, base_skin):
     def skin(co):
         u = (co - points[0]).dot(span) / span.length_squared
         if u >= ROOT_BLEND:
-            return _between(centres, names, u)
+            return between(centres, names, u)
         k = max(0.0, u / ROOT_BLEND)
         out = {b: w * (1.0 - k) for b, w in base_skin(co).items()}
         out[names[0]] = out.get(names[0], 0.0) + k

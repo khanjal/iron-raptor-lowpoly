@@ -122,7 +122,7 @@ def _fin_skin(sea, spine, tag):
     return sea_rig.limb(sea, f"Flipper_{tag}", [root, root.lerp(tip, .5), tip], spine.bone_at(.265), spine.skin)
 
 
-def _swim(spine, amp, pitch, waves):
+def swim(spine, amp, pitch, waves):
     def pose(p, t):
         sea_rig.wave(p, t, spine, "z", sea_rig.envelope(amp * spine.sea.length), waves)
         p.turn(spine.names[-1], (1, 0, 0), -pitch * cos(2 * pi * t - 2 * pi * waves * .95))
@@ -144,5 +144,5 @@ def dolphin(ident):
     sea.add(_dorsal(sea), spine.skin)
     sea.add(_flukes(sea), spine.skin)
     S.pair(sea, _flipper(sea), lambda tag: _fin_skin(sea, spine, tag))
-    sea.clips = [("Swim", _swim(spine, .09, 14, .7), 30, sea_rig.FPS), ("Idle", _swim(spine, .03, 5, .7), 60, sea_rig.FPS)]
+    sea.clips = [("Swim", swim(spine, .09, 14, .7), 30, sea_rig.FPS), ("Idle", swim(spine, .03, 5, .7), 60, sea_rig.FPS)]
     return sea
