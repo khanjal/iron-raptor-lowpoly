@@ -9,7 +9,7 @@
    "kind": "light",
    "position": [
     0.0,
-    -0.105,
+    -0.112,
     0.4975
    ],
    "colour": "cool",
@@ -23,7 +23,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.0165,
+    0.0116,
     0.4975
    ],
    "event": "tv",
@@ -35,7 +35,7 @@
    "kind": "switch",
    "position": [
     0.64,
-    -0.105,
+    -0.112,
     0.0498
    ],
    "controls": [
