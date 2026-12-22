@@ -78,6 +78,10 @@ class ModelInView(unittest.TestCase):
         self.assertRegex(self.rule(".stage"), r"flex:\s*none")
         self.assertRegex(self.rule(".stage"), r"max-height:\s*\d+vh")
 
+    def test_a_new_model_takes_the_even_light_note_away(self):
+        render = re.search(r"\n  render\(.*?\n  }\n", (SITE / "panel.js").read_text(encoding="utf-8"), flags=re.S)[0]
+        self.assertIn("this.syncEven();", render)
+
 
 if __name__ == "__main__":
     unittest.main()

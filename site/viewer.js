@@ -213,6 +213,7 @@ export class Viewer {
     this.scene.add(root);
     this._materials(root, asset);
     this._swatches(root);
+    root.traverse((o) => { if (o.isSkinnedMesh) o.frustumCulled = false; }); // three.js measures a skinned mesh once, a clip can move it out of that
     this.listed = new Set((asset.paintable || []).flatMap((p) => [p.swatch, ...(p.with || [])]));
     this._parts(root, asset);
     this._options(root, asset);
@@ -244,6 +245,7 @@ export class Viewer {
       const textures = new Set(); // the originals too: a painted or faded material has copies in their place
       this.root.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
+        if (o.isSkinnedMesh) o.skeleton.dispose(); // its bone texture
         const mats = Array.isArray(o.material) ? o.material : [o.material].filter(Boolean);
         for (const m of mats) {
           if (seen.has(m)) continue;
@@ -496,6 +498,8 @@ export class Viewer {
     const r = this.canvas.getBoundingClientRect();
     this.pointer.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     this.ray.setFromCamera(this.pointer, this.camera);
+    // three.js keeps the bounds a skinned mesh had when it was first measured and skips a ray outside them: measure it as it is posed now.
+    this.root.traverse((o) => { if (o.isSkinnedMesh) o.boundingBox = o.boundingSphere = null; });
     let through = null;
     for (const h of this.ray.intersectObject(this.root, true)) {
       if (!this._shown(h.object)) continue;
@@ -552,7 +556,7 @@ export class Viewer {
     for (const clip of gltf.animations) this.actions[clip.name] = this.mixer.clipAction(clip);
     const first = this.actions.Idle ? 'Idle' : gltf.animations[0].name;
     this.setClip(first, 0);
-    this.mixer.timeScale = this.speed;
+    this.mixer.timeScale = this.playing ? this.speed : 0; // still paused after another model
   }
 
   setClip(name, fade = 0.25) {
@@ -573,11 +577,11 @@ export class Viewer {
     const radius = Math.max(0.004, 0.5 * Math.hypot(w, h, d));
     // A static model is framed on its real bounds. A skinned one is posed by its rig, so three.js's box for it is not the model's: use the manifest's size,
     // with the rig's origin (the middle of the feet) on the floor, raised by the gap under a hovering one.
-    const box = new THREE.Box3().setFromObject(this.root);
+    const box = asset.rigged ? new THREE.Box3() : new THREE.Box3().setFromObject(this.root);
     const centre = asset.rigged || box.isEmpty() ? new THREE.Vector3(0, h / 2 + this._hoverGap(), 0) : box.getCenter(new THREE.Vector3());
     this.controls.minDistance = radius * 0.35;
     this.controls.maxDistance = radius * 10;
-    this._home = { size: asset.size, radius, target: centre.clone(), pos: new THREE.Vector3(), dist: 0 };
+    this._home = { size: this._reach(asset.size, centre), radius, target: centre.clone(), pos: new THREE.Vector3(), dist: 0 };
     this._placeHome();
     this.camera.near = Math.max(0.0005, this._home.dist / 200);
     this.camera.far = this._home.dist * 40;
@@ -593,6 +597,37 @@ export class Viewer {
     const dir = new THREE.Vector3(0.7, 0.42, 1).normalize(); // the front faces +Z: look at it from the front, a little to the right and above
     home.dist = Math.max(round, fitDistance(home.size, dir.toArray(), tan * this.free, tan * this.camera.aspect)) * 1.05;
     home.pos.copy(home.target).addScaledVector(dir, home.dist);
+  }
+
+  // The model's size with room for what its clips do: a swimming walrus trails its flippers behind the middle of its rig. A few moments of every clip are
+  // measured, on every fourth vertex; the first clip plays from its start again afterwards.
+  _reach([w, h, d], centre) {
+    if (!this.mixer) return [w, h, d];
+    const p = new THREE.Vector3();
+    let out = Math.hypot(w, d) / 2, up = h / 2;
+    const measure = (o) => {
+      const count = o.isMesh ? o.geometry.attributes.position.count : 0;
+      for (let i = 0; i < count; i += 4) {
+        o.getVertexPosition(i, p).applyMatrix4(o.matrixWorld).sub(centre);
+        out = Math.max(out, Math.hypot(p.x, p.z));
+        up = Math.max(up, Math.abs(p.y));
+      }
+    };
+    for (const action of Object.values(this.actions)) {
+      this.mixer.stopAllAction();
+      action.reset().play();
+      for (let i = 0; i < 6; i++) {
+        action.time = (action.getClip().duration * i) / 6;
+        this.mixer.update(0);
+        this.root.updateMatrixWorld(true);
+        this.root.traverse(measure);
+      }
+    }
+    this.mixer.stopAllAction();
+    this.setClip(this.clip, 0);
+    this.mixer.update(0);
+    this.root.updateMatrixWorld(true);
+    return [2 * out, 2 * up, 0];
   }
 
   // How far a hovering rigged model's lowest point is above the floor at rest (0 for one that stands: a few centimetres do not count).
@@ -625,7 +660,7 @@ export class Viewer {
     g.fillStyle = grad;
     g.fillRect(0, 0, 128, 128);
     const tex = new THREE.CanvasTexture(c);
-    const box = new THREE.Box3().setFromObject(this.root);
+    const box = asset.rigged ? new THREE.Box3() : new THREE.Box3().setFromObject(this.root);
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
     mesh.rotation.x = -Math.PI / 2;
     const span = Math.max(w, d, 0.01) * 1.5;

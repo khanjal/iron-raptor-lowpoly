@@ -186,6 +186,7 @@ export class Panel {
     this.syncVisible();
     this.syncVariation();
     this.syncLights();
+    this.syncEven(); // no color is open yet: the last model's note goes
     this.start = {
       chosen: [...this.chosen], theme: this.theme, open: new Set(v.partStates().filter((p) => p.open).map((p) => p.role)),
       clip: v.clip, speed: v.speed, playing: v.playing, lights: v.lightsOn,
