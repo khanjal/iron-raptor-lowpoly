@@ -9,8 +9,8 @@ ASSETS_SHIP = {
     aid: {"name": name, "type": f"sci-fi/trophy/{kind}", "tags": f"{_TROPHY} {tags}", "group": "sf-trophy-hat" if kind == "tinfoil-hat" else None}
     for aid, name, kind, tags in (
         ("SF_TrophyCow_01", "Abducted cow trophy", "cow", "cow tractor beam abduction animal"),
-        ("SF_TrophyHat_01", "Tinfoil hat trophy", "tinfoil-hat", "tinfoil foil hat stand"),
-        ("SF_TrophyHat_02", "Tinfoil hat trophy with antennae", "tinfoil-hat", "tinfoil foil hat stand antennae aerial"),
+        ("SF_TrophyHat_01", "Tinfoil hat trophy with glasses", "tinfoil-hat", "tinfoil foil hat bust glasses aerial"),
+        ("SF_TrophyHat_02", "Tinfoil hat trophy with aerials", "tinfoil-hat", "tinfoil foil hat bust antennae aerial"),
         ("SF_TrophyCorn_01", "Golden corn trophy", "golden-corn", "corn maize cob crop circle farm"),
     )
 }

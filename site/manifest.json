@@ -153102,13 +153102,16 @@
   },
   {
    "id": "SF_TrophyHat_01",
-   "name": "Tinfoil hat trophy",
+   "name": "Tinfoil hat trophy with glasses",
    "type": "sci-fi/trophy/tinfoil-hat",
    "tags": [
+    "aerial",
     "alien",
     "award",
     "bronze",
+    "bust",
     "foil",
+    "glasses",
     "gold",
     "hat",
     "interior",
@@ -153117,17 +153120,16 @@
     "sci-fi",
     "ship",
     "silver",
-    "stand",
     "tinfoil",
     "trophy"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 674,
+   "triangles": 1096,
    "size": [
-    0.173,
-    0.298,
-    0.182
+    0.176,
+    0.304,
+    0.163
    ],
    "glb": "models/SF_TrophyHat_01.glb",
    "thumb": "thumbs/SF_TrophyHat_01.png",
@@ -153174,7 +153176,7 @@
   },
   {
    "id": "SF_TrophyHat_02",
-   "name": "Tinfoil hat trophy with antennae",
+   "name": "Tinfoil hat trophy with aerials",
    "type": "sci-fi/trophy/tinfoil-hat",
    "tags": [
     "aerial",
@@ -153182,6 +153184,7 @@
     "antennae",
     "award",
     "bronze",
+    "bust",
     "foil",
     "gold",
     "hat",
@@ -153191,17 +153194,16 @@
     "sci-fi",
     "ship",
     "silver",
-    "stand",
     "tinfoil",
     "trophy"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 762,
+   "triangles": 960,
    "size": [
-    0.173,
-    0.346,
-    0.182
+    0.181,
+    0.329,
+    0.16
    ],
    "glb": "models/SF_TrophyHat_02.glb",
    "thumb": "thumbs/SF_TrophyHat_02.png",
