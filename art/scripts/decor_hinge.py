@@ -77,11 +77,11 @@ def first_aid():
         for z in (zc - 0.045, zc + 0.045):
             p.box(GALV, (0.108, -0.048, z), (0.026, 0.008, 0.030))
         _knuckles(p, place, (-0.050, 0.050), door, 1)
-    p.slot("Inside", (0.0, 0.012, zc - 0.060), (0.22, 0.045, 0.13))
+    p.slot("Inside", (0.0, 0.012, zc - high / 2 + 0.008), (0.22, 0.045, 0.13))
     return p
 
 
-def _suitcase_half(p, place, front):
+def _suitcase_half(p, front):
     """The straps and corner guards of one half: front = -1 for the swinging front, 1 for the back."""
     z0, z1, wide = 0.006, 0.500, 0.592
     zc, r = (z0 + z1) / 2, 0.060
@@ -107,7 +107,7 @@ def suitcase():
     body, door = _sectors(100)
     _hollow(p, case, place, [(-deep, high - 0.030, wide - 0.015, 0.050, 0.0), (-deep + 0.016, high, wide, 0.060, 0.0), (0.0, high, wide, 0.060, 0.0),
                              (0.0, high, wide, 0.060, wall), (-deep + wall, high, wide, 0.060, wall)])
-    _suitcase_half(p, place, 1)
+    _suitcase_half(p, 1)
     for sx in (-1, 1):
         p.box(GALV, (sx * 0.072, 0.030, 0.508), (0.030, 0.044, 0.018))
     handle = [(-0.070, 0.030, 0.510), (-0.058, 0.030, 0.545), (-0.034, 0.030, 0.555), (0.034, 0.030, 0.555), (0.058, 0.030, 0.545), (0.070, 0.030, 0.510)]
@@ -116,14 +116,14 @@ def suitcase():
     with p.part("Lid", pivot=(-wide / 2, 0.0, zc), kind="hinge", axis="z", limit=-100):
         _hollow(p, case, place, [(deep - wall, high, wide, 0.060, wall), (0.0, high, wide, 0.060, wall), (0.0, high, wide, 0.060, 0.0),
                                  (deep - 0.016, high, wide, 0.060, 0.0), (deep, high - 0.030, wide - 0.015, 0.050, 0.0)])
-        _suitcase_half(p, place, -1)
+        _suitcase_half(p, -1)
         for sx in (-1, 1):
             p.box(GALV, (sx * 0.150, -0.1170, 0.385), (0.060, 0.008, 0.040))
             p.box(STRAP, (sx * 0.150, -0.1215, 0.385), (0.026, 0.004, 0.018))
         prism(p, "label_red", star(0.040, 0.175, 0.052, 0.048, 8), -0.1110, -0.105)
         prism(p, SHADE, star(0.040, 0.175, 0.028, 0.014, 5, pi / 2), -0.1125, -0.108)
         _knuckles(p, place, (-0.140, 0.140), door, 1, length=0.090)
-    p.slot("Inside", (0.0, 0.050, 0.030), (0.52, 0.08, 0.40))
+    p.slot("Inside", (0.0, 0.050, 0.020), (0.52, 0.08, 0.40))
     return p
 
 
@@ -148,7 +148,7 @@ def lunchbox():
         for x in (-0.070, 0.070):
             p.box(METAL, (x, -0.0550, high - 0.002), (0.024, 0.010, 0.038))
         _knuckles(p, place, (-0.072, 0.072), lid, 1, length=0.048)
-    p.slot("Inside", (0.0, 0.0, 0.010), (0.22, 0.08, 0.12))
+    p.slot("Inside", (0.0, 0.0, 0.008), (0.22, 0.08, 0.12))
     return p
 
 
@@ -183,5 +183,5 @@ def picnic_basket():
             _hollow(p, WOOD_DARK, place, [(0.0, 0.328, 0.222, 0.050, 0.0), (0.020, 0.328, 0.222, 0.050, 0.0),
                                           (0.028, 0.328, 0.222, 0.050, 0.008)])
             _knuckles(p, place, (-0.080, 0.080), flap, 1, length=0.048, radius=0.012)
-    p.slot("Inside", (0.0, 0.0, 0.020), (0.36, 0.22, 0.16))
+    p.slot("Inside", (0.0, 0.0, 0.014), (0.36, 0.22, 0.16))
     return p

@@ -54,6 +54,8 @@ def toy_truck():
         for y in (-0.064, 0.078):
             p.cyl(RUBBER, (s * 0.053, y, 0.030), 0.030, 0.024, n=10, axis="x")
             p.cyl(YELLOW, (s * 0.066, y, 0.030), 0.013, 0.004, n=8, axis="x")
+    for y in (-0.064, 0.078):
+        p.cyl("metal_dark", (0, y, 0.030), 0.006, 0.104, n=8, axis="x")          # the axle: through the chassis, into both wheels
     p.box(YELLOW, (0, -0.105, 0.044), (0.104, 0.012, 0.014))
     p.box("metal_dark", (0, 0.058, 0.0525), (0.050, 0.096, 0.020))
     tray = [

@@ -459,6 +459,11 @@ def phone():
     post(p, "black", (-0.076, -0.076, 0.078), (-0.076, -0.076, 0.108), 0.029, 0.023, n=10)
     post(p, "black", (-0.076, 0.072, 0.078), (-0.076, 0.072, 0.108), 0.029, 0.023, n=10)
     tube(p, "black", [(-0.076, -0.076, 0.102), (-0.076, -0.040, 0.122), (-0.076, 0.036, 0.122), (-0.076, 0.072, 0.102)], 0.013, n=6)
+    way = ((-0.082, -0.099, 0.096), (-0.132, -0.088, 0.052), (-0.115, -0.050, 0.018))     # the coiled cord: handset, clear of the edge, side of the base
+    coil = [way[0]]
+    for a, b in zip(way, way[1:]):
+        coil += [tuple(x + (y - x) * k / 6 + (0.005 if i == 2 and k % 2 else 0.0) for i, (x, y) in enumerate(zip(a, b))) for k in range(1, 7)]
+    tube(p, "black", coil, 0.004, n=4)
     return p
 
 

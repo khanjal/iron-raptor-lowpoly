@@ -262,7 +262,8 @@
   "$main": "Cloth"
  },
  "GH_Curtains_Open_01": {
-  "$main": "Cloth"
+  "$main": "Cloth",
+  "wood_dark": "Rod and brackets"
  },
  "GH_Cushion_01": {
   "$main": "Cover",
@@ -865,7 +866,7 @@
  },
  "GH_Pot_01": {
   "$main": "Pot",
-  "metal_dark": "Lid and rim",
+  "metal_galv": "Lid and rim",
   "black": "Handle"
  },
  "GH_Blanket_01": {
@@ -947,9 +948,7 @@
  },
  "GD_OpenBook_01": {
   "$main": "Cover",
-  "paper": "Pages",
-  "tile_blue": "Picture",
-  "metal_dark": "Print"
+  "paper": "Pages"
  },
  "GD_Newspaper_01": {
   "$main": "Sheets",
@@ -1042,11 +1041,11 @@
   "fabric_grey": "Tape"
  },
  "GD_PottedPlant_01": {
-  "$main": "Leaves",
-  "grass": "Young leaves",
-  "terracotta": "Pot",
-  "dirt": "Soil",
-  "pine": "Dark leaves"
+  "$main": "Pot",
+  "paint_yellow": "Leaf edges",
+  "pine": "Dark leaves",
+  "plant_green": "Leaves",
+  "dirt": "Soil"
  },
  "GD_Cactus_01": {
   "$main": "Stem and arms",
@@ -1083,7 +1082,8 @@
  "GD_BootsPair_01": {
   "$main": "Leather",
   "rubber": "Soles",
-  "fabric_brown": "Cuffs"
+  "fabric_brown": "Cuffs",
+  "tan": "Lining"
  },
  "GD_Broom_01": {
   "$main": "Bristles",
@@ -1128,8 +1128,7 @@
   "$main": "Basket",
   "wood_dark": "Bands and slats",
   "fabric_blue": "Blue jeans",
-  "linen": "Sheet",
-  "cloth_red": "Red shirt"
+  "linen": "Sheet"
  },
  "GD_Lunchbox_01": {
   "$main": "Box",

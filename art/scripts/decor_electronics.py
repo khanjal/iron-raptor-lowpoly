@@ -214,7 +214,8 @@ def landline_phone():
     for y in (-0.074, 0.066):
         p.box(BLACK, (-0.075, y, 0.064), (0.050, 0.040, 0.030))
     _handset(p, BLACK, -0.075, -0.004, 0.076, 0.160, along="y", size=1.05)
-    _cord(p, BLACK, (-0.096, -0.096, 0.076), (-0.020, -0.118, 0.006), turns=12)
+    _cord(p, BLACK, (-0.082, -0.102, 0.088), (-0.136, -0.090, 0.046), turns=6)         # out of the handset, clear of the edge,
+    _cord(p, BLACK, (-0.136, -0.090, 0.046), (-0.119, -0.052, 0.018), turns=6)         # and into the side of the base
     return p
 
 

@@ -1,7 +1,7 @@
 """Shapes and colour names shared by the decor pieces (decor*.py, and the decor in household.py, home_styles.py and office.py),
 and the registry decor.py builds from. Coordinates are Blender's: the front faces -Y."""
 
-from math import cos, pi, radians, sin
+from math import atan2, cos, pi, radians, sin
 
 from mathutils import Euler, Vector
 
@@ -73,17 +73,29 @@ def blob(p, colour, centre, radii, n=8, rings=3, rot=(0, 0, 0)):
 
 
 def tube(p, colour, path, radii, n=5, cap=True):
-    """A round bar along a path of points; radii is one number or one per point."""
+    """A round bar along a path of points; radii is one number or one per point. The cross-section is carried along the path, so it never flips;
+    a path that ends where it began is closed, its twist shared out so the two ends meet."""
     pts = [Vector(v) for v in path]
     if not isinstance(radii, (list, tuple)):
         radii = [radii] * len(pts)
+    closed = len(pts) > 2 and (pts[0] - pts[-1]).length < 1e-6
+    ways = []
+    for i in range(len(pts)):
+        before = pts[i - 1 if i else (-2 if closed else 0)]
+        after = pts[i + 1] if i + 1 < len(pts) else pts[1 if closed else -1]
+        ways.append((after - before).normalized())
+    u = ways[0].orthogonal() if abs(ways[0].y) > 0.99 else ways[0].cross(Vector((0, 1, 0)))
+    across = []
+    for d in ways:
+        u = u - d * u.dot(d)
+        u = (u if u.length > 1e-6 else d.orthogonal()).normalized()
+        across.append(u)
+    twist = atan2(across[-1].cross(across[0]).dot(ways[0]), across[-1].dot(across[0])) if closed else 0.0
     loops = []
-    for i, pt in enumerate(pts):
-        d = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        side = d.orthogonal() if abs(d.y) > 0.99 else d.cross(Vector((0, 1, 0)))
-        u = side.normalized()
+    for i, (pt, d, u) in enumerate(zip(pts, ways, across)):
         v = d.cross(u)
-        loops.append([pt + (u * cos(2 * pi * k / n) + v * sin(2 * pi * k / n)) * radii[i] for k in range(n)])
+        turn = twist * i / (len(pts) - 1)
+        loops.append([pt + (u * cos(turn + 2 * pi * k / n) + v * sin(turn + 2 * pi * k / n)) * radii[i] for k in range(n)])
     p.loft_rings(colour, loops, cap=cap)
 
 

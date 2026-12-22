@@ -490,7 +490,7 @@ def clock_retro():
         side = Vector((-d.y, d.x))
         pts = [d * 0.100 + side * 0.007, d * 0.100 - side * 0.007, d * (reach - 0.060) - side * wide,
                d * reach, d * (reach - 0.060) + side * wide]
-        prism(p, YELLOW, [(v.x, v.y) for v in pts], -0.008, 0.008)
+        prism(p, YELLOW, [(v.x, v.y) for v in pts], -0.011, 0.011)
     def disc(colour, rings):
         p.loft_rings(colour, [common.ring_y(y, 0, 0, r, r, n=16, p=2.0) for y, r in rings])
 
@@ -506,6 +506,10 @@ def clock_retro():
         mid = length / 2 - 0.006
         p.box(colour, (mid * cos(a), y, mid * sin(a)), (length, 0.003, width), rot=(0, -deg, 0))
     p.cyl(COPPER, (0, -0.0270, 0), 0.012, 0.006, n=8, axis="y")
+    disc_y = ((-0.020, 0.108), (-0.034, 0.105), (-0.034, 0.101), (-0.020, 0.101))
+    rim = [common.ring_y(y, 0, 0, r, r, n=16, p=2.0) for y, r in disc_y]
+    p.loft_rings(COPPER, rim + rim[:1], cap=False)                                    # the bezel that holds the glass clear of the hands
+    p.poly("clear_glass", common.ring_y(-0.0325, 0, 0, 0.1002, 0.1002, n=16, p=2.0), facing=(0, -1, 0))
     return p
 
 

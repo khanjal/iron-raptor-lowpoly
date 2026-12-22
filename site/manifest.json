@@ -5987,11 +5987,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 512,
+   "triangles": 688,
    "size": [
-    0.315,
+    0.316,
     0.296,
-    0.25
+    0.263
    ],
    "glb": "models/GD_BootsPair_01.glb",
    "thumb": "thumbs/GD_BootsPair_01.png",
@@ -6003,6 +6003,11 @@
      "part": "Leather",
      "swatch": 1,
      "hex": "#6B4A2E"
+    },
+    {
+     "part": "Lining",
+     "swatch": 35,
+     "hex": "#C49A5E"
     },
     {
      "part": "Soles",
@@ -6075,11 +6080,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 1264,
    "size": [
-    1.051,
-    0.95,
-    0.256
+    1.091,
+    1.006,
+    0.135
    ],
    "glb": "models/GD_CoatHooks_01.glb",
    "thumb": "thumbs/GD_CoatHooks_01.png",
@@ -6103,14 +6108,14 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Scarf",
-     "swatch": 57,
-     "hex": "#C9A43A"
-    },
-    {
      "part": "Hat",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Scarf",
+     "swatch": 57,
+     "hex": "#C9A43A"
     }
    ]
   },
@@ -6399,11 +6404,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 624,
+   "triangles": 772,
    "size": [
     0.542,
-    0.598,
-    0.431
+    0.549,
+    0.44
    ],
    "glb": "models/GD_LaundryBasket_01.glb",
    "thumb": "thumbs/GD_LaundryBasket_01.png",
@@ -6422,19 +6427,14 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Blue jeans",
-     "swatch": 63,
-     "hex": "#56708F"
-    },
-    {
      "part": "Sheet",
      "swatch": 62,
      "hex": "#E6DFCF"
     },
     {
-     "part": "Red shirt",
-     "swatch": 13,
-     "hex": "#B8443B"
+     "part": "Blue jeans",
+     "swatch": 63,
+     "hex": "#56708F"
     }
    ]
   },
@@ -6509,11 +6509,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 618,
+   "triangles": 698,
    "size": [
-    0.4,
+    0.416,
     1.342,
-    0.412
+    0.416
    ],
    "glb": "models/GD_MopBucket_01.glb",
    "thumb": "thumbs/GD_MopBucket_01.png",
@@ -6799,8 +6799,8 @@
    "interactive": false,
    "triangles": 452,
    "size": [
-    0.307,
-    0.916,
+    0.306,
+    0.915,
     0.24
    ],
    "glb": "models/GD_UmbrellaStand_01.glb",
@@ -7011,11 +7011,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 424,
+   "triangles": 428,
    "size": [
-    0.244,
+    0.261,
     0.134,
-    0.239
+    0.236
    ],
    "glb": "models/GE_LandlinePhone_01.glb",
    "thumb": "thumbs/GE_LandlinePhone_01.png",
@@ -7211,9 +7211,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 404,
+   "triangles": 504,
    "size": [
-    0.236,
+    0.253,
     0.148,
     0.22
    ],
@@ -7559,9 +7559,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 484,
+   "triangles": 448,
    "size": [
-    0.303,
+    0.265,
     0.233,
     0.2
    ],
@@ -7677,7 +7677,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 380,
+   "triangles": 416,
    "size": [
     0.335,
     0.211,
@@ -7691,13 +7691,13 @@
    "paintable": [
     {
      "part": "Pot",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
      "part": "Lid and rim",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Handle",
@@ -8044,11 +8044,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 780,
+   "triangles": 777,
    "size": [
     1.0,
     0.35,
-    0.057
+    0.058
    ],
    "glb": "models/GD_NeonSign_01.glb",
    "thumb": "thumbs/GD_NeonSign_01.png",
@@ -8228,7 +8228,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 168,
+   "triangles": 104,
    "size": [
     0.42,
     0.025,
@@ -8249,16 +8249,6 @@
      "part": "Pages",
      "swatch": 77,
      "hex": "#F0EBDD"
-    },
-    {
-     "part": "Picture",
-     "swatch": 71,
-     "hex": "#7FB3C8"
-    },
-    {
-     "part": "Print",
-     "swatch": 3,
-     "hex": "#4A525A"
     }
    ]
   },
@@ -8372,11 +8362,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 660,
+   "triangles": 688,
    "size": [
     0.352,
-    0.766,
-    0.344
+    0.652,
+    0.335
    ],
    "glb": "models/GD_PottedPlant_01.glb",
    "thumb": "thumbs/GD_PottedPlant_01.png",
@@ -8385,19 +8375,19 @@
    "variants": [],
    "paintable": [
     {
+     "part": "Pot",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
      "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Young leaves",
-     "swatch": 8,
-     "hex": "#5E8C4A"
-    },
-    {
-     "part": "Pot",
-     "swatch": 79,
-     "hex": "#C0643A"
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
     },
     {
      "part": "Dark leaves",
@@ -8405,9 +8395,9 @@
      "hex": "#2F5A3A"
     },
     {
-     "part": "Soil",
-     "swatch": 9,
-     "hex": "#7A5C3E"
+     "part": "Leaf edges",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -8502,11 +8492,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 604,
+   "triangles": 668,
    "size": [
     1.697,
-    2.015,
-    0.088
+    2.02,
+    0.097
    ],
    "glb": "models/GH_Curtains_Closed_01.glb",
    "thumb": "thumbs/GH_Curtains_Closed_01.png",
@@ -8534,11 +8524,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 964,
+   "triangles": 1028,
    "size": [
     1.697,
-    2.015,
-    0.08
+    2.02,
+    0.093
    ],
    "glb": "models/GH_Curtains_Open_01.glb",
    "thumb": "thumbs/GH_Curtains_Open_01.png",
@@ -8550,6 +8540,11 @@
      "part": "Cloth",
      "swatch": 56,
      "hex": "#5E7F5A"
+    },
+    {
+     "part": "Rod and brackets",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -8567,9 +8562,9 @@
    "interactive": false,
    "triangles": 556,
    "size": [
-    0.398,
+    0.396,
     0.137,
-    0.398
+    0.396
    ],
    "glb": "models/GH_Cushion_01.glb",
    "thumb": "thumbs/GH_Cushion_01.png",
@@ -8603,7 +8598,7 @@
    "interactive": false,
    "triangles": 512,
    "size": [
-    0.501,
+    0.499,
     0.132,
     0.302
    ],
@@ -8785,7 +8780,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 864,
+   "triangles": 966,
    "size": [
     0.194,
     0.328,
@@ -8926,7 +8921,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 564,
+   "triangles": 620,
    "size": [
     0.136,
     0.145,
@@ -9029,11 +9024,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 155,
+   "triangles": 195,
    "size": [
     0.3,
     0.421,
-    0.011
+    0.018
    ],
    "glb": "models/GD_Calendar_01.glb",
    "thumb": "thumbs/GD_Calendar_01.png",
@@ -9075,11 +9070,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 540,
+   "triangles": 682,
    "size": [
     0.56,
     0.56,
-    0.045
+    0.049
    ],
    "glb": "models/GD_Clock_Wall_Retro_01.glb",
    "thumb": "thumbs/GD_Clock_Wall_Retro_01.png",
@@ -9121,7 +9116,7 @@
    "size": [
     0.38,
     0.494,
-    0.235
+    0.216
    ],
    "glb": "models/GD_DeerTrophy_01.glb",
    "thumb": "thumbs/GD_DeerTrophy_01.png",
@@ -9590,11 +9585,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 124,
    "size": [
     0.2,
-    0.174,
-    0.103
+    0.175,
+    0.111
    ],
    "glb": "models/GD_PhotoFrame_01.glb",
    "thumb": "thumbs/GD_PhotoFrame_01.png",
@@ -9631,11 +9626,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 87,
+   "triangles": 199,
    "size": [
     0.5,
     0.7,
-    0.011
+    0.013
    ],
    "glb": "models/GD_Poster_01.glb",
    "thumb": "thumbs/GD_Poster_01.png",

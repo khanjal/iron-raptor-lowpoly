@@ -637,7 +637,6 @@ def kettle():
     for x in (-0.068, 0.068):
         post(p, "metal_dark", (x, 0, 0.120), (x, 0, 0.170), 0.008, 0.008)
     tube(p, "black", [(-0.068, 0, 0.165), (-0.050, 0, 0.212), (-0.020, 0, 0.224), (0.020, 0, 0.224), (0.050, 0, 0.212), (0.068, 0, 0.165)], 0.009, n=6)
-    tube(p, "black", [(0.085, 0, 0.105), (0.125, 0, 0.096), (0.132, 0, 0.060), (0.094, 0, 0.044)], 0.0075, n=5)
     return p
 
 
@@ -646,8 +645,8 @@ def pot():
     """A saucepan with a lid and a long black handle."""
     p = Prop("GH_Pot_01")
     lathe(p, "metal_dark", [(0.0, 0.108), (0.012, 0.118), (0.140, 0.120)], n=14)
-    lathe(p, "metal_galv", [(0.136, 0.125), (0.152, 0.125)], n=14)
-    lathe(p, "metal_galv", [(0.150, 0.116), (0.170, 0.095), (0.182, 0.045), (0.184, 0.012)], n=14)
+    shell(p, "metal_galv", [(0.136, 0.1195), (0.136, 0.125), (0.152, 0.125), (0.152, 0.114)], n=14)
+    lathe(p, "metal_galv", [(0.150, 0.116), (0.170, 0.095), (0.182, 0.045), (0.184, 0.008)], n=14, cap=False)
     post(p, "metal_galv", (0, 0, 0.180), (0, 0, 0.194), 0.010, 0.010)
     lathe(p, "black", [(0.192, 0.018), (0.204, 0.030), (0.211, 0.022)], n=10)
     tube(p, "metal_galv", [(0.112, 0, 0.120), (0.140, 0, 0.130)], 0.014, n=6)
@@ -862,8 +861,8 @@ def jar_shelf():
     return p
 
 
-def _drape(p, x0, x1, folds, shape):
-    """A pleated cloth hanging between x0 and x1: `shape` is (height, centre x, half width, depth) from the floor up."""
+def _drape(p, folds, shape):
+    """A pleated cloth hanging in folds: `shape` is (height, centre x, half width, depth) from the floor up."""
     steps = folds * 4
     loops = []
     for z, cx, half, depth in shape:
@@ -876,6 +875,9 @@ def _rod(p):
     tube(p, "wood_dark", [(-0.835, 0.012, 2.0), (0.835, 0.012, 2.0)], 0.013, n=6)
     for x in (-0.835, 0.835):
         blob(p, "wood_dark", (x, 0.012, 2.0), (0.015, 0.015, 0.015), n=6, rings=2)
+    for x in (-0.820, 0.820):                                  # a bracket at each end, screwed to the wall behind
+        tube(p, "wood_dark", [(x, 0.012, 2.0), (x, 0.052, 2.0)], 0.008, n=6)
+        p.box("wood_dark", (x, 0.055, 1.985), (0.030, 0.008, 0.070))
 
 
 @piece("soft", "Curtains_Open")
@@ -885,7 +887,7 @@ def curtains_open():
     for s in (-1, 1):
         shape = [(z, s * cx, half, depth) for z, cx, half, depth in
                  ((0.0, 0.640, 0.190, 0.034), (0.50, 0.690, 0.140, 0.030), (0.92, 0.730, 0.070, 0.022), (1.45, 0.660, 0.170, 0.030), (1.995, 0.620, 0.210, 0.026))]
-        _drape(p, -0.85, 0.85, 4, shape)
+        _drape(p, 4, shape)
         block(p, "fabric_mustard", (s * 0.730, 0.006), (0.175, 0.078), 0.030, 0.885, 0.955)
     _rod(p)
     return p
@@ -897,7 +899,7 @@ def curtains_closed():
     p = Prop("GH_Curtains_Closed_01")
     for s in (-1, 1):
         shape = [(z, s * 0.418, half, depth) for z, half, depth in ((0.0, 0.416, 0.038), (0.9, 0.405, 0.034), (1.995, 0.414, 0.022))]
-        _drape(p, -0.85, 0.85, 5, shape)
+        _drape(p, 5, shape)
     _rod(p)
     return p
 
@@ -915,7 +917,6 @@ def pillow():
 def blanket():
     """A blanket folded in three, the round folds at the front, two red stripes over the top."""
     p = Prop("GH_Blanket_01")
-    layer = [(-0.228, 0.0), (0.243, 0.0), (0.250, 0.008), (0.243, 0.018), (-0.228, 0.018), (-0.245, 0.028), (-0.228, 0.0)]
     for k in range(3):
         z = 0.029 * k
         fold = [(y, z + dz) for y, dz in ((-0.225, 0.0), (0.240, 0.0), (0.250, 0.012), (0.240, 0.029), (-0.225, 0.029), (-0.250, 0.0145))]

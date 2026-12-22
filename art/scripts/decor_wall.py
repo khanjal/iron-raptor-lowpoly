@@ -64,6 +64,7 @@ def _word(p, colour, text, z, height, base):
 
 @piece(WALL, "Frame_Landscape")
 def frame_landscape():
+    """A framed view of green hills, dark pines and a yellow sun."""
     p = Prop("GD_Frame_Landscape_01")
     _framed(p, 0.60, 0.45, TILE)
     _paint(p, GRASS, [(-0.259, -0.184), (0.259, -0.184), (0.259, 0.006), (0.150, 0.066), (0.020, -0.016), (-0.120, -0.052), (-0.259, -0.030)], 1)
@@ -229,13 +230,17 @@ def photo_frame():
     def paint(colour, xz, out):
         p.poly(colour, [at(x, z, out) for x, z in xz], facing=(0, -1, 0))
 
-    plate(WOOD_DARK, turned(0, h / 2, w, h), -0.004, 0.010)
-    plate(PAPER, turned(0, h / 2, w - 0.040, h - 0.040), -0.006, -0.002)
-    paint(TILE, turned(0, h / 2, w - 0.060, h - 0.060), -0.0068)
-    paint(GRASS, turned(0, 0.047, w - 0.062, 0.032), -0.0074)
+    steps = [(0.0, 0.008), (0.0, -0.012), (0.014, -0.014), (0.019, -0.012), (0.019, 0.008)]           # the moulding: (inset, depth)
+    p.loft_rings(WOOD_DARK, [[at(x, z, y) for x, z in turned(0, h / 2, w - 2 * inset, h - 2 * inset)] for inset, y in steps + steps[:1]], cap=False)
+    plate(PAPER, turned(0, h / 2, w - 0.034, h - 0.034), -0.004, 0.004)          # the mount and picture, held behind the lip
+    plate(WOOD_DARK, turned(0, h / 2, w - 0.012, h - 0.012), 0.003, 0.009)       # the back board
+    leg = [at(0, 0.108, 0.008), at(0, 0.098, 0.016), Vector((0, 0.064, 0.0)), Vector((0, 0.050, 0.0))]
+    p.loft_rings(WOOD_DARK, [[v + Vector((s * 0.018, 0, 0)) for v in leg] for s in (-1, 1)])     # the easel leg, down to the table
+    paint(TILE, turned(0, h / 2, w - 0.060, h - 0.060), -0.0046)
+    paint(GRASS, turned(0, 0.047, w - 0.062, 0.032), -0.0052)
     for x, tall, coat, layer in ((-0.028, 0.074, RED, 0), (0.026, 0.084, "navy", 1)):
-        paint(coat, [(x - 0.028, 0.032), (x + 0.028, 0.032), (x + 0.018, tall), (x - 0.018, tall)], -0.0080 - 0.0006 * layer)
-        paint("skin", oval(x, tall + 0.015, 0.016, 0.018, 8), -0.0087 - 0.0006 * layer)
+        paint(coat, [(x - 0.028, 0.032), (x + 0.028, 0.032), (x + 0.018, tall), (x - 0.018, tall)], -0.0058 - 0.0006 * layer)
+        paint("skin", oval(x, tall + 0.015, 0.016, 0.018, 8), -0.0065 - 0.0006 * layer)
     side_prism(p, WOOD_DARK, [(0.004, 0.110), (0.015, 0.108), (0.081, 0.0), (0.067, 0.0)], 0.022, 0.002)
     return p
 
@@ -255,6 +260,7 @@ def calendar():
             _paint(p, colour, turned(-0.104 + 0.052 * c, -0.052 - 0.042 * r, 0.034, 0.028), 1, base)
     for x in (-0.070, 0.070):
         hoop(p, GREY, (x, -0.004, 0.198), 0.010, 0.012, 0.003)
+        p.cyl(METAL, (x, -0.004, 0.207), 0.0035, 0.018, n=6, axis="y")          # the nail in the wall it hangs from
     return p
 
 
@@ -323,6 +329,9 @@ def poster():
         _paint(p, PAPER, star(x, z, r, r * 0.4, 4), 2, base)
     for k, x in enumerate((-0.165, -0.099, -0.033, 0.033, 0.099, 0.165)):
         _paint(p, BLACK, turned(x, -0.303, 0.044 if k % 3 else 0.052, 0.062), 1, base)
+    for x in (-0.232, 0.232):                                  # a drawing pin in each corner
+        for z in (-0.332, 0.332):
+            p.cyl(GALV, (x, -0.0085, z), 0.009, 0.005, n=8, axis="y")
     return p
 
 
@@ -332,7 +341,7 @@ def deer_trophy():
     p = Prop("GD_DeerTrophy_01")
     shield = [(-0.140, 0.085), (-0.060, 0.115), (0.060, 0.115), (0.140, 0.085), (0.120, -0.085), (0.0, -0.175), (-0.120, -0.085)]
     prism(p, WOOD_DARK, shield, 0.008, 0.035)
-    tube(p, TEDDY, [(0, 0.015, -0.055), (0, -0.040, -0.005), (0, -0.072, 0.065)], [0.062, 0.049, 0.042], n=7)
+    tube(p, TEDDY, [(0, -0.012, -0.050), (0, -0.045, -0.005), (0, -0.072, 0.065)], [0.062, 0.049, 0.042], n=7)
     blob(p, TEDDY, (0, -0.082, 0.088), (0.055, 0.052, 0.056), n=8, rings=3)
     tube(p, TEDDY, [(0, -0.090, 0.078), (0, -0.168, 0.028)], [0.038, 0.022], n=7)
     blob(p, BLACK, (0, -0.168, 0.032), (0.022, 0.012, 0.016), n=8, rings=2)
@@ -432,14 +441,25 @@ def open_book():
         profile = [(s * 0.004, 0.004), (s * 0.004, 0.012), (s * 0.040, 0.025), (s * 0.110, 0.022), (s * 0.200, 0.014), (s * 0.200, 0.004)]
         p.loft_rings(PAPER, [[Vector((x, y, z)) for x, z in profile] for y in (-0.130, 0.130)])
 
-    def on_page(colour, x, y, w, d, lift=0.0):
-        z = lift + (0.0262 if abs(x) < 0.07 else 0.0232)
-        p.box(colour, (x, y, z - 0.0016), (w, d, 0.004))
+    page = ((0.004, 0.012), (0.040, 0.025), (0.110, 0.022), (0.200, 0.014))          # the top of a page: (distance from the spine, height)
+
+    def height(x):
+        for (x0, z0), (x1, z1) in zip(page, page[1:]):
+            if abs(x) <= x1:
+                return z0 + (z1 - z0) * (abs(x) - x0) / (x1 - x0)
+        return page[-1][1]
+
+    def on_page(colour, x, y, w, d, layer=1):
+        """Print that follows the curve of the page: a strip of flat faces, each 0.6 mm above the slope it lies on."""
+        cuts = [x - w / 2] + sorted(s * c for s in (-1, 1) for c, _ in page if x - w / 2 < s * c < x + w / 2) + [x + w / 2]
+        for a, b in zip(cuts, cuts[1:]):
+            p.poly(colour, [Vector((px, py, height(px) + 0.0006 * layer)) for px, py in ((a, y - d / 2), (b, y - d / 2), (b, y + d / 2), (a, y + d / 2))],
+                   facing=(0, 0, 1))
 
     for k, wide in enumerate((0.110, 0.100, 0.110, 0.070)):
         on_page(METAL, -0.110, 0.080 - 0.040 * k, wide, 0.012)
     on_page(TILE, 0.112, 0.045, 0.110, 0.100)
-    on_page(GRASS, 0.112, 0.008, 0.108, 0.028, lift=0.0008)
+    on_page(GRASS, 0.112, 0.008, 0.108, 0.028, layer=2)
     for k, wide in enumerate((0.110, 0.080)):
         on_page(METAL, 0.110, -0.050 - 0.036 * k, wide, 0.012)
     tube(p, RED, [(0.004, 0.090, 0.015), (0.008, -0.100, 0.019), (0.012, -0.139, 0.007)], 0.0045, n=4)

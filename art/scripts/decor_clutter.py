@@ -30,6 +30,7 @@ from decor_shapes import (BLACK, BLUE, CLUTTER, COPPER, CREAM, GALV, GRASS, GREE
 from props_lib import Prop, lathe
 
 SKIN = "skin"
+LINING = "tan"
 PINK = "fabric_pink"
 TERRACOTTA = "terracotta"
 STRAW = "straw"
@@ -54,18 +55,39 @@ def _leaf(p, root, bearing, out, rise, wide, colour=LEAF):
     p.loft_rings(colour, loops)
 
 
+def _blade(p, root, bearing, lean, tall, half, twist):
+    """One sword leaf of a snake plant: a thick green blade with a yellow margin, twisting as it rises out of the soil."""
+    a = radians(bearing)
+    away = Vector((cos(a), sin(a), 0))
+    rows = []
+    for t, w in ((0.0, 0.55), (0.22, 0.95), (0.52, 1.0), (0.80, 0.70), (1.0, 0.04)):
+        turn = a + pi / 2 + radians(twist) * t
+        u, n = Vector((cos(turn), sin(turn), 0)), Vector((-sin(turn), cos(turn), 0))
+        c = Vector(root) + away * lean * t * t + Vector((0, 0, tall * t))
+        wide, edge, thick = half * w, 0.008 * min(w * 2, 1.0), 0.0035 * min(w * 2, 1.0)
+        cross = (-u * (wide + edge), -u * wide - n * thick, -n * thick * 1.8, u * wide - n * thick,
+                 u * (wide + edge), u * wide + n * thick, n * thick * 1.8, -u * wide + n * thick)
+        rows.append([c + q for q in cross])
+    faces = ((0, -1, -1), (1, 0, -1), (2, 0, -1), (3, 1, -1), (4, 1, 1), (5, 0, 1), (6, 0, 1), (7, -1, 1))
+    turn = a + pi / 2 + radians(twist) * 0.5
+    u, n = Vector((cos(turn), sin(turn), 0)), Vector((-sin(turn), cos(turn), 0))
+    for k, su, sn in faces:
+        colour = YELLOW if k in (0, 3, 4, 7) else (LEAF if bearing % 2 else "pine")
+        p.quads(colour, [[row[k], row[(k + 1) % 8]] for row in rows], facing=tuple(u * su * 0.5 + n * sn))
+
+
 @piece(PLANTS, "PottedPlant")
 def potted_plant():
+    """A snake plant: stiff upright blades of different heights, yellow at the edges, in a terracotta pot."""
     p = Prop("GD_PottedPlant_01")
     lathe(p, TERRACOTTA, [(0.0, 0.115), (0.215, 0.158), (0.215, 0.174), (0.262, 0.176)], n=10)
     lathe(p, "dirt", [(0.256, 0.150), (0.272, 0.120)], n=10)
-    for k in range(8):
-        _leaf(p, (0, 0, 0.265), 45 * k, 0.172, 0.150 + 0.050 * (k % 2), 0.078, LEAF if k % 2 else "pine")
-    for k in range(7):
-        _leaf(p, (0, 0, 0.268), 51.4 * k + 20, 0.128, 0.285 + 0.045 * (k % 2), 0.074, LEAF if k % 3 else GRASS)
-    for k in range(4):
-        _leaf(p, (0, 0, 0.270), 90 * k + 50, 0.072, 0.400 + 0.035 * (k % 2), 0.064, GRASS if k % 2 else LEAF)
-    _leaf(p, (0, 0, 0.270), 200, 0.030, 0.490, 0.050, GRASS)
+    blades = ((0.015, 20, 0.020, 0.390, 0.043, 40), (0.055, 75, 0.055, 0.250, 0.039, -35), (0.050, 143, 0.040, 0.320, 0.041, 30),
+              (0.060, 200, 0.070, 0.215, 0.037, -25), (0.045, 253, 0.030, 0.350, 0.040, -40), (0.065, 310, 0.065, 0.270, 0.037, 35),
+              (0.030, 111, 0.015, 0.180, 0.034, 45), (0.085, 30, 0.050, 0.150, 0.031, -30), (0.080, 171, 0.045, 0.140, 0.030, 25))
+    for out, bearing, lean, tall, half, twist in blades:
+        a = radians(bearing)
+        _blade(p, (out * cos(a), out * sin(a), 0.262), bearing, lean, tall, half, twist)
     return p
 
 
@@ -128,7 +150,9 @@ def doll():
     lathe(p, WHITE, [(0.064, 0.0738), (0.080, 0.0668)], n=10, cap=False)
     blob(p, SKIN, (0, 0, 0.250), (0.062, 0.056, 0.064), n=10, rings=3)
     blob(p, "hair_blond", (0, 0.012, 0.278), (0.070, 0.062, 0.050), n=10, rings=3)
-    flat(p, "hair_blond", oval(0, -0.040, 0.046, 0.016, 8), 0.292, 0.308)
+    for k in range(-2, 3):                                                     # a fringe of locks lying on the forehead
+        tube(p, "hair_blond", [(k * 0.019, -0.032, 0.306), (k * 0.022, -0.050 + 0.002 * abs(k), 0.291), (k * 0.023, -0.055 + 0.003 * abs(k), 0.274)],
+             [0.012, 0.010, 0.004], n=5)
     for s in (-1, 1):
         tube(p, "hair_blond", [(s * 0.055, 0.008, 0.268), (s * 0.078, 0.004, 0.232), (s * 0.076, 0.000, 0.196)], [0.020, 0.018, 0.008], n=6)
         blob(p, RED, (s * 0.075, 0.004, 0.232), (0.022, 0.022, 0.008), n=6, rings=1)
@@ -180,24 +204,31 @@ def backpack():
 
 
 def _boot(p, x, turn, y):
+    """A lace-up work boot, hollow to the ankle: one shape from toe to heel on its sole, a padded cuff and a lining inside."""
     a = radians(turn)
 
     def at(dx, dy, z):
-        return (x + dx * cos(a) - dy * sin(a), y + dx * sin(a) + dy * cos(a), z)
+        return Vector((x + dx * cos(a) - dy * sin(a), y + dx * sin(a) + dy * cos(a), z))
 
-    def foot(colour, half, length, front, z0, z1):
-        pts = [(at(dx, dy, 0)[0], at(dx, dy, 0)[1]) for dx, dy in ((-half, length), (-half, front + 0.04), (-half * 0.6, front), (half * 0.6, front), (half, front + 0.04), (half, length))]
-        flat(p, colour, pts, z0, z1)
+    def ring(z, half, front, back):
+        mid = (front + back) / 2
+        pts = ((-0.55, back), (-1.0, back - 0.030), (-1.0, mid), (-0.94, front + 0.035), (-0.55, front), (0.55, front), (0.94, front + 0.035),
+               (1.0, mid), (1.0, back - 0.030), (0.55, back))
+        return [at(half * u, dy, z) for u, dy in pts]
 
-    foot(RUBBER, 0.060, 0.072, -0.150, 0.0, 0.030)
-    foot(WOOD_DARK, 0.054, 0.066, -0.142, 0.028, 0.070)
-    blob(p, WOOD_DARK, at(0, -0.090, 0.066), (0.050, 0.055, 0.032), n=8, rings=2, rot=(0, 0, turn))
-    for z0, z1, r in ((0.050, 0.150, 0.056), (0.148, 0.270, 0.060)):
-        post(p, WOOD_DARK, at(0, 0.014, z0), at(0, 0.014, z1), r - 0.006, r, n=10)
-    post(p, BROWN, at(0, 0.014, 0.262), at(0, 0.014, 0.296), 0.065, 0.065, n=10)
+    p.loft_rings(RUBBER, [ring(0.0, 0.058, -0.150, 0.074), ring(0.008, 0.062, -0.155, 0.078), ring(0.026, 0.060, -0.152, 0.077)])
+    outer = [ring(0.022, 0.057, -0.148, 0.073), ring(0.058, 0.057, -0.146, 0.074), ring(0.082, 0.055, -0.112, 0.074),
+             ring(0.104, 0.054, -0.060, 0.074), ring(0.135, 0.054, -0.042, 0.074), ring(0.262, 0.060, -0.048, 0.080)]
+    p.loft_rings(WOOD_DARK, outer, cap=False)
+    cuff = [outer[-1], ring(0.262, 0.065, -0.053, 0.085), ring(0.296, 0.065, -0.053, 0.085), ring(0.296, 0.051, -0.039, 0.071)]
+    p.loft_rings(BROWN, cuff, cap=False)
+    inner = [cuff[-1], ring(0.135, 0.045, -0.033, 0.065), ring(0.075, 0.042, -0.070, 0.062)]
+    p.quads(LINING, inner, wrap=True, toward=at(0, 0.015, 0.180))
+    p.poly(LINING, inner[-1], facing=(0, 0, 1))
     for k in range(4):
-        z = 0.100 + 0.042 * k
-        tube(p, CANVAS, [at(-0.026, -0.040 - 0.002 * k, z), at(0.026, -0.040 - 0.002 * k, z + 0.014)], 0.0055, n=4)
+        z = 0.122 + 0.036 * k
+        front = -0.043 - 0.005 * k / 3
+        tube(p, CANVAS, [at(-0.030, front + 0.001, z), at(0.0, front - 0.004, z + 0.007), at(0.030, front + 0.001, z + 0.014)], 0.0055, n=4)
 
 
 @piece(CLUTTER, "BootsPair")
@@ -225,8 +256,9 @@ def broom():
 
 
 def _coat(p, colour, x, long, wide, depth):
-    """A hanging coat: a collar, sloping shoulders, two sleeves and a front seam with buttons."""
+    """A coat hung by the loop in its collar: sloping shoulders, two sleeves and a front seam with buttons."""
     top = -0.060
+    hoop(p, colour, (x, -0.055, -0.027), 0.016, 0.034, 0.005, n=10)          # over the hook's arm, its foot sewn into the collar
     body = [(x - 0.035, top), (x + 0.035, top), (x + wide * 0.42, top - 0.105), (x + wide * 0.50, top - long), (x - wide * 0.50, top - long), (x - wide * 0.42, top - 0.105)]
     prism(p, colour, body, depth - 0.028, depth + 0.028)
     for s in (-1, 1):
@@ -238,20 +270,32 @@ def _coat(p, colour, x, long, wide, depth):
         p.cyl(METAL, (x, depth - 0.031, top - 0.17 - 0.13 * k), 0.014, 0.010, n=8, axis="y")
 
 
+def _hat(p, x, z):
+    """A brimmed hat hung on a hook: hollow, mouth to the wall, the hook's end up inside the crown."""
+    def band(colour, profile, closed=True):
+        rings = [[Vector((x + r * cos(2 * pi * k / 12), y, z + r * sin(2 * pi * k / 12))) for k in range(12)] for y, r in profile]
+        p.loft_rings(colour, rings + rings[:1] if closed else rings, cap=False)
+
+    band(CANVAS, [(-0.040, 0.118), (-0.048, 0.118), (-0.050, 0.068), (-0.105, 0.060), (-0.119, 0.030), (-0.120, 0.002), (-0.111, 0.002),
+                  (-0.108, 0.028), (-0.098, 0.052), (-0.040, 0.060)])
+    band(RED, [(-0.052, 0.0672), (-0.052, 0.0705), (-0.072, 0.0680), (-0.072, 0.0645)])
+
+
 @piece(CLUTTER, "CoatHooks")
 def coat_hooks():
-    """Against a wall, origin at the centre of the rail."""
+    """Against a wall (at y = 0.015), origin at the centre of the rail: two coats hung by their loops, a scarf over one hook and a hat on the last."""
     p = Prop("GD_CoatHooks_01")
     slab(p, WOOD_DARK, (0, 0), (1.040, 0.100), 0.020, -0.015, 0.015, 0.005, steps=1)
-    for x in (-0.420, -0.180, 0.120, 0.420):
+    hooks = (-0.330, 0.020, 0.245, 0.440)
+    for x in hooks:
         tube(p, METAL, [(x, -0.010, 0.000), (x, -0.075, -0.012), (x, -0.095, 0.022)], 0.010, n=6)
         blob(p, METAL, (x, -0.095, 0.024), (0.015, 0.015, 0.015), n=6, rings=1)
-    _coat(p, BROWN, -0.320, 0.840, 0.330, -0.070)
-    _coat(p, DENIM, 0.045, 0.720, 0.300, -0.068)
-    for s, drop in ((-1, 0.560), (1, 0.470)):
-        tube(p, MUSTARD, [(0.120, -0.070, 0.000), (0.120 + s * 0.035, -0.102, -0.060), (0.120 + s * 0.045, -0.110, -drop)], 0.022, n=6)
-    lathe(p, CANVAS, [(0.000, 0.125), (0.014, 0.128), (0.022, 0.070), (0.095, 0.058), (0.108, 0.030)], n=12, cx=0.400, cy=-0.085, z0=-0.075)
-    lathe(p, RED, [(0.022, 0.0715), (0.042, 0.0685)], n=12, cx=0.400, cy=-0.085, z0=-0.075, cap=False)
+    _coat(p, BROWN, hooks[0], 0.840, 0.330, -0.070)
+    _coat(p, DENIM, hooks[1], 0.720, 0.300, -0.068)
+    x = hooks[2]
+    tube(p, MUSTARD, [(x - 0.050, -0.072, -0.560), (x - 0.028, -0.062, -0.045), (x - 0.014, -0.058, 0.015), (x + 0.014, -0.058, 0.015),
+                      (x + 0.028, -0.062, -0.045), (x + 0.048, -0.072, -0.470)], 0.018, n=6)
+    _hat(p, hooks[3], -0.012)
     return p
 
 
@@ -325,12 +369,13 @@ def ironing_board():
 
 @piece(CLUTTER, "LaundryBasket")
 def laundry_basket():
+    """A slatted hamper, hollow, with the washing piled inside and one jeans leg hanging over the rim."""
     p = Prop("GD_LaundryBasket_01")
 
     def ring(w, d, z):
         return [Vector((x, y, z)) for x, y in rrect(0, 0, w, d, 0.070, 2)]
 
-    p.loft_rings(WOOD_LIGHT, [ring(0.420, 0.290, 0.0), ring(0.520, 0.370, 0.480)])
+    p.loft_rings(WOOD_LIGHT, [ring(0.420, 0.290, 0.0), ring(0.520, 0.370, 0.480), ring(0.490, 0.340, 0.480), ring(0.400, 0.270, 0.022)])
     for z, w, d in ((0.020, 0.432, 0.302), (0.250, 0.480, 0.340), (0.470, 0.534, 0.384)):
         band = [ring(w - 0.014, d - 0.014, z - 0.016), ring(w, d, z - 0.016), ring(w + 0.008, d + 0.008, z + 0.016),
                 ring(w - 0.006, d - 0.006, z + 0.016)]
@@ -338,10 +383,12 @@ def laundry_basket():
     for x in (-0.130, -0.045, 0.045, 0.130):
         for s in (-1, 1):
             tube(p, WOOD_DARK, [(x * 0.90, s * 0.147, 0.040), (x, s * 0.180, 0.450)], 0.011, n=4)
-    blob(p, LINEN, (-0.090, 0.000, 0.490), (0.150, 0.140, 0.075), n=8, rings=2, rot=(0, 8, 15))
-    blob(p, DENIM, (0.100, 0.030, 0.505), (0.140, 0.125, 0.085), n=7, rings=2, rot=(10, -12, -20))
-    blob(p, RED, (0.030, -0.075, 0.525), (0.095, 0.085, 0.050), n=7, rings=2, rot=(-8, 6, 40))
-    tube(p, DENIM, [(0.120, -0.120, 0.520), (0.135, -0.205, 0.500), (0.140, -0.212, 0.300)], [0.040, 0.036, 0.027], n=6)
+    blob(p, LINEN, (0.000, 0.000, 0.340), (0.220, 0.150, 0.095), n=10, rings=2)          # the bottom of the pile, wall to wall
+    blob(p, LINEN, (-0.095, 0.010, 0.430), (0.135, 0.130, 0.070), n=8, rings=2, rot=(0, 8, 15))
+    blob(p, DENIM, (0.095, 0.020, 0.445), (0.130, 0.120, 0.075), n=7, rings=2, rot=(6, -10, -20))
+    blob(p, RED, (0.010, -0.070, 0.460), (0.095, 0.080, 0.048), n=7, rings=2, rot=(-8, 6, 40))
+    tube(p, DENIM, [(0.100, -0.030, 0.480), (0.125, -0.125, 0.510), (0.135, -0.190, 0.505), (0.140, -0.212, 0.440), (0.140, -0.200, 0.300)],
+         [0.050, 0.040, 0.036, 0.032, 0.027], n=6)
     return p
 
 
@@ -351,7 +398,10 @@ def mop_bucket():
     shell(p, BLUE, [(0.0, 0.140), (0.300, 0.188), (0.318, 0.200), (0.334, 0.188), (0.300, 0.172), (0.030, 0.128)], n=12)
     lathe(p, BLUE, [(0.004, 0.135), (0.030, 0.140)], n=12)
     lathe(p, "water_blue", [(0.070, 0.130), (0.085, 0.142)], n=12)
-    hoop(p, GALV, (0, 0, 0.318), 0.200, 0.105, 0.006, turn=90, n=12)
+    for s in (-1, 1):
+        p.box(GALV, (0, s * 0.196, 0.308), (0.026, 0.014, 0.030))                  # the ears the bail turns in
+    bail = [(-0.210 * sin(radians(a)), 0.203 * cos(radians(a)), 0.308 - 0.050 * sin(radians(a))) for a in range(0, 181, 15)]
+    tube(p, GALV, bail, 0.006, n=6)                                                # let down on the far side from the mop
     foot, tip = Vector((-0.030, -0.010, 0.200)), Vector((0.090, 0.055, 1.340))
     tube(p, WOOD_LIGHT, [foot, tip], 0.015, n=8)
     post(p, RED, (-0.032, -0.011, 0.180), (-0.022, -0.006, 0.275), 0.046, 0.022, n=8)
