@@ -1,88 +1,66 @@
-"""GT-03 Bucket (remake of the MarpaStudio bucket): galvanised pail with a wire handle.
+"""GT_Bucket_01: a galvanized pail, hollow, with a rolled rim, two ear lugs and a wire bail with a wooden grip that swings.
 
-Run in Blender:  import runpy; runpy.run_path(r"<repo>/art/scripts/gt_bucket.py", run_name="__main__")
-Exports Assets/Art/Global/Props/GT_Bucket_01.fbx. About 12 x 2 sides, ~200 tris.
+Run:  blender --python art/scripts/gt_bucket.py
+Sizes and parts are in docs/assets/briefs/farm-extras.md. Front is -Y, the foot is on z = 0; the bail turns about the line
+through the lugs (the x axis).
 """
 
-import math
 import sys
+from math import cos, pi, radians, sin
 from pathlib import Path
 
-import bmesh
-import bpy
-from mathutils import Vector
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import importlib
-import common
-importlib.reload(common)
+import fresh_lib as lib
+from fresh_lib import Prop
 
-NAME = "GT_Bucket_01"
-SIDES = 12
+ZINC, WIRE, GRIP = "metal_galv", "metal_dark", "wood_light"
+SIDES = 14
 HEIGHT = 0.30
-BOTTOM_R = 0.105
-TOP_R = 0.140
-WALL = 0.010
-BASE = 0.015           # floor thickness
-HANDLE_R = 0.012       # tube radius of the wire handle
-HANDLE_RISE = 0.13     # how far the handle arcs above the rim
+BOTTOM_R, TOP_R, WALL = 0.108, 0.146, 0.006
+LUG_Z = HEIGHT - 0.035
+BAIL_R = 0.172                # past the rim, so that the bail swings down clear of it
+WIRE_R = 0.004
 
-common.setup_scene()
-coll = common.fresh_collection(NAME)
+PIECES, piece = lib.registry()
 
 
-def body():
-    """Open-topped tapered pail: a revolved profile, outer wall, rim, inner wall, floor."""
-    bm = bmesh.new()
-    profile = [
-        (0.0, 0.0),
-        (BOTTOM_R, 0.0),
-        (TOP_R, HEIGHT),
-        (TOP_R - WALL, HEIGHT),
-        (BOTTOM_R - WALL, BASE),
-        (0.0, BASE),
-    ]
-    verts = [bm.verts.new((r, 0.0, z)) for r, z in profile]
-    edges = [bm.edges.new((verts[i], verts[i + 1])) for i in range(len(verts) - 1)]
-    bmesh.ops.spin(bm, geom=verts + edges, cent=(0, 0, 0), axis=(0, 0, 1),
-                   angle=math.tau, steps=SIDES, use_merge=True)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return common.new_mesh_object(NAME + "_Body", bm, coll, "metal_galv")
+def radius_at(z):
+    """The outside of the wall at height z."""
+    return BOTTOM_R + (TOP_R - BOTTOM_R) * z / HEIGHT
 
 
-def handle():
-    """Bail handle: a half-ellipse of wire hooked into the rim at +-X, 4-sided tube."""
-    bm = bmesh.new()
-    segs = 8
-    path = []
-    for i in range(segs + 1):
-        a = math.pi * i / segs
-        path.append(Vector((math.cos(a) * (TOP_R + 0.004), 0.0, HEIGHT - 0.01 + math.sin(a) * HANDLE_RISE)))
-    rings = []
-    for i, p in enumerate(path):
-        tangent = (path[min(i + 1, segs)] - path[max(i - 1, 0)]).normalized()
-        side = Vector((0, 1, 0))                    # the arc lies in XZ, so Y is always across it
-        up = tangent.cross(side).normalized()
-        ring = []
-        for k in range(4):
-            a = math.pi / 4 + k * math.pi / 2
-            ring.append(bm.verts.new(p + side * (math.cos(a) * HANDLE_R) + up * (math.sin(a) * HANDLE_R)))
-        rings.append(ring)
-    for i in range(segs):
-        for k in range(4):
-            bm.faces.new((rings[i][k], rings[i][(k + 1) % 4], rings[i + 1][(k + 1) % 4], rings[i + 1][k]))
-    bm.faces.new(rings[0][::-1])
-    bm.faces.new(rings[-1])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return common.new_mesh_object(NAME + "_Handle", bm, coll, "metal_dark")
+def body(p):
+    wall = ((0.0, BOTTOM_R), (HEIGHT, TOP_R), (HEIGHT, TOP_R - WALL), (0.012, radius_at(0.012) - WALL))
+    lib.lathe(p, ZINC, wall, n=SIDES, wrap=True)
+    lib.lathe(p, ZINC, ((0.004, radius_at(0.004) - 0.003), (0.016, radius_at(0.016) - 0.003)), n=SIDES)        # the floor
+    rim = ((HEIGHT - 0.008, TOP_R + 0.001), (HEIGHT + 0.001, TOP_R + 0.012), (HEIGHT + 0.009, TOP_R - 0.001),
+           (HEIGHT + 0.001, TOP_R - 0.012))
+    lib.lathe(p, ZINC, rim, n=SIDES, wrap=True)
+    bead = ((0.19, radius_at(0.19) - 0.002), (0.197, radius_at(0.197) + 0.005), (0.204, radius_at(0.204) - 0.002))
+    lib.lathe(p, ZINC, bead, n=SIDES, wrap=True)
+    for side in (-1, 1):
+        inner, outer = side * (radius_at(LUG_Z) - 0.012), side * (BAIL_R + 0.006)
+        lib.block(p, ZINC, (min(inner, outer), -0.012, LUG_Z - 0.013), (max(inner, outer), 0.012, LUG_Z + 0.011), cut=0.005)
 
 
-pail = body()
-bail = handle()
-bucket = common.join([pail, bail], NAME)
-bucket.location = (0, 0, 0)
+def bail(p):
+    """A half circle of wire from lug to lug with a turned wooden grip at the top."""
+    with p.part("Handle", pivot=(0.0, 0.0, LUG_Z), kind="hinge", axis="x", limit=100.0):
+        arc = [(BAIL_R * cos(radians(a)), 0.0, LUG_Z + BAIL_R * sin(radians(a))) for a in range(0, 181, 15)]
+        arc = [(BAIL_R - 0.018, 0.0, LUG_Z)] + arc + [(-BAIL_R + 0.018, 0.0, LUG_Z)]
+        lib.sweep(p, WIRE, arc, WIRE_R, n=4)
+        top = LUG_Z + BAIL_R * sin(pi / 2) - 0.002
+        grip = ((-0.052, 0.009), (-0.044, 0.014), (0.044, 0.014), (0.052, 0.009))
+        lib.lathe(p, GRIP, grip, centre=(0.0, top), axis="x", n=8)
 
-print(common.stats(bucket))
-out = common.export_fbx(coll, "Assets/Art/Global/Props/" + NAME + ".fbx")
-print("exported", out)
+
+@piece("Bucket_01")
+def bucket():
+    p = Prop("GT_Bucket_01")
+    body(p)
+    bail(p)
+    return p
+
+
+if __name__ == "__main__":
+    lib.run(PIECES, "Props")
