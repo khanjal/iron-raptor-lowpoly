@@ -14,32 +14,84 @@ def ankle_free(figure, side):
     return lambda p, _i=0: bones(Vector((p.x, p.y, max(p.z, .2))))
 
 
+def seat(f, colour, belt, buckle):
+    """The part from the hips to the waist that every pair of trousers shares, with its belt."""
+    waist = 1.085
+    zs = [.86, .94, 1.04, waist]
+    rings = [f.torso_skin(z, TROUSER_EASE + (.007 if z > 1.0 else 0.0)) for z in zs]
+    f.s.loft(rings, lambda band, _s: belt if band == len(zs) - 2 else colour, f.torso_weights, caps=(True, False))
+    _w, front, back = f.torso_at(waist)
+    lip(f, rings[-1], (0, (front + back) / 2, waist), TROUSER_EASE + .004, (0, 0, -.02), belt, f.torso_weights)
+    if buckle:
+        y = front - TROUSER_EASE
+        f.s.plate([(x, y - .006, z) for x, z in ((-.022, 1.048), (.022, 1.048), (.022, 1.084), (-.022, 1.084))], (0, .012, 0), buckle, PELVIS)
+
+
+def legs(f, colour, hem, cut):
+    """Both trouser legs down to hem. cut: (ease, the turn-up's swatch or None)."""
+    ease, turnup = cut
+    for side, sgn in SIDES:
+        zs = steps([.16, .27, .39, .49, .57, .74, .88], hem, .97)
+        hang = ankle_free(f, side)
+        rings = [f.leg_skin(sgn, z, ease + (.012 if z < .2 else 0.0)) for z in zs]
+        f.s.loft(rings, colour, hang, caps=(False, True))
+        if turnup:
+            cuff = [f.leg_skin(sgn, z, e) for z, e in ((hem, ease + .023), (hem + .058, ease + .020), (hem + .062, ease + .001))]
+            f.s.loft(cuff, turnup, hang, caps=(False, False))
+        lip(f, rings[0], (sgn * f.leg_x(), f.leg_at(hem)[0], hem), ease + .009, (0, 0, .025), colour, hang)
+
+
+def legwear(low, draw):
+    """A bottom reaching down to the height low."""
+    return Piece(draw, ((TORSO, 0.0, 1.085), (LEG, low, 1.2)), ("bottom",), LAYERS["bottom"])
+
+
 @piece
 def trousers(colour="denim", belt="wood_dark", buckle="straw"):
     """Jeans: a seat up to the waist, legs shaped to the thigh and calf, a turned-up cuff, a belt."""
-    waist, low = 1.085, .19
-
     def draw(f, _head):
-        hem = max(low, f.rise - .035)        # tucked into footwear that is worn over them
-        seat = [.86, .94, 1.04, waist]
-        rings = [f.torso_skin(z, TROUSER_EASE + (.007 if z > 1.0 else 0.0)) for z in seat]
-        f.s.loft(rings, lambda band, _s: belt if band == len(seat) - 2 else colour, f.torso_weights, caps=(True, False))
-        w, front, back = f.torso_at(waist)
-        lip(f, rings[-1], (0, (front + back) / 2, waist), TROUSER_EASE + .004, (0, 0, -.02), belt, f.torso_weights)
-        y = front - TROUSER_EASE
-        f.s.plate([(x, y - .006, z) for x, z in ((-.022, 1.048), (.022, 1.048), (.022, 1.084), (-.022, 1.084))], (0, .012, 0), buckle, PELVIS)
-        for side, sgn in SIDES:
-            zs = steps([.39, .49, .57, .74, .88], hem, .97)
-            hang = ankle_free(f, side)
-            legs = [f.leg_skin(sgn, z, .013 + (.012 if z < .2 else 0.0)) for z in zs]
-            f.s.loft(legs, colour, hang, caps=(False, True))
-            if not f.rise:                  # no turn-up inside a boot
-                cuff = [f.leg_skin(sgn, z, ease) for z, ease in ((hem, .036), (hem + .058, .033), (hem + .062, .014))]
-                f.s.loft(cuff, colour, hang, caps=(False, False))
-            cy = f.leg_at(hem)[0]
-            lip(f, legs[0], (sgn * f.leg_x(), cy, hem), .022, (0, 0, .025), colour, hang)
+        hem = max(.19, f.rise - .035)        # tucked into footwear that is worn over them
+        seat(f, colour, belt, buckle)
+        legs(f, colour, hem, (.013, None if f.rise else colour))
 
-    return Piece(draw, ((TORSO, 0.0, waist), (LEG, low, 1.2)), ("bottom",), LAYERS["bottom"])
+    return legwear(.19, draw)
+
+
+@piece
+def shorts(colour="tan_uniform", belt="leather_brown"):
+    """To just above the knee, a little wide in the leg."""
+    def draw(f, _head):
+        seat(f, colour, belt, None)
+        legs(f, colour, .60, (.018, colour))
+
+    return legwear(.62, draw)
+
+
+@piece
+def cargo_trousers(colour="leaf_dark", belt="dark_brown"):
+    """Loose work trousers with a flapped pocket on each thigh."""
+    def draw(f, _head):
+        hem = max(.19, f.rise - .035)
+        seat(f, colour, belt, "metal_dark")
+        legs(f, colour, hem, (.019, None))
+        for _side, sgn in SIDES:
+            cy, rx, _ry = f.leg_at(.68)
+            x = sgn * (f.leg_x() + rx + .020)
+            for low, high, out, paint in ((.62, .73, .014, colour), (.725, .755, .022, belt)):
+                pocket = [(x, cy - .045, low), (x, cy + .045, low), (x, cy + .045, high), (x, cy - .045, high)]
+                f.s.plate(pocket, (sgn * out, 0, 0), paint, f"thigh_{'l' if sgn > 0 else 'r'}")
+
+    return legwear(.19, draw)
+
+
+@piece
+def leggings(colour="metal_dark"):
+    """Close to the leg, down to the ankle."""
+    def draw(f, _head):
+        seat(f, colour, colour, None)
+        legs(f, colour, max(.19, f.rise - .035), (.006, None))
+
+    return legwear(.19, draw)
 
 
 def skirt_rows(f, waist, hem):
@@ -100,3 +152,17 @@ def long_skirt(colour="cream", border="wood_dark"):
         skirt_rim(f.s, outer_ids[-1], inner_ids[-1], border)
 
     return Piece(draw, ((TORSO, 0.0, waist), (LEG, hem + .05, 1.2)), ("bottom",), LAYERS["bottom"])
+
+
+@piece
+def short_skirt(colour="denim", belt="leather_brown"):
+    """To above the knee, following each leg so that it does not stand open when they stride."""
+    def draw(f, _head):
+        seat(f, colour, belt, "straw")
+        legs(f, colour, .66, (.034, None))
+        front = f.torso_at(.94)[1] - TROUSER_EASE
+        for sgn in (1, -1):
+            panel = [(0, front - .012, .93), (sgn * .020, front - .012, .93), (sgn * .030, -.140, .66), (0, -.140, .66)]
+            f.s.plate(panel, (0, .012, 0), colour, "pelvis")
+
+    return Piece(draw, ((TORSO, 0.0, 1.085), (LEG, .69, 1.2)), ("bottom",), LAYERS["bottom"])

@@ -45,3 +45,58 @@ def boots(colour="wood_dark", sole="rubber", top=.235, size=.86, over=False):
 def dress_shoes(colour="shoe_black", sole="rubber"):
     """Low polished shoes."""
     return boots(colour, sole, top=.115, size=.83)
+
+
+@piece
+def trainers(colour="paint_white", sole="denim"):
+    """Low soft shoes with a bright sole."""
+    return boots(colour, sole, top=.125, size=.87)
+
+
+@piece
+def flats(colour="book_red", sole="dark_brown"):
+    """Slip-on shoes cut below the ankle."""
+    return boots(colour, sole, top=.085, size=.79)
+
+
+@piece
+def wellingtons(colour="leaf_dark", sole="rubber"):
+    """Tall rubber boots, worn over the trouser legs."""
+    return boots(colour, sole, top=.40, size=.90, over=True)
+
+
+@piece
+def cowboy_boots(colour="leather_brown", sole="dark_brown"):
+    """Mid-calf leather boots on a heel, worn under the trouser legs."""
+    base = boots(colour, sole, top=.30, size=.84, over=True)
+
+    def draw(f, head):
+        base.draw(f, head)
+        for side, sgn in SIDES:
+            k = .84 * f.factor["foot"]
+            x = sgn * (f.leg_x() + .004)
+            heel = [(x - .040 * k, .045, .0), (x + .040 * k, .045, .0), (x + .040 * k, .085, .0), (x - .040 * k, .085, .0)]
+            f.s.plate(heel, (0, 0, .030), sole, f"foot_{side}")
+
+    return Piece(draw, base.covers, base.fills, base.layer, rise=base.rise)
+
+
+@piece
+def sandals(colour="leather_brown", sole="dark_brown"):
+    """A flat sole and two straps over a bare foot."""
+    def draw(f, _head):
+        for side, sgn in SIDES:
+            cx = sgn * f.leg_x()
+
+            def bones(p, _i=0, side=side):
+                return blend(-p.y, [(.085, f"foot_{side}"), (.135, f"ball_{side}")])
+
+            outline = ((-.040, .095), (-.058, .010), (-.054, -.150), (-.020, -.166), (.030, -.160), (.056, -.120), (.050, .020), (.040, .095))
+            flat = [Vector((cx + sgn * x, y, .001 + max(0.0, -y - .12) * .1)) for x, y in outline]
+            f.s.loft([flat, [p + Vector((0, 0, .014)) for p in flat]], sole, bones)
+            for y, w, h in ((-.095, .052, .066), (.020, .047, .124)):
+                arch = [(-w - .006, .012), (-w * .8, h * .75), (0, h + .008), (w * .8, h * .75), (w + .006, .012)]
+                strap = [[Vector((cx + x, y + d, z)) for x, z in arch] for d in (-.014, .014)]
+                f.s.loft(strap, colour, bones, caps=(False, False))
+
+    return Piece(draw, (), ("footwear",), LAYERS["under"])

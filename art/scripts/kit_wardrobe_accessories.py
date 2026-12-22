@@ -19,7 +19,7 @@ def stroke(f, start, end, thick, colour):
 
 
 @piece
-def glasses(colour="black"):
+def glasses(colour="black", lens="clear_glass"):
     """Spectacles: two four-sided rims, a bridge and arms back to the ears."""
     def draw(f, head):
         bridge, _bone = f.socket("face")
@@ -27,6 +27,7 @@ def glasses(colour="black"):
         for side, sgn in (("l", 1), ("r", -1)):
             cx = sgn * .047 * w
             rim = [(cx + u, y, z + v) for u, v in ((-.029, .016), (.029, .016), (.020, -.022), (-.020, -.022))]
+            f.s.plate([(px, py + .002, pz) for px, py, pz in rim], (0, .002, 0), lens, HEAD)
             for a, b in zip(rim, rim[1:] + rim[:1]):
                 stroke(f, a, b, .0030, colour)
             ear, _bone = f.socket(f"ear_{side}")

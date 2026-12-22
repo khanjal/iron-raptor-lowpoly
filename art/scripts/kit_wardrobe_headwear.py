@@ -129,3 +129,39 @@ def police_hat(colour="navy", badge="gold"):
         f.s.plate([(x, -.138 + y0, chin + z) for x, z in ((-.018, .266), (.018, .266), (0, .306))], (0, .020, 0), badge, HEAD)
 
     return Piece(draw, (), ("headwear",), LAYERS["worn"], hat_line=.226)
+
+
+@piece
+def straw_hat(colour="straw", band="barn_red"):
+    """A wide flat brim and a low round crown."""
+    return hat((1.90, 0.0, .016), ((1.03, .228), (1.02, .262), (.88, .312), (.50, .330)), colour, band)
+
+
+@piece
+def helmet(colour="cloth_red", band="rubber"):
+    """A cycle helmet: a deep shell with vents and a chin strap."""
+    def draw(f, head):
+        chin, y0, w = head["chin"], head["y"], head["size"][0]
+        crowned(f, head, colour, band, (0, 0.0, 0.0), ((1.10, .205), (1.13, .262), (.95, .332), (.45, .366)))
+        for x in (-.040, .040):
+            f.s.plate([(x - .008, y0 - .060, chin + .360), (x + .008, y0 - .060, chin + .360), (x + .008, y0 + .060, chin + .360),
+                       (x - .008, y0 + .060, chin + .360)], (0, 0, -.016), band, HEAD)
+        for sgn in (1, -1):
+            strap = [(sgn * .118 * w, y0 - .004, chin + .215), (sgn * .112 * w, y0 + .012, chin + .215),
+                     (sgn * .050 * w, y0 - .082, chin + .006), (sgn * .050 * w, y0 - .098, chin + .006)]
+            f.s.plate(strap, (sgn * .008, 0, 0), band, HEAD)
+
+    return Piece(draw, (), ("headwear",), LAYERS["worn"], hat_line=.205)
+
+
+@piece
+def headscarf(colour="book_blue", band="cream"):
+    """A cloth tied over the head, its ends hanging at the nape."""
+    def draw(f, head):
+        chin, y0 = head["chin"], head["y"]
+        crowned(f, head, colour, band, (0, 0.0, 0.0), ((1.07, .200), (1.08, .240), (.96, .290), (.58, .322), (.15, .334)))
+        for sgn in (1, -1):
+            tail = [(0, y0 + .118, chin + .205), (sgn * .050, y0 + .130, chin + .110), (sgn * .012, y0 + .134, chin + .100)]
+            f.s.plate(tail, (0, .014, 0), colour, HEAD)
+
+    return Piece(draw, (), ("headwear",), LAYERS["worn"], hat_line=.200)

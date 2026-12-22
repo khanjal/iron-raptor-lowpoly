@@ -158,7 +158,7 @@ def check_piece(name):
 
 
 def check_recipe(who):
-    recipe = kit_people.RECIPES[who]
+    recipe = kit_people.all_recipes()[who]
     for size, factor in builds_of(recipe["base"]).items():
         check(f"{who} {size}", recipe, factor)
 
@@ -168,5 +168,5 @@ if __name__ == "__main__":
         for wanted in sys.argv[2:]:
             check_piece(wanted)
     else:
-        for wanted in (sys.argv[1].split(",") if len(sys.argv) > 1 else kit_people.RECIPES):
+        for wanted in (sys.argv[1].split(",") if len(sys.argv) > 1 else kit_people.all_recipes()):
             check_recipe(wanted)

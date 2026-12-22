@@ -85,3 +85,6 @@ A person is a recipe: a base body (man, woman, elder, kid), a build (the mass fa
 - **Check:** `python art/scripts/kit_check.py piece <name> ...` wears each piece on every base and build over a plain outfit through Idle, Walk, Run and Sit, and prints the worst clipping in mm (about 10 s a piece).
 - **Swapping clothes in the site (not built):** export each outfit as its own skinned mesh, visible skin included, as choices of one option group beside a shared head; the viewer's option switch already works on rigged models. Hidden faces then stay per outfit and no body regions need splitting. Cost, measured: about 195 KB for each extra outfit (608 KB with one, 803 KB with two, four clips included).
 - **Clips still to add:** Wave (raise the upper arm, swing the forearm, `open`), Point (arm forward, `point`), Thumbs-up (forearm up, `thumbs_up`), Salute (forearm up, `vulcan`). Each is a pose function in `gp_clips.py` that sets the arm bones and calls `kit_hands.pose`; the clips are already keyed on every bone.
+
+### Exports and outfits
+`python art/scripts/kit_export.py` writes every piece as a rigged GLB of its own (no body, no clips) to `out/wardrobe/<base>/`, cut for man, woman, elder and, where sensible, the kid. On the site the Farmer and the Kid offer a second whole outfit as an option group; each outfit wears every swatch the person's paint parts name.

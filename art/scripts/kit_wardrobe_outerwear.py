@@ -84,3 +84,9 @@ def hivis_vest(colour="hi_vis", stripe="metal_galv"):
         open_front(f, start)
 
     return Piece(draw, (), ("outer",), LAYERS["outer"])
+
+
+@piece
+def vest(colour="leather_brown", trim="wood_dark"):
+    """A sleeveless waistcoat, open down the front."""
+    return open_coat(colour, (1.00, 0.0, None, trim))

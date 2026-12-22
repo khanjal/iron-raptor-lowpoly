@@ -110,3 +110,84 @@ def sweater(colour="cream", trim="cream"):
             f.s.loft(band, trim, f.arm_weights(side), caps=(False, False))
 
     return Piece(draw, ((TORSO, hem, 1.53), (ARM, 0.0, end), (NECK, 1.0, 1.515)), ("top",), LAYERS["top"])
+
+
+def knit(f, colour, trim, hem, end):
+    """The body and sleeves of a pull-on top; end: how far along the arm the sleeves reach, 0 for none."""
+    torso_tube(f, steps([1.07, 1.20, 1.33, 1.43, 1.505], hem, 1.53), TOP_EASE, lambda z: trim if z < 1.07 else colour)
+    for side, sgn in SIDES:
+        if end:
+            sleeve(f, side, sgn, end, .011, colour)
+            band = [f.arm_skin(sgn, x, ease) for x, ease in ((end - .030, .012), (end, .015))]
+            f.s.loft(band, trim, f.arm_weights(side), caps=(False, False))
+
+
+def collar(f, rows, colour):
+    """A band round the neck: rows of (height, ease)."""
+    f.s.loft([f.torso_skin(z, ease) for z, ease in rows], colour, SPINE, caps=(False, False))
+
+
+def pull_on(hem, end, draw, neck=1.515):
+    covers = [(TORSO, hem, 1.53), (NECK, 1.0, neck)]
+    if end:
+        covers.append((ARM, 0.0, end))
+    return Piece(draw, tuple(covers), ("top",), LAYERS["top"])
+
+
+@piece
+def cap_sleeve_top(colour="paint_white", trim="paint_white"):
+    """A light summer top with sleeves that only cap the shoulder."""
+    def draw(f, _head):
+        knit(f, colour, trim, 1.02, .24)
+        collar(f, ((1.522, TOP_EASE + .006), (1.535, SHIRT_EASE)), trim)
+
+    return pull_on(1.02, .24, draw)
+
+
+@piece
+def polo(colour="leaf_dark", trim="paint_white"):
+    """Short sleeves, a folded collar and two buttons."""
+    def draw(f, _head):
+        start = len(f.s.faces)
+        knit(f, colour, colour, 1.02, .36)
+        hit = f.s.surface(start)
+        for sgn in (1, -1):
+            flap = [(sgn * .004, -.056, 1.545), (sgn * .070, -.040, 1.553), (sgn * .085, hit(sgn * .085, 1.47) - .012, 1.47),
+                    (sgn * .022, hit(sgn * .022, 1.46) - .012, 1.46)]
+            f.s.plate(flap, (0, .020, .006), trim, SPINE)
+        for z in (1.40, 1.45):
+            y = hit(0.0, z) - .009
+            f.s.plate([(x, y, zz) for x, zz in square(-.007, .007, z - .007, z + .007)], (0, .010, 0), trim, SPINE)
+
+    return pull_on(1.02, .36, draw)
+
+
+@piece
+def turtleneck(colour="metal_dark"):
+    """Long sleeves and a rolled neck."""
+    def draw(f, _head):
+        knit(f, colour, colour, 1.02, .72)
+        collar(f, ((1.515, TOP_EASE + .004), (1.555, SHIRT_EASE + .004), (1.575, SHIRT_EASE - .002)), colour)
+
+    return pull_on(1.02, .72, draw, 1.56)
+
+
+@piece
+def hoodie(colour="book_blue", trim="metal_galv"):
+    """A loose sweatshirt: a hood lying on the back, a pouch in front and two cords."""
+    def draw(f, _head):
+        start = len(f.s.faces)
+        knit(f, colour, trim, 1.00, .72)
+        hit = f.s.surface(start)
+        collar(f, ((1.515, TOP_EASE + .012), (1.550, TOP_EASE)), colour)
+        back = f.torso_at(1.43)[2] + TOP_EASE
+        hood = [ellipse((0, back + y, z), w, d, 8, X, (0, 1, 0)) for z, y, w, d in ((1.34, .004, .040, .012), (1.43, .030, .100, .034), (1.52, .018, .085, .040))]
+        f.s.loft(hood, colour, SPINE)
+        pouch = [f.torso_skin(z, TOP_EASE + .007) for z in (1.07, 1.11, 1.17)]
+        start = len(f.s.faces)
+        f.s.loft(pouch, trim, f.torso_weights, caps=(False, False))
+        f.hidden.update(i for i in range(start, len(f.s.faces)) if max(f.s.verts[v].y for v in f.s.faces[i]) > -.03 or i - start >= 8)
+        for sgn in (1, -1):
+            patch(f, hit, [(sgn * x, z) for x, z in square(.018, .028, 1.37, 1.47)], .010, trim)
+
+    return pull_on(1.00, .72, draw)

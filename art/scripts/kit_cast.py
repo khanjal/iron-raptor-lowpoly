@@ -65,3 +65,17 @@ RECIPES = {
                      WEAR["long_hair"]("hair_blond"), WEAR["sweater"]("linen", "linen"), WEAR["long_skirt"]("linen", "linen"),
                      WEAR["dress_shoes"]("linen", "linen")),
 }
+
+# the outfits a person offers on the site, after their own: name -> pieces. Every outfit wears the swatches the person's paint parts name.
+OUTFITS = {
+    "farmer": ("Work", {"Cold day": [WEAR["beanie"]("cap_red", "cap_red"), WEAR["short_hair"]("hair_grey"), WEAR["full_beard"]("hair_grey", "wood_dark"),
+                                     WEAR["sweater"]("flannel", "flannel"), WEAR["cargo_trousers"]("denim", "dark_brown"),
+                                     WEAR["wellingtons"]("wood_dark", "rubber")]}),
+    "farmer_kid": ("Play", {"Rainy day": [WEAR["mop_hair"]("hair_blond"), WEAR["hoodie"]("rust", "cream"), WEAR["cargo_trousers"]("denim", "denim"),
+                                          WEAR["wellingtons"]("rubber", "rubber")]}),
+}
+
+
+def outfit_recipes():
+    """Each extra outfit as a recipe of its own, keyed "person:outfit"."""
+    return {f"{key}:{name}": {**RECIPES[key], "pieces": pieces} for key, (_first, others) in OUTFITS.items() for name, pieces in others.items()}

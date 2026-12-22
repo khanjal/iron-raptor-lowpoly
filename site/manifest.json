@@ -17492,7 +17492,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2466,
+   "triangles": 2498,
    "size": [
     1.881,
     1.931,
@@ -17508,6 +17508,23 @@
     "Sit"
    ],
    "variants": [],
+   "options": [
+    {
+     "name": "Outfit",
+     "default": "Work",
+     "none": null,
+     "choices": [
+      {
+       "name": "Work",
+       "node": "GP_Farmer_01"
+      },
+      {
+       "name": "Cold day",
+       "node": "GP_Farmer_01_1"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Shirt",
@@ -17551,7 +17568,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2702,
+   "triangles": 2758,
    "size": [
     1.793,
     1.8,
@@ -17608,7 +17625,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2292,
+   "triangles": 2324,
    "size": [
     1.28,
     1.382,
@@ -17624,6 +17641,23 @@
     "Sit"
    ],
    "variants": [],
+   "options": [
+    {
+     "name": "Outfit",
+     "default": "Play",
+     "none": null,
+     "choices": [
+      {
+       "name": "Play",
+       "node": "GP_FarmerKid_01"
+      },
+      {
+       "name": "Rainy day",
+       "node": "GP_FarmerKid_01_1"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
      "part": "Shirt",

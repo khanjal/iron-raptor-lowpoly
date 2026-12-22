@@ -25,7 +25,7 @@ SKIN_TONES = {"Pale": "skin_pale", "Fair": "skin", "Tan": "skin_tan", "Brown": "
 DARK_SKIN = (SKIN_TONES["Brown"], SKIN_TONES["Deep"])      # lips are lighter on these, so the mouth still reads
 CLIPS = ("Idle", "Walk", "Run", "Sit")
 
-from kit_cast import RECIPES, WEAR
+from kit_cast import OUTFITS, RECIPES, WEAR, outfit_recipes
 
 # the pieces the farmer lends out
 FARMER_CAP, _HAIR, _BEARD, FARMER_SHIRT, JEANS, FARMER_BOOTS = RECIPES["farmer"]["pieces"]
@@ -106,41 +106,64 @@ def dress(recipe, mf=None, skin=None, body=True):
 
 def make(recipe, name, coll, **options):
     """The finished character: (mesh, rig, scale). The height is the committed model's whatever the build. A child is only ever made dressed."""
-    dressed = options.get("body", True) and {"top", "bottom"} <= {name for worn in recipe["pieces"] for name in worn.fills}
-    if recipe["base"] == "kid" and not dressed:
+    dressed = {"top", "bottom"} <= {name for worn in recipe["pieces"] for name in worn.fills}
+    if recipe["base"] == "kid" and options.get("body", True) and not dressed:
         raise ValueError("the kid is always fully dressed")
     rig = humanoid_rig.build(f"{name}_Rig", coll)
+    mesh, scale = add_mesh(recipe, name, coll, rig, **options)
+    rig.scale = (scale, scale, scale)
+    return mesh, rig, scale
+
+
+def add_mesh(recipe, name, coll, rig, **options):
+    """One dressed figure bound to a rig; returns (mesh, the scale that gives it the recipe's height)."""
     figure = dress(recipe, **options)
     figure.s.grow_head(HEAD_SIZE[recipe["base"]])
     mesh = figure.s.make(name, coll, figure.hidden)
     quadruped_rig.bind(mesh, rig)
     tall = figure.s.verts
     top, low = max(v.z for v in tall), min(v.z for v in tall)
-    scale = recipe["height"] / (top - low)
-    rig.scale = (scale, scale, scale)
-    return mesh, rig, scale
+    return mesh, recipe["height"] / (top - low)
+
+
+def option(mesh, name, order, default):
+    """Mark a mesh as one choice of the viewer's "Outfit" group."""
+    for prop, value in (("option_group", "Outfit"), ("option", name), ("option_order", order), ("option_default", default)):
+        mesh[prop] = value
 
 
 def build_into(key, coll):
     """One person of the cast in the given collection, without clips; returns its rig (tools/build_site_assets.py keys them and exports)."""
-    _mesh, rig, _scale = make(RECIPES[key], RECIPES[key]["id"], coll)
+    recipe = RECIPES[key]
+    mesh, rig, _scale = make(recipe, recipe["id"], coll)
+    first, others = OUTFITS.get(key, (None, {}))
+    if others:
+        option(mesh, first, 0, True)
+        for order, (name, pieces) in enumerate(others.items(), 1):
+            extra, _own = add_mesh({**recipe, "pieces": pieces}, f"{recipe['id']}_{order}", coll, rig)
+            option(extra, name, order, False)
     return rig
 
 
-def export(recipe, out, file_name=None, **options):
+def export(recipe, out, file_name=None, clips=None, **options):
     """Build one character in an empty file and write its GLB; returns its triangle count."""
     name = file_name or recipe["id"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     common.configure(reset=True, out=str(ROOT / "out"), glb=str(out), formats="glb", only={name})
     coll = common.fresh_collection(name)
     mesh, rig, scale = make(recipe, name, coll, **options)
-    for clip in CLIPS:
+    for clip in CLIPS if clips is None else clips:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
     common.export_glb(coll, name)
     mesh.data.calc_loop_triangles()
     tris = len(mesh.data.loop_triangles)
     print(f"BUILT {name} tris={tris} height={recipe['height']} scale={scale:.3f}")
     return tris
+
+
+def all_recipes():
+    """The cast, their other outfits and the proof recipes."""
+    return {**RECIPES, **outfit_recipes()}
 
 
 if __name__ == "__main__":
