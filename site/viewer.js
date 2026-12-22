@@ -337,7 +337,7 @@ export class Viewer {
       if (!o.isMesh || !o.material?.map) return;
       const m = o.material;
       m.userData.basePalette ||= m.map;
-      m.userData.baseGlow ||= m.emissiveMap;
+      if (m.userData.baseGlow === undefined) m.userData.baseGlow = m.emissiveMap; // (a lamp's was stored as it was loaded)
       const base = m.userData.basePalette;
       let p = made.get(base);
       if (!p) { p = { map: painted ? paintedTexture(base, this.paint, fade) : base, glow: null }; made.set(base, p); }
@@ -345,10 +345,11 @@ export class Viewer {
       if (!m.userData.baseGlow) return;
       if (painted) p.glow ||= this._glowMap(p.map, this.highlight); // a faded swatch does not glow
       m.emissiveMap = p.glow || m.userData.baseGlow;
+      if (m.userData.lamp) m.userData.dark = m.emissiveMap; // the picture it goes back to when the lights are off
     });
     for (const t of this._painted || []) t.dispose(); // the last call's, now on no material
     this._painted = painted ? [...made.values()].flatMap((p) => [p.map, p.glow]).filter(Boolean) : [];
-    this._applyLights(); // a lit lamp shines in the new picture
+    if (this.lamps?.length) this._applyLights(); // a lit lamp shines in the new picture
   }
 
   // Which swatches each mesh uses, worked out once from its UVs.
@@ -451,7 +452,6 @@ export class Viewer {
     for (const m of this.lamps || []) {
       m.userData.unlit ||= { strength: m.emissiveIntensity, colour: m.emissive.clone() };
       const { strength, colour } = m.userData.unlit;
-      if (m.emissiveMap !== m.map) m.userData.dark = m.emissiveMap; // as loaded or as last repainted
       m.emissiveMap = this.lightsOn ? m.map : m.userData.dark;
       m.emissiveIntensity = this.lightsOn ? LAMP_SHINE : strength;
       m.emissive = this.lightsOn ? new THREE.Color(this.tints[m.userData.lamp] ?? 0xffffff) : colour.clone();
@@ -506,6 +506,8 @@ export class Viewer {
           if (!o.isMesh) return;
           o.material = copyMaterial(o.material);
           o.material.userData.lamp = role;
+          // (after the copy: a material's userData is copied as JSON)
+          o.material.userData.baseGlow = o.material.userData.dark = o.material.emissiveMap;
           this.lamps.push(o.material);
         });
         continue;

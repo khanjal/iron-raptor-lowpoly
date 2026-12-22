@@ -108,7 +108,7 @@ function card(a) {
   img.addEventListener('error', () => { img.replaceWith(el('span', { class: 'muted', text: a.name[0] })); });
   const badges = el('div', { class: 'badges' });
   if (a.rigged && a.clips.length) badges.append(el('span', { class: 'badge', text: 'animated' }));
-  if (a.interactive) badges.append(el('span', { class: 'badge', text: 'opens' }));
+  if (movingRoles(a).length) badges.append(el('span', { class: 'badge', text: 'opens' }));
   if (a.variants.length) badges.append(el('span', { class: 'badge', text: a.variants.length + 1 + ' variants' }));
   const b = el('button', { type: 'button', onclick: () => open(a.id) },
     el('div', { class: 'img' }, img),
