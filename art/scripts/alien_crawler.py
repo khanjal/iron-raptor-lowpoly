@@ -110,8 +110,8 @@ def _idle(legs, tails, jaws, spine, breathe):
         pose.turn("Body", z=3.0 * wave(t))
         for k, name in enumerate(spine):
             pose.turn(name, z=-4.0 * wave(t, 1, 0.1 * k), x=1.5 * wave(t, 2, 0.2 * k))
-        pose.turn("Neck", x=3.0 * wave(t, 2), z=26.0 * wave(t, 1, 0.15))
-        pose.turn("Head", z=20.0 * wave(t, 1, 0.25), y=10.0 * wave(t, 2, 0.3))
+        pose.turn("Neck", x=3.0 * wave(t, 2), z=6.0 * wave(t, 1, 0.15))
+        pose.turn("Head", z=4.0 * wave(t, 1, 0.25), y=6.0 * wave(t, 2, 0.3))
         _head_moves(pose, t, 3, jaws, 9.0)
         _tails(pose, t, tails, 14.0)
         stand(pose, legs[2:])
@@ -179,8 +179,8 @@ def crawler_1():
     for side, s in SIDES:
         _tail(b, f"Tail_{side}", "Haunch", ((s * 0.05, 0.8, 0.33), (s * 0.2, 1.2, 0.31), (s * 0.34, 1.45, 0.26), (s * 0.52, 1.64, 0.2)), 0.09, hide)
     legs = _legs(limbs, (0.0, 0.5, 0.5, 0.0))
-    return b, _clips(legs, ("Tail_L", "Tail_R"), [("Jaw", (0.8, 0), 1)], ("Haunch",), (0.72, 0.26, 0.62, 0.04, 0.035, 5.0, 3.0, 6.0),
-                     (0.91, 0.4, 0.36, -0.05, 0.085, 3.0, 7.0, 14.0), (0.0, 0.1, 0.46, 0.56))
+    return b, _clips(legs, ("Tail_L", "Tail_R"), [("Jaw", (0.8, 0), 1)], ("Haunch",), (0.64, 0.26, 0.62, 0.04, 0.035, 5.0, 3.0, 6.0),
+                     (0.82, 0.4, 0.36, -0.05, 0.085, 3.0, 7.0, 14.0), (0.0, 0.1, 0.46, 0.56))
 
 
 def _long_neck(b, hide, ridge, belly):
@@ -242,10 +242,10 @@ def crawler_2():
     for k, y in enumerate((-0.28, 0.18, 0.66, 1.16)):
         for side, s in SIDES:
             limbs.append(_limb(b, f"{k + 1}_{side}", s, ("Body", "Body", "Mid", "Rear")[k], (0.17 if k == 3 else 0.24, y, 0.34), (0.52, y + 0.1, 0.5), (0.58, y - 0.04, 0.09), hide, joint, 0.76, fingers=3))
-            offsets.append((k * 0.27 + (0.0 if s > 0 else 0.5)) % 1.0)
+            offsets.append((k * 0.12 + (0.0 if s > 0 else 0.5)) % 1.0)
     _tail(b, "Tail", "Rear", ((0, 1.5, 0.3), (0, 1.85, 0.22), (0, 2.05, 0.24), (0, 2.2, 0.36)), 0.1, hide)
     legs = _legs(limbs, offsets)
-    run_order = [(k * 0.22 + (0.0 if s > 0 else 0.5)) % 1.0 for k in range(4) for _, s in SIDES]
+    run_order = [(k * 0.1 + (0.0 if s > 0 else 0.5)) % 1.0 for k in range(4) for _, s in SIDES]
     return b, _clips(legs, ("Tail",), jaws, ("Mid", "Rear"), (0.36, 0.24, 0.64, 0.01, 0.028, 6.0, 1.5, 4.0),
                      (0.52, 0.34, 0.4, -0.02, 0.07, 9.0, 3.0, 13.0), run_order, breathe=0.01)
 

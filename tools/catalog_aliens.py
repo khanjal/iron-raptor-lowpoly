@@ -60,7 +60,7 @@ RACES = {
                      ("energy_2", "GA_EnergyBeing_02", "Energy being, horned", GLOWING, _energy()),
                      ("energy_3", "GA_EnergyBeing_03", "Energy being, trailing", GLOWING, _energy())],
     "insectoid": [("insectoid_1", "GA_Insectoid_01", "Insectoid, mantis", "bug green mandibles claws", _insectoid("tractor_green", "corn_leaf", "leaf_dark", INSECT_GREEN)),
-                  ("insectoid_2", "GA_Insectoid_02", "Insectoid, horned", "bug brown mandibles claws", _insectoid("rust_dark", "rust", "black", INSECT_RUST)),
+                  ("insectoid_2", "GA_Insectoid_02", "Insectoid, horned", "bug brown mandibles claws", _insectoid("rust_dark", "rust", "dark_brown", INSECT_RUST)),
                   ("insectoid_3", "GA_Insectoid_03", "Insectoid, slender", "bug tan mandibles claws", _insectoid("crust", "teddy", "dark_brown", INSECT_SAND))],
     "crawler": [("crawler_1", "GA_Crawler_01", "Crawler, hammer head", "low four-legged grey horror", _crawler("grey_suit", "rubber", "shadow", "fur_grey")),
                 ("crawler_2", "GA_Crawler_02", "Crawler, shield head", "low many-legged brown horror", _crawler("dead_wood", "dark_brown", "fabric_brown", "wood_grey")),

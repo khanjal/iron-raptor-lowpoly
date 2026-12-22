@@ -8,15 +8,21 @@ from itertools import combinations
 from pathlib import Path
 
 from tests import glbrig
+from tests.glbflicker import flicker
+from tests.test_clean_mesh import shape
+from tests.test_flush_marks import triangles
 
 MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
 MANIFEST = MODELS.parent / "manifest.json"
 RACES = ("energy-being", "insectoid", "crawler", "synthetic-biologic", "signal-intelligence", "watcher", "phase-entity")
 WALKERS = ("insectoid", "crawler", "synthetic-biologic", "watcher")          # the rest hover
 TRIANGLES = (1500, 3700)
-FLOOR = 0.015                    # metres a claw or toe may dip below the floor in a clip
+FLOOR = 0.012                    # metres a claw or toe may dip below the floor in a clip
+CLEARS = 0.03                    # metres a swinging foot gets off the floor
+HOVERS = 0.05                    # metres a floating model keeps between itself and the floor
+FLAT = 1e-10                     # m2: a triangle with no area to speak of
 SAMPLES = 3                      # poses of each clip looked at for parts coming apart
-KEY_STEP = 4                     # every how many keys of a clip are looked at (the files have 60 a second)
+KEY_STEP = 4                     # every how many keys of a clip the rings are looked at (the files have 60 a second)
 CELLS = 32                       # the grid a silhouette is drawn on
 STRIDE = 0.08                    # a walking foot travels at least this share of the body's largest measure
 FASTER = 1.25                    # a running foot travels at least this many times as far as a walking one
@@ -64,6 +70,11 @@ def covered(tri):
             if u >= 0 and v >= 0 and u + v <= 1:
                 out.add((x, y))
     return out
+
+
+def moments(model, clip):
+    """Every key of a clip and half way to the next."""
+    return [k / 2 for k in range(2 * model.keys(clip) - 1)]
 
 
 def planted_steps(model, feet, clip):
@@ -155,24 +166,45 @@ class Group(unittest.TestCase):
                     self.assertEqual([(model.names[model.parts[i].bone], i) for i in glbrig.loose(posed, seen)], [])
 
     def test_nothing_sinks_below_the_floor(self):
-        for name, model in self.models.items():
+        for a in self.assets:
+            model, least = self.models[a["id"]], -FLOOR if race(a) in WALKERS else HOVERS
             for clip in model.clips:
-                with self.subTest(name, clip=clip):
-                    self.assertGreater(min(model.lowest(model.pose(clip, k)) for k in range(0, model.keys(clip), KEY_STEP)), -FLOOR)
+                with self.subTest(a["id"], clip=clip):
+                    self.assertGreater(min(model.lowest(model.pose(clip, k)) for k in moments(model, clip)), least)
 
     def test_planted_feet_move_back_at_one_speed_and_never_sideways(self):
         for a in self.assets:
             if race(a) not in WALKERS:
                 continue
             model = self.models[a["id"]]
-            start = "Hand" if race(a) == "crawler" else "Foot_"
-            steps = planted_steps(model, [i for i, name in enumerate(model.names) if name.startswith(start)], "Walk")
+            for clip in ("Walk", "Run"):
+                steps = planted_steps(model, feet_of(model, race(a)), clip)
+                with self.subTest(a["id"], clip=clip):
+                    forward = sorted(s[0] for s in steps)
+                    middle, quarter = forward[len(forward) // 2], len(forward) // 4
+                    self.assertLess(middle, 0.0)
+                    self.assertLess(forward[-quarter] - forward[quarter], 0.3 * -middle)
+                    self.assertLess(sorted(s[1] for s in steps)[len(steps) * 9 // 10], 0.004)
+
+    def test_every_swinging_foot_clears_the_floor(self):
+        for a in self.assets:
+            if race(a) not in WALKERS:
+                continue
+            model = self.models[a["id"]]
+            for clip in ("Walk", "Run"):
+                posed = [model.pose(clip, k) for k in range(model.keys(clip))]
+                for foot in feet_of(model, race(a)):
+                    parts = [p for p in model.parts if p.bone == foot]
+                    highest = max(min(glbrig.apply(pose[foot], q)[1] for p in parts for q in p.points) for pose in posed)
+                    with self.subTest(a["id"], clip=clip, foot=model.names[foot]):
+                        self.assertGreater(highest, CLEARS)
+
+    def test_clean_meshes(self):
+        for a in self.assets:
+            tris = triangles(MODELS / f"{a['id']}.glb")
             with self.subTest(a["id"]):
-                forward = sorted(s[0] for s in steps)
-                middle, quarter = forward[len(forward) // 2], len(forward) // 4
-                self.assertLess(middle, 0.0)
-                self.assertLess(forward[-quarter] - forward[quarter], 0.3 * -middle)
-                self.assertLess(sorted(s[1] for s in steps)[len(steps) * 9 // 10], 0.004)
+                self.assertEqual(sum(shape(*(q for q in t[1]))[0] < FLAT for t in tris), 0, "triangles without area")
+                self.assertEqual(flicker(tris), [], "two colours in one plane")
 
     def test_a_walk_and_a_run_stride_out_and_differ(self):
         for a in self.assets:

@@ -48,16 +48,16 @@ def _arm(body, s, parent, points, fat):
         strand(p, (VEIL, VEIL, TRAIL), pts[2:], (fat * 0.75, fat * 0.66, fat * 0.4, 0.004), n=8, steps=3)
 
 
-def _core(body, centre, r, high):
+def _core(body, centre, r, high, rings=(1.2, 1.35)):
     """The bright heart: a cut crystal of white light with two bands turning round it."""
     with body.bone("Heart", body.main, centre) as p:
         shard(p, CORE, centre, high * 2, r * 2, thick=r * 1.7)
         ball(p, CORE, centre, r * 0.72, n=10, rings=6)
-        torus(p, GLOW, centre, r * 1.45, 0.012, rot=(22, 12, 0), n=20, m=5)
-        torus(p, GLOW, centre, r * 1.7, 0.009, rot=(-30, 18, 0), n=20, m=5)
+        torus(p, GLOW, centre, r * rings[0], 0.012, rot=(22, 12, 0), n=20, m=5)
+        torus(p, GLOW, centre, r * rings[1], 0.009, rot=(-30, 18, 0), n=20, m=5)
 
 
-def _shards(body, centre, places):
+def _shards(body, places):
     """places: (x, y, z, length) of each shard; returns how many."""
     for i, (x, y, z, length) in enumerate(places):
         with body.bone(f"Shard{i + 1}", body.main, (x, y, z)) as p:
@@ -147,15 +147,15 @@ def energy_1():
     for s in (-1, 1):
         _arm(b, s, "Core", ((0.22, 0, 1.46), (0.46, 0, 1.54), (0.64, -0.03, 1.38), (0.7, -0.08, 1.14), (0.57, -0.13, 0.93), (0.63, -0.16, 0.76)), 0.09)
     _tail(b, "Core", 0.98, 0.18, 0.13, 0.09)
-    n = _shards(b, (0, 0, 1.3), _ring(6, 0.92, 0.7, 1.35, 0.28, 0.34))
-    return b, _clips(n, (0.92, 0.7), flames)
+    n = _shards(b, _ring(6, 1.02, 0.8, 1.35, 0.28, 0.34))
+    return b, _clips(n, (1.02, 0.8), flames)
 
 
 def energy_2():
     """The elder: a tall forked crown of flame, long reaching arms, a trailing train, three great shards."""
     b = Body("GA_EnergyBeing_02", "Core", (0, 0, 1.35))
     _torso(b, [(0.9, 0.06, 0.05), (1.04, 0.12, 0.11), (1.3, 0.21, 0.18), (1.55, 0.27, 0.19), (1.7, 0.31, 0.18), (1.8, 0.2, 0.13), (1.86, 0.08, 0.07)])
-    _core(b, (0, 0, 1.4), 0.15, 0.4)
+    _core(b, (0, -0.01, 1.38), 0.13, 0.36, rings=(0.95, 1.05))
     flow(b.p, GLOW, ((0, 0, 1.78), (0, 0, 1.92)), (0.065, 0.05), n=8)
     _head(b, "Core", (0, -0.02, 2.03), 0.16)
     flames = []
@@ -164,20 +164,20 @@ def energy_2():
         flames += [f"Horn_{side}", f"Wisp_{side}", f"Train_{side}"]
         _tongue(b, f"Horn_{side}", "Head", [(s * x, y, z) for x, y, z in ((0.08, 0.02, 2.14), (0.3, 0.05, 2.28), (0.45, 0.08, 2.5), (0.34, 0.1, 2.78))], 0.085)
         _tongue(b, f"Wisp_{side}", "Head", [(s * x, y, z) for x, y, z in ((0.04, 0.08, 2.15), (0.12, 0.17, 2.3), (0.07, 0.24, 2.42), (0.14, 0.34, 2.55))], 0.06)
-        with b.bone(f"Train_{side}", "Core", (s * 0.12, 0.12, 1.6)) as p:
-            flow(p, VEIL, ((s * 0.12, 0.12, 1.6), (s * 0.38, 0.24, 1.08), (s * 0.34, 0.34, 0.66)), (0.09, 0.075, 0.045), n=8, steps=4)
+        with b.bone(f"Train_{side}", "Core", (s * 0.15, 0.14, 1.62)) as p:
+            flow(p, VEIL, ((s * 0.15, 0.14, 1.62), (s * 0.38, 0.24, 1.08), (s * 0.34, 0.34, 0.66)), (0.09, 0.075, 0.045), n=8, steps=4)
             flow(p, TRAIL, ((s * 0.34, 0.34, 0.66), (s * 0.52, 0.45, 0.28)), (0.048, 0.004), n=7)
         _arm(b, s, "Core", ((0.2, 0, 1.68), (0.52, 0.02, 1.88), (0.84, 0.02, 1.97), (1.05, 0.0, 1.86), (1.12, -0.02, 1.64), (1.3, -0.04, 1.54)), 0.085)
-    _tail(b, "Core", 1.02, 0.1, 0.11, 0.06)
-    n = _shards(b, (0, 0, 1.4), [(-0.92, 0.2, 0.95, 0.66), (0.96, 0.15, 1.05, 0.66), (0.0, 0.66, 2.3, 0.6)])
-    return b, _clips(n, (1.0, 0.7), flames)
+    _tail(b, "Core", 1.02, 0.17, 0.11, 0.06)
+    n = _shards(b, [(-1.3, 0.28, 1.02, 0.66), (1.35, 0.22, 1.1, 0.66), (0.0, 0.96, 2.45, 0.6)])
+    return b, _clips(n, (1.4, 1.08), flames)
 
 
 def energy_3():
     """The young one: a drop of light that is nearly all face and core, a curl on top, many motes."""
     b = Body("GA_EnergyBeing_03", "Core", (0, 0, 1.0))
     _torso(b, [(0.68, 0.12, 0.12), (0.76, 0.24, 0.23), (0.88, 0.33, 0.31), (1.02, 0.36, 0.34), (1.18, 0.33, 0.31), (1.32, 0.25, 0.24), (1.43, 0.15, 0.14), (1.5, 0.08, 0.08)], n=14)
-    _core(b, (0, 0.1, 0.92), 0.17, 0.23)
+    _core(b, (0, 0.13, 0.88), 0.11, 0.17, rings=(0.9, 0.96))
     _head(b, "Core", (0, -0.14, 1.12), 0.22)
     flames = ["Flame1", "Flame2", "Flame3"]
     _tongue(b, "Flame1", "Core", ((0, 0.02, 1.46), (0.02, 0.06, 1.66), (0.15, 0.1, 1.77), (0.29, 0.1, 1.7)), 0.11)
@@ -186,7 +186,7 @@ def energy_3():
     for s in (-1, 1):
         _arm(b, s, "Core", ((0.3, -0.04, 0.98), (0.4, -0.06, 0.96), (0.47, -0.1, 0.9), (0.5, -0.14, 0.84), (0.5, -0.17, 0.77), (0.54, -0.19, 0.7)), 0.06)
     _tail(b, "Core", 0.73, 0.2, 0.14, 0.07)
-    n = _shards(b, (0, 0, 1.0), _ring(10, 0.66, 0.54, 1.08, 0.34, 0.18, start=0.0))
+    n = _shards(b, _ring(10, 0.66, 0.54, 1.08, 0.34, 0.18, start=0.0))
     return b, _clips(n, (0.66, 0.54), flames)
 
 

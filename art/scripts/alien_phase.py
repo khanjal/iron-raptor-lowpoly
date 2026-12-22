@@ -44,8 +44,10 @@ def _chip(p, points, y, thick, colour, edge, cuts=(0.1, 0.5, 0.9)):
         for j in range(len(outline)):
             n = (j + 1) % len(outline)
             p.poly(edge if i == 1 else colour, (rings[i][j], rings[i][n], rings[i + 1][n], rings[i + 1][j]), away_from=mid + Vector((0, y + thick / 2, 0)))
-    p.poly(colour, rings[0], facing=(0, -1, 0))
-    p.poly(colour, rings[-1], facing=(0, 1, 0))
+    for end, facing in ((rings[0], (0, -1, 0)), (rings[-1], (0, 1, 0))):
+        centre = sum(end, Vector()) / len(end)
+        for j, q in enumerate(end):          # a fan from the middle: the points along one edge would else make triangles with no area
+            p.poly(colour, (centre, q, end[(j + 1) % len(end)]), facing=facing)
 
 
 def _plate(p, y, at, size, colours):

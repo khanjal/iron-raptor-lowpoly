@@ -2,7 +2,7 @@
 
 from math import cos, pi, sin, tau
 
-from mathutils import Euler, Matrix, Vector
+from mathutils import Euler, Vector
 
 
 def _frame(axis):
@@ -102,12 +102,6 @@ def slab(p, colour, outline, thick, offset=(0, 0, 0)):
     a = [Vector(q) + o for q in outline]
     b = [q + Vector(thick) for q in a]
     p.loft_rings(colour, [a, b])
-
-
-def turned(point, about, deg):
-    """`point` turned about a vertical axis through `about`."""
-    m = Matrix.Rotation(deg * pi / 180, 3, "Z")
-    return Vector(about) + m @ (Vector(point) - Vector(about))
 
 
 def skin(p, rows, pick, n=8, spin=0.0, cap=True):

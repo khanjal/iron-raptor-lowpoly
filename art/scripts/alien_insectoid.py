@@ -53,7 +53,7 @@ def _head(body, centre, seat, width, shell, joint, horns=False, feelers=1.0):
 
 def _leg(body, s, side, hip_z, spread, shell, joint, thick):
     hip, knee = (s * 0.14, 0.12, hip_z), (s * spread, -0.22, hip_z * 0.62)
-    ankle, toe = (s * (spread - 0.02), 0.24, 0.27), (s * spread, 0.02, 0.055)
+    ankle, toe = (s * (spread - 0.02), 0.24, 0.27), (s * spread, 0.02, max(0.055, 0.048 * thick + 0.002))
     with body.bone(f"Thigh_{side}", "Hips", hip) as p:
         _joint(p, joint, hip, 0.085 * thick)
         flow(p, shell, (hip, Vector(hip).lerp(Vector(knee), 0.45), knee), (0.075 * thick, 0.095 * thick, 0.05 * thick), n=6, steps=1)
@@ -73,7 +73,7 @@ def _leg(body, s, side, hip_z, spread, shell, joint, thick):
             flow(p, CLAW, (toe, mid, tip + Vector((0, 0, 0.012))), (0.032 * thick, 0.022 * thick, 0.006), n=4, steps=1)
 
 
-def _raptor_arm(body, s, side, sh, el, wr, shell, joint, thick, teeth, reach):
+def _raptor_arm(body, side, sh, el, wr, shell, joint, thick, teeth, reach):
     with body.bone(f"UpperArm_{side}", "Spine", sh) as p:
         _joint(p, joint, sh, 0.085 * thick)
         flow(p, shell, (sh, Vector(sh).lerp(Vector(el), 0.5), el), (0.06 * thick, 0.075 * thick, 0.05 * thick), n=6, steps=1)
@@ -174,40 +174,41 @@ def _gait(stride, lift, duty, lean, drop, bob, arms, raised=0.0, running=0.0):
         pose.turn("Hips", z=-4.0 * wave(t))
         pose.turn("Spine", x=lean + 1.5 * wave(t, 2), z=6.0 * wave(t))
         pose.turn("Head", x=-lean * 0.8, z=-3.0 * wave(t))
-        pose.turn("Abdomen", x=(4.0 + 5.0 * running) * wave(t, 2, 0.1) - lean * 0.3 + 9.0 * running, z=-(6.0 + 8.0 * running) * wave(t, 1, 0.05))
+        pose.turn("Abdomen", x=(4.0 + 6.0 * running) * wave(t, 2, 0.1) - lean * 0.3 + 8.0 + 14.0 * running, z=-(3.0 + 3.0 * running) * wave(t, 1, 0.05))
+        pose.shift("Abdomen", (0, 0.03 + 0.02 * running, 0.05 + 0.03 * running))          # clear of thighs swung back
         for side, s in SIDES:
             pose.turn(f"UpperArm_{side}", x=-arms * 0.5 * s * wave(t) - lean * 0.2 - raised * (1.0 + 0.7 * running) - 24.0 * running, y=-s * running * (4.0 + 2.0 * raised))
             pose.turn(f"Fore_{side}", x=-arms * 0.4 * s * wave(t, 1, 0.1) - raised * (1.0 + 0.7 * running))
-            pose.turn(f"Arm2_{side}", x=arms * s * wave(t))
+            pose.turn(f"Arm2_{side}", x=arms * s * wave(t) * (1.0 - 0.6 * running) - (0.0 if raised else 57.0) * running)          # held up out of the knees' way
         _face(pose, t, 1)
         for k, (side, _) in enumerate(SIDES):
             pose.turn(f"Antenna_{side}", x=running * (-48.0 + 8.0 * wave(t, 2, 0.2 + 0.2 * k)))
-        plant(pose, LEGS, t, stride, lift, duty, toe=11.0 - 15.0 * running)
+        plant(pose, LEGS, t, stride, lift, duty, toe=11.0 - 11.0 * running)
     return move
 
 
-def _carry(upper, fore):
+def _carry(upper, fore, inward):
     """The forearms held forward and in like a cradle, the small arms against the chest; standing."""
     def move(pose, t):
-        _cradle(pose, t, upper, fore)
+        _cradle(pose, t, upper, fore, inward)
     return move
 
 
-def _cradle(pose, t, upper, fore):
+def _cradle(pose, t, upper, fore, inward):
     breath = wave(t, 2)
     pose.shift("Hips", (0, 0, -0.012 * (1.0 + breath)))
     pose.turn("Spine", x=-3.0 + 1.2 * breath)
     pose.turn("Head", x=5.0)
     pose.turn("Abdomen", x=2.0 * wave(t))
     for side, s in SIDES:
-        pose.turn(f"UpperArm_{side}", x=upper + breath, z=-s * 8.0)
-        pose.turn(f"Fore_{side}", x=fore, z=-s * 6.0)
-        pose.turn(f"Arm2_{side}", x=-8.0 + 3.0 * breath, z=-s * 22.0)
+        pose.turn(f"UpperArm_{side}", x=upper + breath, z=-s * 8.0 * inward)
+        pose.turn(f"Fore_{side}", x=fore, z=-s * 6.0 * inward)
+        pose.turn(f"Arm2_{side}", x=-8.0 + 3.0 * breath, z=-s * 6.0 * inward)
     _face(pose, t)
     stand(pose, LEGS)
 
 
-def _clips(walk, run, raised=0.0, cradle=(-22.0, 62.0)):
+def _clips(walk, run, raised=0.0, cradle=(-22.0, 62.0, 1.0)):
     return [("Idle", _idle(raised), 96), ("Walk", _gait(*walk, raised=raised), 32), ("Run", _gait(*run, raised=raised, running=1.0), 16), ("Carry", _carry(*cradle), 96)]
 
 
@@ -225,10 +226,10 @@ def insectoid_1():
              [(0.42, 1.0, 0.19, 0.09), (0.6, 0.95, 0.2, 0.09), (0.78, 0.86, 0.14, 0.07)])
     _head(b, (0, -0.2, 2.03), (-0.13, 1.79), 0.3, shell, joint)
     for side, s in SIDES:
-        _raptor_arm(b, s, side, (s * 0.19, -0.1, 1.56), (s * 0.34, -0.43, 1.12), (s * 0.28, -0.5, 1.74), shell, joint, 1.0, 5, (-s * 0.03, -0.14, -0.015))
+        _raptor_arm(b, side, (s * 0.19, -0.1, 1.56), (s * 0.34, -0.43, 1.12), (s * 0.28, -0.5, 1.74), shell, joint, 1.0, 5, (-s * 0.03, -0.14, -0.015))
         with b.bone(f"Fore_{side}", "", (0, 0, 0)) as p:
             flow(p, CLAW, ((s * 0.28, -0.5, 1.74), (s * 0.25, -0.62, 1.7), (s * 0.22, -0.66, 1.52), (s * 0.21, -0.63, 1.4)), (0.038, 0.032, 0.022, 0.003), n=7, steps=2)
-        _small_arm(b, s, side, (s * 0.13, -0.08, 1.24), (s * 0.36, -0.16, 1.05), (s * 0.3, -0.36, 1.04), joint)
+        _small_arm(b, s, side, (s * 0.13, -0.08, 1.24), (s * 0.2, -0.22, 1.05), (s * 0.09, -0.36, 1.04), joint)
         _leg(b, s, side, 0.9, 0.3, shell, joint, 1.0)
     return b, _clips((0.56, 0.13, 0.62, 4.0, 0.06, 0.02, 14.0), (1.15, 0.34, 0.36, 18.0, 0.11, 0.06, 36.0))
 
@@ -236,7 +237,7 @@ def insectoid_1():
 def insectoid_2():
     """The warrior: a broad pointed shield behind the head, head horns, long scythe blades."""
     b = Body("GA_Insectoid_02", "Hips", (0, 0.1, 0.95))
-    shell, under, joint = "rust_dark", "rust", "black"
+    shell, under, joint = "rust_dark", "rust", "dark_brown"
     _trunk(b, shell, under, joint, [(0.08, 1.02, 0.12, 0.11), (0.0, 1.22, 0.22, 0.17), (-0.06, 1.42, 0.27, 0.18), (-0.11, 1.64, 0.28, 0.16), (-0.14, 1.8, 0.1, 0.08)], 0.95,
            [(0.0, 1.28, 0.24, 0.185, 0.16), (-0.06, 1.48, 0.29, 0.19, 0.18), (-0.1, 1.67, 0.3, 0.175, 0.17)])
     with b.bone("Spine", "", (0, 0, 0)) as p:
@@ -247,10 +248,10 @@ def insectoid_2():
              [(0.4, 1.11, 0.17, 0.08), (0.54, 1.2, 0.14, 0.07)])
     _head(b, (0, -0.24, 1.96), (-0.13, 1.75), 0.27, shell, joint, horns=True, feelers=0.45)
     for side, s in SIDES:
-        _raptor_arm(b, s, side, (s * 0.28, -0.08, 1.6), (s * 0.63, -0.2, 1.28), (s * 0.66, -0.55, 1.5), shell, joint, 1.3, 3, (s * 0.04, -0.03, 0.14))
+        _raptor_arm(b, side, (s * 0.28, -0.08, 1.6), (s * 0.63, -0.2, 1.28), (s * 0.66, -0.55, 1.5), shell, joint, 1.3, 3, (s * 0.04, -0.03, 0.14))
         with b.bone(f"Fore_{side}", "", (0, 0, 0)) as p:
             flow(p, CLAW, ((s * 0.66, -0.55, 1.5), (s * 0.73, -0.8, 1.34), (s * 0.74, -0.9, 1.04), (s * 0.69, -0.86, 0.66)), ((0.03, 0.07), (0.028, 0.095), (0.02, 0.075), 0.003), n=6, steps=1)
-        _small_arm(b, s, side, (s * 0.16, -0.12, 1.22), (s * 0.38, -0.2, 1.06), (s * 0.3, -0.38, 1.06), joint)
+        _small_arm(b, s, side, (s * 0.16, -0.12, 1.22), (s * 0.2, -0.25, 1.07), (s * 0.085, -0.4, 1.08), joint)
         _leg(b, s, side, 0.93, 0.38, shell, joint, 1.3)
     return b, _clips((0.56, 0.13, 0.64, 3.0, 0.07, 0.022, 10.0), (1.1, 0.32, 0.38, 15.0, 0.12, 0.055, 28.0))
 
@@ -271,14 +272,14 @@ def insectoid_3():
     _head(b, (0, -0.62, 1.1), (-0.41, 1.04), 0.25, shell, joint, feelers=0.2)
     for side, s in SIDES:
         sh, el, wr = (s * 0.22, -0.26, 1.0), (s * 0.54, -0.34, 0.68), (s * 0.46, -0.66, 0.32)
-        _raptor_arm(b, s, side, sh, el, wr, shell, joint, 1.35, 3, (s * 0.12, 0.02, 0.04))
+        _raptor_arm(b, side, sh, el, wr, shell, joint, 1.35, 3, (s * 0.12, 0.02, 0.04))
         with b.bone(f"Fore_{side}", "", (0, 0, 0)) as p:
             flow(p, shell, (wr, (s * 0.46, -0.78, 0.22), (s * 0.46, -0.92, 0.13)), ((0.09, 0.07), (0.17, 0.055), (0.19, 0.035)), n=10, steps=2)
             for dx in (-0.14, -0.047, 0.047, 0.14):
                 flow(p, CLAW, ((s * 0.46 + dx, -0.9, 0.13), (s * 0.46 + dx * 1.25, -1.04, 0.1), (s * 0.46 + dx * 1.4, -1.11, 0.012)), (0.04, 0.026, 0.005), n=6, steps=1)
-        _small_arm(b, s, side, (s * 0.12, -0.28, 0.86), (s * 0.24, -0.4, 0.66), (s * 0.18, -0.55, 0.64), joint)
+        _small_arm(b, s, side, (s * 0.12, -0.28, 0.86), (s * 0.09, -0.45, 0.66), (s * 0.06, -0.59, 0.64), joint)
         _leg(b, s, side, 0.75, 0.36, shell, joint, 1.2)
-    return b, _clips((0.42, 0.11, 0.65, 2.0, 0.05, 0.016, 8.0), (0.72, 0.13, 0.44, 6.0, 0.07, 0.035, 22.0), raised=14.0, cradle=(-26.0, -34.0))
+    return b, _clips((0.42, 0.11, 0.65, 2.0, 0.05, 0.016, 8.0), (0.66, 0.09, 0.44, 6.0, 0.05, 0.03, 22.0), raised=14.0, cradle=(-26.0, -34.0, 0.0))
 
 
 MODELS = {"insectoid_1": insectoid_1, "insectoid_2": insectoid_2, "insectoid_3": insectoid_3}

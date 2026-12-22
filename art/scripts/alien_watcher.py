@@ -4,12 +4,15 @@ from math import cos, pi, radians, sin
 
 from mathutils import Vector
 
-from alien_rig import Body, plant, stand, wave
+from alien_rig import Body, plant, smooth, stand, step, wave
 from alien_shapes import ball, eye, flow, path, skin, spike
 
 SKIN, LIGHT, PUPIL = "linen", "glow_amber", "black"
 SIDES = (("L", 1), ("R", -1))
 FOLDS = 16
+CLOSED = 0.004                  # radians of front opening below the waist: none to speak of
+HEM = ("HemB_L", "HemB_R")
+KNEE = 0.52                     # the height of a Watcher's knee at rest
 
 
 def _sheet(p, colour, rows, folds=FOLDS, thick=0.022, cols=None):
@@ -26,24 +29,74 @@ def _sheet(p, colour, rows, folds=FOLDS, thick=0.022, cols=None):
 
 
 def _robe(body, colour, trim, under, rows, hem=0.09):
-    """The skirt: hem band and folded cloth open down the front, a darker under-robe inside. Its back hangs on its own bone (Train), so it can
-    sway and stream; the front and sides stay on the main bone."""
+    """The skirt: one closed length of folded cloth, with a hem band and a darker under-robe inside. The cloth is shared
+    between the body and four hem bones (front and back, left and right), so that it goes with the legs and streams without ever splitting."""
+    rows = [(*row[:4], CLOSED, row[5]) for row in rows[:-2]] + rows[-2:]          # a closed skirt: shins never cut through an edge
     low, waist = rows[0], rows[-2]
     edge = (low[0] + hem, low[1], low[2] * 0.93, low[3] * 0.93, low[4] * 0.97, low[5])
-    hang = [edge] + rows[1:-1]
-
-    def panel(p, cols):
-        _sheet(p, trim, [low, edge], cols=cols)
-        _sheet(p, colour, hang, cols=cols)
-
-    for cols in (range(0, 5), range(12, FOLDS + 1)):
-        panel(body.p, cols)
+    hip, knee = (0, 0.03, 0.96), (0, -0.06, KNEE)
+    for name in HEM:
+        with body.bone(name, body.main, (0, waist[1], waist[0])):
+            pass                                                # empty bones: only the skirt follows them
+    for side, x in SIDES:
+        with body.bone(f"Drape_{side}", body.main, (x * 0.09, hip[1], hip[2])):
+            pass
+        with body.bone(f"Fold_{side}", f"Drape_{side}", (x * 0.09, knee[1], knee[2])):
+            pass
+    with body.bone("Skirt", body.main, (0, waist[1], waist[0])) as p:
+        _sheet(p, trim, [low, edge])
+        _sheet(p, colour, _finer([edge] + rows[1:-1]))
+    body.soft["Skirt"] = _drape(body.main, low[0], waist[0], waist[1])
     _sheet(body.p, colour, rows[-2:])
-    with body.bone("Train", body.main, (0, waist[1], waist[0])) as p:
-        panel(p, range(4, 13))
     top = rows[-1]
-    skin(body.p, [((0, rows[1][1] + 0.02, 0.46), (0, 0, 1), rows[1][2] * 0.5, rows[1][3] * 0.5), ((0, top[1], top[0] + 0.03), (0, 0, 1), top[2] * 0.88, top[3] * 0.88)],
+    skin(body.p, [((0, waist[1], waist[0] - 0.14), (0, 0, 1), waist[2] * 0.7, waist[3] * 0.7), ((0, waist[1], waist[0]), (0, 0, 1), waist[2] * 0.85, waist[3] * 0.85), ((0, top[1], top[0] + 0.03), (0, 0, 1), top[2] * 0.88, top[3] * 0.88)],
          lambda i, j, d: under, n=10)
+
+
+def _finer(rows, cuts=3):
+    """The same cloth with more rings, so that it can bend over a knee; the folds stay as they are."""
+    out = [rows[0]]
+    for low, high in zip(rows, rows[1:]):
+        out += [tuple(a + (b - a) * k / cuts for a, b in zip(low, high)) for k in range(1, cuts + 1)]
+    return out
+
+
+def _ramp(u):
+    return smooth(min(max(u, 0.0), 1.0))
+
+
+def _drape(main, low, waist, middle):
+    """Which bones a point of the skirt follows: the body at the waist, lower down the leg of its side (above or below the knee),
+    and at the back partly the streaming hem."""
+    def weigh(co):
+        down = min(max((waist - co.z) / (waist - KNEE - 0.1), 0.0), 1.0) ** 0.5 * (0.55 + 0.45 * _ramp(co.z / 0.45))          # less at the ground, or the hem swings into the floor
+        below = _ramp((KNEE + 0.1 - co.z) / 0.2)
+        left = _ramp(0.5 + co.x / 0.14)
+        stream = 0.45 * _ramp(0.5 + (co.y - middle) / 0.22) * _ramp((waist - co.z) / (waist - low))
+        shares = {main: 1.0 - down}
+        for side, f in (("L", left), ("R", 1.0 - left)):
+            shares[f"Drape_{side}"] = down * f * (1.0 - stream) * (1.0 - below)
+            shares[f"Fold_{side}"] = down * f * (1.0 - stream) * below
+            shares[f"Hem_{side}"] = down * f * stream
+        shares["HemB_L"], shares["HemB_R"] = shares.pop("Hem_L"), shares.pop("Hem_R")
+        return shares
+    return weigh
+
+
+def _hem(pose, t, stride, lift, duty, trail, rise, sway):
+    """The robe goes with the legs inside it, and `trail` and `rise` stream its back out."""
+    for side, offset in (("L", 0.0), ("R", 0.5)):
+        by = step(t + offset, stride, lift, duty)[0]
+        aside = sway * wave(t, 1, 0.55)
+        flutter = wave(t, 2, 0.15 + offset * 0.3)
+        pose.shift(f"HemB_{side}", (aside * 1.5, max(by.y, 0.0) + trail * (1.0 + 0.2 * flutter), rise * (1.0 + 0.3 * flutter)))
+
+
+def _follow(pose):
+    """The skirt's leg bones turn as the legs do, but keep their own height: the hips drop inside the robe."""
+    for side, _ in SIDES:
+        pose.aim(f"Drape_{side}", pose.rot(f"Thigh_{side}"))
+        pose.aim(f"Fold_{side}", pose.rot(f"Shin_{side}"))
 
 
 def _legs(body, stance):
@@ -100,12 +153,14 @@ def _idle(eyes, hang):
     def move(pose, t):
         pose.turn("Torso", x=1.2 * wave(t))
         pose.turn("Head", z=16.0 * wave(t, 1, 0.1), x=1.5 * wave(t, 2))
-        pose.turn("Train", x=1.5 * (1.0 + wave(t, 1, 0.2)))
+        for side, _ in SIDES:
+            pose.shift(f"HemB_{side}", (0, 0.02 * (1.0 + wave(t, 1, 0.2)), 0))
         _look(pose, t, eyes)
         for side, s in SIDES:
             pose.turn(f"Arm_{side}", x=1.0 * wave(t, 1, 0.1 * s), y=-s * hang)
             pose.turn(f"Hand_{side}", x=6.0 * wave(t, 2, 0.2 * s))
         stand(pose, LEGS)
+        _follow(pose)
     return move
 
 
@@ -122,12 +177,13 @@ def _walk(eyes, hang):
         _crouch(pose, 0.03)
         pose.turn("Body", y=2.0 * wave(t, 1, 0.05), z=3.5 * wave(t, 1, 0.3))
         pose.turn("Torso", x=2.0, y=-1.5 * wave(t, 1, 0.05), z=-3.0 * wave(t, 1, 0.3))
-        pose.turn("Train", x=7.0 + 3.0 * wave(t, 2, 0.1), z=7.0 * wave(t, 1, 0.55))
+        _hem(pose, t, 0.36, 0.06, 0.68, 0.04, 0.01, 0.03)
         pose.turn("Head", x=-2.0, z=-2.0 * wave(t))
         _look(pose, t, eyes)
         for side, s in SIDES:
             pose.turn(f"Arm_{side}", y=-s * hang)
-        plant(pose, LEGS, t, 0.36, 0.06, 0.68, toe=14.0)
+        plant(pose, LEGS, t, 0.36, 0.085, 0.68, toe=9.0)
+        _follow(pose)
     return move
 
 
@@ -135,17 +191,18 @@ def _run(eyes, hang):
     """Leaning into it, the robe streaming out behind and the long hands reaching ahead."""
     def move(pose, t):
         pose.shift("Body", (0.02 * wave(t), 0, 0.022 * (1.0 + wave(t, 2, 0.25))))
-        _crouch(pose, 0.1)
+        _crouch(pose, 0.07)
         pose.turn("Torso", x=22.0 + 3.0 * wave(t, 2), z=4.0 * wave(t))
         pose.turn("Neck", x=-8.0)
         pose.turn("Head", x=-12.0, z=-3.0 * wave(t))
-        pose.turn("Train", x=24.0 + 6.0 * wave(t, 2, 0.15), z=5.0 * wave(t, 1, 0.4))
+        _hem(pose, t, 0.66, 0.16, 0.45, 0.22, 0.12, 0.03)
         _look(pose, t, eyes)
         for side, s in SIDES:
             pose.turn(f"Arm_{side}", x=-62.0 + 9.0 * s * wave(t), y=-s * hang)
             pose.turn(f"Fore_{side}", x=-24.0 + 7.0 * wave(t, 2, 0.2 * s))
             pose.turn(f"Hand_{side}", x=-10.0 + 14.0 * wave(t, 2, 0.35 + 0.1 * s))
         plant(pose, LEGS, t, 0.66, 0.16, 0.45, toe=16.0)
+        _follow(pose)
     return move
 
 
@@ -161,7 +218,7 @@ def watcher_1():
     """One great eye: a round pale face over a tall gold collar."""
     b = Body("GA_Watcher_01", "Body", (0, 0, 0.96))
     robe, trim, under = "navy", "alien_gold", "fabric_blue"
-    _robe(b, robe, trim, under, [(0.05, 0, 0.46, 0.38, 0.5, 0.1), (0.45, 0, 0.3, 0.25, 0.4, 0.13), (0.95, 0, 0.19, 0.16, 0.24, 0.12), (1.36, 0, 0.15, 0.12, 0.1, 0.06)])
+    _robe(b, robe, trim, under, [(0.13, 0, 0.46, 0.38, 0.5, 0.1), (0.45, 0, 0.3, 0.25, 0.4, 0.13), (0.95, 0, 0.19, 0.16, 0.24, 0.12), (1.36, 0, 0.15, 0.12, 0.1, 0.06)])
     with b.bone("Torso", "Body", (0, 0, 1.32)) as p:
         _sheet(p, robe, [(1.3, 0, 0.165, 0.135, 0.1, 0.05), (1.7, 0, 0.21, 0.14, 0.12, 0.06), (2.0, 0, 0.31, 0.18, 0.18, 0.07), (2.18, 0, 0.27, 0.16, 0.25, 0.05), (2.3, 0, 0.11, 0.09, 0.5, 0.0)])
         skin(p, [((0, 0, z), (0, 0, 1), rx, ry) for z, rx, ry in ((1.28, 0.13, 0.1), (1.7, 0.17, 0.11), (2.0, 0.25, 0.14), (2.24, 0.14, 0.09))], lambda i, j, d: under, n=10)
@@ -186,7 +243,7 @@ def watcher_2():
     """Many eyes: a wide low crescent of a head with stalked eyes along it, a violet robe, long arms held wide."""
     b = Body("GA_Watcher_02", "Body", (0, 0, 0.96))
     robe, trim, under = "alien_violet", "tile_green", "fabric_grey"
-    _robe(b, robe, trim, under, [(0.05, 0, 0.55, 0.44, 0.55, 0.11), (0.4, 0, 0.36, 0.3, 0.42, 0.15), (0.95, 0, 0.21, 0.17, 0.26, 0.13), (1.36, 0, 0.17, 0.13, 0.12, 0.06)])
+    _robe(b, robe, trim, under, [(0.13, 0, 0.55, 0.44, 0.55, 0.11), (0.4, 0, 0.36, 0.3, 0.42, 0.15), (0.95, 0, 0.21, 0.17, 0.26, 0.13), (1.36, 0, 0.17, 0.13, 0.12, 0.06)])
     with b.bone("Torso", "Body", (0, 0, 1.32)) as p:
         _sheet(p, robe, [(1.3, 0, 0.185, 0.145, 0.12, 0.05), (1.65, 0, 0.23, 0.15, 0.14, 0.08), (1.95, 0, 0.42, 0.21, 0.2, 0.09), (2.08, 0, 0.36, 0.18, 0.3, 0.07), (2.18, 0, 0.12, 0.1, 0.5, 0.0)])
         skin(p, [((0, 0, z), (0, 0, 1), rx, ry) for z, rx, ry in ((1.28, 0.15, 0.11), (1.65, 0.18, 0.12), (1.95, 0.34, 0.16), (2.12, 0.13, 0.08))], lambda i, j, d: under, n=10)
@@ -203,7 +260,7 @@ def watcher_2():
         name = f"Eye{k + 1}"
         with b.bone("Head", "", (0, 0, 0)) as p:
             flow(p, SKIN, ((x, -0.03, foot - 0.06), (x * 1.04, -0.07, (foot + top) / 2), (x * 1.08, -0.08, top)), (0.038, 0.026, 0.03), n=6, steps=2)
-        _great_eye(b, name, "Head", (x * 1.08, -0.09, top), r, lids=False)
+        _great_eye(b, name, "Head", (x * 1.08, -0.102, top), r, lids=False)
         eyes.append(name)
     _legs(b, 0.1)
     for side, s in SIDES:
@@ -215,7 +272,7 @@ def watcher_3():
     """The old one: bent under a wide crest, one eye hung low beneath a hood, a brown robe that trails."""
     b = Body("GA_Watcher_03", "Body", (0, 0.1, 0.96))
     robe, trim, under = "fabric_brown", "copper", "dark_brown"
-    _robe(b, robe, trim, under, [(0.05, 0.14, 0.52, 0.52, 0.42, 0.1), (0.45, 0.12, 0.32, 0.3, 0.34, 0.14), (0.95, 0.12, 0.23, 0.2, 0.22, 0.12), (1.34, 0.14, 0.2, 0.17, 0.1, 0.07)])
+    _robe(b, robe, trim, under, [(0.13, 0.1, 0.52, 0.54, 0.42, 0.1), (0.45, 0.03, 0.34, 0.34, 0.34, 0.14), (0.95, 0.08, 0.23, 0.2, 0.22, 0.12), (1.34, 0.14, 0.2, 0.17, 0.1, 0.07)])
     with b.bone("Torso", "Body", (0, 0.14, 1.3)) as p:
         _sheet(p, robe, [(1.28, 0.14, 0.215, 0.18, 0.1, 0.06), (1.6, 0.17, 0.28, 0.23, 0.12, 0.08), (1.86, 0.1, 0.34, 0.27, 0.2, 0.08), (2.04, 0.0, 0.3, 0.25, 0.3, 0.05), (2.18, -0.08, 0.14, 0.12, 0.6, 0.0)])
         skin(p, [((0, y, z), (0, 0, 1), rx, ry) for z, y, rx, ry in ((1.26, 0.14, 0.18, 0.15), (1.6, 0.16, 0.23, 0.18), (1.9, 0.08, 0.28, 0.21), (2.12, -0.06, 0.12, 0.09))], lambda i, j, d: under, n=10)

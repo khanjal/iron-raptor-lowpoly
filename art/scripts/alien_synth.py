@@ -43,7 +43,7 @@ def _tube(p, points, r=0.038):
         path(p, SKIN, (a - d * 0.03, a + d * 0.025, a + d * 0.055), (r * 2.1, r * 1.8, r * 1.15), n=4)
 
 
-def _foot(p, ankle, s, size):
+def _foot(p, ankle, size):
     """A flat broad foot: a pad on the floor, two bone toes forward and one heel spur."""
     x, y, _ = ankle
     stack(p, SKIN, [(0.0, x, y - 0.06, 0.12 * size, 0.17 * size), (0.055, x, y - 0.05, 0.11 * size, 0.155 * size), (0.13, x, y, 0.055 * size, 0.06 * size)], n=8)
@@ -66,7 +66,7 @@ def _legs(body, thick, spread):
             slab(p, BONE, ((s * spread - 0.075, -0.3, 0.63), (s * spread + 0.075, -0.3, 0.63), (s * spread + 0.035, -0.22, 0.86), (s * spread - 0.035, -0.22, 0.86)), (0, 0.09, 0))
         with body.bone(f"Foot_{side}", f"Shin_{side}", ankle) as p:
             _knob(p, ankle, 0.07 * thick)
-            _foot(p, ankle, s, thick)
+            _foot(p, ankle, thick)
 
 
 def _chest_colour(i, j, way):
@@ -119,7 +119,7 @@ def _head(body, z, crest=False):
             spike(p, BONE, (x, -0.455, z - 0.14), (x, -0.48, z - 0.08), 0.012)
 
 
-def _upper(body, side, s, sh, el, fat):
+def _upper(body, side, sh, el, fat):
     with body.bone(f"UpperArm_{side}", "Spine", sh) as p:
         _knob(p, sh, fat * 0.85, DEEP)
         _muscle(p, sh, el, fat)
@@ -174,7 +174,7 @@ def _gait(weights, stride, lift, duty, lean, drop, bob, swing, raised, out):
         pose.turn("Jaw", x=12.0 * (0.5 - 0.5 * sin(2 * pi * 2 * t + 1.3)))
         _arms(pose, t, 1, swing, raised, weights)
         pose.turn("UpperArm_R", y=out)          # a wide load is carried clear of the knees
-        plant(pose, LEGS, t, stride, lift, duty)
+        plant(pose, LEGS, t, stride, lift, duty, toe=8.0)
     return move
 
 
@@ -200,7 +200,7 @@ def synth_1():
         _pauldron(p, (-0.54, 0.02, 1.8), 0.3)
         for s, far in ((-1, 0.62), (1, 0.46)):
             _tube(p, ((s * 0.14, 0.26, 1.42), (s * 0.3, 0.52, 1.66), (s * far, 0.26, 1.9), (s * far, 0.04, 1.74)), 0.045)
-    _upper(b, "R", -1, (-0.52, 0.02, 1.68), (-0.86, 0.04, 1.24), 0.2)
+    _upper(b, "R", (-0.52, 0.02, 1.68), (-0.86, 0.04, 1.24), 0.2)
     with b.bone("Fore_R", "UpperArm_R", (-0.86, 0.04, 1.24)) as p:
         _knob(p, (-0.86, 0.04, 1.24), 0.15)
         _muscle(p, (-0.86, 0.04, 1.24), (-0.86, -0.2, 0.76), 0.25, spread=1.1, n=8)
@@ -236,7 +236,7 @@ def synth_2():
             slab(p, BONE, ((-0.035, y - 0.05, z), (-0.035, y + 0.14, z - 0.12), (-0.035, y + 0.46 - k * 0.06, z + 0.36 - k * 0.12)), (0.07, 0, 0))
         _pauldron(p, (0.54, 0.02, 1.8), 0.25)
         _tube(p, ((0.16, 0.26, 1.44), (0.46, 0.46, 1.7), (0.74, 0.3, 1.72), (0.74, 0.14, 1.5)), 0.045)
-    _upper(b, "L", 1, (0.52, 0.02, 1.68), (0.76, 0.2, 1.36), 0.18)
+    _upper(b, "L", (0.52, 0.02, 1.68), (0.76, 0.2, 1.36), 0.18)
     with b.bone("Fore_L", "UpperArm_L", (0.76, 0.2, 1.36)) as p:
         _knob(p, (0.76, 0.2, 1.36), 0.14)
         _muscle(p, (0.76, 0.2, 1.36), (0.7, -0.4, 1.12), 0.23, spread=1.1, n=8)
@@ -253,7 +253,7 @@ def synth_2():
         _muscle(p, (-0.68, -0.02, 1.32), (-0.54, -0.28, 1.18), 0.09)
         _knob(p, (-0.53, -0.3, 1.17), 0.07, SKIN)
         _claws(p, (-0.53, -0.32, 1.17), 0.85)
-    return b, _clips({"L": (0.25, 0.2), "R": (1.0, 1.0)}, WALK, RUN, out=3.0)
+    return b, _clips({"L": (0.25, 0.2), "R": (1.0, 1.0)}, WALK, RUN, out=6.0)
 
 
 def synth_3():
@@ -270,7 +270,7 @@ def synth_3():
                 torus(p, BONE, (s * 0.2, 0.345, z), 0.165 if z < 1.95 else 0.11, 0.022, n=8, m=3)
             _tube(p, ((s * 0.14, 0.2, 1.36), (s * 0.34, 0.4, 1.5), (s * 0.28, 0.42, 1.68)), 0.035)
         _pauldron(p, (0.5, 0.02, 1.78), 0.23)
-    _upper(b, "R", -1, (-0.46, 0.0, 1.66), (-0.74, 0.0, 1.32), 0.17)
+    _upper(b, "R", (-0.46, 0.0, 1.66), (-0.74, 0.0, 1.32), 0.17)
     with b.bone("Fore_R", "UpperArm_R", (-0.74, 0.0, 1.32)) as p:
         _knob(p, (-0.74, 0.0, 1.32), 0.13)
         _muscle(p, (-0.74, 0.0, 1.32), (-0.76, -0.36, 1.1), 0.17)

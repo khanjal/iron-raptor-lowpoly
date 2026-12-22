@@ -9,7 +9,7 @@ parent's, aim() sets them outright, reach() solves a two-bone limb so its end la
 
 import importlib
 from contextlib import contextmanager
-from math import cos, pi, radians, sin, sqrt
+from math import pi, radians, sin, sqrt
 
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector
@@ -30,6 +30,7 @@ class Body:
         self.main = main
         self.p = props_lib.Prop(name)
         self.bones = {ROOT: (None, Vector((0, 0, 0))), main: (ROOT, Vector(head))}
+        self.soft = {}                  # part name -> fn(point) giving {bone: weight}, for cloth that stretches between bones
 
     @contextmanager
     def bone(self, name, parent, head):
@@ -156,6 +157,19 @@ def stand(pose, legs):
 # The rig and its clips
 # ----------------------------------------------------------------------------------------------------------------------
 
+def _spread(mesh, part, weigh):
+    """Share the vertices of one part out between the bones `weigh` names (four at most, as the file holds)."""
+    group = mesh.vertex_groups[part]
+    mine = [v.index for v in mesh.data.vertices if any(g.group == group.index for g in v.groups)]
+    group.remove(mine)
+    for i in mine:
+        best = sorted(weigh(mesh.data.vertices[i].co).items(), key=lambda kv: -kv[1])[:4]
+        total = sum(w for _, w in best if w > 0.02)
+        for bone, w in best:
+            if w > 0.02:
+                mesh.vertex_groups[bone].add([i], w / total, "REPLACE")
+
+
 def _armature(body, coll):
     arm = bpy.data.armatures.new(f"{body.name}_Rig")
     rig = bpy.data.objects.new(f"{body.name}_Rig", arm)
@@ -207,6 +221,8 @@ def rig(body):
     for name in body.bones:
         if name not in mesh.vertex_groups:
             mesh.vertex_groups.new(name=name)
+    for name, weigh in body.soft.items():
+        _spread(mesh, name, weigh)
     armature = _armature(body, coll)
     mesh.parent = armature
     mesh.modifiers.new("Armature", "ARMATURE").object = armature
@@ -226,15 +242,17 @@ def _channels(pose, bones, rest):
 
 
 def key_clip(body, armature, name, move, frames):
-    """One looping action (frame frames+1 equals frame 1) keyed on every bone, parked on the rig as the clip `name`."""
+    """One looping action (its last key equals its first) on every bone, parked on the rig as the clip `name`. `frames` is its length at
+    FPS; it is keyed at the file's own rate, so that no key of the file is guessed between two poses (a fast foot would dip)."""
+    keys = round(frames * common.GLB_FPS / FPS)
     rest = {b.name: b.matrix_local.copy() for b in armature.data.bones}
     action = bpy.data.actions.new(name)
     armature.animation_data_create()
     armature.animation_data.action = action
     last = {}
-    for frame in range(1, frames + 2):
+    for frame in range(1, keys + 2):
         pose = Pose(body.bones)
-        move(pose, ((frame - 1) % frames) / frames)
+        move(pose, ((frame - 1) % keys) / keys)
         for bone, (quat, loc) in _channels(pose, body.bones, rest).items():
             if bone in last and last[bone].dot(quat) < 0.0:
                 quat.negate()
@@ -248,7 +266,7 @@ def key_clip(body, armature, name, move, frames):
     for pb in armature.pose.bones:
         pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
         pb.location = (0.0, 0.0, 0.0)
-    return common.stash_clip(armature, action, name, fps=FPS)
+    return common.stash_clip(armature, action, name, fps=common.GLB_FPS)
 
 
 def build(maker):
@@ -263,7 +281,3 @@ def build(maker):
 def wave(t, times=1, lag=0.0):
     """A sine that closes over the loop: `times` cycles per loop, `lag` of a cycle behind."""
     return sin(2.0 * pi * (times * t - lag))
-
-
-def wave_cos(t, times=1, lag=0.0):
-    return cos(2.0 * pi * (times * t - lag))
