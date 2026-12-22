@@ -104,3 +104,5 @@ import species_wild
 SPECIES.update(species_wild.WILD)
 import species_small
 SPECIES.update(species_small.SMALL)
+import species_forest
+SPECIES.update(species_forest.FOREST)
