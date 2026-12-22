@@ -1,2 +1,226 @@
-"""stub"""
-MODELS = {}
+"""Crawler: low and long, belly near the floor, elbows cocked over its back, splayed long-fingered hands, a wide head with rows of red eyes."""
+
+from math import pi, sin
+
+from mathutils import Quaternion, Vector
+
+from alien_rig import Body, plant, stand, wave
+from alien_shapes import ball, flow, lens, path, skin, spike
+
+EYE, MOUTH, TOOTH = "glow_red", "black", "horn_cream"
+SIDES = (("L", 1), ("R", -1))
+
+
+def _hand(p, at, s, forward, colour, size, fingers=4, claws=True):
+    """A splayed hand flat on the floor, its long fingers reaching."""
+    x, y, z = at
+    palm = (x + s * 0.02, y - 0.09 * forward * size, 0.05)
+    path(p, colour, (at, palm), (0.05 * size, (0.085 * size, 0.045)), n=6)
+    spread = ((-0.14, -0.29), (0.02, -0.36), (0.17, -0.26), (0.22, -0.03))[:fingers]
+    for dx, dy in spread:
+        tip = Vector((x + s * dx * size, y + dy * size * forward, 0.012))
+        knuckle = Vector(((x + tip.x) / 2 + s * 0.02, (y + tip.y) / 2, 0.13 * size))
+        path(p, colour, (palm, knuckle, tip), (0.032 * size, 0.03 * size, 0.009), n=4)
+        if claws:
+            spike(p, TOOTH, tip, tip + Vector((s * dx * 0.2, -0.06 * forward, -0.01)), 0.012)
+
+
+def _limb(body, name, s, parent, root, elbow, wrist, skin_colour, joint, size=1.0, forward=1.0, fingers=4):
+    """One limb of three bones: Upper_, Lower_ and Hand_; returns (upper, lower, hand) for the gait."""
+    a, b, c = (Vector((s * v[0], v[1], v[2])) for v in (root, elbow, wrist))
+    upper, lower, hand = f"Upper{name}", f"Lower{name}", f"Hand{name}"
+    fine = size > 0.8                                                # the many short legs are plainer
+    sides, rounds = (7, 3) if fine else (5, 2)
+    with body.bone(upper, parent, a) as p:
+        ball(p, joint, a, 0.095 * size, n=sides - 1, rings=rounds)
+        flow(p, skin_colour, (a, a.lerp(b, 0.45), b), (0.08 * size, 0.12 * size, 0.052 * size), n=sides, steps=1)
+    with body.bone(lower, upper, b) as p:
+        ball(p, joint, b, 0.07 * size, n=sides - 1, rings=rounds)
+        flow(p, skin_colour, (b, b.lerp(c, 0.35), c), (0.052 * size, 0.074 * size, 0.036 * size), n=sides, steps=1)
+    with body.bone(hand, lower, c) as p:
+        ball(p, joint, c, 0.047 * size, n=sides - 1, rings=rounds)
+        _hand(p, c, s, forward, skin_colour, size, fingers, claws=fine)
+    return upper, lower, hand
+
+
+def _trunk(p, rows, skin_colour, stripe, belly, n=12):
+    """A trunk of rows (y, z, half width, half height): a dark ridge down the back, a pale belly."""
+    skin(p, [((0, y, z), (0, 1, 0), rx, rz) for y, z, rx, rz in rows],
+         lambda i, j, d: stripe if d.z > 0.9 else (belly if d.z < -0.55 else skin_colour), n=n)
+
+
+def _spines(p, points, high):
+    for y, z in points:
+        spike(p, TOOTH, (0, y, z), (0, y + high * 0.9, z + high), high * 0.3, n=5)
+
+
+def _fangs(p, y, z, half, count, drop, length):
+    """A row of teeth along a mouth `half` wide at depth y."""
+    for k in range(count):
+        x = -half + 2 * half * (k + 0.5) / count
+        spike(p, TOOTH, (x, y, z), (x, y - 0.015, z + drop * length), length * 0.3)
+
+
+def _red_eyes(p, places, r):
+    """Each eye a lit bead in a dark socket, standing clear of the hide."""
+    for s in (-1, 1):
+        for x, y, z, k in places:
+            ball(p, MOUTH, (s * x, y + r * 0.35 * k, z), r * k * 1.35, n=8, rings=4, deep=0.6)
+            ball(p, EYE, (s * x, y - r * 0.25 * k, z + r * 0.1), r * k, n=8, rings=4, deep=0.8)
+
+
+def _tail(body, name, parent, pts, fat, colour):
+    with body.bone(f"{name}1", parent, pts[0]) as p:
+        flow(p, colour, pts[:2], (fat, fat * 0.6), n=6, steps=1)
+    with body.bone(f"{name}2", f"{name}1", pts[1]) as p:
+        flow(p, colour, pts[1:], (fat * 0.62, fat * 0.3, 0.004), n=6, steps=2)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Clips
+# ----------------------------------------------------------------------------------------------------------------------
+
+def _head_moves(pose, t, times, jaws, jaw_open):
+    for name, axis, s in jaws:
+        a = jaw_open * (0.5 - 0.5 * sin(2 * pi * times * t + 1.4))
+        pose.turn(name, x=a * axis[0] * s, z=a * axis[1] * s)
+
+
+def _tails(pose, t, tails, amp):
+    for k, name in enumerate(tails):
+        pose.turn(f"{name}1", z=amp * wave(t, 1, 0.3 * k), x=amp * 0.3 * wave(t, 2, 0.1 * k))
+        pose.turn(f"{name}2", z=amp * 1.5 * wave(t, 1, 0.3 * k + 0.2))
+
+
+def _idle(legs, tails, jaws, breathe):
+    def move(pose, t):
+        pose.shift("Body", (0.02 * wave(t), 0, -breathe * (1.0 + wave(t, 2))))
+        pose.turn("Body", z=2.0 * wave(t))
+        pose.turn("Neck", x=2.0 * wave(t, 2), z=9.0 * wave(t, 1, 0.15))
+        pose.turn("Head", z=12.0 * wave(t, 2, 0.1), y=9.0 * wave(t, 1, 0.3))
+        _head_moves(pose, t, 3, jaws, 9.0)
+        _tails(pose, t, tails, 10.0)
+        stand(pose, legs)
+    return move
+
+
+def _gait(legs, tails, jaws, stride, lift, duty, drop, bob, weave):
+    def move(pose, t):
+        pose.shift("Body", (0.025 * wave(t), 0, -drop + bob * wave(t, 2)))
+        pose.turn("Body", z=weave * wave(t), y=1.5 * wave(t, 1, 0.25))
+        pose.turn("Neck", z=-weave * 1.3 * wave(t), x=2.0 * wave(t, 2, 0.2))
+        pose.turn("Head", z=-weave * 0.5 * wave(t, 1, 0.1))
+        _head_moves(pose, t, 2, jaws, 12.0)
+        _tails(pose, t, tails, 14.0)
+        plant(pose, legs, t, stride, lift, duty, toe=18.0)
+    return move
+
+
+def _clips(legs, tails, jaws, walk, run, breathe=0.014):
+    return [("Idle", _idle(legs, tails, jaws, breathe), 96), ("Walk", _gait(legs, tails, jaws, *walk), 28), ("Run", _gait(legs, tails, jaws, *run), 14)]
+
+
+def _legs(limbs, offsets):
+    return [(u, l, h, o) for (u, l, h), o in zip(limbs, offsets)]
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# The three
+# ----------------------------------------------------------------------------------------------------------------------
+
+def crawler_1():
+    """The hunter: four muscled limbs, a wide hammer of a head held just off the floor, a split tail."""
+    b = Body("GA_Crawler_01", "Body", (0, 0.2, 0.36))
+    hide, joint, ridge, belly = "grey_suit", "rubber", "shadow", "fur_grey"
+    _trunk(b.p, [(-0.55, 0.36, 0.15, 0.12), (-0.3, 0.42, 0.34, 0.22), (0.12, 0.32, 0.19, 0.14), (0.52, 0.37, 0.28, 0.19), (0.85, 0.33, 0.11, 0.1)], hide, ridge, belly)
+    _spines(b.p, [(-0.42, 0.55), (-0.25, 0.61), (-0.05, 0.5), (0.45, 0.53), (0.66, 0.47)], 0.18)
+    with b.bone("Neck", "Body", (0, -0.5, 0.36)) as p:
+        flow(p, hide, ((0, -0.48, 0.36), (0, -0.68, 0.28), (0, -0.86, 0.3)), (0.14, 0.11, 0.11), n=10, steps=2)
+    with b.bone("Head", "Neck", (0, -0.82, 0.3)) as p:
+        skin(p, [((0, y, z), (0, -1, 0), rx, rz) for y, z, rx, rz in ((-0.76, 0.3, 0.13, 0.1), (-0.93, 0.33, 0.42, 0.14), (-1.07, 0.34, 0.5, 0.11), (-1.17, 0.33, 0.42, 0.055))],
+             lambda i, j, d: ridge if d.z > 0.92 else (MOUTH if d.z < -0.7 else hide), n=14)
+        _red_eyes(p, [(0.13, -1.15, 0.385, 1.15), (0.26, -1.145, 0.375, 0.95), (0.37, -1.12, 0.36, 0.75)], 0.043)
+        _fangs(p, -1.165, 0.285, 0.36, 9, -1, 0.09)
+    with b.bone("Jaw", "Head", (0, -0.85, 0.24)) as p:
+        flow(p, MOUTH, ((0, -0.86, 0.225), (0, -1.0, 0.17), (0, -1.15, 0.13)), ((0.1, 0.035), (0.38, 0.03), (0.32, 0.012)), n=10, steps=1)
+        _fangs(p, -1.145, 0.13, 0.28, 8, 1, 0.085)
+    limbs = [_limb(b, f"F_{side}", s, "Body", (0.26, -0.3, 0.44), (0.7, -0.02, 0.8), (0.72, -0.6, 0.13), hide, joint, 1.15) for side, s in SIDES]
+    limbs += [_limb(b, f"H_{side}", s, "Body", (0.2, 0.55, 0.39), (0.58, 0.95, 0.72), (0.62, 0.55, 0.12), hide, joint) for side, s in SIDES]
+    for side, s in SIDES:
+        _tail(b, f"Tail_{side}", "Body", ((s * 0.05, 0.8, 0.33), (s * 0.2, 1.2, 0.26), (s * 0.34, 1.45, 0.17), (s * 0.52, 1.64, 0.09)), 0.09, hide)
+    legs = _legs(limbs, (0.0, 0.5, 0.5, 0.0))
+    return b, _clips(legs, ("Tail_L", "Tail_R"), [("Jaw", (1.6, 0), 1)], (0.34, 0.14, 0.65, 0.035, 0.015, 3.0), (0.52, 0.22, 0.45, 0.06, 0.035, 6.0))
+
+
+def crawler_2():
+    """The long adult: a broad head shield, a long ringed neck, a low body on many short legs."""
+    b = Body("GA_Crawler_02", "Body", (0, 0.35, 0.34))
+    hide, joint, ridge, belly = "dead_wood", "dark_brown", "fabric_brown", "wood_grey"
+    rows = []
+    for k, y in enumerate((-0.35, -0.02, 0.31, 0.64, 0.97, 1.3)):
+        w = (0.3, 0.34, 0.33, 0.3, 0.26, 0.2)[k]
+        rows += [(y - 0.13, 0.32, w * 0.62, 0.11), (y + 0.05, 0.36, w, 0.17)]
+    _trunk(b.p, rows + [(1.55, 0.3, 0.08, 0.07)], hide, ridge, belly)
+    _spines(b.p, [(-0.3, 0.5), (0.03, 0.51), (0.36, 0.51), (0.69, 0.5), (1.02, 0.49), (1.35, 0.47)], 0.11)
+    with b.bone("Neck", "Body", (0, -0.42, 0.34)) as p:
+        for k in range(2):
+            _trunk(p, [(-0.45 - 0.17 * k, 0.35 + 0.07 * k, 0.09, 0.08), (-0.55 - 0.17 * k, 0.385 + 0.07 * k, 0.155, 0.13), (-0.65 - 0.17 * k, 0.42 + 0.07 * k, 0.09, 0.08)], hide, ridge, belly, n=8)
+    with b.bone("Neck2", "Neck", (0, -0.79, 0.49)) as p:
+        for k in range(2):
+            _trunk(p, [(-0.77 - 0.16 * k, 0.49 - 0.02 * k, 0.09, 0.08), (-0.86 - 0.16 * k, 0.49 - 0.02 * k, 0.145, 0.12), (-0.96 - 0.16 * k, 0.47 - 0.02 * k, 0.08, 0.075)], hide, ridge, belly, n=8)
+    with b.bone("Head", "Neck2", (0, -1.08, 0.47)) as p:
+        # the shield: a broad crescent plate, scalloped at the back, the face under its front edge
+        skin(p, [((0, y, z), (0, -1, 0.25), rx, rz) for y, z, rx, rz in ((-0.98, 0.66, 0.34, 0.035), (-1.1, 0.64, 0.66, 0.07), (-1.28, 0.55, 0.58, 0.1), (-1.44, 0.46, 0.3, 0.075), (-1.5, 0.43, 0.08, 0.04))],
+             lambda i, j, d: ridge if d.z > 0.75 or abs(d.x) > 0.93 else hide, n=14)
+        for s in (-1, 1):
+            for x, y, length in ((0.2, -0.98, 0.2), (0.43, -1.0, 0.24), (0.62, -1.1, 0.26)):
+                spike(p, TOOTH, (s * x, y, 0.66), (s * x * 1.2, y + length, 0.7), 0.045, n=5)
+        ball(p, hide, (0, -1.28, 0.42), 0.17, n=10, rings=5, squash=0.85)
+        _red_eyes(p, [(0.1, -1.475, 0.47, 1.0), (0.26, -1.45, 0.49, 0.8)], 0.055)
+        ball(p, MOUTH, (0, -1.41, 0.34), 0.1, n=10, rings=5, squash=0.7)
+    jaws = []
+    for side, s in SIDES:
+        root = (s * 0.11, -1.36, 0.34)
+        with b.bone(f"Jaw_{side}", "Head", root) as p:
+            flow(p, hide, (root, (s * 0.24, -1.52, 0.27), (s * 0.15, -1.65, 0.22), (s * 0.015, -1.66, 0.22)), (0.065, 0.055, 0.035, 0.005), n=6, steps=2)
+            for x, y in ((0.2, -1.52), (0.13, -1.62)):
+                spike(p, TOOTH, (s * x, y, 0.26), (s * (x - 0.1), y - 0.01, 0.26), 0.022)
+        jaws.append((f"Jaw_{side}", (0, 1.0), s))
+    limbs = []
+    offsets = []
+    for k, y in enumerate((-0.28, 0.18, 0.66, 1.16)):
+        for side, s in SIDES:
+            limbs.append(_limb(b, f"{k + 1}_{side}", s, "Body", (0.24, y, 0.34), (0.52, y + 0.1, 0.5), (0.58, y - 0.04, 0.09), hide, joint, 0.76, fingers=3))
+            offsets.append((k * 0.27 + (0.0 if s > 0 else 0.5)) % 1.0)
+    _tail(b, "Tail", "Body", ((0, 1.5, 0.3), (0, 1.85, 0.22), (0, 2.05, 0.24), (0, 2.2, 0.36)), 0.1, hide)
+    legs = _legs(limbs, offsets)
+    return b, _clips(legs, ("Tail",), jaws, (0.22, 0.09, 0.68, 0.02, 0.008, 3.0), (0.3, 0.13, 0.5, 0.03, 0.015, 6.0), breathe=0.01)
+
+
+def crawler_3():
+    """The dragger: two huge arms haul a heavy front and a tapering body; no hind legs."""
+    b = Body("GA_Crawler_03", "Body", (0, 0.2, 0.3))
+    hide, joint, ridge, belly = "fur_grey", "grey_suit", "metal_dark", "office_grey"
+    _trunk(b.p, [(-0.5, 0.44, 0.2, 0.16), (-0.2, 0.54, 0.44, 0.28), (0.22, 0.33, 0.28, 0.19), (0.62, 0.2, 0.19, 0.14), (0.95, 0.13, 0.12, 0.1)], hide, ridge, belly)
+    _spines(b.p, [(-0.38, 0.72), (-0.16, 0.79), (0.08, 0.6), (0.34, 0.4), (0.6, 0.3)], 0.2)
+    for side, s in SIDES:
+        for y, out in ((0.45, 0.5), (0.8, 0.4)):
+            flow(b.p, hide, ((s * 0.1, y, 0.15), (s * out * 0.7, y + 0.13, 0.11), (s * out, y + 0.27, 0.015)), (0.07, 0.045, 0.006), n=6, steps=1)
+    with b.bone("Neck", "Body", (0, -0.44, 0.44)) as p:
+        flow(p, hide, ((0, -0.42, 0.45), (0, -0.58, 0.42), (0, -0.68, 0.42)), (0.19, 0.17, 0.18), n=10, steps=1)
+    with b.bone("Head", "Neck", (0, -0.62, 0.42)) as p:
+        skin(p, [((0, y, z), (0, -1, 0), rx, rz) for y, z, rx, rz in ((-0.55, 0.43, 0.16, 0.14), (-0.7, 0.45, 0.33, 0.23), (-0.86, 0.45, 0.31, 0.22), (-0.95, 0.44, 0.19, 0.16))],
+             lambda i, j, d: ridge if d.z > 0.9 else hide, n=14)
+        ball(p, MOUTH, (0, -0.95, 0.38), 0.15, n=12, rings=6, squash=1.05, deep=0.35)
+        _fangs(p, -1.0, 0.525, 0.11, 5, -1, 0.09)
+        _red_eyes(p, [(0.17, -0.93, 0.6, 1.0), (0.29, -0.87, 0.53, 0.75)], 0.055)
+    with b.bone("Jaw", "Head", (0, -0.82, 0.28)) as p:
+        flow(p, hide, ((0, -0.8, 0.27), (0, -0.93, 0.22), (0, -1.02, 0.22)), ((0.14, 0.05), (0.16, 0.045), (0.09, 0.02)), n=10, steps=1)
+        _fangs(p, -1.0, 0.24, 0.11, 5, 1, 0.085)
+    limbs = [_limb(b, f"F_{side}", s, "Body", (0.34, -0.22, 0.58), (0.94, 0.14, 0.98), (0.92, -0.7, 0.19), hide, joint, 1.6) for side, s in SIDES]
+    _tail(b, "Tail", "Body", ((0, 0.92, 0.13), (0, 1.25, 0.1), (0, 1.45, 0.09), (0, 1.72, 0.09)), 0.11, hide)
+    legs = _legs(limbs, (0.0, 0.5))
+    return b, _clips(legs, ("Tail",), [("Jaw", (1.6, 0), 1)], (0.36, 0.2, 0.68, 0.035, 0.012, 3.0), (0.54, 0.3, 0.56, 0.05, 0.028, 6.0))
+
+
+MODELS = {"crawler_1": crawler_1, "crawler_2": crawler_2, "crawler_3": crawler_3}
