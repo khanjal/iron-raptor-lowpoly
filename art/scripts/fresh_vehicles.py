@@ -870,7 +870,7 @@ def _pickup_side(p, body, s, hw, belt):
     span(p, BLK, s * 0.84, s * 1.04, -1.20, 1.10, 0.36, 0.43)
     for y in (-0.8, 0.7):
         span(p, DARK, s * 0.44, s * 0.88, y - 0.04, y + 0.04, 0.37, 0.41)
-    span(p, BLK, s * 0.85, s * 0.95, -1.0, 0.95, 0.425, 0.515)
+    span(p, BLK, s * 0.85, s * 0.95, -1.0, 0.99, 0.425, 0.5195)
     x_low, x_high, top = hw - 0.05, hw - 0.145, PICKUP_TOP - 0.05
 
     def paint(p, s, x_out, y0, y1):
@@ -1018,7 +1018,7 @@ def ambulance(body="paint_white", name="GV_Ambulance_White_01"):
 def _cab_side(p, body, s, hw, belt, top=2.38, extra=None):
     side = "L" if s > 0 else "R"
     side_body(p, body, s * hw, -2.78, -1.874 - DOOR_R - GAP, 0.50, belt, arch=(-1.75, 0.36, 0.45), drop=0.18)
-    arc = [(-1.75 + 0.47 * math.cos(math.radians(a)), 0.36 + 0.47 * math.sin(math.radians(a))) for a in (104, 85, 65, 45, 25, 13)]
+    arc = [(-1.75 + 0.46 * math.cos(math.radians(a)), 0.36 + 0.46 * math.sin(math.radians(a))) for a in (104, 85, 65, 45, 25, 13)]
     door(p, f"{FRONT_DOOR}{side}", s, body, (s * (hw - DOOR_R), -1.874, 0.755), [(-1.874, arc[0][1])] + arc + [(-0.93, 0.47)], belt,
          (CAB_WINDOW_W[0], CAB_WINDOW_W[1], 1.98, (-1.72, -1.38, -0.97, -0.97)), limit=70.0,
          mirror_at=(BLK, 0.97, -1.80, 1.18), extra=extra)
@@ -1312,9 +1312,10 @@ def _van_side_door(p, body, hw):
         for z in (0.93, 1.78):
             span(p, body, x_out + 0.001, x_out - 0.012, y0 + 0.05, y1 - 0.05, z, z + 0.05)
         span(p, BLK, x_out + 0.001, x_out - 0.02, y0 + 0.08, y0 + 0.24, 1.20, 1.25)
-        for ya, yb, za, zb in ((y0, y0 + 0.018, 0.49, SLIDE_TOP + 0.06), (y1 - 0.018, y1, 0.49, SLIDE_TOP + 0.06),
-                               (y0, y1, SLIDE_TOP + 0.042, SLIDE_TOP + 0.06), (y0, y1, 0.49, 0.508)):
-            span(p, BLK, x_out + 0.001, x_out - 0.006, ya, yb, za, zb)
+        low, high, front, back = 0.491, SLIDE_TOP + 0.059, y0 + 0.001, y1 - 0.001
+        for ya, yb, za, zb in ((front, front + 0.018, low, high), (back - 0.018, back, low, high),
+                               (front, back, high - 0.018, high), (front, back, low, low + 0.018)):
+            span(p, BLK, x_out + 0.001, x_out - 0.006, ya, yb, za, zb)     # a hair inside the door's edges: no shared faces
 
 
 def _van_roof(p, body):
