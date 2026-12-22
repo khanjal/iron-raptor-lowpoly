@@ -78,7 +78,7 @@ It has to be served over http (a `file://` page cannot load the models). Publish
 | `triangles`, `size` | triangle count; `[width, height, depth]` in metres |
 | `glb`, `thumb` | paths under `site/` |
 | `parts` | moving parts: `kind` (`hinge`, `slide`, or `spin` for a wheel that turns freely about its axis; its `limit` is 360), `axis` (a unit vector), `pivot`, `limit` (degrees to open, or metres to slide; the sign is the direction), `rest` (how far open the exported pose is; 0 = shut), **in glTF axes** |
-| `clips` | animation names in the GLB |
+| `clips` | animation names in the GLB; the top-level `one_shot_clips` and `held_clips` (written once a model has one) name the clips that play once, and those that stay on their last pose; the rest loop |
 | `variants` | ids of the same model in another skin |
 | `options` | (some models) groups of separate meshes of which one is shown at a time: `name` (`Antlers`), `default`, `none` (the label of showing none, or `null`), `choices` (`name` and the GLB `node`); `triangles` and `size` are of the default choice |
 

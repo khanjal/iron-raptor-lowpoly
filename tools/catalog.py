@@ -651,3 +651,8 @@ import catalog_rooms  # noqa: E402
 BUILD.update(catalog_rooms.BUILD_ROOMS)
 for _id, _r in catalog_rooms.ASSETS_ROOMS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Clips =====================================================================================================
+ONE_SHOT_CLIPS = ("Attack", "Hit", "Jump", "Death")   # clips that are not loops: they start at the first frame of Idle and, unless held, end there
+HELD_CLIPS = ("Death",)                               # one-shots that hold their last pose

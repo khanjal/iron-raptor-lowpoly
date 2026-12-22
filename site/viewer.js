@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
 const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUGHNESS)
 const GLASS_SHINE = 0.6; // how far the brightest reflection takes a pane towards white, seen square on (more at a slant, never all the way)
+const ONE_SHOT_REST = 0.5; // seconds a one-shot clip that does not hold stays on its last pose before Idle comes back
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
 const loader = new GLTFLoader();
 // emitter colour names (art/scripts/emitters.py) -> light colours
@@ -107,8 +108,15 @@ export function paintedTexture(base, swap) {
 }
 
 export class Viewer {
-  constructor(canvas, { glow = [], transparent = true } = {}) {
+  // `oneShot` names the clips that play once (the manifest's one_shot_clips), `held` those of them that stay on their last pose.
+  constructor(canvas, { glow = [], transparent = true, oneShot = [], held = [] } = {}) {
     this.canvas = canvas;
+    this.oneShot = new Set(oneShot);
+    this.held = new Set(held);
+    this.ended = false; // a one-shot clip has played to its end: the page offers Replay until another is chosen
+    this.active = null; // the action that is playing: the chosen clip's, or Idle's after a one-shot
+    this.rest = null; // seconds left before Idle comes back, or null
+    this.onClipChanged = () => {};
     this.glow = glow; // [{name, index, hex}] swatches that light up
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: transparent, preserveDrawingBuffer: false });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -192,6 +200,9 @@ export class Viewer {
     this.mixer = null;
     this.actions = {};
     this.clip = null;
+    this.active = null;
+    this.ended = false;
+    this.rest = null;
     this.parts = {};
     this.options = {};
     this.lights = [];
@@ -435,6 +446,7 @@ export class Viewer {
   _clips(gltf, asset) {
     if (!gltf.animations.length) return;
     this.mixer = new THREE.AnimationMixer(this.root);
+    this.mixer.addEventListener('finished', (e) => this._finished(e.action));
     for (const clip of gltf.animations) this.actions[clip.name] = this.mixer.clipAction(clip);
     const first = this.actions.Idle ? 'Idle' : gltf.animations[0].name;
     this.setClip(first, 0);
@@ -444,10 +456,44 @@ export class Viewer {
   setClip(name, fade = 0.25) {
     const next = this.actions[name];
     if (!next) return;
-    const prev = this.clip ? this.actions[this.clip] : null;
+    const once = this.oneShot.has(name);
+    next.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity);
+    next.clampWhenFinished = once;
+    this._fadeTo(next, fade);
+    this.clip = name;
+    this.ended = false;
+    this.rest = null;
+    this.onClipChanged();
+  }
+
+  _fadeTo(next, fade) {
+    const prev = this.active;
     next.reset().play();
     if (prev && prev !== next) prev.crossFadeTo(next, fade, false);
-    this.clip = name;
+    this.active = next;
+  }
+
+  // Play the clip that just ended again, from its start.
+  replay() {
+    this.setPlaying(true);
+    this.setClip(this.clip);
+  }
+
+  // The mixer says an action played out. One still fading out from an earlier choice is ignored.
+  _finished(action) {
+    if (action !== this.active || !this.oneShot.has(this.clip)) return;
+    this.ended = true;
+    if (!this.held.has(this.clip) && this.actions.Idle) this.rest = ONE_SHOT_REST;
+    this.onClipChanged();
+  }
+
+  // After a one-shot that does not hold: wait a moment (not while paused), then stand in Idle. The clip stays the chosen one, so Replay plays it again.
+  _stepRest(dt) {
+    if (this.rest === null || !this.playing) return;
+    this.rest -= dt;
+    if (this.rest > 0) return;
+    this.rest = null;
+    this._fadeTo(this.actions.Idle, 0.25);
   }
 
   setSpeed(v) { this.speed = v; if (this.mixer) this.mixer.timeScale = this.playing ? v : 0; }
@@ -533,6 +579,7 @@ export class Viewer {
     this._raf = requestAnimationFrame(this._frame);
     const dt = Math.min(this.clock.getDelta(), 0.1);
     if (this.mixer) this.mixer.update(dt);
+    this._stepRest(dt);
     for (const st of Object.values(this.parts)) this._stepPart(st, dt);
     this._flickerLights();
     if (this._hoverPending) { this._setHover(this._partAt(this._hoverPending)); this._hoverPending = null; }
