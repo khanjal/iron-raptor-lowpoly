@@ -205,7 +205,7 @@ def gait(rig, t, thigh_swing, knee_bend, arm_swing, elbow, lean, yaw):
 # time (degrees; an animal that goes on its toes). By default a grown person: about 1.3 m/s.
 GAIT = {"stride": 1.7, "frames": 24, "toes": 0.0, "lift": 1.0}
 GAITS = {"GP_FarmerKid": {"stride": 1.65, "frames": 20}, "GP_Grandparent": {"stride": 1.45, "frames": 30}, "GP_Grey": {"stride": 1.55, "frames": 22},
-         "GP_Reptilian": {"stride": 1.6, "frames": 26, "toes": 22.0, "lift": 1.2}, "GP_Shadow": {"stride": 1.55, "frames": 28}, "GP_Nordic": {"stride": 1.6, "frames": 28, "lift": 1.3}}
+         "GP_Reptilian": {"stride": 1.6, "frames": 26, "toes": 22.0, "lift": 1.2}, "GP_Shadow": {"stride": 1.55, "frames": 28}, "GP_Nordic": {"stride": 1.6, "frames": 28, "lift": 1.27}}
 # the foot's pitch (degrees, toes down) through the time it is down, as parts of the cycle: heel strike, flat, heel off, toe off
 STANCE = ((0.0, -14.0), (0.15, 0.0), (0.36, 0.0), (0.50, 14.0), (WALK_DUTY, 42.0))
 

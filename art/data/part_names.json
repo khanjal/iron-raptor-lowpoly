@@ -1613,6 +1613,21 @@
   "cloth_red": "Second umbrella",
   "copper": "Bands"
  },
+ "GN_Hammerhead_01": {
+  "$main": "Back and fins",
+  "porcelain": "Belly"
+ },
+ "GN_Orca_01": {
+  "$main": "Black",
+  "label_white": "Eye patches and belly",
+  "fabric_grey": "Saddle"
+ },
+ "GN_HumpbackWhale_01": {
+  "$main": "Back",
+  "porcelain": "Throat and jaw",
+  "label_white": "Flippers and flukes",
+  "fabric_grey": "Throat grooves"
+ },
  "GH_Sink_Kitchen_01": {
   "$main": "Cabinet",
   "wood_dark": "Door fronts",
