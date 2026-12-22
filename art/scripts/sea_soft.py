@@ -34,8 +34,8 @@ ARMS = ((22.5, 340, .060, 165), (67.5, 310, 0.0, 0), (112.5, 345, .050, 165), (1
 # the Swim clip (degrees): the axis below level, the arms' angle off it shut and open, the body's and mantle's turn; the share of the loop spent opening
 # and each outer bone's delay, in loops
 AXIS_TILT, OPEN, BODY_PITCH, MANTLE_BEND = 10, 60, -75, 45
-CLOSED = (32, 22, 17, 14, 13)          # per bone: the arm roots stand wider, so that the eight thick ends do not run into one another
-SECTORS = (22.5, 63, 117, 157.5)     # per pair, degrees round the axis from below: the two side pairs, whose tips curl widest, stand apart
+CLOSED = (54, 34, 21, 14, 13)          # per bone: the arm roots stand wider, so that the eight thick ends do not run into one another
+SECTORS = (159, 115, 66, 21)         # per pair, degrees round the axis from below, the front pair on top as its roots are, so none cross
 OPENING, LAG = .65, .05
 WEB_S = ((.060, .94), (.130, .85), (.200, .76))      # (distance along the arms, how far out the web between two of them reaches)
 
@@ -274,7 +274,7 @@ def _eyes(sea):
 
 def _funnel(sea):
     """The siphon, on one side below the mantle as in life."""
-    path = (V((.030, .060, .096)), V((.060, .044, .082)), V((.074, .026, .072)))
+    path = (V((.030, .064, .100)), V((.060, .050, .090)), V((.074, .033, .082)))
     ahead = (path[-1] - path[0]).normalized()
     a = ahead.cross(S.Z).normalized()
     b = a.cross(ahead)
@@ -438,12 +438,12 @@ def _tentacle_skin(group, angle):
     upper, lower = f"Ten{group}a", f"Ten{group}b"
 
     def skin(co):
-        if co.z > -.020:
-            k = _smooth(-co.z / .020)
+        if co.z > -.012:
+            k = _smooth(-co.z / .012)
             out = {b: w * (1 - k) for b, w in _round_skin(_rim_names(), angle).items()}
             out[upper] = k
             return out
-        return sea_rig.between([-.04, -.11], [upper, lower], co.z)
+        return sea_rig.between([-.020, -.050], [upper, lower], co.z)
 
     return skin
 
@@ -452,12 +452,12 @@ def _tentacles(sea):
     for k, name in enumerate(_rim_names()):
         out = _direction(k)
         sea.bones.append((f"Ten{k}a", out * .147, name))
-        sea.bones.append((f"Ten{k}b", out * .150 + V((0, 0, -.075)), f"Ten{k}a"))
+        sea.bones.append((f"Ten{k}b", out * .149 + V((0, 0, -.034)), f"Ten{k}a"))
     for i in range(8):
         a = TAU * (i + .5) / 16
         out = V((sin(a), cos(a), 0))
-        path = [out * .1410 + V((0, 0, .0065)), out * .148 + V((0, 0, -.050)), out * .149 + V((0, 0, -.105)),
-                out * .156 + V((0, 0, -.156))]
+        path = [out * .1410 + V((0, 0, .0065)), out * .148 + V((0, 0, -.022)), out * .149 + V((0, 0, -.046)),
+                out * .153 + V((0, 0, -.069))]        # about a quarter of the bell across
         tentacle = _tube(f"tentacle{i}_L", path, (.0036, .0028, .0021, .0007), TENTACLE, 3, S.BODY)
         group = round(a / (TAU / 8)) % 8
         sea.add(tentacle, _tentacle_skin(group, a))

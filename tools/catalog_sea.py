@@ -141,11 +141,11 @@ PAINTS_SEA = {
                              "Violet": {"set": {"Branches": "#7A58A8", "Tips": "#D0C0E8"}},
                              "Green": {"set": {"Branches": "#5E8C4A", "Tips": "#D9E8A0"}},
                              "Pink": {"set": {"Branches": "#D9788C", "Tips": "#F2D4CE"}}}},
-    "GN_Coral_Brain_01": {"base": "Green",
-                    "parts": {"Ridges": "leaf_dark", "Grooves": "tan"},
+    "GN_Coral_Brain_01": {"base": "Tan",
+                    "parts": {"Ridges": "tan", "Grooves": "tan_uniform"},
                     "presets": {
-                             "Brown": {"set": {"Ridges": "#8A5A3A", "Grooves": "#D9B987"}},
-                             "Violet": {"set": {"Ridges": "#6E4FA0", "Grooves": "#C0A8E0"}}}},
+                             "Brown": {"set": {"Ridges": "#8A5A3A", "Grooves": "#825536"}},
+                             "Violet": {"set": {"Ridges": "#7A58A8", "Grooves": "#72519E"}}}},
     "GN_Coral_Fan_01": {"base": "Violet",
                     "parts": {"Net": "alien_violet"},
                     "presets": {

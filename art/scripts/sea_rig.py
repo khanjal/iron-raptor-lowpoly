@@ -11,6 +11,7 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 import common
+import sea_tidy
 from sea_shapes import V
 
 ROOT, BODY_BONE = "Root", "Body"
@@ -102,6 +103,7 @@ def finish(sea):
     """(mesh, rig, coll) from a Sea: lowest point put on the floor, the faces painted, vertex groups from the skins."""
     coll = common.fresh_collection(sea.name)
     lift = _floor(sea)
+    sea_tidy.tidy(sea.shells, lift)
     mesh, weights, ranges = _mesh(coll, sea, lift)
     _groups(mesh, sea, weights)
     rig = _armature(coll, sea, lift)
@@ -114,7 +116,9 @@ def finish(sea):
 def static(sea):
     """(mesh, coll) of a Sea that does not move (shells, corals): no rig, its lowest point on the floor."""
     coll = common.fresh_collection(sea.name)
-    mesh, _, ranges = _mesh(coll, sea, _floor(sea))
+    lift = _floor(sea)
+    sea_tidy.tidy(sea.shells, lift)
+    mesh, _, ranges = _mesh(coll, sea, lift)
     SHELLS[mesh.name] = ranges
     return mesh, coll
 

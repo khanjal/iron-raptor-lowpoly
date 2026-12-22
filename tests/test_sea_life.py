@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 from tests import glbrig, glbskin
+from tests.glbflicker import flicker
+from tests.test_clean_mesh import FLAT, SHARE, THIN, shape
+from tests.test_flush_marks import triangles
 from tools import paints
 
 SITE = Path(__file__).resolve().parents[1] / "site"
@@ -36,7 +39,7 @@ SAMPLES = 6                  # poses of each clip looked at for parts coming apa
 POSES = 8                    # poses of each clip looked at for limbs through bodies and eyes
 SKIN_DEPTH = 0.005           # of the length, how deep a limb may press into another shell where skin touches skin
 SPACING = 0.015             # of the length, how far apart the points along a limb's edges are
-OUTER = 0.25                 # the first quarter of a limb, from its root, may sit in whatever it grows from
+OUTER = 0.10                  # the first tenth of a limb, from its root, may sit in whatever it grows from
 RIM_GAP = 0.03               # of an eye's width, how far its rim may stand off the skin
 CENTRE = 0.05                # of the length, how far the middle of the bounding box may be from the origin, across and along
 EYE_SHARE = 0.12             # no eye is wider than this share of the length
@@ -94,7 +97,7 @@ def body_of(model):
 
 
 class Anatomy:
-    """What is joined to what at rest, which shells are eyes and limbs, and the points of each limb past its first quarter."""
+    """What is joined to what at rest, which shells are eyes and limbs, and the points of each limb past its first tenth."""
 
     def __init__(self, ident, model, length):
         self.model, self.length, self.body = model, length, body_of(model)
@@ -143,7 +146,7 @@ class Anatomy:
         return order
 
     def _outer(self, i, solids):
-        """The corners and edge middles of shell i past the first quarter of the way out from its root."""
+        """The corners and edge middles of shell i past the first tenth of the way out from its root."""
         root, points = self._root(i, solids), self.rest.points[i]
         away = [min(math.dist(p, q) for q in root) for p in points]
         limit = OUTER * max(away)
@@ -438,6 +441,45 @@ class StillLife(unittest.TestCase):
                 self.assertLessEqual(a["triangles"], MORE_TRIANGLES.get(a["id"], TRIANGLES))
                 low = min(p[1] for part in self.models[a["id"]].parts for p in part.points)
                 self.assertAlmostEqual(low, 0.0, delta=FLOOR * 0.5)
+
+
+def unit_triangles(path):
+    """[(swatch, triangle)] of a GLB scaled to a longest side of 1, the scale at which tests.test_clean_mesh's limits are read for any animal."""
+    found = triangles(path)
+    points = [p for _, tri in found for p in tri]
+    size = max(max(p[k] for p in points) - min(p[k] for p in points) for k in range(3))
+    return [(swatch, tuple(tuple(c / size for c in p) for p in tri)) for swatch, tri in found]
+
+
+def unclean(found):
+    """(triangles without area, whether there are more slivers than allowed)."""
+    shapes = [shape(*tri) for _, tri in found]
+    return sum(area < FLAT for area, _ in shapes), sum(low < THIN for _, low in shapes) > SHARE * len(shapes)
+
+
+class CleanSkins(unittest.TestCase):
+    """Every sea model, moving or still: no flat triangle, hardly a sliver and nothing that flickers."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.found = {a["id"]: unit_triangles(SITE / a["glb"]) for a in rows() + rows(False)}
+
+    def test_no_flat_triangle_and_hardly_a_sliver(self):
+        self.assertTrue(self.found)
+        for name, found in self.found.items():
+            with self.subTest(name):
+                self.assertEqual(unclean(found), (0, False))
+
+    def test_nothing_flickers(self):
+        for name, found in self.found.items():
+            with self.subTest(name):
+                self.assertEqual(flicker(found), [])
+
+    def test_a_flat_triangle_and_slivers_are_seen(self):
+        found = next(iter(self.found.values()))
+        swatch, (a, b, _) = found[0]
+        flat = (swatch, (a, b, tuple((p + q) / 2 for p, q in zip(a, b))))
+        self.assertEqual(unclean([flat] * len(found)), (len(found), True))
 
 
 class TheChecksCanFail(unittest.TestCase):

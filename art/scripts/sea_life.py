@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import sea_shapes
+import sea_tidy
 import sea_rig
 import sea_fish
 import sea_sharks
@@ -23,7 +24,7 @@ import sea_crab
 import sea_star
 import sea_shells
 
-for _m in (common, sea_shapes, sea_rig, sea_fish, sea_sharks, sea_mammals, sea_rays, sea_whales,
+for _m in (common, sea_shapes, sea_tidy, sea_rig, sea_fish, sea_sharks, sea_mammals, sea_rays, sea_whales,
            sea_seal, sea_turtle, sea_soft, sea_crab, sea_star, sea_shells):
     importlib.reload(_m)
 

@@ -21,15 +21,15 @@ Lengths come from the pages named at the end; where a page gave no number the si
 | GN_SeaTurtle_01 | green turtle, shell 1.0 m (0.78 to 1.12) | 5 centre and 4 pairs of side plates, long front flippers, blunt beak, scaled skin with pale seams | plates have a light middle and a dark seam | Swim, Idle |
 | GN_Seal_01 | harbour seal, 1.7 m (1.2 to 2.0) | fat spindle body, round head with no ears, big dark eyes, whisker pads, V nostrils, hind flippers held together behind, spots | spots large and few | Swim, Idle |
 | GN_Octopus_01 | common octopus, 0.9 m across, mantle 0.20 m (arms 4 to 5.5 times the mantle) | bag of a mantle, raised eyes with a bar pupil, eight separate arms in a gentle S ending in small spirals, joined by a web, two rows of pale suckers on the curled tips | arms 3 mantles long, thicker | Swim, Idle |
-| GN_Jellyfish_01 | moon jelly, bell 0.30 m* | see-through dome, four horseshoes inside, short fringe, four frilled arms | about 16 tentacles; arms longer | Swim, Idle (drifting) |
-| GN_ShoreCrab_01 | green shore crab, shell 80 x 60 mm (up to 90 x 60) | fan-shaped shell with 5 teeth each side and 3 lobes between the eyes, two claws, four pairs of legs | claws a fifth larger | Walk (sideways), Idle |
+| GN_Jellyfish_01 | moon jelly, bell 0.30 m* | see-through dome, four horseshoes inside, short fringe, four frilled arms | about 16 tentacles a quarter of the bell across long; arms longer | Swim, Idle (drifting) |
+| GN_ShoreCrab_01 | green shore crab, shell 80 x 60 mm (up to 90 x 60) | fan-shaped shell with 5 teeth each side and 3 lobes between the eyes, two claws, four pairs of legs, small eyes on short stalks | claws a fifth larger | Walk (sideways), Idle |
 | GN_Starfish_01 | common starfish, 0.20 m across (up to 0.30) | five tapering arms, a paler row of knobs down each, grooved pale underside | | Idle |
 | Shells: scallop, whelk, cockle, conch (GN_Shell_*_01) | 8 cm*, 10 cm*, 5 cm*, 20 cm* | ribs and ears; spire and flared lip; ribbed heart; knobbed spire and pink flared lip | conch and whelk not mirrored (spirals) | none |
 | Corals: staghorn, brain, sea fan (GN_Coral_*_01) | 0.35 m high*, 0.40 m across*, 0.45 m high* | forked branches with pale tips; winding grooves; flat net with real gaps | irregular, not mirrored | none |
 
 **Varieties.** Four fish shapes, and named colours on each (paint presets): perch yellow and river green; trout brown and rainbow; clownfish orange, black and maroon; tang blue and yellow; dolphin grey and pink (river); turtle green and loggerhead; seal silver, dark and pup white; octopus red, brown and blue; jellyfish clear, pink and blue; crab green, red and blue; starfish orange, violet and red; shells and coral in several.
 
-**Budget.** Small fish and shells 600 to 1,400 triangles, large animals 1,600 to 2,600, the sea fan about 2,200, the brain coral about 2,800, the crab about 1,300 and the octopus up to 3,000 (eight separate arms, web and suckers).
+**Budget.** Small fish and shells 600 to 1,400 triangles, large animals 1,600 to 2,600, the sea fan about 2,200, the brain coral up to 3,000, the crab about 1,300 and the octopus up to 3,000 (eight separate arms, web and suckers).
 
 ## Parts (share of total length L unless said; y from the nose)
 
@@ -46,7 +46,7 @@ Lengths come from the pages named at the end; where a page gave no number the si
 | Crab | shell, underside, eyestalks in their notches, claws of three pieces (arm, hand, moving finger), 4 legs a side of three segments, the last pair slightly flattened |
 | Starfish | one closed star; knobs are colour in the surface |
 | Shells | scallop: one valve, the deep cup down (domed outside on the floor, inside up, the hinge a little raised so the inside shows) with ears at the hinge; cockle: two valves meeting round the rim; whelk and conch: one swept spiral skin with a hollow mouth |
-| Corals | base, then branches starting inside the parent's end; brain dome closed underneath, its grid bent so that narrow grooves (about 40 %) and wider raised ridges wind over it, with forks and turns; fan net of rays from a stem with links between them |
+| Corals | base, then branches starting inside the parent's end; brain dome closed underneath, a maze on an even grid (half a cube blown round) with ridges 8 mm proud winding and branching all over it, about 22 across the arc, two near tones; fan net of rays from a stem with links between them |
 
 No doors, lights or sounds. Moving pieces are bones.
 

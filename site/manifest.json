@@ -853,7 +853,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1252,
+   "triangles": 1124,
    "size": [
     0.057,
     0.134,
@@ -927,7 +927,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1360,
+   "triangles": 1344,
    "size": [
     0.038,
     0.053,
@@ -1005,7 +1005,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1808,
+   "triangles": 1800,
    "size": [
     2.268,
     1.539,
@@ -1079,7 +1079,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1492,
+   "triangles": 1480,
    "size": [
     1.308,
     0.96,
@@ -1277,7 +1277,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1844,
+   "triangles": 1824,
    "size": [
     0.075,
     0.107,
@@ -3031,21 +3031,21 @@
    "tags": [
     "brown",
     "coral",
-    "green",
     "nature",
     "ocean",
     "reef",
     "round",
     "sea",
+    "tan",
     "violet",
     "water"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2786,
+   "triangles": 2992,
    "size": [
-    0.416,
-    0.173,
+    0.406,
+    0.168,
     0.375
    ],
    "glb": "models/GN_Coral_Brain_01.glb",
@@ -3056,35 +3056,35 @@
    "paintable": [
     {
      "part": "Ridges",
-     "swatch": 50,
-     "hex": "#4F7A32"
+     "swatch": 35,
+     "hex": "#C49A5E"
     },
     {
      "part": "Grooves",
-     "swatch": 35,
-     "hex": "#C49A5E"
+     "swatch": 21,
+     "hex": "#B79A6A"
     }
    ],
    "paints": [
     {
-     "name": "Green",
-     "hex": "#4F7A32",
+     "name": "Tan",
+     "hex": "#C49A5E",
      "swap": {}
     },
     {
      "name": "Brown",
      "hex": "#8A5A3A",
      "swap": {
-      "50": "#8A5A3A",
-      "35": "#D9B987"
+      "35": "#8A5A3A",
+      "21": "#825536"
      }
     },
     {
      "name": "Violet",
-     "hex": "#6E4FA0",
+     "hex": "#7A58A8",
      "swap": {
-      "50": "#6E4FA0",
-      "35": "#C0A8E0"
+      "35": "#7A58A8",
+      "21": "#72519E"
      }
     }
    ]
@@ -3259,7 +3259,7 @@
    "triangles": 1424,
    "size": [
     0.182,
-    0.032,
+    0.031,
     0.108
    ],
    "glb": "models/GN_ShoreCrab_01.glb",
@@ -3343,7 +3343,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1670,
+   "triangles": 1540,
    "size": [
     0.848,
     0.797,
@@ -3432,9 +3432,9 @@
    "interactive": false,
    "triangles": 1716,
    "size": [
-    0.307,
+    0.301,
     0.286,
-    0.307
+    0.301
    ],
    "glb": "models/GN_Jellyfish_01.glb",
    "thumb": "thumbs/GN_Jellyfish_01.png",
@@ -3606,7 +3606,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1916,
+   "triangles": 1788,
    "size": [
     2.772,
     3.025,
@@ -3660,7 +3660,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2170,
+   "triangles": 2120,
    "size": [
     0.618,
     0.398,
@@ -4132,7 +4132,7 @@
    "interactive": false,
    "triangles": 2434,
    "size": [
-    1.557,
+    1.603,
     0.311,
     1.332
    ],
@@ -4217,7 +4217,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2672,
+   "triangles": 2570,
    "size": [
     8.467,
     3.005,

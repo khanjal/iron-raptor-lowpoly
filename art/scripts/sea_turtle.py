@@ -265,7 +265,7 @@ def _flipper(sea, name, root, direction, length, chords, thick, sweep, droop, bu
     return sh, sea.pt(*tip)
 
 
-FRONT_ROOT = (.245, .19, -.022)
+FRONT_ROOT = (.268, .19, -.022)
 HIND_ROOT = (.14, .84, -.016)
 FRONT_CHORDS = [(0, .15), (.16, .19), (.34, .205), (.55, .175), (.74, .130), (.89, .085), (.97, .045), (1.0, .015)]
 HIND_CHORDS = [(0, .09), (.3, .125), (.6, .16), (.82, .14), (.95, .08), (1.0, .03)]

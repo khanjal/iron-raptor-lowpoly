@@ -2,7 +2,7 @@
 
 import random
 from dataclasses import dataclass
-from math import atan2, cos, pi, radians, sin
+from math import asin, atan2, cos, pi, radians, sin, tan
 
 from mathutils import Matrix
 
@@ -395,80 +395,145 @@ def branch_coral(ident):
     return sea
 
 
-# the brain coral is a grid laid over the dome whose rows are the pattern: a narrow groove, then a wide ridge in two halves, and so on; bending the
-# grid winds them, and short cuts and cross links make them fork and turn back
-BRAIN_COLUMNS, BRAIN_PERIODS = 40, 11
-BRAIN_ROWS = (.40, .30, .30)        # of a period: the groove, and the two halves of the ridge
-BRAIN_SEED = 7
-RIDGE_LIFT = .045                   # how far the crests stand out from the grooves, as a share of the radius
-GROOVE_COLOUR, RIDGE_COLOUR = SAND, "leaf_dark"
+# The brain coral is a maze on an even grid: half a cube blown out to a dome, so no rows crowd at the top. Points with all three grid numbers even are
+# ridge, those with two odd are groove, and each point between two ridge points is ridge when the maze (one long random walk with side branches)
+# goes that way; the grooves are what is left between, and join up too.
+BRAIN_N = 22                        # quads along an edge of the cube (even, and half of it is the floor's row)
+BRAIN_SEED = 4
+BRAIN_SIZE = (.196, .180, .160)     # half extents of the dome
+RELIEF = .008                       # how far the ridges stand above the grooves
+GROOVE_COLOUR, RIDGE_COLOUR = "tan_uniform", "tan"       # two near tones: the relief draws the pattern
 
 
-def _dome_point(x, y):
-    """The point of the dome over (x, y) of the unit disc, whose edge lies on the floor; a gentle lump keeps it from being a perfect dome."""
-    r, a = min(1.0, (x * x + y * y) ** .5), atan2(y, x)
-    up = radians(90 * (1 - r))
-    lump = 1.0 + .06 * sin(3 * a + 1) * cos(up) * sin(up) * 2
-    reach = .200 * cos(up) ** .7 * lump
-    return V((reach * cos(a), reach * sin(a) * .9, .165 * sin(up) * lump))
+def _brain_faces_of_cube():
+    """The quads, as grid numbers (i, j, k), of the top of the cube and the upper half of its four sides."""
+    n, low = BRAIN_N, BRAIN_N // 2
+    sheets = [(range(n), range(n), lambda a, b: (a, b, n))]
+    for edge in (0, n):
+        sheets.append((range(n), range(low, n), lambda a, b, e=edge: (e, a, b)))
+        sheets.append((range(n), range(low, n), lambda a, b, e=edge: (a, e, b)))
+    return [[at(a, b), at(a + 1, b), at(a + 1, b + 1), at(a, b + 1)] for across, up, at in sheets for a in across for b in up]
 
 
-def _wind(u, v):
-    """(u, v) of the square grid bent into winding rows; its four edges stay where they are."""
-    bent_v = v + (1 - v * v) * (.10 * sin(8.5 * u + 3.1 * v) + .045 * sin(15 * u - 5 * v + 2))
-    bent_u = u + (1 - u * u) * .12 * sin(7 * v + 1)
-    return bent_u, bent_v
+def _on_floor(point):
+    return point[2] == BRAIN_N // 2
 
 
-def _brain_lines():
-    """The heights v of the rows' edges, from -1 to 1, and each row's part of its period."""
-    edges, parts = [-1.0], []
-    for _ in range(BRAIN_PERIODS):
-        for part, share in enumerate(BRAIN_ROWS):
-            edges.append(edges[-1] + share * 2 / BRAIN_PERIODS)
-            parts.append(part)
-    edges[-1] = 1.0
-    return edges, parts
+def _brain_ways(points):
+    """Ridge node -> [(the node next door, the point between them)], the nodes being the grid points with all numbers even, above the floor."""
+    ways = {p: [] for p in points if not any(c % 2 for c in p) and not _on_floor(p)}
+    for link, one, other in _brain_links(points):
+        if one in ways and other in ways:
+            ways[one].append((other, link))
+            ways[other].append((one, link))
+    return ways
 
 
-def _brain_grooves(parts):
-    """The cells (column, row) that are groove: the groove rows, cut here and there, with links across a ridge to the next groove."""
+def _brain_links(points):
+    """(the point, the two grid points it lies between) for every point above the floor with one odd number."""
+    for link in points:
+        odd = [k for k, c in enumerate(link) if c % 2]
+        if len(odd) == 1 and not _on_floor(link):
+            yield (link, *(tuple(c + (step if k == odd[0] else 0) for k, c in enumerate(link)) for step in (-1, 1)))
+
+
+def _brain_maze(points):
+    """The grid points that are ridge: every node, and the links a random depth-first walk takes to reach them all."""
+    ways = _brain_ways(points)
     rng = random.Random(BRAIN_SEED)
-    rows = [j for j, part in enumerate(parts) if part == 0][1:]      # the first row is the ridge round the foot
-    grooves = {(i, j) for i in range(BRAIN_COLUMNS) for j in rows}
-    for low, high in zip(rows, rows[1:]):
-        i = rng.randrange(2, 8)
-        while i < BRAIN_COLUMNS - 2:
-            grooves.update((i, j) for j in range(low, high))          # a link
-            grooves.discard((i + 1, low if rng.random() < .5 else high))
-            i += rng.randrange(7, 12)
-    return grooves
+    first = next(iter(ways))
+    ridge, walk = {first}, [first]
+    while walk:
+        onward = [way for way in ways[walk[-1]] if way[0] not in ridge]
+        if onward:
+            node, link = rng.choice(onward)
+            ridge.update((node, link))
+            walk.append(node)
+        else:
+            walk.pop()
+    return ridge
+
+
+def _unit(point, d):
+    """d set back on the unit sphere, a floor point on the floor."""
+    return V((d[0], d[1], 0.0 if _on_floor(point) else d[2])).normalized()
+
+
+def _toward(spots, neighbours, share, chosen):
+    """Every point moved `share` of the way to the middle of those of its neighbours that `chosen(point, neighbour)` takes."""
+    out = {}
+    for p, here in spots.items():
+        near = [spots[q] for q in neighbours[p] if chosen(p, q)]
+        out[p] = _unit(p, here.lerp(sum(near, V()) / len(near), share)) if len(near) > 1 else here
+    return out
+
+
+def _wavy(spots):
+    """The points pushed along the sphere by gentle waves and a little at random, so no straight line or square corner stays."""
+    rng = random.Random(BRAIN_SEED + 1)
+    pitch = pi / 2 / BRAIN_N
+    out = {}
+    for p, d in spots.items():
+        wave = V((sin(13 * d.y + 7 * d.z + 1), sin(13 * d.z + 7 * d.x + 2), sin(13 * d.x + 7 * d.y + 3)))
+        push = wave * .35 + V((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * .04
+        out[p] = _unit(p, d + (push - d * d.dot(push)) * pitch)
+    return out
+
+
+def _brain_spots(quads, ridge):
+    """The grid points on the unit sphere: evened out, made wavy, the corners of ridges and grooves rounded."""
+    neighbours = {}
+    for quad in quads:
+        for a, b in zip(quad, quad[1:] + quad[:1]):
+            neighbours.setdefault(a, set()).add(b)
+            neighbours.setdefault(b, set()).add(a)
+    neighbours = {p: sorted(near) for p, near in neighbours.items()}
+    spots = {p: _unit(p, [tan((2 * c / BRAIN_N - 1) * pi / 4) for c in p]) for p in sorted(neighbours)}
+    for _ in range(3):
+        spots = _toward(spots, neighbours, .5, lambda p, q: True)
+    spots = _wavy(spots)
+    return _toward(spots, neighbours, .4, lambda p, q: (p in ridge) == (q in ridge))
+
+
+def _brain_point(point, d, ridge):
+    """The place on the dome of a unit sphere direction: full-sided, a little lumpy, the ridges standing out along the normal."""
+    lat, turn = asin(max(0.0, d.z)), atan2(d.y, d.x)
+    full = max(cos(lat), .05) ** -.2 * (1.0 + .05 * sin(3 * turn + 1) * sin(2 * lat))
+    a, b, c = BRAIN_SIZE
+    at = V((a * d.x * full, b * d.y * full, c * d.z))
+    out = V((at.x / a ** 2, at.y / b ** 2, at.z / c ** 2)).normalized()
+    return at + out * RELIEF if point in ridge else at
+
+
+def _brain_halves(quad, ridge):
+    """A quad as two triangles, the diagonal between its two links where both are ridge or both groove, so it runs along the ridge or the groove."""
+    start = next(k for k, p in enumerate(quad) if sum(c % 2 for c in p) % 2)          # a link
+    a, b, c, d = quad[start:] + quad[:start]
+    if (a in ridge) == (c in ridge):
+        return (a, b, c), (a, c, d)
+    return (a, b, d), (b, c, d)
 
 
 def brain_coral(ident):
     sea = S.Sea(ident, .40)
-    edges, parts = _brain_lines()
-    grid = []
-    for j, v in enumerate(edges):
-        line = []
-        for i in range(BRAIN_COLUMNS + 1):
-            u, w = _wind(2 * i / BRAIN_COLUMNS - 1, v)
-            p = _dome_point(u * (1 - w * w / 2) ** .5, w * (1 - u * u / 2) ** .5)
-            crest = j < len(parts) and parts[j] == 2                # the edge between a ridge's two halves
-            inner = 0 < i < BRAIN_COLUMNS and 0 < j < len(edges) - 1
-            line.append(p * (1 + RIDGE_LIFT) if crest and inner else p)
-        grid.append(line)
-    grooves, faces = _brain_grooves(parts), []
-    for j, (low, high) in enumerate(zip(grid, grid[1:])):
-        for i in range(BRAIN_COLUMNS):
-            colour = GROOVE_COLOUR if (i, j) in grooves else RIDGE_COLOUR
-            a, b, c, d = low[i], low[i + 1], high[i + 1], high[i]
-            halves = ((a, b, c), (a, c, d)) if (i + j) % 2 else ((a, b, d), (b, c, d))
-            faces += [(colour, list(half)) for half in halves]
-    rim = grid[0][:-1] + [line[-1] for line in grid[:-1]] + grid[-1][:0:-1] + [line[0] for line in grid[:0:-1]]
-    faces += [(SAND, [V((0, 0, 0)), rim[(k + 1) % len(rim)], rim[k]]) for k in range(len(rim))]
-    sea.add(S.make_shell(S.BODY, faces))
+    quads = _brain_faces_of_cube()
+    ridge = _brain_maze(sorted({p for quad in quads for p in quad}))
+    spots = _brain_spots(quads, ridge)
+    at = {p: _brain_point(p, d, ridge) for p, d in spots.items()}
+    sea.add(S.make_shell(S.BODY, _brain_top(quads, at, ridge) + _brain_floor(quads, at)))
     return sea
+
+
+def _brain_top(quads, at, ridge):
+    """The dome: each half quad in the colour of most of its corners."""
+    halves = [half for quad in quads for half in _brain_halves(quad, ridge)]
+    return [(RIDGE_COLOUR if sum(p in ridge for p in half) > 1 else GROOVE_COLOUR, [at[p] for p in half]) for half in halves]
+
+
+def _brain_floor(quads, at):
+    """The underside: a fan from the middle to every edge on the floor."""
+    edges = {(a, b) for quad in quads for a, b in zip(quad, quad[1:] + quad[:1]) if _on_floor(a) and _on_floor(b)}
+    return [(GROOVE_COLOUR, [V((0, 0, 0)), at[a], at[b]]) for a, b in sorted(edges)]
 
 
 FAN_SLOTS = 32
