@@ -153,15 +153,16 @@ def eye(p, centre, r, look=(0.0, -1.0, 0.0), ball_colour="paint_yellow", patch="
 def curve(points, radii, steps=3):
     """A smooth line through `points` (Catmull-Rom) with the radius running along it: (points, radii) ready for path()."""
     pts = [Vector(q) for q in points]
+    radii = [Vector(r if isinstance(r, (tuple, list)) else (r, r)) for r in radii]
     out, wide = [], []
     for i in range(len(pts) - 1):
         a, b, c, d = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, len(pts) - 1)]
         for k in range(steps):
             u = k / steps
             out.append(0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u))
-            wide.append(radii[i] + (radii[i + 1] - radii[i]) * u)
+            wide.append(tuple(radii[i].lerp(radii[i + 1], u)))
     out.append(pts[-1])
-    wide.append(radii[-1])
+    wide.append(tuple(radii[-1]))
     return out, wide
 
 
