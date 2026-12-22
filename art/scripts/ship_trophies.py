@@ -162,51 +162,113 @@ def cow(name="SF_TrophyCow_01"):
     return p
 
 
-# the foil hat, from the turned-up edge to the bent tip: height, radius, how far the middle has moved over, how far it leans (degrees)
-CONE = ((0.072, 0.083, 0.000, 0), (0.040, 0.072, 0.000, 0), (0.052, 0.061, 0.000, 0), (0.096, 0.050, 0.000, 0), (0.145, 0.037, 0.001, 0),
-        (0.194, 0.028, 0.004, 8), (0.229, 0.018, 0.012, 32), (0.247, 0.009, 0.028, 68), (0.245, 0.002, 0.052, 100))
-HAT_FOLDS = 16
-FOIL = ("metal_galv", "paint_white", "metal_galv", "office_grey")     # a tone a crease, so it reads from the edge to the tip; a few faces catch another
+# the dark head-and-neck form, no face: height, half width, how far the ring sits to the front (the chin)
+HEAD = ((0.030, 0.050, 0.000), (0.044, 0.033, 0.000), (0.092, 0.029, 0.000), (0.104, 0.042, 0.008), (0.126, 0.058, 0.007),
+        (0.155, 0.069, 0.002), (0.190, 0.074, 0.000), (0.225, 0.069, 0.000), (0.254, 0.054, 0.000), (0.272, 0.033, 0.000), (0.280, 0.006, 0.000))
+HEAD_DEEP = 1.08                  # the head is a little longer than it is wide
+FOIL = ("metal_galv", "metal_galv", "metal_galv", "paint_white", "office_grey")
+HAT_SIDES = 15
+HAT_EDGE, HAT_TOP = 0.190, 0.281  # the foil ends at the forehead and rests on the crown
+
+
+def _head_radius(z):
+    for (z0, r0, _), (z1, r1, _) in zip(HEAD, HEAD[1:]):
+        if z0 <= z <= z1:
+            return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+    return 0.006
+
+
+def _over_head(a, z, gap):
+    """A point `gap` outside the head at azimuth `a` and height z."""
+    r = _head_radius(z) + gap
+    at = lib.pol(a, r, z)
+    return Vector((at.x, at.y * HEAD_DEEP, at.z))
 
 
 def _hat_rows(rng):
-    """The hat's rings. A column is a ridge or a furrow all the way from the edge to the tip: long creases, not diamonds."""
-    columns = [(i * 360 / HAT_FOLDS + rng.uniform(-6, 6), (1.13 if i % 2 else 0.90) * rng.uniform(0.95, 1.05)) for i in range(HAT_FOLDS)]
-    rows = []
-    for k, (z, r, shift, tilt) in enumerate(CONE):
-        lean = Matrix.Rotation(radians(tilt), 3, "Y")
-        ring = []
-        for a, fold in columns:
-            rough = rng.uniform(-0.009, 0.009) if k < 4 else 0.0
-            crumple = rng.uniform(0.91, 1.09) if k < 6 else 1.0
-            ring.append(lean @ lib.pol(a + (rng.uniform(-5, 5) if k < 6 else 0.0), r * fold * crumple, rough) + Vector((shift, 0, z)))
-        rows.append(ring)
+    """The foil, from its torn edge to the crown: every point somewhere else, so it creases into uneven flat facets."""
+    step = 360 / HAT_SIDES
+    rows = [[], [], [], [], []]
+    for i in range(HAT_SIDES):
+        a = i * step + rng.uniform(-6, 6)
+        edge = HAT_EDGE + rng.uniform(-0.012, 0.014)
+        rows[0].append(_over_head(a, edge, rng.uniform(0.008, 0.015)))                          # flared and torn
+        rows[1].append(_over_head(a + rng.uniform(-4, 4), edge + 0.018, rng.uniform(0.002, 0.007)))
+        rows[2].append(_over_head(a + step / 2, 0.231 + rng.uniform(-0.008, 0.008), rng.uniform(0.002, 0.011)))
+        rows[3].append(_over_head(a + rng.uniform(-6, 6), 0.256 + rng.uniform(-0.006, 0.006), rng.uniform(0.003, 0.012)))
+        rows[4].append(_over_head(a + step / 2, 0.273 + rng.uniform(-0.003, 0.004), rng.uniform(0.003, 0.010)))
     return rows
 
 
-def hat(name="SF_TrophyHat_01"):
+def _foil(shades, rng, tri):
+    bm = shades[rng.choice(FOIL)]
+    bm.faces.new([bm.verts.new(q) for q in tri])
+
+
+def _twist(shades, rng):
+    """The pinched twist of foil left on top."""
+    rings = [[Vector((0, 0, z)) + lib.pol(turn + i * 120, r) for i in range(3)]
+             for z, r, turn in ((HAT_TOP - 0.004, 0.012, 0), (HAT_TOP + 0.006, 0.004, 55), (HAT_TOP + 0.017, 0.008, 110))]
+    for a, b in zip(rings, rings[1:]):
+        for i in range(3):
+            j = (i + 1) % 3
+            _foil(shades, rng, (a[i], a[j], b[j]))
+            _foil(shades, rng, (a[i], b[j], b[i]))
+    _foil(shades, rng, rings[-1])
+
+
+def _antenna(p, side):
+    """A short strip of foil twisted into a bent aerial with a pellet on its end."""
+    pts = [Vector((side * x, -0.004, z)) for x, z in ((0.036, 0.262), (0.050, 0.296), (0.046, 0.318), (0.064, 0.336))]
+    for (a, wa), (b, wb) in zip(zip(pts, (0.0055, 0.004, 0.0032)), zip(pts[1:], (0.004, 0.0032, 0.0028))):
+        d = (b - a).normalized()
+        u = d.orthogonal().normalized()
+        v = d.cross(u)
+        lib.loft(p, "metal_galv", [[a + u * wa, a + v * wa, a - u * wa, a - v * wa], [b + u * wb, b + v * wb, b - u * wb, b - v * wb]])
+    c, r = pts[-1], 0.010
+    ball = [c + Vector((r, 0, 0)), c + Vector((0, r, 0)), c - Vector((r, 0, 0)), c - Vector((0, r, 0))]
+    for i in range(4):
+        for tip in (c + Vector((0, 0, r)), c - Vector((0, 0, r))):
+            p.poly("paint_white" if i % 2 else "metal_galv", [ball[i], ball[(i + 1) % 4], tip], away_from=c)
+
+
+def hat(name="SF_TrophyHat_01", antennae=False):
+    """A sheet of kitchen foil pressed over the top of a head."""
     p = props_lib.Prop(name)
     foot(p)
-    # a slim rod with a small rounded head that the hat hides
-    props_lib.lathe(p, "rubber", [(0.028, 0.032), (0.040, 0.008), (0.168, 0.007), (0.176, 0.019), (0.192, 0.024), (0.208, 0.015), (0.214, 0.004)], n=8)
-    rng = random.Random(7)     # NOSONAR: seeded modelling variation, not security
+    lib.loft(p, "rubber", [[lib.pol(i * 30 - 90, r, z) for i in range(12)] for z, r, _ in HEAD[:3]])
+    under = [(z - 0.006 if z > 0.21 else z, r - 0.007 if z > 0.21 else r, fwd) for z, r, fwd in HEAD[2:]]     # sunk where the foil covers it
+    lib.loft(p, "rubber", [[Vector((q.x, q.y * HEAD_DEEP - fwd, q.z)) for q in (lib.pol(i * 30 - 90, max(r, 0.004), z) for i in range(12))]
+                           for z, r, fwd in under])
+    for side in (-1, 1):      # plain ears, so that the form reads as a head
+        ear = [Vector((side * (_head_radius(z) - 0.005), y, z)) for y, z in ((-0.004, 0.136), (0.013, 0.146), (0.017, 0.170), (0.002, 0.180),
+                                                                           (-0.010, 0.162))]
+        lib.loft(p, "rubber", [ear, [q + Vector((side * 0.011, 0.003, 0)) for q in ear]])
+    rng = random.Random(11)     # NOSONAR: seeded modelling variation, not security
     rows = _hat_rows(rng)
-    shades = {c: bmesh.new() for c in FOIL}
+    shades = {c: bmesh.new() for c in dict.fromkeys(FOIL)}
+    crown = Vector((0.004, -0.002, HAT_TOP))
     for k, (a, b) in enumerate(zip(rows, rows[1:])):
-        for i in range(HAT_FOLDS):
-            j = (i + 1) % HAT_FOLDS
-            for tri in ((a[i], a[j], b[j]), (a[i], b[j], b[i])):
-                bm = shades[rng.choice(FOIL) if rng.random() < 0.3 else FOIL[(i + (k == 0) * 2) % 4]]
-                bm.faces.new([bm.verts.new(q) for q in tri])
-            if k < 2:           # the turned-up edge is seen from inside too: a second skin just within it
-                for tri in ((a[i], b[j], a[j]), (a[i], b[i], b[j])):
-                    bm = shades["office_grey"]
-                    bm.faces.new([bm.verts.new(q + Vector((0, 0, 0.0016))) for q in tri])
-    tip = shades["metal_galv"]
-    tip.faces.new([tip.verts.new(q) for q in rows[-1]])
+        for i in range(HAT_SIDES):
+            j = (i + 1) % HAT_SIDES
+            tris = ((a[i], a[j], b[i]), (a[j], b[j], b[i])) if (i + k) % 3 else ((a[i], a[j], b[j]), (a[i], b[j], b[i]))
+            for tri in tris:
+                _foil(shades, rng, tri)
+                if k == 0:      # the flared edge is seen from below too
+                    _foil(shades, rng, [q * 0.985 + Vector((0, 0, 0.003)) for q in reversed(tri)])
+    for i in range(HAT_SIDES):
+        _foil(shades, rng, (rows[-1][i], rows[-1][(i + 1) % HAT_SIDES], crown))
+    _twist(shades, rng)
     for color, bm in shades.items():
         put(p, bm, color)
+    if antennae:
+        for side in (-1, 1):
+            _antenna(p, side)
     return p
+
+
+def hat_antennae(name="SF_TrophyHat_02"):
+    return hat(name, antennae=True)
 
 
 COB = ((0.050, 0.020), (0.085, 0.040), (0.140, 0.050), (0.205, 0.049), (0.265, 0.041), (0.310, 0.027), (0.342, 0.006))
@@ -255,7 +317,7 @@ def corn(name="SF_TrophyCorn_01"):
     return p
 
 
-BUILDERS = (cow, hat, corn)
+BUILDERS = (cow, hat, hat_antennae, corn)
 
 
 def run():

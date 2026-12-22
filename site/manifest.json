@@ -150645,17 +150645,93 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 626,
+   "triangles": 674,
    "size": [
-    0.177,
-    0.256,
-    0.185
+    0.173,
+    0.298,
+    0.182
    ],
    "glb": "models/SF_TrophyHat_01.glb",
    "thumb": "thumbs/SF_TrophyHat_01.png",
    "parts": {},
    "clips": [],
-   "variants": [],
+   "variants": [
+    "SF_TrophyHat_02"
+   ],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyHat_02",
+   "name": "Tinfoil hat trophy with antennae",
+   "type": "sci-fi/trophy/tinfoil-hat",
+   "tags": [
+    "aerial",
+    "alien",
+    "antennae",
+    "award",
+    "bronze",
+    "foil",
+    "gold",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "stand",
+    "tinfoil",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 762,
+   "size": [
+    0.173,
+    0.346,
+    0.182
+   ],
+   "glb": "models/SF_TrophyHat_02.glb",
+   "thumb": "thumbs/SF_TrophyHat_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyHat_01"
+   ],
    "paintable": [
     {
      "part": "Rank metal",

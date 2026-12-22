@@ -46,7 +46,7 @@ Built (`art/scripts/ship_trophies.py`). All share a round foot 0.14 across, stay
 | Id | Trophy | Size | Triangles (ceiling) | Says |
 |---|---|---|---|---|
 | `SF_TrophyCow_01` | the library cow, thinned, legs dangling and nose up, 0.17 long, filling an open `clear_green` cone of light that widens downward and stops 3 cm above the foot; the ring it comes from on top | 0.20 x 0.20 x 0.35 | about 1,350 (1,600) | first abduction |
-| `SF_TrophyHat_01` | crinkled silver foil cone, long creases to a bent tip, its own edge turned up, on a slim rod hidden inside | 0.18 x 0.19 x 0.26 | about 630 (900) | fun |
+| `SF_TrophyHat_01`, `_02` | a tinfoil hat: kitchen foil pressed over a head, a low dome in crumpled flat facets with a short torn edge and a pinched twist on top, on a plain dark head-and-neck form; `_02` has two bent foil antennae | 0.17 x 0.18 x 0.30 (0.35) | about 670 and 760 (900) | fun |
 | `SF_TrophyCorn_01` | ear of corn with rows of single pyramid kernels, three broad husk leaves round the lower half, all in the rank metal | 0.16 x 0.16 x 0.34 | 900 (900) | the farm |
 
 The cow and its beam float above the foot on purpose.
