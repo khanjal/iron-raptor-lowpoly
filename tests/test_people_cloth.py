@@ -92,21 +92,13 @@ class Cloth:
         near = (tri for ax, ay, az, bx, by, bz, tri in some if ax <= hx and bx >= lx and ay <= hy and by >= ly and az <= hz and bz >= lz)
         return [t for t in (glbrig.hit(start, way, tri) for tri in near) if t is not None]
 
-    def shows(self, axis, p, last=None, spot=None):
-        """Whether the cloth lies between the bone and the place and nowhere beyond it. `last` remembers, by `spot`, the face that was beyond it last
-        time: it mostly still is, and then the others need not be tried."""
+    def shows(self, axis, p):
+        """Whether the cloth lies between the bone and the place and nowhere beyond it."""
         way = glbrig.sub(p, axis)
         if not any(.02 < t < 1.0 for t in self.met(axis, way, p, True)):
             return False
         far = tuple(a + 12.0 * w for a, w in zip(axis, way))
-        last = {} if last is None else last
-        if spot in last and self.beyond(axis, way, self.all[last[spot]][6]):
-            return False
-        for index, entry in enumerate(self.all):
-            if meets(entry, axis, far) and self.beyond(axis, way, entry[6]):
-                last[spot] = index
-                return False
-        return True
+        return not any(meets(entry, axis, far) and self.beyond(axis, way, entry[6]) for entry in self.all)
 
     def beyond(self, axis, way, tri):
         """Whether the face crosses the line past the place."""
@@ -161,7 +153,7 @@ def skinning(model, cloth, spots):
     return Skinning(model.points, model.held, used)
 
 
-def through(model, cloth, spots, matrices, moving=None, last=None):
+def through(model, cloth, spots, matrices, moving=None):
     """The places of the legs that show through the cloth in one pose."""
     points = (moving or skinning(model, cloth, spots)).place(matrices)
     worn = Cloth([[points[i] for i in f] for f in cloth])
@@ -171,7 +163,7 @@ def through(model, cloth, spots, matrices, moving=None, last=None):
         (ax, ay, az), (bx, by, bz) = points[a], points[b]
         p = ((ax + bx) / 2, (ay + by) / 2, (az + bz) / 2)
         axis = nearest(p, legs[model.lead[a].rsplit("_", 1)[1]])
-        if max(p[1], axis[1]) >= worn.floor and worn.shows(axis, p, last, (a, b)):          # under the lowest of the cloth nothing can lie between
+        if max(p[1], axis[1]) >= worn.floor and worn.shows(axis, p):          # under the lowest of the cloth nothing can lie between
             out.append(p)
     return out
 
@@ -182,14 +174,14 @@ def faults(model, swatch):
     if not cloth or not legs:
         raise AssertionError(f"no cloth or no legs found for {swatch}")
     spots, found = places(legs), {}
-    moving, known, last = skinning(model, cloth, spots), {}, {}
+    moving, known = skinning(model, cloth, spots), {}
     feet = [model.model.names.index(f"{n}_{side}") for n in LEG_BONES for side in "lr"]
 
     def count(matrices):
         """The number of places through, worked out once for all the keys that hold the cloth and the legs alike."""
         state = moving.state(matrices, feet)
         if state not in known:
-            known[state] = len(through(model, cloth, spots, matrices, moving, last))
+            known[state] = len(through(model, cloth, spots, matrices, moving))
         return known[state]
 
     for clip in model.model.clips:
