@@ -45856,7 +45856,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 196,
+   "triangles": 236,
    "size": [
     1.27,
     1.016,
@@ -48793,7 +48793,7 @@
    "triangles": 152,
    "size": [
     0.576,
-    1.019,
+    1.03,
     0.64
    ],
    "glb": "models/GC_SaddleRack_01.glb",

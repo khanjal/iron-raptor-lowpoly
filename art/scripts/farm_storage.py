@@ -179,6 +179,8 @@ def feed_lid(p):
         for x in (-0.4, 0.4):
             lib.sweep(p, IRON, [(x, back - 0.2, rise_at(back - 0.2) + 0.031), (x, back - 0.004, BACK_TOP + 0.031),
                                 (x, pivot[1], pivot[2])], 0.008, n=4)
+        for x in (-0.4, 0.4):                                   # the knuckles the lid turns on
+            lib.sweep(p, IRON, [(x - 0.03, pivot[1], pivot[2]), (x + 0.03, pivot[1], pivot[2])], 0.0045, n=6)
         span(p, IRON, -0.05, 0.05, front - 0.012, front + 0.004, rise_at(front) - 0.012, rise_at(front) + 0.018)
 
 
@@ -215,7 +217,7 @@ def saddle_rack():
     lib.prism(p, LEATHER, tree, -0.32, 0.32, plane="y")
     for y in (-0.25, 0.25):
         for side in (-1, 1):
-            lib.sweep(p, DARK_WOOD, [(side * 0.27, y, 0.016), (side * 0.02, y, 0.95)], 0.026, n=4)
+            lib.sweep(p, DARK_WOOD, [(side * 0.27, y, 0.0048), (side * 0.02, y, 0.95)], 0.026, n=4)
         span(p, DARK_WOOD, -0.19, 0.19, y - 0.018, y + 0.018, 0.29, 0.34)
     for k in (-1, 0, 1):
         span(p, WOOD, k * 0.11 - 0.05, k * 0.11 + 0.05, -0.29, 0.29, 0.338, 0.362)
