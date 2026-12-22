@@ -575,18 +575,23 @@
   "dark_brown": "Hooves"
  },
  "GN_Bear_faceted_01": {
-  "$main": "Coat"
+  "$main": "Coat",
+  "shadow": "Belly and feet",
+  "rubber": "Back"
  },
  "GN_DeerDoe_faceted_01": {
-  "cream": "Belly, throat and muzzle"
+  "cream": "Belly, throat and muzzle",
+  "dark_brown": "Hooves"
  },
  "GN_DeerBuck_faceted_01": {
   "cream": "Belly, throat and muzzle",
-  "horn_cream": "Antlers"
+  "horn_cream": "Antlers",
+  "dark_brown": "Hooves"
  },
  "GN_DeerFawn_faceted_01": {
   "paint_white": "Spots and tail",
-  "cream": "Belly, throat and muzzle"
+  "cream": "Belly, throat and muzzle",
+  "dark_brown": "Hooves"
  },
  "GN_Fox_faceted_01": {
   "paint_white": "Chest, cheeks and tail tip",
@@ -594,10 +599,15 @@
  },
  "GN_Opossum_faceted_01": {
   "paint_white": "Face",
-  "pink": "Nose, feet and tail"
+  "pink": "Nose, feet and tail",
+  "alien_dark": "Legs",
+  "hair_grey": "Belly"
  },
  "GN_Raccoon_faceted_01": {
-  "black": "Mask, feet and tail rings"
+  "paint_white": "Face",
+  "black": "Mask, feet and tail rings",
+  "grey_suit": "Back",
+  "wood_grey": "Belly"
  },
  "GN_Skunk_faceted_01": {
   "paint_white": "Stripes, blaze and tail"

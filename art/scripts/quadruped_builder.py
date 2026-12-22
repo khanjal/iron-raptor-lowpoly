@@ -299,6 +299,7 @@ def build(sp, style="smooth", rig_name=None):
     rig["tail_swing"], rig["tail_lift"] = quadruped_rig.tail_carry(sp["name"])          # the same
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
     rig["even_walk"] = int(sp.get("even_walk", False))               # the same
+    rig["flat_paw"] = int(sp.get("flat_paw", False))                 # the same
     parts, options = [], []
     ctx = Context(name, coll, rig, st, parts, options)
 

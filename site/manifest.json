@@ -2537,11 +2537,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 736,
+   "triangles": 1912,
    "size": [
-    0.653,
-    0.989,
-    1.928
+    0.591,
+    0.99,
+    1.584
    ],
    "glb": "models/GN_Bear_faceted_01.glb",
    "thumb": "thumbs/GN_Bear_faceted_01.png",
@@ -2554,8 +2554,23 @@
    "paintable": [
     {
      "part": "Coat",
-     "swatch": 29,
-     "hex": "#1F1A17"
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Belly and feet",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Back",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Tan",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -2577,11 +2592,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1056,
+   "triangles": 1884,
    "size": [
-    0.361,
-    1.763,
-    1.76
+    0.393,
+    1.69,
+    1.419
    ],
    "glb": "models/GN_DeerBuck_faceted_01.glb",
    "thumb": "thumbs/GN_DeerBuck_faceted_01.png",
@@ -2630,14 +2645,19 @@
      "hex": "#C49A5E"
     },
     {
+     "part": "Antlers",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
      "part": "Belly, throat and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Antlers",
-     "swatch": 17,
-     "hex": "#E8DDBE"
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -2657,11 +2677,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 1652,
    "size": [
-    0.316,
-    1.425,
-    1.678
+    0.349,
+    1.364,
+    1.365
    ],
    "glb": "models/GN_DeerDoe_faceted_01.glb",
    "thumb": "thumbs/GN_DeerDoe_faceted_01.png",
@@ -2684,6 +2704,11 @@
      "part": "Belly, throat and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -2706,11 +2731,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 2120,
    "size": [
-    0.193,
-    0.869,
-    1.023
+    0.231,
+    0.927,
+    0.697
    ],
    "glb": "models/GN_DeerFawn_faceted_01.glb",
    "thumb": "thumbs/GN_DeerFawn_faceted_01.png",
@@ -2733,6 +2758,11 @@
      "part": "Belly, throat and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     },
     {
      "part": "Spots and tail",
@@ -2807,11 +2837,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 752,
+   "triangles": 1968,
    "size": [
-    0.136,
-    0.214,
-    0.696
+    0.172,
+    0.226,
+    0.749
    ],
    "glb": "models/GN_Opossum_faceted_01.glb",
    "thumb": "thumbs/GN_Opossum_faceted_01.png",
@@ -2828,14 +2858,24 @@
      "hex": "#7C8088"
     },
     {
-     "part": "Face",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
      "part": "Nose, feet and tail",
      "swatch": 16,
      "hex": "#EFB3AC"
+    },
+    {
+     "part": "Legs",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Belly",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Face",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -2856,11 +2896,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 732,
+   "triangles": 2080,
    "size": [
-    0.216,
-    0.313,
-    0.803
+    0.234,
+    0.308,
+    0.822
    ],
    "glb": "models/GN_Raccoon_faceted_01.glb",
    "thumb": "thumbs/GN_Raccoon_faceted_01.png",
@@ -2880,6 +2920,21 @@
      "part": "Mask, feet and tail rings",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Back",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    },
+    {
+     "part": "Belly",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Face",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -2900,11 +2955,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 744,
+   "triangles": 1392,
    "size": [
-    0.16,
-    0.384,
-    0.621
+    0.164,
+    0.439,
+    0.528
    ],
    "glb": "models/GN_Skunk_faceted_01.glb",
    "thumb": "thumbs/GN_Skunk_faceted_01.png",

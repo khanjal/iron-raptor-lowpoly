@@ -373,6 +373,9 @@ LIFT = {kind: share * (rig.matrix_world @ rig.data.bones["FrontUpper_L"].head_lo
 RUN_SPINE = globals().get("RUN_SPINE", {"Hips": -4.0, "Spine": 8.0, "Chest": 3.0})      # degrees of pitch at the gathered moment (the back arching; the stretch is the opposite)
 
 
+CURL = 0.0 if rig.get("flat_paw") else 0.45                     # a long flat paw stays level in the swing: curled, its toes go into the floor
+
+
 def leg_angles(kind, side, p):
     """(upper, lower, foot, slide, sideways) for one leg at gait phase p in [0, 1); p = 0 is hoof strike. Angles in degrees, slides in metres."""
     A = SWING_ANGLE[kind]
@@ -397,7 +400,7 @@ def leg_angles(kind, side, p):
     l_end = leg_angles._ends[(kind, side)][0]              # lower angle at the next strike
     u = u_start + (u_end - u_start) * smooth(s)
     l = l_start + (l_end - l_start) * smooth(s) + FLEX_SIGN[kind] * FLEX[kind] * math.sin(math.pi * s) ** 1.2
-    c = 1.0 - 0.45 * math.sin(math.pi * s)                  # let the hoof curl a little while it is lifted
+    c = 1.0 - CURL * math.sin(math.pi * s)                  # let the hoof curl a little while it is lifted
     dy = d * (1 - 2 * smooth(s))                            # the top of the leg comes forward again
     return u, l, -(u + l) * c, dy, dx_start + (dx_end - dx_start) * smooth(s)
 

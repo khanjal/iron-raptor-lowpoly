@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
 import leg_weld
 
-ANIMALS = ("Cow", "Horse", "Sheep", "Pig", "Goat")
+ANIMALS = ("Cow", "Horse", "Sheep", "Pig", "Goat", "DeerDoe", "DeerBuck", "DeerFawn", "Bear")
 
 
 def shells(points, triangles):
