@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
 import nature_lib as nat
 from fresh_lib import Prop
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 BARK, RIDGE, CUT, RING, HEART, MOSS = "bark", "log", "wood_light", "teddy", "dark_brown", "grass"
 SILVER, SHADE = "wood_grey", "dead_wood"
@@ -79,7 +79,7 @@ def _along(corners, t):
 
 def _band(shell, outer, inner, colour):
     """Triangles filling the flat band between two loops that run the same way round."""
-    a, b = len(outer), len(inner)
+    a, b = max(1, len(outer)), max(1, len(inner))
     i = j = 0
     while i < a or j < b:
         if i < a and (j >= b or (i + 1) / a <= (j + 1) / b):
@@ -389,8 +389,9 @@ def felling_step(shell, face, line, step):
     back = {i for i, index in enumerate(loop) if shell.verts[index].y > line}
     first = next(i for i in back if (i - 1) % n not in back)
     a, b = (first - 1) % n, (first + len(back)) % n
-    for i in (a, b):
-        shell.verts[loop[i]].y = line
+    for i, inner in ((a, first), (b, (b - 1) % n)):          # slid along the outline, not out of it, to where it crosses the line
+        here, there = shell.verts[loop[i]], shell.verts[loop[inner]]
+        shell.verts[loop[i]] = here.lerp(there, (line - here.y) / (there.y - here.y))
     strip = [loop[(a + k) % n] for k in range(len(back) + 2)]
     front = [loop[(b + k) % n] for k in range(n - len(back))]
     high = [shell.vert(shell.verts[i] + Vector((0, 0, step))) for i in strip]
@@ -575,95 +576,109 @@ def pile_rounds():
         rings = [[Vector((u, y, max(v, 0.0))) for u, v in outline] for y in (front, back)]
         shell = nat.Shell().loft(rings, lambda _s, k, i=i: RIDGE if (k + i) % 3 == 0 else BARK, caps=(BARK, BARK))
         end = len(shell.faces) - 2
-        shift = (rng.uniform(-0.025, 0.025), 0, rng.uniform(-0.025, 0.025))
-        growth_rings(shell, end, ((BARK, 0.85, 8), (CUT, 0.56, 4), (RING, 0.2, 4)), HEART, shift)
-        growth_rings(shell, end + 1, ((BARK, 0.85, 8),), CUT)
+        for face in (end, end + 1):                             # rings on the front and the back
+            shift = (rng.uniform(-0.025, 0.025), 0, rng.uniform(-0.025, 0.025))
+            growth_rings(shell, face, ((BARK, 0.85, 8), (CUT, 0.56, 4), (RING, 0.2, 4)), HEART, shift)
         shells.append(shell)
     return place(p, shells, (1.3, None, 0.75))
 
 
-# firewood split in sixths: seen from the end a triangle SIDE wide and RISE high, one side a shallow curve of bark
-SIDE, RISE = 0.2, 0.15
-JOIN = 0.0025                        # how far neighbours are sunk into each other
-BULGE = 0.007
-# by row from the floor up, the side of each piece that carries the bark: 0 is its level side, 1 and 2 the slanted ones
-BARK_SIDES = ((1, 0, 2, 0, 1, 0, 2, 0, 1, 0, 2), (0, 0, 1, 0, 0, 2, 0, 0, 0), (0, 0, 2, 0, 0, 1, 0), (0, 0, 0, 0, 0))
+# firewood split from rounds: quarters, sixths and a few halves, each (kind, radius, length, centre, turn as a quaternion). The heap
+# was settled once with Blender's rigid bodies between temporary stops, let go and settled again, and the piece lying across dropped on top; these are where the pieces
+# came to rest, sunk a millimetre or so into each other. Nothing is simulated here.
+HEAP = (
+    ("h", 0.11, 0.359, (-0.1952, 0.0350, 0.0946), (0.9596, 0.0000, 0.2814, 0.0000)),
+    ("s", 0.12, 0.37, (-0.0606, 0.0149, 0.0372), (0.8659, -0.0014, 0.5003, 0.0025)),
+    ("q", 0.12, 0.382, (0.1576, 0.0152, 0.0473), (0.1927, 0.0029, -0.9813, 0.0006)),
+    ("s", 0.12, 0.379, (-0.1869, 0.0111, 0.2033), (0.1271, -0.0373, -0.9911, 0.0150)),
+    ("q", 0.115, 0.394, (0.0274, -0.0226, 0.0637), (0.3394, 0.0027, -0.9406, 0.0010)),
+    ("s", 0.12, 0.377, (0.2587, -0.0089, 0.0720), (0.9934, 0.0000, -0.1146, 0.0000)),
+    ("q", 0.12, 0.429, (-0.1002, -0.0014, 0.2080), (0.5042, 0.0337, 0.8627, 0.0180)),
+    ("s", 0.12, 0.359, (-0.0331, -0.0287, 0.1427), (0.8836, 0.0008, 0.4682, -0.0009)),
+    ("h", 0.105, 0.42, (0.2311, -0.0088, 0.1631), (0.2404, -0.0027, 0.9707, -0.0007)),
+    ("s", 0.115, 0.414, (0.0042, 0.0010, 0.2472), (0.5768, 0.0021, -0.8166, -0.0204)),
+    ("q", 0.11, 0.372, (0.0547, -0.0174, 0.1836), (0.7338, -0.0020, 0.6794, 0.0039)),
+    ("s", 0.12, 0.357, (0.1390, 0.0006, 0.2023), (0.9607, -0.0034, 0.2774, 0.0035)),
+    ("q", 0.11, 0.389, (-0.3375, 0.0008, 0.0433), (0.1923, -0.0425, -0.9804, -0.0083)),
+    ("s", 0.12, 0.369, (0.1600, -0.0362, 0.3079), (0.5437, 0.0024, -0.8393, 0.0043)),
+    ("s", 0.115, 0.406, (0.2176, 0.0104, 0.2636), (0.0518, 0.0042, -0.9986, 0.0025)),
+    ("s", 0.11, 0.37, (0.0762, 0.0144, 0.3798), (0.2099, -0.7283, 0.6509, -0.0422)),
+)
+# three fallen off, lying on a split face round the foot: (kind, radius, length, (x, y), degrees turned on the floor)
+FALLEN = (("s", 0.11, 0.39, (0.5, -0.14), 24), ("q", 0.105, 0.37, (-0.5, -0.19), -58), ("s", 0.115, 0.36, (0.13, -0.42), 79))
+# the angle a piece was split at, and into how many flats its bark is cut
+SPLIT = {"q": (90, 2), "s": (60, 2), "h": (180, 3)}
 
 
-def wedge_end(x, z, up, side):
-    """The end of a split piece standing on z, point up or down: the two ends of its bark side and the corner facing it, with the
-    two points of the curve between them, counter-clockwise."""
-    half = SIDE / 2
-    if up:
-        corners = [Vector((x - half, z)), Vector((x + half, z)), Vector((x, z + RISE))]
-    else:
-        corners = [Vector((x, z)), Vector((x + half, z + RISE)), Vector((x - half, z + RISE))]
-    level = 0 if up else 1                                        # the edge that lies level
-    first = (level + side) % 3
-    a, b, apex = corners[first], corners[(first + 1) % 3], corners[(first + 2) % 3]
-    out = Vector((b.y - a.y, a.x - b.x)).normalized()
-    return [a, a.lerp(b, 1 / 3) + out * BULGE, a.lerp(b, 2 / 3) + out * BULGE, b, apex]
+def section(kind, r):
+    """The end of a split piece in (x, z), round its middle: the corners of the bark curve, then the heart of the round (a half has
+    none: its split face runs straight across)."""
+    degrees, flats = SPLIT[kind]
+    half = radians(degrees) / 2
+    outline = [Vector((r * sin(-half + 2 * half * i / flats), r * cos(-half + 2 * half * i / flats))) for i in range(flats + 1)]
+    if kind != "h":
+        outline.append(Vector((0, 0)))
+    pairs = list(zip(outline, outline[1:] + outline[:1]))
+    area = sum(a.x * b.y - b.x * a.y for a, b in pairs)
+    middle = sum(((a + b) * (a.x * b.y - b.x * a.y) for a, b in pairs), Vector((0, 0))) / (3 * min(area, -1e-9))
+    return [pt - middle for pt in outline]
 
 
-def wedge(outline, front, back, arc):
-    """One split piece along Y: bark along the curve of its end `outline` (from wedge_end) and in a rim on its front end, the split
-    faces pale; with `arc` a growth ring runs across the end beside the rim."""
-    rings = [[Vector((pt.x, y, pt.y)) for pt in outline] for y in (front, back)]
-    shell = nat.Shell().loft(rings, lambda _s, k: BARK if k < 3 else CUT, caps=(CUT, CUT))
-    end = len(shell.faces) - 2
-    loop = list(shell.faces[end][0])
-    apex = loop[4]
-    middle = (shell.verts[loop[0]] + shell.verts[loop[3]] + shell.verts[apex] * 2) / 4
-    bands = ((BARK, 0.2), (CUT, 0.42), (RING, 0.56)) if arc else ((BARK, 0.2),)
-    lines = [loop[:4]]
-    for colour, depth in bands:
-        inner = [shell.vert(shell.verts[i].lerp(middle, depth)) for i in loop[:4]]
-        for k in range(3):
-            shell.face((lines[-1][k], lines[-1][k + 1], inner[k + 1], inner[k]), colour)
-        lines.append(inner)
-    shell.faces[end] = [[apex] + lines[-1], CUT]
-    shell.face([apex] + [line[0] for line in lines], CUT)
-    shell.face([line[3] for line in lines] + [apex], CUT)
-    return shell
+def end_rings(shell, end, flats, heart):
+    """A split end: a rim of bark along the round side and growth rings in arcs beside it, round `heart` (a vertex index)."""
+    apex = shell.verts[heart]
+    arcs = [end[:flats + 1]]
+    for share in (0.9, 0.64, 0.52):
+        points = [apex.lerp(shell.verts[i], share) for i in arcs[0]]
+        inward = points[len(points) // 2]
+        points[0], points[-1] = points[0].lerp(inward, 0.07), points[-1].lerp(inward, 0.07)
+        arcs.append([shell.vert(pt) for pt in points])
+    for (outer, inner), colour in zip(zip(arcs, arcs[1:]), (BARK, CUT, RING)):
+        for i in range(flats):
+            shell.face((outer[i], outer[i + 1], inner[i + 1], inner[i]), colour)
+    for i in range(flats):
+        shell.face((heart, arcs[-1][i], arcs[-1][i + 1]), CUT)
+    first, last = [arc[0] for arc in arcs], [arc[-1] for arc in arcs]
+    for near, far in zip(first[1:], first[2:] + [heart]):
+        shell.face((first[0], near, far), CUT)
+    for near, far in zip(last[1:], last[2:] + [heart]):
+        shell.face((last[0], far, near), CUT)
 
 
-def leaning(shell, front_of_heap):
-    """Stand a piece built along Y on its end, tipped back until its top lies against the front of the heap, its foot on the
-    floor."""
-    tip = Matrix.Rotation(radians(65), 3, "X")
-    turn = Matrix.Rotation(radians(18), 3, "Z")
-    moved_to = [tip @ (turn @ pt) for pt in shell.verts]
-    low = min(pt.z for pt in moved_to)
-    far = max(pt.y for pt in moved_to)
-    for pt, spot in zip(shell.verts, moved_to):
-        pt.x, pt.y, pt.z = spot.x + 0.23, spot.y - far + front_of_heap + 0.004, spot.z - low
+def split_piece(kind, r, length, centre, turn):
+    """One piece of split firewood: bark on the round side, pale split faces, rings on both ends."""
+    outline, flats = section(kind, r), SPLIT[kind][1]
+    shell = nat.Shell()
+    ends = [[shell.vert(turn @ Vector((pt.x, y, pt.y)) + Vector(centre)) for pt in outline] for y in (-length / 2, length / 2)]
+    front, back = ends
+    for i in range(len(outline)):
+        j = (i + 1) % len(outline)
+        shell.face((front[i], front[j], back[j], back[i]), BARK if i < flats else CUT)
+    for end in ends:
+        if kind == "h":                                     # the heart lies just inside the straight face
+            middle = (shell.verts[end[0]] + shell.verts[end[-1]]) / 2
+            heart = shell.vert(middle.lerp(shell.verts[end[flats // 2]], 0.12))
+            shell.face((end[-1], end[0], heart), CUT)
+        else:
+            heart = end[-1]
+        end_rings(shell, end, flats, heart)
+    for pt in shell.verts:
+        if pt.z < 0.002:
+            pt.z = 0.0
     return shell
 
 
 @piece("LogPile02")
 def pile_split():
-    """A heap of firewood split in sixths, seen end on: rows of wedges, point up and point down in turn, sloping in at both ends,
-    and one piece leaning against the front."""
+    """A loose heap of split firewood, mostly end on, with three pieces fallen off it."""
     p = Prop("NT_LogPile_02")
-    rng = Random(291)
-    count = sum(len(row) for row in BARK_SIDES)
-    forward = [0.04 * i / count for i in range(count)]            # every front end in its own plane
-    rng.shuffle(forward)
-    shells = []
-    for row, sides in enumerate(BARK_SIDES):
-        for i, side in enumerate(sides):
-            x = (i - (len(sides) - 1) / 2) * (SIDE / 2 - JOIN)
-            outline = wedge_end(x, row * (RISE - JOIN), i % 2 == 0, side)
-            if row == 0:
-                for pt in outline:
-                    pt.y = max(pt.y, 0.0)
-            length = rng.uniform(0.38, 0.44)
-            front = -0.2 - forward[len(shells)]
-            shells.append(wedge(outline, front, front + length, len(shells) % 4 == 1))
-    loose = wedge(wedge_end(0.0, 0.0, True, 0), -0.2, 0.2, False)
-    front_of_heap = max(shell.verts[0].y for shell in shells[-12:-5])
-    shells.append(leaning(loose, front_of_heap))
-    return place(p, shells, (1.2, None, 0.6))
+    shells = [split_piece(kind, r, length, centre, Quaternion(turn).normalized()) for kind, r, length, centre, turn in HEAP]
+    for kind, r, length, (x, y), yaw in FALLEN:
+        flat = Matrix.Rotation(radians(90 - SPLIT[kind][0] / 2), 3, "Y")             # a split face down
+        low = min((flat @ Vector((pt.x, 0, pt.y))).z for pt in section(kind, r))
+        turn = (Matrix.Rotation(radians(yaw), 3, "Z") @ flat).to_quaternion()
+        shells.append(split_piece(kind, r, length, (x, y, -low), turn))
+    return place(p, shells)
 
 
 # ---- driftwood ---------------------------------------------------------------------------------------------------------------------
@@ -671,6 +686,8 @@ def pile_split():
 def silvered(n, seed):
     """Silver wood with long darker streaks where the grain has opened."""
     return strips(n, 9, seed, base=SILVER, other=SHADE, every=4)
+
+
 
 
 @piece("Driftwood01")

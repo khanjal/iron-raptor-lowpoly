@@ -64,51 +64,33 @@ def circle(n, radius, z, centre=(0.0, 0.0), turn=0.0):
     return [Vector((centre[0] + radius * cos(2 * pi * k / n + turn), centre[1] + radius * sin(2 * pi * k / n + turn), z)) for k in range(n)]
 
 
-def _around(points, centre, side, over):
-    return [atan2((p - centre).dot(over), (p - centre).dot(side)) % (2 * pi) for p in points]
-
-
-def stitch(shell, outer, inner, centre, normal, colour):
-    """Fill the flat band between an outer loop and an inner loop (vertex indices) round `centre`, going round by angle."""
-    side = (shell.verts[outer[0]] - centre).normalized()
-    over = normal.cross(side)
-    loops = []
-    for loop in (outer, inner):
-        angles = _around([shell.verts[i] for i in loop], centre, side, over)
-        loops.append(sorted(zip(angles, loop)))
-    a, b = loops
-    start = min(range(len(b)), key=lambda j: min(b[j][0], 2 * pi - b[j][0]))
-    first = b[start][0] - 2 * pi if b[start][0] > pi else b[start][0]
-    b = b[start:] + b[:start]
-    angles_b = [first + (angle - first) % (2 * pi) for angle, _ in b]
-    i = j = 0
-    na, nb = len(a), len(b)
-    while i < na or j < nb:
-        next_a = a[(i + 1) % na][0] + (2 * pi if i + 1 >= na else 0)
-        next_b = angles_b[(j + 1) % nb] + (2 * pi if j + 1 >= nb else 0)
-        if i < na and (j >= nb or next_a <= next_b):
-            shell.face((a[i][1], a[(i + 1) % na][1], b[j % nb][1]), colour)
-            i += 1
-        else:
-            shell.face((b[(j + 1) % nb][1], b[j % nb][1], a[i % na][1]), colour)
-            j += 1
-
-
 def spot(shell, index, rng, colour, size=0.85):
     """An irregular five-sided patch of `colour` in the plane of the triangle face `index`, its corners drawn from the triangle's
     edges toward its middle (`size` 1 reaches them). The rest of the triangle keeps its colour."""
     loop, base = shell.faces[index]
     pts = [shell.verts[i] for i in loop]
     centre = sum(pts, Vector()) / 3
-    normal = (pts[1] - pts[0]).cross(pts[2] - pts[0]).normalized()
+    normal = (pts[1] - pts[0]).cross(pts[2] - pts[0])
     short = rng.randrange(3)
-    inner = []
+    inner = []                                              # the patch's corners, a list for each edge of the triangle
     for edge in range(3):
         a, b = pts[edge], pts[(edge + 1) % 3]
         shares = (rng.uniform(0.4, 0.6),) if edge == short else (rng.uniform(0.18, 0.34), rng.uniform(0.66, 0.82))
-        inner += [shell.vert(centre.lerp(a.lerp(b, t), size * rng.uniform(0.86, 1.08))) for t in shares]
-    stitch(shell, loop, inner, centre, normal, base)
-    shell.faces[index] = [inner, colour]
+        inner.append([shell.vert(centre.lerp(a.lerp(b, t), min(0.9, size * rng.uniform(0.86, 1.08)))) for t in shares])
+    for edge, near in enumerate(inner):                     # the ring: under each edge, then round its far corner
+        here, there = loop[edge], loop[(edge + 1) % 3]
+        if len(near) == 1:
+            shell.face((here, there, near[0]), base)
+        else:                                               # the diagonal that keeps both halves the right way up
+            a, b, c = (shell.verts[i] for i in (here, near[1], near[0]))
+            if (b - a).cross(c - a).dot(normal) > 0:
+                shell.face((here, there, near[1]), base)
+                shell.face((here, near[1], near[0]), base)
+            else:
+                shell.face((here, there, near[0]), base)
+                shell.face((there, near[1], near[0]), base)
+        shell.face((there, inner[(edge + 1) % 3][0], near[-1]), base)
+    shell.faces[index] = [[i for near in inner for i in near], colour]
 
 
 def middle_of(shell, index):
@@ -320,7 +302,7 @@ class Comb:
 
 def _join(i0, upper, j0, lower):
     """Triangles between two rings of seeds, going round by angle; a ring of one is a pole."""
-    n, m = len(upper), len(lower)
+    n, m = len(upper), max(1, len(lower))
     if n == 1:
         return [(i0, j0 + (k + 1) % m, j0 + k) for k in range(m)]
     angles = [atan2(p.y, p.x) % (2 * pi) for p in upper]
@@ -674,6 +656,15 @@ def honey_tuft():
     return wood.place(p, shells, (0.2, None, 0.14))
 
 
+def _ink_colour(segment, k, _half):
+    """An ink cap from its top down: a tan crown, pale sides, a dark edge, then dark and pale gills."""
+    if segment < 3:
+        return LINEN if segment else TAN
+    if segment == 3:
+        return DARK
+    return FLOOR if k % 2 else DARK
+
+
 def ink_bell(at, radius, tall, seed):
     """A tall bell with a ragged dark lower edge and a few scales."""
     x, y, z = at
@@ -686,14 +677,8 @@ def ink_bell(at, radius, tall, seed):
             pt.z += tall * (amount if k % 2 else -amount)
     rings.append([Vector((x, y, z + tall * 0.3))])
 
-    def colour(segment, k, _half):
-        if segment < 3:
-            return LINEN if segment else TAN
-        if segment == 3:
-            return DARK
-        return FLOOR if k % 2 else DARK
     shell = nat.Shell()
-    made = turned(shell, rings, colour)
+    made = turned(shell, rings, _ink_colour)
     for index in scatter(shell, made[1] + made[2], 2, rng, radius):
         spot(shell, index, rng, TAN, size=0.95)
     return shell

@@ -13,7 +13,8 @@ from pathlib import Path
 from random import Random
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fresh_lib  # noqa: F401  (imports bpy before mathutils, and reloads common and props_lib)
+# fresh_lib imports bpy before mathutils, and reloads common and props_lib
+import fresh_lib  # noqa: F401
 import bmesh
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree

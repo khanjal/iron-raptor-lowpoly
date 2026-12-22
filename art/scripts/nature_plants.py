@@ -515,8 +515,8 @@ class Pad:
 def three_pads():
     """Three lily pads lying apart, turned different ways."""
     p = Prop("NT_LilyPad_01")
-    pads = (((-0.075, 0.035), 0.125, radians(215), 16, 8), ((0.135, 0.07), 0.08, radians(20), 14, 7),
-            ((0.08, -0.115), 0.098, radians(300), 15, 7))
+    pads = (((-0.075, 0.035), 0.125, radians(215), 16, 8), ((0.148, 0.078), 0.08, radians(20), 14, 7),
+            ((0.085, -0.128), 0.098, radians(300), 15, 7))
     shells = [Pad(at, r, turn, sides, veins, seed=601 + k).shell for k, (at, r, turn, sides, veins) in enumerate(pads)]
     return wood.place(p, shells)
 
