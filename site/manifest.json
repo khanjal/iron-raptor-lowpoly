@@ -4273,6 +4273,11 @@
      "part": "Legs",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -4386,6 +4391,11 @@
      "part": "Control panel and stripe",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Art stripes",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -4434,6 +4444,11 @@
      "part": "Control panel and bezel",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Side art",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -4482,6 +4497,11 @@
      "part": "Bezel and control panel",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Side art",
+     "swatch": 4,
+     "hex": "#9A5A3A"
     }
    ]
   },
@@ -4531,7 +4551,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Blue art",
+     "part": "Side art",
      "swatch": 103,
      "hex": "#2F6F9F"
     }
@@ -4578,7 +4598,7 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Orange art and panel",
+     "part": "Art and panel",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
@@ -4639,6 +4659,11 @@
      "part": "Dashboard and bezel",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -4812,6 +4837,11 @@
      "part": "Chrome posts and claw",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Panel art",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -4960,7 +4990,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2251,
+   "triangles": 2255,
    "size": [
     0.852,
     1.5,
@@ -5096,6 +5126,11 @@
      "part": "Coin door and speaker",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Art",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -5196,7 +5231,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Screen art blue",
+     "part": "Screen art",
      "swatch": 103,
      "hex": "#2F6F9F"
     }
@@ -5341,24 +5376,24 @@
      "hex": "#B8443B"
     },
     {
+     "part": "Legs, gutter and back",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
      "part": "Rails and head",
      "swatch": 103,
      "hex": "#2F6F9F"
     },
     {
-     "part": "Legs and gutter",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Ball tray and frame",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
      "part": "Lane",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Front panel",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },

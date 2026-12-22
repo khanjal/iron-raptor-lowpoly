@@ -65,9 +65,10 @@ def _record(p, x, y, z, radius, label):
 def _changer(p):
     """What shows behind the dome: the stack of records, the turntable with one playing, its arm and a fan of sleeves behind."""
     p.box(CHROME, (0, -0.14, 0.9575), (0.46, 0.19, 0.02))
-    for k in range(4):                                                                      # the stack
+    for k in range(3):                                                                      # the stack
         disc(p, BLACK if k % 2 else DARK, (-0.115, -0.13, 0.98 + 0.028 * k), 0.085, 0.018, n=10, axis="z")
-    disc(p, YELLOW, (-0.115, -0.13, 1.0745), 0.03, 0.004, n=8, axis="z")
+    painted(p, BLACK, disc_outline(-0.115, -0.13, 0.085, n=10), ((YELLOW, disc_outline(-0.115, -0.13, 0.03, n=8)),), lambda u, v: (u, v, 1.073), (0, 0, 1),
+            depth=(0, 0, -0.018))                                                           # the top record, its label in its face
     disc(p, CHROME, (0.09, -0.14, 0.982), 0.098, 0.036, n=8, axis="z")                     # turntable
     _record(p, 0.09, -0.14, 1.0055, 0.09, RED)
     props_lib.rod(p, WHITE, (0.19, -0.075, 1.075), (0.11, -0.17, 1.026), w=0.014)

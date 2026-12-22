@@ -110,7 +110,8 @@
   "$main": "Cabinet",
   "label_blue": "Side art",
   "cloth_red": "Control panel and stripe",
-  "metal_dark": "Bezel and coin door"
+  "metal_dark": "Bezel and coin door",
+  "paint_yellow": "Art stripes"
  },
  "GH_ArcadeCocktail_01": {
   "$main": "Cabinet",
@@ -123,7 +124,8 @@
   "$main": "Head and playfield",
   "black": "Cabinet",
   "metal_galv": "Legs and rails",
-  "metal_dark": "Coin door and speaker"
+  "metal_dark": "Coin door and speaker",
+  "paint_yellow": "Art"
  },
  "GH_Jukebox_01": {
   "$main": "Wooden case",
@@ -1799,37 +1801,40 @@
  "GH_ArcadeUpright_02": {
   "$main": "Side panels",
   "black": "Cabinet",
-  "metal_dark": "Control panel and bezel"
+  "metal_dark": "Control panel and bezel",
+  "paint_yellow": "Side art"
  },
  "GH_ArcadeUpright_03": {
   "$main": "Side panels",
   "black": "Cabinet",
-  "metal_dark": "Bezel and control panel"
+  "metal_dark": "Bezel and control panel",
+  "rust": "Side art"
  },
  "GH_ArcadeUpright_04": {
   "$main": "Side panels",
   "black": "Cabinet",
-  "label_blue": "Blue art",
+  "label_blue": "Side art",
   "metal_dark": "Bezel and control panel"
  },
  "GH_ArcadeUpright_05": {
   "$main": "Wood sides",
   "black": "Cabinet",
-  "rust": "Orange art and panel",
+  "rust": "Art and panel",
   "metal_dark": "Bezel and coin door"
  },
  "GH_ArcadeRacer_01": {
   "$main": "Cabinet and base",
   "metal_dark": "Dashboard and bezel",
   "cloth_red": "Seat",
-  "label_blue": "Side panels"
+  "label_blue": "Side panels",
+  "paint_white": "Trim"
  },
  "GH_Pinball_02": {
   "$main": "Cabinet",
   "black": "Art background",
   "metal_dark": "Head",
   "metal_galv": "Legs and rails",
-  "label_blue": "Screen art blue"
+  "label_blue": "Screen art"
  },
  "GH_Pinball_03": {
   "$main": "Cabinet",
@@ -1842,19 +1847,21 @@
   "$main": "Cabinet",
   "enamel_white": "Playfield",
   "label_blue": "Rails",
-  "metal_dark": "Legs"
+  "metal_dark": "Legs",
+  "paint_yellow": "Stripes"
  },
  "GH_ClawMachine_01": {
   "$main": "Cabinet",
   "metal_dark": "Chute and chamber floor",
   "black": "Trim",
-  "metal_galv": "Chrome posts and claw"
+  "metal_galv": "Chrome posts and claw",
+  "paint_yellow": "Panel art"
  },
  "GH_SkeeBall_01": {
   "$main": "Cabinet and cage",
   "label_blue": "Rails and head",
   "wood_light": "Lane",
-  "black": "Ball tray and frame",
-  "metal_dark": "Legs and gutter"
+  "metal_dark": "Legs, gutter and back",
+  "paint_yellow": "Front panel"
  }
 }

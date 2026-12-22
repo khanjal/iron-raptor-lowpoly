@@ -231,6 +231,26 @@ def worst_mark(tris, swatch, real=None):
     return max(found) if found else None
 
 
+# the appliances' stickers and labels (a thin patch of these colours is a mark; a thick one is a part)
+STICKERS = (("GI_FuseBox_01", "cloth_red"), ("GH_Jukebox_01", "paint_yellow"))
+SHEET = 0.006
+
+
+class FlushStickers(unittest.TestCase):
+    def test_stickers_and_labels_lie_on_their_surface(self):
+        names = [name for name, _ in paints.palette_entries()]
+        for model, colour in STICKERS:
+            tris = triangles(MODELS / f"{model}.glb")
+            with self.subTest(model=model):
+                off = worst_mark(tris, names.index(colour), lambda patch: thinnest(patch) > SHEET)
+                self.assertLessEqual(off or 0.0, LIMIT, "a sticker floats off the surface")
+
+
+def thinnest(patch):
+    """The shortest side of the box round a patch."""
+    return min(max(p[i] for tri in patch for p in tri) - min(p[i] for tri in patch for p in tri) for i in range(3))
+
+
 class FlushMarks(unittest.TestCase):
     def test_every_decor_model_is_accounted_for(self):
         self.assertEqual(len(DECOR), 85)

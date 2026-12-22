@@ -306,7 +306,7 @@ def _cage(p):
         facet(p, GLASS, [(s * 0.36, 0.68, 1.122), (s * 0.36, 1.2, 1.702), (s * 0.36, 0.3, 1.45), (s * 0.36, 0.0, 0.855)], (s, 0, 0))
         props_lib.rod(p, CHROME, (s * 0.36, 0.0, 0.83), (s * 0.36, 0.3, 1.46), w=0.02)
         props_lib.rod(p, CHROME, (s * 0.36, 0.3, 1.46), (s * 0.36, 1.21, 1.71), w=0.02)
-    p.box(BLACK, (0, 1.375, 1.1), (0.74, 0.03, 1.3))
+    p.box(DARK, (0, 1.375, 1.1), (0.74, 0.03, 1.3))
     block(p, BLUE, (-0.39, 1.18, 1.7), (0.39, 1.46, 2.1), r=0.04, bev=0.012)
     painted(p, BLACK, _rect(-0.2, 1.78, 0.2, 1.94), _digits("250", 1.86, 1.3), lambda x, z: (x, 1.17, z), (0, -1, 0), depth=(0, 0.012, 0))
     lamps = [(colour, disc_outline(-0.18 + 0.18 * k, 2.02, 0.035)) for k, colour in enumerate((RED, GREEN, RED))]
