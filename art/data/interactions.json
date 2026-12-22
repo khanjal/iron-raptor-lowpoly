@@ -40623,6 +40623,22 @@
    },
    "slots": {}
   },
+  "GT_ColdFrame_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.4,
+      0.465
+     ],
+     "limit": -70,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GT_CordReel_01": {
    "parts": {
     "Drum": {

@@ -702,6 +702,8 @@ A branch whose models were measured the old way: `python tools/make_manifest.py 
 The bushes and hedges are rebuilt from single leaves (`leaf_lib.py`, `farm_bushes.py`): three bushes and two hedges with distant versions,
 ten models; the site goes to 1,688. In an engine, `GlobalPaletteLeaf` must be drawn from both sides (FBX cannot say so).
 
+**Garden yard** (`farm_blooms.py`, `farm_yard.py`): rose bush, hydrangea, sunflowers, raised beds, soil strip, two trellises, bird bath, bird house, arch, cold frame with a glass lid, gnome; 14 models, the site goes to 1,702. Nothing was tried in a game engine.
+
 ## Sci-fi gadgets
 
 **Hand gadgets** (`docs/assets/briefs/gadgets.md`): 47 models, `SG_` ids, type `sci-fi/gadget/<kind>`, built by `art/scripts/gadget_*.py` on `scifi_kit.py`; the site goes to 1,652 models. Scanners, trackers, communicators, translators, repair drones and their dock, projectors, wrist gear, tools and kits, power cells, implants, stunners, beam weapons, launchers, a shield, grenades, traps and a lure, all of our own design, with moving parts, lights, sounds and color sections. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut lids (`tests/shut_lids.py`), grips, lights and sounds; a further family adds its rows to it. Where a model was changed on purpose (multi-tool bits fanned out, the injector's longer grip, the wrist computer drawn open) the brief's size was brought in line with it.

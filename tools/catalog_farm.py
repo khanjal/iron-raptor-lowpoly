@@ -66,8 +66,30 @@ _LEAFY = tuple((aid.replace("_", suffix), name + more, f"{tags} {extra}".strip()
 ASSETS_BUSHES = {key: row for aid, name, tags, group in _LEAFY
                  for key, row in _rows("nature/plants/hedge", _HEDGE_TAGS, group, ((f"NT_{aid}", name, tags),)).items()}
 
+_YARD = "garden farm yard outdoor new"
+
+ASSETS_YARD = {
+    **_rows("nature/plants/flowers", "nature flower shrub bush garden plant outdoor", None,
+            (("NT_Rose_01", "Rose bush", "rose red"), ("NT_Hydrangea_01", "Hydrangea", "blue mophead"))),
+    **_rows("nature/crops/sunflower", "nature crop flower sunflower tall garden farm field outdoor plant", "nt-sunflower",
+            (("NT_Sunflower_01", "Sunflower", "single"), ("NT_SunflowerClump_01", "Sunflower clump", "clump cover hide"))),
+    **_rows("farm/garden/raised-bed", f"{_YARD} bed wood timber vegetable", "gt-raised-bed",
+            (("GT_RaisedBed_01", "Raised bed", "empty soil"), ("GT_RaisedBedPlanted_01", "Raised bed, planted", "planted"))),
+    **_rows("farm/garden/soil", f"{_YARD} soil tilled earth furrow", None,
+            (("GT_SoilStrip_01", "Tilled soil strip", "row modular tile"),)),
+    **_rows("farm/garden/trellis", f"{_YARD} trellis climber flower lattice", "gt-trellis",
+            (("GT_TrellisClematis_01", "Trellis with clematis", "purple"), ("GT_TrellisRose_01", "Trellis with climbing roses", "pink"))),
+    **_rows("farm/garden/bird-bath", f"{_YARD} bird bath stone water ornament", None, (("GT_BirdBath_01", "Bird bath", "pedestal"),)),
+    **_rows("farm/garden/bird-house", f"{_YARD} bird house box post", None, (("GT_BirdHouse_01", "Bird house on a post", "nest"),)),
+    **_rows("farm/garden/arch", f"{_YARD} arch gate walkway wedding", None, (("GT_GardenArch_01", "Garden arch", "white"),)),
+    **_rows("farm/garden/cold-frame", f"{_YARD} cold frame glass seedlings lid greenhouse", None,
+            (("GT_ColdFrame_01", "Cold frame", "opens hinge"),)),
+    **_rows("farm/garden/gnome", f"{_YARD} gnome ornament statue lawn", None, (("GT_Gnome_01", "Garden gnome", "carrot figure"),)),
+}
+
 ASSETS_FARM = {
     **ASSETS_GARDEN,
+    **ASSETS_YARD,
     **ASSETS_BUSHES,
     **_rows("nature/trees/spruce", "nature tree spruce conifer evergreen forest outdoor", "nt-conifer",
             (("NT_Conifer_01", "Spruce", ""), ("NT_ConiferFar_01", "Spruce, distant", "distant lod"))),
@@ -107,12 +129,14 @@ BUILD_FARM = {
     "farm_staked": _build("farm_staked.py", *_garden(("NT_Tomato", "NT_Bean"))),
     "farm_cover": _build("farm_cover.py", *_garden(("NT_Cover", "NT_HayStubble", "NT_ReedsLight"))),
     "farm_bushes": _build("farm_bushes.py", *ASSETS_BUSHES),
+    "farm_blooms": _build("farm_blooms.py", *(aid for aid in ASSETS_YARD if aid.startswith("NT_"))),
+    "farm_yard": _build("farm_yard.py", *(aid for aid in ASSETS_YARD if aid.startswith("GT_"))),
     "farm_flowerbed": _build("farm_flowerbed.py", "NT_FlowerBed_01"),
     "farm_container": _build("farm_container_light.py", "GC_ShippingContainer_RustyLight_01"),
     "farm_trees": _build("farm_conifer.py", "NT_Conifer_01", "NT_ConiferFar_01"),
     "farm_bucket": _build("gt_bucket.py", "GT_Bucket_01"),
     "farm_corn": _build("farm_corn.py", *(aid for aid in ASSETS_FARM if aid.startswith("NT_Corn"))),
-    "farm_storage": _build("farm_storage.py", *(aid for aid in ASSETS_FARM if aid.startswith("GC_") and aid not in ASSETS_GARDEN)),
+    "farm_storage": _build("farm_storage.py", *(aid for aid in ASSETS_FARM if aid.startswith("GC_") and aid not in {**ASSETS_GARDEN, **ASSETS_YARD})),
     "farm_utility": _build("farm_utility.py", "GL_ServicePole_01", "GL_PhoneBox_01", "GR_PlankBridge_01"),
     "farm_van": _build("farm_van.py", "GV_Van_Fbi_01"),
 }
@@ -237,8 +261,43 @@ _PAINTS_BUSHES = {
     "NT_BushFar_03": _foliage(_MID, flowers=_LILAC[:1]),
 }
 
+def _shrub(flowers, **blooms):
+    """A flowering shrub's paint: three greens that turn with the season and its flower parts; `blooms` are presets of those."""
+    greens = {_DARK: "pine", _MID: "plant_green", _LIGHT: "corn_green"}
+    return _paint("Summer", {**greens, **flowers},
+                  Autumn={_DARK: "rust_dark", _MID: "rust", _LIGHT: "golden"},
+                  Dry={_DARK: "tan_uniform", _MID: "tan", _LIGHT: "straw"},
+                  **{name: dict(zip(flowers, swatches)) for name, swatches in blooms.items()})
+
+
+_SUNFLOWER = _paint(
+    "Yellow", {"Petals": "paint_yellow", "Seed heads": "dark_brown", "Stalks and leaves": "corn_green", "Shaded leaves": "leaf_dark",
+               _SOIL_PART: "dirt"},
+    Orange_petals={"Petals": "food_orange"}, Red_petals={"Petals": "barn_red"},
+    Autumn={"Stalks and leaves": "golden", "Shaded leaves": "rust"}, Dry={"Stalks and leaves": "tan", "Shaded leaves": "tan_uniform"})
+_TRELLIS = {"Uprights and rails": "wood_light", "Posts": "wood_dark", "Leaves": "corn_green", "Shaded leaves": "leaf_dark"}
+_PAINTS_YARD = {
+    "NT_Rose_01": _shrub({"Blooms": "berry_red", "Bloom hearts": "cloth_red"}, Pink_blooms=("fabric_pink", "berry_red"),
+                         White_blooms=("egg_white", "paint_yellow"), Yellow_blooms=("paint_yellow", "food_orange")),
+    "NT_Hydrangea_01": _shrub({"Flower heads": "tile_blue", "Shaded petals": "fabric_blue"}, Pink_flower_heads=("fabric_pink", "alien_violet"),
+                              Violet_flower_heads=("alien_violet", "grape_purple"), White_flower_heads=("egg_white", "white_b")),
+    "NT_Sunflower_01": _SUNFLOWER, "NT_SunflowerClump_01": _SUNFLOWER,
+    "GT_TrellisClematis_01": _paint("Purple", {"Flowers": "grape_purple", **_TRELLIS},
+                                    Blue_flowers={"Flowers": "tile_blue"}, White_flowers={"Flowers": "egg_white"},
+                                    Autumn_leaves={"Leaves": "golden", "Shaded leaves": "rust"}),
+    "GT_TrellisRose_01": _paint("Pink", {"Flowers": "fabric_pink", **_TRELLIS},
+                                Red_flowers={"Flowers": "berry_red"}, Yellow_flowers={"Flowers": "paint_yellow"},
+                                Autumn_leaves={"Leaves": "golden", "Shaded leaves": "rust"}),
+    "GT_Gnome_01": _paint("Teal hat", {"Hat": "tile_green", "Smock": "golden", "Trousers": "navy", "Beard": "paint_white"},
+                          Red_hat={"Hat": "cloth_red", "Smock": "fabric_blue"}, Green_smock={"Smock": "book_green", "Hat": "barn_red"}),
+    "GT_BirdHouse_01": _paint("Blue", {"House": "tile_blue", "Roof": "barn_red", "Post": "wood_dark"},
+                              Yellow_house={"House": "paint_yellow", "Roof": "book_green"}, White_house={"House": "paint_white"}),
+}
+
+
 PAINTS_FARM = {
     **_PAINTS_BUSHES,
+    **_PAINTS_YARD,
     **_GARDEN_PAINTS,
     "NT_Conifer_01": _CONIFER, "NT_ConiferFar_01": _CONIFER,
     "GT_Bucket_01": _paint("New", {"Pail": "metal_galv", "Handle wire": "metal_dark", "Grip": "wood_light"},

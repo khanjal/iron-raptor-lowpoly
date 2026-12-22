@@ -125,3 +125,23 @@ outline.
 | Hedge_02, HedgeFar_02 | the same, taller | 2.0 long, 2.0 high | 900 / 100 |
 
 The game must draw both sides of `GlobalPaletteLeaf`: the FBX carries no double-sided flag.
+
+## Garden yard
+
+`art/scripts/farm_blooms.py` (flowering shrubs and sunflowers) and `art/scripts/farm_yard.py` (the rest). One mesh each; only the cold frame
+moves. The gnome is our own design.
+
+| id | parts | size (m) | triangles |
+|---|---|---|---|
+| NT_Rose_01 | bulging form, leaves, 18 blooms | 1.2 across, 1.2 high | 725 |
+| NT_Hydrangea_01 | bulging form, leaves, 11 mopheads | 1.45 x 1.4, 1.1 high | 812 |
+| NT_Sunflower_01 | soil heap, stalk, leaves, head | 2.0 high | 184 |
+| NT_SunflowerClump_01 | the same, seven stalks | 1.2 across, 2.0 high | 1120 |
+| GT_RaisedBed_01 / Planted | posts, two courses of boards, soil, plants | 2.0 x 1.0, 0.42 high | 156 / 436 |
+| GT_SoilStrip_01 | bed and three furrow ridges, repeats along x | 2.0 x 0.8 | 48 |
+| GT_TrellisClematis_01 / Rose | posts, lattice, stems, leaves, flowers | 1.2 wide, 1.9 high | 1204 / 920 |
+| GT_BirdBath_01 | pedestal, bowl, water | 0.64 across, 0.75 high | 280 |
+| GT_BirdHouse_01 | post, house, roof, hole, perch | 1.82 high | 110 |
+| GT_GardenArch_01 | two bent frames, rungs, braces | 1.44 x 0.48, 2.27 high | 396 |
+| GT_ColdFrame_01 | box, soil, seedlings; Lid (hinge at the back, glass) | 1.2 x 0.8, 0.46 high | 304 |
+| GT_Gnome_01 | base, figure, hat, carrot | 0.68 high | 612 |

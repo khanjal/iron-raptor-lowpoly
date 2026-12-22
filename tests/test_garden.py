@@ -23,6 +23,14 @@ MODELS = {
     "NT_ReedsLight_01": (400, None),
     "GC_ShippingContainer_RustyLight_01": (2000, None),
 }
+FRAME = "GT_ColdFrame_01"
+# the yard set (farm_blooms.py, farm_yard.py): most triangles and height
+YARD = {
+    "NT_Rose_01": (800, 1.2), "NT_Hydrangea_01": (850, 1.13), "NT_Sunflower_01": (200, 2.0), "NT_SunflowerClump_01": (1200, 1.97),
+    "GT_RaisedBed_01": (200, 0.42), "GT_RaisedBedPlanted_01": (500, 0.51), "GT_SoilStrip_01": (60, 0.09),
+    "GT_TrellisClematis_01": (1250, 1.9), "GT_TrellisRose_01": (1250, 1.91), "GT_BirdBath_01": (300, 0.75),
+    "GT_BirdHouse_01": (150, 1.82), "GT_GardenArch_01": (400, 2.27), FRAME: (320, 0.46), "GT_Gnome_01": (650, 0.68),
+}
 COVER = tuple(aid for aid in MODELS if aid.startswith("NT_Cover"))
 TALL = ("NT_TomatoRow_01", "NT_BeanRow_01")
 HEIGHTS = {**dict.fromkeys(COVER, (1.15, 1.32)), **dict.fromkeys(("NT_Tomato_01", "NT_TomatoRow_01", "NT_Beans_01",
@@ -69,8 +77,21 @@ class Garden(unittest.TestCase):
                 self.assertEqual((len(doc["meshes"]), len(doc["meshes"][0]["primitives"]), len(doc["materials"])), (1, 1, 1))
                 self.assertEqual(entry(aid)["parts"], {})
 
+    def test_the_yard_set(self):
+        for aid, (most, high) in YARD.items():
+            with self.subTest(aid):
+                self.assertLessEqual(len(model(aid)[0]), most)
+                self.assertAlmostEqual(max(p[1] for p in points(aid)), high, delta=0.06)
+                self.assertEqual(set(entry(aid)["parts"]), {"Lid"} if aid == FRAME else set())
+
+    def test_the_cold_frame_lid_hinges_at_the_back_and_is_glass(self):
+        lid = entry(FRAME)["parts"]["Lid"]
+        self.assertEqual((lid["kind"], lid["limit"] != 0), ("hinge", True))
+        materials = read(ROOT / "site" / "models" / f"{FRAME}.glb")[0]["materials"]
+        self.assertIn("GlobalPaletteGlass", [m["name"] for m in materials])
+
     def test_it_stands_on_the_ground(self):
-        for aid in MODELS:
+        for aid in (*MODELS, *YARD):
             with self.subTest(aid):
                 self.assertAlmostEqual(min(p[1] for p in points(aid)), 0.0, delta=0.01)
 

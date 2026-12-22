@@ -371,6 +371,12 @@
   "fabric_brown": "Abdomen",
   "paint_white": "Palps and patch"
  },
+ "GT_GardenArch_01": {
+  "$main": "Frame"
+ },
+ "GT_SoilStrip_01": {
+  "$main": "Soil"
+ },
  "GT_Crate_01": {
   "$main": "Planks",
   "wood_dark": "Frame and battens"
