@@ -191,10 +191,10 @@ def auto_parts(path, entries, named=()):
     see-through ones, not slivers unless art/data/part_names.json names the area: `named`, swatch names), at most MAX_PARTS. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
     black, white or grey and a coloured one covers at least half as much. Recolouring a swatch recolours every face that uses it, which is what a part is here."""
     area = surface_by_swatch(path)
-    named = part_names().get(Path(path).stem, {})          # a colour part_names.json names is offered however little it covers
+    kept = {*named, *part_names().get(Path(path).stem, {})}          # a colour part_names.json names is offered however little it covers
     total = sum(area.values()) or 1.0
     rows = [(sw, a / total) for sw, a in sorted(area.items(), key=lambda x: -x[1])
-            if sw < len(entries) and not entries[sw][0].startswith(("glow_", "clear_")) and (a / total >= MIN_SHARE or entries[sw][0] in named)]
+            if sw < len(entries) and not entries[sw][0].startswith(("glow_", "clear_")) and (a / total >= MIN_SHARE or entries[sw][0] in kept)]
     if not rows:
         return []
     body = [r for r in rows if not entries[r[0]][0].startswith(("skin", "hair"))] or rows      # a person's main colour is their clothes, not their skin

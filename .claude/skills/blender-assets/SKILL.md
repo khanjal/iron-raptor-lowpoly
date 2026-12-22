@@ -108,6 +108,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 9. **Judge a head's profile**, straight from the side, against the real one's proportions. A canine head is one wedge: cheeks and brow run into the muzzle (not a tube on a ball), the jaws meet (the lip line is paint, no daylight), the eye sits on the skull behind the stop, an upright ear is a triangle. Front and three-quarter views hide all of it.
 10. **Flattening a marking must not shred it.** A strip laid nearly flush lets the skin poke through in ragged bits: cut the marking into the skin's own faces (`pet_shapes.paint_stripes`), then look at every striped or spotted animal from the side.
 11. **A patch on a twisted face is cut into it, and a face's line is one line.** A flat plate over an ear's front pokes through it, and more on one side than the other (`pet_shapes._lined_ear`); a mouth drawn as a separate dash floats: one line from corner to corner, joined, mirrored, clear of the nose.
+12. **A tail passes through no leg and a hoof through no floor, in every frame.** A hanging tail swings between the hind legs: swing it less and carry it higher (`quadruped_rig.tail_carry`). A sole partly weighted to the shin, or on a trunk that rolls, dips (`tests/test_tails_and_hooves.py`).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

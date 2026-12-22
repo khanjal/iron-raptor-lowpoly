@@ -73,6 +73,8 @@ if GAIT == "walk" and bpy.data.objects[RIG_NAME].get("even_walk"):
     CFG["fps"] = 60                                              # the rate a GLB is sampled at: between keys further apart a placed hoof would leave its line
 PAW_LIMIT = bpy.data.objects[RIG_NAME].get("paw_limit", 0.0)     # the dogs, the fox and the sheep: how far a planted paw may drift (m)
 STRIDE_SHARE = bpy.data.objects[RIG_NAME].get("stride_share", 1.0)   # quadruped_rig.stride_share
+TAIL_SWING = bpy.data.objects[RIG_NAME].get("tail_swing", 1.0)     # quadruped_rig.tail_carry
+TAIL_LIFT = bpy.data.objects[RIG_NAME].get("tail_lift", 0.0) * {"walk": 0.4, "trot": 0.65, "run": 1.0}[GAIT]
 if GAIT == "trot" and STRIDE_SHARE < 1:
     STRIDE_SHARE -= 0.1                                          # the diagonal pairs' paws pass closer than the walk's
 FINER = 60 / 24 if PAW_LIMIT and CFG["fps"] == 24 else 1        # a placed paw is keyed at the rate a GLB is sampled at, over the same stride time
@@ -324,9 +326,9 @@ def set_body(t):
         set_rot("Ear_L", z=4.0 * math.sin(2 * w + 0.5))
         set_rot("Ear_R", z=-4.0 * math.sin(2 * w + 2.1))
         cat = globals().get("TAIL_MOTION") == "cat"                # a cat's tail trails the hips in a wave that grows towards the tip
-        set_rot("Tail1", z=10.0 * math.sin(w - 1.0), x=(3.0 if cat else 2.0) * math.sin(2 * w))
-        set_rot("Tail2", z=(16.0 if cat else 13.0) * math.sin(w - 1.8), x=4.0 * math.sin(2 * w - 0.8) if cat else 0.0)
-        set_rot("Tail3", z=(22.0 if cat else 15.0) * math.sin(w - 2.6), x=7.0 * math.sin(2 * w - 1.6) if cat else 0.0)
+        set_rot("Tail1", z=TAIL_SWING * 10.0 * math.sin(w - 1.0), x=(3.0 if cat else 2.0) * math.sin(2 * w) + TAIL_LIFT)
+        set_rot("Tail2", z=TAIL_SWING * (16.0 if cat else 13.0) * math.sin(w - 1.8), x=4.0 * math.sin(2 * w - 0.8) if cat else 0.0)
+        set_rot("Tail3", z=TAIL_SWING * (22.0 if cat else 15.0) * math.sin(w - 2.6), x=7.0 * math.sin(2 * w - 1.6) if cat else 0.0)
     elif GAIT == "trot":
         # highest in the brief flights (t = 0.48, 0.98), lowest in mid stance; the diagonal pairs make the hips and shoulders roll against each other
         bob = 0.5 * math.cos(2 * w - 2 * math.pi * 0.98)
@@ -339,9 +341,9 @@ def set_body(t):
         set_rot("Head", x=-4.5 * math.cos(2 * w - 1.4))
         set_rot("Ear_L", z=6.0 * math.sin(2 * w + 0.5), x=5.0 * math.cos(2 * w))
         set_rot("Ear_R", z=-6.0 * math.sin(2 * w + 2.1), x=5.0 * math.cos(2 * w))
-        set_rot("Tail1", z=8.0 * math.sin(w - 1.0), x=-10.0 + 2.0 * math.sin(2 * w))
-        set_rot("Tail2", z=10.0 * math.sin(w - 1.8), x=-4.0)
-        set_rot("Tail3", z=12.0 * math.sin(w - 2.6), x=-3.0)
+        set_rot("Tail1", z=TAIL_SWING * 8.0 * math.sin(w - 1.0), x=-10.0 + 2.0 * math.sin(2 * w) + TAIL_LIFT)
+        set_rot("Tail2", z=TAIL_SWING * 10.0 * math.sin(w - 1.8), x=-4.0)
+        set_rot("Tail3", z=TAIL_SWING * 12.0 * math.sin(w - 2.6), x=-3.0)
     else:
         # gathered (back arched, legs under the body) in the long flight, t = 0.68-1.0, stretched (back hollow, reaching) in the short one, t = 0.30-0.40.
         # The back only bends while no foot is under load, so the planted hooves keep their line.
@@ -356,9 +358,9 @@ def set_body(t):
         set_rot("Head", x=4.0 * gather)
         set_rot("Ear_L", z=10.0 * math.sin(w + 0.5), x=-14.0)
         set_rot("Ear_R", z=-10.0 * math.sin(w + 2.1), x=-14.0)
-        set_rot("Tail1", z=6.0 * math.sin(w - 1.0), x=-14.0 + 6.0 * gather)
-        set_rot("Tail2", z=8.0 * math.sin(w - 1.8), x=-8.0)
-        set_rot("Tail3", z=10.0 * math.sin(w - 2.6), x=-6.0)
+        set_rot("Tail1", z=TAIL_SWING * 6.0 * math.sin(w - 1.0), x=-14.0 + 6.0 * gather + TAIL_LIFT)
+        set_rot("Tail2", z=TAIL_SWING * 8.0 * math.sin(w - 1.8), x=-8.0)
+        set_rot("Tail3", z=TAIL_SWING * 10.0 * math.sin(w - 2.6), x=-6.0)
 
 
 # A placed paw's swing (swing_leg): how far the wrist (hind: the stifle) folds at its most, degrees, and how far the paw clears the floor, m.

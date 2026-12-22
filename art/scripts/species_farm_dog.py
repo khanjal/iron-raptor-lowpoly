@@ -63,6 +63,9 @@ def _jowls(ctx, p, tip, k):
                 a, b = inner * w * s, outer * w * s
                 rings.append([Vector(q) * ps.CM for q in ((a, y - out * k, z), (b * 0.86, y - out * 0.8 * k, z), (b, y + 1.8 * k, z), (b * 0.98, y + 5.0 * k, z), (a, y + 5.0 * k, z))])
             p.loft(bm, rings, ["B"] * 3, "BB")
+        cleft = [[Vector((x * w, y + d * k, z)) * ps.CM for x, d in ((-a, -out + 0.4), (a, -out + 0.4), (a, 5.0), (-a, 5.0))]          # the lips part by a shallow dark cleft, not a slot
+                 for z, a, out in ((top - 3.2 * k, 0.03, 2.2), (top - 6.8 * k, 0.24, 2.0), (top - 9.6 * k, 0.56, 0.9))]
+        p.loft(bm, cleft, ["K", "K"], "KK")
         z = top - 10.4 * k
         chin = [[Vector((x * w, y + d * k, z + h * k)) * ps.CM for x, d in ((-f, 4.0), (f, 4.0), (f * 0.86, -1.7), (-f * 0.86, -1.7))] for h, f in ((0, 0.50), (3.4, 0.62))]
         p.loft(bm, chin, ["B"], "BB")

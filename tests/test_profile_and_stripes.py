@@ -2,8 +2,10 @@
 import json
 import struct
 import unittest
+from collections import Counter
 from pathlib import Path
 
+from tests import glbrig
 from tests.test_paw_slide import Skin, path_of
 from tools import paints
 
@@ -66,30 +68,38 @@ def patches(triangles):
     return len(groups)
 
 
+TORSO = ("Hips", "Spine", "Chest")
+TABBIES = {"CatTabby": "rust", "CatKitten": "tan"}                                      # the colour of each one's stripes
+
+
+def open_edges(name, triangles):
+    """How many edges of these triangles (corner positions) no other triangle of the animal shares: what is colour in the surface has none."""
+    skin = Skin(path_of(name))
+    used = Counter(side for t in skin.triangles for side in sides([skin.vertices[i][0] for i in t]))
+    return sum(used[side] < 2 for t in triangles for side in sides(t))
+
+
+def sides(triangle):
+    corners = [tuple(round(v, 4) for v in p) for p in triangle]
+    return [frozenset(pair) for pair in zip(corners, corners[1:] + corners[:1]) if pair[0] != pair[1]]
+
+
 class Stripes(unittest.TestCase):
     def test_a_tabby_stripe_is_one_patch_on_each_side(self):
-        stripe = [n for n, _ in paints.palette_entries()].index("rust")
-        skin = Skin(path_of("CatTabby"))
-        body = [[skin.vertices[i][0] for i in t] for t, sw in zip(skin.triangles, swatches(path_of("CatTabby")))
-                if sw == stripe and sum(skin.bone_of(skin.vertices[i]) in ("Hips", "Spine", "Chest") for i in t) >= 2]
-        for side in (1, -1):
-            with self.subTest(side=side):
-                self.assertEqual(5, patches([t for t in body if side * sum(p[0] for p in t) > 0]))
+        for name, swatch in TABBIES.items():
+            body = of_swatch(name, swatch, TORSO)
+            for side in (1, -1):
+                with self.subTest(name, side=side):
+                    self.assertEqual(5, patches([t for t in body if side * sum(p[0] for p in t) > 0]))
 
-    def test_a_tabby_stripe_is_cut_into_the_skin(self):
-        """A strip laid over the skin ends in open edges, and the skin shows through it in ragged bits; a stripe cut in shares every edge with the skin around it."""
-        stripe = [n for n, _ in paints.palette_entries()].index("rust")
-        skin = Skin(path_of("CatTabby"))
-        edges, mine = {}, []
-        for t, sw in zip(skin.triangles, swatches(path_of("CatTabby"))):
-            corners = [tuple(round(v, 4) for v in skin.vertices[i][0]) for i in t]
-            sides = [frozenset(pair) for pair in zip(corners, corners[1:] + corners[:1])]
-            for side in sides:
-                edges[side] = edges.get(side, 0) + 1
-            if sw == stripe and sum(skin.bone_of(skin.vertices[i]) in ("Hips", "Spine", "Chest") for i in t) >= 2:
-                mine += sides
-        self.assertEqual(0, sum(edges[side] < 2 for side in mine if len(side) == 2), "open edges round the stripes")
-
+    def test_stripes_and_forehead_marks_are_cut_into_the_skin(self):
+        """A strip or a plate laid over the skin ends in open edges, and the skin shows through it in ragged bits; a marking cut in shares every edge with the skin."""
+        for name, swatch in TABBIES.items():
+            for part, bones in (("body", TORSO), ("head", ("Head",))):
+                with self.subTest(name, part=part):
+                    marked = of_swatch(name, swatch, bones)
+                    self.assertTrue(marked, "no markings")
+                    self.assertEqual(0, open_edges(name, marked), "open edges round the markings")
 
 
 def of_swatch(name, swatch, bones):
@@ -111,6 +121,7 @@ class Faces(unittest.TestCase):
                 left, right = (of_swatch(name, swatch, (bone,)) for bone in ("Ear_L", "Ear_R"))
                 self.assertEqual((1, 1), (patches(left), patches(right)))
                 self.assertEqual(corners(left), corners(right, -1))
+                self.assertEqual(0, open_edges(name, left + right), "a lining laid over the ear, not cut into it")
 
     def test_the_mouth_is_one_line_from_corner_to_corner(self):
         for name in MUZZLES:
@@ -122,6 +133,34 @@ class Faces(unittest.TestCase):
                 across = max(p[0] for t in line for p in t if p[2] > end - 0.001)
                 self.assertGreater(across, 0.01, "the line does not cross the muzzle's end")
                 self.assertGreater(end - min(p[2] for t in line for p in t), 0.04, "the line does not run back along the sides")
+
+    def test_the_heads_are_closed(self):
+        """The eyes, the markings and the mouth are colour in the head: no open rim, and no pinhole at a corner of the mouth."""
+        for name in (*MUZZLES, "DogBulldog", "CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo"):
+            with self.subTest(name):
+                eyes = of_swatch(name, "rubber", ("Head",))
+                self.assertTrue(eyes)
+                if name != "DogBulldog":                                                # its lips and teeth are parts of their own, capped
+                    self.assertEqual(0, open_edges(name, head_triangles(Skin(path_of(name)))), "open edges on the head")
+                else:
+                    self.assertEqual(0, open_edges(name, eyes))
+
+    def test_the_bulldog_has_no_slot_under_its_lip(self):
+        skin = Skin(path_of("DogBulldog"))
+        triangles = head_triangles(skin)
+        low, front = min(p[1] for t in triangles for p in t), max(p[2] for t in triangles for p in t)
+
+        def depth(x, y):
+            """How far behind the foremost point the first surface lies, looking at the face from the front."""
+            hits = (glbrig.hit((x, y, front + 1.0), (0.0, 0.0, -1.0), t) for t in triangles)
+            return min(h for h in hits if h is not None) - 1.0
+
+        for step in range(12):                                                          # the mouth: the lowest 7 cm of the face
+            y = low + 0.004 + step * 0.006
+            beside = max(depth(x, y) for x in (-0.025, 0.025))
+            for x in (-0.012, -0.005, 0.0003, 0.005, 0.012):
+                with self.subTest(height=round(y, 3), across=x):
+                    self.assertLess(depth(x, y), beside + 0.012, "a slot into the mouth")
 
 
 if __name__ == "__main__":

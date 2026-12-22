@@ -26,6 +26,7 @@ importlib.reload(quadruped_rig)
 RIG_NAME = globals().get("RIG_NAME", "GN_Cow_Rig")
 ACTION = "Quadruped_Idle"
 LOOP_FRAMES = 96
+TRUNK = bpy.data.objects[RIG_NAME].get("idle_trunk", 1.0)    # quadruped_rig.idle_trunk
 TAIL_MOTION = globals().get("TAIL_MOTION", "")      # "cat": a slow wave that grows towards the tip, curling and uncurling; "" the common swish
 
 rig = bpy.data.objects[RIG_NAME]
@@ -56,9 +57,9 @@ for frame in range(1, LOOP_FRAMES + 2):
     t = ((frame - 1) % LOOP_FRAMES) / LOOP_FRAMES
     w = 2 * math.pi * t
     breath = math.sin(2 * w)                                   # two breaths per loop
-    R("Hips", y=0.8 * math.sin(w), x=0.3 * breath)
-    R("Spine", x=-0.6 * breath, y=-0.5 * math.sin(w))
-    R("Chest", x=1.0 * breath)
+    R("Hips", y=0.8 * TRUNK * math.sin(w), x=0.3 * TRUNK * breath)
+    R("Spine", x=-0.6 * TRUNK * breath, y=-0.5 * TRUNK * math.sin(w))
+    R("Chest", x=1.0 * TRUNK * breath)
     R("Neck1", x=1.0 * math.sin(2 * w - 0.6), z=3.0 * math.sin(w))
     R("Neck2", x=1.5 * math.sin(w - 0.8), z=2.0 * math.sin(w - 0.5))
     R("Head", x=2.0 * math.sin(w - 1.2) + 1.0 * math.sin(4 * w), z=2.0 * math.sin(w - 1.0))

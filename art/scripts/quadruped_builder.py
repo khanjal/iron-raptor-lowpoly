@@ -203,7 +203,7 @@ def _eyes_and_nose(ctx, sp):
     dx, dy = 1.0 - pos["forward"], pos["forward"]                      # the way the eyes look: out to the side and forward
     norm = hypot(dx, dy)
     dx, dy = dx / norm, dy / norm
-    if "eyes" not in have:
+    if "eyes" not in have and not sp.get("painted_eyes"):
         ctx.make("eyes", lambda bm: [_ball(bm, (s * cx, cy, cz), r) for s in (-1, 1)], lambda c, n: sp.get("eye_colour", "paint_white"), ["Head"], sub=0, smooth=False)
         ctx.make("pupils", lambda bm: [_ball(bm, (s * (cx + dx * 0.62 * r), cy - dy * 0.62 * r, cz), 0.62 * r) for s in (-1, 1)],
                  lambda c, n: sp.get("pupil_colour", "black"), ["Head"], sub=0, smooth=False)
@@ -295,6 +295,8 @@ def build(sp, style="smooth", rig_name=None):
     rig = quadruped_rig.build(rig_name or f"{name}_Rig", skeleton(sp), coll)
     rig["paw_limit"] = quadruped_rig.paw_limit(sp["name"])
     rig["stride_share"] = quadruped_rig.stride_share(sp["name"])           # read by quadruped_walk.py
+    rig["idle_trunk"] = quadruped_rig.idle_trunk(sp["name"])
+    rig["tail_swing"], rig["tail_lift"] = quadruped_rig.tail_carry(sp["name"])          # the same
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
     rig["even_walk"] = int(sp.get("even_walk", False))               # the same
     parts, options = [], []
