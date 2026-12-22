@@ -5,12 +5,11 @@ each one should have, and every light by something that glows; for the alien dev
 A further family adds its id prefix to PREFIXES and its rows to SIZES, FITTINGS and, where it has them, GRIPS and SHUT; a new kind of
 type adds its ceiling to CEILINGS. The models are checked in a few worker processes, as the moving parts alone take half a minute.
 """
-import os
 import unittest
 from concurrent.futures import ProcessPoolExecutor
 from math import cos, radians, sin
 
-from tests import glbflicker, peoplerig, shut_lids
+from tests import glbflicker, inworkers, peoplerig, shut_lids
 from tests import test_camping as camp
 from tests import test_nature as nature
 from tests.test_attached import distance
@@ -181,7 +180,7 @@ MOVES = {
 }
 # degrees of its travel for which a lid may still lie on the rim it shuts against
 LAP = {"AD_GreyPod_01": 2.0, "AD_ReptilianIncubator_01": 2.0}
-WORKERS = min(4, os.cpu_count() or 1)
+WORKERS = min(4, inworkers.workers())
 
 
 def devices():

@@ -36663,6 +36663,1995 @@
    ]
   },
   {
+   "id": "GB_House_Bungalow_01",
+   "name": "Bungalow",
+   "type": "building/town/house",
+   "tags": [
+    "bluestone",
+    "clay",
+    "craftsman",
+    "enterable",
+    "gable",
+    "green",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "ochre",
+    "one-story",
+    "porch",
+    "suburban",
+    "urban",
+    "walk-through",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 9640,
+   "size": [
+    9.75,
+    6.13,
+    17.06
+   ],
+   "glb": "models/GB_House_Bungalow_01.glb",
+   "thumb": "thumbs/GB_House_Bungalow_01.png",
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.7605,
+      0.54,
+      6.038
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.5395,
+      0.54,
+      -6.038
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.472,
+      0.54,
+      2.462
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.672,
+      0.54,
+      0.482
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.488,
+      0.54,
+      -0.222
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.112,
+      0.54,
+      -2.122
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door kitchen",
+     "short": "Kitchen",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_House_Bungalow_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 17,
+     "hex": "#E8DDBE",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Front door",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Base walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Porch posts",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Room floors",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Kitchen and bath floors",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Ochre",
+     "hex": "#B9863B",
+     "swap": {
+      "56": "#B9863B",
+      "17": "#EFE3C2",
+      "104": "#EFE3C2",
+      "18": "#4A3A2E",
+      "5": "#3F5A40",
+      "33": "#EFE3C2"
+     }
+    },
+    {
+     "name": "Clay",
+     "hex": "#9C5A44",
+     "swap": {
+      "56": "#9C5A44",
+      "17": "#E8D9B8",
+      "104": "#E8D9B8",
+      "18": "#3A3F4A",
+      "5": "#2B3A55",
+      "33": "#E8D9B8"
+     }
+    },
+    {
+     "name": "Bluestone",
+     "hex": "#5F7488",
+     "swap": {
+      "56": "#5F7488",
+      "17": "#E6E2D6",
+      "104": "#E6E2D6",
+      "18": "#2E2E32",
+      "5": "#B0552F",
+      "33": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4F3A",
+     "swap": {
+      "56": "#6B4F3A",
+      "17": "#D9C8A0",
+      "104": "#D9C8A0",
+      "18": "#3F4A38",
+      "5": "#8E2F2A",
+      "67": "#8B8578",
+      "33": "#D9C8A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_House_Cape_01",
+   "name": "Cape Cod house",
+   "type": "building/town/house",
+   "tags": [
+    "barn-red",
+    "blue",
+    "dormers",
+    "enterable",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "one-and-a-half-story",
+    "rural",
+    "sage",
+    "shutters",
+    "siding",
+    "stairs",
+    "suburban",
+    "town",
+    "urban",
+    "walk-through",
+    "weathered",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 17216,
+   "size": [
+    11.94,
+    9.02,
+    10.72
+   ],
+   "glb": "models/GB_House_Cape_01.glb",
+   "thumb": "thumbs/GB_House_Cape_01.png",
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.4605,
+      0.36,
+      3.888
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.8395,
+      0.36,
+      -3.888
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorLiving": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.122,
+      0.36,
+      2.788
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door living",
+     "short": "Living",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.978,
+      0.36,
+      -3.068
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.122,
+      0.36,
+      2.788
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door dining",
+     "short": "Dining",
+     "group": "Doors"
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.712,
+      0.36,
+      -0.472
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door kitchen",
+     "short": "Kitchen",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.122,
+      3.24,
+      1.402
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.322,
+      3.24,
+      1.402
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.068,
+      3.24,
+      -1.428
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath 2",
+     "short": "Bath 2",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Floor 2",
+     "node": "Storey2"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_House_Cape_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 6,
+     "hex": "#E6E2D6",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Front door",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    },
+    {
+     "part": "Base walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Shutters",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Room floors",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Kitchen and bath floors",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "86": "#E3CF8A",
+      "74": "#2F5A3A",
+      "91": "#2B3A55"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "86": "#E9E7DF",
+      "6": "#BFC3C4",
+      "104": "#BFC3C4",
+      "74": "#2F5F8F",
+      "91": "#2E2E32"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#A8BDA0",
+     "swap": {
+      "86": "#A8BDA0",
+      "92": "#5A4630",
+      "74": "#6B4A2E",
+      "91": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Barn red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "86": "#8E2F2A",
+      "92": "#3A3F4A",
+      "74": "#2B3A55",
+      "91": "#2E2E32"
+     }
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "86": "#8B8578",
+      "74": "#D9A441",
+      "91": "#2F5F8F",
+      "67": "#7A5038"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_House_Colonial_01",
+   "name": "Colonial house",
+   "type": "building/town/house",
+   "tags": [
+    "brick-red",
+    "butter",
+    "chimneys",
+    "colonial-blue",
+    "enterable",
+    "gray",
+    "grey",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "shutters",
+    "siding",
+    "stairs",
+    "suburban",
+    "town",
+    "two-story",
+    "walk-through",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 19528,
+   "size": [
+    12.62,
+    10.6,
+    11.12
+   ],
+   "glb": "models/GB_House_Colonial_01.glb",
+   "thumb": "thumbs/GB_House_Colonial_01.png",
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.4605,
+      0.36,
+      4.088
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.4395,
+      0.36,
+      -4.088
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorLiving": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.172,
+      0.36,
+      3.538
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door living",
+     "short": "Living",
+     "group": "Doors"
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.172,
+      0.36,
+      3.538
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door dining",
+     "short": "Dining",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.028,
+      0.36,
+      -2.468
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorStudy": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.188,
+      0.36,
+      -0.872
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door study",
+     "short": "Study",
+     "group": "Doors"
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.812,
+      0.36,
+      -0.272
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door kitchen",
+     "short": "Kitchen",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.172,
+      3.24,
+      3.538
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.172,
+      3.24,
+      -1.888
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.468,
+      3.24,
+      -2.072
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath 2",
+     "short": "Bath 2",
+     "group": "Doors"
+    },
+    "DoorBath3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.292,
+      3.24,
+      3.718
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath 3",
+     "short": "Bath 3",
+     "group": "Doors"
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.292,
+      3.24,
+      1.688
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 3",
+     "short": "Bedroom 3",
+     "group": "Doors"
+    },
+    "DoorBedroom4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.292,
+      3.24,
+      -0.912
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 4",
+     "short": "Bedroom 4",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Floor 2",
+     "node": "Storey2"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_House_Colonial_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 6,
+     "hex": "#E6E2D6",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Front door",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Base walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Shutters",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Room floors",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Kitchen and bath floors",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Colonial blue",
+     "hex": "#6F87A0",
+     "swap": {
+      "68": "#6F87A0",
+      "6": "#F1EFE8",
+      "104": "#F1EFE8",
+      "3": "#3A3F4A",
+      "20": "#8E2F2A",
+      "52": "#2E2E32"
+     }
+    },
+    {
+     "name": "Butter",
+     "hex": "#EBD58F",
+     "swap": {
+      "68": "#EBD58F",
+      "6": "#F4F1E6",
+      "104": "#F4F1E6",
+      "3": "#5B4636",
+      "20": "#2F5A3A",
+      "52": "#2B3A55"
+     }
+    },
+    {
+     "name": "Brick red",
+     "hex": "#9A4436",
+     "swap": {
+      "68": "#9A4436",
+      "6": "#EAE4D4",
+      "104": "#EAE4D4",
+      "3": "#2E2E32",
+      "20": "#1F2A44",
+      "52": "#1F2A44",
+      "67": "#6E6F73"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#A7A9A6",
+     "swap": {
+      "68": "#A7A9A6",
+      "6": "#F6F5F0",
+      "104": "#F6F5F0",
+      "3": "#4A4C52",
+      "20": "#B23A33",
+      "52": "#2F4F3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_House_Foursquare_01",
+   "name": "Foursquare house",
+   "type": "building/town/house",
+   "tags": [
+    "dormer",
+    "dove",
+    "enterable",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "olive",
+    "porch",
+    "powder-blue",
+    "pyramid-roof",
+    "stairs",
+    "suburban",
+    "terracotta",
+    "two-story",
+    "urban",
+    "walk-through",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 17142,
+   "size": [
+    10.059,
+    9.857,
+    13.46
+   ],
+   "glb": "models/GB_House_Foursquare_01.glb",
+   "thumb": "thumbs/GB_House_Foursquare_01.png",
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.8395,
+      0.54,
+      4.288
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.7395,
+      0.54,
+      -4.288
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.088,
+      0.54,
+      -1.222
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door kitchen",
+     "short": "Kitchen",
+     "group": "Doors"
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.072,
+      0.54,
+      -2.112
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door dining",
+     "short": "Dining",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.088,
+      3.42,
+      1.222
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.088,
+      3.42,
+      -1.222
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.088,
+      3.42,
+      0.972
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 3",
+     "short": "Bedroom 3",
+     "group": "Doors"
+    },
+    "DoorBedroom4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.088,
+      3.42,
+      -0.972
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 4",
+     "short": "Bedroom 4",
+     "group": "Doors"
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.272,
+      3.42,
+      0.468
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath 2",
+     "short": "Bath 2",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Floor 2",
+     "node": "Storey2"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_House_Foursquare_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 85,
+     "hex": "#E3CF8A"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 6,
+     "hex": "#E6E2D6",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 90,
+     "hex": "#8A3A2E"
+    },
+    {
+     "part": "Front door",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Base walls",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Porch posts",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Room floors",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Kitchen and bath floors",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#8E8F5A",
+     "swap": {
+      "85": "#8E8F5A",
+      "6": "#EFEAD8",
+      "104": "#EFEAD8",
+      "90": "#4A3A2E",
+      "58": "#7A3428",
+      "68": "#EFEAD8"
+     }
+    },
+    {
+     "name": "Powder blue",
+     "hex": "#A9C1D1",
+     "swap": {
+      "85": "#A9C1D1",
+      "6": "#F4F3EE",
+      "104": "#F4F3EE",
+      "90": "#4A4C52",
+      "58": "#2B3A55",
+      "68": "#F4F3EE"
+     }
+    },
+    {
+     "name": "Terracotta",
+     "hex": "#C0785A",
+     "swap": {
+      "85": "#C0785A",
+      "6": "#F0E4CF",
+      "104": "#F0E4CF",
+      "90": "#3F4A38",
+      "58": "#2F5A3A",
+      "68": "#F0E4CF"
+     }
+    },
+    {
+     "name": "Dove",
+     "hex": "#B9B5AA",
+     "swap": {
+      "85": "#B9B5AA",
+      "6": "#FFFFFF",
+      "104": "#FFFFFF",
+      "90": "#2E2E32",
+      "58": "#C9A23E",
+      "68": "#FFFFFF",
+      "53": "#7A5038"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_House_Ranch_01",
+   "name": "Ranch house",
+   "type": "building/town/house",
+   "tags": [
+    "adobe",
+    "charcoal",
+    "enterable",
+    "garage",
+    "hipped",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "one-story",
+    "picture-window",
+    "rural",
+    "sage",
+    "sand",
+    "slate",
+    "suburban",
+    "walk-through"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 11065,
+   "size": [
+    19.255,
+    6.258,
+    11.195
+   ],
+   "glb": "models/GB_House_Ranch_01.glb",
+   "thumb": "thumbs/GB_House_Ranch_01.png",
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.6105,
+      0.18,
+      4.088
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "GarageDoor": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      6.8,
+      2.284,
+      4.312
+     ],
+     "limit": -88.0,
+     "rest": 0.0,
+     "label": "Garage door",
+     "short": "Garage",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.9395,
+      0.18,
+      -4.088
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.512,
+      0.18,
+      0.572
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.088,
+      0.18,
+      0.572
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -6.112,
+      0.18,
+      -0.772
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 3",
+     "short": "Bedroom 3",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.268,
+      0.18,
+      -0.772
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.468,
+      0.18,
+      -0.772
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath 2",
+     "short": "Bath 2",
+     "group": "Doors"
+    },
+    "DoorGarage": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.772,
+      0.18,
+      -1.712
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door garage",
+     "short": "Garage",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_House_Ranch_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 6,
+     "hex": "#E6E2D6",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Front door and shutters",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Base walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Garage door",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Room floors",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Kitchen and bath floors",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A8BDA0",
+     "swap": {}
+    },
+    {
+     "name": "Sand",
+     "hex": "#D6C29A",
+     "swap": {
+      "87": "#D6C29A",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "58": "#5B4636",
+      "75": "#8E2F2A",
+      "67": "#8A5A44"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#8C9AA5",
+     "swap": {
+      "87": "#8C9AA5",
+      "6": "#E9E7DF",
+      "104": "#E9E7DF",
+      "58": "#3A3F4A",
+      "75": "#C9A23E",
+      "67": "#6E6F73",
+      "69": "#E9E7DF"
+     }
+    },
+    {
+     "name": "Adobe",
+     "hex": "#C98E6B",
+     "swap": {
+      "87": "#C98E6B",
+      "6": "#EAE0CC",
+      "104": "#EAE0CC",
+      "58": "#7A4A3A",
+      "75": "#2F5A3A",
+      "67": "#A8765A",
+      "69": "#EAE0CC"
+     }
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#56595E",
+     "swap": {
+      "87": "#56595E",
+      "6": "#DCD8CE",
+      "104": "#DCD8CE",
+      "58": "#2E2E32",
+      "75": "#D9A441",
+      "67": "#8E5B4A",
+      "69": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_House_RowHouse_01",
+   "name": "Row house",
+   "type": "building/town/house",
+   "tags": [
+    "brick",
+    "brownstone",
+    "buff-brick",
+    "cornice",
+    "enterable",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "painted-blue",
+    "painted-white",
+    "red-brick",
+    "stairs",
+    "stoop",
+    "terrace",
+    "three-story",
+    "town",
+    "urban",
+    "walk-through"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 11012,
+   "size": [
+    6.0,
+    11.03,
+    16.32
+   ],
+   "glb": "models/GB_House_RowHouse_01.glb",
+   "thumb": "thumbs/GB_House_RowHouse_01.png",
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -2.2605,
+      0.9,
+      5.788
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -2.0605,
+      0.9,
+      -5.788
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorParlor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.628,
+      0.9,
+      5.188
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door parlor",
+     "short": "Parlor",
+     "group": "Doors"
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.788,
+      0.9,
+      -2.372
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door kitchen",
+     "short": "Kitchen",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.812,
+      3.78,
+      2.772
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.572,
+      3.78,
+      1.768
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath 2",
+     "short": "Bath 2",
+     "group": "Doors"
+    },
+    "DoorBedroom2B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.388,
+      3.78,
+      -1.622
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom2b",
+     "short": "Bedroom2b",
+     "group": "Doors"
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.812,
+      6.66,
+      2.772
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 3",
+     "short": "Bedroom 3",
+     "group": "Doors"
+    },
+    "DoorBath3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.572,
+      6.66,
+      1.768
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath 3",
+     "short": "Bath 3",
+     "group": "Doors"
+    },
+    "DoorBedroom3B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.388,
+      6.66,
+      -1.622
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom3b",
+     "short": "Bedroom3b",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Floor 2",
+     "node": "Storey2"
+    },
+    {
+     "name": "Floor 3",
+     "node": "Storey3"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_House_RowHouse_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Outer trim",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Roof",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Front door",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Base walls",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Window frames",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Room floors",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Kitchen and bath floors",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red brick",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brownstone",
+     "hex": "#7A4E3C",
+     "swap": {
+      "67": "#7A4E3C",
+      "93": "#C9A98A",
+      "15": "#2E2E32",
+      "76": "#2E2E32",
+      "53": "#5E3A2C"
+     }
+    },
+    {
+     "name": "Buff brick",
+     "hex": "#C9A66B",
+     "swap": {
+      "67": "#C9A66B",
+      "93": "#F1EDE2",
+      "15": "#4A4C52",
+      "76": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Painted white",
+     "hex": "#E9E6DC",
+     "swap": {
+      "67": "#E9E6DC",
+      "93": "#A9A398",
+      "15": "#3A3F4A",
+      "76": "#2B3A55"
+     }
+    },
+    {
+     "name": "Painted blue",
+     "hex": "#6E8698",
+     "swap": {
+      "67": "#6E8698",
+      "93": "#EAE4D4",
+      "15": "#56595E",
+      "76": "#D9A441"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_TownHouse_01",
    "name": "Town house",
    "type": "building/town/house",
@@ -161924,6 +163913,525 @@
      "part": "Clamps",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "SP_Moon_01",
+   "name": "Moon",
+   "type": "space/moon/moon",
+   "tags": [
+    "craters",
+    "grey",
+    "lunar",
+    "moon",
+    "new",
+    "orbit",
+    "seas",
+    "sky",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1956,
+   "size": [
+    0.54,
+    0.54,
+    0.54
+   ],
+   "glb": "models/SP_Moon_01.glb",
+   "thumb": "thumbs/SP_Moon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark seas",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Highlands",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Crater rims",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Crater floors",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Tycho and its rays",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ]
+  },
+  {
+   "id": "SP_Earth_Day_01",
+   "name": "Earth by day",
+   "type": "space/planet/earth",
+   "tags": [
+    "blue",
+    "clouds",
+    "continents",
+    "day",
+    "earth",
+    "globe",
+    "new",
+    "orbit",
+    "planet",
+    "sky",
+    "space",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 4172,
+   "size": [
+    1.998,
+    2.0,
+    1.982
+   ],
+   "glb": "models/SP_Earth_Day_01.glb",
+   "thumb": "thumbs/SP_Earth_Day_01.png",
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds",
+     "short": "Clouds",
+     "group": "Other"
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds b",
+     "short": "Clouds b",
+     "group": "Other"
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds c",
+     "short": "Clouds c",
+     "group": "Other"
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.306,
+      0.7241,
+      -0.6562
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 01",
+     "short": "Storm n 01",
+     "group": "Other"
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.8211,
+      0.3334,
+      0.5131
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 02",
+     "short": "Storm n 02",
+     "group": "Other"
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "pivot": [
+      0.8469,
+      -0.5726,
+      0.0592
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm s 01",
+     "short": "Storm s 01",
+     "group": "Other"
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.7104,
+      0.367,
+      -0.6397
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 03",
+     "short": "Storm n 03",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SP_Earth_Night_01"
+   ],
+   "options": [
+    {
+     "name": "Clouds",
+     "default": "A",
+     "none": "None",
+     "choices": [
+      {
+       "name": "A",
+       "node": "Clouds"
+      },
+      {
+       "name": "B",
+       "node": "Clouds_B"
+      },
+      {
+       "name": "C",
+       "node": "Clouds_C"
+      }
+     ]
+    },
+    {
+     "name": "Storms",
+     "default": "On",
+     "none": "Off",
+     "choices": [
+      {
+       "name": "On",
+       "node": "Storm_N_01",
+       "with": [
+        "Storm_N_02",
+        "Storm_S_01",
+        "Storm_N_03"
+       ]
+      }
+     ]
+    }
+   ],
+   "interactions": "models/SP_Earth_Day_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coastal shallows",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Clouds",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Open sea",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Grasslands",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Forests",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ]
+  },
+  {
+   "id": "SP_Earth_Night_01",
+   "name": "Earth at night",
+   "type": "space/planet/earth",
+   "tags": [
+    "city",
+    "clouds",
+    "dark",
+    "earth",
+    "globe",
+    "lights",
+    "new",
+    "night",
+    "orbit",
+    "planet",
+    "space",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 4888,
+   "size": [
+    1.998,
+    2.0,
+    1.989
+   ],
+   "glb": "models/SP_Earth_Night_01.glb",
+   "thumb": "thumbs/SP_Earth_Night_01.png",
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds",
+     "short": "Clouds",
+     "group": "Other"
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds b",
+     "short": "Clouds b",
+     "group": "Other"
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds c",
+     "short": "Clouds c",
+     "group": "Other"
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.306,
+      0.7241,
+      -0.6562
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 01",
+     "short": "Storm n 01",
+     "group": "Other"
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.8211,
+      0.3334,
+      0.5131
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 02",
+     "short": "Storm n 02",
+     "group": "Other"
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "pivot": [
+      0.8469,
+      -0.5726,
+      0.0592
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm s 01",
+     "short": "Storm s 01",
+     "group": "Other"
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.7104,
+      0.367,
+      -0.6397
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 03",
+     "short": "Storm n 03",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SP_Earth_Day_01"
+   ],
+   "options": [
+    {
+     "name": "Clouds",
+     "default": "A",
+     "none": "None",
+     "choices": [
+      {
+       "name": "A",
+       "node": "Clouds"
+      },
+      {
+       "name": "B",
+       "node": "Clouds_B"
+      },
+      {
+       "name": "C",
+       "node": "Clouds_C"
+      }
+     ]
+    },
+    {
+     "name": "City lights",
+     "default": "On",
+     "none": "Off",
+     "choices": [
+      {
+       "name": "On",
+       "node": "CityLights"
+      }
+     ]
+    },
+    {
+     "name": "Storms",
+     "default": "On",
+     "none": "Off",
+     "choices": [
+      {
+       "name": "On",
+       "node": "Storm_N_01",
+       "with": [
+        "Storm_N_02",
+        "Storm_S_01",
+        "Storm_N_03"
+       ]
+      }
+     ]
+    }
+   ],
+   "interactions": "models/SP_Earth_Night_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Sea",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Clouds",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Land",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Coasts and drylands",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Ice",
+     "swatch": 37,
+     "hex": "#7C8088"
     }
    ]
   },
