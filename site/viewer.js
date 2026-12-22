@@ -241,7 +241,7 @@ export class Viewer {
   }
 
   // A colour variant of the model: every swatch in `swap` ({index: '#rrggbb'}) is painted over on a copy of the palette image, so the same mesh shows
-  // another paint. An empty swap puts the original palette back. The glow map made from the original stays valid (it only looks at the glow swatches).
+  // another paint. An empty swap puts the original palette back. A painted palette gets its own glow map, so a repainted light shines in its new colour.
   setPaint(swap) {
     if (!this.root) return;
     const entries = Object.entries(swap || {});
@@ -252,8 +252,17 @@ export class Viewer {
       const base = m.userData.basePalette;
       if (m.map !== base) { m.map.dispose(); m.map = base; }
       if (entries.length) m.map = paintedTexture(base, swap);
+      if (m.emissiveMap) this._paintGlow(m, entries.length > 0);
       m.needsUpdate = true;
     });
+  }
+
+  // The glow map that goes with the material's palette: the painted one's own, or the original's when there is no paint.
+  _paintGlow(m, painted) {
+    if (!m.userData.baseGlow) m.userData.baseGlow = m.emissiveMap;
+    const base = m.userData.baseGlow;
+    if (m.emissiveMap !== base) m.emissiveMap.dispose();
+    m.emissiveMap = painted ? this._glowMap(m.map) : base;
   }
 
   _glowMap(map) {
@@ -458,9 +467,9 @@ export class Viewer {
     const [w, h, d] = asset.size; // metres: width, height, depth
     const radius = Math.max(0.004, 0.5 * Math.hypot(w, h, d));
     // A static model is framed on its real bounds. A skinned one is posed by its rig, so three.js's box for it is not the model's: use the manifest's size,
-    // with the rig's origin (the middle of the feet) on the floor.
+    // with the rig's origin (the middle of the feet) on the floor, raised by the gap under a hovering one.
     const box = new THREE.Box3().setFromObject(this.root);
-    const centre = asset.rigged || box.isEmpty() ? new THREE.Vector3(0, h / 2, 0) : box.getCenter(new THREE.Vector3());
+    const centre = asset.rigged || box.isEmpty() ? new THREE.Vector3(0, h / 2 + this._hoverGap(), 0) : box.getCenter(new THREE.Vector3());
     const fov = THREE.MathUtils.degToRad(this.camera.fov);
     const fitH = radius / Math.sin(fov / 2);
     const fitW = radius / Math.sin(Math.atan(Math.tan(fov / 2) * Math.min(1, this.camera.aspect)));
@@ -475,6 +484,17 @@ export class Viewer {
     this.controls.maxDistance = radius * 10;
     this.controls.update();
     this._home = { pos: this.camera.position.clone(), target: centre.clone() };
+  }
+
+  // How far a hovering rigged model's lowest point is above the floor at rest (0 for one that stands: a few centimetres do not count).
+  _hoverGap() {
+    let low = Infinity;
+    this.root.traverse((o) => {
+      if (!o.isSkinnedMesh) return;
+      o.geometry.computeBoundingBox();
+      low = Math.min(low, o.geometry.boundingBox.min.y);
+    });
+    return Number.isFinite(low) && low > 0.1 ? low : 0;
   }
 
   resetView() {
