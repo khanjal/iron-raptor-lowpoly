@@ -712,7 +712,7 @@ def bookcase_tipped():                                                          
 
 @variant("Curtains_Closed", "Damaged")
 def curtains_torn():
-    """One curtain still up with a ragged hem, the other in a heap under its snapped end of the rod."""
+    """One curtain still up with a ragged hem, the other in a heap under the half of the rod that gave way."""
     p = Prop("GH_Curtains_Torn_01")
     colour = "fabric_brown"
     household._drape(p, 5, [(z, 0.418, half, depth) for z, half, depth in ((0.0, 0.416, 0.038), (0.9, 0.405, 0.034), (1.995, 0.414, 0.022))],
@@ -722,8 +722,8 @@ def curtains_torn():
     for x in (-0.820, 0.820):
         tube(p, WOOD_DARK, [(x, 0.012, 2.0), (x, 0.052, 2.0)], 0.008, n=6)
         p.box(WOOD_DARK, (x, 0.055, 1.985), (0.030, 0.008, 0.070))
-    tube(p, WOOD_DARK, [(0.020, 0.012, 2.0), (0.835, 0.012, 2.0)], 0.013, n=6)
-    tube(p, WOOD_DARK, [(-0.835, 0.012, 2.0), (-0.300, 0.012, 1.560)], 0.013, n=6)        # the snapped half, hanging from its bracket
+    rod = [(-0.835, 0.012, 2.0), (-0.130, 0.012, 1.700), (0.000, 0.012, 2.0), (0.835, 0.012, 2.0)]
+    tube(p, WOOD_DARK, rod, 0.013, n=6)                        # still in both brackets, the empty half snapped down
     outline = [(-0.800, -0.050), (-0.640, -0.170), (-0.470, -0.110), (-0.260, -0.150), (-0.170, 0.000), (-0.330, 0.090), (-0.520, 0.040), (-0.700, 0.100)]
     for scale, z0, z1, turn in ((1.0, 0.0, 0.055, 0.0), (0.62, 0.050, 0.110, 0.3)):
         cx, cy = -0.480, -0.030
