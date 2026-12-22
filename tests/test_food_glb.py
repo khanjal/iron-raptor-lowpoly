@@ -275,6 +275,25 @@ class FoodStaysWhereItIsPut(unittest.TestCase):
         self.assertEqual([], [p for p in fresh if p[1] < 0.062 and abs(p[0]) > half(p[1])])
 
 
+def needles(triangles):
+    """How many triangles are over 15 mm long and more than 12 times as long as they are tall."""
+    count = 0
+    for a, b, c in triangles:
+        longest = max(dot(sub(p, q), sub(p, q)) for p, q in ((a, b), (b, c), (c, a)))
+        area = cross(sub(b, a), sub(c, a))
+        count += longest > 0.015 ** 2 and longest > 12 * dot(area, area) ** 0.5
+    return count
+
+
+class FoodGoneOff(unittest.TestCase):
+    def test_blocks_of_dairy_slump_in_broad_planes(self):
+        entries = [e for e in food_entries() if e["id"] in ("FD_Butter_01", "FD_CheeseWedge_01")]
+        self.assertEqual(len(entries), 2)
+        for entry in entries:                    # fans of needle-thin triangles read as torn paper
+            rotten = [tri for tag, tri, _ in load(entry) if tag == ("Condition", "Rotten")]
+            self.assertLess(needles(rotten), 20, entry["id"])
+
+
 class FoodPartLists(unittest.TestCase):
     def test_every_listed_part_is_on_its_model(self):
         entries = paints.palette_entries()

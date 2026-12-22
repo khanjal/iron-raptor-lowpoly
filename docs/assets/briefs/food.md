@@ -85,8 +85,8 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 |---|---|---|---|
 | `FD_Can_Soup_01` | a squat can with a two-colour label and a gold seal. | 376 | 0.082 x 0.104 x 0.082 |
 | `FD_Can_Beans_01` | a can with a pile of beans pictured on the label. | 524 | 0.082 x 0.114 x 0.082 |
-| `FD_Jar_Pickles_01` | green bumpy pickles standing in a glass jar under a metal lid. | 548 | 0.102 x 0.191 x 0.097 |
-| `FD_Jar_Jam_01` | a jar of dark jam with a gingham cloth over the lid, tied with string. | 458 | 0.084 x 0.125 x 0.084 |
+| `FD_Jar_Pickles_01` | green bumpy pickles standing in a glass jar under a metal lid. | 550 | 0.102 x 0.191 x 0.097 |
+| `FD_Jar_Jam_01` | a jar of dark jam with a gingham cloth over the lid, tied with string. | 461 | 0.084 x 0.125 x 0.084 |
 | `FD_Ketchup_01` | a waisted red squeeze bottle with a white cap and a tomato on the label. | 306 | 0.07 x 0.205 x 0.07 |
 | `FD_Mustard_01` | a yellow squeeze bottle with a pointed red nozzle. | 266 | 0.06 x 0.175 x 0.06 |
 | `FD_PeanutButter_01` | a wide jar of tan spread with a red screw lid and a peanut on the label. | 426 | 0.094 x 0.155 x 0.094 |

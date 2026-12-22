@@ -348,11 +348,12 @@ class Food:
         build(other)
         self.parts.append((role, V(pivot), axis, limit, rest, other))
 
-    def condition(self, build, blotch=-0.2, sag=0.12, mould=4, bruise=2, spore=GREEN_MOULD, seed=1, shape=1.0):
+    def condition(self, build, blotch=-0.2, sag=0.12, mould=4, bruise=2, spore=GREEN_MOULD, seed=1, shape=1.0, planes=False, warp=None):
         """Draw `build` as the Fresh choice of a Condition group, and again gone off as the Rotten one: shrunken, wrinkled, bent and caved
-        in by `shape` (0 where a topping has to go on lying on it), dulled in patches and furred with mould."""
+        in by `shape` (0 where a topping has to go on lying on it), dulled in patches and furred with mould. `planes` keeps the faces whole
+        and `warp(point)` replaces the slumping with a shape of the model's own."""
         self.option("Condition", "Fresh", build, default=True)
-        self.option("Condition", "Rotten", _rotten(build, sag, mould, bruise, spore, seed, blotch, shape))
+        self.option("Condition", "Rotten", _rotten(build, sag, mould, bruise, spore, seed, blotch, shape, warp, planes))
 
     def tree(self):
         """What can be lain on: this drawing and, when a choice is built over one, the drawing under it."""
@@ -473,24 +474,24 @@ def _bounds(pts):
     return lo, hi
 
 
-def _rotten(build, sag, mould, bruise, spore, seed, blotch, shape):
+def _rotten(build, sag, mould, bruise, spore, seed, blotch, shape, warp, planes):
     def make(q):
         build(q)
-        _wither(q, sag, seed, blotch, shape)
+        _wither(q, sag, seed, blotch, shape, warp, planes)
         _grow(q, mould, bruise, spore, seed)
     return make
 
 
-def _wither(q, sag, seed, blotch, shape):
+def _wither(q, sag, seed, blotch, shape, warp, planes):
     """Slumps, shrivels and dulls everything drawn that is not a dish."""
     food = [p for faces in q.faces.values() for f in faces if id(f) not in q.plain for p in f]
     lo, hi = _bounds(food)
     size = max(hi - lo)
-    collapse = _collapse(lo, hi, sag, seed, shape)
+    collapse = warp or _collapse(lo, hi, sag, seed, shape)
     small = _small_pieces(q, size * 0.36) if shape else set()
     loose = [(colour, poly) for colour, polys in q.faces.items() for poly in polys if id(poly) not in q.plain]
     carried = [(colour, part) for colour, poly in loose if id(poly) not in small
-               for part in (_crumple(poly, size * 0.2) if shape else [poly])]
+               for part in (_crumple(poly, size * 0.2) if shape and not planes else [poly])]
     follow = _Follow([part for _, part in carried], collapse, lo.z)
     moves = [(colour, part, collapse) for colour, part in carried] + [(colour, poly, follow) for colour, poly in loose if id(poly) in small]
     faces = {colour: [poly for poly in polys if id(poly) in q.plain] for colour, polys in q.faces.items()}

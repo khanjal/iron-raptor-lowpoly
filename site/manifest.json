@@ -14328,7 +14328,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 458,
+   "triangles": 461,
    "size": [
     0.084,
     0.125,
@@ -14342,8 +14342,8 @@
    "paintable": [
     {
      "part": "Jam",
-     "swatch": 90,
-     "hex": "#8A3A2E"
+     "swatch": 123,
+     "hex": "#C8243A"
     },
     {
      "part": "Cloth cover",
@@ -14364,14 +14364,14 @@
    "paints": [
     {
      "name": "Strawberry",
-     "hex": "#8A3A2E",
+     "hex": "#C8243A",
      "swap": {}
     },
     {
      "name": "Apricot",
      "hex": "#D98B2A",
      "swap": {
-      "90": "#D98B2A",
+      "123": "#D98B2A",
       "13": "#E0B83A"
      }
     },
@@ -14379,7 +14379,7 @@
      "name": "Blueberry",
      "hex": "#3B3566",
      "swap": {
-      "90": "#3B3566",
+      "123": "#3B3566",
       "13": "#2F6F9F"
      }
     },
@@ -14387,7 +14387,7 @@
      "name": "Lime",
      "hex": "#7FA63A",
      "swap": {
-      "90": "#7FA63A",
+      "123": "#7FA63A",
       "13": "#3F7A3A"
      }
     }
@@ -14589,7 +14589,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 548,
+   "triangles": 550,
    "size": [
     0.102,
     0.191,
@@ -15501,8 +15501,8 @@
    "paintable": [
     {
      "part": "Whiskey",
-     "swatch": 95,
-     "hex": "#C98A4B"
+     "swatch": 100,
+     "hex": "#E8922A"
     },
     {
      "part": "Label",
@@ -15518,14 +15518,14 @@
    "paints": [
     {
      "name": "Amber",
-     "hex": "#C98A4B",
+     "hex": "#E8922A",
      "swap": {}
     },
     {
      "name": "Dark",
      "hex": "#8A4A1A",
      "swap": {
-      "95": "#8A4A1A"
+      "100": "#8A4A1A"
      }
     }
    ]
@@ -15561,8 +15561,8 @@
    "paintable": [
     {
      "part": "Wine",
-     "swatch": 90,
-     "hex": "#8A3A2E"
+     "swatch": 123,
+     "hex": "#C8243A"
     },
     {
      "part": "Label",
@@ -15578,14 +15578,14 @@
    "paints": [
     {
      "name": "Red",
-     "hex": "#8A3A2E",
+     "hex": "#C8243A",
      "swap": {}
     },
     {
      "name": "White",
      "hex": "#E0CF7A",
      "swap": {
-      "90": "#E0CF7A",
+      "123": "#E0CF7A",
       "13": "#C9A227"
      }
     },
@@ -15593,7 +15593,7 @@
      "name": "Rose",
      "hex": "#D98A8A",
      "swap": {
-      "90": "#D98A8A",
+      "123": "#D98A8A",
       "13": "#EFB3AC"
      }
     }

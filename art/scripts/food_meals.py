@@ -4,8 +4,10 @@ from random import Random
 
 from mathutils.geometry import tessellate_polygon
 
+from mathutils import Matrix
+
 from food_kit import (LABEL_RED, Food, SAUCE_CHEESE, KETCHUP, BEAN, CHILI, TOPPING, BARN, BERRY, BLACK, BLUE_MOULD, BROWN, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, HORN, LABEL_BLUE, LABEL_WHITE, LEAF,
-                      MEAT, METAL, ORANGE, PINK, RED, RUST, TAN, TAU, V, WHITE, WHITE_MOULD, YELLOW, _grow)
+                      MEAT, METAL, ORANGE, PINK, RED, RUST, TAN, TAU, V, WHITE, WHITE_MOULD, YELLOW, GREEN_MOULD, _grow)
 
 AMBER = "glow_amber"
 HOLE = "cheese_hole"
@@ -138,8 +140,8 @@ def _drip(f, colour, top, out, drop, fat):
 
 
 # the top of bun and sausage across the hot dog: (y, height), which the cheese sauce lies on
-POURED = ((-0.0195, 0.0348), (-0.0150, 0.0358), (-0.0110, 0.0350), (-0.0075, 0.0352), (-0.0040, 0.0366), (0.0, 0.0371), (0.0040, 0.0366),
-          (0.0075, 0.0352), (0.0110, 0.0350), (0.0150, 0.0358), (0.0195, 0.0348))
+POURED = ((-0.0213, 0.0354), (-0.0150, 0.0358), (-0.0110, 0.0350), (-0.0075, 0.0352), (-0.0040, 0.0366), (0.0, 0.0371), (0.0040, 0.0366),
+          (0.0075, 0.0352), (0.0110, 0.0350), (0.0150, 0.0358), (0.0213, 0.0354))
 
 
 def _cheese_pour(f):
@@ -152,7 +154,7 @@ def _cheese_pour(f):
         wide = 0.6 if i in (0, 16) else 1.0
         over = [(y * wide, z + 0.0028 * thin) for y, z in POURED]
         under = [(y * wide, z - 0.0016) for y, z in POURED]
-        edges = [(side * (0.0222 + 0.0004 * ripple * side) * wide, 0.0322 - 0.0022 * ripple * side) for side in (-1, 1)]
+        edges = [(side * 0.0224 * wide, 0.0314 - 0.0010 * ripple * side) for side in (-1, 1)]
         section = [edges[0], *over, edges[1], *under[::-1]]
         rings.append([V((x, y, z + _lift(x))) for y, z in section])
     f.loft(SAUCE_CHEESE, [r[::-1] for r in rings])
@@ -234,6 +236,21 @@ def _level(n, r, z):
     return _circle(n, r, lambda _k: z)
 
 
+def _slumped_ring(p):
+    """A donut gone off: the crown the toppings lie on stays put, and under it one side sags out like a puddle while the other caves in."""
+    weight = min(max((0.0408 - p.z) / 0.011, 0.0), 1.0)
+    radius = math.hypot(p.x, p.y)
+    if weight == 0.0 or radius < 1e-6:
+        return p
+    a = math.atan2(p.y, p.x)
+    lop = math.cos(a + 0.6)
+    if radius > DONUT_R:
+        out = radius + weight * (0.012 * lop - 0.005 + 0.0035 * math.sin(5 * a))
+    else:
+        out = radius - weight * (0.004 + 0.003 * math.sin(4 * a))
+    return V((p.x * out / radius, p.y * out / radius, p.z * (1.0 - 0.5 * weight * max(lop, 0.0))))
+
+
 def donut_ring(f, n=18, icing=PINK):
     """A ring donut: cake, a pale band where it floated in the oil, and icing that runs down the side."""
     drip = [0, 0, 1, 0, 0, 0.5, 0, 0, 0.9, 0, 0, 0, 0.7, 0, 0, 0, 0.4, 0]
@@ -301,7 +318,7 @@ def _drizzle(f):
 
 def donut(f):
     """Reads by: a fat ring with dripping icing."""
-    f.condition(donut_ring, blotch=-0.55, sag=0.0, mould=5, bruise=2, seed=31, shape=0.0)
+    f.condition(donut_ring, blotch=-0.55, sag=0.0, mould=5, bruise=2, seed=31, shape=0.0, warp=_slumped_ring)
     f.option(TOPPING, "Sprinkles", _sprinkles, default=True, none="Plain glaze")
     f.option(TOPPING, "Drizzle", _drizzle)
 
@@ -349,9 +366,41 @@ def _wedge(f):
     f.freckle("cheese_rind", 3, 0.006, 123, rise=(0.6, 1.0))
 
 
+def _old_wedge(f):
+    """The wedge gone off: slumped to uneven heights, sweating and darkened, its rind split, mould lying on it."""
+    tip = V((-0.052, -0.006, 0))
+    arc = [V((0.047 - 0.016 * (s * s), 0.047 * s, 0)) for s in (-1, -0.5, 0, 0.5, 1)]
+    top_tip = V((-0.046, -0.004, 0.026))
+    tops = [a * 0.93 + V((0.004, 0, z)) for a, z in zip(arc, (0.040, 0.030, 0.043, 0.047, 0.031))]
+    middle = V((0.010, 0.002, 0.022))
+    ring = [tip, *arc]
+    crown = [top_tip, *tops]
+    colours = ("fabric_mustard", "tan", "fabric_mustard", "fabric_mustard", "tan", "fabric_mustard")
+    for i in range(6):
+        j = (i + 1) % 6
+        f.face(colours[i], [crown[i], crown[j], middle])
+        if 0 < i < 5:                                         # the round end: the rind, split open in two places
+            a, b, c, d = ring[i], ring[j], crown[j], crown[i]
+            if i % 2:
+                low, left, right = a.lerp(d, 0.3).lerp(b.lerp(c, 0.3), 0.55), d.lerp(c, 0.36), d.lerp(c, 0.64)
+                for part in ([a, low, left, d], [a, b, low], [b, c, right, low]):
+                    f.face(RIND, part)
+                f.face("dark_brown", [low, right, left])
+            else:
+                f.face(RIND, [a, b, c, d])
+        else:                                                 # the two flat sides
+            f.face(colours[i], [ring[i], ring[j], crown[j]])
+            f.face("fabric_mustard", [ring[i], crown[j], crown[i]])
+    f.face("tan", ring[::-1])
+    for at, r in (((-0.004, -0.028, 0.016), 0.0085), ((0.022, -0.034, 0.022), 0.0065), ((0.004, 0.028, 0.018), 0.0075)):
+        f.spot("rust", at, r, dent=0.004)
+    _grow(f, 5, 1, BLUE_MOULD, 41)
+
+
 def cheese(f):
     """Reads by: a yellow wedge full of holes with an orange rind on the round end."""
-    f.condition(_wedge, sag=0.08, mould=5, bruise=0, spore=BLUE_MOULD, seed=41, shape=0.55)
+    f.option("Condition", "Fresh", _wedge, default=True)
+    f.option("Condition", "Rotten", _old_wedge)
 
 
 # ===== Pie =====================================================================================================
@@ -651,9 +700,63 @@ def _browned_baguette(f):
     _toasted(f, ((0.0, ends[0], 0.011), (0.0, ends[1], 0.011)))
 
 
+def _stale_skin(i, k):
+    if (i * 7 + k) % 9 == 0:
+        return "tan"
+    return "dead_wood" if (i + k // 3) % 4 == 0 else "fabric_brown"
+
+
+def _stale_ring(y, r, centre, torn):
+    """One ring of the old loaf round station `y`, ragged where `torn`."""
+    ring = []
+    for k in range(10):
+        a = TAU * k / 10
+        ragged = 0.011 * ((k * 3) % 4 - 1.5) if torn else 0.0
+        ring.append(centre(V((r * math.cos(a), y + ragged, r * 0.92 * math.sin(a)))))
+    return ring[::-1]
+
+
+def _stale_end(f, ring, torn, flip):
+    """Closes an end of the loaf: pale dry crumb where it snapped, crust otherwise."""
+    middle = sum(ring, V()) / len(ring)
+    for k in range(len(ring)):
+        tri = [ring[k], ring[(k + 1) % len(ring)], middle]
+        crumb = "tan" if k % 3 else "straw"
+        f.face(crumb if torn else _stale_skin(0, k), tri[::-1] if flip else tri)
+
+
+def _stale_length(f, ys, centre, wrinkle, jag_at):
+    """A run of the old loaf through stations `ys`, its end at station `jag_at` torn ragged and dry."""
+    rings = [_stale_ring(y, _thick(y) * wrinkle[i % len(wrinkle)], centre, i == jag_at) for i, y in enumerate(ys)]
+    f.loft(_stale_skin, rings, bottom=False, top=False)
+    _stale_end(f, rings[0], jag_at == 0, True)
+    _stale_end(f, rings[-1], jag_at != 0, False)
+
+
+def _stale_baguette(f):
+    """The loaf gone stale: sagged into a crooked bend, its ends lifting, one end snapped and hanging off at an angle."""
+    def bend(p):
+        along = p.y / 0.35
+        return V((p.x + 0.050 * along * along - 0.020, p.y, p.z + 0.030 + 0.034 * max(-along, 0.0) ** 2))
+
+    main = (-0.350, -0.335, -0.29, -0.23, -0.17, -0.11, -0.05, 0.01, 0.07, 0.13, 0.20)
+    _stale_length(f, main, bend, (1.0, 0.92, 1.04, 0.84, 1.0, 0.86, 0.98), len(main) - 1)
+    pivot = bend(V((0, 0.190, 0)))
+    turn = Matrix.Rotation(math.radians(-48), 3, "Z")
+
+    def hang(p):
+        out = turn @ V((p.x, p.y - 0.193, p.z))
+        drop = min(max((p.y - 0.19) / 0.12, 0.0), 1.0)
+        return V((pivot.x + out.x + 0.006, pivot.y + out.y, pivot.z * (1 - drop) + 0.026 * drop + out.z))
+
+    _stale_length(f, (0.197, 0.24, 0.29, 0.335, 0.350), hang, (1.0, 0.88, 0.96, 0.9, 0.9), 0)
+    _grow(f, 6, 2, BLUE_MOULD, 101)
+
+
 def baguette(f):
     """Reads by: a very long golden stick with pale diagonal ears."""
-    f.condition(_browned_baguette, sag=0.1, mould=5, bruise=1, spore=BLUE_MOULD, seed=101)
+    f.option("Condition", "Fresh", _browned_baguette, default=True)
+    f.option("Condition", "Rotten", _stale_baguette)
 
 
 # ===== Butter and cookies ======================================================================================
@@ -669,9 +772,31 @@ def _butter(f):
         f.tube("golden", [(x - 0.004, -0.012, 0.0410), (x + 0.004, 0.012, 0.0410)], [0.0015, 0.0015], n=4)
 
 
+def _old_butter(f):
+    """The block gone rancid: slumped and leaning in a few broad planes on its paper, dark and yellowed, with mould."""
+    f.prism("tan", [(-0.054, -0.028), (0.052, -0.030), (0.056, 0.027), (-0.050, 0.030)], 0, 0.002)
+    for x, turn, flap in ((-0.050, 6, 14), (0.052, 184, 48)):
+        with f.moved(at=(x, 0, 0.002), turn=turn, tilt=flap):
+            f.two_sided("tan", [(-0.012, -0.024, 0), (0, -0.024, 0), (0, 0.024, 0), (-0.012, 0.024, 0)])
+    base = [V(p) for p in ((-0.049, -0.024, 0.0015), (0.004, -0.028, 0.0015), (0.047, -0.022, 0.0015), (0.049, 0.022, 0.0015),
+                           (0.000, 0.025, 0.0015), (-0.046, 0.023, 0.0015))]
+    top = [V(p) for p in ((-0.042, -0.012, 0.036), (0.006, -0.016, 0.022), (0.040, -0.010, 0.029), (0.044, 0.024, 0.026),
+                          (0.002, 0.020, 0.019), (-0.041, 0.022, 0.033))]
+    colours = ("fabric_mustard", "golden", "fabric_mustard", "golden", "fabric_mustard", "golden")
+    for i in range(6):
+        j = (i + 1) % 6
+        f.face(colours[i], [base[i], base[j], top[j]])
+        f.face(colours[(i + 3) % 6], [base[i], top[j], top[i]])
+    for i in ((0, 1, 4), (0, 4, 5), (1, 2, 3), (1, 3, 4)):
+        f.face("fabric_mustard" if i[0] == 0 else "golden", [top[k] for k in i])
+    f.face("tan", base[::-1])
+    _grow(f, 4, 2, GREEN_MOULD, 111)
+
+
 def butter(f):
     """Reads by: a yellow block with two pats cut off it, on its opened paper."""
-    f.condition(_butter, sag=0.15, mould=3, bruise=1, seed=111, shape=0.7)
+    f.option("Condition", "Fresh", _butter, default=True)
+    f.option("Condition", "Rotten", _old_butter)
 
 
 def _cookie(f, at, lean, seed):

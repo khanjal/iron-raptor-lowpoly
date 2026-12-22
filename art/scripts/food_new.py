@@ -311,7 +311,7 @@ def _two_slices(f):
 
 def watermelon_slice(f):
     """Reads by: a red triangle with black seeds standing on its green rind, another lying by it."""
-    f.condition(_two_slices, sag=0.08, mould=4, spore=WHITE_MOULD, seed=481)
+    f.condition(_two_slices, blotch=-2.0, sag=0.16, mould=4, spore=WHITE_MOULD, seed=481, planes=True)
 
 
 # ===== Peppers =================================================================================================

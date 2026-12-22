@@ -105,6 +105,8 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 6. **The file is the script's.** Rebuild after the last edit and compare: a fix in the script that never reached the GLB is not a fix. A full `build_all.py` must not put old shapes or old `interactions.json` entries back.
 7. **Several of them side by side do not look the same**: simple things get colour templates, others different shapes; damaged or rotten is a shape of its own, never only a colour.
 
+8. **A rotten block is a few deliberate planes, not a crumpled one.** Cutting big flat faces up to wrinkle them leaves fans of needle triangles that read as torn paper: draw the slumped shape (`Food.condition(warp=...)`, `planes=True` or its own drawing). A label on a round jar follows the glass facet by facet; a flat one stands off at its corners.
+
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
 ## Markers and `interactions.json`

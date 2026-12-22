@@ -9,10 +9,10 @@ CARTON = "stucco"
 BOTTLE = "clear_green"
 CLEAR = "clear_glass"
 BROWN_GLASS = "clear_brown"
-JAM = "roof_red"
+JAM = "berry_red"
 PICKLE = "corn_green"
 BEER = "golden"
-WINE = "roof_red"
+WINE = "berry_red"
 WATER = "water_blue"
 EGG = "egg_white"
 EGG_DARK = "egg_brown"
@@ -154,13 +154,24 @@ def peanut_butter(f):
         _round_front(f, BROWN, x, z, 0.012, -0.046, n=8, squash=0.85)
 
 
+def _wrapped(f, colour, z0, z1, r, n=14):
+    """A paper label curved round the front of a jar of `n` flat sides and glass radius `r`, its top and bottom edges sunk into it."""
+    rings = []
+    for z, out in ((z0, r - 0.0004), (z0, r + 0.0005), (z1, r + 0.0005), (z1, r - 0.0004)):
+        rings.append([V((out * math.cos(TAU * k / n), out * math.sin(TAU * k / n), z)) for k in range(n)])
+    front = [k for k in range(n) if math.sin(TAU * (k + 0.5) / n) < -0.75]
+    for a, b in zip(rings, rings[1:]):
+        for k in front:
+            f.face(colour, [a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]])
+
+
 def jar_jam(f):
     """Reads by: a jar of dark jam with a gingham cloth over the lid, tied with string."""
     f.lathe(CLEAR, [(0, 0.034), (0.008, 0.040), (0.078, 0.040), (0.090, 0.032), (0.100, 0.032)], n=14, top=False)
     f.lathe(JAM, [(0.0005, 0.032), (0.009, 0.0375), (0.076, 0.0375), (0.083, 0.033)], n=14)
     f.lathe(RED, [(0.092, 0.044), (0.104, 0.038), (0.120, 0.035), (0.125, 0.018)], n=16, wave=lambda i, k: 1.0 + (0.07 if i == 0 and k % 2 else 0))
     f.lathe(TAN, [(0.101, 0.0392), (0.106, 0.0392)], n=16, bottom=False, top=False)
-    _front(f, PAPER, 0, 0.046, 0.040, 0.034, -0.0392)
+    _wrapped(f, PAPER, 0.029, 0.063, 0.040)
     _round_front(f, JAM, 0, 0.043, 0.010, -0.0422, n=8)
     f.decal(GREEN, [(0.000, 0.052), (0.009, 0.0525), (0.013, 0.060), (0.004, 0.059)])
 
@@ -176,7 +187,7 @@ def jar_pickles(f):
         f.tube(PICKLE, [(x, y, 0.0004), (x * 1.08, y * 1.08, 0.030), (x * 1.05, y * 1.05, h - 0.016), (x * 0.9, y * 0.9, h)],
                [0.006, 0.0125, 0.012, 0.005], n=6)
     f.lathe(METAL, [(0.170, 0.043), (0.188, 0.043), (0.191, 0.038)], n=14)
-    _front(f, LABEL_WHITE, 0, 0.070, 0.040, 0.044, -0.0505)
+    _wrapped(f, LABEL_WHITE, 0.048, 0.092, 0.051)
     f.decal(GREEN, [(-0.012, 0.062), (0.005, 0.066), (0.012, 0.080), (-0.005, 0.076)])
 
 
@@ -215,7 +226,7 @@ def whiskey_bottle(f):
     """Reads by: a square-shouldered flask of amber with a black stopper and a big label."""
     f.loft(CLEAR, [_rect(0.040, 0.026, 0, 0.008), _rect(0.0465, 0.031, 0.012, 0.010), _rect(0.0465, 0.031, 0.170, 0.010),
                    _rect(0.022, 0.018, 0.200, 0.006), _rect(0.015, 0.015, 0.212, 0.004), _rect(0.015, 0.015, 0.240, 0.004)], top=False)
-    f.loft(CRUST, [_rect(0.037, 0.023, 0.0005, 0.008), _rect(0.0435, 0.028, 0.013, 0.010), _rect(0.0435, 0.028, 0.168, 0.010),
+    f.loft("food_orange", [_rect(0.037, 0.023, 0.0005, 0.008), _rect(0.0435, 0.028, 0.013, 0.010), _rect(0.0435, 0.028, 0.168, 0.010),
                   _rect(0.019, 0.015, 0.196, 0.006)])
     f.lathe(BLACK, [(0.238, 0.018), (0.246, 0.020), (0.270, 0.019)], n=10)
     _front(f, LABEL_WHITE, 0, 0.092, 0.066, 0.094, -0.031)
