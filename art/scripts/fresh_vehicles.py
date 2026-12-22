@@ -376,6 +376,23 @@ def grille(p, half_w, y, z0, z1, bars=3):
         span(p, TRIM, -half_w + 0.02, half_w - 0.02, y - 0.02, y - 0.006, z - 0.012, z + 0.012)
 
 
+def arch_lip(p, x_out, yc, zc, r, zb):
+    """A narrow dark lip standing just proud of the body round a wheel arch."""
+    s = 1 if x_out > 0 else -1
+    a = math.asin((zb - zc) / r)
+    pts = [(yc + r * math.cos(t), zc + r * math.sin(t)) for t in (math.pi - a + (2 * a - math.pi) * k / 8 for k in range(9))]
+    for u, w in zip(pts, pts[1:]):
+        _rod(p, BLK, (x_out + s * 0.004, u[0], u[1]), (x_out + s * 0.004, w[0], w[1]), 0.035)
+
+
+def bumper(p, half_w, y_body, way, z0, z1):
+    """A separate bumper standing proud of the body on two irons; way is -1 at the nose, 1 at the tail."""
+    y_in, y_out = y_body + way * 0.022, y_body + way * 0.075
+    span(p, TRIM, -half_w, half_w, min(y_in, y_out), max(y_in, y_out), z0, z1)
+    for x in (-0.5, 0.5):
+        span(p, DARK, x - 0.05, x + 0.05, min(y_body - way * 0.02, y_in + way * 0.004), max(y_body - way * 0.02, y_in + way * 0.004), z0 + 0.03, z1 - 0.03)
+
+
 def engine_bay(p, colour, wall_x, y_front, y_fire, z_floor, belt):
     """Inner wheel-well walls, floor, firewall and radiator support: nothing of the road or the cabin shows through."""
     z_top = interp(belt, y_fire)
@@ -402,7 +419,7 @@ def exhaust_run(p, start, down_to, y_end, x_end):
     b = (x_end, start[1] + 0.35, down_to)
     c = (x_end, y_end, down_to)
     for u, w in ((start, a), (a, b), (b, c)):
-        _rod(p, "rust", u, w, 0.055)
+        _rod(p, DARK, u, w, 0.055)
     p.cyl(TRIM, (x_end, y_end - 0.7, down_to), 0.075, 0.45, n=8, axis="y")
 
 
@@ -430,9 +447,13 @@ def sedan(body=BODY_BLUE, name="GV_Sedan_01"):
 
 def _sedan_side(p, body, s, hw, belt):
     side = "L" if s > 0 else "R"
-    side_body(p, body, s * hw, -2.40, -0.824 - DOOR_R - GAP, 0.24, belt, arch=(-1.35, 0.33, 0.41))
-    side_body(p, body, s * hw, 0.915, 2.40, 0.24, belt, arch=(1.35, 0.33, 0.41))
-    span(p, BLK, s * 0.78, s * 0.875, -0.90, 0.93, 0.16, 0.232)
+    side_body(p, body, s * hw, -2.40, -1.765, 0.36, belt)
+    side_body(p, body, s * hw, -1.765, -0.824 - DOOR_R - GAP, 0.24, belt, arch=(-1.35, 0.33, 0.41))
+    side_body(p, body, s * hw, 0.915, 1.765, 0.24, belt, arch=(1.35, 0.33, 0.41))
+    side_body(p, body, s * hw, 1.765, 2.40, 0.36, belt)
+    for y in (-1.35, 1.35):
+        arch_lip(p, s * hw, y, 0.33, 0.41, 0.25)
+    span(p, BLK, s * 0.78, s * 0.875, -0.90, 0.93, 0.19, 0.232)
     door(p, f"{FRONT_DOOR}{side}", s, body, (s * 0.86, -0.824, 0.63), [(-0.824, 0.24), (-0.092, 0.24)], belt,
          (0.855, 0.715, 1.295, (-0.79, -0.56, -0.12, -0.12)), mirror_at=(body, 0.88, -0.74, 0.985))
     door(p, f"Door_R{side}", s, body, (s * 0.86, -0.024, 0.63), [(-0.024, 0.24), (0.90, 0.24)], belt,
@@ -458,12 +479,11 @@ def _sedan_front(p, body, hw, belt):
             for s in (-1, 1):
                 hexa(p, body, [(0.0, a[0], a[1] + 0.022), (s * 0.652, a[0], a[1]), (s * 0.652, a[0], a[1] - 0.028), (0.0, a[0], a[1] - 0.006)],
                      [(0.0, b[0], b[1] + rise), (s * 0.652, b[0], b[1]), (s * 0.652, b[0], b[1] - 0.028), (0.0, b[0], b[1] - 0.006)])
-    span(p, body, -hw + 0.061, hw - 0.061, -2.40, -2.345, 0.30, 0.725)
-    grille(p, 0.34, -2.405, 0.50, 0.66)
-    lamps_front(p, 0.56, -2.40, 0.64, w=0.24, h=0.10)
-    span(p, body, -hw - 0.005, hw + 0.005, -2.455, -2.33, 0.26, 0.45)
-    span(p, BLK, -0.5, 0.5, -2.47, -2.45, 0.29, 0.37)
-    span(p, BLK, -0.82, 0.82, -2.43, -2.30, 0.18, 0.262)
+    span(p, body, -hw + 0.061, hw - 0.061, -2.40, -2.345, 0.40, 0.725)
+    grille(p, 0.30, -2.405, 0.52, 0.66, bars=2)
+    lamps_front(p, 0.56, -2.40, 0.655, w=0.30, h=0.075)
+    bumper(p, hw + 0.012, -2.395, -1, 0.36, 0.48)
+    span(p, BLK, -0.80, 0.80, -2.38, -2.33, 0.28, 0.41)
     engine_bay(p, body, 0.645, -2.33, -0.95, 0.25, belt)
     with tag(p, ENGINE):
         engines.place(p, "inline_four", (0.02, -1.52, 0.29), turn=True)
@@ -473,7 +493,7 @@ def _sedan_front(p, body, hw, belt):
         engines.hose(p, [(0.22, -2.17, 0.66), (0.30, -1.90, 0.66), (0.28, -1.66, 0.62)])
         span(p, BLUE, 0.45, 0.646, -1.15, -0.99, 0.55, 0.72)
         p.cyl(LAMP, (0.535, -1.07, 0.735), 0.03, 0.03, n=8)
-    exhaust_run(p, engines.outlet("inline_four", (0.02, -1.52, 0.29), turn=True), 0.17, 2.36, 0.45)
+    exhaust_run(p, engines.outlet("inline_four", (0.02, -1.52, 0.29), turn=True), 0.17, 2.34, 0.33)
 
 
 def _sedan_cabin(p, floor, hip_z, roof):
@@ -512,9 +532,9 @@ def _sedan_trunk(p, body, hw, belt):
             slope(p, body, -0.782, 0.782, (ya, interp(belt, ya)), (yb, interp(belt, yb)), 0.028)
         span(p, body, -0.75, 0.75, 2.372, 2.40, 0.745, 0.885)
         span(p, TRIM, -0.12, 0.12, 2.398, 2.41, 0.80, 0.83)
-    span(p, body, -hw + 0.061, hw - 0.061, 2.345, 2.40, 0.30, 0.737)
-    span(p, body, -hw - 0.005, hw + 0.005, 2.33, 2.46, 0.26, 0.46)
-    span(p, BLK, -0.82, 0.82, 2.30, 2.43, 0.19, 0.262)
+    span(p, body, -hw + 0.061, hw - 0.061, 2.345, 2.40, 0.40, 0.737)
+    bumper(p, hw + 0.012, 2.395, 1, 0.36, 0.48)
+    span(p, BLK, -0.80, 0.80, 2.30, 2.37, 0.30, 0.41)
     span(p, WHITE, -0.2, 0.2, 2.396, 2.412, 0.50, 0.66)
     for s in (-1, 1):
         span(p, BLK, s * 0.50, s * 0.86, 2.39, 2.412, 0.56, 0.72)
@@ -586,8 +606,11 @@ def _pickup_front(p, body, hw, belt):
                           (0.0, y, z - 0.018)] for y, z, up in ((ya, interp(belt, ya), 1), (yb, interp(belt, yb), int(yb < -1.5)))]
                 hexa(p, body, rings[0], rings[1])
     span(p, body, -hw + 0.061, hw - 0.061, -2.70, -2.62, 0.62, 1.065)
-    grille(p, 0.52, -2.705, 0.76, 1.03, bars=4)
-    lamps_front(p, 0.72, -2.70, 0.96, w=0.22, h=0.14)
+    span(p, TRIM, -0.55, 0.55, -2.712, -2.69, 0.70, 1.055)
+    grille(p, 0.48, -2.718, 0.73, 1.025, bars=4)
+    span(p, body, -0.07, 0.07, -2.745, -2.735, 0.83, 0.93)
+    for z in (0.79, 0.975):
+        lamps_front(p, 0.70, -2.70, z, w=0.14, h=0.11)
     span(p, TRIM, -hw - 0.01, hw + 0.01, -2.79, -2.60, 0.50, 0.72)
     span(p, BLK, -0.45, 0.45, -2.80, -2.77, 0.55, 0.65)
     span(p, BLK, -0.85, 0.85, -2.72, -2.55, 0.42, 0.51)
@@ -600,7 +623,7 @@ def _pickup_front(p, body, hw, belt):
         span(p, DARK, 0.38, 0.72, -2.34, -2.10, 0.67, 0.702)
         engines.hose(p, [(0.25, -2.41, 1.03), (0.12, -2.20, 0.92), (0.05, -2.02, 0.80)])
         span(p, BLUE, -0.701, -0.50, -1.25, -1.08, 0.82, 0.98)
-    exhaust_run(p, engines.outlet("v8", at), 0.31, 2.74, 0.62)
+    exhaust_run(p, engines.outlet("v8", at), 0.31, 2.66, 0.52)
 
 
 def _pickup_cabin(p, body, floor, hip_z):
@@ -824,7 +847,7 @@ def _ambulance_rear(p, body):
 def motorcycle(body="cloth_red", name="GV_Motorcycle_01"):
     p = props_lib.Prop(name)
     wheel_r = 0.32
-    for role, y, w in (("Wheel_Front", -0.7, 0.11), ("Wheel_Rear", 0.7, 0.12)):
+    for role, y, w in (("Wheel_Front", -0.7, 0.12), ("Wheel_Rear", 0.7, 0.155)):
         _moto_wheel(p, role, y, wheel_r, w)
     _moto_frame(p)
     _moto_body(p, body)
@@ -843,23 +866,23 @@ def motorcycle(body="cloth_red", name="GV_Motorcycle_01"):
 
 def _moto_wheel(p, role, y, r, w):
     with p.part(role, pivot=(0, y, r), kind="spin", axis="x", limit=360.0):
-        outer = [common.ring_x(x, y, r, rr, rr, n=16, p=2.0) for x, rr in ((-w / 2, r - 0.04), (-w / 4, r), (w / 4, r), (w / 2, r - 0.04))]
+        outer = [common.ring_x(x, y, r, rr, rr, n=16, p=2.0) for x, rr in ((-w / 2, r - 0.06), (-w / 4, r), (w / 4, r), (w / 2, r - 0.06))]
         p.loft_rings(TYRE, outer, cap=False)
         for k in range(16):
             a, b = (math.radians(360 * i / 16) for i in (k, k + 1))
-            _rod(p, TRIM, (0, y + (r - 0.052) * math.cos(a), r + (r - 0.052) * math.sin(a)),
-                 (0, y + (r - 0.052) * math.cos(b), r + (r - 0.052) * math.sin(b)), w * 0.85, 0.028)
+            _rod(p, TRIM, (0, y + (r - 0.078) * math.cos(a), r + (r - 0.078) * math.sin(a)),
+                 (0, y + (r - 0.078) * math.cos(b), r + (r - 0.078) * math.sin(b)), w * 0.85, 0.028)
         for k in range(7):
             a = math.radians(360 * k / 7)
-            _rod(p, TRIM, (0, y, r), (0, y + (r - 0.05) * math.cos(a), r + (r - 0.05) * math.sin(a)), 0.016)
+            _rod(p, TRIM, (0, y, r), (0, y + (r - 0.075) * math.cos(a), r + (r - 0.075) * math.sin(a)), 0.016)
         p.cyl(DARK, (0, y, r), 0.055, w + 0.09, n=8, axis="x")
 
 
 def _moto_frame(p):
     for s in (-1, 1):
         _rod(p, TRIM, (s * 0.088, -0.70, 0.32), (s * 0.088, -0.46, 0.96), 0.04)
-        _rod(p, DARK, (s * 0.088, 0.16, 0.34), (s * 0.085, 0.70, 0.32), 0.04)
-        _rod(p, TRIM, (s * 0.09, 0.68, 0.33), (s * 0.09, 0.56, 0.74), 0.038)
+        _rod(p, DARK, (s * 0.102, 0.16, 0.34), (s * 0.102, 0.70, 0.32), 0.04)
+        _rod(p, TRIM, (s * 0.104, 0.68, 0.33), (s * 0.09, 0.56, 0.74), 0.038)
         _rod(p, BLK, (s * 0.04, -0.40, 0.86), (s * 0.09, 0.16, 0.36), 0.035)
         _rod(p, BLK, (s * 0.07, 0.10, 0.70), (s * 0.075, 0.95, 0.78), 0.035)
         _rod(p, DARK, (s * 0.085, -0.27, 0.34), (s * 0.19, -0.27, 0.33), 0.03)
@@ -879,9 +902,9 @@ def _moto_frame(p):
 
 
 def _moto_body(p, body):
-    p.loft_rings(body, [common.ring_y(y, 0, z, w, h, n=8, p=2.4) for y, z, w, h in
-                        ((-0.41, 0.90, 0.07, 0.04), (-0.32, 0.89, 0.15, 0.085), (-0.18, 0.83, 0.16, 0.07), (0.02, 0.76, 0.09, 0.045))])
-    p.cyl(TRIM, (0, -0.30, 0.975), 0.035, 0.025, n=8)
+    p.loft_rings(body, [common.ring_y(y, 0, z, w, h, n=10, p=2.0) for y, z, w, h in
+                        ((-0.42, 0.90, 0.09, 0.055), (-0.32, 0.905, 0.19, 0.12), (-0.16, 0.865, 0.205, 0.12), (0.03, 0.775, 0.11, 0.065))])
+    p.cyl(TRIM, (0, -0.30, 1.024), 0.04, 0.025, n=8)
     hexa(p, BLK, [(-0.12, -0.02, 0.76), (0.12, -0.02, 0.76), (0.09, -0.02, 0.815), (-0.09, -0.02, 0.815)],
          [(-0.14, 0.55, 0.76), (0.14, 0.55, 0.76), (0.12, 0.55, 0.82), (-0.12, 0.55, 0.82)])
     prism(p, BLK, [(0.55, 0.77), (0.64, 0.895), (0.98, 0.895), (0.98, 0.79)], -0.125, 0.125)
@@ -986,7 +1009,7 @@ def _tractor_nose(p, body):
 def _tractor_panel(p, body, s):
     side = "L" if s > 0 else "R"
     z = 1.50 - LID_R - GAP
-    with p.part(f"Engine_{side}", pivot=(s * 0.485, -1.1, z), kind=HINGE, axis="y", limit=-55.0 * s):
+    with p.part(f"Engine_{side}", pivot=(s * 0.485, -1.1, z), kind=HINGE, axis="y", limit=-95.0 * s):
         hinge(p, f"Engine_{side}", "y", (s * 0.485, -1.14, z), LID_R, 1.40, (-0.5, 0.5), body)
         span(p, body, s * 0.47, s * 0.50, -1.84, -0.44, 1.02, z)
         for z in (1.11, 1.21, 1.31):
