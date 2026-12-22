@@ -48295,7 +48295,6 @@
     "lid",
     "new",
     "shed",
-    "shelf",
     "storage",
     "workshop"
    ],
@@ -51132,7 +51131,6 @@
     "hooks",
     "new",
     "shed",
-    "shelf",
     "storage",
     "tools",
     "wall",
@@ -51227,7 +51225,6 @@
     "horse",
     "new",
     "shed",
-    "shelf",
     "stable",
     "storage",
     "tack",
@@ -51317,7 +51314,6 @@
     "long-handled",
     "new",
     "shed",
-    "shelf",
     "storage",
     "tools",
     "wall",
@@ -56466,8 +56462,8 @@
    "triangles": 656,
    "size": [
     0.356,
-    0.449,
-    0.308
+    0.326,
+    0.331
    ],
    "glb": "models/GT_Bucket_01.glb",
    "thumb": "thumbs/GT_Bucket_01.png",
@@ -56484,7 +56480,7 @@
       0.265,
       -0.0
      ],
-     "limit": 100.0,
+     "limit": -74.0,
      "rest": 0.0,
      "label": "Handle",
      "short": "Handle",
@@ -58172,6 +58168,77 @@
      "part": "Bin and lid",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GL_WorkLamp_01",
+   "name": "Work lamp on a stand",
+   "type": "fixtures/outdoor/work-lamp",
+   "tags": [
+    "farm",
+    "garage",
+    "lamp",
+    "light",
+    "new",
+    "outdoor",
+    "stand",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 724,
+   "size": [
+    0.61,
+    1.028,
+    0.575
+   ],
+   "glb": "models/GL_WorkLamp_01.glb",
+   "thumb": "thumbs/GL_WorkLamp_01.png",
+   "parts": {
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.87,
+      0.06
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GL_WorkLamp_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Lamp shell",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Stand",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cable and grips",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lens",
+     "swatch": 129,
+     "hex": "#B8BBBE"
     }
    ]
   },
@@ -121796,6 +121863,60 @@
      "short": "Front right",
      "group": "Doors"
     },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.375,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.375,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
     "ToolDoor_1": {
      "kind": "hinge",
      "axis": [
@@ -121908,6 +122029,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/RS_TowTruck_01.interactions.json",
+   "lights": 3,
    "paintable": [
     {
      "part": "Cab and body",
@@ -168844,7 +168966,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5632,
+   "triangles": 5678,
    "size": [
     2.09,
     2.52,
@@ -168997,6 +169119,114 @@
      "short": "Glove box",
      "group": "Other"
     },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.33,
+      2.43,
+      1.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.33,
+      2.43,
+      1.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      1.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.61,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.61,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    },
     "CabinetDoor_1": {
      "kind": "hinge",
      "axis": [
@@ -169073,6 +169303,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Ambulance_White_01.interactions.json",
+   "lights": 6,
    "paintable": [
     {
      "part": "Body",
@@ -169206,6 +169437,1203 @@
    ]
   },
   {
+   "id": "GV_Police_Deputy_01",
+   "name": "Deputy's SUV",
+   "type": "vehicles/road/police",
+   "tags": [
+    "black",
+    "emergency",
+    "enforcement",
+    "law",
+    "lightbar",
+    "new",
+    "rural",
+    "sheriff",
+    "suv",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5736,
+   "size": [
+    2.03,
+    1.97,
+    5.045
+   ],
+   "glb": "models/GV_Police_Deputy_01.glb",
+   "thumb": "thumbs/GV_Police_Deputy_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.1236,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.788,
+      -2.349
+     ],
+     "limit": 80.0,
+     "rest": 0.0,
+     "label": "Liftgate",
+     "short": "Liftgate",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.41,
+      1.885,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.41,
+      1.885,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.885,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_Deputy_01.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Engine and trim",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Doors and roof",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GV_Police_FBI_SUV_01",
+   "name": "Federal SUV, unmarked",
+   "type": "vehicles/road/police",
+   "tags": [
+    "agents",
+    "blue",
+    "emergency",
+    "fbi",
+    "government",
+    "hidden",
+    "lights",
+    "modern",
+    "new",
+    "suv",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5740,
+   "size": [
+    1.98,
+    1.83,
+    4.954
+   ],
+   "glb": "models/GV_Police_FBI_SUV_01.glb",
+   "thumb": "thumbs/GV_Police_FBI_SUV_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.1236,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.788,
+      -2.349
+     ],
+     "limit": 80.0,
+     "rest": 0.0,
+     "label": "Liftgate",
+     "short": "Liftgate",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_FBI_SUV_01.interactions.json",
+   "lights": 6,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Floor and engine",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
+   "id": "GV_Police_MIB_SUV_01",
+   "name": "Black SUV, unmarked",
+   "type": "vehicles/road/police",
+   "tags": [
+    "agents",
+    "black",
+    "emergency",
+    "government",
+    "hidden",
+    "lights",
+    "mib",
+    "modern",
+    "new",
+    "suv",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5740,
+   "size": [
+    1.98,
+    1.83,
+    4.954
+   ],
+   "glb": "models/GV_Police_MIB_SUV_01.glb",
+   "thumb": "thumbs/GV_Police_MIB_SUV_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.1236,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.788,
+      -2.349
+     ],
+     "limit": 80.0,
+     "rest": 0.0,
+     "label": "Liftgate",
+     "short": "Liftgate",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_MIB_SUV_01.interactions.json",
+   "lights": 6,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 150,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Floor and engine",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
+   "id": "GV_Police_MIB_Sedan_01",
+   "name": "Black sedan, unmarked",
+   "type": "vehicles/road/police",
+   "tags": [
+    "agents",
+    "black",
+    "emergency",
+    "government",
+    "hidden",
+    "lights",
+    "mib",
+    "modern",
+    "new",
+    "sedan",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5936,
+   "size": [
+    1.98,
+    1.505,
+    4.954
+   ],
+   "glb": "models/GV_Police_MIB_Sedan_01.glb",
+   "thumb": "thumbs/GV_Police_MIB_Sedan_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9739,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_MIB_Sedan_01.interactions.json",
+   "lights": 6,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 150,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Floor and grille bars",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Bumpers and trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Seats",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
    "id": "GV_Police_Sheriff_01",
    "name": "Sheriff's cruiser",
    "type": "vehicles/road/police",
@@ -169222,7 +170650,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5978,
+   "triangles": 5984,
    "size": [
     2.03,
     1.645,
@@ -169428,11 +170856,66 @@
      "label": "Trunk",
      "short": "Trunk",
      "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.41,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.41,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
     }
    },
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Police_Sheriff_01.interactions.json",
+   "lights": 3,
    "paintable": [
     {
      "part": "Body",
@@ -169453,6 +170936,318 @@
      "part": "Doors and roof",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GV_Police_StatePolice_01",
+   "name": "State police cruiser",
+   "type": "vehicles/road/police",
+   "tags": [
+    "blue",
+    "emergency",
+    "enforcement",
+    "highway",
+    "law",
+    "lightbar",
+    "new",
+    "rural",
+    "sedan",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5984,
+   "size": [
+    2.03,
+    1.645,
+    5.045
+   ],
+   "glb": "models/GV_Police_StatePolice_01.glb",
+   "thumb": "thumbs/GV_Police_StatePolice_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9739,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.41,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.41,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_StatePolice_01.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Engine and trim",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     },
     {
      "part": "Seats",
@@ -171523,20 +173318,19 @@
    "type": "vehicles/road/van",
    "tags": [
     "agents",
-    "bar",
     "black",
     "emergency",
     "fbi",
     "government",
     "lettering",
-    "light",
+    "lightbar",
     "modern",
     "new",
     "urban"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5294,
+   "triangles": 5308,
    "size": [
     2.09,
     2.36,
@@ -171742,11 +173536,66 @@
      "label": "Rear left door",
      "short": "Rear left",
      "group": "Doors"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.31,
+      2.283,
+      1.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.31,
+      2.283,
+      1.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.283,
+      1.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
     }
    },
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Van_Fbi_01.interactions.json",
+   "lights": 3,
    "paintable": [
     {
      "part": "Body",

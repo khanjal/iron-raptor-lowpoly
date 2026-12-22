@@ -1762,6 +1762,12 @@ PAINTS.update(catalog_farm.PAINTS_FARM)
 for _id, _r in catalog_farm.ASSETS_FARM.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== Agency vehicles (tools/catalog_emergency.py) =======================================================================
+import catalog_emergency  # noqa: E402
+
+BUILD.update(catalog_emergency.BUILD_EMERGENCY)
+for _id, _r in catalog_emergency.ASSETS_EMERGENCY.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 # ===== Campground buildings (tools/catalog_camp_buildings.py) =========================================================
 import catalog_camp_buildings  # noqa: E402

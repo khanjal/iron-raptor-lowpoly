@@ -11,7 +11,8 @@ def _rows(type_path, common, group, rows):
 
 _CORN = "nature crop corn maize farm field outdoor plant"
 _EARS = "tall ear"
-_STORE = "storage shelf empty shed farm workshop new"
+_STORE = "storage empty shed farm workshop new"
+_SHELVES = f"{_STORE} shelf"
 
 ASSETS_FARM = {
     **_rows("nature/trees/spruce", "nature tree spruce conifer evergreen forest outdoor", "nt-conifer",
@@ -23,9 +24,9 @@ ASSETS_FARM = {
              ("NT_CornRow_01", "Corn row strip", "row modular tile"), ("NT_CornFlat_01", "Trampled corn", "flat trampled patch"))),
     **_rows("containers/shelving/pegboard", _STORE, None, (("GC_Pegboard_01", "Pegboard", "wall hooks tools"),)),
     **_rows("containers/shelving/tool-rail", _STORE, None, (("GC_ToolRack_01", "Tool rail", "wall long-handled tools"),)),
-    **_rows("containers/shelving/shop-shelf", _STORE, None, (("GC_ShopShelf_01", "Shop shelving", "metal freestanding"),)),
-    **_rows("containers/shelving/plank-shelf", _STORE, None, (("GC_WoodShelf_01", "Plank shelving", "wood rough"),)),
-    **_rows("containers/shelving/milk-stand", _STORE, None, (("GC_MilkCanStand_01", "Milk can stand", "milk dairy platform"),)),
+    **_rows("containers/shelving/shop-shelf", _SHELVES, None, (("GC_ShopShelf_01", "Shop shelving", "metal freestanding"),)),
+    **_rows("containers/shelving/plank-shelf", _SHELVES, None, (("GC_WoodShelf_01", "Plank shelving", "wood rough"),)),
+    **_rows("containers/shelving/milk-stand", _SHELVES, None, (("GC_MilkCanStand_01", "Milk can stand", "milk dairy platform"),)),
     **_rows("containers/bins/feed-bin", _STORE, None, (("GC_FeedBin_01", "Feed bin", "bin lid grain animals"),)),
     **_rows("containers/shelving/saddle-rack", _STORE, None, (("GC_SaddleRack_01", "Saddle rack", "tack horse stable"),)),
     **_rows("fixtures/utilities/service-pole", "utility power line rural outdoor new", None,
@@ -35,7 +36,7 @@ ASSETS_FARM = {
     **_rows("street/bridges/plank-bridge", "bridge wood planks farm pond rural outdoor new", None,
             (("GR_PlankBridge_01", "Plank bridge", "crossing"),)),
     **_rows("vehicles/road/van", "modern urban black new government agents emergency", None,
-            (("GV_Van_Fbi_01", "Agents' van", "fbi lettering light bar"),)),
+            (("GV_Van_Fbi_01", "Agents' van", "fbi lettering lightbar"),)),
 }
 
 
