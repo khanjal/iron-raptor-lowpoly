@@ -1,0 +1,132 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_Trailer_Reefer_01",
+ "space": "blender",
+ "parts": {
+  "DoorLeft": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.315,
+    7.36,
+    1.3
+   ],
+   "limit": 255.0,
+   "rest": 0.0
+  },
+  "DoorRight": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.315,
+    7.36,
+    1.3
+   ],
+   "limit": -255.0,
+   "rest": 0.0
+  },
+  "VentDoor": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.55,
+    7.344,
+    2.5
+   ],
+   "limit": 0.36,
+   "rest": 0.0
+  },
+  "Legs": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    -3.69,
+    0.5
+   ],
+   "limit": 0.3,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.915,
+    4.55,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.915,
+    4.55,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.915,
+    5.85,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.915,
+    5.85,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Load": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    -6.3,
+    1.3
+   ],
+   "limit": 0.3,
+   "rest": 0.0
+  },
+  "ServiceDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.71,
+    -7.72,
+    3.08
+   ],
+   "limit": -110.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Kingpin": {
+   "position": [
+    0.0,
+    -6.39,
+    1.19
+   ],
+   "size": [
+    0.96,
+    0.96,
+    0.1
+   ],
+   "part": null
+  }
+ }
+}
