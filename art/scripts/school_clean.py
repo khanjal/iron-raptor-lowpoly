@@ -530,7 +530,7 @@ def fallen_sign():
     _sign_board(p, 1)
     _hinge_rod(p)
     turn = -(pi / 2 + SPLAY)
-    spin = 114 * pi / 180                   # the hinge end toward the viewer's side, so the upper picture faces them
+    spin = 204 * pi / 180                   # the hinge end toward the thumbnail camera (front right), so the upper picture faces it
     verts = [v for bm in p.parts.values() for v in bm.verts]
     for v in verts:
         x, y, z = v.co
