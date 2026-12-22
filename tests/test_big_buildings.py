@@ -4,11 +4,12 @@ A person can walk from outside to every room, the roof and the lift car with the
 slides without crossing anything, shuts without daylight and opens wide enough; the stairs are stairs; panes are see-through and each storey's
 node holds its own doors.
 """
+import functools
 import json
 import unittest
 
 from tests import walk
-from tests.glbrig import accessor, read
+from tests.glbrig import accessor, hit, read
 from tests.test_outdoor_doors import MODELS, box, crossing_steps, daylight, load, posed
 
 # names used over and over in the plan and the style
@@ -27,6 +28,12 @@ ROOM = "Room_"
 GLASS_MATERIAL = "GlobalPaletteGlass"
 GLASS_SWATCH = 133
 GRID = 16
+
+
+@functools.lru_cache(maxsize=None)
+def loaded(model):
+    """A building, read once for all the tests."""
+    return Building(model)
 
 
 def manifest_entry(model):
@@ -63,7 +70,7 @@ def is_main(role):
 class Walk(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.buildings = [Building(model) for model in IDS]
+        cls.buildings = [loaded(model) for model in IDS]
         cls.still = {b.model: walk.Grid(b.body) for b in cls.buildings}
 
     def grid(self, building, is_open):
@@ -178,7 +185,7 @@ def clear_width(building, roles):
 class Doors(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.buildings = [Building(model) for model in IDS]
+        cls.buildings = [loaded(model) for model in IDS]
 
     def test_a_door_crosses_nothing_on_its_way(self):
         for building in self.buildings:
@@ -251,10 +258,79 @@ def ceiling_over(tris, x, y, z):
     return best
 
 
+FLIGHT_WIDTH = 1.45
+RUN = 11 * 0.28
+OPENING = 0.12
+AT_WAIST = 0.55
+EVERY = 0.01
+
+
+def widest_opening(tris, start, step, count, direction):
+    """The longest stretch of a guard line with nothing across it: rays from `start` moved by `step`, `direction` long."""
+    end = [start[k] + step[k] * count for k in range(3)]
+    low = [min(start[k], end[k], start[k] + direction[k], end[k] + direction[k]) - 0.01 for k in range(3)]
+    high = [max(start[k], end[k], start[k] + direction[k], end[k] + direction[k]) + 0.01 for k in range(3)]
+    near = [t for t in tris if all(min(p[k] for p in t) <= high[k] and max(p[k] for p in t) >= low[k] for k in range(3))]
+    worst = run = 0
+    for n in range(count + 1):
+        origin = [start[k] + step[k] * n for k in range(3)]
+        crossed = any(0.0 <= d <= 1.0 for d in (hit(origin, direction, t) for t in near) if d is not None)
+        run = 0 if crossed else run + 1
+        worst = max(worst, run)
+    return worst * EVERY
+
+
+def along_x(tris, x0, x1, y, z):
+    """A level guard line from x0 to x1 near y."""
+    return widest_opening(tris, (x0, y - 0.1, z), (EVERY, 0.0, 0.0), int((x1 - x0) / EVERY), (0.0, 0.2, 0.0))
+
+
+class Guards(unittest.TestCase):
+    def test_no_child_falls_through_a_guard(self):
+        for model in IDS:
+            building = loaded(model)
+            stairs = {name: slot for name, slot in building.slots.items() if name.startswith("Room_Stair")}
+            self.assertTrue(stairs)
+            for name, slot in stairs.items():
+                self.check_stair(building, name, slot)
+
+    def check_stair(self, building, name, slot):
+        (x, y, z), (width, depth, _) = slot["position"], slot["size"]
+        x0, x1 = x - width / 2, x + width / 2
+        first = y + depth / 2
+        treads = level_faces(building.body, (x0, x1), first - 0.02, (z + 0.1, z + 3.9))
+        a1, b0 = x0 + FLIGHT_WIDTH, x1 - FLIGHT_WIDTH
+        if z > 1.0:                                     # the floor's open edge; with no flight up, the whole of its side too
+            self.narrow(along_x(building.body, a1 if treads else x0, b0, first - 0.035, z + AT_WAIST), f"{name} floor edge")
+        if not treads:
+            return
+        rising = [t for t in treads if sum(p[0] for p in t) / 3 < x]
+        falling = [t for t in treads if t not in rising]
+        self.check_flight(building, f"{name} flight up", rising, first, (x, a1 - 0.12))
+        self.check_flight(building, f"{name} flight back", falling, first, (x, b0 + 0.12))
+        landing = max(t[0][2] for t in rising) + 0.165
+        self.narrow(along_x(building.body, a1, b0, first + RUN + 0.04, landing + AT_WAIST), f"{name} landing")
+        if name.endswith("_2"):                         # the stair that goes on to the roof: the edge up there
+            self.narrow(along_x(building.body, x0, b0, first - 0.035, z + 3.96 + AT_WAIST), f"{name} roof edge")
+
+    def check_flight(self, building, name, treads, first, across):
+        """Along the well side of a flight at the height of a child's waist over each step."""
+        for tread in {round(t[0][2], 3) for t in treads}:
+            own = [p for t in treads if round(t[0][2], 3) == tread for p in t]
+            low, high = max(min(p[1] for p in own), first + 0.03), min(max(p[1] for p in own), first + RUN - 0.03)
+            if high > low:
+                start, direction = (across[0], low, tread + AT_WAIST), (across[1] - across[0], 0.0, 0.0)
+                count = int((high - low) / EVERY)
+                self.narrow(widest_opening(building.body, start, (0.0, EVERY, 0.0), count, direction), f"{name} at {tread}")
+
+    def narrow(self, opening, where):
+        self.assertLessEqual(opening, OPENING, where)
+
+
 class Stairs(unittest.TestCase):
     def test_risers_treads_and_headroom(self):
         for model in IDS:
-            building = Building(model)
+            building = loaded(model)
             storey = manifest_entry(model)[K_STOREYS]
             self.assertGreater(len(storey), 2)
             for name, slot in building.slots.items():
@@ -314,7 +390,7 @@ class PanesAndStoreys(unittest.TestCase):
             floors = [nodes[name].get("translation", (0, 0, 0))[1] for name in storeys]
             self.assertEqual(sorted(floors), floors)
             held = {name: child_names(doc, nodes[name]) for name in storeys}
-            for role, entry in Building(model).spec.items():
+            for role, entry in loaded(model).spec.items():
                 if not role.startswith(CAR):
                     own = max(i for i, floor in enumerate(floors) if floor <= entry[K_PIVOT][2] + 0.01)
                     self.assertIn(role, held[storeys[own]], f"{model}: {role}")

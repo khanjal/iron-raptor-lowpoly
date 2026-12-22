@@ -19,6 +19,8 @@ An opening is ("window" or "bay", u, width, sill, height), ("glazed", u, width, 
 (a wall along y); hinge is -1 at the low end of u; sign is the side (+1, -1 or 0) that carries an exit sign. A bay is a window with piers beside it.
 """
 
+import math
+
 import bpy
 from mathutils import Vector
 
@@ -51,7 +53,7 @@ INNER = 0.15
 CEILING = 2.9                # floor to ceiling
 STOREY = 2 * bp.RISERS * bp.RISER
 FOUNDATION = 0.3             # how far the foundation reaches under the ground
-STEP_OUT = 0.03              # the plinth stands this far proud of the wall
+STEP_OUT = 0.04              # the plinth stands this far proud of the wall
 FLIGHT = 1.45                # a flight's width
 LIFT_DOOR = (0.9, 2.1)
 LIFT_PANEL = 0.47
@@ -109,14 +111,16 @@ class Building(Prop):
         return x0, x1
 
     # ----- painting ------------------------------------------------------------------------------------------------
-    def _wall_paint(self, k, base, dado):
+    def _wall_paint(self, k, base, dado, top=None):
         """The colour of a wall's face: the room it looks into, or the outside. base is the floor the dado is measured from."""
         style = self.style
 
         def paint(normal, centre):
+            if top and normal[2] > 0.5:                    # what a storey taken off shows of an inside wall
+                return top
             room = self._faced(k, normal, centre)
-            if room is None:
-                return self.colours["wall"]
+            if room is None:                               # an inside wall has no outside: its reveals are the inside colour
+                return top or self.colours["wall"]
             kind = room[1]
             if dado and kind in style["dado"] and centre[2] < base + style["dado_height"]:
                 return style["dado"][kind]
@@ -161,7 +165,7 @@ class Building(Prop):
         """A wall on run = (axis, line, thickness) over span along it and z, left open at holes [(u0, u1, z0, z1)]."""
         axis, line, thick = run
         cuts_u = self._colour_changes(k, run, span, dado)
-        paint = self._wall_paint(k, z[0], dado)
+        paint = self._wall_paint(k, z[0], dado, self.style["wall_top"] if thick < OUTER else None)
         half = thick / 2
         for u0, u1, z0, z1 in self._pieces(span, z, holes):
             if u1 - u0 < 1e-4 or z1 - z0 < 1e-4:
@@ -286,6 +290,16 @@ class Building(Prop):
                 bp.door_frame(body, loc, clear, thick, self.colours)
         if sign:
             self._sign(body, run, u, sign, z)
+        if k == 0 and axis == "y" and (line <= 0 or line >= self.width):
+            self._canopy(body, run, u, way, clear, z)
+
+    def _canopy(self, body, run, u, way, clear, z):
+        """A flat slab over an outside side door."""
+        axis, line, thick = run
+        spec = self.style["door_canopy"]
+        loc = bp.Local(at(axis, line, u, way * thick / 2), ALONG[axis][0], (way, 0), z)
+        half = clear / 2 + spec["over"]
+        loc.box(body, (-half, half), (0.0, spec["reach"]), spec[K_HEIGHT], self.colours["trim"])
 
     def _door_name(self, k, run, u, way):
         """Door<room>, from the room it belongs to (the side that is not the corridor), or ExitWest / ExitEast / DoorRoof."""
@@ -416,7 +430,9 @@ class Building(Prop):
         for stair in self.plan[K_STAIRS]:
             self._stair(k, stair)
         if k == 0:
-            self._piers(0, 0, (0.0, z + CEILING))
+            plinth = self.style[K_PLINTH][K_HEIGHT]
+            self._piers(0, (plinth, z + CEILING))
+            self._downpipes(0, (plinth + 0.09, z + CEILING))
         self._slots(k)
 
     def _stair(self, k, stair):
@@ -487,19 +503,23 @@ class Building(Prop):
             self._wall(body, min(k, self.n - 1), (axis, line, OUTER), span, height, [self._hole(o, below) for o in holes], dado=False)
             for o in holes:
                 self._window(body, side, o, below, sill_stone=False)
-        self._course(body, z)
+        self._course(body, z, 0.14 if k == self.n else 0.05)
         self._liners(k, height)
         if k < self.n:
-            self._piers(k, k, (height[0], z + CEILING))
+            self._piers(k, (height[0], z + CEILING))
+            self._downpipes(k, (height[0], z + CEILING))
 
-    def _course(self, body, z):
+    def _course(self, body, z, pipe_gap):
+        """The pale band round the building at a floor's height, broken where a downpipe passes."""
         spec = self.style["course"]
         half, out = OUTER / 2, spec[K_DEPTH]
         rows = (z - spec[K_HEIGHT] + 0.04, z + 0.04)
         w, d = self.width, self.depth
         trim = self.colours["trim"]
         body.box((-half - out, w + half + out), (-half - out, -half + 0.02), rows, trim)
-        body.box((-half - out, w + half + out), (d + half - 0.02, d + half + out), rows, trim)
+        gaps = [(x - pipe_gap, x + pipe_gap) for x in self.plan["roof"]["scuppers"]]
+        for a, b in bp.stretches(-half - out, w + half + out, gaps):
+            body.box((a, b), (d + half - 0.02, d + half + out), rows, trim)
         body.box((-half - out, -half + 0.02), (-half + 0.02, d + half - 0.02), rows, trim)
         body.box((w + half - 0.02, w + half + out), (-half + 0.02, d + half - 0.02), rows, trim)
 
@@ -523,35 +543,138 @@ class Building(Prop):
         body.box((x0 + half, x1 - half), (y1 - half, y1), height, colour)
 
     # ----- piers ----------------------------------------------------------------------------------------------------
-    def pier_places(self, k, side):
-        """The middles of the piers on a side: between bays that are close together and at both ends of each run of them."""
-        bays = sorted((o[1], o[2]) for o in self.plan_of(k)[K_OUTER].get(side, []) if o[0] == "bay")
-        runs = []
-        for u, w in bays:
-            if runs and u - w / 2 - (runs[-1][-1][0] + runs[-1][-1][1] / 2) < 1.2:
-                runs[-1].append((u, w))
-            else:
-                runs.append([(u, w)])
-        out = []
-        for run in runs:
-            if len(run) < 2:
-                continue
-            gap = run[1][0] - run[1][1] / 2 - run[0][0] - run[0][1] / 2
-            out.append(run[0][0] - run[0][1] / 2 - gap / 2)
-            out += [u + w / 2 + gap / 2 for u, w in run]
+    def bay_places(self, side):
+        """The middles of the piers between bays that are close together, and at both ends of each run of them."""
+        out = set()
+        for k in range(self.n):
+            bays = sorted((o[1], o[2]) for o in self.plan_of(k)[K_OUTER].get(side, []) if o[0] == "bay")
+            runs = []
+            for u, w in bays:
+                if runs and u - w / 2 - (runs[-1][-1][0] + runs[-1][-1][1] / 2) < 1.2:
+                    runs[-1].append((u, w))
+                else:
+                    runs.append([(u, w)])
+            for run in (r for r in runs if len(r) > 1):
+                gap = run[1][0] - run[1][1] / 2 - run[0][0] - run[0][1] / 2
+                out.add(round(run[0][0] - run[0][1] / 2 - gap / 2, 3))
+                out.update(round(u + w / 2 + gap / 2, 3) for u, w in run)
+        return sorted(out)
+
+    def _taken(self, opening):
+        """What of a side an outside opening keeps piers off: (u0, u1) with its sill, canopy, landing or portal."""
+        kind = opening[0]
+        if kind in (K_WINDOW, "bay"):
+            u, half = opening[1], opening[2] / 2 + 0.06
+        elif kind == K_ENTRANCE:
+            u, half = opening[1], self.style[K_ENTRANCE]["landing"] / 2
+        else:
+            u, half = opening[2], self._clear(kind) / 2 + 0.44
+        return u - half, u + half
+
+    def kept_clear(self, side):
+        out = [self._taken(o) for k in range(self.n) for o in self.plan_of(k)[K_OUTER].get(side, [])]
+        if side == "back":
+            spec = self.style["stair_window"]
+            out += [(sum(self.hall(s)) / 2 - spec[K_WIDTH] / 2, sum(self.hall(s)) / 2 + spec[K_WIDTH] / 2) for s in self.plan[K_STAIRS]]
+            out += [(x - 0.14, x + 0.14) for x in self.plan["roof"]["scuppers"]]
         return out
 
-    def _piers(self, level, k, z):
-        """The piers of storey k's bays over the heights z, in the node of `level`."""
+    def house_corners(self, side):
+        """Where a stair house on the roof turns a corner along an outside wall: a pier runs up there."""
+        out, half, wide = [], OUTER / 2, self.style["piers"][K_WIDTH]
+        for stair in (s for s in self.plan[K_STAIRS] if s["roof"]):
+            x0, x1 = stair["x0"] - half, stair["x1"] + half
+            if side == "back":
+                out += [x for x, inner in ((x0 + wide / 2, x0 > 0), (x1 - wide / 2, x1 < self.width)) if inner]
+            elif (side == "west" and stair["x0"] <= 0) or (side == "east" and stair["x1"] >= self.width):
+                out.append(stair["y"][0] - half + wide / 2)
+        return out
+
+    def _free(self, ideal, wide, points, clear):
+        """The place nearest `ideal` where a pier stands clear of openings and of other piers, or None."""
+        for step in range(25):
+            for u in (ideal + step * 0.05, ideal - step * 0.05):
+                span = (u - wide / 2 - 0.02, u + wide / 2 + 0.02)
+                if not any(overlaps(span, c) for c in clear) and all(abs(u - p) >= 2 * wide for p in points):
+                    return u
+        return None
+
+    def pier_spans(self, side):
+        """(u0, u1) of every pier on a side: the two corners, the bay lines, and more so that no bay is wider than the style's spacing."""
+        spec = self.style["piers"]
+        wide, deep, half = spec[K_WIDTH], spec[K_DEPTH], OUTER / 2
+        end = (self.width if side in ("front", "back") else self.depth) + half
+        if side in ("front", "back"):                                   # these run over the corner; the sides butt against them
+            corners = [(-half - deep, -half + wide), (end - wide, end + deep)]
+        else:
+            corners = [(-half, -half + wide), (end - wide, end)]
+        points = [-half + wide / 2, end - wide / 2]
+        for u in [*self.house_corners(side), *self.bay_places(side)]:
+            if all(abs(u - p) >= 1.2 * wide for p in points):
+                points.append(u)
+        clear = self.kept_clear(side)
+        marks = sorted(points)
+        for a, b in zip(marks, marks[1:]):
+            n = math.ceil((b - a) / spec["spacing"])
+            for i in range(1, n):
+                u = self._free(a + (b - a) * i / n, wide, points, clear)
+                if u is not None:
+                    points.append(u)
+        return corners + [(u - wide / 2, u + wide / 2) for u in sorted(points)[1:-1]]
+
+    def _face(self, side, proud=0.0):
+        """Local axes on an outside wall's face (or `proud` of it), a along the wall from the plan's origin, b outwards."""
+        axis, line, _, out = self.outer_run(side)
+        return bp.Local(at(axis, line, 0.0, (out[0] + out[1]) * (OUTER / 2 + proud)), ALONG[axis][0], out)
+
+    def _housed(self, side, span):
+        """Whether a pier stands on a stair house."""
+        half = OUTER / 2
+        for s in (s for s in self.plan[K_STAIRS] if s["roof"]):
+            if side == "back" and span[1] > s["x0"] - half + 0.05 and span[0] < s["x1"] + half:
+                return True
+            if ((side == "west" and s["x0"] <= 0) or (side == "east" and s["x1"] >= self.width)) and span[0] > s["y"][0] - half - 0.05:
+                return True
+        return False
+
+    def _piers(self, level, z, house=None):
+        """The piers over the heights z, in the node of `level`; on a stair house they run up to `house`."""
         spec = self.style.get("piers")
         if not spec:
             return
         for side in SIDES:
-            axis, line, _, out = self.outer_run(side)
-            face = (out[0] + out[1]) * OUTER / 2
-            loc = bp.Local(at(axis, line, 0.0, face), ALONG[axis][0], out)
-            for u in self.pier_places(k, side):
-                loc.box(self.levels[level], (u - spec[K_WIDTH] / 2, u + spec[K_WIDTH] / 2), (0.0, spec[K_DEPTH]), z, self.colours["wall"])
+            loc = self._face(side)
+            for span in self.pier_spans(side):
+                top = house if house and self._housed(side, span) else z[1]
+                loc.box(self.levels[level], span, (0.0, spec[K_DEPTH]), (z[0], top), self.colours["wall"])
+
+    # ----- rain water -----------------------------------------------------------------------------------------------
+    def _downpipes(self, level, z):
+        """The pipe under every scupper over the heights z, strapped to the back wall."""
+        loc = self._face("back")
+        steel = self.colours["hardware"]
+        for x in self.plan["roof"]["scuppers"]:
+            loc.box(self.levels[level], (x - 0.04, x + 0.04), (0.004, 0.084), z, steel)
+            for k in range(int((z[1] - z[0]) / 1.5) + 1):
+                low = z[0] + 0.5 + 1.5 * k
+                if low + 0.04 < z[1]:
+                    loc.box(self.levels[level], (x - 0.075, x + 0.075), (0.0, 0.1), (low, low + 0.035), steel)
+
+    def _hoppers(self, body, deck):
+        """The scupper through the parapet and the hopper head that catches it."""
+        loc = self._face("back")
+        steel = self.colours["hardware"]
+        for x in self.plan["roof"]["scuppers"]:
+            body.box((x - 0.1, x + 0.1), (self.depth - 0.22, self.depth + 0.27), (deck + 0.003, deck + 0.12), steel)
+            loc.box(body, (x - 0.13, x + 0.13), (0.004, 0.19), (deck - 0.3, deck), steel)
+
+    def _shoes(self):
+        """A downpipe's foot: out over the plinth and down to the ground."""
+        loc = self._face("back")
+        high = self.style[K_PLINTH][K_HEIGHT]
+        for x in self.plan["roof"]["scuppers"]:
+            loc.box(self.root, (x - 0.042, x + 0.042), (0.004, 0.13), (high, high + 0.09), self.colours["hardware"])
+            loc.box(self.root, (x - 0.04, x + 0.04), (0.046, 0.126), (0.03, high), self.colours["hardware"])
 
     # ----- the roof -------------------------------------------------------------------------------------------------
     def _house(self, stair, gaps):
@@ -603,11 +726,12 @@ class Building(Prop):
                 self._stair(n, stair)
         spec = dict(self.style["roof"], wall=OUTER)
         bp.ROOFS[spec["type"]](body, self.plan["size"], deck, spec, self.colours, gaps)
-        self._piers(n, n - 1, (deck - (STOREY - CEILING), deck + spec[K_HEIGHT]))
+        low = deck - (STOREY - CEILING)
+        self._piers(n, (low, deck + spec[K_HEIGHT]), deck + CEILING + 0.22)
+        self._downpipes(n, (low, deck - 0.3))
+        self._hoppers(body, deck)
         for x, y in self.plan["roof"]["units"]:
             bp.roof_unit(body, x, y, deck, self.colours)
-        for x in self.plan["roof"]["scuppers"]:
-            body.box((x - 0.15, x + 0.15), (self.depth - 0.22, self.depth + 0.23), (deck + 0.003, deck + 0.13), self.colours[K_FRAME])
         x, y = self.plan["roof"]["slot"]
         self._slot("Roof", (x, y, deck), (2.0, 2.0, 2.0))
 
@@ -622,12 +746,44 @@ class Building(Prop):
         self.root.box((-half, w + half), (d - inner, d + half), (0.0, top), stone)
         self.root.box((-half, inner), (inner, d - inner), (0.0, top), stone)
         self.root.box((w - inner, w + half), (inner, d - inner), (0.0, top), stone)
+        self._plinth()
+        self._shoes()
         for side in SIDES:
             for o in self.plan_of(0)[K_OUTER].get(side, []):
                 if o[0] == K_ENTRANCE:
                     self._ramp(side, o[1])
                 elif o[0] in ("door", K_DOUBLE):
                     self._step(side, o[2])
+
+    def _doorways(self, side):
+        """(u0, u1) of the plinth's breaks on a side: the outside doors and the portal."""
+        out = []
+        for o in self.plan_of(0)[K_OUTER].get(side, []):
+            if o[0] == K_ENTRANCE:
+                half = self.style[K_ENTRANCE]["opening"] / 2 + self.style[K_ENTRANCE]["pier"]
+                out.append((o[1] - half, o[1] + half))
+            elif o[0] in ("door", K_DOUBLE):
+                half = self._clear(o[0]) / 2 + 0.12
+                out.append((o[2] - half, o[2] + half))
+        return out
+
+    def _plinth(self):
+        """The band at the foot of the walls, round the piers, broken at the doors."""
+        spec = self.style[K_PLINTH]
+        proud, top, stone = spec["proud"], spec[K_HEIGHT], self.colours[K_PLINTH]
+        half, floor = OUTER / 2, self.plan[K_GROUND]
+        for side in SIDES:
+            loc = self._face(side)
+            long = side in ("front", "back")
+            end = (self.width if long else self.depth) + half
+            lo, hi = (-half - proud, end + proud) if long else (-half, end)
+            wraps = []
+            for a, b in (self.pier_spans(side) if self.style.get("piers") else []):
+                wraps.append((a if not long and a <= -half + 1e-6 else a - proud, b if not long and b >= end - 1e-6 else b + proud))
+            for span in wraps:
+                loc.box(self.root, span, (0.0, self.style["piers"][K_DEPTH] + proud), (0.0, top), stone)
+            for a, b in bp.stretches(lo, hi, wraps + self._doorways(side)):
+                loc.box(self.root, (a, b), (0.0, proud), (floor, top), stone)
 
     def _outside(self, side, u):
         """Local axes at the plinth's face below a door, b pointing away from the building."""

@@ -196,6 +196,13 @@ ASSETS = {}
 AS_BUILT, DOOR_PART = "As built", "Front door"
 FLOOR_PART, FLOORS_PART = "Floor and foundation", "Floors and foundation"
 PAINTS = {
+    # A walk-through building has more parts than a box building: the inside is seen too (tests/test_paints.py allows it where there are storeys).
+    "GB_SchoolWing_01": {"base": "Red brick", "parts": {"Walls": "brick", "Stone trim": "stucco", "Exit doors": "book_blue", "Room doors": "wood_light",
+                                                       "Roof": "shingle", "Inside walls": "linen", "Corridor band": "tile_green", "Classroom floors": "tan",
+                                                       "Corridor floors": "siding_grey"},
+                         "presets": {"Buff brick": {"set": {"Walls": "#C9A66B"}}, "Brown brick": {"set": {"Walls": "#7A5038"}},
+                                     "Painted white": {"set": {"Walls": "#E9E6DC", "Stone trim": "#A9A398"}},
+                                     "Blue-grey": {"set": {"Walls": "#7D8E9E"}}}},
     # The buildings' own paints: the walls come first (the floor is the biggest surface, so the automatic pick would offer it first).
     "FM_Farmhouse_01": {"base": AS_BUILT, "parts": {"Walls": "paint_white", DOOR_PART: "barn_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "porcelain"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
     "FM_Farmhouse_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "stucco", DOOR_PART: "fabric_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "linen"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},

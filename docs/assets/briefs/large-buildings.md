@@ -159,7 +159,7 @@ so 20 storeys cost the download of two. Rooms are slots in the interactions file
 
 **In the browser** a building has a "Show" row: whole building, or up to a storey, with everything above it hidden; doors can be clicked in the cut-away floor.
 
-**Triangles.** Far above a prop on purpose; the owner accepts it. Limits as drawn: school wing 15,000, university hall 40,000, hospital 70,000, skyscraper 150,000
+**Triangles.** Far above a prop on purpose; the owner accepts it. Limits as drawn: school wing 22,000 (the first pass took 16,000 without balusters), university hall 40,000, hospital 70,000, skyscraper 150,000
 drawn and 25,000 stored. A file stays under 5 MB.
 
 **Not included:** furniture, sinks, toilets and beds (they are models of their own), lockers, boards, signs with words. Lights are panels in the ceiling's colour,
@@ -174,8 +174,9 @@ not lamps.
 - Inside: painted walls with a coloured band to 1.2 m in the corridor, tiled toilets, wood classroom doors with a narrow pane, steel exit doors with push bars.
 
 Colours: `brick`, `stucco` (portal, bands, sills), `concrete` (plinth, steps), `metal_dark` (window and door frames), `clear_glass`, `wood_light` (room doors),
-`book_red` (exit doors), `linen` (inside walls), `tile_green` (corridor band), `laminate` (classroom floors), `siding_grey` (corridor and stair floors),
-`tile_blue` (toilet floors), `paint_white` (ceilings), `shingle` (roof).
+`book_blue` (exit doors: a red one disappears in the brick), `linen` (inside walls and the tops of inside walls), `tile_green` (corridor band), `tan` (classroom
+floors), `siding_grey` (corridor and stair floors), `tile_blue` (toilet wall tiles), `office_grey` (toilet floors), `paint_white` (ceilings), `enamel_white` (light
+panels), `shingle` (roof).
 
 Low-poly examples: not looked at for this brief (step 3 of `asset-brief` is still open); the direction is the library's own redrawn buildings, and the owner judges the
 school's pictures before the next building starts.

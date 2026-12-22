@@ -4473,11 +4473,16 @@
    "name": "School wing",
    "type": "building/civic/school",
    "tags": [
+    "blue-grey",
     "brick",
+    "brown-brick",
+    "buff-brick",
     "enterable",
     "interior",
     "lift",
     "new",
+    "painted-white",
+    "red-brick",
     "school",
     "stairs",
     "town",
@@ -4486,11 +4491,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 16056,
+   "triangles": 21420,
    "size": [
-    29.46,
+    29.48,
     11.65,
-    23.85
+    23.89
    ],
    "glb": "models/GB_SchoolWing_01.glb",
    "thumb": "thumbs/GB_SchoolWing_01.png",
@@ -5145,14 +5150,29 @@
    "interactions": "models/GB_SchoolWing_01.interactions.json",
    "paintable": [
     {
-     "part": "Brick walls",
+     "part": "Walls",
      "swatch": 67,
      "hex": "#A8553F"
     },
     {
-     "part": "Ceilings",
-     "swatch": 6,
-     "hex": "#E6E2D6"
+     "part": "Stone trim",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Exit doors",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
     },
     {
      "part": "Inside walls",
@@ -5160,14 +5180,55 @@
      "hex": "#E6DFCF"
     },
     {
-     "part": "Plinth, steps and stairs",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "part": "Corridor band",
+     "swatch": 72,
+     "hex": "#7FA98A"
     },
     {
-     "part": "Roof",
-     "swatch": 92,
-     "hex": "#5B5F66"
+     "part": "Classroom floors",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Corridor floors",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red brick",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Buff brick",
+     "hex": "#C9A66B",
+     "swap": {
+      "67": "#C9A66B"
+     }
+    },
+    {
+     "name": "Brown brick",
+     "hex": "#7A5038",
+     "swap": {
+      "67": "#7A5038"
+     }
+    },
+    {
+     "name": "Painted white",
+     "hex": "#E9E6DC",
+     "swap": {
+      "67": "#E9E6DC",
+      "93": "#A9A398"
+     }
+    },
+    {
+     "name": "Blue-grey",
+     "hex": "#7D8E9E",
+     "swap": {
+      "67": "#7D8E9E"
+     }
     }
    ]
   },

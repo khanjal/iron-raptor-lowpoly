@@ -41,7 +41,7 @@ FRONT, BACK, WEST, EAST = "front", "back", "west", "east"
 LINEN = "linen"
 GREEN_DADO = "tile_green"
 HALL_FLOOR = "siding_grey"
-CLASS_FLOOR = "laminate"
+CLASS_FLOOR = "tan"
 STEEL = "metal_galv"
 DARK = "metal_dark"
 STUCCO = "stucco"
@@ -136,27 +136,30 @@ PLAN = {
         {"name": "Stair2", "x0": 22.2, "x1": WIDTH, "y": (CORRIDOR_END, FIRST_RISER), "roof": True},
     ],
     "lift": {"shaft": (13.8, 16.4, 6.6, FRONT_ROOMS_END), "door": 7.8},
-    "roof": {"units": [(7.0, 16.2), (13.0, 16.2)], "scuppers": [4.5, 12.0, 18.0], "door": ("exit", 24.7, 1), "slot": (12.0, 6.0)},
+    "roof": {"units": [(7.0, 16.2), (13.0, 16.2)], "scuppers": [3.15, 14.4, 19.9], "door": ("exit", 24.7, 1), "slot": (12.0, 6.0)},
 }
 
 STYLE = {
     "colours": {
         "wall": BRICK, "trim": STUCCO, "frame": DARK, "roof": "shingle", "ceiling": "paint_white", "plinth": CONCRETE, "glass": "clear_glass",
-        "door": "wood_light", "steel_door": "office_grey", "exit_door": "book_red", "hardware": STEEL, "lamp": "lamp_shade", "sign": "glow_red",
+        "door": "wood_light", "steel_door": "office_grey", "exit_door": "book_blue", "hardware": STEEL, "lamp": "enamel_white", "sign": "glow_red",
         K_STAIR: CONCRETE, "rail": DARK, "unit": STEEL, "car": STEEL,
     },
-    "floor": {CLASSROOM: CLASS_FLOOR, LOBBY: HALL_FLOOR, COMMONS: HALL_FLOOR, CORRIDOR: HALL_FLOOR, STAIR: HALL_FLOOR, TOILET: "tile_blue",
+    "floor": {CLASSROOM: CLASS_FLOOR, LOBBY: HALL_FLOOR, COMMONS: HALL_FLOOR, CORRIDOR: HALL_FLOOR, STAIR: HALL_FLOOR, TOILET: "office_grey",
               OFFICE: CLASS_FLOOR, BOOKS: CLASS_FLOOR, STORE: CONCRETE, LIFT: CONCRETE},
     "inside": {CLASSROOM: LINEN, LOBBY: LINEN, COMMONS: LINEN, CORRIDOR: LINEN, STAIR: LINEN, TOILET: LINEN, OFFICE: LINEN, BOOKS: LINEN, STORE: LINEN,
                LIFT: CONCRETE},
     "dado": {LOBBY: GREEN_DADO, COMMONS: GREEN_DADO, CORRIDOR: GREEN_DADO, TOILET: "tile_blue"},
     "dado_height": 1.2,
+    "wall_top": LINEN,
+    "plinth": {K_HEIGHT: 0.45, "proud": 0.04},
+    "door_canopy": {"over": 0.3, "reach": 0.9, K_HEIGHT: (2.45, 2.57)},
     "lights": {CLASSROOM: (2, 2), CORRIDOR: (5, 1), LOBBY: (1, 2), COMMONS: (1, 2), OFFICE: (1, 1), BOOKS: (1, 1), TOILET: (1, 1), STORE: (1, 1)},
     "window": {"type": "grid", "frame": 0.06, "light": 1.2, "transom": 0.68, "transom_over": 1.0, "transom_wider": 1.3, K_DEPTH: 0.24},
     "stair_window": {"width": 2.2, K_HEIGHT: 0.86},
     "entrance": {"type": "portal", "opening": 3.1, K_HEIGHT: 2.75, "pier": 0.5, "reach": 0.45, "canopy": (2.75, 2.9), "canopy_reach": 1.7,
                  "top": 4.3, "landing": 4.6},
-    "piers": {"width": 0.4, K_DEPTH: 0.12},
+    "piers": {"width": 0.4, K_DEPTH: 0.12, "spacing": 3.6},
     "course": {K_DEPTH: 0.15, K_HEIGHT: 0.16},
     "roof": {"type": "parapet", K_HEIGHT: 0.9, "cap_out": 0.15},
 }

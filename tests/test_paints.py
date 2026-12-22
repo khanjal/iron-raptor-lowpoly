@@ -145,7 +145,7 @@ class AutoColours(unittest.TestCase):
         for a in json.loads((ROOT / "site" / "manifest.json").read_text())["assets"]:
             for p in a.get("paintable", []):
                 self.assertFalse(names[p["swatch"]].startswith(("glow_", "clear_")), a["id"])
-                self.assertLessEqual(len(a["paintable"]), paints.MAX_PARTS, a["id"])
+                self.assertLessEqual(len(a["paintable"]), paints.MAX_STOREY_PARTS if a.get("storeys") else paints.MAX_PARTS, a["id"])
 
     def test_a_model_without_presets_gets_parts_only(self):
         assets = [{"id": "GV_Taxi_Yellow_01", "variants": [], "tags": []}, {"id": "NO_SUCH_MODEL", "variants": [], "tags": []}]

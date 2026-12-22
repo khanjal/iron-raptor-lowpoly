@@ -104,6 +104,7 @@ REALISTIC = {
     "equipment": ["Grey", "Black", "Red", "Yellow", "Blue"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
+MAX_STOREY_PARTS = 10  # a walk-through building (storeys), painted inside as well as out
 MIN_SHARE = 0.03       # a swatch that covers less of the surface than this is not offered
 
 
