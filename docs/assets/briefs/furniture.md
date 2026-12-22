@@ -50,11 +50,11 @@ Drawn from scratch by the scripts `art/scripts/furniture_shapes.py` (helpers), `
 | `GI_MedicineCabinet_01` | mirrored door with a red cross above |
 | `GI_Nightstand_01` | small drawer over a panelled door |
 | `GI_Safe_01` | octagonal door, spoked handle, dial |
-| `GH_Shelf_Wall_01` | pine board on curled iron brackets |
-| `GH_Shelf_Wall_02` | dark board on bent pipe brackets |
-| `GH_Shelf_Wall_03` | pale floating board with a lip |
-| `GH_Shelf_Wall_04` | grey board on strut brackets |
-| `GH_Shelf_Wall_05` | thick slab on rusty triangle brackets |
+| `GH_Shelf_Wall_01` | plank on wrap-over iron straps with curled braces |
+| `GH_Shelf_Wall_02` | dark board on black pipe brackets with a guard rail |
+| `GH_Shelf_Wall_03` | white floating box with three cubbies |
+| `GH_Shelf_Wall_04` | grey picture ledge with a front lip and a rod |
+| `GH_Shelf_Wall_05` | thick slab on scalloped brackets with a scalloped apron |
 | `GI_Suitcase_01` | straps, mustard corner caps, front handle |
 | `GH_ToyBox_01` | blue box with a yellow star, toys poking out |
 | `GI_Wardrobe_01` | crest, two panelled doors, bun feet |
@@ -86,15 +86,15 @@ Everything that opens is hollow and empty. Each place a game can put items is a 
 | `GI_Cabinet_01` | ShelfLower |  | 70 x 30 x 51 |
 | `GI_Cabinet_01` | Top |  | 70 x 30 x 30 |
 | `GI_Chest_01` | Inside |  | 80 x 40 x 38 |
-| `GI_Dresser_01` | Drawer1 | Drawer1 | 102 x 40 x 19 |
-| `GI_Dresser_01` | Drawer2 | Drawer2 | 102 x 40 x 19 |
-| `GI_Dresser_01` | Drawer3 | Drawer3 | 102 x 40 x 20 |
+| `GI_Dresser_01` | Drawer1 | Drawer1 | 102 x 45 x 19 |
+| `GI_Dresser_01` | Drawer2 | Drawer2 | 102 x 45 x 19 |
+| `GI_Dresser_01` | Drawer3 | Drawer3 | 102 x 45 x 20 |
 | `GI_Dresser_01` | Top |  | 110 x 40 x 40 |
 | `GI_Locker_01` | Shelf |  | 32 x 40 x 30 |
 | `GI_Locker_01` | Floor |  | 32 x 40 x 125 |
 | `GI_MedicineCabinet_01` | ShelfLow |  | 34 x 10 x 15 |
 | `GI_MedicineCabinet_01` | ShelfHigh |  | 34 x 10 x 12 |
-| `GI_Nightstand_01` | Drawer1 | Drawer1 | 30 x 26 x 16 |
+| `GI_Nightstand_01` | Drawer1 | Drawer1 | 30 x 35 x 16 |
 | `GI_Nightstand_01` | Shelf |  | 36 x 30 x 25 |
 | `GI_Nightstand_01` | Top |  | 40 x 35 x 30 |
 | `GI_Safe_01` | Inside |  | 34 x 34 x 35 |
@@ -105,5 +105,7 @@ Everything that opens is hollow and empty. Each place a game can put items is a 
 | `GI_Wardrobe_Damaged_01` | Rail |  | 90 x 40 x 72 |
 | `GI_Wardrobe_Damaged_01` | Shelf |  | 90 x 45 x 33 |
 | `GI_Wardrobe_Damaged_01` | Floor |  | 90 x 45 x 40 |
+
+Every hinged door and lid turns on its true hinge line (the body's corner) with barrel knuckles and leaves, half on each side; `tests/test_furniture_hinges.py` holds the gap there to 3 mm and keeps a quarter of each drawer in its case. Drawers slide on runners.
 
 `Top` slots are open surfaces, so their height is a guide, not a limit. Desk drawers, filing drawers and the overhead bin have slots from this version on.

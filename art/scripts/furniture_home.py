@@ -8,10 +8,13 @@ from math import cos, pi, radians, sin
 from mathutils import Matrix, Vector
 
 import props_lib
-from furniture_shapes import (BLACK, BROWN, DARK, GALV, GREEN, GREY, IRON, LINEN, RUST, STUFFING, WHITE, WOOD, arc, extrude, floor,
+from furniture_shapes import (BLACK, BROWN, RUBBER, DARK, GALV, GREEN, GREY, IRON, LINEN, RUST, STUFFING, WHITE, WOOD, arc, extrude, floor,
                               move_since, octagon, pad, puffy, snapshot, tube, turn_about)
 
 GREY_WOOD = "wood_grey"
+CHARCOAL = "grey_suit"
+CREAM = "cream"
+BLANKET = "fabric_blue"
 RED = "cloth_red"
 SEATING = "seating"
 TABLES = "tables"
@@ -21,7 +24,7 @@ TABLES = "tables"
 def sofa_modern(p):
     for sx in (-1, 1):
         for sy in (-1, 1):
-            tube(p, WHITE, [(sx * 1.08, sy * 0.40, 0.0), (sx * 0.99, sy * 0.32, 0.19)], 0.03, n=6, radii=[0.018, 0.036])
+            tube(p, GALV, [(sx * 1.08, sy * 0.40, 0.0), (sx * 0.99, sy * 0.32, 0.19)], 0.03, n=6, radii=[0.018, 0.036])
     pad(p, GREY, (0, 0.0, 0.25), (2.14, 0.86, 0.15), c=0.05, e=0.035)
     for k in (-1, 0, 1):                                              # three fat seat cushions, proud of the frame
         pad(p, WHITE, (k * 0.657, -0.095, 0.415), (0.648, 0.73, 0.18), c=0.07, e=0.055, crown=0.018)
@@ -32,7 +35,7 @@ def sofa_modern(p):
     extrude(p, GREY, [(0.27, 0.18), (0.43, 0.18), (0.475, 0.66), (0.36, 0.68)], "x", -1.04, 1.04, bevel=0.025)
     for k in (-1, 0, 1):                                              # back cushions leaning back
         pad(p, GREY, (k * 0.657, 0.29, 0.652), (0.65, 0.175, 0.34), c=0.05, e=0.05, rot=(-12, 0, 0), crown=0.01)
-    for sx, lean, tone in ((-1, 9, WHITE), (1, -12, WHITE)):           # scatter cushions leaning back against the back cushions
+    for sx, lean, tone in ((-1, 9, CREAM), (1, -12, CREAM)):           # scatter cushions leaning back against the back cushions
         puffy(p, tone, (sx * 0.70, 0.135, 0.69), (0.36, 0.13, 0.32), rot=(-14, lean, sx * -6))
     floor(p)
 
@@ -95,7 +98,7 @@ def sofa_damaged(p):
 def armchair(p):
     for sx in (-1, 1):
         for y, splay in ((-0.33, -0.05), (0.30, 0.07)):
-            tube(p, RUST, [(sx * 0.47, y + splay, 0.0), (sx * 0.43, y, 0.09), (sx * 0.42, y, 0.19)], 0.04, n=6, radii=[0.022, 0.03, 0.055])
+            tube(p, DARK, [(sx * 0.47, y + splay, 0.0), (sx * 0.43, y, 0.09), (sx * 0.42, y, 0.19)], 0.04, n=6, radii=[0.022, 0.03, 0.055])
     pad(p, GREEN, (0, -0.01, 0.275), (0.96, 0.74, 0.19), c=0.03, e=0.025)
     pad(p, GREEN, (0, -0.075, 0.445), (0.66, 0.66, 0.16), c=0.07, e=0.055, crown=0.022)
     for sx in (-1, 1):
@@ -199,7 +202,7 @@ def double_bed(p):
     pad(p, BLACK, (0, -0.02, 0.19), (1.76, 2.14, 0.19), c=0.04, e=0.015)
     pad(p, BLACK, (0, 1.065, 0.66), (1.76, 0.07, 0.98), c=0.02, e=0.012)                  # headboard, five padded channels on it
     for k in range(-2, 3):
-        pad(p, GREY, (k * 0.344, 1.005, 0.725), (0.335, 0.09, 0.82), c=0.035, e=0.025)
+        pad(p, CHARCOAL, (k * 0.344, 1.005, 0.725), (0.335, 0.09, 0.82), c=0.035, e=0.025)
     pad(p, WHITE, (0, -0.07, 0.385), (1.60, 2.02, 0.21), c=0.06, e=0.04)                   # mattress in its white sheet
     for sx in (-1, 1):
         pillow(p, WHITE, (sx * 0.40, 0.73, 0.54), (0.66, 0.38, 0.13), rot=(12, 0, sx * -3))
@@ -225,9 +228,9 @@ def bunk_bed(p):
         p.box(WOOD, (0, 0, z + 0.045), (0.88, 1.84, 0.03))             # the deck the mattress lies on
         pad(p, LINEN, (0, 0, z + 0.135), (0.87, 1.82, 0.17), c=0.04, e=0.035)
         pad(p, LINEN, (0, 0.68, z + 0.26), (0.58, 0.32, 0.10), c=0.07, e=0.035, rot=(8, 0, 3 if z < 1 else -4))
-        p.box(DARK, (0, -0.30, z + 0.232), (0.87, 1.16, 0.045))   # blanket, turned down, hanging over the open side
+        p.box(BLANKET, (0, -0.30, z + 0.232), (0.87, 1.16, 0.045))   # blanket, turned down, hanging over the open side
         p.box(LINEN, (0, 0.31, z + 0.245), (0.876, 0.13, 0.05))
-    p.box(DARK, (0.479, -0.36, 1.505), (0.022, 0.58, 0.20), rot=(0, -4, 0))
+    p.box(BLANKET, (0.479, -0.36, 1.505), (0.022, 0.58, 0.20), rot=(0, -4, 0))
     y0, y1 = -0.93, 0.12                                            # guard rail along the top bunk, open where the ladder lands
     p.box(WOOD, (0.46, (y0 + y1) / 2, 1.70), (0.035, y1 - y0, 0.075))
     p.box(WOOD, (-0.46, 0, 1.70), (0.035, 1.84, 0.075))
@@ -306,7 +309,7 @@ def sofa_retro(p):
                             (x - 0.147, top - 0.06)], "y", 0.25, 0.43, bevel=0.035)
     pad(p, RUST, (0, 0.0, 0.19), (1.93, 0.885, 0.035), c=0.04, e=0)
     for sx in (-1, 1):
-        puffy(p, RUST, (sx * 0.62, 0.17, 0.645), (0.38, 0.14, 0.34), rot=(-12, sx * 8, sx * -8))
+        puffy(p, "rust", (sx * 0.62, 0.17, 0.645), (0.38, 0.14, 0.34), rot=(-12, sx * 8, sx * -8))
     floor(p)
 
 
@@ -348,14 +351,14 @@ def workbench(p):
     p.box(WOOD, (0, 0.29, 1.375), (1.906, 0.12, 0.05))
     p.box(DARK, (0, -0.33, 0.79), (1.70, 0.035, 0.09))
     for x, w, h in ((-0.62, 0.05, 0.30), (-0.45, 0.04, 0.24), (-0.30, 0.035, 0.20)):           # handles with their heads
-        p.box(WOOD, (x, 0.284, 1.12), (w, 0.03, h))
-        p.box(WOOD, (x, 0.282, 1.12 + h / 2), (w * 2.6, 0.036, 0.055))
-    extrude(p, WOOD, [(0.05, 1.02), (0.55, 1.10), (0.55, 1.22), (0.05, 1.24)], "y", 0.272, 0.30, bevel=0.006)     # a saw
-    p.box(WOOD, (0.59, 0.282, 1.16), (0.09, 0.035, 0.13))
-    pad(p, DARK, (0.72, -0.30, 0.935), (0.16, 0.09, 0.08), c=0.015, e=0.01)                     # the vice
-    pad(p, DARK, (0.72, -0.365, 0.935), (0.18, 0.04, 0.09), c=0.012, e=0.008)
-    tube(p, WOOD, [(0.61, -0.405, 0.92), (0.83, -0.405, 0.92)], 0.012, n=5)
-    p.cyl(DARK, (0.72, -0.40, 0.92), 0.022, 0.03, n=6, axis="y")
+        p.box(GALV, (x, 0.284, 1.12), (w, 0.03, h))
+        p.box(GALV, (x, 0.282, 1.12 + h / 2), (w * 2.6, 0.036, 0.055))
+    extrude(p, GALV, [(0.05, 1.02), (0.55, 1.10), (0.55, 1.22), (0.05, 1.24)], "y", 0.272, 0.30, bevel=0.006)     # a saw
+    p.box(GALV, (0.59, 0.282, 1.16), (0.09, 0.035, 0.13))
+    pad(p, GALV, (0.72, -0.30, 0.935), (0.16, 0.09, 0.08), c=0.015, e=0.01)                     # the vice
+    pad(p, GALV, (0.72, -0.365, 0.935), (0.18, 0.04, 0.09), c=0.012, e=0.008)
+    tube(p, GALV, [(0.61, -0.405, 0.92), (0.83, -0.405, 0.92)], 0.012, n=5)
+    p.cyl(GALV, (0.72, -0.40, 0.92), 0.022, 0.03, n=6, axis="y")
 
 
 def counter_bar(p):
@@ -455,7 +458,7 @@ def gurney(p):
         tube(p, GALV, rail, 0.014, n=5)
         for y in (-0.72, 0.72):
             p.box(IRON, (x, y, 0.10), (0.024, 0.06, 0.07))
-            p.cyl(IRON, (x, y, 0.055), 0.055, 0.04, n=8, axis="x")
+            p.cyl(RUBBER, (x, y, 0.055), 0.055, 0.04, n=8, axis="x")
     for y in (-0.72, 0.72):
         tube(p, GALV, [(-0.27, y, 0.12), (0.27, y, 0.12)], 0.018, n=5)
     p.box(GALV, (0, 0.0, 0.65), (0.56, 1.84, 0.012))                              # the steel pan the mattress lies on
@@ -488,7 +491,7 @@ def toy_box(p):
             for k in range(10)]
     extrude(p, "paint_yellow", star, "y", -0.232, -0.245)
     p.box(WOOD, (0, 0, 0.27), (0.70, 0.35, 0.05))                                  # what the heap lies on
-    props_lib.ball(p, "paint_yellow", (-0.17, -0.03, 0.40), 0.13, n=8, rings=3)
+    props_lib.ball(p, "tractor_green", (-0.17, -0.03, 0.40), 0.13, n=8, rings=3)
     p.box(RED, (0.12, -0.06, 0.37), (0.16, 0.16, 0.16), rot=(18, 25, 30))
     p.box(WOOD, (0.25, 0.04, 0.38), (0.11, 0.11, 0.18), rot=(-10, 14, -20))
     tube(p, RED, [(-0.02, 0.06, 0.28), (0.04, 0.10, 0.54)], 0.025, n=6)

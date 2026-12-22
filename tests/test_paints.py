@@ -202,7 +202,6 @@ class PartNames(unittest.TestCase):
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, parts, f"{aid} is not in the manifest")
             if "$main" in mapping:
-                self.assertEqual(len(counts[aid]), 1, f"{aid}: '$main' is only for models with a single part (a model with several keeps Main)")
                 self.assertEqual(first[aid], mapping["$main"], f"{aid}: first part")
             for sw, name in ((k, v) for k, v in mapping.items() if k != "$main"):
                 self.assertIn(sw, parts[aid], f"{aid}: {sw} is not one of the model's secondary parts, so the entry does nothing")

@@ -8,9 +8,13 @@ import random
 from math import cos, pi, sin
 
 import props_lib
-from furniture_shapes import BLACK, BROWN, DARK, GALV, GREEN, GREY, IRON, WHITE, WOOD, ajar, arc, extrude, octagon, pad, tube
+from furniture_shapes import hinge_body, hinge_door, lid_hinge, BLACK, BROWN, DARK, GALV, GREEN, GREY, IRON, WHITE, WOOD, ajar, arc, extrude, octagon, pad, tube
 
 SHELF = "Shelf"
+COPPER = "copper"
+BOX_HIDE = "leather_brown"
+OFFICE_DARK = "office_dark"
+GREY_WOOD = "wood_grey"
 FLOOR = "Floor"
 DRAWER1 = "Drawer1"
 INSIDE = "Inside"
@@ -26,15 +30,24 @@ PLANT = "plant_green"
 
 # ---------------------------------------------------------------- storage
 
+def _dresser_box(p, zf):
+    """The open box behind a dresser drawer's front, with its half of each runner."""
+    p.box(WOOD, (0, -0.007, zf - 0.005), (1.06, 0.496, 0.012))
+    for sx in (-1, 1):
+        p.box(WOOD, (sx * 0.536, -0.007, zf + 0.068), (0.016, 0.494, 0.14))
+        p.box(GALV, (sx * 0.5455, -0.007, zf + 0.02), (0.003, 0.494, 0.016))
+    p.box(WOOD, (0, 0.234, zf + 0.062), (1.058, 0.016, 0.128))
+
+
 def dresser(p, a=0.0):
     for sx in (-1, 1):
         for y in (-0.205, 0.215):
             props_lib.lathe(p, DARK, [(0.0, 0.028), (0.022, 0.05), (0.044, 0.03)], n=6, cx=sx * 0.555, cy=y)
-    pad(p, DARK, (0, 0.012, 0.047), (1.20, 0.519, 0.018), c=0.008, e=0.004)          # bottom board
+    p.box(DARK, (0, 0.012, 0.047), (1.20, 0.519, 0.018))                              # bottom board
     for sx in (-1, 1):
         p.box(DARK, (sx * 0.586, 0.012, 0.468), (0.032, 0.52, 0.824))                  # sides
         for y in (-0.24, 0.264):                                                       # reeded corner posts
-            pad(p, WOOD, (sx * 0.597, y, 0.468), (0.036, 0.036, 0.80), c=0.012, e=0)
+            p.box(WOOD, (sx * 0.597, y, 0.468), (0.036, 0.036, 0.80))
     p.box(DARK, (0, 0.256, 0.468), (1.14, 0.018, 0.824))                               # back
     for sx in (-1, 1):
         p.box(DARK, (sx * 0.562, -0.238, 0.462), (0.028, 0.022, 0.81))              # stiles behind the drawers' side gaps
@@ -50,17 +63,16 @@ def dresser(p, a=0.0):
     for k, (z0, z1) in spans.items():
         name = f"Drawer{k}"
         zc, h, zf = (z0 + z1) / 2, z1 - z0, floors[k]
-        with p.part(name, pivot=(0, -0.25, pivots[k]), kind="slide", axis="y", limit=-0.38, rest=-0.38 * ajar(name) * a):
+        for sx in (-1, 1):
+            p.box(GALV, (sx * 0.5585, 0.012, zf + 0.02), (0.023, 0.474, 0.016))         # the case's runners
+        with p.part(name, pivot=(0, -0.25, pivots[k]), kind="slide", axis="y", limit=-0.36, rest=-0.36 * ajar(name) * a):
             extrude(p, DARK, [(-0.566, z0), (0.566, z0), (0.566, z1), (-0.566, z1)], "y", -0.249, -0.268, bevel=0.0)
-            extrude(p, WOOD, octagon(0, zc, 1.05, h - 0.07, 0.045), "y", -0.267, -0.279, bevel=0.007)     # one long raised panel
+            extrude(p, WOOD, octagon(0, zc, 1.05, h - 0.07, 0.045), "y", -0.267, -0.279)                   # one long raised panel
             for sx in (-1, 1):
                 knob = arc(0, 0, 0.032, 0, 300, 5)
                 extrude(p, DARK, [(sx * 0.30 + u, zc + v) for u, v in knob], "y", -0.278, -0.306)
-            p.box(WOOD, (0, -0.031, zf - 0.005), (1.06, 0.448, 0.012))                  # an open box behind the front
-            for sx in (-1, 1):
-                p.box(WOOD, (sx * 0.536, -0.031, zf + 0.068), (0.016, 0.446, 0.14))
-            p.box(WOOD, (0, 0.186, zf + 0.062), (1.058, 0.016, 0.128))
-        p.slot(name, (0, -0.03, {1: 0.07, 2: 0.36, 3: 0.64}[k]), (1.02, 0.4, {1: 0.1944, 2: 0.1872, 3: 0.2016}[k]), part=name)
+            _dresser_box(p, zf)
+        p.slot(name, (0, -0.007, {1: 0.07, 2: 0.36, 3: 0.64}[k]), (1.02, 0.45, {1: 0.1944, 2: 0.1872, 3: 0.2016}[k]), part=name)
     p.slot("Top", (0, 0, 0.92), (1.1, 0.4, 0.4))
 
 
@@ -102,14 +114,41 @@ def _leaf(p, colour, inlay, x0, x1, z, y, thick=0.022):
     extrude(p, inlay, octagon(cx, cz, (x1 - x0) - 0.09, (z1 - z0) - 0.10, 0.03), "y", front + 0.002, front - 0.01, bevel=0.007)
 
 
+WARDROBE_FRONT = -0.2766
+WARDROBE_HINGES = (0.32, 0.96, 1.60)
 DOOR_Z = (0.125, 1.785)                                      # the wardrobe's doors: their pivots sit at mid-height, 0.955
+
+
+def _hinges(p, x, y, side, heights):
+    """The body's knuckles at each height."""
+    for z in heights:
+        hinge_body(p, GALV, x, y, side, z)
+
+
+def _leaves(p, x, y, side, heights):
+    """The door's knuckles at each height (call inside the door's part)."""
+    for z in heights:
+        hinge_door(p, GALV, x, y, side, z)
+
+
+def _lid_hinges(p, colour, line, x, on_lid):
+    """A pair of knuckles at -x and x on the hinge line (y, z): the body's (on_lid 0) or the lid's (1)."""
+    for at in (-x, x):
+        lid_hinge(p, colour, line[0], line[1], at, on_lid)
+
+
+def _cover_strip(p, colour, y, z):
+    """The strip on a left-hand door that covers the gap to its neighbour, so no post stands in the opening.
+
+    It stops just short of the other door's edge, so either door opens alone without touching it."""
+    z0, z1 = z
+    p.box(colour, (-0.0096, y - 0.0145, (z0 + z1) / 2), (0.0208, 0.008, z1 - z0 - 0.012))
 
 
 def _wardrobe_case(p, colour, trim):
     _feet(p, trim, 0.44, -0.23, 0.22)
-    _case(p, colour, 0.98, -0.2757, 0.275, 0.045, 1.80, t=0.035)
-    p.box(colour, (0, -0.262, 0.955), (0.04, 0.027, 1.66))                                  # the stile the doors close on
-    p.box(trim, (0, -0.262, 0.099), (0.915, 0.024, 0.05))                                  # the rail under the doors
+    _case(p, colour, 0.98, -0.2766, 0.275, 0.045, 1.80, t=0.035)
+    p.box(trim, (0, -0.2646, 0.099), (0.915, 0.024, 0.05))                                  # the rail under the doors
     pad(p, trim, (0, 0.004, 1.815), (1.0, 0.56, 0.036), c=0.012, e=0.008)
     extrude(p, colour, [(-0.46, 1.832), (0.46, 1.832), (0.34, 1.875), (0.14, 1.90), (-0.14, 1.90), (-0.34, 1.875)], "y", -0.255, -0.215, bevel=0.008)
     p.box(colour, (0, -0.02, 0.585), (0.92, 0.49, 0.022))                                   # the shelf, and the rail over it
@@ -120,10 +159,14 @@ def wardrobe(p, a=0.0):
     _wardrobe_case(p, WOOD, DARK)
     z = DOOR_Z
     for role, side, limit in (("DoorL", -1, -110), ("DoorR", 1, 110)):
-        with _door(p, role, side * 0.5, 0, z, -0.2875, limit, a):
-            x0, x1 = sorted((side * 0.497, side * 0.003))
+        _hinges(p, side * 0.49, WARDROBE_FRONT, side, WARDROBE_HINGES)
+        with _door(p, role, side * 0.49, 0, z, WARDROBE_FRONT, limit, a):
+            _leaves(p, side * 0.49, WARDROBE_FRONT, side, WARDROBE_HINGES)
+            x0, x1 = sorted((side * 0.49, side * 0.001))
             _leaf(p, WOOD, DARK, x0, x1, z, -0.2875)
             _knob(p, DARK, side * 0.07, 0.96, -0.2985)
+            if side < 0:
+                _cover_strip(p, DARK, -0.2875, z)
     p.slot("Rail", (0, 0, 0.98), (0.9, 0.4, 0.72))
     p.slot(SHELF, (0, 0, 0.597), (0.9, 0.45, 0.375))
     p.slot(FLOOR, (0, 0, 0.07), (0.9, 0.45, 0.42))
@@ -134,12 +177,17 @@ def wardrobe_damaged(p, a=1.0):
     body, trim = DARK, WOOD                                     # the Damaged theme turns these into rust and weathered grey
     _wardrobe_case(p, body, trim)
     z = DOOR_Z
-    with _door(p, "DoorL", -0.5, 0, z, -0.2875, -110, a):
-        _leaf(p, body, trim, -0.497, -0.003, z, -0.2875)
+    for side in (-1, 1):
+        _hinges(p, side * 0.49, WARDROBE_FRONT, side, WARDROBE_HINGES)
+    with _door(p, "DoorL", -0.49, 0, z, WARDROBE_FRONT, -110, a):
+        _leaves(p, -0.49, WARDROBE_FRONT, -1, WARDROBE_HINGES)
+        _leaf(p, body, trim, -0.49, -0.001, z, -0.2875)
+        _cover_strip(p, trim, -0.2875, z)
         _knob(p, trim, -0.07, 0.96, -0.2985)
         p.box(body, (-0.25, -0.307, 0.62), (0.40, 0.012, 0.075), rot=(0, 14, 0))         # a splintered board nailed askew
-    with _door(p, "DoorR", 0.5, 0, z, -0.2875, 110, a):
-        for x0, x1 in ((0.003, 0.11), (0.39, 0.497)):                                   # the panel is gone: only the frame is left
+    with _door(p, "DoorR", 0.49, 0, z, WARDROBE_FRONT, 110, a):
+        _leaves(p, 0.49, WARDROBE_FRONT, 1, WARDROBE_HINGES)
+        for x0, x1 in ((0.001, 0.11), (0.383, 0.49)):                                   # the panel is gone: only the frame is left
             p.box(body, ((x0 + x1) / 2, -0.2875, 0.935), (x1 - x0, 0.022, 1.70))
         for zc, h in ((0.17, 0.17), (1.72, 0.13), (1.02, 0.09)):
             p.box(body, (0.25, -0.2875, zc), (0.282, 0.022, h))
@@ -158,18 +206,23 @@ def nightstand(p, a=0.0):
     _case(p, WOOD, 0.45, -0.1975, 0.215, 0.016, 0.555, t=0.028)
     pad(p, WOOD, (0, -0.001, 0.572), (0.48, 0.45, 0.036), c=0.02, e=0.008)
     p.box(DARK, (0, -0.175, 0.337), (0.398, 0.045, 0.025))
-    with p.part(DRAWER1, pivot=(0, -0.2, 0.435), kind="slide", axis="y", limit=-0.3, rest=-0.3 * ajar(DRAWER1) * a):
+    for sx in (-1, 1):
+        p.box(GALV, (sx * 0.1855, 0.005, 0.372), (0.023, 0.39, 0.014))                # the case's runners
+    with p.part(DRAWER1, pivot=(0, -0.2, 0.435), kind="slide", axis="y", limit=-0.27, rest=-0.27 * ajar(DRAWER1) * a):
         p.box(WOOD, (0, -0.2085, 0.450), (0.3945, 0.022, 0.196))
         extrude(p, DARK, octagon(0, 0.450, 0.31, 0.12, 0.02), "y", -0.218, -0.226, bevel=0.005)
         _knob(p, WOOD, 0, 0.450, -0.226)
-        p.box(WOOD, (0, -0.054, 0.356), (0.34, 0.29, 0.012))
+        p.box(WOOD, (0, -0.009, 0.356), (0.34, 0.38, 0.012))
         for sx in (-1, 1):
-            p.box(WOOD, (sx * 0.162, -0.054, 0.41), (0.016, 0.288, 0.096))
-        p.box(WOOD, (0, 0.083, 0.41), (0.32, 0.016, 0.096))
-    with p.part("Door", pivot=(0.21, -0.21, 0.16), kind=HINGE, axis="z", limit=100, rest=100 * ajar("Door") * a):
-        _leaf(p, WOOD, DARK, -0.196, 0.205, (0.041, 0.323), -0.2085)
+            p.box(WOOD, (sx * 0.162, -0.009, 0.41), (0.016, 0.378, 0.096))
+            p.box(GALV, (sx * 0.1718, -0.009, 0.372), (0.0044, 0.378, 0.014))         # the drawer's half of each runner
+        p.box(WOOD, (0, 0.173, 0.41), (0.32, 0.016, 0.096))
+    _hinges(p, 0.225, -0.1975, 1, (0.10, 0.27))
+    with p.part("Door", pivot=(0.225, -0.1975, 0.182), kind=HINGE, axis="z", limit=100, rest=100 * ajar("Door") * a):
+        _leaves(p, 0.225, -0.1975, 1, (0.10, 0.27))
+        _leaf(p, WOOD, DARK, -0.222, 0.225, (0.041, 0.323), -0.2085)
         _knob(p, WOOD, -0.145, 0.19, -0.222)
-    p.slot(DRAWER1, (0, -0.06, 0.363), (0.3, 0.26, 0.16), part=DRAWER1)
+    p.slot(DRAWER1, (0, -0.012, 0.363), (0.3, 0.35, 0.16), part=DRAWER1)
     p.slot(SHELF, (0, 0, 0.04), (0.36, 0.3, 0.25))
     p.slot("Top", (0, 0, 0.59), (0.4, 0.35, 0.3))
 
@@ -178,22 +231,26 @@ def cabinet(p, a=0.0):
     """A china cabinet: two panelled doors below, two glazed doors above."""
     p.box(IRON, (0, -0.012, 0.025), (0.74, 0.33, 0.05))                             # iron plinth
     _case(p, WOOD, 0.78, -0.1908, 0.19, 0.035, 1.165, t=0.03)
-    p.box(WOOD, (0, -0.176, 0.60), (0.04, 0.028, 1.12))                                     # the stile between the doors
     pad(p, DARK, (0, -0.012, 1.182), (0.80, 0.41, 0.035), c=0.015, e=0.008)
     p.box(DARK, (0, -0.008, 0.598), (0.73, 0.35, 0.024))
     p.box(WOOD, (0, 0.02, 0.90), (0.73, 0.30, 0.018))
     p.box(WHITE, (0, 0.168, 0.875), (0.70, 0.01, 0.50))                             # the painted back behind the china
-    y = -0.2015
+    y = -0.2018
     p.box(WOOD, (0, -0.1795, 0.598), (0.718, 0.02, 0.046))                          # the rail between the door pairs
     for role, side, limit, z in (("DoorUL", -1, -105, (0.618, 1.152)), ("DoorUR", 1, 105, (0.618, 1.152)),
                                  ("DoorLL", -1, -105, (0.052, 0.578)), ("DoorLR", 1, 105, (0.052, 0.578))):
-        with _door(p, role, side * 0.4, 0, z, y, limit, a):
-            x0, x1 = sorted((side * 0.397, side * 0.003))
+        ends = (z[0] + 0.08, z[1] - 0.08)
+        _hinges(p, side * 0.39, -0.1908, side, ends)
+        with _door(p, role, side * 0.39, 0, z, -0.1908, limit, a):
+            _leaves(p, side * 0.39, -0.1908, side, ends)
+            x0, x1 = sorted((side * 0.39, side * 0.001))
             if role[4] == "U":
                 _glazed(p, x0, x1, z, y)
             else:
                 _leaf(p, WOOD, DARK, x0, x1, z, y)
             _knob(p, IRON, side * 0.045, (z[0] + z[1]) / 2, -0.214)
+            if side < 0:
+                _cover_strip(p, DARK, y, z)
     p.slot("ShelfUpper", (0, 0, 0.611), (0.7, 0.3, 0.27))
     p.slot("ShelfLower", (0, 0, 0.061), (0.7, 0.3, 0.51))
     p.slot("Top", (0, 0, 1.2), (0.7, 0.3, 0.3))
@@ -225,9 +282,11 @@ def chest(p, a=0.0):
             h = 0.415 if sy < 0 else 0.36                                              # the back straps stop short of the hinged lid
             p.box(IRON, (x, sy * 0.252, 0.022 + h / 2), (0.055, 0.008, h))
     p.box(IRON, (0, -0.255, 0.40), (0.09, 0.012, 0.075))
+    _lid_hinges(p, IRON, (0.25, 0.44), 0.16, 0)
     with p.part("Lid", pivot=(0, 0.25, 0.44), kind=HINGE, axis="x", limit=-110, rest=-110 * ajar("Lid") * a):
-        arch = [(-0.25, 0.4405), (0.25, 0.4405), (0.25, 0.49), (0.17, 0.545), (0.06, 0.562), (-0.06, 0.562), (-0.17, 0.545), (-0.25, 0.49)]
-        extrude(p, WOOD, arch, "x", -0.448, 0.448, bevel=0.008)
+        _lid_hinges(p, IRON, (0.25, 0.44), 0.16, 1)
+        arch = [(-0.25, 0.44), (0.25, 0.44), (0.25, 0.49), (0.17, 0.545), (0.06, 0.562), (-0.06, 0.562), (-0.17, 0.545), (-0.25, 0.49)]
+        extrude(p, WOOD, arch, "x", -0.449, 0.449)                                # square ends: no wedge of daylight at the hinge edge
         for x in (-0.28, 0.28):
             band = [(min(u * 1.03, 0.252), v + 0.006 if v > 0.45 else v + 0.0008) for u, v in arch]
             extrude(p, IRON, band, "x", x - 0.028, x + 0.028)
@@ -246,8 +305,10 @@ def locker(p, a=0.0):
     _case(p, green, 0.40, -0.251, 0.25, 0.03, 1.74, t=0.018)
     extrude(p, green, [(-0.249, 1.738), (0.249, 1.738), (0.249, 1.80), (-0.19, 1.78)], "x", -0.199, 0.199)
     p.box(GALV, (0, 0.01, 1.40), (0.368, 0.44, 0.014))                              # the hat shelf
-    with p.part("Door", pivot=(0.2, -0.2625, 0.9), kind=HINGE, axis="z", limit=110, rest=110 * ajar("Door") * a):
-        p.box(green, (0, -0.2625, 0.885), (0.394, 0.022, 1.69))
+    _hinges(p, 0.2, -0.251, 1, (0.20, 0.88, 1.56))
+    with p.part("Door", pivot=(0.2, -0.251, 0.885), kind=HINGE, axis="z", limit=110, rest=110 * ajar("Door") * a):
+        _leaves(p, 0.2, -0.251, 1, (0.20, 0.88, 1.56))
+        p.box(green, (0.0015, -0.262, 0.885), (0.397, 0.022, 1.69))
         for top in (1.62, 0.40):
             for k in range(4):
                 p.box(IRON, (0, -0.276, top - k * 0.045), (0.24, 0.012, 0.018), rot=(20, 0, 0))
@@ -265,12 +326,14 @@ def safe(p, a=0.0):
         for y in (-0.20, 0.20):
             p.cyl(IRON, (sx * 0.19, y, 0.024), 0.035, 0.048, n=6)
     for sx in (-1, 1):
-        pad(p, IRON, (sx * 0.213, -0.005, 0.32), (0.074, 0.51, 0.56), c=0.012, e=0.008)
+        p.box(IRON, (sx * 0.213, -0.005, 0.32), (0.074, 0.51, 0.56))
     p.box(IRON, (0, -0.005, 0.054), (0.355, 0.508, 0.022))
     p.box(IRON, (0, -0.005, 0.53), (0.355, 0.508, 0.14))
     p.box(IRON, (0, 0.222, 0.26), (0.355, 0.048, 0.40))
-    with p.part("Door", pivot=(0.25, -0.275, 0.3), kind=HINGE, axis="z", limit=110, rest=110 * ajar("Door") * a):
-        pad(p, IRON, (0.005, -0.2755, 0.315), (0.47, 0.030, 0.53), c=0.006, e=0.006)
+    _hinges(p, 0.25, -0.26, 1, (0.17, 0.46))
+    with p.part("Door", pivot=(0.25, -0.26, 0.315), kind=HINGE, axis="z", limit=110, rest=110 * ajar("Door") * a):
+        _leaves(p, 0.25, -0.26, 1, (0.17, 0.46))
+        p.box(IRON, (0.01, -0.275, 0.315), (0.48, 0.030, 0.53))
         extrude(p, GALV, octagon(0, 0.315, 0.43, 0.49, 0.035), "y", -0.290, -0.295)
         extrude(p, GREY, octagon(0, 0.315, 0.38, 0.44, 0.03), "y", -0.294, -0.300, bevel=0.004)
         p.cyl(GALV, (-0.06, -0.309, 0.42), 0.052, 0.024, n=12, axis="y")
@@ -279,8 +342,6 @@ def safe(p, a=0.0):
             ang = pi / 2 + k * 2 * pi / 3
             tube(p, GALV, [(-0.05, -0.318, 0.24), (-0.05 + 0.085 * cos(ang), -0.318, 0.24 + 0.085 * sin(ang))], 0.012, n=5)
         p.cyl(GALV, (-0.05, -0.306, 0.24), 0.026, 0.030, n=8, axis="y")
-        for z in (0.17, 0.46):                                                      # the hinges
-            p.cyl(GALV, (0.242, -0.29, z), 0.014, 0.08, n=6)
     p.slot(INSIDE, (0, 0, 0.065), (0.34, 0.34, 0.35))
 
 
@@ -298,8 +359,10 @@ def suitcase(p, a=0.0):
         p.box(cap, (sx * 0.15, -0.204, 0.07), (0.045, 0.008, 0.135))
         p.box(cap, (sx * 0.07, -0.21, 0.11), (0.022, 0.02, 0.022))
     tube(p, cap, [(-0.07, -0.21, 0.11), (-0.045, -0.214, 0.075), (0.045, -0.214, 0.075), (0.07, -0.21, 0.11)], 0.011, n=5)
+    _lid_hinges(p, cap, (0.2, 0.14), 0.19, 0)
     with p.part("Lid", pivot=(0, 0.2, 0.14), kind=HINGE, axis="x", limit=-115, rest=-115 * ajar("Lid") * a):
-        pad(p, leather, (0, 0, 0.1795), (0.60, 0.40, 0.079), c=0.035, e=0.018)
+        _lid_hinges(p, cap, (0.2, 0.14), 0.19, 1)
+        p.box(leather, (0, 0, 0.1795), (0.60, 0.40, 0.079))
         for sx in (-1, 1):
             p.box(cap, (sx * 0.15, -0.201, 0.175), (0.045, 0.008, 0.068))
             p.box(cap, (sx * 0.15, 0, 0.2212), (0.045, 0.37, 0.005))
@@ -314,9 +377,11 @@ def medicine_cabinet(p, a=0.0):
     pad(p, WHITE, (0, 0.0, 0.263), (0.40, 0.145, 0.024), c=0.01, e=0.006)
     for z in (-0.072, 0.098):
         p.box(GREY, (0, 0.006, z), (0.3665, 0.11, 0.012))
-    with p.part("Door", pivot=(-0.2, -0.08, 0.0), kind=HINGE, axis="z", limit=-110, rest=-110 * ajar("Door") * a):
-        p.box(WHITE, (0.001, -0.08, -0.008), (0.392, 0.02, 0.51))
-        extrude(p, "glass", octagon(0, -0.035, 0.31, 0.38, 0.04), "y", -0.089, -0.097, bevel=0.006)      # the mirror
+    _hinges(p, -0.2, -0.0695, -1, (-0.18, 0.16))
+    with p.part("Door", pivot=(-0.2, -0.0695, 0.0), kind=HINGE, axis="z", limit=-110, rest=-110 * ajar("Door") * a):
+        _leaves(p, -0.2, -0.0695, -1, (-0.18, 0.16))
+        p.box(WHITE, (-0.0015, -0.0795, -0.008), (0.397, 0.02, 0.51))
+        extrude(p, "glass", octagon(0, -0.035, 0.31, 0.38, 0.04), "y", -0.088, -0.097, bevel=0.006)      # the mirror
         for w, h in ((0.07, 0.022), (0.022, 0.07)):
             p.box(RED, (0, -0.093 - h * 0.02, 0.205), (w, 0.008, h))
         _knob(p, GREY, 0.165, -0.06, -0.095, r=0.016)
@@ -372,11 +437,11 @@ def bookcase_03(p):
     colours = [BOOK_GREEN, LEATHER, TERRACOTTA, PAPER]
     for z, x0, x1 in ((SHELF_Z[0], -0.36, 0.02), (SHELF_Z[1], 0.0, 0.33), (SHELF_Z[2], -0.36, -0.08), (SHELF_Z[3], 0.05, 0.36)):
         _book_row(p, rng, x0, x1, z, 0.36, colours, thick=(0.05, 0.08))
-    props_lib.lathe(p, TERRACOTTA, [(0.0, 0.05), (0.07, 0.085), (0.15, 0.06), (0.21, 0.028), (0.24, 0.045)], n=8, cx=-0.2, cy=0.02, z0=SHELF_Z[1])
+    props_lib.lathe(p, COPPER, [(0.0, 0.05), (0.07, 0.085), (0.15, 0.06), (0.21, 0.028), (0.24, 0.045)], n=8, cx=-0.2, cy=0.02, z0=SHELF_Z[1])
     for k, colour in enumerate((PAPER, BOOK_GREEN, LEATHER)):
         p.box(colour, (0.19 + 0.012 * k, 0.02, SHELF_Z[2] + 0.023 + k * 0.046), (0.24 - k * 0.03, 0.18, 0.046), rot=(0, 0, 7 * k - 6))
-    pad(p, LEATHER, (-0.19, 0.02, SHELF_Z[3] + 0.075), (0.24, 0.20, 0.15), c=0.02, e=0.008)
-    props_lib.ball(p, TERRACOTTA, (0.22, 0.01, SHELF_Z[0] + 0.078), 0.08, n=8, rings=3)
+    pad(p, BOX_HIDE, (-0.19, 0.02, SHELF_Z[3] + 0.075), (0.24, 0.20, 0.15), c=0.02, e=0.008)
+    props_lib.ball(p, COPPER, (0.22, 0.01, SHELF_Z[0] + 0.078), 0.08, n=8, rings=3)
 
 
 def bookcase_04(p):
@@ -404,11 +469,11 @@ def bookcase_05(p):
     colours = ["pink", "paint_yellow", BOOK_BLUE, RED] * 3 + ["fabric_blue", "fabric_green"]
     for z, x0, x1 in ((SHELF_Z[0], -0.37, 0.14), (SHELF_Z[1], -0.12, 0.37), (SHELF_Z[2], -0.37, 0.10), (SHELF_Z[3], -0.37, -0.02)):
         _book_row(p, rng, x0, x1, z, 0.35, colours, tall=(0.55, 0.85), thick=(0.04, 0.07), slump=False)
-    props_lib.ball(p, RED, (0.27, 0.0, SHELF_Z[0] + 0.095), 0.095, n=8, rings=3)
-    for x, z, colour in ((-0.30, SHELF_Z[1] + 0.05, "paint_yellow"), (-0.20, SHELF_Z[1] + 0.05, "pink"), (-0.25, SHELF_Z[1] + 0.15, BOOK_BLUE),
-                         (0.22, SHELF_Z[2] + 0.05, RED)):
+    props_lib.ball(p, "tile_blue", (0.27, 0.0, SHELF_Z[0] + 0.095), 0.095, n=8, rings=3)
+    for x, z, colour in ((-0.30, SHELF_Z[1] + 0.05, "basket_orange"), (-0.20, SHELF_Z[1] + 0.05, "apple_green"), (-0.25, SHELF_Z[1] + 0.15, "wing_blue"),
+                         (0.22, SHELF_Z[2] + 0.05, "berry_red")):
         p.box(colour, (x, -0.02, z), (0.096, 0.096, 0.10))
-    pad(p, "pink", (0.17, 0.0, SHELF_Z[3] + 0.11), (0.20, 0.17, 0.22), c=0.05, e=0.04)
+    pad(p, "tile_green", (0.17, 0.0, SHELF_Z[3] + 0.11), (0.20, 0.17, 0.22), c=0.05, e=0.04)
 
 
 def bookcase_modern(p):
@@ -416,7 +481,7 @@ def bookcase_modern(p):
     rng = random.Random(66)  # NOSONAR
     for sx in (-1, 1):
         for y in (-0.13, 0.13):
-            tube(p, WOOD, [(sx * 0.57, y + y * 0.15, 0.0), (sx * 0.54, y, 0.16)], 0.02, n=6, radii=[0.014, 0.026])
+            tube(p, GREY_WOOD, [(sx * 0.57, y + y * 0.15, 0.0), (sx * 0.54, y, 0.16)], 0.02, n=6, radii=[0.014, 0.026])
     boards = (0.17, 0.61, 1.07, 1.53)
     for z in boards:
         p.box(BLACK, (0, 0.0, z), (1.23, 0.34, 0.03))
@@ -425,11 +490,11 @@ def bookcase_modern(p):
         for x in xs:
             p.box(BLACK, (x, 0.005, (z0 + z1) / 2), (0.03, 0.31, z1 - z0 - 0.028))
     for x, z, w in ((-0.33, 0.61, 0.48), (0.36, 1.07, 0.42)):
-        p.box(GREY, (x, 0.155, z - 0.23), (w, 0.016, 0.43))
-    pad(p, WHITE, (0.26, 0.0, 0.335), (0.34, 0.27, 0.30), c=0.02, e=0.008)
-    pad(p, GREY, (-0.40, 0.0, 0.73), (0.30, 0.26, 0.21), c=0.02, e=0.008)
-    pad(p, WHITE, (0.0, 0.0, 1.205), (0.16, 0.20, 0.24), c=0.04, e=0.02)
-    props_lib.ball(p, WOOD, (-0.42, 0.0, 1.183), 0.098, n=8, rings=3)
+        p.box(OFFICE_DARK, (x, 0.155, z - 0.23), (w, 0.016, 0.43))
+    pad(p, "enamel_white", (0.26, 0.0, 0.335), (0.34, 0.27, 0.30), c=0.02, e=0.008)
+    pad(p, "grey_suit", (-0.40, 0.0, 0.73), (0.30, 0.26, 0.21), c=0.02, e=0.008)
+    pad(p, "porcelain", (0.0, 0.0, 1.205), (0.16, 0.20, 0.24), c=0.04, e=0.02)
+    props_lib.ball(p, COPPER, (-0.42, 0.0, 1.183), 0.098, n=8, rings=3)
     tone = [WHITE, GREY, WOOD]
     for x0, x1, z in ((-0.50, -0.16, 0.185), (0.18, 0.50, 0.625), (0.24, 0.56, 1.085)):
         _book_row(p, rng, x0, x1, z, 0.36, tone, slump=False)
@@ -455,49 +520,64 @@ def jar_shelf(p):
 
 
 def shelf_wall_01(p):
-    """A plain pine board on curled iron brackets."""
+    """A plain pine plank on iron brackets whose straps wrap over its top and curl down the front."""
     pad(p, WOOD, (0, 0, 0.0), (1.0, 0.22, 0.03), c=0.008, e=0.004)
     for x in (-0.36, 0.36):
-        p.box(IRON, (x, 0.103, -0.07), (0.034, 0.012, 0.16))
-        p.box(IRON, (x, 0.01, -0.018), (0.03, 0.19, 0.01))
-        tube(p, IRON, [(x, 0.10, -0.145), (x, 0.045, -0.12), (x, 0.0, -0.065), (x, -0.075, -0.022)], 0.008, n=4)
+        p.box(IRON, (x, 0.103, -0.07), (0.05, 0.012, 0.16))
+        p.box(IRON, (x, -0.001, 0.0165), (0.045, 0.222, 0.005))
+        p.box(IRON, (x, -0.113, -0.009), (0.045, 0.006, 0.056))
+        p.cyl(IRON, (x, -0.113, -0.042), 0.022, 0.008, n=8, axis="y")
+        p.box(IRON, (x, 0.01, -0.0185), (0.04, 0.19, 0.009))
+        tube(p, IRON, [(x, 0.10, -0.145), (x, 0.045, -0.12), (x, 0.0, -0.065), (x, -0.085, -0.022)], 0.011, n=4)
 
 
 def shelf_wall_02(p):
-    """A dark board on black pipe brackets."""
-    pad(p, DARK, (0, 0, -0.0015), (1.0, 0.22, 0.039), c=0.006, e=0.004)
-    for x in (-0.34, 0.34):
-        p.cyl(BLACK, (x, 0.104, -0.11), 0.038, 0.012, n=8, axis="y")
-        tube(p, BLACK, [(x, 0.10, -0.11), (x, -0.03, -0.11), (x, -0.06, -0.085), (x, -0.06, -0.018)], 0.016, n=6)
-        p.cyl(BLACK, (x, -0.06, -0.026), 0.03, 0.012, n=8)
+    """A dark board on black pipe brackets that come up in front of it and carry a guard rail."""
+    pad(p, DARK, (0, 0.01, -0.0015), (1.0, 0.17, 0.039), c=0.006, e=0.004)
+    for x in (-0.38, 0.38):
+        p.cyl(BLACK, (x, 0.104, -0.072), 0.034, 0.012, n=8, axis="y")
+        tube(p, BLACK, [(x, 0.10, -0.072), (x, 0.03, -0.040), (x, -0.089, -0.036), (x, -0.092, 0.05)], 0.015, n=6)
+        p.cyl(BLACK, (x, -0.092, 0.056), 0.024, 0.016, n=8)
+        p.cyl(BLACK, (x, 0.03, -0.028), 0.028, 0.016, n=8)
+    tube(p, BLACK, [(-0.47, -0.092, 0.045), (0.47, -0.092, 0.045)], 0.011, n=6)
+    for x in (-0.485, 0.485):
+        p.cyl(BLACK, (x, -0.092, 0.045), 0.019, 0.03, n=8, axis="x")
 
 
 def shelf_wall_03(p):
-    """A white mantel shelf with a stepped moulding and two dark corbels."""
-    p.box(WHITE, (0, 0.0, 0.0), (1.0, 0.22, 0.03))
-    extrude(p, WHITE, [(-0.085, -0.015), (0.11, -0.015), (0.11, -0.05), (-0.035, -0.05)], "x", -0.47, 0.47)
-    for x in (-0.36, 0.36):
-        extrude(p, DARK, [(0.11, -0.05), (-0.035, -0.05), (-0.01, -0.07), (0.075, -0.078), (0.09, -0.095), (0.11, -0.095)],
-                "x", x - 0.03, x + 0.03, bevel=0.005)
+    """A white floating box shelf: three open cubbies against a dark back."""
+    for z in (-0.045, 0.045):
+        pad(p, WHITE, (0, 0.0, z), (1.0, 0.22, 0.022), c=0.004, e=0.002)
+    for x in (-0.489, -0.165, 0.165, 0.489):
+        p.box(WHITE, (x, 0.0, 0.0), (0.022, 0.214, 0.072))
+    p.box(DARK, (0, 0.098, 0.0), (0.962, 0.012, 0.07))
 
 
 def shelf_wall_04(p):
-    """A weathered plank slung on two galvanised strap hangers."""
-    pad(p, "wood_grey", (0, 0, 0.0), (1.0, 0.22, 0.03), c=0.02, e=0.006)
-    for x in (-0.40, 0.40):
-        for y0 in (-0.085, 0.085):
-            tube(p, GALV, [(x, 0.10, -0.132), (x, y0, -0.012)], 0.007, n=4)
-        p.box(GALV, (x, 0.103, -0.11), (0.05, 0.014, 0.06))
-        p.box(GALV, (x, 0.0, -0.016), (0.04, 0.19, 0.008))
+    """A weathered picture ledge: a tall back board, a raised front lip with a galvanised rail and end plates."""
+    p.box(GREY_WOOD, (0, -0.001, -0.02), (0.974, 0.204, 0.022))
+    pad(p, GREY_WOOD, (0, 0.097, 0.045), (0.977, 0.024, 0.15), c=0.006, e=0)
+    p.box(GREY_WOOD, (0, -0.099, 0.004), (0.98, 0.022, 0.052))
+    tube(p, GALV, [(-0.485, -0.099, 0.046), (0.485, -0.099, 0.046)], 0.007, n=5)
+    for x in (-0.30, 0.0, 0.30):
+        p.box(GALV, (x, -0.099, 0.036), (0.014, 0.014, 0.018))
+    for x in (-0.492, 0.492):
+        extrude(p, GALV, [(-0.11, -0.033), (0.109, -0.033), (0.109, 0.11), (0.075, 0.11), (-0.11, 0.052)], "x", x - 0.008, x + 0.008)
 
 
 def shelf_wall_05(p):
-    """A thick slab on rusty triangle brackets."""
+    """A thick slab on scalloped wooden brackets, stained red-brown, with a scalloped apron along the front."""
     pad(p, WOOD, (0, 0, -0.012), (1.0, 0.218, 0.05), c=0.012, e=0.006)
-    for x in (-0.33, 0.33):
-        p.box("rust", (x, 0.103, -0.096), (0.039, 0.012, 0.12))
-        p.box("rust", (x, 0.02, -0.04), (0.035, 0.175, 0.01))
-        tube(p, "rust", [(x, 0.10, -0.145), (x, -0.06, -0.042)], 0.009, n=4)
+    bracket = [(0.109, -0.035), (-0.085, -0.035), (-0.082, -0.06), (-0.045, -0.058), (-0.035, -0.092), (0.012, -0.088),
+               (0.025, -0.125), (0.07, -0.122), (0.082, -0.156), (0.109, -0.156)]
+    for x in (-0.37, 0.37):
+        extrude(p, "rust", bracket, "x", x - 0.027, x + 0.027, bevel=0.004)
+    apron = [(-0.342, -0.035), (0.342, -0.035)]
+    for k in range(6):                                                              # six scallops hang between the brackets
+        x = 0.342 - k * 0.114
+        apron += [(x, -0.052), (x - 0.03, -0.072), (x - 0.057, -0.078), (x - 0.084, -0.072)]
+    apron.append((-0.342, -0.052))
+    extrude(p, "rust", apron, "y", -0.088, -0.072)
 
 
 HOUSEHOLD = [(STORAGE, "Bookcase_02", "GH_Bookcase_02", bookcase_02), (STORAGE, "Bookcase_03", "GH_Bookcase_03", bookcase_03),

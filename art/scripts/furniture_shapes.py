@@ -137,3 +137,52 @@ def turn_about(pivot, axis, deg):
     return Matrix.Translation(Vector(pivot)) @ Matrix.Rotation(radians(deg), 4, axis) @ Matrix.Translation(-Vector(pivot))
 
 
+
+
+# ---------------------------------------------------------------- hinges
+# A barrel is two knuckles round one axis, the hinge line: the pivot, on the body's front (or back) edge at the door's outer corner.
+# Each knuckle is a sector that keeps out of the other half's way through the whole swing.
+
+KNUCKLE = 0.012
+LEAF = 0.004                 # a leaf's thickness, proud of the face it is screwed to
+FLAP = 0.03                  # and its width, from the hinge line
+INSET = 0.001                # and ends inside its knuckle's ends
+CLEAR = 0.003                # a leaf starts this far from the line, so the other half swings past it
+_UPRIGHT = {1: ((25, 165), (-165, -20)), -1: ((15, 155), (200, 345))}       # by hinge side: (on the body, on the door)
+_LID_BACK = ((195, 335), (25, 165))
+_FLAP_TOP = ((-75, 75), (105, 255))
+
+
+def _knuckle(p, colour, centre, angles, axis, a, b):
+    u, v = centre
+    extrude(p, colour, [(u, v)] + arc(u, v, KNUCKLE, angles[0], angles[1], 4), axis, a, b)
+
+
+def _leaf_plate(p, colour, xs, ys, zs):
+    p.box(colour, (sum(xs) / 2, sum(ys) / 2, sum(zs) / 2), (abs(xs[1] - xs[0]), abs(ys[1] - ys[0]), abs(zs[1] - zs[0])))
+
+
+def hinge_body(p, colour, x, y, side, z, half=0.045):
+    """The body's knuckle of an upright hinge at (x, y): the lower one of the pair. side: +1 for a door hinged on the right."""
+    _knuckle(p, colour, (x, y), _UPRIGHT[side][0], "z", z - half, z)
+    _leaf_plate(p, colour, (x, x + side * LEAF), (y + CLEAR, y + FLAP), (z - half + INSET, z - INSET))
+
+
+def hinge_door(p, colour, x, y, side, z, half=0.045):
+    """The door's knuckle of an upright hinge, sitting on the body's one."""
+    _knuckle(p, colour, (x, y), _UPRIGHT[side][1], "z", z, z + half)
+    _leaf_plate(p, colour, (x, x + side * LEAF), (y - 0.018, y - CLEAR), (z + INSET, z + half - INSET))
+
+
+def lid_hinge(p, colour, y, z, x, on_lid):
+    """A knuckle of a lid hinged along the back: the two halves lie side by side along x."""
+    a, b = x - 0.045 + 0.045 * on_lid, x + 0.045 * on_lid
+    _knuckle(p, colour, (y, z), _LID_BACK[on_lid], "x", a, b)
+    _leaf_plate(p, colour, (a + INSET, b - INSET), (y, y + LEAF), (z + (2 * on_lid - 1) * CLEAR, z + (2 * on_lid - 1) * FLAP))
+
+
+def flap_hinge(p, colour, y, z, x, on_door):
+    """A knuckle of a flap hinged along its top."""
+    a, b = x - 0.045 + 0.045 * on_door, x + 0.045 * on_door
+    _knuckle(p, colour, (y, z), _FLAP_TOP[on_door], "x", a, b)
+    _leaf_plate(p, colour, (a + INSET, b - INSET), (y + CLEAR - 2 * CLEAR * on_door, y + FLAP - 0.048 * on_door), (z, z + LEAF))

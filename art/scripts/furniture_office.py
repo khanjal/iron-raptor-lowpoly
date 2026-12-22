@@ -8,7 +8,7 @@ from math import cos, pi, radians, sin
 from mathutils import Vector
 
 import props_lib
-from furniture_shapes import BLACK, DARK, GALV, GREY, IRON, OFFICE, RUBBER, WHITE, ajar, extrude, pad, tube
+from furniture_shapes import flap_hinge, BLACK, DARK, GALV, GREY, IRON, OFFICE, RUBBER, WHITE, ajar, extrude, pad, tube
 
 LAMINATE = "laminate"
 STEEL_GREY = "office_grey"
@@ -73,12 +73,15 @@ def _pedestal(p, body, front, pull, box):
     for z, h in ((0.243, 0.018), (0.467, 0.018), (0.689, 0.014)):                        # the rails the drawer fronts close on
         p.box(body, (0.57, -0.32, z), (0.41, 0.02, h))
     for i, z in enumerate(DRAWER_HEIGHTS):
+        for sx in (-1, 1):
+            p.box(GALV, (0.57 + sx * 0.1935, -0.01, z - 0.04), (0.021, 0.60, 0.016))   # the case's runners
         with p.part(f"Drawer{i + 1}", pivot=(0.57, -0.33, z), kind="slide", axis="y", limit=-0.4):
             pad(p, front, (0.57, -0.339, z), (0.404, 0.018, 0.208), c=0.004, e=0)
             p.box(pull, (0.57, -0.357, z + 0.055), (0.15, 0.022, 0.024))
             p.box(box, (0.57, -0.055, z - 0.076), (0.36, 0.552, 0.01))
             for sx in (-1, 1):
                 p.box(box, (0.57 + sx * 0.173, -0.055, z - 0.02), (0.012, 0.55, 0.104))
+                p.box(GALV, (0.57 + sx * 0.181, -0.055, z - 0.04), (0.004, 0.55, 0.016))  # the drawer's half
             p.box(box, (0.57, 0.215, z - 0.02), (0.336, 0.012, 0.104))
         p.slot(f"Drawer{i + 1}", (0.57, -0.06, z - 0.071), (0.33, 0.53, 0.17), part=f"Drawer{i + 1}")
 
@@ -148,13 +151,16 @@ def filing_cabinet(p, a=0.0):
         p.box(GREY, (0, -0.301, z), (0.426, 0.02, h))
     for k, z in enumerate((0.1778, 0.4992, 0.8207, 1.1422)):
         role = f"Drawer{k + 1}"
-        with p.part(role, pivot=(0, -0.31, z), kind="slide", axis="y", limit=-0.5, rest=-0.5 * ajar(role) * a):
+        for sx in (-1, 1):
+            p.box(GALV, (sx * 0.2025, -0.008, z - 0.06), (0.019, 0.576, 0.016))       # the case's runners
+        with p.part(role, pivot=(0, -0.31, z), kind="slide", axis="y", limit=-0.43, rest=-0.43 * ajar(role) * a):
             pad(p, STEEL_GREY, (0, -0.323, z), (0.418, 0.024, 0.304), c=0.004, e=0)
             p.box(GREY, (0, -0.344, z + 0.075), (0.18, 0.02, 0.028))
             p.box(GREY, (0, -0.339, z + 0.012), (0.10, 0.01, 0.055))
             p.box(GREY, (0, -0.02, z - 0.118), (0.38, 0.59, 0.01))
             for sx in (-1, 1):
                 p.box(GREY, (sx * 0.183, -0.02, z - 0.04), (0.012, 0.588, 0.15))
+                p.box(GALV, (sx * 0.191, -0.02, z - 0.06), (0.004, 0.588, 0.016))     # the drawer's half
             p.box(GREY, (0, 0.27, z - 0.04), (0.356, 0.012, 0.15))
         p.slot(role, (0, -0.024, z - 0.113), (0.35, 0.57, 0.26), part=role)
 
@@ -263,8 +269,12 @@ def _bin_case(p):
 def overhead_bin(p, a=0.0):
     """A cabinet under the top of a panel: its flap lifts out and up."""
     _bin_case(p)
-    with p.part("Door", pivot=(0, -0.37, 0.16), kind="hinge", axis="x", limit=-100, rest=-100 * ajar("Door") * a):
-        p.box(STEEL_GREY, (0, -0.369, -0.0125), (1.44, 0.018, 0.357))
+    for x in (-0.55, 0.55):
+        flap_hinge(p, GALV, -0.36, 0.195, x, 0)
+    with p.part("Door", pivot=(0, -0.36, 0.195), kind="hinge", axis="x", limit=-100, rest=-100 * ajar("Door") * a):
+        for x in (-0.55, 0.55):
+            flap_hinge(p, GALV, -0.36, 0.195, x, 1)
+        p.box(STEEL_GREY, (0, -0.369, 0.002), (1.44, 0.018, 0.386))
         p.box(OFFICE, (0, -0.388, -0.14), (0.42, 0.02, 0.028))
     for sx in (-1, 1):
         p.box(OFFICE, (sx * 0.55, -0.012, -0.19), (0.05, 0.02, 0.02))
