@@ -17,5 +17,37 @@
    ],
    "part": null
   }
- }
+ },
+ "emitters": {
+  "Light_Screen": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.249,
+    1.015
+   ],
+   "colour": "cool",
+   "range": 3,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Attract": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    -0.127,
+    0.87
+   ],
+   "event": "arcade",
+   "loop": true,
+   "loudness": 0.4,
+   "when": "on"
+  }
+ },
+ "traits": [
+  "noisy",
+  "power"
+ ]
 }

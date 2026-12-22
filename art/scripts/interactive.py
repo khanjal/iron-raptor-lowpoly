@@ -68,13 +68,13 @@ for _group, _name, _fn in (("utilities", "FuseBox", appliance_service.fuse_box),
 
 
 @variant("Fridge", "Retro")
-def fridge_retro():
-    return appliance_kitchen.fridge_retro()
+def fridge_retro(a=0.0):
+    return appliance_kitchen.fridge_retro(a)
 
 
 @variant("Fridge", "Modern")
-def fridge_modern():
-    return appliance_kitchen.fridge_modern()
+def fridge_modern(a=0.0):
+    return appliance_kitchen.fridge_modern(a)
 
 
 # ===== Building blocks ==========================================================================================

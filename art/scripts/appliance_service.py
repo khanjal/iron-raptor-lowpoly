@@ -3,7 +3,7 @@ docs/assets/briefs/appliances-fixtures.md."""
 
 from math import atan2, cos, degrees, pi, radians, sin
 
-from appliance_kit import (BLACK, CHROME, DARK, DOOR, WHITE, barrel, block, disc, facet, frame, inset, knuckles, legs, oval, pane, prop, ring,
+from appliance_kit import (hang, BLACK, CHROME, DARK, DOOR, WHITE, barrel, block, disc, facet, frame, inset, knuckles, legs, oval, pane, prop, ring,
                            rrect, shell, side_door, skin, slab)
 import props_lib
 
@@ -33,8 +33,8 @@ def _display_cans(p, z):
     """A row of sample cans at the very front of a shelf, ahead of the slot a game fills."""
     for k, colour in enumerate((RED, BLUE, "paint_yellow", "tractor_green")):
         x = -0.27 + 0.12 * k
-        disc(p, colour, (x, -0.337, z + 0.071), 0.05, 0.128, n=6, axis="z")
-        p.box(CHROME, (x, -0.337, z + 0.14), (0.052, 0.052, 0.012))                      # the pull-tab end
+        disc(p, colour, (x, -0.337, z + 0.064), 0.05, 0.128, n=6, axis="z")
+        p.box(CHROME, (x, -0.337, z + 0.133), (0.052, 0.052, 0.012))                      # the pull-tab end
 
 
 def vending_machine(a=0.0):
@@ -73,6 +73,7 @@ def vending_machine(a=0.0):
         p.box(CHROME, (-0.1, -0.432, 0.075), (0.2, 0.01, 0.02))
     block(p, DARK, (-0.29, -0.36, 0.028), (0.09, -0.1, 0.045), r=0.008, axis="z")          # the tray the drinks land in
     p.slot("Tray", (-0.1, -0.25, 0.046), (0.3, 0.2, 0.2))
+    hang(p, a)
     return p
 
 
@@ -129,6 +130,7 @@ def cooler(a=0.0):
              "paint_white")
         block(p, CHROME, (-0.04, -0.224, 0.39), (0.04, -0.21, 0.43), r=0.006)
     p.slot("Inside", (0, 0, 0.042), (0.6, 0.3, 0.34))
+    hang(p, a)
     return p
 
 
@@ -149,6 +151,7 @@ def fuse_box(a=0.0):
         p.box(RED, (0.06, -0.069, -0.13), (0.09, 0.008, 0.05))                              # warning label
         block(p, CHROME, (0.168, -0.098, -0.03), (0.186, -0.064, 0.03), r=0.005, bev=0.002)
     p.slot("Inside", (0, 0, -0.23), (0.3, 0.06, 0.1))
+    hang(p, a)
     return p
 
 
@@ -157,7 +160,11 @@ def fuse_box(a=0.0):
 def lab_bench():
     p = prop("GH_LabBench_01")
     for x0, x1 in ((-0.98, -0.36), (0.36, 0.98)):
-        block(p, DARK, (x0, -0.36, 0.1), (x1, 0.38, 0.85), r=0.012, axis="z")
+        if x0 < 0:
+            block(p, DARK, (x0, -0.36, 0.1), (x1, 0.38, 0.85), r=0.012, axis="z")
+        else:                                                                    # this carcass is open at the top, round the sink
+            block(p, DARK, (x0, -0.36, 0.1), (x1, 0.38, 0.705), r=0.012, axis="z")
+            frame(p, DARK, rrect(x0, x1, -0.36, 0.38, 0.012, seg=1), rrect(0.44, 0.82, -0.22, 0.24, 0.05, seg=1), "z", 0.85, 0.704, bev=0.001)
         block(p, BLACK, (x0 + 0.03, -0.31, 0.0), (x1 - 0.03, 0.35, 0.11), r=0.01, axis="z")
         mid = (x0 + x1) / 2
         for a, b, knob in ((x0 + 0.015, mid - 0.004, mid - 0.04), (mid + 0.004, x1 - 0.015, mid + 0.04)):
@@ -168,7 +175,7 @@ def lab_bench():
     p.box(DARK, (0, 0.36, 0.5), (0.74, 0.03, 0.7))
     frame(p, "fabric_grey", rrect(-1.02, 1.02, -0.42, 0.42, 0.02), rrect(0.46, 0.8, -0.2, 0.22, 0.05), "z", 0.91, 0.845, bev=0.01)
     bowl = rrect(0.46, 0.8, -0.2, 0.22, 0.05)
-    skin(p, [ring("z", 0.852, inset(bowl, 0.02)), ring("z", 0.905, inset(bowl, -0.012)), ring("z", 0.905, inset(bowl, 0.012)), ring("z", 0.856, inset(bowl, 0.035))],
+    skin(p, [ring("z", 0.706, inset(bowl, 0.012)), ring("z", 0.905, inset(bowl, -0.012)), ring("z", 0.905, inset(bowl, 0.012)), ring("z", 0.725, inset(bowl, 0.03))],
          [CHROME, CHROME, CHROME, DARK, DARK])                                                            # an open bowl with a floor
     disc(p, CHROME, (0.63, 0.29, 0.93), 0.035, 0.05, axis="z")
     disc(p, CHROME, (0.63, 0.29, 1.11), 0.018, 0.34, n=6, axis="z")
@@ -291,6 +298,8 @@ def printer_desktop():
     p.box(SCREEN, (0.12, -0.192, 0.155), (0.11, 0.008, 0.055))
     p.box(CYAN, (0.12, -0.196, 0.155), (0.085, 0.004, 0.032))
     p.box("glow_green", (0.155, -0.192, 0.105), (0.016, 0.008, 0.016))
+    frame(p, TRIM, rrect(-0.17, 0.17, -0.12, 0.13, 0.012, seg=1), rrect(-0.15, 0.15, -0.1, 0.11, 0.006, seg=1), "z", 0.2215, 0.219, bev=0.0005)
+    p.box("glass", (0, 0.005, 0.2204), (0.3, 0.21, 0.001))                                  # the scanner glass under the cover
     knuckles(p, DARK, "x", (0, 0.175, 0.237), (-0.2, 0.2), 0.015, (0, 0, -1), 0.02, length=0.009)
     with p.part("Cover", pivot=(0, 0.175, 0.237), axis="x", limit=-70):
         barrel(p, TRIM, "x", (0, 0.175, 0.237), -0.2, 0.2, 0.015)

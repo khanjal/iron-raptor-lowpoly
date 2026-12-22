@@ -8,6 +8,8 @@ import props_lib
 SUNK = 0.11                     # the playfield's surface below the glass
 ORANGE = "rust"
 LEAF = "fabric_green"
+MID = -0.047                    # the middle of the playfield beside the shooter lane
+BALL = 0.019                    # the ball's radius
 TIMBER = "wood_dark"
 STONE = "concrete"
 
@@ -39,15 +41,19 @@ def mushroom(p, x, y, cap, radius=0.058):
 
 
 def _lower_field(p, look):
-    """What every table has at the player's end: drain, flippers, slingshots, in-lanes, shooter lane, ball."""
-    plate(p, BLACK, [(-0.055, -0.655), (0.055, -0.655), (0.075, -0.56), (-0.075, -0.56)], -0.002, 0.003)          # the drain
-    for s in (-1, 1):
-        rail(p, look["flipper"], ((s * 0.15, -0.46, 0.03), (s * 0.038, -0.535, 0.026)), width=0.036, height=0.024)
-        disc(p, look["sling"], field(s * 0.15, -0.46, 0.03), 0.025, 0.045, n=6, axis="z")
-        plate(p, look["sling"], [(s * 0.215, -0.39), (s * 0.13, -0.37), (s * 0.23, -0.21)], 0.0, 0.035)
-        rail(p, CHROME, ((s * 0.27, -0.2, 0.02), (s * 0.265, -0.39, 0.02), (s * 0.17, -0.47, 0.02)))
-    rail(p, DARK, ((0.218, -0.58, 0.016), (0.218, 0.2, 0.016)), height=0.032)                                  # shooter lane
-    props_lib.ball(p, CHROME, field(0.256, -0.5, 0.019), 0.019, n=6, rings=3)
+    """What every table has at the player's end: drain, flippers, slingshots, in-lanes and out-lanes, apron guides, shooter lane, ball.
+    The playfield left of the shooter lane is what the flippers are centred on, so a ball has a way past every part of it."""
+    plate(p, BLACK, [(MID - 0.055, -0.655), (MID + 0.055, -0.655), (MID + 0.075, -0.56), (MID - 0.075, -0.56)], -0.002, 0.003)     # the drain
+    for s, edge in ((-1, -0.308), (1, 0.214)):
+        def x(d, s=s):
+            return MID + s * d
+        rail(p, look["flipper"], ((x(0.13), -0.47, 0.03), (x(0.042), -0.535, 0.026)), width=0.036, height=0.024)
+        disc(p, look["sling"], field(x(0.13), -0.47, 0.03), 0.02, 0.045, n=6, axis="z")
+        plate(p, look["sling"], [(x(0.15), -0.375), (x(0.09), -0.36), (x(0.155), -0.23)], 0.0, 0.035)
+        rail(p, CHROME, ((x(0.212), -0.2, 0.02), (x(0.21), -0.39, 0.02), (x(0.13), -0.47, 0.02)))
+        rail(p, CHROME, ((edge, -0.56, 0.012), (x(0.07), -0.65, 0.012)))                       # the apron: rolls an out-lane ball to the drain
+    rail(p, DARK, ((0.218, -0.66, 0.016), (0.218, 0.2, 0.016)), height=0.032)                                  # shooter lane
+    props_lib.ball(p, CHROME, field(0.256, -0.5, 0.019), BALL, n=6, rings=3)
     disc(p, DARK, field(0.256, -0.62, 0.016), 0.014, 0.03, n=6, axis="z")
 
 
@@ -160,7 +166,7 @@ def _cabinet(p, look, side_art):
 
 def _backbox(p, look, layers):
     block(p, look["head"], (-0.364, 0.37, 1.1), (0.364, 0.6, 1.93), r=0.02, bev=0.012)
-    p.box(BLACK, (0, 0.4, 1.05), (0.5, 0.06, 0.14))
+    p.box(BLACK, (0, 0.406, 1.05), (0.5, 0.06, 0.14))
     frame(p, CHROME, rrect(-0.335, 0.335, 1.36, 1.9, 0.025, seg=1), rrect(-0.305, 0.305, 1.39, 1.87, 0.015, seg=1), "y", 0.352, 0.375, bev=0.004)
     p.box(look["glow"], (0, 0.366, 1.63), (0.614, 0.012, 0.484))
     pieces = [(k, colour, outline) for k, layer in enumerate(layers) for colour, outline in layer]
@@ -187,7 +193,7 @@ def _front(p, look):
     for y in (-0.715, -0.75):
         disc(p, DARK, (0.25, y, 0.85), 0.016, 0.008, n=6)
     disc(p, BLACK, (0.25, -0.784, 0.85), 0.027, 0.03, n=6)
-    disc(p, look["button"], (-0.23, -0.712, 0.85), 0.026, 0.02, n=6)
+    disc(p, look["button"], (-0.23, -0.699, 0.85), 0.026, 0.02, n=6)
     for x, y, z in ((-0.315, -0.63, 0.7), (0.315, -0.63, 0.7), (-0.315, 0.49, 0.8), (0.315, 0.49, 0.8)):
         foot = (x * 1.09, y - 0.03 if y < 0 else y + 0.05, 0.025)
         props_lib.rod(p, CHROME, foot, (x * 1.04, y, z), w=0.048)

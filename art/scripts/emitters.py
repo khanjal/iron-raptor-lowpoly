@@ -121,6 +121,9 @@ _STYLES = "Modern|Retro|Damaged|Classic|Smashed|Fallen|Torn|Tipped|Overturned"
 _TRAILING_STYLE = re.compile(r"_(" + _STYLES + r")$")
 _BROKEN = ("_Damaged_", "_Smashed_", "_Fallen_", "_Torn_", "_Tipped_", "_Overturned_")
 
+for _kind, _numbers in (("ArcadeUpright", (2, 3, 4, 5)), ("Pinball", (2, 3))):      # further machines of a kind, each with its own id
+    SPECS.update({f"{_kind}_{_n:02d}": SPECS[_kind] for _n in _numbers})
+
 
 def candidates(name):
     """Names to look up in SPECS, most specific first: GD_Radio_Retro_Retro_01 -> GD_Radio_Retro_Retro, Radio_Retro_Retro, GD_Radio_Retro,

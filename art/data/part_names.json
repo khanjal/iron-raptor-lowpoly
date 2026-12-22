@@ -155,8 +155,8 @@
  },
  "GI_Microwave_01": {
   "$main": "Body",
-  "metal_dark": "Inside and window frame",
-  "metal_galv": "Turntable and handle"
+  "metal_dark": "Inside, handle and buttons",
+  "metal_galv": "Turntable and control panel"
  },
  "GI_Washer_01": {
   "$main": "Body",
@@ -709,8 +709,8 @@
  },
  "GI_Toaster_01": {
   "$main": "Body",
-  "metal_dark": "Base plate",
-  "black": "Slots and lever"
+  "metal_dark": "End caps and dial",
+  "black": "Base, slots and lever"
  },
  "GI_Cooler_01": {
   "$main": "Body",
@@ -851,8 +851,8 @@
   "wood_dark": "Mantel"
  },
  "GH_WoodStove_01": {
-  "$main": "Stove body",
-  "black": "Door, legs and trim"
+  "$main": "Top, base and lining",
+  "black": "Stove body, door and legs"
  },
  "GH_Boiler_01": {
   "$main": "Casing",

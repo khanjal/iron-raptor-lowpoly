@@ -6,7 +6,7 @@ from math import cos, sin, tau
 import bpy  # first: outside Blender's own Python, bmesh only loads after it
 import bmesh
 
-from appliance_kit import (BLACK, CHROME, DARK, DOOR, WHITE, barrel, block, disc, facet, frame, inset, knuckles, legs, oval, pane, prop, ring,
+from appliance_kit import (hang, BLACK, CHROME, DARK, DOOR, WHITE, barrel, block, disc, facet, frame, inset, knuckles, legs, oval, pane, prop, ring,
                            rrect, shell, side_door, skin, slab, _pour)
 
 LINER = "paint_white"
@@ -114,7 +114,7 @@ def fridge_retro(a=0.0):
             _door_rack(p, f"DoorRack{k + 1}", DOOR, -0.25, 0.2, -0.37, z)
     _slots(p, (("Shelf1", (0, 0.045, 0.41), (0.6, 0.5, 0.27)), ("Shelf2", (0, 0.045, 0.71), (0.6, 0.5, 0.27)),
                ("Shelf3", (0, 0.045, 1.01), (0.6, 0.5, 0.22)), ("Freezer1", (0, 0.05, 1.28), (0.55, 0.42, 0.23))))
-    _crisper(p, 0.27, -0.24, 0.129, 0.25, (0.5, 0.48, 0.22))
+    _crisper(p, 0.22, -0.24, 0.129, 0.25, (0.4, 0.48, 0.22))
     return p
 
 
@@ -138,6 +138,24 @@ def _french_drawer(p):
             p.box(BLACK, (x, -0.407, 0.575), (0.03, 0.022, 0.022))
 
 
+def _french_door(p, role, side, x0, x1, dispenser):
+    """One of the pair of doors: hinge, slab, bar handle, two racks and, on the left door of one model, the dispenser."""
+    edge = x0 + 0.018 if side == "left" else x1 - 0.018
+    grip = x1 - 0.05 if side == "left" else x0 + 0.05
+    knuckles(p, DARK, "z", (edge, -0.38, 0), (0.674, 1.836), 0.018, (0, 1, 0), 0.02)
+    with side_door(p, role, side, edge, -0.38, 1.255, limit=100):
+        block(p, STEEL, (max(x0, edge) if side == "left" else x0, -0.398, 0.674), (x1 if side == "left" else edge, -0.362, 1.836), r=0.008)
+        barrel(p, STEEL, "z", (edge, -0.38, 0), 0.674, 1.836, 0.018)
+        block(p, BLACK, (grip - 0.015, -0.433, 0.85), (grip + 0.015, -0.415, 1.6), r=0.008)
+        for z in (0.89, 1.56):
+            p.box(BLACK, (grip, -0.406, z), (0.022, 0.022, 0.03))
+        if dispenser:
+            _dispenser(p)
+        rack_x = -0.36 if side == "left" else 0.09
+        for k, z in enumerate((0.95, 1.25)):
+            _door_rack(p, f"{role}Rack{k + 1}", role, rack_x, rack_x + 0.27, -0.362, z)
+
+
 def _french(name, dispenser=False):
     p = prop(name)
     for x in (-0.408, 0.408):                                                            # the freezer drawer's runners
@@ -147,24 +165,11 @@ def _french(name, dispenser=False):
     block(p, BLACK, (-0.42, -0.33, 0.0), (0.42, 0.33, 0.1), axis="z")
     _shelves(p, (0.928, 1.228, 1.528), 0.85, 0.565, 0.025)
     for role, side, x0, x1 in (("DoorL", "left", -0.45, -0.002), ("DoorR", "right", 0.002, 0.45)):
-        edge = x0 + 0.018 if side == "left" else x1 - 0.018
-        grip = x1 - 0.05 if side == "left" else x0 + 0.05
-        knuckles(p, DARK, "z", (edge, -0.38, 0), (0.674, 1.836), 0.018, (0, 1, 0), 0.02)
-        with side_door(p, role, side, edge, -0.38, 1.255, limit=100):
-            block(p, STEEL, (max(x0, edge) if side == "left" else x0, -0.398, 0.674), (x1 if side == "left" else edge, -0.362, 1.836), r=0.008)
-            barrel(p, STEEL, "z", (edge, -0.38, 0), 0.674, 1.836, 0.018)
-            block(p, BLACK, (grip - 0.015, -0.433, 0.85), (grip + 0.015, -0.415, 1.6), r=0.008)
-            for z in (0.89, 1.56):
-                p.box(BLACK, (grip, -0.406, z), (0.022, 0.022, 0.03))
-            if dispenser and side == "left":
-                _dispenser(p)
-            rack_x = -0.36 if side == "left" else 0.09
-            for k, z in enumerate((0.95, 1.25)):
-                _door_rack(p, f"{role}Rack{k + 1}", role, rack_x, rack_x + 0.27, -0.362, z)
+        _french_door(p, role, side, x0, x1, dispenser and side == "left")
     _french_drawer(p)
     _slots(p, (("Shelf1", (0, 0.045, 0.93), (0.8, 0.5, 0.27)), ("Shelf2", (0, 0.045, 1.23), (0.8, 0.5, 0.27)),
                ("Shelf3", (0, 0.045, 1.53), (0.8, 0.5, 0.27))))
-    _crisper(p, 0.4, -0.24, 0.668, 0.2, (0.76, 0.48, 0.19))
+    _crisper(p, 0.37, -0.24, 0.668, 0.2, (0.7, 0.48, 0.19))
     p.slot(DRAWER, (0, -0.03, 0.162), (0.76, 0.62, 0.39), part=DRAWER)
     if dispenser:
         p.slot("DispenserGlass", (-0.22, -0.457, 1.127), (0.12, 0.1, 0.16))
@@ -172,11 +177,15 @@ def _french(name, dispenser=False):
 
 
 def fridge_modern(a=0.0):
-    return _french("GI_Fridge_01")
+    p = _french("GI_Fridge_01")
+    hang(p, a)
+    return p
 
 
 def fridge_dispenser(a=0.0):
-    return _french("GI_Fridge_Dispenser_01", dispenser=True)
+    p = _french("GI_Fridge_Dispenser_01", dispenser=True)
+    hang(p, a)
+    return p
 
 
 # ===== Cooking ====================================================================================================
@@ -223,6 +232,7 @@ def stove(a=0.0):
     for side, x in (("L", -0.14), ("R", 0.14)):
         p.slot(f"Burner{side}", (x, -0.17, 0.928), (0.2, 0.2, 0.3))
         p.slot(f"BurnerBack{side}", (x, 0.11, 0.928), (0.2, 0.2, 0.3))
+    hang(p, a)
     return p
 
 
@@ -249,6 +259,7 @@ def microwave(a=0.0):
             p.box(DARK, (0.088, -0.233, z), (0.018, 0.016, 0.018))
         block(p, DARK, (0.077, -0.2425, 0.055), (0.099, -0.236, 0.26), r=0.006, bev=0.002)
     p.slot("Inside", (-0.067, -0.02, 0.041), (0.3, 0.28, 0.2))
+    hang(p, a)
     return p
 
 
@@ -296,6 +307,7 @@ def toaster(a=0.0):
         block(p, BLACK, (0.146, -0.075, 0.124), (0.154, 0.02, 0.146), r=0.006, bev=0.002, axis="x")
     for side, x in (("L", -0.058), ("R", 0.058)):
         p.slot(f"Slot{side}", (x, 0, 0.066), (0.03, 0.11, 0.12))
+    hang(p, a)
     return p
 
 
@@ -336,6 +348,7 @@ def counter_kitchen(a=0.0):
     for name, pos, size in (("Cabinet", (0.3, 0, 0.03), (0.5, 0.5, 0.37)), ("CabinetUpper", (0.3, 0, 0.43), (0.5, 0.5, 0.4)),
                             ("Top", (0, 0, 0.91), (1.1, 0.5, 0.4))):
         p.slot(name, pos, size)
+    hang(p, a)
     return p
 
 
@@ -354,23 +367,35 @@ def bread_box(a=0.0):
         skin(p, [ring("x", x, inset(profile, shrink)) for x, shrink in ((-0.194, 0.008), (-0.184, 0.0), (0.184, 0.0), (0.194, 0.008))], CREAM)
         disc(p, CHROME, (0, -0.127, 0.182), 0.016, 0.02, n=8)
     p.slot("Inside", (0, 0, 0.018), (0.35, 0.2, 0.13))
+    hang(p, a)
     return p
 
 
+def _sink_door(p, role, s):
+    """One of the two cupboard doors, hinged on its outer edge (s = -1 left, 1 right)."""
+    pivot = (0.586 * s, -0.316, 0)
+    knuckles(p, CHROME, "z", pivot, (0.09, 0.81), 0.014, (0, 1, 0), 0.016)
+    with p.part(role, pivot=(0.586 * s, -0.316, 0.45), axis="z", limit=105 * s):
+        barrel(p, TEAK, "z", pivot, 0.09, 0.81, 0.014)
+        block(p, TEAK, (min(0.003 * s, 0.586 * s), -0.33, 0.09), (max(0.003 * s, 0.586 * s), -0.302, 0.81), r=0.006)
+        p.box(OAK, (0.295 * s, -0.332, 0.45), (0.45, 0.006, 0.58))                                  # raised panel
+        disc(p, CHROME, (0.035 * s, -0.34, 0.7), 0.018, 0.022)
+
+
 def sink_kitchen():
-    """A sink unit: panelled doors, a steel bowl let into the worktop and a gooseneck tap."""
+    """A sink unit: two doors on an open cupboard, a steel bowl let into the worktop and a gooseneck tap."""
     p = prop("GH_Sink_Kitchen_01")
-    block(p, OAK, (-0.6, -0.3, 0.07), (0.6, 0.3, 0.83), r=0.008, axis="z")
+    shell(p, OAK, TEAK, rrect(-0.6, 0.6, 0.07, 0.7, 0.008), rrect(-0.585, 0.585, 0.09, 0.685, 0.006), -0.3, 0.3, 0.27, bev=0.006)
+    frame(p, OAK, rrect(-0.6, 0.6, -0.3, 0.3, 0.008, seg=1), rrect(-0.48, 0.08, -0.23, 0.23, 0.05, seg=1), "z", 0.83, 0.699, bev=0.001)   # round the bowl
     block(p, DARK, (-0.57, -0.26, 0.0), (0.57, 0.28, 0.08), r=0.008, axis="z")
     top = rrect(-0.62, 0.62, -0.32, 0.32, 0.015, seg=1)
     bowl = rrect(-0.45, 0.05, -0.2, 0.2, 0.05, seg=1)
     frame(p, "concrete", top, bowl, "z", 0.89, 0.83, bev=0.008)
-    skin(p, [ring("z", 0.831, inset(bowl, 0.02)), ring("z", 0.9, inset(bowl, -0.02)), ring("z", 0.9, inset(bowl, 0.012)), ring("z", 0.838, inset(bowl, 0.03))],
+    skin(p, [ring("z", 0.701, inset(bowl, 0.012)), ring("z", 0.9, inset(bowl, -0.02)), ring("z", 0.9, inset(bowl, 0.012)), ring("z", 0.72, inset(bowl, 0.03))],
          [STEEL, STEEL, STEEL, DARK, DARK])                                                               # an open bowl with a floor
-    for x0, x1, knob in ((-0.585, -0.003, -0.07), (0.003, 0.585, 0.07)):
-        frame(p, TEAK, rrect(x0, x1, 0.09, 0.81, 0.012, seg=1), rrect(x0 + 0.07, x1 - 0.07, 0.16, 0.74, 0.01, seg=1), "y", -0.322, -0.298)
-        p.box(TEAK, ((x0 + x1) / 2, -0.303, 0.45), (x1 - x0 - 0.12, 0.012, 0.6))
-        disc(p, CHROME, (knob, -0.323, 0.7), 0.018, 0.014)
+    for role, side in (("DoorL", -1), ("DoorR", 1)):
+        _sink_door(p, role, side)
+    p.slot("Cabinet", (0.0, 0.0, 0.092), (1.0, 0.46, 0.55))
     for k in range(4):
         p.box(STEEL, (0.18 + 0.1 * k, 0.0, 0.892), (0.035, 0.36, 0.008))                                # drainer ribs
     disc(p, STEEL, (-0.2, 0.25, 0.91), 0.035, 0.05, n=8, axis="z")
@@ -378,8 +403,8 @@ def sink_kitchen():
     block(p, STEEL, (-0.216, 0.08, 1.085), (-0.184, 0.266, 1.12), r=0.01)
     disc(p, STEEL, (-0.2, 0.095, 1.065), 0.013, 0.05, n=6, axis="z")
     p.box(STEEL, (-0.13, 0.25, 0.93), (0.11, 0.022, 0.018))                                             # lever
-    disc(p, CHROME, (-0.2, 0.0, 0.8395), 0.03, 0.006, axis="z")
-    p.slot("Plug", (-0.2, 0.0, 0.84), (0.06, 0.06, 0.02))
+    disc(p, CHROME, (-0.2, 0.0, 0.7215), 0.03, 0.006, axis="z")
+    p.slot("Plug", (-0.2, 0.0, 0.722), (0.06, 0.06, 0.02))
     return p
 
 
@@ -440,7 +465,8 @@ def washer(a=0.0):
     p.box(DARK, (0.075, -0.381, 0.795), (0.012, 0.008, 0.04))
     p.box(BLACK, (0.21, -0.342, 0.778), (0.11, 0.008, 0.065))                                           # display
     _porthole(p, 1)
-    p.slot("Drum", (0, -0.04, 0.268), (0.27, 0.4, 0.25))
+    p.slot("Drum", (0, -0.04, 0.25), (0.2, 0.4, 0.26))
+    hang(p, a)
     return p
 
 
@@ -457,5 +483,6 @@ def dryer(a=0.0):
     for x in (-0.14, -0.07, 0.0, 0.07, 0.14):
         p.box(CHROME, (x, -0.344, 0.095), (0.022, 0.006, 0.05))                                         # lint grille
     _porthole(p, -1)
-    p.slot("Drum", (0, -0.04, 0.268), (0.27, 0.4, 0.25))
+    p.slot("Drum", (0, -0.04, 0.25), (0.2, 0.4, 0.26))
+    hang(p, a)
     return p

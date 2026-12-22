@@ -2902,7 +2902,7 @@
       -0.113
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -2956,7 +2956,7 @@
       0.3
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": -0.0
     },
     "Drawer2": {
      "kind": "slide",
@@ -2971,7 +2971,7 @@
       0.3
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": -0.0
     },
     "Drawer3": {
      "kind": "slide",
@@ -2986,7 +2986,7 @@
       0.3
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": -0.0
     },
     "Door": {
      "kind": "hinge",
@@ -3257,7 +3257,7 @@
       0.38
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": -0.0
     },
     "DoorR": {
      "kind": "hinge",
@@ -3287,7 +3287,7 @@
       0.36
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": -0.0
     },
     "Crisper": {
      "kind": "slide",
@@ -3369,7 +3369,7 @@
       0.38
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": -0.0
     },
     "DoorR": {
      "kind": "hinge",
@@ -3399,7 +3399,7 @@
       0.36
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": -0.0
     },
     "Crisper": {
      "kind": "slide",
@@ -3554,7 +3554,7 @@
       0.2163
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -3568,12 +3568,12 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "Inside and window frame",
+     "part": "Inside, handle and buttons",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Turntable and handle",
+     "part": "Turntable and control panel",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -3692,7 +3692,7 @@
       -0.0
      ],
      "limit": -0.05,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -3706,12 +3706,12 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Base plate",
+     "part": "End caps and dial",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Slots and lever",
+     "part": "Base, slots and lever",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -3814,7 +3814,7 @@
       0.345
      ],
      "limit": -0.115,
-     "rest": 0.0
+     "rest": -0.0
     },
     "Door": {
      "kind": "hinge",
@@ -3829,7 +3829,7 @@
       0.3565
      ],
      "limit": -110,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -3983,7 +3983,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 584,
+   "triangles": 676,
    "size": [
     0.42,
     0.292,
@@ -4041,6 +4041,11 @@
      "part": "Tray and top cover",
      "swatch": 129,
      "hex": "#B8BBBE"
+    },
+    {
+     "part": "Glass",
+     "swatch": 41,
+     "hex": "#9FC8D8"
     },
     {
      "part": "Printed sheet",
@@ -4189,9 +4194,9 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1782,
+   "triangles": 1754,
    "size": [
-    2.36,
+    2.261,
     1.4,
     1.25
    ],
@@ -4237,7 +4242,7 @@
      ],
      "pivot": [
       0.28,
-      0.8,
+      0.799,
       0.2
      ],
      "limit": 0.3,
@@ -4390,6 +4395,211 @@
    ]
   },
   {
+   "id": "GH_ArcadeUpright_02",
+   "name": "Fighting game cabinet",
+   "type": "appliances/service/arcade-cabinet",
+   "tags": [
+    "arcade",
+    "cabinet",
+    "fighter",
+    "game",
+    "indoor",
+    "new",
+    "player",
+    "retro",
+    "two"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1472,
+   "size": [
+    0.875,
+    1.74,
+    0.89
+   ],
+   "glb": "models/GH_ArcadeUpright_02.glb",
+   "thumb": "thumbs/GH_ArcadeUpright_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeUpright_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Side panels",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Control panel and bezel",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GH_ArcadeUpright_03",
+   "name": "Light gun cabinet",
+   "type": "appliances/service/arcade-cabinet",
+   "tags": [
+    "arcade",
+    "cabinet",
+    "game",
+    "gun",
+    "indoor",
+    "light",
+    "new",
+    "retro",
+    "shooter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1244,
+   "size": [
+    0.762,
+    1.86,
+    0.82
+   ],
+   "glb": "models/GH_ArcadeUpright_03.glb",
+   "thumb": "thumbs/GH_ArcadeUpright_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeUpright_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Side panels",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bezel and control panel",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Orange art",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ]
+  },
+  {
+   "id": "GH_ArcadeUpright_04",
+   "name": "Trackball arcade cabinet",
+   "type": "appliances/service/arcade-cabinet",
+   "tags": [
+    "arcade",
+    "cabinet",
+    "game",
+    "indoor",
+    "new",
+    "retro",
+    "spinner",
+    "trackball"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1112,
+   "size": [
+    0.656,
+    1.66,
+    0.88
+   ],
+   "glb": "models/GH_ArcadeUpright_04.glb",
+   "thumb": "thumbs/GH_ArcadeUpright_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeUpright_04.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Side panels",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Blue art",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Bezel and control panel",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GH_ArcadeUpright_05",
+   "name": "Cabaret arcade cabinet",
+   "type": "appliances/service/arcade-cabinet",
+   "tags": [
+    "arcade",
+    "cabaret",
+    "cabinet",
+    "game",
+    "indoor",
+    "new",
+    "retro",
+    "small"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 800,
+   "size": [
+    0.55,
+    1.45,
+    0.61
+   ],
+   "glb": "models/GH_ArcadeUpright_05.glb",
+   "thumb": "thumbs/GH_ArcadeUpright_05.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeUpright_05.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Wood sides",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Orange art and panel",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Bezel and coin door",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
    "id": "GH_ArcadeRacer_01",
    "name": "Racing arcade cabinet",
    "type": "appliances/service/arcade-racer",
@@ -4448,207 +4658,6 @@
    ]
   },
   {
-   "id": "GH_ArcadeUpright_02",
-   "name": "Fighting game cabinet",
-   "type": "appliances/service/arcade-upright",
-   "tags": [
-    "arcade",
-    "cabinet",
-    "fighter",
-    "game",
-    "indoor",
-    "new",
-    "player",
-    "retro",
-    "two"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 1472,
-   "size": [
-    0.875,
-    1.74,
-    0.89
-   ],
-   "glb": "models/GH_ArcadeUpright_02.glb",
-   "thumb": "thumbs/GH_ArcadeUpright_02.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "interactions": "models/GH_ArcadeUpright_02.interactions.json",
-   "paintable": [
-    {
-     "part": "Side panels",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
-     "part": "Cabinet",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Control panel and bezel",
-     "swatch": 3,
-     "hex": "#4A525A"
-    }
-   ]
-  },
-  {
-   "id": "GH_ArcadeUpright_03",
-   "name": "Light gun cabinet",
-   "type": "appliances/service/arcade-upright",
-   "tags": [
-    "arcade",
-    "cabinet",
-    "game",
-    "gun",
-    "indoor",
-    "light",
-    "new",
-    "retro",
-    "shooter"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 1220,
-   "size": [
-    0.762,
-    1.86,
-    0.79
-   ],
-   "glb": "models/GH_ArcadeUpright_03.glb",
-   "thumb": "thumbs/GH_ArcadeUpright_03.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "interactions": "models/GH_ArcadeUpright_03.interactions.json",
-   "paintable": [
-    {
-     "part": "Side panels",
-     "swatch": 39,
-     "hex": "#3F7D3A"
-    },
-    {
-     "part": "Cabinet",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Bezel and control panel",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Orange art",
-     "swatch": 4,
-     "hex": "#9A5A3A"
-    }
-   ]
-  },
-  {
-   "id": "GH_ArcadeUpright_04",
-   "name": "Trackball arcade cabinet",
-   "type": "appliances/service/arcade-upright",
-   "tags": [
-    "arcade",
-    "cabinet",
-    "game",
-    "indoor",
-    "new",
-    "retro",
-    "spinner",
-    "trackball"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 1108,
-   "size": [
-    0.656,
-    1.66,
-    0.88
-   ],
-   "glb": "models/GH_ArcadeUpright_04.glb",
-   "thumb": "thumbs/GH_ArcadeUpright_04.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "interactions": "models/GH_ArcadeUpright_04.interactions.json",
-   "paintable": [
-    {
-     "part": "Side panels",
-     "swatch": 66,
-     "hex": "#D9A0A8"
-    },
-    {
-     "part": "Cabinet",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Blue art",
-     "swatch": 103,
-     "hex": "#2F6F9F"
-    },
-    {
-     "part": "Bezel and control panel",
-     "swatch": 3,
-     "hex": "#4A525A"
-    }
-   ]
-  },
-  {
-   "id": "GH_ArcadeUpright_05",
-   "name": "Cabaret arcade cabinet",
-   "type": "appliances/service/arcade-upright",
-   "tags": [
-    "arcade",
-    "cabaret",
-    "cabinet",
-    "game",
-    "indoor",
-    "new",
-    "retro",
-    "small"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 798,
-   "size": [
-    0.55,
-    1.45,
-    0.61
-   ],
-   "glb": "models/GH_ArcadeUpright_05.glb",
-   "thumb": "thumbs/GH_ArcadeUpright_05.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "interactions": "models/GH_ArcadeUpright_05.interactions.json",
-   "paintable": [
-    {
-     "part": "Wood sides",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Cabinet",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Orange art and panel",
-     "swatch": 4,
-     "hex": "#9A5A3A"
-    },
-    {
-     "part": "Bezel and coin door",
-     "swatch": 3,
-     "hex": "#4A525A"
-    }
-   ]
-  },
-  {
    "id": "GH_ClawMachine_01",
    "name": "Claw machine",
    "type": "appliances/service/claw-machine",
@@ -4664,7 +4673,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2486,
+   "triangles": 2474,
    "size": [
     0.82,
     1.9,
@@ -4688,6 +4697,21 @@
      "limit": -60,
      "rest": 0.0
     },
+    "Carriage": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.22,
+      1.561,
+      0.27
+     ],
+     "limit": 0.53,
+     "rest": 0.0
+    },
     "Trolley": {
      "kind": "slide",
      "axis": [
@@ -4696,11 +4720,11 @@
       0
      ],
      "pivot": [
-      0.05,
+      -0.22,
       1.578,
-      -0.05
+      0.27
      ],
-     "limit": 0.22,
+     "limit": 0.48,
      "rest": 0.0
     },
     "Claw": {
@@ -4711,11 +4735,71 @@
       0
      ],
      "pivot": [
-      0.05,
+      -0.22,
       1.45,
-      -0.05
+      0.27
      ],
-     "limit": -0.12,
+     "limit": -0.3,
+     "rest": 0.0
+    },
+    "Prong1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.178,
+      1.35,
+      0.27
+     ],
+     "limit": -30,
+     "rest": 0.0
+    },
+    "Prong2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.22,
+      1.35,
+      0.228
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Prong3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.262,
+      1.35,
+      0.27
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Prong4": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.22,
+      1.35,
+      0.312
+     ],
+     "limit": -30,
      "rest": 0.0
     }
    },
@@ -4860,7 +4944,7 @@
       -0.187
      ],
      "limit": -110,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -4948,7 +5032,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1990,
+   "triangles": 2014,
    "size": [
     0.736,
     1.93,
@@ -5005,7 +5089,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1982,
+   "triangles": 2006,
    "size": [
     0.736,
     1.93,
@@ -5017,6 +5101,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GH_Pinball_02.interactions.json",
+   "lights": 1,
    "paintable": [
     {
      "part": "Cabinet",
@@ -5061,7 +5146,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1994,
+   "triangles": 2018,
    "size": [
     0.736,
     1.93,
@@ -5073,6 +5158,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GH_Pinball_03.interactions.json",
+   "lights": 1,
    "paintable": [
     {
      "part": "Cabinet",
@@ -5117,7 +5203,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1550,
+   "triangles": 1742,
    "size": [
     0.78,
     2.1,
@@ -5193,7 +5279,7 @@
       0.4155
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": -0.0
     },
     "Flap": {
      "kind": "hinge",
@@ -5208,7 +5294,7 @@
       0.4145
      ],
      "limit": -60,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -10100,7 +10186,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1036,
+   "triangles": 1116,
    "size": [
     2.04,
     1.3,
@@ -10123,14 +10209,14 @@
      "hex": "#8A8D91"
     },
     {
-     "part": "Feet and sink",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
      "part": "Fittings",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Feet and sink",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -11503,16 +11589,47 @@
     "sink"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 716,
+   "interactive": true,
+   "triangles": 1148,
    "size": [
     1.24,
     1.12,
-    0.65
+    0.671
    ],
    "glb": "models/GH_Sink_Kitchen_01.glb",
    "thumb": "thumbs/GH_Sink_Kitchen_01.png",
-   "parts": {},
+   "parts": {
+    "DoorL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.586,
+      0.45,
+      0.316
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.586,
+      0.45,
+      0.316
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_Sink_Kitchen_01.interactions.json",
@@ -11624,7 +11741,7 @@
       -0.453
      ],
      "limit": -115,
-     "rest": 0.0
+     "rest": -0.0
     },
     "LidR": {
      "kind": "hinge",
@@ -11639,7 +11756,7 @@
       -0.453
      ],
      "limit": -115,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -11787,7 +11904,7 @@
       -0.284
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -11964,7 +12081,7 @@
       0.058
      ],
      "limit": -110,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -12005,11 +12122,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 668,
+   "triangles": 716,
    "size": [
     0.988,
-    0.63,
-    0.1
+    0.68,
+    0.13
    ],
    "glb": "models/GH_Radiator_01.glb",
    "thumb": "thumbs/GH_Radiator_01.png",
@@ -12288,12 +12405,12 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Stove body",
+     "part": "Top, base and lining",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Door, legs and trim",
+     "part": "Stove body, door and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }

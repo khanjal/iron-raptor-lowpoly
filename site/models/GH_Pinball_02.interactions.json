@@ -17,5 +17,37 @@
    ],
    "part": null
   }
- }
+ },
+ "emitters": {
+  "Light_Backglass": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.2503,
+    1.6405
+   ],
+   "colour": "warm",
+   "range": 3,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Attract": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    -0.0995,
+    1.158
+   ],
+   "event": "pinball",
+   "loop": true,
+   "loudness": 0.5,
+   "when": "on"
+  }
+ },
+ "traits": [
+  "noisy",
+  "power"
+ ]
 }

@@ -139,6 +139,9 @@ def shower():
     disc(p, CHROME, (-0.2, 0.39, 1.1), 0.05, 0.035, axis="y")                                           # valve
     p.box(CHROME, (-0.2, 0.365, 1.1), (0.018, 0.02, 0.085))
     disc(p, CHROME, (0, 0, 0.052), 0.04, 0.008, axis="z")                                               # drain
+    p.emit("sound", "Water", pos=(-0.2, 0.19, 1.8), event="shower", loop=True, loudness=0.3, when="on")
+    p.emit("switch", "Tap", pos=(-0.2, 0.35, 1.1), controls=["Water"], action="toggle", by=["human", "alien"])
+    p.trait("noisy")
     return p
 
 
@@ -272,6 +275,9 @@ def radiator():
     for z in (0.13, 0.6):
         disc(p, WHITE, (0, 0, z), 0.022, 0.96, n=6, axis="x")
     disc(p, CHROME, (0.493, 0, 0.13), 0.028, 0.016, axis="x")                                           # valve
+    for x in (-0.35, 0.35):                                                                             # feet
+        p.box(WHITE, (x, 0, 0.031), (0.05, 0.06, 0.062))
+        p.box(WHITE, (x, 0, 0.006), (0.06, 0.13, 0.012))
     return p
 
 

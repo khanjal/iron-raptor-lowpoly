@@ -179,6 +179,13 @@ def side_door(p, role, side, x, y_mid, z, limit=105):
     return p.part(role, pivot=(x, y_mid, z), axis="z", limit=limit if side == "right" else -limit)
 
 
+def hang(p, a):
+    """The Damaged pose (a = 1): every door, lid and drawer hangs partly open, a different amount for each, the same every run. Inside parts stay put."""
+    for role, group in p.groups.items():
+        if role not in ("Crisper", "Rack"):
+            group["rest"] = group["limit"] * a * (0.1 + 0.05 * (sum(ord(c) for c in role) % 4))
+
+
 def barrel(p, colour, axis, pivot, lo, hi, radius):
     """The rounded hinge edge of a door or lid (call inside its part): a rod on the pivot line from lo to hi along `axis`. A slab as thick
     as the rod that ends on the pivot then keeps the same gap to the body at every angle."""

@@ -12,7 +12,7 @@
     0.7383
    ],
    "limit": -0.4,
-   "rest": 0.0
+   "rest": -0.0
   },
   "Drawer2": {
    "kind": "slide",
@@ -23,7 +23,7 @@
     0.45
    ],
    "limit": -0.4,
-   "rest": 0.0
+   "rest": -0.0
   },
   "Drawer3": {
    "kind": "slide",
@@ -34,7 +34,7 @@
     0.1617
    ],
    "limit": -0.4,
-   "rest": 0.0
+   "rest": -0.0
   },
   "Door": {
    "kind": "hinge",

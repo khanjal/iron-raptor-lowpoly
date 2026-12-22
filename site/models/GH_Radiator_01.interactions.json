@@ -10,7 +10,7 @@
    "position": [
     0.007,
     0.0,
-    0.365
+    0.34
    ],
    "event": "radiator_tick",
    "loop": false,

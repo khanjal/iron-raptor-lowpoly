@@ -322,8 +322,9 @@ def check_part_nodes(a, doc, err):
             continue
         pos = list(n.get("translation", [0, 0, 0]))
         above = parents.get(index[role])
-        if above is not None and above.get("name") in a["parts"]:           # a part that rides on another: its node is relative to that one
+        while above is not None and above.get("name") in a["parts"]:        # a part that rides on others: its node is relative to them
             pos = [pos[i] + above.get("translation", [0, 0, 0])[i] for i in range(3)]
+            above = parents.get(index[above.get("name")])
         if p.get("kind") == "slide":
             pos = [pos[i] - p["axis"][i] * p.get("rest", 0) for i in range(3)]   # the node is already `rest` along its axis
         if any(abs(pos[i] - p["pivot"][i]) > 1e-3 for i in range(3)):

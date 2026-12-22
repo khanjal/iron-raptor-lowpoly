@@ -8,9 +8,9 @@
   "Sound_Water": {
    "kind": "sound",
    "position": [
-    -0.005,
-    0.0495,
-    1.6
+    -0.2,
+    0.19,
+    1.8
    ],
    "event": "shower",
    "loop": true,
@@ -20,9 +20,9 @@
   "Switch_Tap": {
    "kind": "switch",
    "position": [
-    -0.005,
-    0.4619,
-    1.0
+    -0.2,
+    0.35,
+    1.1
    ],
    "controls": [
     "Water"

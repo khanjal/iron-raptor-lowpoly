@@ -3,7 +3,7 @@ wires from (see props_farm.py). Parts and sizes are in docs/assets/briefs/applia
 
 from math import cos, radians, sin
 
-from appliance_kit import BLACK, CHROME, DARK, barrel, block, disc, frame, inset, knuckles, oval, prop, ring, rrect, skin
+from appliance_kit import hang, BLACK, CHROME, DARK, barrel, block, disc, frame, inset, knuckles, oval, prop, ring, rrect, skin
 import props_lib
 
 GREEN = "tractor_green"
@@ -43,6 +43,7 @@ def dumpster(a=0.0):
                 p.box(BLACK, (x, y, 1.071), (0.72, 0.09, 0.018))
             p.box(DARK, (x, -0.455, 1.07), (0.2, 0.03, 0.02))
     p.slot("Inside", (0, 0, 0.19), (1.6, 0.8, 0.7))
+    hang(p, a)
     return p
 
 
@@ -66,6 +67,7 @@ def trash_can(a=0.0):
             p.box(DARK, (x, 0, 0.642), (0.016, 0.03, 0.016))
         p.box(DARK, (0, 0, 0.652), (0.12, 0.034, 0.012))
     p.slot("Inside", (0, 0, 0.04), (0.38, 0.38, 0.5))
+    hang(p, a)
     return p
 
 

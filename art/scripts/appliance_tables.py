@@ -28,9 +28,9 @@ def _marking(p, colour, x0, y0, x1, y1, z=0.7995):
     facet(p, colour, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], (0, 0, 1))
 
 
-def _circle(p, colour, cx, cy, r, z, width=0.022, n=16):
+def _circle(p, colour, cx, cy, r, z, width=0.022, n=16, arc=(0.0, 2 * pi)):
     for k in range(n):
-        a, b = 2 * pi * k / n, 2 * pi * (k + 1) / n
+        a, b = arc[0] + (arc[1] - arc[0]) * k / n, arc[0] + (arc[1] - arc[0]) * (k + 1) / n
         pts = [(cx + radius * cos(t), cy + radius * sin(t), z) for radius, t in ((r, a), (r, b), (r - width, b), (r - width, a))]
         facet(p, colour, pts, (0, 0, 1))
 
@@ -41,7 +41,7 @@ def _surface(p):
     _circle(p, RED, 0.0, 0.0, 0.18, 0.7992)
     for s in (-1, 1):
         _marking(p, BLUE, s * 0.45 - 0.012, -0.5, s * 0.45 + 0.012, 0.5)
-        _circle(p, BLUE, s * 0.96, 0.0, 0.22, 0.799, n=14)
+        _circle(p, BLUE, s * 1.008, 0.0, 0.22, 0.799, n=7, arc=(s * pi / 2, s * pi / 2 + pi))        # the goal crease
     for i in range(12):
         for j in range(5):
             x, y = -0.9 + 0.164 * i, -0.38 + 0.19 * j
@@ -55,7 +55,7 @@ def _rails(p):
         for t in (-1, 1):
             block(p, BLUE, (s * 1.01, t * 0.17, 0.761), (s * 1.119, t * 0.511, 0.854), r=0.02, bev=0.008)
         block(p, BLACK, (s * 1.02, -0.17, 0.7), (s * 1.09, 0.17, 0.77), r=0.008)
-        p.box(CHROME, (s * 1.112, 0, 0.828), (0.02, 0.35, 0.03))
+        p.box(CHROME, (s * 1.112, 0, 0.848), (0.02, 0.35, 0.018))
 
 
 def _mallet(p, role, x, y, colour):
@@ -91,11 +91,11 @@ def air_hockey():
             disc(p, CHROME, (s * 0.93, t * 0.45, 0.03), 0.05, 0.06, n=8, axis="z")
     _mallet(p, "MalletL", -0.72, -0.1, RED)
     _mallet(p, "MalletR", 0.72, 0.14, GREEN)
-    with p.part("Puck", (0.28, -0.2, 0.8), "slide", "x", 0.3):
-        disc(p, ORANGE, (0.28, -0.2, 0.8105), 0.042, 0.02, n=12, axis="z")
+    with p.part("Puck", (0.28, -0.2, 0.799), "slide", "x", 0.3):
+        disc(p, ORANGE, (0.28, -0.2, 0.804), 0.042, 0.007, n=12, axis="z")
     _scoreboard(p)
     coin(p, 0.7, -0.578, 0.63)
-    p.slot("Puck", (0.0, 0.0, 0.81), (0.09, 0.09, 0.03))
+    p.slot("Puck", (0.0, 0.0, 0.799), (0.09, 0.09, 0.03))
     for k, s in enumerate((-1, 1)):
         p.slot(f"Player_{k + 1}", (s * 1.4, 0.0, 0.0), (0.4, 0.5, 1.7))
     return p
@@ -111,12 +111,15 @@ def _bear(p, x, y, z, colour):
     p.box(BLACK, (x, y - 0.06, z + 0.085), (0.016, 0.006, 0.014))
 
 
+HOME = (-0.22, -0.27)            # the claw's resting place, over the chute
+
+
 def _prizes(p):
     """A loose pile on the chamber floor, clear of the chute in the front left corner."""
-    for x, y, z, colour in ((0.2, 0.24, 0.962, ORANGE), (-0.2, 0.22, 0.962, PURPLE), (0.22, -0.12, 0.962, "wood_light"), (0.02, 0.08, 0.962, CYAN)):
+    for x, y, z, colour in ((0.2, 0.24, 0.947, ORANGE), (-0.2, 0.22, 0.947, PURPLE), (0.22, -0.12, 0.947, "wood_light"), (0.02, 0.08, 0.947, CYAN)):
         _bear(p, x, y, z, colour)
-    for x, y, z, colour in ((0.0, 0.25, 0.955, RED), (-0.24, 0.07, 0.955, YELLOW), (0.14, 0.09, 0.955, GREEN), (-0.1, 0.09, 0.955, BLUE),
-                            (0.08, -0.22, 0.955, YELLOW), (0.26, -0.27, 0.955, RED),
+    for x, y, z, colour in ((0.0, 0.25, 0.95, RED), (-0.24, 0.07, 0.95, YELLOW), (0.14, 0.09, 0.95, GREEN), (-0.1, 0.09, 0.95, BLUE),
+                            (0.08, -0.22, 0.95, YELLOW), (0.26, -0.27, 0.95, RED),
                             (0.12, 0.2, 1.04, RED), (-0.11, 0.2, 1.04, GREEN)):
         props_lib.ball(p, colour, (x, y, z), 0.065, n=6, rings=2)
     for x, y, z, colour, turn in ((-0.02, -0.08, 0.93, ORANGE, 30), (-0.13, -0.02, 0.93, WHITE, 60), (0.17, -0.2, 1.02, CYAN, 15)):
@@ -126,21 +129,36 @@ def _prizes(p):
         skin(p, [ring("y", y - 0.018, outline), ring("y", y + 0.018, outline)], colour)
 
 
+def _prong(p, k, hx, hy):
+    """One of the claw's four prongs, hinged in a cheek on the hub; opening swings its tip outward."""
+    out_x, out_y, axis, turn = (((1, 0, "y", -30), (0, 1, "x", 30), (-1, 0, "y", 30), (0, -1, "x", -30)))[k]
+    def at(r, z, side=0.0):
+        return (hx + out_x * r - out_y * side, hy + out_y * r + out_x * side, z)
+    pivot = at(0.042, 1.35)
+    p.box(CHROME, at(0.0365, 1.35, 0.0115 if out_x else 0.009), (0.023 if out_x else 0.004, 0.004 if out_x else 0.023, 0.014))      # the hub's half of the hinge
+    with p.part(f"Prong{k + 1}", pivot, "hinge", axis, turn, on="Claw"):
+        for a, b in (((0.042, 1.35), (0.085, 1.30)), ((0.085, 1.30), (0.055, 1.25))):
+            props_lib.rod(p, CHROME, at(*a), at(*b), w=0.012)
+
+
 def _claw(p):
-    """Two rails, the trolley that rides along them and, hung from it, the cable and three prongs that drop. The cable's top stays up in the hollow header."""
+    """A gantry: the carriage runs front to back on two side rails, the trolley runs across on the carriage, and from it hang the cable and
+    the claw. Home is over the chute; the cable's top stays up in the hollow header."""
+    hx, hy = HOME
     for s in (-1, 1):
-        props_lib.rod(p, CHROME, (s * 0.355, -0.385, 1.56), (s * 0.355, 0.385, 1.56), w=0.016)
-        props_lib.rod(p, CHROME, (-0.36, 0.05 + s * 0.028, 1.56), (0.36, 0.05 + s * 0.028, 1.56), w=0.016)
-    with p.part("Trolley", (0.05, 0.05, 1.578), "slide", "x", 0.22):
-        frame(p, RED, rrect(-0.01, 0.11, -0.005, 0.105, 0.015, seg=1), rrect(0.033, 0.067, 0.033, 0.067, 0.008, seg=1), "z", 0.0 + 1.586, 1.5695, bev=0.004)
-    with p.part("Claw", (0.05, 0.05, 1.45), "slide", "z", -0.12, on="Trolley"):
-        disc(p, BLACK, (0.05, 0.05, 1.575), 0.009, 0.31, n=6, axis="z")
-        disc(p, CHROME, (0.05, 0.05, 1.4), 0.038, 0.06, n=8, axis="z")
-        for k in range(3):
-            a = -pi / 2 + 2 * pi * k / 3
-            pts = [(0.05 + r * cos(a), 0.05 + r * sin(a), z) for r, z in ((0.025, 1.39), (0.09, 1.34), (0.055, 1.28))]
-            for u, v in zip(pts, pts[1:]):
-                props_lib.rod(p, CHROME, u, v, w=0.018)
+        props_lib.rod(p, CHROME, (s * 0.355, -0.39, 1.545), (s * 0.355, 0.39, 1.545), w=0.016)
+    with p.part("Carriage", (hx, hy, 1.561), "slide", "y", 0.53):
+        for s in (-1, 1):
+            p.box(RED, (s * 0.355, hy, 1.5615), (0.03, 0.08, 0.016))
+            props_lib.rod(p, CHROME, (-0.342, hy + s * 0.028, 1.561), (0.342, hy + s * 0.028, 1.561), w=0.016)
+    with p.part("Trolley", (hx, hy, 1.578), "slide", "x", 0.48, on="Carriage"):
+        hole = rrect(hx - 0.017, hx + 0.017, hy - 0.017, hy + 0.017, 0.008, seg=1)
+        frame(p, RED, rrect(hx - 0.06, hx + 0.06, hy - 0.055, hy + 0.055, 0.015, seg=1), hole, "z", 1.586, 1.5695, bev=0.004)
+    with p.part("Claw", (hx, hy, 1.45), "slide", "z", -0.3, on="Trolley"):
+        disc(p, BLACK, (hx, hy, 1.622), 0.007, 0.5, n=6, axis="z")
+        disc(p, CHROME, (hx, hy, 1.363), 0.0295, 0.05, n=8, axis="z")
+        for k in range(4):
+            _prong(p, k, hx, hy)
 
 
 def _claw_base(p):
@@ -181,13 +199,13 @@ def _claw_top(p):
         p.box(PURPLE, (0.0, s * 0.445, 1.745), (0.82, 0.03, 0.31))
     p.box(PURPLE, (0.0, 0.0, 1.888), (0.76, 0.86, 0.024))
     block(p, AMBER, (-0.34, -0.475, 1.65), (0.34, -0.455, 1.85), r=0.03)
-    for k, colour in enumerate((RED, BLUE, GREEN, BLUE, RED)):
-        outline = star(-0.24 + 0.12 * k, 1.75, 0.055, 0.025)
+    for k, colour in enumerate((RED, BLUE)):
+        outline = star(-0.14 + 0.28 * k, 1.75, 0.055, 0.025)
         skin(p, [ring("y", -0.482, outline), ring("y", -0.473, outline)], colour)
 
 
 def claw_machine():
-    """A glass box of prizes under a lit header: a three-prong claw on a gantry, a chute with a flap, a joystick panel."""
+    """A glass box of prizes under a lit header: a four-prong claw on a gantry, a chute with a flap, a joystick panel."""
     p = prop("GH_ClawMachine_01")
     _claw_base(p)
     _flap(p)
@@ -222,12 +240,12 @@ def _hole(p, u, v, r, colour, n=10):
 def _targets(p):
     board = [(-0.25, 0.0), (0.25, 0.0), (0.25, 0.84), (-0.25, 0.84)]
     skin(p, [[_target_point(u, v, h) for u, v in board] for h in (-0.03, 0.0)], BLUE)
-    for r, v, colour in ((0.21, 0.29, WHITE), (0.135, 0.33, RED), (0.065, 0.37, YELLOW)):
+    for r, v, colour in ((0.225, 0.29, WHITE), (0.148, 0.33, RED), (0.075, 0.37, YELLOW)):       # holes 11.5 cm for a 7.5 cm ball
         _hole(p, 0.0, v, r, colour)
-        facet(p, BLACK, [_target_point(0.04 * cos(2 * pi * k / 8), 0.37 + 0.04 * sin(2 * pi * k / 8), 0.002) for k in range(8)], (0, -1, 1))
+        facet(p, BLACK, [_target_point(0.055 * cos(2 * pi * k / 8), 0.37 + 0.055 * sin(2 * pi * k / 8), 0.002) for k in range(8)], (0, -1, 1))
     for s in (-1, 1):
-        _hole(p, s * 0.16, 0.7, 0.066, GREEN, n=8)
-        facet(p, BLACK, [_target_point(s * 0.16 + 0.043 * cos(2 * pi * k / 8), 0.7 + 0.043 * sin(2 * pi * k / 8), 0.002) for k in range(8)], (0, -1, 1))
+        _hole(p, s * 0.163, 0.7, 0.078, GREEN, n=8)
+        facet(p, BLACK, [_target_point(s * 0.163 + 0.055 * cos(2 * pi * k / 8), 0.7 + 0.055 * sin(2 * pi * k / 8), 0.002) for k in range(8)], (0, -1, 1))
 
 
 def _lane(p):
@@ -242,9 +260,9 @@ def _lane(p):
     skin(p, [ring("x", x, [(-1.45, 0.69), (0.3, 0.81), (0.3, 0.775), (-1.45, 0.655)]) for x in (0.17, 0.185)], CHROME)
     gutter = [(-1.45, 0.65), (0.3, 0.77), (0.3, 0.785), (-1.45, 0.665)]
     skin(p, [ring("x", x, gutter) for x in (0.186, 0.329)], DARK)
-    for k in range(5):
-        y = -1.37 + 0.13 * k
-        props_lib.ball(p, WALNUT, (0.258, y, 0.723 + 0.069 * (y + 1.37)), 0.055, n=6, rings=3)
+    for k in range(6):
+        y = -1.39 + 0.085 * k
+        props_lib.ball(p, WALNUT, (0.258, y, 0.7025 + 0.0686 * (y + 1.45)), 0.0375, n=8, rings=3)
     for s in (-1, 1):
         for y, z in ((-1.3, 0.45), (0.8, 0.45)):
             p.box(DARK, (s * 0.29, y, z / 2), (0.09, 0.09, z), taper=1.2)
@@ -253,8 +271,10 @@ def _lane(p):
 def _cage(p):
     """The sides of the target end, clear guards above them, and the head box with its score."""
     side = [(0.68, 0.9), (1.36, 0.9), (1.36, 1.7), (1.2, 1.7), (0.68, 1.12)]
-    for x0, x1 in ((-0.375, -0.345), (0.345, 0.375)):
+    for x0, x1 in ((-0.377, -0.345), (0.345, 0.377)):
         skin(p, [ring("x", x, side) for x in (x0, x1)], RED)
+    beside = [(0.66, 0.84), (0.95, 0.89), (1.36, 0.9), (1.36, 1.565), (0.75, 0.975)]        # closes the corner beside the target board
+    skin(p, [ring("x", x, beside) for x in (0.171, 0.346)], RED)
     for s in (-1, 1):
         facet(p, GLASS, [(s * 0.36, 0.68, 1.122), (s * 0.36, 1.2, 1.702), (s * 0.36, 0.3, 1.45), (s * 0.36, 0.0, 0.855)], (s, 0, 0))
         props_lib.rod(p, CHROME, (s * 0.36, 0.0, 0.83), (s * 0.36, 0.3, 1.46), w=0.02)
@@ -279,6 +299,6 @@ def skee_ball():
     for x, colour in ((-0.2, RED), (-0.1, BLUE)):
         disc(p, colour, (x, -1.545, 0.68), 0.028, 0.02, n=8)
     coin(p, 0.18, -1.54, 0.6)
-    p.slot("Ball", (0.258, -1.37, 0.78), (0.12, 0.12, 0.12))
+    p.slot("Ball", (0.258, -0.86, 0.706), (0.08, 0.08, 0.08))
     p.slot("Player_1", (0.0, -1.9, 0.0), (0.5, 0.4, 1.7))
     return p

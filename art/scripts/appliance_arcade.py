@@ -49,8 +49,8 @@ def _monitor(p, low, high, width, shapes):
     tall = ((high[0] - low[0]) ** 2 + (high[1] - low[1]) ** 2) ** 0.5
     p.box(DARK, at(0, 0, 0.006), (width, 0.016, tall), rot=(tilt, 0, 0))
     p.box(SCREEN, at(0, 0, 0.014), (width - 0.08, 0.008, tall - 0.09), rot=(tilt, 0, 0))
-    for colour, x, y, w, h in shapes:
-        p.box(colour, at(x, y, 0.019), (w, 0.004, h), rot=(tilt, 0, 0))
+    for k, (colour, x, y, w, h) in enumerate(shapes):                                  # each a hair further out: overlaps never share a plane
+        p.box(colour, at(x, y, 0.019 + 0.0006 * k), (w, 0.004, h), rot=(tilt, 0, 0))
 
 
 def _marquee(p, half, y, z0, z1, glow, shapes):
@@ -110,12 +110,15 @@ def arcade_fighter():
 
 
 def _gun(p, x, y, z, colour):
-    """A light gun sitting barrel-down in a holster, grip toward the player, its cable looping to the cabinet."""
-    block(p, DARK, (x - 0.045, y - 0.02, z - 0.11), (x + 0.045, y + 0.07, z - 0.02), r=0.015)
-    p.box(colour, (x, y + 0.02, z + 0.03), (0.055, 0.06, 0.17), rot=(-12, 0, 0))
-    p.box(colour, (x, y - 0.035, z + 0.1), (0.05, 0.1, 0.045), rot=(-25, 0, 0))
-    p.box(BLACK, (x, y - 0.005, z + 0.055), (0.02, 0.03, 0.035))
-    path = ((x, y - 0.075, z + 0.05), (x * 1.25, y - 0.05, z - 0.18), (x * 0.9, y + 0.09, z - 0.2))
+    """A light gun at rest: barrel down in an open holster on the shelf, grip up and toward the player, its cable looping to the cabinet."""
+    for dx, dy, w, d in ((-0.028, 0.0, 0.012, 0.066), (0.028, 0.0, 0.012, 0.066), (0.0, -0.028, 0.044, 0.01), (0.0, 0.028, 0.044, 0.01)):
+        p.box(DARK, (x + dx, y + dy, z - 0.065), (w, d, 0.09))                                                # the holster's four walls
+    p.box(DARK, (x, y, z - 0.105), (0.068, 0.066, 0.012))
+    p.box(colour, (x, y, z - 0.035), (0.036, 0.042, 0.12))                                                    # barrel
+    p.box(colour, (x, y, z + 0.052), (0.05, 0.075, 0.062))                                                    # body
+    p.box(colour, (x, y - 0.07, z + 0.075), (0.036, 0.09, 0.045), rot=(-22, 0, 0))                            # grip
+    p.box(BLACK, (x, y - 0.045, z + 0.04), (0.012, 0.025, 0.03))                                              # trigger
+    path = ((x, y - 0.11, z + 0.09), (x * 1.3, y - 0.09, z - 0.13), (x * 0.95, y + 0.09, z - 0.19))
     for a, b in zip(path, path[1:]):
         props_lib.rod(p, BLACK, a, b, w=0.012)
 
@@ -151,7 +154,7 @@ def arcade_trackball():
     p = prop("GH_ArcadeUpright_04")
     side = [(-0.32, 0.0), (0.3, 0.0), (0.44, 1.3), (0.34, 1.66), (-0.16, 1.66), (-0.26, 1.52), (-0.07, 1.45), (-0.19, 1.02), (-0.44, 0.93), (-0.44, 0.84),
             (-0.26, 0.68)]
-    core = [(-0.28, 0.02), (0.28, 0.02), (0.42, 1.3), (0.33, 1.64), (-0.15, 1.64), (-0.21, 1.52), (0.04, 1.43), (-0.1, 1.0), (-0.3, 0.88), (-0.23, 0.69)]
+    core = [(-0.27, 0.02), (0.28, 0.02), (0.42, 1.3), (0.33, 1.64), (-0.15, 1.64), (-0.21, 1.52), (0.04, 1.43), (-0.1, 1.0), (-0.3, 0.88), (-0.23, 0.69), (-0.27, 0.58)]
     _shell(p, side, core, 0.32, PURPLE, BLACK)
     _art(p, 0.32, ([(BLUE, [(-0.24, 0.1), (0.26, 0.1), (0.38, 1.22), (0.18, 0.86), (0.0, 0.94), (-0.24, 0.62)])],
                    [(CYAN, disc_outline(0.06, 0.55, 0.16, n=12)), (YELLOW, star(0.14, 1.34, 0.11, 0.035, 4))],
@@ -241,5 +244,5 @@ def arcade_racer():
     block(p, DARK, (0.27, -0.08, 0.5), (0.39, 0.1, 0.78), r=0.02)
     props_lib.rod(p, CHROME, (0.33, 0.0, 0.77), (0.33, -0.03, 0.91), w=0.022)
     props_lib.ball(p, BLACK, (0.33, -0.03, 0.93), 0.038, n=8, rings=3)
-    coin(p, -0.26, 0.012, 0.86)
+    coin(p, -0.26, 0.095, 0.7)
     return p
