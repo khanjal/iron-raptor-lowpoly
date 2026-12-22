@@ -43,8 +43,8 @@ class Logic(unittest.TestCase):
         self.assertEqual([1, -1, 0, 0], self.run_js("[swipeStep(-90, 10), swipeStep(90, -10), swipeStep(-30, 0), swipeStep(-90, 70)]"))
 
     def test_loading_ahead_is_one_file_and_not_when_saving_data(self):
-        self.assertEqual({"asked": ["models/a.glb", "models/b.glb"], "stopped": True}, self.run_js(
-            "(() => { const asked = [], signals = []; globalThis.fetch = (u, o) => { asked.push(u); signals.push(o.signal); return new Promise(() => {}); };"
+        self.assertEqual({"asked": ["/models/a.glb", "/models/b.glb"], "stopped": True}, self.run_js(
+            "(() => { const asked = [], signals = []; globalThis.fetch = (u, o) => { asked.push(new URL(u).pathname); signals.push(o.signal); return new Promise(() => {}); };"
             " loadAhead('models/s.glb', { saveData: true }); loadAhead(undefined, null); loadAhead('https://example.com/x.glb', null); loadAhead('models/../x.glb', null); loadAhead('models/a.glb', null); loadAhead('models/a.glb', null); loadAhead('models/b.glb', {});"
             " return { asked, stopped: signals[0].aborted }; })()"))
 

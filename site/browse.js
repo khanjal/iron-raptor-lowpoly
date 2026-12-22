@@ -29,8 +29,10 @@ let ahead = null;
 export function loadAhead(url, connection = globalThis.navigator?.connection) {
   const name = /^models\/(\w+)\.glb$/.exec(url || '')?.[1];
   if (!name || connection?.saveData || name === ahead?.name) return;
+  const file = new URL(`models/${encodeURIComponent(name)}.glb`, globalThis.document?.baseURI ?? 'http://localhost/');
+  if (file.origin !== (globalThis.location?.origin ?? 'http://localhost')) return;
   ahead?.stop.abort();
   const stop = new AbortController();
   ahead = { name, stop };
-  fetch(`models/${encodeURIComponent(name)}.glb`, { signal: stop.signal, priority: 'low' }).then((r) => r.arrayBuffer()).catch(() => { /* quiet: opening the model loads it again */ });
+  fetch(file, { signal: stop.signal, priority: 'low' }).then((r) => r.arrayBuffer()).catch(() => { /* quiet: opening the model loads it again */ });
 }
