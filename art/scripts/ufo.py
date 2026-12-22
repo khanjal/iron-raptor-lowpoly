@@ -75,7 +75,7 @@ def abduction_ufo():
     room = prism(ngon(ROOM / cos(radians(22.5)), 8, 22.5), FLOOR, 2.6), in_cabin
     ship_kit.hull_with_door(p, entry, [(belly, DARK), (top, GREY)], room, (GREY, DARK, METAL, METAL), 0.7, 1.2, margin=0.15)
     eng.antigrav(p, (0, 0, 0.3), 2.0, 10, coil_size=0.24)
-    lathe(p, METAL, [(0.0, 1.05), (0.13, 0.95)], n=12)
+    lathe(p, METAL, [(0.02, 1.05), (0.13, 0.95)], n=12)      # clear of the emitter's face
     p.cyl(CYAN, (0, 0, 0.01), 0.8, 0.02, n=12)
     rim(p, entry)
     for k in range(9):

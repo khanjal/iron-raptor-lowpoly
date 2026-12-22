@@ -1809,8 +1809,8 @@
   "barn_red": "Red drum"
  },
  "GV_ShipHelm_01": {
-  "$main": "Console and sides",
-  "metal_dark": "Frame and base",
+  "$main": "Frame and base",
+  "alien_dark": "Console and sides",
   "screen": "Display",
   "leather_brown": "Seats"
  },

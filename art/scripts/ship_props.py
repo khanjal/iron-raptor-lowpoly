@@ -30,6 +30,7 @@ for _n in ("common", "props_lib", "emitters", "ship_kit", "ship_engines", "ship_
     if _m is not None and Path(getattr(_m, "__file__", "") or "").resolve().parent != _HERE:
         sys.modules.pop(_n, None)
 
+import bmesh
 import bpy
 from mathutils import Vector
 
@@ -202,30 +203,20 @@ def helm(name="GV_ShipHelm_01"):
     for sx in (-1, 1):
         p.box(DARK, (sx * 0.66, -0.05, 0.4), (0.14, 0.6, 0.8))
         p.box(AMBER, (sx * 0.66, -0.05, 0.815), (0.08, 0.4, 0.03))
-    p.box(DARK, (0, 0.26, 1.3), (1.4, 0.1, 0.66))
-    p.box("screen", (0, 0.2112, 1.3), (1.24, 0.004, 0.52))
-    for x, z in ((-0.35, 1.4), (0.1, 1.22), (0.4, 1.36)):
-        p.box(CYAN, (x, 0.2104, z), (0.18, 0.004, 0.04))
+    marks = [("screen", fit_.oblong(-0.62, 0.62, 1.04, 1.56))]
+    marks += [(CYAN, fit_.oblong(x - 0.09, x + 0.09, z - 0.02, z + 0.02)) for x, z in ((-0.35, 1.4), (0.1, 1.22), (0.4, 1.36))]
+    fit_.screen_slab(p, lambda u, v, back: (u, 0.31 if back else 0.21, v), (-0.7, 0.7, 0.97, 1.63), DARK, DARK, marks)
     return fit_.done(p)
 
 
 def plot_course(p, xs, ys, course):
-    """The course and its marks, lying on the bent screen (front corners xs, ys): flat shapes 0.8 mm proud of the panel each is on."""
-    def draw(colour, corners):
-        p.poly(colour, [(x, y - 0.0008, z) for x, y, z in corners], facing=(0, -1, 0))
-
-    def at(x, z):
-        i = max(k for k in range(len(xs) - 1) if xs[k] <= x)
-        return x, ys[i] + (ys[i + 1] - ys[i]) * (x - xs[i]) / (xs[i + 1] - xs[i]), z
-    for (x0, z0), (x1, z1) in zip(course, course[1:]):
-        stops = [x0, *[x for x in xs if x0 < x < x1], x1]        # a line breaks where the screen bends
-        for a, b in zip(stops, stops[1:]):
-            za, zb = (z0 + (z1 - z0) * (x - x0) / (x1 - x0) for x in (a, b))
-            draw(CYAN, [at(a, za - 0.012), at(b, zb - 0.012), at(b, zb + 0.012), at(a, za + 0.012)])
-    for (x, z), colour in zip(course, (ACID, CYAN, CYAN, AMBER)):
-        stops = [x - 0.04, *[v for v in xs if x - 0.04 < v < x + 0.04], x + 0.04]
-        for a, b in zip(stops, stops[1:]):
-            p.poly(colour, [(u, y - 0.0016, h) for u, y, h in (at(a, z - 0.04), at(b, z - 0.04), at(b, z + 0.04), at(a, z + 0.04))], facing=(0, -1, 0))
+    """The bent screen's picture (front corners xs, ys), the course and its marks being colour in the screen's own surface."""
+    marks = [(CYAN, fit_.stroke(a, b, 0.024)) for a, b in zip(course, course[1:])]
+    marks += [(colour, fit_.oblong(x - 0.04, x + 0.04, z - 0.04, z + 0.04)) for (x, z), colour in zip(course, (ACID, CYAN, CYAN, AMBER))]
+    for i in range(len(xs) - 1):
+        x0, x1, y0, y1 = xs[i], xs[i + 1], ys[i], ys[i + 1]
+        for paint, poly in fit_.split_shapes(fit_.oblong(x0, x1, 1.0, 2.0), "screen", marks):
+            p.poly(paint, [(x, y0 + (y1 - y0) * (x - x0) / (x1 - x0), z) for x, z in poly], facing=(0, -1, 0))
 
 
 def navscreen(name="GV_ShipNavScreen_01"):
@@ -234,8 +225,12 @@ def navscreen(name="GV_ShipNavScreen_01"):
     xs, ys = (-0.96, -0.5, 0.0, 0.5, 0.96), (-0.06, 0.08, 0.13, 0.08, -0.06)
     for i in range(4):
         a, b = (xs[i], ys[i]), (xs[i + 1], ys[i + 1])
-        rings = [[(*a, z), (*b, z), (b[0], b[1] + 0.1, z), (a[0], a[1] + 0.1, z)] for z in (0.9, 1.0, 2.0, 2.1)]       # the screen is the front face itself
-        put(p, solid(rings), lambda c, n: "screen" if n.y < -0.5 and 1.0 < c.z < 2.0 else DARK)
+        rings = [[(*a, z), (*b, z), (b[0], b[1] + 0.1, z), (a[0], a[1] + 0.1, z)] for z in (0.9, 1.0, 2.0, 2.1)]
+        bm = solid(rings)
+        bm.normal_update()
+        front = [f for f in bm.faces if f.normal.y < -0.5 and 1.0 < f.calc_center_median().z < 2.0]
+        bmesh.ops.delete(bm, geom=front, context="FACES_ONLY")           # the picture takes its place
+        put(p, bm, DARK)
     plot_course(p, xs, ys, [(-0.7, 1.2), (-0.3, 1.55), (0.15, 1.4), (0.65, 1.78)])
     p.box(METAL, (0, 0.18, 0.5), (0.3, 0.14, 1.0))
     p.box(METAL, (0, 0.05, 0.05), (1.0, 0.4, 0.1))

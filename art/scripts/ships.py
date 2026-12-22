@@ -24,6 +24,7 @@ for _n in ("common", "props_lib", "emitters", "ship_kit", "ship_engines", "ship_
     if _m is not None and Path(getattr(_m, "__file__", "") or "").resolve().parent != _HERE:
         sys.modules.pop(_n, None)
 
+import bmesh
 import common
 import props_lib
 import ship_kit
@@ -87,7 +88,7 @@ def triangle():
     boot = box_bm(-0.45, 0.45, 0.9, 1.6, 1.0, 3.0)
     cockpit_hull(p, hull, 0.0, 0.3, 0.9, SHADOW, extra=(boot,), open_degrees=48.0)
     fit_.station(p, (0.0, 0.3, 0.9))
-    lid(p, "CargoLid", (0.0, 1.6, 1.781), (0.98, 0.68), SHADOW)
+    lid(p, "CargoLid", (0.0, 1.6, 1.781), (0.98, 0.704), SHADOW)
     fit_.hold(p, (0.0, 1.25, 1.0), (0.9, 0.7, 0.7))
     for x, y in ((0.0, -3.9), (-3.5, 2.95), (3.5, 2.95)):
         eng.antigrav(p, (x, y, 0.82), 0.5, 6, coil_size=0.16, emitters=False)
@@ -153,9 +154,10 @@ def drop_ship():
 
     def skin(c, n):
         return DARK if c.z < 0.75 else GREY
-    cab = ((box_bm(-0.95, 0.95, -3.2, -1.44, 0.6, 3.0), lambda c: abs(c.x) <= 0.97 and -3.22 <= c.y <= -1.2 and c.z >= 0.58),
-           (box_bm(-0.95, 0.95, -1.5, -1.2, 0.6, 2.5), lambda c: False))
-    ship_kit.hull_with_door(p, entry, [(hold, skin), (solid(nose), skin)], box_room(1.1, -1.3, 3.36, 0.6, 2.6), (GREY, DARK, GREY, GREY), 0.3, 0.3,
+    well = solid([[(sx * w, y, z) for sx, z in ((-1, 0.6), (1, 0.6), (1, 3.0), (-1, 3.0))] for y, w in ((-3.2, 0.8), (-2.98, 0.945), (-1.44, 0.945))])
+    cab = ((well, lambda c: abs(c.x) <= 0.97 and -3.22 <= c.y <= -1.2 and c.z >= 0.58),
+           (box_bm(-0.95, 0.95, -1.5, -1.2, 0.6, 2.3), lambda c: False))
+    ship_kit.hull_with_door(p, entry, [(hold, skin), (faceted(solid(nose)), skin)], box_room(1.1, -1.3, 3.36, 0.6, 2.6), (GREY, DARK, GREY, GREY), 0.3, 0.3,
                             margin=0.12, extra=cab)
     drop_bubble(p)
     for sx in (-1, 1):
@@ -165,10 +167,16 @@ def drop_ship():
     return fit_.done(p)
 
 
+def faceted(bm):
+    """The solid in triangles: a warped quad left to the boolean gives a rim that doubles back on itself."""
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    return bm
+
+
 def drop_bubble(p):
     """The cab's glass: one layer of clear panes in a metal frame."""
     rings = [[(x * w, y, base + z * h) for x, z in ((-1, 0), (-0.85, 0.65), (-0.45, 1), (0.45, 1), (0.85, 0.65), (1, 0))]
-             for y, w, h, base in ((-3.95, 0.4, 0.18, 1.08), (-3.0, 1.0, 0.85, 1.42), (-2.1, 1.1, 0.95, 1.75), (-1.45, 0.9, 0.4, 2.3))]
+             for y, w, h, base in ((-3.95, 0.4, 0.18, 1.08), (-3.0, 1.0, 0.99, 1.28), (-2.1, 1.1, 0.95, 1.75), (-1.44, 0.97, 0.4, 2.3))]
     for a, b in zip(rings, rings[1:]):
         for i in range(5):
             p.poly("clear_glass", [a[i], a[i + 1], b[i + 1], b[i]], away_from=(0.0, (a[0][1] + b[0][1]) / 2, a[0][2] - 0.3))
@@ -272,7 +280,7 @@ def oval(y, w, z=3.31, squash=0.815, n=14):
     return [(w * cos(math.tau * k / n), y, z + w * squash * sin(math.tau * k / n)) for k in range(n)]
 
 
-RAMP_Y, RAMP_LENGTH, RAMP_HALF, RAMP_ANGLE, CIGAR_FLOOR = 1.6, 5.0, 0.6, 22.5, 2.1
+RAMP_Y, RAMP_LENGTH, RAMP_HALF, RAMP_ANGLE, CIGAR_FLOOR = 1.6, 4.8, 0.6, 23.45, 2.1
 RAMP_PIVOT = 1.32                                        # the belly's own height there: the hinge shows under the hull and the pan's front swings clear
 LIP, WALK_TOP = 0.36, CIGAR_FLOOR - 0.032                # the fixed sill that covers the gap the open ramp leaves at floor level, and the walkway under it
 
@@ -330,16 +338,17 @@ def cigar():
     """A long smooth spindle with three thick drive collars, a reactor in the aft room and a belly ramp under the tail."""
     p = Prop("SH_Cigar_01")
     hulls = cigar_hulls()
-    half = RAMP_HALF + 0.012
-    slot = under_floor(half, RAMP_Y, RAMP_Y + RAMP_LENGTH + 0.02, CIGAR_FLOOR + 0.003)
-    cutters = [box_bm(-1.7, 1.7, -4.3, 4.5, CIGAR_FLOOR, 4.3), box_bm(-half, half, 4.4, 6.62, CIGAR_FLOOR, 3.95), slot,
+    half, aft = RAMP_HALF + 0.004, RAMP_Y + RAMP_LENGTH + 0.018      # the belly curves up past the ramp's end: the room stops there
+    slot = under_floor(half, RAMP_Y, aft, CIGAR_FLOOR + 0.003)
+    cutters = [box_bm(-1.7, 1.7, -4.3, 4.5, CIGAR_FLOOR, 4.3), box_bm(-half, half, 4.4, aft, CIGAR_FLOOR, 3.95), slot,
                ship_kit.barrel_x(-half - 0.11, half + 0.11, RAMP_Y, RAMP_PIVOT, ship_kit.KNUCKLE + 0.001)]
-    rooms = ship_kit.any_of(ship_kit.in_box(1.7, -4.3, 4.5, CIGAR_FLOOR, 4.3), ship_kit.in_box(half, 4.4, 6.62, CIGAR_FLOOR, 3.95))
-    bay = ship_kit.in_box(half, RAMP_Y, RAMP_Y + RAMP_LENGTH + 0.02, 0.0, CIGAR_FLOOR - 0.01)
+    rooms = ship_kit.any_of(ship_kit.in_box(1.7, -4.3, 4.5, CIGAR_FLOOR, 4.3), ship_kit.in_box(half, 4.4, aft, CIGAR_FLOOR, 3.95))
+    bay = ship_kit.in_box(half, RAMP_Y, aft, 0.0, CIGAR_FLOOR - 0.01)
     for bm, colour in hulls:
         put(p, bm.copy(), cigar_skin(colour, rooms, bay), [c.copy() for c in cutters])
     belly_ramp(p, hulls)
     p.box(METAL, (0, RAMP_Y + LIP / 2, CIGAR_FLOOR - 0.015), (2 * half, LIP, 0.03))
+    p.box(METAL, (0, aft - 0.025, CIGAR_FLOOR - 0.015), (2 * half, 0.05, 0.03))     # over the ramp's end, which swings aft as it starts down
     collar_lamps(p)
     for sx in (1, -1):
         p.box(AMBER, (sx * 0.55, -7.9, 3.9), (0.3, 0.5, 0.14))

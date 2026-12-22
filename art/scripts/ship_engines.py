@@ -131,7 +131,7 @@ def reactor(p, where, height, radius=0.36, glow=CYAN, pipes=True):
     p.cyl(DARK, (x, y, z + 0.12), radius, 0.24, n=8)
     p.cyl(DARK, (x, y, z + height - 0.2), radius, 0.2, n=8)
     p.cyl(glow, (x, y, z + (height - 0.06) / 2), radius * 0.42, height - 0.5, n=8)
-    for f in (0.34, 0.54, 0.72):
+    for f in [f for f in (0.34, 0.54, 0.72) if height * f < height - 0.33]:      # a short core has no room for the top discs
         p.cyl(METAL, (x, y, z + height * f), radius * 0.56, 0.06, n=8)
     for k in range(4):
         dx, dy = polar(radius * 0.76, 45 + 90 * k)

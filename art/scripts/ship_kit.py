@@ -19,7 +19,7 @@ VIOLET, GOLD, ACID, GLASS, CLEAR, SCREEN = "alien_violet", "alien_gold", "alien_
 GALV, CONCRETE, BLUE, RED, YELLOW, RUST = "metal_galv", "concrete", "truck_blue", "barn_red", "paint_yellow", "rust"
 WOOD, DIRT, SHADOW, BLACK = "wood_dark", "dirt", "shadow", "black"
 RAMP, HINGE, SLIDE = "ShipRamp", "hinge", "slide"
-GAP = 0.012
+GAP = 0.004
 THICK = 0.12
 
 # ===== solids and cuts ===========================================================================================================

@@ -32,7 +32,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 # Blender is shared by several sessions, each running scripts from its own checkout: a `common` another checkout imported first would
 # make this one write its FBX into that checkout. Drop modules that came from somewhere else so they are imported from here.
-for _n in ("common", "props_lib", "emitters", "ship_kit"):
+for _n in ("common", "props_lib", "emitters", "ship_kit", "ship_fittings"):
     _m = sys.modules.get(_n)
     if _m is not None and Path(getattr(_m, "__file__", "") or "").resolve().parent != _HERE:
         sys.modules.pop(_n, None)
@@ -42,6 +42,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import common
+import ship_fittings as fit_
 import props_lib
 import ship_kit
 for _m in (common, props_lib, ship_kit):
@@ -136,7 +137,7 @@ def ship_console(name="GV_ShipConsole_01"):
     return p
 
 
-def _terminal_body(p, housing, glow):
+def _terminal_body(p, housing, glow, marks):
     """What the two terminals share: a splayed foot, a neck, a sloped key face, a leaning screen in a frame and a lamp rail over it."""
     put(p, solid([[(x, y, 0.0) for x, y in ((-0.42, -0.2), (0.42, -0.2), (0.5, 0.3), (-0.5, 0.3))],
                   [(x, y, 0.06) for x, y in ((-0.36, -0.14), (0.36, -0.14), (0.42, 0.28), (-0.42, 0.28))]]), DARK_TRIM)
@@ -146,7 +147,7 @@ def _terminal_body(p, housing, glow):
     face.box(p, TRIM, 0.0, 0.0, -0.01, (1.2, 0.04, 0.06))
     screen = Plane((0.0, 0.2, 0.44), 78)
     screen.box(p, housing, 0.0, 0.25, -0.04, (1.14, 0.56, 0.08))
-    screen.box(p, glow, 0.0, 0.25, 0.008, (0.98, 0.42, 0.012))
+    fit_.screen_slab(p, lambda u, v, back: tuple(screen.at(u, v, 0.002 if back else 0.014)), (-0.49, 0.49, 0.04, 0.46), glow, glow, marks)
     screen.box(p, TRIM, 0.0, 0.535, -0.01, (0.5, 0.09, 0.09))
     for sx in (-1, 1):
         put(p, yz_prism([(0.14, 0.4), (0.4, 0.4), (0.482, 1.03), (0.3, 1.081)], min(sx * 0.575, sx * 0.655), max(sx * 0.575, sx * 0.655)), TRIM)
@@ -157,11 +158,10 @@ def _terminal_body(p, housing, glow):
 def bank_terminal(name="GV_ShipTerminalBank_01"):
     """Green: an intake slot with chevrons, a bar ledger on the screen, a stack of coins turning over the face."""
     p = Prop(name)
-    screen, face = _terminal_body(p, "plant_green", GREEN_GLOW)
-    for k, h in enumerate((0.1, 0.16, 0.13, 0.22, 0.2, 0.3)):
-        screen.box(p, DARK_TRIM, -0.36 + 0.09 * k, 0.09 + h / 2, 0.0128, (0.055, h, 0.004))
-    for k in range(3):
-        screen.box(p, DARK_TRIM, 0.3, 0.14 + 0.09 * k, 0.0128, (0.24, 0.03, 0.004))
+    bars = [(-0.36 + 0.09 * k, h) for k, h in enumerate((0.1, 0.16, 0.13, 0.22, 0.2, 0.3))]
+    marks = [(DARK_TRIM, fit_.oblong(u - 0.0275, u + 0.0275, 0.09, 0.09 + h)) for u, h in bars]
+    marks += [(DARK_TRIM, fit_.oblong(0.18, 0.42, 0.125 + 0.09 * k, 0.155 + 0.09 * k)) for k in range(3)]
+    screen, face = _terminal_body(p, "plant_green", GREEN_GLOW, marks)
     face.box(p, TRIM, -0.3, 0.2, 0.02, (0.4, 0.14, 0.03))
     face.box(p, DARK_TRIM, -0.3, 0.2, 0.04, (0.32, 0.035, 0.012))
     for k in range(3):
@@ -180,12 +180,10 @@ def bank_terminal(name="GV_ShipTerminalBank_01"):
 def launch_terminal(name="GV_ShipTerminalLaunch_01"):
     """Red: a warning triangle on the screen, a button under a guard cage, a throw lever that leans out to the front, hazard stripes."""
     p = Prop(name)
-    screen, face = _terminal_body(p, "barn_red", "glow_red")
     corners = ((-0.17, 0.11), (0.17, 0.11), (0.0, 0.4))
-    for a, b in zip(corners, corners[1:] + corners[:1]):
-        rod(p, DARK_TRIM, tuple(screen.at(*a, 0.0138)), tuple(screen.at(*b, 0.0138)), 0.035, 0.002)
-    screen.box(p, DARK_TRIM, 0.0, 0.25, 0.0128, (0.04, 0.11, 0.004))
-    screen.box(p, DARK_TRIM, 0.0, 0.16, 0.0128, (0.04, 0.035, 0.004))
+    marks = [(DARK_TRIM, fit_.stroke(a, b, 0.035)) for a, b in zip(corners, corners[1:] + corners[:1])]
+    marks += [(DARK_TRIM, fit_.oblong(-0.02, 0.02, 0.195, 0.305)), (DARK_TRIM, fit_.oblong(-0.02, 0.02, 0.1425, 0.1775))]
+    screen, face = _terminal_body(p, "barn_red", "glow_red", marks)
     for k in range(9):
         face.box(p, "hi_vis" if k % 2 else DARK_TRIM, -0.48 + 0.12 * k, 0.385, 0.0038, (0.12, 0.04, 0.004))
     face.box(p, TRIM, -0.32, 0.19, 0.02, (0.24, 0.22, 0.03))

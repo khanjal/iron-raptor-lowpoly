@@ -37,6 +37,74 @@ def controls(p, where, frame=METAL, glow=CYAN, yaw=180.0):
         a.box(frame, (sx * 0.11, -0.66, 0.06), (0.11, 0.08, 0.12))
 
 
+def clip_half(poly, a, b, keep):
+    """The part of a convex (u, v) polygon on one side of the line a-b: left of it for keep 1, right for -1."""
+    def side(q):
+        return keep * ((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]))
+    out = []
+    for k, q in enumerate(poly):
+        r = poly[k - 1]
+        sq, sr = side(q), side(r)
+        if (sq > 0) != (sr > 0) and abs(sq - sr) > 1e-12:
+            t = sr / (sr - sq)
+            out.append((r[0] + (q[0] - r[0]) * t, r[1] + (q[1] - r[1]) * t))
+        if sq > 0:
+            out.append(q)
+    return out
+
+
+def area(poly):
+    return sum(poly[k - 1][0] * q[1] - q[0] * poly[k - 1][1] for k, q in enumerate(poly)) / 2
+
+
+def screen_slab(p, at, rect, colour, base, marks):
+    """A screen as one slab whose front face IS the picture: cut into the marks' shapes, nothing lies on it. rect = (u0, u1, v0, v1); at(u, v, back)
+    is that point on the front face or the back one; marks = [(colour, convex (u, v) corners anticlockwise)], the later ones on top."""
+    u0, u1, v0, v1 = rect
+    corners = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+    front, back = [at(u, v, False) for u, v in corners], [at(u, v, True) for u, v in corners]
+    middle = tuple(sum(q[n] for q in front + back) / 8 for n in range(3))
+    out = tuple(sum(a[n] - b[n] for a, b in zip(front, back)) for n in range(3))
+    p.poly(colour, back, away_from=middle)
+    for k in range(4):
+        p.poly(colour, [front[k - 1], front[k], back[k], back[k - 1]], away_from=middle)
+    for paint, poly in split_shapes(corners, base, marks):
+        p.poly(paint, [at(u, v, False) for u, v in poly], facing=out)
+
+
+def split_shapes(corners, base, marks):
+    """A convex (u, v) polygon cut by the marks: [(colour, convex polygon)] that cover it once."""
+    pieces = [(base, corners)]
+    for paint, shape in marks:
+        if area(shape) < 0:
+            shape = shape[::-1]
+        kept = []
+        for old, poly in pieces:
+            inside = poly
+            for k, b in enumerate(shape):
+                outside = clip_half(inside, shape[k - 1], b, -1)
+                if len(outside) > 2 and abs(area(outside)) > 1e-8:
+                    kept.append((old, outside))
+                inside = clip_half(inside, shape[k - 1], b, 1)
+                if len(inside) < 3:
+                    break
+            if len(inside) > 2 and abs(area(inside)) > 1e-8:
+                kept.append((paint, inside))
+        pieces = kept
+    return pieces
+
+
+def oblong(u0, u1, v0, v1):
+    return [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+
+
+def stroke(a, b, width):
+    """The corners of a line from a to b on a screen."""
+    du, dv = b[0] - a[0], b[1] - a[1]
+    k = width / 2 / (du * du + dv * dv) ** 0.5
+    return [(a[0] + dv * k, a[1] - du * k), (b[0] + dv * k, b[1] - du * k), (b[0] - dv * k, b[1] + du * k), (a[0] - dv * k, a[1] + du * k)]
+
+
 def viewscreen(p, where, width=1.3, yaw=0.0, reach=0.98, frame=METAL, broken=False):
     """A large glossy view screen at a seated pilot's eye height, `reach` m ahead of the station at `where`, on two posts: a picture of what lies
     ahead (ground, horizon, stars) under one clear pane, which is what makes it glossy. broken leaves the picture dark and cracked."""
@@ -44,28 +112,24 @@ def viewscreen(p, where, width=1.3, yaw=0.0, reach=0.98, frame=METAL, broken=Fal
     half, y, low, high = width / 2, -reach, 1.06, 1.76
     for sx in (-1, 1):
         a.box(frame, (sx * (half - 0.04), y, low / 2), (0.06, 0.06, low))
-    a.box(DARK, (0, y - 0.01, (low + high) / 2), (width, 0.05, high - low))
     for z in (low, high):
         a.box(frame, (0, y + 0.015, z), (width + 0.06, 0.09, 0.05))
     for sx in (-1, 1):
         a.box(frame, (sx * (half + 0.005), y + 0.015, (low + high) / 2), (0.05, 0.09, high - low - 0.05))
 
-    def patch(colour, x0, x1, z0, z1, depth):
-        a.p.poly(colour, [a.v((x0, y + depth, z0)), a.v((x1, y + depth, z0)), a.v((x1, y + depth, z1)), a.v((x0, y + depth, z1))],
-                 facing=tuple(Vector(a.v((0, 1, 0))) - Vector(a.v((0, 0, 0)))))
-
     inner = half - 0.015                                                     # the picture and its pane reach into the frame
     if broken:
-        patch(SCREEN, -inner, inner, low + 0.04, high - 0.04, 0.0158)
+        marks = [(SCREEN, oblong(-inner, inner, low + 0.04, high - 0.04))]
         for x0, z0, x1, z1 in ((-0.3, 1.2, 0.02, 1.45), (0.02, 1.45, 0.3, 1.68), (0.02, 1.45, -0.18, 1.7)):
-            a.rod(GREY, (x0 * width / 1.3, y + 0.014, z0), (x1 * width / 1.3, y + 0.014, z1), 0.004)
+            marks.append((GREY, stroke((x0 * width / 1.3, z0), (x1 * width / 1.3, z1), 0.008)))
     else:
-        patch(SCREEN, -inner, inner, 1.38, high - 0.04, 0.0158)
-        patch(BLUE, -inner, inner, low + 0.04, 1.34, 0.0158)
-        patch(CYAN, -inner, inner, 1.34, 1.38, 0.0158)
+        marks = [(SCREEN, oblong(-inner, inner, 1.38, high - 0.04)), (BLUE, oblong(-inner, inner, low + 0.04, 1.34)),
+                 (CYAN, oblong(-inner, inner, 1.34, 1.38))]
         for dx, z in ((-0.7, 1.62), (-0.35, 1.5), (0.1, 1.68), (0.45, 1.55), (0.72, 1.66)):
-            patch(GREY, dx * inner - 0.012, dx * inner + 0.012, z, z + 0.024, 0.0166)
-    patch(CLEAR, -inner, inner, low + 0.02, high - 0.02, 0.045)
+            marks.append((GREY, oblong(dx * inner - 0.012, dx * inner + 0.012, z, z + 0.024)))
+    screen_slab(p, lambda u, v, back: a.v((u, y - 0.035 if back else y + 0.015, v)), (-half, half, low, high), DARK, DARK, marks)
+    a.p.poly(CLEAR, [a.v((x, y + 0.045, z)) for x, z in oblong(-inner, inner, low + 0.02, high - 0.02)],
+             facing=tuple(Vector(a.v((0, 1, 0))) - Vector(a.v((0, 0, 0)))))
 
 
 def seat_at(a, local_y=SEAT_BACK, height=SEAT_HEIGHT, size=(0.52, 0.42, 0.0)):

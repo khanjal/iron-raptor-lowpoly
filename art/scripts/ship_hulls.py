@@ -271,7 +271,7 @@ def bridge(p):
 
     def inside(c):
         return in_shaft(c) or (abs(c.x + 3.0) <= 1.52 and -4.9 <= c.y <= -0.48 and CAB_FLOOR - 0.02 <= c.z <= 8.47)
-    cut_outs = [box_bm(-4.5, -1.5, -4.0, -0.5, CAB_FLOOR, 8.45), box_bm(-4.4, -1.6, -5.4, -3.8, 7.15, 8.15), box_bm(*SHAFT, 6.0, CAB_FLOOR + 0.02)]
+    cut_outs = [box_bm(-4.5, -1.5, -4.0, -0.5, CAB_FLOOR, 8.36), box_bm(-4.4, -1.6, -5.4, -3.8, 7.15, 8.15), box_bm(*SHAFT, 6.0, CAB_FLOOR + 0.02)]
     def cab_colour(c, n):
         if inside(c):
             return DARK
@@ -284,7 +284,7 @@ def bridge(p):
     fit_.station(p, (-3.0, -2.9, CAB_FLOOR), glow=AMBER)
     rod(p, METAL, (-1.8, -0.8, 8.55), (-1.8, -0.8, 8.9), 0.08)
     p.cyl(AMBER, (-1.8, -0.8, 8.9), 0.1, 0.12, n=6)
-    p.box(AMBER, (-3.0, -2.4, 8.43), (0.5, 0.8, 0.04))
+    p.box(AMBER, (-3.0, -2.4, 8.34), (0.5, 0.8, 0.04))
 
 
 def freighter_room(p):
@@ -489,7 +489,7 @@ def crashed_inside(p):
     fit_.tube(p, (4.0, 1.7, DECK), height=1.8)
     fit_.tube(p, (4.5, 0.55, DECK), height=1.8)
     p.cyl(METAL, (3.3, 2.55, DECK + 0.14), 0.34, 0.28, n=8)
-    p.cyl(METAL, (2.6, 2.3, DECK + 0.17), 0.34, 0.16, n=8, rot=(14, 8, 0))
+    p.cyl(METAL, (2.6, 2.3, DECK + 0.165), 0.34, 0.16, n=8, rot=(14, 8, 0))
     for y in (-1.45, -0.45):
         desk = At(p, 4.55, y, DECK, -90)
         desk.box(METAL, (0, 0, 0.4), (0.9, 0.55, 0.8))
@@ -505,7 +505,7 @@ def crashed_inside(p):
     fit_.hanging(p, (-1.9, 0.6, ceiling(0.6)), [(-2.1, 0.7, 2.4), (-1.7, 0.5, 1.9)])
     fit_.hanging(p, (2.3, -0.4, ceiling(-0.4)), [(2.2, -0.2, 2.3), (2.6, -0.5, 1.8)])
     loose = At(p, 2.4, 0.9, DECK, 35)
-    loose.box(DARK, (0, 0, 0.27), (0.52, 0.78, 0.08), tilt=(0, 70))
+    loose.box(DARK, (0, 0, 0.258), (0.52, 0.78, 0.08), tilt=(0, 70))
     loose.box(METAL, (0.55, 0.05, 0.1), (0.22, 0.22, 0.2))
     p.box(METAL, (-2.4, -0.9, DECK + 0.03), (1.3, 0.9, 0.06), rot=(0, 0, 28))
     fit_.hold(p, (-1.3, 1.6, DECK), (1.0, 1.0, 1.9))
