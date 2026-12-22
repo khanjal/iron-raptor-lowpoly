@@ -377,7 +377,7 @@ class Portico:
         top = z + self.ceiling
         steel = self.colours["hardware"]
         for side in (-0.22, 0.22):
-            body.box((x + side - 0.02, x + side + 0.02), (y - 0.14, y - 0.1), (z, top), steel)
+            body.box((x + side - 0.02, x + side + 0.02), (y - 0.14, y - 0.1), (z, top - 0.004), steel)        # under the frame's top: two tops in one place flicker
             for h in (0.4, 1.6, 2.6):
                 body.box((x + side - 0.015, x + side + 0.015), (y - 0.1, y), (z + h, z + h + 0.03), steel)
         for i in range(1, 10):

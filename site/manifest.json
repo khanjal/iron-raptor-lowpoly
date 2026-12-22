@@ -10204,7 +10204,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 181592,
+   "triangles": 186016,
    "size": [
     43.0,
     103.56,
@@ -10298,9 +10298,9 @@
      "pivot": [
       0.0,
       0.15,
-      -16.672
+      -16.54
      ],
-     "limit": 2.05,
+     "limit": 2.44,
      "rest": 0.0
     },
     "DoorBicycles_L": {

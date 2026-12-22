@@ -79,17 +79,16 @@ class TowerDoors:
             leaf.box(soup, (reach * 0.45, reach * 0.75), (0.02, 0.055), (1.0, 1.04), self.colours[K_HARDWARE])
 
     def _roller(self, k, seg, opening):
-        """A shutter of horizontal slats that slides up outside the wall, between two guides."""
+        """A shutter of horizontal slats that slides up in the slot of the dock's stone (big_curtain's housing), out of sight but for its bottom bar."""
         _, u, width, height = opening
         z = self.floor_z(k)
-        face = seg.line + seg.out * 0.15
         along = (1, 0) if seg.axis == "x" else (0, 1)
         out = (0, seg.out) if seg.axis == "x" else (seg.out, 0)
-        origin = (u, face) if seg.axis == "x" else (face, u)
+        origin = (u, seg.line) if seg.axis == "x" else (seg.line, u)
         loc = bp.Local(origin, along, out, z)
         half = width / 2 + 0.06
-        travel = height - 0.45
-        x, y = loc.point(0.0, 0.022)
+        travel = height - 0.06
+        x, y = loc.point(0.0, 0.04)
         soup = self.part_soup("DockDoor", (x, y, z), "slide", "z", travel, k)
         steel, dark = self.colours[K_HARDWARE], self.colours[K_FRAME]
         slats = [0.16 * i for i in range(1, int(height / 0.16))]
@@ -100,14 +99,12 @@ class TowerDoors:
                 return dark
             return steel
 
-        (x0, y0), (x1, y1) = loc.point(-half, 0.004), loc.point(half, 0.04)
+        (x0, y0), (x1, y1) = loc.point(-half, 0.03), loc.point(half, 0.05)
         cuts = ((), (), [z + s + d for s in slats for d in (-0.012, 0.012)])
         soup.box(tuple(sorted((x0, x1))), tuple(sorted((y0, y1))), (z + bp.UNDER, z + height + 0.05), paint, cuts=cuts)
-        loc.box(soup, (-half + 0.03, half - 0.03), (0.04, 0.05), (bp.UNDER, 0.08), dark)
-        top = height + travel + 0.1
-        for end in (-1, 1):
-            loc.box(self.fit[k], tuple(sorted((end * half, end * (half + 0.09)))), (0.0, 0.07), (0.0, top), dark)
-        loc.box(self.fit[k], (-half - 0.09, half + 0.09), (0.0, 0.07), (top, top + 0.12), dark)
+        loc.box(soup, (-half + 0.03, half - 0.03), (0.05, 0.062), (bp.UNDER, 0.08), dark)
+        for end in (-1, 1):                                    # the guides end under the stone over the door
+            loc.box(self.fit[k], tuple(sorted((end * width / 2, end * (width / 2 + 0.09)))), (0.15, 0.19), (0.0, height), dark)
 
 
 class TowerBuilding(TowerDoors, CurtainBuilding):

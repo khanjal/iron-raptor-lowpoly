@@ -118,6 +118,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 18. **Posts and columns stop a few millimetres short of the walls' cut tops**, or the two share a face where a wall runs into one.
 19. **A turning leaf inside a segmented drum is measured to the flat pieces**, not to the circle: the chords are nearer the middle.
 20. **A door in a wall with no plinth still has a sill**: the wall goes down to the ground, or there is daylight under the door.
+21. **Every top at a cut plane is there, and only once.** An upright without its top (a mullion, a corner post) shows a black hole when the storeys above are hidden; two tops in one place flicker: crossing walls, a ladder post under a hatch frame, a rail in a post. Cap what reaches the cut, and stop the thinner piece a few millimetres lower (`tests/test_big_cut.py`).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

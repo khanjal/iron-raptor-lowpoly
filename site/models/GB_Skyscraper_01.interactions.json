@@ -63,10 +63,10 @@
    "axis": "z",
    "pivot": [
     0.0,
-    16.672,
+    16.54,
     0.15
    ],
-   "limit": 2.05,
+   "limit": 2.44,
    "rest": 0.0
   },
   "DoorBicycles_L": {

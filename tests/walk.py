@@ -3,6 +3,7 @@
 Positions are in Blender space (X right, Y back, Z up), metres. A person is SIZE wide and TALL high and steps up or down STEP at most; what is
 lower than KNEE above their feet does not stop them (a step), what is between KNEE and their head does.
 """
+import bisect
 import copy
 import math
 
@@ -16,6 +17,14 @@ FLAT = 0.7                # a face turned up this far is one to stand on
 
 
 def _clip(poly, axis, bound, keep_above):
+    if not poly:
+        return []
+    values = [p[axis] for p in poly]
+    low, high = min(values), max(values)
+    if low >= bound:                                    # wholly on one side: nothing to cut
+        return poly if keep_above else []
+    if high < bound:
+        return [] if keep_above else poly
     out = []
     for i, q in enumerate(poly):
         p = poly[i - 1]
@@ -71,6 +80,7 @@ class Grid:
         for tri in triangles:
             other._add(tri)
         other.blocked = other._widen()
+        other.levels = [sorted(levels) for levels in other.floors]
         return other
 
     def _span(self, low, high, origin, count):
@@ -150,7 +160,8 @@ class Grid:
         while todo:
             n, z = todo.pop()
             for m in self._beside(n):
-                for h in self.floors[m]:
+                levels = self.levels[m]                      # sorted, so a stair hall's many floors are not all looked at
+                for h in levels[bisect.bisect_left(levels, z - STEP - 1e-6):bisect.bisect_right(levels, z + STEP + 1e-6)]:
                     if abs(h - z) <= STEP and (m, h) not in found and self.stands(m, h):
                         found.add((m, h))
                         todo.append((m, h))

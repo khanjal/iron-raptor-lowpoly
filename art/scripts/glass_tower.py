@@ -108,14 +108,20 @@ def core_walls(lifts=True):
 
 
 def joined(walls):
-    """Walls that carry straight on into each other as one wall: two that only meet at a corner would both run into it and flicker."""
-    out = []
-    for axis, line, a, b, openings in sorted(walls, key=lambda w: w[:3]):
-        if out and out[-1][:2] == (axis, line) and a <= out[-1][3] + 1e-6:
-            out[-1] = (axis, line, out[-1][2], max(b, out[-1][3]), [*out[-1][4], *openings])
-        else:
-            out.append((axis, line, a, b, list(openings)))
-    return out
+    """Walls that carry straight on into each other as one wall (two that only meet at a corner would both run into it and flicker), except where a
+    wall the other way goes through: two that cross would share the square where they do."""
+    def merged(axis, through):
+        out = []
+        for _, line, a, b, openings in sorted((w for w in walls if w[0] == axis), key=lambda w: w[:3]):
+            crossed = any(at_line == a and low < line < high for _, at_line, low, high, _ in through)
+            if out and out[-1][1] == line and a <= out[-1][3] + 1e-6 and not crossed:
+                out[-1] = (axis, line, out[-1][2], max(b, out[-1][3]), [*out[-1][4], *openings])
+            else:
+                out.append((axis, line, a, b, list(openings)))
+        return out
+
+    along_y = merged("y", [])
+    return [*merged("x", along_y), *along_y]
 
 
 def floor(rooms, walls, lifts=True, outer=None, **more):
@@ -315,7 +321,8 @@ STYLE = {
     "window": {"type": "grid", "frame": 0.06, "light": 1.2, "transom": 0.68, "transom_over": 1.0, "transom_wider": 100.0, "depth": 0.1,
                "sill": False},
     "curtain": {"bay": BAY, "column": 0.5, "columns": (CORE0, CORE1), "crown": (2.0, 8.0), "paving": 3.2, "posts": (4.5, 10.5, 16.5, 22.5, 28.5),
-                "canopy": (16.5, 11.0, 2.6, 2.9)},
+                "canopy": (16.5, 11.0, 2.6, 2.9),
+                "dock": ((13.5, 19.5), 5.2, 5.02)},                     # the stone over the roller door: whole bays, its top, its slot's top
     "roof": {"type": "none", "height": 0.0, "cap_out": 0.06},
 }
 

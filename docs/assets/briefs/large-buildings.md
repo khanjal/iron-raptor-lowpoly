@@ -175,7 +175,7 @@ Both stairs run from 1 to 24; the west one goes on to the roof, into a small hou
 uses the swing doors; the revolving door turns about its middle.
 
 **Outside:** blue-grey glass from floor to ceiling, a dark glass band over each floor, slim mullions standing 0.1 m proud from the ground to the crown, stone round
-the foot of the first storey's back half. The crown is the same curtain wall carried on past the flat roof as a screen, its top edge sloping from 2 m at the front to 8 m
+the foot of the first storey's back half. Over the loading dock (x 13.5-19.5) the stone rises into storey 2, because the roller door slides up inside it. The crown is the same curtain wall carried on past the flat roof as a screen, its top edge sloping from 2 m at the front to 8 m
 at the back, so the tower ends in a slant; from the roof the frame that holds it is seen. Seen from far away the slant, the louvred storey and the open terrace
 make it this tower and not a box.
 
