@@ -3,7 +3,7 @@
 This is the **US** set (models tagged `us`). Maps elsewhere would get their own sets, handled one country at a time; none is built now.
 What differs by country (lamp colours, lettering, paint and stripes) is one table, `COUNTRIES`, at the top of the script.
 
-Stage 1: rough shapes (`art/scripts/fire_ems_rough.py`, sheets in `out/fire-ems/`). Nothing is exported to the library.
+The rough shapes of the first look are `art/scripts/fire_ems_rough.py` (sheets in `out/fire-ems/`).
 
 ## Warning lamps
 
@@ -53,6 +53,23 @@ Doors that open, cabs with seats and wheel, a walk-in patient room with stretche
 things, an engine under the bonnet or a tilting cab, each warning lamp its own node (`vehicle_lamps`; L, R, C grouping is not enough
 if the game flashes them singly), and a ladder whose turntable turns, whose bed lifts and whose two fly sections slide out (about 30 m
 extended). Budget 7,000 to 14,000 triangles.
+
+## The models
+
+Group 1 is built (`rescue_vehicles.py`, `rescue_pumper.py`, shared parts in `rescue_parts.py`). Group 2 (`rescue_fire2.py`,
+`rescue_staff.py`) is written but **not yet built, looked at or tested**.
+
+| Model | Parts that move or hold things | Attached to |
+| --- | --- | --- |
+| Type I, III | 4 wheels (rear dual), 2 cab doors, hood over the diesel, 4 lockers, kerb side door, 2 rear doors, 2 cabinet doors, stretcher slot, 4 seats | frame rails; box on mounts; bumpers on irons |
+| Type II | as above without lockers | one body on frame rails |
+| Pumper | 4 wheels, 4 cab doors, engine hatch, 8 lockers, 5 seats; pump panel, hose bed, ground ladders, suction hoses | frame rails |
+| Ladder | pumper's cab; tandem rear; Turntable (turns), LadderBed (lifts, rides on it), Fly_1 and Fly_2 (slide), 4 Outriggers (slide), 8 lockers | torque box to the frame |
+| Tanker | bonneted 2-door cab, hood, tandem rear; oval tank with FIRE, walkways, suction hose, dump valve | tank on saddles |
+| Brush | bonneted cab, flat bed, white tank, pump, HoseReel (turns), 4 lockers, brush guard | bed on frame posts |
+| Chief | the deputy's SUV in red with white roof, FIRE cut into the front doors | agency cars' platform |
+| 1970s | V8 hood, 2-door cab, raised rear roof with windows, 2 rear doors, stretcher, fins, chrome, beacons | frame rails |
+| 1950s | rounded hood (opens) and fenders, open cab with 2 doors, Bell (swings), running boards, pump panel, hose bed | frame rails |
 
 ## Sources
 

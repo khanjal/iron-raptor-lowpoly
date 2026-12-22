@@ -330,19 +330,19 @@ def _barrel(p, colour, centre, radius, length, axis, n=10):
     p.loft_rings(colour, [common.ring_y(y + end * length / 2, x, z, radius, radius, n=n, p=2.0) for end in (-1, 1)])
 
 
-def hinge(p, role, axis, centre, radius, length, collars, colour):
+def hinge(p, role, axis, centre, radius, length, collars, colour, sides=None):
     """The rounded hinge edge of a moving part, centred on its pivot line so that it stays put as the part swings, with darker knuckles.
 
     The body's face stands GAP from the rounded edge, and HUG from the knuckles. centre is the middle of the line, axis "x", "y" or "z";
     collars are offsets along the line from centre."""
-    _barrel(p, colour, centre, radius, length, axis, n=8)
+    _barrel(p, colour, centre, radius, length, axis, n=sides or 8)
     k = "xyz".index(axis)
     for off in collars:
         at = list(centre)
         at[k] += off
         wide = radius < 0.035
         knuckle = (radius + GAP - HUG) * (math.cos(math.pi / 16) / math.cos(math.pi / 14) if wide else 1.0)
-        _barrel(p, TRIM, at, knuckle, 0.07, axis, n=14 if wide else 24)
+        _barrel(p, TRIM, at, knuckle, 0.07, axis, n=sides or (14 if wide else 24))
     FACTS[p.name].setdefault("hinges", []).append({"role": role, "axis": axis, "centre": list(centre), "radius": radius,
                                                    "length": length, "collars": list(collars)})
 
@@ -488,7 +488,7 @@ def mirror(p, colour, s, x, y, z):
     span(p, TRIM, s * (x + 0.005), s * (x + 0.07), y + 0.045, y + 0.055, z + 0.012, z + 0.108)
 
 
-def door(p, role, s, colour, pivot, bottom, belt, window, limit=70.0, mirror_at=None, extra=None):
+def door(p, role, s, colour, pivot, bottom, belt, window, limit=70.0, mirror_at=None, extra=None, sides=None):
     """A door hinged upright at `pivot`: skin with a shoulder, inner card, handle and a window in a leaning frame.
 
     bottom: the lower edge as (y, z) points from front to back. window: (x_low, x_high, roof_z, [y front low, y front high, y back high,
@@ -506,7 +506,7 @@ def door(p, role, s, colour, pivot, bottom, belt, window, limit=70.0, mirror_at=
                 rings.append([(x_out - s * 0.06, y, z - 0.14), (x_out, y, z - 0.14), (x_out - s * 0.042, y, z),
                               (x_out - s * 0.061, y, z)])
             hexa(p, colour, rings[0], rings[1])
-        _door_hinge(p, role, s, colour, pivot, bottom[0][1], belt)
+        _door_hinge(p, role, s, colour, pivot, bottom[0][1], belt, sides)
         zl = max(z for _, z in bottom) + 0.06
         span(p, CABIN, x_out - s * 0.072, x_out - s * 0.055, y0 + 0.06, y1 - 0.06, zl, interp(belt, (y0 + y1) / 2) - 0.08)
         span(p, CABIN, x_out - s * 0.11, x_out - s * 0.07, (y0 + y1) / 2 - 0.16, (y0 + y1) / 2 + 0.12, zl + 0.12, zl + 0.16)
@@ -552,13 +552,13 @@ def _ribbon(p, s, out, deep, shallow, a, b, inner=True):
         p.poly(BLK, quad, facing=(face, 0, 0))
 
 
-def _door_hinge(p, role, s, colour, pivot, z_low, belt):
+def _door_hinge(p, role, s, colour, pivot, z_low, belt, sides=None):
     """The rounded front edge of a side door: upright to the shoulder line, then leaning in with the shoulder."""
     x, y = pivot[0], pivot[1]
     z_top = interp(belt, y)
     z_shoulder = z_top - 0.14
     length = z_shoulder - z_low
-    hinge(p, role, "z", (x, y, z_low + length / 2), DOOR_R, length, (-length / 2 + 0.07, length / 2 - 0.05), colour)
+    hinge(p, role, "z", (x, y, z_low + length / 2), DOOR_R, length, (-length / 2 + 0.07, length / 2 - 0.05), colour, sides)
     p.loft_rings(colour, [common.ring_z(z_shoulder - 0.002, x, y, DOOR_R, DOOR_R, n=8),
                           common.ring_z(z_top, x - s * DOOR_R, y, DOOR_R, DOOR_R, n=8)])
 
@@ -1034,16 +1034,12 @@ def _cab_side(p, body, s, hw, belt, top=2.38, extra=None):
 
 
 def _ambulance_paint(p, body, s, hw):
-    """The stripe and the cross on a side of the box, and on the left the filler flap under them."""
+    """The stripe on a side of the box, and on the left the filler flap under it. (The word is cut into the band above the windows.)"""
     stripe = rect(-0.85, 2.68, 0.82, 0.945)
     marks = [(stripe, [(RED, stripe, [])])]
     if s > 0:
         marks.append(fuel_flap(body, 2.45, 0.70))
     inlay(p, s, hw, *marks)
-    y, z, out, arm = 1.05, 1.335, 0.26, 0.075
-    cross = [(y + a, z + b) for a, b in ((-arm, -out), (arm, -out), (arm, -arm), (out, -arm), (out, arm), (arm, arm),
-                                         (arm, out), (-arm, out), (-arm, arm), (-out, arm), (-out, -arm), (-arm, -arm))]
-    inlay(p, s, hw, (cross, [(RED, cross, [])]))
 
 
 def _cab_stripe(p, s, x_out, y0, y1):
@@ -1066,7 +1062,9 @@ def _ambulance_box_side(p, body, s, hw):
     w0, w1 = (-0.25, 0.45) if s > 0 else (-0.80, -0.18)           # the kerb side's window is ahead of the seats' head pads
     span(p, body, s * (hw - 0.06), s * hw, -0.858, w0, 1.62, 2.02)
     span(p, body, s * (hw - 0.06), s * hw, w1, 2.69, 1.62, 2.02)
-    span(p, body, s * (hw - 0.06), s * hw, -0.858, 2.69, 2.02, 2.38)
+    import rescue_parts                                          # (it builds on this module, so it is taken when it is wanted)
+    rescue_parts.panel(p, body, "+x" if s > 0 else "-x", s * hw, -0.858, 2.69, 2.02, 2.38, deep=0.06,
+                       text=rescue_parts.US["words"]["ambulance"], ink=RED, h=0.22, foot=2.05)
     quad = [(s * (hw - 0.03), y, z) for y, z in ((w0, 1.623), (w1, 1.623), (w1, 2.017), (w0, 2.017))]
     frame(p, BLK, quad, 0.04)
     p.poly(GLASS, quad, facing=(s, 0, 0))

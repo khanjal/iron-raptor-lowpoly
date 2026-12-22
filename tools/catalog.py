@@ -1764,3 +1764,10 @@ import catalog_emergency  # noqa: E402
 BUILD.update(catalog_emergency.BUILD_EMERGENCY)
 for _id, _r in catalog_emergency.ASSETS_EMERGENCY.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Ambulances and fire engines (tools/catalog_rescue.py) ===========================================================
+import catalog_rescue  # noqa: E402
+
+BUILD.update(catalog_rescue.BUILD_RESCUE)
+for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
