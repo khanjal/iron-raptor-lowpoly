@@ -68,18 +68,23 @@ def pad(p, colour, centre, size, c=0.04, e=0.03, rot=(0, 0, 0), crown=0.0):
     """A soft block: corners cut by c seen from above, top and bottom edges bevelled by e, the top raised by crown in the middle."""
     cx, cy, cz = centre
     w, d, h = size
-    e = min(e, h * 0.45)
+    e = min(e, h * 0.45, min(w, d) * 0.25)
     turn = Matrix.Translation(Vector(centre)) @ (Matrix.Rotation(radians(rot[2]), 4, "Z") @ Matrix.Rotation(radians(rot[1]), 4, "Y")
                                                  @ Matrix.Rotation(radians(rot[0]), 4, "X")) @ Matrix.Translation(-Vector(centre))
     layers = [(cz - h / 2, e), (cz - h / 2 + e, 0.0), (cz + h / 2 - e, 0.0), (cz + h / 2, e)] if e else [(cz - h / 2, 0.0), (cz + h / 2, 0.0)]
     if crown:
         layers.append((cz + h / 2 + crown, min(w, d) * 0.28))
-    rings = [[turn @ Vector((x, y, z)) for x, y in octagon(cx, cy, w - 2 * i, d - 2 * i, max(c - i * 0.4, 0.004))] for z, i in layers]
+    rings = []
+    for z, i in layers:
+        a, b = w - 2 * i, d - 2 * i
+        cut = min(max(c - i * 0.4, 0.004), 0.45 * min(a, b))       # corners cut past the middle would cross and turn the block inside out
+        rings.append([turn @ Vector((x, y, z)) for x, y in octagon(cx, cy, a, b, cut)])
     p.loft_rings(colour, rings)
 
 
 def extrude(p, colour, outline, axis, a, b, bevel=0.0):
     """A flat shape pushed from a to b along axis. outline: (y, z) for x, (x, z) for y, (x, y) for z. bevel shrinks the two end faces."""
+    bevel = min(bevel, abs(b - a) * 0.4)        # more than half the depth would cross the two ends and turn the shape inside out
     def point(u, v, t):
         return Vector({"x": (t, u, v), "y": (u, t, v), "z": (u, v, t)}[axis])
     mu = sum(u for u, _ in outline) / len(outline)
@@ -99,13 +104,22 @@ def extrude(p, colour, outline, axis, a, b, bevel=0.0):
         p.loft_rings(colour, [ring(a, 0), ring(b, 0)])
 
 
+def _tangent(pts, i, loop):
+    """The way a path runs at point i; on a loop the first and last point look across the join."""
+    last = len(pts) - 1
+    if loop and i in (0, last):
+        return pts[1] - pts[last - 1]
+    return pts[min(i + 1, last)] - pts[max(i - 1, 0)]
+
+
 def tube(p, colour, path, radius, n=5, radii=None):
     """A round bar along a polyline (radii: one per point, else radius throughout)."""
     pts = [Vector(q) for q in path]
+    loop = len(pts) > 3 and (pts[0] - pts[-1]).length < 1e-5
     rings = []
     side = None
     for i, q in enumerate(pts):
-        ahead = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+        ahead = _tangent(pts, i, loop)
         ahead.normalize()
         if side is None:
             side = ahead.orthogonal().normalized()
@@ -113,7 +127,9 @@ def tube(p, colour, path, radius, n=5, radii=None):
         other = ahead.cross(side)
         r = radii[i] if radii else radius
         rings.append([q + side * r * cos(2 * pi * k / n + pi / n) + other * r * sin(2 * pi * k / n + pi / n) for k in range(n)])
-    p.loft_rings(colour, rings)
+    if loop:
+        rings[-1] = rings[0]                        # a ring of rod joins itself: no end caps buried in it
+    p.loft_rings(colour, rings, cap=not loop)
 
 
 def arc(cx, cz, r, a0, a1, n):

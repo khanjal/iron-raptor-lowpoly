@@ -15,7 +15,6 @@ STEEL_GREY = "office_grey"
 DESKS = "desks"
 CUBICLE = "cubicle"
 STORAGE = "storage"
-DRAWER = "Drawer"
 
 # ---------------------------------------------------------------- office
 
@@ -120,7 +119,8 @@ def desk_l(p):
     for x, y in ((-0.75, -0.89), (-0.25, -0.89), (0.75, -0.20), (0.75, 0.30), (-0.75, 0.30), (-0.25, -0.20)):
         p.box(IRON, (x, y, 0.351), (0.04, 0.04, 0.702))
     for a, b in (((-0.75, -0.89), (-0.75, 0.30)), ((-0.75, 0.30), (0.75, 0.30)), ((0.75, 0.30), (0.75, -0.20))):
-        tube(p, IRON, [(a[0], a[1], 0.20), (b[0], b[1], 0.20)], 0.015, n=4)
+        along = (Vector((b[0], b[1], 0)) - Vector((a[0], a[1], 0))).normalized() * 0.008      # end inside the posts, not on each other
+        tube(p, IRON, [(a[0] + along.x, a[1] + along.y, 0.20), (b[0] - along.x, b[1] - along.y, 0.20)], 0.015, n=4)
     pad(p, WHITE, (0.0, 0.30, 0.45), (1.48, 0.02, 0.26), c=0.004, e=0)
     pad(p, WHITE, (0.30, 0.27, 0.62), (0.70, 0.14, 0.02), c=0.004, e=0)
     p.box(IRON, (0.30, 0.30, 0.66), (0.66, 0.03, 0.08))
@@ -190,7 +190,7 @@ def whiteboard_stand(p):
     p.box(GALV, (0, -0.05, 0.895), (0.90, 0.08, 0.022))
     for x in (-0.18, -0.02):
         p.box(IRON, (x, -0.055, 0.919), (0.12, 0.028, 0.028))
-    p.box(IRON, (0, 0, 1.894), (0.30, 0.03, 0.016))
+    p.box(IRON, (0, 0, 1.896), (0.30, 0.044, 0.02))           # the top clip, proud of the frame front and back
 
 
 def wastebasket(p):

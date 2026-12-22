@@ -16,9 +16,18 @@ ON_LINE = 0.0006        # m: a hinge's knuckle has its middle on the line
 DRAWER_KEPT = 0.25      # the share of a drawer's box that stays in the case at full travel
 
 
-def furniture():
+def every_piece():
     manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-    return [a for a in manifest["assets"] if a["type"].startswith("furniture") and a.get("parts")]
+    return [a for a in manifest["assets"] if a["type"].startswith("furniture")]
+
+
+def furniture_ids():
+    return [a["id"] for a in every_piece()]
+
+
+def furniture():
+    """The pieces with moving parts."""
+    return [a for a in every_piece() if a.get("parts")]
 
 
 def read_glb(path):

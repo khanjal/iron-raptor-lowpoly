@@ -8,7 +8,7 @@ import random
 from math import cos, pi, sin
 
 import props_lib
-from furniture_shapes import hinge_body, hinge_door, lid_hinge, BLACK, BROWN, DARK, GALV, GREEN, GREY, IRON, WHITE, WOOD, ajar, arc, extrude, octagon, pad, tube
+from furniture_shapes import hinge_body, hinge_door, lid_hinge, BLACK, BROWN, DARK, GALV, GREEN, GREY, IRON, WHITE, WOOD, ajar, arc, extrude, floor, octagon, pad, tube
 
 SHELF = "Shelf"
 COPPER = "copper"
@@ -99,8 +99,8 @@ def _case(p, colour, w, y0, y1, z0, z1, t=0.03):
         p.box(colour, (0, mid - 0.002, z), (w - 2 * t + 0.004, d - 0.008, 0.024))
 
 
-def _door(p, role, hinge_x, free_x, z, y, limit, a, thick=0.022):
-    """A hinged door part from hinge_x to free_x over the heights z = (bottom, top), its middle plane at y. Returns the part's context."""
+def _door(p, role, hinge_x, z, y, limit, a):
+    """A hinged door part turning at hinge_x over the heights z = (bottom, top), its middle plane at y. Returns the part's context."""
     pivot = (hinge_x, y, (z[0] + z[1]) / 2)
     return p.part(role, pivot=pivot, kind=HINGE, axis="z", limit=limit, rest=limit * ajar(role) * a)
 
@@ -160,7 +160,7 @@ def wardrobe(p, a=0.0):
     z = DOOR_Z
     for role, side, limit in (("DoorL", -1, -110), ("DoorR", 1, 110)):
         _hinges(p, side * 0.49, WARDROBE_FRONT, side, WARDROBE_HINGES)
-        with _door(p, role, side * 0.49, 0, z, WARDROBE_FRONT, limit, a):
+        with _door(p, role, side * 0.49, z, WARDROBE_FRONT, limit, a):
             _leaves(p, side * 0.49, WARDROBE_FRONT, side, WARDROBE_HINGES)
             x0, x1 = sorted((side * 0.49, side * 0.001))
             _leaf(p, WOOD, DARK, x0, x1, z, -0.2875)
@@ -179,13 +179,13 @@ def wardrobe_damaged(p, a=1.0):
     z = DOOR_Z
     for side in (-1, 1):
         _hinges(p, side * 0.49, WARDROBE_FRONT, side, WARDROBE_HINGES)
-    with _door(p, "DoorL", -0.49, 0, z, WARDROBE_FRONT, -110, a):
+    with _door(p, "DoorL", -0.49, z, WARDROBE_FRONT, -110, a):
         _leaves(p, -0.49, WARDROBE_FRONT, -1, WARDROBE_HINGES)
         _leaf(p, body, trim, -0.49, -0.001, z, -0.2875)
         _cover_strip(p, trim, -0.2875, z)
         _knob(p, trim, -0.07, 0.96, -0.2985)
         p.box(body, (-0.25, -0.307, 0.62), (0.40, 0.012, 0.075), rot=(0, 14, 0))         # a splintered board nailed askew
-    with _door(p, "DoorR", 0.49, 0, z, WARDROBE_FRONT, 110, a):
+    with _door(p, "DoorR", 0.49, z, WARDROBE_FRONT, 110, a):
         _leaves(p, 0.49, WARDROBE_FRONT, 1, WARDROBE_HINGES)
         for x0, x1 in ((0.001, 0.11), (0.383, 0.49)):                                   # the panel is gone: only the frame is left
             p.box(body, ((x0 + x1) / 2, -0.2875, 0.935), (x1 - x0, 0.022, 1.70))
@@ -241,7 +241,7 @@ def cabinet(p, a=0.0):
                                  ("DoorLL", -1, -105, (0.052, 0.578)), ("DoorLR", 1, 105, (0.052, 0.578))):
         ends = (z[0] + 0.08, z[1] - 0.08)
         _hinges(p, side * 0.39, -0.1908, side, ends)
-        with _door(p, role, side * 0.39, 0, z, -0.1908, limit, a):
+        with _door(p, role, side * 0.39, z, -0.1908, limit, a):
             _leaves(p, side * 0.39, -0.1908, side, ends)
             x0, x1 = sorted((side * 0.39, side * 0.001))
             if role[4] == "U":
@@ -305,6 +305,7 @@ def locker(p, a=0.0):
     _case(p, green, 0.40, -0.251, 0.25, 0.03, 1.74, t=0.018)
     extrude(p, green, [(-0.249, 1.738), (0.249, 1.738), (0.249, 1.80), (-0.19, 1.78)], "x", -0.199, 0.199)
     p.box(GALV, (0, 0.01, 1.40), (0.368, 0.44, 0.014))                              # the hat shelf
+    p.cyl(GALV, (0, 0.0, 1.30), 0.012, 0.368, n=5, axis="x")                        # the hanging rod under it
     _hinges(p, 0.2, -0.251, 1, (0.20, 0.88, 1.56))
     with p.part("Door", pivot=(0.2, -0.251, 0.885), kind=HINGE, axis="z", limit=110, rest=110 * ajar("Door") * a):
         _leaves(p, 0.2, -0.251, 1, (0.20, 0.88, 1.56))
@@ -317,7 +318,7 @@ def locker(p, a=0.0):
         p.box(GALV, (-0.135, -0.283, 0.92), (0.035, 0.022, 0.15))
         p.box(IRON, (-0.135, -0.299, 0.92), (0.022, 0.018, 0.05))
     p.slot(SHELF, (0, 0, 1.41), (0.32, 0.4, 0.3))
-    p.slot(FLOOR, (0, 0, 0.056), (0.32, 0.4, 1.25))
+    p.slot(FLOOR, (0, 0, 0.056), (0.32, 0.4, 1.23))
 
 
 def safe(p, a=0.0):
@@ -349,13 +350,14 @@ def suitcase(p, a=0.0):
     """A leather case with mustard corner caps, two straps and a carry handle on the front."""
     leather, cap = BROWN, "fabric_mustard"
     for sy in (-1, 1):
-        p.box(leather, (0, sy * 0.19, 0.0705), (0.58, 0.02, 0.139))
+        p.box(leather, (0, sy * 0.19, 0.0705), (0.60, 0.02, 0.139))
     for sx in (-1, 1):
         p.box(leather, (sx * 0.29, 0, 0.0705), (0.02, 0.36, 0.139))
     p.box(leather, (0, 0, 0.01), (0.56, 0.36, 0.018))
     for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.box(cap, (sx * 0.272, sy * 0.176, 0.028), (0.058, 0.052, 0.056))
+        for sy in (-1, 1):                                  # corner caps: plates on the two outer faces, nothing inside the case
+            p.box(cap, (sx * 0.277, sy * 0.2015, 0.028), (0.054, 0.005, 0.056))
+            p.box(cap, (sx * 0.3015, sy * 0.1745, 0.028), (0.005, 0.049, 0.056))
         p.box(cap, (sx * 0.15, -0.204, 0.07), (0.045, 0.008, 0.135))
         p.box(cap, (sx * 0.07, -0.21, 0.11), (0.022, 0.02, 0.022))
     tube(p, cap, [(-0.07, -0.21, 0.11), (-0.045, -0.214, 0.075), (0.045, -0.214, 0.075), (0.07, -0.21, 0.11)], 0.011, n=5)
@@ -498,6 +500,7 @@ def bookcase_modern(p):
     tone = [WHITE, GREY, WOOD]
     for x0, x1, z in ((-0.50, -0.16, 0.185), (0.18, 0.50, 0.625), (0.24, 0.56, 1.085)):
         _book_row(p, rng, x0, x1, z, 0.36, tone, slump=False)
+    floor(p)                                                     # the splayed legs' ends, flat on the ground
 
 
 def jar_shelf(p):
