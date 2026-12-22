@@ -148,7 +148,20 @@ def apply_part_names(assets, entries=None):
         mapping = names.get(a["id"])
         if not mapping or a["id"] in catalog.PAINTS:
             continue
-        name_parts(a, mapping, entries)
+        if mapping.get("$only"):
+            listed_parts(a, mapping, entries)
+        else:
+            name_parts(a, mapping, entries)
+
+
+def listed_parts(a, mapping, entries):
+    """A model whose entry says "$only": its paintable parts are exactly the swatches listed, in that order (the first is the main colour). What a
+    rotten or topping choice alone adds is left out, so no colour box paints something that is not on screen."""
+    names = [n for n, _ in entries]
+    a["paintable"] = [{"part": part, "swatch": names.index(sw), "hex": entries[names.index(sw)][1]} for sw, part in mapping.items() if sw[0] != "$"]
+    labels = [p["part"] for p in a["paintable"]]
+    if len(labels) != len(set(labels)):
+        raise ValueError(f"{a['id']}: two parts called the same in part_names.json: {labels}")
 
 
 def name_parts(a, mapping, entries):
@@ -169,6 +182,9 @@ def apply_aliases(assets):
     for a in assets:
         if a["id"] in catalog.ALIASES:
             a["aliases"] = [catalog.ALIASES[a["id"]]]
+        if a["id"] in catalog.ROTTEN_IDS:
+            a["aliases"] = a.get("aliases", []) + catalog.ROTTEN_IDS[a["id"]]
+            a["tags"] = sorted(set(a["tags"]) | {"rotten"})
 
 
 def apply_themes(doc, assets, entries):

@@ -3,6 +3,7 @@
 A model is a function that draws on a Food; `draw` turns it into a props_lib.Prop (which contents.py finishes and exports), keeping the model's real
 size. Option choices (toppings, Fresh and Rotten) are separate meshes, made by `finish_options` after Prop.finish()."""
 import math
+from contextlib import contextmanager
 from random import Random
 
 import bmesh
@@ -55,10 +56,12 @@ TRAY = "porcelain"
 # what each colour of food turns into when it goes off (colours not listed, trays and tins among them, keep theirs)
 DRIED, SPOILT, OLIVE = "fabric_mustard", "rust_dark", "mould"      # what yellows, reds and greens turn
 KETCHUP, SAUCE_CHEESE, CHILI, BEAN = "berry_red", "food_orange", "rust_dark", "meat_red"        # sauces
-TOPPING = "Topping"                                                # the option group of what goes on top
+TOPPING = "Topping"
+PROUD = 0.0006                                                     # how far a printed label stands off its pack
+SINK = 0.0009                                                      # how far a mark's edge goes into what carries it                                                # the option group of what goes on top
 GONE_OFF = {CRUST: BROWN, DOUGH: TAN, CREAM: TAN, BROWN: DARK, YELLOW: DRIED, BANANA: BROWN, GOLD: BROWN, ORANGE: RUST, TAN: BROWN,
             RED: SPOILT, BERRY: SPOILT, BARN: SPOILT, PINK: TAN, MEAT: BROWN, RUST: DARK, GREEN: OLIVE, LEAF: "dirt",
-            GRASS: OLIVE, STEM: DRIED, BLADE: DRIED, HEART: "straw", CHEESE: DRIED, "cheese_rind": BROWN,
+            GRASS: OLIVE, "fabric_green": OLIVE, "siding_green": "dirt", STEM: DRIED, BLADE: DRIED, HEART: "straw", CHEESE: DRIED, "cheese_rind": BROWN,
             "apple_green": OLIVE, "apple_yellow": DRIED, "lemon": DRIED, "pear_green": OLIVE, "grape_green": OLIVE,
             "corn_cob": DRIED, "lettuce_heart": "straw", "fabric_grey": OLIVE, "label_white": TAN}
 
@@ -72,6 +75,7 @@ class Food:
     """Faces gathered per palette colour. Each face is a list of points running counter-clockwise seen from outside."""
 
     def __init__(self):
+        self.plain = set()                                        # ids of the faces of dishes and tools
         self.faces = {}
         self.matrix = Matrix.Identity(4)
         self.choices = []                                    # (group, choice, default, none, Food)
@@ -79,6 +83,10 @@ class Food:
 
     def face(self, colour, pts):
         self.faces.setdefault(colour, []).append([self.matrix @ V(p) for p in pts])
+
+    def put(self, colour, pts):
+        """A face given in the drawing's coordinates, whatever moved() is in force."""
+        self.faces.setdefault(colour, []).append([V(p) for p in pts])
 
     def two_sided(self, colour, pts, back=None):
         """A thin sheet seen from both sides: the back stands a hair behind, so the two are never welded into one face."""
@@ -182,12 +190,81 @@ class Food:
             self.face(colour, list(tri))
 
     def disc(self, colour, at, normal, r, n=6, lift=0.0004):
-        """A flat round mark lying just off a surface."""
-        normal = V(normal).normalized()
+        """A round mark on a surface: its rim sunk a millimetre into it, its middle standing `lift` proud (and no less than half a millimetre)."""
+        normal = (self.matrix.to_3x3() @ V(normal)).normalized()
+        c = self.matrix @ V(at)
+        if self.faces:
+            hit, facing, _, _ = self.tree().find_nearest(c, 0.008)
+            if hit is not None:
+                c, normal = hit, facing if facing.dot(normal) > 0.3 else normal
         u = normal.orthogonal().normalized()
         w = normal.cross(u)
-        c = V(at) + normal * lift
-        self.face(colour, [c + (u * math.cos(TAU * k / n) + w * math.sin(TAU * k / n)) * r for k in range(n)])
+        rim = [c - normal * SINK + (u * math.cos(TAU * k / n) + w * math.sin(TAU * k / n)) * r for k in range(n)]
+        crown = c + normal * max(lift, 0.0005)
+        for k in range(n):
+            self.put(colour, [rim[k], rim[(k + 1) % n], crown])
+
+    def snap(self, point, reach=0.008):
+        """The point of what is drawn so far nearest to `point`, or `point` itself when nothing is that close."""
+        if not self.faces:
+            return V(point)
+        hit = self.tree().find_nearest(self.matrix @ V(point), reach)[0]
+        return self.matrix.inverted() @ hit if hit is not None else V(point)
+
+    def rest(self, build, floor=0.0):
+        """Draws build(food) lifted or dropped until its lowest point stands on `floor`."""
+        other = Food()
+        build(other)
+        drop = V((0, 0, floor - min(p.z for p in other.points())))
+        for colour, faces in other.faces.items():
+            for face in faces:
+                self.face(colour, [p + drop for p in face])
+
+    @contextmanager
+    def dish(self):
+        """What the food is served on or cut with: rot and speckles leave it alone."""
+        before = {colour: len(faces) for colour, faces in self.faces.items()}
+        yield
+        for colour, faces in self.faces.items():
+            self.plain.update(id(face) for face in faces[before.get(colour, 0):])
+
+    def decal(self, colour, outline):
+        """A label printed on the front: an (x, z) outline, anticlockwise from the front, pressed onto whatever is already drawn there.
+        It is cut where the pack's facets meet, so it lies on a round or soft pack as closely as on a flat one."""
+        tree = self.tree()
+        outline = [(x + self.matrix.translation.x, z + self.matrix.translation.z) for x, z in outline]          # decals are moved, never turned
+
+        def depth(x, z):
+            hit = tree.ray_cast(V((x, -1.0, z)), V((0, 1, 0)))[0]
+            return hit.y if hit is not None else tree.find_nearest(V((x, -0.05, z)))[0].y
+
+        for piece in _facets(self, outline, depth):
+            front = [V((x, depth(x, z) - PROUD, z)) for x, z in piece]
+            self.put(colour, front)
+            for i, (x, z) in enumerate(piece):
+                u, w = piece[(i + 1) % len(piece)]
+                if _on_outline(((x + u) / 2, (z + w) / 2), outline):
+                    j = (i + 1) % len(piece)
+                    self.put(colour, [front[j], front[i], V((x, front[i].y + PROUD + SINK, z)), V((u, front[j].y + PROUD + SINK, w))])
+
+    def freckle(self, colour, count, radius, seed, rise=(0.2, 1.0)):
+        """Patches of another colour lying on what has been drawn so far: skin spots, browning, flour."""
+        tree = _tree(self)
+        lo, hi = _bounds(self.points())
+        mid, size = (lo + hi) / 2, max(hi - lo)
+        rng = Random(seed)
+        placed = []
+        for _ in range(count * 40):
+            if len(placed) == count:
+                break
+            turn, up = rng.uniform(0, TAU), rng.uniform(*rise)
+            flat = math.sqrt(max(1.0 - up * up, 0.0))
+            out = V((math.cos(turn) * flat, math.sin(turn) * flat - 0.3, up)).normalized()
+            aim = mid + V((rng.uniform(-0.35, 0.35) * (hi.x - lo.x), rng.uniform(-0.35, 0.35) * (hi.y - lo.y), 0))
+            hit, normal, _, _ = tree.ray_cast(aim + out * size * 2, -out)
+            if hit is not None and normal.dot(out) > 0.35 and all((hit - other).length > radius * 2.2 for other in placed):
+                placed.append(hit)
+                _patch(self, tree, hit, normal, radius * rng.uniform(0.75, 1.2), (colour, colour), 0.0006, rng, n=6)
 
     # ----- groups
     def option(self, group, choice, build, default=False, none=None):
@@ -200,10 +277,15 @@ class Food:
         build(other)
         self.parts.append((role, V(pivot), axis, limit, rest, other))
 
-    def condition(self, build, sag=0.12, mould=4, bruise=2, spore=GREEN_MOULD, seed=1):
+    def condition(self, build, blotch=0.15, sag=0.12, mould=4, bruise=2, spore=GREEN_MOULD, seed=1):
         """Draw `build` as the Fresh choice of a Condition group, and again gone off as the Rotten one."""
         self.option("Condition", "Fresh", build, default=True)
-        self.option("Condition", "Rotten", _rotten(build, sag, mould, bruise, spore, seed))
+        self.option("Condition", "Rotten", _rotten(build, sag, mould, bruise, spore, seed, blotch))
+
+    def tree(self):
+        """What can be lain on: this drawing and, when a choice is built over one, the drawing under it."""
+        under = getattr(self, "under", None)
+        return _tree(self, under) if under else _tree(self)
 
     def points(self):
         return [p for faces in self.faces.values() for f in faces for p in f]
@@ -240,13 +322,65 @@ def _blotch(point, seed, scale):
     return total / 3
 
 
+def _clip(poly, axis, value, keep):
+    """The part of a flat polygon on one side of a line x = value (axis 0) or z = value (axis 1)."""
+    out = []
+    for i, a in enumerate(poly):
+        b = poly[(i + 1) % len(poly)]
+        da, db = (a[axis] - value) * keep, (b[axis] - value) * keep
+        if da >= 0:
+            out.append(a)
+        if da * db < 0:
+            t = da / (da - db)
+            out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    return out
+
+
+def _is_flat(outline, depth):
+    """Whether what lies behind an outline is one plane."""
+    mid = (sum(x for x, _ in outline) / len(outline), sum(z for _, z in outline) / len(outline))
+    pts = list(outline) + [((x + mid[0]) / 2, (z + mid[1]) / 2) for x, z in outline] + [mid]
+    samples = [V((x, depth(x, z), z)) for x, z in pts]
+    normal = (samples[1] - samples[0]).cross(samples[2] - samples[0])
+    if normal.length < 1e-9:
+        return False
+    normal.normalize()
+    return all(abs((p - samples[0]).dot(normal)) < 0.0002 for p in samples)
+
+
+def _facets(q, outline, depth):
+    """The outline cut along the lines of the vertices behind it."""
+    pieces = [list(outline)]
+    if _is_flat(outline, depth):
+        return pieces
+    for axis, index in ((0, 0), (1, 2)):
+        low, high = min(p[axis] for p in outline), max(p[axis] for p in outline)
+        lines = sorted({round(p[index], 4) for p in q.points() if p.y < 0 and low + 0.001 < p[index] < high - 0.001})
+        for line in lines:
+            pieces = [half for piece in pieces for half in (_clip(piece, axis, line, -1), _clip(piece, axis, line, 1)) if len(half) > 2]
+    return [piece for piece in pieces if _area(piece) > 1e-7]
+
+
+def _area(poly):
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1]))) / 2
+
+
+def _on_outline(point, outline):
+    for a, b in zip(outline, outline[1:] + outline[:1]):
+        dx, dz = b[0] - a[0], b[1] - a[1]
+        length = math.hypot(dx, dz)
+        if length and abs((point[0] - a[0]) * dz - (point[1] - a[1]) * dx) / length < 1e-6:
+            return True
+    return False
+
+
 def _bounds(pts):
     lo = V([min(p[i] for p in pts) for i in range(3)])
     hi = V([max(p[i] for p in pts) for i in range(3)])
     return lo, hi
 
 
-def _rotten(build, sag, mould, bruise, spore, seed):
+def _rotten(build, sag, mould, bruise, spore, seed, blotch):
     def make(q):
         build(q)
         lo, hi = _bounds(q.points())
@@ -258,64 +392,110 @@ def _rotten(build, sag, mould, bruise, spore, seed):
             drop = 1.0 - sag * min(max(0.5 + side * 1.6, 0.0), 1.0)
             return V((p.x, p.y, lo.z + (p.z - lo.z) * drop))
 
-        faces = {}
+        faces, plain = {}, set()
         for colour, polys in q.faces.items():
             for poly in polys:
-                off = _blotch(sum(poly, V()) / len(poly), seed, 9.0 / size) > 0.15
+                off = id(poly) not in q.plain and _blotch(sum(poly, V()) / len(poly), seed, 9.0 / size) > blotch
                 new = GONE_OFF.get(colour, colour) if off else colour
-                faces.setdefault(new, []).append([slump(p) for p in poly])
-        q.faces = faces
+                slumped = [slump(p) for p in poly]
+                faces.setdefault(new, []).append(slumped)
+                if id(poly) in q.plain:
+                    plain.add(id(slumped))
+        q.faces, q.plain = faces, plain
         _grow(q, mould, bruise, spore, seed)
     return make
 
 
-def _tree(q):
+def _tree(*drawings):
     verts, polys = [], []
-    for faces in q.faces.values():
+    for faces in (f for q in drawings for f in q.faces.values()):
         for f in faces:
             polys.append(list(range(len(verts), len(verts) + len(f))))
             verts.extend(f)
     return BVHTree.FromPolygons(verts, polys)
 
 
+def _pieces(q):
+    """The separate solids of a drawing, dishes left out: lists of polygons joined by shared corners."""
+    polys = [poly for faces in q.faces.values() for poly in faces if id(poly) not in q.plain]
+    owner = list(range(len(polys)))
+
+    def find(i):
+        while owner[i] != i:
+            owner[i] = owner[owner[i]]
+            i = owner[i]
+        return i
+
+    seen = {}
+    for i, poly in enumerate(polys):
+        for p in poly:
+            key = (round(p.x, 4), round(p.y, 4), round(p.z, 4))
+            if key in seen:
+                owner[find(i)] = find(seen[key])
+            else:
+                seen[key] = i
+    groups = {}
+    for i, poly in enumerate(polys):
+        groups.setdefault(find(i), []).append(poly)
+    return list(groups.values())
+
+
+def _solid(polys):
+    verts, faces = [], []
+    for poly in polys:
+        faces.append(list(range(len(verts), len(verts) + len(poly))))
+        verts.extend(poly)
+    return BVHTree.FromPolygons(verts, faces)
+
+
 def _grow(q, mould, bruise, spore, seed):
-    """Bruises and mould patches lying on whatever the upper surface is."""
-    tree = _tree(q)
-    lo, hi = _bounds(q.points())
+    """Bruises and mould patches, each lying on one piece of food where it faces upward."""
+    whole = _tree(q)
+    solids = [_solid(polys) for polys in _pieces(q)]
+    food = [p for polys in _pieces(q) for p in polys]
+    lo, hi = _bounds([p for poly in food for p in poly])
     mid, size = (lo + hi) / 2, max(hi - lo)
     rng = Random(seed + 7)
     wanted = [(BRUISE, 0.12, 0.0009)] * bruise + [(spore, 0.092, 0.0016)] * mould
     placed = []
     for colours, share, lift in wanted:
-        for _ in range(30):
+        for _ in range(60):
             turn, rise = rng.uniform(0, TAU), rng.uniform(0.25, 1.0)
             out = V((math.cos(turn) * (1 - rise * 0.5), math.sin(turn) * (1 - rise * 0.5) - 0.25, rise)).normalized()
             aim = mid + V((rng.uniform(-0.3, 0.3) * (hi.x - lo.x), rng.uniform(-0.3, 0.3) * (hi.y - lo.y), 0))
-            hit, normal, _, _ = tree.ray_cast(aim + out * size * 2, -out)
-            clear = hit is not None and normal.dot(out) > 0.2 and hit.z > lo.z + (hi.z - lo.z) * 0.15
-            if clear and all((hit - other).length > size * 0.16 for other in placed):
+            hit, normal, _, _ = whole.ray_cast(aim + out * size * 2, -out)
+            if hit is None or normal.dot(out) <= 0.2 or any((hit - other).length <= size * 0.16 for other in placed):
+                continue
+            tree = next((t for t in solids if (t.find_nearest(hit)[0] - hit).length < 1e-5), None)
+            radius = size * share * rng.uniform(0.75, 1.1)
+            height = lift * max(size / 0.1, 0.6)
+            if tree and any(_patch(q, tree, hit, normal, radius * s, colours, height, rng) for s in (1.0, 0.65, 0.4)):
                 placed.append(hit)
-                _patch(q, tree, hit, normal, size * share * rng.uniform(0.75, 1.1), colours, lift * max(size / 0.1, 0.6), rng)
                 break
 
 
-def _patch(q, tree, centre, normal, radius, colours, lift, rng):
-    """A rounded two-tone patch that follows the surface it lies on."""
+def _patch(q, tree, centre, normal, radius, colours, lift, rng, n=9):
+    """A rounded two-tone patch following the surface it lies on; nothing is drawn, and False returned, where that surface will not carry it."""
     u = normal.orthogonal().normalized()
     w = normal.cross(u)
-    n = 9
 
     def settle(angle, reach, height):
-        for shrink in (1.0, 0.7, 0.45, 0.2):
-            offset = (u * math.cos(angle) + w * math.sin(angle)) * reach * shrink
-            point, _, _, _ = tree.ray_cast(centre + offset + normal * radius, -normal, radius * 2)
-            if point is not None and abs((point - centre).dot(normal)) < reach * 0.7:
-                return point + normal * height
-        return centre + normal * height
+        offset = (u * math.cos(angle) + w * math.sin(angle)) * reach
+        point, facing, _, _ = tree.ray_cast(centre + offset + normal * radius, -normal, radius * 2)
+        if point is None or facing.dot(normal) < 0.45 or abs((point - centre).dot(normal)) > reach * 0.6:
+            return None
+        return point + normal * height
 
     reach = [radius * rng.uniform(0.85, 1.15) for _ in range(n)]
-    outer = [settle(TAU * k / n, reach[k], lift * 0.5) for k in range(n)]
+    outer = [settle(TAU * k / n, reach[k], -SINK) for k in range(n)]
     inner = [settle(TAU * k / n, reach[k] * 0.55, lift) for k in range(n)]
+    if None in outer or None in inner:
+        return False
+    # the middle of every outer edge must lie on the surface too, or the patch is stretched over a groove
+    for k in range(n):
+        middle = (outer[k] + outer[(k + 1) % n]) / 2
+        if (tree.find_nearest(middle)[0] - middle).length > 0.0025:
+            return False
     top = centre + normal * lift * 1.4
     for k in range(n):
         j = (k + 1) % n
@@ -323,6 +503,7 @@ def _patch(q, tree, centre, normal, radius, colours, lift, rng):
             pts = _distinct(pts)
             if len(pts) > 2:
                 q.face(colour, pts)
+    return True
 
 
 # ===== Into a Prop =============================================================================================
@@ -358,7 +539,7 @@ def draw(name, build, fit=None):
     if not prop.parts:                                       # everything is a choice: the body is a mark under the food, on the floor
         first = next(iter(food.choices[0][4].faces))
         bm = prop._bm(first)
-        bm.faces.new([bm.verts.new((0.004 * math.cos(-TAU * k / 6), 0.004 * math.sin(-TAU * k / 6), 0.0002)) for k in range(6)])
+        bm.faces.new([bm.verts.new((0.0001 * math.cos(-TAU * k / 3), 0.0001 * math.sin(-TAU * k / 3), 0.0001)) for k in range(3)])
     for role, pivot, axis, limit, rest, other in food.parts:
         with prop.part(role, pivot=pivot, kind="hinge", axis=axis, limit=limit, rest=rest):
             _fill(prop, other, move)

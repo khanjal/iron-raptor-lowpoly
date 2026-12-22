@@ -105,8 +105,8 @@ class Paints(unittest.TestCase):
     def test_manifest_lists_the_paints_on_the_base(self):
         doc = json.loads((ROOT / "site" / "manifest.json").read_text())
         apple = next(a for a in doc["assets"] if a["id"] == "FD_Apple_01")
-        self.assertEqual([p["name"] for p in apple["paints"]], ["Red", "Green", "Yellow", "Rotten"])
-        self.assertEqual([p["part"] for p in apple["paintable"]], ["Skin", "Leaf"])
+        self.assertEqual([p["name"] for p in apple["paints"]], ["Red", "Green", "Yellow"])
+        self.assertEqual([p["part"] for p in apple["paintable"]], ["Skin", "Blush", "Leaf", "Stalk"])
         self.assertIn("rotten", apple["tags"])
         self.assertFalse(any(a["id"] == "FD_Apple_Green_01" for a in doc["assets"]))
 
@@ -181,6 +181,9 @@ class PartNames(unittest.TestCase):
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, catalog.ASSETS, aid)
             self.assertNotIn(aid, catalog.PAINTS, f"{aid}: its parts are named in catalog.PAINTS")
+            mapping = {k: v for k, v in mapping.items() if k != "$only"}
+            if "$main" in mapping and len(mapping) > 1 and mapping["$main"] in [v for k, v in mapping.items() if k != "$main"]:
+                mapping.pop("$main")                # a "$only" entry says the main colour's name twice: once by swatch
             for sw, name in mapping.items():
                 if sw != "$main":                   # "$main" names the first part, the model's main colour
                     self.assertIn(sw, swatches, f"{aid}: {sw}")
@@ -201,6 +204,11 @@ class PartNames(unittest.TestCase):
         counts = {a["id"]: a.get("paintable") or [] for a in doc["assets"]}
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, parts, f"{aid} is not in the manifest")
+            if mapping.get("$only"):                # the entry is the whole list of parts, the main colour first
+                listed = [(sw, name) for sw, name in mapping.items() if sw[0] != "$"]
+                self.assertEqual([(ENTRIES[p["swatch"]][0], p["part"]) for p in counts[aid]], listed, aid)
+                self.assertEqual(mapping["$main"], listed[0][1], aid)
+                continue
             if "$main" in mapping:
                 self.assertEqual(len(counts[aid]), 1, f"{aid}: '$main' is only for models with a single part (a model with several keeps Main)")
                 self.assertEqual(first[aid], mapping["$main"], f"{aid}: first part")

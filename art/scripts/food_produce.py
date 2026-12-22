@@ -32,9 +32,13 @@ def apple_body(f, colour):
     f.lathe(colour, profile, n=15, wave=_ridged(5, 0.05, 3))
 
 
+BLUSH = {"cloth_red": "berry_red", "apple_green": "pear_green"}
+
+
 def _apple(colour, seed):
     def build(f):
         apple_body(f, colour)
+        f.freckle(BLUSH.get(colour, "golden"), 2, 0.017, seed + 3, rise=(0.0, 0.5))
         _stalk(f, (0, 0, 0.064), 0.024, 0.0026)
         f.leaf(GREEN, (0.003, 0, 0.078), (0.036, -0.008, 0.084), 0.018)
 
@@ -53,6 +57,7 @@ def _orange(f):
                      (0.072, 0.001)], n=14, wave=lambda i, k: 1 - 0.018 * ((i + k) % 2))
     f.lathe(GREEN, [(0.071, 0.008), (0.076, 0.004)], n=5, bottom=False)
     f.leaf(GREEN, (0.002, 0, 0.074), (0.034, 0.006, 0.079), 0.017)
+    f.freckle("basket_orange", 12, 0.0028, 112)
 
 
 def orange(f):
@@ -106,6 +111,15 @@ def banana_bunch(f):
 
 
 def _carrot(f):
+    f.rest(_lying_carrot)
+
+
+def _lying_carrot(f):
+    with f.moved(tilt=90):
+        _upright_carrot(f)
+
+
+def _upright_carrot(f):
     profile = [(0.000, 0.0012), (0.030, 0.0065), (0.070, 0.0115), (0.074, 0.0103), (0.110, 0.0160), (0.114, 0.0148), (0.140, 0.0195),
                (0.152, 0.0180), (0.156, 0.0070)]
     f.lathe(ORANGE, profile, n=8)
@@ -116,7 +130,7 @@ def _carrot(f):
 
 
 def carrot(f):
-    """Reads by: a ringed orange taper standing under a feathery green top."""
+    """Reads by: a ringed orange taper lying with its feathery green top."""
     f.condition(_carrot, sag=0.1, mould=4, spore=WHITE_MOULD, seed=241)
 
 
@@ -130,7 +144,7 @@ def _star(f, at, r, colour, points=5, lift=0.004):
 def _tomato(f):
     profile = [(0.003, 0.014), (0.000, 0.024), (0.012, 0.036), (0.028, 0.040), (0.044, 0.035), (0.052, 0.022), (0.050, 0.008), (0.047, 0.001)]
     f.lathe(RED, profile, n=15, wave=_ridged(5, 0.07, 3))
-    _star(f, (0, 0, 0.0535), 0.028, GREEN)
+    _star(f, (0, 0, 0.0545), 0.028, GREEN, lift=0.0025)
     _stalk(f, (0, 0, 0.047), 0.018, 0.0028, colour=GREEN)
 
 
@@ -155,6 +169,7 @@ def _lemon(f):
                 (0.033, 0.0065), (0.0375, 0.004)]
     _along_x(f, LEMON, stations, 12, 0.029, wave=0.975)
     f.disc(GREEN, (0.0375, 0, 0.029), (1, 0, 0), 0.0042)
+    f.freckle(GOLD, 9, 0.0032, 111)
 
 
 def lemon(f):
@@ -168,6 +183,8 @@ def _pear(f):
     f.lathe(PEAR, profile, n=11)
     _stalk(f, (0, 0, 0.098), 0.024, 0.0024, lean=0.009)
     f.leaf(GREEN, (0.002, 0, 0.108), (0.032, -0.006, 0.112), 0.016)
+    f.freckle(GOLD, 2, 0.016, 113, rise=(0.0, 0.5))
+    f.freckle("dead_wood", 7, 0.0022, 114)
 
 
 def pear(f):
@@ -210,6 +227,7 @@ def _potato(f):
         a = math.radians(a)
         r = 0.0262 if abs(x) < 0.03 else 0.0225
         f.disc(EYE, (x, 1.22 * r * math.cos(a), 0.026 + r * math.sin(a)), (0, math.cos(a), math.sin(a)), 0.0036, n=5, lift=0.0012)
+    f.freckle("fabric_brown", 6, 0.0085, 115)
 
 
 def potato(f):
@@ -218,6 +236,7 @@ def potato(f):
 
 
 PAPERY = "crust"
+SAVOY, SAVOY_PALE, SAVOY_DEEP = "fabric_green", "siding_green", "roof_green"       # a cabbage's blue-greens
 
 
 def _onion(f):
@@ -236,88 +255,143 @@ def onion(f):
     f.condition(_onion, sag=0.14, mould=4, seed=301)
 
 
-def _cob(f):
-    """A long ear: every other column of kernels a deeper yellow, each kernel a bump."""
-    zs = [0.030 + 0.0125 * i for i in range(13)]
-    profile = [(z, 0.0285 * (1.0 - (max(i - 6, 0) / 8.0) ** 2)) for i, z in enumerate(zs)]
-    f.lathe(lambda _i, k: KERNEL if k % 2 else GOLD, profile + [(0.190, 0.006)], n=14, wave=lambda i, _k: 1.0 - 0.10 * (i % 2))
-
-
-def _husk(f, colour, turn, reach, drop):
-    """A husk leaf peeled back from the foot of the ear, its tip lying low and out."""
-    with f.moved(turn=turn):
-        path = ((0.022, 0.026, 0.012), (0.034, 0.062, 0.021), (reach * 0.72, 0.056, 0.019), (reach, drop, 0.002))
-        rows = [[V((r - 0.004, -half, z)), V((r, 0, z + 0.002)), V((r - 0.004, half, z))] for r, z, half in path]
-        for a, b in zip(rows, rows[1:]):
-            for j in range(2):
-                f.two_sided(colour, [a[j], a[j + 1], b[j + 1], b[j]])
-
-
-def _corn(f):
-    _cob(f)
-    for turn, reach, drop in ((10, 0.074, 0.010), (130, 0.070, 0.016), (250, 0.072, 0.006)):
-        _husk(f, BLADE, turn, reach, drop)
-    for turn, reach, drop in ((70, 0.062, 0.028), (190, 0.058, 0.022), (310, 0.064, 0.034)):
-        _husk(f, STEM, turn, reach, drop)
-    f.lathe(STEM, [(0.000, 0.012), (0.018, 0.022), (0.036, 0.031)], n=8, top=False)
-    for dx, dy in ((0.012, 0.000), (-0.008, 0.008), (-0.002, -0.011)):
-        f.tube(GOLD, [(0, 0, 0.188), (dx * 0.6, dy * 0.6, 0.206), (dx * 1.6, dy * 1.6, 0.214)], [0.0022, 0.0014, 0.0005], n=3)
-
-
-def corn(f):
-    """Reads by: rows of bumpy yellow kernels in peeled-back green husks, with silk."""
-    f.condition(_corn, sag=0.08, mould=4, spore=WHITE_MOULD, seed=311)
-
-
-def _cup_row(r, z, half, wave, droop):
-    """Five points round an arc: one row of a cupped leaf, its corners dropped to round the tip off."""
+def _ear_ring(x, r, lift, pinch):
+    """A ring round the ear (which lies along X): nine rows of kernels, each a crest between two grooves."""
     out = []
-    for j in (-2, -1, 0, 1, 2):
-        t = half * j / 2
-        out.append(V((r * math.cos(t), r * math.sin(t), z + wave * (-1) ** j - droop * (j / 2) ** 2)))
+    for k in range(18):
+        a = TAU * k / 18
+        s = r * pinch * (1.0 if k % 2 else 0.89)
+        out.append(V((x, s * math.cos(a), lift + s * math.sin(a))))
     return out
 
 
-def _cup(f, colour, turn, reach, high, wide, rib=None, frill=0.0):
-    """A cupped leaf wrapping up from the foot of a head."""
+def _ear(f):
+    rings, shades = [], []
+    for i in range(10):
+        x = -0.090 + 0.0185 * i
+        r = 0.0265 * (1.0 - (max(i - 5, 0) / 6.0) ** 2)
+        lift = 0.027 + 0.012 * i / 9
+        rings.append(_ear_ring(x, r, lift, 0.92))
+        shades.append(i)
+        if i < 9:
+            rings.append(_ear_ring(x + 0.0092, r * 0.98, lift + 0.0007, 1.03))
+            shades.append(i)
+    f.loft(lambda band, k: KERNEL if (((k + 1) // 2) + shades[band]) % 2 else GOLD, rings)
+    f.ball(GOLD, (0.0765, 0, 0.039), 0.0105, n=9, rings=2)
+
+
+def _husk(f, colour, path):
+    """A husk leaf: (x, y, z, half width) from the foot of the ear to its tip, folded along its middle."""
+    rows = []
+    for x, y, z, half in path:
+        rows.append([V((x, y - half, z)), V((x, y, z + half * 0.22)), V((x, y + half, z))])
+    for a, b in zip(rows, rows[1:]):
+        for j in range(2):
+            f.two_sided(colour, [a[j], b[j], b[j + 1], a[j + 1]])
+
+
+def _corn(f):
+    _ear(f)
+    for side, colour, end in ((-1, BLADE, 0.012), (1, STEM, -0.010)):
+        _husk(f, colour, ((-0.090, side * 0.008, 0.026, 0.016), (-0.060, side * 0.031, 0.024, 0.024), (-0.018, side * 0.040, 0.010, 0.023),
+                          (end + 0.030, side * 0.050, 0.003, 0.004)))
+    _husk(f, STEM, ((-0.090, 0.000, 0.022, 0.014), (-0.066, 0.002, 0.004, 0.026), (-0.030, 0.004, 0.002, 0.021), (0.000, 0.012, 0.001, 0.003)))
+    f.tube(STEM, [(-0.118, 0, 0.016), (-0.102, 0, 0.022), (-0.086, 0, 0.027)], [0.0085, 0.0095, 0.019], n=7)
+    for y, z in ((-0.016, 0.040), (-0.004, 0.047), (0.012, 0.043)):
+        f.tube(GOLD, [(-0.087, y * 0.4, 0.040), (-0.096, y, z + 0.006), (-0.112, y * 1.5, z - 0.004)], [0.0016, 0.0012, 0.0004], n=3)
+
+
+def _lying_corn(f):
+    with f.moved(turn=-22):
+        _corn(f)
+
+
+def corn(f):
+    """Reads by: a long ear lying down, straight rows of two-yellow kernels, pale husks peeled back from a short stalk."""
+    f.condition(_lying_corn, sag=0.08, mould=4, spore=WHITE_MOULD, seed=311)
+
+
+def _shell_point(at, radius, squash, turn, rise):
+    x, y, z = at
+    return V((x + radius * math.cos(rise) * math.cos(turn), y + radius * math.cos(rise) * math.sin(turn), z + radius * squash * math.sin(rise)))
+
+
+def _leaf_points(turn, at, radius, squash, half, low, high, curl, wavy):
+    """The surface of a leaf lying round a head: u from its foot to its rim, v from one side to the other."""
+    def point(u, v):
+        narrow = 1.0 - 0.30 * u ** 4 - 0.40 * (1.0 - u) ** 2
+        rise = math.radians(low + (high - low) * u * (1.0 - 0.22 * v * v))
+        ripple = wavy * math.sin(v * 7.5) * u ** 3
+        return _shell_point(at, radius * (1.0 + curl * u ** 3 + ripple), squash, math.radians(turn + v * half * narrow), rise)
+    return point
+
+
+def _wrap(f, colour, turn, at, radius, squash, half, low, high, curl=0.0, wavy=0.0, vein=None):
+    """A broad leaf from elevation `low` to `high` (degrees), `half` degrees to each side of `turn`, its rim curled out and waved."""
+    rows, cols = 4, 6
+    point = _leaf_points(turn, at, radius, squash, half, low, high, curl, wavy)
+    grid = [[point(i / rows, j / cols * 2 - 1) for j in range(cols + 1)] for i in range(rows + 1)]
+    for a, b in zip(grid, grid[1:]):
+        for j in range(cols):
+            f.two_sided(colour, [a[j], a[j + 1], b[j + 1], b[j]])
+    if vein:
+        _veins(f, vein, point, at, radius)
+
+
+def _veins(f, colour, point, at, radius):
+    """A midrib from the foot of a leaf with a rib branching off to each side, half sunk in the leaf."""
+    def on(v, u):
+        p = point(u, v)
+        return p + (p - V(at)).normalized() * radius * 0.004
+
+    f.tube(colour, [on(0, u) for u in (0.04, 0.25, 0.5, 0.75)], [radius * 0.060, radius * 0.045, radius * 0.028, radius * 0.010], n=4)
+    for side in (-1, 1):
+        f.tube(colour, [on(0, 0.25), on(side * 0.30, 0.50), on(side * 0.55, 0.66)], [radius * 0.035, radius * 0.022, radius * 0.007], n=4)
+
+
+def _flat_leaf(f, colour, turn, reach):
+    """A loose outer leaf lying open, broad and round at the rim."""
     with f.moved(turn=turn):
-        path = ((0.010, 0.006, 0.45), (reach * 0.86, high * 0.22, 1.05), (reach, high * 0.62, 1.05), (reach * 0.86, high * 0.90, 0.85), (reach * 0.70, high, 0.55))
-        half = min(wide / reach, 1.05)
-        rows = [_cup_row(r, z, half * w, frill * (-1) ** i if i > 1 else 0.0, 0.12 * high * (i == len(path) - 1)) for i, (r, z, w) in enumerate(path)]
-        for i, (a, b) in enumerate(zip(rows, rows[1:])):
+        spine = ((0.030, 0.016, 0.012), (0.058, 0.044, 0.005), (reach * 0.86, 0.054, 0.008), (reach * 0.97, 0.040, 0.017),
+                 (reach, 0.018, 0.022))
+        rows = [[V((r, -half, z + 0.009)), V((r, -half * 0.5, z)), V((r + 0.004, 0, z + 0.003)), V((r, half * 0.5, z)), V((r, half, z + 0.010))]
+                for r, half, z in spine]
+        for a, b in zip(rows, rows[1:]):
             for j in range(4):
-                stripe = rib if rib and j == 1 and i < 2 else colour
-                f.two_sided(stripe, [a[j], a[j + 1], b[j + 1], b[j]])
+                f.two_sided(colour, [a[j], b[j], b[j + 1], a[j + 1]])
+        f.tube(RIB, [(0.028, 0, 0.014), (0.060, 0, 0.0085), (reach * 0.82, 0, 0.0105)], [0.0044, 0.0030, 0.0010], n=4)
 
 
 def _cabbage(f):
-    f.ball(BLADE, (0, 0, 0.078), 0.064, n=10, rings=4, squash=0.95)
-    f.lathe(RIB, [(0.000, 0.022), (0.022, 0.030)], n=8)
-    for k in range(3):
-        _cup(f, STEM, 120 * k + 15, 0.072, 0.142, 0.050)
-    for k in range(3):
-        _cup(f, GRASS, 120 * k + 75, 0.078, 0.118, 0.052, rib=RIB)
-    for k in range(4):
-        _cup(f, LEAF, 90 * k + 40, 0.090, 0.072, 0.055, rib=RIB, frill=0.004)
+    centre = (0, 0, 0.072)
+    f.lathe(SAVOY_PALE, [(0.000, 0.028), (0.012, 0.050)] + [(0.072 - 0.068 * math.cos(math.radians(d)), 0.072 * math.sin(math.radians(d)))
+                                                             for d in (55, 80, 105, 130, 155)] + [(0.140, 0.004)], n=16)
+    for turn in (-90, 30, 150):
+        _wrap(f, SAVOY, turn, centre, 0.0738, 0.96, 66, -62, 46, vein=RIB)
+    for turn in (-30, 90, 210):
+        _wrap(f, SAVOY_DEEP, turn, centre, 0.0762, 0.96, 54, -70, 12, vein=RIB)
 
 
 def cabbage(f):
-    """Reads by: a pale tight ball wrapped in darker veined leaves that flare at the foot."""
+    """Reads by: a tight smooth blue-green ball, its leaves hugging it, with bold pale veins."""
     f.condition(_cabbage, sag=0.18, mould=4, spore=WHITE_MOULD, seed=321)
 
 
 def _lettuce(f):
-    f.ball(HEART, (0, 0, 0.050), 0.040, n=9, rings=3, squash=1.2)
-    for k in range(5):
-        _cup(f, BLADE, 72 * k, 0.052, 0.126, 0.038, rib=HEART, frill=0.004)
-    for k in range(5):
-        _cup(f, STEM, 72 * k + 36, 0.080, 0.090, 0.050, rib=BLADE, frill=0.005)
-    f.lathe(HEART, [(0.000, 0.020), (0.016, 0.028)], n=8)
+    centre = (0, 0, 0.052)
+    f.ball(HEART, centre, 0.064, n=12, rings=5, squash=0.68)
+    for turn in (-70, 50, 170):
+        _wrap(f, HEART, turn, centre, 0.069, 0.68, 72, -50, 72, curl=0.02, wavy=0.040)
+    for turn in (-130, -10, 110):
+        _wrap(f, BLADE, turn, centre, 0.077, 0.62, 78, -66, 46, curl=0.10, wavy=0.050, vein=RIB)
+    for turn, reach in ((-100, 0.104), (25, 0.110), (150, 0.100)):
+        _flat_leaf(f, STEM, turn, reach)
+    f.lathe(RIB, [(0.000, 0.024), (0.014, 0.030)], n=10)
 
 
 def lettuce(f):
-    """Reads by: an open rosette of frilled leaves, dark at the edge, pale in the heart."""
-    f.condition(_lettuce, sag=0.3, mould=3, spore=WHITE_MOULD, seed=331)
+    """Reads by: a flattish head of broad wavy leaves curling out round a pale heart, white ribs from the base, loose leaves lying open."""
+    f.condition(_lettuce, sag=0.2, mould=3, spore=WHITE_MOULD, seed=331)
 
 
 def _pumpkin(f):
@@ -401,7 +475,7 @@ def _cut_melon(f):
     for k in range(8):
         t = TAU * k / 8 + 0.3
         radial = V((0, math.cos(t), math.sin(t)))
-        at = mid + V((-0.0052, b * 0.45 * math.cos(t), c * 0.45 * math.sin(t)))
+        at = mid + V((-0.0036, b * 0.45 * math.cos(t), c * 0.45 * math.sin(t)))
         _seed(f, at, -radial, radial.cross(V((1, 0, 0))), V((-1, 0, 0)))
     f.tube(BARK, [(a - 0.006, centre_y, c), (a + 0.012, centre_y, c + 0.004), (a + 0.018, centre_y - 0.010, c + 0.016)], [0.006, 0.0045, 0.0035], n=5)
 
@@ -414,16 +488,17 @@ def melon_slice(f, apex, y0, y1, radius=0.150, spread=38):
         return [V((apex.x + r * math.sin(t), y, apex.z - r * math.cos(t))) for t in angles]
 
     shares = (1.0, 0.90, 0.82)
+    before = {colour: len(faces) for colour, faces in f.faces.items()}
     front = [arc(radius * s, y0) for s in shares]
     back = [arc(radius * s, y1) for s in shares]
     top0, top1 = V((apex.x, y0, apex.z)), V((apex.x, y1, apex.z))
     for i, colour in enumerate((GRASS, PITH)):
         for k in range(6):
-            f.face(colour, [front[i][k], front[i][k + 1], front[i + 1][k + 1], front[i + 1][k]])
-            f.face(colour, [back[i + 1][k], back[i + 1][k + 1], back[i][k + 1], back[i][k]])
+            f.face(colour, [front[i + 1][k], front[i + 1][k + 1], front[i][k + 1], front[i][k]])
+            f.face(colour, [back[i][k], back[i][k + 1], back[i + 1][k + 1], back[i + 1][k]])
     for k in range(6):
-        f.face(BERRY, [front[2][k], front[2][k + 1], top0])
-        f.face(BERRY, [back[2][k + 1], back[2][k], top1])
+        f.face(BERRY, [front[2][k + 1], front[2][k], top0])
+        f.face(BERRY, [back[2][k], back[2][k + 1], top1])
         f.face(LEAF, [front[0][k], back[0][k], back[0][k + 1], front[0][k + 1]])
     for end, flip in ((0, True), (6, False)):
         near = [front[0][end], front[1][end], front[2][end], top0]
@@ -431,16 +506,33 @@ def melon_slice(f, apex, y0, y1, radius=0.150, spread=38):
         for i, colour in enumerate((GRASS, PITH, BERRY)):
             quad = [near[i], near[i + 1], far[i + 1], far[i]]
             f.face(colour, quad[::-1] if flip else quad)
+    for colour, faces in f.faces.items():                    # wound from inside above: turn the skin of the slice outward
+        for face in faces[before.get(colour, 0):]:
+            face.reverse()
     k = radius / 0.150
     for dx, drop in ((-0.030, 0.100), (0, 0.108), (0.030, 0.100), (-0.016, 0.072), (0.016, 0.072), (0, 0.045)):
         _seed(f, V((apex.x + dx * k, y0 - 0.0002, apex.z - drop * k)), V((0, 0, 1)), V((1, 0, 0)), V((0, -1, 0)))
 
 
-def _watermelon(f):
-    _cut_melon(f)
-    melon_slice(f, V((0.062, 0, 0.150)), -0.128, -0.088)
+def _whole_melon(f):
+    a, b, c = 0.180, 0.126, 0.124
+    xs = [-a + 0.0005, -0.165, -0.125, -0.065, 0.0, 0.065, 0.125, 0.165, a - 0.0005]
+    rings = [_melon_ring(x, a, b, c, 0, 0.07 if i % 2 else -0.07, n=24) for i, x in enumerate(xs)]
+    f.loft(lambda _i, k: LEAF if k % 4 in (0, 1) else GRASS, rings)
+    f.freckle(PITH, 1, 0.042, 352, rise=(-0.15, 0.05))
+    f.tube(BARK, [(a - 0.006, 0, c), (a + 0.012, 0, c + 0.004), (a + 0.018, -0.010, c + 0.016)], [0.006, 0.0045, 0.0035], n=5)
 
 
 def watermelon(f):
-    """Reads by: red flesh with black seeds inside a striped skin: the cut melon and one slice."""
-    f.condition(_watermelon, sag=0.08, mould=5, spore=WHITE_MOULD, seed=351)
+    """Reads by: a big uncut oval striped light and dark green, with a pale field spot and a stalk."""
+    f.condition(_whole_melon, sag=0.08, mould=5, spore=WHITE_MOULD, seed=351)
+
+
+def _half_melon(f):
+    with f.moved(turn=62):
+        _cut_melon(f)
+
+
+def watermelon_cut(f):
+    """Reads by: half a melon, its round face of red flesh, black seeds and white rind turned out."""
+    f.condition(_half_melon, sag=0.08, mould=5, spore=WHITE_MOULD, seed=353)

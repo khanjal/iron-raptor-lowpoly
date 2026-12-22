@@ -2,7 +2,7 @@
 import math
 from random import Random
 
-from food_kit import (SAUCE_CHEESE, KETCHUP, BEAN, CHILI, TOPPING, BARK, BERRY, BLUE_MOULD, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, LABEL_WHITE, ORANGE, PAPER,
+from food_kit import (BARK, BERRY, BLUE_MOULD, CREAM, CRUST, DARK, DOUGH, GREEN, LABEL_WHITE, ORANGE, PAPER,
                       PINK, RED, TAU, V, WHITE_MOULD, YELLOW)
 from food_produce import melon_slice
 
@@ -98,6 +98,7 @@ HOLE_SPOTS = ((-0.026, -0.008, 0.019, CRUST), (0.010, -0.022, 0.019, ICING), (0.
 def _holes(f):
     for x, y, z, colour in HOLE_SPOTS:
         f.ball(colour, (x, y, z), 0.019, n=9, rings=4)
+    f.freckle("label_white", 16, 0.0026, 133, rise=(0.3, 1.0))
 
 
 def donut_holes(f):
@@ -119,10 +120,10 @@ def donut_box(f):
         f.box(PINK, (0, y, 0.016), (0.240, 0.004, 0.032))
     for x in (-0.118, 0.118):
         f.box(PINK, (x, 0, 0.016), (0.004, 0.168, 0.032))
-    with f.moved(at=(0, 0.088, 0.032), tilt=0, roll=-18):
-        f.box(PINK, (0, 0.004, 0.084), (0.240, 0.004, 0.168))
-        f.box(PAPER, (0, 0.0012, 0.084), (0.150, 0.0016, 0.070))
-    icings = (PINK, ICING, LABEL_WHITE, YELLOW)
+    with f.moved(at=(0, 0.0855, 0.0312), tilt=0, roll=-18):
+        f.box(PINK, (0, 0.002, 0.084), (0.240, 0.004, 0.168))
+        f.box(PAPER, (0, -0.0006, 0.084), (0.150, 0.0016, 0.070))
+    icings = (RED, ICING, LABEL_WHITE, YELLOW)
     for i in range(12):
         col, row = i % 4, i // 4
         _mini(f, ((col - 1.5) * 0.056, (row - 1) * 0.054, 0.004), icings[(i + row) % 4], i * 23)
@@ -140,8 +141,9 @@ def _oh(f, at, tilt, turn, r=0.0085):
 
 def cereal_bowl(f):
     """Reads by: a bowl of milk full of little rings, a spoon standing in it."""
-    f.lathe(BOWL, [(0, 0.040), (0.006, 0.046), (0.030, 0.072), (0.058, 0.085), (0.062, 0.082), (0.056, 0.078)], n=18, top=False)
-    f.lathe(LABEL_WHITE, [(0.046, 0.070), (0.050, 0.0745)], n=18, bottom=False)
+    f.lathe(BOWL, [(0, 0.040), (0.006, 0.046), (0.030, 0.072), (0.058, 0.085), (0.062, 0.082), (0.056, 0.078),
+                   (0.030, 0.068), (0.010, 0.046)], n=18)
+    f.lathe(LABEL_WHITE, [(0.045, 0.0736), (0.050, 0.0756)], n=18, bottom=False)
     rng = Random(12)
     spots = [(0.0, 0.0)] + [(0.028 * math.cos(TAU * k / 6), 0.028 * math.sin(TAU * k / 6)) for k in range(6)]
     spots += [(0.055 * math.cos(TAU * k / 11 + 0.3), 0.055 * math.sin(TAU * k / 11 + 0.3)) for k in range(11)]
@@ -155,9 +157,11 @@ def cereal_pieces(f):
     rng = Random(13)
     for k in range(9):
         a, r = TAU * k / 9, 0.030 + 0.012 * (k % 3)
-        _oh(f, (r * math.cos(a), r * math.sin(a), 0.0032), rng.uniform(-6, 6), rng.uniform(0, 60), r=0.0105)
-    for at, tilt in (((0.000, 0.004, 0.0032), 0), ((0.004, 0.000, 0.010), 12), ((-0.012, -0.012, 0.005), 50)):
-        _oh(f, at, tilt, rng.uniform(0, 60), r=0.0105)
+        tilt, turn = rng.uniform(-6, 6), rng.uniform(0, 60)
+        f.rest(lambda q, at=(r * math.cos(a), r * math.sin(a), 0), tilt=tilt, turn=turn: _oh(q, at, tilt, turn, r=0.0105))
+    for (x, y), low, tilt in (((0.000, 0.004), 0.0, 0), ((0.004, 0.000), 0.0052, 12), ((-0.012, -0.012), 0.0, 50)):
+        turn = rng.uniform(0, 60)
+        f.rest(lambda q, x=x, y=y, tilt=tilt, turn=turn: _oh(q, (x, y, 0), tilt, turn, r=0.0105), floor=low)
 
 
 def cereal_bag(f):
@@ -167,16 +171,17 @@ def cereal_bag(f):
     for z, hx, hy in stations:
         rings.append([V((x, y, z)) for x, y in ((-hx, -hy), (0, -hy * 1.15), (hx, -hy), (hx * 1.05, 0), (hx, hy), (0, hy * 1.15), (-hx, hy),
                                                 (-hx * 1.05, 0))])
-    f.loft(PAPER, rings, top=False)
-    f.lathe(PAPER, [(0.148, 0.95), (0.150, 0.93)], n=8, sx=0.055, sy=0.028, bottom=False)
-    f.box(BOWL, (0, -0.0425, 0.070), (0.084, 0.006, 0.060))
-    _oh(f, (0.000, -0.048, 0.070), 0, 0, r=0.001)
+    inner = [[V((p.x * 0.975, p.y * 0.96, max(p.z, 0.0015))) for p in ring] for ring in rings]
+    f.loft(PAPER, rings + inner[::-1])
+    f.decal(BOWL, [(-0.042, 0.040), (0.042, 0.040), (0.042, 0.100), (-0.042, 0.100)])
+    for colour, r in ((CRUST, 0.018), (PAPER, 0.007)):
+        f.decal(colour, [(r * math.cos(TAU * k / 8), 0.070 + r * math.sin(TAU * k / 8)) for k in range(8)])
     rng = Random(14)
     for i in range(12):
         x, y = -0.040 + 0.016 * (i % 6), rng.uniform(-0.018, 0.018)
-        _oh(f, (x, y, 0.158 + 0.008 * (i // 6)), rng.uniform(-40, 40), rng.uniform(0, 60), r=0.0100)
+        _oh(f, (x, y, 0.1555 + 0.0066 * (i // 6)), rng.uniform(-40, 40), rng.uniform(0, 60), r=0.0100)
     for x, y in ((0.066, -0.040), (0.084, -0.028), (0.052, -0.054), (0.090, -0.052)):
-        _oh(f, (x, y, 0.0032), 0, x * 900, r=0.0100)
+        f.rest(lambda q, x=x, y=y: _oh(q, (x, y, 0), 0, x * 900, r=0.0100))
 
 
 # ===== Cut fruit ===============================================================================================
@@ -196,7 +201,7 @@ def _spokes(f, at, r, colour, count, roll, turn):
     with f.moved(at=at, turn=turn, roll=roll):
         for k in range(count):
             a = TAU * k / count
-            tip = V((r * math.cos(a), r * math.sin(a), 0.0006))
+            tip = V((r * math.cos(a), r * math.sin(a), 0.0004))
             side = V((-math.sin(a), math.cos(a), 0)) * r * 0.035
             f.face(colour, [V((0, 0, 0.0006)), tip - side, tip + side])
 
@@ -239,7 +244,7 @@ def _apple_cut(f):
         for x in (-0.006, 0.006):
             f.disc(BARK, (x, 0, 0), (0, 0, 1), 0.0042, n=5, lift=0.0016)
         f.tube(BARK, [(0, 0.030, 0.001), (0.001, 0.042, 0.006), (0.006, 0.047, 0.014)], [0.0018, 0.0018, 0.0022], n=4)
-    _half_moon(f, (0.042, -0.012, 0.0), 0.030, RED, CREAM, CREAM, -32)
+    f.rest(lambda q: _half_moon(q, (0.042, -0.012, 0.0), 0.030, RED, CREAM, CREAM, -32))
 
 
 def apple_cut(f):
@@ -265,9 +270,13 @@ def lemon_cut(f):
 
 
 def _two_slices(f):
-    melon_slice(f, V((-0.020, 0, 0.138)), -0.030, 0.004)
-    with f.moved(at=(0.092, 0.040, 0.006), turn=24, roll=-90):
-        melon_slice(f, V((0, 0, 0.138)), -0.030, 0.000, radius=0.132)
+    f.rest(lambda q: melon_slice(q, V((-0.020, 0, 0.150)), -0.030, 0.004))
+
+    def lying(q):
+        with q.moved(at=(0.092, 0.040, 0.006), turn=24, roll=-90):
+            melon_slice(q, V((0, 0, 0.138)), -0.030, 0.000, radius=0.132)
+
+    f.rest(lying)
 
 
 def watermelon_slice(f):
@@ -366,7 +375,8 @@ def _carton_ring(z, hx, hy, dip):
 
 def _carton(f):
     rings = [_carton_ring(0, 0.030, 0.017, 0), _carton_ring(0.062, 0.043, 0.025, 0.030)]
-    f.loft(RED, rings, top=False)
+    inner = [_carton_ring(0.0015, 0.0285, 0.0155, 0), _carton_ring(0.0615, 0.0415, 0.0235, 0.030)]
+    f.loft(RED, rings + inner[::-1])
     f.loft(PAPER, [_carton_ring(0.014, 0.0322, 0.0195, 0.0), _carton_ring(0.026, 0.0348, 0.0210, 0.0)], bottom=False, top=False)
 
 
@@ -374,70 +384,20 @@ def _fry(f, x, y, z0, z1, lean_x, lean_y):
     f.tube(FRY, [(x, y, z0), (x + lean_x, y + lean_y, z1)], [0.0047, 0.0047], n=4)
 
 
-def _fries(seed, count, low, high):
-    def build(f):
-        rng = Random(seed)
-        for i in range(count):
-            x = -0.028 + 0.056 * ((i * 7) % count) / count + rng.uniform(-0.003, 0.003)
-            y = -0.012 + 0.012 * (i % 3) + rng.uniform(-0.002, 0.002)
-            _fry(f, x, y, 0.030, rng.uniform(low, high), x * 0.42 + rng.uniform(-0.005, 0.005), y * 0.4)
-    return build
+def _carton_fries(f):
+    _sticks(f, 15, 15, 0.090, 0.116)
+    _sticks(f, 16, 9, 0.108, 0.132)
 
 
-TOP_FRIES = _fries(16, 9, 0.108, 0.132)
-
-
-def _puddle(f, colour, z, rx, ry, thick):
-    """One wavy-edged pool of sauce, domed, lying across whatever pokes up through it."""
-    n = 14
-    rings = []
-    for level, reach in ((-0.45, 0.62), (0.0, 1.0), (0.55, 0.86), (1.0, 0.45)):
-        ring = []
-        for k in range(n):
-            a = TAU * k / n
-            wave = reach * (1.0 + 0.11 * math.sin(3 * a + 1) + 0.06 * math.sin(5 * a))
-            ring.append(V((rx * wave * math.cos(a), ry * wave * math.sin(a), z + thick * level + 0.002 * math.sin(2 * a + level))))
-        rings.append(ring)
-    f.loft(colour, rings)
-
-
-def _run(f, colour, x, side, drop):
-    """A thick drip from the edge of the puddle down between the fries."""
-    y = side * 0.0235
-    path = [(x * 0.8, y * 0.55, 0.114), (x, y, 0.108), (x * 1.04, y * 1.12, 0.108 - drop * 0.6), (x * 1.04, y * 1.12, 0.108 - drop)]
-    f.tube(colour, path, [0.0062, 0.0058, 0.0048, 0.0064], n=5)
-
-
-def _sauce(f, colour):
-    TOP_FRIES(f)
-    _puddle(f, colour, 0.113, 0.041, 0.024, 0.012)
-    for x, side, drop in ((-0.028, -1, 0.026), (-0.004, -1, 0.038), (0.022, -1, 0.022), (0.031, 1, 0.028), (-0.020, 1, 0.022)):
-        _run(f, colour, x, side, drop)
-
-
-def _fries_ketchup(f):
-    _sauce(f, KETCHUP)
-
-
-def _fries_cheese(f):
-    _sauce(f, SAUCE_CHEESE)
-
-
-def _fries_chili(f):
-    _fries_cheese(f)
-    _puddle(f, CHILI, 0.127, 0.027, 0.016, 0.012)
-    for i, (x, y, z) in enumerate(((-0.014, -0.008, 0.1370), (0.002, 0.004, 0.1395), (0.015, -0.006, 0.1370), (-0.004, -0.011, 0.1345),
-                                   (0.012, 0.008, 0.1360))):
-        f.ico(BEAN, (x, y, z), 0.0046, scale=(1.5, 1, 0.8), turn=i * 1.4)
+def _sticks(f, seed, count, low, high):
+    rng = Random(seed)
+    for i in range(count):
+        x = -0.028 + 0.056 * ((i * 7) % count) / count + rng.uniform(-0.003, 0.003)
+        y = -0.012 + 0.012 * (i % 3) + rng.uniform(-0.002, 0.002)
+        _fry(f, x, y * 0.6, 0.0018, rng.uniform(low, high), x * 0.42 + rng.uniform(-0.005, 0.005), y * 0.4)
 
 
 def fries(f):
     """Reads by: yellow sticks fanning out of a scooped red carton."""
     _carton(f)
-    f.condition(_fries(15, 15, 0.090, 0.116), sag=0.0, mould=4, bruise=1, spore=WHITE_MOULD, seed=531)
-    f.option(TOPPING, "Plain", TOP_FRIES, default=True)
-    f.option(TOPPING, "Ketchup", _fries_ketchup)
-    f.option(TOPPING, "Cheese sauce", _fries_cheese)
-    f.option(TOPPING, "Chili cheese", _fries_chili)
-
-
+    f.condition(_carton_fries, blotch=-0.05, sag=0.0, mould=5, bruise=2, spore=WHITE_MOULD, seed=531)

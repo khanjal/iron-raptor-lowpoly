@@ -22,7 +22,8 @@ import food_meals
 import food_produce
 import food_packaged
 import food_new
-for _m in (common, props_lib, food_kit, food_meals, food_produce, food_packaged, food_new):
+import food_fries
+for _m in (common, props_lib, food_kit, food_meals, food_produce, food_packaged, food_new, food_fries):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
@@ -37,7 +38,7 @@ def item(group, name):
 
 
 # ===== Food ====================================================================================================
-# Each food is drawn in food_meals.py, food_produce.py, food_packaged.py or food_new.py on a food_kit.Food and sized here to its real size
+# Each food is drawn in food_meals.py, food_produce.py, food_packaged.py, food_new.py or food_fries.py on a food_kit.Food and sized here to its real size
 # (x, y, z in metres; None: as drawn). The keys of FOODS are the groups: CONTENT_LIST names and export folders.
 FOODS = {
     "produce": (
@@ -47,7 +48,7 @@ FOODS = {
         ("Orange", food_produce.orange, (0.077, 0.078, 0.078)),
         ("Banana", food_produce.banana, (0.202, 0.034, 0.052)),
         ("BananaBunch", food_produce.banana_bunch, (0.202, 0.158, 0.093)),
-        ("Carrot", food_produce.carrot, (0.039, 0.04, 0.206)),
+        ("Carrot", food_produce.carrot, None),
         ("Tomato", food_produce.tomato, (0.077, 0.076, 0.062)),
         ("Lemon", food_produce.lemon, (0.075, 0.057, 0.058)),
         ("Pear", food_produce.pear, (0.074, 0.074, 0.123)),
@@ -56,10 +57,11 @@ FOODS = {
         ("Strawberry", food_produce.strawberry, (0.048, 0.049, 0.066)),
         ("Potato", food_produce.potato, (0.093, 0.064, 0.05)),
         ("Onion", food_produce.onion, (0.08, 0.08, 0.097)),
-        ("Corn", food_produce.corn, (0.143, 0.131, 0.207)),
+        ("Corn", food_produce.corn, None),
         ("Lettuce", food_produce.lettuce, (0.175, 0.184, 0.126)),
         ("Cabbage", food_produce.cabbage, (0.181, 0.176, 0.145)),
         ("Pumpkin", food_produce.pumpkin, (0.298, 0.268, 0.237)),
+        ("Watermelon_Cut", food_produce.watermelon_cut, None),
         ("Watermelon", food_produce.watermelon, (0.36, 0.26, 0.25)),
         ("Apple_Cut", food_new.apple_cut, None),
         ("Orange_Cut", food_new.orange_cut, None),
@@ -69,6 +71,7 @@ FOODS = {
         ("ChiliPepper", food_new.chili_pepper, None),
     ),
     "bakery": (
+        ("BreadSlices", food_meals.bread_slices, None),
         ("BreadLoaf", food_meals.bread_loaf, (0.25, 0.1, 0.082)),
         ("Baguette", food_meals.baguette, (0.064, 0.7, 0.059)),
         ("Pie", food_meals.pie, (0.24, 0.228, 0.065)),
@@ -125,7 +128,7 @@ FOODS = {
         ("CerealBag", food_new.cereal_bag, None),
     ),
     "prepared": (
-        ("Steak", food_meals.steak, (0.18, 0.12, 0.055)),
+        ("Steak", food_meals.steak, (0.18, 0.12, 0.04)),
         ("Sausages", food_meals.sausages, (0.2, 0.1, 0.035)),
         ("Drumstick", food_meals.drumstick, (0.196, 0.072, 0.072)),
         ("TurkeyRoast", food_meals.turkey_roast, (0.44, 0.418, 0.198)),
@@ -136,6 +139,9 @@ FOODS = {
         ("Sandwich", food_meals.sandwich, (0.12, 0.1, 0.063)),
         ("TVDinner", food_meals.tv_dinner, (0.2, 0.16, 0.037)),
         ("Fries", food_new.fries, None),
+        ("Fries_Tray", food_fries.fries_tray, None),
+        ("Fries_Plate", food_fries.fries_plate, None),
+        ("Fries_Clamshell", food_fries.fries_clamshell, None),
     ),
     "pet": (
         ("DogBone", food_packaged.dog_bone, (0.173, 0.062, 0.032)),

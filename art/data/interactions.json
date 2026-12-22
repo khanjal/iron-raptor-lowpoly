@@ -33,6 +33,38 @@
    },
    "slots": {}
   },
+  "FD_Fries_Clamshell_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0705,
+      0.0316
+     ],
+     "limit": -112.0,
+     "rest": -112.0
+    }
+   },
+   "slots": {}
+  },
+  "FD_Fries_Clamshell_Rotten_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0705,
+      0.0316
+     ],
+     "limit": -112.0,
+     "rest": -112.0
+    }
+   },
+   "slots": {}
+  },
   "FM_Generator_01": {
    "parts": {},
    "slots": {},

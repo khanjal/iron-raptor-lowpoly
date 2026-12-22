@@ -4,7 +4,7 @@ from random import Random
 
 from mathutils.geometry import tessellate_polygon
 
-from food_kit import (SAUCE_CHEESE, KETCHUP, BEAN, CHILI, TOPPING, BARN, BERRY, BLACK, BLUE_MOULD, BROWN, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, HORN, LABEL_BLUE, LABEL_WHITE, LEAF,
+from food_kit import (LABEL_RED, Food, SAUCE_CHEESE, KETCHUP, BEAN, CHILI, TOPPING, BARN, BERRY, BLACK, BLUE_MOULD, BROWN, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, HORN, LABEL_BLUE, LABEL_WHITE, LEAF,
                       MEAT, METAL, ORANGE, PINK, RED, RUST, TAU, V, WHITE, WHITE_MOULD, YELLOW)
 
 AMBER = "glow_amber"
@@ -68,7 +68,7 @@ def _sesame(f, dome):
             normal = (radial * (z1 - z0) + V((0, 0, r0 - r1))).normalized()
             along = normal.cross(V((-math.sin(a), math.cos(a), 0))).normalized()
             across = normal.cross(along)
-            c = radial * r + V((0, 0, z)) + normal * 0.0004
+            c = f.snap(radial * r + V((0, 0, z))) - normal * 0.0006
             quad = [c + along * 0.0042, c + across * 0.0022, c - along * 0.0042, c - across * 0.0022]
             for j in range(4):
                 f.face(WHITE, [quad[j], quad[(j + 1) % 4], c + normal * 0.0022])
@@ -106,6 +106,7 @@ def _bun(f):
 
 
 SAUSAGE_Z = 0.0265
+SCORCH = "rust_dark"
 FRANK = "brick"
 
 
@@ -148,7 +149,7 @@ def _cheese_pour(f):
     rings = []
     for x, wide in ((-0.056, 0.45), (-0.046, 0.95), (-0.028, 0.86), (-0.008, 1.04), (0.014, 0.88), (0.034, 1.02), (0.048, 0.90), (0.057, 0.45)):
         rings.append([V((x, y * wide, z + _lift(x))) for y, z in section])
-    f.loft(SAUCE_CHEESE, rings)
+    f.loft(SAUCE_CHEESE, [r[::-1] for r in rings])
     for x, side, drop in ((-0.040, -1, 0.017), (-0.008, -1, 0.022), (0.034, -1, 0.014), (-0.026, 1, 0.015), (0.022, 1, 0.020)):
         _drip(f, SAUCE_CHEESE, (x, side * 0.0222, 0.0345 + _lift(x)), side * 0.0028, drop, 0.0046)
 
@@ -161,7 +162,7 @@ def _chili(f):
         swell = (0.55 if i in (0, 11) else 1.0) * (1.0 + 0.09 * (-1) ** i)
         arc = ((-0.0165, 0.033), (-0.0150, 0.043), (-0.007, 0.050), (0.001, 0.052), (0.009, 0.049), (0.0160, 0.042), (0.0170, 0.033), (0, 0.031))
         rings.append([V((x, y * swell, 0.033 + (z - 0.033) * swell + _lift(x))) for y, z in arc])
-    f.loft(CHILI, rings)
+    f.loft(CHILI, [r[::-1] for r in rings])
     for i, (x, y, z) in enumerate(((-0.042, -0.010, 0.0465), (-0.022, 0.005, 0.0515), (-0.004, -0.012, 0.0465), (0.020, -0.002, 0.0525),
                                    (0.036, -0.011, 0.0455), (0.008, 0.012, 0.0465), (-0.034, 0.011, 0.0465))):
         f.ico(BEAN, (x, y, z + _lift(x)), 0.0042, scale=(1.5, 1, 0.8), turn=i * 1.3)
@@ -220,13 +221,33 @@ def _sprinkles(f):
 
 
 def _drizzle(f):
-    path = []
-    for k in range(37):
-        a = TAU * k / 36
-        r = DONUT_R + (0.009 if k % 2 else -0.008)
-        z = 0.0395 if k % 2 else 0.0405
-        path.append((r * math.cos(a), r * math.sin(a), z))
-    f.tube(LABEL_WHITE, path, [0.0015] * len(path), n=3)
+    """A white line zigzagging round the icing: a low ridge whose edges are sunk into the ring under it."""
+    under = Food()
+    donut_ring(under)
+    tree = under.tree()
+
+    def on(a, r, rise):
+        x, y = r * math.cos(a), r * math.sin(a)
+        return V((x, y, tree.ray_cast(V((x, y, 1.0)), V((0, 0, -1)))[0].z + rise))
+
+    def centre(k):
+        a = TAU * k / 72
+        r = DONUT_R + 0.007 * (0, 0.7, 1, 0.7, 0, -0.7, -1, -0.7)[k % 8]
+        return a, r, V((r * math.cos(a), r * math.sin(a), 0))
+
+    rows = []
+    for k in range(73):
+        a, r, here = centre(k)
+        along = (centre(k + 1)[2] - centre(k - 1)[2]).normalized()
+        side = V((-along.y, along.x, 0)) * 0.0021
+        row = []
+        for offset, rise in ((side, -0.0004), (V(), 0.0017), (-side, -0.0004)):
+            p = here + offset
+            row.append(on(math.atan2(p.y, p.x), math.hypot(p.x, p.y), rise))
+        rows.append(row)
+    for one, two in zip(rows, rows[1:]):
+        for j in range(2):
+            f.face(LABEL_WHITE, [one[j + 1], two[j + 1], two[j], one[j]])
 
 
 def donut(f):
@@ -276,6 +297,7 @@ def _wedge(f):
     for a, b in zip(arc, arc[1:]):
         f.face(RIND, [a, b, b + up, a + up])
     f.face(RIND, ([tip] + arc)[::-1])
+    f.freckle("cheese_rind", 3, 0.006, 123, rise=(0.6, 1.0))
 
 
 def cheese(f):
@@ -392,7 +414,7 @@ def _garnish(f):
     rng = Random(5)
     for k in range(9):
         a = TAU * k / 9 + 0.2
-        c = V((0.172 * math.cos(a), 0.160 * math.sin(a), 0.024))
+        c = V((0.172 * math.cos(a), 0.160 * math.sin(a), 0.0158))
         d = V((math.cos(a), math.sin(a), 0))
         s = V((-d.y, d.x, 0))
         tip = c + d * 0.040 + V((0, 0, 0.016))
@@ -404,11 +426,12 @@ def _garnish(f):
         if k % 3 == 0 and k:
             for j in range(2):
                 q = c - d * 0.006 + s * (j - 0.5) * 0.020
-                f.ico(BERRY, (q.x, q.y, 0.040 + 0.008 * j), 0.011, turn=rng.uniform(0, 3))
+                f.ico(BERRY, (q.x, q.y, 0.0275 + 0.008 * j), 0.011, turn=rng.uniform(0, 3))
 
 
 def _turkey(f):
-    f.lathe(METAL, [(0, 0.140), (0.010, 0.170), (0.024, 0.212), (0.030, 0.220), (0.027, 0.198), (0.016, 0.172)], n=16, sy=0.95)
+    with f.dish():
+        f.lathe(METAL, [(0, 0.140), (0.010, 0.170), (0.024, 0.212), (0.030, 0.220), (0.027, 0.198), (0.016, 0.172)], n=16, sy=0.95)
     with f.moved(turn=128):                                  # legs to the front, turned a little so both show
         shape = [(-0.100, 0.040, 0.030, 0.085), (-0.075, 0.085, 0.018, 0.125), (-0.030, 0.110, 0.015, 0.158), (0.030, 0.112, 0.015, 0.172),
                  (0.085, 0.095, 0.018, 0.162), (0.125, 0.065, 0.025, 0.130), (0.147, 0.028, 0.040, 0.092)]
@@ -482,19 +505,29 @@ def _slice(f, turn, lean, at):
         f.face(DOUGH, rings[1])
 
 
-def _bread(f):
-    rings = [_loaf_ring(-0.118, 0.72), _loaf_ring(-0.108, 0.93), _loaf_ring(-0.06, 1.0), _loaf_ring(0.040, 1.0)]
-    f.loft(CRUST, rings, top=False)
-    f.face(DOUGH, rings[-1])
-    for x in (-0.085, -0.045, -0.005):
-        f.tube(DOUGH, [(x - 0.008, -0.030, 0.0778), (x + 0.004, 0.0, 0.0818), (x + 0.016, 0.030, 0.0778)], [0.001, 0.0062, 0.001], n=4)
-    _slice(f, 0, 14, (0.064, 0, 0.002))
-    _slice(f, 8, 34, (0.094, -0.004, 0.004))
+def _loaf(f):
+    rings = [_loaf_ring(-0.118, 0.72), _loaf_ring(-0.108, 0.93), _loaf_ring(-0.06, 1.0), _loaf_ring(0.040, 1.0), _loaf_ring(0.100, 0.95),
+             _loaf_ring(0.116, 0.74)]
+    f.loft(CRUST, rings)
+    for x in (-0.072, -0.022, 0.028, 0.076):
+        f.tube(DOUGH, [(x - 0.010, -0.030, 0.0776), (x + 0.004, 0.0, 0.0814), (x + 0.018, 0.030, 0.0776)], [0.001, 0.0064, 0.001], n=4)
+    f.freckle(SCORCH, 6, 0.011, 92, rise=(0.0, 0.6))
+    f.freckle(LABEL_WHITE, 7, 0.0045, 93, rise=(0.8, 1.0))
 
 
 def bread_loaf(f):
-    """Reads by: a mushroom-topped slashed loaf with pale slices falling off the cut end."""
-    f.condition(_bread, sag=0.0, mould=5, seed=91)
+    """Reads by: a whole mushroom-topped loaf, slashed and dusted with flour."""
+    f.condition(_loaf, sag=0.1, mould=5, seed=91)
+
+
+def _slices(f):
+    for x, lean, turn in ((-0.028, 8, -4), (-0.008, 18, 3), (0.014, 30, -2)):
+        f.rest(lambda q, x=x, lean=lean, turn=turn: _slice(q, turn, lean, (x, 0, 0)))
+
+
+def bread_slices(f):
+    """Reads by: three slices with pale crumb and a brown crust, leaning on one another."""
+    f.condition(_slices, sag=0.0, mould=4, seed=95)
 
 
 def _baguette(f):
@@ -504,6 +537,8 @@ def _baguette(f):
     for y in (-0.24, -0.12, 0.0, 0.12, 0.24):
         path = [(-0.018, y - 0.045, 0.0545), (0, y, 0.0625), (0.018, y + 0.045, 0.0545)]
         f.tube(DOUGH, path, [0.002, 0.0095, 0.002], n=4)
+    f.freckle(SCORCH, 8, 0.013, 102, rise=(0.0, 0.7))
+    f.freckle(LABEL_WHITE, 7, 0.005, 103, rise=(0.6, 1.0))
 
 
 def baguette(f):
@@ -517,12 +552,11 @@ def _butter(f):
     for x, turn, flap in ((-0.047, 0, 30), (0.047, 180, 30)):
         with f.moved(at=(x, 0, 0.002), turn=turn, tilt=flap):
             f.two_sided(WHITE, [(-0.012, -0.024, 0), (0, -0.024, 0), (0, 0.024, 0), (-0.012, 0.024, 0)])
-    f.box(YELLOW, (-0.010, 0, 0.022), (0.068, 0.036, 0.040), taper=0.93)
-    for x, lean in ((0.030, 12), (0.042, 30)):
-        with f.moved(at=(x, 0, 0.022), tilt=lean):
-            f.box(YELLOW, (0, 0, 0), (0.008, 0.036, 0.038))
-    f.tube("metal_galv", [(-0.040, -0.016, 0.0450), (-0.016, -0.006, 0.0448), (0.000, 0.000, 0.0446)], [0.0015, 0.0055, 0.0030], n=4)
-    f.tube(DARK, [(0.000, 0.000, 0.0455), (0.032, 0.014, 0.0462)], [0.0042, 0.0050], n=6)
+    f.box(YELLOW, (0, 0, 0.0215), (0.090, 0.040, 0.040), taper=0.94)
+    f.box(WHITE, (0.012, 0, 0.0218), (0.036, 0.0424, 0.0418), taper=0.94)
+    f.box(LABEL_RED, (0.012, -0.0209, 0.020), (0.026, 0.0024, 0.012))
+    for x in (-0.030, -0.018):
+        f.tube("golden", [(x - 0.004, -0.012, 0.0410), (x + 0.004, 0.012, 0.0410)], [0.0015, 0.0015], n=4)
 
 
 def butter(f):
@@ -542,36 +576,41 @@ def _cookie(f, at, lean, seed):
 def cookie_jar(f):
     """Reads by: a bellied glass jar of chocolate chip cookies under a terracotta lid."""
     f.lathe(JAR_GLASS, [(0, 0.060), (0.012, 0.082), (0.060, 0.090), (0.140, 0.086), (0.165, 0.062), (0.178, 0.062)], top=False)
-    for i, (x, y, z, lean) in enumerate(((0.020, -0.024, 0.018, 8), (-0.032, 0.012, 0.030, -12), (0.012, 0.026, 0.040, 20), (0.005, -0.012, 0.058, -8),
-                                         (-0.012, -0.025, 0.084, 25), (0.026, 0.010, 0.092, -22), (-0.010, 0.012, 0.118, 10))):
-        _cookie(f, (x, y, z), lean, i)
+    for i in range(10):                                       # a pile from the floor of the jar, each cookie resting on the one below
+        a, r = i * 2.4, 0.028 if i % 3 else 0.014
+        _cookie(f, (r * math.cos(a), r * math.sin(a), 0.0085 + 0.0122 * i), 6 * (i % 3 - 1), i)
     f.lathe(TERRACOTTA, [(0.176, 0.070), (0.192, 0.072), (0.204, 0.050), (0.210, 0.018), (0.215, 0.016), (0.230, 0.022), (0.240, 0.004)])
 
 
 # ===== Meat and fish ===========================================================================================
 def _plate(f, colour, rx, ry, n=16):
-    f.lathe(colour, [(0, 0.82), (0.006, 0.97), (0.010, 1.0), (0.008, 0.90), (0.005, 0.86)], n=n, sx=rx, sy=ry)
+    with f.dish():
+        f.lathe(colour, [(0, 0.82), (0.006, 0.97), (0.010, 1.0), (0.008, 0.90), (0.005, 0.86)], n=n, sx=rx, sy=ry)
 
 
 def _sprig(f, at, turn):
     with f.moved(at=at, turn=turn):
-        f.tube(LEAF, [(-0.026, 0, 0.001), (0.022, 0, 0.004)], [0.0012, 0.0008], n=3)
+        f.tube(LEAF, [(-0.026, 0, 0.001), (0.022, 0, 0.0016)], [0.0012, 0.0008], n=3)
         for x in (-0.012, 0.0, 0.012, 0.022):
             for side in (-1, 1):
-                f.leaf(LEAF, (x, 0, 0.003), (x + 0.010, side * 0.008, 0.006), 0.004)
+                f.leaf(LEAF, (x, 0, 0.0016), (x + 0.010, side * 0.008, 0.0018), 0.004, fold=0.1)
 
 
 def _steak(f):
     _plate(f, WHITE, 0.090, 0.060)
     outline = [(-0.066, -0.010), (-0.050, -0.034), (-0.018, -0.040), (0.012, -0.030), (0.046, -0.036), (0.066, -0.012), (0.060, 0.020),
                (0.030, 0.040), (-0.012, 0.038), (-0.050, 0.026)]
-    f.prism(MEAT, [(x * 0.94, y * 0.92) for x, y in outline], 0.005, 0.034)
-    f.prism(WHITE, outline, 0.012, 0.027)
+    f.prism(MEAT, outline, 0.005, 0.020)
+    f.prism(MEAT, [(x * 0.93, y * 0.9) for x, y in outline], 0.020, 0.023)
+    f.tube(LABEL_WHITE, [(0.064, 0.010, 0.0175), (0.032, 0.041, 0.0175), (-0.012, 0.039, 0.0175), (-0.054, 0.024, 0.0175)], [0.003, 0.0068, 0.0068, 0.003], n=6)
+    f.tube(CREAM, [(-0.016, 0.030, 0.0238), (0.018, 0.022, 0.0238), (0.048, 0.002, 0.0238)], [0.004, 0.0068, 0.004], n=6)
+    f.tube(CREAM, [(0.016, 0.022, 0.0238), (0.004, -0.008, 0.0238)], [0.0062, 0.0035], n=6)
     for x in (-0.040, -0.014, 0.012, 0.038):
-        with f.moved(at=(x, 0, 0.0343), turn=-35):
+        with f.moved(at=(x, -0.004, 0.0233), turn=-35):
             f.box(DARK, (0, 0, 0), (0.007, 0.052, 0.0012))
-    f.box(YELLOW, (0.004, 0.004, 0.0385), (0.020, 0.020, 0.008), turn=20)
-    _sprig(f, (0.040, 0.022, 0.035), 40)
+    f.box(YELLOW, (-0.030, 0.004, 0.0272), (0.020, 0.020, 0.008), turn=20)
+    _sprig(f, (0.030, -0.018, 0.0232), 30)
+    f.freckle("horn_cream", 4, 0.0055, 122, rise=(0.7, 1.0))
 
 
 def steak(f):
@@ -602,6 +641,7 @@ def _drumstick(f):
     f.tube(HORN, [(0.048, 0, 0.036), (0.086, 0, 0.037)], [0.0085, 0.0080], n=6)
     for y, z in ((-0.009, 0.033), (0.009, 0.041)):
         f.ico(HORN, (0.087, y, z), 0.011)
+    f.freckle("rust_dark", 5, 0.009, 121)
 
 
 def drumstick(f):
@@ -617,17 +657,23 @@ def _fish(f):
     shape = [(-0.180, 0.004, 0.006), (-0.155, 0.022, 0.016), (-0.105, 0.040, 0.026), (-0.040, 0.044, 0.028), (0.040, 0.034, 0.023),
              (0.100, 0.018, 0.012), (0.122, 0.010, 0.007)]
     rings = [_fish_ring(x, w, h) for x, w, h in shape]
-    f.loft(lambda _i, k: "fabric_grey" if k in (0, 1, 2, 3) else METAL, rings)
-    for hook, width in ((0.048, 1), (-0.048, -1)):
-        tail = [V((0.116, 0, 0.028)), V((0.180, hook, 0.028)), V((0.160, width * 0.004, 0.028))]
-        for z in (0.0024, -0.0024):
-            pts = [p + V((0, 0, z)) for p in tail]
-            f.two_sided(METAL, pts)
+    skin = ("fabric_grey",) * 4 + (METAL, LABEL_WHITE, LABEL_WHITE, METAL)          # dark back, silver sides, pale belly
+    f.loft(lambda _i, k: skin[k], rings)
+    for hook in (0.040, -0.024):
+        for y, order in ((0.0016, 1), (-0.0016, -1)):
+            tail = [V((0.114, y, 0.028)), V((0.182, y * 0.3, 0.028 + hook)), V((0.158, y * 0.3, 0.028))]
+            f.face(METAL, tail[::order if hook > 0 else -order])
     for x, h in ((-0.050, 0.054), (0.010, 0.050)):
         f.two_sided(METAL, [(x, 0, h), (x + 0.050, 0, h - 0.004), (x + 0.052, 0.006, h + 0.006)])
-    f.disc(WHITE, (-0.146, -0.018, 0.0395), (-0.1, -0.5, 0.85), 0.0085, n=8, lift=0.0012)
-    f.disc(BLACK, (-0.146, -0.018, 0.0395), (-0.1, -0.5, 0.85), 0.0045, n=8, lift=0.0024)
-    f.tube(DARK, [(-0.122, -0.030, 0.043), (-0.112, -0.040, 0.030), (-0.118, -0.028, 0.012)], [0.001, 0.0022, 0.001], n=4)
+    for side in (-1, 1):
+        f.disc(WHITE, (-0.146, side * 0.018, 0.0395), (-0.1, side * 0.5, 0.85), 0.0085, n=8, lift=0.0012)
+        f.disc(BLACK, (-0.146, side * 0.018, 0.0395), (-0.1, side * 0.5, 0.85), 0.0045, n=8, lift=0.0024)
+        f.tube(DARK, [(-0.122, side * 0.030, 0.043), (-0.112, side * 0.040, 0.030), (-0.118, side * 0.028, 0.012)], [0.001, 0.0022, 0.001], n=4)
+    for row, z in enumerate((0.040, 0.030)):
+        for i in range(5):
+            x = -0.085 + 0.030 * i + 0.012 * row
+            for side in (-1, 1):
+                f.disc("metal_galv", (x, side * 0.0385 * (1.0 - abs(x + 0.04) * 2.2), z), (0, side, 0.45), 0.0062, n=5, lift=0.0012)
 
 
 def fish(f):
@@ -671,7 +717,7 @@ def _box_shut(f):
 
 def _box_open(f):
     _pizza(f)
-    with f.moved(at=(0, 0.180, 0.040), roll=-100):           # the lid stands up behind, print inside
+    with f.moved(at=(0, 0.1785, 0.0332), roll=-100):           # the lid stands up behind, print inside
         f.box(BROWN, (0, -0.180, 0.0025), (0.360, 0.360, 0.005))
         f.lathe(BARN, [(-0.0012, 0.085), (0.0, 0.085)], n=16, at=(0, -0.180, 0), top=False)
 
@@ -684,25 +730,26 @@ def pizza_box(f):
 
 
 def _tv_food(f):
-    f.box(CRUST, (-0.042, -0.004, 0.022), (0.072, 0.092, 0.018), turn=8, taper=0.8)
+    f.box(CRUST, (-0.042, -0.004, 0.0198), (0.072, 0.092, 0.018), turn=8, taper=0.8)
     for x, y in ((-0.058, -0.022), (-0.030, 0.018)):
-        f.disc(BROWN, (x, y, 0.0312), (0, 0, 1), 0.016, n=7)
+        f.disc(BROWN, (x, y, 0.029), (0, 0, 1), 0.016, n=7)
     rng = Random(4)
     for i in range(9):
         x, y = 0.028 + 0.022 * (i % 3), 0.022 + 0.018 * (i // 3)
-        f.box(ORANGE, (x, y, 0.018 + 0.003 * (i % 2)), (0.013, 0.013, 0.012), turn=rng.uniform(0, 90))
+        f.box(ORANGE, (x, y, 0.0162), (0.013, 0.013, 0.012), turn=rng.uniform(0, 90))
     for i in range(9):
         x, y = 0.030 + 0.020 * (i % 3), -0.056 + 0.019 * (i // 3)
         f.ico(GREEN, (x, y, 0.0185), 0.0085)
 
 
 def _tv_dinner(f):
-    f.box(LABEL_BLUE, (0, 0, 0.0055), (0.188, 0.148, 0.011))
-    for x, y, w, d in ((0, -0.077, 0.200, 0.006), (0, 0.077, 0.200, 0.006), (-0.097, 0, 0.006, 0.148), (0.097, 0, 0.006, 0.148)):
-        f.box(LABEL_BLUE, (x, y, 0.015), (w, d, 0.030))
-        f.box(METAL, (x, y, 0.0335), (w, d, 0.007))
-    f.box(METAL, (0.010, 0, 0.0185), (0.004, 0.148, 0.015))
-    f.box(METAL, (0.053, 0, 0.0183), (0.082, 0.004, 0.0146))
+    with f.dish():
+        f.box(LABEL_BLUE, (0, 0, 0.0055), (0.188, 0.148, 0.011))
+        for x, y, w, d in ((0, -0.077, 0.200, 0.006), (0, 0.077, 0.200, 0.006), (-0.097, 0, 0.006, 0.148), (0.097, 0, 0.006, 0.148)):
+            f.box(LABEL_BLUE, (x, y, 0.015), (w, d, 0.030))
+            f.box(METAL, (x, y, 0.0335), (w, d, 0.007))
+        f.box(METAL, (0.010, 0, 0.0185), (0.004, 0.148, 0.015))
+        f.box(METAL, (0.053, 0, 0.0183), (0.082, 0.004, 0.0146))
     _tv_food(f)
 
 
