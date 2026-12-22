@@ -6,7 +6,8 @@ which do not depend on the palette and are slow).
 
 Needed whenever common.py's palette changes shape (a new grid size moves every swatch in the texture), and a handy way to check
 that nothing has rotted. Groups: bucket, base, animals, birds, people, props, vehicles, buildings, kit, vegetation, aliens, household, decor, homestyles (about a minute), ships, cars, other_vehicles, ground, contents, interactive (about a minute), terminals, ship_props, ship_hulls,
-fresh_tools, fresh_garden, fresh_household, fresh_workshop, fresh_sports, fresh_nets, fresh_balls.
+fresh_tools, fresh_garden, fresh_household, fresh_workshop, fresh_sports, fresh_nets, fresh_balls,
+fresh_drums, fresh_boxes, fresh_pallets, fresh_cases, fresh_container.
 Not in any group (run each directly, they export their own FBX): insectoid.py (the Insectoid with its clips) and gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 

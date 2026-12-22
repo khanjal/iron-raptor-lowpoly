@@ -2,7 +2,7 @@
 
 First batch for issues 108 (containers, drums, boxes, crates) and 100 (street furniture, barriers, signs). US reference sizes. Scripts: `art/scripts/fresh_drums.py`, `fresh_boxes.py`, `fresh_container.py`, `fresh_roadside.py`, `fresh_street.py`, with the shared `fresh_inlay.py`; catalogue data in `tools/catalog_street.py`.
 
-Not repeated here because the library already has them: wooden barrel, steel jerrycan, wooden crate, small sports cone, rural mailboxes, dumpster, round trash can, wooden pole lamp, utility pole, plank bench, cooler.
+Not repeated here because the library already has them: wooden barrel, steel jerrycan, wooden crate, small sports cone, rural mailboxes, dumpster, round trash can, wooden pole lamp, utility pole, plank bench, cooler, laundry basket, picnic basket, firewood stacks.
 
 ## Sources and direction
 Sizes looked up in retailers' listings for steel drums, carriers' container tables, the MUTCD's figures for cones, barricades and signs (and state versions of it), highway departments' barrier descriptions and signal-head makers' data sheets. The rest (hydrant, meter, propane cylinder, tote, moving boxes, tool chest, collection box, shelter) are common trade sizes written from general knowledge, not from one drawing: treat them as within about 5 %.
@@ -32,8 +32,8 @@ Triangles: small 100-500, medium 300-1,200, container and shelter up to 3,000.
 | `GC_Box_Small_01`, `_Medium_01`, `_Large_01` taped boxes | 0.41 x 0.31 x 0.31; 0.46 x 0.46 x 0.41; 0.46 x 0.46 x 0.61 | six card faces; top seam along the length as a line where the two flaps meet; tape strip 50 mm wide over the seam running 60 mm down both ends (1 mm sheet, edges sunk); a blank white label on one, a plain up-arrow pair in the surface on another | - | crust-toned card (`tan`), tape `wood_light`; white |
 | `GC_Box_Small_Open_01`, `_Medium_Open_01`, `_Large_Open_01` open boxes | same | hollow, walls 5 mm, floor; four flaps, the two short ones shut first and lie under the two long ones; the long ones meet in the middle | `FlapLeft`, `FlapRight`, `FlapFront`, `FlapBack` hinges, resting open at different angles | same, inside paler |
 | `GC_MilkCrate_01` milk crate | 0.33 x 0.33 x 0.28 | corner posts, solid rim and foot band, a see-through grid of bars on four walls and the floor, a hand hole under the rim on each side | - | cloth_red; blue, black, green, grey, orange |
-| `GC_Pallet_01` 48 x 40 in pallet | 1.22 x 1.02 x 0.14 | three stringers 38 x 89 mm with two fork notches each; seven top boards (wide ones at the ends), five bottom boards, 16 mm thick; nail heads as dark points in the surface | - | wood_light; grey (weathered), blue |
-| `GC_PalletStack_01` six pallets | 1.28 x 1.08 x 0.84 | six of the above, each turned or shifted a little, resting on the one below, one with a broken top board | - | mixed new and weathered |
+| `GC_Pallet_01` 48 x 40 in pallet | 1.22 x 1.02 x 0.12 | three stringers 38 x 89 mm with two fork notches each; seven top boards (wide ones at the ends), five bottom boards, 16 mm thick; nail heads as dark points in the surface | - | wood_light; grey (weathered), blue |
+| `GC_PalletStack_01` six pallets | 1.28 x 1.08 x 0.73 | six of the above, each turned or shifted a little, resting on the one below, one with a broken top board | - | mixed new and weathered |
 | `GC_ShippingContainer_01` 20 ft container | 2.44 wide x 6.06 long x 2.59 | eight corner castings 0.178 x 0.162 x 0.118 with their oval holes; four posts; top and bottom side rails, two fork pockets through each bottom rail; side walls of trapezoid corrugation 36 mm deep, 0.28 m pitch, real on both faces; back wall the same; roof with shallow cross corrugation; plank floor at z 0.15; door header and sill | `DoorLeft`, `DoorRight` hinges at the outer posts, four hinge plates each, open 180 or more; each leaf 1.17 x 2.28 with a dark gasket round it, sunk panels, two locking bars with cams top and bottom, guides and a handle | cloth_red or rust-red; blue, green, grey, orange, white |
 | `GC_Footlocker_01` footlocker | 0.81 x 0.41 x 0.34 | hollow case, 80 mm lid; metal edging and eight corner caps; centre hasp and two draw latches at the front; a strap handle at each end; two hinges at the back | `Lid` hinge | fabric_green; black, blue, brown |
 | `GC_ToolChest_01` rolling tool chest | 0.70 x 0.46 x 1.02 | four castors r 0.055 (two swivel, with brake tabs); steel case z 0.13-0.90; five drawers, deeper towards the floor, each a hollow box on side runners with a full-width pull; push handle on the right; open till under a lid on top | `Drawer1`-`Drawer5` slides, `Lid` hinge | cloth_red, black drawers' runners; blue, black, yellow, grey |
@@ -85,7 +85,6 @@ The owner asked for more of both issues (2026-12-21). The same rules hold. Built
 |---|---|---|---|
 | `GC_LaundryCart_01` | 0.76 x 0.50 x 0.80 | canvas tub hung in a steel tube frame on four castors | - |
 | `GC_Hamper_01` | 0.45 x 0.35 x 0.62 | slatted hamper, cloth liner showing at the rim | `Lid` hinge |
-| `GC_WickerBasket_01` | 0.42 x 0.32 x 0.36 | woven bands in two tones in the surface, plaited rim, arched handle | - |
 | `GC_FirewoodBasket_01` | 0.55 x 0.42 x 0.45 | iron hoop cradle holding split logs | - |
 | `GC_FlowerPots_01` | 0.62 x 0.32 x 0.28 | three terracotta pots with thick rims, drain holes and a saucer, one pair nested on its side | - |
 | `GC_CharcoalBag_01` | 0.36 x 0.16 x 0.55 | folded-top paper sack with soft corners, a plain flame shape in the surface | - |

@@ -438,3 +438,10 @@ Each model's panel links to the problem and suggestion issue forms, and the foot
 
 ## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
 `.viewer.max` sets a `display`, which beat `.viewer[hidden]`: Back closed an expanded model but left it on screen, and Esc then did nothing. Back and Esc now shrink an expanded viewer first and close a normal one (on a narrow screen, where both fill the page, they close at once); the home link and the browser's back button close it from either size.
+
+## Containers and street furniture (2026-12-21, issues 108 and 100)
+Brief: `docs/assets/briefs/containers-street.md` (both batches). Ids start `GC_` (containers) and `GR_` (road and street); their catalogue rows, build groups and paints are in `tools/catalog_street.py`.
+- `art/scripts/fresh_inlay.py` cuts coloured markings, stripes and holes into one flat face, so nothing printed has any height.
+- First group: 20 containers (drums, propane tank, fuel can, rain barrel, tote, boxes, milk crate, pallets, footlocker, tool chest, recycling cart, 20 ft container). The site goes to 524 models.
+- The four flaps of an open box pass through each other part-way when all are clicked at once; one at a time they do not.
+- `tests/test_containers_street.py` checks that every model stands on the floor, hinged parts stay on their hinge line and drawers stay in their case.
