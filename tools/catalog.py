@@ -214,6 +214,8 @@ ASSETS = {}
 # that part), `presets` the named paints. A preset's `set` gives a swatch name or a #RRGGBB per part; `was` is the id of the GLB that used to be built for
 # it (tools/paints.py check compares the two while that GLB is around, and the viewer keeps old links to it working). Only the base is built and shipped:
 # the viewer recolours a copy of the palette image, and a person can paint any part any colour. See tools/paints.py.
+AS_BUILT, DOOR_PART = "As built", "Front door"
+FLOOR_PART, FLOORS_PART = "Floor and foundation", "Floors and foundation"
 PAINTS = {
     "FD_Apple_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Blush": "berry_red", "Leaf": "plant_green", "Stalk": "bark"}, "presets": {"Green": {"was": "FD_Apple_Green_01", "set": {"Skin": "#8FBF3A"}}, "Yellow": {"was": "FD_Apple_Yellow_01", "set": {"Skin": "#E8D25A"}}}},
     "FD_Apple_Cut_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Flesh": "cream", "Core": "dough", "Pips and stalk": "bark"}, "presets": {"Green": {"set": {"Skin": "#8FBF3A"}}, "Yellow": {"set": {"Skin": "#E8D25A"}}}},
@@ -280,6 +282,21 @@ PAINTS = {
     "FD_Fries_Clamshell_01": {"base": "Grey rim", "parts": {"Fries": "corn_cob", "Box rim": "office_grey"}, "presets": {"Black rim": {"set": {"Box rim": "#33333A"}}}},
     "FD_Watermelon_Cut_01": {"base": "Fresh", "parts": {"Rind": "corn_leaf", "Stripes": "plant_green", "Flesh": "berry_red", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
     "FD_BreadSlices_01": {"base": "Fresh", "parts": {"Crumb": "dough", "Crust": "crust"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Crumb": "#B0844F"}}}},
+    # The buildings' own paints: the walls come first (the floor is the biggest surface, so the automatic pick would offer it first).
+    "FM_Farmhouse_01": {"base": AS_BUILT, "parts": {"Walls": "paint_white", DOOR_PART: "barn_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "porcelain"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
+    "FM_Farmhouse_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "stucco", DOOR_PART: "fabric_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "linen"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
+    "GB_TownHouse_01": {"base": AS_BUILT, "parts": {"Walls": "brick", DOOR_PART: "navy", "Roof": "shingle", FLOORS_PART: "concrete", "Trim": "paint_white"}, "presets": {"Stone": {"set": {"Walls": "rock"}}, "Green": {"set": {"Walls": "siding_green"}}}},
+    "GB_TownHouse_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "brick", DOOR_PART: "navy", "Roof": "shingle", FLOORS_PART: "concrete", "Trim": "stucco"}, "presets": {"Stone": {"set": {"Walls": "rock"}}, "Green": {"set": {"Walls": "siding_green"}}}},
+    "FM_Workshop_01": {"base": AS_BUILT, "parts": {"Walls": "metal_galv", DOOR_PART: "truck_blue", "Roof": "shingle", FLOOR_PART: "concrete", "Hinges and wire": "metal_dark"}, "presets": {"Red": {"set": {"Walls": "barn_red"}}, "Green": {"set": {"Walls": "siding_green"}}}},
+    "FM_Workshop_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "metal_galv", DOOR_PART: "truck_blue", "Roof": "shingle", FLOOR_PART: "concrete", "Rust patches": "rust"}, "presets": {"Red": {"set": {"Walls": "barn_red"}}, "Green": {"set": {"Walls": "siding_green"}}}},
+    "GB_Diner_01": {"base": AS_BUILT, "parts": {"Walls": "stucco", DOOR_PART: "office_grey", "Roof band": "roof_red", FLOOR_PART: "concrete", "Stripe and seats": "cloth_red"}, "presets": {"White": {"set": {"Walls": "paint_white"}}, "Blue": {"set": {"Walls": "siding_blue"}}}},
+    "GB_Diner_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "stucco", DOOR_PART: "office_grey", "Roof band": "roof_red", FLOOR_PART: "concrete", "Stripe and seats": "cloth_red"}, "presets": {"White": {"set": {"Walls": "paint_white"}}, "Blue": {"set": {"Walls": "siding_blue"}}}},
+    "GB_Trailer_01": {"base": AS_BUILT, "parts": {"Walls": "wallpaper", DOOR_PART: "porcelain", "Roof": "siding_grey", "Floor": "concrete", "Trim": "paint_white"}, "presets": {"White": {"set": {"Walls": "enamel_white"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
+    "GB_Trailer_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "wallpaper", DOOR_PART: "linen", "Roof": "siding_grey", "Floor and piers": "concrete", "Trim": "stucco"}, "presets": {"White": {"set": {"Walls": "enamel_white"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
+    "FM_Barn_01": {"base": AS_BUILT, "parts": {"Walls": "barn_red", "Doors and stalls": "wood_dark", "Roof": "metal_galv", "Floor": "concrete", "Trim": "paint_white"}, "presets": {"White": {"set": {"Walls": "enamel_white"}}, "Green": {"set": {"Walls": "roof_green"}}}},
+    "FM_Barn_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "fabric_red", "Doors and stalls": "fabric_brown", "Roof": "metal_galv", "Floor": "concrete", "Trim": "stucco"}, "presets": {"White": {"set": {"Walls": "enamel_white"}}, "Green": {"set": {"Walls": "roof_green"}}}},
+    "FM_Shed_01": {"base": AS_BUILT, "parts": {"Walls": "wood_grey", "Door": "wood_dark", "Roof": "rust", "Floor": "concrete", "Battens": "dead_wood"}, "presets": {"Red": {"set": {"Walls": "barn_red"}}, "Brown": {"set": {"Walls": "log"}}}},
+    "FM_Shed_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "wood_grey", "Door": "fabric_brown", "Roof": "rust", "Floor": "concrete", "Battens": "dead_wood"}, "presets": {"Red": {"set": {"Walls": "barn_red"}}, "Brown": {"set": {"Walls": "log"}}}},
     "GV_Sedan_01": {"base": "Blue", "parts": {"Body": "truck_blue"}, "presets": {
         "Red": {"was": "GV_Sedan_Red_01", "set": {"Body": "cloth_red"}}, "White": {"set": {"Body": "paint_white"}}, "Tan": {"set": {"Body": "tan"}},
         "Grey": {"set": {"Body": "fabric_grey"}}, "Green": {"set": {"Body": "tractor_green"}}, "Black": {"set": {"Body": "black"}}}},

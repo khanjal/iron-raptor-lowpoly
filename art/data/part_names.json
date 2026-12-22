@@ -334,50 +334,64 @@
   "paint_white": "Palps and patch"
  },
  "GT_Crate_01": {
-  "wood_dark": "Edge battens"
+  "$main": "Planks",
+  "wood_dark": "Frame and battens"
  },
  "GT_MilkCan_01": {
-  "metal_dark": "Lid knob and handles"
+  "$main": "Churn",
+  "metal_dark": "Lid and handles"
  },
  "GT_HayBale_Square_01": {
+  "$main": "Straw",
   "wood_dark": "Twine"
  },
  "GT_Jerrycan_01": {
   "$main": "Can"
  },
  "GT_FeedSack_01": {
-  "cloth_red": "Label"
+  "$main": "Sack",
+  "cloth_red": "Label",
+  "wood_dark": "Tie"
  },
  "GT_Stool_01": {
+  "$main": "Legs",
   "wood_light": "Seat"
  },
  "GT_FirewoodStack_01": {
-  "wood_light": "Alternate logs",
+  "$main": "Dark logs",
+  "wood_light": "Pale logs",
   "wood_grey": "Posts and rails"
  },
  "GT_FirewoodStack_Triangle_01": {
-  "wood_light": "Alternate logs",
+  "$main": "Dark logs",
+  "wood_light": "Pale logs",
   "wood_grey": "Posts and rails"
  },
  "GT_FirewoodStack_Small_01": {
-  "wood_dark": "Alternate logs"
+  "$main": "Pale logs",
+  "wood_dark": "Dark logs"
  },
  "GT_FirewoodPile_Loose_01": {
+  "$main": "Pale logs",
   "wood_dark": "Dark logs"
  },
  "GT_ChoppingBlock_01": {
-  "wood_light": "Top face",
-  "wood_grey": "Split logs"
+  "$main": "Stump",
+  "wood_grey": "Split logs",
+  "wood_light": "Cut top",
+  "wood_dark": "Axe handle"
  },
  "GI_FenceSection_01": {
   "$main": "Boards and posts"
  },
  "GI_Gate_01": {
-  "wood_grey": "Gate posts"
+  "$main": "Gate",
+  "wood_grey": "Gate post",
+  "metal_dark": "Hinges and latch"
  },
  "GT_MailboxPost_01": {
-  "wood_grey": "Post",
-  "cloth_red": "Flag"
+  "$main": "Post",
+  "metal_dark": "Box"
  },
  "GL_BareBulb_01": {
   "metal_dark": "Socket"
@@ -410,12 +424,14 @@
   "metal_galv": "Mast"
  },
  "FM_Generator_01": {
-  "paint_yellow": "Top cover",
-  "rubber": "Feet"
+  "$main": "Frame and engine",
+  "metal_galv": "Engine fins and panel",
+  "paint_yellow": "Fuel tank",
+  "black": "Caps and pull start"
  },
  "FM_WaterTrough_01": {
-  "glass": "Water",
-  "wood_dark": "Legs"
+  "$main": "Trough",
+  "wood_dark": "Straps"
  },
  "GI_BreadBox_01": {
   "paint_white": "Inside"
@@ -1064,6 +1080,103 @@
  "GS_BowlingBall_01": {
   "$main": "Ball",
   "black": "Finger holes"
+ },
+ "FM_ChickenCoop_01": {
+  "$main": "Walls",
+  "metal_galv": "Roof",
+  "wood_grey": "Floor and run frame",
+  "hay": "Straw",
+  "wood_dark": "Nest box and roosts"
+ },
+ "FM_Outhouse_01": {
+  "$main": "Walls",
+  "rust": "Roof",
+  "dead_wood": "Trim",
+  "wood_dark": "Door",
+  "wood_light": "Door braces and seat"
+ },
+ "FM_Silo_01": {
+  "$main": "Tank",
+  "shingle": "Dome",
+  "metal_dark": "Bands and ladder",
+  "concrete": "Floor"
+ },
+ "FM_Well_01": {
+  "$main": "Stonework",
+  "roof_red": "Roof",
+  "wood_dark": "Posts and windlass",
+  "navy": "Water",
+  "rust_dark": "Roof ribs"
+ },
+ "FM_Windmill_01": {
+  "$main": "Gearbox and braces",
+  "porcelain": "Wheel and crossbars",
+  "paint_white": "Tower",
+  "concrete": "Footings",
+  "glass": "Water"
+ },
+ "GK_Door_Exterior_01": {
+  "$main": "Door",
+  "wood_light": "Panels"
+ },
+ "GK_Wall_Window_Brick_01": {
+  "$main": "Wall",
+  "paint_white": "Window trim"
+ },
+ "GB_Garage_01": {
+  "$main": "Walls",
+  "metal_dark": "Roof",
+  "concrete": "Foundation",
+  "porcelain": "Trim",
+  "wood_dark": "Doors"
+ },
+ "GB_Garage_Damaged_01": {
+  "$main": "Walls",
+  "metal_dark": "Roof",
+  "concrete": "Foundation",
+  "linen": "Trim",
+  "fabric_brown": "Doors"
+ },
+ "GT_Barrel_01": {
+  "$main": "Staves",
+  "metal_dark": "Hoops",
+  "wood_light": "Head"
+ },
+ "GT_HayBale_Round_01": {
+  "$main": "Straw",
+  "wood_dark": "Rings and net"
+ },
+ "FM_Scarecrow_01": {
+  "$main": "Shirt",
+  "denim": "Overalls",
+  "wood_dark": "Post and hat",
+  "cream": "Face",
+  "hay": "Straw"
+ },
+ "FM_DogHouse_01": {
+  "$main": "Walls",
+  "dark_brown": "Roof",
+  "wood_dark": "Trim"
+ },
+ "GI_Mailbox_01": {
+  "$main": "Post",
+  "metal_dark": "Box"
+ },
+ "GT_Wheelbarrow_01": {
+  "$main": "Tray",
+  "wood_light": "Handles",
+  "rubber": "Tyre and grips",
+  "metal_galv": "Rim and hub"
+ },
+ "FM_TreeOak_01": {
+  "$main": "Leaves",
+  "corn_leaf": "Light leaves",
+  "bark": "Trunk and limbs"
+ },
+ "FM_TreePine_01": {
+  "$main": "Needles",
+  "plant_green": "Needle tips",
+  "bark": "Trunk"
  },
  "FD_Orange_01": {
   "$main": "Skin",
