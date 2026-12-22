@@ -15,3 +15,38 @@ Other insects (read in the script, not rendered): ladybug, beetle, firefly, hone
 
 ## Fly clips: still bodies (issue #96)
 A bee, wasp, housefly or mosquito beats its wings 200 or more times a second and a dragonfly a few dozen, and none of their bodies visibly bobs (the dragonfly's is very stable in flight), so their Fly clips move only the wings (and the dragonfly's hind wings against its fore wings); the body bone does not move. A butterfly or moth flaps slowly and does rise and fall, but gently: 3 mm (was 6 mm) for the butterfly, whose whole model is 25 mm tall with its wings up, and 2 mm (was 4 mm) for the moth, with 3 and about 2 degrees of pitch (the moth's 6-frame loop peaks a little under its 2.5). The wing beat is a stylised 3 to 6 Hz (8 to 4 frames at 24 fps: the butterfly 3 Hz, the moth and dragonfly 4 Hz, the bee, wasp, fly and mosquito 6 Hz; the GLB samples start one 60 fps step late, so the loops play about 10 % slower, 2.9 to 5.5 Hz), not the real rate, which aliases at 60 fps; the viewer draws the wings sharp, so the beat is not blurred.
+
+## Redrawn from scratch (2026-12-21)
+All 27 insects and arachnids were drawn again: closed faceted bodies with colour on whole faces, bent tapered legs, eyes on every head, 340 to 700 triangles. Lengths are the ones the models already had (the real ones); widths and heights are pushed where the shape reads better. What makes each one recognisable at 256 px:
+
+| Model | Length (mm) | Recognised by |
+|---|---|---|
+| Ladybug | 12 | red dome, fat black spots, white cheeks |
+| Green beetle | 30 | metallic domed back split by a black seam, wide collar, clubbed feelers |
+| Firefly | 13 | amber tail, red collar with a black mark |
+| Scarab | 27 | navy dome, shovel head with teeth, broad legs |
+| Stag beetle | 43 | two huge branched jaws |
+| Weevil | 11 | long down-curved snout with elbowed feelers |
+| Honeybee | 16 | gold and black rings, fuzzy dark thorax with a gold collar |
+| Wasp | 21 | yellow and black rings, pinched waist, sting, yellow legs |
+| Butterfly | 81 span | wide black-bordered wings with white spots, big eyes |
+| Moth | 48 span | broad swept grey wings with a pale zigzag, feathery combs |
+| Dragonfly | 61 | goggle eyes, long banded needle tail, four flat wings |
+| Housefly | 7 | two huge red eyes, striped grey back, swept wings |
+| Mosquito | 8 | needle proboscis, very long thin legs, slim banded body |
+| Ant | 14 | three beads on a thin waist, pincers, elbowed feelers |
+| Aphid | 5 | plump green pear with two black rear pipes |
+| Caterpillar | 36 | beaded green body, yellow spots, red face |
+| Cockroach | 55 | flat glossy oval, very long feelers |
+| Cricket | 38 | black head, knees above the back, long tail spikes |
+| Grasshopper | 52 | huge folded jumping legs, long face |
+| Mantis | 62 | raised folded forelegs, triangle head with wide-set eyes |
+| Earwig | 22 | rear pincers, short wing covers |
+| Stink bug | 20 | shield shape with a pale pointed shoulder and triangle |
+| House spider | 27 span | tiny body on very long thin legs |
+| Wolf spider | 44 span | stout, striped, two big front eyes |
+| Orb-weaver | 40 span | big round abdomen with an orange cross |
+| Jumping spider | 11 span | stocky, two huge eyes, white palps and back patch |
+| Scorpion | 55 | two claws and a curled banded tail with a sting |
+
+Shapes: `art/scripts/insect_shapes.py` (shared parts and registry), `insects_beetles.py`, `insects_flyers.py`, `insects_crawlers.py`, `arachnids.py`. Looks checked against photographs viewed on Wikipedia and Wikimedia Commons; nothing was saved or copied.
