@@ -522,11 +522,11 @@ PAINTS = {
     "GN_Horse_faceted_01": _coat_paints("Bay",
         {"Coat": "brown_coat", "Mane and tail": "black", "Lower legs": "black_b"},
         {
-            "Chestnut": (("leather_brown", "rust_dark", "leather_brown"),),
-            "Black": (("hair_black", "black", "black"),),
-            "Gray": (("hair_grey", "fur_grey", "fur_grey"),),
-            "Palomino": (("golden", "cream", "golden"),),
-            "Buckskin": (("tan", None, None),),
+            "Chestnut": (("leather_brown", "rust_dark", "leather_brown"), {"wood_dark": "rust_dark"}),
+            "Black": (("hair_black", "black", "black"), {"wood_dark": "rubber"}),
+            "Gray": (("hair_grey", "fur_grey", "fur_grey"), {"wood_dark": "fur_grey"}),
+            "Palomino": (("golden", "cream", "golden"), {"wood_dark": "tan"}),
+            "Buckskin": (("tan", None, None), {"wood_dark": "teddy"}),
         }),
     "GN_Cow_faceted_01": _coat_paints(BLACK_AND_WHITE,
         {"Coat": "paint_white", "Patches, head and tail tip": "black", "Muzzle and udder": "pink"},
@@ -1502,6 +1502,14 @@ import catalog_rooms  # noqa: E402
 
 BUILD.update(catalog_rooms.BUILD_ROOMS)
 for _id, _r in catalog_rooms.ASSETS_ROOMS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Alien races (tools/catalog_aliens.py) =========================================================================
+import catalog_aliens  # noqa: E402
+
+BUILD.update(catalog_aliens.BUILD_ALIENS)
+PAINTS.update(catalog_aliens.PAINTS_ALIENS)
+for _id, _r in catalog_aliens.ASSETS_ALIENS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 # ===== Containers and street furniture (tools/catalog_street.py) =====================================================

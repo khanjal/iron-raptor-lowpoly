@@ -30,13 +30,17 @@ NOT_FUR = {"DeerDoe": DEER, "DeerBuck": DEER, "DeerFawn": DEER,
            "DogShepherd": {**DOG, "grey_suit": 0.1},                                              # the mouth's line on the black muzzle
            "CatTuxedo": {**CAT, "paint_yellow": 0.3}, "CatCalico": {**CAT, "corn_green": 0.3},
            "CatSiamese": {**CAT, "tile_blue": 0.3}, "CatKitten": {**CAT, NOSE: 0.5, "tile_blue": 0.5},
-           "Horse": {HOOF: 3.2, NOSE: 2.5, "shadow": 0.8, "wood_dark": 0.5, "paint_white": 0.9, GLINT: 0.1},    # hooves, nose, eyes, the blaze
+           "Horse": {HOOF: 3.2, NOSE: 2.5, "shadow": 0.8, "paint_white": 0.9, GLINT: 0.1},    # hooves, nose, eyes, the blaze
            "Cow": {HOOF: 8.5, "horn_cream": 1.2, NOSE: 0.5, "bark": 0.3, "fabric_pink": 0.6, GLINT: 0.1},    # hooves, horns, nose, eyes, ears' insides
            "Pig": {HOOF: 6.0, NOSE: 0.6, "rust_dark": 0.4, GLINT: 0.1},
            "Goat": {HOOF: 7.2, "horn_cream": 5.8, NOSE: 1.0, "pink": 0.7, "paint_yellow": 0.5, GLINT: 0.1},
            "Sheep": {HOOF: 5.7, "metal_dark": 0.8, NOSE: 0.4, "pink": 0.3, "paint_yellow": 0.3, "shadow": 0.1, GLINT: 0.1},
            "ChickenHen": {"straw": 11.5, "cloth_red": 1.5, "paint_white": 0.6, "shadow": 0.3},    # legs and beak, comb, eyes
            "Fox": {NOSE: 0.8, "paint_yellow": 0.4, MOUTH: 0.1, GLINT: 0.1}}
+
+
+# what the model as built may show besides: a bay's ears are brown, and every other coat paints them
+AS_BUILT = {"Horse": {"wood_dark": 0.5}}
 
 
 class CoatPaints(unittest.TestCase):
@@ -70,11 +74,12 @@ class CoatPaints(unittest.TestCase):
             area = paints.surface_by_swatch(ROOT / "site" / "models" / f"{model}.glb")
             total = sum(area.values())
             for preset in presets:
+                kept = allowed if preset["swap"] else {**allowed, **AS_BUILT.get(animal, {})}
                 with self.subTest(animal, preset=preset["name"]):
                     for swatch, covered in area.items():
                         name = entries[swatch][0]
                         if str(swatch) not in preset["swap"] and name not in named:
-                            self.assertLessEqual(100 * covered / total, allowed.get(name, 0.0), f"{name} is left in the coat")
+                            self.assertLessEqual(100 * covered / total, kept.get(name, 0.0), f"{name} is left in the coat")
 
 
 if __name__ == "__main__":

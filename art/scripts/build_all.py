@@ -16,7 +16,7 @@ nature_weeds, nature_flowers, nature_clutter, nature_terrain, nature_water,
 camp_fire, camp_cook, camp_gear, camp_seats,
 camp_sleep, camp_fishing,
 camp_shelter, camp_site.
-Not in any group (run each directly, they export their own FBX): insectoid.py (the Insectoid with its clips) and gp_clips.py (the people's Idle, Sit, Walk and Run).
+Not in any group (run it directly, it exports its own FBX): gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 
 import io
@@ -32,7 +32,7 @@ sys.path.insert(0, str(HERE))
 SCRIPTS = {
     "bucket": "gt_bucket.py", "base": "gp_humanoid.py", "animals": "gn_animals.py", "birds": "gn_birds.py", "people": "gp_cast.py",
     "props": "props_farm.py", "vehicles": "vehicles.py", "buildings": "buildings.py", "kit": "kit.py", "vegetation": "vegetation.py",
-    "aliens": "aliens.py", "insectoid": "insectoid.py", "household": "household.py", "decor": "decor.py", "homestyles": "home_styles.py", "office": "office.py", "ships": "ships.py",
+    "aliens": "aliens.py", "household": "household.py", "decor": "decor.py", "homestyles": "home_styles.py", "office": "office.py", "ships": "ships.py",
     "cars": "cars.py", "other_vehicles": "other_vehicles.py", "cars_fresh": "fresh_site.py",
     "ground": "ground.py", "contents": "contents.py", "interactive": "interactive.py", "terminals": "terminals.py",
     "ship_props": "ship_props.py", "ship_hulls": "ship_hulls.py", "ufo": "ufo.py",

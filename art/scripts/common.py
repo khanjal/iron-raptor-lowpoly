@@ -243,6 +243,11 @@ PALETTE = [
     ("tan_d",        "C49A5E"),   # 148
     ("white_b",      "E6E2D6"),   # 149
     ("rubber_b",     "2E2E32"),   # 150
+    ("glow_white",   "E6FFFB"),   # 151 the heart of an energy being, phase eyes
+    ("glow_violet",  "B98CFF"),   # 152 lit violet
+    ("clear_cyan",   "4FD6D0"),   # 153 see-through light: veils, wisps
+    ("clear_white",  "E4FAF8"),   # 154 see-through light, fading out
+    ("clear_violet", "8660C8"),   # 155 the fading side of a phase entity
 ]
 GRID = 16
 SWATCH_PX = 4

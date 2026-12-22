@@ -133,6 +133,10 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 30. **A marking that follows the mesh grid looks like pixels** (squares and stair steps): cut its own outline into the faces.
 31. **A colour template changes every zone that shows,** or is named after the part it changes; one zone left in the base colour (a third stone, a second lichen tone) reads as a fault (`tests/test_paints.py`).
 
+27. **A clip that barely moves is a fault.** Look at eight frames of each clip from the side and the front: a walk strides, a run is faster, strides further and carries the body differently, a hover's parts stir against each other. `tests/aliencheck.py` holds the alien ones to a share of the body's size. A limb that bends fore and aft swings like a hinge (`Pose.reach`), or a long stride flings the knee out sideways. A robe glides: small steps inside it, and a test that no leg vertex is outside the cloth above the hem at every second key.
+
+28. **Cloth and limbs are checked at every key.** A robe split into panels opens at the seams: make it one closed skirt, share its points between the legs' bones, and give it rings enough to bend over a knee. No limb passes through another, at any key or half way to the next, for every pair (`tests/alienlimbs.py`). Key a fast clip at the file's own rate, or the guessed keys in between dip the feet.
+
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
 ## Markers and `interactions.json`
