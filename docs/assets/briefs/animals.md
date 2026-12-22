@@ -128,6 +128,20 @@ The deer and the bear (`species_wild._adult`, `_fawn`, `_bear`) and the three sm
 | Opossum | low, grizzled | long pointed white face | small round black ears; long bare tail | pink four-fingered hands |
 | Skunk | arched back, two white stripes | small, white blaze on the face and nape | a plume curled over the back | pale digging claws |
 
+## Golden hamster (`GN_Hamster_01`, the school's science room)
+
+A Syrian hamster, 13 cm nose to tail tip, 7 cm high, 7 cm wide (`species_small.py`: drawn four times that size, shrunk once its clips are keyed). Idle and Walk (about 6 cm/s).
+
+| Part | What it is |
+| --- | --- |
+| Trunk | one plump egg, belly nearly on the floor, the haunch swelling into the thighs; its front sinks into the head |
+| Head | nearly a ball, about as high as it is long; puffed cheeks, a blunt high muzzle, chin tucked under; bulging bead eyes |
+| Ears | small, round, thick, out to the sides; backs a shade off the coat |
+| Legs, tail | very short, pink four-fingered hands and feet; a stub tail |
+| Coat | golden back and belt (paintable apart), white belly, muzzle and cheeks, a dark cheek stripe |
+
+Limits: 1,200-2,000 triangles; a planted paw drifts at most 0.5 cm (`tests/test_paw_slide.py`). It has no row in the proportion table below, so its ratios are not checked. No whiskers, and the cheek pouches do not fill.
+
 ## Proportion table: the audit's ranges
 
 These are the ranges in `animal_proportions.RANGES` (the test checks that the script and this table agree). Every four-legged animal fails the audit outside them. The horse's depth and elbow ranges start at 0.48 and 0.47: the horseman's rule is that the girth is as deep as the leg is long from the elbow, so both are about half the height (the first estimate of 0.50 and 0.55 was too high). The wildlife's rows (#125) are estimates from wildlife references and photographs, like the dogs'; the fawn has its own row (a short body on long legs, a broad short head). The breeds' rows (#125) are estimates from the American Kennel Club standards' heights and photographs, like the collie's; the stray is checked against the collie's row. The hen is a biped and has its own table below.

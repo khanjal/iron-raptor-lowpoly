@@ -220,6 +220,7 @@ BUILD = {
     "wildlife": {"kind": "animals", "clips": ["Idle", "Walk"],
                      "animals": {"raccoon": "GN_Raccoon_faceted_01", "opossum": "GN_Opossum_faceted_01", "skunk": "GN_Skunk_faceted_01", "fox": "GN_Fox_faceted_01",
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
+    "small_pets": {"kind": "animals", "clips": ["Idle", "Walk"], "animals": {"hamster": "GN_Hamster_01"}},
     "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"]},
                   "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
     "nature_rocks": {"script": "nature_rocks.py", "ids": [
@@ -328,6 +329,9 @@ PAINTS = {
     "FD_CookieJar_01": {"base": "Terracotta", "parts": {"Cookies": "crust", "Lid": "terracotta", "Chocolate chips": "dark_brown"}, "presets": {"Green": {"set": {"Lid": "#3F7A3A"}}}},
     "FD_Lemon_Cut_01": {"base": "Original", "parts": {"Skin": "lemon", "Flesh": "banana_yellow", "Pith": "paper"}, "presets": {"Lime": {"set": {"Skin": "#7FA63A", "Flesh": "#A9C45A"}}}},
     "FD_Pear_01": {"base": "Original", "parts": {"Skin": "pear_green", "Blush": "golden", "Leaf": "plant_green", "Stalk": "bark", "Speckles": "dead_wood"}, "presets": {"Yellow": {"set": {"Skin": "#E0C44A"}}}},
+    "GN_Hamster_01": _coat_paints("Golden", {"Coat": "tan", "Belt": "tan_b", "Belly and muzzle": ("paint_white", "white_b"), "Cheek stripe": "dark_brown", "Ear backs": "teddy"}, {
+        "Cream": (("#E8CB96", "#E8CB96", None, "#C79F6A", "#D2AE78"),), "Gray": (("#8F9196", "#8F9196", None, "#4A4C52", "#6E7076"),),
+        "Black banded": (("#2C2A2C", "#E6E2D6", None, "#1B1B1E", "#2C2A2C"),), "Cinnamon": (("#C8733A", "#C8733A", None, "#8A4A2A", "#A85C2E"),)}),
     "FD_Grapes_01": {"base": "Green", "parts": {"Fruit": "grape_green", "Stem": "bark", "Leaf": "plant_green"}, "presets": {"Purple": {"was": "FD_Grapes_Purple_01", "set": {"Fruit": "#5A2E6B"}}, "Red": {"set": {"Fruit": "#A8384C"}}, "Black": {"set": {"Fruit": "#33284A"}}}},
     "FD_BellPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}, "Orange": {"set": {"Skin": "#D9741F"}}}},
     "FD_ChiliPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}}},
@@ -1161,6 +1165,7 @@ _a("GN_CatTuxedo_faceted_01", "Cat, tuxedo", CAT_TYPE, "pet cat animal quadruped
 _a("GN_CatCalico_faceted_01", "Cat, calico", CAT_TYPE, "pet cat animal quadruped calico orange black white", "cat")
 _a("GN_CatSiamese_faceted_01", "Cat, Siamese", CAT_TYPE, "pet cat animal quadruped siamese cream brown points", "cat")
 _a("GN_CatKitten_faceted_01", "Kitten", CAT_TYPE, "pet cat animal quadruped kitten young small cream tabby")
+_a("GN_Hamster_01", "Hamster", "animals/pet/hamster", "pet hamster syrian golden rodent small science classroom cage animal quadruped")
 _a("GN_Raccoon_faceted_01", "Raccoon", "animals/wild/raccoon", "wild woodland suburban raccoon mask grey ringed-tail animal quadruped")
 _a("GN_Opossum_faceted_01", "Opossum", "animals/wild/opossum", "wild woodland suburban opossum possum grey white pink animal quadruped")
 _a("GN_Skunk_faceted_01", "Skunk", "animals/wild/skunk", "wild woodland suburban skunk black white striped animal quadruped")
@@ -1639,4 +1644,13 @@ import catalog_terrain  # noqa: E402
 BUILD.update(catalog_terrain.BUILD_TERRAIN)
 PAINTS.update(catalog_terrain.PAINTS_TERRAIN)
 for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== School (tools/catalog_school.py) ===============================================================================
+import catalog_school  # noqa: E402
+
+BUILD.update(catalog_school.BUILD_SCHOOL)
+PAINTS.update(catalog_school.PAINTS_SCHOOL)
+for _id, _r in catalog_school.ASSETS_SCHOOL.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

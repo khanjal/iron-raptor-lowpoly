@@ -1,0 +1,386 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GV_SchoolBus_02",
+ "space": "blender",
+ "parts": {
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    1.0,
+    -2.55,
+    0.4
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    1.0,
+    1.55,
+    0.4
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -1.0,
+    -2.55,
+    0.4
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -1.0,
+    1.55,
+    0.4
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Hood": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -2.52,
+    1.603
+   ],
+   "limit": -55.0,
+   "rest": 0.0
+  },
+  "DriverDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.232,
+    -1.995,
+    1.66
+   ],
+   "limit": -75.0,
+   "rest": 0.0
+  },
+  "Hatch1": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.13,
+    3.372
+   ],
+   "limit": 40.0,
+   "rest": 0.0
+  },
+  "Hatch2": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    1.67,
+    3.372
+   ],
+   "limit": 40.0,
+   "rest": 0.0
+  },
+  "EmergencyDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.4,
+    3.232,
+    1.85
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "Door1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.232,
+    -1.997,
+    1.55
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "Door2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.232,
+    -1.103,
+    1.55
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  },
+  "GloveBox": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.72,
+    -2.186,
+    1.569
+   ],
+   "limit": -80.0,
+   "rest": 0.0
+  },
+  "StopArm": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.27,
+    -0.85,
+    1.55
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Glove_1": {
+   "position": [
+    -0.72,
+    -2.258,
+    1.575
+   ],
+   "size": [
+    0.3,
+    0.121,
+    0.12
+   ],
+   "part": null
+  },
+  "Seat_1": {
+   "position": [
+    0.72,
+    -1.5,
+    1.395
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_2": {
+   "position": [
+    0.47,
+    -0.45,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_3": {
+   "position": [
+    0.91,
+    -0.45,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_4": {
+   "position": [
+    -0.47,
+    -0.45,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_5": {
+   "position": [
+    -0.91,
+    -0.45,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_6": {
+   "position": [
+    0.47,
+    0.29,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_7": {
+   "position": [
+    0.91,
+    0.29,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_8": {
+   "position": [
+    -0.47,
+    0.29,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_9": {
+   "position": [
+    -0.91,
+    0.29,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_10": {
+   "position": [
+    0.47,
+    1.03,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_11": {
+   "position": [
+    0.91,
+    1.03,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_12": {
+   "position": [
+    -0.47,
+    1.03,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_13": {
+   "position": [
+    -0.91,
+    1.03,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_14": {
+   "position": [
+    0.47,
+    1.77,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_15": {
+   "position": [
+    0.91,
+    1.77,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_16": {
+   "position": [
+    -0.47,
+    1.77,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  },
+  "Seat_17": {
+   "position": [
+    -0.91,
+    1.77,
+    1.47
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null
+  }
+ }
+}

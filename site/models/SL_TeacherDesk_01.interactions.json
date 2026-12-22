@@ -1,0 +1,55 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SL_TeacherDesk_01",
+ "space": "blender",
+ "parts": {
+  "Drawer1": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.5,
+    0.332,
+    0.549
+   ],
+   "limit": 0.36,
+   "rest": 0.0
+  },
+  "Drawer2": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.5,
+    0.332,
+    0.226
+   ],
+   "limit": 0.36,
+   "rest": 0.0
+  },
+  "Drawer3": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.09,
+    0.332,
+    0.672
+   ],
+   "limit": 0.36,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Top": {
+   "position": [
+    0.25,
+    0.0,
+    0.752
+   ],
+   "size": [
+    0.8,
+    0.6,
+    0.3
+   ],
+   "part": null
+  }
+ }
+}
