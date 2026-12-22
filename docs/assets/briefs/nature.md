@@ -42,7 +42,7 @@ Sizes w x d x h in metres. Budget in triangles.
 | `NT_Branch_01` | fallen limb, 1.5 long | crooked, forks twice, rests on three points | 250 |
 | `NT_Branch_02` | forked limb with twigs, 1.0 long | Y fork, five twigs, broken pale butt | 250 |
 | `NT_LogPile_01` | firewood rounds, 1.3 x 0.42 x 0.75 | pyramid 4-3-2 of 16 inch rounds, each a different thickness | 700 |
-| `NT_LogPile_02` | split firewood, 1.2 x 0.42 x 0.6 | quarter and half splits, pale faces, bark backs, criss-cross ends | 600 |
+| `NT_LogPile_02` | split firewood, 1.2 x 0.74 x 0.6 with one piece leaning in front | wedges split from rounds, point up and point down in turn, pale faces, bark backs, a heap sloping in at both ends | 950 |
 | `NT_Driftwood_01` | bleached branch, 1.3 long | silver, tapered worn points, a long S curve, no bark | 200 |
 | `NT_Driftwood_02` | root end, 0.9 x 0.7 x 0.65 | worn root wad, arms reaching up and out from a short trunk | 350 |
 | `NT_FlyAgaric_01` | grown, cap 0.15, 0.17 high | flat red cap with white patches, white gills below, skirt ring, bulb with rings | 400 |
@@ -70,7 +70,7 @@ Sizes w x d x h in metres. Budget in triangles.
 | `NT_Tumbleweed_01` | round, 0.7 | a globe of forking dry stems one can see through | 1200 |
 | `NT_Tumbleweed_02` | wind-flattened, 0.9 x 0.7 x 0.45 | lopsided, broken stem at one side | 1000 |
 
-52 models of 26 kinds: every kind has two shapes, boulders three.
+53 models of 26 kinds: every kind has two shapes, boulders three.
 
 ## Colour
 | Kind | Swatches | Templates (paint presets) |
@@ -80,7 +80,7 @@ Sizes w x d x h in metres. Budget in triangles.
 | Pebbles | `rock`, `stucco`, `shingle`, `fabric_brown`; band `label_white` | none |
 | Cave | `stucco`, `cream`, `laminate`; `rust` bands on the curtain only | White calcite, Grey |
 | Ice | `clear_water`; `label_white` for snow and cloud | none for the ice itself (a see-through swatch cannot be a paint part); the core and the snow |
-| Logs, stumps, branches | `bark`, ridges `log`, cut `wood_light`, rings `tan`, moss `grass` | Oak (as built), Birch, Pine |
+| Logs, stumps, branches | `bark`, ridges `log`, cut `wood_light`, rings `teddy`, moss `grass` | Oak (as built), Birch, Pine |
 | Driftwood | `wood_grey`, `dead_wood` | Bleached, Dark |
 | Fly agaric | `label_red`, `label_white`, `linen` | Orange (var. guessowii is yellow: Yellow) |
 | Other fungi | `tan`, `cream`, `brown_coat`, `linen` | per kind |

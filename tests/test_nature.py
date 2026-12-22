@@ -19,6 +19,10 @@ SIZES = {
     "NT_Stalagmite_01": (0.45, 0.45, 1.1), "NT_Stalagmite_02": (0.9, 0.7, 0.8), "NT_Stalactite_01": (0.8, 0.5, 0.9),
     "NT_Stalactite_02": (0.9, 0.25, 0.6), "NT_IceBlock_01": (1.02, 0.51, 0.25), "NT_IceBlock_02": (0.7, 0.5, 0.45),
     "NT_Icicles_01": (1.0, None, 0.55), "NT_Icicles_02": (0.4, None, 0.8),
+    "NT_Log_01": (2.4, None, None), "NT_Log_02": (1.7, None, None), "NT_HollowLog_01": (1.6, 0.55, 0.55),
+    "NT_HollowLog_02": (1.3, 0.55, 0.55), "NT_Stump_01": (None, None, 0.42), "NT_Stump_02": (None, None, 1.0),
+    "NT_Branch_01": (1.5, None, None), "NT_Branch_02": (1.0, None, None), "NT_LogPile_01": (1.3, 0.42, 0.75),
+    "NT_LogPile_02": (1.2, 0.74, 0.6), "NT_Driftwood_01": (1.3, None, None), "NT_Driftwood_02": (0.9, 0.7, 0.65),
 }
 
 

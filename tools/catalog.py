@@ -184,6 +184,9 @@ BUILD = {
         "NT_Boulder_01", "NT_Boulder_02", "NT_Boulder_03", "NT_RockCluster_01", "NT_RockCluster_02", "NT_FlatStone_01",
         "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02", "NT_Stalagmite_01", "NT_Stalagmite_02", "NT_Stalactite_01",
         "NT_Stalactite_02", "NT_IceBlock_01", "NT_IceBlock_02", "NT_Icicles_01", "NT_Icicles_02"]},
+    "nature_wood": {"script": "nature_wood.py", "ids": [
+        "NT_Log_01", "NT_Log_02", "NT_HollowLog_01", "NT_HollowLog_02", "NT_Stump_01", "NT_Stump_02", "NT_Branch_01",
+        "NT_Branch_02", "NT_LogPile_01", "NT_LogPile_02", "NT_Driftwood_01", "NT_Driftwood_02"]},
 }
 
 
@@ -265,6 +268,33 @@ _NT_CURTAIN = _paints("Cream", {NT_STONE: "stucco", NT_SHEET: "cream", "Rust ban
 PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_NT_ROCK, ("Boulder_01", "Boulder_02", "RockCluster_01", "RockCluster_02", "FlatStone_01", "FlatStone_02")),
     (_NT_BEDS, ("Boulder_03",)), (_NT_CAVE, ("Stalagmite_01", "Stalagmite_02", "Stalactite_01")), (_NT_CURTAIN, ("Stalactite_02",))) for kind in kinds})
+
+# nature: dead wood. Each part is (name, swatch as built, Birch, Pine); a model lists the ones it has
+_NT_BARK = ("Bark", "bark", "linen", "brown_coat")
+_NT_RIDGE = ("Bark ridges", "log", "grey_suit", "leather_brown")
+_NT_CUT = ("Cut wood", "wood_light", "cream", "straw")
+_NT_RINGS = ("Rings", "teddy", "tan", "terracotta")
+_NT_HEART = ("Inside", "dark_brown", "fabric_brown", "wood_dark")
+
+
+def _wood(*parts, mossy=False):
+    """The dead wood templates for the `parts` a model has; `mossy` adds the moss part and a preset overgrown with it."""
+    moss = [("Moss", "grass", "grass", "grass")] if mossy else []
+    rows = [*parts, *moss]
+    presets = {"Birch": [row[2] for row in rows], "Pine": [row[3] for row in rows]}
+    if mossy:
+        presets["Mossy"] = ["grass" if row[0] == "Bark ridges" else "leaf_dark" if row[0] == "Moss" else row[1] for row in rows]
+    return _paints("Oak", {row[0]: row[1] for row in rows}, **presets)
+
+
+_NT_SAWN = _wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS, _NT_HEART)
+_NT_TORN = _wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS)
+_NT_DRIFT = _paints("Silver", {"Wood": "wood_grey", "Grain": "dead_wood"}, Bleached=("hair_grey", "wood_grey"), Dark=("fabric_brown", "dark_brown"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_SAWN, ("Log_01", "Stump_01", "LogPile_01")), (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS, mossy=True), ("Log_02",)),
+    (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_HEART), ("HollowLog_01", "HollowLog_02")), (_NT_TORN, ("Stump_02",)),
+    (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT), ("Branch_01", "Branch_02")), (_wood(_NT_BARK, _NT_CUT), ("LogPile_02",)),
+    (_NT_DRIFT, ("Driftwood_01", "Driftwood_02"))) for kind in kinds})
 
 
 def _a(id, name, type, tags, group=None):
@@ -670,6 +700,18 @@ _a("NT_IceBlock_01", "Ice block, sawn", "nature/ice/block", "ice block sawn clea
 _a("NT_IceBlock_02", "Ice chunk with snow", "nature/ice/block", "ice chunk snow clear glass cold winter frozen", "nt-ice-block")
 _a("NT_Icicles_01", "Icicles, eave row", "nature/ice/icicles", "ice icicles eave row hanging clear glass cold winter", "nt-icicles")
 _a("NT_Icicles_02", "Icicles, bunch", "nature/ice/icicles", "ice icicles bunch frozen drip hanging clear glass cold winter", "nt-icicles")
+_a("NT_Log_01", "Fallen log", "nature/wood/log", "log wood trunk fallen sawn bark forest outdoor", "nt-log")
+_a("NT_Log_02", "Rotting log", "nature/wood/log", "log wood trunk rotting moss splintered bark forest outdoor", "nt-log")
+_a("NT_HollowLog_01", "Hollow log", "nature/wood/hollow-log", "log wood hollow trunk tube den forest outdoor", "nt-hollow-log")
+_a("NT_HollowLog_02", "Hollow log, broken", "nature/wood/hollow-log", "log wood hollow broken trough trunk forest outdoor", "nt-hollow-log")
+_a("NT_Stump_01", "Tree stump, felled", "nature/wood/stump", "stump wood tree felled roots rings forest outdoor", "nt-stump")
+_a("NT_Stump_02", "Tree stump, snapped", "nature/wood/stump", "stump wood tree snapped storm splinters roots forest outdoor", "nt-stump")
+_a("NT_Branch_01", "Fallen limb", "nature/wood/branch", "branch wood limb dead stick fallen forest outdoor", "nt-branch")
+_a("NT_Branch_02", "Forked branch", "nature/wood/branch", "branch wood forked twigs dead stick forest outdoor", "nt-branch")
+_a("NT_LogPile_01", "Firewood rounds, stacked", "nature/wood/log-pile", "firewood wood logs pile stack rounds camp outdoor", "nt-log-pile")
+_a("NT_LogPile_02", "Split firewood heap", "nature/wood/log-pile", "firewood wood split logs heap pile camp fireplace outdoor", "nt-log-pile")
+_a("NT_Driftwood_01", "Driftwood branch", "nature/wood/driftwood", "driftwood wood beach bleached branch grey shore outdoor", "nt-driftwood")
+_a("NT_Driftwood_02", "Driftwood root", "nature/wood/driftwood", "driftwood wood beach bleached root grey shore outdoor", "nt-driftwood")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================
