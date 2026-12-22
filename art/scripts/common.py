@@ -440,7 +440,7 @@ def loft(bm, rings, cap=True):
     faces = [bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k])) for a, b in zip(vr, vr[1:]) for k in range(n)]
     if cap:
         faces += [bm.faces.new(vr[0]), bm.faces.new(vr[-1][::-1])]
-    bmesh.ops.recalc_face_normals(bm, faces=faces)    # only these: a face already in bm may be a lone sheet, which this would turn inside out
+    bmesh.ops.recalc_face_normals(bm, faces=faces)       # these only: a one-sided face drawn earlier in the same colour would be turned over
 
 
 def subsurf(obj, levels=1):

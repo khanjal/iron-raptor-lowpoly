@@ -159,46 +159,62 @@
   "$main": "Casing"
  },
  "GD_Suitcase_01": {
-  "$main": "Case"
+  "$main": "Case",
+  "dark_brown": "Straps and corners",
+  "label_red": "Sticker"
  },
  "GD_TrashCan_01": {
-  "$main": "Bin"
+  "$main": "Can",
+  "metal_dark": "Bands and ribs"
  },
  "GD_ComputerTower_01": {
-  "$main": "Case"
+  "$main": "Case",
+  "metal_dark": "Slots and vents"
  },
  "GD_MobilePhone_01": {
-  "$main": "Body"
+  "$main": "Case",
+  "metal_dark": "Screen"
  },
  "GD_Radio_CB_01": {
-  "$main": "Case"
+  "$main": "Case and microphone",
+  "metal_dark": "Front panel",
+  "metal_galv": "Knobs"
  },
  "GH_Mug_01": {
-  "$main": "Mug"
+  "$main": "Cup",
+  "dark_brown": "Coffee",
+  "horn_cream": "Band"
  },
  "GH_Plates_01": {
-  "$main": "Plates"
+  "$main": "Plates",
+  "tile_blue": "Rim lines"
  },
  "GD_Fluorescent_01": {
-  "$main": "Fixture"
+  "$main": "Housing",
+  "enamel_white": "Tubes",
+  "metal_galv": "End caps"
  },
  "GD_KeroseneLamp_01": {
-  "$main": "Metalwork"
+  "$main": "Font",
+  "metal_dark": "Burner and bail"
  },
  "GH_Curtains_Closed_01": {
-  "$main": "Fabric"
+  "$main": "Cloth"
  },
  "GH_Curtains_Open_01": {
-  "$main": "Fabric"
+  "$main": "Cloth",
+  "wood_dark": "Rod and brackets"
  },
  "GH_Cushion_01": {
-  "$main": "Cover"
+  "$main": "Cover",
+  "horn_cream": "Piping"
  },
  "GH_Pillow_01": {
   "$main": "Pillowcase"
  },
  "GD_TeddyBear_01": {
-  "$main": "Fur"
+  "$main": "Fur",
+  "horn_cream": "Muzzle, belly and paws"
  },
  "GH_Toilet_01": {
   "$main": "Porcelain"
@@ -444,50 +460,64 @@
   "paint_white": "Palps and patch"
  },
  "GT_Crate_01": {
-  "wood_dark": "Edge battens"
+  "$main": "Planks",
+  "wood_dark": "Frame and battens"
  },
  "GT_MilkCan_01": {
-  "metal_dark": "Lid knob and handles"
+  "$main": "Churn",
+  "metal_dark": "Lid and handles"
  },
  "GT_HayBale_Square_01": {
+  "$main": "Straw",
   "wood_dark": "Twine"
  },
  "GT_Jerrycan_01": {
   "$main": "Can"
  },
  "GT_FeedSack_01": {
-  "cloth_red": "Label"
+  "$main": "Sack",
+  "cloth_red": "Label",
+  "wood_dark": "Tie"
  },
  "GT_Stool_01": {
+  "$main": "Legs",
   "wood_light": "Seat"
  },
  "GT_FirewoodStack_01": {
-  "wood_light": "Alternate logs",
+  "$main": "Dark logs",
+  "wood_light": "Pale logs",
   "wood_grey": "Posts and rails"
  },
  "GT_FirewoodStack_Triangle_01": {
-  "wood_light": "Alternate logs",
+  "$main": "Dark logs",
+  "wood_light": "Pale logs",
   "wood_grey": "Posts and rails"
  },
  "GT_FirewoodStack_Small_01": {
-  "wood_dark": "Alternate logs"
+  "$main": "Pale logs",
+  "wood_dark": "Dark logs"
  },
  "GT_FirewoodPile_Loose_01": {
+  "$main": "Pale logs",
   "wood_dark": "Dark logs"
  },
  "GT_ChoppingBlock_01": {
-  "wood_light": "Top face",
-  "wood_grey": "Split logs"
+  "$main": "Stump",
+  "wood_grey": "Split logs",
+  "wood_light": "Cut top",
+  "wood_dark": "Axe handle"
  },
  "GI_FenceSection_01": {
   "$main": "Boards and posts"
  },
  "GI_Gate_01": {
-  "wood_grey": "Gate posts"
+  "$main": "Gate",
+  "wood_grey": "Gate post",
+  "metal_dark": "Hinges and latch"
  },
  "GT_MailboxPost_01": {
-  "wood_grey": "Post",
-  "cloth_red": "Flag"
+  "$main": "Post",
+  "metal_dark": "Box"
  },
  "GL_BareBulb_01": {
   "metal_dark": "Socket"
@@ -496,7 +526,8 @@
   "metal_dark": "Lamp shade"
  },
  "GE_LandlinePhone_01": {
-  "metal_galv": "Dial"
+  "$main": "Phone",
+  "metal_galv": "Keys"
  },
  "GL_UtilityPole_01": {
   "wood_dark": "Crossarms, butt and cap",
@@ -520,12 +551,14 @@
   "metal_galv": "Mast"
  },
  "FM_Generator_01": {
-  "paint_yellow": "Top cover",
-  "rubber": "Feet"
+  "$main": "Frame and engine",
+  "metal_galv": "Engine fins and panel",
+  "paint_yellow": "Fuel tank",
+  "black": "Caps and pull start"
  },
  "FM_WaterTrough_01": {
-  "glass": "Water",
-  "wood_dark": "Legs"
+  "$main": "Trough",
+  "wood_dark": "Straps"
  },
  "GI_BreadBox_01": {
   "paint_white": "Inside"
@@ -1174,6 +1207,480 @@
  "GS_BowlingBall_01": {
   "$main": "Ball",
   "black": "Finger holes"
+ },
+ "FM_ChickenCoop_01": {
+  "$main": "Walls",
+  "metal_galv": "Roof",
+  "wood_grey": "Floor and run frame",
+  "hay": "Straw",
+  "wood_dark": "Nest box and roosts"
+ },
+ "FM_Outhouse_01": {
+  "$main": "Walls",
+  "rust": "Roof",
+  "dead_wood": "Trim",
+  "wood_dark": "Door",
+  "wood_light": "Door braces and seat"
+ },
+ "FM_Silo_01": {
+  "$main": "Tank",
+  "shingle": "Dome",
+  "metal_dark": "Bands and ladder",
+  "concrete": "Floor"
+ },
+ "FM_Well_01": {
+  "$main": "Stonework",
+  "roof_red": "Roof",
+  "wood_dark": "Posts and windlass",
+  "navy": "Water",
+  "rust_dark": "Roof ribs"
+ },
+ "FM_Windmill_01": {
+  "$main": "Gearbox and braces",
+  "porcelain": "Wheel and crossbars",
+  "paint_white": "Tower",
+  "concrete": "Footings",
+  "glass": "Water"
+ },
+ "GK_Door_Exterior_01": {
+  "$main": "Door",
+  "wood_light": "Panels"
+ },
+ "GK_Wall_Window_Brick_01": {
+  "$main": "Wall",
+  "paint_white": "Window trim"
+ },
+ "GB_Garage_01": {
+  "$main": "Walls",
+  "metal_dark": "Roof",
+  "concrete": "Foundation",
+  "porcelain": "Trim",
+  "wood_dark": "Doors"
+ },
+ "GB_Garage_Damaged_01": {
+  "$main": "Walls",
+  "metal_dark": "Roof",
+  "concrete": "Foundation",
+  "linen": "Trim",
+  "fabric_brown": "Doors"
+ },
+ "GT_Barrel_01": {
+  "$main": "Staves",
+  "metal_dark": "Hoops",
+  "wood_light": "Head"
+ },
+ "GT_HayBale_Round_01": {
+  "$main": "Straw",
+  "wood_dark": "Rings and net"
+ },
+ "FM_Scarecrow_01": {
+  "$main": "Shirt",
+  "denim": "Overalls",
+  "wood_dark": "Post and hat",
+  "cream": "Face",
+  "hay": "Straw"
+ },
+ "FM_DogHouse_01": {
+  "$main": "Walls",
+  "dark_brown": "Roof",
+  "wood_dark": "Trim"
+ },
+ "GI_Mailbox_01": {
+  "$main": "Post",
+  "metal_dark": "Box"
+ },
+ "GT_Wheelbarrow_01": {
+  "$main": "Tray",
+  "wood_light": "Handles",
+  "rubber": "Tyre and grips",
+  "metal_galv": "Rim and hub"
+ },
+ "FM_TreeOak_01": {
+  "$main": "Leaves",
+  "corn_leaf": "Light leaves",
+  "bark": "Trunk and limbs"
+ },
+ "FM_TreePine_01": {
+  "$main": "Needles",
+  "plant_green": "Needle tips",
+  "bark": "Trunk"
+ },
+ "GD_ToyTruck_01": {
+  "$main": "Body",
+  "rubber": "Tyres",
+  "metal_dark": "Chassis",
+  "cloth_red": "Cab",
+  "glass": "Windows"
+ },
+ "GD_Chandelier_01": {
+  "$main": "Frame",
+  "paint_white": "Candles",
+  "black": "Chain"
+ },
+ "GD_TableLamp_Retro_01": {
+  "$main": "Shade",
+  "rust_dark": "Trim and neck",
+  "tractor_green": "Base"
+ },
+ "GD_Candle_01": {
+  "$main": "Holder",
+  "paint_white": "Wax"
+ },
+ "GD_TV_CRT_01": {
+  "$main": "Cabinet",
+  "fabric_grey": "Set",
+  "metal_dark": "Knobs and bezel",
+  "screen": "Screen"
+ },
+ "GD_Radio_Retro_01": {
+  "$main": "Case",
+  "lamp_shade": "Grille cloth",
+  "black": "Knobs and handle",
+  "copper": "Dial rim",
+  "wood_dark": "Grille slats"
+ },
+ "GD_Clock_Wall_Retro_01": {
+  "$main": "Rays",
+  "copper": "Rim",
+  "paint_white": "Face"
+ },
+ "GD_VaseFlowers_01": {
+  "$main": "Red blooms",
+  "plant_green": "Stems and leaves",
+  "paint_white": "Daisies"
+ },
+ "GD_Frame_Landscape_01": {
+  "$main": "Frame",
+  "tile_blue": "Sky",
+  "grass": "Far hill",
+  "pine": "Near hill"
+ },
+ "GD_TV_Flat_Modern_01": {
+  "$main": "Stand",
+  "black": "Case and legs",
+  "screen": "Screen"
+ },
+ "GD_Monitor_01": {
+  "$main": "Case",
+  "screen": "Screen"
+ },
+ "GD_Laptop_01": {
+  "$main": "Case",
+  "screen": "Screen",
+  "black": "Keys",
+  "metal_dark": "Trackpad and hinges"
+ },
+ "GH_Kettle_01": {
+  "$main": "Body",
+  "metal_dark": "Base and lid",
+  "black": "Handle"
+ },
+ "GH_Pot_01": {
+  "$main": "Pot",
+  "metal_galv": "Lid and rim",
+  "black": "Handle"
+ },
+ "GH_Blanket_01": {
+  "$main": "Blanket",
+  "fabric_red": "Stripes"
+ },
+ "GH_Rug_01": {
+  "$main": "Field",
+  "wallpaper": "Pattern",
+  "horn_cream": "Fringe"
+ },
+ "GH_Rug_02": {
+  "$main": "Field",
+  "cream": "Pattern",
+  "horn_cream": "Fringe"
+ },
+ "GH_Rug_03": {
+  "$main": "Outer ring",
+  "cream": "Pale rings",
+  "terracotta": "Inner rings"
+ },
+ "GH_Rug_04": {
+  "$main": "Field",
+  "fabric_mustard": "Rings"
+ },
+ "GD_FloorLamp_01": {
+  "$main": "Shade",
+  "metal_dark": "Stand"
+ },
+ "GD_DeskLamp_01": {
+  "$main": "Shade and joints",
+  "metal_dark": "Arm and base"
+ },
+ "GD_CeilingShade_01": {
+  "$main": "Shade",
+  "black": "Flex and rose"
+ },
+ "GD_NeonSign_01": {
+  "$main": "Frame",
+  "black": "Board"
+ },
+ "GD_Radio_Handheld_01": {
+  "$main": "Body and aerial",
+  "fabric_grey": "Trim"
+ },
+ "GD_RotaryPhone_01": {
+  "$main": "Phone",
+  "paint_white": "Dial"
+ },
+ "GD_SecurityCamera_01": {
+  "$main": "Body and hood",
+  "metal_dark": "Arm and lens ring"
+ },
+ "GD_LightSwitch_01": {
+  "$main": "Plate",
+  "fabric_grey": "Screws and slot"
+ },
+ "GD_Keyboard_01": {
+  "$main": "Base",
+  "black": "Keys"
+ },
+ "GD_Intercom_01": {
+  "$main": "Backing plate",
+  "fabric_grey": "Speaker face",
+  "cloth_red": "Call button"
+ },
+ "GO_Workstation_01": {
+  "$main": "Monitor and stand",
+  "office_grey": "Keyboard and mouse",
+  "screen": "Screen",
+  "metal_dark": "Keys"
+ },
+ "GO_Phone_01": {
+  "$main": "Body",
+  "office_grey": "Keys",
+  "black": "Handset",
+  "screen": "Screen"
+ },
+ "GD_BookStack_01": {
+  "$main": "Bottom book",
+  "paper": "Pages",
+  "book_red": "Second book",
+  "fabric_brown": "Third book",
+  "book_green": "Top book"
+ },
+ "GD_OpenBook_01": {
+  "$main": "Cover",
+  "paper": "Pages"
+ },
+ "GD_Newspaper_01": {
+  "$main": "Sheets",
+  "fabric_grey": "Photo and columns",
+  "black": "Masthead"
+ },
+ "GD_MailPile_01": {
+  "$main": "Large envelope",
+  "paper": "Letter",
+  "paint_white": "Top letter",
+  "wallpaper": "Flaps",
+  "cloth_red": "Stamps"
+ },
+ "GD_Frame_Landscape_02": {
+  "$main": "Frame",
+  "paper": "Mount",
+  "tile_blue": "Sky",
+  "rock": "Peaks",
+  "pine": "Trees"
+ },
+ "GD_Frame_Landscape_03": {
+  "$main": "Frame",
+  "pink": "Sunset sky",
+  "tile_blue": "Sea"
+ },
+ "GD_Frame_Portrait_01": {
+  "$main": "Frame",
+  "wallpaper": "Backdrop",
+  "fabric_brown": "Coat",
+  "skin": "Face",
+  "dark_brown": "Hair"
+ },
+ "GD_Frame_Portrait_02": {
+  "$main": "Frame",
+  "paper": "Backdrop",
+  "hair_black": "Hair",
+  "cloth_red": "Dress",
+  "skin": "Face"
+ },
+ "GD_KidDrawing_01": {
+  "$main": "Paper",
+  "alien_grey": "Saucer and pilot"
+ },
+ "GD_KidDrawing_02": {
+  "$main": "Paper",
+  "grass": "Grass and tree",
+  "barn_red": "House",
+  "wood_dark": "Roof and trunk"
+ },
+ "GD_PhotoFrame_01": {
+  "$main": "Frame",
+  "paper": "Mount",
+  "tile_blue": "Sky"
+ },
+ "GD_Calendar_01": {
+  "$main": "Pages",
+  "tile_blue": "Picture",
+  "fabric_grey": "Days and rings",
+  "cloth_red": "Month bar"
+ },
+ "GD_BulletinBoard_01": {
+  "$main": "Frame",
+  "copper": "Cork",
+  "paper": "Large notes",
+  "paint_yellow": "Small notes",
+  "fabric_pink": "Square note"
+ },
+ "GD_NewspaperClippings_01": {
+  "$main": "Cuttings",
+  "fabric_grey": "Photos and print",
+  "black": "Headlines",
+  "cloth_red": "Pins and string"
+ },
+ "GD_Poster_01": {
+  "$main": "Paper",
+  "truck_blue": "Night sky",
+  "lamp_shade": "Beam"
+ },
+ "GD_DeerTrophy_01": {
+  "$main": "Plaque",
+  "teddy": "Head",
+  "horn_cream": "Antlers"
+ },
+ "GD_Mirror_Wall_01": {
+  "$main": "Frame",
+  "glass": "Mirror"
+ },
+ "GD_HandLetteredSign_01": {
+  "$main": "Planks",
+  "wood_dark": "Battens",
+  "black": "Upper word"
+ },
+ "GD_TinfoilPane_01": {
+  "$main": "Foil",
+  "fabric_grey": "Tape"
+ },
+ "GD_PottedPlant_01": {
+  "$main": "Pot",
+  "paint_yellow": "Leaf edges",
+  "pine": "Dark leaves",
+  "plant_green": "Leaves",
+  "dirt": "Soil"
+ },
+ "GD_Cactus_01": {
+  "$main": "Stem and arms",
+  "terracotta": "Pot",
+  "pine": "Ribs",
+  "dirt": "Soil"
+ },
+ "GD_HangingPlant_01": {
+  "$main": "Leaves",
+  "terracotta": "Pot",
+  "dirt": "Soil",
+  "tan": "Cords",
+  "grass": "Young leaves"
+ },
+ "GD_Doll_01": {
+  "$main": "Dress",
+  "hair_blond": "Hair",
+  "skin": "Skin",
+  "dark_brown": "Shoes",
+  "paint_white": "Hem"
+ },
+ "GD_ToyBlocks_01": {
+  "$main": "Top block",
+  "truck_blue": "Round-mark block",
+  "paint_yellow": "Triangle block",
+  "cloth_red": "Star block",
+  "paint_white": "Shapes"
+ },
+ "GD_Backpack_01": {
+  "$main": "Pack",
+  "pine": "Flap",
+  "black": "Straps"
+ },
+ "GD_BootsPair_01": {
+  "$main": "Leather",
+  "rubber": "Soles",
+  "fabric_brown": "Cuffs",
+  "tan": "Lining"
+ },
+ "GD_Broom_01": {
+  "$main": "Bristles",
+  "wood_light": "Handle",
+  "cloth_red": "Bindings",
+  "wood_dark": "Collar"
+ },
+ "GD_CoatHooks_01": {
+  "$main": "Long coat",
+  "fabric_blue": "Short coat",
+  "wood_dark": "Rail",
+  "fabric_mustard": "Scarf",
+  "tan": "Hat"
+ },
+ "GD_Doormat_01": {
+  "$main": "Mat",
+  "fabric_mustard": "Pattern"
+ },
+ "GD_FireExtinguisher_01": {
+  "$main": "Bottle",
+  "horn_cream": "Label",
+  "black": "Lever and hose",
+  "metal_galv": "Valve"
+ },
+ "GD_FirstAidKit_01": {
+  "$main": "Case",
+  "fabric_grey": "Lining",
+  "cloth_red": "Cross"
+ },
+ "GD_Flashlight_01": {
+  "$main": "Barrel",
+  "black": "Grip",
+  "metal_galv": "Head rim"
+ },
+ "GD_IroningBoard_01": {
+  "$main": "Cover",
+  "metal_galv": "Legs",
+  "fabric_blue": "Stripes",
+  "metal_dark": "Feet"
+ },
+ "GD_LaundryBasket_01": {
+  "$main": "Basket",
+  "wood_dark": "Bands and slats",
+  "fabric_blue": "Blue jeans",
+  "linen": "Sheet"
+ },
+ "GD_Lunchbox_01": {
+  "$main": "Box",
+  "cloth_red": "Lid",
+  "metal_dark": "Handle and catches",
+  "horn_cream": "Label"
+ },
+ "GD_MopBucket_01": {
+  "$main": "Bucket",
+  "horn_cream": "Mop head",
+  "water_blue": "Water",
+  "wood_light": "Handle"
+ },
+ "GD_PicnicBasket_01": {
+  "$main": "Wicker",
+  "straw": "Weave bands",
+  "wood_dark": "Lids and handle",
+  "fabric_red": "Cloth",
+  "paint_white": "Cloth checks"
+ },
+ "GD_Thermos_01": {
+  "$main": "Bottle",
+  "metal_galv": "Cup and bands",
+  "black": "Handle"
+ },
+ "GD_UmbrellaStand_01": {
+  "$main": "Stand",
+  "truck_blue": "First umbrella",
+  "cloth_red": "Second umbrella",
+  "copper": "Bands"
  },
  "SH_CableTangle_01": {
   "$main": "Violet cables",

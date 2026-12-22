@@ -76,7 +76,7 @@ def abduction_ufo():
     ship_kit.hull_with_door(p, entry, [(belly, DARK), (top, GREY)], room, (GREY, DARK, METAL, METAL), 0.7, 1.2, margin=0.15)
     eng.antigrav(p, (0, 0, 0.3), 2.0, 10, coil_size=0.24)
     lathe(p, METAL, [(0.0, 1.05), (0.13, 0.95)], n=12)
-    p.cyl(CYAN, (0, 0, 0.0), 0.8, 0.02, n=12)
+    p.cyl(CYAN, (0, 0, 0.01), 0.8, 0.02, n=12)
     rim(p, entry)
     for k in range(9):
         x, y = polar(2.9, k * 40 + 10)
@@ -84,7 +84,7 @@ def abduction_ufo():
     lathe(p, METAL, [(2.84, 1.55), (3.0, 1.45)], n=12)
     dome(p, [circle(r, z, 12) for z, r in ((3.0, 1.35), (3.25, 1.1), (3.45, 0.65), (3.55, 0.05))])
     p.cyl(CYAN, (0, 0, 3.18), 0.4, 0.36, n=6)
-    p.cyl(CYAN, (0, 0, 3.6), 0.11, 0.08, n=6)
+    p.cyl(CYAN, (0, 0, 3.586), 0.11, 0.08, n=6)
     for deg in (90, 210, 330):
         talon(p, deg)
     for sx in (1, -1):

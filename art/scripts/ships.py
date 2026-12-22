@@ -463,7 +463,7 @@ def hangar_side(p, sx):
     for x in (1.6, 3.6):
         console(p, sx * x, 9.6)
     for y in (-8.0, 0.0, 8.0):
-        p.box(CYAN, (sx * 6.0, y, 9.14), (0.5, 4.0, 0.1))
+        p.box(CYAN, (sx * 6.0, y, 9.16), (0.5, 4.0, 0.1))
     p.box(DARK, (sx * 4.6, -3.0, 2.015), (0.2, 14.0, 0.03))
 
 

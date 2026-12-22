@@ -46,7 +46,7 @@ def hull_panel():
     for (x0, z0), (x1, z1) in zip(zip(xs, zs), zip(xs[1:], zs[1:])):
         put(p, solid([[(x0, y, z0), (x1, y, z1), (x1, y, z1 + 0.025), (x0, y, z0 + 0.025)] for y in (-0.25, 0.255)]), GREY)
     for x in (-0.3, 0.3):
-        p.box(METAL, (x, 0, 0.012), (0.05, 0.42, 0.024))
+        p.box(METAL, (x, 0, 0.022), (0.05, 0.42, 0.044))
     ring(p, METAL, (0, 0, 0.09), 0.08, 0.11, 0.022, n=8)
     p.cyl(CYAN, (0, 0, 0.097), 0.06, 0.006, n=8)
     dome(p, [circle(0.082, 0.096, 8, phase=22.5), circle(0.045, 0.112, 8, phase=22.5)])
@@ -108,7 +108,7 @@ def fuel_canister():
         ring(p, METAL, (0, 0, z), 0.12, 0.145, 0.03, n=10)
     p.box(ACID, (0, -0.1177, 0.23), (0.04, 0.004, 0.2))
     p.cyl(METAL, (0, 0, 0.49), 0.035, 0.05, n=6)
-    p.box(YELLOW, (0, 0, 0.53), (0.11, 0.03, 0.02))
+    p.box(YELLOW, (0, 0, 0.523), (0.11, 0.03, 0.02))
     return p
 
 
@@ -195,7 +195,10 @@ def console_module():
     put(p, yz_prism([(-0.14, 0), (0.2, 0), (0.2, 0.5), (0.06, 0.5), (-0.2, 0.28), (-0.14, 0.22)], -0.28, 0.28), GREY)
     for x in (-0.29, 0.29):
         p.box(METAL, (x, 0.02, 0.2), (0.025, 0.34, 0.4))
-    put(p, yz_prism([(-0.005, 0.455), (0.04, 0.493), (0.02, 0.515), (-0.025, 0.477)], -0.22, 0.22), CYAN)
+    def slope(y, proud):
+        """A point on the sloped face, `proud` m out from it."""
+        return (y - 0.6459 * proud, 0.28 + (y + 0.2) * 0.22 / 0.26 + 0.7634 * proud)
+    put(p, yz_prism([slope(-0.035, -0.003), slope(0.04, -0.003), slope(0.04, 0.0008), slope(-0.035, 0.0008)], -0.22, 0.22), CYAN)
     for row, (y, z) in enumerate(((-0.15, 0.335), (-0.09, 0.385))):
         for k in range(5):
             p.box((AMBER, DARK, ACID)[(k + row) % 3], (-0.18 + 0.09 * k, y, z), (0.05, 0.04, 0.025), rot=(40, 0, 0))
@@ -266,7 +269,7 @@ def containment_pod():
 @piece("tools", "RepairTool")
 def repair_tool():
     """A pistol welder: grip, fat body, tank and a glowing tip."""
-    p = made("SH_RepairTool_01", (-0.05, -0.295, 0.003, 0.05, 0.14, 0.19))
+    p = made("SH_RepairTool_01", (-0.05, -0.295, 0.0, 0.05, 0.14, 0.19))
     rod(p, METAL, (0, 0.07, 0.01), (0, 0.02, 0.11), 0.05, 0.06)
     put(p, turned_solid([(-0.13, 0.03), (-0.09, 0.05), (0.1, 0.05), (0.14, 0.035)], (0, 0, 0.135), n=8, axis="y"), GREY)
     p.cyl(YELLOW, (0, 0.06, 0.178), 0.024, 0.11, n=6, axis="y")
@@ -319,7 +322,7 @@ def jagged(p, points, lift, thick, colour):
 @piece("debris", "HullShard_A")
 def hull_shard_a():
     """A broad torn plate lying bent, one rib still on it."""
-    p = made("SH_HullShard_A_01", (-0.507, -0.378, 0.004, 0.504, 0.378, 0.196))
+    p = made("SH_HullShard_A_01", (-0.507, -0.378, 0.0, 0.504, 0.378, 0.196))
     jagged(p, [(-0.5, -0.1), (-0.22, -0.37), (0.02, -0.2), (0.06, 0.3), (-0.2, 0.36), (-0.32, 0.12)], (0.01, 0.0, 0.05, 0.05, 0.01, 0.02), 0.03, GREY)
     jagged(p, [(0.02, -0.2), (0.36, -0.3), (0.3, -0.04), (0.5, 0.14), (0.14, 0.16), (0.06, 0.3)], (0.05, 0.16, 0.1, 0.17, 0.08, 0.05), 0.026, GREY)
     rod(p, METAL, (-0.4, -0.1, 0.055), (0.02, 0.05, 0.09), 0.04)
@@ -331,7 +334,7 @@ def hull_shard_a():
 @piece("debris", "HullShard_B")
 def hull_shard_b():
     """A spar of hull stuck upright in the ground."""
-    p = made("SH_HullShard_B_01", (-0.258, -0.368, -0.006, 0.258, 0.433, 0.606))
+    p = made("SH_HullShard_B_01", (-0.258, -0.368, 0.0, 0.258, 0.433, 0.606))
     outline = [(-0.25, 0.0), (0.22, 0.0), (0.14, 0.24), (0.24, 0.36), (0.02, 0.6), (-0.04, 0.36), (-0.2, 0.3)]
     put(p, solid([[(x, z * 0.45 - 0.05, z) for x, z in outline], [(x, z * 0.45 + 0.02, z) for x, z in outline]]), GREY)
     rod(p, METAL, (-0.1, -0.06, 0.02), (0.04, 0.2, 0.5), 0.045)
@@ -366,5 +369,5 @@ def scorched_ground():
     put(p, round_solid([(0.004, 0.72), (0.0068, 0.66)], 9), BLACK)
     for k in range(6):
         x, y = polar(0.35 + 0.13 * (k % 3), k * 61)
-        p.box(AMBER, (x, y, 0.014), (0.07, 0.04, 0.006), rot=(0, 0, k * 40))
+        p.box(AMBER, (x, y, 0.0095), (0.07, 0.04, 0.006), rot=(0, 0, k * 40))
     return p

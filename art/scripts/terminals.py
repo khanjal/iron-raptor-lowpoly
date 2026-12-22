@@ -119,14 +119,14 @@ def ship_console(name="GV_ShipConsole_01"):
             front.box(p, colour, sx * (0.55 + 0.13 * k), 0.09, 0.01, (0.075, 0.075, 0.025))
             front.box(p, DARK_TRIM, sx * (0.55 + 0.13 * k), 0.215, 0.008, (0.07, 0.07, 0.02))
         for x in (0.55, 1.65):
-            p.cyl(HOUSING_DARK, (sx * x, 0.16, 0.04), 0.2, 0.09, n=6)
+            p.cyl(HOUSING_DARK, (sx * x, 0.16, 0.045), 0.2, 0.09, n=6)
             p.cyl(TRIM, (sx * x, 0.16, 0.46), 0.1, 0.78, n=6, top_radius=0.15)
         p.box("glow_cyan", (sx * 1.1, -0.245, 0.815), (1.1, 0.015, 0.025))
         chain(p, "black", [(sx * 0.62, 0.3, 0.86), (sx * 0.85, 0.43, 0.45), (sx * 1.05, 0.43, 0.03)], 0.05)
         p.box(HOUSING_DARK, (sx * 2.09, 0.33, 1.13), (0.12, 0.2, 0.42), taper=0.6)
         p.box(AMBER_GLOW, (sx * 2.09, 0.26, 1.35), (0.06, 0.05, 0.03))
     p.cyl(HOUSING_DARK, (0, -0.02, 0.45), 0.24, 0.8, n=6)
-    p.cyl(TRIM, (0, -0.02, 0.03), 0.34, 0.07, n=6)
+    p.cyl(TRIM, (0, -0.02, 0.035), 0.34, 0.07, n=6)
     p.cyl("glow_cyan", (0, -0.02, 0.62), 0.25, 0.05, n=6)
     p.cyl(TRIM, (0, 0.0, 0.95), 0.27, 0.05, n=6)
     rod(p, "glow_cyan", (0, 0, 0.95), (0, 0, 1.31), 0.022)
@@ -169,7 +169,7 @@ def bank_terminal(name="GV_ShipTerminalBank_01"):
             face.box(p, GREEN_GLOW, -0.3 + sx * 0.03, 0.04 + 0.04 * k, 0.0038, (0.07, 0.015, 0.004), spin=sx * -30)
     for row in range(3):
         for col in range(4):
-            face.box(p, (GREEN_GLOW, "metal_galv", "alien_green")[(row + col) % 3], 0.12 + 0.09 * col, 0.09 + 0.09 * row, 0.022, (0.055, 0.055, 0.03))
+            face.box(p, (GREEN_GLOW, "metal_galv", "alien_green")[(row + col) % 3], 0.12 + 0.09 * col, 0.09 + 0.09 * row, 0.019, (0.055, 0.055, 0.03))
     rod(p, TRIM, (0.43, 0.02, 0.36), (0.43, 0.02, 0.62), 0.018)
     for k, r in enumerate((0.085, 0.07, 0.055)):
         disc_ring(p, GREEN_GLOW, (0.43, 0.02, 0.45 + 0.07 * k), r, 0.025, n=10)
@@ -197,7 +197,7 @@ def launch_terminal(name="GV_ShipTerminalLaunch_01"):
     rod(p, "metal_galv", tuple(face.at(0.34, 0.14, 0.02)), (0.34, -0.27, 0.45), 0.04)
     p.cyl("glow_red", (0.34, -0.27, 0.46), 0.045, 0.07, n=7)
     for col in range(3):
-        face.box(p, ("glow_red", AMBER_GLOW, "glow_cyan")[col], -0.08 + 0.09 * col, 0.17, 0.022, (0.055, 0.09, 0.03))
+        face.box(p, ("glow_red", AMBER_GLOW, "glow_cyan")[col], -0.08 + 0.09 * col, 0.17, 0.019, (0.055, 0.09, 0.03))
     return p, {"plane": screen, "v": 0.535, "h": 0.05, "us": (-0.12, 0.0, 0.12)}
 
 

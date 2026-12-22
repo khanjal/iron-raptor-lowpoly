@@ -54,7 +54,7 @@ def viewscreen(p, where, width=1.3, yaw=0.0, reach=0.98, frame=METAL, broken=Fal
         a.p.poly(colour, [a.v((x0, y + depth, z0)), a.v((x1, y + depth, z0)), a.v((x1, y + depth, z1)), a.v((x0, y + depth, z1))],
                  facing=tuple(Vector(a.v((0, 1, 0))) - Vector(a.v((0, 0, 0)))))
 
-    inner = half - 0.03
+    inner = half - 0.015                                                     # the picture and its pane reach into the frame
     if broken:
         patch(SCREEN, -inner, inner, low + 0.04, high - 0.04, 0.0158)
         for x0, z0, x1, z1 in ((-0.3, 1.2, 0.02, 1.45), (0.02, 1.45, 0.3, 1.68), (0.02, 1.45, -0.18, 1.7)):
@@ -65,7 +65,7 @@ def viewscreen(p, where, width=1.3, yaw=0.0, reach=0.98, frame=METAL, broken=Fal
         patch(CYAN, -inner, inner, 1.34, 1.38, 0.0158)
         for dx, z in ((-0.7, 1.62), (-0.35, 1.5), (0.1, 1.68), (0.45, 1.55), (0.72, 1.66)):
             patch(GREY, dx * inner - 0.012, dx * inner + 0.012, z, z + 0.024, 0.0166)
-    patch(CLEAR, -inner, inner, low + 0.04, high - 0.04, 0.045)
+    patch(CLEAR, -inner, inner, low + 0.02, high - 0.02, 0.045)
 
 
 def seat_at(a, local_y=SEAT_BACK, height=SEAT_HEIGHT, size=(0.52, 0.42, 0.0)):

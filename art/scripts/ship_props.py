@@ -116,7 +116,7 @@ def jars(name="GV_ShipJars_01"):
 
 def cable_run(name="GV_ShipConduit_01"):
     """Fat ribbed pipes from deck to ceiling with a junction box."""
-    p = made(name, (-0.65, -0.155, -0.006, 0.65, 0.22, 2.8))
+    p = made(name, (-0.65, -0.155, 0.0, 0.65, 0.22, 2.8))
     backplate(p, 1.3, 0.18, 2.8)
     for x, r, colour in ((-0.42, 0.14, METAL), (-0.08, 0.09, VIOLET), (0.34, 0.16, METAL)):
         p.cyl(colour, (x, 0.0, 1.4), r, 2.8, n=8)
@@ -209,6 +209,25 @@ def helm(name="GV_ShipHelm_01"):
     return fit_.done(p)
 
 
+def plot_course(p, xs, ys, course):
+    """The course and its marks, lying on the bent screen (front corners xs, ys): flat shapes 0.8 mm proud of the panel each is on."""
+    def draw(colour, corners):
+        p.poly(colour, [(x, y - 0.0008, z) for x, y, z in corners], facing=(0, -1, 0))
+
+    def at(x, z):
+        i = max(k for k in range(len(xs) - 1) if xs[k] <= x)
+        return x, ys[i] + (ys[i + 1] - ys[i]) * (x - xs[i]) / (xs[i + 1] - xs[i]), z
+    for (x0, z0), (x1, z1) in zip(course, course[1:]):
+        stops = [x0, *[x for x in xs if x0 < x < x1], x1]        # a line breaks where the screen bends
+        for a, b in zip(stops, stops[1:]):
+            za, zb = (z0 + (z1 - z0) * (x - x0) / (x1 - x0) for x in (a, b))
+            draw(CYAN, [at(a, za - 0.012), at(b, zb - 0.012), at(b, zb + 0.012), at(a, za + 0.012)])
+    for (x, z), colour in zip(course, (ACID, CYAN, CYAN, AMBER)):
+        stops = [x - 0.04, *[v for v in xs if x - 0.04 < v < x + 0.04], x + 0.04]
+        for a, b in zip(stops, stops[1:]):
+            p.poly(colour, [(u, y - 0.0016, h) for u, y, h in (at(a, z - 0.04), at(b, z - 0.04), at(b, z + 0.04), at(a, z + 0.04))], facing=(0, -1, 0))
+
+
 def navscreen(name="GV_ShipNavScreen_01"):
     """A wide curved screen with a course plotted on it."""
     p = made(name, (-0.97, -0.24, 0, 0.97, 0.25, 2.1))
@@ -217,10 +236,7 @@ def navscreen(name="GV_ShipNavScreen_01"):
         a, b = (xs[i], ys[i]), (xs[i + 1], ys[i + 1])
         rings = [[(*a, z), (*b, z), (b[0], b[1] + 0.1, z), (a[0], a[1] + 0.1, z)] for z in (0.9, 1.0, 2.0, 2.1)]       # the screen is the front face itself
         put(p, solid(rings), lambda c, n: "screen" if n.y < -0.5 and 1.0 < c.z < 2.0 else DARK)
-    course = [(-0.7, -0.055, 1.2), (-0.3, 0.045, 1.55), (0.15, 0.08, 1.4), (0.65, 0.0, 1.78)]
-    chain(p, CYAN, course, 0.025)
-    for q, colour in zip(course, (ACID, CYAN, CYAN, AMBER)):
-        p.box(colour, q, (0.08, 0.04, 0.08))
+    plot_course(p, xs, ys, [(-0.7, 1.2), (-0.3, 1.55), (0.15, 1.4), (0.65, 1.78)])
     p.box(METAL, (0, 0.18, 0.5), (0.3, 0.14, 1.0))
     p.box(METAL, (0, 0.05, 0.05), (1.0, 0.4, 0.1))
     p.box(DARK, (0, -0.04, 0.72), (1.2, 0.38, 0.1))
@@ -236,9 +252,9 @@ def radar_post(name="GV_ShipRadarPost_01"):
     p.cyl(METAL, (0, 0, 0.6), 0.08, 0.9, n=6)
     put(p, round_solid([(0.98, 0.14), (1.08, 0.32), (1.14, 0.32)], 10), DARK)
     p.cyl("screen", (0, 0, 1.145), 0.27, 0.012, n=10)
-    chain(p, ACID, [(0, 0, 1.16), (0.2, -0.14, 1.16)], 0.02)
+    chain(p, ACID, [(0, 0, 1.1492), (0.2, -0.14, 1.1492)], 0.02, 0.0052)                # the sweep lies on the glass
     for r in (0.12, 0.22):
-        ring(p, ACID, (0, 0, 1.15), r, r + 0.012, 0.006, n=10)
+        ring(p, ACID, (0, 0, 1.1478), r, r + 0.012, 0.004, n=10)
     rod(p, METAL, (0, 0.2, 1.1), (0, 0.24, 1.5), 0.05)
     put(p, turned_solid([(-0.05, 0.06), (0.04, 0.24), (0.07, 0.26)], (0, 0.14, 1.52), n=10, axis="y"), GREY)
     rod(p, METAL, (0, 0.14, 1.52), (0, 0.0, 1.62), 0.03)
@@ -280,7 +296,7 @@ def bunk(name="GV_ShipBunk_01"):
     p.box(METAL, (0, 0, 1.86), (2.0, 0.9, 0.08))
     for x in (-0.97, 0.97):
         p.box(METAL, (x, 0.0, 1.0), (0.06, 0.9, 1.8))
-    p.box(AMBER, (-0.5, 0.39, 1.75), (0.3, 0.03, 0.05))
+    p.box(AMBER, (-0.5, 0.397, 1.75), (0.3, 0.03, 0.05))
     return p
 
 
