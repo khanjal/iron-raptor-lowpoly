@@ -234,7 +234,7 @@ class Pavilion:
         for n, (x, y) in enumerate(itertools.product(TABLES_X, TABLES_Y), 1):
             empty(f"Slot_PicnicTable{n}", (x, y, FLOOR), root)
             places[f"PicnicTable{n}"] = {"position": [x, y, FLOOR], "size": list(TABLE)}
-        props_lib.INTERACTIONS[NAME] = {"parts": {}, "slots": places, "emitters": emitters, "traits": ["noisy"]}
+        props_lib.INTERACTIONS[NAME] = {"parts": {}, "slots": places, "emitters": emitters}
         return root, coll
 
 

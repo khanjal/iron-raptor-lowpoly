@@ -716,7 +716,7 @@ Three models in a new `space` category (brief `docs/assets/briefs/earth.md`): th
 
 ## Ranger cabin and lookout tower (2026-12-22)
 
-GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by stairs only, no ladder; a hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture.
+GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by the stairs only; the iron ladder under the hatch is for looks and cannot be used. The hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture.
 
 ## Bathhouse and pavilion (2026-12-22)
 

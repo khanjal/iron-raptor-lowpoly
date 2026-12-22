@@ -397,7 +397,7 @@ class Cabin(hb.House):
             coll.objects.link(marker)
             marker.parent, marker.location = root, at
         reg = props_lib.INTERACTIONS[self.name]
-        reg["emitters"], reg["traits"] = emitters, ["noisy"]
+        reg["emitters"] = emitters        # no "noisy" trait: only the fire makes noise, and it is an option
 
 
 def build():
