@@ -972,6 +972,33 @@
    },
    "slots": {}
   },
+  "GC_CompostBin_01": {
+   "parts": {
+    "Hatch": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.356,
+      0.022
+     ],
+     "limit": 90,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.292,
+      0.867
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GC_Footlocker_01": {
    "parts": {
     "Lid": {
@@ -983,6 +1010,38 @@
       0.26
      ],
      "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GC_Hamper_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.19,
+      0.583
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GC_NewsBox_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.188,
+      0.52
+     ],
+     "limit": 95,
      "rest": 0.0
     }
    },

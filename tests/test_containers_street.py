@@ -14,6 +14,7 @@ TYPES = ("containers/", "street/")
 FLAPS = ("FlapLeft", "FlapRight", "FlapFront", "FlapBack")
 # The moving parts the brief names.
 PARTS = {
+    "GC_Hamper_01": ("Lid",), "GC_CompostBin_01": ("Lid", "Hatch"), "GC_NewsBox_01": ("Door",),
     "GC_PropaneTank_Large_01": ("Dome",), "GC_AmmoCan_01": ("Lid",), "GC_StorageBox_01": ("LatchLeft", "LatchRight"),
     "GC_ShippingContainer_Rusty_01": ("DoorLeft", "DoorRight"),
     "GC_Tote_01": ("LidFront", "LidBack"),

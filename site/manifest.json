@@ -6803,6 +6803,497 @@
    ]
   },
   {
+   "id": "GC_CharcoalBag_01",
+   "name": "Bag of charcoal",
+   "type": "containers/bags/charcoal",
+   "tags": [
+    "bag",
+    "barbecue",
+    "black",
+    "blue",
+    "charcoal",
+    "grill",
+    "kraft-paper",
+    "new",
+    "paper",
+    "sack",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 152,
+   "size": [
+    0.36,
+    0.55,
+    0.166
+   ],
+   "glb": "models/GC_CharcoalBag_01.glb",
+   "thumb": "thumbs/GC_CharcoalBag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bag",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Flame",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft paper",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "80": "#1B1B1E",
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "80": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "80": "#2F5F8F",
+      "102": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_FirewoodBasket_01",
+   "name": "Firewood cradle",
+   "type": "containers/baskets/firewood",
+   "tags": [
+    "black",
+    "black-iron",
+    "copper",
+    "cradle",
+    "firewood",
+    "grey",
+    "hearth",
+    "hoop",
+    "iron",
+    "logs",
+    "new"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1492,
+   "size": [
+    0.542,
+    0.452,
+    0.4
+   ],
+   "glb": "models/GC_FirewoodBasket_01.glb",
+   "thumb": "thumbs/GC_FirewoodBasket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cradle",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Knobs",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black iron",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#4A525A",
+     "swap": {
+      "34": "#B06A3B"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "3": "#8A8D91",
+      "34": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_FlowerPots_01",
+   "name": "Terracotta flower pots",
+   "type": "containers/baskets/flower-pots",
+   "tags": [
+    "blue",
+    "brown",
+    "flower",
+    "garden",
+    "grey",
+    "new",
+    "planter",
+    "pots",
+    "saucer",
+    "terracotta",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1172,
+   "size": [
+    0.633,
+    0.262,
+    0.349
+   ],
+   "glb": "models/GC_FlowerPots_01.glb",
+   "thumb": "thumbs/GC_FlowerPots_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pots",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "79": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "79": "#8A8D91"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "79": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "79": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Hamper_01",
+   "name": "Laundry hamper with lid",
+   "type": "containers/baskets/hamper",
+   "tags": [
+    "bathroom",
+    "dark-stain",
+    "hamper",
+    "laundry",
+    "lid",
+    "liner",
+    "natural-wood",
+    "new",
+    "slatted",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1056,
+   "size": [
+    0.466,
+    0.62,
+    0.379
+   ],
+   "glb": "models/GC_Hamper_01.glb",
+   "thumb": "thumbs/GC_Hamper_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.583,
+      -0.19
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_Hamper_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Liner",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Natural wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark stain",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "77": "#56708F"
+     }
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "77": "#E6DFCF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_LaundryCart_01",
+   "name": "Laundry cart",
+   "type": "containers/baskets/laundry-cart",
+   "tags": [
+    "blue",
+    "canvas",
+    "cart",
+    "castors",
+    "green",
+    "grey",
+    "hotel",
+    "laundry",
+    "natural-canvas",
+    "new",
+    "red",
+    "trolley"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1104,
+   "size": [
+    0.772,
+    0.797,
+    0.564
+   ],
+   "glb": "models/GC_LaundryCart_01.glb",
+   "thumb": "thumbs/GC_LaundryCart_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Canvas",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Frame",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Natural canvas",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "62": "#56708F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "62": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "62": "#B8443B"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "62": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_CompostBin_01",
+   "name": "Compost bin",
+   "type": "containers/bins/compost",
+   "tags": [
+    "bin",
+    "black",
+    "brown",
+    "compost",
+    "garden",
+    "green",
+    "grey",
+    "hatch",
+    "lid",
+    "new",
+    "slots"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1372,
+   "size": [
+    0.7,
+    0.9,
+    0.712
+   ],
+   "glb": "models/GC_CompostBin_01.glb",
+   "thumb": "thumbs/GC_CompostBin_01.png",
+   "parts": {
+    "Hatch": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.022,
+      0.356
+     ],
+     "limit": 90,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.867,
+      -0.292
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_CompostBin_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Lid and hatch",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E",
+      "7": "#8A8D91"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "91": "#7A5A44"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "91": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_RecyclingBin_01",
    "name": "Wheeled recycling cart",
    "type": "containers/bins/recycling",
@@ -6889,6 +7380,80 @@
      "swap": {
       "40": "#7A5A44",
       "103": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_RecyclingTub_01",
+   "name": "Kerbside recycling tub",
+   "type": "containers/bins/recycling",
+   "tags": [
+    "black",
+    "blue",
+    "bottles",
+    "cans",
+    "curb",
+    "green",
+    "grey",
+    "new",
+    "recycling",
+    "red",
+    "tub",
+    "waste"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1736,
+   "size": [
+    0.636,
+    0.469,
+    0.426
+   ],
+   "glb": "models/GC_RecyclingTub_01.glb",
+   "thumb": "thumbs/GC_RecyclingTub_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
      }
     }
    ]
@@ -24901,6 +25466,81 @@
    ]
   },
   {
+   "id": "GR_LitterBin_01",
+   "name": "Street litter bin",
+   "type": "street/furniture/litter-bin",
+   "tags": [
+    "bin",
+    "blue",
+    "brown",
+    "dark-grey",
+    "dome",
+    "green",
+    "litter",
+    "new",
+    "park",
+    "red",
+    "slats",
+    "street",
+    "trash"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1472,
+   "size": [
+    0.6,
+    1.05,
+    0.6
+   ],
+   "glb": "models/GR_LitterBin_01.glb",
+   "thumb": "thumbs/GR_LitterBin_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {
+      "39": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "39": "#7A5A44"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "39": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_CollectionBox_01",
    "name": "Mail collection box",
    "type": "street/furniture/mail-box",
@@ -24993,6 +25633,96 @@
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_NewsBox_01",
+   "name": "Newspaper box",
+   "type": "street/furniture/news-box",
+   "tags": [
+    "black",
+    "blue",
+    "box",
+    "coin",
+    "green",
+    "new",
+    "newspaper",
+    "red",
+    "street",
+    "vending",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 962,
+   "size": [
+    0.44,
+    1.25,
+    0.401
+   ],
+   "glb": "models/GC_NewsBox_01.glb",
+   "thumb": "thumbs/GC_NewsBox_01.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.52,
+      0.188
+     ],
+     "limit": 95,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_NewsBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "103": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "103": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "103": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E"
      }
     }
    ]
