@@ -1,6 +1,7 @@
 """Write site/manifest.json from the facts the Blender build left in out/meta/, the descriptions in tools/catalog.py and art/data/interactions.json.
 
     python tools/make_manifest.py
+    python tools/make_manifest.py --sizes           # no Blender: static sizes from the GLBs' vertices, where the manifest is more than 2 mm off
     python tools/make_manifest.py --catalog-only    # no Blender: refresh names, tags, folded colour variants (paints) in the existing manifest
     python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json and tools/part_labels.py (area names of the paintable parts, MAIN_KEY for a single-colour model)
 
@@ -19,6 +20,7 @@ the viewer uses is converted here, once:
 
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -28,6 +30,7 @@ MANIFEST_NAME = "manifest.json"
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog
+import glb_size
 import paints as paints_tool
 from part_labels import apply_part_labels
 
@@ -104,6 +107,19 @@ def _entry_parts(aid, meta, inter):
     return parts
 
 
+def people_gaits(glb):
+    """The gaits of a person, who shares its clips with all the others: each clip's speed at scale 1 times the person's size, and its length."""
+    raw = glb.read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+    scale = next((node["scale"][0] for node in doc["nodes"] if node.get("name", "").endswith("_Rig") and "scale" in node), 1.0)
+    seconds = {}                                                      # first key to last: the keys do not start at nought
+    for clip in doc.get("animations", []):
+        times = [doc["accessors"][s["input"]] for s in clip["samplers"]]
+        seconds[clip["name"]] = max(t["max"][0] for t in times) - min(t["min"][0] for t in times)
+    return {clip: {"speed": round(speed * scale, 2), "seconds": round(seconds[clip], 4)} for clip, speed in GAITS["_people"].items() if clip in seconds}
+
+
 def build_entry(aid, a, meta, inter, groups):
     """The manifest entry of one model: a = its catalog row, meta = out/meta/<id>.json, inter = its entry in interactions.json, groups = group -> ids."""
     parts = _entry_parts(aid, meta, inter)
@@ -116,8 +132,13 @@ def build_entry(aid, a, meta, inter, groups):
     }
     if aid in GAITS:
         entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
+    if aid.startswith("GP_"):
+        entry["gaits"] = people_gaits(ROOT / "site" / "models" / f"{aid}.glb")
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
+    if aid.startswith("GP_"):
+        # the mesh's height, in the outfit shown first; width and depth stay as built, with the arms down
+        entry["size"][1] = glb_size.size(ROOT / "site" / entry["glb"], glb_size.hidden_nodes(entry))[1]
     if meta.get("storeys"):
         entry["storeys"] = meta["storeys"]                          # a walk-through building's storey nodes, bottom first: common.describe
     if inter:
@@ -294,7 +315,20 @@ def part_names_only():
     print("applied art/data/part_names.json to site/manifest.json")
 
 
+def sizes_only():
+    """Set the size of every static entry of site/manifest.json from the vertices of its GLB (tools/glb_size.py), for models measured before the sizes were
+    taken that way; prints the ids changed."""
+    path = ROOT / "site" / MANIFEST_NAME
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    changed = glb_size.correct(doc["assets"], ROOT / "site")
+    if changed:
+        path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    print("sizes changed:", len(changed), " ".join(changed))
+
+
 def main():
+    if "--sizes" in sys.argv:
+        return sizes_only()
     if "--catalog-only" in sys.argv:
         return catalog_only()
     if "--part-names" in sys.argv:

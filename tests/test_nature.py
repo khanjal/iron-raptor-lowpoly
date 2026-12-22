@@ -38,7 +38,12 @@ SIZES = {
     "NT_LilyPad_01": (None, None, None), "NT_LilyPad_02": (0.3, None, None), "NT_Cactus_Saguaro_01": (None, None, 4.5),
     "NT_Cactus_Saguaro_02": (None, None, 1.6), "NT_Cactus_PricklyPear_01": (1.1, None, 0.9),
     "NT_Cactus_PricklyPear_02": (0.8, None, 0.35), "NT_Tumbleweed_01": (0.7, 0.7, 0.7), "NT_Tumbleweed_02": (0.82, 0.76, 0.62),
+    "NT_Conifer_01": (4.0, 4.0, 10.5), "NT_ConiferFar_01": (4.0, 4.0, 10.5),
+    "NT_CornStalk_01": (None, None, 2.35), "NT_CornStalk_02": (None, None, 2.23), "NT_CornStalk_03": (None, None, 2.47),
+    "NT_CornStalk_Young_01": (None, None, 1.2), "NT_CornRow_01": (3.8, None, 2.4), "NT_CornFlat_01": (1.74, 1.32, 0.24),
 }
+# how far a model that is planted in a slope reaches under its origin
+ROOTED = {"NT_Conifer_01": 0.5, "NT_ConiferFar_01": 0.5}
 
 
 def assets(types):
@@ -436,7 +441,8 @@ class NatureModels(unittest.TestCase):
             with self.subTest(a["id"]):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
                 size = (None, None, None) if a["id"] in elsewhere else SIZES[a["id"]]
-                self.assertEqual(faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
+                found = faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours, ROOTED.get(a["id"], 0.0))
+                self.assertEqual(found, [])
                 self.assertEqual(slivers(welded(tris)), [])
                 if a["id"] in LOOSE:
                     self.assertEqual(heap_faults(tris), [])

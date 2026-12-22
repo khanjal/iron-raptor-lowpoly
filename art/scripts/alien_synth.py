@@ -157,7 +157,8 @@ def _idle(weights):
         breath = wave(t, 2)
         pose.shift("Hips", (0.018 * wave(t), 0, -0.02 - 0.012 * breath))
         pose.turn("Spine", x=2.0 * breath, z=-2.0 * wave(t))
-        pose.turn("Head", x=3.0 * wave(t, 1, 0.2), z=14.0 * wave(t, 1, 0.08), y=6.0 * wave(t, 3))
+        pose.turn("Head", x=3.0 * wave(t, 1, 0.2), z=10.0 * wave(t, 1, 0.08), y=3.0 * wave(t, 3))
+        pose.shift("Head", (0, -0.012, 0))          # its hoses and jaw clear of the collar
         pose.turn("Jaw", x=10.0 * (0.5 - 0.5 * sin(2 * pi * 3 * t + 1.3)))
         _arms(pose, t, 2, 3.0 * 1.0, 0.0, weights)
         stand(pose, LEGS)
@@ -220,7 +221,7 @@ def synth_1():
         _tube(p, ((0.68, 0.11, 1.28), (0.72, -0.02, 1.06), (0.64, -0.2, 1.03)), 0.016)
         _knob(p, (0.64, -0.25, 1.01), 0.065, SKIN)
         _claws(p, (0.64, -0.27, 1.01), 1.0)
-    return b, _clips({"L": (1.0, 1.0), "R": (0.45, 0.35)}, WALK, RUN)
+    return b, _clips({"L": (1.0, 1.0), "R": (0.45, 0.35)}, WALK, RUN, out=6.0)
 
 
 def synth_2():
