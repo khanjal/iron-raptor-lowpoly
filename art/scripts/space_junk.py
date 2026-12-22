@@ -39,12 +39,15 @@ def rock_cluster(name):
     return p.finish()
 
 
+CELLS = (kit.BLUE, kit.SILVER)
+
+
 def junk_panel(name):
     p = props_lib.Prop(name)
-    kit.plate(p, (-0.6, 0, 0), (0.6, 0, 0), (0, 0.6, 0), 0.06, kit.BLUE, kit.SILVER, 3)
+    kit.plate(p, (-0.6, 0, 0), (0.6, 0, 0), (0, 0.6, 0), 0.06, CELLS, 3)
     bend = Matrix.Rotation(radians(-42), 3, "Y")
-    kit.plate(p, tuple(bend @ Vector((0.42, -0.12, 0))), tuple(bend @ Vector((0.42, 0, 0))), (0, 0.48, 0), 0.06, kit.BLUE, kit.SILVER, 2)
-    kit.plate(p, tuple(bend @ Vector((0.95, 0.3, 0))), tuple(bend @ Vector((0.13, 0, 0))), (0, 0.17, 0), 0.06, kit.BLUE, kit.SILVER, 1)
+    kit.plate(p, tuple(bend @ Vector((0.42, -0.12, 0))), tuple(bend @ Vector((0.42, 0, 0))), (0, 0.48, 0), 0.06, CELLS, 2)
+    kit.plate(p, tuple(bend @ Vector((0.95, 0.3, 0))), tuple(bend @ Vector((0.13, 0, 0))), (0, 0.17, 0), 0.06, CELLS, 1)
     kit.tube(p, kit.SILVER, [(-1.1, -0.45, 0), (-1.55, -0.52, -0.45), (-1.62, -0.45, -0.85)], [0.035, 0.035, 0.03], n=6, ends=False)
     kit.tube(p, kit.DARK, [(0.0, -0.625, 0), (0.0, 0.625, 0)], [0.055, 0.055], n=8, ends=False)
     return p.finish()
@@ -86,7 +89,7 @@ def rocket_stage(name):
     p.loft_rings("rust_dark", list(scorched))
     p.cyl(kit.BLACK, (0, 0, -3.6), 1.56, 0.3, n=14)
     p.cyl(kit.DARK, (0, 0, -4.0), 0.55, 0.7, n=10)
-    kit.shell(p, [(-6.6, 1.2), (-5.7, 0.95), (-4.9, 0.62), (-4.2, 0.32)], 0.07, "rust_dark", kit.BLACK, n=14)
+    kit.shell(p, [(-7.3, 1.2), (-6.2, 0.95), (-5.2, 0.62), (-4.2, 0.32)], 0.07, "rust_dark", kit.BLACK, n=14)
     return p.finish()
 
 

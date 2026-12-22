@@ -564,9 +564,19 @@ export class Viewer {
   togglePart(role) {
     const st = this.parts[role];
     if (!st) return;
-    st.target = st.target > 0.5 ? 0 : 1;
+    this._setTarget(st, st.target > 0.5 ? 0 : 1);
     this.onPartsChanged(this.partStates());
     this._applyLights();
+  }
+
+  // Opening a part opens what lies over it (its `under`) too; closing one closes every part it lies over.
+  _setTarget(st, target) {
+    st.target = target;
+    if (target) {
+      for (const role of st.under) if (this.parts[role]) this.parts[role].target = 1;
+    } else {
+      for (const p of Object.values(this.parts)) if (p.under.includes(st.role)) p.target = 0;
+    }
   }
 
   setAllParts(open) {
@@ -791,7 +801,7 @@ export class Viewer {
     this._applyPart(st);
   }
 
-  // A part with `under` (a box's short flaps) lies below others when shut: those swing out of the way first and wait until it has arrived.
+  // A part with `under` (a box's short flaps, a saucer's ramp) has others over it when shut: those move out of the way first and wait until it has arrived.
   _goal(st) {
     const waited = Object.values(this.parts).some((p) => p.under.includes(st.role) && p.s !== p.target);
     return waited ? Math.max(st.target, clearOf(st)) : st.target;

@@ -10,25 +10,25 @@ Models are built at real size (metres). The game multiplies by the factor: small
 
 | Id | Thing | Real size (source) | Factor | Shown |
 |---|---|---|---|---|
-| `SP_Telescope_Hubble_01` | Hubble | tube 13.2 m long, 4.2 m across; door about 3 m, opens 105 degrees; two panels about 7.6 x 2.45 m (NASA, ESA fact sheets) | 0.8 | 11 m |
+| `SP_Telescope_Hubble_01` | Hubble | tube 13.2 m long, 4.2 m across; door about 3 m, opens 105 degrees; two panels about 7.6 x 2.45 m (NASA, ESA fact sheets); 20.7 m tip to tip | 0.8 | 11 m |
 | `SP_Telescope_Webb_01` | James Webb | mirror 6.5 m of 18 hexagons 1.32 m across; second mirror 0.74 m; sunshield 21.2 x 14.2 m, five layers (NASA) | 0.6 | 13 m |
-| `SP_Probe_Voyager_01` | Voyager | dish 3.66 m; magnetometer boom 13 m (NASA); record about 0.30 m (estimate) | 0.8 | 13 m |
-| `SP_Satellite_Sputnik_01` | Sputnik | ball 0.58 m; four aerials, nearly 3 m (ESA); two shorter, about 2.4 m (estimate) | 2 | 6 m |
+| `SP_Probe_Voyager_01` | Voyager | dish 3.66 m; magnetometer boom 13 m (NASA); record about 0.30 m (estimate); 18.2 m from boom tip to the far arm | 0.8 | 13 m |
+| `SP_Satellite_Sputnik_01` | Sputnik | ball 0.58 m; four aerials, nearly 3 m (ESA); two shorter, about 2.4 m (estimate); 2.63 m over all as they lie | 2 | 6 m |
 | `SP_Station_01` | station like the real one | 109 x 73 m; truss 94 m (NASA); eight array wings about 35 x 12 m, modules about 4.3 m across (estimates) | 0.2 | 22 m |
-| `SP_Rover_01` | rover | 3.0 x 2.7 x 2.2 m, six wheels 0.525 m (NASA) | 1.2 | 3.6 m |
-| `SP_Satellite_01` | plain satellite | bus 2 x 2 x 2.4 m, two panels 5 x 1.8 m (own design) | 0.8 | 10 m |
-| `SP_Rock_01`, `_02`, `_03` | rocks | 2, 4 and 7 m (own) | 1 | as built |
-| `SP_RockCluster_01` | small cluster | about 6 m (own) | 1 | as built |
-| `SP_Junk_Panel_01` | bent panel | 2.4 x 1.2 m (own) | 1 | 2.4 m |
-| `SP_Junk_Bolt_01` | bolt | 0.12 m (own) | 15 | 1.8 m |
-| `SP_Junk_Tank_01` | tank | 1.6 x 0.9 m (own) | 1.5 | 2.4 m |
+| `SP_Rover_01` | rover | 3.0 x 2.7 x 2.2 m, six wheels 0.525 m (NASA); 4.1 m with the arm folded in front | 1.2 | 3.6 m |
+| `SP_Satellite_01` | plain satellite | bus 2 x 2 x 2.4 m, two panels 4.8 x 1.8 m, 14.1 m tip to tip (own design) | 0.8 | 10 m |
+| `SP_Rock_01`, `_02`, `_03` | rocks | 1.75, 6.2 and 9.8 m (own) | 1 | as built |
+| `SP_RockCluster_01` | small cluster | 6.6 m (own) | 1 | as built |
+| `SP_Junk_Panel_01` | bent panel | 2.47 m folded, 1.2 m wide (own) | 1 | 2.4 m |
+| `SP_Junk_Bolt_01` | bolt | 0.15 m (own) | 15 | 2.2 m |
+| `SP_Junk_Tank_01` | tank | 1.96 m with valve and pipe, 0.9 m across (own) | 1.5 | 2.9 m |
 | `SP_RocketStage_01` | spent upper stage | 12.7 m long, 3.05 m across (NASA/JPL, Centaur) | 0.8 | 10 m |
-| `SP_Glove_01` | lost glove | 0.35 m (estimate) | 6 | 2.1 m |
-| `SP_Astronaut_01` | waving astronaut | suit and pack about 1.9 m (estimate) | 1.3 | 2.5 m |
-| `SP_CarAstronaut_01` | astronaut in a red open sports car | car 4.0 x 1.8 m (own design, no real make) | 1 | 4 m |
-| `SP_CowBubble_01` | cow in a bubble | cow 2.5 m long, bubble 3.4 m (the library's cow) | 1 | 3.4 m |
-| `SP_Comet_01` | comet | head 3 m, tail 18 m (own; a real nucleus is kilometres) | 1 | 20 m |
-| `SP_Duck_01` | rubber duck | 0.10 m (estimate) | 25 | 2.5 m |
+| `SP_Glove_01` | lost glove | 0.365 m (estimate) | 6 | 2.2 m |
+| `SP_Astronaut_01` | waving astronaut | suit 1.9 m, 2.08 m to the raised hand (estimate) | 1.3 | 2.7 m |
+| `SP_CarAstronaut_01` | astronaut in a red open sports car | car 4.12 x 2.07 m over the wheels (own design, no real make) | 1 | 4 m |
+| `SP_CowBubble_01` | cow in a bubble | cow 2.5 m long (the library's cow), bubble light 3.24 m tall | 1 | 3.4 m |
+| `SP_Comet_01` | comet | head 3 m, 19.1 m in all (own; a real nucleus is kilometres) | 1 | 20 m |
+| `SP_Duck_01` | rubber duck | 0.112 m long (estimate) | 25 | 2.8 m |
 
 ## Parts
 

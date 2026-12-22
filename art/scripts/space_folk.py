@@ -96,10 +96,13 @@ def car_body(p):
         p.box(kit.SILVER, (0, y, -0.14), (1.0, 0.08, 0.08))
 
 
+LEATHER = "leather_brown"
+
+
 def seat(p, x):
-    p.box("leather_brown", (x, 0.25, -0.1), (0.52, 0.55, 0.14))
-    p.box("leather_brown", (x, 0.64, 0.2), (0.5, 0.14, 0.72), rot=(-12, 0, 0))
-    p.box("leather_brown", (x, 0.74, 0.62), (0.26, 0.12, 0.18), rot=(-12, 0, 0))
+    p.box(LEATHER, (x, 0.25, -0.1), (0.52, 0.55, 0.14))
+    p.box(LEATHER, (x, 0.64, 0.2), (0.5, 0.14, 0.72), rot=(-12, 0, 0))
+    p.box(LEATHER, (x, 0.74, 0.62), (0.26, 0.12, 0.18), rot=(-12, 0, 0))
 
 
 def driver(p):
@@ -151,8 +154,8 @@ def turn_bone(rig, name, axis, degrees):
     bpy.context.view_layer.update()
 
 
-def adrift_cow(triangles):
-    """The library's cow posed as if floating, its skeleton dropped and its mesh reduced to about `triangles`; returns the mesh object."""
+def posed_cow():
+    """The library's cow posed as if floating, its skeleton dropped: its mesh, doubles welded."""
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(COW))
     new = [o for o in bpy.data.objects if o not in before]
@@ -173,19 +176,30 @@ def adrift_cow(triangles):
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
     bm.to_mesh(posed)
     bm.free()
+    return posed
+
+
+def drop_slivers(mesh):
+    """The reducing leaves slivers that the GLB export drops: take them out here."""
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.validate()
+
+
+def adrift_cow(triangles):
+    """The posed cow as an object of about `triangles`."""
+    posed = posed_cow()
     out = bpy.data.objects.new("Cow", posed)
     bpy.context.scene.collection.objects.link(out)
     mod = out.modifiers.new("thin", "DECIMATE")
     mod.ratio = min(1.0, triangles / sum(len(f.vertices) - 2 for f in posed.polygons))
     bpy.context.view_layer.objects.active = out
     bpy.ops.object.modifier_apply(modifier=mod.name)
-    bm = bmesh.new()                      # the reducing leaves slivers that the GLB export drops: take them out here
-    bm.from_mesh(out.data)
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges)
-    bm.to_mesh(out.data)
-    bm.free()
-    out.data.validate()
+    drop_slivers(out.data)
     corners = [v.co for v in out.data.vertices]
     mid = Vector(tuple((min(c[i] for c in corners) + max(c[i] for c in corners)) / 2 for i in range(3)))
     out.data.transform(Matrix.Translation(-mid))

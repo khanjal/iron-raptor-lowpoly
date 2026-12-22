@@ -20,7 +20,7 @@ def wings(p, root, reach, half, colour=kit.BLUE, line=kit.SILVER, cells=6):
         with kit.part(p, role, tuple(start), axis="x"):
             kit.tube(p, kit.DARK, [tuple(start), tuple(start + Vector((side * 1.3, 0, 0)))], [0.09, 0.09], n=6, ends=False)
             middle = start + Vector((side * (1.25 + reach), 0, 0))
-            kit.plate(p, tuple(middle), (reach, 0, 0), (0, half, 0), 0.07, colour, line, cells)
+            kit.plate(p, tuple(middle), (reach, 0, 0), (0, half, 0), 0.07, (colour, line), cells)
 
 
 def hubble(name):
@@ -56,6 +56,17 @@ KITE = ((0, -10.6), (2.0, -6.4), (4.0, -3.6), (7.1, -1.2), (7.1, 1.2), (4.0, 3.6
         (-2.0, 6.4), (-4.0, 3.6), (-7.1, 1.2), (-7.1, -1.2), (-4.0, -3.6), (-2.0, -6.4))
 
 
+def mirror(p, z0):
+    """Eighteen gold hexagons on black backs about the height z0."""
+    across = 1.34
+    for q in range(-2, 3):
+        for r in range(-2, 3):
+            if (q, r) != (0, 0) and abs(q + r) <= 2:
+                x, z = across * (q + r / 2), z0 + across * r * sqrt(3) / 2
+                hexagon(p, kit.GOLD, x, z, 1.32, 0.0, 0.12)
+                hexagon(p, kit.BLACK, x, z, 1.34, 0.12, 0.34)
+
+
 def webb(name):
     p = props_lib.Prop(name)
     with kit.part(p, "Sunshield", (0, 0, 0), axis="x", limit=10.0):
@@ -67,13 +78,8 @@ def webb(name):
         kit.tube(p, kit.DARK, [(0, -0.3, -2.4), (0, -0.3, 0.1)], [0.3, 0.3], n=6, ends=False)
     p.box(kit.GOLD, (0, 0.2, -2.9), (2.8, 2.8, 1.3))
     p.box(kit.DARK, (0, 1.0, 1.0), (1.0, 1.0, 2.2))
-    across, z0 = 1.34, 4.6
-    for q in range(-2, 3):
-        for r in range(-2, 3):
-            if (q, r) != (0, 0) and abs(q + r) <= 2:
-                x, z = across * (q + r / 2), z0 + across * r * sqrt(3) / 2
-                hexagon(p, kit.GOLD, x, z, 1.32, 0.0, 0.12)
-                hexagon(p, kit.BLACK, x, z, 1.34, 0.12, 0.34)
+    z0 = 4.6
+    mirror(p, z0)
     p.box(kit.BLACK, (0, 0.65, z0 - 1.6), (1.6, 0.7, 2.6))
     apex = (0, -6.4, z0)
     with kit.part(p, "SecondMirror", apex, axis="x", limit=30.0):
@@ -137,11 +143,8 @@ def module(p, colour, centre, radius, length, axis="y"):
         p.cyl(kit.DARK, tuple(end), radius * 0.66, 0.7, n=8, axis=axis)
 
 
-def station(name):
-    p = props_lib.Prop(name)
-    p.box(kit.PALE, (0, 0, 0), (94, 1.6, 1.6))
-    for x in range(-40, 41, 16):
-        p.box(kit.DARK, (x, 0, 0), (0.5, 2.3, 2.3))
+def station_wings(p):
+    """The eight solar wings on their joints and the two radiator fans."""
     for k, x in enumerate((-48.0, -33.0, 33.0, 48.0), 1):
         p.box(kit.DARK, (x, 0, 0), (1.8, 5.0, 1.8))
         for way, end in ((-1, "A"), (1, "B")):
@@ -149,13 +152,20 @@ def station(name):
                 p.box(kit.SILVER, (x, way * 20.0, 0), (0.7, 36.0, 0.5))
                 p.box(kit.SILVER, (x, way * 4.6, 0), (6.6, 0.5, 0.35))
                 for side in (-1, 1):
-                    kit.plate(p, (x + side * 3.5, way * 21.5, 0), (0, 16.8, 0), (2.7, 0, 0), 0.14, CELL_BROWN, CELL_LINE, 6)
+                    kit.plate(p, (x + side * 3.5, way * 21.5, 0), (0, 16.8, 0), (2.7, 0, 0), 0.14, (CELL_BROWN, CELL_LINE), 6)
     for k, side in ((1, -1), (2, 1)):
         with kit.part(p, f"Radiator_{k}", (side * 14.0, 1.0, 0), axis="x", limit=90.0):
             p.box(kit.SILVER, (side * 14.0, 2.5, 0), (7.6, 3.6, 0.6))
             for j in (-1, 0, 1):
-                kit.plate(p, (side * 14.0 + j * 2.7, 12.0, j * 0.9), (0, 8.0, 0), (1.2, 0, 0.32), 0.14, kit.WHITE, kit.PALE, 4)
+                kit.plate(p, (side * 14.0 + j * 2.7, 12.0, j * 0.9), (0, 8.0, 0), (1.2, 0, 0.32), 0.14, (kit.WHITE, kit.PALE), 4)
                 p.box(kit.SILVER, (side * 14.0 + j * 2.7, 4.3, j * 0.45), (0.25, 0.3, 1.3))
+
+def station(name):
+    p = props_lib.Prop(name)
+    p.box(kit.PALE, (0, 0, 0), (94, 1.6, 1.6))
+    for x in range(-40, 41, 16):
+        p.box(kit.DARK, (x, 0, 0), (0.5, 2.3, 2.3))
+    station_wings(p)
     for y, length, r, colour in ((-22.0, 8.0, 1.7, kit.PALE), (-13.0, 8.5, 2.2, kit.WHITE), (-4.0, 8.0, 2.2, kit.WHITE),
                                  (5.0, 8.5, 2.2, kit.PALE), (14.0, 8.0, 2.0, kit.WHITE), (22.5, 7.5, 1.6, kit.PALE)):
         module(p, colour, (0, y, -2.9), r, length)

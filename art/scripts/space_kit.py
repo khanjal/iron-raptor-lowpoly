@@ -44,20 +44,21 @@ def ring(centre, u, v, ru, rv, n, phase=0.0):
     return [centre + u * (ru * cos(phase + 2 * pi * k / n)) + v * (rv * sin(phase + 2 * pi * k / n)) for k in range(n)]
 
 
+def capped(path, sizes):
+    """The path and radii with a rounding ring added past each end."""
+    caps = []
+    for end, inward in ((0, 1), (-1, -2)):
+        r = sizes[end]
+        caps.append((path[end] + (path[end] - path[inward]).normalized() * r * 0.7, r * 0.55))
+    return [caps[0][0], *path, caps[1][0]], [caps[0][1], *sizes, caps[1][1]]
+
+
 def tube(p, colour, points, radii, n=7, ends=True):
     """A rounded limb or rod along a path of points with a radius at each; `ends` rounds both ends off."""
     path = [Vector(q) for q in points]
     sizes = list(radii)
     if ends:
-        for end, inward in ((0, 1), (-1, -2)):
-            way = (path[end] - path[inward]).normalized()
-            r = sizes[end]
-            cap = [(path[end] + way * r * 0.7, r * 0.55)]
-            if end == 0:
-                path[:0], sizes[:0] = [q for q, _ in cap], [s for _, s in cap]
-            else:
-                path += [q for q, _ in cap]
-                sizes += [s for _, s in cap]
+        path, sizes = capped(path, sizes)
     rings, u = [], None
     for i, (q, r) in enumerate(zip(path, sizes)):
         way = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
@@ -86,17 +87,9 @@ def globe(p, centre, radii, paint, n=12, rings=8):
             p.poly(paint((mid - c).normalized()), pts, away_from=c)
 
 
-def lump(p, centre, radius, seed, colour, stretch=(1, 1, 1), rough=0.24, pits=0, pit_colour=DARK, blunt=False):
-    """A lumpy rock, with `pits` craters: a point pushed in, its faces darker. `blunt` leaves the +X end round, with no notch."""
-    rng = random.Random(seed)
-    bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=3 if pits else 2, radius=1.0)
-    bm.verts.ensure_lookup_table()
-    scale = {v.index: 1 + rng.uniform(-rough, rough) for v in bm.verts}  # NOSONAR: seeded modelling variation, not security
-    if blunt:
-        scale.update({v.index: 1.0 for v in bm.verts if v.co.x > 0.45})
+def craters(bm, rng, scale, pits, blunt):
+    """Push `pits` points in, facing the best view (-Y) and apart from each other; returns their vertex numbers."""
     holes = []
-    # craters face the best view (-Y), apart from each other
     for v in sorted(bm.verts, key=lambda v: (v.co.y > -0.45, rng.random())):
         near = {e.other_vert(v).index for e in v.link_edges}
         if blunt and v.co.x > 0.3:
@@ -105,16 +98,31 @@ def lump(p, centre, radius, seed, colour, stretch=(1, 1, 1), rough=0.24, pits=0,
             holes.append(v.index)
             scale[v.index] = 0.68
             scale.update({i: 1.06 for i in near})
+    return holes
+
+
+def lump(p, centre, radius, seed, colour, stretch=(1, 1, 1), **shape):
+    """A lumpy rock. `shape`: rough (0.24), pits (craters: a point pushed in, its faces in pit_colour) and blunt (the +X end stays round, with no notch)."""
+    rough, pits, blunt = shape.get("rough", 0.24), shape.get("pits", 0), shape.get("blunt", False)
+    rng = random.Random(seed)
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3 if pits else 2, radius=1.0)
+    bm.verts.ensure_lookup_table()
+    scale = {v.index: 1 + rng.uniform(-rough, rough) for v in bm.verts}  # NOSONAR: seeded modelling variation, not security
+    if blunt:
+        scale.update({v.index: 1.0 for v in bm.verts if v.co.x > 0.45})
+    holes = set(craters(bm, rng, scale, pits, blunt))
     c = Vector(centre)
     moved = {v.index: c + Vector((v.co.x * stretch[0], v.co.y * stretch[1], v.co.z * stretch[2])) * radius * scale[v.index] for v in bm.verts}
     for f in bm.faces:
         index = [v.index for v in f.verts]
-        p.poly(pit_colour if set(index) & set(holes) else colour, [moved[i] for i in index], away_from=c)
+        p.poly(shape.get("pit_colour", DARK) if set(index) & holes else colour, [moved[i] for i in index], away_from=c)
     bm.free()
 
 
-def plate(p, centre, along, across, thick, colour, line, cells):
-    """A thin flat panel (half-sizes `along` and `across` as vectors) with `cells` broad strips parted by fine lines in the surface."""
+def plate(p, centre, along, across, thick, paint, cells):
+    """A thin flat panel (half-sizes `along` and `across` as vectors) with `cells` broad strips parted by fine lines in the surface; paint is (strip, line)."""
+    colour, line = paint
     c, u, v = Vector(centre), Vector(along), Vector(across)
     up = u.cross(v).normalized() * (thick / 2)
     cuts = [-1.0]
