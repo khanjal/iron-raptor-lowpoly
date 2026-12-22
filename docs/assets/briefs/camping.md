@@ -208,7 +208,7 @@ Front -Y, ground z = 0. Signs are blank; arrows come from the board's shape.
 | TrailSign_03 | 2 short posts, board with a routed border | 1.15 x 0.55 | board across the posts |
 | InfoBoard_01 | 2 legs, board, frame, blank sheets as colour, gable roof | 1.7 x 0.5 x 2.1 | legs from the ground into the roof |
 | FoodLocker_01 | hollow steel case on 4 feet, shelf, centre post; `DoorLeft`, `DoorRight` (hinge z, 110) with latches | 1.2 x 0.76 x 0.95 | knuckles at the outer edges, each door turning about their middle |
-| TentPad_01 | 4 timbers, gravel fill in 20 cm facets, corner spikes, 26 pebbles | 3.6 x 3.0 x 0.1; top 1-2 cm uneven, every tent to 3.6 x 2.7 fits | gravel to the timbers, pebbles sunk in it along them |
+| TentPad_01 | 4 timbers, gravel fill in large two-grey facets, corner spikes, 20 pebbles; 692 triangles | 3.6 x 3.0 x 0.1; top within 1.5 cm, every tent to 3.6 x 2.7 fits | gravel to the timbers, pebbles sunk in it along them |
 | TrailMarker_01 | post with cap and a painted blaze | 0.1 x 0.1 x 1.1 | |
 | WaterTap_01 | wooden post, standpipe, 2 straps, tap, handle, drain base with grate | 0.9 high | straps round the pipe into the post |
 | TrailCamera_01 | cut trunk, camera case, lens, sensor, strap round the trunk | 1.2 high, camera at 0.9 | strap through the case's back |

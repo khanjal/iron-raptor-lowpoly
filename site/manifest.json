@@ -16662,10 +16662,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2072,
+   "triangles": 692,
    "size": [
     3.6,
-    0.118,
+    0.117,
     3.0
    ],
    "glb": "models/CP_TentPad_01.glb",

@@ -161,16 +161,23 @@ def food_locker():
 
 
 def _gravel(p, rng):
-    """The raked fill: one grey in small facets with a near shade among them, its surface a little uneven."""
-    across, along = 17, 14
-    def stone(i, j):
-        x, y = -1.7 + 3.4 * j / across, -1.4 + 2.8 * i / along
+    """The raked fill: large uneven facets of one grey, a fifth of them in a near shade, flat to within 1.5 cm."""
+    across, along = 6, 5
+
+    def point(i, j):
+        x, y = -1.7 + 3.4 * j / max(1, across), -1.4 + 2.8 * i / max(1, along)
         if 0 < i < along and 0 < j < across:
-            x, y = x + rng.uniform(-0.05, 0.05), y + rng.uniform(-0.05, 0.05)
-        return Vector((x, y, rng.uniform(0.072, 0.089)))
-    rows = [[stone(i, j) for j in range(across + 1)] for i in range(along + 1)]
+            x, y = x + rng.uniform(-0.15, 0.15), y + rng.uniform(-0.17, 0.17)
+        return Vector((x, y, rng.uniform(0.074, 0.089)))
+    rows = [[point(i, j) for j in range(across + 1)] for i in range(along + 1)]
+    facets = []
+    for low, high in zip(rows, rows[1:]):
+        for a, b, c, d in zip(low, low[1:], high[1:], high):
+            facets.extend(((a, b, c), (a, c, d)) if rng.random() < 0.5 else ((a, b, d), (b, c, d)))
+    shaded = set(rng.sample(range(len(facets)), len(facets) // 5))
     cloth = Cloth()
-    cloth.grid(rows, lambda i, j: "wood_grey" if rng.random() < 0.3 else "rock")
+    for k, corners in enumerate(facets):
+        cloth.face(corners, "concrete" if k in shaded else "rock")
     cloth.commit(p, 0.12, up=True)
 
 
@@ -179,12 +186,11 @@ def _pebbles(p, rng, count):
     for k in range(count):
         side, way = (k % 2) * 2 - 1, k // 2 % 2
         if way:
-            x, y = rng.uniform(-1.6, 1.6), side * rng.uniform(1.3, 1.36)
+            x, y = rng.uniform(-1.6, 1.6), side * rng.uniform(1.28, 1.34)
         else:
-            x, y = side * rng.uniform(1.6, 1.66), rng.uniform(-1.3, 1.3)
-        size, tall = rng.uniform(0.018, 0.038), rng.uniform(0.014, 0.028)
-        lathe(p, rng.choice(("concrete", "concrete", "wood_grey")), [(0.07, size * 0.7), (0.09, size), (0.09 + tall, size * 0.4)],
-              centre=(x, y), n=5)
+            x, y = side * rng.uniform(1.58, 1.64), rng.uniform(-1.25, 1.25)
+        size, tall = rng.uniform(0.022, 0.042), rng.uniform(0.014, 0.028)
+        lathe(p, rng.choice(("concrete", "fur_grey")), [(0.07, size), (0.09 + tall, size * 0.45)], centre=(x, y), n=4)
 
 
 @piece("TentPad01")
@@ -195,10 +201,10 @@ def tent_pad():
         block(p, WOOD, (-1.8, min(s * 1.38, s * 1.5), 0.0), (1.8, max(s * 1.38, s * 1.5), 0.1), cut=0.012)
         block(p, END, (min(s * 1.68, s * 1.8), -1.39, 0.0), (max(s * 1.68, s * 1.8), 1.39, 0.098), cut=0.012)
         for t in (-1, 1):
-            lathe(p, DARK, [(0.09, 0.025), (0.108, 0.025)], centre=(s * 1.6, t * 1.44), n=6)
+            lathe(p, DARK, [(0.09, 0.025), (0.108, 0.025)], centre=(s * 1.6, t * 1.44), n=4)
     rng = Random(7)
     _gravel(p, rng)
-    _pebbles(p, rng, 26)
+    _pebbles(p, rng, 20)
     return p
 
 
@@ -234,7 +240,7 @@ def _strap(p, z, radius):
     """A webbing band right round the trunk."""
     n = 16
     section = ((radius - 0.004, z - 0.02), (radius + 0.008, z - 0.02), (radius + 0.008, z + 0.02), (radius - 0.004, z + 0.02))
-    angles = [2 * pi * (k + 0.5) / n for k in range(n)]
+    angles = [2 * pi * (k + 0.5) / max(1, n) for k in range(n)]
     rings = [[Vector((r * cos(a), r * sin(a), h)) for r, h in section] for a in angles]
     lib.skin(p, BLACK, rings, cap=False, wrap=True)
 

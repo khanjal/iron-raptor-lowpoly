@@ -4,6 +4,7 @@ through, the pad taking every tent and each guy line ending at a peg.
 
 A further camping group adds its rows to SIZES, and to CEILINGS, SCATTERED, HANGING or SEATS where it needs them.
 """
+import itertools
 import math
 import unittest
 
@@ -55,7 +56,7 @@ SIZES = {
 }
 # the most triangles: by the type's group, then the models that are many small things
 GROUP_CEILINGS = {"fire": 1500, "cooking": 900, "light": 900, "gear": 900, "seating": 1200, "tables": 1200, "sleeping": 900, "fishing": 900, "shelter": 1600, "site": 900}
-CEILINGS = {"CP_Clothesline_01": 1600, "CP_LanternGas_01": 1200, "CP_TentPad_01": 2100}
+CEILINGS = {"CP_Clothesline_01": 1600, "CP_LanternGas_01": 1200, "CP_TentPad_01": 700}
 SCATTERED = {"CP_EnamelPlate_01": "the cutlery lies beside the plate, not on it"}
 HANGING = {"CP_Clothesline_01": "the cord, the towels and the pegs hang between the posts",
            "CP_Hammock_02": "the bed and fly hang from two rings"}
@@ -202,12 +203,19 @@ def covers(tri, x, y):
     return all(t >= 0 for t in turns) or all(t <= 0 for t in turns)
 
 
+def under(tri, across, up):
+    """The points of a grid that lie in a triangle's box, seen from the front."""
+    xs, ys = [p[0] for p in tri], [p[1] for p in tri]
+    return itertools.product([x for x in across if min(xs) <= x <= max(xs)], [y for y in up if min(ys) <= y <= max(ys)])
+
+
 def door_faults(tris, front):
     """The points of the doorway with something of the body across them, within 15 cm of the front."""
     near = [t for t in tris if min(p[2] for p in t) <= front + 0.15 and max(p[2] for p in t) >= front - 0.15]
     wide, high = DOOR
-    spots = [(wide * (i / 12 - 0.5), 0.03 + (high - 0.03) * j / 25) for i in range(13) for j in range(26)]
-    blocked = [s for s in spots if any(covers(t, *s) for t in near)]
+    across = [wide * (i / 12 - 0.5) for i in range(13)]
+    up = [0.03 + (high - 0.03) * j / 25 for j in range(26)]
+    blocked = sorted({spot for t in near for spot in under(t, across, up) if covers(t, *spot)})
     return [f"the doorway is blocked at {len(blocked)} points, first {blocked[0]}"] if blocked else []
 
 

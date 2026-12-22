@@ -32,7 +32,7 @@ PIECES, piece = lib.registry()
 # ---- shared shapes -----------------------------------------------------------------------------------------------------------------
 
 def circle(n, radius, z, centre=(0.0, 0.0), phase=0.0, squash=1.0):
-    return [Vector((centre[0] + radius * cos(2 * pi * k / n + phase), centre[1] + radius * squash * sin(2 * pi * k / n + phase), z))
+    return [Vector((centre[0] + radius * cos(2 * pi * k / max(1, n) + phase), centre[1] + radius * squash * sin(2 * pi * k / max(1, n) + phase), z))
             for k in range(n)]
 
 
@@ -64,7 +64,7 @@ def frames(path):
 def rings_along(path, radii, n, flat=1.0):
     """Rings of n corners round a path; `radii` is one number or one per point, `flat` squashes the ring's up axis."""
     radii = radii if isinstance(radii, (list, tuple)) else [radii] * len(path)
-    return [[pt + side * cos(2 * pi * k / n) * r + over * sin(2 * pi * k / n) * r * flat for k in range(n)]
+    return [[pt + side * cos(2 * pi * k / max(1, n)) * r + over * sin(2 * pi * k / max(1, n)) * r * flat for k in range(n)]
             for (pt, side, over), r in zip(frames(path), radii)]
 
 
@@ -80,7 +80,7 @@ def looped(p, colour, rings):
     n = len(rows[0])
     for a, b in zip(rows, rows[1:] + rows[:1]):
         for k in range(n):
-            shell.face((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]), colour)
+            shell.face((a[k], a[(k + 1) % max(1, n)], b[(k + 1) % max(1, n)], b[k]), colour)
     shell.commit(p)
 
 
@@ -91,9 +91,9 @@ def torus(p, colour, centre, big, small, n=12, m=6, across=(1, 0, 0), along=(0, 
     def section(a):
         spoke = (u * cos(a) + v * sin(a)).normalized()
         mid = Vector(centre) + u * cos(a) * big * stretch + v * sin(a) * big
-        return [mid + (spoke * cos(2 * pi * k / m) + w * sin(2 * pi * k / m)) * small for k in range(m)]
+        return [mid + (spoke * cos(2 * pi * k / max(1, m)) + w * sin(2 * pi * k / max(1, m))) * small for k in range(m)]
 
-    looped(p, colour, [section(2 * pi * i / n) for i in range(n)])
+    looped(p, colour, [section(2 * pi * i / max(1, n)) for i in range(n)])
 
 
 def pipe(p, colour, path, outer, inner, n=8):
@@ -106,7 +106,7 @@ def pipe(p, colour, path, outer, inner, n=8):
 def arc(centre, half, height, steps=8, plane="x"):
     """The points of a half ellipse standing on `centre`, from one side over the top to the other."""
     cx, cy, cz = centre
-    turns = [pi * (1 - i / steps) for i in range(steps + 1)]
+    turns = [pi * (1 - i / max(1, steps)) for i in range(steps + 1)]
     spots = [(half * cos(a), height * sin(a)) for a in turns]
     return [Vector((cx + u, cy, cz + v)) if plane == "x" else Vector((cx, cy + u, cz + v)) for u, v in spots]
 

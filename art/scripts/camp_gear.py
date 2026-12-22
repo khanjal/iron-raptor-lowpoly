@@ -131,7 +131,7 @@ def headlamp():
     """A head torch lying on its elastic band."""
     p = Prop("CP_Headlamp_01")
     n = 20
-    rings = [_band_section(2 * pi * i / n) for i in range(n)]
+    rings = [_band_section(2 * pi * i / max(1, n)) for i in range(n)]
     shell = nat.Shell()
     rows = [[shell.vert(pt) for pt in ring] for ring in rings]
     for i, (a, b) in enumerate(zip(rows, rows[1:] + rows[:1])):
@@ -191,7 +191,7 @@ def folding_saw():
 
 def _round_outline(radius, z, floor_cut, n=20):
     """The (x, z) outline of a flask: a circle about height z, flat where it stands."""
-    return [(radius * cos(2 * pi * k / n + pi / n - pi / 2), max(floor_cut, z + radius * sin(2 * pi * k / n + pi / n - pi / 2)))
+    return [(radius * cos(2 * pi * k / max(1, n) + pi / max(1, n) - pi / 2), max(floor_cut, z + radius * sin(2 * pi * k / max(1, n) + pi / max(1, n) - pi / 2)))
             for k in range(n)]
 
 
@@ -441,7 +441,7 @@ def _towel(p, x0, x1, front, back, colour, stripe):
     rows = []
     for y, drop in ((0.03, back), (0.022, back * 0.55), (0.014, 0.05), (0.0, -0.0125), (-0.014, 0.05), (-0.022, front * 0.55),
                     (-0.03, front)):
-        rows += [[_fold_point(x0 + (x1 - x0) * j / cols, j, y, drop) for j in range(cols + 1)]]
+        rows += [[_fold_point(x0 + (x1 - x0) * j / max(1, cols), j, y, drop) for j in range(cols + 1)]]
     sheet = cloth.Cloth()
     sheet.grid(rows, lambda i, j: stripe if i in (0, 5) else colour)
     mid = (x0 + x1) / 2

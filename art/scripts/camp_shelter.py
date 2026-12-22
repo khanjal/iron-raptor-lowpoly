@@ -165,7 +165,7 @@ DOOR, DOOR_SIDE, DOOR_TOP = 0.3, 0.6, 0.98
 
 def _side_edge(s, y, k, parts=3):
     """Point k of `parts` up the sloping edge of an end wall."""
-    return Vector((s * A * (1 - k / parts), y, H * k / parts))
+    return Vector((s * A * (1 - k / max(1, parts)), y, H * k / max(1, parts)))
 
 
 def _ridge_front(cloth, y, colour, parts=3):
@@ -545,7 +545,7 @@ def lean_to():
 def _wing(cloth, a, b, c, colour, n=4):
     """A sagging triangle of cloth from the ridge a-b down to the corner c."""
     def at(i, j):
-        u, v = i / n, j / n
+        u, v = i / max(1, n), j / max(1, n)
         belly = 27 * u * v * max(0.0, 1 - u - v) * 0.07
         return a + (b - a) * u + (c - a) * v - Vector((0, 0, belly))
     for i in range(n):

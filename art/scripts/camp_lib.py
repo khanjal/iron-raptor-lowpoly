@@ -143,8 +143,8 @@ def panel(corners, nu, nv, sag=0.0, way=(0, 0, -1)):
     a, b, c, d = (Vector(v) for v in corners)
     def point(left, right, u, v):
         return left.lerp(right, u) + Vector(way) * (sag * sin(pi * u) * sin(pi * v))
-    ends = [(i / nv, a.lerp(d, i / nv), b.lerp(c, i / nv)) for i in range(nv + 1)]
-    return [[point(left, right, j / nu, v) for j in range(nu + 1)] for v, left, right in ends]
+    ends = [(i / max(1, nv), a.lerp(d, i / max(1, nv)), b.lerp(c, i / max(1, nv))) for i in range(nv + 1)]
+    return [[point(left, right, j / max(1, nu), v) for j in range(nu + 1)] for v, left, right in ends]
 
 
 def tube(p, colour, points, radius, n=5):
@@ -158,7 +158,7 @@ def tube(p, colour, points, radius, n=5):
             side = way.cross(ref)
         side = (side - way * side.dot(way)).normalized()
         over = way.cross(side)
-        ring = [here + (side * cos(2 * pi * k / n) + over * sin(2 * pi * k / n)) * radius for k in range(n)]
+        ring = [here + (side * cos(2 * pi * k / max(1, n)) + over * sin(2 * pi * k / max(1, n))) * radius for k in range(n)]
         if here.z >= 0:
             for point in ring:
                 point.z = max(point.z, 0.0)
@@ -176,7 +176,7 @@ def hoop(p, colour, centre, radius, thick, normal, n=8):
         out = side * cos(a) + over * sin(a)
         here = Vector(centre) + out * radius
         return [here + out * thick, here + normal * thick, here - out * thick, here - normal * thick]
-    lib.skin(p, colour, [ring(2 * pi * k / n) for k in range(n)], cap=False, wrap=True)
+    lib.skin(p, colour, [ring(2 * pi * k / max(1, n)) for k in range(n)], cap=False, wrap=True)
 
 
 def peg(p, at, lean):

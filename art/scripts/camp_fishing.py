@@ -188,7 +188,7 @@ def tackle_box():
 # ---- net, bucket, creel ----------------------------------------------------------------------------------------------------------------
 
 def _oval(n, cx, rx, ry, z):
-    return [Vector((cx + rx * cos(2 * pi * k / n + pi), ry * sin(2 * pi * k / n + pi), z)) for k in range(n)]
+    return [Vector((cx + rx * cos(2 * pi * k / max(1, n) + pi), ry * sin(2 * pi * k / max(1, n) + pi), z)) for k in range(n)]
 
 
 @piece("LandingNet01")

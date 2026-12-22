@@ -107,7 +107,7 @@ def ring_stones(p, seed, count=11, planes=12):
         steps = [_touch_angle(a, b, radius) - 0.024 / radius for a, b in zip(stones, stones[1:] + stones[:1])]
         radius *= sum(steps) / (2 * pi)
     steps = [_touch_angle(a, b, radius) - 0.024 / radius for a, b in zip(stones, stones[1:] + stones[:1])]
-    spare = (2 * pi - sum(steps)) / count
+    spare = (2 * pi - sum(steps)) / max(1, count)
     angle = rng.uniform(0, 1)
     for i, (points, step) in enumerate(zip(stones, steps)):
         _sooted(p, _placed(points, angle, radius), STONES[i % len(STONES)])
@@ -140,10 +140,10 @@ def stick(p, a, b, radius, seed, colour=None, ends=(BARK, CUT), n=8, pieces=2):
     """A round of firewood from a to b, its sawn ends ringed, resting flat where it meets the floor."""
     a, b = Vector(a), Vector(b)
     rng = Random(seed)
-    path = [a.lerp(b, i / pieces) + Vector((0, 0, 0 if i in (0, pieces) else rng.uniform(-0.15, 0.15) * radius))
+    path = [a.lerp(b, i / max(1, pieces)) + Vector((0, 0, 0 if i in (0, pieces) else rng.uniform(-0.15, 0.15) * radius))
             for i in range(pieces + 1)]
-    radii = [radius * (1 - 0.08 * i / pieces) for i in range(pieces + 1)]
-    rings = wood.grounded(wood.wood_rings(path, radii, n, seed, rough=0.06, phase=pi / n))
+    radii = [radius * (1 - 0.08 * i / max(1, pieces)) for i in range(pieces + 1)]
+    rings = wood.grounded(wood.wood_rings(path, radii, n, seed, rough=0.06, phase=pi / max(1, n)))
     shade = colour or wood.strips(n, 2, seed)
     shell = nat.Shell().loft(rings, shade, caps=(ends[0], ends[0]))
     last = len(shell.faces) - 2
@@ -155,9 +155,9 @@ def stick(p, a, b, radius, seed, colour=None, ends=(BARK, CUT), n=8, pieces=2):
 def teepee(p, count, foot, height, radius, seed, turn=0.0, colour=None):
     """Sticks leaning on each other at the top: their upper ends meet side by side on a small circle."""
     rng = Random(seed)
-    crown = radius / sin(pi / count) * 0.74
+    crown = radius / sin(pi / max(1, count)) * 0.74
     for k in range(count):
-        a = 2 * pi * k / count + turn
+        a = 2 * pi * k / max(1, count) + turn
         high = height + rng.uniform(-0.7, 0.7) * radius
         low = Vector((cos(a) * foot, sin(a) * foot, radius * 0.1))
         top = Vector((cos(a) * crown, sin(a) * crown, high))
@@ -241,7 +241,7 @@ def heap(p, stations, seed, bands, n=13, rough=0.14):
         start = rng.randrange(n)
         for k in range(0, n, 2):
             colour = rng.choice(band)
-            picks[(s, (start + k) % n)] = picks[(s, (start + k + 1) % n)] = colour
+            picks[(s, (start + k) % max(1, n))] = picks[(s, (start + k + 1) % max(1, n))] = colour
     nat.Shell().loft(rings, lambda s, k: picks[(s, k)], caps=(bands[0][0], bands[-1][0])).commit(p)
 
 
@@ -269,14 +269,14 @@ def tongue(p, base, height, radius, lean, bend, twist, heat, n=5):
     rows = []
     for t, wide in FLAME:
         centre = base + UP * height * t + lean * t + bend * t ** 3
-        turns = [2 * pi * k / n + radians(twist) * t for k in range(n)]
+        turns = [2 * pi * k / max(1, n) + radians(twist) * t for k in range(n)]
         rows += [[shell.vert(centre + Vector((cos(a) * radius * wide, sin(a) * radius * wide, 0))) for a in turns]]
     tip = shell.vert(base + UP * height + lean + bend)
     for segment, (a, b) in enumerate(zip(rows, rows[1:])):
         for k in range(n):
-            shell.face((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]), _flame_colour(heat, segment, k))
+            shell.face((a[k], a[(k + 1) % max(1, n)], b[(k + 1) % max(1, n)], b[k]), _flame_colour(heat, segment, k))
     for k in range(n):
-        shell.face((rows[-1][k], rows[-1][(k + 1) % n], tip), _flame_colour(heat, len(rows), k))
+        shell.face((rows[-1][k], rows[-1][(k + 1) % max(1, n)], tip), _flame_colour(heat, len(rows), k))
     shell.face(rows[0][::-1], AMBER)
     shell.commit(p)
 
@@ -357,7 +357,7 @@ def ember_lumps(p, count, spread, seed):
     """Coals heaped over the mound, each with a glowing face or two, the middle ones the brightest."""
     rng = Random(seed)
     for i in range(count):
-        reach = spread * ((i + 0.5) / count) ** 0.5 * rng.uniform(0.88, 1.12)
+        reach = spread * ((i + 0.5) / max(1, count)) ** 0.5 * rng.uniform(0.88, 1.12)
         a = i * 2.39996 + rng.uniform(-0.35, 0.35)
         size = rng.uniform(0.06, 0.08) * (1.08 if reach < 0.1 else 1.0)
         dims = (size, size * rng.uniform(0.7, 0.95), size * rng.uniform(0.55, 0.8))
@@ -469,7 +469,7 @@ def _closest(p0, p1, q0, q1, steps=200):
     way = q1 - q0
     best = 9.0
     for i in range(steps + 1):
-        pt = p0.lerp(p1, i / steps)
+        pt = p0.lerp(p1, i / max(1, steps))
         t = max(0.0, min(1.0, (pt - q0).dot(way) / way.length_squared))
         best = min(best, (pt - q0 - way * t).length)
     return best
@@ -573,7 +573,7 @@ def _rect_frame(p, colour, hx, y0, y1, z, radius, n=8):
     """A mitred rectangle of round bar."""
     corners = [(Vector((x, y, z)), Vector((1 if x > 0 else -1, 1 if y == y1 else -1, 0)) * radius)
                for x, y in ((-hx, y0), (hx, y0), (hx, y1), (-hx, y1))]
-    rings = [[at + out * cos(2 * pi * k / n) + UP * sin(2 * pi * k / n) * radius for k in range(n)] for at, out in corners]
+    rings = [[at + out * cos(2 * pi * k / max(1, n)) + UP * sin(2 * pi * k / max(1, n)) * radius for k in range(n)] for at, out in corners]
     cook.looped(p, colour, rings)
 
 
@@ -604,12 +604,12 @@ def _pit_wall(p, inner, outer, top, n=20):
     profile = ((outer, 0.0), (outer, 0.07), (outer, 0.14), (outer, top - 0.014), (outer + 0.014, top - 0.01),
                (outer + 0.014, top), (inner, top), (inner, 0.0))
     shell = nat.Shell()
-    rows = [[shell.vert((r * cos(2 * pi * k / n), r * sin(2 * pi * k / n), z)) for k in range(n)] for r, z in profile]
+    rows = [[shell.vert((r * cos(2 * pi * k / max(1, n)), r * sin(2 * pi * k / max(1, n)), z)) for k in range(n)] for r, z in profile]
     colours = (IRON, IRON, IRON, RUST, RUST, RUST, CHAR, IRON)
     slots = []
     for s, (a, b) in enumerate(zip(rows, rows[1:] + rows[:1])):
         for k in range(n):
-            face = shell.face((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]), colours[s])
+            face = shell.face((a[k], a[(k + 1) % max(1, n)], b[(k + 1) % max(1, n)], b[k]), colours[s])
             if s == 1 and k % 4 == 1:
                 slots.append(face)
     for face in slots:

@@ -139,7 +139,7 @@ def foam_mat():
     """A closed-cell mat laid flat, ridged across."""
     p = Prop("CP_FoamMat_01")
     ridges = 14
-    step = 1.84 / ridges
+    step = 1.84 / max(1, ridges)
     top = []
     for k in range(ridges):
         y = -0.92 + k * step
@@ -156,7 +156,7 @@ def _spiral(turns, inner, outer, steps):
         r = inner + (outer - inner) * t
         a = -pi / 2 - 2 * pi * turns * (1 - t)
         return r * cos(a), r * sin(a), r
-    return [point(k / steps) for k in range(steps + 1)]
+    return [point(k / max(1, steps)) for k in range(steps + 1)]
 
 
 @piece("FoamMat02")
@@ -189,7 +189,7 @@ def _strap(p, x, centre, spiral, thick, n=18):
         under = _roll_radius(a, spiral) + thick / 2
         return [Vector((x + dx, r * cos(a), max(0.0, centre + r * sin(a))))
                 for dx, r in ((-0.015, under + 0.007), (0.015, under + 0.007), (0.015, under - 0.002), (-0.015, under - 0.002))]
-    lib.skin(p, STRAP, [ring(-pi / 2 + 2 * pi * (k + 0.5) / n) for k in range(n)], cap=False, wrap=True)
+    lib.skin(p, STRAP, [ring(-pi / 2 + 2 * pi * (k + 0.5) / max(1, n)) for k in range(n)], cap=False, wrap=True)
 
 
 @piece("AirMattress01")
@@ -197,7 +197,7 @@ def air_mattress():
     """A double air mattress: six long air tubes between rounded side walls, and a valve at the foot."""
     p = Prop("CP_AirMattress_01")
     tubes, width = 6, 1.35
-    step = width / tubes
+    step = width / max(1, tubes)
     top = []
     for k in range(tubes):
         x = -width / 2 + k * step
@@ -268,7 +268,7 @@ def jacket_pillow():
     n = 11
 
     def ring(x, k, dy=0.0, dz=0.0):
-        angles = [2 * pi * i / n - pi / 2 for i in range(n)]
+        angles = [2 * pi * i / max(1, n) - pi / 2 for i in range(n)]
         return [Vector((x, dy + 0.105 * k * cos(a), max(0.0, 0.068 + dz + 0.08 * k * sin(a)))) for a in angles]
     stations = ((-0.22, 0.62), (-0.19, 0.9), (-0.12, 1.03, 0.006), (-0.05, 0.9), (0.04, 1.06, -0.008), (0.12, 0.92),
                 (0.17, 0.96), (0.175, 1.04), (0.215, 0.86))

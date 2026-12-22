@@ -174,9 +174,9 @@ def stool():
     steps = 4
     for k in range(3):
         a, b = tops[k], tops[(k + 1) % 3]
-        rim = [a.lerp(b, i / steps) for i in range(steps + 1)]
+        rim = [a.lerp(b, i / max(1, steps)) for i in range(steps + 1)]
         for i, point in enumerate(rim):
-            rim[i] = point + (middle - point).normalized() * 0.018 * sin(pi * i / steps)
+            rim[i] = point + (middle - point).normalized() * 0.018 * sin(pi * i / max(1, steps))
         half = [point.lerp(middle, 0.5) - UP * 0.012 for point in rim]
         for i in range(steps):
             sheet.face((rim[i], rim[i + 1], half[i + 1], half[i]), CANVAS)
@@ -204,7 +204,7 @@ def log_bench():
         for pt in ring:
             pt.z = min(max(pt.z, 0.0), seat)
     hewn = {(seg, k) for seg in range(len(rings) - 1) for k in range(n)
-            if all(rings[s][c % n].z > seat - 0.001 for s in (seg, seg + 1) for c in (k, k + 1))}
+            if all(rings[s][c % max(1, n)].z > seat - 0.001 for s in (seg, seg + 1) for c in (k, k + 1))}
     bark = wood.strips(n, len(rings) - 1, 701)
     shell = nat.Shell().loft(rings, lambda seg, k: PINE if (seg, k) in hewn else bark(seg, k), caps=(BARK, BARK))
     total = len(shell.faces)
