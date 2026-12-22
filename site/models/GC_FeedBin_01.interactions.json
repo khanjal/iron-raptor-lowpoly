@@ -1,0 +1,46 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GC_FeedBin_01",
+ "space": "blender",
+ "parts": {
+  "Lid": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.332,
+    0.994
+   ],
+   "limit": -100.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "BinLeft": {
+   "position": [
+    -0.303,
+    0.0,
+    0.09
+   ],
+   "size": [
+    0.56,
+    0.55,
+    0.68
+   ],
+   "part": null
+  },
+  "BinRight": {
+   "position": [
+    0.303,
+    0.0,
+    0.09
+   ],
+   "size": [
+    0.56,
+    0.55,
+    0.68
+   ],
+   "part": null
+  }
+ }
+}

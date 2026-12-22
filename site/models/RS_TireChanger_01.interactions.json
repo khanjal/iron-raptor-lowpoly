@@ -1,0 +1,30 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_TireChanger_01",
+ "space": "blender",
+ "parts": {
+  "Table": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    -0.02,
+    0.72
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Arm": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.5,
+    0.78
+   ],
+   "limit": -24.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

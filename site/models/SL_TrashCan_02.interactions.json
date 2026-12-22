@@ -1,0 +1,41 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SL_TrashCan_02",
+ "space": "blender",
+ "parts": {
+  "Flap1": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.34,
+    0.087,
+    0.922
+   ],
+   "limit": 82,
+   "rest": 80
+  },
+  "Flap2": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.022,
+    0.922
+   ],
+   "limit": 82,
+   "rest": 80
+  },
+  "Flap3": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.34,
+    0.082,
+    0.922
+   ],
+   "limit": 82,
+   "rest": 80
+  }
+ },
+ "slots": {}
+}

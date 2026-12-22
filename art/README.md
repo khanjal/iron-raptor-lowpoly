@@ -89,6 +89,44 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/camp_fishing.py` | Camp fishing (11 models): three rods, a tackle box with a lifting tray, landing net, bait pail, creel, rod rest, lures, paddle and life jacket. `CP_` prefix |
 | `scripts/camp_shelter.py` | Camp shelter (14 models): dome, ridge, tunnel, cabin and wall tents, a fallen and a torn one, two tarps, a screen house, a canopy and two hammocks. `CP_` prefix |
 | `scripts/camp_site.py` | Campsite fixtures (11 models): pitch posts, trail signs, an information board, a food locker, a gravel tent pad, a trail marker, a water tap and a trail camera. `CP_` prefix |
+| `scripts/road_fuel.py` | Roadside fuel and forecourt (16 models, `docs/assets/briefs/roadside.md`): pumps of five ages, the island, two canopies, air machines, vacuum, window-wash stand, tank covers and vents, attendant booth (`road_forecourt.py` holds the fixtures). `RS_` prefix |
+| `scripts/road_shop.py` | Roadside shopfront (5 models): ice merchandisers, propane exchange cages and a soda chest. `RS_` prefix |
+| `scripts/road_vend.py` | Roadside vending (5 models): soda, snack and coffee machines and gumball stands. `RS_` prefix |
+| `scripts/road_street.py` | Roadside sidewalk pieces (6 models): newspaper boxes, cash machine, coin ride, scenic viewer, postcard and firewood racks. `RS_` prefix |
+| `scripts/road_outside.py` | Roadside telephones (4 models): two payphones and two booths. `RS_` prefix |
+| `scripts/road_diner.py` | Diner room (18 models): booths, tables, chair, stools, high chair, bench and counter sections. `RS_` prefix |
+| `scripts/road_display.py` | Diner wall and display pieces (8 models): back counter, pass window, pie cases, menu boards, host stand and clock. `RS_` prefix |
+| `scripts/road_garage.py` | Garage bay (12 models): lift, tire changer, jacks, hoist, compressor, tool cabinet, creeper, oil drain and racks, charger. `RS_` prefix |
+| `scripts/road_counter.py` | Diner counter machines (16 models): coffee brewers, mixers, soda fountains, ice cream cabinet, registers, card terminal, table jukebox, bell and napkin dispensers. `RS_` prefix |
+| `scripts/road_tableware.py` | Diner tableware and food (19 models): shakes, condiments, cups, menus, plates of food and a serving tray. `RS_` prefix |
+| `scripts/road_kitchen.py` | Diner kitchen, cooking side (7 models): griddle, fryer, hood, range, toaster, waffle iron and ticket rail. `RS_` prefix |
+| `scripts/road_kitchen_cold.py` | Diner kitchen, cold and wash side (7 models): prep table, sandwich unit, fridge, sinks, dish machine, shelf and bussing cart; shared kitchen shapes. `RS_` prefix |
+| `scripts/road_trucks.py` | Long-nose sleeper tractor (1 model) and the running gear the other trucks share. `RS_` prefix |
+| `scripts/road_trucks2.py` | Tractors (2 models): a flat-nose cab-over and a 1950s day cab, cabs from `road_cabs.py`. `RS_` prefix |
+| `scripts/road_trucks3.py` | Working trucks (2 models): a wrecker and a fuel delivery tanker. `RS_` prefix |
+| `scripts/road_trailers.py` | Trailers (7 models): refrigerated, box, livestock, two tankers, flatbed and a gooseneck stock trailer. `RS_` prefix |
+| `scripts/road_tires.py` | Tires (8 models): tires and wheels, a stack, a heap, a rack and wheel chocks. `RS_` prefix |
+| `scripts/road_signs.py` | Billboards and signs (15 models): billboards, price signs, neon signs and big roadside signs. `RS_` prefix |
+| `scripts/road_highway.py` | Highway furniture (18 models): route markers, guide signs, mile markers, guard rail ends, cable rail, plaque, call box and arrow board. `RS_` prefix |
+| `scripts/school_desks.py`, `scripts/school_lib.py` | School: desks, chairs, teachers' desks and a lectern (17 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_boards.py` | School: blackboards, whiteboards, projectors, a TV cart, globes and maps (15 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_supply.py` | School: pencils, notebooks, tools of the desk and lunch bag (32 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_bags.py` | School: backpacks and a gym bag (6 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_vents.py` | School: crawl-size vent, grilles, a ceiling diffuser, duct pieces that join and a loose cover (7 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_clean.py` | School: janitor's cart, floor machines, mops, signs, shelves and keys (18 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_fittings.py` | School: bookcases, clocks, bells, exit signs, pictures, bulletin boards and fire equipment (25 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_bus.py` | School: school buses, sound, used and abandoned (`GV_`) (3 models, `docs/assets/briefs/school.md`). `GV_` prefix |
+| `scripts/school_hall.py` | School: lockers, trophy cases, benches, fountains and bins (24 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_canteen.py` | School: the open lunch table (1 model, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_canteen_more.py` | School: the other tables, serving counters, trays and kitchen equipment (24 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_lab.py` | School: lab benches, stools, fume hood, safety fittings and charts (11 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_lab_glass.py` | School: glassware, burners, instruments and models of the science room (28 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_models.py` | School: skeleton, torso, solar systems, hamster cages and a fish tank (7 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_art.py` | School: easels, pottery, paints and craft things (17 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_music.py` | School: piano, drum kit, orchestral instruments and stands (21 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_gym.py` | School: folding bleachers, out and folded (2 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_gym_more.py` | School: wall and ceiling apparatus and the gymnastics pieces (18 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_gym_small.py` | School: mats, ball carts and small gear (16 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/office.py` | Office furniture and equipment, `GO_` prefix: desks (wood and steel with a drawer pedestal, a corner desk, a conference table), a chair, a filing cabinet, a whiteboard on a stand, a **cubicle kit on a 1.5 m module** (low, high and glass-topped panels, a corner worksurface, an overhead bin with a flap, and an assembled pod), a copier (three trays and a lid that move), a desktop printer, a water cooler (door), a shredder (bin drawer), a wastebasket, a monitor with keyboard, a desk phone. Drawers, trays, doors and lids are parts in `data/interactions.json` |
 | `scripts/contents.py` | Things that go inside things: 94 foods, drinks, groceries, pet treats and clothes (all real size, origin on the base), and a **Rotten** version of every fresh food for abandoned houses and the trailer park; the produce has the apple in red, green and golden (one dimpled shape, three palette colours), a banana bunch (five fingers on a crown), lemon, pear, two grapes and a strawberry; `EXPORT = False` builds them in the scene without writing files |
 | `scripts/food_kit.py` | What the food is drawn with: lofts, lathes, tubes, leaves and discs on a `Food`, option groups, the hinged parts and the `Condition` (rotten) pass; `draw` turns it into a `Prop` of the asked size |

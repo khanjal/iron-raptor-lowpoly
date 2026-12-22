@@ -1,0 +1,74 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SL_Locker_02",
+ "space": "blender",
+ "parts": {
+  "Door4": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.452,
+    -0.19,
+    0.5325
+   ],
+   "limit": -110,
+   "rest": 0.0
+  },
+  "Door1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.452,
+    -0.19,
+    1.3975
+   ],
+   "limit": -110,
+   "rest": 0.0
+  },
+  "Door5": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.1453,
+    -0.19,
+    0.5325
+   ],
+   "limit": -110,
+   "rest": 0.0
+  },
+  "Door2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.1453,
+    -0.19,
+    1.3975
+   ],
+   "limit": -110,
+   "rest": 0.0
+  },
+  "Door6": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.1613,
+    -0.19,
+    0.5325
+   ],
+   "limit": -110,
+   "rest": 0.0
+  },
+  "Door3": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.1613,
+    -0.19,
+    1.3975
+   ],
+   "limit": -110,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}
