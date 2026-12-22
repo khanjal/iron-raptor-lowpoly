@@ -1,11 +1,11 @@
 """Insectoid: a mantis-like biped on bent hind legs. Hunter, warrior and burrower share the bone names of the first Insectoid
 (Root > Hips > Spine > Head, UpperArm_x > Fore_x, Arm2_x; Hips > Abdomen, Thigh_x > Shin_x > Foot_x), with mandible and antenna bones added."""
 
-from math import pi, sin
+from math import pi, radians, sin
 
-from mathutils import Vector
+from mathutils import Euler, Quaternion, Vector
 
-from alien_rig import FPS, SIDES, Body, plant, stand, walking, wave
+from alien_rig import FPS, SIDES, Body, plant, stand, step, walking, wave
 from alien_shapes import ball, eye, flow, path, skin, spike
 
 CLAW, EYE = "horn_cream", "paint_yellow"
@@ -210,10 +210,10 @@ def _cradle(pose, t, upper, fore, inward):
 # A playable alien's extra gaits and its crouch. `low` is how the body is held: how far the hips drop, how far the thorax leans, how much
 # the head turns back up, and the turns of the abdomen, upper arms, forearms and small arms (degrees).
 
-SCUTTLE = {"drop": 0.20, "lean": 30.0, "head": -26.0, "abdomen": 18.0, "upper": -14.0, "fore": -12.0, "small": -52.0, "feelers": -48.0}
-SPRINT = {"drop": 0.10, "lean": 36.0, "head": -30.0, "abdomen": 22.0, "upper": -48.0, "small": -95.0, "fore": -20.0, "feelers": -58.0}
-CROUCH = {"drop": 0.36, "lean": 56.0, "head": -46.0, "abdomen": 20.0, "upper": -48.0, "fore": -14.0, "small": -95.0, "feelers": -100.0}
-CREEP = dict(CROUCH, drop=0.29, lean=61.0, head=-50.0, tuck=0.062)          # moving: a little higher, so the knees come up under the small arms
+SCUTTLE = {"drop": 0.20, "lean": 30.0, "head": -26.0, "abdomen": 18.0, "upper": -14.0, "fore": -12.0, "small": -45.0, "reach": 0.035, "feelers": -48.0}
+SPRINT = {"drop": 0.10, "lean": 36.0, "head": -30.0, "abdomen": 22.0, "upper": -48.0, "small": -35.0, "reach": 0.04, "fore": -20.0, "feelers": -58.0, "splay": -30.0, "wide": 0.05}
+CROUCH = {"drop": 0.36, "lean": 56.0, "head": -46.0, "abdomen": 20.0, "upper": -48.0, "fore": -14.0, "small": -35.0, "reach": 0.04, "feelers": -100.0}
+CREEP = dict(CROUCH, drop=0.29, lean=61.0, head=-50.0, splay=-35.0, wide=0.08)          # moving: a little higher, so the knees come up under the small arms
 
 
 def _hold(pose, low, t, breath):
@@ -223,11 +223,24 @@ def _hold(pose, low, t, breath):
     pose.turn("Abdomen", x=low["abdomen"] + breath)
     pose.shift("Abdomen", (0, 0.05, 0.06))          # clear of thighs swung back
     for side, s in SIDES:
-        pose.turn(f"UpperArm_{side}", x=low["upper"] + breath)
+        pose.turn(f"UpperArm_{side}", x=low["upper"] + breath, y=-s * 3.0)          # out, clear of the thorax
         pose.turn(f"Fore_{side}", x=low["fore"] + breath)
         pose.turn(f"Arm2_{side}", x=low["small"] + 4.0 * wave(t, 2, 0.2 * s))
-        pose.shift(f"Arm2_{side}", (-s * low.get("tuck", 0.0), 0, 0))
+        pose.shift(f"Arm2_{side}", (0, -low["reach"], 0))          # forward, clear of the chest
         pose.turn(f"Antenna_{side}", x=low["feelers"] + 4.0 * wave(t, 2, 0.2 * s))
+
+
+def _plant_apart(pose, low, t, stride, lift, duty):
+    """plant(), with the feet set `wide` of their rest places and each knee turned `splay` degrees out about the line from hip to ankle, so a
+    rising thigh passes beside the thorax and not through it. Neither moves a planted foot along the ground."""
+    for (upper, lower, foot, offset), (_, s) in zip(LEGS, SIDES):
+        by, u = step(t + offset, stride, lift, duty)
+        target = pose.bones[foot][1] + by + Vector((s * low.get("wide", 0.0), 0.0, 0.0))
+        pose.reach(upper, lower, foot, target)
+        out = Quaternion((target - pose.head(upper)).normalized(), radians(s * low.get("splay", 0.0)))
+        for bone in (upper, lower):
+            pose.aim(bone, out @ pose.rot(bone))
+        pose.aim(foot, Euler((radians(8.0 * sin(pi * u)), 0.0, 0.0), "XYZ").to_quaternion())
 
 
 def _hurry(low, stride, lift, duty, bob, sway):
@@ -239,7 +252,7 @@ def _hurry(low, stride, lift, duty, bob, sway):
         pose.turn("Head", z=-1.5 * wave(t))
         _hold(pose, low, t, wave(t, 2, 0.1))
         _face(pose, t, 1)
-        plant(pose, LEGS, t, stride, lift, duty, toe=8.0)
+        _plant_apart(pose, low, t, stride, lift, duty)
     return move
 
 

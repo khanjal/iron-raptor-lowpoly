@@ -39,7 +39,8 @@ def _renumber(gltf, blob, number):
 
 
 def move_to_end(path, names):
-    """Rewrite the GLB at `path` with the joints called `names` last in every skin, in that order."""
+    """Rewrite the GLB at `path` with the joints called `names` last in the skin, in that order. Only skins[0] is handled
+    (the models here have one armature); every mesh is renumbered by it."""
     path = Path(path)
     chunks = _chunks(path.read_bytes())
     gltf, blob = json.loads(chunks[JSON_CHUNK]), bytearray(chunks[BIN_CHUNK])

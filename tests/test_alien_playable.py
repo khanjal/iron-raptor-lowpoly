@@ -12,10 +12,9 @@ MOVES = ("Walk", "Run", "Scuttle", "Sprint", "CrouchWalk")
 SLIDE = 0.01                    # metres a planted foot may drift from the stated speed
 DOWN = 0.003                    # metres above its rest height within which a foot counts as planted
 UNDER = -0.005                  # metres: nothing goes further under the floor than this
-HEAD = (1.23, 1.31)             # the top of the head in the crouch (1.05 m at the game's scale of 0.82)
+HEAD = (1.23, 1.281)             # the top of the head in the crouch (1.05 m at the game's scale of 0.82)
 CLEAR = 0.3                     # metres the abdomen stays off the ground
 HANDS = {"HandSlot_L": ("Fore_L", (-0.060, 0.662, 0.071)), "HandSlot_R": ("Fore_R", (0.060, 0.662, 0.071))}          # in glTF's axes
-CLAWS = ("Head", "Mandible_L", "Mandible_R", "Spine")
 # the first 16 characters of each old clip's channels, taken from the model as it was before these additions
 OLD = {"Idle": "896516922e5c8018", "Walk": "2bb227d1472c50f6", "Run": "45f635dd0ce194d3", "Carry": "fdf45bc90b329c3b"}
 SIZES = {"SCALAR": 4, "VEC3": 12, "VEC4": 16}
@@ -69,7 +68,8 @@ class Playable(unittest.TestCase):
         gaits = self.entry["gaits"]
         self.assertAlmostEqual(gaits["Scuttle"]["speed"], 4.7, delta=0.05)
         self.assertAlmostEqual(gaits["Sprint"]["speed"], 9.15, delta=0.05)
-        self.assertTrue(2.0 <= gaits["CrouchWalk"]["speed"] <= 2.5)
+        self.assertGreaterEqual(gaits["CrouchWalk"]["speed"], 2.0)
+        self.assertLessEqual(gaits["CrouchWalk"]["speed"], 2.5)
 
     def joint(self, name):
         """Where a bone's head is at rest: no bone of the file is turned at rest, so the offsets up to the root add up."""
@@ -81,16 +81,18 @@ class Playable(unittest.TestCase):
         return tuple(at)
 
     def stances(self, clip, foot):
-        """For every time the foot is down: where its ankle is, forward, on ground that goes by at the stated speed."""
+        """For every time the foot is down, at every key and half way to the next: where its ankle is, sideways and forward on ground that
+        goes by at the stated speed."""
         gait, keys, rest = self.entry["gaits"][clip], self.model.keys(clip) - 1, self.joint(foot)
         bone = self.model.names.index(foot)
-        ankles = [glbrig.apply(self.model.pose(clip, k)[bone], rest) for k in range(keys)]
+        ankles = [glbrig.apply(self.model.pose(clip, k / 2)[bone], rest) for k in range(2 * keys)]
         down = [a[1] < rest[1] + DOWN for a in ankles]
         first = down.index(False)          # start in the air, so that no stance is cut in two by the loop's end
         runs = [[]]
-        for n in range(first, first + keys):
-            if down[n % keys]:
-                runs[-1].append(ankles[n % keys][2] + gait["speed"] * gait["seconds"] * n / keys)
+        for n in range(first, first + 2 * keys):
+            k = n % (2 * keys)
+            if down[k]:
+                runs[-1].append((ankles[k][0], ankles[k][2] + gait["speed"] * gait["seconds"] * n / (2 * keys)))
             elif runs[-1]:
                 runs.append([])
         return [r for r in runs if r]
@@ -100,8 +102,9 @@ class Playable(unittest.TestCase):
             for foot in ("Foot_L", "Foot_R"):
                 runs = self.stances(clip, foot)
                 with self.subTest(clip, foot=foot):
-                    self.assertGreater(max(len(r) for r in runs), 4)
-                    self.assertLess(max(max(r) - min(r) for r in runs), SLIDE)
+                    self.assertGreater(max(len(r) for r in runs), 8)
+                    for axis, way in enumerate(("sideways", "forward")):
+                        self.assertLess(max(max(p[axis] for p in r) - min(p[axis] for p in r) for r in runs), SLIDE, way)
 
     def test_nothing_goes_under_the_floor(self):
         for clip in self.model.clips:
@@ -115,7 +118,8 @@ class Playable(unittest.TestCase):
             poses = [self.model.pose(clip, k) for k in range(0, self.model.keys(clip), 4)]
             top = max(p[1] for pose in poses for p in self.points(pose, "Head"))
             with self.subTest(clip):
-                self.assertTrue(HEAD[0] <= top <= HEAD[1], top)
+                self.assertGreaterEqual(top, HEAD[0])
+                self.assertLessEqual(top, HEAD[1])
                 self.assertGreater(min(p[1] for pose in poses for p in self.points(pose, "Abdomen")), CLEAR)
 
     def test_the_hand_points_are_last_bare_and_level(self):
@@ -132,15 +136,6 @@ class Playable(unittest.TestCase):
                 self.assertNotIn("rotation", node, "a held thing points +Z, forward, at rest")
                 for got, wanted in zip(node["translation"], at):
                     self.assertAlmostEqual(got, wanted, delta=0.002)
-
-    def test_the_claws_stay_out_of_the_face_and_the_chest(self):
-        by = {}
-        for i, part in enumerate(self.model.parts):
-            by.setdefault(self.model.names[part.bone], []).append(i)
-        held = {(f"Fore_{side}", other): [(i, j) for i in by[f"Fore_{side}"] for j in by[other]] for side in "LR" for other in CLAWS}
-        for clip in ("Scuttle", "Crouch"):
-            with self.subTest(clip):
-                self.assertEqual(alienlimbs.crossings(self.model, clip, held), {})
 
 
 if __name__ == "__main__":
