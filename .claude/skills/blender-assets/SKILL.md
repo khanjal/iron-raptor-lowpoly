@@ -113,6 +113,9 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 11. **A closed body has no daylight and no steps.** Windscreen, pillar, quarter glass, roof and door frame share their edges; under a door there is a sill or a step; a shut door is flush with the panels beside it (`tests/test_vehicle_seams.py`, which also checks that it catches a short door, a proud door and a missing part).
 12. **A hip marker is 7-9 cm above its cushion, the same in every model** (`tests/test_vehicle_marks.py`, which also holds stripes and checks flush).
 13. **Nothing flickers.** Two colours never share a plane: sink or trim one part, a hair inside the other's edges (`tests/glbflicker.py`, run over the vehicles by `tests/test_vehicle_flicker.py`).
+14. **A rotten block is a few deliberate planes, not a crumpled one.** Cutting big flat faces up to wrinkle them leaves fans of needle triangles that read as torn paper: draw the slumped shape (`Food.condition(warp=...)`, `planes=True` or its own drawing). A label on a round jar follows the glass facet by facet; a flat one stands off at its corners.
+15. **Every combination of options is a model.** A topping drawn over the fresh food must still lie on it when the food is rotten (keep the top of the rotten shape where the topping goes), and what holds the food (tin, stand, plate) does not rot.
+16. **One touching point holds nothing up.** A piece rests on several points that lead down to the floor; a candle and its flame that touch each other in mid-air are both floating.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
