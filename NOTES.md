@@ -379,7 +379,7 @@ The owner chose one buck with several antler sets over a model per rack. `quadru
 ## Cats and dogs: rebuilt on planes, finer, with moving tails (2026-12-21)
 All five cats and eight dogs, and the farm dog's four other coats, rebuilt on `art/scripts/pet_shapes.py`. Two attempts were made separately and compared on one sheet; the second was kept as the base and the first's best parts moved into it (the curled tail, the folded collie ear, the tuxedo's blaze, the shepherd's black ears).
 
-- **Finer**: `FINE` in `pet_shapes.py` rounds the trunk (shoulder, haunch, tucked flank) and the legs and adds a mouth and toes: about 2,000-2,400 triangles, against 900-1,160 before. `LOWPOLY_FINE=0` builds the plain version (about 1,000) from the same drawings.
+- **Finer**: `FINE` in `pet_shapes.py` rounds the trunk (shoulder, haunch, tucked flank) and the legs and adds a mouth and toes: about 2,000-2,400 triangles (the tabby and kitten about 2,850, with stripes cut into the skin), against 900-1,160 before. `LOWPOLY_FINE=0` builds the plain version (about 1,000) from the same drawings.
 - **Cats' tails**: four shapes (`CAT_TAILS` in `species_pets.py`: curl, straight, question, sweep), and `TAIL_MOTION = "cat"` in the idle and the walk: a wave that grows towards the tip, with a flick in the idle. The three tail bones are the same as before.
 - Ids, file names, bones and clip names are as before.
 - An eight-letter coat row starts at the upper left bevel and its belly is the fourth letter: `"AABBBAAA"` is even on both sides, `"AAABBBAA"` is not. The audit does not look at colour, so check both flanks.
