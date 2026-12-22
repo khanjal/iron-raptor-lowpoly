@@ -50,6 +50,32 @@ def lowest(tris):
     return min(math.dist((0, 0, 0), [a[k] * u + b[k] * v + c[k] * (1 - u - v) for k in range(3)]) for a, b, c in tris for u, v in steps)
 
 
+def arm_turns(tris, at):
+    """For each arm of a storm mesh, how far its far end has turned about the center from its near end, seen from above (radians, negative: clockwise).
+    The arms are the islands of the mesh besides the eye (the one nearest the middle); at is the storm's middle."""
+    islands = []
+    for t in tris:
+        keys = {tuple(round(c, 4) for c in p) for p in t}
+        touching = [i for i in islands if i & keys]
+        for i in touching:
+            keys |= i
+            islands.remove(i)
+        islands.append(keys)
+    out = [c / math.hypot(*at) for c in at]
+    east = (out[2] / math.hypot(out[0], out[2]), 0.0, -out[0] / math.hypot(out[0], out[2]))
+    north = (out[1] * east[2] - out[2] * east[1], out[2] * east[0] - out[0] * east[2], out[0] * east[1] - out[1] * east[0])
+    flat = [[tuple(sum((p[k] - at[k]) * axis[k] for k in range(3)) for axis in (east, north)) for p in i] for i in islands]
+    arms = sorted(flat, key=lambda pts: max(math.hypot(*p) for p in pts))[1:]
+    turns = []
+    for pts in arms:
+        pts.sort(key=lambda p: math.hypot(*p))
+        angles = [math.atan2(y, x) for x, y in pts]
+        steps = max(1, len(pts) // 6)
+        means = [math.atan2(*(sum(f(a) for a in angles[i:i + steps]) for f in (math.sin, math.cos))) for i in range(0, len(pts), steps)]
+        turns.append(sum((b - a + math.pi) % math.tau - math.pi for a, b in zip(means, means[1:])))
+    return turns
+
+
 def open_edges(tris):
     """Edges that are not walked once each way by the triangles around them."""
     used = Counter()
@@ -129,12 +155,12 @@ class Planets(unittest.TestCase):
                         self.assertAlmostEqual(up[k], want, places=3)
                         self.assertAlmostEqual(at[k] / math.hypot(*at), want, places=3)
                     self.assertEqual(entry["parts"][name]["kind"], "spin")
-                    self.assertEqual(round(entry["parts"][name]["axis"][1]), 1 if lat > 0 else -1)
+                    self.assertAlmostEqual(entry["parts"][name]["axis"][1], 1 if lat > 0 else -1)
             groups = {g["name"]: g for g in entry["options"]}
             self.assertEqual([c["node"] for c in groups[CLOUDS]["choices"]], list(BANDS))
             self.assertEqual((groups[CLOUDS]["default"], groups[CLOUDS]["none"], groups["Storms"]["default"]), ("A", "None", "On"))
             storms = groups["Storms"]["choices"][0]
-            self.assertEqual({storms["node"], *storms["with"]}, set(STORMS))
+            self.assertEqual(set(STORMS), {storms["node"], *storms["with"]})
 
     def test_storms_wind_the_way_real_ones_do(self):
         places = runpy.run_path(str(ROOT / "art" / "scripts" / "planet_places.py"))
@@ -147,10 +173,20 @@ class Planets(unittest.TestCase):
                 with self.subTest(storm=(lat, lon)):
                     self.assertTrue(all((s < 0) == (lat > 0) for s in steps))
 
+    def test_the_built_storms_wind_the_way_real_ones_do(self):
+        for mid in (DAY, NIGHT):
+            for name, (lat, lon) in STORMS.items():
+                turns = arm_turns(part(mid, name), [c * 1.024 for c in direction(lat, lon)])
+                with self.subTest(model=mid, storm=name):
+                    self.assertEqual(len(turns), 2)
+                    for turn in turns:
+                        self.assertGreater(-turn if lat > 0 else turn, math.pi / 2)
+
     def test_sizes_and_triangle_limits(self):
         for mid in (DAY, NIGHT):
             total = len(triangles(MODELS / f"{mid}.glb", without=set(BANDS[1:])))      # what is shown at once
-            self.assertTrue(3000 <= total <= 5000, f"{mid} has {total} triangles")
+            self.assertGreaterEqual(total, 3000, mid)
+            self.assertLessEqual(total, 5000, mid)
         moon = triangles(MODELS / f"{MOON}.glb")
         self.assertLessEqual(len(moon), 2500)
         radius = max(math.dist((0, 0, 0), p) for _, t in moon for p in t)

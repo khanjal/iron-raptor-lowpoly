@@ -270,11 +270,12 @@ def _scatter(faces, city, spots, rng):
     lat, lon, count, spread = city
     great = (lat, lon) in places.GREAT
     wanted = min(count, 4) if great else 1 + (count >= 5)
+    reach = max(spread, 1.6 if great else 1.0)          # how far round the city its lights lie, in degrees
     placed = 0
     for attempt in range(wanted * 8):
         if placed == wanted:
             return
-        off = 0 if attempt == 0 else max(spread, 1.6 if great else 1.0) * rng.uniform(0.8, 1.5)
+        off = 0 if attempt == 0 else reach * rng.uniform(0.8, 1.5)
         # seeded modelling variation, not security
         a = rng.uniform(0, 6.283)  # NOSONAR
         at = _surface(faces, mesh.direction(lat + off * sin(a), lon + off * cos(a) / max(0.3, cos(radians(lat)))))
@@ -361,43 +362,71 @@ def _ray(bearing, longest, taken):
     return [at(foot, 1.9), at(reach, 0), at(foot, -1.9)]
 
 
-def moon_shape():
-    """The Moon's triangulation, its triangles' colours and its points' radii."""
-    rings = _rings(places.MARIA, 9.0)
-    seas = len(rings)
+def _sides(radius):
+    """A crater's corners: more for a bigger one."""
+    if radius > 9:
+        return 10
+    if radius > 4:
+        return 8
+    return 6
+
+
+def _key(q):
+    return tuple(round(x, 5) for x in q)
+
+
+def _craters(rings):
+    """Add each crater's three rings (rim foot, rim, floor) to rings; returns the radius of their points and the floors' middles."""
     radius_of, floors = {}, []
     for lat, lon, r in places.CRATERS:
-        sides = 10 if r > 9 else 8 if r > 4 else 6
+        sides = _sides(r)
         for scale, height in ((1.45, 0.0), (1.0, 0.0012 + 0.0005 * r), (0.66, -0.0022)):
             ring = _crater(lat, lon, r, scale, sides)
-            radius_of.update({tuple(round(x, 5) for x in q.normalized()): MOON + height for q in ring})
+            radius_of.update({_key(q.normalized()): MOON + height for q in ring})
             rings.append(ring)
         middle = mesh.direction(lat, lon)
-        radius_of[tuple(round(x, 5) for x in middle)] = MOON + (0.001 if r > 7 else -0.003)
+        radius_of[_key(middle)] = MOON + (0.001 if r > 7 else -0.003)
         floors.append(middle)
-    craters_end = len(rings)
+    return radius_of, floors
+
+
+def _add_rays(rings):
     for bearing, longest in places.RAYS:
         taken = [(a, b) for ring in rings for a, b in zip(ring, ring[1:] + ring[:1])]
         ray = _ray(bearing, longest, taken)
         if ray:
             rings += _rings_of([ray], 9.0)
+
+
+def _moon_colour(sphere, t, seas, craters_end):
+    """The colour of one triangle of the Moon: a crater over a sea over a ray over the highland."""
+    colour = HIGHLAND
+    if any(sphere.inside(ring, t) for ring in sphere.rings[craters_end:]):
+        colour = WHITE
+    if any(sphere.inside(sphere.rings[k], t) for k in range(seas)):
+        colour = "fur_grey"
+    for n, crater in enumerate(places.CRATERS):
+        rim, floor = (sphere.rings[seas + 3 * n + k] for k in (1, 2))
+        if sphere.inside(floor, t):
+            colour = "rock"
+        elif sphere.inside(rim, t):
+            colour = "office_grey"
+            if crater == places.TYCHO:
+                colour = WHITE
+    return colour
+
+
+def moon_shape():
+    """The Moon's triangulation, its triangles' colours and its points' radii."""
+    rings = _rings(places.MARIA, 9.0)
+    seas = len(rings)
+    radius_of, floors = _craters(rings)
+    craters_end = len(rings)
+    _add_rays(rings)
     fill = floors + mesh.icosphere(6)
     sphere = mesh.Sphere(rings, fill, MOON_POLE, clear=2.0)
-    radii = [radius_of.get(tuple(round(x, 5) for x in q), MOON) for q in sphere.points]
-    colours = []
-    for t in sphere.triangles:
-        colour = HIGHLAND
-        if any(sphere.inside(ring, t) for ring in sphere.rings[craters_end:]):
-            colour = WHITE
-        if any(sphere.inside(sphere.rings[k], t) for k in range(seas)):
-            colour = "fur_grey"
-        for n in range(len(places.CRATERS)):
-            rim, floor = (sphere.rings[seas + 3 * n + k] for k in (1, 2))
-            if sphere.inside(floor, t):
-                colour = "rock"
-            elif sphere.inside(rim, t):
-                colour = WHITE if places.CRATERS[n] == places.TYCHO else "office_grey"
-        colours.append(colour)
+    radii = [radius_of.get(_key(q), MOON) for q in sphere.points]
+    colours = [_moon_colour(sphere, t, seas, craters_end) for t in sphere.triangles]
     return sphere, colours, radii
 
 

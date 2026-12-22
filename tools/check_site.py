@@ -226,6 +226,9 @@ def _check_option_choices(g, nodes, err):
     if g.get("default") not in choices:
         err(f"options {g['name']}: default {g.get('default')!r} is not one of its choices")
     for c in g["choices"]:
+        more = c.get("with", []) if isinstance(c, dict) else []
+        if not isinstance(more, list) or not all(isinstance(n, str) for n in more):
+            err(f"options {g['name']}: with should be a list of node names, not {more!r}")
         own = choice_nodes(c) if isinstance(c, dict) and isinstance(c.get("node"), str) else []
         if not own or len(set(own)) != len(own) or nodes & set(own):
             err(f"options {g['name']}: choice {c!r} needs a node name of its own")
