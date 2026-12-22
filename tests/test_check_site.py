@@ -35,7 +35,7 @@ class Damage(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
-        for name in ("index.html", "app.js", "report.js", "viewer.js", "panel.js", "framing.js", "style.css", "stress.html", "stress.js"):
+        for name in ("index.html", "app.js", "browse.js", "report.js", "viewer.js", "panel.js", "framing.js", "style.css", "stress.html", "stress.js"):
             shutil.copy(SITE / name, self.tmp / name)
         (self.tmp / "vendor").mkdir()
         shutil.copytree(SITE / "vendor" / "three", self.tmp / "vendor" / "three")
@@ -219,6 +219,15 @@ class Options(unittest.TestCase):
     def test_a_choice_without_a_node(self):
         self.a["options"][0]["choices"][0]["node"] = "Nowhere"
         self.assertTrue(any("no mesh node 'Nowhere'" in e for e in self.errors(lambda e: check_site.check_against_glb(self.a, self.glb, e))))
+
+    def test_a_choice_shown_with_more_nodes(self):
+        choice = self.a["options"][0]["choices"][0]
+        choice["with"] = ["Another"]
+        self.assertEqual(self.errors(lambda e: check_site.check_options(self.a, e)), [])
+        for bad in ("Another", ["Another", 3], None):
+            choice["with"] = bad
+            with self.subTest(with_=bad):
+                self.assertTrue(any("with should be a list" in e for e in self.errors(lambda e: check_site.check_options(self.a, e))))
 
     def test_bad_groups(self):
         damages = ((lambda a: a["options"][0].update(default="12-point"), "is not one of its choices"),
