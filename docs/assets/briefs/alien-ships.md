@@ -118,16 +118,28 @@ They keep their ids and looks. The new ships should not double these; the Grey s
 
 ## Grey: the saucer
 
-The owner chose the saucer as the Grey shuttle (2026-12-22); the earlier eggs, ring lifter, pod carrier and lens-and-spine ideas are closed. Colors `alien_grey`, `siding_grey`, `black`, `glow_green`, `porcelain`.
+The owner chose the saucer as the Grey shuttle (2026-12-22); the earlier eggs, ring lifter, pod carrier and lens-and-spine ideas are closed. Skin a cool pale metal (`metal_galv`) that reads as polished at night, with `metal_dark`, `black`, `glow_green`, `porcelain` inside.
 
-- Outline: thin rim 18 m across, shallow upper cone, clear dome (5.4 m), one smooth skin with one seam on the rim and few openings. It must read as a saucer from the side, from below and at 256 px.
+- Outline: thin rim 18 m across, shallow upper cone, slightly tinted dome (5.4 m), a softly lit band under the rim, one smooth skin with one seam on the rim and few openings. It must read as a saucer from the side, from below and at 256 px.
 - Lift: the rim, with a coil ring under it; reactor in the space around the pod well.
-- Bridge: two couches and palm pads in the dome. The disc hides the ground from there, so lenses under the front rim feed the screens.
+- Bridge: two couches and palm pads in the dome. The disc hides the ground from there, so lenses under the front rim feed the screens. A 1.2 m lift disc, off the clear path, carries one up from the room through the pod roof.
 - Crew room: the round middle section is a pod (8.0 m room, 3.0 m high) that lowers 2.75 m to the ground; doorway aft with a 2.0 m ramp. Beam from the center of the pod's floor, used with the pod up.
 - Gear: three legs under the rim that swing up sideways into flush wells.
 - Sensors: lenses under the front rim. Heat: a flush dark arc on the rear upper skin.
 - Size: 18 m, not 16, so that the 8.6 m round pod and a slim outline both fit; 8.3 m high landed, 5.4 m in flight.
+- Outside variations (flat and wide, tall dome with a stepped hat rim) take the same pod, so a game can mix them.
 - Small craft: a saucer of 6 to 7 m with the same parts, to be drawn.
+
+## First rough models of reported shapes
+
+All four hold the round 8.0 x 3.0 m room, so none needed the 8 x 5 m exception. They are outlines with rooms, not finished designs, and take over from the race sections below where the shape is chosen.
+
+| Ship | Size (m) | Notes |
+|---|---|---|
+| Nordic bell scout | 12.4 across, 6.7 high | the three balls are the gear; lift disc to a domed bridge |
+| Reptilian V | 30 span, 19 long, 4.1 high | room in the apex, way in from the notch, glazed apex cockpit |
+| Shadow triangle | 18 a side, 4.0 high | glazed nose cockpit, a light at each corner |
+| Energy Being cube in a sphere | 9 cube, 15.7 sphere, 12.6 high | far larger than reported; an Energy Being (2.0 wide) needs a 2.4 doorway |
 
 ## Nordic: paired sweeping curves
 
