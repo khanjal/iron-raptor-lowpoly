@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { optionNodes, paintedTexture } from './viewer.js';
+import { copyMaterial, glaze, optionNodes, paintedTexture } from './viewer.js';
 
 const GLASS = 'GlobalPaletteGlass';
 const GOLDEN = Math.PI * (3 - Math.sqrt(5)); // turns each copy by the golden angle, so a field of them does not all face one way
@@ -34,14 +34,14 @@ const state = { model: null, gltf: null, pieces: [], painted: new Map(), field: 
 
 // ---- the model ---------------------------------------------------------------------------------------------------------------------------
 // Flat palette colours as the viewer draws them; the glass twin of the palette blends and is drawn after the solid parts.
-function prepareMaterials(root) {
+function prepareMaterials(root, asset) {
   root.traverse((o) => {
     if (!o.isMesh) return;
     const m = o.material;
     m.flatShading = true;
     m.roughness = 1;
     m.metalness = 0;
-    if (m.name === GLASS) { m.transparent = true; m.depthWrite = false; o.renderOrder = 1; }
+    if (m.name === GLASS) glaze(o, renderer, asset);
   });
 }
 
@@ -107,7 +107,7 @@ function paintedMaterials(gltf, swap) {
   gltf.scene.traverse((o) => {
     const m = o.material;
     if (!o.isMesh || !m.map || out.has(m)) return;
-    const copy = m.clone();
+    const copy = copyMaterial(m);
     copy.map = paintedTexture(m.map, swap);
     out.set(m, copy);
   });
@@ -142,7 +142,7 @@ async function loadModel(a) {
   optionNodes(gltf.scene, a); // only the default choice of each option group (the buck's antlers) is shown and copied
   clearField();
   disposeModel();
-  prepareMaterials(gltf.scene);
+  prepareMaterials(gltf.scene, a);
   state.model = a;
   state.gltf = gltf;
   state.pieces = piecesOf(gltf);

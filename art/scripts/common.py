@@ -239,6 +239,7 @@ MATERIAL_NAME = "GlobalPalette"
 GLASS_PREFIXES = ("clear_",)
 GLASS_MATERIAL_NAME = "GlobalPaletteGlass"
 GLASS_ALPHA = 0.4
+GLASS_ROUGHNESS = 0.08                                 # glossy: a pane catches the light, where the solid palette material (0.85) is matte
 
 
 def is_glass(idx):
@@ -324,16 +325,22 @@ def palette_material():
 
 
 def glass_material():
-    """The transparent twin of palette_material(): the same texture, GLASS_ALPHA opaque, blended (glTF alphaMode BLEND on export)."""
+    """The transparent twin of palette_material(): the same texture, GLASS_ALPHA opaque, glossy, blended (glTF alphaMode BLEND on export)."""
     mat = bpy.data.materials.get(GLASS_MATERIAL_NAME)
-    if mat is not None:
+    if mat is None:
+        mat = palette_material().copy()
+        mat.name = GLASS_MATERIAL_NAME
+    else:
         _refill_image(mat, palette_image())
-        return mat
-    base = palette_material()
-    mat = base.copy()
-    mat.name = GLASS_MATERIAL_NAME
+    _set_glass(mat)                                        # also on one already there: an older build may have left it with other settings
+    return mat
+
+
+def _set_glass(mat):
+    """What tells the glass material from the palette one."""
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs["Alpha"].default_value = GLASS_ALPHA
+    bsdf.inputs["Roughness"].default_value = GLASS_ROUGHNESS
     if hasattr(mat, "surface_render_method"):              # Blender 4.2 and later
         mat.surface_render_method = "BLENDED"
     if hasattr(mat, "blend_method"):                       # earlier ones, and what the glTF exporter still reads there
@@ -342,7 +349,6 @@ def glass_material():
         except (TypeError, AttributeError):
             pass
     mat.use_backface_culling = True
-    return mat
 
 
 def _sync_mesh_materials(me):
