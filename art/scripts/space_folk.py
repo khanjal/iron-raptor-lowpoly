@@ -230,8 +230,7 @@ def cow_bubble(name):
     obj, coll = p.finish()
     cow = adrift_cow(700)
     cow.name = "Cow"
-    for c in list(cow.users_collection):
-        c.objects.unlink(cow)
+    bpy.context.scene.collection.objects.unlink(cow)
     coll.objects.link(cow)
     cow.parent = obj
     turn = {"kind": "spin", "axis": "z", "pivot": [0.0, 0.0, 0.0], "limit": 360.0, "rest": 0.0}     # the game may tumble the cow

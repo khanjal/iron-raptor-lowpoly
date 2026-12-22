@@ -97,7 +97,7 @@ def craters(bm, rng, scale, pits, blunt):
         if len(holes) < pits and all(v.index != h and h not in near for h in holes) and len(near) == 6:
             holes.append(v.index)
             scale[v.index] = 0.68
-            scale.update({i: 1.06 for i in near})
+            scale.update(dict.fromkeys(near, 1.06))
     return holes
 
 
@@ -108,7 +108,8 @@ def lump(p, centre, radius, seed, colour, stretch=(1, 1, 1), **shape):
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=3 if pits else 2, radius=1.0)
     bm.verts.ensure_lookup_table()
-    scale = {v.index: 1 + rng.uniform(-rough, rough) for v in bm.verts}  # NOSONAR: seeded modelling variation, not security
+    # seeded modelling variation, not security
+    scale = {v.index: 1 + rng.uniform(-rough, rough) for v in bm.verts}  # NOSONAR
     if blunt:
         scale.update({v.index: 1.0 for v in bm.verts if v.co.x > 0.45})
     holes = set(craters(bm, rng, scale, pits, blunt))
