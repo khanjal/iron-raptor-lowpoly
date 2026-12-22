@@ -89,7 +89,7 @@ BUILD = {
     "cars_fresh": {"script": "fresh_site.py",
                    "ids": ["GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01", "GV_Taxi_Yellow_01", "GV_Van_Brown_01", "GV_Police_Sheriff_01", "GV_Ambulance_White_01",
                            "GV_Motorcycle_Red_01", "GV_Tractor_Green_01", "GV_Pickup_Blue_01"]},
-    "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Dart"]}, "ids": ["SH_Scout_01", "SH_Dart_01"]},
+    "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Lander", "Dart"]}, "ids": ["SH_Scout_01", "SH_Lander_01", "SH_Dart_01"]},
     "ship_parts": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["parts"]},
                        "ids": ["SH_PowerCell_01", "SH_HullPanel_01", "SH_NavCrystal_01", "SH_EngineCoil_01", "SH_ThrusterNozzle_01", "SH_FuelCanister_01", "SH_ShieldEmitter_01",
                             "SH_CommsArray_01", "SH_BlackBox_01", "SH_WarpRingSegment_01", "SH_LandingLeg_01", "SH_ConsoleModule_01", "SH_Beacon_01", "SH_SpecimenJar_01",
@@ -253,6 +253,23 @@ FLOWER_IDS = ([f"NT_{kind}_{n:02d}" for kind in FLOWER_KINDS for n in (1, 2, 3)]
               + [f"NT_FlowerPatch_{n:02d}" for n in range(1, len(FLOWER_PATCHES) + 1)])
 BUILD["nature_flowers"] = {"script": "nature_flowers.py", "ids": FLOWER_IDS}
 
+# nature: ground clutter (group 8): each kind's names in order, then the tags a search may use besides the kind's own
+CLUTTER = {
+    "LeafLitter": (("Leaf litter, small", "Leaf litter, wide", "Leaf heap"), "leaves fallen autumn brown forest floor"),
+    "Twigs": (("Twigs, small", "Twigs, wide"), "sticks dead wood forest floor"),
+    "Gravel": (("Gravel, small patch", "Gravel, wide patch"), "stones grey path road yard"),
+    "PineNeedles": (("Pine needles with cones, small", "Pine needles with cones, wide"), "needles cone brown forest floor"),
+    "SmallFern": (("Small fern, open", "Small fern, sparse", "Small fern, full"), "fronds green shade forest plant"),
+    "Moss": (("Moss cushion", "Moss cushion, wide", "Moss strip"), "green shade damp forest rock"),
+    "Ivy": (("Ivy mat", "Ivy on a wall", "Ivy up a post", "Ivy in a corner"), "climbing vine leaves green garden fence plant"),
+    "Bramble": (("Bramble, small", "Bramble bush", "Bramble, long strip"), "blackberry thorn berry hedge plant"),
+    "LowShrub": (("Heather cushion", "Juniper, spreading", "Leafy shrub, rounded", "Bare twig shrub"), "shrub bush garden heath plant"),
+    "DirtPatch": (("Bare earth, small", "Bare earth, medium", "Bare earth, large"), "dirt soil brown mud"),
+    "WornPath": (("Worn path, straight", "Worn path, bend", "Worn path, end"), "path trail track dirt trodden modular"),
+}
+BUILD["nature_clutter"] = {"script": "nature_clutter.py",
+                           "ids": [f"NT_{kind}_{n:02d}" for kind, (names, _) in CLUTTER.items() for n in range(1, len(names) + 1)]}
+
 
 # ===== How the browser describes each model =====================================================================
 # id -> name, type (ONE primary category path), tags (space separated: the setting, colour, condition, and whatever helps a search),
@@ -356,7 +373,7 @@ PAINTS = {
         "Blue": {"set": {"Body": "truck_blue"}}, "Black": {"set": {"Body": "black"}}, "Green": {"set": {"Body": "tractor_green"}}}},
     "GN_Butterfly_01": {"base": "Blue", "parts": {"Wings": "wing_blue"}, "presets": {"Monarch": {"was": "GN_Butterfly_Monarch_01", "set": {"Wings": "#E8922A"}}}},
     "GK_Wall_Window_Barn_01": {"base": "Barn red", "parts": {"Siding": "barn_red"}, "presets": {"Clapboard": {"was": "GK_Wall_Window_Clapboard_01", "set": {"Siding": "#E6E2D6"}}}},
-    # the solid cats of species_pets.CATS (black, orange, grey) are the tabby's mesh with the stripes and the white blocks in the coat's colour (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
+    # the solid cats of species_pets.CATS (black, orange, grey) are offered as the tabby with the stripes and the white blocks in the coat's colour (the generator's own black and grey cats hold their tails differently) (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
     "GN_CatTabby_faceted_01": {"base": "Orange tabby", "parts": {"Stripes": "rust", "Coat": "orange_cat", CAT_PALE: "paint_white"}, "presets": {
         "Grey tabby": {"set": {"Coat": "grey_cat", "Stripes": "grey_suit"}}, "Orange": {"set": {"Stripes": "orange_cat", CAT_PALE: "orange_cat"}},
         "Black": {"set": {"Coat": "black", "Stripes": "black", CAT_PALE: "black"}},
@@ -544,15 +561,21 @@ _NT_PART_OF_KIND = {"Crabgrass": _NT_BLADE_PARTS, "CrackWeeds": {**_NT_BLADE_PAR
 _NT_PETAL_SWAPS = {}
 
 
+# the kinds whose templates are not the seasons, and what their own colours are called; the others are built in summer
+_NT_TEMPLATES, _NT_BUILT = {}, {}
+
+
 def _plant(models):
-    """PAINTS of the plant models in `models`, one a line: the id without NT_, then its swatches."""
+    """PAINTS of the plant and ground models in `models`, one a line: the id without NT_, then its swatches."""
     out = {}
     for line in models.split("\n"):
         model, *swatches = line.split()
         kind = model.rsplit("_", 1)[0]
         names = _NT_PART_OF | _NT_PART_OF_KIND.get(kind, {})
-        templates = _NT_SEASON_SWAPS | _NT_PETAL_SWAPS.get(kind, {})
-        out[f"NT_{model}"] = _paints("Summer", {names[sw]: sw for sw in swatches},
+        own = model.replace("_", "")
+        look = own if own in _NT_TEMPLATES else kind
+        templates = _NT_TEMPLATES.get(look, _NT_SEASON_SWAPS) | _NT_PETAL_SWAPS.get(kind, {})
+        out[f"NT_{model}"] = _paints(_NT_BUILT.get(look, "Summer"), {names[sw]: sw for sw in swatches},
                                      **{name: [swaps.get(sw, sw) for sw in swatches] for name, swaps in templates.items()})
     return out
 
@@ -632,6 +655,87 @@ FlowerPatch_02 label_red label_white grass leaf_dark corn_green
 FlowerPatch_03 label_red label_white grass leaf_dark corn_green
 FlowerPatch_04 label_white paint_yellow grass leaf_dark corn_green"""))
 
+# nature: ground clutter. Evergreen swatches join the seasons; loose things, earth and stone have templates of their own
+for _season, _pine in (("Spring", "corn_green"), ("Autumn", "brown_coat"), ("Dry", "tan_uniform"), ("Frost", "alien_grey")):
+    _NT_SEASON_SWAPS[_season]["pine"] = _pine
+
+
+def _templates(names, *rows):
+    """{template: {swatch as built: swatch}} from rows of (swatch as built, its swatch in each of the templates `names`)."""
+    return {name: {row[0]: row[1 + i] for row in rows} for i, name in enumerate(names)}
+
+
+_NT_EARTH = _templates(("Dry earth", "Wet", "Sandy", "Red earth"),
+                       ("dirt", "tan", "dark_brown", "hay", "terracotta"),
+                       ("fabric_brown", "tan_uniform", "hair_black", "tan", "rust"),
+                       ("wood_dark", "brown_coat", "black", "wood_light", "rust_dark"),
+                       ("rock", "hair_grey", "shingle", "tan_uniform", "brick"))
+_NT_STONES = _templates(("Dry earth", "Wet", "Sandy", "Red earth"),
+                        ("rock", "hair_grey", "shingle", "tan_uniform", "terracotta"),
+                        ("concrete", "linen", "rock", "stucco", "brick"),
+                        ("tan", "cream", "brown_coat", "hay", "rust"),
+                        ("dead_wood", "wood_grey", "black", "wood_light", "rust_dark"))
+_NT_STICKS = _templates(("Bleached", "Dark"), ("bark", "linen", "dark_brown"), ("wood_grey", "wallpaper", "dead_wood"),
+                        ("dead_wood", "hair_grey", "black"), ("wood_light", "cream", "tan"))
+_NT_FALLEN = _templates(("Green", "Dry", "Frost"), ("food_orange", "grass", "tan", "linen"),
+                        ("rust", "leaf_dark", "brown_coat", "wood_grey"), ("fabric_brown", "corn_green", "wood_light", "siding_grey"))
+_NT_NEEDLES = _templates(("Fresh", "Old"), ("fabric_brown", "leaf_dark", "wood_grey"), ("leather_brown", "grass", "hair_grey"),
+                         ("rust", "pine", "dead_wood"), ("dark_brown", "fabric_brown", "black"), ("wood_dark", "rust", "dead_wood"),
+                         ("tan", "wood_light", "wallpaper"))
+# the path has both: earth under, grass along the edges
+_NT_PATH = {**_NT_EARTH, **{name: _NT_SEASON_SWAPS[name] for name in ("Spring", "Autumn", "Frost")}}
+_NT_TEMPLATES.update({"LeafLitter": _NT_FALLEN, "Twigs": _NT_STICKS, "Gravel": _NT_STONES, "PineNeedles": _NT_NEEDLES,
+                      "DirtPatch": _NT_EARTH, "WornPath": _NT_PATH, "LowShrub04": _NT_STICKS})
+_NT_BUILT.update({"LeafLitter": "Autumn", "Twigs": "Weathered", "Gravel": "Grey", "PineNeedles": "Fallen", "DirtPatch": "Earth",
+                  "WornPath": "Earth", "LowShrub04": "Weathered"})
+_NT_PART_OF.update({"pine": "Deep leaves", "rust_dark": "Canes", "berry_red": "Red berries", "bark": "Bark", "dead_wood": "Old wood",
+                    "dirt": "Earth", "wood_dark": "Clods", "straw": "Dry blades", "rock": "Stones", "concrete": "Light stones",
+                    "leather_brown": "Light needles", "dark_brown": "Cones"})
+_NT_PART_OF_KIND.update({
+    "LeafLitter": {"food_orange": "Orange leaves", "rust": "Red leaves", "fabric_brown": "Brown leaves"},
+    "Twigs": {"wood_grey": "Grey sticks", "wood_light": "Broken ends"},
+    "Gravel": {"tan": "Sandy stones", "dead_wood": "Dark stones"},
+    "PineNeedles": {"fabric_brown": "Needles", "rust": "Red needles", "wood_dark": "Cone scales", "tan": "Cone tips"},
+    "SmallFern": {"fabric_brown": "Root crown"},
+    "Ivy": {"fabric_brown": "Runners", "wood_light": "Post top"},
+    "Bramble": {"black": "Black berries"},
+    "LowShrub": {"pink": "Blossom", "grape_purple": "Deep blossom", "alien_violet": "Violet blossom", "fabric_green": "Grey needles",
+                 "pine": "Needles", "fabric_brown": "Root", "bark": "Bark"},
+    "DirtPatch": {"fabric_brown": "Dark earth"},
+})
+PAINTS.update(_plant("""LeafLitter_01 food_orange rust fabric_brown
+LeafLitter_02 food_orange rust fabric_brown
+LeafLitter_03 food_orange rust fabric_brown
+Twigs_01 bark wood_grey dead_wood wood_light
+Twigs_02 bark wood_grey dead_wood wood_light
+Gravel_01 rock concrete tan dead_wood
+Gravel_02 rock concrete tan dead_wood
+PineNeedles_01 fabric_brown leather_brown rust dark_brown wood_dark
+PineNeedles_02 fabric_brown leather_brown rust dark_brown wood_dark
+SmallFern_01 grass corn_leaf leaf_dark corn_green fabric_brown
+SmallFern_02 grass corn_leaf leaf_dark corn_green fabric_brown
+SmallFern_03 grass corn_leaf leaf_dark corn_green fabric_brown
+Moss_01 grass corn_leaf leaf_dark corn_green
+Moss_02 grass corn_leaf leaf_dark corn_green
+Moss_03 grass corn_leaf leaf_dark corn_green
+Ivy_01 pine grass leaf_dark corn_green fabric_brown
+Ivy_02 pine grass leaf_dark corn_green fabric_brown
+Ivy_03 grass leaf_dark corn_green fabric_brown wood_grey
+Ivy_04 pine grass leaf_dark corn_green fabric_brown
+Bramble_01 berry_red black grass leaf_dark rust_dark
+Bramble_02 berry_red black grass leaf_dark rust_dark
+Bramble_03 berry_red black grass leaf_dark rust_dark
+LowShrub_01 pink alien_violet grape_purple leaf_dark corn_green
+LowShrub_02 pine fabric_green fabric_brown
+LowShrub_03 grass corn_leaf leaf_dark corn_green bark
+LowShrub_04 bark dead_wood
+DirtPatch_01 dirt fabric_brown wood_dark straw rock
+DirtPatch_02 dirt fabric_brown wood_dark straw rock
+DirtPatch_03 dirt fabric_brown wood_dark straw rock
+WornPath_01 dirt grass leaf_dark rock
+WornPath_02 dirt grass leaf_dark rock
+WornPath_03 dirt grass leaf_dark rock"""))
+
 
 def _a(id, name, type, tags, group=None):
     ASSETS[id] = {"name": name, "type": type, "tags": tags.split(), "group": group}
@@ -655,6 +759,7 @@ _a("GV_Motorcycle_01", "Motorcycle", "vehicles/road/motorcycle", "modern red new
 _a("GV_Tractor_01", "Tractor", "vehicles/farm/tractor", "rural farm green red new machine")
 _a("GV_Pickup_01", "Farm pickup", "vehicles/farm/pickup", "rural farm truck blue new")
 _a("SH_Scout_01", "Scout ship", "vehicles/ship/scout", "sci-fi alien ship flying saucer ufo violet glow new")
+_a("SH_Lander_01", "Lander", "vehicles/ship/lander", "sci-fi alien ship lander four legs walk-in new")
 _a("SH_Dart_01", "Dart ship", "vehicles/ship/dart", "sci-fi alien ship flyer fast glow new")
 # sci-fi: alien ship parts, devices and wreckage (the landed ship's interior and its terminals are under vehicles)
 _a("SH_PowerCell_01", "Power cell", "sci-fi/ship-part/power-cell", "glow cylinder energy carriable sci-fi alien ship new")
@@ -992,7 +1097,7 @@ _a("GT_Screwdriver_01", "Screwdriver", "tools/hand/screwdriver", "screwdriver ye
 _a("GT_Pliers_01", "Pliers", "tools/hand/pliers", "pliers steel rubber new workshop garage")
 _a("GT_Hoe_01", "Hoe", "tools/garden/hoe", "hoe garden steel wood new farm")
 _a("GT_Spade_01", "Spade", "tools/garden/spade", "spade shovel garden steel wood new farm")
-_a("GT_WateringCan_01", "Watering can", "tools/garden/watering-can", "watering can galvanised garden new farm")
+_a("GT_WateringCan_01", "Watering can", "tools/garden/watering-can", "watering can galvanized garden new farm")
 _a("GT_Plunger_01", "Plunger", "tools/household/plunger", "plunger rubber wood new bathroom kitchen")
 _a("GT_RopeCoil_01", "Rope coil", "tools/workshop/rope-coil", "rope coil tan new barn farm")
 _a("GT_Sawhorse_01", "Sawhorse", "tools/workshop/sawhorse", "sawhorse wood new workshop garage")
@@ -1144,6 +1249,12 @@ for _kind in FLOWER_KINDS:
 for _n, _across in enumerate(FLOWER_PATCHES, 1):
     _a(f"NT_FlowerPatch_{_n:02d}", f"Wildflower patch, {_across}", "nature/flowers/patch",
        "flower wildflower meadow roadside garden outdoor terrain patch grass mixed", "nt-flower-patch")
+
+for _kind, (_names, _words) in CLUTTER.items():
+    for _n, _name in enumerate(_names, 1):
+        _a(f"NT_{_kind}_{_n:02d}", _name, f"nature/clutter/{_plural_kind(_kind)}",
+           " ".join(dict.fromkeys(f"clutter ground outdoor terrain {_words} {_plural_kind(_kind).replace('-', ' ')}".split())),
+           f"nt-clutter-{_plural_kind(_kind)}")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================

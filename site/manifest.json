@@ -463,11 +463,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1040,
+   "triangles": 2108,
    "size": [
-    0.672,
-    1.49,
-    2.626
+    0.802,
+    1.547,
+    2.522
    ],
    "glb": "models/GN_Cow_faceted_01.glb",
    "thumb": "thumbs/GN_Cow_faceted_01.png",
@@ -484,12 +484,17 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
+     "part": "Patches, head and tail tip",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Pink",
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Muzzle and udder",
      "swatch": 16,
      "hex": "#EFB3AC"
     }
@@ -509,11 +514,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 888,
+   "triangles": 2036,
    "size": [
-    0.351,
-    1.186,
-    1.416
+    0.397,
+    1.214,
+    1.347
    ],
    "glb": "models/GN_Goat_faceted_01.glb",
    "thumb": "thumbs/GN_Goat_faceted_01.png",
@@ -530,12 +535,17 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Paint white",
+     "part": "Sides, stripes, muzzle and beard",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Horn cream",
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Horns",
      "swatch": 17,
      "hex": "#E8DDBE"
     }
@@ -598,11 +608,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 912,
+   "triangles": 1772,
    "size": [
-    0.54,
-    2.201,
-    2.596
+    0.617,
+    2.23,
+    2.691
    ],
    "glb": "models/GN_Horse_faceted_01.glb",
    "thumb": "thumbs/GN_Horse_faceted_01.png",
@@ -619,9 +629,14 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Black",
+     "part": "Mane, tail and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -639,11 +654,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 784,
+   "triangles": 1668,
    "size": [
-    0.6,
-    0.81,
-    1.861
+    0.627,
+    0.91,
+    1.818
    ],
    "glb": "models/GN_Pig_faceted_01.glb",
    "thumb": "thumbs/GN_Pig_faceted_01.png",
@@ -655,9 +670,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Skin",
+     "part": "Main",
      "swatch": 16,
      "hex": "#EFB3AC"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -676,11 +696,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 776,
+   "triangles": 1818,
    "size": [
-    0.44,
-    0.887,
-    1.306
+    0.576,
+    0.889,
+    1.297
    ],
    "glb": "models/GN_Sheep_faceted_01.glb",
    "thumb": "thumbs/GN_Sheep_faceted_01.png",
@@ -697,9 +717,14 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
+     "part": "Face, ears and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -1837,11 +1862,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2136,
    "size": [
-    0.16,
-    0.379,
-    0.605
+    0.164,
+    0.426,
+    0.7
    ],
    "glb": "models/GN_CatCalico_faceted_01.glb",
    "thumb": "thumbs/GN_CatCalico_faceted_01.png",
@@ -1890,11 +1915,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2686,
    "size": [
-    0.088,
-    0.219,
-    0.331
+    0.105,
+    0.228,
+    0.275
    ],
    "glb": "models/GN_CatKitten_faceted_01.glb",
    "thumb": "thumbs/GN_CatKitten_faceted_01.png",
@@ -1919,11 +1944,6 @@
      "part": "Stripes",
      "swatch": 35,
      "hex": "#C49A5E"
-    },
-    {
-     "part": "Eyes",
-     "swatch": 42,
-     "hex": "#E0B83A"
     }
    ]
   },
@@ -1943,11 +1963,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2144,
    "size": [
-    0.168,
-    0.398,
-    0.635
+    0.156,
+    0.471,
+    0.573
    ],
    "glb": "models/GN_CatSiamese_faceted_01.glb",
    "thumb": "thumbs/GN_CatSiamese_faceted_01.png",
@@ -1992,11 +2012,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2644,
    "size": [
-    0.16,
-    0.379,
-    0.605
+    0.164,
+    0.428,
+    0.554
    ],
    "glb": "models/GN_CatTabby_faceted_01.glb",
    "thumb": "thumbs/GN_CatTabby_faceted_01.png",
@@ -2084,11 +2104,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 904,
+   "triangles": 2136,
    "size": [
-    0.16,
-    0.379,
-    0.605
+    0.164,
+    0.426,
+    0.567
    ],
    "glb": "models/GN_CatTuxedo_faceted_01.glb",
    "thumb": "thumbs/GN_CatTuxedo_faceted_01.png",
@@ -2133,11 +2153,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1136,
+   "triangles": 2022,
    "size": [
-    0.179,
-    0.488,
-    0.758
+    0.211,
+    0.554,
+    0.706
    ],
    "glb": "models/GN_DogBeagle_faceted_01.glb",
    "thumb": "thumbs/GN_DogBeagle_faceted_01.png",
@@ -2164,6 +2184,11 @@
      "part": "Saddle",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Ears",
+     "swatch": 18,
+     "hex": "#7A4A2E"
     }
    ]
   },
@@ -2182,11 +2207,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1120,
+   "triangles": 2060,
    "size": [
-    0.296,
-    0.426,
-    0.641
+    0.324,
+    0.475,
+    0.615
    ],
    "glb": "models/GN_DogBulldog_faceted_01.glb",
    "thumb": "thumbs/GN_DogBulldog_faceted_01.png",
@@ -2226,11 +2251,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1164,
+   "triangles": 2094,
    "size": [
-    0.224,
-    0.726,
-    1.111
+    0.332,
+    0.759,
+    1.126
    ],
    "glb": "models/GN_DogCollie_faceted_01.glb",
    "thumb": "thumbs/GN_DogCollie_faceted_01.png",
@@ -2244,14 +2269,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 35,
-     "hex": "#C49A5E"
+     "part": "Collar, chest and paws",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
+     "part": "Coat",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Tan",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -2271,11 +2301,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1136,
+   "triangles": 2014,
    "size": [
-    0.127,
-    0.299,
-    0.751
+    0.146,
+    0.297,
+    0.756
    ],
    "glb": "models/GN_DogDachshund_faceted_01.glb",
    "thumb": "thumbs/GN_DogDachshund_faceted_01.png",
@@ -2289,9 +2319,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Coat",
+     "part": "Main",
      "swatch": 36,
      "hex": "#4A3322"
+    },
+    {
+     "part": "Tan points",
+     "swatch": 70,
+     "hex": "#B06A3B"
     }
    ]
   },
@@ -2310,11 +2345,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1164,
+   "triangles": 2306,
    "size": [
-    0.242,
-    0.736,
-    1.027
+    0.29,
+    0.78,
+    0.957
    ],
    "glb": "models/GN_DogHusky_faceted_01.glb",
    "thumb": "thumbs/GN_DogHusky_faceted_01.png",
@@ -2329,18 +2364,13 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 37,
-     "hex": "#7C8088"
-    },
-    {
-     "part": "Paint white",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Coat",
+     "swatch": 26,
+     "hex": "#5A5F66"
     }
    ]
   },
@@ -2359,11 +2389,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1136,
+   "triangles": 2022,
    "size": [
-    0.273,
-    0.707,
-    1.12
+    0.317,
+    0.742,
+    1.274
    ],
    "glb": "models/GN_DogRetriever_faceted_01.glb",
    "thumb": "thumbs/GN_DogRetriever_faceted_01.png",
@@ -2377,9 +2407,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Coat",
+     "part": "Main",
      "swatch": 34,
      "hex": "#D9A441"
+    },
+    {
+     "part": "Chest and muzzle",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Ears",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -2400,11 +2440,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1164,
+   "triangles": 2058,
    "size": [
-    0.261,
-    0.887,
-    1.226
+    0.313,
+    0.949,
+    1.231
    ],
    "glb": "models/GN_DogShepherd_faceted_01.glb",
    "thumb": "thumbs/GN_DogShepherd_faceted_01.png",
@@ -2447,11 +2487,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1120,
+   "triangles": 2014,
    "size": [
-    0.197,
-    0.639,
-    0.978
+    0.222,
+    0.702,
+    0.851
    ],
    "glb": "models/GN_DogStray_faceted_01.glb",
    "thumb": "thumbs/GN_DogStray_faceted_01.png",
@@ -2717,11 +2757,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 796,
+   "triangles": 2302,
    "size": [
-    0.194,
-    0.603,
-    1.255
+    0.198,
+    0.629,
+    1.007
    ],
    "glb": "models/GN_Fox_faceted_01.glb",
    "thumb": "thumbs/GN_Fox_faceted_01.png",
@@ -2743,7 +2783,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Stockings, ear tips and nose",
+     "part": "Stockings and ear tips",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -8788,7 +8828,7 @@
   },
   {
    "id": "GC_RecyclingTub_01",
-   "name": "Kerbside recycling tub",
+   "name": "Curbside recycling tub",
    "type": "containers/bins/recycling",
    "tags": [
     "black",
@@ -11330,6 +11370,7 @@
     "fuel",
     "garage",
     "gas",
+    "gasoline",
     "jerry",
     "kerosene",
     "new",
@@ -11363,7 +11404,7 @@
    ],
    "paints": [
     {
-     "name": "Petrol",
+     "name": "Gasoline",
      "hex": "#B8443B",
      "swap": {}
     },
@@ -27427,6 +27468,3502 @@
       "93": "#9A9A94",
       "33": "#B9B6B0",
       "131": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bramble_01",
+   "name": "Bramble, small",
+   "type": "nature/clutter/bramble",
+   "tags": [
+    "autumn",
+    "berry",
+    "blackberry",
+    "bramble",
+    "clutter",
+    "dry",
+    "frost",
+    "ground",
+    "hedge",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "thorn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 702,
+   "size": [
+    0.6,
+    0.339,
+    0.523
+   ],
+   "glb": "models/NT_Bramble_01.glb",
+   "thumb": "thumbs/NT_Bramble_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bramble_02",
+    "NT_Bramble_03"
+   ],
+   "paintable": [
+    {
+     "part": "Red berries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Black berries",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Canes",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "47": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bramble_02",
+   "name": "Bramble bush",
+   "type": "nature/clutter/bramble",
+   "tags": [
+    "autumn",
+    "berry",
+    "blackberry",
+    "bramble",
+    "clutter",
+    "dry",
+    "frost",
+    "ground",
+    "hedge",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "thorn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1124,
+   "size": [
+    1.191,
+    0.62,
+    1.199
+   ],
+   "glb": "models/NT_Bramble_02.glb",
+   "thumb": "thumbs/NT_Bramble_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bramble_01",
+    "NT_Bramble_03"
+   ],
+   "paintable": [
+    {
+     "part": "Red berries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Black berries",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Canes",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "47": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bramble_03",
+   "name": "Bramble, long strip",
+   "type": "nature/clutter/bramble",
+   "tags": [
+    "autumn",
+    "berry",
+    "blackberry",
+    "bramble",
+    "clutter",
+    "dry",
+    "frost",
+    "ground",
+    "hedge",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "thorn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1264,
+   "size": [
+    2.0,
+    0.59,
+    0.65
+   ],
+   "glb": "models/NT_Bramble_03.glb",
+   "thumb": "thumbs/NT_Bramble_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bramble_01",
+    "NT_Bramble_02"
+   ],
+   "paintable": [
+    {
+     "part": "Red berries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Black berries",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Canes",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "47": "#6B3A28"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C8243A",
+     "swap": {
+      "123": "#C8243A",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "47": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_DirtPatch_01",
+   "name": "Bare earth, small",
+   "type": "nature/clutter/dirt-patch",
+   "tags": [
+    "brown",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "ground",
+    "mud",
+    "outdoor",
+    "patch",
+    "red-earth",
+    "sandy",
+    "soil",
+    "terrain",
+    "wet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 486,
+   "size": [
+    0.6,
+    0.132,
+    0.564
+   ],
+   "glb": "models/NT_DirtPatch_01.glb",
+   "thumb": "thumbs/NT_DirtPatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_DirtPatch_02",
+    "NT_DirtPatch_03"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Dark earth",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Clods",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Dry blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "58": "#B79A6A",
+      "1": "#7A4A2E",
+      "10": "#D9B957",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "58": "#1F1A17",
+      "1": "#1B1B1E",
+      "10": "#D9B957",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "58": "#C49A5E",
+      "1": "#C9A06A",
+      "10": "#D9B957",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "58": "#9A5A3A",
+      "1": "#6B3A28",
+      "10": "#D9B957",
+      "53": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_DirtPatch_02",
+   "name": "Bare earth, medium",
+   "type": "nature/clutter/dirt-patch",
+   "tags": [
+    "brown",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "ground",
+    "mud",
+    "outdoor",
+    "patch",
+    "red-earth",
+    "sandy",
+    "soil",
+    "terrain",
+    "wet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 772,
+   "size": [
+    1.2,
+    0.137,
+    1.061
+   ],
+   "glb": "models/NT_DirtPatch_02.glb",
+   "thumb": "thumbs/NT_DirtPatch_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_DirtPatch_01",
+    "NT_DirtPatch_03"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Dark earth",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Clods",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Dry blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "58": "#B79A6A",
+      "1": "#7A4A2E",
+      "10": "#D9B957",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "58": "#1F1A17",
+      "1": "#1B1B1E",
+      "10": "#D9B957",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "58": "#C49A5E",
+      "1": "#C9A06A",
+      "10": "#D9B957",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "58": "#9A5A3A",
+      "1": "#6B3A28",
+      "10": "#D9B957",
+      "53": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_DirtPatch_03",
+   "name": "Bare earth, large",
+   "type": "nature/clutter/dirt-patch",
+   "tags": [
+    "brown",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "ground",
+    "mud",
+    "outdoor",
+    "patch",
+    "red-earth",
+    "sandy",
+    "soil",
+    "terrain",
+    "wet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1086,
+   "size": [
+    1.695,
+    0.134,
+    2.0
+   ],
+   "glb": "models/NT_DirtPatch_03.glb",
+   "thumb": "thumbs/NT_DirtPatch_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_DirtPatch_01",
+    "NT_DirtPatch_02"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Dark earth",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Clods",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Dry blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "58": "#B79A6A",
+      "1": "#7A4A2E",
+      "10": "#D9B957",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "58": "#1F1A17",
+      "1": "#1B1B1E",
+      "10": "#D9B957",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "58": "#C49A5E",
+      "1": "#C9A06A",
+      "10": "#D9B957",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "58": "#9A5A3A",
+      "1": "#6B3A28",
+      "10": "#D9B957",
+      "53": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Gravel_01",
+   "name": "Gravel, small patch",
+   "type": "nature/clutter/gravel",
+   "tags": [
+    "clutter",
+    "dry-earth",
+    "gravel",
+    "grey",
+    "ground",
+    "outdoor",
+    "path",
+    "red-earth",
+    "road",
+    "sandy",
+    "stones",
+    "terrain",
+    "wet",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 612,
+   "size": [
+    0.458,
+    0.054,
+    0.5
+   ],
+   "glb": "models/NT_Gravel_01.glb",
+   "thumb": "thumbs/NT_Gravel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Gravel_02"
+   ],
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Light stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Sandy stones",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Dark stones",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF",
+      "35": "#E9DCC0",
+      "55": "#8B8578"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8A85",
+      "35": "#7A4A2E",
+      "55": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#B79A6A",
+     "swap": {
+      "53": "#B79A6A",
+      "46": "#D9CDB5",
+      "35": "#D8BE6A",
+      "55": "#C9A06A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#A8553F",
+      "35": "#9A5A3A",
+      "55": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Gravel_02",
+   "name": "Gravel, wide patch",
+   "type": "nature/clutter/gravel",
+   "tags": [
+    "clutter",
+    "dry-earth",
+    "gravel",
+    "grey",
+    "ground",
+    "outdoor",
+    "path",
+    "red-earth",
+    "road",
+    "sandy",
+    "stones",
+    "terrain",
+    "wet",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 666,
+   "size": [
+    1.0,
+    0.091,
+    0.751
+   ],
+   "glb": "models/NT_Gravel_02.glb",
+   "thumb": "thumbs/NT_Gravel_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Gravel_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Light stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Sandy stones",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Dark stones",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF",
+      "35": "#E9DCC0",
+      "55": "#8B8578"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8A85",
+      "35": "#7A4A2E",
+      "55": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#B79A6A",
+     "swap": {
+      "53": "#B79A6A",
+      "46": "#D9CDB5",
+      "35": "#D8BE6A",
+      "55": "#C9A06A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#A8553F",
+      "35": "#9A5A3A",
+      "55": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ivy_01",
+   "name": "Ivy mat",
+   "type": "nature/clutter/ivy",
+   "tags": [
+    "autumn",
+    "climbing",
+    "clutter",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "green",
+    "ground",
+    "ivy",
+    "leaves",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "vine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 770,
+   "size": [
+    0.8,
+    0.091,
+    0.68
+   ],
+   "glb": "models/NT_Ivy_01.glb",
+   "thumb": "thumbs/NT_Ivy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ivy_02",
+    "NT_Ivy_03",
+    "NT_Ivy_04"
+   ],
+   "paintable": [
+    {
+     "part": "Deep leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Runners",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E9A3E",
+     "swap": {
+      "52": "#6E9A3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A4A2E",
+     "swap": {
+      "52": "#7A4A2E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A9B5A4",
+     "swap": {
+      "52": "#A9B5A4",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ivy_02",
+   "name": "Ivy on a wall",
+   "type": "nature/clutter/ivy",
+   "tags": [
+    "autumn",
+    "climbing",
+    "clutter",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "green",
+    "ground",
+    "ivy",
+    "leaves",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "vine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1134,
+   "size": [
+    1.0,
+    1.254,
+    0.072
+   ],
+   "glb": "models/NT_Ivy_02.glb",
+   "thumb": "thumbs/NT_Ivy_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ivy_01",
+    "NT_Ivy_03",
+    "NT_Ivy_04"
+   ],
+   "paintable": [
+    {
+     "part": "Deep leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Runners",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E9A3E",
+     "swap": {
+      "52": "#6E9A3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A4A2E",
+     "swap": {
+      "52": "#7A4A2E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A9B5A4",
+     "swap": {
+      "52": "#A9B5A4",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ivy_03",
+   "name": "Ivy up a post",
+   "type": "nature/clutter/ivy",
+   "tags": [
+    "autumn",
+    "climbing",
+    "clutter",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "green",
+    "ground",
+    "ivy",
+    "leaves",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "vine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1050,
+   "size": [
+    0.328,
+    1.18,
+    0.385
+   ],
+   "glb": "models/NT_Ivy_03.glb",
+   "thumb": "thumbs/NT_Ivy_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ivy_01",
+    "NT_Ivy_02",
+    "NT_Ivy_04"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Runners",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Post",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44",
+      "38": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ivy_04",
+   "name": "Ivy in a corner",
+   "type": "nature/clutter/ivy",
+   "tags": [
+    "autumn",
+    "climbing",
+    "clutter",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "green",
+    "ground",
+    "ivy",
+    "leaves",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "vine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1168,
+   "size": [
+    0.827,
+    1.135,
+    0.704
+   ],
+   "glb": "models/NT_Ivy_04.glb",
+   "thumb": "thumbs/NT_Ivy_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ivy_01",
+    "NT_Ivy_02",
+    "NT_Ivy_03"
+   ],
+   "paintable": [
+    {
+     "part": "Deep leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Runners",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E9A3E",
+     "swap": {
+      "52": "#6E9A3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A4A2E",
+     "swap": {
+      "52": "#7A4A2E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A9B5A4",
+     "swap": {
+      "52": "#A9B5A4",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LeafLitter_01",
+   "name": "Leaf litter, small",
+   "type": "nature/clutter/leaf-litter",
+   "tags": [
+    "autumn",
+    "brown",
+    "clutter",
+    "dry",
+    "fallen",
+    "floor",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "leaf",
+    "leaves",
+    "litter",
+    "outdoor",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.492,
+    0.055,
+    0.5
+   ],
+   "glb": "models/NT_LeafLitter_01.glb",
+   "thumb": "thumbs/NT_LeafLitter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LeafLitter_02",
+    "NT_LeafLitter_03"
+   ],
+   "paintable": [
+    {
+     "part": "Orange leaves",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Red leaves",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Brown leaves",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "100": "#5E8C4A",
+      "4": "#4F7A32",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "100": "#C49A5E",
+      "4": "#7A4A2E",
+      "58": "#C9A06A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "100": "#E6DFCF",
+      "4": "#8B8578",
+      "58": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LeafLitter_02",
+   "name": "Leaf litter, wide",
+   "type": "nature/clutter/leaf-litter",
+   "tags": [
+    "autumn",
+    "brown",
+    "clutter",
+    "dry",
+    "fallen",
+    "floor",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "leaf",
+    "leaves",
+    "litter",
+    "outdoor",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 748,
+   "size": [
+    0.994,
+    0.088,
+    1.0
+   ],
+   "glb": "models/NT_LeafLitter_02.glb",
+   "thumb": "thumbs/NT_LeafLitter_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LeafLitter_01",
+    "NT_LeafLitter_03"
+   ],
+   "paintable": [
+    {
+     "part": "Orange leaves",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Red leaves",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Brown leaves",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "100": "#5E8C4A",
+      "4": "#4F7A32",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "100": "#C49A5E",
+      "4": "#7A4A2E",
+      "58": "#C9A06A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "100": "#E6DFCF",
+      "4": "#8B8578",
+      "58": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LeafLitter_03",
+   "name": "Leaf heap",
+   "type": "nature/clutter/leaf-litter",
+   "tags": [
+    "autumn",
+    "brown",
+    "clutter",
+    "dry",
+    "fallen",
+    "floor",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "leaf",
+    "leaves",
+    "litter",
+    "outdoor",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 734,
+   "size": [
+    0.6,
+    0.236,
+    0.53
+   ],
+   "glb": "models/NT_LeafLitter_03.glb",
+   "thumb": "thumbs/NT_LeafLitter_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LeafLitter_01",
+    "NT_LeafLitter_02"
+   ],
+   "paintable": [
+    {
+     "part": "Orange leaves",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Red leaves",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Brown leaves",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "100": "#5E8C4A",
+      "4": "#4F7A32",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "100": "#C49A5E",
+      "4": "#7A4A2E",
+      "58": "#C9A06A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "100": "#E6DFCF",
+      "4": "#8B8578",
+      "58": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LowShrub_01",
+   "name": "Heather cushion",
+   "type": "nature/clutter/low-shrub",
+   "tags": [
+    "autumn",
+    "bush",
+    "clutter",
+    "dry",
+    "frost",
+    "garden",
+    "ground",
+    "heath",
+    "low",
+    "outdoor",
+    "plant",
+    "shrub",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 682,
+   "size": [
+    0.622,
+    0.289,
+    0.647
+   ],
+   "glb": "models/NT_LowShrub_01.glb",
+   "thumb": "thumbs/NT_LowShrub_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LowShrub_02",
+    "NT_LowShrub_03",
+    "NT_LowShrub_04"
+   ],
+   "paintable": [
+    {
+     "part": "Blossom",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Violet blossom",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Deep blossom",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LowShrub_02",
+   "name": "Juniper, spreading",
+   "type": "nature/clutter/low-shrub",
+   "tags": [
+    "autumn",
+    "bush",
+    "clutter",
+    "dry",
+    "frost",
+    "garden",
+    "ground",
+    "heath",
+    "low",
+    "outdoor",
+    "plant",
+    "shrub",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    0.9,
+    0.3,
+    0.803
+   ],
+   "glb": "models/NT_LowShrub_02.glb",
+   "thumb": "thumbs/NT_LowShrub_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LowShrub_01",
+    "NT_LowShrub_03",
+    "NT_LowShrub_04"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Grey needles",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Root",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E9A3E",
+     "swap": {
+      "52": "#6E9A3E",
+      "56": "#6E9A3E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A4A2E",
+     "swap": {
+      "52": "#7A4A2E",
+      "56": "#7A4A2E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "56": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A9B5A4",
+     "swap": {
+      "52": "#A9B5A4",
+      "56": "#A9B5A4",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LowShrub_03",
+   "name": "Leafy shrub, rounded",
+   "type": "nature/clutter/low-shrub",
+   "tags": [
+    "autumn",
+    "bush",
+    "clutter",
+    "dry",
+    "frost",
+    "garden",
+    "ground",
+    "heath",
+    "low",
+    "outdoor",
+    "plant",
+    "shrub",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 864,
+   "size": [
+    0.738,
+    0.55,
+    0.75
+   ],
+   "glb": "models/NT_LowShrub_03.glb",
+   "thumb": "thumbs/NT_LowShrub_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LowShrub_01",
+    "NT_LowShrub_02",
+    "NT_LowShrub_04"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "51": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LowShrub_04",
+   "name": "Bare twig shrub",
+   "type": "nature/clutter/low-shrub",
+   "tags": [
+    "bleached",
+    "bush",
+    "clutter",
+    "dark",
+    "garden",
+    "ground",
+    "heath",
+    "low",
+    "outdoor",
+    "plant",
+    "shrub",
+    "terrain",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 600,
+   "size": [
+    0.564,
+    0.55,
+    0.6
+   ],
+   "glb": "models/NT_LowShrub_04.glb",
+   "thumb": "thumbs/NT_LowShrub_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LowShrub_01",
+    "NT_LowShrub_02",
+    "NT_LowShrub_03"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Weathered",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Bleached",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "55": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "55": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Moss_01",
+   "name": "Moss cushion",
+   "type": "nature/clutter/moss",
+   "tags": [
+    "autumn",
+    "clutter",
+    "damp",
+    "dry",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "moss",
+    "outdoor",
+    "rock",
+    "shade",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 358,
+   "size": [
+    0.3,
+    0.088,
+    0.255
+   ],
+   "glb": "models/NT_Moss_01.glb",
+   "thumb": "thumbs/NT_Moss_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Moss_02",
+    "NT_Moss_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Moss_02",
+   "name": "Moss cushion, wide",
+   "type": "nature/clutter/moss",
+   "tags": [
+    "autumn",
+    "clutter",
+    "damp",
+    "dry",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "moss",
+    "outdoor",
+    "rock",
+    "shade",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 542,
+   "size": [
+    0.6,
+    0.133,
+    0.553
+   ],
+   "glb": "models/NT_Moss_02.glb",
+   "thumb": "thumbs/NT_Moss_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Moss_01",
+    "NT_Moss_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Moss_03",
+   "name": "Moss strip",
+   "type": "nature/clutter/moss",
+   "tags": [
+    "autumn",
+    "clutter",
+    "damp",
+    "dry",
+    "forest",
+    "frost",
+    "green",
+    "ground",
+    "moss",
+    "outdoor",
+    "rock",
+    "shade",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 914,
+   "size": [
+    1.0,
+    0.09,
+    0.17
+   ],
+   "glb": "models/NT_Moss_03.glb",
+   "thumb": "thumbs/NT_Moss_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Moss_01",
+    "NT_Moss_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_PineNeedles_01",
+   "name": "Pine needles with cones, small",
+   "type": "nature/clutter/pine-needles",
+   "tags": [
+    "brown",
+    "clutter",
+    "cone",
+    "fallen",
+    "floor",
+    "forest",
+    "fresh",
+    "ground",
+    "needles",
+    "old",
+    "outdoor",
+    "pine",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    0.438,
+    0.067,
+    0.5
+   ],
+   "glb": "models/NT_PineNeedles_01.glb",
+   "thumb": "thumbs/NT_PineNeedles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PineNeedles_02"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Light needles",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Red needles",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Cones",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Cone scales",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fallen",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Fresh",
+     "hex": "#4F7A32",
+     "swap": {
+      "58": "#4F7A32",
+      "126": "#5E8C4A",
+      "4": "#2F5A3A",
+      "36": "#7A5A44",
+      "1": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Old",
+     "hex": "#8B8578",
+     "swap": {
+      "58": "#8B8578",
+      "126": "#B9B6B0",
+      "4": "#7A7064",
+      "36": "#1B1B1E",
+      "1": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_PineNeedles_02",
+   "name": "Pine needles with cones, wide",
+   "type": "nature/clutter/pine-needles",
+   "tags": [
+    "brown",
+    "clutter",
+    "cone",
+    "fallen",
+    "floor",
+    "forest",
+    "fresh",
+    "ground",
+    "needles",
+    "old",
+    "outdoor",
+    "pine",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 996,
+   "size": [
+    1.0,
+    0.054,
+    0.92
+   ],
+   "glb": "models/NT_PineNeedles_02.glb",
+   "thumb": "thumbs/NT_PineNeedles_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PineNeedles_01"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Light needles",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Red needles",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Cones",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Cone scales",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fallen",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Fresh",
+     "hex": "#4F7A32",
+     "swap": {
+      "58": "#4F7A32",
+      "126": "#5E8C4A",
+      "4": "#2F5A3A",
+      "36": "#7A5A44",
+      "1": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Old",
+     "hex": "#8B8578",
+     "swap": {
+      "58": "#8B8578",
+      "126": "#B9B6B0",
+      "4": "#7A7064",
+      "36": "#1B1B1E",
+      "1": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SmallFern_01",
+   "name": "Small fern, open",
+   "type": "nature/clutter/small-fern",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dry",
+    "fern",
+    "forest",
+    "fronds",
+    "frost",
+    "green",
+    "ground",
+    "outdoor",
+    "plant",
+    "shade",
+    "small",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 298,
+   "size": [
+    0.345,
+    0.185,
+    0.35
+   ],
+   "glb": "models/NT_SmallFern_01.glb",
+   "thumb": "thumbs/NT_SmallFern_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_SmallFern_02",
+    "NT_SmallFern_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Root crown",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SmallFern_02",
+   "name": "Small fern, sparse",
+   "type": "nature/clutter/small-fern",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dry",
+    "fern",
+    "forest",
+    "fronds",
+    "frost",
+    "green",
+    "ground",
+    "outdoor",
+    "plant",
+    "shade",
+    "small",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 258,
+   "size": [
+    0.35,
+    0.185,
+    0.323
+   ],
+   "glb": "models/NT_SmallFern_02.glb",
+   "thumb": "thumbs/NT_SmallFern_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_SmallFern_01",
+    "NT_SmallFern_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Root crown",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SmallFern_03",
+   "name": "Small fern, full",
+   "type": "nature/clutter/small-fern",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dry",
+    "fern",
+    "forest",
+    "fronds",
+    "frost",
+    "green",
+    "ground",
+    "outdoor",
+    "plant",
+    "shade",
+    "small",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 298,
+   "size": [
+    0.323,
+    0.185,
+    0.35
+   ],
+   "glb": "models/NT_SmallFern_03.glb",
+   "thumb": "thumbs/NT_SmallFern_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_SmallFern_01",
+    "NT_SmallFern_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Root crown",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Twigs_01",
+   "name": "Twigs, small",
+   "type": "nature/clutter/twigs",
+   "tags": [
+    "bleached",
+    "clutter",
+    "dark",
+    "dead",
+    "floor",
+    "forest",
+    "ground",
+    "outdoor",
+    "sticks",
+    "terrain",
+    "twigs",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 280,
+   "size": [
+    0.5,
+    0.039,
+    0.454
+   ],
+   "glb": "models/NT_Twigs_01.glb",
+   "thumb": "thumbs/NT_Twigs_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Twigs_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Grey sticks",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Broken ends",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Weathered",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Bleached",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "38": "#D9C9A8",
+      "55": "#B9B6B0",
+      "0": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "38": "#7A7064",
+      "55": "#1B1B1E",
+      "0": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Twigs_02",
+   "name": "Twigs, wide",
+   "type": "nature/clutter/twigs",
+   "tags": [
+    "bleached",
+    "clutter",
+    "dark",
+    "dead",
+    "floor",
+    "forest",
+    "ground",
+    "outdoor",
+    "sticks",
+    "terrain",
+    "twigs",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 680,
+   "size": [
+    0.9,
+    0.114,
+    0.862
+   ],
+   "glb": "models/NT_Twigs_02.glb",
+   "thumb": "thumbs/NT_Twigs_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Twigs_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Grey sticks",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Broken ends",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Weathered",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Bleached",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "38": "#D9C9A8",
+      "55": "#B9B6B0",
+      "0": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "38": "#7A7064",
+      "55": "#1B1B1E",
+      "0": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_WornPath_01",
+   "name": "Worn path, straight",
+   "type": "nature/clutter/worn-path",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "frost",
+    "ground",
+    "modular",
+    "outdoor",
+    "path",
+    "red-earth",
+    "sandy",
+    "spring",
+    "terrain",
+    "track",
+    "trail",
+    "trodden",
+    "wet",
+    "worn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1038,
+   "size": [
+    2.015,
+    0.184,
+    0.89
+   ],
+   "glb": "models/NT_WornPath_01.glb",
+   "thumb": "thumbs/NT_WornPath_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_WornPath_02",
+    "NT_WornPath_03"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#A8553F"
+     }
+    },
+    {
+     "name": "Spring",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "53": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_WornPath_02",
+   "name": "Worn path, bend",
+   "type": "nature/clutter/worn-path",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "frost",
+    "ground",
+    "modular",
+    "outdoor",
+    "path",
+    "red-earth",
+    "sandy",
+    "spring",
+    "terrain",
+    "track",
+    "trail",
+    "trodden",
+    "wet",
+    "worn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 942,
+   "size": [
+    1.365,
+    0.191,
+    1.397
+   ],
+   "glb": "models/NT_WornPath_02.glb",
+   "thumb": "thumbs/NT_WornPath_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_WornPath_01",
+    "NT_WornPath_03"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#A8553F"
+     }
+    },
+    {
+     "name": "Spring",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "53": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_WornPath_03",
+   "name": "Worn path, end",
+   "type": "nature/clutter/worn-path",
+   "tags": [
+    "autumn",
+    "clutter",
+    "dirt",
+    "dry-earth",
+    "earth",
+    "frost",
+    "ground",
+    "modular",
+    "outdoor",
+    "path",
+    "red-earth",
+    "sandy",
+    "spring",
+    "terrain",
+    "track",
+    "trail",
+    "trodden",
+    "wet",
+    "worn"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1160,
+   "size": [
+    1.719,
+    0.168,
+    0.78
+   ],
+   "glb": "models/NT_WornPath_03.glb",
+   "thumb": "thumbs/NT_WornPath_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_WornPath_01",
+    "NT_WornPath_02"
+   ],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Earth",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Dry earth",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#4A3322",
+     "swap": {
+      "9": "#4A3322",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#5B5F66"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#D8BE6A",
+     "swap": {
+      "9": "#D8BE6A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red earth",
+     "hex": "#C0643A",
+     "swap": {
+      "9": "#C0643A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "53": "#A8553F"
+     }
+    },
+    {
+     "name": "Spring",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "53": "#8A8A85"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#7A5C3E",
+     "swap": {
+      "9": "#7A5C3E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "53": "#8A8A85"
      }
     }
    ]
@@ -47820,11 +51357,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 228,
    "size": [
     0.849,
     0.095,
-    1.071
+    1.072
    ],
    "glb": "models/SH_CableTangle_01.glb",
    "thumb": "thumbs/SH_CableTangle_01.png",
@@ -47833,14 +51370,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Violet cables",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Metal dark",
+     "part": "Steel cables",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Junction box",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     }
    ]
   },
@@ -47861,10 +51403,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 76,
    "size": [
-    1.012,
-    0.191,
+    1.011,
+    0.196,
     0.756
    ],
    "glb": "models/SH_HullShard_A_01.glb",
@@ -47874,17 +51416,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull plate",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Rib",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -47907,11 +51444,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 60,
    "size": [
-    0.515,
-    0.612,
-    0.802
+    0.516,
+    0.606,
+    0.801
    ],
    "glb": "models/SH_HullShard_B_01.glb",
    "thumb": "thumbs/SH_HullShard_B_01.png",
@@ -47920,12 +51457,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull plate",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
+     "part": "Rib",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Loose fragments",
      "swatch": 84,
      "hex": "#3A3F4A"
     }
@@ -47949,11 +51491,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 136,
+   "triangles": 203,
    "size": [
-    3.025,
+    3.026,
     0.017,
-    3.025
+    3.026
    ],
    "glb": "models/SH_ScorchedGround_01.glb",
    "thumb": "thumbs/SH_ScorchedGround_01.png",
@@ -47962,12 +51504,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Scorch rays",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Black",
+     "part": "Burnt centre",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -47989,7 +51531,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 160,
+   "triangles": 252,
    "size": [
     0.4,
     1.3,
@@ -48025,7 +51567,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 184,
+   "triangles": 468,
    "size": [
     0.65,
     1.23,
@@ -48038,12 +51580,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Casing",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Specimen",
+     "swatch": 82,
+     "hex": "#7FD36B"
+    },
+    {
+     "part": "Guard bars",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48065,10 +51612,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 64,
+   "triangles": 176,
    "size": [
     0.1,
-    0.187,
+    0.19,
     0.435
    ],
    "glb": "models/SH_RepairTool_01.glb",
@@ -48078,14 +51625,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Grip and nozzle",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Top stripe",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -48105,7 +51657,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 56,
+   "triangles": 156,
    "size": [
     0.14,
     0.28,
@@ -48118,12 +51670,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Grip and prongs",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48145,7 +51697,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 244,
    "size": [
     0.25,
     0.325,
@@ -48158,12 +51710,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Lid and base",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien green",
+     "part": "Specimen",
      "swatch": 82,
      "hex": "#7FD36B"
     }
@@ -48185,11 +51737,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 148,
    "size": [
     0.13,
     0.2,
-    0.113
+    0.112
    ],
    "glb": "models/SH_Translator_01.glb",
    "thumb": "thumbs/SH_Translator_01.png",
@@ -48198,12 +51750,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Metal dark",
+     "part": "Aerial and grille",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48226,7 +51778,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 196,
    "size": [
     0.34,
     0.24,
@@ -48239,19 +51791,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Casing",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Black",
+     "part": "Bands",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Handles and plate",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -48271,7 +51823,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 180,
    "size": [
     0.52,
     0.9,
@@ -48284,12 +51836,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dish",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Mast",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48312,7 +51864,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 188,
    "size": [
     0.6,
     0.549,
@@ -48325,12 +51877,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Casing",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Side panels",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48353,7 +51905,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 344,
+   "triangles": 692,
    "size": [
     0.6,
     0.245,
@@ -48366,12 +51918,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Mounting feet",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Coil formers",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Ring and core cap",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48393,7 +51950,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 188,
+   "triangles": 280,
    "size": [
     0.29,
     0.54,
@@ -48406,17 +51963,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tank",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Collars",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien green",
+     "part": "Level strip",
      "swatch": 82,
      "hex": "#7FD36B"
     }
@@ -48439,10 +51996,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 238,
    "size": [
-    0.851,
-    0.111,
+    0.85,
+    0.112,
     0.505
    ],
    "glb": "models/SH_HullPanel_01.glb",
@@ -48452,17 +52009,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull plate",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Porthole frame",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48484,7 +52036,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 64,
+   "triangles": 156,
    "size": [
     0.43,
     0.8,
@@ -48497,12 +52049,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Leg and foot",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Joint and brace",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48525,7 +52077,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 184,
    "size": [
     0.24,
     0.6,
@@ -48538,12 +52090,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Crystal",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Metal dark",
+     "part": "Cradle",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48565,11 +52117,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 140,
    "size": [
     0.25,
     0.405,
-    0.217
+    0.216
    ],
    "glb": "models/SH_PowerCell_01.glb",
    "thumb": "thumbs/SH_PowerCell_01.png",
@@ -48578,12 +52130,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "End caps",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Cage and handle",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -48606,7 +52158,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 148,
+   "triangles": 180,
    "size": [
     0.416,
     0.66,
@@ -48619,12 +52171,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dish and legs",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
+     "part": "Hub",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -48647,7 +52199,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 176,
+   "triangles": 309,
    "size": [
     0.6,
     0.54,
@@ -48660,19 +52212,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bell",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Mounting flange",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Bell lining and bolts",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     }
    ]
   },
@@ -48693,9 +52245,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 216,
+   "triangles": 150,
    "size": [
-    0.933,
+    0.934,
     0.292,
     0.24
    ],
@@ -48706,12 +52258,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Ring section",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Clamps",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -49878,6 +53430,64 @@
    ]
   },
   {
+   "id": "GR_Barricade_Wide_01",
+   "name": "Wide road barricade",
+   "type": "street/barriers/barricade",
+   "tags": [
+    "barricade",
+    "closed",
+    "new",
+    "orange",
+    "red",
+    "road",
+    "sandbag",
+    "stripes",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 996,
+   "size": [
+    1.83,
+    1.55,
+    0.75
+   ],
+   "glb": "models/GR_Barricade_Wide_01.glb",
+   "thumb": "thumbs/GR_Barricade_Wide_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "124": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_Bollard_01",
    "name": "Steel bollard",
    "type": "street/barriers/bollard",
@@ -49959,6 +53569,138 @@
    ]
   },
   {
+   "id": "GR_Bollard_Classic_01",
+   "name": "Classic iron bollard",
+   "type": "street/barriers/bollard",
+   "tags": [
+    "black",
+    "bollard",
+    "cast",
+    "green",
+    "grey",
+    "iron",
+    "new",
+    "post",
+    "red",
+    "ring",
+    "victorian"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1316,
+   "size": [
+    0.28,
+    1.0,
+    0.28
+   ],
+   "glb": "models/GR_Bollard_Classic_01.glb",
+   "thumb": "thumbs/GR_Bollard_Classic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "7": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "7": "#8A8D91"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Bollards_Chain_01",
+   "name": "Bollards with chain",
+   "type": "street/barriers/bollard",
+   "tags": [
+    "barrier",
+    "black",
+    "bollard",
+    "cast",
+    "chain",
+    "green",
+    "grey",
+    "iron",
+    "new",
+    "post",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4152,
+   "size": [
+    2.2,
+    1.0,
+    0.28
+   ],
+   "glb": "models/GR_Bollards_Chain_01.glb",
+   "thumb": "thumbs/GR_Bollards_Chain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "7": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "7": "#8A8D91"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_TrafficCone_01",
    "name": "Traffic cone",
    "type": "street/barriers/cone",
@@ -50011,6 +53753,261 @@
      "hex": "#E0B83A",
      "swap": {
       "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CrowdBarrier_01",
+   "name": "Crowd control barrier",
+   "type": "street/barriers/crowd",
+   "tags": [
+    "barrier",
+    "black",
+    "control",
+    "crowd",
+    "event",
+    "galvanized",
+    "new",
+    "queue",
+    "red",
+    "steel",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 928,
+   "size": [
+    2.288,
+    1.099,
+    0.6
+   ],
+   "glb": "models/GR_CrowdBarrier_01.glb",
+   "thumb": "thumbs/GR_CrowdBarrier_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "2": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "2": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Delineator_01",
+   "name": "Delineator post",
+   "type": "street/barriers/delineator",
+   "tags": [
+    "delineator",
+    "lane",
+    "lime",
+    "marker",
+    "new",
+    "orange",
+    "post",
+    "road",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.3,
+    1.069,
+    0.3
+   ],
+   "glb": "models/GR_Delineator_01.glb",
+   "thumb": "thumbs/GR_Delineator_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#D6E04A",
+     "swap": {
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficDrum_01",
+   "name": "Traffic drum",
+   "type": "street/barriers/drum",
+   "tags": [
+    "barrel",
+    "construction",
+    "drum",
+    "lime",
+    "new",
+    "orange",
+    "road",
+    "traffic",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 732,
+   "size": [
+    0.58,
+    0.952,
+    0.58
+   ],
+   "glb": "models/GR_TrafficDrum_01.glb",
+   "thumb": "thumbs/GR_TrafficDrum_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#D6E04A",
+     "swap": {
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_GuardRail_01",
+   "name": "Highway guard rail",
+   "type": "street/barriers/guard-rail",
+   "tags": [
+    "beam",
+    "galvanized",
+    "guard",
+    "highway",
+    "new",
+    "rail",
+    "road",
+    "rusty",
+    "steel",
+    "wood-blocks"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 340,
+   "size": [
+    3.8,
+    0.75,
+    0.335
+   ],
+   "glb": "models/GR_GuardRail_01.glb",
+   "thumb": "thumbs/GR_GuardRail_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Blocks",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Rusty",
+     "hex": "#9A5A3A",
+     "swap": {
+      "2": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Wood blocks",
+     "hex": "#A9B4BC",
+     "swap": {
+      "38": "#C9A06A"
      }
     }
    ]
@@ -50075,6 +54072,669 @@
      "hex": "#E0B83A",
      "swap": {
       "46": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Barrier_Plastic_01",
+   "name": "Water-filled barrier",
+   "type": "street/barriers/plastic",
+   "tags": [
+    "barrier",
+    "filled",
+    "new",
+    "orange",
+    "plastic",
+    "red",
+    "road",
+    "water",
+    "white",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 852,
+   "size": [
+    1.83,
+    0.81,
+    0.61
+   ],
+   "glb": "models/GR_Barrier_Plastic_01.glb",
+   "thumb": "thumbs/GR_Barrier_Plastic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "124": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "124": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Culvert_01",
+   "name": "Pipe culvert",
+   "type": "street/bridges/culvert",
+   "tags": [
+    "culvert",
+    "ditch",
+    "drain",
+    "headwall",
+    "pipe",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2560,
+   "size": [
+    3.18,
+    1.34,
+    7.1
+   ],
+   "glb": "models/GR_Culvert_01.glb",
+   "thumb": "thumbs/GR_Culvert_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pipe",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Headwalls",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Coping",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Footbridge_01",
+   "name": "Timber footbridge",
+   "type": "street/bridges/footbridge",
+   "tags": [
+    "bridge",
+    "footbridge",
+    "handrail",
+    "new",
+    "painted-white",
+    "park",
+    "pine-and-dark-beams",
+    "timber",
+    "weathered",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1624,
+   "size": [
+    1.525,
+    1.3,
+    4.5
+   ],
+   "glb": "models/GR_Footbridge_01.glb",
+   "thumb": "thumbs/GR_Footbridge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boards",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pine and dark beams",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "1": "#7A7064"
+     }
+    },
+    {
+     "name": "Painted white",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "1": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_ChainLink_01",
+   "name": "Chain link fence",
+   "type": "street/fences/chain-link",
+   "tags": [
+    "black",
+    "chain",
+    "fence",
+    "galvanized",
+    "green",
+    "link",
+    "mesh",
+    "new",
+    "panel",
+    "security",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 904,
+   "size": [
+    3.0,
+    1.8,
+    0.091
+   ],
+   "glb": "models/GR_Fence_ChainLink_01.glb",
+   "thumb": "thumbs/GR_Fence_ChainLink_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "2": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_ChainLink_Gate_01",
+   "name": "Chain link gate",
+   "type": "street/fences/chain-link",
+   "tags": [
+    "black",
+    "chain",
+    "fence",
+    "galvanized",
+    "gate",
+    "green",
+    "latch",
+    "link",
+    "mesh",
+    "new",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1172,
+   "size": [
+    1.533,
+    1.8,
+    0.092
+   ],
+   "glb": "models/GR_Fence_ChainLink_Gate_01.glb",
+   "thumb": "thumbs/GR_Fence_ChainLink_Gate_01.png",
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.68,
+      0.92,
+      0.04
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_Fence_ChainLink_Gate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "2": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_Picket_01",
+   "name": "Picket fence",
+   "type": "street/fences/picket",
+   "tags": [
+    "brown",
+    "fence",
+    "garden",
+    "green",
+    "grey",
+    "new",
+    "panel",
+    "picket",
+    "white",
+    "wood",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 440,
+   "size": [
+    2.4,
+    1.0,
+    0.117
+   ],
+   "glb": "models/GR_Fence_Picket_01.glb",
+   "thumb": "thumbs/GR_Fence_Picket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "6": "#7A5A44"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "6": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "6": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_Picket_Gate_01",
+   "name": "Picket gate",
+   "type": "street/fences/picket",
+   "tags": [
+    "brown",
+    "fence",
+    "garden",
+    "gate",
+    "green",
+    "grey",
+    "latch",
+    "new",
+    "picket",
+    "white",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 848,
+   "size": [
+    1.22,
+    1.0,
+    0.125
+   ],
+   "glb": "models/GR_Fence_Picket_Gate_01.glb",
+   "thumb": "thumbs/GR_Fence_Picket_Gate_01.png",
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.495,
+      0.475,
+      0.058
+     ],
+     "limit": -90,
+     "rest": 0.0,
+     "under": [
+      "Latch"
+     ]
+    },
+    "Latch": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.415,
+      0.7575,
+      0.056
+     ],
+     "limit": -35,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_Fence_Picket_Gate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "6": "#7A5A44"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "6": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "6": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_Privacy_01",
+   "name": "Privacy fence",
+   "type": "street/fences/privacy",
+   "tags": [
+    "boards",
+    "fence",
+    "new",
+    "painted-white",
+    "panel",
+    "pine-and-dark-posts",
+    "privacy",
+    "weathered",
+    "wood",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 720,
+   "size": [
+    2.4,
+    1.8,
+    0.119
+   ],
+   "glb": "models/GR_Fence_Privacy_01.glb",
+   "thumb": "thumbs/GR_Fence_Privacy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boards",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pine and dark posts",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "1": "#7A7064"
+     }
+    },
+    {
+     "name": "Painted white",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "1": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Bench_Backless_01",
+   "name": "Backless slat bench",
+   "type": "street/furniture/bench",
+   "tags": [
+    "bench",
+    "green",
+    "grey",
+    "locker",
+    "new",
+    "park",
+    "red",
+    "seat",
+    "slats",
+    "steel",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 644,
+   "size": [
+    1.5,
+    0.447,
+    0.45
+   ],
+   "glb": "models/GR_Bench_Backless_01.glb",
+   "thumb": "thumbs/GR_Bench_Backless_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Slats",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "0": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "0": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "0": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Bench_Concrete_01",
+   "name": "Concrete bench",
+   "type": "street/furniture/bench",
+   "tags": [
+    "bench",
+    "concrete",
+    "new",
+    "plaza",
+    "seat",
+    "stone",
+    "tan",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 208,
+   "size": [
+    1.8,
+    0.8,
+    0.6
+   ],
+   "glb": "models/GR_Bench_Concrete_01.glb",
+   "thumb": "thumbs/GR_Bench_Concrete_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "46": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "46": "#C49A5E"
      }
     }
    ]
@@ -50698,6 +55358,333 @@
    ]
   },
   {
+   "id": "GR_Turnstile_01",
+   "name": "Tripod turnstile",
+   "type": "street/furniture/turnstile",
+   "tags": [
+    "black",
+    "blue",
+    "dark-grey",
+    "entry",
+    "gate",
+    "new",
+    "station",
+    "steel",
+    "ticket",
+    "tripod",
+    "turnstile"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 392,
+   "size": [
+    0.745,
+    1.0,
+    1.1
+   ],
+   "glb": "models/GR_Turnstile_01.glb",
+   "thumb": "thumbs/GR_Turnstile_01.png",
+   "parts": {
+    "Rotor": {
+     "kind": "spin",
+     "axis": [
+      0.70710677,
+      -0.70710677,
+      -0.0
+     ],
+     "pivot": [
+      0.1254,
+      0.7246,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_Turnstile_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Arms",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {
+      "129": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "129": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StormGrate_01",
+   "name": "Storm drain grate",
+   "type": "street/ground/drain",
+   "tags": [
+    "drain",
+    "grate",
+    "grating",
+    "iron",
+    "new",
+    "sewer",
+    "storm"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    0.6,
+    0.045,
+    0.9
+   ],
+   "glb": "models/GR_StormGrate_01.glb",
+   "thumb": "thumbs/GR_StormGrate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pit",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Bars",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ]
+  },
+  {
+   "id": "GR_Drive_Gravel_01",
+   "name": "Gravel drive",
+   "type": "street/ground/drive",
+   "tags": [
+    "drive",
+    "driveway",
+    "gravel",
+    "modular",
+    "rural",
+    "track",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2296,
+   "size": [
+    3.0,
+    0.259,
+    3.0
+   ],
+   "glb": "models/GR_Drive_Gravel_01.glb",
+   "thumb": "thumbs/GR_Drive_Gravel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Gravel",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Wheel tracks",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Grass",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    }
+   ]
+  },
+  {
+   "id": "GR_ManholeCover_01",
+   "name": "Manhole cover",
+   "type": "street/ground/manhole",
+   "tags": [
+    "cover",
+    "iron",
+    "manhole",
+    "new",
+    "sewer",
+    "utility"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 606,
+   "size": [
+    0.76,
+    0.035,
+    0.76
+   ],
+   "glb": "models/GR_ManholeCover_01.glb",
+   "thumb": "thumbs/GR_ManholeCover_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cover",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Rings",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Pick holes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GR_SpeedBump_01",
+   "name": "Speed bump",
+   "type": "street/ground/speed-bump",
+   "tags": [
+    "bump",
+    "hump",
+    "new",
+    "parking",
+    "road",
+    "rubber",
+    "speed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 316,
+   "size": [
+    1.83,
+    0.056,
+    0.3
+   ],
+   "glb": "models/GR_SpeedBump_01.glb",
+   "thumb": "thumbs/GR_SpeedBump_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rubber",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Blocks",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GR_WheelStop_01",
+   "name": "Wheel stop",
+   "type": "street/ground/wheel-stop",
+   "tags": [
+    "block",
+    "blue",
+    "concrete",
+    "new",
+    "parking",
+    "stop",
+    "wheel",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 228,
+   "size": [
+    1.83,
+    0.106,
+    0.15
+   ],
+   "glb": "models/GR_WheelStop_01.glb",
+   "thumb": "thumbs/GR_WheelStop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "46": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "46": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "46": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_StreetLamp_01",
    "name": "Lantern street lamp",
    "type": "street/lights/lamp-post",
@@ -51205,6 +56192,871 @@
    ]
   },
   {
+   "id": "GR_RailBuffer_01",
+   "name": "Track bumper",
+   "type": "street/rail/buffer",
+   "tags": [
+    "buffer",
+    "bumper",
+    "end",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "stop",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1028,
+   "size": [
+    2.4,
+    1.3,
+    1.7
+   ],
+   "glb": "models/GR_RailBuffer_01.glb",
+   "thumb": "thumbs/GR_RailBuffer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bent rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Red stripes",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "White stripes",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Rail heads",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Buffers",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GR_RailGate_01",
+   "name": "Railroad crossing gate",
+   "type": "street/rail/gate",
+   "tags": [
+    "arm",
+    "barrier",
+    "black",
+    "crossing",
+    "gate",
+    "green",
+    "grey",
+    "lamps",
+    "level",
+    "new",
+    "rail",
+    "railroad",
+    "railway"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 944,
+   "size": [
+    4.76,
+    1.28,
+    0.5
+   ],
+   "glb": "models/GR_RailGate_01.glb",
+   "thumb": "thumbs/GR_RailGate_01.png",
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.05,
+      0.2
+     ],
+     "limit": -85,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_RailGate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Post",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E",
+      "2": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RailTrack_01",
+   "name": "Railroad track",
+   "type": "street/rail/track",
+   "tags": [
+    "ballast",
+    "modular",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "sleepers",
+    "ties",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1874,
+   "size": [
+    3.6,
+    0.425,
+    3.0
+   ],
+   "glb": "models/GR_RailTrack_01.glb",
+   "thumb": "thumbs/GR_RailTrack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ballast",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Ties",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Stones",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Pale stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Corner_01",
+   "name": "Road, corner",
+   "type": "street/roads/road",
+   "tags": [
+    "bend",
+    "corner",
+    "curve",
+    "modular",
+    "new",
+    "road",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    9.0,
+    0.15,
+    9.0
+   ],
+   "glb": "models/GR_Road_Corner_01.glb",
+   "thumb": "thumbs/GR_Road_Corner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Crossroads_01",
+   "name": "Road, crossroads",
+   "type": "street/roads/road",
+   "tags": [
+    "crossroads",
+    "intersection",
+    "modular",
+    "new",
+    "road",
+    "sidewalk",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1660,
+   "size": [
+    12.0,
+    0.3,
+    12.0
+   ],
+   "glb": "models/GR_Road_Crossroads_01.glb",
+   "thumb": "thumbs/GR_Road_Crossroads_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Crosswalk_01",
+   "name": "Road with crosswalk",
+   "type": "street/roads/road",
+   "tags": [
+    "crossing",
+    "crosswalk",
+    "modular",
+    "new",
+    "road",
+    "stop-line",
+    "street",
+    "zebra"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 156,
+   "size": [
+    6.0,
+    0.15,
+    6.0
+   ],
+   "glb": "models/GR_Road_Crosswalk_01.glb",
+   "thumb": "thumbs/GR_Road_Crosswalk_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Crosswalk bars",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Manhole_01",
+   "name": "Road with manhole",
+   "type": "street/roads/road",
+   "tags": [
+    "cover",
+    "manhole",
+    "modular",
+    "new",
+    "road",
+    "sewer",
+    "shaft",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2414,
+   "size": [
+    6.0,
+    1.6,
+    6.0
+   ],
+   "glb": "models/GR_Road_Manhole_01.glb",
+   "thumb": "thumbs/GR_Road_Manhole_01.png",
+   "parts": {
+    "Cover": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.35,
+      0.0,
+      -0.38
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_Road_Manhole_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Shaft brick",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Cover frame",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_RailCrossing_01",
+   "name": "Road with railroad crossing",
+   "type": "street/roads/road",
+   "tags": [
+    "crossing",
+    "level",
+    "modular",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "road",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 836,
+   "size": [
+    6.0,
+    0.15,
+    6.0
+   ],
+   "glb": "models/GR_Road_RailCrossing_01.glb",
+   "thumb": "thumbs/GR_Road_RailCrossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Panels",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Straight_01",
+   "name": "Road, straight",
+   "type": "street/roads/road",
+   "tags": [
+    "asphalt",
+    "modular",
+    "new",
+    "road",
+    "straight",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 44,
+   "size": [
+    6.0,
+    0.15,
+    6.0
+   ],
+   "glb": "models/GR_Road_Straight_01.glb",
+   "thumb": "thumbs/GR_Road_Straight_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Straight_Worn_01",
+   "name": "Road, straight, worn",
+   "type": "street/roads/road",
+   "tags": [
+    "asphalt",
+    "cracks",
+    "modular",
+    "patches",
+    "road",
+    "street",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 292,
+   "size": [
+    6.0,
+    0.15,
+    6.0
+   ],
+   "glb": "models/GR_Road_Straight_Worn_01.glb",
+   "thumb": "thumbs/GR_Road_Straight_Worn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_T_01",
+   "name": "Road, T junction",
+   "type": "street/roads/road",
+   "tags": [
+    "intersection",
+    "junction",
+    "modular",
+    "new",
+    "road",
+    "sidewalk",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 844,
+   "size": [
+    12.0,
+    0.3,
+    9.0
+   ],
+   "glb": "models/GR_Road_T_01.glb",
+   "thumb": "thumbs/GR_Road_T_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_01",
+   "name": "Sidewalk",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "curb",
+    "kerb",
+    "modular",
+    "new",
+    "pavement",
+    "sidewalk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 116,
+   "size": [
+    1.5,
+    0.3,
+    3.0
+   ],
+   "glb": "models/GR_Sidewalk_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Drain_01",
+   "name": "Sidewalk with storm inlet",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "curb",
+    "drain",
+    "inlet",
+    "modular",
+    "new",
+    "sewer",
+    "sidewalk",
+    "storm"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    1.5,
+    0.98,
+    3.0
+   ],
+   "glb": "models/GR_Sidewalk_Drain_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Drain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Chamber",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Shadow",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Driveway_01",
+   "name": "Sidewalk with driveway apron",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "apron",
+    "curb",
+    "driveway",
+    "modular",
+    "new",
+    "sidewalk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    1.5,
+    0.3,
+    6.0
+   ],
+   "glb": "models/GR_Sidewalk_Driveway_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Driveway_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Inner_01",
+   "name": "Sidewalk, inner corner",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "corner",
+    "curb",
+    "curve",
+    "modular",
+    "new",
+    "sidewalk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 416,
+   "size": [
+    3.0,
+    0.3,
+    3.0
+   ],
+   "glb": "models/GR_Sidewalk_Inner_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Inner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Outer_01",
+   "name": "Sidewalk, outer corner",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "corner",
+    "curb",
+    "curve",
+    "modular",
+    "new",
+    "sidewalk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 736,
+   "size": [
+    10.5,
+    0.3,
+    10.5
+   ],
+   "glb": "models/GR_Sidewalk_Outer_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Outer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_RailCrossing_01",
+   "name": "Sidewalk with railroad crossing",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "crossing",
+    "level",
+    "modular",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "sidewalk",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1884,
+   "size": [
+    1.5,
+    0.3,
+    6.0
+   ],
+   "glb": "models/GR_Sidewalk_RailCrossing_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_RailCrossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Panels",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Warning studs",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Ramp_01",
+   "name": "Sidewalk with curb ramp",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "curb",
+    "dropped",
+    "modular",
+    "new",
+    "ramp",
+    "sidewalk",
+    "wheelchair"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 852,
+   "size": [
+    1.5,
+    0.3,
+    3.0
+   ],
+   "glb": "models/GR_Sidewalk_Ramp_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Ramp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Warning studs",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
    "id": "GR_Sign_DoNotEnter_01",
    "name": "Do not enter sign",
    "type": "street/signs/do-not-enter",
@@ -51421,7 +57273,7 @@
   },
   {
    "id": "GR_RailCrossing_01",
-   "name": "Railway crossing signal",
+   "name": "Railroad crossing signal",
    "type": "street/signs/rail-crossing",
    "tags": [
     "bell",
@@ -51432,6 +57284,7 @@
     "lamps",
     "new",
     "rail",
+    "railroad",
     "railway",
     "silver-post",
     "white"
@@ -52500,7 +58353,7 @@
    "tags": [
     "can",
     "farm",
-    "galvanised",
+    "galvanized",
     "garden",
     "new",
     "watering"
@@ -55551,7 +61404,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 228,
+   "triangles": 216,
    "size": [
     2.01,
     1.9,
@@ -55564,29 +61417,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien dark",
+     "part": "Bed boards",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Fabric blue",
-     "swatch": 63,
-     "hex": "#56708F"
+     "part": "Top blanket and pillows",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     },
     {
-     "part": "Fabric grey",
-     "swatch": 65,
-     "hex": "#8A8D91"
-    },
-    {
-     "part": "Fabric red",
-     "swatch": 64,
-     "hex": "#9A3A38"
+     "part": "Bottom blanket",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     }
    ]
   },
@@ -55606,10 +61454,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 440,
+   "triangles": 592,
    "size": [
     1.3,
-    2.806,
+    2.8,
     0.375
    ],
    "glb": "models/GV_ShipConduit_01.glb",
@@ -55619,19 +61467,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Backboard",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
+     "part": "Outer pipes",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Middle pipe",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     }
    ]
   },
@@ -55652,11 +61500,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1754,
+   "triangles": 1140,
    "size": [
     4.438,
-    1.37,
-    0.982
+    1.365,
+    0.98
    ],
    "glb": "models/GV_ShipConsole_01.glb",
    "thumb": "thumbs/GV_ShipConsole_01.png",
@@ -55665,19 +61513,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Desk top",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
+     "part": "Wings and legs",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Cables and keys",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -55698,7 +61546,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 284,
+   "triangles": 196,
    "size": [
     1.97,
     1.8,
@@ -55711,19 +61559,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Stand and wall panel",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
+     "part": "Bed",
      "swatch": 43,
      "hex": "#A9B5A4"
-    },
-    {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
     }
    ]
   },
@@ -55743,7 +61586,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 192,
+   "triangles": 336,
    "size": [
     2.3,
     1.47,
@@ -55756,29 +61599,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Brown crate",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal dark",
+     "part": "Corner posts",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Straps",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     },
     {
-     "part": "Alien gold",
-     "swatch": 83,
-     "hex": "#C9A94A"
+     "part": "Grey crate",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     },
     {
-     "part": "Rust",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "part": "Blue crate",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     }
    ]
   },
@@ -55799,7 +61642,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 432,
    "size": [
     1.5,
     0.94,
@@ -55812,29 +61655,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pallet",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Truck blue",
+     "part": "Hoops",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Blue drum",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Paint yellow",
+     "part": "Red drum",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Yellow drum",
      "swatch": 42,
      "hex": "#E0B83A"
-    },
-    {
-     "part": "Alien gold",
-     "swatch": 83,
-     "hex": "#C9A94A"
-    },
-    {
-     "part": "Rust",
-     "swatch": 4,
-     "hex": "#9A5A3A"
     }
    ]
   },
@@ -55855,35 +61698,36 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 336,
    "size": [
     1.46,
     1.63,
-    1.43
+    1.4
    ],
    "glb": "models/GV_ShipHelm_01.glb",
    "thumb": "thumbs/GV_ShipHelm_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/GV_ShipHelm_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Frame and base",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Console and sides",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     },
     {
-     "part": "Screen",
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Display",
      "swatch": 61,
      "hex": "#1E2A33"
     }
@@ -55906,7 +61750,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 244,
+   "triangles": 396,
    "size": [
     1.48,
     1.86,
@@ -55919,17 +61763,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Table",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Table rim",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -55954,7 +61793,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 866,
+   "triangles": 432,
    "size": [
     2.04,
     1.8,
@@ -55967,24 +61806,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien dark",
+     "part": "Front panel and collars",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Green specimens",
+     "swatch": 82,
+     "hex": "#7FD36B"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Violet specimen",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     }
    ]
   },
@@ -56003,11 +61842,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 372,
+   "triangles": 216,
    "size": [
     2.16,
     2.1,
-    0.662
+    0.663
    ],
    "glb": "models/GV_ShipLockers_01.glb",
    "thumb": "thumbs/GV_ShipLockers_01.png",
@@ -56016,19 +61855,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Top and plinth",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Door panels",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     }
    ]
   },
@@ -56048,7 +61887,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 296,
+   "triangles": 328,
    "size": [
     1.6,
     1.35,
@@ -56059,26 +61898,22 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/GV_ShipMess_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Table tops",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Legs",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Fabric brown",
-     "swatch": 58,
-     "hex": "#7A5A44"
+     "part": "Seats",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     }
    ]
   },
@@ -56099,7 +61934,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 204,
+   "triangles": 428,
    "size": [
     1.94,
     2.1,
@@ -56112,24 +61947,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Screen surround",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Screen",
-     "swatch": 61,
-     "hex": "#1E2A33"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Stand",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Display",
+     "swatch": 61,
+     "hex": "#1E2A33"
     }
    ]
   },
@@ -56150,9 +61980,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 288,
+   "triangles": 296,
    "size": [
-    0.831,
+    0.832,
     2.23,
     0.956
    ],
@@ -56163,17 +61993,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Side cover",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
+     "part": "End caps",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
+     "part": "Side rail",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -56194,7 +62024,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 268,
+   "triangles": 896,
    "size": [
     0.776,
     1.735,
@@ -56207,19 +62037,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Base and tray",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
+     "part": "Post",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Dish",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Radar face",
+     "swatch": 61,
+     "hex": "#1E2A33"
     }
    ]
   },
@@ -56239,7 +62074,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 708,
+   "triangles": 540,
    "size": [
     1.2,
     1.6,
@@ -56252,17 +62087,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien dark",
+     "part": "Shelves",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
+     "part": "Tube caps",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -56285,11 +62120,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1596,
+   "triangles": 807,
    "size": [
     1.31,
     1.081,
-    0.706
+    0.699
    ],
    "glb": "models/GV_ShipTerminalBank_01.glb",
    "thumb": "thumbs/GV_ShipTerminalBank_01.png",
@@ -56298,24 +62133,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Housing",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Side posts and ledge",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien green",
-     "swatch": 82,
-     "hex": "#7FD36B"
+     "part": "Base and markings",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -56337,11 +62167,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1840,
+   "triangles": 494,
    "size": [
     1.31,
     1.081,
-    0.785
+    0.796
    ],
    "glb": "models/GV_ShipTerminalLaunch_01.glb",
    "thumb": "thumbs/GV_ShipTerminalLaunch_01.png",
@@ -56350,24 +62180,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Housing",
      "swatch": 5,
      "hex": "#8E2F2A"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Side posts and ledge",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Label red",
-     "swatch": 102,
-     "hex": "#C0392B"
+     "part": "Base and markings",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -56387,7 +62212,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 516,
+   "triangles": 320,
    "size": [
     1.5,
     2.0,
@@ -56400,29 +62225,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Backboard",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Hand tools",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Bench top",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     },
     {
-     "part": "Alien gold",
-     "swatch": 83,
-     "hex": "#C9A94A"
+     "part": "Drill",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Cable coil",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     }
    ]
   },
@@ -56443,33 +62268,70 @@
     "ufo"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 552,
+   "interactive": true,
+   "triangles": 4523,
    "size": [
-    6.74,
-    3.64,
-    7.17
+    7.128,
+    3.626,
+    7.13
    ],
    "glb": "models/SH_AbductionUfo_01.glb",
    "thumb": "thumbs/SH_AbductionUfo_01.png",
-   "parts": {},
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.2,
+      1.1,
+      -1.455
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.39,
+      3.1
+     ],
+     "limit": 101.245,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_AbductionUfo_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
+     "part": "Trim and claws",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Belly",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -56487,33 +62349,55 @@
     "ship"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 664,
+   "interactive": true,
+   "triangles": 1068,
    "size": [
-    6.758,
-    2.119,
+    6.76,
+    2.05,
     8.35
    ],
    "glb": "models/SH_MIBCraft_01.glb",
    "thumb": "thumbs/SH_MIBCraft_01.png",
-   "parts": {},
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.806,
+      -0.46
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_MIBCraft_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 44,
      "hex": "#15131A"
     },
     {
-     "part": "Metal dark",
+     "part": "Deck and frames",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Engine fittings",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -56532,28 +62416,70 @@
     "ship"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1260,
+   "interactive": true,
+   "triangles": 3430,
    "size": [
-    5.919,
-    4.48,
+    5.6,
+    4.47,
     18.2
    ],
    "glb": "models/SH_Cigar_01.glb",
    "thumb": "thumbs/SH_Cigar_01.png",
-   "parts": {},
+   "parts": {
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.32,
+      -1.6
+     ],
+     "limit": -23.45,
+     "rest": 0.0
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.15,
+      2.9,
+      -3.8
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Cigar_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Collars and hatch",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Decks and ramp treads",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -56577,15 +62503,30 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2614,
+   "triangles": 5239,
    "size": [
-    12.521,
-    7.159,
-    17.068
+    13.597,
+    7.12,
+    17.92
    ],
    "glb": "models/GV_CrashedShip_01.glb",
    "thumb": "thumbs/GV_CrashedShip_01.png",
    "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.305,
+      1.35,
+      0.1
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
     "ShipRamp": {
      "kind": "hinge",
      "axis": [
@@ -56598,8 +62539,8 @@
       0.44,
       5.95
      ],
-     "limit": 85.0,
-     "rest": 85.0
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "clips": [],
@@ -56607,19 +62548,29 @@
    "interactions": "models/GV_CrashedShip_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
+     "part": "Decks and consoles",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
+     "part": "Belly and struts",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -56637,33 +62588,55 @@
     "ship"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 672,
+   "interactive": true,
+   "triangles": 834,
    "size": [
-    5.811,
-    1.35,
+    5.82,
+    1.811,
     7.21
    ],
    "glb": "models/SH_Dart_01.glb",
    "thumb": "thumbs/SH_Dart_01.png",
-   "parts": {},
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.506,
+      -0.86
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Dart_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Fins and canopy frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Engine nozzles",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -56681,38 +62654,70 @@
     "transport"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 772,
+   "interactive": true,
+   "triangles": 3771,
    "size": [
-    8.484,
-    2.85,
-    8.09
+    8.46,
+    2.95,
+    7.98
    ],
    "glb": "models/SH_DropShip_01.glb",
    "thumb": "thumbs/SH_DropShip_01.png",
-   "parts": {},
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.615,
+      1.35,
+      -0.2
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.54,
+      -3.55
+     ],
+     "limit": -106.077,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_DropShip_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Frames and skids",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien dark",
+     "part": "Roof vents",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -56736,30 +62741,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2146,
+   "triangles": 4839,
    "size": [
-    15.842,
-    13.119,
-    17.968
+    16.0,
+    13.41,
+    17.538
    ],
    "glb": "models/GV_ShipEgg_01.glb",
    "thumb": "thumbs/GV_ShipEgg_01.png",
    "parts": {
-    "ShipRamp": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.44,
-      5.95
-     ],
-     "limit": 85.0,
-     "rest": 85.0
-    },
     "ShipLeg_1": {
      "kind": "slide",
      "axis": [
@@ -56768,9 +62758,9 @@
       0
      ],
      "pivot": [
-      4.5,
+      5.2,
       0.0,
-      -4.5
+      -5.2
      ],
      "limit": -1.2,
      "rest": -1.2
@@ -56783,9 +62773,9 @@
       0
      ],
      "pivot": [
-      -4.5,
+      -5.2,
       0.0,
-      -4.5
+      -5.2
      ],
      "limit": -1.2,
      "rest": -1.2
@@ -56798,9 +62788,9 @@
       0
      ],
      "pivot": [
-      -4.5,
+      -5.2,
       0.0,
-      4.5
+      5.2
      ],
      "limit": -1.2,
      "rest": -1.2
@@ -56813,12 +62803,42 @@
       0
      ],
      "pivot": [
-      4.5,
+      5.2,
       0.0,
-      4.5
+      5.2
      ],
      "limit": -1.2,
      "rest": -1.2
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.305,
+      1.35,
+      -2.1
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.44,
+      5.95
+     ],
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "clips": [],
@@ -56826,19 +62846,24 @@
    "interactions": "models/GV_ShipEgg_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 83,
      "hex": "#C9A94A"
     },
     {
-     "part": "Alien dark",
+     "part": "Belly",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien violet",
+     "part": "Ring, cap and legs",
      "swatch": 81,
      "hex": "#6E4FA0"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -56858,38 +62883,60 @@
     "small"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 804,
+   "interactive": true,
+   "triangles": 1436,
    "size": [
-    2.325,
-    2.77,
-    2.408
+    2.407,
+    2.775,
+    2.64
    ],
    "glb": "models/SH_EscapePod_01.glb",
    "thumb": "thumbs/SH_EscapePod_01.png",
-   "parts": {},
+   "parts": {
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.49,
+      1.22
+     ],
+     "limit": 104.945,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_EscapePod_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Hatch frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Paint yellow",
+     "part": "Heat shield",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Stripe",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -56913,30 +62960,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1664,
+   "triangles": 5284,
    "size": [
-    15.1,
-    8.479,
-    20.848
+    15.68,
+    8.99,
+    20.838
    ],
    "glb": "models/GV_ShipFreighter_01.glb",
    "thumb": "thumbs/GV_ShipFreighter_01.png",
    "parts": {
-    "ShipRamp": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.44,
-      5.95
-     ],
-     "limit": 85.0,
-     "rest": 85.0
-    },
     "ShipLeg_1": {
      "kind": "slide",
      "axis": [
@@ -56996,6 +63028,36 @@
      ],
      "limit": -1.5,
      "rest": -1.5
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.98,
+      1.4,
+      -1.95
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.44,
+      5.95
+     ],
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "clips": [],
@@ -57003,24 +63065,111 @@
    "interactions": "models/GV_ShipFreighter_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Concrete",
+     "part": "Hoops and foot pads",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Truck blue",
+     "part": "Legs and pipes",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Trim stripes",
      "swatch": 40,
      "hex": "#2F5F8F"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ]
+  },
+  {
+   "id": "SH_Lander_01",
+   "name": "Lander",
+   "type": "vehicles/ship/lander",
+   "tags": [
+    "alien",
+    "four",
+    "lander",
+    "legs",
+    "new",
+    "sci-fi",
+    "ship",
+    "walk-in"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3388,
+   "size": [
+    9.7,
+    5.024,
+    9.7
+   ],
+   "glb": "models/SH_Lander_01.glb",
+   "thumb": "thumbs/SH_Lander_01.png",
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.03,
+      2.0,
+      -1.5
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.14,
+      2.9
+     ],
+     "limit": 116.006,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SH_Lander_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Legs",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Belly",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -57038,28 +63187,80 @@
     "ship"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 2728,
+   "interactive": true,
+   "triangles": 9720,
    "size": [
     81.0,
     34.0,
-    81.0
+    73.218
    ],
    "glb": "models/SH_Mothership_01.glb",
    "thumb": "thumbs/SH_Mothership_01.png",
-   "parts": {},
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      11.93,
+      3.2,
+      -8.2
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "LockerDoor_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -11.93,
+      3.2,
+      -6.2
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.94,
+      37.0
+     ],
+     "limit": 104.034,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Mothership_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
+     "part": "Pods and tower",
      "swatch": 43,
      "hex": "#A9B5A4"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -57079,11 +63280,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 620,
+   "triangles": 417,
    "size": [
     2.14,
     1.6,
-    1.853
+    1.854
    ],
    "glb": "models/SH_ProbeDrone_01.glb",
    "thumb": "thumbs/SH_ProbeDrone_01.png",
@@ -57092,12 +63293,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
+     "part": "Paddles and lens",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -57119,28 +63320,55 @@
     "violet"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1924,
+   "interactive": true,
+   "triangles": 1820,
    "size": [
-    9.34,
+    9.161,
     5.0,
-    9.48
+    9.161
    ],
    "glb": "models/SH_Scout_01.glb",
    "thumb": "thumbs/SH_Scout_01.png",
-   "parts": {},
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      3.086,
+      -0.71
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Scout_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Belly and frames",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Rim and cockpit",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -57159,28 +63387,70 @@
     "triangle"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 564,
+   "interactive": true,
+   "triangles": 2324,
    "size": [
-    10.446,
-    1.35,
+    10.44,
+    1.881,
     10.11
    ],
    "glb": "models/SH_Triangle_01.glb",
    "thumb": "thumbs/SH_Triangle_01.png",
-   "parts": {},
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.786,
+      -0.86
+     ],
+     "limit": -48.0,
+     "rest": 0.0
+    },
+    "CargoLid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.781,
+      -1.6
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Triangle_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 44,
      "hex": "#15131A"
     },
     {
-     "part": "Metal dark",
+     "part": "Deck",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Engine fittings",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   }

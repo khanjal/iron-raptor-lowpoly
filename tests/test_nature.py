@@ -2,6 +2,7 @@
 solid is closed and right side out, nothing floats loose and the size is the brief's (docs/assets/briefs/nature.md)."""
 import json
 import unittest
+from functools import lru_cache
 from itertools import islice
 
 from tests import glbflicker
@@ -47,8 +48,10 @@ def models():
     return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_")]
 
 
+@lru_cache(maxsize=None)
 def coloured(path):
-    """The triangles of a model (glTF axes) and the palette cell of each: the colour is where a corner sits in the palette texture."""
+    """The triangles of a model (glTF axes) and the palette cell of each: the colour is where a corner sits in the palette texture.
+    Read once a model, for every rule: do not change what it returns."""
     doc, blob = read(path)
     tris, colours = [], []
 
@@ -532,9 +535,11 @@ def floating(boxed):
 
 
 def planted_faults(tris, depth, most, footprint):
-    """What is wrong with a plant that goes into the ground (glTF axes, welded): roots, triangles, footprint, solids."""
+    """What is wrong with a plant that goes into the ground, or a thing that lies on it (glTF axes, welded): roots, triangles,
+    footprint, solids. `depth` is (the least, the most) its lowest point is under the ground."""
     low = min(heights(tris))
-    out = [] if abs(low + depth) <= MOUNT else [f"the roots are at {low:.3f}, not {-depth}"]
+    shallow, deep = depth
+    out = [] if -deep - MOUNT <= low <= MOUNT - shallow else [f"the roots are at {low:.3f}, not {-shallow} to {-deep}"]
     if len(tris) > most:
         out.append(f"{len(tris)} triangles")
     near = [p for tri in tris for p in tri if p[1] < GROUND]
@@ -553,7 +558,7 @@ def grass_faults(tris, depth, most, footprint, height):
     """What is wrong with a grass model made of `tris` (glTF axes)."""
     tris = welded(tris)
     top = max(heights(tris))
-    out = planted_faults(tris, depth, most, footprint)
+    out = planted_faults(tris, (depth, depth), most, footprint)
     if not height[0] * SHORTEST <= top <= height[1] * TALLEST:
         out.append(f"h is {top:.3f}, not {height}")
     return out
@@ -587,7 +592,8 @@ class GrassModels(unittest.TestCase):
 
 # ---- weeds and wildflowers (groups 6 and 7 of the same brief): single plants, clumps and patches, rooted like the grass
 WEEDS, FLOWERS = "nature/weeds/", "nature/flowers/"
-PLANTED = (GRASS, WEEDS, FLOWERS)
+CLUTTER = "nature/clutter/"
+PLANTED = (GRASS, WEEDS, FLOWERS, CLUTTER)
 PLANT_ROOTS = 0.05
 # (width over x and y, height above the ground); None where the brief gives none
 WEED_SIZES = {
@@ -625,15 +631,16 @@ def plant_faults(tris, depth, most, footprint, size):
 
 def weed_rules(name):
     most = next((most for most, names in WEED_MOST.items() if name in names), PLANT_MOST)
-    return PLANT_ROOTS, most, (None, None), WEED_SIZES.get(name, (None, None))
+    return (PLANT_ROOTS, PLANT_ROOTS), most, (None, None), WEED_SIZES.get(name, (None, None))
 
 
 class PlantCase(unittest.TestCase):
-    def assert_sound(self, a, rules):
+    def assert_sound(self, a, rules, hairless=True):
         tris, colours = coloured(ROOT / "site" / a["glb"])
         self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
         self.assertEqual(plant_faults(tris, *rules), [])
-        self.assertEqual(slivers(welded(tris)), [])
+        if hairless:
+            self.assertEqual(slivers(welded(tris)), [])
 
 
 class WeedModels(PlantCase):
@@ -651,12 +658,13 @@ class WeedModels(PlantCase):
 
     def test_the_plant_check_fails(self):
         stem = box((-0.01, -0.05, -0.01), (0.01, 0.3, 0.01))
-        rules = (0.05, 150, (None, None), (None, 0.3))
+        rules = ((0.05, 0.05), 150, (None, None), (None, 0.3))
         self.assertEqual(plant_faults(stem, *rules), [])
         pair = box((0.1, 0.1, 0.0), (0.14, 0.14, 0.04)) + box((0.12, 0.12, 0.02), (0.16, 0.16, 0.06))     # touch only each other
         self.assertTrue(any("stands in the ground" in f for f in plant_faults(stem + pair, *rules)))
-        self.assertTrue(any("h is" in f for f in plant_faults(stem, 0.05, 150, (None, None), (None, 0.5))))
-        self.assertTrue(any("w is" in f for f in plant_faults(stem, 0.05, 150, (None, None), (0.2, None))))
+        self.assertTrue(any("h is" in f for f in plant_faults(stem, *rules[:3], (None, 0.5))))
+        self.assertTrue(any("w is" in f for f in plant_faults(stem, *rules[:3], (0.2, None))))
+        self.assertTrue(any("roots" in f for f in plant_faults(stem, (0.0, 0.02), *rules[1:])))
 
 
 # height of a kind's three forms; (roots, most triangles, size across) of the mixed patches
@@ -670,9 +678,9 @@ def flower_rules(a):
     kind, number = a["type"].removeprefix(FLOWERS), a["id"][-2:]
     if kind == "patch":
         depth, most, across = FLOWER_PATCHES[number]
-        return depth, most, (across, across), (None, None)
+        return (depth, depth), most, (across, across), (None, None)
     clump, single = (800, 350) if kind == "goldenrod" else (600, 220)
-    return PLANT_ROOTS, clump if number == CLUMP else single, (None, None), (None, FLOWER_HEIGHTS[kind])
+    return (PLANT_ROOTS, PLANT_ROOTS), clump if number == CLUMP else single, (None, None), (None, FLOWER_HEIGHTS[kind])
 
 
 class FlowerModels(PlantCase):
@@ -685,6 +693,63 @@ class FlowerModels(PlantCase):
         for a in assets(FLOWERS):
             with self.subTest(a["id"]):
                 self.assert_sound(a, flower_rules(a))
+
+
+# ---- ground clutter (group 8 of the same brief): loose things, earth and moss, climbers and shrubs
+# (the least, the most) a model is below the ground: loose things lie on it, earth and moss have their edges under it,
+# stems go 5 cm down and a bramble's canes 7 to 10
+LYING, EARTH, STEMS, CANES, CLIMBING = (0.0, 0.035), (0.02, 0.05), (0.05, 0.05), (0.07, 0.1), (0.05, 0.08)
+# (below the ground, most triangles, width over x and y, height above the ground); None where the brief gives none.
+# The heather's 0.22 is its cushion, not the spikes over it, so its height is not measured
+CLUTTER_RULES = {
+    "LeafLitter_01": (LYING, 800, 0.5, None), "LeafLitter_02": (LYING, 800, 1.0, None), "LeafLitter_03": (LYING, 800, 0.6, None),
+    "Twigs_01": (LYING, 300, 0.5, None), "Twigs_02": (LYING, 800, 0.9, None),
+    "Gravel_01": (LYING, 800, 0.5, None), "Gravel_02": (LYING, 800, 1.0, None),
+    "PineNeedles_01": (LYING, 800, 0.5, None), "PineNeedles_02": (LYING, 1000, 1.0, None),
+    "SmallFern_01": (STEMS, 300, 0.35, None), "SmallFern_02": (STEMS, 300, 0.35, None), "SmallFern_03": (STEMS, 300, 0.35, None),
+    "Moss_01": (EARTH, 800, 0.3, None), "Moss_02": (EARTH, 800, 0.6, None), "Moss_03": (EARTH, 1000, 1.0, None),
+    "Ivy_01": (STEMS, 800, 0.8, None), "Ivy_02": (CLIMBING, 1200, 1.0, 1.2), "Ivy_03": (CLIMBING, 1200, None, 1.1),
+    "Ivy_04": (CLIMBING, 1200, None, None),
+    "Bramble_01": (CANES, 800, 0.6, None), "Bramble_02": (CANES, 1200, 1.2, None), "Bramble_03": (CANES, 1500, 2.0, None),
+    "LowShrub_01": (EARTH, 750, 0.6, None), "LowShrub_02": (STEMS, 600, 0.9, 0.25), "LowShrub_03": (STEMS, 900, 0.75, 0.5),
+    "LowShrub_04": (STEMS, 600, None, 0.5),
+    "DirtPatch_01": (EARTH, 800, 0.6, None), "DirtPatch_02": (EARTH, 800, 1.2, None), "DirtPatch_03": (EARTH, 1200, 2.0, None),
+    "WornPath_01": (EARTH, 1200, 2.0, None), "WornPath_02": (EARTH, 1200, None, None), "WornPath_03": (EARTH, 1200, None, None),
+}
+# a few needle-thin triangles lie flat within these surfaces (a sheet of shaded leaves, a heap of earth): no hair sticks out
+FLAT_SLIVERS = ("Moss_01", "Ivy_04", "DirtPatch_03")
+# where each path piece joins another: (axis, coordinate) in glTF axes, the bend's second side being Blender's +y
+JOINTS = {"WornPath_01": ((0, -1.0), (0, 1.0)), "WornPath_02": ((0, -1.0), (2, -1.0)), "WornPath_03": ((0, -1.0),)}
+
+
+def joint(tris, axis, at):
+    """The cross section of a path piece on the plane where it joins: its points as (across, height)."""
+    across = 2 - axis
+    return sorted({(round(p[across], 3), round(p[1], 3)) for tri in tris for p in tri if abs(p[axis] - at) < 1e-4})
+
+
+class ClutterModels(PlantCase):
+    def test_every_piece_is_there(self):
+        self.assertEqual(sorted(a["id"][3:] for a in assets(CLUTTER)), sorted(CLUTTER_RULES))
+
+    def test_clutter_is_sound(self):
+        for a in assets(CLUTTER):
+            with self.subTest(a["id"]):
+                name = a["id"][3:]
+                depth, most, width, height = CLUTTER_RULES[name]
+                self.assert_sound(a, (depth, most, (None, None), (width, height)), name not in FLAT_SLIVERS)
+
+    def test_the_path_pieces_join(self):
+        ends = [joint(coloured(ROOT / "site" / "models" / f"NT_{name}.glb")[0], *side)
+                for name, sides in JOINTS.items() for side in sides]
+        self.assertGreaterEqual(len(ends[0]), 7)
+        for end in ends[1:]:
+            self.assertEqual(end, ends[0])
+
+    def test_a_joint_that_differs_shows(self):
+        piece = box((-1.0, -0.05, -0.36), (1.0, 0.02, 0.36))
+        self.assertEqual(joint(piece, 0, -1.0), joint(piece, 0, 1.0))
+        self.assertNotEqual(joint(piece, 0, -1.0), joint(box((-1.0, -0.05, -0.3), (1.0, 0.02, 0.3)), 0, -1.0))
 
 
 if __name__ == "__main__":

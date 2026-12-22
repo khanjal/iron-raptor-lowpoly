@@ -4,6 +4,7 @@ The models are read from the exported GLBs with the readers of the furniture tes
 """
 import json
 import unittest
+from math import cos, radians, sin
 
 from tests.test_furniture_hinges import DRAWER_KEPT, ROOT, SAMPLES, drawer_kept, near, triangles
 
@@ -12,6 +13,19 @@ REACH = 0.005       # m: from the hinge line to the body and to the part
 TYPES = ("containers/", "street/")
 # Hung pieces: their origin is where they are held (the signal's on its span wire), so they are below it, not on the floor.
 HUNG = ("GR_TrafficLight_Hanging_01",)
+# Road pieces have their origin at road level, so their slabs, shaft and chamber are below it: the lowest point of each.
+_SLABS = ("Road_Straight", "Road_Straight_Worn", "Road_Crosswalk", "Road_Corner", "Road_T", "Road_Crossroads", "Road_RailCrossing",
+          "Sidewalk", "Sidewalk_Ramp", "Sidewalk_Driveway", "Sidewalk_RailCrossing", "Sidewalk_Inner", "Sidewalk_Outer", "Drive_Gravel")
+SUNK = {**{f"GR_{name}_01": -0.15 for name in _SLABS}, "GR_Road_Manhole_01": -1.6, "GR_Sidewalk_Drain_01": -0.83}
+
+# Fence and rail panels that repeat along X, and the pitch their scripts state.
+PITCHES = {"GR_Fence_Picket_01": 2.4, "GR_Fence_Privacy_01": 2.4, "GR_Fence_ChainLink_01": 3.0, "GR_GuardRail_01": 3.8}
+PICKET_GATE = "GR_Fence_Picket_Gate_01"
+CHAIN_GATE = "GR_Fence_ChainLink_Gate_01"
+GATES = (PICKET_GATE, CHAIN_GATE)
+RIDERS = {PICKET_GATE: {"Latch": "Gate"}}         # parts that ride on another part, and which
+TURNSTILE = "GR_Turnstile_01"
+GATE, ROTOR = "Gate", "Rotor"
 
 FLAPS = ("FlapLeft", "FlapRight", "FlapFront", "FlapBack")
 # The moving parts the brief names.
@@ -28,6 +42,11 @@ PARTS = {
     "GC_RecyclingBin_01": ("Lid",),
     "GC_ShippingContainer_01": ("DoorLeft", "DoorRight"),
     "GR_CollectionBox_01": ("Hopper", "CollectionDoor"),
+    PICKET_GATE: (GATE, "Latch"),
+    CHAIN_GATE: (GATE,),
+    TURNSTILE: (ROTOR,),
+    "GR_Road_Manhole_01": ("Cover",),
+    "GR_RailGate_01": ("Arm",),
 }
 
 
@@ -43,6 +62,20 @@ def mesh_of(asset):
 def moving(kind):
     """(asset, role, part) for every moving part of one kind."""
     return [(a, role, part) for a in pieces().values() for role, part in a.get("parts", {}).items() if part["kind"] == kind]
+
+
+def turned(point, part, degrees):
+    """A point of a moving part turned about the part's axis through its pivot."""
+    rel = [a - b for a, b in zip(point, part["pivot"])]
+    u = part["axis"]
+    c, s = cos(radians(degrees)), sin(radians(degrees))
+    along = sum(a * b for a, b in zip(rel, u))
+    cross = (u[1] * rel[2] - u[2] * rel[1], u[2] * rel[0] - u[0] * rel[2], u[0] * rel[1] - u[1] * rel[0])
+    return tuple(part["pivot"][k] + rel[k] * c + cross[k] * s + u[k] * along * (1 - c) for k in range(3))
+
+
+def corners(tris):
+    return [c for tri in tris for c in tri]
 
 
 def closest_on_line(tris, part_tris, part):
@@ -65,7 +98,7 @@ class ContainersAndStreet(unittest.TestCase):
                 continue
             with self.subTest(model=asset["id"]):
                 lowest = min(c[1] for tris in mesh_of(asset).values() for tri in tris for c in tri)
-                self.assertAlmostEqual(lowest, 0.0, delta=FLOOR)
+                self.assertAlmostEqual(lowest, SUNK.get(asset["id"], 0.0), delta=FLOOR)
 
     def test_the_parts_the_brief_names_exist(self):
         found = pieces()
@@ -81,7 +114,8 @@ class ContainersAndStreet(unittest.TestCase):
         for asset, role, part in moving("hinge"):
             with self.subTest(model=asset["id"], part=role):
                 mesh = mesh_of(asset)
-                self.assertLessEqual(closest_on_line(mesh[""], mesh[role], part), REACH, "the body misses the hinge line")
+                carrier = RIDERS.get(asset["id"], {}).get(role, "")
+                self.assertLessEqual(closest_on_line(mesh[carrier], mesh[role], part), REACH, "what carries it misses the hinge line")
                 self.assertLessEqual(closest_on_line(mesh[role], mesh[role], part), REACH, "the part misses the hinge line")
 
     def test_a_boxs_short_flaps_wait_for_the_long_ones(self):
@@ -97,6 +131,42 @@ class ContainersAndStreet(unittest.TestCase):
             with self.subTest(model=asset["id"], part=role):
                 mesh = mesh_of(asset)
                 self.assertGreaterEqual(drawer_kept(mesh[""], mesh[role], part["limit"]), DRAWER_KEPT)
+
+    def test_panels_are_as_long_as_their_pitch(self):
+        found = pieces()
+        for model, pitch in PITCHES.items():
+            with self.subTest(model=model):
+                xs = [c[0] for tris in mesh_of(found[model]).values() for c in corners(tris)]
+                self.assertAlmostEqual(min(xs), -pitch / 2, delta=FLOOR)
+                self.assertAlmostEqual(max(xs), pitch / 2, delta=FLOOR)
+
+    def test_gates_swing_to_the_front_between_their_posts(self):
+        found = pieces()
+        for model in GATES:
+            with self.subTest(model=model):
+                part = found[model]["parts"][GATE]
+                shut = corners(mesh_of(found[model])[GATE])
+                lo, hi = min(c[0] for c in shut), max(c[0] for c in shut)
+                for step in range(1, 11):
+                    swung = [turned(c, part, part["limit"] * step / 10) for c in shut]
+                    self.assertGreaterEqual(min(c[0] for c in swung), lo - REACH, "back over the hinge post")
+                    self.assertLessEqual(max(c[0] for c in swung), hi + REACH, "into the latch post")
+                    self.assertGreater(max(c[2] for c in swung), max(c[2] for c in shut), "not toward the front")
+
+    def test_the_rotor_bars_the_passage_and_clears_the_cabinet_all_the_way_round(self):
+        asset = pieces()[TURNSTILE]
+        part, mesh = asset["parts"][ROTOR], mesh_of(asset)
+        body = corners(mesh[""])
+        side = max(c[0] for c in body if c[1] < 0.69)
+        overhang = min(c[1] for c in body if c[0] > 0.12)
+        arms = [c for c in corners(mesh[ROTOR]) if sum((a - b) ** 2 for a, b in zip(c, part["pivot"])) > 0.1 ** 2]
+        reach = max(arms, key=lambda c: c[0])
+        self.assertAlmostEqual(reach[1], part["pivot"][1], delta=0.02, msg="no arm lies level across the passage")
+        for angle in range(0, 360, 5):
+            swung = [turned(c, part, angle) for c in arms]
+            self.assertGreater(min(c[0] for c in swung), side, f"an arm is in the cabinet at {angle}")
+            self.assertLess(max(c[1] for c in swung), overhang, f"an arm hits the cabinet's top at {angle}")
+            self.assertGreater(min(c[1] for c in swung), 0.1, f"an arm hits the floor at {angle}")
 
 
 if __name__ == "__main__":

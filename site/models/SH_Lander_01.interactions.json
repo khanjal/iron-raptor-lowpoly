@@ -1,0 +1,96 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SH_Lander_01",
+ "space": "blender",
+ "parts": {
+  "LockerDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.03,
+    1.5,
+    2.0
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  },
+  "ShipRamp": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -2.9,
+    1.14
+   ],
+   "limit": 116.006,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Seat_1": {
+   "position": [
+    1.0,
+    -0.56,
+    1.68
+   ],
+   "size": [
+    0.52,
+    0.42,
+    0.0
+   ],
+   "part": null
+  },
+  "Seat_2": {
+   "position": [
+    -1.0,
+    -0.56,
+    1.68
+   ],
+   "size": [
+    0.52,
+    0.42,
+    0.0
+   ],
+   "part": null
+  },
+  "Cargo_1": {
+   "position": [
+    1.28,
+    1.15,
+    1.24
+   ],
+   "size": [
+    0.46,
+    0.62,
+    0.73
+   ],
+   "part": null
+  },
+  "Cargo_2": {
+   "position": [
+    1.28,
+    1.15,
+    2.0
+   ],
+   "size": [
+    0.46,
+    0.62,
+    0.73
+   ],
+   "part": null
+  },
+  "Cargo_3": {
+   "position": [
+    0.0,
+    0.9,
+    1.2
+   ],
+   "size": [
+    1.0,
+    0.9,
+    1.9
+   ],
+   "part": null
+  }
+ }
+}
