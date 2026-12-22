@@ -16,8 +16,6 @@ HUES = {"red", "orange", "yellow", "green", "blue", "purple", "violet", "pink", 
         "silver", "cream", "olive", "teal", "rose", "dark", "pale", "light"}
 MATERIALS = {"wood", "wooden", "glass", "cork", "wire", "metal", "plastic"}
 BRITISH = {"centre", "centred", "grey", "colour", "coloured", "mould", "moult", "fibre", "armour"}
-# part A's models keep their old names on this branch until it is merged; remove this list at the merge
-PART_A_NAMES = {"GN_Flounder_01", "GN_MorayEel_01", "GN_Tuna_01", "GN_SeaLion_01"}
 # models of the first sea group, not changed here: clownfish "White bands", trout "Red spots" and orca "Black" name a hue, blue tang "Dark mark and
 # fin edges" is too long
 FIRST_GROUP_NAMES = {"GN_Clownfish_01", "GN_Trout_01", "GN_Orca_01", "GN_BlueTang_01"}
@@ -84,7 +82,7 @@ class SeaPaints(unittest.TestCase):
     def test_parts_are_named_after_things(self):
         labels = {name.replace("_", " ") for name, _ in paints.palette_entries()}
         for a in self.rows:
-            if a["id"] in PART_A_NAMES | FIRST_GROUP_NAMES:
+            if a["id"] in FIRST_GROUP_NAMES:
                 continue
             names = [part["part"] for part in a["paintable"]]
             with self.subTest(a["id"]):

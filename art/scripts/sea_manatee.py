@@ -12,14 +12,16 @@ N = 16
 HIDE, PALE, CREASE, NAIL = "rock", "fur_grey", "grey_cat", "horn_cream"
 NOSTRIL = "metal_dark"
 PADDLE_ARM = "Flipper_"              # the flippers' bones, followed by L or R and the joint
-# the two halves of the split upper lip, hanging past the lower jaw: the left one's middle and (half width, half depth, half height)
-LIP_AT, LIP_SIZE = (.026, -.484, -.090), (.028, .030, .040)
-# the bristles, as dots on a lip pad: (x from its middle, z from its middle)
-DOTS = ((-.015, .006), (.003, .018), (.017, .004), (-.012, -.016), (.008, -.020), (.019, -.010))
+# the two halves of the split upper lip are swellings of the snout's own rings: per front station (how far forward, how much drawn out)
+SWELL = ((.006, 1.10), (.009, 1.16), (.003, 1.10))
+CLEFT = .006                         # how far the middle of the lip is set back between them
+LIP_BANDS, UNDER = range(4, 7), (7, 8)        # the flank faces of a ring that swell, and the two ring corners either side of the cleft
+# the bristles, as dots on a lip: (x, z)
+DOTS = ((.022, -.072), (.040, -.082), (.024, -.094), (.038, -.100), (.050, -.092))
 # a nostril seen from above, a crescent: (x, s)
 CRESCENT = ((.010, .014), (.015, .021), (.023, .023), (.030, .019))
 # the body: a drooping square snout, a thick neck, a fat trunk and a narrow tail stock
-MANATEE = ((0, -.050, -.102, .046), (.022, -.030, -.112, .060), (.060, .006, -.098, .060), (.105, .046, -.086, .066), (.160, .068, -.088, .084),
+MANATEE = ((0, -.064, -.096, .024), (.009, -.052, -.108, .044), (.024, -.033, -.114, .058), (.060, .006, -.098, .060), (.105, .046, -.086, .066), (.160, .068, -.088, .084),
            (.230, .086, -.104, .104), (.330, .112, -.124, .130), (.450, .124, -.132, .142), (.570, .108, -.120, .128), (.670, .080, -.092, .098),
            (.750, .048, -.058, .062), (.810, .022, -.034, .038), (.850, .006, -.018, .012))
 # the tail: one round flat paddle: (s, top, bottom, half width)
@@ -38,7 +40,7 @@ def _coat(s, band):
 
 def _table():
     table = S.stations(MANATEE, 2.3)
-    for st in table[:3]:
+    for st in table[:4]:
         st.p = st.low = 3.6
     table = S.refine(table, [at + side * CREASE_HALF for at in CREASES for side in (-1, 1)] + [.085, .39, .51])
     for st in table:
@@ -54,17 +56,35 @@ def _face(sea, head):
         C.top_line(body, [(p.x, p.y) for p in crescent], .0065 * sea.length, NOSTRIL)
     lip = [sea.pt(0, s, z) for s, z in ((.040, -.085), (.056, -.080), (.074, -.073))]
     S.line(body, [(p.y, p.z) for p in lip], .007 * sea.length, NOSTRIL)
-    _lips(sea, head)
+    _bristles(sea)
     S.eyes(sea, S.BODY, .100, .002, .0100, S.BLACK, S.BLACK, head)
 
 
-def _lips(sea, head):
-    """Two pads drooping over the lower jaw with a cleft between them, the short bristles only dots in their skin."""
-    pad = C.puff(sea, "lip", LIP_AT, LIP_SIZE, PALE)
-    x, y, z = LIP_AT
-    for across, up in DOTS:
-        C.dot(sea, pad, (x + across, y - .5, z + up), (0, 1, 0), .3, CREASE)
-    C.both(sea, pad, head)
+def _lips(sea, table):
+    """The split upper lip: the lower sides of the front rings swell a little forward and out, the middle of the lip stays back."""
+    body = sea.shell(S.BODY)
+    place = {tuple(round(c, 5) for c in p): i for i, p in enumerate(body.verts)}
+    for st, (forward, out) in zip(table, SWELL):
+        points = S.ring(sea, st, N)
+        axis = sea.pt(0, st.s, st.axis)
+        for j, p in enumerate(points):
+            here = place[tuple(round(c, 5) for c in p)]
+            if j in UNDER:
+                body.verts[here] = p + S.V((0, CLEFT * sea.length, 0))
+            elif (j if j < N // 2 else N - 1 - j) in LIP_BANDS:
+                body.verts[here] = S.V((p.x * out, p.y - forward * sea.length, axis.z + (p.z - axis.z) * out))
+
+
+def _bristles(sea):
+    """Short bristles, only dots in the skin of the lips."""
+    body = sea.shell(S.BODY)
+    taken = set()
+    for x, z in DOTS:
+        for side in (1, -1):
+            found = S.hit(body, sea.pt(side * x, -.5, z), S.Y)
+            if found and found[2] not in taken:
+                taken.add(found[2])
+                S.inset(body, found[2], .42, CREASE)
 
 
 def _flipper(sea):
@@ -111,6 +131,7 @@ def manatee(ident):
     spine = sea_rig.Spine(sea, SPINE_AT, lambda s: -.006)
     head = sea_rig.rigid(spine.names[0])
     sea.add(S.body(sea, table, _coat, N, cap=PALE), spine.skin)
+    _lips(sea, table)
     _face(sea, head)
     sea.add(S.body(sea, S.stations(PADDLE, 2.0), lambda s, band: PALE if band >= 6 else HIDE, N, name="tail", kind=S.FIN, on=S.BODY, cap=HIDE),
             spine.skin)

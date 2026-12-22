@@ -277,7 +277,8 @@ _CREAM = K_CREAM
 _GOLDEN = K_GOLDEN
 _MOTTLES = "Mottles"
 _FRINGE = "Fringe and tail"
-_DARK_FIN = "Fin and dark mottles"
+_DARK_FIN = "Fin and mottles"
+_SPECKLES, _FLECKS = "Speckles", "Flecks"
 _RINGS = "Rings and crown"
 _DARK_HEX = "#4A3322"
 _FISH = "animals/fish/"
@@ -292,8 +293,8 @@ def _row(name, kind, tags):
 
 _NEW = {                             # key -> (id, asset row, paints)
     "tuna": ("GN_Tuna_01", _row("Bluefin tuna", _FISH + "tuna", "blue silver big"), _paint(
-        "Bluefin", {_BACK: "navy", _SIDES: "metal_galv", _BELLY: _PORCELAIN, "Finlets": "banana_yellow", "Dark fins": K_ALIEN_DARK},
-        {"Yellowfin": {_BACK: "#23516B", "Finlets": "#F2D028", "Dark fins": "#C9A43A"}})),
+        "Bluefin", {_BACK: "navy", _SIDES: "metal_galv", _BELLY: _PORCELAIN, "Finlets": "banana_yellow", _FINS: K_ALIEN_DARK},
+        {"Yellowfin": {_BACK: "#23516B", "Finlets": "#F2D028", _FINS: "#C9A43A"}})),
     "swordfish": ("GN_Swordfish_01", _row("Swordfish", _FISH + "swordfish", "blue big bill"), _paint(
         K_DARK, {_BACK: K_ALIEN_DARK, _SIDES: "metal_galv", _BELLY: _PORCELAIN, "Eye rings": K_TILE_BLUE},
         {K_BLUE: {_BACK: K_HEX_2B4C78}, "Bronze": {_BACK: "#5A4630", _SIDES: "#B0A084"}})),
@@ -304,7 +305,7 @@ _NEW = {                             # key -> (id, asset row, paints)
         K_ORANGE, {_SIDES: K_FOOD_ORANGE, _BACK: "orange_cat", _BELLY: _CREAM, _TIPS: K_EGG_WHITE, _BLOTCH: "basket_orange"},
         {"White-red": {_SIDES: "#EDEBE2", _BACK: K_HEX_C8302A, _BLOTCH: K_HEX_C8302A, _BELLY: K_HEX_F7F5EC},
          "Black moor": {_SIDES: "#2A2628", _BACK: "#1B1B1E", _BLOTCH: "#3A3438", _BELLY: "#3E383A", _TIPS: "#4A4448"},
-         "Calico": {_SIDES: "#E8E4DA", _BACK: "#E08A3C", _BLOTCH: "#2B2626", _BELLY: "#B9C2C4"}})),
+         "Calico": {_SIDES: "#E89245", _BACK: "#5A6A85", _BLOTCH: "#26242A", _BELLY: "#EDEBE2"}})),
     "pufferfish": ("GN_Pufferfish_01", _row("Pufferfish", _PUFFER_TYPE, "reef tropical spotted puffer"), _paint(
         _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS: _BROWN_COAT, _TIPS: K_FABRIC_BROWN, _FINS: _GOLDEN},
         {K_OLIVE: {_SKIN: K_HEX_8FA04A, _SPOTS: "#3F4A24"}, _GREY: {_SKIN: "#9EA3A6", _SPOTS: K_HEX_33383C}})),
@@ -312,13 +313,13 @@ _NEW = {                             # key -> (id, asset row, paints)
         _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS: _BROWN_COAT, "Spines": _CREAM, _FINS: _GOLDEN},
         {K_OLIVE: {_SKIN: K_HEX_8FA04A, _SPOTS: "#3F4A24"}, _GREY: {_SKIN: "#9EA3A6", _SPOTS: K_HEX_33383C}})),
     "flounder": ("GN_Flounder_01", _row("Flounder", _FISH + "flounder", "flatfish bottom brown spotted"), _paint(
-        _SANDY, {_SKIN: K_TAN, _MOTTLES: "dirt", _FRINGE: K_FABRIC_BROWN, K_UNDERSIDE: _PORCELAIN, "Dark spots": K_DARK_BROWN},
+        _SANDY, {_SKIN: K_TAN, _MOTTLES: "dirt", _FRINGE: K_FABRIC_BROWN, K_UNDERSIDE: _PORCELAIN, _SPOTS: K_DARK_BROWN},
         {K_DARK: {_SKIN: "#6E5A40", _MOTTLES: "#4A3A28", _FRINGE: "#3A2E20"},
          _GREY: {_SKIN: "#9A9A8C", _MOTTLES: "#6E6E64", _FRINGE: "#55564E"}})),
     "moray": ("GN_MorayEel_01", _row("Moray eel", _FISH + "moray-eel", "eel reef green teeth"), _paint(
-        K_GREEN, {_SKIN: K_MOULD, _BELLY: "banana_green", _DARK_FIN: K_LEAF_DARK, "Pale mottles": _STRAW, "Yellow mottles": K_PAINT_YELLOW},
+        K_GREEN, {_SKIN: K_MOULD, _BELLY: "banana_green", _DARK_FIN: K_LEAF_DARK, _SPECKLES: _STRAW, _FLECKS: K_PAINT_YELLOW},
         {_BROWN: {_SKIN: "#7A5A44", _BELLY: "#A08060", _DARK_FIN: _DARK_HEX},
-         K_YELLOW: {_SKIN: "#D9B240", _BELLY: "#E8D48A", _DARK_FIN: "#8A6A20", "Pale mottles": _DARK_HEX, "Yellow mottles": _DARK_HEX}})),
+         K_YELLOW: {_SKIN: "#D9B240", _BELLY: "#E8D48A", _DARK_FIN: "#8A6A20", _SPECKLES: _DARK_HEX, _FLECKS: _DARK_HEX}})),
     "seahorse": ("GN_Seahorse_01", _row("Seahorse", _FISH + "seahorse", "reef tropical yellow small"), _paint(
         K_YELLOW, {_SKIN: K_PAINT_YELLOW, _RINGS: _GOLDEN, _BELLY: _CREAM, _FINS: K_HORN_CREAM},
         {K_ORANGE: {_SKIN: "#E8782A", _RINGS: "#C25A1A", _BELLY: "#F2C088"},
@@ -334,7 +335,7 @@ PAINTS_SEA.update({row[0]: row[2] for row in _NEW.values()})
 # ===== Group 5, the large mammals (art/scripts/sea_whales.py, sea_pinnipeds.py, sea_manatee.py) =================================
 _SEA_TYPE = "animals/sea/"
 _BLUE, _COAT, _HIDE, _FLIPPERS = K_BLUE, K_COAT, "Hide", "Flippers"
-_LION_PALE, _PAD, _ROUGH, _CREASES = "Muzzle, throat and ears", "Muzzle pad", "Rough patches", "Creases"
+_LION_PALE, _PAD, _ROUGH, _CREASES = "Face and throat", "Muzzle pad", "Rough patches", "Creases"
 _WHITE_BITS = "Tusks and whiskers"
 _DARKER, _BLOTCHED, _PLEATS, _LIPS = "Creases and flippers", "Belly and blotches", "Throat pleats", "Mouth line"
 

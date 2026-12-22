@@ -1231,7 +1231,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1344,
+   "triangles": 1346,
    "size": [
     0.038,
     0.053,
@@ -1348,7 +1348,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Dark spots",
+     "part": "Spots",
      "swatch": 36,
      "hex": "#4A3322"
     }
@@ -1400,7 +1400,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1228,
+   "triangles": 1258,
    "size": [
     0.051,
     0.092,
@@ -1470,12 +1470,12 @@
     },
     {
      "name": "Calico",
-     "hex": "#E8E4DA",
+     "hex": "#E89245",
      "swap": {
-      "100": "#E8E4DA",
-      "32": "#E08A3C",
-      "124": "#2B2626",
-      "33": "#B9C2C4"
+      "100": "#E89245",
+      "32": "#5A6A85",
+      "124": "#26242A",
+      "33": "#EDEBE2"
      }
     }
    ]
@@ -1722,17 +1722,17 @@
      "hex": "#A3B24A"
     },
     {
-     "part": "Fin and dark mottles",
+     "part": "Fin and mottles",
      "swatch": 50,
      "hex": "#4F7A32"
     },
     {
-     "part": "Pale mottles",
+     "part": "Speckles",
      "swatch": 10,
      "hex": "#D9B957"
     },
     {
-     "part": "Yellow mottles",
+     "part": "Flecks",
      "swatch": 42,
      "hex": "#E0B83A"
     }
@@ -1864,7 +1864,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1296,
+   "triangles": 1324,
    "size": [
     0.095,
     0.073,
@@ -2328,7 +2328,7 @@
      "hex": "#F0CE3C"
     },
     {
-     "part": "Dark fins",
+     "part": "Fins",
      "swatch": 84,
      "hex": "#3A3F4A"
     }
@@ -6959,11 +6959,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1882,
+   "triangles": 1694,
    "size": [
     1.283,
     0.77,
-    3.042
+    3.018
    ],
    "glb": "models/GN_Manatee_01.glb",
    "thumb": "thumbs/GN_Manatee_01.png",
@@ -7278,7 +7278,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1216,
+   "triangles": 1228,
    "size": [
     1.399,
     1.385,
@@ -7299,7 +7299,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Muzzle, throat and ears",
+     "part": "Face and throat",
      "swatch": 58,
      "hex": "#7A5A44"
     },
@@ -9828,11 +9828,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2266,
+   "triangles": 2226,
    "size": [
     2.291,
     1.345,
-    3.231
+    3.223
    ],
    "glb": "models/GN_Walrus_01.glb",
    "thumb": "thumbs/GN_Walrus_01.png",

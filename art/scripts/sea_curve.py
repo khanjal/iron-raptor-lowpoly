@@ -34,10 +34,12 @@ def _section(sea, rows, i, n):
     return ring
 
 
-def loft(sea, rows, n, coat, nose, tail):
+def loft(sea, rows, n, coat, nose, tail, swell=None):
     """The body through rows of (y, z, height above the line, depth below it, half width, superellipse power). coat(i, band) colours the stretch after
-    row i; nose and tail colour the two ends."""
+    row i; nose and tail colour the two ends. swell(i, j, point) moves point j of row i (the low swellings of a muzzle)."""
     sections = [_section(sea, rows, i, n) for i in range(len(rows))]
+    if swell:
+        sections = [[swell(i, j, p) for j, p in enumerate(ring)] for i, ring in enumerate(sections)]
     def colour(i, j):
         if i < 0:
             return nose
@@ -205,13 +207,14 @@ def hind(sea, spec, toes, pivot, parent, colour):
         S.pair(sea, shell, lambda tag: sea_rig.rigid(f"{FOOT}{tag}"))
 
 
-def trail(p, length, pivot, tip, behind, above, sway):
+def trail(p, length, pivot, tip, behind, above, sway, splay=.06):
     """Swim: the hind flippers carried to `behind` (the left one's new pivot) and turned to trail there as a pair, soles facing each other.
-    pivot and tip: the left one at rest; above: the degrees its parents have turned about X; sway: degrees of side to side."""
+    pivot and tip: the left one at rest; above: the degrees its parents have turned about X; sway: degrees of side to side; splay: how far the
+    tips part for each unit of their length."""
     back = Matrix.Rotation(radians(-above), 3, "X")
     for side, tag in SIDES:
         rest = _mirror(side, tip) - _mirror(side, pivot)
-        aim = back @ S.V((side * .06, 1, 0))
+        aim = back @ S.V((side * splay, 1, 0))
         turn = sea_rig.swing(rest, DOWN, aim, back @ S.V((-side, 0, 0)))
         axis, angle = turn.to_axis_angle()
         p.turn(f"{FOOT}{tag}", axis, degrees(angle))
