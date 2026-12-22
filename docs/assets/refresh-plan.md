@@ -115,6 +115,12 @@ The owner approved the kit as a start and asked for a wide variety of clothes an
 Order: one or two pieces of each group first, then the rest in batches. New people made from them get new ids.
 
 
+## Varieties for everything (owner, 2026-12-21)
+
+Scenes use many copies of a model, and identical ones side by side look wrong. So every object, animal and thing gets varieties: another shape, proportion, part, wear or content, as options on the model or as further ids. A recolour alone does not count. On 2026-12-21, 428 of the library's 455 kinds had one model and no variants.
+
+After a group's redraw is in, it gets a variety pass, in this order: things used in numbers first (trees and plants, fences and crates, houses and their parts, cars, chairs and shelves, books and boxes, farm and wild animals, people), then what stands alone in a room, then one-offs (a large ship, an arcade machine). Aim for three to five per kind in the first tier and two or three in the second.
+
 ## Food varieties (2026-12-21)
 
 Varieties are colour presets on one model where only the colour differs (grapes, icing, cereal flavours, apples, onions), and shown one at a time as options where a part differs (trial: donut topping, grape bunch, open or closed cereal box). New models, approved by the owner, once the existing foods are redrawn: filled donut, long john, twist, cruller, donut holes and a box of twelve; a bowl of cereal, loose cereal pieces and a cereal bag. Then, also approved: cut apple, orange, lemon and a watermelon slice, a bell pepper and a chili pepper, a croissant and a chocolate croissant. Toppings, one model with the topping switched: hot dog (plain, ketchup, mustard, cheese sauce, chili) and new fries (plain, ketchup, cheese sauce, chili cheese). Not approved yet: pineapple, bagel, muffin, cheese wheel, pizza slice, whole pizza, six-pack.
