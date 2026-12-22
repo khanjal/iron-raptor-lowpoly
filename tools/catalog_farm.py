@@ -10,6 +10,7 @@ def _rows(type_path, common, group, rows):
 
 
 _CORN = "nature crop corn maize farm field outdoor plant"
+_EARS = "tall ear"
 _HEDGE = "nature plant hedge bush shrub cover outdoor garden"
 _STORE = "storage shelf empty shed farm workshop new"
 
@@ -18,8 +19,8 @@ ASSETS_FARM = {
             (("NT_Conifer_01", "Spruce", ""), ("NT_ConiferFar_01", "Spruce, distant", "distant lod"))),
     **_rows("farm/props/bucket", "bucket pail metal farm water rural", None, (("GT_Bucket_01", "Bucket", "galvanized new"),)),
     **_rows("nature/crops/corn", _CORN, "nt-corn",
-            (("NT_CornStalk_01", "Corn stalk", "tall ear"), ("NT_CornStalk_02", "Corn stalk, two ears", "tall ear"),
-             ("NT_CornStalk_03", "Corn stalk, tall", "tall ear"), ("NT_CornStalk_Young_01", "Young corn", "young"),
+            (("NT_CornStalk_01", "Corn stalk", _EARS), ("NT_CornStalk_02", "Corn stalk, two ears", _EARS),
+             ("NT_CornStalk_03", "Corn stalk, tall", _EARS), ("NT_CornStalk_Young_01", "Young corn", "young"),
              ("NT_CornRow_01", "Corn row strip", "row modular tile"), ("NT_CornFlat_01", "Trampled corn", "flat trampled patch"))),
     **_rows("nature/plants/hedge", _HEDGE, "nt-hedge",
             (("NT_Hedge_01", "Wild bush", "wild dense"), ("NT_Hedge_02", "Flowering shrub", "lilac hawthorn flowers"),
