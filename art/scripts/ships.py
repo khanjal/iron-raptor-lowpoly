@@ -1,617 +1,501 @@
-"""Alien ships, wreckage and the ship parts the crew finds (asset list GV-30/31, FM-O1..O3, GG-12, GG-13): flat faceted models.
+"""The alien craft that are not one of the crew's three walk-in hulls or the abduction UFO: flat faceted models, each with room for whoever flies it.
 
 Run in Blender:  import runpy; runpy.run_path(r"<repo>/art/scripts/ships.py", run_name="__main__")
-Optional global SHIP_LIST (names or group names: "parts", "ships", "debris", "tools"). Exports Assets/Art/Global/Ships/<name>.fbx.
+Optional global SHIP_LIST (names or group names: "parts", "ships", "debris", "tools"). Exports Assets/Art/Global/Ships/<name>.fbx. The parts, tools and debris
+are drawn in ship_parts.py.
 
-One design language so the crew's things look like they came from the same hand: pale alien hull (`alien_grey`) with dark trim
-(`metal_dark`), hexagonal sections (6-sided cylinders), and `glow_cyan` wherever there is energy. The glow swatch is the one to make
-emissive in Unity, which is what lets a dropped part be found in the dark.
-
-Parts to find are carriable: 0.2-0.9 m, each with a clear silhouette at a distance. Origin on the floor at the centre of the base.
-Ships are real size (a scout 9 m, a mothership 80 m), facing -Y, origin at the centre on the ground (or the underside for flyers).
+Faces -Y, origin on the ground at the centre (flyers hover above it), 1 unit = 1 m. Craft big enough have a walk-in room behind a door that stands shut in the
+model (part `ShipRamp`); the small ones have a cockpit tub with a lifting canopy (part `Canopy`). Sitting spots are slots Seat_1 (pilot), Seat_2 ... at the hip
+point on the cushion (ship_fittings.py). Glass with something behind it is see-through (clear_glass). Engines are in ship_engines.py. The probe drone is
+uncrewed and has no seat.
 """
 
 import importlib
 import math
 import sys
+from math import cos, sin
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(_HERE))
+# Blender is shared by several sessions, each running scripts from its own checkout: drop modules that came from somewhere else.
+for _n in ("common", "props_lib", "emitters", "ship_kit", "ship_engines", "ship_fittings", "ship_parts"):
+    _m = sys.modules.get(_n)
+    if _m is not None and Path(getattr(_m, "__file__", "") or "").resolve().parent != _HERE:
+        sys.modules.pop(_n, None)
+
+import bmesh
 import common
 import props_lib
-for _m in (common, props_lib):
+import ship_kit
+import ship_engines as eng
+import ship_fittings as fit_
+for _m in (common, props_lib, ship_kit, eng, fit_):
     importlib.reload(_m)
+import ship_parts
+importlib.reload(ship_parts)
+from ship_kit import (AMBER, CLEAR, CYAN, DARK, GREY, METAL, PIECES, SHADOW, YELLOW, Entry, box_bm, box_room, chain, circle, cockpit_hull, dome, fit, piece, polar, put,
+                      ring_solid, round_solid, solid, turned_solid, yz_prism)
+
 Prop = props_lib.Prop
+rod = props_lib.rod
 
-PIECES = {}
 
+def mirrored(points):
+    """A plan outline given as its right half from nose to tail."""
+    return points + [(-x, y) for x, y in reversed(points) if x > 0]
 
-def piece(group, name):
-    def deco(fn):
-        PIECES[name] = (fn, group)
-        return fn
-    return deco
 
+def plate(points, z0, z1):
+    return solid([[(x, y, z0) for x, y in points], [(x, y, z1) for x, y in points]])
 
-def lathe(p, colour, profile, n=6, cx=0.0, cy=0.0, z0=0.0):
-    """A solid of revolution about the vertical axis from (height, radius) pairs, bottom to top."""
-    p.loft_rings(colour, [common.ring_z(z0 + z, cx, cy, max(r, 0.0001), max(r, 0.0001), n=n) for z, r in profile])
 
+def lid(p, role, hinge, size, colour):
+    """A hatch over a bay, hinged at its back edge, shut in the model (it lifts). hinge is on the barrel's axis."""
+    x, y, z = hinge
+    w, d = size
+    ship_kit.hinge_lugs(p, METAL, w / 2, y, z, ship_kit.LID_PIN, leaf=0.05)
+    with p.part(role, pivot=hinge, kind="hinge", axis="x", limit=-80.0, rest=0.0):
+        p.box(colour, (x, y - d / 2, z), (w, d, 0.05))
+        p.box(METAL, (x, y - d + 0.06, z + 0.04), (0.3, 0.05, 0.03))
+        ship_kit.put(p, ship_kit.barrel_x(x - w / 2, x + w / 2, y, z, ship_kit.LID_PIN), METAL)
 
-def ring_of(p, colour, radius, count, size, z, rot_offset=0.0):
-    for k in range(count):
-        a = 2 * math.pi * k / count
-        p.box(colour, (radius * math.cos(a), radius * math.sin(a), z), size, rot=(0, 0, math.degrees(a) + 90 + rot_offset))
 
-
-# ===== Parts to find ===========================================================================================
-@piece("parts", "PowerCell")
-def power_cell():
-    p = Prop("SH_PowerCell_01")
-    lathe(p, "alien_grey", [(0.0, 0.09), (0.03, 0.12), (0.3, 0.12), (0.34, 0.09)])
-    p.cyl("glow_cyan", (0, 0, 0.17), 0.075, 0.2, n=6)
-    for z in (0.06, 0.28):
-        p.cyl("metal_dark", (0, 0, z), 0.125, 0.025, n=6)
-    p.box("metal_dark", (0, 0, 0.38), (0.16, 0.03, 0.05))
-    return p
-
-
-@piece("parts", "HullPanel")
-def hull_panel():
-    p = Prop("SH_HullPanel_01")
-    for k in range(5):                                                       # a curved plate approximated by 5 tilted strips
-        a = (k - 2) * 9
-        x = (k - 2) * 0.17
-        p.box("alien_grey", (x, 0, 0.065 - abs(k - 2) * 0.012), (0.17, 0.5, 0.03), rot=(0, a, 0))
-    p.box("glow_cyan", (0, -0.1, 0.095), (0.7, 0.025, 0.018))
-    p.box("alien_dark", (0.2, 0.1, 0.085), (0.22, 0.2, 0.034), rot=(0, 5, 20))      # a scorch mark
-    p.box("metal_dark", (0, 0.24, 0.065), (0.75, 0.03, 0.04))
-    return p
-
-
-@piece("parts", "NavCrystal")
-def nav_crystal():
-    p = Prop("SH_NavCrystal_01")
-    lathe(p, "alien_violet", [(0.18, 0.0001), (0.28, 0.1), (0.46, 0.1), (0.6, 0.0001)], n=6)
-    lathe(p, "glow_cyan", [(0.26, 0.0001), (0.33, 0.05), (0.43, 0.05), (0.5, 0.0001)], n=6)
-    p.cyl("metal_dark", (0, 0, 0.05), 0.12, 0.1, n=6, top_radius=0.09)
-    for a in (0, 120, 240):
-        p.box("metal_dark", (0.1 * math.cos(math.radians(a)), 0.1 * math.sin(math.radians(a)), 0.18), (0.03, 0.03, 0.2), rot=(0, 0, a))
-    return p
-
-
-@piece("parts", "EngineCoil")
-def engine_coil():
-    p = Prop("SH_EngineCoil_01")
-    p.cyl("metal_dark", (0, 0, 0.03), 0.3, 0.06, n=6)
-    ring_of(p, "alien_grey", 0.24, 12, (0.14, 0.07, 0.09), 0.2)
-    ring_of(p, "glow_cyan", 0.24, 12, (0.07, 0.045, 0.05), 0.2)
-    for a in (0, 120, 240):
-        p.box("metal_dark", (0.24 * math.cos(math.radians(a)), 0.24 * math.sin(math.radians(a)), 0.1), (0.04, 0.04, 0.14))
-    return p
-
-
-@piece("parts", "ThrusterNozzle")
-def thruster_nozzle():
-    p = Prop("SH_ThrusterNozzle_01")
-    lathe(p, "alien_grey", [(0.0, 0.3), (0.04, 0.3), (0.3, 0.18), (0.5, 0.1), (0.54, 0.12)], n=8)
-    lathe(p, "alien_dark", [(0.0, 0.26), (0.02, 0.26), (0.02, 0.0001)], n=8)
-    p.cyl("glow_cyan", (0, 0, 0.025), 0.12, 0.012, n=8)
-    p.cyl("metal_dark", (0, 0, 0.22), 0.2, 0.03, n=8)
-    return p
-
-
-@piece("parts", "FuelCanister")
-def fuel_canister():
-    p = Prop("SH_FuelCanister_01")
-    lathe(p, "alien_grey", [(0.0, 0.07), (0.04, 0.13), (0.1, 0.14), (0.4, 0.14), (0.46, 0.13), (0.5, 0.07)], n=8)
-    p.cyl("alien_green", (0, 0, 0.25), 0.145, 0.1, n=8)
-    p.cyl("metal_dark", (0, 0, 0.12), 0.145, 0.02, n=8)
-    p.cyl("metal_dark", (0, 0, 0.38), 0.145, 0.02, n=8)
-    p.box("metal_dark", (0, 0, 0.52), (0.14, 0.03, 0.04))
-    return p
-
-
-@piece("parts", "ShieldEmitter")
-def shield_emitter():
-    p = Prop("SH_ShieldEmitter_01")
-    for a in (0, 120, 240):
-        p.box("metal_dark", (0.12 * math.cos(math.radians(a)), 0.12 * math.sin(math.radians(a)), 0.2), (0.03, 0.03, 0.4), rot=(0, 0, a))
-        p.box("alien_grey", (0.2 * math.cos(math.radians(a)), 0.2 * math.sin(math.radians(a)), 0.01), (0.12, 0.06, 0.02), rot=(0, 0, a))
-    lathe(p, "glow_cyan", [(0.38, 0.0001), (0.44, 0.09), (0.52, 0.11), (0.6, 0.09), (0.66, 0.0001)], n=6)
-    p.cyl("metal_dark", (0, 0, 0.4), 0.12, 0.03, n=6)
-    return p
-
-
-@piece("parts", "CommsArray")
-def comms_array():
-    p = Prop("SH_CommsArray_01")
-    p.cyl("metal_dark", (0, 0, 0.3), 0.025, 0.6, n=6)
-    p.cyl("metal_dark", (0, 0, 0.02), 0.14, 0.04, n=6)
-    lathe(p, "alien_grey", [(0.6, 0.0001), (0.62, 0.05), (0.66, 0.24), (0.7, 0.26)], n=8, cy=-0.02)
-    for a in (0, 120, 240):
-        p.box("metal_dark", (0.1 * math.cos(math.radians(a)), -0.02 + 0.1 * math.sin(math.radians(a)), 0.78), (0.015, 0.015, 0.18), rot=(0, 0, a))
-    p.cyl("glow_cyan", (0, -0.02, 0.88), 0.03, 0.04, n=6)
-    return p
-
-
-@piece("parts", "BlackBox")
-def black_box():
-    p = Prop("SH_BlackBox_01")
-    p.box("paint_yellow", (0, 0, 0.1), (0.34, 0.22, 0.2), taper=0.95)
-    p.box("black", (0, -0.112, 0.12), (0.3, 0.004, 0.05))
-    p.box("glow_cyan", (0.1, -0.114, 0.12), (0.06, 0.004, 0.02))
-    p.box("metal_dark", (0, 0, 0.22), (0.2, 0.04, 0.04))
-    return p
-
-
-@piece("parts", "WarpRingSegment")
-def warp_ring():
-    p = Prop("SH_WarpRingSegment_01")
-    for k in range(8):
-        a = math.radians(-45 + k * 12.86)
-        x, z = 0.55 * math.sin(a), 0.55 * math.cos(a) - 0.711
-        p.box("alien_grey", (x, 0, z + 0.4), (0.12, 0.2, 0.1), rot=(0, math.degrees(a), 0))
-        p.box("glow_cyan", (x * 1.01, -0.103, z + 0.4 + 0.0), (0.08, 0.008, 0.04), rot=(0, math.degrees(a), 0))
-    for s in (-1, 1):
-        p.box("metal_dark", (s * 0.42, 0, 0.04), (0.06, 0.24, 0.08))
-    return p
-
-
-@piece("parts", "LandingLeg")
-def landing_leg():
-    p = Prop("SH_LandingLeg_01")
-    p.box("alien_grey", (0, 0, 0.43), (0.07, 0.07, 0.74), rot=(0, 0, 0))
-    p.box("metal_dark", (0.1, 0, 0.5), (0.04, 0.04, 0.45), rot=(0, -30, 0))
-    p.cyl("alien_grey", (0, 0, 0.03), 0.2, 0.06, n=6, top_radius=0.12)
-    p.cyl("metal_dark", (0, 0, 0.74), 0.06, 0.12, n=6)
-    return p
-
-
-@piece("parts", "ConsoleModule")
-def console_module():
-    p = Prop("SH_ConsoleModule_01")
-    p.box("alien_grey", (0, 0, 0.2), (0.6, 0.4, 0.4))
-    p.box("metal_dark", (0, -0.02, 0.45), (0.58, 0.34, 0.06), rot=(-25, 0, 0))
-    p.box("glow_cyan", (-0.1, -0.06, 0.47), (0.28, 0.14, 0.01), rot=(-25, 0, 0))
-    for k, c in enumerate(("alien_green", "cloth_red", "paint_yellow", "alien_violet")):
-        p.box(c, (0.14 + (k % 2) * 0.07, -0.04 - (k // 2) * 0.07, 0.47), (0.04, 0.04, 0.015), rot=(-25, 0, 0))
-    return p
-
-
-@piece("parts", "Beacon")
-def beacon():
-    p = Prop("SH_Beacon_01")
-    lathe(p, "alien_grey", [(0.0, 0.2), (0.06, 0.2), (0.1, 0.1), (0.9, 0.08), (1.0, 0.12)], n=6)
-    for z in (0.3, 0.55, 0.8):
-        p.cyl("glow_cyan", (0, 0, z), 0.11, 0.04, n=6)
-    lathe(p, "glow_cyan", [(1.0, 0.0001), (1.06, 0.08), (1.18, 0.07), (1.3, 0.0001)], n=6)
-    return p
-
-
-@piece("parts", "SpecimenJar")
-def specimen_jar():
-    p = Prop("SH_SpecimenJar_01")
-    p.cyl("clear_glass", (0, 0, 0.15), 0.12, 0.3, n=8)
-    p.cyl("metal_dark", (0, 0, 0.01), 0.125, 0.02, n=8)
-    p.cyl("metal_dark", (0, 0, 0.31), 0.125, 0.03, n=8)
-    p.cyl("alien_green", (0, 0, 0.12), 0.06, 0.16, n=6, top_radius=0.03)
-    p.cyl("alien_green", (0.04, 0, 0.22), 0.015, 0.1, n=4)
-    return p
-
-
-@piece("parts", "ContainmentPod")
-def containment_pod():
-    p = Prop("SH_ContainmentPod_01")
-    lathe(p, "alien_grey", [(0.0, 0.01), (0.06, 0.2), (0.3, 0.32), (0.9, 0.32), (1.14, 0.2), (1.2, 0.01)], n=8, z0=0.03)
-    p.box("glow_cyan", (0, -0.3, 0.65), (0.3, 0.03, 0.5))
-    p.box("clear_glass", (0, -0.31, 0.65), (0.26, 0.01, 0.46))
-    p.box("metal_dark", (0, 0, 0.03), (0.5, 0.5, 0.06))
-    for z in (0.35, 1.0):
-        p.cyl("metal_dark", (0, 0, z + 0.03), 0.325, 0.03, n=8)
-    return p
-
-
-@piece("tools", "RepairTool")
-def repair_tool():
-    p = Prop("SH_RepairTool_01")
-    p.box("alien_grey", (0, 0, 0.14), (0.1, 0.28, 0.1))
-    p.box("metal_dark", (0, 0.06, 0.07), (0.06, 0.07, 0.12), rot=(-15, 0, 0))
-    p.cyl("metal_dark", (0, -0.2, 0.14), 0.03, 0.14, n=6, axis="y")
-    p.cyl("glow_cyan", (0, -0.28, 0.14), 0.02, 0.03, n=6, axis="y")
-    return p
-
-
-@piece("tools", "Scanner")
-def scanner():
-    p = Prop("SH_Scanner_01")
-    p.box("alien_grey", (0, 0, 0.1), (0.14, 0.04, 0.2))
-    p.box("glow_cyan", (0, -0.022, 0.12), (0.1, 0.004, 0.1))
-    p.box("metal_dark", (0, 0, 0.23), (0.04, 0.03, 0.06))
-    p.cyl("glow_cyan", (0, 0, 0.27), 0.015, 0.02, n=6)
-    return p
-
-
-@piece("tools", "Translator")
-def translator():
-    p = Prop("SH_Translator_01")
-    lathe(p, "alien_violet", [(0.0, 0.04), (0.05, 0.06), (0.16, 0.045), (0.2, 0.0001)], n=6)
-    p.cyl("glow_cyan", (0, 0, 0.12), 0.047, 0.03, n=6)
-    p.cyl("metal_dark", (0, 0, 0.02), 0.065, 0.04, n=6)
-    return p
-
-
-# ===== Debris =================================================================================================
-@piece("debris", "HullShard_A")
-def hull_shard_a():
-    p = Prop("SH_HullShard_A_01")
-    p.box("alien_grey", (0, 0, 0.1), (0.9, 0.5, 0.06), rot=(8, 4, 18))
-    p.box("alien_dark", (0.2, 0.05, 0.14), (0.4, 0.3, 0.02), rot=(8, 4, 18))
-    p.box("metal_dark", (-0.4, 0.1, 0.13), (0.1, 0.3, 0.1), rot=(0, 20, 18))
-    return p
-
-
-@piece("debris", "HullShard_B")
-def hull_shard_b():
-    p = Prop("SH_HullShard_B_01")
-    p.box("alien_grey", (0, 0, 0.3), (0.12, 0.7, 0.6), rot=(0, 12, 25))
-    p.box("glow_cyan", (0.04, -0.05, 0.4), (0.02, 0.5, 0.03), rot=(0, 12, 25))
-    p.box("alien_dark", (0.0, 0.3, 0.1), (0.4, 0.2, 0.2), rot=(0, 0, 10))
-    return p
-
-
-@piece("debris", "Cable_Tangle")
-def cable_tangle():
-    p = Prop("SH_CableTangle_01")
-    for k, (x, y, r) in enumerate(((0, 0, 20), (0.2, 0.1, -30), (-0.1, 0.2, 70), (0.1, -0.2, 110))):
-        p.box("alien_violet" if k % 2 else "metal_dark", (x, y, 0.02 + k * 0.01), (0.7, 0.04, 0.04), rot=(0, 0, r))
-    p.box("glow_cyan", (0.3, 0.1, 0.07), (0.1, 0.05, 0.05))
-    return p
-
-
-@piece("debris", "ScorchedGround")
-def scorched_ground():
-    p = Prop("SH_ScorchedGround_01")
-    p.cyl("alien_dark", (0, 0, 0.005), 1.4, 0.01, n=10)
-    p.cyl("black", (0.1, 0.1, 0.012), 0.9, 0.01, n=8)
-    for k in range(6):
-        a = math.radians(k * 60 + 15)
-        p.box("alien_dark", (1.3 * math.cos(a), 1.3 * math.sin(a), 0.008), (0.5, 0.12, 0.01), rot=(0, 0, math.degrees(a)))
-    return p
-
-
-# ===== Helpers for the ships (#356: more detail, same palette) ===================================================================
-def surf(profile, z):
-    """The radius of a (z, r) hull profile at height z (linear between its points)."""
-    if z <= profile[0][0]:
-        return profile[0][1]
-    for (z0, r0), (z1, r1) in zip(profile, profile[1:]):
-        if z0 <= z <= z1:
-            return r0 + (r1 - r0) * (z - z0) / (z1 - z0) if z1 > z0 else r0
-    return profile[-1][1]
-
-
-def band(p, colour, profile, z, h=0.12, out=0.05, n=16):
-    """A thin ring standing a little proud of a hull of revolution at height z: a panel line, a rim, a glow strip. Capped, so its end discs cut
-    into the hull (an open skin would float `out` metres off it)."""
-    zs = [z - h / 2] + [pz for pz, _ in profile if z - h / 2 < pz < z + h / 2] + [z + h / 2]          # one ring at every profile point in its height
-    p.loft_rings(colour, [common.ring_z(q, 0, 0, surf(profile, q) + out, surf(profile, q) + out, n=n) for q in zs], cap=True)
-
-
-def seams(p, colour, profile, z0, z1, count, w=0.1):
-    """Radial seams between two heights of a hull of revolution (the count must divide the hull's sides so they sit on its edges)."""
-    r0, r1 = surf(profile, z0), surf(profile, z1)
-    for k in range(count):
-        a = math.radians(k * 360.0 / count)
-        props_lib.rod(p, colour, (r0 * math.cos(a), r0 * math.sin(a), z0), (r1 * math.cos(a), r1 * math.sin(a), z1), w)
-
-
-def lamps(p, colour, radius, count, size, z, phase=0.0):
-    """A ring of small lamps round the vertical axis, each turned to face outwards."""
-    for k in range(count):
-        a = math.radians(phase + k * 360.0 / count)
-        p.box(colour, (radius * math.cos(a), radius * math.sin(a), z), size, rot=(0, 0, math.degrees(a) + 90))
-
-
-def strut_leg(p, hip, knee, foot, pad=0.5, w=0.3):
-    """A landing leg: an upper strut from the hull, a thinner lower strut to the foot and a pad on the ground (all points (x, y, z))."""
-    props_lib.rod(p, "alien_grey", hip, knee, w)
-    props_lib.rod(p, "metal_dark", knee, foot, w * 0.65)
-    p.cyl("alien_grey", (foot[0], foot[1], 0.05), pad, 0.1, n=8, top_radius=pad * 0.7)
-
-
-def nozzle(p, x, y, z, r, length, glow="glow_cyan", body="metal_dark"):
-    """An engine nozzle on the Y axis facing the back (+Y): a flared bell with a glowing core, its front end at y."""
-    p.cyl(body, (x, y + length / 2, z), r * 0.8, length, n=8, axis="y", top_radius=r)
-    p.cyl(glow, (x, y + length + 0.02, z), r * 0.72, 0.06, n=8, axis="y")
-
-
-# ===== Ships ===================================================================================================
-SCOUT = [(0.8, 0.6), (0.85, 1.6), (1.0, 3.0), (1.25, 4.1), (1.5, 4.6), (1.8, 4.45), (2.1, 3.9), (2.5, 3.1), (2.9, 2.3), (3.3, 1.5), (3.6, 0.8), (3.7, 0.5)]
-
-
-@piece("ships", "Scout")
-def scout():
-    """A 9 m scout saucer on three legs: a faceted hull with a rim, glow strip and panel lines, a canopy on a frame, belly lamps and an engine."""
-    p = Prop("SH_Scout_01")
-    lathe(p, "alien_grey", SCOUT, n=16)
-    band(p, "metal_dark", SCOUT, 1.5, h=0.34, out=0.07)                         # rim
-    band(p, "glow_cyan", SCOUT, 2.15, h=0.16, out=0.04)                         # glow strip
-    band(p, "metal_dark", SCOUT, 2.9, h=0.08, out=0.03)                         # panel lines
-    band(p, "metal_dark", SCOUT, 1.05, h=0.08, out=0.03)
-    for za, zb in ((2.2, 2.5), (2.5, 2.9), (2.9, 3.3)):
-        seams(p, "metal_dark", SCOUT, za, zb, 8, 0.1)
-    lathe(p, "glass", [(3.2, 1.45), (3.45, 1.15), (3.7, 0.7), (3.9, 0.0001)], n=16)
-    canopy = [(3.2, 1.45), (3.45, 1.15), (3.7, 0.7), (3.9, 0.0001)]
-    for a in (0, 90, 180, 270):                                                  # canopy frame, along the glass
-        c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
-        for (za, ra), (zb, rb) in zip(canopy, canopy[1:]):
-            props_lib.rod(p, "metal_dark", (ra * c, ra * s_, za), (rb * c, rb * s_, zb), 0.12)
-    p.cyl("metal_dark", (0, 0, 0.6), 0.7, 0.5, n=12, top_radius=0.55)           # engine bell under the belly
-    p.cyl("glow_cyan", (0, 0, 0.33), 0.5, 0.05, n=12)
-    for k in range(6):                                                           # belly lamps
-        a = math.radians(k * 60)
-        p.cyl("metal_dark", (2.2 * math.cos(a), 2.2 * math.sin(a), 0.85), 0.3, 0.2, n=8)
-        p.cyl("glow_cyan", (2.2 * math.cos(a), 2.2 * math.sin(a), 0.74), 0.2, 0.04, n=8)
-    for a in (30, 150, 270):                                                     # three landing legs, each with a brace to the belly
-        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-        strut_leg(p, (2.3 * c, 2.3 * s, 0.95), (2.6 * c, 2.6 * s, 0.5), (2.85 * c, 2.85 * s, 0.1), pad=0.55, w=0.32)
-        props_lib.rod(p, "metal_dark", (1.5 * c, 1.5 * s, 0.9), (2.55 * c, 2.55 * s, 0.6), 0.14)
-    lamps(p, "paint_white", 4.66, 1, (0.3, 0.3, 0.3), 1.5, phase=247.5)
-    lamps(p, "paint_white", 4.66, 1, (0.3, 0.3, 0.3), 1.5, phase=292.5)
-    lamps(p, "alien_green", 4.66, 1, (0.3, 0.3, 0.3), 1.5, phase=90)
-    props_lib.rod(p, "metal_dark", (0, 0.45, 3.7), (0, 1.2, 4.9), 0.09)          # antenna, out of the canopy
-    p.cyl("glow_cyan", (0, 1.2, 4.95), 0.07, 0.1, n=6)
-    return p
-
+# ===== small craft: a cockpit ======================================================================================================
 
 @piece("ships", "Dart")
 def dart():
-    """A 6 m swept fighter: a lens-shaped fuselage, a bubble canopy standing proud of it, swept wings with tip fins and cannons, twin engines."""
+    """A needle with forward-swept wings and two afterburning nozzles."""
     p = Prop("SH_Dart_01")
-    st = ((-3.1, 1.0, 0.08, 0.06), (-2.6, 1.0, 0.25, 0.16), (-1.8, 1.05, 0.55, 0.3), (-0.6, 1.1, 0.95, 0.45), (0.8, 1.1, 1.5, 0.5),
-          (2.0, 1.05, 1.7, 0.48), (3.0, 1.0, 1.4, 0.34), (3.2, 1.0, 1.2, 0.3))
-    p.loft_rings("alien_grey", [common.ring_y(y, 0, z, w, h, n=8, p=3.0) for y, z, w, h in st])
-    p.loft_rings("glass", [common.ring_y(y, 0, z, w, h, n=8, p=2.2) for y, z, w, h in
-                           ((-1.9, 1.3, 0.2, 0.1), (-1.3, 1.5, 0.4, 0.22), (-0.4, 1.62, 0.46, 0.3), (0.5, 1.58, 0.4, 0.22), (1.1, 1.42, 0.3, 0.1))])
-    for s in (-1, 1):
-        p.box("alien_grey", (s * 1.8, 1.2, 1.0), (1.6, 1.8, 0.07), rot=(0, 0, s * 25))               # wings, swept back
-        props_lib.rod(p, "metal_dark", (s * 0.75, 1.7, 1.0), (s * 2.1, 2.33, 1.0), 0.1)                 # their dark trailing edge
-        p.box("alien_grey", (s * 2.5, 1.6, 1.27), (0.08, 1.0, 0.55), rot=(0, s * 12, 0))              # tip fins
-        p.cyl("metal_dark", (s * 2.3, 0.0, 1.0), 0.07, 1.6, n=6, axis="y")                           # cannons
-        p.cyl("glow_cyan", (s * 2.3, -0.82, 1.0), 0.05, 0.05, n=6, axis="y")
-        p.cyl("metal_dark", (s * 0.75, 2.5, 1.0), 0.38, 1.4, n=8, axis="y")                          # engines
-        p.cyl("glow_cyan", (s * 0.75, 3.22, 1.0), 0.3, 0.06, n=8, axis="y")
-        p.box("black", (s * 0.45, -1.7, 1.0), (0.3, 0.5, 0.18))                                      # intakes
-    p.box("metal_dark", (0, 2.6, 1.3), (0.14, 1.2, 0.8))                                             # tail fin
-    p.box("glow_cyan", (0, 3.22, 1.0), (0.5, 0.06, 0.3))
-    props_lib.rod(p, "metal_dark", (0, -3.0, 1.0), (0, -3.9, 1.0), 0.06)                             # nose probe
-    p.cyl("glow_cyan", (0, -3.93, 1.0), 0.05, 0.06, n=6, axis="y")
-    for s in (-1, 1):
-        p.box("cloth_red" if s < 0 else "alien_green", (s * 2.53, 1.54, 1.0), (0.16, 0.22, 0.12))     # wing tip lamps
-        props_lib.rod(p, "metal_dark", (s * 1.5, 0.06, 1.05), (s * 2.85, 0.7, 1.05), 0.08)           # leading edge strips
-        p.cyl("alien_grey", (s * 0.75, 3.0, 1.0), 0.43, 0.14, n=8, axis="y")                         # engine rings
-        props_lib.rod(p, "metal_dark", (s * 0.5, -0.2, 1.55), (s * 0.55, 1.9, 1.52), 0.06)           # seams along the back
-    return p
-
-
-CIGAR = ((-9.0, 0.15), (-8.4, 0.7), (-7.5, 1.2), (-6.0, 1.6), (-3.5, 1.85), (0.0, 1.9), (3.5, 1.85), (6.0, 1.7), (7.8, 1.3), (8.8, 0.8), (9.0, 0.4))
-
-
-@piece("ships", "Cigar")
-def cigar():
-    """An 18 m cigar ship: a faceted hull in 11 sections with panel rings, two rows of lit windows, a spine, tail fins and a cluster of engines."""
-    p = Prop("SH_Cigar_01")
-    p.loft_rings("alien_grey", [common.ring_y(y, 0, 3.0, r, r, n=12) for y, r in CIGAR])
-    ry = lambda y: next((r0 + (r1 - r0) * (y - y0) / (y1 - y0) for (y0, r0), (y1, r1) in zip(CIGAR, CIGAR[1:]) if y0 <= y <= y1), 0.4)
-    for y in (-4.0, -2.4, -0.8, 0.8, 2.4, 4.0):
-        p.loft_rings("metal_dark", [common.ring_y(y - 0.07, 0, 3.0, ry(y - 0.07) + 0.04, ry(y - 0.07) + 0.04, n=12),
-                                    common.ring_y(y + 0.07, 0, 3.0, ry(y + 0.07) + 0.04, ry(y + 0.07) + 0.04, n=12)], cap=True)
-    for k in range(9):                                                                               # windows: a row on the side and a row above it
-        y = -6.4 + k * 1.6
-        for s in (-1, 1):
-            p.box("glow_cyan", (s * ry(y), y, 3.0), (0.07, 0.6, 0.32))
-            p.box("glow_cyan", (s * ry(y) * 0.866, y, 3.0 + ry(y) * 0.5), (0.07, 0.6, 0.3), rot=(0, -s * 30, 0))
-    p.box("metal_dark", (0, 0, 4.9), (0.2, 7.0, 0.2))                                               # spine
-    p.box("alien_grey", (0, 1.25, 5.2), (0.12, 4.5, 0.7), taper=0.6)
-    for s in (-1, 1):
-        p.box("alien_grey", (s * 1.9, 7.6, 3.0), (1.6, 1.8, 0.1), rot=(0, 0, s * -20))              # tail fins
-    p.box("alien_grey", (0, 7.6, 4.5), (0.1, 1.8, 1.4), rot=(0, 0, 0))
-    for (x, z) in ((-0.6, 3.6), (0.6, 3.6), (-0.6, 2.4), (0.6, 2.4)):                               # engine cluster
-        nozzle(p, x, 8.4, z, 0.38, 0.6)
-    p.cyl("glow_cyan", (0, -9.05, 3.0), 0.14, 0.2, n=6, axis="y")                                  # nose beacon, on the tip
-    return p
-
-
-def _tri_ring(z, k, cut=0.94):
-    """A triangle with its corners cut off (6 points), scaled by k, at height z: the black triangle's outline."""
-    corners = ((0.0, -6.0), (5.5, 4.5), (-5.5, 4.5))
-    pts = []
-    for i in range(3):
-        a, b, c = corners[i - 1], corners[i], corners[(i + 1) % 3]
-        pts.append(vec3(b[0] + (a[0] - b[0]) * (1 - cut), b[1] + (a[1] - b[1]) * (1 - cut), z))
-        pts.append(vec3(b[0] + (c[0] - b[0]) * (1 - cut), b[1] + (c[1] - b[1]) * (1 - cut), z))
-    return [vec3(q.x * k, q.y * k, z) for q in pts]
-
-
-def vec3(x, y, z):
-    from mathutils import Vector
-    return Vector((x, y, z))
+    sections = ((-3.96, 0.06, 0.88, 1.0), (-2.4, 0.62, 0.68, 1.2), (-0.7, 0.98, 0.52, 1.47), (1.1, 1.0, 0.52, 1.47), (2.6, 0.66, 0.7, 1.4))
+    hull = solid([[(-w * 0.74, y, z0), (w * 0.74, y, z0), (w, y, (z0 + z1) / 2), (w, y, z1), (-w, y, z1), (-w, y, (z0 + z1) / 2)] for y, w, z0, z1 in sections])
+    cockpit_hull(p, hull, 0.0, 0.3, 0.62, GREY)
+    fit_.station(p, (0.0, 0.3, 0.62))
+    for sx in (-1, 1):
+        put(p, plate([(sx * 0.78, 0.9), (sx * 2.9, -0.9), (sx * 2.9, -0.35), (sx * 0.78, 2.3)], 0.86, 0.98), GREY)
+        rod(p, METAL, (sx * 2.86, -1.5, 0.92), (sx * 2.86, -0.3, 0.92), 0.1)
+        put(p, yz_prism([(1.6, 1.38), (2.7, 1.38), (3.25, 1.92), (2.8, 1.92)], sx * 0.45 - 0.05, sx * 0.45 + 0.05), METAL)
+        eng.bell(p, (sx * 0.3, 2.6, 1.05), 0.3, 0.6, glow=CYAN)
+    return fit_.done(p)
 
 
 @piece("ships", "Triangle")
 def triangle():
-    """A black triangle (11 m): a flat hull with bevelled edges and cut corners, a raised centre, edge trim, corner lamps and a glowing core."""
+    """A flat black wedge with a notched tail and an antigravity emitter under each corner."""
     p = Prop("SH_Triangle_01")
-    p.loft_rings("shadow", [_tri_ring(0.95, 0.98), _tri_ring(1.05, 1.0), _tri_ring(1.4, 0.97), _tri_ring(1.75, 0.8), _tri_ring(2.0, 0.45), _tri_ring(2.1, 0.2)])
-    for i in range(3):                                                                              # edge trim along the three sides
-        a = _tri_ring(1.05, 1.0)
-        q0, q1 = a[2 * i + 1], a[(2 * i + 2) % 6]
-        props_lib.rod(p, "metal_dark", (q0.x, q0.y, 1.12), (q1.x, q1.y, 1.12), 0.12)
-    for (x, y) in ((0, -5.0), (4.7, 3.8), (-4.7, 3.8)):                                             # corner lamps on the underside
-        p.cyl("metal_dark", (x, y, 0.9), 0.5, 0.2, n=8)
-        p.cyl("paint_white", (x, y, 0.78), 0.35, 0.06, n=8)
-    r1, r2, r3 = _tri_ring(1.4, 0.97), _tri_ring(1.75, 0.8), _tri_ring(2.0, 0.45)
-    for i in range(6):                                                                              # panel lines up the bevel and the raised centre
-        props_lib.rod(p, "metal_dark", (r1[i].x, r1[i].y, 1.4), (r2[i].x, r2[i].y, 1.75), 0.09)
-        props_lib.rod(p, "metal_dark", (r2[i].x, r2[i].y, 1.75), (r3[i].x, r3[i].y, 2.0), 0.09)
-    e = _tri_ring(1.05, 1.0)
-    for i in range(3):                                                                              # lamps along each edge
-        q0, q1 = e[2 * i + 1], e[(2 * i + 2) % 6]
-        for t in (0.25, 0.5, 0.75):
-            p.box("paint_white", (q0.x + (q1.x - q0.x) * t, q0.y + (q1.y - q0.y) * t, 1.1), (0.22, 0.22, 0.16))
-    p.cyl("metal_dark", (0, 1.0, 0.9), 1.2, 0.2, n=6)                                              # the core
-    p.cyl("glow_cyan", (0, 1.0, 0.8), 0.9, 0.06, n=6)
-    return p
-
-
-EPOD = [(0.35, 0.01), (0.4, 0.5), (0.5, 0.62), (0.8, 0.85), (1.0, 0.9), (1.3, 0.85), (1.6, 0.75), (1.9, 0.5), (2.1, 0.3), (2.3, 0.01)]
-
-
-@piece("ships", "EscapePod")
-def escape_pod():
-    """A 2.3 m escape pod: a ribbed capsule on three legs with a framed hatch and window, hazard band, thruster and a beacon."""   # legs: one strut each
-    p = Prop("SH_EscapePod_01")
-    lathe(p, "alien_grey", EPOD, n=12)
-    band(p, "metal_dark", EPOD, 0.62, h=0.1, out=0.03, n=12)
-    band(p, "paint_yellow", EPOD, 1.5, h=0.16, out=0.03, n=12)
-    band(p, "metal_dark", EPOD, 1.85, h=0.08, out=0.03, n=12)
-    for za, zb in ((0.8, 1.0), (1.0, 1.3), (1.3, 1.6)):
-        seams(p, "metal_dark", EPOD, za, zb, 6, 0.06)
-    p.box("alien_dark", (0, -0.7, 1.2), (0.76, 0.5, 1.0))                                           # hatch frame, deep enough to reach the curved hull
-    p.box("glow_cyan", (0, -0.93, 1.2), (0.62, 0.05, 0.84))
-    p.box("glass", (0, -0.955, 1.2), (0.48, 0.05, 0.64))
-    p.cyl("metal_dark", (0, 0, 0.22), 0.3, 0.26, n=8, top_radius=0.2)                               # thruster
-    p.cyl("glow_cyan", (0, 0, 0.08), 0.22, 0.04, n=8)
-    for a in (60, 180, 300):                                                                         # three legs
-        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-        props_lib.rod(p, "metal_dark", (0.55 * c, 0.55 * s, 0.62), (1.15 * c, 1.15 * s, 0.08), 0.12)
-        p.cyl("alien_grey", (1.15 * c, 1.15 * s, 0.04), 0.24, 0.08, n=6, top_radius=0.16)
-    props_lib.rod(p, "metal_dark", (0, 0, 2.2), (0, 0, 2.7), 0.05)                                    # antenna and beacon
-    p.cyl("glow_cyan", (0, 0, 2.72), 0.08, 0.1, n=6)
-    return p
-
-
-DRONE = [(1.0, 0.0001), (1.06, 0.22), (1.2, 0.34), (1.45, 0.42), (1.7, 0.36), (1.85, 0.2), (1.9, 0.0001)]
-
-
-@piece("ships", "ProbeDrone")
-def probe_drone():
-    """A 1.9 m probe drone: a faceted body with an equator band, six angled sensor spines, an eye with a lens ring, a nozzle and an antenna."""
-    p = Prop("SH_ProbeDrone_01")
-    lathe(p, "alien_grey", DRONE, n=12)
-    band(p, "metal_dark", DRONE, 1.45, h=0.12, out=0.04, n=12)
-    band(p, "metal_dark", DRONE, 1.2, h=0.06, out=0.02, n=12)
-    for k in range(6):
-        a = math.radians(k * 60)
-        c, s = math.cos(a), math.sin(a)
-        props_lib.rod(p, "metal_dark", (0.42 * c, 0.42 * s, 1.47), (0.98 * c, 0.98 * s, 1.3), 0.07)
-        p.cyl("glow_cyan", (1.0 * c, 1.0 * s, 1.29), 0.07, 0.08, n=6)
-    p.cyl("metal_dark", (0, -0.38, 1.5), 0.18, 0.12, n=8, axis="y")                                  # the eye
-    p.cyl("glow_cyan", (0, -0.45, 1.5), 0.11, 0.05, n=8, axis="y")
-    p.cyl("metal_dark", (0, 0, 0.9), 0.12, 0.2, n=6, top_radius=0.04)                                # nozzle
-    p.cyl("glow_cyan", (0, 0, 0.78), 0.09, 0.04, n=6)
-    props_lib.rod(p, "metal_dark", (0, 0, 1.88), (0, 0, 2.3), 0.04)
-    p.cyl("glow_cyan", (0, 0, 2.32), 0.06, 0.08, n=6)
-    return p
-
-
-@piece("ships", "DropShip")
-def drop_ship():
-    """A 9 m dropship: a lofted fuselage with a canopy, side doors, stub wings with flaps, two engine pods with intakes, landing gear and a rear ramp."""
-    p = Prop("SH_DropShip_01")
-    st = ((-4.4, 1.4, 0.25, 0.2), (-3.7, 1.5, 0.9, 0.6), (-2.5, 1.6, 1.3, 0.85), (-0.5, 1.65, 1.55, 1.0), (2.0, 1.65, 1.5, 1.0), (3.4, 1.6, 1.3, 0.9), (3.6, 1.55, 1.2, 0.8))
-    p.loft_rings("alien_grey", [common.ring_y(y, 0, z, w, h, n=8, p=3.5) for y, z, w, h in st])
-    p.loft_rings("glass", [common.ring_y(y, 0, z, w, h, n=8, p=2.4) for y, z, w, h in
-                           ((-3.9, 1.95, 0.35, 0.18), (-3.1, 2.3, 0.75, 0.4), (-2.1, 2.45, 0.85, 0.4), (-1.5, 2.3, 0.8, 0.2))])
-    for s in (-1, 1):
-        p.box("alien_grey", (s * 2.8, 1.0, 1.7), (2.4, 3.0, 0.12), rot=(0, 0, s * -10))               # stub wings
-        p.box("metal_dark", (s * 3.0, 2.5, 1.72), (2.0, 0.6, 0.1), rot=(0, 0, s * -10))               # flaps
-        p.box("alien_grey", (s * 1.7, 1.9, 1.7), (0.9, 2.6, 0.12))                                    # wing root, out to the stub wing
-        p.cyl("metal_dark", (s * 3.4, 1.5, 1.6), 0.55, 2.2, n=8, axis="y")                           # engine pods
-        p.cyl("alien_grey", (s * 3.4, 0.35, 1.6), 0.62, 0.2, n=8, axis="y")                           # intake ring
-        p.cyl("black", (s * 3.4, 0.22, 1.6), 0.42, 0.06, n=8, axis="y")
-        p.cyl("glow_cyan", (s * 3.4, 2.62, 1.6), 0.4, 0.06, n=8, axis="y")
-        p.box("alien_dark", (s * 1.52, 0.8, 1.65), (0.14, 2.0, 0.6))                                   # a sliding door on each side (on the hull's side ridge)
-        p.box("glow_cyan", (s * 1.6, 0.2, 1.65), (0.06, 0.08, 0.5))
-        for y in (-1.0, 2.2):                                                                         # landing gear: a strut, an actuator and a pad
-            props_lib.rod(p, "metal_dark", (s * 1.25, y, 1.25), (s * 1.5, y, 0.1), 0.16)
-            props_lib.rod(p, "alien_grey", (s * 0.9, y, 0.95), (s * 1.45, y, 0.4), 0.1)
-            p.cyl("alien_grey", (s * 1.5, y, 0.05), 0.35, 0.1, n=8, top_radius=0.25)
-    p.box("alien_dark", (0, 3.58, 1.4), (1.8, 0.16, 1.5))                                              # rear ramp
-    p.box("glow_cyan", (0, 3.66, 1.5), (1.2, 0.06, 0.7))
-    p.cyl("metal_dark", (0, -0.5, 2.7), 0.35, 0.3, n=8)                                                # sensor dome
-    return p
+    outline = mirrored([(0.3, -5.5), (5.22, 3.6), (4.3, 4.61), (1.6, 3.0)])
+    hull = solid([[(x * 0.8, y * 0.8, 0.86) for x, y in outline], [(x, y, 1.3) for x, y in outline], [(x * 0.45, y * 0.45, 1.75) for x, y in outline]])
+    boot = box_bm(-0.45, 0.45, 0.9, 1.6, 1.0, 3.0)
+    cockpit_hull(p, hull, 0.0, 0.3, 0.9, SHADOW, extra=(boot,), open_degrees=48.0)
+    fit_.station(p, (0.0, 0.3, 0.9))
+    lid(p, "CargoLid", (0.0, 1.6, 1.781), (0.98, 0.704), SHADOW)
+    p.box(METAL, (0, 1.6095, 1.665), (0.98, 0.031, 0.17))      # the lip under the hinge: the hull behind the bay falls away below the barrel
+    fit_.hold(p, (0.0, 1.25, 1.0), (0.9, 0.7, 0.7))
+    for x, y in ((0.0, -3.9), (-3.5, 2.95), (3.5, 2.95)):
+        eng.antigrav(p, (x, y, 0.82), 0.5, 6, coil_size=0.16, emitters=False)
+        p.cyl(CYAN, (x, y, 0.83), 0.3, 0.14, n=10)
+    for sx in (-1, 1):
+        rod(p, METAL, (sx * 0.95, -1.6, 1.6), (sx * 2.1, 1.7, 1.55), 0.12)
+    p.box(METAL, (0, 2.0, 1.66), (1.4, 0.7, 0.16))
+    eng.reactor(p, (0.0, 2.95, 1.3), 0.8, radius=0.34, pipes=False)
+    return fit_.done(p)
 
 
 @piece("ships", "MIBCraft")
 def mib_craft():
-    """An 8 m black craft: a smooth flattened wedge with a dark canopy, a ring of edge lamps, twin rear emitters, a tail fin and two antennae."""
+    """A black stingray: broad swept wings, a long sting of a tail, two tall fins, two nozzles."""
     p = Prop("SH_MIBCraft_01")
-    st = ((-4.0, 0.12, 0.08), (-3.4, 0.7, 0.2), (-2.4, 1.6, 0.4), (-1.0, 2.5, 0.55), (0.5, 3.0, 0.62), (2.0, 3.0, 0.6), (3.2, 2.2, 0.45), (3.9, 1.4, 0.3), (4.1, 1.0, 0.22))
-    p.loft_rings("shadow", [common.ring_y(y, 0, 2.5, w, h, n=10, p=2.6) for y, w, h in st])
-    p.loft_rings("glass", [common.ring_y(y, 0, z, w, h, n=8, p=2.2) for y, z, w, h in
-                           ((-2.6, 2.8, 0.3, 0.1), (-1.8, 3.05, 0.8, 0.3), (-0.4, 3.12, 1.0, 0.32), (0.6, 3.0, 0.8, 0.2))])
-    for y0 in (-2.0, 0.5, 2.6):                                                                          # panel rings round the hull
-        def wh(y):
-            for (ya, wa, ha), (yb, wb, hb) in zip(st, st[1:]):
-                if ya <= y <= yb:
-                    t = (y - ya) / (yb - ya)
-                    return wa + (wb - wa) * t, ha + (hb - ha) * t
-            return 1.0, 0.2
-        (wa, ha), (wb, hb) = wh(y0 - 0.06), wh(y0 + 0.06)
-        p.loft_rings("metal_dark", [common.ring_y(y0 - 0.06, 0, 2.5, wa + 0.04, ha + 0.04, n=10, p=2.6),
-                                    common.ring_y(y0 + 0.06, 0, 2.5, wb + 0.04, hb + 0.04, n=10, p=2.6)], cap=True)
-    for y, w in ((-1.0, 2.5), (0.5, 3.0), (2.0, 3.0), (3.2, 2.2)):                                      # edge lamps
-        for s in (-1, 1):
-            p.box("paint_white", (s * w, y, 2.5), (0.2, 0.2, 0.14))
-    for s in (-1, 1):
-        nozzle(p, s * 1.0, 4.0, 2.5, 0.3, 0.3)
-        props_lib.rod(p, "shadow", (s * 2.9, 1.5, 2.6), (s * 3.3, 2.6, 2.9), 0.16)                    # wing tip fins
-    p.box("shadow", (0, 3.0, 3.2), (0.12, 1.8, 1.0), taper=0.5)                                        # tail fin
-    p.cyl("metal_dark", (0, 0.0, 1.9), 0.6, 0.1, n=6)                                                   # under the flat belly (z 1.93)
-    p.cyl("glow_cyan", (0, 0.0, 1.83), 0.5, 0.06, n=6)
-    props_lib.rod(p, "metal_dark", (-0.8, 2.6, 3.0), (-1.0, 3.4, 3.9), 0.05)
-    props_lib.rod(p, "metal_dark", (0.8, 2.6, 3.0), (1.0, 3.4, 3.9), 0.05)
-    p.box("black", (0, 3.9, 2.5), (1.6, 0.2, 0.2))
+    outline = mirrored([(0.35, -4.0), (1.2, -2.2), (3.38, 1.3), (2.9, 2.0), (1.1, 1.6), (0.3, 4.35)])
+    hull = solid([[(x * 0.75, y * 0.85, 1.85) for x, y in outline], [(x, y, 2.3) for x, y in outline], [(x * 0.5, y * 0.55, 2.77) for x, y in outline]])
+    cockpit_hull(p, hull, 0.0, -0.1, 1.92, SHADOW)
+    fit_.station(p, (0.0, -0.1, 1.92))
+    for sx in (-1, 1):
+        put(p, yz_prism([(0.5, 2.55), (1.7, 2.45), (2.5, 3.9), (2.05, 3.9)], sx * 1.1 - 0.06, sx * 1.1 + 0.06), SHADOW)
+        eng.thruster(p, (sx * 0.68, 2.05, 2.86), 0.34, glow=AMBER)
+        p.box(METAL, (sx * 0.68, 1.85, 2.56), (0.16, 0.55, 0.14))
+        p.box(CYAN, (sx * 1.9, 0.6, 2.55), (0.5, 0.12, 0.08))
+    p.box(METAL, (0, 3.4, 2.3), (0.16, 1.8, 0.2))
+    return fit_.done(p)
+
+
+@piece("ships", "ProbeDrone")
+def probe_drone():
+    """An uncrewed eye: a ball with one great lens, two sensor paddles, a small thruster and three trailing antennae."""
+    p = Prop("SH_ProbeDrone_01")
+    put(p, turned_solid([(-0.62, 0.15), (-0.45, 0.48), (0.0, 0.66), (0.45, 0.48), (0.62, 0.15)], (0, 0, 1.7), n=12), METAL)
+    put(p, turned_solid([(-0.8, 0.34), (-0.72, 0.34), (-0.55, 0.42)], (0, 0, 1.7), n=12, axis="y"), GREY)
+    p.cyl(CYAN, (0, -0.8, 1.7), 0.2, 0.05, n=10, axis="y")
+    for sx in (-1, 1):
+        rod(p, GREY, (sx * 0.55, 0, 1.75), (sx * 0.85, 0, 1.75), 0.1)
+        p.box(GREY, (sx * 0.96, 0, 1.75), (0.22, 0.5, 0.75), rot=(0, sx * 12, 0))
+    eng.bell(p, (0, 0.6, 1.7), 0.24, 0.3, glow=CYAN)
+    for deg in (90, 210, 330):
+        x, y = polar(0.3, deg)
+        chain(p, GREY, [(x, y, 1.25), (x * 2.0, y * 2.0, 0.98), (x * 2.6, y * 2.6, 0.76)], 0.06)
+    chain(p, METAL, [(0, 0.1, 2.25), (0, 0.25, 2.36)], 0.05)
+    fit(p, (-1.07, -0.927, 0.76, 1.07, 0.927, 2.36))
     return p
 
 
-MOTHER = [(0.0, 6.0), (1.0, 16.0), (2.0, 34.0), (3.5, 40.0), (5.0, 40.0), (7.0, 36.0), (9.0, 30.0), (11.0, 23.0), (13.0, 16.0), (15.0, 11.0), (17.0, 8.0)]
+# ===== craft with a walk-in room =================================================================================================
+
+@piece("ships", "DropShip")
+def drop_ship():
+    """A squat troop hopper: a clear bubble cab for two, a long hold with a tail door, four ducted fans on stubby shoulders, two skids."""
+    p = Prop("SH_DropShip_01")
+    entry = Entry(3.55, 0.6, 1.5, 1.95, front=1)
+
+    def section(y):
+        return [(x, y, z) for x, z in ((-1.0, 0.3), (1.0, 0.3), (1.45, 0.75), (1.45, 2.3), (1.1, 2.75), (-1.1, 2.75), (-1.45, 2.3), (-1.45, 0.75))]
+    hold = solid([section(-1.45), section(3.45)])
+    nose = [[(x, y, z) for x, z in ring_] for y, ring_ in (
+        (-1.45, ((-1.0, 0.35), (1.0, 0.35), (1.4, 0.8), (1.4, 2.0), (0.85, 2.6), (-0.85, 2.6), (-1.4, 2.0), (-1.4, 0.8))),
+        (-3.1, ((-0.8, 0.35), (0.8, 0.35), (1.15, 0.7), (1.15, 1.2), (0.6, 1.5), (-0.6, 1.5), (-1.15, 1.2), (-1.15, 0.7))),
+        (-4.4, ((-0.3, 0.6), (0.3, 0.6), (0.45, 0.7), (0.45, 0.95), (0.25, 1.05), (-0.25, 1.05), (-0.45, 0.95), (-0.45, 0.7))))]
+
+    def skin(c, n):
+        return DARK if c.z < 0.75 else GREY
+    well = solid([[(sx * w, y, z) for sx, z in ((-1, 0.6), (1, 0.6), (1, 3.0), (-1, 3.0))] for y, w in ((-3.2, 0.8), (-2.98, 0.945), (-1.44, 0.945))])
+    cab = ((well, lambda c: abs(c.x) <= 0.97 and -3.22 <= c.y <= -1.2 and c.z >= 0.58),
+           (box_bm(-0.95, 0.95, -1.5, -1.2, 0.6, 2.3), lambda c: False))
+    ship_kit.hull_with_door(p, entry, [(hold, skin), (faceted(solid(nose)), skin)], box_room(1.1, -1.3, 3.36, 0.6, 2.6), (GREY, DARK, GREY, GREY), 0.3, 0.3,
+                            margin=0.12, extra=cab)
+    drop_bubble(p)
+    for sx in (-1, 1):
+        drop_side(p, sx)
+    drop_cabin(p)
+    entry.door(p, (METAL, GREY, CYAN, DARK), bands=((1.25, 1.4),), treads=4)
+    return fit_.done(p)
+
+
+def faceted(bm):
+    """The solid in triangles: a warped quad left to the boolean gives a rim that doubles back on itself."""
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    return bm
+
+
+def drop_bubble(p):
+    """The cab's glass: one layer of clear panes in a metal frame."""
+    rings = [[(x * w, y, base + z * h) for x, z in ((-1, 0), (-0.85, 0.65), (-0.45, 1), (0.45, 1), (0.85, 0.65), (1, 0))]
+             for y, w, h, base in ((-3.95, 0.4, 0.18, 1.08), (-3.0, 1.0, 0.99, 1.28), (-2.1, 1.1, 0.95, 1.75), (-1.44, 0.97, 0.4, 2.3))]
+    for a, b in zip(rings, rings[1:]):
+        for i in range(5):
+            p.poly("clear_glass", [a[i], a[i + 1], b[i + 1], b[i]], away_from=(0.0, (a[0][1] + b[0][1]) / 2, a[0][2] - 0.3))
+    p.poly("clear_glass", rings[0], facing=(0, -1, 0))
+    for i in (0, 2, 3, 5):
+        chain(p, METAL, [r[i] for r in rings], 0.07)
+    chain(p, METAL, rings[2], 0.08)
+
+
+def drop_side(p, sx):
+    """One side of the drop ship: two ducted fans, a skid and a tail fin."""
+    for y in (-1.15, 2.35):
+        cx = sx * 3.15
+        put(p, ring_solid([(0.82, -0.3), (1.08, -0.2), (1.08, 0.2), (0.92, 0.36), (0.78, 0.25)], 14, cx=cx, cy=y, cz=1.8), lambda c, n: METAL if n.z < 0.3 else GREY)
+        eng.ducted_fan(p, (cx, y, 1.82), 0.82)
+        p.box(GREY, (sx * 1.75, y, 1.82), (0.9, 0.55, 0.22))
+    rod(p, METAL, (sx * 1.35, -2.4, 0.07), (sx * 1.35, 2.5, 0.07), 0.2, 0.14)
+    rod(p, METAL, (sx * 1.35, -2.4, 0.07), (sx * 1.35, -2.9, 0.34), 0.2, 0.14)
+    for y in (-1.3, 1.8):
+        rod(p, METAL, (sx * 1.35, y, 0.1), (sx * 0.95, y, 0.45), 0.18)
+    put(p, yz_prism([(1.9, 2.7), (3.0, 2.7), (3.45, 2.95), (2.9, 2.95)], sx * 0.75 - 0.07, sx * 0.75 + 0.07), DARK)
+    p.box(CYAN, (sx * 1.47, 0.6, 1.62), (0.04, 0.9, 0.08))
+
+
+def drop_cabin(p):
+    """Two pilots under the bubble, two facing rows of fold-down seats and two gear racks."""
+    for sx in (1, -1):
+        fit_.station(p, (sx * 0.46, -2.3, 0.6))
+        for y in (0.75, 1.65, 2.55):
+            fit_.fold_seat(p, (sx * 0.86, y, 0.6), yaw=sx * -90.0)
+    fit_.rack(p, (-0.9, -0.1, 0.6), width=0.5, height=1.5, yaw=90.0)
+    fit_.cabinet(p, (0.86, -0.1, 0.6), 0.6, 0.45, 1.5, DARK, yaw=-90.0)
+    p.box(CYAN, (0, 1.6, 2.59), (0.3, 2.6, 0.03))
+    fit_.hold(p, (0.0, 1.0, 0.6), (0.36, 1.2, 1.9))
+    fit_.hold(p, (0.0, 3.16, 0.6), (1.4, 0.34, 1.9))
+
+
+@piece("ships", "Lander")
+def lander():
+    """A four-legged lander: a faceted pod held high on long splayed legs, an antigravity ring under it, a clear crown over its beacon."""
+    p = Prop("SH_Lander_01")
+    entry = Entry(-2.9, 1.2, 1.2, 2.6)
+    body = round_solid([(0.9, 1.0), (1.05, 2.5), (1.9, 3.0), (3.45, 2.75), (4.0, 1.7), (4.2, 0.6)], 12, 15.0, front=-2.6)
+    ship_kit.hull_with_door(p, entry, [(body, lambda c, n: DARK if c.z < 1.7 else METAL)], box_room(1.6, -1.75, 1.8, 1.2, 3.35), (METAL, DARK, METAL, METAL), 1.2, 1.4,
+                            margin=0.15)
+    eng.antigrav(p, (0, 0.45, 0.72), 1.15, 8, coil_size=0.24)
+    p.cyl(METAL, (0, 0.45, 0.82), 0.5, 0.2, n=8)
+    for x, y in ((1.15, 0.45), (-1.15, 0.45), (0, 1.6)):
+        rod(p, METAL, (0, 0.45, 0.8), (x, y, 0.72), 0.08)
+    dome(p, [circle(r, z, 10) for z, r in ((4.15, 1.2), (4.55, 0.85), (4.82, 0.1))])
+    p.cyl(AMBER, (0, 0, 4.42), 0.35, 0.5, n=6)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            chain(p, GREY, [(sx * 1.7, sy * 1.7, 2.3), (sx * 3.7, sy * 3.7, 2.9), (sx * 4.3, sy * 4.3, 0.18)], 0.34)
+            p.cyl(GREY, (sx * 4.3, sy * 4.3, 0.09), 0.55, 0.18, n=8)
+        p.cyl(AMBER, (sx * 0.9, -2.6, 3.2), 0.16, 0.12, n=6, axis="y")
+    chain(p, GREY, [(0.5, 0.6, 4.1), (0.7, 0.9, 5.0)], 0.1)
+    for sx in (1, -1):
+        fit_.station(p, (sx * 1.0, -0.6, 1.2))
+        fit_.viewscreen(p, (sx * 1.0, -0.6, 1.2), width=0.72)
+    eng.reactor(p, (-1.15, 1.15, 1.2), 1.6, radius=0.3)
+    eng.rail(p, [(-1.55, 0.65), (-0.68, 0.65), (-0.68, 1.6)], 1.2)
+    fit_.cabinet(p, (1.3, 1.15, 1.2), 0.7, 0.5, 1.6, GREY, yaw=-90)
+    fit_.hold(p, (0.0, 0.9, 1.2), (1.0, 0.9, 1.9))
+    entry.door(p, (GREY, METAL, AMBER, DARK), bands=((1.3, 1.5),), treads=7)
+    return fit_.done(p)
+
+
+@piece("ships", "Scout")
+def scout():
+    """A small one-seat flying saucer: a grey disc with a lit rim, a cockpit under a lifting bubble, three short legs and an antigravity ring."""
+    p = Prop("SH_Scout_01")
+    floor = 2.2
+    profile = ((0.85, 1.6), (1.35, 3.4), (2.0, 4.67), (2.3, 4.67), (2.75, 3.3), (floor + ship_kit.COAMING, 1.5))
+    disc = round_solid(profile, 16, 11.25)
+
+    def skin(c, n):
+        if c.z < 1.4:
+            return METAL
+        return DARK if 2.0 < c.z < 2.35 else GREY
+    cockpit_hull(p, disc, 0.0, 0.15, floor, skin)
+    fit_.station(p, (0.0, 0.15, floor))
+    put(p, ring_solid([(4.0, -0.04), (4.3, -0.04), (4.3, 0.04), (4.0, 0.04)], 16, cz=2.48, phase=11.25), CYAN)
+    eng.antigrav(p, (0, 0, 0.74), 1.2, 8, coil_size=0.24)
+    p.cyl(METAL, (0, 0, 0.82), 0.6, 0.1, n=10)
+    for deg in (90, 210, 330):
+        x, y = polar(1.0, deg)
+        chain(p, GREY, [(x * 2.4, y * 2.4, 1.3), (x * 3.3, y * 3.3, 0.1)], 0.22)
+        p.cyl(GREY, (x * 3.3, y * 3.3, 0.07), 0.38, 0.14, n=8)
+    for deg in (20, 160):
+        x, y = polar(3.55, deg)
+        p.cyl(AMBER, (x, y, 2.68), 0.16, 0.12, n=6)
+    for r, z in ((4.45, 2.365), (3.75, 2.6), (3.05, 2.8), (2.35, 2.92)):          # the way up to the cockpit, over the back of the disc
+        p.box(METAL, (0, r, z), (0.6, 0.22, 0.07))
+    chain(p, METAL, [(-1.1, 1.0, 3.05), (-1.5, 1.45, 4.55), (-1.6, 1.55, 4.96)], 0.08)
+    p.cyl(CYAN, (-1.6, 1.55, 4.97), 0.07, 0.06, n=6)
+    return fit_.done(p)
+
+
+def oval(y, w, z=3.31, squash=0.815, n=14):
+    return [(w * cos(math.tau * k / n), y, z + w * squash * sin(math.tau * k / n)) for k in range(n)]
+
+
+RAMP_Y, RAMP_LENGTH, RAMP_HALF, RAMP_ANGLE, CIGAR_FLOOR = 1.6, 4.8, 0.6, 23.45, 2.1
+RAMP_PIVOT = 1.32                                        # the belly's own height there: the hinge shows under the hull and the pan's front swings clear
+LIP, WALK_TOP = 0.36, CIGAR_FLOOR - 0.032                # the fixed sill that covers the gap the open ramp leaves at floor level, and the walkway under it
+
+
+def under_floor(half, y0, y1, top):
+    """A block below `top`, from y0 to y1."""
+    return box_bm(-half, half, y0, y1, -0.5, top)
+
+
+def cigar_hulls():
+    """The spindle and its three collars; the spindle is cut where a collar lies, so no two faces share a place."""
+    spindle = solid([oval(y, w) for y, w in ((-9.15, 0.12), (-8.3, 0.85), (-6.5, 1.75), (-4.0, 2.35), (0.0, 2.5), (4.0, 2.35), (6.0, 1.9), (7.8, 1.0),
+                                             (9.05, 0.15))])
+    collars = [solid([oval(y - 0.4, w - 0.15), oval(y - 0.2, w), oval(y + 0.2, w), oval(y + 0.4, w - 0.15)]) for y, w in ((-4.2, 2.6), (0.0, 2.75), (4.2, 2.6))]
+    return [(ship_kit.cut(spindle, [c.copy() for c in collars]), GREY), *[(c, METAL) for c in collars]]
+
+
+def belly_ramp(p, hulls):
+    """The part `ShipRamp`: the slice of the belly under the aft floor, with the walkway on it. Shut, the tail is whole; open, its end rests on the ground."""
+    ship_kit.hinge_lugs(p, METAL, RAMP_HALF, RAMP_Y, RAMP_PIVOT, ship_kit.KNUCKLE)
+    for sx in (-1, 1):                                    # straps from the lugs up into the belly
+        p.box(METAL, (sx * (RAMP_HALF + 0.05), RAMP_Y - 0.02, RAMP_PIVOT + 0.07), (0.09, 0.04, 0.14))
+    with p.part(ship_kit.RAMP, pivot=(0, RAMP_Y, RAMP_PIVOT), kind=ship_kit.HINGE, axis="x", limit=-RAMP_ANGLE, rest=0.0):
+        block = under_floor(RAMP_HALF, RAMP_Y + 0.004, RAMP_Y + RAMP_LENGTH, WALK_TOP - 0.1)
+        for bm, colour in hulls:
+            part = ship_kit.cut(bm.copy(), [block.copy()], "INTERSECT")
+            if part.faces:
+                put(p, part, colour)
+        put(p, box_bm(-RAMP_HALF, RAMP_HALF, RAMP_Y + 0.004, RAMP_Y + RAMP_LENGTH, WALK_TOP - 0.1, WALK_TOP), METAL)
+        for k in range(1, 12):
+            ship_kit.inlay(p, METAL, DARK, (0, RAMP_Y + k * 0.4, WALK_TOP), (0.76, 0.08, 0.002))
+        for sx in (-1, 1):
+            ship_kit.inlay(p, METAL, CYAN, (sx * 0.52, RAMP_Y + RAMP_LENGTH / 2 + 0.2, WALK_TOP), (0.05, RAMP_LENGTH - 0.5, 0.002))
+            ship_kit.put(p, ship_kit.barrel_x(*sorted((sx * (RAMP_HALF - 0.24), sx * RAMP_HALF)), RAMP_Y, RAMP_PIVOT), METAL)
+
+
+def cigar_skin(colour, in_room, in_bay):
+    """The colours of one of the spindle's solids: its own outside and on the room's walls, dark on the deck and in the ramp's bay."""
+    def skin(c, n):
+        if in_room(c):
+            return DARK if n.z > 0.7 else colour
+        return DARK if in_bay(c) else colour
+    return skin
+
+
+def collar_lamps(p):
+    for y, w in ((-4.2, 2.6), (0.0, 2.75), (4.2, 2.6)):
+        for x, _, z in oval(y, w)[::2]:
+            if not (abs(x) < 0.8 and z < CIGAR_FLOOR):
+                p.box(CYAN, (x, y, z), (0.2, 0.3, 0.2))
+
+
+@piece("ships", "Cigar")
+def cigar():
+    """A long smooth spindle with three thick drive collars, a reactor in the aft room and a belly ramp under the tail."""
+    p = Prop("SH_Cigar_01")
+    hulls = cigar_hulls()
+    half, aft = RAMP_HALF + 0.004, RAMP_Y + RAMP_LENGTH + 0.018      # the belly curves up past the ramp's end: the room stops there
+    slot = under_floor(half, RAMP_Y, aft, CIGAR_FLOOR + 0.003)
+    cutters = [box_bm(-1.7, 1.7, -4.3, 4.5, CIGAR_FLOOR, 4.3), box_bm(-half, half, 4.4, aft, CIGAR_FLOOR, 3.95), slot,
+               ship_kit.barrel_x(-half - 0.11, half + 0.11, RAMP_Y, RAMP_PIVOT, ship_kit.KNUCKLE + 0.001)]
+    rooms = ship_kit.any_of(ship_kit.in_box(1.7, -4.3, 4.5, CIGAR_FLOOR, 4.3), ship_kit.in_box(half, 4.4, aft, CIGAR_FLOOR, 3.95))
+    bay = ship_kit.in_box(half, RAMP_Y, aft, 0.0, CIGAR_FLOOR - 0.01)
+    for bm, colour in hulls:
+        put(p, bm.copy(), cigar_skin(colour, rooms, bay), [c.copy() for c in cutters])
+    belly_ramp(p, hulls)
+    p.box(METAL, (0, RAMP_Y + LIP / 2, CIGAR_FLOOR - 0.015), (2 * half, LIP, 0.03))
+    p.box(METAL, (0, aft - 0.025, CIGAR_FLOOR - 0.015), (2 * half, 0.05, 0.03))     # over the ramp's end, which swings aft as it starts down
+    collar_lamps(p)
+    for sx in (1, -1):
+        p.box(AMBER, (sx * 0.55, -7.9, 3.9), (0.3, 0.5, 0.14))
+        fit_.station(p, (sx * 0.85, -3.1, 2.1))
+        for y in (-0.8, 0.3):
+            fit_.fold_seat(p, (sx * 1.48, y, 2.1), yaw=sx * -90.0)
+    fit_.viewscreen(p, (0.0, -3.1, 2.1), width=2.5)
+    fit_.tube(p, (1.25, 1.8, 2.1), height=1.9)
+    eng.reactor(p, (-1.25, 2.6, 2.1), 2.0, radius=0.42)
+    eng.rail(p, [(-1.65, 1.75), (-0.72, 1.75), (-0.72, 3.45), (-1.65, 3.45)], 2.1)
+    fit_.cabinet(p, (1.42, 3.3, 2.1), 1.0, 0.5, 1.6, METAL, yaw=-90)
+    fit_.hold(p, (0.0, -1.3, 2.1), (1.4, 1.2, 2.0))
+    return fit_.done(p)
+
+
+POD_WALL = ((0.55, 1.07), (1.0, 1.1), (2.0, 0.98), (2.42, 0.7))     # (height, corner radius) of the pod's room, inside its hull
+
+
+def pod_radius(profile, z):
+    for (z0, r0), (z1, r1) in zip(profile, profile[1:]):
+        if z <= z1:
+            return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+    return profile[-1][1]
+
+
+def in_pod(c):
+    if not 0.53 <= c.z <= 2.44:
+        return False
+    limit = pod_radius(POD_WALL, c.z) * cos(math.radians(15)) + 0.02
+    return all(c.x * cos(math.radians(30 * k)) + c.y * math.sin(math.radians(30 * k)) <= limit for k in range(12))
+
+
+@piece("ships", "EscapePod")
+def escape_pod():
+    """A squat capsule on a dark heat shield, one seat facing its ported hatch, a port each side, a rocket motor on its back."""
+    p = Prop("SH_EscapePod_01")
+    entry = Entry(-1.22, 0.55, 0.9, 1.9)
+    shield = round_solid([(0.0, 0.8), (0.22, 1.2), (0.45, 1.2)], 12, 15.0, front=-1.14)
+    hull = ((0.45, 1.18), (1.0, 1.22), (2.0, 1.1), (2.5, 0.78), (2.6, 0.5))
+    body = round_solid(hull, 12, 15.0, front=-1.14)
+
+    def striped(c, n):
+        return YELLOW if 1.25 < c.z < 1.6 else GREY
+    low, high, half = 1.68, 1.98, 0.21
+    ports = tuple((box_bm(*sorted((sx * 0.8, sx * 1.4)), -half, half, low, high), lambda c: False) for sx in (-1, 1))
+    ship_kit.hull_with_door(p, entry, [(shield, DARK), (body, striped)], (round_solid(POD_WALL, 12, 15.0), in_pod), (GREY, METAL, GREY, METAL), 0.5, 0.55,
+                            margin=0.12, extra=ports)
+    for sx in (-1, 1):
+        def pane(z, y, sx=sx):
+            return (sx * (pod_radius(hull, z) * cos(math.radians(15)) - 0.012), y, z)
+        p.poly(CLEAR, [pane(low, -half), pane(low, half), pane(high, half), pane(high, -half)], facing=(sx, 0, 0.1))
+        chain(p, METAL, [pane(low, -half), pane(low, half), pane(high, half), pane(high, -half), pane(low, -half)], 0.05)
+    p.cyl(METAL, (0, 0, 2.66), 0.36, 0.14, n=10)
+    p.cyl(CYAN, (0, 0, 2.75), 0.12, 0.05, n=8)
+    for deg in (20, 160):
+        x, y = polar(1.0, deg)
+        p.box(METAL, (x * 1.12, y * 1.12, 0.75), (0.14, 0.5, 0.9), rot=(0, 0, deg))
+    eng.rocket(p, (0.0, 1.17, 0.6), 0.22, axis="-z")
+    p.box(METAL, (0.0, 1.12, 1.1), (0.4, 0.16, 0.1))
+    fit_.station(p, (0.0, 0.22, 0.55))
+    entry.door(p, (METAL, GREY, YELLOW, DARK), bands=((0.8, 0.95),), treads=4, window=(1.16, 1.7, 0.29))
+    return fit_.done(p)
 
 
 @piece("ships", "Mothership")
 def mothership():
-    """An 80 m mothership: a 24-sided disc hull with a heavy rim, rows of lit windows, panel rings and seams, a spire with fins, six belly thrusters and hangar doors."""
+    """A vast crown: a broad disc with six pods on its rim, an antigravity ring under its stepped tower, a hangar inside."""
     p = Prop("SH_Mothership_01")
-    lathe(p, "alien_grey", MOTHER, n=24)
-    band(p, "metal_dark", MOTHER, 4.2, h=1.6, out=0.5, n=24)                                           # rim
-    band(p, "glow_cyan", MOTHER, 6.6, h=0.9, out=0.3, n=24)
-    band(p, "metal_dark", MOTHER, 9.0, h=0.4, out=0.2, n=24)
-    band(p, "metal_dark", MOTHER, 13.0, h=0.4, out=0.2, n=24)
-    for za, zb in ((9.0, 11.0), (11.0, 13.0)):
-        seams(p, "metal_dark", MOTHER, za, zb, 12, 0.5)
-    seams(p, "glow_cyan", MOTHER, 5.4, 5.8, 24, 0.45)                                                  # two rows of lit windows, lying on the slope
-    seams(p, "glow_cyan", MOTHER, 7.8, 8.2, 24, 0.45)
-    lathe(p, "alien_grey", [(17.0, 2.5), (30.0, 1.5), (34.0, 0.0001)], n=12)                            # spire
-    lathe(p, "glow_cyan", [(30.0, 1.6), (31.5, 1.7), (33.0, 0.5)], n=12)
-    for k in range(4):
-        a = math.radians(k * 90 + 45)
-        props_lib.rod(p, "metal_dark", (6.0 * math.cos(a), 6.0 * math.sin(a), 17.0), (1.4 * math.cos(a), 1.4 * math.sin(a), 26.0), 0.9)    # spire fins
-    for k in range(12):                                                                                  # underside lights
-        a = math.radians(k * 30)
-        zz = 1.0 + (30.0 - 16.0) / (34.0 - 16.0)                                                          # the underside's height at radius 30
-        p.box("glow_cyan", (30.0 * math.cos(a), 30.0 * math.sin(a), zz - 0.05), (1.6, 0.5, 0.5), rot=(0, 0, math.degrees(a)))
-    for k in range(6):                                                                                   # belly thrusters
-        a = math.radians(k * 60 + 30)
-        p.cyl("metal_dark", (20.0 * math.cos(a), 20.0 * math.sin(a), 0.7), 3.0, 1.4, n=8, top_radius=2.2)
-        p.cyl("glow_cyan", (20.0 * math.cos(a), 20.0 * math.sin(a), 0.1), 2.0, 0.2, n=8)
-    p.cyl("metal_dark", (0, 0, 0.25), 7.0, 0.5, n=12)                                                   # the dock under the centre
-    for k in range(4):                                                                                   # hangar doors in the rim
-        a = math.radians(k * 90)
-        p.box("alien_dark", (39.6 * math.cos(a), 39.6 * math.sin(a), 4.2), (9.0, 1.4, 2.6), rot=(0, 0, math.degrees(a) + 90))
-        p.box("glow_cyan", (40.35 * math.cos(a), 40.35 * math.sin(a), 3.1), (6.0, 0.2, 0.2), rot=(0, 0, math.degrees(a) + 90))
-    return p
+    entry = Entry(-37.0, 2.0, 8.0, 8.0)
+    disc = round_solid([(0.0, 8.0), (0.7, 22.0), (3.0, 34.0), (6.0, 36.5), (9.0, 33.0), (11.5, 24.0), (13.0, 15.0)], 24, 7.5, front=-36.5)
+    ship_kit.hull_with_door(p, entry, [(disc, lambda c, n: GREY if c.z < 3.0 else METAL)], box_room(13.0, -13.0, 13.0, 2.0, 9.2), (METAL, METAL, METAL, METAL),
+                            9.0, 25.0, margin=0.6)
+    for z0, z1, r0, r1, colour in ((12.6, 17.0, 12.0, 10.0, METAL), (17.0, 22.0, 8.0, 7.0, GREY), (22.0, 27.0, 5.0, 4.0, METAL), (27.0, 29.0, 6.5, 6.5, GREY)):
+        put(p, round_solid([(z0, r0), (z1, r1)], 12), colour)
+    p.cyl(GREY, (0, 0, 31.0), 1.2, 4.0, n=8, top_radius=0.5)
+    p.cyl(CYAN, (0, 0, 33.5), 0.9, 1.0, n=8)
+    eng.antigrav(p, (0, 0, 14.2), 14.0, 16, coil_size=1.3)
+    for x, y in (polar(35.5, d) for d in (0, 60, 120, 180, 240, 300)):
+        put(p, turned_solid([(1.5, 1.5), (3.5, 4.6), (7.5, 5.0), (10.0, 2.5)], (x, y, 0.0), n=10), GREY)
+        p.cyl(CYAN, (x, y, 10.2), 1.2, 0.5, n=8)
+        rod(p, METAL, (x * 0.93, y * 0.93, 9.0), (x * 0.3, y * 0.3, 15.0), 1.4, 1.0)
+    for k in range(24):
+        x, y = polar(35.9, k * 15 + 7.5)
+        if y > -30:
+            p.box(AMBER, (x * 0.995, y * 0.995, 6.2), (1.2, 1.2, 0.5), rot=(0, 0, k * 15 + 7.5))
+    hangar(p)
+    entry.door(p, (METAL, GREY, CYAN, DARK), bands=((3.5, 4.0), (5.5, 6.0)), treads=10)
+    return fit_.done(p)
+
+
+def hangar(p):
+    """What stands on the mothership's hangar deck, at a person's size: a bridge at the front, specimens and pods down the sides, berths aft."""
+    for sx in (1, -1):
+        hangar_side(p, sx)
+    for sx in (1, -1):
+        fit_.cabinet(p, (sx * 12.4, 7.2, 2.0), 2.0, 0.9, 2.4, METAL, yaw=sx * -90, door_role='LockerDoor' if sx > 0 else 'LockerDoor_2')
+        fit_.hold(p, (sx * 4.0, 5.6, 2.0), (2.2, 2.4, 5.0))
+    for start in (150, -30):
+        fit_.arc_bench(p, (0.0, 0.0, 2.0), 6.0, start, start + 60, base=METAL, seats=4)
+    eng.reactor(p, (0.0, 0.0, 2.0), 7.0, radius=2.0)
+    eng.rail(p, [polar(3.8, k * 45) for k in (1, 2, 3, 4, 5, 6, 7, 8, 1)], 2.0)
+
+
+def hangar_side(p, sx):
+    """One half of the hangar (sx +1 or -1)."""
+    where = (sx * 6.2, -11.5, 2.0)
+    fit_.station(p, where)
+    fit_.viewscreen(p, where, width=2.6, reach=1.3)
+    for y in (-7.0, -2.0, 3.0):
+        fit_.tube(p, (sx * 11.5, y, 2.0), height=3.2, radius=0.9)
+    fit_.crate(p, (sx * 7.0, -7.6, 2.0), (3.0, 3.0, 2.2), METAL)
+    fit_.crate(p, (sx * 7.0, -3.9, 2.0), (2.2, 2.2, 1.5), DARK)
+    fit_.crate(p, (sx * 7.0, -3.9, 3.5), (1.4, 1.4, 1.0), METAL, yaw=sx * 20)
+    fit_.rack(p, (sx * 10.0, 9.0, 2.0), width=2.4, height=2.4)
+    for x in (4.0, 6.6):
+        fit_.bunk(p, (sx * x, 12.45, 2.0), frame=METAL, lower=DARK, upper=GREY, length=2.3, depth=0.95)
+    for y in (6.0, 9.0):
+        sleep_pod(p, sx * 7.0, y)
+    for y in (-9.5, -5.5, 4.6):
+        fit_.locker(p, (sx * 12.6, y, 2.0), GREY, yaw=sx * -90, height=2.2)
+    for x in (1.6, 3.6):
+        console(p, sx * x, 9.6)
+    for y in (-8.0, 0.0, 8.0):
+        p.box(CYAN, (sx * 6.0, y, 9.16), (0.5, 4.0, 0.1))
+    p.box(DARK, (sx * 4.6, -3.0, 2.015), (0.2, 14.0, 0.03))
+
+
+def sleep_pod(p, x, y):
+    """A long-sleep capsule: a bed on a plinth under a clear lid."""
+    p.box(METAL, (x, y, 2.35), (2.3, 1.1, 0.7))
+    p.box(GREY, (x, y, 2.75), (2.0, 0.85, 0.12))
+    ship_kit.inlay(p, METAL, CYAN, (x, y - 0.55, 2.4), (1.2, 0.002, 0.14))
+    rings = [[(x + dx, y - 0.52, 2.7), (x + dx, y - 0.4, 3.15), (x + dx, y, 3.35), (x + dx, y + 0.4, 3.15), (x + dx, y + 0.52, 2.7)] for dx in (-1.1, 1.1)]
+    for i in range(4):
+        p.poly(CLEAR, [rings[0][i], rings[0][i + 1], rings[1][i + 1], rings[1][i]], away_from=(x, y, 2.7))
+    for ring_, out in zip(rings, (-1, 1)):
+        p.poly(CLEAR, ring_, facing=(out, 0, 0))
+        chain(p, METAL, ring_, 0.07)
+
+
+def console(p, x, y):
+    """A standing console: a desk with a slanted screen, worked from its front (-Y)."""
+    p.box(METAL, (x, y, 2.5), (1.4, 0.7, 1.0))
+    p.box(DARK, (x, y + 0.05, 3.12), (1.3, 0.5, 0.24))
+    ship_kit.inlay(p, DARK, CYAN, (x, y - 0.02, 3.24), (0.9, 0.28, 0.002))
+    ship_kit.inlay(p, METAL, AMBER, (x, y - 0.35, 2.9), (1.0, 0.002, 0.1))
 
 
 def run():
@@ -621,18 +505,16 @@ def run():
     for key in chosen:
         fn, group = PIECES[key]
         if group != row:
-            if row is None:
-                y = 0.0
-            elif group == "ships":
-                y += 90.0
-            else:
-                y += 3.0
+            if row is not None:
+                y += 90.0 if group == "ships" else 3.0
             row, x = group, 0.0
         prop = fn()
         obj, coll = prop.finish()
+        print(common.stats(obj))
         common.export_fbx(coll, f"Assets/Art/Global/Ships/{prop.name}.fbx")
         obj.location = (x, y, 0)
         x += max(0.8, obj.dimensions.x + (3.0 if group == "ships" else 0.4))
+    props_lib.write_interactions()
     print("ships done", len(chosen))
 
 

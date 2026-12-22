@@ -158,7 +158,7 @@ def _chicken_extras(ctx):
 
     def comb(bm):
         c.add_box(bm, (0, -0.195, 0.532), (0.013, 0.07, 0.04))                                           # comb
-        c.add_box(bm, (0, -0.229, 0.435), (0.015, 0.015, 0.045))                                         # wattle
+        c.add_box(bm, (0, -0.232, 0.439), (0.015, 0.015, 0.045))                                         # wattle
     ctx.make("comb", comb, lambda c_, n: "cloth_red", ["Head"], sub=0, smooth=False)
 
     _bird_eyes(ctx, CHICKEN_HEN)

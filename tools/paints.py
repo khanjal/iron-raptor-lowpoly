@@ -212,7 +212,10 @@ def auto_parts(path, entries, named=()):
         return []
     body = [r for r in rows if not entries[r[0]][0].startswith(("skin", "hair"))] or rows      # a person's main colour is their clothes, not their skin
     main = next((r for r in body if not neutral(entries[r[0]][1]) and r[1] >= body[0][1] / 2), body[0])
-    rows = ([main] + [r for r in rows if r is not main])[:MAX_PARTS]
+    rows = [main] + [r for r in rows if r is not main]
+    names = part_names().get(Path(path).stem, {})
+    seats = [r for r in rows[MAX_PARTS:] if names.get(entries[r[0]][0]) == "Seats"]      # seats can always be painted
+    rows = rows[:MAX_PARTS - len(seats)] + seats
     parts = [{"part": "Main" if i == 0 else part_label(entries[sw][0]), "swatch": sw, "hex": entries[sw][1]} for i, (sw, _) in enumerate(rows)]
     return parts
 

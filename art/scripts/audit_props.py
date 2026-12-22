@@ -444,6 +444,8 @@ def _hinge_edge_fault(role, g, parts):
         return None
     mlo = Vector((min(p.lo.x for p in mine), min(p.lo.y for p in mine), min(p.lo.z for p in mine)))
     mhi = Vector((max(p.hi.x for p in mine), max(p.hi.y for p in mine), max(p.hi.z for p in mine)))
+    if not isinstance(g["axis"], str):                  # a slanted spin axis has no hinge edge
+        return None
     axes = {"z": (0, 1), "x": (1, 2), "y": (0, 2)}[g["axis"]]
     for i in axes:
         off = min(abs(pivot[i] - mlo[i]), abs(pivot[i] - mhi[i]))
