@@ -278,6 +278,18 @@ def doorway():
     return any(not checks._block(found, ("x", 2.24, 0.12, k / 100 - 0.6, k / 100 + 0.6, FLOOR, 2.2)) for k in range(-8, 9))
 
 
+def stair_foot(look):
+    """What stands in the way in front of the first step: the stair's width, 1.0 deep, from 0.03 to 0.5 over the ground. The posts and
+    stringers at the flight's sides are left out."""
+    low, high = RAILS[LANES[0]]
+    front = -EDGE - 0.04
+    return inside(look, ((front - 1.0, front), (low + 0.04, high - 0.04), (0.03, 0.5)))
+
+
+def foot_clear():
+    return sorted(stair_foot(near(False)))[:4]
+
+
 def flicker():
     return checks.flickering(MODEL)[:8]
 
@@ -286,7 +298,7 @@ def flicker():
 def looks():
     """The slow looks, side by side in worker processes."""
     inworkers.WORKERS = min(8, inworkers.WORKERS)
-    works = (flicker, steps, room, tunnel, catwalk, unguarded, walker, doorway)
+    works = (flicker, steps, room, tunnel, catwalk, unguarded, walker, doorway, foot_clear)
     return dict(zip(works, inworkers.each(looked, works)))
 
 
@@ -306,6 +318,16 @@ class Lookout(unittest.TestCase):
         (height, low), (width, narrow) = looks()[room]
         self.assertGreaterEqual(height, 2.2, low)
         self.assertGreaterEqual(width, 1.2, narrow)
+
+    def test_nothing_stands_before_the_first_step(self):
+        self.assertEqual([], looks()[foot_clear])
+
+    def test_a_pad_before_the_first_step_would_be_found(self):
+        """The control: a made-up pad, 0.2 high, half a metre out from the step."""
+        x, y = -EDGE - 0.5, FAR
+        top = [(x - 0.2, y - 0.2, 0.2), (x + 0.2, y - 0.2, 0.2), (x + 0.2, y + 0.2, 0.2), (x - 0.2, y + 0.2, 0.2)]
+        pad = [(top[0], top[1], top[2]), (top[0], top[2], top[3])]
+        self.assertEqual(set(pad), set(stair_foot(bucketed(pad))))
 
     def test_the_walker_reaches_the_cab(self):
         self.assertEqual([], looks()[walker])

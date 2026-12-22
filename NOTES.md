@@ -690,20 +690,21 @@ below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED
 
 ## Garden set (farm map)
 
-26 models: flower bed strip, cabbage, lettuce, carrot and pumpkin as single plants, 2 m kitchen rows and 4 m field strips; tomatoes and beans;
-three kinds of cover clump in two shapes; hay stubble, a light reed clump and a light rusty container. Brief:
-the garden section of `docs/assets/briefs/farm-extras.md`. The site goes to 1,631 models.
-The tall hedge waits for the new bush design.
+50 models (`docs/assets/briefs/farm-extras.md`, the garden section); the site goes to 1,774 models.
+
+- **Field and kitchen garden** (`farm_vegetables.py`, `farm_staked.py`, `farm_cover.py`): cabbage, lettuce, carrot and pumpkin as single plants, 2 m rows and 4 m field strips;
+  tomatoes and beans; cover clumps in three kinds and two shapes; hay stubble, a light reed clump and a light rusty container.
+- **Bushes and hedges** from single leaves (`leaf_lib.py`, `farm_bushes.py`), with distant versions of 80 and 100 triangles. A plant is one object with one material,
+  so its stems and cores wear `GlobalPaletteLeaf` too. An engine must draw that material from both sides (FBX cannot say so).
+- **Yard** (`farm_blooms.py`, `farm_yard.py`): rose, hydrangea, sunflowers, raised beds, soil strip, two trellises, bird bath, bird house, arch, cold frame with a glass lid, gnome.
+
+Nothing was tried in a game engine.
 
 ## FBX nested parts and options, sizes from vertices (branch `fix/fbx-export`)
 
 `common.export_fbx` keeps a part hung on another part in its place (Blender's exporter only gets a baked child right when its parent has none) and writes only an option group's shown choice. `common._measure` takes sizes from vertices, not from the corners of each mesh's box: 17 manifest sizes changed, no GLB did. A person's manifest size is taken with the arms down while the GLB rests with them out, so `tests/test_model_sizes.py` compares only their height.
 A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.
 
-The bushes and hedges are rebuilt from single leaves (`leaf_lib.py`, `farm_bushes.py`): three bushes and two hedges with distant versions,
-ten models; the site goes to 1,688. In an engine, `GlobalPaletteLeaf` must be drawn from both sides (FBX cannot say so).
-
-**Garden yard** (`farm_blooms.py`, `farm_yard.py`): rose bush, hydrangea, sunflowers, raised beds, soil strip, two trellises, bird bath, bird house, arch, cold frame with a glass lid, gnome; 14 models, the site goes to 1,711. Nothing was tried in a game engine.
 
 ## Open on the people (branch `models/people-moves`)
 
@@ -776,4 +777,10 @@ offering them as moving parts. Not done: the reach of each control was chosen fo
 ## People's eyes (2026-12-22)
 
 **People's eyes** are built at 80 % (`EYE_SIZE` in `art/scripts/kit_body.py`: white, iris, lids, the eye's slide and the brows' height), the owner's pick from a comparison at 100, 80 and 65 %; the sheriff's and worker's own eye factors are 1.05 so that no human's eye falls under 0.16 of the face's width, and the Nordic's is 1.12 (from 1.15) so that it stays under 0.23 (`tests/test_people_eye_size.py`). The aliens' own eyes are unchanged; the Nordic is built with the human ones and has the change.
+
+GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by the stairs only; the iron ladder under the hatch is for looks and cannot be used. The hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture.
+
+## Bathhouse and pavilion (2026-12-22)
+
+GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py` and `camp_pavilion.py`; the site goes to 1,665 models. The bathhouse has two halves with three toilet stalls and two curtained showers each and 1.13 m free past an open stall door; toilets, sinks, mirrors and benches are slots. The pavilion has open timber trusses on stone piers, six slots for picnic tables with a 1.22 m aisle, and a two-sided fireplace whose flames are an option, off by default. Tests: `tests/test_camp_bathhouse.py`, `tests/test_camp_pavilion.py`. **Looked at:** both headless in Blender, outside and inside, the bathhouse also against a bright pink sky, where light between wall and roof would show: none. **Not done:** not tried in a game engine; the pavilion's firelight was not seen in the site's viewer.
 

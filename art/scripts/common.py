@@ -373,7 +373,7 @@ def glass_material(name=GLASS_MATERIAL_NAME, alpha=GLASS_ALPHA):
 
 
 def leaf_material():
-    """palette_material() seen from both sides (glTF doubleSided), for a model whose object says "two_sided"."""
+    """palette_material() under a name of its own, for a model whose object says "two_sided": the viewer and an engine draw it from both sides."""
     mat = bpy.data.materials.get(LEAF_MATERIAL_NAME)
     if mat is None:
         mat = palette_material().copy()

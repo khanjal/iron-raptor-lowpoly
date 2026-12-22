@@ -8,6 +8,8 @@ import unittest
 from tests import building_checks as checks
 from tests import house_checks
 from tests import inworkers
+from tests import test_nature
+from tests import test_paints
 from tests import test_big_buildings as big
 from tests import walk
 from tests.test_outdoor_doors import MODELS
@@ -36,7 +38,7 @@ def capsule():
         walk.SIZE, walk.KNEE = size, knee
 
 
-SHUT_OFF = (("DoorBunk", {"Room_Bunk"}), ("DoorBath", {"Room_Bath"}), (BACK, set()))
+SHUT_OFF = (("DoorBunk", {"Room_Bunk"}), ("DoorBath", {"Room_Bath"}))
 
 
 def reached():
@@ -61,6 +63,25 @@ def doorways():
             for door, (axis, line, middle, thick) in DOORWAYS.items()}
 
 
+def past_the_shut_back_door():
+    """The strips of the back doorway, 0.1 wide, that are open from 0.3 to 1.8 over the floor with its leaf shut."""
+    near = checks.bucketed(big.loaded(MODEL).triangles(lambda role: role != BACK))
+    axis, line, middle, thick = DOORWAYS[BACK]
+    return [n for n in range(12)
+            if not checks._block(near, (axis, line, thick, middle - 0.6 + n / 10, middle - 0.5 + n / 10, FLOOR + 0.3, 1.5))]
+
+
+def firewood_foot(model):
+    """The height of the lowest point of the firewood (the only thing of the swatch "log")."""
+    triangles, cells = test_nature.coloured(MODELS / (model + ".glb"))
+    return min(p[1] for tri, (column, row) in zip(triangles, cells) if test_paints.ENTRIES[row * 16 + column][0] == "log" for p in tri)
+
+
+def lies_on(foot, top):
+    """Whether something whose lowest point is `foot` lies on a surface at `top`: at it, or up to 4 mm in."""
+    return top - 0.004 <= foot <= top + 1e-4
+
+
 def flicker():
     return checks.flickering(MODEL)[:8]
 
@@ -71,9 +92,9 @@ def looked(work):
 
 @functools.lru_cache(maxsize=None)
 def looks():
-    """The three slow looks, side by side in worker processes."""
+    """The slow looks, side by side in worker processes."""
     inworkers.WORKERS = min(8, inworkers.WORKERS)
-    works = (reached, doorways, flicker)
+    works = (reached, doorways, flicker, past_the_shut_back_door)
     return dict(zip(works, inworkers.each(looked, works)))
 
 
@@ -107,25 +128,36 @@ class RangerCabin(unittest.TestCase):
             with self.subTest(door):
                 self.assertEqual(set(ROOMS) - rooms, found[door])
 
+    def test_the_shut_back_door_blocks_its_doorway(self):
+        """Every strip of its 1.2 width; that it is clear with the leaf open is checked with the other doorways."""
+        self.assertEqual([], looks()[past_the_shut_back_door])
+
     def test_no_step_is_higher_than_a_stride(self):
-        """The ground under a line from outdoors in through each outside door, every 2 cm."""
+        """The ground under lines from outdoors in through each outside door, 0.1 apart over 1.0 of its width, every 2 cm."""
         heights = checks.columns(checks.body_of(MODEL))
-        for door, x, start, end in ((MAIN, 0.0, -7.0, -2.5), (BACK, -3.0, 6.0, 2.5)):
-            with self.subTest(door):
-                last, rises = 0.0, []
-                for n in range(int(abs(end - start) / 0.02) + 1):
-                    y = start + (0.02 if end > start else -0.02) * n
-                    here = max((h for h, level in heights(x + 0.003, y) if level > 0.99 and h < 1.0), default=0.0)
-                    rises.append(abs(here - last))
-                    last = here
-                self.assertLessEqual(max(rises), STEP_MAX)
-                self.assertAlmostEqual(last, FLOOR, delta=0.01)
+        for door, middle, start, end in ((MAIN, 0.0, -7.0, -2.5), (BACK, -3.0, 6.0, 2.5)):
+            for x in (middle + k / 10 for k in range(-5, 6)):
+                with self.subTest(door, x=round(x, 1)):
+                    last, rises = 0.0, []
+                    for n in range(int(abs(end - start) / 0.02) + 1):
+                        y = start + (0.02 if end > start else -0.02) * n
+                        here = max((h for h, level in heights(x + 0.003, y) if level > 0.99 and h < 1.0), default=0.0)
+                        rises.append(abs(here - last))
+                        last = here
+                    self.assertLessEqual(max(rises), STEP_MAX)
+                    self.assertAlmostEqual(FLOOR, last, delta=0.01)
 
     def test_the_flames_are_an_option_hidden_at_first(self):
         fire = big.manifest_entry(MODEL)["options"][0]
         self.assertEqual(("Fire", "Out", ["Out", "Burning"]), (fire["name"], fire["default"], [c["name"] for c in fire["choices"]]))
         emitters = json.loads((MODELS / (MODEL + ".interactions.json")).read_text(encoding="utf-8"))["emitters"]
         self.assertEqual(["Fire", "Burning"], emitters["Light_Fire"]["option"])
+
+    def test_the_firewood_lies_on_the_hearth(self):
+        """The logs are there with the fire out and burning alike."""
+        top = FLOOR + 0.05
+        self.assertTrue(lies_on(firewood_foot(MODEL), top), firewood_foot(MODEL))
+        self.assertFalse(lies_on(top + 0.017, top))
 
     def test_the_beams_leave_headroom(self):
         heights = checks.columns(checks.body_of(MODEL))
