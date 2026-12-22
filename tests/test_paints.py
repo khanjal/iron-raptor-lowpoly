@@ -16,6 +16,7 @@ import catalog  # noqa: E402
 import check_site  # noqa: E402
 import make_manifest as mm  # noqa: E402
 import paints  # noqa: E402
+from tests import test_nature  # noqa: E402
 
 MODELS = ROOT / "site" / "models"
 ENTRIES = paints.palette_entries()
@@ -335,7 +336,48 @@ def season_faults(asset, shares):
                   and not (seasons and all(turned(k)))]
 
 
+ENOUGH = 0.25          # of a model's visible surface: what a preset changes, unless it is named after the part it changes
+
+
+def seen_areas(asset):
+    """{swatch: visible area} of a model: every face but those lying on the floor."""
+    tris, cells = test_nature.coloured(ROOT / "site" / asset["glb"])
+    out = {}
+    for (a, b, c), (column, row) in zip(tris, cells):
+        if all(abs(p[1]) < 1e-3 for p in (a, b, c)):
+            continue
+        n = test_nature.cross(test_nature.sub(b, a), test_nature.sub(c, a))
+        out[row * 16 + column] = out.get(row * 16 + column, 0.0) + test_nature.dot(n, n) ** 0.5 / 2
+    return out
+
+
+def preset_faults(asset, areas):
+    """The presets that change too little to be told apart and do not say what they change."""
+    parts = {p["swatch"]: p["part"].lower() for p in asset.get("paintable", [])}
+    out = []
+    for preset in asset.get("paints", [])[1:]:
+        changed = {int(k) for k in preset["swap"]}
+        share = sum(areas.get(k, 0.0) for k in changed) / sum(areas.values())
+        if share < ENOUGH and not any(parts[k] in preset["name"].lower() for k in changed if k in parts):
+            out.append(f"{preset['name']} changes {share:.0%}")
+    return out
+
+
 class NatureColours(unittest.TestCase):
+    def test_every_preset_shows(self):
+        for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]:
+            if a["type"].startswith("nature/") and a.get("paints"):
+                with self.subTest(a["id"]):
+                    self.assertEqual(preset_faults(a, seen_areas(a)), [])
+
+    def test_the_preset_check_fails(self):
+        asset = {"paintable": [{"swatch": 1, "part": "Stone"}, {"swatch": 2, "part": "Moss"}],
+                 "paints": [{"name": "Grey", "swap": {}}, {"name": "Green", "swap": {"2": "#00FF00"}}]}
+        self.assertEqual(preset_faults(asset, {1: 0.9, 2: 0.1}), ["Green changes 10%"])
+        self.assertEqual(preset_faults(asset, {1: 0.6, 2: 0.4}), [])
+        asset["paints"][1]["name"] = "Dry moss"
+        self.assertEqual(preset_faults(asset, {1: 0.9, 2: 0.1}), [])
+
     def test_every_colour_of_a_nature_model_can_be_changed(self):
         outside = set()
         for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]:

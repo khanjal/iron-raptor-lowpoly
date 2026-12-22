@@ -233,6 +233,9 @@ def water_tap():
     tube(p, "copper", [(0, -0.075, 0.73), (0, -0.075, 0.8)], 0.012, n=6)
     for a, b in (((-0.05, -0.075, 0.8), (0.05, -0.075, 0.8)), ((0, -0.125, 0.803), (0, -0.025, 0.803))):
         tube(p, "label_red", [a, b], 0.01, n=6)
+    p.emit("sound", "Water", pos=(0.0, -0.15, 0.66), event="tap_water", loop=True, loudness=0.2, when="on")
+    p.emit("switch", "Tap", pos=(0.0, -0.075, 0.8), controls=["Water"], action="toggle", by=["human", "alien"])
+    p.trait("noisy")
     return p
 
 
@@ -259,6 +262,7 @@ def trail_camera():
     lathe(p, "screen", [(-0.19, 0.014), (-0.18, 0.016)], centre=(0.0, 0.89), axis="y", n=8)
     block(p, DARK, (-0.035, -0.17, 0.935), (0.035, -0.16, 0.975))
     lathe(p, WHITE, [(-0.17, 0.016), (-0.16, 0.016)], centre=(0.02, 0.83), axis="y", n=8)
+    p.trait("power", "possess")
     return p
 
 

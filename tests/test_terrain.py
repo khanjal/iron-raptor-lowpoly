@@ -83,6 +83,11 @@ def end_outline(tris, axis, at, back):
     return sorted(out)
 
 
+def turned_round(outline):
+    """An end's outline as the piece shows it after a half turn."""
+    return sorted((-along, high) for along, high in outline)
+
+
 def outline_faults(outlines):
     """The outlines that differ from the first by more than 2 mm, or have too few points to be an end at all."""
     first = outlines[0]
@@ -221,6 +226,12 @@ class TheRulesFail(unittest.TestCase):
         self.assertEqual(area_faults(BOX), [])
         self.assertTrue(area_faults(BOX + [((0.0, 1.0, 0.0), (0.2, 1.0, 0.0), (0.4, 1.0, 0.0))]))
 
+    def test_a_lopsided_end(self):
+        even = [(-0.5, 0.0), (0.0, 0.4), (0.5, 0.0)]
+        self.assertEqual(outline_faults([even, turned_round(even)]), [])
+        lopsided = [(-0.4, 0.0), (0.2, 0.4), (0.7, 0.0)]
+        self.assertTrue(outline_faults([lopsided, turned_round(lopsided)]))
+
     def test_opening(self):
         posts = nature.box((-1.0, 0.0, -0.5), (-0.7, 2.5, 0.5)) + nature.box((0.7, 0.0, -0.5), (1.0, 2.5, 0.5))
         way = (0.0, 1.2, 2.0, None)
@@ -298,6 +309,12 @@ class WaterModels(unittest.TestCase):
                 tris, colours = read(aid)
                 found = nature.faults(tris, size, scattered=aid in SCATTERED, colours=colours)
                 self.assertEqual(budget_faults(tris, budget) + found, [])
+
+    def test_the_broken_dam_fits_both_ends(self):
+        for aid, axis, at in DAM_ENDS:
+            with self.subTest(f"{aid} at {at}"):
+                end = end_outline(read(aid)[0], axis, at, HILL_BACK)
+                self.assertEqual(outline_faults([end, turned_round(end)]), [])
 
     def test_water_lies_over_its_floor(self):
         for aid, places in FLOOR_AT.items():

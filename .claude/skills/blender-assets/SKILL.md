@@ -127,6 +127,11 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 24. **A shut part's gap is 5 mm at most**, on ships as on buildings. If a ramp needs more to start moving, cover the gap with a fixed sill; do not widen it.
 25. **A round or flat part laid on a face of the same height flickers** (an emitter's underside on a belly ring's): step one of them 2 cm.
 26. **A boolean cut across a warped face folds over itself.** The exporter's triangles of the cut face can lie in the cutter's plane and flicker against the part that fills the cut (`ship_kit.pieces`, `tests/test_ship_flicker.py`).
+27. **What lies on the top stays on the top.** Grass or snow given to a whole loft also paints its back wall and underside: colour only the faces that look up and the lip that hangs over (`tests/test_terrain.py`).
+28. **A shared name brings shared fittings.** A prop whose name matches an `emitters.SPECS` key inherits its lights and switches: check the sidecar of every new model for entries it should not have, or lacks.
+29. **A hung thing is carried.** A hammock, fly, ring or lamp ends on a post, trunk, hook or wall that reaches the ground or its mount; a ring in mid-air carries nothing.
+30. **A marking that follows the mesh grid looks like pixels** (squares and stair steps): cut its own outline into the faces.
+31. **A colour template changes every zone that shows,** or is named after the part it changes; one zone left in the base colour (a third stone, a second lichen tone) reads as a fault (`tests/test_paints.py`).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

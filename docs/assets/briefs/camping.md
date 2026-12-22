@@ -19,7 +19,7 @@ Backpack, flashlight, thermos, cooler, picnic basket, axe, firewood stacks, `NT_
 - `CP_TentWall_01` canvas wall tent, 3.0 x 2.4 x 2.2, wooden ridge pole, rolled side, stove-pipe ring.
 - `CP_TentCollapsed_01` fallen dome, a pole through the cloth; `CP_TentTorn_01` ridge tent with a torn side and one pole down.
 - `CP_Tarp_01` lean-to on two poles; `_02` diamond pitch on a ridge rope; `CP_ScreenHouse_01` 3 x 3 x 2.1; `CP_Canopy_01` pop-up 3 x 3 x 2.6, scissor frame.
-- `CP_Hammock_01` between two posts, 3.2 long; `_02` without posts (origin between its two rings), with a rain fly.
+- `CP_Hammock_01` between two posts, 3.2 long; `_02` strapped between two slim tree trunks, with a rain fly.
 
 **Sleeping, 10**: `CP_SleepingBag_01` rolled, `_02` laid out closed (mummy, 1.95 x 0.70), `_03` open, `_04` rectangular; `CP_FoamMat_01` flat, `_02` rolled; `CP_AirMattress_01` 1.9 x 1.35; `CP_Cot_01` 1.9 x 0.7 x 0.42; `CP_CampPillow_01`, `_02` rolled jacket shape.
 
@@ -91,8 +91,8 @@ Everything stands or lies on z = 0; hand tools lie flat with their profile up. G
 | Model | Parts |
 |---|---|
 | LanternGas_01 | tank r 0.085 x 0.075 with pump, filler and valve knobs; collar on the tank; burner tube and hanging mantle inside a glass globe r 0.064 (z 0.09-0.21); 4 cage wires from the tank into the vented cap r 0.095; bail into the cap, top 0.35. Light |
-| LanternElectric_01, _02 | base r 0.062 x 0.05 with a button; LED column inside a globe r 0.048; 4 posts; cap; bail. `_01` 0.26 tall, `_02` globe retracted, bail folded flat on the cap. Light |
-| Headlamp_01 | band loop 0.17 x 0.20 x 0.022; lamp box on its front; lens in the box; button on top. Light |
+| LanternElectric_01, _02 | base r 0.062 x 0.05 with a button; LED column inside a globe r 0.048; 4 posts; cap; bail. `_01` 0.26 tall, `_02` globe retracted, bail folded flat on the cap. Light; its button the switch |
+| Headlamp_01 | band loop 0.17 x 0.20 x 0.022; lamp box on its front; lens in the box; button on top. Light; the button on top the switch |
 | Hatchet_01 | head 0.14 x 0.03 with a flared, ground edge; curved handle 0.39 through its eye; grip wrap at the end |
 | FoldingSaw_01 | two grip plates with a spine and butt block between them; rivet; `Blade` (hinge about z, 180) 0.20 toothed, folds into the slot |
 | Canteen_01, _02 | flat round bottle in a cover r 0.09, neck, cap, edge strap; `_02` turned steel bottle r 0.038 x 0.26 with a loop cap |
@@ -148,7 +148,7 @@ Metres, door toward -Y, ground z = 0. Every cloth piece is one closed sheet (ten
 | TentRidge_01 | slopes and end walls, one sheet | half-width 0.75, ridge 1.17, length 2.1; doorway 0.6 x 0.98 | floor slab inside |
 | | 2 A pole pairs; apex guys; corner pegs; `DoorLeft`, `DoorRight` (hinge z at the outer sides, 105) | poles 2.2 cm apart in y, side by side | along the end walls' edges, crossing at the ridge |
 | TentSolo_01 | tunnel sheet with both ends; 3 hoops; `Door` (-105) | sections: 0.9 x 0.92 front, 0.86 x 0.78 middle, 0.78 x 0.55 back, 2.2 long | hoops on the seams; guys from the front shoulders and the back |
-| TentCabin_01 | walls and hip roof, one sheet; floor | 3.6 x 2.7, eave 1.9, ridge 2.25 from x -0.9 to 0.9 | windows 0.7 x 0.55 (sides 0.9), sill 0.85 |
+| TentCabin_01 | walls and hip roof, one sheet; floor; mesh window in the door | 3.6 x 2.7, eave 1.9, ridge 2.25 from x -0.9 to 0.9 | windows 0.7 x 0.55 (sides 0.9), sill 0.85 |
 | | 4 corner poles, eave rails, hips, ridge; 4 guys | r 0.015-0.02 | outside the roof and corner seams |
 | | mesh panels in a tan surface frame, one seam on the sides | `clear_brown`, 5 mm | edges 1.2 cm into the cloth round the hole |
 | | `Door` 0.93 x 1.85 (-105), clear doorway 0.92 x 1.84; `ZipPull` (slides 1.65 up, rides on Door) | | hinge at the left jamb; pull on the free edge |
@@ -164,7 +164,7 @@ Metres, door toward -Y, ground z = 0. Every cloth piece is one closed sheet (ten
 | | `Door` 0.86 x 1.78 (-100): frame, kick panel, mesh, handle | | hinge beside the left door post |
 | Canopy_01 | 4 legs on foot plates, 4 scissor sides with pivots, 4 rafters, top with valance | 2.94 square, valance foot 1.85, peak 2.58 | crossing tubes 1.6 cm apart on a pin |
 | Hammock_01 | sling, 2 posts with collars, eyes and ropes | posts at x = +-1.54, 1.36 high; sling low point 0.45 | ropes from the gathered ends to the eyes |
-| Hammock_02 | sling, 2 rings, 2 spreader rods 0.45 up, ropes, ridge line, diamond fly, 4 cords | rings at x = +-1.6, z = 0 (the origin); sling low point -0.72; fly ridge 0.45 above the rings, sides to 0.18 | fly on the ridge line, its side corners tied to the rings |
+| Hammock_02 | sling, 2 trunks with branch stubs, 4 straps, ropes, ridge line, diamond fly, 4 cords | trunks at x = +-1.66, 2.0 high, on the floor (origin midway); sling 0.45 to 0.93, straps at 1.17 and 1.61, fly ridge 1.62, sides to 1.35 | ropes and cords into the lower straps, ridge line into the upper ones |
 
 ## Parts: sleeping (`camp_sleep.py`)
 Bags lie along Y with the head toward -Y; rolls lie along X.
@@ -211,5 +211,5 @@ Front -Y, ground z = 0. Signs are blank; arrows come from the board's shape.
 | FoodLocker_01 | hollow steel case on 4 feet, shelf, centre post; `DoorLeft`, `DoorRight` (hinge z, 110) with latches | 1.2 x 0.76 x 0.95 | knuckles at the outer edges, each door turning about their middle |
 | TentPad_01 | 4 timbers, gravel fill in large two-grey facets, corner spikes, 20 pebbles; 692 triangles | 3.6 x 3.0 x 0.1; top within 1.5 cm, every tent to 3.6 x 2.7 fits | gravel to the timbers, pebbles sunk in it along them |
 | TrailMarker_01 | post with cap and a painted blaze | 0.1 x 0.1 x 1.1 | |
-| WaterTap_01 | wooden post, standpipe, 2 straps, tap, handle, drain base with grate | 0.9 high | straps round the pipe into the post |
-| TrailCamera_01 | cut trunk, camera case, lens, sensor, strap round the trunk | 1.2 high, camera at 0.9 | strap through the case's back |
+| WaterTap_01 | wooden post, standpipe, 2 straps, tap, handle, drain base with grate; water sound at the spout, the handle its switch, trait noisy | 0.9 high | straps round the pipe into the post |
+| TrailCamera_01 | cut trunk, camera case, lens, sensor, strap round the trunk; traits power, possess | 1.2 high, camera at 0.9 | strap through the case's back |
