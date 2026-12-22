@@ -114,9 +114,7 @@ quads, 2-3 flat colours). Everything builds faceted by default. A rounded `smoot
 
 ## Adding a person
 
-Add an entry to `CAST` in `scripts/gp_cast.py`: palette colours for skin, shirt, pants, shoes and hair, a hair style,
-a hat and extras, plus `scale` (height), `head_scale` and `shape` (neutral, masculine, feminine) for proportions, and, for a person, a role with an `mf` (build) in `data/content/builds.json` (an alien keeps `girth`). A new hat or extra is a few lines in `gp_builder.py`. The people share one rig, so the same
-clips play on every one of them.
+Add a recipe to `RECIPES` in `scripts/kit_cast.py`: a base body, a build, a skin and a list of pieces from the wardrobe (`kit_wardrobe_*.py`). Name its paint parts (at most six) in `data/part_names.json`, which also gives it the skin, hair and clothes presets. The people share one rig, so the same clips play on every one of them. `scripts/gp_people.py` (the `people` group of `build_all.py`) exports them.
 
 ## On the farm
 

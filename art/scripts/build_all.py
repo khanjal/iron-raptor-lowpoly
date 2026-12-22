@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 SCRIPTS = {
-    "bucket": "gt_bucket.py", "base": "gp_humanoid.py", "animals": "gn_animals.py", "birds": "gn_birds.py", "people": "gp_cast.py",
+    "bucket": "gt_bucket.py", "base": "gp_humanoid.py", "animals": "gn_animals.py", "birds": "gn_birds.py", "people": "gp_people.py",
     "props": "props_farm.py", "vehicles": "vehicles.py", "buildings": "buildings.py", "kit": "kit.py", "vegetation": "vegetation.py",
     "aliens": "aliens.py", "insectoid": "insectoid.py", "household": "household.py", "decor": "decor.py", "homestyles": "home_styles.py", "ships": "ships.py",
     "cars": "cars.py", "other_vehicles": "other_vehicles.py", "cars_fresh": "fresh_site.py",

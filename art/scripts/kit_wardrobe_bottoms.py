@@ -1,11 +1,13 @@
 """Bottoms: trousers and skirts (see kit_pieces)."""
 
+import functools
+
 from mathutils import Vector
 
 from fresh_mesh import blend
 from fresh_people import TORSO_STOPS
 from kit_body import LEG, PELVIS, THIGH, TORSO
-from kit_pieces import LAYERS, SIDES, TROUSER_EASE, Piece, laid, lip, piece, steps
+from kit_pieces import LAYERS, SIDES, TROUSER_EASE, Piece, laid, lip, piece, square, steps
 
 
 def ankle_free(figure, side):
@@ -49,6 +51,11 @@ def hem_height(f, low):
     return max(low, f.rise - .035) if f.rise else low
 
 
+def on_the_side(leg, middle):
+    """Whether a face's middle is on the outer side of the leg whose middle is at x = leg, for an inlay."""
+    return (middle.x - leg) * leg > .04 * abs(leg) and abs(middle.x) > abs(leg) + .03
+
+
 def legwear(low, draw):
     """A bottom reaching down to the height low."""
     return Piece(draw, ((TORSO, 0.0, 1.085), (LEG, low, 1.2)), ("bottom",), LAYERS["bottom"])
@@ -79,13 +86,14 @@ def cargo_trousers(colour="leaf_dark", belt="dark_brown"):
     """Loose work trousers with a flapped pocket on each thigh."""
     def draw(f, _head):
         hem = hem_height(f, .19)
+        start = len(f.s.faces)
         breeches(f, colour, belt, "metal_dark", hem, (.019, None))
-        for _side, sgn in SIDES:
-            cy, rx, _ry = f.leg_at(.68)
-            x = sgn * (f.leg_x() + rx + .020)
-            for low, high, out, paint in ((.62, .73, .014, colour), (.725, .755, .022, belt)):
-                pocket = [(x, cy - .045, low), (x, cy + .045, low), (x, cy + .045, high), (x, cy - .045, high)]
-                f.s.plate(pocket, (sgn * out, 0, 0), paint, f"thigh_{'l' if sgn > 0 else 'r'}")
+        seam = "navy" if colour != "navy" else "rubber"
+        for _side, sgn in SIDES:                  # a pocket on the side of each thigh: its seam and its flap, cut into the cloth
+            cy = f.leg_at(.68)[0]
+            outer_side = functools.partial(on_the_side, sgn * f.leg_x())
+            for low, high, deep, paint in ((.615, .735, .052, seam), (.625, .725, .043, colour), (.722, .762, .055, belt if belt != colour else seam)):
+                f.s.inlay(start, square(cy - deep, cy + deep, low, high), paint, outer_side, axes=(1, 2))
 
     return legwear(.19, draw)
 

@@ -263,7 +263,7 @@ def braid_hair(colour="hair_blond", tie="wood_dark"):
     """Parted in the middle and drawn down over the temples into one thick braid down the back."""
     def braid(f, head, shade):
         chin, y0 = head["chin"], head["y"]
-        stops = [(1.45, "spine_03"), (1.60, HEAD)]
+        stops = [(1.52, "spine_03"), (1.62, HEAD)]               # below the neck it stays on the back and does not sweep through it
         path = [(.094, .150, .046), (.130, .082, .062), (.152, .010, .048), (.158, -.050, .056), (.162, -.110, .040), (.162, -.165, .050),
                 (.160, -.215, .022), (.158, -.262, .040), (.156, -.305, .006)]
         over = .036 if f.has("outer") else .016
@@ -313,7 +313,8 @@ def hang(f, head, colour, rows):
     """A sheet of hair down the back of the head: rows of (height above the chin, half width, depth behind). It lies on whatever is worn on the back."""
     chin, y0 = head["chin"], head["y"]
     over = .040 if f.has("outer") else .022
-    stops = [(1.45, "spine_03"), (1.60, HEAD)]
+    over += .014 if f.has("robe") else 0.0
+    stops = [(1.52, "spine_03"), (1.62, HEAD)]               # below the neck it stays on the back and does not sweep through it
     rings = []
     for z, w, back in rows:
         behind = f.torso_at(chin + z)[2] + over + .02 if z < -.03 else 0.0

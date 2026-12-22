@@ -1,8 +1,8 @@
 """Outerwear: jackets and coats, over any top (see kit_pieces)."""
 
-from kit_body import ARM
-from kit_pieces import LAYERS, OUTER_EASE, UNDER_EASE, Piece, armholes, piece, steps, torso_tube
-from kit_wardrobe_bottoms import worn_over
+from kit_body import ARM, LEG, NECK, TORSO
+from kit_pieces import LAYERS, OUTER_EASE, SHIRT_EASE, SPINE, TOP_EASE, UNDER_EASE, Piece, armholes, piece, square, steps, torso_tube
+from kit_wardrobe_bottoms import skirt_rows, tube, worn_over
 
 
 def gap(z):
@@ -68,16 +68,14 @@ def jacket(colour="denim", trim="wood_dark"):
 
 @piece
 def suit_jacket(colour="navy"):
-    """A suit coat: one cloth throughout, longer than a work jacket, with a flat lapel down each side of the opening."""
+    """A suit coat: one cloth throughout, longer than a work jacket, with a satin lapel down each side of the opening."""
     def draw(f, _head):
-        hit = coat(f, colour, (.93, .70, None, None))
+        start = len(f.s.faces)
+        coat(f, colour, (.93, .70, None, None))
         for sgn in (1, -1):
-            roll, peak, neck, fold = (gap(1.22) + .004, 1.22), (gap(1.42) + .052, 1.42), (gap(1.505) + .014, 1.505), (gap(1.43), 1.43)
-            # one flat shape, made of two triangles that share its fold
-            for shape in ((roll, peak, fold), (peak, neck, fold)):
-                # the fold lies on the coat and the outer points stand up, so the lapel is a plane of its own
-                f.s.plate([(sgn * x, hit(sgn * max(x, gap(z) + .006), z) - {peak[0]: .016, neck[0]: .006, roll[0]: .004}.get(x, .002), z)
-                           for x, z in shape], (0, .012, 0), colour, "spine_03")
+            roll, peak, neck, fold = (gap(1.22), 1.22), (gap(1.42) + .052, 1.42), (gap(1.52) + .016, 1.52), (gap(1.43) - .006, 1.43)
+            for shape in ((roll, peak, fold), (peak, neck, fold)):           # two triangles that share the fold
+                f.s.inlay(start, [(sgn * x, z) for x, z in shape], "rubber", lambda middle: middle.y < f.lean(middle.z))
 
     return Piece(draw, ((ARM, 0.0, .65),), ("outer",), LAYERS["outer"])
 
@@ -107,3 +105,23 @@ def hivis_vest(colour="hi_vis", stripe="metal_galv"):
 def vest(colour="leather_brown", trim="wood_dark"):
     """A sleeveless waistcoat, open down the front."""
     return open_coat(colour, (1.00, 0.0, None, trim))
+
+
+@piece
+def robe(colour="linen", sash="straw"):
+    """A long robe: a high collar, wide open sleeves, a sash, and a skirt to the shins with a band down its front and round its hem."""
+    hem, end, wrist = .30, .72, .45
+
+    def draw(f, _head):
+        start = len(f.s.faces)
+        body = torso_tube(f, steps([1.07, 1.20, 1.33, 1.43, 1.505], 1.04, 1.53), TOP_EASE, colour)
+        f.sleeves(body, end, lambda x: .012 + .055 * max(0.0, x - wrist) / (end - wrist), lambda x: sash if x > end - .04 else colour)
+        collar = [f.torso_skin(z, ease) for z, ease in ((1.515, TOP_EASE + .004), (1.565, SHIRT_EASE + .006), (1.590, SHIRT_EASE + .008))]
+        f.s.loft(collar, colour, SPINE, caps=(False, False))
+        tube(f, skirt_rows(f, hem, (1.085, TOP_EASE - .002)), [colour, colour, colour, colour, sash], sash)
+        f.s.inlay(start, square(-.018, .018, hem, 1.53), sash, lambda middle: middle.y < f.lean(middle.z))
+        belt = [f.torso_skin(z, ease) for z, ease in ((1.050, SHIRT_EASE), (1.050, TOP_EASE + .010), (1.112, TOP_EASE + .010), (1.112, SHIRT_EASE))]
+        rows = f.s.loft(belt, sash, f.torso_weights, caps=(False, False))
+        f.s.bridge(rows[-1], rows[0], sash)
+
+    return Piece(draw, ((TORSO, 0.0, 1.53), (NECK, 1.0, 1.515), (ARM, 0.0, wrist), (LEG, .62, 1.2)), ("top", "bottom", "robe"), LAYERS["top"])

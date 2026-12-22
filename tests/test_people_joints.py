@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 import glbrig
+sys.path.insert(0, str(ROOT / "tools"))
+import paints  # noqa: E402
 
 PEOPLE = [a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["type"].startswith("people/")]
 SKIRTED = ("GP_Waitress_01", "GP_FarmerSpouse_01", "GP_Nordic_01")          # their default outfit has no trousers to join
@@ -17,15 +19,24 @@ EYES = ("Eye_L", "Eye_R")
 IDENTITY = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
 
 
-class Skinned:
-    """The default mesh of a GLB: welded points with all their weights, and triangles. glTF axes: +y up, +z the front."""
+ALIENS = ("GP_Grey_01", "GP_Reptilian_01", "GP_Shadow_01")
+PALETTE = [name for name, _hex in paints.palette_entries()]
+GRID = 16
+HEAD_REST = next(b["head"][2] for b in json.loads((ROOT / "art" / "data" / "ual_skeleton.json").read_text(encoding="utf-8"))["bones"]
+                 if b["name"] == "Head")
 
-    def __init__(self, path):
+
+class Skinned:
+    """One mesh of a GLB (each outfit is a mesh): welded points with all their weights, triangles and each one's palette swatch. glTF axes: +y up, +z
+    the front."""
+
+    def __init__(self, path, mesh=0):
         self.model = glbrig.Model(path)
         doc, binary = self.model.doc, self.model.binary
-        welded, self.points, self.held, self.faces = {}, [], [], []
-        for prim in doc["meshes"][0]["primitives"]:
+        welded, self.points, self.held, self.faces, self.swatches = {}, [], [], [], []
+        for prim in doc["meshes"][mesh]["primitives"]:
             attributes = prim["attributes"]
+            uvs = glbrig.accessor(doc, binary, attributes["TEXCOORD_0"])
             position, joints, weights = (glbrig.accessor(doc, binary, attributes[n]) for n in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
             ids = []
             for p, j, w in zip(position, joints, weights):
@@ -38,6 +49,7 @@ class Skinned:
                 ids.append(welded[key])
             index = [i[0] for i in glbrig.accessor(doc, binary, prim["indices"])]
             self.faces += [(ids[index[i]], ids[index[i + 1]], ids[index[i + 2]]) for i in range(0, len(index), 3)]
+            self.swatches += [PALETTE[int(uvs[index[i]][1] * GRID) * GRID + int(uvs[index[i]][0] * GRID)] for i in range(0, len(index), 3)]
         self.lead = [self.model.names[max(skin, key=lambda s: s[1])[0]] for skin in self.held]
         self.world = {name: self._world(joint, self.model.parent) for name, joint in zip(self.model.names, self.model.joints)}
 
@@ -66,6 +78,10 @@ class Skinned:
             moved = [glbrig.apply(matrices[bone], p) for bone, _share in skin]
             out.append(tuple(sum(m[k] * share for m, (_bone, share) in zip(moved, skin)) for k in range(3)))
         return out
+
+    def lowest(self, matrices, which):
+        """The lowest of the points `which`, posed."""
+        return min(sum(glbrig.apply(matrices[bone], self.points[i])[1] * share for bone, share in self.held[i]) for i in which)
 
     def turned(self, yaw, pitch):
         """The points with the head turned (degrees; +pitch up), shared between neck and head as the Look clip shares it."""
@@ -107,7 +123,7 @@ def background(model, points):
     middle = tuple(sum(c) / len(neck) for c in zip(*neck))
     r = (max(p[0] for p in neck) - min(p[0] for p in neck)) / 2
     low, high = middle[1] - 2 * r, middle[1] + 4 * r
-    near = [f for f in model.faces if any(low <= points[i][1] <= high for i in f)]
+    near = [f for f in model.faces if any(low <= model.points[i][1] <= high for i in f)]      # by where they are at rest: a clip moves the whole body
     views = ((1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (.75, -.1, 1.0), (.3, 1.0, .2))
     found = []
     for up in (-.3, 0.0, .3, .6, .9, 1.2):
@@ -164,11 +180,15 @@ def small_things(model):
 class PeopleJoints(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.models = {a["id"]: Skinned(ROOT / "site" / a["glb"]) for a in PEOPLE}
+        cls.models = {}
+        for asset in PEOPLE:
+            path = ROOT / "site" / asset["glb"]
+            for mesh in range(len(glbrig.read(path)[0]["meshes"])):
+                cls.models[f"{asset['id']}#{mesh}"] = Skinned(path, mesh)
 
     def test_waist_seat_and_both_legs_are_one_skin(self):
         for name, model in self.models.items():
-            if name in SKIRTED:
+            if name.split("#")[0] in SKIRTED:
                 continue
             whole = [c for c in components(model) if {"calf_l", "calf_r", "pelvis"} <= c]
             self.assertTrue(whole, name)
@@ -184,6 +204,11 @@ class PeopleJoints(unittest.TestCase):
         for name, model in self.models.items():
             for yaw, pitch in ((0, 0), (70, 0), (-70, 0), (0, 35), (0, -40)):
                 self.assertEqual(background(model, model.turned(yaw, pitch))[:4], [], f"{name} head {yaw}, {pitch}")
+            for clip in model.model.clips:
+                keys = model.model.keys(clip)
+                for key in (keys // 4, 3 * keys // 4):
+                    posed = model.skinned(model.model.pose(clip, key))
+                    self.assertEqual(background(model, posed)[:4], [], f"{name} {clip} key {key}")
 
     def test_the_eye_bones_are_added_after_the_others(self):
         for name, model in self.models.items():
@@ -206,10 +231,62 @@ class PeopleJoints(unittest.TestCase):
                     shift = tuple(b - a for a, b in zip(start, keys[key]))
                     self.assertEqual(off_the_eye(model, own, rest, eye, shift), [], f"{name} {eye} key {key}")
 
+    def test_the_drawn_details_are_seen(self):
+        """Buttons, straps, lapels and pocket seams: what is seen from the front at each of these places is the detail, not what it lies on."""
+        spots = {"GP_FbiAgentF_01#0": [("straw", 0.0, z) for z in (1.11, 1.22, 1.33)],
+                 "GP_FarmerSpouse_01#0": [("wood_dark", x, z) for x in (.079, -.079) for z in (1.32, 1.40, 1.46)],
+                 "GP_FbiAgent_01#0": [("rubber", x, z) for x in (.090, -.090) for z in (1.38, 1.42)],
+                 "GP_Mib_01#0": [("rubber", x, z) for x in (.090, -.090) for z in (1.38, 1.42)],
+                 "GP_Deputy_01#0": [("leather_brown", x, z) for x in (.060, -.060) for z in (1.266, 1.345)]}
+        for name, wanted in spots.items():
+            for colour, x, z in wanted:
+                self.assertEqual(front_swatch(self.models[name], x, z), colour, f"{name} at {x}, {z}")
+
+    def test_no_small_thing_on_a_leg_or_the_trunk_stands_off_it(self):
+        for name, model in self.models.items():
+            if name.split("#")[0] in ALIENS:
+                continue                                        # (crests and claws are meant to stand out)
+            for found in surfaces(model, lambda i: i):
+                points = [model.points[i] for i in found]
+                extent = max(max(p[k] for p in points) - min(p[k] for p in points) for k in range(3))
+                if len(found) <= 12 and extent < .2 and model.lead[min(found)].startswith(("thigh", "pelvis", "spine")):
+                    others = [f for f in model.faces if f[0] not in found]
+                    far = max(distance(model, others, p) for p in points)
+                    self.assertLess(far, .025, f"{name} a thing of {len(found)} corners")
+
+    def test_the_grey_looks_the_same_on_both_sides(self):
+        """Its big eyes: what shows at (x, z) of the face shows at (-x, z), so no facet cuts a corner off one of them."""
+        model = self.models["GP_Grey_01#0"]
+        eye = [model.points[i] for face, colour in zip(model.faces, model.swatches) if colour == "black" for i in face]
+        low, high = min(p[1] for p in eye if p[0] > .04), max(p[1] for p in eye if p[0] > .04)
+        right = max(p[0] for p in eye)
+        odd = []
+        for i in range(12):
+            for k in range(12):
+                x, y = right * (.3 + .7 * (i + .5) / 12), low + (high - low) * (k + .5) / 12
+                if front_of_face(model, x, y) != front_of_face(model, -x, y):
+                    odd.append((round(x, 3), round(y, 3)))
+        self.assertLessEqual(len(odd), 3, odd)
+
+    def test_the_hoodie_pouch_is_on_both_halves(self):
+        model = self.models["GP_FarmerKid_01#1"]
+        for x in (.04, -.04):
+            self.assertEqual(front_swatch(model, x, 1.12), "cream", f"pouch at {x}")
+
     def test_spectacle_lenses_are_see_through(self):
         doc = glbrig.read(ROOT / "site" / "models" / "GP_Grandparent_01.glb")[0]
         glass = [p for m in doc["meshes"] for p in m["primitives"] if doc["materials"][p["material"]].get("alphaMode") == "BLEND"]
         self.assertTrue(glass, "the glasses hide the eyes")
+
+    def test_planted_feet_stay_on_the_floor_and_still(self):
+        """Idle, Sit, Look and Walk. A walk is in place: the planted ankle goes back at one even speed. (Run is replaced by the animation work.)"""
+        for name, model in self.models.items():
+            for clip in ("Idle", "Sit", "Look", "Walk"):
+                with self.subTest(name, clip=clip):
+                    sunk, lifted, slid = foot_faults(model, clip)
+                    self.assertGreaterEqual(sunk, -.002, "a foot goes through the floor")
+                    self.assertLessEqual(lifted, .002, "both feet leave the floor")
+                    self.assertLessEqual(slid, .005, "a planted foot slides")
 
 
 def off_the_eye(model, own, rest, eye, shift):
@@ -227,6 +304,88 @@ def off_the_eye(model, own, rest, eye, shift):
         if now is None or not -.004 <= now <= .016:                   # a lid lies up to 4 mm over the iris; a domed eye stands 15 mm out
             wrong.append((i, now))
     return wrong
+
+
+def foot_faults(model, clip):
+    """(the lowest any foot point goes, the highest the lower foot's lowest point gets, how far a planted foot strays), in metres."""
+    feet = {side: [i for i, bone in enumerate(model.lead) if bone in (f"foot_{side}", f"ball_{side}")] for side in "lr"}
+    soles = {side: min(model.points[i][1] for i in own) for side, own in feet.items()}
+    keys = model.model.keys(clip)
+    sunk, lifted, planted = 0.0, 0.0, {side: [] for side in "lr"}
+    for key in range(keys - 1):
+        matrices = model.model.pose(clip, key)
+        low = {side: model.lowest(matrices, own) - soles[side] for side, own in feet.items()}
+        sunk, lifted = min(sunk, *low.values()), max(lifted, min(low.values()))
+        for side in "lr":
+            if low[side] < .0015:
+                ankle = glbrig.apply(matrices[model.model.names.index(f"foot_{side}")], model.at(f"foot_{side}"))
+                planted[side].append((key, ankle[0], ankle[2]))
+    return sunk, lifted, max(strayed(run, clip == "Walk") for run in planted.values())
+
+
+def strayed(samples, walking):
+    """How far the (key, x, z) of one planted foot are from standing still, or, walking, from going back at one even speed."""
+    if not samples:
+        return 1.0
+    sides = [x for _key, x, _z in samples]
+    worst = max(sides) - min(sides)
+    if not walking:
+        along = [z for _key, _x, z in samples]
+        return max(worst, max(along) - min(along))
+    steps = [(b[2] - a[2]) for a, b in zip(samples, samples[1:]) if b[0] == a[0] + 1]
+    speed = sorted(steps)[len(steps) // 2]
+    offs, start = [], None
+    for before, now in zip([None, *samples], samples):
+        if before is None or now[0] != before[0] + 1:
+            start = now
+        offs.append(now[2] - start[2] - speed * (now[0] - start[0]))
+    return max(worst, max(offs) - min(offs))
+
+
+def front_swatch(model, x, z):
+    """The colour seen from the front at (x, z) of the unscaled figure."""
+    scale = model.at("Head")[1] / HEAD_REST
+    return front_of_face(model, x * scale, z * scale)
+
+
+def front_of_face(model, x, y):
+    """The colour seen from the front at (x, y) of the model."""
+    origin, way = (x, y, 5.0), (0.0, 0.0, -1.0)
+    hits = ((glbrig.hit(origin, way, [model.points[k] for k in face]), colour) for face, colour in zip(model.faces, model.swatches))
+    return min(((t, colour) for t, colour in hits if t is not None and t > 0), default=(0.0, None))[1]
+
+
+def distance(model, faces, p):
+    """How far the point is from the nearest of the faces that pass within 6 cm of it (.06 if none does)."""
+    best = .06
+    for face in faces:
+        corners = [model.points[k] for k in face]
+        if all(min(c[k] for c in corners) - best < p[k] < max(c[k] for c in corners) + best for k in range(3)):
+            best = min(best, to_triangle(p, *corners))
+    return best
+
+
+def to_triangle(p, a, b, c):
+    """The distance from p to the triangle abc."""
+    def minus(u, v):
+        return tuple(i - j for i, j in zip(u, v))
+
+    def dot(u, v):
+        return sum(i * j for i, j in zip(u, v))
+
+    ab, ac, ap = minus(b, a), minus(c, a), minus(p, a)
+    d00, d01, d11, d20, d21 = dot(ab, ab), dot(ab, ac), dot(ac, ac), dot(ap, ab), dot(ap, ac)
+    whole = d00 * d11 - d01 * d01
+    if whole > 1e-18:
+        v, w = (d11 * d20 - d01 * d21) / whole, (d00 * d21 - d01 * d20) / whole
+        if v >= 0 and w >= 0 and v + w <= 1:
+            return math.dist(p, tuple(i + v * j + w * k for i, j, k in zip(a, ab, ac)))
+    nearest = []
+    for start, end in ((a, b), (b, c), (c, a)):
+        along = minus(end, start)
+        t = max(0.0, min(1.0, dot(minus(p, start), along) / max(dot(along, along), 1e-18)))
+        nearest.append(math.dist(p, tuple(i + t * j for i, j in zip(start, along))))
+    return min(nearest)
 
 
 def proud_of(model, faces, p, out=(0.0, 0.0, 1.0)):

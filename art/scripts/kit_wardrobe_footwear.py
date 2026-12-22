@@ -36,7 +36,10 @@ def boots(colour="wood_dark", sole="rubber", top=.235, size=.86, over=False):
             zs = [.075, top]
             shaft = [f.leg_skin(sgn, z, wide + (.007 if f.base == "kid" else 0.0)) if z > .1 else ellipse((sgn * f.leg_x(), .038, z), .056 * k, .062 * k, 8, X, Y) for z in zs]
             f.s.loft(shaft, colour, f.leg_weights(side), caps=(True, False))
-            lip(f, shaft[-1], (sgn * f.leg_x(), f.leg_at(top)[0], top), .014, (0, 0, -.025), colour, f.leg_weights(side))
+            centre = Vector((sgn * f.leg_x(), f.leg_at(top)[0], top))
+            # over trousers the top is closed almost to the middle, under their ends, so that a bent knee opens no way into the boot
+            inward, deep = (.9 * (shaft[-1][0] - centre).length, .06) if over else (.014, .025)
+            lip(f, shaft[-1], centre, inward, (0, 0, -deep), colour, f.leg_weights(side))
     return Piece(draw, ((FOOT, 0.0, 1.0), (LEG, 0.0, top)), ("footwear",), LAYERS["top" if over else "under"], rise=top if over else 0.0)
 
 

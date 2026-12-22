@@ -6,8 +6,8 @@ CarryOne from the @). Walk and Run are in place: the game moves the player and t
 (ArtImportRules bakes the root's height, position and turn into the pose, so the hip bob and the few degrees of yaw stay in the animation). The clips are
 Humanoid muscle clips once imported, so they play on every person and humanoid alien, not only the rig they were made on.
 
-Each pose ends with ground(): the pelvis is moved so the lowest foot is where it is at rest, so the feet are on the floor in every frame (and the
-hips are as high as the legs make them).
+Idle, Sit and Walk put their feet where they belong (plant_foot, on clip_kit.plant's two-bone reach), so a planted foot lies flat on the floor and
+stays there. The other poses end with ground(): the pelvis is moved so the lowest foot is where it is at rest.
 
 Why these exist: the people are exported in the rig's T-pose, and the Universal Animation Library's own clips are a separate download
 that is not in the repo. A person standing in the world needs a relaxed pose, so these are a few hand-made loops of the poses
@@ -26,15 +26,18 @@ from mathutils import Euler, Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import importlib
+import clip_kit
 import common
 import humanoid_rig
 import quadruped_rig
-for _m in (common, humanoid_rig, quadruped_rig):
+for _m in (common, clip_kit, humanoid_rig, quadruped_rig):
     importlib.reload(_m)
 
 FPS = 24
 LOOP_FRAMES = 96                                   # a 4 second loop
 SLIDES = ("pelvis", "Eye_L", "Eye_R")              # the bones whose place is keyed, not only their turn
+WALK_DUTY = 0.625                                  # the share of a walking cycle each foot is down (15 of its 24 keys)
+SEAT_THIGH = 86.0                                  # degrees the thighs of a sitting person are turned from hanging
 
 
 def turn(rig, name, x=0.0, y=0.0, z=0.0, shift=(0.0, 0.0, 0.0)):
@@ -77,6 +80,24 @@ def ground(rig):
     turn(rig, "pelvis", shift=(0.0, 0.0, REST_LOW - lowest_foot(rig)))
 
 
+def plant_foot(rig, side, ankle, pitch=0.0):
+    """Put the ankle of one leg at `ankle` (armature space) with the knee forward and the sole flat, or tipped `pitch` degrees toe-down."""
+    rest = rig.data.bones[f"foot_{side}"].matrix_local.to_3x3()
+    rig.pose.bones[f"ball_{side}"].rotation_quaternion = (1, 0, 0, 0)
+    clip_kit.plant(rig, f"thigh_{side}", f"calf_{side}", f"foot_{side}", ankle, Matrix.Rotation(math.radians(pitch), 3, "X") @ rest, (0, -1, 0))
+
+
+def rest_ankle(rig, side):
+    """Where the ankle is when the foot stands flat on the floor."""
+    return rig.data.bones[f"foot_{side}"].head_local.copy()
+
+
+def leg_parts(rig):
+    """The lengths of the thigh and the shin."""
+    head = {n: rig.data.bones[f"{n}_l"].head_local for n in ("thigh", "calf", "foot")}
+    return (head["calf"] - head["thigh"]).length, (head["foot"] - head["calf"]).length
+
+
 def arm(rig, side, sgn, down, swing=0.0, bend=0.0, twist=0.0):
     """An arm hanging `down` degrees from the T-pose, then swung forward (negative `swing`) or back about the world X axis (two turns: the swing
     after the lowering, so it is a swing and not a twist along the arm), the elbow bent by `bend` (forward is negative), turned in by `twist`."""
@@ -91,7 +112,7 @@ def standing(rig, t):
     w = 2 * math.pi * t
     breath = math.sin(2 * w)                       # two breaths per loop
     sway = math.sin(w)
-    turn(rig, "pelvis", z=1.5 * sway, shift=(0.012 * sway, 0, 0))
+    turn(rig, "pelvis", z=1.5 * sway, shift=(0.012 * sway, 0, -0.008))
     turn(rig, "spine_01", x=0.6 * breath, z=-0.8 * sway)
     turn(rig, "spine_02", x=0.9 * breath)
     turn(rig, "spine_03", x=1.2 * breath, z=-0.7 * sway)
@@ -99,7 +120,7 @@ def standing(rig, t):
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.5 * breath)
         arm(rig, side, sgn, 72 + 1.5 * breath, swing=-4 + 2 * sway * sgn, bend=-14 + 2 * breath)
-    ground(rig)
+        plant_foot(rig, side, rest_ankle(rig, side))
 
 
 def seated(rig, t):
@@ -107,11 +128,15 @@ def seated(rig, t):
     w = 2 * math.pi * t
     breath = math.sin(2 * w)
     sway = math.sin(w)
-    turn(rig, "pelvis", z=0.8 * sway, shift=(0, 0.04, -0.4))
+    thigh, shin = leg_parts(rig)
+    hip = rig.data.bones["thigh_l"].head_local
+    knee_out = math.radians(SEAT_THIGH)
+    low = rest_ankle(rig, "l").z + shin + thigh * math.cos(knee_out) - hip.z    # as low as lets the shins hang straight to the floor
+    turn(rig, "pelvis", z=0.8 * sway, shift=(0, 0.04, low))
     for side in ("l", "r"):
-        turn(rig, f"thigh_{side}", x=-86)
-        turn(rig, f"calf_{side}", x=88)
-        turn(rig, f"foot_{side}", x=-2)
+        ankle = rest_ankle(rig, side)
+        ankle.y += 0.04 - thigh * math.sin(knee_out)
+        plant_foot(rig, side, ankle)
     turn(rig, "spine_01", x=0.5 * breath)
     turn(rig, "spine_02", x=1.0 * breath)
     turn(rig, "spine_03", x=1.4 * breath, z=-0.6 * sway)
@@ -119,7 +144,6 @@ def seated(rig, t):
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
         arm(rig, side, sgn, 66, swing=-10, bend=-72 + 2 * breath, twist=-sgn * 14)   # the forearms turn in towards the lap
-    ground(rig)
 
 
 def carrying(rig, t):
@@ -177,8 +201,38 @@ def gait(rig, t, thigh_swing, knee_bend, arm_swing, elbow, lean, yaw):
     ground(rig)
 
 
+def walk_foot(rig, side, phase, stride, lift):
+    """One leg at `phase` of its own cycle: planted and carried straight back at an even speed, then swung forward over the floor."""
+    ankle = rest_ankle(rig, side)
+    pitch = 0.0
+    if phase < WALK_DUTY:
+        ankle.y += stride * (phase / WALK_DUTY - 0.5)
+    else:
+        q = (phase - WALK_DUTY) / (1 - WALK_DUTY)
+        run_on = stride * (1 - WALK_DUTY) / WALK_DUTY                  # the speed it leaves and meets the floor with
+        ankle.y += (stride / 2 * (2 * q ** 3 - 3 * q ** 2 + 1) - stride / 2 * (3 * q ** 2 - 2 * q ** 3)
+                    + run_on * (2 * q ** 3 - 3 * q ** 2 + q))
+        ankle.z += lift * math.sin(math.pi * q) ** 0.7
+        pitch = 12 * math.sin(2 * math.pi * q) * math.sin(math.pi * q)
+    plant_foot(rig, side, ankle, pitch)
+
+
 def walking(rig, t):
-    gait(rig, t, thigh_swing=26, knee_bend=50, arm_swing=24, elbow=-22, lean=2, yaw=4)
+    """A walk in place: each foot lies still on a floor that moves back under it (about 1 m/s for a grown person), the hips over them."""
+    w = 2 * math.pi * t
+    lead = math.cos(w)                                              # +1 as the left foot lands in front, -1 as the right does
+    thigh, shin = leg_parts(rig)
+    leg = thigh + shin
+    turn(rig, "pelvis", z=-4 * lead, shift=(0, 0, -leg * (0.078 - 0.012 * math.sin(w) ** 2)))
+    turn(rig, "spine_01", x=0.8, z=3.6 * lead)
+    turn(rig, "spine_02", x=0.6, z=2.8 * lead)
+    turn(rig, "spine_03", x=0.6, z=2.4 * lead)
+    turn(rig, "Head", x=-1.6, z=-2 * lead)
+    for side, sgn, offset in (("l", 1, 0.0), ("r", -1, 0.5)):
+        turn(rig, f"clavicle_{side}", y=sgn * 2)
+        swing = 24 * sgn * lead                                     # an arm goes forward with the other side's leg
+        arm(rig, side, sgn, 72, swing=swing, bend=-22 - abs(swing) * 0.3)
+        walk_foot(rig, side, (t + offset) % 1.0, 0.7 * leg, 0.1 * leg)
 
 
 def running(rig, t):
@@ -226,6 +280,13 @@ def looking(rig, t):
 
 CLIPS = {"Look": (looking, 144), "Idle": (standing, 96), "Sit": (seated, 96), "Walk": (walking, 24), "Run": (running, 16),
          "Carry": (carrying, 96), "CarryOne": (carrying_one, 96)}   # the pose, and the frames in the loop
+
+
+def straighten(action):
+    """Run straight from key to key: eased curves would let a planted foot swim where its path turns."""
+    for _curves, curve in clip_kit.fcurves(action):
+        for point in curve.keyframe_points:
+            point.interpolation = "LINEAR"
 
 
 def tidy(rig):

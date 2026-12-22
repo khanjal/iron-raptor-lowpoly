@@ -124,6 +124,10 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 22. **A small flat thing follows what it is fixed to** (badge, button, buckle, cap patch): tilted with the slope, edge sunk (`kit_pieces.laid`), never an upright plate.
 23. **What slides on a surface slides, not turns.** A plate turned about a point behind it tips one edge into the surface; the eye bones are keyed by position, square to the face.
 24. **An edge turned in reaches what is under it.** A vest's armhole and front, a skirt's waist and an apron string end inside the layer beneath, never a few millimetres above it (that slot shows the inside of the garment, and the background), and a lining's floor faces up and its roof down (aim each strip across the opening, not all the same way).
+27. **A detail on a bending surface is part of the surface.** A strap, pocket, button, placket or lapel laid over a garment sinks into it or stands off it; cut it into the faces and paint it (`fresh_mesh.Skin.inlay`).
+28. **Planted feet are on the floor and still in every clip** (2 mm and 5 mm): solve the leg to the foot (`clip_kit.plant`), key linear, and check every mesh of every outfit.
+29. **A test reads every mesh.** A GLB with outfits has one mesh each; `meshes[0]` leaves the others unchecked.
+30. **Hanging hair stays on the back** when the head turns: weight it to the head only above the collar, and keep it clear of a collar.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

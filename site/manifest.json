@@ -27236,7 +27236,7 @@
    "interactive": false,
    "triangles": 1680,
    "size": [
-    1.33,
+    0.479,
     1.402,
     0.291
    ],
@@ -27265,21 +27265,34 @@
    "type": "people/alien/nordic",
    "tags": [
     "alien",
+    "as-drawn",
+    "black-hair",
     "blond",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
+    "fair-skin",
     "glow",
+    "grey-hair",
     "humanoid",
     "pale",
+    "red-hair",
     "robe",
     "sci-fi",
-    "tall"
+    "tall",
+    "tan-skin"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2524,
+   "triangles": 2952,
    "size": [
-    2.091,
+    0.861,
     2.108,
-    0.386
+    0.402
    ],
    "glb": "models/GP_Nordic_01.glb",
    "thumb": "thumbs/GP_Nordic_01.png",
@@ -27308,6 +27321,97 @@
      "swatch": 30,
      "hex": "#C9A25A"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "25": "#D9A98B"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "25": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "25": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "25": "#5C3A28"
+     }
+    },
+    {
+     "name": "Black hair",
+     "hex": "#1F1A17",
+     "swap": {
+      "30": "#1F1A17"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "30": "#4A3322"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "30": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "30": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "62": "#7A6A42"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "62": "#3F5F8C"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "62": "#2E2E32"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "62": "#B8443B"
+     }
+    }
    ]
   },
   {
@@ -27327,7 +27431,7 @@
    "interactive": false,
    "triangles": 2260,
    "size": [
-    2.061,
+    0.744,
     2.012,
     1.286
    ],
@@ -27372,7 +27476,7 @@
    "interactive": false,
    "triangles": 1620,
    "size": [
-    2.612,
+    0.864,
     2.071,
     0.544
    ],
@@ -27401,21 +27505,34 @@
    "type": "people/civilian/farmer",
    "tags": [
     "adult",
+    "as-drawn",
     "beard",
+    "black-hair",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
     "cap",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
+    "fair-skin",
     "farm",
     "flannel",
     "human",
     "man",
+    "pale-skin",
+    "red-hair",
     "rural"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2692,
+   "triangles": 2906,
    "size": [
-    1.881,
+    0.681,
     1.931,
-    0.387
+    0.393
    ],
    "glb": "models/GP_Farmer_01.glb",
    "thumb": "thumbs/GP_Farmer_01.png",
@@ -27472,14 +27589,112 @@
      "hex": "#B9B6B0"
     },
     {
-     "part": "Beard",
-     "swatch": 141,
-     "hex": "#B9B6B0"
-    },
-    {
      "part": "Boots",
      "swatch": 1,
      "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#A8453A",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "24": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "24": "#D9A98B"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "24": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "24": "#5C3A28"
+     }
+    },
+    {
+     "name": "Black hair",
+     "hex": "#1F1A17",
+     "swap": {
+      "31": "#1F1A17"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "31": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "31": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "31": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "28": "#7A6A42",
+      "12": "#4A3322",
+      "138": "#C9A25A",
+      "1": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "28": "#3F5F8C",
+      "12": "#2B3A55",
+      "138": "#A9B5C4",
+      "1": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "28": "#2E2E32",
+      "12": "#1B1B1E",
+      "138": "#5A5F66",
+      "1": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "28": "#B8443B",
+      "12": "#E9DCC0",
+      "138": "#E0B83A",
+      "1": "#4A3322"
+     }
     }
    ]
   },
@@ -27488,21 +27703,34 @@
    "name": "Grandparent",
    "type": "people/civilian/grandparent",
    "tags": [
+    "as-drawn",
+    "black-hair",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
     "cardigan",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
     "elder",
+    "fair-skin",
     "farm",
     "fedora",
     "grey",
     "human",
-    "rural"
+    "red-hair",
+    "rural",
+    "tan-skin"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2960,
+   "triangles": 3030,
    "size": [
-    1.793,
+    0.647,
     1.8,
-    0.432
+    0.436
    ],
    "glb": "models/GP_Grandparent_01.glb",
    "thumb": "thumbs/GP_Grandparent_01.png",
@@ -27545,11 +27773,109 @@
      "part": "Shoes",
      "swatch": 1,
      "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#5A5F66",
+     "swap": {}
     },
     {
-     "part": "Shirt",
-     "swatch": 62,
-     "hex": "#E6DFCF"
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "25": "#D9A98B"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "25": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "25": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "25": "#5C3A28"
+     }
+    },
+    {
+     "name": "Black hair",
+     "hex": "#1F1A17",
+     "swap": {
+      "31": "#1F1A17"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "31": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "31": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "31": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "26": "#7A6A42",
+      "18": "#4A3322",
+      "7": "#C9A25A",
+      "1": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "26": "#3F5F8C",
+      "18": "#2B3A55",
+      "7": "#A9B5C4",
+      "1": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "26": "#2E2E32",
+      "18": "#1B1B1E",
+      "7": "#5A5F66",
+      "1": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "26": "#B8443B",
+      "18": "#E9DCC0",
+      "7": "#E0B83A",
+      "1": "#4A3322"
+     }
     }
    ]
   },
@@ -27558,17 +27884,30 @@
    "name": "Farmer's kid",
    "type": "people/civilian/kid",
    "tags": [
+    "as-drawn",
+    "black-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
     "child",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
+    "fair-skin",
     "farm",
+    "grey-hair",
     "human",
     "kid",
-    "rural"
+    "red-hair",
+    "rural",
+    "tan-skin"
    ],
    "rigged": true,
    "interactive": false,
    "triangles": 2346,
    "size": [
-    1.271,
+    0.459,
     1.382,
     0.31
    ],
@@ -27626,6 +27965,105 @@
      "swatch": 15,
      "hex": "#2E2E32"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "25": "#D9A98B"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "25": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "25": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "25": "#5C3A28"
+     }
+    },
+    {
+     "name": "Black hair",
+     "hex": "#1F1A17",
+     "swap": {
+      "30": "#1F1A17"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "30": "#4A3322"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "30": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "30": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "4": "#7A6A42",
+      "12": "#4A3322",
+      "15": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "4": "#3F5F8C",
+      "12": "#2B3A55",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "4": "#2E2E32",
+      "12": "#1B1B1E",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "4": "#B8443B",
+      "12": "#E9DCC0",
+      "15": "#4A3322"
+     }
+    }
    ]
   },
   {
@@ -27634,20 +28072,33 @@
    "type": "people/civilian/spouse",
    "tags": [
     "adult",
+    "as-drawn",
+    "black-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
+    "dark-clothes",
+    "deep-skin",
     "dress",
+    "earth-clothes",
+    "fair-skin",
     "farm",
+    "grey-hair",
     "human",
     "long-hair",
+    "red-hair",
     "rural",
+    "tan-skin",
     "woman"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2932,
+   "triangles": 2960,
    "size": [
-    1.684,
+    0.607,
     1.69,
-    0.326
+    0.318
    ],
    "glb": "models/GP_FarmerSpouse_01.glb",
    "thumb": "thumbs/GP_FarmerSpouse_01.png",
@@ -27686,6 +28137,105 @@
      "swatch": 36,
      "hex": "#4A3322"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "25": "#D9A98B"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "25": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "25": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "25": "#5C3A28"
+     }
+    },
+    {
+     "name": "Black hair",
+     "hex": "#1F1A17",
+     "swap": {
+      "30": "#1F1A17"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "30": "#4A3322"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "30": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "30": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "33": "#7A6A42",
+      "1": "#4A3322",
+      "36": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "33": "#3F5F8C",
+      "1": "#2B3A55",
+      "36": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "33": "#2E2E32",
+      "1": "#1B1B1E",
+      "36": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "33": "#B8443B",
+      "1": "#E9DCC0",
+      "36": "#4A3322"
+     }
+    }
    ]
   },
   {
@@ -27694,17 +28244,30 @@
    "type": "people/civilian/waitress",
    "tags": [
     "adult",
+    "as-drawn",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
+    "dark-clothes",
+    "deep-skin",
     "diner",
+    "earth-clothes",
+    "fair-skin",
+    "grey-hair",
     "human",
+    "pale-skin",
     "red",
+    "red-hair",
     "retro",
     "woman"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3029,
+   "triangles": 3075,
    "size": [
-    1.727,
+    0.623,
     1.728,
     0.365
    ],
@@ -27745,6 +28308,105 @@
      "swatch": 7,
      "hex": "#1B1B1E"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "24": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "24": "#D9A98B"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "24": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "24": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "13": "#7A6A42",
+      "6": "#C9A25A",
+      "7": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "13": "#3F5F8C",
+      "6": "#A9B5C4",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "13": "#2E2E32",
+      "6": "#5A5F66",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "13": "#B8443B",
+      "6": "#E0B83A",
+      "7": "#4A3322"
+     }
+    }
    ]
   },
   {
@@ -27753,19 +28415,32 @@
    "type": "people/civilian/worker",
    "tags": [
     "adult",
+    "as-drawn",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
+    "fair-skin",
+    "grey-hair",
     "hard-hat",
     "hi-vis",
     "human",
     "industrial",
     "man",
+    "pale-skin",
+    "red-hair",
+    "tan-skin",
     "town",
     "vest"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2696,
+   "triangles": 2760,
    "size": [
-    1.85,
+    0.671,
     1.917,
     0.477
    ],
@@ -27802,11 +28477,6 @@
      "hex": "#8D5A3B"
     },
     {
-     "part": "Hat",
-     "swatch": 42,
-     "hex": "#E0B83A"
-    },
-    {
      "part": "Hair",
      "swatch": 29,
      "hex": "#1F1A17"
@@ -27816,6 +28486,109 @@
      "swatch": 15,
      "hex": "#2E2E32"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#D6E04A",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "23": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "23": "#D9A98B"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "23": "#C58C65"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "23": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "22": "#7A6A42",
+      "12": "#C9A25A",
+      "26": "#4A3322",
+      "15": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "22": "#3F5F8C",
+      "12": "#A9B5C4",
+      "26": "#2B3A55",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "22": "#2E2E32",
+      "12": "#5A5F66",
+      "26": "#1B1B1E",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "22": "#B8443B",
+      "12": "#E0B83A",
+      "26": "#E9DCC0",
+      "15": "#4A3322"
+     }
+    }
    ]
   },
   {
@@ -27824,20 +28597,33 @@
    "type": "people/law/deputy",
    "tags": [
     "adult",
+    "as-drawn",
     "badge",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
     "enforcement",
+    "fair-skin",
+    "grey-hair",
     "human",
     "law",
     "man",
+    "pale-skin",
+    "red-hair",
     "rural",
     "tan",
+    "tan-skin",
     "uniform"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2523,
+   "triangles": 2763,
    "size": [
-    1.816,
+    0.656,
     1.841,
     0.319
    ],
@@ -27878,6 +28664,105 @@
      "swatch": 29,
      "hex": "#1F1A17"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "23": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "23": "#D9A98B"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "23": "#C58C65"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "23": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "21": "#7A6A42",
+      "20": "#4A3322",
+      "7": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "21": "#3F5F8C",
+      "20": "#2B3A55",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "21": "#2E2E32",
+      "20": "#1B1B1E",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "21": "#B8443B",
+      "20": "#E9DCC0",
+      "7": "#4A3322"
+     }
+    }
    ]
   },
   {
@@ -27886,9 +28771,22 @@
    "type": "people/law/fbi-agent",
    "tags": [
     "adult",
+    "as-drawn",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
+    "fair-skin",
     "government",
+    "grey-hair",
     "human",
     "navy",
+    "pale-skin",
+    "red-hair",
     "suit",
     "tie",
     "urban",
@@ -27896,11 +28794,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2726,
+   "triangles": 2853,
    "size": [
-    1.733,
+    0.625,
     1.747,
-    0.303
+    0.311
    ],
    "glb": "models/GP_FbiAgentF_01.glb",
    "thumb": "thumbs/GP_FbiAgentF_01.png",
@@ -27941,6 +28839,105 @@
      "swatch": 7,
      "hex": "#1B1B1E"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "24": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "24": "#D9A98B"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "24": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "24": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "20": "#7A6A42",
+      "6": "#C9A25A",
+      "7": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "20": "#3F5F8C",
+      "6": "#A9B5C4",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "20": "#2E2E32",
+      "6": "#5A5F66",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B",
+      "6": "#E0B83A",
+      "7": "#4A3322"
+     }
+    }
    ]
   },
   {
@@ -27949,19 +28946,32 @@
    "type": "people/law/fbi-agent",
    "tags": [
     "adult",
+    "as-drawn",
+    "black-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
+    "fair-skin",
     "government",
+    "grey-hair",
     "human",
     "man",
     "navy",
+    "red-hair",
     "suit",
+    "tan-skin",
     "tie",
     "urban"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2706,
+   "triangles": 2759,
    "size": [
-    1.856,
+    0.682,
     1.878,
     0.343
    ],
@@ -28009,6 +29019,109 @@
      "swatch": 3,
      "hex": "#4A525A"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "25": "#D9A98B"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "25": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "25": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "25": "#5C3A28"
+     }
+    },
+    {
+     "name": "Black hair",
+     "hex": "#1F1A17",
+     "swap": {
+      "30": "#1F1A17"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "30": "#4A3322"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "30": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "30": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "20": "#7A6A42",
+      "6": "#C9A25A",
+      "7": "#2E2420",
+      "3": "#C9A25A"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "20": "#3F5F8C",
+      "6": "#A9B5C4",
+      "7": "#1B1B1E",
+      "3": "#A9B5C4"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "20": "#2E2E32",
+      "6": "#5A5F66",
+      "7": "#1B1B1E",
+      "3": "#5A5F66"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B",
+      "6": "#E0B83A",
+      "7": "#4A3322",
+      "3": "#E0B83A"
+     }
+    }
    ]
   },
   {
@@ -28017,23 +29130,36 @@
    "type": "people/law/mib",
    "tags": [
     "adult",
+    "as-drawn",
     "black",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
     "conspiracy",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
+    "fair-skin",
     "government",
+    "grey-hair",
     "human",
     "man",
+    "red-hair",
     "suit",
     "sunglasses",
+    "tan-skin",
     "tie",
     "urban"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2868,
+   "triangles": 2925,
    "size": [
-    1.868,
+    0.689,
     1.878,
-    0.374
+    0.37
    ],
    "glb": "models/GP_Mib_01.glb",
    "thumb": "thumbs/GP_Mib_01.png",
@@ -28077,6 +29203,109 @@
      "swatch": 3,
      "hex": "#4A525A"
     }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "25": "#D9A98B"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "25": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "25": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "25": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "7": "#7A6A42",
+      "6": "#C9A25A",
+      "140": "#2E2420",
+      "3": "#C9A25A"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "7": "#3F5F8C",
+      "6": "#A9B5C4",
+      "140": "#1B1B1E",
+      "3": "#A9B5C4"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "7": "#2E2E32",
+      "6": "#5A5F66",
+      "140": "#1B1B1E",
+      "3": "#5A5F66"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B",
+      "6": "#E0B83A",
+      "140": "#4A3322",
+      "3": "#E0B83A"
+     }
+    }
    ]
   },
   {
@@ -28085,19 +29314,32 @@
    "type": "people/law/sheriff",
    "tags": [
     "adult",
+    "as-drawn",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
+    "dark-clothes",
+    "deep-skin",
+    "earth-clothes",
     "enforcement",
+    "grey-hair",
     "hat",
     "human",
     "law",
+    "pale-skin",
+    "red-hair",
     "rural",
     "tan",
+    "tan-skin",
     "uniform"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2629,
+   "triangles": 2841,
    "size": [
-    1.987,
+    0.72,
     2.064,
     0.547
    ],
@@ -28139,14 +29381,112 @@
      "hex": "#1F1A17"
     },
     {
-     "part": "Moustache",
-     "swatch": 142,
-     "hex": "#1F1A17"
-    },
-    {
      "part": "Boots",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "11": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "11": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "11": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "11": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "21": "#7A6A42",
+      "20": "#4A3322",
+      "139": "#C9A25A",
+      "7": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "21": "#3F5F8C",
+      "20": "#2B3A55",
+      "139": "#A9B5C4",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "21": "#2E2E32",
+      "20": "#1B1B1E",
+      "139": "#5A5F66",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "21": "#B8443B",
+      "20": "#E9DCC0",
+      "139": "#E0B83A",
+      "7": "#4A3322"
+     }
     }
    ]
   },

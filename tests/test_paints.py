@@ -147,6 +147,15 @@ class AutoColours(unittest.TestCase):
                 self.assertFalse(names[p["swatch"]].startswith(("glow_", "clear_")), a["id"])
                 self.assertLessEqual(len(a["paintable"]), paints.max_parts(a["id"]), a["id"])
 
+    def test_a_person_has_six_colours_at_most_and_presets(self):
+        for a in json.loads((ROOT / "site" / "manifest.json").read_text())["assets"]:
+            if a["id"].startswith("GP_"):
+                self.assertLessEqual(len(a["paintable"]), 6, a["id"])
+                if any(p["part"] == "Hair" for p in a["paintable"]):
+                    names = {p["name"] for p in a.get("paints", [])}
+                    for kind in ("skin", "hair", "clothes"):
+                        self.assertTrue(any(n.endswith(kind) for n in names), f"{a['id']}: no {kind} preset")
+
     def test_a_model_without_presets_gets_parts_only(self):
         assets = [{"id": "GV_Taxi_Yellow_01", "variants": [], "tags": []}, {"id": "NO_SUCH_MODEL", "variants": [], "tags": []}]
         mm.apply_paints(assets, {}, ENTRIES, MODELS)
@@ -180,7 +189,8 @@ class PartNames(unittest.TestCase):
         swatches = {n for n, _ in ENTRIES}
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, catalog.ASSETS, aid)
-            self.assertNotIn(aid, catalog.PAINTS, f"{aid}: its parts are named in catalog.PAINTS")
+            if not aid.startswith("GP_"):                               # a person's presets are built from these very parts
+                self.assertNotIn(aid, catalog.PAINTS, f"{aid}: its parts are named in catalog.PAINTS")
             names = {sw: name for sw, name in mapping.items() if sw != "$parts"}
             for sw in mapping.get("$parts", []):
                 self.assertIn(sw, swatches, f"{aid}: {sw}")

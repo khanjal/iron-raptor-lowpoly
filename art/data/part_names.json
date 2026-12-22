@@ -1891,7 +1891,6 @@
    "cap_red",
    "skin_tan",
    "hair_grey",
-   "beard_grey",
    "wood_dark"
   ],
   "$main": "Shirt",
@@ -1899,7 +1898,6 @@
   "cap_red": "Hat",
   "skin_tan": "Skin",
   "hair_grey": "Hair",
-  "beard_grey": "Beard",
   "wood_dark": "Boots"
  },
  "GP_FarmerSpouse_01": {
@@ -1937,7 +1935,6 @@
    "hat_brown",
    "skin",
    "hair_black",
-   "tash_black",
    "black"
   ],
   "$main": "Shirt",
@@ -1945,7 +1942,6 @@
   "hat_brown": "Hat",
   "skin": "Skin",
   "hair_black": "Hair",
-  "tash_black": "Moustache",
   "black": "Boots"
  },
  "GP_Deputy_01": {
@@ -2014,7 +2010,6 @@
    "denim",
    "grey_suit",
    "skin_dark",
-   "paint_yellow",
    "hair_black",
    "rubber"
   ],
@@ -2022,7 +2017,6 @@
   "denim": "Shirt",
   "grey_suit": "Trousers",
   "skin_dark": "Skin",
-  "paint_yellow": "Hat",
   "hair_black": "Hair",
   "rubber": "Boots"
  },
@@ -2047,16 +2041,14 @@
    "black",
    "skin_pale",
    "hair_grey",
-   "wood_dark",
-   "linen"
+   "wood_dark"
   ],
   "$main": "Cardigan",
   "brown_coat": "Trousers",
   "black": "Hat",
   "skin_pale": "Skin",
   "hair_grey": "Hair",
-  "wood_dark": "Shoes",
-  "linen": "Shirt"
+  "wood_dark": "Shoes"
  },
  "GP_Nordic_01": {
   "$parts": [

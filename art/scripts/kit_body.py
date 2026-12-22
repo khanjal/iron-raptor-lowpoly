@@ -282,10 +282,6 @@ class Figure(Body):
         grow = self.factor[key] if x > .2 else 1.0
         return interpolate(x, ARMS[self.base])[0] * grow * (ARM_THICK[self.base] if x > .2 else 1.0)
 
-    def arm_skin(self, sgn, x, ease=0.0):
-        r = self.arm_radius(x) + ease
-        return ellipse((sgn * x, .067, 1.441), r, r, 8, Y, Z)
-
     def leg_at(self, z):
         """(centre y, radius x, radius y) of the leg at height z."""
         cy, rx, ry = interpolate(z, [(row[0], *row[1:]) for row in reversed(LEGS[self.base])])
@@ -326,10 +322,6 @@ class Figure(Body):
     # ------------------------------------------------------------ weights: a piece vertex moves as the skin under it
     def torso_weights(self, p, _i=0):
         return blend(p.z, TORSO_STOPS)
-
-    def arm_weights(self, side):
-        stops = [(x, bone.format(side)) for x, bone in ARM_STOPS]
-        return lambda p, _i=0: blend(abs(p.x), stops)
 
     def leg_weights(self, side):
         stops = [(z, bone.format(side)) for z, bone in LEG_STOPS]

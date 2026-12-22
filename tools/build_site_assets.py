@@ -113,6 +113,7 @@ def key_person_clip(rig, name, pose, frames):
             pb.keyframe_insert("rotation_quaternion", frame=frame)
             if pb.name in gp_clips.SLIDES:
                 pb.keyframe_insert("location", frame=frame)
+    gp_clips.straighten(action)
     gp_clips.reset(rig)
     bpy.ops.object.mode_set(mode="OBJECT")
     common.stash_clip(rig, action, name, fps=gp_clips.FPS)

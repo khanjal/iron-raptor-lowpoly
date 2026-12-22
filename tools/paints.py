@@ -73,7 +73,7 @@ def resolve(spec, entries):
             swap[str(row["swatch"])] = colour(value, entries)
         if not swap:
             raise ValueError(f"preset {name} sets nothing")
-        chip = swap.get(str(parts[0]["swatch"]), parts[0]["hex"])
+        chip = next(iter(swap.values())) if spec.get("chip") == "changed" else swap.get(str(parts[0]["swatch"]), parts[0]["hex"])
         entry = {"name": name, "hex": chip, "swap": swap}
         if p.get("was"):
             entry["was"] = p["was"]
@@ -106,7 +106,7 @@ REALISTIC = {
     "street": ["Yellow", "Orange", "Red", "Black", "Green", "Grey", "White"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
-MAX_PEOPLE_PARTS = 8   # a person (a GP_* model, its parts listed in part_names.json): skin, hair, beard, shoes and each garment
+MAX_PEOPLE_PARTS = 6   # a person (a GP_* model, its parts listed in part_names.json): skin, hair, top, bottoms, shoes and one more
 
 
 def max_parts(asset_id):

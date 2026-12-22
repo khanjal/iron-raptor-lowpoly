@@ -20,6 +20,7 @@ class Skin:
         self.verts, self.weights, self.faces, self.colours = [], [], [], []
         self.layers, self.layer = [], 0          # which piece each vertex belongs to (0 the skin)
         self.aims, self.groups, self.group, self.last = {}, [], 0, 0    # which connected surface each face belongs to, for telling its inside from its outside
+        self.inlays = []                         # details cut into the surface, made when the mesh is
 
     def vert(self, co, weights):
         self.verts.append(Vector(co))
@@ -114,6 +115,74 @@ class Skin:
         faces += [[i, i + n, (i + 1) % n + n, (i + 1) % n] for i in range(n)]
         self.solid(pts, faces, colour, weights)
 
+    def inlay(self, first, outline, colour, where=None, axes=(0, 2)):
+        """A detail that is the surface itself, so it can neither stand off it nor sink into it: the parts of the faces made since `first` that lie inside
+        the outline (convex; in x and z, seen from the front, or the two `axes` named) are cut out of them and painted. where(middle of a face): whether
+        that face is one to cut, by default every one."""
+        turn = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(outline, outline[1:] + outline[:1]))
+        self.inlays.append((range(first, len(self.faces)), list(outline) if turn > 0 else list(outline)[::-1], colour, where, axes))
+
+    def _split(self, ring, sides, made):
+        """The two parts of a face either side of a line, as (ring on the + side or None, the other or None). sides: each corner's distance from it."""
+        keep, drop = [], []
+        for k, i in enumerate(ring):
+            j, here, there = ring[(k + 1) % len(ring)], sides[k], sides[(k + 1) % len(ring)]
+            if here >= -1e-7:
+                keep.append(i)
+            if here <= 1e-7:
+                drop.append(i)
+            if (here > 1e-7 and there < -1e-7) or (here < -1e-7 and there > 1e-7):
+                key = (min(i, j), max(i, j), round(float(self.verts[i].lerp(self.verts[j], here / (here - there))[2]), 6))
+                if key not in made:
+                    made[key] = self._between(i, j, here / (here - there))
+                keep.append(made[key])
+                drop.append(made[key])
+        return (keep if max(sides) > 1e-7 else None), (drop if min(sides) < -1e-7 else None)
+
+    def _between(self, i, j, t):
+        """A new vertex part t of the way from vertex i to j, moving as that much of each."""
+        a, b = self.weights[i], self.weights[j]
+        total_a, total_b = sum(a.values()), sum(b.values())
+        weights = {bone: a.get(bone, 0.0) / total_a * (1 - t) + b.get(bone, 0.0) / total_b * t for bone in {**a, **b}}
+        self.verts.append(self.verts[i].lerp(self.verts[j], t))
+        self.weights.append(weights)
+        self.layers.append(self.layers[i])
+        return len(self.verts) - 1
+
+    def _inside(self, ring, outline, axes, made):
+        """(the part of the face inside the outline or None, the parts outside it)."""
+        outside = []
+        for a, b in zip(outline, outline[1:] + outline[:1]):
+            u, v = b[0] - a[0], b[1] - a[1]
+            sides = [u * (self.verts[i][axes[1]] - a[1]) - v * (self.verts[i][axes[0]] - a[0]) for i in ring]
+            ring, rest = self._split(ring, sides, made)
+            if rest:
+                outside.append(rest)
+            if not ring:
+                return None, []
+        return ring, outside
+
+    def _cut(self, faces, colours, numbers):
+        """Make the inlays in faces (with their colours and the number of the face each came from)."""
+        made = {}
+        for span, outline, colour, where, axes in self.inlays:
+            for at in range(len(faces)):
+                if numbers[at] not in span or (where and not where(sum((self.verts[i] for i in faces[at]), Vector()) / len(faces[at]))):
+                    continue
+                ring = faces[at]
+                pieces = [[ring[0], ring[k], ring[k + 1]] for k in range(1, len(ring) - 1)]      # flat, so that a cut cannot bend them
+                cut = [self._inside(piece, outline, axes, made) for piece in pieces]
+                if not any(inner for inner, _outer in cut):
+                    continue
+                shade, number, new = colours[at], numbers[at], []
+                for piece, (inner, outer) in zip(pieces, cut):
+                    new += [(inner, colour), *((part, shade) for part in outer)] if inner else [(piece, shade)]
+                (faces[at], colours[at]), rest = new[0], new[1:]
+                for ring, paint in rest:
+                    faces.append(ring)
+                    colours.append(paint)
+                    numbers.append(number)
+
     def shell(self, first, chosen, colour, thick, weights):
         """A layer over some faces already made (hair): those for which chosen(centre, face number) is true, counting from face `first`, pushed out along
         their normals by thick and closed round the edge. Faces must already wind outwards."""
@@ -194,14 +263,18 @@ class Skin:
     def make(self, name, coll, hidden=()):
         """The mesh object, flat shaded, normals out, painted from the palette and grouped by bone. hidden: face numbers to leave out."""
         me = bpy.data.meshes.new(name)
-        shown = [i for i in range(len(self.faces)) if i not in set(hidden)]
-        used = sorted({v for i in shown for v in self.faces[i]})
-        new = {old: at for at, old in enumerate(used)}
         turned = self.inward()                   # judged on every face: a lone patch left by hiding its neighbours says nothing about its own side
-        me.from_pydata([self.verts[v][:] for v in used], [], [[new[v] for v in (self.faces[i][::-1] if i in turned else self.faces[i])] for i in shown])
+        faces = [list(face[::-1] if i in turned else face) for i, face in enumerate(self.faces)]
+        colours, numbers = list(self.colours), list(range(len(faces)))
+        self._cut(faces, colours, numbers)
+        left_out = set(hidden)
+        shown = [i for i, number in enumerate(numbers) if number not in left_out]
+        used = sorted({v for i in shown for v in faces[i]})
+        new = {old: at for at, old in enumerate(used)}
+        me.from_pydata([self.verts[v][:] for v in used], [], [[new[v] for v in faces[i]] for i in shown])
         me.update()
         uv = me.uv_layers.new(name="UVMap").data
-        for poly, colour in zip(me.polygons, (self.colours[i] for i in shown)):
+        for poly, colour in zip(me.polygons, (colours[i] for i in shown)):
             poly.use_smooth = False
             idx = common.swatch_index(colour)
             u, v = (idx % common.GRID + 0.5) / common.GRID, 1.0 - (idx // common.GRID + 0.5) / common.GRID

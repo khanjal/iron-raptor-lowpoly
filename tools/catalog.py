@@ -310,6 +310,45 @@ PAINTS = {
         "Wood": {"was": "GS_BaseballBat_Wood_01", "set": {"Barrel": "#C9A06A", "Grip": "#1B1B1E"}}}},
 }
 
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+# The people's presets: a skin tone, a hair colour or a set of clothes, each on top of the person's own paint. Their parts are the ones part_names.json lists.
+SKIN_TONES = {"Pale skin": "skin_pale", "Fair skin": "skin", "Tan skin": "skin_tan", "Brown skin": "skin_dark", "Deep skin": "skin_deep"}
+HAIR_COLOURS = {"Black hair": "hair_black", "Brown hair": "dark_brown", "Blond hair": "hair_blond", "Red hair": "rust", "Grey hair": "hair_grey"}
+CLOTHES = {                                   # name -> (top, bottoms, shoes, the one more)
+    "Earth clothes": ("#7A6A42", "#4A3322", "#2E2420", "#C9A25A"),
+    "Blue clothes": ("#3F5F8C", "#2B3A55", "#1B1B1E", "#A9B5C4"),
+    "Dark clothes": ("#2E2E32", "#1B1B1E", "#1B1B1E", "#5A5F66"),
+    "Bright clothes": ("#B8443B", "#E9DCC0", "#4A3322", "#E0B83A"),
+}
+BOTTOMS, FOOTWEAR = ("Trousers", "Bodice"), ("Shoes", "Boots")
+
+
+def _person_presets(parts):
+    """{preset name: {"set": {part: colour}}} for a person with these {part name: swatch}."""
+    out = {name: {"set": {"Skin": swatch}} for name, swatch in SKIN_TONES.items() if parts["Skin"] != swatch}
+    out.update({name: {"set": {"Hair": swatch}} for name, swatch in HAIR_COLOURS.items() if "Hair" in parts and parts["Hair"] != swatch})
+    clothes = [part for part in parts if part not in ("Skin", "Hair")]
+    for name, (top, bottoms, shoes, more) in CLOTHES.items():
+        colours = {part: bottoms if part in BOTTOMS else shoes if part in FOOTWEAR else more for part in clothes}
+        out[name] = {"set": {**colours, clothes[0]: top}}
+    return out
+
+
+def _people_paints():
+    listed = json.loads((Path(__file__).resolve().parent.parent / "art" / "data" / "part_names.json").read_text(encoding="utf-8"))
+    out = {}
+    for pid, names in listed.items():
+        if not pid.startswith("GP_") or "Skin" not in names.values() or "Hair" not in names.values():
+            continue                                                    # the aliens keep the common colours
+        parts = {names["$main"] if at == 0 else names[swatch]: swatch for at, swatch in enumerate(names["$parts"])}
+        out[pid] = {"base": "As drawn", "parts": parts, "presets": _person_presets(parts), "chip": "changed"}
+    return out
+
+
+PAINTS.update(_people_paints())
+
 
 def _a(id, name, type, tags, group=None):
     ASSETS[id] = {"name": name, "type": type, "tags": tags.split(), "group": group}

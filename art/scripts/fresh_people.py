@@ -193,6 +193,7 @@ def grey(body):
     h = {"chin": 1.545, "size": (1.0, 1.0, 1.0), "y": -.010}
     body.neck(skin, .030, 1.61)
     first = body.head(GREY_HEAD, h, skin)
+    body.s.split_mirrored(first)             # the same facets under both eyes, so that neither corner is cut off by one
     hit = body.s.surface(first)
     for sgn in (1, -1):
         body.eye(hit, sgn * .074, 1.545 + .158, .066, .038, tilt=34, lift=.007)
@@ -437,6 +438,7 @@ def key_clip(rig, name, pose, frames):
             pb.keyframe_insert("rotation_quaternion", frame=frame)
             if pb.name in gp_clips.SLIDES:
                 pb.keyframe_insert("location", frame=frame)
+    gp_clips.straighten(action)
     gp_clips.reset(rig)
     bpy.ops.object.mode_set(mode="OBJECT")
     common.stash_clip(rig, action, name, fps=gp_clips.FPS)
