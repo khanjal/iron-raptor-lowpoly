@@ -339,7 +339,7 @@ class Lookout(unittest.TestCase):
             size = [max(p[k] for p in corners) - min(p[k] for p in corners) for k in range(3)]
             if colour == "metal_dark" and square and max(size[:2]) < 0.035 and size[2] > 0.15:
                 stays.append((corners, size))
-        self.assertEqual(len(stays), 22)
+        self.assertEqual(22, len(stays))
         for corners, _ in stays:
             x, y = (sum(p[k] for p in corners) / len(corners) for k in range(2))
             for z in (min(p[2] for p in corners), max(p[2] for p in corners)):

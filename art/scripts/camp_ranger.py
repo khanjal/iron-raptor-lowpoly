@@ -240,9 +240,9 @@ class Cabin(hb.House):
         cb.pole(body, ((POSTS[0] - 0.25, y, beam), (POSTS[-1] + 0.25, y, beam)), POST_R, paint, sawn)
         for x in (POSTS[0], POSTS[-1]):
             cb.pole(body, ((x, y, beam), (x, -hb.HALF, beam + 0.01)), 0.09, paint)
-        self._sign(body)
+        self._ranger_sign(body)
 
-    def _sign(self, body):
+    def _ranger_sign(self, body):
         """The board over the steps, on the front of the porch's eave, held by two iron straps."""
         middle, (wide, z) = (POSTS[1] + POSTS[2]) / 2, SIGN
         y = (PORCH_EDGE - 0.08, PORCH_EDGE - 0.036)
@@ -321,7 +321,7 @@ class Cabin(hb.House):
 
     def _fire(self, body, z):
         """The stone slabs of the hearth and two logs on the fire."""
-        (x0, x1), (y0, y1) = HEARTH
+        (_, x1), (y0, y1) = HEARTH
         front = BREAST[0][1]
         (a, b), _ = NICHE
         body.box((front - 0.03, x1), (y0, y1), (z, z + 0.07), self.colours[K_STONE_B])
@@ -363,7 +363,7 @@ class Cabin(hb.House):
         body, z = self.fit[k], self.floor_z(k)
         self._fireplace_stones(body, z)
         self._fire(body, z)
-        (x0, x1), y = BREAST[0], BREAST[1]
+        (_, x1), y = BREAST[0], BREAST[1]
         mantel = z + NICHE[1] + 0.34 + 0.08
         cb.pole(body, ((x1 + 0.02, y[0] - 0.15, mantel), (x1 + 0.02, y[1] + 0.15, mantel)), 0.1, self.colours[K_LOG], self.colours[K_SAWN])
         self.slot("Fireplace", (x1 + 0.3 - self.width / 2, sum(y) / 2 - self.depth / 2, z + 0.07), (0.4, 1.4, 0.5))
