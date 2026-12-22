@@ -12,11 +12,15 @@ import common
 import props_lib
 import shapes
 import big_parts
+import big_facade
+import big_outline
+import big_stairs
+import big_lifts
 import big_building
 
 # names used over and over in the plan and the style
 K_DEPTH, K_GROUND, K_HEIGHT, K_SOLID, K_STAIR = "depth", "ground", "height", "solid", "stair"
-for _m in (common, props_lib, shapes, big_parts, big_building):
+for _m in (common, props_lib, shapes, big_parts, big_facade, big_outline, big_stairs, big_lifts, big_building):
     importlib.reload(_m)
 
 NAME = "GB_SchoolWing_01"
@@ -96,7 +100,7 @@ def walls():
         ]),
         ("x", 6.6, 13.8, 16.4, []),
         ("y", 9.2, 0.0, FRONT_ROOMS_END, []),
-        ("y", 13.8, 0.0, FRONT_ROOMS_END, [room_door(0.77, 1, -1), ("glazed", 3.5, 2.0, SILL, 1.2, -1), ("lift", 7.8)]),
+        ("y", 13.8, 0.0, FRONT_ROOMS_END, [room_door(0.77, 1, -1), ("glazed", 3.5, 2.0, SILL, 1.2, -1), ("lift", 7.8, "")]),
         ("y", 16.4, 0.0, FRONT_ROOMS_END, []),
         ("y", 3.4, CORRIDOR_END, DEPTH, []),
         ("y", 14.0, CORRIDOR_END, DEPTH, []),
@@ -132,10 +136,10 @@ PLAN = {
         "upper": {"rooms": rooms(("Commons", COMMONS), ("BookRoom", BOOKS)), "walls": walls(), "outer": outer(False)},
     },
     "stairs": [
-        {"name": "Stair1", "x0": 0.0, "x1": 3.4, "y": (CORRIDOR_END, FIRST_RISER), "roof": False},
-        {"name": "Stair2", "x0": 22.2, "x1": WIDTH, "y": (CORRIDOR_END, FIRST_RISER), "roof": True},
+        {"name": "Stair1", "hall": (0.0, 3.4, CORRIDOR_END, DEPTH), "climb": "+y", "first": FIRST_RISER, "roof": False},
+        {"name": "Stair2", "hall": (22.2, WIDTH, CORRIDOR_END, DEPTH), "climb": "+y", "first": FIRST_RISER, "roof": True},
     ],
-    "lift": {"shaft": (13.8, 16.4, 6.6, FRONT_ROOMS_END), "door": 7.8},
+    "lifts": [{"tag": "", "shaft": (13.8, 16.4, 6.6, FRONT_ROOMS_END), "door": 7.8, "side": "-x", "car": "passenger"}],
     "roof": {"units": [(7.0, 16.2), (13.0, 16.2)], "scuppers": [3.15, 14.4, 19.9], "door": ("exit", 24.7, 1), "slot": (12.0, 6.0)},
 }
 

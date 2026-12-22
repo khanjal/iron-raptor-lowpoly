@@ -55,7 +55,7 @@ A block 60 x 21 with a 2.5 m corridor on each side of a service core (a "racetra
 |---|---|
 | 1 | Main lobby 12 x 9, reception 5 x 4, waiting 9 x 6, pharmacy 6 x 6, cafe 9 x 7.5, kitchen 6 x 6, X-ray 6 x 5.5 with a control booth, CT 7 x 6, laboratory 9 x 6. Emergency wing: ambulance bay and vestibule, triage 4 x 4, eight exam bays 3.3 x 3.6, resuscitation 6 x 6, nurses' station |
 | 2 | Three operating rooms 7 x 7 (about 45 m2), scrub 3 x 3, pre-op and recovery 12 x 7, sterile supply 6 x 6, intensive care: six rooms 4.2 x 4.8 round a station, family waiting 6 x 5 |
-| 3, 4 (the same) | Eighteen single patient rooms 4.0 x 5.2, each with its own toilet 1.8 x 2.2; nurses' station 6 x 4, medicine room 3 x 3, clean and soiled utility 3 x 3, day room 6 x 5 |
+| 3, 4 (the same) | Twenty-two single patient rooms 4.0 x 5.2 (one per module), each with its own toilet 1.8 x 2.2; nurses' station 6 x 4, medicine room 3 x 3, clean and soiled utility 3 x 3, day room 6 x 5 |
 | Every storey | Two bed lifts, two passenger lifts, two stairs at the far ends, toilets, cleaner's room, electrical room |
 
 ### University hall (`GB_UniversityHall_01`, three storeys, 48 x 21, 4.29 m a storey)
@@ -78,6 +78,45 @@ cleaner's room. Core to window 9.0-9.5 m.
 | 3-22 (typical, two plans taking turns) | A: open offices on two sides, eight offices 3.0 x 4.5, two meeting rooms 6 x 4.5, kitchen. B: open plan all round with four meeting rooms at the corners |
 | 23 | Restaurant or board floor: one large room, kitchen, terrace |
 | 24 | Plant: louvred, lift machine rooms |
+
+### Community hospital: the floor plan
+
+Wall centre lines, x from the west end, y from the front. A storey is 26 risers (4.29 m), ceiling 2.9 m, floor 1 at 0.15 m. The main block is 60 x 21, four storeys;
+the emergency wing is x 60-78, y 0-21, storey 1 only, with a roof of its own.
+
+| Band | y | Use |
+|---|---|---|
+| Front rooms | 0-5.6 | windows to the front |
+| Front corridor | 5.6-8.25 | 2.5 m clear, the whole length, windows (storey 1: doors) at its ends |
+| Core | 8.25-12.75 | no windows |
+| Back corridor | 12.75-15.4 | as the front one |
+| Back rooms | 15.4-21 | windows to the back |
+
+Core, the same on every storey (x): stair west 0-7.6 (runs along x, landing at the outside wall, doors to the cross corridor); cross corridor 7.6-10.25; nurses'
+station 10.25-16.25 (open to the front corridor, a wide opening without a door); medicine 16.25-19.25; clean utility 19.25-22.25; two passenger lifts 22.25-24.85
+and 24.85-27.45 (y 8.25-10.65, doors to the front corridor) with the electrical room behind them (y 10.65-12.75, door to the back corridor); two bed lifts
+27.45-29.95 and 29.95-32.45 (full depth, car 1.75 x 2.7, two-panel doors to the back corridor, 1.12 clear so the panels fit the 2.5 shaft); toilets 32.45-35.65 and 35.65-38.85; cleaner 38.85-41.25; soiled
+utility 41.25-44.25; staff room 44.25-49.75; cross corridor 49.75-52.4; stair east 52.4-60 (goes on to the roof).
+
+The rooms at the front and back follow 14 modules of 4.286 m:
+
+| Storey | Front (modules) | Back (modules) |
+|---|---|---|
+| 1 | cafe 1-3, shop 4, lobby 5-8 (open to the corridor, main entrance), registration 9, waiting 10-11, pharmacy 12-13, office 14 | kitchen 1-2, laboratory 3-5, X-ray 6 and 7 with a control room between them inside 6-7, CT 8-9, scan waiting 10, two exam rooms 11-12, store 13-14 |
+| 2 | family waiting 1-2, intensive care rooms 3-8, consulting 9-10, staff rooms 11-12, office 13-14 | operating rooms 1-2, 4-5 and 7-8 with scrub rooms 3 and 6, recovery 9-11, pre-op 12-13, sterile supply 14 |
+| 3 and 4 | patient rooms 1-6, day room 7-8, patient rooms 9-14 | patient rooms 1-5, treatment 6-7, two offices 8-9, patient rooms 10-14 |
+
+A patient room is one module: a toilet 1.8 x 2.2 in the corner by the corridor, the door (1.1 m leaf and a 0.3 m one) beside it, one wide window. Neighbours are
+mirrored, toilets back to back. Storeys 3 and 4 share their meshes.
+
+Emergency wing: both corridors run on to x 78; ambulance entrance at the end of the back one (a sliding pair 1.8 wide, a vestibule 3 m deep, a swing pair 1.84 wide opening into the vestibule, since a sliding pair has no room to slide inside the 2.5 corridor; exam bay 5 opens off the vestibule; a
+canopy 6 x 6 on posts outside); front rooms triage 60-64.5, walk-in waiting 64.5-73.5 (its own entrance), registration 73.5-78; middle resuscitation 60-66, nurses'
+station 66-72 (open to both corridors), two exam rooms 72-75-78; back five exam rooms of 3.6.
+
+Outside: white panels with pale grey joints as colour in the surface, ribbon windows (a dark band joins the windows of a storey), a two-storey glass entrance with a canopy, a glazed
+stair end, a white H on a blue square as colour in the wall (never a red cross: that emblem is protected by law), plant room and a helipad (a disc with an H as colour) on the main roof, air handling units on the wing.
+
+Limits: 120,000 triangles drawn, 75,000 stored, the file under 5 MB.
 
 ## Types of each kind
 
@@ -159,7 +198,7 @@ so 20 storeys cost the download of two. Rooms are slots in the interactions file
 
 **In the browser** a building has a "Show" row: whole building, or up to a storey, with everything above it hidden; doors can be clicked in the cut-away floor.
 
-**Triangles.** Far above a prop on purpose; the owner accepts it. Limits as drawn: school wing 22,000 (the first pass took 16,000 without balusters), university hall 40,000, hospital 70,000, skyscraper 150,000
+**Triangles.** Far above a prop on purpose; the owner accepts it. Limits as drawn: school wing 22,000 (the first pass took 16,000 without balusters), university hall 40,000, hospital 120,000 drawn and 75,000 stored, skyscraper 150,000
 drawn and 25,000 stored. A file stays under 5 MB.
 
 **Not included:** furniture, sinks, toilets and beds (they are models of their own), lockers, boards, signs with words. Lights are panels in the ceiling's colour,

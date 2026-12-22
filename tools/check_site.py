@@ -55,16 +55,22 @@ def read_glb(path):
         return None, f"bad JSON chunk: {e}"
 
 
-def triangles(doc):
-    n = 0
+def mesh_triangles(doc, mesh):
     acc = doc.get("accessors", [])
-    for mesh in doc.get("meshes", []):
-        for prim in mesh["primitives"]:
-            if prim.get("mode", 4) != 4:
-                continue
-            idx = prim.get("indices")
-            n += (acc[idx]["count"] if idx is not None else acc[prim["attributes"]["POSITION"]]["count"]) // 3
+    n = 0
+    for prim in mesh["primitives"]:
+        if prim.get("mode", 4) != 4:
+            continue
+        idx = prim.get("indices")
+        n += (acc[idx]["count"] if idx is not None else acc[prim["attributes"]["POSITION"]]["count"]) // 3
     return n
+
+
+def triangles(doc):
+    """The triangles drawn: a mesh counts once for every node that shows it (a building's alike storeys and doors share theirs)."""
+    per = [mesh_triangles(doc, m) for m in doc.get("meshes", [])]
+    used = [n["mesh"] for n in doc.get("nodes", []) if "mesh" in n]
+    return sum(per[i] for i in used) if used else sum(per)
 
 
 def option_choices(a):
@@ -80,8 +86,7 @@ def option_choices(a):
 def hidden_choice_triangles(a, doc):
     """The triangles of the option choices not shown first (every choice of a group but its default): the manifest counts the model as it is shown."""
     hidden = {c["node"] for g, c in option_choices(a) if c.get("name") != g.get("default")}
-    meshes = {n["mesh"] for n in doc.get("nodes", []) if n.get("name") in hidden and "mesh" in n}
-    return triangles({"accessors": doc.get("accessors", []), "meshes": [m for i, m in enumerate(doc.get("meshes", [])) if i in meshes]})
+    return sum(mesh_triangles(doc, doc["meshes"][n["mesh"]]) for n in doc.get("nodes", []) if n.get("name") in hidden and "mesh" in n)
 
 
 def png_size(path):

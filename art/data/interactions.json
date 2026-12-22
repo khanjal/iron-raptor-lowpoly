@@ -745,6 +745,6264 @@
     }
    }
   },
+  "GB_Hospital_01": {
+   "parts": {
+    "MainDoor_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -13.761,
+      -10.322,
+      0.15
+     ],
+     "limit": -0.9,
+     "rest": 0.0
+    },
+    "MainDoor_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -12.8105,
+      -10.322,
+      0.15
+     ],
+     "limit": 0.9,
+     "rest": 0.0
+    },
+    "WaitingDoor_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      29.5247,
+      -10.322,
+      0.15
+     ],
+     "limit": -0.9,
+     "rest": 0.0
+    },
+    "WaitingDoor_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      30.4753,
+      -10.322,
+      0.15
+     ],
+     "limit": 0.9,
+     "rest": 0.0
+    },
+    "ExitWest_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -39.162,
+      -4.4945,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "ExitWest_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -39.162,
+      -2.6555,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ExitWest_L_2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -39.162,
+      2.6555,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "ExitWest_R_2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -39.162,
+      4.4945,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ExitEast_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      39.162,
+      -4.4945,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ExitEast_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      39.162,
+      -2.6555,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Ambulance_L": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      39.178,
+      3.0997,
+      0.15
+     ],
+     "limit": -0.9,
+     "rest": 0.0
+    },
+    "Ambulance_R": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      39.178,
+      4.0503,
+      0.15
+     ],
+     "limit": 0.9,
+     "rest": 0.0
+    },
+    "DoorCafe_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -29.2195,
+      -4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorCafe_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -27.3805,
+      -4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorShop": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -25.6605,
+      -4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorRegistration": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.0395,
+      -4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorPharmacy": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      15.7605,
+      -4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorOffice": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      18.3966,
+      -4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorTriage_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      22.5455,
+      -4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorTriage_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      23.9545,
+      -4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorWalkInWaiting_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      29.0805,
+      -4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorWalkInWaiting_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      30.9195,
+      -4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorWingRegistration": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      36.2895,
+      -4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorMedicine1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.7105,
+      -2.163,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftA1_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.6852,
+      -2.155,
+      0.15
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftA1_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.2148,
+      -2.155,
+      0.15
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "LiftB1_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -13.0853,
+      -2.155,
+      0.15
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftB1_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -12.6147,
+      -2.155,
+      0.15
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "DoorToiletA1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.4105,
+      -2.163,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorToiletB1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.2895,
+      -2.163,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStaffRoom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      7.5395,
+      -2.163,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorCleanUtility1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -18.7105,
+      2.163,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorElectrical1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.9605,
+      2.163,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "LiftC1_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -10.6028,
+      2.155,
+      0.15
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftC1_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -9.9972,
+      2.155,
+      0.15
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "LiftD1_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -8.1028,
+      2.155,
+      0.15
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftD1_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -7.4972,
+      2.155,
+      0.15
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "DoorCleaner1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.5895,
+      2.163,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSoiledUtility1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.2105,
+      2.163,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorExamW2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      37.0395,
+      -2.163,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorResuscitation_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      23.0805,
+      2.163,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorResuscitation_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      24.9195,
+      2.163,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorExamW1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      34.0395,
+      2.163,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_1_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -31.487,
+      -0.9195,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_1_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -31.487,
+      0.9195,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_1_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.487,
+      -0.9195,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_1_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.487,
+      0.9195,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorAmbulanceVestibule_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      36.087,
+      2.6555,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorAmbulanceVestibule_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      36.087,
+      4.4945,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -32.9605,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorLaboratory_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -24.9195,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorLaboratory_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -23.0805,
+      4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorXRayA_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -16.5045,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorXRayA_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.0955,
+      4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorXRayControl": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -13.7455,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorXRayB_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -10.0655,
+      4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorXRayB_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -11.4745,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorCT_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.4188,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorCT_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.0098,
+      4.987,
+      0.15
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorExam1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      5.5395,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorExam2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      9.8252,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStore": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      16.2538,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorExamBay1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      22.3395,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorExamBay2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      25.9395,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorExamBay3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      29.5395,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorExamBay4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      33.1395,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorExamBay5": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      36.7395,
+      4.987,
+      0.15
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorFamilyWaiting_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -35.6338,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorFamilyWaiting_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -33.7948,
+      -4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorICU1_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -30.0831,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorICU1_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -28.6741,
+      -4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorICU2_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -25.7974,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorICU2_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -24.3884,
+      -4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorICU3_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.5116,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorICU3_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -20.1026,
+      -4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorICU4_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -17.2259,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorICU4_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.8169,
+      -4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorICU5_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -12.9402,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorICU5_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -11.5312,
+      -4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorICU6_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -8.6545,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorICU6_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -7.2455,
+      -4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorConsulting1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.0319,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorConsulting2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.2538,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStaff1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      5.5395,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStaff2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      9.8252,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorWardOffice": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      16.2538,
+      -4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre1_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -35.6338,
+      4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre1_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -33.7948,
+      4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorScrub1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -28.7462,
+      4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre2_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -22.7766,
+      4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre2_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -20.9376,
+      4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorScrub2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.8891,
+      4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre3_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.9195,
+      4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre3_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -8.0805,
+      4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorRecovery_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.7948,
+      4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorRecovery_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.6338,
+      4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorPreOp_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      11.5091,
+      4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorPreOp_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.3481,
+      4.987,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSterileSupply": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      18.3966,
+      4.987,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -30.5156,
+      7.0395,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -26.0559,
+      7.0395,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorTheatre3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -13.1987,
+      7.0395,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorMedicine2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.7105,
+      -2.163,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftA2_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.6852,
+      -2.155,
+      4.44
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftA2_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.2148,
+      -2.155,
+      4.44
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "LiftB2_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -13.0853,
+      -2.155,
+      4.44
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftB2_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -12.6147,
+      -2.155,
+      4.44
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "DoorToiletA2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.4105,
+      -2.163,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorToiletB2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.2895,
+      -2.163,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStaffRoom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      7.5395,
+      -2.163,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorCleanUtility2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -18.7105,
+      2.163,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorElectrical2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.9605,
+      2.163,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "LiftC2_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -10.6028,
+      2.155,
+      4.44
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftC2_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -9.9972,
+      2.155,
+      4.44
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "LiftD2_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -8.1028,
+      2.155,
+      4.44
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftD2_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -7.4972,
+      2.155,
+      4.44
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "DoorCleaner2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.5895,
+      2.163,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSoiledUtility2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.2105,
+      2.163,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_2_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -31.487,
+      -0.9195,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_2_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -31.487,
+      0.9195,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_2_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.487,
+      -0.9195,
+      4.44
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_2_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.487,
+      0.9195,
+      4.44
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door301_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -38.4616,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door301_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -37.0526,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door302_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -30.9669,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door302_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -32.3759,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door303_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -29.8902,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door303_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -28.4812,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door304_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -22.3955,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door304_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -23.8045,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door305_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.3188,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door305_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -19.9098,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door306_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -13.8241,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door306_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.2331,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door307_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.1759,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door307_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.7669,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door308_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      3.3188,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door308_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.9098,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door309_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.3955,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door309_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      5.8045,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door310_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      11.8902,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door310_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      10.4812,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door311_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      12.9669,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door311_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      14.3759,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door312_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      20.4616,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door312_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      19.0526,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorDayRoom3_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.9195,
+      -4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorDayRoom3_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -8.0805,
+      -4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath301": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -35.1538,
+      -7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath302": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -34.2748,
+      -7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath303": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -26.5824,
+      -7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath304": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -25.7034,
+      -7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath305": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -18.0109,
+      -7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath306": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -17.1319,
+      -7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath307": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.8681,
+      -7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath308": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0109,
+      -7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath309": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      7.7034,
+      -7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath310": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      8.5824,
+      -7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath311": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      16.2748,
+      -7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath312": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      17.1538,
+      -7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door313_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -38.4616,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door313_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -37.0526,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door314_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -30.9669,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door314_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -32.3759,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door315_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -29.8902,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door315_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -28.4812,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door316_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -22.3955,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door316_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -23.8045,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door317_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.3188,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door317_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -19.9098,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door318_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.1098,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door318_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.5188,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door319_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      7.6045,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door319_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      6.1955,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door320_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      8.6812,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door320_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      10.0902,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door321_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      16.1759,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door321_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      14.7669,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door322_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      17.2526,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door322_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      18.6616,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorTreatment3_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -14.2052,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTreatment3_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -12.3662,
+      4.987,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorDoctorOffice3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -7.3176,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorNurseOffice3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.0319,
+      4.987,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath313": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -35.1538,
+      7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath314": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -34.2748,
+      7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath315": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -26.5824,
+      7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath316": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -25.7034,
+      7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath317": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -18.0109,
+      7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath318": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      3.4176,
+      7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath319": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.2966,
+      7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath320": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      11.9891,
+      7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath321": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      12.8681,
+      7.013,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath322": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      20.5605,
+      7.013,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorMedicine3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.7105,
+      -2.163,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftA3_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.6852,
+      -2.155,
+      8.73
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftA3_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.2148,
+      -2.155,
+      8.73
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "LiftB3_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -13.0853,
+      -2.155,
+      8.73
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftB3_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -12.6147,
+      -2.155,
+      8.73
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "DoorToiletA3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.4105,
+      -2.163,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorToiletB3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.2895,
+      -2.163,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStaffRoom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      7.5395,
+      -2.163,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorCleanUtility3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -18.7105,
+      2.163,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorElectrical3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.9605,
+      2.163,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "LiftC3_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -10.6028,
+      2.155,
+      8.73
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftC3_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -9.9972,
+      2.155,
+      8.73
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "LiftD3_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -8.1028,
+      2.155,
+      8.73
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftD3_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -7.4972,
+      2.155,
+      8.73
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "DoorCleaner3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.5895,
+      2.163,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSoiledUtility3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.2105,
+      2.163,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_3_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -31.487,
+      -0.9195,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_3_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -31.487,
+      0.9195,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_3_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.487,
+      -0.9195,
+      8.73
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_3_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.487,
+      0.9195,
+      8.73
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door401_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -38.4616,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door401_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -37.0526,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door402_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -30.9669,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door402_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -32.3759,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door403_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -29.8902,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door403_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -28.4812,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door404_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -22.3955,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door404_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -23.8045,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door405_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.3188,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door405_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -19.9098,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door406_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -13.8241,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door406_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.2331,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door407_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.1759,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door407_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.7669,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door408_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      3.3188,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door408_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.9098,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door409_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.3955,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door409_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      5.8045,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door410_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      11.8902,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door410_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      10.4812,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door411_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      12.9669,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door411_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      14.3759,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door412_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      20.4616,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door412_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      19.0526,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorDayRoom4_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.9195,
+      -4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorDayRoom4_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -8.0805,
+      -4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath401": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -35.1538,
+      -7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath402": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -34.2748,
+      -7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath403": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -26.5824,
+      -7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath404": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -25.7034,
+      -7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath405": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -18.0109,
+      -7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath406": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -17.1319,
+      -7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath407": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.8681,
+      -7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath408": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0109,
+      -7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath409": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      7.7034,
+      -7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath410": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      8.5824,
+      -7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath411": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      16.2748,
+      -7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath412": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      17.1538,
+      -7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door413_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -38.4616,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door413_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -37.0526,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door414_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -30.9669,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door414_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -32.3759,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door415_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -29.8902,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door415_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -28.4812,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door416_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -22.3955,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door416_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -23.8045,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door417_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.3188,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door417_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -19.9098,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door418_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.1098,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door418_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.5188,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door419_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      7.6045,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door419_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      6.1955,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door420_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      8.6812,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door420_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      10.0902,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door421_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      16.1759,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door421_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      14.7669,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door422_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      17.2526,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door422_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      18.6616,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorTreatment4_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -14.2052,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorTreatment4_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -12.3662,
+      4.987,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorDoctorOffice4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -7.3176,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorNurseOffice4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.0319,
+      4.987,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath413": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -35.1538,
+      7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath414": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -34.2748,
+      7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath415": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -26.5824,
+      7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath416": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -25.7034,
+      7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath417": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -18.0109,
+      7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath418": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      3.4176,
+      7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath419": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.2966,
+      7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath420": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      11.9891,
+      7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath421": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      12.8681,
+      7.013,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath422": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      20.5605,
+      7.013,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorMedicine4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -21.7105,
+      -2.163,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftA4_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.6852,
+      -2.155,
+      13.02
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftA4_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.2148,
+      -2.155,
+      13.02
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "LiftB4_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -13.0853,
+      -2.155,
+      13.02
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftB4_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -12.6147,
+      -2.155,
+      13.02
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "DoorToiletA4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.4105,
+      -2.163,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorToiletB4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.2895,
+      -2.163,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStaffRoom4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      7.5395,
+      -2.163,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorCleanUtility4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -18.7105,
+      2.163,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorElectrical4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -15.9605,
+      2.163,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "LiftC4_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -10.6028,
+      2.155,
+      13.02
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftC4_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -9.9972,
+      2.155,
+      13.02
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "LiftD4_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -8.1028,
+      2.155,
+      13.02
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftD4_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -7.4972,
+      2.155,
+      13.02
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "DoorCleaner4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.5895,
+      2.163,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSoiledUtility4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.2105,
+      2.163,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_4_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -31.487,
+      -0.9195,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_4_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -31.487,
+      0.9195,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_4_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.487,
+      -0.9195,
+      13.02
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_4_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.487,
+      0.9195,
+      13.02
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftCarA": {
+     "kind": "lift",
+     "axis": "z",
+     "pivot": [
+      -15.45,
+      -2.08,
+      0.15
+     ],
+     "limit": 12.87,
+     "rest": 0.0
+    },
+    "LiftCarB": {
+     "kind": "lift",
+     "axis": "z",
+     "pivot": [
+      -12.85,
+      -2.08,
+      0.15
+     ],
+     "limit": 12.87,
+     "rest": 0.0
+    },
+    "LiftCarC": {
+     "kind": "lift",
+     "axis": "z",
+     "pivot": [
+      -10.3,
+      2.08,
+      0.15
+     ],
+     "limit": 12.87,
+     "rest": 0.0
+    },
+    "LiftCarD": {
+     "kind": "lift",
+     "axis": "z",
+     "pivot": [
+      -7.8,
+      2.08,
+      0.15
+     ],
+     "limit": 12.87,
+     "rest": 0.0
+    },
+    "DoorRoof": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      13.238,
+      -0.4605,
+      17.31
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftCarDoorA_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.6852,
+      -2.0575,
+      0.15
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftCarDoorA_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -15.2148,
+      -2.0575,
+      0.15
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "LiftCarDoorB_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -13.0853,
+      -2.0575,
+      0.15
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftCarDoorB_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -12.6147,
+      -2.0575,
+      0.15
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "LiftCarDoorC_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -10.6028,
+      2.0575,
+      0.15
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftCarDoorC_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -9.9972,
+      2.0575,
+      0.15
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    },
+    "LiftCarDoorD_L": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -8.1028,
+      2.0575,
+      0.15
+     ],
+     "limit": -0.56,
+     "rest": 0.0
+    },
+    "LiftCarDoorD_R": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -7.4972,
+      2.0575,
+      0.15
+     ],
+     "limit": 0.56,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Cafe": {
+     "position": [
+      -32.4964,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      12.5571,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Shop": {
+     "position": [
+      -24.0,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Lobby": {
+     "position": [
+      -13.2857,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      16.9929,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Registration": {
+     "position": [
+      -2.5714,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Waiting": {
+     "position": [
+      3.8571,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Pharmacy": {
+     "position": [
+      12.4286,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Office": {
+     "position": [
+      18.8571,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Triage": {
+     "position": [
+      23.25,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      4.35,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_WalkInWaiting": {
+     "position": [
+      30.0,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      8.85,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_WingRegistration": {
+     "position": [
+      36.675,
+      -7.625,
+      0.15
+     ],
+     "size": [
+      4.2,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Corridor1": {
+     "position": [
+      0.0,
+      -3.575,
+      0.15
+     ],
+     "size": [
+      77.55,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StairW_1": {
+     "position": [
+      -32.9,
+      0.0,
+      0.15
+     ],
+     "size": [
+      1.2,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CrossW1": {
+     "position": [
+      -30.075,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.5,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Station1": {
+     "position": [
+      -25.75,
+      0.0,
+      0.15
+     ],
+     "size": [
+      5.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Medicine1": {
+     "position": [
+      -21.25,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CleanUtility1": {
+     "position": [
+      -18.25,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_LiftA": {
+     "position": [
+      -15.45,
+      -1.05,
+      0.15
+     ],
+     "size": [
+      2.45,
+      2.25,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_LiftB": {
+     "position": [
+      -12.85,
+      -1.05,
+      0.15
+     ],
+     "size": [
+      2.45,
+      2.25,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Electrical1": {
+     "position": [
+      -14.15,
+      1.2,
+      0.15
+     ],
+     "size": [
+      5.05,
+      1.95,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_LiftC": {
+     "position": [
+      -10.3,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.35,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_LiftD": {
+     "position": [
+      -7.8,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.35,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ToiletA1": {
+     "position": [
+      -4.95,
+      0.0,
+      0.15
+     ],
+     "size": [
+      3.05,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ToiletB1": {
+     "position": [
+      -1.75,
+      0.0,
+      0.15
+     ],
+     "size": [
+      3.05,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Cleaner1": {
+     "position": [
+      1.05,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.25,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_SoiledUtility1": {
+     "position": [
+      3.75,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StaffRoom1": {
+     "position": [
+      8.0,
+      0.0,
+      0.15
+     ],
+     "size": [
+      5.35,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CrossE1": {
+     "position": [
+      12.075,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.5,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StairE_1": {
+     "position": [
+      14.9,
+      0.0,
+      0.15
+     ],
+     "size": [
+      1.2,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Resuscitation": {
+     "position": [
+      24.0,
+      0.0,
+      0.15
+     ],
+     "size": [
+      5.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_WingStation": {
+     "position": [
+      30.0,
+      0.0,
+      0.15
+     ],
+     "size": [
+      5.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ExamW1": {
+     "position": [
+      34.5,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ExamW2": {
+     "position": [
+      37.425,
+      0.0,
+      0.15
+     ],
+     "size": [
+      2.7,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CorridorB1": {
+     "position": [
+      -1.425,
+      3.575,
+      0.15
+     ],
+     "size": [
+      74.7,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_AmbulanceVestibule": {
+     "position": [
+      37.425,
+      3.575,
+      0.15
+     ],
+     "size": [
+      2.7,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -34.6393,
+      7.625,
+      0.15
+     ],
+     "size": [
+      8.2714,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Laboratory": {
+     "position": [
+      -24.0,
+      7.625,
+      0.15
+     ],
+     "size": [
+      12.7071,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_XRayA": {
+     "position": [
+      -15.8007,
+      7.625,
+      0.15
+     ],
+     "size": [
+      3.3914,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_XRayControl": {
+     "position": [
+      -13.285,
+      7.625,
+      0.15
+     ],
+     "size": [
+      1.34,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_XRayB": {
+     "position": [
+      -10.77,
+      7.625,
+      0.15
+     ],
+     "size": [
+      3.39,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CT": {
+     "position": [
+      -4.7143,
+      7.625,
+      0.15
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ScanWaiting": {
+     "position": [
+      1.7143,
+      7.625,
+      0.15
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Exam1": {
+     "position": [
+      6.0,
+      7.625,
+      0.15
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Exam2": {
+     "position": [
+      10.2857,
+      7.625,
+      0.15
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Store": {
+     "position": [
+      16.7143,
+      7.625,
+      0.15
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ExamBay1": {
+     "position": [
+      22.8,
+      7.625,
+      0.15
+     ],
+     "size": [
+      3.45,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ExamBay2": {
+     "position": [
+      26.4,
+      7.625,
+      0.15
+     ],
+     "size": [
+      3.45,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ExamBay3": {
+     "position": [
+      30.0,
+      7.625,
+      0.15
+     ],
+     "size": [
+      3.45,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ExamBay4": {
+     "position": [
+      33.6,
+      7.625,
+      0.15
+     ],
+     "size": [
+      3.45,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ExamBay5": {
+     "position": [
+      37.125,
+      7.625,
+      0.15
+     ],
+     "size": [
+      3.3,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_FamilyWaiting": {
+     "position": [
+      -34.6393,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      8.2714,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ICU1": {
+     "position": [
+      -28.2857,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ICU2": {
+     "position": [
+      -24.0,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ICU3": {
+     "position": [
+      -19.7143,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ICU4": {
+     "position": [
+      -15.4286,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ICU5": {
+     "position": [
+      -11.1429,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ICU6": {
+     "position": [
+      -6.8571,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Consulting1": {
+     "position": [
+      -2.5714,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Consulting2": {
+     "position": [
+      1.7143,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Staff1": {
+     "position": [
+      6.0,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Staff2": {
+     "position": [
+      10.2857,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_WardOffice": {
+     "position": [
+      16.6393,
+      -7.625,
+      4.44
+     ],
+     "size": [
+      8.2714,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Theatre1": {
+     "position": [
+      -34.6393,
+      7.625,
+      4.44
+     ],
+     "size": [
+      8.2714,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Scrub1": {
+     "position": [
+      -28.2857,
+      7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Theatre2": {
+     "position": [
+      -21.8571,
+      7.625,
+      4.44
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Scrub2": {
+     "position": [
+      -15.4286,
+      7.625,
+      4.44
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Theatre3": {
+     "position": [
+      -9.0,
+      7.625,
+      4.44
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Recovery": {
+     "position": [
+      1.7143,
+      7.625,
+      4.44
+     ],
+     "size": [
+      12.7071,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_PreOp": {
+     "position": [
+      12.4286,
+      7.625,
+      4.44
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_SterileSupply": {
+     "position": [
+      18.7821,
+      7.625,
+      4.44
+     ],
+     "size": [
+      3.9857,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Corridor2": {
+     "position": [
+      -9.0,
+      -3.575,
+      4.44
+     ],
+     "size": [
+      59.55,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StairW_2": {
+     "position": [
+      -32.9,
+      0.0,
+      4.44
+     ],
+     "size": [
+      1.2,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CrossW2": {
+     "position": [
+      -30.075,
+      0.0,
+      4.44
+     ],
+     "size": [
+      2.5,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Station2": {
+     "position": [
+      -25.75,
+      0.0,
+      4.44
+     ],
+     "size": [
+      5.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Medicine2": {
+     "position": [
+      -21.25,
+      0.0,
+      4.44
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CleanUtility2": {
+     "position": [
+      -18.25,
+      0.0,
+      4.44
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Electrical2": {
+     "position": [
+      -14.15,
+      1.2,
+      4.44
+     ],
+     "size": [
+      5.05,
+      1.95,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ToiletA2": {
+     "position": [
+      -4.95,
+      0.0,
+      4.44
+     ],
+     "size": [
+      3.05,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ToiletB2": {
+     "position": [
+      -1.75,
+      0.0,
+      4.44
+     ],
+     "size": [
+      3.05,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Cleaner2": {
+     "position": [
+      1.05,
+      0.0,
+      4.44
+     ],
+     "size": [
+      2.25,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_SoiledUtility2": {
+     "position": [
+      3.75,
+      0.0,
+      4.44
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StaffRoom2": {
+     "position": [
+      8.0,
+      0.0,
+      4.44
+     ],
+     "size": [
+      5.35,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CrossE2": {
+     "position": [
+      12.075,
+      0.0,
+      4.44
+     ],
+     "size": [
+      2.5,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StairE_2": {
+     "position": [
+      14.9,
+      0.0,
+      4.44
+     ],
+     "size": [
+      1.2,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CorridorB2": {
+     "position": [
+      -9.0,
+      3.575,
+      4.44
+     ],
+     "size": [
+      59.55,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_301": {
+     "position": [
+      -36.7821,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      3.9857,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath301": {
+     "position": [
+      -35.6143,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_302": {
+     "position": [
+      -32.5714,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath302": {
+     "position": [
+      -33.8143,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_303": {
+     "position": [
+      -28.2857,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath303": {
+     "position": [
+      -27.0429,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_304": {
+     "position": [
+      -24.0,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath304": {
+     "position": [
+      -25.2429,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_305": {
+     "position": [
+      -19.7143,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath305": {
+     "position": [
+      -18.4714,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_306": {
+     "position": [
+      -15.4286,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath306": {
+     "position": [
+      -16.6714,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_307": {
+     "position": [
+      -2.5714,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath307": {
+     "position": [
+      -1.3286,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_308": {
+     "position": [
+      1.7143,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath308": {
+     "position": [
+      0.4714,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_309": {
+     "position": [
+      6.0,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath309": {
+     "position": [
+      7.2429,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_310": {
+     "position": [
+      10.2857,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath310": {
+     "position": [
+      9.0429,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_311": {
+     "position": [
+      14.5714,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath311": {
+     "position": [
+      15.8143,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_312": {
+     "position": [
+      18.7821,
+      -8.725,
+      8.73
+     ],
+     "size": [
+      3.9857,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath312": {
+     "position": [
+      17.6143,
+      -6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_DayRoom3": {
+     "position": [
+      -9.0,
+      -7.625,
+      8.73
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_313": {
+     "position": [
+      -36.7821,
+      8.725,
+      8.73
+     ],
+     "size": [
+      3.9857,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath313": {
+     "position": [
+      -35.6143,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_314": {
+     "position": [
+      -32.5714,
+      8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath314": {
+     "position": [
+      -33.8143,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_315": {
+     "position": [
+      -28.2857,
+      8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath315": {
+     "position": [
+      -27.0429,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_316": {
+     "position": [
+      -24.0,
+      8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath316": {
+     "position": [
+      -25.2429,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_317": {
+     "position": [
+      -19.7143,
+      8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath317": {
+     "position": [
+      -18.4714,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_318": {
+     "position": [
+      1.7143,
+      8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath318": {
+     "position": [
+      2.9571,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_319": {
+     "position": [
+      6.0,
+      8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath319": {
+     "position": [
+      4.7571,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_320": {
+     "position": [
+      10.2857,
+      8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath320": {
+     "position": [
+      11.5286,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_321": {
+     "position": [
+      14.5714,
+      8.725,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath321": {
+     "position": [
+      13.3286,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_322": {
+     "position": [
+      18.7821,
+      8.725,
+      8.73
+     ],
+     "size": [
+      3.9857,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath322": {
+     "position": [
+      20.025,
+      6.0,
+      8.73
+     ],
+     "size": [
+      1.5,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Treatment3": {
+     "position": [
+      -13.2857,
+      7.625,
+      8.73
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_DoctorOffice3": {
+     "position": [
+      -6.8571,
+      7.625,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_NurseOffice3": {
+     "position": [
+      -2.5714,
+      7.625,
+      8.73
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Corridor3": {
+     "position": [
+      -9.0,
+      -3.575,
+      8.73
+     ],
+     "size": [
+      59.55,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StairW_3": {
+     "position": [
+      -32.9,
+      0.0,
+      8.73
+     ],
+     "size": [
+      1.2,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CrossW3": {
+     "position": [
+      -30.075,
+      0.0,
+      8.73
+     ],
+     "size": [
+      2.5,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Station3": {
+     "position": [
+      -25.75,
+      0.0,
+      8.73
+     ],
+     "size": [
+      5.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Medicine3": {
+     "position": [
+      -21.25,
+      0.0,
+      8.73
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CleanUtility3": {
+     "position": [
+      -18.25,
+      0.0,
+      8.73
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Electrical3": {
+     "position": [
+      -14.15,
+      1.2,
+      8.73
+     ],
+     "size": [
+      5.05,
+      1.95,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ToiletA3": {
+     "position": [
+      -4.95,
+      0.0,
+      8.73
+     ],
+     "size": [
+      3.05,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ToiletB3": {
+     "position": [
+      -1.75,
+      0.0,
+      8.73
+     ],
+     "size": [
+      3.05,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Cleaner3": {
+     "position": [
+      1.05,
+      0.0,
+      8.73
+     ],
+     "size": [
+      2.25,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_SoiledUtility3": {
+     "position": [
+      3.75,
+      0.0,
+      8.73
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StaffRoom3": {
+     "position": [
+      8.0,
+      0.0,
+      8.73
+     ],
+     "size": [
+      5.35,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CrossE3": {
+     "position": [
+      12.075,
+      0.0,
+      8.73
+     ],
+     "size": [
+      2.5,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StairE_3": {
+     "position": [
+      14.9,
+      0.0,
+      8.73
+     ],
+     "size": [
+      1.2,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CorridorB3": {
+     "position": [
+      -9.0,
+      3.575,
+      8.73
+     ],
+     "size": [
+      59.55,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_401": {
+     "position": [
+      -36.7821,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      3.9857,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath401": {
+     "position": [
+      -35.6143,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_402": {
+     "position": [
+      -32.5714,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath402": {
+     "position": [
+      -33.8143,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_403": {
+     "position": [
+      -28.2857,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath403": {
+     "position": [
+      -27.0429,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_404": {
+     "position": [
+      -24.0,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath404": {
+     "position": [
+      -25.2429,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_405": {
+     "position": [
+      -19.7143,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath405": {
+     "position": [
+      -18.4714,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_406": {
+     "position": [
+      -15.4286,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath406": {
+     "position": [
+      -16.6714,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_407": {
+     "position": [
+      -2.5714,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath407": {
+     "position": [
+      -1.3286,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_408": {
+     "position": [
+      1.7143,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath408": {
+     "position": [
+      0.4714,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_409": {
+     "position": [
+      6.0,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath409": {
+     "position": [
+      7.2429,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_410": {
+     "position": [
+      10.2857,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath410": {
+     "position": [
+      9.0429,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_411": {
+     "position": [
+      14.5714,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath411": {
+     "position": [
+      15.8143,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_412": {
+     "position": [
+      18.7821,
+      -8.725,
+      13.02
+     ],
+     "size": [
+      3.9857,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath412": {
+     "position": [
+      17.6143,
+      -6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_DayRoom4": {
+     "position": [
+      -9.0,
+      -7.625,
+      13.02
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_413": {
+     "position": [
+      -36.7821,
+      8.725,
+      13.02
+     ],
+     "size": [
+      3.9857,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath413": {
+     "position": [
+      -35.6143,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_414": {
+     "position": [
+      -32.5714,
+      8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath414": {
+     "position": [
+      -33.8143,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_415": {
+     "position": [
+      -28.2857,
+      8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath415": {
+     "position": [
+      -27.0429,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_416": {
+     "position": [
+      -24.0,
+      8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath416": {
+     "position": [
+      -25.2429,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_417": {
+     "position": [
+      -19.7143,
+      8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath417": {
+     "position": [
+      -18.4714,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_418": {
+     "position": [
+      1.7143,
+      8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath418": {
+     "position": [
+      2.9571,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_419": {
+     "position": [
+      6.0,
+      8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath419": {
+     "position": [
+      4.7571,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_420": {
+     "position": [
+      10.2857,
+      8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath420": {
+     "position": [
+      11.5286,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_421": {
+     "position": [
+      14.5714,
+      8.725,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath421": {
+     "position": [
+      13.3286,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.65,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_422": {
+     "position": [
+      18.7821,
+      8.725,
+      13.02
+     ],
+     "size": [
+      3.9857,
+      3.1,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Bath422": {
+     "position": [
+      20.025,
+      6.0,
+      13.02
+     ],
+     "size": [
+      1.5,
+      2.05,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Treatment4": {
+     "position": [
+      -13.2857,
+      7.625,
+      13.02
+     ],
+     "size": [
+      8.4214,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_DoctorOffice4": {
+     "position": [
+      -6.8571,
+      7.625,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_NurseOffice4": {
+     "position": [
+      -2.5714,
+      7.625,
+      13.02
+     ],
+     "size": [
+      4.1357,
+      5.3,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Corridor4": {
+     "position": [
+      -9.0,
+      -3.575,
+      13.02
+     ],
+     "size": [
+      59.55,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StairW_4": {
+     "position": [
+      -32.9,
+      0.0,
+      13.02
+     ],
+     "size": [
+      1.2,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CrossW4": {
+     "position": [
+      -30.075,
+      0.0,
+      13.02
+     ],
+     "size": [
+      2.5,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Station4": {
+     "position": [
+      -25.75,
+      0.0,
+      13.02
+     ],
+     "size": [
+      5.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Medicine4": {
+     "position": [
+      -21.25,
+      0.0,
+      13.02
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CleanUtility4": {
+     "position": [
+      -18.25,
+      0.0,
+      13.02
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Electrical4": {
+     "position": [
+      -14.15,
+      1.2,
+      13.02
+     ],
+     "size": [
+      5.05,
+      1.95,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ToiletA4": {
+     "position": [
+      -4.95,
+      0.0,
+      13.02
+     ],
+     "size": [
+      3.05,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_ToiletB4": {
+     "position": [
+      -1.75,
+      0.0,
+      13.02
+     ],
+     "size": [
+      3.05,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Cleaner4": {
+     "position": [
+      1.05,
+      0.0,
+      13.02
+     ],
+     "size": [
+      2.25,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_SoiledUtility4": {
+     "position": [
+      3.75,
+      0.0,
+      13.02
+     ],
+     "size": [
+      2.85,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StaffRoom4": {
+     "position": [
+      8.0,
+      0.0,
+      13.02
+     ],
+     "size": [
+      5.35,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CrossE4": {
+     "position": [
+      12.075,
+      0.0,
+      13.02
+     ],
+     "size": [
+      2.5,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_StairE_4": {
+     "position": [
+      14.9,
+      0.0,
+      13.02
+     ],
+     "size": [
+      1.2,
+      4.35,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_CorridorB4": {
+     "position": [
+      -9.0,
+      3.575,
+      13.02
+     ],
+     "size": [
+      59.55,
+      2.5,
+      2.9
+     ],
+     "part": null
+    },
+    "Room_Roof": {
+     "position": [
+      6.0,
+      0.0,
+      17.31
+     ],
+     "size": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "part": null
+    }
+   }
+  },
   "GB_SchoolWing_01": {
    "parts": {
     "MainDoor_L": {

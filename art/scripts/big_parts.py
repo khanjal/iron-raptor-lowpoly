@@ -25,6 +25,7 @@ STOP_NEAR = 0.001            # the stop stands this far behind the leaf
 STOP_DEEP = 0.016
 HEAD_GAP = 0.007             # the frame's head over the floor, less the leaf's height
 SWING = 95.0                 # degrees a hinged leaf opens
+SUNK = 0.008                 # how far what stands on the ground beside the plinth reaches into it, so that no two bottoms lie in one plane
 
 LIGHT_SIZE = (1.2, 0.6)
 LIGHT_EDGE = 0.05
@@ -88,6 +89,55 @@ class Solids:
         if not callable(paint):
             return paint
         return paint(normal, tuple(sum(self.verts[v][n] for v in quad) / 4 for n in range(3)))
+
+    def _adder(self, axis, across, paint):
+        """A function that adds a face of a faced_box, from corners (along, side, height) and a normal in (along, across, up)."""
+        index = {}
+
+        def vert(corner):
+            if corner not in index:
+                u, side, h = corner
+                index[corner] = self._verts([(u, across[side], h) if axis == "x" else (across[side], u, h)])
+            return index[corner]
+
+        def add(corners, normal):
+            quad = [vert(c) for c in corners]
+            if axis == "y":                                     # (along, across, z) is left-handed then
+                normal = (normal[1], normal[0], normal[2])
+            a, b, c = (Vector(self.verts[v]) for v in quad[:3])
+            if (b - a).cross(c - a).dot(Vector(normal)) < 0:
+                quad = quad[::-1]
+            self._face(quad, self._shade(paint, normal, quad))
+
+        return add
+
+    def faced_box(self, axis, along, across, z, paint, faces):
+        """A box whose two long faces are cut each in its own way, so that a painted skin outside costs nothing inside. It runs along `axis`
+        ("x" or "y") over `along`, `across` thick; faces = ((cuts along, cuts in z) of the low face, the same of the high face). The top, the
+        bottom and the ends are zipped between the two, so the box stays closed."""
+        spans = [[sorted({lo, hi, *[c for c in cut if lo + 1e-4 < c < hi - 1e-4]}) for (lo, hi), cut in zip((along, z), cuts)] for cuts in faces]
+        add = self._adder(axis, across, paint)
+        self._long_faces(spans, add)
+        self._edge_faces(spans, (along, z), add)
+
+    @staticmethod
+    def _long_faces(spans, add):
+        """The two cut faces of a faced_box; add takes corners (along, side, height) and a normal in (along, across, up)."""
+        for side, (us, hs) in enumerate(spans):
+            for a, b in zip(us, us[1:]):
+                for low, high in zip(hs, hs[1:]):
+                    add([(a, side, low), (b, side, low), (b, side, high), (a, side, high)], (0, 2 * side - 1, 0))
+
+    @staticmethod
+    def _edge_faces(spans, extent, add):
+        """Its top and bottom, then its ends, each zipped between the two cut faces."""
+        along, z = extent
+        for end, h in enumerate(z):
+            for tri in _zip(spans[0][0], spans[1][0]):
+                add([(u, side, h) for u, side in tri], (0, 0, 2 * end - 1))
+        for end, u in enumerate(along):
+            for tri in _zip(spans[0][1], spans[1][1]):
+                add([(u, side, h) for h, side in tri], (2 * end - 1, 0, 0))
 
     def extrude_x(self, outline, x0, x1, paint):
         """An outline of (y, z) points, counter-clockwise seen from +x (it may be hollow-sided, like a stair's), pushed from x0 to x1."""
@@ -164,11 +214,23 @@ class Solids:
         return list(range(outer, outer + 4))
 
 
+def _zip(low, high):
+    """Triangles [(place, side)] that fill the strip between the places cut along one long edge and those along the other."""
+    i = j = 0
+    while i < len(low) - 1 or j < len(high) - 1:
+        if j >= len(high) - 1 or (i < len(low) - 1 and low[i + 1] <= high[j + 1]):
+            yield (low[i], 0), (low[i + 1], 0), (high[j], 1)
+            i += 1
+        else:
+            yield (low[i], 0), (high[j + 1], 1), (high[j], 1)
+            j += 1
+
+
 class Local:
     """A door's or window's own axes: a runs along it, b out of its wall (towards where it opens), z up from `floor`."""
 
-    def __init__(self, origin, du, dv, floor=0.0):
-        self.origin, self.du, self.dv, self.floor = origin, du, dv, floor
+    def __init__(self, origin, du, dv, floor=0.0, width=LEAF_W):
+        self.origin, self.du, self.dv, self.floor, self.width = origin, du, dv, floor, width
 
     def point(self, a, b):
         return (self.origin[0] + self.du[0] * a + self.dv[0] * b, self.origin[1] + self.du[1] * a + self.dv[1] * b)
@@ -216,20 +278,20 @@ def door_frame(body, loc, clear, wall_t, colours, lining=LINING):
     body.closed_loft(rings, colours[FRAME])
 
 
-def _span():
+def _span(loc):
     """The leaf in its own axes: (a range, b range, z range)."""
-    return (GAP, GAP + LEAF_W), (-KNUCKLE - LEAF_T, -KNUCKLE), (UNDER, UNDER + LEAF_H)
+    return (GAP, GAP + loc.width), (-KNUCKLE - LEAF_T, -KNUCKLE), (UNDER, UNDER + LEAF_H)
 
 
 def lever(leaf, loc, colours):
     """A handle through the leaf near the latch side, standing out on both faces."""
-    _, (back, front), _ = _span()
-    loc.box(leaf, (0.75, 0.87), (back - 0.05, front + 0.05), (1.0, 1.035), colours[HARDWARE])
+    _, (back, front), _ = _span(loc)
+    loc.box(leaf, (loc.width - 0.165, loc.width - 0.045), (back - 0.05, front + 0.05), (1.0, 1.035), colours[HARDWARE])
 
 
 def _pane_leaf(leaf, loc, colour, pane, colours):
     """A leaf round a pane (a0, a1, z0, z1): a kick plate of another colour, the leaf above it with a hole, a closed pane lapped into it."""
-    a, b, z = _span()
+    a, b, z = _span(loc)
     a0, a1, z0, z1 = pane
     loc.box(leaf, a, b, (z[0], 0.25), colour, faces=colours[HARDWARE])
     loc.ring(leaf, (a[0], a[1], 0.25, z[1]), pane, b, colour)
@@ -240,16 +302,27 @@ def _pane_leaf(leaf, loc, colour, pane, colours):
 
 def room_leaf(leaf, loc, colours):
     """A wood door with a narrow upright pane beside the latch."""
-    _pane_leaf(leaf, loc, colours["door"], (0.60, 0.72, 1.05, 1.90), colours)
+    _pane_leaf(leaf, loc, colours["door"], (loc.width - 0.315, loc.width - 0.195, 1.05, 1.90), colours)
     lever(leaf, loc, colours)
 
 
 def solid_leaf(leaf, loc, colours):
     """A plain wood door (toilets, cupboards)."""
-    a, b, z = _span()
+    a, b, z = _span(loc)
     loc.box(leaf, a, b, (z[0], 0.25), colours["door"], faces=colours[HARDWARE])
     loc.box(leaf, a, b, (0.25, z[1]), colours["door"])
     lever(leaf, loc, colours)
+
+
+def narrow_leaf(leaf, loc, colours):
+    """The narrow second leaf of a wide doorway, held by a flush bolt. Its meeting edge is rebated: a short leaf's far corner swings out past
+    its own width."""
+    a, (back, front), z = _span(loc)
+    middle = (back + front) / 2
+    for b, reach in (((back, middle), a[1] - 0.004), ((middle, front), a[1])):
+        loc.box(leaf, (a[0], reach), b, (z[0], 0.25), colours["door"], faces=colours[HARDWARE])
+        loc.box(leaf, (a[0], reach), b, (0.25, z[1]), colours["door"])
+    loc.box(leaf, (a[1] - 0.055, a[1] - 0.025), (back - 0.004, front + 0.004), (1.7, 1.9), colours[HARDWARE])
 
 
 def stair_leaf(leaf, loc, colours):
@@ -263,7 +336,7 @@ def stair_leaf(leaf, loc, colours):
 def exit_leaf(leaf, loc, colours):
     """A steel exit door: a narrow pane, a push bar inside and a pull outside."""
     _pane_leaf(leaf, loc, colours["exit_door"], (0.62, 0.74, 1.15, 1.85), colours)
-    _, (back, front), _ = _span()
+    _, (back, front), _ = _span(loc)
     loc.box(leaf, (0.10, 0.82), (back - 0.052, back - 0.028), (0.98, 1.05), colours[HARDWARE])
     for a in (0.12, 0.76):
         loc.box(leaf, (a, a + 0.04), (back - 0.028, back), (0.99, 1.04), colours[HARDWARE])
@@ -272,7 +345,7 @@ def exit_leaf(leaf, loc, colours):
 
 def glass_leaf(leaf, loc, colours):
     """An entrance door: a metal frame round one tall pane, a bar handle on both faces."""
-    a, b, z = _span()
+    a, b, z = _span(loc)
     loc.ring(leaf, (a[0], a[1], z[0], z[1]), (a[0] + 0.09, a[1] - 0.09, 0.26, z[1] - 0.09), b, colours[FRAME])
     mid = (b[0] + b[1]) / 2
     loc.box(leaf, (a[0] + 0.08, a[1] - 0.08), (mid - 0.005, mid + 0.005), (0.25, z[1] - 0.08), colours[GLASS])
@@ -281,7 +354,7 @@ def glass_leaf(leaf, loc, colours):
         loc.box(leaf, (0.805, 0.83), sorted((face, face + way * 0.035)), (1.08, 1.12), colours[HARDWARE])
 
 
-LEAVES = {"room": room_leaf, "solid": solid_leaf, "stair": stair_leaf, "exit": exit_leaf, "glass": glass_leaf}
+LEAVES = {"narrow": narrow_leaf, "room": room_leaf, "solid": solid_leaf, "stair": stair_leaf, "exit": exit_leaf, "glass": glass_leaf}
 
 
 # ===== Windows ==========================================================================================================
@@ -360,7 +433,7 @@ def _portal_frame(body, upper, loc, spec, colours):
     trim = colours[TRIM]
     cut = spec["ceiling"]
     for a in ((-half - pier, -half), (half, half + pier)):
-        loc.box(body, a, (0.0, reach), (-loc.floor, spec["canopy"][0]), trim)         # the canopy sits on them, up to the cut
+        loc.box(body, a, (0.0, reach), (-loc.floor - SUNK, spec["canopy"][0]), trim)  # the canopy sits on them, up to the cut
     c0, c1 = spec["canopy"]
     out = spec["canopy_reach"]
     loc.box(body, (-half - pier - 0.15, half + pier + 0.15), (0.0, out), (c0, c1), trim)
@@ -392,21 +465,27 @@ LOW_RAIL = 0.06              # the bottom rail's top over the floor or the nosin
 EXTEND = 0.3                 # a wall rail runs on level this far past a flight
 
 
-def flight_outline(y0, z0, way):
+def run_of(risers):
+    """The length of a flight from its first riser to its last."""
+    return (risers - 1) * TREAD
+
+
+def flight_outline(y0, z0, way, risers=RISERS):
     """The (y, z) outline of a flight: it starts at y0 on the floor z0 and climbs towards +y (way 1) or -y (way -1)."""
+    run = run_of(risers)
     steps = [(0.0, 0.0)]
-    for k in range(RISERS - 1):
+    for k in range(risers - 1):
         steps += [(k * TREAD, (k + 1) * RISER), ((k + 1) * TREAD, (k + 1) * RISER)]
-    steps += [(RUN, RUN * SLOPE - WAIST), (WAIST / SLOPE, 0.0)]          # the twelfth riser is the face of the landing or floor it reaches
+    steps += [(run, run * SLOPE - WAIST), (WAIST / SLOPE, 0.0)]          # the last riser is the face of the landing or floor it reaches
     pts = [(y0 + way * d, z0 + h) for d, h in steps]
     return pts[::-1] if way > 0 else pts
 
 
-def sloped_bar(solids, x, y0, z0, way, height, colour):
+def sloped_bar(solids, x, y0, z0, way, height, colour, run=RUN):
     """A square bar along a flight's nosing line, `height` above it, from the first nosing to the last."""
     def nosing(d):
         return z0 + RISER + d * SLOPE + height
-    pts = [(y0, nosing(0.0) - BAR), (y0 + way * RUN, nosing(RUN) - BAR), (y0 + way * RUN, nosing(RUN)), (y0, nosing(0.0))]
+    pts = [(y0, nosing(0.0) - BAR), (y0 + way * run, nosing(run) - BAR), (y0 + way * run, nosing(run)), (y0, nosing(0.0))]
     solids.extrude_x(pts if way > 0 else pts[::-1], x - BAR / 2, x + BAR / 2, colour)
 
 
@@ -420,41 +499,41 @@ def _upright(solids, x, y, z, colour, size=BALUSTER):
     solids.box((x - size / 2, x + size / 2), (y - size / 2, y + size / 2), z, colour)
 
 
-def wall_rail(solids, x_wall, inward, flight, colours):
+def wall_rail(solids, x_wall, inward, flight, colours, run=RUN):
     """One handrail on a wall: along the flight, level for EXTEND past both its ends, on brackets with a plate on the wall."""
     y0, z0, way = flight
     rail = colours[RAIL]
-    low, high = z0 + RISER + RAIL_H, z0 + RISER + RUN * SLOPE + RAIL_H
-    pts = [(-EXTEND, low - BAR), (0.0, low - BAR), (RUN, high - BAR), (RUN + EXTEND, high - BAR),
-           (RUN + EXTEND, high), (RUN, high), (0.0, low), (-EXTEND, low)]
+    low, high = z0 + RISER + RAIL_H, z0 + RISER + run * SLOPE + RAIL_H
+    pts = [(-EXTEND, low - BAR), (0.0, low - BAR), (run, high - BAR), (run + EXTEND, high - BAR),
+           (run + EXTEND, high), (run, high), (0.0, low), (-EXTEND, low)]
     pts = [(y0 + way * d, z) for d, z in pts]
     wx = x_wall + inward * 0.075
     solids.extrude_x(pts if way > 0 else pts[::-1], wx - BAR / 2, wx + BAR / 2, rail)
-    for d in (0.15 - EXTEND, RUN / 3, 2 * RUN / 3, RUN + EXTEND - 0.15):
-        z = low + min(max(d, 0.0), RUN) * SLOPE - BAR
+    for d in (0.15 - EXTEND, run / 3, 2 * run / 3, run + EXTEND - 0.15):
+        z = low + min(max(d, 0.0), run) * SLOPE - BAR
         y = y0 + way * d
         solids.box(tuple(sorted((x_wall, x_wall + inward * 0.012))), (y - 0.04, y + 0.04), (z - 0.11, z - 0.01), rail)
         solids.box(tuple(sorted((x_wall + inward * 0.012, wx + inward * 0.012))), (y - 0.014, y + 0.014), (z - 0.07, z + 0.004), rail)
 
 
-def stair_rails(solids, x_wall, x_well, inward, flight, colours):
+def stair_rails(solids, x_wall, x_well, inward, flight, colours, risers=RISERS):
     """One flight's rails: a handrail on the wall, and at the well a guard (bottom rail, balusters, top rail, posts) with a handrail on it.
     inward is +1 when the flight's middle is towards +x of the wall; flight is (y0, z0, way)."""
     y0, z0, way = flight
-    rail = colours[RAIL]
-    wall_rail(solids, x_wall, inward, flight, colours)
+    rail, run = colours[RAIL], run_of(risers)
+    wall_rail(solids, x_wall, inward, flight, colours, run)
     sx = x_well - inward * 0.04
     hand = sx - inward * 0.055
-    sloped_bar(solids, hand, y0, z0, way, RAIL_H, rail)
+    sloped_bar(solids, hand, y0, z0, way, RAIL_H, rail, run)
     for height in (LOW_RAIL, GUARD_H):
-        sloped_bar(solids, sx, y0, z0, way, height, rail)
-    for d in _spread(0.02, RUN - 0.02, SPACING):
+        sloped_bar(solids, sx, y0, z0, way, height, rail, run)
+    for d in _spread(0.02, run - 0.02, SPACING):
         line = z0 + RISER + d * SLOPE
         _upright(solids, sx, y0 + way * d, (line + LOW_RAIL - 0.03, line + GUARD_H - 0.027), rail)
-    for d in (0.14, RUN / 2, RUN - 0.14):
+    for d in (0.14, run / 2, run - 0.14):
         line = z0 + RISER + d * SLOPE
         y = y0 + way * d
-        _upright(solids, sx, y, (z0 + min(int(d / TREAD) + 1, RISERS - 1) * RISER, line + GUARD_H - 0.02), rail, 0.03)
+        _upright(solids, sx, y, (z0 + min(int(d / TREAD) + 1, risers - 1) * RISER, line + GUARD_H - 0.02), rail, 0.03)
         solids.box(tuple(sorted((sx, hand))), (y - 0.012, y + 0.012), (line + RAIL_H - BAR - 0.02, line + RAIL_H - 0.02), rail)
 
 
@@ -467,18 +546,19 @@ def level_guard(solids, x0, x1, y, z, colours):
         _upright(solids, x, y, (z + LOW_RAIL - 0.02, z + GUARD_H - 0.027), rail)
 
 
-def stair(solids, x0, x1, y0, z0, back, width, colours):
+def stair(solids, upper, x0, x1, y0, z0, back, width, colours, risers=RISERS):
     """A half-turn stair in the hall x0..x1: flight A up towards `back` from y0 on the floor z0, a half landing against the back wall and flight B
-    back to y0, one storey up."""
+    back to y0, one storey up. Flight B and its rails go into `upper`, the soups of the storey it arrives at, so that they are hidden with it."""
     step = colours["stair"]
-    half = z0 + RISERS * RISER
+    half = z0 + risers * RISER
+    run = run_of(risers)
     a1, b0 = x0 + width, x1 - width
-    solids.extrude_x(flight_outline(y0, z0, 1), x0, a1, step)
-    solids.box((x0, x1), (y0 + RUN, back), (half - LANDING_T, half), step)
-    solids.extrude_x(flight_outline(y0 + RUN, half, -1), b0, x1, step)
-    stair_rails(solids, x0, a1, 1, (y0, z0, 1), colours)
-    stair_rails(solids, x1, b0, -1, (y0 + RUN, half, -1), colours)
-    edge = y0 + RUN + 0.042
+    solids.extrude_x(flight_outline(y0, z0, 1, risers), x0, a1, step)
+    solids.box((x0, x1), (y0 + run, back), (half - LANDING_T, half), step)
+    upper.extrude_x(flight_outline(y0 + run, half, -1, risers), b0, x1, step)
+    stair_rails(solids, x0, a1, 1, (y0, z0, 1), colours, risers)
+    stair_rails(upper, x1, b0, -1, (y0 + run, half, -1), colours, risers)
+    edge = y0 + run + 0.042
     level_guard(solids, a1 - 0.06, b0 + 0.06, edge, half, colours)
     for x in (a1 - 0.04, b0 + 0.04):
         _upright(solids, x, edge, (half, half + GUARD_H - 0.02), colours[RAIL], 0.03)
@@ -488,28 +568,24 @@ def guard(solids, x0, x1, y, z, colours):
     """A guard across an open floor edge at y (the floor is at -y of it): a level guard between posts."""
     y -= 0.035
     level_guard(solids, x0 + 0.002, x1 - 0.002, y, z, colours)
-    for x in _spread(x0 + 0.02, x1 - 0.02, 1.6):
+    for x in _spread(x0 + 0.024, x1 - 0.024, 1.6):                   # inside the guard's ends by half a post: not into the wall
         _upright(solids, x, y, (z, z + GUARD_H - 0.02), colours[RAIL], 0.046)
 
 
 # ===== Roof =============================================================================================================
-def parapet_roof(roof, size, deck, spec, colours, gaps):
-    """A flat roof behind a parapet with a cap. gaps: {"back": [(a, b)], ...} stretches of a side taken by something else (a stair house)."""
-    w, d = size
+def parapet_roof(roof, edges, deck, spec, colours):
+    """A flat roof's parapet with its cap. edges: [(axis, line, (start, end), gaps)], the walls' centre lines that bound the roof; walls along x
+    run over the corners, walls along y stop at their faces; `gaps` are stretches taken by something else (a stair house, a taller storey)."""
     half = spec["wall"] / 2
     top = deck + spec["height"]
-    sides = {
-        "front": (True, 0.0, -half, half), "back": (True, d, -half, half),
-        "west": (False, 0.0, -half, half), "east": (False, w, -half, half),
-    }
-    for side, (along_x, line, lo, hi) in sides.items():
-        a0, a1 = (-half, w + half) if along_x else (half, d - half)
-        for a, b in stretches(a0, a1, gaps.get(side, [])):
-            _lay(roof, along_x, (a, b), (line + lo, line + hi), (deck, top), colours["wall"])
+    for axis, line, (a0, a1), gaps in edges:
+        along_x = axis == "x"
+        for a, b in stretches(a0, a1, gaps):
+            _lay(roof, along_x, (a, b), (line - half, line + half), (deck, top), colours["wall"])
             out = spec["cap_out"]
             turn = 1 if along_x else -1                   # front and back run over the corners; the sides stop short of their caps
             ends = (a - turn * out if a == a0 else a, b + turn * out if b == a1 else b)
-            _lay(roof, along_x, ends, (line + lo - out, line + hi + out), (top, top + 0.1), colours[TRIM])
+            _lay(roof, along_x, ends, (line - half - out, line + half + out), (top, top + 0.1), colours[TRIM])
 
 
 def _lay(solids, along_x, along, across, z, colour):

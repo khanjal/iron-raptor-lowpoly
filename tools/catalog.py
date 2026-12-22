@@ -152,6 +152,7 @@ BUILD = {
                 "ids": ["GK_Wall_Window_Brick_01", "GK_Wall_Window_Barn_01"]},
     "kit_door": {"script": "kit.py", "globals": {"KIT_LIST": ["Door_Exterior"]}, "ids": ["GK_Door_Exterior_01"]},
     "big_school": {"script": "school_wing.py", "ids": ["GB_SchoolWing_01"]},
+    "big_hospital": {"script": "hospital.py", "ids": ["GB_Hospital_01"]},
     "veg": {"script": "vegetation.py", "globals": {"VEG_LIST": ["oak", "pine"]}, "ids": ["FM_TreeOak_01", "FM_TreePine_01"]},
     "insects": {"kind": "critters", "clips": ["Idle"],      # the clips come from art/scripts/insect_anim.py: Fly, Walk or Hop as well, by what the insect does
                     "critters": {"Ladybug": "GN_Ladybug_01", "Beetle": "GN_Beetle_01", "Firefly": "GN_Firefly_01", "Honeybee": "GN_Honeybee_01", "Butterfly_Blue": "GN_Butterfly_Blue_01",
@@ -197,6 +198,14 @@ AS_BUILT, DOOR_PART = "As built", "Front door"
 FLOOR_PART, FLOORS_PART = "Floor and foundation", "Floors and foundation"
 PAINTS = {
     # A walk-through building has more parts than a box building: the inside is seen too (tests/test_paints.py allows it where there are storeys).
+    "GB_Hospital_01": {"base": "White", "parts": {"Walls": "paint_white", "Panel joints": "office_grey", "Trim": "metal_galv",
+                                                  "Exit doors": "book_blue", "Room doors": "wood_light", "Roof": "shingle", "Inside walls": "linen",
+                                                  "Corridor band": "tile_blue", "Corridor floors": "siding_grey", "Patient floors": "laminate"},
+                       "presets": {"Sandstone": {"set": {"Walls": "#D9C8A4", "Panel joints": "#B7A078"}},
+                                   "Slate": {"set": {"Walls": "#8D99A6", "Panel joints": "#6C7885"}},
+                                   "Terracotta": {"set": {"Walls": "#C47A58", "Panel joints": "#A45C3E"}},
+                                   "Sage": {"set": {"Walls": "#AFC0A4", "Panel joints": "#8CA083"}},
+                                   "Sky blue": {"set": {"Walls": "#BCD3E3", "Panel joints": "#93B0C6"}}}},
     "GB_SchoolWing_01": {"base": "Red brick", "parts": {"Walls": "brick", "Stone trim": "stucco", "Exit doors": "book_blue", "Room doors": "wood_light",
                                                        "Roof": "shingle", "Inside walls": "linen", "Corridor band": "tile_green", "Classroom floors": "tan",
                                                        "Corridor floors": "siding_grey"},
@@ -647,6 +656,7 @@ _a("GB_Diner_01", "Diner", "building/town/diner", "retro town restaurant cream e
 _a("GB_Diner_Damaged_01", "Diner, wrecked", "building/town/diner", "retro town restaurant exterior damaged abandoned ruined", "diner")
 # building kit and nature
 _a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-storey interior enterable walk-through stairs lift new")
+_a("GB_Hospital_01", "Community hospital", "building/civic/hospital", "town hospital emergency four-storey interior enterable walk-through stairs lifts helipad new")
 _a("GK_Wall_Window_Brick_01", "Window wall, brick", "building/kit/wall-window", "urban brick red new modular", "wall-window")
 _a("GK_Wall_Window_Barn_01", "Window wall, siding", "building/kit/wall-window", "rural barn red new modular", "wall-window")
 _a("GK_Door_Exterior_01", "Exterior door", "building/kit/door", "classic wood new modular")
