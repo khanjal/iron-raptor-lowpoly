@@ -149,7 +149,7 @@ class Studio:
         self.stand = []
 
     def render(self, name):
-        self.scene.render.filepath = str(OUT / f"{name}.png")
+        self.scene.render.filepath = str((OUT / f"{name}.png").absolute())
         self.bpy.ops.render.render(write_still=True)
         print("SHOT", self.scene.render.filepath)
 
