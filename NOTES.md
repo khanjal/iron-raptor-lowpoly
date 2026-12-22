@@ -392,6 +392,27 @@ All 27 are new meshes (brief: `docs/assets/briefs/insects.md`); ids, clip names 
 ## Glossy glass (2026-12-21)
 See-through glass looked like frosted plastic: the exporter gave it roughness 0.85 and the site forced 1. `GLASS_ROUGHNESS` 0.08 now goes into the GLB's glass material (`common.py`), and the site (`viewer.js` `glaze`, used by the viewer and the stress page) gives the glass alone a generated sky of soft slanting windows (one per renderer, released by `Viewer.dispose`). A shader change draws the reflection itself: the pane keeps its colour under the lamps, bright sky mixes it towards a pale white (`GLASS_SHINE` 0.6, capped), dark sky shades it. Three's stock reflection was either too faint to see or washed the glass out. `material.clone()` drops `onBeforeCompile`, so copy glass materials with `copyMaterial`. Insect wings (`animals/insect/`) are left matte, as before. Solid parts render pixel for pixel as before (checked on nine models with the glass hidden). No GLB or thumbnail in `site/` was rebuilt: they still say 0.85 (the site sets its own value). On a busy machine in headless Chrome, 1,000 sedans drew about 11% slower (three noisy runs each); 1,000 instanced bottles showed no difference above the noise.
 
+## Food redrawn from scratch (2026-12-21, branch `fresh/food`)
+The owner compared three versions and chose the fresh drawing as the base for all food. The existing food models were redrawn (ids, origins, the egg carton's `Lid` kept) and new ones added: filled donut, long john, twist, cruller, donut holes, a box of donuts, croissants, cereal bowl, loose cereal and bag, cut apple, orange, lemon and watermelon, watermelon slices, bread slices, peppers, and loaded fries in a tray, on a plate and in a clear clamshell with a hinged `Lid`. The clothes are unchanged. `food_shapes.py` is gone; brief: `docs/assets/briefs/food.md`.
+**Options:** `Condition` (Fresh, Rotten) on food that rots; `Topping` on the hot dog, donut and the three loaded fries; `Box` on the pizza box; `Top` on the cereal box. The old "Rotten" paint presets are gone (their old ids are aliases, and open the fresh choice); the other colour presets stay.
+**Paint parts:** every food lists its parts by plain name, main colour first (`art/data/part_lists.json` for which parts, `part_names.json` for their names, or `catalog.PAINTS` where it has presets). A colour only a topping or the rotten choice adds is not paintable: the site cannot tie a colour box to a choice.
+**Changed sizes:** corn and carrot now lie flat; steak is lower (4 cm).
+**Glass:** bottles and jars are see-through with solid contents inside. Ketchup and mustard are squeeze bottles and stay solid.
+**Back faces:** checked by casting rays with back-face culling. No solid is wound inside out; what is left is the hairline edge of two-sheet leaves, wrappers and foil, and the backs of labels seen through glass.
+**Held together:** `tests/test_food_glb.py` checks every food GLB in every choice: no piece more than 0.75 mm from everything (unless resting on the floor or held by glass), nothing under the floor, no closed shell inside out. Labels are wrapped on the pack's facets (`Food.decal`); rot patches stay on one piece of food and never on a dish.
+**Known weak:** corn is the plainest of the produce; the pizza box thumbnail was rendered without its hidden open lid (the viewer frames hidden choices too), and a full thumbnail run would undo that; `audit.py` still reports coplanar faces on some cans, the cookie jar, juice box and milk bottle.
+
+## Food: after the first review of the redraw (2026-12-21)
+- **Markings are part of the surface.** Labels, printed pictures, sear marks, marbling and the pizza-box print are cut into the faces under them (`Food.paint`, seen from the front, top, bottom or an end), so they have no height and cannot flicker.
+- **Rotten shapes of their own** for the four fries, the banana bunch and the bread slices; the other foods still go off by slump, colour and mould patches.
+- **Fries "Plain"** draws one fry buried at the foot of the heap (an option group needs a default node); the last three fries on top are now part of each condition.
+- Glass jars with a label painted on the glass show no label from inside. The mould patches on the other rotten foods are still rounded blobs, and the lettuce and cabbage are still over the 800-triangle budget.
+
+
+
+
+
+
 ## Road vehicles drawn from scratch (2026-12-21, branch `fresh/vehicles-2`)
 The nine road and farm vehicles of the browser are now built by `fresh_sedans.py` (sedan, taxi, police), `fresh_wreck.py`, `fresh_vehicles.py` (the other five) and `engines.py`, through `catalog.BUILD["cars_fresh"]` (`fresh_site.py`), which `build_all.py` runs for their FBX. `cars.py` still builds the other colour and condition variants as FBX with the **old** shapes; the nine it and `vehicles.py` used to make under the redrawn ids are skipped (`cars.REDRAWN`). Brief: `docs/assets/briefs/road-vehicles.md`.
 
@@ -460,6 +481,14 @@ All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the
 - Not done: nothing was tried in a game engine; the old batch briefs in `docs/assets/briefs/` were not rewritten; `.claude/skills/blender-assets` still names `sports.py`.
 
 ## Report links in the viewer (2026-12-21, branch `site/report-links`)
+Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. Not checked: the forms as GitHub fills them (nothing was opened or submitted).
+
+## Food: second review (2026-12-21)
+- **Gone off is a shape.** The shared `condition()` shrivels, wrinkles, bends and caves in everything that is not a dish, lets small pieces ride on the surface under them, dulls most faces and lays flat ragged mould. The hot dog has its own split bun and shrivelled grey-green sausage; the donut keeps its shape on top so its toppings still sit on it.
+- **Spots are cut into the skin** (`Food.spot`): banana, pear, potato eyes and patches, strawberry seeds.
+- Jars and bottles already held their contents; the glass is checked with see-through renders.
+
+
 Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. The owner opened a prefilled problem form on GitHub and its title and model were filled in; the other two forms were not opened there.
 
 ## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
@@ -473,4 +502,4 @@ All 53 ship and ship-part models were drawn again with the same ids, and `SH_Lan
 
 **After the second review:** screen pictures, labels and door and hull panels lie flush; the UFO's rim ends in its door housing; rays from all round and from the seats meet no back face on any of the 54; the Triangle's cockpit no longer opens through its belly. `audit.py` counts overlapping parts (by design, not explained pair by pair); `audit_props.py` not run.
 
-**After the final review:** holes into the DropShip's, freighter's and Cigar's rooms closed; ramps, lids and canopies shut within 5 mm (the Cigar's ramp is 4.8 m at 23.45 degrees with a sill over its end); the screens' pictures are their own surfaces; `tests/test_ship_shut.py` holds both. Loose floating pieces left on purpose: specimens in their tubes, crash debris, the Helm's pedals, the pieces of the broken hull shard. `tests/test_ship_flicker.py` holds the ships to no flickering faces, shut and open. With the road vehicles and appliances merged the site has 515 models.
+**After the final review:** holes into the DropShip's, freighter's and Cigar's rooms closed; ramps, lids and canopies shut within 5 mm (the Cigar's ramp is 4.8 m at 23.45 degrees with a sill over its end); the screens' pictures are their own surfaces; `tests/test_ship_shut.py` holds both. Loose floating pieces left on purpose: specimens in their tubes, crash debris, the Helm's pedals, the pieces of the broken hull shard. `tests/test_ship_flicker.py` holds the ships to no flickering faces, shut and open. With the road vehicles and appliances merged the site has 538 models (food included).

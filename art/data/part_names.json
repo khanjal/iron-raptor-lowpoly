@@ -233,9 +233,6 @@
  "GH_Radiator_01": {
   "$main": "Radiator"
  },
- "FD_Lemon_01": {
-  "$main": "Skin"
- },
  "GH_Bench_01": {
   "$main": "Bench"
  },
@@ -260,113 +257,6 @@
   "metal_dark": "Floor and engine",
   "metal_galv": "Bumpers",
   "office_dark": "Cabin"
- },
- "FD_CookieJar_01": {
-  "crust": "Cookies"
- },
- "FD_MilkCarton_01": {
-  "label_blue": "Label"
- },
- "FD_MilkBottle_01": {
-  "metal_galv": "Cap"
- },
- "FD_EggCarton_01": {
-  "egg_white": "White eggs",
-  "egg_brown": "Brown eggs",
-  "label_red": "Label"
- },
- "FD_JuiceBox_01": {
-  "label_white": "Label"
- },
- "FD_PizzaBox_01": {
-  "$main": "Box"
- },
- "FD_TVDinner_01": {
-  "metal_galv": "Foil",
-  "food_orange": "Carrots",
-  "plant_green": "Peas"
- },
- "FD_BeerCan_01": {
-  "metal_galv": "Can",
-  "metal_dark": "Lid"
- },
- "FD_BeerBottle_01": {
-  "metal_galv": "Cap"
- },
- "FD_WaterBottle_01": {
-  "$main": "Label and cap"
- },
- "FD_WineBottle_01": {
-  "cloth_red": "Capsule"
- },
- "FD_WhiskeyBottle_01": {
-  "label_white": "Label",
-  "black": "Cap"
- },
- "FD_CoffeeCan_01": {
-  "label_white": "Label",
-  "black": "Lid"
- },
- "FD_Can_Soup_01": {
-  "metal_galv": "Can",
-  "metal_dark": "Lid"
- },
- "FD_Can_Beans_01": {
-  "metal_galv": "Can",
-  "metal_dark": "Lid"
- },
- "FD_Jar_Pickles_01": {
-  "label_white": "Label",
-  "metal_galv": "Lid"
- },
- "FD_Jar_Jam_01": {
-  "cloth_red": "Lid"
- },
- "FD_Ketchup_01": {
-  "label_white": "Cap"
- },
- "FD_Mustard_01": {
-  "cloth_red": "Cap"
- },
- "FD_PeanutButter_01": {
-  "label_white": "Label",
-  "cloth_red": "Lid"
- },
- "FD_CerealBox_01": {
-  "paint_yellow": "Front panel",
-  "label_blue": "Title band"
- },
- "FD_PastaBox_01": {
-  "glass": "Window",
-  "dough": "Pasta"
- },
- "FD_CrackerBox_01": {
-  "crust": "Front panel"
- },
- "FD_FlourSack_01": {
-  "label_blue": "Label"
- },
- "FD_SugarBag_01": {
-  "label_blue": "Label"
- },
- "FD_ChipsBag_01": {
-  "cloth_red": "Label"
- },
- "FD_CandyBar_01": {
-  "cloth_red": "Wrapper"
- },
- "FD_DogBone_01": {
-  "$main": "Bone"
- },
- "FD_CatFoodTin_01": {
-  "metal_galv": "Tin",
-  "metal_dark": "Lid"
- },
- "FD_HayFlake_01": {
-  "wood_dark": "Band"
- },
- "FD_SeedBag_01": {
-  "plant_green": "Label"
  },
  "FD_Shirt_Hanger_01": {
   "$main": "Fabric"
@@ -1865,6 +1755,128 @@
   "wood_light": "Lane",
   "metal_dark": "Legs, gutter and back",
   "paint_yellow": "Front panel"
+ },
+ "FD_Orange_01": {
+  "$main": "Skin",
+  "plant_green": "Leaf",
+  "basket_orange": "Pores"
+ },
+ "FD_Banana_01": {
+  "$main": "Skin",
+  "corn_green": "Neck",
+  "bark": "Stalk end",
+  "black": "Tip"
+ },
+ "FD_BananaBunch_01": {
+  "$main": "Skin",
+  "banana_green": "Stem",
+  "black": "Tips"
+ },
+ "FD_Carrot_01": {
+  "$main": "Root",
+  "plant_green": "Leaves"
+ },
+ "FD_Tomato_01": {
+  "$main": "Skin",
+  "plant_green": "Stalk and calyx"
+ },
+ "FD_Potato_01": {
+  "$main": "Skin",
+  "fabric_brown": "Skin patches",
+  "dirt": "Eyes"
+ },
+ "FD_Onion_01": {
+  "$main": "Skin",
+  "crust": "Papery stripes",
+  "dead_wood": "Roots and neck"
+ },
+ "FD_Corn_01": {
+  "$main": "Kernels",
+  "corn_cob": "Light kernels",
+  "corn_green": "Husk",
+  "corn_leaf": "Outer husk"
+ },
+ "FD_Lettuce_01": {
+  "$main": "Frilly edge",
+  "corn_leaf": "Leaves",
+  "lettuce_heart": "Midribs",
+  "cream": "Cut stem"
+ },
+ "FD_Cabbage_01": {
+  "$main": "Outer leaves",
+  "siding_green": "Top",
+  "roof_green": "Lower leaves",
+  "lettuce_heart": "Veins"
+ },
+ "FD_Pumpkin_01": {
+  "$main": "Skin",
+  "plant_green": "Stalk"
+ },
+ "FD_Watermelon_01": {
+  "$main": "Rind",
+  "plant_green": "Stripes",
+  "lettuce_heart": "Field spot"
+ },
+ "FD_Baguette_01": {
+  "$main": "Crust",
+  "dough": "Slashes",
+  "rust_dark": "Browning"
+ },
+ "FD_Cake_01": {
+  "$main": "Frosting",
+  "fabric_pink": "Pink icing",
+  "metal_galv": "Stand",
+  "paint_yellow": "Candle flames",
+  "cloth_red": "Cherry"
+ },
+ "FD_Butter_01": {
+  "$main": "Butter",
+  "paint_white": "Wrapper",
+  "label_red": "Label",
+  "golden": "Score marks"
+ },
+ "FD_Steak_01": {
+  "$main": "Meat",
+  "paint_white": "Plate",
+  "label_white": "Fat",
+  "cream": "Bone",
+  "dark_brown": "Grill marks"
+ },
+ "FD_Sausages_01": {
+  "$main": "Sausages",
+  "paint_white": "Plate",
+  "dark_brown": "Grill marks"
+ },
+ "FD_Drumstick_01": {
+  "$main": "Skin",
+  "horn_cream": "Bone",
+  "rust_dark": "Browning"
+ },
+ "FD_TurkeyRoast_01": {
+  "$main": "Skin",
+  "metal_galv": "Platter",
+  "plant_green": "Garnish",
+  "paint_white": "Paper frills",
+  "berry_red": "Berries"
+ },
+ "FD_Fish_01": {
+  "$main": "Back",
+  "metal_galv": "Sides and fins",
+  "label_white": "Belly",
+  "dark_brown": "Gills",
+  "paint_white": "Eyes"
+ },
+ "FD_HotDog_01": {
+  "$main": "Bun",
+  "brick": "Sausage",
+  "cream": "Crumb"
+ },
+ "FD_Sandwich_01": {
+  "$main": "Bread",
+  "meat_red": "Meat",
+  "plant_green": "Lettuce",
+  "berry_red": "Tomato",
+  "cheese_cut": "Cheese"
  },
  "SH_CableTangle_01": {
   "$main": "Violet cables",
