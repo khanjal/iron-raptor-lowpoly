@@ -63,7 +63,7 @@ def cut(f, head, colour, style):
     f.s.part()
     columns, edges = [], []
     for a in angles:
-        heights = [min(lines[a], limit)] + [min(max(z, lines[a]), limit) for z in (*LEVELS[1:], TOP)]
+        heights = [min(lines[a], limit)] + [min(max(z, lines[a]), limit) for z in (*style.get("levels", LEVELS[1:]), TOP)]
         ids, made = [], {}
         for z in heights:
             key = round(z, 4)
@@ -223,7 +223,7 @@ def horseshoe(colour="hair_grey"):
 
     def draw(f, head):
         low = dict(head, hat=min(head["hat"], .232))
-        cut(f, low, colour, {"line": line, "thick": thick, "arc": (44, 180)})
+        cut(f, low, colour, {"line": line, "thick": thick, "arc": (44, 180), "levels": (.108, .190)})
 
     return Piece(draw, (), ("hair",), LAYERS["worn"])
 

@@ -35,7 +35,7 @@ def collar_wing(f, hit, sgn, colour):
 
 def shirt_front(f, hit, trim):
     """The placket with its buttons."""
-    patch(f, hit, ((-.015, 1.065), (.015, 1.065), (.015, 1.44), (-.015, 1.44)), .002, trim, (1, 5))
+    patch(f, hit, ((-.015, 1.065), (.015, 1.065), (.015, 1.44), (-.015, 1.44)), .002, trim, (1, 2) if f.has("outer") else (1, 5))
     for z in (1.11, 1.22, 1.33):
         y = hit(0.0, z) - .007
         f.s.plate([(x, y, zz) for x, zz in square(-.007, .007, z - .007, z + .007)], (0, .010, 0), "straw", blend(z, TORSO_STOPS))

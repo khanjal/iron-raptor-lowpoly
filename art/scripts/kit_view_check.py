@@ -39,31 +39,41 @@ OPEN_ENDED = {
 }
 
 
+def rim_links(faces):
+    """{vertex: its neighbours} along the edges used by one face only."""
+    ahead = {}
+    for face in faces:
+        for a, b in zip(face, face[1:] + face[:1]):
+            if ahead.get((b, a)):
+                ahead[(b, a)] -= 1
+            else:
+                ahead[(a, b)] = ahead.get((a, b), 0) + 1
+    links = {}
+    for (a, b), count in ahead.items():
+        if count:
+            links.setdefault(a, set()).add(b)
+            links.setdefault(b, set()).add(a)
+    return links
+
+
+def chain(links):
+    """One run of neighbouring rim vertices, its edges taken out of links."""
+    rim = [next(a for a, others in links.items() if others)]
+    while links[rim[-1]]:
+        here = rim[-1]
+        there = links[here].pop()
+        links[there].discard(here)
+        rim.append(there)
+    return rim
+
+
 def mouths(faces, names):
     """The open ends of the pieces in OPEN_ENDED: (piece, the vertices of one rim in order)."""
     out = []
     for piece in sorted(set(names) & set(OPEN_ENDED)):
-        ahead = {}
-        for face in (f for f, name in zip(faces, names) if name == piece):
-            for a, b in zip(face, face[1:] + face[:1]):
-                if ahead.get((b, a)):
-                    ahead[(b, a)] -= 1
-                else:
-                    ahead[(a, b)] = ahead.get((a, b), 0) + 1
-        links = {}
-        for (a, b), count in ahead.items():
-            if count:
-                links.setdefault(a, set()).add(b)
-                links.setdefault(b, set()).add(a)
-        while links:
-            rim = [next(iter(links))]
-            while links.get(rim[-1]):
-                here = rim[-1]
-                there = links[here].pop()
-                links[there].discard(here)
-                rim.append(there)
-            links = {a: b for a, b in links.items() if b}
-            out.append((piece, rim))
+        links = rim_links([f for f, name in zip(faces, names) if name == piece])
+        while any(links.values()):
+            out.append((piece, chain(links)))
     return out
 
 

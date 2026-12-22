@@ -18,7 +18,7 @@ DIGITS = ("thumb", *FINGERS)
 # half thickness at the base and at the tip
 RADIUS = {"thumb": (.0230, .0150), "index": (.0147, .0112), "middle": (.0152, .0115), "ring": (.0145, .0110), "pinky": (.0131, .0102)}
 CURL = (0.0, -.003, -.009, -.017)          # the rest mesh droops a little, so an idle hand is not a rake
-TUCK = (0.0, .006, .012, .020)             # and its thumb lies closer to the hand than the joints do
+TUCK = (0.0, .010, .022, .032)             # and its thumb lies closer to the hand than the joints do
 THUMB_SHORT = .05                          # the thumb's mesh ends this far from its last joint to the skeleton's leaf
 FINGER_SHORT = .55                         # and a finger's this far
 SPREAD = {"index": -.005, "middle": -.001, "ring": .007, "pinky": .010}     # the meshes stand a little further apart than the joints
@@ -59,7 +59,8 @@ def digit_mesh(f, digit, sgn, colour, thick):
         for k in range(4):
             f.s.face((low[k], low[(k + 1) % 4], high[(k + 1) % 4], high[k]), colour)
     f.s.face(rows[-1][::-1], colour)
-    f.s.face(rows[0], colour)                  # closed at the root too: the little finger's stands outside a narrow palm
+    if digit == "pinky":                        # the one root that can stand outside a narrow palm
+        f.s.face(rows[0], colour)
 
 
 def web(skin, side, sgn, colour, root, size):
@@ -71,8 +72,7 @@ def web(skin, side, sgn, colour, root, size):
     along = (end - start).normalized()
     across = along.cross(Vector(UP)).normalized()
     up = across.cross(along).normalized()
-    ends = ((start, size[0], {f"hand_{side}": 1.0}), (start.lerp(end, .5), (size[0] + size[1]) * .52, {f"hand_{side}": .5, bones[0]: .5}),
-            (end, size[1], {bones[0]: .5, bones[1]: .5}))
+    ends = ((start, size[0], {f"hand_{side}": 1.0}), (end, size[1], {bones[0]: .5, bones[1]: .5}))
     skin.loft([ellipse(q, r, r * .9, 4, across, up) for q, r, _w in ends], colour, lambda _p, i: ends[i][2])
 
 
@@ -85,7 +85,7 @@ def hand(f, side, sgn, colour, ease=0.0):
     f.s.loft(rings, colour, f"hand_{side}")
     for digit in DIGITS:
         digit_mesh(f, digit, sgn, colour, (k, ease))
-    web(f.s, side, sgn, colour, (.752, .055, 1.438), (.021 * k + ease, .019 * k + ease))
+    web(f.s, side, sgn, colour, (.752, .055, 1.438), (.024 * k + ease, .022 * k + ease))
 
 
 # ------------------------------------------------------------------------------------------------ poses
