@@ -86,10 +86,14 @@ def slots(parent="hand_"):
     return [("HandSlot_%s" % s, parent + s.lower(), (sign * 0.76, 1.37, 0)) for s, sign in (("L", 1), ("R", -1))]
 
 
-def closed_fist(rig, thumb_drop=0.0):
-    """`rig` with a Fist pose that lays the fingertips under the palm and the thumb's tip across the index finger."""
-    moves = {"thumb": (-0.065, -0.043 - thumb_drop, -0.04), "index": (-0.125, -0.035, 0), "middle": (-0.125, -0.035, 0)}
-    rig.fist = {"%s_03_%s" % (d, side): [[1, 0, 0, sign * x], [0, 1, 0, y], [0, 0, 1, z]]
+def closed_fist(rig, thumb_drop=0.0, loop=False):
+    """`rig` with a Fist pose that lays the fingertips under the palm and the thumb along under the index finger. `loop`: only the thumb's
+    tip comes to the finger, and the segment before it hangs below."""
+    thumb = (-0.065, -0.043 - thumb_drop, -0.04)
+    below = (0, -0.05, 0) if loop else thumb
+    moves = {"thumb_01": below, "thumb_02": below, "thumb_03": thumb}
+    moves.update({"%s_0%d" % (d, n): (-0.125, -0.035, 0) for d in ("index", "middle") for n in (1, 2, 3)})
+    rig.fist = {"%s_%s" % (d, side): [[1, 0, 0, sign * x], [0, 1, 0, y], [0, 0, 1, z]]
                 for side, sign in (("l", 1), ("r", -1)) for d, (x, y, z) in moves.items()}
     return rig
 
@@ -209,6 +213,24 @@ class Points(unittest.TestCase):
         still.fist = {}
         self.assertIn("tips", vr.fist(still)["faults"])
         self.assertEqual(["thumb"], vr.fist(closed_fist(Build().rig(), thumb_drop=0.03))["faults"])
+
+    def test_a_thumb_that_loops_under_the_fingers_is_no_fist(self):
+        found = vr.fist(closed_fist(Build().rig(), loop=True))
+        self.assertEqual(["thumb"], found["faults"], found["note"])
+        self.assertGreater(found["lie_mm"], vr.THUMB_LIE * 1000)
+        # the first-person Grey's looped thumb, as recorded: 6.9 mm from the fingers at hand size 0.763
+        self.assertGreater(0.0069, vr.THUMB_LIE * 0.763)
+
+    def test_a_pair_of_hands_without_a_body_does_not_walk(self):
+        hands = Build()
+        body = [f for f in hands.faces if all(hands.shares[i][0][0] in ("neck_01", "Head") for i in f)]
+        keep = sorted({i for f in hands.faces if f not in body for i in f})
+        place = {old: new for new, old in enumerate(keep)}
+        rig = hands.rig()
+        pair = vr.Rig(rig.parent, rig.at, [hands.points[i] for i in keep], [hands.shares[i] for i in keep],
+                      [tuple(place[i] for i in f) for f in hands.faces if f not in body])
+        self.assertFalse(vr.walks(pair, "hand_l"))
+        self.assertTrue(vr.arms(pair)["pass"], vr.arms(pair)["note"])
 
     def test_without_a_fist_clip_there_is_no_level(self):
         out = vr.measure([Build().rig(add=slots())])

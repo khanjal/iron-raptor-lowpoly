@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Quaternion, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common                       # noqa: E402  (the path comes first)
@@ -81,6 +81,7 @@ class Skin:
 
     def __init__(self):
         self.verts, self.weights, self.faces = [], [], []
+        self.flat = {}                          # the display faces: {name: vertex numbers}
 
     def vert(self, point, weight):
         self.verts.append(Vector(point))
@@ -111,6 +112,23 @@ def ellipse_ring(skin, centre, a, b, n_columns, weight):
     return [skin.vert(centre + Vector((0, a * math.cos(t), b * math.sin(t))), weight) for t in angles]
 
 
+def flatten_forearm(skin, frame, rings, columns):
+    """Press the top of the forearm's rings between two stations into one plane (the height runs straight from the first to the last)."""
+    face, stations = frame.look["display"]["forearm"], frame.look["forearm"]
+    wanted = [(t, a, b, ring) for (t, a, b), ring in zip(stations, rings) if face["from"] - 1e-6 <= t <= face["to"] + 1e-6]
+    heights = [b * face["height"] for _t, _a, b, _r in wanted]
+    elbow, wrist = frame.head("lowerarm_l"), frame.head("hand_l")
+    skin.flat["forearm"] = []
+    for t, a, _b, ring in wanted:
+        share = (t - wanted[0][0]) / (wanted[-1][0] - wanted[0][0])
+        axis = elbow.lerp(wrist, t)
+        high = elbow.z + (wrist.z - elbow.z) * t + heights[0] + (heights[-1] - heights[0]) * share
+        half = min(face["half_width"], a * .95)
+        for k, i in enumerate(ring[:columns]):
+            skin.verts[i] = Vector((axis.x, axis.y + half * (2 * k / (columns - 1) - 1), high))
+            skin.flat["forearm"].append(i)
+
+
 def forearm(skin, frame, columns):
     """The elbow's rounded end and the forearm up to the wrist; returns its first and last rings."""
     look = frame.look
@@ -119,6 +137,7 @@ def forearm(skin, frame, columns):
     first = look["forearm"][0]
     rings = [ellipse_ring(skin, elbow + X * back, first[1] * share, first[2] * share, columns, lower) for back, share in look["elbow_cap"]]
     rings += [ellipse_ring(skin, elbow.lerp(wrist, t), a, b, columns, lower) for t, a, b in look["forearm"]]
+    flatten_forearm(skin, frame, rings[len(look["elbow_cap"]):], columns)
     for x, a, b, dy, hand in look["wrist"]:
         rings.append(ellipse_ring(skin, wrist + Vector((x, dy, 0)), a, b, columns, mix("lowerarm_l", "hand_l", hand)))
     tip = skin.vert(elbow + X * look["elbow_tip"], lower)
@@ -150,6 +169,13 @@ def column_weight(frame, column, share):
     return weight
 
 
+def arched(frame, column):
+    """How much higher a column of the palm runs, after the finger it leads to: the knuckles' arc."""
+    names = frame.look["fingers"]
+    near = [column // 2] if column % 2 else [k for k in (column // 2 - 1, column // 2) if 0 <= k < len(names)]
+    return sum(frame.look["knuckle"]["arc"][names[k]][1] for k in near) / len(near)
+
+
 def palm_ring(skin, frame, station, cols, columns):
     """One ring of the palm: flat-topped, its columns sliding toward the knuckles', tendons ridged on the back."""
     x, half, top, bottom, dy, share, thenar, heel, cup = station
@@ -166,7 +192,7 @@ def palm_ring(skin, frame, station, cols, columns):
 
     ids = []
     for i in range(columns):
-        lift = tendon if i % 2 else -tendon * .5
+        lift = (tendon if i % 2 else -tendon * .5) + arched(frame, i) * share ** 2
         ids.append(skin.vert(Vector((wrist.x + x, ys[i], wrist.z + height(i, top) + lift)), column_weight(frame, i, finger_share)))
     ids.append(skin.vert(Vector((wrist.x + x, cy + half, wrist.z)), column_weight(frame, columns - 1, finger_share)))
     for i in reversed(range(columns)):
@@ -188,15 +214,17 @@ def knuckle_ring(skin, frame, cols):
         finger = i // 2 if i % 2 else max(0, min(len(joints) - 1, i // 2 - (i == len(cols) - 1)))
         web = 0 < i < len(cols) - 1 and i % 2 == 0
         if web:
-            x = (joints[i // 2 - 1].x + joints[i // 2].x) / 2 + sizes["web"]
-            z_up, z_down = sizes["web_top"], sizes["web_under"]
+            pair = [sizes["arc"][d] for d in look["fingers"][i // 2 - 1:i // 2 + 1]]
+            x = (joints[i // 2 - 1].x + joints[i // 2].x) / 2 + sizes["web"] + (pair[0][0] + pair[1][0]) / 2
+            z_up, z_down = sizes["web_top"] + (pair[0][1] + pair[1][1]) / 2, sizes["web_under"]
         else:
-            x = joints[finger].x
-            z_up, z_down = sizes["crown"] if i % 2 else sizes["valley"], sizes["under"]
+            forward, higher = sizes["arc"][look["fingers"][finger]]
+            x = joints[finger].x + forward
+            z_up, z_down = (sizes["crown"] if i % 2 else sizes["valley"]) + higher, sizes["under"]
         weight = column_weight(frame, i, .30 if web else .50)
         top.append(skin.vert(Vector((x, y, wrist.z + z_up)), weight))
         under.append(skin.vert(Vector((x, y, wrist.z - z_down)), weight))
-        x_mid = x if web else joints[finger].x
+        x_mid = x if web else joints[finger].x + sizes["arc"][look["fingers"][finger]][0]
         mids.append(skin.vert(Vector((x_mid, y, wrist.z)), weight) if i % 2 == 0 else None)
     holes = []
     for k in range(len(joints)):
@@ -216,7 +244,7 @@ def thumb_hole(skin, palms, columns):
     return [a[lower], a[low], a[side], b[side], c[side], c[low], c[lower], b[lower]]
 
 
-def digit_stations(frame, digit, sizes):
+def digit_stations(frame, digit, sizes, joint_rings=3):
     """The rings past the root of a digit: (centre, half width, weights, fold), then the tip."""
     j = [frame.head(f"{digit}_0{n}_l") for n in (1, 2, 3)]
     leaf = frame.head(f"{digit}_04_leaf_l")
@@ -237,9 +265,13 @@ def digit_stations(frame, digit, sizes):
         before = (points[k] - points[k - 1]).normalized()
         after = ((points[k + 1] if k < 2 else tip) - points[k]).normalized()
         start = out[-1][0]
+        joint = (points[k], size * 1.06, mix(bones[k - 1], bones[k], .5), 1)
+        if joint_rings == 1:
+            out.append(joint)
+            continue
         out.append((start.lerp(points[k] - before * d, .52), size * .93, {bones[k - 1]: 1.0}, 0))      # the waist of the bone
         out.append((points[k] - before * d, size * .94, mix(bones[k - 1], bones[k], .12), 0))
-        out.append((points[k], size * 1.06, mix(bones[k - 1], bones[k], .5), 1))
+        out.append(joint)
         out.append((points[k] + after * d, size * .92, mix(bones[k - 1], bones[k], .88), 0))
     along = tip - j[2]
     out.append((j[2] + along * .58, sizes["pad"], {bones[2]: 1.0}, 2))
@@ -269,25 +301,50 @@ def shape_of(angle, half, sizes, fold):
     return half * c, depth * s
 
 
-def swell(skin, low, high, size, weight):
-    """A ring half way between two, rounded out from its middle: the thumb's ball."""
-    mids = [(skin.verts[a] + skin.verts[b]) / 2 for a, b in zip(low, high)]
+def swell(skin, low, high, at, muscle):
+    """A ring `at` of the way from one ring to the next, filled out to the muscle's thickness, fullest underneath."""
+    mids = [skin.verts[a].lerp(skin.verts[b], at) for a, b in zip(low, high)]
     centre = sum(mids, Vector()) / len(mids)
+    full = 4 * at * (1 - at)
     out = []
-    for point, a in zip(mids, low):
-        blend = {k: v / 2 for k, v in skin.weights[a].items()}
-        for bone, value in weight.items():
-            blend[bone] = blend.get(bone, 0.0) + value / 2
-        out.append(skin.vert(centre + (point - centre) * size, blend))
+    for point, a, b in zip(mids, low, high):
+        spoke = point - centre
+        grow_to = max(1.0, muscle["radius"] * (1 - muscle["taper"] * at) / max(spoke.length, 1e-5))
+        point = centre + spoke * (1 + (grow_to - 1) * full)
+        if spoke.x > 0:                                          # the side toward the fingers: no cut where thumb meets palm
+            point += X * muscle["web"] * full * spoke.x / max(spoke.length, 1e-5)
+        if spoke.z < 0:
+            point -= Z * muscle["belly"] * full
+        blend = {k: v * (1 - at) for k, v in skin.weights[a].items()}
+        for bone, value in skin.weights[b].items():
+            blend[bone] = blend.get(bone, 0.0) + value * at
+        out.append(skin.vert(point, blend))
     return out
 
 
-def grow(skin, frame, digit, opening):
+def ball_of_thumb(skin, low, high, muscle):
+    """The muscle from the palm's side up to the thumb's first ring, in several rounded rings."""
+    for at in muscle["rings"]:
+        ring = swell(skin, low, high, at, muscle) if at < 1 else high
+        yield ring
+
+
+def narrow(skin, opening, ring, part):
+    """From an opening's eight corners to a ring of four: three triangles a side."""
+    for j in range(4):
+        a, b, c = opening[2 * j], opening[2 * j + 1], opening[(2 * j + 2) % 8]
+        low, high = ring[j], ring[(j + 1) % 4]
+        for ids in ((a, b, low), (b, high, low), (b, c, high)):
+            skin.face(ids, part)
+
+
+def grow(skin, frame, digit, opening, detail):
     """A digit out of an opening's eight corners."""
     thumb = digit == "thumb"
     sizes = frame.look["thumb" if thumb else "finger"]
-    angles = THUMB_ANGLES if thumb else FINGER_ANGLES
-    stations, (tip, tip_weight) = digit_stations(frame, digit, sizes)
+    step = 8 // detail["sides"]
+    angles = (THUMB_ANGLES if thumb else FINGER_ANGLES)[::step]
+    stations, (tip, tip_weight) = digit_stations(frame, digit, sizes, detail["joint_rings"])
     centres = [s[0] for s in stations] + [tip]
     low = opening
     for k, (centre, half, weight, fold) in enumerate(stations):
@@ -297,32 +354,67 @@ def grow(skin, frame, digit, opening):
         for angle in angles:
             across, up = shape_of(angle, half, sizes, fold)
             ring.append(skin.vert(centre + u * across + v * up, weight))
-        under = (4, 5) if not thumb and fold == 1 else ()
-        if thumb and not k:
-            ball = swell(skin, low, ring, sizes["thenar"], weight)
-            skin.band(low, ball, f"{digit}1")
-            low = ball
-        skin.band(low, ring, f"{digit}{min(3, (k + 3) // 4 + 1)}", under)
+        under = (4, 5) if not thumb and fold == 1 and step == 1 else ()
+        if not k and step > 1:
+            narrow(skin, low, ring, f"{digit}1")
+        elif thumb and not k:
+            base = low
+            for ball in ball_of_thumb(skin, base, ring, sizes["muscle"]):
+                skin.band(low, ball, f"{digit}1")
+                low = ball
+        else:
+            skin.band(low, ring, f"{digit}{min(3, (k + 3) // 4 + 1) if detail['joint_rings'] == 3 else min(3, k + 1)}", under)
         low = ring
     end = skin.vert(tip, tip_weight)
-    for k in range(8):
-        skin.face((low[k], low[(k + 1) % 8], end), f"{digit}3")
+    for k in range(len(low)):
+        skin.face((low[k], low[(k + 1) % len(low)], end), f"{digit}3")
 
 
-def left_arm(frame):
+def flatten_hand(skin, frame, palms, columns):
+    """One plane on the back of the hand over its first stations; tendons and knuckles start beyond it."""
+    face = frame.look["display"]["hand"]
+    stations = frame.look["palm"][:face["stations"]]
+    wrist = frame.head("hand_l")
+    first, last = stations[0], stations[-1]
+    skin.flat["hand"] = []
+    for station, ring in zip(stations, palms):
+        x, top = station[0], station[2]
+        share = (x - first[0]) / (last[0] - first[0])
+        for i in ring[:columns]:
+            point = skin.verts[i]
+            y = max(wrist.y + station[4] - face["half_width"], min(wrist.y + station[4] + face["half_width"], point.y))
+            skin.verts[i] = Vector((wrist.x + x, y, wrist.z + first[2] + (last[2] - first[2]) * share))
+            skin.flat["hand"].append(i)
+
+
+def flat_report(skin):
+    """{name: (length, width, furthest vertex from one plane) in mm} of each display face."""
+    out = {}
+    for name, ids in skin.flat.items():
+        points = [skin.verts[i] for i in ids]
+        xs, ys, zs = ([p[axis] for p in points] for axis in range(3))
+        mx, mz = sum(xs) / len(xs), sum(zs) / len(zs)
+        slope = sum((x - mx) * (z - mz) for x, z in zip(xs, zs)) / sum((x - mx) ** 2 for x in xs)
+        off = max(abs(z - mz - slope * (x - mx)) for x, z in zip(xs, zs))
+        out[name] = tuple(round(v * 1000, 2) for v in (max(xs) - min(xs), max(ys) - min(ys), off))
+    return out
+
+
+def left_arm(frame, detail="full"):
     skin = Skin()
     names = frame.look["fingers"]
     columns = 2 * len(names) + 1
     cols = knuckle_columns(frame)
     wrist_ring = forearm(skin, frame, columns)
-    palms = [palm_ring(skin, frame, station, cols, columns) for station in frame.look["palm"]]
+    palms = [palm_ring(skin, frame, frame.look["palm"][k], cols, columns) for k in looks.DETAIL[detail]["palm"]]
+    flatten_hand(skin, frame, palms, columns)
     holes, last = knuckle_ring(skin, frame, cols)
     for low, high in zip([wrist_ring] + palms, palms + [last]):
         skin.band(low, high, "palm")
     opening = thumb_hole(skin, [palms[0], palms[1], palms[2]], columns)
     for digit, hole in zip(names, holes):
-        grow(skin, frame, digit, hole)
-    grow(skin, frame, "thumb", opening)
+        grow(skin, frame, digit, hole, looks.DETAIL[detail])
+    grow(skin, frame, "thumb", opening, looks.DETAIL[detail])
     prune(skin)
     return skin
 
@@ -331,6 +423,7 @@ def prune(skin):
     """Drop vertices no face uses, weld nothing."""
     used = sorted({i for ids, _p, _r in skin.faces for i in ids})
     new = {old: n for n, old in enumerate(used)}
+    skin.flat = {name: [new[i] for i in ids if i in new] for name, ids in skin.flat.items()}
     skin.verts = [skin.verts[i] for i in used]
     skin.weights = [skin.weights[i] for i in used]
     skin.faces = [([new[i] for i in ids], part, role) for ids, part, role in skin.faces]
@@ -371,9 +464,9 @@ def outward(skin):
         skin.faces = [(ids[::-1], part, role) for ids, part, role in skin.faces]
 
 
-def arm_skins(frame):
+def arm_skins(frame, detail="full"):
     """{side: Skin}, the right an exact mirror of the left."""
-    left = left_arm(frame)
+    left = left_arm(frame, detail)
     outward(left)
     triangles(left)
     right = Skin()
@@ -470,7 +563,45 @@ def build(race):
     mesh = mesh_object(frame, skins, coll, ident)
     mesh.parent = rig
     mesh.modifiers.new("Armature", "ARMATURE").object = rig
+    add_markers(rig, frame, skins["l"], coll)
     return frame, skins, rig, mesh
+
+
+def marker_places(frame, skin):
+    """{name: (point, matrix columns x y z)} of looks.MARKERS on the left arm's skin, each found by looking down on it."""
+    from mathutils.bvhtree import BVHTree
+    surface = BVHTree.FromPolygons(skin.verts, [ids for ids, _p, _r in skin.faces])
+
+    def middle(name, share):
+        points = [skin.verts[i] for i in skin.flat[name]]
+        low, high = min(p.x for p in points), max(p.x for p in points)
+        return low + (high - low) * share, sum(p.y for p in points) / len(points)
+
+    def pad(digit):
+        j, leaf = frame.head(f"{digit}_03_l"), frame.head(f"{digit}_04_leaf_l")
+        along = j.lerp(leaf, frame.look["length"][digit] * .7)
+        return along.x, along.y + frame.look["spread"][digit] + 1e-4
+
+    spots = [middle("forearm", 1 / 6), middle("forearm", .5), middle("forearm", 5 / 6), middle("hand", .5), pad("index"), pad("ring")]
+    out = {}
+    for (name, _joint), (x, y) in zip(looks.MARKERS, spots):
+        at, normal, _face, _distance = surface.ray_cast(Vector((x, y, frame.head("hand_l").z + .2)), -Z)
+        forward = (X - normal * X.dot(normal)).normalized()
+        out[name] = (at + normal * looks.MARKER_LIFT, (forward.cross(normal), forward, normal))
+    return out
+
+
+def add_markers(rig, frame, skin, coll):
+    """The empties of looks.MARKERS, each the child of its bone: plain nodes in the export, never joints."""
+    places = marker_places(frame, skin)
+    for name, joint in looks.MARKERS:
+        at, (x, y, z) = places[name]
+        empty = bpy.data.objects.new(name, None)
+        coll.objects.link(empty)
+        empty.empty_display_type, empty.empty_display_size = "ARROWS", .02
+        empty.parent, empty.parent_type, empty.parent_bone = rig, "BONE", joint
+        bpy.context.view_layer.update()
+        empty.matrix_world = Matrix(((x.x, y.x, z.x, at.x), (x.y, y.y, z.y, at.y), (x.z, y.z, z.z, at.z), (0, 0, 0, 1)))
 
 
 def pose_rig(rig, arm, pose):
@@ -490,15 +621,15 @@ def pose_rig(rig, arm, pose):
 
 
 def add_clips(rig, frame, skins):
-    """One-key clips of the solved poses (Open, Fist, Point, Pinch, Grip, and Hold: the device held by its rim with a tap), once solved."""
+    """One-key clips of the solved poses (Open, Fist, Point, Pinch, Grip, and Hold: a ball in the hand), once solved."""
     import fp_hands_pose as fp
-    if not all((OUT / f"poses_{part}.json").exists() for part in ("poses", "device_A")):
+    if not (OUT / "poses_poses.json").exists():
         return []
     arms = {side: fp.Arm(frame, side, skin) for side, skin in skins.items()}
-    solved, held = (json.loads((OUT / f"poses_{part}.json").read_text(encoding="utf-8")) for part in ("poses", "device_A"))
+    solved = json.loads((OUT / "poses_poses.json").read_text(encoding="utf-8"))
     clips = {name.title(): (fp.unpacked(solved[name]), fp.mirrored_pose(fp.unpacked(solved[name])))
              for name in ("open", "fist", "point", "pinch", "grip")}
-    clips["Hold"] = (fp.unpacked(held["l"]), fp.unpacked(held["r"]))
+    clips["Hold"] = (fp.unpacked(solved["ball"]), fp.mirrored_pose(fp.unpacked(solved["ball"])))
     for name, poses in clips.items():
         for side, pose in zip(looks.SIDES, poses):
             pose_rig(rig, arms[side], pose)
@@ -511,10 +642,17 @@ def add_clips(rig, frame, skins):
 def export(race):
     frame, skins, rig, mesh = build(race)
     OUT.mkdir(parents=True, exist_ok=True)
+    coll, ident = bpy.data.collections[frame.look["id"]], frame.look["id"]
+    common.configure(formats="fbx")                              # the FBX holds the rest pose: written before the clips pose the rig
+    print("FBX", common.export_fbx(coll, f"{ident}.fbx", rigged=True, sockets=False, empties=True))
     print("CLIPS", add_clips(rig, frame, skins))
-    path = common.export_glb(bpy.data.collections[frame.look["id"]], frame.look["id"], meta=False)
+    path = common.export_glb(coll, ident, meta=False, empties=True)
     count = sum(len(p.vertices) - 2 for p in mesh.data.polygons)
     print(f"BUILT {path}: {count} triangles, open edges L {open_edges(skins['l'])} R {open_edges(skins['r'])}, upper arm {frame.upper_length():.4f} m")
+    print("DISPLAY (length, width, out of plane) mm", flat_report(skins["l"]))
+    light = arm_skins(frame, "light")
+    hands = sum(1 for side in light.values() for _ids, part, _r in side.faces if part != "arm")
+    print(f"LIGHT hands without forearms: {hands} triangles a pair, open edges L {open_edges(light['l'])}")
 
 
 def main(argv):

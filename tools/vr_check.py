@@ -60,6 +60,7 @@ RING = 0.003                 # m: points this close along the digit are one ring
 TIP_GAP = 0.008              # m: a closed fingertip's distance from the palm
 TIP_IN = 0.003               # m: and how far it may sink into it
 THUMB_GAP = 0.008            # m: the closed thumb's tip segment from the index or middle finger
+THUMB_LIE = 0.005            # m: the thumb's segment before the tip from the fingers or palm, past its first third
 FIST_CLIP = "Fist"
 ARM_LEVEL = 45               # degrees from level
 MIRROR_OFF = 0.005           # m
@@ -111,8 +112,20 @@ def role(rig, name, side="L"):
     return None
 
 
+def under_arms(rig):
+    """The joints of both arms: from the upper arm down, or from the lower arm in a pair of hands."""
+    joints = set()
+    for side in SIDES:
+        top = role(rig, "upper", side) or role(rig, "lower", side)
+        joints |= rig.subtree(top) if top else set()
+    return joints
+
+
 def walks(rig, hand):
-    """Whether the limb ending in `hand` stands on the floor (see LEG_CLEARANCE)."""
+    """Whether the limb ending in `hand` stands on the floor (see LEG_CLEARANCE). Arms with no body and no feet have no floor."""
+    arms_only = under_arms(rig)
+    if all(j in arms_only for shares in rig.shares for j, _w in shares):
+        return False
     subtree = rig.subtree(hand)
     ys = [p[1] for p, shares in zip(rig.points, rig.shares) if any(j in subtree for j, _w in shares)]
     return bool(ys) and min(ys) - rig.lowest() < LEG_CLEARANCE
@@ -599,12 +612,35 @@ def thumb_lies(rig, hand, moved):
     return max(gap, 0.0), outside
 
 
+def thumb_along(rig, hand, moved):
+    """How far the thumb's segment before the tip stays from the fingers and palm: the worse of its middle and outer thirds."""
+    moving = [c[2] for c in hand.chains["thumb"] if not c[1]]
+    if len(moving) < 2:
+        return 0.0
+    joint, above = moving[-2], moving[-1]
+    start, end = (glbrig.apply(rig.fist[j], rig.at[j]) if j in rig.fist else rig.at[j] for j in (joint, above))
+    axis = glbrig.sub(end, start)
+    length = glbrig.dot(axis, axis)
+    points = [i for i in digit_skin(rig, hand, "thumb")[0] if lead(rig, i) == joint]
+    surfaces = [(triangles(moved, digit_skin(rig, hand, n)[1]), False) for n in hand.chains if n != "thumb"]
+    surfaces += [(triangles(moved, f), closed) for f, closed in hand.surface]
+    thirds = {}
+    for i in points:
+        third = int(3 * glbrig.dot(glbrig.sub(moved[i], start), axis) / length)
+        if third >= 1:
+            near = stands_out(moved[i], surfaces)
+            thirds[min(third, 2)] = min(near, thirds.get(min(third, 2), math.inf))
+    return max(0.0, max(thirds.values(), default=math.inf))
+
+
 def closed_hand(rig, hand, moved):
-    """(gap, sinking, thumb gap, thumb outside, faults) of one hand in the Fist pose."""
+    """(gap, sinking, thumb gap, thumb outside, the thumb's lie, faults) of one hand in the Fist pose."""
     gap, deep = fingertips(rig, hand, moved)
     thumb, outside = thumb_lies(rig, hand, moved)
-    bad = (("tips", gap > TIP_GAP * hand.size), ("sunk", deep > TIP_IN * hand.size), ("thumb", thumb > THUMB_GAP * hand.size or not outside))
-    return gap, deep, thumb, outside, [word for word, wrong in bad if wrong]
+    lie = thumb_along(rig, hand, moved)
+    hanging = thumb > THUMB_GAP * hand.size or lie > THUMB_LIE * hand.size or not outside
+    bad = (("tips", gap > TIP_GAP * hand.size), ("sunk", deep > TIP_IN * hand.size), ("thumb", hanging))
+    return gap, deep, thumb, outside, lie, [word for word, wrong in bad if wrong]
 
 
 def fist(rig):
@@ -614,14 +650,15 @@ def fist(rig):
     if not all(hands):
         return result(False, "no fingers")
     moved = posed(rig, rig.fist)
-    gaps, sinks, thumbs, outsides, faults = zip(*(closed_hand(rig, h, moved) for h in hands))
-    gap, sink, thumb, outside = max(gaps), max(0.0, *sinks), max(thumbs), all(outsides)
+    gaps, sinks, thumbs, outsides, lies, faults = zip(*(closed_hand(rig, h, moved) for h in hands))
+    gap, sink, thumb, outside, lie = max(gaps), max(0.0, *sinks), max(thumbs), all(outsides), max(lies)
     bad = sorted({word for words in faults for word in words})
     short = "tips %.0f thumb %.0fmm" % (gap * 1000, thumb * 1000)
-    note = "fingertips %.1f mm from the palm, %.1f mm into it; thumb %.1f mm from the fingers, %s them" % (
-        gap * 1000, sink * 1000, thumb * 1000, "outside" if outside else "behind")
+    note = "fingertips %.1f mm from the palm, %.1f mm into it; thumb %.1f mm from the fingers, %s them, segment before the tip %.1f mm" % (
+        gap * 1000, sink * 1000, thumb * 1000, "outside" if outside else "behind", lie * 1000)
     return result(not bad, note, "NO %s (%s)" % (",".join(bad), short) if bad else short, tip_mm=round(gap * 1000, 1),
-                  sink_mm=round(sink * 1000, 1), thumb_mm=round(thumb * 1000, 1), thumb_outside=outside, faults=bad)
+                  sink_mm=round(sink * 1000, 1), thumb_mm=round(thumb * 1000, 1), thumb_outside=outside,
+                  lie_mm=round(lie * 1000, 1), faults=bad)
 
 
 def palm(rig, hand):

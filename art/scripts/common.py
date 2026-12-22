@@ -674,12 +674,13 @@ def _nested_parts_in_place():
         fbx_utils.ObjectWrapper.fbx_object_matrix = plain_matrix
 
 
-def export_fbx(coll, rel_path, rigged=False, sockets=True):
+def export_fbx(coll, rel_path, rigged=False, sockets=True, empties=False):
     """Export one collection as FBX for Unity: -Z forward, Y up, scale 1. rel_path is under the output folder (out_dir()).
 
     Static meshes get their transforms baked in. Rigged ones keep bake_space_transform off, because baking rotates armature bones; Unity applies the axis conversion on import (check Bake Axis Conversion there).
     Socket_Front and Socket_Back empties (add_sockets) travel with the model unless sockets=False.
     Of an option group only the choice shown first is written; a part hung on another part keeps its place.
+    empties=True also writes the collection's own empty nodes (a rigged model's markers).
 
     Also the single place every build script calls when a model is finished, so the other formats hang off it: with "glb" in formats() a static model is also
     written as GLB (export_glb), and configure(only=...) skips the models that are not wanted. A rigged model's GLB is written by the caller, after its clips exist.
@@ -695,16 +696,16 @@ def export_fbx(coll, rel_path, rigged=False, sockets=True):
     out = out_dir() / rel_path
     out.parent.mkdir(parents=True, exist_ok=True)
     with _shown_only(coll), _nested_parts_in_place():
-        _write_fbx(coll, out, rigged, sockets)
+        _write_fbx(coll, out, rigged, sockets, empties)
     return out
 
 
-def _write_fbx(coll, out, rigged, sockets):
+def _write_fbx(coll, out, rigged, sockets, empties):
     """export_fbx's file: the FBX of coll as it stands, with its sockets."""
     made = add_sockets(coll) if sockets else []
     bpy.ops.object.select_all(action="DESELECT")
     types = {"MESH", "ARMATURE"} if rigged else {"MESH"}
-    if made:
+    if made or empties:
         types = types | {"EMPTY"}
     try:
         bpy.ops.export_scene.fbx(
@@ -885,13 +886,14 @@ def _gltf_options(out, rigged, info):
     return {k: v for k, v in want.items() if k in props}
 
 
-def export_glb(coll, name, rigged=None, meta=True):
+def export_glb(coll, name, rigged=None, meta=True, empties=False):
     """Export one collection as a binary glTF (GLB) for the web viewer: out_dir()/glb/<name>.glb (or glb_dir() when it was set).
 
     Y up (Blender's x, y, z become glTF's x, z, -y), metres. Meshes are exported with the palette material (a 64 px texture with nearest
     filtering), and a model with transparent (glass) faces also with the blended glass material. A moving part (a child mesh of the body, origin on its pivot) stays a separate node named for its role, with its origin as the node's
     origin, so the viewer can turn it. A rig is exported with the clips that stash_clip put on it, each as an animation named for its clip.
-    Writes out_dir()/meta/<name>.json (meta=True) with describe(coll), for tools/make_manifest.py. Returns the path."""
+    Writes out_dir()/meta/<name>.json (meta=True) with describe(coll), for tools/make_manifest.py. empties=True also writes the collection's own empty
+    nodes (a rig's markers). Returns the path."""
     if not wanted(name):
         return None
     d = glb_dir()
@@ -901,7 +903,7 @@ def export_glb(coll, name, rigged=None, meta=True):
     rigged = info["rigged"] if rigged is None else rigged
     sync_materials(coll.all_objects)                                 # (a rigged model reaches here without export_fbx having run first)
     _check_palette_materials(coll, name)
-    objs = [o for o in coll.all_objects if o.type in ("MESH", "ARMATURE")]
+    objs = [o for o in coll.all_objects if o.type in ("MESH", "ARMATURE") or empties and o.type == "EMPTY"]
     top = [o for o in objs if o.parent is None]
     saved_loc = [(o, o.location.copy()) for o in top]
     saved_sel = [o for o in bpy.context.view_layer.objects if o.select_get()]
