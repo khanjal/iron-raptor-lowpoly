@@ -186,9 +186,9 @@ def surface_by_swatch(path):
     return out
 
 
-def auto_parts(path, entries, named=()):
+def auto_parts(path, entries):
     """The colours of a model as `paintable` parts [{part, swatch, hex}], without a catalog entry: the swatches that cover the most surface (not the glowing or
-    see-through ones, not slivers unless art/data/part_names.json names the area: `named`, swatch names), at most MAX_PARTS. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
+    see-through ones, not slivers unless art/data/part_names.json names the area), at most MAX_PARTS. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
     black, white or grey and a coloured one covers at least half as much. Recolouring a swatch recolours every face that uses it, which is what a part is here."""
     area = surface_by_swatch(path)
     named = part_names().get(Path(path).stem, {})          # a colour part_names.json names is offered however little it covers
