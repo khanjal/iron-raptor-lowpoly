@@ -13,6 +13,10 @@ REACH = 0.005       # m: from the hinge line to the body and to the part
 TYPES = ("containers/", "street/")
 # Hung pieces: their origin is where they are held (the signal's on its span wire), so they are below it, not on the floor.
 HUNG = ("GR_TrafficLight_Hanging_01",)
+# Road pieces have their origin at road level, so their slabs, shaft and chamber are below it: the lowest point of each.
+_SLABS = ("Road_Straight", "Road_Straight_Worn", "Road_Crosswalk", "Road_Corner", "Road_T", "Road_Crossroads", "Road_RailCrossing",
+          "Sidewalk", "Sidewalk_Ramp", "Sidewalk_Driveway", "Sidewalk_Inner", "Sidewalk_Outer", "Drive_Gravel")
+SUNK = {**{f"GR_{name}_01": -0.15 for name in _SLABS}, "GR_Road_Manhole_01": -1.6, "GR_Sidewalk_Drain_01": -0.83}
 
 # Fence and rail panels that repeat along X, and the pitch their scripts state.
 PITCHES = {"GR_Fence_Picket_01": 2.4, "GR_Fence_Privacy_01": 2.4, "GR_Fence_ChainLink_01": 3.0, "GR_GuardRail_01": 3.8}
@@ -38,6 +42,8 @@ PARTS = {
     "GR_Fence_Picket_Gate_01": (GATE,),
     "GR_Fence_ChainLink_Gate_01": (GATE,),
     TURNSTILE: (ROTOR,),
+    "GR_Road_Manhole_01": ("Cover",),
+    "GR_RailGate_01": ("Arm",),
 }
 
 
@@ -89,7 +95,7 @@ class ContainersAndStreet(unittest.TestCase):
                 continue
             with self.subTest(model=asset["id"]):
                 lowest = min(c[1] for tris in mesh_of(asset).values() for tri in tris for c in tri)
-                self.assertAlmostEqual(lowest, 0.0, delta=FLOOR)
+                self.assertAlmostEqual(lowest, SUNK.get(asset["id"], 0.0), delta=FLOOR)
 
     def test_the_parts_the_brief_names_exist(self):
         found = pieces()

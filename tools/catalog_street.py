@@ -1,7 +1,7 @@
 """Containers and street furniture (art/scripts/fresh_drums.py, fresh_boxes.py, fresh_container.py,
 fresh_roadside.py, fresh_signs.py, fresh_street.py, fresh_shelter.py, fresh_tanks.py, fresh_cartons.py, fresh_baskets.py,
 fresh_bins.py, fresh_signs_more.py, fresh_lights.py,
-fresh_barriers.py, fresh_fences.py, fresh_posts.py): how they are built, described and painted.
+fresh_barriers.py, fresh_fences.py, fresh_posts.py, fresh_roads.py, fresh_walks.py, fresh_rail.py): how they are built, described and painted.
 
 Plain data like catalog_rooms.py and catalog.PAINTS; catalog.py merges BUILD_STREET, ASSETS_STREET and PAINTS_STREET at its end.
 """
@@ -36,6 +36,7 @@ BROWN, YELLOW, GALV, TAN, NEW, OLD, TOTE = "fabric_brown", "paint_yellow", "meta
 
 
 BARRIER_TYPE = "street/barriers/"
+STONE_NAME, STONE, CASE_PART = "Concrete", "concrete", "Box"
 SIGN_TYPE = "street/signs/"
 LIGHT_TYPE = "street/lights/"
 FURNITURE_TYPE = "street/furniture/"
@@ -182,8 +183,41 @@ POST_ROWS = {
     "GR_Bench_Backless_01": _row("Backless slat bench", FURNITURE_TYPE + "bench", "new bench seat slats steel park locker"),
     "GR_Bench_Concrete_01": _row("Concrete bench", FURNITURE_TYPE + "bench", "new bench seat concrete stone plaza"),
 }
+ROAD_TYPE, WALK_TYPE, RAIL_TYPE = "street/roads/road", "street/roads/sidewalk", "street/rail/"
+GROUND_TYPE, BRIDGE_TYPE = "street/ground/", "street/bridges/"
+ROAD_ROWS = {
+    "GR_Road_Straight_01": _row("Road, straight", ROAD_TYPE, "new road street asphalt straight modular"),
+    "GR_Road_Straight_Worn_01": _row("Road, straight, worn", ROAD_TYPE, "weathered road street asphalt cracks patches modular"),
+    "GR_Road_Crosswalk_01": _row("Road with crosswalk", ROAD_TYPE, "new road street crosswalk zebra crossing stop-line modular"),
+    "GR_Road_Corner_01": _row("Road, corner", ROAD_TYPE, "new road street corner curve bend modular"),
+    "GR_Road_T_01": _row("Road, T junction", ROAD_TYPE, "new road street junction intersection sidewalk modular"),
+    "GR_Road_Crossroads_01": _row("Road, crossroads", ROAD_TYPE, "new road street crossroads intersection sidewalk modular"),
+    "GR_Road_Manhole_01": _row("Road with manhole", ROAD_TYPE, "new road street manhole sewer shaft cover modular"),
+    "GR_Road_RailCrossing_01": _row("Road over a railway", ROAD_TYPE, "new road rail railway level crossing track modular"),
+}
+WALK_ROWS = {
+    "GR_Sidewalk_01": _row("Sidewalk", WALK_TYPE, "new sidewalk pavement curb kerb modular"),
+    "GR_Sidewalk_Ramp_01": _row("Sidewalk with curb ramp", WALK_TYPE, "new sidewalk curb ramp dropped wheelchair modular"),
+    "GR_Sidewalk_Driveway_01": _row("Sidewalk with driveway apron", WALK_TYPE, "new sidewalk driveway apron curb modular"),
+    "GR_Sidewalk_Inner_01": _row("Sidewalk, inner corner", WALK_TYPE, "new sidewalk corner curve curb modular"),
+    "GR_Sidewalk_Outer_01": _row("Sidewalk, outer corner", WALK_TYPE, "new sidewalk corner curve curb modular"),
+    "GR_Sidewalk_Drain_01": _row("Sidewalk with storm inlet", WALK_TYPE, "new sidewalk drain storm inlet sewer curb modular"),
+    "GR_Drive_Gravel_01": _row("Gravel drive", GROUND_TYPE + "drive", "weathered gravel drive driveway track rural modular"),
+    "GR_SpeedBump_01": _row("Speed bump", GROUND_TYPE + "speed-bump", "new speed bump hump rubber parking road"),
+    "GR_WheelStop_01": _row("Wheel stop", GROUND_TYPE + "wheel-stop", "new wheel stop parking concrete block"),
+    "GR_ManholeCover_01": _row("Manhole cover", GROUND_TYPE + "manhole", "new manhole cover iron sewer utility"),
+    "GR_StormGrate_01": _row("Storm drain grate", GROUND_TYPE + "drain", "new storm drain grate grating iron sewer"),
+}
+RAIL_ROWS = {
+    "GR_RailTrack_01": _row("Railway track", RAIL_TYPE + "track", "new rail railway track sleepers ballast modular"),
+    "GR_RailBuffer_01": _row("Buffer stop", RAIL_TYPE + "buffer", "new rail railway buffer stop end track"),
+    "GR_RailGate_01": _row("Level crossing gate", RAIL_TYPE + "gate", "new rail railway crossing gate barrier arm lamps"),
+    "GR_Footbridge_01": _row("Timber footbridge", BRIDGE_TYPE + "footbridge", "new bridge footbridge timber wooden handrail park"),
+    "GR_Culvert_01": _row("Pipe culvert", BRIDGE_TYPE + "culvert", "weathered culvert pipe drain headwall ditch"),
+}
 ASSETS_STREET = {**DRUM_ROWS, **TANK_ROWS, **BOX_ROWS, **CARTON_ROWS, **CONTAINER_ROWS, **ROADSIDE_ROWS, **SIGN_ROWS, **FURNITURE_ROWS, **SHELTER_ROWS, **BASKET_ROWS, **BIN_ROWS, **SIGN_MORE_ROWS, **LIGHT_ROWS,
-                 **BARRIER_ROWS, **FENCE_ROWS, **POST_ROWS}
+                 **BARRIER_ROWS, **FENCE_ROWS, **POST_ROWS,
+                 **ROAD_ROWS, **WALK_ROWS, **RAIL_ROWS}
 
 
 def _group(script, rows):
@@ -207,6 +241,9 @@ BUILD_STREET = {
     "street_barriers": _group("fresh_barriers.py", BARRIER_ROWS),
     "street_fences": _group("fresh_fences.py", FENCE_ROWS),
     "street_posts": _group("fresh_posts.py", POST_ROWS),
+    "street_roads": _group("fresh_roads.py", ROAD_ROWS),
+    "street_walks": _group("fresh_walks.py", WALK_ROWS),
+    "street_rail": _group("fresh_rail.py", RAIL_ROWS),
 }
 
 
@@ -243,7 +280,7 @@ _BOLLARD = _paint(BLACK_NAME, {BODY: BLACK}, _bodies((GREEN_NAME, GREEN), (GREY_
 PAINTS_STREET = {
     "GR_TrafficCone_01": _paint(ORANGE_NAME, {BODY: ORANGE}, _bodies((LIME_NAME, HI_VIS), (YELLOW_NAME, YELLOW))),
     "GR_Barricade_01": _paint(ORANGE_NAME, {STRIPES: ORANGE}, _bodies((RED_NAME, RED), (YELLOW_NAME, YELLOW), part=STRIPES)),
-    "GR_JerseyBarrier_01": _paint("Concrete", {BODY: "concrete"},
+    "GR_JerseyBarrier_01": _paint(STONE_NAME, {BODY: STONE},
                                   _bodies((WHITE_NAME, WHITE), (ORANGE_NAME, ORANGE), (YELLOW_NAME, YELLOW))),
     "GR_Bollard_01": _paint(YELLOW_NAME, {BODY: YELLOW, BANDS: BLACK},
                             {WHITE_NAME: {BODY: WHITE, BANDS: RED}, BLACK_NAME: {BODY: BLACK, BANDS: YELLOW},
@@ -366,5 +403,9 @@ PAINTS_STREET = {
     "GR_Bollard_Classic_01": _BOLLARD, "GR_Bollards_Chain_01": _BOLLARD,
     "GR_Turnstile_01": _paint("Steel", {BODY: TOTE, "Arms": GALV}, _bodies((DARK_GREY, IRON), (BLUE_NAME, BLUE), (BLACK_NAME, BLACK))),
     "GR_Bench_Backless_01": _paint(WOOD, {SLATS: NEW}, _bodies(*_STREET_COLOURS, part=SLATS)),
-    "GR_Bench_Concrete_01": _paint("Concrete", {BODY: "concrete"}, _bodies((WHITE_NAME, WHITE), (TAN_NAME, TAN))),
+    "GR_Bench_Concrete_01": _paint(STONE_NAME, {BODY: STONE}, _bodies((WHITE_NAME, WHITE), (TAN_NAME, TAN))),
+    "GR_WheelStop_01": _paint(STONE_NAME, {BODY: STONE}, _bodies((YELLOW_NAME, YELLOW), (WHITE_NAME, WHITE), (BLUE_NAME, BLUE))),
+    "GR_Footbridge_01": _paint("Pine and dark beams", {BOARDS: NEW, FRAME: DARK_WOOD},
+                               {WEATHERED: {BOARDS: OLD, FRAME: OLD_BEAM}, "Painted white": {BOARDS: WHITE, FRAME: WHITE}}),
+    "GR_RailGate_01": _paint(GREY_NAME, {CASE_PART: TOTE, POST: GALV}, {GREEN_NAME: {CASE_PART: GREEN}, BLACK_NAME: {CASE_PART: BLACK, POST: IRON}}),
 }

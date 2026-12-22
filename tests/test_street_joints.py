@@ -7,7 +7,7 @@ import json
 import math
 import unittest
 
-from tests.test_containers_street import HUNG, mesh_of, moving, pieces
+from tests.test_containers_street import HUNG, SUNK, mesh_of, moving, pieces
 from tests.test_flush_marks import triangles as coloured
 from tests.test_furniture_hinges import ROOT, dot, near, sub
 from tests.test_outdoor_doors import THROUGH, meet, pierces, posed, prepared, shifted
@@ -195,7 +195,7 @@ class StreetJoints(unittest.TestCase):
         for aid, meshes in self.meshes.items():
             for role, tris in meshes.items():
                 with self.subTest(model=aid, part=role or "body"):
-                    self.assertEqual(loose(tris, not role and aid not in HUNG), [], "boxes of pieces that touch nothing")
+                    self.assertEqual(loose(tris, not role and aid not in HUNG and aid not in SUNK), [], "boxes of pieces that touch nothing")
 
     def test_moving_parts_clear_what_is_round_them(self):
         found = pieces()

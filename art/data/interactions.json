@@ -15077,6 +15077,38 @@
    },
    "slots": {}
   },
+  "GR_RailGate_01": {
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.2,
+      1.05
+     ],
+     "limit": -85,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GR_Road_Manhole_01": {
+   "parts": {
+    "Cover": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      1.35,
+      0.38,
+      0.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GR_Turnstile_01": {
    "parts": {
     "Rotor": {
