@@ -166,8 +166,8 @@ def broken_drive(p, centre, radius, yaw):
     p.cyl(BLACK, (x, y - radius * 0.3, z), radius * 0.16, 0.1, n=8, axis="y")
     for k in range(9):
         deg = k * 40 + yaw
-        dx, dz = polar(radius * 0.6, deg)
-        p.box(METAL if k % 4 else AMBER, (x + dx, y - radius * 0.12 * (k % 3), z + dz), (radius * 0.7, 0.06, radius * 0.18), rot=(20, -deg, 0))
+        dx, dz = polar(radius * 0.59, deg)                  # from the hub to just short of the casing wall
+        p.box(METAL if k % 4 else AMBER, (x + dx, y - radius * 0.12 * (k % 3), z + dz), (radius * 0.63, 0.06, radius * 0.18), rot=(20, -deg, 0))
     for k, (dx, dz) in enumerate(((-1.25, 0.2), (1.2, -0.1), (0.3, 1.35))):
         chain(p, RED if k else AMBER, [(x, y + radius * 0.3, z), (x + dx * radius * 0.7, y + radius * 0.6, z + dz * radius * 0.8),
                                        (x + dx * radius, y + radius * (0.2 + 0.3 * k), max(0.05, z + dz * radius * 0.5))], radius * 0.14)

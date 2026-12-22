@@ -71,11 +71,18 @@ class Plane:
     def box(self, p, colour, u, v, h, size, taper=1.0, spin=0.0):
         """A box lying on the surface: centre (u, v, h) in the surface's own axes, size (along X, up the surface, along the normal).
         spin turns it about the surface's normal (degrees), for chevrons and slanted marks."""
-        rot = (self.tilt, 0, 0)
-        if spin:
-            e = (Matrix.Rotation(radians(self.tilt), 3, "X") @ Matrix.Rotation(radians(spin), 3, "Z")).to_euler("XYZ")
-            rot = (math.degrees(e.x), math.degrees(e.y), math.degrees(e.z))
-        p.box(colour, tuple(self.at(u, v, h)), size, rot=rot, taper=taper)
+        p.box(colour, tuple(self.at(u, v, h)), size, rot=self.turned(spin), taper=taper)
+
+    def inlay(self, p, base, mark, u, v, size, spin=0.0):
+        """A mark that is colour in the surface itself: `base` is the colour there."""
+        ship_kit.inlay(p, base, mark, tuple(self.at(u, v)), size, rot=self.turned(spin))
+
+    def turned(self, spin):
+        """Degrees that lay a box on the surface, turned `spin` about its normal."""
+        if not spin:
+            return (self.tilt, 0, 0)
+        e = (Matrix.Rotation(radians(self.tilt), 3, "X") @ Matrix.Rotation(radians(spin), 3, "Z")).to_euler("XYZ")
+        return (math.degrees(e.x), math.degrees(e.y), math.degrees(e.z))
 
 
 SCREEN_TILT = 90 - 12      # a standing screen is a work surface turned up to 78 degrees: it leans back 12 degrees from the vertical
@@ -122,7 +129,7 @@ def ship_console(name="GV_ShipConsole_01"):
         for x in (0.55, 1.65):
             p.cyl(HOUSING_DARK, (sx * x, 0.16, 0.045), 0.2, 0.09, n=6)
             p.cyl(TRIM, (sx * x, 0.16, 0.46), 0.1, 0.78, n=6, top_radius=0.15)
-        p.box("glow_cyan", (sx * 1.1, -0.245, 0.815), (1.1, 0.015, 0.025))
+        ship_kit.inlay(p, TRIM, "glow_cyan", tuple(front.at(sx * 1.1, 0.025)), (1.1, 0.02, 0.002), rot=(front.tilt, 0, 0))     # a light strip
         chain(p, "black", [(sx * 0.62, 0.3, 0.86), (sx * 0.85, 0.43, 0.45), (sx * 1.05, 0.43, 0.03)], 0.05)
         p.box(HOUSING_DARK, (sx * 2.09, 0.33, 1.13), (0.12, 0.2, 0.42), taper=0.6)
         p.box(AMBER_GLOW, (sx * 2.09, 0.26, 1.35), (0.06, 0.05, 0.03))
@@ -151,7 +158,8 @@ def _terminal_body(p, housing, glow, marks):
     screen.box(p, TRIM, 0.0, 0.535, -0.01, (0.5, 0.09, 0.09))
     for sx in (-1, 1):
         put(p, yz_prism([(0.14, 0.4), (0.4, 0.4), (0.482, 1.03), (0.3, 1.081)], min(sx * 0.575, sx * 0.655), max(sx * 0.575, sx * 0.655)), TRIM)
-        screen.box(p, glow, sx * 0.63, 0.3, 0.035, (0.025, 0.4, 0.015))
+        post = Plane((0.0, 0.14, 0.4), 90 - math.degrees(math.atan2(0.16, 0.681)))       # the post's leaning front
+        post.inlay(p, TRIM, glow, sx * 0.615, 0.342, (0.025, 0.4, 0.002))
     return screen, face
 
 
@@ -166,7 +174,7 @@ def bank_terminal(name="GV_ShipTerminalBank_01"):
     face.box(p, DARK_TRIM, -0.3, 0.2, 0.04, (0.32, 0.035, 0.012))
     for k in range(3):
         for sx in (-1, 1):
-            face.box(p, GREEN_GLOW, -0.3 + sx * 0.03, 0.04 + 0.04 * k, 0.0038, (0.07, 0.015, 0.004), spin=sx * -30)
+            face.inlay(p, "plant_green", GREEN_GLOW, -0.3 + sx * 0.03, 0.04 + 0.04 * k, (0.07, 0.015, 0.002), spin=sx * -30)
     for row in range(3):
         for col in range(4):
             face.box(p, (GREEN_GLOW, "metal_galv", "alien_green")[(row + col) % 3], 0.12 + 0.09 * col, 0.09 + 0.09 * row, 0.019, (0.055, 0.055, 0.03))
@@ -185,7 +193,7 @@ def launch_terminal(name="GV_ShipTerminalLaunch_01"):
     marks += [(DARK_TRIM, fit_.oblong(-0.02, 0.02, 0.195, 0.305)), (DARK_TRIM, fit_.oblong(-0.02, 0.02, 0.1425, 0.1775))]
     screen, face = _terminal_body(p, "barn_red", "glow_red", marks)
     for k in range(9):
-        face.box(p, "hi_vis" if k % 2 else DARK_TRIM, -0.48 + 0.12 * k, 0.385, 0.0038, (0.12, 0.04, 0.004))
+        face.inlay(p, "barn_red", "hi_vis" if k % 2 else DARK_TRIM, -0.48 + 0.12 * k, 0.385, (0.12, 0.04, 0.002))
     face.box(p, TRIM, -0.32, 0.19, 0.02, (0.24, 0.22, 0.03))
     p.cyl(AMBER_GLOW, tuple(face.at(-0.32, 0.19, 0.055)), 0.065, 0.045, n=8, rot=(30, 0, 0))
     for sx in (-1, 1):

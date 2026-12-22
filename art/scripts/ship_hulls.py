@@ -72,11 +72,11 @@ def shell(p, wall, band, glow, floor, holes=()):
             p.box(wall, (0, -R_IN, (DECK + 2.4 + CEIL) / 2), (PANEL_W, 0.06, CEIL - DECK - 2.4), rot=rot)
             continue
         p.box(wall, (R_IN * cos(a), R_IN * sin(a), (DECK + CEIL) / 2), (PANEL_W, 0.06, CEIL - DECK), rot=rot)
-        p.box(band, ((R_IN - 0.0288) * cos(a), (R_IN - 0.0288) * sin(a), DECK + 1.1), (PANEL_W - 0.4, 0.004, 0.5), rot=rot)
+        ship_kit.inlay(p, wall, band, ((R_IN - 0.03) * cos(a), (R_IN - 0.03) * sin(a), DECK + 1.1), (PANEL_W - 0.4, 0.002, 0.5), rot=rot)
     put(p, prism(ngon(R_IN + 0.05, 12, 15), CEIL, CEIL + 0.15), wall, [c.copy() for c in holes])
     put(p, ring_solid([(R_IN - 0.03, CEIL - 0.15), (R_IN, CEIL - 0.15), (R_IN, CEIL), (R_IN - 0.03, CEIL)], 12, phase=15), glow)
     p.cyl(glow, (0, 3.0 if holes else 0, CEIL - 0.02), 0.5, 0.04, n=6)
-    p.box(glow, (0, 0, DECK - 0.0012), (0.05, 6.0, 0.004))
+    ship_kit.inlay(p, floor, glow, (0, 0, DECK), (0.05, 6.0, 0.002))
 
 
 def bridge_stations(p, x, y, glow, width=1.5, broken=()):
@@ -494,7 +494,7 @@ def crashed_inside(p):
         desk = At(p, 4.55, y, DECK, -90)
         desk.box(METAL, (0, 0, 0.4), (0.9, 0.55, 0.8))
         desk.box(DARK, (0, 0.12, 1.05), (0.82, 0.08, 0.5), tilt=(-12, 0))
-        desk.box(CYAN if y < -1 else BLACK, (0, 0.082, 1.0581), (0.66, 0.004, 0.3), tilt=(-12, 0))
+        desk.inlay(DARK, CYAN if y < -1 else BLACK, (0, 0.0808, 1.0583), (0.66, 0.002, 0.3), tilt=(-12, 0))
     fit_.crate(p, (-4.3, -1.3, DECK), (1.0, 1.0, 0.8), DARK)
     fit_.crate(p, (-4.2, 2.2, DECK), (0.9, 0.9, 0.7), RUST, yaw=18)
     At(p, -3.0, 1.9, DECK, 40).box(RUST, (0, 0, 0.25), (0.7, 0.5, 0.45), tilt=(14, 0))

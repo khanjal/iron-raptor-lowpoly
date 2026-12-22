@@ -428,6 +428,8 @@ The nine road and farm vehicles of the browser are now built by `fresh_sedans.py
 - **Old-named files:** `site/models/` and `site/thumbs/` keep `GV_Sedan_Blue_01`, `GV_Sedan_Red_Damaged_01`, `GV_Van_Brown_01`, `GV_Motorcycle_Red_01` and `GV_Pickup_Blue_01` exactly as on `main`: the old shapes, not in the manifest, so the browser never lists them. They are only there so that a direct link to one of those files still loads; delete them when nothing needs that. A rebuild leaves them alone (`catalog.KEPT_OLD`, `rename_glb.keeping`).
 - **After review:** jambs behind every door seam (`tests/test_vehicle_seams.py`), lamps and grille bars with closed sides, painted markings cut into the panels (`inlay`), flat pieces held along an edge (`tests/test_vehicle_flat_parts.py`), spare wheels strapped to the wall. `office.py` is still not in `build_all.py`, so a full build drops its eight `interactions.json` entries.
 - **After the final review:** windscreen pillars with fixed quarter glass (`screen_pillar`), one straight edge where windscreen meets roof, doors flush, sills and steps closed, hips 7-9 cm above every cushion, the van's fuel flap low behind the driver's door.
+
+**Last touches:** every mark on the ships, fittings and terminals is now cut into its surface (`ship_kit.inlay`, `tests/test_ship_marks.py`); a lip closes the slot under the triangle's cargo lid.
 - **At rest:** seat belts hang at the pillar or lie on the cushion (no buckled pose); the spare is in the sedans' boot side, under the pickup's bed and on the van's wheel box; the motorcycle's side stand is folded.
 - **Not checked:** Unity, Godot or Unreal; the vehicles' moving parts clicked one by one in the site's viewer.
 
@@ -481,15 +483,12 @@ All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the
 - Not done: nothing was tried in a game engine; the old batch briefs in `docs/assets/briefs/` were not rewritten; `.claude/skills/blender-assets` still names `sports.py`.
 
 ## Report links in the viewer (2026-12-21, branch `site/report-links`)
-Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. Not checked: the forms as GitHub fills them (nothing was opened or submitted).
+Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. The owner opened a prefilled problem form on GitHub and its title and model were filled in; the other two forms were not opened there.
 
 ## Food: second review (2026-12-21)
 - **Gone off is a shape.** The shared `condition()` shrivels, wrinkles, bends and caves in everything that is not a dish, lets small pieces ride on the surface under them, dulls most faces and lays flat ragged mould. The hot dog has its own split bun and shrivelled grey-green sausage; the donut keeps its shape on top so its toppings still sit on it.
 - **Spots are cut into the skin** (`Food.spot`): banana, pear, potato eyes and patches, strawberry seeds.
 - Jars and bottles already held their contents; the glass is checked with see-through renders.
-
-
-Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. The owner opened a prefilled problem form on GitHub and its title and model were filled in; the other two forms were not opened there.
 
 ## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
 `.viewer.max` sets a `display`, which beat `.viewer[hidden]`: Back closed an expanded model but left it on screen, and Esc then did nothing. Back and Esc now shrink an expanded viewer first and close a normal one (on a narrow screen, where both fill the page, they close at once); the home link and the browser's back button close it from either size.

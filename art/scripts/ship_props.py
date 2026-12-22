@@ -76,8 +76,8 @@ def lockers(name="GV_ShipLockers_01"):
     p.box(METAL, (0, 0.02, 0.06), (2.1, 0.5, 0.12))
     for k in range(3):
         fit_.locker(p, ((k - 1) * 0.68, 0.0, 0.12), DARK, lit=CYAN if k != 1 else AMBER)
-        x, face = (k - 1) * 0.68, lambda z: -0.25 * (1 - 0.04 * (z - 0.12) / 1.9) - 0.0008        # the locker's tapered front
-        p.poly(GREY, [(x + u, face(z), z) for u, z in ((-0.22, 0.55), (0.22, 0.55), (0.22, 1.45), (-0.22, 1.45))], facing=(0, -1, 0))
+        front = -0.25 * (1 - 0.04 * (1.0 - 0.12) / 1.9)                                 # the locker's tapered front, half way up the panel
+        ship_kit.inlay(p, DARK, GREY, ((k - 1) * 0.68, front, 1.0), (0.44, 0.002, 0.9))
     p.box(METAL, (0, 0.05, 2.06), (2.16, 0.56, 0.08))
     return p
 
@@ -105,8 +105,8 @@ def jars(name="GV_ShipJars_01"):
     """A counter with three domed specimen jars."""
     p = made(name, (-1.02, -0.341, 0, 1.02, 0.33, 1.8))
     p.box(METAL, (0, 0.02, 0.4), (1.96, 0.56, 0.8))
-    p.box(DARK, (0, -0.2588, 0.4), (1.8, 0.004, 0.5))
-    p.box(CYAN, (0, -0.2588, 0.7), (1.8, 0.004, 0.04))
+    ship_kit.inlay(p, METAL, DARK, (0, -0.26, 0.4), (1.8, 0.002, 0.5))
+    ship_kit.inlay(p, METAL, CYAN, (0, -0.26, 0.7), (1.8, 0.002, 0.04))
     for k, (colour, tall) in enumerate(((ACID, 0.95), (VIOLET, 0.8), (ACID, 0.7))):
         x = (k - 1) * 0.66
         p.cyl(DARK, (x, 0, 0.85), 0.27, 0.1, n=8)
@@ -124,7 +124,7 @@ def cable_run(name="GV_ShipConduit_01"):
         for z in (0.3, 0.9, 1.5, 2.1, 2.6):
             p.cyl(DARK, (x, 0.0, z), r * 1.14, 0.09, n=8)
     p.box(DARK, (0.34, -0.1, 1.25), (0.42, 0.16, 0.36))
-    p.box(AMBER, (0.34, -0.1788, 1.3), (0.26, 0.004, 0.06))
+    ship_kit.inlay(p, DARK, AMBER, (0.34, -0.18, 1.3), (0.26, 0.002, 0.06))
     for z in (1.05, 1.75):
         chain(p, RUST, [(-0.42, -0.14, z + 0.2), (-0.1, -0.14, z), (0.34, -0.12, z + 0.25)], 0.04)
     return p
@@ -152,9 +152,9 @@ def couch(name="GV_ShipCouch_01"):
     p = made(name, (-1.02, -0.4, 0, 0.95, 0.7, 1.8))
     fit_.table(p, (0.0, 0.0, 0.0), top=GREY, frame=DARK, yaw=90.0)
     backplate(p, 1.9, 0.62, 1.8, DARK)
-    p.box(CYAN, (0.3, 0.5812, 1.35), (0.6, 0.004, 0.3))
+    ship_kit.inlay(p, DARK, CYAN, (0.3, 0.58, 1.35), (0.6, 0.002, 0.3))
     for k in range(5):
-        p.box(ACID, (0.1 + 0.1 * k, 0.5804, 1.3 + 0.06 * (k % 3)), (0.07, 0.004, 0.02))
+        ship_kit.inlay(p, CYAN, ACID, (0.1 + 0.1 * k, 0.58, 1.3 + 0.06 * (k % 3)), (0.07, 0.002, 0.02))
     return p
 
 
@@ -240,16 +240,27 @@ def navscreen(name="GV_ShipNavScreen_01"):
     return p
 
 
+def sweep_screen(p, z, radius):
+    """A round screen on a dish: its two range rings and the sweep are cut into its face."""
+    def corner(r, k):
+        return polar(r, 36 * k)
+    marks = [(ACID, [corner(r, k), corner(r + 0.012, k), corner(r + 0.012, k + 1), corner(r, k + 1)]) for r in (0.12, 0.22) for k in range(10)]
+    marks.append((ACID, fit_.stroke((0.0, 0.0), (0.2, -0.14), 0.02)))
+    face = [corner(radius, k) for k in range(10)]
+    for k in range(10):
+        a, b = face[k], face[(k + 1) % 10]
+        p.poly("screen", [(*a, z - 0.012), (*b, z - 0.012), (*b, z), (*a, z)], away_from=(0, 0, z - 0.006))
+    for colour, piece_ in fit_.split_shapes(face, "screen", marks):
+        p.poly(colour, [(x, y, z) for x, y in piece_], facing=(0, 0, 1))
+
+
 def radar_post(name="GV_ShipRadarPost_01"):
     """A post carrying a tilted dish over a round sweep screen."""
     p = made(name, (-0.388, -0.388, 0, 0.388, 0.388, 1.735))
     put(p, round_solid([(0.0, 0.39), (0.08, 0.36), (0.16, 0.1)], 8), DARK)
     p.cyl(METAL, (0, 0, 0.6), 0.08, 0.9, n=6)
     put(p, round_solid([(0.98, 0.14), (1.08, 0.32), (1.14, 0.32)], 10), DARK)
-    p.cyl("screen", (0, 0, 1.145), 0.27, 0.012, n=10)
-    chain(p, ACID, [(0, 0, 1.1492), (0.2, -0.14, 1.1492)], 0.02, 0.0052)                # the sweep lies on the glass
-    for r in (0.12, 0.22):
-        ring(p, ACID, (0, 0, 1.1478), r, r + 0.012, 0.004, n=10)
+    sweep_screen(p, 1.151, 0.27)
     rod(p, METAL, (0, 0.2, 1.1), (0, 0.24, 1.5), 0.05)
     put(p, turned_solid([(-0.05, 0.06), (0.04, 0.24), (0.07, 0.26)], (0, 0.14, 1.52), n=10, axis="y"), GREY)
     rod(p, METAL, (0, 0.14, 1.52), (0, 0.0, 1.62), 0.03)
@@ -308,9 +319,9 @@ def mess(name="GV_ShipMess_01"):
         p.cyl("porcelain", (sx * 0.4, 0.1, 0.77), 0.11, 0.02, n=8)
         p.box("food_orange" if sx < 0 else "meat_red", (sx * 0.4, 0.1, 0.795), (0.09, 0.07, 0.03))
     p.cyl("copper", (0.0, 0.14, 0.82), 0.05, 0.12, n=6)
-    p.box(METAL, (0, 0.317, 1.0), (0.1, 0.06, 0.5))
+    p.box(METAL, (0, 0.31, 1.0), (0.1, 0.06, 0.5))
     p.box(DARK, (0, 0.29, 1.2), (0.9, 0.12, 0.3))
-    p.box(AMBER, (0, 0.2312, 1.2), (0.5, 0.004, 0.04))
+    ship_kit.inlay(p, DARK, AMBER, (0, 0.23, 1.2), (0.5, 0.002, 0.04))
     return fit_.done(p)
 
 

@@ -2,13 +2,15 @@
 (SHIP_LIST "parts", "tools", "debris"). Each one is drawn and then fitted to the box the model has always filled: same size, origin and back face.
 """
 
+import math
 from math import cos, radians, sin
 
 import bmesh
 
 import props_lib
 import ship_engines as eng
-from ship_kit import (ACID, AMBER, BLACK, CYAN, DARK, GREY, METAL, VIOLET, YELLOW, chain, circle, dome, fit, piece, polar, put, ring,
+from ship_fittings import split_shapes
+from ship_kit import (ACID, AMBER, BLACK, CYAN, DARK, GREY, METAL, VIOLET, YELLOW, chain, circle, dome, fit, inlay, piece, polar, put, ring,
                       round_solid, solid, turned_solid, yz_prism)
 
 Prop = props_lib.Prop
@@ -106,7 +108,7 @@ def fuel_canister():
     put(p, round_solid([(0.0, 0.09), (0.05, 0.125), (0.41, 0.125), (0.47, 0.06)], 10), GREY)
     for z in (0.09, 0.37):
         ring(p, METAL, (0, 0, z), 0.12, 0.145, 0.03, n=10)
-    p.box(ACID, (0, -0.1177, 0.23), (0.04, 0.004, 0.2))
+    inlay(p, GREY, ACID, (0, -0.1189, 0.23), (0.04, 0.002, 0.2))
     p.cyl(METAL, (0, 0, 0.49), 0.035, 0.05, n=6)
     p.box(YELLOW, (0, 0, 0.523), (0.11, 0.03, 0.02))
     return p
@@ -138,7 +140,7 @@ def comms_array():
     p.box(AMBER, (0, -0.27, 0.58), (0.04, 0.03, 0.04))
     for x, top in ((-0.12, 0.9), (0.1, 0.8)):
         chain(p, METAL, [(0, 0.02, 0.62), (x, 0.08, 0.68), (x, 0.08, top)], 0.018)
-    p.box(CYAN, (0, 0.02, 0.69), (0.054, 0.054, 0.03))
+    p.box(CYAN, (0, 0.02, 0.69), (0.064, 0.064, 0.03))
     return p
 
 
@@ -150,7 +152,7 @@ def black_box():
     put(p, solid([[(x, y, z) for y, z in body] for x in (-0.15, -0.11, -0.07, 0.07, 0.11, 0.15)]), lambda c, n: BLACK if 0.07 < abs(c.x) < 0.11 else YELLOW)
     for x in (-0.16, 0.16):
         chain(p, METAL, [(x * 0.94, -0.05, 0.08), (x, -0.05, 0.12), (x, 0.05, 0.12), (x * 0.94, 0.05, 0.08)], 0.02)
-    p.box(METAL, (0, -0.1088, 0.1), (0.1, 0.004, 0.08))
+    inlay(p, YELLOW, METAL, (0, -0.11, 0.1), (0.1, 0.002, 0.08))
     p.cyl(AMBER, (0, 0, 0.22), 0.028, 0.04, n=6)
     return p
 
@@ -198,7 +200,8 @@ def console_module():
     def slope(y, proud):
         """A point on the sloped face, `proud` m out from it."""
         return (y - 0.6459 * proud, 0.28 + (y + 0.2) * 0.22 / 0.26 + 0.7634 * proud)
-    put(p, yz_prism([slope(-0.035, -0.003), slope(0.04, -0.003), slope(0.04, 0.0008), slope(-0.035, 0.0008)], -0.22, 0.22), CYAN)
+    y, z = slope(0.0025, 0.0)
+    inlay(p, GREY, CYAN, (0, y, z), (0.44, 0.098, 0.002), rot=(math.degrees(math.atan2(0.22, 0.26)), 0, 0))
     for row, (y, z) in enumerate(((-0.15, 0.335), (-0.09, 0.385))):
         for k in range(5):
             p.box((AMBER, DARK, ACID)[(k + row) % 3], (-0.18 + 0.09 * k, y, z), (0.05, 0.04, 0.025), rot=(40, 0, 0))
@@ -221,7 +224,7 @@ def beacon():
         p.box(GREY, (x, y, 1.15), (0.018, 0.018, 0.15))
     p.cyl(GREY, (0, 0, 1.25), 0.11, 0.05, n=8, top_radius=0.04)
     p.cyl(GREY, (0, 0, 1.29), 0.015, 0.03, n=5)
-    ring(p, CYAN, (0, 0, 0.7), 0.045, 0.062, 0.04, n=6)
+    ring(p, CYAN, (0, 0, 0.7), 0.028, 0.062, 0.04, n=6)
     return p
 
 
@@ -260,7 +263,7 @@ def containment_pod():
         ring(p, CYAN, (0, 0, z), 0.2, 0.245, 0.006, n=10)
     specimen(p, 0.3, 0.45)
     dome(p, [circle(0.25, z, 10) for z in (0.216, 0.984)])              # its edges sunk in base and head
-    p.box(AMBER, (0, -0.3079, 0.09), (0.12, 0.004, 0.05))
+    inlay(p, GREY, AMBER, (0, -0.309, 0.09), (0.12, 0.002, 0.05))
     return p
 
 
@@ -284,9 +287,9 @@ def repair_tool():
 def scanner():
     """A handheld reader with a screen and two sensor prongs."""
     p = made("SH_Scanner_01", (-0.07, -0.024, 0, 0.07, 0.02, 0.28))
-    put(p, yz_prism([(-0.02, 0.0), (0.02, 0.0), (0.02, 0.09), (-0.02, 0.09)], -0.032, 0.032), METAL)
+    put(p, yz_prism([(-0.02, 0.0), (0.02, 0.0), (0.02, 0.08), (-0.02, 0.08)], -0.032, 0.032), METAL)
     p.box(GREY, (0, 0, 0.15), (0.14, 0.038, 0.14))
-    p.box(CYAN, (0, -0.0178, 0.165), (0.1, 0.004, 0.075))
+    inlay(p, GREY, CYAN, (0, -0.019, 0.165), (0.1, 0.002, 0.075))
     for k, colour in enumerate((AMBER, ACID, DARK)):
         p.box(colour, (-0.03 + 0.03 * k, -0.021, 0.105), (0.018, 0.006, 0.018))
     for x in (-0.045, 0.045):
@@ -302,8 +305,8 @@ def translator():
     p = made("SH_Translator_01", (-0.065, -0.056, 0, 0.065, 0.056, 0.2))
     put(p, round_solid([(0.0, 0.045), (0.03, 0.065), (0.12, 0.065), (0.155, 0.04)], 8, 22.5), VIOLET)
     for z in (0.05, 0.072, 0.094):
-        p.box(METAL, (0, -0.058, z), (0.06, 0.008, 0.01))
-    p.cyl(CYAN, (0, -0.058, 0.122), 0.016, 0.008, n=8, axis="y")
+        inlay(p, VIOLET, METAL, (0, -0.065 * cos(radians(22.5)), z), (0.044, 0.002, 0.01))             # the grille is colour in the shell
+    p.cyl(CYAN, (0, -0.06, 0.112), 0.012, 0.012, n=8, axis="y")
     rod(p, METAL, (0.02, 0.01, 0.15), (0.03, 0.02, 0.2), 0.012)
     p.cyl(AMBER, (-0.02, 0.0, 0.162), 0.012, 0.014, n=6)
     return p
@@ -365,9 +368,13 @@ def scorched_ground():
     p = made("SH_ScorchedGround_01", (-1.513, -1.513, 0, 1.513, 1.513, 0.017))
     reach = (1.5, 0.85, 1.25, 0.8, 1.45, 0.95, 1.15, 0.75, 1.5, 0.9, 1.3, 0.8, 1.4, 0.95, 1.1, 0.85)
     star = [polar(r, k * 22.5) for k, r in enumerate(reach)]
-    put(p, solid([[(x, y, 0.0) for x, y in star], [(x, y, 0.006) for x, y in star]]), DARK)
-    put(p, round_solid([(0.004, 0.72), (0.0068, 0.66)], 9), BLACK)
+    p.poly(DARK, [(x, y, 0.0) for x, y in star], facing=(0, 0, -1))
+    heart = [polar(0.69, k * 40) for k in range(9)]
+    for a, b in zip(star, star[1:] + star[:1]):
+        p.poly(DARK, [(*a, 0.0), (*b, 0.0), (*b, 0.006), (*a, 0.006)], away_from=(0, 0, 0.003))
+        for colour, piece_ in split_shapes([(0.0, 0.0), a, b], DARK, [(BLACK, heart)]):          # the darker heart is colour in the ground
+            p.poly(colour, [(x, y, 0.006) for x, y in piece_], facing=(0, 0, 1))
     for k in range(6):
         x, y = polar(0.35 + 0.13 * (k % 3), k * 61)
-        p.box(AMBER, (x, y, 0.0095), (0.07, 0.04, 0.006), rot=(0, 0, k * 40))
+        p.box(AMBER, (x, y, 0.009), (0.07, 0.04, 0.006), rot=(0, 0, k * 40))
     return p

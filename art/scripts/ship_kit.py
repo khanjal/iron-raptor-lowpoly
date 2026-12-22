@@ -9,7 +9,7 @@ from math import cos, radians, sin
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 import common
 import props_lib
@@ -124,6 +124,46 @@ def put(p, bm, colour, cutters=(), gate=0.0):
             if new.normal.dot(f.normal) < 0:
                 new.normal_flip()
     bm.free()
+
+
+def inlay(p, base, mark, centre, size, rot=(0, 0, 0)):
+    """A flat mark as colour in the surface: the faces of `base` under the box (centre, size, rot: as for p.box, thin along the face's normal) are
+    cut along the box's outline and what lies inside takes the colour `mark`. Nothing is added, so nothing stands proud.
+    (A tenth of a mark may be missing where an earlier one crosses it.)"""
+    frame = Matrix.Translation(centre) @ Euler([radians(a) for a in rot], "XYZ").to_matrix().to_4x4()
+    thin = min(range(3), key=lambda k: size[k])
+    across = [k for k in range(3) if k != thin]
+    bm, back = p._bm(base), frame.inverted()
+    for k in across:
+        for side in (-1, 1):
+            at, way = Vector((0, 0, 0)), Vector((0, 0, 0))
+            at[k], way[k] = side * size[k] / 2, 1.0
+            found = faces_under(bm, back, size, thin)
+            geom = list({v for f in found for v in f.verts}) + list({e for f in found for e in f.edges}) + found
+            bmesh.ops.bisect_plane(bm, geom=geom, plane_co=frame @ at, plane_no=frame.to_3x3() @ way)
+    inside = [f for f in faces_under(bm, back, size, thin) if all(abs((back @ f.calc_center_median())[k]) < size[k] / 2 for k in across)]
+    covered = sum(f.calc_area() for f in inside)
+    if covered < 0.9 * size[across[0]] * size[across[1]]:
+        raise ValueError(f"inlay {mark} on {base} at {tuple(centre)}: only {covered:.5f} m2 of it lies on the surface")
+    dst = p._bm(mark)
+    for f in inside:
+        dst.faces.new([dst.verts.new(v.co) for v in f.verts]).normal_update()
+    bmesh.ops.delete(bm, geom=inside, context="FACES")
+
+
+def faces_under(bm, back, size, thin):
+    """The faces of bm that lie along a box of `size` (back: the model into the box's frame), where its outline can reach them."""
+    bm.normal_update()
+    across = [k for k in range(3) if k != thin]
+    found = []
+    for f in bm.faces:
+        pts = [back @ v.co for v in f.verts]
+        normal = back.to_3x3() @ f.normal
+        if abs(normal[thin]) < 0.99 or abs(normal.dot(pts[0]) / normal[thin]) > 0.006:
+            continue
+        if all(min(q[k] for q in pts) < size[k] / 2 - 1e-5 and max(q[k] for q in pts) > 1e-5 - size[k] / 2 for k in across):
+            found.append(f)
+    return found
 
 
 def face(p, colour, pts, out):
@@ -338,6 +378,9 @@ class At:
 
     def box(self, colour, centre, size, tilt=(0.0, 0.0), taper=1.0):
         self.p.box(colour, self.v(centre), size, rot=(tilt[0], tilt[1], self.yaw), taper=taper)
+
+    def inlay(self, base, mark, centre, size, tilt=(0.0, 0.0)):
+        inlay(self.p, base, mark, self.v(centre), size, rot=(tilt[0], tilt[1], self.yaw))
 
     def rod(self, colour, a, b, width, height=None):
         props_lib.rod(self.p, colour, self.v(a), self.v(b), width, height)

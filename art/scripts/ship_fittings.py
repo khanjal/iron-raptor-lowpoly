@@ -29,11 +29,11 @@ def controls(p, where, frame=METAL, glow=CYAN, yaw=180.0):
     a = At(p, *where, yaw=yaw)
     a.box(frame, (0, -0.76, 0.38), (0.34, 0.08, 0.76))
     a.box(DARK, (0, -0.76, 0.86), (0.86, 0.12, 0.2))
-    a.box(glow, (0, -0.7012, 0.88), (0.6, 0.004, 0.08))                                 # print: 0.8 mm proud, its edges sunk
+    a.inlay(DARK, glow, (0, -0.7, 0.88), (0.6, 0.002, 0.08))                            # the print is colour in the screen
     for sx in (-1, 1):
         a.box(frame, (sx * 0.5, -0.24, 0.32), (0.1, 0.12, 0.64))
         a.rod(frame, (sx * 0.5, -0.27, 0.6), (sx * 0.36, -0.27, 0.6), 0.05)
-        a.cyl(AMBER, (sx * 0.36, -0.27, 0.66), 0.025, 0.11, n=6)
+        a.cyl(AMBER, (sx * 0.36, -0.27, 0.66), 0.04, 0.11, n=6)
         a.box(frame, (sx * 0.11, -0.66, 0.06), (0.11, 0.08, 0.12))
 
 
@@ -358,7 +358,8 @@ def rack(p, where, width=0.9, height=1.6, frame=METAL, yaw=0.0):
 def locker(p, where, colour, yaw=0.0, lit=CYAN, height=1.9):
     a = At(p, *where, yaw=yaw)
     a.box(colour, (0, 0, height / 2), (0.6, 0.5, height), taper=0.96)
-    a.box(lit, (0, -0.241, height * 0.78), (0.3, 0.004, 0.05))
+    front = -0.25 * (1 - 0.04 * 0.78)                                                   # the tapered front, at the slit's height
+    a.inlay(colour, lit, (0, front, height * 0.78), (0.3, 0.002, 0.05))
     a.box(METAL, (0.2, -0.265, height * 0.5), (0.05, 0.04, 0.3))
 
 

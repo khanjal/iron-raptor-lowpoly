@@ -28171,7 +28171,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 164,
+   "triangles": 203,
    "size": [
     3.026,
     0.017,
@@ -28337,7 +28337,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 152,
+   "triangles": 156,
    "size": [
     0.14,
     0.28,
@@ -28417,7 +28417,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 148,
    "size": [
     0.13,
     0.2,
@@ -35833,7 +35833,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 588,
+   "triangles": 592,
    "size": [
     1.3,
     2.8,
@@ -35925,7 +35925,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 192,
+   "triangles": 196,
    "size": [
     1.97,
     1.8,
@@ -36077,7 +36077,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 332,
+   "triangles": 336,
    "size": [
     1.46,
     1.63,
@@ -36221,7 +36221,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 138,
+   "triangles": 216,
    "size": [
     2.16,
     2.1,
@@ -36266,7 +36266,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 324,
+   "triangles": 328,
    "size": [
     1.6,
     1.35,
@@ -36403,7 +36403,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 444,
+   "triangles": 896,
    "size": [
     0.776,
     1.735,
@@ -36426,14 +36426,14 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Radar face",
-     "swatch": 61,
-     "hex": "#1E2A33"
-    },
-    {
      "part": "Dish",
      "swatch": 43,
      "hex": "#A9B5A4"
+    },
+    {
+     "part": "Radar face",
+     "swatch": 61,
+     "hex": "#1E2A33"
     }
    ]
   },
@@ -36499,7 +36499,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 730,
+   "triangles": 807,
    "size": [
     1.31,
     1.081,
@@ -36546,7 +36546,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 518,
+   "triangles": 494,
    "size": [
     1.31,
     1.081,
@@ -36648,7 +36648,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4515,
+   "triangles": 4523,
    "size": [
     7.128,
     3.626,
@@ -36729,7 +36729,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1064,
+   "triangles": 1068,
    "size": [
     6.76,
     2.05,
@@ -36796,7 +36796,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3462,
+   "triangles": 3430,
    "size": [
     5.6,
     4.47,
@@ -36882,7 +36882,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5223,
+   "triangles": 5239,
    "size": [
     13.597,
     7.12,
@@ -36968,7 +36968,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 830,
+   "triangles": 834,
    "size": [
     5.82,
     1.811,
@@ -37034,7 +37034,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3763,
+   "triangles": 3771,
    "size": [
     8.46,
     2.95,
@@ -37120,7 +37120,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4783,
+   "triangles": 4839,
    "size": [
     16.0,
     13.41,
@@ -37263,7 +37263,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1432,
+   "triangles": 1436,
    "size": [
     2.407,
     2.775,
@@ -37339,7 +37339,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5232,
+   "triangles": 5284,
    "size": [
     15.68,
     8.99,
@@ -37486,7 +37486,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3380,
+   "triangles": 3388,
    "size": [
     9.7,
     5.024,
@@ -37567,7 +37567,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9640,
+   "triangles": 9720,
    "size": [
     81.0,
     34.0,
@@ -37700,7 +37700,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1816,
+   "triangles": 1820,
    "size": [
     9.161,
     5.0,
@@ -37767,7 +37767,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2308,
+   "triangles": 2324,
    "size": [
     10.44,
     1.881,
