@@ -15,6 +15,10 @@ Rules for all: face -Y, origin on the floor, metres; palette names only; about 1
 | Phase Entity | 1.6-1.95 across or high, floats 0.35-1.1 up | broken into shifted slices | solid on one side, see-through and fading on the other, lit eyes | Hover, Dash | 01 upright figure; 02 long ray of winged slices with a front eye; 03 hooked crescent |
 | Mimic | 1.6-1.9 high | clay | copies others, turns into objects for a while | Walk, Run | drawn separately, not in this set |
 
+## Playable aliens
+
+What a race the game plays as needs, drawn first for `GA_Insectoid_01` (the pattern for the others): its own clips Idle, Walk, Run and Carry, and Scuttle (a quick low hurry, about 4.7 m/s), Sprint (about 9.15 m/s), Crouch (idle, head top near 1.28 m here, 1.05 m at the game's scale of 0.82) and CrouchWalk (2.2 m/s); the speed of every moving clip on its manifest entry (`gaits`, from `art/data/gaits.json`), planted feet sliding under 1 cm at that speed and nothing under the floor; and two hand points, bones `HandSlot_L` and `HandSlot_R` on the forearms, last in the skin's bone list (`tools/glb_bones.py`), with no weights, +Z forward and +Y up at rest.
+
 ## Main parts (01 of each; variants change them as above)
 
 | Race | Part | Size (m) | Centre or ends | Attaches to |
