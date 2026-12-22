@@ -328,7 +328,7 @@ def ragged(radius, rng, depth=0.16):
 
 def stitched(shell, inner, outer, colour):
     """Triangles between two closed rings of (angle, vertex), both starting near angle 0; `colour(a, b, c)` paints each."""
-    a, b = len(inner), len(outer)
+    a, b = max(1, len(inner)), max(1, len(outer))
     i = j = 0
 
     def turn(ring, k):
