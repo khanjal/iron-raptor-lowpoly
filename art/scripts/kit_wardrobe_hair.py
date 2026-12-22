@@ -1,8 +1,31 @@
 """Hair and beards: cut from the head, and cut again under a hat by head_cover (see kit_pieces)."""
 
+import math
+
+from mathutils import Vector
+
 from fresh_mesh import blend, ellipse
 from fresh_people import HEAD, X, Y
 from kit_pieces import LAYERS, NO_HAT, Piece, head_cover, piece
+
+
+def crown(c, chin, y0):
+    """The faces of the skull that a full head of hair grows from: the top, the back and the sides behind the ears, never the temple beside the eye."""
+    z = c.z - chin
+    return z > .200 or (z > .185 and abs(c.x) > .055) or (c.y > y0 - .005 and z > .105) or (c.y > y0 + .030 and z > .050)
+
+
+def sideburns(f, head, colour):
+    """A narrow wedge lying flat on each temple in front of the ear, tapering away by the middle of the ear."""
+    if head["hat"] < .200:
+        return
+    chin, y0 = head["chin"], head["y"]
+    for sgn in (1, -1):
+        points = []
+        for y, z in ((-.040, .192), (.006, .192), (.002, .146), (-.010, .146)):
+            x = head["hit_side"](sgn, y + y0, chin + z)
+            points.append(Vector((x + sgn * .007, y + y0, chin + z)))
+        f.s.plate(points, (-sgn * .012, 0, 0), colour, HEAD)
 
 
 @piece
@@ -11,6 +34,7 @@ def short_hair(colour="dark_brown"):
     def draw(f, head):
         chin, y0 = head["chin"], head["y"]
         head_cover(f, head, lambda c: (c.y > y0 + .030 and c.z - chin > .085) or c.z - chin > .250, colour, .014)
+        sideburns(f, head, colour)
 
     return Piece(draw, (), ("hair",), LAYERS["worn"])
 
@@ -21,12 +45,8 @@ def braid_hair(colour="hair_blond", tie="wood_dark"):
     def draw(f, head):
         chin, y0 = head["chin"], head["y"]
 
-        def chosen(c):
-            z = c.z - chin
-            # the fringe is the skull's own front, lower on one side
-            return z > .200 or (z > .185 and abs(c.x) > .055) or (c.y > y0 - .060 and z > .100) or (c.y > y0 + .030 and z > .050)
-
-        head_cover(f, head, chosen, colour, .019)
+        head_cover(f, head, lambda c: crown(c, chin, y0), colour, .019)
+        sideburns(f, head, colour)
         stops = [(1.45, "spine_03"), (1.60, HEAD)]
         path = [(.094, .150, .046), (.130, .082, .062), (.152, .010, .048), (.158, -.050, .056), (.162, -.110, .040), (.162, -.165, .050),
                 (.160, -.215, .022), (.158, -.262, .040), (.156, -.305, .006)]
@@ -47,17 +67,17 @@ def mop_hair(colour="hair_blond"):
         chin, y0 = head["chin"], head["y"]
 
         def chosen(c):
-            z = c.z - chin
-            return z > .200 or (z > .185 and abs(c.x) > .055) or (c.y > y0 - .060 and z > .105) or (c.y > y0 + .030 and z > .050)
+            return crown(c, chin, y0)
 
+        sideburns(f, head, colour)
         # a parting: the two sides of it lie at different heights
-        head_cover(f, head, lambda c: chosen(c) and c.x < .025, colour, .036)
-        head_cover(f, head, lambda c: chosen(c) and c.x >= .025, colour, .016)
+        head_cover(f, head, lambda c: chosen(c) and c.x < .025, colour, .030)
+        head_cover(f, head, lambda c: chosen(c) and c.x >= .025, colour, .022)
         if head["hat"] < NO_HAT:
             return
         # broken edges: locks over the forehead and round the nape, no two alike
-        for x, drop, y in ((-.064, .066, -.140), (-.030, .080, -.150), (.004, .046, -.150), (.068, .062, -.134)):
-            lock = ((x - .022, y + .008, .236), (x + .024, y + .006, .232), (x - .006, y - .008, .236 - drop))
+        for x, drop, y in ((-.064, .052, -.108), (-.030, .062, -.114), (.004, .038, -.114), (.068, .048, -.104)):
+            lock = ((x - .022, y + .006, .236), (x + .024, y + .006, .232), (x - .006, y - .008, .236 - drop))
             f.s.plate([(px, py + y0, chin + pz) for px, py, pz in lock], (0, .022, 0), colour, HEAD)
         for x, drop, y in ((-.070, .050, .086), (-.020, .066, .108), (.042, .044, .104)):
             lock = ((x - .026, y, .070), (x + .026, y, .070), (x + .006, y + .006, .070 - drop))
@@ -104,18 +124,13 @@ def hang(f, head, colour, rows):
     f.s.loft(rings, colour, lambda p, _i: blend(p.z, stops))
 
 
-def crown(c, chin, y0):
-    """The faces of the skull that a full head of hair grows from."""
-    z = c.z - chin
-    return z > .200 or (z > .185 and abs(c.x) > .055) or (c.y > y0 - .050 and z > .105) or (c.y > y0 + .030 and z > .050)
-
-
 @piece
 def buzz_cut(colour="hair_black"):
     """Clipped to the skull."""
     def draw(f, head):
         chin, y0 = head["chin"], head["y"]
         head_cover(f, head, lambda c: crown(c, chin, y0), colour, .006)
+        sideburns(f, head, colour)
 
     return Piece(draw, (), ("hair",), LAYERS["worn"])
 
@@ -127,20 +142,31 @@ def long_hair(colour="hair_blond"):
         chin, y0 = head["chin"], head["y"]
         head_cover(f, head, lambda c: crown(c, chin, y0), colour, .022)
         hang(f, head, colour, ((.150, .095, .100), (.060, .100, .110), (-.040, .108, .110), (-.140, .100, .120), (-.200, .060, .125)))
+        sideburns(f, head, colour)
 
     return Piece(draw, (), ("hair",), LAYERS["worn"])
+
+
+def curtain(f, head, colour, rows):
+    """Hair falling round the back and sides of the head in one thick sheet: rows of (height above the chin, half width, depth behind)."""
+    chin, y0, w = head["chin"], head["y"], head["size"][0]
+    around = [math.radians(a) for a in range(-8, 189, 28)]
+    rings = []
+    for z, wide, deep in rows:
+        outer = [Vector((wide * w * math.cos(a), y0 + .018 + deep * math.sin(a), chin + z)) for a in around]
+        inner = [Vector(((wide - .022) * w * math.cos(a), y0 + .018 + (deep - .022) * math.sin(a), chin + z)) for a in reversed(around)]
+        rings.append(outer + inner)
+    f.s.loft(rings, colour, HEAD)
 
 
 @piece
 def bob(colour="dark_brown"):
     """Cut level with the chin."""
     def draw(f, head):
-        chin, y0, w = head["chin"], head["y"], head["size"][0]
+        chin, y0 = head["chin"], head["y"]
         head_cover(f, head, lambda c: crown(c, chin, y0), colour, .022)
-        hang(f, head, colour, ((.160, .100, .096), (.080, .116, .088), (.010, .112, .084), (-.012, .080, .084)))
-        for sgn in (1, -1):
-            side = ((.098, -.030, .165), (.118, .050, .165), (.120, .070, .010), (.092, -.020, .014))
-            f.s.plate([(sgn * x * w, y + y0, chin + z) for x, y, z in side], (sgn * .020, 0, 0), colour, HEAD)
+        curtain(f, head, colour, ((.190, .124, .116), (.100, .132, .118), (.016, .128, .108), (-.006, .112, .094)))
+        sideburns(f, head, colour)
 
     return Piece(draw, (), ("hair",), LAYERS["worn"])
 
@@ -154,6 +180,7 @@ def bun(colour="hair_black"):
         z = .170 if head["hat"] < NO_HAT else .235
         knot = [ellipse((0, y + y0, chin + z), r, r, 8, X, (0, 0, 1)) for y, r in ((.100, .040), (.128, .058), (.158, .050), (.176, .022))]
         f.s.loft(knot, colour, HEAD)
+        sideburns(f, head, colour)
 
     return Piece(draw, (), ("hair",), LAYERS["worn"])
 

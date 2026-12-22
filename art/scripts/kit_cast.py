@@ -30,17 +30,17 @@ def suit(colour, shoes, neck=()):
 
 RECIPES = {
     "farmer": person(("GP_Farmer_01", 1.931), {"mouth": None}, ("Farmer", "man"), ("skin_tan", "hair_grey", {"brow": 1.3, "nose": 1.1}),
-                     WEAR["cap"]("cap_red", "straw"), WEAR["short_hair"]("hair_grey"), WEAR["full_beard"]("hair_grey", "wood_dark"),
+                     WEAR["cap"]("cap_red", "straw"), WEAR["short_hair"]("hair_grey"), WEAR["full_beard"]("beard_grey", "dark_brown"),
                      WEAR["work_shirt"]("flannel", "flannel"), WEAR["trousers"]("denim", "leather_brown"), WEAR["boots"]("wood_dark", "rubber")),
     "farmer_spouse": person(("GP_FarmerSpouse_01", 1.690), {}, ("Spouse", "woman"), ("skin_pale", "hair_blond", {"smile": 1.3}),
                             WEAR["braid_hair"]("hair_blond", "leather_brown"), WEAR["dress_top"]("cream", "wood_dark"),
                             WEAR["long_skirt"]("cream", "leather_brown"), WEAR["boots"]("dark_brown", "dark_brown", size=.80)),
     "farmer_kid": person(("GP_FarmerKid_01", 1.382), {}, ("Kid", "kid"), ("skin_pale", "hair_blond", {"smile": 1.5}),
-                         WEAR["mop_hair"]("hair_blond"), WEAR["tee"]("rust", "cream"), WEAR["trousers"]("denim", "denim", "denim"),
+                         WEAR["mop_hair"]("hair_blond"), WEAR["tee"]("rust", "rust"), WEAR["trousers"]("denim", "denim", None),
                          WEAR["boots"]("rubber", "paint_white", top=.22, size=.90)),
     "sheriff": person(("GP_Sheriff_01", 2.064), {}, ("Sheriff", "man", 1.28),
                       ("skin", "hair_black", {"width": 1.07, "brow": 1.6, "tilt": -.002, "eyes": .9, "nose": 1.2, "smile": -.3}),
-                      WEAR["campaign_hat"](), WEAR["short_hair"]("hair_black"), WEAR["moustache"]("hair_black"), *uniform()),
+                      WEAR["campaign_hat"](), WEAR["short_hair"]("hair_black"), WEAR["moustache"]("tash_black"), *uniform()),
     "deputy": person(("GP_Deputy_01", 1.841), {}, ("Deputy", "man", .92),
                      ("skin_dark", "hair_black", {"width": .96, "eyes": 1.1, "smile": 1.5, "apart": 1.04}),
                      WEAR["buzz_cut"]("hair_black"), *uniform()),
@@ -68,7 +68,7 @@ RECIPES = {
 
 # the outfits a person offers on the site, after their own: name -> pieces. Every outfit wears the swatches the person's paint parts name.
 OUTFITS = {
-    "farmer": ("Work", {"Cold day": [WEAR["beanie"]("cap_red", "cap_red"), WEAR["short_hair"]("hair_grey"), WEAR["full_beard"]("hair_grey", "wood_dark"),
+    "farmer": ("Work", {"Cold day": [WEAR["beanie"]("cap_red", "cap_red"), WEAR["short_hair"]("hair_grey"), WEAR["full_beard"]("beard_grey", "dark_brown"),
                                      WEAR["sweater"]("flannel", "flannel"), WEAR["cargo_trousers"]("denim", "dark_brown"),
                                      WEAR["wellingtons"]("wood_dark", "rubber")]}),
     "farmer_kid": ("Play", {"Rainy day": [WEAR["mop_hair"]("hair_blond"), WEAR["hoodie"]("rust", "cream"), WEAR["cargo_trousers"]("denim", "denim"),

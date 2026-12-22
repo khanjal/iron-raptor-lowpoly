@@ -75,21 +75,28 @@ def lip(figure, ring, centre, inset, shift, colour, weights):
     """Turn an open edge inwards: from the ring to a smaller one, a little back into the tube."""
     c, move = Vector(centre), Vector(shift)
     inner = [p + (c - p).normalized() * inset + move for p in ring]
+    start = len(figure.s.faces)
     figure.s.loft([ring, inner], colour, weights, caps=(False, False))
+    figure.s.aim(start, -Vector(shift))
 
 
-def torso_tube(figure, zs, ease, colour, cap_top=False):
-    """A garment's body: rings at the heights zs round the torso. colour: a swatch or fn(z of the band's middle)."""
-    pick = colour if callable(colour) else lambda _z: colour
-    rings = [figure.torso_skin(z, ease) for z in zs]
-    figure.s.loft(rings, lambda band, _s: pick((zs[band] + zs[band + 1]) / 2), figure.torso_weights, caps=(False, cap_top))
+def torso_tube(figure, zs, ease, colour, opening=None):
+    """A garment's body from the one surface of torso and arms; returns it, for its sleeves or armholes (kit_body.Figure.upper)."""
+    return figure.upper(zs, ease, colour, opening)
 
 
-def sleeve(figure, side, sgn, end, ease, colour, puff=0.0):
-    xs = steps([.13, .195, .29, .42, .47, .64], .13, end)
-    rings = [figure.arm_skin(sgn, x, ease + (puff if .17 < x < end - .03 else 0.0)) for x in xs]
-    figure.s.loft(rings, colour, figure.arm_weights(side), caps=(True, False))
-    lip(figure, rings[-1], (sgn * end, .067, 1.441), ease + .004, (-sgn * .02, 0, 0), colour, figure.arm_weights(side))
+def armholes(figure, body, ease, colour):
+    """A sleeveless garment's armholes: an edge turned in from each, down to the skin."""
+    zs, _rows, group = body
+    skin = figure.upper(zs, max(ease - .020, .002), colour, shown=lambda _a, _b: False)
+    for sgn in (1, -1):
+        figure.s.group = group
+        outer, inner = figure.armhole(body, sgn), figure.armhole(skin, sgn)
+        start = len(figure.s.faces)
+        for k in range(len(outer)):
+            t = (k + 1) % len(outer)
+            figure.s.face((outer[k], outer[t], inner[t], inner[k]), colour)
+        figure.s.aim(start, (sgn, 0, 0))
 
 
 def square(x0, x1, z0, z1):

@@ -19,6 +19,7 @@ class Skin:
     def __init__(self):
         self.verts, self.weights, self.faces, self.colours = [], [], [], []
         self.layers, self.layer = [], 0          # which piece each vertex belongs to (0 the skin)
+        self.aims, self.groups, self.group, self.last = {}, [], 0, 0    # which connected surface each face belongs to, for telling its inside from its outside
 
     def vert(self, co, weights):
         self.verts.append(Vector(co))
@@ -29,11 +30,24 @@ class Skin:
     def face(self, indices, colour):
         self.faces.append(list(indices))
         self.colours.append(colour)
+        self.groups.append(self.group)
+
+    def aim(self, start, way):
+        """Say which way the faces from number start on look: for an open strip, whose own shape does not tell its two sides apart."""
+        for i in range(start, len(self.faces)):
+            self.aims[i] = Vector(way)
+
+    def part(self):
+        """Start a surface of its own; returns its number (set self.group to it again to add to it later)."""
+        self.last += 1
+        self.group = self.last
+        return self.group
 
     def loft(self, rings, colour, weights, caps=(True, True)):
         """Join rings of points (all the same count). colour is a swatch name or fn(band, side) -> name; weights is a bone name, a dict, or
         fn(point, ring) -> either."""
         pick = colour if callable(colour) else lambda _b, _s: colour
+        self.part()
         rows = []
         for i, ring in enumerate(rings):
             rows.append([self.vert(p, weights(Vector(p), i) if callable(weights) else weights) for p in ring])
@@ -49,6 +63,7 @@ class Skin:
         return rows
 
     def solid(self, points, faces, colour, weights):
+        self.part()
         ids = [self.vert(p, weights) for p in points]
         for f in faces:
             self.face([ids[i] for i in f], colour)
@@ -79,6 +94,7 @@ class Skin:
                 normals[i] = normals.get(i, Vector()) + n.normalized()
         out = {i: self.vert(self.verts[i] + n.normalized() * thick, weights or self.weights[i]) for i, n in normals.items()}
         edges = {(f[k], f[(k + 1) % len(f)]) for f in sel for k in range(len(f))}
+        self.part()
         for f in sel:
             self.face([out[i] for i in f], colour)
         for a, b in edges:
@@ -102,13 +118,50 @@ class Skin:
 
         return hit
 
+    def inward(self):
+        """The numbers of the faces wound the wrong way round, so that their front faces into the solid. Judged one surface at a time."""
+        surfaces = {}
+        for i, group in enumerate(self.groups):
+            surfaces.setdefault(group, []).append(i)
+        out = set()
+        for numbers in surfaces.values():
+            out |= self._inward_of(numbers)
+        out -= set(self.aims)
+        return out | {i for i, way in self.aims.items() if self._normal(i).dot(way) < 0}
+
+    def _normal(self, i):
+        """The way face i looks as it is wound."""
+        points = [self.verts[v] for v in self.faces[i]]
+        return sum((a.cross(b) for a, b in zip(points, points[1:] + points[:1])), Vector())
+
+    def _inward_of(self, numbers):
+        bm = bmesh.new()
+        verts, made = {}, {}
+        for i in numbers:
+            face = self.faces[i]
+            corners = [verts.get(v) or verts.setdefault(v, bm.verts.new(self.verts[v])) for v in face]
+            if len(set(face)) == len(face) and bm.faces.get(corners) is None:
+                made[i] = bm.faces.new(corners)
+        bm.normal_update()
+        before = {i: face.normal.copy() for i, face in made.items()}
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.normal_update()
+        out = {i for i, face in made.items() if face.normal.dot(before[i]) < 0}
+        # an open surface (a bowl, a tube) can come out consistent but turned in: on the whole its faces must look away from its middle
+        middle = sum((v.co for v in bm.verts), Vector()) / max(len(bm.verts), 1)
+        if sum(face.calc_area() * face.normal.dot(face.calc_center_median() - middle) for face in bm.faces) < 0:
+            out = set(made) - out
+        bm.free()
+        return out
+
     def make(self, name, coll, hidden=()):
         """The mesh object, flat shaded, normals out, painted from the palette and grouped by bone. hidden: face numbers to leave out."""
         me = bpy.data.meshes.new(name)
         shown = [i for i in range(len(self.faces)) if i not in set(hidden)]
         used = sorted({v for i in shown for v in self.faces[i]})
         new = {old: at for at, old in enumerate(used)}
-        me.from_pydata([self.verts[v][:] for v in used], [], [[new[v] for v in self.faces[i]] for i in shown])
+        turned = self.inward()                   # judged on every face: a lone patch left by hiding its neighbours says nothing about its own side
+        me.from_pydata([self.verts[v][:] for v in used], [], [[new[v] for v in (self.faces[i][::-1] if i in turned else self.faces[i])] for i in shown])
         me.update()
         uv = me.uv_layers.new(name="UVMap").data
         for poly, colour in zip(me.polygons, (self.colours[i] for i in shown)):
@@ -117,11 +170,6 @@ class Skin:
             u, v = (idx % common.GRID + 0.5) / common.GRID, 1.0 - (idx // common.GRID + 0.5) / common.GRID
             for li in poly.loop_indices:
                 uv[li].uv = (u, v)
-        bm = bmesh.new()
-        bm.from_mesh(me)
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        bm.to_mesh(me)
-        bm.free()
         me.materials.append(common.palette_material())
         obj = bpy.data.objects.new(name, me)
         obj["layers"] = [self.layers[v] for v in used]

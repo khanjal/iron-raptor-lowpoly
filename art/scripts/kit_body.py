@@ -4,7 +4,10 @@ topology with other numbers, so a piece written against these measurements fits 
 A body is made after its pieces are known: each piece says which stretch of which part it covers, and the body leaves those bands out (keeping a short
 overlap under each open edge), so no skin can show through cloth and no hidden skin is exported."""
 
+import math
+
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 import builds
 from fresh_mesh import blend, ellipse
@@ -32,8 +35,8 @@ FACE_HEAD = [
 
 # torso: z, half width, front y, back y. Rows: crotch, hips, waist, ribs, chest, shoulders, neck base, neck root
 TORSOS = {
-    "man": [(.86, .105, -.062, .082), (.94, .154, -.100, .120), (1.07, .158, -.096, .096), (1.20, .184, -.124, .110), (1.33, .212, -.138, .132),
-            (1.43, .218, -.100, .138), (1.505, .100, -.058, .088), (1.53, .060, -.046, .066)],
+    "man": [(.86, .105, -.062, .082), (.94, .154, -.100, .120), (1.07, .158, -.096, .096), (1.20, .180, -.124, .110), (1.33, .192, -.138, .132),
+            (1.43, .188, -.100, .138), (1.505, .100, -.058, .088), (1.53, .060, -.046, .066)],
     "woman": [(.86, .100, -.058, .080), (.94, .166, -.096, .122), (1.07, .108, -.078, .078), (1.20, .126, -.102, .086), (1.33, .158, -.144, .100),
               (1.43, .172, -.092, .110), (1.505, .078, -.046, .074), (1.53, .048, -.036, .056)],
     "kid": [(.86, .096, -.064, .080), (.94, .134, -.098, .106), (1.07, .124, -.096, .092), (1.20, .130, -.098, .092), (1.33, .146, -.100, .100),
@@ -42,6 +45,14 @@ TORSOS = {
 # an older body, by shape alone: narrow dropped shoulders, a rounded upper back, a sunken chest and a soft belly
 TORSOS["elder"] = [(.86, .105, -.062, .082), (.94, .160, -.108, .122), (1.07, .160, -.136, .096), (1.20, .154, -.120, .140), (1.33, .162, -.096, .196),
                    (1.40, .172, -.070, .200), (1.47, .112, -.052, .150), (1.53, .054, -.044, .074)]
+# the shoulder: the torso's side has a hole between these heights, and the arm grows out of its very edge, so the two are one surface
+ARMHOLE = (1.33, 1.43, 1.505)
+SIDE_COLUMNS = (2, 3, 4, 8, 9, 10)       # of the twelve points of a torso ring
+SHOULDER_LIFT = .016                     # how much higher the sides of the top rings stand: the slope from the neck to the arm
+# the arm rings from the shoulder out: x, and for the deltoid (radius y, up, down) as factors of the upper arm's radius
+DELTOID = {.215: (1.10, .90, 1.08), .255: (1.04, .94, 1.02)}
+SOCK = "rubber"                          # the swatch of a sock showing above a low shoe
+ARM_STATIONS = (.215, .255, .29, .42, .47, .54, .64, .74)
 FACTOR_Z = (.94, 1.07, 1.20, 1.33, 1.43, 1.505)      # where the six build factors of builds.json apply
 # arm: |x|, radius. leg: z, centre y, radius x, radius y
 ARMS = {"man": [(.13, .058), (.195, .072), (.29, .056), (.42, .042), (.47, .042), (.54, .050), (.64, .038), (.74, .026)],
@@ -119,7 +130,117 @@ class Figure(Body):
 
     def torso_skin(self, z, ease=0.0):
         w, front, back = self.torso_at(z)
-        return self.torso_ring(z, w + ease, front - ease, back + ease)
+        ring = self.torso_ring(z, w + ease, front - ease, back + ease)
+        rise = SHOULDER_LIFT * max(0.0, min(1.0, (z - 1.43) / .075))
+        for i in SIDE_COLUMNS:
+            ring[i].z += rise
+        return ring
+
+    # ------------------------------------------------------------ the one surface of torso and arms: the skin and every top are cut from it
+    def upper(self, zs, ease, colour, opening=None, shown=None):
+        """The torso between the heights zs, ease off the skin, with the armholes left open; returns (heights, vertex ids per ring).
+        colour: a swatch or fn(z of the band's middle). opening: fn(z) -> half the gap of a front that hangs open. shown: fn(lower, upper) -> draw it."""
+        if zs[0] < ARMHOLE[0] and zs[-1] > ARMHOLE[-1]:
+            zs = sorted(set(zs) | set(ARMHOLE))
+        pick = colour if callable(colour) else lambda _z: colour
+        group = self.s.part()
+        rows = []
+        for z in zs:
+            ring = self.torso_skin(z, ease)
+            if opening:                         # the two edges of the front: places 12 and 13 of the ring, in front of its middle point
+                gap = min(opening(z), ring[1].x * .9)
+                y = ring[0].y + (ring[1].y - ring[0].y) * gap / ring[1].x
+                ring = [*ring, Vector((gap, y, z)), Vector((-gap, y, z))]
+            rows.append([self.s.vert(p, self.torso_weights(p)) for p in ring])
+        around = [(k, (k + 1) % 12) for k in range(12)]
+        if opening:
+            around = [(12, 1), *around[1:11], (11, 13)]
+        for band, (low, high) in enumerate(zip(zs, zs[1:])):
+            if shown and not shown(low, high):
+                continue
+            hole = low >= ARMHOLE[0] - 1e-6 and high <= ARMHOLE[-1] + 1e-6
+            for k, t in around:
+                if not (hole and k in (2, 3, 8, 9)):
+                    a, b = rows[band], rows[band + 1]
+                    self.s.face((a[k], a[t], b[t], b[k]), pick((low + high) / 2))
+        return zs, rows, group
+
+    @staticmethod
+    def armhole(body, sgn):
+        """The vertex ids round one armhole of an upper(): up the front, over the top, down the back."""
+        zs, rows, _group = body
+        inside = [i for i, z in enumerate(zs) if ARMHOLE[0] - 1e-6 <= z <= ARMHOLE[-1] + 1e-6]
+        front, side, back = (2, 3, 4) if sgn > 0 else (10, 9, 8)
+        low, high = inside[0], inside[-1]
+        return [*[rows[i][front] for i in inside], rows[high][side], *[rows[i][back] for i in reversed(inside)], rows[low][side]]
+
+    def arm_section(self, x):
+        """(radius y, radius up, radius down) of the arm at x."""
+        if x >= .29:
+            r = self.arm_radius(x)
+            return r, r, r
+        r = self.arm_radius(.29)
+        near, far = DELTOID[.215], DELTOID[.255]
+        t = max(0.0, min(1.0, (x - .215) / .04))
+        return tuple(r * (a + (b - a) * t) for a, b in zip(near, far))
+
+    def arm_weight(self, side, x):
+        """The shoulder is shared between the chest and the upper arm over two rings."""
+        if x < .285:
+            share = .5 if x < .235 else .85
+            return {SPINE_TOP: 1.0 - share, f"upperarm_{side}": share}
+        return blend(x, [(at, bone.format(side)) for at, bone in ARM_STOPS])
+
+    def arm_ring(self, body, sgn, x, ease):
+        """The points of the arm's ring at x, one for each point of the armhole, at the same angle round it."""
+        hole = [self.s.verts[i] for i in self.armhole(body, sgn)]
+        mid = sum(hole, Vector()) / len(hole)
+        ry, up, down = self.arm_section(x)
+        ring = []
+        for p in hole:
+            angle = math.atan2(p.z - mid.z, p.y - mid.y)
+            c, s = math.cos(angle), math.sin(angle)
+            ring.append(Vector((sgn * x, .067 + (ry + ease) * c, 1.441 + ((up if s > 0 else down) + ease) * s)))
+        return ring
+
+    def sleeves(self, body, end, ease, colour, puff=0.0, shown=None, edge=True):
+        """Both arms out of the armholes of body, as far as end along the arm. colour: a swatch or fn(x of the band's middle)."""
+        pick = colour if callable(colour) else lambda _x: colour
+        under = self.coat_reach()
+        cuts = {x for x in ARM_STATIONS if x < end - .012}
+        cuts |= {v for lo, hi in self.covered(ARM) for v in (lo + OVERLAP, hi - OVERLAP) if .22 < v < end - .012}
+        for side, sgn in (("l", 1), ("r", -1)):
+            last, was = self.armhole(body, sgn), .15
+            self.s.part()
+            for x in [*sorted(cuts), end]:
+                out = puff if .17 < x < end - .03 else 0.0
+                at = ease(x) if callable(ease) else ease
+                ids = [self.s.vert(p, self.arm_weight(side, x)) for p in self.arm_ring(body, sgn, x, at + out)]
+                if x > under and (not shown or shown(was, x)):
+                    self.band(last, ids, sgn, pick((was + x) / 2))
+                last, was = ids, x
+            if edge:
+                inner = self.arm_ring(body, sgn, end - .02, -.006)       # right in to the wrist, so there is no looking up the sleeve
+                ids = [self.s.vert(p, self.arm_weight(side, end - .02)) for p in inner]
+                self.band(last, ids, sgn, pick(end - .01))
+
+    def coat_reach(self):
+        """How far along the arm the sleeve being drawn lies inside a coat's sleeve, where it is left out altogether (its facets cannot show)."""
+        if not self.s.layer or "outer" in self.pieces[self.s.layer - 1].fills:
+            return 0.0
+        return max((hi for worn in self.pieces if "outer" in worn.fills for part, _lo, hi in worn.covers if part == ARM), default=0.0)
+
+    def band(self, near, far, sgn, colour):
+        """The faces between two rings of an arm, wound to face out on either side."""
+        n = len(near)
+        for k in range(n):
+            face = (near[k], near[(k + 1) % n], far[(k + 1) % n], far[k])
+            self.s.face(face[::-1] if sgn > 0 else face, colour)
+
+    def seen(self, part):
+        """fn(lower, upper) -> whether that stretch of a part's skin is left uncovered."""
+        spans = [(lo + OVERLAP - 1e-6, hi - OVERLAP + 1e-6) for lo, hi in self.covered(part)]
+        return lambda a, b: not any(lo <= a and b <= hi for lo, hi in spans)
 
     def arm_radius(self, x):
         key = "upperArm" if x < .47 else "forearm"
@@ -208,22 +329,29 @@ class Figure(Body):
 
     def skin_body(self, skin, chin):
         """Torso, neck, arms, hands, legs and feet, less what the pieces cover."""
-        for run in self.bare(TORSO, [row[0] for row in TORSOS[self.base]]):
-            self.s.loft([self.torso_skin(z) for z in run], skin, self.torso_weights)
+        rows = [row[0] for row in TORSOS[self.base]]
+        cuts = [v for lo, hi in self.covered(TORSO) for v in (lo + OVERLAP, hi - OVERLAP) if rows[0] < v < rows[-1]]
+        body = self.upper(sorted(set(rows) | set(cuts)), 0.0, skin, shown=self.seen(TORSO))
+        self.sleeves(body, .74, 0.0, skin, shown=self.seen(ARM), edge=False)
         r = .050 * self.factor["neck"] * (.86 if self.base == "woman" else 1.0)
         neck_stops = [(1.46, SPINE_TOP), (1.53, "neck_01"), (1.60, HEAD)]
         for run in self.bare(NECK, [1.44, 1.52, chin + .05]):
             rings = [ellipse((0, self.lean(z) + .002, z), r, r, 8, X, Y) for z in run]
             self.s.loft(rings, skin, lambda p, _i: blend(p.z, neck_stops))
         for side, sgn in (("l", 1), ("r", -1)):
-            for run in self.bare(ARM, [row[0] for row in ARMS[self.base]]):
-                self.s.loft([self.arm_skin(sgn, x) for x in run], skin, self.arm_weights(side))
             for run in self.bare(LEG, [row[0] for row in LEGS[self.base]]):
-                self.s.loft([self.leg_skin(sgn, z) for z in run], skin, self.leg_weights(side))
+                self.s.loft([self.leg_skin(sgn, z) for z in run], self.leg_paint(skin, run), self.leg_weights(side))
             if not self.covered(HAND):
                 hand(self, side, sgn, skin)
             if not self.covered(FOOT):
                 self.bare_foot(side, sgn, skin)
+
+    def leg_paint(self, skin, heights):
+        """The colour of each band of a bare leg: a sock where only the ankle shows, between a low shoe and a long trouser leg."""
+        lows = [low for worn in self.pieces for part, low, _high in worn.covers if part == LEG and low > 0]
+        tops = [high for worn in self.pieces if "footwear" in worn.fills for part, _low, high in worn.covers if part == LEG]
+        long_legs = bool(lows) and min(lows) <= .2 and bool(tops) and max(tops) < .15
+        return lambda band, _s: SOCK if long_legs and heights[band] < .2 else skin
 
     def bare_foot(self, side, sgn, colour):
         cx = sgn * self.leg_x()
@@ -258,7 +386,18 @@ class Figure(Body):
                 self.bar(hit, x0 * w * own["mouth"], chin + z0, x1 * w * own["mouth"], chin + z1, .0040, look["mouth"], proud=.004)
         self.ears(head, look["skin"])
         head["first"], head["hit"] = first, hit
+        head["hit_side"] = self.side_finder(first, head["skull"])
         return head
+
+    def side_finder(self, first, last):
+        """fn(side, y, z) -> the x of the skull there, seen from that side."""
+        tree = BVHTree.FromPolygons(self.s.verts, self.s.faces[first:last])
+
+        def hit(sgn, y, z):
+            at = tree.ray_cast(Vector((sgn * 1.0, y, z)), Vector((-sgn, 0.0, 0.0)))[0]
+            return sgn * .095 if at is None else at.x
+
+        return hit
 
     def calm_eye(self, hit, centre, size, look):
         """A narrow almond of white, an iris that reaches both lids, and the upper lid over its top, so no white shows above it."""

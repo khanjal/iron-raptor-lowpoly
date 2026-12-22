@@ -14,14 +14,22 @@ def ankle_free(figure, side):
     return lambda p, _i=0: bones(Vector((p.x, p.y, max(p.z, .2))))
 
 
+def worn_over(f):
+    """Whether a top hangs over the waistband and hides it."""
+    return any(worn.layer == LAYERS["top"] and "top" in worn.fills for worn in f.pieces)
+
+
 def seat(f, colour, belt, buckle):
     """The part from the hips to the waist that every pair of trousers shares, with its belt."""
-    waist = 1.085
-    zs = [.86, .94, 1.04, waist]
-    rings = [f.torso_skin(z, TROUSER_EASE + (.007 if z > 1.0 else 0.0)) for z in zs]
-    f.s.loft(rings, lambda band, _s: belt if band == len(zs) - 2 else colour, f.torso_weights, caps=(True, False))
+    under = worn_over(f)
+    waist = 1.04 if under else 1.085
+    zs = [.86, .94, waist] if under else [.86, .94, 1.04, waist]
+    rings = [f.torso_skin(z, TROUSER_EASE + (.007 if z > 1.0 and not under else 0.0)) for z in zs]
+    f.s.loft(rings, lambda band, _s: belt if band == len(zs) - 2 and not under else colour, f.torso_weights, caps=(True, False))
+    if under:
+        return
     _w, front, back = f.torso_at(waist)
-    lip(f, rings[-1], (0, (front + back) / 2, waist), TROUSER_EASE + .004, (0, 0, -.02), belt, f.torso_weights)
+    lip(f, rings[-1], (0, (front + back) / 2, waist), TROUSER_EASE + .022, (0, 0, -.02), belt, f.torso_weights)
     if buckle:
         y = front - TROUSER_EASE
         f.s.plate([(x, y - .006, z) for x, z in ((-.022, 1.048), (.022, 1.048), (.022, 1.084), (-.022, 1.084))], (0, .012, 0), buckle, PELVIS)
@@ -31,7 +39,7 @@ def legs(f, colour, hem, cut):
     """Both trouser legs down to hem. cut: (ease, the turn-up's swatch or None)."""
     ease, turnup = cut
     for side, sgn in SIDES:
-        zs = steps([.16, .27, .39, .49, .57, .74, .88], hem, .97)
+        zs = steps([.16, .27, .39, .49, .57, .74, .88], hem, .90 if f.has("outer") else .97)
         hang = ankle_free(f, side)
         rings = [f.leg_skin(sgn, z, ease + (.012 if z < .2 else 0.0)) for z in zs]
         f.s.loft(rings, colour, hang, caps=(False, True))
@@ -39,6 +47,11 @@ def legs(f, colour, hem, cut):
             cuff = [f.leg_skin(sgn, z, e) for z, e in ((hem, ease + .023), (hem + .058, ease + .020), (hem + .062, ease + .001))]
             f.s.loft(cuff, turnup, hang, caps=(False, False))
         lip(f, rings[0], (sgn * f.leg_x(), f.leg_at(hem)[0], hem), ease + .009, (0, 0, .025), colour, hang)
+
+
+def hem_height(f, low):
+    """Where a long leg ends: in boots worn over it, just inside them; otherwise at low."""
+    return max(low, f.rise - .035) if f.rise else low
 
 
 def legwear(low, draw):
@@ -50,7 +63,7 @@ def legwear(low, draw):
 def trousers(colour="denim", belt="wood_dark", buckle="straw"):
     """Jeans: a seat up to the waist, legs shaped to the thigh and calf, a turned-up cuff, a belt."""
     def draw(f, _head):
-        hem = max(.19, f.rise - .035)        # tucked into footwear that is worn over them
+        hem = hem_height(f, .19)
         seat(f, colour, belt, buckle)
         legs(f, colour, hem, (.013, None if f.rise else colour))
 
@@ -71,7 +84,7 @@ def shorts(colour="tan_uniform", belt="leather_brown"):
 def cargo_trousers(colour="leaf_dark", belt="dark_brown"):
     """Loose work trousers with a flapped pocket on each thigh."""
     def draw(f, _head):
-        hem = max(.19, f.rise - .035)
+        hem = hem_height(f, .19)
         seat(f, colour, belt, "metal_dark")
         legs(f, colour, hem, (.019, None))
         for _side, sgn in SIDES:
@@ -94,12 +107,18 @@ def leggings(colour="metal_dark"):
     return legwear(.19, draw)
 
 
-def skirt_rows(f, waist, hem):
+def skirt_waist(f):
+    """(height, how far off the skin) of a skirt's top: lower and closer under a top that hangs over it."""
+    return (1.03, .016) if worn_over(f) else (1.085, .026)
+
+
+def skirt_rows(f, hem, top=None):
     """(z, half width, front y, back y) from the waist down."""
     wide = f.factor["torsoWidth"][0]
+    waist, out = top or skirt_waist(f)
     w, front, back = f.torso_at(waist)
     hip_w, hip_front, hip_back = f.torso_at(.94)
-    return [(waist, w + .026, front - .026, back + .026), (.95, hip_w + .030, hip_front - .032, hip_back + .026),
+    return [(waist, w + out, front - out, back + out), (.95, hip_w + .030, hip_front - .032, hip_back + .026),
             (.76, .200 * wide, -.150, .165), (.57, .240 * wide, -.158, .178), (.49, .254 * wide, -.160, .182),
             (hem, .268 * wide, -.162, .186)]
 
@@ -137,32 +156,42 @@ def skirt_rim(s, outer, inner, paint):
 @piece
 def long_skirt(colour="cream", border="wood_dark"):
     """A-line skirt to below the knee: it lies on the thighs above the knee and hangs with the shins below it, so sitting does not open it like a bell."""
-    waist, hem = 1.085, .43
+    hem = .43
 
     def draw(f, _head):
-        rows = skirt_rows(f, waist, hem)
-        outer = [f.torso_ring(*row) for row in rows]
-        inner = [f.torso_ring(z, a - .012, b + .012, c - .012) for z, a, b, c in rows]
-        outer_ids = [[f.s.vert(p, skirt_weights(p)) for p in ring] for ring in outer]
-        # an inner vertex moves exactly as the outer one beside it, so the two walls never cross
-        inner_ids = [[f.s.vert(p, skirt_weights(q)) for p, q in zip(ring, twin)] for ring, twin in zip(inner, outer)]
-        skirt_wall(f.s, outer_ids, [colour] * (len(rows) - 2) + [border])
-        skirt_wall(f.s, inner_ids, [colour] * (len(rows) - 1))
-        skirt_rim(f.s, outer_ids[0], inner_ids[0], colour)
-        skirt_rim(f.s, outer_ids[-1], inner_ids[-1], border)
+        rows = skirt_rows(f, hem)
+        tube(f, rows, [colour] * (len(rows) - 2) + [border], border)
 
-    return Piece(draw, ((TORSO, 0.0, waist), (LEG, hem + .05, 1.2)), ("bottom",), LAYERS["bottom"])
+    return Piece(draw, ((TORSO, 0.0, 1.085), (LEG, hem + .05, 1.2)), ("bottom",), LAYERS["bottom"])
 
 
 @piece
 def short_skirt(colour="denim", belt="leather_brown"):
-    """To above the knee, following each leg so that it does not stand open when they stride."""
-    def draw(f, _head):
-        seat(f, colour, belt, "straw")
-        legs(f, colour, .66, (.034, None))
-        front = f.torso_at(.94)[1] - TROUSER_EASE
-        for sgn in (1, -1):
-            panel = [(0, front - .012, .93), (sgn * .020, front - .012, .93), (sgn * .030, -.140, .66), (0, -.140, .66)]
-            f.s.plate(panel, (0, .012, 0), colour, "pelvis")
+    """To above the knee: one closed tube, shared between the two thighs."""
+    hem = .66
 
-    return Piece(draw, ((TORSO, 0.0, 1.085), (LEG, .69, 1.2)), ("bottom",), LAYERS["bottom"])
+    def draw(f, _head):
+        wide = f.factor["torsoWidth"][0]
+        grow = max(0.0, f.leg_at(.74)[2] - .075)          # a heavy thigh needs more room to swing in
+        waist, out = skirt_waist(f)
+        w, front, back = f.torso_at(waist)
+        hip_w, hip_front, hip_back = f.torso_at(.94)
+        rows = [(waist, w + out, front - out, back + out),
+                (.94, hip_w + .034, hip_front - .036, hip_back + .030), (.80, .215 * wide, -.160 - grow, .180 + grow), (hem, .245 * wide + grow, -.180 - 2 * grow, .200 + 2 * grow)]
+        tube(f, rows, [belt, colour, colour], colour)
+
+    return Piece(draw, ((TORSO, 0.0, 1.085), (LEG, hem + .05, 1.2)), ("bottom",), LAYERS["bottom"])
+
+
+def tube(f, rows, paints, border):
+    """A skirt's two walls and the strips that close them at the waist and hem."""
+    outer = [f.torso_ring(*row) for row in rows]
+    inner = [f.torso_ring(z, a - .012, b + .012, c - .012) for z, a, b, c in rows]
+    outer_ids = [[f.s.vert(p, skirt_weights(p)) for p in ring] for ring in outer]
+    # an inner vertex moves exactly as the outer one beside it, so the two walls never cross
+    inner_ids = [[f.s.vert(p, skirt_weights(q)) for p, q in zip(ring, twin)] for ring, twin in zip(inner, outer)]
+    f.s.part()
+    skirt_wall(f.s, outer_ids, paints)
+    skirt_wall(f.s, inner_ids, paints)
+    skirt_rim(f.s, outer_ids[0], inner_ids[0], paints[0])
+    skirt_rim(f.s, outer_ids[-1], inner_ids[-1], border)

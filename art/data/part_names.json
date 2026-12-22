@@ -782,13 +782,17 @@
    "denim",
    "cap_red",
    "skin_tan",
-   "hair_grey"
+   "hair_grey",
+   "beard_grey",
+   "wood_dark"
   ],
   "$main": "Shirt",
   "denim": "Trousers",
   "cap_red": "Hat",
   "skin_tan": "Skin",
-  "hair_grey": "Hair"
+  "hair_grey": "Hair",
+  "beard_grey": "Beard",
+  "wood_dark": "Boots"
  },
  "GP_FarmerSpouse_01": {
   "$parts": [
@@ -824,13 +828,17 @@
    "navy",
    "hat_brown",
    "skin",
-   "hair_black"
+   "hair_black",
+   "tash_black",
+   "black"
   ],
   "$main": "Shirt",
   "navy": "Trousers",
   "hat_brown": "Hat",
   "skin": "Skin",
-  "hair_black": "Hair"
+  "hair_black": "Hair",
+  "tash_black": "Moustache",
+  "black": "Boots"
  },
  "GP_Deputy_01": {
   "$parts": [
@@ -852,13 +860,15 @@
    "paint_white",
    "skin_pale",
    "hair_blond",
-   "black"
+   "black",
+   "metal_dark"
   ],
   "$main": "Suit",
   "paint_white": "Shirt",
   "skin_pale": "Skin",
   "hair_blond": "Hair",
-  "black": "Shoes"
+  "black": "Shoes",
+  "metal_dark": "Tie"
  },
  "GP_FbiAgentF_01": {
   "$parts": [
@@ -880,13 +890,15 @@
    "paint_white",
    "skin_pale",
    "hair_black",
-   "shoe_black"
+   "shoe_black",
+   "metal_dark"
   ],
   "$main": "Suit",
   "paint_white": "Shirt",
   "skin_pale": "Skin",
   "hair_black": "Hair",
-  "shoe_black": "Shoes"
+  "shoe_black": "Shoes",
+  "metal_dark": "Tie"
  },
  "GP_Worker_01": {
   "$parts": [
@@ -894,13 +906,17 @@
    "denim",
    "grey_suit",
    "skin_dark",
-   "paint_yellow"
+   "paint_yellow",
+   "hair_black",
+   "rubber"
   ],
   "$main": "Vest",
   "denim": "Shirt",
   "grey_suit": "Trousers",
   "skin_dark": "Skin",
-  "paint_yellow": "Hat"
+  "paint_yellow": "Hat",
+  "hair_black": "Hair",
+  "rubber": "Boots"
  },
  "GP_Waitress_01": {
   "$parts": [
@@ -922,13 +938,17 @@
    "brown_coat",
    "black",
    "skin_pale",
-   "hair_grey"
+   "hair_grey",
+   "wood_dark",
+   "linen"
   ],
   "$main": "Cardigan",
   "brown_coat": "Trousers",
   "black": "Hat",
   "skin_pale": "Skin",
-  "hair_grey": "Hair"
+  "hair_grey": "Hair",
+  "wood_dark": "Shoes",
+  "linen": "Shirt"
  },
  "GP_Nordic_01": {
   "$parts": [

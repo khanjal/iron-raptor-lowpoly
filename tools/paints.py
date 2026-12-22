@@ -104,6 +104,12 @@ REALISTIC = {
     "equipment": ["Grey", "Black", "Red", "Yellow", "Blue"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
+MAX_PEOPLE_PARTS = 8   # a person (a GP_* model, its parts listed in part_names.json): skin, hair, beard, shoes and each garment
+
+
+def max_parts(asset_id):
+    """The most colour boxes a model may offer."""
+    return MAX_PEOPLE_PARTS if asset_id.startswith("GP_") else MAX_PARTS
 MIN_SHARE = 0.03       # a swatch that covers less of the surface than this is not offered
 
 

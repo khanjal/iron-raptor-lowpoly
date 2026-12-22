@@ -17374,7 +17374,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2338,
+   "triangles": 2314,
    "size": [
     2.094,
     2.108,
@@ -17507,7 +17507,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2498,
+   "triangles": 2482,
    "size": [
     1.881,
     1.931,
@@ -17565,6 +17565,16 @@
      "part": "Hair",
      "swatch": 31,
      "hex": "#B9B6B0"
+    },
+    {
+     "part": "Beard",
+     "swatch": 141,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Boots",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -17583,7 +17593,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2758,
+   "triangles": 2880,
    "size": [
     1.793,
     1.8,
@@ -17624,6 +17634,16 @@
      "part": "Hair",
      "swatch": 31,
      "hex": "#B9B6B0"
+    },
+    {
+     "part": "Shoes",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Shirt",
+     "swatch": 62,
+     "hex": "#E6DFCF"
     }
    ]
   },
@@ -17640,11 +17660,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2324,
+   "triangles": 2252,
    "size": [
-    1.28,
+    1.285,
     1.382,
-    0.324
+    0.3
    ],
    "glb": "models/GP_FarmerKid_01.glb",
    "thumb": "thumbs/GP_FarmerKid_01.png",
@@ -17716,7 +17736,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2518,
+   "triangles": 2542,
    "size": [
     1.685,
     1.69,
@@ -17834,11 +17854,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2410,
+   "triangles": 2616,
    "size": [
     1.85,
     1.917,
-    0.479
+    0.477
    ],
    "glb": "models/GP_Worker_01.glb",
    "thumb": "thumbs/GP_Worker_01.png",
@@ -17875,6 +17895,16 @@
      "part": "Hat",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Boots",
+     "swatch": 15,
+     "hex": "#2E2E32"
     }
    ]
   },
@@ -17895,7 +17925,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2334,
+   "triangles": 2342,
    "size": [
     1.847,
     1.841,
@@ -17955,11 +17985,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2554,
+   "triangles": 2728,
    "size": [
     1.738,
     1.747,
-    0.3
+    0.301
    ],
    "glb": "models/GP_FbiAgentF_01.glb",
    "thumb": "thumbs/GP_FbiAgentF_01.png",
@@ -18017,11 +18047,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2436,
+   "triangles": 2572,
    "size": [
     1.876,
     1.878,
-    0.344
+    0.346
    ],
    "glb": "models/GP_FbiAgent_01.glb",
    "thumb": "thumbs/GP_FbiAgent_01.png",
@@ -18060,6 +18090,11 @@
      "part": "Shoes",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Tie",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -18081,11 +18116,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2630,
+   "triangles": 2748,
    "size": [
     1.885,
     1.878,
-    0.379
+    0.382
    ],
    "glb": "models/GP_Mib_01.glb",
    "thumb": "thumbs/GP_Mib_01.png",
@@ -18122,6 +18157,11 @@
      "part": "Shoes",
      "swatch": 140,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Tie",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -18141,7 +18181,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2466,
+   "triangles": 2482,
    "size": [
     1.987,
     2.064,
@@ -18182,6 +18222,16 @@
      "part": "Hair",
      "swatch": 29,
      "hex": "#1F1A17"
+    },
+    {
+     "part": "Moustache",
+     "swatch": 142,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Boots",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },

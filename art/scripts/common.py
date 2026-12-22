@@ -232,6 +232,8 @@ PALETTE = [
     ("cap_red",      "A8453A"),   # 138 the farmer's cap (flannel's colour)
     ("hat_brown",    "6B4A2E"),   # 139 the sheriff's hat (wood_dark's colour)
     ("shoe_black",   "1B1B1E"),   # 140 black shoes (black's colour)
+    ("beard_grey",   "B9B6B0"),   # 141 a grey beard, apart from the hair
+    ("tash_black",   "1F1A17"),   # 142 a black moustache, apart from the hair
 ]
 GRID = 16
 SWATCH_PX = 4

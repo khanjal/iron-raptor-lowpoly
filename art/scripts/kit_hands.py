@@ -47,6 +47,7 @@ def digit_mesh(f, digit, sgn, colour, thick):
     start = points[0] + (points[0] - points[1]) * (.12 if digit == "thumb" else .30)          # inside the palm
     path = [start, points[1], points[2], points[3]]
     weights = [{bones[0]: 1.0}, {bones[0]: .5, bones[1]: .5}, {bones[1]: .5, bones[2]: .5}, {bones[2]: 1.0}]
+    f.s.part()
     rows = []
     for k, (point, weight) in enumerate(zip(path, weights)):
         along = (path[min(k + 1, 3)] - path[max(k - 1, 0)]).normalized()

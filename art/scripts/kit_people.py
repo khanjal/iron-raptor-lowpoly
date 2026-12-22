@@ -52,6 +52,19 @@ class Worn:
         self.figure.rise = max((worn.rise for worn in pieces), default=0.0)
 
 
+def spread(corners):
+    """Points all over a face: its corners, the middles of its edges and of its halves."""
+    middle = sum(corners, Vector()) / len(corners)
+    edges = [(a + b) / 2 for a, b in zip(corners, corners[1:] + corners[:1])]
+    return [*corners, *edges, middle, *[(p + middle) / 2 for p in [*corners, *edges]]]
+
+
+def by_the_opening(corners):
+    """Whether a face lies just inside an open coat, where one can look in past the edge and must find the shirt."""
+    middle = sum(corners, Vector()) / len(corners)
+    return abs(middle.x) < .17 and middle.y < 0 and .9 < middle.z < 1.55
+
+
 def under_cloth(figure, pieces):
     """The faces of a piece that lie wholly under a piece of a higher layer: they would never be seen, and could poke through."""
     s = figure.s
@@ -60,20 +73,19 @@ def under_cloth(figure, pieces):
     layer = [order[s.layers[face[0]]] for face in s.faces]
     hidden = set()
     for low in sorted(set(layer) & set(clothing)):
-        outer = [face for i, face in enumerate(s.faces) if layer[i] in clothing and layer[i] > low and i not in figure.hidden]
         above = {layer[i] for i in range(len(s.faces)) if layer[i] in clothing and layer[i] > low}
+        outer = [face for i, face in enumerate(s.faces) if layer[i] in clothing and layer[i] > low and i not in figure.hidden]
         if not outer:
             continue
         tree = BVHTree.FromPolygons(s.verts, outer)
+        coated = kit_pieces.LAYERS["outer"] in above
         for i, face in enumerate(s.faces):
             if layer[i] != low:
                 continue
-            corners = [s.verts[v] for v in face]
-            middle = sum(corners, Vector()) / len(corners)
-            under = [tree.ray_cast(p, figure.outward(p), .07)[0] is not None for p in corners]
-            # outerwear hides what it mostly covers; other cloth only what it covers wholly
-            enough = any(under) if kit_pieces.LAYERS["outer"] in above else all(under)
-            if enough and tree.ray_cast(middle, figure.outward(middle), .07)[0] is not None:
+            if coated and by_the_opening([s.verts[v] for v in face]):
+                continue
+            # hidden only if every part of it is under: a narrow piece over its middle (a tie) does not cover the rest
+            if all(tree.ray_cast(p, figure.outward(p), .07)[0] is not None for p in spread([s.verts[v] for v in face])):
                 hidden.add(i)
     return hidden
 

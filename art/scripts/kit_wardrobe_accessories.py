@@ -50,8 +50,8 @@ def gloves(colour="leather_brown"):
 
 
 @piece
-def sunglasses(colour="alien_dark", lens="clear_brown"):
-    """Dark see-through lenses in a thin frame."""
+def sunglasses(colour="alien_dark", lens="rubber"):
+    """Dark lenses in a thin frame."""
     def draw(f, head):
         bridge, _bone = f.socket("face")
         w, y, z = head["size"][0], bridge.y - .012, bridge.z
@@ -97,10 +97,11 @@ def badge(colour="gold"):
 def apron(colour="paint_white"):
     """A waist apron with its strings, lying on the front of a skirt."""
     def draw(f, _head):
-        rows = [(z, w * .62, front - .014) for z, w, front, _back in skirt_rows(f, 1.085, .43) if z >= .57]
-        for (z0, w0, y0), (z1, w1, y1) in zip(rows, rows[1:]):
-            panel = [(-w0, y0, z0), (0, y0 - .012, z0), (w0, y0, z0), (w1, y1, z1), (0, y1 - .012, z1), (-w1, y1, z1)]
-            f.s.plate(panel, (0, .010, 0), colour, skirt_weights(Vector((0, y1, (z0 + z1) / 2))))
+        rows = [(z, w * .62, front - .014) for z, w, front, _back in skirt_rows(f, .43, (1.085, .026)) if z >= .57]
+        # one strip that bends with the skirt under it, every corner weighted where it is
+        strip = [[Vector((x, y + d, z)) for x, y, d in ((-w, y0, 0), (0, y0 - .012, 0), (w, y0, 0), (w, y0, .010), (0, y0 - .012, .010), (-w, y0, .010))]
+                 for z, w, y0 in rows]
+        f.s.loft(strip, colour, lambda p, _i: skirt_weights(p))
         string = [f.torso_skin(z, TOP_EASE) for z in (1.070, 1.095)]
         f.s.loft(string, colour, f.torso_weights, caps=(False, False))
 

@@ -164,6 +164,7 @@ def long_fingers(body, side, sgn, colour, fingers, claw=None):
         swollen = max(third + .012, tip - length * .16)
         stations = [(.790, r, bone), *zip((knuckle, second, third), (r * .84, r * .70, r * .66), chain_weights(digit, side, sgn)),
                     (swollen, r * 1.05 if claw is None else r * .8, {bones[2]: 1.0}), (max(tip, swollen + .014), r * .35, {bones[2]: 1.0})]
+        body.s.part()
         ids = []
         for x, radius, weight in stations:
             f = (x - .790) / (tip - .790)
@@ -176,6 +177,7 @@ def long_fingers(body, side, sgn, colour, fingers, claw=None):
     points, bones = kit_hands.joints("thumb", sgn)
     path = [Vector((sgn * .750, .050, 1.436)), *points[1:]]
     weights = [{bones[0]: 1.0}, {bones[0]: .5, bones[1]: .5}, {bones[1]: .5, bones[2]: .5}, {bones[2]: 1.0}]
+    body.s.part()
     ids = []
     for point, weight, size in zip(path, weights, (1.1, .85, .75, .3)):
         ids.append([body.s.vert(q, weight) for q in ellipse(point, thick * size, thick * size, 5, Y, Z)])
