@@ -168,6 +168,8 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 61. **Every top at a cut plane is there, and only once.** An upright without its top (a mullion, a corner post) shows a black hole when the storeys above are hidden; two tops in one place flicker: crossing walls, a ladder post under a hatch frame, a rail in a post. Cap what reaches the cut, and stop the thinner piece a few millimetres lower (`tests/test_big_cut.py`).
 62. **A part's name is not one the viewer makes up.** Loading a mesh with two materials, three.js names its pieces `Door1_1`, `Door1_2`, so a second door called `Door1_2` is never found and cannot be opened. Number repeats with letters (`Door1B`); `tools/check_site.py` refuses the other names.
 
+48. **A paint part paints what its name says.** Render each part alone in a loud colour and look: a swatch shared with another place (a holdfast's bark on three fronds, a foot line that is the whole underside, an "Upper half" on the bottom) makes the name a lie. Rename it or give the other faces their own swatch (`tests/test_sea_paints.py`, `misplaced`).
+
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
 ## Markers and `interactions.json`
