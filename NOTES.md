@@ -672,3 +672,10 @@ service pole, a phone box, a plank bridge and a black agents' van. The site goes
 A distant version is a model of its own (`NT_ConiferFar_01`), held to the near one by `tests/farlod.py`: seen from four sides at
 30 m, mean colour and covered area within 5 % and outlines overlapping by more than 85 %. The spruce is the one model that reaches
 below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED`.
+
+## Garden set (farm map)
+
+25 models: cabbage, lettuce, carrot and pumpkin as single plants, 2 m kitchen rows and 4 m field strips; tomatoes and beans;
+three kinds of cover clump in two shapes; hay stubble, a light reed clump and a light rusty container. Brief:
+the garden section of `docs/assets/briefs/farm-extras.md`. The site goes to 1,457 models.
+The tall hedge waits for the new bush design.

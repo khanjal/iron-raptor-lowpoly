@@ -1,0 +1,87 @@
+"""The garden set (docs/assets/briefs/farm-extras.md), read from its committed GLBs: triangle budgets, one mesh each, rows that join end
+to end, cover that hides someone crouching, and a light container the size of the full one."""
+import unittest
+
+from tests.glbrig import read
+from tests.test_farm_extras import entry, holes, model, points
+from tests.test_furniture_hinges import ROOT
+
+LOOKS = 8 * 13 * 15                 # the rays of test_farm_extras.holes
+HIDDEN = 0.9
+# id: (most triangles, length it repeats at or None)
+MODELS = {
+    **{f"NT_{kind}_01": (600, None) for kind in ("Cabbage", "Lettuce", "CarrotTop", "PumpkinVine", "Tomato", "Beans")},
+    **{f"NT_{kind}_01": (600, 2.0) for kind in ("CabbageRow", "LettuceRow", "CarrotRow", "PumpkinRow", "TomatoRow", "BeanRow")},
+    **{f"NT_{kind}_01": (500, 4.0) for kind in ("CabbageField", "LettuceField", "CarrotField")},
+    "NT_PumpkinPatch_01": (600, 4.0),
+    **{f"NT_Cover{kind}_0{n}": (200, None) for kind in ("Grass", "Weeds", "Bracken") for n in (1, 2)},
+    "NT_HayStubble_01": (200, 4.0),
+    "NT_ReedsLight_01": (400, None),
+    "GC_ShippingContainer_RustyLight_01": (2000, None),
+}
+COVER = tuple(aid for aid in MODELS if aid.startswith("NT_Cover"))
+TALL = ("NT_TomatoRow_01", "NT_BeanRow_01")
+HEIGHTS = {**dict.fromkeys(COVER, (1.15, 1.32)), **dict.fromkeys(("NT_Tomato_01", "NT_TomatoRow_01", "NT_Beans_01",
+                                                                   "NT_BeanRow_01"), (1.5, 1.85)),
+           "NT_HayStubble_01": (0.1, 0.2), "NT_ReedsLight_01": (1.8, 2.2)}
+LIGHT, FULL = "GC_ShippingContainer_RustyLight_01", "GC_ShippingContainer_Rusty_01"
+
+
+def hidden(aid):
+    return 1 - len(holes(aid)) / LOOKS
+
+
+def end(aid, side, length):
+    return sorted({(round(y, 3), round(z, 3)) for x, y, z in points(aid) if abs(x - side * length / 2) < 1e-4})
+
+
+class Garden(unittest.TestCase):
+    def test_budgets(self):
+        for aid, (most, _) in MODELS.items():
+            with self.subTest(aid):
+                self.assertLessEqual(len(model(aid)[0]), most)
+
+    def test_one_mesh_one_material_nothing_moves(self):
+        for aid in MODELS:
+            doc = read(ROOT / "site" / "models" / f"{aid}.glb")[0]
+            with self.subTest(aid):
+                self.assertEqual((len(doc["meshes"]), len(doc["meshes"][0]["primitives"]), len(doc["materials"])), (1, 1, 1))
+                self.assertEqual(entry(aid)["parts"], {})
+
+    def test_it_stands_on_the_ground(self):
+        for aid in MODELS:
+            with self.subTest(aid):
+                self.assertAlmostEqual(min(p[1] for p in points(aid)), 0.0, delta=0.01)
+
+    def test_heights(self):
+        for aid, (low, high) in HEIGHTS.items():
+            with self.subTest(aid):
+                self.assertTrue(low <= max(p[1] for p in points(aid)) <= high, max(p[1] for p in points(aid)))
+
+    def test_rows_reach_both_ends(self):
+        """Each repeating strip ends flat at half its length on both sides, with the same outline, so the next one carries on."""
+        for aid, (_, length) in MODELS.items():
+            if length is None:
+                continue
+            with self.subTest(aid):
+                self.assertGreaterEqual(len(end(aid, 1, length)), 4)
+                self.assertEqual(end(aid, -1, length), end(aid, 1, length))
+
+    def test_cover_hides_someone_crouching(self):
+        for aid in (*COVER, *TALL):
+            with self.subTest(aid):
+                self.assertGreaterEqual(hidden(aid), HIDDEN)
+
+    def test_low_things_hide_nobody(self):
+        self.assertLess(hidden("NT_CabbageRow_01"), 0.5)
+
+    def test_the_light_container_is_the_same_size(self):
+        for k in range(3):
+            light, full = ([p[k] for p in points(aid)] for aid in (LIGHT, FULL))
+            self.assertAlmostEqual(min(light), min(full), delta=0.03)
+        self.assertEqual(entry(LIGHT)["size"][1], entry(FULL)["size"][1])
+        self.assertLess(len(model(LIGHT)[0]), len(model(FULL)[0]) / 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

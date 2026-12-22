@@ -48263,6 +48263,107 @@
    ]
   },
   {
+   "id": "GC_ShippingContainer_RustyLight_01",
+   "name": "Shipping container, 20 ft, rusty, light",
+   "type": "containers/freight/shipping-container",
+   "tags": [
+    "cargo",
+    "cheap",
+    "container",
+    "faded-blue",
+    "freight",
+    "gray",
+    "green",
+    "grey",
+    "industrial",
+    "lod",
+    "old",
+    "orange",
+    "rust",
+    "rust-red",
+    "shipping",
+    "shut",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1930,
+   "size": [
+    2.46,
+    2.59,
+    6.076
+   ],
+   "glb": "models/GC_ShippingContainer_RustyLight_01.glb",
+   "thumb": "thumbs/GC_ShippingContainer_RustyLight_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Floor",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Locking bars",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Rust patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Faded blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Rust red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "63": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2E6A4A",
+     "swap": {
+      "63": "#2E6A4A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "63": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "63": "#E8922A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "63": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_ShippingContainer_Rusty_01",
    "name": "Shipping container, 20 ft, rusty",
    "type": "containers/freight/shipping-container",
@@ -69387,6 +69488,684 @@
    ]
   },
   {
+   "id": "NT_BeanRow_01",
+   "name": "Bean row, kitchen garden",
+   "type": "nature/crops/beans",
+   "tags": [
+    "cover",
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "pole",
+    "purple",
+    "row",
+    "tile",
+    "vegetable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 600,
+   "size": [
+    2.444,
+    1.8,
+    0.867
+   ],
+   "glb": "models/NT_BeanRow_01.glb",
+   "thumb": "thumbs/NT_BeanRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Beans_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pods",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Stakes",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {
+      "116": "#F0CE3C",
+      "0": "#C9A06A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "116": "#5A2E6B",
+      "0": "#C9A06A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Beans_01",
+   "name": "Beans on a pole",
+   "type": "nature/crops/beans",
+   "tags": [
+    "cover",
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "nature",
+    "outdoor",
+    "plant",
+    "pole",
+    "purple",
+    "single",
+    "vegetable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 484,
+   "size": [
+    0.897,
+    1.8,
+    0.885
+   ],
+   "glb": "models/NT_Beans_01.glb",
+   "thumb": "thumbs/NT_Beans_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_BeanRow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pods",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Stakes",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {
+      "116": "#F0CE3C",
+      "0": "#C9A06A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "116": "#5A2E6B",
+      "0": "#C9A06A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CabbageField_01",
+   "name": "Cabbage row, field",
+   "type": "nature/crops/cabbage",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "red",
+    "row",
+    "savoy",
+    "tile",
+    "vegetable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    4.0,
+    0.255,
+    0.492
+   ],
+   "glb": "models/NT_CabbageField_01.glb",
+   "thumb": "thumbs/NT_CabbageField_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cabbage_01",
+    "NT_CabbageRow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Outer leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Head",
+     "swatch": 122,
+     "hex": "#A8C86A"
+    },
+    {
+     "part": "Heart",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#5A2E6B",
+     "swap": {
+      "56": "#5A2E6B",
+      "122": "#6E4FA0",
+      "112": "#D9A0A8",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Savoy",
+     "hex": "#6E9A3E",
+     "swap": {
+      "56": "#6E9A3E",
+      "122": "#8FBF3A",
+      "112": "#E2EDA0",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CabbageRow_01",
+   "name": "Cabbage row, kitchen garden",
+   "type": "nature/crops/cabbage",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "red",
+    "row",
+    "savoy",
+    "tile",
+    "vegetable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 332,
+   "size": [
+    2.0,
+    0.251,
+    0.504
+   ],
+   "glb": "models/NT_CabbageRow_01.glb",
+   "thumb": "thumbs/NT_CabbageRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cabbage_01",
+    "NT_CabbageField_01"
+   ],
+   "paintable": [
+    {
+     "part": "Outer leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Head",
+     "swatch": 122,
+     "hex": "#A8C86A"
+    },
+    {
+     "part": "Heart",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#5A2E6B",
+     "swap": {
+      "56": "#5A2E6B",
+      "122": "#6E4FA0",
+      "112": "#D9A0A8",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Savoy",
+     "hex": "#6E9A3E",
+     "swap": {
+      "56": "#6E9A3E",
+      "122": "#8FBF3A",
+      "112": "#E2EDA0",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cabbage_01",
+   "name": "Cabbage",
+   "type": "nature/crops/cabbage",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "nature",
+    "outdoor",
+    "plant",
+    "red",
+    "savoy",
+    "single",
+    "vegetable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 102,
+   "size": [
+    0.425,
+    0.247,
+    0.464
+   ],
+   "glb": "models/NT_Cabbage_01.glb",
+   "thumb": "thumbs/NT_Cabbage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CabbageRow_01",
+    "NT_CabbageField_01"
+   ],
+   "paintable": [
+    {
+     "part": "Outer leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Head",
+     "swatch": 122,
+     "hex": "#A8C86A"
+    },
+    {
+     "part": "Heart",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#5A2E6B",
+     "swap": {
+      "56": "#5A2E6B",
+      "122": "#6E4FA0",
+      "112": "#D9A0A8",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Savoy",
+     "hex": "#6E9A3E",
+     "swap": {
+      "56": "#6E9A3E",
+      "122": "#8FBF3A",
+      "112": "#E2EDA0",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CarrotField_01",
+   "name": "Carrot row, field",
+   "type": "nature/crops/carrot",
+   "tags": [
+    "crop",
+    "dark",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "row",
+    "tile",
+    "vegetable",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    4.041,
+    0.339,
+    0.38
+   ],
+   "glb": "models/NT_CarrotField_01.glb",
+   "thumb": "thumbs/NT_CarrotField_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CarrotTop_01",
+    "NT_CarrotRow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Young",
+     "hex": "#8DB752",
+     "swap": {
+      "78": "#8DB752",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4F7A32",
+     "swap": {
+      "78": "#4F7A32",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CarrotRow_01",
+   "name": "Carrot row, kitchen garden",
+   "type": "nature/crops/carrot",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "purple",
+    "row",
+    "tile",
+    "vegetable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 552,
+   "size": [
+    2.033,
+    0.378,
+    0.38
+   ],
+   "glb": "models/NT_CarrotRow_01.glb",
+   "thumb": "thumbs/NT_CarrotRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CarrotTop_01",
+    "NT_CarrotField_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Carrots",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#8DB752",
+     "swap": {
+      "78": "#8DB752",
+      "100": "#E0B83A",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#4F7A32",
+     "swap": {
+      "78": "#4F7A32",
+      "100": "#5A2E6B",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CarrotTop_01",
+   "name": "Carrot in the ground",
+   "type": "nature/crops/carrot",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "nature",
+    "outdoor",
+    "plant",
+    "purple",
+    "single",
+    "vegetable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 120,
+   "size": [
+    0.306,
+    0.356,
+    0.322
+   ],
+   "glb": "models/NT_CarrotTop_01.glb",
+   "thumb": "thumbs/NT_CarrotTop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CarrotRow_01",
+    "NT_CarrotField_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Carrots",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#8DB752",
+     "swap": {
+      "78": "#8DB752",
+      "100": "#E0B83A",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#4F7A32",
+     "swap": {
+      "78": "#4F7A32",
+      "100": "#5A2E6B",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_CornFlat_01",
    "name": "Trampled corn",
    "type": "nature/crops/corn",
@@ -69904,6 +70683,773 @@
      "swap": {
       "48": "#B79A6A",
       "49": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_HayStubble_01",
+   "name": "Hay stubble strip",
+   "type": "nature/crops/hay",
+   "tags": [
+    "crop",
+    "cut",
+    "farm",
+    "field",
+    "green",
+    "hay",
+    "modular",
+    "nature",
+    "old",
+    "outdoor",
+    "row",
+    "straw",
+    "stubble",
+    "tile"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 192,
+   "size": [
+    4.001,
+    0.181,
+    1.0
+   ],
+   "glb": "models/NT_HayStubble_01.glb",
+   "thumb": "thumbs/NT_HayStubble_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stubble",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Ground",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#8DB752",
+     "swap": {
+      "10": "#8DB752",
+      "21": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Old",
+     "hex": "#8B8578",
+     "swap": {
+      "10": "#8B8578",
+      "21": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LettuceField_01",
+   "name": "Lettuce row, field",
+   "type": "nature/crops/lettuce",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "red",
+    "romaine",
+    "row",
+    "tile",
+    "vegetable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 332,
+   "size": [
+    4.047,
+    0.199,
+    0.482
+   ],
+   "glb": "models/NT_LettuceField_01.glb",
+   "thumb": "thumbs/NT_LettuceField_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Lettuce_01",
+    "NT_LettuceRow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Frilled leaves",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Heart",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "116": "#8A2E2E",
+      "112": "#E2EDA0",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Romaine",
+     "hex": "#6E9A3E",
+     "swap": {
+      "116": "#6E9A3E",
+      "112": "#A8C86A",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LettuceRow_01",
+   "name": "Lettuce row, kitchen garden",
+   "type": "nature/crops/lettuce",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "red",
+    "romaine",
+    "row",
+    "tile",
+    "vegetable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 456,
+   "size": [
+    2.057,
+    0.258,
+    0.423
+   ],
+   "glb": "models/NT_LettuceRow_01.glb",
+   "thumb": "thumbs/NT_LettuceRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Lettuce_01",
+    "NT_LettuceField_01"
+   ],
+   "paintable": [
+    {
+     "part": "Frilled leaves",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Inner leaves",
+     "swatch": 122,
+     "hex": "#A8C86A"
+    },
+    {
+     "part": "Heart",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "116": "#8A2E2E",
+      "122": "#9A5A3A",
+      "112": "#E2EDA0",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Romaine",
+     "hex": "#6E9A3E",
+     "swap": {
+      "116": "#6E9A3E",
+      "122": "#4F7A32",
+      "112": "#A8C86A",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Lettuce_01",
+   "name": "Lettuce",
+   "type": "nature/crops/lettuce",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "nature",
+    "outdoor",
+    "plant",
+    "red",
+    "romaine",
+    "single",
+    "vegetable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 102,
+   "size": [
+    0.379,
+    0.249,
+    0.39
+   ],
+   "glb": "models/NT_Lettuce_01.glb",
+   "thumb": "thumbs/NT_Lettuce_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LettuceRow_01",
+    "NT_LettuceField_01"
+   ],
+   "paintable": [
+    {
+     "part": "Frilled leaves",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Inner leaves",
+     "swatch": 122,
+     "hex": "#A8C86A"
+    },
+    {
+     "part": "Heart",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "116": "#8A2E2E",
+      "122": "#9A5A3A",
+      "112": "#E2EDA0",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Romaine",
+     "hex": "#6E9A3E",
+     "swap": {
+      "116": "#6E9A3E",
+      "122": "#4F7A32",
+      "112": "#A8C86A",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_PumpkinPatch_01",
+   "name": "Pumpkin patch",
+   "type": "nature/crops/pumpkin",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "halloween",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "patch",
+    "plant",
+    "tile",
+    "unripe",
+    "vegetable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    4.0,
+    0.381,
+    2.0
+   ],
+   "glb": "models/NT_PumpkinPatch_01.glb",
+   "thumb": "thumbs/NT_PumpkinPatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PumpkinVine_01",
+    "NT_PumpkinRow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pumpkins",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Vine and shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2EBDD",
+     "swap": {
+      "100": "#F2EBDD",
+      "78": "#8DB752",
+      "50": "#3F7A3A",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Unripe",
+     "hex": "#A3B24A",
+     "swap": {
+      "100": "#A3B24A",
+      "78": "#D9A441",
+      "50": "#B79A6A",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_PumpkinRow_01",
+   "name": "Pumpkin row, kitchen garden",
+   "type": "nature/crops/pumpkin",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "row",
+    "tile",
+    "unripe",
+    "vegetable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 444,
+   "size": [
+    2.081,
+    0.358,
+    0.617
+   ],
+   "glb": "models/NT_PumpkinRow_01.glb",
+   "thumb": "thumbs/NT_PumpkinRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PumpkinVine_01",
+    "NT_PumpkinPatch_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pumpkins",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Vine and shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2EBDD",
+     "swap": {
+      "100": "#F2EBDD",
+      "78": "#8DB752",
+      "50": "#3F7A3A",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Unripe",
+     "hex": "#A3B24A",
+     "swap": {
+      "100": "#A3B24A",
+      "78": "#D9A441",
+      "50": "#B79A6A",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_PumpkinVine_01",
+   "name": "Pumpkin vine",
+   "type": "nature/crops/pumpkin",
+   "tags": [
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "nature",
+    "outdoor",
+    "plant",
+    "single",
+    "unripe",
+    "vegetable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 336,
+   "size": [
+    0.992,
+    0.307,
+    0.815
+   ],
+   "glb": "models/NT_PumpkinVine_01.glb",
+   "thumb": "thumbs/NT_PumpkinVine_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PumpkinRow_01",
+    "NT_PumpkinPatch_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pumpkins",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Vine and shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2EBDD",
+     "swap": {
+      "100": "#F2EBDD",
+      "78": "#8DB752",
+      "50": "#3F7A3A",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Unripe",
+     "hex": "#A3B24A",
+     "swap": {
+      "100": "#A3B24A",
+      "78": "#D9A441",
+      "50": "#B79A6A",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_TomatoRow_01",
+   "name": "Tomato row, kitchen garden",
+   "type": "nature/crops/tomato",
+   "tags": [
+    "cover",
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "row",
+    "stake",
+    "tile",
+    "vegetable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    2.322,
+    1.66,
+    0.898
+   ],
+   "glb": "models/NT_TomatoRow_01.glb",
+   "thumb": "thumbs/NT_TomatoRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Tomato_01"
+   ],
+   "paintable": [
+    {
+     "part": "Tomatoes",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Stakes",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "123": "#8FBF3A",
+      "0": "#C9A06A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "123": "#E0B83A",
+      "0": "#C9A06A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Tomato_01",
+   "name": "Tomato plant on a stake",
+   "type": "nature/crops/tomato",
+   "tags": [
+    "cover",
+    "crop",
+    "farm",
+    "field",
+    "garden",
+    "green",
+    "kitchen",
+    "nature",
+    "outdoor",
+    "plant",
+    "single",
+    "stake",
+    "vegetable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 420,
+   "size": [
+    0.849,
+    1.66,
+    0.92
+   ],
+   "glb": "models/NT_Tomato_01.glb",
+   "thumb": "thumbs/NT_Tomato_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_TomatoRow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Tomatoes",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Stakes",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "123": "#8FBF3A",
+      "0": "#C9A06A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "123": "#E0B83A",
+      "0": "#C9A06A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "9": "#7A5C3E"
      }
     }
    ]
@@ -85006,6 +86552,470 @@
    ]
   },
   {
+   "id": "NT_CoverBracken_01",
+   "name": "Bracken clump",
+   "type": "nature/plants/cover",
+   "tags": [
+    "autumn",
+    "bracken",
+    "clump",
+    "cover",
+    "dry",
+    "edge",
+    "farm",
+    "fern",
+    "forest",
+    "green",
+    "hide",
+    "nature",
+    "outdoor",
+    "plant",
+    "tall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    1.394,
+    1.256,
+    1.448
+   ],
+   "glb": "models/NT_CoverBracken_01.glb",
+   "thumb": "thumbs/NT_CoverBracken_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CoverBracken_02"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Shaded fronds",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#9A5A3A",
+     "swap": {
+      "48": "#9A5A3A",
+      "50": "#6B3A28"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "50": "#B79A6A",
+      "58": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CoverBracken_02",
+   "name": "Bracken clump, wide",
+   "type": "nature/plants/cover",
+   "tags": [
+    "autumn",
+    "bracken",
+    "clump",
+    "cover",
+    "dry",
+    "edge",
+    "farm",
+    "fern",
+    "forest",
+    "green",
+    "hide",
+    "nature",
+    "outdoor",
+    "plant",
+    "tall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    1.534,
+    1.188,
+    1.456
+   ],
+   "glb": "models/NT_CoverBracken_02.glb",
+   "thumb": "thumbs/NT_CoverBracken_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CoverBracken_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Shaded fronds",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#9A5A3A",
+     "swap": {
+      "48": "#9A5A3A",
+      "50": "#6B3A28"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "50": "#B79A6A",
+      "58": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CoverGrass_01",
+   "name": "Uncut hay clump",
+   "type": "nature/plants/cover",
+   "tags": [
+    "clump",
+    "cover",
+    "dry",
+    "farm",
+    "grass",
+    "green",
+    "hay",
+    "hide",
+    "meadow",
+    "nature",
+    "outdoor",
+    "plant",
+    "straw",
+    "tall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    1.141,
+    1.25,
+    1.091
+   ],
+   "glb": "models/NT_CoverGrass_01.glb",
+   "thumb": "thumbs/NT_CoverGrass_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CoverGrass_02"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Pale blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Hay",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "45": "#5E8C4A",
+      "10": "#8DB752"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "45": "#C49A5E",
+      "10": "#C9A06A",
+      "35": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CoverGrass_02",
+   "name": "Meadow grass clump",
+   "type": "nature/plants/cover",
+   "tags": [
+    "clump",
+    "cover",
+    "dry",
+    "farm",
+    "grass",
+    "green",
+    "hay",
+    "hide",
+    "meadow",
+    "nature",
+    "outdoor",
+    "plant",
+    "summer",
+    "tall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    1.079,
+    1.228,
+    1.103
+   ],
+   "glb": "models/NT_CoverGrass_02.glb",
+   "thumb": "thumbs/NT_CoverGrass_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CoverGrass_01"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Pale blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Summer",
+     "hex": "#D8BE6A",
+     "swap": {
+      "8": "#D8BE6A",
+      "49": "#D9B957"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "35": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CoverWeeds_01",
+   "name": "Tall weeds",
+   "type": "nature/plants/cover",
+   "tags": [
+    "autumn",
+    "clump",
+    "corner",
+    "cover",
+    "dry",
+    "farm",
+    "green",
+    "hide",
+    "nature",
+    "outdoor",
+    "overgrown",
+    "plant",
+    "tall",
+    "weeds"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    1.052,
+    1.294,
+    1.058
+   ],
+   "glb": "models/NT_CoverWeeds_01.glb",
+   "thumb": "thumbs/NT_CoverWeeds_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CoverWeeds_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "48": "#D9A441",
+      "50": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "50": "#B79A6A",
+      "10": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CoverWeeds_02",
+   "name": "Tall weeds, wide",
+   "type": "nature/plants/cover",
+   "tags": [
+    "autumn",
+    "clump",
+    "corner",
+    "cover",
+    "dry",
+    "farm",
+    "green",
+    "hide",
+    "nature",
+    "outdoor",
+    "overgrown",
+    "plant",
+    "tall",
+    "weeds"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    1.159,
+    1.201,
+    1.245
+   ],
+   "glb": "models/NT_CoverWeeds_02.glb",
+   "thumb": "thumbs/NT_CoverWeeds_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CoverWeeds_01"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "48": "#D9A441",
+      "50": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "50": "#B79A6A",
+      "10": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_Fern_01",
    "name": "Ostrich fern",
    "type": "nature/plants/fern",
@@ -85631,6 +87641,82 @@
    ]
   },
   {
+   "id": "NT_ReedsLight_01",
+   "name": "Reed clump, light",
+   "type": "nature/plants/reeds",
+   "tags": [
+    "autumn",
+    "cheap",
+    "dry",
+    "grass",
+    "green",
+    "lod",
+    "marsh",
+    "outdoor",
+    "plume",
+    "pond",
+    "reeds",
+    "water",
+    "wetland"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    1.472,
+    2.088,
+    1.498
+   ],
+   "glb": "models/NT_ReedsLight_01.glb",
+   "thumb": "thumbs/NT_ReedsLight_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Reeds_01",
+    "NT_Reeds_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Stems",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Plumes",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "48": "#D9A441",
+      "10": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "10": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_Reeds_01",
    "name": "Common reed",
    "type": "nature/plants/reeds",
@@ -85660,7 +87746,8 @@
    "parts": {},
    "clips": [],
    "variants": [
-    "NT_Reeds_02"
+    "NT_Reeds_02",
+    "NT_ReedsLight_01"
    ],
    "paintable": [
     {
@@ -85749,7 +87836,8 @@
    "parts": {},
    "clips": [],
    "variants": [
-    "NT_Reeds_01"
+    "NT_Reeds_01",
+    "NT_ReedsLight_01"
    ],
    "paintable": [
     {

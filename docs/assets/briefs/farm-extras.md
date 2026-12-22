@@ -88,3 +88,27 @@ All empty. A slot's z size is the clear height above a shelf, or below a hook.
 
 GV_Van_01's generator, black, "FBI" 0.46 m high cut into both sides as faces of the panel (the sliding door on the right), read
 from outside on each, and a roof light bar 0.92 m wide. No seal or badge.
+
+## Garden set (art/scripts/farm_vegetables.py, farm_staked.py, farm_cover.py, farm_container_light.py)
+
+For the farm map's gardens and fields. Everything is one mesh with the palette material, closed solids, nothing moves. Sizes are
+real ones; a leafy plant is built of single folded leaves and blades (never ball-shaped clumps), darker below (shapes
+shared in `farm_garden_kit.py`). Repeating strips run along x, end flat at half their length on both sides, and plants start inside the soil.
+
+| Model | Parts | Size (m) | Triangles at most |
+| --- | --- | --- | --- |
+| Cabbage_01, CabbageRow_01, CabbageField_01 | six-sided head in a cup of broad outer leaves; soil mound or ridge | plant 0.45 wide; rows 2 and 4 long | 600, 600, 500 |
+| Lettuce_01, LettuceRow_01, LettuceField_01 | frilled outer ring, upright inner ring, pale heart (field: outer ring and heart) | 0.4 wide | 600, 600, 500 |
+| CarrotTop_01, CarrotRow_01, CarrotField_01 | orange shoulder, feathery fronds with leaflets (field: fronds only) | 0.36 high | 600, 600, 500 |
+| PumpkinVine_01, PumpkinRow_01, PumpkinPatch_01 | ribbed pumpkins with stalks, trailing stem, broad leaves; patch on a 4 x 2 m bed | pumpkins 0.2 to 0.45 | 600 |
+| Tomato_01, TomatoRow_01 | stake, single folded leaves from the ground up, red fruit at leaf ends | 1.66 high, row 2 | 600 |
+| Beans_01, BeanRow_01 | pole, leaves, hanging pods; row with a top rail | 1.8 high, row 2 | 600 |
+| CoverGrass_01, _02 | uncut hay; meadow grass: broad blades and seed heads | 1.25 high, 1.3 wide | 200 |
+| CoverWeeds_01, _02 | broad upright leaves and docks, seed stems | 1.25 high, 1.1 to 1.3 wide | 200 |
+| CoverBracken_01, _02 | stems with notched triangular fronds, leaves at the foot | 1.2 to 1.25 high | 200 |
+| HayStubble_01 | straw-littered strip with three drill rows of cut stalks | 4.0 x 1.0, 0.18 high | 200 |
+| ReedsLight_01 | 14 stems, leaves, plumes | 2.0 high | 400 |
+| GC_ShippingContainer_RustyLight_01 | the rusty 20 ft container, coarser folds, doors shut and fixed | 2.44 x 6.06 x 2.59 | 2000 |
+
+The cover and the tomato and bean rows hide at least 90 % of someone crouching (1.05 m high, 0.6 m wide) behind
+their middle, seen from eight sides (`tests/test_garden.py`).
