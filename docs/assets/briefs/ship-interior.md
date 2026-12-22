@@ -41,13 +41,15 @@ A paternoster, 0.92 x 0.77 x 2.37. Six shelves (0.78 x 0.24, 0.40 clear above, t
 
 ## Example trophies
 
-Built (`art/scripts/ship_trophies.py`). All share a round foot 0.14 across and stay within 0.19 wide and 0.34 tall. The rank metal is the `gold` swatch and nothing else uses it, so ranks are paints: bronze `copper`, silver `metal_galv`, gold `gold`, alien `glow_white` (cool, pale).
+Built (`art/scripts/ship_trophies.py`). All share a round foot 0.14 across, stay within 0.20 wide above it and 0.36 tall (a niche is 0.30 by 0.36). The rank metal is the `gold` swatch and nothing else uses it, so ranks are paints: bronze `copper`, silver `metal_galv`, gold `gold`, alien `glow_white` (cool, pale).
 
-| Id | Trophy | Size | Triangles | Says |
+| Id | Trophy | Size | Triangles (ceiling) | Says |
 |---|---|---|---|---|
-| `SF_TrophyCow_01` | the library cow, thinned, legs dangling and nose up, 0.114 long, in a `clear_green` cone of light under a metal ring; the light stays inside the foot's rim | 0.14 x 0.14 x 0.34 | about 1,100 (at most 1,200) | first abduction |
-| `SF_TrophyHat_01` | crinkled foil cone with a turned-up brim edge and a bent tip on a dark dressmaker's stand | 0.17 x 0.17 x 0.31 | about 640 | fun |
-| `SF_TrophyCorn_01` | ear of corn with curved husk leaves, all in the rank metal | 0.18 x 0.17 x 0.34 | about 580 (at most 600) | the farm |
+| `SF_TrophyCow_01` | the library cow, thinned, legs dangling and nose up, 0.17 long, filling an open `clear_green` cone of light that widens downward and stops 3 cm above the foot; the ring it comes from on top | 0.20 x 0.20 x 0.35 | about 1,350 (1,600) | first abduction |
+| `SF_TrophyHat_01` | crinkled silver foil cone, long creases to a bent tip, its own edge turned up, on a slim rod hidden inside | 0.18 x 0.19 x 0.26 | about 630 (900) | fun |
+| `SF_TrophyCorn_01` | ear of corn with rows of single pyramid kernels, three broad husk leaves round the lower half, all in the rank metal | 0.16 x 0.16 x 0.34 | 900 (900) | the farm |
+
+The cow and its beam float above the foot on purpose.
 
 ### Further trophy ideas
 
