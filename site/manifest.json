@@ -14034,6 +14034,462 @@
    ]
   },
   {
+   "id": "GB_LookoutTower_01",
+   "name": "Fire lookout tower",
+   "type": "building/camp/lookout",
+   "tags": [
+    "brown-timber-brown-roof",
+    "brown-timber-green-roof",
+    "brown-timber-rust-roof",
+    "cab",
+    "campground",
+    "camping",
+    "catwalk",
+    "enterable",
+    "fire",
+    "forest",
+    "gray-timber-brown-roof",
+    "gray-timber-green-roof",
+    "gray-timber-rust-roof",
+    "grey-timber-brown-roof",
+    "grey-timber-green-roof",
+    "grey-timber-rust-roof",
+    "lookout",
+    "new",
+    "park",
+    "rural",
+    "stairs",
+    "tower",
+    "walk-through",
+    "watchtower"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 7756,
+   "size": [
+    7.84,
+    13.75,
+    10.84
+   ],
+   "glb": "models/GB_LookoutTower_01.glb",
+   "thumb": "thumbs/GB_LookoutTower_01.png",
+   "parts": {
+    "CabDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      9.0,
+      -2.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Cab door",
+     "short": "Cab",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_LookoutTower_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Timber",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Braces",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Stair treads",
+     "swatch": 146,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Cab walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Trim",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Shutters and door",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Deck and floor",
+     "swatch": 139,
+     "hex": "#6B4A2E",
+     "with": [
+      51
+     ]
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 0,
+     "hex": "#C9A06A",
+     "with": [
+      35
+     ]
+    },
+    {
+     "part": "Ceiling",
+     "swatch": 21,
+     "hex": "#B79A6A",
+     "with": [
+      143
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown timber, green roof",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Brown timber, brown roof",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Brown timber, rust roof",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#8A4A30"
+     }
+    },
+    {
+     "name": "Gray timber, green roof",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "1": "#6E685E",
+      "146": "#A8A196",
+      "139": "#77716A",
+      "51": "#77716A"
+     }
+    },
+    {
+     "name": "Gray timber, brown roof",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "1": "#6E685E",
+      "146": "#A8A196",
+      "139": "#77716A",
+      "51": "#77716A",
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Gray timber, rust roof",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "1": "#6E685E",
+      "146": "#A8A196",
+      "139": "#77716A",
+      "51": "#77716A",
+      "91": "#8A4A30"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RangerCabin_01",
+   "name": "Ranger station",
+   "type": "building/camp/ranger-station",
+   "tags": [
+    "cabin",
+    "campground",
+    "camping",
+    "chimney",
+    "dark-and-green",
+    "dark-and-rust",
+    "enterable",
+    "fireplace",
+    "forest",
+    "gray-and-brown",
+    "gray-and-rust",
+    "grey-and-brown",
+    "grey-and-rust",
+    "honey-and-brown",
+    "honey-and-green",
+    "honey-and-rust",
+    "interior",
+    "log",
+    "new",
+    "one-story",
+    "park",
+    "porch",
+    "ranger",
+    "rural",
+    "station",
+    "walk-through"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 14574,
+   "size": [
+    10.45,
+    6.31,
+    11.37
+   ],
+   "glb": "models/GB_RangerCabin_01.glb",
+   "thumb": "thumbs/GB_RangerCabin_01.png",
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.643,
+      0.36,
+      3.188
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.643,
+      0.36,
+      -3.188
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBunk": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.072,
+      0.36,
+      -0.043
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bunk",
+     "short": "Bunk",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.072,
+      0.36,
+      -0.757
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Fire",
+     "default": "Out",
+     "none": null,
+     "choices": [
+      {
+       "name": "Out",
+       "node": "Fire_Out"
+      },
+      {
+       "name": "Burning",
+       "node": "Fire_Burning"
+      }
+     ]
+    }
+   ],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_RangerCabin_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Logs",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Log ends",
+     "swatch": 30,
+     "hex": "#C9A25A"
+    },
+    {
+     "part": "Roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Log joints",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Outer trim",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Front door",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Window frames",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 0,
+     "hex": "#C9A06A",
+     "with": [
+      35
+     ]
+    },
+    {
+     "part": "Room floors",
+     "swatch": 1,
+     "hex": "#6B4A2E",
+     "with": [
+      51
+     ]
+    },
+    {
+     "part": "Ceiling",
+     "swatch": 21,
+     "hex": "#B79A6A",
+     "with": [
+      143
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey and green",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Honey and brown",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Honey and rust",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#8A4A30"
+     }
+    },
+    {
+     "name": "Dark and green",
+     "hex": "#5A3E28",
+     "swap": {
+      "80": "#5A3E28",
+      "30": "#9A7A50"
+     }
+    },
+    {
+     "name": "Dark and rust",
+     "hex": "#5A3E28",
+     "swap": {
+      "80": "#5A3E28",
+      "30": "#9A7A50",
+      "91": "#8A4A30"
+     }
+    },
+    {
+     "name": "Gray and brown",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "30": "#B9B3A6",
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Gray and rust",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "30": "#B9B3A6",
+      "91": "#8A4A30"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_Hospital_01",
    "name": "Community hospital",
    "type": "building/civic/hospital",
@@ -47839,7 +48295,6 @@
     "lid",
     "new",
     "shed",
-    "shelf",
     "storage",
     "workshop"
    ],
@@ -50676,7 +51131,6 @@
     "hooks",
     "new",
     "shed",
-    "shelf",
     "storage",
     "tools",
     "wall",
@@ -50771,7 +51225,6 @@
     "horse",
     "new",
     "shed",
-    "shelf",
     "stable",
     "storage",
     "tack",
@@ -50861,7 +51314,6 @@
     "long-handled",
     "new",
     "shed",
-    "shelf",
     "storage",
     "tools",
     "wall",
@@ -56010,8 +56462,8 @@
    "triangles": 656,
    "size": [
     0.356,
-    0.449,
-    0.308
+    0.326,
+    0.331
    ],
    "glb": "models/GT_Bucket_01.glb",
    "thumb": "thumbs/GT_Bucket_01.png",
@@ -56028,7 +56480,7 @@
       0.265,
       -0.0
      ],
-     "limit": 100.0,
+     "limit": -74.0,
      "rest": 0.0,
      "label": "Handle",
      "short": "Handle",
@@ -57716,6 +58168,77 @@
      "part": "Bin and lid",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GL_WorkLamp_01",
+   "name": "Work lamp on a stand",
+   "type": "fixtures/outdoor/work-lamp",
+   "tags": [
+    "farm",
+    "garage",
+    "lamp",
+    "light",
+    "new",
+    "outdoor",
+    "stand",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 724,
+   "size": [
+    0.61,
+    1.028,
+    0.575
+   ],
+   "glb": "models/GL_WorkLamp_01.glb",
+   "thumb": "thumbs/GL_WorkLamp_01.png",
+   "parts": {
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.87,
+      0.06
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GL_WorkLamp_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Lamp shell",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Stand",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cable and grips",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lens",
+     "swatch": 129,
+     "hex": "#B8BBBE"
     }
    ]
   },
@@ -121340,6 +121863,60 @@
      "short": "Front right",
      "group": "Doors"
     },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.375,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.375,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
     "ToolDoor_1": {
      "kind": "hinge",
      "axis": [
@@ -121452,6 +122029,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/RS_TowTruck_01.interactions.json",
+   "lights": 3,
    "paintable": [
     {
      "part": "Cab and body",
@@ -152201,6 +152779,512 @@
    ]
   },
   {
+   "id": "SF_HelmClean_01",
+   "name": "Clean helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "clean",
+    "cockpit",
+    "console",
+    "controls",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1808,
+   "size": [
+    1.6,
+    1.08,
+    0.803
+   ],
+   "glb": "models/SF_HelmClean_01.glb",
+   "thumb": "thumbs/SF_HelmClean_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmGrown_01",
+    "SF_HelmSalvage_01"
+   ],
+   "interactions": "models/SF_HelmClean_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Deck",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Screens",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_HelmGrown_01",
+   "name": "Grown helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "cockpit",
+    "console",
+    "controls",
+    "grown",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2588,
+   "size": [
+    1.57,
+    1.078,
+    0.799
+   ],
+   "glb": "models/SF_HelmGrown_01.glb",
+   "thumb": "thumbs/SF_HelmGrown_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmClean_01",
+    "SF_HelmSalvage_01"
+   ],
+   "interactions": "models/SF_HelmGrown_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Deck",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Bone legs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Screens",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    }
+   ]
+  },
+  {
+   "id": "SF_HelmSalvage_01",
+   "name": "Salvage helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "cockpit",
+    "console",
+    "controls",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "salvage",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2232,
+   "size": [
+    1.6,
+    1.079,
+    0.794
+   ],
+   "glb": "models/SF_HelmSalvage_01.glb",
+   "thumb": "thumbs/SF_HelmSalvage_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmClean_01",
+    "SF_HelmGrown_01"
+   ],
+   "interactions": "models/SF_HelmSalvage_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Pedestal and panel",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Legs and panel",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Wells and feet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Screen frames",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
    "id": "SH_CableTangle_01",
    "name": "Cable tangle",
    "type": "sci-fi/debris/cable-tangle",
@@ -164186,6 +165270,2269 @@
    ]
   },
   {
+   "id": "SF_TrophyCarouselClean_01",
+   "name": "Clean trophy carousel",
+   "type": "sci-fi/trophy-case/carousel",
+   "tags": [
+    "alien",
+    "carousel",
+    "case",
+    "clean",
+    "cover",
+    "display",
+    "endless",
+    "interior",
+    "lit",
+    "new",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6820,
+   "size": [
+    0.999,
+    2.145,
+    1.004
+   ],
+   "glb": "models/SF_TrophyCarouselClean_01.glb",
+   "thumb": "thumbs/SF_TrophyCarouselClean_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.383,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.839,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.295,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.803,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCarouselRoyal_01",
+    "SF_TrophyCarouselGrown_01",
+    "SF_TrophyCarouselSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyCarouselClean_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCarouselGrown_01",
+   "name": "Grown trophy carousel",
+   "type": "sci-fi/trophy-case/carousel",
+   "tags": [
+    "alien",
+    "carousel",
+    "case",
+    "cover",
+    "display",
+    "endless",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 9296,
+   "size": [
+    0.999,
+    2.145,
+    1.004
+   ],
+   "glb": "models/SF_TrophyCarouselGrown_01.glb",
+   "thumb": "thumbs/SF_TrophyCarouselGrown_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.383,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.839,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.295,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.803,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCarouselRoyal_01",
+    "SF_TrophyCarouselClean_01",
+    "SF_TrophyCarouselSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyCarouselGrown_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCarouselRoyal_01",
+   "name": "Royal trophy carousel",
+   "type": "sci-fi/trophy-case/carousel",
+   "tags": [
+    "alien",
+    "carousel",
+    "case",
+    "cover",
+    "display",
+    "endless",
+    "interior",
+    "lit",
+    "new",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 7352,
+   "size": [
+    0.999,
+    2.145,
+    1.004
+   ],
+   "glb": "models/SF_TrophyCarouselRoyal_01.glb",
+   "thumb": "thumbs/SF_TrophyCarouselRoyal_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.383,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.839,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.295,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.803,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCarouselClean_01",
+    "SF_TrophyCarouselGrown_01",
+    "SF_TrophyCarouselSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyCarouselRoyal_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Niche walls",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCarouselSalvage_01",
+   "name": "Salvage trophy carousel",
+   "type": "sci-fi/trophy-case/carousel",
+   "tags": [
+    "alien",
+    "carousel",
+    "case",
+    "cover",
+    "display",
+    "endless",
+    "interior",
+    "lit",
+    "new",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 7532,
+   "size": [
+    0.999,
+    2.145,
+    1.004
+   ],
+   "glb": "models/SF_TrophyCarouselSalvage_01.glb",
+   "thumb": "thumbs/SF_TrophyCarouselSalvage_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.383,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.839,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.295,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.803,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCarouselRoyal_01",
+    "SF_TrophyCarouselClean_01",
+    "SF_TrophyCarouselGrown_01"
+   ],
+   "interactions": "models/SF_TrophyCarouselSalvage_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wall panels",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Posts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Old patches",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseClean_01",
+   "name": "Clean trophy case, one ring",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "clean",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3408,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseClean_01.glb",
+   "thumb": "thumbs/SF_TrophyCaseClean_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseClean_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseClean_02",
+   "name": "Clean trophy case, two rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "clean",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 4908,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseClean_02.glb",
+   "thumb": "thumbs/SF_TrophyCaseClean_02.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseClean_02.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseClean_03",
+   "name": "Clean trophy case, three rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "clean",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5840,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseClean_03.glb",
+   "thumb": "thumbs/SF_TrophyCaseClean_03.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.28,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseClean_03.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Edge lips",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseGrown_01",
+   "name": "Grown trophy case, one ring",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3540,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseGrown_01.glb",
+   "thumb": "thumbs/SF_TrophyCaseGrown_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseGrown_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseGrown_02",
+   "name": "Grown trophy case, two rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5172,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseGrown_02.glb",
+   "thumb": "thumbs/SF_TrophyCaseGrown_02.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseGrown_02.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseGrown_03",
+   "name": "Grown trophy case, three rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6236,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseGrown_03.glb",
+   "thumb": "thumbs/SF_TrophyCaseGrown_03.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.28,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseGrown_03.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseRoyal_01",
+   "name": "Royal trophy case, one ring",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3492,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseRoyal_01.glb",
+   "thumb": "thumbs/SF_TrophyCaseRoyal_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseRoyal_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseRoyal_02",
+   "name": "Royal trophy case, two rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5076,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseRoyal_02.glb",
+   "thumb": "thumbs/SF_TrophyCaseRoyal_02.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseRoyal_02.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Niche walls",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseRoyal_03",
+   "name": "Royal trophy case, three rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6092,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseRoyal_03.glb",
+   "thumb": "thumbs/SF_TrophyCaseRoyal_03.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.28,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseRoyal_03.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Niche walls",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseSalvage_01",
+   "name": "Salvage trophy case, one ring",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3552,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseSalvage_01.glb",
+   "thumb": "thumbs/SF_TrophyCaseSalvage_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseSalvage_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wall panels",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Posts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseSalvage_02",
+   "name": "Salvage trophy case, two rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5196,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseSalvage_02.glb",
+   "thumb": "thumbs/SF_TrophyCaseSalvage_02.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseSalvage_02.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wall panels",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Posts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseSalvage_03",
+   "name": "Salvage trophy case, three rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6272,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseSalvage_03.glb",
+   "thumb": "thumbs/SF_TrophyCaseSalvage_03.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.28,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02"
+   ],
+   "interactions": "models/SF_TrophyCaseSalvage_03.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wall panels",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Posts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCow_01",
+   "name": "Abducted cow trophy",
+   "type": "sci-fi/trophy/cow",
+   "tags": [
+    "abduction",
+    "alien",
+    "animal",
+    "award",
+    "beam",
+    "bronze",
+    "cow",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "tractor",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1354,
+   "size": [
+    0.2,
+    0.354,
+    0.2
+   ],
+   "glb": "models/SF_TrophyCow_01.glb",
+   "thumb": "thumbs/SF_TrophyCow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCorn_01",
+   "name": "Golden corn trophy",
+   "type": "sci-fi/trophy/golden-corn",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "circle",
+    "cob",
+    "corn",
+    "crop",
+    "farm",
+    "gold",
+    "interior",
+    "maize",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 900,
+   "size": [
+    0.16,
+    0.342,
+    0.16
+   ],
+   "glb": "models/SF_TrophyCorn_01.glb",
+   "thumb": "thumbs/SF_TrophyCorn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyHat_01",
+   "name": "Tinfoil hat trophy with glasses",
+   "type": "sci-fi/trophy/tinfoil-hat",
+   "tags": [
+    "aerial",
+    "alien",
+    "award",
+    "bronze",
+    "bust",
+    "foil",
+    "glasses",
+    "gold",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "tinfoil",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1096,
+   "size": [
+    0.176,
+    0.304,
+    0.163
+   ],
+   "glb": "models/SF_TrophyHat_01.glb",
+   "thumb": "thumbs/SF_TrophyHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyHat_02"
+   ],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyHat_02",
+   "name": "Tinfoil hat trophy with aerials",
+   "type": "sci-fi/trophy/tinfoil-hat",
+   "tags": [
+    "aerial",
+    "alien",
+    "antennae",
+    "award",
+    "bronze",
+    "bust",
+    "foil",
+    "gold",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "tinfoil",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 960,
+   "size": [
+    0.181,
+    0.329,
+    0.16
+   ],
+   "glb": "models/SF_TrophyHat_02.glb",
+   "thumb": "thumbs/SF_TrophyHat_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyHat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
    "id": "SP_Moon_01",
    "name": "Moon",
    "type": "space/moon/moon",
@@ -172520,7 +175867,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5632,
+   "triangles": 5678,
    "size": [
     2.09,
     2.52,
@@ -172673,6 +176020,114 @@
      "short": "Glove box",
      "group": "Other"
     },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.33,
+      2.43,
+      1.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.33,
+      2.43,
+      1.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      1.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.61,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.61,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    },
     "CabinetDoor_1": {
      "kind": "hinge",
      "axis": [
@@ -172749,6 +176204,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Ambulance_White_01.interactions.json",
+   "lights": 6,
    "paintable": [
     {
      "part": "Body",
@@ -172882,6 +176338,1203 @@
    ]
   },
   {
+   "id": "GV_Police_Deputy_01",
+   "name": "Deputy's SUV",
+   "type": "vehicles/road/police",
+   "tags": [
+    "black",
+    "emergency",
+    "enforcement",
+    "law",
+    "lightbar",
+    "new",
+    "rural",
+    "sheriff",
+    "suv",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5736,
+   "size": [
+    2.03,
+    1.97,
+    5.045
+   ],
+   "glb": "models/GV_Police_Deputy_01.glb",
+   "thumb": "thumbs/GV_Police_Deputy_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.1236,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.788,
+      -2.349
+     ],
+     "limit": 80.0,
+     "rest": 0.0,
+     "label": "Liftgate",
+     "short": "Liftgate",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.41,
+      1.885,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.41,
+      1.885,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.885,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_Deputy_01.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Engine and trim",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Doors and roof",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GV_Police_FBI_SUV_01",
+   "name": "Federal SUV, unmarked",
+   "type": "vehicles/road/police",
+   "tags": [
+    "agents",
+    "blue",
+    "emergency",
+    "fbi",
+    "government",
+    "hidden",
+    "lights",
+    "modern",
+    "new",
+    "suv",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5740,
+   "size": [
+    1.98,
+    1.83,
+    4.954
+   ],
+   "glb": "models/GV_Police_FBI_SUV_01.glb",
+   "thumb": "thumbs/GV_Police_FBI_SUV_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.1236,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.788,
+      -2.349
+     ],
+     "limit": 80.0,
+     "rest": 0.0,
+     "label": "Liftgate",
+     "short": "Liftgate",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_FBI_SUV_01.interactions.json",
+   "lights": 6,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Floor and engine",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
+   "id": "GV_Police_MIB_SUV_01",
+   "name": "Black SUV, unmarked",
+   "type": "vehicles/road/police",
+   "tags": [
+    "agents",
+    "black",
+    "emergency",
+    "government",
+    "hidden",
+    "lights",
+    "mib",
+    "modern",
+    "new",
+    "suv",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5740,
+   "size": [
+    1.98,
+    1.83,
+    4.954
+   ],
+   "glb": "models/GV_Police_MIB_SUV_01.glb",
+   "thumb": "thumbs/GV_Police_MIB_SUV_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.1236,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.788,
+      -2.349
+     ],
+     "limit": 80.0,
+     "rest": 0.0,
+     "label": "Liftgate",
+     "short": "Liftgate",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_MIB_SUV_01.interactions.json",
+   "lights": 6,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 150,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Floor and engine",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
+   "id": "GV_Police_MIB_Sedan_01",
+   "name": "Black sedan, unmarked",
+   "type": "vehicles/road/police",
+   "tags": [
+    "agents",
+    "black",
+    "emergency",
+    "government",
+    "hidden",
+    "lights",
+    "mib",
+    "modern",
+    "new",
+    "sedan",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5936,
+   "size": [
+    1.98,
+    1.505,
+    4.954
+   ],
+   "glb": "models/GV_Police_MIB_Sedan_01.glb",
+   "thumb": "thumbs/GV_Police_MIB_Sedan_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9739,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_MIB_Sedan_01.interactions.json",
+   "lights": 6,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 150,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Floor and grille bars",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Bumpers and trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Seats",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
    "id": "GV_Police_Sheriff_01",
    "name": "Sheriff's cruiser",
    "type": "vehicles/road/police",
@@ -172898,7 +177551,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5978,
+   "triangles": 5984,
    "size": [
     2.03,
     1.645,
@@ -173104,11 +177757,66 @@
      "label": "Trunk",
      "short": "Trunk",
      "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.41,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.41,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
     }
    },
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Police_Sheriff_01.interactions.json",
+   "lights": 3,
    "paintable": [
     {
      "part": "Body",
@@ -173129,6 +177837,318 @@
      "part": "Doors and roof",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GV_Police_StatePolice_01",
+   "name": "State police cruiser",
+   "type": "vehicles/road/police",
+   "tags": [
+    "blue",
+    "emergency",
+    "enforcement",
+    "highway",
+    "law",
+    "lightbar",
+    "new",
+    "rural",
+    "sedan",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5984,
+   "size": [
+    2.03,
+    1.645,
+    5.045
+   ],
+   "glb": "models/GV_Police_StatePolice_01.glb",
+   "thumb": "thumbs/GV_Police_StatePolice_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9739,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.41,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.41,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.56,
+      -0.24
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_StatePolice_01.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Engine and trim",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     },
     {
      "part": "Seats",
@@ -175199,20 +180219,19 @@
    "type": "vehicles/road/van",
    "tags": [
     "agents",
-    "bar",
     "black",
     "emergency",
     "fbi",
     "government",
     "lettering",
-    "light",
+    "lightbar",
     "modern",
     "new",
     "urban"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5294,
+   "triangles": 5308,
    "size": [
     2.09,
     2.36,
@@ -175418,11 +180437,66 @@
      "label": "Rear left door",
      "short": "Rear left",
      "group": "Doors"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.31,
+      2.283,
+      1.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.31,
+      2.283,
+      1.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.283,
+      1.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
     }
    },
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Van_Fbi_01.interactions.json",
+   "lights": 3,
    "paintable": [
     {
      "part": "Body",
@@ -177220,6 +182294,237 @@
      "part": "Seats",
      "swatch": 126,
      "hex": "#9A5530"
+    }
+   ]
+  },
+  {
+   "id": "SH_GreySaucer_01",
+   "name": "Grey saucer shuttle",
+   "type": "vehicles/ship/grey-saucer",
+   "tags": [
+    "alien",
+    "flying",
+    "grey",
+    "legs",
+    "lift",
+    "new",
+    "ramp",
+    "saucer",
+    "sci-fi",
+    "ship",
+    "shuttle",
+    "silver",
+    "ufo",
+    "walk-in"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 13710,
+   "size": [
+    18.18,
+    8.44,
+    18.18
+   ],
+   "glb": "models/SH_GreySaucer_01.glb",
+   "thumb": "thumbs/SH_GreySaucer_01.png",
+   "parts": {
+    "ShipPod": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      3.0,
+      -0.0
+     ],
+     "limit": -2.75,
+     "rest": -2.75,
+     "label": "Ship pod",
+     "short": "Ship pod",
+     "group": "Other"
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.45,
+      -4.05
+     ],
+     "limit": -100.522,
+     "rest": -100.522,
+     "under": [
+      "ShipPod"
+     ],
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
+    },
+    "LiftDisc": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.45,
+      0.45,
+      0.7
+     ],
+     "limit": 6.12,
+     "rest": 0.0,
+     "under": [
+      "ShipPod"
+     ],
+     "label": "Lift disc",
+     "short": "Lift disc",
+     "group": "Other"
+    },
+    "ShipLeg_1": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.0,
+      -0.866025
+     ],
+     "pivot": [
+      4.2435,
+      3.3609,
+      -2.45
+     ],
+     "limit": 84.237,
+     "rest": 84.237,
+     "label": "Landing leg 1",
+     "short": "Landing leg 1",
+     "group": "Other"
+    },
+    "ShipLegPad_1": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.0,
+      -0.866025
+     ],
+     "pivot": [
+      5.4208,
+      0.19,
+      -3.1297
+     ],
+     "limit": -65.011,
+     "rest": -65.011,
+     "label": "Ship leg pad 1",
+     "short": "Ship leg pad 1",
+     "group": "Other"
+    },
+    "ShipLeg_2": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.0,
+      0.866025
+     ],
+     "pivot": [
+      -4.2435,
+      3.3609,
+      -2.45
+     ],
+     "limit": 84.237,
+     "rest": 84.237,
+     "label": "Landing leg 2",
+     "short": "Landing leg 2",
+     "group": "Other"
+    },
+    "ShipLegPad_2": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.0,
+      0.866025
+     ],
+     "pivot": [
+      -5.4208,
+      0.19,
+      -3.1297
+     ],
+     "limit": -65.011,
+     "rest": -65.011,
+     "label": "Ship leg pad 2",
+     "short": "Ship leg pad 2",
+     "group": "Other"
+    },
+    "ShipLeg_3": {
+     "kind": "hinge",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pivot": [
+      -0.0,
+      3.3609,
+      4.9
+     ],
+     "limit": 84.237,
+     "rest": 84.237,
+     "label": "Landing leg 3",
+     "short": "Landing leg 3",
+     "group": "Other"
+    },
+    "ShipLegPad_3": {
+     "kind": "hinge",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pivot": [
+      -0.0,
+      0.19,
+      6.2594
+     ],
+     "limit": -65.011,
+     "rest": -65.011,
+     "label": "Ship leg pad 3",
+     "short": "Ship leg pad 3",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SH_GreySaucer_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Trim and legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Room walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Seats",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     }
    ]
   },
