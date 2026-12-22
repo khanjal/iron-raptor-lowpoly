@@ -2,10 +2,10 @@
 
 from math import pi, sin
 
-from mathutils import Quaternion, Vector
+from mathutils import Vector
 
 from alien_rig import Body, plant, stand, wave
-from alien_shapes import ball, flow, lens, path, skin, spike
+from alien_shapes import ball, flow, path, skin, spike
 
 EYE, MOUTH, TOOTH = "glow_red", "black", "horn_cream"
 SIDES = (("L", 1), ("R", -1))
@@ -13,7 +13,7 @@ SIDES = (("L", 1), ("R", -1))
 
 def _hand(p, at, s, forward, colour, size, fingers=4, claws=True):
     """A splayed hand flat on the floor, its long fingers reaching."""
-    x, y, z = at
+    x, y, _ = at
     palm = (x + s * 0.02, y - 0.09 * forward * size, 0.05)
     path(p, colour, (at, palm), (0.05 * size, (0.085 * size, 0.045)), n=6)
     spread = ((-0.14, -0.29), (0.02, -0.36), (0.17, -0.26), (0.22, -0.03))[:fingers]
@@ -43,10 +43,19 @@ def _limb(body, name, s, parent, root, elbow, wrist, skin_colour, joint, size=1.
     return upper, lower, hand
 
 
+def _banded(top, under, base, high, low):
+    """A skin() picker: `top` on the faces looking up (above `high`), `under` on those looking down (below `low`), else `base`."""
+    def pick(_i, _j, way):
+        if way.z > high:
+            return top
+        return under if way.z < low else base
+    return pick
+
+
 def _trunk(p, rows, skin_colour, stripe, belly, n=12):
     """A trunk of rows (y, z, half width, half height): a dark ridge down the back, a pale belly."""
     skin(p, [((0, y, z), (0, 1, 0), rx, rz) for y, z, rx, rz in rows],
-         lambda i, j, d: stripe if d.z > 0.9 else (belly if d.z < -0.55 else skin_colour), n=n)
+         _banded(stripe, belly, skin_colour, 0.9, -0.55), n=n)
 
 
 def _spines(p, points, high):
@@ -138,7 +147,7 @@ def crawler_1():
         flow(p, hide, ((0, -0.48, 0.36), (0, -0.68, 0.28), (0, -0.86, 0.3)), (0.14, 0.11, 0.11), n=10, steps=2)
     with b.bone("Head", "Neck", (0, -0.82, 0.3)) as p:
         skin(p, [((0, y, z), (0, -1, 0), rx, rz) for y, z, rx, rz in ((-0.76, 0.3, 0.13, 0.1), (-0.93, 0.33, 0.42, 0.14), (-1.07, 0.34, 0.5, 0.11), (-1.17, 0.33, 0.42, 0.055))],
-             lambda i, j, d: ridge if d.z > 0.92 else (MOUTH if d.z < -0.7 else hide), n=14)
+             _banded(ridge, MOUTH, hide, 0.92, -0.7), n=14)
         _red_eyes(p, [(0.13, -1.15, 0.385, 1.15), (0.26, -1.145, 0.375, 0.95), (0.37, -1.12, 0.36, 0.75)], 0.043)
         _fangs(p, -1.165, 0.305, 0.34, 9, -1, 0.09)
     with b.bone("Jaw", "Head", (0, -0.85, 0.24)) as p:
@@ -152,16 +161,8 @@ def crawler_1():
     return b, _clips(legs, ("Tail_L", "Tail_R"), [("Jaw", (0.8, 0), 1)], (0.34, 0.14, 0.65, 0.03, 0.012, 3.0), (0.52, 0.22, 0.45, 0.035, 0.022, 6.0))
 
 
-def crawler_2():
-    """The long adult: a broad head shield, a long ringed neck, a low body on many short legs."""
-    b = Body("GA_Crawler_02", "Body", (0, 0.35, 0.34))
-    hide, joint, ridge, belly = "dead_wood", "dark_brown", "fabric_brown", "wood_grey"
-    rows = []
-    for k, y in enumerate((-0.35, -0.02, 0.31, 0.64, 0.97, 1.3)):
-        w = (0.3, 0.34, 0.33, 0.3, 0.26, 0.2)[k]
-        rows += [(y - 0.13, 0.32, w * 0.62, 0.11), (y + 0.05, 0.36, w, 0.17)]
-    _trunk(b.p, rows + [(1.55, 0.3, 0.08, 0.07)], hide, ridge, belly)
-    _spines(b.p, [(-0.3, 0.5), (0.03, 0.51), (0.36, 0.51), (0.69, 0.5), (1.02, 0.49), (1.35, 0.47)], 0.11)
+def _long_neck(b, hide, ridge, belly):
+    """The second crawler's ringed neck in two bones and its head under a broad shield."""
     with b.bone("Neck", "Body", (0, -0.42, 0.34)) as p:
         for k in range(2):
             _trunk(p, [(-0.45 - 0.17 * k, 0.35 + 0.07 * k, 0.09, 0.08), (-0.55 - 0.17 * k, 0.385 + 0.07 * k, 0.155, 0.13), (-0.65 - 0.17 * k, 0.42 + 0.07 * k, 0.09, 0.08)], hide, ridge, belly, n=8)
@@ -179,6 +180,10 @@ def crawler_2():
         ball(p, hide, (0, -1.28, 0.42), 0.17, n=10, rings=5, squash=0.85)
         _red_eyes(p, [(0.1, -1.475, 0.47, 1.0), (0.26, -1.45, 0.49, 0.8)], 0.055)
         ball(p, MOUTH, (0, -1.41, 0.34), 0.1, n=10, rings=5, squash=0.7)
+
+
+def _side_jaws(b, hide):
+    """Two jaws closing from the sides: [(bone, turn axis, side)] for the clips."""
     jaws = []
     for side, s in SIDES:
         root = (s * 0.11, -1.36, 0.34)
@@ -187,6 +192,21 @@ def crawler_2():
             for x, y, z in ((0.215, -1.53, 0.262), (0.13, -1.645, 0.228)):
                 spike(p, TOOTH, (s * x, y, z), (s * (x - 0.1), y - 0.01, z), 0.022)
         jaws.append((f"Jaw_{side}", (0, 1.0), s))
+    return jaws
+
+
+def crawler_2():
+    """The long adult: a broad head shield, a long ringed neck, a low body on many short legs."""
+    b = Body("GA_Crawler_02", "Body", (0, 0.35, 0.34))
+    hide, joint, ridge, belly = "dead_wood", "dark_brown", "fabric_brown", "wood_grey"
+    rows = []
+    for k, y in enumerate((-0.35, -0.02, 0.31, 0.64, 0.97, 1.3)):
+        w = (0.3, 0.34, 0.33, 0.3, 0.26, 0.2)[k]
+        rows += [(y - 0.13, 0.32, w * 0.62, 0.11), (y + 0.05, 0.36, w, 0.17)]
+    _trunk(b.p, rows + [(1.55, 0.3, 0.08, 0.07)], hide, ridge, belly)
+    _spines(b.p, [(-0.3, 0.5), (0.03, 0.51), (0.36, 0.51), (0.69, 0.5), (1.02, 0.49), (1.35, 0.47)], 0.11)
+    _long_neck(b, hide, ridge, belly)
+    jaws = _side_jaws(b, hide)
     limbs = []
     offsets = []
     for k, y in enumerate((-0.28, 0.18, 0.66, 1.16)):

@@ -7,7 +7,7 @@ from math import cos, radians, sin
 from mathutils import Euler, Vector
 
 from alien_rig import Body, wave
-from alien_shapes import ball, eye, path, slab, spike, torus
+from alien_shapes import ball, eye, path, slab, torus
 
 FRAME, DARK, LIGHT, PUPIL = "metal_galv", "metal_dark", "glow_amber", "black"
 

@@ -6,7 +6,7 @@ from math import pi, sin
 from mathutils import Vector
 
 from alien_rig import Body, plant, stand, wave
-from alien_shapes import ball, flow, lens, path, skin, slab, spike, stack, strand, torus
+from alien_shapes import ball, flow, path, skin, slab, spike, stack, strand, torus
 
 MUSCLE, DEEP, BONE, SKIN, TUBE, LIGHT, DARK = "meat_red", "fabric_red", "horn_cream", "pink", "rubber", "glow_green", "black"
 SIDES = (("L", 1), ("R", -1))
@@ -68,19 +68,26 @@ def _legs(body, thick, spread):
             _foot(p, ankle, s, thick)
 
 
+def _chest_colour(i, j, way):
+    """Skin over the back and the top, muscle strands elsewhere."""
+    if way.y > 0.5 or i == 3:
+        return SKIN
+    return DEEP if j % 2 else MUSCLE
+
+
 def _trunk(body):
     """Hips (main bone), a waist of bare bone and tube, and the chest on the Spine: flesh with bone ribs and grown skin."""
     p = body.p
     skin(p, [((0, 0.12, z), (0, 0, 1), rx, ry) for z, rx, ry in ((0.9, 0.09, 0.08), (0.97, 0.22, 0.17), (1.08, 0.2, 0.15), (1.14, 0.1, 0.09))],
          lambda i, j, d: DEEP if i == 1 else SKIN, n=10)
     with body.bone("Spine", "Hips", (0, 0.11, 1.1)) as p:
-        for k, z in enumerate((1.11, 1.19, 1.27)):
+        for z in (1.11, 1.19, 1.27):
             stack(p, BONE, [(z - 0.045, 0, 0.11, 0.07, 0.065), (z, 0, 0.11, 0.1, 0.09), (z + 0.045, 0, 0.11, 0.065, 0.06)], n=8)
         for s in (-1, 1):
             _tube(p, ((s * 0.13, 0.14, 1.06), (s * 0.18, 0.13, 1.2), (s * 0.2, 0.08, 1.33)), 0.032)
         skin(p, [((0, y, z), (0, 0, 1), rx, ry) for z, y, rx, ry in ((1.28, 0.07, 0.17, 0.14), (1.45, 0.0, 0.36, 0.25), (1.66, 0.05, 0.43, 0.28), (1.82, 0.13, 0.28, 0.19), (1.9, 0.16, 0.08, 0.06))],
-             lambda i, j, d: SKIN if d.y > 0.5 or i == 3 else (DEEP if j % 2 else MUSCLE), n=14)
-        for k, (z, y, w) in enumerate(((1.4, -0.245, 0.24), (1.52, -0.27, 0.3), (1.64, -0.275, 0.33))):
+             _chest_colour, n=14)
+        for z, y, w in ((1.4, -0.245, 0.24), (1.52, -0.27, 0.3), (1.64, -0.275, 0.33)):
             for s in (-1, 1):
                 flow(p, BONE, ((s * 0.02, y, z - 0.03), (s * w * 0.6, y + 0.01, z), (s * w, y + 0.13, z + 0.06)), (0.026, 0.03, 0.012), n=4, steps=1)
         path(p, BONE, ((0, -0.255, 1.36), (0, -0.275, 1.52), (0, -0.265, 1.7)), (0.035, 0.045, 0.03), n=6)
@@ -267,7 +274,7 @@ def synth_3():
         _muscle(p, (-0.74, 0.0, 1.32), (-0.76, -0.36, 1.1), 0.17)
         outline = ((-1.14, 0.44), (-0.84, 0.24), (-0.48, 0.44), (-0.4, 1.64), (-0.78, 1.94), (-1.2, 1.64))
         slab(p, SKIN, [(x, -0.46, z) for x, z in outline], (0, 0.1, 0))
-        for k, z in enumerate((0.52, 0.78, 1.04, 1.3)):
+        for z in (0.52, 0.78, 1.04, 1.3):
             flow(p, BONE, ((-1.16, -0.47, z + 0.1), (-0.8, -0.55, z), (-0.44, -0.47, z + 0.1)), (0.035, 0.065, 0.035), n=6, steps=1)
         flow(p, BONE, ((-0.8, -0.5, 0.26), (-0.8, -0.55, 1.1), (-0.78, -0.5, 1.92)), (0.04, 0.06, 0.035), n=6, steps=1)
     with b.bone("UpperArm_L", "Spine", (0.46, 0.02, 1.64)) as p:

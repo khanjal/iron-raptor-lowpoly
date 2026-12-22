@@ -2,6 +2,7 @@
 tools/catalog.py takes these in; plain data, no Blender."""
 
 BASE = "As built"
+GLOWING = "light glow see-through floating cyan"
 CLAWS, SHELL_PARTS = "horn_cream", ("Shell", "Underside", "Joints", "Claws", "Eyes")
 CRAWLER_PARTS = ("Hide", "Joints", "Ridge", "Belly", "Eyes")
 WATCHER_PARTS = ("Robe", "Trim", "Under-robe", "Skin", "Eyes")
@@ -55,9 +56,9 @@ INSECT_SAND = {"Green": ("tractor_green", "corn_leaf", "leaf_dark"), "White": ("
 
 # race slug -> [(art key, id, name, tags, paints)]; the three of a race are variants of each other
 RACES = {
-    "energy-being": [("energy_1", "GA_EnergyBeing_01", "Energy being, flame", "light glow see-through floating cyan", _energy()),
-                     ("energy_2", "GA_EnergyBeing_02", "Energy being, horned", "light glow see-through floating cyan", _energy()),
-                     ("energy_3", "GA_EnergyBeing_03", "Energy being, trailing", "light glow see-through floating cyan", _energy())],
+    "energy-being": [("energy_1", "GA_EnergyBeing_01", "Energy being, flame", GLOWING, _energy()),
+                     ("energy_2", "GA_EnergyBeing_02", "Energy being, horned", GLOWING, _energy()),
+                     ("energy_3", "GA_EnergyBeing_03", "Energy being, trailing", GLOWING, _energy())],
     "insectoid": [("insectoid_1", "GA_Insectoid_01", "Insectoid, mantis", "bug green mandibles claws", _insectoid("tractor_green", "corn_leaf", "leaf_dark", INSECT_GREEN)),
                   ("insectoid_2", "GA_Insectoid_02", "Insectoid, horned", "bug brown mandibles claws", _insectoid("rust_dark", "rust", "black", INSECT_RUST)),
                   ("insectoid_3", "GA_Insectoid_03", "Insectoid, slender", "bug tan mandibles claws", _insectoid("crust", "teddy", "dark_brown", INSECT_SAND))],

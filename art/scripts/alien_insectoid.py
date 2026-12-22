@@ -3,7 +3,7 @@
 
 from math import pi, sin
 
-from mathutils import Quaternion, Vector
+from mathutils import Vector
 
 from alien_rig import Body, plant, stand, wave
 from alien_shapes import ball, eye, flow, path, skin, spike
@@ -108,10 +108,28 @@ def _trunk(body, shell, under, joint, rows, hip_z, plates):
             _plate(p, shell, (0, y, z), rx, ry, tall, n=10)
 
 
+def _ringed(shell, under, joint):
+    """A skin() picker for an abdomen: pale underneath, the rest in rings of shell and joint."""
+    def pick(i, _j, way):
+        if way.z < -0.2:
+            return under
+        return shell if i % 2 else joint
+    return pick
+
+
+def _seamed(shell, under, joint):
+    """A skin() picker for a domed back: a seam down the middle, pale underneath."""
+    def pick(_i, _j, way):
+        if abs(way.x) < 0.16 and way.z > 0.3:
+            return joint
+        return under if way.z < -0.35 else shell
+    return pick
+
+
 def _abdomen(body, shell, under, joint, rows, bands):
     with body.bone("Abdomen", "Hips", (0, 0.2, rows[0][1])) as p:
         _joint(p, joint, (0, 0.2, rows[0][1]), 0.1)
-        skin(p, [((0, y, z), (0, 1, 0), rx, rz) for y, z, rx, rz in rows], lambda i, j, d: under if d.z < -0.2 else (shell if i % 2 else joint), n=10)
+        skin(p, [((0, y, z), (0, 1, 0), rx, rz) for y, z, rx, rz in rows], _ringed(shell, under, joint), n=10)
         for y, z, rx, rz in bands:
             path(p, shell, ((0, y - 0.09, z + 0.035), (0, y, z + 0.03), (0, y + 0.1, z - 0.01)), ((rx * 1.02, rz * 0.9), (rx, rz), (rx * 0.6, rz * 0.5)), n=10)
 
@@ -245,7 +263,7 @@ def insectoid_3():
         _joint(p, joint, (0, 0.2, 0.86), 0.14)
         skin(p, [((0, y, z), (0, 1, 0), rx, rz) for y, z, rx, rz in ((-0.14, 1.1, 0.14, 0.1), (0.04, 1.16, 0.34, 0.2), (0.3, 1.13, 0.42, 0.28),
                                                                       (0.58, 0.95, 0.34, 0.24), (0.8, 0.72, 0.19, 0.14), (0.93, 0.55, 0.012, 0.012))],
-             lambda i, j, d: joint if abs(d.x) < 0.16 and d.z > 0.3 else (under if d.z < -0.35 else shell), n=10)
+             _seamed(shell, under, joint), n=10)
         for y, z, rx in ((0.18, 1.2, 0.41), (0.46, 1.1, 0.4)):
             path(p, shell, ((0, y - 0.08, z + 0.05), (0, y, z + 0.02), (0, y + 0.08, z - 0.08)), ((rx * 0.9, 0.2), (rx, 0.22), (rx * 0.8, 0.17)), n=10)
     _head(b, (0, -0.62, 1.1), (-0.41, 1.04), 0.25, shell, joint, feelers=0.2)

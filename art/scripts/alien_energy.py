@@ -105,7 +105,8 @@ def _mover(shards, orbit, flames, lean, arms_back, tail_back, bob, times, flick,
         for i, name in enumerate(("Tail1", "Tail2", "Tail3")):
             pose.turn(name, x=tail_back + (5.0 + i * 4.0) * wave(t, times, 0.12 * i + 0.1), y=(6.0 + i * 5.0) * wave(t, times, 0.18 * i))
         for side, s in (("L", 1), ("R", -1)):
-            lag = 0.0 if s > 0 else 0.5 if times > 1 else 0.15
+            other = 0.5 if times > 1 else 0.15
+            lag = 0.0 if s > 0 else other
             pose.turn(f"Arm_{side}", x=arms_back + 7.0 * wave(t, times, lag), y=-s * 7.0 * wave(t, times, lag + 0.2))
             pose.turn(f"Fore_{side}", x=arms_back * 0.4 + 9.0 * wave(t, times, lag + 0.3), y=-s * 8.0 * wave(t, times, lag + 0.45))
         _flames(pose, t, flames, lean * 0.4, flick, times + 1)
