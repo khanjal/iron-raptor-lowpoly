@@ -1330,3 +1330,12 @@ BUILD.update(catalog_sea.BUILD_SEA)
 PAINTS.update(catalog_sea.PAINTS_SEA)
 for _id, _r in catalog_sea.ASSETS_SEA.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Terrain and water (tools/catalog_terrain.py) ====================================================================
+import catalog_terrain  # noqa: E402
+
+BUILD.update(catalog_terrain.BUILD_TERRAIN)
+PAINTS.update(catalog_terrain.PAINTS_TERRAIN)
+for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
