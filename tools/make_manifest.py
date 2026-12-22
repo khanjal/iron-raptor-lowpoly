@@ -84,16 +84,23 @@ def write_sidecars(assets, inter, models):
     return have
 
 
-def build_entry(aid, a, meta, inter, groups):
-    """The manifest entry of one model: a = its catalog row, meta = out/meta/<id>.json, inter = its entry in interactions.json, groups = group -> ids."""
+def _entry_parts(aid, meta, inter):
+    """The moving parts of a model, checked against the child meshes of its GLB (ValueError when they disagree)."""
     parts = {}
     for role, p in ((inter or {}).get("parts") or {}).items():
         if role not in meta["part_nodes"]:
             raise ValueError(f"{aid}: part {role} is in interactions.json but not in the GLB")
         parts[role] = convert_part(p)
-    for role in meta["part_nodes"]:
+    chosen = {c["node"] for g in meta.get("options") or [] for c in g["choices"]}     # option meshes are shown, not moved
+    for role in meta["part_nodes"].keys() - chosen:
         if role not in parts:
             raise ValueError(f"{aid}: node {role} is a child mesh but interactions.json has no part for it")
+    return parts
+
+
+def build_entry(aid, a, meta, inter, groups):
+    """The manifest entry of one model: a = its catalog row, meta = out/meta/<id>.json, inter = its entry in interactions.json, groups = group -> ids."""
+    parts = _entry_parts(aid, meta, inter)
     entry = {
         "id": aid, "name": a["name"], "type": a["type"], "tags": sorted(set(a["tags"])),
         "rigged": meta["rigged"], "interactive": bool(parts), "triangles": meta["triangles"], "size": size_of(meta),
