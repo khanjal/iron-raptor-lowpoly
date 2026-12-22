@@ -919,11 +919,19 @@ BUILD.update(catalog_rooms.BUILD_ROOMS)
 for _id, _r in catalog_rooms.ASSETS_ROOMS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
-
 # ===== Containers and street furniture (tools/catalog_street.py) =====================================================
 import catalog_street  # noqa: E402
 
 BUILD.update(catalog_street.BUILD_STREET)
 PAINTS.update(catalog_street.PAINTS_STREET)
 for _id, _r in catalog_street.ASSETS_STREET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Sea life (tools/catalog_sea.py) ================================================================================
+import catalog_sea  # noqa: E402
+
+BUILD.update(catalog_sea.BUILD_SEA)
+PAINTS.update(catalog_sea.PAINTS_SEA)
+for _id, _r in catalog_sea.ASSETS_SEA.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
