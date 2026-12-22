@@ -53530,6 +53530,7 @@
    "name": "Garden gnome fishing",
    "type": "decor/garden/gnome",
    "tags": [
+    "blue-coat-red-hat",
     "brown-coat-blue-hat",
     "fishing",
     "garden",
@@ -53576,6 +53577,14 @@
      "name": "Red coat",
      "hex": "#B8443B",
      "swap": {}
+    },
+    {
+     "name": "Blue coat, red hat",
+     "hex": "#56708F",
+     "swap": {
+      "13": "#56708F",
+      "57": "#A8453A"
+     }
     },
     {
      "name": "Green coat, red hat",
@@ -53685,11 +53694,11 @@
    "name": "Garden gnome with a shovel",
    "type": "decor/garden/gnome",
    "tags": [
+    "blue-coat-red-hat",
     "brown-coat-blue-hat",
     "garden",
     "gnome",
     "green-coat",
-    "green-coat-red-hat",
     "lawn",
     "new",
     "ornament",
@@ -53732,10 +53741,10 @@
      "swap": {}
     },
     {
-     "name": "Green coat, red hat",
-     "hex": "#5E7F5A",
+     "name": "Blue coat, red hat",
+     "hex": "#56708F",
      "swap": {
-      "56": "#5E7F5A",
+      "56": "#56708F",
       "138": "#A8453A"
      }
     },
@@ -57756,7 +57765,7 @@
    "triangles": 564,
    "size": [
     0.116,
-    0.191,
+    0.189,
     0.113
    ],
    "glb": "models/FM_CowBell_02.glb",
@@ -176061,6 +176070,7 @@
    "name": "Paint tin, quart",
    "type": "tools/workshop/paint-can",
    "tags": [
+    "black",
     "blue",
     "can",
     "garage",
@@ -176071,7 +176081,6 @@
     "quart",
     "red",
     "shed",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -176125,10 +176134,10 @@
      }
     },
     {
-     "name": "White",
-     "hex": "#E6E2D6",
+     "name": "Black",
+     "hex": "#1B1B1E",
      "swap": {
-      "40": "#E6E2D6"
+      "40": "#1B1B1E"
      }
     }
    ]
@@ -176138,6 +176147,7 @@
    "name": "Paint pail, five gallon",
    "type": "tools/workshop/paint-can",
    "tags": [
+    "black",
     "blue",
     "bucket",
     "five",
@@ -176148,7 +176158,6 @@
     "pail",
     "paint",
     "red",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -176202,10 +176211,10 @@
      }
     },
     {
-     "name": "White",
-     "hex": "#E6E2D6",
+     "name": "Black",
+     "hex": "#1B1B1E",
      "swap": {
-      "40": "#E6E2D6"
+      "40": "#1B1B1E"
      }
     }
    ]
@@ -176215,6 +176224,7 @@
    "name": "Open paint tin with brush",
    "type": "tools/workshop/paint-can",
    "tags": [
+    "black",
     "blue",
     "brush",
     "can",
@@ -176226,7 +176236,6 @@
     "paint",
     "red",
     "shed",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -176280,10 +176289,10 @@
      }
     },
     {
-     "name": "White",
-     "hex": "#E6E2D6",
+     "name": "Black",
+     "hex": "#1B1B1E",
      "swap": {
-      "40": "#E6E2D6"
+      "40": "#1B1B1E"
      }
     }
    ]

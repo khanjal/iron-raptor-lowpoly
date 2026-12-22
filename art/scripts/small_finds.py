@@ -18,6 +18,7 @@ SKIN, BEARD, BOOT, LEATHER, GRASS, WOOD = "skin", "beard_grey", "shoe_black", "l
 IRON, STEEL, BRASS, COPPER = "metal_dark", "metal_galv", "gold", "copper"
 ORANGE, WHITE, BLACK, RUBBER = "basket_orange", "paint_white", "black", "rubber"
 YELLOW, RED, LABEL, PAINT = "paint_yellow", "label_red", "label_white", "truck_blue"
+BLUE_COAT, HAT, PALE = "fabric_blue", "cap_red", "wood_light"
 
 PIECES, piece = lib.registry()
 
@@ -73,10 +74,10 @@ def gnome_lantern():
     _base(p)
     _boots(p, 0.02)
     _legs(p, 0.052, 0.11)
-    _body(p, 0.095, "fabric_blue")
-    _head(p, 0.272, "cap_red", 0.02)
-    _arm(p, "fabric_blue", [(-0.04, 0.0, 0.215), (-0.082, -0.01, 0.175), (-0.092, -0.03, 0.13)])
-    _arm(p, "fabric_blue", [(0.04, 0.0, 0.215), (0.09, -0.02, 0.19), (0.12, -0.04, 0.215)])
+    _body(p, 0.095, BLUE_COAT)
+    _head(p, 0.272, HAT, 0.02)
+    _arm(p, BLUE_COAT, [(-0.04, 0.0, 0.215), (-0.082, -0.01, 0.175), (-0.092, -0.03, 0.13)])
+    _arm(p, BLUE_COAT, [(0.04, 0.0, 0.215), (0.09, -0.02, 0.19), (0.12, -0.04, 0.215)])
     x, y = 0.12, -0.04
     sweep(p, IRON, [(x, y, 0.2), (x, y - 0.002, 0.168)], 0.004, n=4)
     lathe(p, IRON, [(0.146, 0.034), (0.162, 0.022), (0.17, 0.006)], centre=(x, y), n=8)
@@ -96,9 +97,9 @@ def gnome_shovel():
     _boots(p, 0.02, 0.012)
     _legs(p, 0.052, 0.11)
     _body(p, 0.095, "fabric_green")
-    _head(p, 0.272, "cap_red", -0.015)
+    _head(p, 0.272, HAT, -0.015)
     y = -0.108
-    sweep(p, "wood_light", [(0.0, y, 0.085), (0.0, y, 0.2)], 0.008, n=6)
+    sweep(p, PALE, [(0.0, y, 0.085), (0.0, y, 0.2)], 0.008, n=6)
     sweep(p, WOOD, [(-0.028, y, 0.2), (0.028, y, 0.2)], 0.009, n=6)
     blade = [(-0.038, 0.095), (-0.036, 0.045), (0.0, 0.015), (0.036, 0.045), (0.038, 0.095)]
     prism(p, STEEL, blade, y - 0.006, y + 0.006, bevel=0.002, plane="y")
@@ -113,7 +114,7 @@ def gnome_fishing():
     p = Prop("GD_Gnome_Fishing_01")
     _base(p, 0.13)
     lathe(p, "horn_cream", [(0.018, 0.042), (0.03, 0.034), (0.085, 0.03)], centre=(0.0, 0.025), n=10)
-    lathe(p, "cap_red", [(0.072, 0.06), (0.082, 0.092), (0.098, 0.085), (0.112, 0.05)], centre=(0.0, 0.025), n=12)
+    lathe(p, HAT, [(0.072, 0.06), (0.082, 0.092), (0.098, 0.085), (0.112, 0.05)], centre=(0.0, 0.025), n=12)
     for a in (20, 100, 160, 250, 320):
         x, y = 0.07 * cos(radians(a)), 0.025 + 0.07 * sin(radians(a))
         lathe(p, WHITE, [(0.092, 0.012), (0.109, 0.007)], centre=(x, y), n=6)
@@ -153,9 +154,9 @@ def _arrow_up(x, z0, z1, shaft=0.045, head=0.09, neck=0.085):
 def stop_ahead():
 
     def octagon(apothem):
-        return inlay.regular(8, apothem / cos(pi / 8), 0.0, 0.085, turn=22.5)
+        return inlay.regular(8, apothem / cos(pi / 8), 0.0, -0.09, turn=22.5)
 
-    return _warning("GR_Sign_StopAhead_01", [(WHITE, octagon(0.125)), (RED, octagon(0.11)), (BLACK, _arrow_up(0.0, -0.23, -0.055))])
+    return _warning("GR_Sign_StopAhead_01", [(WHITE, octagon(0.125)), (RED, octagon(0.11)), (BLACK, _arrow_up(0.0, 0.06, 0.235))])
 
 
 @piece("SignalAhead")
@@ -184,8 +185,9 @@ def road_work():
               (-0.03, 0.115), (-0.095, 0.0), (-0.085, -0.075)]
     shovel = [(0.0, 0.058), (0.016, 0.078), (0.135, -0.09), (0.175, -0.095), (0.155, -0.165), (0.105, -0.13), (0.12, -0.105)]
     heap = [(0.075, -0.19), (0.135, -0.135), (0.175, -0.175), (0.215, -0.19)]
-    return _warning("GR_Sign_RoadWork_01",
-                    [(BLACK, inlay.regular(10, 0.047, 0.015, 0.17)), (BLACK, worker), (BLACK, shovel), (BLACK, heap)], ORANGE)
+    figure = [[(-x, z) for x, z in reversed(shape)] for shape in (worker, shovel, heap)]
+    symbol = [(BLACK, inlay.regular(10, 0.047, -0.015, 0.17))] + [(BLACK, shape) for shape in figure]
+    return _warning("GR_Sign_RoadWork_01", symbol, ORANGE)
 
 
 # ===== Traffic cones ================================================================================================
@@ -208,14 +210,14 @@ def _cone(name, height, half, foot, collars):
 
 @piece("ConeMid")
 def cone_mid():
-    """The 28 inch cone, two collars."""
-    return _cone("GR_TrafficCone_02", 0.71, 0.18, 0.04, ((0.56, 0.69), (0.74, 0.8)))
+    """The 28 inch cone: a 6 inch collar with a 4 inch one below it."""
+    return _cone("GR_TrafficCone_02", 0.71, 0.18, 0.04, ((0.317 / 0.71, 0.418 / 0.71), (0.469 / 0.71, 0.621 / 0.71)))
 
 
 @piece("ConeSmall")
 def cone_small():
-    """The 18 inch cone, one collar."""
-    return _cone("GR_TrafficCone_03", 0.46, 0.13, 0.03, ((0.58, 0.75),))
+    """The 18 inch cone, one 6 inch collar near the top."""
+    return _cone("GR_TrafficCone_03", 0.46, 0.13, 0.03, ((0.232 / 0.46, 0.384 / 0.46),))
 
 
 # ===== Cow bells ====================================================================================================
@@ -263,10 +265,10 @@ def cow_bell_brass():
     lathe(p, BRASS, [(0.0, 0.058), (0.012, 0.053), (0.06, 0.04), (0.085, 0.024), (0.092, 0.008), (0.084, 0.008), (0.078, 0.02),
                      (0.055, 0.034), (0.008, 0.047), (0.0, 0.05)], n=14, wrap=True)
     lathe(p, BRASS, [(0.081, 0.011), (0.0925, 0.009)], n=8)
-    sweep(p, BRASS, [(-0.014, 0, 0.086), (-0.013, 0, 0.11), (0.013, 0, 0.11), (0.014, 0, 0.086)], 0.0055, n=6)
-    loop = [(0.0, 0.0, 0.104), (-0.034, 0.0, 0.118), (-0.04, 0.0, 0.158), (0.0, 0.0, 0.182), (0.04, 0.0, 0.158), (0.034, 0.0, 0.118)]
-    sweep(p, LEATHER, loop, 0.0085, n=6, closed=True)
-    lib.block(p, STEEL, (0.029, -0.012, 0.13), (0.049, 0.012, 0.148), cut=0.003)
+    sweep(p, BRASS, [(-0.016, 0, 0.086), (-0.016, 0, 0.12), (0.016, 0, 0.12), (0.016, 0, 0.086)], 0.0055, n=6)
+    loop = [(0.0, y, z) for y, z in ((0.0, 0.103), (-0.034, 0.117), (-0.04, 0.157), (0.0, 0.181), (0.04, 0.157), (0.034, 0.117))]
+    sweep(p, LEATHER, loop, 0.0075, n=6, closed=True)          # across the lug, through its hole
+    lib.block(p, STEEL, (-0.012, 0.029, 0.128), (0.012, 0.049, 0.146), cut=0.003)
     _clapper(p, 0.082, 0.01)
     return p
 
@@ -310,7 +312,7 @@ def paint_pail():
                      (0.352, 0.157), (0.368, 0.156), (0.372, 0.146), (0.368, 0.13)], n=16)
     _label(p, _pail_radius, ((PAINT, 0.08, 0.135), (LABEL, 0.135, 0.195), (PAINT, 0.195, 0.25)))
     _bail(p, 0.149, 0.305, 0.13, 0.03, 0.004)
-    lathe(p, "wood_light", [(-0.04, 0.011), (0.04, 0.011)], centre=(-0.183, 0.175), axis="x", n=8)
+    lathe(p, PALE, [(-0.04, 0.011), (0.04, 0.011)], centre=(-0.183, 0.175), axis="x", n=8)
     return p
 
 
@@ -323,7 +325,7 @@ def paint_open():
     lathe(p, PAINT, [(0.009, 0.0745), (0.135, 0.0745)], n=14)
     _label(p, lambda z: 0.08, ((LABEL, 0.04, 0.075), (PAINT, 0.075, 0.095), (LABEL, 0.095, 0.13)))
     _bail(p, 0.08, 0.15, 0.075, 0.01, 0.003)
-    lib.block(p, "wood_light", (-0.135, -0.011, 0.1755), (-0.02, 0.011, 0.19), cut=0.004)
+    lib.block(p, PALE, (-0.135, -0.011, 0.1755), (-0.02, 0.011, 0.19), cut=0.004)
     lib.block(p, STEEL, (-0.022, -0.028, 0.175), (0.022, 0.028, 0.192), cut=0.003)
     lib.block(p, "hair_blond", (0.021, -0.027, 0.1765), (0.068, 0.027, 0.19))
     lib.block(p, PAINT, (0.067, -0.027, 0.177), (0.092, 0.027, 0.1895), cut=0.005)

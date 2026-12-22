@@ -6,6 +6,7 @@ Plain data like catalog.py, which merges BUILD_FINDS, ASSETS_FINDS and PAINTS_FI
 from catalog_street import PAINTS_STREET, SIGN_TYPE
 
 GNOME, BELL, TIN = "decor/garden/gnome", "farm/tools/cowbell", "tools/workshop/paint-can"
+CAP, RED, GREEN = "cap_red", "cloth_red", "fabric_green"
 
 
 def _row(name, type_, tags, group=None):
@@ -41,10 +42,10 @@ def _paint(base, parts, presets):
 
 
 def _gnome(coat_name, coat, hat):
-    return _paint(f"{coat_name} coat", {"Coat": coat, "Hat": hat},
-                  {"Green coat, red hat": {"Coat": "fabric_green", "Hat": "cap_red"},
-                   "Red coat, green hat": {"Coat": "cloth_red", "Hat": "fabric_green"},
-                   "Brown coat, blue hat": {"Coat": "fabric_brown", "Hat": "truck_blue"}})
+    others = {"Blue coat, red hat": ("fabric_blue", CAP), "Green coat, red hat": (GREEN, CAP), "Red coat, green hat": (RED, GREEN),
+              "Brown coat, blue hat": ("fabric_brown", "truck_blue")}
+    presets = {name: {"Coat": c, "Hat": h} for name, (c, h) in others.items() if (c, h) != (coat, hat)}
+    return _paint(f"{coat_name} coat", {"Coat": coat, "Hat": hat}, presets)
 
 
 def _bodied(base, part, swatch, choices):
@@ -52,18 +53,18 @@ def _bodied(base, part, swatch, choices):
 
 
 _CONE = PAINTS_STREET["GR_TrafficCone_01"]
-_TIN = _bodied("Blue", "Label stripes", "truck_blue", (("Red", "cloth_red"), ("Green", "tractor_green"), ("Yellow", "paint_yellow"),
-                                               ("White", "paint_white")))
+_TIN = _bodied("Blue", "Label stripes", "truck_blue", (("Red", RED), ("Green", "tractor_green"), ("Yellow", "paint_yellow"),
+                                               ("Black", "black")))
 
 PAINTS_FINDS = {
-    "GD_Gnome_Lantern_01": _gnome("Blue", "fabric_blue", "cap_red"),
-    "GD_Gnome_Shovel_01": _gnome("Green", "fabric_green", "cap_red"),
-    "GD_Gnome_Fishing_01": _gnome("Red", "cloth_red", "fabric_mustard"),
+    "GD_Gnome_Lantern_01": _gnome("Blue", "fabric_blue", CAP),
+    "GD_Gnome_Shovel_01": _gnome("Green", GREEN, CAP),
+    "GD_Gnome_Fishing_01": _gnome("Red", RED, "fabric_mustard"),
     **{aid: PAINTS_STREET["GR_Sign_Curve_01"] for aid in ASSETS_FINDS if aid.startswith("GR_Sign_")},
     "GR_TrafficCone_02": _CONE,
     "GR_TrafficCone_03": _CONE,
     "FM_CowBell_01": _bodied("Rusty", "Bell", "rust_dark", (("Black", "black"), ("Galvanized", "metal_galv"), ("Red", "barn_red"))),
-    "FM_CowBell_02": _bodied("Brown strap", "Strap", "leather_brown", (("Black strap", "black"), ("Red strap", "cloth_red"))),
+    "FM_CowBell_02": _bodied("Brown strap", "Strap", "leather_brown", (("Black strap", "black"), ("Red strap", RED))),
     "GT_PaintCan_02": _TIN,
     "GT_PaintCan_03": _TIN,
     "GT_PaintCan_04": _TIN,
