@@ -8,9 +8,9 @@
   "Sound_Ring": {
    "kind": "sound",
    "position": [
+    0.0007,
     0.0,
-    0.0,
-    0.0045
+    0.005
    ],
    "event": "mobile_ring",
    "loop": false,
