@@ -188,6 +188,8 @@ def check_parts(a, err):
             err(f"part {role}: limit is zero or missing")
         if "rest" not in p:
             err(f"part {role}: rest missing")
+        if any(over == role or over not in a["parts"] for over in p.get("under", [])):
+            err(f"part {role}: under names a part that is not there")
 
 
 def _check_option_choices(g, nodes, err):

@@ -125,7 +125,7 @@ class Prop:
             parts[colour] = bmesh.new()
         return parts[colour]
 
-    def part(self, role, pivot=(0, 0, 0), kind="hinge", axis="z", limit=100.0, rest=0.0):
+    def part(self, role, pivot=(0, 0, 0), kind="hinge", axis="z", limit=100.0, rest=0.0, under=()):
         """Context manager: everything added inside becomes a separate moving part called `role` (Door, Drawer1, Lid...).
 
         pivot  the point it turns or slides about, in the prop's coordinates; the part's origin is put there so Unity can rotate it
@@ -134,6 +134,7 @@ class Prop:
                spin (a wheel: turns freely about `axis` through the pivot; limit is 360 and rest 0)
         axis   "x", "y" or "z"; a spin part may give a unit vector instead (a turnstile's slanted hub)
         rest   how far open the part is in the exported model (0 = shut); a damaged fridge can hang ajar
+        under  roles of the hinged parts that lie over this one (a box's long flaps over its short ones): it can only swing while they are open
 
             with p.part("Door", pivot=(-0.3, -0.35, 0.9), kind="hinge", axis="z", limit=105):
                 p.box("enamel_white", ...)"""
@@ -141,7 +142,7 @@ class Prop:
 
         @contextmanager
         def _ctx():
-            g = self.groups.setdefault(role, {"parts": {}, "pivot": Vector(pivot), "kind": kind, "axis": axis, "limit": limit, "rest": rest})
+            g = self.groups.setdefault(role, {"parts": {}, "pivot": Vector(pivot), "kind": kind, "axis": axis, "limit": limit, "rest": rest, "under": list(under)})
             prev, self._cur = self._cur, g
             try:
                 yield
@@ -388,7 +389,8 @@ class Prop:
                 e = list(part_obj.rotation_euler); e[idx] = radians(g["rest"]); part_obj.rotation_euler = e
             else:
                 loc = list(part_obj.location); loc[idx] += g["rest"]; part_obj.location = loc
-        return {"kind": g["kind"], "axis": g["axis"], "pivot": [round(v, 4) for v in piv], "limit": g["limit"], "rest": g["rest"]}
+        return {"kind": g["kind"], "axis": g["axis"], "pivot": [round(v, 4) for v in piv], "limit": g["limit"], "rest": g["rest"],
+                **({"under": g["under"]} if g.get("under") else {})}
 
     def _place_slots(self, obj, coll, pre, reg):
         """The slot empties of a prop, hung off the body, and their entries in `reg`."""
@@ -479,7 +481,7 @@ def write_interactions():
     doc = {
         "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, "
                  "front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves "
-                 "along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut). slots: where loose items go; one with a `part` rides "
+                 "along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides "
                  "on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, "
                  "possess, jam, blackout, noisy (what the alien abilities can do with it). See emitters.py for the fields.",
         "props": dict(sorted(merged.items())),

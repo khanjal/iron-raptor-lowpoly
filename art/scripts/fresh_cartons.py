@@ -56,16 +56,16 @@ def ammo_can():
     return p
 
 
-def _on(corners, weights, lift=0.0015):
-    """A point of a triangle by weights, lifted off it along its upward normal."""
+def _on(corners, weights, out=(0, 0, 1), lift=0.0008):
+    """A point of a triangle by weights, lifted off it on the side that faces `out`."""
     a, b, c = (Vector(q) for q in corners)
     normal = (b - a).cross(c - a).normalized()
-    if normal.z < 0:
+    if normal.dot(Vector(out)) < 0:
         normal.negate()
     return a * weights[0] + b * weights[1] + c * weights[2] + normal * lift
 
 
-def _crushed_walls(pts):
+def _crushed_walls():
     """The four creased walls of the sagging box as (colour, point names): each a fan of folded planes over a damp foot."""
     walls = (
         (["F0", "G0", "F1", "K", "T1", "T0"], "Cf", ["B0", "B1"]),
@@ -80,24 +80,31 @@ def _crushed_walls(pts):
     return faces
 
 
-def _closed_skin(p, faces, pts):
-    """Adds a closed skin with every face turned outwards: each takes the winding its neighbour across a shared edge asks for (a direction
-    per face goes wrong on a fold that leans back, and the box is then see-through there)."""
+def _sides(names):
+    return zip(names, names[1:] + names[:1])
+
+
+def _same_winding(faces):
+    """The faces' point names, all wound the same way round: each takes the winding its neighbour across a shared edge asks for."""
     edges = {}
     for n, (_, names) in enumerate(faces):
-        for a, b in zip(names, names[1:] + names[:1]):
+        for a, b in _sides(names):
             edges.setdefault(frozenset((a, b)), []).append(n)
     wound, queue = {0: faces[0][1]}, [0]
     while queue:
-        names = wound[queue.pop()]
-        for a, b in zip(names, names[1:] + names[:1]):
-            for n in edges[frozenset((a, b))]:
-                if n in wound:
-                    continue
+        for a, b in _sides(wound[queue.pop()]):
+            for n in [n for n in edges[frozenset((a, b))] if n not in wound]:
                 other = faces[n][1]
                 same_way = other[(other.index(a) + 1) % len(other)] == b
                 wound[n] = other[::-1] if same_way else other
                 queue.append(n)
+    return wound
+
+
+def _closed_skin(p, faces, pts):
+    """Adds a closed skin with every face turned outwards (a direction per face goes wrong on a fold that leans back, and the box is then
+    see-through there)."""
+    wound = _same_winding(faces)
     volume = 0.0
     for names in wound.values():
         first = Vector(pts[names[0]])
@@ -119,7 +126,7 @@ def box_crushed():
         "Cl": (-0.226, 0.0, 0.19), "M0": (-0.23, 0.0, 0.318), "M1a": (0.212, -0.016, 0.238), "M1b": (0.222, 0.016, 0.244),
         "D": (0.19, 0.0, 0.2), "Qa": (0.0, -0.004, 0.268), "Qb": (0.0, 0.004, 0.268),
     }
-    faces = _crushed_walls(pts) + [(DARK, ["B0", "B1", "B2", "B3"])]
+    faces = _crushed_walls() + [(DAMP, ["B0", "B1", "B2", "B3"])]
     top = (("T0", "T1", "Qa"), ("T0", "Qa", "M0"), ("T1", "M1a", "Qa"), ("M0", "Qb", "T3"), ("Qb", "T2", "T3"), ("Qb", "M1b", "T2"))
     faces += [(CARD, list(tri)) for tri in top]
     faces += [(DARK, list(tri)) for tri in (("M0", "Qa", "Qb"), ("Qa", "M1a", "D"), ("Qa", "D", "Qb"), ("Qb", "D", "M1b"))]
@@ -129,8 +136,10 @@ def box_crushed():
         if sign > 0:
             strip = [_on(tri, w) for w in ((1.0, 0.0, 0.0), (0.72, 0.28, 0.0), (0.24, 0.6, 0.16), (0.83, 0.0, 0.17))]
         inlay.face_towards(p, TAPE, strip, (0, 0, 1))
-    inlay.face_towards(p, TAPE, [(-0.2315, -0.025, 0.262), (-0.2315, 0.025, 0.262), (-0.2315, 0.025, 0.318), (-0.2315, -0.025, 0.318)],
-                       (-1, 0, 0))
+    left = (-1, 0, 0)
+    for corner in ("T0", "T3"):                                       # the tape's end, folded down over the crease of the left wall
+        tri = [pts[n] for n in ("M0", corner, "Cl")]
+        inlay.face_towards(p, TAPE, [_on(tri, w, left) for w in ((1.0, 0.0, 0.0), (0.89, 0.11, 0.0), (0.45, 0.11, 0.44), (0.56, 0.0, 0.44))], left)
     return p
 
 

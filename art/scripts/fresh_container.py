@@ -91,24 +91,34 @@ def _rusted_post(p, side):
     inlay.slab(p, BODY, inlay.rect(u0, CAST[2], u1, HEIGHT - CAST[2]), inlay.plane((0, -3.029, 0), (1, 0, 0), (0, 0, 1)), 0.119, marks)
 
 
+def _corner(p, sx, sy, rusted):
+    """The two castings of a corner and the post between them."""
+    for top in (False, True):
+        _casting(p, sx, sy, top)
+    if rusted and sy < 0:
+        _rusted_post(p, sx)
+        return
+    inner = 1.17 if sy < 0 else 1.14
+    _box(p, BODY, _span(sx * inner, sx * (HALF_X - 0.001)), _span(sy * 2.91, sy * 3.029), (CAST[2], HEIGHT - CAST[2]))
+
+
+def _side_rails(p, sx, rusted):
+    """The bottom rail with its fork pockets and the top rail of one side."""
+    if rusted:
+        _rusted_rail(p, sx)
+    else:
+        pockets = [-2.852, -1.2025, -0.8475, 0.8475, 1.2025, 2.852]
+        inlay.lattice(p, BODY, pockets, [0.0, 0.03, 0.145, 0.16], lambda u, v, w: (sx * (1.219 - w * 0.059), u, v),
+                      lambda i, j: not (j == 1 and i in (1, 3)))
+    _box(p, BODY, _span(sx * 1.16, sx * 1.219), (-2.852, 2.852), (2.5, 2.585))
+
+
 def _frame_members(p, rusted=False):
     """Castings, corner posts, the side rails with their fork pockets, and the end sills and headers."""
     for sx in (-1, 1):
         for sy in (-1, 1):
-            for top in (False, True):
-                _casting(p, sx, sy, top)
-            inner = 1.17 if sy < 0 else 1.14
-            if rusted and sy < 0:
-                _rusted_post(p, sx)
-            else:
-                _box(p, BODY, _span(sx * inner, sx * (HALF_X - 0.001)), _span(sy * 2.91, sy * 3.029), (CAST[2], HEIGHT - CAST[2]))
-        pockets = [-2.852, -1.2025, -0.8475, 0.8475, 1.2025, 2.852]
-        if rusted:
-            _rusted_rail(p, sx)
-        else:
-            inlay.lattice(p, BODY, pockets, [0.0, 0.03, 0.145, 0.16], lambda u, v, w, s=sx: (s * (1.219 - w * 0.059), u, v),
-                          lambda i, j: not (j == 1 and i in (1, 3)))
-        _box(p, BODY, _span(sx * 1.16, sx * 1.219), (-2.852, 2.852), (2.5, 2.585))
+            _corner(p, sx, sy, rusted)
+        _side_rails(p, sx, rusted)
     for y in (-1.2075, -0.8425, 0.8425, 1.2075):
         _box(p, BODY, (-1.165, 1.165), (y - 0.006, y + 0.006), (0.03, 0.125))
     for y in (-2.35, -1.7, -0.45, 0.0, 0.45, 1.7, 2.35):

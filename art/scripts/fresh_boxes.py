@@ -103,7 +103,7 @@ def _open_box(name, size):
         with p.part(role, pivot=(0, side * hd, top), kind=HINGE, axis="x", limit=-side * 240, rest=-side * rest):
             _flap(p, long_profile, lambda s, z, t, e=side: (t, e * (hd - s), z), (0, -side), (-hw, hw))
     for role, side, rest in (("FlapLeft", -1, 200), ("FlapRight", 1, 115)):
-        with p.part(role, pivot=(side * hw, 0, top), kind=HINGE, axis="y", limit=side * 240, rest=side * rest):
+        with p.part(role, pivot=(side * hw, 0, top), kind=HINGE, axis="y", limit=side * 240, rest=side * rest, under=("FlapFront", "FlapBack")):
             _flap(p, short_profile, lambda s, z, t, e=side: (e * (hw - s), t, z), (-side, 0), (-hd + 0.006, hd - 0.006))
     return p
 
