@@ -46,6 +46,7 @@ HIND = (((.034, .305, .056), (.066, .385, .056), .056, (0, 0, 1)), ((.092, .262,
         ((.138, .214, .018), (.228, .292, .018), .024, (0, 0, 1)), ((.166, .178, .013), (.272, .262, .013), .018, (0, 0, 1)))
 PIVOT, TIP, BEHIND = (.050, .330, .058), (.219, .220, .013), (.030, .510, .074)
 SPLAY = .30                          # how far the trailing hind flippers' tips part
+SCULL = 34                           # degrees a hind flipper opens outward for its stroke
 PITCH = 14                           # degrees the body turns to lie level in the water
 
 
@@ -111,19 +112,22 @@ def _face(sea, head):
 
 
 def _swim(p, t):
-    """Level in the water: the fore flippers beat, the hind ones trail and swing the hind end from side to side."""
+    """Level in the water: the hind flippers scull, the hind end swinging from side to side and the flipper on the outside of the swing opening
+    for its stroke while the other one folds in; the fore flippers are held out and only steer."""
     w = 2 * pi * t
-    pitch = PITCH + 2 * sin(w)
+    pitch = PITCH + sin(2 * w)
     p.turn(sea_rig.BODY_BONE, (1, 0, 0), pitch)
     p.turn(HEAD, (1, 0, 0), -pitch)
+    p.turn(HEAD, (0, 0, 1), -3 * sin(w - .3))
     p.turn(REAR, (1, 0, 0), 4)
     p.turn(HIPS, (1, 0, 0), 3)
-    p.turn(REAR, (0, 0, 1), 4 * sin(w - .6))
-    p.turn(HIPS, (0, 0, 1), 5 * sin(w - 1.3))
+    p.turn(REAR, (0, 0, 1), 7 * sin(w - .6))
+    p.turn(HIPS, (0, 0, 1), 11 * sin(w - 1.1))
     for side, tag in C.SIDES:
         p.turn(f"Fore_{tag}", (0, 0, 1), side * 30)
-    C.beat(p, JOINTS, 36 + 22 * sin(w), 16 * sin(w - 1.6), .85)
-    C.trail(p, WALRUS_L, PIVOT, TIP, BEHIND, pitch + 7, 9 * sin(w - 2.0), SPLAY)
+    C.beat(p, JOINTS, 24 + 5 * sin(w), 5 * sin(w - 1.6), .85)
+    stroke = sin(w - 1.7)
+    C.trail(p, WALRUS_L, PIVOT, TIP, BEHIND, pitch + 7, tuple(-side * SCULL * (.5 - .5 * side * stroke) for side, _ in C.SIDES), SPLAY)
 
 
 def _idle(p, t):

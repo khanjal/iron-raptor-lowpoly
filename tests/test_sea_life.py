@@ -519,6 +519,22 @@ class Group(unittest.TestCase):
                 with self.subTest(a["id"]):
                     self.assertEqual(width_steps(self.models[a["id"]]), [])
 
+    def test_a_walrus_sculls_with_its_hind_flippers_in_turn(self):
+        """The hind flippers swing from side to side further than the fore ones beat, and each opens while the other is folded in."""
+        model = self.models["GN_Walrus_01"]
+        track = {limb: [] for limb in ("Hind_L", "Hind_R", "Hand_L")}
+        groups = {limb: [(i, v) for i, part in enumerate(model.parts) for v, own in enumerate(part.weights)
+                         if all(model.names[bone] == limb for bone, _ in own)] for limb in track}
+        for key in range(model.keys("Swim")):
+            points = model.skinned(model.pose("Swim", key))
+            for limb, where in groups.items():
+                track[limb].append([sum(points[i][v][c] for i, v in where) / len(where) for c in range(3)])
+        spread = {limb: [max(p[c] for p in path) - min(p[c] for p in path) for c in range(3)] for limb, path in track.items()}
+        for side in ("Hind_L", "Hind_R"):
+            self.assertGreater(spread[side][0], 1.5 * max(spread["Hand_L"]))
+        left, right = ([abs(p[0]) for p in track[limb]] for limb in ("Hind_L", "Hind_R"))
+        self.assertGreater(abs(left.index(max(left)) - right.index(max(right))), model.keys("Swim") // 3)
+
     def test_colours_mirror_left_to_right(self):
         for name, model in self.models.items():
             if name not in ONE_SIDED:

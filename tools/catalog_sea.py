@@ -159,6 +159,7 @@ _SANDY = "Sandy"
 _GREY = "Grey"
 _BROWN = "Brown"
 _BARS = "Bars"
+_SPOTS_TIPS = "Spots and fin tips"
 _TIPS = "Fin tips"
 _BLOTCH = "Blotches"
 _CREAM = "cream"
@@ -200,10 +201,11 @@ _NEW = {                             # key -> (id, asset row, paints)
          "Calico": {_SIDES: "#E89245", _BACK: "#5A6A85", _BLOTCH: "#26242A", _BELLY: "#EDEBE2"}})),
     "pufferfish": ("GN_Pufferfish_01", _row("Pufferfish", _PUFFER_TYPE, "reef tropical spotted puffer"), _paint(
         _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS: _BROWN_COAT, _TIPS: "fabric_brown", _FINS: _GOLDEN},
-        {"Olive": {_SKIN: "#8FA04A", _SPOTS: "#3F4A24"}, _GREY: {_SKIN: "#9EA3A6", _SPOTS: "#33383C"}})),
+        {"Olive": {_SKIN: "#8FA04A", _SPOTS: "#3F4A24", _TIPS: "#4E5A2C", _FINS: "#A9B562"},
+         _GREY: {_SKIN: "#9EA3A6", _SPOTS: "#33383C", _TIPS: "#4A5056", _FINS: "#BCC1C4"}})),
     "puffed": ("GN_Pufferfish_Puffed_01", _row("Pufferfish, puffed up", _PUFFER_TYPE, "reef tropical spotted puffer spines ball"), _paint(
-        _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS: _BROWN_COAT, "Spines": _CREAM, _FINS: _GOLDEN},
-        {"Olive": {_SKIN: "#8FA04A", _SPOTS: "#3F4A24"}, _GREY: {_SKIN: "#9EA3A6", _SPOTS: "#33383C"}})),
+        _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS_TIPS: _BROWN_COAT, "Spines": _CREAM, _FINS: _GOLDEN},
+        {"Olive": {_SKIN: "#8FA04A", _SPOTS_TIPS: "#3F4A24", _FINS: "#A9B562"}, _GREY: {_SKIN: "#9EA3A6", _SPOTS_TIPS: "#33383C", _FINS: "#BCC1C4"}})),
     "flounder": ("GN_Flounder_01", _row("Flounder", _FISH + "flounder", "flatfish bottom brown spotted"), _paint(
         _SANDY, {_SKIN: "tan", _MOTTLES: "dirt", _FRINGE: "fabric_brown", "Underside": _PORCELAIN, _SPOTS: "dark_brown"},
         {"Dark": {_SKIN: "#6E5A40", _MOTTLES: "#4A3A28", _FRINGE: "#3A2E20"},
