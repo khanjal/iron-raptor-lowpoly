@@ -136,6 +136,7 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: .85rem
 .card {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden;
+  scroll-margin: 4.5rem 0 .5rem;   /* clear of the header when the list is brought back to it */
 }
 .card button {
   display: block; width: 100%; text-align: left;
@@ -169,6 +170,14 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: .85rem
 .stage-bar { position: absolute; top: .5rem; left: .5rem; right: .5rem; display: flex; gap: .4rem; pointer-events: none; }
 .stage-bar .btn { pointer-events: auto; background: color-mix(in srgb, var(--panel) 85%, transparent); }
 .spacer { flex: 1; }
+/* previous and next model, halfway up the picture's edges, and which of how many this is */
+.stage .step { position: absolute; top: calc(50% - 22px); width: 44px; height: 44px; padding: 0 0 .2rem; font-size: 1.8rem; line-height: 1; background: color-mix(in srgb, var(--panel) 85%, transparent); }
+.stage .prev { left: .5rem; }
+.stage .next { right: .5rem; }
+.place { position: absolute; right: .5rem; bottom: .5rem; margin: 0; font-size: .82rem; padding: .2rem .5rem; border-radius: 6px; background: color-mix(in srgb, var(--panel) 85%, transparent); color: var(--muted); }
+.stage.loading #canvas { visibility: hidden; }   /* the last model never stands under the next one's name */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hint { max-width: calc(100% - 8rem); }
 .hint, .status {
   position: absolute; left: .5rem; bottom: .5rem; margin: 0;
   font-size: .82rem; padding: .2rem .6rem; border-radius: 6px;
@@ -182,7 +191,7 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: .85rem
 .viewer.max .panel { overflow: auto; border-left: 1px solid var(--line); }
 .panel h2#v-name { font-size: 1.3rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; touch-action: pan-y; }   /* a sideways swipe here is previous or next */
 .panel-head .btn { white-space: nowrap; }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn:disabled:hover { border-color: var(--line); }
@@ -321,5 +330,6 @@ footer { padding: 1rem; color: var(--muted); font-size: .85rem; border-top: 1px 
 @media (max-width: 26rem) {
   .top { flex-wrap: wrap; }
   #search { order: 3; flex: 1 1 100%; max-width: none; }
+  .card { scroll-margin-top: 7rem; }
   #filters { top: 6.5rem; }   /* the header is two rows tall here (about 104 px), so the Filters drawer starts below both */
 }
