@@ -7,7 +7,7 @@
    "kind": "hinge",
    "axis": "z",
    "pivot": [
-    -0.45,
+    -0.432,
     -0.38,
     1.255
    ],
@@ -18,7 +18,7 @@
    "kind": "hinge",
    "axis": "z",
    "pivot": [
-    0.45,
+    0.432,
     -0.38,
     1.255
    ],
@@ -35,31 +35,81 @@
    ],
    "limit": -0.4,
    "rest": -0.0
+  },
+  "Crisper": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.24,
+    0.668
+   ],
+   "limit": -0.3,
+   "rest": 0.0
   }
  },
  "slots": {
-  "DrawerFreezer": {
+  "DoorLRack1": {
    "position": [
-    0.0,
-    -0.03,
-    0.15
+    -0.225,
+    -0.317,
+    0.957
    ],
    "size": [
-    0.76,
-    0.62,
-    0.3902
+    0.24,
+    0.078,
+    0.23
    ],
-   "part": "DrawerFreezer"
+   "part": "DoorL"
+  },
+  "DoorLRack2": {
+   "position": [
+    -0.225,
+    -0.317,
+    1.257
+   ],
+   "size": [
+    0.24,
+    0.078,
+    0.23
+   ],
+   "part": "DoorL"
+  },
+  "DoorRRack1": {
+   "position": [
+    0.225,
+    -0.317,
+    0.957
+   ],
+   "size": [
+    0.24,
+    0.078,
+    0.23
+   ],
+   "part": "DoorR"
+  },
+  "DoorRRack2": {
+   "position": [
+    0.225,
+    -0.317,
+    1.257
+   ],
+   "size": [
+    0.24,
+    0.078,
+    0.23
+   ],
+   "part": "DoorR"
   },
   "Shelf1": {
    "position": [
     0,
-    0,
+    0.045,
     0.93
    ],
    "size": [
     0.8,
-    0.6,
+    0.5,
     0.27
    ],
    "part": null
@@ -67,12 +117,12 @@
   "Shelf2": {
    "position": [
     0,
-    0,
+    0.045,
     1.23
    ],
    "size": [
     0.8,
-    0.6,
+    0.5,
     0.27
    ],
    "part": null
@@ -80,12 +130,12 @@
   "Shelf3": {
    "position": [
     0,
-    0,
+    0.045,
     1.53
    ],
    "size": [
     0.8,
-    0.6,
+    0.5,
     0.27
    ],
    "part": null
@@ -93,15 +143,28 @@
   "Crisper": {
    "position": [
     0,
-    0,
-    0.66
+    0.015,
+    0.681
    ],
    "size": [
-    0.8,
-    0.6,
-    0.24
+    0.7,
+    0.48,
+    0.19
    ],
-   "part": null
+   "part": "Crisper"
+  },
+  "DrawerFreezer": {
+   "position": [
+    0,
+    -0.03,
+    0.162
+   ],
+   "size": [
+    0.76,
+    0.62,
+    0.39
+   ],
+   "part": "DrawerFreezer"
   }
  },
  "emitters": {
@@ -109,7 +172,7 @@
    "kind": "light",
    "position": [
     0.0,
-    -0.072,
+    -0.0868,
     1.11
    ],
    "colour": "cool",
@@ -123,7 +186,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.216,
+    0.2244,
     0.555
    ],
    "event": "fridge_hum",

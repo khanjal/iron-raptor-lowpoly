@@ -2,7 +2,7 @@
 
     python tools/make_manifest.py
     python tools/make_manifest.py --catalog-only    # no Blender: refresh names, tags, folded colour variants (paints) in the existing manifest
-    python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json (area names of the paintable parts, "$main" for a single-colour model)
+    python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json (area names of the paintable parts, MAIN_KEY for a single-colour model)
 
 Plain Python, no Blender. Needs the models: run tools/build_site_assets.py in Blender first (see README.md).
 
@@ -50,7 +50,10 @@ def glow_swatches():
 
 def convert_part(p):
     """One part of art/data/interactions.json (Blender space) as the manifest stores it (glTF space)."""
-    return {"kind": p["kind"], "axis": AXES[p["axis"]], "pivot": to_gltf(p["pivot"]), "limit": p["limit"], "rest": p["rest"]}
+    axis = p["axis"]                                               # a name, or a slanted unit vector, turned into glTF space like a point
+    axis = AXES[axis] if isinstance(axis, str) else [round(axis[0], 8), round(axis[2], 8), round(-axis[1], 8)]
+    return {"kind": p["kind"], "axis": axis, "pivot": to_gltf(p["pivot"]), "limit": p["limit"], "rest": p["rest"],
+            **({"under": p["under"]} if p.get("under") else {})}
 
 
 def size_of(meta):
@@ -141,7 +144,7 @@ def apply_paints(assets, paint_specs, entries, models=None):
         spec = paint_specs.get(a["id"])
         if not spec:
             glb = models / f"{a['id']}.glb"
-            parts = paints_tool.auto_parts(glb, entries) if glb.is_file() else []
+            parts = paints_tool.auto_parts(glb, entries, paints_tool.part_names().get(a["id"], ())) if glb.is_file() else []
             if parts:
                 a["paintable"] = parts
             continue
@@ -149,14 +152,20 @@ def apply_paints(assets, paint_specs, entries, models=None):
         a["tags"] = sorted(set(a["tags"]) | {re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-") for p in a["paints"]})
 
 
+MAIN_KEY = "$main"          # in part_names.json: the name of a model's first part
+
+
 def apply_part_names(assets, entries=None):
     """Name the paintable parts after the area they colour where art/data/part_names.json says so: a part whose swatch has an entry for its model gets that name
-    (the first part, the model's main colour, stays "Main" unless the entry has a "$main" name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
+    (the first part, the model's main colour, stays "Main" unless the entry has a MAIN_KEY name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
     entries = entries or paints_tool.palette_entries()
     names = paints_tool.part_names()
     for a in assets:
         mapping = names.get(a["id"])
         if not mapping or a["id"] in catalog.PAINTS:
+            continue
+        if "$parts" in mapping:                                  # the parts are listed, not worked out from the areas (the people: skin, hair, each garment)
+            a["paintable"] = _listed_parts(mapping, entries)
             continue
         name_parts(a, mapping, entries)
 
@@ -165,13 +174,23 @@ def name_parts(a, mapping, entries):
     """Rename one model's paintable parts after `mapping` (see apply_part_names); ValueError when two parts end up with the same name."""
     for i, p in enumerate(a.get("paintable") or []):
         sw = entries[p["swatch"]][0]
-        if i == 0 and "$main" in mapping:
-            p["part"] = mapping["$main"]
+        if i == 0 and MAIN_KEY in mapping:
+            p["part"] = mapping[MAIN_KEY]
         elif i > 0 and sw in mapping:
             p["part"] = mapping[sw]
     labels = [p["part"] for p in a.get("paintable") or []]
     if len(labels) != len(set(labels)):
         raise ValueError(f"{a['id']}: two parts called the same after part_names.json: {labels}")
+
+
+def _listed_parts(mapping, entries):
+    """The paintable parts of a part_names.json entry with "$parts": those swatches in that order, MAIN_KEY naming the first."""
+    names = [name for name, _ in entries]
+    out = []
+    for i, swatch in enumerate(mapping["$parts"]):
+        index = names.index(swatch)
+        out.append({"part": mapping[MAIN_KEY] if i == 0 else mapping[swatch], "swatch": index, "hex": entries[index][1]})
+    return out
 
 
 def apply_aliases(assets):

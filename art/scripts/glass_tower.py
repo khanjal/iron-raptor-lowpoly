@@ -304,8 +304,8 @@ STYLE = {
     "colours": {
         "wall": "stucco", "column": "paint_white", "trim": "paint_white", "frame": "metal_dark", "spandrel": "curtain_dark", "glass": "clear_tint",
         "roof": "shingle", "ceiling": "enamel_white", "plinth": "concrete", "door": "wood_light", "steel_door": "office_grey",
-        "exit_door": "book_blue", "hardware": "metal_galv", "lamp": "enamel_white", "sign": "glow_red", "stair": "concrete", "rail": "metal_dark",
-        "stair_guard": "siding_grey", "unit": "metal_galv", "car": "metal_galv",
+        "exit_door": "book_blue", "hardware": "metal_galv", "lamp": "enamel_white", "sign": "glow_red", "stair": "concrete", "rail": "office_dark",
+        "stair_guard": "hair_grey", "unit": "metal_galv", "car": "metal_galv",
     },
     "floor": FLOORS,
     "inside": dict.fromkeys(FLOORS, "linen") | {LIFT: "concrete", PLANT: "office_grey", MACHINE: "office_grey"},

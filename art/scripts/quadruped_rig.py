@@ -58,6 +58,45 @@ def parent_of(name, hierarchy=None):
     return h[name]
 
 
+def stride_share(name):
+    """The share of the stride its legs could reach that a species takes in the walk and the trot: less where a hind paw would land through a front one."""
+    apart = ("DogBulldog", "DogDachshund")                       # their paws stay apart at the full stride
+    under_long_legs = {"DeerFawn": 0.45, "DeerDoe": 0.55, "DeerBuck": 0.55, "Bear": 0.65}       # long legs under a short body
+    if name in under_long_legs:
+        return under_long_legs[name]
+    return 0.8 if name == "Sheep" or (name.startswith("Dog") and name not in apart) else 1.0
+
+
+def walk_drop(name):
+    """The share of its leg length a species' body sits low in the walk, so that its legs need not reach as far."""
+    return 0.035 if name == "Bear" else 0.098
+
+
+def idle_trunk(name):
+    """The share of the trunk's sway and breathing a species takes at rest: its legs hang from the trunk, and a hoof a long way out sinks into the floor with it."""
+    if name in ("Cow", "Horse", "Pig", "Goat", "Sheep", "Bear") or name.startswith("Deer"):
+        return 0.4
+    return 0.8 if name.startswith(("Dog", "Cat")) or name == "Fox" else 1.0
+
+
+def tail_carry(name):
+    """(the share of the side to side swing, degrees more lift at a run) for a species' tail in its gaits. The two dogs whose tails hang low between their hind
+    legs swing them less and carry them further back and higher, or the tail passes through a leg."""
+    return (0.4, 50.0) if name == "DogShepherd" or name.startswith("DogCollie") else (1.0, 0.0)
+
+
+def paw_limit(name):
+    """How far (m) a planted paw of this species may drift or sink in a gait clip; 0 for the animals whose clips do not place their paws this way.
+
+    This is the switch: give a species a limit here (and add it to tests/test_paw_slide.py) and quadruped_builder.py marks its rig and pins its paws to the foot
+    bones, and quadruped_walk.py places its planted paws in every gait. It needs nothing else of the species. The dogs' other coats are named Dog... too."""
+    if name.startswith("Cat"):
+        return 0.001
+    if name.startswith("Deer") or name in ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Cow", "Horse", "Pig", "Goat", "Bear", "Raccoon", "Opossum", "Skunk"):
+        return 0.005
+    return 0.01 if name.startswith("Dog") or name == "Sheep" else 0.0
+
+
 def build(rig_name, spec, collection, hierarchy=None):
     """Create the armature object in collection from spec (bone -> (head, tail)); returns it.
 

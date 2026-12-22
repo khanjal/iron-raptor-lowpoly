@@ -227,8 +227,29 @@ PALETTE = [
     ("clear_brown",  "7A4F2A"),   # 134 see-through beer bottles
     ("clear_green",  "3E8F55"),   # 135 see-through wine bottles
     ("clear_water",  "5DAEDC"),   # 136 see-through water: the level in a cooler jug
-    ("clear_tint",   "8FAFC6"),   # 137 see-through blue-grey: a tower's curtain glass
-    ("curtain_dark", "41576B"),   # 138 the dark glass band over each floor of a curtain wall
+    ("skin_deep",    "5C3A28"),   # 137 the deepest of the skin presets
+    # a garment on a person has a swatch of its own, so that repainting it leaves the others alone: the same colour as another swatch
+    ("cap_red",      "A8453A"),   # 138 the farmer's cap (flannel's colour)
+    ("hat_brown",    "6B4A2E"),   # 139 the sheriff's hat (wood_dark's colour)
+    ("shoe_black",   "1B1B1E"),   # 140 black shoes (black's colour)
+    ("beard_grey",   "B9B6B0"),   # 141 a grey beard, apart from the hair
+    ("tash_black",   "1F1A17"),   # 142 a black moustache, apart from the hair
+    ("khaki_dark",   "9F8459"),   # 143 the seams and plackets of a khaki shirt
+    # the same colours again, so that two areas of a coat that look alike by default can be painted apart (tools/catalog.PAINTS, the collie)
+    ("black_b",      "1B1B1E"),   # 144
+    ("black_c",      "1B1B1E"),   # 145
+    ("tan_b",        "C49A5E"),   # 146
+    ("tan_c",        "C49A5E"),   # 147
+    ("tan_d",        "C49A5E"),   # 148
+    ("white_b",      "E6E2D6"),   # 149
+    ("rubber_b",     "2E2E32"),   # 150
+    ("glow_white",   "E6FFFB"),   # 151 the heart of an energy being, phase eyes
+    ("glow_violet",  "B98CFF"),   # 152 lit violet
+    ("clear_cyan",   "4FD6D0"),   # 153 see-through light: veils, wisps
+    ("clear_white",  "E4FAF8"),   # 154 see-through light, fading out
+    ("clear_violet", "8660C8"),   # 155 the fading side of a phase entity
+    ("clear_tint",   "8FAFC6"),   # 156 see-through blue-grey: a tower's curtain glass
+    ("curtain_dark", "41576B"),   # 157 the dark glass band over each floor of a curtain wall
 ]
 GRID = 16
 SWATCH_PX = 4
@@ -755,7 +776,7 @@ def describe(coll):
             clips += [t.name for t in r.animation_data.nla_tracks]
     parts = {}
     for o in meshes:
-        if o.parent is not None and o.parent.type == "MESH" and "storey" not in o and "fit" not in o:
+        if o.parent is not None and o.parent.type == "MESH" and "storey" not in o and "fit" not in o and "option_group" not in o:      # an option's mesh is a choice, not a part
             parts[plain(o.name)] = [round(v, 4) for v in o.location]
     info = {"triangles": tris, "bbox_min": [round(v, 4) for v in lo], "bbox_max": [round(v, 4) for v in hi], "rigged": bool(rigs), "clips": clips, "part_nodes": parts}
     if options:

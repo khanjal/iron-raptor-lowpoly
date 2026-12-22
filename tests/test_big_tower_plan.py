@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art" / "scripts"))
 import glass_tower  # noqa: E402
 
 TRIANGLES, STORED, BYTES = 200000, 45000, 5 * 1024 * 1024
-SWATCH_TINT = 137
+SWATCH_TINT = 156
 
 
 class Stairs(big.Stairs):
@@ -124,7 +124,7 @@ class Limits(unittest.TestCase):
     def test_at_least_five_colour_templates(self):
         entry = big.manifest_entry(NAME)
         self.assertGreaterEqual(len(entry["paints"]), 6)
-        self.assertIn("Glass", [p["part"] for p in entry["paintable"]])
+        self.assertIn("Window glass", [p["part"] for p in entry["paintable"]])
         self.assertEqual(floor_z(STOREYS), GROUND + STOREYS * RISE)
 
 

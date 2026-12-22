@@ -9,7 +9,7 @@ into site/models/ and a small JSON of facts about it into out/meta/ (tools/make_
 what it built.
 
 The Blender file may be shared with other work, so a build never touches what it did not make: the static groups are built with a name prefix
-(common.configure(prefix=...)) that no other collection, object or mesh has, and deleted again by that prefix; the rigged groups (animals, people, insects)
+(common.configure(prefix=...)) that no other collection, object or mesh has, and deleted again by that prefix; the rigged groups (animals, people, insects, aliens)
 are built under their own names, which nothing else in the file uses, and only those collections are removed. The scene's fps and frame range, the
 selection and the active object are put back.
 """
@@ -96,43 +96,27 @@ def build_static(g):
     return g["ids"]
 
 
-def key_person_clip(rig, name, pose, frames):
-    import gp_clips
-    importlib.reload(gp_clips)
-    bpy.context.view_layer.objects.active = rig
-    bpy.ops.object.mode_set(mode="POSE")
-    gp_clips.reset(rig)
-    gp_clips.REST_LOW = gp_clips.lowest_foot(rig)
-    action = bpy.data.actions.new(f"{rig.name}:{name}")
-    rig.animation_data_create()
-    rig.animation_data.action = action
-    for frame in range(1, frames + 2):
-        gp_clips.reset(rig)
-        pose(rig, ((frame - 1) % frames) / frames)
-        for pb in rig.pose.bones:
-            pb.keyframe_insert("rotation_quaternion", frame=frame)
-            if pb.name == "pelvis":
-                pb.keyframe_insert("location", frame=frame)
-    gp_clips.reset(rig)
-    bpy.ops.object.mode_set(mode="OBJECT")
-    common.stash_clip(rig, action, name, fps=gp_clips.FPS)
-
-
 def build_people(g):
+    import fresh_people
     import gp_clips
+    import kit_people
     importlib.reload(gp_clips)
+    importlib.reload(fresh_people)
     done = []
     for key, pid in g["people"].items():
         if ONLY and key not in ONLY:
             continue
         common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={pid})
         with SceneGuard():
-            ns = runpy.run_path(str(SCRIPTS / "gp_cast.py"), init_globals={"CAST_LIST": [key]}, run_name="__main__")
-            rig, coll = ns["rig"], ns["coll"]
+            coll = common.fresh_collection(pid)
+            if key in fresh_people.CAST:
+                rig = fresh_people.assemble(key, coll)[1]
+            else:
+                rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)
             for clip in g["clips"]:
                 pose, frames = gp_clips.CLIPS[clip]
-                key_person_clip(rig, clip, pose, frames)
+                fresh_people.key_clip(rig, clip, pose, frames)
             common.export_glb(coll, pid)
             purge_collection(coll)
         common.configure(reset=True)
@@ -154,7 +138,7 @@ def add_clip(rig, anim_prefix, clip, key, report):
     """Run the clip's script on the rig and stash its action under the clip's name."""
     import quadruped_rig
     import species_pets
-    init = {"RIG_NAME": rig.name, "ANIM_PREFIX": anim_prefix, "EXPORT": False, "KEEP": True, "REPORT": report}
+    init = {"RIG_NAME": rig.name, "ANIM_PREFIX": anim_prefix, "EXPORT": False, "KEEP": True, "REPORT": report, "TAIL_MOTION": "cat" if key in species_pets.CATS else ""}
     if clip == "Idle":
         runpy.run_path(str(SCRIPTS / "quadruped_idle.py"), init_globals=init, run_name="__main__")
         fps = 24
@@ -217,11 +201,54 @@ def build_critters(g):
     return done
 
 
+def build_aliens(g):
+    """The alien races: alien_rig.py builds each one from its race's script, rigs it and keys its clips."""
+    import aliens
+    import alien_rig
+    done = []
+    for key, aid in g["aliens"].items():
+        if ONLY and key not in ONLY:
+            continue
+        common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={aid})
+        with SceneGuard():
+            coll = alien_rig.build(aliens.MODELS[key])[2]
+            common.export_glb(coll, aid)
+            purge_collection(coll)
+        common.configure(reset=True)
+        done.append(aid)
+    return done
+
+
+def build_sea(g):
+    """The sea life: sea_life.py builds each animal as one skinned mesh and keys its clips, the shells and corals as plain meshes; one model at a time
+    under the build prefix."""
+    import sea_life
+    importlib.reload(sea_life)
+    done = []
+    for key, aid in g["sea"].items():
+        if ONLY and key not in ONLY:
+            continue
+        common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={aid}, prefix=PREFIX)
+        try:
+            with SceneGuard():
+                _, rig, coll, clips = sea_life.build(key)
+                if clips:
+                    sea_life.key_clips(rig, clips)
+                common.export_glb(coll, aid)
+                purge_collection(coll)
+        finally:
+            purge_prefix(PREFIX)
+            common.configure(reset=True)
+        done.append(aid)
+    return done
+
+
 if __name__ == "__main__":
     wanted = globals().get("GROUPS") or list(catalog.BUILD)
     for name in wanted:
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
-        ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters}[kind](g)
-        ids = rename_glb.rename_group(ids, catalog.SITE_IDS)         # the generator's name -> the browser's id
+        with rename_glb.keeping(catalog.KEPT_OLD):
+            ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters, "sea": build_sea, "aliens": build_aliens}[kind](g)
+            ids = rename_glb.rename_group(ids, catalog.SITE_IDS, kept_ids=catalog.KEPT_OLD)  # the generator's name -> the browser's id
         print("built", name, len(ids), "models")

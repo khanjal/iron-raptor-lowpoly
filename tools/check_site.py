@@ -114,7 +114,7 @@ def paint_entries_ok(ps, swatches, err):
         if bool(p["swap"]) == (i == 0):
             err(f"paints[{i}]: only the first paint (the model as exported) has an empty swap")
         for k, v in p["swap"].items():
-            if k not in swatches or not HEX_RE.match(str(v)):
+            if k not in swatches | {str(i) for i in p.get("also", ())} or not HEX_RE.match(str(v)):
                 err(f"paints[{i}]: swap entry {k!r}: {v!r} should be a paintable swatch index and '#RRGGBB'")
     return True
 
@@ -136,7 +136,7 @@ def check_paints(a, err):
         return
     if len({p["swatch"] for p in parts}) != len(parts) or len({p["part"] for p in parts}) != len(parts):
         err("paintable: parts and swatches should all differ")
-    swatches = {str(p["swatch"]) for p in parts}
+    swatches = {str(i) for p in parts for i in (p["swatch"], *p.get("with", ()))}
     if paint_entries_ok(ps or [], swatches, err) and ps and len({p["name"] for p in ps}) != len(ps):
         err("paints: names should all differ")
 
@@ -181,19 +181,35 @@ def check_values(a, err):
         err("interactive does not match parts")
 
 
+def _check_cover(role, under, roles, err):
+    """The parts that lie over one are others of the model, and nothing lies over those: a chain or a ring of them would wait on each other
+    for ever in the viewer."""
+    for over in under:
+        if over == role or over not in roles:
+            err(f"part {role}: under names a part that is not there")
+        elif roles[over].get("under"):
+            err(f"part {role}: lies under {over}, which lies under another part itself")
+
+
+def _check_part(role, p, roles, err):
+    """One moving part: a kind, a unit axis, a pivot, a limit and a rest, and only other parts of the model over it."""
+    if p.get("kind") not in ("hinge", "slide", "spin", "lift"):
+        err(f"part {role}: kind {p.get('kind')!r}")
+    if not (isinstance(p.get("axis"), list) and len(p["axis"]) == 3 and abs(sum(v * v for v in p["axis"]) - 1) < 1e-6):
+        err(f"part {role}: axis should be a unit vector")
+    if not (isinstance(p.get("pivot"), list) and len(p["pivot"]) == 3):
+        err(f"part {role}: pivot should be three numbers")
+    if not p.get("limit"):
+        err(f"part {role}: limit is zero or missing")
+    if "rest" not in p:
+        err(f"part {role}: rest missing")
+    _check_cover(role, p.get("under", []), roles, err)
+
+
 def check_parts(a, err):
-    """Every moving part has a kind, a unit axis, a pivot, a limit and a rest."""
+    """Every moving part is complete."""
     for role, p in a["parts"].items():
-        if p.get("kind") not in ("hinge", "slide", "spin", "lift"):
-            err(f"part {role}: kind {p.get('kind')!r}")
-        if not (isinstance(p.get("axis"), list) and len(p["axis"]) == 3 and abs(sum(v * v for v in p["axis"]) - 1) < 1e-6):
-            err(f"part {role}: axis should be a unit vector")
-        if not (isinstance(p.get("pivot"), list) and len(p["pivot"]) == 3):
-            err(f"part {role}: pivot should be three numbers")
-        if not p.get("limit"):
-            err(f"part {role}: limit is zero or missing")
-        if "rest" not in p:
-            err(f"part {role}: rest missing")
+        _check_part(role, p, a["parts"], err)
 
 
 def _check_option_choices(g, nodes, err):
@@ -278,9 +294,12 @@ def check_swatches_used(a, glb, err):
     """Every paintable swatch is one the GLB uses."""
     if a.get("paintable") and isinstance(a["paintable"], list):
         used = paints.used_swatches(glb)
-        for p in a["paintable"]:
-            if isinstance(p, dict) and p.get("swatch") not in used:
-                err(f"paintable {p.get('part')}: swatch {p.get('swatch')} is not used by the GLB")
+        for p in (p for p in a["paintable"] if isinstance(p, dict)):
+            for swatch in (p.get("swatch"), *p.get("with", ())):
+                if swatch not in used:
+                    err(f"paintable {p.get('part')}: swatch {swatch} is not used by the GLB")
+        for swatch in sorted({i for p in a.get("paints", ()) for i in p.get("also", ())} - set(used)):
+            err(f"paints: swatch {swatch} of `also` is not used by the GLB")
 
 
 def check_files(a, site, err):

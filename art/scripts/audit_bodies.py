@@ -75,8 +75,10 @@ ARM_ELBOW = 0.62                   # the forearm and hand are lower than this fr
 ARM_SHOULDER = 0.70                # above it is the shoulder, where the arm starts inside the torso by design
 CHILDREN = {"GP_FarmerKid_01"}
 ALIENS = {"GP_Grey_01", "GP_Shadow_01", "GP_Nordic_01", "GP_Reptilian_01"}
-OTHER_ALIENS = {"GA_Insectoid_01", "GA_EnergyBeing_01"}      # not on the person skeleton: floating pieces and eyes only
-FLOATING_ON_PURPOSE = {"GA_EnergyBeing_01": "the shards orbit the core and the wisps trail below it"}
+HOVERING = {"EnergyBeing": "the shards orbit the core and the wisps trail below it", "SignalIntelligence": "a signal of separate rings and pieces",
+            "PhaseEntity": "its pieces are partly out of this world"}
+OTHER_ALIENS = {f"GA_{race}_{n:02d}" for race in ("Insectoid", "Crawler", "Watcher", "SyntheticBiologic", *HOVERING) for n in (1, 2, 3)}      # not on the person skeleton: eyes only
+FLOATING_ON_PURPOSE = {f"GA_{race}_{n:02d}": why for race, why in HOVERING.items() for n in (1, 2, 3)}
 EYE_PROUD = 0.004                  # an eye shows at least this far outside what it sits on
 ALIEN_WIDEN = 0.25                 # an alien's ranges are loosened by 25% each side
 ALLOWED = {                        # model -> {measure: (low, high, why)}: a design choice that is outside even the widened range.

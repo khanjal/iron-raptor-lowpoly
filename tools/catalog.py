@@ -3,7 +3,8 @@
 Plain data, no Blender: tools/build_site_assets.py (in Blender) reads BUILD, tools/make_manifest.py reads ASSETS.
 """
 
-CARS_PY = "cars.py"
+import re
+
 SHIPS_PY = "ships.py"
 INTERACTIVE_PY = "interactive.py"
 CONTENTS_PY = "contents.py"
@@ -14,10 +15,31 @@ CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
 FRIDGE_TYPE = "appliances/kitchen/fridge"
 CAT_PALE = "Chest, belly, socks and muzzle"        # the tabby's pale part (art/data/part_names.json names it the same)
 SOFA_TYPE = "furniture/seating/sofa"
+DEER_SUMMER = "Summer red-brown"
+DEER_WINTER = "Winter grey-brown"
+DEER_PALE = "Belly, throat and muzzle"
+DEER_MARKS = "Face and ear markings"
 CAT_TYPE = "animals/pet/cat"
+BLACK_AND_WHITE, BLACK_AND_TAN, BROWN_AND_WHITE, RED_AND_WHITE = "Black and white", "Black and tan", "Brown and white", "Red and white"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
+BOULDER_TYPE = "nature/rocks/boulder"
+CACTUS_TYPE = "nature/plants/cactus"
 
+LABEL_AND_CAP = "Label and cap"
+SPRINKLES_PART = "Sprinkles and drizzle"
+ORANGE_SLICE_PART = "Orange slice"
+LID_WELL = "Lid well"
+CLOTH_COVER = "Cloth cover"
+PEANUT_BUTTER_NAME = "Peanut butter"
+CEREAL_PICTURE = "Cereal picture"
+FRONT_PANEL = "Front panel"
+TITLE_BAND = "Title band"
+WATERMELON_TYPE = "food/produce/watermelon"
+FRIES_TYPE = "food/prepared/fries"
+CEREAL_TYPE = "food/boxed/cereal"
+DONUT_TYPE = "food/bakery/donut"
+DONUT_TAGS = "baked dessert fresh diner"
 
 # ===== Ids ===========================================================================================================
 # The generators (art/scripts) name a model after its paint as built: GV_Tractor_Green_01. In the browser a colour is a paint, so a model whose colour is only
@@ -48,7 +70,16 @@ SITE_IDS = {
     "GB_Diner_Cream_01": "GB_Diner_01",
     "GB_Diner_Cream_Damaged_01": "GB_Diner_Damaged_01",
 }
+# files published under a generator's name before it had a browser id of its own: not in the manifest, kept so that a direct link still loads
+KEPT_OLD = tuple(old for old in SITE_IDS if old.startswith("GV_") and "Tractor" not in old)
 ALIASES = {new: old for old, new in SITE_IDS.items()}        # browser id -> the id it had before
+# foods whose rotten look was a colour preset and is now their Condition option: the old ids still find them
+ROTTEN_FOODS = (
+    "Apple", "Orange", "Banana", "BananaBunch", "Carrot", "Tomato", "Potato", "Onion", "Corn",
+    "Lettuce", "Cabbage", "Pumpkin", "Watermelon", "Baguette", "Cake", "Donut", "CheeseWedge", "Butter",
+    "Steak", "Sausages", "Drumstick", "TurkeyRoast", "Fish", "HotDog", "Sandwich",
+)
+ALIASES.update({f"FD_{food}_01": f"FD_{food}_Rotten_01" for food in ROTTEN_FOODS})
 
 
 def site_id(generator_id):
@@ -60,17 +91,10 @@ def site_id(generator_id):
 # kind "static": run the art script `script` with `globals`, keep the models in `ids`.
 # kind "people" / "animals" / "critters": one model at a time, then its clips; the dict maps the art script's key to the model id.
 BUILD = {
-    "cars_sedan": {"script": CARS_PY, "globals": {"CAR_LIST": ["Sedan"], "VARIANT_LIST": ["Blue", "Red"]},
-                       "ids": ["GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01"]},
-    "cars_taxi": {"script": CARS_PY, "globals": {"CAR_LIST": ["Taxi"], "VARIANT_LIST": ["Yellow"], "CONDITIONS": ["New"]}, "ids": ["GV_Taxi_Yellow_01"]},
-    "cars_van": {"script": CARS_PY, "globals": {"CAR_LIST": ["Van"], "VARIANT_LIST": ["Brown"], "CONDITIONS": ["New"]}, "ids": ["GV_Van_Brown_01"]},
-    "cars_police": {"script": CARS_PY, "globals": {"CAR_LIST": ["Police"], "VARIANT_LIST": ["Sheriff"], "CONDITIONS": ["New"]}, "ids": ["GV_Police_Sheriff_01"]},
-    "cars_ambulance": {"script": CARS_PY, "globals": {"CAR_LIST": ["Ambulance"], "CONDITIONS": ["New"]}, "ids": ["GV_Ambulance_White_01"]},
-    "cars_moto": {"script": CARS_PY, "globals": {"CAR_LIST": ["Motorcycle"], "VARIANT_LIST": ["Red"], "CONDITIONS": ["New"]}, "ids": ["GV_Motorcycle_Red_01"]},
-    "cars_tractor": {"script": CARS_PY, "globals": {"CAR_LIST": ["Tractor"], "VARIANT_LIST": ["Green", "Red"], "CONDITIONS": ["New"]},
-                         "ids": ["GV_Tractor_Green_01"]},
-    "cars_pickup": {"script": CARS_PY, "globals": {"CAR_LIST": ["Pickup"], "VARIANT_LIST": ["Blue"], "CONDITIONS": ["New"]}, "ids": ["GV_Pickup_Blue_01"]},
-    "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Dart"]}, "ids": ["SH_Scout_01", "SH_Dart_01"]},
+    "cars_fresh": {"script": "fresh_site.py",
+                   "ids": ["GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01", "GV_Taxi_Yellow_01", "GV_Van_Brown_01", "GV_Police_Sheriff_01", "GV_Ambulance_White_01",
+                           "GV_Motorcycle_Red_01", "GV_Tractor_Green_01", "GV_Pickup_Blue_01"]},
+    "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Lander", "Dart"]}, "ids": ["SH_Scout_01", "SH_Lander_01", "SH_Dart_01"]},
     "ship_parts": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["parts"]},
                        "ids": ["SH_PowerCell_01", "SH_HullPanel_01", "SH_NavCrystal_01", "SH_EngineCoil_01", "SH_ThrusterNozzle_01", "SH_FuelCanister_01", "SH_ShieldEmitter_01",
                             "SH_CommsArray_01", "SH_BlackBox_01", "SH_WarpRingSegment_01", "SH_LandingLeg_01", "SH_ConsoleModule_01", "SH_Beacon_01", "SH_SpecimenJar_01",
@@ -108,6 +132,7 @@ BUILD = {
     "food_canned": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ['Can_Soup', 'Can_Beans', 'Jar_Pickles', 'Jar_Jam', 'Ketchup', 'Mustard', 'PeanutButter']}, "ids": ['FD_Can_Soup_01', 'FD_Can_Beans_01', 'FD_Jar_Pickles_01', 'FD_Jar_Jam_01', 'FD_Ketchup_01', 'FD_Mustard_01', 'FD_PeanutButter_01']},
     "food_boxed": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ['CerealBox', 'PastaBox', 'CrackerBox', 'FlourSack', 'SugarBag', 'ChipsBag', 'CandyBar']}, "ids": ['FD_CerealBox_01', 'FD_PastaBox_01', 'FD_CrackerBox_01', 'FD_FlourSack_01', 'FD_SugarBag_01', 'FD_ChipsBag_01', 'FD_CandyBar_01']},
     "food_pet": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ['DogBone', 'CatFoodTin', 'HayFlake', 'SeedBag']}, "ids": ['FD_DogBone_01', 'FD_CatFoodTin_01', 'FD_HayFlake_01', 'FD_SeedBag_01']},
+    "food_new": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ["Donut_Filled", "LongJohn", "Twist", "Cruller", "DonutHoles", "DonutBox", "Croissant", "ChocolateCroissant", "CerealBowl", "CerealPieces", "CerealBag", "Apple_Cut", "Orange_Cut", "Lemon_Cut", "WatermelonSlice", "BellPepper", "ChiliPepper", "Fries", "BreadSlices", "Watermelon_Cut", "Fries_Tray", "Fries_Plate", "Fries_Clamshell"]}, "ids": ["FD_Donut_Filled_01", "FD_LongJohn_01", "FD_Twist_01", "FD_Cruller_01", "FD_DonutHoles_01", "FD_DonutBox_01", "FD_Croissant_01", "FD_ChocolateCroissant_01", "FD_CerealBowl_01", "FD_CerealPieces_01", "FD_CerealBag_01", "FD_Apple_Cut_01", "FD_Orange_Cut_01", "FD_Lemon_Cut_01", "FD_WatermelonSlice_01", "FD_BellPepper_01", "FD_ChiliPepper_01", "FD_Fries_01", "FD_BreadSlices_01", "FD_Watermelon_Cut_01", "FD_Fries_Tray_01", "FD_Fries_Plate_01", "FD_Fries_Clamshell_01"]},
     "food_clothes": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ['Shirt_Hanger', 'Jacket_Hanger', 'Dress_Hanger', 'Pants_Folded', 'Towel_Folded', 'Shoes_Pair', 'Scarf']}, "ids": ['FD_Shirt_Hanger_01', 'FD_Jacket_Hanger_01', 'FD_Dress_Hanger_01', 'FD_Pants_Folded_01', 'FD_Towel_Folded_01', 'FD_Shoes_Pair_01', 'FD_Scarf_01']},
     "food_produce": {"script": CONTENTS_PY, "globals": {"CONTENT_LIST": ["Apple_Green", "Apple_Yellow", "BananaBunch", "Lemon", "Pear", "Grapes_Purple", "Grapes_Green", "Strawberry"]},
                          "ids": ["FD_BananaBunch_01", "FD_Lemon_01", "FD_Pear_01",
@@ -166,13 +191,14 @@ BUILD = {
     "office_furniture": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["desks", "seating", "FilingCabinet", "Whiteboard_Stand"]}, "ids": ['GO_Desk_Wood_01', 'GO_Desk_Steel_01', 'GO_Desk_L_01', 'GO_ConferenceTable_01', 'GO_Chair_Office_01', 'GO_FilingCabinet_01', 'GO_Whiteboard_Stand_01']},
     "office_cubicle": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["cubicle"]}, "ids": ['GO_Cubicle_Panel_Low_01', 'GO_Cubicle_Panel_High_01', 'GO_Cubicle_Panel_Glass_01', 'GO_Cubicle_Worksurface_01', 'GO_Cubicle_OverheadBin_01', 'GO_Cubicle_Pod_01']},
     "office_equipment": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["Copier", "Printer_Desktop", "WaterCooler", "Shredder", "Wastebasket", "desktop"]}, "ids": ['GO_Copier_01', 'GO_Printer_Desktop_01', 'GO_WaterCooler_01', 'GO_Shredder_01', 'GO_Wastebasket_01', 'GO_Workstation_01', 'GO_Phone_01']},
-    "people": {"kind": "people", "clips": ["Idle", "Walk", "Run", "Sit"],
+    "people": {"kind": "people", "clips": ["Idle", "Walk", "Run", "Sit", "Look"],
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",
                            "nordic": "GP_Nordic_01", "shadow": "GP_Shadow_01", "reptilian": "GP_Reptilian_01"}},
     "animals": {"kind": "animals", "clips": ["Idle", "Walk"], "dog_clips": ["Trot", "Run"],
                     "animals": {"cow": "GN_Cow_faceted_01", "horse": "GN_Horse_faceted_01", "dog_collie": "GN_DogCollie_faceted_01",
+                             "dog_collie_merle": "GN_DogCollieMerle_faceted_01", "dog_collie_brindle": "GN_DogCollieBrindle_faceted_01",
                              "dog_husky": "GN_DogHusky_faceted_01", "cat_tabby": "GN_CatTabby_faceted_01",
                              "cat_tuxedo": "GN_CatTuxedo_faceted_01", "cat_calico": "GN_CatCalico_faceted_01", "cat_siamese": "GN_CatSiamese_faceted_01",
                              "cat_kitten": "GN_CatKitten_faceted_01",
@@ -184,13 +210,91 @@ BUILD = {
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
     "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"]},
                   "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
+    "nature_rocks": {"script": "nature_rocks.py", "ids": [
+        "NT_Boulder_01", "NT_Boulder_02", "NT_Boulder_03", "NT_RockCluster_01", "NT_RockCluster_02", "NT_FlatStone_01",
+        "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02", "NT_Stalagmite_01", "NT_Stalagmite_02", "NT_Stalactite_01",
+        "NT_Stalactite_02", "NT_IceBlock_01", "NT_IceBlock_02", "NT_Icicles_01", "NT_Icicles_02"]},
+    "nature_wood": {"script": "nature_wood.py", "ids": [
+        "NT_Log_01", "NT_Log_02", "NT_HollowLog_01", "NT_HollowLog_02", "NT_Stump_01", "NT_Stump_02", "NT_Branch_01",
+        "NT_Branch_02", "NT_LogPile_01", "NT_LogPile_02", "NT_Driftwood_01", "NT_Driftwood_02"]},
+    "nature_fungi": {"script": "nature_fungi.py", "ids": [
+        "NT_FlyAgaric_01", "NT_FlyAgaric_02", "NT_Morel_01", "NT_Morel_02", "NT_BracketFungus_01", "NT_BracketFungus_02",
+        "NT_Puffball_01", "NT_Puffball_02", "NT_MushroomCluster_01", "NT_MushroomCluster_02"]},
+    "nature_plants": {"script": "nature_plants.py", "ids": [
+        "NT_Fern_01", "NT_Fern_02", "NT_Reeds_01", "NT_Reeds_02", "NT_Cattail_01", "NT_Cattail_02", "NT_LilyPad_01",
+        "NT_LilyPad_02"]},
+    "nature_desert": {"script": "nature_desert.py", "ids": [
+        "NT_Cactus_Saguaro_01", "NT_Cactus_Saguaro_02", "NT_Cactus_PricklyPear_01", "NT_Cactus_PricklyPear_02",
+        "NT_Tumbleweed_01", "NT_Tumbleweed_02"]},
 }
+
+# nature: grass (docs/assets/briefs/nature-ground.md). Each kind has three tufts, three patches and three dense patches; then six strips
+GRASS_KINDS = ("Lawn", "Medium", "Meadow", "Dry", "Wind", "Tussock", "Seed", "Wheat", "Marsh")
+GRASS_TUFTS = ("narrow tuft", "wide tuft", "young tuft")
+GRASS_PATCHES = ("0.5 m", "1 m", "2 m")
+GRASS_STRIPS = (("Lawn", "1 m"), ("Lawn", "2 m"), ("Medium", "1 m"), ("Meadow", "2 m"), ("Dry", "2 m"), ("Meadow", "2 m, ridge"))
+GRASS_IDS = ([f"NT_Grass{kind}_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)]
+             + [f"NT_Grass{kind}_Patch_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)]
+             + [f"NT_GrassStrip_{n:02d}" for n in range(1, len(GRASS_STRIPS) + 1)]
+             + [f"NT_Grass{kind}_Dense_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)])
+BUILD["nature_grass"] = {"script": "nature_grass.py", "ids": GRASS_IDS}
+
+# nature: weeds (nature-ground.md, group 6): how many models of each kind, and their names in order
+WEEDS = {
+    "Dandelion": ("Dandelion in flower", "Dandelion clocks", "Dandelion with bud, flower and clock", "Dandelion rosette"),
+    "Thistle": ("Thistle, branched", "Thistle, single head", "Thistle, first-year rosette"),
+    "Dock": ("Curled dock in seed", "Dock leaves"),
+    "Plantain": ("Broadleaf plantain", "Narrowleaf plantain"),
+    "Nettle": ("Stinging nettle", "Nettle clump"),
+    "Burdock": ("Burdock with burs", "Burdock, first year"),
+    "Ragweed": ("Ragweed", "Ragweed, young"),
+    "Chickweed": ("Chickweed mat, small", "Chickweed mat, wide"),
+    "Bindweed": ("Bindweed up a post", "Bindweed, creeping"),
+    "Crabgrass": ("Crabgrass", "Crabgrass, spreading"),
+    "CrackWeeds": ("Crack weeds, grass", "Crack weeds, mixed", "Crack weeds, inside corner"),
+}
+BUILD["nature_weeds"] = {"script": "nature_weeds.py",
+                         "ids": [f"NT_{kind}_{n:02d}" for kind, names in WEEDS.items() for n in range(1, len(names) + 1)]}
+
+# nature: wildflowers (group 7): each kind has two single plants and a clump; then four mixed patches
+FLOWER_KINDS = ("Daisy", "Poppy", "Clover", "Cornflower", "Buttercup", "Lupin", "Goldenrod", "Yarrow")
+FLOWER_PATCHES = ("0.5 m, summer mix", "1 m, summer mix", "2 m, summer mix", "1 m, gold")
+FLOWER_IDS = ([f"NT_{kind}_{n:02d}" for kind in FLOWER_KINDS for n in (1, 2, 3)]
+              + [f"NT_FlowerPatch_{n:02d}" for n in range(1, len(FLOWER_PATCHES) + 1)])
+BUILD["nature_flowers"] = {"script": "nature_flowers.py", "ids": FLOWER_IDS}
+
+# nature: ground clutter (group 8): each kind's names in order, then the tags a search may use besides the kind's own
+CLUTTER = {
+    "LeafLitter": (("Leaf litter, small", "Leaf litter, wide", "Leaf heap"), "leaves fallen autumn brown forest floor"),
+    "Twigs": (("Twigs, small", "Twigs, wide"), "sticks dead wood forest floor"),
+    "Gravel": (("Gravel, small patch", "Gravel, wide patch"), "stones grey path road yard"),
+    "PineNeedles": (("Pine needles with cones, small", "Pine needles with cones, wide"), "needles cone brown forest floor"),
+    "SmallFern": (("Small fern, open", "Small fern, sparse", "Small fern, full"), "fronds green shade forest plant"),
+    "Moss": (("Moss cushion", "Moss cushion, wide", "Moss strip"), "green shade damp forest rock"),
+    "Ivy": (("Ivy mat", "Ivy on a wall", "Ivy up a post", "Ivy in a corner"), "climbing vine leaves green garden fence plant"),
+    "Bramble": (("Bramble, small", "Bramble bush", "Bramble, long strip"), "blackberry thorn berry hedge plant"),
+    "LowShrub": (("Heather cushion", "Juniper, spreading", "Leafy shrub, rounded", "Bare twig shrub"), "shrub bush garden heath plant"),
+    "DirtPatch": (("Bare earth, small", "Bare earth, medium", "Bare earth, large"), "dirt soil brown mud"),
+    "WornPath": (("Worn path, straight", "Worn path, bend", "Worn path, end"), "path trail track dirt trodden modular"),
+}
+BUILD["nature_clutter"] = {"script": "nature_clutter.py",
+                           "ids": [f"NT_{kind}_{n:02d}" for kind, (names, _) in CLUTTER.items() for n in range(1, len(names) + 1)]}
 
 
 # ===== How the browser describes each model =====================================================================
 # id -> name, type (ONE primary category path), tags (space separated: the setting, colour, condition, and whatever helps a search),
 # group (models in one group are variants of each other: the same model in another skin, style or colour).
 ASSETS = {}
+
+def _coat_paints(base, parts, presets):
+    """A PAINTS entry of a coat: each preset is (the colours of the parts in their order, None to leave one as built[, the `also` swatches])."""
+    out = {}
+    for name, (colours, *also) in presets.items():
+        out[name] = {"set": {part: colour for part, colour in zip(parts, colours) if colour}}
+        if also:
+            out[name]["also"] = also[0]
+    return {"base": base, "parts": parts, "presets": out}
+
 
 # Colour variants that are not models of their own, per base model: `parts` are its paintable parts (a part = a palette swatch the model uses only for
 # that part), `presets` the named paints. A preset's `set` gives a swatch name or a #RRGGBB per part; `was` is the id of the GLB that used to be built for
@@ -199,38 +303,103 @@ ASSETS = {}
 AS_BUILT, DOOR_PART = "As built", "Front door"
 FLOOR_PART, FLOORS_PART = "Floor and foundation", "Floors and foundation"
 PAINTS = {
+    "FD_Apple_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Blush": "berry_red", "Leaf": "plant_green", "Stalk": "bark"}, "presets": {"Green": {"was": "FD_Apple_Green_01", "set": {"Skin": "#8FBF3A"}}, "Yellow": {"was": "FD_Apple_Yellow_01", "set": {"Skin": "#E8D25A"}}}},
+    "FD_Apple_Cut_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Flesh": "cream", "Core": "dough", "Pips and stalk": "bark"}, "presets": {"Green": {"set": {"Skin": "#8FBF3A"}}, "Yellow": {"set": {"Skin": "#E8D25A"}}}},
+    "FD_Orange_Cut_01": {"base": "Fresh", "parts": {"Skin": "food_orange", "Flesh": "basket_orange", "Pith": "paper"}, "presets": {"Blood": {"set": {"Flesh": "#9A2F3A"}}}},
+    "FD_WatermelonSlice_01": {"base": "Fresh", "parts": {"Flesh": "berry_red", "Rind": "grass", "Outer skin": "leaf_dark", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
+    "FD_Strawberry_01": {"base": "Red", "parts": {"Fruit": "berry_red", "Leaves": "plant_green", "Seeds": "golden"}, "presets": {"Unripe": {"set": {"Fruit": "#C9D27A"}}}},
+    "FD_Lemon_01": {"base": "Yellow", "parts": {"Skin": "lemon", "Pores": "golden"}, "presets": {"Unripe": {"set": {"Skin": "#B8C94A"}}}},
+    "FD_Croissant_01": {"base": "Golden", "parts": {"Crust": "crust", "Pale layers": "dough"}, "presets": {"Dark bake": {"set": {"Crust": "#8A5A2E"}}}},
+    "FD_Jar_Pickles_01": {"base": "Dill", "parts": {"Pickles": "corn_green", "Lid": "metal_galv", "Label": "label_white"}, "presets": {"Red peppers": {"set": {"Pickles": "#B8443B"}}}},
+    "FD_Ketchup_01": {"base": "Red", "parts": {"Bottle": "cloth_red", LABEL_AND_CAP: "label_white", "Tomato picture": "berry_red"}, "presets": {"Hot": {"set": {"Bottle": "#8A2A1A"}}}},
+    "FD_EggCarton_01": {"base": "Mixed", "parts": {"Carton": "stucco", "Brown eggs": "egg_brown", "White eggs": "egg_white", "Label": "label_red"}, "presets": {"Blue": {"set": {"Carton": "#8AA6B8"}}}},
+    "FD_CookieJar_01": {"base": "Terracotta", "parts": {"Cookies": "crust", "Lid": "terracotta", "Chocolate chips": "dark_brown"}, "presets": {"Green": {"set": {"Lid": "#3F7A3A"}}}},
+    "FD_Lemon_Cut_01": {"base": "Fresh", "parts": {"Skin": "lemon", "Flesh": "banana_yellow", "Pith": "paper"}, "presets": {"Lime": {"set": {"Skin": "#7FA63A", "Flesh": "#A9C45A"}}}},
+    "FD_Pear_01": {"base": "Fresh", "parts": {"Skin": "pear_green", "Blush": "golden", "Leaf": "plant_green", "Stalk": "bark", "Speckles": "dead_wood"}, "presets": {"Yellow": {"set": {"Skin": "#E0C44A"}}}},
+    "FD_Grapes_01": {"base": "Green", "parts": {"Fruit": "grape_green", "Stem": "bark", "Leaf": "plant_green"}, "presets": {"Purple": {"was": "FD_Grapes_Purple_01", "set": {"Fruit": "#5A2E6B"}}, "Red": {"set": {"Fruit": "#A8384C"}}, "Black": {"set": {"Fruit": "#33284A"}}}},
+    "FD_BellPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}, "Orange": {"set": {"Skin": "#D9741F"}}}},
+    "FD_ChiliPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}}},
+    "FD_BreadLoaf_01": {"base": "Fresh", "parts": {"Crust": "crust", "Slashes": "dough", "Browning": "rust_dark", "Flour": "label_white"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Slashes": "#B0844F"}}}},
+    "FD_Pie_01": {"base": "Fresh", "parts": {"Crust": "crust", "Filling": "berry_red", "Lattice": "dough", "Tin": "metal_galv"}, "presets": {"Apple": {"set": {"Filling": "#D9A420"}}}},
+    "FD_ChocolateCroissant_01": {"base": "Fresh", "parts": {"Pastry": "crust", "Pale layers": "dough", "Chocolate": "dark_brown"}, "presets": {"White chocolate": {"set": {"Chocolate": "#EBDDB5"}}}},
+    "FD_Donut_01": {"base": "Pink", "parts": {"Icing": "fabric_pink", "Dough": "crust", "Centre band": "dough", SPRINKLES_PART: "label_white"}, "presets": {"Chocolate": {"set": {"Icing": "#4A3322"}}, "Vanilla": {"set": {"Icing": "#F4E8C6", SPRINKLES_PART: "#B8443B"}}, "Maple": {"set": {"Icing": "#A8641E", SPRINKLES_PART: "#EBDDB5"}}}},
+    "FD_Donut_Filled_01": {"base": "Raspberry", "parts": {"Dough": "crust", "Sugar": "label_white", "Filling": "berry_red", "Pale band": "dough"}, "presets": {"Lemon": {"set": {"Filling": "#E8D25A"}}, "Custard": {"set": {"Filling": "#F4E8C6"}}}},
+    "FD_LongJohn_01": {"base": "Chocolate", "parts": {"Icing": "dark_brown", "Dough": "crust", "Pale band": "dough"}, "presets": {"Maple": {"set": {"Icing": "#A8641E"}}, "Pink": {"set": {"Icing": "#EFB3AC"}}}},
+    "FD_Twist_01": {"base": "Sugar", "parts": {"Light rope": "dough", "Dark rope": "crust", "Sugar": "label_white"}, "presets": {"Cinnamon": {"set": {"Sugar": "#8A4A24"}}}},
+    "FD_Cruller_01": {"base": "Glazed", "parts": {"Dough": "dough", "Ridges": "crust"}, "presets": {"Chocolate": {"set": {"Ridges": "#4A3322", "Dough": "#6B4A30"}}}},
+    "FD_DonutHoles_01": {"base": "Mixed", "parts": {"Pink glaze": "fabric_pink", "Chocolate": "dark_brown", "Sugar": "label_white", "Plain": "crust", "Pale glaze": "dough"}, "presets": {"All chocolate": {"set": {"Pink glaze": "#4A3322", "Plain": "#6B4A30"}}}},
+    "FD_DonutBox_01": {"base": "Pink", "parts": {"Box": "fabric_pink", "Donuts": "crust", "Red icing": "cloth_red", "White icing": "label_white", "Yellow icing": "paint_yellow"}, "presets": {"White": {"set": {"Box": "#F0EBDD"}}}},
+    "FD_CheeseWedge_01": {"base": "Fresh", "parts": {"Cheese": "cheese_cut", "Rind": "cheese_rind", "Holes": "cheese_hole"}, "presets": {"Cheddar": {"set": {"Cheese": "#E8912C", "Rind": "#C46A1C", "Holes": "#A85A14"}}, "Blue": {"set": {"Cheese": "#E9E4C8", "Rind": "#CFC7A0", "Holes": "#4F6F8A"}}}},
+    "FD_MilkCarton_01": {"base": "Blue", "parts": {"Carton": "label_white", "Label": "label_blue"}, "presets": {"Red": {"set": {"Label": "#B8443B"}}, "Green": {"set": {"Label": "#3F7A3A"}}}},
+    "FD_MilkBottle_01": {"base": "Whole", "parts": {"Milk": "label_white", "Cap": "metal_galv", "Mark": "label_blue"}, "presets": {"Chocolate": {"set": {"Milk": "#8A5A3A"}}}},
+    "FD_JuiceBox_01": {"base": "Orange", "parts": {"Carton": "food_orange", "Label": "label_white", ORANGE_SLICE_PART: "paint_yellow", "Straw": "paper"}, "presets": {"Apple": {"set": {"Carton": "#7FA63A", ORANGE_SLICE_PART: "#B8443B"}}, "Grape": {"set": {"Carton": "#5A2E6B", ORANGE_SLICE_PART: "#A8384C"}}}},
+    "FD_SodaCan_Red_01": {"base": "Red", "parts": {"Label": "label_red", "Can": "metal_galv", "Stripe": "label_white", LID_WELL: "metal_dark"}, "presets": {"Blue": {"was": "FD_SodaCan_Blue_01", "set": {"Label": "#2F6F9F"}}, "Green": {"was": "FD_SodaCan_Green_01", "set": {"Label": "#3F7A3A"}}, "Orange": {"set": {"Label": "#D9741F"}}, "Purple": {"set": {"Label": "#5A2E6B"}}}},
+    "FD_BeerCan_01": {"base": "Gold", "parts": {"Label": "paint_yellow", "Can": "metal_galv", "Stripe and badge": "label_white", LID_WELL: "metal_dark", "Barley": "golden"}, "presets": {"Red": {"set": {"Label": "#B8443B"}}}},
+    "FD_BeerBottle_01": {"base": "Brown", "parts": {"Beer": "golden", "Labels": "label_white", "Cap": "metal_galv"}, "presets": {"Pale": {"set": {"Beer": "#E8D25A"}}}},
+    "FD_WaterBottle_01": {"base": "Blue", "parts": {"Water": "water_blue", LABEL_AND_CAP: "label_blue"}, "presets": {"Green": {"set": {LABEL_AND_CAP: "#3F7A3A"}}}},
+    "FD_WineBottle_01": {"base": "Red", "parts": {"Wine": "berry_red", "Label": "paper", "Capsule": "cloth_red"}, "presets": {"White": {"set": {"Wine": "#E0CF7A", "Capsule": "#C9A227"}}, "Rose": {"set": {"Wine": "#D98A8A", "Capsule": "#EFB3AC"}}}},
+    "FD_WhiskeyBottle_01": {"base": "Amber", "parts": {"Whiskey": "food_orange", "Label": "label_white", "Stopper": "black"}, "presets": {"Dark": {"set": {"Whiskey": "#8A4A1A"}}}},
+    "FD_CoffeeCan_01": {"base": "Red", "parts": {"Can": "cloth_red", "Label": "label_white", "Lid": "black", "Cup picture": "dark_brown"}, "presets": {"Blue": {"set": {"Can": "#2F6F9F"}}}},
+    "FD_Can_Soup_01": {"base": "Tomato", "parts": {"Label": "label_red", "Can": "metal_galv", "Label band": "label_white", LID_WELL: "metal_dark", "Seal": "golden"}, "presets": {"Mushroom": {"set": {"Label": "#8A6A48"}}, "Vegetable": {"set": {"Label": "#3F7A3A"}}, "Chicken": {"set": {"Label": "#D9A420"}}}},
+    "FD_Can_Beans_01": {"base": "Baked", "parts": {"Label": "tan", "Can": "metal_galv", "Picture panel": "label_white", LID_WELL: "metal_dark", "Beans picture": "fabric_brown"}, "presets": {"Green beans": {"set": {"Label": "#3F7A3A", "Beans picture": "#7FA63A"}}}},
+    "FD_Jar_Jam_01": {"base": "Strawberry", "parts": {"Jam": "berry_red", CLOTH_COVER: "cloth_red", "Label": "paper", "String": "tan"}, "presets": {"Apricot": {"set": {"Jam": "#D98B2A", CLOTH_COVER: "#E0B83A"}}, "Blueberry": {"set": {"Jam": "#3B3566", CLOTH_COVER: "#2F6F9F"}}, "Lime": {"set": {"Jam": "#7FA63A", CLOTH_COVER: "#3F7A3A"}}}},
+    "FD_Mustard_01": {"base": "Yellow", "parts": {"Bottle": "paint_yellow", "Nozzle and badge": "cloth_red", "Badge centre": "label_white"}, "presets": {"Honey": {"set": {"Bottle": "#D9A420"}}}},
+    "FD_PeanutButter_01": {"base": "Smooth", "parts": {PEANUT_BUTTER_NAME: "rust", "Label": "label_white", "Lid": "cloth_red", "Peanut picture": "fabric_brown"}, "presets": {"Chocolate": {"set": {PEANUT_BUTTER_NAME: "#5A3A28"}}}},
+    "FD_CerealBox_01": {"base": "Honey", "parts": {"Box": "food_orange", FRONT_PANEL: "paint_yellow", "Bowl": "cloth_red", CEREAL_PICTURE: "crust", TITLE_BAND: "label_blue"}, "presets": {"Berry": {"set": {"Box": "#9A2F55", FRONT_PANEL: "#EFB3AC", TITLE_BAND: "#5A2E6B", "Bowl": "#2F6F9F", CEREAL_PICTURE: "#B8443B"}}, "Chocolate": {"set": {"Box": "#4A3322", FRONT_PANEL: "#C49A5E", TITLE_BAND: "#B8443B", "Bowl": "#E0B83A", CEREAL_PICTURE: "#6B3A28"}}, "Bran": {"set": {"Box": "#5E7F5A", FRONT_PANEL: "#E9DCC0", TITLE_BAND: "#3F7A3A", "Bowl": "#C0643A", CEREAL_PICTURE: "#9A5A3A"}}}},
+    "FD_CerealBowl_01": {"base": "Honey", "parts": {"Bowl": "cloth_red", "Cereal": "crust", "Milk": "label_white", "Spoon": "metal_galv"}, "presets": {"Berry": {"set": {"Cereal": "#B8443B", "Bowl": "#2F6F9F"}}, "Chocolate": {"set": {"Cereal": "#6B3A28", "Bowl": "#E0B83A"}}, "Bran": {"set": {"Cereal": "#9A5A3A", "Bowl": "#C0643A"}}}},
+    "FD_CerealPieces_01": {"base": "Honey", "parts": {"Cereal": "crust"}, "presets": {"Berry": {"set": {"Cereal": "#B8443B"}}, "Chocolate": {"set": {"Cereal": "#6B3A28"}}, "Bran": {"set": {"Cereal": "#9A5A3A"}}}},
+    "FD_CerealBag_01": {"base": "Honey", "parts": {"Bag": "paper", "Cereal": "crust", "Label": "cloth_red"}, "presets": {"Berry": {"set": {"Cereal": "#B8443B", "Label": "#2F6F9F"}}, "Chocolate": {"set": {"Cereal": "#6B3A28", "Label": "#E0B83A"}}, "Bran": {"set": {"Cereal": "#9A5A3A", "Label": "#C0643A"}}}},
+    "FD_PastaBox_01": {"base": "Blue", "parts": {"Box": "label_blue", "Pasta": "dough", "Window": "glass", "Lettering": "paper", "Stripe": "cloth_red"}, "presets": {"Red": {"set": {"Box": "#B8443B", "Stripe": "#2F6F9F"}}, "Green": {"set": {"Box": "#3F7A3A"}}}},
+    "FD_CrackerBox_01": {"base": "Red", "parts": {"Box": "cloth_red", "Crackers": "dough", "Holes and band": "crust", "Lettering": "paper"}, "presets": {"Blue": {"set": {"Box": "#2F6F9F"}}}},
+    "FD_FlourSack_01": {"base": "Plain", "parts": {"Sack": "label_white", "Label": "label_blue", "Wheat ear": "golden"}, "presets": {"Whole wheat": {"set": {"Sack": "#C9B089"}}}},
+    "FD_SugarBag_01": {"base": "White", "parts": {"Bag": "paint_white", "Label": "label_blue", "Sugar cubes": "paper"}, "presets": {"Brown sugar": {"set": {"Bag": "#B0844F"}}}},
+    "FD_ChipsBag_01": {"base": "Yellow", "parts": {"Bag": "paint_yellow", "Label": "cloth_red", "Large chip": "golden", "Small chip": "dough", "Lettering": "paper"}, "presets": {"Red": {"set": {"Bag": "#B8443B", "Label": "#2F6F9F"}}, "Green": {"set": {"Bag": "#3F7A3A"}}}},
+    "FD_CandyBar_01": {"base": "Red", "parts": {"Chocolate": "fabric_brown", "Wrapper": "cloth_red", "Label": "paint_yellow", "Foil": "metal_galv"}, "presets": {"Blue": {"set": {"Wrapper": "#2F6F9F"}}, "Green": {"set": {"Wrapper": "#3F7A3A", "Label": "#E9DCC0"}}, "Purple": {"set": {"Wrapper": "#5A2E6B"}}}},
+    "FD_Hamburger_01": {"base": "Fresh", "parts": {"Bun": "crust", "Patty": "fabric_brown", "Cheese": "paint_yellow", "Lettuce": "plant_green", "Tomato": "berry_red"}, "presets": {"Brioche": {"set": {"Bun": "#D9952F"}}}},
+    "FD_PizzaBox_01": {"base": "Brown", "parts": {"Box": "fabric_brown", "Pepperoni": "roof_red", "Pizza crust": "crust", "Cheese": "cheese_cut", "Lid print": "barn_red"}, "presets": {"White": {"set": {"Box": "#F0EBDD"}}}},
+    "FD_TVDinner_01": {"base": "Fresh", "parts": {"Tray": "label_blue", "Foil rim": "metal_galv", "Meat": "crust", "Carrot cubes": "food_orange", "Peas": "plant_green"}, "presets": {"Red": {"set": {"Tray": "#B8443B"}}}},
+    "FD_Fries_01": {"base": "Red", "parts": {"Fries": "corn_cob", "Carton": "cloth_red", "Band": "paper"}, "presets": {"Yellow": {"set": {"Carton": "#E0B83A"}}}},
+    "FD_CatFoodTin_01": {"base": "Fish", "parts": {"Label": "fabric_pink", "Tin": "metal_galv", LID_WELL: "metal_dark", "Fish picture": "label_white"}, "presets": {"Chicken": {"set": {"Label": "#E0B83A"}}}},
+    "FD_DogBone_01": {"base": "Bone", "parts": {"Bone": "label_white", "Spots": "tan"}, "presets": {"Chew": {"set": {"Bone": "#B0844F"}}}},
+    "FD_HayFlake_01": {"base": "Hay", "parts": {"Hay": "hay", "Twine": "wood_dark", "Loose straws": "straw"}, "presets": {"Alfalfa": {"set": {"Hay": "#7F8A4A"}}}},
+    "FD_SeedBag_01": {"base": "Sunflower", "parts": {"Bag": "tan", "Label": "plant_green", "Sunflower": "paint_yellow", "Seed centre": "dark_brown"}, "presets": {"Blue": {"set": {"Label": "#2F6F9F"}}}},
+    "FD_Fries_Tray_01": {"base": "Kraft", "parts": {"Fries": "corn_cob", "Tray": "tan", "Stripe": "label_red"}, "presets": {"White": {"set": {"Tray": "#F0EBDD"}}}},
+    "FD_Fries_Plate_01": {"base": "White", "parts": {"Fries": "corn_cob", "Plate": "porcelain"}, "presets": {"Blue": {"set": {"Plate": "#7FB3C8"}}}},
+    "FD_Fries_Clamshell_01": {"base": "Grey rim", "parts": {"Fries": "corn_cob", "Box rim": "office_grey"}, "presets": {"Black rim": {"set": {"Box rim": "#33333A"}}}},
+    "FD_Watermelon_Cut_01": {"base": "Fresh", "parts": {"Rind": "corn_leaf", "Stripes": "plant_green", "Flesh": "berry_red", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
+    "FD_BreadSlices_01": {"base": "Fresh", "parts": {"Crumb": "dough", "Crust": "crust"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Crumb": "#B0844F"}}}},
     # A walk-through building has more parts than a box building: the inside is seen too (tests/test_paints.py allows it where there are storeys).
-    "GB_Hospital_01": {"base": "White", "parts": {"Walls": "paint_white", "Panel joints": "office_grey", "Trim": "metal_galv",
+    "GB_Hospital_01": {"base": "White", "parts": {"Outer walls": "paint_white", "Wall joints": "hair_grey", "Outer trim": "beard_grey",
                                                   "Exit doors": "book_blue", "Room doors": "wood_light", "Roof": "shingle", "Inside walls": "linen",
-                                                  "Corridor band": "tile_blue", "Corridor floors": "siding_grey", "Patient floors": "laminate"},
-                       "presets": {"Sandstone": {"set": {"Walls": "#D9C8A4", "Panel joints": "#B7A078"}},
-                                   "Slate": {"set": {"Walls": "#8D99A6", "Panel joints": "#6C7885"}},
-                                   "Terracotta": {"set": {"Walls": "#C47A58", "Panel joints": "#A45C3E"}},
-                                   "Sage": {"set": {"Walls": "#AFC0A4", "Panel joints": "#8CA083"}},
-                                   "Sky blue": {"set": {"Walls": "#BCD3E3", "Panel joints": "#93B0C6"}}}},
-    "GB_Skyscraper_01": {"base": "Blue steel", "parts": {"Glass": "clear_tint", "Glass bands": "curtain_dark", "Mullions": "metal_dark",
-                                                         "Stone": "stucco", "Columns": "paint_white", "Inside walls": "linen",
-                                                         "Carpet": "fabric_grey", "Room doors": "wood_light", "Exit doors": "book_blue",
-                                                         "Stair guards": "siding_grey"},
-                         "presets": {"Green glass": {"set": {"Glass": "#86BFA6", "Glass bands": "#2F5A4E", "Mullions": "#9DA6A8"}},
-                                     "Bronze": {"set": {"Glass": "#B89468", "Glass bands": "#5A4534", "Mullions": "#6B4F3A"}},
-                                     "Silver": {"set": {"Glass": "#D3E0E8", "Glass bands": "#7C8A94", "Mullions": "#D9DEE2"}},
-                                     "Black glass": {"set": {"Glass": "#6B7C88", "Glass bands": "#1F2830", "Mullions": "#22262B"}},
-                                     "Gold": {"set": {"Glass": "#D8BC72", "Glass bands": "#8A6A2C", "Mullions": "#C9B27A"}}}},
-    "GB_UniversityHall_01": {"base": "Pale stone", "parts": {"Walls": "stucco", "Stone joints": "wood_grey", "Columns and trim": "paint_white",
-                                                             "Base": "concrete", "Roof": "shingle", "Exit doors": "book_blue", "Room doors": "wood_light",
-                                                             "Inside walls": "linen", "Corridor band": "tile_green", "Theatre platforms": "fabric_brown"},
-                             "presets": {"Red brick": {"set": {"Walls": "#A8553F", "Stone joints": "#D9CDB5"}},
-                                         "Grey granite": {"set": {"Walls": "#A7ABAE", "Stone joints": "#7D8286"}},
-                                         "Warm sandstone": {"set": {"Walls": "#D9B77E", "Stone joints": "#B08C55"}},
-                                         "White marble": {"set": {"Walls": "#E9E8E2", "Stone joints": "#BDBCB4", "Columns and trim": "#F4F3EE"}},
-                                         "Dark brownstone": {"set": {"Walls": "#8A5A44", "Stone joints": "#5E3A2C"}}}},
-    "GB_SchoolWing_01": {"base": "Red brick", "parts": {"Walls": "brick", "Stone trim": "stucco", "Exit doors": "book_blue", "Room doors": "wood_light",
-                                                       "Roof": "shingle", "Inside walls": "linen", "Corridor band": "tile_green", "Classroom floors": "tan",
-                                                       "Corridor floors": "siding_grey"},
-                         "presets": {"Buff brick": {"set": {"Walls": "#C9A66B"}}, "Brown brick": {"set": {"Walls": "#7A5038"}},
-                                     "Painted white": {"set": {"Walls": "#E9E6DC", "Stone trim": "#A9A398"}},
-                                     "Blue-grey": {"set": {"Walls": "#7D8E9E"}}}},
+                                                  "Wall bands": "tile_blue", "Corridor floors": "siding_grey", "Ward floors": "laminate"},
+                       "presets": {"Sandstone": {"set": {"Outer walls": "#D9C8A4", "Wall joints": "#B7A078"}},
+                                   "Slate": {"set": {"Outer walls": "#8D99A6", "Wall joints": "#6C7885"}},
+                                   "Terracotta": {"set": {"Outer walls": "#C47A58", "Wall joints": "#A45C3E"}},
+                                   "Sage": {"set": {"Outer walls": "#AFC0A4", "Wall joints": "#8CA083"}},
+                                   "Sky blue": {"set": {"Outer walls": "#BCD3E3", "Wall joints": "#93B0C6"}}}},
+    "GB_Skyscraper_01": {"base": "Blue steel", "parts": {"Window glass": "clear_tint", "Floor bands": "curtain_dark", "Window frames": "metal_dark",
+                                                         "Solid walls": "stucco", "Columns and trim": "paint_white", "Inside walls": "linen",
+                                                         "Open office floors": "fabric_grey", "Room doors": "wood_light", "Exit doors": "book_blue",
+                                                         "Stair guards": "hair_grey"},
+                         "presets": {"Green glass": {"set": {"Window glass": "#86BFA6", "Floor bands": "#2F5A4E", "Window frames": "#9DA6A8"}},
+                                     "Bronze": {"set": {"Window glass": "#B89468", "Floor bands": "#5A4534", "Window frames": "#6B4F3A"}},
+                                     "Silver": {"set": {"Window glass": "#D3E0E8", "Floor bands": "#7C8A94", "Window frames": "#D9DEE2"}},
+                                     "Black glass": {"set": {"Window glass": "#6B7C88", "Floor bands": "#1F2830", "Window frames": "#22262B"}},
+                                     "Gold": {"set": {"Window glass": "#D8BC72", "Floor bands": "#8A6A2C", "Window frames": "#C9B27A"}}}},
+    "GB_UniversityHall_01": {"base": "Pale stone", "parts": {"Outer walls": "stucco", "Wall joints": "wood_grey", "Columns and trim": "paint_white",
+                                                             "Base and steps": "fur_grey", "Roof": "shingle", "Exit doors": "book_blue", "Room doors": "wood_light",
+                                                             "Inside walls": "linen", "Wall bands": "tile_green", "Theater tiers": "fabric_brown"},
+                             "presets": {"Red brick": {"set": {"Outer walls": "#A8553F", "Wall joints": "#D9CDB5"}},
+                                         "Gray granite": {"set": {"Outer walls": "#A7ABAE", "Wall joints": "#7D8286"}},
+                                         "Warm sandstone": {"set": {"Outer walls": "#D9B77E", "Wall joints": "#B08C55"}},
+                                         "White marble": {"set": {"Outer walls": "#E9E8E2", "Wall joints": "#BDBCB4", "Columns and trim": "#F4F3EE"}},
+                                         "Dark brownstone": {"set": {"Outer walls": "#8A5A44", "Wall joints": "#5E3A2C"}}}},
+    "GB_SchoolWing_01": {"base": "Red brick", "parts": {"Outer walls": "brick", "Outer trim": "stucco", "Exit doors": "book_blue", "Room doors": "wood_light",
+                                                       "Roof": "shingle", "Inside walls": "linen", "Wall bands": "tile_green", "Room floors": "tan",
+                                                       "Hall floors": "siding_grey"},
+                         "presets": {"Buff brick": {"set": {"Outer walls": "#C9A66B"}}, "Brown brick": {"set": {"Outer walls": "#7A5038"}},
+                                     "Painted white": {"set": {"Outer walls": "#E9E6DC", "Outer trim": "#A9A398"}},
+                                     "Blue-gray": {"set": {"Outer walls": "#7D8E9E"}}}},
     # The buildings' own paints: the walls come first (the floor is the biggest surface, so the automatic pick would offer it first).
     "FM_Farmhouse_01": {"base": AS_BUILT, "parts": {"Walls": "paint_white", DOOR_PART: "barn_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "porcelain"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
     "FM_Farmhouse_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "stucco", DOOR_PART: "fabric_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "linen"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
@@ -252,50 +421,635 @@ PAINTS = {
     "GV_Tractor_01": {"base": "Green", "parts": {"Body": "tractor_green"}, "presets": {
         "Red": {"was": "GV_Tractor_Red_01", "set": {"Body": "cloth_red"}}, "Orange": {"set": {"Body": "orange_cat"}},
         "Blue": {"set": {"Body": "truck_blue"}}, "Yellow": {"set": {"Body": "paint_yellow"}}}},
-    "FD_Apple_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Leaf": "plant_green"}, "presets": {
-        "Green": {"was": "FD_Apple_Green_01", "set": {"Skin": "#8FBF3A"}}, "Yellow": {"was": "FD_Apple_Yellow_01", "set": {"Skin": "#E8D25A"}},
-        "Rotten": {"was": "FD_Apple_Rotten_01", "set": {"Skin": "#6F7F4A", "Leaf": "#6F7F4A"}}}},
-    "FD_BananaBunch_01": {"base": "Fresh", "parts": {"Skin": "paint_yellow", "Stem": "banana_green"}, "presets": {
-        "Rotten": {"was": "FD_BananaBunch_Rotten_01", "set": {"Skin": "#7A5A44", "Stem": "#6F7F4A"}}}},
-    "FD_Orange_01": {"base": "Fresh", "parts": {"Skin": "food_orange", "Leaf": "plant_green"}, "presets": {"Rotten": {"was": "FD_Orange_Rotten_01", "set": {"Leaf": "#6F7F4A", "Skin": "#6F7F4A"}}}},
-    "FD_Banana_01": {"base": "Fresh", "parts": {"Skin": "banana_yellow", "Neck": "corn_green", "Stalk end": "bark", "Tip": "black"}, "presets": {"Rotten": {"was": "FD_Banana_Rotten_01", "set": {"Neck": "#6F7F4A", "Skin": "#7A5A44"}}}},
-    "FD_Carrot_01": {"base": "Fresh", "parts": {"Root": "food_orange", "Leaves": "plant_green"}, "presets": {"Rotten": {"was": "FD_Carrot_Rotten_01", "set": {"Leaves": "#6F7F4A", "Root": "#6F7F4A"}}}},
-    "FD_Tomato_01": {"base": "Fresh", "parts": {"Skin": "cloth_red", "Calyx": "plant_green"}, "presets": {"Rotten": {"was": "FD_Tomato_Rotten_01", "set": {"Skin": "#6F7F4A", "Calyx": "#6F7F4A"}}}},
-    "FD_Potato_01": {"base": "Fresh", "parts": {"Skin": "tan"}, "presets": {"Rotten": {"was": "FD_Potato_Rotten_01", "set": {"Skin": "#7A7064"}}}},
-    "FD_Onion_01": {"base": "Fresh", "parts": {"Skin": "golden", "Roots and tip": "dead_wood"}, "presets": {"Rotten": {"was": "FD_Onion_Rotten_01", "set": {"Skin": "#7A7064"}}}},
-    "FD_Corn_01": {"base": "Fresh", "parts": {"Stalk and outer husk": "corn_green", "Inner husk": "corn_leaf", "Kernels": "corn_cob"}, "presets": {"Rotten": {"was": "FD_Corn_Rotten_01", "set": {"Stalk and outer husk": "#6F7F4A", "Inner husk": "#7A7064", "Kernels": "#7A5A44"}}}},
-    "FD_Lettuce_01": {"base": "Fresh", "parts": {"Leaves": "corn_leaf", "Heart": "lettuce_heart", "Outer leaf edges": "corn_green"}, "presets": {"Rotten": {"was": "FD_Lettuce_Rotten_01", "set": {"Outer leaf edges": "#6F7F4A", "Leaves": "#7A7064", "Heart": "#7A7064"}}}},
-    "FD_Cabbage_01": {"base": "Fresh", "parts": {"Outer leaves": "leaf_dark", "Core, stem and ribs": "siding_green", "Middle leaves": "grass", "Second leaves": "corn_green", "Innermost leaves": "corn_leaf"}, "presets": {"Rotten": {"was": "FD_Cabbage_Rotten_01", "set": {"Middle leaves": "#6F7F4A", "Second leaves": "#6F7F4A", "Innermost leaves": "#7A7064", "Outer leaves": "#6F7F4A", "Core, stem and ribs": "#6F7F4A"}}}},
-    "FD_Watermelon_01": {"base": "Fresh", "parts": {"Rind": "grass", "Stripes": "leaf_dark"}, "presets": {"Rotten": {"was": "FD_Watermelon_Rotten_01", "set": {"Rind": "#6F7F4A", "Stripes": "#6F7F4A"}}}},
-    "FD_Pumpkin_01": {"base": "Fresh", "parts": {"Rind": "food_orange", "Stem": "plant_green"}, "presets": {"Rotten": {"was": "FD_Pumpkin_Rotten_01", "set": {"Stem": "#6F7F4A", "Rind": "#6F7F4A"}}}},
-    "FD_Baguette_01": {"base": "Fresh", "parts": {"Crust": "crust", "Cuts": "dough"}, "presets": {"Rotten": {"was": "FD_Baguette_Rotten_01", "set": {"Crust": "#7A7064", "Cuts": "#7A5A44"}}}},
-    "FD_Cake_01": {"base": "Fresh", "parts": {"Top tier": "fabric_pink", "Base tier": "paint_white", "Plate": "metal_galv", "Cherry": "cloth_red", "Candles": "paint_yellow"}, "presets": {"Rotten": {"was": "FD_Cake_Rotten_01", "set": {"Base tier": "#7A7064", "Cherry": "#6F7F4A", "Candles": "#7A5A44", "Top tier": "#7A7064"}}}},
-    "FD_Donut_01": {"base": "Fresh", "parts": {"Dough": "crust", "Icing": "fabric_pink", "Hole": "black"}, "presets": {"Rotten": {"was": "FD_Donut_Rotten_01", "set": {"Icing": "#7A7064", "Dough": "#7A7064"}}}},
-    "FD_CheeseWedge_01": {"base": "Fresh", "parts": {"Cut face": "cheese_cut", "Rind": "cheese_rind", "Holes": "cheese_hole"}, "presets": {"Rotten": {"was": "FD_CheeseWedge_Rotten_01", "set": {"Cut face": "#6F7F4A", "Rind": "#7A7064", "Holes": "#7A5A44"}}}},
-    "FD_Butter_01": {"base": "Fresh", "parts": {"Butter": "paint_yellow", "Wrapper": "paint_white"}, "presets": {"Rotten": {"was": "FD_Butter_Rotten_01", "set": {"Wrapper": "#7A7064", "Butter": "#7A5A44"}}}},
-    "FD_Steak_01": {"base": "Fresh", "parts": {"Meat": "meat_red", "Plate and fat": "paint_white"}, "presets": {"Rotten": {"was": "FD_Steak_Rotten_01", "set": {"Plate and fat": "#7A7064", "Meat": "#6F7F4A"}}}},
-    "FD_Sausages_01": {"base": "Fresh", "parts": {"Sausages": "rust", "Plate": "paint_white"}, "presets": {"Rotten": {"was": "FD_Sausages_Rotten_01", "set": {"Sausages": "#6F7F4A", "Plate": "#7A7064"}}}},
-    "FD_Drumstick_01": {"base": "Fresh", "parts": {"Meat": "crust", "Bone": "horn_cream"}, "presets": {"Rotten": {"was": "FD_Drumstick_Rotten_01", "set": {"Meat": "#7A7064"}}}},
-    "FD_TurkeyRoast_01": {"base": "Fresh", "parts": {"Skin": "crust", "Tray": "metal_galv", "Leg bones": "paint_white"}, "presets": {"Rotten": {"was": "FD_TurkeyRoast_Rotten_01", "set": {"Leg bones": "#7A7064", "Skin": "#7A7064"}}}},
-    "FD_Fish_01": {"base": "Fresh", "parts": {"Body": "fabric_grey", "Tail fin": "metal_galv"}, "presets": {"Rotten": {"was": "FD_Fish_Rotten_01", "set": {"Body": "#6F7F4A"}}}},
-    "FD_HotDog_01": {"base": "Fresh", "parts": {"Bun": "dough", "Sausage": "meat_red", "Mustard": "paint_yellow"}, "presets": {"Rotten": {"was": "FD_HotDog_Rotten_01", "set": {"Mustard": "#7A5A44", "Bun": "#7A5A44", "Sausage": "#6F7F4A"}}}},
-    "FD_Sandwich_01": {"base": "Fresh", "parts": {"Bread": "dough", "Lettuce": "plant_green", "Filling": "meat_red"}, "presets": {"Rotten": {"was": "FD_Sandwich_Rotten_01", "set": {"Lettuce": "#6F7F4A", "Bread": "#7A5A44", "Filling": "#6F7F4A"}}}},
-    "FD_SodaCan_Red_01": {"base": "Red", "parts": {"Label": "label_red", "Can": "metal_galv", "Lid": "metal_dark"}, "presets": {"Blue": {"was": "FD_SodaCan_Blue_01", "set": {"Label": "#2F6F9F"}}, "Green": {"was": "FD_SodaCan_Green_01", "set": {"Label": "#3F7A3A"}}}},
-    "FD_Grapes_01": {"base": "Green", "parts": {"Fruit": "grape_green"}, "presets": {"Purple": {"was": "FD_Grapes_Purple_01", "set": {"Fruit": "#5A2E6B"}}}},
+    "GV_Motorcycle_01": {"base": "Red", "parts": {"Body": "cloth_red"}, "presets": {
+        "Blue": {"set": {"Body": "truck_blue"}}, "Black": {"set": {"Body": "black"}}, "Green": {"set": {"Body": "tractor_green"}}}},
     "GN_Butterfly_01": {"base": "Blue", "parts": {"Wings": "wing_blue"}, "presets": {"Monarch": {"was": "GN_Butterfly_Monarch_01", "set": {"Wings": "#E8922A"}}}},
     "GK_Wall_Window_Barn_01": {"base": "Barn red", "parts": {"Siding": "barn_red"}, "presets": {"Clapboard": {"was": "GK_Wall_Window_Clapboard_01", "set": {"Siding": "#E6E2D6"}}}},
-    # the solid cats of species_pets.CATS (black, orange, grey) are the tabby's mesh with the stripes and the white blocks in the coat's colour (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
+    # the solid cats of species_pets.CATS (black, orange, grey) are offered as the tabby with the stripes and the white blocks in the coat's colour (the generator's own black and grey cats hold their tails differently) (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
     "GN_CatTabby_faceted_01": {"base": "Orange tabby", "parts": {"Stripes": "rust", "Coat": "orange_cat", CAT_PALE: "paint_white"}, "presets": {
         "Grey tabby": {"set": {"Coat": "grey_cat", "Stripes": "grey_suit"}}, "Orange": {"set": {"Stripes": "orange_cat", CAT_PALE: "orange_cat"}},
         "Black": {"set": {"Coat": "black", "Stripes": "black", CAT_PALE: "black"}},
         "Grey": {"set": {"Coat": "grey_cat", "Stripes": "grey_cat", CAT_PALE: "grey_cat"}}}},
     "GS_BaseballBat_Metal_01": {"base": "Metal", "parts": {"Barrel": "truck_blue", "Grip": "rubber"}, "presets": {
         "Wood": {"was": "GS_BaseballBat_Wood_01", "set": {"Barrel": "#C9A06A", "Grip": "#1B1B1E"}}}},
+    # the wild animals: the coat is one swatch, so a preset or a colour of one's own takes all of it
+    "GN_DeerDoe_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
+    "GN_DeerBuck_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Antlers": "horn_cream", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
+    "GN_DeerFawn_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Spots and tail": "paint_white", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
+    "GN_Bear_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Muzzle": "tan", "Ear linings": "dark_brown"}, "presets": {"Cinnamon": {"set": {"Coat": "#8A4B2A"}}, "Blonde": {"set": {"Coat": "#C9A36A"}}}},
+    "GN_Raccoon_faceted_01": {"base": "Grey", "parts": {"Coat": "fur_grey", "Mask, feet and tail rings": "black", "Face": "paint_white"}, "presets": {"Pale": {"set": {"Coat": "#C4BEB0"}}, "Dark": {"set": {"Coat": "#55534F"}}}},
+    "GN_Opossum_faceted_01": {"base": "Grey", "parts": {"Coat": "grey_cat", "Face": "paint_white", "Legs": "alien_dark", "Nose, feet and tail": "pink"}, "presets": {"Pale": {"set": {"Coat": "#C9C6BE"}}, "Dark": {"set": {"Coat": "#4A4A4E"}}}},
+    "GN_Skunk_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Stripes, blaze and tail": "paint_white"}, "presets": {"Brown": {"set": {"Coat": "#5A3A28"}}, "Pale": {"set": {"Coat": "#9A8A72"}}}},
+    # coats of the pets and the farm animals: real ones, palette swatches only (the game's export bakes them)
+    "GN_DogCollie_faceted_01": _coat_paints("Tricolor",
+        {"Coat": ("black", "black_b", "black_c"), "Legs": "tan_b", "Ruff, blaze and tail tip": "white_b", "Chest, feet and jaw": "paint_white", "Tan trim": ("tan", "tan_c", "tan_d")},
+        {
+            BLACK_AND_TAN: (("hair_black", "tan", "hair_black", "tan", "tan"),),
+            BROWN_AND_WHITE: (("brown_coat", "paint_white", "paint_white", "paint_white", "paint_white"), {"tan_c": "brown_coat", "tan_d": "brown_coat", "rubber_b": "pink"}),
+            "Golden": (("golden", "golden", "golden", "cream", "cream"), {"black_c": "tan", "tan_d": "golden", "rubber_b": "tan"}),
+            "Sable": (("leather_brown", "paint_white", "paint_white", "paint_white", "golden"), {"black_c": "dark_brown", "rubber_b": "dark_brown"}),
+            "Dark sable": (("dark_brown", "tan", "cream", "cream", "tan"),),
+            "White with sable head": (("paint_white", "paint_white", "paint_white", "paint_white", "paint_white"), {"black_b": "leather_brown", "black_c": "leather_brown", "tan_d": "golden"}),
+        }),
+    "GN_DogCollieMerle_faceted_01": _coat_paints("Blue merle",
+        {"Coat": "grey_cat", "Patches and ears": "black", "White trim": "paint_white", "Tan points": "tan"},
+        {
+            "Red merle": (("tan", "leather_brown", None, "golden"), {"grey_suit": "rust_dark"}),
+            "Slate merle": (("office_dark", "hair_black", None, None),),
+            "Light blue merle": (("hair_grey", "grey_suit", None, None), {"grey_suit": "fur_grey"}),
+        }),
+    "GN_DogCollieBrindle_faceted_01": _coat_paints("Tan brindle",
+        {"Coat": ("tan", "tan_b"), "Stripes, ears and muzzle": "dark_brown", "White trim": "paint_white", "Belly": "cream"},
+        {
+            "Dark brindle": (("dark_brown", "hair_black", None, "fabric_brown"), {"brown_coat": "dark_brown"}),
+            "Red brindle": (("copper", "rust_dark", None, "tan"), {"brown_coat": "rust_dark"}),
+            "Gray brindle": (("fur_grey", "grey_suit", None, "linen"), {"brown_coat": "grey_suit"}),
+        }),
+    "GN_DogHusky_faceted_01": _coat_paints("Gray and white",
+        {"Back and mask": "grey_suit", "Face and underside": "paint_white"},
+        {
+            BLACK_AND_WHITE: (("hair_black", None),),
+            RED_AND_WHITE: (("copper", None),),
+            "Sable and white": (("brown_coat", "cream"),),
+            "Agouti": (("wood_grey", "linen"),),
+            "White": (("paint_white", "enamel_white"),),
+        }),
+    "GN_DogRetriever_faceted_01": _coat_paints("Golden",
+        {"Coat": "golden", "Belly and chest": "cream", "Ears": "tan"},
+        {
+            "Light cream": (("cream", "linen", "hair_blond"),),
+            "Dark gold": (("crust", "golden", "leather_brown"),),
+            "Red": (("copper", "crust", "rust_dark"),),
+            "Black": (("hair_black", "hair_black", "black"),),
+            "Chocolate": (("dark_brown", "dark_brown", "hair_black"),),
+        }),
+    "GN_DogShepherd_faceted_01": _coat_paints(BLACK_AND_TAN,
+        {"Coat": "tan", "Saddle and muzzle": "black"},
+        {
+            "Black and red": (("copper", None),),
+            "Sable": (("wood_grey", "dark_brown"),),
+            "Black": (("hair_black", "hair_black"),),
+            "White": (("linen", "cream"),),
+        }),
+    "GN_DogBeagle_faceted_01": _coat_paints("Tricolor",
+        {"Saddle": "black", "Head": "tan", "Ears": "brown_coat", "White": "paint_white"},
+        {
+            "Lemon and white": (("golden", "golden", "hair_blond", None),),
+            RED_AND_WHITE: (("copper", "copper", "rust_dark", None),),
+            "Chocolate tri": (("dark_brown", None, "fabric_brown", None),),
+            "Blue tri": (("grey_suit", None, None, None),),
+        }),
+    "GN_DogBulldog_faceted_01": _coat_paints("Fawn and white",
+        {"Patches": "tan", "White": "paint_white"},
+        {
+            RED_AND_WHITE: (("copper", None),),
+            "Brindle and white": (("dark_brown", None),),
+            "White": (("enamel_white", "enamel_white"),),
+            "Fawn": (("tan", "tan"),),
+            BLACK_AND_WHITE: (("hair_black", None),),
+        }),
+    "GN_DogDachshund_faceted_01": _coat_paints("Chocolate and tan",
+        {"Coat": "dark_brown", "Tan points": "copper"},
+        {
+            BLACK_AND_TAN: (("hair_black", None),),
+            "Red": (("copper", "leather_brown"),),
+            "Cream": (("cream", "linen"),),
+            "Blue and tan": (("grey_suit", "tan"),),
+        }),
+    "GN_DogStray_faceted_01": _coat_paints("Tan",
+        {"Coat": "tan", "Belly and muzzle": "cream", "Patches": "dark_brown"},
+        {
+            "Black": (("hair_black", "dark_brown", "black"),),
+            "Brown": (("brown_coat", None, None),),
+            "Gray": (("fur_grey", "linen", "grey_suit"),),
+            "Yellow": (("golden", None, "tan"),),
+        }),
+    "GN_CatTuxedo_faceted_01": _coat_paints(BLACK_AND_WHITE,
+        {"Coat": "black", "Bib and paws": "paint_white"},
+        {
+            "Gray and white": (("grey_cat", None),),
+            "Orange and white": (("orange_cat", None),),
+            BROWN_AND_WHITE: (("brown_coat", None),),
+            "Lilac and white": (("wood_grey", None),),
+        }),
+    "GN_CatCalico_faceted_01": _coat_paints("Calico",
+        {"Orange patches": "orange_cat", "Black patches": "black", "White": "paint_white"},
+        {
+            "Dilute calico": (("tan", "grey_cat", None),),
+            "Chocolate calico": (("golden", "dark_brown", None),),
+            BLACK_AND_WHITE: (("black", "black", None),),
+        }),
+    "GN_CatSiamese_faceted_01": _coat_paints("Seal point",
+        {"Points": "dark_brown", "Coat": "cream"},
+        {
+            "Chocolate point": (("brown_coat", "linen"),),
+            "Blue point": (("grey_cat", "linen"),),
+            "Lilac point": (("wood_grey", "enamel_white"),),
+            "Flame point": (("orange_cat", "linen"),),
+        }),
+    "GN_CatKitten_faceted_01": _coat_paints("Cream tabby",
+        {"Coat": "cream", "Stripes": "tan", "Belly and paws": "paint_white"},
+        {
+            "Orange tabby": (("orange_cat", "rust_dark", None),),
+            "Gray tabby": (("grey_cat", "grey_suit", None),),
+            "Brown tabby": (("fabric_brown", "dark_brown", None),),
+            "Black": (("hair_black", "black", "grey_suit"),),
+        }),
+    "GN_Horse_faceted_01": _coat_paints("Bay",
+        {"Coat": "brown_coat", "Mane and tail": "black", "Lower legs": "black_b"},
+        {
+            "Chestnut": (("leather_brown", "rust_dark", "leather_brown"), {"wood_dark": "rust_dark"}),
+            "Black": (("hair_black", "black", "black"), {"wood_dark": "rubber"}),
+            "Gray": (("hair_grey", "fur_grey", "fur_grey"), {"wood_dark": "fur_grey"}),
+            "Palomino": (("golden", "cream", "golden"), {"wood_dark": "tan"}),
+            "Buckskin": (("tan", None, None), {"wood_dark": "teddy"}),
+        }),
+    "GN_Cow_faceted_01": _coat_paints(BLACK_AND_WHITE,
+        {"Coat": "paint_white", "Patches, head and tail tip": "black", "Muzzle and udder": "pink"},
+        {
+            "Black": (("hair_black", "black", "rubber"),),
+            RED_AND_WHITE: ((None, "rust_dark", None),),
+            "Red": (("leather_brown", "rust_dark", None),),
+            "Brown": (("fabric_brown", "dark_brown", "linen"),),
+            "Cream": (("cream", "linen", None),),
+        }),
+    "GN_Pig_faceted_01": _coat_paints("Pink",
+        {"Coat": "pink", "Ears and snout": "fabric_pink"},
+        {
+            "Black": (("rubber", "grey_suit"),),
+            "Red": (("copper", "rust_dark"),),
+            "Sandy": (("tan", "fabric_brown"),),
+            "White": (("linen", "pink"),),
+        }),
+    "GN_Goat_faceted_01": _coat_paints(BROWN_AND_WHITE,
+        {"Coat": "brown_coat", "Sides, stripes, muzzle and beard": "paint_white"},
+        {
+            "White": (("enamel_white", "linen"),),
+            BLACK_AND_WHITE: (("hair_black", None),),
+            "Black": (("hair_black", "rubber"),),
+            "Chocolate": (("dark_brown", "tan"),),
+            "Golden": (("golden", "cream"),),
+        }),
+    "GN_Sheep_faceted_01": _coat_paints("White with black face",
+        {"Wool": "paint_white", "Face and legs": "black"},
+        {
+            "White face": (("linen", "cream"),),
+            "Black": (("rubber", "black"),),
+            "Brown": (("fabric_brown", "dark_brown"),),
+            "Gray": (("fur_grey", "black"),),
+        }),
+    "GN_ChickenHen_faceted_01": _coat_paints("Brown",
+        {"Body": "brown_coat", "Tail": "black"},
+        {
+            "White": (("paint_white", "linen"),),
+            "Black": (("hair_black", None),),
+            "Buff": (("tan", "leather_brown"),),
+            "Red": (("rust_dark", None),),
+            "Lavender": (("hair_grey", "fur_grey"),),
+        }),
+    "GN_Fox_faceted_01": _coat_paints("Red",
+        {"Coat": "orange_cat", "Belly, muzzle and tail tip": "paint_white", "Stockings and ear tips": "black"},
+        {
+            "Silver": (("alien_dark", "concrete", None),),
+            "Cross": (("brown_coat", "tan", None),),
+            "Platinum": (("hair_grey", None, "grey_suit"),),
+            "Marble": (("linen", None, None),),
+        }),
 }
+
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+# The people's presets: a skin tone, a hair colour or a set of clothes, each on top of the person's own paint. Their parts are the ones part_names.json lists.
+SKIN_TONES = {"Pale skin": "skin_pale", "Fair skin": "skin", "Tan skin": "skin_tan", "Brown skin": "skin_dark", "Deep skin": "skin_deep"}
+HAIR_COLOURS = {"Black hair": "hair_black", "Brown hair": "dark_brown", "Blond hair": "hair_blond", "Red hair": "rust", "Grey hair": "hair_grey"}
+CLOTHES = {                                   # name -> (top, bottoms, shoes, the one more)
+    "Earth clothes": ("#7A6A42", "#4A3322", "#2E2420", "#C9A25A"),
+    "Blue clothes": ("#3F5F8C", "#2B3A55", "#1B1B1E", "#A9B5C4"),
+    "Dark clothes": ("#2E2E32", "#1B1B1E", "#1B1B1E", "#5A5F66"),
+    "Bright clothes": ("#B8443B", "#E9DCC0", "#4A3322", "#E0B83A"),
+}
+BOTTOMS, FOOTWEAR = ("Trousers", "Bodice"), ("Shoes", "Boots")
+
+
+def _person_presets(parts):
+    """{preset name: {"set": {part: colour}}} for a person with these {part name: swatch}."""
+    out = {name: {"set": {"Skin": swatch}} for name, swatch in SKIN_TONES.items() if parts["Skin"] != swatch}
+    out.update({name: {"set": {"Hair": swatch}} for name, swatch in HAIR_COLOURS.items() if "Hair" in parts and parts["Hair"] != swatch})
+    clothes = [part for part in parts if part not in ("Skin", "Hair")]
+    for name, (top, bottoms, shoes, more) in CLOTHES.items():
+        colours = {part: bottoms if part in BOTTOMS else shoes if part in FOOTWEAR else more for part in clothes}
+        out[name] = {"set": {**colours, clothes[0]: top}}
+    return out
+
+
+def _people_paints():
+    listed = json.loads((Path(__file__).resolve().parent.parent / "art" / "data" / "part_names.json").read_text(encoding="utf-8"))
+    out = {}
+    for pid, names in listed.items():
+        if not pid.startswith("GP_") or "Skin" not in names.values() or "Hair" not in names.values():
+            continue                                                    # the aliens keep the common colours
+        parts = {names["$main"] if at == 0 else names[swatch]: swatch for at, swatch in enumerate(names["$parts"])}
+        out[pid] = {"base": "As drawn", "parts": parts, "presets": _person_presets(parts), "chip": "changed"}
+    return out
+
+
+PAINTS.update(_people_paints())
+
+
+# nature: rocks, cave and ice (the colour table of docs/assets/briefs/nature.md)
+NT_STONE, NT_TOP, NT_WET, NT_LOW, NT_SHEET = "Stone", "Weathered top", "Wet top", "Lower part", "Cream bands"
+
+
+def _paints(base, parts, **presets):
+    """One entry of PAINTS: `presets` are {name: swatches in the order of `parts`}, underscores in a name read as spaces."""
+    return {"base": base, "parts": parts, "presets": {name.replace("_", " "): {"set": dict(zip(parts, swatches))} for name, swatches in presets.items()}}
+
+
+_NT_ROCK = _paints("Granite", {NT_STONE: "rock", NT_TOP: "hair_grey"}, Sandstone=("tan", "stucco"), Slate=("shingle", "fabric_grey"),
+                   Mossy=("rock", "grass"))
+_NT_BEDS = _paints("Sandstone", {"Beds": "tan", "Second beds": "tan_uniform", "Red band": "terracotta"},
+                   Red_rock=("terracotta", "rust", "stucco"), Grey_limestone=("concrete", "fabric_grey", "stucco"))
+_NT_CAVE = _paints("Cream", {NT_STONE: "stucco", NT_WET: "cream", NT_LOW: "laminate"}, White_calcite=("paint_white", "label_white", "linen"),
+                   Grey=("concrete", "hair_grey", "rock"))
+_NT_CURTAIN = _paints("Cream", {NT_STONE: "stucco", NT_SHEET: "cream", "Rust bands": "rust"}, White_calcite=("paint_white", "label_white", "linen"),
+                      Grey=("concrete", "hair_grey", "rock"))
+# (ice has no presets: a see-through swatch is never a paint part, tests/test_paints.py)
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_ROCK, ("Boulder_01", "Boulder_02", "RockCluster_01", "RockCluster_02", "FlatStone_01", "FlatStone_02")),
+    (_NT_BEDS, ("Boulder_03",)), (_NT_CAVE, ("Stalagmite_01", "Stalagmite_02", "Stalactite_01")), (_NT_CURTAIN, ("Stalactite_02",))) for kind in kinds})
+
+# nature: dead wood. Each part is (name, swatch as built, Birch, Pine); a model lists the ones it has
+_NT_BARK = ("Bark", "bark", "linen", "brown_coat")
+_NT_RIDGE = ("Bark ridges", "log", "grey_suit", "leather_brown")
+_NT_CUT = ("Cut wood", "wood_light", "cream", "straw")
+_NT_RINGS = ("Rings", "teddy", "tan", "terracotta")
+_NT_HEART = ("Inside", "dark_brown", "fabric_brown", "wood_dark")
+
+
+def _wood(*parts, mossy=False):
+    """The dead wood templates for the `parts` a model has; `mossy` adds the moss part and a preset overgrown with it."""
+    moss = [("Moss", "grass", "grass", "grass")] if mossy else []
+    rows = [*parts, *moss]
+    presets = {"Birch": [row[2] for row in rows], "Pine": [row[3] for row in rows]}
+    if mossy:
+        presets["Mossy"] = ["grass" if row[0] == "Bark ridges" else "leaf_dark" if row[0] == "Moss" else row[1] for row in rows]
+    return _paints("Oak", {row[0]: row[1] for row in rows}, **presets)
+
+
+_NT_SAWN = _wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS, _NT_HEART)
+_NT_TORN = _wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS)
+_NT_DRIFT = _paints("Silver", {"Wood": "wood_grey", "Grain": "dead_wood"}, Bleached=("hair_grey", "wood_grey"), Dark=("fabric_brown", "dark_brown"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_SAWN, ("Log_01", "Stump_01", "LogPile_01")), (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS, mossy=True), ("Log_02",)),
+    (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_HEART), ("HollowLog_01", "HollowLog_02")), (_NT_TORN, ("Stump_02",)),
+    (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT), ("Branch_01", "Branch_02")), (_wood(_NT_BARK, _NT_CUT), ("LogPile_02",)),
+    (_NT_DRIFT, ("Driftwood_01", "Driftwood_02"))) for kind in kinds})
+
+# nature: fungi. Each part is (name, swatch as built, then one swatch per preset)
+
+
+def _fungus(base, presets, *rows):
+    """The templates of one fungus: `presets` are the preset names, `rows` (part, swatch as built, swatch in each preset)."""
+    return _paints(base, {row[0]: row[1] for row in rows}, **{name: [row[2 + i] for row in rows] for i, name in enumerate(presets)})
+
+
+_NT_AGARIC = _fungus("Red", ("Yellow", "Orange"), ("Cap", "label_red", "paint_yellow", "food_orange"),
+                     ("Warts and stem", "label_white", "cream", "label_white"), ("Skirt and bands", "linen", "lamp_shade", "linen"),
+                     ("Gills", "siding_grey", "wallpaper", "siding_grey"))
+_NT_MOREL = _fungus("Yellow", ("Black", "Grey"), ("Ridges", "wood_light", "dark_brown", "wallpaper"),
+                    ("Pits", "fabric_brown", "black", "wood_grey"), ("Pit shade", "brown_coat", "hair_black", "dead_wood"),
+                    ("Stem", "cream", "wallpaper", "linen"))
+_NT_CONK = _fungus("Brown", ("Grey", "Red_belted"), ("Shelf centre", "dark_brown", "dead_wood", "black"),
+                   ("Shelf bands", "brown_coat", "wood_grey", "brick"), ("Light band", "tan", "hair_grey", "food_orange"),
+                   ("Rim and underside", "label_white", "linen", "cream"), ("Bark", "bark", "dead_wood", "fabric_brown"))
+_NT_TAIL = _fungus("Brown", ("Grey", "Mossy"), ("Dark bands", "dark_brown", "rock", "leaf_dark"),
+                   ("Brown bands", "brown_coat", "shingle", "plant_green"), ("Tan bands", "tan", "hair_grey", "tan_uniform"),
+                   ("Pale bands", "linen", "linen", "corn_leaf"), ("Rim and underside", "cream", "label_white", "cream"))
+_NT_GIANT = _fungus("White", ("Cream", "Ripe"), ("Skin", "label_white", "cream", "tan"), ("Foot", "linen", "tan", "fabric_brown"),
+                    ("Soil", "dirt", "dirt", "dark_brown"))
+_NT_PUFFS = _fungus("Pale", ("Buff", "Old"), ("Big one", "label_white", "cream", "tan"), ("Middle one", "cream", "laminate", "tan_uniform"),
+                    ("Small one", "linen", "wallpaper", "laminate"), ("Stalks", "stucco", "tan_uniform", "fabric_brown"),
+                    ("Burst one", "brown_coat", "leather_brown", "dark_brown"))
+_NT_HONEY = _fungus("Honey", ("Dark_honey", "Sulphur_tuft"), ("Caps", "golden", "teddy", "lemon"),
+                    ("Tan caps and stems", "tan", "fabric_brown", "apple_yellow"), ("Cap centres", "brown_coat", "dark_brown", "food_orange"),
+                    ("Stems", "straw", "tan_uniform", "lamp_shade"), ("Gills", "linen", "wallpaper", "grape_green"))
+_NT_INK = _fungus("Pale", ("Grey", "Tawny"), ("Caps", "linen", "fabric_grey", "tan"), ("Stems", "label_white", "linen", "cream"),
+                  ("Crowns and scales", "tan", "shingle", "teddy"), ("Ragged edge", "dark_brown", "black", "dark_brown"),
+                  ("Gills", "fabric_brown", "rubber", "brown_coat"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_AGARIC, ("FlyAgaric_01", "FlyAgaric_02")), (_NT_MOREL, ("Morel_01", "Morel_02")), (_NT_CONK, ("BracketFungus_01",)),
+    (_NT_TAIL, ("BracketFungus_02",)), (_NT_GIANT, ("Puffball_01",)), (_NT_PUFFS, ("Puffball_02",)),
+    (_NT_HONEY, ("MushroomCluster_01",)), (_NT_INK, ("MushroomCluster_02",))) for kind in kinds})
+
+# nature: wild plants, cacti and tumbleweeds (same form as the fungi)
+_NT_FERN = _fungus("Green", ("Autumn", "Dry"), ("Fronds", "plant_green", "golden", "tan"),
+                   ("Ribs and undersides", "corn_leaf", "straw", "wood_light"), ("Crown", "brown_coat", "dark_brown", "fabric_brown"))
+_NT_REED = _fungus("Green", ("Autumn", "Dry"), ("Leaves", "plant_green", "golden", "tan"), ("Stems", "corn_leaf", "straw", "wood_light"),
+                   ("Plumes", "fabric_brown", "terracotta", "dead_wood"), ("Plume shade", "brown_coat", "rust", "wood_grey"),
+                   ("Straw", "straw", "tan", "hay"))
+_NT_WINTER = _fungus("Straw", ("Grey", "Brown"), ("Straw", "straw", "wood_grey", "teddy"), ("Dead stems", "tan", "dead_wood", "brown_coat"),
+                     ("Plume tips", "wood_light", "hair_grey", "fabric_brown"),
+                     ("Plumes", "fabric_brown", "wood_grey", "dark_brown"))
+OLD_WOOD = "Old wood"
+_NT_CATTAIL = [("Leaves", "plant_green", "golden", "tan"), ("Pale leaves and stems", "corn_leaf", "straw", "wood_light"),
+               ("Dark leaves", "leaf_dark", "tan", "dead_wood"), ("Spikes", "brown_coat", "dark_brown", "fabric_brown")]
+def _cattail_gone():
+    """The cattail going to seed: its stripped heads have no box of their own, the templates darken them."""
+    spec = _fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Seed fluff", "cream", "linen", "wallpaper"))
+    spec["presets"]["Autumn"]["also"] = {"dirt": "dark_brown"}
+    spec["presets"]["Dry"]["also"] = {"dirt": "tan_uniform"}
+    return spec
+
+
+_NT_LILY = [("Pads", "plant_green", "golden"), ("Veins", "corn_leaf", "straw"), ("Edges", "terracotta", "rust"),
+            ("Undersides", "brown_coat", "dark_brown")]
+_NT_SAGUARO = _fungus("Green", ("Blue_green", "Dry"), ("Ribs", "fabric_green", "tile_green", "tan_uniform"),
+                      ("Grooves", "leaf_dark", "fabric_green", "fabric_brown"), ("Spines", "straw", "cream", "cream"))
+_NT_PADS = [("Pads", "fabric_green", "tile_green", "fabric_green"), ("Pad edges", "leaf_dark", "fabric_green", "leaf_dark"),
+            ("Spines", "straw", "cream", "straw")]
+_NT_WEED = _fungus("Straw", ("Grey", "Brown"), ("Twigs", "straw", "hair_grey", "teddy"), ("Branches", "tan", "wood_grey", "brown_coat"),
+                   ("Old stems", "wood_grey", "dead_wood", "dark_brown"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_FERN, ("Fern_01", "Fern_02")), (_NT_REED, ("Reeds_01",)), (_NT_WINTER, ("Reeds_02",)),
+    (_fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Male spikes", "tan", "wood_light", "wood_grey")), ("Cattail_01",)),
+    (_cattail_gone(), ("Cattail_02",)),
+    (_fungus("Green", ("Autumn",), *_NT_LILY), ("LilyPad_01",)),
+    (_fungus("Green", ("Autumn",), *_NT_LILY, ("Young leaf shade", "leaf_dark", "tan")), ("LilyPad_02",)),
+    (_NT_SAGUARO, ("Cactus_Saguaro_01", "Cactus_Saguaro_02")),
+    (_fungus("Green", ("Blue_green", "Yellow_fruit"), *_NT_PADS, ("Fruit", "berry_red", "berry_red", "paint_yellow"),
+             (OLD_WOOD, "fabric_brown", "fabric_brown", "fabric_brown")), ("Cactus_PricklyPear_01",)),
+    (_fungus("Green", ("Blue_green",), *(row[:3] for row in _NT_PADS), (OLD_WOOD, "fabric_brown", "fabric_brown")),
+     ("Cactus_PricklyPear_02",)),
+    (_NT_WEED, ("Tumbleweed_01", "Tumbleweed_02"))) for kind in kinds})
+
+# nature: grass, by season (same form as the fungi, built in summer). The blade parts are called the same on every kind
+_NT_BLADES, _NT_PALE, _NT_DARK = "Blades", "Light blades", "Dark blades"
+_NT_SEASONS = ("Spring", "Autumn", "Dry", "Frost")
+MAX_PARTS = 5          # as tools/paints.py: a model offers at most this many colour boxes
+_NT_GREEN_ROWS = ((_NT_BLADES, "grass", "apple_green", "golden", "tan", "siding_green"),
+                  (_NT_PALE, "corn_leaf", "grape_green", "straw", "wood_light", "linen"),
+                  (_NT_DARK, "leaf_dark", "corn_green", "brown_coat", "tan_uniform", "alien_grey"))
+_NT_GOLD_ROWS = ((_NT_BLADES, "hay", "apple_green", "golden", "cream", "linen"),
+                 (_NT_PALE, "straw", "grape_green", "wood_light", "tan_uniform", "label_white"),
+                 (_NT_DARK, "tan", "corn_green", "brown_coat", "wood_grey", "siding_grey"))
+_NT_HAY_HEADS = ("Seed heads", "hay", "banana_green", "wood_light", "cream", "label_white")
+_NT_TAN_HEADS = ("Head shade", "tan", "pear_green", "terracotta", "tan_uniform", "siding_grey")
+_NT_BROWN_HEADS = ("Brown heads", "fabric_brown", "corn_green", "dark_brown", "wood_grey", "wood_grey")
+
+
+_NT_GRASS = dict.fromkeys(GRASS_KINDS, _NT_GREEN_ROWS)
+_NT_GRASS.update(dict.fromkeys(("Dry", "Wheat"), _NT_GOLD_ROWS))
+_NT_GRASS["Meadow"] = (*_NT_GREEN_ROWS, _NT_HAY_HEADS, _NT_TAN_HEADS)
+_NT_GRASS["Seed"] = (*_NT_GREEN_ROWS, _NT_HAY_HEADS, _NT_BROWN_HEADS)
+_NT_GRASS["Marsh"] = (_NT_GREEN_ROWS[0], _NT_GREEN_ROWS[2], _NT_BROWN_HEADS)
+# a tussock stands on a dead foot: it keeps its colour, but turns to straw with the dry blades. The sixth row has no colour box
+_NT_GRASS["Tussock"] = (_NT_GREEN_ROWS[0], _NT_GREEN_ROWS[2],
+                        ("Foot", "dark_brown", "dark_brown", "dark_brown", "straw", "dark_brown"),
+                        ("Dead stubs", "tan_uniform", "tan_uniform", "tan_uniform", "straw", "tan_uniform"),
+                        ("Foot shade", "wood_dark", "wood_dark", "wood_dark", "tan", "wood_dark"),
+                        _NT_GREEN_ROWS[1])
+# the colours of its kind that chance left out of a model (too few blades or heads to take them all)
+_NT_GRASS_WITHOUT = {"Medium_03": "corn_leaf", "Wind_03": "corn_leaf", "Wheat_03": "tan", "Meadow_01": "corn_leaf tan",
+                     "Meadow_02": "tan", "Meadow_03": "hay", "Meadow_Patch_01": "hay", "Seed_02": "hay",
+                     "Seed_03": "fabric_brown", "Seed_Patch_01": "fabric_brown", "Strip_04": "hay tan",
+                     "Meadow_Dense_01": "hay", "Meadow_Dense_02": "tan",
+                     "Seed_Dense_01": "fabric_brown", "Seed_Dense_03": "fabric_brown"}
+
+
+def _grass(kind, model):
+    """The season templates of the grass model NT_Grass<model>, with the colours of its `kind` that it has."""
+    without = _NT_GRASS_WITHOUT.get(model, "").split()
+    rows = [row for row in _NT_GRASS[kind] if row[1] not in without]
+    spec = _fungus("Summer", _NT_SEASONS, *rows[:MAX_PARTS])
+    for i, season in enumerate(_NT_SEASONS):
+        also = {row[1]: row[2 + i] for row in rows[MAX_PARTS:]}
+        if also:
+            spec["presets"][season]["also"] = also
+    return spec
+
+
+PAINTS.update({f"NT_Grass{kind}{form}_{n:02d}": _grass(kind, f"{kind}{form}_{n:02d}")
+               for kind in GRASS_KINDS for form in ("", "_Patch", "_Dense") for n in (1, 2, 3)})
+PAINTS.update({f"NT_GrassStrip_{n:02d}": _grass(kind, f"Strip_{n:02d}") for n, (kind, _) in enumerate(GRASS_STRIPS, 1)})
+
+
+# nature: weeds and wildflowers, built in summer. A model's line lists the (up to five) swatches that cover most of it; a part is
+# named after the swatch, unless the kind calls it something else
+_NT_SEASON_SWAPS = {
+    "Spring": {"grass": "apple_green", "corn_leaf": "grape_green", "leaf_dark": "corn_green", "corn_green": "pear_green",
+               "fabric_green": "corn_green", "siding_green": "grape_green"},
+    "Autumn": {"grass": "golden", "corn_leaf": "straw", "leaf_dark": "brown_coat", "corn_green": "tan",
+               "fabric_green": "brown_coat", "siding_green": "straw"},
+    "Dry": {"grass": "tan", "corn_leaf": "wood_light", "leaf_dark": "tan_uniform", "corn_green": "wood_grey",
+            "fabric_green": "wood_grey", "siding_green": "linen"},
+    "Frost": {"grass": "siding_green", "corn_leaf": "linen", "leaf_dark": "alien_grey", "corn_green": "siding_grey",
+              "fabric_green": "alien_grey", "siding_green": "label_white"},
+}
+_NT_PETALS, _NT_SHADE, _NT_CENTRE, _NT_SEEDS = "Petals", "Petal shade", "Flower centre", "Seed heads"
+_NT_PART_OF = {"grass": "Leaves", "corn_leaf": "Light leaves", "leaf_dark": "Dark leaves", "corn_green": "Stems",
+               "fabric_green": "Grey leaves", "siding_green": "Pale leaves", "label_red": _NT_PETALS, "wing_blue": _NT_PETALS,
+               "pink": _NT_PETALS, "alien_violet": _NT_PETALS, "label_white": _NT_PETALS, "paint_yellow": _NT_PETALS,
+               "golden": _NT_SHADE, "cream": _NT_SHADE, "rust": _NT_SEEDS, "rust_dark": "Seed shade", "fabric_brown": _NT_SEEDS,
+               "tan": _NT_SEEDS, "hay": "Light seed heads", "wood_grey": "Post", "black": _NT_CENTRE}
+_NT_BLADE_PARTS = {"grass": _NT_BLADES, "corn_leaf": _NT_PALE, "leaf_dark": _NT_DARK}
+_NT_PART_OF_KIND = {"Crabgrass": _NT_BLADE_PARTS, "CrackWeeds": _NT_BLADE_PARTS,
+                    "Dandelion": {"label_white": _NT_SEEDS, "cream": "Seed shade", "fabric_brown": "Seed centres"},
+                    "Burdock_01": {"fabric_brown": "Burs", "alien_violet": "Bur flowers"},
+                    "Thistle": {"pink": "Petal tips", "hay": "Seed down"}}
+# extra templates of one kind, beside the seasons: {name: {swatch as built: swatch}}
+_NT_PETAL_SWAPS = {}
+
+
+# the kinds whose templates are not the seasons, and what their own colours are called; the others are built in summer
+_NT_TEMPLATES, _NT_BUILT = {}, {}
+
+
+def _plant(models):
+    """PAINTS of the plant and ground models in `models`, one a line: the id without NT_, then its swatches, what a person would want to
+    paint first (petals, burs, seed heads, flower centres, then the main leaves). The first five are the parts; a template recolours the
+    others without a box."""
+    out = {}
+    for line in models.split("\n"):
+        model, *swatches = line.split()
+        kind = model.rsplit("_", 1)[0]
+        names = _NT_PART_OF | _NT_PART_OF_KIND.get(kind, {}) | _NT_PART_OF_KIND.get(model, {})
+        own = model.replace("_", "")
+        look = own if own in _NT_TEMPLATES else kind
+        templates = _NT_TEMPLATES.get(look, _NT_SEASON_SWAPS) | _NT_PETAL_SWAPS.get(kind, {})
+        boxed, rest = swatches[:MAX_PARTS], swatches[MAX_PARTS:]
+        spec = _paints(_NT_BUILT.get(look, "Summer"), {names[sw]: sw for sw in boxed},
+                       **{name: [swaps.get(sw, sw) for sw in boxed] for name, swaps in templates.items()})
+        for name, swaps in templates.items():
+            also = {sw: swaps[sw] for sw in rest if sw in swaps}
+            if also:
+                spec["presets"][name.replace("_", " ")]["also"] = also
+        out[f"NT_{model}"] = spec
+    return out
+
+
+PAINTS.update(_plant("""Dandelion_01 paint_yellow golden grass corn_leaf leaf_dark corn_green
+Dandelion_02 label_white cream fabric_brown grass corn_leaf leaf_dark corn_green
+Dandelion_03 paint_yellow golden label_white cream grass corn_leaf leaf_dark corn_green
+Dandelion_04 grass corn_leaf leaf_dark corn_green
+Thistle_01 alien_violet pink hay leaf_dark corn_green corn_leaf grass
+Thistle_02 alien_violet pink hay leaf_dark corn_green corn_leaf grass
+Thistle_03 grass corn_leaf leaf_dark corn_green
+Dock_01 rust rust_dark grass leaf_dark corn_green corn_leaf
+Dock_02 grass corn_leaf leaf_dark corn_green
+Plantain_01 tan grass corn_leaf leaf_dark corn_green
+Plantain_02 fabric_brown grass corn_leaf leaf_dark corn_green
+Nettle_01 grass leaf_dark corn_green
+Nettle_02 grass leaf_dark corn_green
+Burdock_01 fabric_brown alien_violet grass leaf_dark corn_leaf corn_green
+Burdock_02 grass corn_leaf leaf_dark
+Ragweed_01 grass corn_leaf leaf_dark corn_green
+Ragweed_02 grass corn_leaf leaf_dark corn_green
+Chickweed_01 label_white grass corn_leaf leaf_dark corn_green
+Chickweed_02 label_white grass corn_leaf leaf_dark corn_green
+Bindweed_01 label_white cream wood_grey grass leaf_dark corn_green corn_leaf
+Bindweed_02 label_white cream grass leaf_dark corn_green corn_leaf
+Crabgrass_01 tan hay grass corn_leaf corn_green
+Crabgrass_02 tan hay grass corn_leaf corn_green
+CrackWeeds_01 grass corn_leaf leaf_dark
+CrackWeeds_02 paint_yellow golden grass corn_leaf leaf_dark corn_green
+CrackWeeds_03 paint_yellow golden grass corn_leaf leaf_dark corn_green"""))
+
+_NT_PART_OF_KIND.update({"Daisy": {"paint_yellow": _NT_CENTRE}, "Clover": {"label_white": _NT_SHADE},
+                         "Buttercup": {"golden": _NT_CENTRE}, "Cornflower": {"alien_violet": _NT_CENTRE},
+                         "Lupin": {"grape_purple": _NT_SHADE},
+                         "FlowerPatch": {"label_white": "White petals", "paint_yellow": "Yellow petals"}})
+_NT_PART_OF_KIND.update({f"FlowerPatch_{n:02d}": {"wing_blue": "Blue petals", "paint_yellow": _NT_CENTRE} for n in (1, 2, 3)})
+_NT_PETAL_SWAPS.update({
+    "Daisy": {"Pink": {"label_white": "pink"}, "Yellow": {"label_white": "paint_yellow", "paint_yellow": "rust"}},
+    "Poppy": {"Orange": {"label_red": "food_orange"}, "Pink": {"label_red": "pink"}, "White": {"label_red": "label_white"}},
+    "Clover": {"Red": {"pink": "berry_red"}, "White": {"pink": "label_white", "label_white": "cream"}},
+    "Cornflower": {"Violet": {"wing_blue": "alien_violet", "alien_violet": "grape_purple"},
+                   "Pink": {"wing_blue": "pink", "alien_violet": "berry_red"},
+                   "White": {"wing_blue": "label_white", "alien_violet": "cream"}},
+    "Buttercup": {"Cream": {"paint_yellow": "cream"}, "White": {"paint_yellow": "label_white", "golden": "paint_yellow"}},
+    "Lupin": {"Blue": {"alien_violet": "wing_blue", "grape_purple": "alien_violet"},
+              "Pink": {"alien_violet": "pink", "grape_purple": "berry_red"},
+              "White": {"alien_violet": "label_white", "grape_purple": "cream"}},
+    "Goldenrod": {"Pale": {"paint_yellow": "cream", "golden": "paint_yellow"}},
+    "Yarrow": {"Yellow": {"label_white": "paint_yellow", "cream": "golden"},
+               "Pink": {"label_white": "pink", "cream": "berry_red"}},
+})
+PAINTS.update(_plant("""Daisy_01 label_white paint_yellow grass leaf_dark corn_green
+Daisy_02 label_white paint_yellow grass leaf_dark corn_green
+Daisy_03 label_white paint_yellow grass leaf_dark corn_green
+Poppy_01 label_red black grass leaf_dark corn_green
+Poppy_02 label_red black grass leaf_dark corn_green
+Poppy_03 label_red black grass leaf_dark corn_green
+Clover_01 pink label_white grass corn_leaf leaf_dark
+Clover_02 pink label_white grass corn_leaf leaf_dark
+Clover_03 pink label_white grass corn_leaf leaf_dark
+Cornflower_01 wing_blue alien_violet corn_green fabric_green siding_green
+Cornflower_02 wing_blue alien_violet corn_green fabric_green siding_green
+Cornflower_03 wing_blue alien_violet corn_green fabric_green siding_green
+Buttercup_01 paint_yellow golden grass leaf_dark corn_green
+Buttercup_02 paint_yellow golden grass leaf_dark corn_green
+Buttercup_03 paint_yellow golden grass leaf_dark corn_green
+Lupin_01 alien_violet grape_purple grass leaf_dark corn_green
+Lupin_02 alien_violet grape_purple grass leaf_dark corn_green
+Lupin_03 alien_violet grape_purple grass leaf_dark corn_green
+Goldenrod_01 paint_yellow golden grass leaf_dark corn_green
+Goldenrod_02 paint_yellow golden grass leaf_dark corn_green
+Goldenrod_03 paint_yellow golden grass leaf_dark corn_green
+Yarrow_01 label_white cream leaf_dark corn_green fabric_green
+Yarrow_02 label_white cream leaf_dark corn_green fabric_green
+Yarrow_03 label_white cream leaf_dark corn_green fabric_green
+FlowerPatch_01 label_red label_white wing_blue paint_yellow grass leaf_dark corn_green
+FlowerPatch_02 label_red label_white wing_blue paint_yellow grass leaf_dark corn_green
+FlowerPatch_03 label_red label_white wing_blue paint_yellow grass leaf_dark corn_green
+FlowerPatch_04 label_white paint_yellow golden leaf_dark grass corn_green"""))
+
+# nature: ground clutter. Evergreen swatches join the seasons; loose things, earth and stone have templates of their own
+for _season, _pine in (("Spring", "corn_green"), ("Autumn", "brown_coat"), ("Dry", "tan_uniform"), ("Frost", "alien_grey")):
+    _NT_SEASON_SWAPS[_season]["pine"] = _pine
+
+
+def _templates(names, *rows):
+    """{template: {swatch as built: swatch}} from rows of (swatch as built, its swatch in each of the templates `names`)."""
+    return {name: {row[0]: row[1 + i] for row in rows} for i, name in enumerate(names)}
+
+
+_NT_EARTH = _templates(("Dry earth", "Wet", "Sandy", "Red earth"),
+                       ("dirt", "tan", "dark_brown", "hay", "terracotta"),
+                       ("fabric_brown", "tan_uniform", "hair_black", "tan", "rust"),
+                       ("wood_dark", "brown_coat", "black", "wood_light", "rust_dark"),
+                       ("rock", "hair_grey", "shingle", "tan_uniform", "brick"))
+_NT_STONES = _templates(("Dry earth", "Wet", "Sandy", "Red earth"),
+                        ("rock", "hair_grey", "shingle", "tan_uniform", "terracotta"),
+                        ("concrete", "linen", "rock", "stucco", "brick"),
+                        ("tan", "cream", "brown_coat", "hay", "rust"),
+                        ("dead_wood", "wood_grey", "black", "wood_light", "rust_dark"))
+_NT_STICKS = _templates(("Bleached", "Dark"), ("bark", "linen", "dark_brown"), ("wood_grey", "wallpaper", "dead_wood"),
+                        ("dead_wood", "hair_grey", "black"), ("wood_light", "cream", "tan"))
+_NT_FALLEN = _templates(("Green", "Dry", "Frost"), ("food_orange", "grass", "tan", "linen"),
+                        ("rust", "leaf_dark", "brown_coat", "wood_grey"), ("fabric_brown", "corn_green", "wood_light", "siding_grey"))
+_NT_NEEDLES = _templates(("Fresh", "Old"), ("fabric_brown", "leaf_dark", "wood_grey"), ("leather_brown", "grass", "hair_grey"),
+                         ("rust", "pine", "dead_wood"), ("dark_brown", "fabric_brown", "black"), ("wood_dark", "rust", "dead_wood"),
+                         ("tan", "wood_light", "wallpaper"))
+# the path has both: earth under, grass along the edges
+_NT_PATH = {**_NT_EARTH, **{name: _NT_SEASON_SWAPS[name] for name in ("Spring", "Autumn", "Frost")}}
+_NT_TEMPLATES.update({"LeafLitter": _NT_FALLEN, "Twigs": _NT_STICKS, "Gravel": _NT_STONES, "PineNeedles": _NT_NEEDLES,
+                      "DirtPatch": _NT_EARTH, "WornPath": _NT_PATH, "LowShrub04": _NT_STICKS})
+_NT_BUILT.update({"LeafLitter": "Autumn", "Twigs": "Weathered", "Gravel": "Grey", "PineNeedles": "Fallen", "DirtPatch": "Earth",
+                  "WornPath": "Earth", "LowShrub04": "Weathered"})
+_NT_PART_OF.update({"pine": "Deep leaves", "rust_dark": "Canes", "berry_red": "Red berries", "bark": "Bark", "dead_wood": OLD_WOOD,
+                    "dirt": "Earth", "wood_dark": "Clods", "straw": "Dry blades", "rock": "Stones", "concrete": "Light stones",
+                    "leather_brown": "Light needles", "dark_brown": "Cones"})
+_NT_PART_OF_KIND.update({
+    "LeafLitter": {"food_orange": "Orange leaves", "rust": "Red leaves", "fabric_brown": "Brown leaves"},
+    "Twigs": {"wood_grey": "Grey sticks", "wood_light": "Broken ends"},
+    "Gravel": {"tan": "Sandy stones", "dead_wood": "Dark stones"},
+    "PineNeedles": {"fabric_brown": "Needles", "rust": "Red needles", "wood_dark": "Cone scales", "tan": "Cone tips"},
+    "SmallFern": {"fabric_brown": "Root crown"},
+    "Ivy": {"fabric_brown": "Runners", "wood_light": "Post top"},
+    "Bramble": {"black": "Black berries"},
+    "LowShrub": {"pink": "Blossom", "grape_purple": "Deep blossom", "alien_violet": "Violet blossom", "fabric_green": "Grey needles",
+                 "pine": "Needles", "fabric_brown": "Root", "bark": "Bark"},
+    "DirtPatch": {"fabric_brown": "Dark earth"},
+})
+PAINTS.update(_plant("""LeafLitter_01 food_orange rust fabric_brown
+LeafLitter_02 food_orange rust fabric_brown
+LeafLitter_03 food_orange rust fabric_brown
+Twigs_01 bark wood_grey dead_wood wood_light
+Twigs_02 bark wood_grey dead_wood wood_light
+Gravel_01 rock concrete tan dead_wood
+Gravel_02 rock concrete tan dead_wood
+PineNeedles_01 fabric_brown leather_brown rust dark_brown wood_dark
+PineNeedles_02 fabric_brown leather_brown rust dark_brown wood_dark
+SmallFern_01 grass corn_leaf leaf_dark corn_green fabric_brown
+SmallFern_02 grass corn_leaf leaf_dark corn_green fabric_brown
+SmallFern_03 grass corn_leaf leaf_dark corn_green fabric_brown
+Moss_01 grass corn_leaf leaf_dark corn_green
+Moss_02 grass corn_leaf leaf_dark corn_green
+Moss_03 grass corn_leaf leaf_dark corn_green
+Ivy_01 pine grass leaf_dark corn_green fabric_brown
+Ivy_02 pine grass leaf_dark corn_green fabric_brown
+Ivy_03 grass leaf_dark corn_green fabric_brown wood_grey
+Ivy_04 pine grass leaf_dark corn_green fabric_brown
+Bramble_01 berry_red black grass leaf_dark rust_dark
+Bramble_02 berry_red black grass leaf_dark rust_dark
+Bramble_03 berry_red black grass leaf_dark rust_dark
+LowShrub_01 pink alien_violet grape_purple leaf_dark corn_green
+LowShrub_02 pine fabric_green fabric_brown
+LowShrub_03 grass corn_leaf leaf_dark corn_green bark
+LowShrub_04 bark dead_wood
+DirtPatch_01 dirt fabric_brown wood_dark straw rock
+DirtPatch_02 dirt fabric_brown wood_dark straw rock
+DirtPatch_03 dirt fabric_brown wood_dark straw rock
+WornPath_01 dirt grass leaf_dark rock
+WornPath_02 dirt grass leaf_dark rock
+WornPath_03 dirt grass leaf_dark rock"""))
 
 
 def _a(id, name, type, tags, group=None):
     ASSETS[id] = {"name": name, "type": type, "tags": tags.split(), "group": group}
+    if id[3:-3] in ROTTEN_FOODS and id.startswith("FD_"):
+        ASSETS[id]["tags"].append("rotten")
 
 
 # vehicles
@@ -305,15 +1059,16 @@ def _a(id, name, type, tags, group=None):
 THEMED = {}
 
 _a("GV_Sedan_01", "Sedan", "vehicles/road/sedan", "modern urban suburban car blue red new civilian", "sedan")
-_a("GV_Sedan_Damaged_01", "Sedan, wrecked", "vehicles/road/sedan", "modern urban suburban car damaged wreck rusty abandoned", "sedan")
+_a("GV_Sedan_Damaged_01", "Sedan, wrecked", "vehicles/road/sedan", "modern urban suburban car damaged wreck crashed red abandoned", "sedan")
 _a("GV_Taxi_Yellow_01", "Taxi", "vehicles/road/taxi", "modern urban car yellow new cab service")
 _a("GV_Van_01", "Delivery van", "vehicles/road/van", "modern urban brown new delivery service")
-_a("GV_Police_Sheriff_01", "Sheriff's cruiser", "vehicles/road/police", "rural law enforcement car white new emergency sheriff")
+_a("GV_Police_Sheriff_01", "Sheriff's cruiser", "vehicles/road/police", "rural law enforcement car black white new emergency sheriff")
 _a("GV_Ambulance_White_01", "Ambulance", "vehicles/road/ambulance", "modern urban white new emergency medical van")
 _a("GV_Motorcycle_01", "Motorcycle", "vehicles/road/motorcycle", "modern red new bike two-wheeler")
 _a("GV_Tractor_01", "Tractor", "vehicles/farm/tractor", "rural farm green red new machine")
 _a("GV_Pickup_01", "Farm pickup", "vehicles/farm/pickup", "rural farm truck blue new")
 _a("SH_Scout_01", "Scout ship", "vehicles/ship/scout", "sci-fi alien ship flying saucer ufo violet glow new")
+_a("SH_Lander_01", "Lander", "vehicles/ship/lander", "sci-fi alien ship lander four legs walk-in new")
 _a("SH_Dart_01", "Dart ship", "vehicles/ship/dart", "sci-fi alien ship flyer fast glow new")
 # sci-fi: alien ship parts, devices and wreckage (the landed ship's interior and its terminals are under vehicles)
 _a("SH_PowerCell_01", "Power cell", "sci-fi/ship-part/power-cell", "glow cylinder energy carriable sci-fi alien ship new")
@@ -377,7 +1132,9 @@ _a("GN_Goat_faceted_01", "Goat", "animals/farm/goat", "rural farm livestock horn
 _a("GN_ChickenHen_faceted_01", "Hen", "animals/farm/hen", "rural farm poultry bird chicken animal")
 _a("GN_TurkeyTom_faceted_01", "Turkey, tom", "animals/farm/turkey", "rural farm wild poultry bird turkey tom gobbler fan display brown animal", "turkey")
 _a("GN_TurkeyHen_faceted_01", "Turkey, hen", "animals/farm/turkey", "rural farm wild poultry bird turkey hen brown animal", "turkey")
-_a("GN_DogCollie_faceted_01", "Dog, collie", DOG_TYPE, "rural farm pet dog animal quadruped collie")
+_a("GN_DogCollie_faceted_01", "Dog, collie", DOG_TYPE, "rural farm pet dog animal quadruped collie", "collie")
+_a("GN_DogCollieMerle_faceted_01", "Dog, collie, blue merle", DOG_TYPE, "rural farm pet dog animal quadruped collie merle grey blotched", "collie")
+_a("GN_DogCollieBrindle_faceted_01", "Dog, collie, brindle", DOG_TYPE, "rural farm pet dog animal quadruped collie brindle striped", "collie")
 _a("GN_DogHusky_faceted_01", "Dog, husky", DOG_TYPE, "pet dog animal quadruped husky grey white")
 _a("GN_DogRetriever_faceted_01", "Dog, golden retriever", DOG_TYPE, "pet dog animal quadruped retriever golden yellow")
 _a("GN_DogShepherd_faceted_01", "Dog, German shepherd", DOG_TYPE, "pet dog animal quadruped shepherd police guard black tan")
@@ -539,8 +1296,8 @@ _a("FD_Jar_Pickles_01", "Jar of pickles", "food/canned/pickles", "canned pickles
 _a("FD_Jar_Jam_01", "Jar of jam", "food/canned/jam", "canned jam jar glass red new")
 _a("FD_Ketchup_01", "Ketchup", "food/canned/ketchup", "condiment ketchup bottle red diner new")
 _a("FD_Mustard_01", "Mustard", "food/canned/mustard", "condiment mustard bottle yellow diner new")
-_a("FD_PeanutButter_01", "Peanut butter", "food/canned/peanut-butter", "canned peanut butter jar brown new")
-_a("FD_CerealBox_01", "Cereal box", "food/boxed/cereal", "boxed cereal breakfast new")
+_a("FD_PeanutButter_01", PEANUT_BUTTER_NAME, "food/canned/peanut-butter", "canned peanut butter jar brown new")
+_a("FD_CerealBox_01", "Cereal box", CEREAL_TYPE, "boxed cereal breakfast new")
 _a("FD_PastaBox_01", "Pasta box", "food/boxed/pasta", "boxed pasta new")
 _a("FD_CrackerBox_01", "Cracker box", "food/boxed/crackers", "boxed crackers snack new")
 _a("FD_FlourSack_01", "Flour sack", "food/boxed/flour", "sack flour baking new")
@@ -568,10 +1325,10 @@ _a("FD_Corn_01", "Corn on the cob", "food/produce/corn", "vegetable yellow cob r
 _a("FD_Lettuce_01", "Lettuce", "food/produce/lettuce", "vegetable green salad fresh")
 _a("FD_Cabbage_01", "Cabbage", "food/produce/cabbage", "vegetable green fresh")
 _a("FD_Pumpkin_01", "Pumpkin", "food/produce/pumpkin", "vegetable orange rural fresh")
-_a("FD_Watermelon_01", "Watermelon", "food/produce/watermelon", "fruit green large fresh")
+_a("FD_Watermelon_01", "Watermelon", WATERMELON_TYPE, "fruit green large fresh")
 _a("FD_Baguette_01", "Baguette", "food/bakery/baguette", "baked bread fresh brown")
 _a("FD_Cake_01", "Cake", "food/bakery/cake", "baked dessert fresh")
-_a("FD_Donut_01", "Donut", "food/bakery/donut", "baked dessert fresh diner")
+_a("FD_Donut_01", "Donut", DONUT_TYPE, DONUT_TAGS)
 _a("FD_CookieJar_01", "Cookie jar", "food/bakery/cookie-jar", "baked cookies jar fresh")
 _a("FD_MilkCarton_01", "Milk carton", "food/dairy/milk-carton", "dairy milk white fresh")
 _a("FD_MilkBottle_01", "Milk bottle", "food/dairy/milk-bottle", "dairy milk glass white fresh")
@@ -588,6 +1345,29 @@ _a("FD_HotDog_01", "Hot dog", "food/prepared/hot-dog", "fast-food diner fresh")
 _a("FD_PizzaBox_01", "Pizza box", "food/prepared/pizza-box", "fast-food box takeout fresh")
 _a("FD_Sandwich_01", "Sandwich", "food/prepared/sandwich", "bread lunch fresh")
 _a("FD_TVDinner_01", "TV dinner", "food/prepared/tv-dinner", "frozen meal tray fresh")
+_a("FD_Donut_Filled_01", "Filled donut", DONUT_TYPE, DONUT_TAGS)
+_a("FD_LongJohn_01", "Long John", DONUT_TYPE, DONUT_TAGS)
+_a("FD_Twist_01", "Twist donut", DONUT_TYPE, DONUT_TAGS)
+_a("FD_Cruller_01", "Cruller", DONUT_TYPE, DONUT_TAGS)
+_a("FD_DonutHoles_01", "Donut holes", DONUT_TYPE, DONUT_TAGS)
+_a("FD_DonutBox_01", "Box of a dozen donuts", DONUT_TYPE, "baked dessert box fresh diner")
+_a("FD_Croissant_01", "Croissant", "food/bakery/croissant", "baked breakfast fresh")
+_a("FD_ChocolateCroissant_01", "Chocolate croissant", "food/bakery/croissant", "baked breakfast chocolate fresh")
+_a("FD_CerealBowl_01", "Bowl of cereal", CEREAL_TYPE, "cereal breakfast bowl milk fresh")
+_a("FD_CerealPieces_01", "Loose cereal", CEREAL_TYPE, "cereal breakfast pieces fresh")
+_a("FD_CerealBag_01", "Bag of cereal", CEREAL_TYPE, "cereal breakfast bag new")
+_a("FD_Apple_Cut_01", "Cut apple", "food/produce/apple", "fruit cut fresh")
+_a("FD_Orange_Cut_01", "Cut orange", "food/produce/orange", "fruit citrus cut fresh")
+_a("FD_Lemon_Cut_01", "Cut lemon", "food/produce/lemon", "fruit citrus cut fresh")
+_a("FD_WatermelonSlice_01", "Watermelon slices", WATERMELON_TYPE, "fruit cut slice fresh")
+_a("FD_BellPepper_01", "Bell pepper", "food/produce/pepper", "vegetable pepper fresh")
+_a("FD_ChiliPepper_01", "Chili peppers", "food/produce/pepper", "vegetable spicy fresh")
+_a("FD_Fries_01", "Fries", FRIES_TYPE, "fast-food diner fries fresh")
+_a("FD_BreadSlices_01", "Sliced bread", "food/bakery/bread", "baked bread sliced fresh")
+_a("FD_Watermelon_Cut_01", "Half a watermelon", WATERMELON_TYPE, "fruit cut half fresh")
+_a("FD_Fries_Tray_01", "Tray of loaded fries", FRIES_TYPE, "fast-food takeout tray fresh")
+_a("FD_Fries_Plate_01", "Plate of fries", FRIES_TYPE, "diner plate fresh")
+_a("FD_Fries_Clamshell_01", "Box of takeaway fries", FRIES_TYPE, "fast-food takeout box fresh")
 # farm
 _a("GT_Barrel_01", "Barrel", "farm/props/barrel", "rural wood container new")
 _a("GT_Wheelbarrow_01", "Wheelbarrow", "farm/tools/wheelbarrow", "rural tool new")
@@ -628,7 +1408,7 @@ _a("GT_Screwdriver_01", "Screwdriver", "tools/hand/screwdriver", "screwdriver ye
 _a("GT_Pliers_01", "Pliers", "tools/hand/pliers", "pliers steel rubber new workshop garage")
 _a("GT_Hoe_01", "Hoe", "tools/garden/hoe", "hoe garden steel wood new farm")
 _a("GT_Spade_01", "Spade", "tools/garden/spade", "spade shovel garden steel wood new farm")
-_a("GT_WateringCan_01", "Watering can", "tools/garden/watering-can", "watering can galvanised garden new farm")
+_a("GT_WateringCan_01", "Watering can", "tools/garden/watering-can", "watering can galvanized garden new farm")
 _a("GT_Plunger_01", "Plunger", "tools/household/plunger", "plunger rubber wood new bathroom kitchen")
 _a("GT_RopeCoil_01", "Rope coil", "tools/workshop/rope-coil", "rope coil tan new barn farm")
 _a("GT_Sawhorse_01", "Sawhorse", "tools/workshop/sawhorse", "sawhorse wood new workshop garage")
@@ -674,15 +1454,127 @@ _a("GB_TownHouse_Damaged_01", "Town house, wrecked", "building/town/house", "urb
 _a("GB_Diner_01", "Diner", "building/town/diner", "retro town restaurant cream exterior new", "diner")
 _a("GB_Diner_Damaged_01", "Diner, wrecked", "building/town/diner", "retro town restaurant exterior damaged abandoned ruined", "diner")
 # building kit and nature
-_a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-storey interior enterable walk-through stairs lift new")
-_a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theatre stone columns three-storey interior enterable walk-through stairs lift new")
-_a("GB_Skyscraper_01", "Glass tower", "building/civic/skyscraper", "urban office skyscraper tower glass twenty-four-storey interior enterable walk-through stairs lifts terrace new")
-_a("GB_Hospital_01", "Community hospital", "building/civic/hospital", "town hospital emergency four-storey interior enterable walk-through stairs lifts helipad new")
+_a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-story interior enterable walk-through stairs elevator new")
+_a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theater stone columns three-story interior enterable walk-through stairs elevator new")
+_a("GB_Skyscraper_01", "Glass tower", "building/civic/skyscraper", "urban office skyscraper tower glass twenty-four-story interior enterable walk-through stairs elevators terrace new")
+_a("GB_Hospital_01", "Community hospital", "building/civic/hospital", "town hospital emergency four-story interior enterable walk-through stairs elevators helipad new")
 _a("GK_Wall_Window_Brick_01", "Window wall, brick", "building/kit/wall-window", "urban brick red new modular", "wall-window")
 _a("GK_Wall_Window_Barn_01", "Window wall, siding", "building/kit/wall-window", "rural barn red new modular", "wall-window")
 _a("GK_Door_Exterior_01", "Exterior door", "building/kit/door", "classic wood new modular")
 _a("FM_TreeOak_01", "Oak tree", "nature/trees/oak", "rural tree green plant big")
 _a("FM_TreePine_01", "Pine tree", "nature/trees/pine", "rural tree green plant conifer")
+# nature: rocks, wood, fungi and small plants (docs/assets/briefs/nature.md)
+_a("NT_Boulder_01", "Boulder, round", BOULDER_TYPE, "rock stone boulder grey rounded erratic glacial outdoor terrain", "nt-boulder")
+_a("NT_Boulder_02", "Boulder, split", BOULDER_TYPE, "rock stone boulder grey split cracked frost outdoor terrain", "nt-boulder")
+_a("NT_Boulder_03", "Boulder, layered sandstone", BOULDER_TYPE, "rock stone boulder sandstone layered tan desert outdoor terrain", "nt-boulder")
+_a("NT_RockCluster_01", "Field stones", "nature/rocks/cluster", "rock stones cluster grey field pile outdoor terrain", "nt-cluster")
+_a("NT_RockCluster_02", "Rock outcrop", "nature/rocks/cluster", "rock outcrop slabs strata grey mountain outdoor terrain", "nt-cluster")
+_a("NT_FlatStone_01", "Stepping stone", "nature/rocks/flat-stone", "rock stone flat stepping path garden grey outdoor", "nt-flat-stone")
+_a("NT_FlatStone_02", "Flagstones, stacked", "nature/rocks/flat-stone", "rock stone flat flagstone stack paving grey outdoor", "nt-flat-stone")
+_a("NT_Pebbles_01", "River pebbles", "nature/rocks/pebbles", "rock stones pebbles river smooth small quartz outdoor", "nt-pebbles")
+_a("NT_Pebbles_02", "Stone cairn", "nature/rocks/pebbles", "rock stones cairn balanced stack trail marker outdoor", "nt-pebbles")
+_a("NT_Stalagmite_01", "Stalagmite", "nature/cave/stalagmite", "cave stalagmite calcite cream underground terrain", "nt-stalagmite")
+_a("NT_Stalagmite_02", "Stalagmites, group", "nature/cave/stalagmite", "cave stalagmite group flowstone calcite cream underground", "nt-stalagmite")
+_a("NT_Stalactite_01", "Stalactites, group", "nature/cave/stalactite", "cave stalactite ceiling hanging calcite cream underground", "nt-stalactite")
+_a("NT_Stalactite_02", "Stalactite curtain", "nature/cave/stalactite", "cave stalactite curtain bacon banded hanging rust underground", "nt-stalactite")
+_a("NT_IceBlock_01", "Ice block, sawn", "nature/ice/block", "ice block sawn clear glass cold winter icehouse", "nt-ice-block")
+_a("NT_IceBlock_02", "Ice chunk with snow", "nature/ice/block", "ice chunk snow clear glass cold winter frozen", "nt-ice-block")
+_a("NT_Icicles_01", "Icicles, eave row", "nature/ice/icicles", "ice icicles eave row hanging clear glass cold winter", "nt-icicles")
+_a("NT_Icicles_02", "Icicles, bunch", "nature/ice/icicles", "ice icicles bunch frozen drip hanging clear glass cold winter", "nt-icicles")
+_a("NT_Log_01", "Fallen log", "nature/wood/log", "log wood trunk fallen sawn bark forest outdoor", "nt-log")
+_a("NT_Log_02", "Rotting log", "nature/wood/log", "log wood trunk rotting moss splintered bark forest outdoor", "nt-log")
+_a("NT_HollowLog_01", "Hollow log", "nature/wood/hollow-log", "log wood hollow trunk tube den forest outdoor", "nt-hollow-log")
+_a("NT_HollowLog_02", "Hollow log, broken", "nature/wood/hollow-log", "log wood hollow broken trough trunk forest outdoor", "nt-hollow-log")
+_a("NT_Stump_01", "Tree stump, felled", "nature/wood/stump", "stump wood tree felled roots rings forest outdoor", "nt-stump")
+_a("NT_Stump_02", "Tree stump, snapped", "nature/wood/stump", "stump wood tree snapped storm splinters roots forest outdoor", "nt-stump")
+_a("NT_Branch_01", "Fallen limb", "nature/wood/branch", "branch wood limb dead stick fallen forest outdoor", "nt-branch")
+_a("NT_Branch_02", "Forked branch", "nature/wood/branch", "branch wood forked twigs dead stick forest outdoor", "nt-branch")
+_a("NT_LogPile_01", "Firewood rounds, stacked", "nature/wood/log-pile", "firewood wood logs pile stack rounds camp outdoor", "nt-log-pile")
+_a("NT_LogPile_02", "Split firewood heap", "nature/wood/log-pile", "firewood wood split logs heap pile camp fireplace outdoor", "nt-log-pile")
+_a("NT_Driftwood_01", "Driftwood branch", "nature/wood/driftwood", "driftwood wood beach bleached branch grey shore outdoor", "nt-driftwood")
+_a("NT_Driftwood_02", "Driftwood root", "nature/wood/driftwood", "driftwood wood beach bleached root grey shore outdoor", "nt-driftwood")
+_a("NT_FlyAgaric_01", "Fly agaric, grown", "nature/fungi/fly-agaric", "mushroom fungus fly agaric toadstool red cap forest outdoor", "nt-fly-agaric")
+_a("NT_FlyAgaric_02", "Fly agaric, young pair", "nature/fungi/fly-agaric", "mushroom fungus fly agaric toadstool button red forest outdoor", "nt-fly-agaric")
+_a("NT_Morel_01", "Morel", "nature/fungi/morel", "mushroom fungus morel edible honeycomb forest outdoor", "nt-morel")
+_a("NT_Morel_02", "Morels, group of three", "nature/fungi/morel", "mushroom fungus morel edible honeycomb group forest outdoor", "nt-morel")
+_a("NT_BracketFungus_01", "Bracket fungus on a log", "nature/fungi/bracket", "mushroom fungus bracket conk shelf log wood forest outdoor", "nt-bracket")
+_a("NT_BracketFungus_02", "Bracket fungus on a dead trunk", "nature/fungi/bracket", "mushroom fungus bracket turkey tail shelf trunk wood forest outdoor", "nt-bracket")
+_a("NT_Puffball_01", "Giant puffball", "nature/fungi/puffball", "mushroom fungus puffball giant white globe meadow forest outdoor", "nt-puffball")
+_a("NT_Puffball_02", "Puffballs, common", "nature/fungi/puffball", "mushroom fungus puffball group burst forest outdoor", "nt-puffball")
+_a("NT_MushroomCluster_01", "Honey fungus tuft", "nature/fungi/cluster", "mushroom fungus honey cluster tuft forest outdoor", "nt-mushroom-cluster")
+_a("NT_MushroomCluster_02", "Ink caps", "nature/fungi/cluster", "mushroom fungus ink cap cluster bell forest outdoor", "nt-mushroom-cluster")
+_a("NT_Fern_01", "Ostrich fern", "nature/plants/fern", "fern ostrich plant fronds green forest shade outdoor", "nt-fern")
+_a("NT_Fern_02", "Young fern with fiddleheads", "nature/plants/fern", "fern young fiddlehead plant green forest spring outdoor", "nt-fern")
+_a("NT_Reeds_01", "Common reed", "nature/plants/reeds", "reeds grass plume wetland pond marsh water outdoor", "nt-reeds")
+_a("NT_Reeds_02", "Winter reeds", "nature/plants/reeds", "reeds grass dry straw winter wetland marsh outdoor", "nt-reeds")
+_a("NT_Cattail_01", "Cattails", "nature/plants/cattail", "cattail bulrush plant wetland pond marsh water outdoor", "nt-cattail")
+_a("NT_Cattail_02", "Cattails going to seed", "nature/plants/cattail", "cattail bulrush seed fluff wetland pond autumn outdoor", "nt-cattail")
+_a("NT_LilyPad_01", "Lily pads", "nature/plants/lily-pad", "lily pad water pond leaf floating outdoor", "nt-lily-pad")
+_a("NT_LilyPad_02", "Lily pad, curled", "nature/plants/lily-pad", "lily pad water pond leaf floating curled outdoor", "nt-lily-pad")
+_a("NT_Cactus_Saguaro_01", "Saguaro, grown", CACTUS_TYPE, "cactus saguaro desert arms plant west outdoor", "nt-saguaro")
+_a("NT_Cactus_Saguaro_02", "Saguaro, young", CACTUS_TYPE, "cactus saguaro young desert plant west outdoor", "nt-saguaro")
+_a("NT_Cactus_PricklyPear_01", "Prickly pear", CACTUS_TYPE, "cactus prickly pear fruit pads desert plant outdoor", "nt-prickly-pear")
+_a("NT_Cactus_PricklyPear_02", "Prickly pear, creeping", CACTUS_TYPE, "cactus prickly pear low pads desert plant outdoor", "nt-prickly-pear")
+_a("NT_Tumbleweed_01", "Tumbleweed", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs ball outdoor", "nt-tumbleweed")
+_a("NT_Tumbleweed_02", "Tumbleweed, flattened", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs flattened outdoor", "nt-tumbleweed")
+
+
+DENSE_STEP = ", lay 1.5 m apart"
+SPARSE = (", sparse, for thin ground", " sparse thin ground")
+
+
+def _grass_model(aid, name, kind, form, extra=""):
+    season = "" if kind == "Dry" else " summer"      # the dry kind already says its season
+    _a(aid, name, f"nature/grass/{kind.lower()}", f"grass plant outdoor terrain {form} {kind.lower()}{season}{extra}",
+       f"nt-grass-{kind.lower()}")
+
+
+for _kind in GRASS_KINDS:
+    _label = "Wind-blown grass" if _kind == "Wind" else f"{_kind} grass"
+    for _n, _tuft in enumerate(GRASS_TUFTS, 1):
+        _grass_model(f"NT_Grass{_kind}_{_n:02d}", f"{_label}, {_tuft}", _kind, "tuft")
+    for _n, _across in enumerate(GRASS_PATCHES, 1):
+        _note, _tags = SPARSE if _n == 3 else ("", "")        # the 2 m patches are clumps with bare ground between
+        _grass_model(f"NT_Grass{_kind}_Patch_{_n:02d}", f"{_label}, patch {_across}{_note}", _kind, "patch", _tags)
+        _grass_model(f"NT_Grass{_kind}_Dense_{_n:02d}", f"{_label}, dense patch {_across}{DENSE_STEP if _n == 3 else ''}", _kind, "dense")
+for _n, (_kind, _length) in enumerate(GRASS_STRIPS, 1):
+    _grass_model(f"NT_GrassStrip_{_n:02d}", f"{_kind} grass, strip {_length}", _kind, "strip")
+
+
+# the tags a search may use besides the kind's own name
+_WEED_TAGS = {"Dandelion": "yellow meadow lawn roadside flower", "Thistle": "purple spiny meadow roadside",
+              "Dock": "seed leaves roadside meadow", "Plantain": "rosette lawn path roadside", "Nettle": "stinging hedge garden",
+              "Burdock": "burr big leaf roadside", "Ragweed": "field roadside", "Chickweed": "mat ground cover white garden",
+              "Bindweed": "climbing vine trumpet white garden fence", "Crabgrass": "grass mat lawn path",
+              "CrackWeeds": "crack pavement road tufts"}
+
+
+def _plural_kind(kind):
+    return "-".join(re.findall("[A-Z][a-z]+", kind)).lower()
+
+
+for _kind, _names in WEEDS.items():
+    for _n, _name in enumerate(_names, 1):
+        _a(f"NT_{_kind}_{_n:02d}", _name, f"nature/weeds/{_plural_kind(_kind)}",
+           f"weed plant outdoor terrain patch clump {_kind.lower()} {_WEED_TAGS[_kind]}", f"nt-weed-{_plural_kind(_kind)}")
+
+_FLOWER_TAGS = {"Daisy": "white", "Poppy": "red", "Clover": "pink", "Cornflower": "blue", "Buttercup": "yellow",
+                "Lupin": "purple spire", "Goldenrod": "yellow plume", "Yarrow": "white flat head"}
+_FLOWER_FORMS = ("single", "second single", "clump")
+for _kind in FLOWER_KINDS:
+    for _n, _form in enumerate(_FLOWER_FORMS, 1):
+        _a(f"NT_{_kind}_{_n:02d}", f"{_kind}, {_form}", f"nature/flowers/{_kind.lower()}",
+           f"flower wildflower meadow roadside garden outdoor terrain {_kind.lower()} {_FLOWER_TAGS[_kind]} {_form.split()[-1]}",
+           f"nt-flower-{_kind.lower()}")
+for _n, _across in enumerate(FLOWER_PATCHES, 1):
+    _a(f"NT_FlowerPatch_{_n:02d}", f"Wildflower patch, {_across}", "nature/flowers/patch",
+       "flower wildflower meadow roadside garden outdoor terrain patch grass mixed", "nt-flower-patch")
+
+for _kind, (_names, _words) in CLUTTER.items():
+    for _n, _name in enumerate(_names, 1):
+        _a(f"NT_{_kind}_{_n:02d}", _name, f"nature/clutter/{_plural_kind(_kind)}",
+           " ".join(dict.fromkeys(f"clutter ground outdoor terrain {_words} {_plural_kind(_kind).replace('-', ' ')}".split())),
+           f"nt-clutter-{_plural_kind(_kind)}")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================
@@ -690,4 +1582,47 @@ import catalog_rooms  # noqa: E402
 
 BUILD.update(catalog_rooms.BUILD_ROOMS)
 for _id, _r in catalog_rooms.ASSETS_ROOMS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Alien races (tools/catalog_aliens.py) =========================================================================
+import catalog_aliens  # noqa: E402
+
+BUILD.update(catalog_aliens.BUILD_ALIENS)
+PAINTS.update(catalog_aliens.PAINTS_ALIENS)
+for _id, _r in catalog_aliens.ASSETS_ALIENS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Containers and street furniture (tools/catalog_street.py) =====================================================
+import catalog_street  # noqa: E402
+
+BUILD.update(catalog_street.BUILD_STREET)
+PAINTS.update(catalog_street.PAINTS_STREET)
+for _id, _r in catalog_street.ASSETS_STREET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Sea life (tools/catalog_sea.py) ================================================================================
+import catalog_sea  # noqa: E402
+
+BUILD.update(catalog_sea.BUILD_SEA)
+PAINTS.update(catalog_sea.PAINTS_SEA)
+for _id, _r in catalog_sea.ASSETS_SEA.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Camping (tools/catalog_camp.py) ===============================================================================
+import catalog_camp  # noqa: E402
+
+BUILD.update(catalog_camp.BUILD_CAMP)
+PAINTS.update(catalog_camp.PAINTS_CAMP)
+for _id, _r in catalog_camp.ASSETS_CAMP.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Terrain and water (tools/catalog_terrain.py) ====================================================================
+import catalog_terrain  # noqa: E402
+
+BUILD.update(catalog_terrain.BUILD_TERRAIN)
+PAINTS.update(catalog_terrain.PAINTS_TERRAIN)
+for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

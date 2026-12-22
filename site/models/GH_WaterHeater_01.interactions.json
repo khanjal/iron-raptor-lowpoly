@@ -8,8 +8,8 @@
   "Sound_Rumble": {
    "kind": "sound",
    "position": [
-    0.0,
-    0.0275,
+    0.016,
+    0.0235,
     0.622
    ],
    "event": "boiler",

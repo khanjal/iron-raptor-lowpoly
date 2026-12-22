@@ -356,17 +356,17 @@ PLAN = {
 
 FLOORS = {
     CORRIDOR: SIDING_GREY, CROSS: SIDING_GREY, STAIR: SIDING_GREY, LIFT: CONCRETE, TOILET: OFFICE_GREY, LOBBY: "tan", CAFE: "tan",
-    SHOP: "tan", OFFICE: WOOD_LIGHT, WAITING: "tan", PHARMACY: OFFICE_GREY, STATION: SIDING_GREY, CLINIC: SIDING_BLUE,
-    UTILITY: CONCRETE, STAFF: WOOD_LIGHT, KITCHEN: OFFICE_GREY, LAB: OFFICE_GREY, XRAY: SIDING_BLUE, CONTROL: SIDING_BLUE,
+    SHOP: "tan", OFFICE: "tan_b", WAITING: "tan", PHARMACY: OFFICE_GREY, STATION: SIDING_GREY, CLINIC: SIDING_BLUE,
+    UTILITY: CONCRETE, STAFF: "tan_b", KITCHEN: OFFICE_GREY, LAB: OFFICE_GREY, XRAY: SIDING_BLUE, CONTROL: SIDING_BLUE,
     EXAM: SIDING_BLUE, STORE: CONCRETE, THEATRE: "siding_green", SCRUB: "siding_green", WARD: "laminate", ENTRY: "laminate", DAY: "tan",
 }
 
 STYLE = {
     "colours": {
-        "wall": "paint_white", "joint": OFFICE_GREY, "trim": METAL_GALV, "frame": "metal_dark", "roof": "shingle", "ceiling": "enamel_white",
+        "wall": "paint_white", "joint": "hair_grey", "trim": "beard_grey", "frame": "metal_dark", "roof": "shingle", "ceiling": "enamel_white",
         "plinth": CONCRETE, K_GLASS: "clear_glass", "door": WOOD_LIGHT, "steel_door": OFFICE_GREY, "exit_door": "book_blue",
         "hardware": METAL_GALV, "lamp": "enamel_white", "sign": "glow_red", STAIR: CONCRETE, "rail": "metal_dark", "unit": METAL_GALV,
-        "car": METAL_GALV, "accent": "label_red", "mark": "label_white", "mark_field": "book_blue", "pad": SIDING_GREY, "pad_side": CONCRETE,
+        "car": METAL_GALV, "accent": "label_red", "mark": "label_white", "mark_field": "truck_blue", "pad": "fabric_grey", "pad_side": CONCRETE,
         "pad_ring": "paint_yellow", "pad_mark": "label_white",
     },
     "floor": FLOORS,

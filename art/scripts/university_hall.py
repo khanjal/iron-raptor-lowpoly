@@ -293,9 +293,9 @@ FLOORS = {
 STYLE = {
     "colours": {
         "wall": "stucco", "joint": "wood_grey", "trim": "paint_white", "frame": "metal_dark", "roof": "shingle", "ridge": "metal_dark",
-        "ceiling": "enamel_white", "plinth": CONCRETE, "glass": "clear_glass", "door": "wood_light", "steel_door": OFFICE_GREY,
+        "ceiling": "enamel_white", "plinth": "fur_grey", "glass": "clear_glass", "door": "wood_light", "steel_door": OFFICE_GREY,
         "exit_door": "book_blue", "hardware": "metal_galv", "lamp": "enamel_white", "sign": "glow_red", STAIR: CONCRETE, "rail": "metal_dark",
-        "unit": "metal_galv", "car": "metal_galv", "row": "fabric_brown", "riser": "wood_dark", "nosing": "wood_light", "aisle": "fabric_red",
+        "unit": "metal_galv", "car": "metal_galv", "row": "fabric_brown", "riser": "wood_dark", "nosing": "tan_b", "aisle": "fabric_red",
         "stage": "wood_dark",
     },
     "floor": FLOORS,

@@ -1,218 +1,148 @@
-"""Dogs and cats as parameter sets: one generator each, many breeds and coats.
+"""Dogs and cats as species dicts for quadruped_builder.py: the cats are drawn here, the dogs in species_farm_dog.py, both from pet_shapes.py's planes.
 
-    DOGS = {"dog_collie": ..., "dog_retriever": ..., ...}   (species_farm_dog.make_farm_dog, make_husky and make_breed)
+    DOGS = {"dog_collie": ..., "dog_retriever": ..., ...}
     make_cat(...)  and  CATS = {"cat_tabby": ..., "cat_black": ..., ...}
 
-Each is a species dict for quadruped_builder.py (see species.py for the format). A cat's size, coat pattern, tail, head and eyes are
-arguments of make_cat, a breed's body, legs, head, ears, tail and coat those of species_farm_dog.make_breed, so a new one is one line.
-Sizes are real-world: a collie stands about 0.55 m at the shoulder, a house cat about 0.25 m.
+A cat is one drawing (`_cat_drawing`, in cm for a cat 0.27 m to the back) with a few build arguments (a kitten's big head and short legs, a siamese's wedge face and
+slim body) and a coat: tables of letters, one per plane of the model (pet_shapes.Painter), so every marking ends on an edge.
 """
 
-import math
 from functools import partial
-from types import SimpleNamespace
 
+import pet_shapes as ps
 import species_farm_dog
+from pet_shapes import ring
 
-
-def _blobs(c, blobs):
-    return sum(math.exp(-((c.x - x) ** 2 + (c.y - y) ** 2 + (c.z - z) ** 2) / (2 * s * s)) for x, y, z, s in blobs)
-
-
-# ===== Dogs ====================================================================================================
-# The collie and the husky are species_farm_dog's farm dog and husky; the other breeds are species_farm_dog.make_breed on the same builder (issue #125: the old
-# simple dog generator, make_dog, failed every proportion of the brief).
-# Back heights in metres (docs/assets/briefs/animals.md): collie 0.53, retriever 0.58, beagle 0.38, bulldog 0.38, dachshund 0.22, husky 0.54, shepherd 0.62, stray 0.47
-DOGS = {
-    "dog_collie":    species_farm_dog.make_farm_dog("DogCollie", species_farm_dog.DEFAULT_SKIN),   # the farm dog (issue #275): its own shape and coats, see species_farm_dog.py
-    "dog_retriever": species_farm_dog.make_breed("DogRetriever", species_farm_dog.BREED_SKINS["retriever"], size=1.09, length=0.95, width=1.12, head=0.97,
-                                                 head_w=1.12, snout=0.95, neck_w=1.1, thick=1.1, ear_k=1.1,
-                                                 tail=[(0.455, 0.285, 0.030), (0.390, 0.350, 0.036), (0.310, 0.390, 0.032), (0.230, 0.405, 0.020)]),
-    "dog_beagle":    species_farm_dog.make_breed("DogBeagle", species_farm_dog.BREED_SKINS["beagle"], size=0.74, leg=0.23, width=1.08, head=1.08,
-                                                 snout=0.9, thick=1.05, ears="long",
-                                                 tail=[(0.460, 0.285, 0.024), (0.530, 0.320, 0.026), (0.610, 0.335, 0.024), (0.680, 0.325, 0.018)], tip_at=(0.325, 0.68, 0.05)),
-    "dog_bulldog":   species_farm_dog.make_breed("DogBulldog", species_farm_dog.BREED_SKINS["bulldog"], size=0.86, leg=0.15, length=0.84, width=1.45, depth=1.05,
-                                                 body_w=(1.15, 1.12, 1.1, 1.06, 1.0, 0.92, 0.86, 0.82, 0.8, 0.8), head=1.05, head_w=1.5, snout=0.35, neck_w=1.4, thick=1.35, neck_len=0.3, head_low=0.07, nose_k=0.8,
-                                                 ears="rose", ear_k=1.1, tail=[(0.425, 0.255, 0.030), (0.410, 0.280, 0.030), (0.390, 0.295, 0.025), (0.370, 0.300, 0.015)]),
-    "dog_dachshund": species_farm_dog.make_breed("DogDachshund", species_farm_dog.BREED_SKINS["dachshund"], size=0.58, leg=0.10, length=1.1, width=0.95,
-                                                 depth=0.92, head=1.05, snout=1.25, thick=1.1, ears="long",
-                                                 tail=[(0.440, 0.285, 0.028), (0.430, 0.370, 0.026), (0.400, 0.450, 0.020), (0.360, 0.510, 0.013)]),
-    "dog_husky":     species_farm_dog.make_husky("DogHusky"),                                     # built on the farm dog's builder with its own numbers (issue #87)
-    "dog_shepherd":  species_farm_dog.make_breed("DogShepherd", species_farm_dog.BREED_SKINS["shepherd"], size=1.165, length=0.97, head=0.93, head_w=1.02,
-                                                 snout=1.1, ears="up", ear_k=1.35, ruff=0.95,
-                                                 tail=[(0.455, 0.285, 0.030), (0.370, 0.350, 0.042), (0.270, 0.390, 0.045), (0.190, 0.400, 0.030)]),
-    "dog_stray":     species_farm_dog.make_breed("DogStray", species_farm_dog.BREED_SKINS["stray"], size=0.88, ears="fold"),
-}
-
+# the two of the collie's coats that are models of their own on the site, with its bones and clips; their markings are cut into the skin (collie_marks.py)
+_PATTERNS = {"dog_collie_" + skin: species_farm_dog.make_farm_dog("DogCollie" + skin.capitalize(), skin) for skin in ("merle", "brindle")}
+DOGS = {**species_farm_dog.DOGS, **_PATTERNS}
 
 # The farm dog's other coats (issue #275): the same mesh with the faces painted differently, one FBX each (GN_DogCollie<Coat>_faceted_01.fbx, the model only: the game swaps its mesh
 # onto the dog that is in the scene, which keeps the one skeleton and the one set of clips). They are not in DOGS, and gn_animal_clips.py skips them: no clips are made for them.
 DOG_SKINS = {
     "dog_collie_" + skin: species_farm_dog.make_farm_dog("DogCollie" + "".join(w.capitalize() for w in skin.split("_")), skin)
-    for skin in species_farm_dog.SKINS if skin != species_farm_dog.DEFAULT_SKIN
+    for skin in species_farm_dog.SKINS if skin != species_farm_dog.DEFAULT_SKIN and "dog_collie_" + skin not in _PATTERNS
 }
 
 
 # ===== Cats ====================================================================================================
-def _cat_light(d, c, h):
-    """The pale blocks a low-poly cat reads by: a bib down the chest, the belly and white socks."""
-    return (c.y < -0.07 * d.k and h < 0.015 * d.k) or h < -0.045 * d.k or c.z < 0.045 * d.k
-
-
-def _cat_leg_coat(d, c):
-    """A tabby's legs are the coat's colour down to white socks; the other patterns paint the legs as the body."""
-    if d.pattern == "tabby":
-        return d.c2 if c.z < 0.045 * d.k else d.c1
-    return _cat_coat(d, c)
-
-
-def _cat_tabby(d, c, h):
-    """Colour in blocks, not stripes round the body: a pale bib, belly and socks, and two or three broad saddle stripes on the top of the back."""
-    if _cat_light(d, c, h):
-        return d.c2
-    return d.c3 if (math.sin(c.y * 40 / d.k) > 0.35 and h > 0.035 * d.k) else d.c1
-
-
-def _cat_tuxedo(d, c, h):
-    """Black with a white chest, belly and paws."""
-    return d.c2 if (h < -0.03 * d.k or c.z < 0.03 * d.k or (c.y < -0.05 * d.k and h < 0.03 * d.k)) else d.c1
-
-
-def _cat_calico(d, c, h):
-    t = _blobs(c, [(0.04 * d.k, 0.0, d.cz0 + 0.06 * d.k, 0.07 * d.k), (-0.05 * d.k, 0.14 * d.k, d.cz0 + 0.04 * d.k, 0.06 * d.k)])
-    u = _blobs(c, [(-0.05 * d.k, -0.1 * d.k, d.cz0 + 0.05 * d.k, 0.06 * d.k), (0.05 * d.k, 0.17 * d.k, d.cz0 + 0.02 * d.k, 0.05 * d.k)])
-    if t > 0.5:
-        return d.c1
-    return d.c3 if u > 0.5 else d.c2
-
-
-def _cat_siamese(d, c, h):
-    """Pale body, dark points."""
-    return d.c3 if (c.z < 0.07 * d.k or c.y < -0.28 * d.k) else d.c1
-
-
-def _cat_tabby_head(d, c, n):
-    """A tabby's face: a white muzzle below the cheeks, a dark stripe down the middle of the forehead, the rest the coat."""
-    if c.y < -0.25 * d.k * d.hk and c.z < d.head[4][1] + 0.005:
-        return d.c2
-    if abs(c.x) < 0.014 * d.k and n.z > 0.3:
-        return d.c3
-    return d.c1
-
-
-# how each pattern paints the body; "solid" and any other pattern is c1
-_CAT_COATS = {"tabby": _cat_tabby, "tuxedo": _cat_tuxedo, "calico": _cat_calico, "siamese": _cat_siamese}
-
-# the head's own colouring for the patterns that have one (the rest use the body's)
-_CAT_HEAD_COATS = {
-    "siamese": lambda d, c, n: d.c3 if c.y < -0.245 * d.k else d.c1,
-    "tuxedo": lambda d, c, n: d.c2 if (c.y < -0.25 * d.k and c.z < d.head[4][1] + 0.01) else d.c1,
-    "tabby": _cat_tabby_head,
+# the tails: (behind the rump, above it, radius) in cm
+CAT_TAILS = {
+    "curl": ((-2.6, 0.2, 2.1), (1.8, 2.2, 2.1), (5.0, 5.8, 2.0), (6.2, 10.4, 1.95), (5.4, 15.0, 1.85), (3.0, 18.8, 1.7), (0.2, 20.6, 1.0)),           # up, the tip over the back
+    "straight": ((-2.6, 0.2, 2.1), (1.4, 2.8, 2.05), (2.8, 7.2, 1.95), (3.4, 11.8, 1.85), (3.7, 16.2, 1.75), (3.9, 20.2, 1.6), (4.0, 23.4, 0.9)),    # a greeting
+    "question": ((-2.6, 0.2, 2.1), (1.6, 2.8, 2.05), (3.0, 7.2, 1.95), (2.8, 11.8, 1.9), (3.4, 16.2, 1.8), (6.0, 19.4, 1.7), (9.4, 19.6, 1.0)),      # up, the tip hooked back
+    "sweep": ((-2.6, 0.0, 2.1), (2.2, -0.2, 2.1), (6.6, -2.8, 2.0), (10.4, -6.6, 1.95), (14.6, -9.0, 1.85), (18.8, -7.8, 1.7), (22.0, -4.4, 1.0)),   # low and easy, the tip lifted
 }
 
 
-def _cat_coat(d, c):
-    h = c.z - d.cz0
-    paint = _CAT_COATS.get(d.pattern)
-    return paint(d, c, h) if paint else d.c1
+def _cat_drawing(slim=1.0, head=1.06, wedge=0.0, leg=1.0, body_len=1.0, ear=1.0, eye=1.0, tail=1.0, tail_shape="curl"):
+    """The cat, in cm. slim: the body's and legs' girth; head: the head's size about the end of the neck; wedge: 0 a round face, 1 a siamese's narrow one; leg: the
+    legs' length below the body; ear, eye, tail: their sizes; tail_shape: one of CAT_TAILS."""
+    drop = 11.0 * (1 - leg)                                                # the body comes down with shorter legs
+
+    def b(y, top, bottom, w):
+        return ring(y * body_len, top - drop, bottom - drop, w * slim, tw=0.46, bw=0.40, up=0.66, lo=0.42)
+
+    # a lithe body: a deep little chest, the loin tucked up, the back rising to round haunches
+    body = [b(-14.6, 22.6, 15.6, 3.4), b(-11.0, 25.6, 12.6, 5.9), b(-4.0, 25.6, 12.0, 6.3), b(4.0, 25.6, 13.6, 5.7), b(11.0, 27.0, 15.2, 6.0),
+            b(16.0, 26.6, 15.4, 5.8), b(19.6, 23.6, 17.6, 3.6)]
+    yf, yh = -9.6 * body_len, 13.0 * body_len
+    # the neck: short, thick and steep, so the head is carried over the paws
+    ny, nz = yf - 1.4, 20.0 - drop
+    hy, hz = ny - 6.0, nz + 10.4
+    neck = [(ny + 1.4, nz, 5.2 * slim, 6.0, 48), (ny - 2.8, nz + 4.6, 4.8 * slim, 5.4, 50), (hy + 0.6, hz - 0.8, 4.6 * slim, 5.0, 50)]
+
+    def h(f, top, bottom, w, **kw):                                        # f: forward of the neck's end; the heights from it
+        return ring(hy - f * head, hz + top * head, hz + bottom * head, w * head, **kw)
+
+    n = 1 - 0.16 * wedge
+    skull = [h(-4.4, 3.6, -2.6, 4.3 * n, tw=0.6, bw=0.6),
+             h(-0.6, 6.0, -4.0, 7.2 * n, tw=0.56, bw=0.56, up=0.66, lo=0.30),            # the crown, which carries the ears
+             h(3.8, 5.4, -4.7, 7.5 * n, tw=0.50, bw=0.50, up=0.62, lo=0.24),             # the brow above and the cheeks below: the widest
+             h(6.7 + 0.7 * wedge, 0.7, -4.5, 3.5 * n, tw=0.42, bw=0.62, up=0.62, lo=0.30),            # the muzzle's root: the wide step back to the cheeks is the eyes' plane
+             h(8.7 + 1.7 * wedge, -0.5, -4.1, 2.5 * n, tw=0.55, bw=0.6, up=0.66, lo=0.36)]
+    crown = skull[1]
+    ex, ez, ey, e = crown.w * 0.62, crown.top - 2.1 * head, crown.y - 0.6 * head, head * ear
+    ears = [((ex, ey, ez), (2.75 * e, 0.5 * e, -1.9 * e), (0.2 * e, 1.0 * e, 0)),
+            ((ex + 1.0 * e, ey + 0.1, ez + 4.0 * e), (1.75 * e, 0.3 * e, -0.45 * e), (0.1, 0.6 * e, 0)),
+            ((ex + 1.9 * e, ey + 0.2, ez + 7.6 * e), (0.28 * e, 0.05, 0), (0, 0.2 * e, 0))]
+    front = {"x": 3.7 * slim, "y": yf, "joints": (3, 4),
+             "profile": [(20.0 - drop, 0.8, 2.0, 3.4, -1.0), (14.0 - drop, 0.7, 2.3 * slim, 3.1), (9.0 * leg, 0.0, 1.8 * slim, 2.1), (4.8 * leg, -0.1, 1.65 * slim, 1.8),
+                         (2.5, -0.5, 1.9, 2.2), (1.5, -1.3, 2.35, 3.2), (0.0, -1.4, 2.4, 3.4)]}
+    hind = {"x": 3.9 * slim, "y": yh, "joints": (2, 4),
+            "profile": [(23.0 - drop, 0.4, 2.0, 4.4, -1.2), (17.0 - drop, -0.4, 3.2 * slim, 5.9), (11.6 * leg, -2.2, 2.5 * slim, 3.9), (8.2 * leg, 1.2, 1.95 * slim, 2.6),
+                        (5.6 * leg, 3.2, 1.8 * slim, 2.1), (2.9, 2.7, 1.8, 2.1), (1.6, 1.4, 2.3, 3.2), (0.0, 1.6, 2.4, 3.5)]}
+    ty, tz, t = body[-1].y, body[-1].top - 2.2, tail
+    path = [(ty + y * t if y > 0 else ty + y, tz + z * t, r) for y, z, r in CAT_TAILS[tail_shape]]
+    eyes = {"x": 3.9 * head * n, "y": hy - 4.4 * head, "z": hz + 1.5 * head, "out": 30, "up": 4, "w": 1.55 * head * eye, "h": 1.65 * head * eye, "rim": 0.32 * head, "lean": 0.0, "inlaid": True,
+            "pupil": (0.42, 0.80), "slant": 14, "glint": 0.24}
+    return {"body": body, "neck": neck, "head": skull, "ears": ears, "ear_inner": ("P", 0.66), "front": front, "hind": hind, "tail": path, "eyes": eyes,
+            "nose": (1.0 * head, 1.1 * head, 0.5 * head, "P", 0.15), "gait_leg": 20.0, "mouth": "pads"}
 
 
-def _cat_head_coat(d, c, n):
-    paint = _CAT_HEAD_COATS.get(d.pattern)
-    return paint(d, c, n) if paint else _cat_coat(d, c)
+# how each pattern paints the planes (rows: pet_shapes' text). Letters: A the coat, B the second colour (white), C the third (stripes, points)
+_PLAIN = {"body": ["A"] * 6, "neck": ["A"] * 2, "head": ["A"] * 4, "front": ["A"] * 6, "hind": ["A"] * 7, "tail": ["A"] * 6, "ears": ["A"] * 2}
+_CAT_COATS = {
+    "solid": _PLAIN,
+    # ginger with a white muzzle, bib, belly and socks, the stripes laid over the back and round the tail and the thighs
+    "tabby": {"body": ["AABBB", "AAABB", "AAAAB", "AAAAB", "AAAAB", "AAAAA"], "body_caps": "BA", "neck": ["AAABB", "AAABB"], "head": ["A", "AAABB", "AAABB", "BBBBB"],
+              "head_caps": "AB", "front": ["A", "A", "A", "B", "B", "B"], "hind": ["A", "A", "C", "A", "B", "B", "B"], "tail": ["A", "C", "A", "C", "A", "C"], "ears": ["A"] * 2},
+    # a dinner jacket: black, the shirt front, the muzzle and all four feet white
+    "tuxedo": {"body": ["AABBB", "AAAAB", "AAAAB", "AAAAB", "AAAAA", "AAAAA"], "body_caps": "BA", "neck": ["AAABB", "AAABB"], "head": ["A", "AAAAB", "BAABB", "BBBBB"],
+               "head_caps": "AB", "front": ["A", "A", "A", "B", "B", "B"], "hind": ["A", "A", "A", "A", "B", "B", "B"], "tail": ["A"] * 5 + ["B"], "ears": ["A"] * 2},
+    # white with big ginger and black patches, a face half and half
+    "calico": {"body": ["BBBBBBBB", "AABBBBBB", "ABBBBCCB", "CBBBBCCC", "CCBBBBAC", "CCBBBAAA"], "body_caps": "BA", "neck": ["ABBBBBCB", "ABBBBBCB"],
+               "head": ["AABBBCCB", "AAABBCCB", "AABBBBCB", "BBBBB"], "head_caps": "BB", "front": ["B"] * 6, "hind": ["A", "A", "B", "B", "B", "B", "B"],
+               "tail": ["C", "C", "A", "A", "C", "C"], "ears": ["A"] * 2, "ears_right": ["C"] * 2},
+    # a pale body with dark points: the mask, the ears, the legs and the tail
+    "siamese": {"body": ["A"] * 6, "body_caps": "AA", "neck": ["A"] * 2, "head": ["A", "AAAAA", "CCCCC", "CCCCC"], "head_caps": "AC", "front": ["A", "A", "C", "C", "C", "C"],
+                "hind": ["A", "A", "C", "C", "C", "C", "C"], "tail": ["C"] * 6, "ears": ["C"] * 2},
+}
+_BANDS = ((-9.0, -6.2, 0.75), (-3.4, -0.4, 0.95), (2.4, 5.4, 0.95), (8.2, 11.2, 0.75), (13.6, 16.0, 0.6))
 
 
-def _cat_ears(cm, d, bm):
-    """Large upright ears, wide at the base and set wide on the crown, tipped a little outwards; about 1.4 times a real cat's, as low-poly cats have them."""
-    skull = d.skull
-    e = d.k * d.hk
-    for s in (-1, 1):
-        cm.add_box(bm, (s * skull[2] * 0.62, skull[0] - 0.004 * d.k, skull[1] + skull[3] * 0.80), (0.064 * e, 0.030 * e, 0.085 * e),
-                   taper=0.12, rot_deg=(0, s * 14, 0))
+def _forehead(d):
+    """The tabby's M: three bars up the forehead, over the brow's edge and on across the crown (a mark for each plane)."""
+    crown, brow, root = d["head"][1:4]
+    front, above = (0.0, -1.0, 0.5), (0.0, -0.15, 1.0)
+    marks = []
+    for x0, x1, foot in ((-0.12, 0.12, 0.25), (0.26, 0.42, 0.62)):              # shares of the brow's half width, and how far up from the muzzle's root each starts
+        lo, hi = brow.w * x0, brow.w * x1
+        z = root.top + (brow.top - root.top) * foot
+        marks.append(([(lo * 0.8, brow.y, z), (hi * 0.8, brow.y, z), (hi, brow.y, brow.top - 0.1), (lo, brow.y, brow.top - 0.1)], front))
+        marks.append(([(lo, brow.y + 0.08, brow.top), (hi, brow.y + 0.08, brow.top), (hi, crown.y - 0.3, crown.top), (lo, crown.y - 0.3, crown.top)], above))
+    return marks
 
 
-def _cat_ear_coat(d, c, n):
-    """The ear in the coat's colour all over (the pink inside is its own part, _cat_ear_inner)."""
-    return d.c3 if d.pattern in ("siamese", "tuxedo") else d.c1
+def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white", c3="dark_brown", iris="corn_green", **build):
+    """A house cat, 0.27 m to the back at size 1. pattern: solid, tabby, tuxedo, calico or siamese; c1, c2, c3: its colours; build: _cat_drawing's arguments.
+    Stylised (docs/assets/briefs/animals.md, "Stylised"): a head as wide as the body with cheeks, tall ears and big eyes on planes that look forward and out."""
+    d = ps.scaled(_cat_drawing(**build), size)
+    if pattern == "tabby":
+        along = size * build.get("body_len", 1.0)
+        bands = [(y0 * along, y1 * along, reach) for y0, y1, reach in _BANDS]
+        d["stripes" if ps.FINE else "bands"] = bands                      # cut into the body and legs (fine), or laid over the back
+        if not ps.FINE:
+            d["more"] = [partial(_laid_bands, d)]
+        d["face_marks"] = [(poly, look, "C") for poly, look in _forehead(d)]
+    colours = {"A": c1, "B": c2, "C": c3, "K": "rubber", "H": "enamel_white", "P": "pink", "E": iris}
+    if pattern == "solid" and c1 == "black" or pattern == "tuxedo":
+        d["eyes"]["rim_c"] = "R"
+    colours["R"] = "rubber"
+    return ps.pet(name, colours, d, _CAT_COATS[pattern])
 
 
-def _cat_ear_inner(cm, d, bm):
-    """The pink inside of each ear, smaller than its front, as low-poly cats have it: the ear's forward face with its corners pulled two thirds of
-    the way in towards a point a little above its middle (the ear's lower part is inside the skull), standing 0.8 mm in front of it so the two
-    never share a plane."""
-    import bmesh
-    from mathutils import Vector
-    tmp = bmesh.new()
-    _cat_ears(cm, d, tmp)
-    tmp.normal_update()
-    for f in tmp.faces:
-        if f.normal.y < -0.5:
-            pts = [v.co.copy() for v in f.verts]
-            centre = sum(pts, Vector()) / len(pts)
-            centre.z -= (min(p.z for p in pts) - centre.z) * 0.22
-            bm.faces.new([bm.verts.new(centre + (p - centre) * 0.66 + f.normal * 0.0008) for p in pts])
-    tmp.free()
-
-
-def _cat_extras(d, ctx):
-    cm = ctx.common
-    ctx.make("ears", partial(_cat_ears, cm, d), partial(_cat_ear_coat, d), ["Ear_L", "Ear_R"], sub=0, smooth=False)
-    ctx.make("ear_inner", partial(_cat_ear_inner, cm, d), lambda c, n: "pink", ["Ear_L", "Ear_R"], sub=0, smooth=False)
-    ctx.make("nose", lambda bm: cm.add_box(bm, (0, d.head[-1][0], d.head[-1][1] + 0.004), (0.014 * d.k, 0.012 * d.k, 0.012 * d.k)),
-             lambda c, n: "pink", ["Head"], sub=0, smooth=False)
-
-
-def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white", c3="dark_brown", tail_len=1.0, fluff=1.0, head_k=1.18, eye=0.38):  # NOSONAR
-    """A house cat, 0.27 m to the back (about 0.25 at the shoulder). Patterns: solid, tabby, tuxedo, calico, siamese.
-    head_k scales the head about the root of the neck (a kitten's head is large for its body), eye is the eyes' size factor.
-    Stylised as low-poly cats are (docs/assets/briefs/animals.md, "Stylised"): the head 1.18 and the ears about 1.4 times real (coat-coloured, a smaller pink inside), the eyes large, thick legs ending in a paw block, the coat in blocks."""
-    k = size
-    cz0 = 0.19 * k                                         # the centre line of the barrel; the back is 0.27 m, the chest hangs to 0.115 m (docs/assets/briefs/animals.md)
-    # a house cat's side profile (issue #125's rework): the back a shallow curve a little higher over the hips, a deep chest with a keel, the belly's loose skin low at the
-    # back, the rump rounding down to the tail; y, top, bottom, half width
-    body = [(yy * k, (top + bot) / 2 * k, ww * k * fluff, (top - bot) / 2 * k * fluff) for yy, top, bot, ww in
-            [(-0.153, 0.235, 0.150, 0.040), (-0.126, 0.255, 0.125, 0.058), (-0.081, 0.265, 0.115, 0.068), (-0.018, 0.262, 0.118, 0.072),
-             (0.045, 0.262, 0.125, 0.068), (0.099, 0.268, 0.120, 0.066), (0.144, 0.272, 0.130, 0.066), (0.180, 0.262, 0.150, 0.056), (0.2025, 0.245, 0.175, 0.035)]]
-    # a short neck forward out of the chest, a round domed skull (ring 2 carries the ears, the cheeks, ring 4, are the widest), a steep short nose and whisker pads
-    head = [(yy * k, (top + bot) / 2 * k, hw * k, (top - bot) / 2 * k) for yy, top, bot, hw in
-            [(-0.12, 0.265, 0.165, 0.055), (-0.155, 0.290, 0.200, 0.052), (-0.185, 0.322, 0.222, 0.048), (-0.21, 0.335, 0.222, 0.050),
-             (-0.235, 0.328, 0.218, 0.050), (-0.255, 0.312, 0.218, 0.046), (-0.27, 0.288, 0.222, 0.037), (-0.28, 0.272, 0.222, 0.029),
-             (-0.287, 0.262, 0.228, 0.020)]]
-    if not math.isclose(head_k, 1.0):                                      # the neck root (ring 0) stays inside the shoulders; the rest grows about it
-        y0, z0 = head[0][:2]
-        head = head[:1] + [(y0 + (y - y0) * head_k, z0 + (z - z0) * head_k, w * head_k, h * head_k) for y, z, w, h in head[1:]]
-    # the legs (z, dy, half width, half depth, dx): the front from the shoulder inside the chest down a straight slim leg under it (the elbow at 2, the wrist at 3, the paw's
-    # heel at 4); the hind
-    # from the hip (its top ring narrower, so the leg's flat top stays inside the flank) through the thigh, the stifle forward (2), the shin back to a high hock (4) and the long foot to the paw
-    fr = [(z * k, dy * k, hx * k, hy * k, dx * k) for z, dy, hx, hy, dx in
-          [(0.21, 0.012, 0.032, 0.042, -0.012), (0.16, 0.010, 0.030, 0.038, 0.0), (0.11, 0.004, 0.023, 0.027, 0.0), (0.06, 0.0, 0.020, 0.024, 0.0),
-           (0.025, -0.004, 0.020, 0.025, 0.0), (0.0, -0.016, 0.029, 0.039, 0.0)]]
-    hn = [(z * k, dy * k, hx * k, hy * k, dx * k) for z, dy, hx, hy, dx in
-          [(0.23, 0.0, 0.027, 0.050, -0.012), (0.17, -0.005, 0.038, 0.055, 0.0), (0.115, -0.030, 0.026, 0.034, 0.0), (0.09, 0.012, 0.022, 0.026, 0.0),
-           (0.06, 0.040, 0.020, 0.024, 0.0), (0.02, 0.025, 0.020, 0.025, 0.0), (0.0, 0.020, 0.029, 0.039, 0.0)]]
-    tl = [(z * k, y * k * tail_len, r * k) for z, y, r in ((0.215, 0.195, 0.025), (0.25, 0.24, 0.023), (0.31, 0.262, 0.020), (0.37, 0.25, 0.017))]
-    skull = head[2]
-    d = SimpleNamespace(k=k, hk=head_k, cz0=cz0, pattern=pattern, c1=c1, c2=c2, c3=c3, head=head, skull=skull)
-
-    return {"name": name, "body": body, "head": head,
-                "front": {"x": 0.040 * k, "y": -0.09 * k, "joints": (3, 4), "profile": fr},          # the wrist (3) folds the paw back
-                "hind": {"x": 0.042 * k, "y": 0.135 * k, "joints": (2, 4), "profile": hn},
-                "body_keel": [0.20, 0.30, 0.40, 0.40, 0.35, 0.20, 0.15, 0.10, 0.0], "head_keel": [0.20, 0.20, 0.15, 0.15, 0.15, 0.20, 0.25, 0.20, 0.10],
-                "body_n": 10, "head_n": 8, "leg_n": 6, "gait_leg": 0.20 * k,                # the gait's leg length as before the rework (the old leg's top)
-                "tail": tl, "ear_x": skull[2] * 0.7, "ear_y": skull[0], "ear_z": skull[1] + skull[3] * 0.9,
-                "coat": lambda c, n: _cat_coat(d, c), "leg_coat": lambda c, n: _cat_leg_coat(d, c), "head_coat": lambda c, n: _cat_head_coat(d, c, n),
-                "tail_coat": lambda c, n: c3 if pattern in ("siamese", "tuxedo") else c1,
-                "eyes": {"gap": 0.40, "inset": 0.55, "up": 0.30, "forward": 0.85, "size": eye}, "eye_colour": "paint_yellow",     # round, golden, looking ahead
-                "extras": lambda ctx: _cat_extras(d, ctx)}
+def _laid_bands(d, ctx, p, tree):
+    ps.make_bands(ctx, p, d["body"], d["bands"], "C")
 
 
 CATS = {
     "cat_tabby":   make_cat("CatTabby", pattern="tabby", c1="orange_cat", c3="rust"),
-    "cat_black":   make_cat("CatBlack", pattern="solid", c1="black"),
-    "cat_orange":  make_cat("CatOrange", pattern="solid", c1="orange_cat"),
-    "cat_tuxedo":  make_cat("CatTuxedo", pattern="tuxedo", c1="black", c2="paint_white", c3="black"),
-    "cat_calico":  make_cat("CatCalico", pattern="calico", c1="orange_cat", c2="paint_white", c3="black"),
-    "cat_siamese": make_cat("CatSiamese", pattern="siamese", c1="cream", c3="dark_brown", size=1.05),
-    "cat_grey":    make_cat("CatGrey", pattern="solid", c1="grey_cat", fluff=1.1),
-    "cat_kitten":  make_cat("CatKitten", pattern="tabby", c1="cream", c3="tan", size=0.55, tail_len=0.9, head_k=1.32, eye=0.46),   # a big head and eyes
+    "cat_black":   make_cat("CatBlack", c1="black", iris="paint_yellow", tail_shape="sweep"),
+    "cat_orange":  make_cat("CatOrange", c1="orange_cat"),
+    "cat_tuxedo":  make_cat("CatTuxedo", pattern="tuxedo", c1="black", iris="paint_yellow", tail_shape="question"),
+    "cat_calico":  make_cat("CatCalico", pattern="calico", c1="orange_cat", c3="black", tail_shape="sweep"),
+    "cat_siamese": make_cat("CatSiamese", pattern="siamese", c1="cream", c3="dark_brown", iris="tile_blue", size=1.05, slim=0.94, wedge=1.0, ear=1.10, tail_shape="straight"),
+    "cat_grey":    make_cat("CatGrey", c1="grey_cat", slim=1.08, iris="paint_yellow", tail_shape="question"),
+    "cat_kitten":  make_cat("CatKitten", pattern="tabby", c1="cream", c3="tan", iris="tile_blue", size=0.55, head=1.24, leg=0.86, body_len=0.88, eye=1.12, ear=0.82, tail=0.72, tail_shape="straight"),
 }

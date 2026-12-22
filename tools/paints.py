@@ -11,6 +11,8 @@ tools/catalog.PAINTS declares, per model, its paintable parts (a part = a palett
                         presets={"Green": dict(was="FD_Apple_Green_01", set={"Skin": "#8FBF3A"})})
 
 `was` is the id of the model that used to be built for the preset (old links keep working); `set` gives a swatch name or a hex per part.
+A preset may also recolour swatches that have no colour box, `also={swatch name: swatch name or hex}` (a season turns every green, not only
+the five that are parts); the manifest lists their indices in the paint's `also`.
 
     python tools/paints.py check [DIR]  # (DIR = a folder of GLBs instead of site/models; it must be inside the project) every preset with a `was` whose GLB is still around must equal the swap worked out from the two GLBs
     python tools/paints.py A B        # print the swap that turns GLB A into GLB B, or say why it is not a pure recolour
@@ -54,29 +56,61 @@ def colour(value, entries):
     raise ValueError(f"{value!r} is neither a swatch name nor a #RRGGBB colour")
 
 
-def resolve(spec, entries):
-    """One catalog.PAINTS entry -> (paintable, paints) as the manifest stores them.
-    paintable: [{part, swatch, hex}]; paints: [{name, hex (the chip), swap {swatch index: hex}, was?}], the model's own paint first with an empty swap."""
+def part_swaps(name, given, parts, entries):
+    """{swatch index: hex} of the colours a preset gives to the model's parts."""
+    index = {row["part"]: [row["swatch"], *row.get("with", ())] for row in parts}
+    swap = {}
+    for part, value in given.items():
+        if part not in index:
+            raise ValueError(f"preset {name}: {part} is not a part of the model")
+        swap.update({str(i): colour(value, entries) for i in index[part]})
+    return swap
+
+
+def also_swaps(name, also, parts, entries):
+    """{swatch index: hex} of the colours a preset gives to swatches that have no colour box."""
     names = [n for n, _ in entries]
-    parts = []
-    for part, swatch in spec["parts"].items():
+    boxed = {names[row["swatch"]] for row in parts}
+    swap = {}
+    for swatch, value in also.items():
+        if swatch not in names or swatch in boxed:
+            raise ValueError(f"preset {name}: {swatch} is not a swatch outside the parts")
+        swap[str(names.index(swatch))] = colour(value, entries)
+    return swap
+
+
+def part_row(part, value, names, entries):
+    """The paintable entry of one part of a catalog.PAINTS entry."""
+    swatches = (value,) if isinstance(value, str) else value
+    for swatch in swatches:
         if swatch not in names:
             raise ValueError(f"part {part}: no swatch named {swatch}")
-        parts.append({"part": part, "swatch": names.index(swatch), "hex": entries[names.index(swatch)][1]})
+    first, *others = (names.index(swatch) for swatch in swatches)
+    row = {"part": part, "swatch": first, "hex": entries[first][1]}
+    if others:
+        row["with"] = others
+    return row
+
+
+def resolve(spec, entries):
+    """One catalog.PAINTS entry -> (paintable, paints) as the manifest stores them. A part is a swatch name, or several as a tuple: its box paints them all
+    (the first is the part's `swatch`, the others its `with`; a preset's `also` may give one of those a colour of its own).
+    paintable: [{part, swatch, hex, with?}]; paints: [{name, hex (the chip), swap {swatch index: hex}, was?}], the model's own paint first with an empty swap."""
+    names = [n for n, _ in entries]
+    parts = []
+    for part, value in spec["parts"].items():
+        parts.append(part_row(part, value, names, entries))
     out = [{"name": spec["base"], "hex": parts[0]["hex"], "swap": {}}]
     for name, p in spec["presets"].items():
-        swap = {}
-        for part, value in p["set"].items():
-            row = next((x for x in parts if x["part"] == part), None)
-            if row is None:
-                raise ValueError(f"preset {name}: {part} is not a part of the model")
-            swap[str(row["swatch"])] = colour(value, entries)
+        swap = {**part_swaps(name, p["set"], parts, entries), **also_swaps(name, p.get("also", {}), parts, entries)}
         if not swap:
             raise ValueError(f"preset {name} sets nothing")
-        chip = swap.get(str(parts[0]["swatch"]), parts[0]["hex"])
+        chip = next(iter(swap.values())) if spec.get("chip") == "changed" else swap.get(str(parts[0]["swatch"]), parts[0]["hex"])
         entry = {"name": name, "hex": chip, "swap": swap}
         if p.get("was"):
             entry["was"] = p["was"]
+        if p.get("also"):
+            entry["also"] = [names.index(swatch) for swatch in p["also"]]
         out.append(entry)
     return parts, out
 
@@ -102,9 +136,19 @@ REALISTIC = {
     "sci-fi": ["Grey", "White", "Blue", "Black", "Green", "Purple"],
     "nature": ["Green", "Brown", "Grey", "Yellow"],
     "equipment": ["Grey", "Black", "Red", "Yellow", "Blue"],
+    "containers": ["Blue", "Black", "Red", "Green", "Grey", "White", "Brown", "Orange", "Yellow"],
+    "street": ["Yellow", "Orange", "Red", "Black", "Green", "Grey", "White"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
 MAX_STOREY_PARTS = 10  # a walk-through building (storeys), painted inside as well as out
+MAX_PEOPLE_PARTS = 6   # a person (a GP_* model, its parts listed in part_names.json): skin, hair, top, bottoms, shoes and one more
+
+
+def max_parts(asset_id, storeys=False):
+    """The most colour boxes a model may offer."""
+    if storeys:
+        return MAX_STOREY_PARTS
+    return MAX_PEOPLE_PARTS if asset_id.startswith("GP_") else MAX_PARTS
 MIN_SHARE = 0.03       # a swatch that covers less of the surface than this is not offered
 
 
@@ -124,6 +168,13 @@ def part_names():
     """art/data/part_names.json: {model id: {palette swatch name: the area it colours, "$main": the name of the first part, the main colour}}, for the models whose colours are named by area
     ("Handle", "Blade", "Tyres") instead of by the swatch's own name ("Metal dark"). A swatch with no entry keeps `part_label`."""
     path = ROOT / "art" / "data" / "part_names.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def part_lists():
+    """art/data/part_lists.json: {model id: [swatch names]}, for the models whose paintable parts are exactly these, the main colour first. What only one choice
+    of an option group adds (a topping, rot) is left out, so that no colour box paints something that is not on screen."""
+    path = ROOT / "art" / "data" / "part_lists.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
@@ -187,20 +238,27 @@ def surface_by_swatch(path):
     return out
 
 
-def auto_parts(path, entries):
+def auto_parts(path, entries, named=()):
     """The colours of a model as `paintable` parts [{part, swatch, hex}], without a catalog entry: the swatches that cover the most surface (not the glowing or
-    see-through ones, not slivers), at most MAX_PARTS. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
+    see-through ones, not slivers unless art/data/part_names.json names the area: `named`, swatch names), at most MAX_PARTS, or those art/data/part_lists.json lists for it. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
     black, white or grey and a coloured one covers at least half as much. Recolouring a swatch recolours every face that uses it, which is what a part is here."""
+    listed = part_lists().get(Path(path).stem)
+    if listed:
+        names = [name for name, _ in entries]
+        return [{"part": "Main" if i == 0 else part_label(sw), "swatch": names.index(sw), "hex": entries[names.index(sw)][1]} for i, sw in enumerate(listed)]
     area = surface_by_swatch(path)
-    named = part_names().get(Path(path).stem, {})          # a colour part_names.json names is offered however little it covers
+    kept = {*named, *part_names().get(Path(path).stem, {})}          # a colour part_names.json names is offered however little it covers
     total = sum(area.values()) or 1.0
     rows = [(sw, a / total) for sw, a in sorted(area.items(), key=lambda x: -x[1])
-            if sw < len(entries) and not entries[sw][0].startswith(("glow_", "clear_")) and (a / total >= MIN_SHARE or entries[sw][0] in named)]
+            if sw < len(entries) and not entries[sw][0].startswith(("glow_", "clear_")) and (a / total >= MIN_SHARE or entries[sw][0] in kept)]
     if not rows:
         return []
     body = [r for r in rows if not entries[r[0]][0].startswith(("skin", "hair"))] or rows      # a person's main colour is their clothes, not their skin
     main = next((r for r in body if not neutral(entries[r[0]][1]) and r[1] >= body[0][1] / 2), body[0])
-    rows = ([main] + [r for r in rows if r is not main])[:MAX_PARTS]
+    rows = [main] + [r for r in rows if r is not main]
+    names = part_names().get(Path(path).stem, {})
+    seats = [r for r in rows[MAX_PARTS:] if names.get(entries[r[0]][0]) == "Seats"]      # seats can always be painted
+    rows = rows[:MAX_PARTS - len(seats)] + seats
     parts = [{"part": "Main" if i == 0 else part_label(entries[sw][0]), "swatch": sw, "hex": entries[sw][1]} for i, (sw, _) in enumerate(rows)]
     return parts
 

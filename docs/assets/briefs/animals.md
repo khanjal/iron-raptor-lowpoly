@@ -114,27 +114,42 @@ The keels, set-in legs and bent hind legs above passed `check_shape`, and the do
 
 **Order.** One dog (the shepherd: the cleanest reference) and one deer (the buck) first, with the overlay and a sheet against the committed model each round; then the other dogs on the same builder.
 
+## Wild animals drawn again (2026-12-21)
+
+The deer and the bear (`species_wild._adult`, `_fawn`, `_bear`) and the three small ones (`species_critters.py`, heads on `farm_heads`' feature lines) are drawn afresh in centimetres. The doe's and the bear's top line and underline were taken from PhyloPic side views (white-tailed doe `ccdfd1a8`, CC0; black bear `5a5dafa2`, CC0; viewed, not saved); the fawn, raccoon, opossum and skunk have no traced reference and follow this brief's ratios. The fox is unchanged.
+
+| Animal | Body | Head | Ears, tail | Feet, markings |
+| --- | --- | --- | --- | --- |
+| Doe | upright neck, withers 93 cm, rump 96 | long, fine; nose set in the muzzle | ears 20 cm; a white flag | cloven; pale eye ring, muzzle band, throat and belly |
+| Buck | the doe's, neck 38 % and chest 13 % wider, scale 1.04 | the doe's, with the antler sets set into the crown | as the doe | as the doe |
+| Fawn | short body on long thin legs | short muzzle, domed forehead, big eyes | big ears; short tail | three rows of white spots a side |
+| Black bear | level back, rump the highest, no shoulder hump | broad, tan muzzle, round ears | stub tail | flat paws, three short claws; one black all over, so that a recolour takes the whole coat |
+| Raccoon | hunched back | black mask under pale brows | ringed bushy tail | four-fingered black hands |
+| Opossum | low, grizzled | long pointed white face | small round black ears; long bare tail | pink four-fingered hands |
+| Skunk | arched back, two white stripes | small, white blaze on the face and nape | a plume curled over the back | pale digging claws |
+
 ## Proportion table: the audit's ranges
 
-These are the ranges in `animal_proportions.RANGES` (the test checks that the script and this table agree). Every four-legged animal fails the audit outside them. The horse's depth and elbow ranges start at 0.48 and 0.47: the horseman's rule is that the girth is as deep as the leg is long from the elbow, so both are about half the height (the first estimate of 0.50 and 0.55 was too high). The wildlife's rows (#125) are estimates from wildlife references and photographs, like the dogs'; the fawn is checked against the deer's row. The breeds' rows (#125) are estimates from the American Kennel Club standards' heights and photographs, like the collie's; the stray is checked against the collie's row. The hen is a biped and has its own table below.
+These are the ranges in `animal_proportions.RANGES` (the test checks that the script and this table agree). Every four-legged animal fails the audit outside them. The horse's depth and elbow ranges start at 0.48 and 0.47: the horseman's rule is that the girth is as deep as the leg is long from the elbow, so both are about half the height (the first estimate of 0.50 and 0.55 was too high). The wildlife's rows (#125) are estimates from wildlife references and photographs, like the dogs'; the fawn has its own row (a short body on long legs, a broad short head). The breeds' rows (#125) are estimates from the American Kennel Club standards' heights and photographs, like the collie's; the stray is checked against the collie's row. The hen is a biped and has its own table below.
 
 | | LH | width | depth | elbow | head | head_w | carry | leg_top | leg_low | paw |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cat | 1.05-1.65 | 0.43-0.66 | 0.46-0.66 | 0.36-0.52 | 0.28-0.40 | 0.64-1.00 | 1.05-1.35 | 0.13-0.26 | 0.07-0.16 | 0.15-0.31 |
-| collie | 0.95-1.35 | 0.30-0.50 | 0.44-0.58 | 0.44-0.54 | 0.31-0.44 | 0.45-0.62 | 1.05-1.30 | 0.12-0.18 | 0.07-0.11 | 0.15-0.24 |
-| husky | 0.95-1.30 | 0.32-0.52 | 0.44-0.58 | 0.44-0.54 | 0.32-0.42 | 0.50-0.68 | 1.05-1.30 | 0.12-0.18 | 0.07-0.11 | 0.15-0.24 |
-| retriever | 1.00-1.35 | 0.34-0.54 | 0.44-0.58 | 0.44-0.54 | 0.31-0.42 | 0.52-0.70 | 1.05-1.30 | 0.13-0.19 | 0.08-0.12 | 0.16-0.25 |
-| shepherd | 1.05-1.35 | 0.32-0.50 | 0.44-0.58 | 0.44-0.54 | 0.32-0.44 | 0.44-0.60 | 1.05-1.35 | 0.12-0.18 | 0.07-0.11 | 0.15-0.24 |
-| beagle | 1.00-1.35 | 0.36-0.54 | 0.46-0.60 | 0.42-0.52 | 0.32-0.44 | 0.48-0.66 | 1.05-1.35 | 0.13-0.19 | 0.08-0.12 | 0.16-0.25 |
-| bulldog | 1.05-1.35 | 0.65-0.95 | 0.55-0.75 | 0.28-0.42 | 0.22-0.34 | 1.15-1.60 | 1.00-1.30 | 0.20-0.30 | 0.13-0.20 | 0.26-0.40 |
-| dachshund | 1.65-2.20 | 0.45-0.70 | 0.58-0.78 | 0.25-0.38 | 0.32-0.46 | 0.38-0.56 | 1.20-1.55 | 0.18-0.30 | 0.11-0.19 | 0.24-0.38 |
+| cat | 1.05-1.65 | 0.43-0.66 | 0.46-0.66 | 0.36-0.52 | 0.28-0.44 | 0.64-1.60 | 1.05-1.45 | 0.13-0.26 | 0.07-0.16 | 0.15-0.31 |
+| collie | 0.95-1.35 | 0.30-0.50 | 0.44-0.58 | 0.44-0.54 | 0.31-0.44 | 0.45-0.88 | 1.05-1.30 | 0.12-0.18 | 0.07-0.11 | 0.15-0.24 |
+| husky | 0.95-1.30 | 0.32-0.52 | 0.44-0.58 | 0.44-0.54 | 0.32-0.42 | 0.50-1.10 | 1.05-1.30 | 0.12-0.18 | 0.07-0.11 | 0.15-0.24 |
+| retriever | 1.00-1.35 | 0.34-0.54 | 0.44-0.58 | 0.44-0.54 | 0.31-0.42 | 0.52-0.98 | 1.05-1.30 | 0.13-0.19 | 0.08-0.12 | 0.16-0.25 |
+| shepherd | 1.05-1.35 | 0.32-0.50 | 0.44-0.58 | 0.44-0.54 | 0.32-0.44 | 0.44-0.80 | 1.05-1.35 | 0.12-0.18 | 0.07-0.11 | 0.15-0.24 |
+| beagle | 1.00-1.35 | 0.36-0.54 | 0.46-0.60 | 0.42-0.52 | 0.32-0.44 | 0.48-0.96 | 1.05-1.35 | 0.13-0.19 | 0.08-0.12 | 0.16-0.25 |
+| bulldog | 1.05-1.35 | 0.65-0.95 | 0.55-0.75 | 0.28-0.42 | 0.22-0.34 | 1.15-2.15 | 1.00-1.30 | 0.20-0.30 | 0.13-0.20 | 0.26-0.40 |
+| dachshund | 1.65-2.20 | 0.45-0.70 | 0.58-0.78 | 0.25-0.38 | 0.32-0.46 | 0.38-0.75 | 1.20-1.55 | 0.18-0.30 | 0.11-0.19 | 0.24-0.38 |
 | raccoon | 1.15-1.60 | 0.55-0.80 | 0.60-0.82 | 0.22-0.38 | 0.24-0.36 | 0.80-1.15 | 0.90-1.15 | 0.15-0.24 | 0.09-0.16 | 0.18-0.30 |
 | opossum | 1.15-1.60 | 0.50-0.75 | 0.55-0.80 | 0.22-0.38 | 0.36-0.52 | 0.42-0.62 | 0.78-1.00 | 0.15-0.24 | 0.10-0.17 | 0.18-0.30 |
 | skunk | 1.15-1.60 | 0.55-0.80 | 0.60-0.85 | 0.18-0.34 | 0.26-0.38 | 0.62-0.90 | 0.82-1.05 | 0.16-0.26 | 0.10-0.18 | 0.18-0.30 |
-| fox | 1.05-1.40 | 0.32-0.48 | 0.40-0.54 | 0.44-0.58 | 0.32-0.44 | 0.45-0.62 | 1.05-1.30 | 0.10-0.16 | 0.055-0.09 | 0.09-0.15 |
+| fox | 1.05-1.40 | 0.32-0.48 | 0.40-0.56 | 0.44-0.58 | 0.32-0.44 | 0.45-0.95 | 1.05-1.30 | 0.10-0.16 | 0.055-0.09 | 0.09-0.22 |
 | deer | 0.95-1.25 | 0.26-0.38 | 0.40-0.52 | 0.52-0.62 | 0.28-0.40 | 0.32-0.48 | 1.20-1.50 | 0.08-0.13 | 0.04-0.065 | 0.06-0.10 |
+| fawn | 0.75-1.00 | 0.24-0.38 | 0.36-0.50 | 0.54-0.66 | 0.26-0.40 | 0.45-0.68 | 1.20-1.55 | 0.07-0.13 | 0.035-0.065 | 0.055-0.10 |
 | bear | 1.20-1.55 | 0.48-0.68 | 0.50-0.66 | 0.36-0.50 | 0.22-0.32 | 0.75-0.95 | 0.82-1.02 | 0.20-0.30 | 0.13-0.20 | 0.20-0.30 |
-| cow | 1.10-1.45 | 0.34-0.54 | 0.50-0.66 | 0.42-0.52 | 0.27-0.36 | 0.40-0.55 | 0.95-1.20 | 0.10-0.16 | 0.05-0.09 | 0.07-0.12 |
+| cow | 1.10-1.45 | 0.34-0.54 | 0.50-0.66 | 0.42-0.52 | 0.27-0.38 | 0.40-0.62 | 0.95-1.20 | 0.10-0.16 | 0.05-0.09 | 0.07-0.15 |
 | horse | 1.00-1.25 | 0.26-0.38 | 0.48-0.64 | 0.47-0.60 | 0.38-0.50 | 0.30-0.45 | 1.15-1.45 | 0.07-0.12 | 0.045-0.07 | 0.05-0.11 |
 | pig | 1.30-1.70 | 0.55-0.78 | 0.60-0.80 | 0.28-0.40 | 0.28-0.38 | 0.55-0.75 | 0.85-1.05 | 0.12-0.20 | 0.07-0.12 | 0.08-0.14 |
 | sheep | 1.00-1.30 | 0.40-0.58 | 0.50-0.68 | 0.38-0.48 | 0.26-0.36 | 0.38-0.55 | 1.00-1.25 | 0.09-0.15 | 0.05-0.09 | 0.07-0.12 |
@@ -161,9 +176,15 @@ With the right sizes the cats and dogs still read as thin and generic next to pu
 
 **How far ours goes (the cat, the pilot on `pets-stylise`).** Overall length and height stay real, so the cat still fits beside a person or a chair. The head is 1.18 times real (the kitten's 1.32), within the head range. The ears are about 1.4 times real, in the coat's colour with a smaller pink inside (two thirds of the front face, a separate plate 0.8 mm in front of it), as the references and the owner's two reference models have them. The eyes are about 1.6 times the first build's (eye 0.24 to 0.38; the kitten's 0.30 to 0.46), still round with a black pupil: at 256 px that reads better than eyes set in sockets or looking straight ahead, which were tried and dropped (blender-assets, "Matching the references"). The legs are about 15 % thicker at the top and 30 % at the ankle, and the paw block is about 1.3 times wider and longer. The tail is a quarter thicker. The tabby is white at the bib, belly, muzzle and socks, with two or three broad saddle stripes on the top of the back. The legs and paws go past the real spread, so the cat row's `leg_top`, `leg_low` and `paw` are widened (to 0.26, 0.16 and 0.31) in the table above and in `animal_proportions.RANGES`. This is a deliberate stylisation, recorded here; it is not a correction of the real numbers in "Per species". Nothing else in the cat row moves. The dogs follow once the cat is agreed.
 
+**The planes rebuild (2026-12-21, all the cats and dogs).** The same direction taken further, on a kit of its own (`art/scripts/pet_shapes.py`); it replaces the cat pilot's numbers above. Every section is an octagon with a flat top, sides and underside, so the facets are a few planes that follow the form. The skull and muzzle are one part and the neck another, and the step from a wide brow to a narrow muzzle makes a plane that looks forward and out, which the eyes lie on. A coat gives each plane a colour, so a marking ends on an edge. What is pushed past the real animal, deliberately: the heads (a cat's as wide as its body, 1.5 times as wide as it is long from the ears forward; the kitten's larger still; the dogs' about 1.15 times real and broad at the brow), the ears, the eyes, the paws, the shepherd's falling croup, the husky's curled brush and the bulldog's lips. So the cat row's `head`, `head_w` and `carry` and every dog row's `head_w` have a higher top in the table above. The trunks and legs stay inside the real spread and the back heights are the real ones.
+
+**The finer version, and the cow and the fox (2026-12-21).** The owner compared the planes at about 1,000 triangles with the same drawings at about 2,000 to 2,400 and chose the finer one as the style for all the animals. The extra triangles go only where they show: the trunk's bevels and sides broken in two with the shoulder and the haunch standing out and the flank tucked in (`pet_shapes.fine_points`, `_muscles`), rounder legs, a mouth (lip pads and a chin on a cat, a lower jaw under a dark line on a dog), toes or a split hoof. The cats carry four tail shapes (curl, straight, question, sweep) and move them. The fox is the dogs' drawing with fine legs, a narrow muzzle, tall black-tipped ears and a brush; the cow has its own, with a muzzle wider than its bridge, and Holstein blotches that step from plane to plane. Their `head_w` and `paw` (the fox's `depth` and the cow's `head` a little) have a higher top in the table above.
+
+**The horse, the sheep, the pig and the goat (2026-12-21, `species_farm.py`).** On the same kit, all inside the real spread of the table above. The horse is a bay with black points and a blaze, withers, a dip in the back, a round croup and a belly that rises to the flank, a deep neck in one skin with the trunk, one crest of mane with an uneven edge and single round hooves. The sheep's fleece is the trunk's own surface with every other point pushed out 11 % of the half width (`_woolly`): separate lumps were tried twice and read as cobbles laid on its back. The pig has an arched back, no neck to speak of and a curl of a tail; the goat sharp withers, hip bones, a sloping rump and an upright tail. Their heads (`farm_heads.py`) follow photographs looked at, not traced: the horse a straight bony face tipped about 50 degrees, a jowl twice as deep as the muzzle with its edge showing against the neck, the widest point at the eyes, a forelock, a dark muzzle that widens at the nostrils and a separate lower lip; the pig a steep forehead that breaks into a short level snout, jowls wider than the skull, a darker disc of a snout, a mouth line that turns up and big cupped ears held up and out; the goat a narrow triangle of a face, two white stripes from the horns past the eyes to a white muzzle, slanted nostrils over a split lip, leaf ears out to the sides, horns that rise together and part, and a beard. Eyes and ears are a little larger than real. The sheep and the goat have yellow eyes with a level, slotted pupil.
+
 ## Recognisable features (kept, faked, dropped)
 
-- **Cat**: round head with a short muzzle, two upright triangular ears set wide (kept); eyes large and forward (kept); whisker pads (faked: a lighter muzzle); a long tail carried up with a curve (kept); the arched, tucked back and the rounded rump (kept: the body sections rise at the hips); toe splits (dropped; the paw is a flat oval).
+- **Cat**: round head with a short muzzle, two upright triangular ears set wide (kept); eyes large and forward (kept); whisker pads (faked: a lighter muzzle); a long tail carried up with a curve (kept); the arched, tucked back and the rounded rump (kept: the body sections rise at the hips); toe splits (kept since the finer version: three toes to a paw).
 - **Collie / farm dog**: long narrow head with a stop and a muzzle as long as the skull, half-folded ears, a ruff at the neck (the farm dog of #275, already there), a deep chest with a tucked waist, a tail with a hook (kept); feathered legs (faked with a colour).
 - **Husky**: wolf-like head with a blunt, full muzzle and a pale mask, erect triangular ears set close, a thick coat that makes the body look broad and the neck full, a tail carried in a sickle curve over the back (kept); the face mask in white (kept as a coat colour); eyes ice-blue or brown (a variant, below).
 - **Golden retriever** (#125): a broad skull and a strong muzzle, drop ears hanging beside the cheeks, a golden coat with lighter feathering under the tail, a straight tail carried level or low (kept); the feathering on the legs and chest (faked with the tail's underside only).
@@ -178,7 +199,7 @@ With the right sizes the cats and dogs still read as thin and generic next to pu
 - **Red fox** (#125): orange with a white chest and cheeks, black stockings, tall pointed ears with black tips, a long bushy tail with a white tip (kept).
 - **White-tailed deer** (#125): a slim barrel on long thin legs, a long neck carrying a small head high, large ears held out, a tail white underneath; the buck with antlers (a main beam and tines), the fawn spotted (kept); the pale throat patch (kept as the cream jaw).
 - **Black bear** (#125): heavy, a level back (no hump: that is the grizzly), a big head carried low with a tan muzzle, small round ears, thick legs, a very short tail (kept); the plantigrade foot (kept: the hind heel low behind the shin, a long foot forward; the front foot is the wide last leg ring).
-- **Cow**: a deep barrel, a broad head carried level and tipped down with a wide muzzle, the knee halfway down the leg, a hoof (the bottom of the leg flared and dark), an udder, two horns and the Holstein patches (kept); the cloven split of the hoof (dropped).
+- **Cow**: a deep barrel, a broad head carried level and tipped down with a wide muzzle, the knee halfway down the leg, a hoof (the bottom of the leg flared and dark), an udder, two horns and the Holstein patches (kept); the cloven split of the hoof (kept since 2026-12-21: two claws).
 - **Horse**: a long arched neck, a long head tipped 45 degrees, a body as deep as the legs are long, a mane and a full tail, tall ears (kept); the hoof is round and dark (kept as the dark flared foot).
 - **Pig**: a long barrel as deep as it is wide, short legs, a big wedge head with jowls ending in a flat snout, floppy ears over the eyes, a curly tail (kept); the cloven hoof (dropped).
 - **Sheep**: a woolly barrel wider than the legs are apart, thin dark legs, a narrow dark face with ears out to the sides, a tuft on the crown (kept); the fleece's texture (dropped).
@@ -193,7 +214,7 @@ A variant is a recolour (the paint system, `tools/paints.py`), not a second mode
 | Model | Coats (paints) |
 | --- | --- |
 | `GN_CatTabby_faceted_01` | orange tabby (default), grey tabby, orange, black, grey (declared in `catalog.PAINTS`, issue #125). Tuxedo, calico and Siamese put their colours on other faces, so they are models of their own (variants of the tabby), as is the kitten |
-| `GN_DogCollie_faceted_01` | black and tan (default), brown and white, blue merle, yellow, brindle (the farm dog's coats, already in `DOG_SKINS`) |
+| `GN_DogCollie_faceted_01` | black and tan with a white collar, chest, paws and tail tip (default), brown and white, blue merle, yellow, brindle (the farm dog's coats, already in `DOG_SKINS`) |
 | `GN_DogHusky_faceted_01` | grey and white (default), black and white, red and white, all white; eyes blue or brown |
 
 The kitten (`GN_CatKitten_faceted_01`, issue #125) is a 10-12 week kitten: 0.15 m to the back (estimated from photographs and growth charts: 0.13-0.18 m at that age), its head 1.15 times the adult's (37 % of the trunk; a kitten's head is larger for its body than a cat's, estimated 35-45 %) and its eyes about 1.44 times the adult's; it is checked against the adult cat's ranges, which it passes, but a head above 40 % of the trunk would need a kitten row of its own in `animal_proportions.RANGES`. The other dogs (retriever, shepherd, beagle, bulldog, dachshund, stray; issue #125) are models of their own, not paints: their shapes differ. They are built on the farm dog's builder by `species_farm_dog.make_breed` (the collie's sections moved and scaled, the rig scaled to the breed's height); the old `make_dog` failed nearly every ratio (a retriever 0.58 wide for its height and 0.35 to the elbow, a dachshund 2.5 times as long as tall) and was removed.
@@ -219,7 +240,7 @@ For every rebuilt animal, in Blender with `look` (mode `angles`) and again in th
 
 ## Budget and markers
 
-The faceted animals are 500-1500 triangles (`docs/from-game/asset-list.md` class table); the rebuild may add up to about 30 % for the head, chest and paws. The husky is the exception: it moved from the simple dog builder (660 triangles) to the farm dog's builder (1048 triangles, the same as the collie), for the shoulders, haunches, ruff, lips and eye highlights that make a dog read as a dog. No hinge, slide, light or sound markers: the animals are rigged (`quadruped_rig.py`), not marked.
+The cats, the dogs, the fox, the cow, the horse, the sheep, the pig and the goat are about 1,670-2,700 triangles since 2026-12-21 (`pet_shapes.FINE`); the other faceted animals are 500-1500 triangles (`docs/from-game/asset-list.md` class table); the rebuild may add up to about 30 % for the head, chest and paws. No hinge, slide, light or sound markers: the animals are rigged (`quadruped_rig.py`), not marked.
 
 ## Verdicts
 
