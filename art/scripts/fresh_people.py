@@ -422,8 +422,9 @@ def plain_foot(body, side, sgn, colour):
     def bones(p, _i=0):
         return blend(-p.y, [(.085, f"foot_{side}"), (.135, f"ball_{side}")])
 
-    sections = [(.078, .030, .058), (.030, .038, .104), (-.070, .050, .062), (-.120, .052, .042), (-.165, .030, .022)]
-    rings = [[Vector((sgn * .092 + x, y, z)) for x, z in ((-w, 0), (-w * .8, h * .7), (0, h), (w * .8, h * .7), (w, 0))] for y, w, h in sections]
+    # y, half width, height, how far the sole is off the floor there: rounded at the heel and the toe, so that rolling over them does not dig in
+    sections = [(.078, .030, .058, .007), (.030, .038, .104, 0), (-.070, .050, .062, 0), (-.120, .052, .042, .005), (-.165, .030, .022, .008)]
+    rings = [[Vector((sgn * .092 + x, y, z)) for x, z in ((-w, low), (-w * .8, h * .7), (0, h), (w * .8, h * .7), (w, low))] for y, w, h, low in sections]
     body.s.loft(rings, colour, bones)
 
 
@@ -441,7 +442,6 @@ def key_clip(rig, name, pose, frames):
     bpy.ops.object.mode_set(mode="POSE")
     gp_clips.reset(rig)
     gp_clips.REST_LOW = gp_clips.lowest_foot(rig)
-    frames = gp_clips.frames_of(rig, name, frames)
     action = bpy.data.actions.new(f"{rig.name}:{name}")
     rig.animation_data_create()
     rig.animation_data.action = action
@@ -455,7 +455,7 @@ def key_clip(rig, name, pose, frames):
     gp_clips.straighten(action)
     gp_clips.reset(rig)
     bpy.ops.object.mode_set(mode="OBJECT")
-    common.stash_clip(rig, action, name, fps=gp_clips.fps_of(name))
+    common.stash_clip(rig, action, name, fps=gp_clips.FPS)
 
 
 def assemble(key, coll):
@@ -466,6 +466,7 @@ def assemble(key, coll):
     make(body)
     body.s.grow_head(head_size)
     humanoid_rig.add_eyes(rig, grown_eyes(body.eyes, head_size))
+    humanoid_rig.add_hand_slots(rig)
     mesh = body.s.make(pid, coll)
     quadruped_rig.bind(mesh, rig)
     top = max(v.co.z for v in mesh.data.vertices)
