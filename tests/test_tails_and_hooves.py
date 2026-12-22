@@ -4,6 +4,7 @@ import unittest
 from tests.test_paw_slide import Skin, _boxes_meet, _crossed, path_of
 
 FARM = ("Sheep", "Cow", "Horse", "Pig", "Goat")
+WILD = ("DeerBuck", "DeerDoe", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")
 CATS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo")
 DOGS = ("DogBeagle", "DogBulldog", "DogCollie", "DogDachshund", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Fox")
 
@@ -34,14 +35,14 @@ def tail_through_a_leg(name):
 
 class Tails(unittest.TestCase):
     def test_no_tail_passes_through_a_hind_leg(self):
-        for name in (*FARM, *CATS, *DOGS):
+        for name in (*FARM, *CATS, *DOGS, *WILD):
             with self.subTest(name):
                 self.assertEqual({}, tail_through_a_leg(name))
 
 
 class Hooves(unittest.TestCase):
     def test_no_foot_sinks_more_than_2_mm(self):
-        for name in (*FARM, *CATS, *DOGS):
+        for name in (*FARM, *CATS, *DOGS, *WILD):
             skin = Skin(path_of(name))
             feet = [i for i, v in enumerate(skin.vertices) if "Foot_" in skin.bone_of(v)]
             for clip in skin.model.clips:

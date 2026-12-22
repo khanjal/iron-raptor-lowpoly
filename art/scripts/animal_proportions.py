@@ -49,6 +49,8 @@ RANGES = {
                 "carry": (1.05, 1.30), "leg_top": (0.10, 0.16), "leg_low": (0.055, 0.09), "paw": (0.09, 0.22)},
     "deer": {"LH": (0.95, 1.25), "width": (0.26, 0.38), "depth": (0.40, 0.52), "elbow": (0.52, 0.62), "head": (0.28, 0.40), "head_w": (0.32, 0.48),
                  "carry": (1.20, 1.50), "leg_top": (0.08, 0.13), "leg_low": (0.04, 0.065), "paw": (0.06, 0.10)},
+    "fawn": {"LH": (0.75, 1.00), "width": (0.24, 0.38), "depth": (0.36, 0.50), "elbow": (0.54, 0.66), "head": (0.26, 0.40), "head_w": (0.45, 0.68),
+                 "carry": (1.20, 1.55), "leg_top": (0.07, 0.13), "leg_low": (0.035, 0.065), "paw": (0.055, 0.10)},
     "bear": {"LH": (1.20, 1.55), "width": (0.48, 0.68), "depth": (0.50, 0.66), "elbow": (0.36, 0.50), "head": (0.22, 0.32), "head_w": (0.75, 0.95),
                  "carry": (0.82, 1.02), "leg_top": (0.20, 0.30), "leg_low": (0.13, 0.20), "paw": (0.20, 0.30)},
     # the farm animals
@@ -66,8 +68,8 @@ RANGES = {
 # the species keys of species.SPECIES that each range row applies to
 KEYS = {**dict.fromkeys(("cat_tabby", "cat_black", "cat_orange", "cat_tuxedo", "cat_calico", "cat_siamese", "cat_grey", "cat_kitten"), "cat"), "dog_collie": "collie", **{f"dog_collie_{c}": "collie" for c in ("brown_white", "grey_merle", "yellow", "brindle")}, "dog_husky": "husky", "dog_retriever": "retriever", "dog_shepherd": "shepherd", "dog_beagle": "beagle", "dog_bulldog": "bulldog",
         "dog_dachshund": "dachshund", "dog_stray": "collie", "raccoon": "raccoon", "opossum": "opossum", "skunk": "skunk", "fox": "fox",
-        **dict.fromkeys(("deer_doe", "deer_buck", "deer_fawn"), "deer"), "bear": "bear", "cow": "cow", "horse": "horse", "pig": "pig", "sheep": "sheep", "goat": "goat"}
-ENFORCED = {"cat", "collie", "husky", "retriever", "shepherd", "beagle", "bulldog", "dachshund", "raccoon", "opossum", "skunk", "fox", "deer", "bear", "cow", "horse", "pig", "sheep", "goat"}          # every four-legged species is rebuilt to the brief: a miss fails the audit
+        **dict.fromkeys(("deer_doe", "deer_buck"), "deer"), "deer_fawn": "fawn", "bear": "bear", "cow": "cow", "horse": "horse", "pig": "pig", "sheep": "sheep", "goat": "goat"}
+ENFORCED = {"cat", "collie", "husky", "retriever", "shepherd", "beagle", "bulldog", "dachshund", "raccoon", "opossum", "skunk", "fox", "deer", "fawn", "bear", "cow", "horse", "pig", "sheep", "goat"}          # every four-legged species is rebuilt to the brief: a miss fails the audit
 
 
 def measure(sp):
@@ -106,7 +108,7 @@ def check(row, sp):
 SHAPE_NAMES = ("tuck", "front_in", "hind_in", "stifle", "hock", "root")       # the measures; every limit is a minimum but the root's, a maximum
 SHAPE_DEFAULT = dict(zip(SHAPE_NAMES, (0.0, 0.10, 0.10, 0.03, 0.06, 0.08)))
 SHAPE = {**{row: {**SHAPE_DEFAULT, "tuck": 0.08} for row in ("cat", "collie", "husky", "retriever", "shepherd", "beagle", "bulldog", "dachshund")},
-         **{row: {**SHAPE_DEFAULT, "tuck": 0.03} for row in ("horse", "cow", "fox", "deer")}}
+         **{row: {**SHAPE_DEFAULT, "tuck": 0.03} for row in ("horse", "cow", "fox", "deer", "fawn")}}
 
 
 def _bottom_at(body, y):

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
 import leg_weld
 
-ANIMALS = ("Cow", "Horse", "Sheep", "Pig", "Goat")
+ANIMALS = ("Cow", "Horse", "Sheep", "Pig", "Goat", "DeerDoe", "DeerBuck", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")
 
 
 def shells(points, triangles):
@@ -33,7 +33,7 @@ def shells(points, triangles):
 
 
 def skin(name):
-    """The shell of an animal that reaches furthest down from its highest point: the trunk with whatever is joined to it."""
+    """The largest shell of an animal: the trunk with whatever is joined to it."""
     doc, binary = glbrig.read(ROOT / "site" / "models" / f"GN_{name}_faceted_01.glb")
     triangles = []
     for primitive in doc["meshes"][0]["primitives"]:
@@ -41,7 +41,7 @@ def skin(name):
         corners = [places[i[0]] for i in glbrig.accessor(doc, binary, primitive["indices"])]
         triangles += zip(corners[::3], corners[1::3], corners[2::3])
     triangles = [t for t in triangles if len(set(t)) == 3]
-    return max(shells({p for t in triangles for p in t}, triangles), key=lambda g: max(p[1] for t in g for p in t) - min(p[1] for t in g for p in t))
+    return max(shells({p for t in triangles for p in t}, triangles), key=len)
 
 
 class LegWeldTest(unittest.TestCase):

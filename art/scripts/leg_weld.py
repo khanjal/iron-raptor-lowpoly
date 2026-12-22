@@ -26,6 +26,15 @@ PLANES = {1: (TOP, SIDE), -1: (11 - LOW, 11 - SIDE)}          # the two planes (
 RIM = ((1, TOP), (2, TOP), (2, SIDE), (2, LOW), (1, LOW), (0, LOW), (0, SIDE), (0, TOP))        # ORDER as (section after `at`, point)
 
 
+_PULL = {"front": (0.1, 0.15, 0.35, 0.45, 0.45, 0.4, 0.3, 0.1), "hind": (0.2, 0.45, 0.5, 0.5, 0.5, 0.55, 0.4, 0.15)}
+
+
+def spec(front, hind, swell=1.0):
+    """A drawing's "weld" from, for each pair of legs, (the trunk section the opening starts at, the rings under it, the profile ring used after them)."""
+    return {kind: {"at": at, "start": start, "rings": rings, "pull": _PULL[kind], "blend": (0.85, 1.0), "swell": swell}
+            for kind, (at, rings, start) in (("front", front), ("hind", hind))}
+
+
 def openings(weld):
     """The (stretch, plane) pairs of the trunk that are left open."""
     return {(w["at"] + k, plane) for w in weld.values() for k in (0, 1) for side in PLANES.values() for plane in side}

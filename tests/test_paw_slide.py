@@ -22,14 +22,13 @@ GAITS = {
     "Trot": ({"HindFoot_L": 0.0, "FrontFoot_R": 0.0, "HindFoot_R": 0.5, "FrontFoot_L": 0.5}, {"Front": 0.46, "Hind": 0.46}),
     "Run": ({"HindFoot_L": 0.0, "HindFoot_R": 0.08, "FrontFoot_L": 0.40, "FrontFoot_R": 0.48}, {"Front": 0.20, "Hind": 0.22}),
 }
-LARGE = ("DogCollie", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Sheep", "Cow", "Horse", "Pig", "Goat")
-SMALL = ("DogBeagle", "DogBulldog", "DogDachshund", "Fox")
+LARGE = ("DogCollie", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Sheep", "Cow", "Horse", "Pig", "Goat", "DeerBuck", "DeerDoe", "DeerFawn", "Bear")
+SMALL = ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Raccoon", "Opossum", "Skunk")
 CATS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo")
-OTHERS = ("DeerBuck", "DeerDoe", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")
 HELD = {**{n: 1.0 for n in LARGE}, **{n: 0.5 for n in SMALL}, **{n: 0.2 for n in CATS}}     # cm a planted paw may drift in X or Z
 BELOW = {**HELD, **{n: 0.1 for n in CATS}}                          # and dip under the floor
 CLEAR = {"Front": 6.0, "Hind": 2.0}                                 # per cent of the leg's length a swinging paw rises clear of the floor, at least
-EVERY = (*LARGE, *SMALL, *CATS, *OTHERS)
+EVERY = (*LARGE, *SMALL, *CATS)
 
 
 def path_of(animal):
@@ -262,4 +261,4 @@ def report(names):
 
 
 if __name__ == "__main__":
-    report(sys.argv[1:] or [n for n in (*LARGE, *SMALL, *CATS, *OTHERS) if path_of(n).exists()])
+    report(sys.argv[1:] or [n for n in EVERY if path_of(n).exists()])

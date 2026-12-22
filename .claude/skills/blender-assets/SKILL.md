@@ -166,4 +166,6 @@ Reviews of this pipeline found, repeatedly: grime and decals floating or buried;
 
 Cutting markings into a surface and laying wing covers on a body (insects) left faults that passed the first tests (all in `tests/test_insect_markings.py` now): hairline cracks where a split point was put back from a face that was not quite flat, so it missed the neighbour's edge (every surface must stay closed, no sliver triangles); a body showing through a cover whose top was sampled along one diagonal only; cover fronts kicked up on the collar because it was part of the height they were laid on (build the cover before the part it tucks under); and a marking test with fixed limits that a small raised block, proud spots and moved spots all passed (scale limits to the model, compare mirrored places, and prove a new test on made-up bad cases).
 
+Spots cut into a trunk that has welded leg openings (the fawn) must stay clear of the openings: a cut that reaches one splits its rim and leaves the leg seam open (`tests/test_leg_weld.py` catches it).
+
 A later review found more: two covers that stop a hair short of the midline at their tips show the floor; a flat underside pokes through a top that dips between its edges; an ear-clipping step that assumed convex faces turned a moth's hind wing tops inside out (check that no underside is the topmost face).
