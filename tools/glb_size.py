@@ -51,7 +51,7 @@ def size(path, hidden=()):
 
 def hidden_nodes(entry):
     """The nodes of a manifest entry's options that are not shown first."""
-    return {c["node"] for g in entry.get("options", []) for c in g["choices"] if c["name"] != g["default"]}
+    return {n for g in entry.get("options", []) for c in g["choices"] if c["name"] != g["default"] for n in (c["node"], *c.get("with", ()))}
 
 
 def differs(a, b, axes=range(3)):

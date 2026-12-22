@@ -72891,6 +72891,202 @@
     }
    },
    "slots": {}
+  },
+  "SP_Earth_Day_01": {
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.306,
+      0.6562,
+      0.7241
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.8211,
+      -0.5131,
+      0.3334
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.8469,
+      -0.0592,
+      -0.5726
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      0.7104,
+      0.6397,
+      0.367
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Earth_Night_01": {
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.306,
+      0.6562,
+      0.7241
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.8211,
+      -0.5131,
+      0.3334
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.8469,
+      -0.0592,
+      -0.5726
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      0.7104,
+      0.6397,
+      0.367
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }
