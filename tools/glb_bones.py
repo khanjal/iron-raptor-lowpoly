@@ -31,9 +31,11 @@ def _renumber(gltf, blob, number):
     for index in seen:
         offset, stride, count, kind = _span(gltf, index)
         form = "<4" + SIZES[kind]
-        for k in range(count):
-            at = offset + k * (stride or struct.calcsize(form))
-            struct.pack_into(form, blob, at, *(number[j] for j in struct.unpack_from(form, blob, at)))
+        size = struct.calcsize(form)
+        if stride not in (None, size):
+            raise ValueError("joint numbers are interleaved with other data: not what Blender writes")
+        span = slice(offset, offset + count * size)
+        blob[span] = b"".join(struct.pack(form, *(number[j] for j in four)) for four in struct.iter_unpack(form, bytes(blob[span])))
 
 
 def move_to_end(path, names):
