@@ -18,13 +18,14 @@ import engines  # noqa: E402
 import props_lib  # noqa: E402
 import fresh_vehicles  # noqa: E402
 import fresh_sedans  # noqa: E402
+import fresh_wreck  # noqa: E402
 
 for _m in (common, props_lib, engines, fresh_vehicles, fresh_sedans):
     importlib.reload(_m)
 
 ROOT = _HERE.parents[1]
 OUT = ROOT / "out" / "fresh"
-MODELS = {**fresh_sedans.MODELS, **fresh_vehicles.MODELS}
+MODELS = {**fresh_sedans.MODELS, **fresh_vehicles.MODELS, **fresh_wreck.MODELS}
 
 
 def build(name):
