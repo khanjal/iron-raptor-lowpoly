@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
-from fresh_lib import Prop, block, chamfered, common, frame, lathe, prism, skin, sweep, tube
+from fresh_lib import Vector, Prop, block, chamfered, common, frame, lathe, prism, skin, sweep, tube
 
 WOOD = "wood_light"
 STEEL = "metal_galv"
@@ -241,13 +241,30 @@ def helmet_shell(p):
         (lining if inner else bm).faces.new(ring[::-1] if inner else ring)
 
 
+def helmet_stripe(p, half=0.012, proud=0.0027):
+    """A white band lying on the shell's middle ridge, facet by facet, from the top of the face opening over to the back rim."""
+    ridge = [(0, level) for level in (3, 4, 5)] + [(180, level) for level in (5, 4, 3, 2, 1, 0)]
+    mids = [Vector(helmet_point(a, level, False)) for a, level in ridge]
+    rings = []
+    for i, ((azimuth, level), mid) in enumerate(zip(ridge, mids)):
+        ahead = mids[min(i + 1, len(mids) - 1)] - mids[max(i - 1, 0)]
+        out = Vector((0, -ahead.z, ahead.y)).normalized()           # square to the ridge, away from the head
+        sides = []
+        for turn in (-22.5, 22.5):                                  # a point `half` to each side, on the facet there
+            other = Vector(helmet_point(azimuth + turn, level, False))
+            sides.append(mid.lerp(other, half / abs(other.x)))
+        across = sorted(sides + [mid], key=lambda q: q.x)
+        ring = [q + out * proud for q in across] + [q - out * 0.001 for q in reversed(across)]
+        rings.append([Vector((q.x, q.y, max(q.z, 0.0))) for q in ring])                    # nothing under the rim the helmet stands on
+    skin(p, WHITE, rings)
+
+
 @piece("FootballHelmet")
 def football_helmet():
     """A hollow football helmet sized to the people's heads: a round blue shell, a white crown stripe, ear holes and a bar face mask."""
     p = Prop("GS_FootballHelmet_01")
     helmet_shell(p)
-    crown = [helmet_point(0, level, False) for level in (3, 4, 5)] + [helmet_point(180, level, False) for level in (5, 4, 3, 2)]
-    sweep(p, WHITE, [(x, y * 1.03, z + 0.004) for x, y, z in crown], 0.0085, n=4)     # along the shell's own middle ridge, just proud of it
+    helmet_stripe(p)
     for side in (-1, 1):
         lathe(p, BLACK, [(side * 0.135, 0.028), (side * 0.148, 0.024)], centre=(0.01, 0.09), axis="x", n=10)
         lathe(p, STEEL, [(side * 0.148, 0.008), (side * 0.156, 0.006)], centre=(0.01, 0.09), axis="x", n=6)
@@ -277,21 +294,58 @@ def hockey_stick():
     return p
 
 
-def deck_ring(y, half, z):
-    return [(u, y, z + v) for u, v in ((-half, 0.004), (-half * 0.6, -0.006), (half * 0.6, -0.006), (half, 0.004), (half, 0.011),
-                                       (half * 0.6, 0.003), (-half * 0.6, 0.003), (-half, 0.011))]
+DECK_HALF, DECK_END = 0.113, 0.376
+ROUND_FROM = DECK_END - DECK_HALF                                   # where the half circle of the nose and tail starts
+KICK_FROM = 0.255
+
+
+def deck_stations():
+    """(y, half width) from tail to nose: straight sides between two half circles, with a station where each kick starts."""
+    end = [(ROUND_FROM + DECK_HALF * sin(radians(a)), DECK_HALF * cos(radians(a))) for a in (0, 18, 34, 48, 60, 70, 77, 82)]
+    nose = [(KICK_FROM, DECK_HALF)] + end                     # the concave is gone by y = 0.34
+    return [(-y, half) for y, half in reversed(nose)] + nose
+
+
+def deck_z(y):
+    """The height of the deck's middle: flat between the trucks, then kicked up to the nose and the tail."""
+    return 0.072 + 0.3 * max(0.0, abs(y) - KICK_FROM)
+
+
+def deck_half(y, stations):
+    for (y0, h0), (y1, h1) in zip(stations, stations[1:]):
+        if y0 <= y <= y1:
+            return h0 + (h1 - h0) * (y - y0) / (y1 - y0)
+    return 0.0
+
+
+def deck_cup(y):
+    """How far the edges stand above the middle: the concave of the deck, flattening out before the tips."""
+    return 0.008 * min(1.0, max(0.0, (0.34 - abs(y)) / (0.34 - KICK_FROM)))
+
+
+def deck_ring(y, half):
+    z, cup = deck_z(y), deck_cup(y)
+    return [(u, y, z + v) for u, v in ((-half, cup - 0.006), (-half * 0.6, -0.006), (half * 0.6, -0.006), (half, cup - 0.006), (half, cup + 0.003),
+                                       (half * 0.6, 0.003), (-half * 0.6, 0.003), (-half, cup + 0.003))]
+
+
+def tape_ring(y, half, margin=0.005):
+    """A skin of grip tape on the deck's top at y, `margin` inside its edge."""
+    edge, z = half - margin, deck_z(y)
+    lift = 0.003 + deck_cup(y) * (edge - half * 0.6) / (half * 0.4)
+    top = [(-edge, lift), (-half * 0.6, 0.003), (half * 0.6, 0.003), (edge, lift)]
+    return [(u, y, z + v - 0.001) for u, v in top] + [(u, y, z + v + 0.0012) for u, v in reversed(top)]
 
 
 @piece("Skateboard")
 def skateboard():
-    """A popsicle deck with rounded, kicked-up nose and tail and a concave middle, black grip tape, bright trucks and turning wheels."""
+    """A popsicle deck with half-round, kicked-up nose and tail and a concave middle, black grip tape, bright trucks and turning wheels."""
     p = Prop("GS_Skateboard_01")
-    outline = [(-0.376, 0.048, 0.108), (-0.35, 0.095, 0.1), (-0.29, 0.113, 0.074), (-0.22, 0.113, 0.072), (0.22, 0.113, 0.072),
-               (0.29, 0.113, 0.074), (0.35, 0.095, 0.1), (0.376, 0.048, 0.108)]
-    skin(p, RED, [deck_ring(y, half, z) for y, half, z in outline])
-    top = [(y * 0.94, half * 0.88, z) for y, half, z in outline]
-    skin(p, BLACK, [[(u, y, z + v) for u, v in ((-h, 0.0095), (-h * 0.6, 0.0025), (h * 0.6, 0.0025), (h, 0.0095), (h, 0.0125),
-                                                (h * 0.6, 0.0055), (-h * 0.6, 0.0055), (-h, 0.0125))] for y, h, z in top])
+    stations = deck_stations()
+    skin(p, RED, [deck_ring(y, half) for y, half in stations])
+    tip = DECK_END - 0.006
+    ys = [-tip] + [y for y, _ in stations if abs(y) < tip] + [tip]
+    skin(p, BLACK, [tape_ring(y, deck_half(y, stations)) for y in ys])
     for y, name in ((-0.23, "WheelsFront"), (0.23, "WheelsRear")):
         block(p, STEEL, (-0.028, y - 0.035, 0.056), (0.028, y + 0.035, 0.068), cut=0.006)
         sweep(p, STEEL, [(0, y, 0.062), (0, y, 0.03)], [0.016, 0.01], n=6)

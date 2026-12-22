@@ -19691,11 +19691,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 700,
+   "triangles": 752,
    "size": [
     0.312,
-    0.259,
-    0.336
+    0.252,
+    0.329
    ],
    "glb": "models/GS_FootballHelmet_01.glb",
    "thumb": "thumbs/GS_FootballHelmet_01.png",
@@ -19813,11 +19813,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 768,
+   "triangles": 1056,
    "size": [
     0.232,
-    0.12,
-    0.752
+    0.111,
+    0.75
    ],
    "glb": "models/GS_Skateboard_01.glb",
    "thumb": "thumbs/GS_Skateboard_01.png",

@@ -285,7 +285,7 @@ def _panel_strip(p, edge, first, pairs, count, across, R, c):
 
 @piece("Baseball")
 def baseball():
-    """The two dogbone panels, a thin seam sunk along their one curve and pairs of short red stitches slanting across it in a V."""
+    """The two dogbone panels, a thin raised seam along their one curve and pairs of short red stitches slanting across it in a V."""
     p = Prop("GS_Baseball_01")
     R = 0.037
     c = Vector((0, 0, R))
@@ -313,7 +313,7 @@ def baseball():
         nxt = inner[(i + 1) % count]
         for side in (1, -1):
             low = [beside(u, side * seam), beside(nxt, side * seam)]
-            _face(p, "label_white", [c + low[0] * R, c + low[1] * R, c + on_curve(nxt) * R * 0.972, c + on_curve(u) * R * 0.972], c)
+            _face(p, "label_white", [c + low[0] * R, c + low[1] * R, c + on_curve(nxt) * R * 1.022, c + on_curve(u) * R * 1.022], c)
             _sphere_face(p, "cloth_red" if i % 2 == 0 else "label_white", [low[0], low[1], outer[side][(i + 1) % count], outer[side][i]], R, c)
     across = 6
     north = 1 if beside(length / 4, 0.1).z > on_curve(length / 4).z else -1     # at the top of the curve
