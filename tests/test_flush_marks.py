@@ -134,8 +134,8 @@ def _turned(q, v):
     return (v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx)
 
 
-def triangles(path):
-    """[(swatch, three points)] of a GLB, each node in its place."""
+def triangles(path, without=()):
+    """[(swatch, three points)] of a GLB, each node in its place; the nodes named in `without` are left out."""
     raw = path.read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
     doc, blob = json.loads(raw[20:20 + length]), raw[20 + length + 8:]
@@ -145,7 +145,7 @@ def triangles(path):
     def walk(i, chain):
         node = nodes[i]
         chain = [node] + chain
-        for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
+        for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node and node.get("name") not in without else []:
             pos = paints.read_column(doc, blob, path, prim["attributes"]["POSITION"])
             uv = paints.read_column(doc, blob, path, prim["attributes"]["TEXCOORD_0"])
             points = [tuple(pos[k * 3:k * 3 + 3]) for k in range(len(pos) // 3)]
@@ -229,6 +229,26 @@ def worst_mark(tris, swatch, real=None):
     others = [t for s, t in tris if s != swatch]
     found = [stands_off(patch, others) for patch in patches(mine) if not (real and real(patch))]
     return max(found) if found else None
+
+
+# the appliances' stickers and labels (a thin patch of these colours is a mark; a thick one is a part)
+STICKERS = (("GI_FuseBox_01", "cloth_red"), ("GH_Jukebox_01", "paint_yellow"))
+SHEET = 0.006
+
+
+class FlushStickers(unittest.TestCase):
+    def test_stickers_and_labels_lie_on_their_surface(self):
+        names = [name for name, _ in paints.palette_entries()]
+        for model, colour in STICKERS:
+            tris = triangles(MODELS / f"{model}.glb")
+            with self.subTest(model=model):
+                off = worst_mark(tris, names.index(colour), lambda patch: thinnest(patch) > SHEET)
+                self.assertLessEqual(off or 0.0, LIMIT, "a sticker floats off the surface")
+
+
+def thinnest(patch):
+    """The shortest side of the box round a patch."""
+    return min(max(p[i] for tri in patch for p in tri) - min(p[i] for tri in patch for p in tri) for i in range(3))
 
 
 class FlushMarks(unittest.TestCase):

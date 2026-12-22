@@ -89,7 +89,7 @@ def thruster_nozzle():
     p = made("SH_ThrusterNozzle_01", (-0.3, -0.3, 0, 0.3, 0.3, 0.54))
     p.cyl(METAL, (0, 0, 0.035), 0.24, 0.07, n=10)
     for k in range(8):
-        x, y = polar(0.2, k * 45)
+        x, y = polar(0.2, k * 45 + 22.5)                             # between the three struts
         p.cyl(DARK, (x, y, 0.08), 0.022, 0.03, n=5)
     p.cyl(GREY, (0, 0, 0.15), 0.12, 0.16, n=8)
     eng.bell(p, (0, 0, 0.22), 0.3, 0.32, axis="z", n=10, skin=GREY)
@@ -138,7 +138,7 @@ def comms_array():
     p.box(AMBER, (0, -0.27, 0.58), (0.04, 0.03, 0.04))
     for x, top in ((-0.12, 0.9), (0.1, 0.8)):
         chain(p, METAL, [(0, 0.02, 0.62), (x, 0.08, 0.68), (x, 0.08, top)], 0.018)
-    p.box(CYAN, (0, 0.02, 0.69), (0.05, 0.05, 0.03))
+    p.box(CYAN, (0, 0.02, 0.69), (0.054, 0.054, 0.03))
     return p
 
 

@@ -120,7 +120,7 @@ def cable_run(name="GV_ShipConduit_01"):
     p = made(name, (-0.65, -0.155, 0.0, 0.65, 0.22, 2.8))
     backplate(p, 1.3, 0.18, 2.8)
     for x, r, colour in ((-0.42, 0.14, METAL), (-0.08, 0.09, VIOLET), (0.34, 0.16, METAL)):
-        p.cyl(colour, (x, 0.0, 1.4), r, 2.8, n=8)
+        p.cyl(colour, (x, 0.0, 1.395), r, 2.79, n=8)        # just under the plate's top
         for z in (0.3, 0.9, 1.5, 2.1, 2.6):
             p.cyl(DARK, (x, 0.0, z), r * 1.14, 0.09, n=8)
     p.box(DARK, (0.34, -0.1, 1.25), (0.42, 0.16, 0.36))
@@ -308,7 +308,7 @@ def mess(name="GV_ShipMess_01"):
         p.cyl("porcelain", (sx * 0.4, 0.1, 0.77), 0.11, 0.02, n=8)
         p.box("food_orange" if sx < 0 else "meat_red", (sx * 0.4, 0.1, 0.795), (0.09, 0.07, 0.03))
     p.cyl("copper", (0.0, 0.14, 0.82), 0.05, 0.12, n=6)
-    p.box(METAL, (0, 0.32, 1.0), (0.1, 0.06, 0.5))
+    p.box(METAL, (0, 0.317, 1.0), (0.1, 0.06, 0.5))
     p.box(DARK, (0, 0.29, 1.2), (0.9, 0.12, 0.3))
     p.box(AMBER, (0, 0.2312, 1.2), (0.5, 0.004, 0.04))
     return fit_.done(p)

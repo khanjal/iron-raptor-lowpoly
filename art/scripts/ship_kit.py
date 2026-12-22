@@ -99,15 +99,30 @@ def cut(bm, cutters, operation="DIFFERENCE"):
     return bm
 
 
-def put(p, bm, colour, cutters=()):
-    """Add a solid to the prop, after cutting; colour is a swatch name or fn(centre, normal) -> name."""
+def pieces(f, gate):
+    """The face's corners as the polygons to build. Where a warped hull face is cut by a gate at x = +-gate, the cut edge bends within the gate's
+    side plane and triangles of the face fold into that plane, flickering against the gate: such a face is built as its triangles, without those."""
+    corners = [v.co.copy() for v in f.verts]
+    on = [abs(abs(c.x) - gate) < 1e-4 for c in corners] if gate else []
+    if sum(on) < 3:
+        return [corners]
+    from mathutils.geometry import tessellate_polygon          # here: the tests import this file with a stand-in mathutils
+    return [[corners[i] for i in tri] for tri in tessellate_polygon([corners]) if not all(on[i] for i in tri)]
+
+
+def put(p, bm, colour, cutters=(), gate=0.0):
+    """Add a solid to the prop, after cutting; colour is a swatch name or fn(centre, normal) -> name; gate is the half width of a gate that cut it."""
     if cutters:
         bm = cut(bm, cutters)
     bm.normal_update()
     for f in bm.faces:
         name = colour(f.calc_center_median(), f.normal) if callable(colour) else colour
         dst = p._bm(name)
-        dst.faces.new([dst.verts.new(v.co) for v in f.verts])
+        for corners in pieces(f, gate):
+            new = dst.faces.new([dst.verts.new(c) for c in corners])
+            new.normal_update()
+            if new.normal.dot(f.normal) < 0:
+                new.normal_flip()
     bm.free()
 
 
@@ -460,7 +475,7 @@ def hull_with_door(p, entry, hulls, room, colours, gate_depth, reach, margin=0.2
     cutters = [room[0], *(c for c, _ in extra), *entry.cutters(reach)]
     gate = entry.gate(gate_depth, margin)
     for bm, outside in hulls:
-        put(p, bm, lined(inside, wall, floor, ceiling, outside), cutters + [gate.copy()])
+        put(p, bm, lined(inside, wall, floor, ceiling, outside), cutters + [gate.copy()], entry.width / 2 + margin)
     put(p, gate, lined(inside, wall, floor, ceiling, frame), cutters)
 
 

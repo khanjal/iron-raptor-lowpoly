@@ -1,0 +1,76 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_ArcadeUpright_04",
+ "space": "blender",
+ "parts": {
+  "Trackball": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.04,
+    -0.3,
+    0.9523
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Spinner": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    -0.2,
+    -0.3,
+    0.9533
+   ],
+   "limit": 360,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.0,
+    -0.308,
+    0.4
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  }
+ },
+ "emitters": {
+  "Light_Screen": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.352,
+    1.162
+   ],
+   "colour": "cool",
+   "range": 3,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Attract": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    -0.176,
+    0.996
+   ],
+   "event": "arcade",
+   "loop": true,
+   "loudness": 0.4,
+   "when": "on"
+  }
+ },
+ "traits": [
+  "noisy",
+  "power"
+ ]
+}

@@ -166,7 +166,7 @@ def egg():
         if c.z > 9.8:
             return TRIM
         return SHELL
-    put(p, round_solid(EGG, 20, 9.0, front), hull_colour, cutters + [gate_solid()])
+    put(p, round_solid(EGG, 20, 9.0, front), hull_colour, cutters + [gate_solid()], 1.65)
     gatehouse(p, TRIM, SHELL, KEEL, cutters)
     lathe(p, TRIM, [(0.09, 3.6), (0.19, 4.3)], n=20, cap=False, phase=9)
     lathe(p, LIT, [(0.08, 2.6), (0.18, 2.9)], n=20, phase=9)
