@@ -66,10 +66,24 @@ def export(name, build):
     return tris, size
 
 
+def _carried_steps(parts, meshes, spec, role, riders):
+    """The steps of its travel at which `role`, moved with the parts riding on it, goes through something."""
+    from tests import test_outdoor_doors as doors
+    from tests.test_street_joints import STEPS, crosses, low_x, prepared, surroundings
+    still = sorted((t for t in map(prepared, surroundings(meshes, spec, role, riders)) if t), key=low_x)
+    lows = [low_x(t) for t in still]
+    steps = []
+    for s in STEPS:
+        moved = parts[role] + [t for r in riders for t in doors.posed(parts[r], spec[r], s)]
+        if crosses(doors.posed(moved, spec[role], s), still, lows, spec[role]):
+            steps.append(s)
+    return steps
+
+
 def moving_faults(name, coupled):
     """Moving parts that go through something; coupled parts (rider on carrier) are moved together."""
     from tests import test_outdoor_doors as doors
-    from tests.test_street_joints import STEPS, crosses, crossings, low_x, prepared, riding, surroundings
+    from tests.test_street_joints import crossings, riding, surroundings
     doors.MODELS = OUT
     parts, body, spec = doors.load(name)
     meshes = {"": body, **parts}
@@ -80,13 +94,7 @@ def moving_faults(name, coupled):
             continue
         riders = [r for r, c in carried.items() if c == role]
         if riders:
-            still = sorted((t for t in map(prepared, surroundings(meshes, spec, role, riders)) if t), key=low_x)
-            lows = [low_x(t) for t in still]
-            steps = []
-            for s in STEPS:
-                moved = parts[role] + [t for r in riders for t in doors.posed(parts[r], spec[r], s)]
-                if crosses(doors.posed(moved, spec[role], s), still, lows, spec[role]):
-                    steps.append(s)
+            steps = _carried_steps(parts, meshes, spec, role, riders)
         else:
             steps = crossings(riding(meshes, spec, role, ()), surroundings(meshes, spec, role), spec[role])
         if steps:

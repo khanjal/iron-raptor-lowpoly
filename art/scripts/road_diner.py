@@ -137,7 +137,7 @@ def end_panel(p, at, towards, out, stretch=1.0, colour="barn_red"):
     finish = Vector(at) + Vector(out) * END
     run(p, [(tuple(start), towards, 1), (tuple(finish), towards, 1)], lambda g: profile, colour)
     middle = Vector(at) + Vector(out) * (END / 2)
-    edge = [(0.006, 0.0)] + [(d, z) for d, z in profile[1:-1]] + [(0.615, 0.0)]
+    edge = [(0.006, 0.0)] + list(profile[1:-1]) + [(0.615, 0.0)]
     lib.sweep(p, "siding_grey", [(middle.x + towards[0] * d, middle.y + towards[1] * d, z) for d, z in edge], 0.015, n=4)
 
 

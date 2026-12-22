@@ -441,11 +441,11 @@ def _six_front(m, p):
 
 # ===== the hood ===================================================================================================================
 def _hood_width(y):
-    return fv.interp([(a, b) for a, b in HOOD_W], y)
+    return fv.interp(list(HOOD_W), y)
 
 
 def _hood_top(y):
-    return fv.interp([(a, b) for a, b in HOOD_TOP], y)
+    return fv.interp(list(HOOD_TOP), y)
 
 
 def _hood_wall(p, s, ya, yb, z0=1.04):
@@ -692,7 +692,7 @@ def _glass_side(p, s, x, outline):
 def _window_side(p, s, x, outline, hole):
     """A black frame with its pane in a side wall: outline and hole in (y, z)."""
     slab_face(p, BLK, outline, lambda u, v: (s * x, u, v), (s, 0, 0), (-s * 0.026, 0, 0), [(None, hole)])
-    _glass_side(p, s, x - 0.01, [(y, z) for y, z in kit.inset(hole, -0.008)])
+    _glass_side(p, s, x - 0.01, kit.inset(hole, -0.008))
 
 
 def _truck_door(p, s, side):

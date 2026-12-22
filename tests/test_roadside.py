@@ -214,6 +214,18 @@ def sound_faults(tris, colours, wall=False):
     return out + ([f"flicker {len(flickering)}: {flickering[:3]}"] if flickering else [])
 
 
+def _carried_steps(parts, meshes, spec, role, riders):
+    """The steps of its travel at which `role`, moved with the parts riding on it, goes through something."""
+    still = sorted((t for t in map(prepared, surroundings(meshes, spec, role, riders)) if t), key=low_x)
+    lows = [low_x(t) for t in still]
+    steps = []
+    for s in STEPS:
+        moved = parts[role] + [t for r in riders for t in doors.posed(parts[r], spec[r], s)]
+        if crosses(doors.posed(moved, spec[role], s), still, lows, spec[role]):
+            steps.append(s)
+    return steps
+
+
 def hinge_faults(parts, body, spec, coupled=()):
     """The moving parts that go through something; a rider is moved with its carrier."""
     meshes = {"": body, **parts}
@@ -224,13 +236,7 @@ def hinge_faults(parts, body, spec, coupled=()):
             continue
         riders = [rider for rider, carrier in carried.items() if carrier == role]
         if riders:
-            still = sorted((t for t in map(prepared, surroundings(meshes, spec, role, riders)) if t), key=low_x)
-            lows = [low_x(t) for t in still]
-            steps = []
-            for s in STEPS:
-                moved = parts[role] + [t for r in riders for t in doors.posed(parts[r], spec[r], s)]
-                if crosses(doors.posed(moved, spec[role], s), still, lows, spec[role]):
-                    steps.append(s)
+            steps = _carried_steps(parts, meshes, spec, role, riders)
         else:
             steps = crossings(riding(meshes, spec, role, ()), surroundings(meshes, spec, role), spec[role])
         if steps:

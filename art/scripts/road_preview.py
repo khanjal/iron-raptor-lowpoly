@@ -19,10 +19,11 @@ ROOT = _HERE.parents[1]
 GLB = ROOT / "out" / "road" / "glb"
 SHEETS = ROOT / "out" / "road" / "sheets"
 
+FRONT_LEFT = "front-left"
 # view name: (azimuth from the front -Y towards -X, elevation), degrees
-VIEWS = {"front-left": (-35, 22), "front": (0, 3), "side": (90, 3), "back-right": (145, 22), "above": (0, 89), "open": (-35, 22)}
-ONE = ("front-left", "front", "side", "back-right", "above", "open")
-MANY = ("front-left", "front", "side", "open")
+VIEWS = {FRONT_LEFT: (-35, 22), "front": (0, 3), "side": (90, 3), "back-right": (145, 22), "above": (0, 89), "open": (-35, 22)}
+ONE = (FRONT_LEFT, "front", "side", "back-right", "above", "open")
+MANY = (FRONT_LEFT, "front", "side", "open")
 GLYPHS = {
     "A": "01110 10001 11111 10001 10001", "B": "11110 10001 11110 10001 11110", "C": "01111 10000 10000 10000 01111",
     "D": "11110 10001 10001 10001 11110", "E": "11111 10000 11110 10000 11111", "F": "11111 10000 11110 10000 10000",

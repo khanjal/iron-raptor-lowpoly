@@ -299,7 +299,7 @@ def _nose_section(y, w, top, fender):
     inner = [(0.34, top - 0.035), (w - 0.17, top - 0.08), (w - 0.065, top - 0.19), (w - 0.005, fender + 0.045),
              (1.11, max(low + 0.055, fender - 0.035)), (1.155, max(low + 0.025, fender - 0.11)), (1.155, low)]
     outer = [(-x, z) for x, z in half] + half[::-1]
-    back = [(x, z) for x, z in inner[::-1]] + [(-x, z) for x, z in inner]
+    back = inner[::-1] + [(-x, z) for x, z in inner]
     return [V((x, y, z)) for x, z in outer + back]
 
 
@@ -315,7 +315,7 @@ def _fuel_hood(p, c):
         box(p, rt.DARK, -0.455, 0.455, -3.648, -3.622, 0.86, 0.90)
         rt.faceted(p, [_nose_section(*station) for station in NOSE_STATIONS], lambda i, k: c.body)
         half = [(1.17, 0.885), (1.17, 1.06), (1.12, 1.15), (0.55, 1.22), (0.49, 1.42), (0.37, 1.53), (0.33, 1.575)]
-        nose = [(x, z) for x, z in half] + [(-x, z) for x, z in half[::-1]]
+        nose = half + [(-x, z) for x, z in half[::-1]]
         rt.front_prism(p, c.body, nose, -3.665, -3.625)
         _fuel_face(p)
         for s in (-1, 1):

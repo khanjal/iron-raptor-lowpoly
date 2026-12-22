@@ -613,7 +613,9 @@ def register_new():
         y = -0.14 + 0.047 * row
         for col in range(6):
             x = -0.13 + 0.048 * col + (0.012 if col > 2 else 0)
-            colour = RED if (col, row) == (5, 0) else "fabric_blue" if col > 3 else WHITE
+            colour = "fabric_blue" if col > 3 else WHITE
+            if (col, row) == (5, 0):
+                colour = RED
             key = [(y, bank(y, 0.002)), (y + 0.034, bank(y + 0.034, 0.002)), (y + 0.032, bank(y + 0.032, 0.017)),
                    (y + 0.004, bank(y + 0.004, 0.017))]
             kit.skin(p, [kit.ring("x", at, key) for at in (x - 0.017, x + 0.017)], colour)

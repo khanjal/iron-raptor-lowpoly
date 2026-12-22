@@ -189,7 +189,7 @@ def fuel_pump_modern():
     kit.block(p, WHITE, (-0.405, -0.05, 1.63), (0.405, 0.05, 1.98), r=0.01)
     for sign in (-1, 1):
         road.card(p, "shingle", road.rect(-0.28, 1.69, 0.18, 1.9), [(GRADES[k], road.rect(-0.25 + 0.14 * k, 1.72, -0.15 + 0.14 * k, 1.87))
-                                                             for k in range(3)], lambda u, v: (sign * u, -sign * 0.06, v),
+                                                             for k in range(3)], lambda u, v, sign=sign: (sign * u, -sign * 0.06, v),
                   (0, -sign, 0), (0, sign * 0.012, 0))
     for side in (0, 1):
         _modern_face(p, side)
@@ -200,7 +200,7 @@ def fuel_pump_modern():
     for sign in (-1, 1):
         road.card(p, "glow_white", road.rect(-0.43, 1.99, 0.43, 2.17), [("flannel", drop)] + [
             ("flannel", road.rect(x0, 2.065, x0 + 0.23, 2.095)) for x0 in (-0.36, 0.13)],
-            lambda u, v: (sign * u, -sign * 0.196, v), (0, -sign, 0), (0, sign * 0.01, 0))
+            lambda u, v, sign=sign: (sign * u, -sign * 0.196, v), (0, -sign, 0), (0, sign * 0.01, 0))
     p.emit("light", "Header", (0, -0.21, 2.08), color="#fff4d6", energy=2)
     return p
 
@@ -335,7 +335,7 @@ def _globe_print(p, z=1.805, y=0.099):
     for sign in (-1, 1):
         width = road.bold_width("98", 0.086)
         road.card(p, "cap_red", road.circle(0.0, z, 0.085, n=10), road.bold_marks("label_white", "98", -width / 2, z - 0.043, 0.086),
-                  lambda u, v: (sign * u, -sign * y, v), (0, -sign, 0), (0, sign * 0.012, 0))
+                  lambda u, v, sign=sign: (sign * u, -sign * y, v), (0, -sign, 0), (0, sign * 0.012, 0))
 
 
 # ---------------------------------------------------------------- slim single-sided pump
@@ -637,6 +637,13 @@ def _wreck_side(bm, corners, patches):
     return [(bm.faces.new([verts[i] for i in tri]), colours[top]) for tri, top in triangles]
 
 
+def _wreck_colour(x, z, k, band):
+    """Rust low down and on one shoulder, faded paint high on one side."""
+    if (z < 0.3 and (k + band) % 2) or (x > 0.12 and z > 1.25 and band == 2):
+        return RUST
+    return FADED if z > 1.3 and x < 0 else RED
+
+
 def _wreck_case(p):
     """The case of the 1950s pump, dented, faded and rusted, its lower front gaping."""
     outline = _dented(_case_outline(0.25, 0.09, 1.5, 0.03, 0.17))
@@ -653,12 +660,7 @@ def _wreck_case(p):
             if band == 2 and k in SIDE_EDGES:                          # the two flat sides, painted in patches
                 faces += _wreck_side(bm, corners, _side_patches(k == SIDE_EDGES[0]))
                 continue
-            colour = RED
-            if (z < 0.3 and (k + band) % 2) or (x > 0.12 and z > 1.25 and band == 2):
-                colour = RUST
-            elif z > 1.3 and x < 0:
-                colour = FADED
-            faces.append((bm.faces.new(corners), colour))
+            faces.append((bm.faces.new(corners), _wreck_colour(x, z, k, band)))
     front = kit.inset(outline, 0.04)
     points, triangles = kit._tiles(front, [(None, hole)] + _wreck_patches())
     colours = [RED, None] + [c for c, _ in _wreck_patches()]
