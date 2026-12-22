@@ -1,5 +1,5 @@
 """Containers and street furniture (art/scripts/fresh_drums.py, fresh_boxes.py, fresh_container.py,
-fresh_roadside.py, fresh_signs.py, fresh_street.py, fresh_shelter.py): how they are built, described and painted.
+fresh_roadside.py, fresh_signs.py, fresh_street.py, fresh_shelter.py, fresh_tanks.py, fresh_cartons.py): how they are built, described and painted.
 
 Plain data like catalog_rooms.py and catalog.PAINTS; catalog.py merges BUILD_STREET, ASSETS_STREET and PAINTS_STREET at its end.
 """
@@ -41,6 +41,9 @@ BANDS = "Bands"
 RED_LENS, AMBER_LENS, GREEN_LENS = "Red lens", "Amber lens", "Green lens"
 
 
+KRAFT, CRUST, FUR, IRON, TANK, SHOULDER = "Kraft", "crust", "fur_grey", "metal_dark", "Tank", "Shoulder"
+
+
 def _row(name, type_, tags, group=None):
     return {"name": name, "type": type_, "tags": tags, "group": group}
 
@@ -70,6 +73,25 @@ BOX_ROWS = {
 }
 CONTAINER_ROWS = {
     "GC_ShippingContainer_01": _row("Shipping container, 20 ft", "containers/freight/shipping-container", "new container cargo freight shipping doors industrial"),
+    "GC_ShippingContainer_Rusty_01": _row("Shipping container, 20 ft, rusty", "containers/freight/shipping-container",
+                                          "damaged container cargo freight rust dented abandoned doors"),
+}
+TANK_ROWS = {
+    "GC_Drum_Plastic_01": _row("Plastic drum", "containers/drums/plastic", "new drum barrel plastic water chemical"),
+    "GC_DrumRack_01": _row("Drum rack with two drums", "containers/drums/rack", "new drum barrel rack cradle tap oil workshop"),
+    "GC_OilTank_01": _row("Heating oil tank", "containers/tanks/heating-oil", "new oil fuel tank heating basement legs"),
+    "GC_PropaneTank_Large_01": _row("Large propane tank", "containers/tanks/propane", "new propane gas tank farm heating dome"),
+    "GC_GasCylinder_01": _row("Gas cylinder", "containers/tanks/gas-cylinder", "new gas cylinder welding oxygen workshop"),
+    "GC_OilCan_01": _row("Oil can and funnel", "containers/tanks/oil-can", "new oil can oiler spout funnel garage"),
+}
+CARTON_ROWS = {
+    "GC_AmmoCan_01": _row("Ammo can", "containers/cases/ammo-can", "new ammo ammunition can steel military box"),
+    "GC_Box_Crushed_01": _row("Cardboard box, crushed", CARTON_TYPE, "damaged box cardboard carton crushed damp"),
+    "GC_Parcel_01": _row("Parcel", CARTON_TYPE, "new parcel package box mail delivery tape"),
+    "GC_BoxStack_01": _row("Stack of boxes", CARTON_TYPE, "new box cardboard stack pile moving storage"),
+    "GC_PalletLoad_01": _row("Wrapped pallet load", "containers/pallets/load", "new pallet load boxes stretch wrap freight warehouse"),
+    "GC_ProduceCrate_01": _row("Produce crate", BOX_TYPE + "crate", "new crate slatted fruit vegetable field market"),
+    "GC_StorageBox_01": _row("Storage box with latches", BOX_TYPE + "storage", "new storage box tub plastic lid latch clear"),
 }
 ROADSIDE_ROWS = {
     "GR_TrafficCone_01": _row("Traffic cone", BARRIER_TYPE + "cone", "new cone traffic road works safety"),
@@ -93,7 +115,7 @@ SHELTER_ROWS = {
     "GR_CollectionBox_01": _row("Mail collection box", FURNITURE_TYPE + "mail-box", "new mail post box letter collection"),
     "GR_BusShelter_01": _row("Bus stop shelter", FURNITURE_TYPE + "bus-shelter", "new bus stop shelter bench transit glass"),
 }
-ASSETS_STREET = {**DRUM_ROWS, **BOX_ROWS, **CONTAINER_ROWS, **ROADSIDE_ROWS, **SIGN_ROWS, **FURNITURE_ROWS, **SHELTER_ROWS}
+ASSETS_STREET = {**DRUM_ROWS, **TANK_ROWS, **BOX_ROWS, **CARTON_ROWS, **CONTAINER_ROWS, **ROADSIDE_ROWS, **SIGN_ROWS, **FURNITURE_ROWS, **SHELTER_ROWS}
 
 
 def _group(script, rows):
@@ -103,6 +125,8 @@ def _group(script, rows):
 BUILD_STREET = {
     "street_drums": _group("fresh_drums.py", DRUM_ROWS),
     "street_boxes": _group("fresh_boxes.py", BOX_ROWS),
+    "street_tanks": _group("fresh_tanks.py", TANK_ROWS),
+    "street_cartons": _group("fresh_cartons.py", CARTON_ROWS),
     "street_container": _group("fresh_container.py", CONTAINER_ROWS),
     "street_roadside": _group("fresh_roadside.py", ROADSIDE_ROWS),
     "street_signs": _group("fresh_signs.py", SIGN_ROWS),
@@ -123,9 +147,11 @@ def _bodies(*choices, part=BODY):
 
 _DRUM_COLOURS = ((BLACK_NAME, BLACK), (RED_NAME, RED), (GREEN_NAME, GREEN), (WHITE_NAME, WHITE), (GREY_NAME, GREY))
 _CRATE_COLOURS = ((BLUE_NAME, BLUE), (BLACK_NAME, BLACK), (GREEN_NAME, GREEN), (GREY_NAME, GREY), (ORANGE_NAME, ORANGE))
-_TAPED = _paint("Kraft", {CARD: TAN, TAPE: "crust"}, {WHITE_NAME: {CARD: WHITE, TAPE: "fur_grey"}, "Dark": {CARD: BROWN, TAPE: TAN}})
-_OPEN = _paint("Kraft", {CARD: TAN, INSIDE: "wallpaper"}, {WHITE_NAME: {CARD: WHITE, INSIDE: "linen"},
+_TAPED = _paint(KRAFT, {CARD: TAN, TAPE: CRUST}, {WHITE_NAME: {CARD: WHITE, TAPE: FUR}, "Dark": {CARD: BROWN, TAPE: TAN}})
+_OPEN = _paint(KRAFT, {CARD: TAN, INSIDE: "wallpaper"}, {WHITE_NAME: {CARD: WHITE, INSIDE: "linen"},
                                                                "Dark": {CARD: BROWN, INSIDE: TAN}})
+_CONTAINER = _paint("Rust red", {BODY: "barn_red", "Floor": "wood_dark", "Locking bars": GALV},
+                    _bodies((BLUE_NAME, BLUE), (GREEN_NAME, GREEN), (GREY_NAME, GREY), (ORANGE_NAME, ORANGE), (WHITE_NAME, WHITE)))
 
 _SIGN = _paint("Metal post", {POST: "office_grey"}, {"Green post": {POST: GREEN}})
 _STREET_COLOURS = ((RED_NAME, RED), (GREEN_NAME, GREEN), (GREY_NAME, GREY))
@@ -148,11 +174,11 @@ PAINTS_STREET = {
                                  {"Amber lit": {RED_LENS: "book_red", AMBER_LENS: "glow_amber"},
                                   "Green lit": {RED_LENS: "book_red", GREEN_LENS: "glow_green"},
                                   "Black head": {BODY: BLACK}, "Green head": {BODY: GREEN}}),
-    "GR_ParkingMeter_01": _paint("Dark grey", {BODY: "metal_dark"}, _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), (BLUE_NAME, BLUE),
+    "GR_ParkingMeter_01": _paint("Dark grey", {BODY: IRON}, _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), (BLUE_NAME, BLUE),
                                                                           (RED_NAME, RED))),
     "GR_ParkBench_01": _paint("Wood", {"Slats": NEW}, _bodies(*_STREET_COLOURS, part="Slats")),
     "GR_CollectionBox_01": _paint(BLUE_NAME, {BODY: BLUE}, _bodies(*_STREET_COLOURS)),
-    "GR_BusShelter_01": _paint("Dark grey", {BODY: "metal_dark"}, _bodies((GREEN_NAME, GREEN), (BLUE_NAME, BLUE), (WHITE_NAME, WHITE),
+    "GR_BusShelter_01": _paint("Dark grey", {BODY: IRON}, _bodies((GREEN_NAME, GREEN), (BLUE_NAME, BLUE), (WHITE_NAME, WHITE),
                                                                         (GREY_NAME, GREY))),
     "GC_Drum_01": _paint(BLUE_NAME, {BODY: BLUE}, _bodies(*_DRUM_COLOURS)),
     "GC_Drum_Open_01": _paint(BLACK_NAME, {BODY: BLACK, "Ring": GALV},
@@ -169,7 +195,7 @@ PAINTS_STREET = {
     "GC_Box_Small_01": _TAPED, "GC_Box_Medium_01": _TAPED, "GC_Box_Large_01": _TAPED,
     "GC_Box_Small_Open_01": _OPEN, "GC_Box_Medium_Open_01": _OPEN, "GC_Box_Large_Open_01": _OPEN,
     "GC_MilkCrate_01": _paint(RED_NAME, {BODY: RED}, _bodies(*_CRATE_COLOURS)),
-    "GC_Pallet_01": _paint("New wood", {WOOD: NEW, STRINGERS: NEW_BEAM},
+    "GC_Pallet_01": _paint(NEW_WOOD, {WOOD: NEW, STRINGERS: NEW_BEAM},
                            {"Weathered": {WOOD: OLD, STRINGERS: OLD_BEAM}, BLUE_NAME: {WOOD: BLUE, STRINGERS: BLUE}}),
     "GC_PalletStack_01": _paint("Mixed", {NEW_WOOD: NEW, OLD_WOOD: OLD, NEW_STRINGERS: NEW_BEAM, OLD_STRINGERS: OLD_BEAM},
                                 {"All new": {OLD_WOOD: NEW, OLD_STRINGERS: NEW_BEAM}, "All weathered": {NEW_WOOD: OLD, NEW_STRINGERS: OLD_BEAM}}),
@@ -180,7 +206,34 @@ PAINTS_STREET = {
     "GC_RecyclingBin_01": _paint(BLUE_NAME, {BODY: BLUE, "Lid": "label_blue"},
                                  {GREEN_NAME: {BODY: GREEN, "Lid": GREEN}, "Black with yellow lid": {BODY: BLACK, "Lid": YELLOW},
                                   BROWN_NAME: {BODY: BROWN, "Lid": BROWN}}),
-    "GC_ShippingContainer_01": _paint("Rust red", {BODY: "barn_red", "Floor": "wood_dark", "Locking bars": GALV},
-                                      _bodies((BLUE_NAME, BLUE), (GREEN_NAME, GREEN), (GREY_NAME, GREY),
-                                              (ORANGE_NAME, ORANGE), (WHITE_NAME, WHITE))),
+    "GC_ShippingContainer_01": _CONTAINER,
+    "GC_ShippingContainer_Rusty_01": _paint("Faded blue", {BODY: "fabric_blue", "Floor": "wood_dark", "Locking bars": GALV, "Rust": "rust"},
+                                            _bodies(("Rust red", "barn_red"), (GREEN_NAME, GREEN), (GREY_NAME, GREY),
+                                                    (ORANGE_NAME, ORANGE), (WHITE_NAME, WHITE))),
+    "GC_Drum_Plastic_01": _paint(BLUE_NAME, {BODY: BLUE, "Bungs": WHITE},
+                                 {WHITE_NAME: {BODY: WHITE, "Bungs": BLACK}, BLACK_NAME: {BODY: BLACK}, RED_NAME: {BODY: RED},
+                                  GREEN_NAME: {BODY: GREEN}}),
+    "GC_DrumRack_01": _paint(BLUE_NAME, {"Drums": BLUE, "Rack": IRON, "Tap levers": RED},
+                             _bodies((BLACK_NAME, BLACK), (GREEN_NAME, GREEN), (GREY_NAME, GREY), ("Orange", ORANGE), part="Drums")),
+    "GC_OilTank_01": _paint(GREY_NAME, {TANK: GREY, "Legs and pipes": IRON},
+                            _bodies((BLACK_NAME, BLACK), (GREEN_NAME, GREEN), (RED_NAME, RED), (WHITE_NAME, WHITE), part=TANK)),
+    "GC_PropaneTank_Large_01": _paint(WHITE_NAME, {TANK: WHITE, "Saddles": IRON},
+                                      _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), ("Silver", GALV), part=TANK)),
+    "GC_GasCylinder_01": _paint("Green and white", {BODY: GREEN, SHOULDER: WHITE},
+                                {"Black and white": {BODY: BLACK}, RED_NAME: {BODY: RED, SHOULDER: RED},
+                                 "Black and brown": {BODY: BLACK, SHOULDER: BROWN}, GREY_NAME: {BODY: GREY, SHOULDER: GREY}}),
+    "GC_OilCan_01": _paint(RED_NAME, {"Can": RED, "Funnel": GALV},
+                           _bodies((GREEN_NAME, GREEN), (BLUE_NAME, BLUE), (BLACK_NAME, BLACK), (YELLOW_NAME, YELLOW), part="Can")),
+    "GC_AmmoCan_01": _paint("Army green", {BODY: "roof_green", "Fittings": IRON},
+                            _bodies((GREY_NAME, GREY), ("Tan", TAN), (BLACK_NAME, BLACK), (BROWN_NAME, BROWN))),
+    "GC_Box_Crushed_01": _paint(KRAFT, {CARD: TAN, TAPE: CRUST},
+                                {WHITE_NAME: {CARD: WHITE, TAPE: FUR}, "Pale": {CARD: "linen", TAPE: TAN}}),
+    "GC_Parcel_01": _TAPED, "GC_BoxStack_01": _TAPED,
+    "GC_PalletLoad_01": _paint(KRAFT, {CARD: TAN, TAPE: CRUST, WOOD: NEW, STRINGERS: NEW_BEAM},
+                               {"White boxes": {CARD: WHITE, TAPE: FUR}, "Old pallet": {WOOD: OLD, STRINGERS: OLD_BEAM},
+                                "Blue pallet": {WOOD: BLUE, STRINGERS: BLUE}}),
+    "GC_ProduceCrate_01": _paint(NEW_WOOD, {WOOD: NEW},
+                                 _bodies(("Weathered", OLD), (GREEN_NAME, GREEN), (RED_NAME, RED), (BLUE_NAME, BLUE), part=WOOD)),
+    "GC_StorageBox_01": _paint(BLUE_NAME, {"Lid": BLUE},
+                               _bodies((RED_NAME, RED), (GREEN_NAME, GREEN), (BLACK_NAME, BLACK), (GREY_NAME, GREY), part="Lid")),
 }

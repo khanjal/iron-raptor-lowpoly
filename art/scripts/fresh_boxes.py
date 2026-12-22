@@ -44,9 +44,15 @@ def _arrows(cu, cv, size):
 
 
 def _closed_box(name, size, front_marks, end_marks=()):
-    """A taped box: six card faces, the seam where the flaps meet, and tape over it and down both ends."""
-    w, d, h = size
+    """A taped box as its own prop."""
     p = Prop(name)
+    _box_into(p, size, front_marks, end_marks)
+    return p
+
+
+def _box_into(p, size, front_marks, end_marks=()):
+    """A taped box standing on the floor at the origin: six card faces, the seam where the flaps meet, and tape over it and down both ends."""
+    w, d, h = size
     hw, hd = w / 2, d / 2
     inlay.inlay(p, CARD, inlay.rect(-hw, 0, hw, h), inlay.plane((0, -hd, 0), (1, 0, 0), (0, 0, 1)), front_marks)
     inlay.inlay(p, CARD, inlay.rect(-hw, 0, hw, h), inlay.plane((0, hd, 0), (-1, 0, 0), (0, 0, 1)))
@@ -60,7 +66,6 @@ def _closed_box(name, size, front_marks, end_marks=()):
     tape = [(-hw - t, h - 0.06), (-hw - t, h + t), (hw + t, h + t), (hw + t, h - 0.06),
             (hw - t, h - 0.06), (hw - t, h - t), (-hw + t, h - t), (-hw + t, h - 0.06)]
     prism(p, TAPE, tape, -0.025, 0.025, plane="y")
-    return p
 
 
 def _flap(p, profile, place, inward, span):

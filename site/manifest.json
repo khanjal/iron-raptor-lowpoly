@@ -6894,6 +6894,135 @@
    ]
   },
   {
+   "id": "GC_BoxStack_01",
+   "name": "Stack of boxes",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "dark",
+    "kraft",
+    "moving",
+    "new",
+    "pile",
+    "stack",
+    "storage",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    0.932,
+    1.033,
+    0.46
+   ],
+   "glb": "models/GC_BoxStack_01.glb",
+   "thumb": "thumbs/GC_BoxStack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Box_Crushed_01",
+   "name": "Cardboard box, crushed",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "carton",
+    "crushed",
+    "damaged",
+    "damp",
+    "kraft",
+    "pale",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 56,
+   "size": [
+    0.494,
+    0.33,
+    0.493
+   ],
+   "glb": "models/GC_Box_Crushed_01.glb",
+   "thumb": "thumbs/GC_Box_Crushed_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#E6DFCF",
+     "swap": {
+      "35": "#E6DFCF",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_Box_Large_01",
    "name": "Moving box, large",
    "type": "containers/boxes/cardboard",
@@ -7506,6 +7635,71 @@
    ]
   },
   {
+   "id": "GC_Parcel_01",
+   "name": "Parcel",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "dark",
+    "delivery",
+    "kraft",
+    "mail",
+    "new",
+    "package",
+    "parcel",
+    "tape",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 76,
+   "size": [
+    0.362,
+    0.122,
+    0.263
+   ],
+   "glb": "models/GC_Parcel_01.glb",
+   "thumb": "thumbs/GC_Parcel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_MilkCrate_01",
    "name": "Milk crate",
    "type": "containers/boxes/crate",
@@ -7582,6 +7776,187 @@
      "hex": "#D9702A",
      "swap": {
       "13": "#D9702A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_ProduceCrate_01",
+   "name": "Produce crate",
+   "type": "containers/boxes/crate",
+   "tags": [
+    "blue",
+    "crate",
+    "field",
+    "fruit",
+    "green",
+    "market",
+    "new",
+    "new-wood",
+    "red",
+    "slatted",
+    "vegetable",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 408,
+   "size": [
+    0.5,
+    0.27,
+    0.35
+   ],
+   "glb": "models/GC_ProduceCrate_01.glb",
+   "thumb": "thumbs/GC_ProduceCrate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "New wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "0": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "0": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "0": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_StorageBox_01",
+   "name": "Storage box with latches",
+   "type": "containers/boxes/storage",
+   "tags": [
+    "black",
+    "blue",
+    "box",
+    "clear",
+    "green",
+    "grey",
+    "latch",
+    "lid",
+    "new",
+    "plastic",
+    "red",
+    "storage",
+    "tub"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 576,
+   "size": [
+    0.626,
+    0.332,
+    0.42
+   ],
+   "glb": "models/GC_StorageBox_01.glb",
+   "thumb": "thumbs/GC_StorageBox_01.png",
+   "parts": {
+    "LatchLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.306,
+      0.25,
+      -0.0
+     ],
+     "limit": -95,
+     "rest": 0.0
+    },
+    "LatchRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.306,
+      0.25,
+      -0.0
+     ],
+     "limit": 95,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_StorageBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Lid",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
      }
     }
    ]
@@ -7688,6 +8063,102 @@
      "swap": {
       "129": "#1B1B1E",
       "40": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_AmmoCan_01",
+   "name": "Ammo can",
+   "type": "containers/cases/ammo-can",
+   "tags": [
+    "ammo",
+    "ammunition",
+    "army-green",
+    "black",
+    "box",
+    "brown",
+    "can",
+    "grey",
+    "military",
+    "new",
+    "steel",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 444,
+   "size": [
+    0.298,
+    0.188,
+    0.143
+   ],
+   "glb": "models/GC_AmmoCan_01.glb",
+   "thumb": "thumbs/GC_AmmoCan_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.142,
+      0.155,
+      -0.0
+     ],
+     "limit": -115,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_AmmoCan_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Army green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "91": "#8A8D91"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "91": "#C49A5E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "91": "#7A5A44"
      }
     }
    ]
@@ -7946,6 +8417,170 @@
      "hex": "#8A8D91",
      "swap": {
       "13": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Drum_Plastic_01",
+   "name": "Plastic drum",
+   "type": "containers/drums/plastic",
+   "tags": [
+    "barrel",
+    "black",
+    "blue",
+    "chemical",
+    "drum",
+    "green",
+    "new",
+    "plastic",
+    "red",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 808,
+   "size": [
+    0.584,
+    0.93,
+    0.584
+   ],
+   "glb": "models/GC_Drum_Plastic_01.glb",
+   "thumb": "thumbs/GC_Drum_Plastic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Bungs",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6",
+      "6": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_DrumRack_01",
+   "name": "Drum rack with two drums",
+   "type": "containers/drums/rack",
+   "tags": [
+    "barrel",
+    "black",
+    "blue",
+    "cradle",
+    "drum",
+    "green",
+    "grey",
+    "new",
+    "oil",
+    "orange",
+    "rack",
+    "tap",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2184,
+   "size": [
+    0.94,
+    1.464,
+    1.22
+   ],
+   "glb": "models/GC_DrumRack_01.glb",
+   "thumb": "thumbs/GC_DrumRack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Drums",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Rack",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Tap levers",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A"
      }
     }
    ]
@@ -8332,6 +8967,221 @@
    ]
   },
   {
+   "id": "GC_ShippingContainer_Rusty_01",
+   "name": "Shipping container, 20 ft, rusty",
+   "type": "containers/freight/shipping-container",
+   "tags": [
+    "abandoned",
+    "cargo",
+    "container",
+    "damaged",
+    "dented",
+    "doors",
+    "faded-blue",
+    "freight",
+    "green",
+    "grey",
+    "orange",
+    "rust",
+    "rust-red",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6777,
+   "size": [
+    2.504,
+    2.59,
+    6.623
+   ],
+   "glb": "models/GC_ShippingContainer_Rusty_01.glb",
+   "thumb": "thumbs/GC_ShippingContainer_Rusty_01.png",
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      0.0,
+      3.0335
+     ],
+     "limit": -260,
+     "rest": 0
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      0.0,
+      3.0335
+     ],
+     "limit": 260,
+     "rest": 25
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_ShippingContainer_Rusty_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Floor",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Locking bars",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Rust",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Faded blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Rust red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "63": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "63": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "63": "#8A8D91"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "63": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "63": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_PalletLoad_01",
+   "name": "Wrapped pallet load",
+   "type": "containers/pallets/load",
+   "tags": [
+    "blue-pallet",
+    "boxes",
+    "freight",
+    "kraft",
+    "load",
+    "new",
+    "old-pallet",
+    "pallet",
+    "stretch",
+    "warehouse",
+    "white-boxes",
+    "wrap"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1824,
+   "size": [
+    1.22,
+    1.235,
+    1.02
+   ],
+   "glb": "models/GC_PalletLoad_01.glb",
+   "thumb": "thumbs/GC_PalletLoad_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Stringers",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White boxes",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Old pallet",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#8B8578",
+      "80": "#7A7064"
+     }
+    },
+    {
+     "name": "Blue pallet",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#2F5F8F",
+      "80": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_PalletStack_01",
    "name": "Pallet stack",
    "type": "containers/pallets/wood",
@@ -8538,6 +9388,245 @@
    ]
   },
   {
+   "id": "GC_GasCylinder_01",
+   "name": "Gas cylinder",
+   "type": "containers/tanks/gas-cylinder",
+   "tags": [
+    "black-and-brown",
+    "black-and-white",
+    "cylinder",
+    "gas",
+    "green-and-white",
+    "grey",
+    "new",
+    "oxygen",
+    "red",
+    "welding",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 748,
+   "size": [
+    0.236,
+    1.45,
+    0.236
+   ],
+   "glb": "models/GC_GasCylinder_01.glb",
+   "thumb": "thumbs/GC_GasCylinder_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Shoulder",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and white",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "39": "#B8443B",
+      "6": "#B8443B"
+     }
+    },
+    {
+     "name": "Black and brown",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E",
+      "6": "#7A5A44"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "39": "#8A8D91",
+      "6": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_OilTank_01",
+   "name": "Heating oil tank",
+   "type": "containers/tanks/heating-oil",
+   "tags": [
+    "basement",
+    "black",
+    "fuel",
+    "green",
+    "grey",
+    "heating",
+    "legs",
+    "new",
+    "oil",
+    "red",
+    "tank",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 692,
+   "size": [
+    1.485,
+    1.4,
+    0.69
+   ],
+   "glb": "models/GC_OilTank_01.glb",
+   "thumb": "thumbs/GC_OilTank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Legs and pipes",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "65": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "65": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "65": "#B8443B"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "65": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_OilCan_01",
+   "name": "Oil can and funnel",
+   "type": "containers/tanks/oil-can",
+   "tags": [
+    "black",
+    "blue",
+    "can",
+    "funnel",
+    "garage",
+    "green",
+    "new",
+    "oil",
+    "oiler",
+    "red",
+    "spout",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 500,
+   "size": [
+    0.328,
+    0.239,
+    0.109
+   ],
+   "glb": "models/GC_OilCan_01.glb",
+   "thumb": "thumbs/GC_OilCan_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Can",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Funnel",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_PropaneTank_01",
    "name": "Propane cylinder",
    "type": "containers/tanks/propane",
@@ -8590,6 +9679,94 @@
      "hex": "#3F7D3A",
      "swap": {
       "6": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_PropaneTank_Large_01",
+   "name": "Large propane tank",
+   "type": "containers/tanks/propane",
+   "tags": [
+    "dome",
+    "farm",
+    "gas",
+    "green",
+    "grey",
+    "heating",
+    "new",
+    "propane",
+    "silver",
+    "tank",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1060,
+   "size": [
+    3.05,
+    1.268,
+    0.95
+   ],
+   "glb": "models/GC_PropaneTank_Large_01.glb",
+   "thumb": "thumbs/GC_PropaneTank_Large_01.png",
+   "parts": {
+    "Dome": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.19,
+      -0.183
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_PropaneTank_Large_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Tank",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Saddles",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "6": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "6": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "6": "#A9B4BC"
      }
     }
    ]

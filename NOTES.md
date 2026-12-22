@@ -442,6 +442,6 @@ Each model's panel links to the problem and suggestion issue forms, and the foot
 ## Containers and street furniture (2026-12-21, issues 108 and 100)
 Brief: `docs/assets/briefs/containers-street.md` (both batches). Ids start `GC_` (containers) and `GR_` (road and street); their catalogue rows, build groups and paints are in `tools/catalog_street.py`.
 - `art/scripts/fresh_inlay.py` cuts coloured markings, stripes and holes into one flat face, so nothing printed has any height.
-- First group: 20 containers (drums, propane tank, fuel can, rain barrel, tote, boxes, milk crate, pallets, footlocker, tool chest, recycling cart, 20 ft container). Second group: 14 street models (cone, barricade, barrier, bollard, hydrant, lantern post, traffic light, three signs, meter, bench, mail box, bus shelter). The site goes to 538 models.
+- First group: 20 containers (drums, propane tank, fuel can, rain barrel, tote, boxes, milk crate, pallets, footlocker, tool chest, recycling cart, 20 ft container). Second group: 14 street models (cone, barricade, barrier, bollard, hydrant, lantern post, traffic light, three signs, meter, bench, mail box, bus shelter). Third group: 14 more drums, tanks, cartons and a rusty container. The site goes to 552 models.
 - The four flaps of an open box pass through each other part-way when all are clicked at once; one at a time they do not.
 - `tests/test_containers_street.py` checks that every model stands on the floor, hinged parts stay on their hinge line and drawers stay in their case.

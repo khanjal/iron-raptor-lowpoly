@@ -809,6 +809,22 @@
    },
    "slots": {}
   },
+  "GC_AmmoCan_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.142,
+      0.0,
+      0.155
+     ],
+     "limit": -115,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GC_Box_Large_Open_01": {
    "parts": {
     "FlapFront": {
@@ -972,6 +988,22 @@
    },
    "slots": {}
   },
+  "GC_PropaneTank_Large_01": {
+   "parts": {
+    "Dome": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.183,
+      1.19
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GC_RecyclingBin_01": {
    "parts": {
     "Lid": {
@@ -1010,6 +1042,60 @@
       0.0
      ],
      "limit": 260,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GC_ShippingContainer_Rusty_01": {
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.232,
+      -3.0335,
+      0.0
+     ],
+     "limit": -260,
+     "rest": 0
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.232,
+      -3.0335,
+      0.0
+     ],
+     "limit": 260,
+     "rest": 25
+    }
+   },
+   "slots": {}
+  },
+  "GC_StorageBox_01": {
+   "parts": {
+    "LatchLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.306,
+      0.0,
+      0.25
+     ],
+     "limit": -95,
+     "rest": 0.0
+    },
+    "LatchRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.306,
+      0.0,
+      0.25
+     ],
+     "limit": 95,
      "rest": 0.0
     }
    },
