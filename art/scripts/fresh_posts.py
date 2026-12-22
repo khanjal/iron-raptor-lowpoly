@@ -4,7 +4,7 @@
 Run through tools/build_site_assets.py, group "street_posts".
 """
 
-from math import cos, pi, radians, sin
+from math import cos, isclose, pi, sin
 from pathlib import Path
 import sys
 
@@ -142,11 +142,16 @@ def _seam(u0, v0, u1, v1):
     return [(IRON, inlay.rect(u0, v0, u1, v1)), (CASE, inlay.rect(u0 + 0.007, v0 + 0.007, u1 - 0.007, v1 - 0.007))]
 
 
+def _inlaid(a, b):
+    """Whether an edge of the section is the flat top or one of the two sides, which get inlaid faces of their own."""
+    return any(isclose(a[k], at) and isclose(b[k], at) for k, at in ((1, 1.0), (0, -0.15), (0, 0.03)))
+
+
 def _cabinet(p):
     """The steel cabinet with rounded top edges, its reader plate cut into the flat of the top."""
     pts = list(_SECTION)
     for a, b in zip(pts, pts[1:] + pts[:1]):
-        if not (a[1] == b[1] == 1.0 or a[0] == b[0] == -0.15 or a[0] == b[0] == 0.03):
+        if not _inlaid(a, b):
             inlay.face(p, CASE, [(a[0], -_END, a[1]), (a[0], _END, a[1]), (b[0], _END, b[1]), (b[0], -_END, b[1])])
     for y, facing in ((-_END, -1), (_END, 1)):
         inlay.face_towards(p, CASE, [(x, y, z) for x, z in pts], (0, facing, 0))

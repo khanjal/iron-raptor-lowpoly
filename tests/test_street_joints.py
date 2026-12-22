@@ -7,7 +7,7 @@ import json
 import math
 import unittest
 
-from tests.test_containers_street import HUNG, SUNK, mesh_of, moving, pieces
+from tests.test_containers_street import HUNG, SUNK, mesh_of, pieces
 from tests.test_flush_marks import triangles as coloured
 from tests.test_furniture_hinges import ROOT, dot, near, sub
 from tests.test_outdoor_doors import THROUGH, meet, pierces, posed, prepared, shifted

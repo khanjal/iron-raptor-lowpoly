@@ -110,8 +110,8 @@ def _outward(wall, cell):
 
 class Sweep:
     """A closed solid over a grid of cells (ds across, ss along): pos(d, s) places a point in plan, height(d, s) is its top and
-    colour(d, s) paints the cell whose middle that is. `marks(d0, d1, s0, s1)` gives markings (colour, points in (d, s)) strictly inside a
-    cell; `ends` says whether the two ends along s are closed by a wall."""
+    colour(d, s) paints the cell whose middle that is. `marks(d0, s0)` gives markings (colour, points in (d, s)) strictly inside the
+    cell that starts there; `ends` says whether the two ends along s are closed by a wall."""
 
     def __init__(self, pos, ds, ss, height=None, colour=None, bottom=-SLAB, marks=None, ends=(True, True), wall=CONCRETE):
         self.pos, self.ds, self.ss, self.bottom, self.marks, self.ends, self.wall = pos, ds, ss, bottom, marks, ends, wall
@@ -133,7 +133,7 @@ class Sweep:
     def _top(self, p, cell):
         (d0, s0), (d1, _), (_, s1) = cell[0], cell[1], cell[2]
         colour = self.colour((d0 + d1) / 2, (s0 + s1) / 2)
-        marks = self.marks(d0, d1, s0, s1) if self.marks else []
+        marks = self.marks(d0, s0) if self.marks else []
         if marks:
             points, tris = inlay.triangulate(cell, marks)
             for i, j, k, mid in tris:
@@ -212,7 +212,7 @@ RAIL_SECTION = ((-FOOT_HALF, 0.0), (FOOT_HALF, 0.0), (FOOT_HALF, FOOT_EDGE), (WE
                 (-WEB_HALF, HEAD_FOOT), (-WEB_HALF, FOOT_TOP), (-FOOT_HALF, FOOT_EDGE))
 
 
-def rail_colour(band, edge):
+def rail_colour(_band, edge):
     return RAIL_TOP_COLOUR if edge == 6 else RAIL_SIDE
 
 

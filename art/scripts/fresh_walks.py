@@ -19,7 +19,7 @@ Parts (size w x d x h m; where; what it sits on):
 - storm grate: a frame 0.60 x 0.90 x 0.045; inside it the grate of bars (top 0.04) over a dark floor plate on the ground.
 """
 
-from math import cos, pi, sin
+from math import cos, isclose, pi, sin
 from pathlib import Path
 import random
 import sys
@@ -63,9 +63,9 @@ RAMP_HALF, RAMP_FLARE, RAMP_LOW, RAMP_RUN = 0.6, 0.5, 0.01, 1.2
 PANEL_FROM, PANEL_TO, STUD = 0.2, 0.8, 0.022
 
 
-def _studs(d0, d1, s0, s1):
+def _studs(d0, s0):
     """The studs of the warning panel, as colour in its cell."""
-    if not (d0 == PANEL_FROM and s0 == -RAMP_HALF):
+    if not (isclose(d0, PANEL_FROM) and isclose(s0, -RAMP_HALF)):
         return []
     marks = []
     for i in range(5):

@@ -58,8 +58,8 @@ def _plank(p, x0, x1, z0, z1, y0, y1):
             inlay.face(p, inlay.paint_at(mid, ORANGE, marks), [(turn * points[n][0], y, points[n][1]) for n in (i, j, k)])
         loop[y] = [(turn * u, v) for u, v in points]
     for k, value in ((1, z0), (1, z1), (0, x0), (0, x1)):
-        front = sorted({q for q in loop[y0] if abs(q[k] - value) < 1e-5}, key=lambda q: q[1 - k])
-        back = sorted({q for q in loop[y1] if abs(q[k] - value) < 1e-5}, key=lambda q: q[1 - k], reverse=True)
+        front = sorted({q for q in loop[y0] if abs(q[k] - value) < 1e-5}, key=lambda q, along=1 - k: q[along])
+        back = sorted({q for q in loop[y1] if abs(q[k] - value) < 1e-5}, key=lambda q, along=1 - k: q[along], reverse=True)
         out = Vector((0.0, 0.0, 0.0))
         out[2 if k else 0] = 1 if value in (z1, x1) else -1
         inlay.face_towards(p, ORANGE, [(u, y0, v) for u, v in front] + [(u, y1, v) for u, v in back], out)

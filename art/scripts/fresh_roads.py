@@ -142,7 +142,8 @@ class Corner:
         self.sx, self.sy, self.junction, self.leg_end, self.side_end = sx, sy, junction, leg_end, side_end
         self.centre = (sx * (road.ROAD_HALF + road.RETURN_RADIUS), junction + sy * road.RETURN_RADIUS)
         self.a_leg = 180.0 if sx > 0 else 0.0
-        self.a_side = 90.0 if sy < 0 else (270.0 if sx > 0 else -90.0)
+        above = 270.0 if sx > 0 else -90.0
+        self.a_side = 90.0 if sy < 0 else above
 
     def line(self, offset):
         """The curb line moved `offset` into the road: from the leg's end to the side's end."""
