@@ -42,7 +42,7 @@ grip. Presets: new, rusty, painted red, painted blue. The old GT-03 script, neve
 | bottom | 0.21 across | z 0.004 to 0.016 | inside the wall |
 | rim and bead | 2 cm and 7 mm sections | top, z 0.20 | over the wall |
 | two lugs | 4.5 x 2.4 x 2.4 cm | x = +-0.155, z 0.265 | through the wall |
-| bail (hinge, x axis) | 0.34 across, grip 0.10 long | turns at z 0.265 | ends in the lugs |
+| bail (hinge, x axis) | 0.34 across, grip 0.10 long | turns at z 0.265; rests forward, grip on the rim, and lifts 74 degrees to upright | ends in the lugs |
 
 ## Corn (art/scripts/farm_corn.py)
 

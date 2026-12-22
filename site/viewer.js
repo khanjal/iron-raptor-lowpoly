@@ -8,17 +8,21 @@ import { fitDistance } from './framing.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
 const LEAF = 'GlobalPaletteLeaf'; // the double-sided one: single-face leaves
+const SMOKE = 'GlobalPaletteSmoke'; // smoked windows: the same, far less see-through (common.py SMOKE_ALPHA)
+const SMOKE_SHINE = 0.12; // and mirroring far less, so a dark pane stays dark
+export const isPane = (name) => name === GLASS || name === SMOKE;
 const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUGHNESS)
 const GLASS_SHINE = 0.6; // how far the brightest reflection takes a pane towards white, seen square on (more at a slant, never all the way)
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
 const loader = new GLTFLoader();
+const LAMP_SHINE = 5; // how far a lit lamp's own colour is brightened
 const FADE = 0.8; // how far the swatches that are not highlighted go towards the neutral
 const NEUTRAL = { light: '#c4c8cb', dark: '#454d55' }; // one that suits the stage in each scheme
 
 // The swatch a UV points at: column u, row v from the top, as tools/paints.py counts them.
 const swatchAt = (u, v) => Math.floor(u * GRID) + GRID * Math.floor(v * GRID);
 // emitter colour names (art/scripts/emitters.py) -> light colours
-const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, pink: 0xff6fb5 };
+const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, blue: 0x3b7cff, amber: 0xff9416, pink: 0xff6fb5 };
 
 // The nodes of a model's option groups (manifest `options`: separate meshes shown one at a time, the buck's antler sets): group -> (choice -> node).
 // Each group starts on its default choice, the others hidden; the stress page shows models this way too.
@@ -66,19 +70,23 @@ function releaseGlassSky(renderer) {
 // The glass shader: the pane keeps the colour it has under the lamps (the sky lends it no light), and over that goes what it mirrors, drawn here rather
 // than by three's own reflection, which is too faint on a thin pane to see and then blows out. A bright patch of sky mixes the pane towards a pale
 // white and makes it less see-through; a dark patch shades it a little; the mix is capped, so it never turns solid white.
-function glassShader(shader) {
+function paneShader(shader, most) {
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\niblIrradiance = vec3( 0.0 );')
     .replace('#include <opaque_fragment>', 'outgoingLight = totalDiffuse + totalEmissiveRadiance;\n#include <opaque_fragment>')
     .replace('#include <premultiplied_alpha_fragment>', `
 float seen = pow( clamp( radiance.g, 0.0, 1.0 ), 0.4545 );
 float slant = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );
-float shine = min( smoothstep( 0.4, 0.95, seen ) * ${GLASS_SHINE.toFixed(2)} * ( 1.0 + slant * slant ), 0.75 );
+float shine = min( smoothstep( 0.4, 0.95, seen ) * ${most.toFixed(2)} * ( 1.0 + slant * slant ), 0.75 );
 gl_FragColor.rgb *= 1.0 - 0.3 * ( 1.0 - smoothstep( 0.05, 0.45, seen ) );
 gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( 0.93, 0.96, 0.98 ), shine );
 gl_FragColor.a += ( 1.0 - gl_FragColor.a ) * shine * 0.5;
 #include <premultiplied_alpha_fragment>`);
 }
+
+// (two functions, not two closures: three.js keeps one program per source text of onBeforeCompile)
+function glassShader(shader) { paneShader(shader, GLASS_SHINE); }
+function smokeShader(shader) { paneShader(shader, SMOKE_SHINE); }
 
 // Makes a mesh's glass see-through: it blends over what is behind it and does not hide it, and it is drawn after the solid parts. It is also glossy
 // (it alone reflects a sky, so the solid palette colours stay flat), except on an insect, whose wings are thin membranes and stay matte.
@@ -91,7 +99,7 @@ export function glaze(mesh, renderer, asset) {
   m.premultipliedAlpha = true;
   m.roughness = GLASS_ROUGHNESS;
   m.envMap = glassSky(renderer);
-  m.onBeforeCompile = glassShader;
+  m.onBeforeCompile = m.name === SMOKE ? smokeShader : glassShader;
 }
 
 // material.clone() leaves out onBeforeCompile, which the glass needs.
@@ -290,7 +298,7 @@ export class Viewer {
       m.roughness = 1;
       m.metalness = 0;
       m.side = m.name === LEAF ? THREE.DoubleSide : THREE.FrontSide;
-      if (m.name === GLASS) {
+      if (isPane(m.name)) {
         glaze(o, this.renderer, asset);
         o.userData.glass = true;
       }
@@ -331,7 +339,7 @@ export class Viewer {
       if (!o.isMesh || !o.material?.map) return;
       const m = o.material;
       m.userData.basePalette ||= m.map;
-      m.userData.baseGlow ||= m.emissiveMap;
+      if (m.userData.baseGlow === undefined) m.userData.baseGlow = m.emissiveMap; // (a lamp's was stored as it was loaded)
       const base = m.userData.basePalette;
       let p = made.get(base);
       if (!p) { p = { map: painted ? paintedTexture(base, this.paint, fade) : base, glow: null }; made.set(base, p); }
@@ -339,9 +347,11 @@ export class Viewer {
       if (!m.userData.baseGlow) return;
       if (painted) p.glow ||= this._glowMap(p.map, this.highlight); // a faded swatch does not glow
       m.emissiveMap = p.glow || m.userData.baseGlow;
+      if (m.userData.lamp) m.userData.dark = m.emissiveMap; // the picture it goes back to when the lights are off
     });
     for (const t of this._painted || []) t.dispose(); // the last call's, now on no material
     this._painted = painted ? [...made.values()].flatMap((p) => [p.map, p.glow]).filter(Boolean) : [];
+    if (this.lamps?.length) this._applyLights(); // a lit lamp shines in the new picture
   }
 
   // Which swatches each mesh uses, worked out once from its UVs.
@@ -408,14 +418,19 @@ export class Viewer {
     for (const e of Object.values(doc.emitters || {})) {
       if (e.kind !== 'light' || e.working === false || e.when === 'trigger') continue;
       const colour = LIGHT_COLOURS[e.colour] || LIGHT_COLOURS.warm;
+      if (e.part) this.tints[e.part] = colour;
       const spot = e.shape === 'spot';
       const base = 3.2 * size * size * (e.intensity || 1);
-      const light = spot ? new THREE.SpotLight(colour, base * 2, e.range, 0.9, 0.55, 2) : new THREE.PointLight(colour, base, e.range, 2);
+      const light = spot ? new THREE.SpotLight(colour, base * 2, e.range, e.angle || 0.9, 0.55, 2) : new THREE.PointLight(colour, base, e.range, 2);
       const [x, y, z] = e.position;
       light.position.set(x, z, -y);
-      if (spot) { light.target.position.set(x, z - 1, -y); root.add(light.target); }
+      if (spot) {
+        const [ax, ay, az] = e.aim || [0, 0, -1]; // straight down unless the marker says where (model space, as its position)
+        light.target.position.set(x + ax, z + az, -(y + ay));
+        root.add(light.target);
+      }
       root.add(light);
-      this.lights.push({ light, base: light.intensity, flicker: !!e.flicker, when: e.when || 'on', phase: Math.random() * 10 }); // NOSONAR: visual flicker phase, not security
+      this.lights.push({ light, base: light.intensity, flicker: !!e.flicker, when: e.when || 'on', option: e.option, phase: Math.random() * 10 }); // NOSONAR: visual flicker phase, not security
     }
   }
 
@@ -428,12 +443,22 @@ export class Viewer {
 
   // Lights on: the room gets dim enough for them to show. Lights off: back to the even light the palette colours are judged in.
   _applyLights() {
-    const dim = this.lightsOn && !this.evenLight && this.lights.length ? 0.28 : 1;
+    const there = (l) => !l.option || !!this.options[l.option[0]]?.nodes.get(l.option[1])?.some((n) => n.visible); // a fire's lamp goes with its flames
+    const dim = this.lightsOn && !this.evenLight && this.lights.some(there) ? 0.28 : 1;
     for (const [l, v] of this.ambient) l.intensity = v * dim;
     const open = Object.values(this.parts).some((p) => p.kind !== 'spin' && p.target > 0.5);
     for (const l of this.lights) {
-      l.light.visible = this.lightsOn && (l.when !== 'door_open' || open);
+      l.light.visible = this.lightsOn && there(l) && (l.when !== 'door_open' || open);
       l.light.intensity = l.base * this._lampShare();
+    }
+    // a lit lamp shines in its own palette colours, kept to the colour of its light (brightened, a pale lens would turn white); unlit it has the glow map every other part has
+    for (const m of this.lamps || []) {
+      m.userData.unlit ||= { strength: m.emissiveIntensity, colour: m.emissive.clone() };
+      const { strength, colour } = m.userData.unlit;
+      m.emissiveMap = this.lightsOn ? m.map : m.userData.dark;
+      m.emissiveIntensity = this.lightsOn ? LAMP_SHINE : strength;
+      m.emissive = this.lightsOn ? new THREE.Color(this.tints[m.userData.lamp] ?? 0xffffff) : colour.clone();
+      m.needsUpdate = true;
     }
   }
 
@@ -448,6 +473,7 @@ export class Viewer {
     const st = this.options[group];
     if (!st) return;
     for (const [name, shown] of st.nodes) for (const node of shown) node.visible = name === choice;
+    this._applyLights();
   }
 
   // ---- storeys ---------------------------------------------------------------------------------------------------------------------------
@@ -474,9 +500,22 @@ export class Viewer {
   // ---- moving parts ----------------------------------------------------------------------------------------------------------------------
   _parts(root, asset) {
     const defs = asset.parts || {};
+    this.lamps = []; // the materials of the lamp nodes: nothing to open, lit by the Lights switch
+    this.tints = {}; // lamp node -> the colour of its light, filled from the interactions file
     for (const [role, d] of Object.entries(defs)) {
       const node = root.getObjectByName(role);
       if (!node) continue;
+      if (d.kind === 'lamp') {
+        node.traverse((o) => {
+          if (!o.isMesh) return;
+          o.material = copyMaterial(o.material);
+          o.material.userData.lamp = role;
+          // (after the copy: a material's userData is copied as JSON)
+          o.material.userData.baseGlow = o.material.userData.dark = o.material.emissiveMap;
+          this.lamps.push(o.material);
+        });
+        continue;
+      }
       const axis = new THREE.Vector3(...d.axis).normalize();
       const rest = d.rest || 0;
       const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, under: d.under || [], meshes: [], s: 0, target: 0, storey: this._storeyOf(node) };
@@ -526,9 +565,19 @@ export class Viewer {
   togglePart(role) {
     const st = this.parts[role];
     if (!st) return;
-    st.target = st.target > 0.5 ? 0 : 1;
+    this._setTarget(st, st.target > 0.5 ? 0 : 1);
     this.onPartsChanged(this.partStates());
     this._applyLights();
+  }
+
+  // Opening a part opens what lies over it (its `under`) too; closing one closes every part it lies over.
+  _setTarget(st, target) {
+    st.target = target;
+    if (target) {
+      for (const role of st.under) if (this.parts[role]) this.parts[role].target = 1;
+    } else {
+      for (const p of Object.values(this.parts)) if (p.under.includes(st.role)) p.target = 0;
+    }
   }
 
   setAllParts(open) {
@@ -753,7 +802,7 @@ export class Viewer {
     this._applyPart(st);
   }
 
-  // A part with `under` (a box's short flaps) lies below others when shut: those swing out of the way first and wait until it has arrived.
+  // A part with `under` (a box's short flaps, a saucer's ramp) has others over it when shut: those move out of the way first and wait until it has arrived.
   _goal(st) {
     const waited = Object.values(this.parts).some((p) => p.under.includes(st.role) && p.s !== p.target);
     return waited ? Math.max(st.target, clearOf(st)) : st.target;

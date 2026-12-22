@@ -16,7 +16,7 @@ globalThis.document = { getElementById: (id) => (nodes[id] ??= {}) };
 const viewer = Object.create(Viewer.prototype);
 Object.assign(viewer, { lightsOn: true, evenLight: false, highlight: null, root: null, onPartsChanged() {},
   ambient: [[{ intensity: 0 }, 1]], lights: [{ when: 'door_open', base: 10, light: {} }, { when: 'on', base: 10, light: {} }],
-  parts: { Door: { role: 'Door', kind: 'hinge', target: 0 } } });
+  parts: { Door: { role: 'Door', kind: 'hinge', under: [], target: 0 } } });
 const row = { part: { part: 'Body', swatch: 5 }, quick: {}, button: { setAttribute() {} },
   node: { hidden: false, classList: { toggle() {} }, parentElement: null } };
 const panel = Object.create(Panel.prototype);
