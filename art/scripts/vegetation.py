@@ -21,7 +21,9 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import props_lib
-for _m in (common, props_lib):
+import shapes
+import trees
+for _m in (common, props_lib, shapes, trees):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
@@ -46,26 +48,6 @@ def blob(p, colour, centre, radius, n=7, squash=1.0, rings=5, jitter=0.12, seed=
             pts.append(Vector((cx + r * wob * cos(a), cy + r * wob * sin(a), z)))
         ring_pts.append(pts)
     p.loft_rings(colour, ring_pts)
-
-
-def oak(name="FM_TreeOak_01", scale=1.0):
-    p = Prop(name)
-    p.cyl("bark", (0, 0, 1.4), 0.32, 2.8, n=7, top_radius=0.2)
-    for az, z in ((0, 2.5), (180, 2.7)):
-        branch(p, "bark", z, az, 38, 1.4, 0.1, 0.06, 0.32 - 0.12 * z / 2.8)
-    blob(p, "leaf_dark", (0, 0, 5.2), 2.4, n=8, squash=0.85, seed=1)
-    blob(p, "leaf_dark", (1.7, 0.4, 4.4), 1.6, n=7, squash=0.8, seed=2)
-    blob(p, "leaf_dark", (-1.6, -0.5, 4.6), 1.7, n=7, squash=0.8, seed=3)
-    blob(p, "corn_leaf", (0.2, -0.3, 6.5), 1.3, n=7, squash=0.8, seed=4)
-    return p
-
-
-def pine(name="FM_TreePine_01"):
-    p = Prop(name)
-    p.cyl("bark", (0, 0, 1.0), 0.22, 2.0, n=6, top_radius=0.16)
-    for z, r, h in ((1.8, 1.9, 2.2), (3.2, 1.5, 2.0), (4.6, 1.1, 1.8), (5.8, 0.7, 1.5)):
-        p.cyl("pine", (0, 0, z + h / 2), r, h, n=7, top_radius=0.0001)
-    return p
 
 
 def branch(p, colour, z, azimuth, tilt, length, r0, r1, trunk_r):
@@ -218,7 +200,7 @@ def corn_stalk(name="FM_CornStalk_01"):
     return p
 
 
-VEG = {"oak": oak, "pine": pine, "dead_tree": dead_tree, "bush": bush, "boulder": boulder, "stump": stump, "corn_strip": corn_strip_1, "corn_strip_2": corn_strip_2, "corn_strip_3": corn_strip_3, "corn_strip_4": corn_strip_4, "corn_stalk": corn_stalk}
+VEG = {"oak": trees.oak, "pine": trees.pine, "dead_tree": dead_tree, "bush": bush, "boulder": boulder, "stump": stump, "corn_strip": corn_strip_1, "corn_strip_2": corn_strip_2, "corn_strip_3": corn_strip_3, "corn_strip_4": corn_strip_4, "corn_stalk": corn_stalk}
 names = globals().get("VEG_LIST") or list(VEG)
 x = 0.0
 for key in names:
