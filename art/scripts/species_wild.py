@@ -143,7 +143,7 @@ def _adult(name, neck=1.0, chest=1.0, more=()):
     head = [_BACK, _BACK, _BACK, "DAACC", "CCCCC", "KKCCC"]                     # a dark bridge, a white band behind the black nose and a white throat
     coat = {"hide": [_BACK] * 2 + ["AAAAA"] * 3 + [_BACK] * 3 + ["AAAAA"] * 3, "body": [_BACK] * 6, "neck": [_BACK] * 2, "head": head, "head_caps": "AK",
             "front": ["A"] * 7 + ["F"], "hind": ["A"] * 6 + ["F"], "tail": ["AAWWWW"] * 4, "ears": ["AAAA"] * 3 + ["DDDD"]}
-    return ps.pet(name, {"A": "tan", "C": CREAM, "D": "brown_coat", "E": "black", "F": DARK, "K": "rubber", "P": CREAM, "W": W, "H": "enamel_white"}, d, coat)
+    return ps.pet(name, {"A": "tan", "C": CREAM, "D": "brown_coat", "E": "black", "F": DARK, "K": "rubber", "P": CREAM, "W": CREAM, "H": "enamel_white"}, d, coat)       # "W": the white of the tail goes with the belly's
 
 
 DEER_DOE = _adult("DeerDoe")

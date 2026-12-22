@@ -331,8 +331,8 @@ PAINTS = {
     "GS_BaseballBat_Metal_01": {"base": "Metal", "parts": {"Barrel": "truck_blue", "Grip": "rubber"}, "presets": {
         "Wood": {"was": "GS_BaseballBat_Wood_01", "set": {"Barrel": "#C9A06A", "Grip": "#1B1B1E"}}}},
     # the wild animals: the coat is one swatch, so a preset or a colour of one's own takes all of it
-    "GN_DeerDoe_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Tail": "paint_white", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
-    "GN_DeerBuck_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Antlers": "horn_cream", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Tail": "paint_white", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
+    "GN_DeerDoe_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
+    "GN_DeerBuck_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Antlers": "horn_cream", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
     "GN_DeerFawn_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Spots and tail": "paint_white", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
     "GN_Bear_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Muzzle": "tan", "Ear linings": "dark_brown"}, "presets": {"Cinnamon": {"set": {"Coat": "#8A4B2A"}}, "Blonde": {"set": {"Coat": "#C9A36A"}}}},
     "GN_Raccoon_faceted_01": {"base": "Grey", "parts": {"Coat": "fur_grey", "Mask, feet and tail rings": "black", "Face": "paint_white"}, "presets": {"Pale": {"set": {"Coat": "#C4BEB0"}}, "Dark": {"set": {"Coat": "#55534F"}}}},
@@ -931,11 +931,19 @@ BUILD.update(catalog_rooms.BUILD_ROOMS)
 for _id, _r in catalog_rooms.ASSETS_ROOMS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
-
 # ===== Containers and street furniture (tools/catalog_street.py) =====================================================
 import catalog_street  # noqa: E402
 
 BUILD.update(catalog_street.BUILD_STREET)
 PAINTS.update(catalog_street.PAINTS_STREET)
 for _id, _r in catalog_street.ASSETS_STREET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Sea life (tools/catalog_sea.py) ================================================================================
+import catalog_sea  # noqa: E402
+
+BUILD.update(catalog_sea.BUILD_SEA)
+PAINTS.update(catalog_sea.PAINTS_SEA)
+for _id, _r in catalog_sea.ASSETS_SEA.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
