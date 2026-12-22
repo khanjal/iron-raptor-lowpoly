@@ -187,7 +187,7 @@ BUILD = {
     "office_furniture": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["desks", "seating", "FilingCabinet", "Whiteboard_Stand"]}, "ids": ['GO_Desk_Wood_01', 'GO_Desk_Steel_01', 'GO_Desk_L_01', 'GO_ConferenceTable_01', 'GO_Chair_Office_01', 'GO_FilingCabinet_01', 'GO_Whiteboard_Stand_01']},
     "office_cubicle": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["cubicle"]}, "ids": ['GO_Cubicle_Panel_Low_01', 'GO_Cubicle_Panel_High_01', 'GO_Cubicle_Panel_Glass_01', 'GO_Cubicle_Worksurface_01', 'GO_Cubicle_OverheadBin_01', 'GO_Cubicle_Pod_01']},
     "office_equipment": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["Copier", "Printer_Desktop", "WaterCooler", "Shredder", "Wastebasket", "desktop"]}, "ids": ['GO_Copier_01', 'GO_Printer_Desktop_01', 'GO_WaterCooler_01', 'GO_Shredder_01', 'GO_Wastebasket_01', 'GO_Workstation_01', 'GO_Phone_01']},
-    "people": {"kind": "people", "clips": ["Idle", "Walk", "Run", "Sit"],
+    "people": {"kind": "people", "clips": ["Idle", "Walk", "Run", "Sit", "Look"],
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",
@@ -580,6 +580,46 @@ PAINTS = {
             "Marble": (("linen", None, None),),
         }),
 }
+
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+# The people's presets: a skin tone, a hair colour or a set of clothes, each on top of the person's own paint. Their parts are the ones part_names.json lists.
+SKIN_TONES = {"Pale skin": "skin_pale", "Fair skin": "skin", "Tan skin": "skin_tan", "Brown skin": "skin_dark", "Deep skin": "skin_deep"}
+HAIR_COLOURS = {"Black hair": "hair_black", "Brown hair": "dark_brown", "Blond hair": "hair_blond", "Red hair": "rust", "Grey hair": "hair_grey"}
+CLOTHES = {                                   # name -> (top, bottoms, shoes, the one more)
+    "Earth clothes": ("#7A6A42", "#4A3322", "#2E2420", "#C9A25A"),
+    "Blue clothes": ("#3F5F8C", "#2B3A55", "#1B1B1E", "#A9B5C4"),
+    "Dark clothes": ("#2E2E32", "#1B1B1E", "#1B1B1E", "#5A5F66"),
+    "Bright clothes": ("#B8443B", "#E9DCC0", "#4A3322", "#E0B83A"),
+}
+BOTTOMS, FOOTWEAR = ("Trousers", "Bodice"), ("Shoes", "Boots")
+
+
+def _person_presets(parts):
+    """{preset name: {"set": {part: colour}}} for a person with these {part name: swatch}."""
+    out = {name: {"set": {"Skin": swatch}} for name, swatch in SKIN_TONES.items() if parts["Skin"] != swatch}
+    out.update({name: {"set": {"Hair": swatch}} for name, swatch in HAIR_COLOURS.items() if "Hair" in parts and parts["Hair"] != swatch})
+    clothes = [part for part in parts if part not in ("Skin", "Hair")]
+    for name, (top, bottoms, shoes, more) in CLOTHES.items():
+        colours = {part: bottoms if part in BOTTOMS else shoes if part in FOOTWEAR else more for part in clothes}
+        out[name] = {"set": {**colours, clothes[0]: top}}
+    return out
+
+
+def _people_paints():
+    listed = json.loads((Path(__file__).resolve().parent.parent / "art" / "data" / "part_names.json").read_text(encoding="utf-8"))
+    out = {}
+    for pid, names in listed.items():
+        if not pid.startswith("GP_") or "Skin" not in names.values() or "Hair" not in names.values():
+            continue                                                    # the aliens keep the common colours
+        parts = {names["$main"] if at == 0 else names[swatch]: swatch for at, swatch in enumerate(names["$parts"])}
+        out[pid] = {"base": "As drawn", "parts": parts, "presets": _person_presets(parts), "chip": "changed"}
+    return out
+
+
+PAINTS.update(_people_paints())
+
 
 # nature: rocks, cave and ice (the colour table of docs/assets/briefs/nature.md)
 NT_STONE, NT_TOP, NT_WET, NT_LOW, NT_SHEET = "Stone", "Weathered top", "Wet top", "Lower part", "Cream bands"

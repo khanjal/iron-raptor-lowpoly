@@ -19,6 +19,19 @@ import common
 DATA = common.REPO / "art" / "data" / "ual_skeleton.json"
 
 
+def add_eyes(rig, places):
+    """Append the bones Eye_L and Eye_R, children of Head, from places (side -> (head, tail)): each starts on its eye and stands square to the face.
+    The bones of the library keep their names and order."""
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    bones = rig.data.edit_bones
+    for side, (head, tail) in sorted(places.items()):
+        eb = bones.get(f"Eye_{side}") or bones.new(f"Eye_{side}")
+        eb.head, eb.tail = head, tail
+        eb.parent = bones["Head"]
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def build(rig_name, collection):
     """Create the armature object in collection from the stored skeleton; returns it."""
     spec = json.loads(DATA.read_text())["bones"]
