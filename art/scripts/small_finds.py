@@ -151,7 +151,10 @@ def _arrow_up(x, z0, z1, shaft=0.045, head=0.09, neck=0.085):
 
 @piece("StopAhead")
 def stop_ahead():
-    octagon = lambda a: inlay.regular(8, a / cos(pi / 8), 0.0, 0.085, turn=22.5)
+
+    def octagon(apothem):
+        return inlay.regular(8, apothem / cos(pi / 8), 0.0, 0.085, turn=22.5)
+
     return _warning("GR_Sign_StopAhead_01", [(WHITE, octagon(0.125)), (RED, octagon(0.11)), (BLACK, _arrow_up(0.0, -0.23, -0.055))])
 
 
