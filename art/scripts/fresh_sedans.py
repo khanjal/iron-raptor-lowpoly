@@ -11,7 +11,7 @@ import engines
 import props_lib
 from fresh_vehicles import (AMBER, BLK, CABIN, CABIN_TAG, CARGO, CARGO_1, CEILING, DARK, DOOR_R, ENGINE, FACTS, FLOOR, FRONT_DOOR, GAP,
                             HINGE, LAMP, LID_R, RED, TRIM, WHITE, FOUR_SIZE, V8_SIZE, _hood_cowl, _rod, _roof_rails, bay_fittings, hinge_arm, hinge_bracket, under_frame, arch_lip, belt_strap, bench_seat, bucket_seat, bumper,
-                            crease, dashboard, disc, door, driveline, engine_bay, exhaust_run, fuel_flap, grille, hexa, hinge, inlay, interp, mark, pane, pedals, plate, prism, rect, seat_mark,
+                            crease, dashboard, disc, door, driveline, engine_bay, exhaust_run, fuel_flap, grille, hexa, hinge, inlay, interp, mark, pane, pedals, plate, prism, rect, screen_pillar, seat_mark,
                             shoulder, side_body, slope, span, spare_wheel, steering_wheel, tag, wheel, wheel_liner, wheel_strap)
 
 FLOOR_Z = 0.20
@@ -77,7 +77,7 @@ class Sedan:
         side_body(p, body, s * hw, 1.765, 2.40, 0.36, belt)
         for y in (-1.35, 1.35):
             arch_lip(p, s * hw, y, r, ARCH_R, 0.24)
-        span(p, BLK, s * 0.80, s * (hw - 0.012), -0.93, 0.93, 0.18, 0.229)
+        span(p, BLK, s * 0.80, s * (hw - 0.012), -0.965, 0.93, 0.18, 0.2345)
         for ya, yb in ((-2.385, -1.765), (-1.765, F_DOOR - DOOR_R - GAP), (0.90, 1.765), (1.765, 2.385)):
             if self.shoulder_line:
                 crease(p, self.crease_colour or body, s, hw, shoulder(belt, ya, yb))
@@ -114,9 +114,7 @@ class Sedan:
     def pillars(self, s):
         p, hw, body = self.p, self.hw, self.body
         top = self.ceiling
-        foot = [(hw - 0.005, -0.965, 0.975), (hw - 0.005, -0.915, 0.975), (hw - 0.065, -0.915, 0.975), (hw - 0.065, -0.965, 0.975)]
-        head = [(hw - 0.145, -0.535, top), (hw - 0.145, -0.485, top), (hw - 0.20, -0.485, top), (hw - 0.20, -0.535, top)]
-        hexa(p, body, [(s * x, y, z) for x, y, z in foot], [(s * x, y, z) for x, y, z in head])
+        screen_pillar(p, body, s, self.screen(), (hw - 0.095, hw - 0.205), ((hw - 0.025, -0.78, interp(self.belt, -0.78)), (hw - 0.145, -0.45, top - 0.045)), 0.04)
         b = R_DOOR - DOOR_R - GAP - 0.03
         side_body(p, body, s * hw, b, b + 0.03, 0.23, self.belt)
         _rod(p, BLK, (s * (hw - 0.16), b + 0.015, 0.24), (s * (hw - 0.16), b + 0.015, 0.99), 0.05)
@@ -228,7 +226,7 @@ class Sedan:
                 hinge_arm(p, s * 0.76, (0, 1.53, z), 1.82, interp(belt, 1.82) - 0.045)
             for ya, yb in ((1.53, 2.25), (2.25, 2.405)):
                 slope(p, body, -0.792, 0.792, (ya, interp(belt, ya)), (yb, interp(belt, yb)), 0.028)
-            span(p, body, -0.792, 0.792, 2.372, 2.40, 0.745, 0.905)
+            span(p, body, -0.792, 0.792, 2.372, 2.40, 0.745, interp(belt, 2.40) - 0.015)
             span(p, TRIM, -0.12, 0.12, 2.398, 2.41, 0.82, 0.85)
         span(p, body, -hw + 0.061, hw - 0.061, 2.345, 2.40, 0.40, 0.737)
         self.tail()
@@ -259,7 +257,7 @@ class Sedan:
             hexa(p, roof, [(-x0, -0.53, top), (x0, -0.53, top), (x0, 1.19, top), (-x0, 1.19, top)],
                  [(-x1, -0.44, self.roof_top), (x1, -0.44, self.roof_top), (x1, 1.10, self.roof_top), (-x1, 1.10, self.roof_top)])
         span(p, BLK, -0.14, 0.14, -0.48, -0.44, top - 0.06, top - 0.001)
-        _roof_rails(p, roof, x0, -0.53, 1.19, top)
+        _roof_rails(p, roof, x0, -0.53, 1.19, top, 0.0225)
 
     def fittings(self):
         """Whatever the variant adds."""
@@ -281,8 +279,8 @@ class Taxi(Sedan):
             plate(p, BLK, x - 0.025, x + 0.025, -2.421, 0.555, 0.775, -1)
         for s in (-1, 1):
             for x in (0.49, 0.69):
-                disc(p, TRIM, "y", (s * x, -2.41, 0.68), 0.094, 8, -1, deep=0.012)
-                disc(p, WHITE, "y", (s * x, -2.411, 0.68), 0.066, 8, -1)
+                disc(p, TRIM, "y", (s * x, -2.41, 0.68), 0.094, 7, -1, deep=0.012)
+                disc(p, WHITE, "y", (s * x, -2.411, 0.68), 0.066, 7, -1)
             plate(p, AMBER, s * 0.45, s * 0.73, -2.408, 0.52, 0.56, -1)
         bumper(p, hw + 0.03, -2.395, -1, 0.36, 0.50)
         for s in (-1, 1):
@@ -422,7 +420,7 @@ class Police(Sedan):
         for x in (0.07, 0.0):
             disc(p, TRIM, "y", (x, -0.699, 0.66), 0.018, 6, 1)
         span(p, AMBER, -0.10, -0.03, -0.702, -0.694, 0.64, 0.685)
-        span(p, BLK, -0.17, -0.13, -0.77, -0.71, 0.62, 0.70)
+        span(p, BLK, -0.157, -0.117, -0.77, -0.71, 0.62, 0.70)
         _rod(p, DARK, (0, -0.55, HIP - 0.10), (0, -0.50, 0.73), 0.035)
         span(p, BLK, -0.13, 0.13, -0.50, -0.47, 0.72, 0.89)
         span(p, "screen", -0.11, 0.11, -0.471, -0.466, 0.74, 0.87)

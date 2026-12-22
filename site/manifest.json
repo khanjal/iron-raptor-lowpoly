@@ -23021,7 +23021,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5672,
+   "triangles": 5674,
    "size": [
     2.086,
     1.845,
@@ -23250,7 +23250,7 @@
    "triangles": 3728,
    "size": [
     2.902,
-    2.933,
+    2.93,
     3.91
    ],
    "glb": "models/GV_Tractor_01.glb",
@@ -23427,7 +23427,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5636,
+   "triangles": 5632,
    "size": [
     2.09,
     2.52,
@@ -23504,7 +23504,7 @@
       0
      ],
      "pivot": [
-      -0.96,
+      -0.95,
       0.755,
       1.874
      ],
@@ -23519,7 +23519,7 @@
       0
      ],
      "pivot": [
-      0.96,
+      0.95,
       0.755,
       1.874
      ],
@@ -23763,7 +23763,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5972,
+   "triangles": 5978,
    "size": [
     2.03,
     1.645,
@@ -23990,7 +23990,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5576,
+   "triangles": 5584,
    "size": [
     1.96,
     1.505,
@@ -24248,7 +24248,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5726,
+   "triangles": 5790,
    "size": [
     2.675,
     1.973,
@@ -24474,7 +24474,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5998,
+   "triangles": 5990,
    "size": [
     1.96,
     1.735,
@@ -24694,7 +24694,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5012,
+   "triangles": 5004,
    "size": [
     2.09,
     2.272,
@@ -24771,7 +24771,7 @@
       0
      ],
      "pivot": [
-      -0.96,
+      -0.95,
       0.755,
       1.874
      ],
@@ -24786,7 +24786,7 @@
       0
      ],
      "pivot": [
-      0.96,
+      0.95,
       0.755,
       1.874
      ],

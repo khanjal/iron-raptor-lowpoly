@@ -6,11 +6,14 @@ hangs tilted and open, the boot lid does not shut and one rear door is a grey on
 
 import math
 
+import bmesh
+
 import fresh_sedans
 from fresh_sedans import F_DOOR, R_DOOR, Sedan
 from fresh_vehicles import BLK, DARK, DOOR_R, FRONT_DOOR, GAP, GLASS, LAMP, TRIM, AMBER, _rod, bumper, door, grille, inlay, plate, span, window_jambs
 
 FLAT_DROP = 0.09                 # how far the hub of the flat wheel has come down
+KINK = -0.35                       # across the nose: the crumple begins here, towards the front left corner
 SAG = 0.055                      # how far the free end of the hanging door has dropped
 
 
@@ -32,10 +35,13 @@ class Wreck(Sedan):
         meshes = [self.p.parts] + [g["parts"] for role, g in self.p.groups.items() if role == "Hood"]
         for parts in meshes:
             for bm in parts.values():
+                front = [f for f in bm.faces if min(v.co.y for v in f.verts) < -2.2]
+                cut = set(front) | {e for f in front for e in f.edges} | {v for f in front for v in f.verts}
+                bmesh.ops.bisect_plane(bm, geom=list(cut), plane_co=(KINK, 0, 0), plane_no=(1, 0, 0))     # so the nose panel bends with its grille
                 for v in bm.verts:
                     x, y, z = v.co
                     t = min(max((-1.45 - y) / 0.97, 0.0), 1.0)
-                    side = min(max((x + 0.35) / 1.25, 0.0), 1.0)
+                    side = min(max((x - KINK) / 1.25, 0.0), 1.0)
                     if t:
                         v.co = (x - 0.06 * t * side, y + 0.44 * t * t * (0.2 + 0.8 * side),
                                 z + 0.13 * math.sin(math.pi * 1.6 * t) * side)

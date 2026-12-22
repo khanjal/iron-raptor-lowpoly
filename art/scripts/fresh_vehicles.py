@@ -446,8 +446,8 @@ def instruments(p, x, y_face, z_top):
         a = math.radians(turn)
         tip = (cx + 0.037 * math.cos(a), cz + 0.037 * math.sin(a))
         side = (0.005 * math.sin(a), -0.005 * math.cos(a))
-        p.poly(RED, [(cx + side[0], y_face + 0.0125, cz + side[1]), (tip[0], y_face + 0.0125, tip[1]),
-                     (cx - side[0], y_face + 0.0125, cz - side[1])], facing=(0, 1, 0))
+        p.poly(RED, [(cx + side[0], y_face + 0.0114, cz + side[1]), (tip[0], y_face + 0.0114, tip[1]),
+                     (cx - side[0], y_face + 0.0114, cz - side[1])], facing=(0, 1, 0))
 
 
 def pedals(p, x, y_wall, z_floor):
@@ -587,15 +587,33 @@ def _window(p, s, window, belt):
 
 
 def pane(p, x_low, x_high, low, high, facing_y):
-    """A windscreen or rear window from (y, z) low to (y, z) high in three panes, the outer two swept back (so that each catches the light
-    differently), with a dark seal round it."""
+    """A windscreen or rear window from (y, z) low to (y, z) high in three panes, the outer two swept back at the foot (so that each catches
+    the light differently), with a dark seal round it. The head is one straight line: the edge the roof meets."""
     sweep = -SWEEP * facing_y
-    rows = [[(k * x, y + (sweep if abs(k) == 1 else 0.0), z) for k, x in ((-1, x_wide), (-0.5, x_wide), (0.5, x_wide), (1, x_wide))]
-            for (y, z), x_wide in ((low, x_low), (high, x_high))]
+    rows = [[(k * x_wide, y + (swept if abs(k) == 1 else 0.0), z) for k in (-1, -0.5, 0.5, 1)]
+            for (y, z), x_wide, swept in ((low, x_low, sweep), (high, x_high, 0.0))]
     edge = rows[0] + rows[1][::-1]
     frame(p, BLK, edge, 0.038)
     for k in range(3):
         p.poly(GLASS, [rows[0][k], rows[0][k + 1], rows[1][k + 1], rows[1][k]], facing=(0, facing_y, 0.5))
+
+
+def screen_pillar(p, body, s, screen, widths, door_edge, depth):
+    """The windscreen pillar on side s and the fixed quarter glass behind it, up to the front edge of the door's window, so that no daylight
+    is left between windscreen, roof and door frame.
+
+    screen: the windscreen's ((y, z) foot, (y, z) head); widths: its half widths there; door_edge: the low and high front corners of the
+    door's window as (x, y, z) on the left side; depth: how far the pillar reaches behind the windscreen's edge."""
+    rings, glass = [], []
+    for ((y, z), swept, sink), wide, (dx, _, _) in zip(((screen[0], SWEEP, 0.008), (screen[1], 0.0, 0.0)), widths, door_edge):
+        z -= sink                                                         # the foot stands in the body, not on it
+        inner, outer = s * (wide - 0.02), s * (dx - 0.01)
+        back = y + swept + depth
+        rings.append([(inner, y - 0.02, z), (outer, y - 0.02, z), (outer, back, z), (inner, back, z)])
+        glass.append((s * (wide + dx - 0.03) / 2, back - 0.005, z))
+    hexa(p, body, rings[0], rings[1])
+    low, high = ((s * x, y, z) for x, y, z in door_edge)
+    p.poly(GLASS, [glass[0], glass[1], high, low], facing=(s, 0, 0))
 
 
 def lamps_front(p, x, y, z, w=0.30, h=0.11):
@@ -783,11 +801,11 @@ def _inside(q, face, solids):
     return False
 
 
-def _roof_rails(p, body, half_w, y_front, y_rear, top):
+def _roof_rails(p, body, half_w, y_front, y_rear, top, drop):
     """The header over the windscreen and the rails over the doors, under the roof panel: no slit of daylight at the corners."""
-    span(p, body, -half_w, half_w, y_front, y_front + 0.06, top - 0.021, top + 0.001)
+    span(p, body, -half_w, half_w, y_front, y_front + 0.06, top - drop, top + 0.001)
     for s in (-1, 1):
-        span(p, body, s * (half_w - 0.085), s * half_w, y_front + 0.055, y_rear, top - 0.021, top + 0.001)
+        span(p, body, s * (half_w - 0.085), s * half_w, y_front + 0.055, y_rear, top - drop, top + 0.001)
 
 
 def _hood_cowl(p, colour, y_hinge, z_top, half_w):
@@ -811,6 +829,7 @@ PICKUP_FLOOR = 0.52
 PICKUP_HIP = PICKUP_FLOOR + 0.30
 PICKUP_TOP = 1.80                  # the inside of the roof
 PICKUP_SCREEN = ((-1.02, 1.215), (-0.72, PICKUP_TOP - 0.008))
+PICKUP_SCREEN_W = (0.855, 0.755)   # its half widths at the foot and the head
 
 
 def pickup(body=BODY_BLUE, name="GV_Pickup_01"):
@@ -832,7 +851,7 @@ def pickup(body=BODY_BLUE, name="GV_Pickup_01"):
              [(-0.76, -0.62, roof + 0.025), (0.76, -0.62, roof + 0.025), (0.76, 0.98, roof + 0.025), (-0.76, 0.98, roof + 0.025)])
     for x in (-0.25, 0.0, 0.25):
         span(p, AMBER, x - 0.04, x + 0.04, -0.66, -0.60, roof + 0.02, roof + 0.045)
-    _roof_rails(p, body, 0.84, -0.73, 1.065, roof)
+    _roof_rails(p, body, 0.84, -0.73, 1.065, roof, 0.0275)
     FACTS[name][CEILING] = roof
     return p
 
@@ -860,9 +879,7 @@ def _pickup_side(p, body, s, hw, belt):
          (x_low, x_high, top, (-0.89, -0.64, -0.06, -0.06)), mirror_at=(BLK, 0.955, -0.84, 1.12), extra=paint)
     door(p, f"Door_R{side}", s, body, (s * 0.94, 0.06, 0.89), [(0.06, 0.52), (0.985, 0.52)], belt,
          (x_low, x_high, top, (0.12, 0.12, 0.928, 0.953)), extra=paint)
-    foot = [(hw - 0.005, -1.07, 1.21), (hw - 0.005, -1.015, 1.21), (hw - 0.08, -1.015, 1.21), (hw - 0.08, -1.07, 1.21)]
-    head = [(hw - 0.15, -0.74, PICKUP_TOP), (hw - 0.15, -0.685, PICKUP_TOP), (hw - 0.22, -0.685, PICKUP_TOP), (hw - 0.22, -0.74, PICKUP_TOP)]
-    hexa(p, body, [(s * x, y, z) for x, y, z in foot], [(s * x, y, z) for x, y, z in head])
+    screen_pillar(p, body, s, PICKUP_SCREEN, PICKUP_SCREEN_W, ((x_low, -0.89, interp(belt, -0.89)), (x_high, -0.64, top)), 0.04)
     side_body(p, body, s * hw, 0.06 - DOOR_R - GAP - 0.03, 0.06 - DOOR_R - GAP, 0.51, belt)
     _rod(p, BLK, (s * 0.82, 0.01, 0.50), (s * 0.82, 0.01, 1.22), 0.06)
     _rod(p, BLK, (s * 0.825, 0.01, 1.21), (s * 0.73, 0.01, PICKUP_TOP), 0.05)
@@ -882,7 +899,7 @@ def _pickup_front(p, body, hw, belt):
     span(p, body, -hw + 0.061, hw - 0.061, -2.70, -2.62, 0.62, 1.105)
     span(p, TRIM, -0.55, 0.55, -2.712, -2.69, 0.74, 1.095)
     grille(p, 0.48, -2.718, 0.77, 1.065, bars=4)
-    span(p, body, -0.07, 0.07, -2.745, -2.735, 0.87, 0.97)
+    span(p, body, -0.07, 0.07, -2.745, -2.729, 0.87, 0.97)
     for z in (0.83, 1.015):
         lamps_front(p, 0.70, -2.70, z, w=0.14, h=0.11)
     bumper(p, hw + 0.012, -2.695, -1, 0.53, 0.70)
@@ -926,7 +943,7 @@ def _pickup_cabin(p, body):
     span(p, FLOOR, -0.895, 0.895, -1.31, 1.03, floor - 0.02, floor)
     y_front, y_rear, x = -0.36, 0.60, 0.45
     with tag(p, CABIN_TAG):
-        dashboard(p, 0.874, -1.03, -0.892, hip_z, -x, PICKUP_SCREEN)
+        dashboard(p, 0.874, -1.056, -0.892, hip_z, -x, PICKUP_SCREEN)
         steering_wheel(p, (x, -0.76, hip_z + 0.31), 0.165, (x, -0.90, hip_z + 0.21))
         pedals(p, x, -1.31, floor)
         for s in (-1, 1):
@@ -942,7 +959,7 @@ def _pickup_cabin(p, body):
     span(p, BLK, -0.505, 0.505, 1.023, 1.053, 1.196, 1.23)
     p.poly(GLASS, [(-0.5, 1.04, 1.22), (0.5, 1.04, 1.22), (0.5, 1.04, top - 0.04), (-0.5, 1.04, top - 0.04)], facing=(0, 1, 0))
     span(p, body, -0.505, 0.505, 1.02, 1.06, top - 0.045, top)
-    pane(p, 0.855, 0.755, *PICKUP_SCREEN, -1)
+    pane(p, *PICKUP_SCREEN_W, *PICKUP_SCREEN, -1)
 
 
 def _pickup_bed(p, body, hw):
@@ -974,6 +991,8 @@ def _pickup_bed(p, body, hw):
 
 # ===== ambulance ==================================================================================================================
 AMBULANCE_SCREEN = ((-1.975, 1.305), (-1.56, 2.07))
+AMBULANCE_SCREEN_W = (0.90, 0.86)
+CAB_WINDOW_W = (0.935, 0.89)        # the cab door window's half widths at the belt and the top
 
 
 def ambulance(body="paint_white", name="GV_Ambulance_White_01"):
@@ -1000,17 +1019,17 @@ def _cab_side(p, body, s, hw, belt, top=2.38, extra=None):
     side = "L" if s > 0 else "R"
     side_body(p, body, s * hw, -2.78, -1.874 - DOOR_R - GAP, 0.50, belt, arch=(-1.75, 0.36, 0.45), drop=0.18)
     arc = [(-1.75 + 0.47 * math.cos(math.radians(a)), 0.36 + 0.47 * math.sin(math.radians(a))) for a in (104, 85, 65, 45, 25, 13)]
-    door(p, f"{FRONT_DOOR}{side}", s, body, (s * 0.96, -1.874, 0.755), [(-1.874, arc[0][1])] + arc + [(-0.93, 0.47)], belt,
-         (0.945, 0.90, 1.98, (-1.72, -1.38, -0.97, -0.97)), limit=70.0,
+    door(p, f"{FRONT_DOOR}{side}", s, body, (s * (hw - DOOR_R), -1.874, 0.755), [(-1.874, arc[0][1])] + arc + [(-0.93, 0.47)], belt,
+         (CAB_WINDOW_W[0], CAB_WINDOW_W[1], 1.98, (-1.72, -1.38, -0.97, -0.97)), limit=70.0,
          mirror_at=(BLK, 0.97, -1.80, 1.18), extra=extra)
     belt_strap(p, s, (0.893, -0.912, 0.70), (0.893, -0.912, 1.68))
-    prism(p, body, [(-1.30, 0.34), (-0.915, 0.34), (-0.915, 0.455), (-1.28, 0.455)], s * 0.90, s * 0.975)
+    prism(p, body, [(-1.30, 0.34), (-0.915, 0.34), (-0.915, 0.4695), (-1.28, 0.4695)], s * 0.90, s * 0.975)
     span(p, BLK, s * 0.80, s * 1.0, -1.26, -0.92, 0.30, 0.345)
     for y in (-1.20, -0.98):                                          # the step's irons, off the chassis
         span(p, DARK, s * 0.43, s * 0.81, y - 0.025, y + 0.025, 0.332, 0.346)
-    _rod(p, body, (s * 0.93, -1.97, 1.29), (s * 0.89, -1.56, 2.07), 0.09)
-    span(p, body, s * 0.90, s * 0.975, -0.918, -0.86, 0.46, top - 0.02)
-    span(p, body, s * 0.86, s * 0.94, -1.58, -0.89, 2.01, 2.13)
+    screen_pillar(p, body, s, AMBULANCE_SCREEN, AMBULANCE_SCREEN_W, ((CAB_WINDOW_W[0], -1.72, interp(belt, -1.72)), (CAB_WINDOW_W[1], -1.38, 1.98)), 0.06)
+    span(p, body, s * 0.90, s * hw, -0.918, -0.857, 0.46, top - 0.02)
+    span(p, body, s * 0.86, s * 0.94, -1.58, -0.89, 2.0025, 2.13)
 
 
 def _ambulance_paint(p, body, s, hw):
@@ -1034,7 +1053,7 @@ def _cab_stripe(p, s, x_out, y0, y1):
 def _ambulance_cab_side(p, body, s, hw, belt):
     """A cab side with the box's stripe carried on over the pillar, the door and the wing."""
     _cab_side(p, body, s, hw, belt, extra=_cab_stripe)
-    for x, y0, y1 in ((0.975, -0.914, -0.864), (hw, -2.775, -1.874 - DOOR_R - GAP - 0.004)):
+    for x, y0, y1 in ((hw, -0.914, -0.861), (hw, -2.775, -1.874 - DOOR_R - GAP - 0.004)):
         stripe = rect(y0, y1, 0.82, 0.945)
         inlay(p, s, x, (stripe, [(RED, stripe, [])]))
 
@@ -1110,7 +1129,7 @@ def _truck_cab(p, floor, hip_z):
             bucket_seat(p, (s * x, y_seat, hip_z), floor, 0.58, 0.95, width=0.56)
     for n, s in ((1, 1), (2, -1)):
         seat_mark(p, n, (s * x, y_seat, hip_z))
-    pane(p, 0.90, 0.86, *AMBULANCE_SCREEN, -1)
+    pane(p, *AMBULANCE_SCREEN_W, *AMBULANCE_SCREEN, -1)
 
 
 def _ambulance_cab(p, body, floor, hip_z):
@@ -1135,10 +1154,11 @@ def _ambulance_box(p, body):
     span(p, body, -0.355, 0.355, -0.90, -0.868, 2.0, 2.38)
     p.poly(GLASS, [(-0.35, -0.884, 1.55), (0.35, -0.884, 1.55), (0.35, -0.884, 2.0), (-0.35, -0.884, 2.0)], facing=(0, 1, 0))
     hip_z = z + SEAT_DROP
+    seat = hip_z - CUSHION_DROP
     with tag(p, CABIN_TAG):
-        span(p, CUSHION, -0.90, -0.42, -0.45, 1.32, hip_z - 0.12, hip_z)
-        span(p, CABIN, -0.921, -0.50, -0.43, 1.30, z - 0.002, hip_z - 0.11)
-        span(p, CUSHION, -0.921, -0.875, -0.45, 1.32, hip_z + 0.02, hip_z + 0.55)
+        span(p, CUSHION, -0.90, -0.42, -0.45, 1.32, seat - 0.12, seat)
+        span(p, CABIN, -0.921, -0.50, -0.43, 1.30, z - 0.002, seat - 0.11)
+        span(p, CUSHION, -0.921, -0.875, -0.45, 1.32, seat - 0.002, hip_z + 0.55)
         span(p, CUSHION, -0.921, -0.87, -0.12, 0.12, hip_z + 0.62, hip_z + 0.95)
         span(p, CUSHION, -0.921, -0.87, 0.73, 0.97, hip_z + 0.62, hip_z + 0.95)
         _stretcher(p, z)
@@ -1149,8 +1169,8 @@ def _ambulance_box(p, body):
         span(p, TRIM, -0.02, 0.02, -0.5, 2.3, 2.33, 2.381)
     for n, y in ((3, 0.0), (4, 0.86)):
         seat_mark(p, n, (-0.72, y, hip_z), facing=90)
-        lap_strap(p, -0.86, -0.43, y + 0.09, y + 0.125, hip_z + 0.001)
-        span(p, BLK, -0.60, -0.54, y - 0.13, y - 0.09, hip_z - 0.002, hip_z + 0.022)
+        lap_strap(p, -0.86, -0.43, y + 0.09, y + 0.125, seat + 0.001)
+        span(p, BLK, -0.60, -0.54, y - 0.13, y - 0.09, seat - 0.002, seat + 0.022)
     mark(p, "slots", "Stretcher_1", (0.24, 0.70, 1.04), (0.55, 1.85, 0.5))
     mark(p, CARGO, CARGO_1, (-0.31, 2.02, z), (0.84, 1.30, 1.00))
 
@@ -1268,7 +1288,7 @@ def _van_left(p, body, hw):
     span(p, body, hw - 0.06, hw, -0.858, 2.69, 1.05, VAN_TOP + 0.02)
     for z in (0.93, 1.78):
         span(p, body, hw - 0.001, hw + 0.012, -0.80, 2.60, z, z + 0.05)
-    inlay(p, 1, hw, fuel_flap(body, 0.99, 1.21))
+    inlay(p, 1, hw, fuel_flap(body, -0.62, 0.83))
 
 
 def _van_right(p, body, hw):
@@ -1366,7 +1386,7 @@ def motorcycle(body="cloth_red", name="GV_Motorcycle_01"):
     _moto_exhausts(p)
     _moto_drive(p)
     _moto_stand(p)
-    for n, hip in enumerate([(0.0, 0.24, 0.82), (0.0, 0.87, 0.90)], 1):
+    for n, hip in enumerate([(0.0, 0.24, 0.89), (0.0, 0.87, 0.97)], 1):
         seat_mark(p, n, hip)
     FACTS[name][CEILING] = None
     return p
@@ -1494,12 +1514,13 @@ def _tyre(p, x, y, r, w, n, lugs):
     rings = [common.ring_x(x + dx, y, r, rr, rr, n=n, p=2.0) for dx, rr in
              ((-w / 2, r - 0.12), (-w / 2 + 0.06, r - 0.05), (w / 2 - 0.06, r - 0.05), (w / 2, r - 0.12))]
     p.loft_rings(TYRE, rings)
+    at = r - (0.0495 if r > 0.6 else 0.035)     # the lugs' middle line: the lowest stands on the ground
     for k in range(lugs):
         a = math.radians(k * 360 / lugs + 270)
         for s in (-1, 1):
             b = a + s * math.radians(180 / lugs)
-            _rod(p, TYRE, (x, y + (r - 0.047) * math.cos(a), r + (r - 0.047) * math.sin(a)),
-                 (x + s * w * 0.42, y + (r - 0.047) * math.cos(b), r + (r - 0.047) * math.sin(b)), 0.08 if r > 0.6 else 0.05)
+            _rod(p, TYRE, (x, y + at * math.cos(a), r + at * math.sin(a)),
+                 (x + s * w * 0.42, y + at * math.cos(b), r + at * math.sin(b)), 0.08 if r > 0.6 else 0.05)
 
 
 def _tractor_rear_wheel(p, body, s, role):
@@ -1584,8 +1605,9 @@ def _tractor_station(p, body):
         for x in (-0.09, 0.09):
             p.cyl("label_white", (x, -0.217, 1.66), 0.035, 0.012, n=8, axis="y")
         steering_wheel(p, (0, -0.03, z + 0.36), 0.20, (0, -0.28, 1.68))
-        p.box(DARK, (0, 0.50, (floor + z - 0.08) / 2), (0.14, 0.16, z - 0.08 - floor))
-        prism(p, BLK, [(0.15, z - 0.05), (0.17, z), (0.66, z), (0.66, z - 0.09), (0.20, z - 0.09)], -0.23, 0.23)
+        top = z - CUSHION_DROP
+        p.box(DARK, (0, 0.50, (floor + top - 0.08) / 2), (0.14, 0.16, top - 0.08 - floor))
+        prism(p, BLK, [(0.15, top - 0.05), (0.17, top), (0.66, top), (0.66, top - 0.09), (0.20, top - 0.09)], -0.23, 0.23)
         seat_back(p, 0, 0.43, z, 0.44, 0.36, 0.0)
         for s in (-1, 1):
             span(p, BLK, s * 0.26, s * 0.36, -0.22, -0.14, floor - 0.002, floor + 0.10)
