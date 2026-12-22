@@ -52,7 +52,7 @@ SIZES = {
     "CP_TentSolo_01": (None, None, 0.95), "CP_TentCabin_01": (None, None, 2.25), "CP_TentWall_01": (None, None, 2.2),
     "CP_TentCollapsed_01": (None, None, 0.85), "CP_TentTorn_01": (None, None, 1.2), "CP_Tarp_01": (None, None, 1.7),
     "CP_Tarp_02": (None, None, 1.45), "CP_ScreenHouse_01": (None, None, 2.1), "CP_Canopy_01": (3.0, 3.0, 2.6),
-    "CP_Hammock_01": (None, None, 1.36), "CP_Hammock_02": (3.3, None, None),
+    "CP_Hammock_01": (None, None, 1.36), "CP_Hammock_02": (3.54, None, 2.0),
     "CP_SitePost_01": (None, None, 1.0), "CP_SitePost_02": (0.12, 0.12, 1.0), "CP_TrailSign_01": (None, None, 1.35),
     "CP_TrailSign_02": (None, None, 1.45), "CP_TrailSign_03": (1.15, None, 0.55), "CP_InfoBoard_01": (1.7, None, 2.1),
     "CP_FoodLocker_01": (1.2, 0.76, 0.95), "CP_TentPad_01": (3.6, 3.0, None), "CP_TrailMarker_01": (0.1, 0.1, 1.1),
@@ -63,9 +63,7 @@ GROUP_CEILINGS = {"fire": 1500, "cooking": 900, "light": 900, "gear": 900, "seat
 CEILINGS = {"CP_Clothesline_01": 1600, "CP_LanternGas_01": 1200, "CP_TentPad_01": 700}
 SCATTERED = {"CP_EnamelPlate_01": "the cutlery lies beside the plate, not on it"}
 HANGING = {"CP_Clothesline_01": "the cord, the towels and the pegs hang between the posts",
-           "CP_Hammock_02": "the bed and fly hang from two rings"}
-# models whose origin is not at their foot: CP_Hammock_02's is midway between the rings it hangs from
-HUNG_ORIGIN = ("CP_Hammock_02",)
+           "CP_Hammock_02": "the bed and fly hang between two trunks"}
 # the height of the sitting surface at a point (x, z) of the model, and what it should be
 SEATS = {
     "CP_CampChair_01": ((0.0, 0.0), 0.43, 0.48), "CP_CampChair_02": ((0.0, 0.0), 0.22, 0.28),
@@ -110,14 +108,19 @@ TIPS = {"CP_Tarp_01": 0.085}     # m: how far a pole's tip stands up through the
 # model}, and its traits. A model not named here has no light, sound, switch, slot or trait.
 FIRE_FITTINGS = ({"Light_Fire": None, "Sound_Crackle": None}, ["noisy"])
 GLOBE = ((-0.046, -0.046, 0.05), (0.046, 0.046, 0.17))
+BUTTON = ((-0.014, -0.067, 0.018), (0.014, -0.058, 0.034))       # the electric lanterns' button
 FITTINGS = {
     **{f"CP_FireRing_{n:02d}": FIRE_FITTINGS for n in range(1, 6)},
     **{f"CP_FireLay_{n:02d}": FIRE_FITTINGS for n in range(1, 4)},
     "CP_FirePit_01": FIRE_FITTINGS,
     "CP_LanternGas_01": ({"Light_Lamp": ((-0.062, -0.062, 0.095), (0.062, 0.062, 0.212))}, []),
-    "CP_LanternElectric_01": ({"Light_Lamp": GLOBE}, []),
-    "CP_LanternElectric_02": ({"Light_Lamp": GLOBE}, []),
-    "CP_Headlamp_01": ({"Light_Lamp": ((-0.036, -0.137, 0.0), (0.036, -0.096, 0.046))}, []),
+    "CP_LanternElectric_01": ({"Light_Lamp": GLOBE, "Switch_Switch": BUTTON}, []),
+    "CP_LanternElectric_02": ({"Light_Lamp": GLOBE, "Switch_Switch": BUTTON}, []),
+    "CP_Headlamp_01": ({"Light_Lamp": ((-0.036, -0.137, 0.0), (0.036, -0.096, 0.046)),
+                        "Switch_Switch": ((-0.012, -0.12, 0.043), (0.012, -0.105, 0.052))}, []),
+    "CP_WaterTap_01": ({"Sound_Water": ((-0.022, -0.172, 0.65), (0.022, -0.128, 0.68)),
+                        "Switch_Tap": ((-0.05, -0.125, 0.79), (0.05, -0.025, 0.813))}, ["noisy"]),
+    "CP_TrailCamera_01": ({}, ["possess", "power"]),
     "CP_Stove_01": ({"Light_Flame": ((-0.035, -0.035, 0.14), (0.035, 0.035, 0.162)),
                      "Switch_Valve": ((0.012, -0.012, 0.094), (0.082, 0.012, 0.12))}, []),
     "CP_Stove_02": ({f"{label}{side}": box for side, x in (("Left", -0.13), ("Right", 0.13))
@@ -133,11 +136,6 @@ def camping():
 def size_and_count_faults(tris, size, ceiling):
     out = nature.size_faults(tris, size)
     return out + [f"{len(tris)} triangles, over {ceiling}"] if len(tris) > ceiling else out
-
-
-def on_the_ground(tris):
-    low = min(p[1] for t in tris for p in t)
-    return [tuple((x, y - low, z) for x, y, z in t) for t in tris]
 
 
 def held_faults(tris, colours, scattered=False, hanging=False):
@@ -456,6 +454,10 @@ def fitting_faults(found, expected, points):
             out.append(f"there is no part at {label}")
         out.extend(f"{label} controls {name}, which it has not" for name in entry.get("controls", ())
                    if not any(other.split("_", 1)[1] == name for other in emitters))
+        if label.startswith("Switch_Valve"):                          # each burner's valve turns its own flame
+            own = [f"Flame{label.removeprefix('Switch_Valve')}"]
+            if entry.get("controls") != own:
+                out.append(f"{label} controls {entry.get('controls')}, not {own}")
     return out
 
 
@@ -480,8 +482,6 @@ class CampingModels(unittest.TestCase):
         for a in camping():
             with self.subTest(a["id"]):
                 tris, colours = read_model(a)
-                if a["id"] in HUNG_ORIGIN:
-                    tris = on_the_ground(tris)
                 self.assertEqual(held_faults(tris, colours, a["id"] in SCATTERED, a["id"] in HANGING), [])
                 self.assertEqual(nature.slivers(nature.welded(tris)), [])
                 self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
@@ -628,6 +628,21 @@ class TheCampingChecksFail(unittest.TestCase):
         door = nature.box((-0.1, -0.49, 0.3), (0.1, -0.48, 0.5))
         entry = {"kind": "hinge", "axis": "z", "pivot": [0, 0, 0], "limit": 90, "rest": 0.0}
         self.assertTrue(lap_faults(door, cloth, entry, (0,)))
+
+    def test_valves_turned_to_the_other_burner(self):
+        expected = FITTINGS["CP_Stove_02"]
+        emitters = {}
+        for label, (low, high) in expected[0].items():
+            kind, name = label.split("_")
+            middle = [(a + b) / 2 for a, b in zip(low, high)]
+            emitters[label] = {"kind": kind.lower(), "position": middle,
+                               "controls": [name.replace("Valve", "Flame")] if kind == "Switch" else []}
+        found = {"emitters": emitters, "traits": []}
+        points = [corner for box in expected[0].values() for corner in box]
+        self.assertEqual(fitting_faults(found, expected, points), [])
+        left, right = emitters["Switch_ValveLeft"], emitters["Switch_ValveRight"]
+        left["controls"], right["controls"] = right["controls"], left["controls"]
+        self.assertEqual(len(fitting_faults(found, expected, points)), 2)
 
     def test_a_cooker_fitting_on_a_camp_stove(self):
         found = {"emitters": {"Light_OvenLight": {"kind": "light", "position": [0, 0, 0.07]}}, "traits": ["power"]}

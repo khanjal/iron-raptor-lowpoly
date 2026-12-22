@@ -2,7 +2,7 @@
 
 Run:  blender --python art/scripts/camp_shelter.py
 Cloth is a closed solid, hollow, with a floor sheet; door flaps are moving parts. Front (the door) is -Y, the ground is z = 0;
-CP_Hammock_02 has its origin midway between its two rings.
+CP_Hammock_02 hangs between two tree trunks, its origin on the ground midway between them.
 """
 
 import sys
@@ -319,13 +319,14 @@ def _cabin_frame(p):
 
 
 def _cabin_door(p):
-    """The door panel with its window painted on, and the zip pull that slides up its free edge."""
+    """The door panel with its mesh window, open behind like the walls', and the zip pull that slides up its free edge."""
     y = -HD - LAID
     xs, zs = (-0.46, -0.3, 0.3, 0.43, 0.475), (0.0, 0.9, 1.4, 1.855)
     with p.part("Door", pivot=(-0.46, y, 0), kind=HINGE, axis="z", limit=-105):
         cloth = Cloth()
-        cloth.grid([[Vector((x, y, z)) for x in xs] for z in zs], lambda i, j: ZIP if j == 3 or (i, j) == (1, 1) else TAN)
+        cloth.grid([[Vector((x, y, z)) for x in xs] for z in zs], lambda i, j: ZIP if j == 3 else TAN, skip={(1, 1)})
         cloth.commit(p, FLAP, inside=(0, 0, 0.9))
+        mesh_window(p, (0.0, y + FLAP / 2, 1.15), (0.6, 0.5), "y")
     with p.part("ZipPull", pivot=(0.452, y - 0.008, 0.12), kind="slide", axis="z", limit=1.65, on="Door"):
         p.box(ALU, (0.452, y - 0.0045, 0.12), (0.024, 0.01, 0.055))
         p.box(ROPE, (0.452, y - 0.009, 0.085), (0.012, 0.006, 0.05))
@@ -726,12 +727,40 @@ def post_hammock():
     return p
 
 
+TREE_X = 1.66          # m: the middle of each of CP_Hammock_02's trunks, either side
+TRUNK = ((0.0, 0.11), (0.12, 0.076), (1.0, 0.062), (2.0, 0.05))       # (height, radius), the root flare to the cut top
+
+
+def _trunk_radius(z):
+    for (z0, r0), (z1, r1) in zip(TRUNK, TRUNK[1:]):
+        if z <= z1:
+            return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+    return TRUNK[-1][1]
+
+
+def _tree_strap(p, x, z):
+    """A webbing strap right round the trunk at x."""
+    n, radius = 16, _trunk_radius(z)
+    section = ((radius - 0.01, z - 0.025), (radius + 0.008, z - 0.025), (radius + 0.008, z + 0.025), (radius - 0.01, z + 0.025))
+    angles = [2 * pi * (k + 0.5) / max(1, n) for k in range(n)]
+    rings = [[Vector((x + r * cos(a), r * sin(a), h)) for r, h in section] for a in angles]
+    lib.skin(p, "black", rings, cap=False, wrap=True)
+
+
+def _tree(p, s, stub):
+    """A slim trunk, cut off pale at the top, with the stub of a branch pointing away from the hammock at height `stub`."""
+    x = s * TREE_X
+    lib.sweep(p, "bark", [(x, 0, z) for z, _ in TRUNK], [r for _, r in TRUNK], n=9)
+    lib.sweep(p, "wood_light", [(x, 0, 1.992), (x, 0, 2.008)], 0.042, n=9)
+    tube(p, "bark", [(x + s * 0.02, 0, stub), (x + s * 0.15, 0.03, stub + 0.09)], 0.022, n=6)
+
+
 @piece("Hammock02")
 def bare_hammock():
-    """A camping hammock on two rings, with a rain fly draped over its ridge line. The origin is midway between the rings."""
+    """A camping hammock strapped between two slim trees, with a rain fly draped over its ridge line."""
     p = Prop("CP_Hammock_02")
-    _hammock_bed(p, -0.72, -0.24, (GREEN, TAN))
-    peak = 0.45
+    low, high, hung, peak = 0.45, 0.93, 1.17, 1.62
+    _hammock_bed(p, low, high, (GREEN, TAN))
     ridge = [Vector((x, 0, peak - 0.012 * (x / 1.2) ** 2 + 0.012)) for x in (-1.2, -0.6, 0.0, 0.6, 1.2)]
     cloth = Cloth()
     for s in (-1, 1):
@@ -741,16 +770,17 @@ def bare_hammock():
         mid = [a.lerp(b, 0.5) - Vector((0, 0, 0.015)) for a, b in zip(hem, ridge)]
         cloth.grid([hem, mid, ridge], TARP_BLUE)
     cloth.commit(p, 0.007, up=True)
-    line = [(-1.55, 0, 0), (-1.45, 0, peak)] + [v + Vector((0, 0, -0.012)) for v in ridge] + [(1.45, 0, peak), (1.55, 0, 0)]
+    tie = TREE_X - _trunk_radius(peak)
+    line = [(-tie, 0, peak - 0.012)] + [v + Vector((0, 0, -0.012)) for v in ridge] + [(tie, 0, peak - 0.012)]
     tube(p, ROPE, line, 0.009, n=4)
-    for s in (-1, 1):
-        ring = Vector((s * 1.6, 0, 0))
-        hoop(p, DARK, ring, 0.05, 0.01, (0, 1, 0))
-        inner = ring - Vector((s * 0.047, 0, 0))
-        tube(p, WOOD, [inner, (s * 1.45, 0, peak + 0.02)], 0.016, n=6)
-        tube(p, ROPE, [(s * 1.035, 0, -0.24), inner], 0.012)
+    for s, stub in ((-1, 1.8), (1, 1.42)):
+        _tree(p, s, stub)
+        _tree_strap(p, s * TREE_X, hung)
+        _tree_strap(p, s * TREE_X, peak - 0.012)
+        eye = Vector((s * (TREE_X - _trunk_radius(hung) - 0.004), 0, hung))
+        tube(p, ROPE, [(s * 1.035, 0, high), eye], 0.012)
         for side in (-1, 1):
-            tube(p, camp.CORD, [(0.0, side * 0.715, peak - 0.268), inner], 0.005, n=3)
+            tube(p, camp.CORD, [(0.0, side * 0.715, peak - 0.268), eye], 0.005, n=3)
     return p
 
 

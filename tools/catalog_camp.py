@@ -231,7 +231,10 @@ _paint("WalkingStick_01", "Brown", {"Wood": "log", "Peeled wood": "wood_light"},
        Dark=("dark_brown", "tan"))
 
 # fires: wood by its colour, rings by their stone
-_paint("FireLay_01 FireLay_02 FireLay_03", "Brown wood", {"Bark": "bark", "Split wood": "log", "Kindling": "straw"},
+_paint("FireLay_01", "Brown wood", {"Bark": "bark", "Split wood": "log", "Kindling": "fabric_brown"},
+       Weathered=("dead_wood", "wood_grey", "fur_grey"), Birch=("linen", "wood_light", "fabric_brown"),
+       Dark=("dark_brown", "leather_brown", "bark"))
+_paint("FireLay_02 FireLay_03", "Brown wood", {"Bark": "bark", "Split wood": "log", "Kindling": "straw"},
        Weathered=("dead_wood", "wood_grey", "hay"), Birch=("linen", "wood_light", "straw"), Dark=("dark_brown", "leather_brown", "hay"))
 _STONE = {"Stones": "rock", "Pale stones": "concrete"}
 _paint("FireRing_01 FireRing_02 FireRing_03 FireRing_04 FireRing_05", "Granite", _STONE, Sandstone=("tan", "stucco"),

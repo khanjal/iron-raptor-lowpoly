@@ -164,15 +164,19 @@ def teepee(p, count, foot, height, radius, seed, turn=0.0, colour=None):
         stick(p, low, top, radius, seed + k, colour=colour, n=7)
 
 
-def tinder(p, z, spread, seed):
+# for the small laid fires, where yellow tinder reads as a flame
+BROWN_TINDER = ("fabric_brown", ("fabric_brown", "bark"))
+
+
+def tinder(p, z, spread, seed, colour="straw", blades=("straw", "hay")):
     """A nest of dry grass and shavings in the middle."""
-    lump(p, (0, 0, z), (spread, spread * 0.9, spread * 0.55), seed, "straw", sides=8)
+    lump(p, (0, 0, z), (spread, spread * 0.9, spread * 0.55), seed, colour, sides=8)
     rng = Random(seed + 1)
     for k in range(6):
         a = 2 * pi * k / 6 + rng.uniform(-0.3, 0.3)
         start = Vector((cos(a) * spread * 0.08, sin(a) * spread * 0.08, z + spread * 0.18))
         end = Vector((cos(a) * spread * 0.68, sin(a) * spread * 0.68, z + 0.006))
-        cook.tube(p, "hay" if k % 2 else "straw", [start, end], (0.008, 0.003), n=4)
+        cook.tube(p, blades[k % 2], [start, end], (0.008, 0.003), n=4)
 
 
 def _glows(segment, k, rng):
@@ -307,7 +311,7 @@ def ring_laid():
     """A stone ring with a fire laid ready: tinder under a small teepee of split sticks."""
     p = Prop("CP_FireRing_01")
     ring_stones(p, 3)
-    tinder(p, 0.0, 0.16, 41)
+    tinder(p, 0.0, 0.16, 41, *BROWN_TINDER)
     teepee(p, 7, 0.22, 0.3, 0.022, 400, turn=0.3)
     markers(p, 0.3, 6, working=True)
     return p
@@ -424,7 +428,7 @@ def ring_empty():
 def lay_teepee():
     """A teepee lay: tinder, a small cone of twigs and a larger one of split wood round it."""
     p = Prop("CP_FireLay_01")
-    tinder(p, 0.0, 0.14, 61)
+    tinder(p, 0.0, 0.14, 61, *BROWN_TINDER)
     teepee(p, 5, 0.14, 0.27, 0.01, 470, turn=0.55, colour="log")
     teepee(p, 8, 0.29, 0.46, 0.028, 480, turn=0.15)
     markers(p, 0.3, 6)

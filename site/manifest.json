@@ -11028,8 +11028,8 @@
     },
     {
      "part": "Kindling",
-     "swatch": 10,
-     "hex": "#D9B957"
+     "swatch": 58,
+     "hex": "#7A5A44"
     }
    ],
    "paints": [
@@ -11044,7 +11044,7 @@
      "swap": {
       "51": "#7A7064",
       "94": "#8B8578",
-      "10": "#D8BE6A"
+      "58": "#8C8C88"
      }
     },
     {
@@ -11053,7 +11053,7 @@
      "swap": {
       "51": "#E6DFCF",
       "94": "#C9A06A",
-      "10": "#D9B957"
+      "58": "#7A5A44"
      }
     },
     {
@@ -11062,7 +11062,7 @@
      "swap": {
       "51": "#4A3322",
       "94": "#9A5530",
-      "10": "#D8BE6A"
+      "58": "#5A4630"
      }
     }
    ]
@@ -14637,10 +14637,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 688,
+   "triangles": 1256,
    "size": [
-    3.32,
-    1.195,
+    3.646,
+    2.008,
     1.44
    ],
    "glb": "models/CP_Hammock_02.glb",
@@ -15021,7 +15021,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1484,
+   "triangles": 1500,
    "size": [
     4.567,
     2.278,
@@ -15969,6 +15969,7 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/CP_TrailCamera_01.interactions.json",
    "paintable": [
     {
      "part": "Case",
@@ -16743,6 +16744,7 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/CP_WaterTap_01.interactions.json",
    "paintable": [
     {
      "part": "Post",
