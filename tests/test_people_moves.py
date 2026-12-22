@@ -110,7 +110,7 @@ class PeopleHands(unittest.TestCase):
         for asset, model in self.people:
             with self.subTest(asset["id"]):
                 names = model.model.names
-                self.assertEqual(["HandSlot_L", "HandSlot_R"], names[-2:])
+                self.assertEqual(names[-2:], ["HandSlot_L", "HandSlot_R"])
                 held = {names[bone] for skin in model.held for bone, _share in skin}
                 self.assertFalse(held & {"HandSlot_L", "HandSlot_R"})
                 scale = scale_of(model)
@@ -215,7 +215,7 @@ class PeopleMoves(unittest.TestCase):
         for asset, _model in self.people:
             with self.subTest(asset["id"]):
                 self.assertEqual(set(GAITS), set(asset.get("gaits", {})))
-                self.assertTrue(set(GAITS) <= set(asset["clips"]))
+                self.assertLessEqual(set(GAITS), set(asset["clips"]))
 
     def test_the_planted_foot_goes_back_at_the_speed_stated(self):
         stated = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))["_people"]

@@ -24,7 +24,10 @@ def _renumber(doc, binary, index, new):
     accessor, start, view = _start(doc, index)
     code, size = JOINT_CODES[accessor["componentType"]]
     stride = view.get("byteStride") or 4 * size
-    for n in range(accessor["count"]):
+    count = accessor["count"]                              # read from the file, as the stride and the offset are: all must stay inside the buffer
+    if count < 0 or start < 0 or stride < 4 * size or start + max(0, count - 1) * stride + 4 * size > len(binary):
+        raise ValueError("the joint numbers run outside the binary chunk")
+    for n in range(count):
         at = start + n * stride
         struct.pack_into("<4" + code, binary, at, *(new[j] for j in struct.unpack_from("<4" + code, binary, at)))
 
@@ -34,7 +37,8 @@ def _reorder(doc, binary):
     changed, done = False, set()
     for number, skin in enumerate(doc.get("skins", [])):
         joints = skin["joints"]
-        order = sorted(range(len(joints)), key=lambda i: doc["nodes"][joints[i]].get("name") in SLOTS)        # stable: the others keep their order
+        slot = [doc["nodes"][joint].get("name") in SLOTS for joint in joints]
+        order = sorted(range(len(joints)), key=slot.__getitem__)          # stable: the others keep their order
         if order == list(range(len(joints))):
             continue
         changed = True

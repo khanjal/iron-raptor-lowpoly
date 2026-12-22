@@ -121,7 +121,7 @@ def standing(rig, t):
     turn(rig, "Head", x=1.5 * math.sin(w - 0.8), z=3.0 * math.sin(w - 0.4))
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.5 * breath)
-        kit_hands.close(rig, side, sgn, "relaxed")
+        kit_hands.close(rig, sgn, "relaxed")
         arm(rig, side, sgn, 72 + 1.5 * breath, swing=-4 + 2 * sway * sgn, bend=-14 + 2 * breath)
         plant_foot(rig, side, rest_ankle(rig, side))
 
@@ -162,7 +162,7 @@ def held_crate(rig, t, chest=None):
             turn(rig, spine, x=lean + 0.6 * breath)
     out, ahead, over = CRATE
     for side, sgn in (("l", 1), ("r", -1)):
-        kit_hands.close(rig, side, sgn, "grip")
+        kit_hands.close(rig, sgn, "grip")
         at = Vector((0.0, ahead, rig.pose.bones["thigh_l"].head.z + over)) if chest is None else rig.pose.bones["spine_03"].head + chest
         wrist = Vector((sgn * out, at.y, at.z + 0.004 * breath))
         forward = Matrix.Rotation(math.radians(sgn * 80), 3, "Y") @ Matrix.Rotation(math.radians(-sgn * 90), 3, "Z")     # palms facing each other
@@ -191,10 +191,10 @@ def carrying_one(rig, t):
     turn(rig, "spine_02", x=0.9 * breath)
     turn(rig, "spine_03", x=1.2 * breath, z=3.0)           # a little weight against the load
     turn(rig, "clavicle_l", y=2.5 * breath)
-    kit_hands.close(rig, "l", 1, "relaxed")
+    kit_hands.close(rig, 1, "relaxed")
     arm(rig, "l", 1, 72 + 1.5 * breath, swing=-4 + 2 * sway, bend=-14 + 2 * breath)
     turn(rig, "clavicle_r", y=-2.5 * breath)
-    kit_hands.close(rig, "r", -1, "grip")
+    kit_hands.close(rig, -1, "grip")
     arm(rig, "r", -1, 74, swing=-3, bend=-8)
 
 
@@ -230,6 +230,23 @@ def posed_sole(sole, pitch):
     return [(tip @ at).lerp(tip @ joint + toes @ (at - joint), share) for at, share in points]
 
 
+def sole_of(rig):
+    """(the left foot's own sole, its toe joint), as SOLE and TOE_JOINT: every corner of the shoe or bare foot of the body in its first outfit, from
+    the ankle, with the part of it the toes carry. So each one stands on what it wears; a rig with no body yet has the plain shoe."""
+    bodies = sorted((child for child in rig.children if child.type == "MESH"), key=lambda child: child.name)
+    if not bodies:
+        return SOLE, TOE_JOINT
+    ankle = rig.data.bones["foot_l"].head_local
+    groups = {bodies[0].vertex_groups.find(name): name for name in ("foot_l", "ball_l")}
+    corners = []
+    for vertex in bodies[0].data.vertices:
+        held = {groups[g.group]: g.weight for g in vertex.groups if g.group in groups}
+        whole = sum(held.values())
+        if whole > 0.5:
+            corners.append((vertex.co - ankle, held.get("ball_l", 0.0) / whole))
+    return tuple(corners), rig.data.bones["ball_l"].head_local - ankle
+
+
 def resting_point(now, low, was, was_low):
     """The number of the sole's point that stays on the floor between two keys: the lowest at both."""
     return min(range(len(now)), key=lambda i: max(now[i].z - low, was[i].z - was_low))
@@ -258,9 +275,9 @@ def planted(rig, sole, down, pace, pitch_at):
 def foot_path(rig, gait, stride, stance=STANCE):
     """[(ankle y from its rest place, ankle height, pitch)] at each key of one leg's walking cycle; while it is down the floor goes back `stride` a cycle."""
     keys = gait["frames"]
-    sole = (SOLE, TOE_JOINT)
+    sole = sole_of(rig)
     down = int(round(gait["duty"] * keys))
-    floor, path, before = planted(rig, sole, down, stride / keys, lambda key: smooth(stance, key / down))
+    floor, path, _before = planted(rig, sole, down, stride / keys, lambda key: smooth(stance, key / down))
     middle = (path[0][0] + path[-1][0]) / 2
     path = [(at - middle, height, pitch) for at, height, pitch in path]
     (y0, z0, p0), (y1, z1, p1) = path[-1], path[0]
@@ -320,7 +337,7 @@ def stroll(rig, t, name):
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2)
         forward = sgn * lead                                        # an arm goes forward with the other side's leg
-        kit_hands.close(rig, side, sgn, "relaxed")
+        kit_hands.close(rig, sgn, "relaxed")
         arm(rig, side, sgn, 76, swing=3 + gait["swing"] * forward, bend=-gait["elbow"] - 7 * max(0.0, -forward))
         ankle, pitch = ankles[side]
         plant_foot(rig, side, ankle, pitch)
@@ -377,6 +394,7 @@ RUNS = {"Jog": {"frames": 40, "down": 15, "land": 0.14, "hips": (-0.030, -0.055,
 # a running foot's pitch while down, as parts of that time: lands a little heel first, flat, then up onto the toes
 RUN_STANCE = ((0.0, -6.0), (0.16, 0.0), (0.42, 0.0), (0.64, 22.0), (0.82, 45.0), (1.0, 65.0))
 SPREAD = 0.025                                     # running, the feet go this much wider than the hips: past a tail
+SKIRT_REACH = 0.8                                  # how far the legs swing in a long skirt or a robe, as a part of the others' swing
 FINGERS = ("index", "middle", "ring", "pinky")
 
 
@@ -392,13 +410,16 @@ def run_path(rig, name):
     """[(ankle y from the hip, ankle height, pitch)] at each key of one leg's running cycle."""
     gait = RUNS[name]
     keys, down, leg = gait["frames"], gait["down"], sum(leg_parts(rig))
-    sole = (SOLE, TOE_JOINT)
+    sole = sole_of(rig)
     pace = SPEEDS[name] / FPS
     floor, path, _last = planted(rig, sole, down, pace, lambda k: spline(RUN_STANCE, k / down)[0])
-    first = -gait["land"] - path[0][0]
+    reach_ = SKIRT_REACH if rig.get("skirted") else 1.0
+    first = -gait["land"] * reach_ - path[0][0]
     path = [(first + y, height, pitch) for y, height, pitch in path]
     ends = [leg_angles(rig, Vector((0.0, 0.0, run_hip(rig, gait, key / keys))), Vector((0.0, path[key][0], path[key][1]))) for key in (down, 0)]
-    swing = [(0.0, *ends[0], path[down][2]), *gait["swing"], (1.0, *ends[1], path[0][2])]
+    fold = 0.4 + 0.6 * reach_
+    through = ((q, thigh * reach_, knee * fold, pitch) for q, thigh, knee, pitch in gait["swing"])
+    swing = [(0.0, *ends[0], path[down][2]), *through, (1.0, *ends[1], path[0][2])]
     for key in range(down + 1, keys):
         thigh, knee, pitch = spline(swing, (key - down) / (keys - down))
         y, z = leg_end(rig, Vector((0.0, 0.0, run_hip(rig, gait, key / keys))), thigh, knee)
@@ -465,9 +486,9 @@ def hunch(rig, t, twist=0.0, rise=0.0):
     lean = how["lean"]
     turn(rig, "pelvis", x=0.25 * lean, z=twist)
     turn(rig, "pelvis", shift=(0, how["back"], how["hips"] + rise - rig.pose.bones["thigh_l"].head.z))
-    for spine, share in (("spine_01", 0.3), ("spine_02", 0.25), ("spine_03", 0.2)):
+    for spine, share in (("spine_01", 0.3), ("spine_02", 0.2), ("spine_03", 0.1)):          # the chest up, so the neck need not bend back far
         turn(rig, spine, x=share * lean + 0.6 * breath, z=-0.8 * twist)
-    turn(rig, "neck_01", x=-0.35 * lean)
+    turn(rig, "neck_01", x=-0.2 * lean)
     turn(rig, "Head", x=-0.5 * lean, z=1.4 * twist)
 
 
@@ -476,10 +497,10 @@ def crouch_arms(rig, swing=0.0):
     against the other."""
     knee = min(rig.pose.bones[f"calf_{side}"].head.y for side in "lr")
     for side, sgn, over in (("l", 1, -0.27), ("r", -1, -0.19)):
-        kit_hands.close(rig, side, sgn, "relaxed")
+        kit_hands.close(rig, sgn, "relaxed")
         turn(rig, f"clavicle_{side}", y=sgn * 2)
         shoulder = rig.pose.bones[f"upperarm_{side}"].head
-        wrist = Vector((sgn * 0.20, min(knee - 0.02, shoulder.y - 0.06) - sgn * swing, shoulder.z + over + sgn * 0.3 * swing))
+        wrist = Vector((sgn * 0.235, min(knee - 0.02, shoulder.y - 0.06) - sgn * swing, shoulder.z + over + sgn * 0.3 * swing))
         ahead = Matrix.Rotation(math.radians(22), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 90), 3, "Z")     # fingers ahead and a little down
         clip_kit.plant(rig, f"upperarm_{side}", f"lowerarm_{side}", f"hand_{side}", wrist,
                        ahead @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 0.7, -0.2))
@@ -496,7 +517,7 @@ def crouching(rig, t, carry=False):
     """Down on bent legs and quite still but for a breath and a slow shift: one foot a little ahead, the other on its toes."""
     sway = math.sin(2 * math.pi * t)
     hunch(rig, t, twist=1.5 * sway, rise=0.006 * math.sin(4 * math.pi * t))
-    sole = (SOLE, TOE_JOINT)
+    sole = sole_of(rig)
     for side, (ahead, pitch) in zip("lr", squat(rig)["feet"]):
         ankle = rest_ankle(rig, side)
         flat = min(p.z for p in posed_sole(sole, 0.0))
@@ -572,7 +593,7 @@ def look_to(rig, head, eyes):
 def looking(rig, t):
     """Standing quite still and looking about: the eyes lead, the head follows."""
     for side, sgn in (("l", 1), ("r", -1)):
-        kit_hands.close(rig, side, sgn, "relaxed")
+        kit_hands.close(rig, sgn, "relaxed")
         arm(rig, side, sgn, down=78, bend=8)
     look_to(rig, glance(t, HEAD_LOOK), glance(t, EYES_LOOK))
     ground(rig)

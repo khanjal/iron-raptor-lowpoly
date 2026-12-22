@@ -111,7 +111,10 @@ def people_gaits(glb):
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
     scale = next((node["scale"][0] for node in doc["nodes"] if node.get("name", "").endswith("_Rig") and "scale" in node), 1.0)
-    seconds = {a["name"]: max(doc["accessors"][s["input"]]["max"][0] for s in a["samplers"]) for a in doc.get("animations", [])}
+    seconds = {}                                                      # first key to last: the keys do not start at nought
+    for clip in doc.get("animations", []):
+        times = [doc["accessors"][s["input"]] for s in clip["samplers"]]
+        seconds[clip["name"]] = max(t["max"][0] for t in times) - min(t["min"][0] for t in times)
     return {clip: {"speed": round(speed * scale, 2), "seconds": round(seconds[clip], 4)} for clip, speed in GAITS["_people"].items() if clip in seconds}
 
 

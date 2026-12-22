@@ -131,10 +131,10 @@ def pose(rig, name):
     roll = POSES[name][0]
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig.pose.bones[f"hand_{side}"], Quaternion((1, 0, 0), math.radians(roll)))
-        close(rig, side, sgn, name)
+        close(rig, sgn, name)
 
 
-def close(rig, side, sgn, name):
+def close(rig, sgn, name):
     """Put the digits of one hand into one of POSES; the hand itself is left as it is."""
     for digit, directions in POSES[name][1].items():
         points, bones = joints(digit, sgn)
