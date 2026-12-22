@@ -848,6 +848,7 @@ def _styled_piece(name, fn, folder, theme):
     if not var:
         prop = _named(prop, theme)
         if theme == "Damaged":
+            prop.supports_stay = True              # nothing is left hanging where its support went missing
             prop.damage(seed=sum(ord(c) * (i + 1) for i, c in enumerate(name)) % 1000)
     obj, coll = prop.finish()
     common.export_fbx(coll, f"Assets/Art/Global/{folder}/{theme}/{prop.name}.fbx")

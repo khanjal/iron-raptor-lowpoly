@@ -6254,6 +6254,11 @@
      "part": "Lining",
      "swatch": 65,
      "hex": "#8A8D91"
+    },
+    {
+     "part": "Cross",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ]
   },
@@ -6488,6 +6493,11 @@
      "part": "Handle and catches",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Label",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     }
    ]
   },
@@ -6609,6 +6619,16 @@
      "part": "Weave bands",
      "swatch": 10,
      "hex": "#D9B957"
+    },
+    {
+     "part": "Cloth",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Cloth checks",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -6662,6 +6682,11 @@
      "part": "Straps and corners",
      "swatch": 36,
      "hex": "#4A3322"
+    },
+    {
+     "part": "Sticker",
+     "swatch": 102,
+     "hex": "#C0392B"
     }
    ]
   },
@@ -8161,6 +8186,11 @@
      "part": "Flaps",
      "swatch": 60,
      "hex": "#D9C9A8"
+    },
+    {
+     "part": "Stamps",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ]
   },
@@ -8994,6 +9024,11 @@
      "part": "Small notes",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Square note",
+     "swatch": 66,
+     "hex": "#D9A0A8"
     }
    ]
   },
@@ -9326,6 +9361,11 @@
      "part": "Face",
      "swatch": 11,
      "hex": "#D9A98B"
+    },
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },

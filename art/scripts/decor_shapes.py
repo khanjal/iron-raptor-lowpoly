@@ -7,6 +7,7 @@ from mathutils import Euler, Vector
 
 import bmesh
 import common
+import props_lib
 from props_lib import lathe
 
 PIECES = {}
@@ -229,6 +230,9 @@ def recolour(p, base, colour, where):
     bm.normal_update()
     picked = [f for f in bm.faces if where(f.calc_center_median(), f.normal)]
     for f in picked:
+        _hold(p, _island(f.verts[0], set()))
+    _hold(p, [v.co for f in picked for v in f.verts])
+    for f in picked:
         p.poly(colour, [v.co.copy() for v in f.verts], facing=f.normal.copy())
     bmesh.ops.delete(bm, geom=picked, context="FACES")
     _join(p, colour)
@@ -282,8 +286,15 @@ def _island(start, seen):
     return island
 
 
+def _hold(p, corners):
+    """Tell damage() to keep what is painted: a support that went missing would leave its paint in the air, a missing patch a hole."""
+    lo = [min(c[i] for c in corners) for i in range(3)]
+    hi = [max(c[i] for c in corners) for i in range(3)]
+    p.keep_solid([(h + l) / 2 for h, l in zip(hi, lo)], [h - l for h, l in zip(hi, lo)], new=True)
+
+
 def _join(p, colour):
-    """Weld a colour's coincident corners, and tell damage() that what is painted on is not a loose part that can go missing."""
+    """Weld a colour's coincident corners, and hold on to its flat patches."""
     bm = p._bm(colour)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
     seen = set()
@@ -291,10 +302,8 @@ def _join(p, colour):
         if start in seen:
             continue
         island = _island(start, seen)
-        lo = [min(c[i] for c in island) for i in range(3)]
-        hi = [max(c[i] for c in island) for i in range(3)]
-        if min(h - l for h, l in zip(hi, lo)) < 0.0005:                        # flat: paint, a label
-            p.keep_solid([(h + l) / 2 for h, l in zip(hi, lo)], [h - l for h, l in zip(hi, lo)], new=True)
+        if min(max(c[i] for c in island) - min(c[i] for c in island) for i in range(3)) < 0.0005:         # flat: paint, a label
+            _hold(p, island)
 
 
 def _cut_into(p, base, colour, mark, frame, where, level):
@@ -311,6 +320,7 @@ def _cut_into(p, base, colour, mark, frame, where, level):
         if under is None:
             continue
         normal, was = f.normal.copy(), f[height]
+        _hold(p, _island(f.verts[0], set()))
         bmesh.ops.delete(bm, geom=[f], context="FACES")
         for colour_to, poly, at in [(base, part, was) for part in round_it] + [(colour, under, level)]:
             _add(p, colour_to, poly, normal, at)
@@ -333,6 +343,16 @@ def paint(p, base, marks, view=(0, -1, 0), where=None, level=1):
     are cut along each mark's outline and the inside takes the mark's colour, at zero height. marks: (colour, convex outline) with the
     outline as (across, height) for a level view, (x, y) seen from above; where(centre) narrows it to one surface; a mark does not
     cover paint of a higher level."""
+    theme = props_lib.THEME                                 # the colours in the prop are already themed: name them once, then map nothing
+    base, marks = theme.get(base, base), [(theme.get(colour, colour), outline) for colour, outline in marks]
+    props_lib.THEME = {}
+    try:
+        _paint_marks(p, base, marks, view, where, level)
+    finally:
+        props_lib.THEME = theme
+
+
+def _paint_marks(p, base, marks, view, where, level):
     look = Vector(view).normalized()
     upright = abs(look.z) < 0.9
     across = Vector((-look.y, look.x, 0)) if upright else Vector((1, 0, 0))
