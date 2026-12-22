@@ -499,15 +499,20 @@ def _cut_lips(bm, letters, end, lips):
 
 
 def _seats(tree, e):
-    """Where each eye sits on the head and how it faces: (side, point, normal)."""
+    """Where each eye sits on the head and how it faces: (side, point, normal). e["mirrored"]: the left eye's place is the right one's mirrored, not one of its own
+    (a twisted plane's triangles do not mirror each other, so the two would differ by a few mm)."""
     from mathutils import Vector
     a, lift = math.radians(e["out"]), math.radians(e.get("up", 6))
     seats = []
     for s in (-1, 1):
+        if s < 0 and e.get("mirrored"):
+            continue
         look = (s * math.sin(a) * math.cos(lift), -math.cos(a) * math.cos(lift), math.sin(lift))
         at, facet = on_surface(tree, (s * e["x"], e["y"], e["z"]), look)
         lean = e.get("lean", 0.5)                                    # 0: lying flat on the face's plane
         seats.append((s, at, (Vector(look) * lean + facet * (1 - lean)).normalized()))
+    if e.get("mirrored"):
+        seats.insert(0, (-1, *(Vector((-v.x, v.y, v.z)) for v in seats[0][1:])))
     return seats
 
 

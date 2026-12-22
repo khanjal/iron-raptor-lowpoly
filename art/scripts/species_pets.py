@@ -65,26 +65,27 @@ def _inside(x, z, ring):
     return ps.in_outline(SimpleNamespace(x=x, y=z), [SimpleNamespace(x=a, y=b) for a, b in o])
 
 
-def _seated(skull, corners, reach):
+def _seated(skull, corners, reach, drop):
     """An ear's foot drawn into the skull: each corner no further out than `reach` of the head's half width there and down until it is inside, so the ear keeps its
-    outline. The two ears' feet never meet on the middle line."""
+    outline, then `drop` cm further, so an ear flick lifts nothing of the foot or of the lining's lower end out of the head. The two ears' feet never meet on the
+    middle line."""
     foot = []
     for x, y, z in corners:
         r = ps.ring_at(skull, y)
         x = max(0.5, math.copysign(min(abs(x), reach * r.w), x))
         while z > r.bottom and not _inside(x, z + 0.3, r):
             z -= 0.1
-        foot.append((x, y, z))
+        foot.append((x, y, max(r.bottom, z - drop)))
     return foot
 
 
-def _cat_ears(skull, ex, ey, ez, e):
+def _cat_ears(skull, ex, ey, ez, e, seat):
     """The left ear of most cats: three cross sections to a point."""
     stations = [((ex, ey, ez), (3.0 * e, 0.05 * e, -2.1 * e), (0.2 * e * 0.72, e * 0.72, 0)),
                 ((ex + 1.0 * e, ey + 0.1, ez + 4.0 * e), (1.95 * e, 0.3 * e, -0.45 * e), (0.1, 0.6 * e, 0)),
                 ((ex + 1.9 * e, ey + 0.2, ez + 7.7 * e), (0.07 * e, 0.01 * e, 0), (0, 0.08 * e, 0))]
     foot, *rest = [_box(at, _turned(wide), _turned(thick)) for at, wide, thick in stations]
-    return [_seated(skull, foot, 0.8), *rest]
+    return [_seated(skull, foot, *seat), *rest]
 
 
 def _wedge_ears(skull, ey, e, outer, inner, tip):
@@ -94,9 +95,10 @@ def _wedge_ears(skull, ey, e, outer, inner, tip):
         return _box((x, ey, z), _turned((wide[0], 0.0, wide[1])), _turned((thick[0], thick[1], 0)))
 
     base = station((outer[0] + inner[0]) / 2, (outer[1] + inner[1]) / 2, ((outer[0] - inner[0]) / 2, (outer[1] - inner[1]) / 2), (0.2 * e, 1.45 * e))
-    foot = _seated(skull, base, 0.9)
+    foot = _seated(skull, base, 0.83, 0.2)
     point = station(tip[0], tip[1], (0.07 * e, 0.0), (0.0, 0.14 * e))
-    return [foot, [tuple(p + (q - p) * 0.52 for p, q in zip(one, two)) for one, two in zip(foot, point)], point]
+    middle = [tuple(p + (q - p) * 0.52 for p, q in zip(one, two)) for one, two in zip(foot, point)]
+    return [foot, middle, point]
 
 
 def _bone_skull(h, n, wedge):
@@ -170,7 +172,7 @@ def _cat_eyes(at, head, n, eye, face):
         h = 1.42 * head * eye
     if not kitten:
         h *= 0.88
-    eyes = {"y": hy - 4.4 * head, "out": 24, "up": 4, "lean": 0.25, "inlaid": True, "glint": 0.24, "pupil_slant": 0,
+    eyes = {"y": hy - 4.4 * head, "out": 24, "up": 4, "lean": 0.25, "inlaid": True, "mirrored": True, "glint": 0.24, "pupil_slant": 0,
             "x": 3.65 * head * n, "z": hz + 1.5 * head, "w": w, "h": h, "rim": 0.32 * head, "slant": 16, "sides": 14, "almond": 0.10, "pupil": (0.34, 0.86)}
     if kitten:
         eyes.update(z=hz + 1.0 * head, rim=0.40 * head, slant=15, sides=12, pupil=(0.58, 0.82))
@@ -194,7 +196,8 @@ def _cat_drawing(slim=1.0, head=1.06, wedge=0.0, leg=1.0, body_len=1.0, ear=1.0,
     # the neck: short, thick and steep, so the head is carried over the paws
     ny, nz = yf - 1.4, 20.0 - drop
     hy, hz = ny - 6.0, nz + 10.4
-    neck = [(ny + 1.4, nz, 5.2 * slim, 6.0, 48), (ny - 2.8, nz + 4.6, 4.8 * slim, 5.4, 50), (hy + 0.6, hz - 0.8, 4.6 * slim, 5.0, 50)]
+    in_w, in_d = (0.78, 0.84) if face == _WEDGE else (0.98, 0.98)          # the neck's end goes well inside the skull, a siamese's narrow one too
+    neck = [(ny + 1.4, nz, 5.2 * slim, 6.0, 48), (ny - 2.8, nz + 4.6, 4.8 * slim, 5.4, 50), (hy + 0.6, hz - 0.8, 4.6 * slim * in_w, 5.0 * in_d, 50)]
 
     def h(f, top, bottom, w, **kw):                                        # f: forward of the neck's end; the heights from it
         return ring(hy - f * head, hz + top * head, hz + bottom * head, w * head, **kw)
@@ -210,7 +213,8 @@ def _cat_drawing(slim=1.0, head=1.06, wedge=0.0, leg=1.0, body_len=1.0, ear=1.0,
         tip = (forehead.w * 1.13, crown.top - 2.1 * head + 7.7 * e * 1.08 * 0.88)
         ears = _wedge_ears(skull, ears_y, e, (forehead.w * 0.96, hz + 2.3 * head), (1.0 * head, crown.top - 0.4 * head), tip)
     else:
-        ears = _cat_ears(skull, ex, ears_y, ez, e)
+        # how far in from the side and how much further down the foot goes: a kitten's small ears flick its lining's lower end out unless it goes deeper
+        ears = _cat_ears(skull, ex, ears_y, ez, e, (0.74, 1.8) if face == _KITTEN else (0.8, 0.0))
     front = {"x": 3.7 * slim, "y": yf, "joints": (3, 4),
              "profile": [(20.0 - drop, 0.8, 2.0, 3.4, -1.0), (14.0 - drop, 0.7, 2.3 * slim, 3.1), (9.0 * leg, 0.0, 1.8 * slim, 2.1), (4.8 * leg, -0.1, 1.65 * slim, 1.8),
                          (2.5, -0.5, 1.9, 2.2), (1.5, -1.3, 2.35, 3.2), (0.0, -1.4, 2.4, 3.4)]}
