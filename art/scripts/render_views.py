@@ -70,7 +70,7 @@ def render(targets, out, views, head, size):
     scene = bpy.context.scene
     keep = {"camera": scene.camera, "engine": scene.render.engine, "x": scene.render.resolution_x, "y": scene.render.resolution_y,
             "pct": scene.render.resolution_percentage, "path": scene.render.filepath, "film": scene.render.film_transparent,
-            "format": scene.render.image_settings.file_format, "light": scene.display.shading.light, "colour": scene.display.shading.color_type}
+            "format": scene.render.image_settings.file_format, "light": scene.display.shading.light, "shine": scene.display.shading.show_specular_highlight, "colour": scene.display.shading.color_type}
     hidden = {o.name: o.hide_render for o in scene.objects}
     cam_data = bpy.data.cameras.new("RenderViewsCam")
     cam_data.lens = LENS
@@ -81,6 +81,7 @@ def render(targets, out, views, head, size):
         scene.render.engine = "BLENDER_WORKBENCH"
         shading = scene.display.shading
         shading.light, shading.color_type = "STUDIO", "TEXTURE"
+        shading.show_specular_highlight = False        # the site draws the models matte
         scene.render.resolution_x = scene.render.resolution_y = size
         scene.render.resolution_percentage = 100
         scene.render.film_transparent = False
@@ -114,6 +115,7 @@ def render(targets, out, views, head, size):
         scene.render.filepath, scene.render.film_transparent = keep["path"], keep["film"]
         scene.render.image_settings.file_format = keep["format"]
         scene.display.shading.light, scene.display.shading.color_type = keep["light"], keep["colour"]
+        scene.display.shading.show_specular_highlight = keep["shine"]
     return written
 
 
