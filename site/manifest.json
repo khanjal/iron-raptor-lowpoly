@@ -31085,11 +31085,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 894,
+   "triangles": 874,
    "size": [
-    0.622,
+    0.596,
     0.308,
-    0.647
+    0.625
    ],
    "glb": "models/NT_LowShrub_01.glb",
    "thumb": "thumbs/NT_LowShrub_01.png",
@@ -38261,7 +38261,7 @@
   },
   {
    "id": "NT_GrassDry_Dense_03",
-   "name": "Dry grass, dense patch 2 m",
+   "name": "Dry grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/dry",
    "tags": [
     "autumn",
@@ -39274,7 +39274,7 @@
   },
   {
    "id": "NT_GrassLawn_Dense_03",
-   "name": "Lawn grass, dense patch 2 m",
+   "name": "Lawn grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/lawn",
    "tags": [
     "autumn",
@@ -40389,7 +40389,7 @@
   },
   {
    "id": "NT_GrassMarsh_Dense_03",
-   "name": "Marsh grass, dense patch 2 m",
+   "name": "Marsh grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/marsh",
    "tags": [
     "autumn",
@@ -41338,7 +41338,7 @@
   },
   {
    "id": "NT_GrassMeadow_Dense_03",
-   "name": "Meadow grass, dense patch 2 m",
+   "name": "Meadow grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/meadow",
    "tags": [
     "autumn",
@@ -42530,7 +42530,7 @@
   },
   {
    "id": "NT_GrassMedium_Dense_03",
-   "name": "Medium grass, dense patch 2 m",
+   "name": "Medium grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/medium",
    "tags": [
     "autumn",
@@ -43601,7 +43601,7 @@
   },
   {
    "id": "NT_GrassSeed_Dense_03",
-   "name": "Seed grass, dense patch 2 m",
+   "name": "Seed grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/seed",
    "tags": [
     "autumn",
@@ -44728,7 +44728,7 @@
   },
   {
    "id": "NT_GrassTussock_Dense_03",
-   "name": "Tussock grass, dense patch 2 m",
+   "name": "Tussock grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/tussock",
    "tags": [
     "autumn",
@@ -45758,7 +45758,7 @@
   },
   {
    "id": "NT_GrassWheat_Dense_03",
-   "name": "Wheat grass, dense patch 2 m",
+   "name": "Wheat grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/wheat",
    "tags": [
     "autumn",
@@ -46652,7 +46652,7 @@
   },
   {
    "id": "NT_GrassWind_Dense_03",
-   "name": "Wind-blown grass, dense patch 2 m",
+   "name": "Wind-blown grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/wind",
    "tags": [
     "autumn",
