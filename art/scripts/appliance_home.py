@@ -132,10 +132,10 @@ def shower():
     p = prop("GH_Shower_01")
     frame(p, PORCELAIN, rrect(-0.455, 0.455, -0.455, 0.455, 0.02, seg=1), rrect(-0.41, 0.41, -0.41, 0.41, 0.05, seg=1), "z", 0.1, 0.03)
     block(p, PORCELAIN, (-0.42, -0.42, 0.0), (0.42, 0.42, 0.05), r=0.02, axis="z")
-    wall = [(-0.455, 0.09), (0.455, 0.09), (0.455, 2.0), (-0.455, 2.0)]
+    wall = [(-0.455, 0.1), (0.455, 0.1), (0.455, 2.0), (-0.455, 2.0)]
     courses = [(PORCELAIN, [(-0.405, z - 0.006), (0.405, z - 0.006), (0.405, z + 0.006), (-0.405, z + 0.006)]) for z in (0.55, 1.03, 1.51)]
     painted(p, TILE, wall, courses, lambda x, z: (x, 0.405, z), (0, -1, 0), depth=(0, 0.06, 0))              # back wall, the grout in it
-    side = [(-0.455, 0.09), (0.41, 0.09), (0.41, 2.0), (-0.455, 2.0)]
+    side = [(-0.455, 0.1), (0.41, 0.1), (0.41, 2.0), (-0.455, 2.0)]
     courses = [(PORCELAIN, [(-0.44, z - 0.006), (0.4, z - 0.006), (0.4, z + 0.006), (-0.44, z + 0.006)]) for z in (0.55, 1.03, 1.51)]
     painted(p, TILE, side, courses, lambda y, z: (-0.405, y, z), (1, 0, 0), depth=(-0.06, 0, 0))             # left wall
     for x, y in ((0.43, -0.43), (-0.43, -0.43), (0.43, 0.41)):
@@ -241,7 +241,7 @@ def _pipe_to_wall(p, x, y0, z_from, z_to, y_wall, r):
     """A copper pipe up out of a tank, back (+Y) to the wall and into a flange there."""
     disc(p, COPPER, (x, y0, (z_from + z_to) / 2), r, z_to - z_from, n=6, axis="z")
     p.box(COPPER, (x, y0, z_to), (2.3 * r, 2.3 * r, 2.3 * r))
-    disc(p, COPPER, (x, (y0 + y_wall) / 2, z_to), r, y_wall - y0, n=6, axis="y")
+    disc(p, COPPER, (x, (y0 + y_wall - 0.003) / 2, z_to), r, y_wall - 0.003 - y0, n=6, axis="y")          # ends inside the flange
     disc(p, CHROME, (x, y_wall - 0.006, z_to), r * 2.2, 0.012, axis="y")
 
 

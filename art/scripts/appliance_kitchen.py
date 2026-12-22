@@ -34,7 +34,7 @@ def _door_rack(p, name, part, x0, x1, y_back, z):
     p.slot(name, (x, y_back + 0.045, z + 0.007), (width - 0.03, 0.078, 0.23), part=part)
 
 
-def _crisper(p, half, y_front, z, height, slot_size):
+def _crisper(p, half, y_front, z, height, slot_size, sill=0.0):
     """A see-through crisper drawer on the floor of the fridge: slides out once the door is open."""
     back = 0.27
     mid, depth = (y_front + back) / 2, back - y_front
@@ -43,7 +43,7 @@ def _crisper(p, half, y_front, z, height, slot_size):
         for x in (-half + 0.006, half - 0.006):
             p.box(LINER, (x, mid, z + height / 2), (0.012, depth, height))
         p.box(LINER, (0, back - 0.006, z + height / 2), (2 * half - 0.024, 0.012, height))
-        p.box("clear_glass", (0, y_front + 0.006, z + height / 2), (2 * half - 0.024, 0.012, height))
+        p.box("clear_glass", (0, y_front + 0.006, z + (height + sill) / 2), (2 * half - 0.024, 0.012, height - sill))
         p.box(CHROME, (0, y_front - 0.004, z + height - 0.02), (0.16, 0.012, 0.016))
     for x in (-half + 0.03, half - 0.03):                                               # runners
         p.box(CHROME, (x, mid, z - 0.0035), (0.016, depth, 0.006))
@@ -169,7 +169,7 @@ def _french(name, dispenser=False, back=None):
     _french_drawer(p)
     _slots(p, (("Shelf1", (0, 0.045, 0.93), (0.8, 0.5, 0.27)), ("Shelf2", (0, 0.045, 1.23), (0.8, 0.5, 0.27)),
                ("Shelf3", (0, 0.045, 1.53), (0.8, 0.5, 0.27))))
-    _crisper(p, 0.37, -0.24, 0.668, 0.2, (0.7, 0.48, 0.19))
+    _crisper(p, 0.37, -0.24, 0.668, 0.2, (0.7, 0.48, 0.19), sill=0.012)      # the glass stands on the floor, not flush in front of it
     p.slot(DRAWER, (0, -0.03, 0.162), (0.76, 0.62, 0.39), part=DRAWER)
     if dispenser:
         p.slot("DispenserGlass", (-0.22, -0.457, 1.127), (0.12, 0.1, 0.16))
