@@ -1,7 +1,7 @@
 """GB_MobileHome_Double_01: a double-wide, 16.6 x 8.4 m: two halves with a seam, a low gable along the length, a gabled porch and shutters."""
 
 from house_plan import BACK, BATH, BATH_LEAF, EAST, FRONT, FRONT_LEAF, HALL, K_OUTER, KITCHEN, LIVING, ROOM, WEST, door, opening, window
-from mobile_building import mobile, mobile_style
+from mobile_plan import mobile, mobile_style
 
 NAME = "GB_MobileHome_Double_01"
 

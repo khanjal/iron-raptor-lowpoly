@@ -1,7 +1,7 @@
 """GB_MobileHome_Single_01: a 1990s single-wide, 18.2 x 4.9 m: lap siding, a shingled low gable, shutters and a wooden deck with a rail."""
 
 from house_plan import BACK, BATH, BATH_LEAF, EAST, FRONT, FRONT_LEAF, HALL, K_OUTER, KITCHEN, LIVING, ROOM, WEST, door, opening, window
-from mobile_building import mobile, mobile_style
+from mobile_plan import mobile, mobile_style
 
 NAME = "GB_MobileHome_Single_01"
 

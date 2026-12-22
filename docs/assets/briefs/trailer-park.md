@@ -90,7 +90,7 @@ Windows are see-through; each room except the hall has one. Rooms are empty and 
 | Wooden steps | the others | two stringers, thick treads, open risers, rails where there is no deck | deck or a landing on posts |
 | Paneling | Single_02, Single_03 | dark wood walls, grooves 0.012 wide as color in the surface, about 0.40 apart | inside walls |
 | Door awning | Single_02 | 1.9 wide, 1.2 out, sheet with rolled edge, two braces | wall under the roof edge |
-| Patio awning | Single_03 | 6.0 x 2.8, ribbed sheet from 3.44 at the wall to 3.05, scalloped edge, four thin posts on pads | wall, ground |
+| Patio awning | Single_03 | 6.0 x 2.8, ribbed sheet from 3.44 at the wall to 3.05, scalloped edge, three thin posts on pads, none before the steps | wall, ground |
 | Hitch, wheels | Single_03 | tongue (two rails to a coupler) slid in under the kitchen end; two axles with four wheels of 0.34 radius under the back half | beams; seen when the panel is off |
 | Rust | Single_03 | streaks below the roof rail and window corners on the upper wall, with a swatch of their own close to the wall's, so that a preset turns them to rust | cut into the wall face |
 | Hall windows | Single_02 | two sliders of 0.7 in the back wall by the hall | reveal |

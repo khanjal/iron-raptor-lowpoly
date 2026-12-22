@@ -17,7 +17,7 @@ Plan coordinates, the floor's top at FLOOR. What the plan has on top of a house'
   ac          (side, u) of the window with the air conditioner
   meter       (side, u) of the meter box
   awning      (side, u) of the small awning over a door
-  patio       (x0, x1) of the long awning along the front
+  patio       (x0, x1) of the long awning along the front, patio_posts [x] of its posts: none before the steps
   wheels      x of the first of two axles; the drawbar is at the other end
   rust        {side: [(u, length)]} of the streaks under the roof rail
   seam        True: the joint of the two halves on the end walls
@@ -41,10 +41,9 @@ import mobile_fittings as mf
 import mobile_ground as mg
 import mobile_walls as mw
 import props_lib
-from house_plan import BATH_LEAF, FRONT_LEAF, K_GROUND, K_ROOF, PANEL, plan, style
+from house_plan import FRONT_LEAF, K_GROUND, K_ROOF
+from mobile_plan import K_CEILING, K_HALVES, K_STEPS, TRIM, WALL, WOOD_STEPS
 
-FLOOR = 0.95
-CEILING = 2.5
 DECK = 0.1                   # the ceiling slab
 SLAB = 0.25                  # the floor slab
 ROOF_T = 0.12                # a gable roof's slab
@@ -57,34 +56,9 @@ WALL_T = 0.08                # a wall of the raised middle
 RAISED_TOP = 0.46            # its walls' top over the ceiling slab
 LIGHTS = (0.2, 0.4)          # the sill and head of its row of lights
 BOW, RAISED, GABLE = "bow", "raised", "gable"
-K_HALVES, K_SEAM, K_MIDDLE, K_PORCH, K_DOORS, K_STEPS = "halves", "seam", "middle", "porch", "doors", "steps"
-ROOF, TRIM, WALL = "roof", "trim", "wall"
-K_OVER, K_CEILING, METAL, WOOD_STEPS = "over", "ceiling", "metal", "wood"
-
-
-def mobile(size, floor, roof, **more):
-    """A mobile home's plan: one storey with its lower ceiling and its wider doors."""
-    every = {
-        K_CEILING: CEILING,
-        "inside_doors": {PANEL: (1.06, 2.2), BATH_LEAF: (1.06, 2.2), FRONT_LEAF: (1.28, 2.22)},
-        K_HALVES: [size[1] / 2],
-        K_STEPS: WOOD_STEPS,
-    }
-    every.update(more)
-    return plan(size, FLOOR, {K_GROUND: floor}, [K_GROUND], roof, **every)
-
-
-def mobile_style(colours, inside="linen"):
-    """A mobile home's style: a house's, with the colours of what only a mobile home has. A role (what a paint may change) has a swatch of
-    its own; the woodwork round the doors goes with the room doors."""
-    every = {
-        "plinth": colours[WALL], "rim": colours.get("plinth", colours[WALL]), "stone": colours["step"], "deck": colours["step"],
-        "post": colours[TRIM], "skirt": "fabric_grey", "frame": "wood_light",
-        # what no paint changes
-        "pier": "concrete", "chassis": "metal_dark", "pipe": "metal_dark", "vent": "metal_dark", "ac": "enamel_white", "meter": "office_dark",
-        "tyre": "rubber", "hub": "metal_galv", "iron": "black",
-    }
-    return style(FLOOR, dict(every, **colours), inside=inside)
+K_SEAM, K_MIDDLE, K_PORCH, K_DOORS = "seam", "middle", "porch", "doors"
+ROOF = "roof"
+K_OVER, METAL = "over", "metal"
 
 
 def _clip(profile, y0, y1):
@@ -231,7 +205,7 @@ class MobileHome(hb.House):
             side, u = self.plan["awning"]
             mf.door_awning(body, self.face(side), u, floor, self.colours)
         if "patio" in self.plan:
-            mf.patio_awning(body, self.root, self.face(hb.K_FRONT), self.plan["patio"], self.colours)
+            mf.patio_awning(body, self.root, self.face(hb.K_FRONT), self.plan["patio"], self.plan["patio_posts"], self.colours)
         if self.plan.get(K_SEAM):
             self._seam(body, (self.floor_z(self.n), self.gable.under(self.depth / 2) - 0.14))
 

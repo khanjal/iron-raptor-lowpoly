@@ -2,7 +2,7 @@
 
 from house_plan import (BACK, BATH, BATH_LEAF, EAST, FRONT, FRONT_LEAF, HALL, K_OUTER, KITCHEN, LIVING, ROOM, WEST, door, opening,
                         window)
-from mobile_building import mobile, mobile_style
+from mobile_plan import mobile, mobile_style
 
 NAME = "GB_MobileHome_Single_02"
 
@@ -22,7 +22,7 @@ FLOOR = {
     K_OUTER: {
         FRONT: [window(1.6, 1.2, 1.05, 0.9), door(3.6, 1, -1, FRONT_LEAF), window(6.7, 1.2, 1.05, 0.9), window(9.8, 1.2, 1.05, 0.9),
                 window(12.15, 0.6, 1.4, 0.6), window(14.45, 1.2, 1.05, 0.9), window(17.5, 1.2, 1.05, 0.9)],
-        BACK: [window(2.5, 1.2, 1.05, 0.9), door(6.6, -1, 1, FRONT_LEAF), window(10.5, 0.7, 1.05, 0.9), window(14.0, 0.7, 1.05, 0.9),
+        BACK: [window(2.5, 1.2, 1.05, 0.9), door(6.6, -1, -1, FRONT_LEAF), window(10.5, 0.7, 1.05, 0.9), window(14.0, 0.7, 1.05, 0.9),
                window(17.5, 1.2, 1.05, 0.9)],
         WEST: [window(2.35, 2.4, 0.9, 1.05, "picture")],
         EAST: [window(2.35, 0.9, 1.05, 0.9)],

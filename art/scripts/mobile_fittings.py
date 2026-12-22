@@ -10,7 +10,7 @@ Parts (size in m, what each sits on):
   conditioner   0.60 x 0.40, 0.35 out and 0.12 in, in the lower half of a window, a filler beside it, two brackets to the wall
   meter         0.30 x 0.45 with a pipe up to the eave, on an end wall
   door awning   1.9 x 1.2, a sheet with a rolled edge on two braces, under the roof's edge
-  patio awning  6.0 x 2.8, ribbed, scalloped, from 3.44 at the wall to 3.05, on four thin posts on pads
+  patio awning  6.0 x 2.8, ribbed, scalloped, from 3.44 at the wall to 3.05, on three thin posts on pads
 """
 
 import big_parts as bp
@@ -90,9 +90,9 @@ def louver(body, loc, size, depth, colours):
     step = (height - 2 * f) / 6
     for k in range(6):
         z = f + k * step
-        section = [(mid - 0.022, z + step - 0.006), (mid + 0.022, z + 0.022), (mid + 0.022, z + 0.03), (mid - 0.022, z + step + 0.002)]
+        section = [(mid - 0.022, z + step - 0.006), (mid + 0.022, z - 0.008), (mid + 0.022, z), (mid - 0.022, z + step + 0.002)]
         hp.solid(body, [[loc.at(a, b, h) for b, h in section] for a in (f - 0.01, width - f + 0.01)], colours[K_GLASS])
-        loc.box(body, (f - 0.005, width - f + 0.005), (mid + 0.017, mid + 0.029), (z + 0.014, z + 0.028), frame)
+        loc.box(body, (f - 0.005, width - f + 0.005), (mid + 0.017, mid + 0.029), (z - 0.014, z), frame)
 
 
 def coach_lamp(body, face, at, colours):
@@ -146,7 +146,7 @@ def door_awning(body, face, u, floor, colours):
         hc.bar(body, face.at(a, 0.0, floor + 1.85), face.at(a, 0.95, floor + 2.345), colours[K_PIPE], 0.035)
 
 
-def patio_awning(body, root, face, span, colours):
+def patio_awning(body, root, face, span, posts, colours):
     """The long awning along the front over span = (x0, x1), with its posts on pads."""
     x0, x1 = span
     reach, high, edge = 2.8, 3.44, 3.05
@@ -165,6 +165,6 @@ def patio_awning(body, root, face, span, colours):
         a, z = x0 + i * tab, under(reach) + 0.02
         outline = [(a, z), (a + tab, z), (a + tab - 0.02, z - 0.07), (a + tab / 2, z - 0.12), (a + 0.02, z - 0.07)]
         hp.solid(body, [[face.at(u, b, h) for u, h in outline] for b in (reach - 0.008, reach + 0.008)], colours[K_TRIM])
-    for a in (x0 + 0.1, x0 + 2.9, x0 + 4.4, x1 - 0.1):
+    for a in posts:
         face.box(root, (a - 0.025, a + 0.025), (reach - 0.09, reach - 0.04), (0.03, under(reach - 0.065) + 0.004), colours[K_TRIM])
         face.box(root, (a - 0.12, a + 0.12), (reach - 0.185, reach + 0.055), (-0.01, 0.04), colours["pier"])
