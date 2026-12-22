@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Walk, Run, Sit, Look; the hen has no clips (the art scripts have none for birds). Carry / CarryOne and the turkey's Display clip are not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne; the hen has no clips (the art scripts have none for birds). The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -691,6 +691,10 @@ below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED
 
 `common.export_fbx` keeps a part hung on another part in its place (Blender's exporter only gets a baked child right when its parent has none) and writes only an option group's shown choice. `common._measure` takes sizes from vertices, not from the corners of each mesh's box: 17 manifest sizes changed, no GLB did. A person's manifest size is taken with the arms down while the GLB rests with them out, so `tests/test_model_sizes.py` compares only their height.
 A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.
+
+## Open on the people (branch `models/people-moves`)
+
+- Nordic, `Run`: at key 15 the back of the robe stretches into a tube round the kicked-up shin. To try on the night clips branch: the back hem follows the higher shin less and the stretch spreads over two rings.
 
 ## Sci-fi gadgets
 

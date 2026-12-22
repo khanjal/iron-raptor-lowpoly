@@ -87,13 +87,6 @@ def reset(rig):
     update()
 
 
-def rest_heads(rig, names):
-    """{name: rest position of the bone's head, armature space}: where planted feet belong."""
-    return {n: rig.data.bones[n].head_local.copy() for n in names}
-
-
-# ===== skinning ===================================================================================================
-
 def _meshes(rig):
     return [o for o in rig.children_recursive if o.type == "MESH"]
 
@@ -305,15 +298,6 @@ def clip_pose(rig, clip="Idle", t=0.0):
     frame = first + (last - first) * t
     channels = _channels(action)
     return {pb.name: (_rotation(channels, pb.name, frame), Vector(_values(channels.get((pb.name, "location"), {}), frame, (0, 0, 0)))) for pb in rig.pose.bones}
-
-
-def blend_to(rig, pose, weight=1.0):
-    """Blend the current pose towards a clip_pose(): 0 leaves it, 1 is that pose."""
-    for pb in rig.pose.bones:
-        q, loc = pose[pb.name]
-        pb.rotation_quaternion = pb.rotation_quaternion.slerp(q, weight)
-        pb.location = pb.location.lerp(loc, weight)
-    update()
 
 
 def _linear(action):
