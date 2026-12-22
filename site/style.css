@@ -192,6 +192,7 @@ input[type=range] { flex: 1; min-width: 7rem; accent-color: var(--accent); }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
 .credit { margin: .25rem 0 0; color: var(--muted); font-size: .8rem; }
+.feedback { margin: 0 0 .8rem; color: var(--muted); font-size: .8rem; }
 footer { padding: 1rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
 
 .only-narrow { display: none; }
