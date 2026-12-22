@@ -10384,11 +10384,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 132,
+   "triangles": 748,
    "size": [
     0.5,
-    0.241,
-    0.22
+    0.24,
+    0.224
    ],
    "glb": "models/GI_Toolbox_01.glb",
    "thumb": "thumbs/GI_Toolbox_01.png",
@@ -10406,7 +10406,7 @@
       -0.11
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": 0.0
     }
    },
    "clips": [],
@@ -10414,14 +10414,19 @@
    "interactions": "models/GI_Toolbox_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Box and lid",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Metal dark",
+     "part": "Handle, latches and hinges",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Tray",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -17721,11 +17726,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 820,
    "size": [
     1.76,
     1.15,
-    2.17
+    2.19
    ],
    "glb": "models/GH_Bed_Double_Modern_01.glb",
    "thumb": "thumbs/GH_Bed_Double_Modern_01.png",
@@ -17734,19 +17739,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Paint white",
+     "part": "Sheet and pillows",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Fabric grey",
+     "part": "Blanket",
      "swatch": 65,
      "hex": "#8A8D91"
+    },
+    {
+     "part": "Headboard padding",
+     "swatch": 26,
+     "hex": "#5A5F66"
     }
    ]
   },
@@ -17763,11 +17773,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 884,
    "size": [
-    1.165,
+    1.178,
     1.8,
-    2.0
+    2.005
    ],
    "glb": "models/GH_Bed_Bunk_01.glb",
    "thumb": "thumbs/GH_Bed_Bunk_01.png",
@@ -17776,17 +17786,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Boards and rails",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Bedding",
+     "part": "Mattresses and pillows",
      "swatch": 62,
      "hex": "#E6DFCF"
     },
     {
-     "part": "Wood dark",
+     "part": "Blankets",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Posts and ladder",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -17805,9 +17820,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 556,
    "size": [
-    0.84,
+    0.842,
     0.66,
     1.645
    ],
@@ -17818,19 +17833,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bed frame",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Fabric pink",
-     "swatch": 66,
-     "hex": "#D9A0A8"
-    },
-    {
-     "part": "Pillow",
+     "part": "Sheet and pillow",
      "swatch": 62,
      "hex": "#E6DFCF"
+    },
+    {
+     "part": "Quilt",
+     "swatch": 66,
+     "hex": "#D9A0A8"
     }
    ]
   },
@@ -17847,11 +17862,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 716,
    "size": [
-    0.98,
+    0.988,
     0.76,
-    2.07
+    2.065
    ],
    "glb": "models/GH_Bed_Single_01.glb",
    "thumb": "thumbs/GH_Bed_Single_01.png",
@@ -17860,17 +17875,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bed frame",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Mattress and pillow",
+     "part": "Sheet and pillow",
      "swatch": 62,
      "hex": "#E6DFCF"
     },
     {
-     "part": "Fabric red",
+     "part": "Blanket",
      "swatch": 64,
      "hex": "#9A3A38"
     }
@@ -17888,11 +17903,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 264,
+   "triangles": 820,
    "size": [
-    0.68,
+    0.688,
     0.7,
-    1.28
+    1.279
    ],
    "glb": "models/GH_Cot_01.glb",
    "thumb": "thumbs/GH_Cot_01.png",
@@ -17901,7 +17916,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cot frame",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -17924,11 +17939,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 152,
+   "triangles": 588,
    "size": [
-    0.7,
-    0.895,
-    1.9
+    0.707,
+    0.916,
+    1.901
    ],
    "glb": "models/GH_Gurney_01.glb",
    "thumb": "thumbs/GH_Gurney_01.png",
@@ -17937,7 +17952,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -17947,7 +17962,7 @@
      "hex": "#E6DFCF"
     },
     {
-     "part": "Metal dark",
+     "part": "Straps and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -17967,11 +17982,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 84,
+   "triangles": 268,
    "size": [
     1.5,
-    0.4,
-    0.405
+    0.407,
+    0.398
    ],
    "glb": "models/GO_Cubicle_OverheadBin_01.glb",
    "thumb": "thumbs/GO_Cubicle_OverheadBin_01.png",
@@ -17985,11 +18000,11 @@
      ],
      "pivot": [
       0.0,
-      0.16,
-      0.37
+      0.195,
+      0.36
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -17997,12 +18012,12 @@
    "interactions": "models/GO_Cubicle_OverheadBin_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and flap",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
     {
-     "part": "Office dark",
+     "part": "Inside and handle",
      "swatch": 130,
      "hex": "#5C6066"
     }
@@ -18022,7 +18037,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 144,
    "size": [
     1.5,
     1.6,
@@ -18038,12 +18053,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Fabric",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
     {
-     "part": "Office dark",
+     "part": "Frame and feet",
      "swatch": 130,
      "hex": "#5C6066"
     }
@@ -18063,7 +18078,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 108,
    "size": [
     1.5,
     1.6,
@@ -18079,12 +18094,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Fabric",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
     {
-     "part": "Office dark",
+     "part": "Frame and feet",
      "swatch": 130,
      "hex": "#5C6066"
     }
@@ -18104,7 +18119,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 108,
    "size": [
     1.5,
     1.2,
@@ -18120,12 +18135,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Fabric",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
     {
-     "part": "Office dark",
+     "part": "Frame and feet",
      "swatch": 130,
      "hex": "#5C6066"
     }
@@ -18145,11 +18160,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 512,
+   "triangles": 742,
    "size": [
     3.34,
     1.6,
-    1.75
+    1.68
    ],
    "glb": "models/GO_Cubicle_Pod_01.glb",
    "thumb": "thumbs/GO_Cubicle_Pod_01.png",
@@ -18158,22 +18173,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panel fabric",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
     {
-     "part": "Laminate",
-     "swatch": 131,
-     "hex": "#D6C6A5"
-    },
-    {
-     "part": "Office dark",
+     "part": "Frames and monitor",
      "swatch": 130,
      "hex": "#5C6066"
     },
     {
-     "part": "Wood dark",
+     "part": "Desktop",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    },
+    {
+     "part": "Desk edge",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -18193,11 +18208,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 172,
    "size": [
-    1.5,
+    1.512,
     0.106,
-    1.55
+    1.562
    ],
    "glb": "models/GO_Cubicle_Worksurface_01.glb",
    "thumb": "thumbs/GO_Cubicle_Worksurface_01.png",
@@ -18206,17 +18221,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Top",
      "swatch": 131,
      "hex": "#D6C6A5"
     },
     {
-     "part": "Metal dark",
+     "part": "Supports",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Wood dark",
+     "part": "Edge",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -18235,11 +18250,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 296,
+   "triangles": 908,
    "size": [
-    0.669,
+    0.668,
     1.072,
-    0.631
+    0.642
    ],
    "glb": "models/GO_Chair_Office_01.glb",
    "thumb": "thumbs/GO_Chair_Office_01.png",
@@ -18248,19 +18263,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Seat and back",
      "swatch": 130,
      "hex": "#5C6066"
     },
     {
-     "part": "Black",
+     "part": "Base and arm posts",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Armrests and castors",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -18277,10 +18292,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 392,
    "size": [
     3.0,
-    0.748,
+    0.75,
     1.2
    ],
    "glb": "models/GO_ConferenceTable_01.glb",
@@ -18290,17 +18305,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Edge and beam",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Laminate",
+     "part": "Table top",
      "swatch": 131,
      "hex": "#D6C6A5"
     },
     {
-     "part": "Office dark",
+     "part": "Pedestals and cable port",
      "swatch": 130,
      "hex": "#5C6066"
     }
@@ -18319,10 +18334,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 132,
+   "triangles": 228,
    "size": [
     1.6,
-    0.74,
+    0.738,
     1.3
    ],
    "glb": "models/GO_Desk_L_01.glb",
@@ -18332,12 +18347,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Top and back panel",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Metal dark",
+     "part": "Legs and rails",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -18359,11 +18374,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 348,
+   "triangles": 712,
    "size": [
     1.6,
-    0.741,
-    0.751
+    0.743,
+    0.75
    ],
    "glb": "models/GO_Desk_Steel_01.glb",
    "thumb": "thumbs/GO_Desk_Steel_01.png",
@@ -18421,17 +18436,17 @@
    "interactions": "models/GO_Desk_Steel_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and legs",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Office grey",
+     "part": "Top rim and handles",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
     {
-     "part": "Black",
+     "part": "Writing top and feet",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -18451,11 +18466,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 348,
+   "triangles": 652,
    "size": [
     1.6,
     0.741,
-    0.751
+    0.75
    ],
    "glb": "models/GO_Desk_Wood_01.glb",
    "thumb": "thumbs/GO_Desk_Wood_01.png",
@@ -18513,19 +18528,24 @@
    "interactions": "models/GO_Desk_Wood_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet and side panel",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Office grey",
+     "part": "Top",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    },
+    {
+     "part": "Drawer boxes and handles",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
     {
-     "part": "Laminate",
-     "swatch": 131,
-     "hex": "#D6C6A5"
+     "part": "Drawer runners",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -18543,7 +18563,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 420,
+   "triangles": 728,
    "size": [
     0.46,
     1.32,
@@ -18564,8 +18584,8 @@
       0.1778,
       0.31
      ],
-     "limit": -0.5,
-     "rest": 0.0
+     "limit": -0.43,
+     "rest": -0.0
     },
     "Drawer2": {
      "kind": "slide",
@@ -18579,8 +18599,8 @@
       0.4992,
       0.31
      ],
-     "limit": -0.5,
-     "rest": 0.0
+     "limit": -0.43,
+     "rest": -0.0
     },
     "Drawer3": {
      "kind": "slide",
@@ -18594,8 +18614,8 @@
       0.8207,
       0.31
      ],
-     "limit": -0.5,
-     "rest": 0.0
+     "limit": -0.43,
+     "rest": -0.0
     },
     "Drawer4": {
      "kind": "slide",
@@ -18609,8 +18629,8 @@
       1.1422,
       0.31
      ],
-     "limit": -0.5,
-     "rest": 0.0
+     "limit": -0.43,
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -18618,14 +18638,19 @@
    "interactions": "models/GO_FilingCabinet_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Office grey",
+     "part": "Drawer fronts and boxes",
      "swatch": 129,
      "hex": "#B8BBBE"
+    },
+    {
+     "part": "Drawer runners",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -18642,11 +18667,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 176,
+   "triangles": 776,
    "size": [
-    0.316,
+    0.315,
     0.365,
-    0.316
+    0.307
    ],
    "glb": "models/GO_Wastebasket_01.glb",
    "thumb": "thumbs/GO_Wastebasket_01.png",
@@ -18655,24 +18680,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wire sides",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Black",
+     "part": "Paper balls",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Top rim and bottom",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal galv",
+     "part": "Middle band",
      "swatch": 2,
      "hex": "#A9B4BC"
-    },
-    {
-     "part": "Paper",
-     "swatch": 77,
-     "hex": "#F0EBDD"
     }
    ]
   },
@@ -18689,11 +18714,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 284,
+   "triangles": 536,
    "size": [
     1.24,
-    1.9,
-    0.641
+    1.906,
+    0.64
    ],
    "glb": "models/GO_Whiteboard_Stand_01.glb",
    "thumb": "thumbs/GO_Whiteboard_Stand_01.png",
@@ -18702,19 +18727,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Board",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Metal galv",
+     "part": "Stand and tray",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Writing, pens and feet",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -18731,10 +18756,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 356,
    "size": [
-    1.5,
-    1.9,
+    1.502,
+    1.883,
     0.68
    ],
    "glb": "models/GH_Whiteboard_01.glb",
@@ -18744,17 +18769,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Easel frame",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Enamel white",
+     "part": "Board",
      "swatch": 68,
      "hex": "#F2F2EE"
     },
     {
-     "part": "Metal dark",
+     "part": "Writing and braces",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -18771,11 +18796,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 132,
+   "triangles": 808,
    "size": [
-    1.18,
-    1.262,
-    0.856
+    1.14,
+    1.25,
+    0.85
    ],
    "glb": "models/GH_Armchair_Retro_01.glb",
    "thumb": "thumbs/GH_Armchair_Retro_01.png",
@@ -18784,12 +18809,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Upholstery",
      "swatch": 39,
      "hex": "#3F7D3A"
     },
     {
-     "part": "Rust dark",
+     "part": "Cushion and arm buttons",
      "swatch": 47,
      "hex": "#6B3A28"
     }
@@ -18808,11 +18833,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 104,
+   "triangles": 468,
    "size": [
     0.44,
     0.78,
-    0.44
+    0.429
    ],
    "glb": "models/GH_BarStool_01.glb",
    "thumb": "thumbs/GH_BarStool_01.png",
@@ -18821,12 +18846,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Column and base",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Cloth red",
+     "part": "Seat cushion",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -18844,11 +18869,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 252,
    "size": [
     1.5,
     0.475,
-    0.4
+    0.428
    ],
    "glb": "models/GH_Bench_01.glb",
    "thumb": "thumbs/GH_Bench_01.png",
@@ -18876,11 +18901,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 484,
    "size": [
-    0.44,
-    1.04,
-    0.44
+    0.43,
+    1.046,
+    0.444
    ],
    "glb": "models/GH_Chair_Dining_01.glb",
    "thumb": "thumbs/GH_Chair_Dining_01.png",
@@ -18889,12 +18914,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Chair frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Fabric brown",
+     "part": "Seat cushion",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -18913,11 +18938,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 328,
    "size": [
     0.44,
-    0.9,
-    0.44
+    0.919,
+    0.438
    ],
    "glb": "models/GH_Chair_Kitchen_01.glb",
    "thumb": "thumbs/GH_Chair_Kitchen_01.png",
@@ -18945,11 +18970,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 876,
    "size": [
     0.58,
-    1.104,
-    0.95
+    1.121,
+    0.905
    ],
    "glb": "models/GH_RockingChair_01.glb",
    "thumb": "thumbs/GH_RockingChair_01.png",
@@ -18958,12 +18983,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Chair",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Rockers and arms",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -18980,11 +19005,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 168,
+   "triangles": 990,
    "size": [
-    2.186,
-    0.982,
-    1.2
+    2.139,
+    0.922,
+    1.273
    ],
    "glb": "models/GH_Sofa_Damaged_01.glb",
    "thumb": "thumbs/GH_Sofa_Damaged_01.png",
@@ -19014,11 +19039,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 132,
+   "triangles": 848,
    "size": [
-    2.36,
-    0.838,
-    0.95
+    2.35,
+    0.877,
+    0.94
    ],
    "glb": "models/GH_Sofa_Modern_01.glb",
    "thumb": "thumbs/GH_Sofa_Modern_01.png",
@@ -19030,14 +19055,19 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame and back cushions",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Paint white",
+     "part": "Seat cushions",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Throw pillows",
+     "swatch": 33,
+     "hex": "#E9DCC0"
     }
    ]
   },
@@ -19053,11 +19083,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 228,
+   "triangles": 904,
    "size": [
     2.16,
-    1.064,
-    0.92
+    1.04,
+    0.903
    ],
    "glb": "models/GH_Sofa_Retro_01.glb",
    "thumb": "thumbs/GH_Sofa_Retro_01.png",
@@ -19069,14 +19099,19 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Upholstery",
      "swatch": 32,
      "hex": "#E08A3C"
     },
     {
-     "part": "Rust dark",
+     "part": "Legs and base trim",
      "swatch": 47,
      "hex": "#6B3A28"
+    },
+    {
+     "part": "Throw pillows",
+     "swatch": 4,
+     "hex": "#9A5A3A"
     }
    ]
   },
@@ -19093,7 +19128,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 648,
+   "triangles": 748,
    "size": [
     0.84,
     1.8,
@@ -19110,29 +19145,29 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bookcase",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Book red",
-     "swatch": 74,
-     "hex": "#8A2E2E"
-    },
-    {
-     "part": "Cream",
+     "part": "Books, set A",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Book green",
-     "swatch": 76,
-     "hex": "#2E6A4A"
-    },
-    {
-     "part": "Fabric mustard",
+     "part": "Books, set B",
      "swatch": 57,
      "hex": "#C9A43A"
+    },
+    {
+     "part": "Books, set C",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    },
+    {
+     "part": "Books, set D",
+     "swatch": 76,
+     "hex": "#2E6A4A"
     }
    ]
   },
@@ -19149,7 +19184,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 448,
+   "triangles": 684,
    "size": [
     0.84,
     1.8,
@@ -19166,29 +19201,29 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bookcase",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Terracotta",
+     "part": "Books, set A",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Books, set B",
      "swatch": 79,
      "hex": "#C0643A"
     },
     {
-     "part": "Fabric brown",
+     "part": "Books, set C",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Book green",
+     "part": "Books, set D",
      "swatch": 76,
      "hex": "#2E6A4A"
-    },
-    {
-     "part": "Paper",
-     "swatch": 77,
-     "hex": "#F0EBDD"
     }
    ]
   },
@@ -19205,7 +19240,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 528,
+   "triangles": 988,
    "size": [
     0.84,
     1.8,
@@ -19222,29 +19257,29 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bookcase",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Fabric grey",
-     "swatch": 65,
-     "hex": "#8A8D91"
-    },
-    {
-     "part": "Navy",
+     "part": "Binders, set A",
      "swatch": 20,
      "hex": "#2B3A55"
     },
     {
-     "part": "Fabric brown",
+     "part": "Binders, set B",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Binders, set C",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Binders, set D and labels",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -19261,7 +19296,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 396,
+   "triangles": 752,
    "size": [
     0.84,
     1.8,
@@ -19278,29 +19313,29 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bookcase",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Book blue",
-     "swatch": 75,
-     "hex": "#2E4A7A"
+     "part": "Books, set A",
+     "swatch": 16,
+     "hex": "#EFB3AC"
     },
     {
-     "part": "Cloth red",
+     "part": "Books, set B",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Paint yellow",
-     "swatch": 42,
-     "hex": "#E0B83A"
+     "part": "Books, set C",
+     "swatch": 75,
+     "hex": "#2E4A7A"
     },
     {
-     "part": "Pink",
-     "swatch": 16,
-     "hex": "#EFB3AC"
+     "part": "Books, set D",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -19317,11 +19352,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 324,
+   "triangles": 720,
    "size": [
     1.23,
-    1.53,
-    0.35
+    1.545,
+    0.34
    ],
    "glb": "models/GH_Bookcase_Modern_01.glb",
    "thumb": "thumbs/GH_Bookcase_Modern_01.png",
@@ -19330,22 +19365,27 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shelving",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Fabric grey",
-     "swatch": 65,
-     "hex": "#8A8D91"
-    },
-    {
-     "part": "Paint white",
+     "part": "Books, set A",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Wood light",
+     "part": "Books, set B",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Back panels",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Books, set C",
      "swatch": 0,
      "hex": "#C9A06A"
     }
@@ -19363,11 +19403,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 216,
+   "triangles": 1084,
    "size": [
-    0.8,
+    0.803,
     1.2,
-    0.438
+    0.435
    ],
    "glb": "models/GI_Cabinet_01.glb",
    "thumb": "thumbs/GI_Cabinet_01.png",
@@ -19380,9 +19420,9 @@
       0
      ],
      "pivot": [
-      -0.4,
+      -0.39,
       0.885,
-      0.2025
+      0.1908
      ],
      "limit": -105,
      "rest": -0.0
@@ -19395,9 +19435,9 @@
       0
      ],
      "pivot": [
-      0.4,
+      0.39,
       0.885,
-      0.2025
+      0.1908
      ],
      "limit": 105,
      "rest": 0.0
@@ -19410,9 +19450,9 @@
       0
      ],
      "pivot": [
-      -0.4,
+      -0.39,
       0.315,
-      0.2025
+      0.1908
      ],
      "limit": -105,
      "rest": -0.0
@@ -19425,9 +19465,9 @@
       0
      ],
      "pivot": [
-      0.4,
+      0.39,
       0.315,
-      0.2025
+      0.1908
      ],
      "limit": 105,
      "rest": 0.0
@@ -19438,29 +19478,24 @@
    "interactions": "models/GI_Cabinet_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Paint white",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
-     "part": "Wood dark",
+     "part": "Top and lower doors",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Back panel",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Plinth and knobs",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -19477,11 +19512,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 168,
+   "triangles": 392,
    "size": [
     0.9,
-    0.565,
-    0.526
+    0.568,
+    0.518
    ],
    "glb": "models/GI_Chest_01.glb",
    "thumb": "thumbs/GI_Chest_01.png",
@@ -19507,17 +19542,17 @@
    "interactions": "models/GI_Chest_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Chest and lid",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Floor and feet",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal dark",
+     "part": "Iron straps",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -19536,11 +19571,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 192,
+   "triangles": 456,
    "size": [
-    0.669,
-    1.86,
-    0.669
+    0.709,
+    1.859,
+    0.709
    ],
    "glb": "models/GH_CoatRack_01.glb",
    "thumb": "thumbs/GH_CoatRack_01.png",
@@ -19549,17 +19584,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Stand",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Fabric grey",
+     "part": "Coat",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Fabric brown",
+     "part": "Hat",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -19578,11 +19613,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 336,
+   "triangles": 896,
    "size": [
     1.24,
     0.92,
-    0.57
+    0.59
    ],
    "glb": "models/GI_Dresser_01.glb",
    "thumb": "thumbs/GI_Dresser_01.png",
@@ -19599,7 +19634,7 @@
       0.165,
       0.25
      ],
-     "limit": -0.38,
+     "limit": -0.36,
      "rest": -0.0
     },
     "Drawer2": {
@@ -19614,7 +19649,7 @@
       0.45,
       0.25
      ],
-     "limit": -0.38,
+     "limit": -0.36,
      "rest": -0.0
     },
     "Drawer3": {
@@ -19629,7 +19664,7 @@
       0.74,
       0.25
      ],
-     "limit": -0.38,
+     "limit": -0.36,
      "rest": -0.0
     }
    },
@@ -19638,12 +19673,12 @@
    "interactions": "models/GI_Dresser_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Wood light",
+     "part": "Top and drawer fronts",
      "swatch": 0,
      "hex": "#C9A06A"
     }
@@ -19662,9 +19697,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 780,
+   "triangles": 976,
    "size": [
-    0.905,
+    0.904,
     0.878,
     0.16
    ],
@@ -19675,29 +19710,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shelf frame",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Top board and rails",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Cloth red",
+     "part": "Jar fillings, set A",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Plant green",
+     "part": "Jar fillings, set B",
      "swatch": 78,
      "hex": "#3F7A3A"
+    },
+    {
+     "part": "Jar lids",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -19714,9 +19749,9 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 136,
+   "triangles": 496,
    "size": [
-    0.4,
+    0.411,
     1.8,
     0.558
    ],
@@ -19732,8 +19767,8 @@
      ],
      "pivot": [
       0.2,
-      0.9,
-      0.2625
+      0.885,
+      0.251
      ],
      "limit": 110,
      "rest": 0.0
@@ -19744,17 +19779,12 @@
    "interactions": "models/GI_Locker_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Locker",
      "swatch": 39,
      "hex": "#3F7D3A"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Metal galv",
+     "part": "Shelf and hardware",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -19773,11 +19803,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 120,
+   "triangles": 388,
    "size": [
-    0.4,
+    0.411,
     0.55,
-    0.193
+    0.196
    ],
    "glb": "models/GI_MedicineCabinet_01.glb",
    "thumb": "thumbs/GI_MedicineCabinet_01.png",
@@ -19792,7 +19822,7 @@
      "pivot": [
       -0.2,
       0.0,
-      0.08
+      0.0695
      ],
      "limit": -110,
      "rest": -0.0
@@ -19803,12 +19833,17 @@
    "interactions": "models/GI_MedicineCabinet_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Fabric grey",
+     "part": "Mirror",
+     "swatch": 41,
+     "hex": "#9FC8D8"
+    },
+    {
+     "part": "Shelves and knob",
      "swatch": 65,
      "hex": "#8A8D91"
     }
@@ -19826,11 +19861,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 180,
+   "triangles": 668,
    "size": [
     0.48,
     0.59,
-    0.468
+    0.478
    ],
    "glb": "models/GI_Nightstand_01.glb",
    "thumb": "thumbs/GI_Nightstand_01.png",
@@ -19847,7 +19882,7 @@
       0.435,
       0.2
      ],
-     "limit": -0.3,
+     "limit": -0.27,
      "rest": -0.0
     },
     "Door": {
@@ -19858,9 +19893,9 @@
       0
      ],
      "pivot": [
-      0.21,
-      0.16,
-      0.21
+      0.225,
+      0.182,
+      0.1975
      ],
      "limit": 100,
      "rest": 0.0
@@ -19871,12 +19906,12 @@
    "interactions": "models/GI_Nightstand_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Front panels",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -19894,11 +19929,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 112,
+   "triangles": 516,
    "size": [
-    0.5,
+    0.511,
     0.6,
-    0.58
+    0.581
    ],
    "glb": "models/GI_Safe_01.glb",
    "thumb": "thumbs/GI_Safe_01.png",
@@ -19912,8 +19947,8 @@
      ],
      "pivot": [
       0.25,
-      0.3,
-      0.275
+      0.315,
+      0.26
      ],
      "limit": 110,
      "rest": 0.0
@@ -19924,19 +19959,19 @@
    "interactions": "models/GI_Safe_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Safe body",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Fabric grey",
-     "swatch": 65,
-     "hex": "#8A8D91"
-    },
-    {
-     "part": "Metal galv",
+     "part": "Dial, handle and trim",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Door panel",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -19953,11 +19988,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 268,
    "size": [
     1.0,
-    0.165,
-    0.22
+    0.174,
+    0.227
    ],
    "glb": "models/GH_Shelf_Wall_01.glb",
    "thumb": "thumbs/GH_Shelf_Wall_01.png",
@@ -19971,12 +20006,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Plank",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Metal dark",
+     "part": "Iron brackets",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -19995,11 +20030,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 392,
    "size": [
     1.0,
-    0.158,
-    0.22
+    0.17,
+    0.226
    ],
    "glb": "models/GH_Shelf_Wall_02.glb",
    "thumb": "thumbs/GH_Shelf_Wall_02.png",
@@ -20013,12 +20048,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Board",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Black",
+     "part": "Pipe brackets and rail",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -20037,10 +20072,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 180,
    "size": [
     1.0,
-    0.11,
+    0.112,
     0.22
    ],
    "glb": "models/GH_Shelf_Wall_03.glb",
@@ -20055,12 +20090,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shelf box",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Wood dark",
+     "part": "Back panel",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -20079,11 +20114,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 136,
    "size": [
     1.0,
-    0.155,
-    0.22
+    0.153,
+    0.223
    ],
    "glb": "models/GH_Shelf_Wall_04.glb",
    "thumb": "thumbs/GH_Shelf_Wall_04.png",
@@ -20097,12 +20132,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Ledge",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Metal galv",
+     "part": "Rod and end plates",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -20121,11 +20156,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 316,
    "size": [
     1.0,
-    0.168,
-    0.217
+    0.169,
+    0.218
    ],
    "glb": "models/GH_Shelf_Wall_05.glb",
    "thumb": "thumbs/GH_Shelf_Wall_05.png",
@@ -20139,12 +20174,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Slab",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Rust",
+     "part": "Brackets and apron",
      "swatch": 4,
      "hex": "#9A5A3A"
     }
@@ -20162,11 +20197,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 120,
+   "triangles": 476,
    "size": [
-    0.6,
-    0.22,
-    0.425
+    0.608,
+    0.222,
+    0.436
    ],
    "glb": "models/GI_Suitcase_01.glb",
    "thumb": "thumbs/GI_Suitcase_01.png",
@@ -20192,12 +20227,12 @@
    "interactions": "models/GI_Suitcase_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Fabric mustard",
+     "part": "Straps and corners",
      "swatch": 57,
      "hex": "#C9A43A"
     }
@@ -20216,11 +20251,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 572,
    "size": [
-    0.82,
-    0.58,
-    0.47
+    0.83,
+    0.587,
+    0.48
    ],
    "glb": "models/GH_ToyBox_01.glb",
    "thumb": "thumbs/GH_ToyBox_01.png",
@@ -20229,24 +20264,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Box",
      "swatch": 63,
      "hex": "#56708F"
     },
     {
-     "part": "Wood light",
+     "part": "Rim and feet",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Paint yellow",
-     "swatch": 42,
-     "hex": "#E0B83A"
-    },
-    {
-     "part": "Cloth red",
+     "part": "Block and rattle",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Ball",
+     "swatch": 39,
+     "hex": "#3F7D3A"
     }
    ]
   },
@@ -20262,11 +20297,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 136,
+   "triangles": 916,
    "size": [
-    1.0,
+    1.003,
     1.9,
-    0.608
+    0.611
    ],
    "glb": "models/GI_Wardrobe_01.glb",
    "thumb": "thumbs/GI_Wardrobe_01.png",
@@ -20279,9 +20314,9 @@
       0
      ],
      "pivot": [
-      -0.5,
+      -0.49,
       0.955,
-      0.2875
+      0.2766
      ],
      "limit": -110,
      "rest": -0.0
@@ -20294,9 +20329,9 @@
       0
      ],
      "pivot": [
-      0.5,
+      0.49,
       0.955,
-      0.2875
+      0.2766
      ],
      "limit": 110,
      "rest": 0.0
@@ -20309,12 +20344,12 @@
    "interactions": "models/GI_Wardrobe_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet and doors",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Door panels and trim",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -20332,11 +20367,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 160,
+   "triangles": 872,
    "size": [
-    1.071,
-    1.904,
-    1.051
+    1.044,
+    1.9,
+    1.031
    ],
    "glb": "models/GI_Wardrobe_Damaged_01.glb",
    "thumb": "thumbs/GI_Wardrobe_Damaged_01.png",
@@ -20349,9 +20384,9 @@
       0
      ],
      "pivot": [
-      -0.5,
+      -0.49,
       0.955,
-      0.2875
+      0.2766
      ],
      "limit": -110,
      "rest": -38.5
@@ -20364,9 +20399,9 @@
       0
      ],
      "pivot": [
-      0.5,
+      0.49,
       0.955,
-      0.2875
+      0.2766
      ],
      "limit": 110,
      "rest": 71.49999999999999
@@ -20379,12 +20414,12 @@
    "interactions": "models/GI_Wardrobe_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet and doors",
      "swatch": 47,
      "hex": "#6B3A28"
     },
     {
-     "part": "Wood grey",
+     "part": "Boards and panels",
      "swatch": 38,
      "hex": "#8B8578"
     }
@@ -20403,7 +20438,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 544,
    "size": [
     2.7,
     1.145,
@@ -20416,12 +20451,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Counter body",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Wood light",
+     "part": "Top and front panels",
      "swatch": 0,
      "hex": "#C9A06A"
     }
@@ -20440,7 +20475,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 168,
    "size": [
     1.0,
     0.44,
@@ -20472,7 +20507,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 560,
    "size": [
     1.6,
     0.765,
@@ -20485,12 +20520,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Table top",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Trestle and end boards",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -20509,7 +20544,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 258,
    "size": [
     0.5,
     0.57,
@@ -20522,12 +20557,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Top and pedestal",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Feet and base",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -20545,11 +20580,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 472,
    "size": [
     2.0,
     1.4,
-    0.7
+    0.766
    ],
    "glb": "models/GH_Workbench_01.glb",
    "thumb": "thumbs/GH_Workbench_01.png",
@@ -20558,14 +20593,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame and shelf",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Wood light",
+     "part": "Worktop and top rail",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Tools and vice",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -22373,10 +22413,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 232,
+   "triangles": 688,
    "size": [
     0.28,
-    0.177,
+    0.176,
     0.17
    ],
    "glb": "models/GS_Football_01.glb",
@@ -22386,14 +22426,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 126,
      "hex": "#9A5530"
     },
     {
-     "part": "Label white",
+     "part": "Stripes and laces",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Seams",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -22411,11 +22456,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 360,
+   "triangles": 936,
    "size": [
     0.074,
     0.074,
-    0.072
+    0.074
    ],
    "glb": "models/GS_Baseball_01.glb",
    "thumb": "thumbs/GS_Baseball_01.png",
@@ -22424,12 +22469,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Cloth red",
+     "part": "Stitches",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -22449,7 +22494,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 236,
+   "triangles": 508,
    "size": [
     0.245,
     0.245,
@@ -22462,12 +22507,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 124,
      "hex": "#D9702A"
     },
     {
-     "part": "Black",
+     "part": "Seams",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -22486,7 +22531,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 224,
+   "triangles": 446,
    "size": [
     0.216,
     0.216,
@@ -22499,12 +22544,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Ball",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Black",
+     "part": "Finger holes",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -22523,7 +22568,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 1620,
    "size": [
     0.043,
     0.043,
@@ -22555,11 +22600,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 320,
    "size": [
     0.076,
     0.025,
-    0.076
+    0.075
    ],
    "glb": "models/GS_HockeyPuck_01.glb",
    "thumb": "thumbs/GS_HockeyPuck_01.png",
@@ -22588,11 +22633,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 328,
+   "triangles": 420,
    "size": [
     0.22,
     0.22,
-    0.222
+    0.22
    ],
    "glb": "models/GS_Soccerball_01.glb",
    "thumb": "thumbs/GS_Soccerball_01.png",
@@ -22601,14 +22646,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Black",
+     "part": "Pentagons",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Seams",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -22624,7 +22674,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 328,
+   "triangles": 556,
    "size": [
     0.066,
     0.066,
@@ -22637,12 +22687,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 125,
      "hex": "#C8E040"
     },
     {
-     "part": "Label white",
+     "part": "Seams",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -22662,7 +22712,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 236,
+   "triangles": 660,
    "size": [
     0.213,
     0.213,
@@ -22675,14 +22725,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Label blue",
+     "part": "Middle panels",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Seams",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -22700,10 +22755,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 12,
+   "triangles": 232,
    "size": [
     0.38,
-    0.08,
+    0.082,
     0.38
    ],
    "glb": "models/GS_BaseballBase_01.glb",
@@ -22734,10 +22789,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 568,
    "size": [
-    0.86,
-    0.066,
+    0.861,
+    0.063,
     0.066
    ],
    "glb": "models/GS_BaseballBat_Metal_01.glb",
@@ -22788,11 +22843,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 120,
+   "triangles": 880,
    "size": [
-    0.321,
-    0.07,
-    0.496
+    0.245,
+    0.083,
+    0.328
    ],
    "glb": "models/GS_BaseballGlove_01.glb",
    "thumb": "thumbs/GS_BaseballGlove_01.png",
@@ -22801,12 +22856,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Glove",
      "swatch": 126,
      "hex": "#9A5530"
     },
     {
-     "part": "Fabric brown",
+     "part": "Pocket and strap",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -22825,7 +22880,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 68,
+   "triangles": 420,
    "size": [
     0.24,
     0.3,
@@ -22838,12 +22893,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cone",
      "swatch": 124,
      "hex": "#D9702A"
     },
     {
-     "part": "Label white",
+     "part": "Bands",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -22863,9 +22918,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 276,
    "size": [
-    0.26,
+    0.268,
     0.104,
     0.12
    ],
@@ -22876,19 +22931,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Weights",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Metal galv",
+     "part": "Collars",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Grip",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -22905,11 +22960,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 568,
    "size": [
     0.26,
-    0.03,
-    0.26
+    0.032,
+    0.257
    ],
    "glb": "models/GS_Frisbee_01.glb",
    "thumb": "thumbs/GS_Frisbee_01.png",
@@ -22937,32 +22992,54 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 128,
+   "triangles": 200,
    "size": [
-    1.135,
-    0.06,
-    0.1
+    1.12,
+    0.067,
+    0.12
    ],
    "glb": "models/GS_GolfClub_01.glb",
    "thumb": "thumbs/GS_GolfClub_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Head",
+     "default": "Driver",
+     "none": null,
+     "choices": [
+      {
+       "name": "Driver",
+       "node": "HeadDriver"
+      },
+      {
+       "name": "Iron",
+       "node": "HeadIron"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Driver head",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Black",
+     "part": "Shaft",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Grip",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Iron head",
+     "swatch": 88,
+     "hex": "#9EA3A6"
     }
    ]
   },
@@ -22980,11 +23057,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 296,
+   "triangles": 1144,
    "size": [
-    0.312,
-    0.249,
-    0.324
+    0.31,
+    0.255,
+    0.35
    ],
    "glb": "models/GS_FootballHelmet_01.glb",
    "thumb": "thumbs/GS_FootballHelmet_01.png",
@@ -22993,22 +23070,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Black",
+     "part": "Padding",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Label white",
+     "part": "Face mask",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripe",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -23027,11 +23104,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 538,
    "size": [
-    1.634,
+    1.584,
     0.029,
-    0.128
+    0.247
    ],
    "glb": "models/GS_HockeyStick_01.glb",
    "thumb": "thumbs/GS_HockeyStick_01.png",
@@ -23040,17 +23117,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shaft and blade",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Black",
+     "part": "Shaft wrap",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Label white",
+     "part": "Tape",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -23070,7 +23147,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 16,
+   "triangles": 26,
    "size": [
     0.432,
     0.025,
@@ -23101,36 +23178,68 @@
     "wheels"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 184,
+   "interactive": true,
+   "triangles": 1056,
    "size": [
-    0.226,
-    0.122,
-    0.752
+    0.232,
+    0.111,
+    0.75
    ],
    "glb": "models/GS_Skateboard_01.glb",
    "thumb": "thumbs/GS_Skateboard_01.png",
-   "parts": {},
+   "parts": {
+    "WheelsFront": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.029,
+      0.23
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "WheelsRear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.029,
+      -0.23
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GS_Skateboard_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Deck",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Black",
+     "part": "Grip tape",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal galv",
+     "part": "Trucks",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Label white",
+     "part": "Wheels",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -23149,10 +23258,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 300,
+   "triangles": 652,
    "size": [
-    0.274,
-    0.022,
+    0.273,
+    0.027,
     0.747
    ],
    "glb": "models/GS_TennisRacket_01.glb",
@@ -23162,24 +23271,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Label white",
+     "part": "Strings",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Grip and bumper",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -23198,11 +23302,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 616,
+   "triangles": 1084,
    "size": [
     1.84,
     3.97,
-    1.89
+    1.904
    ],
    "glb": "models/GS_BasketballHoop_01.glb",
    "thumb": "thumbs/GS_BasketballHoop_01.png",
@@ -23211,24 +23315,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 41,
-     "hex": "#9FC8D8"
-    },
-    {
-     "part": "Concrete",
+     "part": "Base",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Metal dark",
+     "part": "Pole",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Label white",
+     "part": "Backboard frame",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Net",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -23246,11 +23350,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 540,
+   "triangles": 1188,
    "size": [
     1.9,
-    1.255,
-    1.07
+    1.252,
+    1.0
    ],
    "glb": "models/GS_HockeyGoal_01.glb",
    "thumb": "thumbs/GS_HockeyGoal_01.png",
@@ -23259,12 +23363,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Posts",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Label white",
+     "part": "Net",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -23284,11 +23388,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 604,
+   "triangles": 896,
    "size": [
     3.76,
-    1.88,
-    1.3
+    1.876,
+    1.295
    ],
    "glb": "models/GS_SoccerGoal_01.glb",
    "thumb": "thumbs/GS_SoccerGoal_01.png",
@@ -23297,12 +23401,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Posts",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Label white",
+     "part": "Net",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -23321,11 +23425,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 324,
+   "triangles": 1442,
    "size": [
     12.88,
     1.075,
-    0.08
+    0.078
    ],
    "glb": "models/GS_TennisNet_01.glb",
    "thumb": "thumbs/GS_TennisNet_01.png",
@@ -23334,17 +23438,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Headband and strap",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Black",
+     "part": "Net",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal dark",
+     "part": "Posts",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -23364,10 +23468,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 320,
+   "triangles": 1400,
    "size": [
     10.8,
-    2.575,
+    3.23,
     0.5
    ],
    "glb": "models/GS_VolleyballNet_01.glb",
@@ -23377,24 +23481,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tapes and antennae",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Metal galv",
+     "part": "Net",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Posts",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Metal dark",
+     "part": "Bases",
      "swatch": 3,
      "hex": "#4A525A"
-    },
-    {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
     }
    ]
   },
@@ -23412,10 +23516,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 136,
    "size": [
-    1.5,
-    0.022,
+    1.51,
+    0.151,
     0.15
    ],
    "glb": "models/GT_Hoe_01.glb",
@@ -23425,7 +23529,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -23433,6 +23537,11 @@
      "part": "Blade and neck",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Grip",
+     "swatch": 15,
+     "hex": "#2E2E32"
     }
    ]
   },
@@ -23451,11 +23560,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 300,
+   "triangles": 600,
    "size": [
-    0.65,
-    0.122,
-    0.439
+    0.644,
+    0.121,
+    0.451
    ],
    "glb": "models/GT_HoseCoil_01.glb",
    "thumb": "thumbs/GT_HoseCoil_01.png",
@@ -23464,19 +23573,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hose",
      "swatch": 48,
      "hex": "#6E9A3E"
     },
     {
-     "part": "Alternate coils",
+     "part": "Alternate turns",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Centre",
-     "swatch": 44,
-     "hex": "#15131A"
     }
    ]
   },
@@ -23495,11 +23599,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 308,
    "size": [
     0.2,
     1.73,
-    0.035
+    0.037
    ],
    "glb": "models/GT_Pitchfork_01.glb",
    "thumb": "thumbs/GT_Pitchfork_01.png",
@@ -23508,12 +23612,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Tines and socket",
+     "part": "Tines",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -23533,26 +23637,43 @@
     "steel"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 92,
+   "interactive": true,
+   "triangles": 332,
    "size": [
-    0.195,
-    0.015,
-    0.099
+    0.188,
+    0.016,
+    0.098
    ],
    "glb": "models/GT_PruningShears_01.glb",
    "thumb": "thumbs/GT_PruningShears_01.png",
-   "parts": {},
+   "parts": {
+    "CuttingBlade": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.036,
+      0.0078,
+      -0.0
+     ],
+     "limit": 17,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_PruningShears_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Grips",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Frame and hook blade",
+     "part": "Hook and arms",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -23578,11 +23699,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 140,
+   "triangles": 520,
    "size": [
-    0.42,
+    0.416,
     1.52,
-    0.036
+    0.096
    ],
    "glb": "models/GT_Rake_01.glb",
    "thumb": "thumbs/GT_Rake_01.png",
@@ -23591,17 +23712,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Head and socket",
+     "part": "Head",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Teeth",
+     "part": "Tines",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -23622,11 +23743,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 56,
+   "triangles": 296,
    "size": [
     0.22,
     1.295,
-    0.056
+    0.058
    ],
    "glb": "models/GT_Shovel_01.glb",
    "thumb": "thumbs/GT_Shovel_01.png",
@@ -23635,7 +23756,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -23665,10 +23786,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 324,
    "size": [
-    1.265,
-    0.04,
+    1.266,
+    0.138,
     0.45
    ],
    "glb": "models/GT_SnowShovel_01.glb",
@@ -23678,14 +23799,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Scoop",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Handle and grip",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Wear strip",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -23704,11 +23830,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 104,
+   "triangles": 248,
    "size": [
     1.235,
-    0.025,
-    0.2
+    0.064,
+    0.19
    ],
    "glb": "models/GT_Spade_01.glb",
    "thumb": "thumbs/GT_Spade_01.png",
@@ -23717,7 +23843,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -23747,21 +23873,38 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 224,
+   "interactive": true,
+   "triangles": 432,
    "size": [
     0.38,
     0.069,
-    0.16
+    0.157
    ],
    "glb": "models/GT_Sprinkler_01.glb",
    "thumb": "thumbs/GT_Sprinkler_01.png",
-   "parts": {},
+   "parts": {
+    "SprayBar": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.042,
+      -0.0
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_Sprinkler_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Base",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -23774,6 +23917,11 @@
      "part": "Hose fitting",
      "swatch": 70,
      "hex": "#B06A3B"
+    },
+    {
+     "part": "Nozzles",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -23791,25 +23939,26 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 148,
+   "triangles": 516,
    "size": [
     0.605,
-    0.35,
-    0.19
+    0.351,
+    0.195
    ],
    "glb": "models/GT_WateringCan_01.glb",
    "thumb": "thumbs/GT_WateringCan_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_WateringCan_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Can",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Handle, rose and lid ring",
+     "part": "Handles, rose and bands",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -23830,11 +23979,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 280,
    "size": [
-    0.865,
+    0.88,
     0.045,
-    0.164
+    0.196
    ],
    "glb": "models/GT_Axe_01.glb",
    "thumb": "thumbs/GT_Axe_01.png",
@@ -23843,7 +23992,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -23853,7 +24002,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Edge",
+     "part": "Cutting edge",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -23874,7 +24023,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 104,
+   "triangles": 408,
    "size": [
     0.308,
     0.036,
@@ -23887,7 +24036,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -23902,7 +24051,7 @@
      "hex": "#2E2E32"
     },
     {
-     "part": "Face",
+     "part": "Face and claw",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -23922,7 +24071,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 432,
    "size": [
     0.62,
     0.025,
@@ -23935,7 +24084,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Blade",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -23943,11 +24092,6 @@
      "part": "Handle",
      "swatch": 1,
      "hex": "#6B4A2E"
-    },
-    {
-     "part": "Hand hole",
-     "swatch": 7,
-     "hex": "#1B1B1E"
     }
    ]
   },
@@ -23965,10 +24109,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 40,
+   "triangles": 184,
    "size": [
-    0.345,
-    0.05,
+    0.335,
+    0.046,
     0.12
    ],
    "glb": "models/GT_Mallet_01.glb",
@@ -23978,7 +24122,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -24003,11 +24147,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 92,
+   "triangles": 560,
    "size": [
     0.194,
-    0.016,
-    0.089
+    0.017,
+    0.062
    ],
    "glb": "models/GT_Pliers_01.glb",
    "thumb": "thumbs/GT_Pliers_01.png",
@@ -24016,7 +24160,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -24045,7 +24189,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 276,
    "size": [
     0.274,
     0.031,
@@ -24058,7 +24202,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -24068,7 +24212,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "End cap",
+     "part": "Butt cap",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -24094,10 +24238,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 268,
    "size": [
     0.9,
-    0.06,
+    0.055,
     0.182
    ],
    "glb": "models/GT_Sledgehammer_01.glb",
@@ -24107,7 +24251,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -24122,7 +24266,7 @@
      "hex": "#2E2E32"
     },
     {
-     "part": "Faces",
+     "part": "Striking faces",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -24142,11 +24286,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 272,
    "size": [
     0.244,
     0.012,
-    0.05
+    0.048
    ],
    "glb": "models/GT_Wrench_01.glb",
    "thumb": "thumbs/GT_Wrench_01.png",
@@ -24155,12 +24299,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Jaw openings",
+     "part": "Panel",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -24179,7 +24323,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 136,
+   "triangles": 364,
    "size": [
     0.3,
     0.045,
@@ -24192,9 +24336,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Platform",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Treads",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Feet",
@@ -24202,9 +24351,9 @@
      "hex": "#2E2E32"
     },
     {
-     "part": "Display",
-     "swatch": 61,
-     "hex": "#1E2A33"
+     "part": "Display frame",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -24223,7 +24372,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 288,
    "size": [
     0.3,
     0.125,
@@ -24236,7 +24385,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tray and posts",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -24244,6 +24393,11 @@
      "part": "Blade",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Blade edge",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -24262,7 +24416,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 214,
    "size": [
     0.12,
     0.18,
@@ -24275,7 +24429,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -24285,7 +24439,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Handle",
+     "part": "Handle and cord",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -24304,11 +24458,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 146,
    "size": [
-    0.723,
-    0.012,
-    0.07
+    0.727,
+    0.017,
+    0.061
    ],
    "glb": "models/GT_FirePoker_01.glb",
    "thumb": "thumbs/GT_FirePoker_01.png",
@@ -24337,11 +24491,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 92,
+   "triangles": 352,
    "size": [
     0.15,
     0.545,
-    0.143
+    0.15
    ],
    "glb": "models/GT_Plunger_01.glb",
    "thumb": "thumbs/GT_Plunger_01.png",
@@ -24350,14 +24504,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
      "part": "Cup",
      "swatch": 15,
      "hex": "#2E2E32"
+    },
+    {
+     "part": "Handle",
+     "swatch": 0,
+     "hex": "#C9A06A"
     },
     {
      "part": "Knob",
@@ -24379,33 +24533,50 @@
     "white"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 128,
+   "interactive": true,
+   "triangles": 380,
    "size": [
     0.1,
     0.52,
-    0.095
+    0.1
    ],
    "glb": "models/GT_ToiletBrush_01.glb",
    "thumb": "thumbs/GT_ToiletBrush_01.png",
-   "parts": {},
+   "parts": {
+    "Brush": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.2,
+      -0.0
+     ],
+     "limit": 0.28,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_ToiletBrush_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Holder",
      "swatch": 6,
      "hex": "#E6E2D6"
-    },
-    {
-     "part": "Handle",
-     "swatch": 7,
-     "hex": "#1B1B1E"
     },
     {
      "part": "Bristles",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Handle",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -24423,8 +24594,8 @@
     "workshop"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 104,
+   "interactive": true,
+   "triangles": 668,
    "size": [
     0.16,
     0.16,
@@ -24432,19 +24603,41 @@
    ],
    "glb": "models/GT_BenchVise_01.glb",
    "thumb": "thumbs/GT_BenchVise_01.png",
-   "parts": {},
+   "parts": {
+    "MovingJaw": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.056,
+      -0.04
+     ],
+     "limit": -0.04,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_BenchVise_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Vise body",
      "swatch": 5,
      "hex": "#8E2F2A"
     },
     {
-     "part": "Screw",
+     "part": "Screw and slide",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Jaw faces and bar",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -24461,11 +24654,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 528,
    "size": [
     0.24,
     0.215,
-    0.175
+    0.17
    ],
    "glb": "models/GT_CarBattery_01.glb",
    "thumb": "thumbs/GT_CarBattery_01.png",
@@ -24474,14 +24667,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Top cover",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
      "part": "Label",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Positive cap and stripe",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ]
   },
@@ -24499,21 +24702,38 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 180,
+   "interactive": true,
+   "triangles": 790,
    "size": [
-    0.28,
-    0.328,
+    0.273,
+    0.329,
     0.16
    ],
    "glb": "models/GT_CordReel_01.glb",
    "thumb": "thumbs/GT_CordReel_01.png",
-   "parts": {},
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.15,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_CordReel_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Reel",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -24523,9 +24743,14 @@
      "hex": "#D9702A"
     },
     {
-     "part": "Frame",
+     "part": "Stand",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Axle and hubs",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -24545,11 +24770,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 120,
+   "triangles": 700,
    "size": [
-    0.06,
-    0.255,
-    0.36
+    0.07,
+    0.253,
+    0.286
    ],
    "glb": "models/GT_CordlessDrill_01.glb",
    "thumb": "thumbs/GT_CordlessDrill_01.png",
@@ -24558,14 +24783,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Battery and trigger",
+     "part": "Battery and trim",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bit and collar",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
      "part": "Chuck",
@@ -24588,33 +24818,55 @@
     "warehouse"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 192,
+   "interactive": true,
+   "triangles": 552,
    "size": [
-    0.32,
-    1.115,
-    0.435
+    0.328,
+    1.116,
+    0.436
    ],
    "glb": "models/GT_HandTruck_01.glb",
    "thumb": "thumbs/GT_HandTruck_01.png",
-   "parts": {},
+   "parts": {
+    "Wheels": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.06,
+      0.1,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_HandTruck_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Wheels",
+     "part": "Toe plate and hubs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Tyres",
      "swatch": 15,
      "hex": "#2E2E32"
     },
     {
-     "part": "Toe plate",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Axle",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -24632,21 +24884,38 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 212,
+   "interactive": true,
+   "triangles": 632,
    "size": [
-    0.168,
-    0.233,
-    0.169
+    0.169,
+    0.188,
+    0.176
    ],
    "glb": "models/GT_PaintCan_01.glb",
    "thumb": "thumbs/GT_PaintCan_01.png",
-   "parts": {},
+   "parts": {
+    "Lid": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.176,
+      -0.0
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_PaintCan_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Can and lid",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -24676,11 +24945,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 188,
+   "triangles": 544,
    "size": [
-    0.42,
+    0.416,
     0.092,
-    0.3
+    0.29
    ],
    "glb": "models/GT_RopeCoil_01.glb",
    "thumb": "thumbs/GT_RopeCoil_01.png",
@@ -24689,19 +24958,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Rope",
      "swatch": 35,
      "hex": "#C49A5E"
     },
     {
-     "part": "Middle layer",
+     "part": "Middle turn",
      "swatch": 45,
      "hex": "#D8BE6A"
-    },
-    {
-     "part": "Core",
-     "swatch": 36,
-     "hex": "#4A3322"
     }
    ]
   },
@@ -24718,11 +24982,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 296,
    "size": [
     0.8,
     0.6,
-    0.425
+    0.418
    ],
    "glb": "models/GT_Sawhorse_01.glb",
    "thumb": "thumbs/GT_Sawhorse_01.png",
@@ -24731,7 +24995,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -24756,21 +25020,38 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 96,
+   "interactive": true,
+   "triangles": 688,
    "size": [
     0.22,
-    0.25,
-    0.155
+    0.245,
+    0.156
    ],
    "glb": "models/GT_WorkLight_01.glb",
    "thumb": "thumbs/GT_WorkLight_01.png",
-   "parts": {},
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.14,
+      -0.035
+     ],
+     "limit": -35,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_WorkLight_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Reflector",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -24783,6 +25064,11 @@
      "part": "Bulb",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Joint",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },

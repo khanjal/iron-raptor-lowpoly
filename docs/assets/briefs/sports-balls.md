@@ -1,6 +1,6 @@
 # Sports balls: brief and audit
 
-Status: first pass for review, written from the generator (`art/scripts/sports.py`) and `out/meta`. **The real-world numbers below are from memory of the governing rules and are not yet checked against the sources**; step 2 of the `asset-brief` skill says to do that before building. US reference.
+Status: first pass for review, written from the generator (`art/scripts/fresh_balls.py`, `fresh_sports.py` and `fresh_nets.py`) and `out/meta`. **The real-world numbers below are from memory of the governing rules and are not yet checked against the sources**; step 2 of the `asset-brief` skill says to do that before building. US reference.
 
 ## What exists (9, one of each, no variants)
 
