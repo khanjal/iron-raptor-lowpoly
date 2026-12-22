@@ -9,8 +9,8 @@
    "kind": "light",
    "position": [
     0.0,
-    -0.1237,
-    0.3462
+    -0.1425,
+    0.3559
    ],
    "colour": "warm",
    "range": 4,
@@ -23,8 +23,8 @@
    "kind": "switch",
    "position": [
     0.0,
-    -0.0626,
-    0.0407
+    -0.0637,
+    0.0404
    ],
    "controls": [
     "Bulb"

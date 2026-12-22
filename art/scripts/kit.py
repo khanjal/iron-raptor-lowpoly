@@ -22,7 +22,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import props_lib
-for _m in (common, props_lib):
+import shapes
+for _m in (common, props_lib, shapes):
     importlib.reload(_m)
 Prop = props_lib.Prop
 wall_run = props_lib.wall_run
@@ -77,8 +78,21 @@ def wall_door(sk):
 
 @skinned("walls", "Wall_Window")
 def wall_window(sk):
+    """A window wall: the same 3 m joining faces and opening, with a lintel course and a sloped sill standing inside the frame's depth."""
     p = Prop("GK_Wall_Window")
-    _wall(p, sk, [(1.0, 1.0, 0.9, 1.2)])
+    wall_run(p, sk["wall"], (-W / 2, 0), (W / 2, 0), 0, H, [(1.0, 1.0, 0.9, 1.2)], thick=sk["thick"], trim=sk["trim"], fill=False, frame=False)
+    face = sk["thick"] / 2
+    edge = face + 0.045
+    deep = sk["thick"] + 0.04
+    for x in (-0.523, 0.523):                                              # jambs lap 4 mm into the opening, so no face shares a reveal's plane
+        p.box(sk["trim"], (x, 0, 1.5), (0.054, deep, 1.2))
+    p.box(sk["trim"], (0, 0, 0.874), (1.1, sk["thick"] + 0.1, 0.06))
+    for y in (-1, 1):
+        p.box(sk["trim"], (0, y * (face + 0.012), 2.17), (1.3, 0.03, 0.13))
+        for x in (-0.66, 0.66):
+            p.box(sk["trim"], (x, y * (face + 0.006), 2.2), (0.09, 0.028, 0.17))
+    hull_pts = [(x, y, z) for x in (-0.64, 0.64) for y, z in ((-edge, 0.77), (-edge, 0.8), (-face + 0.01, 0.84), (-face + 0.01, 0.75))]
+    shapes.hull(p, sk["trim"], hull_pts)
     return p
 
 
@@ -226,9 +240,27 @@ def door_interior():
 
 @plain("doors", "Door_Exterior")
 def door_exterior():
+    """A plank-and-panel front door: stiles and rails round two raised panels and one clear pane with a glazing cross."""
     p = Prop("GK_Door_Exterior")
-    _leaf(p, 1.1, 2.1, "wood_dark", trim="wood_light")
-    p.box("glass", (0.55, -0.036, 1.7), (0.5, 0.01, 0.3))
+    wood, trim = "wood_dark", "wood_light"
+    for x, w in ((0.14, 0.28), (0.96, 0.28)):
+        p.box(wood, (x, 0, 1.05), (w, 0.06, 2.1))
+    for z, h in ((0.1, 0.2), (0.99, 0.18), (1.985, 0.23)):
+        p.box(wood, (0.55, 0, z), (0.56, 0.056, h))
+    p.box(wood, (0.55, 0, 0.55), (0.56, 0.04, 0.72))
+    p.box("clear_glass", (0.55, -0.008, 1.475), (0.54, 0.008, 0.79))
+    for face in (-1, 1):                                                             # both faces: panel, glazing bars and handle
+        p.box(trim, (0.55, face * 0.028, 0.55), (0.44, 0.024, 0.56))
+        p.box(trim, (0.55, face * 0.022, 1.475), (0.04, 0.016, 0.81))
+        p.box(trim, (0.55, face * 0.021, 1.475), (0.54, 0.012, 0.04))
+        for z, h in ((1.065, 0.05), (1.885, 0.05)):
+            p.box(trim, (0.55, face * 0.033, z), (0.62, 0.014, h))
+        for x in (0.27, 0.83):
+            p.box(trim, (x, face * 0.031, 1.475), (0.05, 0.012, 0.86))
+        p.box("metal_galv", (1.0, face * 0.038, 1.0), (0.05, 0.02, 0.14))
+        p.cyl("metal_galv", (1.0, face * 0.055, 1.0), 0.03, 0.03, n=8, axis="y")
+    for z in (0.3, 1.8):
+        p.box("metal_dark", (0.03, -0.034, z), (0.06, 0.01, 0.12))
     return p
 
 
@@ -342,7 +374,7 @@ def window_broken():
     p.box("wood_dark", (0.46, 0, 0.6), (0.08, 0.1, 1.2))
     for z in (0.02, 1.18):
         p.box("wood_dark", (0, 0, z), (1.0, 0.1, 0.08))
-    for k, (x, z, w, h, r) in enumerate(((-0.3, 0.2, 0.3, 0.3, 10), (0.35, 1.0, 0.25, 0.28, -15), (0.3, 0.3, 0.2, 0.2, 30))):
+    for x, z, w, h, r in ((-0.3, 0.2, 0.3, 0.3, 10), (0.35, 1.0, 0.25, 0.28, -15), (0.3, 0.3, 0.2, 0.2, 30)):
         p.box("clear_glass", (x, 0, z), (w, 0.02, h), rot=(0, r, 0))
     return p
 

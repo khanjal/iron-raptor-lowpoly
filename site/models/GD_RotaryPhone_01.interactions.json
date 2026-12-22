@@ -9,8 +9,8 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.0,
-    0.1025
+    -0.001,
+    0.103
    ],
    "event": "bell_ring",
    "loop": false,

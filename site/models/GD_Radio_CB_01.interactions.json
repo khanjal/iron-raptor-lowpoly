@@ -10,7 +10,7 @@
    "position": [
     0.0,
     -0.0329,
-    0.04
+    0.0355
    ],
    "event": "cb_chatter",
    "loop": true,
@@ -20,9 +20,9 @@
   "Switch_Knob": {
    "kind": "switch",
    "position": [
-    0.06,
+    0.022,
     -0.077,
-    0.04
+    0.0383
    ],
    "controls": [
     "Audio"
