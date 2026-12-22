@@ -188,7 +188,8 @@ GILL_W = .0045
 MOUTH_Z, MOUTH_HALF, MOUTH_END = -.007, .0048, .028
 MOUTH_CORNER = 3                     # of the flank's corners, the upper lip's
 RIDGE_CORNERS = (1, 3, 5, 10, 12, 14)  # of the 16 round a section: the three ridges of each flank
-RIDGE_SPAN, RIDGE_OUT = (.20, .80), 1.09
+RIDGE_SPAN, RIDGE_OUT = (.14, .30, .72, .86), 1.09    # where the ridges begin and are full, and where they begin to fade and end
+WARP_FADE = .09                        # the mouth's turned corners are back in their places by here
 SPOT_CUTS = (.05, .085, .12)              # extra stations for more columns of spots
 
 
@@ -202,6 +203,11 @@ def _whale_coat(s, band):
     if any(a < s < a + BAR_W for a in BARS):
         return BAR
     return BLUE_GREY
+
+
+def _ramp(s, start, end):
+    """0 before `start`, 1 after `end`, straight between."""
+    return max(0.0, min(1.0, (s - start) / (end - start)))
 
 
 def _dot(sea, index, size):
@@ -221,30 +227,42 @@ def _dot(sea, index, size):
     body.colours[index] = SPOT
 
 
+def _spotted(s, wide):
+    """Whether the stretch of skin round s, `wide` long, takes a row of spots: not a bar, a gill slit or a sliver."""
+    if not .012 < s < .86 or wide < .012:
+        return False
+    return not (any(x < s < x + BAR_W for x in BARS) or any(x < s < x + GILL_W for x in GILLS))
+
+
+def _spot_row(sea, i, s, n):
+    """The spots of one stretch of the loft: every other face down the flanks, clear of the gills."""
+    for j in range(n):
+        band = S.band_of(j, n)
+        slit = GILLS[0] - .01 < s < GILLS[-1] + .02 and band >= 3
+        if band <= 5 and band % 2 == i % 2 and not slit and sea.shell(S.BODY).colours[i * n + j] == BLUE_GREY:
+            _dot(sea, i * n + j, .52 if s < GILLS[0] else .68)
+
+
 def _spots(sea, table):
     """Pale spots in rows between the bars, in a checkerboard: small and close on the head, larger on the flank."""
-    n = 16
     for i, (a, b) in enumerate(zip(table, table[1:])):
-        s, wide = (a.s + b.s) / 2, b.s - a.s
-        if not .012 < s < .86 or wide < .012 or any(x < s < x + BAR_W for x in BARS) or any(x < s < x + GILL_W for x in GILLS):
-            continue
-        for j in range(n):
-            band = S.band_of(j, n)
-            slit = GILLS[0] - .01 < s < GILLS[-1] + .02 and band >= 3
-            if band <= 5 and band % 2 == i % 2 and not slit and sea.shell(S.BODY).colours[i * n + j] == BLUE_GREY:
-                _dot(sea, i * n + j, .52 if s < GILLS[0] else .68)
+        s = (a.s + b.s) / 2
+        if _spotted(s, b.s - a.s):
+            _spot_row(sea, i, s, 16)
 
 
 def _ridges(sea, table):
     """The three lengthwise ridges of each flank: the ring corners there are drawn out, so they cost no triangles."""
     body = sea.shell(S.BODY)
     place = {tuple(round(c, 5) for c in p): i for i, p in enumerate(body.verts)}
+    begin, full, fade, end = RIDGE_SPAN
     for st in table:
-        if RIDGE_SPAN[0] < st.s < RIDGE_SPAN[1]:
+        out = 1 + (RIDGE_OUT - 1) * min(_ramp(st.s, begin, full), _ramp(-st.s, -end, -fade))
+        if out > 1:
             points = S.ring(sea, st, 16)
+            axis = sea.pt(0, st.s, st.axis)
             for j in RIDGE_CORNERS:
-                axis = sea.pt(0, st.s, st.axis)
-                body.verts[place[tuple(round(c, 5) for c in points[j])]] = axis + (points[j] - axis) * RIDGE_OUT
+                body.verts[place[tuple(round(c, 5) for c in points[j])]] = axis + (points[j] - axis) * out
 
 
 def _mouth_warp(table):
@@ -252,13 +270,14 @@ def _mouth_warp(table):
     def warp(s, j):
         left = j < 8
         k = j if left else 15 - j
-        if s > MOUTH_END or k not in (MOUTH_CORNER, MOUTH_CORNER + 1):
+        share = _ramp(-s, -WARP_FADE, -MOUTH_END)
+        if not share or k not in (MOUTH_CORNER, MOUTH_CORNER + 1):
             return 0.0
         st = S.at(table, s)
         z = MOUTH_Z + (MOUTH_HALF if k == MOUTH_CORNER else -MOUTH_HALF)
         h = (z - st.axis) / (st.top - st.axis if z > st.axis else st.axis - st.bot)
         angle = acos(max(-1.0, min(1.0, S._super(h, 4.0 / st.p))))
-        return (angle if left else 2 * pi - angle) - 2 * pi * (j + .5) / 16
+        return ((angle if left else 2 * pi - angle) - 2 * pi * (j + .5) / 16) * share
 
     return warp
 

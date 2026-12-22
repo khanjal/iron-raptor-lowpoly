@@ -57,13 +57,16 @@ def _lion_face(sea, head):
 
 
 def _lion_ears(sea, head):
-    """Small pointed flaps behind the eyes, lying back along the head: a seal has none."""
-    skin_at = C.surface_of(sea, 1.0, -.200, .586, (-1, 0, 0))
-    x = skin_at.x / sea.length
-    path = ((x - .010, -.208, .590), (x + .018, -.180, .590), (x + .030, -.138, .574))
-    C.both(sea, C.spike(sea, "ear", S.BODY, path, .0150, LION_PALE), head)
+    """Small thin leaves low behind the eyes, lying back and down against the head (about 1.2 % of the length): a seal has none."""
+    sections = []
+    for y, z, tall, thick, out in EAR:
+        x = C.surface_of(sea, 1.0, y, z, (-1, 0, 0)).x / sea.length + out
+        sections.append(((x, y - tall * .35, z + tall), (x, y + tall * .35, z - tall), thick, (1, 0, 0)))
+    C.both(sea, C.paddle(sea, "ear", sections, LION_PALE, LION_PALE), head)
 
 
+# the ear from root to tip: y, z, half height, thickness, how far its middle stands off the skin
+EAR = ((-.238, .575, .0050, .0060, -.0008), (-.229, .570, .0055, .0042, .0036), (-.219, .563, .0014, .0016, .0048))
 LION_FORE = (((.060, -.100, .272), (.066, .075, .232), .060, (1, 0, 0)), ((.110, -.110, .165), (.104, .036, .140), .046, (1, 0, 0)),
              ((.128, -.116, .070), (.120, .000, .055), .034, (1, 0, .2)), ((.150, -.130, .022), (.152, .010, .020), .030, (.3, 0, 1)),
              ((.222, -.092, .012), (.200, .030, .012), .018, (0, 0, 1)), ((.318, -.006, .008), (.296, .034, .008), .009, (0, 0, 1)))

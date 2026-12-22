@@ -1,4 +1,4 @@
-"""The walrus: a short round head on a very thick neck, two fat whisker pads, long tusks. Sizes and recognisable details are in
+"""The walrus: a short round head on a very thick neck, a broad whisker pad on each side of the muzzle, long tusks. Sizes and recognisable details are in
 docs/assets/briefs/sea-life.md.
 """
 
@@ -14,24 +14,29 @@ WALRUS_L = 3.2
 HIDE, FOLD, PAD, WART, TUSK = "rust", "rust_dark", "skin_tan", "skin_dark", "horn_cream"
 # the middle line from behind the muzzle to the tail: y, z, height above, depth below, half width, power. The back rises smoothly from the crown to
 # the shoulders, and the neck is nearly as deep as the body
-WALRUS = ((-.430, .305, .048, .052, .056, 2.6), (-.405, .316, .070, .072, .068, 2.4), (-.370, .325, .082, .092, .074, 2.3),
+WALRUS = ((-.468, .287, .018, .024, .025, 2.2), (-.462, .288, .040, .050, .064, 2.6), (-.448, .296, .048, .055, .072, 2.6),
+          (-.430, .305, .048, .052, .056, 2.6), (-.405, .316, .070, .072, .068, 2.4), (-.370, .325, .082, .092, .074, 2.3),
           (-.320, .322, .092, .114, .094, 2.2), (-.260, .308, .112, .128, .122, 2.2), (-.190, .290, .136, .156, .154, 2.1),
           (-.110, .272, .158, .174, .180, 2.1), (-.025, .252, .174, .178, .194, 2.0), (.110, .215, .168, .158, .180, 2.0),
           (.232, .175, .136, .132, .148, 2.0), (.338, .126, .098, .102, .110, 2.0), (.436, .090, .064, .066, .072, 2.0),
-          (.492, .072, .032, .034, .040, 2.0))
+          (.476, .076, .046, .048, .052, 2.0), (.494, .070, .035, .036, .040, 2.0), (.506, .066, .021, .022, .024, 2.0),
+          (.512, .064, .008, .009, .009, 2.0))     # the rump closes in shrinking rings, the last the nub of a tail
 WALRUS_BONES = ((NECK, -.140, .290, sea_rig.BODY_BONE), (HEAD, -.300, .322, NECK), (REAR, .130, .210, sea_rig.BODY_BONE),
                 (HIPS, .320, .135, REAR))
-WALRUS_STRETCH = ((HEAD, 2.5), (NECK, 5.0), (sea_rig.BODY_BONE, 7.0), (REAR, 9.0), (HIPS, 11.0))
+WALRUS_STRETCH = ((HEAD, 5.5), (NECK, 8.0), (sea_rig.BODY_BONE, 10.0), (REAR, 12.0), (HIPS, 14.0))
 # (row, band, size) of the rougher patches of the hide, both sides
-WARTS = ((6, 3, .6), (7, 1, .6), (7, 5, .5), (8, 2, .8), (8, 4, .55), (9, 1, .55), (9, 3, .65), (10, 5, .6), (10, 2, .5),
-         (6, 6, .5), (11, 3, .5), (4, 2, .45))
+WARTS = ((9, 3, .6), (10, 1, .6), (10, 5, .5), (11, 2, .8), (11, 4, .55), (12, 1, .55), (12, 3, .65), (13, 5, .6), (13, 2, .5),
+         (9, 6, .5), (14, 3, .5), (7, 2, .45))
 # the creases of the neck: short arcs down its sides, (y, z)
 CREASES = (((-.318, .372), (-.296, .330), (-.292, .280), (-.306, .236)), ((-.262, .388), (-.236, .330), (-.232, .262), (-.250, .200)),
            ((-.196, .380), (-.172, .320), (-.168, .250), (-.190, .180)))
-# the whisker pads: the left one's middle and (half width, half depth, half height)
-PAD_AT, PAD_SIZE = (.038, -.452, .290), (.050, .042, .057)
-BRISTLES = (.018, .001, -.016, -.033)            # the heights of the rows on a pad, from its middle
-BRISTLE_X = (-.028, -.012, .006, .023)
+# the whisker pads are swellings of the muzzle's own rings, coloured in the skin: per row (how far the pad stands forward, how much it is drawn out)
+SWELL = ((0.0, 1.0), (.011, 1.12), (.004, 1.12))
+CLEFT = .004                             # how far the middle line between them is set back
+PAD_BANDS = range(2, 7)                   # the faces of a ring coloured as the pad
+SWOLLEN, MIDLINE = range(2, 7), (0, 7)    # the ring corners that swell and those of the cleft, counted from the top of either side
+BRISTLES = (.304, .291, .277, .263)      # the heights of the rows of whiskers on a pad
+BRISTLE_X = (.015, .031, .047, .062)
 TUSK_LINE = ((.028, -.450, .262), (.028, -.460, .212), (.025, -.464, .160), (.021, -.462, .104))
 FORE = (((.090, -.230, .230), (.100, -.045, .200), .070, (1, 0, 0)), ((.166, -.240, .130), (.160, -.072, .112), .052, (1, 0, .1)),
         ((.188, -.250, .050), (.180, -.100, .040), .044, (1, 0, .3)), ((.220, -.262, .022), (.215, -.092, .020), .034, (.2, 0, 1)),
@@ -39,7 +44,8 @@ FORE = (((.090, -.230, .230), (.100, -.045, .200), .070, (1, 0, 0)), ((.166, -.2
 JOINTS = ((.115, -.150, .210), (.190, -.180, .040), (.350, -.150, .010))
 HIND = (((.034, .305, .056), (.066, .385, .056), .056, (0, 0, 1)), ((.092, .262, .030), (.146, .335, .030), .038, (0, 0, 1)),
         ((.138, .214, .018), (.228, .292, .018), .024, (0, 0, 1)), ((.166, .178, .013), (.272, .262, .013), .018, (0, 0, 1)))
-PIVOT, TIP, BEHIND = (.050, .330, .058), (.219, .220, .013), (.050, .495, .080)
+PIVOT, TIP, BEHIND = (.050, .330, .058), (.219, .220, .013), (.026, .510, .074)
+SPLAY = .30                          # how far the trailing hind flippers' tips part
 PITCH = 14                           # degrees the body turns to lie level in the water
 
 
@@ -57,22 +63,44 @@ def _hide(sea):
             S.patch(body, 2 + row * N + j, WART, size, S.Y)
 
 
+def _swell(length):
+    """The whisker pads: low, wide swellings low on each side of the front rings, the cleft between them shallow."""
+    def swell(i, j, p):
+        if i == 0 or i >= len(SWELL):        # the end stays flat, so that both sides split it alike
+            return p
+        forward, out = SWELL[i]
+        corner = min(j, N - 1 - j)
+        if corner in MIDLINE:
+            return p + S.V((0, CLEFT * length, 0))
+        if corner not in SWOLLEN:
+            return p
+        row = WALRUS[i]
+        axis = C.point(S.Sea("", length), 0, row[0], row[1])
+        return S.V((p.x * out, p.y - forward * length, axis.z + (p.z - axis.z) * out))
+
+    return swell
+
+
+def _walrus_coat(i, band):
+    return PAD if i < len(SWELL) and band in PAD_BANDS else HIDE
+
+
 def _muzzle(sea, head):
-    """Two fat pads side by side with a cleft between them, the nostrils on top and many short stiff whiskers in front."""
-    left = C.puff(sea, "pad", PAD_AT, PAD_SIZE, PAD)
-    x, y, z = PAD_AT
-    C.dot(sea, left, (x - .012, y - .010, .6), (0, 0, -1), .6, "rubber")
-    bristles = []
-    for i, up in enumerate(BRISTLES):
-        for k, across in enumerate(BRISTLE_X):
-            found = S.hit(left, C.point(sea, x + across, -1.0, z + up), S.Y)
+    """The nostrils on top of the muzzle and many short stiff whiskers in the skin of the pads."""
+    body = sea.shell(S.BODY)
+    for side in (1, -1):
+        C.dot(sea, body, (side * .024, -.452, .6), (0, 0, -1), .55, "rubber")
+    whiskers = []
+    for i, z in enumerate(BRISTLES):
+        for k, x in enumerate(BRISTLE_X):
+            found = S.hit(body, C.point(sea, x, -1.0, z), S.Y)
             if found is None:
                 continue
             root = (found[0].x / sea.length, found[0].y / sea.length, found[0].z / sea.length)
-            end = (root[0] + across * .1, root[1] - .014, root[2] - .007)
-            sunk = (root[0], root[1] + .005, root[2])
-            bristles.append(C.spike(sea, f"whisker{i}{k}", "pad", [sunk, end], .0024, TUSK, 3))
-    for shell in [left, *bristles]:
+            end = (root[0] + x * .1, root[1] - .014, root[2] - .007)
+            sunk = tuple(c - n * .005 for c, n in zip(root, found[1]))
+            whiskers.append(C.spike(sea, f"whisker{i}{k}", S.BODY, [sunk, end], .0024, TUSK, 3))
+    for shell in whiskers:
         C.both(sea, shell, head)
 
 
@@ -95,7 +123,7 @@ def _swim(p, t):
     for side, tag in C.SIDES:
         p.turn(f"Fore_{tag}", (0, 0, 1), side * 30)
     C.beat(p, JOINTS, 36 + 22 * sin(w), 16 * sin(w - 1.6), .85)
-    C.trail(p, WALRUS_L, PIVOT, TIP, BEHIND, pitch + 7, 9 * sin(w - 2.0))
+    C.trail(p, WALRUS_L, PIVOT, TIP, BEHIND, pitch + 7, 9 * sin(w - 2.0), SPLAY)
 
 
 def _idle(p, t):
@@ -112,7 +140,7 @@ def walrus(ident):
     sea = S.Sea(ident, WALRUS_L, centred=True)
     skin = C.spine(sea, WALRUS, WALRUS_BONES, WALRUS_STRETCH)
     head = sea_rig.rigid(HEAD)
-    sea.add(C.loft(sea, WALRUS, N, lambda i, band: HIDE, PAD, HIDE), skin)
+    sea.add(C.loft(sea, WALRUS, N, _walrus_coat, PAD, HIDE, _swell(sea.length)), skin)
     _hide(sea)
     _crease_colour(sea)
     _face(sea, head)
