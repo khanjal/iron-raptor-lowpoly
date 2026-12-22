@@ -357,8 +357,9 @@ class _Skin:
     def thin(self):
         """Drop every point that no colour boundary needs, then the short edges that make slivers."""
         for slack, near in ((0.0008, None), (0.0035, 0.005), (0.0008, None)):
-            while self._drop(slack, near):
-                pass
+            dropping = True
+            while dropping:
+                dropping = self._drop(slack, near)
             self.flip()
         self._mend()
         self.flip()
