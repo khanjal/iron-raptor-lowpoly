@@ -104,6 +104,9 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 5. **A planted foot is measured sideways, along and in height**, on the exported GLB. A check along the walk only missed 11 cm of sideways slide.
 6. **The file is the script's.** Rebuild after the last edit and compare: a fix in the script that never reached the GLB is not a fix. A full `build_all.py` must not put old shapes or old `interactions.json` entries back.
 7. **Several of them side by side do not look the same**: simple things get colour templates, others different shapes; damaged or rotten is a shape of its own, never only a colour.
+8. **A digit, strap or lapel is joined, not parked beside.** A thumb grows out of the palm (one skin from the hand to the thumb's middle joint, `tests/test_people_thumbs.py`), a strap runs from where it is held to where it is held, and hair that shows below a hat joins the hair under it.
+9. **Cloth lies on cloth.** Pockets, collars, plackets and aprons follow the surface under them, corner by corner, with the same bone weights (and, on a skirt, the same columns and diagonals), or they stand off as boards when the body bends.
+10. **A haircut is a shape**: a hairline that rises and falls, volume on one side, something tied or hanging. One smooth dome with a straight rim reads as a swim cap, and two of the cast must not share a cut.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

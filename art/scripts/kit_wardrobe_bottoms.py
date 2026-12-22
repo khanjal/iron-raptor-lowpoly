@@ -126,8 +126,8 @@ def skirt_rows(f, hem, top=None):
 def skirt_weights(p, _i=0):
     """Above the knee a skirt lies on the thighs, below it hangs with the shins."""
     drop = max(0.0, min(1.0, (1.03 - p.z) / .22))
-    shin = max(0.0, min(1.0, (.62 - p.z) / .12))
-    left = max(0.0, min(1.0, .5 + p.x / .10))
+    shin = .45 * max(0.0, min(1.0, (.62 - p.z) / .12))              # part way only: a running knee must not fold the hem back through itself
+    left = max(0.0, min(1.0, .5 + p.x / .30))
     out = {bone: share * (1.0 - drop) for bone, share in blend(p.z, TORSO_STOPS).items()}
     for side, share in (("l", left), ("r", 1.0 - left)):
         out[f"thigh_{side}"] = drop * (1 - shin) * share
@@ -135,11 +135,11 @@ def skirt_weights(p, _i=0):
     return out
 
 
-def skirt_wall(s, ids, paints):
-    """One wall of a skirt, each quad cut along the same diagonal."""
+def skirt_wall(s, ids, paints, closed=True):
+    """One wall of a skirt, each quad cut along the same diagonal; closed: round to the first column again."""
     for top, low, paint in zip(ids, ids[1:], paints):
         n = len(top)
-        for k in range(n):
+        for k in range(n if closed else n - 1):
             t = (k + 1) % n
             s.face((top[k], top[t], low[t]), paint)
             s.face((top[k], low[t], low[k]), paint)

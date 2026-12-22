@@ -386,18 +386,7 @@ class Figure(Body):
                 self.bar(hit, x0 * w * own["mouth"], chin + z0, x1 * w * own["mouth"], chin + z1, .0040, look["mouth"], proud=.004)
         self.ears(head, look["skin"])
         head["first"], head["hit"] = first, hit
-        head["hit_side"] = self.side_finder(first, head["skull"])
         return head
-
-    def side_finder(self, first, last):
-        """fn(side, y, z) -> the x of the skull there, seen from that side."""
-        tree = BVHTree.FromPolygons(self.s.verts, self.s.faces[first:last])
-
-        def hit(sgn, y, z):
-            at = tree.ray_cast(Vector((sgn * 1.0, y, z)), Vector((-sgn, 0.0, 0.0)))[0]
-            return sgn * .095 if at is None else at.x
-
-        return hit
 
     def calm_eye(self, hit, centre, size, look):
         """A narrow almond of white, an iris that reaches both lids, and the upper lid over its top, so no white shows above it."""
@@ -429,7 +418,13 @@ class Figure(Body):
         self.s.solid(points, faces, colour, HEAD)
 
     def ears(self, head, colour):
+        """A shallow cup on each side: its front edge sunk in the head, the rim standing out a little toward the back, hollowed in the middle."""
         chin, w, y0 = head["chin"], head["size"][0], head["y"]
+        outline = ((.004, .112, .000), (.024, .108, .007), (.040, .140, .012), (.044, .176, .014), (.026, .188, .010), (.006, .174, .001))
         for sgn in (1, -1):
-            pts = [Vector((sgn * .100 * w, y + y0, chin + z)) for y, z in ((.000, .105), (.030, .115), (.050, .170), (.028, .192), (.002, .176))]
-            self.s.plate(pts, (sgn * .022, .006, 0), colour, HEAD)
+            roots = [Vector((sgn * .094 * w, y + y0, chin + z)) for y, z, _out in outline]
+            rim = [Vector((sgn * (.102 * w + out), y + y0, chin + z)) for y, z, out in outline]
+            hollow = Vector((sgn * (.100 * w + .002), .024 + y0, chin + .148))
+            n = len(outline)
+            faces = [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + [(n + k, n + (k + 1) % n, 2 * n) for k in range(n)]
+            self.s.solid(roots + rim + [hollow], faces, colour, HEAD)

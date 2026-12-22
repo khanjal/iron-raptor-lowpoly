@@ -59,17 +59,33 @@ def digit_mesh(f, digit, sgn, colour, thick):
         for k in range(4):
             f.s.face((low[k], low[(k + 1) % 4], high[(k + 1) % 4], high[k]), colour)
     f.s.face(rows[-1][::-1], colour)
+    f.s.face(rows[0], colour)                  # closed at the root too: the little finger's stands outside a narrow palm
+
+
+def web(skin, side, sgn, colour, root, size):
+    """The ball of the thumb: a solid from inside the palm (at root) to the thumb's middle joint, weighted to the hand at one end and to the thumb at the
+    other, so the thumb grows out of the palm in every pose. size: the radius at the palm and at the joint."""
+    points, bones = joints("thumb", sgn)
+    start = Vector((sgn * root[0], root[1], root[2]))
+    end = points[1] + Vector((0, TUCK[1], 0))
+    along = (end - start).normalized()
+    across = along.cross(Vector(UP)).normalized()
+    up = across.cross(along).normalized()
+    ends = ((start, size[0], {f"hand_{side}": 1.0}), (start.lerp(end, .5), (size[0] + size[1]) * .52, {f"hand_{side}": .5, bones[0]: .5}),
+            (end, size[1], {bones[0]: .5, bones[1]: .5}))
+    skin.loft([ellipse(q, r, r * .9, 4, across, up) for q, r, _w in ends], colour, lambda _p, i: ends[i][2])
 
 
 def hand(f, side, sgn, colour, ease=0.0):
     """A whole hand on a figure; ease > 0 makes it a glove."""
     k = f.factor["forearm"] * (.90 if f.base == "woman" else 1.0)
     # palm: x, centre y, half width, half thickness
-    rows = [(.722, .065, .027, .022), (.775, .064, .046, .025), (.832, .068, .053, .019), (.866, .071, .052, .012)]
+    rows = [(.722, .065, .030, .028), (.775, .064, .046, .025), (.832, .068, .053, .019), (.866, .071, .052, .012)]
     rings = [ellipse((sgn * x, y, 1.440), w * (.5 + .5 * k) + ease, t * k + ease, 6, ACROSS, UP, power=.7, turn=0) for x, y, w, t in rows]
     f.s.loft(rings, colour, f"hand_{side}")
     for digit in DIGITS:
         digit_mesh(f, digit, sgn, colour, (k, ease))
+    web(f.s, side, sgn, colour, (.752, .055, 1.438), (.021 * k + ease, .019 * k + ease))
 
 
 # ------------------------------------------------------------------------------------------------ poses

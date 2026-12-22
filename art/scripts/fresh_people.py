@@ -24,6 +24,7 @@ X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 SIDES = (("l", 1), ("r", -1))
 TORSO_STOPS = [(1.02, "pelvis"), (1.10, "spine_01"), (1.22, "spine_02"), (1.37, "spine_03")]
 HEAD = "Head"
+FRONT_SIDES = (0, 1, 10, 11)                 # the four faces across the front of a torso ring
 
 # ---------------------------------------------------------------- heads: (z above the chin, [seven (x, y, dz)] from the front centre to the back centre)
 GREY_HEAD = [
@@ -63,7 +64,13 @@ class Body:
         rings = [self.torso_ring(*r[:4]) for r in rows]
         colours = [r[4] for r in rows]
         first = len(self.s.faces)
-        self.s.loft(rings, lambda band, _s: colours[band], lambda p, _i: blend(p.z, TORSO_STOPS))
+        def colour(band, side):
+            row = colours[band]
+            if isinstance(row, str):
+                return row
+            return row[0] if side in FRONT_SIDES else row[1]                # (the front's colour, the rest's)
+
+        self.s.loft(rings, colour, lambda p, _i: blend(p.z, TORSO_STOPS))
         return first
 
     def head_ring_points(self, row, h):
@@ -76,6 +83,7 @@ class Body:
         first = len(self.s.faces)
         rings = [self.head_ring_points(r, h) for r in table]
         rows = self.s.loft(rings, colour, HEAD, caps=(True, False))
+        self.s.faces[-1].reverse()                 # the jaw's cap wound as the sides are, so that hair grown from it closes (Skin.shell)
         top = sum(rings[-1], Vector()) / len(rings[-1])
         apex = self.s.vert((0, top.y, top.z + .016 * h["size"][2]), HEAD)
         n = len(rows[-1])
@@ -112,7 +120,15 @@ class Body:
             du, dv = u * w, v * h
             px, pz = x + sgn * (du * ca - dv * sa), z + du * sa + dv * ca
             pts.append(Vector((px, hit(px, pz, hit(x, z)) - lift, pz)))
-        self.s.plate(pts, (0, lift + .012, 0), colour, HEAD)
+        # a low dome: a ring halfway in and the middle follow the head, so no skin shows through the eye
+        y = hit(x, z) - lift
+        inner = [Vector((x + (p.x - x) * .5, hit(x + (p.x - x) * .5, z + (p.z - z) * .5, y + lift) - lift - .0015, z + (p.z - z) * .5)) for p in pts]
+        points = [*pts, *inner, Vector((x, y - .002, z)), *(p + Vector((0, lift + .012, 0)) for p in pts)]
+        n = len(pts)
+        faces = [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + [(n + k, n + (k + 1) % n, 2 * n) for k in range(n)]
+        faces += [(k, 2 * n + 1 + k, 2 * n + 1 + (k + 1) % n, (k + 1) % n) for k in range(n)]
+        faces.append([2 * n + 1 + k for k in reversed(range(n))])
+        self.s.solid(points, faces, colour, HEAD)
 
     def bar(self, hit, x0, z0, x1, z1, thick, colour, proud=.006):
         """A brow or a mouth: a bar on the face from (x0, z0) to (x1, z1)."""
@@ -129,7 +145,7 @@ def grey(body):
     hit = body.s.surface(first)
     for sgn in (1, -1):
         body.eye(hit, sgn * .074, 1.545 + .158, .066, .038, tilt=34, lift=.007)
-        body.eye(hit, sgn * .092, 1.545 + .182, .012, .009, "paint_white", tilt=34, lift=.011)
+        body.eye(hit, sgn * .090, 1.545 + .180, .010, .008, "paint_white", tilt=34, lift=.012)
         body.eye(hit, sgn * .012, 1.545 + .078, .004, .007, lift=.003)
     body.bar(hit, -.020, 1.545 + .040, .020, 1.545 + .040, .0030, "black", proud=.003)
     body.torso([(0.88, .050, -.030, .050, skin), (0.95, .098, -.052, .076, skin), (1.07, .064, -.038, .052, skin), (1.19, .086, -.074, .056, skin),
@@ -155,7 +171,7 @@ def long_fingers(body, side, sgn, colour, fingers, claw=None):
     bone = f"hand_{side}"
     mid = sum(f[0] for f in fingers) / len(fingers)
     thick = fingers[0][2]
-    rings = [ellipse((sgn * x, y, 1.441), ry, rz, 6, Y, Z, turn=0) for x, y, ry, rz in ((.728, .065, .018, .015), (.800, mid, .052, thick * 1.15))]
+    rings = [ellipse((sgn * x, y, 1.441), ry, rz, 6, Y, Z, turn=0) for x, y, ry, rz in ((.728, .065, thick * 1.8, thick * 1.6), (.800, mid, .052, thick * 1.15))]
     body.s.loft(rings, colour, bone)
     for digit, (y, length, r) in zip(kit_hands.FINGERS, fingers):
         points, bones = kit_hands.joints(digit, sgn)
@@ -174,6 +190,7 @@ def long_fingers(body, side, sgn, colour, fingers, claw=None):
             for k in range(5):
                 body.s.face((low[k], low[(k + 1) % 5], high[(k + 1) % 5], high[k]), claw if claw and number == len(ids) - 2 else colour)
         body.s.face(ids[-1][::-1], claw or colour)
+        body.s.face(ids[0], colour)
     points, bones = kit_hands.joints("thumb", sgn)
     path = [Vector((sgn * .750, .050, 1.436)), *points[1:]]
     weights = [{bones[0]: 1.0}, {bones[0]: .5, bones[1]: .5}, {bones[1]: .5, bones[2]: .5}, {bones[2]: 1.0}]
@@ -185,6 +202,8 @@ def long_fingers(body, side, sgn, colour, fingers, claw=None):
         for k in range(5):
             body.s.face((low[k], low[(k + 1) % 5], high[(k + 1) % 5], high[k]), colour)
     body.s.face(ids[-1][::-1], claw or colour)
+    body.s.face(ids[0], colour)
+    kit_hands.web(body.s, side, sgn, colour, (.750, .055, 1.441), (thick * 1.3, thick * .9))
 
 
 def flat_foot(body, side, sgn, colour):
@@ -211,7 +230,7 @@ def reptilian(body):
     for sgn in (1, -1):
         body.eye(hit, sgn * .068, chin + .152, .026, .014, "paint_yellow", tilt=18, lift=.006)
         body.eye(hit, sgn * .068, chin + .152, .005, .013, lift=.010)
-        body.bar(hit, sgn * .026, chin + .178, sgn * .112, chin + .204, .012, pale, proud=.014)
+        body.bar(hit, sgn * .026, chin + .178, sgn * .112, chin + .204, .010, skin, proud=.012)       # a heavy brow ridge
         s.plate([(sgn * x, yy + y, chin + z) for x, yy, z in ((.022, -.238, .116), (.010, -.232, .116), (.016, -.226, .130))], (0, .012, .002), "black", HEAD)
         # the mouth's dark line down the jaw, and the teeth along it
         line = [(.038, -.236), (.060, -.130), (.108, -.040)]
@@ -223,13 +242,8 @@ def reptilian(body):
             s.solid([(sgn * x, yy + y - .012, chin + .060), (sgn * x, yy + y + .012, chin + .060), (sgn * (x + .004), yy + y, chin + .034),
                      (sgn * (x - .014), yy + y, chin + .060)], [(0, 1, 2), (1, 3, 2), (3, 0, 2), (0, 3, 1)], "horn_cream", HEAD)
     crest(body, h, pale)
-    body.torso([(0.86, .110, -.070, .090, skin), (0.95, .172, -.110, .132, skin), (1.06, .146, -.102, .112, skin), (1.18, .172, -.140, .120, skin),
-                (1.30, .235, -.162, .158, skin), (1.42, .268, -.138, .180, skin), (1.51, .170, -.080, .160, skin), (1.55, .070, -.040, .100, skin)])
-    belly = [(1.445, .118, -.158), (1.345, .132, -.176), (1.255, .110, -.172), (1.170, .092, -.156), (1.085, .086, -.122), (.995, .088, -.124)]
-    for (z0, w0, f0), (z1, w1, f1) in zip(belly, belly[1:]):
-        pts = [(-w1, f1 + .022, z1 + .006), (0, f1 - .006, z1 + .006), (w1, f1 + .022, z1 + .006), (w0, f0 + .018, z0 - .006), (0, f0 - .010, z0 - .006),
-               (-w0, f0 + .018, z0 - .006)]
-        s.plate(pts, (0, .050, 0), pale, blend((z0 + z1) / 2, TORSO_STOPS))
+    body.torso(scutes([(0.86, .110, -.070, .090), (0.95, .172, -.110, .132), (1.06, .146, -.102, .112), (1.18, .172, -.140, .120),
+                       (1.30, .235, -.162, .158), (1.42, .268, -.138, .180), (1.51, .170, -.080, .160), (1.55, .070, -.040, .100)], skin, pale))
     tail(body, skin, pale)
     for side, sgn in SIDES:
         body.arm(side, sgn, [(.15, .090, .090), (.21, .108, .106), (.34, .072, .074), (.452, .052, .052), (.50, .060, .062), (.60, .066, .064),
@@ -238,6 +252,17 @@ def reptilian(body):
         body.leg(side, sgn, [(1.00, .012, .086, .100), (.84, -.012, .112, .128), (.60, -.040, .066, .072), (.50, -.030, .060, .072),
                              (.36, .050, .052, .064), (.22, .105, .038, .042), (.07, .030, .040, .044)], [skin] * 6)
         claw_foot(body, side, sgn, skin, "horn_cream")
+
+
+def scutes(rows, skin, pale):
+    """The reptile's torso rows with its belly plates as colour: each band up to the chest split into broad pale scutes and the narrow seams between."""
+    out = []
+    for low, high in zip(rows[:-1], rows[1:]):
+        front = (pale, skin) if high[0] <= 1.43 else skin
+        steps = (0.0, .42, .50, .92) if isinstance(front, tuple) else (0.0,)
+        for number, f in enumerate(steps):
+            out.append((*(a + (b - a) * f for a, b in zip(low, high)), skin if number % 2 else front))
+    return [*out, (*rows[-1], skin)]
 
 
 def crest(body, h, colour):
@@ -275,23 +300,65 @@ def claw_foot(body, side, sgn, colour, claw):
         body.s.loft(tip, claw, bones)
 
 
+# a plain oval: narrow at both ends, no jaw and no pointed chin
+SHADOW_HEAD = [
+    (z, [(0, -d, 0), (w * .55, -d * .93, 0), (w * .90, -d * .60, 0), (w, .004, 0), (w * .90, d * .66, 0), (w * .55, d * .95, 0), (0, d, 0)])
+    for z, w, d in ((0.000, .040, .046), (0.040, .064, .074), (0.095, .076, .090), (0.150, .074, .090), (0.200, .056, .070))
+]
+# torn strips as (bone, width, path): the first point is inside the body, the rest trail free. Arm strips trail toward the hand and back, which is down
+# and back once the arm hangs.
+SHADOW_BACK = [("spine_03", .040, [(.075, .100, 1.400), (.092, .165, 1.300), (.078, .185, 1.210), (.100, .215, 1.090)]),
+               ("spine_03", .032, [(-.030, .100, 1.380), (-.040, .160, 1.270), (-.022, .178, 1.170), (-.046, .200, 1.010)]),
+               ("spine_03", .026, [(-.130, .100, 1.420), (-.150, .162, 1.350), (-.142, .180, 1.270), (-.170, .212, 1.180)])]
+
+
+def strip(body, bone, width, path):
+    """A ragged ribbon of the Shadow: thin, fixed at its first point, its edges torn (wide, pinched, wide again) down to a point."""
+    points = [Vector(p) for p in path]
+    rings = []
+    for k, (point, f) in enumerate(zip(points, (.9, .55, 1.0, .06))):
+        along = (points[min(k + 1, 3)] - points[max(k - 1, 0)]).normalized()
+        across = along.cross(Vector((.55, 1, 0))).normalized()         # turned a little, so it shows from the side too
+        flat = along.cross(across).normalized()
+        jag = across * width * (.25 if k == 2 else 0.0)
+        rings.append(ellipse(point + jag, width * f * .8, .006 * f + .001, 4, across, flat))
+    body.s.loft(rings, "shadow", bone)
+
+
 def shadow(body):
-    """The shadow entity: tall and very thin, a long head with two glowing eyes, arms and fingers that reach too far."""
+    """The shadow entity: a tall, broad-shouldered figure of a man with a small oval head, two glowing eyes, arms and fingers that reach to its knees, and
+    torn strips trailing from its forearms, back and shins."""
     skin = "shadow"
-    body.neck(skin, .024, 1.60)
-    first = body.head(GREY_HEAD, {"chin": 1.555, "size": (.62, .72, .86), "y": -.008}, skin)
+    body.neck(skin, .040, 1.60)
+    first = body.head(SHADOW_HEAD, {"chin": 1.560, "size": (1.0, 1.0, 1.0), "y": -.004}, skin)
     hit = body.s.surface(first)
     for sgn in (1, -1):
-        body.eye(hit, sgn * .040, 1.555 + .150, .030, .012, "glow_cyan", tilt=22, lift=.008)
-    body.torso([(0.90, .044, -.030, .044, skin), (0.97, .070, -.040, .058, skin), (1.09, .040, -.026, .036, skin), (1.22, .066, -.050, .044, skin),
-                (1.36, .108, -.070, .070, skin), (1.45, .150, -.040, .086, skin), (1.50, .058, -.022, .054, skin), (1.52, .026, -.020, .034, skin)])
+        body.eye(hit, sgn * .033, 1.560 + .122, .019, .009, "glow_cyan", tilt=12, lift=.006)
+    body.torso([(0.88, .075, -.052, .070, skin), (0.96, .122, -.078, .098, skin), (1.09, .086, -.062, .070, skin), (1.22, .120, -.090, .090, skin),
+                (1.34, .186, -.114, .116, skin), (1.45, .232, -.070, .122, skin), (1.51, .140, -.040, .100, skin), (1.55, .046, -.030, .054, skin)])
+    for bone, width, path in SHADOW_BACK:
+        strip(body, bone, width, path)
     for side, sgn in SIDES:
-        body.arm(side, sgn, [(.09, .018, .018), (.195, .026, .026), (.30, .015, .015), (.44, .012, .012), (.468, .022, .022), (.50, .013, .013),
-                             (.62, .016, .014), (.74, .010, .009)], [skin] * 7)
-        long_fingers(body, side, sgn, skin, ((.028, .230, .010), (.064, .260, .010), (.100, .210, .009)))
-        body.leg(side, sgn, [(0.98, .006, .028, .032), (.88, .004, .036, .038), (.57, .000, .017, .018), (.53, -.008, .024, .026),
-                             (.49, .004, .018, .019), (.30, .026, .019, .021), (.10, .038, .012, .013)], [skin] * 6)
-        flat_foot(body, side, sgn, skin)
+        body.arm(side, sgn, [(.13, .060, .060), (.21, .068, .066), (.34, .038, .036), (.452, .028, .028), (.50, .038, .036), (.62, .028, .024),
+                             (.74, .018, .015)], [skin] * 6)
+        long_fingers(body, side, sgn, skin, ((.030, .295, .012), (.064, .330, .012), (.098, .270, .011)))
+        for x, length, width in ((.52, .17, .034), (.62, .13, .026)):
+            strip(body, f"lowerarm_{side}", width, [(sgn * x, .072, 1.441), (sgn * (x + length * .35), .132, 1.437),
+                                                    (sgn * (x + length * .70), .150, 1.444), (sgn * (x + length), .188, 1.438)])
+        body.leg(side, sgn, [(0.98, .004, .058, .064), (.86, .000, .068, .074), (.57, .000, .034, .036), (.52, -.008, .040, .044),
+                             (.38, .018, .042, .050), (.22, .028, .024, .028), (.07, .036, .022, .026)], [skin] * 6)
+        strip(body, f"calf_{side}", .040, [(sgn * .092, .040, .420), (sgn * .100, .106, .340), (sgn * .088, .120, .270), (sgn * .102, .150, .180)])
+        plain_foot(body, side, sgn, skin)
+
+
+def plain_foot(body, side, sgn, colour):
+    """A long plain foot with no toes, like a shadow's shoe."""
+    def bones(p, _i=0):
+        return blend(-p.y, [(.085, f"foot_{side}"), (.135, f"ball_{side}")])
+
+    sections = [(.078, .030, .058), (.030, .038, .104), (-.070, .050, .062), (-.120, .052, .042), (-.165, .030, .022)]
+    rings = [[Vector((sgn * .092 + x, y, z)) for x, z in ((-w, 0), (-w * .8, h * .7), (0, h), (w * .8, h * .7), (w, 0))] for y, w, h in sections]
+    body.s.loft(rings, colour, bones)
 
 
 # key: (id, manifest height in metres, builder, head size)

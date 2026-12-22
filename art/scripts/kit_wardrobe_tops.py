@@ -8,31 +8,45 @@ from kit_body import ARM, NECK, TORSO
 from kit_pieces import LAYERS, SHIRT_EASE, SIDES, SPINE, TOP_EASE, Piece, piece, square, steps, torso_tube
 
 
-def patch(f, hit, corners, proud, colour):
-    """A flat patch lying on a garment's front (hit: the ray finder over that garment)."""
-    f.s.plate([(x, hit(x, z) - proud, z) for x, z in corners], (0, proud + .016, 0), colour, SPINE)
+def patch(f, hit, corners, proud, colour, cells=(2, 2)):
+    """A piece of cloth lying on a garment's front: corners (x, z) bottom left, bottom right, top right, top left, filled with a grid (cells across, up)
+    that follows the surface (hit: the ray finder over that garment), proud of it by a few millimetres and its edges sunk into it."""
+    bl, br, tr, tl = (Vector((x, 0.0, z)) for x, z in corners)
+    across, up = cells
+    n, m = across + 1, up + 1
+    grid = [bl.lerp(br, i / across).lerp(tl.lerp(tr, i / across), j / up) for j in range(m) for i in range(n)]
+    front = [Vector((q.x, hit(q.x, q.z) - proud, q.z)) for q in grid]
+    edge = [*range(n), *range(2 * n - 1, n * m, n), *range(n * m - 2, n * (m - 1) - 1, -1), *range(n * (m - 2), 0, -n)]
+    faces = [(j * n + i, j * n + i + 1, j * n + i + n + 1, j * n + i + n) for j in range(up) for i in range(across)]
+    sunk = [front[k] + Vector((0, proud + .006, 0)) for k in edge]
+    faces += [(edge[k], len(front) + k, len(front) + (k + 1) % len(edge), edge[(k + 1) % len(edge)]) for k in range(len(edge))]
+    f.s.part()                                  # every corner bends with the shirt where it is
+    ids = [f.s.vert(p, f.torso_weights(p)) for p in front + sunk]
+    for face in faces:
+        f.s.face([ids[i] for i in face], colour)
+
+
+def collar_wing(f, hit, sgn, colour):
+    """One wing of an open collar, lying flat on the shirt from the neck out to its point."""
+    outline = ((.004, 1.478), (.030, 1.455), (.078, 1.482), (.046, 1.512))
+    front = [Vector((sgn * x, hit(sgn * x, z) - .007, z)) for x, z in outline]
+    f.s.plate(front, (0, .016, 0), colour, SPINE)
 
 
 def shirt_front(f, hit, trim):
     """The placket with its buttons."""
-    front = [(z, hit(0.0, z)) for z in (1.06, 1.20, 1.33, 1.44)]
-    for (z0, y0), (z1, y1) in zip(front, front[1:]):
-        pts = [(-.015, y0 - .006, z0), (.015, y0 - .006, z0), (.015, y1 - .006, z1), (-.015, y1 - .006, z1)]
-        f.s.plate(pts, (0, .016, 0), trim, blend((z0 + z1) / 2, TORSO_STOPS))
+    patch(f, hit, ((-.015, 1.065), (.015, 1.065), (.015, 1.44), (-.015, 1.44)), .002, trim, (1, 5))
     for z in (1.11, 1.22, 1.33):
-        y = hit(0.0, z) - .011
+        y = hit(0.0, z) - .007
         f.s.plate([(x, y, zz) for x, zz in square(-.007, .007, z - .007, z + .007)], (0, .010, 0), "straw", blend(z, TORSO_STOPS))
 
 
 def shirt_chest(f, hit, sgn, colour, trim):
     """One chest pocket with its flap, and one wing of the open collar."""
-    pocket = [(sgn * x, z) for x, z in square(.045, .125, 1.265, 1.345)]
-    patch(f, hit, pocket, .009, colour)
-    patch(f, hit, [(sgn * x, z) for x, z in square(.040, .130, 1.343, 1.368)], .015, trim)
-    neck, lean = f.factor["neck"], f.lean(1.5)
-    flap = [(sgn * .004, -.056 + lean, 1.545), (sgn * .072 * neck, -.040 + lean, 1.553), (sgn * .095, hit(sgn * .095, 1.475) - .012, 1.475),
-            (sgn * .030, hit(sgn * .030, 1.465) - .012, 1.462)]
-    f.s.plate(flap, (0, .022, .006), trim, SPINE)
+    for low, high, wide, proud, shade in ((1.265, 1.345, (.045, .120), .003, colour), (1.340, 1.362, (.042, .123), .005, trim)):
+        x0, x1 = sorted(sgn * x for x in wide)
+        patch(f, hit, ((x0, low), (x1, low), (x1, high), (x0, high)), proud, shade, (2, 2 if high - low > .05 else 1))
+    collar_wing(f, hit, sgn, trim)
 
 
 @piece
@@ -60,15 +74,12 @@ def dress_top(colour="cream", bodice="wood_dark"):
     hem, end, waist = 1.05, .31, 1.285
 
     def draw(f, _head):
-        zs = steps([1.07, 1.13, 1.20, waist, 1.33, 1.38, 1.43, 1.47, 1.505], hem, 1.512)
+        zs = steps([1.07, 1.13, 1.20, waist, 1.33, 1.38, 1.43, 1.47, 1.505], hem, 1.53)
         body = torso_tube(f, zs, SHIRT_EASE, lambda z: bodice if z < waist else colour)
         f.sleeves(body, end, .006, lambda x: bodice if x > end - .03 else colour, puff=.022)
-        rings = [f.torso_skin(1.512, SHIRT_EASE), f.torso_skin(1.512, -.008)]
-        f.s.loft(rings, colour, f.torso_weights, caps=(False, False))
+        collar(f, ((1.522, SHIRT_EASE + .004), (1.537, SHIRT_EASE)), colour)
         for _side, sgn in SIDES:
-            path = [(z, x) for z, x in ((waist - .01, .062), (1.36, .078), (1.435, .090), (1.50, .072))]
-            strap = [ellipse((sgn * x, f.torso_at(z)[1] - SHIRT_EASE, z), .015, .009, 4, X, (0, .5, .5)) for z, x in path]
-            f.s.loft(strap, bodice, f.torso_weights)
+            shoulder_strap(f, sgn, waist - .01, .026, SHIRT_EASE + .003, bodice)
 
     return Piece(draw, ((TORSO, hem, 1.53), (ARM, 0.0, end)), ("top",), LAYERS["tucked"])
 
@@ -124,9 +135,26 @@ def surface_y(f, x, z, side, ease):
     return half[-1].y
 
 
+def shoulder_strap(f, sgn, low, width, ease, colour):
+    """A strap from the height low in front, over the shoulder and down to the same height behind, lying ease off the skin."""
+    heights = [low, *(z for z in (1.33, 1.38, 1.43, 1.47, 1.505) if z > low + .02)]
+    front = [(z, surface_y(f, .080, z, -1, ease)) for z in heights]
+    back = [(z, surface_y(f, .080, z, 1, ease)) for z in reversed(heights)]
+    top = f.torso_skin(1.53, ease)[0].z + .012
+    path = [*front, (top, -.004 + f.lean(1.53)), *back]
+    strap = [[Vector((sgn * (.074 + d), y, z + (.008 if z > 1.49 else 0.0))) for d in (-width / 2, width / 2)] for z, y in path]
+    for (a, b), (c, d) in zip(strap, strap[1:]):
+        out = Vector((0, a.y + c.y - 2 * f.lean(1.4), max(0.0, a.z + c.z - 2.9))).normalized()
+        f.s.plate([a, b, d, c], tuple(-out * .010), colour, f.torso_weights(a.lerp(c, .5)))
+
+
+# the tank top's upper edge: how far each column of the ring, front centre to back centre, stands off a level cut
+SCOOP = (-.035, .012, .004, -.055, -.008, .012, -.012)
+
+
 @piece
 def tank_top(colour="paint_white", trim="paint_white"):
-    """A sleeveless top cut straight under the arms, on two narrow straps."""
+    """A sleeveless top, scooped at the neck and under the arms, on two narrow straps."""
     hem, edge = 1.05, 1.36
 
     def draw(f, _head):
@@ -134,17 +162,15 @@ def tank_top(colour="paint_white", trim="paint_white"):
         group = f.s.group
         inside = f.upper([hem, 1.07, 1.20, 1.33, edge], .002, colour, shown=lambda _a, _b: False)[1]
         f.s.group = group
+        for k in range(12):                       # cut away under the arms, scooped at the neck in front and behind
+            for ring in (rows[-1], inside[-1]):
+                f.s.verts[ring[k]].z += SCOOP[min(k, 12 - k)]
         start = len(f.s.faces)
         for k in range(12):                       # the top edge turned in to the skin
             f.s.face((rows[-1][k], rows[-1][(k + 1) % 12], inside[-1][(k + 1) % 12], inside[-1][k]), trim)
         f.s.aim(start, (0, 0, 1))
         for _side, sgn in SIDES:
-            front = [(z, surface_y(f, .085, z, -1, .012)) for z in (edge - .01, 1.43, 1.505)]
-            back = [(z, surface_y(f, .085, z, 1, .012)) for z in (1.505, 1.43, edge - .01)]
-            path = [*front, (1.548, -.004 + f.lean(1.53)), *back]
-            strap = [[Vector((sgn * (.085 + d), y, z + (.010 if z > 1.49 else 0.0))) for d in (-.013, .013)] for z, y in path]
-            for (a, b), (c, d) in zip(strap, strap[1:]):
-                f.s.plate([a, b, d, c], (0, 0, -.008), trim, SPINE)
+            shoulder_strap(f, sgn, edge - .01, .026, .012, trim)
 
     return Piece(draw, ((TORSO, hem, edge),), ("top",), LAYERS["tucked"])
 
@@ -157,9 +183,7 @@ def polo(colour="leaf_dark", trim="paint_white"):
         knit(f, colour, colour, 1.02, .36)
         hit = f.s.surface(start)
         for sgn in (1, -1):
-            flap = [(sgn * .004, -.056, 1.545), (sgn * .070, -.040, 1.553), (sgn * .085, hit(sgn * .085, 1.47) - .012, 1.47),
-                    (sgn * .022, hit(sgn * .022, 1.46) - .012, 1.46)]
-            f.s.plate(flap, (0, .020, .006), trim, SPINE)
+            collar_wing(f, hit, sgn, trim)
         for z in (1.40, 1.45):
             y = hit(0.0, z) - .009
             f.s.plate([(x, y, zz) for x, zz in square(-.007, .007, z - .007, z + .007)], (0, .010, 0), trim, SPINE)
@@ -193,6 +217,6 @@ def hoodie(colour="book_blue", trim="metal_galv"):
         f.s.loft(pouch, trim, f.torso_weights, caps=(False, False))
         f.hidden.update(i for i in range(start, len(f.s.faces)) if max(f.s.verts[v].y for v in f.s.faces[i]) > -.03 or i - start >= 8)
         for sgn in (1, -1):
-            patch(f, hit, [(sgn * x, z) for x, z in square(.018, .028, 1.37, 1.47)], .010, trim)
+            patch(f, hit, [(sgn * x, z) for x, z in square(.018, .028, 1.37, 1.47)], .004, trim, (1, 2))
 
     return pull_on(1.00, .72, draw)

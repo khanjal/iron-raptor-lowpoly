@@ -6,7 +6,7 @@ from fresh_people import HEAD
 from kit_body import HAND
 from kit_hands import hand
 from kit_pieces import LAYERS, OUTER_EASE, SHIRT_EASE, SIDES, TOP_EASE, UNDER_EASE, Piece, piece
-from kit_wardrobe_bottoms import skirt_rows, skirt_weights
+from kit_wardrobe_bottoms import skirt_rows, skirt_wall, skirt_weights
 
 
 def stroke(f, start, end, thick, colour):
@@ -97,11 +97,18 @@ def badge(colour="gold"):
 def apron(colour="paint_white"):
     """A waist apron with its strings, lying on the front of a skirt."""
     def draw(f, _head):
-        rows = [(z, w * .62, front - .014) for z, w, front, _back in skirt_rows(f, .43, (1.085, .026)) if z >= .57]
-        # one strip that bends with the skirt under it, every corner weighted where it is
-        strip = [[Vector((x, y + d, z)) for x, y, d in ((-w, y0, 0), (0, y0 - .012, 0), (w, y0, 0), (w, y0, .010), (0, y0 - .012, .010), (-w, y0, .010))]
-                 for z, w, y0 in rows]
-        f.s.loft(strip, colour, lambda p, _i: skirt_weights(p))
+        rows = [(z, w * .55, front) for z, w, front, _back in skirt_rows(f, .43, (1.085, .026)) if z >= .47]
+        # the skirt's own front columns, a few millimetres out, weighted the same way and cut along the same diagonals, so it stays on the lap and
+        # hangs over the knee with the skirt
+        f.s.part()
+        front, back = ([[f.s.vert((x, y0 + bend - out, z), skirt_weights(Vector((x, y0 + bend, z)))) for x, bend in ((-w, .004), (0.0, 0.0), (w, .004))]
+                        for z, w, y0 in rows] for out in (.009, .002))
+        for wall in (front, back):
+            skirt_wall(f.s, wall, [colour] * (len(rows) - 1), closed=False)
+        round_edge = [(0, k) for k in range(3)] + [(i, 2) for i in range(1, len(rows))] + [(len(rows) - 1, k) for k in (1, 0)] + [(i, 0) for i in
+                                                                                                             range(len(rows) - 2, 0, -1)]
+        for (i, k), (j, m) in zip(round_edge, round_edge[1:] + round_edge[:1]):
+            f.s.face((front[i][k], front[j][m], back[j][m], back[i][k]), colour)
         string = [f.torso_skin(z, TOP_EASE) for z in (1.070, 1.095)]
         f.s.loft(string, colour, f.torso_weights, caps=(False, False))
 

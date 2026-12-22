@@ -3,6 +3,7 @@
     python art/scripts/kit_view_check.py [recipe,...]
 
 holes  rays whose first face is seen from behind (the export is one-sided, so that face is missing on screen)
+open   the same, for a ray that went in through the mouth of a garment named in OPEN_ENDED (up a sleeve, under a skirt): not a fault
 poke   rays that meet a piece within 25 mm behind a piece of a lower layer: cloth or skin showing through what covers it"""
 
 import math
@@ -25,6 +26,54 @@ ARM_POSES = {"down": ((0, 1, 0), 80), "up": ((0, 1, 0), -70), "forward": ((0, 0,
 VIEWS = [(math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)) for e, n in ((0.0, 8), (.35, 4)) for a in (k * 2 * math.pi / n for k in range(n))]
 STEP = .011                     # between rays, metres of the unscaled figure
 NEAR = .025
+# the pieces that are open somewhere by their nature, and where
+OPEN_ENDED = {
+    **dict.fromkeys(("work_shirt", "tee", "polo", "sweater", "turtleneck", "hoodie", "tank_top", "dress_top"), "sleeves or arm holes, hem and neck"),
+    **dict.fromkeys(("trousers", "cargo_trousers", "shorts", "leggings"), "waist and leg ends"),
+    **dict.fromkeys(("long_skirt", "short_skirt"), "waist and hem"),
+    **dict.fromkeys(("cardigan", "jacket", "suit_jacket", "vest"), "front, cuffs or arm holes and hem"),
+    **dict.fromkeys(("campaign_hat", "police_hat", "fedora", "brim_hat", "straw_hat", "cowboy_hat", "bucket_hat", "cap", "hard_hat", "helmet",
+                     "beanie", "headscarf"), "under the brim or edge"),
+    **dict.fromkeys(("boots", "cowboy_boots", "wellingtons", "dress_shoes", "flats", "trainers", "sandals"), "tops"),
+    "apron": "neck band", "full_beard": "under the chin", **dict.fromkeys(("shag", "bob", "long_hair"), "under the ends, behind the neck"),
+}
+
+
+def mouths(faces, names):
+    """The open ends of the pieces in OPEN_ENDED: (piece, the vertices of one rim in order)."""
+    out = []
+    for piece in sorted(set(names) & set(OPEN_ENDED)):
+        ahead = {}
+        for face in (f for f, name in zip(faces, names) if name == piece):
+            for a, b in zip(face, face[1:] + face[:1]):
+                if ahead.get((b, a)):
+                    ahead[(b, a)] -= 1
+                else:
+                    ahead[(a, b)] = ahead.get((a, b), 0) + 1
+        links = {}
+        for (a, b), count in ahead.items():
+            if count:
+                links.setdefault(a, set()).add(b)
+                links.setdefault(b, set()).add(a)
+        while links:
+            rim = [next(iter(links))]
+            while links.get(rim[-1]):
+                here = rim[-1]
+                there = links[here].pop()
+                links[there].discard(here)
+                rim.append(there)
+            links = {a: b for a, b in links.items() if b}
+            out.append((piece, rim))
+    return out
+
+
+def capped(rims, points):
+    """A tree of fans closing every mouth, for asking whether a ray went in through one."""
+    verts, fans = list(points), []
+    for _piece, rim in rims:
+        verts.append(sum((points[i] for i in rim), Vector()) / len(rim))
+        fans += [(a, b, len(verts) - 1) for a, b in zip(rim, rim[1:] + rim[:1])]
+    return BVHTree.FromPolygons(verts, fans) if fans else None
 
 
 def poses():
@@ -60,7 +109,7 @@ def rays(points, way):
         u += STEP
 
 
-def look(tree, layer, names, points, counts):
+def look(tree, caps, layer, names, points, counts):
     """Add the holes and the show-through of one posed figure to counts."""
     normals = counts["normals"]
     for way in VIEWS:
@@ -70,6 +119,9 @@ def look(tree, layer, names, points, counts):
                 continue
             counts["rays"] += 1
             if normals[face].dot(ahead) > .08:
+                if caps and caps.ray_cast(start, ahead, (at - start).length)[0] is not None:
+                    counts["open"] += 1
+                    continue
                 counts["holes"] += 1
                 counts["where"].add(f"hole {names[face]} z={at.z:.2f} x={at.x:.2f} y={at.y:.2f}")
                 continue
@@ -97,6 +149,7 @@ def check(key):
     layer = [order[of_vert[f[0]]] for f in faces]
     names = [titles[of_vert[f[0]]] for f in faces]
     totals = []
+    rims = mouths(faces, names)
     for name, pose in poses():
         gp_clips.reset(rig)
         pose(rig)
@@ -106,10 +159,10 @@ def check(key):
         points = [posed.matrix_world @ v.co for v in data.vertices]
         normals = [(points[b] - points[a]).cross(points[c] - points[a]).normalized() for a, b, c in faces]
         posed.to_mesh_clear()
-        counts = {"rays": 0, "holes": 0, "poke": 0, "normals": normals, "where": set()}
-        look(BVHTree.FromPolygons(points, faces), layer, names, points, counts)
+        counts = {"rays": 0, "holes": 0, "open": 0, "poke": 0, "normals": normals, "where": set()}
+        look(BVHTree.FromPolygons(points, faces), capped(rims, points), layer, names, points, counts)
         totals.append((name, counts))
-    print(f"VIEW {key}: " + "; ".join(f"{n} holes {c['holes']} poke {c['poke']}" for n, c in totals))
+    print(f"VIEW {key}: " + "; ".join(f"{n} holes {c['holes']} open {c['open']} poke {c['poke']}" for n, c in totals))
     if "--where" in sys.argv:
         for name, c in totals:
             for line in sorted(c["where"])[:int(os.environ.get("ROWS", "8"))]:
