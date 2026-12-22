@@ -304,6 +304,11 @@ def green(hex_):
     return g > r + 5 and g > b + 5
 
 
+def water_model_water(asset, swatch):
+    """Is this the see-through water of a water model? It is not offered as a colour."""
+    return ENTRIES[swatch][0] == "clear_water" and asset.get("type", "").startswith("nature/water/")
+
+
 def season_faults(asset, shares):
     """What of a model's colours (`shares`: {swatch: share of the surface}) a season leaves green, and what of 3 % or more has neither
     a colour box nor a change in every season."""
@@ -314,7 +319,8 @@ def season_faults(asset, shares):
         return [p["swap"].get(str(k), ENTRIES[k][1]) != ENTRIES[k][1] for p in seasons]
     out = [f"{ENTRIES[k][0]} stays green in a season" for k in shares if green(ENTRIES[k][1]) and not all(turned(k))]
     return out + [f"{ENTRIES[k][0]} cannot be painted" for k, share in shares.items()
-                  if share >= paints.MIN_SHARE and k not in boxed and not (seasons and all(turned(k)))]
+                  if share >= paints.MIN_SHARE and k not in boxed and not water_model_water(asset, k)
+                  and not (seasons and all(turned(k)))]
 
 
 class NatureColours(unittest.TestCase):
@@ -336,6 +342,9 @@ class NatureColours(unittest.TestCase):
         asset = {"paintable": [{"swatch": red}], "paints": [{"name": "Dry", "swap": {str(grass): "#000000"}}]}
         self.assertEqual(season_faults(asset, {grass: 0.5, red: 0.49, black: 0.01}), [])
         self.assertEqual(season_faults(asset, {black: 0.5}), ["black cannot be painted"])
+        water = names.index("clear_water")
+        self.assertEqual(season_faults(asset, {water: 0.5}), ["clear_water cannot be painted"])
+        self.assertEqual(season_faults({**asset, "type": "nature/water/shore"}, {water: 0.5}), [])
         asset["paints"][0]["swap"] = {}
         self.assertEqual(season_faults(asset, {grass: 0.02}), ["grass stays green in a season"])
 

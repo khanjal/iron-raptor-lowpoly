@@ -593,3 +593,8 @@ Shelter: 14 models in `art/scripts/camp_shelter.py`, tent cloth in orange, green
 
 Site: 11 models in `art/scripts/camp_site.py`, timber brown, new or weathered. Weak: the signs and the board are blank; the gravel pad is one flat grey surface of large facets with a second grey on a fifth of them and 20 pebbles (692 triangles), so it reads more as raked fill than as gravel. Not checked: the trail camera was only seen in the thumbnail.
 
+## Terrain and the water's edge (issue 139)
+
+Terrain pieces, ground cover and the water's edge (`docs/assets/briefs/nature-terrain.md`): 30 models; the site goes to 1,029 models. `art/scripts/nature_terrain.py` has 18 (cliffs with a corner, two rock arches, a cave mouth and a rock shelter, dunes, snow, craters, a grass slope, its corner and a knoll, two mud pieces) and `nature_water.py` 12 (lichen on rocks, saplings, stepping stones, two rock pools, a modular shore and a beaver dam with a broken end). Modular ends share one outline, which a test compares; water is a see-through solid over an opaque floor. Colour templates are rock, sand, snow, earth and mud tones, grass seasons on the turf and seasons for the saplings. `tests/test_terrain.py` holds budgets, sizes, ends and openings. For the colour rule the dam's sticks lost two wood tones and the sapling one leaf green.
+
+Weak: the cliff corner reads as a pillar from its front quarter and the crescent dune as a flat pale patch. Not checked: nothing was tried in a game engine; the paint templates were not looked at one by one; FBX files were not exported.

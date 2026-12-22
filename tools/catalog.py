@@ -1340,3 +1340,12 @@ BUILD.update(catalog_camp.BUILD_CAMP)
 PAINTS.update(catalog_camp.PAINTS_CAMP)
 for _id, _r in catalog_camp.ASSETS_CAMP.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Terrain and water (tools/catalog_terrain.py) ====================================================================
+import catalog_terrain  # noqa: E402
+
+BUILD.update(catalog_terrain.BUILD_TERRAIN)
+PAINTS.update(catalog_terrain.PAINTS_TERRAIN)
+for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
