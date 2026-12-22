@@ -181,7 +181,7 @@ _paint("WaterJug_01", "Blue", {"Jug": "truck_blue", "Label": "label_blue"}, Whit
 _paint("GasCanister_02", "Green", {"Bottle": "tractor_green", "Label": "label_white"}, Blue=("truck_blue", "label_white"),
        Red=("label_red", "label_white"))
 _paint("Stove_02", "Green", {"Case": "tractor_green", "Label": "label_white"}, Blue=("truck_blue", "label_white"),
-       Red=("label_red", "label_white"), Grey=("office_grey", "label_white"))
+       Red=("label_red", "label_white"), Gray=("office_grey", "label_white"))
 
 # lanterns, bottles and other gear
 _paint("LanternGas_01", "Green", {"Tank and cap": "tractor_green", "Pump knob": "label_red"}, Red=("label_red", "black"),
@@ -195,13 +195,13 @@ _paint("Canteen_02", "Red", {"Body": "label_red", "Band": "paint_white"}, Blue=(
 _paint("Compass_01", "Green", {"Case": "fabric_green"}, Red=("label_red",), Blue=("truck_blue",), Black=("black",))
 _paint("Carabiner_01", "Red", {"Frame": "label_red"}, Blue=("truck_blue",), Green=("tractor_green",), Black=("black",))
 _paint("FoldingSaw_01", "Orange", {"Grip": "basket_orange"}, Red=("label_red",), Yellow=("paint_yellow",), Green=("tractor_green",))
-_paint("Clothesline_01", "Red and blue", {"Blue towel": "truck_blue", "Red towel": "label_red", "White stripes": "paint_white",
-                                          "Cream stripes": "lamp_shade"},
+_paint("Clothesline_01", "Red and blue", {"Right towel": "truck_blue", "Left towel": "label_red", "Left towel stripe": "paint_white",
+                                          "Right towel stripe": "lamp_shade"},
        Green_and_tan=("tractor_green", "tan", "paint_white", "lamp_shade"),
        Orange_and_grey=("basket_orange", "fabric_grey", "paint_white", "lamp_shade"))
 
 # chair cloth: blue, red, green, grey and tan
-_CLOTH = {"Blue": "truck_blue", "Red": "barn_red", "Green": "fabric_green", "Grey": "fabric_grey", "Tan": "tan"}
+_CLOTH = {"Blue": "truck_blue", "Red": "barn_red", "Green": "fabric_green", "Gray": "fabric_grey", "Tan": "tan"}
 
 
 def _cloth(ids, base, extra=None):
@@ -215,7 +215,7 @@ _cloth("CampChair_01", "Blue")
 _cloth("CampChair_03", "Green")
 _cloth("CampStool_01", "Tan")
 _paint("CampChair_02", "Red stripe", {"Stripe": "barn_red", "Cloth": "tan"}, Blue_stripe=("truck_blue", "linen"),
-       Green_stripe=("fabric_green", "tan"), Grey=("fabric_grey", "hair_grey"))
+       Green_stripe=("fabric_green", "tan"), Gray=("fabric_grey", "hair_grey"))
 
 # timber: new and weathered
 _paint("PicnicTable_01", "New", {"Boards": "wood_light", "Frame": "wood_dark"}, Weathered=("wood_grey", "dead_wood"),
@@ -227,7 +227,7 @@ _paint("FoldingTable_02", "New", {"Pale slats": "wood_light", "Dark slats": "woo
 _paint("LogBench_01 LogBench_02", "Brown bark", {"Bark": "bark", "Light bark": "log", "Sawn wood": "wood_light"},
        Weathered=("dead_wood", "wood_grey", "linen"), Birch=("linen", "label_white", "wood_light"),
        Dark=("dark_brown", "leather_brown", "tan"))
-_paint("WalkingStick_01", "Brown", {"Wood": "log", "Peeled wood": "wood_light"}, Weathered=("wood_grey", "linen"),
+_paint("WalkingStick_01", "Brown", {"Stick": "log", "Peeled wood": "wood_light"}, Weathered=("wood_grey", "linen"),
        Dark=("dark_brown", "tan"))
 
 # fires: wood by its colour, rings by their stone
@@ -242,30 +242,30 @@ _paint("FireRing_01 FireRing_02 FireRing_03 FireRing_04 FireRing_05", "Granite",
 
 # sleeping: bags in orange, green, blue, tan canvas and grey; the other soft things follow
 TAN_CANVAS = "Tan canvas"
-_TENT = {"Orange": "basket_orange", "Green": "fabric_green", "Blue": "fabric_blue", TAN_CANVAS: "tan", "Grey": "fabric_grey"}
+_TENT = {"Orange": "basket_orange", "Green": "fabric_green", "Blue": "fabric_blue", TAN_CANVAS: "tan", "Gray": "fabric_grey"}
 for _number, _built in (("01", "Orange"), ("02", "Blue"), ("03", "Green"), ("04", TAN_CANVAS)):
     _paint(f"SleepingBag_{_number}", _built, {"Bag": _TENT[_built]},
            **{name: (swatch,) for name, swatch in _TENT.items() if name != _built})
 _paint("FoamMat_01 FoamMat_02", "Yellow", {"Foam": "tennis_yellow"}, Blue=("fabric_blue",), Green=("fabric_green",),
-       Orange=("basket_orange",), Grey=("fabric_grey",))
+       Orange=("basket_orange",), Gray=("fabric_grey",))
 _paint("AirMattress_01", "Blue", {"Top": "fabric_blue", "Sides": "fabric_grey"}, Green=("fabric_green", "fabric_grey"),
-       Tan_canvas=("tan", "leather_brown"), Orange=("basket_orange", "fabric_grey"), Grey=("fabric_grey", "office_dark"))
+       Tan_canvas=("tan", "leather_brown"), Orange=("basket_orange", "fabric_grey"), Gray=("fabric_grey", "office_dark"))
 _paint("Cot_01", "Green", {"Canvas": "fabric_green", "Edges": "office_dark"}, Blue=("fabric_blue", "navy"),
-       Tan_canvas=("tan", "leather_brown"), Orange=("basket_orange", "office_dark"), Grey=("fabric_grey", "office_dark"))
+       Tan_canvas=("tan", "leather_brown"), Orange=("basket_orange", "office_dark"), Gray=("fabric_grey", "office_dark"))
 _paint("CampPillow_01", "Blue", {"Case": "fabric_blue"}, Green=("fabric_green",), Orange=("basket_orange",),
-       Tan_canvas=("tan",), Grey=("fabric_grey",))
+       Tan_canvas=("tan",), Gray=("fabric_grey",))
 _paint("CampPillow_02", "Green", {"Jacket": "fabric_green"}, Blue=("fabric_blue",), Orange=("basket_orange",),
-       Grey=("fabric_grey",))
+       Gray=("fabric_grey",))
 
 # fishing: rods, the tackle box, the life jacket and the paddle in their shop colours
 _paint("FishingRod_01", "Blue", {"Blank": "book_blue"}, Black=("black",), Red=("label_red",), Green=("tractor_green",))
 _paint("FishingRod_02", "Green", {"Blank": "roof_green"}, Burgundy=("barn_red",), Blue=("truck_blue",), Black=("black",))
 _paint("FishingRod_03", "Bamboo", {"Cane": "straw", "Joints": "wood_dark"}, Dark=("tan", "dark_brown"),
        Weathered=("wood_grey", "dead_wood"))
-_paint("TackleBox_01", "Green", {"Box": "tractor_green"}, Red=("label_red",), Blue=("truck_blue",), Grey=("fabric_grey",))
+_paint("TackleBox_01", "Green", {"Box": "tractor_green"}, Red=("label_red",), Blue=("truck_blue",), Gray=("fabric_grey",))
 _paint("LifeJacket_01", "Orange", {"Vest": "basket_orange", "Band": "hi_vis"}, Red=("label_red", "paint_white"),
        Yellow=("paint_yellow", "paint_white"), Blue=("truck_blue", "hi_vis"))
-_paint("Paddle_01", "New", {"Wood": "wood_light", "Grip": "wood_dark", "Tip": "label_red"},
+_paint("Paddle_01", "New", {"Shaft and blade": "wood_light", "Grip": "wood_dark", "Tip": "label_red"},
        Weathered=("wood_grey", "dead_wood", "rust_dark"), Blue_tip=("wood_light", "wood_dark", "truck_blue"),
        Green_tip=("wood_light", "wood_dark", "tractor_green"))
 
@@ -297,15 +297,15 @@ _paint("Tarp_01", "Blue", {"Tarp": "label_blue", "Edge": "cream"},
 _paint("Tarp_02", "Green", {"Tarp": "fabric_green"}, **{name: (swatch,) for name, swatch in _TENT.items() if name != "Green"})
 _paint("ScreenHouse_01", "Green", {"Skirt": "fabric_green", "Roof edge": "tan", "Roof": "cream"},
        Orange=("basket_orange", "tan", "cream"), Blue=("fabric_blue", "truck_blue", "cream"),
-       Tan_canvas=("tan", "leather_brown", "cream"), Grey=("fabric_grey", "office_dark", "paint_white"))
+       Tan_canvas=("tan", "leather_brown", "cream"), Gray=("fabric_grey", "office_dark", "paint_white"))
 _paint("Canopy_01", "Blue", {"Top": "truck_blue", "Valance": "cream"}, Red=("label_red", "cream"), Green=("fabric_green", "cream"),
-       Orange=("basket_orange", "cream"), Grey=("fabric_grey", "paint_white"), Tan_canvas=("tan", "cream"))
+       Orange=("basket_orange", "cream"), Gray=("fabric_grey", "paint_white"), Tan_canvas=("tan", "cream"))
 _paint("Hammock_01", "Orange", {"Stripe": "basket_orange", "Cloth": "cream", "Posts": "log"},
        Green=("fabric_green", "cream", "log"), Blue=("fabric_blue", "linen", "wood_grey"),
-       Tan_canvas=("leather_brown", "tan", "wood_light"), Grey=("fabric_grey", "linen", "wood_grey"))
+       Tan_canvas=("leather_brown", "tan", "wood_light"), Gray=("fabric_grey", "linen", "wood_grey"))
 _paint("Hammock_02", "Green", {"Bed": "fabric_green", "Stripes": "tan", "Fly": "label_blue"},
        Orange=("basket_orange", "cream", "fabric_grey"), Blue=("fabric_blue", "cream", "truck_blue"),
-       Grey=("fabric_grey", "linen", "office_dark"), Tan_canvas=("tan", "cream", "fabric_green"))
+       Gray=("fabric_grey", "linen", "office_dark"), Tan_canvas=("tan", "cream", "fabric_green"))
 
 # the campsite's timber, new and weathered, and its steel
 _paint("SitePost_01 SitePost_02 TrailMarker_01 WaterTap_01", "Brown", {"Post": "log"}, New=("wood_light",),
@@ -320,5 +320,5 @@ _paint("InfoBoard_01", "Green roof", {"Posts": "log", "Frame": "wood_dark", "Roo
 _paint("TentPad_01", "Brown", {"Timber": "log", "End timber": "wood_dark"}, New=("wood_light", "tan"),
        Weathered=("wood_grey", "dead_wood"))
 _paint("FoodLocker_01", "Dark grey", {"Case": "office_dark"}, Green=("tractor_green",), Brown=("dark_brown",),
-       Grey=("office_grey",))
-_paint("TrailCamera_01", "Green", {"Case": "fabric_green"}, Brown=("leather_brown",), Tan=("tan",), Grey=("fabric_grey",))
+       Gray=("office_grey",))
+_paint("TrailCamera_01", "Green", {"Case": "fabric_green"}, Brown=("leather_brown",), Tan=("tan",), Gray=("fabric_grey",))
