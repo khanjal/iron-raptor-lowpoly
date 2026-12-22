@@ -29,7 +29,9 @@ MODELS = {**fresh_sedans.MODELS, **fresh_vehicles.MODELS}
 
 def build(name):
     fresh_vehicles.FACTS[name] = {"tags": {}}
-    obj, coll = MODELS[name](name=name).finish()
+    prop = MODELS[name](name=name)
+    fresh_vehicles.cull_buried(prop)
+    obj, coll = prop.finish()
     seats = fresh_vehicles.FACTS[name].get("seats", [])
     for seat in seats:                                      # which way each seat faces, degrees about Z from -Y
         props_lib.INTERACTIONS[name]["slots"][seat["name"]]["facing"] = seat["facing"]

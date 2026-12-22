@@ -35,30 +35,33 @@ OUTLETS = {INLINE_FOUR: (0.20, 0.10, 0.14), "v8": (0.31, 0.22, 0.16), DIESEL: (0
 class Mount:
     """Draws on a Prop in an engine's own coordinates."""
 
-    def __init__(self, p, at, turn=False):
-        self.p, self.at, self.turn = p, at, turn
+    def __init__(self, p, at, turn=False, scale=(1.0, 1.0, 1.0)):
+        self.p, self.at, self.turn, self.scale = p, at, turn, scale
 
     def pt(self, q):
-        x, y, z = q
+        x, y, z = (a * k for a, k in zip(q, self.scale))
         if self.turn:
             x, y = -y, x
         return (self.at[0] + x, self.at[1] + y, self.at[2] + z)
 
     def box(self, colour, centre, size, tilt=0.0):
         """A box; tilt (degrees) leans its top towards local +X."""
-        sx, sy, sz = size
+        sx, sy, sz = (a * k for a, k in zip(size, self.scale))
         if self.turn:
             self.p.box(colour, self.pt(centre), (sy, sx, sz), rot=(-tilt, 0, 0) if tilt else (0, 0, 0))
         else:
             self.p.box(colour, self.pt(centre), (sx, sy, sz), rot=(0, tilt, 0))
 
     def cyl(self, colour, centre, radius, height, axis="z", n=8):
+        i = "xyz".index(axis)
+        radius *= (sum(self.scale) - self.scale[i]) / 2
+        height *= self.scale[i]
         if self.turn:
             axis = {"x": "y", "y": "x"}.get(axis, axis)
         self.p.cyl(colour, self.pt(centre), radius, height, n=n, axis=axis)
 
     def rod(self, colour, a, b, width):
-        props_lib.rod(self.p, colour, self.pt(a), self.pt(b), width)
+        props_lib.rod(self.p, colour, self.pt(a), self.pt(b), width * sum(self.scale) / 3)
 
     def chain(self, colour, points, width):
         """A pipe or hose through several points."""
@@ -101,8 +104,9 @@ def _inline_four(m):
         m.chain(CASTING, [(-0.12, y, 0.335), (-0.17, y, 0.39), (-0.22, y, 0.38)], 0.04)
         m.chain(EXHAUST, [(0.12, y, 0.33), (0.19, y, 0.30), (0.20, 0.10, 0.20)], 0.038)
     m.rod(EXHAUST, (0.20, 0.10, 0.22), (0.20, 0.10, 0.12), 0.06)
-    m.box(FILTER, (-0.20, -0.17, 0.455), (0.16, 0.14, 0.07))
-    m.chain(LEAD, [(-0.21, -0.12, 0.45), (-0.23, -0.04, 0.40)], 0.05)
+    m.cyl(FILTER, (-0.05, -0.11, 0.472), 0.125, 0.065, n=10)
+    m.cyl(HEAD, (-0.05, -0.11, 0.512), 0.13, 0.018, n=10)
+    m.chain(LEAD, [(-0.14, -0.08, 0.45), (-0.23, -0.02, 0.40)], 0.05)
     _belt_drive(m, -0.245, [(0.0, 0.12, 0.07), (0.02, 0.31, 0.052), (-0.19, 0.29, 0.04)])
     _alternator(m, -0.19, -0.176, 0.29, -0.13)
 
@@ -206,14 +210,14 @@ def _electric(m):
 _BUILDERS = {INLINE_FOUR: _inline_four, "v8": _v8, DIESEL: _diesel, "twin": _twin, ELECTRIC: _electric}
 
 
-def place(p, kind, at, turn=False):
-    """Build one engine of the given kind with its mounts at `at`."""
-    _BUILDERS[kind](Mount(p, at, turn))
+def place(p, kind, at, turn=False, scale=(1.0, 1.0, 1.0)):
+    """Build one engine of the given kind with its mounts at `at`, stretched by `scale` along its own x, y and z."""
+    _BUILDERS[kind](Mount(p, at, turn, scale))
 
 
-def outlet(kind, at, turn=False):
+def outlet(kind, at, turn=False, scale=(1.0, 1.0, 1.0)):
     """Where the exhaust pipe of an engine placed at `at` begins."""
-    return Mount(None, at, turn).pt(OUTLETS[kind])
+    return Mount(None, at, turn, scale).pt(OUTLETS[kind])
 
 
 def radiator(p, at, width, height):

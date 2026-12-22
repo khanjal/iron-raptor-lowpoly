@@ -9,8 +9,8 @@ import math
 
 import engines
 import props_lib
-from fresh_vehicles import (AMBER, BLK, BLUE, CABIN, CABIN_TAG, CARGO, CARGO_1, CEILING, CUSHION, DARK, DOOR_R, ENGINE, FACTS, FLOOR, FRONT_DOOR, GAP,
-                            GLASS, HINGE, LAMP, LID_R, RED, TRIM, TYRE, V, WHITE, _hood_cowl, _rod, arch_lip, bench_seat, bucket_seat, bumper,
+from fresh_vehicles import (AMBER, BLK, CABIN, CABIN_TAG, CARGO, CARGO_1, CEILING, CUSHION, DARK, DOOR_R, ENGINE, FACTS, FLOOR, FRONT_DOOR, GAP,
+                            HINGE, LAMP, LID_R, RED, TRIM, WHITE, FOUR_SIZE, V8_SIZE, _hood_cowl, _rod, _roof_rails, bay_fittings, hinge_arm, hinge_bracket, under_frame, arch_lip, bench_seat, bucket_seat, bumper,
                             crease, dashboard, disc, door, engine_bay, exhaust_run, grille, hexa, hinge, interp, mark, pane, pedals, plate, prism, seat_mark,
                             shoulder, side_body, slope, span, steering_wheel, tag, wheel, wheel_liner)
 import common
@@ -130,8 +130,13 @@ class Sedan:
     def hood(self):
         p, belt, body = self.p, self.belt, self.body
         pivot = (0, -0.975, interp(belt, -0.975) - LID_R)
+        for side in (-1, 1):
+            hinge_bracket(p, side * 0.6326, side * 0.665, pivot)
         with p.part("Hood", pivot=pivot, kind=HINGE, axis="x", limit=-60.0):
-            hinge(p, "Hood", "x", pivot, LID_R, 1.30, (-0.45, 0.45), body)
+            hinge(p, "Hood", "x", pivot, LID_R, 1.24, (-0.45, 0.45), body)
+            under_frame(p, 0.59, belt[:2] + [(-0.975, interp(belt, -0.975))], 0.016, ends=(0.09, 0.19))
+            for side in (-1, 1):
+                hinge_arm(p, side * 0.632, pivot, -1.13, interp(belt, -1.13) - 0.035)
             for ya, yb in ((-2.40, -2.05), (-2.05, -0.975)):
                 self.hood_leaf((ya, interp(belt, ya)), (yb, interp(belt, yb)), 0.022 if yb < -1.5 else 0.0)
 
@@ -153,20 +158,21 @@ class Sedan:
         span(p, BLK, -0.80, 0.80, -2.38, -2.33, 0.28, 0.42)
 
     # ---- engine bay ----------------------------------------------------------------------------------------------------------
+    engine_kind, engine_size, engine_turn, engine_at = "inline_four", FOUR_SIZE, True, (0.0, -1.55, 0.225)
+
     def engine(self):
         p, belt = self.p, self.belt
         engine_bay(p, self.body, 0.645, -2.33, -1.135, 0.22, belt)
-        span(p, DARK, -0.66, 0.66, -1.115, -0.955, 0.905, 0.93)
-        at = (0.02, -1.52, 0.27)
+        span(p, DARK, -0.66, 0.66, -1.115, -0.955, 0.865, 0.89)
+        kind, size, turn, at = self.engine_kind, self.engine_size, self.engine_turn, self.engine_at
         with tag(p, ENGINE):
-            engines.place(p, "inline_four", at, turn=True)
-            engines.radiator(p, (0, -2.19, 0.218), 0.80, 0.48)
-            engines.battery(p, (-0.50, -1.95, 0.45))
-            span(p, DARK, -0.644, -0.37, -2.08, -1.82, 0.42, 0.452)
-            engines.hose(p, [(0.22, -2.17, 0.66), (0.30, -1.90, 0.66), (0.28, -1.66, 0.60)])
-            span(p, BLUE, 0.45, 0.646, -1.30, -1.15, 0.55, 0.72)
-            p.cyl(LAMP, (0.535, -1.23, 0.735), 0.03, 0.03, n=8)
-        exhaust_run(p, engines.outlet("inline_four", at, turn=True), 0.16, 2.34, 0.33, lift=(1.0, 0.31))
+            engines.place(p, kind, at, turn=turn, scale=size)
+            engines.radiator(p, (0, -2.19, 0.218), 0.92, 0.56)
+            engines.battery(p, (-0.50, -2.0, 0.56))
+            span(p, DARK, -0.644, -0.37, -2.13, -1.87, 0.53, 0.562)
+            engines.hose(p, [(0.22, -2.17, 0.76), (0.28, -1.95, 0.80), (0.20, -1.70, 0.74)], 0.07)
+            bay_fittings(p, 0.645, -2.15, -1.135, 0.22, interp(belt, -1.5))
+        exhaust_run(p, engines.outlet(kind, at, turn=turn, scale=size), 0.16, 2.34, 0.33, lift=(1.0, 0.31))
 
     # ---- cabin -------------------------------------------------------------------------------------------------------------
     def screen(self):
@@ -177,16 +183,16 @@ class Sedan:
         span(p, FLOOR, -hw + 0.075, hw - 0.075, -1.135, 1.17, FLOOR_Z - 0.02, FLOOR_Z)
         front, rear = self.front_hip, self.rear_hip
         with tag(p, CABIN_TAG):
-            dashboard(p, hw - 0.095, -0.95, -0.78, HIP, FRONT_X, self.screen())
-            steering_wheel(p, (-FRONT_X, -0.57, HIP + 0.31), 0.165, (-FRONT_X, -0.76, HIP + 0.21))
-            pedals(p, -FRONT_X, -1.13, FLOOR_Z)
+            dashboard(p, hw - 0.095, -0.95, -0.78, HIP, -FRONT_X, self.screen())
+            steering_wheel(p, (FRONT_X, -0.57, HIP + 0.31), 0.165, (FRONT_X, -0.76, HIP + 0.21))
+            pedals(p, FRONT_X, -1.13, FLOOR_Z)
             for s in (-1, 1):
                 bucket_seat(p, (s * FRONT_X, front, HIP), FLOOR_Z, 0.42, 0.70)
-            seats = [(k * REAR_X, rear, HIP) for k in (-1, 0, 1)]
+            seats = [(k * REAR_X, rear, HIP) for k in (1, 0, -1)]
             bench_seat(p, seats, FLOOR_Z, 0.42, 0.0, 0.74, base_from=-0.19)
             span(p, CABIN, -0.055, 0.055, -0.62, 0.02, FLOOR_Z - 0.002, HIP - 0.09)
             _rod(p, BLK, (0, -0.44, HIP - 0.10), (0, -0.48, HIP + 0.02), 0.03)
-        for n, hip in enumerate([(-FRONT_X, front, HIP), (FRONT_X, front, HIP)] + seats, 1):
+        for n, hip in enumerate([(FRONT_X, front, HIP), (-FRONT_X, front, HIP)] + seats, 1):
             seat_mark(p, n, hip)
 
     # ---- tail --------------------------------------------------------------------------------------------------------------
@@ -201,8 +207,13 @@ class Sedan:
                 slope(p, body, s * 0.80, s * (hw - 0.035), (ya, interp(belt, ya) - 0.002), (yb, interp(belt, yb) - 0.002), 0.035)
         z = interp(belt, 1.53) - LID_R
         span(p, body, -0.81, 0.81, 1.53 - LID_R - GAP - 0.028, 1.53 - LID_R - GAP, z - 0.022, z + 0.008)
+        for s in (-1, 1):
+            hinge_bracket(p, s * 0.7606, s * 0.80, (0, 1.53, z))
         with p.part("Trunk", pivot=(0, 1.53, z), kind=HINGE, axis="x", limit=60.0):
-            hinge(p, "Trunk", "x", (0, 1.53, z), LID_R, 1.58, (-0.55, 0.55), body)
+            hinge(p, "Trunk", "x", (0, 1.53, z), LID_R, 1.48, (-0.55, 0.55), body)
+            under_frame(p, 0.71, [(1.53, interp(belt, 1.53)), (2.25, interp(belt, 2.25)), (2.39, interp(belt, 2.39))], 0.02)
+            for s in (-1, 1):
+                hinge_arm(p, s * 0.76, (0, 1.53, z), 1.82, interp(belt, 1.82) - 0.045)
             for ya, yb in ((1.53, 2.25), (2.25, 2.405)):
                 slope(p, body, -0.792, 0.792, (ya, interp(belt, ya)), (yb, interp(belt, yb)), 0.028)
             span(p, body, -0.76, 0.76, 2.372, 2.40, 0.745, 0.905)
@@ -234,6 +245,7 @@ class Sedan:
             hexa(p, roof, [(-x0, -0.53, top), (x0, -0.53, top), (x0, 1.19, top), (-x0, 1.19, top)],
                  [(-x1, -0.44, self.roof_top), (x1, -0.44, self.roof_top), (x1, 1.10, self.roof_top), (-x1, 1.10, self.roof_top)])
         span(p, BLK, -0.14, 0.14, -0.48, -0.44, top - 0.06, top - 0.001)
+        _roof_rails(p, roof, x0, -0.53, 1.19, top)
 
     def fittings(self):
         """Whatever the variant adds."""
@@ -293,9 +305,9 @@ class Taxi(Sedan):
              [(-0.27, 0.20, top + 0.20), (0.27, 0.20, top + 0.20), (0.27, 0.36, top + 0.20), (-0.27, 0.36, top + 0.20)])
         span(p, BLK, -0.29, 0.29, 0.135, 0.425, top + 0.06, top + 0.085)
         span(p, BLK, -0.28, 0.28, 0.19, 0.37, top + 0.198, top + 0.215)
-        span(p, BLK, -0.09, 0.09, -0.795, -0.70, 0.86, 0.95)
-        span(p, AMBER, -0.06, 0.06, -0.702, -0.694, 0.89, 0.93)
-        span(p, WHITE, 0.03, 0.06, -0.73, -0.70, 0.948, 0.962)
+        span(p, BLK, -0.06, 0.12, -0.795, -0.70, 0.86, 0.95)
+        span(p, AMBER, -0.03, 0.09, -0.702, -0.694, 0.89, 0.93)
+        span(p, WHITE, -0.03, 0.0, -0.73, -0.70, 0.948, 0.962)
 
 
 class Police(Sedan):
@@ -304,11 +316,12 @@ class Police(Sedan):
     door_colour = WHITE
     roof_colour = WHITE
     hw = 0.925
-    ceiling = 1.555
-    roof_top = 1.585
+    ceiling = 1.585
+    roof_top = 1.61
     front_hip, rear_hip = -0.20, 0.77
     wheel_r, wheel_w = 0.345, 0.28
     hub = DARK
+    engine_kind, engine_size, engine_turn, engine_at = "v8", V8_SIZE, False, (0.0, -1.55, 0.17)
     shoulder_line = False
     belt = [(-2.40, 0.87), (-2.05, 0.94), (-0.95, 0.99), (1.53, 0.99), (2.25, 0.99), (2.40, 0.93)]
 
@@ -376,9 +389,9 @@ class Police(Sedan):
 
     def spotlight(self):
         p = self.p
-        _rod(p, DARK, (-0.84, -0.985, 0.97), (-0.95, -1.0, 1.10), 0.03)
-        p.cyl(TRIM, (-0.97, -1.0, 1.12), 0.07, 0.11, n=10, axis="y")
-        disc(p, WHITE, "y", (-0.97, -1.062, 1.12), 0.055, 10, -1)
+        _rod(p, DARK, (0.84, -0.985, 0.97), (0.95, -1.0, 1.10), 0.03)
+        p.cyl(TRIM, (0.97, -1.0, 1.12), 0.07, 0.11, n=10, axis="y")
+        disc(p, WHITE, "y", (0.97, -1.062, 1.12), 0.055, 10, -1)
 
     def partition(self):
         """A cage behind the front seats, above the rear passengers' knees: a panel from pillar to pillar, a top rail and bars with see-through."""
@@ -393,10 +406,10 @@ class Police(Sedan):
     def radio(self):
         p = self.p
         span(p, DARK, -0.12, 0.12, -0.80, -0.70, 0.60, 0.72)
-        for x in (-0.07, 0.0):
+        for x in (0.07, 0.0):
             disc(p, TRIM, "y", (x, -0.696, 0.66), 0.018, 6, 1)
-        span(p, AMBER, 0.03, 0.10, -0.702, -0.694, 0.64, 0.685)
-        span(p, BLK, 0.13, 0.17, -0.77, -0.71, 0.62, 0.70)
+        span(p, AMBER, -0.10, -0.03, -0.702, -0.694, 0.64, 0.685)
+        span(p, BLK, -0.17, -0.13, -0.77, -0.71, 0.62, 0.70)
         _rod(p, DARK, (0, -0.55, HIP - 0.10), (0, -0.50, 0.73), 0.035)
         span(p, BLK, -0.13, 0.13, -0.50, -0.47, 0.72, 0.89)
         span(p, "screen", -0.11, 0.11, -0.471, -0.466, 0.74, 0.87)

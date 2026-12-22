@@ -18,6 +18,7 @@ sys.path.insert(0, str(_HERE))
 
 import bpy  # noqa: E402  (bpy before mathutils)
 from mathutils import Vector as V  # noqa: E402
+from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import common  # noqa: E402
 import engines  # noqa: E402
@@ -278,7 +279,8 @@ def steering_wheel(p, centre, radius, column_to):
 
 
 def pedals(p, x, y_wall, z_floor):
-    for dx, w in ((-0.09, 0.07), (0.03, 0.06), (0.11, 0.05)):
+    """Clutch, brake and accelerator of a left-hand-drive car: the driver's left is +X, so the accelerator is the one at -X."""
+    for dx, w in ((0.09, 0.07), (-0.03, 0.06), (-0.11, 0.05)):
         _rod(p, DARK, (x + dx, y_wall, z_floor + 0.16), (x + dx, y_wall + 0.03, z_floor + 0.07), 0.02)
         p.box(BLK, (x + dx, y_wall + 0.035, z_floor + 0.07), (w, 0.025, 0.09), rot=(-25, 0, 0))
 
@@ -448,10 +450,122 @@ def engine_bay(p, colour, wall_x, y_front, y_fire, z_floor, belt):
         prism(p, DARK, wall, s * wall_x, s * (wall_x + 0.02))
         span(p, colour, s * (wall_x - 0.05), s * (wall_x + 0.001), y_front + 0.3, y_fire - 0.1, z_top - 0.2, z_top - 0.17)
     span(p, DARK, -wall_x - 0.01, wall_x + 0.01, y_front, y_fire, z_floor - 0.02, z_floor)
-    span(p, DARK, -wall_x - 0.015, wall_x + 0.015, y_fire, y_fire + 0.025, z_floor - 0.01, z_top - 0.03)
+    span(p, DARK, -wall_x - 0.015, wall_x + 0.015, y_fire, y_fire + 0.025, z_floor - 0.01, z_top - 0.1)
     for s in (-1, 1):
         p.cyl(colour, (s * 0.33, y_fire - 0.04, z_top - 0.14), 0.075, 0.09, n=8, axis="y")
     span(p, TRIM, -0.14, 0.02, y_fire - 0.07, y_fire + 0.002, z_top - 0.2, z_top - 0.1)
+
+
+V8_SIZE = (1.10, 1.00, 1.32)        # engines.py's V8 stretched to 75 x 65 x 70 cm
+FOUR_SIZE = (0.98, 1.11, 1.25)      # its inline four, mounted across, to 60 x 55 x 65 cm
+
+
+def bay_fittings(p, wall_x, y_front, y_fire, z_floor, z_hood):
+    """What stands round an engine: the two suspension towers, a fuse box, a washer bottle, a coolant tank, the air duct."""
+    y_tower = (y_front + y_fire) / 2 + 0.05
+    for s in (-1, 1):
+        p.cyl(DARK, (s * (wall_x - 0.09), y_tower, (z_floor + z_hood - 0.14) / 2), 0.09, z_hood - 0.14 - z_floor, n=8)
+        p.cyl(TRIM, (s * (wall_x - 0.09), y_tower, z_hood - 0.135), 0.05, 0.02, n=6)
+    span(p, BLK, wall_x - 0.20, wall_x + 0.001, y_fire - 0.28, y_fire - 0.08, z_hood - 0.24, z_hood - 0.13)
+    span(p, "label_white", -wall_x - 0.001, -wall_x + 0.16, y_fire - 0.24, y_fire - 0.08, z_hood - 0.30, z_hood - 0.14)
+    p.cyl(LAMP, (-wall_x + 0.08, y_fire - 0.16, z_hood - 0.125), 0.028, 0.03, n=6)
+    _rod(p, BLK, (-0.12, y_front + 0.62, z_hood - 0.11), (-wall_x + 0.02, y_front + 0.50, z_hood - 0.18), 0.09)
+
+
+def under_frame(p, half_w, line, depth=0.012, ends=(0.09, 0.06)):
+    """The inner frame under a hood or boot lid: rails along both sides and across the ends and middle, below the (y, z) points of its top."""
+    y0, y1 = line[0][0] + ends[0], line[-1][0] - ends[1]
+    for s in (-1, 1):
+        ys = stations(line, y0, y1)
+        for ya, yb in zip(ys, ys[1:]):
+            slope(p, DARK, s * (half_w - 0.05), s * half_w, (ya, interp(line, ya) - depth), (yb, interp(line, yb) - depth), 0.028)
+    for y in (y0, (y0 + y1) / 2, y1 - 0.05):
+        slope(p, DARK, -half_w + 0.04, half_w - 0.04, (y, interp(line, y) - depth), (y + 0.05, interp(line, y + 0.05) - depth), 0.028)
+
+
+def hinge_arm(p, x, pivot, reach, z_reach):
+    """The moving arm of a lid's hinge, beside the pivot: down and along to a point under the lid. x is signed, its outer face."""
+    _, y, z = pivot
+    s = 1 if x > 0 else -1
+    a, b = (y + 0.015 * (1 if reach > y else -1), z - 0.02), (reach, z_reach)
+    prism(p, TRIM, [(y, z + 0.008), (a[0], a[1]), (b[0], b[1] - 0.02), (b[0], b[1])], x - s * 0.022, x)
+
+
+def hinge_bracket(p, x_in, x_out, pivot):
+    """The fixed half of that hinge, from 0.6 mm outside the arm (x_in) to the body (x_out), round the pivot."""
+    _, y, z = pivot
+    span(p, DARK, x_in, x_out, y - 0.02, y + 0.012, z - 0.075, z - 0.016)
+
+
+def cull_buried(p):
+    """Delete the faces of the body that lie wholly inside another closed part of it: nothing sees them, and they count against the budget."""
+    solids, faces = [], []
+    for bm in p.parts.values():
+        bm.normal_update()
+        for island in _islands(bm):
+            faces += [(bm, f) for f in island]
+            if all(len(e.link_faces) == 2 for f in island for e in f.edges):
+                solids.append(_solid(island))
+    dead = [(bm, f) for bm, f in faces if all(_inside(q, f, solids) for q in _samples(f))]
+    for bm, f in dead:
+        bm.faces.remove(f)
+
+
+def _islands(bm):
+    seen = set()
+    for first in bm.faces:
+        if first in seen:
+            continue
+        island, todo = [first], [first]
+        seen.add(first)
+        while todo:
+            for e in todo.pop().edges:
+                for f in e.link_faces:
+                    if f not in seen:
+                        seen.add(f)
+                        island.append(f)
+                        todo.append(f)
+        yield island
+
+
+def _solid(island):
+    """(low corner, high corner, tree, faces) of a closed island."""
+    verts = list({v for f in island for v in f.verts})
+    index = {v: i for i, v in enumerate(verts)}
+    lo = [min(v.co[i] for v in verts) for i in range(3)]
+    hi = [max(v.co[i] for v in verts) for i in range(3)]
+    return lo, hi, BVHTree.FromPolygons([v.co.copy() for v in verts], [[index[v] for v in f.verts] for f in island]), set(island)
+
+
+def _samples(face):
+    """Points just in front of a face: its middle, its corners and edge middles drawn a little inwards."""
+    c, out = face.calc_center_median(), face.normal * 4e-4
+    pts = [v.co.copy() for v in face.verts]
+    mids = [(a + b) / 2 for a, b in zip(pts, pts[1:] + pts[:1])]
+    return [c + out] + [q.lerp(c, 0.04) + out for q in pts + mids]
+
+
+def _inside(q, face, solids):
+    way = V((0.5341, 0.6173, 0.5773))
+    for lo, hi, tree, own in solids:
+        if face in own or any(q[i] < lo[i] - 1e-6 or q[i] > hi[i] + 1e-6 for i in range(3)):
+            continue
+        crossed, at = 0, q.copy()
+        while crossed < 20:
+            hit = tree.ray_cast(at, way)[0]
+            if hit is None:
+                break
+            crossed, at = crossed + 1, hit + way * 1e-5
+        if crossed % 2:
+            return True
+    return False
+
+
+def _roof_rails(p, body, half_w, y_front, y_rear, top):
+    """The header over the windscreen and the rails over the doors, under the roof panel: no slit of daylight at the corners."""
+    span(p, body, -half_w, half_w, y_front, y_front + 0.06, top - 0.021, top + 0.001)
+    for s in (-1, 1):
+        span(p, body, s * (half_w - 0.085), s * half_w, y_front + 0.055, y_rear, top - 0.021, top + 0.001)
 
 
 def _hood_cowl(p, colour, y_hinge, z_top, half_w):
@@ -694,12 +808,12 @@ def _ambulance_cab(p, body, floor, hip_z):
         span(p, CABIN, s * 0.74, s * 0.90, -1.975, -1.33, floor - 0.002, 0.87)
     y_seat, x = -1.33, 0.46
     with tag(p, CABIN_TAG):
-        dashboard(p, 0.893, -1.978, -1.842, hip_z, x, AMBULANCE_SCREEN)
-        steering_wheel(p, (-x, -1.72, hip_z + 0.35), 0.18, (-x, -1.83, hip_z + 0.25))
-        pedals(p, -x, -1.975, floor)
+        dashboard(p, 0.893, -1.978, -1.842, hip_z, -x, AMBULANCE_SCREEN)
+        steering_wheel(p, (x, -1.72, hip_z + 0.35), 0.18, (x, -1.83, hip_z + 0.25))
+        pedals(p, x, -1.975, floor)
         for s in (-1, 1):
             bucket_seat(p, (s * x, y_seat, hip_z), floor, 0.58, 0.95, width=0.56)
-    for n, s in ((1, -1), (2, 1)):
+    for n, s in ((1, 1), (2, -1)):
         seat_mark(p, n, (s * x, y_seat, hip_z))
     pane(p, 0.90, 0.86, *AMBULANCE_SCREEN, -1)
     with tag(p, "roof"):
