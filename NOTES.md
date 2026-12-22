@@ -393,3 +393,6 @@ All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the
 - The toolbox has a five-knuckle piano hinge (0.21 mm from lid to hinge at its widest over the swing; a hairline can show under magnification). The golf club has a Head option (driver, iron); `make_manifest.py` allows option meshes without a moving part. The bat's wooden look stays a paint preset.
 - The work light now tilts upwards (limit -35) and the bench vise travels 40 mm, so neither runs into itself. Wheels, drums and reels meet their axles only.
 - Not done: nothing was tried in a game engine; the old batch briefs in `docs/assets/briefs/` were not rewritten; `.claude/skills/blender-assets` still names `sports.py`.
+
+## Report links in the viewer (2026-12-21, branch `site/report-links`)
+Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). Colours and options are not in the page's address today, so a report carries only the id; an address that gains them is sent in full. Not checked: the forms as GitHub fills them (nothing was opened or submitted).

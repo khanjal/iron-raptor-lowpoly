@@ -269,6 +269,36 @@ function writeUrlState() {
   if (state.features.size) p.set('f', [...state.features].join(','));
   const qs = p.toString();
   history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  updateReportLinks();
+}
+
+// ---- reporting --------------------------------------------------------------------------------------------------------------------------
+// Links to the issue forms in .github/ISSUE_TEMPLATE. GitHub fills a form's text fields from the query by field id (tests/test_site_report_links.py).
+// Only the model and the page's address go in: nothing about the person's browser or device.
+const NEW_ISSUE = 'https://github.com/khanjal/iron-raptor-lowpoly/issues/new';
+const FILTER_KEYS = ['q', 'cat', 'tags', 'f'];
+
+function issueUrl(template, fields) {
+  const url = new URL(NEW_ISSUE);
+  url.search = new URLSearchParams({ template, ...fields }).toString();
+  return url.href;
+}
+
+// The id alone, unless the address says more about what is on screen than the model and the filters (chosen options or colours).
+function reportedModel(a) {
+  const extra = new URL(location.href).searchParams;
+  for (const key of FILTER_KEYS) extra.delete(key);
+  const plain = !extra.toString() && decodeURIComponent(location.hash.slice(1)) === a.id;
+  return plain ? a.id : `${a.id} ${location.href}`;
+}
+
+function updateReportLinks() {
+  $('site-report').href = issueUrl('site_problem.yml', { url: location.href });
+  const a = state.byId.get(state.current);
+  if (!a) return;
+  const title = `${a.name}: `, model = reportedModel(a), what = `For ${a.name} (${a.id}): `;
+  $('v-report').href = issueUrl('model_problem.yml', { title, model });
+  $('v-suggest').href = issueUrl('model_request.yml', { title, what });
 }
 
 // ---- viewer -----------------------------------------------------------------------------------------------------------------------------
@@ -298,6 +328,7 @@ function setMax(on) {
 function closeViewer(updateHash = true) {
   if (updateHash && location.hash) history.pushState(null, '', location.pathname + location.search);
   state.current = null;
+  updateReportLinks();
   $('viewer').hidden = true;
   $('layout').classList.remove('has-viewer');
   document.body.style.overflow = '';
@@ -371,6 +402,7 @@ function fillDetails(a) {
   $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? 'moving parts: ' + Object.keys(a.parts).join(', ') : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
   $('v-download').href = a.glb;
   $('v-download').setAttribute('download', a.id + '.glb');
+  updateReportLinks();
   const tags = $('v-tags');
   tags.replaceChildren(...a.tags.map((t) => el('button', { class: 'chip small-chip', type: 'button', onclick: () => { state.tags.add(t); writeUrlState(); render(); $('filters').classList.add('open'); closeViewer(); } }, t)));
   const vs = a.variants.map((id) => state.byId.get(id)).filter(Boolean);
@@ -511,6 +543,8 @@ $('play').addEventListener('click', () => {
   v.setPlaying(!v.playing);
   $('play').textContent = v.playing ? 'Pause' : 'Play';
 });
+// Read the address again as a link is about to be used, however it was changed.
+for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus']) $(id).addEventListener(type, updateReportLinks);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) { if (state.max) setMax(false); else closeViewer(); } });
 
 try { state.max = localStorage.getItem('lowpoly-max') === '1'; } catch (e) { /* no storage: not maximised */ }

@@ -12,6 +12,8 @@ Thank you for looking. There are three ways to help; reporting a problem and sug
 | **Problem with the asset browser** | the website does not load or a control misbehaves |
 | **Suggest a model or an improvement** | you want a new model, a variant, a category or tag, or a browser feature |
 
+On the [asset browser](https://khanjal.github.io/iron-raptor-lowpoly/), **Report a problem** and **Suggest an improvement** under a model's *Download GLB* button open the form with the model already filled in, and **Problem with this site** in the footer does the same with the page's address. A free GitHub account is needed.
+
 Tips for a report that gets fixed quickly:
 
 - Search the [asset browser](https://khanjal.github.io/iron-raptor-lowpoly/) and the open issues first.
