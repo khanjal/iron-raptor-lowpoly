@@ -1,0 +1,152 @@
+"""The alien races: three of each, rigged with their clips and within budget, told apart by their black shapes, nothing loose or under the floor,
+planted feet moving back at one speed, and the Signal Intelligences' rings clear of each other."""
+import json
+import unittest
+from itertools import combinations
+from pathlib import Path
+
+from tests import glbrig
+
+MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
+MANIFEST = MODELS.parent / "manifest.json"
+RACES = ("energy-being", "insectoid", "crawler", "synthetic-biologic", "signal-intelligence", "watcher", "phase-entity")
+WALKERS = ("insectoid", "crawler", "synthetic-biologic", "watcher")          # the rest hover
+TRIANGLES = (1500, 3700)
+FLOOR = 0.015                    # metres a claw or toe may dip below the floor in a clip
+SAMPLES = 3                      # poses of each clip looked at for parts coming apart
+KEY_STEP = 4                     # every how many keys of a clip are looked at (the files have 60 a second)
+CELLS = 32                       # the grid a silhouette is drawn on
+ALIKE = 0.7                      # two silhouettes may not overlap more than this from both the front and the side
+OLD_BONES = {"Root", "Hips", "Spine", "Head", "Abdomen"} | {f"{n}_{s}" for n in ("UpperArm", "Fore", "Arm2", "Thigh", "Shin", "Foot") for s in "LR"}
+
+
+def group():
+    assets = json.loads(MANIFEST.read_text(encoding="utf-8"))["assets"]
+    return [a for a in assets if a["id"].startswith("GA_")]
+
+
+def race(asset):
+    return asset["type"].rsplit("/", 1)[1]
+
+
+def silhouette(posed, axis):
+    """The cells a model covers seen along glTF `axis` (2: from the front, 0: from the side), scaled to fit and centred."""
+    flat = 2 - axis
+    lo = [min(box[0][k] for box in posed.boxes) for k in (flat, 1)]
+    hi = [max(box[1][k] for box in posed.boxes) for k in (flat, 1)]
+    scale = (CELLS - 1) / max(hi[0] - lo[0], hi[1] - lo[1])
+    shift = [(CELLS - 1 - (hi[k] - lo[k]) * scale) / 2 for k in (0, 1)]
+    cells = set()
+    for i, part in enumerate(posed.parts):
+        for f in range(len(part.faces)):
+            tri = [((p[flat] - lo[0]) * scale + shift[0], (p[1] - lo[1]) * scale + shift[1]) for p in posed.triangle(i, f)]
+            cells.update(covered(tri))
+    return cells
+
+
+def covered(tri):
+    """The grid points inside a triangle of grid coordinates, and the ones its corners fall on."""
+    (ax, ay), (bx, by), (cx, cy) = tri
+    out = {(round(x), round(y)) for x, y in tri}
+    area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+    if abs(area) < 1e-9:
+        return out
+    for x in range(int(min(ax, bx, cx)), int(max(ax, bx, cx)) + 2):
+        for y in range(int(min(ay, by, cy)), int(max(ay, by, cy)) + 2):
+            u = ((x - ax) * (cy - ay) - (y - ay) * (cx - ax)) / area
+            v = ((bx - ax) * (y - ay) - (by - ay) * (x - ax)) / area
+            if u >= 0 and v >= 0 and u + v <= 1:
+                out.add((x, y))
+    return out
+
+
+def planted_steps(model, feet, clip):
+    """(forward, sideways) movement of each foot between two keys on which it stands at its resting height."""
+    at_rest = model.pose()
+    posed = [model.pose(clip, k) for k in range(model.keys(clip))]
+    steps = []
+    for foot in feet:
+        points = [p for part in model.parts if part.bone == foot for p in part.points]
+        rest = min(glbrig.apply(at_rest[foot], p)[1] for p in points)
+        seen = []
+        for pose in posed:
+            moved = [glbrig.apply(pose[foot], p) for p in points]
+            down = abs(min(p[1] for p in moved) - rest) < 0.001
+            seen.append((down, [sum(p[i] for p in moved) / len(moved) for i in range(3)]))
+        steps += [(b[2] - a[2], abs(b[0] - a[0])) for (on_a, a), (on_b, b) in zip(seen, seen[1:]) if on_a and on_b]
+    return steps
+
+
+class Group(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.assets = group()
+        cls.models = {a["id"]: glbrig.Model(MODELS / f"{a['id']}.glb") for a in cls.assets}
+
+    def test_three_of_each_race(self):
+        self.assertEqual(sorted(race(a) for a in self.assets), sorted(RACES * 3))
+
+    def test_rigged_with_an_idle_and_two_ways_of_moving_within_budget(self):
+        for a in self.assets:
+            with self.subTest(a["id"]):
+                moving = {"Walk", "Run"} if race(a) in WALKERS else {"Hover", "Dash"}
+                self.assertTrue(a["rigged"])
+                self.assertLessEqual(moving | {"Idle"}, set(a["clips"]))
+                self.assertTrue(TRIANGLES[0] <= a["triangles"] <= TRIANGLES[1], a["triangles"])
+
+    def test_the_insectoid_keeps_the_first_ones_bones_and_clips(self):
+        self.assertLessEqual(OLD_BONES, set(self.models["GA_Insectoid_01"].names))
+        self.assertLessEqual({"Idle", "Walk", "Run", "Carry"}, set(self.models["GA_Insectoid_01"].clips))
+
+    def test_every_silhouette_is_its_own(self):
+        shapes = {name: [silhouette(glbrig.Posed(m, m.pose()), axis) for axis in (2, 0)] for name, m in self.models.items()}
+        for a, b in combinations(shapes, 2):
+            with self.subTest(a=a, b=b):
+                overlap = [len(x & y) / len(x | y) for x, y in zip(shapes[a], shapes[b])]
+                self.assertLess(min(overlap), ALIKE)
+
+    def test_no_part_of_a_walker_comes_loose(self):
+        for a in self.assets:
+            if race(a) not in WALKERS:
+                continue
+            model, seen = self.models[a["id"]], {}
+            poses = [(None, 0)] + [(c, k) for c in model.clips for k in range(0, model.keys(c), max(1, model.keys(c) // SAMPLES))]
+            for clip, key in poses:
+                with self.subTest(a["id"], clip=clip, key=key):
+                    posed = glbrig.Posed(model, model.pose(clip, key))
+                    self.assertEqual([(model.names[model.parts[i].bone], i) for i in glbrig.loose(posed, seen)], [])
+
+    def test_nothing_sinks_below_the_floor(self):
+        for name, model in self.models.items():
+            for clip in model.clips:
+                with self.subTest(name, clip=clip):
+                    self.assertGreater(min(model.lowest(model.pose(clip, k)) for k in range(0, model.keys(clip), KEY_STEP)), -FLOOR)
+
+    def test_planted_feet_move_back_at_one_speed_and_never_sideways(self):
+        for a in self.assets:
+            if race(a) not in WALKERS:
+                continue
+            model = self.models[a["id"]]
+            start = "Hand" if race(a) == "crawler" else "Foot_"
+            steps = planted_steps(model, [i for i, name in enumerate(model.names) if name.startswith(start)], "Walk")
+            with self.subTest(a["id"]):
+                forward = sorted(s[0] for s in steps)
+                middle, quarter = forward[len(forward) // 2], len(forward) // 4
+                self.assertLess(middle, 0.0)
+                self.assertLess(forward[-quarter] - forward[quarter], 0.3 * -middle)
+                self.assertLess(sorted(s[1] for s in steps)[len(steps) * 9 // 10], 0.004)
+
+    def test_signal_rings_never_touch_each_other(self):
+        for name, model in self.models.items():
+            rings = [i for i, p in enumerate(model.parts) if model.names[p.bone].startswith("Ring")]
+            pairs = [(i, j) for i, j in combinations(rings, 2) if model.parts[i].bone != model.parts[j].bone]
+            for clip in model.clips if pairs else ():
+                seen = {}
+                for key in range(0, model.keys(clip), KEY_STEP * 3):
+                    with self.subTest(name, clip=clip, key=key):
+                        posed = glbrig.Posed(model, model.pose(clip, key))
+                        self.assertEqual([(i, j) for i, j in pairs if posed.touch(i, j, seen)], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

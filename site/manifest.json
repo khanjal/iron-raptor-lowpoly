@@ -18745,9 +18745,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3472,
+   "triangles": 3516,
    "size": [
-    1.49,
+    1.433,
     0.702,
     3.885
    ],
@@ -19259,7 +19259,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3088,
+   "triangles": 3100,
    "size": [
     0.81,
     2.457,
@@ -19358,7 +19358,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3040,
+   "triangles": 3052,
    "size": [
     1.604,
     2.37,
@@ -19448,7 +19448,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3152,
+   "triangles": 3164,
    "size": [
     1.322,
     1.431,
@@ -20233,7 +20233,7 @@
    "triangles": 3228,
    "size": [
     1.907,
-    1.949,
+    1.944,
     1.152
    ],
    "glb": "models/GA_SyntheticBiologic_01.glb",
@@ -20325,8 +20325,8 @@
    "triangles": 3122,
    "size": [
     1.679,
-    2.232,
-    2.202
+    2.22,
+    2.142
    ],
    "glb": "models/GA_SyntheticBiologic_02.glb",
    "thumb": "thumbs/GA_SyntheticBiologic_02.png",
@@ -20417,7 +20417,7 @@
    "triangles": 3632,
    "size": [
     2.006,
-    2.167,
+    2.153,
     1.147
    ],
    "glb": "models/GA_SyntheticBiologic_03.glb",
