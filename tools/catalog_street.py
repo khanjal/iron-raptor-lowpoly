@@ -23,10 +23,11 @@ LIDS = "Lids"
 TAPE = "Tape"
 NEW_WOOD = "New wood"
 WOOD, STRINGERS = "Wood", "Stringers"
+DECK, PALLET_BOARDS, CRATE_SLATS, HAMPER_WOOD, RUST_PART = "Deck boards", "Pallet boards", "Slats", "Slats and lid", "Rust patches"
 NEW_STRINGERS, OLD_WOOD, OLD_STRINGERS = "New stringers", "Weathered wood", "Weathered stringers"
 NEW_BEAM, OLD_BEAM = "teddy", "dead_wood"
 # preset names and the swatches they stand for
-BLACK_NAME, BLUE_NAME, BROWN_NAME, GREEN_NAME, GREY_NAME, RED_NAME, WHITE_NAME = "Black", "Blue", "Brown", "Green", "Grey", "Red", "White"
+BLACK_NAME, BLUE_NAME, BROWN_NAME, GREEN_NAME, GREY_NAME, RED_NAME, WHITE_NAME = "Black", "Blue", "Brown", "Green", "Gray", "Red", "White"
 ORANGE_NAME, YELLOW_NAME, ORANGE = "Orange", "Yellow", "basket_orange"
 TAN_NAME = "Tan"
 LIME_NAME, HI_VIS, GALVANIZED = "Lime", "hi_vis", "Galvanized"
@@ -45,7 +46,7 @@ NOTICE_GROUP = "traffic-sign"
 POST = "Post"
 CAPS = "Caps"
 BANDS = "Bands"
-RED_LENS, AMBER_LENS, GREEN_LENS = "Red lens", "Amber lens", "Green lens"
+RED_LENS, AMBER_LENS, GREEN_LENS = "Top lens", "Middle lens", "Bottom lens"
 
 
 KRAFT, CRUST, FUR, IRON, TANK, SHOULDER = "Kraft", "crust", "fur_grey", "metal_dark", "Tank", "Shoulder"
@@ -303,20 +304,20 @@ PAINTS_STREET = {
     "GC_Drum_01": _paint(BLUE_NAME, {BODY: BLUE}, _bodies(*_DRUM_COLOURS)),
     "GC_Drum_Open_01": _paint(BLACK_NAME, {BODY: BLACK, "Ring": GALV},
                               _bodies((BLUE_NAME, BLUE), (RED_NAME, RED), (GREEN_NAME, GREEN), (GREY_NAME, GREY))),
-    "GC_Drum_Dented_01": _paint(BLUE_NAME, {BODY: BLUE, "Rust": "rust"}, _bodies(*_DRUM_COLOURS)),
+    "GC_Drum_Dented_01": _paint(BLUE_NAME, {BODY: BLUE, RUST_PART: "rust"}, _bodies(*_DRUM_COLOURS)),
     "GC_PropaneTank_01": _paint(WHITE_NAME, {BODY: WHITE}, _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN))),
     "GC_FuelCan_01": _paint("Gasoline", {BODY: RED, "Spout cap": YELLOW},
                             {"Diesel": {BODY: YELLOW, "Spout cap": BLACK}, "Kerosene": {BODY: BLUE}}),
     "GC_RainBarrel_01": _paint(GREEN_NAME, {BODY: ROOF}, _bodies((BROWN_NAME, BROWN), (BLACK_NAME, BLACK), ("Terracotta", "terracotta"),
                                                                      (GREY_NAME, GREY))),
-    "GC_Tote_01": _paint("Grey and blue", {BODY: TOTE, LIDS: BLUE},
+    "GC_Tote_01": _paint("Gray and blue", {BODY: TOTE, LIDS: BLUE},
                          {GREEN_NAME: {BODY: TOTE, LIDS: GREEN}, RED_NAME: {BODY: TOTE, LIDS: RED},
                           BLACK_NAME: {BODY: BLACK, LIDS: BLACK}}),
     "GC_Box_Small_01": _TAPED, "GC_Box_Medium_01": _TAPED, "GC_Box_Large_01": _TAPED,
     "GC_Box_Small_Open_01": _OPEN, "GC_Box_Medium_Open_01": _OPEN, "GC_Box_Large_Open_01": _OPEN,
     "GC_MilkCrate_01": _paint(RED_NAME, {BODY: RED}, _bodies(*_CRATE_COLOURS)),
-    "GC_Pallet_01": _paint(NEW_WOOD, {WOOD: NEW, STRINGERS: NEW_BEAM},
-                           {WEATHERED: {WOOD: OLD, STRINGERS: OLD_BEAM}, BLUE_NAME: {WOOD: BLUE, STRINGERS: BLUE}}),
+    "GC_Pallet_01": _paint(NEW_WOOD, {DECK: NEW, STRINGERS: NEW_BEAM},
+                           {WEATHERED: {DECK: OLD, STRINGERS: OLD_BEAM}, BLUE_NAME: {DECK: BLUE, STRINGERS: BLUE}}),
     "GC_PalletStack_01": _paint("Mixed", {NEW_WOOD: NEW, OLD_WOOD: OLD, NEW_STRINGERS: NEW_BEAM, OLD_STRINGERS: OLD_BEAM},
                                 {"All new": {OLD_WOOD: NEW, OLD_STRINGERS: NEW_BEAM}, "All weathered": {NEW_WOOD: OLD, NEW_STRINGERS: OLD_BEAM}}),
     "GC_Footlocker_01": _paint("Army green", {BODY: "fabric_green", "Metal trim": GALV},
@@ -327,13 +328,13 @@ PAINTS_STREET = {
                                  {GREEN_NAME: {BODY: GREEN, "Lid": GREEN}, "Black with yellow lid": {BODY: BLACK, "Lid": YELLOW},
                                   BROWN_NAME: {BODY: BROWN, "Lid": BROWN}}),
     "GC_ShippingContainer_01": _CONTAINER,
-    "GC_ShippingContainer_Rusty_01": _paint("Faded blue", {BODY: SOFT_BLUE, "Floor": DARK_WOOD, "Locking bars": GALV, "Rust": "rust"},
+    "GC_ShippingContainer_Rusty_01": _paint("Faded blue", {BODY: SOFT_BLUE, "Floor": DARK_WOOD, "Locking bars": GALV, RUST_PART: "rust"},
                                             _bodies(("Rust red", "barn_red"), (GREEN_NAME, GREEN), (GREY_NAME, GREY),
                                                     (ORANGE_NAME, ORANGE), (WHITE_NAME, WHITE))),
     "GC_Drum_Plastic_01": _paint(BLUE_NAME, {BODY: BLUE, "Bungs": WHITE},
                                  {WHITE_NAME: {BODY: WHITE, "Bungs": BLACK}, BLACK_NAME: {BODY: BLACK}, RED_NAME: {BODY: RED},
                                   GREEN_NAME: {BODY: GREEN}}),
-    "GC_DrumRack_01": _paint(BLUE_NAME, {"Drums": BLUE, "Rack": IRON, "Tap levers": RED},
+    "GC_DrumRack_01": _paint(BLUE_NAME, {"Drums": BLUE, "Rack": IRON, "Faucet levers": RED},
                              _bodies((BLACK_NAME, BLACK), (GREEN_NAME, GREEN), (GREY_NAME, GREY), ("Orange", ORANGE), part="Drums")),
     "GC_OilTank_01": _paint(GREY_NAME, {TANK: GREY, "Legs and pipes": IRON},
                             _bodies((BLACK_NAME, BLACK), (GREEN_NAME, GREEN), (RED_NAME, RED), (WHITE_NAME, WHITE), part=TANK)),
@@ -349,18 +350,18 @@ PAINTS_STREET = {
     "GC_Box_Crushed_01": _paint(KRAFT, {CARD: TAN, TAPE: CRUST},
                                 {WHITE_NAME: {CARD: WHITE, TAPE: FUR}, "Pale": {CARD: LINEN, TAPE: TAN}}),
     "GC_Parcel_01": _TAPED, "GC_BoxStack_01": _TAPED,
-    "GC_PalletLoad_01": _paint(KRAFT, {CARD: TAN, TAPE: CRUST, WOOD: NEW, STRINGERS: NEW_BEAM},
-                               {"White boxes": {CARD: WHITE, TAPE: FUR}, "Old pallet": {WOOD: OLD, STRINGERS: OLD_BEAM},
-                                "Blue pallet": {WOOD: BLUE, STRINGERS: BLUE}}),
-    "GC_ProduceCrate_01": _paint(NEW_WOOD, {WOOD: NEW},
-                                 _bodies((WEATHERED, OLD), (GREEN_NAME, GREEN), (RED_NAME, RED), (BLUE_NAME, BLUE), part=WOOD)),
+    "GC_PalletLoad_01": _paint(KRAFT, {CARD: TAN, TAPE: CRUST, PALLET_BOARDS: NEW, STRINGERS: NEW_BEAM},
+                               {"White boxes": {CARD: WHITE, TAPE: FUR}, "Old pallet": {PALLET_BOARDS: OLD, STRINGERS: OLD_BEAM},
+                                "Blue pallet": {PALLET_BOARDS: BLUE, STRINGERS: BLUE}}),
+    "GC_ProduceCrate_01": _paint(NEW_WOOD, {CRATE_SLATS: NEW},
+                                 _bodies((WEATHERED, OLD), (GREEN_NAME, GREEN), (RED_NAME, RED), (BLUE_NAME, BLUE), part=CRATE_SLATS)),
     "GC_StorageBox_01": _paint(BLUE_NAME, {"Lid": BLUE},
                                _bodies((RED_NAME, RED), (GREEN_NAME, GREEN), (BLACK_NAME, BLACK), (GREY_NAME, GREY), part="Lid")),
     "GC_LaundryCart_01": _paint("Natural canvas", {"Canvas": LINEN, FRAME: GALV},
                                 _bodies((BLUE_NAME, SOFT_BLUE), (GREEN_NAME, "fabric_green"), (RED_NAME, RED), (GREY_NAME, GREY), part="Canvas")),
-    "GC_Hamper_01": _paint("Natural wood", {WOOD: NEW, LINER: "paper"},
-                           {"Dark stain": {WOOD: DARK_WOOD}, WHITE_NAME: {WOOD: WHITE, LINER: SOFT_BLUE},
-                            WEATHERED: {WOOD: OLD, LINER: LINEN}}),
+    "GC_Hamper_01": _paint("Natural wood", {HAMPER_WOOD: NEW, LINER: "paper"},
+                           {"Dark stain": {HAMPER_WOOD: DARK_WOOD}, WHITE_NAME: {HAMPER_WOOD: WHITE, LINER: SOFT_BLUE},
+                            WEATHERED: {HAMPER_WOOD: OLD, LINER: LINEN}}),
     "GC_FirewoodBasket_01": _paint("Black iron", {CRADLE: IRON, KNOBS: "golden"},
                                    {BLACK_NAME: {CRADLE: BLACK}, "Copper": {KNOBS: AMBER_OFF}, GREY_NAME: {CRADLE: GREY, KNOBS: GREY}}),
     "GC_FlowerPots_01": _paint("Terracotta", {"Pots": "terracotta"},
