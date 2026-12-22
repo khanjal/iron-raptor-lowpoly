@@ -2582,6 +2582,25 @@
  "GL_ServicePole_01": {"$main": "Pole", "wood_dark": "Crossarm", "metal_galv": "Bracket and bands"},
  "GR_PlankBridge_01": {"$main": "Planks", "wood_dark": "Beams and sills", "wood_grey": "Weathered planks"},
  "GV_Van_Fbi_01": {"$main": "Body", "black": "Trim", "metal_dark": "Floor and engine", "metal_galv": "Bumpers", "office_dark": "Cabin"},
+ "SP_Earth_Day_01": {
+  "$main": "Coastal shallows", "book_blue": "Open sea",
+  "porcelain": "Clouds",
+  "grass": "Grasslands",
+  "pine": "Forests"
+ },
+ "SP_Earth_Night_01": {
+  "$main": "Sea",
+  "fabric_blue": "Clouds",
+  "roof_green": "Land",
+  "alien_dark": "Coasts and drylands", "grey_cat": "Ice"
+ },
+ "SP_Moon_01": {
+  "$main": "Dark seas",
+  "hair_grey": "Highlands",
+  "office_grey": "Crater rims",
+  "porcelain": "Tycho and its rays",
+  "rock": "Crater floors"
+ },
  "GV_Police_MIB_Sedan_01": {"$main": "Body", "metal_dark": "Floor and grille bars", "office_dark": "Cabin", "black": "Bumpers and trim", "shadow": "Seats"},
  "GV_Police_MIB_SUV_01": {"$main": "Body", "office_dark": "Cabin", "black": "Trim", "metal_dark": "Floor and engine", "shadow": "Seats"},
  "GV_Police_FBI_SUV_01": {"$main": "Body", "office_dark": "Cabin", "black": "Trim", "metal_dark": "Floor and engine", "shadow": "Seats"},

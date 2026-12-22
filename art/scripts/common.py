@@ -694,12 +694,12 @@ def _nested_parts_in_place():
         fbx_utils.ObjectWrapper.fbx_object_matrix = plain_matrix
 
 
-def export_fbx(coll, rel_path, rigged=False, sockets=True):
+def export_fbx(coll, rel_path, rigged=False, sockets=True, every_choice=False):
     """Export one collection as FBX for Unity: -Z forward, Y up, scale 1. rel_path is under the output folder (out_dir()).
 
     Static meshes get their transforms baked in. Rigged ones keep bake_space_transform off, because baking rotates armature bones; Unity applies the axis conversion on import (check Bake Axis Conversion there).
     Socket_Front and Socket_Back empties (add_sockets) travel with the model unless sockets=False.
-    Of an option group only the choice shown first is written; a part hung on another part keeps its place.
+    Of an option group only the choice shown first is written, unless every_choice; a part hung on another part keeps its place.
 
     Also the single place every build script calls when a model is finished, so the other formats hang off it: with "glb" in formats() a static model is also
     written as GLB (export_glb), and configure(only=...) skips the models that are not wanted. A rigged model's GLB is written by the caller, after its clips exist.
@@ -714,7 +714,7 @@ def export_fbx(coll, rel_path, rigged=False, sockets=True):
         return None
     out = out_dir() / rel_path
     out.parent.mkdir(parents=True, exist_ok=True)
-    with _shown_only(coll), _nested_parts_in_place():
+    with contextlib.nullcontext() if every_choice else _shown_only(coll), _nested_parts_in_place():
         _write_fbx(coll, out, rigged, sockets)
     return out
 
@@ -819,7 +819,11 @@ def option_groups(meshes):
     groups = {}
     for o in sorted((o for o in meshes if "option_group" in o), key=lambda o: o["option_order"]):
         g = groups.setdefault(o["option_group"], {"name": o["option_group"], "default": None, "none": None, "choices": []})
-        g["choices"].append({"name": o["option"], "node": plain(o.name)})
+        same = next((c for c in g["choices"] if c["name"] == o["option"]), None)
+        if same:
+            same.setdefault("with", []).append(plain(o.name))          # several meshes shown together (the Earth's storms)
+        else:
+            g["choices"].append({"name": o["option"], "node": plain(o.name)})
         if o["option_default"]:
             g["default"] = o["option"]
         if "option_none" in o:
@@ -849,7 +853,7 @@ def describe(coll):
             clips += [t.name for t in r.animation_data.nla_tracks]
     parts = {}
     for o in meshes:
-        if o.parent is not None and o.parent.type == "MESH" and "storey" not in o and "fit" not in o and "option_group" not in o:      # an option's mesh is a choice, not a part
+        if o.parent is not None and o.parent.type == "MESH" and "storey" not in o and "fit" not in o and ("option_group" not in o or "moving" in o):      # an option's mesh is a choice, not a part, unless it moves
             parts[plain(o.name)] = [round(v, 4) for v in o.location]
     info = {"triangles": tris, "bbox_min": [round(v, 4) for v in lo], "bbox_max": [round(v, 4) for v in hi], "rigged": bool(rigs), "clips": clips, "part_nodes": parts}
     if options:
