@@ -17080,6 +17080,104 @@
    },
    "slots": {}
   },
+  "GR_Fence_ChainLink_Gate_01": {
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.68,
+      -0.04,
+      0.92
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GR_Fence_Picket_Gate_01": {
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.495,
+      -0.058,
+      0.475
+     ],
+     "limit": -90,
+     "rest": 0.0,
+     "under": [
+      "Latch"
+     ]
+    },
+    "Latch": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.415,
+      -0.056,
+      0.7575
+     ],
+     "limit": -35,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GR_RailGate_01": {
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.2,
+      1.05
+     ],
+     "limit": -85,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GR_Road_Manhole_01": {
+   "parts": {
+    "Cover": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      1.35,
+      0.38,
+      0.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GR_Turnstile_01": {
+   "parts": {
+    "Rotor": {
+     "kind": "spin",
+     "axis": [
+      0.7071067690849304,
+      0.0,
+      -0.7071067690849304
+     ],
+     "pivot": [
+      0.1254,
+      0.0,
+      0.7246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GS_Skateboard_01": {
    "parts": {
     "WheelsFront": {

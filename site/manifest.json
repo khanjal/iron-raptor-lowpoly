@@ -8828,7 +8828,7 @@
   },
   {
    "id": "GC_RecyclingTub_01",
-   "name": "Kerbside recycling tub",
+   "name": "Curbside recycling tub",
    "type": "containers/bins/recycling",
    "tags": [
     "black",
@@ -11370,6 +11370,7 @@
     "fuel",
     "garage",
     "gas",
+    "gasoline",
     "jerry",
     "kerosene",
     "new",
@@ -11403,7 +11404,7 @@
    ],
    "paints": [
     {
-     "name": "Petrol",
+     "name": "Gasoline",
      "hex": "#B8443B",
      "swap": {}
     },
@@ -34143,6 +34144,64 @@
    ]
   },
   {
+   "id": "GR_Barricade_Wide_01",
+   "name": "Wide road barricade",
+   "type": "street/barriers/barricade",
+   "tags": [
+    "barricade",
+    "closed",
+    "new",
+    "orange",
+    "red",
+    "road",
+    "sandbag",
+    "stripes",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 996,
+   "size": [
+    1.83,
+    1.55,
+    0.75
+   ],
+   "glb": "models/GR_Barricade_Wide_01.glb",
+   "thumb": "thumbs/GR_Barricade_Wide_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "124": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_Bollard_01",
    "name": "Steel bollard",
    "type": "street/barriers/bollard",
@@ -34224,6 +34283,138 @@
    ]
   },
   {
+   "id": "GR_Bollard_Classic_01",
+   "name": "Classic iron bollard",
+   "type": "street/barriers/bollard",
+   "tags": [
+    "black",
+    "bollard",
+    "cast",
+    "green",
+    "grey",
+    "iron",
+    "new",
+    "post",
+    "red",
+    "ring",
+    "victorian"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1316,
+   "size": [
+    0.28,
+    1.0,
+    0.28
+   ],
+   "glb": "models/GR_Bollard_Classic_01.glb",
+   "thumb": "thumbs/GR_Bollard_Classic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "7": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "7": "#8A8D91"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Bollards_Chain_01",
+   "name": "Bollards with chain",
+   "type": "street/barriers/bollard",
+   "tags": [
+    "barrier",
+    "black",
+    "bollard",
+    "cast",
+    "chain",
+    "green",
+    "grey",
+    "iron",
+    "new",
+    "post",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4152,
+   "size": [
+    2.2,
+    1.0,
+    0.28
+   ],
+   "glb": "models/GR_Bollards_Chain_01.glb",
+   "thumb": "thumbs/GR_Bollards_Chain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "7": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "7": "#8A8D91"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_TrafficCone_01",
    "name": "Traffic cone",
    "type": "street/barriers/cone",
@@ -34276,6 +34467,261 @@
      "hex": "#E0B83A",
      "swap": {
       "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CrowdBarrier_01",
+   "name": "Crowd control barrier",
+   "type": "street/barriers/crowd",
+   "tags": [
+    "barrier",
+    "black",
+    "control",
+    "crowd",
+    "event",
+    "galvanized",
+    "new",
+    "queue",
+    "red",
+    "steel",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 928,
+   "size": [
+    2.288,
+    1.099,
+    0.6
+   ],
+   "glb": "models/GR_CrowdBarrier_01.glb",
+   "thumb": "thumbs/GR_CrowdBarrier_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "2": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "2": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Delineator_01",
+   "name": "Delineator post",
+   "type": "street/barriers/delineator",
+   "tags": [
+    "delineator",
+    "lane",
+    "lime",
+    "marker",
+    "new",
+    "orange",
+    "post",
+    "road",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.3,
+    1.069,
+    0.3
+   ],
+   "glb": "models/GR_Delineator_01.glb",
+   "thumb": "thumbs/GR_Delineator_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#D6E04A",
+     "swap": {
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficDrum_01",
+   "name": "Traffic drum",
+   "type": "street/barriers/drum",
+   "tags": [
+    "barrel",
+    "construction",
+    "drum",
+    "lime",
+    "new",
+    "orange",
+    "road",
+    "traffic",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 732,
+   "size": [
+    0.58,
+    0.952,
+    0.58
+   ],
+   "glb": "models/GR_TrafficDrum_01.glb",
+   "thumb": "thumbs/GR_TrafficDrum_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#D6E04A",
+     "swap": {
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_GuardRail_01",
+   "name": "Highway guard rail",
+   "type": "street/barriers/guard-rail",
+   "tags": [
+    "beam",
+    "galvanized",
+    "guard",
+    "highway",
+    "new",
+    "rail",
+    "road",
+    "rusty",
+    "steel",
+    "wood-blocks"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 340,
+   "size": [
+    3.8,
+    0.75,
+    0.335
+   ],
+   "glb": "models/GR_GuardRail_01.glb",
+   "thumb": "thumbs/GR_GuardRail_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Blocks",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Rusty",
+     "hex": "#9A5A3A",
+     "swap": {
+      "2": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Wood blocks",
+     "hex": "#A9B4BC",
+     "swap": {
+      "38": "#C9A06A"
      }
     }
    ]
@@ -34340,6 +34786,669 @@
      "hex": "#E0B83A",
      "swap": {
       "46": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Barrier_Plastic_01",
+   "name": "Water-filled barrier",
+   "type": "street/barriers/plastic",
+   "tags": [
+    "barrier",
+    "filled",
+    "new",
+    "orange",
+    "plastic",
+    "red",
+    "road",
+    "water",
+    "white",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 852,
+   "size": [
+    1.83,
+    0.81,
+    0.61
+   ],
+   "glb": "models/GR_Barrier_Plastic_01.glb",
+   "thumb": "thumbs/GR_Barrier_Plastic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "124": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "124": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Culvert_01",
+   "name": "Pipe culvert",
+   "type": "street/bridges/culvert",
+   "tags": [
+    "culvert",
+    "ditch",
+    "drain",
+    "headwall",
+    "pipe",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2560,
+   "size": [
+    3.18,
+    1.34,
+    7.1
+   ],
+   "glb": "models/GR_Culvert_01.glb",
+   "thumb": "thumbs/GR_Culvert_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pipe",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Headwalls",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Coping",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Footbridge_01",
+   "name": "Timber footbridge",
+   "type": "street/bridges/footbridge",
+   "tags": [
+    "bridge",
+    "footbridge",
+    "handrail",
+    "new",
+    "painted-white",
+    "park",
+    "pine-and-dark-beams",
+    "timber",
+    "weathered",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1624,
+   "size": [
+    1.525,
+    1.3,
+    4.5
+   ],
+   "glb": "models/GR_Footbridge_01.glb",
+   "thumb": "thumbs/GR_Footbridge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boards",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pine and dark beams",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "1": "#7A7064"
+     }
+    },
+    {
+     "name": "Painted white",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "1": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_ChainLink_01",
+   "name": "Chain link fence",
+   "type": "street/fences/chain-link",
+   "tags": [
+    "black",
+    "chain",
+    "fence",
+    "galvanized",
+    "green",
+    "link",
+    "mesh",
+    "new",
+    "panel",
+    "security",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 904,
+   "size": [
+    3.0,
+    1.8,
+    0.091
+   ],
+   "glb": "models/GR_Fence_ChainLink_01.glb",
+   "thumb": "thumbs/GR_Fence_ChainLink_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "2": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_ChainLink_Gate_01",
+   "name": "Chain link gate",
+   "type": "street/fences/chain-link",
+   "tags": [
+    "black",
+    "chain",
+    "fence",
+    "galvanized",
+    "gate",
+    "green",
+    "latch",
+    "link",
+    "mesh",
+    "new",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1172,
+   "size": [
+    1.533,
+    1.8,
+    0.092
+   ],
+   "glb": "models/GR_Fence_ChainLink_Gate_01.glb",
+   "thumb": "thumbs/GR_Fence_ChainLink_Gate_01.png",
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.68,
+      0.92,
+      0.04
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_Fence_ChainLink_Gate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "2": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_Picket_01",
+   "name": "Picket fence",
+   "type": "street/fences/picket",
+   "tags": [
+    "brown",
+    "fence",
+    "garden",
+    "green",
+    "grey",
+    "new",
+    "panel",
+    "picket",
+    "white",
+    "wood",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 440,
+   "size": [
+    2.4,
+    1.0,
+    0.117
+   ],
+   "glb": "models/GR_Fence_Picket_01.glb",
+   "thumb": "thumbs/GR_Fence_Picket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "6": "#7A5A44"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "6": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "6": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_Picket_Gate_01",
+   "name": "Picket gate",
+   "type": "street/fences/picket",
+   "tags": [
+    "brown",
+    "fence",
+    "garden",
+    "gate",
+    "green",
+    "grey",
+    "latch",
+    "new",
+    "picket",
+    "white",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 848,
+   "size": [
+    1.22,
+    1.0,
+    0.125
+   ],
+   "glb": "models/GR_Fence_Picket_Gate_01.glb",
+   "thumb": "thumbs/GR_Fence_Picket_Gate_01.png",
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.495,
+      0.475,
+      0.058
+     ],
+     "limit": -90,
+     "rest": 0.0,
+     "under": [
+      "Latch"
+     ]
+    },
+    "Latch": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.415,
+      0.7575,
+      0.056
+     ],
+     "limit": -35,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_Fence_Picket_Gate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "6": "#7A5A44"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "6": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "6": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Fence_Privacy_01",
+   "name": "Privacy fence",
+   "type": "street/fences/privacy",
+   "tags": [
+    "boards",
+    "fence",
+    "new",
+    "painted-white",
+    "panel",
+    "pine-and-dark-posts",
+    "privacy",
+    "weathered",
+    "wood",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 720,
+   "size": [
+    2.4,
+    1.8,
+    0.119
+   ],
+   "glb": "models/GR_Fence_Privacy_01.glb",
+   "thumb": "thumbs/GR_Fence_Privacy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boards",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pine and dark posts",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "1": "#7A7064"
+     }
+    },
+    {
+     "name": "Painted white",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "1": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Bench_Backless_01",
+   "name": "Backless slat bench",
+   "type": "street/furniture/bench",
+   "tags": [
+    "bench",
+    "green",
+    "grey",
+    "locker",
+    "new",
+    "park",
+    "red",
+    "seat",
+    "slats",
+    "steel",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 644,
+   "size": [
+    1.5,
+    0.447,
+    0.45
+   ],
+   "glb": "models/GR_Bench_Backless_01.glb",
+   "thumb": "thumbs/GR_Bench_Backless_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Slats",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "0": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "0": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "0": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Bench_Concrete_01",
+   "name": "Concrete bench",
+   "type": "street/furniture/bench",
+   "tags": [
+    "bench",
+    "concrete",
+    "new",
+    "plaza",
+    "seat",
+    "stone",
+    "tan",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 208,
+   "size": [
+    1.8,
+    0.8,
+    0.6
+   ],
+   "glb": "models/GR_Bench_Concrete_01.glb",
+   "thumb": "thumbs/GR_Bench_Concrete_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "46": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "46": "#C49A5E"
      }
     }
    ]
@@ -34963,6 +36072,333 @@
    ]
   },
   {
+   "id": "GR_Turnstile_01",
+   "name": "Tripod turnstile",
+   "type": "street/furniture/turnstile",
+   "tags": [
+    "black",
+    "blue",
+    "dark-grey",
+    "entry",
+    "gate",
+    "new",
+    "station",
+    "steel",
+    "ticket",
+    "tripod",
+    "turnstile"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 392,
+   "size": [
+    0.745,
+    1.0,
+    1.1
+   ],
+   "glb": "models/GR_Turnstile_01.glb",
+   "thumb": "thumbs/GR_Turnstile_01.png",
+   "parts": {
+    "Rotor": {
+     "kind": "spin",
+     "axis": [
+      0.70710677,
+      -0.70710677,
+      -0.0
+     ],
+     "pivot": [
+      0.1254,
+      0.7246,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_Turnstile_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Arms",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {
+      "129": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "129": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StormGrate_01",
+   "name": "Storm drain grate",
+   "type": "street/ground/drain",
+   "tags": [
+    "drain",
+    "grate",
+    "grating",
+    "iron",
+    "new",
+    "sewer",
+    "storm"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    0.6,
+    0.045,
+    0.9
+   ],
+   "glb": "models/GR_StormGrate_01.glb",
+   "thumb": "thumbs/GR_StormGrate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pit",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Bars",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ]
+  },
+  {
+   "id": "GR_Drive_Gravel_01",
+   "name": "Gravel drive",
+   "type": "street/ground/drive",
+   "tags": [
+    "drive",
+    "driveway",
+    "gravel",
+    "modular",
+    "rural",
+    "track",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2296,
+   "size": [
+    3.0,
+    0.259,
+    3.0
+   ],
+   "glb": "models/GR_Drive_Gravel_01.glb",
+   "thumb": "thumbs/GR_Drive_Gravel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Gravel",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Wheel tracks",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Grass",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    }
+   ]
+  },
+  {
+   "id": "GR_ManholeCover_01",
+   "name": "Manhole cover",
+   "type": "street/ground/manhole",
+   "tags": [
+    "cover",
+    "iron",
+    "manhole",
+    "new",
+    "sewer",
+    "utility"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 606,
+   "size": [
+    0.76,
+    0.035,
+    0.76
+   ],
+   "glb": "models/GR_ManholeCover_01.glb",
+   "thumb": "thumbs/GR_ManholeCover_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cover",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Rings",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Pick holes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GR_SpeedBump_01",
+   "name": "Speed bump",
+   "type": "street/ground/speed-bump",
+   "tags": [
+    "bump",
+    "hump",
+    "new",
+    "parking",
+    "road",
+    "rubber",
+    "speed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 316,
+   "size": [
+    1.83,
+    0.056,
+    0.3
+   ],
+   "glb": "models/GR_SpeedBump_01.glb",
+   "thumb": "thumbs/GR_SpeedBump_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rubber",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Blocks",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GR_WheelStop_01",
+   "name": "Wheel stop",
+   "type": "street/ground/wheel-stop",
+   "tags": [
+    "block",
+    "blue",
+    "concrete",
+    "new",
+    "parking",
+    "stop",
+    "wheel",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 228,
+   "size": [
+    1.83,
+    0.106,
+    0.15
+   ],
+   "glb": "models/GR_WheelStop_01.glb",
+   "thumb": "thumbs/GR_WheelStop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "46": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "46": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "46": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_StreetLamp_01",
    "name": "Lantern street lamp",
    "type": "street/lights/lamp-post",
@@ -35470,6 +36906,871 @@
    ]
   },
   {
+   "id": "GR_RailBuffer_01",
+   "name": "Track bumper",
+   "type": "street/rail/buffer",
+   "tags": [
+    "buffer",
+    "bumper",
+    "end",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "stop",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1028,
+   "size": [
+    2.4,
+    1.3,
+    1.7
+   ],
+   "glb": "models/GR_RailBuffer_01.glb",
+   "thumb": "thumbs/GR_RailBuffer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bent rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Red stripes",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "White stripes",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Rail heads",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Buffers",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GR_RailGate_01",
+   "name": "Railroad crossing gate",
+   "type": "street/rail/gate",
+   "tags": [
+    "arm",
+    "barrier",
+    "black",
+    "crossing",
+    "gate",
+    "green",
+    "grey",
+    "lamps",
+    "level",
+    "new",
+    "rail",
+    "railroad",
+    "railway"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 944,
+   "size": [
+    4.76,
+    1.28,
+    0.5
+   ],
+   "glb": "models/GR_RailGate_01.glb",
+   "thumb": "thumbs/GR_RailGate_01.png",
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.05,
+      0.2
+     ],
+     "limit": -85,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_RailGate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Post",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E",
+      "2": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RailTrack_01",
+   "name": "Railroad track",
+   "type": "street/rail/track",
+   "tags": [
+    "ballast",
+    "modular",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "sleepers",
+    "ties",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1874,
+   "size": [
+    3.6,
+    0.425,
+    3.0
+   ],
+   "glb": "models/GR_RailTrack_01.glb",
+   "thumb": "thumbs/GR_RailTrack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ballast",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Ties",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Stones",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Pale stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Corner_01",
+   "name": "Road, corner",
+   "type": "street/roads/road",
+   "tags": [
+    "bend",
+    "corner",
+    "curve",
+    "modular",
+    "new",
+    "road",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    9.0,
+    0.15,
+    9.0
+   ],
+   "glb": "models/GR_Road_Corner_01.glb",
+   "thumb": "thumbs/GR_Road_Corner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Crossroads_01",
+   "name": "Road, crossroads",
+   "type": "street/roads/road",
+   "tags": [
+    "crossroads",
+    "intersection",
+    "modular",
+    "new",
+    "road",
+    "sidewalk",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1660,
+   "size": [
+    12.0,
+    0.3,
+    12.0
+   ],
+   "glb": "models/GR_Road_Crossroads_01.glb",
+   "thumb": "thumbs/GR_Road_Crossroads_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Crosswalk_01",
+   "name": "Road with crosswalk",
+   "type": "street/roads/road",
+   "tags": [
+    "crossing",
+    "crosswalk",
+    "modular",
+    "new",
+    "road",
+    "stop-line",
+    "street",
+    "zebra"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 156,
+   "size": [
+    6.0,
+    0.15,
+    6.0
+   ],
+   "glb": "models/GR_Road_Crosswalk_01.glb",
+   "thumb": "thumbs/GR_Road_Crosswalk_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Crosswalk bars",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Manhole_01",
+   "name": "Road with manhole",
+   "type": "street/roads/road",
+   "tags": [
+    "cover",
+    "manhole",
+    "modular",
+    "new",
+    "road",
+    "sewer",
+    "shaft",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2414,
+   "size": [
+    6.0,
+    1.6,
+    6.0
+   ],
+   "glb": "models/GR_Road_Manhole_01.glb",
+   "thumb": "thumbs/GR_Road_Manhole_01.png",
+   "parts": {
+    "Cover": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.35,
+      0.0,
+      -0.38
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_Road_Manhole_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Shaft brick",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Cover frame",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_RailCrossing_01",
+   "name": "Road with railroad crossing",
+   "type": "street/roads/road",
+   "tags": [
+    "crossing",
+    "level",
+    "modular",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "road",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 836,
+   "size": [
+    6.0,
+    0.15,
+    6.0
+   ],
+   "glb": "models/GR_Road_RailCrossing_01.glb",
+   "thumb": "thumbs/GR_Road_RailCrossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Panels",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Straight_01",
+   "name": "Road, straight",
+   "type": "street/roads/road",
+   "tags": [
+    "asphalt",
+    "modular",
+    "new",
+    "road",
+    "straight",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 44,
+   "size": [
+    6.0,
+    0.15,
+    6.0
+   ],
+   "glb": "models/GR_Road_Straight_01.glb",
+   "thumb": "thumbs/GR_Road_Straight_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_Straight_Worn_01",
+   "name": "Road, straight, worn",
+   "type": "street/roads/road",
+   "tags": [
+    "asphalt",
+    "cracks",
+    "modular",
+    "patches",
+    "road",
+    "street",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 292,
+   "size": [
+    6.0,
+    0.15,
+    6.0
+   ],
+   "glb": "models/GR_Road_Straight_Worn_01.glb",
+   "thumb": "thumbs/GR_Road_Straight_Worn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_Road_T_01",
+   "name": "Road, T junction",
+   "type": "street/roads/road",
+   "tags": [
+    "intersection",
+    "junction",
+    "modular",
+    "new",
+    "road",
+    "sidewalk",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 844,
+   "size": [
+    12.0,
+    0.3,
+    9.0
+   ],
+   "glb": "models/GR_Road_T_01.glb",
+   "thumb": "thumbs/GR_Road_T_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Asphalt",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_01",
+   "name": "Sidewalk",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "curb",
+    "kerb",
+    "modular",
+    "new",
+    "pavement",
+    "sidewalk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 116,
+   "size": [
+    1.5,
+    0.3,
+    3.0
+   ],
+   "glb": "models/GR_Sidewalk_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Drain_01",
+   "name": "Sidewalk with storm inlet",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "curb",
+    "drain",
+    "inlet",
+    "modular",
+    "new",
+    "sewer",
+    "sidewalk",
+    "storm"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    1.5,
+    0.98,
+    3.0
+   ],
+   "glb": "models/GR_Sidewalk_Drain_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Drain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Chamber",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Shadow",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Driveway_01",
+   "name": "Sidewalk with driveway apron",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "apron",
+    "curb",
+    "driveway",
+    "modular",
+    "new",
+    "sidewalk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    1.5,
+    0.3,
+    6.0
+   ],
+   "glb": "models/GR_Sidewalk_Driveway_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Driveway_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Inner_01",
+   "name": "Sidewalk, inner corner",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "corner",
+    "curb",
+    "curve",
+    "modular",
+    "new",
+    "sidewalk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 416,
+   "size": [
+    3.0,
+    0.3,
+    3.0
+   ],
+   "glb": "models/GR_Sidewalk_Inner_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Inner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Outer_01",
+   "name": "Sidewalk, outer corner",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "corner",
+    "curb",
+    "curve",
+    "modular",
+    "new",
+    "sidewalk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 736,
+   "size": [
+    10.5,
+    0.3,
+    10.5
+   ],
+   "glb": "models/GR_Sidewalk_Outer_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Outer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_RailCrossing_01",
+   "name": "Sidewalk with railroad crossing",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "crossing",
+    "level",
+    "modular",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "sidewalk",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1884,
+   "size": [
+    1.5,
+    0.3,
+    6.0
+   ],
+   "glb": "models/GR_Sidewalk_RailCrossing_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_RailCrossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Panels",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Warning studs",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "GR_Sidewalk_Ramp_01",
+   "name": "Sidewalk with curb ramp",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "curb",
+    "dropped",
+    "modular",
+    "new",
+    "ramp",
+    "sidewalk",
+    "wheelchair"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 852,
+   "size": [
+    1.5,
+    0.3,
+    3.0
+   ],
+   "glb": "models/GR_Sidewalk_Ramp_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_Ramp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Warning studs",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
    "id": "GR_Sign_DoNotEnter_01",
    "name": "Do not enter sign",
    "type": "street/signs/do-not-enter",
@@ -35686,7 +37987,7 @@
   },
   {
    "id": "GR_RailCrossing_01",
-   "name": "Railway crossing signal",
+   "name": "Railroad crossing signal",
    "type": "street/signs/rail-crossing",
    "tags": [
     "bell",
@@ -35697,6 +37998,7 @@
     "lamps",
     "new",
     "rail",
+    "railroad",
     "railway",
     "silver-post",
     "white"
@@ -36765,7 +39067,7 @@
    "tags": [
     "can",
     "farm",
-    "galvanised",
+    "galvanized",
     "garden",
     "new",
     "watering"

@@ -2197,5 +2197,117 @@
   "stucco": "Buff stone",
   "shingle": "Slate stone",
   "hair_grey": "Weathered top"
+ },
+ "GR_Road_Straight_01": {
+  "$main": "Asphalt",
+  "rock": "Gutters"
+ },
+ "GR_Road_Straight_Worn_01": {
+  "$main": "Asphalt",
+  "rock": "Gutters"
+ },
+ "GR_Road_Crosswalk_01": {
+  "$main": "Asphalt",
+  "rock": "Gutters",
+  "paint_white": "Crosswalk bars"
+ },
+ "GR_Road_Corner_01": {
+  "$main": "Asphalt",
+  "rock": "Gutters"
+ },
+ "GR_Road_T_01": {
+  "$main": "Asphalt",
+  "rock": "Gutters",
+  "concrete": "Paving",
+  "office_grey": "Curb"
+ },
+ "GR_Road_Crossroads_01": {
+  "$main": "Asphalt",
+  "rock": "Gutters",
+  "concrete": "Paving",
+  "office_grey": "Curb"
+ },
+ "GR_Road_Manhole_01": {
+  "$main": "Asphalt",
+  "rock": "Gutters",
+  "brick": "Shaft brick",
+  "fabric_grey": "Cover frame"
+ },
+ "GR_Road_RailCrossing_01": {
+  "$main": "Asphalt",
+  "rubber": "Panels",
+  "rust_dark": "Rails"
+ },
+ "GR_Sidewalk_01": {
+  "$main": "Paving",
+  "office_grey": "Curb"
+ },
+ "GR_Sidewalk_Ramp_01": {
+  "$main": "Paving",
+  "office_grey": "Curb",
+  "paint_yellow": "Warning studs"
+ },
+ "GR_Sidewalk_Driveway_01": {
+  "$main": "Paving",
+  "office_grey": "Curb"
+ },
+ "GR_Sidewalk_Inner_01": {
+  "$main": "Paving",
+  "office_grey": "Curb"
+ },
+ "GR_Sidewalk_Outer_01": {
+  "$main": "Paving",
+  "office_grey": "Curb"
+ },
+ "GR_Sidewalk_Drain_01": {
+  "$main": "Paving",
+  "office_dark": "Chamber",
+  "shadow": "Shadow"
+ },
+ "GR_Sidewalk_RailCrossing_01": {
+  "$main": "Paving",
+  "office_grey": "Curb",
+  "paint_yellow": "Warning studs",
+  "rubber": "Panels",
+  "rust_dark": "Rails"
+ },
+ "GR_Drive_Gravel_01": {
+  "$main": "Gravel",
+  "hair_grey": "Wheel tracks",
+  "grass": "Grass"
+ },
+ "GR_SpeedBump_01": {
+  "$main": "Rubber",
+  "paint_yellow": "Blocks"
+ },
+ "GR_ManholeCover_01": {
+  "$main": "Cover",
+  "fabric_grey": "Frame",
+  "fur_grey": "Rings",
+  "black": "Pick holes"
+ },
+ "GR_StormGrate_01": {
+  "$main": "Pit",
+  "metal_dark": "Bars",
+  "office_dark": "Frame"
+ },
+ "GR_RailTrack_01": {
+  "$main": "Ballast",
+  "dark_brown": "Ties",
+  "rust_dark": "Rails",
+  "wood_grey": "Stones",
+  "rock": "Pale stones"
+ },
+ "GR_RailBuffer_01": {
+  "$main": "Bent rails",
+  "cloth_red": "Red stripes",
+  "paint_white": "White stripes",
+  "metal_galv": "Rail heads",
+  "metal_dark": "Buffers"
+ },
+ "GR_Culvert_01": {
+  "$main": "Pipe",
+  "concrete": "Headwalls",
+  "office_grey": "Coping"
  }
 }
