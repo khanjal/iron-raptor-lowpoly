@@ -422,8 +422,9 @@ def plain_foot(body, side, sgn, colour):
     def bones(p, _i=0):
         return blend(-p.y, [(.085, f"foot_{side}"), (.135, f"ball_{side}")])
 
-    sections = [(.078, .030, .058), (.030, .038, .104), (-.070, .050, .062), (-.120, .052, .042), (-.165, .030, .022)]
-    rings = [[Vector((sgn * .092 + x, y, z)) for x, z in ((-w, 0), (-w * .8, h * .7), (0, h), (w * .8, h * .7), (w, 0))] for y, w, h in sections]
+    # y, half width, height, how far the sole is off the floor there: rounded at the heel and the toe, so that rolling over them does not dig in
+    sections = [(.078, .030, .058, .007), (.030, .038, .104, 0), (-.070, .050, .062, 0), (-.120, .052, .042, .005), (-.165, .030, .022, .008)]
+    rings = [[Vector((sgn * .092 + x, y, z)) for x, z in ((-w, low), (-w * .8, h * .7), (0, h), (w * .8, h * .7), (w, low))] for y, w, h, low in sections]
     body.s.loft(rings, colour, bones)
 
 

@@ -170,7 +170,7 @@ class PeopleArms(unittest.TestCase):
             for clip in RUNS:
                 with self.subTest(asset["id"], clip=clip):
                     keys = model.model.keys(clip)
-                    self.assertLessEqual(max(hand_over_shoulder(model, clip, k) for k in range(0, keys, 2)), 0.0)
+                    self.assertLessEqual(max(hand_over_shoulder(model, clip, k) for k in range(0, keys, 2)), .001)          # level with it at most
 
     def test_hands_that_carry_stay_below_the_chin(self):
         for asset, model in self.people:

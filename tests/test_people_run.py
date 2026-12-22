@@ -65,7 +65,7 @@ class PeopleJog(unittest.TestCase):
         for name, states in self.runs.items():
             with self.subTest(name):
                 self.assertGreaterEqual(min(min(s["low"].values()) for s in states), -.005, "a foot goes through the floor")
-                flying = sum(min(s["low"].values()) > .008 for s in states) / len(states)
+                flying = sum(min(s["low"].values()) > .012 for s in states) / len(states)          # a shoe rolling onto its toe is up to 9 mm off
                 self.assertTrue(.10 <= flying <= .35, f"both feet off for {flying:.0%}")
 
     def test_the_thighs_never_split_and_the_elbows_stay_bent(self):
