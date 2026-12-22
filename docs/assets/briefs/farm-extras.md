@@ -1,6 +1,6 @@
 # Farm extras
 
-Models for a farm map: a spruce for a forest, a bucket, corn, hedges, shed storage, a service pole and phone box, a plank bridge.
+Models for a farm map: a spruce for a forest, a bucket, corn, shed storage, a service pole and phone box, a plank bridge.
 This brief grows with the set; each part is added here before it is built.
 
 ## Spruce (art/scripts/farm_conifer.py)
@@ -55,17 +55,6 @@ branched tassel. Young plants are about 1.1 m with no ear. A plant is under 60 t
 | CornStalk_Young_01 | stalk and 5 leaves | 1.15 high |
 | CornRow_01 | ridge of soil 3.0 long, 10 plants 0.3 apart (first at -1.35) | 3 m strip |
 | CornFlat_01 | trodden soil, 5 fallen stalks with their leaves flat, 2 stumps, a dropped ear | 1.5 x 1.2 |
-
-## Hedges (art/scripts/farm_hedges.py)
-
-Cover a crouching person (1.05 m) from every side: 1.2 to 1.6 m, closed to the ground, up to 350 triangles. A bush is a heap of
-clumps: faceted blobs of 20 triangles, light on top and dark below, round a dark middle that fills the gaps.
-
-| Model | Parts |
-| --- | --- |
-| NT_Hedge_01 | middle, 11 clumps (5 low, 4 high, 2 on top), leaf tips at the rim, 3 stems |
-| NT_Hedge_02 | middle, 10 clumps, 12 loose cones of blossom in two purples over the upper half, leaf tips, 3 stems |
-| NT_Hedge_03 | narrow middle, 15 clumps in 5 stations (2 low, 1 top), 5 leaf tips; 2.0 m of rhythm, end clumps reach past the ends |
 
 ## Shed storage (art/scripts/farm_storage.py)
 

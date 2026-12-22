@@ -11,7 +11,6 @@ def _rows(type_path, common, group, rows):
 
 _CORN = "nature crop corn maize farm field outdoor plant"
 _EARS = "tall ear"
-_HEDGE = "nature plant hedge bush shrub cover outdoor garden"
 _STORE = "storage shelf empty shed farm workshop new"
 
 ASSETS_FARM = {
@@ -22,9 +21,6 @@ ASSETS_FARM = {
             (("NT_CornStalk_01", "Corn stalk", _EARS), ("NT_CornStalk_02", "Corn stalk, two ears", _EARS),
              ("NT_CornStalk_03", "Corn stalk, tall", _EARS), ("NT_CornStalk_Young_01", "Young corn", "young"),
              ("NT_CornRow_01", "Corn row strip", "row modular tile"), ("NT_CornFlat_01", "Trampled corn", "flat trampled patch"))),
-    **_rows("nature/plants/hedge", _HEDGE, "nt-hedge",
-            (("NT_Hedge_01", "Wild bush", "wild dense"), ("NT_Hedge_02", "Flowering shrub", "lilac hawthorn flowers"),
-             ("NT_Hedge_03", "Clipped hedge", "clipped modular"))),
     **_rows("containers/shelving/pegboard", _STORE, None, (("GC_Pegboard_01", "Pegboard", "wall hooks tools"),)),
     **_rows("containers/shelving/tool-rail", _STORE, None, (("GC_ToolRack_01", "Tool rail", "wall long-handled tools"),)),
     **_rows("containers/shelving/shop-shelf", _STORE, None, (("GC_ShopShelf_01", "Shop shelving", "metal freestanding"),)),
@@ -51,7 +47,6 @@ BUILD_FARM = {
     "farm_trees": _build("farm_conifer.py", "NT_Conifer_01", "NT_ConiferFar_01"),
     "farm_bucket": _build("gt_bucket.py", "GT_Bucket_01"),
     "farm_corn": _build("farm_corn.py", *(aid for aid in ASSETS_FARM if aid.startswith("NT_Corn"))),
-    "farm_hedges": _build("farm_hedges.py", "NT_Hedge_01", "NT_Hedge_02", "NT_Hedge_03"),
     "farm_storage": _build("farm_storage.py", *(aid for aid in ASSETS_FARM if aid.startswith("GC_"))),
     "farm_utility": _build("farm_utility.py", "GL_ServicePole_01", "GL_PhoneBox_01", "GR_PlankBridge_01"),
     "farm_van": _build("farm_van.py", "GV_Van_Fbi_01"),
@@ -79,18 +74,6 @@ def _corn(parts):
                   Ripe={part: table[part][1] for part in parts}, Dry={part: table[part][2] for part in parts})
 
 
-_DEEP_LEAVES, _NEW_LEAVES, _BLOSSOM = "Shaded leaves", "New growth", "Flower heads"
-_SHADED_BLOSSOM = "Shaded flower heads"
-
-
-def _hedge(extra=()):
-    """A hedge's greens by season; `extra` adds (name, swatch, autumn, dry) parts."""
-    table = [(_DEEP_LEAVES, "leaf_dark", "rust", "tan_uniform"), (_LEAVES, "plant_green", "golden", "tan"),
-             (_NEW_LEAVES, "corn_leaf", "straw", "wood_light"), *extra]
-    return _paint("Green", {row[0]: row[1] for row in table}, Autumn={row[0]: row[2] for row in table},
-                  Dry={row[0]: row[3] for row in table})
-
-
 _PLANT = ("Stalks", _LEAVES, "Ears", "Tassels")
 _WOOD = "Boards"
 
@@ -102,6 +85,4 @@ PAINTS_FARM = {
     "NT_CornStalk_01": _corn(_PLANT), "NT_CornStalk_02": _corn(_PLANT), "NT_CornStalk_03": _corn(_PLANT),
     "NT_CornStalk_Young_01": _corn(("Stalks", _LEAVES)),
     "NT_CornRow_01": _corn((*_PLANT, "Soil")), "NT_CornFlat_01": _corn((*_PLANT[:3], "Soil")),
-    "NT_Hedge_01": _hedge(), "NT_Hedge_03": _hedge(),
-    "NT_Hedge_02": _hedge(((_BLOSSOM, "alien_violet", "fabric_brown", "dead_wood"), (_SHADED_BLOSSOM, "grape_purple", "dark_brown", "wood_grey"))),
 }

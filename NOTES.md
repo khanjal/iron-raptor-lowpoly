@@ -665,9 +665,9 @@ Not checked: no person model was walked through the bus or sat at the furniture;
 
 ## Farm extras (2026-12-22)
 
-Twenty-three models (`docs/assets/briefs/farm-extras.md`): a spruce with a distant version for planting by the hundred, a bucket,
-corn (plants, a repeating row, a trampled patch), three hedges that hide someone crouching, empty shed storage with slots, a
-service pole, a phone box, a plank bridge and a black agents' van. The site goes to 1,432 models.
+Twenty models (`docs/assets/briefs/farm-extras.md`): a spruce with a distant version for planting by the hundred, a bucket,
+corn (plants, a repeating row, a trampled patch), empty shed storage with slots, a
+service pole, a phone box, a plank bridge and a black agents' van. The site goes to 1,429 models.
 
 A distant version is a model of its own (`NT_ConiferFar_01`), held to the near one by `tests/farlod.py`: seen from four sides at
 30 m, mean colour and covered area within 5 % and outlines overlapping by more than 85 %. The spruce is the one model that reaches
