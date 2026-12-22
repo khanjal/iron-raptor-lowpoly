@@ -159,6 +159,31 @@ def inset(sh, index, scale, colour, shift=None):
     sh.colours[index] = colour
 
 
+_HEX = ((-.5, -1), (.5, -1), (1, 0), (.5, 1), (-.5, 1), (-1, 0))
+_HEX_RIM = (((0, 1), (1, 0)), ((1,), (2, 1)), ((1, 2), (2,)), ((2,), (3, 2)), ((2, 3), (4, 3)), ((3,), (5, 4)), ((3, 0), (5,)), ((0,), (0, 5)))
+
+
+def patch(sh, index, colour, size, along, uneven=()):
+    """Cut a six-sided spot into the four-cornered face `index`, without height. size is its share of the face, `along` the direction its long way runs
+    and uneven six factors for its corners (an irregular blotch)."""
+    face = sh.faces[index]
+    pts = [sh.verts[i] for i in face]
+    start = max(range(4), key=lambda k: abs((pts[(k + 1) % 4] - pts[k]).normalized().dot(along)))
+    face = face[start:] + face[:start]
+    q = [sh.verts[i] for i in face]
+    first = len(sh.verts)
+    for k, (a, b) in enumerate(_HEX):
+        f = uneven[k] if uneven else 1.0
+        u, v = 0.5 + a * size * f / 2, 0.5 + b * size * f / 2
+        sh.verts.append(q[0].lerp(q[1], u).lerp(q[3].lerp(q[2], u), v))
+    rim = sh.colours[index]
+    for corners, inner in _HEX_RIM:
+        sh.faces.append([face[c] for c in corners] + [first + h for h in inner])
+        sh.colours.append(rim)
+    sh.faces[index] = list(range(first, first + 6))
+    sh.colours[index] = colour
+
+
 # ----------------------------------------------------------------------------------------------------------------------
 # Lofted bodies
 # ----------------------------------------------------------------------------------------------------------------------

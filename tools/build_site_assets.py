@@ -218,7 +218,8 @@ def build_critters(g):
 
 
 def build_sea(g):
-    """The sea animals: sea_life.py builds each as one skinned mesh and keys its Swim and Idle; one model at a time under the build prefix."""
+    """The sea life: sea_life.py builds each animal as one skinned mesh and keys its clips, the shells and corals as plain meshes; one model at a time
+    under the build prefix."""
     import sea_life
     importlib.reload(sea_life)
     done = []
@@ -228,8 +229,9 @@ def build_sea(g):
         common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={aid}, prefix=PREFIX)
         try:
             with SceneGuard():
-                _, rig, coll, clips = sea_life.build_rigged(key)
-                sea_life.key_clips(rig, clips)
+                _, rig, coll, clips = sea_life.build(key)
+                if clips:
+                    sea_life.key_clips(rig, clips)
                 common.export_glb(coll, aid)
                 purge_collection(coll)
         finally:

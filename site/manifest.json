@@ -2966,6 +2966,307 @@
    ]
   },
   {
+   "id": "GN_Coral_Brain_01",
+   "name": "Brain coral",
+   "type": "animals/sea/coral",
+   "tags": [
+    "brown",
+    "coral",
+    "green",
+    "nature",
+    "ocean",
+    "reef",
+    "round",
+    "sea",
+    "violet",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 812,
+   "size": [
+    0.401,
+    0.17,
+    0.363
+   ],
+   "glb": "models/GN_Coral_Brain_01.glb",
+   "thumb": "thumbs/GN_Coral_Brain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ridges",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Grooves",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#8A5A3A",
+     "swap": {
+      "50": "#8A5A3A",
+      "35": "#D9B987"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "50": "#6E4FA0",
+      "35": "#C0A8E0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Coral_Branch_01",
+   "name": "Staghorn coral",
+   "type": "animals/sea/coral",
+   "tags": [
+    "branching",
+    "coral",
+    "green",
+    "nature",
+    "ocean",
+    "pink",
+    "reef",
+    "sea",
+    "terracotta",
+    "violet",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1794,
+   "size": [
+    0.38,
+    0.353,
+    0.311
+   ],
+   "glb": "models/GN_Coral_Branch_01.glb",
+   "thumb": "thumbs/GN_Coral_Branch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Branches",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Tips",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Base",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#7A58A8",
+     "swap": {
+      "79": "#7A58A8",
+      "17": "#D0C0E8"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "79": "#5E8C4A",
+      "17": "#D9E8A0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9788C",
+     "swap": {
+      "79": "#D9788C",
+      "17": "#F2D4CE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Coral_Fan_01",
+   "name": "Sea fan",
+   "type": "animals/sea/coral",
+   "tags": [
+    "coral",
+    "fan",
+    "nature",
+    "ocean",
+    "orange",
+    "purple",
+    "red",
+    "reef",
+    "sea",
+    "violet",
+    "water",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2164,
+   "size": [
+    0.586,
+    0.45,
+    0.104
+   ],
+   "glb": "models/GN_Coral_Fan_01.glb",
+   "thumb": "thumbs/GN_Coral_Fan_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Net",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "81": "#B8443B"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "81": "#E8922A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#D9B957",
+     "swap": {
+      "81": "#D9B957"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_ShoreCrab_01",
+   "name": "Shore crab",
+   "type": "animals/sea/crab",
+   "tags": [
+    "animal",
+    "beach",
+    "blue",
+    "claws",
+    "coast",
+    "crab",
+    "green",
+    "ocean",
+    "red",
+    "sea",
+    "shore",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1308,
+   "size": [
+    0.182,
+    0.031,
+    0.108
+   ],
+   "glb": "models/GN_ShoreCrab_01.glb",
+   "thumb": "thumbs/GN_ShoreCrab_01.png",
+   "parts": {},
+   "clips": [
+    "Walk",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Legs",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Shell relief",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Joints",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A6403A",
+     "swap": {
+      "56": "#A6403A",
+      "101": "#B45A40",
+      "50": "#7A2C2A",
+      "33": "#E0B090"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#3F6A9A",
+     "swap": {
+      "56": "#3F6A9A",
+      "101": "#5B88B8",
+      "50": "#2B4C78",
+      "33": "#B7C9DA"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Dolphin_01",
    "name": "Bottlenose dolphin",
    "type": "animals/sea/dolphin",
@@ -3053,6 +3354,174 @@
    ]
   },
   {
+   "id": "GN_Jellyfish_01",
+   "name": "Moon jellyfish",
+   "type": "animals/sea/jellyfish",
+   "tags": [
+    "animal",
+    "blue",
+    "clear",
+    "jellyfish",
+    "ocean",
+    "pink",
+    "sea",
+    "see-through",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1716,
+   "size": [
+    0.307,
+    0.286,
+    0.307
+   ],
+   "glb": "models/GN_Jellyfish_01.glb",
+   "thumb": "thumbs/GN_Jellyfish_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rings",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Arms",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Tentacles",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Stomach",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Clear",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#C0486A",
+     "swap": {
+      "66": "#C0486A",
+      "16": "#D9788C",
+      "33": "#E8A6B8"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A7FD0",
+     "swap": {
+      "66": "#4A7FD0",
+      "16": "#8FB0E0",
+      "33": "#B7C9DA",
+      "81": "#2B4C78"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Octopus_01",
+   "name": "Common octopus",
+   "type": "animals/sea/octopus",
+   "tags": [
+    "animal",
+    "arms",
+    "blue",
+    "brown",
+    "eight",
+    "ocean",
+    "octopus",
+    "red",
+    "reef",
+    "sea",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2996,
+   "size": [
+    0.891,
+    0.245,
+    0.865
+   ],
+   "glb": "models/GN_Octopus_01.glb",
+   "thumb": "thumbs/GN_Octopus_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Underside",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Blotches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Suckers",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "79": "#B8443B",
+      "4": "#D97A5A",
+      "16": "#E8B0A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A6A8C",
+     "swap": {
+      "79": "#4A6A8C",
+      "4": "#6F93B4",
+      "16": "#B7C9DA"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Orca_01",
    "name": "Orca",
    "type": "animals/sea/orca",
@@ -3125,11 +3594,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2032,
+   "triangles": 2054,
    "size": [
     0.618,
     0.398,
-    1.766
+    1.79
    ],
    "glb": "models/GN_Seal_01.glb",
    "thumb": "thumbs/GN_Seal_01.png",
@@ -3197,6 +3666,382 @@
       "65": "#EEEBE0",
       "31": "#F7F5EC",
       "3": "#EEEBE0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Shell_Cockle_01",
+   "name": "Cockle shell",
+   "type": "animals/sea/shell",
+   "tags": [
+    "beach",
+    "cockle",
+    "grey",
+    "nature",
+    "ocean",
+    "rust",
+    "sandy",
+    "sea",
+    "shell",
+    "shore",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.054,
+    0.037,
+    0.048
+   ],
+   "glb": "models/GN_Shell_Cockle_01.glb",
+   "thumb": "thumbs/GN_Shell_Cockle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Bands",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandy",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#B4704A",
+     "swap": {
+      "35": "#B4704A",
+      "58": "#7A4A34"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8C8E92",
+     "swap": {
+      "35": "#8C8E92",
+      "58": "#55565A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Shell_Conch_01",
+   "name": "Conch shell",
+   "type": "animals/sea/shell",
+   "tags": [
+    "beach",
+    "brown",
+    "conch",
+    "cream",
+    "nature",
+    "ocean",
+    "peach",
+    "pink",
+    "sea",
+    "shell",
+    "shore",
+    "spiral",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1238,
+   "size": [
+    0.167,
+    0.149,
+    0.182
+   ],
+   "glb": "models/GN_Shell_Conch_01.glb",
+   "thumb": "thumbs/GN_Shell_Conch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Bands",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Lip",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Inside",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#E8DDBE",
+     "swap": {}
+    },
+    {
+     "name": "Peach",
+     "hex": "#EBC2A0",
+     "swap": {
+      "17": "#EBC2A0",
+      "16": "#E88A80",
+      "66": "#C8605C"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#C9A06A",
+     "swap": {
+      "17": "#C9A06A",
+      "35": "#7A4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Shell_Scallop_01",
+   "name": "Scallop shell",
+   "type": "animals/sea/shell",
+   "tags": [
+    "beach",
+    "nature",
+    "ocean",
+    "purple",
+    "rose",
+    "scallop",
+    "sea",
+    "shell",
+    "shore",
+    "water",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 968,
+   "size": [
+    0.08,
+    0.028,
+    0.051
+   ],
+   "glb": "models/GN_Shell_Scallop_01.glb",
+   "thumb": "thumbs/GN_Shell_Scallop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Inside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Rose",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#D9A93A",
+     "swap": {
+      "79": "#D9A93A",
+      "17": "#F0DCA0"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#7A4A7A",
+     "swap": {
+      "79": "#7A4A7A",
+      "17": "#C9A6C4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Shell_Whelk_01",
+   "name": "Whelk shell",
+   "type": "animals/sea/shell",
+   "tags": [
+    "beach",
+    "grey",
+    "nature",
+    "ocean",
+    "rust",
+    "sandy",
+    "sea",
+    "shell",
+    "shore",
+    "spiral",
+    "water",
+    "whelk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1198,
+   "size": [
+    0.058,
+    0.046,
+    0.083
+   ],
+   "glb": "models/GN_Shell_Whelk_01.glb",
+   "thumb": "thumbs/GN_Shell_Whelk_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Bands",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Lip",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Inside",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandy",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#9A9A94",
+     "swap": {
+      "35": "#9A9A94",
+      "58": "#62625E"
+     }
+    },
+    {
+     "name": "Rust",
+     "hex": "#B4704A",
+     "swap": {
+      "35": "#B4704A",
+      "58": "#7A3E2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Starfish_01",
+   "name": "Starfish",
+   "type": "animals/sea/starfish",
+   "tags": [
+    "animal",
+    "ocean",
+    "orange",
+    "red",
+    "reef",
+    "sea",
+    "shore",
+    "starfish",
+    "violet",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1682,
+   "size": [
+    0.202,
+    0.019,
+    0.18
+   ],
+   "glb": "models/GN_Starfish_01.glb",
+   "thumb": "thumbs/GN_Starfish_01.png",
+   "parts": {},
+   "clips": [
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Knobs",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Grooves",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Madreporite",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#7A58A8",
+     "swap": {
+      "100": "#7A58A8",
+      "10": "#B79AD8"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "100": "#B8443B",
+      "10": "#E08A70"
      }
     }
    ]

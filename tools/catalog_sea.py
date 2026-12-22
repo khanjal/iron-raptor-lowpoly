@@ -1,12 +1,15 @@
 """Sea life (art/scripts/sea_*.py): how the models are built, how the browser describes them and their paints.
 
 Plain data like catalog.py, which merges BUILD_SEA, ASSETS_SEA and PAINTS_SEA at its end. The group "sea" builds one model at a time with its clips
-(Swim and Idle), so tools/build_site_assets.py takes ONLY=["perch"] as for the animals.
+(Swim or Walk, and Idle; the shells and corals stand still), so tools/build_site_assets.py takes ONLY=["perch"] as for the animals.
 """
 
 SEA = {"perch": "GN_Perch_01", "trout": "GN_Trout_01", "clownfish": "GN_Clownfish_01", "blue_tang": "GN_BlueTang_01",
        "great_white": "GN_GreatWhiteShark_01", "hammerhead": "GN_Hammerhead_01", "manta": "GN_MantaRay_01", "dolphin": "GN_Dolphin_01",
-       "orca": "GN_Orca_01", "humpback": "GN_HumpbackWhale_01", "seal": "GN_Seal_01", "turtle": "GN_SeaTurtle_01"}
+       "orca": "GN_Orca_01", "humpback": "GN_HumpbackWhale_01", "seal": "GN_Seal_01", "turtle": "GN_SeaTurtle_01",
+       "octopus": "GN_Octopus_01", "jellyfish": "GN_Jellyfish_01", "crab": "GN_ShoreCrab_01", "starfish": "GN_Starfish_01",
+       "scallop": "GN_Shell_Scallop_01", "whelk": "GN_Shell_Whelk_01", "cockle": "GN_Shell_Cockle_01", "conch": "GN_Shell_Conch_01",
+       "branch_coral": "GN_Coral_Branch_01", "brain_coral": "GN_Coral_Brain_01", "fan_coral": "GN_Coral_Fan_01"}
 
 BUILD_SEA = {"sea": {"kind": "sea", "sea": SEA, "ids": list(SEA.values())}}
 
@@ -23,6 +26,17 @@ ASSETS_SEA = {
     "GN_HumpbackWhale_01": {"name": "Humpback whale", "type": "animals/sea/whale", "tags": "animal whale mammal sea ocean water wild big", "group": None},
     "GN_Seal_01": {"name": "Harbour seal", "type": "animals/sea/seal", "tags": "animal seal mammal sea ocean water coast shore wild grey spotted", "group": None},
     "GN_SeaTurtle_01": {"name": "Green sea turtle", "type": "animals/sea/turtle", "tags": "animal turtle reptile sea ocean water wild green", "group": None},
+    "GN_Octopus_01": {"name": "Common octopus", "type": "animals/sea/octopus", "tags": "animal octopus sea ocean water reef wild brown eight arms", "group": None},
+    "GN_Jellyfish_01": {"name": "Moon jellyfish", "type": "animals/sea/jellyfish", "tags": "animal jellyfish sea ocean water wild clear see-through", "group": None},
+    "GN_ShoreCrab_01": {"name": "Shore crab", "type": "animals/sea/crab", "tags": "animal crab sea ocean water shore coast beach wild green claws", "group": None},
+    "GN_Starfish_01": {"name": "Starfish", "type": "animals/sea/starfish", "tags": "animal starfish sea ocean water shore reef wild orange", "group": None},
+    "GN_Shell_Scallop_01": {"name": "Scallop shell", "type": "animals/sea/shell", "tags": "sea ocean water beach shore shell nature scallop", "group": None},
+    "GN_Shell_Whelk_01": {"name": "Whelk shell", "type": "animals/sea/shell", "tags": "sea ocean water beach shore shell nature whelk spiral", "group": None},
+    "GN_Shell_Cockle_01": {"name": "Cockle shell", "type": "animals/sea/shell", "tags": "sea ocean water beach shore shell nature cockle", "group": None},
+    "GN_Shell_Conch_01": {"name": "Conch shell", "type": "animals/sea/shell", "tags": "sea ocean water beach shore shell nature conch spiral pink", "group": None},
+    "GN_Coral_Branch_01": {"name": "Staghorn coral", "type": "animals/sea/coral", "tags": "sea ocean water reef coral nature branching", "group": None},
+    "GN_Coral_Brain_01": {"name": "Brain coral", "type": "animals/sea/coral", "tags": "sea ocean water reef coral nature round", "group": None},
+    "GN_Coral_Fan_01": {"name": "Sea fan", "type": "animals/sea/coral", "tags": "sea ocean water reef coral nature fan purple", "group": None},
 }
 
 # At most five parts each (paints.MAX_PARTS): the areas a person would colour apart.
@@ -68,4 +82,61 @@ PAINTS_SEA = {
                    "presets": {"Silver": {"set": {"Coat": "#B4B9BE", "Belly and muzzle": "#DCDDDC", "Spots": "#6A7077"}},
                                "Dark": {"set": {"Coat": "#4A4E55", "Belly and muzzle": "#73767B", "Spots": "#262A30"}},
                                "White pup": {"set": {"Coat": "#EEEBE0", "Belly and muzzle": "#F7F5EC", "Spots": "#EEEBE0"}}}},
+    "GN_Octopus_01": {"base": "Brown",
+                    "parts": {"Skin": "terracotta", "Underside": "pink", "Blotches": "rust", "Suckers": "cream", "Eyes": "golden"},
+                    "presets": {
+                             "Red": {"set": {"Skin": "#B8443B", "Blotches": "#D97A5A", "Underside": "#E8B0A0"}},
+                             "Blue": {"set": {"Skin": "#4A6A8C", "Blotches": "#6F93B4", "Underside": "#B7C9DA"}}}},
+    "GN_Jellyfish_01": {"base": "Clear",
+                    "parts": {"Rings": "fabric_pink", "Arms": "pink", "Tentacles": "cream", "Stomach": "alien_violet"},
+                    "presets": {
+                             "Pink": {"set": {"Rings": "#C0486A", "Arms": "#D9788C", "Tentacles": "#E8A6B8"}},
+                             "Blue": {"set": {"Rings": "#4A7FD0", "Arms": "#8FB0E0", "Tentacles": "#B7C9DA", "Stomach": "#2B4C78"}}}},
+    "GN_ShoreCrab_01": {"base": "Green",
+                    "parts": {"Shell": "fabric_green", "Legs": "mould", "Shell relief": "leaf_dark", "Underside": "cream", "Joints": "food_orange"},
+                    "presets": {
+                             "Red": {"set": {"Shell": "#A6403A", "Legs": "#B45A40", "Shell relief": "#7A2C2A", "Underside": "#E0B090"}},
+                             "Blue": {"set": {"Shell": "#3F6A9A", "Legs": "#5B88B8", "Shell relief": "#2B4C78", "Underside": "#B7C9DA"}}}},
+    "GN_Starfish_01": {"base": "Orange",
+                    "parts": {"Skin": "food_orange", "Knobs": "straw", "Underside": "cream", "Grooves": "tan", "Madreporite": "horn_cream"},
+                    "presets": {
+                             "Violet": {"set": {"Skin": "#7A58A8", "Knobs": "#B79AD8"}},
+                             "Red": {"set": {"Skin": "#B8443B", "Knobs": "#E08A70"}}}},
+    "GN_Shell_Scallop_01": {"base": "Rose",
+                    "parts": {"Shell": "terracotta", "Bands": "horn_cream", "Inside": "cream"},
+                    "presets": {
+                             "Yellow": {"set": {"Shell": "#D9A93A", "Bands": "#F0DCA0"}},
+                             "Purple": {"set": {"Shell": "#7A4A7A", "Bands": "#C9A6C4"}}}},
+    "GN_Shell_Whelk_01": {"base": "Sandy",
+                    "parts": {"Shell": "tan", "Bands": "fabric_brown", "Lip": "horn_cream", "Inside": "dark_brown"},
+                    "presets": {
+                             "Grey": {"set": {"Shell": "#9A9A94", "Bands": "#62625E"}},
+                             "Rust": {"set": {"Shell": "#B4704A", "Bands": "#7A3E2A"}}}},
+    "GN_Shell_Cockle_01": {"base": "Sandy",
+                    "parts": {"Shell": "tan", "Bands": "fabric_brown"},
+                    "presets": {
+                             "Rust": {"set": {"Shell": "#B4704A", "Bands": "#7A4A34"}},
+                             "Grey": {"set": {"Shell": "#8C8E92", "Bands": "#55565A"}}}},
+    "GN_Shell_Conch_01": {"base": "Cream",
+                    "parts": {"Shell": "horn_cream", "Bands": "tan", "Lip": "pink", "Inside": "fabric_pink"},
+                    "presets": {
+                             "Peach": {"set": {"Shell": "#EBC2A0", "Lip": "#E88A80", "Inside": "#C8605C"}},
+                             "Brown": {"set": {"Shell": "#C9A06A", "Bands": "#7A4A2E"}}}},
+    "GN_Coral_Branch_01": {"base": "Terracotta",
+                    "parts": {"Branches": "terracotta", "Tips": "horn_cream", "Base": "fabric_brown"},
+                    "presets": {
+                             "Violet": {"set": {"Branches": "#7A58A8", "Tips": "#D0C0E8"}},
+                             "Green": {"set": {"Branches": "#5E8C4A", "Tips": "#D9E8A0"}},
+                             "Pink": {"set": {"Branches": "#D9788C", "Tips": "#F2D4CE"}}}},
+    "GN_Coral_Brain_01": {"base": "Green",
+                    "parts": {"Ridges": "leaf_dark", "Grooves": "tan"},
+                    "presets": {
+                             "Brown": {"set": {"Ridges": "#8A5A3A", "Grooves": "#D9B987"}},
+                             "Violet": {"set": {"Ridges": "#6E4FA0", "Grooves": "#C0A8E0"}}}},
+    "GN_Coral_Fan_01": {"base": "Violet",
+                    "parts": {"Net": "alien_violet"},
+                    "presets": {
+                             "Red": {"set": {"Net": "#B8443B"}},
+                             "Orange": {"set": {"Net": "#E8922A"}},
+                             "Yellow": {"set": {"Net": "#D9B957"}}}},
 }

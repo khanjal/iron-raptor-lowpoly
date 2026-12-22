@@ -1,4 +1,4 @@
-"""Build the sea animals as skinned, animated models (Swim and Idle). Run in Blender:
+"""Build the sea animals as skinned, animated models (Swim or Walk, and Idle) and the static shells and corals. Run in Blender:
 import runpy; runpy.run_path(r"<repo>/art/scripts/sea_life.py", run_name="__main__")
 Optional global SEA_LIST (keys of CREATURES). Sizes and details are in docs/assets/briefs/sea-life.md.
 """
@@ -18,9 +18,13 @@ import sea_rays
 import sea_whales
 import sea_seal
 import sea_turtle
+import sea_soft
+import sea_crab
+import sea_star
+import sea_shells
 
 for _m in (common, sea_shapes, sea_rig, sea_fish, sea_sharks, sea_mammals, sea_rays, sea_whales,
-           sea_seal, sea_turtle):
+           sea_seal, sea_turtle, sea_soft, sea_crab, sea_star, sea_shells):
     importlib.reload(_m)
 
 key_clips = sea_rig.key_clips
@@ -37,14 +41,27 @@ CREATURES = {                        # key -> (builder(id) -> Sea, id)
     "humpback": (sea_whales.humpback, "GN_HumpbackWhale_01"),
     "seal": (sea_seal.seal, "GN_Seal_01"),
     "turtle": (sea_turtle.green_turtle, "GN_SeaTurtle_01"),
+    "octopus": (sea_soft.octopus, "GN_Octopus_01"),
+    "jellyfish": (sea_soft.jellyfish, "GN_Jellyfish_01"),
+    "crab": (sea_crab.crab, "GN_ShoreCrab_01"),
+    "starfish": (sea_star.starfish, "GN_Starfish_01"),
+    "scallop": (sea_shells.scallop, "GN_Shell_Scallop_01"),
+    "whelk": (sea_shells.whelk, "GN_Shell_Whelk_01"),
+    "cockle": (sea_shells.cockle, "GN_Shell_Cockle_01"),
+    "conch": (sea_shells.conch, "GN_Shell_Conch_01"),
+    "branch_coral": (sea_shells.branch_coral, "GN_Coral_Branch_01"),
+    "brain_coral": (sea_shells.brain_coral, "GN_Coral_Brain_01"),
+    "fan_coral": (sea_shells.fan_coral, "GN_Coral_Fan_01"),
 }
 
 
-def build_rigged(key):
-    """Build sea animal `key` as one skinned mesh with its armature, in a collection of its own. Returns (mesh, rig, coll, clips),
-    clips being the (name, pose, frames, fps) to key."""
+def build(key):
+    """Build sea thing `key` in a collection of its own. Returns (mesh, rig, coll, clips); rig is None and clips empty for the shells and corals."""
     builder, ident = CREATURES[key]
     sea = builder(ident)
+    if not sea.clips:
+        mesh, coll = sea_rig.static(sea)
+        return mesh, None, coll, []
     mesh, rig, coll = sea_rig.finish(sea)
     return mesh, rig, coll, sea.clips
 
@@ -52,9 +69,10 @@ def build_rigged(key):
 def run(names=None):
     x = 0.0
     for key in [k for k in CREATURES if not names or k in names]:
-        _, rig, _, clips = build_rigged(key)
-        key_clips(rig, clips)
-        rig.location.x = x
+        mesh, rig, _, clips = build(key)
+        if clips:
+            key_clips(rig, clips)
+        (rig or mesh).location.x = x
         x += 6.0
         print(key, [c[0] for c in clips])
 

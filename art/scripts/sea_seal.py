@@ -63,24 +63,56 @@ def _spots(sea):
         S.spot(body, index, S.BLACK, (.16, .16))
 
 
-def _onto(sea, x, z, direction):
-    """(point, outward) on the body where a ray from the front meets it."""
-    out = S.V(direction).normalized()
-    point, _, _ = S.hit(sea.shell(S.BODY), sea.pt(x, .05, z) + out * sea.length, -out)
-    return point, out
+# the muzzle block: (s, width and height as shares of the full section), back to front
+MUZZLE = ((.030, .85, .85), (.006, 1.0, 1.0), (-.010, .96, .92), (-.018, .70, .68))
+# its section, left side from the top round to the groove under the nose: (x, height over the middle)
+MUZZLE_HALF = ((.016, .014), (.0255, .004), (.025, -.007), (.015, -.017))
+MUZZLE_TOP, MUZZLE_GROOVE, MUZZLE_Z = .016, -.010, -.0185
+
+
+def _muzzle_ring(sea, s, wide, high, middle):
+    left = [(x * wide, z * high) for x, z in MUZZLE_HALF]
+    ring = [(0, MUZZLE_TOP * high)] + left + [(0, MUZZLE_GROOVE * high)] + [(-x, z) for x, z in left[::-1]]
+    return [sea.pt(x, s, middle + z) for x, z in ring]
+
+
+def _pad(edge, centre, side):
+    """A fan from the pad's middle to its edge, wound for the side."""
+    return [(PALE, [a, b, centre] if side > 0 else [b, a, centre]) for a, b in zip(edge, edge[1:] + edge[:1])]
+
+
+def _muzzle_block(sea):
+    """One broad rounded block: the pads are the two halves of its front, with a shallow groove between them."""
+    middle = _lift(0) + MUZZLE_Z
+    rings = [_muzzle_ring(sea, s, w, h, middle) for s, w, h in MUZZLE]
+    n = len(rings[0])
+    faces = [(PALE, rings[0])]
+    for a, b in zip(rings, rings[1:]):
+        faces += [(PALE, S._handed([a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]])) for j in range(n)]
+    front, half = rings[-1], len(MUZZLE_HALF)
+    top, groove = (S.V((0, front[i].y + .004 * sea.length, front[i].z)) for i in (0, half + 1))
+    dots = []
+    for side in (1, -1):
+        pts = front[1:half + 1] if side > 0 else front[half + 2:][::-1]
+        pad = sum(pts, S.V()) / len(pts)
+        pad = S.V((side * .011 * sea.length, front[1].y - .0035 * sea.length, pad.z))
+        dots += [len(faces) + k for k in (1, 2, 3)]
+        faces += _pad([top] + pts + [groove, (top + groove) / 2], pad, side)
+    # the two front planes leave the last ring's midline points; give the side walls the same recessed ones
+    moved = {tuple(front[0]): top, tuple(front[half + 1]): groove}
+    faces = [(c, [moved.get(tuple(p), p) for p in pts]) for c, pts in faces]
+    block = S.make_shell("muzzle", faces, S.EYE, S.BODY)
+    for i in dots:
+        S.inset(block, i, .22, NOSE)
+    return block
 
 
 def _muzzle(sea, skin):
-    length, up = sea.length, _lift(0)
-    point, out = _onto(sea, .0115, up - .0125, (.2, -1, 0))
-    pad = sea_whales.knob("pad_L", S.BODY, point, out, .0175 * length, .009 * length, PALE, 8, True)
-    front = [i for i, f in enumerate(pad.faces) if len(f) == 3]
-    for i in front[::3]:
-        S.inset(pad, i, .34, NOSE)
-    sea.add(pad, skin)
-    sea.add(S.mirrored(pad, "pad_R"), skin)
-    point, out = _onto(sea, 0, up + .001, (0, -1, .2))
-    nose = sea_whales.knob("nose", S.BODY, point + out * (.004 * length), out, .0145 * length, .007 * length, NOSE)
+    length = sea.length
+    sea.add(_muzzle_block(sea), skin)
+    point = sea.pt(0, MUZZLE[-1][0] + .006, _lift(0) + MUZZLE_Z + MUZZLE_TOP * .72)
+    out = S.V((0, -1, .45)).normalized()
+    nose = sea_whales.knob("nose", "muzzle", point + out * (.004 * length), out, .0145 * length, .007 * length, NOSE)
     sea.add(nose, skin)
     for side, tag in ((1, "L"), (-1, "R")):
         tip = point + out * (.0105 * length)
@@ -96,7 +128,7 @@ def _muzzle(sea, skin):
 def _face(sea, head):
     _muzzle(sea, head)
     body = sea.shell(S.BODY)
-    path = [(sea.pt(0, s, z + _lift(s)).y, sea.pt(0, s, z + _lift(s)).z) for s, z in ((.006, -.0265), (.024, -.031), (.046, -.031), (.064, -.036))]
+    path = [(sea.pt(0, s, z + _lift(s)).y, sea.pt(0, s, z + _lift(s)).z) for s, z in ((.012, -.029), (.024, -.031), (.046, -.031), (.064, -.036))]
     line = S.strip("mouth_L", (body,), path, .007 * sea.length, NOSE)
     sea.add(line, head)
     sea.add(S.mirrored(line, "mouth_R"), head)

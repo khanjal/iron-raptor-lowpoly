@@ -1,5 +1,6 @@
 """The sea animals (site/models, art/scripts/sea_*.py): their clips, floor, shells that stay joined and face out, mirrored colours, size and budget."""
 import copy
+import itertools
 import json
 import unittest
 from pathlib import Path
@@ -9,20 +10,29 @@ from tests import glbrig, glbskin
 SITE = Path(__file__).resolve().parents[1] / "site"
 TYPES = ("animals/fish/", "animals/sea/")
 MOVE = {"Swim", "Walk"}
-IDLE_ONLY = {"animals/sea/starfish"}
+STARFISH = "animals/sea/starfish"
+IDLE_ONLY = {STARFISH}
 LENGTH = {"animals/fish/perch": 0.25, "animals/fish/trout": 0.40, "animals/fish/clownfish": 0.10, "animals/fish/blue-tang": 0.25,   # metres, nose to tail
           "animals/fish/great-white": 4.5, "animals/fish/hammerhead": 3.0, "animals/fish/manta": 2.85, "animals/sea/dolphin": 2.6,
-          "animals/sea/orca": 7.0, "animals/sea/whale": 14.0, "animals/sea/seal": 1.75, "animals/sea/turtle": 1.33}
-ONE_SIDED = set()            # ids whose colours do not mirror left to right
+          "animals/sea/orca": 7.0, "animals/sea/whale": 14.0, "animals/sea/seal": 1.75, "animals/sea/turtle": 1.33,
+          "animals/sea/octopus": 0.89, "animals/sea/jellyfish": 0.307, "animals/sea/crab": 0.18, STARFISH: 0.20}
+# these are measured across (the larger horizontal span: curled arms, bell, legs), the others nose to tail
+ACROSS = {"animals/sea/octopus", "animals/sea/jellyfish", "animals/sea/crab", STARFISH}
+# ids whose colours do not mirror left to right, and why
+ONE_SIDED = {"GN_Octopus_01",            # the funnel is on one side, as in life
+             "GN_ShoreCrab_01",          # one claw is larger than the other
+             "GN_Shell_Whelk_01", "GN_Shell_Conch_01",                        # spiral shells
+             "GN_Coral_Branch_01", "GN_Coral_Brain_01", "GN_Coral_Fan_01"}    # corals grow irregularly
 TRIANGLES = 2700
+MORE_TRIANGLES = {"GN_Octopus_01": 3000}     # eight separate arms, their web and suckers on the curled tips
 FLOOR = 0.0005               # of the length, how far below y = 0 a key may dip
 NEAR = 0.004                 # of the length, how close a mirrored face must be to one of its colour
 SAMPLES = 6                  # poses of each clip looked at for parts coming apart
 
 
-def rows():
+def rows(rigged=True):
     assets = json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))["assets"]
-    return [a for a in assets if a["type"].startswith(TYPES) and a["rigged"]]
+    return [a for a in assets if a["type"].startswith(TYPES) and a["rigged"] == rigged]
 
 
 def length_of(model):
@@ -30,8 +40,15 @@ def length_of(model):
     return max(zs) - min(zs)
 
 
+def span_of(a, model):
+    """The length the table gives: across the model for those in ACROSS, else nose to tail."""
+    if a["type"] not in ACROSS:
+        return length_of(model)
+    return max(max(p[k] for part in model.parts for p in part.points) - min(p[k] for part in model.parts for p in part.points) for k in (0, 2))
+
+
 def lowest(model, pose):
-    return min(p[1] for points in model.skinned(pose) for p in points)
+    return model.lowest(pose)
 
 
 def inside_out(model):
@@ -53,31 +70,34 @@ def _near(point, tri, tol):
     return True
 
 
-def _by_colour(model, tol):
-    """swatch -> [(triangle, its box grown by tol)]."""
-    by_colour = {}
-    for part in model.parts:
-        for face, colour in zip(part.faces, part.swatches):
-            tri = [part.points[v] for v in face]
-            box = [(min(p[k] for p in tri) - tol, max(p[k] for p in tri) + tol) for k in range(3)]
-            by_colour.setdefault(colour, []).append((tri, box))
-    return by_colour
+def _cells(tri, tol, cell):
+    """The cells of a cube grid that a triangle's box, grown by tol, reaches into."""
+    spans = [range(int((min(p[k] for p in tri) - tol) // cell), int((max(p[k] for p in tri) + tol) // cell) + 1) for k in range(3)]
+    return itertools.product(*spans)
 
 
-def _covered(point, faces, tol):
-    return any(all(lo <= point[k] <= hi for k, (lo, hi) in enumerate(box)) and _near(point, tri, tol) for tri, box in faces)
+def _grid(model, tol, cell):
+    """The faces as (swatch, triangle), and (swatch, cell) -> the triangles of that colour that reach into the cell."""
+    faces = [(colour, [part.points[v] for v in face]) for part in model.parts for face, colour in zip(part.faces, part.swatches)]
+    grid = {}
+    for colour, tri in faces:
+        for key in _cells(tri, tol, cell):
+            grid.setdefault((colour, key), []).append(tri)
+    return grid, faces
 
 
 def unmirrored(model):
     """Faces whose mirror image (x -> -x) lies on no face of the same colour."""
     tol = NEAR * length_of(model)
+    cell = 16 * tol
+    grid, faces = _grid(model, tol, cell)
     bad = []
-    for colour, faces in _by_colour(model, tol).items():
-        for tri, _ in faces:
-            mid = [sum(p[k] for p in tri) / 3 for k in range(3)]
-            mid[0] = -mid[0]
-            if not _covered(mid, faces, tol):
-                bad.append((colour, mid))
+    for colour, tri in faces:
+        mid = [sum(p[k] for p in tri) / 3 for k in range(3)]
+        mid[0] = -mid[0]
+        near = grid.get((colour, tuple(int(c // cell) for c in mid)), ())
+        if not any(_near(mid, other, tol) for other in near):
+            bad.append((colour, mid))
     return bad
 
 
@@ -126,9 +146,37 @@ class Group(unittest.TestCase):
     def test_triangles_and_real_length(self):
         for a in self.rows:
             with self.subTest(a["id"]):
-                self.assertLessEqual(a["triangles"], TRIANGLES)
+                self.assertLessEqual(a["triangles"], MORE_TRIANGLES.get(a["id"], TRIANGLES))
                 real = LENGTH[a["type"]]
-                self.assertAlmostEqual(length_of(self.models[a["id"]]), real, delta=0.05 * real)
+                self.assertAlmostEqual(span_of(a, self.models[a["id"]]), real, delta=0.05 * real)
+
+
+class StillLife(unittest.TestCase):
+    """The shells and corals: no rig, the same closed and facing-out shells, mirrored where they should be, on the floor and in budget."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = rows(False)
+        cls.models = {a["id"]: glbskin.Static(SITE / a["glb"]) for a in cls.rows}
+
+    def test_every_shell_is_closed_and_faces_out(self):
+        self.assertTrue(self.rows)
+        for name, model in self.models.items():
+            with self.subTest(name):
+                self.assertEqual(inside_out(model), [])
+
+    def test_colours_mirror_left_to_right(self):
+        for name, model in self.models.items():
+            if name not in ONE_SIDED:
+                with self.subTest(name):
+                    self.assertEqual(unmirrored(model)[:5], [])
+
+    def test_triangles_and_floor(self):
+        for a in self.rows:
+            with self.subTest(a["id"]):
+                self.assertLessEqual(a["triangles"], TRIANGLES)
+                low = min(p[1] for part in self.models[a["id"]].parts for p in part.points)
+                self.assertAlmostEqual(low, 0.0, delta=FLOOR * 0.5)
 
 
 class TheChecksCanFail(unittest.TestCase):

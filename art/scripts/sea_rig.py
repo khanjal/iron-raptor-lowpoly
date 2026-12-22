@@ -24,6 +24,19 @@ SHELLS = {}                          # mesh name -> [(shell name, kind, on, firs
 # ----------------------------------------------------------------------------------------------------------------------
 # Skins
 # ----------------------------------------------------------------------------------------------------------------------
+def frame(direction, down):
+    """The rotation that takes X to the direction and -Z to `down` (made square to it)."""
+    a = Vector(direction).normalized()
+    b = -Vector(down)
+    b = (b - a * a.dot(b)).normalized()
+    return Matrix((a, b.cross(a), b)).transposed()
+
+
+def swing(rest, rest_down, now, now_down):
+    """The rotation that carries a direction and its underside from where they rest to where they should be."""
+    return (frame(now, now_down) @ frame(rest, rest_down).inverted()).to_quaternion()
+
+
 def rigid(bone):
     return lambda co: {bone: 1.0}
 
@@ -88,11 +101,34 @@ def limb(sea, name, points, parent, base_skin):
 def finish(sea):
     """(mesh, rig, coll) from a Sea: lowest point put on the floor, the faces painted, vertex groups from the skins."""
     coll = common.fresh_collection(sea.name)
-    lift = V((0, 0, -min(v.z for sh in sea.shells for v in sh.verts)))
+    lift = _floor(sea)
+    mesh, weights, ranges = _mesh(coll, sea, lift)
+    _groups(mesh, sea, weights)
+    rig = _armature(coll, sea, lift)
+    mesh.parent = rig
+    mesh.modifiers.new("Armature", "ARMATURE").object = rig
+    SHELLS[mesh.name] = ranges
+    return mesh, rig, coll
+
+
+def static(sea):
+    """(mesh, coll) of a Sea that does not move (shells, corals): no rig, its lowest point on the floor."""
+    coll = common.fresh_collection(sea.name)
+    mesh, _, ranges = _mesh(coll, sea, _floor(sea))
+    SHELLS[mesh.name] = ranges
+    return mesh, coll
+
+
+def _floor(sea):
+    return V((0, 0, -min(v.z for sh in sea.shells for v in sh.verts)))
+
+
+def _mesh(coll, sea, lift):
     verts, faces, colours, weights, ranges = [], [], [], [], []
     for sh in sea.shells:
         first, first_face = len(verts), len(faces)
-        weights.extend(sh.skin(v) for v in sh.verts)
+        if sh.skin:
+            weights.extend(sh.skin(v) for v in sh.verts)
         verts.extend(v + lift for v in sh.verts)
         faces.extend([i + first for i in f] for f in sh.faces)
         colours.extend(sh.colours)
@@ -102,12 +138,7 @@ def finish(sea):
     _paint(me, colours)
     mesh = bpy.data.objects.new(common.name_prefix() + sea.name, me)
     coll.objects.link(mesh)
-    _groups(mesh, sea, weights)
-    rig = _armature(coll, sea, lift)
-    mesh.parent = rig
-    mesh.modifiers.new("Armature", "ARMATURE").object = rig
-    SHELLS[mesh.name] = ranges
-    return mesh, rig, coll
+    return mesh, weights, ranges
 
 
 def _paint(me, colours):
