@@ -31,3 +31,14 @@ None of these existed in the game's art either, so they are new work, not import
 - The auto-detected "Main" paint part is the floor for the farmhouse and the mobile home and the roof for the diner (white or neutral walls lose to a coloured swatch), so the viewer's common-colour presets repaint those, not the walls. Fix with `PAINTS` entries when presets are wanted.
 - Windows use the solid `glass` swatch (not `clear_glass`): they render as opaque pale-blue panes, as in the game.
 - `make_manifest.py --catalog-only` would change six unrelated entries (caterpillar, ambulance, sheriff car, van, sedan, tractor) because the manifest on main predates their rebuilt GLBs; they were left as on main. Whoever runs it next will flip them.
+
+## The redraw: what reads at 256 px
+Footprints, openings, floor levels and heights are unchanged. Windows with a room behind are clear glass.
+- Farmhouse: long two-storey white house, dark roof, full porch with a rail, brick chimney.
+- Barn: gambrel roof, pointed hay hood, two cupolas, X-braced sliding doors; empty stalls inside.
+- Workshop: low wide gable, hood over the door, stovepipe, bench window.
+- Shed: board and batten, Z-braced door. Coop: hen house on legs, nest box, cleated ramp, wire run.
+- Outhouse: tin gable, plank door with a crescent moon. Well: stone ring, little roof, windlass and bucket.
+- Silo: banded tower, domed cap, ladder chute. Windmill: many-bladed wheel, red-tipped tail, braced tower.
+- Trailer: long rounded-eave box, stripe, steps, hitch. Garage: ribbed sectional door with lights.
+- Town house: steep side gable, covered stoop, shutters, chimney. Diner: stainless bands, window wall onto booths, pole sign.

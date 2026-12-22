@@ -46,15 +46,15 @@ def mailbox():
     chamfer_box(p, WOOD_DARK, (0, 0.0, 1.036), (0.15, 0.36, 0.028), 0.006)
     rod(p, WOOD_DARK, (0, -0.01, 0.78), (0, -0.14, 1.03), 0.05, 0.05)
     mailbox_box(p)
-    p.cyl(METAL_GALV, (0.09, 0.0, 1.2), 0.022, 0.028, n=8, axis="x")
+    p.cyl(METAL_GALV, (0.091, 0.0, 1.2), 0.022, 0.028, n=8, axis="x")
     for s in (-1, 1):
         p.box(PAINT_WHITE, (s * 0.101, 0.09, 1.12), (0.004, 0.14, 0.05))
     with p.part("Flap", pivot=(0.0, -0.206, 1.05), kind=HINGE, axis="x", limit=90):
         prism_y(p, METAL_DARK, arch_outline(0.104, 1.05, 0.1), -0.212, -0.2)
         p.box(METAL_GALV, (0, -0.217, 1.225), (0.04, 0.012, 0.022))
     with p.part("Flag", pivot=(0.1, 0.0, 1.2), kind=HINGE, axis="y", limit=90):
-        p.box(CLOTH_RED, (0.108, 0.0, 1.2685), (0.01, 0.024, 0.143))
-        p.box(CLOTH_RED, (0.108, 0.047, 1.3), (0.008, 0.08, 0.072))
+        p.box(CLOTH_RED, (0.1105, 0.0, 1.277), (0.01, 0.024, 0.126))
+        p.box(CLOTH_RED, (0.11, 0.047, 1.3), (0.008, 0.08, 0.072))
     p.slot(INSIDE, (0, 0, 1.062), (0.16, 0.34, 0.15))
     return p
 
@@ -201,7 +201,7 @@ def crate_lid(p):
     """The crate's lid: three planks and two battens, hinged along the back."""
     with p.part("Lid", pivot=(0.0, 0.26, 0.466), kind=HINGE, axis="x", limit=-110):
         for x in (-0.172, 0.0, 0.172):
-            p.box(WOOD_LIGHT, (x, 0, 0.481), (0.17, 0.52, 0.03))
+            p.box(WOOD_LIGHT, (x, 0, 0.4798), (0.17, 0.52, 0.03))
         for y in (-0.19, 0.19):
             p.box(WOOD_DARK, (0, y, 0.495), (0.5, 0.06, 0.01))
 
@@ -308,7 +308,8 @@ def straw_tufts(p, x, half_y, top, rng, count=9):
     for _ in range(count):
         y, z = rng.uniform(-half_y, half_y), rng.uniform(0.04, top)
         out = math.copysign(rng.uniform(0.02, 0.04), x)
-        hull(p, HAY, [(x, y - 0.02, z), (x, y + 0.02, z), (x, y, z + 0.025), (x + out, y + rng.uniform(-0.02, 0.02), z)])
+        base = x - math.copysign(rng.uniform(0.004, 0.02), x)
+        hull(p, HAY, [(base, y - 0.02, z), (base, y + 0.02, z), (base, y, z + 0.025), (x + out, y + rng.uniform(-0.02, 0.02), z)])
 
 
 def hay_square():
@@ -331,7 +332,7 @@ def hay_round():
     p.loft_rings(HAY, [common.ring_y(y, 0, 0.6, r, r, n=14, p=2.0) for y, r in drum])
     for side in (-1, 1):
         for radius, colour, depth in ((0.42, WOOD_DARK, 0.004), (0.36, HAY, 0.008), (0.22, WOOD_DARK, 0.012), (0.17, HAY, 0.016), (0.05, WOOD_DARK, 0.02)):
-            p.cyl(colour, (0, side * (0.595 + depth / 2), 0.6), radius, 0.02 + depth, n=14, axis="y")
+            p.cyl(colour, (0, side * (0.595 + depth), 0.6), radius, 0.02, n=14, axis="y")
     for y in (-0.28, 0.28):
         band = [common.ring_y(y + d, 0, 0.6, r, r, n=14, p=2.0) for d, r in ((-0.02, 0.59), (-0.02, 0.608), (0.02, 0.608), (0.02, 0.59), (-0.02, 0.59))]
         p.loft_rings(WOOD_DARK, band, cap=False)
@@ -372,7 +373,7 @@ def log_rows(p, rows, radius, length):
             x = (i - (count - 1) / 2) * 1.93 * radius
             z = radius * 0.9 + row * radius * 1.62
             colour = WOOD_DARK if (i + row) % 2 else WOOD_LIGHT
-            split_log(p, colour, (x, 0.008 * ((i * 3 + row) % 3 - 1), z), radius * 1.08, length, turn=37 * (i + 2 * row), lie=row == 0)
+            split_log(p, colour, (x, 0.006 * ((i + 2 * row) % 5 - 2), z), radius * 1.08, length, turn=37 * (i + 2 * row), lie=row == 0)
 
 
 def firewood_stack():
@@ -484,10 +485,10 @@ def water_trough():
 def doghouse():
     """A plank kennel: a gable front with an arched doorway, a dark overhanging roof and a name board; empty inside."""
     p = Prop("FM_DogHouse_01")
-    p.box(WOOD_LIGHT, (0, 0, 0.03), (0.8, 1.0, 0.04))
+    p.box(WOOD_LIGHT, (0, 0, 0.03), (0.796, 0.996, 0.04))
     for x in (-0.38, 0.38):
         p.box(WOOD_LIGHT, (x, 0, 0.36), (0.04, 0.96, 0.66))
-        p.box(WOOD_DARK, (x * 1.075, 0, 0.36), (0.012, 0.03, 0.64))
+        p.box(WOOD_DARK, (x * 1.066, 0, 0.36), (0.012, 0.03, 0.64))
         for y in (-0.49, 0.49):
             p.box(WOOD_DARK, (x * 1.02, y, 0.355), (0.06, 0.05, 0.69))
     prism_y(p, WOOD_LIGHT, [(-0.4, 0.69), (0.4, 0.69), (0, 0.95)], -0.5, -0.46)
@@ -497,9 +498,9 @@ def doghouse():
         prism_y(p, WOOD_LIGHT, [(s * 0.4, 0.4), (s * 0.17, 0.4), (s * 0.09, 0.51), (0, 0.55), (0, 0.69), (s * 0.4, 0.69)], -0.5, -0.46)
         prism_y(p, WOOD_DARK, [(s * 0.48, 0.66), (0, 0.97), (0, 1.0), (s * 0.48, 0.71)], -0.58, 0.58)
     p.box(PAINT_WHITE, (0, -0.505, 0.62), (0.28, 0.016, 0.07))
-    frame = ((-0.17, 0.02), (-0.17, 0.4), (-0.09, 0.51), (0, 0.55), (0.09, 0.51), (0.17, 0.4), (0.17, 0.02))
+    frame = ((-0.17, 0.035), (-0.17, 0.4), (-0.09, 0.51), (0, 0.55), (0.09, 0.51), (0.17, 0.4), (0.17, 0.035))
     for (x0, z0), (x1, z1) in zip(frame, frame[1:]):
-        rod(p, WOOD_DARK, (x0, -0.505, z0), (x1, -0.505, z1), 0.04, 0.022)
+        rod(p, WOOD_DARK, (x0, -0.508, z0), (x1, -0.508, z1), 0.04, 0.022)
     p.box(WOOD_DARK, (0, 0.45, 0.33), (0.7, 0.012, 0.56))
     p.slot(INSIDE, (0, 0, 0.05), (0.7, 0.9, 0.55))
     return p
@@ -548,7 +549,7 @@ def toolbox_lid(p):
             p.box(METAL_DARK, (x, 0, 0.202), (0.022, 0.024, 0.036))
         tube(p, METAL_DARK, [(-0.12, 0, 0.224), (0.12, 0, 0.224)], [0.016, 0.016])
         for x in (-0.15, 0.15):
-            p.box(METAL_GALV, (x, -0.111, 0.146), (0.035, 0.008, 0.03))
+            p.box(METAL_GALV, (x, -0.114, 0.146), (0.035, 0.007, 0.03))
 
 
 def toolbox():
@@ -557,7 +558,7 @@ def toolbox():
     p.box(CLOTH_RED, (0, 0, 0.008), (0.49, 0.21, 0.016))
     p.box(METAL_DARK, (0, 0, 0.018), (0.46, 0.18, 0.006))
     for y in (-0.102, 0.102):
-        p.box(CLOTH_RED, (0, y, 0.072), (0.5, 0.015, 0.136))
+        p.box(CLOTH_RED, (0, y, 0.071), (0.5, 0.015, 0.134))
     for x in (-0.242, 0.242):
         p.box(CLOTH_RED, (x, 0, 0.07), (0.015, 0.2, 0.13))
     for x in (-0.15, 0.15):

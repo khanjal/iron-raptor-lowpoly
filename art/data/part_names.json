@@ -408,7 +408,7 @@
   "metal_dark": "Lid"
  },
  "FD_HayFlake_01": {
-  "wood_dark": "Band"
+  "$main": "Straw"
  },
  "FD_SeedBag_01": {
   "plant_green": "Label"
@@ -546,10 +546,6 @@
  "GI_Gate_01": {
   "wood_grey": "Gate posts"
  },
- "GT_MailboxPost_01": {
-  "wood_grey": "Post",
-  "cloth_red": "Flag"
- },
  "GL_BareBulb_01": {
   "metal_dark": "Socket"
  },
@@ -581,11 +577,9 @@
   "metal_galv": "Mast"
  },
  "FM_Generator_01": {
-  "paint_yellow": "Top cover",
-  "rubber": "Feet"
+  "paint_yellow": "Top cover"
  },
  "FM_WaterTrough_01": {
-  "glass": "Water",
   "wood_dark": "Legs"
  },
  "GI_BreadBox_01": {

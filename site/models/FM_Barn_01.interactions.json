@@ -1,0 +1,138 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "FM_Barn_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {
+  "StallL1": {
+   "position": [
+    -9.6,
+    -9.75,
+    0.1
+   ],
+   "size": [
+    6.0,
+    6.2,
+    2.0
+   ],
+   "part": null
+  },
+  "StallL2": {
+   "position": [
+    -9.6,
+    -3.25,
+    0.1
+   ],
+   "size": [
+    6.0,
+    6.2,
+    2.0
+   ],
+   "part": null
+  },
+  "StallL3": {
+   "position": [
+    -9.6,
+    3.25,
+    0.1
+   ],
+   "size": [
+    6.0,
+    6.2,
+    2.0
+   ],
+   "part": null
+  },
+  "StallL4": {
+   "position": [
+    -9.6,
+    9.75,
+    0.1
+   ],
+   "size": [
+    6.0,
+    6.2,
+    2.0
+   ],
+   "part": null
+  },
+  "StallR1": {
+   "position": [
+    9.6,
+    -9.75,
+    0.1
+   ],
+   "size": [
+    6.0,
+    6.2,
+    2.0
+   ],
+   "part": null
+  },
+  "StallR2": {
+   "position": [
+    9.6,
+    -3.25,
+    0.1
+   ],
+   "size": [
+    6.0,
+    6.2,
+    2.0
+   ],
+   "part": null
+  },
+  "StallR3": {
+   "position": [
+    9.6,
+    3.25,
+    0.1
+   ],
+   "size": [
+    6.0,
+    6.2,
+    2.0
+   ],
+   "part": null
+  },
+  "StallR4": {
+   "position": [
+    9.6,
+    9.75,
+    0.1
+   ],
+   "size": [
+    6.0,
+    6.2,
+    2.0
+   ],
+   "part": null
+  },
+  "Floor": {
+   "position": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    11.0,
+    29.0,
+    4.6
+   ],
+   "part": null
+  },
+  "Loft": {
+   "position": [
+    0,
+    0,
+    5.1
+   ],
+   "size": [
+    18.0,
+    29.0,
+    2.6
+   ],
+   "part": null
+  }
+ }
+}

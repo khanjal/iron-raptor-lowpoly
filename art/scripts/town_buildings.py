@@ -49,8 +49,9 @@ def trailer_fittings(p):
         p.cyl(METAL_GALV, (7.55, y - 0.1, 1.29), 0.08, 0.1, n=8)
     p.box(METAL_DARK, (7.6, 0.5, 0.52), (0.9, 0.7, 0.08))
     for y in (-1.0, 1.0):
-        rod(p, METAL_DARK, (7.1, y, 0.45), (9.9, y * 0.1, 0.45), 0.14, 0.12)
+        rod(p, METAL_DARK, (7.1, y, 0.45), (10.0, y * 0.1, 0.45), 0.14, 0.12)
     chamfer_box(p, METAL_GALV, (10.15, 0.0, 0.48), (0.4, 0.3, 0.22), 0.05)
+    p.box(METAL_DARK, (9.4, 0.0, 0.45), (0.14, 0.56, 0.08))
     p.cyl(METAL_DARK, (9.4, 0.0, 0.3), 0.07, 0.6, n=8)
     for x in (1.0, 2.2):
         for y in (-1.88, 1.88):
@@ -69,7 +70,7 @@ def trailer():
 def rollup_door(p):
     """A closed sectional garage door with a row of lights, in its trim."""
     for k in range(5):
-        chamfer_box(p, SLOT_DOOR, (0.1, -2.99, 0.04 + 0.45 * k + 0.22), (4.96, 0.1, 0.445), 0.025)
+        chamfer_box(p, SLOT_DOOR, (0.1, -2.99, 0.04 + 0.45 * k + 0.22), (5.0, 0.1, 0.445), 0.025)
     for i in range(4):
         x = -1.75 + i * 1.23
         p.box(SLOT_TRIM, (x, -3.045, 2.05), (0.9, 0.03, 0.3))
@@ -91,9 +92,9 @@ def garage():
     rollup_door(p)
     corner_boards(p, plan, 2.8)
     gable(p, plan, Roof(2.8, 1.2, 0.4, "y"))
-    p.box(SLOT_TRIM, (0, -3.16, 3.25), (0.7, 0.06, 0.4))
-    p.box(BLACK, (0, -3.2, 3.25), (0.55, 0.03, 0.27))
-    tube(p, METAL_DARK, [(0.1, -3.14, 2.7), (0.1, -3.32, 2.76), (0.1, -3.36, 2.66)], [0.03] * 3)
+    p.box(SLOT_TRIM, (0, -3.14, 3.25), (0.7, 0.06, 0.4))
+    p.box(BLACK, (0, -3.18, 3.25), (0.55, 0.03, 0.27))
+    tube(p, METAL_DARK, [(0.1, -3.11, 2.7), (0.1, -3.32, 2.76), (0.1, -3.36, 2.66)], [0.03] * 3)
     hull(p, METAL_DARK, [(0.1 + x, -3.34 + y, 2.56) for x in (-0.06, 0.06) for y in (-0.05, 0.05)] + [(0.1, -3.36, 2.68)])
     p.slot(FLOOR, (0, 0, 0.1), (6.0, 5.6, 2.7))
     return p
@@ -131,7 +132,7 @@ def diner_front(p):
         p.box(METAL_GALV, (x, 0, 3.45), (0.3, 7.94, 0.5))
     for x in (-9.14, 9.14):
         for y in (-4.14, 4.14):
-            p.cyl(METAL_GALV, (x, y, 1.75), 0.16, 3.3, n=8)
+            p.cyl(METAL_GALV, (x, y, 1.74), 0.16, 3.28, n=8)
     prism_y(p, CLOTH_RED, [(-9.1, 0.14), (-1.3, 0.14), (-1.3, 0.55), (-9.1, 0.55)], -4.19, -4.1)
     prism_y(p, CLOTH_RED, [(0.5, 0.14), (9.1, 0.14), (9.1, 0.55), (0.5, 0.55)], -4.19, -4.1)
     prism_x(p, CLOTH_RED, [(-4.39, 2.35), (-4.39, 2.47), (-4.1, 2.85), (-4.1, 2.73)], -1.55, 0.75)
@@ -152,7 +153,7 @@ def diner_booths(p):
         p.box(METAL_GALV, (x, -3.0, 0.47), (0.12, 0.12, 0.66))
         for s in (-1, 1):
             p.box(CLOTH_RED, (x + s * 0.75, -3.0, 0.42), (0.55, 1.2, 0.55))
-            p.box(CLOTH_RED, (x + s * 0.98, -3.0, 0.95), (0.16, 1.2, 0.6))
+            p.box(CLOTH_RED, (x + s * 0.98, -3.0, 0.95), (0.16, 1.18, 0.6))
     p.box(METAL_GALV, (0.5, 1.6, 0.65), (12.0, 0.7, 1.0))
     p.box(PAINT_WHITE, (0.5, 1.6, 1.18), (12.2, 0.9, 0.09))
     for i in range(9):

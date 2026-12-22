@@ -4469,7 +4469,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1128,
+   "triangles": 1898,
    "size": [
     27.6,
     11.4,
@@ -4482,6 +4482,7 @@
    "variants": [
     "FM_Barn_Damaged_01"
    ],
+   "interactions": "models/FM_Barn_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -4502,6 +4503,11 @@
      "part": "Wood light",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Wood dark",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "aliases": [
@@ -4525,7 +4531,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1128,
+   "triangles": 1902,
    "size": [
     27.6,
     11.4,
@@ -4538,11 +4544,12 @@
    "variants": [
     "FM_Barn_01"
    ],
+   "interactions": "models/FM_Barn_Damaged_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "swatch": 47,
+     "hex": "#6B3A28"
     },
     {
      "part": "Concrete",
@@ -4550,9 +4557,9 @@
      "hex": "#9A9A94"
     },
     {
-     "part": "Rust dark",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Rust",
+     "swatch": 4,
+     "hex": "#9A5A3A"
     },
     {
      "part": "Wood grey",
@@ -4579,17 +4586,18 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1412,
+   "triangles": 1198,
    "size": [
     2.881,
     2.119,
-    4.806
+    4.81
    ],
    "glb": "models/FM_ChickenCoop_01.glb",
    "thumb": "thumbs/FM_ChickenCoop_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/FM_ChickenCoop_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -4612,9 +4620,9 @@
      "hex": "#D8BE6A"
     },
     {
-     "part": "Fabric grey",
-     "swatch": 65,
-     "hex": "#8A8D91"
+     "part": "Wood dark",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "aliases": [
@@ -4638,11 +4646,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3064,
+   "triangles": 3546,
    "size": [
-    25.4,
+    25.424,
     10.1,
-    22.9
+    22.912
    ],
    "glb": "models/FM_Farmhouse_01.glb",
    "thumb": "thumbs/FM_Farmhouse_01.png",
@@ -4658,14 +4666,14 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
      "part": "Paint white",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
      "part": "Concrete",
@@ -4694,11 +4702,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2816,
+   "triangles": 3282,
    "size": [
-    25.4,
+    25.424,
     10.104,
-    22.9
+    22.312
    ],
    "glb": "models/FM_Farmhouse_Damaged_01.glb",
    "thumb": "thumbs/FM_Farmhouse_Damaged_01.png",
@@ -4710,8 +4718,8 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "swatch": 38,
+     "hex": "#8B8578"
     },
     {
      "part": "Concrete",
@@ -4719,9 +4727,9 @@
      "hex": "#9A9A94"
     },
     {
-     "part": "Wood grey",
-     "swatch": 38,
-     "hex": "#8B8578"
+     "part": "Rust dark",
+     "swatch": 47,
+     "hex": "#6B3A28"
     }
    ],
    "aliases": [
@@ -4742,7 +4750,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 252,
+   "triangles": 896,
    "size": [
     2.3,
     2.95,
@@ -4782,6 +4790,11 @@
      "hex": "#9A5A3A"
     },
     {
+     "part": "Dead wood",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
      "part": "Wood dark",
      "swatch": 1,
      "hex": "#6B4A2E"
@@ -4810,11 +4823,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 228,
+   "triangles": 586,
    "size": [
-    3.8,
+    3.824,
     3.5,
-    4.6
+    4.624
    ],
    "glb": "models/FM_Shed_01.glb",
    "thumb": "thumbs/FM_Shed_01.png",
@@ -4823,6 +4836,7 @@
    "variants": [
     "FM_Shed_Damaged_01"
    ],
+   "interactions": "models/FM_Shed_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -4838,6 +4852,11 @@
      "part": "Concrete",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Dead wood",
+     "swatch": 55,
+     "hex": "#7A7064"
     }
    ],
    "aliases": [
@@ -4860,11 +4879,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 228,
+   "triangles": 528,
    "size": [
-    3.8,
+    3.824,
     3.5,
-    4.6
+    4.612
    ],
    "glb": "models/FM_Shed_Damaged_01.glb",
    "thumb": "thumbs/FM_Shed_Damaged_01.png",
@@ -4873,6 +4892,7 @@
    "variants": [
     "FM_Shed_01"
    ],
+   "interactions": "models/FM_Shed_Damaged_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -4888,6 +4908,11 @@
      "part": "Concrete",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Dead wood",
+     "swatch": 55,
+     "hex": "#7A7064"
     }
    ],
    "aliases": [
@@ -4909,7 +4934,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 614,
+   "triangles": 1484,
    "size": [
     5.16,
     15.4,
@@ -4923,13 +4948,13 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Metal galv",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ],
    "aliases": [
@@ -4950,11 +4975,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 392,
+   "triangles": 742,
    "size": [
     2.06,
-    2.417,
-    1.741
+    2.42,
+    1.74
    ],
    "glb": "models/FM_Well_01.glb",
    "thumb": "thumbs/FM_Well_01.png",
@@ -4964,13 +4989,13 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 90,
-     "hex": "#8A3A2E"
-    },
-    {
-     "part": "Rock",
      "swatch": 53,
      "hex": "#8A8A85"
+    },
+    {
+     "part": "Roof red",
+     "swatch": 90,
+     "hex": "#8A3A2E"
     },
     {
      "part": "Wood dark",
@@ -4981,6 +5006,11 @@
      "part": "Navy",
      "swatch": 20,
      "hex": "#2B3A55"
+    },
+    {
+     "part": "Rust dark",
+     "swatch": 47,
+     "hex": "#6B3A28"
     }
    ],
    "aliases": [
@@ -5003,11 +5033,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 364,
+   "triangles": 1644,
    "size": [
-    3.6,
-    11.682,
-    4.188
+    4.459,
+    11.664,
+    3.472
    ],
    "glb": "models/FM_Windmill_01.glb",
    "thumb": "thumbs/FM_Windmill_01.png",
@@ -5026,9 +5056,19 @@
      "hex": "#4A525A"
     },
     {
+     "part": "Glass",
+     "swatch": 41,
+     "hex": "#9FC8D8"
+    },
+    {
      "part": "Wood light",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ],
    "aliases": [
@@ -5050,11 +5090,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 252,
+   "triangles": 572,
    "size": [
-    13.0,
+    13.024,
     5.2,
-    11.301
+    11.312
    ],
    "glb": "models/FM_Workshop_01.glb",
    "thumb": "thumbs/FM_Workshop_01.png",
@@ -5063,6 +5103,7 @@
    "variants": [
     "FM_Workshop_Damaged_01"
    ],
+   "interactions": "models/FM_Workshop_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -5073,6 +5114,11 @@
      "part": "Concrete",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ],
    "aliases": [
@@ -5096,11 +5142,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 240,
+   "triangles": 648,
    "size": [
-    13.0,
+    13.024,
     5.2,
-    11.301
+    11.312
    ],
    "glb": "models/FM_Workshop_Damaged_01.glb",
    "thumb": "thumbs/FM_Workshop_Damaged_01.png",
@@ -5109,6 +5155,7 @@
    "variants": [
     "FM_Workshop_01"
    ],
+   "interactions": "models/FM_Workshop_Damaged_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -5119,6 +5166,11 @@
      "part": "Concrete",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Rust dark",
+     "swatch": 47,
+     "hex": "#6B3A28"
     }
    ],
    "aliases": [
@@ -5137,7 +5189,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 222,
    "size": [
     1.1,
     2.1,
@@ -5158,11 +5210,6 @@
      "part": "Wood light",
      "swatch": 0,
      "hex": "#C9A06A"
-    },
-    {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
     }
    ]
   },
@@ -5181,7 +5228,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 180,
    "size": [
     3.0,
     2.7,
@@ -5230,7 +5277,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 180,
    "size": [
     3.0,
     2.7,
@@ -5270,11 +5317,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 936,
+   "triangles": 2120,
    "size": [
     18.6,
     7.4,
-    8.695
+    8.72
    ],
    "glb": "models/GB_Diner_01.glb",
    "thumb": "thumbs/GB_Diner_01.png",
@@ -5305,9 +5352,9 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ],
    "aliases": [
@@ -5329,11 +5376,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 984,
+   "triangles": 1996,
    "size": [
     18.6,
     7.4,
-    8.695
+    8.72
    ],
    "glb": "models/GB_Diner_Damaged_01.glb",
    "thumb": "thumbs/GB_Diner_Damaged_01.png",
@@ -5357,6 +5404,16 @@
      "part": "Concrete",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Rust",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Cloth red",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ],
    "aliases": [
@@ -5377,11 +5434,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 360,
+   "triangles": 880,
    "size": [
-    7.2,
+    7.224,
     4.3,
-    6.8
+    6.824
    ],
    "glb": "models/GB_Garage_01.glb",
    "thumb": "thumbs/GB_Garage_01.png",
@@ -5390,6 +5447,7 @@
    "variants": [
     "GB_Garage_Damaged_01"
    ],
+   "interactions": "models/GB_Garage_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -5431,11 +5489,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 312,
+   "triangles": 704,
    "size": [
-    7.2,
+    7.224,
     4.3,
-    6.8
+    6.824
    ],
    "glb": "models/GB_Garage_Damaged_01.glb",
    "thumb": "thumbs/GB_Garage_Damaged_01.png",
@@ -5444,6 +5502,7 @@
    "variants": [
     "GB_Garage_01"
    ],
+   "interactions": "models/GB_Garage_Damaged_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -5474,11 +5533,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 972,
+   "triangles": 1338,
    "size": [
-    11.0,
+    11.024,
     6.65,
-    10.897
+    10.912
    ],
    "glb": "models/GB_TownHouse_01.glb",
    "thumb": "thumbs/GB_TownHouse_01.png",
@@ -5490,6 +5549,11 @@
    "paintable": [
     {
      "part": "Main",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Brick",
      "swatch": 67,
      "hex": "#A8553F"
     },
@@ -5502,11 +5566,6 @@
      "part": "Concrete",
      "swatch": 46,
      "hex": "#9A9A94"
-    },
-    {
-     "part": "Wood light",
-     "swatch": 0,
-     "hex": "#C9A06A"
     },
     {
      "part": "Paint white",
@@ -5533,11 +5592,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 936,
+   "triangles": 1282,
    "size": [
-    11.0,
+    11.024,
     6.654,
-    10.7
+    10.912
    ],
    "glb": "models/GB_TownHouse_Damaged_01.glb",
    "thumb": "thumbs/GB_TownHouse_Damaged_01.png",
@@ -5551,6 +5610,11 @@
      "part": "Main",
      "swatch": 47,
      "hex": "#6B3A28"
+    },
+    {
+     "part": "Wood grey",
+     "swatch": 38,
+     "hex": "#8B8578"
     },
     {
      "part": "Concrete",
@@ -5576,7 +5640,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1048,
+   "triangles": 1740,
    "size": [
     17.7,
     3.95,
@@ -5630,7 +5694,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1060,
+   "triangles": 1710,
    "size": [
     17.7,
     3.95,
@@ -9438,11 +9502,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 100,
    "size": [
     0.4,
     0.124,
-    0.21
+    0.215
    ],
    "glb": "models/FD_HayFlake_01.glb",
    "thumb": "thumbs/FD_HayFlake_01.png",
@@ -9451,14 +9515,9 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Straw",
      "swatch": 45,
      "hex": "#D8BE6A"
-    },
-    {
-     "part": "Band",
-     "swatch": 1,
-     "hex": "#6B4A2E"
     }
    ]
   },
@@ -9474,11 +9533,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 180,
+   "triangles": 624,
    "size": [
-    0.61,
-    0.906,
-    0.58
+    0.594,
+    0.91,
+    0.594
    ],
    "glb": "models/GT_Barrel_01.glb",
    "thumb": "thumbs/GT_Barrel_01.png",
@@ -9518,11 +9577,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 232,
    "size": [
-    1.089,
-    0.925,
-    1.07
+    1.128,
+    0.932,
+    1.085
    ],
    "glb": "models/GT_ChoppingBlock_01.glb",
    "thumb": "thumbs/GT_ChoppingBlock_01.png",
@@ -9544,6 +9603,11 @@
      "part": "Top face",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Wood dark",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -9560,18 +9624,35 @@
     "wood"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 156,
+   "interactive": true,
+   "triangles": 584,
    "size": [
-    0.52,
+    0.536,
     0.5,
-    0.52
+    0.534
    ],
    "glb": "models/GT_Crate_01.glb",
    "thumb": "thumbs/GT_Crate_01.png",
-   "parts": {},
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.466,
+      -0.26
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_Crate_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -9600,11 +9681,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 164,
    "size": [
     0.42,
     0.65,
-    0.22
+    0.222
    ],
    "glb": "models/GT_FeedSack_01.glb",
    "thumb": "thumbs/GT_FeedSack_01.png",
@@ -9621,6 +9702,11 @@
      "part": "Label",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Wood dark",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -9639,11 +9725,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 320,
+   "triangles": 240,
    "size": [
-    0.659,
-    0.397,
-    0.653
+    0.685,
+    0.406,
+    0.72
    ],
    "glb": "models/GT_FirewoodPile_Loose_01.glb",
    "thumb": "thumbs/GT_FirewoodPile_Loose_01.png",
@@ -9677,11 +9763,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 832,
+   "triangles": 808,
    "size": [
     1.6,
-    0.925,
-    0.5
+    0.948,
+    0.494
    ],
    "glb": "models/GT_FirewoodStack_01.glb",
    "thumb": "thumbs/GT_FirewoodStack_01.png",
@@ -9721,11 +9807,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 280,
+   "triangles": 224,
    "size": [
-    0.85,
-    0.593,
-    0.45
+    0.841,
+    0.59,
+    0.454
    ],
    "glb": "models/GT_FirewoodStack_Small_01.glb",
    "thumb": "thumbs/GT_FirewoodStack_Small_01.png",
@@ -9759,11 +9845,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 444,
+   "triangles": 424,
    "size": [
-    1.13,
-    0.887,
-    0.5
+    1.12,
+    0.874,
+    0.494
    ],
    "glb": "models/GT_FirewoodStack_Triangle_01.glb",
    "thumb": "thumbs/GT_FirewoodStack_Triangle_01.png",
@@ -9803,11 +9889,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 120,
+   "triangles": 930,
    "size": [
-    0.9,
+    0.91,
     1.2,
-    0.8
+    0.811
    ],
    "glb": "models/FM_Generator_01.glb",
    "thumb": "thumbs/FM_Generator_01.png",
@@ -9822,14 +9908,19 @@
      "hex": "#4A525A"
     },
     {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
      "part": "Top cover",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Feet",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -9845,11 +9936,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 132,
+   "triangles": 852,
    "size": [
-    1.21,
-    1.21,
-    1.205
+    1.216,
+    1.186,
+    1.25
    ],
    "glb": "models/GT_HayBale_Round_01.glb",
    "thumb": "thumbs/GT_HayBale_Round_01.png",
@@ -9884,11 +9975,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 228,
    "size": [
-    0.9,
+    0.927,
     0.46,
-    0.47
+    0.456
    ],
    "glb": "models/GT_HayBale_Square_01.glb",
    "thumb": "thumbs/GT_HayBale_Square_01.png",
@@ -9923,11 +10014,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 204,
    "size": [
-    0.34,
-    0.51,
-    0.16
+    0.341,
+    0.515,
+    0.172
    ],
    "glb": "models/GT_Jerrycan_01.glb",
    "thumb": "thumbs/GT_Jerrycan_01.png",
@@ -9957,11 +10048,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 128,
+   "triangles": 428,
    "size": [
-    0.37,
+    0.387,
     0.63,
-    0.34
+    0.329
    ],
    "glb": "models/GT_MilkCan_01.glb",
    "thumb": "thumbs/GT_MilkCan_01.png",
@@ -9993,11 +10084,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 192,
+   "triangles": 784,
    "size": [
-    1.3,
+    1.284,
     2.04,
-    0.457
+    0.437
    ],
    "glb": "models/FM_Scarecrow_01.glb",
    "thumb": "thumbs/FM_Scarecrow_01.png",
@@ -10011,14 +10102,19 @@
      "hex": "#B8443B"
     },
     {
+     "part": "Denim",
+     "swatch": 12,
+     "hex": "#3F5F8C"
+    },
+    {
      "part": "Wood dark",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Denim",
-     "swatch": 12,
-     "hex": "#3F5F8C"
+     "part": "Cream",
+     "swatch": 33,
+     "hex": "#E9DCC0"
     },
     {
      "part": "Hay",
@@ -10041,11 +10137,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 92,
+   "triangles": 188,
    "size": [
     0.34,
-    0.485,
-    0.34
+    0.493,
+    0.323
    ],
    "glb": "models/GT_Stool_01.glb",
    "thumb": "thumbs/GT_Stool_01.png",
@@ -10080,27 +10176,23 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 132,
    "size": [
-    1.6,
-    0.6,
-    0.56
+    1.57,
+    0.552,
+    0.564
    ],
    "glb": "models/FM_WaterTrough_01.glb",
    "thumb": "thumbs/FM_WaterTrough_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/FM_WaterTrough_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
      "swatch": 38,
      "hex": "#8B8578"
-    },
-    {
-     "part": "Water",
-     "swatch": 41,
-     "hex": "#9FC8D8"
     },
     {
      "part": "Legs",
@@ -10120,10 +10212,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 300,
    "size": [
     0.96,
-    1.0,
+    0.99,
     1.16
    ],
    "glb": "models/FM_DogHouse_01.glb",
@@ -10131,6 +10223,7 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/FM_DogHouse_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -10159,7 +10252,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 172,
    "size": [
     2.52,
     1.2,
@@ -10193,11 +10286,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 120,
+   "triangles": 294,
    "size": [
-    2.92,
+    2.91,
     1.4,
-    0.14
+    0.143
    ],
    "glb": "models/GI_Gate_01.glb",
    "thumb": "thumbs/GI_Gate_01.png",
@@ -10214,6 +10307,11 @@
      "part": "Gate posts",
      "swatch": 38,
      "hex": "#8B8578"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -10230,11 +10328,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 96,
+   "triangles": 352,
    "size": [
-    0.211,
+    0.22,
     1.34,
-    0.412
+    0.423
    ],
    "glb": "models/GI_Mailbox_01.glb",
    "thumb": "thumbs/GI_Mailbox_01.png",
@@ -10306,10 +10404,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 168,
    "size": [
-    0.26,
-    1.26,
+    0.253,
+    1.263,
     0.42
    ],
    "glb": "models/GT_MailboxPost_01.glb",
@@ -10320,18 +10418,13 @@
    "paintable": [
     {
      "part": "Main",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Post",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Flag",
-     "swatch": 13,
-     "hex": "#B8443B"
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -10349,11 +10442,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 132,
+   "triangles": 184,
    "size": [
     0.5,
-    0.241,
-    0.22
+    0.239,
+    0.227
    ],
    "glb": "models/GI_Toolbox_01.glb",
    "thumb": "thumbs/GI_Toolbox_01.png",
@@ -10371,7 +10464,7 @@
       -0.11
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": 0.0
     }
    },
    "clips": [],
@@ -10401,17 +10494,18 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 248,
+   "triangles": 496,
    "size": [
-    0.62,
-    0.641,
-    1.538
+    0.618,
+    0.64,
+    1.54
    ],
    "glb": "models/GT_Wheelbarrow_01.glb",
    "thumb": "thumbs/GT_Wheelbarrow_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_Wheelbarrow_01.interactions.json",
    "paintable": [
     {
      "part": "Main",
@@ -10427,6 +10521,11 @@
      "part": "Rubber",
      "swatch": 15,
      "hex": "#2E2E32"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -17241,11 +17340,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 388,
+   "triangles": 746,
    "size": [
-    6.762,
-    7.54,
-    5.051
+    6.584,
+    7.5,
+    4.619
    ],
    "glb": "models/FM_TreeOak_01.glb",
    "thumb": "thumbs/FM_TreeOak_01.png",
@@ -17283,11 +17382,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 462,
    "size": [
-    3.612,
+    3.62,
     7.3,
-    3.705
+    3.857
    ],
    "glb": "models/FM_TreePine_01.glb",
    "thumb": "thumbs/FM_TreePine_01.png",
@@ -17299,6 +17398,11 @@
      "part": "Main",
      "swatch": 52,
      "hex": "#2F5A3A"
+    },
+    {
+     "part": "Plant green",
+     "swatch": 78,
+     "hex": "#3F7A3A"
     },
     {
      "part": "Bark",

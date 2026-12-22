@@ -45,8 +45,8 @@
   "Sound_Flag": {
    "kind": "sound",
    "position": [
-    0.06,
-    0.0,
+    0.0634,
+    0.0005,
     1.0
    ],
    "event": "flag_clank",

@@ -80,7 +80,7 @@ def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM):
         p.box(colour, at(mid, t - 0.047, z), size(w * 0.64, 0.02, high))
     p.box(METAL_GALV, at(off + w * 0.86, t - 0.025, h * 0.48), size(0.07, 0.06, 0.07))
     for u in (off, off + w):
-        p.box(trim, at(u, t - 0.012, h / 2), size(0.12, 0.1, h))
+        p.box(trim, at(u, t - 0.012, h / 2 + 0.002), size(0.12, 0.1, h - 0.004))
     p.box(trim, at(mid, t - 0.004, h + 0.04), size(w + 0.26, 0.12, 0.12))
 
 
@@ -103,7 +103,7 @@ def floors(p, plan, heights, colour=SLOT_FLOOR):
 def corner_boards(p, plan, height, width=0.24, colour=SLOT_TRIM):
     for x in (-1, 1):
         for y in (-1, 1):
-            p.box(colour, (x * (plan.w / 2 + 0.07), y * (plan.d / 2 + 0.07), plan.z0 + height / 2), (width, width, height))
+            p.box(colour, (x * (plan.w / 2 + 0.07), y * (plan.d / 2 + 0.07), plan.z0 + height / 2 - 0.003), (width, width, height - 0.006))
 
 
 Roof = namedtuple("Roof", "z_eave rise over along")

@@ -224,6 +224,28 @@ class Prop:
             if kill:
                 bmesh.ops.delete(bm, geom=kill, context="VERTS")
 
+    def _drop_orphans(self, reach=0.02):
+        """Delete loose parts left in the air: those whose bounds no longer reach the biggest cluster of parts, directly or through others."""
+        parts = [(bm, verts) for bm in self.parts.values() for verts in _island_verts(bm)]
+        boxes = [[(min(v.co[k] for v in verts) - reach, max(v.co[k] for v in verts) + reach) for k in range(3)] for _, verts in parts]
+        left, clusters = set(range(len(parts))), []
+        while left:
+            cluster, edge = [], [left.pop()]
+            while edge:
+                a = edge.pop()
+                cluster.append(a)
+                near = [b for b in left if all(boxes[a][k][0] <= boxes[b][k][1] and boxes[b][k][0] <= boxes[a][k][1] for k in range(3))]
+                left.difference_update(near)
+                edge.extend(near)
+            clusters.append(cluster)
+        keep = max(clusters, key=len)
+        doomed = {}
+        for n, (bm, verts) in enumerate(parts):
+            if n not in keep:
+                doomed.setdefault(bm, []).extend(verts)
+        for bm, verts in doomed.items():
+            bmesh.ops.delete(bm, geom=verts, context="VERTS")
+
     def _splash_grime(self, rng, grime, grime_scale):
         """The second half of damage(): `grime` dark patches on the flat upward-facing surfaces nothing covers."""
         # grime: dark flat patches lying on flat upward-facing surfaces that nothing covers (never floating, buried or hidden)
@@ -268,7 +290,7 @@ class Prop:
             self.settled = (rot, low)
         return settle
 
-    def damage(self, seed=0, drop=0.2, tilt=5.0, grime=2, max_part=0.0015, grime_scale=1.0):
+    def damage(self, seed=0, drop=0.2, tilt=5.0, grime=2, max_part=0.0015, grime_scale=1.0, prune=False):
         """Make the prop look broken and neglected: drop some small parts, tilt and sag the whole thing, and splash dark grime on it.
 
         Deterministic for a given seed. Parts are the loose boxes and cylinders a prop is built from; the small ones (loose handles,
@@ -278,6 +300,8 @@ class Prop:
         import random
         rng = random.Random(seed)
         self._drop_small_parts(rng, drop, max_part)
+        if prune:
+            self._drop_orphans()
         self._splash_grime(rng, grime, grime_scale)
         if tilt:
             self.post = self._settler(rng, tilt)

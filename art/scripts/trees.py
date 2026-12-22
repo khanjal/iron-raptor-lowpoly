@@ -60,30 +60,34 @@ def oak():
     return p
 
 
-def bough(p, angle, z, length, rng):
-    """One drooping pine bough: a broad ragged pad, thick at the trunk, sagging outwards, its tip lifted."""
-    out = Vector((math.cos(angle), math.sin(angle), 0))
-    side = Vector((-out.y, out.x, 0))
-
-    def at(along, across, rise):
-        return out * (length * along) + side * (length * across) + Vector((0, 0, z + rise * length))
-
-    wide = rng.uniform(0.34, 0.46)
-    hull(p, PINE, [at(0.02, 0.1, 0.34), at(0.02, -0.1, 0.34), at(0.02, 0, -0.08),
-                   at(0.6, wide, -0.2), at(0.52, -wide, -0.16), at(0.5, 0, 0.17), at(0.55, 0, -0.24),
-                   at(1.0, rng.uniform(-0.08, 0.08), -0.13), at(0.82, wide * 0.5, -0.29), at(0.86, -wide * 0.55, -0.27)])
+def skirt(p, base, r, h, n, turn, seed):
+    """One whorl of a pine: the shade side is closed underneath; the outer third of each facet is the lit, lighter green."""
+    cx, cy, z = base
+    apex = Vector((cx, cy, z + h))
+    under = Vector((cx, cy, z + h * 0.3))
+    rim = []
+    for k in range(2 * n):
+        a = turn + math.pi * k / n
+        tip = k % 2 == 0
+        rr = r * (1.0 + 0.1 * math.sin(k * 2.3 + seed * 1.9)) * (1.0 if tip else 0.64)
+        rim.append(Vector((cx + rr * math.cos(a), cy + rr * math.sin(a), z + (0.0 if tip else h * 0.17))))
+    mid = [apex.lerp(q, 0.68) + Vector((0, 0, 0.02 * h)) for q in rim]
+    for k in range(2 * n):
+        j = (k + 1) % (2 * n)
+        p.poly(PINE, [apex, mid[k], mid[j]], away_from=under)
+        p.poly("plant_green", [mid[k], rim[k], rim[j], mid[j]], away_from=under)
+        p.poly(PINE, [under, rim[j], rim[k]], facing=(0, 0, -1))
 
 
 def pine():
-    """Young eastern white pine: deep layered boughs that droop and overlap, a ragged outline, a soft pointed top."""
+    """A 7.3 m pine: a bare foot with stub branches, then six ragged skirts whose tips hang down, each turned and set off centre."""
     p = Prop("FM_TreePine_01")
-    rng = random.Random(11)  # NOSONAR: seeded modelling variation
-    tube(p, BARK, [(0, 0, 0), (0, 0, 0.3), (0, 0, 2.4), (0, 0, 4.8), (0, 0, 6.6)], [0.34, 0.24, 0.19, 0.11, 0.04], n=7)
-    tiers = ((1.9, 1.85, 7), (2.55, 1.75, 7), (3.2, 1.55, 7), (3.85, 1.45, 6), (4.45, 1.2, 6), (5.05, 1.05, 6), (5.6, 0.82, 5), (6.15, 0.62, 5))
-    for i, (z, length, n) in enumerate(tiers):
-        for k in range(n):
-            angle = math.tau * (k + 0.5 * (i % 2) + 0.13 * i) / n + rng.uniform(-0.2, 0.2)
-            bough(p, angle, z + rng.uniform(-0.14, 0.14), length * rng.uniform(0.84, 1.16), rng)
-    for z, r, h in ((2.9, 0.5, 1.5), (4.3, 0.42, 1.4), (5.5, 0.34, 1.2), (6.8, 0.3, 1.0)):
-        p.cyl(PINE, (0, 0, z), r, h, n=6, top_radius=0.01)
+    tube(p, BARK, [(0.0, 0.0, 0.0), (0.0, 0.0, 0.18), (0.03, 0.0, 0.8), (0.08, 0.01, 2.4), (0.02, 0.0, 6.0)],
+         [0.36, 0.25, 0.19, 0.15, 0.04], n=7)
+    for az, z, length in ((30, 0.95, 0.45), (165, 1.25, 0.55), (285, 1.45, 0.4)):
+        c, s = math.cos(math.radians(az)), math.sin(math.radians(az))
+        tube(p, BARK, [(c * 0.1 + 0.04, s * 0.1, z), (c * length + 0.04, s * length, z - 0.08)], [0.06, 0.02], n=4)
+    tiers = ((1.55, 1.85, 1.75), (2.5, 1.6, 1.65), (3.4, 1.35, 1.55), (4.25, 1.08, 1.45), (5.05, 0.84, 1.3), (5.8, 0.6, 1.5))
+    for i, (z, r, h) in enumerate(tiers):
+        skirt(p, (0.07 - 0.012 * i, 0.012 * (-1) ** i, z), r, h, 8 if i < 3 else 7, i * 0.41, i)
     return p

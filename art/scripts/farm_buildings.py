@@ -43,12 +43,15 @@ def farmhouse():
     return p
 
 
+RIDGE = 10.0                                    # low, so the cupolas stand clear of the roof inside the original height
+
+
 def barn_roof_top(x):
     """Height of the gambrel roof's upper face at x."""
     ax = abs(x)
     if ax >= 10.6:
         return 7.2 + (13.8 - ax) * (9.3 - 7.2) / (13.8 - 10.6)
-    return 9.3 + (10.6 - ax) * (10.3 - 9.3) / 10.6
+    return 9.3 + (10.6 - ax) * (RIDGE - 9.3) / 10.6
 
 
 def gable_outline(x0, x1, z0):
@@ -58,7 +61,7 @@ def gable_outline(x0, x1, z0):
 
 
 def gambrel_sheet(p, colour, y0, y1, thick, drop=0.0):
-    line = [(-13.8, 7.2), (-10.6, 9.3), (0.0, 10.3), (10.6, 9.3), (13.8, 7.2)]
+    line = [(-13.8, 7.2), (-10.6, 9.3), (0.0, RIDGE), (10.6, 9.3), (13.8, 7.2)]
     for (ax, az), (bx, bz) in zip(line, line[1:]):
         prism_y(p, colour, [(ax, az - drop), (bx, bz - drop), (bx, bz - thick - drop), (ax, az - thick - drop)], y0, y1)
 
@@ -142,17 +145,17 @@ def barn_crown(p):
     gambrel_sheet(p, SLOT_ROOF, -15.77, 15.77, 0.24)
     back = -15.6
     z = barn_roof_top(3.4)
-    hull(p, SLOT_ROOF, [(-3.4, back, z + 0.07), (3.4, back, z + 0.07), (0, back, 10.36), (0, -16.8, 10.2), (-2.0, back, z - 0.35), (2.0, back, z - 0.35)])
+    hull(p, SLOT_ROOF, [(-3.4, back, z + 0.07), (3.4, back, z + 0.07), (0, back, RIDGE + 0.06), (0, -16.8, RIDGE - 0.1), (-2.0, back, z - 0.35), (2.0, back, z - 0.35)])
     for s in (-1, 1):
-        rod(p, SLOT_TRIM, (s * 3.38, -15.8, z - 0.05), (0, -16.67, 10.09), 0.24, 0.24)
-    p.box(WOOD_DARK, (0, -15.95, 9.45), (0.24, 1.6, 0.24))
+        rod(p, SLOT_TRIM, (s * 3.38, -15.8, z - 0.05), (0, -16.67, RIDGE - 0.21), 0.24, 0.24)
+    p.box(WOOD_DARK, (0, -15.9, 9.45), (0.24, 1.7, 0.24))
     p.box(METAL_DARK, (0, -16.6, 9.15), (0.14, 0.14, 0.4))
     for y in (-7.5, 7.5):
-        p.box(SLOT_TRIM, (0, y, 10.35), (3.0, 3.0, 0.62))
+        p.box(SLOT_TRIM, (0, y, 10.14), (2.7, 2.7, 0.92))
         for s in (-1, 1):
-            p.box(METAL_DARK, (0, y + s * 1.51, 10.42), (2.2, 0.06, 0.34))
-            p.box(METAL_DARK, (s * 1.51, y, 10.42), (0.06, 2.2, 0.34))
-        hull(p, METAL_DARK, [(x, y + d, 10.66) for x in (-1.9, 1.9) for d in (-1.9, 1.9)] + [(0, y, 11.0)])
+            p.box(METAL_DARK, (0, y + s * 1.36, 10.3), (1.9, 0.06, 0.44))
+            p.box(METAL_DARK, (s * 1.36, y, 10.3), (0.06, 1.9, 0.44))
+        hull(p, METAL_DARK, [(x, y + d, 10.6) for x in (-1.75, 1.75) for d in (-1.75, 1.75)] + [(0, y, 11.0)])
 
 
 def barn():
@@ -243,7 +246,7 @@ def coop_house(p):
         props_lib.wall_run(p, SLOT_WALL, a, b, z0, h, openings, thick=t, fill=False, frame=False)
     for x in (-0.22, 0.22):
         p.box(SLOT_TRIM, (x, -0.405, z0 + 0.6), (0.05, 0.04, 0.55))
-    p.box(SLOT_TRIM, (0, -0.408, z0 + 0.88), (0.54, 0.05, 0.06))
+    p.box(SLOT_TRIM, (0, -0.411, z0 + 0.88), (0.54, 0.05, 0.06))
     for y in (0.7, 1.0):
         p.cyl(WOOD_DARK, (0, y, z0 + 0.55), 0.025, 2.3, n=5, axis="x")
     for x in (-1.0, 1.0):
@@ -252,7 +255,7 @@ def coop_house(p):
     for s in (-1, 1):
         prism_x(p, SLOT_ROOF, [(0.4 + s * 0.95, 1.6), (0.4, 2.1), (0.4, 2.03), (0.4 + s * 0.95, 1.53)], -1.35, 1.35)
     for x in (-1.17, 1.17):
-        prism_x(p, SLOT_WALL, [(-0.39, 1.58), (1.19, 1.58), (0.4, 2.02)], x - 0.028, x + 0.028)
+        prism_x(p, SLOT_WALL, [(-0.39, 1.58), (1.19, 1.58), (0.4, 2.045)], x - 0.028, x + 0.028)
 
 
 def coop_nest(p):
@@ -272,7 +275,7 @@ def coop_run(p):
     p.box(WOOD_LIGHT, (0.0, top_y - length / 2 * math.cos(tilt), top_z - length / 2 * math.sin(tilt)), (0.4, length, 0.04), rot=(22, 0, 0))
     for k in range(1, 6):
         d = k * length / 6
-        p.box(WOOD_DARK, (0.0, top_y - d * math.cos(tilt), top_z - d * math.sin(tilt) + 0.03), (0.4, 0.04, 0.03))
+        p.box(WOOD_DARK, (0.0, top_y - d * math.cos(tilt), top_z - d * math.sin(tilt) + 0.03), (0.36, 0.04, 0.03))
     for x in (-1.2, 1.2):
         for y in (-3.42, -1.9):
             p.box(WOOD_GREY, (x, y, 0.6), (0.08, 0.08, 1.2))
@@ -320,7 +323,7 @@ def crescent(p, cx, cz, y, r):
 def outhouse_walls(p):
     """Board walls with battens, the doorway in front and the vent on the right. The hinge jamb is cut back so the door swings clear of it."""
     e = EDGE
-    p.box(SLOT_WALL, (-0.815, -e, 1.2), (0.37, 0.12, 2.4))
+    p.box(SLOT_WALL, (-0.8225, -e, 1.2), (0.355, 0.12, 2.4))
     p.box(SLOT_WALL, (0.8, -e, 1.2), (0.4, 0.12, 2.4))
     p.box(SLOT_WALL, (-0.015, -e, 2.3), (1.23, 0.12, 0.2))
     p.box(SLOT_WALL, (0, e, 1.2), (2.0, 0.12, 2.4))
@@ -444,7 +447,7 @@ def silo():
     for y in (-0.26, 0.26):
         p.box(METAL_DARK, (2.6, y, 7.3), (0.04, 0.05, 13.6))
     for k in range(27):
-        p.box(METAL_DARK, (2.6, 0, 0.7 + k * 0.5), (0.04, 0.52, 0.035))
+        p.box(METAL_DARK, (2.6, 0, 0.7 + k * 0.5), (0.03, 0.52, 0.035))
     for z in (0.8, 7.0, 13.8):
         p.box(METAL_DARK, (2.56, 0, z), (0.09, 0.5, 0.05))
     return p

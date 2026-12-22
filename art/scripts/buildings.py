@@ -92,7 +92,7 @@ def _build_skin(key, fn, folder, cond, skin):
         props_lib.THEME = {}
     prop.name = f"{prop.name}_{skin}" + ("" if cond == "New" else "_Damaged") + "_01"
     if cond == "Damaged":
-        prop.damage(seed=sum(ord(c) for c in prop.name) % 1000, drop=0.10, tilt=0.0, grime=8, max_part=0.6, grime_scale=4.0)
+        prop.damage(seed=sum(ord(c) for c in prop.name) % 1000, drop=0.10, tilt=0.0, grime=8, max_part=0.6, grime_scale=4.0, prune=True)
     obj, coll = prop.finish()
     common.export_fbx(coll, f"Assets/Art/{folder}/Buildings/{key.title().replace('_', '')}/{prop.name}.fbx")
     return obj
