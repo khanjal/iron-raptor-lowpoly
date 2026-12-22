@@ -91,5 +91,38 @@ class Stripes(unittest.TestCase):
         self.assertEqual(0, sum(edges[side] < 2 for side in mine if len(side) == 2), "open edges round the stripes")
 
 
+
+def of_swatch(name, swatch, bones):
+    """The corner positions of each triangle of an animal in a palette colour, on the given bones."""
+    index = [n for n, _ in paints.palette_entries()].index(swatch)
+    skin = Skin(path_of(name))
+    return [[skin.vertices[i][0] for i in t] for t, sw in zip(skin.triangles, swatches(path_of(name)))
+            if sw == index and skin.bone_of(skin.vertices[t[0]]) in bones]
+
+
+def corners(triangles, mirror=1):
+    return {(round(mirror * p[0], 3), round(p[1], 3), round(p[2], 3)) for t in triangles for p in t}
+
+
+class Faces(unittest.TestCase):
+    def test_an_ear_lining_is_one_patch_and_mirrored(self):
+        for name, swatch in (("DogShepherd", "tan"), ("DogHusky", "pink"), ("Fox", "paint_white"), ("CatTabby", "pink")):
+            with self.subTest(name):
+                left, right = (of_swatch(name, swatch, (bone,)) for bone in ("Ear_L", "Ear_R"))
+                self.assertEqual((1, 1), (patches(left), patches(right)))
+                self.assertEqual(corners(left), corners(right, -1))
+
+    def test_the_mouth_is_one_line_from_corner_to_corner(self):
+        for name in MUZZLES:
+            with self.subTest(name):
+                line = of_swatch(name, "grey_suit" if name == "DogShepherd" else "hair_black", ("Head",))
+                self.assertEqual(1, patches(line))
+                self.assertEqual(corners(line), corners(line, -1))
+                end = max(p[2] for t in line for p in t)
+                across = max(p[0] for t in line for p in t if p[2] > end - 0.001)
+                self.assertGreater(across, 0.01, "the line does not cross the muzzle's end")
+                self.assertGreater(end - min(p[2] for t in line for p in t), 0.04, "the line does not run back along the sides")
+
+
 if __name__ == "__main__":
     unittest.main()

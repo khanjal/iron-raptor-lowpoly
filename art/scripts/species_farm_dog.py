@@ -41,6 +41,15 @@ def _ears(kind, crown, k):
             ((w + 1.5, y - 1.0, z - 2.2 - 6.6 * k * ln), (1.3 * k, -3.9 * k, 0), (1.1, 0.3, 0.1)), ((w + 0.9, y - 1.6, z - 2.2 - 11.0 * k * ln), (0.6 * k, -1.8 * k, 0), (0.7, 0.2, 0))]
 
 
+def _mouth(face, head, nose_h):
+    """The shut mouth's line (pet_shapes.draw_mouth): its corners a third of the way up the muzzle's end but always clear below the nose, its middle a little lower."""
+    end, root = face[-1], face[-2]
+    tall, nose_foot = end.top - end.bottom, end.top + 0.25 - nose_h
+    corner = min(end.bottom + 0.36 * tall, nose_foot - 0.30 * head)
+    return {"letter": "Q", "front": (end.y, corner), "back": (root.y + 1.6 * head, root.bottom + (root.top - root.bottom) * 0.34), "width": 0.28 * head,
+            "low": max(corner - 0.13 * tall, end.bottom + 0.13 * tall), "stem": nose_foot + 0.30 * head}
+
+
 def _jowls(ctx, p, tip, k):
     """A bulldog's mouth: two heavy lips that part under the nose over a dark mouth, and an undershot chin with a tooth at each side."""
     from mathutils import Vector
@@ -133,11 +142,7 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
            "nose": (mw * 0.56 * head * nose, 2.7 * head * nose, 1.5 * head, "K"), "gait_leg": leg + 3.0}
     out.update(mane=mane, mouth="lips" if lips else "shut", cheeks=bool(mane))
     if not lips:
-        nose_end, lip_at = face[-1], face[-2]
-        low_end, low_root = (r.bottom + (r.top - r.bottom) * share for r, share in ((nose_end, 0.36), (lip_at, 0.34)))
-        half = nose_end.w * nose_end.bw
-        out["lip"] = {"letter": "K", "lip": ((nose_end.y, low_end), (lip_at.y + 1.6 * head, low_root), 0.26 * head),
-                      "cap": [[(-half, low_end - 0.13 * head), (half, low_end - 0.13 * head), (half, low_end + 0.13 * head), (-half, low_end + 0.13 * head)]]}
+        out["lip"] = _mouth(face, head, out["nose"][1])
     if lips:
         out["more"] = [lambda ctx, p, tree: _jowls(ctx, p, face[-1], head)]
         out["nose_out"] = 1.0                          # the jowls stand in front of the muzzle's end
@@ -190,7 +195,7 @@ BREED_SKINS = {
     "retriever": _coat({"A": "golden", "B": "cream", "C": "tan"},
                        ["AAABB", "AAABB", "AAAAB", "AAAAB", "AAAAB", "AAAAA", "AAAAA"], ["AAABB", "AAABB"], ["A", "AAAAA", "AAAAA", "AAABB"], "AAAAAA", "AAAAAAA",
                        ["AAABBA", "AAABBA", "AAABBA", "AAABBA", "A"], ["CCCC", "CCCC", "CCCC"], body_caps="BA", head_caps="AB"),
-    "shepherd": _coat({"A": "tan", "B": "black", "C": "cream"},
+    "shepherd": _coat({"A": "tan", "B": "black", "C": "cream", "Q": "grey_suit"},
                       ["AAAAA", "BAAAA", "BBBAA", "BBBAA", "BBBAA", "BBAAA", "BAAAA"], ["BAAAA", "BAAAA"], ["A", "AAAAA", "BAAAA", "BBBBA"], "AAAAAA", "AAAAAAA",
                       ["BBBAAB", "BBBAAB", "BBBAAB", "BBBAAB", "B"], ["BBBB", "BBBB"], body_caps="AA", head_caps="AB"),
     # a tan head with a white blaze and muzzle, a black blanket, white legs, chest and tail tip
@@ -213,7 +218,7 @@ _FIXED = {"K": "rubber", "H": "enamel_white"}
 
 
 def _dog(name, d, size, colours, table):
-    sp = ps.pet(name, {**colours, **_FIXED}, d, table)
+    sp = ps.pet(name, {"Q": "hair_black", **colours, **_FIXED}, d, table)          # Q: the mouth's line, paler on a black muzzle
     sp.update(scale=size, uv_jitter=True)                             # uv_jitter: every coat keeps the same vertex count (quadruped_builder._jitter_uvs)
     return sp
 

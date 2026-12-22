@@ -392,7 +392,7 @@ def make_neck(ctx, p, neck, rows):
 
 def make_ears(ctx, p, stations, rows, inner=None, right=None, right_rows=None):
     """The pair of ears from the left one's stations (see slab); rows: four letters a stretch (edge, back or outside, edge, front or inside). inner: the letter and size of
-    a second, smaller plate just in front of the ear's front; right: the right ear's stations (drawn as a left ear's) when it is held differently, right_rows its coat."""
+    a lining cut into the ear's front faces; right: the right ear's stations (drawn as a left ear's) when it is held differently, right_rows its coat."""
     left = slab(stations)
     pair = (left, mirrored(slab(right) if right else left))
 
@@ -400,26 +400,51 @@ def make_ears(ctx, p, stations, rows, inner=None, right=None, right_rows=None):
         p.begin()
         for rings, table in zip(pair, (rows, right_rows or rows)):
             coat = [table[min(i, len(table) - 1)] for i in range(len(rings) - 1)]            # a shorter table goes on with its last row
-            p.loft(bm, rings, coat, coat[0][1 % len(coat[0])] + coat[-1][1 % len(coat[-1])])
+            caps = coat[0][1 % len(coat[0])] + coat[-1][1 % len(coat[-1])]
+            if inner:
+                _lined_ear(p, bm, rings, coat, caps, *inner)
+            else:
+                p.loft(bm, rings, coat, caps)
     ctx.make("ears", build, p.next, ["Ear_L", "Ear_R"], sub=0, smooth=False)
-    if not inner:
-        return
-    letter, share = inner
 
-    def plate(bm):
-        p.begin()
-        for rings in pair:
-            front = [(r[0], r[3]) for r in rings]
-            foot, tip = (front[0][0] + front[0][1]) / 2, (front[-1][0] + front[-1][1]) / 2
-            out = (front[0][1] - front[0][0]).cross(tip - foot).normalized()
-            if out.y > 0:
-                out = -out
-            heart = foot + (tip - foot) * 0.40
-            corners = [front[0][0], front[0][1], front[-1][1], front[-1][0]]
-            vs = [bm.verts.new(heart + (c - heart) * share + out * 0.0012) for c in corners]
-            nrm = (vs[1].co - vs[0].co).cross(vs[2].co - vs[0].co)
-            p.face(bm, vs if nrm.dot(out) > 0 else vs[::-1], letter)
-    ctx.make("ear_inner", plate, p.next, ["Ear_L", "Ear_R"], sub=0, smooth=False)
+
+def _lined_ear(p, bm, rings, coat, caps, letter, share):
+    """An ear whose front faces are split so that one patch, inset evenly from both edges and ending in a point short of the tip, is its lining: nothing lies over it."""
+    import bmesh
+    first, start, inset = len(bm.faces), len(bm.verts), (1.0 - share) / 2 + 0.02
+    last = len(rings) - 2
+
+    def between_rings(i, t):
+        return [a.lerp(b, t) for a, b in zip(rings[i], rings[i + 1])]
+
+    cut = [(rings[i], coat[i]) for i in range(last + 1)]                # (a ring, the coat row of the stretch above it)
+    cut.insert(last + 1, (between_rings(last, 0.66 if last else 0.72), coat[last]))
+    cut.insert(1, (between_rings(0, 0.45 if last else 0.30), coat[0]))
+    all_rings = [ring for ring, _ in cut] + [rings[-1]]
+    n = len(all_rings)
+    foot, apex = 1, n - 2
+    p.loft(bm, all_rings, [row for _, row in cut], caps, gaps={(i, 3) for i in range(n - 1)})            # the fourth plane is the front
+    bm.verts.ensure_lookup_table()
+    fronts = [[bm.verts[start + 4 * i + j] for j in (3, 0)] for i in range(n)]
+    across = []                                                          # each ring's front edge, with the points where the lining crosses it
+    for i, ring in enumerate(all_rings):
+        ends = fronts[i]
+        shares = (inset, 1.0 - inset) if foot <= i < apex else (0.5,) if i == apex else ()
+        across.append([ends[0], *(bm.verts.new(ring[3].lerp(ring[0], u)) for u in shares), ends[1]])
+    for i, (a, b) in enumerate(zip(across, across[1:])):
+        edge = row_letters(cut[i][1], 4)[3]
+        if len(a) == 2:                                                  # below the lining
+            faces = [((a[0], b[1], b[0]), edge), ((a[0], a[1], b[2], b[1]), edge), ((a[1], b[3], b[2]), edge)]
+        elif len(b) == 4:
+            faces = [((a[0], a[1], b[1], b[0]), edge), ((a[1], a[2], b[2], b[1]), letter), ((a[2], a[3], b[3], b[2]), edge)]
+        elif len(a) == 4:                                                # the lining's point
+            faces = [((a[0], a[1], b[1], b[0]), edge), ((a[1], a[2], b[1]), letter), ((a[2], a[3], b[2], b[1]), edge)]
+        else:                                                            # above it
+            faces = [((a[0], a[1], b[0]), edge), ((a[1], b[1], b[0]), edge), ((a[1], a[2], b[1]), edge)]
+        for verts, colour in faces:
+            p.face(bm, verts, colour)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[first:])
 
 
 def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4):
@@ -435,6 +460,62 @@ def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4):
                  for y, f in ((tip.y + d, 1.0), (tip.y, 1.0), (tip.y - d * out * 0.65, 0.86), (tip.y - d * out, 0.55))]
         p.loft(bm, rings, [letter] * 3, letter * 2)
     ctx.make("nose", build, p.next, ["Head"], sub=0, smooth=False)
+
+
+def draw_mouth(p, bm, lip):
+    """A dog's shut mouth, cut into a lofted head: a line along both sides of the muzzle that meets, across the muzzle's end, one smiling line with a short stem up to
+    the nose. lip: {"letter", "front": (y, z) of the corner at the muzzle's end, "back": (y, z), "width", "low": z of the smile's middle, "stem": z under the nose}."""
+    import bmesh
+    from mathutils import Vector
+    from mathutils.geometry import tessellate_polygon
+    letters = bm.faces.layers.int.new("letter")
+    for face, letter in zip(bm.faces, p.queue):
+        face[letters] = ord(letter)
+    ink, (y0, z0), (y1, z1), width = ord(lip["letter"]), lip["front"], lip["back"], lip["width"]
+    normal = Vector((0, z0 - z1, y1 - y0)).normalized()
+    low, high = Vector((0, y0, z0 - width / 2)) * CM, Vector((0, y0, z0 + width / 2)) * CM
+    for at in (low, high):                                                  # the cap's edges are split too
+        near = [f for f in bm.faces if min(v.co.y for v in f.verts) < y1 * CM and abs(f.normal.y) < 0.9]
+        geom = [*near, *{e for f in near for e in f.edges}, *{v for f in near for v in f.verts}]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=normal)
+    for face in bm.faces:
+        middle = face.calc_center_median()
+        if (low - middle).dot(normal) < 0 < (high - middle).dot(normal) and middle.y < y1 * CM and abs(face.normal.y) < 0.9 and abs(face.normal.x) > 0.3:
+            face[letters] = ink
+    bm.faces.ensure_lookup_table()
+    end = next(f for f in bm.faces if all(abs(v.co.y - y0 * CM) < 1e-6 for v in f.verts))
+    loop, colour = list(end.verts), end[letters]
+    bm.faces.remove(end)
+
+    def corner(side, z):
+        return min((v for v in loop if v.co.x * side > 0), key=lambda v: abs(v.co.z - z * CM))
+
+    lt, lb, rt, rb = (corner(s, z) for s in (-1, 1) for z in (z0 + width / 2, z0 - width / 2))
+    reach, half = min(abs(v.co.x) for v in (lt, lb, rt, rb)), width / 2 * CM
+
+    def smile(k, over):
+        x = reach * k / 4
+        return bm.verts.new((x, y0 * CM, (lip["low"] + (z0 - lip["low"]) * (k / 4) ** 2) * CM + over))
+
+    left, right, middle = [smile(k, half) for k in (-3, -2, -1)], [smile(k, half) for k in (1, 2, 3)], lip["low"] * CM
+    stem = [bm.verts.new((x, y0 * CM, z)) for x, z in ((-half, middle + half), (-half, lip["stem"] * CM), (half, lip["stem"] * CM), (half, middle + half))]
+    upper = [lt, *left, *stem, *right, rt]
+    lower = [lb, *(smile(k, -half) for k in range(-3, 4)), rb]
+
+    def arc(a, b, through):
+        """The cap's outline from a to b, the way that passes the extreme `through` picks."""
+        i, j, size = loop.index(a), loop.index(b), len(loop)
+        ways = [[loop[(i + step * k) % size] for k in range((step * (j - i)) % size + 1)] for step in (1, -1)]
+        return through(ways, key=lambda way: sum(v.co.z for v in way) / len(way))
+
+    for verts, letter in ((arc(rt, lt, max) + upper[1:-1], colour), (arc(lb, rb, min) + lower[-2:0:-1], colour), (lower + upper[::-1], ink)):
+        for triangle in tessellate_polygon([[v.co for v in verts]]):
+            face = bm.faces.new([verts[i] for i in triangle])
+            face[letters] = letter
+            face.normal_update()
+            if face.normal.y > 0:
+                face.normal_flip()
+    p.queue = [chr(face[letters]) for face in bm.faces]
 
 
 def paint_stripes(p, bm, d):
@@ -650,9 +731,10 @@ def _fine_head(p, d, coat):
         rings, source = more_rings(d["head"], (0, 3))
         p.begin()
         p.loft(bm, [fine_points(q, 0.03) for q in rings], fine_rows(coat["head"], source), _caps(coat, "head"))
-        marks = d.get("marks_on_nose") or d.get("lip")
-        if marks:
-            mark_muzzle(p, bm, marks)
+        if d.get("marks_on_nose"):
+            mark_muzzle(p, bm, d["marks_on_nose"])
+        if d.get("lip"):
+            draw_mouth(p, bm, d["lip"])
     return build
 
 
