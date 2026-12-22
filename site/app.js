@@ -468,8 +468,12 @@ $('reset-view').addEventListener('click', () => state.viewer?.resetView());
 // Read the address again as a link is about to be used, however it was changed.
 for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus', 'click']) $(id).addEventListener(type, updateReportLinks);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) backOut(); });
-// On a wide window the list scrolls, not the page: with nothing focused, the scroll keys go to the list.
+// On a wide window the list scrolls, not the page: with nothing focused, the scroll keys go to the list. After a click in a column the browser
+// scrolls that column by itself, and behind an expanded model the list is not in view.
+let clickedColumn = false;
+document.addEventListener('pointerdown', (e) => { clickedColumn = Boolean(e.target.closest('#filters, main, .panel')); });
 document.addEventListener('keydown', (e) => {
+  if (clickedColumn || (state.current && state.max) || matchMedia('(max-width: 62rem)').matches) return;
   if (e.target === document.body && ['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', ' '].includes(e.key)) document.querySelector('main').focus({ preventScroll: true });
 });
 

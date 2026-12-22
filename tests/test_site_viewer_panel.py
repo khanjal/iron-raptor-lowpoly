@@ -90,6 +90,7 @@ class ModelInView(unittest.TestCase):
         app = (SITE / "app.js").read_text(encoding="utf-8")
         self.assertIn('<main tabindex="-1">', (SITE / "index.html").read_text(encoding="utf-8"))
         self.assertRegex(app, r"e\.target === document\.body && \[[^]]*'PageDown'[^]]*\]\.includes\(e\.key\)\) document\.querySelector\('main'\)\.focus")
+        self.assertIn("if (clickedColumn || (state.current && state.max) || matchMedia('(max-width: 62rem)').matches) return;", app)
         self.assertIn("document.querySelector('main').scrollTo(0, 0);", app)
 
     def test_the_page_behind_a_drawer_or_a_model_stays_put(self):
