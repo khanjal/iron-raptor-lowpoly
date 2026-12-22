@@ -24,9 +24,16 @@ class Dark(Skin):
             if role in TONED:
                 normal = self._normal(i).normalized() * (-1 if i in turned else 1)
                 self.colours[i] = scheme[role][tone(normal)]
+            elif role == "plain":
+                self.colours[i] = scheme["body"][1]
             else:
                 self.colours[i] = scheme[role]
         self.inlays = [(span, outline, scheme[colour], where, axes) for span, outline, colour, where, axes in self.inlays]
+
+
+def outer(skin, first):
+    """The numbers of the faces made since `first` that show: not the linings."""
+    return {i for i in range(first, len(skin.faces)) if skin.colours[i] != "void"}
 
 
 def tone(normal):
@@ -62,7 +69,7 @@ def profile(values, count):
 
 def strand(skin, path, widths, bone, *, thick=.35, count=7, face=(0, 1, 0), colours=("cloth", "rim", "tip")):
     """A lick of smoke: a blade with a ridge down each side, along a smooth line, drawn to a point. widths: half widths along it; thick: its depth as a part of
-    its width; face: the way its broad side looks; colours: the body of it, its last third and its end."""
+    its width; face: the way its broad side looks; colours: the body of it, its outer half and its end."""
     points = curve(path, count)
     rings = []
     for k, (point, width) in enumerate(zip(points, profile([*widths, .0025], count))):
@@ -75,7 +82,7 @@ def strand(skin, path, widths, bone, *, thick=.35, count=7, face=(0, 1, 0), colo
     def colour(band, _side):
         if band >= bands - 1:
             return colours[2]
-        return colours[1] if band >= bands * .62 else colours[0]
+        return colours[1] if band >= bands * .5 else colours[0]
 
     skin.loft(rings, colour, bone)
 
@@ -83,9 +90,9 @@ def strand(skin, path, widths, bone, *, thick=.35, count=7, face=(0, 1, 0), colo
 class Cloth:
     """A sheet with two sides: rows of points from the top down (the same count each), closed round or open, and torn tongues along its hem."""
 
-    def __init__(self, skin, rows, weights, *, closed, thick=.010, role="cloth", inside="void", hem="rim", edge=None):
+    def __init__(self, skin, rows, weights, *, closed, thick=.010, role="cloth", inside="void", hem="rim", end="tip", edge=None):
         self.s, self.weights, self.closed, self.thick = skin, weights, closed, thick
-        self.role, self.inside, self.hem, self.edge = role, inside, hem, edge or role
+        self.role, self.inside, self.hem, self.end, self.edge = role, inside, hem, end, edge or role
         self.rows = [[Vector(p) for p in row] for row in rows]
         self.n = len(self.rows[0])
         skin.part()
@@ -145,9 +152,9 @@ class Cloth:
         tip = s.vert(end, self.weights(end))
         (a, b), (e, f) = rows
         for k in range(len(columns) - 1):
-            s.face((a[k], e[k], e[k + 1], a[k + 1]), self.role)
+            s.face((a[k], e[k], e[k + 1], a[k + 1]), self.hem)
             s.face((b[k], b[k + 1], f[k + 1], f[k]), self.inside)
-            s.face((e[k], tip, e[k + 1]), self.hem)
+            s.face((e[k], tip, e[k + 1]), self.end)
             s.face((f[k], f[k + 1], tip), self.hem)
         for k, flip in ((0, False), (-1, True)):
             faces = [(a[k], b[k], f[k], e[k]), (e[k], f[k], tip)]
@@ -167,10 +174,6 @@ def around(z, w, front, back, count, *, y=None, power=.9, start=0.0, end=360.0):
         depth = (mid - front) if cs > 0 else (back - mid)
         out.append(Vector((w * math.copysign(abs(sn) ** power, sn), mid - depth * math.copysign(abs(cs) ** power, cs), z)))
     return out
-
-
-def tube(skin, rings, colour, weights, caps=(True, True)):
-    skin.loft(rings, colour, weights, caps)
 
 
 def skirt_weights(p, _i=0):

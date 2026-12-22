@@ -24,6 +24,7 @@ import shadow_variations as shadows
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "out" / "shadow"
 WAYS = {"threequarter": (-.62, -1.0, .16), "front": (0, -1, .04), "side": (-1, 0, .03), "back": (.35, 1, .10), "above": (.35, 1.0, .55)}
+SITE = {"today": "GP_Shadow_01", "grey": "GP_Grey_01", "farmer": "GP_Farmer_01"}           # committed models the designs are held against
 FOUR = ("threequarter", "front", "side", "back")
 COLOURS = np.array([[common._srgb_to_linear(c) for c in common._hex_rgb(h)] for _name, h in common.PALETTE])
 GLOWS = {i for i, (name, _hex) in enumerate(common.PALETTE) if name.startswith("glow_")}
@@ -34,29 +35,15 @@ def carry(rig, t):
     kit_hands.pose(rig, "grip")
 
 
-def sneak(rig, t):
-    """A low creeping step, to try the hems: there is no such clip yet."""
-    gp_clips.turn(rig, "pelvis", x=14, shift=(0, .05, -.30))
-    for side, sgn in (("l", 1), ("r", -1)):
-        ankle = gp_clips.rest_ankle(rig, side)
-        ankle.y -= .22 * sgn
-        gp_clips.plant_foot(rig, side, ankle)
-        gp_clips.arm(rig, side, sgn, 58, swing=-34, bend=-52)
-    gp_clips.turn(rig, "spine_02", x=16)
-    gp_clips.turn(rig, "Head", x=-24)
-
-
-POSES = {"idle": (gp_clips.standing, 0.0), "walk": (gp_clips.walking, .05), "run": (gp_clips.running, .10), "run2": (gp_clips.running, .45),
-         "sit": (gp_clips.seated, 0.0), "carry": (carry, 0.0), "sneak": (sneak, 0.0)}
-
-
 def pose(rig, name):
-    move, t = POSES[name]
+    """Stand the rig in a clip of gp_clips at a part of its loop: "Run@0.25". "Grip" is the carrying pose with the hands closed."""
+    clip, _at, t = name.partition("@")
+    move = carry if clip == "Grip" else gp_clips.CLIPS[clip][0]
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode="POSE")
     gp_clips.reset(rig)
     gp_clips.REST_LOW = gp_clips.lowest_foot(rig)
-    move(rig, t)
+    move(rig, float(t or 0))
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
@@ -89,17 +76,18 @@ def site_model(name):
     return soup([o for o in bpy.data.objects if o.type == "MESH" and o.vertex_groups and ("Outfit" not in o.name or o.name.endswith("Outfit1"))])
 
 
-def design(key, scheme=None, stance="idle"):
-    """One design ("today" is the committed Shadow, "farmer" the person beside it) as (triangles, colours, lit)."""
-    if key in ("today", "farmer"):
-        return site_model({"today": "GP_Shadow_01", "farmer": "GP_Farmer_01"}[key])
+def design(key, scheme=None, stance="Idle"):
+    """One design (or a committed model of SITE) as (triangles, colours, lit)."""
+    if key in SITE:
+        return site_model(SITE[key])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     common.configure(reset=True, out=str(ROOT / "out"))
     rig, meshes, _scale = shadows.make(key, common.fresh_collection(key), scheme)
     pose(rig, stance)
     bpy.context.view_layer.update()
-    print("TRIS", key, shadows.triangles(meshes), [shadows.triangles([m]) for m in meshes])
-    return soup(meshes)
+    model = soup(meshes)
+    print("TRIS", key, shadows.triangles(meshes), [shadows.triangles([m]) for m in meshes], stance, f"lowest {model[0][..., 2].min():.3f}")
+    return model
 
 
 def shoot(model, way, size, kind, path, *, crop=None, view=None, fine=2):
@@ -145,14 +133,113 @@ def montage(rows, path, labels=(), text=22):
     print(done.stdout, done.stderr)
 
 
-def quick(names, stance="idle"):
+def quick(names, stance="Idle"):
     for key in names:
         model = design(key, stance=stance)
         rows = [[shoot(model, way, (440, 680), kind, OUT / "work" / f"{key}_{kind}_{way}.png", fine=1) for way in FOUR] for kind in ("day", "night")]
-        montage(rows, OUT / "work" / f"quick_{key}_{stance}.png", [[key]])
+        montage(rows, OUT / "work" / f"quick_{key}_{stance.replace("@", "")}.png", [[key]])
+
+
+STEPS = [[f"{clip}@{t}" for t in (0.0, .125, .25, .375)] for clip in ("Walk", "Run")] + [["Sit@0", "Crouch@0", "CrouchWalk@0", "CrouchWalk@0.25"],
+                                                                                             ["CarryWalk@0.125", "Grip@0", "Look@0.3", "CrouchCarry@0"]]
+
+
+def moves(names):
+    """Each design in four moments of the walk and run, sitting, crouching and carrying, from behind one side and from the front."""
+    for key in names:
+        rows = []
+        for steps in STEPS:
+            models = [design(key, stance=step) for step in steps]
+            for way in ("side", "front") if steps[0][0] in "WR" else ("threequarter",):
+                rows.append([shoot(m, way, (380, 420), "day", OUT / "work" / f"move_{key}_{step.replace('@', '')}_{way}.png", fine=1) for m, step in zip(models, steps)])
+        rows = [rows[0] + rows[1], rows[2] + rows[3], rows[4] + rows[5]]
+        words = [STEPS[0] * 2, STEPS[1] * 2, STEPS[2] + STEPS[3]]
+        montage(rows, OUT / "work" / f"moves_{key}.png", words, text=16)
+
+
+def turned(model, degrees, x=0.0):
+    """The model turned about its own middle and stood at x."""
+    a = np.radians(degrees)
+    turn = np.array(((np.cos(a), -np.sin(a), 0), (np.sin(a), np.cos(a), 0), (0, 0, 1)))
+    return model[0] @ turn.T + (x, 0, 0), model[1], model[2]
+
+
+def line_up(models, gap=.16):
+    """All the models in one scene, side by side at their real sizes, each turned a little to its left."""
+    placed, x = [], 0.0
+    for model in models:
+        spots = turned(model, -32)
+        low, high = spots[0][..., 0].min(), spots[0][..., 0].max()
+        placed.append((spots[0] + (x - low, 0, 0), spots[1], spots[2]))
+        x += high - low + gap
+    return tuple(np.concatenate(part) for part in zip(*placed))
+
+
+def row_sheet(name, models, kinds, words):
+    scene = line_up(models)
+    rows = [[shoot(scene, (0, -1, .10), (3600, 960), kind, OUT / "work" / f"{name}_{kind}.png")] for kind in kinds]
+    montage(rows, OUT / f"{name}.png", [[words]] * len(kinds), text=26)
+
+
+def design_sheet(key, model, letter):
+    """One design large: whole from three sides and three quarters, its head from two, and at night from in front and behind."""
+    top = model[0][..., 2].max()
+    head = {"brim": (.62, (0, -.02), .55), "cowl": (.58, (0, -.05), .42), "wick": (.62, (0, .02), .40), "creep": (.62, (0, -.14), .50), "plume": (.80, (0, 0), .40)}[key]
+    size = (640, 920)
+    first = [shoot(model, way, size, "day", OUT / "work" / f"{key}_{way}.png") for way in ("front", "side", "back", "threequarter")]
+    second = [shoot(model, way, size, "day", OUT / "work" / f"{key}_head_{way}.png", crop=head) for way in ("front", "side")]
+    second += [shoot(model, way, size, "night", OUT / "work" / f"{key}_night_{way}.png") for way in ("threequarter", "back")]
+    montage([first, second], OUT / f"{letter}_{key}.png", [[f"{key.capitalize()}, {top:.2f} m, front", "side", "back", "three-quarter"],
+                                                          ["head", "head, side", "night", "night, from behind"]])
+
+
+def small_sheet(models, seconds, words):
+    """Everything at the size of the site's thumbnails: in light, as an outline, at night, at night from behind, and the second colors."""
+    size, rows = (256, 256), []
+    second = [f"{key}, {cast[3][1]}" for key, cast in shadows.CAST.items()]
+    for kind, way, group in (("day", "threequarter", models), ("outline", "threequarter", models), ("outline", "front", models), ("night", "threequarter", models),
+                             ("night", "back", models), ("day", "threequarter", seconds), ("night", "threequarter", seconds)):
+        rows.append([shoot(m, way, size, kind, OUT / "work" / f"small_{len(rows)}_{k}.png") for k, m in enumerate(group)])
+    montage(rows, OUT / "c_small_outline_night.png", [words, [], [], [], [], second, second], text=18)
+
+
+DARK = ("shadow", "shadow", "shadow")
+TRIALS = {   # ways to keep a black figure readable at night, tried on one design
+    "1 one black": {"body": DARK, "cloth": DARK, "void": "shadow", "rim": "shadow", "tip": "shadow", "light": "shadow"},
+    "2 black, lit eyes": {"body": DARK, "cloth": DARK, "void": "shadow", "rim": "shadow", "tip": "shadow", "light": "glow_cyan"},
+    "3 three tones by plane": {**shadows.SCHEMES["midnight"], "rim": "black", "tip": "screen"},
+    "4 tones and cold torn edges": shadows.SCHEMES["midnight"],
+    "5 blue all over (too tame)": {"body": ("screen", "navy", "curtain_dark"), "cloth": ("screen", "navy", "curtain_dark"), "void": "shadow", "rim": "curtain_dark",
+                                   "tip": "fabric_blue", "light": "glow_cyan"},
+}
+
+
+def black_sheet(key="cowl"):
+    rows = [[], []]
+    for number, scheme in enumerate(TRIALS.values()):
+        model = design(key, scheme)
+        for row, way in zip(rows, ("threequarter", "back")):
+            row.append(shoot(model, way, (520, 820), "night", OUT / "work" / f"black_{number}_{way}.png"))
+    montage(rows, OUT / "d_black_at_night.png", [list(TRIALS)])
+
+
+def everything():
+    keys = list(shadows.CAST)
+    models = {key: design(key) for key in ("today", *keys, "grey", "farmer")}
+    seconds = [design(key, shadows.CAST[key][3][1]) for key in keys]
+    row_sheet("a_row", list(models.values()), ("day", "night"), "today's Shadow, " + ", ".join(k.capitalize() for k in keys) + ", the Grey, the farmer")
+    for key in keys:
+        design_sheet(key, models[key], "b")
+    row_sheet("e_second_colors", seconds, ("day", "night"), "second colors: " + ", ".join(f"{k.capitalize()} ({shadows.CAST[k][3][1]})" for k in keys))
+    small_sheet(list(models.values()), seconds, list(models))
+    black_sheet()
 
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "quick"
     if what == "quick":
         quick(sys.argv[2].split(",") if len(sys.argv) > 2 else ["today", *shadows.CAST], *sys.argv[3:4])
+    elif what == "moves":
+        moves(sys.argv[2].split(",") if len(sys.argv) > 2 else list(shadows.CAST))
+    elif what == "all":
+        everything()
