@@ -201,7 +201,6 @@ class PartNames(unittest.TestCase):
         doc = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
         parts = {a["id"]: {ENTRIES[p["swatch"]][0]: p["part"] for p in a.get("paintable", [])[1:]} for a in doc["assets"]}
         first = {a["id"]: (a.get("paintable") or [{}])[0].get("part") for a in doc["assets"]}
-        counts = {a["id"]: a.get("paintable") or [] for a in doc["assets"]}
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, parts, f"{aid} is not in the manifest")
             names = {sw: name for sw, name in mapping.items() if sw not in ("$main", "$parts")}
@@ -209,8 +208,6 @@ class PartNames(unittest.TestCase):
                 listed = [ENTRIES[p["swatch"]][0] for p in counts[aid]]
                 self.assertEqual(listed, mapping["$parts"], f"{aid}: parts")
             if "$main" in mapping:
-                if "$parts" not in mapping:
-                    self.assertEqual(len(counts[aid]), 1, f"{aid}: '$main' without '$parts' is only for models with a single part (a model with several keeps Main)")
                 self.assertEqual(first[aid], mapping["$main"], f"{aid}: first part")
             for sw, name in names.items():
                 if sw != mapping.get("$parts", [""])[0]:

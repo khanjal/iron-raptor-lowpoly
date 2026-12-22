@@ -1,4 +1,49 @@
 {
+ "GN_Moth_01": {
+  "$main": "Wings and fur",
+  "linen": "Pale markings",
+  "wood_grey": "Wing shading"
+ },
+ "GN_Ladybug_01": {
+  "$main": "Wing covers",
+  "black": "Head, spots and legs"
+ },
+ "GN_Grasshopper_01": {
+  "$main": "Body",
+  "leaf_dark": "Back stripes",
+  "fabric_brown": "Shins and eyes",
+  "black": "Antennae and pupils"
+ },
+ "GN_Firefly_01": {
+  "$main": "Wing covers",
+  "black": "Head and body",
+  "cloth_red": "Collar"
+ },
+ "GN_Dragonfly_01": {
+  "$main": "Dark markings and legs",
+  "tile_green": "Thorax",
+  "trailer_teal": "Tail bands",
+  "tile_blue": "Eyes"
+ },
+ "GN_Caterpillar_01": {
+  "$main": "Body",
+  "corn_leaf": "Back stripe",
+  "paint_yellow": "Spots",
+  "cloth_red": "Head"
+ },
+ "GN_Beetle_01": {
+  "$main": "Shell",
+  "black": "Head and legs",
+  "leaf_dark": "Shell edges"
+ },
+ "GN_Ant_01": {
+  "$main": "Head, gaster and legs",
+  "rust_dark": "Thorax and jaws"
+ },
+ "GN_Spider_01": {
+  "$main": "Body",
+  "black": "Legs"
+ },
  "GT_Hoe_01": {
   "metal_dark": "Blade and neck"
  },
@@ -432,60 +477,83 @@
   "paint_yellow": "Stripes"
  },
  "GN_StinkBug_01": {
+  "$main": "Shield",
   "dark_brown": "Head and legs",
   "tan": "Pronotum"
  },
  "GN_Housefly_01": {
+  "$main": "Body",
   "black": "Head and legs",
   "cloth_red": "Eyes"
  },
  "GN_Mosquito_01": {
+  "$main": "Legs and head",
   "wood_grey": "Body"
  },
  "GN_Wasp_01": {
-  "black": "Thorax and bands"
+  "$main": "Yellow bands and legs",
+  "black": "Thorax and dark bands"
  },
  "GN_Cockroach_01": {
+  "$main": "Body and legs",
   "rust_dark": "Wings"
  },
  "GN_Cricket_01": {
+  "$main": "Head and body",
   "fabric_brown": "Wing covers and shins",
   "black": "Pronotum and antennae"
  },
  "GN_Mantis_01": {
+  "$main": "Body",
   "leaf_dark": "Wing covers",
   "corn_leaf": "Prothorax"
  },
  "GN_Earwig_01": {
+  "$main": "Body",
   "rust_dark": "Head and legs",
   "black": "Pincers"
  },
  "GN_Aphid_01": {
+  "$main": "Body",
   "leaf_dark": "Legs and antennae",
   "black": "Cornicles"
  },
  "GN_Weevil_01": {
+  "$main": "Body",
   "black": "Snout, antennae and legs",
   "rust_dark": "Head"
  },
  "GN_StagBeetle_01": {
+  "$main": "Wing covers and jaws",
   "black": "Pronotum, head, antennae and legs"
  },
  "GN_Scarab_01": {
+  "$main": "Shell",
   "black": "Head, antennae and legs"
  },
  "GN_Scorpion_01": {
+  "$main": "Body and legs",
   "dark_brown": "Claws and stinger"
  },
+ "GN_Honeybee_01": {
+  "$main": "Yellow bands",
+  "black": "Dark bands and legs",
+  "dark_brown": "Thorax fur"
+ },
  "GN_WolfSpider_01": {
-  "fabric_brown": "Abdomen"
+  "$main": "Legs and sides",
+  "fabric_brown": "Abdomen",
+  "tan": "Stripes"
  },
  "GN_OrbWeaver_01": {
+  "$main": "Legs and head",
   "fabric_brown": "Abdomen"
  },
  "GN_JumpingSpider_01": {
+  "$main": "Legs",
   "black": "Cephalothorax and eyes",
-  "fabric_brown": "Abdomen"
+  "fabric_brown": "Abdomen",
+  "paint_white": "Palps and patch"
  },
  "GT_Rake_01": {
   "metal_dark": "Head and socket",
