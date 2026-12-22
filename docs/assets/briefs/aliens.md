@@ -2,17 +2,17 @@
 
 Our own designs for a low-poly library "for a game": nothing from films or games, nothing gory. No real counterpart, so sizes are the project's choice, picked against a 1.8 m person. Ids `GA_<Race>_01..03`; `GA_EnergyBeing_01` and `GA_Insectoid_01` keep their ids (the Insectoid its bone names and Idle, Walk, Run, Carry).
 
-Rules for all: face -Y, origin on the floor, metres; palette names only; 1,500-3,000 triangles; rigged, with Idle, Walk or Hover, Run or Dash; bones left for Attack, Hit and Death. Each race is told apart by its black silhouette, and none is a thin-limbed big-headed Grey. Colour templates through at most 5 paint parts.
+Rules for all: face -Y, origin on the floor, metres; palette names only; about 1,500-3,000 triangles (a few run to 3,700); rigged, with Idle, Walk or Hover, Run or Dash; bones left for Attack, Hit and Death. Each race is told apart by its black silhouette, and none is a thin-limbed big-headed Grey. Colour templates through at most 5 paint parts.
 
 | Race | Size (m) | Silhouette | Features | Moves | Variations |
 |---|---|---|---|---|---|
 | Energy Being | 2.0 high, floats 0.2 up | flame with arms, loose shards | glowing core in a see-through shell, two dark slanted eyes, one twisting tail for legs, orbiting shards | Hover, Dash | 01 figure; 02 elder, forked crown, three great shards; 03 young drop of light, many motes |
 | Insectoid | 2.3 high | mantis: upright thorax, abdomen behind, bent legs | shell plates, compound eyes, mandibles, spiked forearms, knees and ankles | Walk, Run, Carry | 01 hunter; 02 warrior, shield and scythes; 03 burrower, domed back and shovels |
-| Crawler | 2.8 long, 0.9 high | low, long, elbows cocked over the back | belly near the floor, splayed long-fingered hands, blind wide head, back spines | Walk, Run | 01 four limbs, hammer head; 02 six limbs, three jaws; 03 two huge arms and a dragging body |
-| Synthetic Biologic | 2.0 high | top-heavy, one arm unlike the other | muscle and shell over a frame, tubes, reverse-jointed legs, low head with a lit slit | Walk, Run | 01 piston fist; 02 ram spike; 03 shield and tanks |
+| Crawler | 2.8 long, 0.9 high | low, long, elbows cocked over the back | belly near the floor, splayed long-fingered hands, red eyes and teeth, back spines | Walk, Run | 01 four limbs, hammer head; 02 head shield, long ringed neck, eight short legs, side jaws; 03 two huge arms and a dragging body |
+| Synthetic Biologic | 2.0 high | top-heavy, one arm unlike the other | muscle strands, pale bone and tubes going into skin, reverse-jointed legs, low head with small lit eyes and teeth | Walk, Run | 01 piston fist; 02 ram spike; 03 shield and tanks |
 | Signal Intelligence | 1.9 across, centre 1.5 up | rings, blades and antennae round a dot | one eye of light, plates that hold a pattern | Hover, Dash | 01 tilted rings and mast; 02 fan of blades; 03 stack of level rings |
-| Watcher | 2.7-3.3 high | tall narrow robe, long still arms | folded robe to the floor, great eye or many | Walk, Run | 01 one eye, tall collar; 02 pointed head, many eyes; 03 bent elder, crescent crest |
-| Phase Entity | 1.4-2.0, floats 0.4 up | broken into shifted slices | solid on one side, see-through and fading on the other, lit slit eyes | Hover, Dash | 01 upright figure; 02 glider of blades; 03 hooked crescent |
+| Watcher | 2.7-3.3 high | tall narrow robe, long still arms | folded robe to the floor, great eye or many | Walk, Run | 01 one eye, tall collar; 02 wide low crescent head with stalked eyes; 03 bent elder, crescent crest |
+| Phase Entity | 1.4-2.0, floats 0.4 up | broken into shifted slices | solid on one side, see-through and fading on the other, lit eyes | Hover, Dash | 01 upright figure; 02 long ray of winged slices with a front eye; 03 hooked crescent |
 | Mimic | 1.6-1.9 high | clay | copies others, turns into objects for a while | Walk, Run | in its own file (art/scripts/alien_mimic.py) |
 
 ## Main parts (01 of each; variants change them as above)
@@ -31,4 +31,4 @@ Rules for all: face -Y, origin on the floor, metres; palette names only; 1,500-3
 | Synthetic | fist arm, frame arm, legs, plates, tubes | fist 0.48 wide | fist z 0.2-0.6 | shoulders, hips, back |
 | Signal | eye, 2 rings, 4 plates, mast, antennae | eye r 0.17, rings r 0.48 and 0.66 | centre z 1.55 | nothing: a held pattern |
 | Watcher | robe, collar, neck, eye head, arms | robe 0.88 wide at the hem, eye r 0.19 | head z 2.73 | robe shoulders |
-| Phase Entity | 8 slices x 3 fading parts, head, arms | 0.8 wide, 1.95 high | z 0.4 to 2.3 | nothing: they hover, shifted |
+| Phase Entity | 8 slices x 3 fading runs, arms | 0.8 wide, 1.95 high | z 0.4 to 2.3 | nothing: they hover, shifted |

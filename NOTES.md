@@ -441,3 +441,9 @@ Each model's panel links to the problem and suggestion issue forms, and the foot
 
 ## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
 `.viewer.max` sets a `display`, which beat `.viewer[hidden]`: Back closed an expanded model but left it on screen, and Esc then did nothing. Back and Esc now shrink an expanded viewer first and close a normal one (on a narrow screen, where both fill the page, they close at once); the home link and the browser's back button close it from either size.
+
+## Alien races (2026-12-21, branch `fresh/aliens`)
+
+Twenty-one `GA_` models, three each of seven races of our own design (`docs/assets/briefs/aliens.md`), rigged with Idle and Walk/Run or Hover/Dash (the Insectoid keeps its first bones and also Carry). `GA_EnergyBeing_01` and `GA_Insectoid_01` keep their ids and are drawn anew; `insectoid.py` is gone, `aliens.py` builds them all, `tools/build_site_assets.py` group `aliens`. Five palette swatches appended (`glow_white`, `glow_violet`, `clear_cyan`, `clear_white`, `clear_violet`). The viewer now frames a hovering rigged model at its height and repaints the glow with the paint. The site goes to 525 models.
+
+**Built and looked at:** all 21 headless in Blender from four sides, six frames of each clip of each `_01` from the side, thumbnails in the site's viewer. `tests/test_aliens.py`: budget, clips, silhouettes, nothing loose or under the floor (walkers), planted feet, Signal rings. **Not done:** Attack, Hit and Death clips; FBX export and Unity import not tried; `audit_bodies.py` (it still expects the old Energy Being and Insectoid) not run or updated; clips of `_02` and `_03` not looked at frame by frame. The Mimic is another branch's.
