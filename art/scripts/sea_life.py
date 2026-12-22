@@ -23,9 +23,19 @@ import sea_soft
 import sea_crab
 import sea_star
 import sea_shells
+import sea_fish2
+import sea_round_fish
+import sea_odd_fish
+import sea_seahorse
+import sea_curve
+import sea_pinnipeds
+import sea_manatee
+import sea_walrus
 
 for _m in (common, sea_shapes, sea_tidy, sea_rig, sea_fish, sea_sharks, sea_mammals, sea_rays, sea_whales,
-           sea_seal, sea_turtle, sea_soft, sea_crab, sea_star, sea_shells):
+           sea_seal, sea_turtle, sea_soft, sea_crab, sea_star, sea_shells, sea_fish2, sea_round_fish,
+           sea_odd_fish, sea_seahorse, sea_curve, sea_pinnipeds, sea_manatee,
+           sea_walrus):
     importlib.reload(_m)
 
 key_clips = sea_rig.key_clips
@@ -53,6 +63,19 @@ CREATURES = {                        # key -> (builder(id) -> Sea, id)
     "branch_coral": (sea_shells.branch_coral, "GN_Coral_Branch_01"),
     "brain_coral": (sea_shells.brain_coral, "GN_Coral_Brain_01"),
     "fan_coral": (sea_shells.fan_coral, "GN_Coral_Fan_01"),
+    "tuna": (sea_fish2.tuna, "GN_Tuna_01"),
+    "swordfish": (sea_fish2.swordfish, "GN_Swordfish_01"),
+    "whale_shark": (sea_fish2.whale_shark, "GN_WhaleShark_01"),
+    "goldfish": (sea_round_fish.goldfish, "GN_Goldfish_01"),
+    "pufferfish": (sea_round_fish.pufferfish, "GN_Pufferfish_01"),
+    "puffed": (sea_round_fish.puffed, "GN_Pufferfish_Puffed_01"),
+    "flounder": (sea_odd_fish.flounder, "GN_Flounder_01"),
+    "moray": (sea_odd_fish.moray, "GN_MorayEel_01"),
+    "seahorse": (sea_seahorse.seahorse, "GN_Seahorse_01"),
+    "sea_lion": (sea_pinnipeds.sea_lion, "GN_SeaLion_01"),
+    "walrus": (sea_walrus.walrus, "GN_Walrus_01"),
+    "manatee": (sea_manatee.manatee, "GN_Manatee_01"),
+    "blue_whale": (sea_whales.bluewhale, "GN_BlueWhale_01"),
 }
 
 

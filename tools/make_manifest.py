@@ -30,6 +30,7 @@ import catalog
 import paints as paints_tool
 
 AXES = {"x": [1, 0, 0], "y": [0, 0, -1], "z": [0, 1, 0]}
+GAITS = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))
 
 
 def to_gltf(v):
@@ -101,6 +102,16 @@ def _entry_parts(aid, meta, inter):
     return parts
 
 
+def people_gaits(glb):
+    """The gaits of a person, who shares its clips with all the others: each clip's speed at scale 1 times the person's size, and its length."""
+    raw = glb.read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+    scale = next((node["scale"][0] for node in doc["nodes"] if node.get("name", "").endswith("_Rig") and "scale" in node), 1.0)
+    seconds = {a["name"]: max(doc["accessors"][s["input"]]["max"][0] for s in a["samplers"]) for a in doc.get("animations", [])}
+    return {clip: {"speed": round(speed * scale, 2), "seconds": round(seconds[clip], 4)} for clip, speed in GAITS["_people"].items() if clip in seconds}
+
+
 def build_entry(aid, a, meta, inter, groups):
     """The manifest entry of one model: a = its catalog row, meta = out/meta/<id>.json, inter = its entry in interactions.json, groups = group -> ids."""
     parts = _entry_parts(aid, meta, inter)
@@ -111,9 +122,10 @@ def build_entry(aid, a, meta, inter, groups):
         "parts": parts, "clips": list(meta["clips"]),
         "variants": [v for v in groups.get(a["group"], []) if v != aid] if a["group"] else [],
     }
-    speeds = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))
-    if a["type"].startswith("people/") and aid.startswith("GP_"):
-        entry["gaits"] = {clip: speeds[clip] for clip in entry["clips"] if clip in speeds}   # m/s at scale 1: how fast each gait's ground goes back
+    if aid in GAITS:
+        entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
+    if aid.startswith("GP_"):
+        entry["gaits"] = people_gaits(ROOT / "site" / "models" / f"{aid}.glb")
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
     if inter:
