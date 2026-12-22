@@ -149,7 +149,7 @@ _FOX_COAT = species_farm_dog._coat(
     ["AABBB", "AABBB", "AAABB", "AAAAB", "AAAAA", "AAAAA", "AAAAA"], ["AABBB", "AABBB"], ["A", "AAABB", "AABBB", "AABBB"], "AAASSS", "AAASSSS",
     ["A", "A", "A", "B", "B"], ["ASAA", "SSSS"], body_caps="BA", head_caps="AB")
 FOX = species_farm_dog._dog("Fox", species_farm_dog._dog_drawing(
-    width=0.92, neck=(10.0, 13.0), neck_w=1.02, ruff=1.16, skull=(8.2, 12.6), muzzle=(9.8, 3.1, 5.8), stop=4.6, cheek=1.10, ears="up", ear_k=1.05, ear_inner=("B", 0.60), tail="brush",
+    width=0.92, neck=(10.0, 13.0), neck_w=1.02, ruff=1.16, skull=(8.2, 12.6), muzzle=(9.6, 3.1, 5.8), stop=3.4, depth=(0.50, 0.25), cheek=1.10, ears="up", ear_k=1.05, ear_inner=("B", 0.60), tail="brush",
     thick=0.84, eye=0.92, iris=True, mane=(1.06, 6.0)), 0.80, _FOX_COAT["colours"], _FOX_COAT["table"])
 
 

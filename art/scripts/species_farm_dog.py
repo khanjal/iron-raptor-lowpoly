@@ -27,11 +27,11 @@ HIND = ((47.0, 0.0, 5.0, 7.5, -3.2), (38.0, -0.4, 5.1, 9.6), (28.0, -3.6, 4.0, 6
 def _ears(kind, crown, k):
     """The left ear's stations for a kind of ear on the crown ring; k its size."""
     x, y, z, w = crown.w * 0.62, crown.y, crown.top, crown.w
-    if kind == "up":
-        return [((x, y + 0.6, z - 2.5), (3.3 * k, 0.4, -2.0 * k), (0.3, 1.3 * k, 0.2)), ((x + 0.7 * k, y, z + 4.6 * k), (2.5 * k, 0.2, -0.4 * k), (0.2, 0.8 * k, 0)),
+    if kind == "up":                                               # from the side a triangle too: the base runs back along the head
+        return [((x, y + 0.6, z - 2.5), (3.3 * k, 2.0 * k, -2.0 * k), (0.3, 1.3 * k, 0.2)), ((x + 0.7 * k, y, z + 4.6 * k), (2.5 * k, 1.1 * k, -0.4 * k), (0.2, 0.8 * k, 0)),
                 ((x + 1.3 * k, y - 0.4, z + 11.0 * k), (0.35 * k, 0, 0), (0, 0.25 * k, 0))]
     if kind == "fold":                                             # pricked, the tip falling forward
-        return [((x, y + 0.6, z - 2.5), (3.2 * k, 0.3, -2.0 * k), (0.3, 1.3 * k, 0.2)), ((x + 1.0 * k, y + 0.4, z + 5.6 * k), (2.5 * k, 0.1, -0.9 * k), (0.1, 0.8 * k, 0.4 * k)),
+        return [((x, y + 0.6, z - 2.5), (3.2 * k, 1.8 * k, -2.0 * k), (0.3, 1.3 * k, 0.2)), ((x + 1.0 * k, y + 0.4, z + 5.6 * k), (2.5 * k, 0.1, -0.9 * k), (0.1, 0.8 * k, 0.4 * k)),
                 ((x + 1.4 * k, y - 1.7 * k, z + 5.4 * k), (2.4 * k, 0, -0.9 * k), (0, 0.4 * k, 0.6 * k)), ((x + 2.2 * k, y - 3.1 * k, z + 1.2 * k), (0.8 * k, 0, -0.3 * k), (0, 0.5 * k, 0.1 * k))]
     if kind == "rose":                                             # small, folded back and out
         return [((x, y, z - 1.8), (3.0 * k, 0.4, -1.0 * k), (0.3, 1.2 * k, 0.4)), ((x + 2.4 * k, y + 0.8 * k, z + 2.8 * k), (1.9 * k, 0.3, -0.9 * k), (0.2, 0.8 * k, 0.5)),
@@ -80,11 +80,12 @@ TAILS = {
 # a breed is its numbers, each with the collie's as its default: a class or a dict of them would only move the list
 def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope=0.0, thick=1.0, stance=1.0,  # NOSONAR
                  neck=(11.0, 14.5), neck_w=1.0, ruff=1.0, head=1.15, skull=(8.0, 13.6), muzzle=(9.8, 4.4, 7.6), stop=5.6, cheek=1.0, jowl=0.0,
-                 ears="drop", ears_right=None, ear_k=1.0, ear_inner=None, tail="sweep", tail_k=1.0, tail_r=1.0, eye=1.0, eye_x=1.0, nose=1.0, iris=None, lips=False, mane=None):
+                 ears="drop", ears_right=None, ear_k=1.0, ear_inner=None, tail="sweep", tail_k=1.0, tail_r=1.0, eye=1.0, eye_x=1.0, nose=1.0, iris=None, lips=False, mane=None,
+                 depth=(0.63, 0.43)):
     """A dog in cm. leg: height to the elbow; length, width: the trunk's factors, body_w one more per section, body: its own sections; slope: how far the croup
     falls below the withers; thick: the legs' girth, stance: how wide they stand; neck: (forward, up) from its root to the skull, neck_w its width, ruff its fur at the
     chest; skull: (half width, height); muzzle: (length, half width, depth); stop: how far the brow stands above the muzzle; cheek: the brow ring's width against the
-    crown's; jowl: how far the lips hang."""
+    crown's; jowl: how far the lips hang; depth: a muzzle's depth at its root and at its end as shares of the skull's (a bulldog's lips take the muzzle tuple's)."""
     drop = ELBOW - leg
     rows = body or BODY
     factors = body_w or (1.0,) * len(rows)
@@ -108,10 +109,14 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
     up = sh * 0.58
     low = up - sh
     bridge = up - 0.6 - stop                                           # the top of the muzzle at its root
-    face = [h(-5.2, up - 2.6, low + 2.6, sw * 0.62, tw=0.6, bw=0.6), h(-0.4, up, low + 0.3, sw, tw=0.55, bw=0.55, up=0.66, lo=0.34),
+    # one wedge from the cheeks to the nose, the mouth shut: the lower jaw is part of it and the lip line is painted
+    root = md + jowl * 0.5 if lips else depth[0] * sh
+    end_top = bridge - (1.4 if lips else 1.0)
+    end = bridge - 0.9 - md * 0.92 - jowl if lips else end_top - depth[1] * sh
+    face = [h(-5.2 if lips else -4.0, up - 2.6, low + 2.6, sw * 0.62, tw=0.6, bw=0.6), h(-0.4, up, low + 0.3, sw, tw=0.55, bw=0.55, up=0.66, lo=0.34),
             h(5.4, up - 0.8, low, sw * 0.98 * cheek, tw=0.46, bw=0.50, up=0.64, lo=0.28),
-            h(8.8, bridge, bridge - md - jowl * 0.5, mw * 1.16, tw=0.50, bw=0.62, up=0.70, lo=0.30),
-            h(8.8 + ml, bridge - 1.4, bridge - 0.9 - md * 0.92 - jowl, mw, tw=0.58, bw=0.62, up=0.70, lo=0.32)]
+            h(8.8, bridge, bridge - root, mw * 1.16, tw=0.50, bw=0.62, up=0.70, lo=0.30),
+            h(8.8 + ml, end_top, end, mw, tw=0.58, bw=0.62, up=0.70, lo=0.32)]
     k = thick
     shift = lambda prof, ref: [(z - drop if z > ref else z * (ref - drop) / ref, dy, hx * k, hd * (1 + (k - 1) * 0.6), *(v * k for v in rest)) for z, dy, hx, hd, *rest in prof]
     front = {"x": 6.6 * width * stance, "y": -19.0 * length, "joints": (3, 4), "profile": shift(FRONT, ELBOW)}
@@ -119,14 +124,20 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
     hind = {"x": 6.4 * width * stance, "y": 18.5 * length, "joints": (2, 4), "profile": shift(hind_prof, 28.0)}
     rump = trunk[-1]
     path = [(rump.y + a * tail_k, (rump.top + rump.bottom) / 2 + 1.5 + b * tail_k, r * tail_r) for a, b, r in TAILS[tail]]
-    eyes = {"x": sw * 0.60 * head * eye_x, "y": hy - 6.4 * head, "z": hz + (up - 4.4) * head, "out": 34, "up": 8, "w": 1.5 * head * eye, "h": 1.65 * head * eye, "rim": 0.0,
+    eyes = {"x": sw * 0.60 * head * eye_x, "y": hy - (6.4 if lips else 3.6) * head, "z": hz + (up - 4.4) * head, "out": 34, "up": 8, "w": 1.5 * head * eye, "h": 1.65 * head * eye, "rim": 0.0,
             "dome": 0.75, "pupil": (0.0, 0.0), "glint": 0.34, "iris": "K"}
     if iris:
         eyes.update(iris="E", rim=0.38, pupil=(0.55, 0.55), glint=0.26)
     crown = face[1]
     out = {"body": trunk, "neck": collar, "head": face, "ears": _ears(ears, crown, ear_k * head), "ear_inner": ear_inner, "front": front, "hind": hind, "tail": path, "eyes": eyes,
            "nose": (mw * 0.56 * head * nose, 2.7 * head * nose, 1.5 * head, "K"), "gait_leg": leg + 3.0}
-    out.update(mane=mane, mouth="lips" if lips else "jaw", cheeks=bool(mane))
+    out.update(mane=mane, mouth="lips" if lips else "shut", cheeks=bool(mane))
+    if not lips:
+        nose_end, lip_at = face[-1], face[-2]
+        low_end, low_root = (r.bottom + (r.top - r.bottom) * share for r, share in ((nose_end, 0.36), (lip_at, 0.34)))
+        half = nose_end.w * nose_end.bw
+        out["lip"] = {"letter": "K", "lip": ((nose_end.y, low_end), (lip_at.y + 1.6 * head, low_root), 0.26 * head),
+                      "cap": [[(-half, low_end - 0.13 * head), (half, low_end - 0.13 * head), (half, low_end + 0.13 * head), (-half, low_end + 0.13 * head)]]}
     if lips:
         out["more"] = [lambda ctx, p, tree: _jowls(ctx, p, face[-1], head)]
         out["nose_out"] = 1.0                          # the jowls stand in front of the muzzle's end
@@ -207,7 +218,7 @@ def _dog(name, d, size, colours, table):
     return sp
 
 
-FARM_DOG = {"ears": "fold", "ear_k": 1.05, "ruff": 1.30, "neck_w": 1.10, "muzzle": (9.5, 4.0, 7.5), "stop": 5.2, "tail": "sweep", "tail_r": 1.12, "mane": (1.20, 11.0)}
+FARM_DOG = {"ears": "fold", "ear_k": 1.05, "ruff": 1.30, "neck_w": 1.10, "muzzle": (9.2, 4.0, 7.5), "stop": 4.0, "tail": "sweep", "tail_r": 1.12, "mane": (1.20, 11.0)}
 
 
 def make_farm_dog(name, skin=DEFAULT_SKIN):
@@ -226,19 +237,19 @@ _BULLDOG_BODY = ((-26.0, 45.0, 26.0, 9.5), (-21.5, 50.5, 23.0, 15.2), (-11.0, 52
 _DACHSHUND_BODY = ((-37.0, 45.0, 29.0, 5.6), (-31.5, 50.5, 26.0, 9.2), (-19.0, 52.6, 24.9, 10.8), (-3.0, 51.6, 25.4, 10.4), (14.0, 51.0, 28.0, 9.4), (27.0, 51.6, 29.0, 9.6),
                    (34.5, 49.0, 31.5, 7.8), (38.0, 45.5, 37.0, 4.2))
 BREEDS = {
-    "husky": {"size": 1.0, "width": 1.08, "neck_w": 1.12, "ruff": 1.20, "skull": (8.8, 14.0), "cheek": 1.10, "muzzle": (7.9, 4.6, 8.1), "stop": 5.4, "ears": "up", "ear_k": 0.80,
+    "husky": {"size": 1.0, "width": 1.08, "neck_w": 1.12, "ruff": 1.20, "skull": (8.8, 14.0), "cheek": 1.10, "muzzle": (8.2, 4.6, 8.1), "stop": 4.2, "ears": "up", "ear_k": 0.80,
               "ear_inner": ("P", 0.62), "tail": "curl", "thick": 1.03, "iris": True, "mane": (1.10, 8.0)},
-    "retriever": {"size": 1.09, "length": 0.96, "width": 1.08, "neck_w": 1.12, "ruff": 1.04, "skull": (8.8, 14.2), "muzzle": (8.5, 5.2, 9.0), "stop": 4.8, "ears": "drop", "ear_k": 1.0,
+    "retriever": {"size": 1.09, "length": 0.96, "width": 1.08, "neck_w": 1.12, "ruff": 1.04, "skull": (8.8, 14.2), "muzzle": (8.2, 5.2, 9.0), "stop": 4.6, "depth": (0.68, 0.52), "ears": "drop", "ear_k": 1.0,
                   "tail": "flag", "thick": 1.1, "nose": 0.95},
-    "shepherd": {"size": 1.165, "length": 1.0, "slope": 5.0, "neck": (11.0, 15.5), "neck_w": 1.12, "ruff": 1.10, "skull": (7.8, 13.2), "muzzle": (10.4, 4.3, 7.7), "stop": 4.0, "ears": "up",
+    "shepherd": {"size": 1.165, "length": 1.0, "slope": 5.0, "neck": (11.0, 15.5), "neck_w": 1.12, "ruff": 1.10, "skull": (7.8, 13.2), "muzzle": (9.4, 4.3, 7.7), "stop": 3.8, "ears": "up",
                  "ear_k": 1.04, "ear_inner": ("A", 0.62), "tail": "sabre", "eye": 0.95},
-    "beagle": {"size": 0.74, "leg": 23.0, "width": 1.06, "neck": (10.0, 14.0), "neck_w": 1.0, "skull": (8.2, 14.2), "muzzle": (7.7, 4.8, 8.6), "stop": 5.4, "ears": "long",
+    "beagle": {"size": 0.74, "leg": 23.0, "width": 1.06, "neck": (10.0, 14.0), "neck_w": 1.0, "skull": (8.2, 14.2), "muzzle": (7.4, 4.8, 8.6), "stop": 5.0, "depth": (0.68, 0.52), "ears": "long",
                "tail": "stern", "thick": 1.08, "eye": 1.12, "head": 1.2},
     "bulldog": {"size": 0.86, "leg": 15.0, "body": _BULLDOG_BODY, "neck": (9.0, 8.5), "neck_w": 1.75, "head": 1.0, "skull": (12.4, 15.6), "muzzle": (3.0, 7.6, 8.2), "stop": 5.6, "cheek": 1.06, "lips": True,
                 "ears": "rose", "ear_k": 0.86, "tail": "stub", "thick": 1.36, "stance": 1.62, "eye": 1.05, "eye_x": 0.92, "nose": 0.95},
-    "dachshund": {"size": 0.58, "leg": 10.0, "body": _DACHSHUND_BODY, "length": 1.0, "neck": (10.0, 13.5), "neck_w": 0.98, "skull": (7.4, 13.0), "muzzle": (12.0, 4.1, 8.1), "stop": 3.4,
+    "dachshund": {"size": 0.58, "leg": 10.0, "body": _DACHSHUND_BODY, "length": 1.0, "neck": (10.0, 13.5), "neck_w": 0.98, "skull": (7.4, 13.0), "muzzle": (11.0, 4.1, 8.1), "stop": 2.4, "depth": (0.60, 0.42),
                   "ears": "long", "ear_k": 1.0, "tail": "whip", "thick": 1.12, "stance": 0.94, "eye": 1.05, "head": 1.15},
-    "stray": {"size": 0.88, "length": 0.96, "width": 0.94, "neck_w": 0.96, "skull": (8.0, 13.8), "ears": "fold", "ears_right": "up", "ear_k": 0.95, "muzzle": (8.5, 4.5, 8.8), "tail": "jaunty",
+    "stray": {"size": 0.88, "length": 0.96, "width": 0.94, "neck_w": 0.96, "skull": (8.0, 13.8), "ears": "fold", "ears_right": "up", "ear_k": 0.95, "muzzle": (8.6, 4.5, 8.8), "stop": 4.2, "tail": "jaunty",
               "eye": 1.0},
 }
 DOGS = {"dog_collie": make_farm_dog("DogCollie"), **{"dog_" + breed: make_breed("Dog" + breed.capitalize(), BREED_SKINS[breed], **spec) for breed, spec in BREEDS.items()}}

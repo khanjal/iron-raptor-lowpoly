@@ -104,6 +104,8 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 5. **A planted foot is measured sideways, along and in height**, on the exported GLB. A check along the walk only missed 11 cm of sideways slide.
 6. **The file is the script's.** Rebuild after the last edit and compare: a fix in the script that never reached the GLB is not a fix. A full `build_all.py` must not put old shapes or old `interactions.json` entries back.
 7. **Several of them side by side do not look the same**: simple things get colour templates, others different shapes; damaged or rotten is a shape of its own, never only a colour.
+8. **Judge a head's profile**, straight from the side, against the real one's proportions. A canine head is one wedge: cheeks and brow run into the muzzle (not a tube on a ball), the jaws meet (the lip line is paint, no daylight), the eye sits on the skull behind the stop, an upright ear is a triangle. Front and three-quarter views hide all of it.
+9. **Flattening a marking must not shred it.** A strip laid nearly flush lets the skin poke through in ragged bits: cut the marking into the skin's own faces (`pet_shapes.paint_stripes`), then look at every striped or spotted animal from the side.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

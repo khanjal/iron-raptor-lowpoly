@@ -185,9 +185,8 @@ def pebble(p, bm, centre, radius, letter, n=6):
 
 
 def make_mouth(ctx, p, d, row):
-    """A cat's two lip pads and chin, or a dog's lower jaw under a dark line. row: the muzzle's coat row (five or eight letters)."""
-    from mathutils import Vector
-    root, tip = d["head"][-2:]
+    """A cat's two lip pads and chin. row: the muzzle's coat row (five or eight letters)."""
+    tip = d["head"][-1]
     row = row * 5 if len(row) == 1 else row
     lip, under = (row[2], row[4]) if len(row) == 5 else (row[1], row[3])
     w, h = tip.w, tip.top - tip.bottom
@@ -197,17 +196,7 @@ def make_mouth(ctx, p, d, row):
         for s in (1, -1):
             pebble(p, bm, (s * w * 0.42, tip.y - 0.02 * h, tip.bottom + h * 0.42), (w * 0.50, h * 0.36, h * 0.35), lip)
         pebble(p, bm, (0, tip.y + h * 0.22, tip.bottom + h * 0.02), (w * 0.46, h * 0.38, h * 0.26), under)
-
-    def jaw(bm):
-        p.begin()
-        for letter, share, z0, z1, short in (("K", 0.90, 0.24, 0.42, 0.10), (under, 0.84, 0.0, 0.25, 0.14)):
-            rings = []
-            for r, back in ((root, 2.6), (tip, 0.0)):
-                hh, y = r.top - r.bottom, r.y + back + (0.0 if back else abs(tip.y - root.y) * short)
-                a, b, ww = r.bottom + hh * z0, r.bottom + hh * z1, r.w * share
-                rings.append([Vector(q) * CM for q in ((ww, y, b), (ww, y, a + (b - a) * 0.4), (ww * 0.6, y, a), (-ww * 0.6, y, a), (-ww, y, a + (b - a) * 0.4), (-ww, y, b))])
-            p.loft(bm, rings, [letter], letter * 2)
-    ctx.make("mouth", pads if d["mouth"] == "pads" else jaw, p.next, ["Head"], sub=0, smooth=False)
+    ctx.make("mouth", pads, p.next, ["Head"], sub=0, smooth=False)
 
 
 def make_cheeks(ctx, p, d, letter):
@@ -448,42 +437,36 @@ def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4):
     ctx.make("nose", build, p.next, ["Head"], sub=0, smooth=False)
 
 
-def fine_bands(ctx, p, d, bands, letter):
-    """Stripes laid on the rounded body: a strip of short pieces over the back, ending in a point down each side."""
+def paint_stripes(p, bm, d):
+    """Cut d["stripes"] (each (y front, y rear, reach)) into the faces of a part and colour them "C": whole wedges, widest on the back and tapering to a point down
+    each side (reach 0-1: how far down), the same on both sides. The body and the legs are cut by the same planes, so a stripe runs on over a shoulder or a haunch."""
+    if not d.get("stripes"):
+        return
+    letters = bm.faces.layers.int.new("letter")
+    for face, letter in zip(bm.faces, p.queue):
+        face[letters] = ord(letter)
+    for band in d["stripes"]:
+        _cut_stripe(bm, d["body"], band, letters)
+    p.queue = [chr(face[letters]) for face in bm.faces]
+
+
+def _cut_stripe(bm, body, band, letters):
+    import bmesh
     from mathutils import Vector
-    from mathutils.bvhtree import BVHTree
-    rings, _ = more_rings(d["body"])
-    pts = [fine_points(q, 0.045, _muscles(d)) for q in rings]
-    n = len(pts[0])
-    tree = BVHTree.FromPolygons([q for r in pts for q in r], [(i * n + j, i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j) for i in range(len(pts) - 1) for j in range(n)])
-
-    corners = fine_points(ring_at(rings, (rings[0].y + rings[-1].y) / 2), 0.045)[:4]          # the edges that run along the back's side
-    lift = 0.0001 * max(q.w for q in rings)                           # 0.6 mm on a grown cat: paint, not a strip laid on it
-    r0 = ring_at(rings, (rings[0].y + rings[-1].y) / 2)
-    edges = [math.atan2(q.x / CM, q.z / CM - (r0.top + r0.bottom) / 2) for q in corners]
-
-    def at(y, angle):
-        r = ring_at(d["body"], y)
-        look = Vector((math.sin(angle), 0, math.cos(angle)))
-        mid = Vector((0, y, (r.top + r.bottom) / 2)) * CM
-        hit, _, _, _ = tree.ray_cast(mid + look, -look)
-        return hit + look * lift
-
-    def build(bm):
-        p.begin()
-        for y0, y1, reach in bands:
-            mid, half = (y0 + y1) / 2, (y1 - y0) / 2
-            end = 0.9 + reach * 1.1                                       # radians from the top of the back
-            side = [a for a in edges if a < end - 0.1]                    # it bends where the back bends, so it never sinks into it
-            across = [(-a, 1.0 - 0.6 * (a / end) ** 2) for a in reversed(side)] + [(a, 1.0 - 0.6 * (a / end) ** 2) for a in side]
-            cols = [[bm.verts.new(at(mid + half * f * e, a)) for e in (-1, 0, 1)] for a, f in across]
-            tips = [bm.verts.new(at(mid, a)) for a in (-end, end)]
-            faces = [(a[i], b[i], b[i + 1], a[i + 1]) for a, b in zip(cols, cols[1:]) for i in (0, 1)]
-            faces += [(tip, col[i], col[i + 1]) for tip, col in zip(tips, (cols[0], cols[-1])) for i in (0, 1)]
-            for f in faces:
-                c = sum((v.co for v in f), Vector()) / len(f) - Vector((0, mid, ring_at(d["body"], mid).bottom + 6)) * CM
-                p.face(bm, f if (f[1].co - f[0].co).cross(f[2].co - f[0].co).dot(c) > 0 else f[::-1], letter)
-    ctx.make("stripes", build, p.next, ["Hips", "Spine", "Chest"], sub=0, smooth=False)
+    y0, y1, reach = band
+    mid, half = (y0 + y1) / 2 * CM, (y1 - y0) / 2 * CM
+    r = ring_at(body, (y0 + y1) / 2)
+    top, foot = r.top * CM, ((r.top + r.bottom) / 2 + (r.top - r.bottom) / 2 * math.cos(0.9 + reach * 1.1)) * CM
+    point, slope = half * 0.15, half * 0.85 / (top - foot)                 # half width at the foot, and what it gains per metre up
+    planes = [(Vector((0, mid, foot)), Vector((0, 0, 1)))] + [(Vector((0, mid + side * point, foot)), Vector((0, 1, -side * slope)).normalized()) for side in (1, -1)]
+    for at, normal in planes:
+        faces = [f for f in bm.faces if min(v.co.y for v in f.verts) < mid + half * 1.3 and max(v.co.y for v in f.verts) > mid - half * 1.3 and max(v.co.z for v in f.verts) > foot]
+        geom = [*faces, *{e for f in faces for e in f.edges}, *{v for f in faces for v in f.verts}]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=normal)
+    for face in bm.faces:
+        c = face.calc_center_median()
+        if c.z > foot and abs(c.y - mid) < point + slope * (c.z - foot):
+            face[letters] = ord("C")
 
 
 def _half_band(p, bm, body, band, letter, s):
@@ -632,6 +615,7 @@ def _fine_body(p, d, coat):
         sections, source = _fine_sections(d)
         p.begin()
         p.loft(bm, sections, fine_rows(coat["body"], source), _caps(coat, "body"), leg_weld.openings(_weld(d)))
+        paint_stripes(p, bm, d)
     return build
 
 
@@ -663,14 +647,12 @@ def _fine_head(p, d, coat):
         return d["net"].skin(p, coat["head"], coat["head_caps"])
 
     def build(bm):
-        rings = list(d["head"])
-        if d["mouth"] == "jaw":                                            # the upper lip ends above the lower jaw
-            rings[-2:] = [SimpleNamespace(**{**vars(q), "bottom": q.bottom + (q.top - q.bottom) * 0.30}) for q in rings[-2:]]
-        rings, source = more_rings(rings, (0, 3))
+        rings, source = more_rings(d["head"], (0, 3))
         p.begin()
         p.loft(bm, [fine_points(q, 0.03) for q in rings], fine_rows(coat["head"], source), _caps(coat, "head"))
-        if d.get("marks_on_nose"):
-            mark_muzzle(p, bm, d["marks_on_nose"])
+        marks = d.get("marks_on_nose") or d.get("lip")
+        if marks:
+            mark_muzzle(p, bm, marks)
     return build
 
 
@@ -757,6 +739,7 @@ def _fine_leg(p, d, coat):
             _claws(p, bm, leg, letter, s)
         elif feet == "paw":
             _toes(p, bm, leg, letter, s)
+        paint_stripes(p, bm, d)
     return build
 
 
@@ -772,7 +755,7 @@ def _plain_leg(p, d, coat):
 
 def _fine_face(ctx, p, d, coat):
     """The mouth and the cheeks, which only the finer build has."""
-    if d["mouth"] in ("pads", "jaw"):
+    if d["mouth"] == "pads":
         make_mouth(ctx, p, d, coat["head"][-1])
     if d.get("cheeks"):
         make_cheeks(ctx, p, d, row_letters(coat["head"][2], 8)[2])

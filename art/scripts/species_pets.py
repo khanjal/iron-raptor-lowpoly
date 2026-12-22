@@ -118,7 +118,9 @@ def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white",
     d = ps.scaled(_cat_drawing(**build), size)
     if pattern == "tabby":
         along = size * build.get("body_len", 1.0)
-        d["more"] = [partial(_tabby_marks, d, [(y0 * along, y1 * along, reach) for y0, y1, reach in _BANDS])]
+        bands = [(y0 * along, y1 * along, reach) for y0, y1, reach in _BANDS]
+        d["stripes" if ps.FINE else "bands"] = bands                      # cut into the body and legs (fine), or laid over the back
+        d["more"] = [partial(_tabby_marks, d)]
     colours = {"A": c1, "B": c2, "C": c3, "K": "rubber", "H": "enamel_white", "P": "pink", "E": iris}
     if pattern == "solid" and c1 == "black" or pattern == "tuxedo":
         d["eyes"]["rim_c"] = "R"
@@ -126,11 +128,9 @@ def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white",
     return ps.pet(name, colours, d, _CAT_COATS[pattern])
 
 
-def _tabby_marks(d, bands, ctx, p, tree):
-    if ps.FINE:
-        ps.fine_bands(ctx, p, d, bands, "C")
-    else:
-        ps.make_bands(ctx, p, d["body"], bands, "C")
+def _tabby_marks(d, ctx, p, tree):
+    if "bands" in d:
+        ps.make_bands(ctx, p, d["body"], d["bands"], "C")
     ps.make_marks(ctx, p, tree, _forehead(d), "C")
 
 
