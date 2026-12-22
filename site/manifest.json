@@ -37872,11 +37872,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 10900,
+   "triangles": 11065,
    "size": [
     19.255,
     6.258,
-    11.295
+    11.195
    ],
    "glb": "models/GB_House_Ranch_01.glb",
    "thumb": "thumbs/GB_House_Ranch_01.png",

@@ -1,6 +1,6 @@
 """GB_House_Ranch_01: a long, low ranch house with its garage, 18.0 x 8.6 m, one storey under a hipped roof, brick to the sills."""
 
-from house_plan import (BACK, BATH, BATH_LEAF, DINING, EAST, FRONT, FRONT_LEAF, GARAGE, HALL, K_GROUND, K_OUTER, KITCHEN, LIVING, ROOM, WEST,
+from house_plan import (BACK, BATH, BATH_LEAF, EAST, FRONT, FRONT_LEAF, GARAGE, HALL, K_GROUND, K_OUTER, KITCHEN, LIVING, ROOM, WEST,
                         door, opening, plan, style, window)
 
 NAME = "GB_House_Ranch_01"
@@ -33,12 +33,12 @@ def _ground():
     }
 
 
-PORCH = {"x": (6.7, 8.8), "depth": 1.4, "posts": [6.85, 8.65], "post": "square", "steps": (7.75, 1.6), "roof": "gable", "over": 0.3,
+PORCH = {"x": (6.8, 8.7), "depth": 1.4, "posts": [6.93, 8.57], "post": "square", "steps": (7.75, 1.6), "roof": "gable", "over": 0.2,
          "slope": 0.34, "beam": 2.3, "rail": False}
 # the fireplace stands on the living room's east wall, its chimney over it
 FIRE = {"x": (13.04, 13.54), "y": (1.6, 3.2), "niche": (2.0, 2.8, 0.8)}
 STACK = {"x": (13.05, 13.53), "y": (2.05, 2.75), "above": 0.45}
-PLAN = plan((17.8, 8.4), FLOOR, {K_GROUND: _ground()}, [K_GROUND], {"kind": "hip", "slope": 0.42, "over": 0.6, "crosses": [(10.9, 1.9)]},
+PLAN = plan((17.8, 8.4), FLOOR, {K_GROUND: _ground()}, [K_GROUND], {"kind": "hip", "slope": 0.42, "over": 0.6, "crosses": [(10.9, 1.9, 0.55)]},
             porch_steps=[(BACK, 10.3)], wainscot=0.75, porch=PORCH, fireplaces=[FIRE], stacks=[STACK])
 STYLE = style(FLOOR, {"wall": "siding_green", "trim": "paint_white", "roof": "fabric_brown", "front_door": "book_blue", "plinth": "brick",
                       "garage": "enamel_cream", "shutter": "book_blue", "post": "paint_white", "deck": "wood_grey"}, inside="linen")

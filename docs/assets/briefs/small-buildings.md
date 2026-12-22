@@ -70,7 +70,7 @@ Sizes are between wall faces, in metres, east-west by front-back; ceiling 2.6; s
 
 ### GB_House_Ranch_01, as built
 18.0 x 8.6 with the garage, floor 0.18, hipped roof rising 0.42 in 1 with 0.6 overhang, brick to 0.75. Outer walls pale green, brown roof.
-- Front: a low cross gable (3.8 wide) over the picture window, a small entry porch with two square posts and a gable of its own, shutters on the bedroom windows (painted with the front door), one chimney through the roof over a fireplace on the living room's east wall.
+- Front: a low cross gable over the picture window (the front wall carried up, taking 3.8 out of the eave, slopes 0.55 in 1, running back in two valleys), a small entry porch with two square posts and a gable of its own, shutters on the bedroom windows (painted with the front door), one chimney through the roof over a fireplace on the living room's east wall.
 - Its own triangle limit is 14,000 (the other one storey houses: 12,000).
 - Bedrooms 3.44 x 3.54, 3.08 x 3.54 and 3.04 x 3.34, off a hall 6.64 x 1.08; two baths 1.68 x 3.34 behind it, each with a window.
 - Living room 6.68 x 4.74 with the picture window; kitchen 6.68 x 3.34 with the back door, open to it through a 2.4 gap.

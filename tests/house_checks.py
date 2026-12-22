@@ -4,15 +4,15 @@ One row of HOUSES per house; tests/test_house_*.py run the checks, a module per 
 Positions are in Blender space (X right, Y back, Z up), metres. Standard library only."""
 import functools
 import importlib
-import itertools
 import sys
 from pathlib import Path
 
+from tests import building_checks as checks
 from tests import test_big_buildings as big
 from tests import test_big_cut as cut
 from tests import walk
-from tests.glbrig import accessor, apply, compose, read, times
-from tests.test_outdoor_doors import IDENTITY, MODELS, crossing_steps, daylight, posed
+from tests.glbrig import read
+from tests.test_outdoor_doors import MODELS, crossing_steps, daylight, posed
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "art" / "scripts"))     # the plan modules are plain Python
 
@@ -20,8 +20,12 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / "art" / "scripts"))   
 # stair: the plan box (x, y) over the flights and their landing, and the heights of its treads.
 # corners: a point in front of each eave corner's end, and which way it looks. stand: where one stands before each window under the roof.
 # roof: the front slope (eave: its underside's height at the wall's inner face, `inner` in from the wall line at y = -half the depth) and the
-# dormers' roofs; dormers: (x, -1 front or 1 back). A key a house has nothing for is left out.
+# dormers' roofs; dormers: (x, -1 front or 1 back). Every row has every key of KEYS: NONE is what a house says for what it has not.
 # porch: the posts' places, the deck's height and the beam's underside.
+
+
+NONE = "none"
+KEYS = ("behind", "cuts", "stair", "corners", "stand", "roof", "dormers", "firebox", "newels", "woodwork", "porch", "party")
 
 
 def rooms_behind(*doors):
@@ -34,6 +38,8 @@ def woodwork(half_width, window, base):
     return [((0.15 - half_width, y, z), (-1.0, 0.0, 0.0)) for y, z in (window, base)]
 
 
+# a dormer on the foursquare's hipped roof: its roof dict is as the Cape's
+HIP_ROOF = {"eave": 6.754, "slope": 0.62, "inner": 0.1, "thick": 0.1, "depth": 8.8, "half": 0.8, "plate": 8.38, "pitch": 0.55, "slab": 0.1}
 HOUSES = {
     "GB_House_Cape_01": {
         "behind": {"DoorBath": ("Room_Bath",), "DoorBedroom1": ("Room_Bedroom1",), "DoorBedroom2": ("Room_Bedroom2",), "DoorBath2": ("Room_Bath2",)},
@@ -46,6 +52,7 @@ HOUSES = {
         "firebox": [(-1.6, 0.0, 0.41)],
         # newels: a place in each post. woodwork: a point 0.05 off a wall inside and the way to it, where a casing or a baseboard runs
         "newels": [(-0.1075, -1.35, 0.9), (-0.1075, 0.47, 2.3), (0.1075, 0.47, 2.3), (0.1075, -1.35, 3.74)],
+        "porch": NONE, "party": NONE,
         "woodwork": [((-5.25, -2.435, 1.76), (-1.0, 0.0, 0.0)), ((-0.5355, -3.85, 1.36), (0.0, -1.0, 0.0)), ((-5.25, -0.5, 0.41), (-1.0, 0.0, 0.0)),
                      ((-5.25, -0.5, 3.29), (-1.0, 0.0, 0.0))],
     },
@@ -54,13 +61,15 @@ HOUSES = {
         "cuts": {"Storey1": 2.6},
         "woodwork": woodwork(8.9, (-2.935, 1.73), (-1.4, 0.23)),
         "firebox": [(4.25, -1.8, 0.23)],
-        "porch": {"posts": [(x - 8.9, -5.35) for x in (6.85, 8.65)], "deck": 0.18, "beam": 2.48},
+        "stair": NONE, "corners": NONE, "stand": NONE, "roof": NONE, "dormers": NONE, "newels": NONE, "party": NONE,
+        "porch": {"posts": [(x - 8.9, -5.35) for x in (6.93, 8.57)], "deck": 0.18, "beam": 2.48},
     },
     "GB_House_Bungalow_01": {
         "behind": rooms_behind("DoorBath", "DoorBedroom1", "DoorBedroom2"),
         "cuts": {"Storey1": 2.6},
         "corners": [((x, way * 6.83, 3.2), (0.0, -way, 0.0)) for x in (-4.875, 4.875) for way in (-1, 1)],
         "woodwork": woodwork(4.2, (-4.585, 1.99), (-2.55, 0.59)),
+        "stair": NONE, "stand": NONE, "roof": NONE, "dormers": NONE, "firebox": NONE, "newels": NONE, "party": NONE,
         "porch": {"posts": [(-4.04, -8.4), (1.44, -8.4)], "deck": 0.54, "beam": 2.82},
     },
     "GB_House_Colonial_01": {
@@ -71,13 +80,17 @@ HOUSES = {
         "corners": [((x, way * 4.73, 5.89), (0.0, -way, 0.0)) for x in (-6.2, 6.2) for way in (-1, 1)],
         "firebox": [(-5.2, -0.1, 0.41), (5.2, -0.65, 0.41)],
         "woodwork": woodwork(5.7, (-3.035, 1.81), (-1.2, 0.41)),
+        "stand": NONE, "roof": NONE, "dormers": NONE, "porch": NONE, "party": NONE,
+        "newels": [(-0.157, -2.2, 1.28), (-0.157, -0.38, 2.54), (0.158, -0.38, 2.72), (0.158, -2.2, 3.98)],
     },
     "GB_House_Foursquare_01": {
         "behind": rooms_behind("DoorBath2", "DoorBedroom1", "DoorBedroom2", "DoorBedroom3", "DoorBedroom4"),
         "cuts": {"Storey1": 2.6, "Storey2": 2.6},
         "stair": {"x": (-4.28, -1.4), "y": (-1.1, 1.1), "z": (0.65, 3.4), "across": 1},
-        "roof": None,
+        "roof": HIP_ROOF,
         "dormers": [(0.0, -1)],
+        "corners": NONE, "stand": NONE, "firebox": NONE, "party": NONE,
+        "newels": [(-1.4, -0.208, 1.46), (-3.22, -0.208, 2.72), (-3.22, 0.207, 2.9), (-1.4, 0.207, 4.16)],
         "woodwork": woodwork(4.4, (-3.285, 1.99), (-1.8, 0.59)),
         "porch": {"posts": [(x - 4.4, -6.55) for x in (0.12, 2.15, 4.4, 6.65, 8.68)], "deck": 0.54, "beam": 2.77},
     },
@@ -87,20 +100,27 @@ HOUSES = {
         "stair": {"x": (-2.9, -0.7), "y": (-1.75, 1.5), "z": (1.0, 6.7)},
         "woodwork": [((-0.135, -5.75, 2.4), (0.0, -1.0, 0.0)), ((2.3, -5.75, 0.95), (0.0, -1.0, 0.0))],
         "party": 3.0,
+        "corners": NONE, "stand": NONE, "roof": NONE, "dormers": NONE, "firebox": NONE, "porch": NONE,
+        "newels": [(-1.918, -1.45, 1.82), (-1.918, 0.37, 3.08), (-1.643, 0.37, 3.26), (-1.643, -1.45, 4.52),
+                   (-1.918, -1.45, 4.7), (-1.918, 0.37, 5.96), (-1.643, 0.37, 6.14), (-1.643, -1.45, 7.4)],
     },
 }
 TRIANGLES = {1: 12000, 2: 20000, 3: 20000}          # by the number of storeys
 LARGER = {"GB_House_Ranch_01": 14000}                # the ranch's own limit: its garage, porch, gable and chimney
-BOARD_AT = 0.05             # a height a baseboard would be met at
-# a dormer on the foursquare's hipped roof: its roof dict is as the Cape's
-HIP_DORMER = {"eave": 6.754, "slope": 0.62, "inner": 0.1, "thick": 0.1, "depth": 8.8, "half": 0.8, "plate": 8.38, "pitch": 0.55, "slab": 0.1}
+WALL_FACE = -0.1            # the front wall's outer face in the plan
+BOARDS_OUT = 0.025          # the most a clapboard stands off it
+AHEAD = 1.5                 # how far in front of it a ray at a gable starts
+PORCH_GAP = 0.1             # what a porch's roof leaves clear of a window's trim and shutters, seen straight on
+SURROUND, SILL, HEAD = 0.09, 0.07, 0.11     # a window's trim beside, under and over it
 NEWEL, CAP = 0.09, 0.114                              # a newel post's width and its cap's
 BYTES = 1_500_000
 HEADROOM = 2.03
 CLEAR = 0.65
-GLASS_DEPTH = 0.3
-PANE_AREA = 0.05
-SEEN_THROUGH = 0.6          # the share of a model's pane samples with nothing solid behind them: the rest meet glazing bars
+LEAF = (0.915, 2.13)                                  # big_parts' leaf where the plan names no size
+DOOR_GAP, LINING, HEAD_GAP = 0.003, 0.04, 0.007        # and its gaps and lining (big_parts)
+STOP = 0.012                                           # how far a frame's stop stands into the opening, behind the leaf
+CLIMB = {"+y": ((1, 0), (0, 1)), "-x": ((0, 1), (-1, 0)), "+x": ((0, -1), (1, 0)), "-y": ((-1, 0), (0, -1))}     # big_stairs'
+STAIR_AREA = 0.35                                      # how far round a stair's hall the open edges are looked for
 
 
 @functools.lru_cache(maxsize=None)
@@ -112,52 +132,109 @@ def plan_of(model):
     return importlib.import_module("house_" + model.split("_")[2].lower()).PLAN
 
 
-def inner_doorways(floor):
-    """(axis, line, middle, half the clear width) of the doorways and open doorways between rooms."""
-    for axis, line, _, _, openings, *_ in floor["walls"]:
-        for o in openings:
-            u, half = (o[1], o[2] / 2 - 0.07) if o[0] == "open" else (o[2], 0.33)
-            yield axis, line, u, half
+def storey_floors(plan):
+    """The height of each storey's floor."""
+    return [plan["ground"] + k * 2 * plan["risers"] * plan["step"][0] for k in range(len(plan["storeys"]))]
 
 
-def outer_doorways(floor, size):
-    """The same of the outside doors, the garage's included."""
-    lines = {"front": ("x", 0.0), "back": ("x", size[1]), "west": ("y", 0.0), "east": ("y", size[0])}
-    for side, holes in floor.get("outer", {}).items():
-        axis, line = lines[side]
-        for o in (o for o in holes if o[0] != "window"):
-            u, half = (o[1], o[2] / 2 - 0.05) if o[0] == "garage" else (o[2], 0.4)
-            yield axis, line, u, half
+def _clear(plan, opening):
+    """(middle along its wall, half the clear width, head over the floor) of a doorway, an open doorway or a garage door."""
+    if opening[0] == "open":
+        return opening[1], opening[2] / 2 - LINING, opening[3] - HEAD_GAP - LINING
+    if opening[0] == "garage":
+        return opening[1], opening[2] / 2 + DOOR_GAP, opening[3]
+    width, height = plan.get("inside_doors", {}).get(opening[1], LEAF)
+    return opening[2], width / 2 + DOOR_GAP, height + HEAD_GAP
 
 
-def doorways(model):
-    """[(axis, the wall's line, its thickness, from, to, floor)] in the plan's coordinates of every doorway and open doorway, shrunk to
-    what lies clear inside the frame."""
+def openings_of(model):
+    """The doorways of a house as building_checks takes them."""
     plan = plan_of(model)
+    width, depth = plan["size"]
+    lines = {"front": ("x", 0.0), "back": ("x", depth), "west": ("y", 0.0), "east": ("y", width)}
     out = []
-    for k, key in enumerate(plan["storeys"]):
-        floor, z = plan["floors"][key], plan["ground"] + k * 2 * plan["risers"] * plan["step"][0]
-        found = ((plan["inner_wall"], inner_doorways(floor)), (plan["outer_wall"], outer_doorways(floor, plan["size"])))
-        out.extend((axis, line, thick, u - half, u + half, z) for thick, holes in found for axis, line, u, half in holes)
+    for key, floor in zip(plan["storeys"], storey_floors(plan)):
+        level = plan["floors"][key]
+        holes = [(plan["inner_wall"], axis, line, o) for axis, line, _, _, openings, *_ in level["walls"] for o in openings]
+        holes += [(plan["outer_wall"], *lines[side], o) for side, found in level.get("outer", {}).items() for o in found if o[0] != "window"]
+        for thick, axis, line, o in holes:
+            u, half, head = _clear(plan, o)
+            half, head = half - STOP, head - STOP
+            u -= (width if axis == "x" else depth) / 2
+            line -= (depth if axis == "x" else width) / 2
+            out.append((axis, line, thick, u - half, u + half, floor, head))
     return out
 
 
-def crossings(model, doorway):
-    """The places in a doorway where something crosses it low over the floor, in Blender space."""
-    axis, line, thick, u0, u1, z = doorway
-    width, depth = plan_of(model)["size"]
-    along, across = (0, 1) if axis == "x" else (1, 0)
-    centre = (width / 2, depth / 2)
-    reach = thick + 0.06
-    near = [t for t in big.loaded(model).body if min(p[2] for p in t) <= z + BOARD_AT <= max(p[2] for p in t)]
-    for k in range(5):
-        origin = [0.0, 0.0, z + BOARD_AT]
-        origin[along] = u0 + (u1 - u0) * k / 4 - centre[along]
-        origin[across] = line - reach / 2 - centre[across]
-        way = [0.0, 0.0, 0.0]
-        way[across] = 1.0
-        if any(hit(t, origin, way, reach) for t in near):
-            yield tuple(round(v, 2) for v in origin)
+def rooms_of(model):
+    """The rooms of a house as building_checks takes them, from the slots."""
+    found = big.loaded(model).slots
+    return [(name, (at[0] - size[0] / 2, at[0] + size[0] / 2), (at[1] - size[1] / 2, at[1] + size[1] / 2), at[2])
+            for name, at, size in ((n, s["position"], s["size"]) for n, s in found.items() if n.startswith("Room_"))]
+
+
+def voids_of(model):
+    """The stairwells: no floor there over the ground storey."""
+    plan = plan_of(model)
+    width, depth = plan["size"]
+    return [((x0 - width / 2, x1 - width / 2), (y0 - depth / 2, y1 - depth / 2), floor)
+            for x0, x1, y0, y1 in (s["hall"] for s in plan["stairs"]) for floor in storey_floors(plan)[1:]]
+
+
+def flights_of(model):
+    """The flights of every stair of a house as building_checks takes them."""
+    plan = plan_of(model)
+    width, depth = plan["size"]
+    out = []
+    for stair in plan["stairs"]:
+        du, dv = CLIMB[stair["climb"]]
+        x0, x1, y0, y1 = stair["hall"]
+        us = [x * du[0] + y * du[1] for x in (x0, x1) for y in (y0, y1)]
+        edges = [(min(us), 1), (max(us), -1)]
+        sides = []
+        for u, inward in edges:
+            on_outline = any(abs(u - v) < 1e-6 for v in ((0.0, width) if du[0] else (0.0, depth)) + tuple(-v for v in (width, depth)))
+            sides.append(u + inward * plan["outer_wall" if on_outline else "inner_wall"] / 2)
+        first = stair["first"] * (dv[0] + dv[1])
+        risers, (riser, tread) = plan["risers"], plan["step"]
+        run = (risers - 1) * tread
+        for floor in storey_floors(plan)[:-1]:
+            for u, v, way, low in ((sides[0] + stair["width"] / 2, first, 1, floor),
+                                   (sides[1] - stair["width"] / 2, first + run, -1, floor + risers * riser)):
+                at = (u * du[0] + v * dv[0] - width / 2, u * du[1] + v * dv[1] - depth / 2)
+                out.append({"at": at, "way": (way * dv[0], way * dv[1]), "floor": low, "risers": risers, "riser": riser, "tread": tread,
+                            "width": stair["width"]})
+    return out
+
+
+def stair_areas(model):
+    plan = plan_of(model)
+    width, depth = plan["size"]
+    inside = ((0.15, width - 0.15), (0.15, depth - 0.15))
+    floors = storey_floors(plan)
+    out = []
+    for stair in plan["stairs"]:
+        x0, x1, y0, y1 = stair["hall"]
+        across, deep = ((max(a - STAIR_AREA, lo) - size / 2, min(b + STAIR_AREA, hi) - size / 2)
+                        for a, b, (lo, hi), size in ((x0, x1, inside[0], width), (y0, y1, inside[1], depth)))
+        out.append((across, deep, (floors[0] + 0.3, floors[-1] + 0.05)))
+    return out
+
+
+def roof_rects(model):
+    """[(rect, the lowest a roof may show there)]: over the walls, and out to the edge of the eaves."""
+    plan = plan_of(model)
+    width, depth = plan["size"]
+    roof = plan["roof"]
+    kind = roof.get("kind", "rooms")
+    over = 0.0 if kind == "flat" else roof.get("over", roof.get("gable", {}).get("over"))
+    top = plan["ground"] + len(plan["storeys"]) * 2 * plan["risers"] * plan["step"][0]
+    if kind == "rooms":
+        top = storey_floors(plan)[-1]
+    walls = ((-width / 2, width / 2), (-depth / 2, depth / 2))
+    eaves = tuple((a - 0.05 - over, b + 0.05 + over) for a, b in walls) if over else walls
+    low = top - 0.05 if kind == "flat" else top + 0.05
+    return [(walls, low), (eaves, top - 1.0)]
 
 
 def flood(model, is_open):
@@ -169,79 +246,7 @@ def flood(model, is_open):
 
 def rooms_reached(model, is_open):
     grid, found = flood(model, is_open)
-    return {name for name, at in big.loaded(model).rooms().items() if grid.reaches(found, at)}
-
-
-def surfaces(model):
-    """(glass triangles, all the others) of everything in the model, shut."""
-    doc, binary = read(MODELS / (model + ".glb"))
-    glass, solid = [], []
-
-    def visit(index, above):
-        node = doc["nodes"][index]
-        here = times(above, compose(node.get("translation", (0, 0, 0)), node.get("rotation", (0, 0, 0, 1)), node.get("scale", (1, 1, 1))))
-        for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else ():
-            pts = [(x, -z, y) for x, y, z in (apply(here, p) for p in accessor(doc, binary, prim["attributes"]["POSITION"]))]
-            order = [i[0] for i in accessor(doc, binary, prim["indices"])]
-            into = glass if doc["materials"][prim["material"]]["name"] == big.GLASS_MATERIAL else solid
-            into.extend(tuple(pts[i] for i in order[k:k + 3]) for k in range(0, len(order), 3))
-        for child in node.get("children", ()):
-            visit(child, here)
-
-    for root in doc["scenes"][doc.get("scene", 0)]["nodes"]:
-        visit(root, IDENTITY)
-    return glass, solid
-
-
-def hit(tri, origin, direction, far):
-    """Whether the ray meets the triangle within `far` (and not at its very start)."""
-    a, b, c = tri
-    u, v = [b[k] - a[k] for k in range(3)], [c[k] - a[k] for k in range(3)]
-    p = _cross(direction, v)
-    det = sum(u[k] * p[k] for k in range(3))
-    if abs(det) < 1e-12:
-        return False
-    s = [origin[k] - a[k] for k in range(3)]
-    q = _cross(s, u)
-    first, second = sum(s[k] * p[k] for k in range(3)) / det, sum(direction[k] * q[k] for k in range(3)) / det
-    return first >= 0 and second >= 0 and first + second <= 1 and 0.001 < sum(v[k] * q[k] for k in range(3)) / det < far
-
-
-def _cross(a, b):
-    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
-
-
-def face_area(tri):
-    u, v = [tri[1][k] - tri[0][k] for k in range(3)], [tri[2][k] - tri[0][k] for k in range(3)]
-    return sum(c * c for c in _cross(u, v)) ** 0.5 / 2
-
-
-def bucketed(tris, size=0.5):
-    """{cell: the triangles whose box touches it}, so that a ray only meets those near it."""
-    cells = {}
-    for tri in tris:
-        spans = [range(int(min(p[k] for p in tri) // size), int(max(p[k] for p in tri) // size) + 1) for k in range(3)]
-        for key in itertools.product(*spans):
-            cells.setdefault(key, []).append(tri)
-    return lambda at, reach: {t for key in itertools.product(*(range(int((at[k] - reach) // size), int((at[k] + reach) // size) + 1) for k in range(3)))
-                              for t in cells.get(key, ())}
-
-
-def see_through(model):
-    """The share of samples on the upright panes with nothing solid within GLASS_DEPTH on either side."""
-    glass, solid = surfaces(model)
-    near = bucketed(solid)
-    clear = total = 0
-    for tri in glass:
-        n = walk._normal(tri)
-        if not n or abs(n[2]) > 0.1 or face_area(tri) < PANE_AREA:       # a pane's thin edges are not looked through
-            continue
-        for weights in ((0.6, 0.2, 0.2), (0.2, 0.6, 0.2), (0.2, 0.2, 0.6), (0.45, 0.45, 0.1)):
-            at = [sum(weights[i] * tri[i][k] for i in range(3)) for k in range(3)]
-            close = near(at, GLASS_DEPTH)
-            total += 1
-            clear += not any(hit(t, at, way, GLASS_DEPTH) for way in (n, tuple(-c for c in n)) for t in close)
-    return clear / max(1, total)
+    return {name for name, at in big.loaded(model).rooms().items() if grid.reaches(found, at, level=walk.ON_FLOOR)}
 
 
 def first_below(tris, x, y):
@@ -269,6 +274,11 @@ def squares(tris, size, up):
     return set(found)
 
 
+def listed(case, key):
+    """The places a case names under `key`; none where it says NONE."""
+    return [] if case[key] == NONE else case[key]
+
+
 def stands_on(tris, x, y, z):
     """Whether something to stand on lies within 2 mm of the foot of a newel at (x, y, z)."""
     inset = NEWEL / 2 - 0.005
@@ -292,6 +302,46 @@ def valley_points(roof, x, way):
                 yield x + side * s, way * (roof["depth"] / 2 - y), shown
 
 
+def front_of(model, x, z):
+    """How far in front of the front wall's face the first thing at (x, z) stands, x in the plan's coordinates; None where there is nothing."""
+    depth = plan_of(model)["size"][1]
+    width = plan_of(model)["size"][0]
+    origin = (x - width / 2, WALL_FACE - depth / 2 - AHEAD, z)
+    near = [t for t in big.loaded(model).body if min(p[2] for p in t) <= z <= max(p[2] for p in t)]
+    low, high = 0.0, AHEAD + 0.01
+    if not any(checks.hit(t, origin, (0.0, 1.0, 0.0), high) for t in near):
+        return None
+    while high - low > 0.002:                                   # the nearest of the hits
+        middle = (low + high) / 2
+        if any(checks.hit(t, origin, (0.0, 1.0, 0.0), middle) for t in near):
+            high = middle
+        else:
+            low = middle
+    return AHEAD - high
+
+
+def porch_reach(model):
+    """((from, to) along the front in the plan's x, its underside, its top) of what a porch holds up over head height, main eave aside."""
+    plan = plan_of(model)
+    width, depth = plan["size"]
+    roof = plan["roof"]
+    ahead = WALL_FACE - depth / 2 - roof.get("over", roof.get("gable", {}).get("over", 0.0)) - 0.1      # past the main eave
+    found = [p for t in big.loaded(model).body for p in t if p[1] < ahead and plan["ground"] + 1.9 < p[2] < plan["ground"] + 3.8]
+    xs, zs = [p[0] + width / 2 for p in found], [p[2] for p in found]
+    return (min(xs), max(xs)), min(zs), max(zs)
+
+
+def front_windows(model):
+    """[(from, to, bottom, top)] of every front window with its trim and shutters."""
+    plan = plan_of(model)
+    for k, key in enumerate(plan["storeys"]):
+        z = plan["ground"] + k * 2 * plan["risers"] * plan["step"][0]
+        for o in (o for o in plan["floors"][key].get("outer", {}).get("front", []) if o[0] == "window"):
+            _, u, width, sill, height = o[:5]
+            aside = SURROUND + (width / 2 if o[5:] == (True,) else 0.02)
+            yield u - width / 2 - aside, u + width / 2 + aside, z + sill - SILL, z + sill + height + HEAD
+
+
 class HouseChecks:
     """The checks of one house: a test module's class gives its id as HOUSE."""
 
@@ -299,6 +349,37 @@ class HouseChecks:
 
     def houses(self):
         return [(self.HOUSE, HOUSES[self.HOUSE])]
+    def test_every_case_states_every_key(self):
+        for model, case in self.houses():
+            self.assertEqual(sorted(KEYS), sorted(case), model)
+            self.assertEqual(case["stair"] == NONE, not plan_of(model)["stairs"], model)
+            self.assertEqual(case["porch"] == NONE, "porch" not in plan_of(model), model)
+
+    def test_every_room_has_a_floor_and_a_ceiling(self):
+        for model, _ in self.houses():
+            rooms = rooms_of(model)
+            self.assertGreater(len(rooms), 3, model)
+            self.assertEqual([], checks.uncovered_rooms(model, rooms, voids_of(model))[:8], model)
+
+    def test_the_roof_has_no_holes(self):
+        for model, _ in self.houses():
+            for rect, lowest in roof_rects(model):
+                self.assertEqual([], checks.roof_holes(model, rect, lowest)[:8], model)
+
+    def test_every_flight_has_a_handrail(self):
+        for model, case in self.houses():
+            flights = flights_of(model)
+            self.assertEqual(case["stair"] == NONE, not flights, model)
+            self.assertEqual([], checks.missing_handrails(model, flights), model)
+
+    def test_every_open_edge_has_a_guard(self):
+        for model, _ in self.houses():
+            self.assertEqual([], checks.open_edges(model, stair_areas(model))[:8], model)
+
+    def test_no_two_colours_lie_in_one_plane(self):
+        for model, _ in self.houses():
+            self.assertEqual([], checks.flickering(model)[:8], model)
+
     def test_every_room_is_walked_to_with_the_doors_open(self):
         for model, _ in self.houses():
             self.assertEqual(set(big.loaded(model).rooms()), rooms_reached(model, lambda role: True), model)
@@ -316,15 +397,13 @@ class HouseChecks:
 
     def test_nothing_runs_through_a_doorway(self):
         for model, _ in self.houses():
-            found = doorways(model)
+            found = openings_of(model)
             self.assertGreater(len(found), 3, model)
-            for doorway in found:
-                with self.subTest(model=model, doorway=doorway):
-                    self.assertEqual([], list(crossings(model, doorway)))
+            self.assertEqual([], checks.blocked_doorways(model, found), model)
 
     def test_the_stair_has_headroom(self):
         for model, case in self.houses():
-            if "stair" not in case:
+            if case["stair"] == NONE:
                 continue
             body, box = big.loaded(model).body, case["stair"]
             treads = 0
@@ -341,14 +420,14 @@ class HouseChecks:
     def test_the_eave_corners_are_closed(self):
         for model, case in self.houses():
             body = big.loaded(model).body
-            for at, way in case.get("corners", []):
-                self.assertTrue(any(hit(t, at, way, 0.05) for t in body), f"{model}: a hole in the corner at {at}")
+            for at, way in listed(case, "corners"):
+                self.assertTrue(any(checks.hit(t, at, way, 0.05) for t in body), f"{model}: a hole in the corner at {at}")
 
     def test_a_dormer_roof_ends_in_the_valley(self):
         for model, case in self.houses():
             body = big.loaded(model).body
-            for dormer in case.get("dormers", []):
-                roof = case["roof"] or HIP_DORMER
+            for dormer in listed(case, "dormers"):
+                roof = case["roof"]
                 for x, y, shown in valley_points(roof, *dormer):
                     with self.subTest(model=model, at=(round(x, 2), round(y, 2))):
                         self.assertAlmostEqual(shown, first_below(body, x, y), delta=0.03)
@@ -356,24 +435,24 @@ class HouseChecks:
     def test_one_can_stand_at_every_window_under_the_roof(self):
         for model, case in self.houses():
             body = big.loaded(model).body
-            for x, y, z in case.get("stand", []):
+            for x, y, z in listed(case, "stand"):
                 self.assertGreaterEqual(big.ceiling_over(body, x, y, z) - z, HEADROOM, f"{model} at {x}, {y}")
 
     def test_the_firebox_has_a_floor(self):
         for model, case in self.houses():
-            for x, y, z in case.get("firebox", []):
+            for x, y, z in listed(case, "firebox"):
                 below = [h for h in (_height(t, x, y) for t in big.loaded(model).body) if h is not None and h < z + 0.1]
                 self.assertAlmostEqual(z, max(below), delta=0.002, msg=model)
 
     def test_every_rail_ends_on_a_post(self):
         for model, case in self.houses():
             body = big.loaded(model).body
-            for x, y, z in case.get("newels", []):
-                self.assertTrue(any(hit(t, (x - 0.06, y, z), (1.0, 0.0, 0.0), 0.02) for t in body), f"{model}: no post at {x}, {y}, {z}")
+            for x, y, z in listed(case, "newels"):
+                self.assertTrue(any(checks.hit(t, (x - 0.06, y, z), (1.0, 0.0, 0.0), 0.02) for t in body), f"{model}: no post at {x}, {y}, {z}")
 
     def test_every_newel_foot_touches_a_floor_or_a_tread(self):
         for model, case in self.houses():
-            if "stair" not in case:
+            if case["stair"] == NONE:
                 continue
             body = big.loaded(model).body
             caps = squares(body, CAP, True)
@@ -387,7 +466,7 @@ class HouseChecks:
 
     def test_porch_posts_meet_the_deck_and_the_beam(self):
         for model, case in self.houses():
-            if "porch" not in case:
+            if case["porch"] == NONE:
                 continue
             body, porch = big.loaded(model).body, case["porch"]
             for x, y in porch["posts"]:
@@ -395,17 +474,43 @@ class HouseChecks:
                     heights = [porch["deck"] + 0.005] + [porch["deck"] + 0.1 * k for k in range(1, 30)] + [porch["beam"] - 0.005]
                     for z in (h for h in heights if h < porch["beam"]):
                         near = [t for t in body if min(p[2] for p in t) <= z <= max(p[2] for p in t)]
-                        self.assertTrue(any(hit(t, (x, y - 0.5, z), (0.0, 1.0, 0.0), 0.5) for t in near), f"a gap at {z}")
-                    self.assertTrue(any(hit(t, (x, y + 0.02, porch["beam"] - 0.02), (0.0, 0.0, 1.0), 0.03) for t in body), "no beam")
+                        self.assertTrue(any(checks.hit(t, (x, y - 0.5, z), (0.0, 1.0, 0.0), 0.5) for t in near), f"a gap at {z}")
+                    self.assertTrue(any(checks.hit(t, (x, y + 0.02, porch["beam"] - 0.02), (0.0, 0.0, 1.0), 0.03) for t in body), "no beam")
                     deck = [h for h in (_height(t, x, y + 0.3) for t in body) if h is not None and h < porch["deck"] + 0.002]
                     self.assertAlmostEqual(porch["deck"], max(deck), delta=0.002)
 
+    def test_a_cross_gable_is_the_front_wall_carried_up(self):
+        for model, _ in self.houses():
+            plan = plan_of(model)
+            top = plan["ground"] + len(plan["storeys"]) * 2 * plan["risers"] * plan["step"][0]
+            for x, wide, pitch in plan["roof"].get("crosses", []):
+                for step in (-2, -1, 0, 1, 2):
+                    across = step * (wide - 0.55) / 2
+                    under = top - 0.02 + pitch * (wide - abs(across))              # the gable's soffit at the wall
+                    for z in (top - 0.15, top + 0.05, top + 0.1, (top + under) / 2, under - 0.05):
+                        with self.subTest(model=model, at=(round(x + across, 2), round(z, 2))):
+                            ahead = front_of(model, x + across, z)
+                            self.assertIsNotNone(ahead, "no wall")
+                            self.assertLess(ahead, BOARDS_OUT, "something stands in front of the gable's face")
+
+    def test_a_porch_roof_keeps_clear_of_the_windows(self):
+        for model, _ in self.houses():
+            if "porch" not in plan_of(model):
+                continue
+            (a, b), under, over = porch_reach(model)
+            for left, right, bottom, top in front_windows(model):
+                with self.subTest(model=model, window=(round(left, 2), round(right, 2), round(bottom, 2))):
+                    above = bottom >= over + PORCH_GAP or top <= under - PORCH_GAP
+                    beside = right <= a - PORCH_GAP or left >= b + PORCH_GAP
+                    covered = left >= a + PORCH_GAP and right <= b - PORCH_GAP
+                    self.assertTrue(above or beside or covered, f"the porch roof from {a:.2f} to {b:.2f}")
+
     def test_party_walls_are_flat_blank_and_on_the_line(self):
         for model, case in self.houses():
-            if "party" not in case:
+            if case["party"] == NONE:
                 continue
             line = case["party"]
-            glass, solid = surfaces(model)
+            glass, solid = checks.surfaces(model)
             self.assertAlmostEqual(line, max(abs(p[0]) for t in solid for p in t), delta=0.001, msg=model)
             self.assertFalse([t for t in glass if max(abs(p[0]) for p in t) > line - 0.3], f"{model}: a window in a side wall")
             for side in (-line, line):
@@ -418,8 +523,8 @@ class HouseChecks:
     def test_windows_and_walls_have_their_woodwork(self):
         for model, case in self.houses():
             body = big.loaded(model).body
-            for at, way in case.get("woodwork", []):
-                self.assertTrue(any(hit(t, at, way, 0.04) for t in body), f"{model}: a bare wall at {at}")
+            for at, way in listed(case, "woodwork"):
+                self.assertTrue(any(checks.hit(t, at, way, 0.04) for t in body), f"{model}: a bare wall at {at}")
 
     def test_shut_doors_leave_no_daylight(self):
         for model, _ in self.houses():
@@ -457,9 +562,11 @@ class HouseChecks:
                 seen.append(name)
             self.assertEqual(sorted(case["cuts"]), seen, model)
 
-    def test_windows_are_see_through(self):
+    def test_every_pane_is_see_through(self):
         for model, _ in self.houses():
-            self.assertGreaterEqual(see_through(model), SEEN_THROUGH, model)
+            glass, solid = checks.surfaces(model)
+            self.assertGreater(len(checks.panes(glass)), 8, model)
+            self.assertEqual([], checks.blind_panes(model, (glass, solid)), model)
 
     def test_the_house_is_within_its_limits(self):
         for model, _ in self.houses():

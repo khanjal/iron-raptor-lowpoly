@@ -16,9 +16,10 @@ FASCIA = 0.14
 UNDER = 0.02                 # the soffit hangs this far under the top of the ceiling slab, so that the two do not share a plane
 FRIEZE = 0.14
 K_SLOPE = "slope"
+INSET = 0.002
 
 
-def courses_on(body, eave, top, colour, step=hr.COURSE, lip=hr.LIP):
+def courses_on(body, eave, top, colour, step=hr.COURSE, lip=hr.LIP, notches=()):
     """Shingle courses on one flat slope: eave = (p0, p1) its lower edge, top = (q0, q1) its upper edge (q0 == q1 at a point)."""
     p0, p1, q0, q1 = (Vector(p) for p in (*eave, *top))
     n = (p1 - p0).cross(q0 - p0).normalized()
@@ -33,10 +34,27 @@ def courses_on(body, eave, top, colour, step=hr.COURSE, lip=hr.LIP):
         g = min(stop, f + step / length)
         a, b = p0.lerp(q0, f), p1.lerp(q1, f)
         c, d = p1.lerp(q1, g), p0.lerp(q0, g)
-        left = [a - n * 0.002, d - n * 0.002, d + n * 0.002, a + n * lip]
-        right = [b - n * 0.002, c - n * 0.002, c + n * 0.002, b + n * lip]
-        hp.solid(body, [[tuple(v) for v in left], [tuple(v) for v in right]], colour)
+        for a0, b0, c0, d0 in _round_notches((a, b, c, d), notches):
+            left = [a0 - n * 0.002, d0 - n * 0.002, d0 + n * 0.002, a0 + n * lip]
+            right = [b0 - n * 0.002, c0 - n * 0.002, c0 + n * 0.002, b0 + n * lip]
+            hp.solid(body, [[tuple(v) for v in left], [tuple(v) for v in right]], colour)
         f = g
+
+
+def _round_notches(course, notches):
+    """The pieces of a course (its corners a, b along the lower edge, c, d along the upper) left beside the valleys of the cross gables:
+    notches [(middle x, half its width at the eave, the eave's y, the y the valleys meet at)], in order, on a slope that rises along +y."""
+    pieces = [course]
+    for x, half, front, back in notches:
+        a, b, c, d = pieces.pop()
+        low, high = (half * max(0.0, min(1.0, (back - p.y) / (back - front))) for p in (a, d))
+        if low <= 0.0:
+            pieces.append((a, b, c, d))
+            continue
+        left = (a, Vector((x - low, a.y, a.z)), Vector((x - high, d.y, d.z)), d)
+        right = (Vector((x + low, b.y, b.z)), b, c, Vector((x + high, c.y, c.z)))
+        pieces += [left, right]
+    return pieces
 
 
 def bar(body, a, b, colour, size=0.06):
@@ -49,11 +67,12 @@ def bar(body, a, b, colour, size=0.06):
     hp.solid(body, [[tuple(p + u * i * h + v * j * h) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for p in (a, b)], colour)
 
 
-def frieze(body, width, depth, z, colour):
-    """A trim board round the top of the walls under a level eave."""
+def frieze(body, width, depth, z, colour, crosses=()):
+    """A trim board round the top of the walls under a level eave; on the front it stops at the cross gables."""
     a, far_x, far_y = -OUT - 0.04, width + OUT + 0.04, depth + OUT + 0.04
-    for x, y in (((a, far_x), (a, -OUT)), ((a, far_x), (depth + OUT, far_y)), ((a, -OUT), (-OUT, depth + OUT)),
-                 ((width + OUT, far_x), (-OUT, depth + OUT))):
+    stops = [a, *(x for at, wide, _ in sorted(crosses) for x in (at - wide, at + wide)), far_x]
+    for x, y in (*(((stops[i], stops[i + 1]), (a, -OUT)) for i in range(0, len(stops), 2)), ((a, far_x), (depth + OUT, far_y)),
+                 ((a, -OUT), (-OUT, depth + OUT)), ((width + OUT, far_x), (-OUT, depth + OUT))):
         body.box(x, y, (z - FRIEZE - UNDER, z), colour)
 
 
@@ -67,7 +86,8 @@ def _hip_points(x0, x1, y0, y1, half, high):
 
 
 def hip(body, width, depth, z, spec, colours):
-    """A hipped roof over the whole house, a pyramid where it is square. spec: {K_SLOPE, "over"}."""
+    """A hipped roof over the whole house, a pyramid where it is square. spec: {K_SLOPE, "over", "crosses": see cross_gable}. Where a cross
+    gable stands on the front wall, the eave stops at it and the front slope is open up to the valleys."""
     over, slope = spec["over"], spec[K_SLOPE]
     x0, x1, y0, y1 = -OUT - over, width + OUT + over, -OUT - over, depth + OUT + over
     half = min(x1 - x0, y1 - y0) / 2
@@ -79,8 +99,19 @@ def hip(body, width, depth, z, spec, colours):
     r0 = body._verts([ends[0]])
     point = (Vector(ends[0]) - Vector(ends[1])).length < 1e-3
     r1 = r0 if point else body._verts([ends[1]])
-    body._face(bottom[::-1], colours[K_TRIM])
-    for k in range(4):
+    crosses = sorted(spec.get("crosses", []))
+    breaks = [x for at, wide, _ in crosses for x in (at - wide, at + wide)]                  # where the front eave stops and starts
+    low_front = [body._verts([(x, y0, low)]) for x in breaks]
+    top_front = [body._verts([(x, y0, eave)]) for x in breaks]
+    soffit = [bottom[0]]
+    for i, x in enumerate(breaks):
+        wall = body._verts([(x, -OUT, low)])
+        soffit += [wall, low_front[i]] if i % 2 else [low_front[i], wall]
+    body._face((soffit + bottom[1:])[::-1], colours[K_TRIM])
+    lows, tops = [bottom[0], *low_front, bottom[1]], [top[0], *top_front, top[1]]
+    for i in range(0, len(lows), 2):                                                        # the front fascia between the gables
+        body._face((lows[i], lows[i + 1], tops[i + 1], tops[i]), colours[K_TRIM])
+    for k in range(1, 4):
         m = (k + 1) % 4
         body._face((bottom[k], bottom[m], top[m], top[k]), colours[K_TRIM])
     e0, e1, e2, e3 = top
@@ -89,11 +120,18 @@ def hip(body, width, depth, z, spec, colours):
     else:
         faces = [(e0, e1, r0), (e1, e2, r1, r0), (e2, e3, r1), (e3, e0, r0, r1)]
     roof = colours[K_ROOF]
-    for face in faces:
+    valleys, notches = [], []
+    for i, (x, wide, pitch) in enumerate(crosses):
+        back = y0 + pitch * wide / slope
+        peak = body._verts([(x, back, eave + pitch * wide)])
+        valleys += [top_front[2 * i], peak, top_front[2 * i + 1]]
+        notches.append((x, wide, y0, back))
+    for number, face in enumerate(faces):
         idx = list(dict.fromkeys(face))
-        body._face(idx, roof)
+        front = number == 0
+        body._face([idx[0], *valleys, *idx[1:]] if front else idx, roof)
         p = [body.verts[i] for i in idx]
-        courses_on(body, (p[0], p[1]), (p[2], p[2]) if len(p) == 3 else (p[3], p[2]), roof)
+        courses_on(body, (p[0], p[1]), (p[2], p[2]) if len(p) == 3 else (p[3], p[2]), roof, notches=notches if front else ())
     lift = Vector((0.0, 0.0, 0.01))
     near = (ends[0], ends[1], ends[1], ends[0]) if long_x else (ends[0], ends[0], ends[1], ends[1])
     for (x, y), end in zip(corners, near):
@@ -180,30 +218,58 @@ def dormer(body, roof, d, colours, window_depth):
         body.box(tuple(sorted((edge - side * 0.09, edge + side * 0.035))), (d.face - 0.035, d.face), (low, d.plate), trim)
 
 
-def cross_gable(body, roof, d, colours):
-    """A gable over a hipped roof's front slope with its face on the front wall: the wall under it, its two slopes and their courses."""
-    hp.prism_y(body, [(d.x - d.half, d.plate - 0.1), (d.x + d.half, d.plate - 0.1), (d.x + d.half, d.plate), (d.x, d.ridge),
-                      (d.x - d.half, d.plate)], (d.face, d.face + d.wall), colours[K_WALL])
-    paint = dict(colours, inside=colours[K_WALL])
-    hr.dormer_roof(body, d, paint)
-    hr.dormer_courses(body, d, paint)
+def cross_gable(body, z, spec, cross, colours):
+    """A gable standing on the front wall of a hipped roof (hip leaves the eave and the slope open for it): the wall carried up under it, its
+    two slopes with the same overhang and eave board as the main roof, running back into it in two valleys. cross = (middle x, half the width of
+    what it takes out of the eave, rise to run of its slopes); spec is the hipped roof's."""
+    x, wide, pitch = cross
+    front, low = -OUT - spec["over"], z - UNDER
+    eave = low + FASCIA
+    back = front + pitch * wide / spec[K_SLOPE]                      # where the ridge meets the main slope
+    ridge = eave + pitch * wide
+    inner = wide - (z - low) / pitch                                 # the wall starts over the ceiling slab, under the slopes
+    hp.prism_y(body, [(x - inner, z), (x + inner, z), (x, low + pitch * wide)], (-OUT, OUT), colours[K_WALL])
+    slab = [(x - wide, low), (x, low + pitch * wide), (x + wide, low), (x + wide, eave), (x, ridge), (x - wide, eave)]
+    hp.prism_y(body, slab, (front, back), lambda normal: colours[K_ROOF] if normal[2] > 0.3 else colours[K_TRIM])
+    for side in (-1, 1):
+        _cross_courses(body, (x, side * wide), (front, back), (eave, ridge), colours[K_ROOF])
+    bar(body, (x, front + 0.01, ridge + 0.01), (x, back, ridge + 0.01), colours[K_ROOF], 0.09)
+
+
+def _cross_courses(body, across, along, heights, colour):
+    """Shingle courses on one slope of a cross gable, level and ending on the valley: across = (the ridge's x, from it to the eave),
+    along = (the front edge's y, the y where the ridge ends), heights = (the eave's, the ridge's)."""
+    (x, reach), (front, back), (low, high) = across, along, heights
+    reach -= 0.002 if reach > 0 else -0.002                       # not in the plane of the slab's end
+    step = hr.COURSE / ((reach * reach + (high - low) ** 2) ** 0.5)
+    start = front + 0.015
+    f = 0.0
+    while f < 1.0 - 0.02:
+        g = min(1.0, f + step)
+        lower, upper = ((x + reach * (1.0 - u), max(front + (back - front) * u, start + 0.005), low + (high - low) * u) for u in (f, g))
+        near = [(lower[0], start, lower[2] - 0.002), (upper[0], start, upper[2] - 0.002), (upper[0], start, upper[2] + 0.002),
+                (lower[0], start, lower[2] + hr.LIP)]
+        ends = (lower[1], upper[1], upper[1], lower[1])
+        hp.solid(body, [near, [(px, y, pz) for (px, _, pz), y in zip(near, ends)]], colour)
+        f = g
 
 
 def parapet(body, width, depth, z, spec, colours):
     """A flat roof behind a parapet: party walls at the sides (nothing stands out past them), and a heavy cornice on brackets to the street."""
     wall, trim = colours[K_WALL], colours[K_TRIM]
     x0, x1 = -OUT, width + OUT
+    a0, a1 = x0 + INSET, x1 - INSET                     # trim ends a little inside the party walls, not in their plane
     front, back, sides = spec["front"], spec["back"], spec["sides"]
     body.box((x0, x1), (-OUT, OUT), (z, z + front), wall)
     body.box((x0, x1), (depth - OUT, depth + OUT), (z, z + back), wall)
     for x in ((x0, x0 + 2 * OUT), (x1 - 2 * OUT, x1)):
         body.box(x, (OUT, depth - OUT), (z, z + sides), wall)
         body.box(x, (OUT, depth - OUT), (z + sides, z + sides + 0.06), trim)
-    body.box((x0, x1), (depth - OUT - 0.04, depth + OUT + 0.04), (z + back, z + back + 0.07), trim)
+    body.box((a0, a1), (depth - OUT - 0.04, depth + OUT + 0.04), (z + back, z + back + 0.07), trim)
     for reach, low, high in ((0.06, -0.05, 0.12), (0.10, front - 0.30, front - 0.18), (0.26, front - 0.18, front - 0.04),
                              (0.36, front - 0.04, front + 0.09)):
-        body.box((x0, x1), (-OUT - reach, -OUT + 0.02), (z + low, z + high), trim)
-    body.box((x0, x1), (-OUT + 0.02, OUT + 0.02), (z + front, z + front + 0.09), trim)
+        body.box((a0, a1), (-OUT - reach, -OUT + 0.02), (z + low, z + high), trim)
+    body.box((a0, a1), (-OUT + 0.02, OUT + 0.02), (z + front, z + front + 0.09), trim)
     count = int((x1 - x0) / 0.5)
     step = (x1 - x0 - 0.3) / count
     for k in range(count + 1):

@@ -43,7 +43,6 @@ CORNER_OUT = 0.04
 FRIEZE = 0.14
 BASE_OUT = 0.04
 BRACE = (0.5, 0.66, 0.065)          # an eave brace: how far out, how far down, half its thickness
-CROSS = {"wall": 0.12, "plate": 0.45, "sill": 0.0, "head": 0.0, "glass": 0.0, "pitch": 0.45, "slab": 0.1}
 SINK = 0.002
 OUTWARD = {K_FRONT: (0, -1), K_BACK: (0, 1), K_WEST: (-1, 0), K_EAST: (1, 0)}
 
@@ -245,16 +244,17 @@ class House(Building):
         out = -bp.KNUCKLE
         a = (bp.GAP, bp.GAP + width)
         paint = self.colours["garage"]
-        loc.box(leaf, a, (out - bp.LEAF_T, out), (bp.UNDER, bp.UNDER + height), paint)
         rows = 4
         row = height / rows
+        spans = [(left, left + (width - 0.06) / 4 - 0.06) for left in (a[0] + 0.06 + m * (width - 0.06) / 4 for m in range(4))]
+        top_low = bp.UNDER + (rows - 1) * row + 0.04
+        self._leaf(leaf, a, (bp.UNDER, bp.UNDER + height), (spans, (top_low + 0.02, top_low + row - 0.1)), (loc, out))
         for n in range(rows):
             low = bp.UNDER + n * row + 0.04
-            for m in range(4):
-                left = a[0] + 0.06 + m * (width - 0.06) / 4
-                span = (left, left + (width - 0.06) / 4 - 0.06)
+            for span in spans:
                 if n == rows - 1:
-                    loc.box(leaf, span, (out - SINK, out + 0.004), (low + 0.02, low + row - 0.1), self.colours["glass"])
+                    middle = out - bp.LEAF_T / 2
+                    loc.box(leaf, span, (middle - 0.003, middle + 0.003), (low + 0.02, low + row - 0.1), self.colours["glass"])
                     loc.ring(leaf, (span[0] - 0.02, span[1] + 0.02, low, low + row - 0.08),
                              (span[0] + 0.01, span[1] - 0.01, low + 0.03, low + row - 0.11), (out - SINK, out + 0.012), self.colours[K_TRIM])
                 else:
@@ -264,6 +264,17 @@ class House(Building):
                     self.colours["hardware"])
         loc.box(leaf, (width / 2 - 0.1, width / 2 + 0.1), (out + 0.009, out + 0.04), (0.2, 0.24), self.colours["hardware"])
         bp.door_frame(body, loc, width + 2 * bp.GAP, 2 * HALF, dict(self.colours, frame=self.colours[K_TRIM]))
+
+    def _leaf(self, leaf, along, up, lights, face):
+        """The garage door's slab over along x up, open where its lights are: lights = ([their spans along], their span up), face = (the
+        Local, b of the front)."""
+        (spans, (low, high)), (loc, out) = lights, face
+        depth, paint = (out - bp.LEAF_T, out), self.colours["garage"]
+        loc.box(leaf, along, depth, (up[0], low), paint)
+        loc.box(leaf, along, depth, (high, up[1]), paint)
+        edges = [along[0], *(x for span in spans for x in span), along[1]]
+        for i in range(0, len(edges), 2):
+            loc.box(leaf, (edges[i], edges[i + 1]), depth, (low, high), paint)
 
     # ----- the storeys -----------------------------------------------------------------------------------------------
     def storey(self, k):
@@ -305,7 +316,8 @@ class House(Building):
         self._outer_chimneys(soup, (low, z))
         if self.plan.get("belt"):
             for side in (K_FRONT, K_BACK):
-                self.face(side).box(soup, (-HALF, self.width + HALF), (-SINK, 0.05), (z - 0.1, z + 0.06), self.colours[K_TRIM])
+                inset = SINK if self.plan.get("flush") else 0.0           # not in the plane of a party wall
+                self.face(side).box(soup, (-HALF + inset, self.width + HALF - inset), (-SINK, 0.05), (z - 0.1, z + 0.06), self.colours[K_TRIM])
 
     def _downspout(self, soup, z):
         """A rainwater pipe down the back wall over z, at u = the plan's "downspout"."""
@@ -584,7 +596,7 @@ class House(Building):
         self.band(n)
         if self.kind == K_HIP:
             hc.hip(body, self.width, self.depth, z, spec, self.colours)
-            hc.frieze(body, self.width, self.depth, z, self.colours[K_TRIM])
+            hc.frieze(body, self.width, self.depth, z, self.colours[K_TRIM], spec.get("crosses", []))
             self._hip_dormers(body, z, spec)
             self._cross_gables(body, z, spec)
             self._stacks(body, z, spec)
@@ -636,23 +648,36 @@ class House(Building):
             hc.dormer(body, roof, hr.Dormer(roof, x, spec["dormer"]), self.colours, self.style[K_WINDOW][K_DEPTH] - 0.04)
 
     def _cross_gables(self, body, z, spec):
-        """Low gables on the front slope, their faces on the front wall: spec "crosses" [(x, half the width)]."""
-        for x, half in spec.get("crosses", []):
-            roof = self._hip_slope(z, spec)
-            shape = dict(CROSS, outer=2 * half, over=spec["over"], face=-HALF)
-            hc.cross_gable(body, roof, hr.Dormer(roof, x, shape), self.colours)
+        """The gables on the front wall (house_caps.cross_gable), their clapboards carried up from the storey's in the same rows."""
+        for cross in spec.get("crosses", []):
+            hc.cross_gable(body, z, spec, cross, self.colours)
+            self._gable_boards(body, z, cross)
+
+    def _gable_boards(self, body, z, cross):
+        board = self.plan.get("board", hp.BOARD)
+        if board is None:
+            return
+        x, wide, pitch = cross
+        low = z - hc.UNDER
+
+        def span(height):
+            half = wide - max(0.0, height - low) / pitch
+            return (x - half, x + half) if half > 0.03 else None
+
+        rows = (z - hc.FRIEZE - hc.UNDER, low + pitch * wide)
+        hp.clapboards(body, self.face(K_FRONT), rows, self.plan[K_GROUND], span, self._bare(K_FRONT), self.colours[K_WALL], board)
 
     def _stacks(self, body, z, spec):
         """Chimneys through a hipped roof, over the fireplaces: spec "stacks" [{"x", "y", "above": over the ridge}]."""
         over = spec["over"]
-        ridge = self._hip_slope(z, spec).over_top(-HALF - over) + spec["slope"] * (min(self.width, self.depth) / 2 + HALF + over)
+        ridge = self._hip_slope(z, spec).over_top(-HALF - over) + spec[hc.K_SLOPE] * (min(self.width, self.depth) / 2 + HALF + over)
         for stack in self.plan.get("stacks", []):
             hp.chimney_top(body, stack, (z, ridge + stack["above"]), self.colours)
 
     def _hip_slope(self, z, spec):
         """The Roof whose top is the hipped roof's front slope."""
-        slope, over = spec["slope"], spec["over"]
-        shape = {"eave": hc.FASCIA - 0.1 + slope * (2 * HALF + over), "slope": slope, "thick": 0.1, "over": over, "flat": 2.4, "low": 0.0}
+        slope, over = spec[hc.K_SLOPE], spec["over"]
+        shape = {"eave": hc.FASCIA - 0.1 + slope * (2 * HALF + over), hc.K_SLOPE: slope, "thick": 0.1, "over": over, "flat": 2.4, "low": 0.0}
         return hr.Roof(shape, z - hc.UNDER, self.width, self.depth)
 
     def _rooms_roof(self):
@@ -723,7 +748,21 @@ class House(Building):
     # ----- the ground ------------------------------------------------------------------------------------------------
     def foundation(self):
         """The base under the outside walls with a ledge round it, the porch, the steps to the outside doors and the way up to a garage."""
-        top, brick = self.plan[K_GROUND], self.colours["plinth"]
+        top = self.plan[K_GROUND]
+        self._footing(top)
+        for spec in self.plan.get(K_CHIMNEYS, []):
+            rect = self._chimney_rect(spec)
+            self.root.box(rect["x"], rect["y"], (-0.3, top), self.colours[K_CHIMNEY])
+        self._downspout_foot(top)
+        self._porch_and_steps(top)
+        for side in OUTWARD:
+            for o in self._openings(0, side):
+                if o[0] == K_GARAGE:
+                    self._drive(o, top)
+
+    def _footing(self, top):
+        """The brick base under the outside walls and its ledge."""
+        brick = self.colours["plinth"]
         outer = -HALF - BASE_OUT
         flush = self.plan.get("flush", False)
         x0 = -HALF if flush else outer
@@ -736,13 +775,15 @@ class House(Building):
              ((outer - 0.02, outer), (outer, d)), ((w, w + 0.02), (outer, d))]
         for x, y in ledges:
             self.root.box(x, y, (top - 0.08, top - 0.004), brick)
-        for spec in self.plan.get(K_CHIMNEYS, []):
-            rect = self._chimney_rect(spec)
-            self.root.box(rect["x"], rect["y"], (-0.3, top), self.colours[K_CHIMNEY])
-        if self.plan.get(K_DOWNSPOUT) is not None:
-            u = self.plan[K_DOWNSPOUT]
-            self._downspout(self.root, (0.1, top))
-            self.face(K_BACK).box(self.root, (u - 0.045, u + 0.045), (0.03, 0.3), (0.04, 0.12), self.colours[K_SPOUT])      # its foot
+
+    def _downspout_foot(self, top):
+        u = self.plan.get(K_DOWNSPOUT)
+        if u is None:
+            return
+        self._downspout(self.root, (0.1, top))
+        self.face(K_BACK).box(self.root, (u - 0.045, u + 0.045), (0.03, 0.3), (0.04, 0.12), self.colours[K_SPOUT])
+
+    def _porch_and_steps(self, top):
         porch = self.plan.get("porch")
         if porch:
             hpo.deck_and_posts(self.root, porch, top, self.colours)
@@ -751,15 +792,12 @@ class House(Building):
             face = self.face(side)
             loc = bp.Local(at("x", face.origin[1], u, face.dv[1] * (BASE_OUT + 0.02)), face.du, face.dv, top)
             hpo.flight(self.root, loc, top, self.colours[K_STONE], rail, self.plan.get("step_width", 1.6))
-        for side in OUTWARD:
-            for o in self._openings(0, side):
-                if o[0] == K_GARAGE:
-                    self._drive(o, top)
 
     def _drive(self, opening, top):
         """A sloped apron from the ground up to the garage's floor."""
         u, half = opening[1], opening[2] / 2 + 0.2
-        outline = [(-HALF - 1.5, -0.02), (-HALF - 0.01, -0.02), (-HALF - 0.01, top - 0.004), (-HALF - 0.15, top - 0.004), (-HALF - 1.5, 0.002)]
+        high = top - 0.007                                  # under the brick ledge, which ends at top - 0.004
+        outline = [(-HALF - 1.5, -0.02), (-HALF - 0.01, -0.02), (-HALF - 0.01, high), (-HALF - 0.15, high), (-HALF - 1.5, 0.002)]
         hp.prism_x(self.root, outline, (u - half, u + half), self.colours[K_STONE])
 
     def extras(self):

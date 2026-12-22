@@ -285,7 +285,7 @@ def dormer_courses(body, dormer, colours):
     d, roof = dormer, dormer.roof
     front, step = d.face - d.over + 0.012, COURSE / (1 + d.pitch ** 2) ** 0.5
     for side in (-1, 1):
-        s = d.half + d.over
+        s = d.half + d.over - 0.002                  # not in the plane of the slab's end
         while s > 0.05:
             t = max(0.0, s - step)
             ends = [(d.x + side * u, d.plate + d.pitch * (d.half - u) + d.slab, lift) for u, lift in ((s, LIP), (t, 0.002))]

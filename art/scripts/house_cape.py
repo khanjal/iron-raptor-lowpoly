@@ -1,7 +1,7 @@
 """GB_House_Cape_01: a one and a half storey Cape Cod, 11.0 x 8.2 m, two dormers in front and one behind, a chimney in the middle."""
 
 from house_plan import (BACK, BATH, BATH_LEAF, DINING, EAST, EAVES, FRONT, FRONT_LEAF, HALL, INNER, K_GROUND, K_OUTER, K_ROOF, KITCHEN, LIVING,
-                        PANEL, ROOM, STAIR, WEST, door, style, window)
+                        PANEL, ROOM, STAIR, WEST, door, plan, stair, style, window)
 
 BEDROOM, LANDING, ENTRY, K_WINDOW = "Bedroom", "Landing", "Entry", "window"
 NAME = "GB_House_Cape_01"
@@ -81,28 +81,17 @@ def cape_upper():
     }
 
 
-PLAN = {
-    "size": (WIDTH, DEPTH),
-    K_GROUND: FLOOR,
-    "ceiling": 2.6,
-    "outer_wall": 0.2,
-    "inner_wall": INNER,
-    "risers": 8,
-    "step": (0.18, 0.26),
-    "inside_doors": {PANEL: (0.81, 2.03), BATH_LEAF: (0.76, 2.03)},
-    "storeys": [K_GROUND, "upper"],
-    "floors": {K_GROUND: cape_ground(), "upper": cape_upper()},
-    "stairs": [{"name": ENTRY, "hall": (LIVING_END, DINING_START, 0.0, STAIR_BACK), "climb": "+y", "first": 2.65, K_ROOF: False, "width": 0.95}],
-    K_ROOF: {
+PLAN = plan(
+    (WIDTH, DEPTH), FLOOR, {K_GROUND: cape_ground(), "upper": cape_upper()}, [K_GROUND, "upper"],
+    {
         "gable": {"eave": EAVE, "slope": SLOPE, "flat": 2.4, "thick": 0.2, "over": 0.45, "low": LOW},
         "dormer": {"face": 0.5, "wall": 0.15, K_OUTER: 1.5, "plate": 2.35, "sill": 1.3, "head": 2.2, "glass": 0.8, "pitch": 0.9, "over": 0.15,
                    "slab": 0.1},
         "dormers": [(2.175, False), (8.625, False), (BATH_DORMER, True)],     # (x, whether on the back)
         "knee": KNEE_FRONT + INNER / 2,
-        "scuppers": [],
     },
-    "chimney": {"breast": {"x": (3.55, BREAST_END), "y": (3.15, 4.85), "niche": (3.55, 4.45, 0.8)},
-                "shaft": {"x": (3.55, BREAST_END), "y": (3.55, 4.45)}, "above": 0.85},
-    "porch_steps": [(FRONT, 5.4), (BACK, 7.7)],
-}
+    stairs=[stair(ENTRY, (LIVING_END, DINING_START, 0.0, STAIR_BACK), "+y", 2.65)],
+    chimney={"breast": {"x": (3.55, BREAST_END), "y": (3.15, 4.85), "niche": (3.55, 4.45, 0.8)},
+             "shaft": {"x": (3.55, BREAST_END), "y": (3.55, 4.45)}, "above": 0.85},
+    porch_steps=[(FRONT, 5.4), (BACK, 7.7)])
 STYLE = style(FLOOR, {"wall": "siding_blue", "trim": "paint_white", K_ROOF: "shingle", "front_door": "book_red", "plinth": "brick"})

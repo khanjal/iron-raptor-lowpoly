@@ -23,7 +23,7 @@ def _ground():
             ("x", 8.2, 0.0, 4.6, [door(3.6, 1, 1)]),
         ],
         K_OUTER: {
-            FRONT: [window(1.1, 1.2, 0.7, 1.5), door(2.9, 1, -1, FRONT_LEAF), window(6.9, 1.6, 0.8, 1.4)],
+            FRONT: [window(1.1, 1.2, 0.7, 1.5), door(2.9, 1, -1, FRONT_LEAF), window(7.2, 1.4, 0.8, 1.4)],
             BACK: [window(1.2, 1.2, 1.1, 1.0), door(3.2, -1, 1, FRONT_LEAF), window(6.5, 1.2, 0.9, 1.2)],
             WEST: [window(2.3, 1.4, 0.8, 1.3), window(6.4, 1.4, 0.9, 1.2), window(10.2, 1.0, 1.1, 1.0)],
             EAST: [window(2.1, 1.2, 0.9, 1.3), window(5.25, 0.6, 1.4, 0.7), window(9.3, 1.2, 0.9, 1.2)],

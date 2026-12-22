@@ -106,6 +106,13 @@ def _deck(root, spec, floor, colours):
     root.box((x0 - 0.03, x1 + 0.03), (y0 - 0.03, y0), (floor - 0.08, floor - 0.003), colours[K_STONE])
 
 
+def _step_posts(root, run, gap, at, colour):
+    """A post at each end of a stretch of rail that stops at the steps: at = (y, the floor)."""
+    for end, way in zip(run, (1, -1)):
+        if min(abs(end - edge) for edge in gap) < 1e-6:
+            _newel(root, end + way * NEWEL / 2, *at, colour)
+
+
 def _rails(root, spec, floor, colour):
     y_front = -OUT - spec[K_DEPTH] + 0.25
     half_post = (POST if spec["post"] == "square" else PIER) / 2
@@ -115,9 +122,8 @@ def _rails(root, spec, floor, colour):
     for a, b in zip(marks, marks[1:]):
         for u0, u1 in bp.stretches(a + half_post, b - half_post, [gap]):
             _rail(root, u0, u1, y_front, floor, "x", colour)
-            for end, way in ((u0, 1), (u1, -1)):
-                if steps and min(abs(end - edge) for edge in gap) < 1e-6:           # a post where the rail stops at the steps
-                    _newel(root, end + way * NEWEL / 2, y_front, floor, colour)
+            if steps:
+                _step_posts(root, (u0, u1), gap, (y_front, floor), colour)
     for x in (marks[0], marks[-1]):
         _rail(root, y_front + half_post, -OUT - 0.03, x, floor, "y", colour)
 
@@ -144,7 +150,7 @@ def deck_and_posts(root, spec, floor, colours):
 def _beam(body, spec, under, colour):
     marks = sorted(spec[K_POSTS])
     y = -OUT - spec[K_DEPTH] + 0.25
-    a, b = marks[0] - 0.13, marks[-1] + 0.13
+    a, b = marks[0] - 0.14, marks[-1] + 0.14          # past the posts' caps, not in one plane with their ends
     body.box((a, b), (y - 0.12, y + 0.12), (under, under + BEAM), colour)
     for x in (marks[0], marks[-1]):
         body.box((x - 0.11, x + 0.11), (y + 0.12, -OUT), (under + 0.001, under + BEAM - 0.001), colour)
@@ -155,13 +161,6 @@ def roof(body, spec, floor, colours):
     under = floor + spec["beam"] - BEAM
     _beam(body, spec, under, colours["trim"])
     (_gable_roof if spec["roof"] == "gable" else _shed_roof)(body, spec, under + BEAM, colours)
-
-
-def gable_height(spec, floor):
-    """(the eave's height, the ridge's) of a gabled porch roof."""
-    x0, x1 = spec["x"]
-    z = floor + spec["beam"]
-    return z, z + spec[K_SLOPE] * (x1 - x0) / 2
 
 
 def _gable_roof(body, spec, z, colours):
