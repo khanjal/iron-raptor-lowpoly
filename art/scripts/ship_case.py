@@ -54,11 +54,13 @@ def placed(p, z=0.0, scale=1.0):
     """Everything added inside is widened by `scale` (x and y) and lifted by z."""
     parts = p._cur["parts"] if p._cur is not None else p.parts
     before = {colour: len(bm.verts) for colour, bm in parts.items()}
-    yield
-    for colour, bm in parts.items():
-        bm.verts.ensure_lookup_table()
-        for v in bm.verts[before.get(colour, 0):]:
-            v.co = Vector((v.co.x * scale, v.co.y * scale, v.co.z + z))
+    try:
+        yield
+    finally:
+        for colour, bm in parts.items():
+            bm.verts.ensure_lookup_table()
+            for v in bm.verts[before.get(colour, 0):]:
+                v.co = Vector((v.co.x * scale, v.co.y * scale, v.co.z + z))
 
 
 def bar(p, color, a, rin, rout, w, z0, z1):
@@ -160,10 +162,9 @@ def honor(p, style, z, radius=CASE_R, sides=24, phase=None):
             gem(p, "glow_violet", pol(a, radius - 0.043, 0.19), 0.022, 0.042)
     with lib.surface(p, "Lamp_Top", pivot=(0, 0, z + 0.056)):
         lib.hoop(p, "glow_white", 0.165, 0.200, z + 0.051, z + 0.062, 14)
-    with p.part("Honor", pivot=(0, 0, z + 0.052), kind="spin", axis="z", limit=360):
-        with placed(p, z):
-            lib.disc(p, trim, 0.155, 0.052, 0.068, 14)
-            lib.disc(p, inside, 0.125, 0.066, 0.072, 14)
+    with p.part("Honor", pivot=(0, 0, z + 0.052), kind="spin", axis="z", limit=360), placed(p, z):
+        lib.disc(p, trim, 0.155, 0.052, 0.068, 14)
+        lib.disc(p, inside, 0.125, 0.066, 0.072, 14)
     p.slot("Top", (0, 0, z + 0.072), (0.40, 0.40, 0.40), part="Honor")
     p.emit("light", "Top", pos=(0, 0, z + 0.06), colour="cool", range=1.5)
 
@@ -196,10 +197,12 @@ PLATES = ("metal_dark", "rust", "office_grey", "metal_galv", "tractor_green", "r
 
 def _cell(style, panel, row, i, j, half):
     """The colour of one triangle of a panel of the cover: cell (i, j) of its 4 x 4, `half` 1 for the triangle toward the panel's middle."""
-    shell, trim, glow, inside, accent = STYLES[style]
+    shell, _, _, inside, accent = STYLES[style]
     border = i in (0, 3) or j in (0, 3)
-    if style == "Royal":
-        return inside if border else (accent if half else shell)                  # a gold diamond in a violet frame
+    if style == "Royal":                                                          # a gold diamond in a violet frame
+        if border:
+            return inside
+        return accent if half else shell
     plate = PLATES[(panel * 2 + row * 3 + (j > 1)) % len(PLATES)]                  # salvage: two plates a panel, never matched
     if border and j == 0 and panel % 2 == 0:
         return "paint_yellow"
@@ -219,6 +222,22 @@ def _rib_bands(u):
     return bands + [(1.0, glow if spine else shell)]
 
 
+def _fill_column(p, at, facing, sides, bands):
+    """One column of a panel, filled band by band between the heights on its two sides."""
+    u0, u1 = sides
+    low = [0.0, 0.0]
+    for (v0, color), (v1, _) in zip(*bands):
+        high = [min(max(v0, low[0]), 1.0), min(max(v1, low[1]), 1.0)]
+        pts = []
+        for u, v in ((u0, low[0]), (u1, low[1]), (u1, high[1]), (u0, high[0])):
+            point = at(u, v)
+            if not any((point - other).length < 1e-6 for other in pts):
+                pts.append(point)
+        if len(pts) > 2:
+            p.poly(color, pts, facing=facing)
+        low = high
+
+
 def _rib_panel(p, at, facing):
     """The grown cover: a jointed spine down the middle of a panel with tapering ribs drooping from it, the same left and right."""
     cols = COLUMNS["Grown"]
@@ -228,17 +247,7 @@ def _rib_panel(p, at, facing):
             left = right = _rib_bands(0.5)
         else:                                              # ribs run out from the spine's edge
             left, right = _rib_bands(u0), _rib_bands(u1)
-        low = [0.0, 0.0]
-        for (v0, color), (v1, _) in zip(left, right):
-            high = [min(max(v0, low[0]), 1.0), min(max(v1, low[1]), 1.0)]
-            pts = []
-            for u, v in ((u0, low[0]), (u1, low[1]), (u1, high[1]), (u0, high[0])):
-                point = at(u, v)
-                if not any((point - other).length < 1e-6 for other in pts):
-                    pts.append(point)
-            if len(pts) > 2:
-                p.poly(color, pts, facing=facing(middle))
-            low = high
+        _fill_column(p, at, facing(middle), (u0, u1), (left, right))
 
 
 def _plain_panel(p, at, facing, inlaid):
@@ -313,9 +322,8 @@ def hidden_turns(niche):
 
 def _turning_ring(p, style, r, z, radius, height, **extra):
     """Ring number r (1 is the lowest) as a part that turns, its niches as slots and a light of its own."""
-    with p.part(f"Ring{r}", pivot=(0, 0, z), kind="spin", axis="z", limit=360):
-        with placed(p, z):
-            ring(p, style, radius, height, **extra)
+    with p.part(f"Ring{r}", pivot=(0, 0, z), kind="spin", axis="z", limit=360), placed(p, z):
+        ring(p, style, radius, height, **extra)
     for n in range(NICHES):
         at = pol(-90 + n * 360 / NICHES, SLOT_R, z + 0.037)
         p.slot(f"{r}_{n + 1}", (round(at.x, 4), round(at.y, 4), at.z), (0.30, 0.30, 0.36), part=f"Ring{r}")

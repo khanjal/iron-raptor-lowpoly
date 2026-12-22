@@ -9,6 +9,7 @@ draw on; they do not move and are listed as `surfaces` in interactions.json.
 import importlib
 import math
 import sys
+from itertools import product
 from math import cos, sin, radians, pi, tau
 from pathlib import Path
 
@@ -55,34 +56,50 @@ SCREENS = {"Screen_Heading": (0.0, 0.52), "Screen_Ship": (-0.53, 0.40), "Screen_
 DECK_V = 0.19
 
 
+# the salvaged screens never match: (width, up the face, height, across)
+SALVAGED = {"Screen_Heading": (0.46, 0.18, 0.28, 0.02), "Screen_Ship": (0.30, 0.16, 0.23, -0.55), "Screen_Scan": (0.42, 0.19, 0.24, 0.52)}
+
+
+def _heading_picture(p, u, v):
+    hoop_pts = [FACE.at(u + 0.085 * cos(tau * k / 12), v + 0.085 * sin(tau * k / 12), 0.013) for k in range(13)]
+    for a, b in zip(hoop_pts, hoop_pts[1:]):
+        rod(p, GLOW, tuple(a), tuple(b), 0.012, 0.004)
+    rod(p, "glow_amber", tuple(FACE.at(u, v, 0.014)), tuple(FACE.at(u + 0.055, v + 0.055, 0.014)), 0.016, 0.004)
+    for s in (-1, 1):
+        FACE.box(p, GLOW, u + s * 0.17, v, 0.013, (0.09, 0.012, 0.004))
+
+
+def _ship_picture(p, u, v):
+    """The height bar and the three gear legs."""
+    for k in range(4):
+        FACE.box(p, "glow_green", u - 0.09, v - 0.075 + 0.045 * k, 0.013, (0.05, 0.028, 0.004))
+    FACE.box(p, GLOW, u + 0.06, v + 0.03, 0.013, (0.09, 0.03, 0.004))
+    for dx in (-0.04, 0.0, 0.04):
+        FACE.box(p, GLOW, u + 0.06 + dx, v - 0.02, 0.013, (0.012, 0.055, 0.004))
+
+
+def _scan_picture(p, u, v):
+    """The scanner's sweep."""
+    for r in (0.04, 0.085):
+        for k in range(10):
+            a = pi * k / 9
+            FACE.box(p, "glow_green", u + r * cos(a), v - 0.06 + r * sin(a), 0.013, (0.018, 0.018, 0.004))
+    for du, dv in ((0.11, 0.05), (-0.1, -0.02)):
+        FACE.box(p, "glow_red", u + du, v + dv, 0.013, (0.024, 0.024, 0.004))
+
+
+PICTURES = {"Screen_Heading": _heading_picture, "Screen_Ship": _ship_picture, "Screen_Scan": _scan_picture}
+
+
 def screens(p, frame, salvage=False):
     for name, (u, w) in SCREENS.items():
-        v, d, dy = 0.18, 0.27, 0.0
+        v, d = 0.18, 0.27
         if salvage:
-            w, v, d, u = {"Screen_Heading": (0.46, 0.18, 0.28, 0.02), "Screen_Ship": (0.30, 0.16, 0.23, -0.55), "Screen_Scan": (0.42, 0.19, 0.24, 0.52)}[name]
+            w, v, d, u = SALVAGED[name]
         FACE.box(p, frame, u, v, 0.000, (w + 0.04, d + 0.04, 0.012))
         with lib.surface(p, name):
             FACE.box(p, "screen", u, v, 0.008, (w, d, 0.008))
-            if name == "Screen_Heading":
-                hoop_pts = [FACE.at(u + 0.085 * cos(tau * k / 12), v + 0.085 * sin(tau * k / 12), 0.013) for k in range(13)]
-                for a, b in zip(hoop_pts, hoop_pts[1:]):
-                    rod(p, GLOW, tuple(a), tuple(b), 0.012, 0.004)
-                rod(p, "glow_amber", tuple(FACE.at(u, v, 0.014)), tuple(FACE.at(u + 0.055, v + 0.055, 0.014)), 0.016, 0.004)
-                for s in (-1, 1):
-                    FACE.box(p, GLOW, u + s * 0.17, v, 0.013, (0.09, 0.012, 0.004))
-            elif name == "Screen_Ship":                 # height bar and three gear legs
-                for k in range(4):
-                    FACE.box(p, "glow_green", u - 0.09, v - 0.075 + 0.045 * k, 0.013, (0.05, 0.028, 0.004))
-                FACE.box(p, GLOW, u + 0.06, v + 0.03, 0.013, (0.09, 0.03, 0.004))
-                for dx in (-0.04, 0.0, 0.04):
-                    FACE.box(p, GLOW, u + 0.06 + dx, v - 0.02, 0.013, (0.012, 0.055, 0.004))
-            else:                                       # scanner sweep
-                for r in (0.04, 0.085):
-                    for k in range(10):
-                        a = pi * k / 9
-                        FACE.box(p, "glow_green", u + r * cos(a), v - 0.06 + r * sin(a), 0.013, (0.018, 0.018, 0.004))
-                for du, dv in ((0.11, 0.05), (-0.1, -0.02)):
-                    FACE.box(p, "glow_red", u + du, v + dv, 0.013, (0.024, 0.024, 0.004))
+            PICTURES[name](p, u, v)
 
 
 def controls(p, style):
@@ -181,25 +198,29 @@ def resin_cell(p, x, z, r, color):
         lib.loft(p, color, [hexa(r * 0.74, -0.400), hexa(r * 0.74, -0.390)])
 
 
+def _grown_leg(p, sx, front):
+    """One bone leg with its branches: the front ones into ribs under the deck, the back ones up behind it."""
+    y = front * 0.30
+    knee = (sx * 0.56, front * 0.13, 0.56)
+    lib.horn(p, "horn_cream", [(sx * 0.70, y, 0.045), (sx * 0.64, y * 0.82, 0.13), (sx * 0.52, front * 0.15, 0.34), knee], [0.12, 0.085, 0.07, 0.095])
+    lib.disc(p, "horn_cream", 0.085, 0.0, 0.05, 8, 0, (sx * 0.70, y))
+    if front < 0:                                   # front legs branch into the ribs under the deck and round the ends
+        branches = (([knee, (sx * 0.70, -0.24, 0.68), (sx * 0.765, -0.345, 0.775), (sx * 0.735, -0.385, 0.865)], (0.085, 0.065, 0.048, 0.022)),
+                    ([knee, (sx * 0.44, -0.24, 0.69), (sx * 0.36, -0.33, 0.752), (sx * 0.33, -0.372, 0.772)], (0.075, 0.055, 0.040, 0.024)),
+                    ([knee, (sx * 0.34, -0.06, 0.66), (sx * 0.12, -0.16, 0.730), (sx * 0.05, -0.30, 0.760)], (0.065, 0.048, 0.040, 0.026)))
+    else:
+        branches = (([knee, (sx * 0.70, 0.24, 0.70), (sx * 0.765, 0.350, 0.87), (sx * 0.730, 0.375, 1.055)], (0.085, 0.065, 0.045, 0.020)),
+                    ([knee, (sx * 0.38, 0.22, 0.70), (sx * 0.22, 0.28, 0.84)], (0.075, 0.055, 0.035)))
+    for pts, w in branches:
+        lib.horn(p, "horn_cream", pts, w)
+
+
 def console_grown(name="SF_HelmGrown_01"):
     p = props_lib.Prop(name)
     body_loft(p, "alien_violet", [(-0.73, 0.90), (-0.62, 0.99), (0.62, 0.99), (0.73, 0.90)], GROWN_PROFILE)
     DECK.box(p, "shadow", 0.0, 0.205, -0.006, (1.40, 0.38, 0.014))
-    for sx in (-1, 1):
-        for front in (-1, 1):
-            y = front * 0.30
-            knee = (sx * 0.56, front * 0.13, 0.56)
-            lib.horn(p, "horn_cream", [(sx * 0.70, y, 0.045), (sx * 0.64, y * 0.82, 0.13), (sx * 0.52, front * 0.15, 0.34), knee], [0.12, 0.085, 0.07, 0.095])
-            lib.disc(p, "horn_cream", 0.085, 0.0, 0.05, 8, 0, (sx * 0.70, y))
-            if front < 0:                                   # front legs branch into the ribs under the deck and round the ends
-                for pts, w in (([knee, (sx * 0.70, -0.24, 0.68), (sx * 0.765, -0.345, 0.775), (sx * 0.735, -0.385, 0.865)], (0.085, 0.065, 0.048, 0.022)),
-                               ([knee, (sx * 0.44, -0.24, 0.69), (sx * 0.36, -0.33, 0.752), (sx * 0.33, -0.372, 0.772)], (0.075, 0.055, 0.040, 0.024)),
-                               ([knee, (sx * 0.34, -0.06, 0.66), (sx * 0.12, -0.16, 0.730), (sx * 0.05, -0.30, 0.760)], (0.065, 0.048, 0.040, 0.026))):
-                    lib.horn(p, "horn_cream", pts, w)
-            else:
-                for pts, w in (([knee, (sx * 0.70, 0.24, 0.70), (sx * 0.765, 0.350, 0.87), (sx * 0.730, 0.375, 1.055)], (0.085, 0.065, 0.045, 0.020)),
-                               ([knee, (sx * 0.38, 0.22, 0.70), (sx * 0.22, 0.28, 0.84)], (0.075, 0.055, 0.035))):
-                    lib.horn(p, "horn_cream", pts, w)
+    for sx, front in product((-1, 1), repeat=2):
+        _grown_leg(p, sx, front)
     for x, z, r, c in ((-0.56, 0.808, 0.034, "glow_amber"), (-0.475, 0.806, 0.046, "alien_green"), (-0.20, 0.806, 0.046, "alien_green"), (-0.115, 0.800, 0.034, "glow_amber"),
                        (0.0, 0.808, 0.030, "alien_green"), (0.14, 0.806, 0.046, "glow_amber"), (0.225, 0.814, 0.032, "alien_green"), (0.50, 0.806, 0.046, "alien_green"), (0.585, 0.800, 0.032, "glow_amber")):
         resin_cell(p, x, z, r, c)
@@ -209,14 +230,27 @@ def console_grown(name="SF_HelmGrown_01"):
     return p
 
 
+def _patched_deck(p):
+    """Plates of five kinds bolted side by side."""
+    for x0, x1, col, lift in ((-0.80, -0.51, "rust", 0.004), (-0.52, -0.21, "office_grey", -0.002), (-0.22, 0.20, "metal_galv", 0.002),
+                              (0.19, 0.585, "tractor_green", -0.001), (0.575, 0.80, "office_dark", 0.006)):
+        DECK.box(p, col, (x0 + x1) / 2, 0.215, lift - 0.006, (x1 - x0, 0.43, 0.016))
+        for u, v in product((x0 + 0.03, x1 - 0.03), (0.03, 0.39)):
+            DECK.box(p, "black", u, v, lift + 0.003, (0.016, 0.016, 0.008))
+
+
+def _spare_switches(p):
+    """Mismatched switches along the back of the deck."""
+    for k, (u, col, h) in enumerate(((-0.27, "glow_red", 0.035), (-0.215, "paint_white", 0.055), (-0.165, "black", 0.02),
+                                     (0.165, "gold", 0.04), (0.215, "glow_green", 0.018), (0.262, "cloth_red", 0.05))):
+        DECK.box(p, "black", u, 0.355, 0.004, (0.036, 0.05, 0.016))
+        DECK.box(p, col, u, 0.355 + (0.01 if k % 2 else -0.01), 0.012 + h / 2, (0.018, 0.018, h))
+
+
 def console_salvage(name="SF_HelmSalvage_01"):
     p = props_lib.Prop(name)
     body_loft(p, "metal_dark", [(-0.76, 0.93), (0.76, 0.93)])
-    for x0, x1, col, lift in ((-0.80, -0.51, "rust", 0.004), (-0.52, -0.21, "office_grey", -0.002), (-0.22, 0.20, "metal_galv", 0.002), (0.19, 0.585, "tractor_green", -0.001), (0.575, 0.80, "office_dark", 0.006)):
-        DECK.box(p, col, (x0 + x1) / 2, 0.215, lift - 0.006, (x1 - x0, 0.43, 0.016))
-        for u in (x0 + 0.03, x1 - 0.03):
-            for v in (0.03, 0.39):
-                DECK.box(p, "black", u, v, lift + 0.003, (0.016, 0.016, 0.008))
+    _patched_deck(p)
     for x0, x1, z0, col in ((-0.74, -0.30, 0.775, "paint_yellow"), (-0.29, 0.16, 0.768, "office_grey"), (0.20, 0.72, 0.782, "rust_dark")):
         p.box(col, ((x0 + x1) / 2, -0.392, z0 + 0.035), (x1 - x0, 0.03, 0.09))
     for k in range(5):
@@ -241,10 +275,7 @@ def console_salvage(name="SF_HelmSalvage_01"):
                         ("barn_red", [(-0.30, 0.22, 0.82), (-0.12, 0.30, 0.58), (0.15, 0.30, 0.62), (0.40, 0.22, 0.48)], 0.018),
                         ("paint_yellow", [(0.10, 0.20, 0.80), (0.22, 0.24, 0.55), (0.36, 0.16, 0.45)], 0.018)):
         chain(p, col, pts, w)
-    # mismatched switches along the back of the deck
-    for k, (u, col, h) in enumerate(((-0.27, "glow_red", 0.035), (-0.215, "paint_white", 0.055), (-0.165, "black", 0.02), (0.165, "gold", 0.04), (0.215, "glow_green", 0.018), (0.262, "cloth_red", 0.05))):
-        DECK.box(p, "black", u, 0.355, 0.004, (0.036, 0.05, 0.016))
-        DECK.box(p, col, u, 0.355 + (0.01 if k % 2 else -0.01), 0.012 + h / 2, (0.018, 0.018, h))
+    _spare_switches(p)
     screens(p, "rust_dark", salvage=True)
     FACE.box(p, "paint_yellow", -0.335, 0.30, 0.004, (0.09, 0.05, 0.012))
     controls(p, "salvage")

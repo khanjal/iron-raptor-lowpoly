@@ -9,6 +9,7 @@ The cow is the library's faceted cow, posed with its legs dangling, then thinned
 import importlib
 import random
 import sys
+from itertools import product
 from math import cos, radians, sin
 from pathlib import Path
 
@@ -98,6 +99,18 @@ def _islands(faces):
     return out.values()
 
 
+def _stone(swatch, lo, hi):
+    """The eight faces of a stone filling the box from lo to hi."""
+    mid = (Vector(lo) + Vector(hi)) / 2
+    half = [max((h - l) / 2, 0.0008) for h, l in zip(hi, lo)]
+    axis = [Vector([half[k] if j == k else 0.0 for j in range(3)]) for k in range(3)]
+    out = []
+    for sx, sy, sz in product((1, -1), repeat=3):
+        tri = [mid + axis[0] * sx, mid + axis[1] * sy, mid + axis[2] * sz]
+        out.append((swatch, tri if sx * sy * sz > 0 else tri[::-1]))
+    return out
+
+
 def _plain_bits(faces):
     """Eyes, teats and other bits under TINY across become eight-sided stones of the same size: nobody can see more on a 12 cm cow."""
     out = []
@@ -107,14 +120,7 @@ def _plain_bits(faces):
         if len(ids) <= 12 or max(h - l for h, l in zip(hi, lo)) >= TINY:
             out.extend(faces[i] for i in ids)
             continue
-        mid = (Vector(lo) + Vector(hi)) / 2
-        half = [max((h - l) / 2, 0.0008) for h, l in zip(hi, lo)]
-        axis = [Vector([half[k] if j == k else 0.0 for j in range(3)]) for k in range(3)]
-        for sx in (1, -1):
-            for sy in (1, -1):
-                for sz in (1, -1):
-                    tri = [mid + axis[0] * sx, mid + axis[1] * sy, mid + axis[2] * sz]
-                    out.append((faces[ids[0]][0], tri if sx * sy * sz > 0 else tri[::-1]))
+        out.extend(_stone(faces[ids[0]][0], lo, hi))
     return out
 
 
@@ -219,16 +225,18 @@ def _edge(a):
     return CAP_EDGE - 0.016 * max(0.0, sin(radians(a))) ** 2
 
 
-def _cap(p, rng):
-    """Kitchen foil pressed over the skull: broad creases from the rim to the crown, and a rough folded-up rim all round."""
-    step = 360 / CAP_SIDES
-    angles = [-90 + i * step + rng.uniform(-3, 3) for i in range(CAP_SIDES)]
+def _dome_rows(angles):
+    """The rings of points the creases run through, from the rim up."""
     rows = [[] for _ in range(4)]
     for i, a in enumerate(angles):
         ridge = 0.0095 if i % 2 else 0.0030                        # ridge and valley in turn: a crease each
         low = _edge(a)
         for k, (share, turn) in enumerate(((0.0, 0), (0.42, 3), (0.72, -3), (0.93, 2))):
             rows[k].append(_over_head(a + turn, low + (CAP_TOP - 0.004 - low) * share, ridge * (1.0, 1.1, 0.9, 0.7)[k] + 0.001))
+    return rows
+
+
+def _dome(p, rows):
     crown = Vector((0.002, -0.002, CAP_TOP))
     for i in range(CAP_SIDES):
         j = (i + 1) % CAP_SIDES
@@ -238,8 +246,12 @@ def _cap(p, rng):
             p.poly(color, [low[i], low[j], high[j]], away_from=(0, 0, 0.17))
             p.poly(shade, [low[i], high[j], high[i]], away_from=(0, 0, 0.17))
         p.poly(shade, [rows[-1][i], rows[-1][j], crown], away_from=(0, 0, 0.17))
+
+
+def _rim(p, angles, rng):
+    """The foil folded back up over itself all round; returns the points of its torn lower edge."""
     lows, tops, inner_low, inner_top = [], [], [], []
-    for a in angles:                                               # the rim: foil folded back up over itself
+    for a in angles:
         low, high = _edge(a) - 0.003, _edge(a) + (0.034 if len(tops) % 2 else 0.020) + rng.uniform(-0.004, 0.004)
         out = rng.uniform(0.011, 0.019)
         lows.append(_over_head(a, low + rng.uniform(-0.006, 0.004), out))
@@ -252,12 +264,25 @@ def _cap(p, rng):
         p.poly(FOIL, [lows[i], tops[j], tops[i]], away_from=(0, 0, 0.19))
         p.poly(FOIL_SHADE, [tops[i], tops[j], inner_top[j], inner_top[i]], facing=(0, 0, 1))
         p.poly(FOIL_SHADE, [inner_low[i], inner_low[j], lows[j], lows[i]], facing=(0, 0, -1))
+    return lows
+
+
+def _rim_line(p, angles, lows):
+    """A dark line along the rim's own torn edge: the foil stands off the pale alien metal too."""
     drop = Vector((0, 0, 0.0065))
-    for i in range(CAP_SIDES):      # a dark line along the rim's own torn edge: the foil stands off the pale alien metal too
+    for i in range(CAP_SIDES):
         j = (i + 1) % CAP_SIDES
         foot_i, foot_j = lows[i] - drop, lows[j] - drop
         p.poly(SHADOW, [lows[i], lows[j], foot_j, foot_i], away_from=(0, 0, lows[i].z))
         p.poly(SHADOW, [foot_i, foot_j, _over_head(angles[j], foot_j.z, 0.0008), _over_head(angles[i], foot_i.z, 0.0008)], facing=(0, 0, -1))
+
+
+def _cap(p, rng):
+    """Kitchen foil pressed over the skull: broad creases from the rim to the crown, and a rough folded-up rim all round."""
+    step = 360 / CAP_SIDES
+    angles = [-90 + i * step + rng.uniform(-3, 3) for i in range(CAP_SIDES)]
+    _dome(p, _dome_rows(angles))
+    _rim_line(p, angles, _rim(p, angles, rng))
 
 
 def _rod(p, color, pts, widths):
@@ -323,7 +348,7 @@ def hat(name="SF_TrophyHat_01", antennae=False):
     p = props_lib.Prop(name)
     foot(p)
     _bust(p)
-    _cap(p, random.Random(11))     # NOSONAR: seeded modelling variation, not security
+    _cap(p, random.Random(11))     # seeded, so every build creases the same way
     if antennae:
         _aerials(p)
     else:
