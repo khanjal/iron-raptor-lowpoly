@@ -634,3 +634,12 @@ import catalog_rooms  # noqa: E402
 BUILD.update(catalog_rooms.BUILD_ROOMS)
 for _id, _r in catalog_rooms.ASSETS_ROOMS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Containers and street furniture (tools/catalog_street.py) =====================================================
+import catalog_street  # noqa: E402
+
+BUILD.update(catalog_street.BUILD_STREET)
+PAINTS.update(catalog_street.PAINTS_STREET)
+for _id, _r in catalog_street.ASSETS_STREET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
