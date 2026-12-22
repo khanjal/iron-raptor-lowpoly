@@ -249,6 +249,8 @@ PALETTE = [
     ("clear_cyan",   "4FD6D0"),   # 153 see-through light: veils, wisps
     ("clear_white",  "E4FAF8"),   # 154 see-through light, fading out
     ("clear_violet", "8660C8"),   # 155 the fading side of a phase entity
+    ("clear_tint",   "8FAFC6"),   # 156 see-through blue-grey: a tower's curtain glass
+    ("curtain_dark", "41576B"),   # 157 the dark glass band over each floor of a curtain wall
 ]
 GRID = 16
 SWATCH_PX = 4
@@ -758,7 +760,8 @@ def option_groups(meshes):
 
 def describe(coll):
     """Facts about a built collection, in Blender's axes (x right, y back, z up, front is -y), metres: triangles, the bounding box of the meshes in their exported pose,
-    the moving-part objects (child meshes of the body: their name and origin, which is the pivot), the clips on a rig and the option groups (option_groups).
+    the moving-part objects (child meshes of the body: their name and origin, which is the pivot), the clips on a rig, the option groups (option_groups)
+    and a building's storeys (meshes tagged "storey", bottom first; their moving parts are their children).
     The triangles and the box are of the model as shown first: an option's other choices are left out."""
     rigs = [o for o in coll.all_objects if o.type == "ARMATURE"]
     muted = _mute_clips(rigs)
@@ -774,11 +777,14 @@ def describe(coll):
             clips += [t.name for t in r.animation_data.nla_tracks]
     parts = {}
     for o in meshes:
-        if o.parent is not None and o.parent.type == "MESH" and "option_group" not in o:      # an option's mesh is a choice, not a part
+        if o.parent is not None and o.parent.type == "MESH" and "storey" not in o and "fit" not in o and "option_group" not in o:      # an option's mesh is a choice, not a part
             parts[plain(o.name)] = [round(v, 4) for v in o.location]
     info = {"triangles": tris, "bbox_min": [round(v, 4) for v in lo], "bbox_max": [round(v, 4) for v in hi], "rigged": bool(rigs), "clips": clips, "part_nodes": parts}
     if options:
         info["options"] = options
+    storeys = sorted((o for o in meshes if "storey" in o), key=lambda o: o["storey"])
+    if storeys:
+        info["storeys"] = [{"name": o["storey_name"], "node": plain(o.name)} for o in storeys]
     return info
 
 
