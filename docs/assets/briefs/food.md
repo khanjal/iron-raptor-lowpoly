@@ -75,7 +75,7 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 | `FD_BeerCan_01` | a tall can with a yellow label, a white medallion and an ear of barley. | 603 | 0.068 x 0.154 x 0.068 |
 | `FD_BeerBottle_01` | a brown long-necked bottle with a crimped cap and a white label. | 462 | 0.067 x 0.257 x 0.067 |
 | `FD_WaterBottle_01` | a ribbed clear bottle of water with a blue label and cap. | 474 | 0.071 x 0.232 x 0.071 |
-| `FD_WineBottle_01` | a tall dark bottle with sloped shoulders, a red capsule and a cream label. | 518 | 0.083 x 0.347 x 0.083 |
+| `FD_WineBottle_01` | a tall dark bottle with sloped shoulders, a red capsule and a cream label. | 518 | 0.072 x 0.3 x 0.072 |
 | `FD_WhiskeyBottle_01` | a square-shouldered flask of amber with a black stopper and a big label. | 242 | 0.093 x 0.27 x 0.093 |
 | `FD_CoffeeCan_01` | a fat red tin with a black plastic lid and a steaming cup on the label. | 382 | 0.153 x 0.211 x 0.146 |
 
@@ -84,7 +84,7 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 | Model | Reads at 256 px by | Triangles | Size (m, w x h x d) |
 |---|---|---|---|
 | `FD_Can_Soup_01` | a squat can with a two-colour label and a gold seal. | 376 | 0.082 x 0.104 x 0.082 |
-| `FD_Can_Beans_01` | a can with a pile of beans pictured on the label. | 524 | 0.082 x 0.114 x 0.082 |
+| `FD_Can_Beans_01` | a can with a pile of beans pictured on the label. | 521 | 0.082 x 0.114 x 0.082 |
 | `FD_Jar_Pickles_01` | green bumpy pickles standing in a glass jar under a metal lid. | 550 | 0.102 x 0.191 x 0.097 |
 | `FD_Jar_Jam_01` | a jar of dark jam with a gingham cloth over the lid, tied with string. | 461 | 0.084 x 0.125 x 0.084 |
 | `FD_Ketchup_01` | a waisted red squeeze bottle with a white cap and a tomato on the label. | 306 | 0.07 x 0.205 x 0.07 |
@@ -130,6 +130,6 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 | Model | Reads at 256 px by | Triangles | Size (m, w x h x d) |
 |---|---|---|---|
 | `FD_DogBone_01` | the classic two-knuckled bone. | 176 | 0.173 x 0.032 x 0.062 |
-| `FD_CatFoodTin_01` | a low wide tin with a pink label showing a fish, and a ring pull. | 384 | 0.082 x 0.039 x 0.082 |
+| `FD_CatFoodTin_01` | a low wide tin with a pink label showing a fish, and a ring pull. | 383 | 0.082 x 0.039 x 0.082 |
 | `FD_HayFlake_01` | a square slab pulled off a bale, with loose stalks and two bands of twine. | 348 | 0.4 x 0.124 x 0.21 |
 | `FD_SeedBag_01` | a brown paper feed bag with a sunflower on a green label and seed at its foot. | 270 | 0.16 x 0.2 x 0.073 |

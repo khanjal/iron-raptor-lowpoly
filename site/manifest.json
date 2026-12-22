@@ -14624,7 +14624,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 524,
+   "triangles": 521,
    "size": [
     0.082,
     0.114,
@@ -15917,9 +15917,9 @@
    "interactive": false,
    "triangles": 518,
    "size": [
-    0.083,
-    0.347,
-    0.083
+    0.072,
+    0.3,
+    0.072
    ],
    "glb": "models/FD_WineBottle_01.glb",
    "thumb": "thumbs/FD_WineBottle_01.png",
@@ -15981,7 +15981,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 384,
+   "triangles": 383,
    "size": [
     0.082,
     0.039,

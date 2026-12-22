@@ -49,11 +49,11 @@ def _can(f, label, r, h, lid=STEEL, band=None, seal=None, n=14):
     f.lathe(METAL, [(0, r * 0.92), (0.006, r), (0.009, r * 0.96), (h - 0.009, r * 0.96), (h - 0.006, r), (h, r * 0.96), (h, r * 0.86),
                     (h - 0.005, r * 0.84)], n=n, top=False)
     f.lathe(lid, [(h - 0.006, r * 0.85), (h - 0.005, r * 0.84)], n=n, bottom=False)
-    f.lathe(label, [(h * 0.11, r * 0.985), (h * 0.89, r * 0.985)], n=n, bottom=False, top=False)
+    f.lathe(label, [(h * 0.11, r * 0.968), (h * 0.89, r * 0.968)], n=n, bottom=False, top=False)
     if band:
-        f.lathe(band, [(h * 0.36, r * 0.995), (h * 0.62, r * 0.995)], n=n, bottom=False, top=False)
+        f.lathe(band, [(h * 0.36, r * 0.976), (h * 0.62, r * 0.976)], n=n, bottom=False, top=False)
     if seal:
-        _round_front(f, seal, 0, h * 0.49, r * 0.34, -r * 0.975)
+        _round_front(f, seal, 0, h * 0.49, r * 0.34, -r * 0.955)
     with f.moved(at=(0, -r * 0.18, h - 0.0051)):
         f.lathe(METAL, [(0, r * 0.30), (0.0022, r * 0.30)], n=8)
         f.box(METAL, (0, r * 0.42, 0.0012), (r * 0.18, r * 0.36, 0.0016))
@@ -67,7 +67,7 @@ def can_soup(f):
 def can_beans(f):
     """Reads by: a can with a pile of beans pictured on the label."""
     _can(f, TAN, 0.041, 0.114)
-    f.lathe(LABEL_WHITE, [(0.030, 0.0408), (0.082, 0.0408)], n=14, bottom=False, top=False)
+    f.lathe(LABEL_WHITE, [(0.030, 0.0399), (0.082, 0.0399)], n=14, bottom=False, top=False)
     for x, z in ((-0.016, 0.043), (0.002, 0.041), (0.019, 0.046), (-0.009, 0.056), (0.010, 0.059), (-0.019, 0.069), (0.001, 0.072)):
         _round_front(f, BROWN, x, z, 0.0078, -0.0395, n=8, squash=0.7)
 
@@ -385,7 +385,7 @@ def candy_bar(f):
     f.paint(YELLOW, [(0.018, -0.011), (0.062, -0.011), (0.062, 0.011), (0.018, 0.011)], "top")
     for i in range(4):
         y = -0.015 + 0.010 * i
-        f.two_sided(METAL, [(-0.002, y - 0.005, 0.0228), (-0.013 - 0.004 * (i % 2), y, 0.0262), (-0.002, y + 0.005, 0.0228)])
+        f.two_sided(METAL, [(0.0008, y - 0.005, 0.0222), (-0.013 - 0.004 * (i % 2), y, 0.0262), (0.0008, y + 0.005, 0.0222)])
 
 
 # ===== Pet food and feed =======================================================================================

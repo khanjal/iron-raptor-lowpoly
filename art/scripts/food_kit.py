@@ -91,7 +91,7 @@ class Food:
         """A thin sheet seen from both sides: the back stands a hair behind, so the two are never welded into one face."""
         for i in range(1, len(pts) - 1):
             tri = [V(pts[0]), V(pts[i]), V(pts[i + 1])]
-            behind = (tri[1] - tri[0]).cross(tri[2] - tri[0]).normalized() * -0.0007
+            behind = (tri[1] - tri[0]).cross(tri[2] - tri[0]).normalized() * -0.0006
             self.face(colour, tri)
             self.face(back or colour, [p + behind for p in tri[::-1]])
 
@@ -239,7 +239,7 @@ class Food:
             outline = outline[::-1]
         tree = self.tree()
         marked = []
-        for key, faces in list(self.faces.items()):
+        for key, faces in self.faces.items():
             kept = []
             for face in faces:
                 cut = _cut_face(face, outline, look, tree)
@@ -348,12 +348,12 @@ class Food:
         build(other)
         self.parts.append((role, V(pivot), axis, limit, rest, other))
 
-    def condition(self, build, blotch=-0.2, sag=0.12, mould=4, bruise=2, spore=GREEN_MOULD, seed=1, shape=1.0, planes=False, warp=None):
+    def condition(self, build, blotch=-0.2, sag=0.12, mould=4, bruise=2, spore=GREEN_MOULD, seed=1, shape=1.0, planes=False, warp=None, rigid=False):
         """Draw `build` as the Fresh choice of a Condition group, and again gone off as the Rotten one: shrunken, wrinkled, bent and caved
         in by `shape` (0 where a topping has to go on lying on it), dulled in patches and furred with mould. `planes` keeps the faces whole
-        and `warp(point)` replaces the slumping with a shape of the model's own."""
+        `warp(point)` replaces the slumping with a shape of the model's own and `rigid` moves standing pieces (candles) whole."""
         self.option("Condition", "Fresh", build, default=True)
-        self.option("Condition", "Rotten", _rotten(build, sag, mould, bruise, spore, seed, blotch, shape, warp, planes))
+        self.option("Condition", "Rotten", _rotten(build, sag, mould, bruise, spore, seed, blotch, shape, warp, (planes, rigid)))
 
     def tree(self):
         """What can be lain on: this drawing and, when a choice is built over one, the drawing under it."""
@@ -474,16 +474,17 @@ def _bounds(pts):
     return lo, hi
 
 
-def _rotten(build, sag, mould, bruise, spore, seed, blotch, shape, warp, planes):
+def _rotten(build, sag, mould, bruise, spore, seed, blotch, shape, warp, how):
     def make(q):
         build(q)
-        _wither(q, sag, seed, blotch, shape, warp, planes)
+        _wither(q, sag, seed, blotch, shape, warp, how)
         _grow(q, mould, bruise, spore, seed)
     return make
 
 
-def _wither(q, sag, seed, blotch, shape, warp, planes):
+def _wither(q, sag, seed, blotch, shape, warp, how):
     """Slumps, shrivels and dulls everything drawn that is not a dish."""
+    planes, rigid = how
     food = [p for faces in q.faces.values() for f in faces if id(f) not in q.plain for p in f]
     lo, hi = _bounds(food)
     size = max(hi - lo)
@@ -492,14 +493,39 @@ def _wither(q, sag, seed, blotch, shape, warp, planes):
     loose = [(colour, poly) for colour, polys in q.faces.items() for poly in polys if id(poly) not in q.plain]
     carried = [(colour, part) for colour, poly in loose if id(poly) not in small
                for part in (_crumple(poly, size * 0.2) if shape and not planes else [poly])]
-    follow = _Follow([part for _, part in carried], collapse, lo.z)
-    moves = [(colour, part, collapse) for colour, part in carried] + [(colour, poly, follow) for colour, poly in loose if id(poly) in small]
+    follow = _Follow([part for _, part in carried], collapse, lo.z, planes)
+    little = [(colour, poly) for colour, poly in loose if id(poly) in small]
+    whole = _riders([poly for _, poly in little], follow) if rigid else {}
+    moves = [(colour, part, collapse) for colour, part in carried] + [(colour, poly, whole.get(id(poly), follow)) for colour, poly in little]
     faces = {colour: [poly for poly in polys if id(poly) in q.plain] for colour, polys in q.faces.items()}
     plain = {id(poly) for polys in faces.values() for poly in polys}
     for colour, part, move in moves:
         off = _blotch(sum(part, V()) / len(part), seed, 9.0 / size) > blotch
         faces.setdefault(GONE_OFF.get(colour, colour) if off else colour, []).append([move(p) for p in part])
     q.faces, q.plain = {colour: polys for colour, polys in faces.items() if polys}, plain
+
+
+def _riders(polys, follow):
+    """For the polygons of pieces that stand up (over 8 mm tall, with whatever touches them): {id: a move that shifts the whole piece as
+    its foot moves}."""
+    groups = []
+    for poly in polys:
+        lo, hi = _bounds(poly)
+        members = [poly]
+        for other in [g for g in groups if all(lo[i] <= g[1][i] + 0.001 and g[0][i] <= hi[i] + 0.001 for i in range(3))]:
+            groups.remove(other)
+            lo, hi = _bounds([lo, hi, other[0], other[1]])
+            members += other[2]
+        groups.append((lo, hi, members))
+    out = {}
+    for lo, hi, members in groups:
+        if hi.z - lo.z <= 0.008:
+            continue
+        foot = [p for poly in members for p in poly if p.z < lo.z + 0.002]
+        anchor = sum(foot, V()) / len(foot)
+        shift = follow(anchor) - anchor
+        out.update({id(poly): lambda p, s=shift: p + s for poly in members})
+    return out
 
 
 def _small_pieces(q, limit):
@@ -519,8 +545,8 @@ def _extent(polys):
 class _Follow:
     """Moves a point as the surface nearest to it moves, so what was touching that surface still is."""
 
-    def __init__(self, parts, move, floor):
-        self.floor = floor
+    def __init__(self, parts, move, floor, tilt=False):
+        self.floor, self.tilt = floor, tilt          # `tilt`: what rides turns with the face under it (faces kept whole)
         self.triangles = [(part[0], part[i], part[i + 1]) for part in parts for i in range(1, len(part) - 1)]
         self.move = move
         verts = [p for t in self.triangles for p in t]
@@ -531,7 +557,8 @@ class _Follow:
             return self.move(p)
         point, _, index, _ = self.tree.find_nearest(p)
         a, b, c = self.triangles[index]
-        moved = barycentric_transform(point, a, b, c, *(self.move(v) for v in (a, b, c))) + (p - point)
+        on = p if self.tilt else point
+        moved = barycentric_transform(on, a, b, c, *(self.move(v) for v in (a, b, c))) + (p - on)
         moved.z = max(moved.z, self.floor)
         return moved
 
@@ -743,6 +770,7 @@ def finish_options(prop, coll):
         old = bpy.data.objects.get(common.name_prefix() + node)
         if old is not None:                                  # the last model's: already exported, so only its name is wanted
             old.name = node + "__old"
+            old.data.name = node + "__old"               # or the new mesh is numbered in the GLB
         meshes = []
         for colour, bm in parts.items():
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)

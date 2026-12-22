@@ -42,9 +42,9 @@ def _lay(f, rng, at, turn, floor, cap, limp=False):
         f.tube(FRY, ends, [FRY_R, FRY_R], n=4)
         return
     mid = (ends[0] + ends[1]) / 2
-    bend = V((-dy, dx, 0)).normalized() * rng.uniform(-0.007, 0.007)
-    path = [mid + (ends[0] - mid) * 0.86, mid + bend + V((0, 0, -0.0012)), mid + (ends[1] - mid) * rng.uniform(0.66, 0.86)]
-    f.tube(rng.choice(SPOILT_FRY), path, [FRY_R * 0.68, FRY_R * 0.9, FRY_R * 0.5], n=4)
+    spoil = Random(round(x * 1e5) * 7919 + round(y * 1e5))      # its own dice: the layout is the fresh one's, so a topping still lies on it
+    bend = V((-dy, dx, 0)).normalized() * spoil.choice((-1, 1)) * spoil.uniform(0.004, 0.008)
+    f.tube(spoil.choice(SPOILT_FRY), [ends[0], mid + bend, ends[1]], [FRY_R * 0.72, FRY_R, FRY_R * 0.64], n=4)
 
 
 def _scatter(f, rng, pile, count, layer, floor, limp=False):

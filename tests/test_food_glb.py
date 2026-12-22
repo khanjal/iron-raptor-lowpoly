@@ -166,44 +166,78 @@ def spans(island):
     return [(tri, (tuple(map(min, *tri)), tuple(map(max, *tri)))) for _, tri, _ in island]
 
 
-def corner_near(island, box_of_other, near):
-    """Whether a corner of `island` is within TOUCH of the other."""
+def corner_contacts(island, box_of_other, near):
+    """The corners of `island` within TOUCH of the other."""
     corners = {p for _, tri, _ in island for p in tri}
     reach = (p for p in corners if meet((p, p), box_of_other, TOUCH))
-    return any(meet((p, p), b, TOUCH) and point_distance(p, tri) <= TOUCH for p in reach for tri, b in near)
+    return {key(p) for p in reach if any(meet((p, p), b, TOUCH) and point_distance(p, tri) <= TOUCH for tri, b in near)}
 
 
-def edge_through(island, box_of_other, near):
-    """Whether an edge of `island` passes through the other."""
+def crossing(u, v, tri):
+    """Where the segment u-v goes through the plane of a triangle it pierces."""
+    a, b, c = tri
+    n = cross(sub(b, a), sub(c, a))
+    du, dv = dot(sub(u, a), n), dot(sub(v, a), n)
+    return tuple(u[i] + (v[i] - u[i]) * du / (du - dv) for i in range(3))
+
+
+def edge_contacts(island, box_of_other, near):
+    """Where edges of `island` pass through the other."""
     edges = (edge for _, (p, q, r), _ in island for edge in ((p, q), (q, r), (r, p)))
     spanned = ((u, v, (tuple(map(min, u, v)), tuple(map(max, u, v)))) for u, v in edges)
-    return any(meet(span, b, 0) and pierces(u, v, tri) for u, v, span in spanned if meet(span, box_of_other, 0) for tri, b in near)
+    return {key(crossing(u, v, tri)) for u, v, span in spanned if meet(span, box_of_other, 0)
+            for tri, b in near if meet(span, b, 0) and pierces(u, v, tri)}
 
 
-def touches(one, other, one_box, other_box, near_one, near_other):
-    """Whether any corner of either island is within TOUCH of the other, or an edge passes through it."""
-    pairs = ((one, other_box, near_other), (other, one_box, near_one))
-    return any(corner_near(*pair) or edge_through(*pair) for pair in pairs)
+def enough(points, size):
+    """Whether contact at `points` holds a piece up: one touching point only does for a mark under 12 mm, two only well apart (a hinge line)."""
+    if len(points) > 2 or (points and size < 0.012):
+        return True
+    return any(sum(x * x for x in sub(a, b)) > 0.003 ** 2 for a, b in itertools.combinations(points, 2))
 
 
-def hanging(i, parts, boxes, near, seen):
-    """Whether island i is held by nothing: no glass round it and no other island touching it."""
-    def joined(j):                                                 # the same two pieces recur in every choice: ask once
-        pair = (frozenset(t[1] for t in parts[i]), frozenset(t[1] for t in parts[j]))
+def meeting(one, other, one_box, other_box, near_one, near_other):
+    """The places where two islands meet."""
+    points = corner_contacts(one, other_box, near_other) | corner_contacts(other, one_box, near_one)
+    return points | edge_contacts(one, other_box, near_other) | edge_contacts(other, one_box, near_one)
+
+
+def grounded(parts, boxes):
+    """The islands that need nothing under them: on the floor, glass, or shut inside glass."""
+    glass = [j for j in range(len(parts)) if parts[j][0][2]]
+    low = {i for i in range(len(parts)) if boxes[i][0][1] <= TOUCH or i in glass}
+    return low | {i for i in range(len(parts)) if any(j != i and part_box_inside(boxes[i], boxes[j]) for j in glass)}
+
+
+def held_pieces(parts, boxes, near, seen):
+    """The islands that stand on the floor, or are glass, or are inside glass, and everything resting on those in turn: a piece is held once it
+    meets what is already held in enough places."""
+    def contacts(i, j):                                            # the same two pieces recur in every choice: ask once
+        pair = frozenset((frozenset(t[1] for t in parts[i]), frozenset(t[1] for t in parts[j])))
         if pair not in seen:
-            seen[pair] = touches(parts[i], parts[j], boxes[i], boxes[j], near[i], near[j])
+            seen[pair] = meeting(parts[i], parts[j], boxes[i], boxes[j], near[i], near[j])
         return seen[pair]
 
-    others = [j for j in range(len(parts)) if j != i]
-    if any(parts[j][0][2] and part_box_inside(boxes[i], boxes[j]) for j in others):          # what a glass holds
-        return False
-    return not any(meet(boxes[i], boxes[j], TOUCH) and joined(j) for j in others)
+    held = grounded(parts, boxes)
+    size = [max(sub(box_of[1], box_of[0])) for box_of in boxes]
+    points = [set() for _ in parts]
+    frontier = list(held)
+    while frontier:
+        j = frontier.pop()
+        for i in range(len(parts)):
+            if i not in held and meet(boxes[i], boxes[j], TOUCH):
+                points[i] |= contacts(i, j)
+                if enough(points[i], size[i]):
+                    held.add(i)
+                    frontier.append(i)
+    return held
 
 
 def faults(triangles, seen):
     parts = islands(triangles)
     boxes = [box(part) for part in parts]
     near = [spans(part) for part in parts]
+    held = held_pieces(parts, boxes, near, seen)
     out = []
     for i, part in enumerate(parts):
         low = boxes[i][0]
@@ -211,8 +245,8 @@ def faults(triangles, seen):
             out.append(f"{-low[1] * 1000:.1f} mm below the floor")
         if inside_out(part):
             out.append(f"a shell of {len(part)} triangles is inside out")
-        if low[1] > TOUCH and len(parts) > 1 and hanging(i, parts, boxes, near, seen):      # loose pieces may rest on the floor
-            out.append(f"a piece of {len(part)} triangles {low[1] * 1000:.0f} mm up touches nothing")
+        if i not in held:
+            out.append(f"a piece of {len(part)} triangles {low[1] * 1000:.0f} mm up rests on nothing")
     return out
 
 
@@ -264,7 +298,7 @@ class FoodStaysWhereItIsPut(unittest.TestCase):
             low = min(point[1] for _, triangle, _ in triangles for point in triangle)
             if low < -0.001:
                 below.append(f"{entry['id']}: {low * 1000:.1f} mm")
-        self.assertEqual([], below)
+        self.assertEqual(below, [])
 
     def test_no_fry_pokes_through_the_carton(self):
         entry = next(entry for entry in food_entries() if entry["id"] == "FD_Fries_01")
@@ -272,7 +306,7 @@ class FoodStaysWhereItIsPut(unittest.TestCase):
         fresh = [point for tag, triangle, _ in triangles if tag == ("Condition", "Fresh") for point in triangle]
         # the carton (the body) is 8.6 cm wide at its mouth and narrower below; a standing fry stays inside that taper
         half = lambda height: 0.030 + 0.013 * height / 0.062
-        self.assertEqual([], [p for p in fresh if p[1] < 0.062 and abs(p[0]) > half(p[1])])
+        self.assertEqual([p for p in fresh if p[1] < 0.062 and abs(p[0]) > half(p[1])], [])
 
 
 def needles(triangles):
@@ -292,6 +326,72 @@ class FoodGoneOff(unittest.TestCase):
         for entry in entries:                    # fans of needle-thin triangles read as torn paper
             rotten = [tri for tag, tri, _ in load(entry) if tag == ("Condition", "Rotten")]
             self.assertLess(needles(rotten), 20, entry["id"])
+
+
+def corners(triangles):
+    return {p for tri in triangles for p in tri}
+
+
+def gap(points, triangles):
+    """The median distance from `points` to the nearest of `triangles`."""
+    spanned = [(tri, (tuple(map(min, *tri)), tuple(map(max, *tri)))) for tri in triangles]
+
+    def nearest(p):
+        near = [point_distance(p, tri) for tri, b in spanned if meet((p, p), b, 0.012)]
+        return min(near, default=0.012)
+
+    found = sorted(nearest(p) for p in points)
+    return found[len(found) // 2]
+
+
+def condition_of(triangles, choice):
+    return [tri for tag, tri, _ in triangles if tag == ("Condition", choice)]
+
+
+class FoodOnTheTurn(unittest.TestCase):
+    def test_every_topping_lies_on_the_rotten_food_too(self):
+        hovering = []
+        for entry in food_entries():
+            triangles = load(entry)
+            body = [tri for tag, tri, _ in triangles if tag is None]
+            toppings = {tag for tag, _, _ in triangles if tag and tag[0] == "Topping" and tag[1] != "Plain"}
+            if not condition_of(triangles, "Rotten"):
+                continue
+            for tag in sorted(toppings):
+                points = corners([tri for t, tri, _ in triangles if t == tag])
+                fresh, rotten = (gap(points, body + condition_of(triangles, c)) for c in ("Fresh", "Rotten"))
+                if rotten > fresh + 0.0015:
+                    hovering.append(f"{entry['id']} {tag[1]}: {rotten * 1000:.1f} mm, {fresh * 1000:.1f} fresh")
+        self.assertEqual(hovering, [])
+
+    def test_rotten_changes_shape_not_only_colour(self):
+        def places(triangles):
+            return {tuple(round(v * 2000) for v in p) for p in corners(triangles)}
+
+        for entry in food_entries():
+            triangles = load(entry)
+            fresh, rotten = (places(condition_of(triangles, c)) for c in ("Fresh", "Rotten"))
+            if rotten:
+                self.assertLess(len(rotten & fresh), 0.8 * len(rotten), entry["id"])
+
+    def test_plates_tins_and_stands_do_not_rot(self):
+        dishes = ("FD_Pie_01", "FD_Cake_01", "FD_Steak_01", "FD_Sausages_01", "FD_TurkeyRoast_01", "FD_TVDinner_01")
+        entries = [e for e in food_entries() if e["id"] in dishes]
+        self.assertEqual(len(entries), len(dishes))
+        for entry in entries:
+            triangles = load(entry)
+            fresh, rotten = (condition_of(triangles, c) for c in ("Fresh", "Rotten"))
+            floor = {key(p) for p in corners(fresh) if p[1] < 0.0005}
+            self.assertEqual(floor - {key(p) for p in corners(rotten)}, set(), entry["id"])
+
+
+class FoodNames(unittest.TestCase):
+    def test_no_mesh_is_numbered(self):
+        numbered = []
+        for entry in food_entries():
+            doc, _ = read_glb(MODELS / f"{entry['id']}.glb")
+            numbered += [f"{entry['id']} {m['name']}" for m in doc["meshes"] + doc["nodes"] if m.get("name", "")[-4:-3] == "."]
+        self.assertEqual(numbered, [])
 
 
 class FoodPartLists(unittest.TestCase):

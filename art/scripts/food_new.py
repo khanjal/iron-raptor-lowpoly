@@ -205,11 +205,13 @@ def cereal_bag(f):
     f.decal(BOWL, [(-0.042, 0.040), (0.042, 0.040), (0.042, 0.100), (-0.042, 0.100)])
     for colour, r in ((CRUST, 0.018), (PAPER, 0.007)):
         f.decal(colour, [(r * math.cos(TAU * k / 8), 0.070 + r * math.sin(TAU * k / 8)) for k in range(8)])
-    f.box(CRUST, (0, 0, 0.142), (0.106, 0.052, 0.012))       # the cereal filling it, which the top rings lie on
+    f.box(CRUST, (0, 0, 0.142), (0.110, 0.057, 0.012))       # the cereal filling it, which the top rings lie on
     rng = Random(14)
     for i in range(12):
-        x, y = -0.040 + 0.016 * (i % 6), rng.uniform(-0.018, 0.018)
-        _oh(f, (x, y, 0.1508 + 0.0066 * (i // 6)), rng.uniform(-40, 40), rng.uniform(0, 60), r=0.0100)
+        low, col = i // 6, i % 6
+        x, y = -0.040 + 0.016 * col + 0.004 * low, rng.uniform(-0.003, 0.003) + (0.010 if col % 2 else -0.010) * (1 - low * 0.3)
+        turn, tilt = rng.uniform(0, 60), rng.uniform(-7, 7)
+        f.rest(lambda q, x=x, y=y, tilt=tilt, turn=turn: _oh(q, (x, y, 0), tilt, turn, r=0.0100), floor=0.1470 + 0.0048 * low)
     for x, y in ((0.066, -0.040), (0.084, -0.028), (0.052, -0.054), (0.090, -0.052)):
         f.rest(lambda q, x=x, y=y: _oh(q, (x, y, 0), 0, x * 900, r=0.0100))
 
@@ -267,13 +269,17 @@ def _moon_face(f, shells, r, y, flip, colours):
         f.face(colours[2], tri[::-1] if flip else tri)
 
 
-def _apple_cut(f):
+def _apple_half(f):
     _half(f, (-0.030, 0, 0.030), 0.040, 0.030, RED, RED, CREAM, roll=24)
     with f.moved(at=(-0.030, 0, 0.030), roll=24):
         f.disc(DOUGH, (0, 0, 0), (0, 0, 1), 0.015, n=8, lift=0.0008)
         for x in (-0.006, 0.006):
             f.disc(BARK, (x, 0, 0), (0, 0, 1), 0.0042, n=5, lift=0.0016)
         f.tube(BARK, [(0, 0.030, 0.001), (0.001, 0.042, 0.006), (0.006, 0.047, 0.014)], [0.0018, 0.0018, 0.0022], n=4)
+
+
+def _apple_cut(f):
+    f.rest(_apple_half)
     f.rest(lambda q: _half_moon(q, (0.042, -0.012, 0.0), 0.030, RED, CREAM, CREAM, -32))
 
 
@@ -311,7 +317,7 @@ def _two_slices(f):
 
 def watermelon_slice(f):
     """Reads by: a red triangle with black seeds standing on its green rind, another lying by it."""
-    f.condition(_two_slices, blotch=-2.0, sag=0.16, mould=4, spore=WHITE_MOULD, seed=481, planes=True)
+    f.condition(_two_slices, blotch=-2.0, sag=0.16, mould=4, spore=WHITE_MOULD, seed=487, planes=True)
 
 
 # ===== Peppers =================================================================================================
@@ -383,7 +389,7 @@ def _fold_ring(x, hy, high):
     return right + [V((x, 0.0, high))] + [V((x, -p.y, p.z)) for p in right[::-1]]
 
 
-def _cut_end(f, x, ring, side):
+def _cut_end(f, ring, side):
     """A cut end: the layers of dough seen edge on, pale, with a darker line at each fold."""
     count = len(FOLD)
     top, mirror = ring[count], ring[count + 1:][::-1]
@@ -412,8 +418,8 @@ def _choc(f):
         return DOUGH if side < len(grooves) and grooves[side] else CRUST
 
     f.loft(paint, rings, bottom=False, top=False)
-    _cut_end(f, -half, rings[0], -1)
-    _cut_end(f, half, rings[-1], 1)
+    _cut_end(f, rings[0], -1)
+    _cut_end(f, rings[-1], 1)
     for x in (-0.024, 0.0, 0.024):                              # fine cuts across the glossy top
         f.paint(SEAM, [(x - 0.0007, -0.022), (x + 0.0007, -0.022), (x + 0.0025, 0.022), (x + 0.0011, 0.022)], "top")
     f.paint(SEAM, [(-0.046, -0.001), (0.046, -0.001), (0.046, 0.003), (-0.046, 0.003)], "bottom")
@@ -473,7 +479,8 @@ def _limp_fries(f):
         out = 1.0 if x >= 0 else -1.0
         top = rng.uniform(0.084, 0.102)
         droop = rng.uniform(0.010, 0.030)
-        path = [(x, y, 0.0018), (x * 1.3, y * 1.3, 0.070), (x * 1.5 + out * droop * 0.5, y * 1.4, top),
+        x, y = x + rng.uniform(-0.0009, 0.0009), y + rng.uniform(-0.0012, 0.0012)
+        path = [(x, y, 0.0018 + 0.00016 * i), (x * 1.3, y * 1.3, 0.070), (x * 1.5 + out * droop * 0.5, y * 1.4, top),
                 (x * 1.5 + out * droop, y * 1.6, top - rng.uniform(0.006, 0.020))]
         f.tube(SPOILT_FRY[(i * 3) % len(SPOILT_FRY)], path, [0.0034, 0.0042, 0.0034, 0.0020], n=4)
     f.clumps(WHITE_MOULD[0], 4, 0.0048, 534, balls=6)

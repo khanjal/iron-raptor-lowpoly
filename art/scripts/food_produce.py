@@ -32,7 +32,8 @@ def _blushed(colour, blush, bands, columns, n):
     """A lathe paint: a ragged patch of `blush` on one cheek."""
     def pick(band, k):
         near = min(abs(k - columns), n - abs(k - columns))
-        return blush if band in bands and near <= (2 if band == bands[len(bands) // 2] else 1) else colour
+        reach = 2 if band == bands[len(bands) // 2] else 1
+        return blush if band in bands and near <= reach else colour
     return pick
 
 
@@ -568,7 +569,7 @@ def _cut_melon(f):
         t = TAU * k / 8 + 0.3
         radial = V((0, math.cos(t), math.sin(t)))
         at = mid + V((-0.0036, b * 0.45 * math.cos(t), c * 0.45 * math.sin(t)))
-        _seed(f, at, -radial, radial.cross(V((1, 0, 0))), V((-1, 0, 0)))
+        _seed(f, f.snap(at), -radial, radial.cross(V((1, 0, 0))), V((-1, 0, 0)))
     f.tube(BARK, [(a - 0.006, centre_y, c), (a + 0.012, centre_y, c + 0.004), (a + 0.018, centre_y - 0.010, c + 0.016)], [0.006, 0.0045, 0.0035], n=5)
 
 

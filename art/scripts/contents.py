@@ -102,7 +102,7 @@ FOODS = {
         ("BeerCan", food_packaged.beer_can, (0.068, 0.068, 0.154)),
         ("BeerBottle", food_packaged.beer_bottle, (0.067, 0.067, 0.257)),
         ("WaterBottle", food_packaged.water_bottle, (0.071, 0.071, 0.232)),
-        ("WineBottle", food_packaged.wine_bottle, (0.083, 0.083, 0.347)),
+        ("WineBottle", food_packaged.wine_bottle, (0.0718, 0.0718, 0.300)),
         ("WhiskeyBottle", food_packaged.whiskey_bottle, (0.093, 0.093, 0.27)),
         ("CoffeeCan", food_packaged.coffee_can, (0.153, 0.146, 0.211)),
     ),

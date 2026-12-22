@@ -185,31 +185,47 @@ def _chili(f):
 SHRIVELLED = "mould"                                          # the sausage's dull grey-green skin
 
 
+def _sagged(x, s, y, z, slump):
+    """A point of the gone-off bun's section: its outer wall pushed out by `bulge`, its end drooped by `droop`."""
+    bulge, droop = slump
+    low = 0.0 < z < 0.030 and abs(y) > 0.015                               # the outer walls
+    wide = y * s * (bulge if low else 1.0)
+    high = 0.017 + (z - 0.017) * s + _lift(x)
+    up = high * (droop if z > 0 else 0.0) * (1.25 - 0.25 * bulge if low else 1.0)
+    return V((x, wide, max(up, 1.2 * _lift(x) + (0.004 if droop < 1.0 else 0.0))))     # the ends curl up off the floor
+
+
 def _split_bun(f):
-    """The bun gone off: split open down the middle of its floor, its lips slumped and uneven, the crust in dark patches."""
-    section = [(-0.008, 0), (0.008, 0), (0.0175, 0.008), (0.024, 0.020), (0.0232, 0.030), (0.0170, 0.0325), (0.0050, 0.0140),
-               (-0.0050, 0.0140), (-0.0170, 0.0335), (-0.0228, 0.0320), (-0.0245, 0.021), (-0.0175, 0.008)]
+    """The bun gone off: its lips still where they were, its walls sagged out in lumps below them, its ends drooped, the crust blotched."""
+    section = [(-0.008, 0), (0.008, 0), (0.0175, 0.010), (0.022, 0.026), (0.0205, 0.034), (0.0145, 0.0345), (0.0045, 0.0145),
+               (-0.0045, 0.0145), (-0.0145, 0.0345), (-0.0205, 0.034), (-0.022, 0.026), (-0.0175, 0.010)]
     rings = []
-    for i, (x, s) in enumerate(((-0.066, 0.50), (-0.058, 0.90), (-0.040, 0.86), (-0.020, 1.04), (0.0, 0.80), (0.022, 1.02), (0.040, 0.84),
-                                (0.058, 0.88), (0.066, 0.50))):
-        sag = (0.80, 1.0, 0.72, 0.95, 0.66, 0.92, 0.75, 0.96, 0.80)[i]
-        rings.append([V((x + 0.004 * (z > 0.02) * (i % 3 - 1), y * s * (1.0 + 0.12 * (1 - sag)) + 0.006 * (x / 0.066) ** 2,
-                         z * (0.5 + 0.5 * sag if y > 0 else 1.3 - sag * 0.4) * (0.75 + 0.25 * s) + 0.6 * _lift(x))) for y, z in section])
-    skin = ("tan", "tan", "fabric_brown", "tan", "dirt", "tan", "fabric_brown", "tan")
-    f.loft(lambda i, k: "rust" if k in (5, 7) else skin[(i + k // 3) % 8], rings)
+    for i, (x, s) in enumerate(((-0.069, 0.55), (-0.062, 0.86), (-0.045, 1), (-0.022, 1.02), (0, 1.02), (0.022, 1.02), (0.045, 1), (0.062, 0.86),
+                                (0.069, 0.55))):
+        bulge = (1.10, 1.34, 1.12, 1.42, 1.16, 1.30, 1.10, 1.36, 1.05)[i]
+        droop = 0.55 if i in (0, 8) else 1.0
+        rings.append([_sagged(x, s, y, z, (bulge, droop)) for y, z in section])
+    f.loft(_stale_bun_skin, rings)
+
+
+def _stale_bun_skin(i, k):
+    """Small dark blotches scattered over a dried crust; the crumb in the opening turned brown."""
+    if k in (5, 7):
+        return "rust"
+    return "fabric_brown" if (i * 3 + k * 5) % 9 == 0 else "tan"
 
 
 def _rotten_frank(f):
-    """Reads by: a split, slumped bun and a shrivelled grey-green sausage, its ends curled, dried mustard and flat mould."""
+    """Reads by: a sagging bun and a shrivelled grey-green sausage, pinched in places, its ends curled, under flat mould."""
     _split_bun(f)
     xs = (-0.078, -0.072, -0.058, -0.044, -0.030, -0.014, 0.0, 0.016, 0.030, 0.045, 0.058, 0.070, 0.076)
-    radii = (0.0030, 0.0058, 0.0098, 0.0082, 0.0102, 0.0084, 0.0100, 0.0082, 0.0103, 0.0085, 0.0096, 0.0056, 0.0028)
+    radii = (0.0030, 0.0058, 0.0104, 0.0090, 0.0105, 0.0091, 0.0105, 0.0090, 0.0105, 0.0092, 0.0103, 0.0056, 0.0028)
     path = []
-    for x in xs:
-        bent = max(abs(x) - 0.056, 0.0)
-        path.append((x, bent * (0.55 if x > 0 else -0.35), SAUSAGE_Z + _lift(x) + bent * (0.45 if x > 0 else -0.15)))
+    for x, r in zip(xs, radii):
+        bent = max(abs(x) - 0.062, 0.0)
+        shrunk = 0.0105 - r if abs(x) < 0.062 else 0.0                     # thinner from underneath: the top stays where the toppings lie
+        path.append((x, bent * (1.1 if x > 0 else -0.8), SAUSAGE_Z + _lift(x) + shrunk - bent * (0.9 if x < 0 else -0.5)))
     f.tube(lambda i, k: "rust_dark" if (i * 3 + k) % 11 == 0 else SHRIVELLED, path, radii, n=8)
-    _zigzag(f, "rust", 0.0031)
     f.clumps(WHITE_MOULD[1], 2, 0.0040, 24, balls=3)
     _grow(f, 5, 2, WHITE_MOULD, 21)
 
@@ -240,7 +256,7 @@ def _slumped_ring(p):
     """A donut gone off: the crown the toppings lie on stays put, and under it one side sags out like a puddle while the other caves in."""
     weight = min(max((0.0408 - p.z) / 0.011, 0.0), 1.0)
     radius = math.hypot(p.x, p.y)
-    if weight == 0.0 or radius < 1e-6:
+    if weight <= 0.0 or radius < 1e-6:
         return p
     a = math.atan2(p.y, p.x)
     lop = math.cos(a + 0.6)
@@ -422,7 +438,8 @@ def _strip(f, axis, offset, z, w=0.0085):
 
 
 def _pie(f):
-    f.lathe(METAL, [(0, 0.088), (0.032, 0.109), (0.034, 0.120), (0.037, 0.120)], n=20)
+    with f.dish():
+        f.lathe(METAL, [(0, 0.088), (0.032, 0.109), (0.034, 0.120), (0.037, 0.120)], n=20)
     n = 36
     rim = [_flute(n, 0.110, 0.035, 0, 0), _flute(n, 0.114, 0.046, 0.0045, 0), _flute(n, 0.106, 0.057, 0.004, 0.0035),
            _flute(n, 0.095, 0.051, 0, 0), _flute(n, 0.093, 0.042, 0, 0)]
@@ -458,7 +475,8 @@ def _candle(f, at):
 
 
 def _cake(f):
-    f.lathe(METAL, [(0, 0.075), (0.010, 0.060), (0.018, 0.026), (0.036, 0.022), (0.044, 0.070), (0.048, 0.150), (0.058, 0.160)])
+    with f.dish():
+        f.lathe(METAL, [(0, 0.075), (0.010, 0.060), (0.018, 0.026), (0.036, 0.022), (0.044, 0.070), (0.048, 0.150), (0.058, 0.160)])
     f.lathe(WHITE, [(0.057, 0.120), (0.128, 0.120)], n=16)
     _drips(f, PINK, 0.120, 0.126, [0.012, 0.040, 0.012, 0.018, 0.012, 0.030, 0.010, 0.014, 0.046, 0.012, 0.020, 0.012, 0.034, 0.012])
     f.lathe(PINK, [(0.130, 0.078), (0.188, 0.078)], bottom=False, top=False)
@@ -475,7 +493,7 @@ def _cake(f):
 
 def cake(f):
     """Reads by: two tiers with dripping icing on a stand, lit candles and a cherry."""
-    f.condition(_cake, sag=0.14, mould=5, seed=61)
+    f.condition(_cake, sag=0.14, mould=5, seed=61, rigid=True)
 
 
 # ===== Roast turkey ============================================================================================
@@ -735,6 +753,12 @@ def _stale_length(f, ys, centre, wrinkle, jag_at):
 
 def _stale_baguette(f):
     """The loaf gone stale: sagged into a crooked bend, its ends lifting, one end snapped and hanging off at an angle."""
+    fresh = Food()
+    _browned_baguette(fresh)
+    f.rest(_stale_loaf, floor=min(p.z for p in fresh.points()))                  # where the fresh loaf stands is the floor
+
+
+def _stale_loaf(f):
     def bend(p):
         along = p.y / 0.35
         return V((p.x + 0.050 * along * along - 0.020, p.y, p.z + 0.030 + 0.034 * max(-along, 0.0) ** 2))
@@ -842,7 +866,7 @@ def _steak(f):
                    ((0.004, -0.016), (0.034, -0.010), (0.032, -0.006)), ((0.030, 0.010), (0.050, -0.004), (0.050, 0.000)),
                    ((-0.040, -0.022), (-0.014, -0.030), (-0.016, -0.025))):
         f.paint(CREAM, list(streak), "top")                   # marbling is in the meat, not on it
-    _sprig(f, (0.030, -0.018, 0.0232), 30)
+    _sprig(f, (0.030, -0.018, 0.0222), 30)
 
 
 def steak(f):
@@ -854,7 +878,7 @@ def _sausages(f):
     _plate(f, WHITE, 0.100, 0.050, n=20)
     for i, y in enumerate((-0.024, 0.001, 0.026)):
         xs = [-0.070, -0.062, -0.035, 0, 0.035, 0.062, 0.070]
-        path = [(x, y + 1.6 * x * x - 0.004, 0.0185 + 0.0004 * i) for x in xs]
+        path = [(x, y + 1.6 * x * x - 0.004, 0.0170 + 0.0002 * i) for x in xs]
         f.tube(RUST, path, [0.004, 0.0100, 0.0125, 0.0125, 0.0125, 0.0100, 0.004], n=8)
         for x in (-0.028, 0.0, 0.028):                        # sear marks: browned skin, flush
             at = y + 1.6 * x * x - 0.004
