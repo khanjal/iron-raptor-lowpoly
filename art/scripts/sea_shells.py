@@ -51,6 +51,9 @@ SCALLOP_R, SCALLOP_DOME, THICK = .050, .0175, .0015
 HINGE_Y = .024
 RIB_WAVE = (0.0, 1.0, 1.0)                          # furrow, the two shoulders of the rounded rib
 SAMPLES_ACROSS = 3 * RIBS + 1
+EAR_ROWS = 2                                        # rows of the fan's side edge that the ears take up
+HINGE_BACK = .001
+EAR_HINGE = ((.0110, .0010), (.0210, -.0016))       # half width and height of the ridge and of the ear's tip
 TIP_UP = 15.0                                       # degrees the hinge stands above the front edge
 
 
@@ -70,12 +73,32 @@ def _scallop_grid(inner):
 
 
 def _rows_apart(outer, inner):
-    """The edges of the valve: down both sides of the fan, along the hinge and round the rim."""
+    """The edges of the valve: down both sides of the fan beyond the ears and round the front rim. The hinge end is closed by the ears."""
     faces = []
-    for r in range(len(RADII) - 1):
+    for r in range(EAR_ROWS, len(RADII) - 1):
         faces += [(ROSE, [outer[r][i], outer[r + 1][i], inner[r + 1][i], inner[r][i]]) for i in (0, SAMPLES_ACROSS - 1)]
-    for row in (0, len(RADII) - 1):
-        faces += [(PALE, [outer[row][i], outer[row][i + 1], inner[row][i + 1], inner[row][i]]) for i in range(SAMPLES_ACROSS - 1)]
+    return faces + [(PALE, [outer[-1][i], outer[-1][i + 1], inner[-1][i + 1], inner[-1][i]]) for i in range(SAMPLES_ACROSS - 1)]
+
+
+def _ears(outer, inner):
+    """The hinge end as part of the valve's own skin: a straight hinge line half the shell's width, and an ear each side of the umbo folded
+    into two low ridges."""
+    z = outer[0][0].z
+    mid = V((0, HINGE_Y + HINGE_BACK, z + .0004))
+    low = V((0, 0, THICK))
+    faces = []
+    for skin, hinge, colour in ((outer, mid, ROSE), (inner, mid - low, WHITE)):
+        faces += [(colour, [hinge, skin[0][i], skin[0][i + 1]]) for i in range(SAMPLES_ACROSS - 1)]
+    for side, i in ((-1, 0), (1, SAMPLES_ACROSS - 1)):
+        ridge, tip = (V((side * x, HINGE_Y + HINGE_BACK, z + h)) for x, h in EAR_HINGE)
+        edge = []
+        for skin, drop, colours in ((outer, V((0, 0, 0)), (ROSE, ROSE, PALE, ROSE)), (inner, low, (WHITE,) * 4)):
+            e0, e1, e2 = (skin[r][i] for r in range(EAR_ROWS + 1))
+            hinge, fold, end = mid - drop, ridge - drop, tip - drop
+            tris = ((hinge, e0, fold), (fold, e0, e1), (fold, e1, end), (end, e1, e2))
+            faces += [(colours[n], list(t)) for n, t in enumerate(tris)]
+            edge.append((e2, end, fold, hinge))
+        faces += [(PALE, [a, b, d, c]) for a, b, c, d in zip(edge[0], edge[0][1:], edge[1], edge[1][1:])]
     return faces
 
 
@@ -85,21 +108,7 @@ def _scallop_faces():
     for r in range(len(RADII) - 1):
         faces += [(BANDS[r], _quad(outer[r], outer[r + 1], i + 1, i)) for i in range(SAMPLES_ACROSS - 1)]
         faces += [(WHITE, _quad(inner[r], inner[r + 1], i + 1, i)) for i in range(SAMPLES_ACROSS - 1)]
-    return faces + _rows_apart(outer, inner)
-
-
-def _ears():
-    """The two straight-edged ears beside the hinge as one plate, sunk in the valve."""
-    z = _scallop_point(SAMPLES_ACROSS // 2, 0, False).z
-    half = ((.0235, .0026, -.0042), (.0200, -.0125, -.0042))
-    rows = [(x, y, h) for x, y, h in half] + [(0, -.0100, .0012)] + [(-x, y, h) for x, y, h in half[::-1]] + [(0, .0030, -.0008)]
-    pts = [V((x, HINGE_Y + y, z + h)) for x, y, h in rows]
-    low = [p - V((0, 0, .0016)) for p in pts]
-    # each face in two mirrored halves, split along the middle: the plate is not flat
-    halves = ((5, 0, 1, 2), (5, 4, 3, 2))
-    faces = [(ROSE, [ring[j] for j in half]) for ring in (pts, low) for half in halves]
-    faces += [(PALE, [pts[j], pts[(j + 1) % 6], low[(j + 1) % 6], low[j]]) for j in range(6)]
-    return faces
+    return faces + _rows_apart(outer, inner) + _ears(outer, inner)
 
 
 def _tipped(faces, degrees):
@@ -110,7 +119,6 @@ def _tipped(faces, degrees):
 def scallop(ident):
     sea = S.Sea(ident, .08)
     sea.add(S.make_shell(S.BODY, _tipped(_scallop_faces(), TIP_UP)))
-    sea.add(S.make_shell("ears", _tipped(_ears(), TIP_UP), S.FIN, S.BODY))
     return sea
 
 
