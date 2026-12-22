@@ -1,0 +1,30 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_PropaneCage_01",
+ "space": "blender",
+ "parts": {
+  "DoorLeft": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.712,
+    -0.41,
+    0.85
+   ],
+   "limit": -105,
+   "rest": 0.0
+  },
+  "DoorRight": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.712,
+    -0.41,
+    0.85
+   ],
+   "limit": 105,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}
