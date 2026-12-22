@@ -3,14 +3,28 @@
  "id": "GH_Sink_Kitchen_01",
  "space": "blender",
  "parts": {},
- "slots": {},
+ "slots": {
+  "Plug": {
+   "position": [
+    -0.2,
+    0.0,
+    0.84
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.02
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Sound_Water": {
    "kind": "sound",
    "position": [
     -0.248,
-    0.064,
-    1.028
+    0.06,
+    1.008
    ],
    "event": "tap_water",
    "loop": true,
@@ -21,8 +35,8 @@
    "kind": "switch",
    "position": [
     -0.248,
-    0.192,
-    1.084
+    0.19,
+    1.064
    ],
    "controls": [
     "Water"

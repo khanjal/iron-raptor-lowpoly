@@ -3,13 +3,27 @@
  "id": "GH_ArcadeUpright_01",
  "space": "blender",
  "parts": {},
- "slots": {},
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.0,
+    -0.31,
+    0.4
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Light_Screen": {
    "kind": "light",
    "position": [
     0.0,
-    -0.3389,
+    -0.3387,
     1.225
    ],
    "colour": "cool",
@@ -23,7 +37,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.1703,
+    -0.1701,
     1.05
    ],
    "event": "arcade",

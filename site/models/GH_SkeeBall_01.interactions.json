@@ -1,0 +1,96 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_SkeeBall_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.18,
+    -1.56,
+    0.6
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  },
+  "Ball": {
+   "position": [
+    0.258,
+    -1.37,
+    0.78
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "part": null
+  },
+  "Player_1": {
+   "position": [
+    0.0,
+    -1.9,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.4,
+    1.7
+   ],
+   "part": null
+  }
+ },
+ "emitters": {
+  "Light_Score": {
+   "kind": "light",
+   "position": [
+    0.0,
+    1.1585,
+    1.869
+   ],
+   "colour": "warm",
+   "range": 2.5,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Roll": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    -0.349,
+    0.84
+   ],
+   "event": "pinball",
+   "loop": true,
+   "loudness": 0.4,
+   "when": "on"
+  },
+  "Switch_Start": {
+   "kind": "switch",
+   "position": [
+    -0.2106,
+    -1.555,
+    0.693
+   ],
+   "controls": [
+    "Light_Score",
+    "Sound_Roll"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ },
+ "traits": [
+  "noisy",
+  "power"
+ ]
+}

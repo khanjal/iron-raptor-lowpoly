@@ -23,7 +23,9 @@ import appliance_home
 import appliance_service
 import appliance_games
 import appliance_pinball
-for _m in (common, props_lib, appliance_kit, appliance_kitchen, appliance_home, appliance_service, appliance_games, appliance_pinball):
+import appliance_arcade
+import appliance_tables
+for _m in (common, props_lib, appliance_kit, appliance_kitchen, appliance_home, appliance_service, appliance_games, appliance_pinball, appliance_arcade, appliance_tables):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
@@ -53,6 +55,13 @@ for _group, _name, _fn in (("office", "LabBench", appliance_service.lab_bench), 
                            ("service", "ArcadeUpright", appliance_games.arcade_upright), ("service", "ArcadeCocktail", appliance_games.arcade_cocktail),
                            ("service", "Pinball", appliance_pinball.pinball), ("service", "CoffeeMachine", appliance_service.coffee_machine)):
     piece(_group, _name)(_fn)
+
+
+for _name, _fn in (("ArcadeUpright_02", appliance_arcade.arcade_fighter), ("ArcadeUpright_03", appliance_arcade.arcade_shooter),
+                   ("ArcadeUpright_04", appliance_arcade.arcade_trackball), ("ArcadeUpright_05", appliance_arcade.arcade_cabaret),
+                   ("ArcadeRacer", appliance_arcade.arcade_racer), ("Pinball_02", appliance_pinball.pinball_space), ("Pinball_03", appliance_pinball.pinball_haunted),
+                   ("AirHockey", appliance_tables.air_hockey), ("ClawMachine", appliance_tables.claw_machine), ("SkeeBall", appliance_tables.skee_ball)):
+    piece("arcade", _name)(_fn)
 
 
 def legs(p, colour, w, d, h, t=0.05, inset=0.03, cx=0.0, cy=0.0):

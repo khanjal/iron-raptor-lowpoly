@@ -3,13 +3,27 @@
  "id": "GH_Pinball_01",
  "space": "blender",
  "parts": {},
- "slots": {},
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.0,
+    -0.73,
+    0.73
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Light_Backglass": {
    "kind": "light",
    "position": [
     0.0,
-    0.2529,
+    0.2503,
     1.6405
    ],
    "colour": "warm",
@@ -23,7 +37,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.0969,
+    -0.0995,
     1.158
    ],
    "event": "pinball",

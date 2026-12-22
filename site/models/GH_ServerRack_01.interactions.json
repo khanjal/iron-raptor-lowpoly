@@ -9,7 +9,7 @@
    "kind": "light",
    "position": [
     0.0,
-    -0.425,
+    -0.41,
     1.2
    ],
    "colour": "green",
@@ -23,7 +23,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.0125,
+    0.0025,
     1.0
    ],
    "event": "server_fans",

@@ -3209,6 +3209,146 @@
     "power"
    ]
   },
+  "GH_AirHockey_01": {
+   "parts": {
+    "MalletL": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.72,
+      -0.1,
+      0.8
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    },
+    "MalletR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.72,
+      0.14,
+      0.8
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    },
+    "Puck": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.28,
+      -0.2,
+      0.8
+     ],
+     "limit": 0.3,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.7,
+      -0.598,
+      0.63
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    },
+    "Puck": {
+     "position": [
+      0.0,
+      0.0,
+      0.81
+     ],
+     "size": [
+      0.09,
+      0.09,
+      0.03
+     ],
+     "part": null
+    },
+    "Player_1": {
+     "position": [
+      -1.4,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.4,
+      0.5,
+      1.7
+     ],
+     "part": null
+    },
+    "Player_2": {
+     "position": [
+      1.4,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.4,
+      0.5,
+      1.7
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Score": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.005,
+      1.33
+     ],
+     "colour": "red",
+     "range": 1.5,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Air": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.005,
+      0.63
+     ],
+     "event": "ac_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    },
+    "Switch_Start": {
+     "kind": "switch",
+     "position": [
+      0.7552,
+      -0.63,
+      0.63
+     ],
+     "controls": [
+      "Light_Score",
+      "Sound_Air"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   },
+   "traits": [
+    "noisy",
+    "power"
+   ]
+  },
   "GH_ArcadeCocktail_01": {
    "parts": {},
    "slots": {
@@ -3252,6 +3392,86 @@
      "loop": true,
      "loudness": 0.4,
      "when": "on"
+    }
+   },
+   "traits": [
+    "noisy",
+    "power"
+   ]
+  },
+  "GH_ArcadeRacer_01": {
+   "parts": {},
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.0,
+      -0.58,
+      0.46
+     ],
+     "size": [
+      0.42,
+      0.42,
+      0.6
+     ],
+     "part": null
+    },
+    "CoinSlot": {
+     "position": [
+      -0.26,
+      -0.008,
+      0.86
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.052,
+      1.26
+     ],
+     "colour": "cool",
+     "range": 3,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Attract": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.052,
+      1.008
+     ],
+     "event": "arcade",
+     "loop": true,
+     "loudness": 0.4,
+     "when": "on"
+    },
+    "Switch_Start": {
+     "kind": "switch",
+     "position": [
+      -0.163,
+      -0.0315,
+      0.8736
+     ],
+     "controls": [
+      "Light_Screen",
+      "Sound_Attract"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
     }
    },
    "traits": [
@@ -3308,6 +3528,78 @@
     "noisy",
     "power"
    ]
+  },
+  "GH_ArcadeUpright_02": {
+   "parts": {},
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.0,
+      -0.338,
+      0.42
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    }
+   }
+  },
+  "GH_ArcadeUpright_03": {
+   "parts": {},
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.0,
+      -0.308,
+      0.42
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    }
+   }
+  },
+  "GH_ArcadeUpright_04": {
+   "parts": {},
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.0,
+      -0.308,
+      0.4
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    }
+   }
+  },
+  "GH_ArcadeUpright_05": {
+   "parts": {},
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.0,
+      -0.238,
+      0.38
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    }
+   }
   },
   "GH_Boiler_01": {
    "parts": {},
@@ -3391,6 +3683,133 @@
      "loop": true,
      "loudness": 0.25,
      "when": "on"
+    }
+   },
+   "traits": [
+    "noisy",
+    "power"
+   ]
+  },
+  "GH_ClawMachine_01": {
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.2,
+      -0.44,
+      0.565
+     ],
+     "limit": -60,
+     "rest": 0.0
+    },
+    "Trolley": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.05,
+      0.05,
+      1.578
+     ],
+     "limit": 0.22,
+     "rest": 0.0
+    },
+    "Claw": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.05,
+      0.05,
+      1.45
+     ],
+     "limit": -0.12,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.19,
+      -0.482,
+      0.5
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    },
+    "Prize": {
+     "position": [
+      -0.2,
+      -0.33,
+      0.4
+     ],
+     "size": [
+      0.2,
+      0.18,
+      0.14
+     ],
+     "part": null
+    },
+    "Pile": {
+     "position": [
+      0.0,
+      0.1,
+      1.12
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.14
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Header": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.56,
+      1.748
+     ],
+     "colour": "warm",
+     "range": 3,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Attract": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.05,
+      0.95
+     ],
+     "event": "arcade",
+     "loop": true,
+     "loudness": 0.4,
+     "when": "on"
+    },
+    "Switch_Start": {
+     "kind": "switch",
+     "position": [
+      0.287,
+      -0.509,
+      0.855
+     ],
+     "controls": [
+      "Light_Header",
+      "Sound_Attract"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
     }
    },
    "traits": [
@@ -4572,6 +4991,42 @@
     "power"
    ]
   },
+  "GH_Pinball_02": {
+   "parts": {},
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.0,
+      -0.73,
+      0.73
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    }
+   }
+  },
+  "GH_Pinball_03": {
+   "parts": {},
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.0,
+      -0.73,
+      0.73
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    }
+   }
+  },
   "GH_Radiator_01": {
    "parts": {},
    "slots": {},
@@ -5271,6 +5726,99 @@
    },
    "traits": [
     "noisy"
+   ]
+  },
+  "GH_SkeeBall_01": {
+   "parts": {},
+   "slots": {
+    "CoinSlot": {
+     "position": [
+      0.18,
+      -1.56,
+      0.6
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.05
+     ],
+     "part": null
+    },
+    "Ball": {
+     "position": [
+      0.258,
+      -1.37,
+      0.78
+     ],
+     "size": [
+      0.12,
+      0.12,
+      0.12
+     ],
+     "part": null
+    },
+    "Player_1": {
+     "position": [
+      0.0,
+      -1.9,
+      0.0
+     ],
+     "size": [
+      0.5,
+      0.4,
+      1.7
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Score": {
+     "kind": "light",
+     "position": [
+      0.0,
+      1.1585,
+      1.869
+     ],
+     "colour": "warm",
+     "range": 2.5,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Roll": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.349,
+      0.84
+     ],
+     "event": "pinball",
+     "loop": true,
+     "loudness": 0.4,
+     "when": "on"
+    },
+    "Switch_Start": {
+     "kind": "switch",
+     "position": [
+      -0.2106,
+      -1.555,
+      0.693
+     ],
+     "controls": [
+      "Light_Score",
+      "Sound_Roll"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   },
+   "traits": [
+    "noisy",
+    "power"
    ]
   },
   "GH_Stove_01": {

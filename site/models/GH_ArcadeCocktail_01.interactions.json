@@ -3,14 +3,28 @@
  "id": "GH_ArcadeCocktail_01",
  "space": "blender",
  "parts": {},
- "slots": {},
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.0,
+    -0.252,
+    0.31
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Light_Screen": {
    "kind": "light",
    "position": [
     0.0,
-    0.0,
-    0.7719
+    -0.0,
+    0.7812
    ],
    "colour": "cool",
    "range": 3,
@@ -23,8 +37,8 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.0,
-    0.498
+    -0.0,
+    0.504
    ],
    "event": "arcade",
    "loop": true,

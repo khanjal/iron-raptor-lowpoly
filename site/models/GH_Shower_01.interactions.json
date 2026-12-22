@@ -9,7 +9,7 @@
    "kind": "sound",
    "position": [
     -0.005,
-    0.065,
+    0.0495,
     1.6
    ],
    "event": "shower",
@@ -21,7 +21,7 @@
    "kind": "switch",
    "position": [
     -0.005,
-    0.477,
+    0.4619,
     1.0
    ],
    "controls": [

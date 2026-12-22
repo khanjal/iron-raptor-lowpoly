@@ -68,7 +68,7 @@ class Prop:
             parts[colour] = bmesh.new()
         return parts[colour]
 
-    def part(self, role, pivot=(0, 0, 0), kind="hinge", axis="z", limit=100.0, rest=0.0):
+    def part(self, role, pivot=(0, 0, 0), kind="hinge", axis="z", limit=100.0, rest=0.0, on=None):
         """Context manager: everything added inside becomes a separate moving part called `role` (Door, Drawer1, Lid...).
 
         pivot  the point it turns or slides about, in the prop's coordinates; the part's origin is put there so Unity can rotate it
@@ -76,6 +76,7 @@ class Prop:
                slide (moves along `axis`, `limit` metres to open) or
                spin (a wheel: turns freely about `axis` through the pivot; limit is 360 and rest 0)
         rest   how far open the part is in the exported model (0 = shut); a damaged fridge can hang ajar
+        on     the role of another part this one rides on (a claw on its trolley): it moves with that part and on its own
 
             with p.part("Door", pivot=(-0.3, -0.35, 0.9), kind="hinge", axis="z", limit=105):
                 p.box("enamel_white", ...)"""
@@ -83,7 +84,7 @@ class Prop:
 
         @contextmanager
         def _ctx():
-            g = self.groups.setdefault(role, {"parts": {}, "pivot": Vector(pivot), "kind": kind, "axis": axis, "limit": limit, "rest": rest})
+            g = self.groups.setdefault(role, {"parts": {}, "pivot": Vector(pivot), "kind": kind, "axis": axis, "limit": limit, "rest": rest, "on": on})
             prev, self._cur = self._cur, g
             try:
                 yield
@@ -363,6 +364,14 @@ class Prop:
             e.location = where
             reg["emitters"][label] = dict(kind=kind, position=[round(v, 4) for v in where], **info)
 
+    def _nest_parts(self, pre, coll):
+        """Hang each part made with on= from the part it rides on, keeping it where it is."""
+        for role, g in self.groups.items():
+            if g.get("on"):
+                child, parent = coll.objects[pre + role], coll.objects[pre + g["on"]]
+                child.parent = parent
+                child.location = g["pivot"] - self.groups[g["on"]]["pivot"]
+
     def finish(self, collection_name=None):
         emitters.apply(self)
         coll = common.fresh_collection(collection_name or self.name)
@@ -383,6 +392,7 @@ class Prop:
             entry = self._build_part(role, g, obj, coll)
             if entry is not None:
                 reg["parts"][role] = entry
+        self._nest_parts(pre, coll)
         self._place_slots(obj, coll, pre, reg)
         if self.emitters:
             self._place_emitters(obj, coll, pre, reg)
