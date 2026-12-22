@@ -102,6 +102,8 @@ REALISTIC = {
     "sci-fi": ["Grey", "White", "Blue", "Black", "Green", "Purple"],
     "nature": ["Green", "Brown", "Grey", "Yellow"],
     "equipment": ["Grey", "Black", "Red", "Yellow", "Blue"],
+    "containers": ["Blue", "Black", "Red", "Green", "Grey", "White", "Brown", "Orange", "Yellow"],
+    "street": ["Yellow", "Orange", "Red", "Black", "Green", "Grey", "White"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
 MIN_SHARE = 0.03       # a swatch that covers less of the surface than this is not offered
@@ -123,6 +125,13 @@ def part_names():
     """art/data/part_names.json: {model id: {palette swatch name: the area it colours, "$main": the name of the first part, the main colour}}, for the models whose colours are named by area
     ("Handle", "Blade", "Tyres") instead of by the swatch's own name ("Metal dark"). A swatch with no entry keeps `part_label`."""
     path = ROOT / "art" / "data" / "part_names.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def part_lists():
+    """art/data/part_lists.json: {model id: [swatch names]}, for the models whose paintable parts are exactly these, the main colour first. What only one choice
+    of an option group adds (a topping, rot) is left out, so that no colour box paints something that is not on screen."""
+    path = ROOT / "art" / "data" / "part_lists.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
@@ -188,8 +197,12 @@ def surface_by_swatch(path):
 
 def auto_parts(path, entries, named=()):
     """The colours of a model as `paintable` parts [{part, swatch, hex}], without a catalog entry: the swatches that cover the most surface (not the glowing or
-    see-through ones, not slivers unless art/data/part_names.json names the area: `named`, swatch names), at most MAX_PARTS. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
+    see-through ones, not slivers unless art/data/part_names.json names the area: `named`, swatch names), at most MAX_PARTS, or those art/data/part_lists.json lists for it. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
     black, white or grey and a coloured one covers at least half as much. Recolouring a swatch recolours every face that uses it, which is what a part is here."""
+    listed = part_lists().get(Path(path).stem)
+    if listed:
+        names = [name for name, _ in entries]
+        return [{"part": "Main" if i == 0 else part_label(sw), "swatch": names.index(sw), "hex": entries[names.index(sw)][1]} for i, sw in enumerate(listed)]
     area = surface_by_swatch(path)
     kept = {*named, *part_names().get(Path(path).stem, {})}          # a colour part_names.json names is offered however little it covers
     total = sum(area.values()) or 1.0

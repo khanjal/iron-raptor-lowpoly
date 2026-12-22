@@ -3,13 +3,27 @@
  "id": "GH_Sink_Bath_01",
  "space": "blender",
  "parts": {},
- "slots": {},
+ "slots": {
+  "Plug": {
+   "position": [
+    0,
+    -0.05,
+    0.817
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.02
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Sound_Water": {
    "kind": "sound",
    "position": [
     0.0,
-    0.042,
+    0.0388,
     0.836
    ],
    "event": "tap_water",
@@ -21,7 +35,7 @@
    "kind": "switch",
    "position": [
     0.0,
-    0.126,
+    0.1244,
     0.9405
    ],
    "controls": [

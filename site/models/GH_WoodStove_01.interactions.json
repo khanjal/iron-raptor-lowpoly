@@ -2,14 +2,40 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GH_WoodStove_01",
  "space": "blender",
- "parts": {},
- "slots": {},
+ "parts": {
+  "Door": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.1775,
+    -0.1945,
+    0.42
+   ],
+   "limit": -105,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Firebox": {
+   "position": [
+    0,
+    -0.025,
+    0.283
+   ],
+   "size": [
+    0.28,
+    0.27,
+    0.27
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Light_Fire": {
    "kind": "light",
    "position": [
     0.0,
-    -0.2405,
+    -0.233,
     0.54
    ],
    "colour": "flame",
@@ -23,7 +49,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.0078,
+    -0.0015,
     0.54
    ],
    "event": "fire_crackle",
