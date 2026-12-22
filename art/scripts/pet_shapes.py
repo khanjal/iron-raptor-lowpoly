@@ -18,6 +18,8 @@ import math
 import os
 from types import SimpleNamespace
 
+import leg_weld
+
 CM = 0.01
 FINE = os.environ.get("LOWPOLY_FINE", "1") == "1"       # the finer version of every pet (about 2,000 triangles); LOWPOLY_FINE=0 builds the plain one (about 1,000)
 COLUMNS = (1, 2, 3, 4, 3, 2, 1, 0)       # the letter of a five-letter row that each of the octagon's eight planes takes
@@ -103,19 +105,22 @@ class Painter:
         bm.faces.new(verts)
         self.queue.append(letter)
 
-    def loft(self, bm, rings, rows, caps):
-        """Skin the rings; rows: a string per stretch (one letter: all of it; five or eight: see the module's text; else one per plane); caps: the two ends' letters."""
+    def loft(self, bm, rings, rows, caps, gaps=()):
+        """Skin the rings; rows: a string per stretch (one letter: all of it; five or eight: see the module's text; else one per plane); caps: the two ends' letters
+        (a space: that end stays open); gaps: (stretch, plane) pairs left open."""
         import bmesh
         first = len(bm.faces)
         vr = [[bm.verts.new(p) for p in r] for r in rings]
         n = len(vr[0])
         if len(rows) != len(rings) - 1:
             raise ValueError(f"{len(rows)} coat rows for {len(rings) - 1} stretches")
-        for a, b, row in zip(vr, vr[1:], rows):
-            for j, letter in enumerate(row_letters(row, n)):
-                self.face(bm, (a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]), letter)
-        self.face(bm, vr[0], caps[0])
-        self.face(bm, vr[-1][::-1], caps[1])
+        planes = [(i, j, letter) for i, row in enumerate(rows) for j, letter in enumerate(row_letters(row, n)) if (i, j) not in gaps]
+        for i, j, letter in planes:
+            a, b = vr[i], vr[i + 1]
+            self.face(bm, (a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]), letter)
+        for end, letter in ((vr[0], caps[0]), (vr[-1][::-1], caps[1])):
+            if letter != " ":
+                self.face(bm, end, letter)
         bm.faces.ensure_lookup_table()
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces[first:])
 
@@ -526,15 +531,29 @@ def _woolly(sections, amount):
     return [*out, sections[-1]]
 
 
+def _fine_sections(d):
+    """The points of a finer trunk's sections, and the stretch of the drawing each stretch between them belongs to."""
+    rings, source = more_rings(d["body"])
+    muscles = d.get("muscles") or _muscles(d)
+    sections = [fine_points(q, 0.045, muscles) for q in rings]
+    return _woolly(sections, d["wool"]) if d.get("wool") else sections, source
+
+
+def _weld(d):
+    """How the legs grow out of the trunk (leg_weld.py), for the animals drawn that way; the plain version has the older legs."""
+    return d.get("weld", {}) if FINE else {}
+
+
+def _trunk_sections(d):
+    """The points of the trunk's sections, whichever way it is drawn."""
+    return [hide_points(q, d.get("muscles", ())) for q in d["hide"]] if "hide" in d else _fine_sections(d)[0]
+
+
 def _fine_body(p, d, coat):
     def build(bm):
-        rings, source = more_rings(d["body"])
-        muscles = d.get("muscles") or _muscles(d)
-        sections = [fine_points(q, 0.045, muscles) for q in rings]
-        if d.get("wool"):
-            sections = _woolly(sections, d["wool"])
+        sections, source = _fine_sections(d)
         p.begin()
-        p.loft(bm, sections, fine_rows(coat["body"], source), _caps(coat, "body"))
+        p.loft(bm, sections, fine_rows(coat["body"], source), _caps(coat, "body"), leg_weld.openings(_weld(d)))
     return build
 
 
@@ -556,8 +575,8 @@ def _hide(p, d, coat):
     """The trunk and the neck as one skin, its sections placed by hand: few, large planes, and no seam where the neck begins."""
     def build(bm):
         p.begin()
-        p.loft(bm, [hide_points(q, d.get("muscles", ())) for q in d["hide"]], fine_rows(coat["hide"], range(len(coat["hide"]))),
-               coat["hide"][0][0] + coat["hide"][-1][0])
+        p.loft(bm, _trunk_sections(d), fine_rows(coat["hide"], range(len(coat["hide"]))),
+               coat["hide"][0][0] + coat["hide"][-1][0], leg_weld.openings(_weld(d)))
     return build
 
 
@@ -601,13 +620,17 @@ def _fine_leg(p, d, coat):
     """The legs; d["feet"]: "cloven" (two claws), "hoof" (one, plain) or, left out, a paw with toes."""
     def build(bm, kind, s):
         leg, letter = d[kind], coat[kind][-1][0]
-        profile, source = more_rings(leg["profile"], () if "hide" in d else (0, 1, 2))
+        profile, source = more_rings(leg["profile"], () if "hide" in d or _weld(d) else (0, 1, 2))
         feet = d.get("feet", "paw")
         if feet == "cloven":                                               # the last stretch is drawn in between the claws
             z, dy, hx, hd, *_ = profile[-1]
             profile[-1] = (z, dy, hx * 0.72, hd * 0.80)
         p.begin()
-        p.loft(bm, _leg_rings(leg, profile, s, 8, 2.4), [coat[kind][i] for i in source], coat[kind][0][0] + letter)
+        weld = _weld(d).get(kind)
+        if weld:                                                           # one skin with the trunk: the first ring is the opening in its side
+            p.loft(bm, leg_weld.rings(_trunk_sections(d), leg, weld, profile, s), coat[kind], " " + letter)
+        else:
+            p.loft(bm, _leg_rings(leg, profile, s, 8, 2.4), [coat[kind][i] for i in source], coat[kind][0][0] + letter)
         if feet == "cloven":
             _claws(p, bm, leg, letter, s)
         elif feet == "paw":
@@ -618,7 +641,10 @@ def _fine_leg(p, d, coat):
 def _plain_leg(p, d, coat):
     def build(bm, kind, s):
         p.begin()
-        p.loft(bm, _leg_rings(d[kind], d[kind]["profile"], s, 6, 2.6), coat[kind], _caps(coat, kind))
+        profile, rows = d[kind]["profile"], coat[kind]
+        if "weld" in d:                                                    # its coat is for the welded leg, which has fewer rings: the first row covers the rest
+            rows = [rows[0][0]] * (len(profile) - 1 - len(rows)) + [row[0] for row in rows]
+        p.loft(bm, _leg_rings(d[kind], profile, s, 6, 2.6), rows, _caps(coat, kind))
     return build
 
 
@@ -676,4 +702,4 @@ def pet(name, colours, d, coat):
             "front": _leg_metres(d["front"]), "hind": _leg_metres(d["hind"]), "tail": [(z * CM, y * CM, r * CM) for y, z, r in d["tail"]],
             "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8, "shapes": _shapes(p, d, coat),
             "body_bones": ["Hips", "Spine", "Chest", *(["Neck1", "Neck2"] if "hide" in d else [])], "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
-            "gait_leg": d["gait_leg"] * CM, "even_walk": "hide" in d, "extras": _extras(p, d, coat)}
+            "gait_leg": d["gait_leg"] * CM, "even_walk": "hide" in d, "weld": _weld(d), "extras": _extras(p, d, coat)}

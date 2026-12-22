@@ -795,7 +795,8 @@
   "dark_brown": "Hooves"
  },
  "GN_Horse_faceted_01": {
-  "black": "Mane, tail and legs"
+  "black": "Mane, tail and legs",
+  "dark_brown": "Hooves"
  },
  "GN_Sheep_faceted_01": {
   "black": "Face, ears and legs",

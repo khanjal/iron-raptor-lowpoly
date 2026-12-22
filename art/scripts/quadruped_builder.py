@@ -24,6 +24,7 @@ import bmesh
 import bpy
 
 import common
+import leg_weld
 import quadruped_rig
 
 LAST_PARTS = {}                  # the parts of the last animal built (see the end of build)
@@ -263,10 +264,13 @@ def _make_leg(ctx, sp, st, kind, s):
     K, side = kind.capitalize(), "R" if s < 0 else "L"
     bones = [f"{K}{p}_{side}" for p in ("Upper", "Lower", "Foot")]
     root, trunk = sp[kind].get("root"), "Chest" if kind == "front" else "Hips"
-    if root:
+    weld = sp.get("weld", {}).get(kind)
+    if root and not weld:
         bones.append(trunk)
     obj = ctx.make(f"leg_{kind}_{side.lower()}", _leg_shape(sp, st, kind, s), sp.get("leg_coat", sp["coat"]), bones)
-    if root:
+    if weld:
+        leg_weld.skin(next(o for o in ctx._parts if o.name.endswith("_body")), obj, weld, bones[0])
+    elif root:
         _pin_leg_top(obj, sp[kind]["profile"][root][0] + 0.01, trunk)
 
 
@@ -300,7 +304,10 @@ def build(sp, style="smooth", rig_name=None):
     _eyes_and_nose(ctx, sp)
 
     _record_parts(name, parts + options)
+    seam = [v.co.copy() for o in parts if sp.get("weld") and "_leg_" in o.name for v in o.data.vertices[:8]]
     mesh = common.join(parts, name)
+    if seam:
+        leg_weld.close_seams(mesh, seam)
     mesh.location = (0, 0, 0)
     if sp.get("uv_jitter"):
         _jitter_uvs(mesh)
