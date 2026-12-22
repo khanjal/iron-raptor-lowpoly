@@ -145,7 +145,7 @@ def fallen_leaf(p, x0, x1):
 
 def hung_leaf(p, x0, x1):
     """A big sliding door with its two hangers: a wheel on top of the track, a strap down its face and a shoe on the leaf."""
-    braced_leaf(p, x0, x1, 0.104, 5.0, -15.33)
+    braced_leaf(p, x0, x1, 0.104, 5.006, -15.33)
     for x in (x0 + 0.5, x1 - 0.5):
         p.box(METAL_DARK, (x, -15.388, 4.9), (0.14, 0.11, 0.1))
         p.box(METAL_DARK, (x, -15.439, 5.075), (0.12, 0.012, 0.44))
@@ -464,8 +464,8 @@ def outhouse_door(p):
     with p.part("Door", pivot=(x, y, 0.0), kind=HINGE, axis="z", limit=100):
         hinge_barrel(p, METAL_DARK, (x, y, 0.06), (x, y, 2.17), r, True)
         for i in range(4):
-            x0 = hx + 0.003 + i * 0.2975
-            p.box(SLOT_DOOR, (x0 + 0.1488, mid, 1.115), (0.2972, 0.05, 2.13))
+            x0 = hx + 0.003 + i * 0.29825
+            p.box(SLOT_DOOR, (x0 + 0.1491, mid, 1.12), (0.298, 0.05, 2.152))
         front = mid - 0.025
         for z in (0.42, 1.5):
             p.box(WOOD_LIGHT, (0, front - 0.012, z), (1.1, 0.028, 0.13))
@@ -564,7 +564,7 @@ def silo_door(p, n):
     def size(du, depth, dz):
         return (du, depth, dz)
 
-    doors.swing_door(p, at, size, (0.003, xb - xa - 0.006, 0, 2.11), 0.05, 0.0, SLOT_DOOR, SLOT_TRIM, detail=SLOT_TRIM)
+    doors.swing_door(p, at, size, (0.003, xb - xa - 0.004, 0, 2.11), 0.048, 0.0, SLOT_DOOR, SLOT_TRIM, detail=SLOT_TRIM)
 
 
 def silo():

@@ -5,7 +5,7 @@ import math
 import props_lib
 import common
 import wrecks
-from bldg_parts import (Plan, Roof, SLOT_BASE, SLOT_DOOR, SLOT_FLOOR, SLOT_ROOF, SLOT_TRIM, SLOT_WALL, chimney, corner_boards, door, dress, face,
+from bldg_parts import (Plan, Roof, SLOT_BASE, SLOT_DOOR, SLOT_FLOOR, SLOT_ROOF, SLOT_TRIM, SLOT_WALL, THICK, chimney, corner_boards, door, dress, face, facing_y, paint_band,
                         floors, gable, porch, rail, steps, walls, win, window)
 from shapes import (BLACK, CLEAR_GLASS, HINGE, above_ground, hinge_barrel, CLOTH_RED, CONCRETE, METAL_DARK, METAL_GALV, PAINT_WHITE, RUBBER, WOOD_GREY, WOOD_LIGHT, chamfer_box, hull,
                     prism_x, prism_y, tube)
@@ -27,9 +27,6 @@ def trailer_shell(p, plan):
     dress(p, plan, sides, floor=0.01, front=("trailer", "porcelain"))
     floors(p, plan, (0.01, 2.5))
     hw, hd = plan.w / 2, plan.d / 2
-    for y in (-hd - 0.13, hd + 0.13):
-        for x0, x1 in ((-hw - 0.12, -hw + 1.9), (-hw + 3.1, hw + 0.12)) if y < 0 else ((-hw - 0.12, hw + 0.12),):
-            p.box(CLOTH_RED, ((x0 + x1) / 2, y * (hd + 0.127) / (hd + 0.13), plan.z0 + 0.45), (x1 - x0, 0.004, 0.22))
     trailer_skirt(p, plan)
     top = plan.z0 + 2.5
     trailer_roof(p, top)
@@ -100,6 +97,9 @@ def trailer():
     p = Prop("GB_Trailer")
     trailer_shell(p, Plan(14.0, 3.6, 0.5))
     trailer_fittings(p)
+    hd = 3.6 / 2 + THICK / 2
+    for y in (-hd, hd):                                                    # the stripe is the wall's own surface; painted last, see paint_band
+        paint_band(p, SLOT_WALL, CLOTH_RED, 0.84, 1.06, facing_y(y))
     return p
 
 
@@ -232,7 +232,6 @@ def diner_front(p):
     for y in (-4.12, 4.12):
         for x0, x1 in ((-9.25, 1.0), (7.0, 9.25)) if wrecked and y < 0 else ((-9.25, 9.25),):
             p.box(METAL_GALV, ((x0 + x1) / 2, y, 3.45), (x1 - x0, 0.3, 0.5))
-            p.box(CLOTH_RED, ((x0 + x1) / 2, y * 1.035, 3.45), (x1 - x0 + 0.02, 0.05, 0.14))
     if wrecked:                                                            # the fallen length of parapet leans from the ground to the roof
         rod(p, METAL_GALV, (1.3, -5.6, 0.12), (6.8, -4.3, 2.3), 0.5, 0.2)
     for x in (-9.12, 9.12):
@@ -240,14 +239,19 @@ def diner_front(p):
     for x in (-9.14, 9.14):
         for y in (-4.14, 4.14):
             p.cyl(METAL_GALV, (x, y, 1.74), 0.16, 3.28, n=8)
-    prism_y(p, CLOTH_RED, [(-9.1, 0.14), (-1.3, 0.14), (-1.3, 0.55), (-9.1, 0.55)], -4.19, -4.1)
-    prism_y(p, CLOTH_RED, [(0.5, 0.14), (9.1, 0.14), (9.1, 0.55), (0.5, 0.55)], -4.19, -4.1)
     if wrecked:                                                            # the awning is down, leaning on the wall beside the door
         hull(p, CLOTH_RED, [(x, y, z) for x in (-3.5, -1.4) for y, z in ((-5.0, 0.0), (-4.88, 0.0), (-4.2, 1.0), (-4.1, 0.95))])
     else:
         prism_x(p, CLOTH_RED, [(-4.39, 2.35), (-4.39, 2.47), (-4.1, 2.85), (-4.1, 2.73)], -1.55, 0.75)
     p.box(METAL_DARK, (-6.0, -4.2, 4.95), (0.22, 0.14, 2.6))
     diner_sign(p, 0.3 if wrecked else 0.0)
+
+
+def diner_bands(p):
+    """The red along the foot of the front wall and round the parapet, both in the surface; painted last, see paint_band."""
+    paint_band(p, SLOT_WALL, CLOTH_RED, 0.14, 0.55, facing_y(-4.0 - THICK / 2))
+    for y in (-4.27, 4.27):
+        paint_band(p, METAL_GALV, CLOTH_RED, 3.38, 3.52, facing_y(y))
 
 
 def diner_sign(p, tip):
@@ -299,4 +303,5 @@ def diner():
     chamfer_box(p, METAL_GALV, (4.0, 1.0, 3.85), (2.2, 1.6, 0.44), 0.08)
     diner_front(p)
     diner_booths(p)
+    diner_bands(p)
     return p

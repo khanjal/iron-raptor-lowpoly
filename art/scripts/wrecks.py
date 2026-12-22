@@ -31,7 +31,7 @@ def boards(p, at, off, sill, w, h, t):
         rod(p, PLANK, at(off - 0.09, t + 0.075 + 0.004 * k, z - skew), at(off + w + 0.09, t + 0.075 + 0.004 * k, z + skew), h * 0.17, 0.045)
 
 
-def shards(p, at, out, off, sill, w, h, t):
+def shards(p, at, off, sill, w, h, t):
     """What is left of a pane: two jagged triangles of glass still in the frame, and one glazing bar hanging."""
     face = t - 0.065
     for corners in (((off, sill), (off + w * 0.62, sill), (off, sill + h * 0.55)),

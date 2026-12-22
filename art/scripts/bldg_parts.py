@@ -5,6 +5,7 @@ Colours are logical slots (@wall, @trim...) that buildings.py maps to palette co
 
 from collections import namedtuple
 
+import bmesh
 import doors
 import props_lib
 import wrecks
@@ -55,10 +56,36 @@ def walls(p, plan, height, sides, thick=THICK, colour=SLOT_WALL):
         props_lib.wall_run(p, colour, a, b, plan.z0, height, openings, thick=thick, fill=False, frame=False)
 
 
+def paint_band(p, colour, paint, z0, z1, where):
+    """Colour a band of a surface instead of laying a strip on it: the faces of `colour` picked by where(centre, normal) are split at
+    heights z0 and z1, and what lies between them moves to `paint`. Call it after everything else in `paint` is built: a later box
+    there recalculates the normals of the whole colour and may turn these flat faces round."""
+    bm = p.parts[props_lib.THEME.get(colour, colour)]
+
+    def picked():
+        bm.normal_update()
+        return [f for f in bm.faces if where(f.calc_center_median(), f.normal)]
+
+    for z in (z0, z1):
+        faces = picked()
+        geom = list({x for f in faces for x in (f, *f.edges, *f.verts)})
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0.0, 0.0, z), plane_no=(0.0, 0.0, 1.0))
+    band = [f for f in picked() if z0 < f.calc_center_median().z < z1]
+    for f in band:
+        p.poly(paint, [v.co.copy() for v in f.verts], facing=f.normal.copy())
+    bmesh.ops.delete(bm, geom=band, context="FACES")
+
+
+def facing_y(y):
+    """A `where` for paint_band: the faces of the plane Y = y that look away from the middle."""
+    way = 1.0 if y > 0 else -1.0
+    return lambda centre, normal: abs(centre.y - y) < 1e-4 and normal.y * way > 0.99
+
+
 def window(p, plan, side, opening, thick=THICK, trim=SLOT_TRIM):
     """A framed window: one outward pane of clear glass, a cross of glazing bars, jambs, a lintel and a proud sill."""
     off, w, sill, h = opening
-    at, size, out = face(plan, side)
+    at, size, _ = face(plan, side)
     t = thick / 2
     mid = off + w / 2
     state = wrecks.ACTIVE.get("windows", {}).get((side, off, plan.z0))
@@ -67,7 +94,7 @@ def window(p, plan, side, opening, thick=THICK, trim=SLOT_TRIM):
     p.box(trim, at(mid, t - 0.002, sill + h + 0.03), size(w + 0.22, 0.11, 0.12))
     p.box(trim, at(mid, t + 0.01, sill - 0.03), size(w + 0.26, 0.13, 0.08))
     if state == "broken":
-        wrecks.shards(p, at, out, off, sill, w, h, t)
+        wrecks.shards(p, at, off, sill, w, h, t)
         return
     if state == "boarded":
         wrecks.boards(p, at, off, sill, w, h, t)
@@ -116,11 +143,11 @@ def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR, fl
     """Fill every opening of a floor: a door where the sill is 0 (floor is the inside floor's height there), else a window."""
     for side, openings in sides.items():
         for opening in openings:
-            if opening[2] == 0:
-                design, colour, *leaf = front if front and side == "front" else (None, door_colour)
-                door(p, plan, side, opening, thick=thick, colour=colour, trim=trim, floor=floor, design=design, leaf=leaf[0] if leaf else None)
-            else:
+            if opening[2] != 0:
                 window(p, plan, side, opening, thick=thick, trim=trim)
+                continue
+            design, colour, *leaf = front if front and side == "front" else (None, door_colour)
+            door(p, plan, side, opening, thick=thick, colour=colour, trim=trim, floor=floor, design=design, leaf=next(iter(leaf), None))
 
 
 def floors(p, plan, heights, colour=SLOT_FLOOR, holes=None):

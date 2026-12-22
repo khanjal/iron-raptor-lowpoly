@@ -299,24 +299,31 @@ def refine(cuts, lo, hi):
     return [lo, *sorted(c for c in cuts if lo < c < hi), hi]
 
 
+def skin_strip(low, high, side, spans_z, us):
+    """The quads of one side of one band of a lofted skin: for each, the fraction along the side, its middle height and its corners."""
+    sides = len(low)
+    za, zb = low[0].z, high[0].z
+    for z0, z1 in spans_z:
+        for u0, u1 in zip(us, us[1:]):
+            pts = []
+            for u, z in ((u0, z0), (u1, z0), (u1, z1), (u0, z1)):
+                f = (z - za) / (zb - za)
+                a_, b_ = low[side].lerp(low[(side + 1) % sides], u), high[side].lerp(high[(side + 1) % sides], u)
+                pts.append(a_.lerp(b_, f))
+            yield (u0 + u1) / 2, sum(pts[1:], pts[0]) / 4, pts
+
+
 def marked_skin(p, rings_, cuts_z, cuts_u, colour_of):
     """A closed lofted skin whose faces are coloured by where they are, so a marking is part of the surface and not a block on it.
     rings_ are loops of points, one per height; every side of them is split at the fractions cuts_u[side] and every band at the heights
     cuts_z, without changing the shape. colour_of(side, fraction, z) picks each face's colour."""
-    sides = len(rings_[0])
     for low, high in zip(rings_, rings_[1:]):
-        za, zb = low[0].z, high[0].z
-        for z0, z1 in zip(*[refine(cuts_z, za, zb)[k:] for k in (0, 1)]):
-            for side in range(sides):
-                us = refine(cuts_u.get(side, ()), 0.0, 1.0)
-                for u0, u1 in zip(us, us[1:]):
-                    pts = []
-                    for u, z in ((u0, z0), (u1, z0), (u1, z1), (u0, z1)):
-                        f = (z - za) / (zb - za)
-                        a_, b_ = low[side].lerp(low[(side + 1) % sides], u), high[side].lerp(high[(side + 1) % sides], u)
-                        pts.append(a_.lerp(b_, f))
-                    mid = sum(pts[1:], pts[0]) / 4
-                    p.poly(colour_of(side, (u0 + u1) / 2, (z0 + z1) / 2), pts, away_from=(0.0, 0.0, mid.z))
+        heights = refine(cuts_z, low[0].z, high[0].z)
+        spans_z = list(zip(heights, heights[1:]))
+        for z_span in spans_z:
+            for side in range(len(low)):
+                for u, mid, pts in skin_strip(low, high, side, (z_span,), refine(cuts_u.get(side, ()), 0.0, 1.0)):
+                    p.poly(colour_of(side, u, mid.z), pts, away_from=(0.0, 0.0, mid.z))
     for ring, way in ((rings_[0], -1), (rings_[-1], 1)):
         p.poly(colour_of(0, 0.0, ring[0].z), list(ring), facing=(0, 0, way))
 

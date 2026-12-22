@@ -112,15 +112,22 @@ def frame(leaf, design, broken):
     block(leaf, (leaf.u0, leaf.u1), (z, leaf.z1), LEAF)
 
 
+def push_bar(leaf, u, face, way, z):
+    """A bar across the door on two stubs; the stub at the latch end reaches inwards."""
+    ends = (leaf.u0 + 0.09, leaf.u1 - 0.09)
+    block(leaf, ends, (z - 0.022, z + 0.022), 0.024, METAL_DARK, face + way * 0.048)
+    for e in ends:
+        inwards = e > u - 0.1
+        stub = (e - 0.02, e) if inwards else (e, e + 0.02)
+        block(leaf, stub, (z - 0.018, z + 0.018), 0.037, METAL_DARK, face + way * 0.018)
+
+
 def handle(leaf, kind, z):
     """A knob, a lever or a push bar, on both faces at height z."""
     u = leaf.u1 - 0.075
     for face, way in ((-leaf.t + LEAF, 1), (-leaf.t, -1)):
         if kind == "bar":
-            ends = (leaf.u0 + 0.09, leaf.u1 - 0.09)
-            block(leaf, ends, (z - 0.022, z + 0.022), 0.024, METAL_DARK, face + way * 0.048)
-            for e in ends:
-                block(leaf, (e - 0.02 if e > u - 0.1 else e, e if e > u - 0.1 else e + 0.02), (z - 0.018, z + 0.018), 0.037, METAL_DARK, face + way * 0.018)
+            push_bar(leaf, u, face, way, z)
             continue
         block(leaf, (u - 0.015, u + 0.015), (z - 0.015, z + 0.015), 0.036, METAL_GALV, face + way * 0.018)
         if kind == "knob":
