@@ -30,3 +30,61 @@ spacing vary.
 | near | leader, four-sided spire | 0.6 across, 1.25 high | 8.75 to 10.0 | over the trunk's top and the highest whorl |
 | distant | trunk, three sides | 0.6 across at -0.5 | z -0.5 to 2.9 | ground |
 | distant | five square pyramids, each turned against the one below | radius 2.15, 1.75, 1.47, 1.11, 0.63 | bases at 1.9, 3.0, 5.0, 6.0, 7.8; top at 10.0 | each base inside the pyramid below, the lowest on the trunk |
+
+## Bucket (art/scripts/gt_bucket.py)
+
+A galvanized farm pail: about 0.3 m, tapered, hollow, rolled rim, a pressed bead, two ear lugs, a wire bail with a turned wooden
+grip. Presets: new, rusty, painted red, painted blue. The old GT-03 script, never shown in the browser, is redrawn.
+
+| Part | Size (m) | Where | Attaches to |
+| --- | --- | --- | --- |
+| wall | 0.22 to 0.29 across, 0.30 high, 6 mm | z 0 to 0.30 | floor |
+| bottom | 0.21 across | z 0.004 to 0.016 | inside the wall |
+| rim and bead | 2 cm and 7 mm sections | top, z 0.20 | over the wall |
+| two lugs | 4.5 x 2.4 x 2.4 cm | x = +-0.155, z 0.265 | through the wall |
+| bail (hinge, x axis) | 0.34 across, grip 0.10 long | turns at z 0.265 | ends in the lugs |
+
+## Corn (art/scripts/farm_corn.py)
+
+Field maize at about 2.3 m: one stalk, long leaves alternating left and right that arch and hang, an ear against the stalk, a
+branched tassel. Young plants are about 1.1 m with no ear. A plant is under 60 triangles. Presets: green, ripe, dry.
+
+| Model | Parts | Size (m) |
+| --- | --- | --- |
+| CornStalk_01 to _03 | 3-sided stalk; 4 or 5 leaves of 6 triangles from inside it; 1 or 2 ears; 3 tassel points | 2.2 to 2.5 high |
+| CornStalk_Young_01 | stalk and 5 leaves | 1.15 high |
+| CornRow_01 | ridge of soil 3.0 long, 10 plants 0.3 apart (first at -1.35) | 3 m strip |
+| CornFlat_01 | trodden soil, 5 fallen stalks with their leaves flat, 2 stumps, a dropped ear | 1.5 x 1.2 |
+
+## Hedges (art/scripts/farm_hedges.py)
+
+Cover a crouching person (1.05 m) from every side: 1.2 to 1.6 m, closed to the ground, 150 to 300 triangles. Each is a solid
+body with leaf sprays sunk into it: a wild bush, a lilac in flower with stems at the foot, and a clipped piece 2.0 x 0.75 m whose
+two ends have the same plain cross-section.
+
+## Shed storage (art/scripts/farm_storage.py)
+
+All empty. A slot's z size is the clear height above a shelf, or below a hook.
+
+| Model | Real thing and size (m) | Parts | Slots |
+| --- | --- | --- | --- |
+| GC_Pegboard_01 | 1.2 x 0.9 board with holes, on battens | board, 2 battens, 8 hooks | Hook1-8 |
+| GC_ToolRack_01 | wall rail 1.2 long | board, 5 pairs of prongs, screws | Tool1-5, 1.25 below |
+| GC_ShopShelf_01 | metal shelving 1.0 x 0.45 x 1.8 | 4 posts, 4 shelves with lips, cross brace | Shelf1-4 |
+| GC_WoodShelf_01 | rough boards 1.15 x 0.4 x 1.5 | plank sides, 3 shelves of 2 boards, brace | Shelf1-3 |
+| GC_MilkCanStand_01 | platform 1.3 x 0.5 x 0.4 | 4 legs, 2 bearers, 4 planks, brace | Can1-3, 0.41 square (GT_MilkCan_01 fits) |
+| GC_FeedBin_01 | plank bin 1.24 x 0.64, 0.80 front to 0.98 back | walls, floor, divider, hinged sloping lid | BinLeft, BinRight (GT_FeedSack_01 fits) |
+| GC_SaddleRack_01 | saddle stand, 1.0 high | rounded tree, 4 splayed legs, shelf | Saddle, Under |
+
+## Service pole, phone box, bridge (art/scripts/farm_utility.py)
+
+- **GL_ServicePole_01**: 5.5 m wooden pole, a small crossarm with two porcelain insulators and braces, a drop wire bracket with a
+  spool insulator, matching the porcelain and iron of GL_ServiceEntry_01.
+- **GL_PhoneBox_01**: 0.30 x 0.11 x 0.40 m gray wall box, hinged cover, six pairs of terminals with wires, conduit below that
+  turns into the wall. Origin at the mount, back on the wall.
+- **GR_PlankBridge_01**: 3.0 x 1.1 m, deck at 0.32, 18 planks on two beams that rest on a sill at each bank; no railings.
+
+## Agents' van (art/scripts/farm_van.py)
+
+GV_Van_01's generator, black, "FBI" 0.46 m high cut into both sides as faces of the panel (the sliding door on the right), read
+from outside on each, and a roof light bar 0.92 m wide. No seal or badge.
