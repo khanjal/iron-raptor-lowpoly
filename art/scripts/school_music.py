@@ -118,6 +118,7 @@ def _keys(p):
     """52 white keys from A and the black keys between them: groups of 2 and 3."""
     names = [("ABCDEFG")[k % 7] for k in range(52)]
     left = -26 * WHITE_W
+    block(p, WALNUT, (-0.6, -0.245, 0.646), (0.6, -0.2, KEY_Z - 0.021))                          # balance rail the keys rest on
     for k, name in enumerate(names):
         x = left + k * WHITE_W
         block(p, IVORY, (x + 0.0007, KEY_FRONT, KEY_Z - 0.022), (x + WHITE_W - 0.0007, KEY_BACK + 0.01, KEY_Z))
@@ -141,8 +142,8 @@ def _piano_case(p):
     block(p, OAK, (-inner - 0.001, -0.052, 0.66), (inner + 0.001, -0.03, 1.19))                                  # upper front panel
     block(p, WALNUT, (-inner + 0.001, -0.12, 0.645), (inner - 0.001, -0.04, 0.70))                               # behind the keys
     for s in (-1, 1):
-        x0, x1 = sorted((s * 0.613, s * (inner + 0.002)))
-        block(p, WALNUT, (x0, -0.302, 0.645), (x1, -0.14, 0.708))                                 # end blocks
+        x0, x1 = sorted((s * 0.6108, s * (inner + 0.002)))     # against the outermost key, under the lid's end, up to its lip
+        block(p, WALNUT, (x0, -0.3058, 0.648), (x1, -0.119, 0.7217))                             # end blocks
     for x in (-0.44, 0.0, 0.44):
         lib.frame(p, WALNUT, kit.rrect(x - 0.18, x + 0.18, 0.14, 0.52, 0.02, seg=1),
                   kit.rrect(x - 0.155, x + 0.155, 0.165, 0.495, 0.012, seg=1), -0.122, -0.11, plane="y")
@@ -173,8 +174,8 @@ def piano():
         kit.disc(p, GOLD, (x, hinge_y, hinge_z - 0.002), 0.007, 0.10, n=8, axis="x")
         block(p, GOLD, (x - 0.045, hinge_y - 0.003, 0.695), (x + 0.045, hinge_y + 0.004, hinge_z - 0.003))
     with p.part("KeyLid", pivot=(0, hinge_y, hinge_z), axis="x", limit=-105, rest=-105):
-        lid = [(-0.314, 0.693), (-0.298, 0.693), (-0.297, 0.722), (-0.120, 0.722), (-0.118, 0.740), (-0.290, 0.740), (-0.314, 0.728)]
-        lib.prism(p, OAK, lid, -0.612, 0.612, bevel=0.003, plane="x")
+        lid = [(-0.314, 0.686), (-0.306, 0.686), (-0.306, 0.722), (-0.120, 0.722), (-0.118, 0.740), (-0.290, 0.740), (-0.314, 0.728)]
+        lib.prism(p, OAK, lid, -0.617, 0.617, bevel=0.003, plane="x")
     return p
 
 
@@ -395,7 +396,7 @@ def _xylo_frame(p):
         block(p, WALNUT, (x - 0.02, 0.06, 0.745), (x + 0.02, 0.26, 0.80))
         for y in (-reach + 0.03, reach - 0.01):
             rod(p, DARK, (x, y, 0.72), (x, y, 0.09), 0.017)
-            rod(p, RUBBER, (x - 0.016, y, 0.04), (x + 0.016, y, 0.04), 0.04, n=8)
+            rod(p, RUBBER, (x - 0.016, y, 0.037), (x + 0.016, y, 0.037), 0.04, n=8)
             block(p, SILVER, (x - 0.022, y - 0.012, 0.038), (x + 0.022, y + 0.012, 0.10))
         rod(p, DARK, (x, -reach + 0.03, 0.22), (x, reach - 0.01, 0.22), 0.012)
     rod(p, DARK, (ends[0], 0.0, 0.22), (ends[1], 0.0, 0.22), 0.012)
@@ -555,7 +556,7 @@ def violin():
     p = Prop("SL_Violin_01")
     st = Stage((0, -0.30, 0.0), up=(0, 1, 0), front=(0, 0, 1))
     _bowed(p, st, 0.048, AMBER)
-    _bow(p, (0.165, -0.30, 0.0085), (0.165, 0.38, 0.0085))
+    _bow(p, (0.165, -0.30, 0.0064), (0.165, 0.38, 0.0064))
     return p
 
 
@@ -701,7 +702,7 @@ def trombone():
     rod(p, BLACK, (-0.05, 0, 0.98), (0.01, 0, 0.98), 0.009)
     rod(p, GOLD, (-0.13, 0, 0.45), (0, 0, 0.45), 0.0065)
     lib.lathe(p, SILVER, [(0.40, 0.024), (0.43, 0.012), (0.505, 0.009)], centre=(0.085, 0), n=10)
-    _bell_stand(p, mouth_z - 0.02, 0.07, 0.26)
+    _bell_stand(p, mouth_z - 0.02, 0.1, 0.26)
     return p
 
 

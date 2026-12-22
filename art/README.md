@@ -85,12 +85,12 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/school_bags.py` | School: backpacks and a gym bag (6 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_vents.py` | School: crawl-size vent, grilles, a ceiling diffuser, duct pieces that join and a loose cover (7 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_clean.py` | School: janitor's cart, floor machines, mops, signs, shelves and keys (18 models, `docs/assets/briefs/school.md`). `SL_` prefix |
-| `scripts/school_fittings.py` | School: bookcases, clocks, bells, exit signs, pictures, notice boards and fire equipment (25 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_fittings.py` | School: bookcases, clocks, bells, exit signs, pictures, bulletin boards and fire equipment (25 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_bus.py` | School: school buses, sound, used and abandoned (`GV_`) (3 models, `docs/assets/briefs/school.md`). `GV_` prefix |
 | `scripts/school_hall.py` | School: lockers, trophy cases, benches, fountains and bins (24 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_canteen.py` | School: the open lunch table (1 model, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_canteen_more.py` | School: the other tables, serving counters, trays and kitchen equipment (24 models, `docs/assets/briefs/school.md`). `SL_` prefix |
-| `scripts/school_lab.py` | School: lab benches, stools, fume cupboard, safety fittings and charts (11 models, `docs/assets/briefs/school.md`). `SL_` prefix |
+| `scripts/school_lab.py` | School: lab benches, stools, fume hood, safety fittings and charts (11 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_lab_glass.py` | School: glassware, burners, instruments and models of the science room (28 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_models.py` | School: skeleton, torso, solar systems, hamster cages and a fish tank (7 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_art.py` | School: easels, pottery, paints and craft things (17 models, `docs/assets/briefs/school.md`). `SL_` prefix |

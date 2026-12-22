@@ -50,9 +50,16 @@ def shell_chair():
     return p
 
 
-def _basket(p, centre_y):
-    """A wire tray under the seat between the four chair legs: a rim, four bottom wires and uprights at the corners."""
-    low, high, half_d = 0.17, 0.27, 0.11
+def _rail_z(y, radius):
+    """The height of shell_frame's side rail at `y` from the chair's origin: straight between the three points it is bent through."""
+    nodes = [(at, school.shell_underside(at, 0.66) - radius * 0.9) for at in (-0.135, -0.01, 0.110)]
+    (y0, z0), (y1, z1) = nodes[:2] if y < nodes[1][0] else nodes[1:]
+    return z0 + (z1 - z0) * (y - y0) / (y1 - y0)
+
+
+def _basket(p, chair_y, radius=0.013):
+    """A wire tray under the seat: a rim, three bottom wires and uprights, hung by two wires a side from the frame's side rails."""
+    low, high, half_d, centre_y = 0.17, 0.27, 0.11, chair_y - 0.005
     x_low, x_high = school.shell_leg_x(low), school.shell_leg_x(high)
     for z, half in ((low, x_low - 0.01), (high, x_high)):
         school.bent_tube(p, WIRE, [(-half, centre_y - half_d, z), (half, centre_y - half_d, z), (half, centre_y + half_d, z),
@@ -64,10 +71,9 @@ def _basket(p, centre_y):
         for s in (-1, 1):
             school.bent_tube(p, WIRE, [(s * (x_low - 0.01), y, low), (s * x_high, y, high)], 0.005, n=4)
         school.bent_tube(p, WIRE, [(0, y, low), (0, y, high)], 0.004, n=4)
-    # the side rims clip on to the chair legs, which lean in above them
     for s in (-1, 1):
-        for y in (centre_y - 0.1, centre_y + 0.1):
-            school.bent_tube(p, WIRE, [(s * x_high, y, high), (s * (x_high + 0.012), y, high)], 0.007, n=4)
+        for y in (-0.085, 0.07):
+            school.bent_tube(p, WIRE, [(s * x_high, chair_y + y, high), (s * 0.150, chair_y + y, _rail_z(y, radius))], 0.006, n=4)
 
 
 @piece("Desk01")
@@ -99,7 +105,7 @@ def combination_desk():
     low = 0.11
     chair_foot_y = chair_at[1] - 0.215 + (0.215 - 0.135) * low / 0.42
     school.bent_tube(p, STEEL, [(-leg_x, front_y - 0.015, low), (-school.shell_leg_x(low), chair_foot_y, low)], radius * 0.9)
-    _basket(p, chair_at[1] - 0.005)
+    _basket(p, chair_at[1], radius=0.014)
     return p
 
 
@@ -484,6 +490,12 @@ def _drawer(p, role, x0, x1, z0, z1):
                                     (mid + 0.06, y1 + 0.016, z)], 0.007, bend=0.012)
 
 
+def _runners(p, x0, x1, z):
+    """A steel runner on each side of the opening x0..x1, which the drawer's side stays on when it is pulled out."""
+    for a, b in ((x0 - 0.002, x0 + 0.003), (x1 - 0.003, x1 + 0.002)):
+        school.block(p, STEEL, (a, -0.22, z - 0.006), (b, 0.322, z + 0.006))
+
+
 def _teacher_desk(p):
     school.laminate_top(p, (0.0, 0.0), (1.52, 0.76), 0.75, thick=0.036, top=PINE, edge=OAK, seg=2)
     wall, low, high = 0.018, 0.05, 0.716
@@ -498,6 +510,8 @@ def _teacher_desk(p):
     for x in (-0.245, 0.405):
         school.block(p, OAK, (x, -0.24, 0.625), (x + 0.02, 0.328, high))
     _drawer(p, "Drawer3", -0.225, 0.405, 0.632, 0.712)
+    for a, b, z in ((x0, x1, 0.54), (x0, x1, 0.22), (-0.225, 0.405, 0.668)):
+        _runners(p, a, b, z)
     p.slot("Top", (0.25, 0.0, 0.752), size=(0.8, 0.6, 0.3))
 
 
@@ -521,7 +535,7 @@ def _on_the_desk(p, top):
     cup = (-0.22, -0.20)
     school.lib.lathe(p, SHELL, [(top, 0.040), (top + 0.11, 0.046), (top + 0.11, 0.039), (top + 0.012, 0.035)], centre=cup, n=10)
     for colour, dx, dy in ((YELLOW, 0.032, 0.008), (GREEN, -0.03, 0.012), (RED, 0.004, -0.032), (YELLOW, -0.008, 0.03)):
-        low, high = (cup[0] - dx * 0.4, cup[1] - dy * 0.4, top + 0.016), (cup[0] + dx, cup[1] + dy, top + 0.19)
+        low, high = (cup[0] - dx * 0.4, cup[1] - dy * 0.4, top + 0.011), (cup[0] + dx, cup[1] + dy, top + 0.19)
         school.lib.rod(p, colour, low, high, 0.0055, n=6)
     for colour, x, y, z, h in ((COVER_BLUE, 0.44, -0.20, 0.0, 0.045), (COVER_RED, 0.455, -0.19, 0.045, 0.035),
                                (GREEN, 0.45, -0.195, 0.08, 0.028)):

@@ -176,8 +176,8 @@ def _folded_half(p, side):
     for y in (-canteen.LOW_Y, canteen.LOW_Y):
         low = side * (FOLD_X + (canteen.HEIGHT - canteen.LOW_Z) * TUCK)
         _tube(p, STEEL, [(low, y, FOLD_Z + 0.2), (low, y, FOLD_Z + 1.72)], 0.018)
-        _tube(p, STEEL, [(back + side * 0.02, y, FOLD_Z + 0.2), (low, y, FOLD_Z + 0.2)], 0.016)
-        _tube(p, STEEL, [(back + side * 0.02, y, FOLD_Z + 1.72), (low, y, FOLD_Z + 1.72)], 0.016)
+        _tube(p, STEEL, [(back - side * 0.004, y, FOLD_Z + 0.2), (low, y, FOLD_Z + 0.2)], 0.016)    # welded to the top
+        _tube(p, STEEL, [(back - side * 0.004, y, FOLD_Z + 1.72), (low, y, FOLD_Z + 1.72)], 0.016)    # welded to the top
     x = back + side * 0.06
     for y in (-0.33, 0.33):
         _tube(p, STEEL, [(x, y, FOLD_Z + 0.74), (x, y, FOLD_Z + 1.44)], 0.02)
@@ -270,6 +270,7 @@ def bench_table():
 BODY_Y0, BODY_Y1, TOP_Z, TOP_Y0 = -0.235, 0.425, 0.90, -0.255
 RAIL_Z, RAIL_YS = 0.80, (-0.41, -0.35, -0.29)
 END = 0.75
+BODY_TOP = TOP_Z - 0.04          # the body stops under the countertop
 
 
 def _counter_top(p, x0, x1, y0, y1, holes=()):
@@ -279,14 +280,14 @@ def _counter_top(p, x0, x1, y0, y1, holes=()):
 
 def _section_body(p, holes=()):
     """Body, kick, countertop and tray rail of a straight section: see the module docstring."""
-    _box(p, KICK, (-END, BODY_Y0 + 0.06, 0.0), (END, BODY_Y1 - 0.06, 0.11))
-    _box(p, FRONT, (-END, BODY_Y0, 0.10), (END, BODY_Y0 + 0.03, 0.862))
+    _box(p, KICK, (-END + 0.02, BODY_Y0 + 0.06, 0.0), (END - 0.02, BODY_Y1 - 0.06, 0.11))
+    _box(p, FRONT, (-END, BODY_Y0, 0.10), (END, BODY_Y0 + 0.03, BODY_TOP))
     for x0, x1 in ((-END, -END + 0.03), (END - 0.03, END)):
-        _box(p, FRONT, (x0, BODY_Y0 + 0.028, 0.10), (x1, BODY_Y1, 0.862))
-    _box(p, SHELF, (-END + 0.028, BODY_Y0 + 0.028, 0.10), (END - 0.028, BODY_Y1 - 0.005, 0.13))
+        _box(p, FRONT, (x0, BODY_Y0 + 0.028, 0.10), (x1, BODY_Y1, BODY_TOP))
+    _box(p, SHELF, (-END + 0.028, BODY_Y0 + 0.028, 0.101), (END - 0.028, BODY_Y1 - 0.005, 0.13))
     _box(p, SHELF, (-END + 0.028, BODY_Y0 + 0.028, 0.42), (END - 0.028, BODY_Y1 - 0.02, 0.445))
     _box(p, SHELF, (-0.015, 0.16, 0.128), (0.015, BODY_Y1 - 0.004, 0.858))
-    _box(p, SHELF, (-END + 0.028, BODY_Y1 - 0.035, 0.80), (END - 0.028, BODY_Y1 - 0.005, 0.862))
+    _box(p, SHELF, (-END + 0.028, BODY_Y1 - 0.035, 0.80), (END - 0.028, BODY_Y1 - 0.005, BODY_TOP))
     for x in (-0.5, 0.0, 0.5):
         _box(p, C_TILE_BLUE, (x - 0.16, BODY_Y0 - 0.004, 0.2), (x + 0.16, BODY_Y0 + 0.003, 0.72), cut=0.003)
     _counter_top(p, -END, END, TOP_Y0, BODY_Y1, holes)
@@ -392,6 +393,8 @@ def _register(p):
     _box(p, DARK, (x1 - 0.02, -0.04, TOP_Z), (x1, 0.35, TOP_Z + 0.1))
     _box(p, DARK, (x0 + 0.018, -0.04, TOP_Z), (x1 - 0.018, -0.015, TOP_Z + 0.1))
     _box(p, C_OFFICE_GREY, (x0 - 0.004, -0.045, TOP_Z + 0.095), (x1 + 0.004, 0.355, TOP_Z + 0.135), cut=0.012)
+    for a, b in ((x0 + 0.018, x0 + 0.029), (x1 - 0.029, x1 - 0.018)):        # the runners the drawer stays on when out
+        _box(p, STEEL, (a, -0.02, TOP_Z + 0.011), (b, 0.345, TOP_Z + 0.016))
     for i in range(16):
         x, y = -0.41 + 0.05 * (i % 4), 0.11 + 0.052 * (i // 4)
         _box(p, RED if i == 3 else WHITE, (x, y, TOP_Z + 0.132), (x + 0.036, y + 0.036, TOP_Z + 0.147), cut=0.005)
@@ -407,7 +410,7 @@ def _register(p):
             _box(p, BLACK, (x, 0.012, TOP_Z + 0.017), (x + 0.01, 0.335, TOP_Z + 0.06))
         for k in range(4):
             _box(p, GREEN if k % 2 else C_PAPER, (-0.405 + 0.1 * k, 0.1, TOP_Z + 0.019), (-0.325 + 0.1 * k, 0.3, TOP_Z + 0.035))
-        _disc(p, STEEL, (-0.22, 0.362, TOP_Z + 0.05), 0.012, 0.012, axis=Y_AXIS)
+        _disc(p, STEEL, (-0.22, 0.362, TOP_Z + 0.05), 0.012, 0.012, n=6, axis=Y_AXIS)
 
 
 @piece("ServingCounter03")
@@ -435,13 +438,13 @@ def corner_counter():
     -X and +Y faces; the tray rail runs along the front and round to the right side."""
     p = school.Prop("SL_ServingCounter_04")
     x0, x1 = -0.425, 0.235
-    _box(p, KICK, (x0, BODY_Y0 + 0.06, 0.0), (x1 - 0.06, BODY_Y1, 0.11))
-    _box(p, FRONT, (x0, BODY_Y0, 0.10), (x1, BODY_Y0 + 0.03, 0.862))
-    _box(p, FRONT, (x1 - 0.03, BODY_Y0 + 0.028, 0.10), (x1, BODY_Y1, 0.862))
-    _box(p, SHELF, (x0 + 0.003, BODY_Y0 + 0.028, 0.10), (x1 - 0.028, BODY_Y1 - 0.004, 0.13))
+    _box(p, KICK, (x0 + 0.02, BODY_Y0 + 0.06, 0.0), (x1 - 0.06, BODY_Y1, 0.11))
+    _box(p, FRONT, (x0, BODY_Y0, 0.10), (x1, BODY_Y0 + 0.03, BODY_TOP))
+    _box(p, FRONT, (x1 - 0.03, BODY_Y0 + 0.028, 0.10), (x1, BODY_Y1, BODY_TOP))
+    _box(p, SHELF, (x0 + 0.003, BODY_Y0 + 0.028, 0.101), (x1 - 0.028, BODY_Y1 - 0.004, 0.13))
     _box(p, SHELF, (x0 + 0.003, BODY_Y0 + 0.028, 0.42), (x1 - 0.028, BODY_Y1 - 0.02, 0.445))
-    _box(p, SHELF, (x0 + 0.005, BODY_Y0 + 0.031, 0.128), (x0 + 0.035, BODY_Y0 + 0.06, 0.862))
-    _box(p, SHELF, (x1 - 0.06, BODY_Y1 - 0.03, 0.128), (x1 - 0.028, BODY_Y1, 0.862))
+    _box(p, SHELF, (x0 + 0.005, BODY_Y0 + 0.031, 0.128), (x0 + 0.035, BODY_Y0 + 0.06, BODY_TOP))
+    _box(p, SHELF, (x1 - 0.06, BODY_Y1 - 0.03, 0.128), (x1 - 0.028, BODY_Y1 - 0.002, BODY_TOP))
     _box(p, C_TILE_BLUE, (-0.31, BODY_Y0 - 0.004, 0.2), (0.12, BODY_Y0 + 0.003, 0.72), cut=0.003)
     _box(p, C_TILE_BLUE, (x1 - 0.003, -0.12, 0.2), (x1 + 0.004, 0.31, 0.72), cut=0.003)
     _counter_top(p, x0, x1 + 0.02, TOP_Y0, BODY_Y1)
@@ -771,7 +774,7 @@ def food_warmer():
     for s in (-1, 1):
         _tube(p, STEEL, [(s * 0.31, -0.2, 1.05), (s * 0.355, -0.2, 1.05), (s * 0.355, 0.22, 1.05), (s * 0.31, 0.22, 1.05)], 0.014)
     for z in (0.4, 1.35):
-        school.hinge_fixed(p, DARK, -0.318, -0.385, z, half=0.05, radius=0.012, reach=0.03)
+        school.hinge_fixed(p, DARK, -0.318, -0.385, z, half=0.05, radius=0.012, reach=0.055)    # back onto the side wall
     with p.part("Door", pivot=(-0.318, -0.385, 0.88), kind=C_HINGE, axis=Z_AXIS, limit=-110):
         school.kit.frame(p, STEEL, _rect(-0.305, 0.318, 0.165, 1.595, 0.02), _rect(-0.23, 0.24, 0.3, 1.46, 0.015), Y_AXIS, -0.392,
                          -0.362, bev=0.008)

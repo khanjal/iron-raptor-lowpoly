@@ -10,7 +10,7 @@ LunchTable_01 (3.66 x 1.50 x 0.74)
   struts    a diagonal from each upright out to the rails under each half      what folds the table up
   rails     a long tube under each half's two sides, a lower one for stools    from the tower to the end legs
   end legs  an inverted U with two glides under each half                      under the rails
-  stools    six a side, 0.33 across and 0.43 high, each pair on one bent tube  the tube passes under the low rails
+  stools    six a side, 0.33 across and 0.43 high, each pair on one bent tube  the tube is welded under the low rails
 """
 
 import sys
@@ -37,7 +37,8 @@ PIECES, piece = school.registry()
 
 def _stool_pair(p, x):
     """Two round seats and the one bent tube that carries them both."""
-    path = [(x, -STOOL_Y, STOOL_Z - 0.03), (x, -STOOL_Y + 0.07, LOW_Z - 0.035), (x, STOOL_Y - 0.07, LOW_Z - 0.035),
+    under = LOW_Z - 0.029                       # welded to the low rails: the tube's top sinks into them
+    path = [(x, -STOOL_Y, STOOL_Z - 0.03), (x, -STOOL_Y + 0.07, under), (x, STOOL_Y - 0.07, under),
             (x, STOOL_Y, STOOL_Z - 0.03)]
     school.bent_tube(p, FRAME, path, 0.019, bend=0.07, n=5, seg=1)
     for s in (-1, 1):

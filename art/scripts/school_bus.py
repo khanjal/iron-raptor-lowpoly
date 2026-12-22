@@ -68,6 +68,7 @@ AISLE_HALF, BENCH_END = 0.25, 1.128      # 2.2 cm short of the lining
 DRIVER_WINDOW = (-2.82, -1.86)
 HIP_Z = FLOOR_Z + 0.45 + fv.CUSHION_DROP
 HOOD_HW = 0.72
+HOOD_FOOT = 0.994             # the hood's lower edge sits down on its hinge
 HOOD_TOP = (1.66, 1.84)
 ROOF_OUT = [(1.22, BAND_TOP), (1.19, 3.11), (1.08, 3.225), (0.82, 3.30), (0.45, 3.335), (0.0, 3.345)]
 ROOF_IN = [(1.15, BAND_TOP), (1.12, 3.07), (1.02, 3.17), (0.80, 3.245), (0.45, 3.275), (0.0, 3.284)]
@@ -172,6 +173,22 @@ def _under(y0, y1, yc, zc, r, zb, n=14):
     return [(y, max(zb, zc + math.sqrt(max(0.0, r * r - (y - yc) ** 2)))) for y in ys]
 
 
+def _set_lens(p, centre, radii, n, way, colours, deep, back=False):
+    """A round lamp or mirror head across y whose lens is let into its rim, in one plane: nothing lies on anything.
+    `radii` and `colours` are (rim, lens); the sides run `deep` back from the face, and `back` closes them."""
+    x, y, z = centre
+    turns = [math.tau * k / n for k in range(n)]
+    outer, inner = ([(x + r * math.cos(a), y, z + r * math.sin(a)) for a in turns] for r in radii)
+    behind = [(a, y - way * deep, c) for a, _, c in outer]
+    middle = (x, y - way * deep / 2, z)
+    for i in range(n):
+        p.poly(colours[0], [outer[i - 1], outer[i], inner[i], inner[i - 1]], facing=(0, way, 0))
+        p.poly(colours[0], [outer[i - 1], outer[i], behind[i], behind[i - 1]], away_from=middle)
+    p.poly(colours[1], inner, facing=(0, way, 0))
+    if back:
+        p.poly(colours[0], behind, facing=(0, -way, 0))
+
+
 # ===== the lean of the abandoned bus ==============================================================================================
 def _lean():
     """(rotation, drop) that lets the body down on its flat right-hand tires, turning about the good left-hand hubs."""
@@ -227,27 +244,36 @@ def _chassis(p, L):
     fv.driveline(p, L.front_axle + 0.45, L.rear_axle - 0.9, L.rear_axle, 0.585, L.wheel_r)
 
 
-def _flat_rings(x, y, z, r, w, n=9):
-    """A tire with no air: its bottom lies flat on the ground and its walls bulge out above it."""
+def _flat_rings(x, y, z, r, w, ground, n=9):
+    """A tire with no air: its bottom lies flat at z = ground and its walls bulge out above it."""
     rings = []
     for dx, rr, bulge in ((-w / 2, r - 0.04, 0.0), (-w / 2 + 0.04, r, 0.9), (w / 2 - 0.04, r, 0.9), (w / 2, r - 0.04, 0.0)):
         ring = []
         for k in range(n):
             a = math.tau * k / n
             low = max(0.0, -math.sin(a)) ** 2
-            ring.append(V((x + dx * (1 + bulge * low), y + rr * math.cos(a) * (1 + 0.24 * low), max(0.0, z + rr * math.sin(a)))))
+            ring.append(V((x + dx * (1 + bulge * low), y + rr * math.cos(a) * (1 + 0.24 * low), max(ground, z + rr * math.sin(a)))))
         rings.append(ring)
     return rings
 
 
-def _flat_wheel(p, role, centre, r, w):
+def _flat_wheel(p, centre, r, w):
+    """A wheel on a flat tire: part of the body, since it cannot turn."""
     x, y, z = centre
     out = 1 if x >= 0 else -1
-    with p.part(role, pivot=centre, kind="spin", axis="x", limit=360.0):
-        p.loft_rings(fv.TYRE, _flat_rings(x, y, z, r, w))
-        face = x + out * w / 2
-        for colour, proud, share, sides in ((fv.TRIM, 0.001, 0.60, 10), (fv.BLK, 0.002, 0.40, 8), (RUST, 0.003, 0.16, 6)):
-            fv.disc(p, colour, "x", (face + out * proud, y, z), r * share, sides, out)
+    ground = 0.001 if abs(x) < 0.95 else 0.0         # the inner of two duals: their bulging bottoms overlap
+    p.loft_rings(fv.TYRE, _flat_rings(x, y, z, r, w, ground))
+    face = x + out * w / 2
+    for colour, proud, share, sides in ((fv.TRIM, 0.001, 0.60, 10), (fv.BLK, 0.002, 0.40, 8), (RUST, 0.003, 0.16, 6)):
+        fv.disc(p, colour, "x", (face + out * proud, y, z), r * share, sides, out)
+
+
+def _take_back(bms, built):
+    """Take the vertices added to `bms` since `built` counted them back through the lean, so that they end up where they were built."""
+    for colour, bm in bms.items():
+        bm.verts.ensure_lookup_table()
+        for v in bm.verts[built.get(colour, 0):]:
+            v.co = _unleant(v.co)
 
 
 def _leaning_wheel(p, L, role, s, y, size):
@@ -255,15 +281,15 @@ def _leaning_wheel(p, L, role, s, y, size):
     x, w = size
     at = _leant((s * x, y, L.wheel_r))
     if s < 0:
-        _flat_wheel(p, role, (at.x, at.y, at.z), L.wheel_r, w)
-    else:
-        fv.wheel(p, role, at.x, y, L.wheel_r, w, n=8)
+        built = {colour: len(bm.verts) for colour, bm in p.parts.items()}
+        _flat_wheel(p, (at.x, at.y, at.z), L.wheel_r, w)
+        _take_back(p.parts, built)
+        return
+    built = {colour: len(bm.verts) for colour, bm in p.groups[role]["parts"].items()} if role in p.groups else {}
+    fv.wheel(p, role, at.x, y, L.wheel_r, w, n=8)
     group = p.groups[role]
-    fresh = [v for bm in group["parts"].values() for v in bm.verts if not v.tag]
-    for v in fresh:
-        v.co = _unleant(v.co)
-        v.tag = True
-    group["pivot"] = _unleant(at)
+    _take_back(group["parts"], built)
+    group["pivot"] = _unleant((at.x, y, L.wheel_r))          # its axle, so that it turns true
 
 
 def _wheels(p, L):
@@ -310,13 +336,13 @@ def _bumpers(p, L):
 def _hood_section(top, shrink=0.0):
     """The hood's cross-section (x, z) from the left foot to the right one, `shrink` inwards for its inside."""
     x, t = HOOD_HW - shrink, top - shrink
-    half = [(x, 1.00), (x, t - 0.15), (x - 0.10, t - 0.035), (x - 0.34, t)]
+    half = [(x, HOOD_FOOT), (x, t - 0.15), (x - 0.10, t - 0.035), (x - 0.34, t)]
     return [(-u, z) for u, z in half] + half[::-1]
 
 
 def _hood_shell(p, L):
     y0, y1 = L.bumpers[0] + 0.15, L.cowl - 0.005
-    ends = [(y0 + 0.05, HOOD_TOP[0]), (y1, HOOD_TOP[1])]
+    ends = [(y0 + 0.055, HOOD_TOP[0]), (y1, HOOD_TOP[1])]
     outer = [[(x, y, z) for x, z in _hood_section(top)] for y, top in ends]
     inner = [[(x, y, z) for x, z in _hood_section(top, 0.028)] for y, top in ends]
     for i in range(len(outer[0]) - 1):
@@ -333,7 +359,7 @@ def _hood_marks(p, L):
             slot = fv.rect(-4.02 + 0.15 * k, -3.95 + 0.15 * k, 1.17, 1.44)
             marks.append((slot, [(fv.BLK, slot, [])]))
         if L.wrecked:
-            foot = _up(1.0)
+            foot = _up(HOOD_FOOT)
             marks += [_creep((-4.48, -3.95), 0.16, 3 + s, foot, ORANGE), _creep((-3.42, -3.02), 0.24, 7 + s, foot, ORANGE)]
         fv.inlay(p, s, HOOD_HW, *marks)
 
@@ -343,15 +369,15 @@ def _nose_face(p, L):
     y = L.bumpers[0] + 0.15
     fv.grille(p, 0.36, y - 0.004, 1.08, 1.52, bars=5)
     for s in (-1, 1):
-        fv.disc(p, fv.TRIM, "y", (s * 0.53, y - 0.014, 1.30), 0.11, 10, -1, deep=0.02)
-        fv.disc(p, HEADLAMP, "y", (s * 0.53, y - 0.0152, 1.30), 0.082, 10, -1)
+        _set_lens(p, (s * 0.53, y - 0.014, 1.30), (0.11, 0.082), 8, -1, (fv.TRIM, HEADLAMP), 0.02)
         fv.span(p, LAMP_AMBER, s * 0.46, s * 0.60, y - 0.012, y + 0.01, 1.09, 1.15)
 
 
 def _long_hood(p, L):
     pivot = (0.0, L.bumpers[0] + 0.17, 0.982)
     with _moving(p, L, "Hood", pivot, "x", 55.0):
-        fv.hinge(p, "Hood", "x", pivot, fv.LID_R, 1.20, (-0.45, 0.45), BODY)
+        knuckles = (0.0,) if L.wrecked else (-0.45, 0.45)       # leaning, only the middle of the line stays put as it swings
+        fv.hinge(p, "Hood", "x", pivot, fv.LID_R, 1.20, knuckles, BODY)
         _hood_shell(p, L)
         _nose_face(p, L)
         _hood_marks(p, L)
@@ -370,11 +396,29 @@ def _fender(p, L, s):
     fv.span(p, fv.DARK, s * 0.63, s * 0.74, L.front_axle - 0.06, L.front_axle + 0.06, 1.105, 1.16)
 
 
+def _fender_foot(p, L, s):
+    """The mirror stalk's foot plate, lying on the fender's slope outboard of the hood."""
+    cy, cz = L.front_axle, L.wheel_r
+    a, b = ((cy + 0.72 * math.cos(math.radians(d)), cz + 0.72 * math.sin(math.radians(d))) for d in (107, 124))
+
+    def on(y, lift):
+        return y, b[1] + (a[1] - b[1]) * (y - b[0]) / (a[0] - b[0]) + lift
+    low, high = ([(s * x, *on(y, lift)) for x, y in ((0.90, -4.09), (1.04, -4.09), (1.04, -4.01), (0.90, -4.01))]
+                 for lift in (-0.006, 0.022))
+    fv.hexa(p, fv.BLK, low, high)
+
+
+def _wing_foot(p, s):
+    """The short bus's mirror foot: a plate on the outer face of the front wing, clear of the hood's edge."""
+    ends = ((-3.00, -0.006), (-2.92, -0.006), (-2.92, 0.022), (-3.00, 0.022))
+    low, high = ([(s * (_van_half(y) + out), y, z) for y, out in ends] for z in (1.12, 1.18))
+    fv.hexa(p, fv.BLK, low, high)
+
+
 def _crossing_mirror(p, s, foot, head):
     fv._rod(p, fv.BLK, (s * foot[0], foot[1], foot[2]), (s * head[0], head[1], head[2] - 0.06), 0.03)
     at = (s * head[0], head[1], head[2])
-    fv._barrel(p, fv.BLK, at, 0.11, 0.07, "y")
-    fv.disc(p, fv.TRIM, "y", (at[0], at[1] + 0.036, at[2]), 0.09, 8, 1)
+    _set_lens(p, (at[0], at[1] + 0.035, at[2]), (0.11, 0.09), 7, 1, (fv.BLK, fv.TRIM), 0.07, back=True)
 
 
 def _long_engine(p, L):
@@ -398,10 +442,11 @@ def _long_engine(p, L):
 def _long_nose(p, L):
     _long_engine(p, L)
     _long_hood(p, L)
-    fv.span(p, BODY, -0.64, 0.64, -4.52, -4.46, 0.70, 0.966)                        # the apron that carries the hood's hinge
+    fv.span(p, BODY, -0.64, 0.64, -4.52, -4.46, 0.70, 0.969)                        # the apron that carries the hood's hinge
     for s in (-1, 1):
         _fender(p, L, s)
-        _crossing_mirror(p, s, (0.98, -4.20, 1.15), (1.10, -4.50, 1.72))
+        _fender_foot(p, L, s)
+        _crossing_mirror(p, s, (0.97, -4.05, 1.14), (1.10, -4.50, 1.72))
     _lined_box(p, BODY, (-HW, L.cowl, SKIRT), (HW, L.front, SILL + 0.035), 1, 1)
     fv.span(p, LINER, -1.15, 1.15, -2.956, L.front + 0.001, SILL + 0.034, SILL + 0.038)       # the cowl's top inside the glass
 
@@ -466,8 +511,9 @@ def _van_nose(p, L):
     _van_hood(p, L)
     for s in (-1, 1):
         _van_side(p, L, s)
-        _crossing_mirror(p, s, (1.02, -2.96, 1.30), (1.14, -3.16, 1.68))
-    fv.span(p, BODY, -0.84, 0.84, L.cowl, L.front, SKIRT, 0.94)
+        _wing_foot(p, s)
+        _crossing_mirror(p, s, (_van_half(-2.96) + 0.012, -2.96, 1.15), (1.24, -3.14, 1.68))
+    fv.span(p, BODY, -0.84, 0.84, L.cowl, L.front, SKIRT, 0.93)
     _lined_box(p, BODY, (-1.21, L.cowl, 0.93), (1.21, L.front, 1.62), 1, 1)
 
 
@@ -548,8 +594,7 @@ def _warning_lamps(p, y_face, way, missing=None):
             if (s, x) == missing:
                 fv._rod(p, fv.BLK, (s * x, y_face + way * -0.01, 3.02), (s * x - 0.05, y_face + way * 0.05, 2.90), 0.016)
                 continue
-            fv.disc(p, fv.BLK, "y", (s * x, y_face + way * 0.05, 3.02), 0.105, 8, way, deep=0.06)
-            fv.disc(p, colour, "y", (s * x, y_face + way * 0.0512, 3.02), 0.078, 8, way)
+            _set_lens(p, (s * x, y_face + way * 0.05, 3.02), (0.105, 0.078), 6, way, (fv.BLK, colour), 0.06)
     fv.span(p, fv.BLK, -0.52, 0.52, y_face, y_face + way * 0.012, 2.91, 3.11)
 
 
@@ -934,7 +979,7 @@ def _emergency_door(p, L):
                              (0.27, x1, SILL - 0.25, HEAD_Z)):
             _lined_box(p, BODY, (a, y0, z0), (b, y1, z1), 1, -1)
         quad = [(-0.27, y1 - 0.02, SILL - 0.25), (0.27, y1 - 0.02, SILL - 0.25), (0.27, y1 - 0.02, HEAD_Z), (-0.27, y1 - 0.02, HEAD_Z)]
-        fv.frame(p, fv.BLK, quad, 0.04)
+        fv.frame(p, fv.BLK, [(x, y + 0.005, z) for x, y, z in quad], 0.04)        # proud of the door's face
         p.poly(fv.GLASS, quad, facing=(0, 1, 0))
         fv.span(p, fv.BLK, 0.16, 0.36, y1, y1 + 0.03, 1.40, 1.46)                                       # the handle
         fv.span(p, RAIL, -0.38, 0.396, y1 - 0.001, y1 + 0.022, 1.34, 1.39)
@@ -987,20 +1032,19 @@ def _steps(p, L):
     a, b = L.door
     for x0, x1, z in ((-1.172, -0.94, 0.40), (-0.94, -0.72, 0.58), (-0.72, -0.50, 0.76)):
         fv.span(p, FLOOR, x0, x1, a, b, z - 0.045, z)
-        fv.span(p, NOSING, x0 - 0.001, x0 + 0.035, a + 0.02, b - 0.02, z - 0.02, z + 0.004)
+        fv.span(p, NOSING, x0 - 0.004, x0 + 0.035, a + 0.02, b - 0.02, z - 0.02, z + 0.004)
     for x, z0, z1 in ((-0.94, 0.39, 0.535), (-0.72, 0.57, 0.715), (-0.50, 0.75, 0.905)):
         fv.span(p, FLOOR, x - 0.012, x + 0.012, a, b, z0, z1)
-    for y0, y1 in ((a - 0.02, a + 0.001), (b - 0.001, b + 0.02)):
+    for y0, y1 in ((a - 0.02, a + 0.004), (b - 0.004, b + 0.02)):
         fv.span(p, LINER, -1.168, -0.49, y0, y1, 0.36, 0.94)
 
 
 def _grab_rails(p, L):
-    """A rail up the step's rear side, on a stanchion at the top step."""
-    y = L.door[1] + 0.05
-    fv._rod(p, fv.TRIM, (-1.10, y, 1.10), (-0.55, y, 1.95), 0.035)
-    for x, z in ((-1.10, 1.10), (-0.55, 1.95)):
-        fv._rod(p, fv.TRIM, (x, y, z), (x, y + 0.04, z), 0.035)
-    fv._rod(p, fv.TRIM, (-0.50, y, FLOOR_Z), (-0.50, y, 3.26), 0.04)
+    """A rail up the step's rear side, from a post on the well's wall to the stanchion at the top step."""
+    y = L.door[1] + 0.01
+    fv._rod(p, fv.TRIM, (-1.10, y, 0.92), (-1.10, y, 1.12), 0.035)
+    fv._rod(p, fv.TRIM, (-1.10, y, 1.10), (-0.50, y, 1.95), 0.035)
+    fv._rod(p, fv.TRIM, (-0.50, y, FLOOR_Z - 0.004), (-0.50, y, 3.26), 0.04)
 
 
 # ===== cabin ======================================================================================================================
@@ -1150,8 +1194,8 @@ def _litter(p, L):
         a, r = k * 1.9, 0.045 + 0.02 * (k % 3)
         corners = ((0.0, 1.0), (2.4, 0.6), (3.9, 0.6))
         leaf = [(x + r * math.cos(a + turn) * long, at_y + r * math.sin(a + turn) * long) for turn, long in corners]
-        p.poly((RUST_DEEP, DIRT, MOSS)[k % 3], [(u, v, FLOOR_Z + 0.0008 + 0.0004 * (k % 2)) for u, v in leaf], facing=(0, 0, 1))
-    for n, z in enumerate((0.4012, 0.5812, 0.7612)):
+        p.poly((RUST_DEEP, DIRT, MOSS)[k % 3], [(u, v, FLOOR_Z + 0.0015) for u, v in leaf], facing=(0, 0, 1))
+    for n, z in enumerate((0.4015, 0.5815, 0.7615)):
         cx, cy = -1.04 + 0.22 * n, L.door[0] + 0.25 + 0.2 * n
         p.poly(DIRT, [(cx + 0.09 * math.cos(k), cy + 0.16 * math.sin(k), z) for k in (0.0, 1.1, 2.2, 3.3, 4.4, 5.4)], facing=(0, 0, 1))
 

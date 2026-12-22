@@ -67871,7 +67871,7 @@
     "walnut"
    ],
    "rigged": false,
-   "interactive": true,
+   "interactive": false,
    "triangles": 672,
    "size": [
     0.79,
@@ -67880,28 +67880,11 @@
    ],
    "glb": "models/SL_Easel_01.glb",
    "thumb": "thumbs/SL_Easel_01.png",
-   "parts": {
-    "Leg": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      1.6294,
-      -0.1039
-     ],
-     "limit": -24,
-     "rest": 0.0
-    }
-   },
+   "parts": {},
    "clips": [],
    "variants": [
     "SL_Easel_02"
    ],
-   "interactions": "models/SL_Easel_01.interactions.json",
    "paintable": [
     {
      "part": "Frame",
@@ -67993,7 +67976,7 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": true,
+   "interactive": false,
    "triangles": 1616,
    "size": [
     0.74,
@@ -68002,28 +67985,11 @@
    ],
    "glb": "models/SL_Easel_02.glb",
    "thumb": "thumbs/SL_Easel_02.png",
-   "parts": {
-    "Leg": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      1.12,
-      -0.0
-     ],
-     "limit": -12,
-     "rest": 0.0
-    }
-   },
+   "parts": {},
    "clips": [],
    "variants": [
     "SL_Easel_01"
    ],
-   "interactions": "models/SL_Easel_02.interactions.json",
    "paintable": [
     {
      "part": "Legs and trays",
@@ -68086,18 +68052,18 @@
   },
   {
    "id": "SL_KidsArt_01",
-   "name": "Children's pictures pegged on a cord",
+   "name": "Children's pictures clipped on a cord",
    "type": "school/art/kids-art",
    "tags": [
     "art",
     "bright",
     "classroom",
+    "clothespins",
     "cord",
     "craft",
     "drawings",
     "kids",
     "new",
-    "pegs",
     "pictures",
     "school",
     "studio",
@@ -68123,7 +68089,7 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Pegs",
+     "part": "Clothespins",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -69623,7 +69589,6 @@
     "classroom",
     "duffel",
     "green",
-    "holdall",
     "new",
     "red",
     "school",
@@ -70309,98 +70274,11 @@
    ]
   },
   {
-   "id": "SL_CanteenBin_01",
-   "name": "Canteen bin on a dolly",
-   "type": "school/cafeteria/canteen-bin",
-   "tags": [
-    "bin",
-    "blue",
-    "cafeteria",
-    "can",
-    "canteen",
-    "classroom",
-    "garbage",
-    "gray",
-    "green",
-    "lunchroom",
-    "new",
-    "school",
-    "trash",
-    "wheels",
-    "yellow"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 2024,
-   "size": [
-    0.736,
-    0.965,
-    0.611
-   ],
-   "glb": "models/SL_CanteenBin_01.glb",
-   "thumb": "thumbs/SL_CanteenBin_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "paintable": [
-    {
-     "part": "Bin",
-     "swatch": 78,
-     "hex": "#3F7A3A"
-    },
-    {
-     "part": "Bands and handles",
-     "swatch": 130,
-     "hex": "#5C6066"
-    },
-    {
-     "part": "Dolly",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Green",
-     "hex": "#3F7A3A",
-     "swap": {}
-    },
-    {
-     "name": "Gray",
-     "hex": "#8C8C88",
-     "swap": {
-      "78": "#8C8C88",
-      "130": "#5C6066",
-      "7": "#1B1B1E"
-     }
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F5F8F",
-     "swap": {
-      "78": "#2F5F8F",
-      "130": "#4A525A",
-      "7": "#1B1B1E"
-     }
-    },
-    {
-     "name": "Yellow",
-     "hex": "#E0B83A",
-     "swap": {
-      "78": "#E0B83A",
-      "130": "#4A525A",
-      "7": "#1B1B1E"
-     }
-    }
-   ]
-  },
-  {
    "id": "SL_CondimentStand_01",
    "name": "Condiment stand with pumps and napkins",
    "type": "school/cafeteria/condiment-stand",
    "tags": [
     "cafeteria",
-    "canteen",
     "classroom",
     "condiment",
     "ketchup",
@@ -70485,7 +70363,6 @@
     "black",
     "bus",
     "cafeteria",
-    "canteen",
     "cart",
     "classroom",
     "dirty",
@@ -70575,7 +70452,6 @@
     "bakery",
     "bowl",
     "cafeteria",
-    "canteen",
     "classroom",
     "cream",
     "dough",
@@ -70658,7 +70534,6 @@
    "tags": [
     "cabinet",
     "cafeteria",
-    "canteen",
     "classroom",
     "food",
     "holding",
@@ -70766,7 +70641,6 @@
    "type": "school/cafeteria/juice-dispenser",
    "tags": [
     "cafeteria",
-    "canteen",
     "classic",
     "classroom",
     "dark",
@@ -70799,7 +70673,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Lids and taps",
+     "part": "Lids and faucets",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -70856,7 +70730,6 @@
    "tags": [
     "black-grips",
     "cafeteria",
-    "canteen",
     "classroom",
     "kitchen",
     "ladle",
@@ -70934,7 +70807,6 @@
    "tags": [
     "blue",
     "cafeteria",
-    "canteen",
     "classroom",
     "green",
     "lunch",
@@ -71022,7 +70894,6 @@
    "tags": [
     "blue",
     "cafeteria",
-    "canteen",
     "classroom",
     "folded",
     "green",
@@ -71040,7 +70911,7 @@
    "interactive": false,
    "triangles": 3244,
    "size": [
-    0.938,
+    0.932,
     2.02,
     1.5
    ],
@@ -71116,7 +70987,6 @@
    "tags": [
     "blue",
     "cafeteria",
-    "canteen",
     "classroom",
     "lunch",
     "lunchroom",
@@ -71201,7 +71071,6 @@
    "tags": [
     "bench",
     "cafeteria",
-    "canteen",
     "classroom",
     "lunch",
     "lunchroom",
@@ -71293,7 +71162,6 @@
    "tags": [
     "blue",
     "cafeteria",
-    "canteen",
     "classroom",
     "compartment",
     "green",
@@ -71364,7 +71232,6 @@
    "tags": [
     "blue",
     "cafeteria",
-    "canteen",
     "classroom",
     "food",
     "gray",
@@ -71457,7 +71324,6 @@
    "tags": [
     "blue",
     "cafeteria",
-    "canteen",
     "classroom",
     "green",
     "lunch",
@@ -71529,7 +71395,6 @@
     "blue",
     "board",
     "cafeteria",
-    "canteen",
     "classroom",
     "green",
     "lunch",
@@ -71609,7 +71474,6 @@
    "type": "school/cafeteria/milk-cooler",
    "tags": [
     "cafeteria",
-    "canteen",
     "cartons",
     "chest",
     "classroom",
@@ -71734,7 +71598,6 @@
     "blue",
     "box",
     "cafeteria",
-    "canteen",
     "classroom",
     "crate",
     "dairy",
@@ -71804,7 +71667,6 @@
    "tags": [
     "blue",
     "cafeteria",
-    "canteen",
     "cartons",
     "classroom",
     "crate",
@@ -71887,7 +71749,6 @@
    "type": "school/cafeteria/serving-counter",
    "tags": [
     "cafeteria",
-    "canteen",
     "classroom",
     "counter",
     "food",
@@ -71983,7 +71844,6 @@
    "tags": [
     "bar",
     "cafeteria",
-    "canteen",
     "classroom",
     "counter",
     "fruit",
@@ -72077,7 +71937,6 @@
    "type": "school/cafeteria/serving-counter",
    "tags": [
     "cafeteria",
-    "canteen",
     "cashier",
     "checkout",
     "classroom",
@@ -72092,7 +71951,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2428,
+   "triangles": 2436,
    "size": [
     1.5,
     1.25,
@@ -72187,7 +72046,6 @@
    "type": "school/cafeteria/serving-counter",
    "tags": [
     "cafeteria",
-    "canteen",
     "classroom",
     "corner",
     "counter",
@@ -72279,7 +72137,6 @@
    "type": "school/cafeteria/soup-kettle",
    "tags": [
     "cafeteria",
-    "canteen",
     "classroom",
     "cooking",
     "kettle",
@@ -72375,12 +72232,96 @@
    ]
   },
   {
+   "id": "SL_CanteenBin_01",
+   "name": "Cafeteria trash can on a dolly",
+   "type": "school/cafeteria/trash-can",
+   "tags": [
+    "bin",
+    "blue",
+    "cafeteria",
+    "can",
+    "classroom",
+    "garbage",
+    "gray",
+    "green",
+    "lunchroom",
+    "new",
+    "school",
+    "trash",
+    "wheels",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2024,
+   "size": [
+    0.736,
+    0.965,
+    0.611
+   ],
+   "glb": "models/SL_CanteenBin_01.glb",
+   "thumb": "thumbs/SL_CanteenBin_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bin",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Bands and handles",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Dolly",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "78": "#8C8C88",
+      "130": "#5C6066",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "78": "#2F5F8F",
+      "130": "#4A525A",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "78": "#E0B83A",
+      "130": "#4A525A",
+      "7": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "SL_TrayRack_01",
    "name": "Rolling tray rack",
    "type": "school/cafeteria/tray-rack",
    "tags": [
     "cafeteria",
-    "canteen",
     "classroom",
     "dark",
     "gray",
@@ -72390,8 +72331,7 @@
     "rolling",
     "school",
     "steel",
-    "tray",
-    "trolley"
+    "tray"
    ],
    "rigged": false,
    "interactive": false,
@@ -72462,7 +72402,6 @@
    "type": "school/cafeteria/tray-stand",
    "tags": [
     "cafeteria",
-    "canteen",
     "classic",
     "classroom",
     "cutlery",
@@ -73494,7 +73433,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 928,
+   "triangles": 1000,
    "size": [
     1.52,
     0.75,
@@ -73644,7 +73583,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1376,
+   "triangles": 1448,
    "size": [
     1.52,
     0.941,
@@ -73788,7 +73727,6 @@
     "school",
     "teaching",
     "television",
-    "trolley",
     "tv",
     "video"
    ],
@@ -75047,7 +74985,7 @@
   },
   {
    "id": "SL_Bibs_01",
-   "name": "Team bibs on pegs",
+   "name": "Team bibs on hooks",
    "type": "school/gym/bibs",
    "tags": [
     "bibs",
@@ -75100,7 +75038,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Pegs",
+     "part": "Hooks",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -76471,17 +76409,17 @@
   },
   {
    "id": "SL_Hoops_01",
-   "name": "Hoops on a peg rail",
+   "name": "Hoops on a hook rail",
    "type": "school/gym/hoops",
    "tags": [
     "classroom",
     "cool",
     "gym",
+    "hooks",
     "hoops",
     "hula",
     "new",
     "party",
-    "pegs",
     "physical-education",
     "rack",
     "school",
@@ -76524,7 +76462,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Pegs",
+     "part": "Hooks",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -76672,21 +76610,21 @@
   },
   {
    "id": "SL_JumpRopes_01",
-   "name": "Jump ropes on pegs",
+   "name": "Jump ropes on hooks",
    "type": "school/gym/jump-ropes",
    "tags": [
     "bright",
     "classroom",
     "green",
     "gym",
+    "hooks",
     "jump",
+    "jumping",
     "new",
-    "pegs",
     "physical-education",
     "plain",
     "ropes",
     "school",
-    "skipping",
     "sport",
     "standard"
    ],
@@ -76725,7 +76663,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Pegs",
+     "part": "Hooks",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -78244,20 +78182,19 @@
   },
   {
    "id": "SL_CoatHooks_01",
-   "name": "Coat pegs with children's coats",
+   "name": "Coat hooks with children's coats",
    "type": "school/hall/coat-hooks",
    "tags": [
     "bright",
     "classroom",
-    "cloakroom",
     "coat",
+    "coatroom",
     "cool",
     "corridor",
     "hallway",
     "hooks",
     "jackets",
     "new",
-    "pegs",
     "school",
     "warm"
    ],
@@ -78584,7 +78521,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Spout and tap",
+     "part": "Spout and faucet",
      "swatch": 27,
      "hex": "#D4AF37"
     }
@@ -79769,12 +79706,11 @@
   },
   {
    "id": "SL_LockerBench_01",
-   "name": "Changing room bench",
+   "name": "Locker room bench",
    "type": "school/hall/locker-bench",
    "tags": [
     "bench",
     "blue",
-    "changing",
     "classroom",
     "corridor",
     "dark-wood",
@@ -80796,7 +80732,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2580,
+   "triangles": 2550,
    "size": [
     1.23,
     1.044,
@@ -81186,8 +81122,7 @@
     "new",
     "school",
     "supplies",
-    "teal",
-    "trolley"
+    "teal"
    ],
    "rigged": false,
    "interactive": false,
@@ -82371,9 +82306,9 @@
      "pivot": [
       0.0,
       0.604,
-      -0.0
+      -0.007
      ],
-     "limit": -28,
+     "limit": -31.5,
      "rest": 0.0
     }
    },
@@ -82609,8 +82544,7 @@
     "green",
     "new",
     "red",
-    "school",
-    "trolley"
+    "school"
    ],
    "rigged": false,
    "interactive": false,
@@ -84131,7 +84065,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2132,
+   "triangles": 2144,
    "size": [
     1.524,
     1.22,
@@ -85150,7 +85084,7 @@
    "triangles": 1500,
    "size": [
     1.25,
-    0.844,
+    0.847,
     0.625
    ],
    "glb": "models/SL_Xylophone_01.glb",
@@ -85778,7 +85712,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1644,
+   "triangles": 1704,
    "size": [
     0.238,
     0.369,
@@ -86686,7 +86620,6 @@
     "cabinet",
     "chemical",
     "classroom",
-    "cupboard",
     "gray",
     "green",
     "lab",
@@ -86717,7 +86650,7 @@
      "pivot": [
       -0.435,
       1.295,
-      0.2
+      0.191
      ],
      "limit": -105,
      "rest": 0.0
@@ -86732,7 +86665,7 @@
      "pivot": [
       -0.435,
       0.435,
-      0.2
+      0.191
      ],
      "limit": -105,
      "rest": 0.0
@@ -86747,7 +86680,7 @@
      "pivot": [
       0.435,
       1.295,
-      0.2
+      0.191
      ],
      "limit": 105,
      "rest": 0.0
@@ -86762,7 +86695,7 @@
      "pivot": [
       0.435,
       0.435,
-      0.2
+      0.191
      ],
      "limit": 105,
      "rest": 0.0
@@ -87712,13 +87645,12 @@
   },
   {
    "id": "SL_FumeCupboard_01",
-   "name": "Fume cupboard with sliding sash",
-   "type": "school/science/fume-cupboard",
+   "name": "Fume hood with sliding sash",
+   "type": "school/science/fume-hood",
    "tags": [
     "blue",
     "chemistry",
     "classroom",
-    "cupboard",
     "fume",
     "hood",
     "lab",
@@ -87750,7 +87682,7 @@
      "pivot": [
       -0.595,
       0.4625,
-      0.395
+      0.386
      ],
      "limit": -105,
      "rest": 0.0
@@ -87765,7 +87697,7 @@
      "pivot": [
       0.595,
       0.4625,
-      0.395
+      0.386
      ],
      "limit": 105,
      "rest": 0.0
@@ -88221,7 +88153,7 @@
      "pivot": [
       -0.854,
       0.3815,
-      0.555
+      0.546
      ],
      "limit": -105,
      "rest": 0.0
@@ -88251,7 +88183,7 @@
      "pivot": [
       -0.854,
       0.3815,
-      -0.555
+      -0.546
      ],
      "limit": 105,
      "rest": 0.0
@@ -88281,7 +88213,7 @@
      "pivot": [
       0.854,
       0.3815,
-      0.555
+      0.546
      ],
      "limit": 105,
      "rest": 0.0
@@ -88296,7 +88228,7 @@
      "pivot": [
       0.854,
       0.3815,
-      -0.555
+      -0.546
      ],
      "limit": -105,
      "rest": 0.0
@@ -88315,7 +88247,7 @@
      "hex": "#2F5F8F"
     },
     {
-     "part": "Worktop",
+     "part": "Countertop",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -88325,7 +88257,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Frame and tap",
+     "part": "Frame and faucet",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -88405,7 +88337,7 @@
      "pivot": [
       -0.864,
       0.3815,
-      0.3
+      0.291
      ],
      "limit": -105,
      "rest": 0.0
@@ -88435,7 +88367,7 @@
      "pivot": [
       0.284,
       0.3815,
-      0.3
+      0.291
      ],
      "limit": 105,
      "rest": 0.0
@@ -88514,7 +88446,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Worktop",
+     "part": "Countertop",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -88529,7 +88461,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Sockets",
+     "part": "Outlets",
      "swatch": 59,
      "hex": "#EDEDE8"
     }
@@ -88601,7 +88533,7 @@
    ],
    "paintable": [
     {
-     "part": "Worktop",
+     "part": "Countertop",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -89732,7 +89664,7 @@
       2.29,
       0.17
      ],
-     "limit": -0.07,
+     "limit": -0.055,
      "rest": 0.0
     },
     "Lever": {
@@ -89823,7 +89755,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3968,
+   "triangles": 3940,
    "size": [
     0.594,
     1.89,
@@ -92280,7 +92212,6 @@
     "new",
     "pink",
     "red",
-    "rubber",
     "school",
     "stationery",
     "supplies",
@@ -93247,7 +93178,7 @@
    ],
    "paintable": [
     {
-     "part": "Paint",
+     "part": "Barrel",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -93334,7 +93265,7 @@
    ],
    "paintable": [
     {
-     "part": "Paint",
+     "part": "Barrel",
      "swatch": 103,
      "hex": "#2F6F9F"
     },
@@ -95420,6 +95351,291 @@
    ]
   },
   {
+   "id": "SL_NoticeBoard_01",
+   "name": "Glazed bulletin board",
+   "type": "school/wall/bulletin-board",
+   "tags": [
+    "aluminum",
+    "blue",
+    "board",
+    "bulletin",
+    "classroom",
+    "doors",
+    "fittings",
+    "glass",
+    "new",
+    "papers",
+    "pins",
+    "school",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1756,
+   "size": [
+    1.23,
+    0.9,
+    0.087
+   ],
+   "glb": "models/SL_NoticeBoard_01.glb",
+   "thumb": "thumbs/SL_NoticeBoard_01.png",
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.606,
+      0.0,
+      0.061
+     ],
+     "limit": -100,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.606,
+      0.0,
+      0.061
+     ],
+     "limit": 100,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SL_NoticeBoard_02",
+    "SL_NoticeBoard_03"
+   ],
+   "interactions": "models/SL_NoticeBoard_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Pin surface",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Door frames",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Aluminum",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "2": "#6B4A2E",
+      "35": "#C49A5E",
+      "26": "#4A3322"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "2": "#2F5F8F",
+      "35": "#8A8D91",
+      "26": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SL_NoticeBoard_02",
+   "name": "Long decorated cork board",
+   "type": "school/wall/bulletin-board",
+   "tags": [
+    "autumn",
+    "board",
+    "border",
+    "bulletin",
+    "classroom",
+    "cork",
+    "display",
+    "fittings",
+    "new",
+    "school",
+    "teal",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1660,
+   "size": [
+    2.4,
+    1.2,
+    0.03
+   ],
+   "glb": "models/SL_NoticeBoard_02.glb",
+   "thumb": "thumbs/SL_NoticeBoard_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SL_NoticeBoard_01",
+    "SL_NoticeBoard_03"
+   ],
+   "paintable": [
+    {
+     "part": "Pin surface",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Border",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Notices",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "89": "#E8922A",
+      "6": "#E9DCC0",
+      "76": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Winter",
+     "hex": "#56708F",
+     "swap": {
+      "35": "#56708F",
+      "89": "#E6E2D6",
+      "6": "#E6E2D6",
+      "76": "#7FB3C8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SL_NoticeBoard_03",
+   "name": "Easel sign",
+   "type": "school/wall/bulletin-board",
+   "tags": [
+    "arrow",
+    "classroom",
+    "dark",
+    "easel",
+    "fittings",
+    "new",
+    "oak",
+    "school",
+    "sign",
+    "stand",
+    "steel",
+    "welcome"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    0.656,
+    1.515,
+    0.626
+   ],
+   "glb": "models/SL_NoticeBoard_03.glb",
+   "thumb": "thumbs/SL_NoticeBoard_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SL_NoticeBoard_01",
+    "SL_NoticeBoard_02"
+   ],
+   "paintable": [
+    {
+     "part": "Legs",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Board",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Poster edge",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Poster",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Arrow",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "1": "#1B1B1E",
+      "75": "#3F7D3A",
+      "6": "#E9DCC0",
+      "13": "#E8922A"
+     }
+    },
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {
+      "0": "#A9B4BC",
+      "1": "#4A525A",
+      "75": "#8E2F2A",
+      "6": "#E6E2D6",
+      "13": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
    "id": "SL_Clock_01",
    "name": "Round wall clock",
    "type": "school/wall/clock",
@@ -95657,291 +95873,6 @@
    ]
   },
   {
-   "id": "SL_NoticeBoard_01",
-   "name": "Glazed notice board",
-   "type": "school/wall/notice-board",
-   "tags": [
-    "aluminum",
-    "blue",
-    "board",
-    "classroom",
-    "doors",
-    "fittings",
-    "glass",
-    "new",
-    "notice",
-    "papers",
-    "pins",
-    "school",
-    "walnut"
-   ],
-   "rigged": false,
-   "interactive": true,
-   "triangles": 1756,
-   "size": [
-    1.23,
-    0.9,
-    0.087
-   ],
-   "glb": "models/SL_NoticeBoard_01.glb",
-   "thumb": "thumbs/SL_NoticeBoard_01.png",
-   "parts": {
-    "Door1": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.606,
-      0.0,
-      0.061
-     ],
-     "limit": -100,
-     "rest": 0.0
-    },
-    "Door2": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.606,
-      0.0,
-      0.061
-     ],
-     "limit": 100,
-     "rest": 0.0
-    }
-   },
-   "clips": [],
-   "variants": [
-    "SL_NoticeBoard_02",
-    "SL_NoticeBoard_03"
-   ],
-   "interactions": "models/SL_NoticeBoard_01.interactions.json",
-   "paintable": [
-    {
-     "part": "Case",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Pin surface",
-     "swatch": 35,
-     "hex": "#C49A5E"
-    },
-    {
-     "part": "Door frames",
-     "swatch": 26,
-     "hex": "#5A5F66"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Aluminum",
-     "hex": "#A9B4BC",
-     "swap": {}
-    },
-    {
-     "name": "Walnut",
-     "hex": "#6B4A2E",
-     "swap": {
-      "2": "#6B4A2E",
-      "35": "#C49A5E",
-      "26": "#4A3322"
-     }
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F5F8F",
-     "swap": {
-      "2": "#2F5F8F",
-      "35": "#8A8D91",
-      "26": "#2B3A55"
-     }
-    }
-   ]
-  },
-  {
-   "id": "SL_NoticeBoard_02",
-   "name": "Long decorated cork board",
-   "type": "school/wall/notice-board",
-   "tags": [
-    "autumn",
-    "board",
-    "border",
-    "bulletin",
-    "classroom",
-    "cork",
-    "display",
-    "fittings",
-    "new",
-    "school",
-    "teal",
-    "winter"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 1660,
-   "size": [
-    2.4,
-    1.2,
-    0.03
-   ],
-   "glb": "models/SL_NoticeBoard_02.glb",
-   "thumb": "thumbs/SL_NoticeBoard_02.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "SL_NoticeBoard_01",
-    "SL_NoticeBoard_03"
-   ],
-   "paintable": [
-    {
-     "part": "Pin surface",
-     "swatch": 35,
-     "hex": "#C49A5E"
-    },
-    {
-     "part": "Border",
-     "swatch": 89,
-     "hex": "#5FA5A0"
-    },
-    {
-     "part": "Notices",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
-     "part": "Leaves",
-     "swatch": 76,
-     "hex": "#2E6A4A"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Teal",
-     "hex": "#C49A5E",
-     "swap": {}
-    },
-    {
-     "name": "Autumn",
-     "hex": "#C49A5E",
-     "swap": {
-      "35": "#C49A5E",
-      "89": "#E8922A",
-      "6": "#E9DCC0",
-      "76": "#8E2F2A"
-     }
-    },
-    {
-     "name": "Winter",
-     "hex": "#56708F",
-     "swap": {
-      "35": "#56708F",
-      "89": "#E6E2D6",
-      "6": "#E6E2D6",
-      "76": "#7FB3C8"
-     }
-    }
-   ]
-  },
-  {
-   "id": "SL_NoticeBoard_03",
-   "name": "Easel sign",
-   "type": "school/wall/notice-board",
-   "tags": [
-    "arrow",
-    "classroom",
-    "dark",
-    "easel",
-    "fittings",
-    "new",
-    "oak",
-    "school",
-    "sign",
-    "stand",
-    "steel",
-    "welcome"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 428,
-   "size": [
-    0.656,
-    1.515,
-    0.626
-   ],
-   "glb": "models/SL_NoticeBoard_03.glb",
-   "thumb": "thumbs/SL_NoticeBoard_03.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "SL_NoticeBoard_01",
-    "SL_NoticeBoard_02"
-   ],
-   "paintable": [
-    {
-     "part": "Legs",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Board",
-     "swatch": 1,
-     "hex": "#6B4A2E"
-    },
-    {
-     "part": "Poster edge",
-     "swatch": 75,
-     "hex": "#2E4A7A"
-    },
-    {
-     "part": "Poster",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
-     "part": "Arrow",
-     "swatch": 13,
-     "hex": "#B8443B"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Oak",
-     "hex": "#C9A06A",
-     "swap": {}
-    },
-    {
-     "name": "Dark",
-     "hex": "#6B4A2E",
-     "swap": {
-      "0": "#6B4A2E",
-      "1": "#1B1B1E",
-      "75": "#3F7D3A",
-      "6": "#E9DCC0",
-      "13": "#E8922A"
-     }
-    },
-    {
-     "name": "Steel",
-     "hex": "#A9B4BC",
-     "swap": {
-      "0": "#A9B4BC",
-      "1": "#4A525A",
-      "75": "#8E2F2A",
-      "6": "#E6E2D6",
-      "13": "#2B3A55"
-     }
-    }
-   ]
-  },
-  {
    "id": "SL_Pennant_01",
    "name": "Pennants on a cord",
    "type": "school/wall/pennants",
@@ -96043,8 +95974,8 @@
     "new",
     "photo",
     "picture",
-    "pupils",
     "school",
+    "students",
     "walnut"
    ],
    "rigged": false,
@@ -96109,7 +96040,7 @@
   },
   {
    "id": "SL_ClassPicture_02",
-   "name": "Grid of pupil portraits",
+   "name": "Grid of student portraits",
    "type": "school/wall/picture",
    "tags": [
     "board",
@@ -105656,7 +105587,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 8964,
+   "triangles": 8974,
    "size": [
     3.06,
     3.386,
@@ -105967,7 +105898,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 7494,
+   "triangles": 7498,
    "size": [
     3.06,
     3.386,
@@ -106282,7 +106213,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9482,
+   "triangles": 9432,
    "size": [
     3.171,
     3.318,
@@ -106315,37 +106246,7 @@
      ],
      "pivot": [
       0.7462,
-      0.4803,
-      -2.1
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -1.0676,
-      0.3306,
-      3.7
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8284,
-      0.3503,
+      0.5,
       -2.1
      ],
      "limit": 360.0,

@@ -704,7 +704,7 @@ def _sliding_door(p, role, x0, x1, y, z0, z1, travel):
     with p.part(role, pivot=((x0 + x1) / 2, y, (z0 + z1) / 2), kind="slide", axis="x", limit=travel):
         outline = school.kit.rrect(x0, x1, z0, z1, 0.004, seg=1)
         hole = school.kit.rrect(x0 + 0.018, x1 - 0.018, z0 + 0.018, z1 - 0.018, 0.002, seg=1)
-        school.kit.frame(p, METAL, outline, hole, "y", y - 0.004, y + 0.004, bev=0.002)
+        school.kit.frame(p, METAL, outline, hole, "y", y - 0.0055, y + 0.0055, bev=0.002)    # fills its track
         school.kit.pane(p, "y", y, school.kit.rrect(x0 + 0.012, x1 - 0.012, z0 + 0.012, z1 - 0.012, 0.002, seg=1))
         pull = x1 - 0.045 if travel > 0 else x0 + 0.045
         school.block(p, HANDLE, (pull - 0.008, y - 0.009, 1.02), (pull + 0.008, y - 0.001, 1.16))
@@ -777,7 +777,17 @@ def _glazed_leaf(p, role, hinge_x, toward, y, z0, z1, wide):
         knob = hinge_x + toward * (wide - 0.022)
         school.kit.disc(p, GOLD, (knob, y - 0.019, (z0 + z1) / 2), 0.012, 0.018, n=8)
         for z in (z0 + 0.1, z1 - 0.1):
-            school.kit.disc(p, HANDLE, (hinge_x, y - 0.011, z), 0.008, 0.07, n=8, axis="z")
+            school.kit.disc(p, HANDLE, (hinge_x, y - 0.011, z), 0.008, 0.04, n=6, axis="z")
+    for z in (z0 + 0.1, z1 - 0.1):
+        _case_knuckles(p, hinge_x, toward, y, z)
+
+
+def _case_knuckles(p, hinge_x, toward, y, z):
+    """The case's half of a door hinge: a knuckle above and below the door's on the same pin and a leaf back into the case's front."""
+    for dz in (-0.0285, 0.0285):
+        school.kit.disc(p, HANDLE, (hinge_x, y - 0.011, z + dz), 0.0088, 0.018, n=5, axis="z")
+    x0, x1 = sorted((hinge_x - toward * 0.0095, hinge_x - toward * 0.0008))
+    school.block(p, HANDLE, (x0, y - 0.011, z - 0.036), (x1, y + 0.016, z + 0.036))
 
 
 @piece("TrophyCase02")
@@ -787,13 +797,13 @@ def wall_cabinet():
     school.carcass(p, WOOD, VELVET, (-0.6, -0.27, -0.5), (0.6, 0.0, 0.5), wall=0.035, bev=0.008)
     school.block(p, WOOD, (-0.615, -0.285, 0.492), (0.615, 0.0, 0.522), cut=0.01)
     school.block(p, WOOD, (-0.615, -0.285, -0.522), (0.615, 0.0, -0.492), cut=0.01)
-    school.block(p, WARM, (-0.45, -0.22, 0.454), (0.45, -0.17, 0.467), cut=0.004)
+    school.block(p, WARM, (-0.45, -0.22, 0.454), (0.45, -0.17, 0.467))
     _glass_shelf(p, 0.567, -0.23, -0.031, -0.02, (0.0,))
     floor = -0.466
-    _cup(p, (-0.3, -0.135, floor), GOLD, WOOD, k=0.9, n=10)
-    _column(p, (0.27, -0.13, floor), SILVER, MARBLE, k=0.82, n=8)
-    _star(p, (-0.25, -0.13, -0.02), COPPER, WOOD, k=0.85, n=10)
-    _medal(p, (0.27, -0.13, -0.02), GOLD, WOOD, k=1.0, n=12)
+    _cup(p, (-0.3, -0.135, floor), GOLD, WOOD, k=0.9, n=8)
+    _column(p, (0.27, -0.13, floor), SILVER, MARBLE, k=0.82, n=7)
+    _star(p, (-0.25, -0.13, -0.02), COPPER, WOOD, k=0.85, n=8)
+    _medal(p, (0.27, -0.13, -0.02), GOLD, WOOD, k=1.0, n=9)
     for role, toward in (("DoorLeft", 1), ("DoorRight", -1)):
         _glazed_leaf(p, role, -toward * 0.585, toward, -0.281, -0.487, 0.487, 0.583)
     p.emit("light", "Case", (0.0, -0.19, 0.44))
@@ -1022,10 +1032,10 @@ def lost_and_found_box():
 
 def _s_hook(p, x, rail_z):
     """An S hook over a rail that runs along X at y = 0. Returns the point the coat loop hangs on."""
-    top = [(x, 0.026, rail_z - 0.02), (x, 0.026, rail_z + 0.02), (x, 0.0, rail_z + 0.028), (x, -0.024, rail_z + 0.014),
+    top = [(x, 0.026, rail_z - 0.02), (x, 0.026, rail_z + 0.02), (x, 0.0, rail_z + 0.020), (x, -0.024, rail_z + 0.010),
            (x, -0.012, rail_z - 0.03), (x, 0.0, rail_z - 0.062), (x, -0.022, rail_z - 0.072), (x, -0.038, rail_z - 0.05)]
     school.bent_tube(p, METAL, top, 0.0055, bend=0.015, n=4, seg=1)
-    return (x, -0.018, rail_z - 0.058)
+    return (x, -0.018, rail_z - 0.073)
 
 
 def _mitten(p, colour, cuff, at, side):

@@ -108,10 +108,9 @@ def _face(p):
     holes = [(None, socket), (None, [(-x, z) for x, z in socket[::-1]]), (None, nose)]
     school.kit.painted(p, BONE, outline, holes, lambda u, v: (u, _face_y(u), v), (0, -1, 0), depth=(0, 0.04, 0))
     # the dark floor of the eye sockets and the nose, set inside the holes
-    school.block(p, DARK, (-0.058, -0.064, 1.622), (0.058, -0.050, 1.697))
+    school.block(p, DARK, (-0.058, -0.064, 1.649), (0.058, -0.050, 1.697))
+    school.block(p, DARK, (-0.019, -0.064, 1.624), (0.019, -0.050, 1.649))
     for s in (-1, 1):
-        brow = [(s * x, _face_y(x) + 0.002, z) for x, z in ((0.008, 1.690), (0.027, 1.699), (0.047, 1.699), (0.062, 1.686))]
-        _bone(p, brow, (0.0045, 0.006, 0.0055, 0.0045), n=3)
         cheek = [(s * 0.056, -0.076, 1.648), (s * 0.075, -0.045, 1.649), (s * 0.076, -0.005, 1.656), (s * 0.066, 0.014, 1.664)]
         _bone(p, cheek, (0.009, 0.0065, 0.0055, 0.007), n=4)
 

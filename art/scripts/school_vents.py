@@ -13,7 +13,7 @@ butt together exactly.
 Wall vents (Vent_01, Vent_02) have the wall plane at y = 0: the duct goes back into the wall (+Y), frame and cover in front.
 
 Parts (size, place, what each touches):
-  duct sheet: one shell per piece, flanges overlap its ends by 3 mm, seam bands round the middle.
+  duct sheet: one shell per piece, flanges sit round its ends, flush, seam bands round the middle.
   wall frame: flat ring on y 0..-0.012, its hole overlapping the duct sheet.
   cover: frame plus slanted louver blades whose ends sink into the side bars, four screws, hinge knuckles or runners.
 """
@@ -117,7 +117,7 @@ def flange(p, axis, end, inward, center=0.0):
     """A bolted end flange in the plane across `axis` at `end`; `inward` (+1 or -1) points into the duct, where the nuts are."""
     hx, hz = BORE_HX + T, BORE_HZ + T
     outer = kit.rrect(center - hx - FLANGE_W, center + hx + FLANGE_W, 0.0, BORE_MID + hz + FLANGE_W, 0.006, seg=1)
-    hole = kit.rrect(center - hx + T / 2, center + hx - T / 2, BORE_Z - T / 2, BORE_MID + BORE_HZ + T / 2, 0.002, seg=1)
+    hole = kit.rrect(center - hx, center + hx, BORE_Z - T, BORE_MID + hz, 0.0005, seg=1)    # round the sheet, which runs to the end
     back = end + inward * FLANGE_T
     kit.frame(p, FLANGE, outer, hole, axis, end, back, bev=0.003)
     bolt_x, bolt_lo, bolt_hi = hx + FLANGE_W / 2, FLANGE_W / 2, BORE_MID + hz + FLANGE_W / 2
@@ -264,7 +264,7 @@ def ceiling_diffuser():
 # ---- duct run ---------------------------------------------------------------------------------------------------------------------
 
 def _straight_run(p):
-    straight_shell(p, [-0.748, 0.0, 0.748], BORE_HX, BORE_Z, BORE_Z + 2 * BORE_HZ)
+    straight_shell(p, [-0.75, 0.0, 0.75], BORE_HX, BORE_Z, BORE_Z + 2 * BORE_HZ)
     _band(p, "y", 0.0, 0.0)
     flange(p, "y", -0.75, 1)
     flange(p, "y", 0.75, -1)
@@ -279,12 +279,12 @@ def duct_straight():
 
 def _elbow_path(collar, radius, steps):
     """(point, lateral, creased) stations: a straight collar, a quarter turn toward +X, a second collar. Inlet at (0, 0)."""
-    out = [(Vector((0, 0.002, 0)), Vector((1, 0, 0)), False), (Vector((0, collar, 0)), Vector((1, 0, 0)), False)]
+    out = [(Vector((0, 0, 0)), Vector((1, 0, 0)), False), (Vector((0, collar, 0)), Vector((1, 0, 0)), False)]
     for i in range(1, steps + 1):
         phi = pi - (pi / 2) * i / steps
         radial = Vector((cos(phi), sin(phi), 0))
         out.append((Vector((radius, collar, 0)) + radial * radius, -radial, i < steps))
-    out.append((Vector((radius + collar - 0.002, collar + radius, 0)), Vector((0, -1, 0)), False))
+    out.append((Vector((radius + collar, collar + radius, 0)), Vector((0, -1, 0)), False))
     return out
 
 

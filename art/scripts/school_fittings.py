@@ -169,8 +169,8 @@ def bookshelf_low():
 def _end_panel(p, s):
     """One end of a stack: a wood panel between two steel posts, all within its own section, so two sections side by side make one
     post of twice the width. `s` is -1 or 1."""
-    outer, wood_in, post_in = s * 0.475, s * 0.463, s * 0.459
-    lib.block(p, WALNUT, (min(outer, wood_in), -0.284, 0.04), (max(outer, wood_in), 0.284, 1.846))
+    outer, face, wood_in, post_in = s * 0.475, s * 0.473, s * 0.463, s * 0.459
+    lib.block(p, WALNUT, (min(face, wood_in), -0.284, 0.04), (max(face, wood_in), 0.284, 1.846))     # set in from the posts
     for y0, y1 in ((-0.31, -0.28), (0.28, 0.31)):
         kit.block(p, DARK, (min(outer, post_in), y0, 0.0), (max(outer, post_in), y1, 1.85), r=0.002, bev=0.001, axis="z")
 
@@ -349,7 +349,7 @@ def _card_front(p, cx, cz):
 
 
 def _card_tray(p, cx, cz):
-    low = cz - 0.066
+    low = cz - 0.0692                      # its floor rides on the shelf under it
     lib.block(p, CASE_WOOD, (cx - 0.068, -0.212, low), (cx + 0.068, 0.17, low + 0.007))
     for s in (-1, 1):
         x0, x1 = sorted((cx + s * 0.069, cx + s * 0.062))
@@ -871,17 +871,17 @@ def fire_alarm():
     return p
 
 
-def _knuckles(p, pivot, radius, toward):
-    """The case's half of a hinge: a pin cap above and below the door's barrel, each with a tab back into the case."""
+def _knuckles(p, pivot, radius, toward, face):
+    """The case's half of a hinge: a pin cap above and below the door's barrel, each with a tab back into the case's front at y = `face`."""
     x, y, z = pivot
     for mid in (z - 0.0265, z + 0.0265):
         kit.disc(p, GALV, (x, y, mid), radius, 0.012, n=12, axis="z")
         x0, x1 = sorted((x, x + toward * 0.022))
-        lib.block(p, GALV, (x0, y - radius * 0.7, mid - 0.0052), (x1, y + radius * 0.7, mid + 0.0052))
+        lib.block(p, GALV, (x0, y - radius * 0.7, mid - 0.0052), (x1, face + 0.002, mid + 0.0052))
 
 
-def _glass_door(p, role, hinge_side, hinge, box, colour):
-    """A framed glass door. hinge: (x, y) of the pivot line; box: (x0, x1, z0, z1, thickness); its barrel and the case's knuckles
+def _glass_door(p, role, hinge_side, hinge, box, colour, face):
+    """A framed glass door before a case whose front is at y = `face`. hinge: (x, y) of the pivot line; box: (x0, x1, z0, z1, thickness); its barrel and the case's knuckles
     sit at a quarter and three quarters of its height."""
     x0, x1, z0, z1, thick = box
     hx, y = hinge
@@ -899,7 +899,7 @@ def _glass_door(p, role, hinge_side, hinge, box, colour):
             kit.barrel(p, GALV, "z", (hx, y, z), z - 0.02, z + 0.02, thick / 2)
     toward = 1 if hinge_side == LEFT else -1
     for z in spots:
-        _knuckles(p, (hx, y, z), thick / 2, toward)
+        _knuckles(p, (hx, y, z), thick / 2, toward, face)
 
 
 def _reel(p, y):
@@ -947,7 +947,7 @@ def fire_hose():
     _hose(p)
     lib.rod(p, GALV, (-0.27, -0.012, -0.29), (-0.27, -0.09, -0.29), 0.018, n=8)
     lib.lathe(p, RED, [(-0.103, 0.035), (-0.09, 0.045), (-0.078, 0.035)], centre=(-0.27, -0.29), axis="y", n=10)
-    _glass_door(p, GLASS_DOOR, LEFT, (-0.358, -0.242), (-0.35, 0.35, -0.35, 0.35, 0.022), MAROON)
+    _glass_door(p, GLASS_DOOR, LEFT, (-0.358, -0.242), (-0.35, 0.35, -0.35, 0.35, 0.022), MAROON, -0.228)
     return p
 
 
@@ -968,7 +968,7 @@ def fire_cabinet():
     school.carcass(p, ENAMEL, GALV, (-0.17, -0.2, -0.33), (0.17, 0.0, 0.33), wall=0.018)
     _graft(p, decor_clutter.fire_extinguisher(), (0.012, -0.102, -0.3125))
     lib.block(p, DARK, (-0.06, -0.03, 0.02), (0.085, -0.016, 0.045))
-    _glass_door(p, GLASS_DOOR, LEFT, (-0.178, -0.211), (-0.17, 0.17, -0.33, 0.33, 0.02), MAROON)
+    _glass_door(p, GLASS_DOOR, LEFT, (-0.178, -0.211), (-0.17, 0.17, -0.33, 0.33, 0.02), MAROON, -0.2)
     return p
 
 
@@ -1028,7 +1028,7 @@ def glazed_board():
     cork = kit.rrect(-0.577, 0.577, -0.427, 0.427, 0.004, seg=1)
     kit.painted(p, TAN, cork, _pinned(p, papers, face), lambda u, v: (u, face, v), FRONT, depth=(0, 0.006, 0))
     for role, side, hx, x0, x1 in (("Door1", LEFT, -0.606, -0.598, -0.001), ("Door2", "right", 0.606, 0.001, 0.598)):
-        _glass_door(p, role, side, (hx, -0.061), (x0, x1, -0.448, 0.448, 0.018), GRAPHITE)
+        _glass_door(p, role, side, (hx, -0.061), (x0, x1, -0.448, 0.448, 0.018), GRAPHITE, -0.052)
     return p
 
 

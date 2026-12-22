@@ -74,7 +74,7 @@ _group("school_boards", "teaching", """
     ProjectorScreen_02 | Projector screen, rolled up | boards/projector-screen | screen closed wall | projector-screen
     OverheadProjector_01 | Overhead projector | equipment/overhead-projector | projector transparency lamp |
     Projector_01 | Ceiling projector on a pole | equipment/projector | beamer mount lens ceiling |
-    AVCart_01 | TV cart with tube television | equipment/av-cart | tv television crt video player trolley |
+    AVCart_01 | TV cart with tube television | equipment/av-cart | tv television crt video player |
     Globe_01 | Desk globe | geography/globe | globe world earth desk continents | globe
     Globe_02 | Floor globe | geography/globe | globe antique world floor library | globe
     WallMap_01 | Pull-down world map | geography/map | map world continents wall | wall-map
@@ -97,7 +97,7 @@ _group("school_supply", "supplies stationery", """
     Scissors_01 | Scissors | supplies/scissors | cutting craft blades |
     GlueBottle_01 | Glue bottle | supplies/glue | glue craft | glue
     GlueStick_01 | Glue stick | supplies/glue | glue craft | glue
-    Eraser_01 | Pencil eraser | supplies/eraser | rubber |
+    Eraser_01 | Pencil eraser | supplies/eraser | school stationery |
     ChalkBox_01 | Chalk box with felt eraser | supplies/chalk | chalk blackboard eraser |
     Notebook_01 | Spiral notebook | supplies/notebook | notebook writing paper spiral | notebook
     Notebook_02 | Marbled composition book | supplies/notebook | notebook writing paper composition | notebook
@@ -123,7 +123,7 @@ _group("school_bags", "bag student carry", """
     Backpack_03 | Child's animal backpack | bags/backpack | backpack child kindergarten bear face | backpack
     Backpack_04 | Slumped open backpack | bags/backpack | backpack open books slumped | backpack
     Backpack_05 | Drawstring gym bag | bags/backpack | drawstring sack gym sport | backpack
-    GymBag_01 | Duffel gym bag | bags/gym-bag | duffel sport holdall |
+    GymBag_01 | Duffel gym bag | bags/gym-bag | duffel sport |
 """)
 
 _group("school_vents", "ventilation", """
@@ -137,7 +137,7 @@ _group("school_vents", "ventilation", """
 """)
 
 _group("school_clean", "janitor cleaning", """
-    JanitorCart_01 | Janitor's cart | janitor/cart | cart trolley custodian bag supplies |
+    JanitorCart_01 | Janitor's cart | janitor/cart | cart custodian bag supplies |
     FloorPolisher_01 | Floor polisher | janitor/floor-machine | floor polisher buffer waxing machine | floor-machine
     FloorScrubber_01 | Walk-behind floor scrubber | janitor/floor-machine | floor scrubber machine squeegee gym hall | floor-machine
     MopBucket_01 | Mop bucket with wringer | janitor/mop | mop bucket wringer wheels water | mop
@@ -161,7 +161,7 @@ _group("school_fittings", "fittings", """
     Bookshelf_01 | Low classroom bookcase | library/bookshelf | bookcase books shelf library | bookshelf
     Bookshelf_02 | Two-sided library stack | library/bookshelf | library stack shelving books | bookshelf
     Bookshelf_03 | Cubbies with sliding tubs | library/cubbies | cubbies bins storage kindergarten tubs | bookshelf
-    BookCart_01 | Library book cart | library/book-cart | cart trolley books casters |
+    BookCart_01 | Library book cart | library/book-cart | cart books casters |
     CardCatalog_01 | Card catalog on legs | library/card-catalog | card catalog drawers |
     Clock_01 | Round wall clock | wall/clock | clock time wall | clock
     Clock_02 | Two-faced hall clock | wall/clock | hall corridor clock two faces | clock
@@ -170,8 +170,8 @@ _group("school_fittings", "fittings", """
     Bell_03 | Brass hand bell | wall/bell | hand bell teacher ring brass | bell
     ExitSign_01 | Lit exit sign | safety/exit-sign | exit sign emergency light running man | exit-sign
     ExitSign_02 | Exit sign with emergency lamps | safety/exit-sign | exit sign emergency lamps light | exit-sign
-    ClassPicture_01 | Framed class photograph | wall/picture | class photo picture pupils frame | class-picture
-    ClassPicture_02 | Grid of pupil portraits | wall/picture | portraits yearbook grid photos board | class-picture
+    ClassPicture_01 | Framed class photograph | wall/picture | class photo picture students frame | class-picture
+    ClassPicture_02 | Grid of student portraits | wall/picture | portraits yearbook grid photos board | class-picture
     ClassPicture_03 | Portrait of a principal | wall/picture | principal portrait painting gilt frame | class-picture
     ClassPicture_04 | Three small frames, one crooked | wall/picture | pictures frames wall crooked drawings | class-picture
     Pennant_01 | Pennants on a cord | wall/pennants | pennants bunting flags party banner |
@@ -180,9 +180,9 @@ _group("school_fittings", "fittings", """
     FireAlarm_01 | Fire alarm pull station | safety/fire-alarm | fire alarm pull station emergency | fire-safety
     FireHose_01 | Hose reel cabinet | safety/fire-hose | fire hose reel cabinet emergency | fire-safety
     FireCabinet_01 | Extinguisher cabinet | safety/fire-cabinet | fire extinguisher cabinet emergency | fire-safety
-    NoticeBoard_01 | Glazed notice board | wall/notice-board | notice board glass doors papers pins | notice-board
-    NoticeBoard_02 | Long decorated cork board | wall/notice-board | bulletin board cork display border | notice-board
-    NoticeBoard_03 | Easel sign | wall/notice-board | easel sign stand arrow welcome | notice-board
+    NoticeBoard_01 | Glazed bulletin board | wall/bulletin-board | bulletin board glass doors papers pins | bulletin-board
+    NoticeBoard_02 | Long decorated cork board | wall/bulletin-board | bulletin board cork display border | bulletin-board
+    NoticeBoard_03 | Easel sign | wall/bulletin-board | easel sign stand arrow welcome | bulletin-board
 """)
 
 _group("school_bus", "car vehicle modern bus student transport", """
@@ -198,7 +198,7 @@ _group("school_hall", "hallway corridor", """
     Locker_04 | Open locker in use | hall/locker | locker open books jacket shoes | locker
     Locker_05 | Dented pair of lockers | hall/locker | locker dented broken damaged door | locker
     Locker_06 | Hiding locker with sloped top | hall/locker | locker tall hide sloped top | locker
-    LockerBench_01 | Changing room bench | hall/locker-bench | locker room bench changing |
+    LockerBench_01 | Locker room bench | hall/locker-bench | locker room bench |
     HallBench_01 | Slat bench with back | hall/hall-bench | hall bench wood seat | hall-bench
     HallBench_02 | Padded hall bench | hall/hall-bench | hall bench upholstered seat | hall-bench
     TrophyCase_01 | Trophy case with sliding doors | hall/trophy-case | trophy display case cabinet glass | trophy-case
@@ -213,16 +213,16 @@ _group("school_hall", "hallway corridor", """
     DrinkingFountain_03 | Old porcelain drinking fountain | hall/drinking-fountain | old water fountain pedestal weathered | drinking-fountain
     LostFound_01 | Lost and found box | hall/lost-found | lost and found bin box clothes | lost-found
     LostFound_02 | Lost and found coat rack | hall/lost-found | lost and found rack coats hats | lost-found
-    CoatHooks_01 | Coat pegs with children's coats | hall/coat-hooks | coat hooks pegs cloakroom jackets |
+    CoatHooks_01 | Coat hooks with children's coats | hall/coat-hooks | coat hooks coatroom jackets |
     TrashCan_01 | Swing top trash can | hall/trash-can | trash can garbage bin | trash-can
     TrashCan_02 | Three bin recycling station | hall/trash-can | recycling station bins trash | trash-can
 """)
 
-_group("school_canteen", "cafeteria canteen lunchroom", """
+_group("school_canteen", "cafeteria lunchroom", """
     LunchTable_01 | Folding lunch table with stools | cafeteria/lunch-table | lunch table stools |
 """)
 
-_group("school_canteen_more", "cafeteria canteen lunchroom", """
+_group("school_canteen_more", "cafeteria lunchroom", """
     LunchTable_02 | Folded mobile lunch table with stools | cafeteria/lunch-table | lunch table folded stools rolling storage | lunch-table
     LunchTable_03 | Round lunch table with eight stools | cafeteria/lunch-table | round lunch table stools | lunch-table
     LunchTable_04 | Lunch table with attached benches | cafeteria/lunch-table | picnic bench lunch table | lunch-table
@@ -233,7 +233,7 @@ _group("school_canteen_more", "cafeteria canteen lunchroom", """
     LunchTray_01 | Five compartment lunch tray | cafeteria/lunch-tray | lunch tray compartment | lunch-tray
     LunchTray_02 | Lunch tray with a meal | cafeteria/lunch-tray | lunch tray meal milk food | lunch-tray
     LunchTray_03 | Stack of lunch trays | cafeteria/lunch-tray | lunch trays stack | lunch-tray
-    TrayRack_01 | Rolling tray rack | cafeteria/tray-rack | tray rack trolley rolling |
+    TrayRack_01 | Rolling tray rack | cafeteria/tray-rack | tray rack rolling |
     TrayStand_01 | Tray and cutlery stand | cafeteria/tray-stand | tray stand cutlery forks spoons |
     MilkCooler_01 | Chest milk cooler with crates | cafeteria/milk-cooler | milk cooler chest fridge cartons |
     MilkCrate_01 | Empty milk crate | cafeteria/milk-crate | milk crate plastic dairy box | milk-crate
@@ -243,7 +243,7 @@ _group("school_canteen_more", "cafeteria canteen lunchroom", """
     FoodWarmer_01 | Holding cabinet with food pans | cafeteria/food-warmer | food warmer holding cabinet pans kitchen |
     FloorMixer_01 | Planetary floor mixer | cafeteria/floor-mixer | kitchen mixer dough bakery floor bowl |
     SoupKettle_01 | Tilting soup kettle | cafeteria/soup-kettle | kitchen soup kettle tilting steam cooking |
-    CanteenBin_01 | Canteen bin on a dolly | cafeteria/canteen-bin | trash bin garbage can wheels |
+    CanteenBin_01 | Cafeteria trash can on a dolly | cafeteria/trash-can | trash bin garbage can wheels |
     MenuBoard_01 | Menu board with food pictures | cafeteria/menu-board | menu board lunch pictures wall |
     CondimentStand_01 | Condiment stand with pumps and napkins | cafeteria/condiment-stand | condiment station ketchup mustard napkins |
     LadleRack_01 | Wall rack of kitchen ladles | cafeteria/ladle-rack | kitchen ladle spoon whisk spatula rack wall |
@@ -255,10 +255,10 @@ _group("school_lab", "science lab laboratory", """
     LabBench_03 | Student lab table with trough sink | science/lab-bench | table student sink trough | lab-bench
     LabStool_01 | Round lab stool | science/lab-stool | stool round | lab-stool
     LabStool_02 | Lab stool with back | science/lab-stool | stool chair back | lab-stool
-    FumeCupboard_01 | Fume cupboard with sliding sash | science/fume-cupboard | fume cupboard hood chemistry |
+    FumeCupboard_01 | Fume hood with sliding sash | science/fume-hood | fume hood chemistry lab |
     EyeWash_01 | Wall eyewash station | science/eye-wash | eyewash safety first aid |
     SafetyShower_01 | Emergency shower with eyewash | science/safety-shower | safety shower emergency eyewash |
-    ChemCabinet_01 | Chemical cabinet with glass doors | science/chem-cabinet | chemical cabinet bottles cupboard |
+    ChemCabinet_01 | Chemical cabinet with glass doors | science/chem-cabinet | chemical cabinet bottles |
     PeriodicTable_01 | Periodic table wall chart | science/periodic-table | periodic table chemistry poster chart elements |
     BodyChart_01 | Human body wall chart | science/body-chart | anatomy chart body poster organs |
 """)
@@ -319,7 +319,7 @@ _group("school_art", "art studio", """
     PaperCutter_01 | Guillotine paper cutter | art/paper-cutter | paper cutter guillotine trimmer blade |
     PaperRack_01 | Floor rack of colored paper rolls | art/paper-rack | paper roll rack craft butcher colored |
     ClayPots_01 | Five lopsided pots made by children | art/clay-pots | clay pots pinch pot pottery child ceramics |
-    KidsArt_01 | Children's pictures pegged on a cord | art/kids-art | kids drawings pictures cord pegs wall |
+    KidsArt_01 | Children's pictures clipped on a cord | art/kids-art | kids drawings pictures cord clothespins wall |
     Mannequin_01 | Jointed wooden drawing mannequin | art/mannequin | mannequin figure wooden drawing model joints pose |
     Loom_01 | Small table loom with weaving | art/loom | loom weaving thread warp shuttle craft |
 """)
@@ -383,9 +383,9 @@ _group("school_gym_small", "gym sport physical-education", """
     BallCart_01 | Ball cart | gym/ball-cart | ball cart basketball soccer volleyball rack | ball-cart
     BallCart_02 | Caged ball cart with lid | gym/ball-cart | ball cage cart lid storage | ball-cart
     BallRack_01 | Wall rack of basketballs | gym/ball-rack | basketball rack wall balls |
-    Hoops_01 | Hoops on a peg rail | gym/hoops | hula hoops rack pegs |
-    JumpRopes_01 | Jump ropes on pegs | gym/jump-ropes | jump ropes skipping pegs |
-    Bibs_01 | Team bibs on pegs | gym/bibs | bibs pinnies vests team |
+    Hoops_01 | Hoops on a hook rail | gym/hoops | hula hoops rack hooks |
+    JumpRopes_01 | Jump ropes on hooks | gym/jump-ropes | jump ropes jumping hooks |
+    Bibs_01 | Team bibs on hooks | gym/bibs | bibs pinnies vests team |
     Whistle_01 | Referee whistle | gym/whistle | whistle referee coach lanyard |
     Cones_01 | Stack of marker cones | gym/cones | cones markers stack training |
     ScooterBoard_01 | Scooter board | gym/scooter-board | scooter board rolling square |
@@ -488,9 +488,9 @@ _paint("PencilSharpener_01", "Red", "Body=label_red, Base=black, Shavings=wood_l
 _paint("PencilSharpener_02", "Tan", "Body=tan, Foot=black, Drawer front=dark_brown, Button=label_red",
        "Blue: truck_blue black navy label_red; Gray: office_grey office_dark metal_dark label_red; "
        "Red: barn_red black dark_brown paint_white")
-_paint("Pencil_01", "Yellow", "Paint=paint_yellow, Eraser=pink, Ferrule=metal_galv",
+_paint("Pencil_01", "Yellow", "Barrel=paint_yellow, Eraser=pink, Ferrule=metal_galv",
        "Red: label_red pink metal_galv; Green: apple_green pink metal_galv; Black: black paint_white gold")
-_paint("Pencil_02", "Blue", "Paint=label_blue, Eraser=pink, Ferrule=metal_galv",
+_paint("Pencil_02", "Blue", "Barrel=label_blue, Eraser=pink, Ferrule=metal_galv",
        "Red: label_red pink metal_galv; Purple: grape_purple pink metal_galv; Yellow: paint_yellow pink gold")
 _paint("Pencil_03", "Bright", "First pencil=label_red, Second pencil=basket_orange, Third pencil=apple_green, "
        "Fourth pencil=label_blue, Fifth pencil=grape_purple",
@@ -771,7 +771,7 @@ _paint("DrinkingFountain_01", "Steel", "Fountain=metal_galv, Push bar=office_dar
        "White: enamel_white metal_dark; Blue: truck_blue black")
 _paint("DrinkingFountain_02", "Steel", "Fountain=metal_galv, Trim=office_dark, Indicator=label_blue",
        "White: enamel_white metal_dark label_blue; Dark: metal_dark black glow_green")
-_paint("DrinkingFountain_03", "White", "Bowl and pedestal=porcelain, Spout and tap=gold",
+_paint("DrinkingFountain_03", "White", "Bowl and pedestal=porcelain, Spout and faucet=gold",
        "Cream: enamel_cream copper; Green: tile_green gold")
 _paint("LostFound_01", "Wood", "Box=wood_light, Posts=wood_dark, Clothes heap=fabric_grey, Sign=navy, Scarf=paint_yellow",
        "Green: tractor_green wood_dark fabric_brown black cloth_red; Blue: truck_blue navy fabric_grey black paint_yellow")
@@ -837,7 +837,7 @@ _paint("DishReturn_01", "Gray",
        "Black: office_dark fabric_brown black fabric_red metal_dark; "
        "Beige: enamel_cream rubber fabric_brown fabric_green metal_galv")
 _paint("JuiceDispenser_01", "Classic",
-       "Base=metal_galv, Lids and taps=black, Left juice=food_orange, Right juice=berry_red, Levers=label_red",
+       "Base=metal_galv, Lids and faucets=black, Left juice=food_orange, Right juice=berry_red, Levers=label_red",
        "White: enamel_white office_dark lemon grape_purple label_blue; "
        "Dark: metal_dark black food_orange apple_green paint_yellow")
 _paint("FoodWarmer_01", "Steel", "Cabinet=metal_galv, Lining=office_grey, Control top=metal_dark, Door handle=black, Casters=rubber",
@@ -854,11 +854,11 @@ _paint("CondimentStand_01", "Mustard", "Cabinet=fabric_mustard, Doors=wood_light
        "Teal: trailer_teal wood_light laminate office_grey; Red: barn_red enamel_cream paper tile_blue")
 _paint("LadleRack_01", "Black grips", "Rail and utensils=metal_galv, Brackets=metal_dark, Grips=black",
        "Wood grips: metal_galv wood_dark wood_light; Red grips: metal_galv metal_dark barn_red")
-_paint("LabBench_01", "Blue", "Cabinets=truck_blue, Worktop=black, Kickboards=metal_dark, Frame and tap=metal_galv, Sink rim=porcelain",
+_paint("LabBench_01", "Blue", "Cabinets=truck_blue, Countertop=black, Kickboards=metal_dark, Frame and faucet=metal_galv, Sink rim=porcelain",
        "Oak: wood_light black metal_dark metal_galv porcelain; Teal: trailer_teal black metal_dark metal_galv porcelain")
-_paint("LabBench_02", "Birch", "Cabinets=wood_light, Worktop=black, Inside=office_grey, Kickboard=metal_dark, Sockets=porcelain",
+_paint("LabBench_02", "Birch", "Cabinets=wood_light, Countertop=black, Inside=office_grey, Kickboard=metal_dark, Outlets=porcelain",
        "Blue: truck_blue black office_grey metal_dark porcelain; Burgundy: barn_red black office_grey metal_dark porcelain")
-_paint("LabBench_03", "Steel", "Worktop=black, Legs=metal_galv, Sink=porcelain, Feet=rubber, Gas handles=paint_yellow",
+_paint("LabBench_03", "Steel", "Countertop=black, Legs=metal_galv, Sink=porcelain, Feet=rubber, Gas handles=paint_yellow",
        "Green legs: black tractor_green porcelain rubber paint_yellow; "
        "Gray top: metal_dark metal_galv porcelain rubber paint_yellow")
 _paint("LabStool_01", "Green", "Frame=metal_galv, Seat=tractor_green, Seat mount=metal_dark, Feet=rubber",
@@ -1037,7 +1037,7 @@ _paint("PaperRack_01", "Bright",
 _paint("ClayPots_01", "Glazed", "Tall pot=terracotta, Bowl=tile_blue, Jar=tile_green, Vase=fabric_brown, Small pot=pink",
        "Unfired: fur_grey concrete stucco grey_cat wood_grey; "
        "Bright: label_red label_blue apple_green alien_violet paint_yellow")
-_paint("KidsArt_01", "Classroom", "Plain sheets=paper, Pegs=wood_light, Second sheet=egg_blue, Cord=metal_dark, End pins=label_red",
+_paint("KidsArt_01", "Classroom", "Plain sheets=paper, Clothespins=wood_light, Second sheet=egg_blue, Cord=metal_dark, End pins=label_red",
        "Craft: linen tan pink brown_coat label_blue; Bright: paint_white paint_yellow tile_green black tractor_green")
 _paint("Mannequin_01", "Beech", "Body=wood_light, Joints=tan, Base=wood_dark, Rod=metal_dark",
        "Walnut: wood_dark dark_brown black metal_galv; White: paint_white office_grey metal_dark metal_galv")
@@ -1177,14 +1177,14 @@ _paint("BallRack_01", "Standard",
        "Balls=basket_orange, Rails=metal_galv, Plates=metal_dark, Arms=truck_blue, Seams=black",
        "Red: basket_orange metal_galv metal_dark cloth_red black; Black: basket_orange metal_galv office_dark black black; "
        "Gold: leather_brown metal_galv metal_dark paint_yellow black")
-_paint("Hoops_01", "Standard", "Back hoops=cloth_red, Middle hoops=truck_blue, Front hoops=paint_yellow, Rail=wood_light, Pegs=metal_dark",
+_paint("Hoops_01", "Standard", "Back hoops=cloth_red, Middle hoops=truck_blue, Front hoops=paint_yellow, Rail=wood_light, Hooks=metal_dark",
        "Cool: tractor_green trailer_teal truck_blue wood_light metal_dark; "
        "Warm: cloth_red food_orange paint_yellow wood_dark metal_dark; "
        "Party: pink alien_violet tractor_green wood_light metal_galv")
-_paint("JumpRopes_01", "Standard", "Ropes=cloth_red, Other ropes=truck_blue, Handles=black, Rail=wood_light, Pegs=metal_dark",
+_paint("JumpRopes_01", "Standard", "Ropes=cloth_red, Other ropes=truck_blue, Handles=black, Rail=wood_light, Hooks=metal_dark",
        "Green: tractor_green paint_yellow black wood_light metal_dark; "
        "Bright: food_orange alien_violet navy wood_light metal_dark; Plain: hay straw wood_dark wood_light metal_dark")
-_paint("Bibs_01", "Standard", "Outer bibs=cloth_red, Second bib=paint_yellow, Third bib=tractor_green, Rail=wood_light, Pegs=metal_dark",
+_paint("Bibs_01", "Standard", "Outer bibs=cloth_red, Second bib=paint_yellow, Third bib=tractor_green, Rail=wood_light, Hooks=metal_dark",
        "Cool: truck_blue trailer_teal alien_violet wood_light metal_dark; "
        "Bright: food_orange hi_vis pink wood_light metal_dark; Dark: navy barn_red leaf_dark wood_dark metal_galv")
 _paint("Whistle_01", "Standard", "Whistle=metal_galv, Lanyard=cloth_red, Mouthpiece=black, Ring=metal_dark",

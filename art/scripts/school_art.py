@@ -122,7 +122,7 @@ def _easel_ledge(p, lean):
 
 @piece("Easel01")
 def studio_easel():
-    """A studio easel: two front legs with adjusting pegs, a ledge, a mast with a top clamp and a hinged back leg."""
+    """A studio easel: two front legs with adjusting pegs, a ledge, a mast with a top clamp and a back leg."""
     p = lib.Prop("SL_Easel_01")
     lean = Lean(9, -0.22)
     _easel_frame(p, lean)
@@ -132,9 +132,8 @@ def studio_easel():
     kit.disc(p, DARK, pivot, 0.018, 0.14, n=8, axis="x")
     block(p, DARK, (-0.05, pivot.y - 0.035, pivot.z - 0.02), (-0.035, pivot.y, pivot.z + 0.02))
     block(p, DARK, (0.035, pivot.y - 0.035, pivot.z - 0.02), (0.05, pivot.y, pivot.z + 0.02))
-    with p.part("Leg", pivot=pivot, kind=HINGE, axis="x", limit=-24):
-        cloth.tube(p, WOOD, [pivot, Vector((0, 0.55, 0.012))], 0.022, n=6)
-        kit.disc(p, DARK, pivot, 0.028, 0.068, n=8, axis="x")
+    cloth.tube(p, WOOD, [pivot, Vector((0, 0.55, 0.012))], 0.022, n=6)
+    kit.disc(p, DARK, pivot, 0.028, 0.068, n=8, axis="x")
     return p
 
 
@@ -189,8 +188,7 @@ def child_easel():
     p = lib.Prop("SL_Easel_02")
     _kid_face(p, Side(-1), _house(0.0, -0.36, 1.25), (RED, YELLOW, BLUE))
     kit.disc(p, DARK, (0, 0, KID_APEX), 0.022, 0.74, n=8, axis="x")
-    with p.part("Leg", pivot=(0, 0, KID_APEX), kind=HINGE, axis="x", limit=-12):
-        _kid_face(p, Side(1), _person(0.0, -0.36, 1.45), (GREEN, VIOLET, ORANGE))
+    _kid_face(p, Side(1), _person(0.0, -0.36, 1.45), (GREEN, VIOLET, ORANGE))
     return p
 
 

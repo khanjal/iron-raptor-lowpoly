@@ -414,8 +414,8 @@ def _pan(p, x, z, weight):
                          (floor + 0.0025, 0.0006)], centre=(x, 0.0), n=14)
     for k in range(3):
         a = 2 * pi * k / 3 + pi / 2
-        lib.rod(p, STEEL, (x, 0.0, z - 0.008), (x + 0.056 * cos(a), 0.056 * sin(a), floor + 0.008), 0.0016, n=4)
-    lib.sweep(p, STEEL, [(x + 0.008 * cos(2 * pi * k / 8), 0.0, z - 0.0005 + 0.008 * sin(2 * pi * k / 8)) for k in range(8)], 0.0022,
+        lib.rod(p, STEEL, (x, 0.0, z - 0.0095), (x + 0.056 * cos(a), 0.056 * sin(a), floor + 0.008), 0.0016, n=4)
+    lib.sweep(p, STEEL, [(x + 0.008 * cos(2 * pi * k / 8), 0.0, z - 0.002 + 0.008 * sin(2 * pi * k / 8)) for k in range(8)], 0.0022,
               n=4, closed=True)
     if weight:
         lib.lathe(p, IRON, [(floor + 0.002, 0.018), (floor + 0.028, 0.016), (floor + 0.03, 0.006), (floor + 0.038, 0.008)],
@@ -670,6 +670,9 @@ def atom():
         _sphere(p, BLUE, ring[(5 + 8 * k) % 24], 0.013, n=8)
     low = min((mid + Matrix.Rotation(radians(68), 3, "Y") @ Vector((0.13, 0, 0))).z, mid.z)
     lib.pin(p, STEEL, (0.0, 0.0), 0.008, low - 0.004, low + 0.012, n=8)
+    for spin in (0, 60, 120):                                           # an arm from the stem to the foot of each orbit
+        foot = Matrix.Rotation(radians(spin), 3, "Z") @ Matrix.Rotation(radians(68), 3, "Y") @ Vector((0.13, 0.0, 0.0))
+        lib.rod(p, STEEL, (0.0, 0.0, low + 0.004), mid + foot, 0.0035, n=6)
     return p
 
 

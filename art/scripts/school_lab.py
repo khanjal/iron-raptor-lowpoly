@@ -137,7 +137,7 @@ def door(p, role, colour, x0, x1, z0, z1, front, out, hinge_left, glazed=False):
     face = front + out * 0.019
     limit = 105 * out * (1 if hinge_left else -1)
     lo, hi = sorted((front + out * 0.001, face))
-    with p.part(role, pivot=(hinge_x, front + out * 0.01, (z0 + z1) / 2), axis="z", limit=limit):
+    with p.part(role, pivot=(hinge_x, front + out * 0.001, (z0 + z1) / 2), axis="z", limit=limit):
         if glazed:
             outer = kit.rrect(x0, x1, z0, z1, 0.006, seg=1)
             hole = kit.rrect(x0 + 0.045, x1 - 0.045, z0 + 0.045, z1 - 0.045, 0.006, seg=1)
@@ -151,14 +151,14 @@ def door(p, role, colour, x0, x1, z0, z1, front, out, hinge_left, glazed=False):
 
 
 def drawer(p, role, colour, x0, x1, z0, z1, front, out, depth):
-    """A drawer in the mouth of a cupboard: its face, an open lined box behind it and a bar pull."""
+    """A drawer in the mouth of a cupboard: its face, an open lined box behind it, its sides running on the carcass walls, and a bar pull."""
     face = front + out * 0.019
     back = front - out * depth
     lo, hi = sorted((front + out * 0.001, face))
     with p.part(role, pivot=((x0 + x1) / 2, front, (z0 + z1) / 2), kind=SLIDE, axis="y", limit=out * depth * 0.75):
         kit.block(p, colour, (x0, lo, z0), (x1, hi, z1), r=0.006, bev=0.004)
         y0, y1 = sorted((back, front + out * 0.004))
-        tray(p, SHELF, SHELF, (x0 + 0.025, y0, z0 + 0.014), (x1 - 0.025, y1, z1 - 0.02), wall=0.009, round_by=0.008)
+        tray(p, SHELF, SHELF, (x0 + 0.0115, y0, z0 + 0.014), (x1 - 0.0115, y1, z1 - 0.02), wall=0.009, round_by=0.008)
         mid, zm = (x0 + x1) / 2, (z0 + z1) / 2
         bar = front + out * 0.042
         school.bent_tube(p, STEEL, [(mid - 0.055, face - out * 0.004, zm), (mid - 0.055, bar, zm), (mid + 0.055, bar, zm),
@@ -425,8 +425,8 @@ def shower():
     lib.lathe(p, STEEL, [(2.126, 0.12), (2.137, 0.13)], centre=(0.0, -0.50), n=12)
     # the valve and the rod that pulls it
     kit.block(p, STEEL, (-0.05, -0.21, 2.25), (0.05, -0.13, 2.33), r=0.015, bev=0.005)
-    with p.part("Handle", pivot=(0.07, -0.17, 2.29), kind=SLIDE, axis="z", limit=-0.07):
-        school.bent_tube(p, STEEL, [(0.045, -0.17, 2.29), (0.11, -0.17, 2.29), (0.11, -0.17, 1.74)], 0.008)
+    with p.part("Handle", pivot=(0.07, -0.17, 2.29), kind=SLIDE, axis="z", limit=-0.055):
+        school.bent_tube(p, STEEL, [(0.045, -0.17, 2.315), (0.11, -0.17, 2.315), (0.11, -0.17, 1.74)], 0.008)
         school.bent_tube(p, SAFETY, [(0.11, -0.17, 1.75), (0.195, -0.17, 1.60), (0.025, -0.17, 1.60)], 0.012, bend=0.02,
                          closed=True)
     school.bent_tube(p, PIPE, [(0.0, 0.0, 0.93), (0.0, -0.30, 0.93), (0.0, -0.30, 1.0)], 0.022, bend=0.05, n=8, seg=3)

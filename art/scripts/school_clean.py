@@ -481,7 +481,7 @@ def a_frame_sign():
     p = lib.Prop("SL_WetFloorSign_01")
     _sign_board(p, -1)
     _hinge_rod(p)
-    with p.part("Leg", pivot=(0, 0, APEX + 0.004), kind="hinge", axis="x", limit=-28):
+    with p.part("Leg", pivot=(0, 0.007, APEX + 0.004), kind="hinge", axis="x", limit=-31.5):
         _sign_board(p, 1)
     return p
 

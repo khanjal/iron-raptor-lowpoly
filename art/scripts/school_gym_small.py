@@ -147,17 +147,17 @@ def put_ball(p, kind, at, turn=(0.0, 0.0, 0.0)):
         bm.free()
 
 
-def _rest_height(x, y, radius, floor, placed):
+def _rest_height(x, y, radius, floor, placed, sink):
     z = floor + radius
     for other, r in placed:
         flat = (x - other.x) ** 2 + (y - other.y) ** 2
-        reach = (radius + r) ** 2
+        reach = (radius + r - sink) ** 2
         if flat < reach:
             z = max(z, other.z + sqrt(reach - flat))
     return z
 
 
-def pile(radii, half_x, half_y, floor, seed=3):
+def pile(radii, half_x, half_y, floor, seed=3, sink=0.0):
     """Where balls of these radii come to rest, dropped one after another into a box: [(middle, radius)], none inside another."""
     rng = random.Random(seed)          # NOSONAR: seeded modeling variation, not security
     placed = []
@@ -166,7 +166,7 @@ def pile(radii, half_x, half_y, floor, seed=3):
         for _ in range(500):
             x = rng.uniform(radius - half_x, half_x - radius)          # NOSONAR
             y = rng.uniform(radius - half_y, half_y - radius)          # NOSONAR
-            z = _rest_height(x, y, radius, floor, placed)
+            z = _rest_height(x, y, radius, floor, placed, sink)
             if best is None or z < best.z:
                 best = Vector((x, y, z))
         placed.append((best, radius))
@@ -385,7 +385,7 @@ def caged_cart():
     _cage_walls(p, half_x, half_y, low, high)
     slab(p, "office_dark", (-half_x, -half_y, low - 0.012), (half_x, half_y, low + 0.012), r=0.03)
     kinds = [BASKET, SOCCER, VOLLEY] * 3
-    spots = pile([BALLS[k][1] for k in kinds], half_x - 0.008, half_y - 0.008, low + 0.012 - SINK)
+    spots = pile([BALLS[k][1] for k in kinds], half_x - 0.008, half_y - 0.008, low + 0.012 - SINK, sink=2 * SINK)
     for i, (kind, (at, _)) in enumerate(zip(kinds, spots)):
         put_ball(p, kind, at, turn=(37 * i, 53 * i, 19 * i))
     with p.part("Lid", pivot=(0, half_y, high + 0.028), kind="hinge", axis="x", limit=-100):

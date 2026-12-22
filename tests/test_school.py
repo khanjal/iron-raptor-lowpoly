@@ -11,7 +11,8 @@ import unittest
 from tests import test_nature as nature
 from tests.test_camping import height_at
 from tests.test_flush_marks import patches, triangles
-from tests.test_outdoor_doors import load
+from tests.glbrig import cross, dot
+from tests.test_outdoor_doors import direction, load, posed
 from tools import catalog_school, paints
 
 MODELS = nature.ROOT / "site" / "models"
@@ -79,11 +80,15 @@ GLASS = (
     "SL_SpecimenJars_01", "SL_JuiceDispenser_01", "SL_FireCabinet_01", "SL_FireHose_01", "SL_NoticeBoard_01", "SL_BrushJar_01",
     "GV_SchoolBus_01", "GV_SchoolBus_02",
 )
-# pivots that are meant to be inside their part: a kettle on its trunnions, a nodding head, a telescope tube, a door bent out of true,
-# and the leaning bus, whose hinge lines lean with it
+# pivots that are meant to be inside their part: a kettle on its trunnions, a nodding head, a telescope tube, a blade on the scissors'
+# screw, a board that turns over in its stand, a door bent out of true, and the leaning bus, whose hinge lines lean with it
 MIDDLE = {"SL_SoupKettle_01": ("Kettle",), "SL_Locker_05": ("Door2",), "SL_Skeleton_01": ("Head",), "SL_Telescope_01": ("Tube",),
-          "GV_SchoolBus_03": ("Hood", "Door1")}
+          "SL_Scissors_01": ("Blade",), "SL_Blackboard_03": ("Board",), "GV_SchoolBus_03": ("Hood", "Door1", "EmergencyDoor")}
+# An A-frame sign. A leg that meets the floor at a slant, turning on a fixed hinge at its top, passes under the floor on its way upright: no
+# pivot, length or limit prevents it, so it is folded after being picked up. The number is how deep, in m, that may go on the way; open and folded it stands clear.
+FOLDS_IN_HAND = {"SL_WetFloorSign_01": 0.03}
 ON_AN_EDGE = 0.06     # m: how far a hinge line may be from the side of its part
+SWEEP_STEPS = 24      # steps a moving part is looked at over its travel, or a turn for a spinning one
 HUES = {"red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "gray", "grey", "black", "white"}
 # may reach more than UNDERGROUND below the floor, and why (wall, ceiling and recessed pieces have their origin at the mount: not looked at)
 UNDERGROUND = 0.002    # m
@@ -119,11 +124,47 @@ def mounting_faults(aid, pts):
     return [] if abs(lo_y) <= 0.004 else [f"base at {lo_y:.3f}, not on the floor"]
 
 
-def on_an_edge(entry, box):
-    """Whether the hinge line is near a side of the part, or outside its box, across either of the two other axes."""
-    across = [k for k in range(3) if k != "xyz".index(entry["axis"])]
-    return any(min(abs(entry["pivot"][k] - side) for side in box[k]) <= ON_AN_EDGE or not box[k][0] <= entry["pivot"][k] <= box[k][1]
-               for k in across)
+def unit(vector):
+    long = dot(vector, vector) ** 0.5
+    return tuple(v / long for v in vector)
+
+
+def across_the_line(axis):
+    """Two unit vectors at right angles to a hinge line and to each other: the other two axes, for one that runs along x, y or z."""
+    if isinstance(axis, str):
+        return [tuple(float(n == k) for n in range(3)) for k in range(3) if k != "xyz".index(axis)]
+    along = direction(axis)
+    least = min(range(3), key=lambda k: abs(along[k]))
+    first = unit(cross(along, tuple(float(n == least) for n in range(3))))
+    return [first, cross(along, first)]
+
+
+def on_an_edge(entry, pts):
+    """Whether the hinge line is near a side of the part's box and not far outside it, seen along the line."""
+    spans = []
+    for way in across_the_line(entry["axis"]):
+        at = dot(entry["pivot"], way)
+        low, high = min(dot(p, way) for p in pts), max(dot(p, way) for p in pts)
+        if not low - ON_AN_EDGE <= at <= high + ON_AN_EDGE:
+            return False
+        spans.append((at, low, high))
+    # a thin part is near both its faces from anywhere in its middle: ask along the directions it is wide in, if it has one
+    wide = [span for span in spans if span[2] - span[1] > 2 * ON_AN_EDGE] or spans
+    return any(min(abs(at - low), abs(at - high)) <= ON_AN_EDGE for at, low, high in wide)
+
+
+def floor_faults(parts, spec, allowed=UNDERGROUND):
+    """Each moving part stays above the floor, closed, at the end of its travel and on the way, a spinning one all the way round."""
+    out = []
+    for name, entry in spec.items():
+        spins = entry["kind"] == "spin"
+        travel = {**entry, "limit": 360.0} if spins else entry
+        for fraction in [k / SWEEP_STEPS for k in range(SWEEP_STEPS + 1)]:     # a leg passing upright dips between its ends
+            low = min((p[2] for tri in posed(parts[name], travel, fraction) for p in tri), default=0.0)
+            if low < -(allowed if 0 < fraction < 1 else UNDERGROUND):
+                out.append(f"{name} at {travel['limit'] * fraction:g} reaches {low:.3f}")
+                break
+    return out
 
 
 def hinge_faults(parts, spec, middle=()):
@@ -133,10 +174,10 @@ def hinge_faults(parts, spec, middle=()):
         if not parts[name]:
             out.append(f"{name} has no mesh")
             continue
-        if entry["kind"] != "hinge" or name in middle or not isinstance(entry["axis"], str):
+        if entry["kind"] != "hinge" or name in middle:
             continue
-        if not on_an_edge(entry, bounds([p for tri in parts[name] for p in tri])):
-            out.append(f"{name} turns about its middle")
+        if not on_an_edge(entry, [p for tri in parts[name] for p in tri]):
+            out.append(f"{name} turns about a line that is not on its edge")
     return out
 
 
@@ -216,6 +257,13 @@ class School(unittest.TestCase):
                 with self.subTest(a["id"]):
                     self.assertGreaterEqual(bounds(points(a["id"]))[1][0], -UNDERGROUND)
 
+    def test_no_moving_part_goes_below_the_floor(self):
+        for a in SCHOOL:
+            if a["interactive"] and short(a["id"]) not in WALL + CEILING + RECESSED:
+                with self.subTest(a["id"]):
+                    parts, _, spec = load(a["id"])
+                    self.assertEqual(floor_faults(parts, spec, FOLDS_IN_HAND.get(a["id"], UNDERGROUND)), [])
+
     def test_moving_parts_are_there_and_hinged_on_an_edge(self):
         for a in SCHOOL:
             if a["interactive"]:
@@ -271,6 +319,23 @@ class Fits(unittest.TestCase):
         ledges = [((-0.2, -0.15), (0.10, 0.11), (-0.3, 0.3)), ((0.15, 0.2), (0.10, 0.11), (-0.3, 0.3))]
         self.assertGreater(min(bearing(((-0.16, 0.16), (0.11, 0.13)), ledges)), BEARING)
         self.assertEqual(min(bearing(((-0.14, 0.14), (0.11, 0.13)), ledges)), 0.0)
+
+    def test_a_leg_that_folds_into_the_floor_is_caught(self):
+        leg = [((0.0, 0.0, 1.0), (0.1, 0.0, 1.0), (0.0, 0.5, 0.0))]
+        entry = {"kind": "hinge", "axis": "x", "pivot": [0.0, 0.0, 1.0], "limit": -30.0}
+        self.assertEqual(len(floor_faults({"Leg": leg}, {"Leg": entry})), 1)
+        self.assertEqual(floor_faults({"Leg": leg}, {"Leg": {**entry, "limit": 0.0}}), [])
+        long = [((0.0, 0.5, 0.0), (0.1, 0.5, 0.0), (0.0, 0.5, 1.0))]     # clear at both ends, under the floor on the way
+        self.assertEqual(len(floor_faults({"Leg": long}, {"Leg": {**entry, "limit": -60.0}})), 1)
+        self.assertEqual(len(floor_faults({"Wheel": leg}, {"Wheel": {**entry, "kind": "spin"}})), 1)
+
+    def test_a_hinge_line_off_its_part_is_caught(self):
+        door = [((0.0, 0.0, 0.0), (0.5, 0.0, 0.0), (0.5, 0.0, 1.0))]
+        for axis in ("z", [0.0, 0.1, 1.0]):
+            entry = {"kind": "hinge", "axis": axis, "pivot": [0.0, 0.0, 0.0]}
+            self.assertEqual(hinge_faults({"Door": door}, {"Door": entry}), [], axis)
+            for pivot in ([-0.4, 0.0, 0.0], [0.25, 0.0, 0.0]):
+                self.assertEqual(len(hinge_faults({"Door": door}, {"Door": {**entry, "pivot": pivot}})), 1, (axis, pivot))
 
     def test_the_hamster_fits_the_wheels(self):
         length = max(next(a for a in nature.assets("animals/") if a["id"] == "GN_Hamster_01")["size"])
