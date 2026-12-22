@@ -232,7 +232,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -247,7 +247,7 @@
      "hex": "#7A5A44"
     },
     {
-     "part": "Markings",
+     "part": "Palps and patch",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -285,7 +285,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs and head",
      "swatch": 47,
      "hex": "#6B3A28"
     },
@@ -327,7 +327,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and legs",
      "swatch": 35,
      "hex": "#C49A5E"
     },
@@ -370,12 +370,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Black",
+     "part": "Legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -412,7 +412,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs and sides",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -819,12 +819,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Head, gaster and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Rust dark",
+     "part": "Thorax and jaws",
      "swatch": 47,
      "hex": "#6B3A28"
     }
@@ -860,7 +860,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
@@ -909,12 +909,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Yellow bands",
      "swatch": 34,
      "hex": "#D9A441"
     },
     {
-     "part": "Black",
+     "part": "Dark bands and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -955,17 +955,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 128,
      "hex": "#2F8F5A"
     },
     {
-     "part": "Black",
+     "part": "Head and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Leaf dark",
+     "part": "Shell edges",
      "swatch": 50,
      "hex": "#4F7A32"
     }
@@ -1056,24 +1056,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Corn leaf",
+     "part": "Back stripe",
      "swatch": 49,
      "hex": "#8DB752"
     },
     {
-     "part": "Cloth red",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
-     "part": "Paint yellow",
+     "part": "Spots",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Head",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ]
   },
@@ -1106,7 +1106,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and legs",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -1147,7 +1147,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Head and body",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -1193,22 +1193,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dark markings and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Tile green",
+     "part": "Thorax",
      "swatch": 72,
      "hex": "#7FA98A"
     },
     {
-     "part": "Trailer teal",
+     "part": "Tail bands",
      "swatch": 89,
      "hex": "#5FA5A0"
     },
     {
-     "part": "Tile blue",
+     "part": "Eyes",
      "swatch": 71,
      "hex": "#7FB3C8"
     }
@@ -1244,7 +1244,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -1291,17 +1291,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wing covers",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Black",
+     "part": "Head and body",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Cloth red",
+     "part": "Collar",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -1339,7 +1339,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -1386,22 +1386,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 49,
      "hex": "#8DB752"
     },
     {
-     "part": "Leaf dark",
+     "part": "Back stripes",
      "swatch": 50,
      "hex": "#4F7A32"
     },
     {
-     "part": "Fabric brown",
+     "part": "Shins and eyes",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Black",
+     "part": "Antennae and pupils",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -1439,12 +1439,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wing covers",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Black",
+     "part": "Head, spots and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -1479,7 +1479,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
@@ -1526,7 +1526,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs and head",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -1567,19 +1567,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wings and fur",
      "swatch": 55,
      "hex": "#7A7064"
     },
     {
-     "part": "Wood grey",
-     "swatch": 38,
-     "hex": "#8B8578"
-    },
-    {
-     "part": "Linen",
+     "part": "Pale markings",
      "swatch": 62,
      "hex": "#E6DFCF"
+    },
+    {
+     "part": "Wing shading",
+     "swatch": 38,
+     "hex": "#8B8578"
     }
    ]
   },
@@ -1613,7 +1613,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 20,
      "hex": "#2B3A55"
     },
@@ -1655,7 +1655,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wing covers and jaws",
      "swatch": 47,
      "hex": "#6B3A28"
     },
@@ -1696,7 +1696,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shield",
      "swatch": 58,
      "hex": "#7A5A44"
     },
@@ -1744,12 +1744,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Yellow bands and legs",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Thorax and bands",
+     "part": "Thorax and dark bands",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -1785,7 +1785,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 36,
      "hex": "#4A3322"
     },

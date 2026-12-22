@@ -73,7 +73,7 @@ def caterpillar_segment(p, i, y):
                                                           ring(y + 1.7, z, w * 0.62, w * 0.6, w * 0.55, n=6)])
     for s in (-1, 1):
         if i % 2:
-            dot(p, YELLOW, (s * w * 0.7, y, z + w * 0.4), (s, 0, 0.6), 1.15, n=4, rise=0.18)
+            dot(p, YELLOW, (s * w * 0.7, y, z + w * 0.4), (s, 0, 0.6), 1.52, n=4, rise=0.18)
         caterpillar_foot(p, i, y, s, w)
 
 

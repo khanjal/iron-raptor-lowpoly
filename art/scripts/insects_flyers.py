@@ -140,9 +140,9 @@ def moth(p):
                   LINEN, thick=0.3)
         with part(p, WING, s, (s * 1.8, -2.5, 3.4)):
             fore = [(1.6, -5.4), (10, -8.4), (23.6, -6.0), (21, 2.0), (13, 5.6), (1.6, 1.0)]
-            plate(p, [(s * x, y, 4.0 + 0.1 * x) for x, y in fore], FUR, GREY, thick=0.6, inset=0.82)
+            plate(p, [(s * x, y, 4.0 + 0.1 * x) for x, y in fore], FUR, GREY, thick=0.6, inset=0.86)
             plate(p, [(s * x, y, 3.4 + 0.08 * x) for x, y in ((1.6, 0.0), (13, 1.5), (18.5, 8.0), (13, 13.0), (5, 11.0), (3.2, 4.8))], GREY, LINEN,
-                  thick=0.4, inset=0.8)
+                  thick=0.4, inset=0.72)
             band = [(6.0, -5.6), (9.5, -2.4), (7.6, 0.6), (11.5, 3.4), (14.2, 2.8), (11.0, 0.2), (12.8, -2.6), (9.0, -6.6)]
             plate(p, [(s * x, y, 4.3 + 0.1 * x) for x, y in band], LINEN, thick=0.4)
             dot(p, DARK, (s * 16.5, -3.4, 5.66), (-s * 0.1, 0, 1), 2.0, rise=0.34)

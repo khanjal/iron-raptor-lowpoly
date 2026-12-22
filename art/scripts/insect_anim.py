@@ -144,9 +144,9 @@ def hang_legs(rig, droop=126.0, trail=15.0, raise_by=0.0012):
         turn(rig, shin, y=-s * droop)
 
 
-def fly_hanging_legs(rig, t, amp, base):
+def fly_hanging_legs(rig, t, amp, base, droop):
     fly(rig, t, amp, base, 0.0, 0.0)
-    hang_legs(rig)
+    hang_legs(rig, droop)
 
 
 def idle_butterfly(rig, t):
@@ -251,10 +251,10 @@ def _pairs(back, down, spread, lift, gap, prefixes=WING_PAIRS):
 MOTIONS = {
     "butterfly": ((IDLE, idle_butterfly, 48, 24), (FLY, partial(fly, amp=38.0, base=14.0, bob=0.0015, pitch=3.0), 8, 24)),
     "moth": ((IDLE, idle_flyer, 48, 24), (FLY, partial(fly, amp=34.0, base=12.0, bob=0.001, pitch=2.5), 6, 24)),
-    "bee": ((IDLE, folded(*_pairs(70.0, 6.0, -0.3, 0.15, 0.12)), 48, 24), (FLY, BEAT, 4, 24)),
-    "wasp": ((IDLE, folded(*_pairs(62.0, 8.0, -0.3, 0.15, 0.12)), 48, 24), (FLY, BEAT, 4, 24)),
+    "bee": ((IDLE, folded(*_pairs(70.0, 6.0, -0.3, 0.15, 0.24)), 48, 24), (FLY, BEAT, 4, 24)),
+    "wasp": ((IDLE, folded(*_pairs(62.0, 8.0, -0.3, -0.2, 0.27)), 48, 24), (FLY, BEAT, 4, 24)),
     "fold": ((IDLE, folded(*_pairs(48.0, 10.0, -0.3, 0.0, 0.15, ("Wing",))), 48, 24), (FLY, BEAT, 4, 24)),
-    "mosquito": ((IDLE, folded(*_pairs(64.0, 6.0, -0.2, 0.0, 0.12, ("Wing",))), 48, 24), (FLY, partial(fly_hanging_legs, amp=38.0, base=12.0), 4, 24)),
+    "mosquito": ((IDLE, folded(*_pairs(64.0, 6.0, -0.2, 0.0, 0.12, ("Wing",))), 48, 24), (FLY, partial(fly_hanging_legs, amp=38.0, base=12.0, droop=104.0), 4, 24)),
     "dragonfly": ((IDLE, idle_flyer, 48, 24), (FLY, partial(fly, amp=26.0, base=4.0, bob=0.0, pitch=0.0, counter=True), 6, 24)),
     "walk": WALKER,
     "spider": ((IDLE, idle_spider, 48, 24), (WALK, partial(walk, swing=9.0, lift=12.0), 24, 24)),
