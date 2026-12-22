@@ -57209,11 +57209,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 232,
+   "triangles": 552,
    "size": [
-    0.132,
+    0.166,
     0.18,
-    0.08
+    0.094
    ],
    "glb": "models/FM_CowBell_01.glb",
    "thumb": "thumbs/FM_CowBell_01.png",
@@ -57230,7 +57230,7 @@
       0.142,
       -0.0
      ],
-     "limit": 22.0,
+     "limit": 10.0,
      "rest": 0.0,
      "label": "Clapper",
      "short": "Clapper",
@@ -57238,9 +57238,7 @@
     }
    },
    "clips": [],
-   "variants": [
-    "FM_CowBell_02"
-   ],
+   "variants": [],
    "interactions": "models/FM_CowBell_01.interactions.json",
    "paintable": [
     {

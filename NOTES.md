@@ -737,5 +737,5 @@ marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game 
 
 - Fifteen models (`art/scripts/small_finds.py`, brief `docs/assets/briefs/small-finds.md`): three garden gnomes, five US warning signs, 28 and 18 inch traffic cones, two cow bells with a swinging clapper, and three paint tins.
 - `RS_IceCreamFreezer_01`'s lids now lift from the server's side and hinge towards the sneeze guard (80 degrees, so they stay clear of it). The other serving counters and cases were checked and open the right way.
-- Seen and not changed: `RS_HostStand_01`'s top slants down towards the guest's side, so the booking pages face away from the host.
+- `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
 - The site goes to 1,682 models.

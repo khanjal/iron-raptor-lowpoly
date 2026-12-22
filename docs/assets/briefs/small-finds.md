@@ -11,7 +11,7 @@ US types first. Sizes are real ones; a gnome faces the front, a sign's face look
 | GR_Sign_RoadWork_01 | orange diamond, 30 in | as above | worker symbol |
 | GR_TrafficCone_02 | 28 in cone | 0.36 foot, 0.71 tall | rubber foot, hollow cone, two collars in the surface |
 | GR_TrafficCone_03 | 18 in cone | 0.26 foot, 0.46 tall | one collar |
-| FM_CowBell_01 | folded steel bell | 0.13 x 0.08 x 0.18 | shell open below, strap loop on top, clapper (moves) from the crown |
+| FM_CowBell_01 | folded steel bell | 0.17 x 0.09 x 0.18 | shell with a flared, arched mouth, riveted side seams, strap loop on top, clapper (moves) from the crown, seen under the arch |
 | FM_CowBell_02 | cast brass bell | 0.12 round, 0.19 tall | shell, lug, leather strap with buckle through the lug, clapper (moves) |
 | GT_PaintCan_02 | quart tin | 0.11 round, 0.13 | rims, lid, label bands |
 | GT_PaintCan_03 | five gallon pail | 0.31 round, 0.37 | lid, wire handle with grip, label bands |

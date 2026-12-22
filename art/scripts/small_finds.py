@@ -219,23 +219,37 @@ def cone_small():
 
 
 # ===== Cow bells ====================================================================================================
-def _clapper(p, top, bottom):
-    with p.part("Clapper", pivot=(0, 0, top), axis="x", limit=22.0):
+def _clapper(p, top, bottom, swing=22.0):
+    with p.part("Clapper", pivot=(0, 0, top), axis="x", limit=swing):
         sweep(p, IRON, [(0, 0, top + 0.004), (0, 0, bottom + 0.012)], 0.0045, n=6)
         lathe(p, IRON, [(bottom, 0.006), (bottom + 0.008, 0.015), (bottom + 0.022, 0.014), (bottom + 0.03, 0.005)], n=8)
 
 
+def _bell_ring(hu, hv, z, arch=0.0):
+    """A cut-cornered ring of the steel bell at height z; `arch` lifts the middle of the front and back edges."""
+    c = min(hu, hv) * 0.4
+    plan = [(-hu + c, -hv), (0, -hv), (hu - c, -hv), (hu, -hv + c), (hu, hv - c), (hu - c, hv), (0, hv), (-hu + c, hv), (-hu, hv - c),
+            (-hu, -hv + c)]
+    lift = (0.35, 1, 0.35, 0, 0, 0.35, 1, 0.35, 0, 0)
+    return [(x, y, z + arch * k) for (x, y), k in zip(plan, lift)]
+
+
 @piece("CowBellSteel")
 def cow_bell_steel():
-    """The American cow bell: folded steel, wider than deep, open at the mouth, a strap loop on top and a clapper."""
+    """The American cow bell: folded steel, wider than deep, its mouth flared and arched so that the clapper shows, a riveted seam
+    bent over down each side and a strap loop on top."""
     p = Prop("FM_CowBell_01")
-    def ring(hu, hv, z):
-        return [(x, y, z) for x, y in chamfered(0.0, 0.0, hu, hv, min(hu, hv) * 0.4)]
-    skin(p, "rust_dark", [ring(0.066, 0.04, 0.0), ring(0.046, 0.028, 0.135), ring(0.034, 0.02, 0.15), ring(0.028, 0.015, 0.143),
-                          ring(0.041, 0.023, 0.13), ring(0.061, 0.035, 0.0)], wrap=True)
+    shell = [(0.076, 0.047, 0.0, 0.034), (0.059, 0.036, 0.046, 0.008), (0.046, 0.028, 0.135, 0.0), (0.034, 0.02, 0.15, 0.0),
+             (0.028, 0.015, 0.143, 0.0), (0.041, 0.023, 0.13, 0.0), (0.054, 0.031, 0.046, 0.008), (0.071, 0.042, 0.0, 0.034)]
+    skin(p, "rust_dark", [_bell_ring(*r) for r in shell], wrap=True)
     lib.block(p, "rust_dark", (-0.033, -0.019, 0.142), (0.033, 0.019, 0.151))
+    for side in (-1, 1):
+        seam = [(side * x, z) for x, z in ((0.074, 0.0), (0.083, 0.0), (0.065, 0.046), (0.052, 0.136), (0.044, 0.136), (0.057, 0.046))]
+        prism(p, "rust", seam, -0.007, 0.007, bevel=0.0015, plane="y")
+        for x, z in ((0.0724, 0.027), (0.0613, 0.072), (0.055, 0.113)):
+            lathe(p, IRON, [(side * (x - 0.002), 0.0055), (side * (x + 0.004), 0.003)], centre=(0.0, z), axis="x", n=8)
     sweep(p, IRON, [(-0.024, 0, 0.148), (-0.022, 0, 0.176), (0.022, 0, 0.176), (0.024, 0, 0.148)], 0.0055, n=6)
-    _clapper(p, 0.142, 0.012)
+    _clapper(p, 0.142, 0.003, swing=10.0)
     return p
 
 

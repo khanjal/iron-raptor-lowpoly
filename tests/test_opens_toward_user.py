@@ -13,6 +13,7 @@ FRONT, BEHIND = 1, -1      # the side of the model the user stands on, along glT
 USER_SIDE = {
     "RS_IceCreamFreezer_01": (BEHIND, ("Lid_1", "Lid_2")),       # whoever scoops stands behind the sneeze guard
     "RS_PieCase_01": (BEHIND, ("Door",)),
+    "RS_HostStand_01": (BEHIND, ()),                              # its top and drawer, checked below
     "RS_SodaFountain_01": (FRONT, ("Lid",)),
     "SL_MilkCooler_01": (FRONT, ("Lid1", "Lid2")),
     "SL_FoodWarmer_01": (FRONT, ("Door",)),
@@ -23,6 +24,21 @@ def read_glb(path):
     raw = path.read_bytes()
     size = struct.unpack_from("<I", raw, 12)[0]
     return json.loads(raw[20:20 + size])
+
+
+def top_ends(path, half_width):
+    """The corners of a lectern's top: the body's points at the two ends of its width, as (y, z)."""
+    raw = path.read_bytes()
+    doc = read_glb(path)
+    blob = raw[28 + struct.unpack_from("<I", raw, 12)[0]:]
+    found = []
+    for prim in (p for m in doc["meshes"] for p in m["primitives"]):
+        accessor = doc["accessors"][prim["attributes"]["POSITION"]]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        points = (struct.unpack_from("<3f", blob, start + k * view.get("byteStride", 12)) for k in range(accessor["count"]))
+        found += [(y, z) for x, y, z in points if abs(x) > half_width and y > 0.9]
+    return found
 
 
 def middle(doc, node):
@@ -40,6 +56,13 @@ class OpensTowardUser(unittest.TestCase):
             for name in names:
                 with self.subTest(model=aid, part=name):
                     self.check(parts[aid][name], middle(doc, nodes[name]), user)
+
+    def test_a_lectern_slopes_down_to_its_user(self):
+        user = USER_SIDE["RS_HostStand_01"][0]
+        ends = top_ends(ROOT / "site/models/RS_HostStand_01.glb", 0.28)
+        near = max(y for y, z in ends if z * user > 0.2)
+        far = max(y for y, z in ends if z * user < -0.2)
+        self.assertLess(near, far)
 
     def check(self, part, centre, user):
         x, y, z = centre
