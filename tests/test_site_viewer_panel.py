@@ -78,6 +78,17 @@ class ModelInView(unittest.TestCase):
         self.assertRegex(self.rule(".stage"), r"flex:\s*none")
         self.assertRegex(self.rule(".stage"), r"max-height:\s*\d+vh")
 
+    def test_on_a_wide_window_the_page_never_scrolls(self):
+        css = re.sub(r"/\*.*?\*/", "", (SITE / "style.css").read_text(encoding="utf-8"), flags=re.S)
+        wide = re.search(r"@media \(min-width: 62\.01rem\) \{(.*?)\n\}", css, flags=re.S)[1]
+        self.assertRegex(wide, r"html, body \{[^}]*overflow:\s*hidden")
+        self.assertRegex(wide, r"main \{[^}]*overflow:\s*auto")
+        self.assertRegex(self.rule("#filters"), r"overscroll-behavior:\s*contain")
+
+    def test_the_page_behind_a_drawer_or_a_model_stays_put(self):
+        css = (SITE / "style.css").read_text(encoding="utf-8")
+        self.assertIn("html:has(#filters.open), html:has(.viewer:not([hidden])) { overflow: hidden; }", css)
+
     def test_a_new_model_takes_the_even_light_note_away(self):
         render = re.search(r"\n  render\(.*?\n  }\n", (SITE / "panel.js").read_text(encoding="utf-8"), flags=re.S)[0]
         self.assertIn("this.syncEven();", render)
