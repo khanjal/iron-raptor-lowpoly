@@ -162,3 +162,67 @@ Colors by role, painted as in the houses: outer walls, second wall color or shut
 
 Small things 200 to 1,000 triangles; bikes, machines and sets up to 2,000; campers up to 10,000; sheds and hut up to 6,000.
 Each part's size and place is written in the script's docstring before it is built.
+
+## Group 2, parts
+
+Vehicles face -Y (hitch or hood to the front), so the curb side, where a US camper has its door and awning, is -X. Everything else faces -Y. Sizes in metres, width x depth x height.
+Campers are empty inside but for a washroom partition, with room slots, like the homes. One wall thickness, 0.06; the inside is lined in a pale color of its own.
+Wheels, seats and lamps reuse the shapes of the roadside trucks and trailers where they fit.
+
+### TP_TravelTrailer_01, box trailer
+| Part | Size | Where | Attaches to |
+|---|---|---|---|
+| Frame | two rails 0.08 x 0.15, cross bars | under the floor, top 0.56 | axles, floor |
+| Floor | 2.60 x 6.60 x 0.06 | top 0.62 | frame |
+| Shell | 2.60 x 6.60, walls to 3.02, front raked back 0.35 over its upper half, edges rounded in three planes | on the floor | floor |
+| Roof | 0.12 thick, ceiling 2.40 over the floor; vent box 0.36, air conditioner 0.70 x 1.0 x 0.28 | on the walls | walls |
+| Side color | a swoosh of two bands in the wall's face, both sides, mirrored | | surface color |
+| *Door* | leaf 1.26 x 2.22, a small window, opens outwards against the wall | -X side, 1.6 ahead of the back end | hinge, frame |
+| *Step* | two treads 0.95 wide, slides in under the floor | under the door | frame |
+| Windows | sliders 1.1 x 0.6 (two each side), 1.4 x 0.6 at the back; see-through, rounded corners in one cut | sill 1.0 | walls |
+| Awning | sheet 3.6 x 2.3, striped, roller tube, two folding arms to the wall's foot | -X side over the door, 2.95 falling to 2.6 | wall |
+| Washroom | partition 1.15 x 1.20, *BathDoor* 1.06 | back corner on +X | walls, floor |
+| Axles | two, four wheels r 0.34, fenders | 0.4 behind the middle, 0.85 apart | frame |
+| Tongue | A of two bars, coupler for a 0.05 ball at 0.46, jack with wheel, two cylinders in a tray | front, 1.15 long | frame |
+| Stabilizers | four scissor jacks to the ground | corners | frame |
+| Lamps | two tail lamps, four side markers, porch lamp by the door with a light marker | | walls |
+
+### TP_TravelTrailer_02, 1950s, rounded
+2.50 x 4.90, floor 0.55, inside 2.40 at the middle. The side view is the model: roof and ends are one curve in 14 planes, high in the middle, lower at both ends. Upper half pale, a colored
+Z-shaped band with a thin metal line round it, in the surface. One axle, two wheels with hub caps under half-round fender cut-outs. *Door* 1.26 x 2.22 on -X, in the high middle. Front window 1.5 x 0.55
+of three panes with a small visor, one window each side, one at the back. Tongue, coupler and one cylinder. No washroom.
+
+### TP_Motorhome_01, class C
+| Part | Size | Where | Attaches to |
+|---|---|---|---|
+| Chassis | two rails, four axle ends, front wheels r 0.37, back ones paired | wheelbase 4.0 | |
+| Cab | hood 0.95 long, windshield, two *cab doors*, two seats, dash, wheel; floor 0.62 | front 1.9 | chassis, body |
+| Body | 2.60 wide, 5.6 long, floor 0.80, ceiling 2.40, roof at 3.32 | behind the cab | chassis |
+| Over-cab bunk | 2.50 x 1.5 x 0.85, sloped front with a window, open to the inside | over the cab | body |
+| Way to the cab | opening 1.05 wide, 1.75 high (one stoops), one step down 0.18 | front wall of the body | body, cab |
+| *Door* | leaf 1.26 x 2.22, outwards, *Step* of two treads | -X, middle of the body | |
+| Windows | as the trailer's; back wall with a ladder up to the roof, spare wheel on its bracket | | |
+| Washroom | as the trailer's | back corner on +X | |
+| Lamps | head, turn, tail, markers, porch lamp | | |
+| Colors | pale body, two waving bands in the surface | | |
+
+### Fittings
+| Id | Parts and sizes | Moves |
+|---|---|---|
+| TP_Awning_01 | striped sheet 3.6 x 2.4 falling from 2.75 to 2.45, scalloped front edge 0.18, four poles r 0.02 on foot plates, two ropes with pegs | |
+| TP_Carport_01 | six posts 0.06 square on pads, low arched roof of ribbed sheet 3.6 x 6.0, clear 2.45, eave rails, gable strips | |
+| TP_HookupPost_01 | metal pedestal 0.25 x 0.16 x 1.10 on a slab, sloped lamp hood, three sockets and breakers under the lid, number plate; tap on a riser beside it; capped sewer pipe in the slab | *Lid* |
+| TP_HookupPost_02 | wooden post 0.14 square, 1.40, gray box 0.25 x 0.12 x 0.35 with a cable pipe, tap with a hose hook, number painted on | *Lid* |
+| TP_SewerHose_01 | hose r 0.045 with ribs, 3.0 long, falling 0.30 to 0.12 over a folding rack of six supports, bayonet end, clear elbow into a ground pipe r 0.055 with a threaded collar | |
+| TP_SatDish_01 | oval dish 0.60 x 0.55, arm with receiver head, cable to the foot, tripod of three legs with a sandbag | *Dish* about z |
+| TP_SatDish_02 | mesh dish 2.4 across, 12 ribs, three struts to the feed, on a pipe 0.10, 1.7 high with a tilt motor; the mesh is a see-through swatch | *Dish* about z |
+| TP_PropanePair_01 | two cylinders r 0.19, 1.20 high with collars, slab, regulator, pigtails to a pipe, chain to a post | |
+| TP_MailboxRow_01 | plank 2.6 x 0.22 on three posts at 1.0, eight rural boxes 0.17 x 0.48 x 0.22 in four faded colors and dents, numbers 1 to 8, one lid down with letters | each *Lid*, *Flag* |
+| TP_MailboxRow_02 | cluster unit 0.78 x 0.45 x 1.58 on a pedestal: twelve small doors with number plates, slot for outgoing mail, two parcel doors | parcel doors, one small door |
+| TP_ParkSign_01 | brick base 2.8 x 0.5 x 0.6 with a cap, two brick piers, board 2.2 x 1.1 with painted name and a star over a pine, planting strip, two spot lamps | |
+| TP_ParkSign_02 | two pipes 5.5 high, light box 2.6 x 1.3 with the name, letter board 2.2 x 0.8 "LOTS FOR RENT", arrow, faded colors in one preset | |
+| TP_BoomGate_01 | cabinet 0.40 x 0.35 x 1.05 on a slab, arm 4.5 with red bands in the surface, counterweight, fork post, stop plate | *Arm* 0 to 85 |
+| TP_ParkBoard_01 | two posts, board 1.0 x 0.8 under a small roof: park rules as lines, a map, notices sunk 0.5 mm | |
+| TP_SpeedSign_01, TP_OfficeSign_01 | post with a plate: "5 MPH, KIDS AT PLAY"; "OFFICE" with an arrow | |
+
+Names on signs: Starlite Pines. Lettering is colour in the surface and reads right from each side it is on.
