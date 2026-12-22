@@ -93,6 +93,20 @@ The same rules hold in motion, and a clip has its own ways to go wrong:
 - **Motion is the right size.** A bob or sway is measured against the model, not the world: millimetres on a small insect look huge once the viewer frames it (issue #96). A body that a real animal holds still stays still (a bee's, a fly's; a butterfly's does move a little).
 - Check the exported GLB, not only the Blender scene: open it in the site's viewer and watch the loop wrap several times. Say which clips you watched.
 
+## Is it like the real thing? (every model, before you report it)
+
+The checks above find gaps and clipping. They do not find a model that is wrong as a thing, and thumbnails hide it: whole groups were approved from small pictures and then sent back. Render every model at 500-700 px from the front-left, **straight from the side**, the back, above, and inside or below where someone can look, and answer for each one:
+
+1. **How is the real one built, held, hung up, opened, loaded and used, and does this one work that way?** What would someone who owns one call wrong? Failures so far: coats hanging beside their hooks, boots with no opening, a toy truck without axles, a drill that tips over, a claw that cannot reach the prizes, balls larger than the holes, a calendar with five weekdays, pilots with no view out, a sliding door through its own wheel.
+2. **Markings are colour in the surface, never blocks on it.** Spots, stripes, labels, print, dials, stitching and tape: split the face and colour the inner polygon (no height, shared vertices). Real paper, stickers and cloth: at most 0.5-1 mm proud, edges sunk. The side view shows what the front view hides: an orb-weaver's spots, a doll's mouth and a battery's label all stood off the surface.
+3. **Patterns mirror left to right** unless the real one does not. Check which face index is the middle one: a loft whose vertices sit at half steps has its top face at `n - 1`, and pairing the sides one step off gave a stink bug bands on one side only.
+4. **Closed is closed, on the floor is on the floor.** No daylight round a shut lid, door or window; wheels, feet and bases at z = 0. Where a door does leave a gap, visible hinges bridge it.
+5. **A planted foot is measured sideways, along and in height**, on the exported GLB. A check along the walk only missed 11 cm of sideways slide.
+6. **The file is the script's.** Rebuild after the last edit and compare: a fix in the script that never reached the GLB is not a fix. A full `build_all.py` must not put old shapes or old `interactions.json` entries back.
+7. **Several of them side by side do not look the same**: simple things get colour templates, others different shapes; damaged or rotten is a shape of its own, never only a colour.
+
+**When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
+
 ## Markers and `interactions.json`
 
 `Prop.part()` (moving parts), `Prop.slot()` (where items go), `Prop.emit()` / `Prop.trait()` (lights, sounds, switches; `emitters.py` has a table per prop) export marker empties (`Slot_`, `Light_`, `Sound_`, `Switch_`) and entries in `art/data/interactions.json` (and the per-model interactions files). The marker empties are not in the GLBs. Add a prop's markers to `emitters.SPECS` (position as a fraction of its bounding box), not inside every style's function.
