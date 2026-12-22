@@ -19037,10 +19037,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 232,
+   "triangles": 688,
    "size": [
     0.28,
-    0.177,
+    0.176,
     0.17
    ],
    "glb": "models/GS_Football_01.glb",
@@ -19050,14 +19050,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 126,
      "hex": "#9A5530"
     },
     {
-     "part": "Label white",
+     "part": "Stripes and laces",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Seams",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -19075,11 +19080,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 360,
+   "triangles": 936,
    "size": [
     0.074,
     0.074,
-    0.072
+    0.074
    ],
    "glb": "models/GS_Baseball_01.glb",
    "thumb": "thumbs/GS_Baseball_01.png",
@@ -19088,12 +19093,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Cloth red",
+     "part": "Stitches",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -19113,7 +19118,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 236,
+   "triangles": 508,
    "size": [
     0.245,
     0.245,
@@ -19126,12 +19131,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 124,
      "hex": "#D9702A"
     },
     {
-     "part": "Black",
+     "part": "Seams",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -19150,7 +19155,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 224,
+   "triangles": 446,
    "size": [
     0.216,
     0.216,
@@ -19163,12 +19168,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Ball",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Black",
+     "part": "Finger holes",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -19187,7 +19192,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 1620,
    "size": [
     0.043,
     0.043,
@@ -19252,11 +19257,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 328,
+   "triangles": 420,
    "size": [
     0.22,
     0.22,
-    0.222
+    0.22
    ],
    "glb": "models/GS_Soccerball_01.glb",
    "thumb": "thumbs/GS_Soccerball_01.png",
@@ -19265,14 +19270,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Black",
+     "part": "Pentagons",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Seams",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -19288,7 +19298,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 328,
+   "triangles": 556,
    "size": [
     0.066,
     0.066,
@@ -19301,12 +19311,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 125,
      "hex": "#C8E040"
     },
     {
-     "part": "Label white",
+     "part": "Seams",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -19326,7 +19336,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 236,
+   "triangles": 660,
    "size": [
     0.213,
     0.213,
@@ -19339,14 +19349,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Label blue",
+     "part": "Middle panels",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Seams",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },

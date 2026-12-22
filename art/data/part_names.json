@@ -872,5 +872,43 @@
   "label_white": "Backboard frame",
   "paint_white": "Net",
   "$main": "Base"
+ },
+ "GS_Basketball_01": {
+  "basket_orange": "Panels",
+  "black": "Seams",
+  "$main": "Panels"
+ },
+ "GS_Soccerball_01": {
+  "label_white": "Panels",
+  "black": "Pentagons",
+  "fabric_grey": "Seams",
+  "$main": "Panels"
+ },
+ "GS_Baseball_01": {
+  "label_white": "Panels",
+  "cloth_red": "Stitches",
+  "$main": "Panels"
+ },
+ "GS_TennisBall_01": {
+  "tennis_yellow": "Panels",
+  "label_white": "Seams",
+  "$main": "Panels"
+ },
+ "GS_Football_01": {
+  "leather_brown": "Panels",
+  "wood_dark": "Seams",
+  "label_white": "Stripes and laces",
+  "$main": "Panels"
+ },
+ "GS_Volleyball_01": {
+  "paint_yellow": "Panels",
+  "label_blue": "Middle panels",
+  "fabric_grey": "Seams",
+  "$main": "Panels"
+ },
+ "GS_BowlingBall_01": {
+  "alien_violet": "Ball",
+  "black": "Finger holes",
+  "$main": "Ball"
  }
 }

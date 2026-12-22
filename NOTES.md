@@ -381,7 +381,7 @@ See-through glass looked like frosted plastic: the exporter gave it roughness 0.
 
 ## Tools and sports equipment drawn again from scratch (2026-12-21, branch `fresh/tools`)
 
-All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the goals and nets (52 models, 26 to 1,442 triangles) were drawn again in `art/scripts/fresh_*.py`; ids, names and origins are kept. The eight balls, the flashlight and the wheelbarrow belong to other branches. `hand_tools.py`, `tools_more.py` and `tools_extra.py` are gone (the batch notes above describe what they built).
+All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the goals and nets (52 models, 26 to 1,442 triangles) were drawn again in `art/scripts/fresh_*.py`; ids, names and origins are kept. The flashlight and the wheelbarrow belong to other branches. The eight balls (`fresh_balls.py`, 420 to 1,620 triangles, seams following the real patterns) came over unchanged in shape from the earlier refresh; `sports.py` is gone too. `hand_tools.py`, `tools_more.py` and `tools_extra.py` are gone (the batch notes above describe what they built).
 
 - Every paint part is named for what it colours (`art/data/part_names.json`); `"$main"` may now name the main part of a model with several colours, which moves it to the front (the colour the common presets repaint).
 - The toolbox has a five-knuckle piano hinge (0.21 mm from lid to hinge at its widest over the swing; a hairline can show under magnification). The golf club has a Head option (driver, iron). The bat's wooden look stays a paint preset.

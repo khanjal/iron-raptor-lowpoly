@@ -8,7 +8,6 @@ SHIPS_PY = "ships.py"
 INTERACTIVE_PY = "interactive.py"
 CONTENTS_PY = "contents.py"
 BUILDINGS_PY = "buildings.py"
-SPORTS_PY = "sports.py"
 OFFICE_PY = "office.py"
 INSECT_BROWN_TAGS = "wild garden insect bug brown tiny"
 CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
@@ -121,6 +120,7 @@ BUILD = {
     "fresh_workshop": {"script": "fresh_workshop.py", "ids": ['GT_BenchVise_01', 'GT_CarBattery_01', 'GT_CordReel_01', 'GT_HandTruck_01', 'GT_PaintCan_01', 'GT_RopeCoil_01', 'GT_Sawhorse_01', 'GT_WorkLight_01']},
     "fresh_sports": {"script": "fresh_sports.py", "ids": ['GS_HockeyPuck_01', 'GS_BaseballBase_01', 'GS_HomePlate_01', 'GS_BaseballBat_Metal_01', 'GS_BaseballGlove_01', 'GS_TrainingCone_01', 'GS_Dumbbell_01', 'GS_Frisbee_01', 'GS_GolfClub_01', 'GS_FootballHelmet_01', 'GS_HockeyStick_01', 'GS_Skateboard_01', 'GS_TennisRacket_01']},
     "fresh_nets": {"script": "fresh_nets.py", "ids": ['GS_SoccerGoal_01', 'GS_HockeyGoal_01', 'GS_TennisNet_01', 'GS_VolleyballNet_01', 'GS_BasketballHoop_01']},
+    "fresh_balls": {"script": "fresh_balls.py", "ids": ['GS_Basketball_01', 'GS_Soccerball_01', 'GS_Baseball_01', 'GS_TennisBall_01', 'GS_Football_01', 'GS_Volleyball_01', 'GS_GolfBall_01', 'GS_BowlingBall_01']},
     "farm_props2": {"script": "props_farm.py", "globals": {"PROP_LIST": ['crate', 'milk_can', 'hay_square', 'jerrycan', 'feed_sack', 'stool', 'firewood', 'firewood_triangle', 'firewood_small', 'firewood_loose', 'chopping_block', 'fence', 'gate', 'mailbox', 'bare_bulb', 'pole_lamp', 'phone', 'utility_pole', 'utility_pole_corner', 'utility_pole_transformer', 'service_entry', 'floodlight_stand', 'generator', 'trough']}, "ids": ['GT_Crate_01', 'GT_MilkCan_01', 'GT_HayBale_Square_01', 'GT_Jerrycan_01', 'GT_FeedSack_01', 'GT_Stool_01', 'GT_FirewoodStack_01', 'GT_FirewoodStack_Triangle_01', 'GT_FirewoodStack_Small_01', 'GT_FirewoodPile_Loose_01', 'GT_ChoppingBlock_01', 'GI_FenceSection_01', 'GI_Gate_01', 'GT_MailboxPost_01', 'GL_BareBulb_01', 'GL_PoleLamp_01', 'GE_LandlinePhone_01', 'GL_UtilityPole_01', 'GL_UtilityPoleCorner_01', 'GL_UtilityPoleTransformer_01', 'GL_ServiceEntry_01', 'GL_FloodlightStand_01', 'FM_Generator_01', 'FM_WaterTrough_01']},
     "bld_farmhouse": {"script": BUILDINGS_PY, "globals": {"BUILDING_LIST": ["farmhouse"], "SKIN_LIST": ["White"], "CONDITIONS": ["New", "Damaged"]},
                       "ids": ["FM_Farmhouse_White_01", "FM_Farmhouse_White_Damaged_01"]},
@@ -159,7 +159,6 @@ BUILD = {
                               "StinkBug": "GN_StinkBug_01", "Housefly": "GN_Housefly_01", "Mosquito": "GN_Mosquito_01", "Wasp": "GN_Wasp_01", "Cockroach": "GN_Cockroach_01", "Cricket": "GN_Cricket_01", "Mantis": "GN_Mantis_01", "Earwig": "GN_Earwig_01",
                               "Aphid": "GN_Aphid_01", "Weevil": "GN_Weevil_01", "StagBeetle": "GN_StagBeetle_01", "Scarab": "GN_Scarab_01", "Scorpion": "GN_Scorpion_01", "WolfSpider": "GN_WolfSpider_01", "OrbWeaver": "GN_OrbWeaver_01", "JumpingSpider": "GN_JumpingSpider_01"},
                     "ids": ['GN_Ladybug_01', 'GN_Beetle_01', 'GN_Firefly_01', 'GN_Honeybee_01', 'GN_Butterfly_Blue_01', 'GN_Moth_01', 'GN_Dragonfly_01', 'GN_Ant_01', 'GN_Grasshopper_01', 'GN_Caterpillar_01', 'GN_Spider_01', 'GN_StinkBug_01', 'GN_Housefly_01', 'GN_Mosquito_01', 'GN_Wasp_01', 'GN_Cockroach_01', 'GN_Cricket_01', 'GN_Mantis_01', 'GN_Earwig_01', 'GN_Aphid_01', 'GN_Weevil_01', 'GN_StagBeetle_01', 'GN_Scarab_01', 'GN_Scorpion_01', 'GN_WolfSpider_01', 'GN_OrbWeaver_01', 'GN_JumpingSpider_01']},
-    "sports_balls": {"script": SPORTS_PY, "globals": {"SPORT_LIST": ["balls"]}, "ids": ['GS_Basketball_01', 'GS_Soccerball_01', 'GS_Baseball_01', 'GS_TennisBall_01', 'GS_Football_01', 'GS_Volleyball_01', 'GS_GolfBall_01', 'GS_BowlingBall_01']},
     "office_furniture": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["desks", "seating", "FilingCabinet", "Whiteboard_Stand"]}, "ids": ['GO_Desk_Wood_01', 'GO_Desk_Steel_01', 'GO_Desk_L_01', 'GO_ConferenceTable_01', 'GO_Chair_Office_01', 'GO_FilingCabinet_01', 'GO_Whiteboard_Stand_01']},
     "office_cubicle": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["cubicle"]}, "ids": ['GO_Cubicle_Panel_Low_01', 'GO_Cubicle_Panel_High_01', 'GO_Cubicle_Panel_Glass_01', 'GO_Cubicle_Worksurface_01', 'GO_Cubicle_OverheadBin_01', 'GO_Cubicle_Pod_01']},
     "office_equipment": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["Copier", "Printer_Desktop", "WaterCooler", "Shredder", "Wastebasket", "desktop"]}, "ids": ['GO_Copier_01', 'GO_Printer_Desktop_01', 'GO_WaterCooler_01', 'GO_Shredder_01', 'GO_Wastebasket_01', 'GO_Workstation_01', 'GO_Phone_01']},
