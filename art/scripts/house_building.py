@@ -173,7 +173,7 @@ class House(Building):
         loc = self._window_loc(side, opening, z)
         spec = self.style[K_WINDOW]
         kind = opening[5] if len(opening) > 5 else None
-        (hp.picture_window if kind == "picture" else hp.sash_window)(body, loc, (width, h), spec[K_DEPTH], self.colours)
+        self._glazing(kind)(body, loc, (width, h), spec[K_DEPTH], self.colours)
         low = z + opening[3]
         under_roof = self.under_roof(self._level_of(z))
         hp.window_trim(body, loc, (width, h), self.colours, head=not under_roof)
@@ -187,6 +187,14 @@ class House(Building):
             loc.box(body, (-0.14, width + 0.14), (0.0, 0.11), (-0.15, -0.055), stone)
         if kind is True:
             hp.shutters(body, loc, (width, h), self.colours["shutter"])
+
+    def _glazing(self, kind):
+        """What fills a window of this kind: called as house_parts.sash_window."""
+        return hp.picture_window if kind == "picture" else hp.sash_window
+
+    def _outer_trim(self, body, loc, opening, half, height):
+        """The trim outside round an outside door's opening, `half` wide each side of a = 0 and `height` high."""
+        hp.door_trim(body, loc, half, height, self.colours)
 
     def _outer_line(self, line):
         """Whether a wall along x on this line is the front or the back wall."""
@@ -212,7 +220,7 @@ class House(Building):
         face = self.face(side)
         loc = bp.Local(face.point(opening[2], 0.0), face.du, face.dv, z)
         half, height = self._door_half(opening), self.leaf_size(opening[1])[1] + bp.HEAD_GAP + bp.LINING
-        hp.door_trim(body, loc, half, height, self.colours)
+        self._outer_trim(body, loc, opening, half, height)
         if side == K_BACK and self.plan.get(K_LINTELS):
             loc.box(body, (-half - 0.22, half + 0.22), (0.0, 0.1), (height + 0.219, height + 0.38), self.colours[K_TRIM])
         if self.plan.get("pediment") and side == K_FRONT:

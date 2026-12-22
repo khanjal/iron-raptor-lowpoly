@@ -2,7 +2,6 @@
 
 from house_plan import (BACK, BATH, BATH_LEAF, EAST, FRONT, FRONT_LEAF, HALL, K_OUTER, KITCHEN, LIVING, ROOM, WEST, door, opening,
                         window)
-from house_building import K_WAINSCOT
 from mobile_building import mobile, mobile_style
 
 NAME = "GB_MobileHome_Single_02"
@@ -23,13 +22,17 @@ FLOOR = {
     K_OUTER: {
         FRONT: [window(1.6, 1.2, 1.05, 0.9), door(3.6, 1, -1, FRONT_LEAF), window(6.7, 1.2, 1.05, 0.9), window(9.8, 1.2, 1.05, 0.9),
                 window(12.15, 0.6, 1.4, 0.6), window(14.45, 1.2, 1.05, 0.9), window(17.5, 1.2, 1.05, 0.9)],
-        BACK: [window(2.5, 1.2, 1.05, 0.9), door(6.6, -1, 1, FRONT_LEAF), window(17.5, 1.2, 1.05, 0.9)],
+        BACK: [window(2.5, 1.2, 1.05, 0.9), door(6.6, -1, 1, FRONT_LEAF), window(10.5, 0.7, 1.05, 0.9), window(14.0, 0.7, 1.05, 0.9),
+               window(17.5, 1.2, 1.05, 0.9)],
         WEST: [window(2.35, 2.4, 0.9, 1.05, "picture")],
         EAST: [window(2.35, 0.9, 1.05, 0.9)],
     },
 }
 
 PLAN = mobile((19.2, 4.7), FLOOR, {"kind": "bow", "rise": 0.38, "over": 0.08}, porch_steps=[(FRONT, 3.6), (BACK, 6.6)], board=None,
-              skirt_panel=10.5, **{K_WAINSCOT: 0.76})
-STYLE = mobile_style({"wall": "paint_white", "trim": "metal_galv", "roof": "office_grey", "front_door": "rust", "plinth": "tan",
-                      "stone": "rust", "step": "metal_galv", "rail": "metal_dark"}, inside="wallpaper")
+              steps="metal", siding="ribs", windows="slider", doors="metal", paneled=True, skirt_panel=12.2,
+              vents={FRONT: [2.2, 16.9], BACK: [2.2, 16.9]}, lamps=[(FRONT, 4.7), (BACK, 7.6)], ac=(BACK, 17.5), meter=(EAST, 4.0),
+              awning=(FRONT, 3.6))
+STYLE = mobile_style({"wall": "paint_white", "plinth": "tan", "stripe": "roof_red", "trim": "grey_suit", "roof": "siding_grey",
+                      "front_door": "rust", "skirt": "fabric_grey", "step": "fur_grey", "groove": "bark", "sash": "metal_galv"},
+                     inside="wood_dark")

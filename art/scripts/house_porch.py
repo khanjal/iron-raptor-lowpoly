@@ -5,7 +5,7 @@ cut views of the floors stay clear.
 
 spec: {"x": (x0, x1) of the deck, "depth", "posts": [x of the posts' middles], "post": "square" or "tapered", "steps": (u, width) or None,
        "roof": "gable" or "shed", "over", "slope": rise to run of its roof, "beam": the beam's top over the deck,
-       and where wanted "open": True for boards on legs in place of a solid deck, "back": how far a gable roof runs back over the house}
+       and where wanted "open": True for boards on legs in place of a solid deck (its steps are then the caller's), "back": how far a gable roof runs back over the house}
 """
 
 import big_parts as bp
@@ -149,7 +149,7 @@ def deck_and_posts(root, spec, floor, colours):
         _post(root, x, y, floor, under, spec, colours)
     if spec.get("rail", True):
         _rails(root, spec, floor, colours["post"])
-    if spec[STEPS]:
+    if spec[STEPS] and not spec.get("open"):
         u, width = spec[STEPS]
         y0 = -OUT - spec[K_DEPTH]
         n = max(1, round(floor / RISE))

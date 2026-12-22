@@ -18,7 +18,7 @@ FLOOR = {
         ("y", 14.4, 0.0, 4.7, [door(1.2, 1, -1)]),
     ],
     K_OUTER: {
-        FRONT: [window(1.8, 1.2, 1.05, 0.95, True), door(7.4, 1, -1, FRONT_LEAF), window(10.0, 1.2, 1.05, 1.0, True),
+        FRONT: [window(1.8, 1.2, 1.05, 0.95, True), door(7.4, -1, -1, FRONT_LEAF), window(10.0, 1.2, 1.05, 1.0, True),
                 window(13.0, 1.0, 1.05, 0.95, True), window(16.2, 1.2, 1.05, 0.95, True)],
         BACK: [window(1.8, 1.2, 1.05, 0.95, True), window(4.9, 0.6, 1.4, 0.6), window(8.4, 1.2, 1.05, 1.0, True),
                door(12.6, -1, 1, FRONT_LEAF), window(16.2, 1.2, 1.05, 0.95, True)],
@@ -30,6 +30,7 @@ FLOOR = {
 DECK = {"x": (6.3, 9.9), "depth": 2.2, "posts": [6.43, 9.77], "post": "square", "steps": (7.4, 1.6), "roof": None, "beam": 1.12, "rail": True,
         "open": True}
 PLAN = mobile((18.0, 4.7), FLOOR, {"kind": "gable", "ridge": "x", "slope": 0.23, "over": 0.25}, porch=DECK, porch_steps=[(BACK, 12.6)],
-              board=0.2, skirt_panel=9.6)
-STYLE = mobile_style({"wall": "cream", "trim": "paint_white", "roof": "fabric_brown", "front_door": "book_green", "shutter": "roof_green",
-                      "post": "paint_white"})
+              board=0.2, skirt_panel=9.0, vents={FRONT: [2.2, 15.8], BACK: [2.2, 15.8]}, lamps=[(FRONT, 8.35), (BACK, 13.55)], ac=(WEST, 2.35),
+              meter=(EAST, 4.0))
+STYLE = mobile_style({"wall": "cream", "shutter": "roof_green", "trim": "paint_white", "roof": "fabric_brown", "front_door": "book_green",
+                      "step": "wood_grey"})

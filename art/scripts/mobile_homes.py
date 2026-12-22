@@ -12,6 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import houses
 import props_lib
+import mobile_fittings
+import mobile_ground
+import mobile_walls
 import mobile_building
 import mobile_single1
 import mobile_single2
@@ -19,7 +22,7 @@ import mobile_single3
 import mobile_double1
 
 # houses reloads everything a house is built from
-for _m in (houses, mobile_building, mobile_single1, mobile_single2, mobile_single3, mobile_double1):
+for _m in (houses, mobile_fittings, mobile_ground, mobile_walls, mobile_building, mobile_single1, mobile_single2, mobile_single3, mobile_double1):
     importlib.reload(_m)
 
 HOMES = {m.NAME: (m.PLAN, m.STYLE) for m in (mobile_single1, mobile_single2, mobile_single3, mobile_double1)}

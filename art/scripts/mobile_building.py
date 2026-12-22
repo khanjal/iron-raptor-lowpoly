@@ -4,26 +4,43 @@ Plan coordinates, the floor's top at FLOOR. What the plan has on top of a house'
   roof        {"kind": "gable", "ridge": "x", "slope", "over"} as a house's, on a thinner slab
               {"kind": "bow", "rise", "over"}: one shallow arch across the depth
               {"kind": "raised", "over", "middle": (x0, x1, y0, y1)}: nearly flat, the middle part raised with a row of lights on both long sides
-  skirt_panel x of the loose panel in the back skirt
   halves      the middles of the chassis along y (two for a double-wide)
+  skirt_panel x of the loose panel in the back skirt
+  vents       {side: [u]} of the grilles in the skirt
+  steps       "wood" or "metal": the flights under the doors of porch_steps and off a deck
+  siding      "ribs" or "laps", left out for a house's clapboards
+  windows     what a window without a flag is: "slider", left out for a sash window; a window's flag may be "louver"
+  doors       "metal": the outside leaves; left out for a house's front door
+  plain_doors [side] of the outside doors with a flat frame and no cap (all of them with metal doors)
+  paneled     True: grooves in the inside walls
+  lamps       [(side, u)] of the porch lamps
+  ac          (side, u) of the window with the air conditioner
+  meter       (side, u) of the meter box
+  awning      (side, u) of the small awning over a door
+  patio       (x0, x1) of the long awning along the front
+  wheels      x of the first of two axles; the drawbar is at the other end
+  rust        {side: [(u, length)]} of the streaks under the roof rail
   seam        True: the joint of the two halves on the end walls
 
-Parts (size in m, place, what each sits on):
+Parts under the floor (size in m, what each sits on):
   rim         0.20 x 0.25, round the floor's edge under the outer walls, FLOOR - 0.25 to FLOOR; carries the walls
   floor slab  0.25 thick, inside the rim
   beams       0.10 x 0.15 along x, 1.22 each side of a half's middle, up to the floor's underside, on the piers
   piers       0.40 x 0.40, from the ground to the beams, about 2.5 apart
-  skirt       sheet 0.03, 0.02 in from the wall's face, ground to the rim, with a foot rail, a top rail and ribs every 0.6
-  SkirtPanel  1.20 x 0.70 in the back skirt, hinged along its foot, falls outwards
-  steps       1.76 wide, a landing at the floor and five risers, against the wall under each outside door without a deck
+The rest is listed in mobile_ground.py, mobile_walls.py and mobile_fittings.py.
 """
 
 import big_parts as bp
+import common
 import house_building as hb
 import house_caps as hc
 import house_parts as hp
 import house_porch as hpo
 import house_roof as hr
+import mobile_fittings as mf
+import mobile_ground as mg
+import mobile_walls as mw
+import props_lib
 from house_plan import BATH_LEAF, FRONT_LEAF, K_GROUND, K_ROOF, PANEL, plan, style
 
 FLOOR = 0.95
@@ -36,37 +53,36 @@ CHASSIS = 1.22               # a beam from its half's middle
 BEAM = (0.05, 0.15)          # half its width, its height
 PIER = 0.2                   # half a pier
 PIER_SPACE = 2.5
-SKIRT = (-0.05, -0.02)       # the sheet, outwards from the wall's face
-RAIL = (-0.055, -0.014)
-RIB = (-0.022, -0.012)
-RIB_SPACE = 0.6
-PANEL_W = 1.2
-STEP_W = 1.76
 WALL_T = 0.08                # a wall of the raised middle
 RAISED_TOP = 0.46            # its walls' top over the ceiling slab
 LIGHTS = (0.2, 0.4)          # the sill and head of its row of lights
 BOW, RAISED, GABLE = "bow", "raised", "gable"
-K_HALVES, K_PANEL, K_SEAM, K_MIDDLE, K_PORCH = "halves", "skirt_panel", "seam", "middle", "porch"
-ROOF, TRIM, WALL, SKIRTING = "roof", "trim", "wall", "skirt"
-K_OVER, K_CEILING = "over", "ceiling"
+K_HALVES, K_SEAM, K_MIDDLE, K_PORCH, K_DOORS, K_STEPS = "halves", "seam", "middle", "porch", "doors", "steps"
+ROOF, TRIM, WALL = "roof", "trim", "wall"
+K_OVER, K_CEILING, METAL, WOOD_STEPS = "over", "ceiling", "metal", "wood"
 
 
 def mobile(size, floor, roof, **more):
     """A mobile home's plan: one storey with its lower ceiling and its wider doors."""
     every = {
         K_CEILING: CEILING,
-        "inside_doors": {PANEL: (0.98, 2.03), BATH_LEAF: (0.98, 2.03), FRONT_LEAF: (1.28, 2.22)},
+        "inside_doors": {PANEL: (1.06, 2.2), BATH_LEAF: (1.06, 2.2), FRONT_LEAF: (1.28, 2.22)},
         K_HALVES: [size[1] / 2],
+        K_STEPS: WOOD_STEPS,
     }
     every.update(more)
     return plan(size, FLOOR, {K_GROUND: floor}, [K_GROUND], roof, **every)
 
 
 def mobile_style(colours, inside="linen"):
-    """A mobile home's style: a house's, with the colours of what only a mobile home has."""
+    """A mobile home's style: a house's, with the colours of what only a mobile home has. A role (what a paint may change) has a swatch of
+    its own; the woodwork round the doors goes with the room doors."""
     every = {
-        "plinth": colours[WALL], "rim": colours.get("plinth", colours[WALL]), "stone": "wood_grey", "step": "wood_grey", "post": "wood_light",
-        "deck": "wood_light", SKIRTING: "office_grey", "pier": "concrete",
+        "plinth": colours[WALL], "rim": colours.get("plinth", colours[WALL]), "stone": colours["step"], "deck": colours["step"],
+        "post": colours[TRIM], "skirt": "fabric_grey", "frame": "wood_light",
+        # what no paint changes
+        "pier": "concrete", "chassis": "metal_dark", "pipe": "metal_dark", "vent": "metal_dark", "ac": "enamel_white", "meter": "office_dark",
+        "tyre": "rubber", "hub": "metal_galv", "iron": "black",
     }
     return style(FLOOR, dict(every, **colours), inside=inside)
 
@@ -91,24 +107,87 @@ class MobileHome(hb.House):
             shape = {"eave": 2 * hb.HALF * spec[hc.K_SLOPE], hc.K_SLOPE: spec[hc.K_SLOPE], "flat": 2.4, "thick": ROOF_T, K_OVER: spec[K_OVER], "low": 0.0}
             self.gable = hr.Roof(shape, self.floor_z(self.n), self.width, self.depth)
 
+    # ----- doors and windows -----------------------------------------------------------------------------------------
+    def openings_on(self, side):
+        return self._openings(0, side)
+
+    def _metal(self):
+        return self.plan.get(K_DOORS) == METAL
+
+    def _hinged(self, body, k, leaf, loc, stem, pivot_z):
+        if leaf != FRONT_LEAF:
+            leaf = "hollow"
+        elif self._metal():
+            leaf = METAL
+        super()._hinged(body, k, leaf, loc, stem, pivot_z)
+
+    def _glazing(self, kind):
+        kind = kind or self.plan.get("windows")
+        return {"slider": mf.slider, "louver": mf.louver}.get(kind) or super()._glazing(kind)
+
+    def _plain(self, side):
+        return self._metal() or side in self.plan.get("plain_doors", [])
+
+    def _outer_trim(self, body, loc, opening, half, height):
+        side = hb.K_FRONT if loc.dv[1] < 0 else hb.K_BACK
+        if self._plain(side):
+            mf.plain_frame(body, loc, half, height, self.colours[TRIM])
+        else:
+            super()._outer_trim(body, loc, opening, half, height)
+
+    def holes(self, side):
+        """[(u0, u1, z0, z1)] that a face's openings and their trim take."""
+        floor, out = self.plan[K_GROUND], []
+        for o in self._openings(0, side):
+            if o[0] == hb.K_WINDOW:
+                out += self._bare_round(o, floor)
+                continue
+            half = self._door_half(o) + (mf.PLAIN if self._plain(side) else 0.14)
+            head = self.leaf_size(o[1])[1] + bp.HEAD_GAP + bp.LINING + (mf.PLAIN if self._plain(side) else 0.22)
+            out.append((o[2] - half, o[2] + half, floor - 0.001, floor + head))
+        return out
+
     # ----- the storey ------------------------------------------------------------------------------------------------
     def ground_slab_foot(self):
         return self.plan[K_GROUND] - SLAB
 
     def storey(self, k):
         super().storey(k)
-        if not self.plan.get(K_SEAM):
-            return
+        body, floor = self.fit[k], self.plan[K_GROUND]
+        top = self.floor_z(k) + self.ceiling
+        mw.storey(self, body, top)
+        self._lamps(body)
+        self._conditioner(body)
+        if "meter" in self.plan:
+            side, u = self.plan["meter"]
+            mf.meter(body, self.face(side), u, (floor + 0.4, top), self.colours)
+        if self.plan.get(K_SEAM):
+            self._seam(body, (floor - SLAB, self.floor_z(k + 1)))
+
+    def _seam(self, body, z):
         middle = self.depth / 2
         for side in (hb.K_WEST, hb.K_EAST):
-            self.face(side).box(self.fit[k], (middle - 0.03, middle + 0.03), (-hb.SINK, 0.032),
-                                (self.plan[K_GROUND] - SLAB, self.floor_z(k + 1)), self.colours[TRIM])
+            self.face(side).box(body, (middle - 0.03, middle + 0.03), (-hb.SINK, 0.032), z, self.colours[TRIM])
+
+    def _lamps(self, body):
+        """The porch lamps, each with its light and a switch."""
+        for side, u in self.plan["lamps"]:
+            x, y, z = mf.coach_lamp(body, self.face(side), (u, self.plan[K_GROUND] + 1.9), self.colours)
+            where, name = (x - self.width / 2, y - self.depth / 2, z), f"Porch{side.title()}"
+            self.emit("light", name, pos=where, colour="warm", range=4.0, intensity=1.0, flicker=False, when="on", shape="point")
+            self.emit("switch", name, pos=where, controls=[name], action="toggle", by=["human", "alien"])
+
+    def _conditioner(self, body):
+        side, u = self.plan["ac"]
+        opening = next(o for o in self._openings(0, side) if o[0] == hb.K_WINDOW and abs(o[1] - u) < 1e-6)
+        loc = self._window_loc(side, opening, self.plan[K_GROUND])
+        mf.conditioner(body, loc, opening[2], self.style[hb.K_WINDOW][hb.K_DEPTH], self.colours)
 
     # ----- under the floor -------------------------------------------------------------------------------------------
     def _footing(self, top):
         self._rim(top)
         self._chassis(top - SLAB)
-        self._skirt(top - SLAB)
+        mg.skirt(self, top - SLAB, self.plan["skirt_panel"])
 
     def _rim(self, top):
         x, y = (-hb.HALF, self.width + hb.HALF), (-hb.HALF, self.depth + hb.HALF)
@@ -121,58 +200,40 @@ class MobileHome(hb.House):
         foot = under - high
         count = max(1, round((self.width - 1.0) / PIER_SPACE))
         for y in (middle + side * CHASSIS for middle in self.plan[K_HALVES] for side in (-1, 1)):
-            self.root.box((0.05, self.width - 0.05), (y - half, y + half), (foot, under + 0.001), self.colours["hardware"])
+            self.root.box((0.05, self.width - 0.05), (y - half, y + half), (foot, under + 0.001), self.colours["chassis"])
             for i in range(count + 1):
                 x = 0.5 + i * (self.width - 1.0) / count
                 self.root.box((x - PIER, x + PIER), (y - PIER, y + PIER), (-0.02, foot + 0.001), self.colours["pier"])
-
-    def _skirt(self, under):
-        u = self.plan[K_PANEL]
-        opening = (u - PANEL_W / 2, u + PANEL_W / 2)
-        for side in hb.OUTWARD:
-            gaps = [opening] if side == hb.K_BACK else []
-            for b, z in ((SKIRT, (-0.01, under + 0.005)), (RAIL, (-0.012, 0.06)), (RAIL, (under - 0.06, under + 0.002))):
-                self._skirt_strip(side, b, z, gaps)
-            self._ribs(side, under, gaps)
-        self._panel(u, under)
-
-    def _skirt_strip(self, side, b, z, gaps):
-        """A strip of the skirt along one side; the front's and back's take the corners."""
-        end = b[1] if side in (hb.K_FRONT, hb.K_BACK) else b[0]
-        for u0, u1 in bp.stretches(-hb.HALF - end, self.length(side) + hb.HALF + end, gaps):
-            self.face(side).box(self.root, (u0, u1), b, z, self.colours[SKIRTING])
-
-    def _ribs(self, side, under, gaps):
-        count = int(self.length(side) / RIB_SPACE)
-        for i in range(count + 1):
-            a = i * self.length(side) / count
-            if not any(u0 - 0.03 < a < u1 + 0.03 for u0, u1 in gaps):
-                self.face(side).box(self.root, (a - 0.015, a + 0.015), RIB, (0.05, under - 0.055), self.colours[SKIRTING])
-
-    def _panel(self, u, under):
-        """The loose panel in the back skirt, hinged along its foot."""
-        face = self.face(hb.K_BACK)
-        half = PANEL_W / 2 - 0.004
-        leaf = self.part_soup(self.role("SkirtPanel"), (*face.point(u, RIB[1]), 0.0), "hinge", "x", -90.0, 0)
-        face.box(leaf, (u - half, u + half), SKIRT, (0.003, under - 0.003), self.colours[SKIRTING])
-        for a in (u - half + 0.02, u, u + half - 0.02):
-            face.box(leaf, (a - 0.015, a + 0.015), RIB, (0.03, under - 0.03), self.colours["hardware"])
+        if "wheels" in self.plan:
+            mg.wheels(self, foot, self.plan["wheels"])
+            mg.hitch(self, foot)
 
     def _porch_and_steps(self, top):
-        porch = self.plan.get(K_PORCH)
+        porch, kind = self.plan.get(K_PORCH), self.plan[K_STEPS]
         if porch:
             hpo.deck_and_posts(self.root, porch, top, self.colours)
+            u = porch[K_STEPS][0]
+            loc = bp.Local((u, -hpo.OUT - porch["depth"]), (1, 0), (0, -1), top)
+            mg.Steps(self, loc, WOOD_STEPS, 0.0).build(rails=False)
         for side, u in self.plan["porch_steps"]:
             face = self.face(side)
             loc = bp.Local(face.point(u, 0.0), face.du, face.dv, top)
-            hpo.flight(self.root, loc, top, self.colours["step"], self.colours["rail"], STEP_W)
+            mg.Steps(self, loc, kind, mg.LANDING).build(rails=True)
 
     # ----- the roof --------------------------------------------------------------------------------------------------
     def roof(self):
+        body, floor = self.levels[self.n], self.plan[K_GROUND]
         porch = self.plan.get(K_PORCH)
         if porch and porch["roof"]:
-            hpo.roof(self.levels[self.n], porch, self.plan[K_GROUND], self.colours)
+            hpo.roof(body, porch, floor, self.colours)
         self._cap()
+        if "awning" in self.plan:
+            side, u = self.plan["awning"]
+            mf.door_awning(body, self.face(side), u, floor, self.colours)
+        if "patio" in self.plan:
+            mf.patio_awning(body, self.root, self.face(hb.K_FRONT), self.plan["patio"], self.colours)
+        if self.plan.get(K_SEAM):
+            self._seam(body, (self.floor_z(self.n), self.gable.under(self.depth / 2) - 0.14))
 
     def floors(self, k):
         if k == self.n and self.kind == RAISED:
@@ -189,10 +250,8 @@ class MobileHome(hb.House):
         self.band(self.n)
         for side in (hb.K_FRONT, hb.K_BACK):
             self.face(side).box(body, (-hb.HALF, self.width + hb.HALF), (-hb.SINK, 0.03), (z - 0.1, z - 0.035), self.colours[TRIM])
-        if self.kind == BOW:
-            self._bow(body, z)
-        else:
-            self._raised(body, z)
+        profile = self._bow(body, z) if self.kind == BOW else self._raised(body, z)
+        mw.band(self, body, z - DECK, lambda y: z + _clip(profile, y, y + 0.001)[0][1])
 
     def _arch(self, body, profile, x, z):
         """A piece of an arched roof over x = (x0, x1), its underside the profile over z."""
@@ -225,6 +284,7 @@ class MobileHome(hb.House):
             profile.append((y, -0.01 + rise * (1 - ((y - middle) / half) ** 2)))
         self._arch(body, profile, (-hb.HALF - over, self.width + hb.HALF + over), z)
         self._arch_ends(body, profile, z)
+        return profile
 
     def _open_ceiling(self):
         """The ceiling slab of a raised roof, open under its middle."""
@@ -250,6 +310,7 @@ class MobileHome(hb.House):
             self._arch(body, _clip(profile, y0, y1), cut, z)
         self._arch_ends(body, profile, z)
         self._middle(body, z, spec[K_MIDDLE])
+        return profile
 
     def _middle(self, body, z, rect):
         """The raised middle: two plain ends, two long walls with lights and its own roof."""
@@ -288,3 +349,19 @@ class MobileHome(hb.House):
             a = x[0] + post + i * (pane + post)
             mid = sum(y) / 2
             body.box((a - 0.01, a + pane + 0.01), (mid - 0.004, mid + 0.004), (z + sill - 0.01, z + head + 0.01), self.colours["glass"])
+
+    # ----- building it ------------------------------------------------------------------------------------------------
+    def build(self):
+        super().build()
+        if not self.plan.get("paneled"):
+            return
+        for soup in {id(s): s for s in (*self.fit, *self.levels)}.values():
+            mw.groove(soup, self.style["inside"]["room"], self.colours["groove"])
+
+    def finish(self, collection_name=None):
+        root, coll = super().finish(collection_name)
+        self.trait("power")
+        reg = props_lib.INTERACTIONS[self.name]
+        reg["traits"] = sorted(self.traits)
+        self._place_emitters(root, coll, common.name_prefix(), reg)
+        return root, coll
