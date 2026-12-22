@@ -7986,6 +7986,1451 @@
     }
    }
   },
+  "GB_House_Bungalow_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.7605,
+      -6.038,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.5395,
+      6.038,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.472,
+      -2.542,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.672,
+      -0.567,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.408,
+      0.222,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.192,
+      2.122,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -1.85,
+      -3.8,
+      0.54
+     ],
+     "size": [
+      4.38,
+      4.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      -1.85,
+      0.25,
+      0.54
+     ],
+     "size": [
+      4.38,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -1.85,
+      4.05,
+      0.54
+     ],
+     "size": [
+      4.38,
+      3.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      2.25,
+      -4.0,
+      0.54
+     ],
+     "size": [
+      3.58,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      1.0,
+      -0.9,
+      0.54
+     ],
+     "size": [
+      1.08,
+      1.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      2.85,
+      -0.9,
+      0.54
+     ],
+     "size": [
+      2.38,
+      1.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      2.25,
+      3.1,
+      0.54
+     ],
+     "size": [
+      3.58,
+      5.78,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Cape_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4605,
+      -3.888,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.8395,
+      3.888,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLiving": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.122,
+      -2.708,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.978,
+      2.983,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.122,
+      -2.708,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.792,
+      0.472,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.122,
+      -2.228,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.122,
+      -2.228,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.883,
+      1.572,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -3.175,
+      0.0,
+      0.36
+     ],
+     "size": [
+      4.13,
+      7.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Entry": {
+     "position": [
+      0.0,
+      -1.95,
+      0.36
+     ],
+     "size": [
+      1.98,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      0.0,
+      2.7,
+      0.36
+     ],
+     "size": [
+      1.98,
+      2.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      3.175,
+      -1.75,
+      0.36
+     ],
+     "size": [
+      4.13,
+      4.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      3.175,
+      2.15,
+      0.36
+     ],
+     "size": [
+      4.13,
+      3.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -3.175,
+      0.0,
+      3.24
+     ],
+     "size": [
+      4.13,
+      5.9111,
+      2.4
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      0.0,
+      -1.95,
+      3.24
+     ],
+     "size": [
+      1.98,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      0.5,
+      2.2578,
+      3.24
+     ],
+     "size": [
+      2.98,
+      1.3956,
+      2.4
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      3.675,
+      0.0,
+      3.24
+     ],
+     "size": [
+      3.13,
+      5.9111,
+      2.4
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Colonial_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4605,
+      -4.088,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.4395,
+      4.088,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLiving": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      -3.458,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.172,
+      -3.458,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.028,
+      2.383,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStudy": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.108,
+      0.872,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.892,
+      0.272,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      -3.458,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      1.808,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.383,
+      2.022,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      -3.633,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      -1.608,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      0.942,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -3.35,
+      -1.65,
+      0.36
+     ],
+     "size": [
+      4.38,
+      4.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Study": {
+     "position": [
+      -3.35,
+      2.45,
+      0.36
+     ],
+     "size": [
+      4.38,
+      3.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Entry": {
+     "position": [
+      -0.0,
+      -2.8,
+      0.36
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      -0.0,
+      2.45,
+      0.36
+     ],
+     "size": [
+      2.08,
+      3.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      3.35,
+      -1.95,
+      0.36
+     ],
+     "size": [
+      4.38,
+      4.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      3.35,
+      2.15,
+      0.36
+     ],
+     "size": [
+      4.38,
+      3.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -3.35,
+      -2.05,
+      3.24
+     ],
+     "size": [
+      4.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -3.35,
+      2.05,
+      3.24
+     ],
+     "size": [
+      4.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      -0.0,
+      -2.8,
+      3.24
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      0.56,
+      3.025,
+      3.24
+     ],
+     "size": [
+      3.2,
+      2.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath3": {
+     "position": [
+      3.91,
+      -3.2,
+      3.24
+     ],
+     "size": [
+      3.26,
+      1.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      3.91,
+      -0.8,
+      3.24
+     ],
+     "size": [
+      3.26,
+      2.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom4": {
+     "position": [
+      3.91,
+      2.4,
+      3.24
+     ],
+     "size": [
+      3.26,
+      3.28,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Foursquare_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.9895,
+      -4.288,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.7395,
+      4.288,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.958,
+      1.222,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.072,
+      2.192,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.958,
+      -1.222,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.958,
+      1.222,
+      3.42
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.958,
+      -0.972,
+      3.42
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.958,
+      0.972,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.172,
+      -0.383,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Entry": {
+     "position": [
+      -2.15,
+      -2.725,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      -0.8,
+      0.0,
+      0.54
+     ],
+     "size": [
+      1.2,
+      2.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      2.15,
+      -1.85,
+      0.54
+     ],
+     "size": [
+      4.18,
+      4.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      2.15,
+      2.45,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.58,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -2.15,
+      2.725,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -2.15,
+      -2.725,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      -0.8,
+      0.0,
+      3.42
+     ],
+     "size": [
+      1.2,
+      2.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -2.15,
+      2.725,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      2.15,
+      -2.6,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom4": {
+     "position": [
+      2.15,
+      2.6,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      2.7,
+      0.0,
+      3.42
+     ],
+     "size": [
+      3.08,
+      1.68,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Ranch_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.6105,
+      -4.088,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "GarageDoor": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      6.8,
+      -4.312,
+      2.284
+     ],
+     "limit": -88.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.9395,
+      4.088,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.592,
+      -0.572,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.008,
+      -0.572,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -6.192,
+      0.772,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.183,
+      0.772,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.383,
+      0.772,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorGarage": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.772,
+      1.792,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Bedroom1": {
+     "position": [
+      -7.05,
+      -2.3,
+      0.18
+     ],
+     "size": [
+      3.38,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -3.7,
+      -2.3,
+      0.18
+     ],
+     "size": [
+      3.08,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      -5.45,
+      0.1,
+      0.18
+     ],
+     "size": [
+      6.58,
+      1.08,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      -7.25,
+      2.4,
+      0.18
+     ],
+     "size": [
+      2.98,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      -4.8,
+      2.4,
+      0.18
+     ],
+     "size": [
+      1.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      -3.0,
+      2.4,
+      0.18
+     ],
+     "size": [
+      1.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      1.3,
+      -1.7,
+      0.18
+     ],
+     "size": [
+      6.68,
+      4.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      1.3,
+      2.4,
+      0.18
+     ],
+     "size": [
+      6.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Garage": {
+     "position": [
+      6.75,
+      0.0,
+      0.18
+     ],
+     "size": [
+      3.98,
+      8.08,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_RowHouse_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.2605,
+      -5.788,
+      0.9
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.0605,
+      5.788,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorParlor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.628,
+      -5.108,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.708,
+      2.372,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.892,
+      -2.772,
+      3.78
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.512,
+      -1.683,
+      3.78
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2B": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.278,
+      1.622,
+      3.78
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.892,
+      -2.772,
+      6.66
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.512,
+      -1.683,
+      6.66
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3B": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.278,
+      1.622,
+      6.66
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Entry": {
+     "position": [
+      -1.8,
+      -2.05,
+      0.9
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Parlor": {
+     "position": [
+      1.05,
+      -3.75,
+      0.9
+     ],
+     "size": [
+      3.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      1.05,
+      0.3,
+      0.9
+     ],
+     "size": [
+      3.38,
+      3.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      0.0,
+      4.05,
+      0.9
+     ],
+     "size": [
+      5.48,
+      3.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      0.0,
+      -4.25,
+      3.78
+     ],
+     "size": [
+      5.48,
+      2.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing2": {
+     "position": [
+      -1.8,
+      -2.05,
+      3.78
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      1.62,
+      -1.3,
+      3.78
+     ],
+     "size": [
+      2.24,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2B": {
+     "position": [
+      0.0,
+      3.675,
+      3.78
+     ],
+     "size": [
+      5.48,
+      4.13,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      0.0,
+      -4.25,
+      6.66
+     ],
+     "size": [
+      5.48,
+      2.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing3": {
+     "position": [
+      -1.8,
+      -2.05,
+      6.66
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath3": {
+     "position": [
+      1.62,
+      -1.3,
+      6.66
+     ],
+     "size": [
+      2.24,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3B": {
+     "position": [
+      0.0,
+      3.675,
+      6.66
+     ],
+     "size": [
+      5.48,
+      4.13,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
   "GB_SchoolWing_01": {
    "parts": {
     "MainDoor_L": {

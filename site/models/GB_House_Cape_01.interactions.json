@@ -1,0 +1,225 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GB_House_Cape_01",
+ "space": "blender",
+ "parts": {
+  "MainDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.4605,
+    -3.888,
+    0.36
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "BackDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.8395,
+    3.888,
+    0.36
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  },
+  "DoorLiving": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.122,
+    -2.708,
+    0.36
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorBath": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.978,
+    2.983,
+    0.36
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorDining": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.122,
+    -2.708,
+    0.36
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  },
+  "DoorKitchen": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.792,
+    0.472,
+    0.36
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorBedroom1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.122,
+    -2.228,
+    3.24
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorBedroom2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    2.122,
+    -2.228,
+    3.24
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  },
+  "DoorBath2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.883,
+    1.572,
+    3.24
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Room_Living": {
+   "position": [
+    -3.175,
+    0.0,
+    0.36
+   ],
+   "size": [
+    4.13,
+    7.68,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Entry": {
+   "position": [
+    0.0,
+    -1.95,
+    0.36
+   ],
+   "size": [
+    1.98,
+    1.2,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Bath": {
+   "position": [
+    0.0,
+    2.7,
+    0.36
+   ],
+   "size": [
+    1.98,
+    2.28,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Dining": {
+   "position": [
+    3.175,
+    -1.75,
+    0.36
+   ],
+   "size": [
+    4.13,
+    4.18,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Kitchen": {
+   "position": [
+    3.175,
+    2.15,
+    0.36
+   ],
+   "size": [
+    4.13,
+    3.38,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Bedroom1": {
+   "position": [
+    -3.175,
+    0.0,
+    3.24
+   ],
+   "size": [
+    4.13,
+    5.9111,
+    2.4
+   ],
+   "part": null
+  },
+  "Room_Landing": {
+   "position": [
+    0.0,
+    -1.95,
+    3.24
+   ],
+   "size": [
+    1.98,
+    1.2,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Bath2": {
+   "position": [
+    0.5,
+    2.2578,
+    3.24
+   ],
+   "size": [
+    2.98,
+    1.3956,
+    2.4
+   ],
+   "part": null
+  },
+  "Room_Bedroom2": {
+   "position": [
+    3.675,
+    0.0,
+    3.24
+   ],
+   "size": [
+    3.13,
+    5.9111,
+    2.4
+   ],
+   "part": null
+  }
+ }
+}
