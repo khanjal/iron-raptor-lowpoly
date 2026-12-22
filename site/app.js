@@ -1,33 +1,31 @@
 // The asset browser: search, categories, tag chips, a grid of thumbnails and the viewer panel. Reads manifest.json; deep links use the URL hash (#GV_Sedan_01).
 import { Viewer } from './viewer.js';
 import { reportWords } from './report.js';
+import { Panel, el, partNames } from './panel.js';
 
 const $ = (id) => document.getElementById(id);
-const el = (tag, attrs = {}, ...kids) => {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'class') e.className = v;
-    else if (k === 'text') e.textContent = v;
-    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
-  }
-  for (const kid of kids) if (kid != null) e.append(kid);
-  return e;
-};
 
 // Which tags are shown under which heading; anything else goes under "More tags".
 const TAG_GROUPS = [
   ['Setting', ['modern', 'retro', 'classic', 'rural', 'urban', 'suburban', 'sci-fi', 'diner']],
   ['Condition', ['new', 'damaged', 'rotten', 'abandoned', 'fresh', 'weathered']],
-  ['Colour', ['red', 'blue', 'green', 'yellow', 'white', 'black', 'brown', 'grey', 'cream', 'violet']],
+  ['Color', ['red', 'blue', 'green', 'yellow', 'white', 'black', 'brown', 'grey', 'gray', 'cream', 'violet']],
 ];
 const FEATURES = [['animated', 'Animated (clips)', (a) => a.clips.length > 0], ['opens', 'Has moving parts', (a) => a.interactive], ['lit', 'Has lights', (a) => !!a.lights]];
 
 const state = {
   assets: [], byId: new Map(), was: new Map(), wantPaint: null, wantTheme: null, themes: {}, glow: [], common: [], max: false,
   q: '', category: '', tags: new Set(), features: new Set(),
-  current: null, viewer: null, expanded: new Set(),
+  current: null, loaded: null, viewer: null, expanded: new Set(),
 };
+
+// The panel is there before the viewer: the other versions of a model are links that work without WebGL.
+const panel = new Panel({ onOpen: (id) => open(id), themes: () => state.themes, common: () => state.common });
+state.optionWords = () => panel.optionWords();
+state.lookWords = () => panel.lookWords();
+
+// "gray" and "grey" are one word, in the search box and in a tag link.
+const oneSpelling = (s) => s.replaceAll('grey', 'gray');
 
 // ---- data -------------------------------------------------------------------------------------------------------------------------------
 // The manifest, or null (with the reason on the page) when it cannot be loaded.
@@ -47,10 +45,10 @@ function indexManifest(doc) {
   state.assets = doc.assets;
   state.glow = doc.palette?.glow || [];
   state.common = doc.palette?.common || [];
-  state.realistic = doc.palette?.realistic || {};
   state.themes = doc.themes || {};
   for (const a of state.assets) {
     a.haystack = [a.name, a.id, ...(a.aliases || []), a.type.replace(/[/-]/g, ' '), ...a.tags].join(' ').toLowerCase();
+    a.haystack = oneSpelling(a.haystack);
     state.byId.set(a.id, a);
     for (const old of a.aliases || []) state.was.set(old, { asset: a }); // an id the model had before: old links and bookmarks still open it
     for (const p of a.paints || []) if (p.was) state.was.set(p.was, { asset: a, paint: p.name }); // a model that became a colour or a style keeps its old link
@@ -73,7 +71,7 @@ async function init() {
 
 // ---- filtering --------------------------------------------------------------------------------------------------------------------------
 function matchesQuery(a) {
-  for (const t of state.q.toLowerCase().split(/\s+/).filter(Boolean)) if (!a.haystack.includes(t)) return false;
+  for (const t of oneSpelling(state.q.toLowerCase()).split(/\s+/).filter(Boolean)) if (!a.haystack.includes(t)) return false;
   return true;
 }
 
@@ -258,7 +256,9 @@ function readUrlState() {
   const p = new URLSearchParams(location.search);
   state.q = p.get('q') || '';
   state.category = (p.get('cat') || '').replace(/^alien(?=\/|$)/, 'sci-fi');      // links made while the category was still called alien
-  state.tags = new Set((p.get('tags') || '').split(',').filter(Boolean));
+  const known = new Set(state.assets.flatMap((a) => a.tags));
+  const asTagged = (t) => (known.has(t) ? t : [...known].find((k) => oneSpelling(k) === oneSpelling(t)) || t);
+  state.tags = new Set((p.get('tags') || '').split(',').filter(Boolean).map(asTagged));
   state.features = new Set((p.get('f') || '').split(',').filter(Boolean));
   $('search').value = state.q;
 }
@@ -283,14 +283,13 @@ function issueUrl(template, fields) {
   return url.href;
 }
 
-// What the person changed or has open, in the panel's words; nothing until the model has loaded. The colour and option words come from
-// setupLook and setupOptions, so a redesigned panel only has to keep those two.
+// What the person changed or has open, in the panel's words; nothing until the model has loaded. The color and option words come from panel.js.
 function chosenWords(a) {
   if (state.loaded !== a.id) return '';
   const v = state.viewer;
   return reportWords({
-    options: state.optionWords(), look: state.lookWords(), clip: a.clips.length ? v.clip : '', startClip: a.clips.length ? state.startClip : '',
-    parts: v.partStates().map((p) => ({ ...p, atStart: state.startOpen.has(p.role) })),
+    options: state.optionWords(), look: state.lookWords(), clip: a.clips.length ? v.clip : '', startClip: a.clips.length ? panel.start.clip : '',
+    parts: v.partStates().map((p) => ({ ...p, role: panel.partLabel(p.role), atStart: panel.start.open.has(p.role) })),
   });
 }
 
@@ -354,26 +353,31 @@ function closeViewer(updateHash = true) {
   for (const c of document.querySelectorAll('.card.current')) c.classList.remove('current');
 }
 
+// Where the settings are scrolled to: in the panel on a phone and in an expanded viewer, in the whole viewer beside the grid.
+const scrollers = () => [$('viewer'), document.querySelector('.panel')];
+const scrollPlace = () => scrollers().map((e) => e.scrollTop);
+const scrollTo = (place) => scrollers().forEach((e, i) => { e.scrollTop = place[i]; });
+
 async function showAsset(a) {
+  const before = state.byId.get(state.current);
+  const sameFamily = before && (before.id === a.id || before.variants.includes(a.id));
   state.current = a.id;
   $('viewer').hidden = false;
   $('layout').classList.add('has-viewer');
   setMax(state.max);
+  const place = sameFamily ? scrollPlace() : [0, 0]; // another version of the model keeps the place in the settings
   if (matchMedia('(max-width: 62rem)').matches) document.body.style.overflow = 'hidden';
   $('filters').classList.remove('open');
   document.title = a.name + ' · Iron Raptor Lowpoly';
   for (const c of document.querySelectorAll('.card')) c.classList.toggle('current', c.dataset.id === a.id);
   fillDetails(a);
+  scrollTo(place);
 
   if (!state.viewer) {
     try { state.viewer = new Viewer($('canvas'), { glow: state.glow }); }
     catch (e) { $('status').textContent = 'WebGL is not available here: ' + e.message; return; }
     window.lowpolyViewer = state.viewer; // handy in the browser console
-    state.viewer.onPartsChanged = updatePartButtons;
-    state.viewer.onHover = (role) => {
-      const verb = state.viewer.parts[role]?.kind === 'spin' ? 'start or stop' : 'open or close';
-      $('hint').textContent = role ? `Click to ${verb}: ${role}` : defaultHint();
-    };
+    panel.attach(state.viewer);
   }
   state.viewer.resize();
   $('status').textContent = 'Loading…';
@@ -381,16 +385,16 @@ async function showAsset(a) {
     const info = await state.viewer.load(a);
     if (!info || state.current !== a.id) return;
     $('status').textContent = '';
-    setupControls(a, info);
+    const now = scrollPlace(); // the person may have scrolled while it loaded
+    panel.render(a, info, { paint: state.wantPaint, theme: state.wantTheme });
+    scrollTo(now);
+    state.wantPaint = state.wantTheme = null;
+    state.loaded = a.id;
+    updateReportLinks();
   } catch (e) {
     $('status').textContent = 'Could not load ' + a.glb + ': ' + e.message;
     console.error(e);
   }
-}
-
-function defaultHint() {
-  const a = state.byId.get(state.current);
-  return a?.interactive ? 'Click a door, drawer, lid or wheel to open or spin it. Drag to orbit, scroll to zoom, right-drag to pan.' : 'Drag to orbit, scroll to zoom, right-drag to pan.';
 }
 
 // A breadcrumb click: close the viewer and show that category, opened in the tree like a click there. The filters the model passes (search, tags, features) are kept;
@@ -418,88 +422,17 @@ function fillDetails(a) {
   $('v-tris').textContent = a.triangles.toLocaleString();
   $('v-size').textContent = `${fmt(a.size[0])} × ${fmt(a.size[2])} × ${fmt(a.size[1])} m (width × depth × height)`;
   $('v-id').textContent = a.id;
-  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? 'moving parts: ' + Object.keys(a.parts).join(', ') : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
+  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? 'moving parts: ' + Object.keys(a.parts).map((r) => partNames(r, a.parts[r]).label).join(', ') : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
   $('v-download').href = a.glb;
   $('v-download').setAttribute('download', a.id + '.glb');
   state.loaded = null;      // the panel still shows the last model until this one has loaded
   updateReportLinks();
   const tags = $('v-tags');
   tags.replaceChildren(...a.tags.map((t) => el('button', { class: 'chip small-chip', type: 'button', onclick: () => { state.tags.add(t); writeUrlState(); render(); $('filters').classList.add('open'); closeViewer(); } }, t)));
-  const vs = a.variants.map((id) => state.byId.get(id)).filter(Boolean);
-  $('v-variants').hidden = vs.length === 0;
-  $('v-variant-list').replaceChildren(...[a, ...vs].sort((x, y) => x.id.localeCompare(y.id)).map((v) =>
-    el('button', { class: 'pill', type: 'button', 'aria-current': v.id === a.id ? 'true' : 'false', onclick: () => open(v.id) }, v.name)));
+  panel.showVariants(a, a.variants.map((id) => state.byId.get(id)).filter(Boolean));
+  $('v-about').open = false;
   $('hint').hidden = false;
-  $('hint').textContent = defaultHint();
-}
-
-// Look: a style (a theme from the manifest: one swap over the palette, the same for every model that lists it), the model's colour presets as chips, and a
-// colour box for every paintable part, so any part can be any colour. The viewer repaints a copy of the palette image ({swatch index: '#RRGGBB'}); nothing
-// about the mesh changes. What a person picks for a part wins over the style. A model with parts but no presets of its own gets Original plus the
-// manifest's common colours (palette.common) for its first part, the main colour.
-function setupLook(a) {
-  const parts = a.paintable || [], themes = a.themes || [];
-  const common = a.paints || !parts.length ? null : [{ name: 'Original', hex: parts[0].hex, swap: {} }, ...state.common.map((c) => ({ name: c.name, hex: c.hex, swap: { [parts[0].swatch]: c.hex } }))];
-  const paints = a.paints || common || [];
-  // Only for the common colours: the ones this kind of model really comes in are listed first, the rest wait behind "More colours".
-  const real = a.paints ? null : state.realistic[a.type.split('/')[0]];
-  const isWeird = (p) => !!real && p.name !== 'Original' && !real.includes(p.name);
-  let showWeird = false;
-  $('v-themes').hidden = themes.length === 0;
-  state.lookWords = () => [];
-  $('v-paints').hidden = paints.length === 0 && parts.length === 0;
-  if (!themes.length && !paints.length && !parts.length) return;
-  let themeSwap = {}, overrides = {}, theme = '', paint = '';      // paint is '' once a part has a colour of its own
-  state.lookWords = () => [
-    theme && 'Style: ' + theme,
-    paint && paint !== paints[0].name ? 'Colour: ' + paint : '',
-    ...(paint ? [] : parts.filter((p) => overrides[p.swatch] && overrides[p.swatch] !== p.hex.toUpperCase()).map((p) => `${p.part}: ${overrides[p.swatch]}`)),
-  ];
-  const themeChips = new Map(), paintChips = new Map(), inputs = new Map();
-  const press = (chips, name) => { for (const [n, b] of chips) b.setAttribute('aria-pressed', n === name ? 'true' : 'false'); };
-  const apply = () => state.viewer.setPaint({ ...themeSwap, ...overrides });
-  const syncInputs = () => { for (const part of parts) inputs.get(part.swatch).value = (overrides[part.swatch] || themeSwap[part.swatch] || part.hex).toLowerCase(); };
-  const chooseTheme = (name) => { theme = name; themeSwap = (name && state.themes[name]) || {}; syncInputs(); apply(); press(themeChips, name || ''); };
-  const choosePaint = (p) => { if (isWeird(p) && !showWeird) { showWeird = true; syncMore(); } overrides = { ...p.swap }; paint = p.name; syncInputs(); apply(); press(paintChips, p.name); };
-  for (const t of [{ name: '' }, ...themes]) themeChips.set(t.name, el('button', { class: 'pill', type: 'button', onclick: () => chooseTheme(t.name) }, t.name || 'Classic'));
-  for (const p of paints) paintChips.set(p.name, el('button', { class: 'pill paint', type: 'button', onclick: () => choosePaint(p) }, el('i', { style: 'background:' + p.hex }), p.name));
-  const paintPart = (part, hex) => { for (const s of [part.swatch, ...(part.with || [])]) { overrides[s] = hex; } };
-  for (const part of parts) {
-    inputs.set(part.swatch, el('input', { type: 'color', value: part.hex.toLowerCase(), 'aria-label': part.part + ' colour', oninput: (e) => { paintPart(part, e.target.value.toUpperCase()); paint = ''; apply(); press(paintChips, ''); } }));
-  }
-  $('v-theme-list').replaceChildren(...themeChips.values());
-  const more = el('button', { class: 'pill', type: 'button', 'aria-expanded': 'false', onclick: () => { showWeird = !showWeird; syncMore(); } });
-  const syncMore = () => {
-    for (const p of paints) paintChips.get(p.name).hidden = isWeird(p) && !showWeird;
-    more.textContent = showWeird ? 'Fewer colours' : 'More colours';
-    more.setAttribute('aria-expanded', showWeird);
-  };
-  syncMore();
-  $('v-paint-list').replaceChildren(...paintChips.values(), ...(paints.some(isWeird) ? [more] : []));
-  $('v-paint-parts').replaceChildren(...parts.map((part) => el('label', { class: 'paint-part' }, el('span', { text: part.part }), inputs.get(part.swatch))));
-  chooseTheme(themes.some((t) => t.name === state.wantTheme) ? state.wantTheme : '');
-  if (paints.length) choosePaint(paints.find((p) => p.name === state.wantPaint) || paints[0]);
-  state.wantPaint = state.wantTheme = null;
-}
-
-// Options: one row per group of the model's `options` (the buck's antlers), a pill per choice and one for none when the group allows it.
-function setupOptions(a) {
-  const groups = a.options || [];
-  $('v-options').hidden = groups.length === 0;
-  const picked = new Map();
-  state.optionWords = () => groups.filter((g) => picked.has(g.name) && picked.get(g.name) !== g.default).map((g) => `${g.name}: ${picked.get(g.name) ?? g.none}`);
-  $('v-options').replaceChildren(...groups.map((g) => {
-    const pills = [...g.choices.map((c) => c.name), ...(g.none ? [null] : [])].map((name) => {
-      const b = el('button', { class: 'pill', type: 'button', 'aria-pressed': name === g.default ? 'true' : 'false' }, name ?? g.none);
-      b.onclick = () => {
-        state.viewer.setOption(g.name, name);
-        picked.set(g.name, name);
-        for (const other of pills) other.setAttribute('aria-pressed', other === b ? 'true' : 'false');
-      };
-      return b;
-    });
-    return el('div', { class: 'row' }, el('span', { class: 'label', text: g.name }), el('div', { class: 'pills' }, ...pills));
-  }));
+  $('hint').textContent = 'Drag to turn, scroll to zoom.';
 }
 
 function fmt(n) {
@@ -511,50 +444,7 @@ function lightsText(n) {
   return n === 1 ? '1 light' : n + ' lights';
 }
 
-function setupControls(a, info) {
-  const v = state.viewer;
-  // moving parts
-  setupLook(a); // the viewer has the model by now
-  setupOptions(a);
-  const roles = info.parts;
-  $('v-parts').hidden = roles.length === 0;
-  $('v-part-list').replaceChildren(...roles.map((r) => el('button', { class: 'pill', type: 'button', 'data-role': r, 'aria-pressed': 'false', onclick: () => v.togglePart(r) }, r)));
-  updatePartButtons(v.partStates());
-  // lights
-  $('v-lights').hidden = !info.lights;
-  setLightsButton(v.lightsOn);
-  // clips
-  const clips = info.clips;
-  $('v-clips').hidden = clips.length === 0;
-  const sel = $('clip');
-  sel.replaceChildren(...clips.map((c) => el('option', { value: c, text: c })));
-  if (clips.length) sel.value = v.clip;
-  $('speed').value = v.speed;
-  $('speed-out').textContent = v.speed.toFixed(1) + '×';
-  $('play').textContent = v.playing ? 'Pause' : 'Play';
-  state.loaded = a.id;
-  state.startClip = v.clip;
-  state.startOpen = new Set(v.partStates().filter((p) => p.open).map((p) => p.role));
-  updateReportLinks();
-}
-
-function setLightsButton(on) {
-  $('lights-toggle').setAttribute('aria-pressed', on);
-  $('lights-toggle').textContent = on ? 'Lights on' : 'Lights off';
-}
-
-function updatePartButtons(states) {
-  for (const s of states) {
-    const b = $('v-part-list').querySelector(`[data-role="${s.role}"]`);
-    if (b) b.setAttribute('aria-pressed', s.open);
-  }
-  const anyClosed = states.some((s) => s.kind !== 'spin' && !s.open);
-  $('open-all').hidden = !states.some((s) => s.kind !== 'spin'); // a model with only wheels has nothing to open
-  $('open-all').textContent = anyClosed ? 'Open all' : 'Close all';
-}
-
 // ---- wiring -----------------------------------------------------------------------------------------------------------------------------
-$('lights-toggle').addEventListener('click', () => { const on = !state.viewer.lightsOn; state.viewer.setLights(on); setLightsButton(on); });
 $('search').addEventListener('input', (e) => { state.q = e.target.value.trim(); writeUrlState(); render(); });
 $('clear').addEventListener('click', () => { state.q = ''; state.category = ''; state.tags.clear(); state.features.clear(); $('search').value = ''; writeUrlState(); render(); });
 $('home').addEventListener('click', (e) => { e.preventDefault(); $('clear').click(); closeViewer(); });
@@ -565,18 +455,6 @@ $('filters-toggle').addEventListener('click', () => {
 $('close').addEventListener('click', backOut);
 $('maximize').addEventListener('click', () => setMax(!state.max));
 $('reset-view').addEventListener('click', () => state.viewer?.resetView());
-$('open-all').addEventListener('click', () => {
-  if (!state.viewer) return;
-  const states = state.viewer.partStates();
-  state.viewer.setAllParts(states.some((s) => s.kind !== 'spin' && !s.open));
-});
-$('clip').addEventListener('change', (e) => state.viewer.setClip(e.target.value));
-$('speed').addEventListener('input', (e) => { const v = Number.parseFloat(e.target.value); state.viewer.setSpeed(v); $('speed-out').textContent = v.toFixed(1) + '×'; });
-$('play').addEventListener('click', () => {
-  const v = state.viewer;
-  v.setPlaying(!v.playing);
-  $('play').textContent = v.playing ? 'Pause' : 'Play';
-});
 // Read the address again as a link is about to be used, however it was changed.
 for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus', 'click']) $(id).addEventListener(type, updateReportLinks);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) backOut(); });
