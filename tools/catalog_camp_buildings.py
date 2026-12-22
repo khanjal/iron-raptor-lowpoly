@@ -27,7 +27,7 @@ _DARK, _GRAY = ("#5A3E28", "#9A7A50"), ("#8B8578", "#B9B3A6")
 _BROWN, _RUST = "#5A4630", "#8A4A30"
 TIMBER, BRACES = "Timber", "Braces and purlins"
 _DARK_TIMBER, _GRAY_TIMBER = ("#6B4A2E", "#3F2C1C"), ("#8B8578", "#6E685E")
-SIDING = "Siding"
+SIDING, INSIDE = "Siding", "Inside walls"
 _DARK_SIDING, _GRAY_SIDING = ("#6B4A2E", "#5E4128"), ("#9EA3A6", "#94999C")
 
 
@@ -59,7 +59,7 @@ PAINTS_CAMP_BUILDINGS = {
     CABIN: {
         "base": "Honey and green",
         "parts": {LOGS: "teddy", LOG_ENDS: "hair_blond", ROOF: "roof_green", "Log joints": "stucco", "Outer trim": "dark_brown",
-                  "Front door": "pine", "Window frames": "label_white", "Inside walls": ("wood_light", "tan"),
+                  "Front door": "pine", "Window frames": "label_white", INSIDE: ("wood_light", "tan"),
                   "Room floors": ("wood_dark", "bark"), "Ceiling": ("tan_uniform", "khaki_dark")},
         "presets": {
             "Honey and brown": _preset(None, _BROWN), "Honey and rust": _preset(None, _RUST),
@@ -71,7 +71,7 @@ PAINTS_CAMP_BUILDINGS = {
         "base": "Brown timber, green roof",
         "parts": {"Timber": "teddy", "Braces": "wood_dark", "Stair treads": "tan_b", ROOF: "roof_green", "Cab walls": "cream",
                   "Trim": "dark_brown", "Shutters and door": "pine", "Deck and floor": ("hat_brown", "bark"),
-                  "Inside walls": ("wood_light", "tan"), "Ceiling": ("tan_uniform", "khaki_dark")},
+                  INSIDE: ("wood_light", "tan"), "Ceiling": ("tan_uniform", "khaki_dark")},
         "presets": {
             "Brown timber, brown roof": {"set": {ROOF: _BROWN}}, "Brown timber, rust roof": {"set": {ROOF: _RUST}},
             "Gray timber, green roof": {"set": _GRAY_TOWER}, "Gray timber, brown roof": {"set": {**_GRAY_TOWER, ROOF: _BROWN}},
@@ -81,7 +81,7 @@ PAINTS_CAMP_BUILDINGS = {
     BATHHOUSE: {
         "base": "Honey siding, green roof",
         "parts": {SIDING: ("wood_light", "tan"), ROOF: "roof_green", "Concrete blocks": ("concrete", "fur_grey"),
-                  "Trim": "dark_brown", "Stalls": "pine", "Doors": "fabric_green", "Inside walls": "cream", "Ceiling": ("horn_cream", "tan_b"), "Curtains": "denim"},
+                  "Trim": "dark_brown", "Stalls": "pine", "Doors": "fabric_green", INSIDE: "cream", "Ceiling": ("horn_cream", "tan_b"), "Curtains": "denim"},
         "presets": {
             "Honey siding, brown roof": {"set": {ROOF: _BROWN}}, "Honey siding, rust roof": {"set": {ROOF: _RUST}},
             "Dark siding, green roof": _sided(_DARK_SIDING), "Dark siding, rust roof": _sided(_DARK_SIDING, _RUST),

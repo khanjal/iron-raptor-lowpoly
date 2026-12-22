@@ -197,7 +197,7 @@ class Bathhouse(unittest.TestCase):
                 here = max((h for h, level in heights(x + 0.003, -7.0 + 0.02 * n) if level > 0.99 and h < 1.0), default=0.0)
                 self.assertLessEqual(abs(here - last), STEP_MAX)
                 last = here
-            self.assertAlmostEqual(last, FLOOR, delta=0.01)
+            self.assertAlmostEqual(FLOOR, last, delta=0.01)
 
     def test_it_is_within_its_budget(self):
         self.assertLessEqual(len(big.loaded(MODEL).triangles(lambda role: False)), 16000)
