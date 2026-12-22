@@ -114,9 +114,23 @@ The keels, set-in legs and bent hind legs above passed `check_shape`, and the do
 
 **Order.** One dog (the shepherd: the cleanest reference) and one deer (the buck) first, with the overlay and a sheet against the committed model each round; then the other dogs on the same builder.
 
+## Wild animals drawn again (2026-12-21)
+
+The deer and the bear (`species_wild._adult`, `_fawn`, `_bear`) and the three small ones (`species_critters.py`, heads on `farm_heads`' feature lines) are drawn afresh in centimetres. The doe's and the bear's top line and underline were taken from PhyloPic side views (white-tailed doe `ccdfd1a8`, CC0; black bear `5a5dafa2`, CC0; viewed, not saved); the fawn, raccoon, opossum and skunk have no traced reference and follow this brief's ratios. The fox is unchanged.
+
+| Animal | Body | Head | Ears, tail | Feet, markings |
+| --- | --- | --- | --- | --- |
+| Doe | upright neck, withers 93 cm, rump 96 | long, fine; nose set in the muzzle | ears 20 cm; a white flag | cloven; pale eye ring, muzzle band, throat and belly |
+| Buck | the doe's, neck 38 % and chest 13 % wider, scale 1.04 | the doe's, with the antler sets set into the crown | as the doe | as the doe |
+| Fawn | short body on long thin legs | short muzzle, domed forehead, big eyes | big ears; short tail | three rows of white spots a side |
+| Black bear | level back, rump the highest, no shoulder hump | broad, tan muzzle, round ears | stub tail | flat paws, three short claws; one black all over, so that a recolour takes the whole coat |
+| Raccoon | hunched back | black mask under pale brows | ringed bushy tail | four-fingered black hands |
+| Opossum | low, grizzled | long pointed white face | small round black ears; long bare tail | pink four-fingered hands |
+| Skunk | arched back, two white stripes | small, white blaze on the face and nape | a plume curled over the back | pale digging claws |
+
 ## Proportion table: the audit's ranges
 
-These are the ranges in `animal_proportions.RANGES` (the test checks that the script and this table agree). Every four-legged animal fails the audit outside them. The horse's depth and elbow ranges start at 0.48 and 0.47: the horseman's rule is that the girth is as deep as the leg is long from the elbow, so both are about half the height (the first estimate of 0.50 and 0.55 was too high). The wildlife's rows (#125) are estimates from wildlife references and photographs, like the dogs'; the fawn is checked against the deer's row. The breeds' rows (#125) are estimates from the American Kennel Club standards' heights and photographs, like the collie's; the stray is checked against the collie's row. The hen is a biped and has its own table below.
+These are the ranges in `animal_proportions.RANGES` (the test checks that the script and this table agree). Every four-legged animal fails the audit outside them. The horse's depth and elbow ranges start at 0.48 and 0.47: the horseman's rule is that the girth is as deep as the leg is long from the elbow, so both are about half the height (the first estimate of 0.50 and 0.55 was too high). The wildlife's rows (#125) are estimates from wildlife references and photographs, like the dogs'; the fawn has its own row (a short body on long legs, a broad short head). The breeds' rows (#125) are estimates from the American Kennel Club standards' heights and photographs, like the collie's; the stray is checked against the collie's row. The hen is a biped and has its own table below.
 
 | | LH | width | depth | elbow | head | head_w | carry | leg_top | leg_low | paw |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -133,6 +147,7 @@ These are the ranges in `animal_proportions.RANGES` (the test checks that the sc
 | skunk | 1.15-1.60 | 0.55-0.80 | 0.60-0.85 | 0.18-0.34 | 0.26-0.38 | 0.62-0.90 | 0.82-1.05 | 0.16-0.26 | 0.10-0.18 | 0.18-0.30 |
 | fox | 1.05-1.40 | 0.32-0.48 | 0.40-0.56 | 0.44-0.58 | 0.32-0.44 | 0.45-0.95 | 1.05-1.30 | 0.10-0.16 | 0.055-0.09 | 0.09-0.22 |
 | deer | 0.95-1.25 | 0.26-0.38 | 0.40-0.52 | 0.52-0.62 | 0.28-0.40 | 0.32-0.48 | 1.20-1.50 | 0.08-0.13 | 0.04-0.065 | 0.06-0.10 |
+| fawn | 0.75-1.00 | 0.24-0.38 | 0.36-0.50 | 0.54-0.66 | 0.26-0.40 | 0.45-0.68 | 1.20-1.55 | 0.07-0.13 | 0.035-0.065 | 0.055-0.10 |
 | bear | 1.20-1.55 | 0.48-0.68 | 0.50-0.66 | 0.36-0.50 | 0.22-0.32 | 0.75-0.95 | 0.82-1.02 | 0.20-0.30 | 0.13-0.20 | 0.20-0.30 |
 | cow | 1.10-1.45 | 0.34-0.54 | 0.50-0.66 | 0.42-0.52 | 0.27-0.38 | 0.40-0.62 | 0.95-1.20 | 0.10-0.16 | 0.05-0.09 | 0.07-0.15 |
 | horse | 1.00-1.25 | 0.26-0.38 | 0.48-0.64 | 0.47-0.60 | 0.38-0.50 | 0.30-0.45 | 1.15-1.45 | 0.07-0.12 | 0.045-0.07 | 0.05-0.11 |
