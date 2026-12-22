@@ -24,7 +24,7 @@ FLOOR = {
     K_OUTER: {
         FRONT: [window(2.5, 1.2, 1.05, 0.95, True), door(6.4, 1, -1, FRONT_LEAF), window(9.6, 1.2, 1.05, 1.0, True),
                 window(13.8, 1.2, 1.05, 0.95, True)],
-        BACK: [window(1.3, 0.6, 1.4, 0.6), door(3.4, -1, -1, FRONT_LEAF), window(4.565, 0.65, 1.4, 0.6), window(8.1, 1.2, 1.05, 0.95, True),
+        BACK: [window(1.3, 0.6, 1.4, 0.6), door(3.4, -1, -1, FRONT_LEAF), window(8.1, 1.2, 1.05, 0.95, True),
                window(12.25, 0.6, 1.4, 0.6), window(14.85, 1.0, 1.05, 0.95, True)],
         WEST: [window(2.36, 1.2, 1.05, 0.95, True)],
         EAST: [window(1.7, 1.0, 1.05, 0.95, True), window(6.3, 1.0, 1.05, 0.95, True)],

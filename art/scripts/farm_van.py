@@ -13,9 +13,10 @@ import fresh_build
 import fresh_lib as lib
 import fresh_vehicles as fv
 import props_lib
+import vehicle_lamps as lamp
 
 NAME = "GV_Van_Fbi_01"
-BODY, LETTER, RED, BLUE = "black_b", "paint_white", "glow_red", "book_blue"
+BODY, LETTER, RED, BLUE = "black_b", "paint_white", "cloth_red", "book_blue"
 TALL, WIDE, GAP = 0.46, 0.25, 0.085
 LOW = 1.17                                      # between the two pressed ribs
 LEFT_MIDDLE, DOOR_MIDDLE = 0.6, 0.03
@@ -58,9 +59,13 @@ def word(side, middle):
 def light_bar(p):
     z = fv.VAN_TOP + 0.05
     lib.block(p, "black", (-0.46, -1.16, z - 0.004), (0.46, -0.98, z + 0.035))
-    for x0, x1, lamp in ((-0.45, -0.17, RED), (0.17, 0.45, BLUE)):
-        lib.block(p, lamp, (x0, -1.15, z + 0.033), (x1, -0.99, z + 0.11), cut=0.02)
-    lib.block(p, "office_grey", (-0.171, -1.14, z + 0.033), (0.171, -1.0, z + 0.095))
+    for x0, x1, side, colour, glow in ((-0.45, -0.17, "R", RED, "red"), (0.17, 0.45, "L", BLUE, "blue")):
+        with lamp.node(p, side, ((x0 + x1) / 2, -1.07, z + 0.033)):
+            lib.block(p, colour, (x0, -1.15, z + 0.033), (x1, -0.99, z + 0.11), cut=0.02)
+        lamp.marker(p, "Bar", side, ((x0 + x1) / 2, -1.07, z + 0.14), glow, 1.0, 0.05)
+    with lamp.node(p, "C", (0.0, -1.07, z + 0.033)):
+        lib.block(p, "office_grey", (-0.171, -1.14, z + 0.033), (0.171, -1.0, z + 0.095))
+    lamp.marker(p, "Bar", "C", (0.0, -1.07, z + 0.12), "cool", 1.0, 0.03)
 
 
 def fbi_van(name=NAME):

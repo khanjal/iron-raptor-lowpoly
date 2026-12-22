@@ -63,6 +63,11 @@ bp.LEAVES["hollow"] = room_leaf
 bp.LEAVES["metal"] = metal_leaf
 
 
+def threshold(body, loc, half, inside, colour):
+    """A metal strip over the sill of an outside door, from the room's floor to just past the wall's face, under the shut leaf."""
+    loc.box(body, (-half, half), (-inside, 0.02), (-0.02, 0.002), colour)
+
+
 def plain_frame(body, loc, half, height, colour):
     """A flat frame outside a door's opening, without a cap. loc: a from the opening's middle, z from the floor."""
     for side in (-1, 1):

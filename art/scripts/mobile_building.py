@@ -104,6 +104,7 @@ class MobileHome(hb.House):
 
     def _outer_trim(self, body, loc, opening, half, height):
         side = hb.K_FRONT if loc.dv[1] < 0 else hb.K_BACK
+        mf.threshold(body, loc, half, 2 * hb.HALF, self.colours["sill"])
         if self._plain(side):
             mf.plain_frame(body, loc, half, height, self.colours[TRIM])
         else:
