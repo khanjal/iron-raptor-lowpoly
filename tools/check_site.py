@@ -175,19 +175,35 @@ def check_values(a, err):
         err("interactive does not match parts")
 
 
+def _check_cover(role, under, roles, err):
+    """The parts that lie over one are others of the model, and nothing lies over those: a chain or a ring of them would wait on each other
+    for ever in the viewer."""
+    for over in under:
+        if over == role or over not in roles:
+            err(f"part {role}: under names a part that is not there")
+        elif roles[over].get("under"):
+            err(f"part {role}: lies under {over}, which lies under another part itself")
+
+
+def _check_part(role, p, roles, err):
+    """One moving part: a kind, a unit axis, a pivot, a limit and a rest, and only other parts of the model over it."""
+    if p.get("kind") not in ("hinge", "slide", "spin"):
+        err(f"part {role}: kind {p.get('kind')!r}")
+    if not (isinstance(p.get("axis"), list) and len(p["axis"]) == 3 and abs(sum(v * v for v in p["axis"]) - 1) < 1e-6):
+        err(f"part {role}: axis should be a unit vector")
+    if not (isinstance(p.get("pivot"), list) and len(p["pivot"]) == 3):
+        err(f"part {role}: pivot should be three numbers")
+    if not p.get("limit"):
+        err(f"part {role}: limit is zero or missing")
+    if "rest" not in p:
+        err(f"part {role}: rest missing")
+    _check_cover(role, p.get("under", []), roles, err)
+
+
 def check_parts(a, err):
-    """Every moving part has a kind, a unit axis, a pivot, a limit and a rest."""
+    """Every moving part is complete."""
     for role, p in a["parts"].items():
-        if p.get("kind") not in ("hinge", "slide", "spin"):
-            err(f"part {role}: kind {p.get('kind')!r}")
-        if not (isinstance(p.get("axis"), list) and len(p["axis"]) == 3 and abs(sum(v * v for v in p["axis"]) - 1) < 1e-6):
-            err(f"part {role}: axis should be a unit vector")
-        if not (isinstance(p.get("pivot"), list) and len(p["pivot"]) == 3):
-            err(f"part {role}: pivot should be three numbers")
-        if not p.get("limit"):
-            err(f"part {role}: limit is zero or missing")
-        if "rest" not in p:
-            err(f"part {role}: rest missing")
+        _check_part(role, p, a["parts"], err)
 
 
 def _check_option_choices(g, nodes, err):
