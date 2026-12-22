@@ -3,7 +3,7 @@
 Run:  blender --python art/scripts/nature_grass.py
 One row of `KINDS` describes a kind; the builders make every model from it: pointed single blades (straight spikes and bent ones,
 widest at the foot) in uneven clumps of 3 to 14, and seed heads on stems. Blades and stems go below z = 0 (tufts to 5 cm, patches of 0.5 and 1 m to 8 cm, of 2 m
-and strips to 12 cm); heads are on the tips of their stems.
+and strips to 12 cm); heads are on the tips of their stems. A dense patch stands in one low mat of short grass.
 """
 
 from collections import namedtuple
@@ -18,6 +18,7 @@ import nature_lib as nat
 import scatter_lib as sc
 from fresh_lib import Prop
 from mathutils import Vector
+from mathutils.geometry import delaunay_2d_cdt
 
 GREEN, DEEP, LIGHT = "grass", "leaf_dark", "corn_leaf"
 STRAW, HAY, TAN, BROWN = "straw", "hay", "tan", "fabric_brown"
@@ -431,6 +432,200 @@ def strip_shells(strip, seed):
     return spread_out(groups + stemmed, (strip.length, None))
 
 
+# ---- dense patches: clumps and short blades standing in a low green mat ---------------------------------------------------------------
+
+# root depth, the mat's rim and inner points (its triangles are 2 x inner + 4 x rim - 4), blades along the rim, short single spikes,
+# triangles of the whole, seed stems
+Dense = namedtuple("Dense", "depth rim inner edge loose tris stems")
+DENSE = {0.5: Dense(0.08, 14, 4, 30, 70, 798, 1), 1.0: Dense(0.08, 24, 9, 46, 90, 798, 2), 2.0: Dense(0.12, 40, 22, 70, 140, 1198, 3)}
+MAT_TOP, LIP = 0.03, 0.03                      # m: the mat's highest point, and how deep its side goes at the rim
+
+
+def outline(count, across, rng):
+    """The mat's ragged rim as (x, y): six to nine broad tongues of differing width and reach with notches between them, about
+    `across` from end to end both ways."""
+    tongues = rng.randint(6, min(9, count // 2))
+    widths = [rng.uniform(0.6, 1.6) for _ in range(tongues)]
+    shares = [2] * tongues                                      # rim points of each tongue: its notch and at least one more
+    for _ in range(count - 2 * tongues):
+        shares[max(range(tongues), key=lambda i: widths[i] / shares[i])] += 1
+    turn = rng.uniform(0, 2 * pi)
+    points, reach, start = [], 0.9, 0.0
+    for width, share in zip(widths, shares):
+        last = reach
+        reach = rng.choice([r for r in (0.78, 0.85, 0.93, 1.0) if abs(r - last) > 0.03])
+        notch = rng.uniform(0.62, 0.72)
+        span = 2 * pi * width / sum(widths)
+        for k in range(share):
+            swell = sin(pi * k / share) ** 0.45 if k else 0.0
+            angle = turn + start + span * (k + (rng.uniform(-0.2, 0.2) if k else 0.0)) / share
+            points.append(sc.bearing(angle) * (notch + (reach * rng.uniform(0.96, 1.0) - notch) * swell))
+        start += span
+    for axis in (0, 1):
+        low, high = min(p[axis] for p in points), max(p[axis] for p in points)
+        for point in points:
+            point[axis] = (point[axis] - (low + high) / 2) * across * 0.98 / (high - low)
+    return points
+
+
+def within(rim, angle):
+    """How far the rim is from the middle towards `angle`."""
+    way = sc.bearing(angle)
+    for a, b in zip(rim, rim[1:] + rim[:1]):
+        side = b - a
+        cross = way.x * side.y - way.y * side.x
+        if abs(cross) > 1e-9:
+            far = (a.x * side.y - a.y * side.x) / cross
+            share = (a.x * way.y - a.y * way.x) / cross
+            if far > 0 and -1e-6 <= share <= 1 + 1e-6:
+                return far
+    return min(p.length for p in rim)
+
+
+def mat_colours(kind):
+    """The two blade colours the mat is mottled in."""
+    if kind.colours == GOLD:
+        return HAY, STRAW
+    return DEEP, GREEN
+
+
+def mat(kind, rim, across, spec, seed):
+    """One closed cushion: an uneven top of irregular triangles, highest in the middle, its rim at the ground, its side going `LIP`
+    below it and its underside down to the roots' depth in the middle."""
+    rng = Random(seed)
+    inner = []
+    for k in range(spec.inner):
+        angle = k * sc.GOLDEN + rng.uniform(-0.3, 0.3)
+        inner.append(sc.bearing(angle) * within(rim, angle) * 0.7 * sqrt((k + 0.6) / spec.inner) * rng.uniform(0.9, 1.08))
+    flat = [(p.x, p.y) for p in rim + inner]
+    verts, _, made, origin, _, _ = delaunay_2d_cdt(flat, [], [list(range(len(rim)))], 1, 1e-6)
+    shell = nat.Shell()
+    top, edge = [], {}
+    for index, point in enumerate(verts):
+        source = origin[index][0]
+        if source < len(rim):
+            edge[source] = index
+            height = rng.uniform(-0.008, 0.002)
+        else:
+            t = min(1.0, point.length / within(rim, atan2(point.y, point.x)))
+            height = max(0.009, min(MAT_TOP, 0.012 + 0.013 * (1 - t * t) + rng.uniform(-0.004, 0.004)))
+        top.append(shell.vert((point.x, point.y, height)))
+    drift = sc.noise(seed + 2, max(0.3, across * 0.45))
+    main, second = mat_colours(kind)
+    for loop in made:
+        middle = sum((verts[i] for i in loop), Vector((0, 0))) / len(loop)
+        shell.face([top[i] for i in loop], second if drift(middle.x, middle.y) > 0.15 else main)
+    bottom = [shell.vert((p.x * 0.96, p.y * 0.96, -LIP)) for p in rim]        # shallow at the rim, down to the roots' depth inside
+    middle = shell.vert((0, 0, 0.001 - spec.depth))
+    for k in range(len(rim)):
+        j = (k + 1) % len(rim)
+        shell.face((top[edge[k]], bottom[k], bottom[j], top[edge[j]]), main)
+        shell.face((middle, bottom[j], bottom[k]), main)
+    return shell
+
+
+def short_blade(kind, foot, away, lean, height, width, depth, rng):
+    """One blade of the mat's cover, leaning towards `away` (wind-bent grass: with the wind)."""
+    if kind.name == WIND_BENT:
+        away, lean = WIND + radians(rng.uniform(-12, 12)), radians(rng.uniform(25, 45))
+    colours = (STRAW, TAN) if kind.colours == GOLD else (LIGHT, GREEN, LIGHT)     # paler than the mat, to read against it
+    if kind.head == BEADS:
+        colours = (GREEN, DEEP)                                                    # a sedge has no pale green
+    return one_blade(kind, foot, away, lean, height, width, False, depth, rng.choice(colours), rng)
+
+
+def rim_clumps(rim, across, count, rng):
+    """(lean direction, foot) of `count` blades along the rim: clumps of 2 to 5 with gaps between them, on the tongues and
+    just inside, leaning every way."""
+    sizes = []
+    while sum(sizes) < count:
+        sizes.append(min(rng.randint(2, 5), count - sum(sizes)))
+    for i, size in enumerate(sizes):
+        angle = 2 * pi * (i + rng.uniform(-0.4, 0.4)) / len(sizes)
+        centre = sc.bearing(angle) * min(across * 0.45, within(rim, angle) * rng.uniform(0.72, 1.02))
+        heading = angle + rng.uniform(-1.8, 1.8)
+        for _ in range(size):
+            foot = centre + sc.bearing(rng.uniform(0, 2 * pi)) * rng.uniform(0.0, 0.035)
+            yield heading + rng.uniform(-1.1, 1.1), foot
+
+
+def mat_cover(kind, rim, across, spec, height, width, seed):
+    """Blades all along the rim, leaning out over the mat's edge, and short single spikes scattered over the whole of it."""
+    rng = Random(seed)
+    lawn = kind.name == LAWN
+    low = 0.75 if lawn else 0.4
+    wide = width * (2.8 if lawn else 1.7)          # broad enough to read from above and to break the mat up
+    flatter = 14 if lawn else 0                    # lawn blades lie over, or they are dots from above
+    out = []
+    for away, foot in rim_clumps(rim, across, spec.edge, rng):
+        lean, tall = radians(rng.uniform(14, 48) + flatter), max(0.045, height * low * rng.uniform(0.6, 1.2))
+        out.append(short_blade(kind, foot, away, lean, tall, wide, spec.depth, rng))
+    for spot in sc.patch_spots(spec.loose, across * 0.43, seed + 1, tries=40):
+        lean, tall = radians(rng.uniform(12, 52) + flatter), max(MAT_TOP + 0.02, height * low * rng.uniform(0.7, 1.15))
+        out.append(short_blade(kind, Vector((spot.x, spot.y, 0)), rng.uniform(0, 2 * pi), lean, tall, wide, spec.depth, rng))
+    for shell in out:
+        keep_inside(shell, across / 2)
+    return out
+
+
+def keep_inside(shell, half):
+    """Move a blade inwards until what it has below 5 cm (its foot and root) is within the patch."""
+    for axis in (0, 1):
+        low = [v[axis] for v in shell.verts if v.z < 0.05]
+        over = max(0.0, max(low) - half) - max(0.0, -half - min(low))
+        shift([shell], axis, -over)
+
+
+def standing(kind, across, spec, spare, width, seed):
+    """The clumps of a dense patch within `spare` triangles (tussock grass: tussocks)."""
+    rng = Random(seed)
+    height_of = patch_height(kind, across, seed)
+    out = []
+    if kind.name == TUSSOCK:
+        sizes = [1.1, 0.75, 0.95, 0.65, 0.85][:PATCHES[across].tussocks]
+        for spot, size in zip(sc.patch_spots(len(sizes), across * 0.32, seed), sizes):
+            each = min(168, int(spare * size / sum(sizes)))
+            arching = max(4, int(each * 0.48 / BENT_TRIS))
+            spikes = (each - arching * BENT_TRIS) // SPIKE_TRIS
+            tall = min(kind.hi * 1.08, height_of(spot) * (0.45 + 0.55 * size))
+            out += tussock(kind, (spot.x, spot.y, 0), tall, 0.05 * size, spikes - spikes // 4, spikes // 4, arching, width,
+                           spec.depth, rng)
+        return out
+    share = WIND_PATCH_BENT if kind.name == WIND_BENT else PATCH_BENT
+    flags = mixed(spare, share, rng)
+    spots = sc.patch_spots(max(4, round(len(flags) / CLUMP)), across * 0.35, seed)
+    for spot, part in zip(spots, shared_out(flags, [rng.uniform(0.6, 1.4) for _ in spots])):
+        tall = height_of(spot) * kind.under * rng.uniform(0.75, 1.0)
+        out += clump(kind, Vector((spot.x, spot.y, 0)), part, 0.04, tall, width, spec.depth, rng)
+    return out
+
+
+def dense_shells(kind, across, seed):
+    spec = DENSE[across]
+    rng = Random(seed)
+    rim = outline(spec.rim, across, rng)
+    width = patch_width(kind, across)
+    height_of = patch_height(kind, across, seed)
+    tall = kind.hi * PATCHES[across].taller
+    shells = [mat(kind, rim, across, spec, seed + 11)]
+    stems = spec.stems if kind.head else 0
+    for k in range(stems):          # spread by the golden angle: a patch may have only one stem
+        angle = k * sc.GOLDEN + rng.uniform(0, 1)
+        foot = sc.bearing(angle) * across * 0.28 * sqrt((k + 0.5) / stems)
+        spot = sc.Spot(foot.x, foot.y, sqrt((k + 0.5) / stems) * 0.6)
+        shells += head_stem(kind, foot, rng.uniform(0, 2 * pi), height_of(spot) * rng.uniform(0.86, 0.95),
+                            1.0 if across < 2 else 1.25, spec.depth, rng)
+    if kind.name != LAWN:          # a quarter of the triangles is kept for the clumps, which stand above the short blades
+        room = (spec.tris * 3 // 4 - tris(shells)) // SPIKE_TRIS - spec.edge
+        spec = spec._replace(loose=max(12, min(spec.loose, room)))
+    shells += mat_cover(kind, rim, across, spec, tall, width, seed + 13)
+    spare = spec.tris - tris(shells)
+    if kind.name == LAWN:          # nothing stands above a lawn: the rest of the triangles are more of the same short blades
+        more = spec._replace(edge=0, loose=spare // SPIKE_TRIS)
+        return shells + mat_cover(kind, rim, across, more, tall, width, seed + 17)
+    return shells + standing(kind, across, spec, spare, width, seed + 17)
+
+
 # ---- the models --------------------------------------------------------------------------------------------------------------------
 
 def built(name, shells):
@@ -450,6 +645,10 @@ for _i, _kind in enumerate(KINDS):
     for _n, _across in enumerate(PATCHES):
         add(f"Grass{_kind.name}Patch{_n + 1:02d}", f"NT_Grass{_kind.name}_Patch_{_n + 1:02d}", patch_shells, _kind, _across,
             1100 + _i * 37 + _n * 11)
+for _i, _kind in enumerate(KINDS):
+    for _n, _across in enumerate(DENSE):
+        add(f"Grass{_kind.name}Dense{_n + 1:02d}", f"NT_Grass{_kind.name}_Dense_{_n + 1:02d}", dense_shells, _kind, _across,
+            2100 + _i * 41 + _n * 13)
 for _n, _strip in enumerate(STRIPS):
     add(f"GrassStrip{_n + 1:02d}", f"NT_GrassStrip_{_n + 1:02d}", strip_shells, _strip, 1700 + _n * 13)
 

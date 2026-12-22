@@ -21327,8 +21327,11 @@
     "NT_GrassDry_02",
     "NT_GrassDry_03",
     "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Dense_01",
     "NT_GrassDry_Patch_02",
+    "NT_GrassDry_Dense_02",
     "NT_GrassDry_Patch_03",
+    "NT_GrassDry_Dense_03",
     "NT_GrassStrip_05"
    ],
    "paintable": [
@@ -21424,8 +21427,11 @@
     "NT_GrassDry_01",
     "NT_GrassDry_03",
     "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Dense_01",
     "NT_GrassDry_Patch_02",
+    "NT_GrassDry_Dense_02",
     "NT_GrassDry_Patch_03",
+    "NT_GrassDry_Dense_03",
     "NT_GrassStrip_05"
    ],
    "paintable": [
@@ -21521,7 +21527,310 @@
     "NT_GrassDry_01",
     "NT_GrassDry_02",
     "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Dense_01",
     "NT_GrassDry_Patch_02",
+    "NT_GrassDry_Dense_02",
+    "NT_GrassDry_Patch_03",
+    "NT_GrassDry_Dense_03",
+    "NT_GrassStrip_05"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "45": "#8FBF3A",
+      "10": "#A8C86A",
+      "35": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "45": "#D9A441",
+      "10": "#C9A06A",
+      "35": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E9DCC0",
+     "swap": {
+      "45": "#E9DCC0",
+      "10": "#B79A6A",
+      "35": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "45": "#E6DFCF",
+      "10": "#F0EFE8",
+      "35": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassDry_Dense_01",
+   "name": "Dry grass, dense patch 0.5 m",
+   "type": "nature/grass/dry",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    0.694,
+    0.455,
+    0.733
+   ],
+   "glb": "models/NT_GrassDry_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassDry_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassDry_01",
+    "NT_GrassDry_02",
+    "NT_GrassDry_03",
+    "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Patch_02",
+    "NT_GrassDry_Dense_02",
+    "NT_GrassDry_Patch_03",
+    "NT_GrassDry_Dense_03",
+    "NT_GrassStrip_05"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "45": "#8FBF3A",
+      "10": "#A8C86A",
+      "35": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "45": "#D9A441",
+      "10": "#C9A06A",
+      "35": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E9DCC0",
+     "swap": {
+      "45": "#E9DCC0",
+      "10": "#B79A6A",
+      "35": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "45": "#E6DFCF",
+      "10": "#F0EFE8",
+      "35": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassDry_Dense_02",
+   "name": "Dry grass, dense patch 1 m",
+   "type": "nature/grass/dry",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    1.091,
+    0.442,
+    1.008
+   ],
+   "glb": "models/NT_GrassDry_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassDry_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassDry_01",
+    "NT_GrassDry_02",
+    "NT_GrassDry_03",
+    "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Dense_01",
+    "NT_GrassDry_Patch_02",
+    "NT_GrassDry_Patch_03",
+    "NT_GrassDry_Dense_03",
+    "NT_GrassStrip_05"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "45": "#8FBF3A",
+      "10": "#A8C86A",
+      "35": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "45": "#D9A441",
+      "10": "#C9A06A",
+      "35": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E9DCC0",
+     "swap": {
+      "45": "#E9DCC0",
+      "10": "#B79A6A",
+      "35": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "45": "#E6DFCF",
+      "10": "#F0EFE8",
+      "35": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassDry_Dense_03",
+   "name": "Dry grass, dense patch 2 m",
+   "type": "nature/grass/dry",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1194,
+   "size": [
+    1.973,
+    0.535,
+    2.03
+   ],
+   "glb": "models/NT_GrassDry_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassDry_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassDry_01",
+    "NT_GrassDry_02",
+    "NT_GrassDry_03",
+    "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Dense_01",
+    "NT_GrassDry_Patch_02",
+    "NT_GrassDry_Dense_02",
     "NT_GrassDry_Patch_03",
     "NT_GrassStrip_05"
    ],
@@ -21618,8 +21927,11 @@
     "NT_GrassDry_01",
     "NT_GrassDry_02",
     "NT_GrassDry_03",
+    "NT_GrassDry_Dense_01",
     "NT_GrassDry_Patch_02",
+    "NT_GrassDry_Dense_02",
     "NT_GrassDry_Patch_03",
+    "NT_GrassDry_Dense_03",
     "NT_GrassStrip_05"
    ],
    "paintable": [
@@ -21716,7 +22028,10 @@
     "NT_GrassDry_02",
     "NT_GrassDry_03",
     "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Dense_01",
+    "NT_GrassDry_Dense_02",
     "NT_GrassDry_Patch_03",
+    "NT_GrassDry_Dense_03",
     "NT_GrassStrip_05"
    ],
    "paintable": [
@@ -21813,7 +22128,10 @@
     "NT_GrassDry_02",
     "NT_GrassDry_03",
     "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Dense_01",
     "NT_GrassDry_Patch_02",
+    "NT_GrassDry_Dense_02",
+    "NT_GrassDry_Dense_03",
     "NT_GrassStrip_05"
    ],
    "paintable": [
@@ -21910,8 +22228,11 @@
     "NT_GrassDry_02",
     "NT_GrassDry_03",
     "NT_GrassDry_Patch_01",
+    "NT_GrassDry_Dense_01",
     "NT_GrassDry_Patch_02",
-    "NT_GrassDry_Patch_03"
+    "NT_GrassDry_Dense_02",
+    "NT_GrassDry_Patch_03",
+    "NT_GrassDry_Dense_03"
    ],
    "paintable": [
     {
@@ -22007,8 +22328,11 @@
     "NT_GrassLawn_02",
     "NT_GrassLawn_03",
     "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
     "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
     "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
     "NT_GrassStrip_01",
     "NT_GrassStrip_02"
    ],
@@ -22106,8 +22430,11 @@
     "NT_GrassLawn_01",
     "NT_GrassLawn_03",
     "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
     "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
     "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
     "NT_GrassStrip_01",
     "NT_GrassStrip_02"
    ],
@@ -22205,7 +22532,316 @@
     "NT_GrassLawn_01",
     "NT_GrassLawn_02",
     "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
     "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
+    "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
+    "NT_GrassStrip_01",
+    "NT_GrassStrip_02"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassLawn_Dense_01",
+   "name": "Lawn grass, dense patch 0.5 m",
+   "type": "nature/grass/lawn",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "lawn",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 798,
+   "size": [
+    0.548,
+    0.161,
+    0.569
+   ],
+   "glb": "models/NT_GrassLawn_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassLawn_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassLawn_01",
+    "NT_GrassLawn_02",
+    "NT_GrassLawn_03",
+    "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
+    "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
+    "NT_GrassStrip_01",
+    "NT_GrassStrip_02"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassLawn_Dense_02",
+   "name": "Lawn grass, dense patch 1 m",
+   "type": "nature/grass/lawn",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "lawn",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    1.018,
+    0.165,
+    1.0
+   ],
+   "glb": "models/NT_GrassLawn_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassLawn_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassLawn_01",
+    "NT_GrassLawn_02",
+    "NT_GrassLawn_03",
+    "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
+    "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
+    "NT_GrassStrip_01",
+    "NT_GrassStrip_02"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassLawn_Dense_03",
+   "name": "Lawn grass, dense patch 2 m",
+   "type": "nature/grass/lawn",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "lawn",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1198,
+   "size": [
+    1.98,
+    0.208,
+    1.97
+   ],
+   "glb": "models/NT_GrassLawn_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassLawn_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassLawn_01",
+    "NT_GrassLawn_02",
+    "NT_GrassLawn_03",
+    "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
+    "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
     "NT_GrassLawn_Patch_03",
     "NT_GrassStrip_01",
     "NT_GrassStrip_02"
@@ -22304,8 +22940,11 @@
     "NT_GrassLawn_01",
     "NT_GrassLawn_02",
     "NT_GrassLawn_03",
+    "NT_GrassLawn_Dense_01",
     "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
     "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
     "NT_GrassStrip_01",
     "NT_GrassStrip_02"
    ],
@@ -22404,7 +23043,10 @@
     "NT_GrassLawn_02",
     "NT_GrassLawn_03",
     "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
+    "NT_GrassLawn_Dense_02",
     "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
     "NT_GrassStrip_01",
     "NT_GrassStrip_02"
    ],
@@ -22503,7 +23145,10 @@
     "NT_GrassLawn_02",
     "NT_GrassLawn_03",
     "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
     "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
+    "NT_GrassLawn_Dense_03",
     "NT_GrassStrip_01",
     "NT_GrassStrip_02"
    ],
@@ -22602,8 +23247,11 @@
     "NT_GrassLawn_02",
     "NT_GrassLawn_03",
     "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
     "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
     "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
     "NT_GrassStrip_02"
    ],
    "paintable": [
@@ -22701,8 +23349,11 @@
     "NT_GrassLawn_02",
     "NT_GrassLawn_03",
     "NT_GrassLawn_Patch_01",
+    "NT_GrassLawn_Dense_01",
     "NT_GrassLawn_Patch_02",
+    "NT_GrassLawn_Dense_02",
     "NT_GrassLawn_Patch_03",
+    "NT_GrassLawn_Dense_03",
     "NT_GrassStrip_01"
    ],
    "paintable": [
@@ -22799,8 +23450,11 @@
     "NT_GrassMarsh_02",
     "NT_GrassMarsh_03",
     "NT_GrassMarsh_Patch_01",
+    "NT_GrassMarsh_Dense_01",
     "NT_GrassMarsh_Patch_02",
-    "NT_GrassMarsh_Patch_03"
+    "NT_GrassMarsh_Dense_02",
+    "NT_GrassMarsh_Patch_03",
+    "NT_GrassMarsh_Dense_03"
    ],
    "paintable": [
     {
@@ -22896,8 +23550,11 @@
     "NT_GrassMarsh_01",
     "NT_GrassMarsh_03",
     "NT_GrassMarsh_Patch_01",
+    "NT_GrassMarsh_Dense_01",
     "NT_GrassMarsh_Patch_02",
-    "NT_GrassMarsh_Patch_03"
+    "NT_GrassMarsh_Dense_02",
+    "NT_GrassMarsh_Patch_03",
+    "NT_GrassMarsh_Dense_03"
    ],
    "paintable": [
     {
@@ -22993,7 +23650,310 @@
     "NT_GrassMarsh_01",
     "NT_GrassMarsh_02",
     "NT_GrassMarsh_Patch_01",
+    "NT_GrassMarsh_Dense_01",
     "NT_GrassMarsh_Patch_02",
+    "NT_GrassMarsh_Dense_02",
+    "NT_GrassMarsh_Patch_03",
+    "NT_GrassMarsh_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Brown heads",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "58": "#4A3322"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "58": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "58": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassMarsh_Dense_01",
+   "name": "Marsh grass, dense patch 0.5 m",
+   "type": "nature/grass/marsh",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "marsh",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    0.965,
+    0.872,
+    0.9
+   ],
+   "glb": "models/NT_GrassMarsh_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassMarsh_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMarsh_01",
+    "NT_GrassMarsh_02",
+    "NT_GrassMarsh_03",
+    "NT_GrassMarsh_Patch_01",
+    "NT_GrassMarsh_Patch_02",
+    "NT_GrassMarsh_Dense_02",
+    "NT_GrassMarsh_Patch_03",
+    "NT_GrassMarsh_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Brown heads",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "58": "#4A3322"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "58": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "58": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassMarsh_Dense_02",
+   "name": "Marsh grass, dense patch 1 m",
+   "type": "nature/grass/marsh",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "marsh",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    1.436,
+    0.857,
+    1.415
+   ],
+   "glb": "models/NT_GrassMarsh_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassMarsh_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMarsh_01",
+    "NT_GrassMarsh_02",
+    "NT_GrassMarsh_03",
+    "NT_GrassMarsh_Patch_01",
+    "NT_GrassMarsh_Dense_01",
+    "NT_GrassMarsh_Patch_02",
+    "NT_GrassMarsh_Patch_03",
+    "NT_GrassMarsh_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Brown heads",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "58": "#4A3322"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "58": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "58": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassMarsh_Dense_03",
+   "name": "Marsh grass, dense patch 2 m",
+   "type": "nature/grass/marsh",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "marsh",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1192,
+   "size": [
+    2.107,
+    0.993,
+    2.225
+   ],
+   "glb": "models/NT_GrassMarsh_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassMarsh_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMarsh_01",
+    "NT_GrassMarsh_02",
+    "NT_GrassMarsh_03",
+    "NT_GrassMarsh_Patch_01",
+    "NT_GrassMarsh_Dense_01",
+    "NT_GrassMarsh_Patch_02",
+    "NT_GrassMarsh_Dense_02",
     "NT_GrassMarsh_Patch_03"
    ],
    "paintable": [
@@ -23090,8 +24050,11 @@
     "NT_GrassMarsh_01",
     "NT_GrassMarsh_02",
     "NT_GrassMarsh_03",
+    "NT_GrassMarsh_Dense_01",
     "NT_GrassMarsh_Patch_02",
-    "NT_GrassMarsh_Patch_03"
+    "NT_GrassMarsh_Dense_02",
+    "NT_GrassMarsh_Patch_03",
+    "NT_GrassMarsh_Dense_03"
    ],
    "paintable": [
     {
@@ -23188,7 +24151,10 @@
     "NT_GrassMarsh_02",
     "NT_GrassMarsh_03",
     "NT_GrassMarsh_Patch_01",
-    "NT_GrassMarsh_Patch_03"
+    "NT_GrassMarsh_Dense_01",
+    "NT_GrassMarsh_Dense_02",
+    "NT_GrassMarsh_Patch_03",
+    "NT_GrassMarsh_Dense_03"
    ],
    "paintable": [
     {
@@ -23285,7 +24251,10 @@
     "NT_GrassMarsh_02",
     "NT_GrassMarsh_03",
     "NT_GrassMarsh_Patch_01",
-    "NT_GrassMarsh_Patch_02"
+    "NT_GrassMarsh_Dense_01",
+    "NT_GrassMarsh_Patch_02",
+    "NT_GrassMarsh_Dense_02",
+    "NT_GrassMarsh_Dense_03"
    ],
    "paintable": [
     {
@@ -23381,8 +24350,11 @@
     "NT_GrassMeadow_02",
     "NT_GrassMeadow_03",
     "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
     "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
     "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
     "NT_GrassStrip_04",
     "NT_GrassStrip_06"
    ],
@@ -23480,8 +24452,11 @@
     "NT_GrassMeadow_01",
     "NT_GrassMeadow_03",
     "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
     "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
     "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
     "NT_GrassStrip_04",
     "NT_GrassStrip_06"
    ],
@@ -23588,8 +24563,11 @@
     "NT_GrassMeadow_01",
     "NT_GrassMeadow_02",
     "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
     "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
     "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
     "NT_GrassStrip_04",
     "NT_GrassStrip_06"
    ],
@@ -23664,6 +24642,348 @@
    ]
   },
   {
+   "id": "NT_GrassMeadow_Dense_01",
+   "name": "Meadow grass, dense patch 0.5 m",
+   "type": "nature/grass/meadow",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "meadow",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    0.755,
+    0.686,
+    1.055
+   ],
+   "glb": "models/NT_GrassMeadow_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassMeadow_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMeadow_01",
+    "NT_GrassMeadow_02",
+    "NT_GrassMeadow_03",
+    "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
+    "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
+    "NT_GrassStrip_04",
+    "NT_GrassStrip_06"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Head shade",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "35": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "35": "#C0643A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "35": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "35": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassMeadow_Dense_02",
+   "name": "Meadow grass, dense patch 1 m",
+   "type": "nature/grass/meadow",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "meadow",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    1.158,
+    0.749,
+    1.284
+   ],
+   "glb": "models/NT_GrassMeadow_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassMeadow_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMeadow_01",
+    "NT_GrassMeadow_02",
+    "NT_GrassMeadow_03",
+    "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
+    "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
+    "NT_GrassStrip_04",
+    "NT_GrassStrip_06"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "45": "#A3B24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "45": "#C9A06A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "45": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "45": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassMeadow_Dense_03",
+   "name": "Meadow grass, dense patch 2 m",
+   "type": "nature/grass/meadow",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "meadow",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1194,
+   "size": [
+    2.277,
+    0.866,
+    2.289
+   ],
+   "glb": "models/NT_GrassMeadow_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassMeadow_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMeadow_01",
+    "NT_GrassMeadow_02",
+    "NT_GrassMeadow_03",
+    "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
+    "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
+    "NT_GrassMeadow_Patch_03",
+    "NT_GrassStrip_04",
+    "NT_GrassStrip_06"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Head shade",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "45": "#A3B24A",
+      "35": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "45": "#C9A06A",
+      "35": "#C0643A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "45": "#E9DCC0",
+      "35": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "45": "#F0EFE8",
+      "35": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_GrassMeadow_Patch_01",
    "name": "Meadow grass, patch 0.5 m",
    "type": "nature/grass/meadow",
@@ -23696,8 +25016,11 @@
     "NT_GrassMeadow_01",
     "NT_GrassMeadow_02",
     "NT_GrassMeadow_03",
+    "NT_GrassMeadow_Dense_01",
     "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
     "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
     "NT_GrassStrip_04",
     "NT_GrassStrip_06"
    ],
@@ -23805,7 +25128,10 @@
     "NT_GrassMeadow_02",
     "NT_GrassMeadow_03",
     "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
+    "NT_GrassMeadow_Dense_02",
     "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
     "NT_GrassStrip_04",
     "NT_GrassStrip_06"
    ],
@@ -23922,7 +25248,10 @@
     "NT_GrassMeadow_02",
     "NT_GrassMeadow_03",
     "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
     "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
+    "NT_GrassMeadow_Dense_03",
     "NT_GrassStrip_04",
     "NT_GrassStrip_06"
    ],
@@ -24039,8 +25368,11 @@
     "NT_GrassMeadow_02",
     "NT_GrassMeadow_03",
     "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
     "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
     "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
     "NT_GrassStrip_06"
    ],
    "paintable": [
@@ -24138,8 +25470,11 @@
     "NT_GrassMeadow_02",
     "NT_GrassMeadow_03",
     "NT_GrassMeadow_Patch_01",
+    "NT_GrassMeadow_Dense_01",
     "NT_GrassMeadow_Patch_02",
+    "NT_GrassMeadow_Dense_02",
     "NT_GrassMeadow_Patch_03",
+    "NT_GrassMeadow_Dense_03",
     "NT_GrassStrip_04"
    ],
    "paintable": [
@@ -24254,8 +25589,11 @@
     "NT_GrassMedium_02",
     "NT_GrassMedium_03",
     "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Dense_01",
     "NT_GrassMedium_Patch_02",
+    "NT_GrassMedium_Dense_02",
     "NT_GrassMedium_Patch_03",
+    "NT_GrassMedium_Dense_03",
     "NT_GrassStrip_03"
    ],
    "paintable": [
@@ -24352,8 +25690,11 @@
     "NT_GrassMedium_01",
     "NT_GrassMedium_03",
     "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Dense_01",
     "NT_GrassMedium_Patch_02",
+    "NT_GrassMedium_Dense_02",
     "NT_GrassMedium_Patch_03",
+    "NT_GrassMedium_Dense_03",
     "NT_GrassStrip_03"
    ],
    "paintable": [
@@ -24450,8 +25791,11 @@
     "NT_GrassMedium_01",
     "NT_GrassMedium_02",
     "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Dense_01",
     "NT_GrassMedium_Patch_02",
+    "NT_GrassMedium_Dense_02",
     "NT_GrassMedium_Patch_03",
+    "NT_GrassMedium_Dense_03",
     "NT_GrassStrip_03"
    ],
    "paintable": [
@@ -24507,6 +25851,309 @@
    ]
   },
   {
+   "id": "NT_GrassMedium_Dense_01",
+   "name": "Medium grass, dense patch 0.5 m",
+   "type": "nature/grass/medium",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "medium",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    0.584,
+    0.32,
+    0.531
+   ],
+   "glb": "models/NT_GrassMedium_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassMedium_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMedium_01",
+    "NT_GrassMedium_02",
+    "NT_GrassMedium_03",
+    "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Patch_02",
+    "NT_GrassMedium_Dense_02",
+    "NT_GrassMedium_Patch_03",
+    "NT_GrassMedium_Dense_03",
+    "NT_GrassStrip_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassMedium_Dense_02",
+   "name": "Medium grass, dense patch 1 m",
+   "type": "nature/grass/medium",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "medium",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    0.987,
+    0.319,
+    0.99
+   ],
+   "glb": "models/NT_GrassMedium_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassMedium_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMedium_01",
+    "NT_GrassMedium_02",
+    "NT_GrassMedium_03",
+    "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Dense_01",
+    "NT_GrassMedium_Patch_02",
+    "NT_GrassMedium_Patch_03",
+    "NT_GrassMedium_Dense_03",
+    "NT_GrassStrip_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassMedium_Dense_03",
+   "name": "Medium grass, dense patch 2 m",
+   "type": "nature/grass/medium",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "medium",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1194,
+   "size": [
+    1.997,
+    0.423,
+    1.96
+   ],
+   "glb": "models/NT_GrassMedium_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassMedium_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassMedium_01",
+    "NT_GrassMedium_02",
+    "NT_GrassMedium_03",
+    "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Dense_01",
+    "NT_GrassMedium_Patch_02",
+    "NT_GrassMedium_Dense_02",
+    "NT_GrassMedium_Patch_03",
+    "NT_GrassStrip_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_GrassMedium_Patch_01",
    "name": "Medium grass, patch 0.5 m",
    "type": "nature/grass/medium",
@@ -24539,8 +26186,11 @@
     "NT_GrassMedium_01",
     "NT_GrassMedium_02",
     "NT_GrassMedium_03",
+    "NT_GrassMedium_Dense_01",
     "NT_GrassMedium_Patch_02",
+    "NT_GrassMedium_Dense_02",
     "NT_GrassMedium_Patch_03",
+    "NT_GrassMedium_Dense_03",
     "NT_GrassStrip_03"
    ],
    "paintable": [
@@ -24638,7 +26288,10 @@
     "NT_GrassMedium_02",
     "NT_GrassMedium_03",
     "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Dense_01",
+    "NT_GrassMedium_Dense_02",
     "NT_GrassMedium_Patch_03",
+    "NT_GrassMedium_Dense_03",
     "NT_GrassStrip_03"
    ],
    "paintable": [
@@ -24736,7 +26389,10 @@
     "NT_GrassMedium_02",
     "NT_GrassMedium_03",
     "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Dense_01",
     "NT_GrassMedium_Patch_02",
+    "NT_GrassMedium_Dense_02",
+    "NT_GrassMedium_Dense_03",
     "NT_GrassStrip_03"
    ],
    "paintable": [
@@ -24834,8 +26490,11 @@
     "NT_GrassMedium_02",
     "NT_GrassMedium_03",
     "NT_GrassMedium_Patch_01",
+    "NT_GrassMedium_Dense_01",
     "NT_GrassMedium_Patch_02",
-    "NT_GrassMedium_Patch_03"
+    "NT_GrassMedium_Dense_02",
+    "NT_GrassMedium_Patch_03",
+    "NT_GrassMedium_Dense_03"
    ],
    "paintable": [
     {
@@ -24931,8 +26590,11 @@
     "NT_GrassSeed_02",
     "NT_GrassSeed_03",
     "NT_GrassSeed_Patch_01",
+    "NT_GrassSeed_Dense_01",
     "NT_GrassSeed_Patch_02",
-    "NT_GrassSeed_Patch_03"
+    "NT_GrassSeed_Dense_02",
+    "NT_GrassSeed_Patch_03",
+    "NT_GrassSeed_Dense_03"
    ],
    "paintable": [
     {
@@ -25046,8 +26708,11 @@
     "NT_GrassSeed_01",
     "NT_GrassSeed_03",
     "NT_GrassSeed_Patch_01",
+    "NT_GrassSeed_Dense_01",
     "NT_GrassSeed_Patch_02",
-    "NT_GrassSeed_Patch_03"
+    "NT_GrassSeed_Dense_02",
+    "NT_GrassSeed_Patch_03",
+    "NT_GrassSeed_Dense_03"
    ],
    "paintable": [
     {
@@ -25152,7 +26817,346 @@
     "NT_GrassSeed_01",
     "NT_GrassSeed_02",
     "NT_GrassSeed_Patch_01",
+    "NT_GrassSeed_Dense_01",
     "NT_GrassSeed_Patch_02",
+    "NT_GrassSeed_Dense_02",
+    "NT_GrassSeed_Patch_03",
+    "NT_GrassSeed_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "45": "#A3B24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "45": "#C9A06A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "45": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "45": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassSeed_Dense_01",
+   "name": "Seed grass, dense patch 0.5 m",
+   "type": "nature/grass/seed",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "seed",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 794,
+   "size": [
+    0.853,
+    0.764,
+    0.814
+   ],
+   "glb": "models/NT_GrassSeed_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassSeed_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassSeed_01",
+    "NT_GrassSeed_02",
+    "NT_GrassSeed_03",
+    "NT_GrassSeed_Patch_01",
+    "NT_GrassSeed_Patch_02",
+    "NT_GrassSeed_Dense_02",
+    "NT_GrassSeed_Patch_03",
+    "NT_GrassSeed_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "45": "#A3B24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "45": "#C9A06A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "45": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "45": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassSeed_Dense_02",
+   "name": "Seed grass, dense patch 1 m",
+   "type": "nature/grass/seed",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "seed",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    1.168,
+    0.804,
+    1.337
+   ],
+   "glb": "models/NT_GrassSeed_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassSeed_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassSeed_01",
+    "NT_GrassSeed_02",
+    "NT_GrassSeed_03",
+    "NT_GrassSeed_Patch_01",
+    "NT_GrassSeed_Dense_01",
+    "NT_GrassSeed_Patch_02",
+    "NT_GrassSeed_Patch_03",
+    "NT_GrassSeed_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Seed heads",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Brown heads",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "45": "#A3B24A",
+      "58": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "45": "#C9A06A",
+      "58": "#4A3322"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "45": "#E9DCC0",
+      "58": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "45": "#F0EFE8",
+      "58": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassSeed_Dense_03",
+   "name": "Seed grass, dense patch 2 m",
+   "type": "nature/grass/seed",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "seed",
+    "spring",
+    "summer",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1194,
+   "size": [
+    2.283,
+    0.887,
+    2.108
+   ],
+   "glb": "models/NT_GrassSeed_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassSeed_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassSeed_01",
+    "NT_GrassSeed_02",
+    "NT_GrassSeed_03",
+    "NT_GrassSeed_Patch_01",
+    "NT_GrassSeed_Dense_01",
+    "NT_GrassSeed_Patch_02",
+    "NT_GrassSeed_Dense_02",
     "NT_GrassSeed_Patch_03"
    ],
    "paintable": [
@@ -25258,8 +27262,11 @@
     "NT_GrassSeed_01",
     "NT_GrassSeed_02",
     "NT_GrassSeed_03",
+    "NT_GrassSeed_Dense_01",
     "NT_GrassSeed_Patch_02",
-    "NT_GrassSeed_Patch_03"
+    "NT_GrassSeed_Dense_02",
+    "NT_GrassSeed_Patch_03",
+    "NT_GrassSeed_Dense_03"
    ],
    "paintable": [
     {
@@ -25365,7 +27372,10 @@
     "NT_GrassSeed_02",
     "NT_GrassSeed_03",
     "NT_GrassSeed_Patch_01",
-    "NT_GrassSeed_Patch_03"
+    "NT_GrassSeed_Dense_01",
+    "NT_GrassSeed_Dense_02",
+    "NT_GrassSeed_Patch_03",
+    "NT_GrassSeed_Dense_03"
    ],
    "paintable": [
     {
@@ -25480,7 +27490,10 @@
     "NT_GrassSeed_02",
     "NT_GrassSeed_03",
     "NT_GrassSeed_Patch_01",
-    "NT_GrassSeed_Patch_02"
+    "NT_GrassSeed_Dense_01",
+    "NT_GrassSeed_Patch_02",
+    "NT_GrassSeed_Dense_02",
+    "NT_GrassSeed_Dense_03"
    ],
    "paintable": [
     {
@@ -25594,8 +27607,11 @@
     "NT_GrassTussock_02",
     "NT_GrassTussock_03",
     "NT_GrassTussock_Patch_01",
+    "NT_GrassTussock_Dense_01",
     "NT_GrassTussock_Patch_02",
-    "NT_GrassTussock_Patch_03"
+    "NT_GrassTussock_Dense_02",
+    "NT_GrassTussock_Patch_03",
+    "NT_GrassTussock_Dense_03"
    ],
    "paintable": [
     {
@@ -25691,8 +27707,11 @@
     "NT_GrassTussock_01",
     "NT_GrassTussock_03",
     "NT_GrassTussock_Patch_01",
+    "NT_GrassTussock_Dense_01",
     "NT_GrassTussock_Patch_02",
-    "NT_GrassTussock_Patch_03"
+    "NT_GrassTussock_Dense_02",
+    "NT_GrassTussock_Patch_03",
+    "NT_GrassTussock_Dense_03"
    ],
    "paintable": [
     {
@@ -25788,7 +27807,310 @@
     "NT_GrassTussock_01",
     "NT_GrassTussock_02",
     "NT_GrassTussock_Patch_01",
+    "NT_GrassTussock_Dense_01",
     "NT_GrassTussock_Patch_02",
+    "NT_GrassTussock_Dense_02",
+    "NT_GrassTussock_Patch_03",
+    "NT_GrassTussock_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassTussock_Dense_01",
+   "name": "Tussock grass, dense patch 0.5 m",
+   "type": "nature/grass/tussock",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "tussock"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    0.84,
+    0.573,
+    0.875
+   ],
+   "glb": "models/NT_GrassTussock_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassTussock_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassTussock_01",
+    "NT_GrassTussock_02",
+    "NT_GrassTussock_03",
+    "NT_GrassTussock_Patch_01",
+    "NT_GrassTussock_Patch_02",
+    "NT_GrassTussock_Dense_02",
+    "NT_GrassTussock_Patch_03",
+    "NT_GrassTussock_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassTussock_Dense_02",
+   "name": "Tussock grass, dense patch 1 m",
+   "type": "nature/grass/tussock",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "tussock"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    1.113,
+    0.513,
+    1.128
+   ],
+   "glb": "models/NT_GrassTussock_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassTussock_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassTussock_01",
+    "NT_GrassTussock_02",
+    "NT_GrassTussock_03",
+    "NT_GrassTussock_Patch_01",
+    "NT_GrassTussock_Dense_01",
+    "NT_GrassTussock_Patch_02",
+    "NT_GrassTussock_Patch_03",
+    "NT_GrassTussock_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassTussock_Dense_03",
+   "name": "Tussock grass, dense patch 2 m",
+   "type": "nature/grass/tussock",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "tussock"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1190,
+   "size": [
+    2.118,
+    0.631,
+    1.992
+   ],
+   "glb": "models/NT_GrassTussock_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassTussock_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassTussock_01",
+    "NT_GrassTussock_02",
+    "NT_GrassTussock_03",
+    "NT_GrassTussock_Patch_01",
+    "NT_GrassTussock_Dense_01",
+    "NT_GrassTussock_Patch_02",
+    "NT_GrassTussock_Dense_02",
     "NT_GrassTussock_Patch_03"
    ],
    "paintable": [
@@ -25885,8 +28207,11 @@
     "NT_GrassTussock_01",
     "NT_GrassTussock_02",
     "NT_GrassTussock_03",
+    "NT_GrassTussock_Dense_01",
     "NT_GrassTussock_Patch_02",
-    "NT_GrassTussock_Patch_03"
+    "NT_GrassTussock_Dense_02",
+    "NT_GrassTussock_Patch_03",
+    "NT_GrassTussock_Dense_03"
    ],
    "paintable": [
     {
@@ -25983,7 +28308,10 @@
     "NT_GrassTussock_02",
     "NT_GrassTussock_03",
     "NT_GrassTussock_Patch_01",
-    "NT_GrassTussock_Patch_03"
+    "NT_GrassTussock_Dense_01",
+    "NT_GrassTussock_Dense_02",
+    "NT_GrassTussock_Patch_03",
+    "NT_GrassTussock_Dense_03"
    ],
    "paintable": [
     {
@@ -26080,7 +28408,10 @@
     "NT_GrassTussock_02",
     "NT_GrassTussock_03",
     "NT_GrassTussock_Patch_01",
-    "NT_GrassTussock_Patch_02"
+    "NT_GrassTussock_Dense_01",
+    "NT_GrassTussock_Patch_02",
+    "NT_GrassTussock_Dense_02",
+    "NT_GrassTussock_Dense_03"
    ],
    "paintable": [
     {
@@ -26176,8 +28507,11 @@
     "NT_GrassWheat_02",
     "NT_GrassWheat_03",
     "NT_GrassWheat_Patch_01",
+    "NT_GrassWheat_Dense_01",
     "NT_GrassWheat_Patch_02",
-    "NT_GrassWheat_Patch_03"
+    "NT_GrassWheat_Dense_02",
+    "NT_GrassWheat_Patch_03",
+    "NT_GrassWheat_Dense_03"
    ],
    "paintable": [
     {
@@ -26273,8 +28607,11 @@
     "NT_GrassWheat_01",
     "NT_GrassWheat_03",
     "NT_GrassWheat_Patch_01",
+    "NT_GrassWheat_Dense_01",
     "NT_GrassWheat_Patch_02",
-    "NT_GrassWheat_Patch_03"
+    "NT_GrassWheat_Dense_02",
+    "NT_GrassWheat_Patch_03",
+    "NT_GrassWheat_Dense_03"
    ],
    "paintable": [
     {
@@ -26370,8 +28707,11 @@
     "NT_GrassWheat_01",
     "NT_GrassWheat_02",
     "NT_GrassWheat_Patch_01",
+    "NT_GrassWheat_Dense_01",
     "NT_GrassWheat_Patch_02",
-    "NT_GrassWheat_Patch_03"
+    "NT_GrassWheat_Dense_02",
+    "NT_GrassWheat_Patch_03",
+    "NT_GrassWheat_Dense_03"
    ],
    "paintable": [
     {
@@ -26426,6 +28766,306 @@
    ]
   },
   {
+   "id": "NT_GrassWheat_Dense_01",
+   "name": "Wheat grass, dense patch 0.5 m",
+   "type": "nature/grass/wheat",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 794,
+   "size": [
+    0.88,
+    0.731,
+    0.976
+   ],
+   "glb": "models/NT_GrassWheat_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassWheat_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassWheat_01",
+    "NT_GrassWheat_02",
+    "NT_GrassWheat_03",
+    "NT_GrassWheat_Patch_01",
+    "NT_GrassWheat_Patch_02",
+    "NT_GrassWheat_Dense_02",
+    "NT_GrassWheat_Patch_03",
+    "NT_GrassWheat_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "45": "#8FBF3A",
+      "10": "#A8C86A",
+      "35": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "45": "#D9A441",
+      "10": "#C9A06A",
+      "35": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E9DCC0",
+     "swap": {
+      "45": "#E9DCC0",
+      "10": "#B79A6A",
+      "35": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "45": "#E6DFCF",
+      "10": "#F0EFE8",
+      "35": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassWheat_Dense_02",
+   "name": "Wheat grass, dense patch 1 m",
+   "type": "nature/grass/wheat",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    1.352,
+    0.795,
+    1.51
+   ],
+   "glb": "models/NT_GrassWheat_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassWheat_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassWheat_01",
+    "NT_GrassWheat_02",
+    "NT_GrassWheat_03",
+    "NT_GrassWheat_Patch_01",
+    "NT_GrassWheat_Dense_01",
+    "NT_GrassWheat_Patch_02",
+    "NT_GrassWheat_Patch_03",
+    "NT_GrassWheat_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "45": "#8FBF3A",
+      "10": "#A8C86A",
+      "35": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "45": "#D9A441",
+      "10": "#C9A06A",
+      "35": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E9DCC0",
+     "swap": {
+      "45": "#E9DCC0",
+      "10": "#B79A6A",
+      "35": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "45": "#E6DFCF",
+      "10": "#F0EFE8",
+      "35": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassWheat_Dense_03",
+   "name": "Wheat grass, dense patch 2 m",
+   "type": "nature/grass/wheat",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1194,
+   "size": [
+    2.181,
+    0.925,
+    2.044
+   ],
+   "glb": "models/NT_GrassWheat_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassWheat_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassWheat_01",
+    "NT_GrassWheat_02",
+    "NT_GrassWheat_03",
+    "NT_GrassWheat_Patch_01",
+    "NT_GrassWheat_Dense_01",
+    "NT_GrassWheat_Patch_02",
+    "NT_GrassWheat_Dense_02",
+    "NT_GrassWheat_Patch_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "45": "#8FBF3A",
+      "10": "#A8C86A",
+      "35": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "45": "#D9A441",
+      "10": "#C9A06A",
+      "35": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E9DCC0",
+     "swap": {
+      "45": "#E9DCC0",
+      "10": "#B79A6A",
+      "35": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E6DFCF",
+     "swap": {
+      "45": "#E6DFCF",
+      "10": "#F0EFE8",
+      "35": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_GrassWheat_Patch_01",
    "name": "Wheat grass, patch 0.5 m",
    "type": "nature/grass/wheat",
@@ -26458,8 +29098,11 @@
     "NT_GrassWheat_01",
     "NT_GrassWheat_02",
     "NT_GrassWheat_03",
+    "NT_GrassWheat_Dense_01",
     "NT_GrassWheat_Patch_02",
-    "NT_GrassWheat_Patch_03"
+    "NT_GrassWheat_Dense_02",
+    "NT_GrassWheat_Patch_03",
+    "NT_GrassWheat_Dense_03"
    ],
    "paintable": [
     {
@@ -26556,7 +29199,10 @@
     "NT_GrassWheat_02",
     "NT_GrassWheat_03",
     "NT_GrassWheat_Patch_01",
-    "NT_GrassWheat_Patch_03"
+    "NT_GrassWheat_Dense_01",
+    "NT_GrassWheat_Dense_02",
+    "NT_GrassWheat_Patch_03",
+    "NT_GrassWheat_Dense_03"
    ],
    "paintable": [
     {
@@ -26653,7 +29299,10 @@
     "NT_GrassWheat_02",
     "NT_GrassWheat_03",
     "NT_GrassWheat_Patch_01",
-    "NT_GrassWheat_Patch_02"
+    "NT_GrassWheat_Dense_01",
+    "NT_GrassWheat_Patch_02",
+    "NT_GrassWheat_Dense_02",
+    "NT_GrassWheat_Dense_03"
    ],
    "paintable": [
     {
@@ -26749,8 +29398,11 @@
     "NT_GrassWind_02",
     "NT_GrassWind_03",
     "NT_GrassWind_Patch_01",
+    "NT_GrassWind_Dense_01",
     "NT_GrassWind_Patch_02",
-    "NT_GrassWind_Patch_03"
+    "NT_GrassWind_Dense_02",
+    "NT_GrassWind_Patch_03",
+    "NT_GrassWind_Dense_03"
    ],
    "paintable": [
     {
@@ -26846,8 +29498,11 @@
     "NT_GrassWind_01",
     "NT_GrassWind_03",
     "NT_GrassWind_Patch_01",
+    "NT_GrassWind_Dense_01",
     "NT_GrassWind_Patch_02",
-    "NT_GrassWind_Patch_03"
+    "NT_GrassWind_Dense_02",
+    "NT_GrassWind_Patch_03",
+    "NT_GrassWind_Dense_03"
    ],
    "paintable": [
     {
@@ -26943,8 +29598,11 @@
     "NT_GrassWind_01",
     "NT_GrassWind_02",
     "NT_GrassWind_Patch_01",
+    "NT_GrassWind_Dense_01",
     "NT_GrassWind_Patch_02",
-    "NT_GrassWind_Patch_03"
+    "NT_GrassWind_Dense_02",
+    "NT_GrassWind_Patch_03",
+    "NT_GrassWind_Dense_03"
    ],
    "paintable": [
     {
@@ -26999,6 +29657,306 @@
    ]
   },
   {
+   "id": "NT_GrassWind_Dense_01",
+   "name": "Wind-blown grass, dense patch 0.5 m",
+   "type": "nature/grass/wind",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "wind"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    0.695,
+    0.499,
+    0.493
+   ],
+   "glb": "models/NT_GrassWind_Dense_01.glb",
+   "thumb": "thumbs/NT_GrassWind_Dense_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassWind_01",
+    "NT_GrassWind_02",
+    "NT_GrassWind_03",
+    "NT_GrassWind_Patch_01",
+    "NT_GrassWind_Patch_02",
+    "NT_GrassWind_Dense_02",
+    "NT_GrassWind_Patch_03",
+    "NT_GrassWind_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassWind_Dense_02",
+   "name": "Wind-blown grass, dense patch 1 m",
+   "type": "nature/grass/wind",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "wind"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 792,
+   "size": [
+    1.072,
+    0.486,
+    0.99
+   ],
+   "glb": "models/NT_GrassWind_Dense_02.glb",
+   "thumb": "thumbs/NT_GrassWind_Dense_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassWind_01",
+    "NT_GrassWind_02",
+    "NT_GrassWind_03",
+    "NT_GrassWind_Patch_01",
+    "NT_GrassWind_Dense_01",
+    "NT_GrassWind_Patch_02",
+    "NT_GrassWind_Patch_03",
+    "NT_GrassWind_Dense_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GrassWind_Dense_03",
+   "name": "Wind-blown grass, dense patch 2 m",
+   "type": "nature/grass/wind",
+   "tags": [
+    "autumn",
+    "dense",
+    "dry",
+    "frost",
+    "grass",
+    "outdoor",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "wind"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1192,
+   "size": [
+    2.04,
+    0.559,
+    1.96
+   ],
+   "glb": "models/NT_GrassWind_Dense_03.glb",
+   "thumb": "thumbs/NT_GrassWind_Dense_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_GrassWind_01",
+    "NT_GrassWind_02",
+    "NT_GrassWind_03",
+    "NT_GrassWind_Patch_01",
+    "NT_GrassWind_Dense_01",
+    "NT_GrassWind_Patch_02",
+    "NT_GrassWind_Dense_02",
+    "NT_GrassWind_Patch_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_GrassWind_Patch_01",
    "name": "Wind-blown grass, patch 0.5 m",
    "type": "nature/grass/wind",
@@ -27031,8 +29989,11 @@
     "NT_GrassWind_01",
     "NT_GrassWind_02",
     "NT_GrassWind_03",
+    "NT_GrassWind_Dense_01",
     "NT_GrassWind_Patch_02",
-    "NT_GrassWind_Patch_03"
+    "NT_GrassWind_Dense_02",
+    "NT_GrassWind_Patch_03",
+    "NT_GrassWind_Dense_03"
    ],
    "paintable": [
     {
@@ -27129,7 +30090,10 @@
     "NT_GrassWind_02",
     "NT_GrassWind_03",
     "NT_GrassWind_Patch_01",
-    "NT_GrassWind_Patch_03"
+    "NT_GrassWind_Dense_01",
+    "NT_GrassWind_Dense_02",
+    "NT_GrassWind_Patch_03",
+    "NT_GrassWind_Dense_03"
    ],
    "paintable": [
     {
@@ -27226,7 +30190,10 @@
     "NT_GrassWind_02",
     "NT_GrassWind_03",
     "NT_GrassWind_Patch_01",
-    "NT_GrassWind_Patch_02"
+    "NT_GrassWind_Dense_01",
+    "NT_GrassWind_Patch_02",
+    "NT_GrassWind_Dense_02",
+    "NT_GrassWind_Dense_03"
    ],
    "paintable": [
     {

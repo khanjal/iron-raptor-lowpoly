@@ -194,14 +194,15 @@ BUILD = {
         "NT_Tumbleweed_01", "NT_Tumbleweed_02"]},
 }
 
-# nature: grass (docs/assets/briefs/nature-ground.md). Each kind has three tufts and three patches; then six strips
+# nature: grass (docs/assets/briefs/nature-ground.md). Each kind has three tufts, three patches and three dense patches; then six strips
 GRASS_KINDS = ("Lawn", "Medium", "Meadow", "Dry", "Wind", "Tussock", "Seed", "Wheat", "Marsh")
 GRASS_TUFTS = ("narrow tuft", "wide tuft", "young tuft")
 GRASS_PATCHES = ("0.5 m", "1 m", "2 m")
 GRASS_STRIPS = (("Lawn", "1 m"), ("Lawn", "2 m"), ("Medium", "1 m"), ("Meadow", "2 m"), ("Dry", "2 m"), ("Meadow", "2 m, ridge"))
 GRASS_IDS = ([f"NT_Grass{kind}_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)]
              + [f"NT_Grass{kind}_Patch_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)]
-             + [f"NT_GrassStrip_{n:02d}" for n in range(1, len(GRASS_STRIPS) + 1)])
+             + [f"NT_GrassStrip_{n:02d}" for n in range(1, len(GRASS_STRIPS) + 1)]
+             + [f"NT_Grass{kind}_Dense_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)])
 BUILD["nature_grass"] = {"script": "nature_grass.py", "ids": GRASS_IDS}
 
 
@@ -419,7 +420,9 @@ _NT_GRASS["Marsh"] = (_NT_GREEN_ROWS[0], _NT_GREEN_ROWS[2], _NT_BROWN_HEADS)
 # the colours of its kind that chance left out of a model (too few blades or heads to take them all)
 _NT_GRASS_WITHOUT = {"Medium_03": "corn_leaf", "Wind_03": "corn_leaf", "Wheat_03": "tan", "Meadow_01": "corn_leaf tan",
                      "Meadow_02": "tan", "Meadow_03": "hay", "Meadow_Patch_01": "hay", "Seed_02": "hay",
-                     "Seed_03": "fabric_brown", "Seed_Patch_01": "fabric_brown", "Strip_04": "hay tan"}
+                     "Seed_03": "fabric_brown", "Seed_Patch_01": "fabric_brown", "Strip_04": "hay tan",
+                     "Meadow_Dense_01": "hay", "Meadow_Dense_02": "tan",
+                     "Seed_Dense_01": "fabric_brown", "Seed_Dense_03": "fabric_brown"}
 
 
 def _grass(kind, model):
@@ -429,7 +432,7 @@ def _grass(kind, model):
 
 
 PAINTS.update({f"NT_Grass{kind}{form}_{n:02d}": _grass(kind, f"{kind}{form}_{n:02d}")
-               for kind in GRASS_KINDS for form in ("", "_Patch") for n in (1, 2, 3)})
+               for kind in GRASS_KINDS for form in ("", "_Patch", "_Dense") for n in (1, 2, 3)})
 PAINTS.update({f"NT_GrassStrip_{n:02d}": _grass(kind, f"Strip_{n:02d}") for n, (kind, _) in enumerate(GRASS_STRIPS, 1)})
 
 
@@ -886,6 +889,7 @@ for _kind in GRASS_KINDS:
         _grass_model(f"NT_Grass{_kind}_{_n:02d}", f"{_label}, {_tuft}", _kind, "tuft")
     for _n, _across in enumerate(GRASS_PATCHES, 1):
         _grass_model(f"NT_Grass{_kind}_Patch_{_n:02d}", f"{_label}, patch {_across}", _kind, "patch")
+        _grass_model(f"NT_Grass{_kind}_Dense_{_n:02d}", f"{_label}, dense patch {_across}", _kind, "dense")
 for _n, (_kind, _length) in enumerate(GRASS_STRIPS, 1):
     _grass_model(f"NT_GrassStrip_{_n:02d}", f"{_kind} grass, strip {_length}", _kind, "strip")
 

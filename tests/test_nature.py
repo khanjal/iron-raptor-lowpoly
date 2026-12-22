@@ -405,6 +405,7 @@ GRASS = "nature/grass/"
 GRASS_HEIGHTS = {"lawn": (0.06, 0.09), "medium": (0.18, 0.28), "meadow": (0.45, 0.7), "dry": (0.25, 0.4), "wind": (0.3, 0.45),
                  "tussock": (0.35, 0.5), "seed": (0.5, 0.8), "wheat": (0.6, 0.8), "marsh": (0.6, 0.9)}
 PATCHES = {"01": (0.5, 0.08), "02": (1.0, 0.08), "03": (2.0, 0.12)}        # nominal size across, depth of the roots
+DENSE_MOST = {"01": 800, "02": 800, "03": 1200}                        # a dense patch's mat takes triangles of its own
 STRIPS = {"01": 1.0, "02": 2.0, "03": 1.0, "04": 2.0, "05": 2.0, "06": 2.0}  # length
 TUFT_ROOTS, STRIP_ROOTS = 0.05, 0.12
 SHORTEST, TALLEST = 0.85, 1.12        # how far a height may be from the kind's range
@@ -414,6 +415,9 @@ FOOTPRINT, GROUND = 0.1, 0.05         # a patch's or strip's size is its extent 
 def grass_rules(aid):
     """(roots' depth, most triangles, footprint (width, depth; None where free)) of a grass model."""
     number = aid[-2:]
+    if "Dense" in aid:
+        across, depth = PATCHES[number]
+        return depth, DENSE_MOST[number], (across, across)
     if "Strip" in aid:
         return STRIP_ROOTS, 800, (STRIPS[number], None)
     if "Patch" in aid:
@@ -451,7 +455,7 @@ def grass_faults(tris, depth, most, footprint, height):
 class GrassModels(unittest.TestCase):
     def test_every_grass_is_there(self):
         manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(a["type"].startswith(GRASS) for a in manifest["assets"]), 60)
+        self.assertEqual(sum(a["type"].startswith(GRASS) for a in manifest["assets"]), 87)
 
     def test_grass_is_sound(self):
         manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
