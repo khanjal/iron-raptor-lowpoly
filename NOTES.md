@@ -388,3 +388,12 @@ See-through glass looked like frosted plastic: the exporter gave it roughness 0.
 ## Appliances, fixtures and arcade machines redrawn (2026-12-21)
 
 49 appliances, fixtures and pieces of equipment were redrawn from scratch in `art/scripts/appliance_*.py` (real hinge lines, drawers on runners, glass over real interiors, slots for what a game puts in), and ten arcade machines added (five cabinets counting the racer, two pinball tables, air hockey, claw machine, skee-ball). Brief with sizes, parts and room inside: `docs/assets/briefs/appliances-fixtures.md`. The site goes to 514 models. `Prop.part(..., on=role)` hangs one moving part from another (the claw from its trolley, the trolley from its carriage). **Not done:** nothing was checked in Unity, Godot or Unreal; the game's FBX exports were not regenerated; a blender and a dishwasher have no model; the lab bench's cupboards and drawers are fixed fronts.
+
+## Tools and sports equipment drawn again from scratch (2026-12-21, branch `fresh/tools`)
+
+All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the goals and nets (52 models) were drawn again in `art/scripts/fresh_*.py`; ids, names and origins are kept. The flashlight and the wheelbarrow belong to other branches. The eight balls (`fresh_balls.py`, 420 to 1,620 triangles, seams following the real patterns) came over unchanged in shape from the earlier refresh; `sports.py` is gone too. `hand_tools.py`, `tools_more.py` and `tools_extra.py` are gone (the batch notes above describe what they built).
+
+- Every paint part is named for what it colours (`art/data/part_names.json`); `"$main"` names the first paint part, whatever its swatch, and the other entries go by swatch.
+- The toolbox has a five-knuckle piano hinge (0.21 mm from lid to hinge at its widest over the swing; a hairline can show under magnification). The golf club has a Head option (driver, iron); `make_manifest.py` allows option meshes without a moving part. The bat's wooden look stays a paint preset.
+- The work light now tilts upwards (limit -35) and the bench vise travels 40 mm, so neither runs into itself. Wheels, drums and reels meet their axles only.
+- Not done: nothing was tried in a game engine; the old batch briefs in `docs/assets/briefs/` were not rewritten; `.claude/skills/blender-assets` still names `sports.py`.
