@@ -536,11 +536,13 @@
   "fabric_brown": "Coffee"
  },
  "GN_TurkeyTom_faceted_01": {
+  "$main": "Body feathers",
   "dark_brown": "Breast, back and tail",
   "tan": "Tail band",
   "pink": "Legs"
  },
  "GN_TurkeyHen_faceted_01": {
+  "$main": "Body feathers",
   "tan": "Tail band",
   "pink": "Legs"
  },

@@ -1,4 +1,5 @@
 """A recolour of an animal takes all of its coat: what keeps its own colour under a preset is a named part, or eyes, nose, hooves, claws, horns and bare skin."""
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -22,6 +23,8 @@ NOT_FUR = {"DeerDoe": DEER, "DeerBuck": DEER, "DeerFawn": DEER,
            "Opossum": {NOSE: 4.5, IRIS: 0.7, GLINT: 0.1},                                         # bare ears, nose, eye rims
            "Skunk": {NOSE: 1.2, IRIS: 0.5, "horn_cream": 1.2, GLINT: 0.1},                        # nose, eye rims; claws
            "DogCollie": {**DOG, "rubber_b": 1.0},                                                 # the ears' fronts, dark on the dark coats
+           "DogCollieMerle": {**DOG, "grey_suit": 1.0},                                          # the ears' fronts
+           "DogCollieBrindle": {**DOG, "brown_coat": 1.0},                                        # the ears' fronts
            "DogHusky": {**DOG, "tile_blue": 0.5, "pink": 0.3},                                    # blue eyes; ears' insides
            "DogRetriever": DOG, "DogBeagle": DOG, "DogBulldog": {**DOG, NOSE: 2.6}, "DogDachshund": DOG, "DogStray": DOG,
            "DogShepherd": {**DOG, "grey_suit": 0.1},                                              # the mouth's line on the black muzzle
@@ -40,6 +43,23 @@ class CoatPaints(unittest.TestCase):
     def test_every_pet_and_farm_animal_has_coats(self):
         for animal in sorted(set(NOT_FUR) - WILD):
             self.assertGreaterEqual(len(catalog.PAINTS[f"GN_{animal}_faceted_01"]["presets"]), 3, animal)
+
+    def test_every_animal_s_colour_boxes_are_named_for_what_they_paint(self):
+        names = [n for n, _ in paints.palette_entries()]
+        by_hand = paints.part_names()
+        for asset in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]:
+            if not asset["type"].startswith("animals") or asset["id"] in catalog.PAINTS:
+                continue
+            for part in asset.get("paintable", []):
+                swatch = names[part["swatch"]]
+                with self.subTest(asset["id"], part=part["part"]):
+                    self.assertNotEqual(part["part"], "Main")
+                    if swatch not in by_hand.get(asset["id"], {}):
+                        self.assertNotEqual(part["part"], paints.part_label(swatch), "the swatch's own name")
+
+    def test_no_coat_s_box_is_called_main(self):
+        for animal in NOT_FUR:
+            self.assertNotIn("Main", catalog.PAINTS[f"GN_{animal}_faceted_01"]["parts"], animal)
 
     def test_no_fur_keeps_a_colour_outside_the_named_parts(self):
         entries = paints.palette_entries()

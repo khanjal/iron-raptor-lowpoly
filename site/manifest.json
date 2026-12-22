@@ -484,7 +484,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -584,7 +584,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
@@ -771,8 +771,13 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Mane, tail and legs",
+     "part": "Mane and tail",
      "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lower legs",
+     "swatch": 144,
      "hex": "#1B1B1E"
     }
    ],
@@ -787,7 +792,8 @@
      "hex": "#9A5530",
      "swap": {
       "18": "#9A5530",
-      "7": "#6B3A28"
+      "7": "#6B3A28",
+      "144": "#9A5530"
      }
     },
     {
@@ -795,7 +801,8 @@
      "hex": "#1F1A17",
      "swap": {
       "18": "#1F1A17",
-      "7": "#1B1B1E"
+      "7": "#1B1B1E",
+      "144": "#1B1B1E"
      }
     },
     {
@@ -803,7 +810,8 @@
      "hex": "#B9B6B0",
      "swap": {
       "18": "#B9B6B0",
-      "7": "#8C8C88"
+      "7": "#8C8C88",
+      "144": "#8C8C88"
      }
     },
     {
@@ -811,7 +819,8 @@
      "hex": "#D9A441",
      "swap": {
       "18": "#D9A441",
-      "7": "#E9DCC0"
+      "7": "#E9DCC0",
+      "144": "#D9A441"
      }
     },
     {
@@ -1025,7 +1034,7 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body feathers",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
@@ -1078,7 +1087,7 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body feathers",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
@@ -3268,12 +3277,16 @@
     "animal",
     "brindle",
     "collie",
+    "dark-brindle",
     "dog",
     "farm",
+    "gray-brindle",
     "pet",
     "quadruped",
+    "red-brindle",
     "rural",
-    "striped"
+    "striped",
+    "tan-brindle"
    ],
    "rigged": true,
    "interactive": false,
@@ -3298,29 +3311,76 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
-     "hex": "#C49A5E"
+     "hex": "#C49A5E",
+     "with": [
+      146
+     ]
     },
     {
-     "part": "Paint white",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
-     "part": "Dark brown",
+     "part": "Stripes, ears and muzzle",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Cream",
-     "swatch": 33,
-     "hex": "#E9DCC0"
+     "part": "White trim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
-     "part": "Tan b",
-     "swatch": 146,
-     "hex": "#C49A5E"
+     "part": "Belly",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan brindle",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Dark brindle",
+     "hex": "#4A3322",
+     "swap": {
+      "35": "#4A3322",
+      "146": "#4A3322",
+      "36": "#1F1A17",
+      "33": "#7A5A44",
+      "18": "#4A3322"
+     },
+     "also": [
+      18
+     ]
+    },
+    {
+     "name": "Red brindle",
+     "hex": "#B06A3B",
+     "swap": {
+      "35": "#B06A3B",
+      "146": "#B06A3B",
+      "36": "#6B3A28",
+      "33": "#C49A5E",
+      "18": "#6B3A28"
+     },
+     "also": [
+      18
+     ]
+    },
+    {
+     "name": "Gray brindle",
+     "hex": "#8C8C88",
+     "swap": {
+      "35": "#8C8C88",
+      "146": "#8C8C88",
+      "36": "#5A5F66",
+      "33": "#E6DFCF",
+      "18": "#5A5F66"
+     },
+     "also": [
+      18
+     ]
     }
    ]
   },
@@ -3331,14 +3391,18 @@
    "tags": [
     "animal",
     "blotched",
+    "blue-merle",
     "collie",
     "dog",
     "farm",
     "grey",
+    "light-blue-merle",
     "merle",
     "pet",
     "quadruped",
-    "rural"
+    "red-merle",
+    "rural",
+    "slate-merle"
    ],
    "rigged": true,
    "interactive": false,
@@ -3363,19 +3427,64 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
-     "part": "Grey cat",
+     "part": "Coat",
      "swatch": 37,
      "hex": "#7C8088"
     },
     {
-     "part": "Black",
+     "part": "Patches and ears",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "White trim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Tan points",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue merle",
+     "hex": "#7C8088",
+     "swap": {}
+    },
+    {
+     "name": "Red merle",
+     "hex": "#C49A5E",
+     "swap": {
+      "37": "#C49A5E",
+      "7": "#9A5530",
+      "35": "#D9A441",
+      "26": "#6B3A28"
+     },
+     "also": [
+      26
+     ]
+    },
+    {
+     "name": "Slate merle",
+     "hex": "#5C6066",
+     "swap": {
+      "37": "#5C6066",
+      "7": "#1F1A17"
+     }
+    },
+    {
+     "name": "Light blue merle",
+     "hex": "#B9B6B0",
+     "swap": {
+      "37": "#B9B6B0",
+      "7": "#5A5F66",
+      "26": "#8C8C88"
+     },
+     "also": [
+      26
+     ]
     }
    ]
   },
