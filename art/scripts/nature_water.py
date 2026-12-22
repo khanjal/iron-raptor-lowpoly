@@ -204,7 +204,8 @@ def _close_flat(shell):
         return (shell.verts[loop[k]] - shell.verts[loop[(k + 1) % 3]]).length
     for flat in [face for face in shell.faces if area(face[0]) < FLAT]:
         loop = flat[0]
-        k = max(range(3), key=lambda n: side(loop, n))
+        lengths = [side(loop, n) for n in range(3)]
+        k = lengths.index(max(lengths))
         a, b, middle = loop[k], loop[(k + 1) % 3], loop[(k + 2) % 3]
         shell.faces.remove(flat)
         other, n = next((face, n) for face in shell.faces for n in range(3) if (face[0][n], face[0][(n + 1) % 3]) == (b, a))

@@ -76,12 +76,13 @@ _HILL = _paint("Summer grass", {_TURF: "grass", "Earth": "dirt"}, _GRASS)
 _SAND_SPEC = _paint(_PALE_SAND, {_SAND: "stucco", _BAND: "tan_uniform"}, {_RED_SAND_NAME: {_SAND: "terracotta", _BAND: "brick"}})
 
 # snow and mud: every colour that shows changes together
-_SNOW = _paint("Clean snow", {"Snow": "label_white", "Snow shade": "siding_grey"},
-               {"Dirty snow": {"Snow": "hair_grey", "Snow shade": "wood_grey"},
-                "Blue shade": {"Snow": "clear_glass", "Snow shade": "siding_blue"}})
-_MUD_PATCH = _paint("Brown mud", {"Mud": "dark_brown", "Rim": "dirt", "Water": "shingle", "Prints and ruts": "black"},
-                    {"Red clay": {"Mud": "rust_dark", "Rim": "rust", "Water": "leather_brown", "Prints and ruts": "dark_brown"},
-                     "Grey mud": {"Mud": "office_dark", "Rim": "dead_wood", "Water": "fabric_grey", "Prints and ruts": "rubber"}})
+_SNOW_SHADE, _BROWN_MUD, _PRINTS = "Snow shade", "Brown mud", "Prints and ruts"
+_SNOW = _paint("Clean snow", {"Snow": "label_white", _SNOW_SHADE: "siding_grey"},
+               {"Dirty snow": {"Snow": "hair_grey", _SNOW_SHADE: "wood_grey"},
+                "Blue shade": {"Snow": "clear_glass", _SNOW_SHADE: "siding_blue"}})
+_MUD_PATCH = _paint(_BROWN_MUD, {"Mud": "dark_brown", "Rim": "dirt", "Water": "shingle", _PRINTS: "black"},
+                    {"Red clay": {"Mud": "rust_dark", "Rim": "rust", "Water": "leather_brown", _PRINTS: "dark_brown"},
+                     "Grey mud": {"Mud": "office_dark", "Rim": "dead_wood", "Water": "fabric_grey", _PRINTS: "rubber"}})
 
 PAINTS_TERRAIN = {
     "NT_SnowDrift_01": _SNOW,
@@ -152,8 +153,8 @@ PAINTS_TERRAIN.update({
     "NT_RockPool_01": _paint(_GREY_ROCK, {_STONE: "rock", _SECOND: "fur_grey", _SHADE: "shingle", _SAND: "stucco"}, _ROCK, _RED_SAND),
     "NT_RockPool_02": _paint(_GREY_ROCK, {_STONE: "rock", _SECOND: "fur_grey", _SHADE: "shingle", _SAND: "laminate"}, _ROCK, _RED_SAND),
     "NT_Shore_Straight_01": _SHORE, "NT_Shore_Corner_01": _SHORE,
-    "NT_BeaverDam_01": _paint("Brown mud", {_MUD: "dark_brown", _EARTH: "dirt", _PEELED: "laminate", _BARK: "bark",
+    "NT_BeaverDam_01": _paint(_BROWN_MUD, {_MUD: "dark_brown", _EARTH: "dirt", _PEELED: "laminate", _BARK: "bark",
                               "Dark wood": "wood_dark"}, _MUDS),
-    "NT_BeaverDam_02": _paint("Brown mud", {_MUD: "dark_brown", _EARTH: "dirt", "Worn wood": "wood_grey", "Dead wood": "dead_wood",
+    "NT_BeaverDam_02": _paint(_BROWN_MUD, {_MUD: "dark_brown", _EARTH: "dirt", "Worn wood": "wood_grey", "Dead wood": "dead_wood",
                               _BARK: "bark"}, _MUDS),
 })
