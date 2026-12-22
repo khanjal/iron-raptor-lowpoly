@@ -7,7 +7,8 @@ What it checks:
   files      every entry's glb exists and is a valid GLB (header, JSON chunk), its thumbnail is a 256 x 256 PNG
   against the GLB   the credit line is in asset.copyright (tools/stamp_glb.py); the triangle count equals the manifest's; `rigged` matches the GLB having a skin; the clip names equal the GLB's animation names;
              every `parts` entry names a node that exists in the GLB, and the node sits at the part's pivot (the axis conversion
-             Blender -> glTF) plus `rest` along the axis for a slide
+             Blender -> glTF, counting the translations of the nodes above it) plus `rest` along the axis for a slide
+  storeys    a building's storey nodes have their own names and are in the GLB
   interactions  an entry's `interactions` file exists, is the model's own and agrees with `parts` and `lights`
   materials  only GlobalPaletteGlass is blended (see-through), and anything blended is called that
   variants   name existing ids, and are symmetric
@@ -178,7 +179,7 @@ def check_values(a, err):
 def check_parts(a, err):
     """Every moving part has a kind, a unit axis, a pivot, a limit and a rest."""
     for role, p in a["parts"].items():
-        if p.get("kind") not in ("hinge", "slide", "spin"):
+        if p.get("kind") not in ("hinge", "slide", "spin", "lift"):
             err(f"part {role}: kind {p.get('kind')!r}")
         if not (isinstance(p.get("axis"), list) and len(p["axis"]) == 3 and abs(sum(v * v for v in p["axis"]) - 1) < 1e-6):
             err(f"part {role}: axis should be a unit vector")
@@ -237,6 +238,37 @@ def check_option_nodes(a, doc, err):
             err(f"options {g.get('name')}: choice {c.get('name')!r} has no mesh node {c.get('node')!r} in the GLB")
 
 
+def check_storeys(a, err):
+    """storeys: [{name, node}], bottom first, every name and node its own."""
+    s = a["storeys"]
+    if not (isinstance(s, list) and s and all(isinstance(x, dict) and isinstance(x.get("name"), str) and isinstance(x.get("node"), str) for x in s)):
+        err("storeys should be a list of {name, node}")
+    elif len({x["name"] for x in s}) != len(s) or len({x["node"] for x in s}) != len(s):
+        err("storeys: names and nodes should all differ")
+
+
+def check_storey_nodes(a, doc, err):
+    """Every storey names a node of the GLB."""
+    nodes = {n.get("name") for n in doc.get("nodes", [])}
+    for s in a.get("storeys") if isinstance(a.get("storeys"), list) else []:
+        if isinstance(s, dict) and s.get("node") not in nodes:
+            err(f"storey {s.get('name')!r} has no node {s.get('node')!r} in the GLB")
+
+
+def node_positions(doc):
+    """name -> where each node is in the model: its translation and its parents' (no parent here is turned or scaled)."""
+    nodes = doc.get("nodes", [])
+    above = {child: i for i, n in enumerate(nodes) for child in n.get("children", [])}
+    out = {}
+    for i, n in enumerate(nodes):
+        at, k = [0, 0, 0], i
+        while k is not None:
+            at = [at[j] + nodes[k].get("translation", [0, 0, 0])[j] for j in range(3)]
+            k = above.get(k)
+        out[n.get("name")] = at
+    return out
+
+
 def check_swatches_used(a, glb, err):
     """Every paintable swatch is one the GLB uses."""
     if a.get("paintable") and isinstance(a["paintable"], list):
@@ -273,6 +305,8 @@ def check_entry(a, site, errors):
     check_parts(a, err)
     if "options" in a:
         check_options(a, err)
+    if "storeys" in a:
+        check_storeys(a, err)
     if "paints" in a or "paintable" in a:
         check_paints(a, err)
     if "themes" in a:
@@ -312,13 +346,12 @@ def check_materials(doc, err):
 
 def check_part_nodes(a, doc, err):
     """Every part names a node of the GLB, and the node sits at the part's pivot."""
-    nodes = {n.get("name"): n for n in doc.get("nodes", [])}
+    where = node_positions(doc)
     for role, p in a["parts"].items():
-        n = nodes.get(role)
-        if n is None:
+        if role not in where:
             err(f"part {role} has no node of that name in the GLB")
             continue
-        pos = list(n.get("translation", [0, 0, 0]))
+        pos = where[role]
         if p.get("kind") == "slide":
             pos = [pos[i] - p["axis"][i] * p.get("rest", 0) for i in range(3)]   # the node is already `rest` along its axis
         if any(abs(pos[i] - p["pivot"][i]) > 1e-3 for i in range(3)):
@@ -339,6 +372,7 @@ def check_against_glb(a, doc, err):
         err(f"clips {a['clips']} differ from the GLB's animations {names}")
     check_part_nodes(a, doc, err)
     check_option_nodes(a, doc, err)
+    check_storey_nodes(a, doc, err)
 
 
 # page -> (its own script, whose element lookups must all be in the page; every script of the page, whose imports must exist)

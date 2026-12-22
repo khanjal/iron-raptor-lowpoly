@@ -11,6 +11,7 @@ the viewer uses is converted here, once:
   size   [width, height, depth] in metres (glTF x, y, z)
   options  [{name, default, none, choices: [{name, node}]}]: groups of separate meshes of which one is shown at a time (the buck's antler sets);
            `node` is the GLB node's name, `none` the label of showing no choice (null when the group always shows one)
+  storeys  [{name, node}], bottom first: a walk-through building's nodes, so that everything above a storey can be hidden
   parts  pivot = the part's origin as the GLB node holds it; axis = a unit vector in glTF space (Blender x stays x, Blender z becomes y, Blender y becomes -z).
          The mapping is a proper rotation, so a hinge turns by `limit` degrees about `axis` in the same direction as in Blender, and a slide moves
          `limit` metres along `axis`. `rest` is how far open the part already is in the exported pose (0 = shut).
@@ -110,6 +111,8 @@ def build_entry(aid, a, meta, inter, groups):
     }
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
+    if meta.get("storeys"):
+        entry["storeys"] = meta["storeys"]                          # a walk-through building's storey nodes, bottom first: common.describe
     if inter:
         entry["interactions"] = f"models/{sidecar_name(aid)}"   # the model's own file: parts, slots, emitters, traits
         lights = sum(1 for e in (inter.get("emitters") or {}).values() if e.get("kind") == "light" and e.get("working", True))
@@ -236,7 +239,7 @@ def refreshed_from_catalog(doc):
     return doc
 
 
-BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "variants", "options", "interactions",
+BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "variants", "options", "storeys", "interactions",
                "lights", "paintable", "paints", "themes", "aliases")
 
 

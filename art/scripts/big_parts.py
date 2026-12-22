@@ -1,0 +1,513 @@
+"""The shared pieces of the walk-through buildings: solids, doors, windows, stairs, rails and the facade pieces.
+
+Everything is built in plan coordinates (x east, y north from the plan's corner, z up, metres) out of closed solids with flat palette colours.
+Nothing here names a colour: callers pass the `colours` of a style (role -> palette name). Facade pieces a style chooses by name are in
+WINDOWS, ENTRANCES and ROOFS.
+"""
+
+import itertools
+import math
+
+from mathutils import Vector
+from mathutils.geometry import tessellate_polygon
+
+from shapes import hinge_barrel
+
+GAP = 0.003                  # m: between a shut leaf and its frame
+UNDER = 0.004                # m: between a leaf and the floor
+LEAF_W = 0.915
+LEAF_H = 2.13
+LEAF_T = 0.045
+LINING = 0.04                # the steel frame's width round a door opening
+KNUCKLE = 0.012              # radius of a hinge knuckle; the hinge axis stands this far proud of the wall face
+STOP = 0.012                 # how far the stop behind a shut leaf reaches over its edge
+STOP_NEAR = 0.001            # the stop stands this far behind the leaf
+STOP_DEEP = 0.016
+HEAD_GAP = 0.007             # the frame's head over the floor, less the leaf's height
+SWING = 95.0                 # degrees a hinged leaf opens
+
+LIGHT_SIZE = (1.2, 0.6)
+LIGHT_EDGE = 0.05
+
+HARDWARE = "hardware"
+FRAME = "frame"
+GLASS = "glass"
+TRIM = "trim"
+RAIL = "rail"
+
+BASE_AXES = ((0, 1, 2), (1, 2, 0), (2, 0, 1))        # (normal axis, the two axes that run across the face, counter-clockwise seen from outside +normal)
+
+
+class Solids:
+    """Vertices and coloured faces of one mesh. Each call adds one closed solid; solids touch or overlap, they share no vertex."""
+
+    def __init__(self):
+        self.verts = []
+        self.faces = []
+        self.colours = []
+
+    def _verts(self, points):
+        base = len(self.verts)
+        self.verts.extend(tuple(p) for p in points)
+        return base
+
+    def _face(self, indices, colour):
+        self.faces.append(tuple(indices))
+        self.colours.append(colour)
+
+    def box(self, x, y, z, paint, cuts=((), (), ())):
+        """A box over the ranges x, y, z. paint is a colour or a function (normal, centre) -> colour; `cuts` are extra planes on each axis
+        (inside the range) where the faces are split, so that one face can take two colours."""
+        spans = [sorted({lo, hi, *[c for c in cut if lo + 1e-4 < c < hi - 1e-4]}) for (lo, hi), cut in zip((x, y, z), cuts)]
+        if any(s[-1] - s[0] < 1e-4 for s in spans):
+            return
+        index = {}
+        for axis, i, j in BASE_AXES:
+            for side in (0, 1):
+                self._box_side(spans, index, (axis, i, j, side), paint)
+
+    def _corner(self, spans, index, key):
+        """The index of the box vertex at `key` = a position in each axis's spans, made once."""
+        if key not in index:
+            index[key] = self._verts([[spans[n][key[n]] for n in range(3)]])
+        return index[key]
+
+    def _box_side(self, spans, index, which, paint):
+        axis, i, j, side = which
+        key = [0, 0, 0]
+        key[axis] = len(spans[axis]) - 1 if side else 0
+        normal = tuple((1 if side else -1) if n == axis else 0 for n in range(3))
+        for a, b in itertools.product(range(len(spans[i]) - 1), range(len(spans[j]) - 1)):
+            quad = []
+            for key[i], key[j] in ((a, b), (a + 1, b), (a + 1, b + 1), (a, b + 1)):
+                quad.append(self._corner(spans, index, tuple(key)))
+            quad = quad[::1 if side else -1]
+            self._face(quad, self._shade(paint, normal, quad))
+
+    def _shade(self, paint, normal, quad):
+        if not callable(paint):
+            return paint
+        return paint(normal, tuple(sum(self.verts[v][n] for v in quad) / 4 for n in range(3)))
+
+    def extrude_x(self, outline, x0, x1, paint):
+        """An outline of (y, z) points, counter-clockwise seen from +x (it may be hollow-sided, like a stair's), pushed from x0 to x1."""
+        n = len(outline)
+        lo = self._verts([(x0, y, z) for y, z in outline])
+        hi = self._verts([(x1, y, z) for y, z in outline])
+        self._face(range(hi, hi + n), paint)
+        self._face(range(lo + n - 1, lo - 1, -1), paint)
+        for k in range(n):
+            m = (k + 1) % n
+            self._face((lo + k, lo + m, hi + m, hi + k), paint)
+
+    def loft_rings(self, colour, rings, cap=True, loop=False):
+        """Rings of equal length joined side by side (what shapes.tube and shapes.hinge_barrel call on a Prop)."""
+        n = len(rings[0])
+        starts = [self._verts(ring) for ring in rings]
+        for a, b in zip(starts, starts[1:] + starts[:1] if loop else starts[1:]):
+            for k in range(n):
+                m = (k + 1) % n
+                self._face((a + k, a + m, b + m, b + k), colour)
+        if cap:
+            self._face(range(starts[0] + n - 1, starts[0] - 1, -1), colour)
+            self._face(range(starts[-1], starts[-1] + n), colour)
+
+    def closed_loft(self, rings, colour, loop=False):
+        """A solid through the rings (equal length), turned outward whichever way round they were given; `loop` joins the last ring to the first
+        (a frame) instead of capping the ends."""
+        first = len(self.faces)
+        self.loft_rings(colour, rings, cap=not loop, loop=loop)
+        volume = 0.0
+        for face in self.faces[first:]:
+            a = Vector(self.verts[face[0]])
+            for i in range(1, len(face) - 1):
+                volume += a.dot(Vector(self.verts[face[i]]).cross(Vector(self.verts[face[i + 1]])))
+        if volume < 0:
+            self.faces[first:] = [face[::-1] for face in self.faces[first:]]
+
+    def cell(self, x, y, z, top, side, lights=(), colours=None):
+        """A slab whose underside is the ceiling below, with `lights` (x, y centres) as flat panels with a thin border coloured in that face."""
+        x0, x1 = x
+        y0, y1 = y
+        z0, z1 = z
+        low = self._verts([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)])
+        high = self._verts([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)])
+        self._face(range(high, high + 4), top)
+        for k in range(4):
+            m = (k + 1) % 4
+            self._face((low + k, low + m, high + m, high + k), side)
+        holes = [self._light(cx, cy, z0, colours) for cx, cy in lights]
+        if not holes:
+            self._face((low + 3, low + 2, low + 1, low), side)
+            return
+        loops = [list(range(low, low + 4))] + holes
+        flat = [v for loop in loops for v in loop]
+        shapes = [[Vector(self.verts[v]) for v in loop] for loop in loops]
+        for tri in tessellate_polygon(shapes):
+            a, b, c = (flat[t] for t in tri)
+            pa, pb, pc = (self.verts[v] for v in (a, b, c))
+            if (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0]) > 0:
+                b, c = c, b                                           # turned to face down
+            self._face((a, b, c), side)
+
+    def _light(self, cx, cy, z, colours):
+        """A light panel and its border in the plane z, facing down; returns the outer ring's vertices (the hole in the ceiling)."""
+        def ring(w, d):
+            return self._verts([(cx - w, cy - d, z), (cx + w, cy - d, z), (cx + w, cy + d, z), (cx - w, cy + d, z)])
+        w, d = LIGHT_SIZE[0] / 2, LIGHT_SIZE[1] / 2
+        outer = ring(w, d)
+        inner = ring(w - LIGHT_EDGE, d - LIGHT_EDGE)
+        for k in range(4):
+            m = (k + 1) % 4
+            self._face((outer + k, inner + k, inner + m, outer + m), colours[HARDWARE])
+        self._face((inner + 3, inner + 2, inner + 1, inner), colours["lamp"])
+        return list(range(outer, outer + 4))
+
+
+class Local:
+    """A door's or window's own axes: a runs along it, b out of its wall (towards where it opens), z up from `floor`."""
+
+    def __init__(self, origin, du, dv, floor=0.0):
+        self.origin, self.du, self.dv, self.floor = origin, du, dv, floor
+
+    def point(self, a, b):
+        return (self.origin[0] + self.du[0] * a + self.dv[0] * b, self.origin[1] + self.du[1] * a + self.dv[1] * b)
+
+    def box(self, solids, a, b, z, colour, faces=None):
+        """A box in local ranges. `faces` colours the two faces across b (the ones a person sees) differently."""
+        (x0, y0), (x1, y1) = self.point(a[0], b[0]), self.point(a[1], b[1])
+        paint = colour
+        if faces is not None:
+            def paint(n, _centre):
+                return faces if abs(n[0] * self.dv[0] + n[1] * self.dv[1]) > 0.5 else colour
+        solids.box(tuple(sorted((x0, x1))), tuple(sorted((y0, y1))), (self.floor + z[0], self.floor + z[1]), paint)
+
+    def at(self, a, b, z):
+        return (*self.point(a, b), self.floor + z)
+
+    def ring(self, solids, outer, hole, b, colour):
+        """A flat frame (one closed solid): the rectangle outer = (a0, a1, z0, z1) with the hole (a0, a1, z0, z1) through it, over b."""
+        def corners(rect, depth):
+            a0, a1, z0, z1 = rect
+            return [self.at(a0, depth, z0), self.at(a1, depth, z0), self.at(a1, depth, z1), self.at(a0, depth, z1)]
+        sides = [corners(outer, b[0]), corners(outer, b[1]), corners(hole, b[1]), corners(hole, b[0])]
+        solids.closed_loft(sides, colour, loop=True)
+
+
+# ===== Hinged doors =====================================================================================================
+def hinges(body, leaf, loc, colours):
+    """Two barrel hinges on the axis (a=0, b=0): a knuckle on the frame and one on the leaf, end to end."""
+    x, y = loc.point(0.0, 0.0)
+    for z in (0.25, 1.75):
+        ends = (x, y, loc.floor + z), (x, y, loc.floor + z + 0.12)
+        hinge_barrel(body, colours[HARDWARE], *ends, KNUCKLE, False, knuckles=2, n=3)
+        hinge_barrel(leaf, colours[HARDWARE], *ends, KNUCKLE, True, knuckles=2, n=3)
+
+
+def door_frame(body, loc, clear, wall_t, colours, lining=LINING):
+    """A pressed steel frame round an opening `clear` wide: it lines the wall's whole thickness and its stop stands behind the shut leaf."""
+    face = -KNUCKLE
+    back, lip = face - wall_t, face - LEAF_T - STOP_NEAR
+    head = LEAF_H + HEAD_GAP
+    section = ((lining, back), (lining, face), (0.0, face), (0.0, lip), (-STOP, lip), (-STOP, back))     # (out from the opening, b)
+    rings = [[loc.at(a(n), b, z(n)) for n, b in section] for a, z in (
+        (lambda n: -n, lambda n: 0.0), (lambda n: -n, lambda n: head + n),
+        (lambda n: clear + n, lambda n: head + n), (lambda n: clear + n, lambda n: 0.0))]
+    body.closed_loft(rings, colours[FRAME])
+
+
+def _span():
+    """The leaf in its own axes: (a range, b range, z range)."""
+    return (GAP, GAP + LEAF_W), (-KNUCKLE - LEAF_T, -KNUCKLE), (UNDER, UNDER + LEAF_H)
+
+
+def lever(leaf, loc, colours):
+    """A handle through the leaf near the latch side, standing out on both faces."""
+    _, (back, front), _ = _span()
+    loc.box(leaf, (0.75, 0.87), (back - 0.05, front + 0.05), (1.0, 1.035), colours[HARDWARE])
+
+
+def _pane_leaf(leaf, loc, colour, pane, colours):
+    """A leaf round a pane (a0, a1, z0, z1): a kick plate of another colour, the leaf above it with a hole, a closed pane lapped into it."""
+    a, b, z = _span()
+    a0, a1, z0, z1 = pane
+    loc.box(leaf, a, b, (z[0], 0.25), colour, faces=colours[HARDWARE])
+    loc.ring(leaf, (a[0], a[1], 0.25, z[1]), pane, b, colour)
+    mid = (b[0] + b[1]) / 2
+    loc.box(leaf, (a0 - 0.008, a1 + 0.008), (mid - 0.004, mid + 0.004), (z0 - 0.008, z1 + 0.008), colours[GLASS])
+    return mid
+
+
+def room_leaf(leaf, loc, colours):
+    """A wood door with a narrow upright pane beside the latch."""
+    _pane_leaf(leaf, loc, colours["door"], (0.60, 0.72, 1.05, 1.90), colours)
+    lever(leaf, loc, colours)
+
+
+def solid_leaf(leaf, loc, colours):
+    """A plain wood door (toilets, cupboards)."""
+    a, b, z = _span()
+    loc.box(leaf, a, b, (z[0], 0.25), colours["door"], faces=colours[HARDWARE])
+    loc.box(leaf, a, b, (0.25, z[1]), colours["door"])
+    lever(leaf, loc, colours)
+
+
+def stair_leaf(leaf, loc, colours):
+    """A steel fire door with a wired pane: thin wires across the glass."""
+    mid = _pane_leaf(leaf, loc, colours["steel_door"], (0.30, 0.62, 1.05, 1.85), colours)
+    loc.box(leaf, (0.298, 0.622), (mid - 0.006, mid + 0.006), (1.45, 1.456), colours[FRAME])
+    loc.box(leaf, (0.457, 0.463), (mid - 0.007, mid + 0.007), (1.048, 1.852), colours[FRAME])
+    lever(leaf, loc, colours)
+
+
+def exit_leaf(leaf, loc, colours):
+    """A steel exit door: a narrow pane, a push bar inside and a pull outside."""
+    _pane_leaf(leaf, loc, colours["exit_door"], (0.62, 0.74, 1.15, 1.85), colours)
+    _, (back, front), _ = _span()
+    loc.box(leaf, (0.10, 0.82), (back - 0.052, back - 0.028), (0.98, 1.05), colours[HARDWARE])
+    for a in (0.12, 0.76):
+        loc.box(leaf, (a, a + 0.04), (back - 0.028, back), (0.99, 1.04), colours[HARDWARE])
+    loc.box(leaf, (0.80, 0.84), (front, front + 0.045), (0.92, 1.18), colours[HARDWARE])
+
+
+def glass_leaf(leaf, loc, colours):
+    """An entrance door: a metal frame round one tall pane, a bar handle on both faces."""
+    a, b, z = _span()
+    loc.ring(leaf, (a[0], a[1], z[0], z[1]), (a[0] + 0.09, a[1] - 0.09, 0.26, z[1] - 0.09), b, colours[FRAME])
+    mid = (b[0] + b[1]) / 2
+    loc.box(leaf, (a[0] + 0.08, a[1] - 0.08), (mid - 0.005, mid + 0.005), (0.25, z[1] - 0.08), colours[GLASS])
+    for face, way in ((b[1], 1), (b[0], -1)):
+        loc.box(leaf, (0.80, 0.835), sorted((face + way * 0.035, face + way * 0.06)), (0.85, 1.35), colours[HARDWARE])
+        loc.box(leaf, (0.805, 0.83), sorted((face, face + way * 0.035)), (1.08, 1.12), colours[HARDWARE])
+
+
+LEAVES = {"room": room_leaf, "solid": solid_leaf, "stair": stair_leaf, "exit": exit_leaf, "glass": glass_leaf}
+
+
+# ===== Windows ==========================================================================================================
+def grid_window(body, loc, size, depth, colours, spec):
+    """A closed window filling an opening size = (width, height), from a=0 and z=0 of `loc`; b=0 is the wall's outer face, negative inwards,
+    and the frame stands `depth` in: a metal frame, upright mullions, a transom bar and a thin pane lapped into them."""
+    width, height = size
+    f = spec["frame"]
+    b = (-depth - f, -depth)
+    frame = colours[FRAME]
+    loc.ring(body, (0.0, width, 0.0, height), (f, width - f, f, height - f), b, frame)
+    mid = -depth - f / 2
+    loc.box(body, (f - 0.015, width - f + 0.015), (mid - 0.004, mid + 0.004), (f - 0.015, height - f + 0.015), colours[GLASS])
+    lights = max(1, round(width / spec["light"]))
+    for k in range(1, lights):
+        a = width * k / lights
+        loc.box(body, (a - f / 2.4, a + f / 2.4), (mid - 0.022, mid + 0.022), (f - 0.005, height - f + 0.005), frame)
+    if height > spec["transom_over"] and width > spec["transom_wider"]:
+        z = height * spec["transom"]
+        loc.box(body, (f - 0.005, width - f + 0.005), (mid - 0.019, mid + 0.019), (z, z + f * 0.7), frame)
+
+
+def window_sill(body, loc, width, reach, colours):
+    """The stone under an outside window, standing proud of the wall face (b=0)."""
+    loc.box(body, (-0.06, width + 0.06), (-reach, 0.07), (-0.07, 0.012), colours[TRIM])
+
+
+WINDOWS = {"grid": grid_window}
+
+
+# ===== Entrance =========================================================================================================
+def portal_entrance(body, upper, leaves, loc, spec, colours):
+    """Glass double doors with side lights and a transom in a projecting portal with a flat canopy.
+
+    loc: a runs along the wall from the opening's middle, b outwards from the wall's outer face, z from the floor. `body` takes what is under the
+    ceiling, `upper` (None when there is no storey above) what is over it; `leaves` are the two soups of the door leaves, the first hinged at -a.
+    Returns the hinge pivots as (local axes, sense of turn) for the two leaves."""
+    half = spec["opening"] / 2
+    wall_t, top = spec["wall"], spec["height"]
+    clear = 2 * LEAF_W + 3 * GAP
+    door = clear / 2
+    frame = colours[FRAME]
+    pivots = []
+    for k, way in enumerate((1, -1)):
+        pivot = Local(loc.point(-way * door, KNUCKLE), (way * loc.du[0], way * loc.du[1]), loc.dv, loc.floor)
+        glass_leaf(leaves[k], pivot, colours)
+        hinges(body, leaves[k], pivot, colours)
+        _side_light(body, loc, (-half, -door - 0.06) if way > 0 else (door + 0.06, half), wall_t, colours)
+        pivots.append(pivot)
+    over = LEAF_H + HEAD_GAP
+    door_frame(body, Local(loc.point(-door, KNUCKLE), loc.du, loc.dv, loc.floor), clear, wall_t, colours, lining=0.06)
+    for a in ((-half, -half + 0.05), (half - 0.05, half)):
+        loc.box(body, a, (-wall_t, 0.0), (over + 0.06, top), frame)
+    loc.box(body, (-half + 0.05, half - 0.05), (-wall_t, 0.0), (top - 0.05, top), frame)
+    for a in (-door - 0.03, 0.0, door + 0.03):
+        loc.box(body, (a - 0.025, a + 0.025), (-wall_t / 2 - 0.035, -wall_t / 2 + 0.035), (over + 0.06, top - 0.05), frame)
+    loc.box(body, (-half + 0.04, half - 0.04), (-wall_t / 2 - 0.005, -wall_t / 2 + 0.005), (over + 0.06, top - 0.04), colours[GLASS])
+    _portal_frame(body, upper, loc, spec, colours)
+    return pivots
+
+
+def _side_light(body, loc, side, wall_t, colours):
+    """A fixed pane beside the doors, from the wall's opening to the door post: a jamb against the brick, a low panel, the glass."""
+    a0, a1 = side
+    b = (-wall_t / 2 - 0.032, -wall_t / 2 + 0.032)          # a little inside the faces of the door posts it laps into
+    loc.box(body, (a0, a0 + 0.05) if a0 < 0 else (a1 - 0.05, a1), (-wall_t, 0.0), (0.0, LEAF_H + HEAD_GAP + 0.06), colours[FRAME])
+    a = (a0 + 0.02, a1 + 0.01) if a0 < 0 else (a0 - 0.01, a1 - 0.02)          # into the jamb at one end, into the door post at the other
+    loc.box(body, a, b, (0.0, 0.3), colours[FRAME])
+    loc.box(body, a, (-wall_t / 2 - 0.005, -wall_t / 2 + 0.005), (0.29, LEAF_H + 0.01), colours[GLASS])
+    loc.box(body, a, b, (LEAF_H + HEAD_GAP, LEAF_H + HEAD_GAP + 0.06), colours[FRAME])
+
+
+def _portal_frame(body, upper, loc, spec, colours):
+    """The pale surround and the canopy: two piers and a head, cut at the ceiling like the walls."""
+    half, pier, reach = spec["opening"] / 2, spec["pier"], spec["reach"]
+    trim = colours[TRIM]
+    cut = spec["ceiling"]
+    for a in ((-half - pier, -half), (half, half + pier)):
+        loc.box(body, a, (0.0, reach), (-loc.floor, spec["canopy"][0]), trim)         # the canopy sits on them, up to the cut
+    c0, c1 = spec["canopy"]
+    out = spec["canopy_reach"]
+    loc.box(body, (-half - pier - 0.15, half + pier + 0.15), (0.0, out), (c0, c1), trim)
+    loc.box(body, (-half - pier - 0.17, half + pier + 0.17), (out - 0.02, out + 0.02), (c0 + 0.03, c1 + 0.02), colours[FRAME])
+    if upper is None:
+        return
+    top = spec["top"]
+    for a in ((-half - pier, -half), (half, half + pier)):
+        loc.box(upper, a, (0.0, reach), (cut, top), trim)
+    loc.box(upper, (-half, half), (0.0, reach - 0.08), (cut, top - 0.12), trim)
+    loc.box(upper, (-half - pier - 0.07, half + pier + 0.07), (0.0, reach + 0.07), (top, top + 0.12), trim)
+
+
+ENTRANCES = {"portal": portal_entrance}
+
+
+# ===== Stairs ===========================================================================================================
+RISER = 0.165
+TREAD = 0.28
+RISERS = 12                  # a flight
+WAIST = 0.232                # the underside's depth below the inner corners of the steps, measured upright
+LANDING_T = 0.397
+SLOPE = RISER / TREAD
+RUN = (RISERS - 1) * TREAD
+RAIL_H = 0.92
+GUARD_H = 1.07
+BAR = 0.045
+
+
+def flight_outline(y0, z0, way):
+    """The (y, z) outline of a flight: it starts at y0 on the floor z0 and climbs towards +y (way 1) or -y (way -1)."""
+    steps = [(0.0, 0.0)]
+    for k in range(RISERS - 1):
+        steps += [(k * TREAD, (k + 1) * RISER), ((k + 1) * TREAD, (k + 1) * RISER)]
+    steps += [(RUN, RUN * SLOPE - WAIST), (WAIST / SLOPE, 0.0)]          # the twelfth riser is the face of the landing or floor it reaches
+    pts = [(y0 + way * d, z0 + h) for d, h in steps]
+    return pts[::-1] if way > 0 else pts
+
+
+def sloped_bar(solids, x, y0, z0, way, height, colour):
+    """A square bar along a flight's nosing line, `height` above it, from the first nosing to the last."""
+    def nosing(d):
+        return z0 + RISER + d * SLOPE + height
+    pts = [(y0, nosing(0.0) - BAR), (y0 + way * RUN, nosing(RUN) - BAR), (y0 + way * RUN, nosing(RUN)), (y0, nosing(0.0))]
+    solids.extrude_x(pts if way > 0 else pts[::-1], x - BAR / 2, x + BAR / 2, colour)
+
+
+def stair_rails(solids, x_wall, x_well, inward, flight, colours):
+    """One flight's rails: a handrail on brackets along the wall, a handrail and a guard rail on posts at the well.
+    inward is +1 when the flight's middle is towards +x of the wall; flight is (y0, z0, way)."""
+    y0, z0, way = flight
+    rail = colours[RAIL]
+    wx = x_wall + inward * 0.07
+    sloped_bar(solids, wx, y0, z0, way, RAIL_H, rail)
+    for d in (RUN / 2,):
+        z = z0 + RISER + d * SLOPE + RAIL_H - BAR
+        y = y0 + way * d
+        solids.box(tuple(sorted((x_wall, wx))), (y - 0.015, y + 0.015), (z - 0.03, z + 0.01), rail)
+    sx = x_well - inward * 0.04
+    sloped_bar(solids, sx, y0, z0, way, RAIL_H, rail)
+    sloped_bar(solids, sx, y0, z0, way, GUARD_H, rail)
+    for k in (0, 5, 10):
+        d = min(k * TREAD + 0.14, RUN - 0.02)
+        y = y0 + way * d
+        solids.box((sx - 0.015, sx + 0.015), (y - 0.015, y + 0.015), (z0 + min(k + 1, RISERS - 1) * RISER, z0 + RISER + d * SLOPE + GUARD_H - 0.02), rail)
+
+
+def stair(solids, x0, x1, y0, z0, back, width, colours):
+    """A half-turn stair in the hall x0..x1: flight A up towards `back` from y0 on the floor z0, a half landing against the back wall and flight B
+    back to y0, one storey up."""
+    step = colours["stair"]
+    half = z0 + RISERS * RISER
+    a1, b0 = x0 + width, x1 - width
+    solids.extrude_x(flight_outline(y0, z0, 1), x0, a1, step)
+    solids.box((x0, x1), (y0 + RUN, back), (half - LANDING_T, half), step)
+    solids.extrude_x(flight_outline(y0 + RUN, half, -1), b0, x1, step)
+    stair_rails(solids, x0, a1, 1, (y0, z0, 1), colours)
+    stair_rails(solids, x1, b0, -1, (y0 + RUN, half, -1), colours)
+    level = half + GUARD_H + RISER
+    solids.box((a1 - 0.06, b0 + 0.06), (y0 + RUN + 0.02, y0 + RUN + 0.065), (level - RISER - BAR, level - RISER), colours[RAIL])
+    for x in (a1 - 0.04, b0 + 0.04):
+        solids.box((x - 0.015, x + 0.015), (y0 + RUN + 0.028, y0 + RUN + 0.058), (half, level - RISER - 0.02), colours[RAIL])
+
+
+def guard(solids, x0, x1, y, z, colours):
+    """A level guard across an open floor edge at y (the floor is at -y of it): posts, a top rail at 1.07 and a middle rail."""
+    rail = colours[RAIL]
+    n = max(1, math.ceil((x1 - x0) / 1.6))
+    for k in range(n + 1):
+        x = x0 + 0.02 + (x1 - x0 - 0.04) * k / n
+        solids.box((x - 0.02, x + 0.02), (y - 0.055, y - 0.015), (z, z + GUARD_H - 0.02), rail)
+    for h in (GUARD_H, 0.55):
+        solids.box((x0 + 0.002, x1 - 0.002), (y - 0.058, y - 0.012), (z + h - BAR, z + h), rail)
+
+
+# ===== Roof =============================================================================================================
+def parapet_roof(roof, size, deck, spec, colours, gaps):
+    """A flat roof behind a parapet with a cap. gaps: {"back": [(a, b)], ...} stretches of a side taken by something else (a stair house)."""
+    w, d = size
+    half = spec["wall"] / 2
+    top = deck + spec["height"]
+    sides = {
+        "front": (True, 0.0, -half, half), "back": (True, d, -half, half),
+        "west": (False, 0.0, -half, half), "east": (False, w, -half, half),
+    }
+    for side, (along_x, line, lo, hi) in sides.items():
+        a0, a1 = (-half, w + half) if along_x else (half, d - half)
+        for a, b in _stretches(a0, a1, gaps.get(side, [])):
+            _lay(roof, along_x, (a, b), (line + lo, line + hi), (deck, top), colours["wall"])
+            out = spec["cap_out"]
+            turn = 1 if along_x else -1                   # front and back run over the corners; the sides stop short of their caps
+            ends = (a - turn * out if a == a0 else a, b + turn * out if b == a1 else b)
+            _lay(roof, along_x, ends, (line + lo - out, line + hi + out), (top, top + 0.1), colours[TRIM])
+
+
+def _lay(solids, along_x, along, across, z, colour):
+    """A box whose length runs along x or y."""
+    x, y = (along, across) if along_x else (across, along)
+    solids.box(x, y, z, colour)
+
+
+def _stretches(lo, hi, gaps):
+    """lo..hi with the gaps cut out."""
+    out, at = [], lo
+    for a, b in sorted(gaps):
+        if a > at:
+            out.append((at, min(a, hi)))
+        at = max(at, b)
+    if hi > at:
+        out.append((at, hi))
+    return out
+
+
+ROOFS = {"parapet": parapet_roof}
+
+
+def roof_unit(solids, x, y, deck, colours):
+    """An air handling unit on a kerb: casing with louvres in its front face, two fan cowls on top and a duct down into the roof."""
+    steel, dark = colours["unit"], colours[FRAME]
+    solids.box((x - 1.1, x + 1.1), (y - 0.7, y + 0.7), (deck, deck + 0.25), colours["plinth"])
+
+    def louvred(n, c):
+        h = c[2] - deck
+        return dark if n[1] < -0.5 and 0.45 < h < 1.05 and int((h - 0.45) / 0.1) % 2 == 0 else steel
+
+    solids.box((x - 1.0, x + 1.0), (y - 0.6, y + 0.6), (deck + 0.25, deck + 1.25), louvred, cuts=((), (), [deck + 0.45 + 0.1 * k for k in range(7)]))
+    for cx in (x - 0.5, x + 0.35):
+        solids.box((cx - 0.3, cx + 0.3), (y - 0.3, y + 0.3), (deck + 1.25, deck + 1.33), dark)
+    solids.box((x + 1.0, x + 1.3), (y - 0.25, y + 0.25), (deck + 0.55, deck + 1.05), steel)
+    solids.box((x + 1.18, x + 1.5), (y - 0.24, y + 0.24), (deck, deck + 0.7), steel)

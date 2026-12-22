@@ -1,5 +1,6 @@
 // The 3D viewer: loads one GLB, frames it from the manifest's size, lights the flat palette colours, lets the visitor open the moving parts
-// (doors, drawers, lids) and play a rig's clips. No framework; three.js is vendored under vendor/three.
+// (doors, drawers, lids) and play a rig's clips; a walk-through building can be cut down to its lower storeys. No framework; three.js is vendored under
+// vendor/three.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -106,6 +107,18 @@ export function paintedTexture(base, swap) {
   return t;
 }
 
+// The meshes that are a part's own: those under its node, without the parts that ride on it (a lift car's doors).
+function partMeshes(node, defs) {
+  if (node.isMesh) return [node, ...node.children.filter((c) => !(c.name in defs)).flatMap((c) => partMeshes(c, defs))];
+  return node.children.filter((c) => !(c.name in defs)).flatMap((c) => partMeshes(c, defs));
+}
+
+// Whether a node and everything above it is visible.
+function shown(node) {
+  for (let o = node; o; o = o.parent) if (!o.visible) return false;
+  return true;
+}
+
 export class Viewer {
   constructor(canvas, { glow = [], transparent = true } = {}) {
     this.canvas = canvas;
@@ -145,6 +158,7 @@ export class Viewer {
     this.playing = true;
     this.parts = {}; // role -> state
     this.options = {}; // option group -> { nodes: choice name -> node, choice }
+    this.storeys = []; // a walk-through building's storey nodes, bottom first (manifest `storeys`)
     this.hover = null;
     this.clock = new THREE.Clock();
     this.ray = new THREE.Raycaster();
@@ -177,6 +191,7 @@ export class Viewer {
     this.root = root;
     this.scene.add(root);
     this._materials(root, asset);
+    this.storeys = (asset.storeys || []).map((s) => root.getObjectByName(s.node));
     this._parts(root, asset);
     this._options(root, asset);
     await this._lights(root, asset, token);
@@ -194,6 +209,7 @@ export class Viewer {
     this.clip = null;
     this.parts = {};
     this.options = {};
+    this.storeys = [];
     this.lights = [];
     this.hover = null;
     if (this.shadow) { this.scene.remove(this.shadow); this.shadow.material.map.dispose(); this.shadow.material.dispose(); this.shadow.geometry.dispose(); this.shadow = null; }
@@ -329,6 +345,19 @@ export class Viewer {
     for (const [name, node] of st.nodes) if (node) node.visible = name === choice;
   }
 
+  // ---- storeys ---------------------------------------------------------------------------------------------------------------------------
+  // Show the storeys up to `top` (an index into the manifest's `storeys`) and hide everything above it; null shows the whole building.
+  setStorey(top) {
+    this.storeys.forEach((node, i) => { if (node) node.visible = top === null || i <= top; });
+    this._setHover(null);
+  }
+
+  // The index of the storey a node is in, or null.
+  _storeyOf(node) {
+    for (let o = node; o; o = o.parent) if (this.storeys.includes(o)) return this.storeys.indexOf(o);
+    return null;
+  }
+
   // ---- moving parts ----------------------------------------------------------------------------------------------------------------------
   _parts(root, asset) {
     const defs = asset.parts || {};
@@ -337,7 +366,7 @@ export class Viewer {
       if (!node) continue;
       const axis = new THREE.Vector3(...d.axis).normalize();
       const rest = d.rest || 0;
-      const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, meshes: [], s: 0, target: 0 };
+      const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, meshes: [], s: 0, target: 0, storey: this._storeyOf(node) };
       if (d.kind === 'spin') {
         // a wheel: turns about its axis for as long as it is switched on (limit is one turn, 360, and does not matter here)
         st.baseQuat = node.quaternion.clone();
@@ -350,11 +379,10 @@ export class Viewer {
         st.basePos = node.position.clone().addScaledVector(axis, -rest);
       }
       if (d.kind !== 'spin') st.s = st.target = d.limit ? rest / d.limit : 0;
-      node.traverse((o) => {
-        if (!o.isMesh) return;
+      for (const o of partMeshes(node, defs)) {
         o.material = copyMaterial(o.material); // own material, so hovering one part does not light the whole model
         st.meshes.push(o);
-      });
+      }
       node.userData.part = role;
       this.parts[role] = st;
     }
@@ -380,13 +408,14 @@ export class Viewer {
   }
 
   setAllParts(open) {
-    for (const st of Object.values(this.parts)) if (st.kind !== 'spin') st.target = open ? 1 : 0; // wheels are switched on one by one
+    // wheels are switched on one by one, and a lift car goes where it is sent
+    for (const st of Object.values(this.parts)) if (st.kind !== 'spin' && st.kind !== 'lift') st.target = open ? 1 : 0;
     this.onPartsChanged(this.partStates());
     this._applyLights();
   }
 
   partStates() {
-    return Object.values(this.parts).map((p) => ({ role: p.role, kind: p.kind, open: p.target > 0.5 }));
+    return Object.values(this.parts).map((p) => ({ role: p.role, kind: p.kind, open: p.target > 0.5, storey: p.storey }));
   }
 
   _partAt(ev) {
@@ -396,6 +425,7 @@ export class Viewer {
     this.ray.setFromCamera(this.pointer, this.camera);
     const hits = this.ray.intersectObject(this.root, true);
     for (const h of hits) {
+      if (!shown(h.object)) continue; // three.js hits hidden meshes too: a storey that is taken off is not there
       for (let o = h.object; o; o = o.parent) if (o.userData.part) return o.userData.part;
       if (h.object.userData.glass) continue; // a window on the body: look through it to the door or drawer behind
       return null; // the first thing hit was the body: a part behind it is not clickable
@@ -471,7 +501,7 @@ export class Viewer {
     this.camera.updateProjectionMatrix();
     this.camera.position.copy(centre).addScaledVector(dir, dist);
     this.controls.target.copy(centre);
-    this.controls.minDistance = radius * 0.35;
+    this.controls.minDistance = asset.storeys ? 0.5 : radius * 0.35; // into a building's rooms
     this.controls.maxDistance = radius * 10;
     this.controls.update();
     this._home = { pos: this.camera.position.clone(), target: centre.clone() };

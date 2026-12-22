@@ -1287,5 +1287,12 @@
   "$main": "Needles",
   "plant_green": "Needle tips",
   "bark": "Trunk"
+ },
+ "GB_SchoolWing_01": {
+  "$main": "Brick walls",
+  "paint_white": "Ceilings",
+  "linen": "Inside walls",
+  "concrete": "Plinth, steps and stairs",
+  "shingle": "Roof"
  }
 }

@@ -289,7 +289,7 @@ function chosenWords(a) {
   if (state.loaded !== a.id) return '';
   const v = state.viewer;
   return reportWords({
-    options: state.optionWords(), look: state.lookWords(), clip: a.clips.length ? v.clip : '', startClip: a.clips.length ? state.startClip : '',
+    options: [...state.optionWords(), ...state.storeyWords()], look: state.lookWords(), clip: a.clips.length ? v.clip : '', startClip: a.clips.length ? state.startClip : '',
     parts: v.partStates().map((p) => ({ ...p, atStart: state.startOpen.has(p.role) })),
   });
 }
@@ -371,7 +371,7 @@ async function showAsset(a) {
     window.lowpolyViewer = state.viewer; // handy in the browser console
     state.viewer.onPartsChanged = updatePartButtons;
     state.viewer.onHover = (role) => {
-      const verb = state.viewer.parts[role]?.kind === 'spin' ? 'start or stop' : 'open or close';
+      const verb = { spin: 'start or stop', lift: 'send up or down' }[state.viewer.parts[role]?.kind] || 'open or close';
       $('hint').textContent = role ? `Click to ${verb}: ${role}` : defaultHint();
     };
   }
@@ -501,6 +501,34 @@ function setupOptions(a) {
   }));
 }
 
+// A walk-through building: "Whole building" or up to a storey, with everything above it hidden (never the roof alone: that is the whole building).
+function setupStoreys(a) {
+  const storeys = a.storeys || [];
+  $('v-storeys').hidden = storeys.length === 0;
+  state.topStorey = null;
+  state.storeyWords = () => (state.topStorey === null ? [] : ['Show: ' + storeys[state.topStorey].name]);
+  const choices = [{ name: 'Whole building', top: null }, ...storeys.slice(0, -1).map((s, i) => ({ name: s.name, top: i }))];
+  const pills = choices.map((c) => el('button', { class: 'pill', type: 'button', 'aria-pressed': c.top === null ? 'true' : 'false' }, c.name));
+  pills.forEach((b, i) => {
+    b.onclick = () => {
+      state.topStorey = choices[i].top;
+      state.viewer.setStorey(state.topStorey);
+      for (const other of pills) other.setAttribute('aria-pressed', other === b ? 'true' : 'false');
+      fillParts(a);
+    };
+  });
+  $('v-storey-list').replaceChildren(...pills);
+}
+
+// The pills of the moving parts. A building has too many for one list: only those of the top storey shown, and none with the whole building
+// (the Open all button stays).
+function fillParts(a) {
+  const v = state.viewer;
+  const roles = v.partStates().filter((p) => !a.storeys || p.storey === state.topStorey).map((p) => p.role);
+  $('v-part-list').replaceChildren(...roles.map((r) => el('button', { class: 'pill', type: 'button', 'data-role': r, 'aria-pressed': 'false', onclick: () => v.togglePart(r) }, r)));
+  updatePartButtons(v.partStates());
+}
+
 function fmt(n) {
   if (n >= 10) return n.toFixed(1);
   return n >= 1 ? n.toFixed(2) : n.toFixed(3);
@@ -515,10 +543,9 @@ function setupControls(a, info) {
   // moving parts
   setupLook(a); // the viewer has the model by now
   setupOptions(a);
-  const roles = info.parts;
-  $('v-parts').hidden = roles.length === 0;
-  $('v-part-list').replaceChildren(...roles.map((r) => el('button', { class: 'pill', type: 'button', 'data-role': r, 'aria-pressed': 'false', onclick: () => v.togglePart(r) }, r)));
-  updatePartButtons(v.partStates());
+  setupStoreys(a);
+  $('v-parts').hidden = info.parts.length === 0;
+  fillParts(a);
   // lights
   $('v-lights').hidden = !info.lights;
   setLightsButton(v.lightsOn);
@@ -547,8 +574,9 @@ function updatePartButtons(states) {
     const b = $('v-part-list').querySelector(`[data-role="${s.role}"]`);
     if (b) b.setAttribute('aria-pressed', s.open);
   }
-  const anyClosed = states.some((s) => s.kind !== 'spin' && !s.open);
-  $('open-all').hidden = !states.some((s) => s.kind !== 'spin'); // a model with only wheels has nothing to open
+  const doors = states.filter((s) => s.kind !== 'spin' && s.kind !== 'lift');
+  const anyClosed = doors.some((s) => !s.open);
+  $('open-all').hidden = doors.length === 0; // a model with only wheels has nothing to open
   $('open-all').textContent = anyClosed ? 'Open all' : 'Close all';
 }
 
@@ -567,7 +595,7 @@ $('reset-view').addEventListener('click', () => state.viewer?.resetView());
 $('open-all').addEventListener('click', () => {
   if (!state.viewer) return;
   const states = state.viewer.partStates();
-  state.viewer.setAllParts(states.some((s) => s.kind !== 'spin' && !s.open));
+  state.viewer.setAllParts(states.some((s) => s.kind !== 'spin' && s.kind !== 'lift' && !s.open));
 });
 $('clip').addEventListener('change', (e) => state.viewer.setClip(e.target.value));
 $('speed').addEventListener('input', (e) => { const v = Number.parseFloat(e.target.value); state.viewer.setSpeed(v); $('speed-out').textContent = v.toFixed(1) + '×'; });

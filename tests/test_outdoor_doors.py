@@ -53,7 +53,7 @@ def posed(tris, entry, fraction):
     """The part's triangles at `fraction` of its travel; they were exported `rest` of the way along."""
     amount = entry["limit"] * fraction - entry.get("rest", 0.0)
     axis = "xyz".index(entry["axis"])
-    if entry["kind"] == "slide":
+    if entry["kind"] in ("slide", "lift"):
         return [tuple(tuple(c + (amount if n == axis else 0.0) for n, c in enumerate(p)) for p in t) for t in tris]
     i, j = (axis + 1) % 3, (axis + 2) % 3
     c, s, pivot = math.cos(math.radians(amount)), math.sin(math.radians(amount)), entry["pivot"]

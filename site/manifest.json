@@ -4469,6 +4469,709 @@
    ]
   },
   {
+   "id": "GB_SchoolWing_01",
+   "name": "School wing",
+   "type": "building/civic/school",
+   "tags": [
+    "brick",
+    "enterable",
+    "interior",
+    "lift",
+    "new",
+    "school",
+    "stairs",
+    "town",
+    "two-storey",
+    "walk-through"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 16056,
+   "size": [
+    29.46,
+    11.65,
+    23.85
+   ],
+   "glb": "models/GB_SchoolWing_01.glb",
+   "thumb": "thumbs/GB_SchoolWing_01.png",
+   "parts": {
+    "MainDoor_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -2.2195,
+      0.15,
+      10.062
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "MainDoor_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.3805,
+      0.15,
+      10.062
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "ExitWest_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -12.962,
+      0.15,
+      0.2195
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "ExitWest_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -12.962,
+      0.15,
+      -1.6195
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ExitEast_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      12.962,
+      0.15,
+      0.2195
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ExitEast_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      12.962,
+      0.15,
+      -1.6195
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door101": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -12.4905,
+      0.15,
+      0.987
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door101_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.8345,
+      0.15,
+      0.987
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door102": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.8345,
+      0.15,
+      0.987
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door102_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      12.4905,
+      0.15,
+      0.987
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStair1_1_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -11.982,
+      0.15,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStair1_1_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -10.143,
+      0.15,
+      -2.387
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door103": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -9.1655,
+      0.15,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door103_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.9655,
+      0.15,
+      -2.387
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorGirls1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.4345,
+      0.15,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBoys1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      7.1655,
+      0.15,
+      -2.387
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorCustodian1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      7.6345,
+      0.15,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStair2_1_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      10.143,
+      0.15,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStair2_1_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      11.982,
+      0.15,
+      -2.387
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorOffice": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.087,
+      0.15,
+      9.5905
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Lift1_L": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      1.095,
+      0.15,
+      2.3352
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "Lift1_R": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      1.095,
+      0.15,
+      1.8647
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "Door201": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -12.4905,
+      4.11,
+      0.987
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door201_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.8345,
+      4.11,
+      0.987
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door202": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.8345,
+      4.11,
+      0.987
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door202_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      12.4905,
+      4.11,
+      0.987
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStair1_2_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -11.982,
+      4.11,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStair1_2_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -10.143,
+      4.11,
+      -2.387
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Door203": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -9.1655,
+      4.11,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door203_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.9655,
+      4.11,
+      -2.387
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorGirls2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.4345,
+      4.11,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBoys2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      7.1655,
+      4.11,
+      -2.387
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorCustodian2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      7.6345,
+      4.11,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStair2_2_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      10.143,
+      4.11,
+      -2.387
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStair2_2_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      11.982,
+      4.11,
+      -2.387
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBookRoom": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.087,
+      4.11,
+      9.5905
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "Lift2_L": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      1.095,
+      4.11,
+      2.3352
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "Lift2_R": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      1.095,
+      4.11,
+      1.8647
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "LiftCar": {
+     "kind": "lift",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.17,
+      0.15,
+      2.1
+     ],
+     "limit": 3.96,
+     "rest": 0.0
+    },
+    "DoorRoof": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      12.3605,
+      8.07,
+      -2.138
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftCarDoor_L": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      1.1925,
+      0.15,
+      2.3352
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftCarDoor_R": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      1.1925,
+      0.15,
+      1.8647
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Floor 2",
+     "node": "Storey2"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_SchoolWing_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Brick walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Ceilings",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Plinth, steps and stairs",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    }
+   ]
+  },
+  {
    "id": "FM_Barn_01",
    "name": "Barn",
    "type": "building/farm/barn",
