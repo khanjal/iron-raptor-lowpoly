@@ -121,24 +121,29 @@ def rays(points, way):
 
 def look(tree, caps, layer, names, points, counts):
     """Add the holes and the show-through of one posed figure to counts."""
-    normals = counts["normals"]
     for way in VIEWS:
         for start, ahead in rays(points, way):
             at, _n, face, _d = tree.ray_cast(start, ahead)
             if at is None:
                 continue
             counts["rays"] += 1
-            if normals[face].dot(ahead) > .08:
-                if caps and caps.ray_cast(start, ahead, (at - start).length)[0] is not None:
-                    counts["open"] += 1
-                    continue
-                counts["holes"] += 1
-                counts["where"].add(f"hole {names[face]} z={at.z:.2f} x={at.x:.2f} y={at.y:.2f}")
-                continue
-            behind, _n2, under, _d2 = tree.ray_cast(at + ahead * 1e-5, ahead, NEAR)
-            if behind is not None and layer[face] < layer[under] <= kit_pieces.LAYERS["outer"] and normals[under].dot(ahead) < 0:
-                counts["poke"] += 1
-                counts["where"].add(f"poke {names[face]} over {names[under]} z={at.z:.2f} x={at.x:.2f} y={at.y:.2f}")
+            judge(tree, caps, (start, ahead, at, face), (layer, names), counts)
+
+
+def judge(tree, caps, hit, worn, counts):
+    """Whether what one ray hit is a hole, seen from behind, or has a lower layer through it."""
+    (start, ahead, at, face), (layer, names), normals = hit, worn, counts["normals"]
+    if normals[face].dot(ahead) > .08:
+        if caps and caps.ray_cast(start, ahead, (at - start).length)[0] is not None:
+            counts["open"] += 1
+            return
+        counts["holes"] += 1
+        counts["where"].add(f"hole {names[face]} z={at.z:.2f} x={at.x:.2f} y={at.y:.2f}")
+        return
+    behind, _n2, under, _d2 = tree.ray_cast(at + ahead * 1e-5, ahead, NEAR)
+    if behind is not None and layer[face] < layer[under] <= kit_pieces.LAYERS["outer"] and normals[under].dot(ahead) < 0:
+        counts["poke"] += 1
+        counts["where"].add(f"poke {names[face]} over {names[under]} z={at.z:.2f} x={at.x:.2f} y={at.y:.2f}")
 
 
 def check(key):

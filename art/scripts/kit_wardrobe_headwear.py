@@ -45,7 +45,7 @@ def brim_hat(colour="straw", band="wood_dark"):
     return Piece(draw, (), ("headwear",), LAYERS["worn"], hat_line=.226)
 
 
-def shaped(f, head, scale, z, tip=0.0):
+def shaped(head, scale, z, tip=0.0):
     """A ring of the hat's outline at height z above the chin, scaled; tip lifts the front."""
     chin, y0, w = head["chin"], head["y"], head["size"][0]
     sx, sy = scale if isinstance(scale, tuple) else (scale, scale)
@@ -56,10 +56,10 @@ def crowned(f, head, colour, band, brim, rows):
     """A brimmed hat: brim (scale, tip, droop) round the hat line, then a crown of rows (scale, height); the first band of the crown is the hat band."""
     wide, tip, droop = brim
     if wide:
-        disc = [shaped(f, head, 1.01, .228, tip), shaped(f, head, wide, .224 - droop, tip), shaped(f, head, wide, .236 - droop, tip),
-                shaped(f, head, 1.04, .242, tip)]
+        disc = [shaped(head, 1.01, .228, tip), shaped(head, wide, .224 - droop, tip), shaped(head, wide, .236 - droop, tip),
+                shaped(head, 1.04, .242, tip)]
         f.s.loft(disc, colour, HEAD, caps=(False, False))
-    crown = [shaped(f, head, scale, z, tip if z < .26 else 0.0) for scale, z in rows]
+    crown = [shaped(head, scale, z, tip if z < .26 else 0.0) for scale, z in rows]
     f.s.loft(crown, lambda row, _s: band if row == 0 else colour, HEAD, caps=(False, True))
 
 

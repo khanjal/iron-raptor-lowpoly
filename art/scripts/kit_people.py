@@ -65,6 +65,19 @@ def by_the_opening(corners):
     return abs(middle.x) < .17 and middle.y < 0 and .9 < middle.z < 1.55
 
 
+def covered_faces(figure, numbers, tree, coated):
+    """Which of these faces have every part of them under the surface in tree (but, under a coat, not those by its opening)."""
+    out = []
+    for i in numbers:
+        corners = [figure.s.verts[v] for v in figure.s.faces[i]]
+        if coated and by_the_opening(corners):
+            continue
+        # hidden only if every part of it is under: a narrow piece over its middle (a tie) does not cover the rest
+        if all(tree.ray_cast(p, figure.outward(p), .07)[0] is not None for p in spread(corners)):
+            out.append(i)
+    return out
+
+
 def under_cloth(figure, pieces):
     """The faces of a piece that lie wholly under a piece of a higher layer: they would never be seen, and could poke through."""
     s = figure.s
@@ -73,20 +86,12 @@ def under_cloth(figure, pieces):
     layer = [order[s.layers[face[0]]] for face in s.faces]
     hidden = set()
     for low in sorted(set(layer) & set(clothing)):
-        above = {layer[i] for i in range(len(s.faces)) if layer[i] in clothing and layer[i] > low}
-        outer = [face for i, face in enumerate(s.faces) if layer[i] in clothing and layer[i] > low and i not in figure.hidden]
-        if not outer:
-            continue
-        tree = BVHTree.FromPolygons(s.verts, outer)
-        coated = kit_pieces.LAYERS["outer"] in above
-        for i, face in enumerate(s.faces):
-            if layer[i] != low:
-                continue
-            if coated and by_the_opening([s.verts[v] for v in face]):
-                continue
-            # hidden only if every part of it is under: a narrow piece over its middle (a tie) does not cover the rest
-            if all(tree.ray_cast(p, figure.outward(p), .07)[0] is not None for p in spread([s.verts[v] for v in face])):
-                hidden.add(i)
+        over = [i for i in range(len(s.faces)) if layer[i] in clothing and layer[i] > low]
+        outer = [s.faces[i] for i in over if i not in figure.hidden]
+        if outer:
+            coated = kit_pieces.LAYERS["outer"] in {layer[i] for i in over}
+            own = [i for i in range(len(s.faces)) if layer[i] == low]
+            hidden.update(covered_faces(figure, own, BVHTree.FromPolygons(s.verts, outer), coated))
     return hidden
 
 

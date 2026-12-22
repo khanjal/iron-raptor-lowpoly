@@ -261,6 +261,11 @@ def stance_pitch(style, phase):
     return smooth(((0.0, toes * 0.6), (0.2, toes), (0.45, toes), (WALK_DUTY, 50.0)), phase)          # one that goes on its toes lands on them
 
 
+def resting_point(now, low, was, was_low):
+    """The number of the sole's point that stays on the floor between two keys: the lowest at both."""
+    return min(range(len(now)), key=lambda i: max(now[i].z - low, was[i].z - was_low))
+
+
 def foot_path(rig, side, style, stride):
     """[(ankle y from its rest place, ankle height, pitch)] at each key of one leg's cycle. While it is down, whatever part of the sole is on the floor goes
     back with the floor, stride a cycle, so that the foot rolls from the heel to the toes without sliding."""
@@ -276,7 +281,7 @@ def foot_path(rig, side, style, stride):
         low = min(p.z for p in now)
         if before is not None:
             was, was_low = before
-            contact = min(range(len(now)), key=lambda i: max(now[i].z - low, was[i].z - was_low))
+            contact = resting_point(now, low, was, was_low)
             y += stride / keys - (now[contact].y - was[contact].y)
         # a rolling sole dips a hair between two keys, most as the heel comes up: the keys there stand that much higher
         lift = smooth(((-1.0, 0.0013), (0.0, 0.0), (1.0, 0.0017), (20.0, 0.0009), (42.0, 0.0013)), pitch) * style["lift"] / rig.scale.z

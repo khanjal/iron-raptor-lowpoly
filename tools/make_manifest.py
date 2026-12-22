@@ -2,7 +2,7 @@
 
     python tools/make_manifest.py
     python tools/make_manifest.py --catalog-only    # no Blender: refresh names, tags, folded colour variants (paints) in the existing manifest
-    python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json (area names of the paintable parts, "$main" for a single-colour model)
+    python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json (area names of the paintable parts, MAIN_KEY for a single-colour model)
 
 Plain Python, no Blender. Needs the models: run tools/build_site_assets.py in Blender first (see README.md).
 
@@ -149,9 +149,12 @@ def apply_paints(assets, paint_specs, entries, models=None):
         a["tags"] = sorted(set(a["tags"]) | {re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-") for p in a["paints"]})
 
 
+MAIN_KEY = "$main"          # in part_names.json: the name of a model's first part
+
+
 def apply_part_names(assets, entries=None):
     """Name the paintable parts after the area they colour where art/data/part_names.json says so: a part whose swatch has an entry for its model gets that name
-    (the first part, the model's main colour, stays "Main" unless the entry has a "$main" name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
+    (the first part, the model's main colour, stays "Main" unless the entry has a MAIN_KEY name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
     entries = entries or paints_tool.palette_entries()
     names = paints_tool.part_names()
     for a in assets:
@@ -168,8 +171,8 @@ def name_parts(a, mapping, entries):
     """Rename one model's paintable parts after `mapping` (see apply_part_names); ValueError when two parts end up with the same name."""
     for i, p in enumerate(a.get("paintable") or []):
         sw = entries[p["swatch"]][0]
-        if i == 0 and "$main" in mapping:
-            p["part"] = mapping["$main"]
+        if i == 0 and MAIN_KEY in mapping:
+            p["part"] = mapping[MAIN_KEY]
         elif i > 0 and sw in mapping:
             p["part"] = mapping[sw]
     labels = [p["part"] for p in a.get("paintable") or []]
@@ -178,12 +181,12 @@ def name_parts(a, mapping, entries):
 
 
 def _listed_parts(mapping, entries):
-    """The paintable parts of a part_names.json entry with "$parts": those swatches in that order, "$main" naming the first."""
+    """The paintable parts of a part_names.json entry with "$parts": those swatches in that order, MAIN_KEY naming the first."""
     names = [name for name, _ in entries]
     out = []
     for i, swatch in enumerate(mapping["$parts"]):
         index = names.index(swatch)
-        out.append({"part": mapping["$main"] if i == 0 else mapping[swatch], "swatch": index, "hex": entries[index][1]})
+        out.append({"part": mapping[MAIN_KEY] if i == 0 else mapping[swatch], "swatch": index, "hex": entries[index][1]})
     return out
 
 

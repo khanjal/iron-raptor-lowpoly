@@ -212,7 +212,7 @@ class PeopleJoints(unittest.TestCase):
 
     def test_the_eye_bones_are_added_after_the_others(self):
         for name, model in self.models.items():
-            self.assertTrue(set(EYES) <= set(model.model.names), name)
+            self.assertLessEqual(set(EYES), set(model.model.names), name)
             self.assertTrue(all(model.under("Head", eye) for eye in EYES), name)
 
     def test_the_eyes_look_about_and_stay_flush(self):

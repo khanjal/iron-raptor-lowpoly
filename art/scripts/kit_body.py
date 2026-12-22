@@ -103,6 +103,12 @@ def contrasted(region, straight):
     return out
 
 
+def opened(ring, gap, z):
+    """A ring of the torso with the two edges of a front that hangs open: places 12 and 13, in front of its middle point."""
+    gap = min(gap, ring[1].x * .9)
+    y = ring[0].y + (ring[1].y - ring[0].y) * gap / ring[1].x
+    return [*ring, Vector((gap, y, z)), Vector((-gap, y, z))]
+
 class Figure(Body):
     """A base body being dressed: its measurements (base and build), the ring functions pieces are cut from, and the face."""
 
@@ -182,23 +188,24 @@ class Figure(Body):
         rows = []
         for z in zs:
             ring = self.torso_skin(z, ease)
-            if opening:                         # the two edges of the front: places 12 and 13 of the ring, in front of its middle point
-                gap = min(opening(z), ring[1].x * .9)
-                y = ring[0].y + (ring[1].y - ring[0].y) * gap / ring[1].x
-                ring = [*ring, Vector((gap, y, z)), Vector((-gap, y, z))]
+            if opening:
+                ring = opened(ring, opening(z), z)
             rows.append([self.s.vert(p, self.torso_weights(p)) for p in ring])
         around = [(k, (k + 1) % 12) for k in range(12)]
         if opening:
             around = [(12, 1), *around[1:11], (11, 13)]
         for band, (low, high) in enumerate(zip(zs, zs[1:])):
-            if shown and not shown(low, high):
-                continue
-            hole = low >= ARMHOLE[0] - 1e-6 and high <= ARMHOLE[-1] + 1e-6
-            for k, t in around:
-                if not (hole and k in (2, 3, 8, 9)):
-                    a, b = rows[band], rows[band + 1]
-                    self.s.face((a[k], a[t], b[t], b[k]), pick((low + high) / 2))
+            if not shown or shown(low, high):
+                self._torso_band(rows[band:band + 2], (low, high), around, pick((low + high) / 2))
         return zs, rows, group
+
+    def _torso_band(self, rows, heights, around, colour):
+        """The faces between two rings of the torso, leaving the armholes open."""
+        (a, b), (low, high) = rows, heights
+        hole = low >= ARMHOLE[0] - 1e-6 and high <= ARMHOLE[-1] + 1e-6
+        for k, t in around:
+            if not (hole and k in (2, 3, 8, 9)):
+                self.s.face((a[k], a[t], b[t], b[k]), colour)
 
     @staticmethod
     def armhole(body, sgn):
@@ -244,20 +251,24 @@ class Figure(Body):
         under = self.coat_reach()
         cuts = {x for x in ARM_STATIONS if x < end - .012}
         cuts |= {v for lo, hi in self.covered(ARM) for v in (lo + OVERLAP, hi - OVERLAP) if .22 < v < end - .012}
+        ease_at = ease if callable(ease) else lambda _x: ease
         for side, sgn in (("l", 1), ("r", -1)):
             last, was = self.armhole(body, sgn), .15
             self.s.part()
             for x in [*sorted(cuts), end]:
                 out = puff if .17 < x < end - .03 else 0.0
-                at = ease(x) if callable(ease) else ease
-                ids = [self.s.vert(p, self.arm_weight(side, x)) for p in self.arm_ring(body, sgn, x, at + out)]
+                ids = self._arm_verts(body, side, sgn, x, ease_at(x) + out)
                 if x > under and (not shown or shown(was, x)):
                     self.band(last, ids, sgn, pick((was + x) / 2))
                 last, was = ids, x
             if edge:
-                inner = self.arm_ring(body, sgn, end - .02, -.006)       # right in to the wrist, so there is no looking up the sleeve
-                ids = [self.s.vert(p, self.arm_weight(side, end - .02)) for p in inner]
+                ids = self._arm_verts(body, side, sgn, end - .02, -.006)       # right in to the wrist, so there is no looking up the sleeve
                 self.band(last, ids, sgn, pick(end - .01))
+
+    def _arm_verts(self, body, side, sgn, x, ease):
+        """New vertices for the ring of the arm at x."""
+        weights = self.arm_weight(side, x)
+        return [self.s.vert(p, weights) for p in self.arm_ring(body, sgn, x, ease)]
 
     def coat_reach(self):
         """How far along the arm the sleeve being drawn lies inside a coat's sleeve, where it is left out altogether (its facets cannot show)."""

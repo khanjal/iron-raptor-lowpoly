@@ -217,6 +217,46 @@ def chain_weights(digit, side, sgn):
     return [{f"hand_{side}": .5, bones[0]: .5}, {bones[0]: .5, bones[1]: .5}, {bones[1]: .5, bones[2]: .5}]
 
 
+def sleeve_of_rings(body, ids, colour, claw, tipped=False):
+    """The faces along rings of five and over both ends; claw colours the last end and, with tipped, the last stretch."""
+    for number, (low, high) in enumerate(zip(ids, ids[1:])):
+        for k in range(5):
+            body.s.face((low[k], low[(k + 1) % 5], high[(k + 1) % 5], high[k]), claw if claw and tipped and number == len(ids) - 2 else colour)
+    body.s.face(ids[-1][::-1], claw or colour)
+    body.s.face(ids[0], colour)
+
+
+def long_finger(body, digit, side, sgn, colours, finger, mid):
+    """One long finger: (y, length, half thickness), splayed from the palm's middle mid."""
+    colour, claw = colours
+    y, length, r = finger
+    points, bones = kit_hands.joints(digit, sgn)
+    splay, tip = (y - mid) * .55, .790 + length
+    knuckle, second, third = (abs(p.x) for p in points[:3])
+    swollen = max(third + .012, tip - length * .16)
+    stations = [(.790, r, f"hand_{side}"), *zip((knuckle, second, third), (r * .84, r * .70, r * .66), chain_weights(digit, side, sgn)),
+                (swollen, r * 1.05 if claw is None else r * .8, {bones[2]: 1.0}), (max(tip, swollen + .014), r * .35, {bones[2]: 1.0})]
+    body.s.part()
+    ids = []
+    for x, radius, weight in stations:
+        f = (x - .790) / (tip - .790)
+        centre = (sgn * x, y + splay * min(1.0, f), 1.441 - .034 * max(0.0, f - .5) ** 2 * 4)
+        ids.append([body.s.vert(q, weight) for q in ellipse(centre, radius, radius, 5, Y, Z)])
+    sleeve_of_rings(body, ids, colour, claw, tipped=True)
+
+
+def long_thumb(body, sgn, colours, thick):
+    colour, claw = colours
+    points, bones = kit_hands.joints("thumb", sgn)
+    path = [Vector((sgn * .750, .050, 1.436)), *points[1:]]
+    weights = [{bones[0]: 1.0}, {bones[0]: .5, bones[1]: .5}, {bones[1]: .5, bones[2]: .5}, {bones[2]: 1.0}]
+    body.s.part()
+    ids = []
+    for point, weight, size in zip(path, weights, (1.1, .85, .75, .3)):
+        ids.append([body.s.vert(q, weight) for q in ellipse(point, thick * size, thick * size, 5, Y, Z)])
+    sleeve_of_rings(body, ids, colour, claw)
+
+
 def long_fingers(body, side, sgn, colour, fingers, claw=None):
     """A narrow palm, three long separate fingers with swollen tips (or claws) and a thumb, each with a ring at the skeleton's own finger joints so that
     kit_hands.POSES (point, open, fist...) move them; index, middle and ring carry the three. fingers: (y, length, half thickness)."""
@@ -225,36 +265,9 @@ def long_fingers(body, side, sgn, colour, fingers, claw=None):
     thick = fingers[0][2]
     rings = [ellipse((sgn * x, y, 1.441), ry, rz, 6, Y, Z, turn=0) for x, y, ry, rz in ((.728, .065, thick * 1.8, thick * 1.6), (.800, mid, .052, thick * 1.15))]
     body.s.loft(rings, colour, bone)
-    for digit, (y, length, r) in zip(kit_hands.FINGERS, fingers):
-        points, bones = kit_hands.joints(digit, sgn)
-        splay, tip = (y - mid) * .55, .790 + length
-        knuckle, second, third = (abs(p.x) for p in points[:3])
-        swollen = max(third + .012, tip - length * .16)
-        stations = [(.790, r, bone), *zip((knuckle, second, third), (r * .84, r * .70, r * .66), chain_weights(digit, side, sgn)),
-                    (swollen, r * 1.05 if claw is None else r * .8, {bones[2]: 1.0}), (max(tip, swollen + .014), r * .35, {bones[2]: 1.0})]
-        body.s.part()
-        ids = []
-        for x, radius, weight in stations:
-            f = (x - .790) / (tip - .790)
-            centre = (sgn * x, y + splay * min(1.0, f), 1.441 - .034 * max(0.0, f - .5) ** 2 * 4)
-            ids.append([body.s.vert(q, weight) for q in ellipse(centre, radius, radius, 5, Y, Z)])
-        for number, (low, high) in enumerate(zip(ids, ids[1:])):
-            for k in range(5):
-                body.s.face((low[k], low[(k + 1) % 5], high[(k + 1) % 5], high[k]), claw if claw and number == len(ids) - 2 else colour)
-        body.s.face(ids[-1][::-1], claw or colour)
-        body.s.face(ids[0], colour)
-    points, bones = kit_hands.joints("thumb", sgn)
-    path = [Vector((sgn * .750, .050, 1.436)), *points[1:]]
-    weights = [{bones[0]: 1.0}, {bones[0]: .5, bones[1]: .5}, {bones[1]: .5, bones[2]: .5}, {bones[2]: 1.0}]
-    body.s.part()
-    ids = []
-    for point, weight, size in zip(path, weights, (1.1, .85, .75, .3)):
-        ids.append([body.s.vert(q, weight) for q in ellipse(point, thick * size, thick * size, 5, Y, Z)])
-    for low, high in zip(ids, ids[1:]):
-        for k in range(5):
-            body.s.face((low[k], low[(k + 1) % 5], high[(k + 1) % 5], high[k]), colour)
-    body.s.face(ids[-1][::-1], claw or colour)
-    body.s.face(ids[0], colour)
+    for digit, finger in zip(kit_hands.FINGERS, fingers):
+        long_finger(body, digit, side, sgn, (colour, claw), finger, mid)
+    long_thumb(body, sgn, (colour, claw), thick)
     kit_hands.web(body.s, side, sgn, colour, (.750, .055, 1.441), (thick * 1.3, thick * .9))
 
 

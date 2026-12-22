@@ -1,6 +1,7 @@
 """Hair and beards. A haircut is its own surface round the skull: a hairline (how high the hair starts, round the head), a thickness that gives it volume
 and direction, and whatever hangs or is tied behind. Under a hat only what shows below the hat's line is made. Beards are grown from the head's faces."""
 
+import functools
 import math
 
 from mathutils import Vector
@@ -64,30 +65,39 @@ def cut(f, head, colour, style):
     columns, edges = [], []
     for a in angles:
         heights = [min(lines[a], limit)] + [min(max(z, lines[a]), limit) for z in (*style.get("levels", LEVELS[1:]), TOP)]
-        ids, made = [], {}
-        for z in heights:
-            key = round(z, 4)
-            if key not in made:
-                point, way = radius(a, z)
-                thick = style["thick"](a, z)
-                thick = min(thick, HAT_ROOM) if under else thick
-                lift = max(0.0, (z - .17) / .10)                  # near the crown the volume stands up, not only out
-                made[key] = f.s.vert(point + way * thick + Vector((0.0, 0.0, thick * lift)), HEAD)
-            ids.append(made[key])
-        columns.append(ids)
+        columns.append(column(f, functools.partial(radius, a), heights, functools.partial(style["thick"], a), under))
         point, way = radius(a, heights[0])
         edges.append(f.s.vert(point - way * .003, HEAD))
     closed = "arc" not in style
-    pairs = list(range(len(angles) - (0 if closed else 1)))
     apex = None if under or not closed else f.s.vert((0.0, head["y"] + .006, chin + CROWN + style["thick"](0, TOP) * .8), HEAD)
-    for k in pairs:
-        j = (k + 1) % len(angles)
+    join(f, (columns, edges, apex), closed, colour)
+    bare_under(f, head, lines, limit)
+
+
+def column(f, radius, heights, thick_at, under):
+    """The vertices up one angle of a haircut, one for each height (heights that ran together share one)."""
+    ids, made = [], {}
+    for z in heights:
+        key = round(z, 4)
+        if key not in made:
+            point, way = radius(z)
+            thick = min(thick_at(z), HAT_ROOM) if under else thick_at(z)
+            lift = max(0.0, (z - .17) / .10)                  # near the crown the volume stands up, not only out
+            made[key] = f.s.vert(point + way * thick + Vector((0.0, 0.0, thick * lift)), HEAD)
+        ids.append(made[key])
+    return ids
+
+
+def join(f, hair, closed, colour):
+    """The faces of a haircut: between each column and the next, its edge turned in, and the fan at the crown."""
+    columns, edges, apex = hair
+    for k in range(len(columns) - (0 if closed else 1)):
+        j = (k + 1) % len(columns)
         for i in range(len(columns[k]) - 1):
             patch(f, (columns[k][i], columns[j][i], columns[j][i + 1], columns[k][i + 1]), colour)
         patch(f, (edges[k], edges[j], columns[j][0], columns[k][0]), colour)
         if apex is not None:
             patch(f, (columns[k][-1], columns[j][-1], apex), colour)
-    bare_under(f, head, lines, limit)
 
 
 def patch(f, corners, colour):

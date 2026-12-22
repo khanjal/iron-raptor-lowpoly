@@ -169,19 +169,26 @@ class Skin:
             for at in range(len(faces)):
                 if numbers[at] not in span or (where and not where(sum((self.verts[i] for i in faces[at]), Vector()) / len(faces[at]))):
                     continue
-                ring = faces[at]
-                pieces = [[ring[0], ring[k], ring[k + 1]] for k in range(1, len(ring) - 1)]      # flat, so that a cut cannot bend them
-                cut = [self._inside(piece, outline, axes, made) for piece in pieces]
-                if not any(inner for inner, _outer in cut):
+                new = self._cut_face(faces[at], (outline, axes, made), colour, colours[at])
+                if not new:
                     continue
-                shade, number, new = colours[at], numbers[at], []
-                for piece, (inner, outer) in zip(pieces, cut):
-                    new += [(inner, colour), *((part, shade) for part in outer)] if inner else [(piece, shade)]
                 (faces[at], colours[at]), rest = new[0], new[1:]
                 for ring, paint in rest:
                     faces.append(ring)
                     colours.append(paint)
-                    numbers.append(number)
+                    numbers.append(numbers[at])
+
+    def _cut_face(self, ring, inlay, colour, shade):
+        """[(corners, swatch)] that one face is cut into by the inlay (outline, axes, made); empty when the inlay misses it."""
+        outline, axes, made = inlay
+        pieces = [[ring[0], ring[k], ring[k + 1]] for k in range(1, len(ring) - 1)]      # flat, so that a cut cannot bend them
+        cut = [self._inside(piece, outline, axes, made) for piece in pieces]
+        if not any(inner for inner, _outer in cut):
+            return []
+        new = []
+        for piece, (inner, outer) in zip(pieces, cut):
+            new += [(inner, colour), *((part, shade) for part in outer)] if inner else [(piece, shade)]
+        return new
 
     def shell(self, first, chosen, colour, thick, weights):
         """A layer over some faces already made (hair): those for which chosen(centre, face number) is true, counting from face `first`, pushed out along
