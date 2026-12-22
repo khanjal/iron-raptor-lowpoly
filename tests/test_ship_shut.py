@@ -193,7 +193,7 @@ class ShipsShut(unittest.TestCase):
     def test_the_saucers_lift_and_ramp_move_only_with_the_pod_down(self):
         parts = json.loads((MODELS / "SH_GreySaucer_01.interactions.json").read_text(encoding="utf-8"))["parts"]
         for role in ("LiftDisc", "ShipRamp"):
-            self.assertEqual(["ShipPod"], parts[role].get("under"), role)
+            self.assertEqual(parts[role].get("under"), ["ShipPod"], role)
 
     def test_a_hole_in_a_box_is_caught(self):
         def wall(a, b, c, d):
