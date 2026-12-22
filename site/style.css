@@ -154,7 +154,7 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: .85rem
 
 /* viewer */
 .viewer { position: sticky; top: 3.7rem; max-height: calc(100vh - 3.7rem); overflow: auto; border-left: 1px solid var(--line); background: var(--panel); }
-.viewer[hidden] { display: none; }
+.viewer[hidden], .viewer.max[hidden] { display: none; }   /* .max sets a display of its own further down: without its own rule a closed viewer stayed on screen */
 .stage {
   position: relative;
   aspect-ratio: 4 / 3; width: 100%;
