@@ -165,6 +165,25 @@ class Damage(unittest.TestCase):
         self.assertTrue(any("manifest.json" in p for p in check_site.check(self.tmp)))
 
 
+class Covers(unittest.TestCase):
+    """Parts that lie over others (`under`)."""
+
+    @staticmethod
+    def errors(**under):
+        part = {"kind": "hinge", "axis": [0, 1, 0], "pivot": [0, 0, 0], "limit": 90, "rest": 0}
+        found = []
+        check_site.check_parts({"parts": {role: dict(part, under=over) for role, over in under.items()}}, found.append)
+        return found
+
+    def test_two_doors_with_a_lip_are_fine(self):
+        self.assertEqual(self.errors(Left=["Right"], Right=[]), [])
+
+    def test_a_ring_a_chain_and_a_stranger_are_refused(self):
+        self.assertEqual(len(self.errors(Left=["Right"], Right=["Left"])), 2)
+        self.assertEqual(len(self.errors(A=["B"], B=["C"], C=[])), 1)
+        self.assertEqual(len(self.errors(A=["A"], B=["Gone"])), 2)
+
+
 class Options(unittest.TestCase):
     """The buck's antler sets: a group of separate meshes shown one at a time (manifest `options`)."""
 

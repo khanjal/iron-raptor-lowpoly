@@ -102,6 +102,8 @@ REALISTIC = {
     "sci-fi": ["Grey", "White", "Blue", "Black", "Green", "Purple"],
     "nature": ["Green", "Brown", "Grey", "Yellow"],
     "equipment": ["Grey", "Black", "Red", "Yellow", "Blue"],
+    "containers": ["Blue", "Black", "Red", "Green", "Grey", "White", "Brown", "Orange", "Yellow"],
+    "street": ["Yellow", "Orange", "Red", "Black", "Green", "Grey", "White"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
 MAX_PEOPLE_PARTS = 8   # a person (a GP_* model, its parts listed in part_names.json): skin, hair, beard, shoes and each garment
