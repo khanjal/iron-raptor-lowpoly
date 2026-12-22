@@ -2,9 +2,10 @@
 
     python tools/run_tests.py             all of tests/test_*.py
     python tools/run_tests.py --jobs 4    at most four at a time (default: one per processor core)
+    python tools/run_tests.py --timeout 240    seconds one module may take (default 600)
 
 The same tests as `python -m unittest discover -s tests -t .`, which runs them one after another: with several hundred models that takes minutes.
-Exit code 1 if a module fails, cannot be imported, or runs no test at all, or if there is no module.
+Exit code 1 if a module fails, cannot be imported, takes too long or runs no test at all, or if there is no module.
 """
 import argparse
 import os
@@ -31,24 +32,35 @@ def counts(output):
     return int(ran.group(1)) if ran else 0, int(skipped.group(1)) if skipped else 0
 
 
-def run_module(name, root=ROOT):
+def run_module(name, timeout, root=ROOT):
     """Run one module; returns (name, passed, tests run, tests skipped, output)."""
-    done = subprocess.run([sys.executable, "-m", "unittest", "-v", "tests." + name], cwd=root, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, encoding="utf-8", errors="replace", check=False)
-    ran, skipped = counts(done.stdout)
-    return name, done.returncode == 0 and ran > 0, ran, skipped, done.stdout
+    try:
+        done = subprocess.run([sys.executable, "-m", "unittest", "-v", "tests." + name], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired as late:
+        return name, False, 0, 0, (late.stdout or b"").decode("utf-8", "replace") + f"\nstopped after {timeout} seconds"
+    output = done.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+    ran, skipped = counts(output)
+    return name, done.returncode == 0 and ran > 0, ran, skipped, output
 
 
-def run_all(jobs, root=ROOT):
+def skip_lines(output):
+    """The lines of unittest's -v output that say which test was skipped and why."""
+    return [line for line in output.splitlines() if " ... skipped " in line]
+
+
+def run_all(jobs, timeout=600, root=ROOT):
     """Run every module; returns the exit code."""
     names = modules(os.path.join(root, "tests"))
     failed, total, skips = [], 0, 0
     with ThreadPoolExecutor(jobs) as pool:
-        for future in as_completed([pool.submit(run_module, name, root) for name in names]):
+        for future in as_completed([pool.submit(run_module, name, timeout, root) for name in names]):
             name, passed, ran, skipped, output = future.result()
             total += ran
             skips += skipped
             print(f"{'ok    ' if passed else 'FAILED'} {name}: {ran} tests, {skipped} skipped", flush=True)
+            for line in skip_lines(output):
+                print("       " + line, flush=True)
             if not passed:
                 failed.append(name)
                 print(output, flush=True)
@@ -61,7 +73,10 @@ def run_all(jobs, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description="Run every unit test module, several at a time.")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
-    sys.exit(run_all(max(1, parser.parse_args().jobs)))
+    parser.add_argument("--timeout", type=int, default=600)
+    options = parser.parse_args()
+    sys.stdout.reconfigure(errors="replace")
+    sys.exit(run_all(max(1, options.jobs), options.timeout))
 
 
 if __name__ == "__main__":

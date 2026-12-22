@@ -9,12 +9,13 @@ from tools import run_tests
 
 HEAD = "import unittest\n\n\nclass T(unittest.TestCase):\n"
 PASSES = HEAD + "    def test_a(self):\n        self.assertTrue(True)\n"
-FAILS = HEAD + "    def test_a(self):\n        self.fail('on purpose')\n"
+FAILS = HEAD + "    def test_a(self):\n        self.fail('on purpose \u00d7 \u2014')\n"
+HANGS = "import time\n" + HEAD + "    def test_a(self):\n        time.sleep(60)\n"
 SKIPS = PASSES + "\n    @unittest.skip('no tool')\n    def test_b(self):\n        pass\n"
 
 
 class RunTests(unittest.TestCase):
-    def run_with(self, files):
+    def run_with(self, files, timeout=60):
         with tempfile.TemporaryDirectory() as root:
             os.mkdir(os.path.join(root, "tests"))
             for name, text in {"__init__.py": "", **files}.items():
@@ -22,18 +23,19 @@ class RunTests(unittest.TestCase):
                     handle.write(text)
             printed = io.StringIO()
             with contextlib.redirect_stdout(printed):
-                code = run_tests.run_all(2, root)
+                code = run_tests.run_all(2, timeout, root)
             return code, printed.getvalue()
 
     def test_all_pass_and_skips_are_counted(self):
         code, printed = self.run_with({"test_one.py": PASSES, "test_two.py": SKIPS})
         self.assertEqual(code, 0, printed)
         self.assertIn("2 of 2 modules ok, 3 tests, 1 skipped", printed)
+        self.assertIn("no tool", printed)
 
     def test_one_failure_fails_the_run_and_is_shown(self):
         code, printed = self.run_with({"test_one.py": PASSES, "test_two.py": FAILS})
         self.assertEqual(code, 1)
-        self.assertIn("on purpose", printed)
+        self.assertIn("on purpose \u00d7 \u2014", printed)
         self.assertIn("Failed: test_two", printed)
 
     def test_a_broken_import_fails(self):
@@ -41,6 +43,11 @@ class RunTests(unittest.TestCase):
 
     def test_a_module_without_tests_fails(self):
         self.assertEqual(self.run_with({"test_one.py": "x = 1\n"})[0], 1)
+
+    def test_a_module_that_hangs_is_stopped_and_fails(self):
+        code, printed = self.run_with({"test_one.py": HANGS}, timeout=2)
+        self.assertEqual(code, 1)
+        self.assertIn("stopped after 2 seconds", printed)
 
     def test_no_modules_fails(self):
         self.assertEqual(self.run_with({})[0], 1)
