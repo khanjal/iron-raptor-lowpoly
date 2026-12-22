@@ -60873,6 +60873,303 @@
     }
    }
   },
+  "SF_HelmClean_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
+  "SF_HelmGrown_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
+  "SF_HelmSalvage_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
   "SF_TrophyCarouselClean_01": {
    "parts": {
     "Ring1": {

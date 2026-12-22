@@ -1,4 +1,4 @@
-"""The alien ship's inside pieces (art/scripts/ship_trophies.py, ship_case.py): how they are built, how the browser describes them and their paints.
+"""The alien ship's inside pieces (art/scripts/ship_trophies.py, ship_case.py, ship_helm.py): how they are built, how the browser describes them and their paints.
 
 Plain data like catalog.py, which merges BUILD_SHIP, ASSETS_SHIP and PAINTS_SHIP at its end.
 """
@@ -28,6 +28,13 @@ _CAROUSELS = {f"SF_TrophyCarousel{style}_01": {"name": f"{style} trophy carousel
 ASSETS_SHIP.update(_CASES)
 ASSETS_SHIP.update(_CAROUSELS)
 BUILD_SHIP["ship_case"] = {"script": "ship_case.py", "ids": [*_CASES, *_CAROUSELS]}
+
+_HELMS = {f"SF_Helm{style}_01": {"name": f"{style} helm console", "type": "sci-fi/console/helm",
+                                "tags": f"sci-fi alien ship interior helm console cockpit controls levers screens new {style.lower()}",
+                                "group": "sf-helm"}
+          for style in ("Clean", "Grown", "Salvage")}
+ASSETS_SHIP.update(_HELMS)
+BUILD_SHIP["ship_helm"] = {"script": "ship_helm.py", "ids": list(_HELMS)}
 
 # the rank is the `gold` swatch and nothing else on a trophy uses it (swatch names, not colours)
 _RANKS = {"base": "Gold", "parts": {"Rank metal": "gold"},

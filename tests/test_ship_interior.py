@@ -1,4 +1,4 @@
-"""The alien ship's trophies and trophy cases, read from their GLBs and interactions.json. Standard library only."""
+"""The alien ship's trophies, trophy cases and helm consoles, read from their GLBs and interactions.json. Standard library only."""
 import json
 import math
 import sys
@@ -11,6 +11,7 @@ import paints  # noqa: E402
 
 MODELS = ROOT / "site" / "models"
 CASES = sorted(p.stem for p in MODELS.glob("SF_TrophyCa*.glb"))
+HELMS = sorted(p.stem for p in MODELS.glob("SF_Helm*.glb"))
 TROPHIES = sorted(p.stem for p in MODELS.glob("SF_Trophy*.glb") if p.stem not in CASES)
 
 
@@ -71,6 +72,18 @@ class Cases(unittest.TestCase):
                 spans = [data["hidden"][f"{ring}_{n}"] for n in range(1, 7)]
                 fewest = min(sum((turn - a) % 360 <= (b - a) % 360 for a, b in spans) for turn in range(360))
                 self.assertGreaterEqual(fewest, 2, f"{model} ring {ring}")
+
+
+class Helms(unittest.TestCase):
+    def test_every_style_has_the_same_controls_screens_and_use_point(self):
+        self.assertEqual(len(HELMS), 3)
+        for model in HELMS:
+            data = entry(model)
+            self.assertEqual(set(data["parts"]), {f"Control_{n}" for n in ("Heading", "Height", "Power", "Scanner", "Gear", "Beam")}, model)
+            self.assertEqual(set(data["surfaces"]), {"Screen_Heading", "Screen_Ship", "Screen_Scan", "Lamp_Strip"}, model)
+            self.assertEqual(data["slots"]["Use"]["position"], [0.0, -0.62, 0.0], model)
+            nodes = {where[0] for where, _, _, _ in paints.read_vertices(MODELS / f"{model}.glb")}
+            self.assertLessEqual(set(data["surfaces"]) | set(data["parts"]), nodes, model)
 
 
 if __name__ == "__main__":

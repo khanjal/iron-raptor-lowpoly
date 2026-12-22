@@ -2597,5 +2597,8 @@
  "SF_TrophyCaseRoyal_03": {"$main": "Niche walls", "alien_dark": "Shell", "alien_gold": "Trim"},
  "SF_TrophyCaseSalvage_01": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches"},
  "SF_TrophyCaseSalvage_02": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "office_dark": "Side panels"},
- "SF_TrophyCaseSalvage_03": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "office_dark": "Side panels"}
+ "SF_TrophyCaseSalvage_03": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "office_dark": "Side panels"},
+ "SF_HelmClean_01": {"$main": "Body", "alien_dark": "Deck", "screen": "Screens", "alien_gold": "Trim"},
+ "SF_HelmGrown_01": {"$main": "Shell", "shadow": "Deck", "horn_cream": "Bone legs", "screen": "Screens"},
+ "SF_HelmSalvage_01": {"$main": "Frame", "tractor_green": "Pedestal and panel", "metal_galv": "Legs and panel", "black": "Wells and feet", "rust_dark": "Screen frames"}
 }

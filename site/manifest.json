@@ -149552,6 +149552,512 @@
    ]
   },
   {
+   "id": "SF_HelmClean_01",
+   "name": "Clean helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "clean",
+    "cockpit",
+    "console",
+    "controls",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1808,
+   "size": [
+    1.6,
+    1.08,
+    0.803
+   ],
+   "glb": "models/SF_HelmClean_01.glb",
+   "thumb": "thumbs/SF_HelmClean_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmGrown_01",
+    "SF_HelmSalvage_01"
+   ],
+   "interactions": "models/SF_HelmClean_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Deck",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Screens",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_HelmGrown_01",
+   "name": "Grown helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "cockpit",
+    "console",
+    "controls",
+    "grown",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2588,
+   "size": [
+    1.57,
+    1.078,
+    0.799
+   ],
+   "glb": "models/SF_HelmGrown_01.glb",
+   "thumb": "thumbs/SF_HelmGrown_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmClean_01",
+    "SF_HelmSalvage_01"
+   ],
+   "interactions": "models/SF_HelmGrown_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Deck",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Bone legs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Screens",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    }
+   ]
+  },
+  {
+   "id": "SF_HelmSalvage_01",
+   "name": "Salvage helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "cockpit",
+    "console",
+    "controls",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "salvage",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2232,
+   "size": [
+    1.6,
+    1.079,
+    0.794
+   ],
+   "glb": "models/SF_HelmSalvage_01.glb",
+   "thumb": "thumbs/SF_HelmSalvage_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmClean_01",
+    "SF_HelmGrown_01"
+   ],
+   "interactions": "models/SF_HelmSalvage_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Pedestal and panel",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Legs and panel",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Wells and feet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Screen frames",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
    "id": "SH_CableTangle_01",
    "name": "Cable tangle",
    "type": "sci-fi/debris/cable-tangle",
