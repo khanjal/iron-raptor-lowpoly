@@ -52,11 +52,10 @@ class LowerStoreys(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.building = subset(big.loaded(NAME), LOW)
-        still = walk.Grid(cls.building.body)
+        cls.still = still = walk.Grid(cls.building.body).plus([])
         body = len(cls.building.body)
         cls.open = still.plus(cls.building.triangles(lambda role: not revolving(role))[body:])
         cls.shut = still.plus(cls.building.triangles(lambda role: False)[body:])
-        cls.inner = still.plus(cls.building.triangles(lambda role: not role.startswith("MainDoor") and not revolving(role))[body:])
 
     def outside(self, grid):
         return 0.0, grid.y0 + 0.5, 0.0
@@ -65,18 +64,14 @@ class LowerStoreys(unittest.TestCase):
         found = self.open.flood(self.outside(self.open))
         rooms = self.building.rooms()
         self.assertGreater(len(rooms), 40)
-        self.assertEqual([], [n for n, at in rooms.items() if not self.open.reaches(found, at)])
+        self.assertEqual([], [n for n, at in rooms.items() if not self.open.reaches(found, at, level=walk.ON_FLOOR)])
 
     def test_no_room_is_reached_with_the_doors_shut_so_the_drum_is_no_way_in(self):
         found = self.shut.flood(self.outside(self.shut))
         self.assertEqual([], [n for n, at in self.building.rooms().items() if self.shut.reaches(found, at)])
 
-    def test_the_back_exits_lead_out(self):
-        found = self.inner.flood(self.building.slots["Room_BackCorridor"]["position"] if "Room_BackCorridor" in self.building.slots else
-                                 (0.0, 25.5 - CY, GROUND))
-        for x in (-1.2 - CX, 34.2 - CX):
-            self.assertTrue(self.inner.reaches(found, (x, 25.5 - CY, 0.0), near=1.5) or self.inner.reaches(found, (x, 25.5 - CY, GROUND), near=1.5),
-                            f"no way out at {x}")
+    def test_each_back_exit_leads_out_on_its_own(self):
+        self.assertEqual([], big.dead_exits(self.building, self.still))
 
 
 class UpperStoreys(unittest.TestCase):
@@ -92,7 +87,7 @@ class UpperStoreys(unittest.TestCase):
             if expected:
                 self.assertIn("Room_Terrace", rooms)
                 self.assertIn("Room_Roof", rooms)
-                self.assertEqual([], [n for n, at in rooms.items() if not grid.reaches(found, at)])
+                self.assertEqual([], [n for n, at in rooms.items() if not grid.reaches(found, at, level=walk.ON_FLOOR)])
             else:
                 shut_off = [n for n in ("Room_Terrace", "Room_Roof", "Room_Kitchen", "Room_PrivateDiningA", "Room_MachineW24")
                             if n in rooms and grid.reaches(found, rooms[n])]

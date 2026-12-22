@@ -1,0 +1,100 @@
+"""site/viewer.js run in Node on a made-up model: what lights up with a part, the lift car above a cut, and repainting a model of many materials."""
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+NODE = shutil.which("node")
+
+# `three` is an import map in the page; here it is resolved by hand. document.createElement gives a canvas that only remembers it was made.
+SCRIPT = r"""
+import assert from 'node:assert/strict';
+import { register } from 'node:module';
+const site = process.argv[2];
+register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, next) {
+  if (s === 'three') return { url: ${JSON.stringify(site + 'vendor/three/build/three.module.js')}, shortCircuit: true };
+  if (s.startsWith('three/addons/')) return { url: ${JSON.stringify(site + 'vendor/three/examples/jsm/')} + s.slice(13), shortCircuit: true };
+  return next(s, c);
+}`));
+const context = { drawImage() {}, fillRect() {}, putImageData() {},
+  getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }), createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) };
+globalThis.document = { createElement: () => ({ getContext: () => context }) };
+const THREE = await import('three');
+const { Viewer } = await import(site + 'viewer.js');
+
+const viewer = () => Object.assign(Object.create(Viewer.prototype), { parts: {}, storeys: [], glow: [{ index: 0 }], cut: Infinity, canvas: { style: {} }, onHover() {} });
+const mesh = (name, material = new THREE.MeshStandardMaterial()) => Object.assign(new THREE.Mesh(new THREE.BufferGeometry(), material), { name });
+const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = name; g.position.y = y; if (children.length) g.add(...children); return g; };
+
+// hovering: what rides on a hinged or sliding part lights with it, the doors that ride on a lift car do not
+{
+  const prong = mesh('Prong'), claw = group('Claw', 0, mesh('Arm'), prong), carDoor = mesh('CarDoor'), car = group('Car', 0, mesh('Shell'), carDoor);
+  const v = viewer();
+  v._parts(group('root', 0, claw, car), { parts: { Claw: { kind: 'slide', axis: [0, 1, 0], limit: 1 }, Prong: { kind: 'hinge', axis: [0, 0, 1], limit: 30 },
+    Car: { kind: 'lift', axis: [0, 1, 0], limit: 4 }, CarDoor: { kind: 'slide', axis: [1, 0, 0], limit: 1 } } });
+  assert.deepEqual(v.parts.Claw.meshes.map((m) => m.name), ['Arm', 'Prong'], 'the claw and its prongs');
+  assert.deepEqual(v.parts.Car.meshes.map((m) => m.name), ['Shell'], 'a car without its doors');
+}
+
+// a lift car sent up is not left hanging over a cut building, and is back with the whole building
+{
+  const car = group('Car', 0, mesh('Shell')), door = group('Door2', 4, mesh('Leaf'));
+  const floors = [group('Storey1', 0, car), group('Storey2', 0, door), group('Roof', 0)];
+  const v = viewer();
+  v.storeys = floors;
+  v._parts(group('root', 0, ...floors), { parts: { Car: { kind: 'lift', axis: [0, 1, 0], limit: 4 }, Door2: { kind: 'hinge', axis: [0, 1, 0], limit: 90 } } });
+  const send = (s) => { v.parts.Car.s = s; v._applyPart(v.parts.Car); };
+  send(1);
+  v.setStorey(0);
+  assert.equal(car.visible, false, 'raised car over the cut');
+  send(0);
+  assert.equal(car.visible, true, 'the same car at the first floor');
+  send(1);
+  assert.equal(car.visible, false, 'sent up while cut');
+  v.setStorey(1);
+  assert.equal(car.visible, true, 'its storey is shown');
+  v.setStorey(0);
+  v.setStorey(null);
+  assert.equal(car.visible, true, 'the whole building again');
+}
+
+// repainting: one painted palette and glow map for each base map, the last call's disposed once
+{
+  const bases = [0, 1].map(() => new THREE.Texture({ width: 16, height: 16 }));
+  const glows = bases.map(() => new THREE.Texture({ width: 16, height: 16 }));
+  const meshes = [0, 1, 2, 3, 4, 5].map((i) => mesh('m' + i, new THREE.MeshStandardMaterial({ map: bases[i % 2], emissiveMap: glows[i % 2] })));
+  const v = viewer();
+  v.root = group('root', 0, ...meshes);
+  const disposed = new Map();
+  const count = () => { for (const t of new Set(meshes.flatMap((m) => [m.material.map, m.material.emissiveMap]))) {
+    if (!disposed.has(t)) { disposed.set(t, 0); t.addEventListener('dispose', () => disposed.set(t, disposed.get(t) + 1)); } } };
+  v.setPaint({ 1: '#ff0000' });
+  count();
+  const first = [...disposed.keys()];
+  assert.equal(first.length, 4, 'two palettes and two glow maps for six materials');
+  assert.ok(!first.some((t) => bases.includes(t) || glows.includes(t)));
+  v.setPaint({ 1: '#00ff00' });
+  count();
+  assert.deepEqual(first.map((t) => disposed.get(t)), [1, 1, 1, 1]);
+  assert.equal(disposed.size, 8);
+  v.setPaint({});
+  assert.deepEqual([...disposed.values()], [1, 1, 1, 1, 1, 1, 1, 1]);
+  meshes.forEach((m, i) => { assert.equal(m.material.map, bases[i % 2]); assert.equal(m.material.emissiveMap, glows[i % 2]); });
+}
+"""
+
+
+@unittest.skipUnless(NODE, "Node is not installed")
+class ViewerParts(unittest.TestCase):
+    def test_hover_cut_and_paint(self):
+        with tempfile.TemporaryDirectory() as folder:
+            script = Path(folder) / "viewer_parts.mjs"
+            script.write_text(SCRIPT, encoding="utf-8")
+            done = subprocess.run([NODE, str(script), SITE.as_uri() + "/"], capture_output=True, text=True, timeout=60, check=False)
+        self.assertEqual(0, done.returncode, done.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

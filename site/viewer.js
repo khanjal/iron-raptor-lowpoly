@@ -107,7 +107,7 @@ export function paintedTexture(base, swap) {
   return t;
 }
 
-// The meshes that are a part's own: those under its node, without the parts that ride on it (a lift car's doors).
+// The meshes under a part's node without the parts that ride on it: a lift car's own, which must not light its doors.
 function partMeshes(node, defs) {
   if (node.isMesh) return [node, ...node.children.filter((c) => !(c.name in defs)).flatMap((c) => partMeshes(c, defs))];
   return node.children.filter((c) => !(c.name in defs)).flatMap((c) => partMeshes(c, defs));
@@ -213,22 +213,25 @@ export class Viewer {
     this.parts = {};
     this.options = {};
     this.storeys = [];
+    this.cut = Infinity;
     this.lights = [];
     this.hover = null;
     if (this.shadow) { this.scene.remove(this.shadow); this.shadow.material.map.dispose(); this.shadow.material.dispose(); this.shadow.geometry.dispose(); this.shadow = null; }
     if (this.root) {
       this.scene.remove(this.root);
-      const seen = new Set();
+      const seen = new Set(), textures = new Set(this._painted);
+      this._painted = [];
       this.root.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
         const mats = Array.isArray(o.material) ? o.material : [o.material].filter(Boolean);
         for (const m of mats) {
           if (seen.has(m)) continue;
           seen.add(m);
-          for (const k of ['map', 'emissiveMap']) if (m[k]) m[k].dispose();
+          for (const t of [m.map, m.emissiveMap, m.userData.basePalette, m.userData.baseGlow]) if (t?.isTexture) textures.add(t);
           m.dispose();
         }
       });
+      for (const t of textures) t.dispose();
       this.root = null;
     }
   }
@@ -261,27 +264,26 @@ export class Viewer {
 
   // A colour variant of the model: every swatch in `swap` ({index: '#rrggbb'}) is painted over on a copy of the palette image, so the same mesh shows
   // another paint. An empty swap puts the original palette back. A painted palette gets its own glow map, so a repainted light shines in its new colour.
+  // Materials are per part (a tower has hundreds) but the pictures are not: one painted palette and glow map per base map, for all that use it.
   setPaint(swap) {
     if (!this.root) return;
-    const entries = Object.entries(swap || {});
+    const paint = Object.keys(swap || {}).length > 0;
+    const made = new Map(); // base palette -> {map, glow}
     this.root.traverse((o) => {
       if (!o.isMesh || !o.material?.map) return;
       const m = o.material;
-      if (!m.userData.basePalette) m.userData.basePalette = m.map;
+      m.userData.basePalette ||= m.map;
+      m.userData.baseGlow ||= m.emissiveMap;
       const base = m.userData.basePalette;
-      if (m.map !== base) { m.map.dispose(); m.map = base; }
-      if (entries.length) m.map = paintedTexture(base, swap);
-      if (m.emissiveMap) this._paintGlow(m, entries.length > 0);
-      m.needsUpdate = true;
+      let p = made.get(base);
+      if (!p) { p = { map: paint ? paintedTexture(base, swap) : base, glow: null }; made.set(base, p); }
+      m.map = p.map; // one picture for another: the shader stays
+      if (!m.userData.baseGlow) return;
+      if (paint) p.glow ||= this._glowMap(p.map);
+      m.emissiveMap = p.glow || m.userData.baseGlow;
     });
-  }
-
-  // The glow map that goes with the material's palette: the painted one's own, or the original's when there is no paint.
-  _paintGlow(m, painted) {
-    if (!m.userData.baseGlow) m.userData.baseGlow = m.emissiveMap;
-    const base = m.userData.baseGlow;
-    if (m.emissiveMap !== base) m.emissiveMap.dispose();
-    m.emissiveMap = painted ? this._glowMap(m.map) : base;
+    for (const t of this._painted || []) t.dispose(); // the last call's, now on no material
+    this._painted = paint ? [...made.values()].flatMap((p) => [p.map, p.glow]).filter(Boolean) : [];
   }
 
   _glowMap(map) {
@@ -361,7 +363,15 @@ export class Viewer {
   // Show the storeys up to `top` (an index into the manifest's `storeys`) and hide everything above it; null shows the whole building.
   setStorey(top) {
     this.storeys.forEach((node, i) => { if (node) node.visible = top === null || i <= top; });
+    // the floor of the lowest hidden storey, from the doors that stand on it: a lift car from there up is not shown (it is a child of the first storey)
+    const above = Object.values(this.parts).filter((p) => top !== null && p.storey !== null && p.storey > top);
+    this.cut = Math.min(Infinity, ...above.map((p) => p.node.getWorldPosition(new THREE.Vector3()).y));
+    for (const st of Object.values(this.parts)) if (st.kind === 'lift') this._hideAboveCut(st);
     this._setHover(null);
+  }
+
+  _hideAboveCut(st) {
+    st.node.visible = st.node.getWorldPosition(new THREE.Vector3()).y < this.cut - 1;
   }
 
   // The index of the storey a node is in, or null.
@@ -391,7 +401,10 @@ export class Viewer {
         st.basePos = node.position.clone().addScaledVector(axis, -rest);
       }
       if (d.kind !== 'spin') st.s = st.target = d.limit ? rest / d.limit : 0;
-      for (const o of partMeshes(node, defs)) {
+      // what rides on a hinged or sliding part (a claw's prongs, a zip pull, a latch) lights with it; a car's doors are on their own
+      const meshes = d.kind === 'lift' ? partMeshes(node, defs) : [];
+      if (d.kind !== 'lift') node.traverse((o) => { if (o.isMesh) meshes.push(o); });
+      for (const o of meshes) {
         o.material = copyMaterial(o.material); // own material, so hovering one part does not light the whole model
         st.meshes.push(o);
       }
@@ -409,6 +422,7 @@ export class Viewer {
     } else {
       st.node.position.copy(st.basePos).addScaledVector(st.axis, amount);
     }
+    if (st.kind === 'lift') this._hideAboveCut(st);
   }
 
   togglePart(role) {

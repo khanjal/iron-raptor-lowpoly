@@ -20,14 +20,13 @@ import big_parts as bp
 from big_building import ALONG, CEILING, OUTER, Building, at, u_of
 
 K_GLASS, K_FRAME, K_SPANDREL, K_COLUMN = "glass", "frame", "spandrel", "column"
-REVOLVING, ROLLER = "revolving", "roller"
+REVOLVING, DOCK = "revolving", "dock"
 GLASS_B = (-0.15, -0.138)          # the pane, out from the outside wall's centre line: its inner face is where the floors and inside walls end
 MULLION_B = (-0.2, -0.035)         # 0.1 m proud of the glass, 5 cm behind it
 RAIL_B = (-0.17, -0.11)
 BAND_B = (-0.15, -0.09)
 MULLION = 0.035                    # half a mullion's width
 EDGE = 0.15                        # floor edge from the centre line
-SLOT = (0.02, 0.075)               # the slot in the dock's wall, out from its centre line
 UNDER = 0.004                      # a column stops this far under the walls' tops, so the two never share a face
 SIDE_NAMES = ("front", "back", "west", "east")
 
@@ -240,39 +239,40 @@ class CurtainBuilding(Building):
             self._opening(k, run, o, seg)
 
     def _dock_side(self):
-        """The side with the roller door on storey 1, if the style gives its housing."""
+        """The side with the dock's door on storey 1, if the style gives its housing."""
         for side, openings in self.plan["floors"][self.plan["storeys"][0]]["outer"].items():
-            if any(o[0] == ROLLER for o in openings):
+            if any(o[0] == DOCK for o in openings):
                 return side
         return None
 
     def _dock_opening(self):
-        return next(o for o in self.plan["floors"][self.plan["storeys"][0]]["outer"][self._dock_side()] if o[0] == ROLLER)
+        return next(o for o in self.plan["floors"][self.plan["storeys"][0]]["outer"][self._dock_side()] if o[0] == DOCK)
 
     def _housing(self, side, k, rows):
-        """The stone over and beside the roller door, hollow for the shutter: style["curtain"]["dock"] = ((u0, u1) along the side, the top of the
-        stone and the top of the slot, both over storey 1's floor). rows = the heights of it that storey k holds."""
-        (u0, u1), top, slot_top = self.style["curtain"]["dock"]
+        """The stone over and beside the dock's door, up into storey 2: style["curtain"]["dock"] = ((u0, u1) along the side, the top of the stone over
+        storey 1's floor). rows = the heights of it that storey k holds."""
+        (u0, u1), top = self.style["curtain"]["dock"]
         _, u, width, height = self._dock_opening()
         loc, base = self.side_loc(side), self.floor_z(0)
         low, high = rows[0], min(rows[1], base + top)
         if high - low < 1e-3:
             return
-        stone = self.colours["wall"]
-        leaves = (((SLOT[1], OUTER / 2), stone), ((-OUTER / 2, SLOT[0]), self.style["inside"]["utility"]))
-        half, slot = width / 2, width / 2 + 0.07                  # the shutter's ends run inside the jambs
-        for bands, reach, head in ((leaves, half, height), (((SLOT, stone),), slot, slot_top)):
-            holes = [(u - reach, u + reach, base - UNDER / 2, base + head)]   # the sill just under the floor, not in one face with it
-            for a0, a1, z0, z1 in self._pieces((u0, u1), (low, high), holes):
-                if a1 - a0 > 1e-3 and z1 - z0 > 1e-3:
-                    for b, colour in bands:
-                        loc.box(self.fit[k], (a0, a1), b, (z0, z1), colour)
+        stone, inside = self.colours["wall"], self.style["inside"]["utility"]
+        out = loc.dv
+
+        def paint(normal, _centre):
+            return inside if normal[0] * out[0] + normal[1] * out[1] < -0.5 else stone
+
+        holes = [(u - width / 2, u + width / 2, base - UNDER / 2, base + height)]   # the sill just under the floor, not in one face with it
+        for a0, a1, z0, z1 in self._pieces((u0, u1), (low, high), holes):
+            if a1 - a0 > 1e-3 and z1 - z0 > 1e-3:
+                loc.box(self.fit[k], (a0, a1), (-OUTER / 2, OUTER / 2), (z0 - loc.floor, z1 - loc.floor), paint)
 
     def _on_stone(self, k, floor, side):
         """The hole in storey 2's glass where the dock's housing stands, with a rail on top of it."""
         if k != 1 or "stone_band" not in floor or side != self._dock_side() or "dock" not in self.style["curtain"]:
             return []
-        (u0, u1), top, _ = self.style["curtain"]["dock"]
+        (u0, u1), top = self.style["curtain"]["dock"]
         z = self.floor_z(0) + top
         self.side_loc(side).box(self.fit[k], (u0, u1), RAIL_B, (z, z + 0.06), self.colours[K_FRAME])
         self._housing(side, k, (self.floor_z(0) + CEILING, self.floor_z(k) + CEILING))
@@ -283,25 +283,25 @@ class CurtainBuilding(Building):
         return seg.axis, seg.line - seg.out * -(GLASS_B[0] + GLASS_B[1]) / 2, 0.1
 
     def _curtain_opening(self, k, seg, opening):
-        if opening[0] in (REVOLVING, ROLLER):
+        if opening[0] in (REVOLVING, DOCK):
             self.special(k, seg, opening)
         else:
             self._door(self.fit[k], k, self._door_run(seg), opening, self.floor_z(k))
 
     def _hole(self, opening, z):
-        if opening[0] in (REVOLVING, ROLLER):
+        if opening[0] in (REVOLVING, DOCK):
             _, u, width, height = opening
             return u - width / 2, u + width / 2, z, z + height
         return super()._hole(opening, z)
 
     def _opening(self, k, run, opening, seg=None):
-        if opening[0] in (REVOLVING, ROLLER):
+        if opening[0] in (REVOLVING, DOCK):
             self.special(k, seg, opening)
         else:
             super()._opening(k, run, opening, seg)
 
     def special(self, k, seg, opening):
-        """A revolving or roller door (big_doors)."""
+        """A revolving or dock door (big_doors)."""
 
     def _screen(self, k, screen):
         """A glass wall inside the outline, facing `out` of the storey: (axis, line, u0, u1, openings)."""

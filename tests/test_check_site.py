@@ -68,6 +68,13 @@ class Damage(unittest.TestCase):
         self.doc["assets"].append(dict(self.entry("GI_Dresser_01")))
         self.assertTrue(any("duplicate id" in p for p in self.problems()))
 
+    def test_a_part_named_like_a_piece_of_a_two_material_mesh(self):
+        doc = {"meshes": [{"name": "Door1", "primitives": [{}, {}]}, {"name": "Lid", "primitives": [{}]}]}
+        for role, bad in (("Door1_2", True), ("Door1B", False), ("Door1", False), ("Lid_2", False)):
+            errs = []
+            check_site.check_part_names({"parts": {role: {}}}, doc, errs.append)
+            self.assertEqual(bool(errs), bad, role)
+
     def test_a_blended_material_must_be_the_glass_one(self):
         a = self.entry("GI_Dresser_01")
         doc, _ = check_site.read_glb(self.tmp / a["glb"])

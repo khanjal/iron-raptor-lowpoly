@@ -42,7 +42,8 @@ class Theatre(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.building = big.loaded(NAME)
-        cls.grid = walk.Grid(cls.building.body).plus(cls.building.triangles(lambda role: True)[len(cls.building.body):])
+        cls.bare = walk.Grid(cls.building.body).plus([])      # ready: each plus is quick
+        cls.grid = cls.bare.plus(cls.building.triangles(lambda role: True)[len(cls.building.body):])
 
     def reach_from(self, start, points):
         found = self.grid.flood(start)
@@ -61,12 +62,12 @@ class Theatre(unittest.TestCase):
     def only(self, prefix):
         """The building walked with just the doors that start with `prefix` open."""
         body = len(self.building.body)
-        return walk.Grid(self.building.body).plus(self.building.triangles(lambda role: role.startswith(prefix))[body:])
+        return self.bare.plus(self.building.triangles(lambda role: role.startswith(prefix))[body:])
 
     def test_each_lower_exit_climbs_its_well_to_the_ground(self):
-        grid = self.only("ExitTheatre")
-        found = grid.flood(place(24.0, 32.0, FRONT_FLOOR))
-        for x in (13.0, 35.0):
+        for door, x in (("ExitTheatreWest", 13.0), ("ExitTheatreEast", 35.0)):
+            grid = self.only(door)                      # the other one shut
+            found = grid.flood(place(24.0, 32.0, FRONT_FLOOR))
             self.assertTrue(grid.reaches(found, place(x, 30.0, 0.0)), f"no way out at x {x}")
 
     def test_the_front_floor_is_shut_off_with_every_door_shut(self):

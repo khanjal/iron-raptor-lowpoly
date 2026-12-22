@@ -14,6 +14,7 @@ TALL = 1.8
 STEP = 0.2
 KNEE = 0.4
 FLAT = 0.7                # a face turned up this far is one to stand on
+ON_FLOOR = 0.02           # how near its own floor a room has to be reached
 
 
 def _clip(poly, axis, bound, keep_above):
@@ -69,19 +70,47 @@ class Grid:
         self.full = [0] * (self.nx * self.ny)
         self.floors = [{0.0} for _ in range(self.nx * self.ny)]           # the ground is everywhere
         self.blocked = None
+        self.touched = None                       # the columns a plus() has changed
         for tri in triangles:
             self._add(tri)
 
     def plus(self, triangles):
-        """A grid holding these as well, ready to walk."""
+        """A grid holding these as well, ready to walk. From a grid that is ready already, only the columns they touch are worked out again."""
         other = copy.copy(self)
         other.full = list(self.full)
-        other.floors = [set(levels) for levels in self.floors]
+        other.floors = list(self.floors)
+        other.touched = set()
         for tri in triangles:
             other._add(tri)
-        other.blocked = other._widen()
-        other.levels = [sorted(levels) for levels in other.floors]
+        if self.blocked is None:
+            other.blocked = other._widen()
+            other.levels = [sorted(levels) for levels in other.floors]
+        else:
+            other.blocked = other._spread(list(self.blocked))
+            other.levels = list(self.levels)
+            for n in other.touched:
+                other.levels[n] = sorted(other.floors[n])
         return other
+
+    def _own(self, n):
+        """Column n is about to change: give this grid its own floors there, not the ones shared with the grid it was made from."""
+        if self.touched is not None and n not in self.touched:
+            self.touched.add(n)
+            self.floors[n] = set(self.floors[n])
+
+    def _spread(self, blocked):
+        """blocked with what the touched columns now hold added under every person's width that covers them (nothing is ever taken away)."""
+        reach = range(-int(SIZE / CELL / 2), int(SIZE / CELL / 2))
+        for m in self.touched:
+            i = m % self.nx
+            for dx in reach:
+                if not 0 <= i - dx < self.nx:
+                    continue
+                for dy in reach:
+                    n = m - dx - dy * self.nx
+                    if 0 <= n < len(blocked):
+                        blocked[n] |= self.full[m]
+        return blocked
 
     def _span(self, low, high, origin, count):
         """The cells whose middle lies between low and high."""
@@ -117,6 +146,7 @@ class Grid:
         offset = sum(normal[k] * tri[0][k] for k in range(3))
         bits = _bits(tri[0][2], tri[0][2]) if level else 0
         for n, x, y in self._under(tri):
+            self._own(n)
             self.full[n] |= bits
             if normal[2] > FLAT:
                 self.floors[n].add(round((offset - normal[0] * x - normal[1] * y) / normal[2], 3))
@@ -127,6 +157,7 @@ class Grid:
             for bound, above in ((origin + k * CELL + 1e-4, True), (origin + (k + 1) * CELL - 1e-4, False)):
                 poly = _clip(poly, axis, bound, above) if poly else poly
         if poly:
+            self._own(n)
             self.full[n] |= _bits(min(p[2] for p in poly), max(p[2] for p in poly))
 
     def _widen(self):
@@ -172,10 +203,11 @@ class Grid:
         steps = ((i > 0, -1), (i < self.nx - 1, 1), (j > 0, -self.nx), (j < self.ny - 1, self.nx))
         return [n + step for ok, step in steps if ok]
 
-    def reaches(self, found, point, near=0.3):
-        """Whether the flood got within `near` of point = (x, y, z)."""
+    def reaches(self, found, point, near=0.3, level=0.25):
+        """Whether the flood got within `near` of point = (x, y, z), at a height within `level` of z. A room is asked for with ON_FLOOR: the ground
+        is everywhere, so a room whose floor is missing is otherwise still "reached" 15 cm under it."""
         x, y, z = point
         r = int(near / CELL)
         middle = self.column(x, y)
         around = {middle + dx + dy * self.nx for dx in range(-r, r + 1) for dy in range(-r, r + 1)}
-        return any(n in around and abs(h - z) <= 0.25 for n, h in found)
+        return any(n in around and abs(h - z) <= level for n, h in found)

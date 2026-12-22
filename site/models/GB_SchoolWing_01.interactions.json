@@ -80,7 +80,7 @@
    "limit": -95.0,
    "rest": 0.0
   },
-  "Door101_2": {
+  "Door101B": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -102,7 +102,7 @@
    "limit": -95.0,
    "rest": 0.0
   },
-  "Door102_2": {
+  "Door102B": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -146,7 +146,7 @@
    "limit": 95.0,
    "rest": 0.0
   },
-  "Door103_2": {
+  "Door103B": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -256,7 +256,7 @@
    "limit": -95.0,
    "rest": 0.0
   },
-  "Door201_2": {
+  "Door201B": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -278,7 +278,7 @@
    "limit": -95.0,
    "rest": 0.0
   },
-  "Door202_2": {
+  "Door202B": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -322,7 +322,7 @@
    "limit": 95.0,
    "rest": 0.0
   },
-  "Door203_2": {
+  "Door203B": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [

@@ -69,7 +69,7 @@
    "limit": -95.0,
    "rest": 0.0
   },
-  "ExitWest_L_2": {
+  "ExitWestB_L": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -80,7 +80,7 @@
    "limit": 95.0,
    "rest": 0.0
   },
-  "ExitWest_R_2": {
+  "ExitWestB_R": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [

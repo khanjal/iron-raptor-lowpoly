@@ -5,6 +5,7 @@ slides without crossing anything, shuts without daylight and opens wide enough; 
 node holds its own doors. The classes here run on the school wing; test_big_hospital.py, test_big_university.py and test_big_tower*.py run them
 again on the others.
 """
+import copy
 import functools
 import json
 import unittest
@@ -26,6 +27,10 @@ STAIRS = {"GB_SchoolWing_01": {CLIMB: {"Room_Stair": UP_Y}, WIDTH: 1.45, RISERS:
           "GB_Hospital_01": {CLIMB: {"Room_StairW": ((0, 1), (-1, 0)), "Room_StairE": ((0, -1), (1, 0))}, WIDTH: 1.8, RISERS: 13},
           "GB_UniversityHall_01": {CLIMB: {"Room_Stair": UP_Y}, WIDTH: 1.45, RISERS: 13},
           "GB_Skyscraper_01": {CLIMB: {"Room_StairW": UP_Y, "Room_StairE": ((-1, 0), (0, -1))}, WIDTH: 1.4, RISERS: 12}}
+# the doorways to the street of each building that are not named Exit*
+STREET_DOORS = {"GB_SchoolWing_01": ("MainDoor",), "GB_Hospital_01": ("MainDoor", "WaitingDoor", "Ambulance"), "GB_UniversityHall_01": ("MainDoor",),
+                "GB_Skyscraper_01": ("MainDoorE", "MainDoorW", "RevolvingDoor", "DockDoor", "DoorShop", "DoorBicycles")}
+CORRIDORS = ("Room_Corridor1", "Room_BackCorridor", "Room_EastCorridor")
 CAR = "LiftCar"
 CAR_DOOR = "LiftCarDoor"
 CLEAR = 0.8
@@ -33,6 +38,7 @@ RISER_MAX = 0.178
 TREAD_MIN = 0.279
 HEADROOM = 2.03
 SHUT = 0.0051
+CUT = 2.9                 # the ceiling over a storey's floor, where the storeys above are cut off
 ROOM = "Room_"
 GLASS_MATERIAL = "GlobalPaletteGlass"
 GLASS_SWATCH = 133
@@ -108,7 +114,7 @@ class Walk(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.buildings = [loaded(model) for model in cls.IDS]
-        cls.still = {b.model: walk.Grid(b.body) for b in cls.buildings}
+        cls.still = {b.model: walk.Grid(b.body).plus([]) for b in cls.buildings}      # ready: each plus is quick
 
     def grid(self, building, is_open):
         """The body's grid, made once, with the parts added as posed."""
@@ -124,7 +130,7 @@ class Walk(unittest.TestCase):
         for building in self.buildings:
             grid = self.grid(building, lambda role: True)
             found = grid.flood(self.outside(building, grid))
-            missed = [name for name, at in building.rooms().items() if not grid.reaches(found, at)]
+            missed = [name for name, at in building.rooms().items() if not grid.reaches(found, at, level=walk.ON_FLOOR)]
             self.assertEqual([], missed, building.model)
 
     def test_no_room_is_reached_with_the_doors_shut(self):
@@ -134,15 +140,61 @@ class Walk(unittest.TestCase):
             reached = [name for name, at in building.rooms().items() if grid.reaches(found, at)]
             self.assertEqual([], reached, building.model)
 
-    def test_each_end_exit_leads_outside(self):
+    def test_each_exit_leads_outside_on_its_own(self):
         for building in self.buildings:
-            grid = self.grid(building, lambda role: not is_main(role))
-            found = grid.flood(building.slots["Room_Corridor1"][K_POSITION])
-            exits = [e[K_PIVOT] for r, e in building.spec.items() if r.startswith("Exit")]
-            self.assertTrue(exits)
-            for x, y, _ in exits:
-                beyond = (x + (1.0 if x > 0 else -1.0), y, 0.0)
-                self.assertTrue(grid.reaches(found, beyond, near=1.0), f"{building.model}: no way out at {beyond}")
+            body = self.still[building.model]
+            self.assertEqual([], dead_exits(building, body), building.model)
+
+
+def outer_doorways(building):
+    """The doorways to the street: every Exit, and the others STREET_DOORS lists."""
+    names = {stem(role) for role in building.parts if building.spec[role]["kind"] != "lift"}
+    return sorted(n for n in names if n.startswith("Exit") or n in STREET_DOORS[building.model])
+
+
+def dead_exits(building, still):
+    """The exits that do not lead to the street with only their own leaves open, every other door to the street shut and the doors indoors open;
+    "shut in" instead if the street is reached with all of them shut (a doorway to it is missing from STREET_DOORS). still = the body's grid."""
+    outer = outer_doorways(building)
+    inner = still.plus([
+        t for role in building.parts if stem(role) not in outer
+        for t in (posed(building.parts[role], building.spec[role], 1.0) if building.spec[role]["kind"] != "lift" else building.shut[role])])
+    start = next(building.slots[name]["position"] for name in CORRIDORS if name in building.slots)
+    leaves = [role for role in building.parts if stem(role) in outer]
+
+    def gets_out(open_one):
+        grid = inner.plus([t for role in leaves
+                           for t in (posed(building.parts[role], building.spec[role], 1.0) if stem(role) == open_one else building.shut[role])])
+        return grid.reaches(grid.flood(start), (0.0, grid.y0 + 0.5, 0.0))
+
+    if gets_out(None):
+        return ["shut in"]
+    exits = [name for name in outer if name.startswith("Exit")]
+    return [name for name in exits if not gets_out(name)] if exits else ["no exit"]
+
+
+def box_tris(x, y, z):
+    """The twelve triangles of a box over the ranges x, y, z."""
+    corners = [(x[i], y[j], z[k]) for i in (0, 1) for j in (0, 1) for k in (0, 1)]
+    faces = ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))
+    return [tuple(corners[n] for n in tri) for f in faces for tri in ((f[0], f[1], f[2]), (f[0], f[2], f[3]))]
+
+
+class TheTestsSeeFaults(unittest.TestCase):
+    def test_a_room_without_its_floor_is_not_reached(self):
+        walls = box_tris((-3.0, -2.9), (-3.0, 3.0), (0.0, 2.5))
+        room = (0.0, 0.0, 0.15)
+        for floor, expected in ((box_tris((-2.0, 2.0), (-2.0, 2.0), (0.0, 0.15)), True), ([], False)):
+            grid = walk.Grid(walls + floor).plus([])
+            found = grid.flood((0.0, grid.y0 + 0.5, 0.0))
+            self.assertEqual(expected, grid.reaches(found, room, level=walk.ON_FLOOR))
+
+    def test_a_blocked_exit_is_found(self):
+        building = copy.copy(loaded(SCHOOL[0]))
+        x, y, z = building.spec["ExitEast_L"][K_PIVOT]
+        building.body = building.body + box_tris((x + 0.3, x + 0.4), (y - 2.0, y + 2.0), (0.0, 2.6))
+        building.body += box_tris((x, x + 0.4), (y - 2.0, y - 1.9), (0.0, 2.6)) + box_tris((x, x + 0.4), (y + 1.9, y + 2.0), (0.0, 2.6))
+        self.assertEqual(["ExitEast"], dead_exits(building, walk.Grid(building.body)))
 
 
 def stem(role):
@@ -262,6 +314,15 @@ class Doors(unittest.TestCase):
         low, high = box([p for f in (0.0, 1.0) for t in posed(moving, entry, f) for p in t])
         rest = building.near([v - 0.3 for v in low], [v + 0.3 for v in high], tuple(riding))
         self.assertEqual([], crossing_steps(moving, rest, entry), f"{building.model} {car}")
+
+    def test_an_open_door_stays_below_the_ceiling_cut(self):
+        """With the storeys above taken off, nothing of a door may stick up out of the storey it is in."""
+        for building in self.buildings:
+            for role in building.parts:
+                entry = building.spec[role]
+                if entry["kind"] != "lift":
+                    top = max(p[2] for t in posed(building.parts[role], entry, 1.0) for p in t)
+                    self.assertLessEqual(top - entry[K_PIVOT][2], CUT, f"{building.model} {role}")
 
     def test_a_shut_door_leaves_no_daylight(self):
         for building in self.buildings:

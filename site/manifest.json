@@ -9201,7 +9201,7 @@
      "limit": -95.0,
      "rest": 0.0
     },
-    "ExitWest_L_2": {
+    "ExitWestB_L": {
      "kind": "hinge",
      "axis": [
       0,
@@ -9216,7 +9216,7 @@
      "limit": 95.0,
      "rest": 0.0
     },
-    "ExitWest_R_2": {
+    "ExitWestB_R": {
      "kind": "hinge",
      "axis": [
       0,
@@ -14159,7 +14159,7 @@
      "limit": -95.0,
      "rest": 0.0
     },
-    "Door101_2": {
+    "Door101B": {
      "kind": "hinge",
      "axis": [
       0,
@@ -14189,7 +14189,7 @@
      "limit": -95.0,
      "rest": 0.0
     },
-    "Door102_2": {
+    "Door102B": {
      "kind": "hinge",
      "axis": [
       0,
@@ -14249,7 +14249,7 @@
      "limit": 95.0,
      "rest": 0.0
     },
-    "Door103_2": {
+    "Door103B": {
      "kind": "hinge",
      "axis": [
       0,
@@ -14399,7 +14399,7 @@
      "limit": -95.0,
      "rest": 0.0
     },
-    "Door201_2": {
+    "Door201B": {
      "kind": "hinge",
      "axis": [
       0,
@@ -14429,7 +14429,7 @@
      "limit": -95.0,
      "rest": 0.0
     },
-    "Door202_2": {
+    "Door202B": {
      "kind": "hinge",
      "axis": [
       0,
@@ -14489,7 +14489,7 @@
      "limit": 95.0,
      "rest": 0.0
     },
-    "Door203_2": {
+    "Door203B": {
      "kind": "hinge",
      "axis": [
       0,
@@ -14813,7 +14813,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 186016,
+   "triangles": 185776,
    "size": [
     43.0,
     103.56,
@@ -14900,16 +14900,16 @@
     "DockDoor": {
      "kind": "slide",
      "axis": [
-      0,
       1,
+      0,
       0
      ],
      "pivot": [
       0.0,
       0.15,
-      -16.54
+      -16.68
      ],
-     "limit": 2.44,
+     "limit": 3.76,
      "rest": 0.0
     },
     "DoorBicycles_L": {
@@ -24272,7 +24272,7 @@
      "limit": 95.0,
      "rest": 0.0
     },
-    "DoorTerrace_L_2": {
+    "DoorTerraceB_L": {
      "kind": "hinge",
      "axis": [
       0,
@@ -24287,7 +24287,7 @@
      "limit": -95.0,
      "rest": 0.0
     },
-    "DoorTerrace_R_2": {
+    "DoorTerraceB_R": {
      "kind": "hinge",
      "axis": [
       0,
@@ -25735,7 +25735,7 @@
      "limit": -95.0,
      "rest": 0.0
     },
-    "DoorFoyer_2": {
+    "DoorFoyerB": {
      "kind": "hinge",
      "axis": [
       0,
@@ -25975,7 +25975,7 @@
      "limit": -95.0,
      "rest": 0.0
     },
-    "DoorStudyLounge_L_2": {
+    "DoorStudyLoungeB_L": {
      "kind": "hinge",
      "axis": [
       0,
@@ -25990,7 +25990,7 @@
      "limit": 95.0,
      "rest": 0.0
     },
-    "DoorStudyLounge_R_2": {
+    "DoorStudyLoungeB_R": {
      "kind": "hinge",
      "axis": [
       0,

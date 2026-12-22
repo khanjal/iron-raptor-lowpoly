@@ -60,13 +60,13 @@
   },
   "DockDoor": {
    "kind": "slide",
-   "axis": "z",
+   "axis": "x",
    "pivot": [
     0.0,
-    16.54,
+    16.68,
     0.15
    ],
-   "limit": 2.44,
+   "limit": 3.76,
    "rest": 0.0
   },
   "DoorBicycles_L": {
@@ -6933,7 +6933,7 @@
    "limit": 95.0,
    "rest": 0.0
   },
-  "DoorTerrace_L_2": {
+  "DoorTerraceB_L": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -6944,7 +6944,7 @@
    "limit": -95.0,
    "rest": 0.0
   },
-  "DoorTerrace_R_2": {
+  "DoorTerraceB_R": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [

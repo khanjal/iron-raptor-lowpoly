@@ -158,7 +158,7 @@ def ground():
         FRONT: [double(13.5, -1, GLASS), ("revolving", 16.5, 3.0, 2.5), double(19.5, -1, GLASS)],
         WEST: [door(13.5, -1, -1, GLASS), window(21.0), double(25.5, -1, "exit", 1), window(30.0)],
         EAST: [window(20.25), double(25.5, 1, "exit", -1), window(30.0)],
-        BACK: [window(4.5), ("roller", 16.5, 3.6, 2.5), double(28.5, 1, "exit", 0)],
+        BACK: [window(4.5), ("dock", 16.5, 3.6, 2.5), double(28.5, 1, "exit", 0)],
     }
     return floor(rooms, walls, outer=outer, stone={WEST: (18.0, DEPTH), EAST: (16.5, DEPTH), BACK: (0.0, WIDTH)})
 
@@ -322,7 +322,7 @@ STYLE = {
                "sill": False},
     "curtain": {"bay": BAY, "column": 0.5, "columns": (CORE0, CORE1), "crown": (2.0, 8.0), "paving": 3.2, "posts": (4.5, 10.5, 16.5, 22.5, 28.5),
                 "canopy": (16.5, 11.0, 2.6, 2.9),
-                "dock": ((13.5, 19.5), 5.2, 5.02)},                     # the stone over the roller door: whole bays, its top, its slot's top
+                "dock": ((13.5, 19.5), 5.2)},                           # the stone over the dock's door: whole bays, its top
     "roof": {"type": "none", "height": 0.0, "cap_out": 0.06},
 }
 

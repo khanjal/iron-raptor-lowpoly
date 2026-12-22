@@ -267,7 +267,7 @@
    "limit": -95.0,
    "rest": 0.0
   },
-  "DoorFoyer_2": {
+  "DoorFoyerB": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -443,7 +443,7 @@
    "limit": -95.0,
    "rest": 0.0
   },
-  "DoorStudyLounge_L_2": {
+  "DoorStudyLoungeB_L": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [
@@ -454,7 +454,7 @@
    "limit": 95.0,
    "rest": 0.0
   },
-  "DoorStudyLounge_R_2": {
+  "DoorStudyLoungeB_R": {
    "kind": "hinge",
    "axis": "z",
    "pivot": [

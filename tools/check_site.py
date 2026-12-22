@@ -382,6 +382,15 @@ def check_part_nodes(a, doc, err):
             err(f"part {role}: pivot {p['pivot']} is not where the GLB node is ({pos})")
 
 
+def check_part_names(a, doc, err):
+    """three.js (GLTFLoader) calls the pieces of a mesh with more than one primitive <name>_1, <name>_2..., so a part of that name is never found."""
+    split = {m.get("name") for m in doc.get("meshes", []) if len(m.get("primitives", [])) > 1}
+    for role in a.get("parts") or {}:
+        stem, _, number = role.rpartition("_")
+        if number.isdigit() and stem in split:
+            err(f"part {role} has the name the viewer gives a piece of the mesh {stem}: it cannot be opened (name the parts {stem}, {stem}B...)")
+
+
 def check_against_glb(a, doc, err):
     if doc.get("asset", {}).get("copyright") != stamp_glb.COPYRIGHT:
         err("the GLB has no credit line in asset.copyright (run tools/stamp_glb.py)")
@@ -395,6 +404,7 @@ def check_against_glb(a, doc, err):
     if sorted(names) != sorted(a["clips"]):
         err(f"clips {a['clips']} differ from the GLB's animations {names}")
     check_part_nodes(a, doc, err)
+    check_part_names(a, doc, err)
     check_option_nodes(a, doc, err)
     check_storey_nodes(a, doc, err)
 

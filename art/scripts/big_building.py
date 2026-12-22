@@ -124,7 +124,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         self.fit = [bp.Solids() for _ in range(self.n + 1)] if plan.get(K_SHARE) else self.levels          # their walls
         self.steps = [bp.Solids() for _ in range(self.n + 1)] if plan.get(K_SHARE) else self.levels        # and their stairs
         self.moving = {}             # role -> {"solids", "pivot", "kind", "axis", "limit", "parent"}
-        self._counts = {}
+        self._names = set()
 
     # ----- the plan ------------------------------------------------------------------------------------------------
     def floor_z(self, k):
@@ -407,9 +407,15 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
 
     # ----- names ---------------------------------------------------------------------------------------------------
     def role(self, stem):
-        """A node name nobody else has: stem, stem_2, ..."""
-        self._counts[stem] = self._counts.get(stem, 0) + 1
-        return stem if self._counts[stem] == 1 else f"{stem}_{self._counts[stem]}"
+        """A node name nobody else has: stem, stemB, stemC, ..., a leaf's _L or _R staying last. Never stem_2: that is also what three.js calls the
+        second primitive of a mesh with two materials."""
+        base, end = (stem[:-2], stem[-2:]) if stem.endswith(("_L", "_R")) else (stem, "")
+        name, n = stem, 1
+        while name in self._names:
+            n += 1
+            name = f"{base}{chr(ord('A') + n - 1)}{end}"
+        self._names.add(name)
+        return name
 
     def part_soup(self, role, pivot, kind, axis, limit, parent):
         solids = bp.Solids()

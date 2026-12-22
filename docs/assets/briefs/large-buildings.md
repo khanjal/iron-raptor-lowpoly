@@ -162,7 +162,7 @@ in each corner and at 9 and 24 m along each side (12).
 
 | Storey | Rooms (x, y) |
 |---|---|
-| 1 | Lobby 0-33, 0-9, two storeys high; shop 0-9, 9-18 (doors to the lobby and the street); post room 0-9, 18-24; east corridor 24-27, 9-24; security 27-33, 9-16.5; building office 27-33, 16.5-24; back corridor 0-33, 24-27 with an exit at each end; waste 0-9, 27-33; loading dock 9-24, 27-33 with a roller door 3.6 wide; bicycles 24-33, 27-33 with a door outside |
+| 1 | Lobby 0-33, 0-9, two storeys high; shop 0-9, 9-18 (doors to the lobby and the street); post room 0-9, 18-24; east corridor 24-27, 9-24; security 27-33, 9-16.5; building office 27-33, 16.5-24; back corridor 0-33, 24-27 with an exit at each end; waste 0-9, 27-33; loading dock 9-24, 27-33 with a panel door 3.6 wide sliding on a rail outside; bicycles 24-33, 27-33 with a door outside |
 | 2 | Void of the lobby 0-33, 0-6 with a guard; gallery 0-33, 6-9; conference rooms 0-9, 9-16.5 (door from the gallery) and 0-9, 16.5-24 (from the back corridor); back corridor 0-24, 24-27; lounge 24-33, 9-27, open to the gallery and the corridor; fitness 0-16.5 and training 16.5-33, both 27-33 |
 | 3, 5 ... 21 (A) | Copy room 0-4.5, 0-4.5; eight offices 0-4.5, 3.0 m each from y 4.5 to 28.5; kitchen 0-4.5, 28.5-33; meeting rooms 27-33, 0-4.5 and 27-33, 28.5-33; the rest is one open floor round the core |
 | 4, 6 ... 22 (B) | A meeting room 6 x 6 in each corner; the rest is open |
@@ -175,7 +175,7 @@ Both stairs run from 1 to 24; the west one goes on to the roof, into a small hou
 uses the swing doors; the revolving door turns about its middle.
 
 **Outside:** blue-grey glass from floor to ceiling, a dark glass band over each floor, slim mullions standing 0.1 m proud from the ground to the crown, stone round
-the foot of the first storey's back half. Over the loading dock (x 13.5-19.5) the stone rises into storey 2, because the roller door slides up inside it. The crown is the same curtain wall carried on past the flat roof as a screen, its top edge sloping from 2 m at the front to 8 m
+the foot of the first storey's back half. Over the loading dock (x 13.5-19.5) the stone rises into storey 2 as a surround for the dock. The crown is the same curtain wall carried on past the flat roof as a screen, its top edge sloping from 2 m at the front to 8 m
 at the back, so the tower ends in a slant; from the roof the frame that holds it is seen. Seen from far away the slant, the louvred storey and the open terrace
 make it this tower and not a box.
 
