@@ -177,7 +177,7 @@ class AutoColours(unittest.TestCase):
             for p in a.get("paintable", []):
                 if a["id"] not in catalog.PAINTS:
                     self.assertFalse(names[p["swatch"]].startswith(("glow_", "clear_")), a["id"])
-                self.assertLessEqual(len(a["paintable"]), paints.max_parts(a["id"]), a["id"])
+                self.assertLessEqual(len(a["paintable"]), paints.max_parts(a["id"], bool(a.get("storeys"))), a["id"])
 
     def test_a_person_has_six_colours_at_most_and_presets(self):
         for a in json.loads((ROOT / "site" / "manifest.json").read_text())["assets"]:

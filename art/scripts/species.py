@@ -78,7 +78,7 @@ def _cow():
         "weld": {"front": {"at": 3, "start": 5, "rings": [(70, -3, 9.5, 17, 3, 12, -2), (56, 0, 8.4, 10.6, 0.5, 2, 0)], "pull": (0.1, 0.15, 0.35, 0.45, 0.45, 0.4, 0.3, 0.1), "blend": (0.85, 1.0), "swell": 1.5},
                  "hind": {"at": 7, "start": 5, "rings": [(76, 3, 10, 22, 3.8, 10, 14), (58, 4, 8.8, 12, 0, 2, 5)], "pull": (0.2, 0.45, 0.5, 0.5, 0.5, 0.55, 0.4, 0.15), "blend": (0.85, 1.0), "swell": 1.5}},
         "tail": [(85, 131, 3.4), (95, 122, 3.6), (99, 100, 2.8), (100, 74, 2.5), (100, 60, 4.6), (100, 42, 5.4), (99, 27, 1.2)],
-        "feet": "cloven", "mouth": "own", "gait_leg": 86.0, "more": [_cow_udder, *head["more"]],
+        "feet": "cloven", "gait_leg": 86.0, "more": [_cow_udder, *head["more"]],
     }
     # eight letters: the patches differ left and right (pet_shapes); A white, B black, P pink
     coat = {
