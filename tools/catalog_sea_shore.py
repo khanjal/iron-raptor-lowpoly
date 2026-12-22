@@ -46,7 +46,7 @@ KINDS = {
         {_RED: {_BODY: "#C8302A"}, _BLUE: {_BODY: "#2F5F9F"}, "Yellow": {_BODY: "#E8C432"}})),
     "net_heap": ("GN_NetHeap_01", _row("Heap of fishing net", _NET, "net rope floats heap harbour weathered"), _paint(
         "Teal", {_NETTING: "trailer_teal", _UNDER_NET: "roof_green", "Edge rope": _STRAW, _FLOATS: _TAN, "Float ends": _BROWN},
-        {_GREEN: {_NETTING: "#5E8C4A", _UNDER_NET: "#3F5F32"}, "Grey": {_NETTING: "#9A9A94", _UNDER_NET: "#62625E"}})),
+        {_GREEN: {_NETTING: "#5E8C4A", _UNDER_NET: "#3F5F32"}, "Gray": {_NETTING: "#9A9A94", _UNDER_NET: "#62625E"}})),
     "lobster_pot": ("GN_LobsterPot_01", _row("Lobster pot", _TRAP, "lobster pot creel wood trap harbour weathered", TRAP_GROUP), _paint(
         "Weathered", {_SLATS: "wood_grey", "Frame": "wood_dark", "Netting": _STRAW, "Mouth ring": _TAN, _BAIT: _ORANGE},
         {"New wood": {_SLATS: "#C49A5E", "Frame": "#8A6A3A"}, "Green net": {"Netting": "#5E8C4A", "Mouth ring": "#3F5F32"}})),

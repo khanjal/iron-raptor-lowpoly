@@ -52,7 +52,7 @@ K_FOOD_ORANGE = "food_orange"
 K_PRESETS = "presets"
 K_SET = "set"
 K_HEX_8FA04A = "#8FA04A"
-K_GREY = "Grey"
+K_GREY = "Gray"
 K_PORCELAIN = "porcelain"
 K_METAL_DARK = "metal_dark"
 K_LABEL_WHITE = "label_white"
@@ -185,16 +185,16 @@ PAINTS_SEA = {
                                     K_DARK: {K_SET: {SHELL_PLATES: "#2C2F36", ALTERNATE_PLATES: "#353941", SHELL_RIM: "#22252B",
                                                                  K_SKIN: "#30343C", K_UNDERSIDE: "#C9C6BE"}, "also": {K_DARK_BROWN: "#15171C", "linen": "#7A7C80"}}}},
     K_GN_TROUT_01: {K_BASE: K_BROWN,
-                    K_PARTS: {K_SIDES: K_GOLDEN, K_BACK: (K_FABRIC_BROWN, K_DARK_BROWN), "Lower flanks and fins": K_TAN, K_BELLY: K_CREAM, "Red spots": "cloth_red"},
+                    K_PARTS: {K_SIDES: K_GOLDEN, K_BACK: (K_FABRIC_BROWN, K_DARK_BROWN), "Lower flanks and fins": K_TAN, K_BELLY: K_CREAM, K_SPOTS: "cloth_red"},
                     K_PRESETS: {"Rainbow": {K_SET: {K_SIDES: "#B9C2C4", K_BACK: "#3F6B5A", "Lower flanks and fins": "#D9909A", K_BELLY: "#E6E4DA",
-                                                    "Red spots": K_HEX_33383C}, "also": {K_DARK_BROWN: "#2A453A"}}}},
+                                                    K_SPOTS: K_HEX_33383C}, "also": {K_DARK_BROWN: "#2A453A"}}}},
     K_GN_CLOWNFISH_01: {K_BASE: K_ORANGE,
-                        K_PARTS: {BODY_AND_FINS: K_FOOD_ORANGE, "White bands": K_LABEL_WHITE, "Edging": K_BLACK, EYE_RINGS: "orange_cat"},
+                        K_PARTS: {BODY_AND_FINS: K_FOOD_ORANGE, K_BANDS: K_LABEL_WHITE, "Edging": K_BLACK, EYE_RINGS: "orange_cat"},
                         K_PRESETS: {"Black": {K_SET: {BODY_AND_FINS: "#2B2626", EYE_RINGS: "#4A3A30"}},
                                     "Maroon": {K_SET: {BODY_AND_FINS: K_HEX_7A2838, EYE_RINGS: "#A05040"}}}},
     K_GN_BLUETANG_01: {K_BASE: K_BLUE,
-                       K_PARTS: {K_BODY: "wing_blue", "Dark mark and fin edges": K_BLACK, "Tail and fin ends": "banana_yellow", K_EYES: K_GOLDEN},
-                       K_PRESETS: {K_YELLOW: {K_SET: {K_BODY: "#F2D028", "Dark mark and fin edges": "#D9AE14", "Tail and fin ends": "#F7E070",
+                       K_PARTS: {K_BODY: "wing_blue", "Mark and fin edges": K_BLACK, "Tail and fin ends": "banana_yellow", K_EYES: K_GOLDEN},
+                       K_PRESETS: {K_YELLOW: {K_SET: {K_BODY: "#F2D028", "Mark and fin edges": "#D9AE14", "Tail and fin ends": "#F7E070",
                                                       K_EYES: "#8A6A20"}}}},
     K_GN_MANTARAY_01: {K_BASE: "Reef",
                        K_PARTS: {K_BACK: K_ALIEN_DARK, K_BELLY: K_PORCELAIN, "Shoulder patches": K_LABEL_WHITE, "Gills and belly spots": K_METAL_DARK,
@@ -281,7 +281,7 @@ _FRINGE = "Fringe and tail"
 _DARK_FIN = "Fin and mottles"
 _SPECKLES, _FLECKS = "Speckles", "Flecks"
 _RINGS = "Rings and crown"
-_BACK_FINS, _SWORD_BACK, _WHALE_BACK = "Back and fins", "Back, sword and fins", "Back, flippers and flukes"
+_BACK_FINS, _SWORD_BACK, _WHALE_BACK = BACK_AND_FINS, "Upper body and fins", BACK_AND_FINS
 _GOLD_SIDES, _GOLD_TIPS = "Sides and fins", "Fin tips and eyes"
 _DARK_HEX = "#4A3322"
 _FISH = "animals/fish/"
@@ -377,7 +377,7 @@ _SHELL, _LEGS, _UNDER, _CLAW_TIPS, _ARMS, _BELL = K_SHELL, K_LEGS, K_UNDERSIDE, 
 _JELLY, _STAR, _CRAB = "gn-jellyfish", "gn-starfish", "gn-crab"
 _PALE_FEELERS = "#F2F2EE"
 _JOINTS_PART = "Leg tips and joints"
-_SQUID_FINS = "Fins, eyes and tips"
+_SQUID_FINS = "Fins and eyes"
 _FEELERS = "Feelers"
 _STRIPE = "Back stripe"
 _LIMBS = "Legs and tail"

@@ -72,7 +72,7 @@
     "hex": "#E6E2D6"
    },
    {
-    "name": "Grey",
+    "name": "Gray",
     "hex": "#8A8D91"
    },
    {
@@ -84,7 +84,7 @@
    "vehicles": [
     "White",
     "Black",
-    "Grey",
+    "Gray",
     "Red",
     "Blue",
     "Green",
@@ -93,20 +93,20 @@
    "furniture": [
     "Brown",
     "White",
-    "Grey",
+    "Gray",
     "Black",
     "Blue",
     "Red"
    ],
    "appliances": [
     "White",
-    "Grey",
+    "Gray",
     "Black",
     "Red"
    ],
    "fixtures": [
     "White",
-    "Grey",
+    "Gray",
     "Black",
     "Brown"
    ],
@@ -122,14 +122,14 @@
     "Brown",
     "Black",
     "White",
-    "Grey",
+    "Gray",
     "Orange"
    ],
    "people": [
     "Black",
     "Brown",
     "White",
-    "Grey",
+    "Gray",
     "Blue",
     "Red",
     "Green"
@@ -137,7 +137,7 @@
    "clothing": [
     "Blue",
     "Black",
-    "Grey",
+    "Gray",
     "White",
     "Red",
     "Green",
@@ -146,7 +146,7 @@
    "building": [
     "White",
     "Red",
-    "Grey",
+    "Gray",
     "Brown",
     "Yellow",
     "Blue",
@@ -166,7 +166,7 @@
     "Orange",
     "Blue",
     "Black",
-    "Grey"
+    "Gray"
    ],
    "sports": [
     "Red",
@@ -180,14 +180,14 @@
    "decor": [
     "Brown",
     "White",
-    "Grey",
+    "Gray",
     "Black",
     "Red",
     "Blue",
     "Green"
    ],
    "sci-fi": [
-    "Grey",
+    "Gray",
     "White",
     "Blue",
     "Black",
@@ -197,11 +197,11 @@
    "nature": [
     "Green",
     "Brown",
-    "Grey",
+    "Gray",
     "Yellow"
    ],
    "equipment": [
-    "Grey",
+    "Gray",
     "Black",
     "Red",
     "Yellow",
@@ -212,7 +212,7 @@
     "Black",
     "Red",
     "Green",
-    "Grey",
+    "Gray",
     "White",
     "Brown",
     "Orange",
@@ -224,7 +224,7 @@
     "Red",
     "Black",
     "Green",
-    "Grey",
+    "Gray",
     "White"
    ]
   }
@@ -499,7 +499,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Patches, head and tail tip",
+     "part": "Markings",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -599,7 +599,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Sides, stripes, muzzle and beard",
+     "part": "Markings",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -753,6 +753,7 @@
     "chestnut",
     "farm",
     "gray",
+    "grey",
     "livestock",
     "palomino",
     "quadruped",
@@ -956,6 +957,7 @@
     "brown",
     "farm",
     "gray",
+    "grey",
     "livestock",
     "quadruped",
     "rural",
@@ -1122,7 +1124,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Breast, back and tail",
+     "part": "Breast to tail",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -1178,7 +1180,7 @@
      "hex": "#4A90E2"
     },
     {
-     "part": "Dark mark and fin edges",
+     "part": "Mark and fin edges",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -1252,7 +1254,7 @@
      "hex": "#E8922A"
     },
     {
-     "part": "White bands",
+     "part": "Bands",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
@@ -1302,6 +1304,7 @@
     "dark",
     "fish",
     "flatfish",
+    "gray",
     "grey",
     "ocean",
     "sandy",
@@ -1369,7 +1372,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A8C",
      "swap": {
       "35": "#9A9A8C",
@@ -1489,6 +1492,7 @@
     "big",
     "blue-grey",
     "fish",
+    "gray",
     "grey",
     "ocean",
     "sea",
@@ -1541,7 +1545,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#7C8088",
      "swap": {}
     },
@@ -1850,6 +1854,7 @@
    "tags": [
     "animal",
     "fish",
+    "gray",
     "grey",
     "ocean",
     "olive",
@@ -1922,7 +1927,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9EA3A6",
      "swap": {
       "10": "#9EA3A6",
@@ -1941,6 +1946,7 @@
     "animal",
     "ball",
     "fish",
+    "gray",
     "grey",
     "ocean",
     "olive",
@@ -2013,7 +2019,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9EA3A6",
      "swap": {
       "10": "#9EA3A6",
@@ -2150,7 +2156,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Back, sword and fins",
+     "part": "Upper body and fins",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
@@ -2251,7 +2257,7 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Red spots",
+     "part": "Spots",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -2366,6 +2372,7 @@
     "blue",
     "brown",
     "fish",
+    "gray",
     "grey",
     "ocean",
     "sea",
@@ -2419,7 +2426,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#5A5F66",
      "swap": {
       "63": "#5A5F66",
@@ -2466,7 +2473,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Head, gaster and legs",
+     "part": "Both ends and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -2556,7 +2563,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Yellow bands",
+     "part": "Abdomen bands",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -3091,7 +3098,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Head, spots and legs",
+     "part": "Body and spots",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -3265,7 +3272,7 @@
      "hex": "#2B3A55"
     },
     {
-     "part": "Head, antennae and legs",
+     "part": "Head end and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -3307,7 +3314,7 @@
      "hex": "#6B3A28"
     },
     {
-     "part": "Pronotum, head, antennae and legs",
+     "part": "Front end and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -3391,7 +3398,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Yellow bands and legs",
+     "part": "Bands and legs",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -3437,7 +3444,7 @@
      "hex": "#4A3322"
     },
     {
-     "part": "Snout, antennae and legs",
+     "part": "Snout end and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -3487,17 +3494,17 @@
    ],
    "paintable": [
     {
-     "part": "Orange patches",
+     "part": "Light patches",
      "swatch": 32,
      "hex": "#E08A3C"
     },
     {
-     "part": "Black patches",
+     "part": "Dark patches",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "White",
+     "part": "Coat",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -3546,6 +3553,7 @@
     "cream",
     "cream-tabby",
     "gray-tabby",
+    "grey-tabby",
     "kitten",
     "orange-tabby",
     "pet",
@@ -3727,6 +3735,8 @@
     "animal",
     "black",
     "cat",
+    "gray",
+    "gray-tabby",
     "grey",
     "grey-tabby",
     "orange",
@@ -3767,7 +3777,7 @@
      "hex": "#E08A3C"
     },
     {
-     "part": "Chest, belly, socks and muzzle",
+     "part": "Patches and socks",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -3779,7 +3789,7 @@
      "swap": {}
     },
     {
-     "name": "Grey tabby",
+     "name": "Gray tabby",
      "hex": "#5A5F66",
      "swap": {
       "32": "#7C8088",
@@ -3804,7 +3814,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#7C8088",
      "swap": {
       "32": "#7C8088",
@@ -3825,6 +3835,7 @@
     "brown-and-white",
     "cat",
     "gray-and-white",
+    "grey-and-white",
     "lilac-and-white",
     "orange-and-white",
     "pet",
@@ -3956,7 +3967,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "White",
+     "part": "Chest and legs",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -4044,7 +4055,7 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "White",
+     "part": "Coat",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -4106,6 +4117,7 @@
     "dog",
     "farm",
     "gray-brindle",
+    "grey-brindle",
     "pet",
     "quadruped",
     "red-brindle",
@@ -4144,12 +4156,12 @@
      ]
     },
     {
-     "part": "Stripes, ears and muzzle",
+     "part": "Stripes and head markings",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "White trim",
+     "part": "Trim",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -4262,12 +4274,12 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "White trim",
+     "part": "Trim",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Tan points",
+     "part": "Points",
      "swatch": 35,
      "hex": "#C49A5E"
     }
@@ -4370,17 +4382,17 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "Ruff, blaze and tail tip",
+     "part": "Ruff and markings",
      "swatch": 149,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Chest, feet and jaw",
+     "part": "Underside and feet",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Tan trim",
+     "part": "Face points",
      "swatch": 35,
      "hex": "#C49A5E",
      "with": [
@@ -4553,7 +4565,7 @@
      "hex": "#4A3322"
     },
     {
-     "part": "Tan points",
+     "part": "Points",
      "swatch": 70,
      "hex": "#B06A3B"
     }
@@ -4608,6 +4620,7 @@
     "dog",
     "gray-and-white",
     "grey",
+    "grey-and-white",
     "husky",
     "pet",
     "quadruped",
@@ -4895,6 +4908,7 @@
     "brown",
     "dog",
     "gray",
+    "grey",
     "mongrel",
     "mutt",
     "quadruped",
@@ -5199,7 +5213,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Back, flippers and flukes",
+     "part": "Back and fins",
      "swatch": 63,
      "hex": "#56708F"
     },
@@ -6503,6 +6517,7 @@
     "animal",
     "dark",
     "dolphin",
+    "gray",
     "grey",
     "mammal",
     "ocean",
@@ -6556,7 +6571,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {}
     },
@@ -7008,7 +7023,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -7154,7 +7169,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Black",
+     "part": "Body",
      "swatch": 15,
      "hex": "#2E2E32"
     },
@@ -7178,6 +7193,7 @@
     "animal",
     "cleaner-shrimp",
     "crustacean",
+    "gray",
     "grey",
     "ocean",
     "pink",
@@ -7249,7 +7265,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#B9BDB8",
      "swap": {
       "25": "#B9BDB8",
@@ -7359,6 +7375,7 @@
     "animal",
     "coast",
     "dark",
+    "gray",
     "grey",
     "mammal",
     "ocean",
@@ -7416,7 +7433,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {}
     },
@@ -7455,6 +7472,7 @@
    "type": "animals/sea/shell",
    "tags": [
     "beach",
+    "gray",
     "grey",
     "long",
     "nature",
@@ -7535,7 +7553,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#D9DCD6",
      "swap": {
       "17": "#D9DCD6",
@@ -7551,6 +7569,7 @@
    "tags": [
     "beach",
     "cockle",
+    "gray",
     "grey",
     "nature",
     "ocean",
@@ -7618,7 +7637,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8C8E92",
      "swap": {
       "35": "#8C8E92",
@@ -7938,6 +7957,7 @@
     "brown",
     "clam",
     "giant",
+    "gray",
     "grey",
     "mantle",
     "nature",
@@ -8011,7 +8031,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {}
     },
@@ -8041,6 +8061,7 @@
     "beach",
     "brown",
     "cone",
+    "gray",
     "grey",
     "limpet",
     "nature",
@@ -8110,7 +8131,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {}
     },
@@ -8132,6 +8153,7 @@
    "type": "animals/sea/shell",
    "tags": [
     "beach",
+    "gray",
     "grey",
     "nature",
     "ocean",
@@ -8203,7 +8225,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {
       "35": "#9A9A94",
@@ -8400,6 +8422,7 @@
    "tags": [
     "beach",
     "brown",
+    "gray",
     "grey",
     "nature",
     "ocean",
@@ -8471,7 +8494,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {}
     },
@@ -8954,6 +8977,7 @@
    "type": "animals/sea/shell",
    "tags": [
     "beach",
+    "gray",
     "grey",
     "nature",
     "ocean",
@@ -9025,7 +9049,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {
       "35": "#9A9A94",
@@ -9098,7 +9122,7 @@
      "hex": "#C58C65"
     },
     {
-     "part": "Fins, eyes and tips",
+     "part": "Fins and eyes",
      "swatch": 16,
      "hex": "#EFB3AC",
      "with": [
@@ -9152,6 +9176,7 @@
     "animal",
     "brittle",
     "brown",
+    "gray",
     "grey",
     "ocean",
     "red",
@@ -9220,7 +9245,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#45484E",
      "swap": {
       "36": "#45484E",
@@ -10042,6 +10067,7 @@
     "summer-red-brown",
     "tan",
     "wild",
+    "winter-gray-brown",
     "winter-grey-brown",
     "woodland"
    ],
@@ -10105,7 +10131,7 @@
      "hex": "#E8DDBE"
     },
     {
-     "part": "Belly, throat and muzzle",
+     "part": "Underside and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -10134,7 +10160,7 @@
      }
     },
     {
-     "name": "Winter grey-brown",
+     "name": "Winter gray-brown",
      "hex": "#8A7A66",
      "swap": {
       "35": "#8A7A66"
@@ -10155,6 +10181,7 @@
     "summer-red-brown",
     "tan",
     "wild",
+    "winter-gray-brown",
     "winter-grey-brown",
     "woodland"
    ],
@@ -10184,7 +10211,7 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "Belly, throat and muzzle",
+     "part": "Underside and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -10213,7 +10240,7 @@
      }
     },
     {
-     "name": "Winter grey-brown",
+     "name": "Winter gray-brown",
      "hex": "#8A7A66",
      "swap": {
       "35": "#8A7A66"
@@ -10236,6 +10263,7 @@
     "summer-red-brown",
     "tan",
     "wild",
+    "winter-gray-brown",
     "winter-grey-brown",
     "woodland",
     "young"
@@ -10271,7 +10299,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Belly, throat and muzzle",
+     "part": "Underside and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -10300,7 +10328,7 @@
      }
     },
     {
-     "name": "Winter grey-brown",
+     "name": "Winter gray-brown",
      "hex": "#8A7A66",
      "swap": {
       "35": "#8A7A66"
@@ -10349,7 +10377,7 @@
      "hex": "#E08A3C"
     },
     {
-     "part": "Belly, muzzle and tail tip",
+     "part": "Underside and markings",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -10405,6 +10433,7 @@
    "tags": [
     "animal",
     "dark",
+    "gray",
     "grey",
     "opossum",
     "pale",
@@ -10449,14 +10478,14 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Nose, feet and tail",
+     "part": "Bare skin",
      "swatch": 16,
      "hex": "#EFB3AC"
     }
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#7C8088",
      "swap": {}
     },
@@ -10483,6 +10512,7 @@
    "tags": [
     "animal",
     "dark",
+    "gray",
     "grey",
     "mask",
     "pale",
@@ -10516,7 +10546,7 @@
      "hex": "#8C8C88"
     },
     {
-     "part": "Mask, feet and tail rings",
+     "part": "Markings",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -10528,7 +10558,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8C8C88",
      "swap": {}
     },
@@ -10588,7 +10618,7 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Stripes, blaze and tail",
+     "part": "Stripes and tail",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -10650,7 +10680,10 @@
       -0.113
      ],
      "limit": -100,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -10704,7 +10737,10 @@
       0.3
      ],
      "limit": -0.4,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Top drawer",
+     "short": "Top",
+     "group": "Drawers"
     },
     "Drawer2": {
      "kind": "slide",
@@ -10719,7 +10755,10 @@
       0.3
      ],
      "limit": -0.4,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Middle drawer",
+     "short": "Middle",
+     "group": "Drawers"
     },
     "Drawer3": {
      "kind": "slide",
@@ -10734,7 +10773,10 @@
       0.3
      ],
      "limit": -0.4,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Bottom drawer",
+     "short": "Bottom",
+     "group": "Drawers"
     },
     "Door": {
      "kind": "hinge",
@@ -10749,7 +10791,10 @@
       0.316
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -10762,12 +10807,12 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Drawer and door fronts, inside",
+     "part": "Fronts and inside",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Worktop",
+     "part": "Countertop",
      "swatch": 46,
      "hex": "#9A9A94"
     }
@@ -10810,7 +10855,10 @@
       0.37
      ],
      "limit": 100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     },
     "DoorFreezer": {
      "kind": "hinge",
@@ -10825,7 +10873,10 @@
       0.37
      ],
      "limit": 100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Freezer door",
+     "short": "Freezer",
+     "group": "Doors"
     },
     "Crisper": {
      "kind": "slide",
@@ -10840,7 +10891,10 @@
       0.24
      ],
      "limit": -0.3,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Crisper",
+     "short": "Crisper",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -10905,7 +10959,10 @@
       0.37
      ],
      "limit": 100,
-     "rest": 35.0
+     "rest": 35.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     },
     "DoorFreezer": {
      "kind": "hinge",
@@ -10920,7 +10977,10 @@
       0.37
      ],
      "limit": 100,
-     "rest": 80.0
+     "rest": 80.0,
+     "label": "Freezer door",
+     "short": "Freezer",
+     "group": "Doors"
     },
     "Crisper": {
      "kind": "slide",
@@ -10935,7 +10995,10 @@
       0.24
      ],
      "limit": -0.3,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Crisper",
+     "short": "Crisper",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -11005,7 +11068,10 @@
       0.38
      ],
      "limit": -100,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorR": {
      "kind": "hinge",
@@ -11020,7 +11086,10 @@
       0.38
      ],
      "limit": 100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     },
     "DrawerFreezer": {
      "kind": "slide",
@@ -11035,7 +11104,10 @@
       0.36
      ],
      "limit": -0.4,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Freezer drawer",
+     "short": "Freezer",
+     "group": "Drawers"
     },
     "Crisper": {
      "kind": "slide",
@@ -11050,7 +11122,10 @@
       0.24
      ],
      "limit": -0.3,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Crisper",
+     "short": "Crisper",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -11073,7 +11148,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Base, handles and dispenser recess",
+     "part": "Trim and dispenser recess",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -11117,7 +11192,10 @@
       0.38
      ],
      "limit": -100,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorR": {
      "kind": "hinge",
@@ -11132,7 +11210,10 @@
       0.38
      ],
      "limit": 100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     },
     "DrawerFreezer": {
      "kind": "slide",
@@ -11147,7 +11228,10 @@
       0.36
      ],
      "limit": -0.4,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Freezer drawer",
+     "short": "Freezer",
+     "group": "Drawers"
     },
     "Crisper": {
      "kind": "slide",
@@ -11162,7 +11246,10 @@
       0.24
      ],
      "limit": -0.3,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Crisper",
+     "short": "Crisper",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -11229,7 +11316,10 @@
       0.386
      ],
      "limit": 100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     },
     "Crisper": {
      "kind": "slide",
@@ -11244,7 +11334,10 @@
       0.24
      ],
      "limit": -0.3,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Crisper",
+     "short": "Crisper",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -11302,7 +11395,10 @@
       0.2163
      ],
      "limit": -105,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -11316,7 +11412,7 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "Inside, handle and buttons",
+     "part": "Inside and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -11361,7 +11457,10 @@
       -0.0
      ],
      "limit": -0.3,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rack",
+     "short": "Rack",
+     "group": "Other"
     },
     "Door": {
      "kind": "hinge",
@@ -11376,7 +11475,10 @@
       0.362
      ],
      "limit": 90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -11390,12 +11492,12 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "Burner rings and oven inside",
+     "part": "Burners and oven inside",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Hob top, knobs and window frame",
+     "part": "Stovetop and fittings",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -11440,7 +11542,10 @@
       -0.0
      ],
      "limit": -0.05,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Lever",
+     "short": "Lever",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -11459,7 +11564,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Base, slots and lever",
+     "part": "Trim and slots",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -11499,7 +11604,10 @@
       0.3565
      ],
      "limit": 110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -11562,7 +11670,10 @@
       0.345
      ],
      "limit": -0.115,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Detergent",
+     "short": "Detergent",
+     "group": "Other"
     },
     "Door": {
      "kind": "hinge",
@@ -11577,7 +11688,10 @@
       0.3565
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -11643,7 +11757,10 @@
       0.35
      ],
      "limit": -0.35,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Tray 1",
+     "short": "Tray 1",
+     "group": "Other"
     },
     "Tray2": {
      "kind": "slide",
@@ -11658,7 +11775,10 @@
       0.35
      ],
      "limit": -0.35,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Tray 2",
+     "short": "Tray 2",
+     "group": "Other"
     },
     "Tray3": {
      "kind": "slide",
@@ -11673,7 +11793,10 @@
       0.35
      ],
      "limit": -0.35,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Tray 3",
+     "short": "Tray 3",
+     "group": "Other"
     },
     "Lid": {
      "kind": "hinge",
@@ -11688,7 +11811,10 @@
       -0.326
      ],
      "limit": -80,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -11701,12 +11827,12 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "Trays, scanner deck and output tray",
+     "part": "Trays and scanner deck",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
     {
-     "part": "Tray insides and control panel",
+     "part": "Tray insides and controls",
      "swatch": 130,
      "hex": "#5C6066"
     },
@@ -11753,7 +11879,10 @@
       0.19
      ],
      "limit": -0.14,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Tray",
+     "short": "Tray",
+     "group": "Other"
     },
     "Cover": {
      "kind": "hinge",
@@ -11768,7 +11897,10 @@
       -0.175
      ],
      "limit": -70,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Cover",
+     "short": "Cover",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -11791,7 +11923,7 @@
      "hex": "#B8BBBE"
     },
     {
-     "part": "Glass",
+     "part": "Scanner glass",
      "swatch": 41,
      "hex": "#9FC8D8"
     },
@@ -11837,7 +11969,10 @@
       0.13
      ],
      "limit": -0.17,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Bin",
+     "short": "Bin",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -11897,7 +12032,10 @@
       0.1805
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -11915,7 +12053,7 @@
      "hex": "#B8BBBE"
     },
     {
-     "part": "Base, top plate and tap panel",
+     "part": "Base and panels",
      "swatch": 130,
      "hex": "#5C6066"
     },
@@ -11964,7 +12102,10 @@
       0.1
      ],
      "limit": 0.2,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left mallet",
+     "short": "Left mallet",
+     "group": "Other"
     },
     "MalletR": {
      "kind": "slide",
@@ -11979,7 +12120,10 @@
       -0.14
      ],
      "limit": 0.2,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right mallet",
+     "short": "Right mallet",
+     "group": "Other"
     },
     "Puck": {
      "kind": "slide",
@@ -11994,7 +12138,10 @@
       0.2
      ],
      "limit": 0.3,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Puck",
+     "short": "Puck",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12069,7 +12216,10 @@
       -0.08
      ],
      "limit": 18,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left stick",
+     "short": "Left stick",
+     "group": "Other"
     },
     "StickR": {
      "kind": "hinge",
@@ -12084,7 +12234,10 @@
       0.08
      ],
      "limit": 18,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right stick",
+     "short": "Right stick",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12159,7 +12312,10 @@
       0.3
      ],
      "limit": 18,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Stick",
+     "short": "Stick",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12233,7 +12389,10 @@
       0.33
      ],
      "limit": 18,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left stick",
+     "short": "Left stick",
+     "group": "Other"
     },
     "StickR": {
      "kind": "hinge",
@@ -12248,7 +12407,10 @@
       0.33
      ],
      "limit": 18,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right stick",
+     "short": "Right stick",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12317,7 +12479,10 @@
       0.3
      ],
      "limit": 0.08,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left gun",
+     "short": "Left gun",
+     "group": "Other"
     },
     "GunR": {
      "kind": "slide",
@@ -12332,7 +12497,10 @@
       0.3
      ],
      "limit": 0.08,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right gun",
+     "short": "Right gun",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12400,7 +12568,10 @@
       0.3
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Trackball",
+     "short": "Trackball",
+     "group": "Other"
     },
     "Spinner": {
      "kind": "spin",
@@ -12415,7 +12586,10 @@
       0.3
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Spinner",
+     "short": "Spinner",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12483,7 +12657,10 @@
       0.21
      ],
      "limit": 18,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Stick",
+     "short": "Stick",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12552,7 +12729,10 @@
       0.08
      ],
      "limit": 90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Wheel",
+     "short": "Wheel",
+     "group": "Wheels"
     },
     "PedalL": {
      "kind": "hinge",
@@ -12567,7 +12747,10 @@
       -0.087
      ],
      "limit": -8,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left pedal",
+     "short": "Left pedal",
+     "group": "Other"
     },
     "PedalR": {
      "kind": "hinge",
@@ -12582,7 +12765,10 @@
       -0.087
      ],
      "limit": -8,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right pedal",
+     "short": "Right pedal",
+     "group": "Other"
     },
     "Shifter": {
      "kind": "hinge",
@@ -12597,7 +12783,10 @@
       0.045
      ],
      "limit": 20,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Shifter",
+     "short": "Shifter",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12670,7 +12859,10 @@
       0.44
      ],
      "limit": -60,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Flap",
+     "short": "Flap",
+     "group": "Other"
     },
     "Carriage": {
      "kind": "slide",
@@ -12685,7 +12877,10 @@
       0.27
      ],
      "limit": 0.53,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Carriage",
+     "short": "Carriage",
+     "group": "Other"
     },
     "Trolley": {
      "kind": "slide",
@@ -12700,7 +12895,10 @@
       0.27
      ],
      "limit": 0.48,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Trolley",
+     "short": "Trolley",
+     "group": "Other"
     },
     "Claw": {
      "kind": "slide",
@@ -12715,7 +12913,10 @@
       0.27
      ],
      "limit": -0.3,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Claw",
+     "short": "Claw",
+     "group": "Other"
     },
     "Prong1": {
      "kind": "hinge",
@@ -12730,7 +12931,10 @@
       0.27
      ],
      "limit": -30,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Prong 1",
+     "short": "Prong 1",
+     "group": "Other"
     },
     "Prong2": {
      "kind": "hinge",
@@ -12745,7 +12949,10 @@
       0.228
      ],
      "limit": 30,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Prong 2",
+     "short": "Prong 2",
+     "group": "Other"
     },
     "Prong3": {
      "kind": "hinge",
@@ -12760,7 +12967,10 @@
       0.27
      ],
      "limit": 30,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Prong 3",
+     "short": "Prong 3",
+     "group": "Other"
     },
     "Prong4": {
      "kind": "hinge",
@@ -12775,7 +12985,10 @@
       0.312
      ],
      "limit": -30,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Prong 4",
+     "short": "Prong 4",
+     "group": "Other"
     },
     "Stick": {
      "kind": "hinge",
@@ -12790,7 +13003,10 @@
       0.5
      ],
      "limit": 18,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Stick",
+     "short": "Stick",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12860,7 +13076,10 @@
       0.06
      ],
      "limit": -90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Basket",
+     "short": "Basket",
+     "group": "Other"
     },
     "Carafe": {
      "kind": "slide",
@@ -12875,7 +13094,10 @@
       0.06
      ],
      "limit": -0.2,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Carafe",
+     "short": "Carafe",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -12939,7 +13161,10 @@
       -0.187
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -12990,7 +13215,7 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Plinth, record and buttons",
+     "part": "Plinth and playing parts",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -13049,7 +13274,10 @@
       -0.226
      ],
      "limit": 75,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Flap",
+     "short": "Flap",
+     "group": "Other"
     },
     "FlipperL": {
      "kind": "hinge",
@@ -13064,7 +13292,10 @@
       0.49
      ],
      "limit": 50,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left flipper",
+     "short": "Left flipper",
+     "group": "Other"
     },
     "FlipperR": {
      "kind": "hinge",
@@ -13079,7 +13310,10 @@
       0.49
      ],
      "limit": -50,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right flipper",
+     "short": "Right flipper",
+     "group": "Other"
     },
     "Plunger": {
      "kind": "slide",
@@ -13094,7 +13328,10 @@
       0.6137
      ],
      "limit": -0.05,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Plunger",
+     "short": "Plunger",
+     "group": "Other"
     },
     "Ball": {
      "kind": "spin",
@@ -13109,7 +13346,10 @@
       0.6
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -13182,7 +13422,10 @@
       -0.226
      ],
      "limit": 75,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Flap",
+     "short": "Flap",
+     "group": "Other"
     },
     "FlipperL": {
      "kind": "hinge",
@@ -13197,7 +13440,10 @@
       0.49
      ],
      "limit": 50,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left flipper",
+     "short": "Left flipper",
+     "group": "Other"
     },
     "FlipperR": {
      "kind": "hinge",
@@ -13212,7 +13458,10 @@
       0.49
      ],
      "limit": -50,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right flipper",
+     "short": "Right flipper",
+     "group": "Other"
     },
     "Plunger": {
      "kind": "slide",
@@ -13227,7 +13476,10 @@
       0.6137
      ],
      "limit": -0.05,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Plunger",
+     "short": "Plunger",
+     "group": "Other"
     },
     "Ball": {
      "kind": "spin",
@@ -13242,7 +13494,10 @@
       0.6
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -13315,7 +13570,10 @@
       -0.226
      ],
      "limit": 75,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Flap",
+     "short": "Flap",
+     "group": "Other"
     },
     "FlipperL": {
      "kind": "hinge",
@@ -13330,7 +13588,10 @@
       0.49
      ],
      "limit": 50,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left flipper",
+     "short": "Left flipper",
+     "group": "Other"
     },
     "FlipperR": {
      "kind": "hinge",
@@ -13345,7 +13606,10 @@
       0.49
      ],
      "limit": -50,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right flipper",
+     "short": "Right flipper",
+     "group": "Other"
     },
     "Plunger": {
      "kind": "slide",
@@ -13360,7 +13624,10 @@
       0.6137
      ],
      "limit": -0.05,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Plunger",
+     "short": "Plunger",
+     "group": "Other"
     },
     "Ball": {
      "kind": "spin",
@@ -13375,7 +13642,10 @@
       0.6
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -13448,7 +13718,10 @@
       1.3975
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ball 1",
+     "short": "Ball 1",
+     "group": "Other"
     },
     "Ball2": {
      "kind": "spin",
@@ -13463,7 +13736,10 @@
       1.3195
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ball 2",
+     "short": "Ball 2",
+     "group": "Other"
     },
     "Ball3": {
      "kind": "spin",
@@ -13478,7 +13754,10 @@
       1.2415
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ball 3",
+     "short": "Ball 3",
+     "group": "Other"
     },
     "Ball4": {
      "kind": "spin",
@@ -13493,7 +13772,10 @@
       1.1635
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ball 4",
+     "short": "Ball 4",
+     "group": "Other"
     },
     "Ball5": {
      "kind": "spin",
@@ -13508,7 +13790,10 @@
       1.0855
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ball 5",
+     "short": "Ball 5",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -13522,7 +13807,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Legs, gutter and back",
+     "part": "Frame and gutter",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -13578,7 +13863,10 @@
       0.4155
      ],
      "limit": -100,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     },
     "Flap": {
      "kind": "hinge",
@@ -13593,7 +13881,10 @@
       0.4145
      ],
      "limit": -60,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Flap",
+     "short": "Flap",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -13659,7 +13950,10 @@
       15.26
      ],
      "limit": -4.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorR": {
      "kind": "slide",
@@ -13674,7 +13968,10 @@
       15.26
      ],
      "limit": 4.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -13776,7 +14073,10 @@
       15.26
      ],
      "limit": 4.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -13873,7 +14173,10 @@
       0.446
      ],
      "limit": 0.42,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -13953,7 +14256,10 @@
       8.863
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -14063,7 +14369,10 @@
       8.863
      ],
      "limit": 100.0,
-     "rest": 22.0
+     "rest": 22.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -14166,7 +14475,10 @@
       0.868
      ],
      "limit": 100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -14242,7 +14554,10 @@
       1.863
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -14343,7 +14658,10 @@
       1.863
      ],
      "limit": 100.0,
-     "rest": 22.0
+     "rest": 22.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -14440,7 +14758,10 @@
       2.3223
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -14626,7 +14947,10 @@
       4.863
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -14728,7 +15052,10 @@
       4.863
      ],
      "limit": 100.0,
-     "rest": 22.0
+     "rest": 22.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -14953,7 +15280,10 @@
       3.863
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -15053,7 +15383,10 @@
       3.863
      ],
      "limit": 100.0,
-     "rest": 22.0
+     "rest": 22.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -15149,7 +15482,10 @@
       2.452
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -15225,7 +15561,10 @@
       2.452
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -15303,7 +15642,10 @@
       3.863
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -15403,7 +15745,10 @@
       3.863
      ],
      "limit": 100.0,
-     "rest": 22.0
+     "rest": 22.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -15503,7 +15848,10 @@
       1.663
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -15611,7 +15959,10 @@
       1.663
      ],
      "limit": 100.0,
-     "rest": 22.0
+     "rest": 22.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -16048,12 +16399,12 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "Blue mug",
+     "part": "Left mug",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Red mug",
+     "part": "Right mug",
      "swatch": 102,
      "hex": "#C0392B"
     },
@@ -16153,7 +16504,10 @@
       -0.0
      ],
      "limit": 176,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Handle",
+     "short": "Handle",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -16389,17 +16743,17 @@
      "hex": "#2B3A55"
     },
     {
-     "part": "Red pot",
+     "part": "Large pot",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Blue pot",
+     "part": "Middle pot",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Green pot",
+     "part": "Small pot",
      "swatch": 39,
      "hex": "#3F7D3A"
     }
@@ -16480,6 +16834,7 @@
     "case",
     "cooking",
     "gas",
+    "gray",
     "green",
     "grey",
     "kitchen",
@@ -16513,7 +16868,10 @@
       -0.176
      ],
      "limit": -105,
-     "rest": -105
+     "rest": -105,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -16557,7 +16915,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#B8BBBE",
      "swap": {
       "39": "#B8BBBE",
@@ -16686,7 +17044,10 @@
       -0.0
      ],
      "limit": -90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left leg",
+     "short": "Left leg",
+     "group": "Other"
     },
     "LegRight": {
      "kind": "hinge",
@@ -16701,7 +17062,10 @@
       -0.0
      ],
      "limit": 90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right leg",
+     "short": "Right leg",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -17034,7 +17398,10 @@
       -0.475
      ],
      "limit": 110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Grate",
+     "short": "Grate",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -17746,7 +18113,10 @@
       -0.076
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -18007,7 +18377,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Shaft and blade",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -18342,6 +18712,7 @@
     "camping",
     "campsite",
     "fishing",
+    "gray",
     "green",
     "grey",
     "hooks",
@@ -18381,7 +18752,10 @@
      "rest": 0.06,
      "under": [
       "Lid"
-     ]
+     ],
+     "label": "Tray",
+     "short": "Tray",
+     "group": "Other"
     },
     "Lid": {
      "kind": "hinge",
@@ -18396,7 +18770,10 @@
       -0.12
      ],
      "limit": -105,
-     "rest": -105
+     "rest": -105,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -18430,7 +18807,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "39": "#8A8D91"
@@ -18748,7 +19125,10 @@
       0.032
      ],
      "limit": 30,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Gate",
+     "short": "Gate",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -18825,22 +19205,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Blue towel",
+     "part": "Right towel",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Red towel",
+     "part": "Left towel",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "White stripes",
+     "part": "Left towel stripe",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Cream stripes",
+     "part": "Right towel stripe",
      "swatch": 73,
      "hex": "#E8D9A0"
     }
@@ -18917,7 +19297,10 @@
       -0.036
      ],
      "limit": -120,
-     "rest": -120
+     "rest": -120,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -19044,7 +19427,7 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Woods",
+     "part": "Woodland",
      "swatch": 56,
      "hex": "#5E7F5A"
     }
@@ -19239,7 +19622,7 @@
    ],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Stick",
      "swatch": 94,
      "hex": "#7B5A3C"
     },
@@ -19317,7 +19700,10 @@
       -0.0
      ],
      "limit": -180,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Blade",
+     "short": "Blade",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -19852,6 +20238,7 @@
     "chair",
     "folding",
     "furniture",
+    "gray",
     "green",
     "grey",
     "new",
@@ -19905,7 +20292,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
@@ -19933,6 +20320,7 @@
     "chair",
     "folding",
     "furniture",
+    "gray",
     "green-stripe",
     "grey",
     "new",
@@ -19992,7 +20380,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "5": "#8A8D91",
@@ -20014,6 +20402,7 @@
     "chair",
     "folding",
     "furniture",
+    "gray",
     "green",
     "grey",
     "outdoor",
@@ -20068,7 +20457,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91"
@@ -20095,6 +20484,7 @@
     "canvas",
     "folding",
     "furniture",
+    "gray",
     "green",
     "grey",
     "outdoor",
@@ -20153,7 +20543,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "35": "#8A8D91"
@@ -20173,6 +20563,7 @@
     "camping-ground",
     "campsite",
     "gazebo",
+    "gray",
     "green",
     "grey",
     "market",
@@ -20241,7 +20632,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91",
@@ -20268,6 +20659,7 @@
     "camping",
     "camping-ground",
     "campsite",
+    "gray",
     "green",
     "grey",
     "new",
@@ -20346,7 +20738,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "124": "#8A8D91",
@@ -20368,6 +20760,7 @@
     "camping-ground",
     "campsite",
     "fly",
+    "gray",
     "green",
     "grey",
     "new",
@@ -20436,7 +20829,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91",
@@ -20468,6 +20861,7 @@
     "campsite",
     "door",
     "gazebo",
+    "gray",
     "green",
     "grey",
     "insect",
@@ -20503,7 +20897,10 @@
       1.47
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -20560,7 +20957,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91",
@@ -20581,6 +20978,7 @@
     "camping-ground",
     "campsite",
     "cover",
+    "gray",
     "green",
     "grey",
     "lean-to",
@@ -20650,7 +21048,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "103": "#8A8D91",
@@ -20670,6 +21068,7 @@
     "camping-ground",
     "campsite",
     "cover",
+    "gray",
     "green",
     "grey",
     "new",
@@ -20732,7 +21131,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91"
@@ -20752,6 +21151,7 @@
     "campsite",
     "door",
     "family",
+    "gray",
     "green",
     "grey",
     "large",
@@ -20787,7 +21187,10 @@
       1.3556
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     },
     "ZipPull": {
      "kind": "slide",
@@ -20802,7 +21205,10 @@
       1.3636
      ],
      "limit": 1.65,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Zipper pull",
+     "short": "Zipper pull",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -20859,7 +21265,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91",
@@ -20882,6 +21288,7 @@
     "campsite",
     "damaged",
     "fallen",
+    "gray",
     "green",
     "grey",
     "orange",
@@ -20954,7 +21361,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "124": "#8A8D91",
@@ -20976,6 +21383,7 @@
     "dome",
     "door",
     "flap",
+    "gray",
     "green",
     "grey",
     "new",
@@ -21009,7 +21417,10 @@
       1.1982
      ],
      "limit": -120,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -21066,7 +21477,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "124": "#8A8D91",
@@ -21088,6 +21499,7 @@
     "dome",
     "door",
     "flap",
+    "gray",
     "green",
     "grey",
     "new",
@@ -21122,7 +21534,10 @@
       0.7982
      ],
      "limit": -54,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -21179,7 +21594,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91",
@@ -21201,6 +21616,7 @@
     "campsite",
     "door",
     "flaps",
+    "gray",
     "green",
     "grey",
     "new",
@@ -21235,7 +21651,10 @@
       1.0556
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorRight": {
      "kind": "hinge",
@@ -21250,7 +21669,10 @@
       1.0556
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -21307,7 +21729,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "63": "#8A8D91",
@@ -21328,6 +21750,7 @@
     "camping-ground",
     "campsite",
     "door",
+    "gray",
     "green",
     "grey",
     "mustard",
@@ -21364,7 +21787,10 @@
       1.1056
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -21429,7 +21855,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "57": "#8A8D91",
@@ -21450,6 +21876,7 @@
     "camping-ground",
     "campsite",
     "damaged",
+    "gray",
     "green",
     "grey",
     "orange",
@@ -21484,7 +21911,10 @@
       1.0556
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -21541,7 +21971,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91",
@@ -21562,6 +21992,7 @@
     "campsite",
     "canvas",
     "doors",
+    "gray",
     "green",
     "grey",
     "hunting",
@@ -21598,7 +22029,10 @@
       1.2056
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorRight": {
      "kind": "hinge",
@@ -21613,7 +22047,10 @@
       1.2056
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -21670,7 +22107,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "35": "#8A8D91",
@@ -21691,6 +22128,7 @@
     "camping",
     "campsite",
     "game",
+    "gray",
     "green",
     "grey",
     "new",
@@ -21742,7 +22180,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91"
@@ -21763,6 +22201,7 @@
     "campsite",
     "dark-grey",
     "doors",
+    "gray",
     "green",
     "grey",
     "new",
@@ -21796,7 +22235,10 @@
       0.37
      ],
      "limit": -110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorRight": {
      "kind": "hinge",
@@ -21811,7 +22253,10 @@
       0.37
      ],
      "limit": 110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -21845,7 +22290,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#B8BBBE",
      "swap": {
       "130": "#B8BBBE"
@@ -22535,6 +22980,7 @@
     "camp",
     "camping",
     "campsite",
+    "gray",
     "green",
     "grey",
     "new",
@@ -22600,7 +23046,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "124": "#8A8D91"
@@ -22619,6 +23065,7 @@
     "camping",
     "campsite",
     "down",
+    "gray",
     "green",
     "grey",
     "hood",
@@ -22684,7 +23131,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "63": "#8A8D91"
@@ -22702,6 +23149,7 @@
     "camp",
     "camping",
     "campsite",
+    "gray",
     "green",
     "grey",
     "lining",
@@ -22768,7 +23216,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91"
@@ -22787,6 +23235,7 @@
     "camping",
     "campsite",
     "flannel",
+    "gray",
     "green",
     "grey",
     "new",
@@ -22851,7 +23300,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "35": "#8A8D91"
@@ -22871,6 +23320,7 @@
     "campsite",
     "canvas",
     "folding",
+    "gray",
     "green",
     "grey",
     "new",
@@ -22937,7 +23387,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91",
@@ -22957,6 +23407,7 @@
     "camping",
     "campsite",
     "foam",
+    "gray",
     "green",
     "grey",
     "new",
@@ -23019,7 +23470,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "125": "#8A8D91"
@@ -23038,6 +23489,7 @@
     "camping",
     "campsite",
     "foam",
+    "gray",
     "green",
     "grey",
     "new",
@@ -23101,7 +23553,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "125": "#8A8D91"
@@ -23121,6 +23573,7 @@
     "camping",
     "campsite",
     "double",
+    "gray",
     "green",
     "grey",
     "inflatable",
@@ -23189,7 +23642,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "63": "#8A8D91",
@@ -23209,6 +23662,7 @@
     "camping",
     "campsite",
     "cushion",
+    "gray",
     "green",
     "grey",
     "headrest",
@@ -23270,7 +23724,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "63": "#8A8D91"
@@ -23290,6 +23744,7 @@
     "campsite",
     "coat",
     "cushion",
+    "gray",
     "green",
     "grey",
     "jacket",
@@ -23343,7 +23798,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "56": "#8A8D91"
@@ -23590,7 +24045,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Scarf",
      "swatch": 13,
      "hex": "#B8443B"
     },
@@ -23626,7 +24081,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Uppers",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -23667,7 +24122,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Fabric",
+     "part": "Dress",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -23698,7 +24153,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Fabric",
+     "part": "Jacket",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -23730,7 +24185,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bottom pair",
      "swatch": 12,
      "hex": "#3F5F8C"
     },
@@ -23771,7 +24226,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Fabric",
+     "part": "Shirt",
      "swatch": 12,
      "hex": "#3F5F8C"
     }
@@ -23803,7 +24258,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Middle towel",
      "swatch": 63,
      "hex": "#56708F"
     },
@@ -23902,6 +24357,7 @@
     "copper",
     "cradle",
     "firewood",
+    "gray",
     "grey",
     "hearth",
     "hoop",
@@ -23955,7 +24411,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "3": "#8A8D91",
@@ -23973,6 +24429,7 @@
     "brown",
     "flower",
     "garden",
+    "gray",
     "grey",
     "new",
     "planter",
@@ -24015,7 +24472,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "79": "#8A8D91"
@@ -24078,7 +24535,10 @@
       -0.19
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -24086,7 +24546,7 @@
    "interactions": "models/GC_Hamper_01.interactions.json",
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Slats and lid",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -24136,6 +24596,7 @@
     "canvas",
     "cart",
     "castors",
+    "gray",
     "green",
     "grey",
     "hotel",
@@ -24198,7 +24659,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "62": "#8A8D91"
@@ -24216,6 +24677,7 @@
     "brown",
     "compost",
     "garden",
+    "gray",
     "green",
     "grey",
     "hatch",
@@ -24247,7 +24709,10 @@
       0.356
      ],
      "limit": 90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Hatch",
+     "short": "Hatch",
+     "group": "Other"
     },
     "Lid": {
      "kind": "hinge",
@@ -24262,7 +24727,10 @@
       -0.292
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -24302,7 +24770,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "91": "#8A8D91"
@@ -24351,7 +24819,10 @@
       -0.34
      ],
      "limit": -214,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -24411,6 +24882,7 @@
     "bottles",
     "cans",
     "curb",
+    "gray",
     "green",
     "grey",
     "new",
@@ -24460,7 +24932,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
@@ -24715,7 +25187,10 @@
       0.23
      ],
      "limit": 240,
-     "rest": 230
+     "rest": 230,
+     "label": "Front flap",
+     "short": "Front flap",
+     "group": "Other"
     },
     "FlapBack": {
      "kind": "hinge",
@@ -24730,7 +25205,10 @@
       -0.23
      ],
      "limit": -240,
-     "rest": -140
+     "rest": -140,
+     "label": "Back flap",
+     "short": "Back flap",
+     "group": "Other"
     },
     "FlapLeft": {
      "kind": "hinge",
@@ -24749,7 +25227,10 @@
      "under": [
       "FlapFront",
       "FlapBack"
-     ]
+     ],
+     "label": "Left flap",
+     "short": "Left flap",
+     "group": "Other"
     },
     "FlapRight": {
      "kind": "hinge",
@@ -24768,7 +25249,10 @@
      "under": [
       "FlapFront",
       "FlapBack"
-     ]
+     ],
+     "label": "Right flap",
+     "short": "Right flap",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -24927,7 +25411,10 @@
       0.23
      ],
      "limit": 240,
-     "rest": 230
+     "rest": 230,
+     "label": "Front flap",
+     "short": "Front flap",
+     "group": "Other"
     },
     "FlapBack": {
      "kind": "hinge",
@@ -24942,7 +25429,10 @@
       -0.23
      ],
      "limit": -240,
-     "rest": -140
+     "rest": -140,
+     "label": "Back flap",
+     "short": "Back flap",
+     "group": "Other"
     },
     "FlapLeft": {
      "kind": "hinge",
@@ -24961,7 +25451,10 @@
      "under": [
       "FlapFront",
       "FlapBack"
-     ]
+     ],
+     "label": "Left flap",
+     "short": "Left flap",
+     "group": "Other"
     },
     "FlapRight": {
      "kind": "hinge",
@@ -24980,7 +25473,10 @@
      "under": [
       "FlapFront",
       "FlapBack"
-     ]
+     ],
+     "label": "Right flap",
+     "short": "Right flap",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -25139,7 +25635,10 @@
       0.155
      ],
      "limit": 240,
-     "rest": 230
+     "rest": 230,
+     "label": "Front flap",
+     "short": "Front flap",
+     "group": "Other"
     },
     "FlapBack": {
      "kind": "hinge",
@@ -25154,7 +25653,10 @@
       -0.155
      ],
      "limit": -240,
-     "rest": -140
+     "rest": -140,
+     "label": "Back flap",
+     "short": "Back flap",
+     "group": "Other"
     },
     "FlapLeft": {
      "kind": "hinge",
@@ -25173,7 +25675,10 @@
      "under": [
       "FlapFront",
       "FlapBack"
-     ]
+     ],
+     "label": "Left flap",
+     "short": "Left flap",
+     "group": "Other"
     },
     "FlapRight": {
      "kind": "hinge",
@@ -25192,7 +25697,10 @@
      "under": [
       "FlapFront",
       "FlapBack"
-     ]
+     ],
+     "label": "Right flap",
+     "short": "Right flap",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -25314,6 +25822,7 @@
     "blue",
     "crate",
     "dairy",
+    "gray",
     "green",
     "grey",
     "milk",
@@ -25371,7 +25880,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "13": "#8A8D91"
@@ -25419,7 +25928,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Slats",
      "swatch": 0,
      "hex": "#C9A06A"
     }
@@ -25469,6 +25978,7 @@
     "blue",
     "box",
     "clear",
+    "gray",
     "green",
     "grey",
     "latch",
@@ -25503,7 +26013,10 @@
       -0.0
      ],
      "limit": -95,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left latch",
+     "short": "Left latch",
+     "group": "Other"
     },
     "LatchRight": {
      "kind": "hinge",
@@ -25518,7 +26031,10 @@
       -0.0
      ],
      "limit": 95,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right latch",
+     "short": "Right latch",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -25559,7 +26075,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
@@ -25574,6 +26090,7 @@
    "tags": [
     "bin",
     "black",
+    "gray-and-blue",
     "green",
     "grey-and-blue",
     "moving",
@@ -25608,7 +26125,10 @@
       0.214
      ],
      "limit": 265,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front lid",
+     "short": "Front",
+     "group": "Lids"
     },
     "LidBack": {
      "kind": "hinge",
@@ -25623,7 +26143,10 @@
       -0.214
      ],
      "limit": -265,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Back lid",
+     "short": "Back",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -25643,7 +26166,7 @@
    ],
    "paints": [
     {
-     "name": "Grey and blue",
+     "name": "Gray and blue",
      "hex": "#B8BBBE",
      "swap": {}
     },
@@ -25685,6 +26208,7 @@
     "box",
     "brown",
     "can",
+    "gray",
     "grey",
     "military",
     "new",
@@ -25715,7 +26239,10 @@
       -0.0
      ],
      "limit": -115,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -25740,7 +26267,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "91": "#8A8D91"
@@ -25809,7 +26336,10 @@
       -0.207
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -25866,6 +26396,7 @@
     "chest",
     "drawers",
     "garage",
+    "gray",
     "grey",
     "new",
     "red",
@@ -25898,7 +26429,10 @@
       0.234
      ],
      "limit": -0.28,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Drawer 1 (top)",
+     "short": "1 (top)",
+     "group": "Drawers"
     },
     "Drawer2": {
      "kind": "slide",
@@ -25913,7 +26447,10 @@
       0.234
      ],
      "limit": -0.28,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Drawer 2",
+     "short": "2",
+     "group": "Drawers"
     },
     "Drawer3": {
      "kind": "slide",
@@ -25928,7 +26465,10 @@
       0.234
      ],
      "limit": -0.28,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Drawer 3",
+     "short": "3",
+     "group": "Drawers"
     },
     "Drawer4": {
      "kind": "slide",
@@ -25943,7 +26483,10 @@
       0.234
      ],
      "limit": -0.28,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Drawer 4",
+     "short": "4",
+     "group": "Drawers"
     },
     "Drawer5": {
      "kind": "slide",
@@ -25958,7 +26501,10 @@
       0.234
      ],
      "limit": -0.28,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Drawer 5",
+     "short": "5",
+     "group": "Drawers"
     },
     "Lid": {
      "kind": "hinge",
@@ -25973,7 +26519,10 @@
       -0.234
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -26019,7 +26568,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "13": "#8A8D91"
@@ -26116,6 +26665,7 @@
     "blue",
     "cradle",
     "drum",
+    "gray",
     "green",
     "grey",
     "new",
@@ -26150,7 +26700,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Tap levers",
+     "part": "Faucet levers",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -26176,7 +26726,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
@@ -26201,6 +26751,7 @@
     "blue",
     "drum",
     "farm",
+    "gray",
     "green",
     "grey",
     "industrial",
@@ -26268,7 +26819,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
@@ -26287,6 +26838,7 @@
     "blue",
     "damaged",
     "drum",
+    "gray",
     "green",
     "grey",
     "industrial",
@@ -26318,7 +26870,7 @@
      "hex": "#2F5F8F"
     },
     {
-     "part": "Rust",
+     "part": "Rust patches",
      "swatch": 4,
      "hex": "#9A5A3A"
     }
@@ -26358,7 +26910,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
@@ -26375,6 +26927,7 @@
     "black",
     "blue",
     "drum",
+    "gray",
     "green",
     "grey",
     "industrial",
@@ -26440,7 +26993,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "7": "#8A8D91"
@@ -26458,6 +27011,7 @@
     "container",
     "doors",
     "freight",
+    "gray",
     "green",
     "grey",
     "industrial",
@@ -26494,7 +27048,10 @@
      "rest": 0.0,
      "under": [
       "DoorRight"
-     ]
+     ],
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorRight": {
      "kind": "hinge",
@@ -26509,7 +27066,10 @@
       3.0335
      ],
      "limit": 260,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -26553,7 +27113,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "5": "#8A8D91"
@@ -26588,6 +27148,7 @@
     "doors",
     "faded-blue",
     "freight",
+    "gray",
     "green",
     "grey",
     "orange",
@@ -26622,7 +27183,10 @@
      "rest": 0,
      "under": [
       "DoorRight"
-     ]
+     ],
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorRight": {
      "kind": "hinge",
@@ -26637,7 +27201,10 @@
       3.0335
      ],
      "limit": 260,
-     "rest": 25
+     "rest": 25,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -26660,7 +27227,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Rust",
+     "part": "Rust patches",
      "swatch": 4,
      "hex": "#9A5A3A"
     }
@@ -26686,7 +27253,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "63": "#8A8D91"
@@ -26751,7 +27318,7 @@
      "hex": "#C98A4B"
     },
     {
-     "part": "Wood",
+     "part": "Pallet boards",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -26901,7 +27468,7 @@
    ],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Deck boards",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -27009,6 +27576,7 @@
     "black-and-white",
     "cylinder",
     "gas",
+    "gray",
     "green-and-white",
     "grey",
     "new",
@@ -27072,7 +27640,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "39": "#8A8D91",
@@ -27089,6 +27657,7 @@
     "basement",
     "black",
     "fuel",
+    "gray",
     "green",
     "grey",
     "heating",
@@ -27126,7 +27695,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {}
     },
@@ -27247,6 +27816,7 @@
     "camping",
     "cylinder",
     "gas",
+    "gray",
     "green",
     "grey",
     "grill",
@@ -27281,7 +27851,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "6": "#8A8D91"
@@ -27304,6 +27874,7 @@
     "dome",
     "farm",
     "gas",
+    "gray",
     "green",
     "grey",
     "heating",
@@ -27337,7 +27908,10 @@
       -0.183
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Dome",
+     "short": "Dome",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -27362,7 +27936,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "6": "#8A8D91"
@@ -27393,6 +27967,7 @@
     "black",
     "brown",
     "garden",
+    "gray",
     "green",
     "grey",
     "new",
@@ -27449,7 +28024,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "91": "#8A8D91"
@@ -27524,7 +28099,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Leather",
+     "part": "Uppers",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -27762,7 +28337,10 @@
       0.012
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -27956,7 +28534,7 @@
      "hex": "#E6DFCF"
     },
     {
-     "part": "Blue jeans",
+     "part": "Jeans",
      "swatch": 63,
      "hex": "#56708F"
     }
@@ -27996,7 +28574,10 @@
       -0.05
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -28107,7 +28688,10 @@
       -0.0
      ],
      "limit": -65,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right lid",
+     "short": "Right",
+     "group": "Lids"
     },
     "LidLeft": {
      "kind": "hinge",
@@ -28122,7 +28706,10 @@
       -0.0
      ],
      "limit": 65,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left lid",
+     "short": "Left",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -28190,7 +28777,10 @@
       -0.0
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -28858,7 +29448,7 @@
    "interactions": "models/GD_Radio_Handheld_01.interactions.json",
    "paintable": [
     {
-     "part": "Body and aerial",
+     "part": "Body and antenna",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -29321,7 +29911,7 @@
      "hex": "#E8D9A0"
     },
     {
-     "part": "Flex and rose",
+     "part": "Cord and canopy",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -29971,7 +30561,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Red blooms",
+     "part": "Blooms",
      "swatch": 13,
      "hex": "#B8443B"
     },
@@ -30404,7 +30994,7 @@
      "hex": "#A9784A"
     },
     {
-     "part": "Muzzle, belly and paws",
+     "part": "Patches",
      "swatch": 17,
      "hex": "#E8DDBE"
     }
@@ -30503,7 +31093,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Tyres",
+     "part": "Tires",
      "swatch": 15,
      "hex": "#2E2E32"
     },
@@ -31454,6 +32044,7 @@
     "beach",
     "fishing",
     "floats",
+    "gray",
     "green",
     "grey",
     "harbour",
@@ -31520,7 +32111,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {
       "89": "#9A9A94",
@@ -31717,7 +32308,10 @@
       0.37
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left door 1",
+     "short": "Left 1",
+     "group": "Doors"
     },
     "DoorL2": {
      "kind": "hinge",
@@ -31732,7 +32326,10 @@
       0.37
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left door 2",
+     "short": "Left 2",
+     "group": "Doors"
     },
     "Drawer": {
      "kind": "slide",
@@ -31747,7 +32344,10 @@
       0.37
      ],
      "limit": -0.27,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Drawer",
+     "short": "Drawer",
+     "group": "Drawers"
     },
     "DoorR1": {
      "kind": "hinge",
@@ -31762,7 +32362,10 @@
       0.37
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door 1",
+     "short": "Right 1",
+     "group": "Doors"
     },
     "DoorR2": {
      "kind": "hinge",
@@ -31777,7 +32380,10 @@
       0.37
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door 2",
+     "short": "Right 2",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -31785,12 +32391,12 @@
    "interactions": "models/GH_LabBench_01.interactions.json",
    "paintable": [
     {
-     "part": "Worktop and inside",
+     "part": "Countertop and inside",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Cupboards",
+     "part": "Cabinets",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -32075,7 +32681,10 @@
       -0.272
      ],
      "limit": -110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -32783,7 +33392,10 @@
       0.1995
      ],
      "limit": 90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Flap",
+     "short": "Flap",
+     "group": "Other"
     },
     "Flag": {
      "kind": "hinge",
@@ -32798,7 +33410,10 @@
       -0.0
      ],
      "limit": 90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Flag",
+     "short": "Flag",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -32892,7 +33507,10 @@
       -0.11
      ],
      "limit": -110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -32905,7 +33523,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Handle, latches and hinges",
+     "part": "Handle and hardware",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -32951,7 +33569,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Tyre and grips",
+     "part": "Tire and grips",
      "swatch": 15,
      "hex": "#2E2E32"
     },
@@ -33033,7 +33651,10 @@
       0.43
      ],
      "limit": 92,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -33089,12 +33710,12 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Tap",
+     "part": "Faucet",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Copper",
+     "part": "Pipe",
      "swatch": 70,
      "hex": "#B06A3B"
     }
@@ -33134,7 +33755,10 @@
       -0.07
      ],
      "limit": -90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -33243,7 +33867,7 @@
      "hex": "#7FB3C8"
     },
     {
-     "part": "Taps",
+     "part": "Faucets",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -33284,7 +33908,10 @@
       0.316
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorR": {
      "kind": "hinge",
@@ -33299,7 +33926,10 @@
       0.316
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -33317,17 +33947,17 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Toe kick and basin inside",
+     "part": "Toe kick and basin",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Worktop",
+     "part": "Countertop",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Tap and handles",
+     "part": "Faucet and handles",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -33413,7 +34043,10 @@
       -0.453
      ],
      "limit": -115,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Left lid",
+     "short": "Left",
+     "group": "Lids"
     },
     "LidR": {
      "kind": "hinge",
@@ -33428,7 +34061,10 @@
       -0.453
      ],
      "limit": -115,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Right lid",
+     "short": "Right",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -33576,7 +34212,10 @@
       -0.284
      ],
      "limit": -100,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -33753,7 +34392,10 @@
       0.058
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -33848,7 +34490,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Meter ring, hub and fittings",
+     "part": "Meter and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -33886,7 +34528,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Crossarms, butt and cap",
+     "part": "Crossarms and pole ends",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -33930,7 +34572,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Crossarms, butt and cap",
+     "part": "Crossarms and pole ends",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -33974,7 +34616,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Crossarms, butt and cap",
+     "part": "Crossarms and pole ends",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -34068,7 +34710,10 @@
       0.1945
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -34077,12 +34722,12 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Top, base and lining",
+     "part": "Plates and lining",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Stove body, door and legs",
+     "part": "Body and fittings",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -34158,7 +34803,8 @@
     "baked",
     "brown",
     "brown-bread",
-    "fresh"
+    "fresh",
+    "original"
    ],
    "rigged": false,
    "interactive": false,
@@ -34214,7 +34860,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#C98A4B",
      "swap": {}
     },
@@ -34237,6 +34883,7 @@
     "bread",
     "brown-bread",
     "fresh",
+    "original",
     "sliced"
    ],
    "rigged": false,
@@ -34283,7 +34930,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#E8C98A",
      "swap": {}
     },
@@ -34344,7 +34991,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Pink icing",
+     "part": "Strawberry icing",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
@@ -34434,6 +35081,7 @@
     "breakfast",
     "chocolate",
     "fresh",
+    "original",
     "white-chocolate"
    ],
    "rigged": false,
@@ -34485,7 +35133,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#C98A4B",
      "swap": {}
     },
@@ -34674,17 +35322,17 @@
      "hex": "#C98A4B"
     },
     {
-     "part": "Red icing",
+     "part": "Strawberry icing",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "White icing",
+     "part": "Vanilla icing",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Yellow icing",
+     "part": "Lemon icing",
      "swatch": 42,
      "hex": "#E0B83A"
     }
@@ -34748,7 +35396,7 @@
    ],
    "paintable": [
     {
-     "part": "Pink glaze",
+     "part": "Strawberry glaze",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
@@ -34861,7 +35509,7 @@
      "hex": "#C98A4B"
     },
     {
-     "part": "Centre band",
+     "part": "Center band",
      "swatch": 96,
      "hex": "#E8C98A"
     },
@@ -35156,7 +35804,8 @@
     "apple",
     "baked",
     "dessert",
-    "fresh"
+    "fresh",
+    "original"
    ],
    "rigged": false,
    "interactive": false,
@@ -35212,7 +35861,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#C98A4B",
      "swap": {}
     },
@@ -36213,7 +36862,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Badge centre",
+     "part": "Badge center",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -36517,6 +37166,7 @@
     "cheese",
     "dairy",
     "fresh",
+    "original",
     "rotten",
     "yellow"
    ],
@@ -36569,7 +37219,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#F5D26A",
      "swap": {}
     },
@@ -36632,7 +37282,10 @@
       -0.0575
      ],
      "limit": -105.0,
-     "rest": -105.0
+     "rest": -105.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -36645,12 +37298,12 @@
      "hex": "#D9CDB5"
     },
     {
-     "part": "Brown eggs",
+     "part": "Dark eggs",
      "swatch": 109,
      "hex": "#B97C4B"
     },
     {
-     "part": "White eggs",
+     "part": "Light eggs",
      "swatch": 108,
      "hex": "#F2EBDD"
     },
@@ -37019,7 +37672,7 @@
      "hex": "#F0EFE8"
     },
     {
-     "part": "Orange slice",
+     "part": "Fruit slice",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -37480,7 +38133,7 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Seed centre",
+     "part": "Seed center",
      "swatch": 36,
      "hex": "#4A3322"
     }
@@ -37716,6 +38369,7 @@
     "box",
     "fast-food",
     "fresh",
+    "gray-rim",
     "grey-rim",
     "takeout"
    ],
@@ -37743,7 +38397,10 @@
       -0.0705
      ],
      "limit": -112.0,
-     "rest": -112.0
+     "rest": -112.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -37803,7 +38460,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rim",
+     "name": "Gray rim",
      "hex": "#E3C255",
      "swap": {}
     },
@@ -38012,7 +38669,8 @@
     "brioche",
     "diner",
     "fast-food",
-    "fresh"
+    "fresh",
+    "original"
    ],
    "rigged": false,
    "interactive": false,
@@ -38073,7 +38731,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#C98A4B",
      "swap": {}
     },
@@ -38538,6 +39196,7 @@
     "fresh",
     "frozen",
     "meal",
+    "original",
     "red",
     "tray"
    ],
@@ -38600,7 +39259,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#2F6F9F",
      "swap": {}
     },
@@ -39281,7 +39940,8 @@
     "cut",
     "fresh",
     "fruit",
-    "lime"
+    "lime",
+    "original"
    ],
    "rigged": false,
    "interactive": false,
@@ -39332,7 +39992,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#F2DC3C",
      "swap": {}
     },
@@ -39545,7 +40205,8 @@
     "citrus",
     "cut",
     "fresh",
-    "fruit"
+    "fruit",
+    "original"
    ],
    "rigged": false,
    "interactive": false,
@@ -39596,7 +40257,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#E8922A",
      "swap": {}
     },
@@ -39617,6 +40278,7 @@
     "fresh",
     "fruit",
     "green",
+    "original",
     "yellow"
    ],
    "rigged": false,
@@ -39678,7 +40340,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#B5C24A",
      "swap": {}
     },
@@ -40108,6 +40770,7 @@
     "cut",
     "fresh",
     "fruit",
+    "original",
     "slice",
     "yellow"
    ],
@@ -40170,7 +40833,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#C8243A",
      "swap": {}
     },
@@ -40254,6 +40917,7 @@
     "fresh",
     "fruit",
     "half",
+    "original",
     "yellow"
    ],
    "rigged": false,
@@ -40315,7 +40979,7 @@
    ],
    "paints": [
     {
-     "name": "Fresh",
+     "name": "Original",
      "hex": "#8DB752",
      "swap": {}
     },
@@ -40617,7 +41281,10 @@
       0.36
      ],
      "limit": -100,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -40666,7 +41333,7 @@
    ],
    "paintable": [
     {
-     "part": "Fabric",
+     "part": "Panel fabric",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
@@ -40707,7 +41374,7 @@
    ],
    "paintable": [
     {
-     "part": "Fabric",
+     "part": "Panel fabric",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
@@ -40748,7 +41415,7 @@
    ],
    "paintable": [
     {
-     "part": "Fabric",
+     "part": "Panel fabric",
      "swatch": 129,
      "hex": "#B8BBBE"
     },
@@ -40886,7 +41553,7 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Armrests and castors",
+     "part": "Armrests and casters",
      "swatch": 65,
      "hex": "#8A8D91"
     }
@@ -41009,7 +41676,10 @@
       0.33
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Bottom drawer",
+     "short": "Bottom",
+     "group": "Drawers"
     },
     "Drawer2": {
      "kind": "slide",
@@ -41024,7 +41694,10 @@
       0.33
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Middle drawer",
+     "short": "Middle",
+     "group": "Drawers"
     },
     "Drawer3": {
      "kind": "slide",
@@ -41039,7 +41712,10 @@
       0.33
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Top drawer",
+     "short": "Top",
+     "group": "Drawers"
     }
    },
    "clips": [],
@@ -41101,7 +41777,10 @@
       0.33
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Bottom drawer",
+     "short": "Bottom",
+     "group": "Drawers"
     },
     "Drawer2": {
      "kind": "slide",
@@ -41116,7 +41795,10 @@
       0.33
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Middle drawer",
+     "short": "Middle",
+     "group": "Drawers"
     },
     "Drawer3": {
      "kind": "slide",
@@ -41131,7 +41813,10 @@
       0.33
      ],
      "limit": -0.4,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Top drawer",
+     "short": "Top",
+     "group": "Drawers"
     }
    },
    "clips": [],
@@ -41198,7 +41883,10 @@
       0.31
      ],
      "limit": -0.43,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Drawer 4",
+     "short": "4",
+     "group": "Drawers"
     },
     "Drawer2": {
      "kind": "slide",
@@ -41213,7 +41901,10 @@
       0.31
      ],
      "limit": -0.43,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Drawer 3",
+     "short": "3",
+     "group": "Drawers"
     },
     "Drawer3": {
      "kind": "slide",
@@ -41228,7 +41919,10 @@
       0.31
      ],
      "limit": -0.43,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Drawer 2",
+     "short": "2",
+     "group": "Drawers"
     },
     "Drawer4": {
      "kind": "slide",
@@ -41243,7 +41937,10 @@
       0.31
      ],
      "limit": -0.43,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Drawer 1 (top)",
+     "short": "1 (top)",
+     "group": "Drawers"
     }
    },
    "clips": [],
@@ -41350,7 +42047,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Writing, pens and feet",
+     "part": "Writing and small parts",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -41875,22 +42572,22 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Binders, set A",
+     "part": "Binders A",
      "swatch": 20,
      "hex": "#2B3A55"
     },
     {
-     "part": "Binders, set B",
+     "part": "Binders B",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Binders, set C",
+     "part": "Binders C",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Binders, set D and labels",
+     "part": "Binders D and labels",
      "swatch": 65,
      "hex": "#8A8D91"
     }
@@ -42038,7 +42735,10 @@
       0.1908
      ],
      "limit": -105,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Upper left door",
+     "short": "Upper left",
+     "group": "Doors"
     },
     "DoorUR": {
      "kind": "hinge",
@@ -42053,7 +42753,10 @@
       0.1908
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Upper right door",
+     "short": "Upper right",
+     "group": "Doors"
     },
     "DoorLL": {
      "kind": "hinge",
@@ -42068,7 +42771,10 @@
       0.1908
      ],
      "limit": -105,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Lower left door",
+     "short": "Lower left",
+     "group": "Doors"
     },
     "DoorLR": {
      "kind": "hinge",
@@ -42083,7 +42789,10 @@
       0.1908
      ],
      "limit": 105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lower right door",
+     "short": "Lower right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -42147,7 +42856,10 @@
       -0.25
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -42248,7 +42960,10 @@
       0.25
      ],
      "limit": -0.36,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Bottom drawer",
+     "short": "Bottom",
+     "group": "Drawers"
     },
     "Drawer2": {
      "kind": "slide",
@@ -42263,7 +42978,10 @@
       0.25
      ],
      "limit": -0.36,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Middle drawer",
+     "short": "Middle",
+     "group": "Drawers"
     },
     "Drawer3": {
      "kind": "slide",
@@ -42278,7 +42996,10 @@
       0.25
      ],
      "limit": -0.36,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Top drawer",
+     "short": "Top",
+     "group": "Drawers"
     }
    },
    "clips": [],
@@ -42384,7 +43105,10 @@
       0.251
      ],
      "limit": 110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -42438,7 +43162,10 @@
       0.0695
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -42496,7 +43223,10 @@
       0.2
      ],
      "limit": -0.27,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Drawer",
+     "short": "Drawer",
+     "group": "Drawers"
     },
     "Door": {
      "kind": "hinge",
@@ -42511,7 +43241,10 @@
       0.1975
      ],
      "limit": 100,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -42564,7 +43297,10 @@
       0.26
      ],
      "limit": 110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -42577,7 +43313,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Dial, handle and trim",
+     "part": "Dial and fittings",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -42832,7 +43568,10 @@
       -0.2
      ],
      "limit": -115,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -42932,7 +43671,10 @@
       0.2766
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": -0.0,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorR": {
      "kind": "hinge",
@@ -42947,7 +43689,10 @@
       0.2766
      ],
      "limit": 110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -43002,7 +43747,10 @@
       0.2766
      ],
      "limit": -110,
-     "rest": -38.5
+     "rest": -38.5,
+     "label": "Left door",
+     "short": "Left",
+     "group": "Doors"
     },
     "DoorR": {
      "kind": "hinge",
@@ -43017,7 +43765,10 @@
       0.2766
      ],
      "limit": 110,
-     "rest": 71.49999999999999
+     "rest": 71.49999999999999,
+     "label": "Right door",
+     "short": "Right",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -43211,12 +43962,12 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Worktop and top rail",
+     "part": "Bench top and rail",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Tools and vice",
+     "part": "Tools and vise",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -43231,6 +43982,7 @@
     "cave",
     "ceiling",
     "cream",
+    "gray",
     "grey",
     "hanging",
     "stalactite",
@@ -43254,7 +44006,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Upper part",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
@@ -43285,7 +44037,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {
       "93": "#9A9A94",
@@ -43305,6 +44057,7 @@
     "cave",
     "cream",
     "curtain",
+    "gray",
     "grey",
     "hanging",
     "rust",
@@ -43329,12 +44082,12 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Curtain",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
     {
-     "part": "Cream bands",
+     "part": "Pale bands",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -43360,7 +44113,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {
       "93": "#9A9A94",
@@ -43378,6 +44131,7 @@
     "calcite",
     "cave",
     "cream",
+    "gray",
     "grey",
     "stalagmite",
     "terrain",
@@ -43401,7 +44155,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Upper part",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
@@ -43432,7 +44186,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {
       "93": "#9A9A94",
@@ -43451,6 +44205,7 @@
     "cave",
     "cream",
     "flowstone",
+    "gray",
     "grey",
     "group",
     "stalagmite",
@@ -43474,7 +44229,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Upper part",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
@@ -43505,7 +44260,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#9A9A94",
      "swap": {
       "93": "#9A9A94",
@@ -43554,12 +44309,12 @@
    ],
    "paintable": [
     {
-     "part": "Red berries",
+     "part": "Unripe berries",
      "swatch": 123,
      "hex": "#C8243A"
     },
     {
-     "part": "Black berries",
+     "part": "Ripe berries",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -43670,12 +44425,12 @@
    ],
    "paintable": [
     {
-     "part": "Red berries",
+     "part": "Unripe berries",
      "swatch": 123,
      "hex": "#C8243A"
     },
     {
-     "part": "Black berries",
+     "part": "Ripe berries",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -43786,12 +44541,12 @@
    ],
    "paintable": [
     {
-     "part": "Red berries",
+     "part": "Unripe berries",
      "swatch": 123,
      "hex": "#C8243A"
     },
     {
-     "part": "Black berries",
+     "part": "Ripe berries",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -44216,6 +44971,7 @@
     "clutter",
     "dry-earth",
     "gravel",
+    "gray",
     "grey",
     "ground",
     "outdoor",
@@ -44267,7 +45023,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -44321,6 +45077,7 @@
     "clutter",
     "dry-earth",
     "gravel",
+    "gray",
     "grey",
     "ground",
     "outdoor",
@@ -44372,7 +45129,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -44933,17 +45690,17 @@
    ],
    "paintable": [
     {
-     "part": "Orange leaves",
+     "part": "Light leaves",
      "swatch": 100,
      "hex": "#E8922A"
     },
     {
-     "part": "Red leaves",
+     "part": "Medium leaves",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
     {
-     "part": "Brown leaves",
+     "part": "Dark leaves",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -45022,17 +45779,17 @@
    ],
    "paintable": [
     {
-     "part": "Orange leaves",
+     "part": "Light leaves",
      "swatch": 100,
      "hex": "#E8922A"
     },
     {
-     "part": "Red leaves",
+     "part": "Medium leaves",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
     {
-     "part": "Brown leaves",
+     "part": "Dark leaves",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -45111,17 +45868,17 @@
    ],
    "paintable": [
     {
-     "part": "Orange leaves",
+     "part": "Light leaves",
      "swatch": 100,
      "hex": "#E8922A"
     },
     {
-     "part": "Red leaves",
+     "part": "Medium leaves",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
     {
-     "part": "Brown leaves",
+     "part": "Dark leaves",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -45206,7 +45963,7 @@
      "hex": "#EFB3AC"
     },
     {
-     "part": "Violet blossom",
+     "part": "Dense blossom",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
@@ -45323,7 +46080,7 @@
      "hex": "#2F5A3A"
     },
     {
-     "part": "Grey needles",
+     "part": "Dusty needles",
      "swatch": 56,
      "hex": "#5E7F5A"
     },
@@ -45933,7 +46690,7 @@
      "hex": "#9A5530"
     },
     {
-     "part": "Red needles",
+     "part": "Rusty needles",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
@@ -46024,7 +46781,7 @@
      "hex": "#9A5530"
     },
     {
-     "part": "Red needles",
+     "part": "Rusty needles",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
@@ -46461,7 +47218,7 @@
      "hex": "#5A4630"
     },
     {
-     "part": "Grey sticks",
+     "part": "Weathered sticks",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -46545,7 +47302,7 @@
      "hex": "#5A4630"
     },
     {
-     "part": "Grey sticks",
+     "part": "Weathered sticks",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -47057,7 +47814,7 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -47197,7 +47954,7 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -47337,7 +48094,7 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -47898,7 +48655,7 @@
      "hex": "#4A90E2"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
@@ -47908,7 +48665,7 @@
      "hex": "#6E9A3E"
     },
     {
-     "part": "Grey leaves",
+     "part": "Dusty leaves",
      "swatch": 56,
      "hex": "#5E7F5A"
     },
@@ -48050,7 +48807,7 @@
      "hex": "#4A90E2"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
@@ -48060,7 +48817,7 @@
      "hex": "#6E9A3E"
     },
     {
-     "part": "Grey leaves",
+     "part": "Dusty leaves",
      "swatch": 56,
      "hex": "#5E7F5A"
     },
@@ -48202,7 +48959,7 @@
      "hex": "#4A90E2"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
@@ -48212,7 +48969,7 @@
      "hex": "#6E9A3E"
     },
     {
-     "part": "Grey leaves",
+     "part": "Dusty leaves",
      "swatch": 56,
      "hex": "#5E7F5A"
     },
@@ -48353,7 +49110,7 @@
      "hex": "#F0EFE8"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -48493,7 +49250,7 @@
      "hex": "#F0EFE8"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -48633,7 +49390,7 @@
      "hex": "#F0EFE8"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -49618,17 +50375,17 @@
      "hex": "#C0392B"
     },
     {
-     "part": "White petals",
+     "part": "Pale petals",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Blue petals",
+     "part": "Small petals",
      "swatch": 127,
      "hex": "#4A90E2"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -49759,17 +50516,17 @@
      "hex": "#C0392B"
     },
     {
-     "part": "White petals",
+     "part": "Pale petals",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Blue petals",
+     "part": "Small petals",
      "swatch": 127,
      "hex": "#4A90E2"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -49900,17 +50657,17 @@
      "hex": "#C0392B"
     },
     {
-     "part": "White petals",
+     "part": "Pale petals",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Blue petals",
+     "part": "Small petals",
      "swatch": 127,
      "hex": "#4A90E2"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -50036,12 +50793,12 @@
    ],
    "paintable": [
     {
-     "part": "White petals",
+     "part": "Pale petals",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Yellow petals",
+     "part": "Bright petals",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -50176,7 +50933,7 @@
      "hex": "#C0392B"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -50328,7 +51085,7 @@
      "hex": "#C0392B"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -50480,7 +51237,7 @@
      "hex": "#C0392B"
     },
     {
-     "part": "Flower centre",
+     "part": "Flower centers",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -50648,7 +51405,7 @@
      "hex": "#6E9A3E"
     },
     {
-     "part": "Grey leaves",
+     "part": "Dusty leaves",
      "swatch": 56,
      "hex": "#5E7F5A"
     }
@@ -50790,7 +51547,7 @@
      "hex": "#6E9A3E"
     },
     {
-     "part": "Grey leaves",
+     "part": "Dusty leaves",
      "swatch": 56,
      "hex": "#5E7F5A"
     }
@@ -50932,7 +51689,7 @@
      "hex": "#6E9A3E"
     },
     {
-     "part": "Grey leaves",
+     "part": "Dusty leaves",
      "swatch": 56,
      "hex": "#5E7F5A"
     }
@@ -51021,6 +51778,7 @@
     "conk",
     "forest",
     "fungus",
+    "gray",
     "grey",
     "log",
     "mushroom",
@@ -51046,7 +51804,7 @@
    ],
    "paintable": [
     {
-     "part": "Shelf centre",
+     "part": "Shelf center",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -51078,7 +51836,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#7A7064",
      "swap": {
       "36": "#7A7064",
@@ -51110,6 +51868,7 @@
     "brown",
     "forest",
     "fungus",
+    "gray",
     "grey",
     "mossy",
     "mushroom",
@@ -51142,12 +51901,12 @@
      "hex": "#4A3322"
     },
     {
-     "part": "Brown bands",
+     "part": "Middle bands",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
     {
-     "part": "Tan bands",
+     "part": "Light bands",
      "swatch": 35,
      "hex": "#C49A5E"
     },
@@ -51169,7 +51928,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8A85",
      "swap": {
       "36": "#8A8A85",
@@ -51229,12 +51988,12 @@
      "hex": "#D9A441"
     },
     {
-     "part": "Tan caps and stems",
+     "part": "Pale caps and stems",
      "swatch": 35,
      "hex": "#C49A5E"
     },
     {
-     "part": "Cap centres",
+     "part": "Cap centers",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
@@ -51289,6 +52048,7 @@
     "cluster",
     "forest",
     "fungus",
+    "gray",
     "grey",
     "ink",
     "mushroom",
@@ -51345,7 +52105,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "62": "#8A8D91",
@@ -51541,6 +52301,7 @@
     "edible",
     "forest",
     "fungus",
+    "gray",
     "grey",
     "honeycomb",
     "morel",
@@ -51602,7 +52363,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#D9C9A8",
      "swap": {
       "0": "#D9C9A8",
@@ -51622,6 +52383,7 @@
     "edible",
     "forest",
     "fungus",
+    "gray",
     "grey",
     "group",
     "honeycomb",
@@ -51684,7 +52446,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#D9C9A8",
      "swap": {
       "0": "#D9C9A8",
@@ -54037,7 +54799,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -54137,7 +54899,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -54237,7 +54999,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -54337,7 +55099,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -54437,7 +55199,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -54537,7 +55299,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -54637,7 +55399,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -54737,7 +55499,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -54840,7 +55602,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -57196,7 +57958,7 @@
      "hex": "#D8BE6A"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -57309,7 +58071,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -57641,7 +58403,7 @@
      "hex": "#D8BE6A"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -57977,7 +58739,7 @@
      "hex": "#D8BE6A"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -58098,7 +58860,7 @@
      "hex": "#D8BE6A"
     },
     {
-     "part": "Brown heads",
+     "part": "Dark seed heads",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -61159,6 +61921,7 @@
    "tags": [
     "dark-basalt",
     "forest",
+    "gray-rock",
     "grey-rock",
     "ground",
     "lichen",
@@ -61183,7 +61946,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -61193,19 +61956,19 @@
      "hex": "#5B5F66"
     },
     {
-     "part": "Grey-green lichen",
+     "part": "Pale lichen",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Ochre lichen",
+     "part": "Dry lichen",
      "swatch": 21,
      "hex": "#B79A6A"
     }
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -61240,6 +62003,7 @@
     "boulder",
     "dark-basalt",
     "forest",
+    "gray-rock",
     "grey-rock",
     "ground",
     "lichen",
@@ -61263,7 +62027,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -61273,19 +62037,19 @@
      "hex": "#5B5F66"
     },
     {
-     "part": "Grey-green lichen",
+     "part": "Pale lichen",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Ochre lichen",
+     "part": "Dry lichen",
      "swatch": 21,
      "hex": "#B79A6A"
     }
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -61319,6 +62083,7 @@
    "tags": [
     "dark-basalt",
     "garden",
+    "gray-rock",
     "grey-rock",
     "nature",
     "path",
@@ -61342,7 +62107,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -61364,7 +62129,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -61397,6 +62162,7 @@
    "tags": [
     "crossing",
     "dark-basalt",
+    "gray-rock",
     "grey-rock",
     "nature",
     "rock",
@@ -61421,7 +62187,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -61443,7 +62209,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -62572,6 +63338,7 @@
     "brown",
     "dry",
     "grass",
+    "gray",
     "grey",
     "marsh",
     "outdoor",
@@ -62624,7 +63391,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8B8578",
      "swap": {
       "10": "#8B8578",
@@ -62697,7 +63464,7 @@
      "hex": "#8DB752"
     },
     {
-     "part": "Green shoots",
+     "part": "Shoots",
      "swatch": 48,
      "hex": "#6E9A3E"
     }
@@ -62787,7 +63554,7 @@
      "hex": "#8DB752"
     },
     {
-     "part": "Green shoots",
+     "part": "Shoots",
      "swatch": 48,
      "hex": "#6E9A3E"
     }
@@ -62918,6 +63685,7 @@
     "brown",
     "desert",
     "dry",
+    "gray",
     "grey",
     "outdoor",
     "straw",
@@ -62964,7 +63732,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#B9B6B0",
      "swap": {
       "10": "#B9B6B0",
@@ -62992,6 +63760,7 @@
     "desert",
     "dry",
     "flattened",
+    "gray",
     "grey",
     "outdoor",
     "straw",
@@ -63038,7 +63807,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#B9B6B0",
      "swap": {
       "10": "#B9B6B0",
@@ -63094,7 +63863,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Sides",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -63173,7 +63942,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Sides",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -63222,6 +63991,7 @@
    "tags": [
     "boulder",
     "desert",
+    "gray-limestone",
     "grey-limestone",
     "layered",
     "outdoor",
@@ -63260,7 +64030,7 @@
      "hex": "#B79A6A"
     },
     {
-     "part": "Red band",
+     "part": "Thin band",
      "swatch": 79,
      "hex": "#C0643A"
     }
@@ -63281,7 +64051,7 @@
      }
     },
     {
-     "name": "Grey limestone",
+     "name": "Gray limestone",
      "hex": "#9A9A94",
      "swap": {
       "35": "#9A9A94",
@@ -63326,7 +64096,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Sides",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -63403,7 +64173,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Sides",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -63480,7 +64250,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Sides",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -63557,7 +64327,7 @@
    ],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Sides",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -63630,12 +64400,12 @@
    ],
    "paintable": [
     {
-     "part": "Brown pebbles",
+     "part": "Dark pebbles",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Buff pebbles",
+     "part": "Pale pebbles",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
@@ -63645,7 +64415,7 @@
      "hex": "#5B5F66"
     },
     {
-     "part": "Grey pebbles",
+     "part": "Medium pebbles",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -63687,22 +64457,22 @@
    ],
    "paintable": [
     {
-     "part": "Brown stone",
+     "part": "Second stone",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Grey stones",
+     "part": "Bottom and top stones",
      "swatch": 53,
      "hex": "#8A8A85"
     },
     {
-     "part": "Buff stone",
+     "part": "Middle stone",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
     {
-     "part": "Slate stone",
+     "part": "Fourth stone",
      "swatch": 92,
      "hex": "#5B5F66"
     },
@@ -63945,6 +64715,7 @@
     "arch",
     "dark-basalt",
     "desert",
+    "gray-rock",
     "grey-rock",
     "nature",
     "rock",
@@ -63976,7 +64747,7 @@
      "hex": "#B79A6A"
     },
     {
-     "part": "Red band",
+     "part": "Thin band",
      "swatch": 79,
      "hex": "#C0643A"
     }
@@ -63988,7 +64759,7 @@
      "swap": {}
     },
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {
       "35": "#8A8A85",
@@ -64015,6 +64786,7 @@
     "arch",
     "coast",
     "dark-basalt",
+    "gray-rock",
     "grey-rock",
     "nature",
     "rock",
@@ -64037,7 +64809,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -64054,7 +64826,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -64087,6 +64859,7 @@
     "dark",
     "dark-basalt",
     "entrance",
+    "gray-rock",
     "grey-rock",
     "nature",
     "rock",
@@ -64108,7 +64881,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -64135,7 +64908,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -64166,6 +64939,7 @@
    "tags": [
     "cave",
     "dark-basalt",
+    "gray-rock",
     "grey-rock",
     "nature",
     "overhang",
@@ -64189,7 +64963,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -64216,7 +64990,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -64250,6 +65024,7 @@
     "dark-basalt",
     "dry-grass",
     "frost",
+    "gray-rock",
     "grey-rock",
     "modular",
     "nature",
@@ -64273,7 +65048,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -64295,7 +65070,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -64353,6 +65128,7 @@
     "dark-basalt",
     "dry-grass",
     "frost",
+    "gray-rock",
     "grey-rock",
     "modular",
     "nature",
@@ -64377,7 +65153,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -64399,7 +65175,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -64458,6 +65234,7 @@
     "dark-basalt",
     "dry-grass",
     "frost",
+    "gray-rock",
     "grey-rock",
     "modular",
     "nature",
@@ -64480,7 +65257,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -64502,7 +65279,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -64558,6 +65335,7 @@
     "brown-earth",
     "crater",
     "dirt",
+    "gray-dust",
     "grey-dust",
     "meteor",
     "nature",
@@ -64590,7 +65368,7 @@
      "hex": "#4A3322"
     },
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -64617,7 +65395,7 @@
      }
     },
     {
-     "name": "Grey dust",
+     "name": "Gray dust",
      "hex": "#8A8D91",
      "swap": {
       "9": "#8A8D91",
@@ -64647,6 +65425,7 @@
     "crater",
     "dirt",
     "explosion",
+    "gray-dust",
     "grey-dust",
     "nature",
     "red-clay",
@@ -64700,7 +65479,7 @@
      }
     },
     {
-     "name": "Grey dust",
+     "name": "Gray dust",
      "hex": "#5A5F66",
      "swap": {
       "9": "#8A8D91",
@@ -64940,7 +65719,7 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -65061,6 +65840,7 @@
    "tags": [
     "boot",
     "brown-mud",
+    "gray-mud",
     "grey-mud",
     "mud",
     "nature",
@@ -65122,7 +65902,7 @@
      }
     },
     {
-     "name": "Grey mud",
+     "name": "Gray mud",
      "hex": "#5C6066",
      "swap": {
       "36": "#5C6066",
@@ -65139,6 +65919,7 @@
    "type": "nature/terrain/mud",
    "tags": [
     "brown-mud",
+    "gray-mud",
     "grey-mud",
     "mud",
     "nature",
@@ -65201,7 +65982,7 @@
      }
     },
     {
-     "name": "Grey mud",
+     "name": "Gray mud",
      "hex": "#5C6066",
      "swap": {
       "36": "#5C6066",
@@ -65424,6 +66205,7 @@
     "beaver",
     "brown-mud",
     "dam",
+    "gray-silt",
     "grey-silt",
     "modular",
     "mud",
@@ -65481,7 +66263,7 @@
      "swap": {}
     },
     {
-     "name": "Grey silt",
+     "name": "Gray silt",
      "hex": "#5C6066",
      "swap": {
       "36": "#5C6066",
@@ -65509,6 +66291,7 @@
     "dam",
     "driftwood",
     "end",
+    "gray-silt",
     "grey-silt",
     "mud",
     "nature",
@@ -65546,7 +66329,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Dead wood",
+     "part": "Dead branches",
      "swatch": 55,
      "hex": "#7A7064"
     },
@@ -65563,7 +66346,7 @@
      "swap": {}
     },
     {
-     "name": "Grey silt",
+     "name": "Gray silt",
      "hex": "#5C6066",
      "swap": {
       "36": "#5C6066",
@@ -65589,6 +66372,7 @@
     "beach",
     "coast",
     "dark-basalt",
+    "gray-rock",
     "grey-rock",
     "nature",
     "pool",
@@ -65614,7 +66398,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -65636,7 +66420,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -65675,6 +66459,7 @@
     "anemone",
     "coast",
     "dark-basalt",
+    "gray-rock",
     "grey-rock",
     "limpet",
     "nature",
@@ -65699,7 +66484,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Stone",
+     "part": "Rock faces",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -65721,7 +66506,7 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Gray rock",
      "hex": "#8A8A85",
      "swap": {}
     },
@@ -65761,6 +66546,7 @@
     "coast",
     "corner",
     "foam",
+    "gray-sand",
     "grey-sand",
     "modular",
     "nature",
@@ -65821,7 +66607,7 @@
      }
     },
     {
-     "name": "Grey sand",
+     "name": "Gray sand",
      "hex": "#8A8D91",
      "swap": {
       "93": "#8A8D91",
@@ -65839,6 +66625,7 @@
     "beach",
     "coast",
     "foam",
+    "gray-sand",
     "grey-sand",
     "modular",
     "nature",
@@ -65899,7 +66686,7 @@
      }
     },
     {
-     "name": "Grey sand",
+     "name": "Gray sand",
      "hex": "#8A8D91",
      "swap": {
       "93": "#8A8D91",
@@ -67433,7 +68220,7 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Seed centres",
+     "part": "Seed centers",
      "swatch": 58,
      "hex": "#7A5A44"
     },
@@ -69233,7 +70020,7 @@
    ],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Log",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -69300,7 +70087,7 @@
    ],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Log",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -70950,6 +71737,7 @@
     "earth-clothes",
     "fair-skin",
     "glow",
+    "gray-hair",
     "grey-hair",
     "humanoid",
     "pale",
@@ -71051,7 +71839,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "30": "#B9B6B0"
@@ -71740,6 +72528,7 @@
     "as-built",
     "blue-flesh",
     "bone",
+    "gray-flesh",
     "grey-flesh",
     "grown",
     "muscle",
@@ -71801,7 +72590,7 @@
      "swap": {}
     },
     {
-     "name": "Grey flesh",
+     "name": "Gray flesh",
      "hex": "#8C8C88",
      "swap": {
       "97": "#8C8C88",
@@ -71831,6 +72620,7 @@
     "as-built",
     "blue-flesh",
     "bone",
+    "gray-flesh",
     "grey-flesh",
     "grown",
     "lance",
@@ -71893,7 +72683,7 @@
      "swap": {}
     },
     {
-     "name": "Grey flesh",
+     "name": "Gray flesh",
      "hex": "#8C8C88",
      "swap": {
       "97": "#8C8C88",
@@ -71923,6 +72713,7 @@
     "as-built",
     "blue-flesh",
     "bone",
+    "gray-flesh",
     "grey-flesh",
     "grown",
     "muscle",
@@ -71985,7 +72776,7 @@
      "swap": {}
     },
     {
-     "name": "Grey flesh",
+     "name": "Gray flesh",
      "hex": "#8C8C88",
      "swap": {
       "97": "#8C8C88",
@@ -72345,7 +73136,7 @@
      "hex": "#A8453A"
     },
     {
-     "part": "Trousers",
+     "part": "Pants",
      "swatch": 12,
      "hex": "#3F5F8C"
     },
@@ -72526,7 +73317,7 @@
      "hex": "#5A5F66"
     },
     {
-     "part": "Trousers",
+     "part": "Pants",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
@@ -72672,6 +73463,7 @@
     "earth-clothes",
     "fair-skin",
     "farm",
+    "gray-hair",
     "grey-hair",
     "human",
     "kid",
@@ -72722,7 +73514,7 @@
      "hex": "#9A5A3A"
     },
     {
-     "part": "Trousers",
+     "part": "Pants",
      "swatch": 12,
      "hex": "#3F5F8C"
     },
@@ -72798,7 +73590,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "30": "#B9B6B0"
@@ -72860,6 +73652,7 @@
     "earth-clothes",
     "fair-skin",
     "farm",
+    "gray-hair",
     "grey-hair",
     "human",
     "long-hair",
@@ -72970,7 +73763,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "30": "#B9B6B0"
@@ -73031,6 +73824,7 @@
     "diner",
     "earth-clothes",
     "fair-skin",
+    "gray-hair",
     "grey-hair",
     "human",
     "pale-skin",
@@ -73141,7 +73935,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "29": "#B9B6B0"
@@ -73200,6 +73994,7 @@
     "deep-skin",
     "earth-clothes",
     "fair-skin",
+    "gray-hair",
     "grey-hair",
     "hard-hat",
     "hi-vis",
@@ -73243,7 +74038,7 @@
      "hex": "#3F5F8C"
     },
     {
-     "part": "Trousers",
+     "part": "Pants",
      "swatch": 26,
      "hex": "#5A5F66"
     },
@@ -73319,7 +74114,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "29": "#B9B6B0"
@@ -73384,6 +74179,7 @@
     "earth-clothes",
     "enforcement",
     "fair-skin",
+    "gray-hair",
     "grey-hair",
     "human",
     "law",
@@ -73421,7 +74217,7 @@
      "hex": "#B79A6A"
     },
     {
-     "part": "Trousers",
+     "part": "Pants",
      "swatch": 20,
      "hex": "#2B3A55"
     },
@@ -73497,7 +74293,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "29": "#B9B6B0"
@@ -73558,6 +74354,7 @@
     "earth-clothes",
     "fair-skin",
     "government",
+    "gray-hair",
     "grey-hair",
     "human",
     "navy",
@@ -73672,7 +74469,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "29": "#B9B6B0"
@@ -73733,6 +74530,7 @@
     "earth-clothes",
     "fair-skin",
     "government",
+    "gray-hair",
     "grey-hair",
     "human",
     "man",
@@ -73852,7 +74650,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "30": "#B9B6B0"
@@ -73919,6 +74717,7 @@
     "earth-clothes",
     "fair-skin",
     "government",
+    "gray-hair",
     "grey-hair",
     "human",
     "man",
@@ -74036,7 +74835,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "29": "#B9B6B0"
@@ -74100,6 +74899,7 @@
     "deep-skin",
     "earth-clothes",
     "enforcement",
+    "gray-hair",
     "grey-hair",
     "hat",
     "human",
@@ -74137,7 +74937,7 @@
      "hex": "#B79A6A"
     },
     {
-     "part": "Trousers",
+     "part": "Pants",
      "swatch": 20,
      "hex": "#2B3A55"
     },
@@ -74218,7 +75018,7 @@
      }
     },
     {
-     "name": "Grey hair",
+     "name": "Gray hair",
      "hex": "#B9B6B0",
      "swap": {
       "29": "#B9B6B0"
@@ -74295,7 +75095,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Violet cables",
+     "part": "Insulated cables",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
@@ -74434,7 +75234,7 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Burnt centre",
+     "part": "Burnt center",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -74680,7 +75480,7 @@
      "hex": "#6E4FA0"
     },
     {
-     "part": "Aerial and grille",
+     "part": "Antenna and grille",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -75995,7 +76795,10 @@
       0.23
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front wheels",
+     "short": "Front",
+     "group": "Wheels"
     },
     "WheelsRear": {
      "kind": "spin",
@@ -76010,7 +76813,10 @@
       -0.23
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear wheels",
+     "short": "Rear",
+     "group": "Wheels"
     }
    },
    "clips": [],
@@ -76419,6 +77225,7 @@
    "tags": [
     "black",
     "bollard",
+    "gray",
     "grey",
     "new",
     "parking",
@@ -76484,7 +77291,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "42": "#8A8D91",
@@ -76501,6 +77308,7 @@
     "black",
     "bollard",
     "cast",
+    "gray",
     "green",
     "grey",
     "iron",
@@ -76544,7 +77352,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "7": "#8A8D91"
@@ -76569,6 +77377,7 @@
     "bollard",
     "cast",
     "chain",
+    "gray",
     "green",
     "grey",
     "iron",
@@ -76610,7 +77419,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "7": "#8A8D91"
@@ -77275,7 +78084,10 @@
       0.04
      ],
      "limit": -90,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Gate",
+     "short": "Gate",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -77318,6 +78130,7 @@
     "brown",
     "fence",
     "garden",
+    "gray",
     "green",
     "grey",
     "new",
@@ -77368,7 +78181,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "6": "#8A8D91"
@@ -77385,6 +78198,7 @@
     "fence",
     "garden",
     "gate",
+    "gray",
     "green",
     "grey",
     "latch",
@@ -77420,7 +78234,10 @@
      "rest": 0.0,
      "under": [
       "Latch"
-     ]
+     ],
+     "label": "Gate",
+     "short": "Gate",
+     "group": "Other"
     },
     "Latch": {
      "kind": "hinge",
@@ -77435,7 +78252,10 @@
       0.056
      ],
      "limit": -35,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Latch",
+     "short": "Latch",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -77469,7 +78289,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "6": "#8A8D91"
@@ -77548,6 +78368,7 @@
    "type": "street/furniture/bench",
    "tags": [
     "bench",
+    "gray",
     "green",
     "grey",
     "locker",
@@ -77600,7 +78421,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "0": "#8A8D91"
@@ -77671,6 +78492,7 @@
    "tags": [
     "bench",
     "cast",
+    "gray",
     "green",
     "grey",
     "iron",
@@ -77722,7 +78544,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "0": "#8A8D91"
@@ -77740,6 +78562,7 @@
     "bus",
     "dark-grey",
     "glass",
+    "gray",
     "green",
     "grey",
     "new",
@@ -77796,7 +78619,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "3": "#8A8D91"
@@ -77966,6 +78789,7 @@
     "blue",
     "box",
     "collection",
+    "gray",
     "green",
     "grey",
     "letter",
@@ -77998,7 +78822,10 @@
       0.25
      ],
      "limit": 45,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Hopper",
+     "short": "Hopper",
+     "group": "Other"
     },
     "CollectionDoor": {
      "kind": "hinge",
@@ -78013,7 +78840,10 @@
       0.25
      ],
      "limit": -110,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Collection door",
+     "short": "Collection",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -78047,7 +78877,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
@@ -78096,7 +78926,10 @@
       0.188
      ],
      "limit": 95,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -78153,6 +78986,7 @@
     "blue",
     "coin",
     "dark-grey",
+    "gray",
     "green",
     "grey",
     "kerb",
@@ -78188,7 +79022,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "3": "#8A8D91"
@@ -78226,6 +79060,7 @@
     "coin",
     "dark-grey",
     "double",
+    "gray",
     "green",
     "grey",
     "kerb",
@@ -78260,7 +79095,7 @@
      "swap": {}
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "3": "#8A8D91"
@@ -78323,7 +79158,10 @@
       -0.0
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rotor",
+     "short": "Rotor",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -78534,7 +79372,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Rubber",
+     "part": "Bump",
      "swatch": 15,
      "hex": "#2E2E32"
     },
@@ -78617,6 +79455,7 @@
     "black",
     "brown",
     "cast",
+    "gray",
     "green",
     "grey",
     "iron",
@@ -78662,7 +79501,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "7": "#8A8D91"
@@ -78686,6 +79525,7 @@
     "black",
     "brown",
     "dark-grey",
+    "gray",
     "green",
     "grey",
     "highway",
@@ -78745,7 +79585,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "130": "#8A8D91"
@@ -78769,6 +79609,7 @@
     "brown",
     "dark-grey",
     "globe",
+    "gray",
     "green",
     "grey",
     "lamp",
@@ -78820,7 +79661,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "130": "#8A8D91"
@@ -78872,17 +79713,17 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Red lens",
+     "part": "Top lens",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Amber lens",
+     "part": "Middle lens",
      "swatch": 70,
      "hex": "#B06A3B"
     },
     {
-     "part": "Green lens",
+     "part": "Bottom lens",
      "swatch": 76,
      "hex": "#2E6A4A"
     },
@@ -78968,17 +79809,17 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Red lens",
+     "part": "Top lens",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Amber lens",
+     "part": "Middle lens",
      "swatch": 70,
      "hex": "#B06A3B"
     },
     {
-     "part": "Green lens",
+     "part": "Bottom lens",
      "swatch": 76,
      "hex": "#2E6A4A"
     },
@@ -79063,17 +79904,17 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Red lens",
+     "part": "Top lens",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Amber lens",
+     "part": "Middle lens",
      "swatch": 70,
      "hex": "#B06A3B"
     },
     {
-     "part": "Green lens",
+     "part": "Bottom lens",
      "swatch": 76,
      "hex": "#2E6A4A"
     }
@@ -79151,12 +79992,12 @@
      "hex": "#6B3A28"
     },
     {
-     "part": "Red stripes",
+     "part": "Dark stripes",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "White stripes",
+     "part": "Light stripes",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -79182,6 +80023,7 @@
     "black",
     "crossing",
     "gate",
+    "gray",
     "green",
     "grey",
     "lamps",
@@ -79215,7 +80057,10 @@
       0.2
      ],
      "limit": -85,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Arm",
+     "short": "Arm",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -79235,7 +80080,7 @@
    ],
    "paints": [
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#B8BBBE",
      "swap": {}
     },
@@ -79483,7 +80328,10 @@
       -0.38
      ],
      "limit": -105,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Cover",
+     "short": "Cover",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -79761,7 +80609,7 @@
      "hex": "#5C6066"
     },
     {
-     "part": "Shadow",
+     "part": "Drain opening",
      "swatch": 44,
      "hex": "#15131A"
     }
@@ -80205,6 +81053,7 @@
     "black",
     "crossbuck",
     "crossing",
+    "gray",
     "grey",
     "lamps",
     "new",
@@ -80255,7 +81104,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "2": "#8A8D91"
@@ -81006,7 +81855,10 @@
       -0.0
      ],
      "limit": 17,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Cutting blade",
+     "short": "Cutting blade",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -81242,7 +82094,10 @@
       -0.0
      ],
      "limit": 35,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Spray bar",
+     "short": "Spray bar",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -81304,7 +82159,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Handles, rose and bands",
+     "part": "Handles and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -81902,7 +82757,10 @@
       -0.0
      ],
      "limit": 0.28,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Brush",
+     "short": "Brush",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -81963,7 +82821,10 @@
       -0.04
      ],
      "limit": -0.04,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Moving jaw",
+     "short": "Moving jaw",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -82071,7 +82932,10 @@
       -0.0
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Drum",
+     "short": "Drum",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -82187,7 +83051,10 @@
       -0.0
      ],
      "limit": 360,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Wheels",
+     "short": "Wheels",
+     "group": "Wheels"
     }
    },
    "clips": [],
@@ -82205,7 +83072,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Tyres",
+     "part": "Tires",
      "swatch": 15,
      "hex": "#2E2E32"
     },
@@ -82253,7 +83120,10 @@
       -0.0
      ],
      "limit": 0.1,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -82271,7 +83141,7 @@
      "hex": "#C0392B"
     },
     {
-     "part": "Paint",
+     "part": "Paint drip",
      "swatch": 42,
      "hex": "#E0B83A"
     }
@@ -82389,7 +83259,10 @@
       -0.035
      ],
      "limit": -35,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -82453,7 +83326,10 @@
       1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -82468,7 +83344,10 @@
       -1.7
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -82483,7 +83362,10 @@
       1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -82498,7 +83380,10 @@
       -1.7
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     },
     "Door_FR": {
      "kind": "hinge",
@@ -82513,7 +83398,10 @@
       0.93
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
     },
     "Door_RR": {
      "kind": "hinge",
@@ -82528,7 +83416,10 @@
       -0.06
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
     },
     "Door_FL": {
      "kind": "hinge",
@@ -82543,7 +83434,10 @@
       0.93
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
     },
     "Door_RL": {
      "kind": "hinge",
@@ -82558,7 +83452,10 @@
       -0.06
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
     },
     "Hood": {
      "kind": "hinge",
@@ -82573,7 +83470,10 @@
       1.075
      ],
      "limit": -60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -82588,7 +83488,10 @@
       0.881
      ],
      "limit": -80.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
     },
     "Tailgate": {
      "kind": "hinge",
@@ -82603,7 +83506,10 @@
       -2.66
      ],
      "limit": -88.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Tailgate",
+     "short": "Tailgate",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -82679,7 +83585,10 @@
       -0.5
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_FL": {
      "kind": "spin",
@@ -82694,7 +83603,10 @@
       1.55
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -82709,7 +83621,10 @@
       -0.5
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -82724,7 +83639,10 @@
       1.55
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Engine_R": {
      "kind": "hinge",
@@ -82739,7 +83657,10 @@
       1.1
      ],
      "limit": 95.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Right engine",
+     "short": "Right engine",
+     "group": "Other"
     },
     "Engine_L": {
      "kind": "hinge",
@@ -82754,7 +83675,10 @@
       1.1
      ],
      "limit": -95.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Left engine",
+     "short": "Left engine",
+     "group": "Other"
     },
     "ToolLid": {
      "kind": "hinge",
@@ -82769,7 +83693,10 @@
       -0.791
      ],
      "limit": -100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Tool lid",
+     "short": "Tool",
+     "group": "Lids"
     }
    },
    "clips": [],
@@ -82859,7 +83786,10 @@
       1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -82874,7 +83804,10 @@
       -1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -82889,7 +83822,10 @@
       1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -82904,7 +83840,10 @@
       -1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     },
     "Door_FR": {
      "kind": "hinge",
@@ -82919,7 +83858,10 @@
       1.874
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
     },
     "Door_FL": {
      "kind": "hinge",
@@ -82934,7 +83876,10 @@
       1.874
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
     },
     "Hood": {
      "kind": "hinge",
@@ -82949,7 +83894,10 @@
       2.015
      ],
      "limit": -60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -82964,7 +83912,10 @@
       1.831
      ],
      "limit": -80.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
     },
     "CabinetDoor_1": {
      "kind": "hinge",
@@ -82979,7 +83930,10 @@
       -0.55
      ],
      "limit": 95.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Cabinet door 1",
+     "short": "Cabinet 1",
+     "group": "Doors"
     },
     "CabinetDoor_2": {
      "kind": "hinge",
@@ -82994,7 +83948,10 @@
       -1.95
      ],
      "limit": -95.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Cabinet door 2",
+     "short": "Cabinet 2",
+     "group": "Doors"
     },
     "RearDoor_R": {
      "kind": "hinge",
@@ -83009,7 +83966,10 @@
       -2.729
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
     },
     "RearDoor_L": {
      "kind": "hinge",
@@ -83024,7 +83984,10 @@
       -2.729
      ],
      "limit": -100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -83096,7 +84059,10 @@
       0.7
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
     },
     "Wheel_Rear": {
      "kind": "spin",
@@ -83111,7 +84077,10 @@
       -0.7
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear wheel",
+     "short": "Rear",
+     "group": "Wheels"
     }
    },
    "clips": [],
@@ -83195,7 +84164,10 @@
       1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -83210,7 +84182,10 @@
       -1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -83225,7 +84200,10 @@
       1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -83240,7 +84218,10 @@
       -1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     },
     "Door_FR": {
      "kind": "hinge",
@@ -83255,7 +84236,10 @@
       0.824
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
     },
     "Door_RR": {
      "kind": "hinge",
@@ -83270,7 +84254,10 @@
       -0.3
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
     },
     "Door_FL": {
      "kind": "hinge",
@@ -83285,7 +84272,10 @@
       0.824
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
     },
     "Door_RL": {
      "kind": "hinge",
@@ -83300,7 +84290,10 @@
       -0.3
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
     },
     "Hood": {
      "kind": "hinge",
@@ -83315,7 +84308,10 @@
       0.975
      ],
      "limit": -60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -83330,7 +84326,10 @@
       0.769
      ],
      "limit": -80.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
     },
     "Trunk": {
      "kind": "hinge",
@@ -83345,7 +84344,10 @@
       -1.53
      ],
      "limit": 60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -83388,6 +84390,7 @@
     "blue",
     "car",
     "civilian",
+    "gray",
     "green",
     "grey",
     "modern",
@@ -83422,7 +84425,10 @@
       1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -83437,7 +84443,10 @@
       -1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -83452,7 +84461,10 @@
       1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -83467,7 +84479,10 @@
       -1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     },
     "Door_FR": {
      "kind": "hinge",
@@ -83482,7 +84497,10 @@
       0.824
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
     },
     "Door_RR": {
      "kind": "hinge",
@@ -83497,7 +84515,10 @@
       -0.3
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
     },
     "Door_FL": {
      "kind": "hinge",
@@ -83512,7 +84533,10 @@
       0.824
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
     },
     "Door_RL": {
      "kind": "hinge",
@@ -83527,7 +84551,10 @@
       -0.3
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
     },
     "Hood": {
      "kind": "hinge",
@@ -83542,7 +84569,10 @@
       0.975
      ],
      "limit": -60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -83557,7 +84587,10 @@
       0.769
      ],
      "limit": -80.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
     },
     "Trunk": {
      "kind": "hinge",
@@ -83572,7 +84605,10 @@
       -1.53
      ],
      "limit": 60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -83616,7 +84652,7 @@
      }
     },
     {
-     "name": "Grey",
+     "name": "Gray",
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
@@ -83680,7 +84716,10 @@
       1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -83695,7 +84734,10 @@
       -1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -83710,7 +84752,10 @@
       1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -83725,7 +84770,10 @@
       -1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     },
     "Door_FR": {
      "kind": "hinge",
@@ -83740,7 +84788,10 @@
       0.824
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
     },
     "Door_RR": {
      "kind": "hinge",
@@ -83755,7 +84806,10 @@
       -0.3
      ],
      "limit": 70.0,
-     "rest": 16.0
+     "rest": 16.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
     },
     "Door_FL": {
      "kind": "hinge",
@@ -83770,7 +84824,10 @@
       0.824
      ],
      "limit": -70.0,
-     "rest": -38.0
+     "rest": -38.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
     },
     "Door_RL": {
      "kind": "hinge",
@@ -83785,7 +84842,10 @@
       -0.3
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
     },
     "Hood": {
      "kind": "hinge",
@@ -83800,7 +84860,10 @@
       0.975
      ],
      "limit": -60.0,
-     "rest": -46.0
+     "rest": -46.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -83815,7 +84878,10 @@
       0.769
      ],
      "limit": -80.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
     },
     "Trunk": {
      "kind": "hinge",
@@ -83830,7 +84896,10 @@
       -1.53
      ],
      "limit": 60.0,
-     "rest": 11.0
+     "rest": 11.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -83906,7 +84975,10 @@
       1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -83921,7 +84993,10 @@
       -1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -83936,7 +85011,10 @@
       1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -83951,7 +85029,10 @@
       -1.35
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     },
     "Door_FR": {
      "kind": "hinge",
@@ -83966,7 +85047,10 @@
       0.824
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
     },
     "Door_RR": {
      "kind": "hinge",
@@ -83981,7 +85065,10 @@
       -0.3
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
     },
     "Door_FL": {
      "kind": "hinge",
@@ -83996,7 +85083,10 @@
       0.824
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
     },
     "Door_RL": {
      "kind": "hinge",
@@ -84011,7 +85101,10 @@
       -0.3
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
     },
     "Hood": {
      "kind": "hinge",
@@ -84026,7 +85119,10 @@
       0.975
      ],
      "limit": -60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -84041,7 +85137,10 @@
       0.769
      ],
      "limit": -80.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
     },
     "Trunk": {
      "kind": "hinge",
@@ -84056,7 +85155,10 @@
       -1.53
      ],
      "limit": 60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -84126,7 +85228,10 @@
       1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -84141,7 +85246,10 @@
       -1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -84156,7 +85264,10 @@
       1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -84171,7 +85282,10 @@
       -1.75
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     },
     "Door_FR": {
      "kind": "hinge",
@@ -84186,7 +85300,10 @@
       1.874
      ],
      "limit": 70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
     },
     "Door_FL": {
      "kind": "hinge",
@@ -84201,7 +85318,10 @@
       1.874
      ],
      "limit": -70.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
     },
     "SideDoor": {
      "kind": "slide",
@@ -84216,7 +85336,10 @@
       0.81
      ],
      "limit": 0.85,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Side door",
+     "short": "Side",
+     "group": "Doors"
     },
     "Hood": {
      "kind": "hinge",
@@ -84231,7 +85354,10 @@
       2.015
      ],
      "limit": -60.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -84246,7 +85372,10 @@
       1.831
      ],
      "limit": -80.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
     },
     "RearDoor_R": {
      "kind": "hinge",
@@ -84261,7 +85390,10 @@
       -2.729
      ],
      "limit": 100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
     },
     "RearDoor_L": {
      "kind": "hinge",
@@ -84276,7 +85408,10 @@
       -2.729
      ],
      "limit": -100.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -84524,7 +85659,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Brown crate",
+     "part": "Left crate",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -84539,12 +85674,12 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Grey crate",
+     "part": "Right crate",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Blue crate",
+     "part": "Top crate",
      "swatch": 40,
      "hex": "#2F5F8F"
     }
@@ -84590,17 +85725,17 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Blue drum",
+     "part": "Left drum",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Red drum",
+     "part": "Right drum",
      "swatch": 5,
      "hex": "#8E2F2A"
     },
     {
-     "part": "Yellow drum",
+     "part": "Middle drum",
      "swatch": 42,
      "hex": "#E0B83A"
     }
@@ -84741,12 +85876,12 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Green specimens",
+     "part": "Outer specimens",
      "swatch": 82,
      "hex": "#7FD36B"
     },
     {
-     "part": "Violet specimen",
+     "part": "Middle specimen",
      "swatch": 81,
      "hex": "#6E4FA0"
     }
@@ -85216,7 +86351,10 @@
       -1.455
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door",
+     "short": "Locker",
+     "group": "Doors"
     },
     "ShipRamp": {
      "kind": "hinge",
@@ -85231,7 +86369,10 @@
       3.1
      ],
      "limit": 101.245,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -85297,7 +86438,10 @@
       -0.46
      ],
      "limit": -65.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Canopy",
+     "short": "Canopy",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -85364,7 +86508,10 @@
       -1.6
      ],
      "limit": -23.45,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     },
     "LockerDoor": {
      "kind": "hinge",
@@ -85379,7 +86526,10 @@
       -3.8
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door",
+     "short": "Locker",
+     "group": "Doors"
     }
    },
    "clips": [],
@@ -85450,7 +86600,10 @@
       0.1
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door",
+     "short": "Locker",
+     "group": "Doors"
     },
     "ShipRamp": {
      "kind": "hinge",
@@ -85465,7 +86618,10 @@
       5.95
      ],
      "limit": 97.02,
-     "rest": 97.02
+     "rest": 97.02,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -85536,7 +86692,10 @@
       -0.86
      ],
      "limit": -65.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Canopy",
+     "short": "Canopy",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -85602,7 +86761,10 @@
       -0.2
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door",
+     "short": "Locker",
+     "group": "Doors"
     },
     "ShipRamp": {
      "kind": "hinge",
@@ -85617,7 +86779,10 @@
       -3.55
      ],
      "limit": -106.077,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -85688,7 +86853,10 @@
       -5.2
      ],
      "limit": -1.2,
-     "rest": -1.2
+     "rest": -1.2,
+     "label": "Landing leg 1",
+     "short": "Landing leg 1",
+     "group": "Other"
     },
     "ShipLeg_2": {
      "kind": "slide",
@@ -85703,7 +86871,10 @@
       -5.2
      ],
      "limit": -1.2,
-     "rest": -1.2
+     "rest": -1.2,
+     "label": "Landing leg 2",
+     "short": "Landing leg 2",
+     "group": "Other"
     },
     "ShipLeg_3": {
      "kind": "slide",
@@ -85718,7 +86889,10 @@
       5.2
      ],
      "limit": -1.2,
-     "rest": -1.2
+     "rest": -1.2,
+     "label": "Landing leg 3",
+     "short": "Landing leg 3",
+     "group": "Other"
     },
     "ShipLeg_4": {
      "kind": "slide",
@@ -85733,7 +86907,10 @@
       5.2
      ],
      "limit": -1.2,
-     "rest": -1.2
+     "rest": -1.2,
+     "label": "Landing leg 4",
+     "short": "Landing leg 4",
+     "group": "Other"
     },
     "LockerDoor": {
      "kind": "hinge",
@@ -85748,7 +86925,10 @@
       -2.1
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door",
+     "short": "Locker",
+     "group": "Doors"
     },
     "ShipRamp": {
      "kind": "hinge",
@@ -85763,7 +86943,10 @@
       5.95
      ],
      "limit": 97.02,
-     "rest": 97.02
+     "rest": 97.02,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -85781,7 +86964,7 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Ring, cap and legs",
+     "part": "Trim and legs",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
@@ -85831,7 +87014,10 @@
       1.22
      ],
      "limit": 104.945,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -85907,7 +87093,10 @@
       4.2
      ],
      "limit": -1.5,
-     "rest": -1.5
+     "rest": -1.5,
+     "label": "Landing leg 1",
+     "short": "Landing leg 1",
+     "group": "Other"
     },
     "ShipLeg_2": {
      "kind": "slide",
@@ -85922,7 +87111,10 @@
       4.2
      ],
      "limit": -1.5,
-     "rest": -1.5
+     "rest": -1.5,
+     "label": "Landing leg 2",
+     "short": "Landing leg 2",
+     "group": "Other"
     },
     "ShipLeg_3": {
      "kind": "slide",
@@ -85937,7 +87129,10 @@
       -6.0
      ],
      "limit": -1.5,
-     "rest": -1.5
+     "rest": -1.5,
+     "label": "Landing leg 3",
+     "short": "Landing leg 3",
+     "group": "Other"
     },
     "ShipLeg_4": {
      "kind": "slide",
@@ -85952,7 +87147,10 @@
       -6.0
      ],
      "limit": -1.5,
-     "rest": -1.5
+     "rest": -1.5,
+     "label": "Landing leg 4",
+     "short": "Landing leg 4",
+     "group": "Other"
     },
     "LockerDoor": {
      "kind": "hinge",
@@ -85967,7 +87165,10 @@
       -1.95
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door",
+     "short": "Locker",
+     "group": "Doors"
     },
     "ShipRamp": {
      "kind": "hinge",
@@ -85982,7 +87183,10 @@
       5.95
      ],
      "limit": 97.02,
-     "rest": 97.02
+     "rest": 97.02,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -86054,7 +87258,10 @@
       -1.5
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door",
+     "short": "Locker",
+     "group": "Doors"
     },
     "ShipRamp": {
      "kind": "hinge",
@@ -86069,7 +87276,10 @@
       2.9
      ],
      "limit": 116.006,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -86135,7 +87345,10 @@
       -8.2
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door",
+     "short": "Locker",
+     "group": "Doors"
     },
     "LockerDoor_2": {
      "kind": "hinge",
@@ -86150,7 +87363,10 @@
       -6.2
      ],
      "limit": -90.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Locker door 2",
+     "short": "Locker 2",
+     "group": "Doors"
     },
     "ShipRamp": {
      "kind": "hinge",
@@ -86165,7 +87381,10 @@
       37.0
      ],
      "limit": 104.034,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -86268,7 +87487,10 @@
       -0.71
      ],
      "limit": -65.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Canopy",
+     "short": "Canopy",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -86335,7 +87557,10 @@
       -0.86
      ],
      "limit": -48.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Canopy",
+     "short": "Canopy",
+     "group": "Other"
     },
     "CargoLid": {
      "kind": "hinge",
@@ -86350,7 +87575,10 @@
       -1.6
      ],
      "limit": -80.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Cargo lid",
+     "short": "Cargo",
+     "group": "Lids"
     }
    },
    "clips": [],

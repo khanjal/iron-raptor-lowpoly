@@ -8,7 +8,7 @@ SHELL_GROUP, CORAL_GROUP, URCHIN_GROUP, ANEMONE_GROUP = "gn-seashell", "gn-coral
 _SEA = "animals/sea/"
 _SHELL, _INSIDE, _LIP, _TIPS, _BASE, _BRANCHES, _BODY = "Shell", "Inside", "Lip", "Tips", "Base", "Branches", "Body"
 _BANDS, _UNDER, _SPINES, _SPOTS = "Bands", "Underside", "Spines", "Spots"
-_TAN, _PURPLE, _PINK, _GREEN, _WHITE, _GREY, _BROWN, _RED = "Tan", "Purple", "Pink", "Yellow-green", "Bleached white", "Grey", "Brown", "Red"
+_TAN, _PURPLE, _PINK, _GREEN, _WHITE, _GREY, _BROWN, _RED = "Tan", "Purple", "Pink", "Yellow-green", "Bleached white", "Gray", "Brown", "Red"
 _HORN, _BROWN_WOOD, _TAN_SWATCH, _PORCELAIN, _CREAM, _DARK = "horn_cream", "fabric_brown", "tan", "porcelain", "cream", "dark_brown"
 _FABRIC_RED, _BROWN_COAT, _UNIFORM, _CONCRETE = "fabric_red", "brown_coat", "tan_uniform", "concrete"
 

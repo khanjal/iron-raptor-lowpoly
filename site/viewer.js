@@ -3,12 +3,18 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { fitDistance } from './framing.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
 const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUGHNESS)
 const GLASS_SHINE = 0.6; // how far the brightest reflection takes a pane towards white, seen square on (more at a slant, never all the way)
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
 const loader = new GLTFLoader();
+const FADE = 0.8; // how far the swatches that are not highlighted go towards the neutral
+const NEUTRAL = { light: '#c4c8cb', dark: '#454d55' }; // one that suits the stage in each scheme
+
+// The swatch a UV points at: column u, row v from the top, as tools/paints.py counts them.
+const swatchAt = (u, v) => Math.floor(u * GRID) + GRID * Math.floor(v * GRID);
 // emitter colour names (art/scripts/emitters.py) -> light colours
 const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, pink: 0xff6fb5 };
 
@@ -94,13 +100,18 @@ export function copyMaterial(m) {
 
 // A copy of the palette texture `base` with every swatch in `swap` ({index: '#rrggbb'}) painted over: a new texture, so whatever uses it is a new material
 // to the renderer (stress.js shows what that does to batching).
-export function paintedTexture(base, swap) {
+export function paintedTexture(base, swap, fade = null) {
   const img = base.image, w = img.width, h = img.height, cell = Math.max(1, Math.round(w / GRID));
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
   g.drawImage(img, 0, 0);
-  for (const [k, hex] of Object.entries(swap)) { const i = Number(k); g.fillStyle = hex; g.fillRect((i % GRID) * cell, Math.floor(i / GRID) * cell, cell, cell); }
+  const fill = (i, hex) => { g.fillStyle = hex; g.fillRect((i % GRID) * cell, Math.floor(i / GRID) * cell, cell, cell); };
+  for (const [k, hex] of Object.entries(swap)) fill(Number(k), hex);
+  if (fade) {
+    g.globalAlpha = FADE;
+    for (let i = 0; i < GRID * GRID; i++) if (!fade.keep.has(i)) fill(i, fade.colour);
+  }
   const t = new THREE.CanvasTexture(c);
   t.flipY = base.flipY; t.colorSpace = base.colorSpace; t.magFilter = base.magFilter; t.minFilter = base.minFilter; t.generateMipmaps = base.generateMipmaps;
   return t;
@@ -110,7 +121,7 @@ export function paintedTexture(base, swap) {
 const clearOf = (st) => Math.min(1, 100 / Math.abs(st.limit));
 
 export class Viewer {
-  constructor(canvas, { glow = [], transparent = true } = {}) {
+  constructor(canvas, { glow = [], transparent = true, taken = () => ({ top: 0, bottom: 0 }) } = {}) {
     this.canvas = canvas;
     this.glow = glow; // [{name, index, hex}] swatches that light up
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: transparent, preserveDrawingBuffer: false });
@@ -148,12 +159,20 @@ export class Viewer {
     this.playing = true;
     this.parts = {}; // role -> state
     this.options = {}; // option group -> { nodes: choice name -> node, choice }
-    this.hover = null;
+    this.hover = null; // {role, swatch} under the mouse
+    this.paint = {}; // swatch -> '#RRGGBB', as last given to setPaint
+    this.highlight = null; // swatches that keep their colour while the rest are faded, or null
+    this.evenLight = false;
+    this.listed = new Set(); // swatches of the model's paintable parts
     this.clock = new THREE.Clock();
     this.ray = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
     this.onPartsChanged = () => {};
     this.onHover = () => {};
+    this.onPick = () => {};
+    this.taken = taken; // stage height -> pixels at its top and bottom that lie under the buttons and the hint
+    this.free = 1; // the share of the height that is left
+    this._home = null; // where the camera starts
     this._bindPointer();
     this._frame = this._frame.bind(this);
     this._raf = requestAnimationFrame(this._frame);
@@ -168,6 +187,19 @@ export class Viewer {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.refit();
+  }
+
+  // Put the model in the free part of the stage again: after a change of size, or when the hint got longer. A camera the visitor moved stays where it is.
+  refit() {
+    const w = Math.max(1, this.canvas.clientWidth), h = Math.max(1, this.canvas.clientHeight);
+    const { top, bottom } = this.taken(h);
+    this.free = (h - top - bottom) / h;
+    this.camera.setViewOffset(w, h, 0, (bottom - top) / 2, w, h); // the middle of the view is the middle of the free part
+    if (!this._home) return;
+    const moved = this.camera.position.distanceTo(this._home.pos) + this.controls.target.distanceTo(this._home.target) > this._home.dist * 1e-3;
+    this._placeHome();
+    if (!moved) this.resetView();
   }
 
   // ---- loading ---------------------------------------------------------------------------------------------------------------------------
@@ -180,6 +212,9 @@ export class Viewer {
     this.root = root;
     this.scene.add(root);
     this._materials(root, asset);
+    this._swatches(root);
+    root.traverse((o) => { if (o.isSkinnedMesh) o.frustumCulled = false; }); // three.js measures a skinned mesh once, a clip can move it out of that
+    this.listed = new Set((asset.paintable || []).flatMap((p) => [p.swatch, ...(p.with || [])]));
     this._parts(root, asset);
     this._options(root, asset);
     await this._lights(root, asset, token);
@@ -199,20 +234,27 @@ export class Viewer {
     this.options = {};
     this.lights = [];
     this.hover = null;
+    this.paint = {};
+    this.highlight = null;
+    this.evenLight = false;
+    this.canvas.style.cursor = '';
     if (this.shadow) { this.scene.remove(this.shadow); this.shadow.material.map.dispose(); this.shadow.material.dispose(); this.shadow.geometry.dispose(); this.shadow = null; }
     if (this.root) {
       this.scene.remove(this.root);
       const seen = new Set();
+      const textures = new Set(); // the originals too: a painted or faded material has copies in their place
       this.root.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
+        if (o.isSkinnedMesh) o.skeleton.dispose(); // its bone texture
         const mats = Array.isArray(o.material) ? o.material : [o.material].filter(Boolean);
         for (const m of mats) {
           if (seen.has(m)) continue;
           seen.add(m);
-          for (const k of ['map', 'emissiveMap']) if (m[k]) m[k].dispose();
+          for (const t of [m.map, m.emissiveMap, m.userData.basePalette, m.userData.baseGlow]) if (t) textures.add(t);
           m.dispose();
         }
       });
+      for (const t of textures) t.dispose();
       this.root = null;
     }
   }
@@ -246,29 +288,69 @@ export class Viewer {
   // A colour variant of the model: every swatch in `swap` ({index: '#rrggbb'}) is painted over on a copy of the palette image, so the same mesh shows
   // another paint. An empty swap puts the original palette back. A painted palette gets its own glow map, so a repainted light shines in its new colour.
   setPaint(swap) {
+    this.paint = swap || {};
+    this._repaint();
+  }
+
+  // Fade everything but these swatches (null: show all as painted).
+  setHighlight(swatches) {
+    const next = swatches ? new Set(swatches) : null;
+    if ([...(next || [])].join() === [...(this.highlight || [])].join()) return;
+    this.highlight = next;
+    this._repaint();
+  }
+
+  _repaint() {
     if (!this.root) return;
-    const entries = Object.entries(swap || {});
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const fade = this.highlight && { keep: this.highlight, colour: dark ? NEUTRAL.dark : NEUTRAL.light };
+    const painted = Object.keys(this.paint).length > 0 || !!fade;
     this.root.traverse((o) => {
       if (!o.isMesh || !o.material?.map) return;
       const m = o.material;
       if (!m.userData.basePalette) m.userData.basePalette = m.map;
       const base = m.userData.basePalette;
       if (m.map !== base) { m.map.dispose(); m.map = base; }
-      if (entries.length) m.map = paintedTexture(base, swap);
-      if (m.emissiveMap) this._paintGlow(m, entries.length > 0);
+      if (painted) m.map = paintedTexture(base, this.paint, fade);
+      if (m.emissiveMap) this._paintGlow(m, painted);
       m.needsUpdate = true;
     });
   }
 
-  // The glow map that goes with the material's palette: the painted one's own, or the original's when there is no paint.
+  // The glow map that goes with the material's palette: the painted one's own, or the original's when there is no paint. A faded swatch does not glow.
   _paintGlow(m, painted) {
     if (!m.userData.baseGlow) m.userData.baseGlow = m.emissiveMap;
     const base = m.userData.baseGlow;
     if (m.emissiveMap !== base) m.emissiveMap.dispose();
-    m.emissiveMap = painted ? this._glowMap(m.map) : base;
+    m.emissiveMap = painted ? this._glowMap(m.map, this.highlight) : base;
   }
 
-  _glowMap(map) {
+  // Which swatches each mesh uses, worked out once from its UVs.
+  _swatches(root) {
+    root.traverse((o) => {
+      const uv = o.isMesh && o.geometry.attributes.uv;
+      if (!uv) return;
+      const used = new Set();
+      for (let i = 0; i < uv.count; i++) used.add(swatchAt(uv.getX(i), uv.getY(i)));
+      o.userData.swatches = used;
+    });
+  }
+
+  // The swatches used by the meshes that can be seen now (a hidden option's mesh does not count).
+  visibleSwatches() {
+    const seen = new Set();
+    this.root?.traverse((o) => {
+      if (o.userData.swatches && this._shown(o)) for (const s of o.userData.swatches) seen.add(s);
+    });
+    return seen;
+  }
+
+  _shown(object) {
+    for (let o = object; o; o = o.parent) if (!o.visible) return false;
+    return true;
+  }
+
+  _glowMap(map, keep = null) {
     const img = map.image;
     const w = img.width, h = img.height, cell = Math.max(1, Math.round(w / GRID));
     const c = document.createElement('canvas');
@@ -276,7 +358,7 @@ export class Viewer {
     const g = c.getContext('2d', { willReadFrequently: true });
     g.drawImage(img, 0, 0);
     const src = g.getImageData(0, 0, w, h), out = g.createImageData(w, h);
-    for (const s of this.glow) {
+    for (const s of this.glow.filter((g2) => !keep || keep.has(g2.index))) {
       const x0 = (s.index % GRID) * cell, y0 = Math.floor(s.index / GRID) * cell;
       for (let y = y0; y < y0 + cell; y++) for (let x = x0; x < x0 + cell; x++) {
         const i = (y * w + x) * 4;
@@ -320,12 +402,20 @@ export class Viewer {
 
   setLights(on) { this.lightsOn = on; this._applyLights(); }
 
+  // Even light: the room is not dimmed while colours are being picked. The model's lamps stay on, weaker, so that they do not bleach the colours beside them.
+  setEvenLight(on) { this.evenLight = on; this._applyLights(); }
+
+  _lampShare() { return this.evenLight ? 0.2 : 1; }
+
   // Lights on: the room gets dim enough for them to show. Lights off: back to the even light the palette colours are judged in.
   _applyLights() {
-    const dim = this.lightsOn && this.lights.length ? 0.28 : 1;
+    const dim = this.lightsOn && !this.evenLight && this.lights.length ? 0.28 : 1;
     for (const [l, v] of this.ambient) l.intensity = v * dim;
     const open = Object.values(this.parts).some((p) => p.kind !== 'spin' && p.target > 0.5);
-    for (const l of this.lights) l.light.visible = this.lightsOn && (l.when !== 'door_open' || open);
+    for (const l of this.lights) {
+      l.light.visible = this.lightsOn && (l.when !== 'door_open' || open);
+      l.light.intensity = l.base * this._lampShare();
+    }
   }
 
   // ---- options ---------------------------------------------------------------------------------------------------------------------------
@@ -401,30 +491,40 @@ export class Viewer {
     return Object.values(this.parts).map((p) => ({ role: p.role, kind: p.kind, open: p.target > 0.5 }));
   }
 
-  _partAt(ev) {
-    if (!this.root || !Object.keys(this.parts).length) return null;
+  // What is under the pointer: {role, swatch} (role: the moving part, or null), or null. A hidden option's mesh is not there to the pointer, and glass
+  // that is not a part of its own is looked through (a door's window still opens the door).
+  _hitAt(ev) {
+    if (!this.root) return null;
     const r = this.canvas.getBoundingClientRect();
     this.pointer.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     this.ray.setFromCamera(this.pointer, this.camera);
-    const hits = this.ray.intersectObject(this.root, true);
-    for (const h of hits) {
-      for (let o = h.object; o; o = o.parent) if (o.userData.part) return o.userData.part;
-      if (h.object.userData.glass) continue; // a window on the body: look through it to the door or drawer behind
-      return null; // the first thing hit was the body: a part behind it is not clickable
+    // three.js keeps the bounds a skinned mesh had when it was first measured and skips a ray outside them: measure it as it is posed now.
+    this.root.traverse((o) => { if (o.isSkinnedMesh) o.boundingBox = o.boundingSphere = null; });
+    let through = null;
+    for (const h of this.ray.intersectObject(this.root, true)) {
+      if (!this._shown(h.object)) continue;
+      const role = this._roleOf(h.object);
+      const swatch = h.uv ? swatchAt(h.uv.x, h.uv.y) : null;
+      if (h.object.userData.glass && !this.listed.has(swatch)) { through = through || role; continue; }
+      return { role: through || role, swatch };
     }
+    return through ? { role: through, swatch: null } : null;
+  }
+
+  _roleOf(object) {
+    for (let o = object; o; o = o.parent) if (o.userData.part) return o.userData.part;
     return null;
   }
 
   _bindPointer() {
     let down = null;
-    this.canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    this.canvas.addEventListener('pointerdown', (e) => { down = e.button === 0 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
     this.canvas.addEventListener('pointerup', (e) => {
       if (!down) return;
       const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t;
       down = null;
       if (moved > 5 || dt > 500) return; // a drag, not a click
-      const role = this._partAt(e);
-      if (role) this.togglePart(role);
+      this._tap(this._hitAt(e));
     });
     this.canvas.addEventListener('pointermove', (e) => {
       if (e.buttons || e.pointerType === 'touch') return;
@@ -433,14 +533,20 @@ export class Viewer {
     this.canvas.addEventListener('pointerleave', () => { this._hoverPending = null; this._setHover(null); });
   }
 
-  _setHover(role) {
-    if (role === this.hover) return;
+  // A tap does one thing: a moving part opens or closes, anything else picks its colour (a door's colour is picked in the list).
+  _tap(hit) {
+    if (hit?.role) this.togglePart(hit.role);
+    else if (hit && hit.swatch !== null) this.onPick(hit.swatch);
+  }
+
+  _setHover(hit) {
+    if (hit?.role === this.hover?.role && hit?.swatch === this.hover?.swatch) return;
     const light = (r, v) => { const st = this.parts[r]; if (st) for (const m of st.meshes) m.material.color.setScalar(v); };
-    if (this.hover) light(this.hover, 1);
-    this.hover = role;
-    if (role) light(role, 1.3);
-    this.canvas.style.cursor = role ? 'pointer' : '';
-    this.onHover(role);
+    if (this.hover?.role) light(this.hover.role, 1);
+    this.hover = hit;
+    if (hit?.role) light(hit.role, 1.3);
+    this.canvas.style.cursor = hit ? 'pointer' : '';
+    this.onHover(hit);
   }
 
   // ---- clips -----------------------------------------------------------------------------------------------------------------------------
@@ -450,7 +556,7 @@ export class Viewer {
     for (const clip of gltf.animations) this.actions[clip.name] = this.mixer.clipAction(clip);
     const first = this.actions.Idle ? 'Idle' : gltf.animations[0].name;
     this.setClip(first, 0);
-    this.mixer.timeScale = this.speed;
+    this.mixer.timeScale = this.playing ? this.speed : 0; // still paused after another model
   }
 
   setClip(name, fade = 0.25) {
@@ -471,22 +577,57 @@ export class Viewer {
     const radius = Math.max(0.004, 0.5 * Math.hypot(w, h, d));
     // A static model is framed on its real bounds. A skinned one is posed by its rig, so three.js's box for it is not the model's: use the manifest's size,
     // with the rig's origin (the middle of the feet) on the floor, raised by the gap under a hovering one.
-    const box = new THREE.Box3().setFromObject(this.root);
+    const box = asset.rigged ? new THREE.Box3() : new THREE.Box3().setFromObject(this.root);
     const centre = asset.rigged || box.isEmpty() ? new THREE.Vector3(0, h / 2 + this._hoverGap(), 0) : box.getCenter(new THREE.Vector3());
-    const fov = THREE.MathUtils.degToRad(this.camera.fov);
-    const fitH = radius / Math.sin(fov / 2);
-    const fitW = radius / Math.sin(Math.atan(Math.tan(fov / 2) * Math.min(1, this.camera.aspect)));
-    const dist = Math.max(fitH, fitW) * 1.05;
-    const dir = new THREE.Vector3(0.7, 0.42, 1).normalize(); // the front faces +Z: look at it from the front, a little to the right and above
-    this.camera.near = Math.max(0.0005, dist / 200);
-    this.camera.far = dist * 40;
-    this.camera.updateProjectionMatrix();
-    this.camera.position.copy(centre).addScaledVector(dir, dist);
-    this.controls.target.copy(centre);
     this.controls.minDistance = radius * 0.35;
     this.controls.maxDistance = radius * 10;
-    this.controls.update();
-    this._home = { pos: this.camera.position.clone(), target: centre.clone() };
+    this._home = { size: this._reach(asset.size, centre), radius, target: centre.clone(), pos: new THREE.Vector3(), dist: 0 };
+    this._placeHome();
+    this.camera.near = Math.max(0.0005, this._home.dist / 200);
+    this.camera.far = this._home.dist * 40;
+    this.camera.updateProjectionMatrix();
+    this.resetView();
+  }
+
+  // Where the camera starts: far enough for the model to fit the stage, and to stay clear of the buttons and the hint.
+  _placeHome() {
+    const home = this._home;
+    const half = THREE.MathUtils.degToRad(this.camera.fov) / 2, tan = Math.tan(half);
+    const round = home.radius / Math.sin(Math.atan(tan * Math.min(1, this.camera.aspect)));
+    const dir = new THREE.Vector3(0.7, 0.42, 1).normalize(); // the front faces +Z: look at it from the front, a little to the right and above
+    home.dist = Math.max(round, fitDistance(home.size, dir.toArray(), tan * this.free, tan * this.camera.aspect)) * 1.05;
+    home.pos.copy(home.target).addScaledVector(dir, home.dist);
+  }
+
+  // The model's size with room for what its clips do: a swimming walrus trails its flippers behind the middle of its rig. A few moments of every clip are
+  // measured, on every fourth vertex; the first clip plays from its start again afterwards.
+  _reach([w, h, d], centre) {
+    if (!this.mixer) return [w, h, d];
+    const p = new THREE.Vector3();
+    let out = Math.hypot(w, d) / 2, up = h / 2;
+    const measure = (o) => {
+      const count = o.isMesh ? o.geometry.attributes.position.count : 0;
+      for (let i = 0; i < count; i += 4) {
+        o.getVertexPosition(i, p).applyMatrix4(o.matrixWorld).sub(centre);
+        out = Math.max(out, Math.hypot(p.x, p.z));
+        up = Math.max(up, Math.abs(p.y));
+      }
+    };
+    for (const action of Object.values(this.actions)) {
+      this.mixer.stopAllAction();
+      action.reset().play();
+      for (let i = 0; i < 6; i++) {
+        action.time = (action.getClip().duration * i) / 6;
+        this.mixer.update(0);
+        this.root.updateMatrixWorld(true);
+        this.root.traverse(measure);
+      }
+    }
+    this.mixer.stopAllAction();
+    this.setClip(this.clip, 0);
+    this.mixer.update(0);
+    this.root.updateMatrixWorld(true);
+    return [2 * out, 2 * up, 0];
   }
 
   // How far a hovering rigged model's lowest point is above the floor at rest (0 for one that stands: a few centimetres do not count).
@@ -519,7 +660,7 @@ export class Viewer {
     g.fillStyle = grad;
     g.fillRect(0, 0, 128, 128);
     const tex = new THREE.CanvasTexture(c);
-    const box = new THREE.Box3().setFromObject(this.root);
+    const box = asset.rigged ? new THREE.Box3() : new THREE.Box3().setFromObject(this.root);
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
     mesh.rotation.x = -Math.PI / 2;
     const span = Math.max(w, d, 0.01) * 1.5;
@@ -561,7 +702,7 @@ export class Viewer {
   _flickerLights() {
     if (!this.lights.length) return;
     const t = performance.now() / 1000;
-    for (const l of this.lights) if (l.flicker) l.light.intensity = l.base * (0.8 + 0.2 * Math.sin(t * 23 + l.phase) * Math.sin(t * 7.3 + l.phase * 2));
+    for (const l of this.lights) if (l.flicker) l.light.intensity = l.base * this._lampShare() * (0.8 + 0.2 * Math.sin(t * 23 + l.phase) * Math.sin(t * 7.3 + l.phase * 2));
   }
 
   _frame() {
@@ -570,7 +711,7 @@ export class Viewer {
     if (this.mixer) this.mixer.update(dt);
     for (const st of Object.values(this.parts)) this._stepPart(st, dt);
     this._flickerLights();
-    if (this._hoverPending) { this._setHover(this._partAt(this._hoverPending)); this._hoverPending = null; }
+    if (this._hoverPending) { this._setHover(this._hitAt(this._hoverPending)); this._hoverPending = null; }
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
   }
