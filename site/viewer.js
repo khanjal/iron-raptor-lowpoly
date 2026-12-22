@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { fitDistance } from './framing.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
 const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUGHNESS)
@@ -120,7 +121,7 @@ export function paintedTexture(base, swap, fade = null) {
 const clearOf = (st) => Math.min(1, 100 / Math.abs(st.limit));
 
 export class Viewer {
-  constructor(canvas, { glow = [], transparent = true } = {}) {
+  constructor(canvas, { glow = [], transparent = true, taken = () => ({ top: 0, bottom: 0 }) } = {}) {
     this.canvas = canvas;
     this.glow = glow; // [{name, index, hex}] swatches that light up
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: transparent, preserveDrawingBuffer: false });
@@ -169,6 +170,9 @@ export class Viewer {
     this.onPartsChanged = () => {};
     this.onHover = () => {};
     this.onPick = () => {};
+    this.taken = taken; // stage height -> pixels at its top and bottom that lie under the buttons and the hint
+    this.free = 1; // the share of the height that is left
+    this._home = null; // where the camera starts
     this._bindPointer();
     this._frame = this._frame.bind(this);
     this._raf = requestAnimationFrame(this._frame);
@@ -183,6 +187,19 @@ export class Viewer {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.refit();
+  }
+
+  // Put the model in the free part of the stage again: after a change of size, or when the hint got longer. A camera the visitor moved stays where it is.
+  refit() {
+    const w = Math.max(1, this.canvas.clientWidth), h = Math.max(1, this.canvas.clientHeight);
+    const { top, bottom } = this.taken(h);
+    this.free = (h - top - bottom) / h;
+    this.camera.setViewOffset(w, h, 0, (bottom - top) / 2, w, h); // the middle of the view is the middle of the free part
+    if (!this._home) return;
+    const moved = this.camera.position.distanceTo(this._home.pos) + this.controls.target.distanceTo(this._home.target) > this._home.dist * 1e-3;
+    this._placeHome();
+    if (!moved) this.resetView();
   }
 
   // ---- loading ---------------------------------------------------------------------------------------------------------------------------
@@ -548,20 +565,24 @@ export class Viewer {
     // with the rig's origin (the middle of the feet) on the floor, raised by the gap under a hovering one.
     const box = new THREE.Box3().setFromObject(this.root);
     const centre = asset.rigged || box.isEmpty() ? new THREE.Vector3(0, h / 2 + this._hoverGap(), 0) : box.getCenter(new THREE.Vector3());
-    const fov = THREE.MathUtils.degToRad(this.camera.fov);
-    const fitH = radius / Math.sin(fov / 2);
-    const fitW = radius / Math.sin(Math.atan(Math.tan(fov / 2) * Math.min(1, this.camera.aspect)));
-    const dist = Math.max(fitH, fitW) * 1.05;
-    const dir = new THREE.Vector3(0.7, 0.42, 1).normalize(); // the front faces +Z: look at it from the front, a little to the right and above
-    this.camera.near = Math.max(0.0005, dist / 200);
-    this.camera.far = dist * 40;
-    this.camera.updateProjectionMatrix();
-    this.camera.position.copy(centre).addScaledVector(dir, dist);
-    this.controls.target.copy(centre);
     this.controls.minDistance = radius * 0.35;
     this.controls.maxDistance = radius * 10;
-    this.controls.update();
-    this._home = { pos: this.camera.position.clone(), target: centre.clone() };
+    this._home = { size: asset.size, radius, target: centre.clone(), pos: new THREE.Vector3(), dist: 0 };
+    this._placeHome();
+    this.camera.near = Math.max(0.0005, this._home.dist / 200);
+    this.camera.far = this._home.dist * 40;
+    this.camera.updateProjectionMatrix();
+    this.resetView();
+  }
+
+  // Where the camera starts: far enough for the model to fit the stage, and to stay clear of the buttons and the hint.
+  _placeHome() {
+    const home = this._home;
+    const half = THREE.MathUtils.degToRad(this.camera.fov) / 2, tan = Math.tan(half);
+    const round = home.radius / Math.sin(Math.atan(tan * Math.min(1, this.camera.aspect)));
+    const dir = new THREE.Vector3(0.7, 0.42, 1).normalize(); // the front faces +Z: look at it from the front, a little to the right and above
+    home.dist = Math.max(round, fitDistance(home.size, dir.toArray(), tan * this.free, tan * this.camera.aspect)) * 1.05;
+    home.pos.copy(home.target).addScaledVector(dir, home.dist);
   }
 
   // How far a hovering rigged model's lowest point is above the floor at rest (0 for one that stands: a few centimetres do not count).

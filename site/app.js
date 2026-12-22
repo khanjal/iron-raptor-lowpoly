@@ -2,6 +2,7 @@
 import { Viewer } from './viewer.js';
 import { reportWords } from './report.js';
 import { Panel, el, partNames } from './panel.js';
+import { insets } from './framing.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -358,6 +359,12 @@ const scrollers = () => [$('viewer'), document.querySelector('.panel')];
 const scrollPlace = () => scrollers().map((e) => e.scrollTop);
 const scrollTo = (place) => scrollers().forEach((e, i) => { e.scrollTop = place[i]; });
 
+// What the buttons and the hint cover of a stage this high: the model is framed between them.
+function taken(height) {
+  const stage = $('canvas').getBoundingClientRect(), hint = $('hint').getBoundingClientRect();
+  return insets(height, $('close').getBoundingClientRect().bottom - stage.top, hint.height ? hint.top - stage.top : height);
+}
+
 async function showAsset(a) {
   const before = state.byId.get(state.current);
   const sameFamily = before && (before.id === a.id || before.variants.includes(a.id));
@@ -374,7 +381,7 @@ async function showAsset(a) {
   scrollTo(place);
 
   if (!state.viewer) {
-    try { state.viewer = new Viewer($('canvas'), { glow: state.glow }); }
+    try { state.viewer = new Viewer($('canvas'), { glow: state.glow, taken }); }
     catch (e) { $('status').textContent = 'WebGL is not available here: ' + e.message; return; }
     window.lowpolyViewer = state.viewer; // handy in the browser console
     panel.attach(state.viewer);
@@ -387,6 +394,7 @@ async function showAsset(a) {
     $('status').textContent = '';
     const now = scrollPlace(); // the person may have scrolled while it loaded
     panel.render(a, info, { paint: state.wantPaint, theme: state.wantTheme });
+    state.viewer.refit(); // the hint may take two lines now
     scrollTo(now);
     state.wantPaint = state.wantTheme = null;
     state.loaded = a.id;
