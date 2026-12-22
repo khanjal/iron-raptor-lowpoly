@@ -1,0 +1,52 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_BackCounter_01",
+ "space": "blender",
+ "parts": {
+  "Door_1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.887,
+    -0.3125,
+    0.5
+   ],
+   "limit": -100,
+   "rest": 0.0
+  },
+  "Door_2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.887,
+    -0.3125,
+    0.5
+   ],
+   "limit": 100,
+   "rest": 0.0
+  },
+  "Drawer_1": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.31,
+    0.747
+   ],
+   "limit": -0.38,
+   "rest": 0.0
+  },
+  "Drawer_2": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.31,
+    0.375
+   ],
+   "limit": -0.38,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}
