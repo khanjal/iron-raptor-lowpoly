@@ -227,6 +227,11 @@ PALETTE = [
     ("clear_brown",  "7A4F2A"),   # 134 see-through beer bottles
     ("clear_green",  "3E8F55"),   # 135 see-through wine bottles
     ("clear_water",  "5DAEDC"),   # 136 see-through water: the level in a cooler jug
+    ("glow_white",   "E6FFFB"),   # 137 the heart of an energy being, phase eyes
+    ("glow_violet",  "B98CFF"),   # 138 lit violet
+    ("clear_cyan",   "4FD6D0"),   # 139 see-through light: veils, wisps
+    ("clear_white",  "E4FAF8"),   # 140 see-through light, fading out
+    ("clear_violet", "8660C8"),   # 141 the fading side of a phase entity
 ]
 GRID = 16
 SWATCH_PX = 4

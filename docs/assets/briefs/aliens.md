@@ -13,7 +13,7 @@ Rules for all: face -Y, origin on the floor, metres; palette names only; 1,500-3
 | Signal Intelligence | 1.9 across, centre 1.5 up | rings, blades and antennae round a dot | one eye of light, plates that hold a pattern | Hover, Dash | 01 tilted rings and mast; 02 fan of blades; 03 stack of level rings |
 | Watcher | 2.7-3.3 high | tall narrow robe, long still arms | folded robe to the floor, great eye or many | Walk, Run | 01 one eye, tall collar; 02 pointed head, many eyes; 03 bent elder, crescent crest |
 | Phase Entity | 1.4-2.0, floats 0.4 up | broken into shifted slices | solid on one side, see-through and fading on the other, lit slit eyes | Hover, Dash | 01 upright figure; 02 glider of blades; 03 hooked crescent |
-| Mimic | 1.6-1.9 high | to be chosen | copies others, turns into objects | Walk, Run | not designed yet: five ideas are to be picked from first |
+| Mimic | 1.6-1.9 high | clay | copies others, turns into objects for a while | Walk, Run | in its own file (art/scripts/alien_mimic.py) |
 
 ## Main parts (01 of each; variants change them as above)
 
