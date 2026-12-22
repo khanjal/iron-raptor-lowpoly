@@ -20,6 +20,7 @@ Use them; they hold the project's standard procedures, adapted from the owner's 
 - Checks to run and report with real results (SKIPPED is not a pass):
   `python -m unittest discover -s tests -t .` and `python tools/check_site.py`. Nothing in CI builds the Blender scripts: say what you rebuilt and looked at.
 - Every model and clip: list its parts (size, position, what it attaches to) before building; no gaps between parts that should touch, no visible clipping (including overlapping coplanar faces of different parts), at rest or in motion; every looping clip closes. The procedure is in `blender-assets` ("Parts, fit and clipping", "Animation").
+- **Every model works and looks like the real thing**: judge it large and straight from the side, not from thumbnails; markings are colour in the surface, not raised blocks; patterns mirror. A fault someone finds is looked for in every other model, and added to the list in `blender-assets` ("Is it like the real thing?") with a test where one can catch it.
 - **A PR adds no open SonarCloud issues** (the `Sonar` workflow fails it otherwise). Write new code so it is not flagged, run `python tools/sonar_issues.py <pr> --wait` after pushing and report the count; the older backlog is worked down in its own PRs. See `sonar-check`.
 - The palette (`common.PALETTE`) is append-only. Existing model ids and file names never change. Colours by name, not RGB.
 - No third-party models, images or scripts without an entry in `CREDITS.md` and a compatible licence. No library or generated models: this project builds its own.

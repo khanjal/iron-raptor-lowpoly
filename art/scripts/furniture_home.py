@@ -530,7 +530,8 @@ def whiteboard_easel(p):
         p.box(IRON, (x, -0.0284 + min(tilt, 0) * 0.00004, z), (w, 0.002, 0.022), rot=(0, tilt, 0))      # drawn on the board
     ring = [(0.33 + 0.16 * cos(2 * pi * k / 10), 1.55 + 0.13 * sin(2 * pi * k / 10)) for k in range(11)]
     for k, (a, b) in enumerate(zip(ring, ring[1:])):
-        stroke(p, IRON, a, b, -0.0285 - 0.0008 * (k % 2))
+        over = [(a[i] - b[i]) * 0.03 for i in (0, 1)]                # run on past the corner, so no notch shows
+        stroke(p, IRON, (a[0] + over[0], a[1] + over[1]), (b[0] - over[0], b[1] - over[1]), -0.0285 - 0.0008 * (k % 2))
     p.box(GALV, (0, -0.055, 0.83), (1.40, 0.09, 0.025))
     for x, w in ((-0.30, 0.13), (-0.12, 0.13), (0.34, 0.16)):
         p.box(IRON, (x, -0.06, 0.857), (w, 0.03, 0.03))

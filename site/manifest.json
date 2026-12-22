@@ -10364,11 +10364,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 132,
+   "triangles": 748,
    "size": [
     0.5,
-    0.241,
-    0.22
+    0.24,
+    0.224
    ],
    "glb": "models/GI_Toolbox_01.glb",
    "thumb": "thumbs/GI_Toolbox_01.png",
@@ -10386,7 +10386,7 @@
       -0.11
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": 0.0
     }
    },
    "clips": [],
@@ -10394,14 +10394,19 @@
    "interactions": "models/GI_Toolbox_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Box and lid",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Metal dark",
+     "part": "Handle, latches and hinges",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Tray",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -19082,10 +19087,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 232,
+   "triangles": 688,
    "size": [
     0.28,
-    0.177,
+    0.176,
     0.17
    ],
    "glb": "models/GS_Football_01.glb",
@@ -19095,14 +19100,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 126,
      "hex": "#9A5530"
     },
     {
-     "part": "Label white",
+     "part": "Stripes and laces",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Seams",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -19120,11 +19130,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 360,
+   "triangles": 936,
    "size": [
     0.074,
     0.074,
-    0.072
+    0.074
    ],
    "glb": "models/GS_Baseball_01.glb",
    "thumb": "thumbs/GS_Baseball_01.png",
@@ -19133,12 +19143,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Cloth red",
+     "part": "Stitches",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -19158,7 +19168,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 236,
+   "triangles": 508,
    "size": [
     0.245,
     0.245,
@@ -19171,12 +19181,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 124,
      "hex": "#D9702A"
     },
     {
-     "part": "Black",
+     "part": "Seams",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -19195,7 +19205,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 224,
+   "triangles": 446,
    "size": [
     0.216,
     0.216,
@@ -19208,12 +19218,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Ball",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Black",
+     "part": "Finger holes",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -19232,7 +19242,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 1620,
    "size": [
     0.043,
     0.043,
@@ -19264,11 +19274,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 320,
    "size": [
     0.076,
     0.025,
-    0.076
+    0.075
    ],
    "glb": "models/GS_HockeyPuck_01.glb",
    "thumb": "thumbs/GS_HockeyPuck_01.png",
@@ -19297,11 +19307,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 328,
+   "triangles": 420,
    "size": [
     0.22,
     0.22,
-    0.222
+    0.22
    ],
    "glb": "models/GS_Soccerball_01.glb",
    "thumb": "thumbs/GS_Soccerball_01.png",
@@ -19310,14 +19320,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Black",
+     "part": "Pentagons",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Seams",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -19333,7 +19348,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 328,
+   "triangles": 556,
    "size": [
     0.066,
     0.066,
@@ -19346,12 +19361,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 125,
      "hex": "#C8E040"
     },
     {
-     "part": "Label white",
+     "part": "Seams",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -19371,7 +19386,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 236,
+   "triangles": 660,
    "size": [
     0.213,
     0.213,
@@ -19384,14 +19399,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Panels",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Label blue",
+     "part": "Middle panels",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Seams",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -19409,10 +19429,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 12,
+   "triangles": 232,
    "size": [
     0.38,
-    0.08,
+    0.082,
     0.38
    ],
    "glb": "models/GS_BaseballBase_01.glb",
@@ -19443,10 +19463,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 568,
    "size": [
-    0.86,
-    0.066,
+    0.861,
+    0.063,
     0.066
    ],
    "glb": "models/GS_BaseballBat_Metal_01.glb",
@@ -19497,11 +19517,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 120,
+   "triangles": 880,
    "size": [
-    0.321,
-    0.07,
-    0.496
+    0.245,
+    0.083,
+    0.328
    ],
    "glb": "models/GS_BaseballGlove_01.glb",
    "thumb": "thumbs/GS_BaseballGlove_01.png",
@@ -19510,12 +19530,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Glove",
      "swatch": 126,
      "hex": "#9A5530"
     },
     {
-     "part": "Fabric brown",
+     "part": "Pocket and strap",
      "swatch": 58,
      "hex": "#7A5A44"
     }
@@ -19534,7 +19554,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 68,
+   "triangles": 420,
    "size": [
     0.24,
     0.3,
@@ -19547,12 +19567,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cone",
      "swatch": 124,
      "hex": "#D9702A"
     },
     {
-     "part": "Label white",
+     "part": "Bands",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -19572,9 +19592,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 276,
    "size": [
-    0.26,
+    0.268,
     0.104,
     0.12
    ],
@@ -19585,19 +19605,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Weights",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Metal galv",
+     "part": "Collars",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Grip",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -19614,11 +19634,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 568,
    "size": [
     0.26,
-    0.03,
-    0.26
+    0.032,
+    0.257
    ],
    "glb": "models/GS_Frisbee_01.glb",
    "thumb": "thumbs/GS_Frisbee_01.png",
@@ -19646,32 +19666,54 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 128,
+   "triangles": 200,
    "size": [
-    1.135,
-    0.06,
-    0.1
+    1.12,
+    0.067,
+    0.12
    ],
    "glb": "models/GS_GolfClub_01.glb",
    "thumb": "thumbs/GS_GolfClub_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Head",
+     "default": "Driver",
+     "none": null,
+     "choices": [
+      {
+       "name": "Driver",
+       "node": "HeadDriver"
+      },
+      {
+       "name": "Iron",
+       "node": "HeadIron"
+      }
+     ]
+    }
+   ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Driver head",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Black",
+     "part": "Shaft",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Grip",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Iron head",
+     "swatch": 88,
+     "hex": "#9EA3A6"
     }
    ]
   },
@@ -19689,11 +19731,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 296,
+   "triangles": 1144,
    "size": [
-    0.312,
-    0.249,
-    0.324
+    0.31,
+    0.255,
+    0.35
    ],
    "glb": "models/GS_FootballHelmet_01.glb",
    "thumb": "thumbs/GS_FootballHelmet_01.png",
@@ -19702,22 +19744,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Black",
+     "part": "Padding",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Label white",
+     "part": "Face mask",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripe",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -19736,11 +19778,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 538,
    "size": [
-    1.634,
+    1.584,
     0.029,
-    0.128
+    0.247
    ],
    "glb": "models/GS_HockeyStick_01.glb",
    "thumb": "thumbs/GS_HockeyStick_01.png",
@@ -19749,17 +19791,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shaft and blade",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Black",
+     "part": "Shaft wrap",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Label white",
+     "part": "Tape",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -19779,7 +19821,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 16,
+   "triangles": 26,
    "size": [
     0.432,
     0.025,
@@ -19810,36 +19852,68 @@
     "wheels"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 184,
+   "interactive": true,
+   "triangles": 1056,
    "size": [
-    0.226,
-    0.122,
-    0.752
+    0.232,
+    0.111,
+    0.75
    ],
    "glb": "models/GS_Skateboard_01.glb",
    "thumb": "thumbs/GS_Skateboard_01.png",
-   "parts": {},
+   "parts": {
+    "WheelsFront": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.029,
+      0.23
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "WheelsRear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.029,
+      -0.23
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GS_Skateboard_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Deck",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Black",
+     "part": "Grip tape",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal galv",
+     "part": "Trucks",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Label white",
+     "part": "Wheels",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -19858,10 +19932,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 300,
+   "triangles": 652,
    "size": [
-    0.274,
-    0.022,
+    0.273,
+    0.027,
     0.747
    ],
    "glb": "models/GS_TennisRacket_01.glb",
@@ -19871,24 +19945,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Label white",
+     "part": "Strings",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Grip and bumper",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -19907,11 +19976,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 616,
+   "triangles": 1084,
    "size": [
     1.84,
     3.97,
-    1.89
+    1.904
    ],
    "glb": "models/GS_BasketballHoop_01.glb",
    "thumb": "thumbs/GS_BasketballHoop_01.png",
@@ -19920,24 +19989,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 41,
-     "hex": "#9FC8D8"
-    },
-    {
-     "part": "Concrete",
+     "part": "Base",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Metal dark",
+     "part": "Pole",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Label white",
+     "part": "Backboard frame",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Net",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -19955,11 +20024,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 540,
+   "triangles": 1188,
    "size": [
     1.9,
-    1.255,
-    1.07
+    1.252,
+    1.0
    ],
    "glb": "models/GS_HockeyGoal_01.glb",
    "thumb": "thumbs/GS_HockeyGoal_01.png",
@@ -19968,12 +20037,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Posts",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Label white",
+     "part": "Net",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -19993,11 +20062,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 604,
+   "triangles": 896,
    "size": [
     3.76,
-    1.88,
-    1.3
+    1.876,
+    1.295
    ],
    "glb": "models/GS_SoccerGoal_01.glb",
    "thumb": "thumbs/GS_SoccerGoal_01.png",
@@ -20006,12 +20075,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Posts",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Label white",
+     "part": "Net",
      "swatch": 104,
      "hex": "#F0EFE8"
     }
@@ -20030,11 +20099,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 324,
+   "triangles": 1442,
    "size": [
     12.88,
     1.075,
-    0.08
+    0.078
    ],
    "glb": "models/GS_TennisNet_01.glb",
    "thumb": "thumbs/GS_TennisNet_01.png",
@@ -20043,17 +20112,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Headband and strap",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Black",
+     "part": "Net",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal dark",
+     "part": "Posts",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -20073,10 +20142,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 320,
+   "triangles": 1400,
    "size": [
     10.8,
-    2.575,
+    3.23,
     0.5
    ],
    "glb": "models/GS_VolleyballNet_01.glb",
@@ -20086,24 +20155,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tapes and antennae",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
     {
-     "part": "Metal galv",
+     "part": "Net",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Posts",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Metal dark",
+     "part": "Bases",
      "swatch": 3,
      "hex": "#4A525A"
-    },
-    {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
     }
    ]
   },
@@ -20121,10 +20190,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 44,
+   "triangles": 136,
    "size": [
-    1.5,
-    0.022,
+    1.51,
+    0.151,
     0.15
    ],
    "glb": "models/GT_Hoe_01.glb",
@@ -20134,7 +20203,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -20142,6 +20211,11 @@
      "part": "Blade and neck",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Grip",
+     "swatch": 15,
+     "hex": "#2E2E32"
     }
    ]
   },
@@ -20160,11 +20234,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 300,
+   "triangles": 600,
    "size": [
-    0.65,
-    0.122,
-    0.439
+    0.644,
+    0.121,
+    0.451
    ],
    "glb": "models/GT_HoseCoil_01.glb",
    "thumb": "thumbs/GT_HoseCoil_01.png",
@@ -20173,19 +20247,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hose",
      "swatch": 48,
      "hex": "#6E9A3E"
     },
     {
-     "part": "Alternate coils",
+     "part": "Alternate turns",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Centre",
-     "swatch": 44,
-     "hex": "#15131A"
     }
    ]
   },
@@ -20204,11 +20273,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 308,
    "size": [
     0.2,
     1.73,
-    0.035
+    0.037
    ],
    "glb": "models/GT_Pitchfork_01.glb",
    "thumb": "thumbs/GT_Pitchfork_01.png",
@@ -20217,12 +20286,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Tines and socket",
+     "part": "Tines",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -20242,26 +20311,43 @@
     "steel"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 92,
+   "interactive": true,
+   "triangles": 332,
    "size": [
-    0.195,
-    0.015,
-    0.099
+    0.188,
+    0.016,
+    0.098
    ],
    "glb": "models/GT_PruningShears_01.glb",
    "thumb": "thumbs/GT_PruningShears_01.png",
-   "parts": {},
+   "parts": {
+    "CuttingBlade": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.036,
+      0.0078,
+      -0.0
+     ],
+     "limit": 17,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_PruningShears_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Grips",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Frame and hook blade",
+     "part": "Hook and arms",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -20287,11 +20373,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 140,
+   "triangles": 520,
    "size": [
-    0.42,
+    0.416,
     1.52,
-    0.036
+    0.096
    ],
    "glb": "models/GT_Rake_01.glb",
    "thumb": "thumbs/GT_Rake_01.png",
@@ -20300,17 +20386,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Head and socket",
+     "part": "Head",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Teeth",
+     "part": "Tines",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -20331,11 +20417,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 56,
+   "triangles": 296,
    "size": [
     0.22,
     1.295,
-    0.056
+    0.058
    ],
    "glb": "models/GT_Shovel_01.glb",
    "thumb": "thumbs/GT_Shovel_01.png",
@@ -20344,7 +20430,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -20374,10 +20460,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 324,
    "size": [
-    1.265,
-    0.04,
+    1.266,
+    0.138,
     0.45
    ],
    "glb": "models/GT_SnowShovel_01.glb",
@@ -20387,14 +20473,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Scoop",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Handle and grip",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Wear strip",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -20413,11 +20504,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 104,
+   "triangles": 248,
    "size": [
     1.235,
-    0.025,
-    0.2
+    0.064,
+    0.19
    ],
    "glb": "models/GT_Spade_01.glb",
    "thumb": "thumbs/GT_Spade_01.png",
@@ -20426,7 +20517,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -20456,21 +20547,38 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 224,
+   "interactive": true,
+   "triangles": 432,
    "size": [
     0.38,
     0.069,
-    0.16
+    0.157
    ],
    "glb": "models/GT_Sprinkler_01.glb",
    "thumb": "thumbs/GT_Sprinkler_01.png",
-   "parts": {},
+   "parts": {
+    "SprayBar": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.042,
+      -0.0
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_Sprinkler_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Base",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -20483,6 +20591,11 @@
      "part": "Hose fitting",
      "swatch": 70,
      "hex": "#B06A3B"
+    },
+    {
+     "part": "Nozzles",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -20500,25 +20613,26 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 148,
+   "triangles": 516,
    "size": [
     0.605,
-    0.35,
-    0.19
+    0.351,
+    0.195
    ],
    "glb": "models/GT_WateringCan_01.glb",
    "thumb": "thumbs/GT_WateringCan_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_WateringCan_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Can",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Handle, rose and lid ring",
+     "part": "Handles, rose and bands",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -20539,11 +20653,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 280,
    "size": [
-    0.865,
+    0.88,
     0.045,
-    0.164
+    0.196
    ],
    "glb": "models/GT_Axe_01.glb",
    "thumb": "thumbs/GT_Axe_01.png",
@@ -20552,7 +20666,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -20562,7 +20676,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Edge",
+     "part": "Cutting edge",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -20583,7 +20697,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 104,
+   "triangles": 408,
    "size": [
     0.308,
     0.036,
@@ -20596,7 +20710,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -20611,7 +20725,7 @@
      "hex": "#2E2E32"
     },
     {
-     "part": "Face",
+     "part": "Face and claw",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -20631,7 +20745,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 432,
    "size": [
     0.62,
     0.025,
@@ -20644,7 +20758,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Blade",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -20652,11 +20766,6 @@
      "part": "Handle",
      "swatch": 1,
      "hex": "#6B4A2E"
-    },
-    {
-     "part": "Hand hole",
-     "swatch": 7,
-     "hex": "#1B1B1E"
     }
    ]
   },
@@ -20674,10 +20783,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 40,
+   "triangles": 184,
    "size": [
-    0.345,
-    0.05,
+    0.335,
+    0.046,
     0.12
    ],
    "glb": "models/GT_Mallet_01.glb",
@@ -20687,7 +20796,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -20712,11 +20821,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 92,
+   "triangles": 560,
    "size": [
     0.194,
-    0.016,
-    0.089
+    0.017,
+    0.062
    ],
    "glb": "models/GT_Pliers_01.glb",
    "thumb": "thumbs/GT_Pliers_01.png",
@@ -20725,7 +20834,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -20754,7 +20863,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 72,
+   "triangles": 276,
    "size": [
     0.274,
     0.031,
@@ -20767,7 +20876,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -20777,7 +20886,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "End cap",
+     "part": "Butt cap",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -20803,10 +20912,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 76,
+   "triangles": 268,
    "size": [
     0.9,
-    0.06,
+    0.055,
     0.182
    ],
    "glb": "models/GT_Sledgehammer_01.glb",
@@ -20816,7 +20925,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -20831,7 +20940,7 @@
      "hex": "#2E2E32"
     },
     {
-     "part": "Faces",
+     "part": "Striking faces",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -20851,11 +20960,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 272,
    "size": [
     0.244,
     0.012,
-    0.05
+    0.048
    ],
    "glb": "models/GT_Wrench_01.glb",
    "thumb": "thumbs/GT_Wrench_01.png",
@@ -20864,12 +20973,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Jaw openings",
+     "part": "Panel",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -20888,7 +20997,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 136,
+   "triangles": 364,
    "size": [
     0.3,
     0.045,
@@ -20901,9 +21010,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Platform",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Treads",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Feet",
@@ -20911,9 +21025,9 @@
      "hex": "#2E2E32"
     },
     {
-     "part": "Display",
-     "swatch": 61,
-     "hex": "#1E2A33"
+     "part": "Display frame",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -20932,7 +21046,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 288,
    "size": [
     0.3,
     0.125,
@@ -20945,7 +21059,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tray and posts",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -20953,6 +21067,11 @@
      "part": "Blade",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Blade edge",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -20971,7 +21090,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 214,
    "size": [
     0.12,
     0.18,
@@ -20984,7 +21103,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -20994,7 +21113,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Handle",
+     "part": "Handle and cord",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -21013,11 +21132,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 80,
+   "triangles": 146,
    "size": [
-    0.723,
-    0.012,
-    0.07
+    0.727,
+    0.017,
+    0.061
    ],
    "glb": "models/GT_FirePoker_01.glb",
    "thumb": "thumbs/GT_FirePoker_01.png",
@@ -21046,11 +21165,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 92,
+   "triangles": 352,
    "size": [
     0.15,
     0.545,
-    0.143
+    0.15
    ],
    "glb": "models/GT_Plunger_01.glb",
    "thumb": "thumbs/GT_Plunger_01.png",
@@ -21059,14 +21178,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
      "part": "Cup",
      "swatch": 15,
      "hex": "#2E2E32"
+    },
+    {
+     "part": "Handle",
+     "swatch": 0,
+     "hex": "#C9A06A"
     },
     {
      "part": "Knob",
@@ -21088,33 +21207,50 @@
     "white"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 128,
+   "interactive": true,
+   "triangles": 380,
    "size": [
     0.1,
     0.52,
-    0.095
+    0.1
    ],
    "glb": "models/GT_ToiletBrush_01.glb",
    "thumb": "thumbs/GT_ToiletBrush_01.png",
-   "parts": {},
+   "parts": {
+    "Brush": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.2,
+      -0.0
+     ],
+     "limit": 0.28,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_ToiletBrush_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Holder",
      "swatch": 6,
      "hex": "#E6E2D6"
-    },
-    {
-     "part": "Handle",
-     "swatch": 7,
-     "hex": "#1B1B1E"
     },
     {
      "part": "Bristles",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Handle",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -21132,8 +21268,8 @@
     "workshop"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 104,
+   "interactive": true,
+   "triangles": 668,
    "size": [
     0.16,
     0.16,
@@ -21141,19 +21277,41 @@
    ],
    "glb": "models/GT_BenchVise_01.glb",
    "thumb": "thumbs/GT_BenchVise_01.png",
-   "parts": {},
+   "parts": {
+    "MovingJaw": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.056,
+      -0.04
+     ],
+     "limit": -0.04,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_BenchVise_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Vise body",
      "swatch": 5,
      "hex": "#8E2F2A"
     },
     {
-     "part": "Screw",
+     "part": "Screw and slide",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Jaw faces and bar",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -21170,11 +21328,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 528,
    "size": [
     0.24,
     0.215,
-    0.175
+    0.17
    ],
    "glb": "models/GT_CarBattery_01.glb",
    "thumb": "thumbs/GT_CarBattery_01.png",
@@ -21183,14 +21341,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Top cover",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
      "part": "Label",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Positive cap and stripe",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ]
   },
@@ -21208,21 +21376,38 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 180,
+   "interactive": true,
+   "triangles": 790,
    "size": [
-    0.28,
-    0.328,
+    0.273,
+    0.329,
     0.16
    ],
    "glb": "models/GT_CordReel_01.glb",
    "thumb": "thumbs/GT_CordReel_01.png",
-   "parts": {},
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.15,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_CordReel_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Reel",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -21232,9 +21417,14 @@
      "hex": "#D9702A"
     },
     {
-     "part": "Frame",
+     "part": "Stand",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Axle and hubs",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -21254,11 +21444,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 120,
+   "triangles": 700,
    "size": [
-    0.06,
-    0.255,
-    0.36
+    0.07,
+    0.253,
+    0.286
    ],
    "glb": "models/GT_CordlessDrill_01.glb",
    "thumb": "thumbs/GT_CordlessDrill_01.png",
@@ -21267,14 +21457,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Battery and trigger",
+     "part": "Battery and trim",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bit and collar",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
      "part": "Chuck",
@@ -21297,33 +21492,55 @@
     "warehouse"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 192,
+   "interactive": true,
+   "triangles": 552,
    "size": [
-    0.32,
-    1.115,
-    0.435
+    0.328,
+    1.116,
+    0.436
    ],
    "glb": "models/GT_HandTruck_01.glb",
    "thumb": "thumbs/GT_HandTruck_01.png",
-   "parts": {},
+   "parts": {
+    "Wheels": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.06,
+      0.1,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_HandTruck_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Wheels",
+     "part": "Toe plate and hubs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Tyres",
      "swatch": 15,
      "hex": "#2E2E32"
     },
     {
-     "part": "Toe plate",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Axle",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -21341,21 +21558,38 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 212,
+   "interactive": true,
+   "triangles": 632,
    "size": [
-    0.168,
-    0.233,
-    0.169
+    0.169,
+    0.188,
+    0.176
    ],
    "glb": "models/GT_PaintCan_01.glb",
    "thumb": "thumbs/GT_PaintCan_01.png",
-   "parts": {},
+   "parts": {
+    "Lid": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.176,
+      -0.0
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_PaintCan_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Can and lid",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -21385,11 +21619,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 188,
+   "triangles": 544,
    "size": [
-    0.42,
+    0.416,
     0.092,
-    0.3
+    0.29
    ],
    "glb": "models/GT_RopeCoil_01.glb",
    "thumb": "thumbs/GT_RopeCoil_01.png",
@@ -21398,19 +21632,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Rope",
      "swatch": 35,
      "hex": "#C49A5E"
     },
     {
-     "part": "Middle layer",
+     "part": "Middle turn",
      "swatch": 45,
      "hex": "#D8BE6A"
-    },
-    {
-     "part": "Core",
-     "swatch": 36,
-     "hex": "#4A3322"
     }
    ]
   },
@@ -21427,11 +21656,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 296,
    "size": [
     0.8,
     0.6,
-    0.425
+    0.418
    ],
    "glb": "models/GT_Sawhorse_01.glb",
    "thumb": "thumbs/GT_Sawhorse_01.png",
@@ -21440,7 +21669,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -21465,21 +21694,38 @@
     "yellow"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 96,
+   "interactive": true,
+   "triangles": 688,
    "size": [
     0.22,
-    0.25,
-    0.155
+    0.245,
+    0.156
    ],
    "glb": "models/GT_WorkLight_01.glb",
    "thumb": "thumbs/GT_WorkLight_01.png",
-   "parts": {},
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.14,
+      -0.035
+     ],
+     "limit": -35,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GT_WorkLight_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Reflector",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -21492,6 +21738,11 @@
      "part": "Bulb",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Joint",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
