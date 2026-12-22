@@ -316,8 +316,6 @@ class Police(Sedan):
     door_colour = WHITE
     roof_colour = WHITE
     hw = 0.925
-    ceiling = 1.585
-    roof_top = 1.61
     front_hip, rear_hip = -0.20, 0.77
     wheel_r, wheel_w = 0.345, 0.28
     hub = DARK
