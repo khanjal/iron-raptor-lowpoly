@@ -737,6 +737,27 @@ def _merge_close(bm):
     bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method="BEAUTY")          # left to the exporter, a corner in a straight side makes a flat triangle
 
 
+def paint_spots(p, bm, d):
+    """Cut d["spots"] ((y, degrees from the top of the back) places for the left side, mirrored for the right; radius; letter; the height of the trunk's middle, all cm) into the skin:
+    six-sided spots that are colour in the trunk's own faces."""
+    if not d.get("spots"):
+        return
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    places, radius, letter, middle = d["spots"]
+    letters = bm.faces.layers.int.new("letter")
+    for face, ink in zip(bm.faces, p.queue):
+        face[letters] = ord(ink)
+    for y, angle in places:
+        for side in (1, -1):
+            bm.normal_update()
+            look = Vector((side * math.sin(math.radians(angle)), 0.0, math.cos(math.radians(angle))))
+            at, normal = BVHTree.FromBMesh(bm).ray_cast(Vector((0.0, y * CM, middle * CM)) + look, -look)[:2]
+            normal = normal if normal.dot(look) > 0 else -normal
+            emboss(bm, letters, [(oval(at, normal, radius, radius, n=6), letter)], normal)
+    p.queue = [chr(face[letters]) for face in bm.faces]
+
+
 def paint_stripes(p, bm, d):
     """Cut d["stripes"] (each (y front, y rear, reach)) into the faces of a part and colour them "C": whole wedges, widest on the back and tapering to a point down
     each side (reach 0-1: how far down), the same on both sides. The body and the legs are cut by the same planes, so a stripe runs on over a shoulder or a haunch."""
@@ -901,6 +922,7 @@ def _fine_body(p, d, coat):
         p.begin()
         p.loft(bm, sections, fine_rows(coat["body"], source), _caps(coat, "body"), leg_weld.openings(_weld(d)))
         paint_stripes(p, bm, d)
+        paint_spots(p, bm, d)
     return build
 
 
@@ -924,6 +946,7 @@ def _hide(p, d, coat):
         p.begin()
         p.loft(bm, _trunk_sections(d), fine_rows(coat["hide"], range(len(coat["hide"]))),
                coat["hide"][0][0] + coat["hide"][-1][0], leg_weld.openings(_weld(d)))
+        paint_spots(p, bm, d)
     return build
 
 

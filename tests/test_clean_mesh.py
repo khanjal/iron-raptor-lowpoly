@@ -12,7 +12,8 @@ THIN = 0.0003                   # m: a triangle lower than this over its longest
 SHARE = 0.005                   # of a model's triangles may be slivers (the tips of real points)
 # The most triangles the brief (docs/assets/briefs/animals.md) allows.
 LIMITS = {name: 3000 for name in ("Sheep", "Cow", "Horse", "Pig", "Goat", "CatTabby", "CatTuxedo", "CatCalico", "CatSiamese", "CatKitten", "DogCollie", "DogHusky",
-                                  "DogRetriever", "DogShepherd", "DogBeagle", "DogBulldog", "DogDachshund", "DogStray", "Fox")}
+                                  "DogRetriever", "DogShepherd", "DogBeagle", "DogBulldog", "DogDachshund", "DogStray", "Fox",
+                                  "DeerDoe", "DeerBuck", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")}
 
 
 def shape(a, b, c):

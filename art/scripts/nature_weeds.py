@@ -349,9 +349,8 @@ def nettle_stem(foot, height, pairs, size, shape, rng, turn, tip_shape=None):
             path = arch(node, angle, long, up, up - rng.uniform(48, 66))
             leaf_shape = tip_shape if tip_shape and k == pairs - 1 else shape
             shells.append(a_leaf(leaf_shape, path, long * 0.74, ((GREEN, DEEP), (DEEP, GREEN))[k % 2], fold=0.45))
-    for side in (0, 1):         # the youngest pair, nearly upright and closing to a point: without it the top looks cut off flat
-        path = arch(on(points, height * 0.985), turn + pairs * pi / 2 + side * pi, size * 0.42, 82, 68)
-        shells.append(a_leaf(tip_shape or shape, path, size * 0.24, (GREEN, DEEP), fold=0.45))
+    top = points[-1]            # the closed bud of youngest leaves: without it the flat topmost pair looks cut off
+    shells.append(sc.needle(top - Vector((0, 0, size * 0.06)), top + (lean + Vector((0, 0, height))).normalized() * size * 0.42, size * 0.13, GREEN))
     return shells
 
 

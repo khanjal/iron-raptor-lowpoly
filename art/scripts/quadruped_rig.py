@@ -61,12 +61,20 @@ def parent_of(name, hierarchy=None):
 def stride_share(name):
     """The share of the stride its legs could reach that a species takes in the walk and the trot: less where a hind paw would land through a front one."""
     apart = ("DogBulldog", "DogDachshund")                       # their paws stay apart at the full stride
+    under_long_legs = {"DeerFawn": 0.45, "DeerDoe": 0.55, "DeerBuck": 0.55, "Bear": 0.65}       # long legs under a short body
+    if name in under_long_legs:
+        return under_long_legs[name]
     return 0.8 if name == "Sheep" or (name.startswith("Dog") and name not in apart) else 1.0
+
+
+def walk_drop(name):
+    """The share of its leg length a species' body sits low in the walk, so that its legs need not reach as far."""
+    return 0.035 if name == "Bear" else 0.098
 
 
 def idle_trunk(name):
     """The share of the trunk's sway and breathing a species takes at rest: its legs hang from the trunk, and a hoof a long way out sinks into the floor with it."""
-    if name in ("Cow", "Horse", "Pig", "Goat", "Sheep"):
+    if name in ("Cow", "Horse", "Pig", "Goat", "Sheep", "Bear") or name.startswith("Deer"):
         return 0.4
     return 0.8 if name.startswith(("Dog", "Cat")) or name == "Fox" else 1.0
 
@@ -84,7 +92,7 @@ def paw_limit(name):
     bones, and quadruped_walk.py places its planted paws in every gait. It needs nothing else of the species. The dogs' other coats are named Dog... too."""
     if name.startswith("Cat"):
         return 0.001
-    if name in ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Cow", "Horse", "Pig", "Goat"):
+    if name.startswith("Deer") or name in ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Cow", "Horse", "Pig", "Goat", "Bear", "Raccoon", "Opossum", "Skunk"):
         return 0.005
     return 0.01 if name.startswith("Dog") or name == "Sheep" else 0.0
 
