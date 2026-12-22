@@ -332,7 +332,6 @@ function setMax(on) {
   $('viewer').classList.toggle('max', on);
   $('maximize').textContent = on ? 'Shrink' : 'Expand';
   $('close').title = shrinksFirst() ? 'Shrink the preview' : 'Close the viewer';
-  document.body.style.overflow = on || matchMedia('(max-width: 62rem)').matches ? 'hidden' : '';   // the page behind a maximised viewer does not scroll
   try { localStorage.setItem('lowpoly-max', on ? '1' : ''); } catch (e) { /* private window: not remembered */ }
   if (state.viewer) state.viewer.resize();
 }
@@ -350,7 +349,6 @@ function closeViewer(updateHash = true) {
   updateReportLinks();
   $('viewer').hidden = true;
   $('layout').classList.remove('has-viewer');
-  document.body.style.overflow = '';
   for (const c of document.querySelectorAll('.card.current')) c.classList.remove('current');
 }
 
@@ -372,7 +370,6 @@ async function showAsset(a) {
   $('layout').classList.add('has-viewer');
   setMax(state.max);
   const place = sameFamily ? scrollPlace() : 0; // another version of the model keeps the place in the settings
-  if (matchMedia('(max-width: 62rem)').matches) document.body.style.overflow = 'hidden';
   $('filters').classList.remove('open');
   document.title = a.name + ' · Iron Raptor Lowpoly';
   for (const c of document.querySelectorAll('.card')) c.classList.toggle('current', c.dataset.id === a.id);
@@ -413,7 +410,8 @@ function jumpToCategory(a, path) {
   writeUrlState();
   render();
   closeViewer();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0);                          // narrow: the page scrolls
+  document.querySelector('main').scrollTo(0, 0);  // wide: the list does
   const count = $('count');
   count.tabIndex = -1;
   count.focus({ preventScroll: true });   // the focused button went away with the viewer: put focus where the new list starts
@@ -475,6 +473,14 @@ $('reset-view').addEventListener('click', () => state.viewer?.resetView());
 // Read the address again as a link is about to be used, however it was changed.
 for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus', 'click']) $(id).addEventListener(type, updateReportLinks);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) backOut(); });
+// On a wide window the list scrolls, not the page: with nothing focused, the scroll keys go to the list. After a click in a column the browser
+// scrolls that column by itself, and behind an expanded model the list is not in view.
+let clickedColumn = false;
+document.addEventListener('pointerdown', (e) => { clickedColumn = Boolean(e.target.closest('#filters, main, .panel')); });
+document.addEventListener('keydown', (e) => {
+  if (clickedColumn || (state.current && state.max) || matchMedia('(max-width: 62rem)').matches) return;
+  if (e.target === document.body && ['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', ' '].includes(e.key)) document.querySelector('main').focus({ preventScroll: true });
+});
 
 try { state.max = localStorage.getItem('lowpoly-max') === '1'; } catch (e) { /* no storage: not maximised */ }
 try { await init(); } catch (e) { $('count').textContent = 'Could not start the browser: ' + e.message; console.error(e); }

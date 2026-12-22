@@ -2,11 +2,12 @@
 import math
 import unittest
 
-from tests import alienlimbs, glbrig
+from tests import alienlimbs, glbrig, inworkers
 
 ROBE = ("Body", "Skirt", "Hem", "Train")        # the bones a robe's cloth goes by
 LEGS = ("Thigh_", "Shin_")                        # the feet are meant to show under the hem
 HIP = 0.9                                       # metres: above this the legs are inside the body of the robe
+CHUNK = 20                                      # keys a worker is given at a time
 SECTORS = 24                                    # the hem's height is taken in slices round the robe, and the two beside
 LAYER = 0.05                                    # metres: the cloth is sorted into layers this high
 THROUGH = 0.05                                  # metres over the hem before a point counts: lower is the ankle of a lifted foot
@@ -110,6 +111,13 @@ def outside(model, pose):
     return found
 
 
+def _shown(job):
+    """A worker's job: {key: leg points outside the robe} of every second key of a run of a clip."""
+    aid, clip, (first, end) = job
+    model = alienlimbs.load(aid)
+    return {k: found for k in range(first, end, 2) if (found := outside(model, model.pose(clip, k)))}
+
+
 class WatcherRobe(unittest.TestCase):
     race = "Watcher"
 
@@ -118,8 +126,11 @@ class WatcherRobe(unittest.TestCase):
         cls.models = {aid: alienlimbs.load(aid) for aid in alienlimbs.aliens(cls.race)}
 
     def test_no_leg_shows_outside_the_robe(self):
-        for aid, model in self.models.items():
-            for clip in model.clips:
-                with self.subTest(aid, clip=clip):
-                    bare = {k: found for k in range(0, model.keys(clip), 2) if (found := outside(model, model.pose(clip, k)))}
-                    self.assertEqual(len(bare), 0, f"keys {sorted(bare)[:6]}: {next(iter(bare.values()), [])[:3]}")
+        jobs = [(aid, clip, span) for aid, model in self.models.items() for clip in model.clips
+                for span in inworkers.spans(model.keys(clip), 2, CHUNK)]
+        shown = {}
+        for (aid, clip, _), part in zip(jobs, inworkers.each(_shown, jobs)):
+            shown.setdefault((aid, clip), {}).update(part)
+        for (aid, clip), bare in shown.items():
+            with self.subTest(aid, clip=clip):
+                self.assertEqual(len(bare), 0, f"keys {sorted(bare)[:6]}: {next(iter(bare.values()), [])[:3]}")

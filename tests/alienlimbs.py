@@ -333,8 +333,9 @@ def _near(moments, held):
             if _meet(swept[i], swept[j], MARGIN)]
 
 
-def crossings(model, clip, held):
-    """{(bone of one, bone of the other): the first key where they pass through each other} over a clip; `held` is from pairs()."""
+def crossings(model, clip, held, span=None):
+    """{(bone of one, bone of the other): the first key where they pass through each other} over a clip (or the windows that start from
+    span[0] to before span[1]); `held` is from pairs()."""
     last = model.keys(clip) - 1
     found, seen, moments = {}, {}, {}
 
@@ -343,7 +344,7 @@ def crossings(model, clip, held):
             moments[key] = Moment(model, model.pose(clip, key))
         return moments[key]
 
-    for start in range(0, max(last, 1), WINDOW):
+    for start in range(*(span or (0, max(last, 1))), WINDOW):
         end = min(start + WINDOW, last)
         close = _near([at(start), at((start + end) / 2), at(end)], held)
         for n in range(2 * (end - start) + (end == last)):

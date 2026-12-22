@@ -2,9 +2,10 @@
 import json
 import math
 import unittest
+from functools import lru_cache
 from itertools import combinations
 
-from tests import alienlimbs, glbrig
+from tests import aliendepth, alienlimbs, glbrig, inworkers
 from tests.glbflicker import flicker
 from tests.test_clean_mesh import shape
 from tests.test_flush_marks import triangles
@@ -13,6 +14,9 @@ FLOOR = 0.012                    # metres a claw or toe may dip below the floor 
 CLEARS = 0.03                    # metres a swinging foot gets off the floor
 HOVERS = 0.05                    # metres a floating model keeps between itself and the floor
 FLAT = 1e-10                     # m2: a triangle with no area to speak of
+CHUNK = 12                       # keys a worker is given at a time for the depths
+WINDOWS = 40                     # and for the crossings: a whole number of alienlimbs.WINDOW
+FLOORS = 60                      # and for the floor
 SAMPLES = 3                      # poses of each clip looked at for parts coming apart
 RINGS = 12                       # every how many keys of a clip the rings are looked at (the files have 60 a second)
 STRIDE = 0.08                    # a walking foot travels at least this share of the body's largest measure
@@ -65,6 +69,66 @@ def against_the_rest(model, clip, phases):
     return out
 
 
+@lru_cache(maxsize=None)
+def _depths(aid):
+    return aliendepth.Depths(alienlimbs.load(aid))
+
+
+@lru_cache(maxsize=None)
+def _held(aid):
+    return alienlimbs.pairs(alienlimbs.load(aid))
+
+
+def _sunk(job):
+    """A worker's job: the depths over DEEP in some keys of a clip."""
+    aid, clip, span = job
+    return _depths(aid).clip(clip, known=aliendepth.DEEP, span=span)
+
+
+def _crossed(job):
+    """A worker's job: the crossings in some keys of a clip."""
+    aid, clip, span = job
+    return alienlimbs.crossings(alienlimbs.load(aid), clip, _held(aid), span)
+
+
+def _come_loose(job):
+    """A worker's job: the parts that have come loose in one pose."""
+    aid, clip, key = job
+    model = alienlimbs.load(aid)
+    return [(model.names[model.parts[i].bone], i) for i in glbrig.loose(glbrig.Posed(model, model.pose(clip, key)), _touched(aid))]
+
+
+@lru_cache(maxsize=None)
+def _touched(aid):
+    """What glbrig.loose remembers of one model from pose to pose."""
+    return {}
+
+
+def _lowest(job):
+    """A worker's job: the lowest point of some keys of a clip and half way between them, looked for under `least`."""
+    aid, clip, (first, end), least = job
+    model = alienlimbs.load(aid)
+    keys = [k / 2 for k in range(2 * first, min(2 * end, 2 * model.keys(clip) - 1))]
+    return min(model.lowest_under(model.pose(clip, k), least + 0.001) for k in keys)
+
+
+def over_clips(work, models, spans_of):
+    """{(id, clip): what `work` found, merged over the runs of keys spans_of(model, clip) cuts the clip into} for every clip."""
+    jobs = [(aid, clip, span) for aid, model in models.items() for clip in model.clips for span in spans_of(model, clip)]
+    found = {}
+    for (aid, clip, _), part in zip(jobs, inworkers.each(work, jobs)):
+        found.setdefault((aid, clip), []).append(part)
+    return found
+
+
+def _depth_spans(model, clip):
+    return inworkers.spans(aliendepth.last_of(model, clip), aliendepth.step_of(model, clip), CHUNK)
+
+
+def _crossing_spans(model, clip):
+    return inworkers.spans(max(model.keys(clip) - 1, 1), 1, WINDOWS)
+
+
 class Models(unittest.TestCase):
     """The three models of one race, and no limb of one through another. A test file names the race as their ids spell it."""
 
@@ -76,12 +140,13 @@ class Models(unittest.TestCase):
         cls.models = {aid: alienlimbs.load(aid) for aid in alienlimbs.aliens(cls.race)}
 
     def test_no_limb_passes_through_another(self):
-        for aid, model in self.models.items():
-            held = alienlimbs.pairs(model)
-            for clip in model.clips:
-                with self.subTest(aid, clip=clip):
-                    found = {f"{a}/{b}": key for (a, b), key in alienlimbs.crossings(model, clip, held).items()}
-                    self.assertEqual(found, {})
+        for (aid, clip), parts in over_clips(_crossed, self.models, _crossing_spans).items():
+            with self.subTest(aid, clip=clip):
+                found = {}
+                for part in parts:                      # in the keys' order: the first key found stays
+                    for (a, b), key in part.items():
+                        found.setdefault(f"{a}/{b}", key)
+                self.assertEqual(found, {})
 
 
 class Race(Models):
@@ -96,24 +161,32 @@ class Race(Models):
     def test_three_models(self):
         self.assertEqual(len(self.models), 3)
 
+    def test_no_limb_sinks_into_another_or_the_body(self):
+        """Every clip over its whole loop, as deep as DEEP or what aliendepth.MEANT allows."""
+        for (aid, clip), parts in over_clips(_sunk, self.models, _depth_spans).items():
+            with self.subTest(aid, clip=clip):
+                found = {}
+                for part in parts:
+                    for (a, b), (deep, _) in part.items():
+                        if deep > aliendepth.allowed(aid, a, b):
+                            found[f"{a}>{b}"] = max(round(deep, 3), found.get(f"{a}>{b}", 0.0))
+                self.assertEqual(found, {})
+
     def test_no_part_of_a_walker_comes_loose(self):
         for aid, model, _ in self.walking():
-            seen = {}
             poses = [(None, 0)] + [(c, k) for c in model.clips for k in range(0, model.keys(c), max(1, model.keys(c) // SAMPLES))]
-            for clip, key in poses:
+            for (clip, key), loose in zip(poses, inworkers.each(_come_loose, [(aid, *pose) for pose in poses])):
                 with self.subTest(aid, clip=clip, key=key):
-                    posed = glbrig.Posed(model, model.pose(clip, key))
-                    self.assertEqual([(model.names[model.parts[i].bone], i) for i in glbrig.loose(posed, seen)], [])
+                    self.assertEqual(loose, [])
 
     def test_nothing_sinks_below_the_floor(self):
         """Every key and half way to the next."""
         for aid, model in self.models.items():
             least = -FLOOR if self.feet else HOVERS
             for clip in model.clips:
+                jobs = [(aid, clip, span, least) for span in inworkers.spans(model.keys(clip), 1, FLOORS)]
                 with self.subTest(aid, clip=clip):
-                    keys = [k / 2 for k in range(2 * model.keys(clip) - 1)]
-                    low = min(model.lowest_under(model.pose(clip, k), least + 0.001) for k in keys)
-                    self.assertGreater(low, least)
+                    self.assertGreater(min(inworkers.each(_lowest, jobs)), least)
 
     def test_planted_feet_move_back_at_one_speed_and_never_sideways(self):
         for aid, model, feet in self.walking():
