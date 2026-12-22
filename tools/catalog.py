@@ -1852,3 +1852,19 @@ BUILD.update(catalog_camp_buildings.BUILD_CAMP_BUILDINGS)
 PAINTS.update(catalog_camp_buildings.PAINTS_CAMP_BUILDINGS)
 for _id, _r in catalog_camp_buildings.ASSETS_CAMP_BUILDINGS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Alien ship inside pieces (tools/catalog_ship.py) ===============================================================
+import catalog_ship  # noqa: E402
+
+BUILD.update(catalog_ship.BUILD_SHIP)
+PAINTS.update(catalog_ship.PAINTS_SHIP)
+for _id, _r in catalog_ship.ASSETS_SHIP.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Alien devices (tools/catalog_alien_tech.py) ===================================================================
+import catalog_alien_tech  # noqa: E402
+
+BUILD.update(catalog_alien_tech.BUILD_ALIEN_TECH)
+PAINTS.update(catalog_alien_tech.PAINTS_ALIEN_TECH)
+for _id, _r in catalog_alien_tech.ASSETS_ALIEN_TECH.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

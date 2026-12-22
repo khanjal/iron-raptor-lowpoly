@@ -327,7 +327,7 @@ class Cabin(hb.House):
         body.box((front - 0.03, x1), (y0, y1), (z, z + 0.07), self.colours[K_STONE_B])
         body.box((BREAST[0][0] + 0.05, front - 0.03), (a, b), (z, z + 0.05), self.colours["soot"])
         for x, high, lean in ((0.27, 0.1, 0.05), (0.42, 0.1, -0.05)):
-            cb.pole(body, ((x - lean, a + 0.1, z + high), (x + lean, b - 0.1, z + high)), 0.055, "log", self.colours[K_SAWN], n=6)
+            cb.pole(body, ((x - lean, a + 0.1, z + high), (x + lean, b - 0.1, z + high)), 0.055, "log", "tan_b", n=6)        # its cut ends no paint of the walls reaches
 
     def _flames(self, soup, z):
         for x, y, high, radius, colour in ((0.33, 3.18, 0.34, 0.09, "food_orange"), (0.36, 3.36, 0.46, 0.11, "glow_amber"),
@@ -397,7 +397,7 @@ class Cabin(hb.House):
             coll.objects.link(marker)
             marker.parent, marker.location = root, at
         reg = props_lib.INTERACTIONS[self.name]
-        reg["emitters"], reg["traits"] = emitters, ["noisy"]
+        reg["emitters"] = emitters        # no "noisy" trait: only the fire makes noise, and it is an option
 
 
 def build():

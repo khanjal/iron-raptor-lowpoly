@@ -702,6 +702,12 @@ A branch whose models were measured the old way: `python tools/make_manifest.py 
 
 After the final review: the five lids that hovered a few millimeters now shut on their rims, the goggles can be looked through from behind, the forearm shield is a honeycomb field with no spokes and the fold-out multi-tool's arms lie in slots. Weak: the honeycomb is faint seen edge on; the fold-out multi-tool's slots hide the folded arms from the side; the thin trip beams and the baton's wire nearly vanish in a thumbnail; the snare is built snapped shut (its slanted hinges cannot have a rest pose), so the set, flat trap shows only when opened, and then reaches well past its shut footprint; the lamps are faint, so that the paint keeps its color. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only the snare trap, hover drone, pointer tracker, swing-arm communicator and globe projector were opened (moving parts and presets), the others as thumbnails.
 
+**Alien devices** (`docs/assets/briefs/alien-devices.md`): 29 models, `AD_` ids, type `sci-fi/<race>-tech/<kind>`, built by `art/scripts/alien_dev_*.py` on `scifi_kit.py`; with them the site goes to 1,690 models. Six races (Grey, Nordic, Reptilian, Insectoid, Shadow Entity, Energy Being): gateways, consoles, pods, lamps, vessels and hand pieces of our own design, with moving parts, one light or more each, and color sections. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut lids, lamps, grips and a 1.0 x 2.0 m way through each gateway. A gateway's light sheet slides down through the sill, so it shows under the floor where there is none. The sleeping egg's front and the egg warmer's hood may lie on their rims for the first 2 degrees of swing. The preset "Unlit" is the device with all its lights off.
+
+`SG_Lure_01`'s color presets were renamed with them: they were named after the color of the drum, and are now named after the horn's, the part that carries the color.
+
+Weak: the Shadow devices are near black and read on the dark stage mostly by their lighter edges and white slits; the Grey probe, the stinger and the leaf lamp are thin in a thumbnail; the resin jar and the medallion case have no grip of their own, being held whole. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only five models were opened (leaf gateway, rest coffin, harp console, war console, egg warmer), the others as thumbnails.
+
 ## The first house (2026-12-22)
 
 GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/small-buildings.md`): `art/scripts/houses.py` holds its plan, `house_building.py` / `house_roof.py` / `house_parts.py` build it on the large buildings' generator, which now takes ceiling height, wall thicknesses, inside door sizes and riser and tread from the plan (the four large buildings rebuild with the same geometry). Tests: `tests/house_checks.py`, one table row per house, run by a `tests/test_house_*.py` module each.
@@ -744,3 +750,26 @@ GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildin
 ## Grey saucer (2026-12-22)
 
 SH_GreySaucer_01 (`art/scripts/saucer.py`, brief `docs/assets/briefs/alien-ships.md`), the first of the ships by alien kind: an 18 m saucer whose middle lowers as a crew room 8 m across, with a ramp, a lift disc to the bridge and three legs; the site goes to 1,662 models. The ramp and the lift are `under` the pod, so the viewer moves them only with the pod down. Its lamps are listed as `surfaces` in the interactions file, for a game to light. **Looked at:** headless renders from round it, below, from the seats and inside; `audit.py` clipping and contact; the moving parts in the site's viewer. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the desk, terminals, trophy case and camera are empty slots.
+
+## Alien ship inside pieces (2026-12-22)
+
+`docs/assets/briefs/ship-interior.md`. Trophies: a cow in a tractor beam, a tinfoil hat and a golden ear of corn
+(`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). With the cases and consoles the site goes
+to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
+
+Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
+tried in a game engine; the game's reach and camera were not tried at the case.
+
+Helm consoles: three styles with the same controls, screens and use point (`art/scripts/ship_helm.py`). Lamps and screens on these and on
+the trophy cases are meshes of their own listed as `surfaces` in `interactions.json`, so `tools/make_manifest.py` accepts them without
+offering them as moving parts. Not done: the reach of each control was chosen for crew from 1.4 to 2.1 tall and not tried with a posed rig.
+
+## People's eyes (2026-12-22)
+
+**People's eyes** are built at 80 % (`EYE_SIZE` in `art/scripts/kit_body.py`: white, iris, lids, the eye's slide and the brows' height), the owner's pick from a comparison at 100, 80 and 65 %; the sheriff's and worker's own eye factors are 1.05 so that no human's eye falls under 0.16 of the face's width, and the Nordic's is 1.12 (from 1.15) so that it stays under 0.23 (`tests/test_people_eye_size.py`). The aliens' own eyes are unchanged; the Nordic is built with the human ones and has the change.
+
+GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by the stairs only; the iron ladder under the hatch is for looks and cannot be used. The hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture.
+
+## Bathhouse and pavilion (2026-12-22)
+
+GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py` and `camp_pavilion.py`; the site goes to 1,665 models. The bathhouse has two halves with three toilet stalls and two curtained showers each and 1.13 m free past an open stall door; toilets, sinks, mirrors and benches are slots. The pavilion has open timber trusses on stone piers, six slots for picnic tables with a 1.22 m aisle, and a two-sided fireplace whose flames are an option, off by default. Tests: `tests/test_camp_bathhouse.py`, `tests/test_camp_pavilion.py`. **Looked at:** both headless in Blender, outside and inside, the bathhouse also against a bright pink sky, where light between wall and roof would show: none. **Not done:** not tried in a game engine; the pavilion's firelight was not seen in the site's viewer.
