@@ -1,0 +1,107 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SL_Bookshelf_03",
+ "space": "blender",
+ "parts": {
+  "Bin1": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.3933,
+    -0.21,
+    0.72
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  },
+  "Bin2": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.21,
+    0.72
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  },
+  "Bin3": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.3933,
+    -0.21,
+    0.72
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  },
+  "Bin4": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.3933,
+    -0.21,
+    0.44
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  },
+  "Bin5": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.21,
+    0.44
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  },
+  "Bin6": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.3933,
+    -0.21,
+    0.44
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  },
+  "Bin7": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.3933,
+    -0.21,
+    0.16
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  },
+  "Bin8": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.21,
+    0.16
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  },
+  "Bin9": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.3933,
+    -0.21,
+    0.16
+   ],
+   "limit": -0.24,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

@@ -102,3 +102,5 @@ SPECIES.update(species_pets.DOG_SKINS)
 SPECIES.update(species_pets.CATS)
 import species_wild
 SPECIES.update(species_wild.WILD)
+import species_small
+SPECIES.update(species_small.SMALL)

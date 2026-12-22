@@ -4,7 +4,7 @@ import unittest
 from tests.test_paw_slide import Skin, _boxes_meet, _crossed, path_of
 
 FARM = ("Sheep", "Cow", "Horse", "Pig", "Goat")
-WILD = ("DeerBuck", "DeerDoe", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")
+WILD = ("DeerBuck", "DeerDoe", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk", "Hamster")
 CATS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo")
 DOGS = ("DogBeagle", "DogBulldog", "DogCollie", "DogCollieMerle", "DogCollieBrindle", "DogDachshund", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Fox")
 

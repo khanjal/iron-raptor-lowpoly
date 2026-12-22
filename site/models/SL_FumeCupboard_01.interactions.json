@@ -1,0 +1,73 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SL_FumeCupboard_01",
+ "space": "blender",
+ "parts": {
+  "DoorLeft": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.595,
+    -0.395,
+    0.4625
+   ],
+   "limit": -105,
+   "rest": 0.0
+  },
+  "DoorRight": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.595,
+    -0.395,
+    0.4625
+   ],
+   "limit": 105,
+   "rest": 0.0
+  },
+  "Sash": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    -0.38,
+    0.92
+   ],
+   "limit": 0.66,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Lamp": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.12,
+    1.62
+   ],
+   "colour": "white",
+   "range": 1.2,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_Switch": {
+   "kind": "switch",
+   "position": [
+    0.2,
+    -0.44,
+    1.77
+   ],
+   "controls": [
+    "Lamp"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}
