@@ -45856,7 +45856,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 236,
+   "triangles": 260,
    "size": [
     1.27,
     1.016,
@@ -48651,7 +48651,7 @@
    "size": [
     1.322,
     0.4,
-    0.51
+    0.509
    ],
    "glb": "models/GC_MilkCanStand_01.glb",
    "thumb": "thumbs/GC_MilkCanStand_01.png",

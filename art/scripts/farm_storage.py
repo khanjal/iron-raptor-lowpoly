@@ -148,7 +148,7 @@ def milk_stand():
     for x in (-0.55, 0.55):
         for y in (-0.19, 0.19):
             span(p, DARK_WOOD, x - 0.04, x + 0.04, y - 0.04, y + 0.04, 0.0, STAND_Z - 0.09)
-        span(p, DARK_WOOD, x - 0.045, x + 0.045, -0.255, 0.255, STAND_Z - 0.092, STAND_Z - 0.033)
+        span(p, DARK_WOOD, x - 0.045, x + 0.045, -0.251, 0.251, STAND_Z - 0.092, STAND_Z - 0.033)
     for k in range(4):
         y = -0.255 + 0.129 * k
         span(p, WOOD if k % 2 else OLD, -0.66 + 0.008 * k, 0.65 + 0.006 * (k % 3), y, y + 0.122, STAND_Z - 0.035, STAND_Z)
@@ -190,7 +190,7 @@ def feed_bin():
     p = Prop("GC_FeedBin_01")
     span(p, DARK_WOOD, -BIN_X + 0.004, BIN_X - 0.004, -BIN_Y + 0.004, BIN_Y - 0.004, 0.05, 0.09)
     span(p, WOOD, -BIN_X, BIN_X, -BIN_Y, -BIN_Y + BOARD_T, 0.0, FRONT_TOP - 0.004)
-    span(p, WOOD, -BIN_X, BIN_X, BIN_Y - BOARD_T, BIN_Y, 0.0, BACK_TOP - 0.006)
+    span(p, WOOD, -BIN_X, BIN_X, BIN_Y - BOARD_T, BIN_Y, 0.0, BACK_TOP - 0.01)
     inner = BIN_Y - BOARD_T + 0.003
     slope = [(-inner, 0.05), (inner, 0.05), (inner, rise_at(inner) - 0.004), (-inner, rise_at(-inner) - 0.004)]
     for x0, x1, colour in ((-BIN_X + 0.002, -BIN_X + BOARD_T, OLD), (BIN_X - BOARD_T, BIN_X - 0.002, OLD),
@@ -201,7 +201,8 @@ def feed_bin():
     for x, name in ((-0.303, "BinLeft"), (0.303, "BinRight")):
         p.slot(name, (x, 0.0, 0.09), (0.56, 0.55, 0.68))
     for x in (-0.4, 0.4):                                       # the hinges' fixed leaves, up to the lid's turning line
-        span(p, IRON, x - 0.035, x + 0.035, BIN_Y - 0.004, BIN_Y + 0.018, BACK_TOP - 0.08, BACK_TOP + 0.018)
+        span(p, IRON, x - 0.035, x + 0.035, BIN_Y - 0.004, BIN_Y + 0.018, BACK_TOP - 0.08, BACK_TOP - 0.01)
+        span(p, IRON, x - 0.031, x + 0.031, BIN_Y + 0.006, BIN_Y + 0.016, BACK_TOP - 0.014, BACK_TOP + 0.018)
     feed_lid(p)
     return p
 
