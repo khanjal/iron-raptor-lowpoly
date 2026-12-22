@@ -272,36 +272,180 @@ def disc(painter, bm, centre, normal, rx, rz, low, high, letter, n=8, top=0.72, 
     painter.loft(bm, rings, [letter, letter], letter * 2)
 
 
-def cut_patch(bm, letters, corners, normal, letter):
-    """Colour a convex patch into the faces that look `normal`'s way near it: they are split along its outline, so nothing stands on the surface and no edge is open.
-    corners: its outline in order, mesh coordinates, seen along `normal`."""
-    import bmesh
+SNAP = 0.0015                       # m: a patch's corner this near a corner or a crease of the skin sits on it, so no sliver is left between the two
+
+
+def _in_outline(q, outline):
+    """Whether the flat point q is inside the outline (even-odd)."""
+    inside = False
+    for a, b in zip(outline, outline[1:] + outline[:1]):
+        if (a.y > q.y) != (b.y > q.y) and q.x < a.x + (q.y - a.y) / (b.y - a.y) * (b.x - a.x):
+            inside = not inside
+    return inside
+
+
+def _to_segment(q, a, b):
+    """The point of the segment a b nearest q."""
+    along = b - a
+    t = max(0.0, min(1.0, (q - a).dot(along) / along.length_squared)) if along.length_squared else 0.0
+    return a + along * t
+
+
+def _meet(first, second, apart):
+    """Whether two flat outlines overlap or come within `apart` of each other."""
+    if any(_in_outline(q, second) for q in first) or any(_in_outline(q, first) for q in second):
+        return True
+    for one, other in ((first, second), (second, first)):
+        if any((q - _to_segment(q, a, b)).length < apart for q in one for a, b in zip(other, other[1:] + other[:1])):
+            return True
+    return _crosses(first, second)
+
+
+def _crosses(first, second):
+    from mathutils.geometry import intersect_line_line_2d
+    return any(intersect_line_line_2d(a, b, c, d) for a, b in zip(first, first[1:] + first[:1]) for c, d in zip(second, second[1:] + second[:1]))
+
+
+class _Skin:
+    """The faces of a head under a patch, seen flat along the patch's normal."""
+
+    def __init__(self, bm, letters, faces, normal):
+        import bmesh
+        from mathutils import Vector
+        self.letters, self.normal = letters, normal
+        self.side = Vector((0, 0, 1)).cross(normal).normalized()
+        self.up = normal.cross(self.side)
+        made = bmesh.ops.triangulate(bm, faces=faces)["faces"]
+        self.faces = list(dict.fromkeys([*faces, *made]))       # a face that was a triangle already is not in `made`
+        for face in self.faces:
+            face.normal_update()
+
+    def flat(self, co):
+        from mathutils import Vector
+        return Vector((co.dot(self.side), co.dot(self.up)))
+
+    def outline(self, face):
+        return [self.flat(v.co) for v in face.verts]
+
+    def under(self, q):
+        """The face that lies under the flat point q (or nearest to it)."""
+        def off(face):
+            ring = self.outline(face)
+            return 0.0 if _in_outline(q, ring) else min((q - _to_segment(q, a, b)).length for a, b in zip(ring, ring[1:] + ring[:1]))
+        return min(self.faces, key=off)
+
+    def lift(self, q):
+        """The point of the surface that is seen at q."""
+        face = self.under(q)
+        at = self.side * q.x + self.up * q.y
+        return at + self.normal * ((face.verts[0].co - at).dot(face.normal) / self.normal.dot(face.normal))
+
+    def edges(self):
+        """(the rim of the faces together, the creases inside them: where the surface bends or changes colour)."""
+        mine, rim, creases = set(self.faces), [], []
+        for edge in dict.fromkeys(e for f in self.faces for e in f.edges):          # in order: two builds give one file
+            inside = [f for f in edge.link_faces if f in mine]
+            if len(inside) == 1:
+                rim.append(edge)
+            elif inside[0][self.letters] != inside[1][self.letters] or inside[0].normal.angle(inside[1].normal) > 0.01:
+                creases.append(edge)
+        return rim, creases
+
+    def snapped(self, q, creases):
+        """q on the skin's nearest corner or crease, if one is within SNAP."""
+        corners = [self.flat(v.co) for f in self.faces for v in f.verts]
+        best = min(corners, key=lambda c: (c - q).length)
+        if (best - q).length < SNAP:
+            return best
+        near = [_to_segment(q, *(self.flat(v.co) for v in e.verts)) for e in creases]
+        best = min(near, key=lambda c: (c - q).length, default=None)
+        return best if best is not None and (best - q).length < SNAP else q
+
+
+def _run_on(under, outlines, flat, normal):
+    """`under`, with every face an outline runs on into over one of its sides (turned away as it may be): a side cut on one face only leaves the skin open."""
+    found = dict.fromkeys(under)
+    more = list(found)
+    while more:
+        for edge in more.pop().edges:
+            side = [flat(v.co) for v in edge.verts]
+            over = [f for f in edge.link_faces if f not in found and f.normal.dot(normal) > 0.02]
+            if over and any(_crosses(side, outline) for outline in outlines):
+                found.update(dict.fromkeys(over))
+                more += over
+    return list(found)
+
+
+def emboss(bm, letters, patches, normal):
+    """Colour patches into the surface: the faces under them are made anew, as the fewest triangles that keep the skin's creases and carry the patches' outlines, so
+    that nothing stands on the surface, no edge is open and no sliver is left. patches: (corners seen along `normal`, mesh coordinates; letter), a later one over an
+    earlier one."""
     from mathutils import Vector
     normal = normal.normalized()
-    centre = sum(corners, Vector()) / len(corners)
-    reach = max((c - centre).length for c in corners) * 1.5
-
-    def near(face):
-        middle = face.calc_center_median()
-        face.normal_update()
-        return face.normal.dot(normal) >= 0.25 and abs((middle - centre).dot(normal)) <= 0.015 and min((v.co - centre).length for v in face.verts) < reach + face.calc_perimeter() / 3
-
-    inward = []
-    for a, b in zip(corners, corners[1:] + corners[:1]):
-        across = (b - a).cross(normal).normalized()
-        if across.dot(centre - a) < 0:
-            across = -across
-        inward.append((a, across))
-        faces = [f for f in bm.faces if near(f)]
-        geom = [*faces, *{e for f in faces for e in f.edges}, *{v for f in faces for v in f.verts}]
-        bmesh.ops.bisect_plane(bm, dist=1e-6, geom=geom, plane_co=a, plane_no=across)
-    for face in bm.faces:
-        middle = face.calc_center_median()
-        if near(face) and all((middle - a).dot(across) > 0 for a, across in inward):
-            face[letters] = ord(letter)
+    centre = sum(patches[0][0], Vector()) / len(patches[0][0])
+    side = Vector((0, 0, 1)).cross(normal).normalized()
+    flat = lambda co: Vector((co.dot(side), co.dot(normal.cross(side))))
+    outlines = [[flat(c) for c in corners] for corners, _ in patches]
+    bm.normal_update()
+    under = [f for f in bm.faces if f.normal.dot(normal) >= 0.25 and abs((f.calc_center_median() - centre).dot(normal)) <= 0.02
+             and any(_meet([flat(v.co) for v in f.verts], outline, 0.002) for outline in outlines)]
+    under = _run_on(under, outlines, flat, normal)
+    _remake(bm, _Skin(bm, letters, under, normal), outlines, [ord(letter) for _, letter in patches])
 
 
-def oval(centre, normal, rx, rz, n=12, slant=0.0):
+def _inked(skin, found, triangles, rim, outlines, inks):
+    """[(triangle, ink)] of those inside the rim: the colour of the last patch a triangle lies in, or of the face it was."""
+    border = [[skin.flat(v.co) for v in e.verts] for e in rim]
+    faces = []
+    for triangle in triangles:
+        middle = (found[triangle[0]] + found[triangle[1]] + found[triangle[2]]) / 3
+        if sum((a.y > middle.y) != (b.y > middle.y) and middle.x < a.x + (middle.y - a.y) / (b.y - a.y) * (b.x - a.x) for a, b in border) % 2:
+            painted = [ink for outline, ink in zip(outlines, inks) if _in_outline(middle, outline)]
+            faces.append((triangle, painted[-1] if painted else skin.under(middle)[skin.letters]))
+    return faces
+
+
+def _new_face(bm, skin, verts, ink):
+    face = bm.faces.new(verts)
+    face[skin.letters] = ink
+    face.normal_update()
+    if face.normal.dot(skin.normal) < 0:
+        face.normal_flip()
+
+
+def _remake(bm, skin, outlines, inks):
+    """Replace the faces of `skin` with triangles that follow its rim, its creases and the outlines."""
+    import bmesh
+    from mathutils.geometry import delaunay_2d_cdt
+    rim, creases = skin.edges()
+    points, known, edges = [], {}, []
+
+    def point(vert):
+        if vert not in known:
+            known[vert] = len(points)
+            points.append(skin.flat(vert.co))
+        return known[vert]
+
+    edges += [(point(e.verts[0]), point(e.verts[1])) for e in (*rim, *creases)]
+    for outline in outlines:
+        first = len(points)
+        points += [skin.snapped(q, creases) for q in outline]
+        edges += [(first + i, first + (i + 1) % len(outline)) for i in range(len(outline))]
+    found, _, triangles, sources, _, _ = delaunay_2d_cdt(points, edges, [], 0, 0.0004)
+    vert_of = {i: v for v, i in known.items()}
+    made = [next((vert_of[i] for i in source if i in vert_of), None) for source in sources]
+    faces = _inked(skin, found, triangles, rim, outlines, inks)
+    for i in {i for triangle, _ in faces for i in triangle}:
+        if made[i] is None:
+            made[i] = bm.verts.new(skin.lift(found[i]))
+    bmesh.ops.delete(bm, geom=skin.faces, context="FACES_ONLY")          # first: a new triangle may have the corners of an old one
+    for triangle, ink in faces:
+        _new_face(bm, skin, [made[i] for i in triangle], ink)
+    bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+
+
+def oval(centre, normal, rx, rz, n=10, slant=0.0):
     """The corners of an oval (rx, rz, cm) facing `normal`; slant as disc()."""
     from mathutils import Vector
     side = Vector((0, 0, 1)).cross(normal).normalized()
@@ -323,8 +467,9 @@ def paint_face(p, bm, d):
         face[letters] = ord(letter)
     tree = head_tree(d["head"])
     for poly, look, letter in marks:
-        for s in ((1, -1) if min(q[0] for q in poly) >= 0.0 else (1,)):
-            cut_patch(bm, letters, [on_surface(tree, (s * x, y, z), look)[0] for x, y, z in poly], Vector((s * look[0], look[1], look[2])), letter)
+        for side in ((1, -1) if min(q[0] for q in poly) >= 0.0 else (1,)):
+            aim = Vector((side * look[0], look[1], look[2]))
+            emboss(bm, letters, [([on_surface(tree, (side * x, y, z), aim)[0] for x, y, z in poly], letter)], aim)
     if e.get("inlaid"):
         _cut_eyes(bm, letters, tree, e)
     p.queue = [chr(face[letters]) for face in bm.faces]
@@ -355,10 +500,10 @@ def _glint(e, at, n):
 def _cut_eyes(bm, letters, tree, e):
     rim, slant, (pw, ph) = e.get("rim", 0.35), e.get("slant", 0.0), e["pupil"]
     for s, at, n in _seats(tree, e):
-        for rx, rz, letter in ((e["w"] + rim, e["h"] + rim, e.get("rim_c", "K")), (e["w"], e["h"], e.get("iris", "E")), (e["w"] * pw, e["h"] * ph, "K")):
-            cut_patch(bm, letters, oval(at, n, rx, rz, slant=s * slant), n, letter)
+        rings = ((e["w"] + rim, e["h"] + rim, e.get("rim_c", "K")), (e["w"], e["h"], e.get("iris", "E")), (e["w"] * pw, e["h"] * ph, "K"))
+        patches = [(oval(at, n, rx, rz, slant=s * slant), letter) for rx, rz, letter in rings]
         centre, g = _glint(e, at, n)
-        cut_patch(bm, letters, oval(centre, n, g, g, n=4), n, "H")
+        emboss(bm, letters, [*patches, (oval(centre, n, g, g, n=4), "H")], n)
 
 
 # ---- the parts ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -539,7 +684,43 @@ def draw_mouth(p, bm, lip):
             face.normal_update()
             if face.normal.y > 0:
                 face.normal_flip()
+    _turn_flat(bm, letters)
     p.queue = [chr(face[letters]) for face in bm.faces]
+
+
+def _turn_flat(bm, letters):
+    """A triangle with its three corners in a line has its long side turned across the neighbour, which gives its colour to both: nothing moves."""
+    import bmesh
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method="BEAUTY")          # as the exporter would, to see them
+    for _ in range(4):
+        for face in [f for f in bm.faces if len(f.verts) == 3 and f.calc_area() < 1e-10]:
+            if face.is_valid:
+                _turn(bm, face, letters)
+
+
+def _turn(bm, face, letters):
+    import bmesh
+    long_side = max(face.edges, key=lambda e: e.calc_length())
+    other = next((f for f in long_side.link_faces if f != face), None)
+    if other is None:
+        return
+    letter = other[letters]
+    for turned in [f for e in bmesh.ops.rotate_edges(bm, edges=[long_side])["edges"] for f in e.link_faces]:
+        turned[letters] = letter
+
+
+def _merge_close(bm):
+    """After cuts: corners closer than 0.5 mm are one, and what is left without any area goes."""
+    import bmesh
+    found = bmesh.ops.find_doubles(bm, verts=list(bm.verts), dist=0.0005)["targetmap"]
+    together = {}
+    for vert, target in found.items():
+        together.setdefault(target, [target]).append(vert)
+    for target, verts in together.items():                                   # to their middle: whichever is kept, both sides stay alike
+        target.co = sum((v.co for v in verts), target.co * 0.0) / len(verts)
+    bmesh.ops.weld_verts(bm, targetmap=found)
+    bmesh.ops.dissolve_degenerate(bm, edges=list(bm.edges), dist=0.0005)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method="BEAUTY")          # left to the exporter, a corner in a straight side makes a flat triangle
 
 
 def paint_stripes(p, bm, d):
@@ -552,6 +733,7 @@ def paint_stripes(p, bm, d):
         face[letters] = ord(letter)
     for band in d["stripes"]:
         _cut_stripe(bm, d["body"], band, letters)
+    _merge_close(bm)
     p.queue = [chr(face[letters]) for face in bm.faces]
 
 
@@ -567,7 +749,7 @@ def _cut_stripe(bm, body, band, letters):
     for at, normal in planes:
         faces = [f for f in bm.faces if min(v.co.y for v in f.verts) < mid + half * 1.3 and max(v.co.y for v in f.verts) > mid - half * 1.3 and max(v.co.z for v in f.verts) > foot]
         geom = [*faces, *{e for f in faces for e in f.edges}, *{v for f in faces for v in f.verts}]
-        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=normal)
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=normal, dist=SNAP)
     for face in bm.faces:
         c = face.calc_center_median()
         if c.z > foot and abs(c.y - mid) < point + slope * (c.z - foot):
@@ -781,11 +963,12 @@ def mark_muzzle(p, bm, marks):
     for at in (low, high):
         near = [f for f in bm.faces if min(v.co.y for v in f.verts) < y1 * CM and abs(f.normal.y) < 0.9]
         geom = [*near, *{e for f in near for e in f.edges}, *{v for f in near for v in f.verts}]
-        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=normal)
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=normal, dist=SNAP)
     for face in bm.faces:
         middle = face.calc_center_median()
         if (low - middle).dot(normal) < 0 < (high - middle).dot(normal) and middle.y < y1 * CM and abs(face.normal.y) < 0.9 and abs(face.normal.x) > 0.3:
             face[letters] = ord(marks["letter"])
+    _merge_close(bm)
     p.queue = [chr(face[letters]) for face in bm.faces]
 
 

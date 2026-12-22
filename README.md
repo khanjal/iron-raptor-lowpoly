@@ -29,7 +29,7 @@ Contents: [How a model is made](#how-a-model-is-made) · [Categories and tags](#
 
 ## How a model is made
 
-1. **A script describes it.** Each file in `art/scripts/` builds a family of models: `cars.py` (sedan, taxi, ambulance, tractor...), `interactive.py` (a fridge, a wardrobe: their doors and drawers are separate parts), `gn_animals.py` (animals from a species table), `gp_cast.py` (people), `kit.py` (walls, doors, roofs on a 3 m grid)... A prop is a few lines of boxes, cylinders and lofted cross-sections from `props_lib.py`:
+1. **A script describes it.** Each file in `art/scripts/` builds a family of models: `fresh_sedans.py` and `fresh_vehicles.py` (sedan, taxi, ambulance, tractor...), `interactive.py` (a fridge, a wardrobe: their doors and drawers are separate parts), `gn_animals.py` (animals from a species table), `gp_cast.py` (people), `kit.py` (walls, doors, roofs on a 3 m grid)... A prop is a few lines of boxes, cylinders and lofted cross-sections from `props_lib.py`:
 
    ```python
    p = Prop("GT_Barrel_01")
@@ -40,7 +40,7 @@ Contents: [How a model is made](#how-a-model-is-made) · [Categories and tags](#
    ```
 
 2. **Colours come from one palette**, `common.PALETTE`: 256 slots in a 16 x 16 grid, each swatch 4 x 4 pixels of the 64 x 64 texture `GlobalPalette.png`. A script names a colour (`"wood_dark"`), never an RGB value; every UV of a face points at the middle of one swatch, so a model needs no unwrapping and a variant is a colour remap. The palette is **append-only**: indices are baked into the UVs of every exported model. A few swatches glow (`glow_cyan`, `glow_green`, `glow_red`, `glow_amber`): they are ordinary colours in the texture, and an engine can light them up with an emissive mask (the asset browser does).
-3. **Flat shading.** Every model is faceted: hard edges, no smoothing groups, no subdivision (about 60 to 700 triangles for a prop or a vehicle, 500 to 1,000 for an animal or a person, about 1,650 to 2,900 for the cats, the dogs, the fox and the four-legged farm animals). The exported normals are per face.
+3. **Flat shading.** Every model is faceted: hard edges, no smoothing groups, no subdivision (about 60 to 700 triangles for a prop, 500 to 1,000 for a bird, a small creature or a person, about 1,650 to 2,700 for the cats, the dogs, the fox and the four-legged farm animals, up to 6,000 for a road vehicle with its engine and interior). The exported normals are per face.
 4. **Variants are data, not copies.** Modern / Retro / Damaged furniture, paint jobs, building skins and Rotten food are one definition with a colour remap and, where the shape differs, its own function (`art/README.md`, "Variants").
 5. **Conventions** (units, axes, origin): see [Using the models in your engine](#using-the-models-in-your-engine). Details of the pipeline, the checks (`audit.py`, `audit_props.py`) and the traps: `art/README.md`.
 
