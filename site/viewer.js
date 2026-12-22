@@ -26,10 +26,11 @@ export function optionNodes(root, asset) {
 
 // What the glass mirrors: soft slanting bright windows and dark gaps all the way round and from top to bottom, so some pane catches one from any side and a
 // large pane shows a diagonal across it. Grey only (the shader reads its brightness). One per renderer.
+// It is handed to the materials as the plain picture: three.js filters it for reflections itself, and does so again after a lost WebGL context comes back.
 const skies = new WeakMap();
 function glassSky(renderer) {
   let sky = skies.get(renderer);
-  if (sky) return sky.texture;
+  if (sky) return sky;
   const w = 256, h = 128;
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -41,15 +42,11 @@ function glassSky(renderer) {
     img.data.set([v, v, v, 255], 4 * (y * w + x));
   }
   g.putImageData(img, 0, 0);
-  const flat = new THREE.CanvasTexture(c);
-  flat.mapping = THREE.EquirectangularReflectionMapping;
-  flat.colorSpace = THREE.SRGBColorSpace;
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  sky = pmrem.fromEquirectangular(flat);
-  pmrem.dispose();
-  flat.dispose();
+  sky = new THREE.CanvasTexture(c);
+  sky.mapping = THREE.EquirectangularReflectionMapping;
+  sky.colorSpace = THREE.SRGBColorSpace;
   skies.set(renderer, sky);
-  return sky.texture;
+  return sky;
 }
 
 function releaseGlassSky(renderer) {
@@ -68,7 +65,7 @@ function glassShader(shader) {
 float seen = pow( clamp( radiance.g, 0.0, 1.0 ), 0.4545 );
 float slant = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );
 float shine = min( smoothstep( 0.4, 0.95, seen ) * ${GLASS_SHINE.toFixed(2)} * ( 1.0 + slant * slant ), 0.75 );
-gl_FragColor.rgb *= 1.0 - 0.3 * smoothstep( 0.45, 0.05, seen );
+gl_FragColor.rgb *= 1.0 - 0.3 * ( 1.0 - smoothstep( 0.05, 0.45, seen ) );
 gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( 0.93, 0.96, 0.98 ), shine );
 gl_FragColor.a += ( 1.0 - gl_FragColor.a ) * shine * 0.5;
 #include <premultiplied_alpha_fragment>`);
