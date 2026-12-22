@@ -1,0 +1,46 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SG_BeamRifle_01",
+ "space": "blender",
+ "parts": {
+  "Trigger": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    0.034,
+    0.135
+   ],
+   "limit": 0.005,
+   "rest": 0.0
+  },
+  "Bipod": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.225,
+    0.138
+   ],
+   "limit": -78,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Core": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.07,
+    0.228
+   ],
+   "colour": "cool",
+   "range": 0.8,
+   "intensity": 0.6,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  }
+ }
+}

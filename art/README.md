@@ -71,6 +71,15 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/nature_clutter.py` | Ground clutter (32 models, `docs/assets/briefs/nature-ground.md`): leaf litter, twigs, gravel, pine needles, small ferns, moss, ivy, bramble, low shrubs, bare earth and a modular worn path. `NT_` prefix |
 | `scripts/nature_terrain.py` | Terrain pieces (18 models, `docs/assets/briefs/nature-terrain.md`): modular cliffs and hill slopes, rock arches, cave mouths, dunes, snow, craters and mud. `NT_` prefix |
 | `scripts/nature_water.py` | Ground cover and the water's edge (12 models, same brief): lichen, saplings, stepping stones, rock pools, modular shore and beaver dam. `NT_` prefix |
+| `scripts/scifi_kit.py` | Shapes shared by the sci-fi gadgets, the alien devices and the laboratory: turned solids about any axis, painted faces, crystals, sparks, glass with fluid, grips, fins, cables, bolts and coils |
+| `scripts/gadget_sense.py` | Sensing gadgets (8 models, `docs/assets/briefs/gadgets.md`): three scanners, a medical scanner, two trackers, a tag case and goggles. `SG_` prefix |
+| `scripts/gadget_talk.py` | Talking gadgets (6 models, same brief): communicators, an ear hook on its stand and two translators. `SG_` prefix |
+| `scripts/gadget_drones.py` | Repair drones and their dock (4 models, same brief). `SG_` prefix |
+| `scripts/gadget_wear.py` | Projectors and wrist gear (4 models, same brief). `SG_` prefix |
+| `scripts/gadget_tools.py` | Gadget tools and kits (6 models, same brief): multi-tools, plasma cutter, lifting clamp, field kit and sample tubes. `SG_` prefix |
+| `scripts/gadget_power.py` | Power cells, charger, injector and implants (6 models, same brief). `SG_` prefix |
+| `scripts/gadget_beams.py` | Stunners, beam weapons, launchers and the forearm shield (7 models, same brief; own designs). `SG_` prefix |
+| `scripts/gadget_traps.py` | Thrown and set devices (6 models, same brief): grenades, snare, trip beam posts and noise lure. `SG_` prefix |
 | `scripts/camp_fire.py` | Camping fires (12 models, `docs/assets/briefs/camping.md`): stone rings laid, burning, in embers, cold and empty, three fire lays, a tripod with a pot, a folding grill, a park ring and marshmallow sticks. `CP_` prefix |
 | `scripts/camp_cook.py` | Camp cooking (14 models, same brief): stoves, gas canisters, kettle, pots, pans, mess kit, enamelware and a water jug. `CP_` prefix |
 | `scripts/camp_gear.py` | Camp light and gear (18 models): lanterns, headlamp, hatchet, folding saw, canteens, compass, maps, binoculars, poles, bear canister, clothesline, carabiner and tent pegs. `CP_` prefix |

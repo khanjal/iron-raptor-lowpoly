@@ -1,0 +1,35 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SG_WristUnit_01",
+ "space": "blender",
+ "parts": {
+  "Screen": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.041,
+    0.0715
+   ],
+   "limit": -68,
+   "rest": -68
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Screen": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.02,
+    0.1
+   ],
+   "colour": "cool",
+   "range": 0.3,
+   "intensity": 0.4,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  }
+ }
+}

@@ -32384,6 +32384,1624 @@
    },
    "slots": {}
   },
+  "SG_BeamPistol_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.025,
+      0.102
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Crystal": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.03,
+      0.148
+     ],
+     "colour": "cool",
+     "range": 0.6,
+     "intensity": 0.6,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_BeamRifle_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.034,
+      0.135
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    },
+    "Bipod": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.225,
+      0.138
+     ],
+     "limit": -78,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Core": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.228
+     ],
+     "colour": "cool",
+     "range": 0.8,
+     "intensity": 0.6,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_BioScanner_01": {
+   "parts": {
+    "Probe": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.051
+     ],
+     "limit": -0.035,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lens": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.056,
+      0.053
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_BlockCell_01": {
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.018,
+      0.197
+     ],
+     "limit": -72,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Window": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.082,
+      0.1
+     ],
+     "colour": "cool",
+     "range": 0.6,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_CellCharger_01": {
+   "parts": {
+    "Cell1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.119,
+      0.012,
+      0.07
+     ],
+     "limit": 0.04,
+     "rest": 0.0
+    },
+    "Cell2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.043,
+      0.012,
+      0.07
+     ],
+     "limit": 0.04,
+     "rest": 0.0
+    },
+    "Cell3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.033,
+      0.012,
+      0.07
+     ],
+     "limit": 0.04,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamps": {
+     "kind": "light",
+     "position": [
+      0.033,
+      -0.07,
+      0.055
+     ],
+     "colour": "cool",
+     "range": 0.5,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Communicator_01": {
+   "parts": {
+    "MicArm": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.032,
+      0.0,
+      0.05
+     ],
+     "limit": 135,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.022,
+      0.098
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Communicator_02": {
+   "parts": {
+    "Knob": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.019,
+      0.0,
+      0.19
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Aerial": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.02,
+      0.0,
+      0.205
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.035,
+      0.098
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Communicator_03": {
+   "parts": {
+    "Jaw": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.006,
+      0.04
+     ],
+     "limit": 22,
+     "rest": 14
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bar": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.018,
+      0.0105
+     ],
+     "colour": "cool",
+     "range": 0.15,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_DroneDock_01": {
+   "parts": {
+    "ChargeArm": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.345,
+      0.292
+     ],
+     "limit": -60,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Status": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.31,
+      0.095
+     ],
+     "colour": "cool",
+     "range": 0.8,
+     "intensity": 0.5,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_EarPiece_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Foot": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.009
+     ],
+     "colour": "cool",
+     "range": 0.25,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_FieldKit_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.133,
+      0.074
+     ],
+     "limit": -96,
+     "rest": -96
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      -0.104,
+      0.12,
+      0.22
+     ],
+     "colour": "cool",
+     "range": 0.7,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Goggles_01": {
+   "parts": {
+    "Filter": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.042,
+      -0.098,
+      0.078
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lenses": {
+     "kind": "light",
+     "position": [
+      -0.04,
+      -0.095,
+      0.0396
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_GrappleLauncher_01": {
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.07,
+      0.045,
+      0.15
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SG_Grenade_01": {
+   "parts": {
+    "Lever": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.012,
+      0.0,
+      0.085
+     ],
+     "limit": 50,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Band": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.038
+     ],
+     "colour": "warm",
+     "range": 0.3,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Grenade_02": {
+   "parts": {
+    "Top": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.128
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SG_Grenade_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Rim": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.02
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_GripClamp_01": {
+   "parts": {
+    "ClawLeft": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.049,
+      -0.048,
+      0.117
+     ],
+     "limit": -25,
+     "rest": 0.0
+    },
+    "ClawRight": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.049,
+      -0.048,
+      0.117
+     ],
+     "limit": -25,
+     "rest": 0.0
+    },
+    "ClawBack": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.052,
+      0.117
+     ],
+     "limit": 25,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Ring": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.085,
+      0.173
+     ],
+     "colour": "cool",
+     "range": 0.6,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_HandCell_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Charge": {
+     "kind": "light",
+     "position": [
+      -0.034,
+      -0.032,
+      0.054
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_HoloProjector_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Globe": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.232
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.7,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_HoloProjector_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Map": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.7
+     ],
+     "colour": "cool",
+     "range": 1.5,
+     "intensity": 0.8,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Implant_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.032,
+      0.029
+     ],
+     "limit": -90,
+     "rest": -90
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Eye": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.005,
+      0.058
+     ],
+     "colour": "warm",
+     "range": 0.3,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Implant_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Iris": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.04,
+      0.087
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Injector_01": {
+   "parts": {
+    "Plunger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.055,
+      0.131
+     ],
+     "limit": -0.016,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Vial": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.004,
+      0.175
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Lure_01": {
+   "parts": {
+    "Horn": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.163
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Sound_Noise": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.11,
+      0.232
+     ],
+     "event": "mobile_ring",
+     "loop": true,
+     "loudness": 0.8,
+     "when": "on"
+    }
+   }
+  },
+  "SG_MultiTool_01": {
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.186
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Torch": {
+     "kind": "light",
+     "position": [
+      -0.0287,
+      0.0395,
+      0.275
+     ],
+     "colour": "warm",
+     "range": 0.6,
+     "intensity": 0.5,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_MultiTool_02": {
+   "parts": {
+    "Cutter": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.074,
+      -0.012,
+      0.063
+     ],
+     "limit": -150,
+     "rest": -105
+    },
+    "Pincer": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.074,
+      0.0,
+      0.063
+     ],
+     "limit": -140,
+     "rest": -66
+    },
+    "Probe": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.074,
+      0.012,
+      0.063
+     ],
+     "limit": 150,
+     "rest": 104
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Edge": {
+     "kind": "light",
+     "position": [
+      -0.11,
+      -0.012,
+      0.14
+     ],
+     "colour": "warm",
+     "range": 0.3,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_NetLauncher_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.09,
+      0.132
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Sight": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.01,
+      0.252
+     ],
+     "colour": "warm",
+     "range": 0.25,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_PlasmaCutter_01": {
+   "parts": {
+    "Valve": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.075,
+      0.015,
+      0.268
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      -0.105,
+      -0.13,
+      0.14
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.8,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_RepairDrone_01": {
+   "parts": {
+    "Fan1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.2,
+      -0.2,
+      0.246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Fan2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.2,
+      -0.2,
+      0.246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Fan3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.2,
+      0.2,
+      0.246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Fan4": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.2,
+      0.2,
+      0.246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "ArmLeft": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.045,
+      -0.035,
+      0.142
+     ],
+     "limit": -35,
+     "rest": 0.0
+    },
+    "ArmRight": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.045,
+      -0.035,
+      0.142
+     ],
+     "limit": -35,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Beacon": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.303
+     ],
+     "colour": "warm",
+     "range": 1.0,
+     "intensity": 0.6,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Rotors": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.24
+     ],
+     "event": "drone_hum",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    }
+   }
+  },
+  "SG_RepairDrone_02": {
+   "parts": {
+    "Snout": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.136,
+      0.163
+     ],
+     "limit": -15,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Arc": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.23,
+      0.11
+     ],
+     "colour": "warm",
+     "range": 0.6,
+     "intensity": 0.5,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Steps": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "drone_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "SG_RepairDrone_03": {
+   "parts": {
+    "Drawer": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.25,
+      0.27
+     ],
+     "limit": -0.12,
+     "rest": 0.0
+    },
+    "Arm": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.12,
+      0.43
+     ],
+     "limit": -30,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Mast": {
+     "kind": "light",
+     "position": [
+      0.165,
+      0.16,
+      0.667
+     ],
+     "colour": "cool",
+     "range": 2.0,
+     "intensity": 0.8,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Tracks": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "drone_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "SG_SampleTubes_01": {
+   "parts": {
+    "Bail": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.128
+     ],
+     "limit": 80,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Readout": {
+     "kind": "light",
+     "position": [
+      -0.04,
+      -0.064,
+      0.018
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Scanner_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.026,
+      0.14
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Sensor": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.13,
+      0.178
+     ],
+     "colour": "cool",
+     "range": 0.6,
+     "intensity": 0.5,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Scanner_02": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.052,
+      0.042
+     ],
+     "limit": -118,
+     "rest": -118
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.06,
+      0.1
+     ],
+     "colour": "cool",
+     "range": 0.5,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Scanner_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Pips": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.35
+     ],
+     "colour": "cool",
+     "range": 0.6,
+     "intensity": 0.5,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_ShieldEmitter_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Shield": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.12,
+      0.4
+     ],
+     "colour": "cool",
+     "range": 1.5,
+     "intensity": 0.6,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_SnareRing_01": {
+   "parts": {
+    "Petal1": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "pivot": [
+      0.19,
+      0.0,
+      0.043
+     ],
+     "limit": 74,
+     "rest": 0.0
+    },
+    "Petal2": {
+     "kind": "hinge",
+     "axis": [
+      0.866025,
+      -0.5,
+      0.0
+     ],
+     "pivot": [
+      0.095,
+      0.1645,
+      0.043
+     ],
+     "limit": 74,
+     "rest": 0.0
+    },
+    "Petal3": {
+     "kind": "hinge",
+     "axis": [
+      0.866025,
+      0.5,
+      -0.0
+     ],
+     "pivot": [
+      -0.095,
+      0.1645,
+      0.043
+     ],
+     "limit": 74,
+     "rest": 0.0
+    },
+    "Petal4": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      -0.0
+     ],
+     "pivot": [
+      -0.19,
+      0.0,
+      0.043
+     ],
+     "limit": 74,
+     "rest": 0.0
+    },
+    "Petal5": {
+     "kind": "hinge",
+     "axis": [
+      -0.866025,
+      0.5,
+      0.0
+     ],
+     "pivot": [
+      -0.095,
+      -0.1645,
+      0.043
+     ],
+     "limit": 74,
+     "rest": 0.0
+    },
+    "Petal6": {
+     "kind": "hinge",
+     "axis": [
+      -0.866025,
+      -0.5,
+      0.0
+     ],
+     "pivot": [
+      0.095,
+      -0.1645,
+      0.043
+     ],
+     "limit": 74,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Floor": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.03
+     ],
+     "colour": "cool",
+     "range": 0.8,
+     "intensity": 0.5,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_StunBaton_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Spark": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.53
+     ],
+     "colour": "cool",
+     "range": 0.7,
+     "intensity": 0.7,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Buzz": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.53
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "SG_StunPistol_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.006,
+      0.098
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Forks": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.142,
+      0.14
+     ],
+     "colour": "cool",
+     "range": 0.5,
+     "intensity": 0.5,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_TrackerTags_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.05,
+      0.039
+     ],
+     "limit": -105,
+     "rest": -105
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Map": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.05,
+      0.09
+     ],
+     "colour": "cool",
+     "range": 0.5,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Tracker_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.045,
+      0.103
+     ],
+     "colour": "cool",
+     "range": 0.5,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Tracker_02": {
+   "parts": {
+    "Arrow": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.002,
+      0.046
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.04,
+      0.039
+     ],
+     "limit": -90,
+     "rest": -90
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Arrow": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.002,
+      0.047
+     ],
+     "colour": "warm",
+     "range": 0.3,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Translator_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.035,
+      0.108
+     ],
+     "colour": "cool",
+     "range": 0.4,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Translator_02": {
+   "parts": {
+    "HalfRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.066,
+      0.017
+     ],
+     "limit": 35,
+     "rest": 14
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Line": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.083,
+      0.011
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.3,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_TripBeam_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Beams": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.43
+     ],
+     "colour": "warm",
+     "range": 1.2,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_WristUnit_01": {
+   "parts": {
+    "Screen": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.041,
+      0.0715
+     ],
+     "limit": -68,
+     "rest": -68
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.02,
+      0.1
+     ],
+     "colour": "cool",
+     "range": 0.3,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_WristUnit_02": {
+   "parts": {
+    "Dish": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.094,
+      0.078
+     ],
+     "limit": 88,
+     "rest": 88
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Cells": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.02,
+      0.1068
+     ],
+     "colour": "cool",
+     "range": 0.4,
+     "intensity": 0.3,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
   "SH_AbductionUfo_01": {
    "parts": {
     "LockerDoor": {

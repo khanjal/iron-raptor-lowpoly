@@ -1588,3 +1588,12 @@ BUILD.update(catalog_terrain.BUILD_TERRAIN)
 PAINTS.update(catalog_terrain.PAINTS_TERRAIN)
 for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Hand gadgets (tools/catalog_gadgets.py) =======================================================================
+import catalog_gadgets  # noqa: E402
+
+BUILD.update(catalog_gadgets.BUILD_GADGET)
+PAINTS.update(catalog_gadgets.PAINTS_GADGET)
+for _id, _r in catalog_gadgets.ASSETS_GADGET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

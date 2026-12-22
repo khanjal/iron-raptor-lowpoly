@@ -1,0 +1,47 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SG_RepairDrone_02",
+ "space": "blender",
+ "parts": {
+  "Snout": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.136,
+    0.163
+   ],
+   "limit": -15,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Arc": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.23,
+    0.11
+   ],
+   "colour": "warm",
+   "range": 0.6,
+   "intensity": 0.5,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Steps": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "event": "drone_hum",
+   "loop": true,
+   "loudness": 0.2,
+   "when": "on"
+  }
+ }
+}

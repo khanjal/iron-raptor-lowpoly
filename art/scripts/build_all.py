@@ -15,7 +15,9 @@ nature_rocks, nature_wood, nature_fungi, nature_plants, nature_desert, nature_gr
 nature_weeds, nature_flowers, nature_clutter, nature_terrain, nature_water,
 camp_fire, camp_cook, camp_gear, camp_seats,
 camp_sleep, camp_fishing,
-camp_shelter, camp_site.
+camp_shelter, camp_site,
+gadget_sense, gadget_talk, gadget_drones, gadget_wear,
+gadget_tools, gadget_power, gadget_beams, gadget_traps.
 Not in any group (run it directly, it exports its own FBX): gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 
@@ -49,6 +51,7 @@ SCRIPTS = {
     "camp_fire": "camp_fire.py", "camp_cook": "camp_cook.py", "camp_gear": "camp_gear.py", "camp_seats": "camp_seats.py",
     "camp_sleep": "camp_sleep.py", "camp_fishing": "camp_fishing.py",
     "camp_shelter": "camp_shelter.py", "camp_site": "camp_site.py",
+    **{f"gadget_{n}": f"gadget_{n}.py" for n in ("sense", "talk", "drones", "wear", "tools", "power", "beams", "traps")},
     "nature_terrain": "nature_terrain.py", "nature_water": "nature_water.py",
 }
 groups = globals().get("GROUPS") or list(SCRIPTS)

@@ -75487,6 +75487,6932 @@
    ]
   },
   {
+   "id": "SG_BeamPistol_01",
+   "name": "Beam pistol",
+   "type": "sci-fi/gadget/beam",
+   "tags": [
+    "blackened",
+    "brass",
+    "copper",
+    "crystal",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "gilded",
+    "gun",
+    "handheld",
+    "iron",
+    "new",
+    "pistol",
+    "prop",
+    "ray",
+    "salvage",
+    "sci-fi",
+    "toy",
+    "verdigris",
+    "weapon"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1148,
+   "size": [
+    0.072,
+    0.206,
+    0.279
+   ],
+   "glb": "models/SG_BeamPistol_01.glb",
+   "thumb": "thumbs/SG_BeamPistol_01.png",
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.102,
+      -0.025
+     ],
+     "limit": 0.005,
+     "rest": 0.0,
+     "label": "Trigger",
+     "short": "Trigger",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_BeamRifle_01"
+   ],
+   "interactions": "models/SG_BeamPistol_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cage and fins",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Nozzle and rings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Receiver",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Grip",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Stand",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Iron",
+     "hex": "#A9B4BC",
+     "swap": {
+      "70": "#A9B4BC",
+      "27": "#B8BBBE",
+      "3": "#1B1B1E",
+      "126": "#4A3322",
+      "1": "#7B5A3C"
+     }
+    },
+    {
+     "name": "Verdigris",
+     "hex": "#7FA98A",
+     "swap": {
+      "70": "#7FA98A",
+      "27": "#D4AF37",
+      "3": "#4F7A32",
+      "126": "#1B1B1E",
+      "1": "#4A3322"
+     }
+    },
+    {
+     "name": "Blackened",
+     "hex": "#1B1B1E",
+     "swap": {
+      "70": "#1B1B1E",
+      "27": "#A9B4BC",
+      "3": "#5C6066",
+      "126": "#6B3A28",
+      "1": "#8B8578"
+     }
+    },
+    {
+     "name": "Gilded",
+     "hex": "#D4AF37",
+     "swap": {
+      "70": "#D4AF37",
+      "27": "#B06A3B",
+      "3": "#4A3322",
+      "126": "#1B1B1E",
+      "1": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_BeamRifle_01",
+   "name": "Beam rifle",
+   "type": "sci-fi/gadget/beam",
+   "tags": [
+    "bipod",
+    "blue",
+    "device",
+    "expedition",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "prop",
+    "ranger",
+    "rifle",
+    "sand",
+    "sci-fi",
+    "toy",
+    "tube",
+    "weapon",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1696,
+   "size": [
+    0.086,
+    0.303,
+    0.823
+   ],
+   "glb": "models/SG_BeamRifle_01.glb",
+   "thumb": "thumbs/SG_BeamRifle_01.png",
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.135,
+      -0.034
+     ],
+     "limit": 0.005,
+     "rest": 0.0,
+     "label": "Trigger",
+     "short": "Trigger",
+     "group": "Other"
+    },
+    "Bipod": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.138,
+      0.225
+     ],
+     "limit": -78,
+     "rest": 0.0,
+     "label": "Bipod",
+     "short": "Bipod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_BeamPistol_01"
+   ],
+   "interactions": "models/SG_BeamRifle_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case and muzzle",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Frame and sight",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Grips and pads",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Barrel and legs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Trigger",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "42": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "42": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "42": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Communicator_01",
+   "name": "Swing-arm communicator",
+   "type": "sci-fi/gadget/communicator",
+   "tags": [
+    "blue",
+    "communication",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "handset",
+    "microphone",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "radio",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1164,
+   "size": [
+    0.085,
+    0.176,
+    0.044
+   ],
+   "glb": "models/SG_Communicator_01.glb",
+   "thumb": "thumbs/SG_Communicator_01.png",
+   "parts": {
+    "MicArm": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.032,
+      0.05,
+      -0.0
+     ],
+     "limit": 135,
+     "rest": 0.0,
+     "label": "Mic arm",
+     "short": "Mic arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Communicator_02",
+    "SG_Communicator_03"
+   ],
+   "interactions": "models/SG_Communicator_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Face plate",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Bumpers",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Microphone arm",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Key and tip",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "124": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "124": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Communicator_02",
+   "name": "Field radio",
+   "type": "sci-fi/gadget/communicator",
+   "tags": [
+    "aerial",
+    "blue",
+    "communication",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "handset",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "radio",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "walkie-talkie",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1192,
+   "size": [
+    0.109,
+    0.34,
+    0.064
+   ],
+   "glb": "models/SG_Communicator_02.glb",
+   "thumb": "thumbs/SG_Communicator_02.png",
+   "parts": {
+    "Knob": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.019,
+      0.19,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Knob",
+     "short": "Knob",
+     "group": "Other"
+    },
+    "Aerial": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.02,
+      0.205,
+      -0.0
+     ],
+     "limit": -90,
+     "rest": 0.0,
+     "label": "Aerial",
+     "short": "Aerial",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Communicator_01",
+    "SG_Communicator_03"
+   ],
+   "interactions": "models/SG_Communicator_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Face plate",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Antenna and bumpers",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Loop and grille",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Keys and bar",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "56": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "56": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "56": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "56": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "56": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Communicator_03",
+   "name": "Collar clip communicator",
+   "type": "sci-fi/gadget/communicator",
+   "tags": [
+    "badge",
+    "blue-band",
+    "clinic",
+    "clip",
+    "communication",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "new",
+    "night",
+    "radio",
+    "red-band",
+    "sci-fi",
+    "speaker",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 612,
+   "size": [
+    0.052,
+    0.059,
+    0.036
+   ],
+   "glb": "models/SG_Communicator_03.glb",
+   "thumb": "thumbs/SG_Communicator_03.png",
+   "parts": {
+    "Jaw": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.04,
+      -0.006
+     ],
+     "limit": 22,
+     "rest": 14,
+     "label": "Jaw",
+     "short": "Jaw",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Communicator_01",
+    "SG_Communicator_02"
+   ],
+   "interactions": "models/SG_Communicator_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Band and pad",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Clip",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Bar surround",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "130": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "130": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "130": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "130": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "130": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_DroneDock_01",
+   "name": "Drone dock",
+   "type": "sci-fi/gadget/drone",
+   "tags": [
+    "blue",
+    "cable",
+    "charger",
+    "device",
+    "drone",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "landing",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "pad",
+    "ranger",
+    "repair",
+    "robot",
+    "sand",
+    "sci-fi",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1720,
+   "size": [
+    0.8,
+    0.35,
+    0.8
+   ],
+   "glb": "models/SG_DroneDock_01.glb",
+   "thumb": "thumbs/SG_DroneDock_01.png",
+   "parts": {
+    "ChargeArm": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.292,
+      -0.345
+     ],
+     "limit": -60,
+     "rest": 0.0,
+     "label": "Charge arm",
+     "short": "Charge arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_DroneDock_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Pad and post",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Landing face",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Cable",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Post column",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Landing marks",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "56": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "56": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "56": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "56": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "56": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_RepairDrone_01",
+   "name": "Hover repair drone",
+   "type": "sci-fi/gadget/drone",
+   "tags": [
+    "blue",
+    "device",
+    "drone",
+    "fans",
+    "field",
+    "flying",
+    "gadget",
+    "gear",
+    "handheld",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "ranger",
+    "repair",
+    "robot",
+    "rotors",
+    "sand",
+    "sci-fi",
+    "welder",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2000,
+   "size": [
+    0.616,
+    0.32,
+    0.616
+   ],
+   "glb": "models/SG_RepairDrone_01.glb",
+   "thumb": "thumbs/SG_RepairDrone_01.png",
+   "parts": {
+    "Fan1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.2,
+      0.246,
+      0.2
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Fan 1",
+     "short": "Fan 1",
+     "group": "Other"
+    },
+    "Fan2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.2,
+      0.246,
+      0.2
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Fan 2",
+     "short": "Fan 2",
+     "group": "Other"
+    },
+    "Fan3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.2,
+      0.246,
+      -0.2
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Fan 3",
+     "short": "Fan 3",
+     "group": "Other"
+    },
+    "Fan4": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.2,
+      0.246,
+      -0.2
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Fan 4",
+     "short": "Fan 4",
+     "group": "Other"
+    },
+    "ArmLeft": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.045,
+      0.142,
+      0.035
+     ],
+     "limit": -35,
+     "rest": 0.0,
+     "label": "Left arm",
+     "short": "Left arm",
+     "group": "Other"
+    },
+    "ArmRight": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.045,
+      0.142,
+      0.035
+     ],
+     "limit": -35,
+     "rest": 0.0,
+     "label": "Right arm",
+     "short": "Right arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_RepairDrone_02",
+    "SG_RepairDrone_03"
+   ],
+   "interactions": "models/SG_RepairDrone_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Skids",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Rotors",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cap and hubs",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "124": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "124": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_RepairDrone_02",
+   "name": "Walking repair drone",
+   "type": "sci-fi/gadget/drone",
+   "tags": [
+    "blue",
+    "device",
+    "drone",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "legs",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "rack",
+    "ranger",
+    "repair",
+    "robot",
+    "sand",
+    "sci-fi",
+    "walker",
+    "welder",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1906,
+   "size": [
+    0.508,
+    0.36,
+    0.467
+   ],
+   "glb": "models/SG_RepairDrone_02.glb",
+   "thumb": "thumbs/SG_RepairDrone_02.png",
+   "parts": {
+    "Snout": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.163,
+      0.136
+     ],
+     "limit": -15,
+     "rest": 0.0,
+     "label": "Snout",
+     "short": "Snout",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_RepairDrone_01",
+    "SG_RepairDrone_03"
+   ],
+   "interactions": "models/SG_RepairDrone_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Frame and legs",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Feet",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Joints",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Waist band",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "42": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "42": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "42": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_RepairDrone_03",
+   "name": "Tracked repair drone",
+   "type": "sci-fi/gadget/drone",
+   "tags": [
+    "blue",
+    "crane",
+    "device",
+    "drawer",
+    "drone",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "lamp",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "pincer",
+    "ranger",
+    "repair",
+    "robot",
+    "sand",
+    "sci-fi",
+    "tracks",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1992,
+   "size": [
+    0.444,
+    0.7,
+    0.594
+   ],
+   "glb": "models/SG_RepairDrone_03.glb",
+   "thumb": "thumbs/SG_RepairDrone_03.png",
+   "parts": {
+    "Drawer": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.27,
+      0.25
+     ],
+     "limit": -0.12,
+     "rest": 0.0,
+     "label": "Drawer",
+     "short": "Drawer",
+     "group": "Drawers"
+    },
+    "Arm": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.43,
+      -0.12
+     ],
+     "limit": -30,
+     "rest": 0.0,
+     "label": "Arm",
+     "short": "Arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_RepairDrone_01",
+    "SG_RepairDrone_02"
+   ],
+   "interactions": "models/SG_RepairDrone_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Deck and cabinet",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Chassis",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Tracks",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Wheels and drawer",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Pincer and pins",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "40": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "40": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_EarPiece_01",
+   "name": "Ear hook on charging stand",
+   "type": "sci-fi/gadget/earpiece",
+   "tags": [
+    "blue-band",
+    "charger",
+    "clinic",
+    "communication",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "headset",
+    "microphone",
+    "new",
+    "night",
+    "radio",
+    "red-band",
+    "sci-fi",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 848,
+   "size": [
+    0.086,
+    0.102,
+    0.071
+   ],
+   "glb": "models/SG_EarPiece_01.glb",
+   "thumb": "thumbs/SG_EarPiece_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_EarPiece_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Hook and post",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Pod and foot",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Microphone arm",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Ear bud",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "15": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "15": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "15": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "15": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Goggles_01",
+   "name": "Scanner goggles",
+   "type": "sci-fi/gadget/goggles",
+   "tags": [
+    "blackened",
+    "brass-and-leather",
+    "copper",
+    "device",
+    "eyewear",
+    "field",
+    "gadget",
+    "gear",
+    "goggles",
+    "handheld",
+    "iron",
+    "lenses",
+    "new",
+    "salvage",
+    "sci-fi",
+    "screen",
+    "sensor",
+    "steampunk",
+    "verdigris"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1196,
+   "size": [
+    0.174,
+    0.082,
+    0.21
+   ],
+   "glb": "models/SG_Goggles_01.glb",
+   "thumb": "thumbs/SG_Goggles_01.png",
+   "parts": {
+    "Filter": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.042,
+      0.078,
+      0.098
+     ],
+     "limit": -110,
+     "rest": 0.0,
+     "label": "Filter",
+     "short": "Filter",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_Goggles_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Strap and eyecups",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Rims",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Tubes and windings",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Lens seats",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass and leather",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Iron",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E",
+      "27": "#A9B4BC",
+      "70": "#B8BBBE",
+      "3": "#6B3A28",
+      "20": "#5C6066"
+     }
+    },
+    {
+     "name": "Blackened",
+     "hex": "#4A3322",
+     "swap": {
+      "126": "#4A3322",
+      "27": "#4A525A",
+      "70": "#1B1B1E",
+      "3": "#D4AF37",
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#C49A5E",
+     "swap": {
+      "126": "#C49A5E",
+      "27": "#B06A3B",
+      "70": "#D4AF37",
+      "3": "#4A3322",
+      "20": "#4F7A32"
+     }
+    },
+    {
+     "name": "Verdigris",
+     "hex": "#9F8459",
+     "swap": {
+      "126": "#9F8459",
+      "27": "#7FA98A",
+      "70": "#4F7A32",
+      "3": "#1B1B1E",
+      "20": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Grenade_01",
+   "name": "Stun ball",
+   "type": "sci-fi/gadget/grenade",
+   "tags": [
+    "ball",
+    "blue",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "lever",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "pin",
+    "prop",
+    "sci-fi",
+    "thrown",
+    "toy",
+    "trap",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 788,
+   "size": [
+    0.078,
+    0.093,
+    0.076
+   ],
+   "glb": "models/SG_Grenade_01.glb",
+   "thumb": "thumbs/SG_Grenade_01.png",
+   "parts": {
+    "Lever": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.012,
+      0.085,
+      -0.0
+     ],
+     "limit": 50,
+     "rest": 0.0,
+     "label": "Lever",
+     "short": "Lever",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Grenade_02",
+    "SG_Grenade_03"
+   ],
+   "interactions": "models/SG_Grenade_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Ball",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Foot and band rims",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Lever",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    },
+    {
+     "part": "Cap and plates",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Ring pin",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "130": "#2E2E32",
+      "22": "#E6E2D6",
+      "2": "#B8BBBE",
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "130": "#9F8459",
+      "22": "#E0B83A",
+      "2": "#C49A5E",
+      "27": "#4A525A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "40": "#2B3A55",
+      "130": "#1B1B1E",
+      "22": "#C0392B",
+      "2": "#4A525A",
+      "27": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE",
+      "130": "#5FA5A0",
+      "22": "#2F6F9F",
+      "2": "#B8BBBE",
+      "27": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Grenade_02",
+   "name": "Foam canister",
+   "type": "sci-fi/gadget/grenade",
+   "tags": [
+    "blue",
+    "canister",
+    "device",
+    "field",
+    "foam",
+    "gadget",
+    "gear",
+    "glass",
+    "handheld",
+    "new",
+    "nozzles",
+    "olive",
+    "orange",
+    "prop",
+    "sci-fi",
+    "thrown",
+    "toy",
+    "trap",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 884,
+   "size": [
+    0.069,
+    0.151,
+    0.066
+   ],
+   "glb": "models/SG_Grenade_02.glb",
+   "thumb": "thumbs/SG_Grenade_02.png",
+   "parts": {
+    "Top": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.128,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Top",
+     "short": "Top",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Grenade_01",
+    "SG_Grenade_03"
+   ],
+   "interactions": "models/SG_Grenade_02.interactions.json",
+   "paintable": [
+    {
+     "part": "Caps",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Twist top and bars",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Nozzles",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Top handle",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A",
+      "130": "#2E2E32",
+      "2": "#B8BBBE",
+      "22": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "42": "#5E7F5A",
+      "130": "#9F8459",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F",
+      "130": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE",
+      "130": "#5FA5A0",
+      "2": "#D4AF37",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Grenade_03",
+   "name": "Throwing disc",
+   "type": "sci-fi/gadget/grenade",
+   "tags": [
+    "blades",
+    "brass",
+    "device",
+    "disc",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "prop",
+    "ring",
+    "sci-fi",
+    "steel",
+    "thrown",
+    "toy",
+    "trap"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 720,
+   "size": [
+    0.145,
+    0.026,
+    0.133
+   ],
+   "glb": "models/SG_Grenade_03.glb",
+   "thumb": "thumbs/SG_Grenade_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_Grenade_01",
+    "SG_Grenade_02"
+   ],
+   "interactions": "models/SG_Grenade_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Charge cells",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Finger ring",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#5C6066",
+     "swap": {
+      "2": "#5C6066",
+      "40": "#D9702A",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#9F8459",
+     "swap": {
+      "2": "#9F8459",
+      "40": "#5E7F5A",
+      "15": "#4A3322"
+     }
+    },
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "40": "#B06A3B",
+      "15": "#9A5530"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "40": "#C0392B",
+      "15": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_FieldKit_01",
+   "name": "Open field kit",
+   "type": "sci-fi/gadget/kit",
+   "tags": [
+    "blue",
+    "case",
+    "device",
+    "equipment",
+    "expedition",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "probe",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "tool",
+    "toolkit",
+    "vials",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1860,
+   "size": [
+    0.458,
+    0.343,
+    0.383
+   ],
+   "glb": "models/SG_FieldKit_01.glb",
+   "thumb": "thumbs/SG_FieldKit_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.074,
+      -0.133
+     ],
+     "limit": -96,
+     "rest": -96,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_FieldKit_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Deck",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Bumpers",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Latches and hinges",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripes and tools",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "56": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "56": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "56": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "56": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "56": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_SampleTubes_01",
+   "name": "Sample tube carrier",
+   "type": "sci-fi/gadget/kit",
+   "tags": [
+    "blue-band",
+    "clinic",
+    "device",
+    "equipment",
+    "field",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "new",
+    "night",
+    "rack",
+    "red-band",
+    "samples",
+    "sci-fi",
+    "science",
+    "test",
+    "tool",
+    "tubes",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1552,
+   "size": [
+    0.269,
+    0.244,
+    0.119
+   ],
+   "glb": "models/SG_SampleTubes_01.glb",
+   "thumb": "thumbs/SG_SampleTubes_01.png",
+   "parts": {
+    "Bail": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.128,
+      -0.0
+     ],
+     "limit": 80,
+     "rest": 0.0,
+     "label": "Bail",
+     "short": "Bail",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_SampleTubes_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Tray",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Caps and panels",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Rail and bail",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Grip",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "15": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "15": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "15": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "15": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_GrappleLauncher_01",
+   "name": "Grapple launcher",
+   "type": "sci-fi/gadget/launcher",
+   "tags": [
+    "blackened",
+    "cable",
+    "copper",
+    "device",
+    "drum",
+    "field",
+    "gadget",
+    "gear",
+    "grapple",
+    "handheld",
+    "hook",
+    "iron",
+    "new",
+    "prop",
+    "red",
+    "salvage",
+    "sci-fi",
+    "toy",
+    "verdigris",
+    "weapon"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1732,
+   "size": [
+    0.174,
+    0.264,
+    0.47
+   ],
+   "glb": "models/SG_GrappleLauncher_01.glb",
+   "thumb": "thumbs/SG_GrappleLauncher_01.png",
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.07,
+      0.15,
+      -0.045
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Drum",
+     "short": "Drum",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_NetLauncher_01"
+   ],
+   "interactions": "models/SG_GrappleLauncher_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Barrel and drum",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Bands and dial",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Receiver",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Hook",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Grips and straps",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Iron",
+     "hex": "#B8BBBE",
+     "swap": {
+      "70": "#B8BBBE",
+      "27": "#A9B4BC",
+      "3": "#1B1B1E",
+      "2": "#5C6066",
+      "126": "#4A3322"
+     }
+    },
+    {
+     "name": "Verdigris",
+     "hex": "#7FA98A",
+     "swap": {
+      "70": "#7FA98A",
+      "27": "#D4AF37",
+      "3": "#4F7A32",
+      "2": "#E9DCC0",
+      "126": "#9F8459"
+     }
+    },
+    {
+     "name": "Blackened",
+     "hex": "#1B1B1E",
+     "swap": {
+      "70": "#1B1B1E",
+      "27": "#9A5A3A",
+      "3": "#5C6066",
+      "2": "#A9B4BC",
+      "126": "#4A3322"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "70": "#C0392B",
+      "27": "#D4AF37",
+      "3": "#1B1B1E",
+      "2": "#A9B4BC",
+      "126": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_NetLauncher_01",
+   "name": "Net launcher",
+   "type": "sci-fi/gadget/launcher",
+   "tags": [
+    "blue",
+    "capture",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "net",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "prop",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "toy",
+    "weapon",
+    "weights",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1778,
+   "size": [
+    0.201,
+    0.278,
+    0.498
+   ],
+   "glb": "models/SG_NetLauncher_01.glb",
+   "thumb": "thumbs/SG_NetLauncher_01.png",
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.132,
+      -0.09
+     ],
+     "limit": 0.005,
+     "rest": 0.0,
+     "label": "Trigger",
+     "short": "Trigger",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_GrappleLauncher_01"
+   ],
+   "interactions": "models/SG_NetLauncher_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Mouth and breech",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Receiver and straps",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Grips and hose",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Gas bottle",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Rim and trigger",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "124": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "124": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_BioScanner_01",
+   "name": "Medical scanner",
+   "type": "sci-fi/gadget/medical",
+   "tags": [
+    "blue-band",
+    "clinic",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "health",
+    "heart",
+    "new",
+    "night",
+    "probe",
+    "red-band",
+    "scanner",
+    "sci-fi",
+    "screen",
+    "sensor",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 820,
+   "size": [
+    0.098,
+    0.074,
+    0.116
+   ],
+   "glb": "models/SG_BioScanner_01.glb",
+   "thumb": "thumbs/SG_BioScanner_01.png",
+   "parts": {
+    "Probe": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.051,
+      -0.0
+     ],
+     "limit": -0.035,
+     "rest": 0.0,
+     "label": "Probe",
+     "short": "Probe",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_BioScanner_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Strap and panels",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Lens ring and vent",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Finger tab",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "22": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "22": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "22": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "22": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "22": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Implant_01",
+   "name": "Nerve implant in case",
+   "type": "sci-fi/gadget/medical",
+   "tags": [
+    "case",
+    "chip",
+    "clinic",
+    "cybernetic",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "gray-and-gold",
+    "grey-and-gold",
+    "handheld",
+    "implant",
+    "ivory",
+    "nerve",
+    "new",
+    "night",
+    "power",
+    "sci-fi"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1100,
+   "size": [
+    0.13,
+    0.104,
+    0.113
+   ],
+   "glb": "models/SG_Implant_01.glb",
+   "thumb": "thumbs/SG_Implant_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.029,
+      -0.032
+     ],
+     "limit": -90,
+     "rest": -90,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Implant_02"
+   ],
+   "interactions": "models/SG_Implant_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Latches and badge",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Cushion",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Chip legs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Chip",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray and gold",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Ivory",
+     "hex": "#EBDDB5",
+     "swap": {
+      "3": "#EBDDB5",
+      "27": "#B06A3B",
+      "64": "#56708F",
+      "2": "#D4AF37",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Clinic",
+     "hex": "#F2F2EE",
+     "swap": {
+      "3": "#F2F2EE",
+      "27": "#5FA5A0",
+      "64": "#B5D3CE",
+      "2": "#B8BBBE",
+      "7": "#2B3A55"
+     }
+    },
+    {
+     "name": "Field",
+     "hex": "#5E7F5A",
+     "swap": {
+      "3": "#5E7F5A",
+      "27": "#C49A5E",
+      "64": "#9F8459",
+      "2": "#8B8578",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "3": "#2B3A55",
+      "27": "#A9B4BC",
+      "64": "#1B1B1E",
+      "2": "#D4AF37",
+      "7": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Implant_02",
+   "name": "Eye implant on stand",
+   "type": "sci-fi/gadget/medical",
+   "tags": [
+    "blackened",
+    "brass",
+    "cybernetic",
+    "device",
+    "eye",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "implant",
+    "ivory",
+    "lens",
+    "new",
+    "porcelain",
+    "power",
+    "sci-fi",
+    "stand",
+    "steel-and-gold"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1036,
+   "size": [
+    0.066,
+    0.118,
+    0.075
+   ],
+   "glb": "models/SG_Implant_02.glb",
+   "thumb": "thumbs/SG_Implant_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_Implant_01"
+   ],
+   "interactions": "models/SG_Implant_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Eyeball",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cup and lens ring",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Base",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Rear plug",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel and gold",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Ivory",
+     "hex": "#EBDDB5",
+     "swap": {
+      "2": "#EBDDB5",
+      "27": "#B06A3B",
+      "3": "#4A3322",
+      "70": "#D4AF37"
+     }
+    },
+    {
+     "name": "Porcelain",
+     "hex": "#EDEDE8",
+     "swap": {
+      "2": "#EDEDE8",
+      "27": "#2F6F9F",
+      "3": "#2B3A55",
+      "70": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blackened",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E",
+      "27": "#A9B4BC",
+      "3": "#5C6066",
+      "70": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "27": "#B06A3B",
+      "3": "#9A5530",
+      "70": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Injector_01",
+   "name": "Implant injector",
+   "type": "sci-fi/gadget/medical",
+   "tags": [
+    "blue-band",
+    "clinic",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "implant",
+    "needle",
+    "new",
+    "night",
+    "power",
+    "red-band",
+    "sci-fi",
+    "syringe",
+    "vial",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1172,
+   "size": [
+    0.056,
+    0.199,
+    0.181
+   ],
+   "glb": "models/SG_Injector_01.glb",
+   "thumb": "thumbs/SG_Injector_01.png",
+   "parts": {
+    "Plunger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.131,
+      -0.055
+     ],
+     "limit": -0.016,
+     "rest": 0.0,
+     "label": "Plunger",
+     "short": "Plunger",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_Injector_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Grip and panels",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Needle guard",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Plunger and trigger",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "22": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "22": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "22": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "22": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "22": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_BlockCell_01",
+   "name": "Block cell with handle",
+   "type": "sci-fi/gadget/power",
+   "tags": [
+    "battery",
+    "blue",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "implant",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "pack",
+    "power",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "terminals",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1052,
+   "size": [
+    0.232,
+    0.266,
+    0.156
+   ],
+   "glb": "models/SG_BlockCell_01.glb",
+   "thumb": "thumbs/SG_BlockCell_01.png",
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.197,
+      -0.018
+     ],
+     "limit": -72,
+     "rest": 0.0,
+     "label": "Handle",
+     "short": "Handle",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_HandCell_01"
+   ],
+   "interactions": "models/SG_BlockCell_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Deck and windows",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Feet and grip",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Handle and latches",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Latch tips",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "42": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "42": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "124": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "42": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "124": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "124": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_CellCharger_01",
+   "name": "Cell charger",
+   "type": "sci-fi/gadget/power",
+   "tags": [
+    "battery",
+    "blue",
+    "charger",
+    "device",
+    "dock",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "implant",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "plug",
+    "power",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1996,
+   "size": [
+    0.341,
+    0.204,
+    0.177
+   ],
+   "glb": "models/SG_CellCharger_01.glb",
+   "thumb": "thumbs/SG_CellCharger_01.png",
+   "parts": {
+    "Cell1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.119,
+      0.07,
+      -0.012
+     ],
+     "limit": 0.04,
+     "rest": 0.0,
+     "label": "Cell 1",
+     "short": "Cell 1",
+     "group": "Other"
+    },
+    "Cell2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.043,
+      0.07,
+      -0.012
+     ],
+     "limit": 0.04,
+     "rest": 0.0,
+     "label": "Cell 2",
+     "short": "Cell 2",
+     "group": "Other"
+    },
+    "Cell3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.033,
+      0.07,
+      -0.012
+     ],
+     "limit": 0.04,
+     "rest": 0.0,
+     "label": "Cell 3",
+     "short": "Cell 3",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_CellCharger_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cells",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Dock",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Cell caps and cable",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Sockets",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Side tag",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "40": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "40": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_HandCell_01",
+   "name": "Two hand cells",
+   "type": "sci-fi/gadget/power",
+   "tags": [
+    "battery",
+    "blue",
+    "cells",
+    "charge",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "implant",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "power",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1036,
+   "size": [
+    0.116,
+    0.119,
+    0.052
+   ],
+   "glb": "models/SG_HandCell_01.glb",
+   "thumb": "thumbs/SG_HandCell_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_BlockCell_01"
+   ],
+   "interactions": "models/SG_HandCell_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Charged cell",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Spent cell",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Caps and clip",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Contact rings",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Back labels",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "3": "#5C6066",
+      "15": "#2E2E32",
+      "70": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "3": "#9F8459",
+      "15": "#1B1B1E",
+      "70": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "40": "#C49A5E",
+      "3": "#4A3322",
+      "15": "#9F8459",
+      "70": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "40": "#2B3A55",
+      "3": "#1B1B1E",
+      "15": "#4A525A",
+      "70": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A",
+      "3": "#4A525A",
+      "15": "#1B1B1E",
+      "70": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_HoloProjector_01",
+   "name": "Pocket globe projector",
+   "type": "sci-fi/gadget/projector",
+   "tags": [
+    "blue",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "globe",
+    "handheld",
+    "hologram",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "puck",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "screen",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1480,
+   "size": [
+    0.136,
+    0.304,
+    0.135
+   ],
+   "glb": "models/SG_HoloProjector_01.glb",
+   "thumb": "thumbs/SG_HoloProjector_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_HoloProjector_02"
+   ],
+   "interactions": "models/SG_HoloProjector_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Side band",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Top",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Foot",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Lens ring and keys",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "42": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "42": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "42": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_HoloProjector_02",
+   "name": "Tripod map projector",
+   "type": "sci-fi/gadget/projector",
+   "tags": [
+    "blue",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "hologram",
+    "map",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "screen",
+    "terrain",
+    "tripod",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1656,
+   "size": [
+    0.554,
+    0.782,
+    0.566
+   ],
+   "glb": "models/SG_HoloProjector_02.glb",
+   "thumb": "thumbs/SG_HoloProjector_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_HoloProjector_01"
+   ],
+   "interactions": "models/SG_HoloProjector_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Head and collars",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Upper legs",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Feet",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Lower legs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Status light",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "124": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "124": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Scanner_01",
+   "name": "Pistol-grip scanner",
+   "type": "sci-fi/gadget/scanner",
+   "tags": [
+    "blue",
+    "device",
+    "dish",
+    "expedition",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "ranger",
+    "sand",
+    "scanner",
+    "sci-fi",
+    "screen",
+    "sensor",
+    "trigger",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1188,
+   "size": [
+    0.094,
+    0.25,
+    0.248
+   ],
+   "glb": "models/SG_Scanner_01.glb",
+   "thumb": "thumbs/SG_Scanner_01.png",
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.14,
+      0.026
+     ],
+     "limit": 0.005,
+     "rest": 0.0,
+     "label": "Trigger",
+     "short": "Trigger",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Scanner_02",
+    "SG_Scanner_03"
+   ],
+   "interactions": "models/SG_Scanner_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Grip and bumpers",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Side plates",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Trigger and rim",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "124": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "124": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Scanner_02",
+   "name": "Folding scanner",
+   "type": "sci-fi/gadget/scanner",
+   "tags": [
+    "blue",
+    "device",
+    "expedition",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "keys",
+    "lid",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "ranger",
+    "sand",
+    "scanner",
+    "sci-fi",
+    "screen",
+    "sensor",
+    "tricorder",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1184,
+   "size": [
+    0.118,
+    0.17,
+    0.187
+   ],
+   "glb": "models/SG_Scanner_02.glb",
+   "thumb": "thumbs/SG_Scanner_02.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.042,
+      -0.052
+     ],
+     "limit": -118,
+     "rest": -118,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Scanner_01",
+    "SG_Scanner_03"
+   ],
+   "interactions": "models/SG_Scanner_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Deck and bezel",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Bumpers",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Keys",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripes and rings",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "124": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "124": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Scanner_03",
+   "name": "Hoop wand",
+   "type": "sci-fi/gadget/scanner",
+   "tags": [
+    "blue-band",
+    "clinic",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "loop",
+    "medical",
+    "new",
+    "night",
+    "red-band",
+    "scanner",
+    "sci-fi",
+    "screen",
+    "sensor",
+    "wand",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1184,
+   "size": [
+    0.162,
+    0.424,
+    0.054
+   ],
+   "glb": "models/SG_Scanner_03.glb",
+   "thumb": "thumbs/SG_Scanner_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_Scanner_01",
+    "SG_Scanner_02"
+   ],
+   "interactions": "models/SG_Scanner_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Hoop and handle",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Sleeve and bands",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Neck",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Button",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "22": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "22": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "22": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "22": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "22": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_ShieldEmitter_01",
+   "name": "Forearm shield",
+   "type": "sci-fi/gadget/shield",
+   "tags": [
+    "arm",
+    "blue",
+    "brace",
+    "brass",
+    "device",
+    "energy",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "hexagon",
+    "new",
+    "olive",
+    "orange",
+    "prop",
+    "sci-fi",
+    "shield",
+    "toy",
+    "weapon",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1176,
+   "size": [
+    0.744,
+    0.819,
+    0.241
+   ],
+   "glb": "models/SG_ShieldEmitter_01.glb",
+   "thumb": "thumbs/SG_ShieldEmitter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_ShieldEmitter_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Boss and nodes",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Brace",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Straps",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Handle and pads",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "130": "#4A525A",
+      "2": "#B8BBBE",
+      "126": "#1B1B1E",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "130": "#9F8459",
+      "2": "#C49A5E",
+      "126": "#4A3322",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE",
+      "130": "#B8BBBE",
+      "2": "#5FA5A0",
+      "126": "#2F6F9F",
+      "15": "#5C6066"
+     }
+    },
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {
+      "40": "#D4AF37",
+      "130": "#4A3322",
+      "2": "#B06A3B",
+      "126": "#C49A5E",
+      "15": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_StunBaton_01",
+   "name": "Stun baton",
+   "type": "sci-fi/gadget/stun",
+   "tags": [
+    "baton",
+    "charger",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "prongs",
+    "prop",
+    "red",
+    "salvage",
+    "sci-fi",
+    "spark",
+    "toy",
+    "weapon",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1168,
+   "size": [
+    0.077,
+    0.552,
+    0.07
+   ],
+   "glb": "models/SG_StunBaton_01.glb",
+   "thumb": "thumbs/SG_StunBaton_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_StunPistol_01"
+   ],
+   "interactions": "models/SG_StunBaton_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Guard and pommel",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Dock and shaft",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Winding and dock band",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Grip",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Head insulators",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A",
+      "3": "#5C6066",
+      "70": "#D4AF37",
+      "15": "#1B1B1E",
+      "68": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "42": "#2B3A55",
+      "3": "#1B1B1E",
+      "70": "#A9B4BC",
+      "15": "#B8BBBE",
+      "68": "#C0392B"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "42": "#5E7F5A",
+      "3": "#9F8459",
+      "70": "#D4AF37",
+      "15": "#4A3322",
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "42": "#C0392B",
+      "3": "#1B1B1E",
+      "70": "#D4AF37",
+      "15": "#5C6066",
+      "68": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_StunPistol_01",
+   "name": "Stun pistol",
+   "type": "sci-fi/gadget/stun",
+   "tags": [
+    "blue-band",
+    "clinic",
+    "device",
+    "field",
+    "fork",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "new",
+    "night",
+    "pistol",
+    "prop",
+    "red-band",
+    "sci-fi",
+    "spark",
+    "stand",
+    "toy",
+    "weapon",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1184,
+   "size": [
+    0.073,
+    0.182,
+    0.254
+   ],
+   "glb": "models/SG_StunPistol_01.glb",
+   "thumb": "thumbs/SG_StunPistol_01.png",
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.098,
+      -0.006
+     ],
+     "limit": 0.005,
+     "rest": 0.0,
+     "label": "Trigger",
+     "short": "Trigger",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_StunBaton_01"
+   ],
+   "interactions": "models/SG_StunPistol_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Grip and waist",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Forks and cell",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Trigger",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "22": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "22": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "22": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "22": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "22": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_GripClamp_01",
+   "name": "Lifting clamp",
+   "type": "sci-fi/gadget/tool",
+   "tags": [
+    "blue",
+    "clamp",
+    "claws",
+    "device",
+    "equipment",
+    "field",
+    "gadget",
+    "gear",
+    "grabber",
+    "handheld",
+    "handle",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "tool",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1528,
+   "size": [
+    0.19,
+    0.3,
+    0.203
+   ],
+   "glb": "models/SG_GripClamp_01.glb",
+   "thumb": "thumbs/SG_GripClamp_01.png",
+   "parts": {
+    "ClawLeft": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.049,
+      0.117,
+      0.048
+     ],
+     "limit": -25,
+     "rest": 0.0,
+     "label": "Left claw",
+     "short": "Left claw",
+     "group": "Other"
+    },
+    "ClawRight": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.049,
+      0.117,
+      0.048
+     ],
+     "limit": -25,
+     "rest": 0.0,
+     "label": "Right claw",
+     "short": "Right claw",
+     "group": "Other"
+    },
+    "ClawBack": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.117,
+      -0.052
+     ],
+     "limit": 25,
+     "rest": 0.0,
+     "label": "Back claw",
+     "short": "Back claw",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_GripClamp_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Deck and joints",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Grip and heels",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Posts and shins",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Button and pins",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "40": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "40": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_MultiTool_01",
+   "name": "Drum multi-tool",
+   "type": "sci-fi/gadget/tool",
+   "tags": [
+    "blackened",
+    "blade",
+    "brass",
+    "copper",
+    "device",
+    "drum",
+    "equipment",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "iron",
+    "multitool",
+    "new",
+    "salvage",
+    "sci-fi",
+    "tool",
+    "torch",
+    "verdigris"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1180,
+   "size": [
+    0.112,
+    0.297,
+    0.126
+   ],
+   "glb": "models/SG_MultiTool_01.glb",
+   "thumb": "thumbs/SG_MultiTool_01.png",
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.186,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Drum",
+     "short": "Drum",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_MultiTool_02"
+   ],
+   "interactions": "models/SG_MultiTool_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Drum and collars",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Dark bands",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Grip",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Pipe and torch",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Bits",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Iron",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "3": "#1B1B1E",
+      "126": "#4A3322",
+      "70": "#9A5A3A",
+      "2": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blackened",
+     "hex": "#4A525A",
+     "swap": {
+      "27": "#4A525A",
+      "3": "#1B1B1E",
+      "126": "#C49A5E",
+      "70": "#D4AF37",
+      "2": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "3": "#4A3322",
+      "126": "#9F8459",
+      "70": "#D4AF37",
+      "2": "#8B8578"
+     }
+    },
+    {
+     "name": "Verdigris",
+     "hex": "#7FA98A",
+     "swap": {
+      "27": "#7FA98A",
+      "3": "#4F7A32",
+      "126": "#4A3322",
+      "70": "#D4AF37",
+      "2": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_MultiTool_02",
+   "name": "Fold-out multi-tool",
+   "type": "sci-fi/gadget/tool",
+   "tags": [
+    "blue",
+    "device",
+    "equipment",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "knife",
+    "multitool",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "pincer",
+    "probe",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "tool",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1184,
+   "size": [
+    0.225,
+    0.17,
+    0.054
+   ],
+   "glb": "models/SG_MultiTool_02.glb",
+   "thumb": "thumbs/SG_MultiTool_02.png",
+   "parts": {
+    "Cutter": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.074,
+      0.063,
+      0.012
+     ],
+     "limit": -150,
+     "rest": -105,
+     "label": "Cutter",
+     "short": "Cutter",
+     "group": "Other"
+    },
+    "Pincer": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.074,
+      0.063,
+      -0.0
+     ],
+     "limit": -140,
+     "rest": -66,
+     "label": "Pincer",
+     "short": "Pincer",
+     "group": "Other"
+    },
+    "Probe": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.074,
+      0.063,
+      -0.012
+     ],
+     "limit": 150,
+     "rest": 104,
+     "label": "Probe",
+     "short": "Probe",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_MultiTool_01"
+   ],
+   "interactions": "models/SG_MultiTool_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Bumpers",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Arms",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Pin caps",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "124": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "124": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_PlasmaCutter_01",
+   "name": "Plasma cutter with tank",
+   "type": "sci-fi/gadget/tool",
+   "tags": [
+    "copper",
+    "cutter",
+    "danger",
+    "device",
+    "equipment",
+    "field",
+    "gadget",
+    "gauge",
+    "gear",
+    "handheld",
+    "iron",
+    "new",
+    "oxygen",
+    "salvage",
+    "sci-fi",
+    "tanks",
+    "tool",
+    "torch",
+    "valve",
+    "verdigris",
+    "welder"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1768,
+   "size": [
+    0.33,
+    0.274,
+    0.231
+   ],
+   "glb": "models/SG_PlasmaCutter_01.glb",
+   "thumb": "thumbs/SG_PlasmaCutter_01.png",
+   "parts": {
+    "Valve": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.075,
+      0.268,
+      -0.015
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Valve",
+     "short": "Valve",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_PlasmaCutter_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Tanks and nozzle",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Base and straps",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Torch grip",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Hose",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Iron",
+     "hex": "#A9B4BC",
+     "swap": {
+      "70": "#A9B4BC",
+      "27": "#B8BBBE",
+      "3": "#1B1B1E",
+      "126": "#4A3322",
+      "15": "#6B3A28"
+     }
+    },
+    {
+     "name": "Verdigris",
+     "hex": "#7FA98A",
+     "swap": {
+      "70": "#7FA98A",
+      "27": "#D4AF37",
+      "3": "#4F7A32",
+      "126": "#9F8459",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Oxygen",
+     "hex": "#2F5F8F",
+     "swap": {
+      "70": "#2F5F8F",
+      "27": "#E6E2D6",
+      "3": "#5C6066",
+      "126": "#1B1B1E",
+      "15": "#2B3A55"
+     }
+    },
+    {
+     "name": "Danger",
+     "hex": "#C0392B",
+     "swap": {
+      "70": "#C0392B",
+      "27": "#A9B4BC",
+      "3": "#1B1B1E",
+      "126": "#4A3322",
+      "15": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_TrackerTags_01",
+   "name": "Tag case",
+   "type": "sci-fi/gadget/tracker",
+   "tags": [
+    "beacons",
+    "blue",
+    "case",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "map",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "screen",
+    "sensor",
+    "tags",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1860,
+   "size": [
+    0.204,
+    0.139,
+    0.16
+   ],
+   "glb": "models/SG_TrackerTags_01.glb",
+   "thumb": "thumbs/SG_TrackerTags_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.039,
+      -0.05
+     ],
+     "limit": -105,
+     "rest": -105,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Tracker_01",
+    "SG_Tracker_02"
+   ],
+   "interactions": "models/SG_TrackerTags_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Lid and deck",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Tray",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Bumpers",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Hinge",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Tag legs",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "40": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "40": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Tracker_01",
+   "name": "Two-handed tracker",
+   "type": "sci-fi/gadget/tracker",
+   "tags": [
+    "blue",
+    "device",
+    "expedition",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "motion",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "radar",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "screen",
+    "sensor",
+    "sweep",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1452,
+   "size": [
+    0.322,
+    0.243,
+    0.095
+   ],
+   "glb": "models/SG_Tracker_01.glb",
+   "thumb": "thumbs/SG_Tracker_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_Tracker_02",
+    "SG_TrackerTags_01"
+   ],
+   "interactions": "models/SG_Tracker_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Grip caps",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Grips",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Antenna",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Buttons and tips",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "124": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "124": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#B8BBBE",
+      "15": "#2B3A55",
+      "2": "#E6E2D6",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Tracker_02",
+   "name": "Pointer tracker",
+   "type": "sci-fi/gadget/tracker",
+   "tags": [
+    "arrow",
+    "blackened",
+    "brass",
+    "compass",
+    "copper",
+    "device",
+    "dome",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "iron",
+    "new",
+    "salvage",
+    "sci-fi",
+    "screen",
+    "sensor",
+    "verdigris"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1520,
+   "size": [
+    0.094,
+    0.117,
+    0.113
+   ],
+   "glb": "models/SG_Tracker_02.glb",
+   "thumb": "thumbs/SG_Tracker_02.png",
+   "parts": {
+    "Arrow": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.046,
+      0.002
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Arrow",
+     "short": "Arrow",
+     "group": "Other"
+    },
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.039,
+      -0.04
+     ],
+     "limit": -90,
+     "rest": -90,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Tracker_01",
+    "SG_TrackerTags_01"
+   ],
+   "interactions": "models/SG_Tracker_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case and lid",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Rings",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Winding and crown",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Dial",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Mirror",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Iron",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "3": "#1B1B1E",
+      "70": "#9A5A3A",
+      "20": "#5C6066",
+      "2": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blackened",
+     "hex": "#4A525A",
+     "swap": {
+      "27": "#4A525A",
+      "3": "#1B1B1E",
+      "70": "#D4AF37",
+      "20": "#4A3322",
+      "2": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "3": "#4A3322",
+      "70": "#D4AF37",
+      "20": "#4F7A32",
+      "2": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Verdigris",
+     "hex": "#7FA98A",
+     "swap": {
+      "27": "#7FA98A",
+      "3": "#4F7A32",
+      "70": "#D4AF37",
+      "20": "#1B1B1E",
+      "2": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Translator_01",
+   "name": "Two-way translator",
+   "type": "sci-fi/gadget/translator",
+   "tags": [
+    "blue-band",
+    "clinic",
+    "communication",
+    "desk",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "horns",
+    "new",
+    "night",
+    "radio",
+    "red-band",
+    "sci-fi",
+    "speaker",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1184,
+   "size": [
+    0.128,
+    0.161,
+    0.097
+   ],
+   "glb": "models/SG_Translator_01.glb",
+   "thumb": "thumbs/SG_Translator_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SG_Translator_02"
+   ],
+   "interactions": "models/SG_Translator_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Horns and rim",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Speaker cover",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Horn lips",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "103": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "103": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "103": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "103": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "103": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Translator_02",
+   "name": "Translator collar",
+   "type": "sci-fi/gadget/translator",
+   "tags": [
+    "band",
+    "blue-band",
+    "clinic",
+    "communication",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "graphite",
+    "green-band",
+    "handheld",
+    "neck",
+    "new",
+    "night",
+    "radio",
+    "red-band",
+    "sci-fi",
+    "speaker",
+    "wearable",
+    "white-and-teal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1184,
+   "size": [
+    0.198,
+    0.057,
+    0.175
+   ],
+   "glb": "models/SG_Translator_02.glb",
+   "thumb": "thumbs/SG_Translator_02.png",
+   "parts": {
+    "HalfRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.017,
+      -0.066
+     ],
+     "limit": 35,
+     "rest": 14,
+     "label": "Right half",
+     "short": "Right half",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_Translator_01"
+   ],
+   "interactions": "models/SG_Translator_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Band",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Pads and speaker",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Hinge",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Back sections",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue band",
+     "hex": "#EDEDE8",
+     "swap": {
+      "68": "#EDEDE8",
+      "89": "#2F6F9F",
+      "2": "#B8BBBE",
+      "103": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#C0392B",
+      "2": "#B06A3B",
+      "103": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green band",
+     "hex": "#EBDDB5",
+     "swap": {
+      "68": "#EBDDB5",
+      "89": "#7FA98A",
+      "2": "#D4AF37",
+      "103": "#4F7A32"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "89": "#7FB3C8",
+      "2": "#4A525A",
+      "103": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "89": "#B5D3CE",
+      "2": "#1B1B1E",
+      "103": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_Lure_01",
+   "name": "Noise lure",
+   "type": "sci-fi/gadget/trap",
+   "tags": [
+    "brass",
+    "clockwork",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "horn",
+    "iron",
+    "lure",
+    "new",
+    "olive",
+    "orange",
+    "prop",
+    "red",
+    "salvage",
+    "sci-fi",
+    "toy",
+    "trap",
+    "windup"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1142,
+   "size": [
+    0.224,
+    0.302,
+    0.227
+   ],
+   "glb": "models/SG_Lure_01.glb",
+   "thumb": "thumbs/SG_Lure_01.png",
+   "parts": {
+    "Horn": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.163,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Horn",
+     "short": "Horn",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_Lure_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Horn and dials",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Drum",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Trim and grille",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Legs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Key and horn lip",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "27": "#D9702A",
+      "40": "#B8BBBE",
+      "130": "#1B1B1E",
+      "2": "#4A525A",
+      "70": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#E0B83A",
+     "swap": {
+      "27": "#E0B83A",
+      "40": "#5E7F5A",
+      "130": "#9F8459",
+      "2": "#C49A5E",
+      "70": "#4A3322"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#EBDDB5",
+     "swap": {
+      "27": "#EBDDB5",
+      "40": "#C0392B",
+      "130": "#4A3322",
+      "2": "#D4AF37",
+      "70": "#6B3A28"
+     }
+    },
+    {
+     "name": "Iron",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "40": "#4A525A",
+      "130": "#1B1B1E",
+      "2": "#B8BBBE",
+      "70": "#9A5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_SnareRing_01",
+   "name": "Snare trap",
+   "type": "sci-fi/gadget/trap",
+   "tags": [
+    "capture",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "iron",
+    "jaws",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "pedal",
+    "petals",
+    "prop",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "snare",
+    "toy",
+    "trap"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1172,
+   "size": [
+    0.591,
+    0.236,
+    0.612
+   ],
+   "glb": "models/SG_SnareRing_01.glb",
+   "thumb": "thumbs/SG_SnareRing_01.png",
+   "parts": {
+    "Petal1": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pivot": [
+      0.19,
+      0.043,
+      -0.0
+     ],
+     "limit": 74,
+     "rest": 0.0,
+     "label": "Petal 1",
+     "short": "Petal 1",
+     "group": "Other"
+    },
+    "Petal2": {
+     "kind": "hinge",
+     "axis": [
+      0.866025,
+      0.0,
+      0.5
+     ],
+     "pivot": [
+      0.095,
+      0.043,
+      -0.1645
+     ],
+     "limit": 74,
+     "rest": 0.0,
+     "label": "Petal 2",
+     "short": "Petal 2",
+     "group": "Other"
+    },
+    "Petal3": {
+     "kind": "hinge",
+     "axis": [
+      0.866025,
+      -0.0,
+      -0.5
+     ],
+     "pivot": [
+      -0.095,
+      0.043,
+      -0.1645
+     ],
+     "limit": 74,
+     "rest": 0.0,
+     "label": "Petal 3",
+     "short": "Petal 3",
+     "group": "Other"
+    },
+    "Petal4": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "pivot": [
+      -0.19,
+      0.043,
+      -0.0
+     ],
+     "limit": 74,
+     "rest": 0.0,
+     "label": "Petal 4",
+     "short": "Petal 4",
+     "group": "Other"
+    },
+    "Petal5": {
+     "kind": "hinge",
+     "axis": [
+      -0.866025,
+      0.0,
+      -0.5
+     ],
+     "pivot": [
+      -0.095,
+      0.043,
+      0.1645
+     ],
+     "limit": 74,
+     "rest": 0.0,
+     "label": "Petal 5",
+     "short": "Petal 5",
+     "group": "Other"
+    },
+    "Petal6": {
+     "kind": "hinge",
+     "axis": [
+      -0.866025,
+      0.0,
+      0.5
+     ],
+     "pivot": [
+      0.095,
+      0.043,
+      0.1645
+     ],
+     "limit": 74,
+     "rest": 0.0,
+     "label": "Petal 6",
+     "short": "Petal 6",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_SnareRing_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Jaws and ring",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Jaw backs",
+     "swatch": 143,
+     "hex": "#9F8459"
+    },
+    {
+     "part": "Teeth and lugs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Pedal and floor",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Treadle",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "56": "#D9702A",
+      "143": "#5C6066",
+      "2": "#B8BBBE",
+      "130": "#4A525A",
+      "22": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "56": "#C49A5E",
+      "143": "#4A3322",
+      "2": "#8B8578",
+      "130": "#9F8459",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "56": "#2B3A55",
+      "143": "#1B1B1E",
+      "2": "#B8BBBE",
+      "130": "#4A525A",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Iron",
+     "hex": "#4A525A",
+     "swap": {
+      "56": "#4A525A",
+      "143": "#1B1B1E",
+      "2": "#9A5A3A",
+      "130": "#5C6066",
+      "22": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_TripBeam_01",
+   "name": "Trip beam posts",
+   "type": "sci-fi/gadget/trap",
+   "tags": [
+    "alarm",
+    "battery",
+    "blue",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "laser",
+    "new",
+    "night",
+    "orange",
+    "prop",
+    "ranger",
+    "sci-fi",
+    "stakes",
+    "toy",
+    "trap",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1152,
+   "size": [
+    1.52,
+    0.6,
+    0.12
+   ],
+   "glb": "models/SG_TripBeam_01.glb",
+   "thumb": "thumbs/SG_TripBeam_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SG_TripBeam_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Heads",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Caps and feet",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Stakes and panels",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Battery",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Collars",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A",
+      "130": "#4A525A",
+      "2": "#B8BBBE",
+      "56": "#9F8459",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F",
+      "130": "#2B3A55",
+      "2": "#E6E2D6",
+      "56": "#B8BBBE",
+      "22": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "124": "#2B3A55",
+      "130": "#1B1B1E",
+      "2": "#4A525A",
+      "56": "#5C6066",
+      "22": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "124": "#F2F2EE",
+      "130": "#5FA5A0",
+      "2": "#B06A3B",
+      "56": "#2F6F9F",
+      "22": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_WristUnit_01",
+   "name": "Wrist computer",
+   "type": "sci-fi/gadget/wrist",
+   "tags": [
+    "blue",
+    "cuff",
+    "device",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "keys",
+    "new",
+    "night",
+    "olive",
+    "orange",
+    "ranger",
+    "sand",
+    "sci-fi",
+    "screen",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 960,
+   "size": [
+    0.094,
+    0.133,
+    0.1
+   ],
+   "glb": "models/SG_WristUnit_01.glb",
+   "thumb": "thumbs/SG_WristUnit_01.png",
+   "parts": {
+    "Screen": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0715,
+      -0.041
+     ],
+     "limit": -68,
+     "rest": -68,
+     "label": "Screen",
+     "short": "Screen",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_WristUnit_02"
+   ],
+   "interactions": "models/SG_WristUnit_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cuff and lid",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Deck",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Cuff ends",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Keys and hinge",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Buttons",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "22": "#D6E04A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "130": "#9F8459",
+      "15": "#1B1B1E",
+      "2": "#C49A5E",
+      "22": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "40": "#C49A5E",
+      "130": "#4A3322",
+      "15": "#9F8459",
+      "2": "#8B8578",
+      "22": "#D9702A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "40": "#2B3A55",
+      "130": "#1B1B1E",
+      "15": "#4A525A",
+      "2": "#B8BBBE",
+      "22": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A",
+      "130": "#4A525A",
+      "15": "#1B1B1E",
+      "2": "#E6E2D6",
+      "22": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SG_WristUnit_02",
+   "name": "Forearm unit",
+   "type": "sci-fi/gadget/wrist",
+   "tags": [
+    "blackened",
+    "bracer",
+    "cells",
+    "device",
+    "dish",
+    "field",
+    "gadget",
+    "gear",
+    "handheld",
+    "iron",
+    "leather",
+    "new",
+    "salvage",
+    "sci-fi",
+    "screen",
+    "tan",
+    "verdigris",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1754,
+   "size": [
+    0.119,
+    0.124,
+    0.24
+   ],
+   "glb": "models/SG_WristUnit_02.glb",
+   "thumb": "thumbs/SG_WristUnit_02.png",
+   "parts": {
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.078,
+      0.094
+     ],
+     "limit": 88,
+     "rest": 88,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SG_WristUnit_01"
+   ],
+   "interactions": "models/SG_WristUnit_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Bracer",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Straps",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cell caps and buckles",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Bands and winding",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Plate and hinge",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Leather",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Iron",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E",
+      "3": "#B8BBBE",
+      "27": "#A9B4BC",
+      "70": "#9A5A3A",
+      "2": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "126": "#C49A5E",
+      "3": "#4A3322",
+      "27": "#B06A3B",
+      "70": "#D4AF37",
+      "2": "#8B8578"
+     }
+    },
+    {
+     "name": "Blackened",
+     "hex": "#4A3322",
+     "swap": {
+      "126": "#4A3322",
+      "3": "#1B1B1E",
+      "27": "#4A525A",
+      "70": "#B8BBBE",
+      "2": "#6B3A28"
+     }
+    },
+    {
+     "name": "Verdigris",
+     "hex": "#9F8459",
+     "swap": {
+      "126": "#9F8459",
+      "3": "#4F7A32",
+      "27": "#7FA98A",
+      "70": "#D4AF37",
+      "2": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
    "id": "SH_BlackBox_01",
    "name": "Black box",
    "type": "sci-fi/ship-part/black-box",

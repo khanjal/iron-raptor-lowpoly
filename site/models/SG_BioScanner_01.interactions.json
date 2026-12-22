@@ -1,0 +1,35 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SG_BioScanner_01",
+ "space": "blender",
+ "parts": {
+  "Probe": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    0.0,
+    0.051
+   ],
+   "limit": -0.035,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Lens": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.056,
+    0.053
+   ],
+   "colour": "cool",
+   "range": 0.3,
+   "intensity": 0.4,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  }
+ }
+}
