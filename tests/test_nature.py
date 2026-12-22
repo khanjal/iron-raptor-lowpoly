@@ -37,9 +37,14 @@ SIZES = {
 }
 
 
-def models():
+def assets(types):
+    """The manifest's entries whose type starts with `types` (a string or a tuple of them)."""
     manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-    return [a for a in manifest["assets"] if a["type"].startswith("nature/") and not a["type"].startswith(GRASS) and a["id"].startswith("NT_")]
+    return [a for a in manifest["assets"] if a["type"].startswith(types)]
+
+
+def models():
+    return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_")]
 
 
 def coloured(path):
@@ -514,16 +519,24 @@ def grass_rules(aid):
     return TUFT_ROOTS, 150, (None, None)
 
 
-def grass_faults(tris, depth, most, footprint, height):
-    """What is wrong with a grass model made of `tris` (glTF axes). A blade that touches nothing is held by the ground: its foot
-    has to be below it."""
-    tris = welded(tris)
-    low, top = min(heights(tris)), max(heights(tris))
+def floating(boxed):
+    """The solids that are not held: a solid is held by the ground when its foot is below it, or by touching a held one."""
+    held = {i for i, a in enumerate(boxed) if min(heights(a.tris)) < 0}
+    todo, free = list(held), set(range(len(boxed))) - held
+    while todo:
+        i = todo.pop()
+        found = {j for j in free if touches(boxed[i], boxed[j])}
+        free -= found
+        todo.extend(found)
+    return sorted(free)
+
+
+def planted_faults(tris, depth, most, footprint):
+    """What is wrong with a plant that goes into the ground (glTF axes, welded): roots, triangles, footprint, solids."""
+    low = min(heights(tris))
     out = [] if abs(low + depth) <= MOUNT else [f"the roots are at {low:.3f}, not {-depth}"]
     if len(tris) > most:
         out.append(f"{len(tris)} triangles")
-    if not height[0] * SHORTEST <= top <= height[1] * TALLEST:
-        out.append(f"h is {top:.3f}, not {height}")
     near = [p for tri in tris for p in tri if p[1] < GROUND]
     for axis, k, want in (("w", 0, footprint[0]), ("d", 2, footprint[1])):
         got = max(p[k] for p in near) - min(p[k] for p in near)
@@ -533,21 +546,25 @@ def grass_faults(tris, depth, most, footprint, height):
     out += [f"solid {i} is open" for i, part in enumerate(parts) if not closed(part)]
     out += [f"solid {i} has a face turned over" for i, part in enumerate(parts) if closed(part) and not one_way(part)]
     out += [f"solid {i} is inside out or flat" for i, part in enumerate(parts) if volume(part) <= 0]
-    boxed = [Solid(part) for part in parts]
-    for i, part in enumerate(parts):
-        if min(heights(part)) >= 0 and not any(touches(boxed[i], other) for j, other in enumerate(boxed) if j != i):
-            out.append(f"solid {i} touches nothing")
+    return out + [f"solid {i} touches nothing that stands in the ground" for i in floating([Solid(part) for part in parts])]
+
+
+def grass_faults(tris, depth, most, footprint, height):
+    """What is wrong with a grass model made of `tris` (glTF axes)."""
+    tris = welded(tris)
+    top = max(heights(tris))
+    out = planted_faults(tris, depth, most, footprint)
+    if not height[0] * SHORTEST <= top <= height[1] * TALLEST:
+        out.append(f"h is {top:.3f}, not {height}")
     return out
 
 
 class GrassModels(unittest.TestCase):
     def test_every_grass_is_there(self):
-        manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(a["type"].startswith(GRASS) for a in manifest["assets"]), 87)
+        self.assertEqual(len(assets(GRASS)), 87)
 
     def test_grass_is_sound(self):
-        manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-        for a in (a for a in manifest["assets"] if a["type"].startswith(GRASS)):
+        for a in assets(GRASS):
             with self.subTest(a["id"]):
                 low, high = GRASS_HEIGHTS[a["type"].removeprefix(GRASS)]
                 if "Strip" in a["id"]:
@@ -566,6 +583,108 @@ class GrassModels(unittest.TestCase):
         self.assertTrue(any("roots" in f for f in grass_faults(blade, 0.08, *rules[1:])))
         self.assertTrue(any("triangles" in f for f in grass_faults(blade, 0.05, 6, *rules[2:])))
         self.assertTrue(any("at the ground" in f for f in grass_faults(blade, 0.05, 150, (0.5, None), rules[3])))
+
+
+# ---- weeds and wildflowers (groups 6 and 7 of the same brief): single plants, clumps and patches, rooted like the grass
+WEEDS, FLOWERS = "nature/weeds/", "nature/flowers/"
+PLANTED = (GRASS, WEEDS, FLOWERS)
+PLANT_ROOTS = 0.05
+# (width over x and y, height above the ground); None where the brief gives none
+WEED_SIZES = {
+    "Dandelion_01": (0.2, 0.215), "Dandelion_02": (0.2, 0.215), "Dandelion_03": (0.2, 0.215), "Dandelion_04": (0.2, None),
+    "Thistle_01": (None, 1.0), "Thistle_02": (None, 0.6), "Thistle_03": (None, 0.12), "Dock_01": (None, 0.9),
+    "Dock_02": (None, 0.3), "Plantain_01": (0.2, None), "Plantain_02": (0.2, None), "Nettle_01": (None, 0.8),
+    "Nettle_02": (None, 0.45), "Burdock_01": (None, 1.2), "Burdock_02": (None, 0.35), "Ragweed_01": (None, 0.8),
+    "Ragweed_02": (None, 0.4), "Chickweed_01": (0.3, 0.06), "Chickweed_02": (0.5, 0.06), "Bindweed_01": (None, 1.1),
+    "Bindweed_02": (0.6, None), "Crabgrass_01": (0.4, None), "Crabgrass_02": (0.6, None),
+}
+CRACKS = ("CrackWeeds_01", "CrackWeeds_02", "CrackWeeds_03")
+CRACK_LONG = (0.5, 1.0)
+PLANT_MOST = 150                      # triangles, unless named below
+WEED_MOST = {220: ("Dandelion_04",), 250: ("Thistle_02",),
+             300: ("Dock_01", "Nettle_01", "Burdock_01", "Ragweed_01", "Crabgrass_01"), 400: ("Dandelion_01", "Dandelion_02"),
+             450: ("Dandelion_03", "Thistle_01", "Bindweed_01", "Bindweed_02", "Crabgrass_02"),
+             600: ("Nettle_02", "Chickweed_01", "Chickweed_02", *CRACKS)}
+
+
+def size_of(tris):
+    """(width over x and y, height above the ground) as the brief counts them; the glTF has y up."""
+    points = [p for tri in tris for p in tri]
+    return max(max(p[k] for p in points) - min(p[k] for p in points) for k in (0, 2)), max(heights(tris))
+
+
+def plant_faults(tris, depth, most, footprint, size):
+    """What is wrong with a weed or a flower made of `tris`."""
+    tris = welded(tris)
+    out = planted_faults(tris, depth, most, footprint)
+    for axis, got, want in zip("wh", size_of(tris), size):
+        if want and abs(got - want) > SHARE * want:
+            out.append(f"{axis} is {got:.3f}, not {want}")
+    return out
+
+
+def weed_rules(name):
+    most = next((most for most, names in WEED_MOST.items() if name in names), PLANT_MOST)
+    return PLANT_ROOTS, most, (None, None), WEED_SIZES.get(name, (None, None))
+
+
+class PlantCase(unittest.TestCase):
+    def assert_sound(self, a, rules):
+        tris, colours = coloured(ROOT / "site" / a["glb"])
+        self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
+        self.assertEqual(plant_faults(tris, *rules), [])
+        self.assertEqual(slivers(welded(tris)), [])
+
+
+class WeedModels(PlantCase):
+    def test_every_weed_is_there(self):
+        self.assertEqual(sorted(a["id"][3:] for a in assets(WEEDS)), sorted((*WEED_SIZES, *CRACKS)))
+
+    def test_weeds_are_sound(self):
+        for a in assets(WEEDS):
+            with self.subTest(a["id"]):
+                name = a["id"][3:]
+                self.assert_sound(a, weed_rules(name))
+                if name in CRACKS:
+                    long = size_of(coloured(ROOT / "site" / a["glb"])[0])[0]
+                    self.assertTrue(CRACK_LONG[0] <= long <= CRACK_LONG[1], long)
+
+    def test_the_plant_check_fails(self):
+        stem = box((-0.01, -0.05, -0.01), (0.01, 0.3, 0.01))
+        rules = (0.05, 150, (None, None), (None, 0.3))
+        self.assertEqual(plant_faults(stem, *rules), [])
+        pair = box((0.1, 0.1, 0.0), (0.14, 0.14, 0.04)) + box((0.12, 0.12, 0.02), (0.16, 0.16, 0.06))     # touch only each other
+        self.assertTrue(any("stands in the ground" in f for f in plant_faults(stem + pair, *rules)))
+        self.assertTrue(any("h is" in f for f in plant_faults(stem, 0.05, 150, (None, None), (None, 0.5))))
+        self.assertTrue(any("w is" in f for f in plant_faults(stem, 0.05, 150, (None, None), (0.2, None))))
+
+
+# height of a kind's three forms; (roots, most triangles, size across) of the mixed patches
+FLOWER_HEIGHTS = {"daisy": 0.3, "poppy": 0.45, "clover": 0.12, "cornflower": 0.55, "buttercup": 0.35, "lupin": 0.8,
+                  "goldenrod": 0.9, "yarrow": 0.5}
+FLOWER_PATCHES = {"01": (0.08, 800, 0.5), "02": (0.08, 1000, 1.0), "03": (0.12, 1600, 2.0), "04": (0.08, 1000, 1.0)}
+CLUMP = "03"
+
+
+def flower_rules(a):
+    kind, number = a["type"].removeprefix(FLOWERS), a["id"][-2:]
+    if kind == "patch":
+        depth, most, across = FLOWER_PATCHES[number]
+        return depth, most, (across, across), (None, None)
+    clump, single = (800, 350) if kind == "goldenrod" else (600, 220)
+    return PLANT_ROOTS, clump if number == CLUMP else single, (None, None), (None, FLOWER_HEIGHTS[kind])
+
+
+class FlowerModels(PlantCase):
+    def test_every_flower_is_there(self):
+        ids = [f"NT_{kind.title()}_{n:02d}" for kind in FLOWER_HEIGHTS for n in (1, 2, 3)]
+        ids += [f"NT_FlowerPatch_{n}" for n in FLOWER_PATCHES]
+        self.assertEqual(sorted(a["id"] for a in assets(FLOWERS)), sorted(ids))
+
+    def test_flowers_are_sound(self):
+        for a in assets(FLOWERS):
+            with self.subTest(a["id"]):
+                self.assert_sound(a, flower_rules(a))
 
 
 if __name__ == "__main__":

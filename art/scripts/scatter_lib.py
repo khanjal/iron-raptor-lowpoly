@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nature_lib as nat
+import bmesh
 from mathutils import Vector
 
 GOLDEN = pi * (3 - sqrt(5))
@@ -230,15 +231,44 @@ def _zipped(shell, inner, outer, colour):
     shell.face((inner[i][1], inner[-1][1], outer[j][1]), colour)
 
 
-def leaf(points, outline, width, colours, mids=(0.5,), fold=0.3, ribs=()):
-    """A leaf along the midrib `points` (two or more, the first where it joins): one thin closed solid whose midrib stands up as a fold.
+class ThinShell(nat.Shell):
+    """A thin, notched solid. `recalc_face_normals` can turn one of these inside out, so the sign of its volume settles which way
+    its faces look."""
+
+    def commit(self, p, top=None, up=nat.TOP_NZ):
+        bm = bmesh.new()
+        verts = [bm.verts.new(v) for v in self.verts]
+        made = [(bm.faces.new([verts[i] for i in loop]), colour) for loop, colour in self.faces]
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        if bm.calc_volume(signed=True) < 0:
+            bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+        bm.normal_update()
+        by_colour = {}
+        for face, colour in made:
+            if top and face.normal.z > up:
+                colour = top
+            target = p._bm(colour)
+            shared = by_colour.setdefault(colour, {})
+            for vert in face.verts:
+                if vert not in shared:
+                    shared[vert] = target.verts.new(vert.co)
+            target.faces.new([shared[vert] for vert in face.verts])
+        bm.free()
+
+
+def leaf(points, outline, width, colours, mids=(0.5,), fold=0.3, ribs=(), lobes=None, keel=True):
+    """A leaf along the midrib `points` (two or more, the first where it joins): one thin closed solid whose midrib stands up as a fold
+    and swells a little below, so that the upper and lower side never cross however the leaf bends.
     `outline` is one side of the leaf, (share along the midrib, half width as a share of `width` / 2, lift as a share of `width` / 2)
     from foot to tip, mirrored to the other side; a share may step back (a tooth that points to the foot) or be below 0 (a lobe
     behind the stalk). `mids` are the shares where the midrib has a vertex. `colours` is (left half, right half, underside, ribs).
-    `ribs` are (from, to) shares of the way from midrib to edge that take the ribs' colour. 4 a + 2 b triangles for a outline points
-    and b midrib points, more with ribs."""
+    `ribs` are (from, to) shares of the way from midrib to edge that take the ribs' colour. 4 a + 4 b triangles for a outline points
+    and b midrib points, more with ribs.
+    With `lobes` (a colour) every other outline point from the first is a lobe's tip: it takes a face of that colour of its own,
+    so that pointed lobes can have pale ends.
+    `keel=False` leaves the underside flat (4 a + 2 b triangles), for a small straight leaf."""
     line = Line([Vector(pt) for pt in points])
-    shell = nat.Shell()
+    shell = ThinShell()
     half = width / 2
 
     def spot(share, out, lift, sign):
@@ -250,36 +280,57 @@ def leaf(points, outline, width, colours, mids=(0.5,), fold=0.3, ribs=()):
 
     def raised(share):
         return fold * half * (1 - 0.6 * share)
-    foot_vert = shell.vert(points[0])
-    tip_vert = shell.vert(points[-1])
+    ends = (shell.vert(points[0]), shell.vert(points[-1]))
 
     def chain(entries):
-        return [(0.0, foot_vert)] + entries + [(1.0, tip_vert)]
-    mid = chain([(s, shell.vert(spot(s, 0.0, raised(s), 1))) for s in mids])
-    edges = []
+        return [(0.0, ends[0])] + entries + [(1.0, ends[1])]
+
+    def midline(height):
+        return chain([(s, shell.vert(spot(s, 0.0, raised(s) * height, 1))) for s in mids])
+    def striped(inner, lane, sign, paints):
+        """The surface from `inner` out across one rib; returns the rib's outer chain."""
+        a, b = [chain([(s, shell.vert(spot(s, f * _outline_width(outline, s), raised(s) * (1 - f), sign))) for s in mids])
+                for f in lane]
+        _zipped(shell, inner, a, paints[0])
+        _zipped(shell, a, b, paints[1])
+        return b
+    mid = midline(1.0)
+    middle = sum(mids) / len(mids)
+    sag = min([0.0] + [e[2] for e in outline if len(e) > 2]) * half       # under the deepest wave of the edge
+    below = chain([(middle, shell.vert(spot(middle, 0.0, sag - (1.4 if ribs or sag else 0.5) * raised(middle), 1)))]) if keel else None
+    sides = []
     for sign, colour in ((-1, colours[0]), (1, colours[1])):
         edge = chain([(e[0], shell.vert(spot(e[0], e[1], e[2] * half if len(e) > 2 else 0.0, sign))) for e in outline])
-        edges.append(edge)
+        if below:
+            _zipped(shell, below, edge, colours[2])
         inner = mid
-        for low, high in ribs:
-            a, b = [chain([(s, shell.vert(spot(s, f * _outline_width(outline, s), raised(s) * (1 - f), sign))) for s in mids])
-                    for f in (low, high)]
-            _zipped(shell, inner, a, colour)
-            _zipped(shell, a, b, colours[3])
-            inner = b
-        _zipped(shell, inner, edge, colour)
-    left, right = edges
-    if min(e[0] for e in outline) < 0:                  # lobes behind the stalk: a fan from the foot leaves the notch open
-        for k in range(1, len(left) - 1):
-            shell.face((foot_vert, left[k][1], left[k + 1][1]), colours[2])
-            shell.face((foot_vert, right[k + 1][1], right[k][1]), colours[2])
-        return shell
-    shell.face((foot_vert, left[1][1], right[1][1]), colours[2])
-    for k in range(1, len(left) - 2):
-        shell.face((left[k][1], left[k + 1][1], right[k + 1][1]), colours[2])
-        shell.face((left[k][1], right[k + 1][1], right[k][1]), colours[2])
-    shell.face((left[-2][1], tip_vert, right[-2][1]), colours[2])
+        for lane in ribs:
+            inner = striped(inner, lane, sign, (colour, colours[3]))
+        _zipped(shell, inner, _capped(shell, edge, lobes) if lobes else edge, colour)
+        sides.append(edge)
+    if not below:
+        _underside(shell, sides[0], sides[1], colours[2])
     return shell
+
+
+def _underside(shell, left, right, colour):
+    """Close a leaf flat from below, between its two edges (chains of (share, vertex) from foot to tip)."""
+    shell.face((left[0][1], left[1][1], right[1][1]), colour)
+    for k in range(1, len(left) - 2):
+        shell.face((left[k][1], left[k + 1][1], right[k + 1][1]), colour)
+        shell.face((left[k][1], right[k + 1][1], right[k][1]), colour)
+    shell.face((left[-2][1], left[-1][1], right[-2][1]), colour)
+
+
+def _capped(shell, edge, colour):
+    """Give every lobe tip of an edge (every other point from the first) its own face; the edge that is left runs past the tips."""
+    kept = [edge[0]]
+    for k in range(1, len(edge) - 1):
+        if k % 2:
+            shell.face((edge[k - 1][1], edge[k][1], edge[k + 1][1]), colour)
+        else:
+            kept.append(edge[k])
+    return kept + [edge[-1]]
 
 
 def _outline_width(outline, share):
@@ -368,19 +419,71 @@ def spiky(centre, radius, spike, colours, tip=None, long=1.0, axis=(0, 0, 1), tu
 
 
 def trumpet(base, axis, long, radius, colour, throat, sides=5):
-    """A flaring flower from `base` along `axis`: a narrow tube, a wide rim and a throat sunk into its mouth. 4 x `sides` triangles."""
+    """A flaring flower from `base` along `axis`: a narrow tube, a wide open mouth and a throat sunk deep into it. 4 x `sides`
+    triangles."""
     axis, side, over = _frame(axis)
     base = Vector(base)
     shell = nat.Shell()
 
-    def ring(at, r, scallop):
-        return [shell.vert(base + axis * long * (at + scallop * (k % 2)) +
-                           (side * cos(2 * pi * k / sides) + over * sin(2 * pi * k / sides)) * r) for k in range(sides)]
-    neck, rim = ring(0.45, radius * 0.34, 0.0), ring(1.0, radius, 0.0)
-    start, inside = shell.vert(base), shell.vert(base + axis * long * 0.66)
+    def ring(at, r):
+        return [shell.vert(base + axis * long * at + (side * cos(2 * pi * k / sides) + over * sin(2 * pi * k / sides)) * r)
+                for k in range(sides)]
+    neck, rim = ring(0.55, radius * 0.24), ring(1.0, radius)
+    start, inside = shell.vert(base), shell.vert(base + axis * long * 0.62)
     for k in range(sides):
         j = (k + 1) % sides
         shell.face((start, neck[j], neck[k]), colour)
         shell.face((neck[k], neck[j], rim[j], rim[k]), colour)
         shell.face((rim[k], rim[j], inside), throat)
+    return shell
+
+
+def ray_head(centre, axis, radius, rays, top, under, high, low, notch=0.8, turn=0.0):
+    """A ring of `rays` short rays with notched ends, domed: a face up to a point `high` x radius above and down to one `low` x
+    radius below. 6 x `rays` triangles."""
+    axis, side, over = _frame(axis)
+    centre = Vector(centre)
+    shell = nat.Shell()
+    rim = []
+    for k in range(rays):
+        for offset, far, lift in ((-0.34, 1.0, -0.1), (0.0, notch, 0.05), (0.34, 0.96, -0.1)):
+            angle = turn + (k + offset) * 2 * pi / rays
+            rim.append(shell.vert(centre + (side * cos(angle) + over * sin(angle)) * radius * far + axis * radius * lift))
+    up, down = shell.vert(centre + axis * radius * high), shell.vert(centre - axis * radius * low)
+    for k, here in enumerate(rim):
+        there = rim[(k + 1) % len(rim)]
+        shell.face((here, there, up), top)
+        shell.face((there, here, down), under)
+    return shell
+
+
+def puff(centre, radius, colours, gone=None, core=None, sides=8):
+    """A low globe of 6 x `sides` triangles in two colours of facet. Towards `gone` (a direction) it is blown away: there it is
+    pulled in to half its size and takes the colour `core`."""
+    centre = Vector(centre)
+    away = Vector(gone).normalized() if gone else None
+    shell = nat.Shell()
+    bare = []
+
+    def vert(way):
+        blown = away is not None and way.dot(away) > 0.25
+        bare.append(blown)
+        return shell.vert(centre + way * radius * (0.45 if blown else 1.0))
+    rows = []
+    for n, z in enumerate((-0.68, 0.0, 0.68)):
+        flat = sqrt(1 - z * z)
+        rows.append([vert(Vector((cos((k + n / 2) * 2 * pi / sides) * flat, sin((k + n / 2) * 2 * pi / sides) * flat, z)))
+                     for k in range(sides)])
+    bottom, top = vert(-UP), vert(UP)
+
+    def face(corners, n):
+        colour = core if sum(bare[i] for i in corners) > 1 else colours[n % len(colours)]
+        shell.face(corners, colour)
+    for k in range(sides):
+        j = (k + 1) % sides
+        face((rows[0][j], rows[0][k], bottom), k)
+        face((rows[2][k], rows[2][j], top), k + 1)
+        for n, (a, b) in enumerate(zip(rows, rows[1:])):
+            face((a[k], a[j], b[k]), k + n)
+            face((a[j], b[j], b[k]), k + n + 1)
     return shell

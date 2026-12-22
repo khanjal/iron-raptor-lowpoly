@@ -27432,6 +27432,3918 @@
    ]
   },
   {
+   "id": "NT_Buttercup_01",
+   "name": "Buttercup, single",
+   "type": "nature/flowers/buttercup",
+   "tags": [
+    "autumn",
+    "buttercup",
+    "cream",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 210,
+   "size": [
+    0.19,
+    0.41,
+    0.273
+   ],
+   "glb": "models/NT_Buttercup_01.glb",
+   "thumb": "thumbs/NT_Buttercup_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Buttercup_02",
+    "NT_Buttercup_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "42": "#E9DCC0",
+      "34": "#D9A441",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "42": "#F0EFE8",
+      "34": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Buttercup_02",
+   "name": "Buttercup, second single",
+   "type": "nature/flowers/buttercup",
+   "tags": [
+    "autumn",
+    "buttercup",
+    "cream",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.266,
+    0.38,
+    0.269
+   ],
+   "glb": "models/NT_Buttercup_02.glb",
+   "thumb": "thumbs/NT_Buttercup_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Buttercup_01",
+    "NT_Buttercup_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "42": "#E9DCC0",
+      "34": "#D9A441",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "42": "#F0EFE8",
+      "34": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Buttercup_03",
+   "name": "Buttercup, clump",
+   "type": "nature/flowers/buttercup",
+   "tags": [
+    "autumn",
+    "buttercup",
+    "clump",
+    "cream",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 592,
+   "size": [
+    0.289,
+    0.41,
+    0.332
+   ],
+   "glb": "models/NT_Buttercup_03.glb",
+   "thumb": "thumbs/NT_Buttercup_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Buttercup_01",
+    "NT_Buttercup_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "42": "#E9DCC0",
+      "34": "#D9A441",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "42": "#F0EFE8",
+      "34": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Clover_01",
+   "name": "Clover, single",
+   "type": "nature/flowers/clover",
+   "tags": [
+    "autumn",
+    "clover",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "red",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 218,
+   "size": [
+    0.161,
+    0.17,
+    0.134
+   ],
+   "glb": "models/NT_Clover_01.glb",
+   "thumb": "thumbs/NT_Clover_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Clover_02",
+    "NT_Clover_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "16": "#C8243A",
+      "104": "#F0EFE8",
+      "8": "#5E8C4A",
+      "49": "#8DB752",
+      "50": "#4F7A32"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "16": "#F0EFE8",
+      "104": "#E9DCC0",
+      "8": "#5E8C4A",
+      "49": "#8DB752",
+      "50": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Clover_02",
+   "name": "Clover, second single",
+   "type": "nature/flowers/clover",
+   "tags": [
+    "autumn",
+    "clover",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "red",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.116,
+    0.175,
+    0.155
+   ],
+   "glb": "models/NT_Clover_02.glb",
+   "thumb": "thumbs/NT_Clover_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Clover_01",
+    "NT_Clover_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "16": "#C8243A",
+      "104": "#F0EFE8",
+      "8": "#5E8C4A",
+      "49": "#8DB752",
+      "50": "#4F7A32"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "16": "#F0EFE8",
+      "104": "#E9DCC0",
+      "8": "#5E8C4A",
+      "49": "#8DB752",
+      "50": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Clover_03",
+   "name": "Clover, clump",
+   "type": "nature/flowers/clover",
+   "tags": [
+    "autumn",
+    "clover",
+    "clump",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "red",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 578,
+   "size": [
+    0.215,
+    0.17,
+    0.204
+   ],
+   "glb": "models/NT_Clover_03.glb",
+   "thumb": "thumbs/NT_Clover_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Clover_01",
+    "NT_Clover_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#EFB3AC",
+     "swap": {
+      "16": "#EFB3AC",
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "16": "#C8243A",
+      "104": "#F0EFE8",
+      "8": "#5E8C4A",
+      "49": "#8DB752",
+      "50": "#4F7A32"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "16": "#F0EFE8",
+      "104": "#E9DCC0",
+      "8": "#5E8C4A",
+      "49": "#8DB752",
+      "50": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cornflower_01",
+   "name": "Cornflower, single",
+   "type": "nature/flowers/cornflower",
+   "tags": [
+    "autumn",
+    "blue",
+    "cornflower",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "violet",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    0.342,
+    0.6,
+    0.276
+   ],
+   "glb": "models/NT_Cornflower_01.glb",
+   "thumb": "thumbs/NT_Cornflower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cornflower_02",
+    "NT_Cornflower_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Grey leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pale leaves",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#4A90E2",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#B5C24A",
+      "56": "#6E9A3E",
+      "87": "#A8C86A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#C49A5E",
+      "56": "#7A4A2E",
+      "87": "#D9B957"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#8B8578",
+      "56": "#8B8578",
+      "87": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#9EA3A6",
+      "56": "#A9B5A4",
+      "87": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "127": "#6E4FA0",
+      "81": "#5A2E6B",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "127": "#EFB3AC",
+      "81": "#C8243A",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "127": "#F0EFE8",
+      "81": "#E9DCC0",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cornflower_02",
+   "name": "Cornflower, second single",
+   "type": "nature/flowers/cornflower",
+   "tags": [
+    "autumn",
+    "blue",
+    "cornflower",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "violet",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 214,
+   "size": [
+    0.179,
+    0.58,
+    0.18
+   ],
+   "glb": "models/NT_Cornflower_02.glb",
+   "thumb": "thumbs/NT_Cornflower_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cornflower_01",
+    "NT_Cornflower_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Grey leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pale leaves",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#4A90E2",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#B5C24A",
+      "56": "#6E9A3E",
+      "87": "#A8C86A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#C49A5E",
+      "56": "#7A4A2E",
+      "87": "#D9B957"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#8B8578",
+      "56": "#8B8578",
+      "87": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#9EA3A6",
+      "56": "#A9B5A4",
+      "87": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "127": "#6E4FA0",
+      "81": "#5A2E6B",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "127": "#EFB3AC",
+      "81": "#C8243A",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "127": "#F0EFE8",
+      "81": "#E9DCC0",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cornflower_03",
+   "name": "Cornflower, clump",
+   "type": "nature/flowers/cornflower",
+   "tags": [
+    "autumn",
+    "blue",
+    "clump",
+    "cornflower",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "violet",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 590,
+   "size": [
+    0.437,
+    0.6,
+    0.354
+   ],
+   "glb": "models/NT_Cornflower_03.glb",
+   "thumb": "thumbs/NT_Cornflower_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cornflower_01",
+    "NT_Cornflower_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Grey leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pale leaves",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#4A90E2",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#B5C24A",
+      "56": "#6E9A3E",
+      "87": "#A8C86A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#C49A5E",
+      "56": "#7A4A2E",
+      "87": "#D9B957"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#8B8578",
+      "56": "#8B8578",
+      "87": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#4A90E2",
+     "swap": {
+      "127": "#4A90E2",
+      "81": "#6E4FA0",
+      "48": "#9EA3A6",
+      "56": "#A9B5A4",
+      "87": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "127": "#6E4FA0",
+      "81": "#5A2E6B",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "127": "#EFB3AC",
+      "81": "#C8243A",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "127": "#F0EFE8",
+      "81": "#E9DCC0",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A",
+      "87": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Daisy_01",
+   "name": "Daisy, single",
+   "type": "nature/flowers/daisy",
+   "tags": [
+    "autumn",
+    "daisy",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 212,
+   "size": [
+    0.195,
+    0.35,
+    0.203
+   ],
+   "glb": "models/NT_Daisy_01.glb",
+   "thumb": "thumbs/NT_Daisy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Daisy_02",
+    "NT_Daisy_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC",
+      "42": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "104": "#E0B83A",
+      "42": "#9A5A3A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Daisy_02",
+   "name": "Daisy, second single",
+   "type": "nature/flowers/daisy",
+   "tags": [
+    "autumn",
+    "daisy",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.16,
+    0.325,
+    0.162
+   ],
+   "glb": "models/NT_Daisy_02.glb",
+   "thumb": "thumbs/NT_Daisy_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Daisy_01",
+    "NT_Daisy_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC",
+      "42": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "104": "#E0B83A",
+      "42": "#9A5A3A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Daisy_03",
+   "name": "Daisy, clump",
+   "type": "nature/flowers/daisy",
+   "tags": [
+    "autumn",
+    "clump",
+    "daisy",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 574,
+   "size": [
+    0.284,
+    0.35,
+    0.25
+   ],
+   "glb": "models/NT_Daisy_03.glb",
+   "thumb": "thumbs/NT_Daisy_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Daisy_01",
+    "NT_Daisy_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC",
+      "42": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "104": "#E0B83A",
+      "42": "#9A5A3A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Goldenrod_01",
+   "name": "Goldenrod, single",
+   "type": "nature/flowers/goldenrod",
+   "tags": [
+    "autumn",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "goldenrod",
+    "meadow",
+    "outdoor",
+    "pale",
+    "plume",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 328,
+   "size": [
+    0.282,
+    0.97,
+    0.299
+   ],
+   "glb": "models/NT_Goldenrod_01.glb",
+   "thumb": "thumbs/NT_Goldenrod_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Goldenrod_02",
+    "NT_Goldenrod_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#E9DCC0",
+     "swap": {
+      "42": "#E9DCC0",
+      "34": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Goldenrod_02",
+   "name": "Goldenrod, second single",
+   "type": "nature/flowers/goldenrod",
+   "tags": [
+    "autumn",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "goldenrod",
+    "meadow",
+    "outdoor",
+    "pale",
+    "plume",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    0.278,
+    0.9,
+    0.287
+   ],
+   "glb": "models/NT_Goldenrod_02.glb",
+   "thumb": "thumbs/NT_Goldenrod_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Goldenrod_01",
+    "NT_Goldenrod_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#E9DCC0",
+     "swap": {
+      "42": "#E9DCC0",
+      "34": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Goldenrod_03",
+   "name": "Goldenrod, clump",
+   "type": "nature/flowers/goldenrod",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "goldenrod",
+    "meadow",
+    "outdoor",
+    "pale",
+    "plume",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "wildflower",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 784,
+   "size": [
+    0.415,
+    0.97,
+    0.434
+   ],
+   "glb": "models/NT_Goldenrod_03.glb",
+   "thumb": "thumbs/NT_Goldenrod_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Goldenrod_01",
+    "NT_Goldenrod_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#E9DCC0",
+     "swap": {
+      "42": "#E9DCC0",
+      "34": "#E0B83A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Lupin_01",
+   "name": "Lupin, single",
+   "type": "nature/flowers/lupin",
+   "tags": [
+    "autumn",
+    "blue",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "lupin",
+    "meadow",
+    "outdoor",
+    "pink",
+    "purple",
+    "roadside",
+    "single",
+    "spire",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.267,
+    0.87,
+    0.439
+   ],
+   "glb": "models/NT_Lupin_01.glb",
+   "thumb": "thumbs/NT_Lupin_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Lupin_02",
+    "NT_Lupin_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A90E2",
+     "swap": {
+      "81": "#4A90E2",
+      "121": "#6E4FA0",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "81": "#EFB3AC",
+      "121": "#C8243A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "81": "#F0EFE8",
+      "121": "#E9DCC0",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Lupin_02",
+   "name": "Lupin, second single",
+   "type": "nature/flowers/lupin",
+   "tags": [
+    "autumn",
+    "blue",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "lupin",
+    "meadow",
+    "outdoor",
+    "pink",
+    "purple",
+    "roadside",
+    "single",
+    "spire",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.426,
+    0.79,
+    0.427
+   ],
+   "glb": "models/NT_Lupin_02.glb",
+   "thumb": "thumbs/NT_Lupin_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Lupin_01",
+    "NT_Lupin_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A90E2",
+     "swap": {
+      "81": "#4A90E2",
+      "121": "#6E4FA0",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "81": "#EFB3AC",
+      "121": "#C8243A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "81": "#F0EFE8",
+      "121": "#E9DCC0",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Lupin_03",
+   "name": "Lupin, clump",
+   "type": "nature/flowers/lupin",
+   "tags": [
+    "autumn",
+    "blue",
+    "clump",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "lupin",
+    "meadow",
+    "outdoor",
+    "pink",
+    "purple",
+    "roadside",
+    "spire",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 592,
+   "size": [
+    0.623,
+    0.87,
+    0.514
+   ],
+   "glb": "models/NT_Lupin_03.glb",
+   "thumb": "thumbs/NT_Lupin_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Lupin_01",
+    "NT_Lupin_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "121": "#5A2E6B",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A90E2",
+     "swap": {
+      "81": "#4A90E2",
+      "121": "#6E4FA0",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "81": "#EFB3AC",
+      "121": "#C8243A",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "81": "#F0EFE8",
+      "121": "#E9DCC0",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlowerPatch_01",
+   "name": "Wildflower patch, 0.5 m, summer mix",
+   "type": "nature/flowers/patch",
+   "tags": [
+    "autumn",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "grass",
+    "meadow",
+    "mixed",
+    "outdoor",
+    "patch",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 774,
+   "size": [
+    0.76,
+    0.602,
+    0.658
+   ],
+   "glb": "models/NT_FlowerPatch_01.glb",
+   "thumb": "thumbs/NT_FlowerPatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlowerPatch_02",
+    "NT_FlowerPatch_03",
+    "NT_FlowerPatch_04"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "White petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlowerPatch_02",
+   "name": "Wildflower patch, 1 m, summer mix",
+   "type": "nature/flowers/patch",
+   "tags": [
+    "autumn",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "grass",
+    "meadow",
+    "mixed",
+    "outdoor",
+    "patch",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 990,
+   "size": [
+    1.043,
+    0.597,
+    1.131
+   ],
+   "glb": "models/NT_FlowerPatch_02.glb",
+   "thumb": "thumbs/NT_FlowerPatch_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlowerPatch_01",
+    "NT_FlowerPatch_03",
+    "NT_FlowerPatch_04"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "White petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlowerPatch_03",
+   "name": "Wildflower patch, 2 m, summer mix",
+   "type": "nature/flowers/patch",
+   "tags": [
+    "autumn",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "grass",
+    "meadow",
+    "mixed",
+    "outdoor",
+    "patch",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1584,
+   "size": [
+    2.028,
+    0.648,
+    2.214
+   ],
+   "glb": "models/NT_FlowerPatch_03.glb",
+   "thumb": "thumbs/NT_FlowerPatch_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlowerPatch_01",
+    "NT_FlowerPatch_02",
+    "NT_FlowerPatch_04"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "White petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlowerPatch_04",
+   "name": "Wildflower patch, 1 m, gold",
+   "type": "nature/flowers/patch",
+   "tags": [
+    "autumn",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "grass",
+    "meadow",
+    "mixed",
+    "outdoor",
+    "patch",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    1.082,
+    0.772,
+    1.159
+   ],
+   "glb": "models/NT_FlowerPatch_04.glb",
+   "thumb": "thumbs/NT_FlowerPatch_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlowerPatch_01",
+    "NT_FlowerPatch_02",
+    "NT_FlowerPatch_03"
+   ],
+   "paintable": [
+    {
+     "part": "White petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Yellow petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "42": "#E0B83A",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Poppy_01",
+   "name": "Poppy, single",
+   "type": "nature/flowers/poppy",
+   "tags": [
+    "autumn",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "orange",
+    "outdoor",
+    "pink",
+    "poppy",
+    "red",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.264,
+    0.51,
+    0.174
+   ],
+   "glb": "models/NT_Poppy_01.glb",
+   "thumb": "thumbs/NT_Poppy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Poppy_02",
+    "NT_Poppy_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "102": "#E8922A",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "102": "#EFB3AC",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "102": "#F0EFE8",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Poppy_02",
+   "name": "Poppy, second single",
+   "type": "nature/flowers/poppy",
+   "tags": [
+    "autumn",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "orange",
+    "outdoor",
+    "pink",
+    "poppy",
+    "red",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.24,
+    0.47,
+    0.249
+   ],
+   "glb": "models/NT_Poppy_02.glb",
+   "thumb": "thumbs/NT_Poppy_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Poppy_01",
+    "NT_Poppy_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "102": "#E8922A",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "102": "#EFB3AC",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "102": "#F0EFE8",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Poppy_03",
+   "name": "Poppy, clump",
+   "type": "nature/flowers/poppy",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "flower",
+    "frost",
+    "garden",
+    "meadow",
+    "orange",
+    "outdoor",
+    "pink",
+    "poppy",
+    "red",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 596,
+   "size": [
+    0.42,
+    0.51,
+    0.399
+   ],
+   "glb": "models/NT_Poppy_03.glb",
+   "thumb": "thumbs/NT_Poppy_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Poppy_01",
+    "NT_Poppy_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C0392B",
+     "swap": {
+      "102": "#C0392B",
+      "7": "#1B1B1E",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "102": "#E8922A",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "102": "#EFB3AC",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "102": "#F0EFE8",
+      "7": "#1B1B1E",
+      "8": "#5E8C4A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Yarrow_01",
+   "name": "Yarrow, single",
+   "type": "nature/flowers/yarrow",
+   "tags": [
+    "autumn",
+    "dry",
+    "flat",
+    "flower",
+    "frost",
+    "garden",
+    "head",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yarrow",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 216,
+   "size": [
+    0.163,
+    0.57,
+    0.301
+   ],
+   "glb": "models/NT_Yarrow_01.glb",
+   "thumb": "thumbs/NT_Yarrow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Yarrow_02",
+    "NT_Yarrow_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Grey leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "56": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "56": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "56": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "56": "#A9B5A4"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "104": "#E0B83A",
+      "33": "#D9A441",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC",
+      "33": "#C8243A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Yarrow_02",
+   "name": "Yarrow, second single",
+   "type": "nature/flowers/yarrow",
+   "tags": [
+    "autumn",
+    "dry",
+    "flat",
+    "flower",
+    "frost",
+    "garden",
+    "head",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "single",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yarrow",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 214,
+   "size": [
+    0.212,
+    0.55,
+    0.271
+   ],
+   "glb": "models/NT_Yarrow_02.glb",
+   "thumb": "thumbs/NT_Yarrow_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Yarrow_01",
+    "NT_Yarrow_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Grey leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "56": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "56": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "56": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "56": "#A9B5A4"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "104": "#E0B83A",
+      "33": "#D9A441",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC",
+      "33": "#C8243A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Yarrow_03",
+   "name": "Yarrow, clump",
+   "type": "nature/flowers/yarrow",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "flat",
+    "flower",
+    "frost",
+    "garden",
+    "head",
+    "meadow",
+    "outdoor",
+    "pink",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "white",
+    "wildflower",
+    "yarrow",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 552,
+   "size": [
+    0.447,
+    0.57,
+    0.385
+   ],
+   "glb": "models/NT_Yarrow_03.glb",
+   "thumb": "thumbs/NT_Yarrow_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Yarrow_01",
+    "NT_Yarrow_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Grey leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "56": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "56": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "56": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "56": "#A9B5A4"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "104": "#E0B83A",
+      "33": "#D9A441",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC",
+      "33": "#C8243A",
+      "50": "#4F7A32",
+      "48": "#6E9A3E",
+      "56": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_BracketFungus_01",
    "name": "Bracket fungus on a log",
    "type": "nature/fungi/bracket",
@@ -39204,6 +43116,2923 @@
      "part": "Trunk",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "NT_Bindweed_01",
+   "name": "Bindweed up a post",
+   "type": "nature/weeds/bindweed",
+   "tags": [
+    "autumn",
+    "bindweed",
+    "climbing",
+    "clump",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "outdoor",
+    "patch",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "trumpet",
+    "vine",
+    "weed",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 444,
+   "size": [
+    0.325,
+    1.15,
+    0.359
+   ],
+   "glb": "models/NT_Bindweed_01.glb",
+   "thumb": "thumbs/NT_Bindweed_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bindweed_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Post",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578",
+      "38": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6",
+      "38": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bindweed_02",
+   "name": "Bindweed, creeping",
+   "type": "nature/weeds/bindweed",
+   "tags": [
+    "autumn",
+    "bindweed",
+    "climbing",
+    "clump",
+    "dry",
+    "fence",
+    "frost",
+    "garden",
+    "outdoor",
+    "patch",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "trumpet",
+    "vine",
+    "weed",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 442,
+   "size": [
+    0.579,
+    0.151,
+    0.6
+   ],
+   "glb": "models/NT_Bindweed_02.glb",
+   "thumb": "thumbs/NT_Bindweed_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bindweed_01"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Burdock_01",
+   "name": "Burdock with burs",
+   "type": "nature/weeds/burdock",
+   "tags": [
+    "autumn",
+    "big",
+    "burdock",
+    "burr",
+    "clump",
+    "dry",
+    "frost",
+    "leaf",
+    "outdoor",
+    "patch",
+    "plant",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 298,
+   "size": [
+    0.95,
+    1.25,
+    0.769
+   ],
+   "glb": "models/NT_Burdock_01.glb",
+   "thumb": "thumbs/NT_Burdock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Burdock_02"
+   ],
+   "paintable": [
+    {
+     "part": "Seed heads",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#7A5A44",
+     "swap": {
+      "58": "#7A5A44",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A5A44",
+     "swap": {
+      "58": "#7A5A44",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#7A5A44",
+     "swap": {
+      "58": "#7A5A44",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#7A5A44",
+     "swap": {
+      "58": "#7A5A44",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Burdock_02",
+   "name": "Burdock, first year",
+   "type": "nature/weeds/burdock",
+   "tags": [
+    "autumn",
+    "big",
+    "burdock",
+    "burr",
+    "clump",
+    "dry",
+    "frost",
+    "leaf",
+    "outdoor",
+    "patch",
+    "plant",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 140,
+   "size": [
+    0.822,
+    0.399,
+    0.85
+   ],
+   "glb": "models/NT_Burdock_02.glb",
+   "thumb": "thumbs/NT_Burdock_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Burdock_01"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Chickweed_01",
+   "name": "Chickweed mat, small",
+   "type": "nature/weeds/chickweed",
+   "tags": [
+    "autumn",
+    "chickweed",
+    "clump",
+    "cover",
+    "dry",
+    "frost",
+    "garden",
+    "ground",
+    "mat",
+    "outdoor",
+    "patch",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "weed",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.3,
+    0.11,
+    0.257
+   ],
+   "glb": "models/NT_Chickweed_01.glb",
+   "thumb": "thumbs/NT_Chickweed_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Chickweed_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Chickweed_02",
+   "name": "Chickweed mat, wide",
+   "type": "nature/weeds/chickweed",
+   "tags": [
+    "autumn",
+    "chickweed",
+    "clump",
+    "cover",
+    "dry",
+    "frost",
+    "garden",
+    "ground",
+    "mat",
+    "outdoor",
+    "patch",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "weed",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 596,
+   "size": [
+    0.5,
+    0.11,
+    0.398
+   ],
+   "glb": "models/NT_Chickweed_02.glb",
+   "thumb": "thumbs/NT_Chickweed_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Chickweed_01"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Crabgrass_01",
+   "name": "Crabgrass",
+   "type": "nature/weeds/crabgrass",
+   "tags": [
+    "autumn",
+    "clump",
+    "crabgrass",
+    "dry",
+    "frost",
+    "grass",
+    "lawn",
+    "mat",
+    "outdoor",
+    "patch",
+    "path",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 264,
+   "size": [
+    0.4,
+    0.169,
+    0.327
+   ],
+   "glb": "models/NT_Crabgrass_01.glb",
+   "thumb": "thumbs/NT_Crabgrass_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Crabgrass_02"
+   ],
+   "paintable": [
+    {
+     "part": "Seed heads",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Light seed heads",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "45": "#D8BE6A",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "45": "#D8BE6A",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "45": "#D8BE6A",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "45": "#D8BE6A",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Crabgrass_02",
+   "name": "Crabgrass, spreading",
+   "type": "nature/weeds/crabgrass",
+   "tags": [
+    "autumn",
+    "clump",
+    "crabgrass",
+    "dry",
+    "frost",
+    "grass",
+    "lawn",
+    "mat",
+    "outdoor",
+    "patch",
+    "path",
+    "plant",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    0.53,
+    0.214,
+    0.6
+   ],
+   "glb": "models/NT_Crabgrass_02.glb",
+   "thumb": "thumbs/NT_Crabgrass_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Crabgrass_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seed heads",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Light seed heads",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "45": "#D8BE6A",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "45": "#D8BE6A",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "45": "#D8BE6A",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "45": "#D8BE6A",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CrackWeeds_01",
+   "name": "Crack weeds, grass",
+   "type": "nature/weeds/crack-weeds",
+   "tags": [
+    "autumn",
+    "clump",
+    "crack",
+    "crackweeds",
+    "dry",
+    "frost",
+    "outdoor",
+    "patch",
+    "pavement",
+    "plant",
+    "road",
+    "spring",
+    "summer",
+    "terrain",
+    "tufts",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 572,
+   "size": [
+    0.8,
+    0.152,
+    0.222
+   ],
+   "glb": "models/NT_CrackWeeds_01.glb",
+   "thumb": "thumbs/NT_CrackWeeds_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CrackWeeds_02",
+    "NT_CrackWeeds_03"
+   ],
+   "paintable": [
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CrackWeeds_02",
+   "name": "Crack weeds, mixed",
+   "type": "nature/weeds/crack-weeds",
+   "tags": [
+    "autumn",
+    "clump",
+    "crack",
+    "crackweeds",
+    "dry",
+    "frost",
+    "outdoor",
+    "patch",
+    "pavement",
+    "plant",
+    "road",
+    "spring",
+    "summer",
+    "terrain",
+    "tufts",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 586,
+   "size": [
+    0.95,
+    0.173,
+    0.27
+   ],
+   "glb": "models/NT_CrackWeeds_02.glb",
+   "thumb": "thumbs/NT_CrackWeeds_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CrackWeeds_01",
+    "NT_CrackWeeds_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#D9A441",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#D9A441",
+     "swap": {
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#D9A441",
+     "swap": {
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#D9A441",
+     "swap": {
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CrackWeeds_03",
+   "name": "Crack weeds, inside corner",
+   "type": "nature/weeds/crack-weeds",
+   "tags": [
+    "autumn",
+    "clump",
+    "crack",
+    "crackweeds",
+    "dry",
+    "frost",
+    "outdoor",
+    "patch",
+    "pavement",
+    "plant",
+    "road",
+    "spring",
+    "summer",
+    "terrain",
+    "tufts",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 598,
+   "size": [
+    0.62,
+    0.165,
+    0.597
+   ],
+   "glb": "models/NT_CrackWeeds_03.glb",
+   "thumb": "thumbs/NT_CrackWeeds_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CrackWeeds_01",
+    "NT_CrackWeeds_02"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Blades",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light blades",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark blades",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#D9A441",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#D9A441",
+     "swap": {
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#D9A441",
+     "swap": {
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#D9A441",
+     "swap": {
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Dandelion_01",
+   "name": "Dandelion in flower",
+   "type": "nature/weeds/dandelion",
+   "tags": [
+    "autumn",
+    "clump",
+    "dandelion",
+    "dry",
+    "flower",
+    "frost",
+    "lawn",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "weed",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 388,
+   "size": [
+    0.199,
+    0.271,
+    0.2
+   ],
+   "glb": "models/NT_Dandelion_01.glb",
+   "thumb": "thumbs/NT_Dandelion_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Dandelion_02",
+    "NT_Dandelion_03",
+    "NT_Dandelion_04"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Dandelion_02",
+   "name": "Dandelion clocks",
+   "type": "nature/weeds/dandelion",
+   "tags": [
+    "autumn",
+    "clump",
+    "dandelion",
+    "dry",
+    "flower",
+    "frost",
+    "lawn",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "weed",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 400,
+   "size": [
+    0.2,
+    0.291,
+    0.143
+   ],
+   "glb": "models/NT_Dandelion_02.glb",
+   "thumb": "thumbs/NT_Dandelion_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Dandelion_01",
+    "NT_Dandelion_03",
+    "NT_Dandelion_04"
+   ],
+   "paintable": [
+    {
+     "part": "Seed heads",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Seed shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#F0EFE8",
+     "swap": {
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Dandelion_03",
+   "name": "Dandelion with bud, flower and clock",
+   "type": "nature/weeds/dandelion",
+   "tags": [
+    "autumn",
+    "clump",
+    "dandelion",
+    "dry",
+    "flower",
+    "frost",
+    "lawn",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "weed",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 448,
+   "size": [
+    0.185,
+    0.281,
+    0.21
+   ],
+   "glb": "models/NT_Dandelion_03.glb",
+   "thumb": "thumbs/NT_Dandelion_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Dandelion_01",
+    "NT_Dandelion_02",
+    "NT_Dandelion_04"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#E0B83A",
+     "swap": {
+      "42": "#E0B83A",
+      "34": "#D9A441",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Dandelion_04",
+   "name": "Dandelion rosette",
+   "type": "nature/weeds/dandelion",
+   "tags": [
+    "autumn",
+    "clump",
+    "dandelion",
+    "dry",
+    "flower",
+    "frost",
+    "lawn",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "weed",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    0.176,
+    0.089,
+    0.2
+   ],
+   "glb": "models/NT_Dandelion_04.glb",
+   "thumb": "thumbs/NT_Dandelion_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Dandelion_01",
+    "NT_Dandelion_02",
+    "NT_Dandelion_03"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Dock_01",
+   "name": "Curled dock in seed",
+   "type": "nature/weeds/dock",
+   "tags": [
+    "autumn",
+    "clump",
+    "dock",
+    "dry",
+    "frost",
+    "leaves",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "roadside",
+    "seed",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 290,
+   "size": [
+    0.55,
+    0.95,
+    0.481
+   ],
+   "glb": "models/NT_Dock_01.glb",
+   "thumb": "thumbs/NT_Dock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Dock_02"
+   ],
+   "paintable": [
+    {
+     "part": "Seed heads",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Seed shade",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#9A5A3A",
+     "swap": {
+      "4": "#9A5A3A",
+      "47": "#6B3A28",
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#9A5A3A",
+     "swap": {
+      "4": "#9A5A3A",
+      "47": "#6B3A28",
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#9A5A3A",
+     "swap": {
+      "4": "#9A5A3A",
+      "47": "#6B3A28",
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#9A5A3A",
+     "swap": {
+      "4": "#9A5A3A",
+      "47": "#6B3A28",
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Dock_02",
+   "name": "Dock leaves",
+   "type": "nature/weeds/dock",
+   "tags": [
+    "autumn",
+    "clump",
+    "dock",
+    "dry",
+    "frost",
+    "leaves",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "roadside",
+    "seed",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 140,
+   "size": [
+    0.417,
+    0.35,
+    0.397
+   ],
+   "glb": "models/NT_Dock_02.glb",
+   "thumb": "thumbs/NT_Dock_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Dock_01"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Nettle_01",
+   "name": "Stinging nettle",
+   "type": "nature/weeds/nettle",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "frost",
+    "garden",
+    "hedge",
+    "nettle",
+    "outdoor",
+    "patch",
+    "plant",
+    "spring",
+    "stinging",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 292,
+   "size": [
+    0.307,
+    0.85,
+    0.36
+   ],
+   "glb": "models/NT_Nettle_01.glb",
+   "thumb": "thumbs/NT_Nettle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Nettle_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Nettle_02",
+   "name": "Nettle clump",
+   "type": "nature/weeds/nettle",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "frost",
+    "garden",
+    "hedge",
+    "nettle",
+    "outdoor",
+    "patch",
+    "plant",
+    "spring",
+    "stinging",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    0.4,
+    0.5,
+    0.301
+   ],
+   "glb": "models/NT_Nettle_02.glb",
+   "thumb": "thumbs/NT_Nettle_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Nettle_01"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Plantain_01",
+   "name": "Broadleaf plantain",
+   "type": "nature/weeds/plantain",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "frost",
+    "lawn",
+    "outdoor",
+    "patch",
+    "path",
+    "plant",
+    "plantain",
+    "roadside",
+    "rosette",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 144,
+   "size": [
+    0.196,
+    0.23,
+    0.2
+   ],
+   "glb": "models/NT_Plantain_01.glb",
+   "thumb": "thumbs/NT_Plantain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Plantain_02"
+   ],
+   "paintable": [
+    {
+     "part": "Seed heads",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Plantain_02",
+   "name": "Narrowleaf plantain",
+   "type": "nature/weeds/plantain",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "frost",
+    "lawn",
+    "outdoor",
+    "patch",
+    "path",
+    "plant",
+    "plantain",
+    "roadside",
+    "rosette",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 144,
+   "size": [
+    0.2,
+    0.251,
+    0.191
+   ],
+   "glb": "models/NT_Plantain_02.glb",
+   "thumb": "thumbs/NT_Plantain_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Plantain_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seed heads",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#7A5A44",
+     "swap": {
+      "58": "#7A5A44",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#7A5A44",
+     "swap": {
+      "58": "#7A5A44",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#7A5A44",
+     "swap": {
+      "58": "#7A5A44",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#7A5A44",
+     "swap": {
+      "58": "#7A5A44",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ragweed_01",
+   "name": "Ragweed",
+   "type": "nature/weeds/ragweed",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "field",
+    "frost",
+    "outdoor",
+    "patch",
+    "plant",
+    "ragweed",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 294,
+   "size": [
+    0.445,
+    0.85,
+    0.48
+   ],
+   "glb": "models/NT_Ragweed_01.glb",
+   "thumb": "thumbs/NT_Ragweed_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ragweed_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Ragweed_02",
+   "name": "Ragweed, young",
+   "type": "nature/weeds/ragweed",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "field",
+    "frost",
+    "outdoor",
+    "patch",
+    "plant",
+    "ragweed",
+    "roadside",
+    "spring",
+    "summer",
+    "terrain",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 148,
+   "size": [
+    0.27,
+    0.45,
+    0.206
+   ],
+   "glb": "models/NT_Ragweed_02.glb",
+   "thumb": "thumbs/NT_Ragweed_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Ragweed_01"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Thistle_01",
+   "name": "Thistle, branched",
+   "type": "nature/weeds/thistle",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "frost",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "purple",
+    "roadside",
+    "spiny",
+    "spring",
+    "summer",
+    "terrain",
+    "thistle",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 426,
+   "size": [
+    0.62,
+    1.051,
+    0.557
+   ],
+   "glb": "models/NT_Thistle_01.glb",
+   "thumb": "thumbs/NT_Thistle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Thistle_02",
+    "NT_Thistle_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Thistle_02",
+   "name": "Thistle, single head",
+   "type": "nature/weeds/thistle",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "frost",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "purple",
+    "roadside",
+    "spiny",
+    "spring",
+    "summer",
+    "terrain",
+    "thistle",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 204,
+   "size": [
+    0.34,
+    0.651,
+    0.288
+   ],
+   "glb": "models/NT_Thistle_02.glb",
+   "thumb": "thumbs/NT_Thistle_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Thistle_01",
+    "NT_Thistle_03"
+   ],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#6E4FA0",
+     "swap": {
+      "81": "#6E4FA0",
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Thistle_03",
+   "name": "Thistle, first-year rosette",
+   "type": "nature/weeds/thistle",
+   "tags": [
+    "autumn",
+    "clump",
+    "dry",
+    "frost",
+    "meadow",
+    "outdoor",
+    "patch",
+    "plant",
+    "purple",
+    "roadside",
+    "spiny",
+    "spring",
+    "summer",
+    "terrain",
+    "thistle",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 128,
+   "size": [
+    0.32,
+    0.17,
+    0.29
+   ],
+   "glb": "models/NT_Thistle_03.glb",
+   "thumb": "thumbs/NT_Thistle_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Thistle_01",
+    "NT_Thistle_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stems",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8FBF3A",
+     "swap": {
+      "8": "#8FBF3A",
+      "49": "#A8C86A",
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "8": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "49": "#E6DFCF",
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     }
     }
    ]
   },

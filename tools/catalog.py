@@ -3,6 +3,8 @@
 Plain data, no Blender: tools/build_site_assets.py (in Blender) reads BUILD, tools/make_manifest.py reads ASSETS.
 """
 
+import re
+
 SHIPS_PY = "ships.py"
 INTERACTIVE_PY = "interactive.py"
 CONTENTS_PY = "contents.py"
@@ -226,6 +228,30 @@ GRASS_IDS = ([f"NT_Grass{kind}_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 
              + [f"NT_GrassStrip_{n:02d}" for n in range(1, len(GRASS_STRIPS) + 1)]
              + [f"NT_Grass{kind}_Dense_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)])
 BUILD["nature_grass"] = {"script": "nature_grass.py", "ids": GRASS_IDS}
+
+# nature: weeds (nature-ground.md, group 6): how many models of each kind, and their names in order
+WEEDS = {
+    "Dandelion": ("Dandelion in flower", "Dandelion clocks", "Dandelion with bud, flower and clock", "Dandelion rosette"),
+    "Thistle": ("Thistle, branched", "Thistle, single head", "Thistle, first-year rosette"),
+    "Dock": ("Curled dock in seed", "Dock leaves"),
+    "Plantain": ("Broadleaf plantain", "Narrowleaf plantain"),
+    "Nettle": ("Stinging nettle", "Nettle clump"),
+    "Burdock": ("Burdock with burs", "Burdock, first year"),
+    "Ragweed": ("Ragweed", "Ragweed, young"),
+    "Chickweed": ("Chickweed mat, small", "Chickweed mat, wide"),
+    "Bindweed": ("Bindweed up a post", "Bindweed, creeping"),
+    "Crabgrass": ("Crabgrass", "Crabgrass, spreading"),
+    "CrackWeeds": ("Crack weeds, grass", "Crack weeds, mixed", "Crack weeds, inside corner"),
+}
+BUILD["nature_weeds"] = {"script": "nature_weeds.py",
+                         "ids": [f"NT_{kind}_{n:02d}" for kind, names in WEEDS.items() for n in range(1, len(names) + 1)]}
+
+# nature: wildflowers (group 7): each kind has two single plants and a clump; then four mixed patches
+FLOWER_KINDS = ("Daisy", "Poppy", "Clover", "Cornflower", "Buttercup", "Lupin", "Goldenrod", "Yarrow")
+FLOWER_PATCHES = ("0.5 m, summer mix", "1 m, summer mix", "2 m, summer mix", "1 m, gold")
+FLOWER_IDS = ([f"NT_{kind}_{n:02d}" for kind in FLOWER_KINDS for n in (1, 2, 3)]
+              + [f"NT_FlowerPatch_{n:02d}" for n in range(1, len(FLOWER_PATCHES) + 1)])
+BUILD["nature_flowers"] = {"script": "nature_flowers.py", "ids": FLOWER_IDS}
 
 
 # ===== How the browser describes each model =====================================================================
@@ -491,6 +517,120 @@ def _grass(kind, model):
 PAINTS.update({f"NT_Grass{kind}{form}_{n:02d}": _grass(kind, f"{kind}{form}_{n:02d}")
                for kind in GRASS_KINDS for form in ("", "_Patch", "_Dense") for n in (1, 2, 3)})
 PAINTS.update({f"NT_GrassStrip_{n:02d}": _grass(kind, f"Strip_{n:02d}") for n, (kind, _) in enumerate(GRASS_STRIPS, 1)})
+
+
+# nature: weeds and wildflowers, built in summer. A model's line lists the (up to five) swatches that cover most of it; a part is
+# named after the swatch, unless the kind calls it something else
+_NT_SEASON_SWAPS = {
+    "Spring": {"grass": "apple_green", "corn_leaf": "grape_green", "leaf_dark": "corn_green", "corn_green": "pear_green",
+               "fabric_green": "corn_green", "siding_green": "grape_green"},
+    "Autumn": {"grass": "golden", "corn_leaf": "straw", "leaf_dark": "brown_coat", "corn_green": "tan",
+               "fabric_green": "brown_coat", "siding_green": "straw"},
+    "Dry": {"grass": "tan", "corn_leaf": "wood_light", "leaf_dark": "tan_uniform", "corn_green": "wood_grey",
+            "fabric_green": "wood_grey", "siding_green": "linen"},
+    "Frost": {"grass": "siding_green", "corn_leaf": "linen", "leaf_dark": "alien_grey", "corn_green": "siding_grey",
+              "fabric_green": "alien_grey", "siding_green": "label_white"},
+}
+_NT_PETALS, _NT_SHADE, _NT_CENTRE, _NT_SEEDS = "Petals", "Petal shade", "Flower centre", "Seed heads"
+_NT_PART_OF = {"grass": "Leaves", "corn_leaf": "Light leaves", "leaf_dark": "Dark leaves", "corn_green": "Stems",
+               "fabric_green": "Grey leaves", "siding_green": "Pale leaves", "label_red": _NT_PETALS, "wing_blue": _NT_PETALS,
+               "pink": _NT_PETALS, "alien_violet": _NT_PETALS, "label_white": _NT_PETALS, "paint_yellow": _NT_PETALS,
+               "golden": _NT_SHADE, "cream": _NT_SHADE, "rust": _NT_SEEDS, "rust_dark": "Seed shade", "fabric_brown": _NT_SEEDS,
+               "tan": _NT_SEEDS, "hay": "Light seed heads", "wood_grey": "Post", "black": _NT_CENTRE}
+_NT_BLADE_PARTS = {"grass": _NT_BLADES, "corn_leaf": _NT_PALE, "leaf_dark": _NT_DARK}
+_NT_PART_OF_KIND = {"Crabgrass": _NT_BLADE_PARTS, "CrackWeeds": {**_NT_BLADE_PARTS, "golden": _NT_PETALS},
+                    "Dandelion": {"label_white": _NT_SEEDS, "cream": "Seed shade"}}
+# extra templates of one kind, beside the seasons: {name: {swatch as built: swatch}}
+_NT_PETAL_SWAPS = {}
+
+
+def _plant(models):
+    """PAINTS of the plant models in `models`, one a line: the id without NT_, then its swatches."""
+    out = {}
+    for line in models.split("\n"):
+        model, *swatches = line.split()
+        kind = model.rsplit("_", 1)[0]
+        names = _NT_PART_OF | _NT_PART_OF_KIND.get(kind, {})
+        templates = _NT_SEASON_SWAPS | _NT_PETAL_SWAPS.get(kind, {})
+        out[f"NT_{model}"] = _paints("Summer", {names[sw]: sw for sw in swatches},
+                                     **{name: [swaps.get(sw, sw) for sw in swatches] for name, swaps in templates.items()})
+    return out
+
+
+PAINTS.update(_plant("""Dandelion_01 paint_yellow golden grass corn_leaf leaf_dark
+Dandelion_02 label_white cream grass corn_leaf leaf_dark
+Dandelion_03 paint_yellow golden grass corn_leaf leaf_dark
+Dandelion_04 grass corn_leaf leaf_dark corn_green
+Thistle_01 alien_violet grass corn_leaf leaf_dark corn_green
+Thistle_02 alien_violet grass corn_leaf leaf_dark corn_green
+Thistle_03 grass corn_leaf leaf_dark corn_green
+Dock_01 rust rust_dark grass leaf_dark corn_green
+Dock_02 grass corn_leaf leaf_dark corn_green
+Plantain_01 tan grass corn_leaf leaf_dark corn_green
+Plantain_02 fabric_brown grass corn_leaf leaf_dark corn_green
+Nettle_01 grass leaf_dark corn_green
+Nettle_02 grass leaf_dark corn_green
+Burdock_01 fabric_brown grass corn_leaf leaf_dark corn_green
+Burdock_02 grass corn_leaf leaf_dark
+Ragweed_01 grass corn_leaf leaf_dark corn_green
+Ragweed_02 grass corn_leaf leaf_dark corn_green
+Chickweed_01 label_white grass corn_leaf leaf_dark corn_green
+Chickweed_02 label_white grass corn_leaf leaf_dark corn_green
+Bindweed_01 label_white grass leaf_dark corn_green wood_grey
+Bindweed_02 label_white cream grass leaf_dark corn_green
+Crabgrass_01 tan hay grass corn_leaf corn_green
+Crabgrass_02 tan hay grass corn_leaf corn_green
+CrackWeeds_01 grass corn_leaf leaf_dark
+CrackWeeds_02 golden grass corn_leaf leaf_dark corn_green
+CrackWeeds_03 golden grass corn_leaf leaf_dark corn_green"""))
+
+_NT_PART_OF_KIND.update({"Daisy": {"paint_yellow": _NT_CENTRE}, "Clover": {"label_white": _NT_SHADE},
+                         "Buttercup": {"golden": _NT_CENTRE}, "Cornflower": {"alien_violet": _NT_CENTRE},
+                         "Lupin": {"grape_purple": _NT_SHADE},
+                         "FlowerPatch": {"label_white": "White petals", "paint_yellow": "Yellow petals"}})
+_NT_PETAL_SWAPS.update({
+    "Daisy": {"Pink": {"label_white": "pink"}, "Yellow": {"label_white": "paint_yellow", "paint_yellow": "rust"}},
+    "Poppy": {"Orange": {"label_red": "food_orange"}, "Pink": {"label_red": "pink"}, "White": {"label_red": "label_white"}},
+    "Clover": {"Red": {"pink": "berry_red"}, "White": {"pink": "label_white", "label_white": "cream"}},
+    "Cornflower": {"Violet": {"wing_blue": "alien_violet", "alien_violet": "grape_purple"},
+                   "Pink": {"wing_blue": "pink", "alien_violet": "berry_red"},
+                   "White": {"wing_blue": "label_white", "alien_violet": "cream"}},
+    "Buttercup": {"Cream": {"paint_yellow": "cream"}, "White": {"paint_yellow": "label_white", "golden": "paint_yellow"}},
+    "Lupin": {"Blue": {"alien_violet": "wing_blue", "grape_purple": "alien_violet"},
+              "Pink": {"alien_violet": "pink", "grape_purple": "berry_red"},
+              "White": {"alien_violet": "label_white", "grape_purple": "cream"}},
+    "Goldenrod": {"Pale": {"paint_yellow": "cream", "golden": "paint_yellow"}},
+    "Yarrow": {"Yellow": {"label_white": "paint_yellow", "cream": "golden"},
+               "Pink": {"label_white": "pink", "cream": "berry_red"}},
+})
+PAINTS.update(_plant("""Daisy_01 label_white paint_yellow grass leaf_dark corn_green
+Daisy_02 label_white paint_yellow grass leaf_dark corn_green
+Daisy_03 label_white paint_yellow grass leaf_dark corn_green
+Poppy_01 label_red black grass leaf_dark corn_green
+Poppy_02 label_red black grass leaf_dark corn_green
+Poppy_03 label_red black grass leaf_dark corn_green
+Clover_01 pink label_white grass corn_leaf leaf_dark
+Clover_02 pink label_white grass corn_leaf leaf_dark
+Clover_03 pink label_white grass corn_leaf leaf_dark
+Cornflower_01 wing_blue alien_violet corn_green fabric_green siding_green
+Cornflower_02 wing_blue alien_violet corn_green fabric_green siding_green
+Cornflower_03 wing_blue alien_violet corn_green fabric_green siding_green
+Buttercup_01 paint_yellow golden grass leaf_dark corn_green
+Buttercup_02 paint_yellow golden grass leaf_dark corn_green
+Buttercup_03 paint_yellow golden grass leaf_dark corn_green
+Lupin_01 alien_violet grape_purple grass leaf_dark corn_green
+Lupin_02 alien_violet grape_purple grass leaf_dark corn_green
+Lupin_03 alien_violet grape_purple grass leaf_dark corn_green
+Goldenrod_01 paint_yellow golden grass leaf_dark corn_green
+Goldenrod_02 paint_yellow golden grass leaf_dark corn_green
+Goldenrod_03 paint_yellow golden grass leaf_dark corn_green
+Yarrow_01 label_white cream leaf_dark corn_green fabric_green
+Yarrow_02 label_white cream leaf_dark corn_green fabric_green
+Yarrow_03 label_white cream leaf_dark corn_green fabric_green
+FlowerPatch_01 label_red label_white grass leaf_dark corn_green
+FlowerPatch_02 label_red label_white grass leaf_dark corn_green
+FlowerPatch_03 label_red label_white grass leaf_dark corn_green
+FlowerPatch_04 label_white paint_yellow grass leaf_dark corn_green"""))
 
 
 def _a(id, name, type, tags, group=None):
@@ -974,6 +1114,36 @@ for _kind in GRASS_KINDS:
         _grass_model(f"NT_Grass{_kind}_Dense_{_n:02d}", f"{_label}, dense patch {_across}", _kind, "dense")
 for _n, (_kind, _length) in enumerate(GRASS_STRIPS, 1):
     _grass_model(f"NT_GrassStrip_{_n:02d}", f"{_kind} grass, strip {_length}", _kind, "strip")
+
+
+# the tags a search may use besides the kind's own name
+_WEED_TAGS = {"Dandelion": "yellow meadow lawn roadside flower", "Thistle": "purple spiny meadow roadside",
+              "Dock": "seed leaves roadside meadow", "Plantain": "rosette lawn path roadside", "Nettle": "stinging hedge garden",
+              "Burdock": "burr big leaf roadside", "Ragweed": "field roadside", "Chickweed": "mat ground cover white garden",
+              "Bindweed": "climbing vine trumpet white garden fence", "Crabgrass": "grass mat lawn path",
+              "CrackWeeds": "crack pavement road tufts"}
+
+
+def _plural_kind(kind):
+    return "-".join(re.findall("[A-Z][a-z]+", kind)).lower()
+
+
+for _kind, _names in WEEDS.items():
+    for _n, _name in enumerate(_names, 1):
+        _a(f"NT_{_kind}_{_n:02d}", _name, f"nature/weeds/{_plural_kind(_kind)}",
+           f"weed plant outdoor terrain patch clump {_kind.lower()} {_WEED_TAGS[_kind]}", f"nt-weed-{_plural_kind(_kind)}")
+
+_FLOWER_TAGS = {"Daisy": "white", "Poppy": "red", "Clover": "pink", "Cornflower": "blue", "Buttercup": "yellow",
+                "Lupin": "purple spire", "Goldenrod": "yellow plume", "Yarrow": "white flat head"}
+_FLOWER_FORMS = ("single", "second single", "clump")
+for _kind in FLOWER_KINDS:
+    for _n, _form in enumerate(_FLOWER_FORMS, 1):
+        _a(f"NT_{_kind}_{_n:02d}", f"{_kind}, {_form}", f"nature/flowers/{_kind.lower()}",
+           f"flower wildflower meadow roadside garden outdoor terrain {_kind.lower()} {_FLOWER_TAGS[_kind]} {_form.split()[-1]}",
+           f"nt-flower-{_kind.lower()}")
+for _n, _across in enumerate(FLOWER_PATCHES, 1):
+    _a(f"NT_FlowerPatch_{_n:02d}", f"Wildflower patch, {_across}", "nature/flowers/patch",
+       "flower wildflower meadow roadside garden outdoor terrain patch grass mixed", "nt-flower-patch")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================
