@@ -27,7 +27,8 @@ SCRIPTS = {
     "aliens": "aliens.py", "insectoid": "insectoid.py", "household": "household.py", "decor": "decor.py", "homestyles": "home_styles.py", "ships": "ships.py",
     "cars": "cars.py", "other_vehicles": "other_vehicles.py", "ground": "ground.py", "contents": "contents.py", "interactive": "interactive.py", "terminals": "terminals.py",
     "ship_props": "ship_props.py", "ship_hulls": "ship_hulls.py",
-    **{f"fresh_{n}": f"fresh_{n}.py" for n in ("tools", "garden", "household", "workshop", "sports", "nets", "balls")},
+    **{f"fresh_{n}": f"fresh_{n}.py" for n in ("tools", "garden", "household", "workshop", "sports", "nets", "balls",
+                                              "drums", "boxes", "pallets", "cases", "container")},
 }
 groups = globals().get("GROUPS") or list(SCRIPTS)
 if not globals().get("GROUPS"):
