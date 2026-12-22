@@ -4,6 +4,7 @@ import json
 import unittest
 from itertools import islice
 
+from tests import glbflicker
 from tests.glbrig import accessor, cross, dot, hit, read, sub
 from tests.test_furniture_hinges import ROOT, add, rotate
 
@@ -266,7 +267,8 @@ def clashes(a, b, tol):
 
 
 def flicker(parts, colours, boxed):
-    """Overlapping coplanar faces that can be seen: (solid, solid, area in mm2, middle)."""
+    """Overlapping coplanar faces that can be seen: (solid, solid, area in mm2, middle). tests/glbflicker.py looks for the same in
+    models of furniture size, from 1 cm2 of overlap up; a mushroom's spots are smaller than that, so this one goes by the model's size."""
     points = [p for part in parts for tri in part for p in tri]
     scale = min(1.0, max(max(p[k] for p in points) - min(p[k] for p in points) for k in range(3)) / 0.5)
     tol, least = max(2e-5, FLAT * scale), PATCH * scale * scale
@@ -328,6 +330,7 @@ class NatureModels(unittest.TestCase):
             with self.subTest(a["id"]):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
                 self.assertEqual(faults(tris, SIZES[a["id"]], a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
+                self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
 
 
 class TheCheckFails(unittest.TestCase):

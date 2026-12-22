@@ -2880,11 +2880,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 96,
+   "triangles": 372,
    "size": [
     0.4,
-    0.25,
-    0.255
+    0.255,
+    0.262
    ],
    "glb": "models/GI_BreadBox_01.glb",
    "thumb": "thumbs/GI_BreadBox_01.png",
@@ -2898,8 +2898,8 @@
      ],
      "pivot": [
       0.0,
-      0.2,
-      -0.125
+      0.166,
+      -0.113
      ],
      "limit": -100,
      "rest": -0.0
@@ -2910,7 +2910,7 @@
    "interactions": "models/GI_BreadBox_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and lid",
      "swatch": 69,
      "hex": "#EBDDB5"
     },
@@ -2934,11 +2934,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 348,
+   "triangles": 1040,
    "size": [
     1.24,
     0.91,
-    0.683
+    0.678
    ],
    "glb": "models/GI_Counter_Kitchen_01.glb",
    "thumb": "thumbs/GI_Counter_Kitchen_01.png",
@@ -2996,9 +2996,9 @@
       0
      ],
      "pivot": [
-      0.6,
+      0.586,
       0.45,
-      0.315
+      0.316
      ],
      "limit": 105,
      "rest": 0.0
@@ -3009,7 +3009,7 @@
    "interactions": "models/GI_Counter_Kitchen_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -3040,11 +3040,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 192,
+   "triangles": 1428,
    "size": [
     0.7,
     1.8,
-    0.773
+    0.791
    ],
    "glb": "models/GI_Fridge_01.glb",
    "thumb": "thumbs/GI_Fridge_01.png",
@@ -3057,8 +3057,8 @@
       0
      ],
      "pivot": [
-      0.35,
-      0.6492,
+      0.332,
+      0.6515,
       0.37
      ],
      "limit": 100,
@@ -3072,11 +3072,26 @@
       0
      ],
      "pivot": [
-      0.35,
-      1.5007,
+      0.332,
+      1.5005,
       0.37
      ],
      "limit": 100,
+     "rest": 0.0
+    },
+    "Crisper": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.134,
+      0.24
+     ],
+     "limit": -0.3,
      "rest": 0.0
     }
    },
@@ -3091,17 +3106,17 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and doors",
      "swatch": 69,
      "hex": "#EBDDB5"
     },
     {
-     "part": "Inside",
+     "part": "Liner and shelves",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Base",
+     "part": "Toe kick",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -3120,11 +3135,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 216,
+   "triangles": 1392,
    "size": [
-    0.752,
+    0.739,
     1.804,
-    1.419
+    1.417
    ],
    "glb": "models/GI_Fridge_Damaged_01.glb",
    "thumb": "thumbs/GI_Fridge_Damaged_01.png",
@@ -3137,8 +3152,8 @@
       0
      ],
      "pivot": [
-      0.35,
-      0.6492,
+      0.332,
+      0.6515,
       0.37
      ],
      "limit": 100,
@@ -3152,12 +3167,27 @@
       0
      ],
      "pivot": [
-      0.35,
-      1.5007,
+      0.332,
+      1.5005,
       0.37
      ],
      "limit": 100,
      "rest": 80.0
+    },
+    "Crisper": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.134,
+      0.24
+     ],
+     "limit": -0.3,
+     "rest": 0.0
     }
    },
    "clips": [],
@@ -3170,17 +3200,17 @@
    "interactions": "models/GI_Fridge_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and doors",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Inside",
+     "part": "Liner and shelves",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Base",
+     "part": "Toe kick",
      "swatch": 47,
      "hex": "#6B3A28"
     }
@@ -3205,11 +3235,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 336,
+   "triangles": 2024,
    "size": [
     0.9,
     1.85,
-    0.83
+    0.855
    ],
    "glb": "models/GI_Fridge_Dispenser_01.glb",
    "thumb": "thumbs/GI_Fridge_Dispenser_01.png",
@@ -3222,7 +3252,7 @@
       0
      ],
      "pivot": [
-      -0.45,
+      -0.432,
       1.255,
       0.38
      ],
@@ -3237,7 +3267,7 @@
       0
      ],
      "pivot": [
-      0.45,
+      0.432,
       1.255,
       0.38
      ],
@@ -3258,6 +3288,21 @@
      ],
      "limit": -0.4,
      "rest": -0.0
+    },
+    "Crisper": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.668,
+      0.24
+     ],
+     "limit": -0.3,
+     "rest": 0.0
     }
    },
    "clips": [],
@@ -3270,12 +3315,12 @@
    "interactions": "models/GI_Fridge_Dispenser_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and doors",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Inside",
+     "part": "Liner and shelves",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -3302,11 +3347,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 264,
+   "triangles": 1820,
    "size": [
     0.9,
     1.85,
-    0.793
+    0.813
    ],
    "glb": "models/GI_Fridge_Modern_01.glb",
    "thumb": "thumbs/GI_Fridge_Modern_01.png",
@@ -3319,7 +3364,7 @@
       0
      ],
      "pivot": [
-      -0.45,
+      -0.432,
       1.255,
       0.38
      ],
@@ -3334,7 +3379,7 @@
       0
      ],
      "pivot": [
-      0.45,
+      0.432,
       1.255,
       0.38
      ],
@@ -3355,6 +3400,21 @@
      ],
      "limit": -0.4,
      "rest": -0.0
+    },
+    "Crisper": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.668,
+      0.24
+     ],
+     "limit": -0.3,
+     "rest": 0.0
     }
    },
    "clips": [],
@@ -3368,12 +3428,12 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and doors",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Inside",
+     "part": "Liner and shelves",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -3399,11 +3459,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 384,
+   "triangles": 1388,
    "size": [
     0.72,
     1.6,
-    0.785
+    0.813
    ],
    "glb": "models/GI_Fridge_Retro_01.glb",
    "thumb": "thumbs/GI_Fridge_Retro_01.png",
@@ -3416,11 +3476,26 @@
       0
      ],
      "pivot": [
-      0.33,
+      0.31,
       0.86,
-      0.37
+      0.386
      ],
      "limit": 100,
+     "rest": 0.0
+    },
+    "Crisper": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.129,
+      0.24
+     ],
+     "limit": -0.3,
      "rest": 0.0
     }
    },
@@ -3435,19 +3510,14 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and door",
      "swatch": 69,
      "hex": "#EBDDB5"
     },
     {
-     "part": "Inside",
+     "part": "Liner and shelves",
      "swatch": 33,
      "hex": "#E9DCC0"
-    },
-    {
-     "part": "Handle, trim and feet",
-     "swatch": 2,
-     "hex": "#A9B4BC"
     }
    ]
   },
@@ -3462,11 +3532,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 132,
+   "triangles": 1154,
    "size": [
     0.5,
     0.3,
-    0.438
+    0.457
    ],
    "glb": "models/GI_Microwave_01.glb",
    "thumb": "thumbs/GI_Microwave_01.png",
@@ -3479,9 +3549,9 @@
       0
      ],
      "pivot": [
-      -0.25,
+      -0.237,
       0.15,
-      0.2025
+      0.2163
      ],
      "limit": -105,
      "rest": -0.0
@@ -3493,24 +3563,19 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 68,
      "hex": "#F2F2EE"
     },
     {
-     "part": "Inside and window frame",
+     "part": "Inside, handle and buttons",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Door window",
-     "swatch": 41,
-     "hex": "#9FC8D8"
-    },
-    {
-     "part": "Control panel",
-     "swatch": 65,
-     "hex": "#8A8D91"
+     "part": "Turntable and control panel",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -3526,15 +3591,30 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 348,
+   "triangles": 1146,
    "size": [
-    0.6,
+    0.604,
     1.1,
-    0.723
+    0.763
    ],
    "glb": "models/GI_Stove_01.glb",
    "thumb": "thumbs/GI_Stove_01.png",
    "parts": {
+    "Rack": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.3,
+      -0.0
+     ],
+     "limit": -0.3,
+     "rest": 0.0
+    },
     "Door": {
      "kind": "hinge",
      "axis": [
@@ -3544,8 +3624,8 @@
      ],
      "pivot": [
       0.0,
-      0.06,
-      0.345
+      0.075,
+      0.362
      ],
      "limit": 90,
      "rest": 0.0
@@ -3557,7 +3637,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 68,
      "hex": "#F2F2EE"
     },
@@ -3575,11 +3655,6 @@
      "part": "Oven rack",
      "swatch": 2,
      "hex": "#A9B4BC"
-    },
-    {
-     "part": "Oven window",
-     "swatch": 41,
-     "hex": "#9FC8D8"
     }
    ]
   },
@@ -3595,11 +3670,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 72,
+   "triangles": 956,
    "size": [
     0.308,
     0.185,
-    0.16
+    0.178
    ],
    "glb": "models/GI_Toaster_01.glb",
    "thumb": "thumbs/GI_Toaster_01.png",
@@ -3617,7 +3692,7 @@
       -0.0
      ],
      "limit": -0.05,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -3626,17 +3701,17 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Base plate",
+     "part": "End caps and dial",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Slots and lever",
+     "part": "Base, slots and lever",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -3654,11 +3729,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 256,
+   "triangles": 1558,
    "size": [
     0.6,
     0.9,
-    0.708
+    0.828
    ],
    "glb": "models/GI_Dryer_01.glb",
    "thumb": "thumbs/GI_Dryer_01.png",
@@ -3673,7 +3748,7 @@
      "pivot": [
       0.26,
       0.4,
-      0.34
+      0.3565
      ],
      "limit": 110,
      "rest": 0.0
@@ -3684,24 +3759,24 @@
    "interactions": "models/GI_Dryer_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 69,
      "hex": "#EBDDB5"
     },
     {
-     "part": "Inside",
+     "part": "Drum",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Trim and drum ribs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Door",
      "swatch": 6,
      "hex": "#E6E2D6"
-    },
-    {
-     "part": "Door window",
-     "swatch": 41,
-     "hex": "#9FC8D8"
     }
    ]
   },
@@ -3717,15 +3792,30 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 224,
+   "triangles": 1722,
    "size": [
     0.6,
     0.9,
-    0.708
+    0.761
    ],
    "glb": "models/GI_Washer_01.glb",
    "thumb": "thumbs/GI_Washer_01.png",
    "parts": {
+    "Detergent": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.1575,
+      0.775,
+      0.345
+     ],
+     "limit": -0.115,
+     "rest": -0.0
+    },
     "Door": {
      "kind": "hinge",
      "axis": [
@@ -3736,7 +3826,7 @@
      "pivot": [
       -0.26,
       0.4,
-      0.34
+      0.3565
      ],
      "limit": -110,
      "rest": -0.0
@@ -3747,12 +3837,12 @@
    "interactions": "models/GI_Washer_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 68,
      "hex": "#F2F2EE"
     },
     {
-     "part": "Inside",
+     "part": "Drum",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -3762,9 +3852,9 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Door window",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Trim and drum ribs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -3783,11 +3873,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 536,
+   "triangles": 1644,
    "size": [
     0.866,
-    0.984,
-    0.744
+    0.982,
+    0.74
    ],
    "glb": "models/GO_Copier_01.glb",
    "thumb": "thumbs/GO_Copier_01.png",
@@ -3846,8 +3936,8 @@
      ],
      "pivot": [
       0.0,
-      0.92,
-      -0.35
+      0.95,
+      -0.326
      ],
      "limit": -80,
      "rest": 0.0
@@ -3858,19 +3948,19 @@
    "interactions": "models/GO_Copier_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 68,
      "hex": "#F2F2EE"
-    },
-    {
-     "part": "Tray insides and control panel",
-     "swatch": 130,
-     "hex": "#5C6066"
     },
     {
      "part": "Trays, scanner deck and output tray",
      "swatch": 129,
      "hex": "#B8BBBE"
+    },
+    {
+     "part": "Tray insides and control panel",
+     "swatch": 130,
+     "hex": "#5C6066"
     },
     {
      "part": "Scanner glass",
@@ -3893,11 +3983,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 216,
+   "triangles": 1016,
    "size": [
     0.42,
-    0.293,
-    0.4
+    0.292,
+    0.413
    ],
    "glb": "models/GO_Printer_Desktop_01.glb",
    "thumb": "thumbs/GO_Printer_Desktop_01.png",
@@ -3911,7 +4001,7 @@
      ],
      "pivot": [
       0.0,
-      0.045,
+      0.0485,
       0.19
      ],
      "limit": -0.14,
@@ -3926,8 +4016,8 @@
      ],
      "pivot": [
       0.0,
-      0.22,
-      -0.19
+      0.237,
+      -0.175
      ],
      "limit": -70,
      "rest": 0.0
@@ -3938,9 +4028,14 @@
    "interactions": "models/GO_Printer_Desktop_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 130,
      "hex": "#5C6066"
+    },
+    {
+     "part": "Inside and output ramp",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     },
     {
      "part": "Tray and top cover",
@@ -3948,9 +4043,9 @@
      "hex": "#B8BBBE"
     },
     {
-     "part": "Inside and output ramp",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Glass",
+     "swatch": 41,
+     "hex": "#9FC8D8"
     },
     {
      "part": "Printed sheet",
@@ -3972,11 +4067,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 192,
+   "triangles": 898,
    "size": [
     0.4,
     0.71,
-    0.315
+    0.318
    ],
    "glb": "models/GO_Shredder_01.glb",
    "thumb": "thumbs/GO_Shredder_01.png",
@@ -3993,7 +4088,7 @@
       0.25,
       0.13
      ],
-     "limit": -0.2,
+     "limit": -0.17,
      "rest": 0.0
     }
    },
@@ -4002,7 +4097,7 @@
    "interactions": "models/GO_Shredder_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Head",
      "swatch": 130,
      "hex": "#5C6066"
     },
@@ -4010,6 +4105,11 @@
      "part": "Cabinet and bin",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Paper",
+     "swatch": 77,
+     "hex": "#F0EBDD"
     }
    ]
   },
@@ -4027,11 +4127,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 424,
+   "triangles": 1580,
    "size": [
     0.33,
     1.49,
-    0.443
+    0.45
    ],
    "glb": "models/GO_WaterCooler_01.glb",
    "thumb": "thumbs/GO_WaterCooler_01.png",
@@ -4044,9 +4144,9 @@
       0
      ],
      "pivot": [
-      0.14,
+      0.1465,
       0.31,
-      0.18
+      0.1805
      ],
      "limit": 105,
      "rest": 0.0
@@ -4057,7 +4157,7 @@
    "interactions": "models/GO_WaterCooler_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 68,
      "hex": "#F2F2EE"
     },
@@ -4072,9 +4172,112 @@
      "hex": "#5C6066"
     },
     {
-     "part": "Jug label",
+     "part": "Bottle label",
      "swatch": 104,
      "hex": "#F0EFE8"
+    }
+   ]
+  },
+  {
+   "id": "GH_AirHockey_01",
+   "name": "Air hockey table",
+   "type": "appliances/service/air-hockey",
+   "tags": [
+    "air",
+    "arcade",
+    "game",
+    "hockey",
+    "indoor",
+    "new",
+    "retro",
+    "table"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3180,
+   "size": [
+    2.261,
+    1.4,
+    1.25
+   ],
+   "glb": "models/GH_AirHockey_01.glb",
+   "thumb": "thumbs/GH_AirHockey_01.png",
+   "parts": {
+    "MalletL": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.72,
+      0.8,
+      0.1
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    },
+    "MalletR": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.72,
+      0.8,
+      -0.14
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    },
+    "Puck": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.28,
+      0.799,
+      0.2
+     ],
+     "limit": 0.3,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_AirHockey_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Playfield",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Rails",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -4095,30 +4298,71 @@
     "video"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 532,
+   "interactive": true,
+   "triangles": 1766,
    "size": [
-    0.92,
-    0.83,
-    0.53
+    0.922,
+    0.84,
+    0.546
    ],
    "glb": "models/GH_ArcadeCocktail_01.glb",
    "thumb": "thumbs/GH_ArcadeCocktail_01.png",
-   "parts": {},
+   "parts": {
+    "StickL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.42,
+      0.761,
+      -0.08
+     ],
+     "limit": 18,
+     "rest": 0.0
+    },
+    "StickR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.42,
+      0.761,
+      0.08
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeCocktail_01.interactions.json",
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Cabinet",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rim and legs",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     },
     {
      "part": "Screen",
      "swatch": 61,
      "hex": "#1E2A33"
+    },
+    {
+     "part": "Control boxes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     },
     {
      "part": "Control panels",
@@ -4144,23 +4388,39 @@
     "video"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 478,
+   "interactive": true,
+   "triangles": 1888,
    "size": [
-    0.656,
+    0.646,
     1.75,
-    0.843
+    0.851
    ],
    "glb": "models/GH_ArcadeUpright_01.glb",
    "thumb": "thumbs/GH_ArcadeUpright_01.png",
-   "parts": {},
+   "parts": {
+    "Stick": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.17,
+      0.9327,
+      0.3
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeUpright_01.interactions.json",
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -4180,9 +4440,640 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Screen",
-     "swatch": 61,
-     "hex": "#1E2A33"
+     "part": "Art stripes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GH_ArcadeUpright_02",
+   "name": "Fighting game cabinet",
+   "type": "appliances/service/arcade-cabinet",
+   "tags": [
+    "arcade",
+    "cabinet",
+    "fighter",
+    "game",
+    "indoor",
+    "new",
+    "player",
+    "retro",
+    "two"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1868,
+   "size": [
+    0.86,
+    1.74,
+    0.898
+   ],
+   "glb": "models/GH_ArcadeUpright_02.glb",
+   "thumb": "thumbs/GH_ArcadeUpright_02.png",
+   "parts": {
+    "StickL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.3,
+      0.978,
+      0.33
+     ],
+     "limit": 18,
+     "rest": 0.0
+    },
+    "StickR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.08,
+      0.978,
+      0.33
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeUpright_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Side panels",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Control panel and bezel",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Side art",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GH_ArcadeUpright_03",
+   "name": "Light gun cabinet",
+   "type": "appliances/service/arcade-cabinet",
+   "tags": [
+    "arcade",
+    "cabinet",
+    "game",
+    "gun",
+    "indoor",
+    "light",
+    "new",
+    "retro",
+    "shooter"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2052,
+   "size": [
+    0.74,
+    1.86,
+    0.828
+   ],
+   "glb": "models/GH_ArcadeUpright_03.glb",
+   "thumb": "thumbs/GH_ArcadeUpright_03.png",
+   "parts": {
+    "GunL": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.19,
+      1.0283,
+      0.3
+     ],
+     "limit": 0.08,
+     "rest": 0.0
+    },
+    "GunR": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.19,
+      1.0283,
+      0.3
+     ],
+     "limit": 0.08,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeUpright_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Side panels",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bezel and control panel",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Side art",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ]
+  },
+  {
+   "id": "GH_ArcadeUpright_04",
+   "name": "Trackball arcade cabinet",
+   "type": "appliances/service/arcade-cabinet",
+   "tags": [
+    "arcade",
+    "cabinet",
+    "game",
+    "indoor",
+    "new",
+    "retro",
+    "spinner",
+    "trackball"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1604,
+   "size": [
+    0.64,
+    1.66,
+    0.88
+   ],
+   "glb": "models/GH_ArcadeUpright_04.glb",
+   "thumb": "thumbs/GH_ArcadeUpright_04.png",
+   "parts": {
+    "Trackball": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.04,
+      0.9523,
+      0.3
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Spinner": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.2,
+      0.9533,
+      0.3
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeUpright_04.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Side panels",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bezel and control panel",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Side art",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ]
+  },
+  {
+   "id": "GH_ArcadeUpright_05",
+   "name": "Cabaret arcade cabinet",
+   "type": "appliances/service/arcade-cabinet",
+   "tags": [
+    "arcade",
+    "cabaret",
+    "cabinet",
+    "game",
+    "indoor",
+    "new",
+    "retro",
+    "small"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1144,
+   "size": [
+    0.54,
+    1.45,
+    0.618
+   ],
+   "glb": "models/GH_ArcadeUpright_05.glb",
+   "thumb": "thumbs/GH_ArcadeUpright_05.png",
+   "parts": {
+    "Stick": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.12,
+      0.9022,
+      0.21
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeUpright_05.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Wood sides",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Art and panel",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Bezel and coin door",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GH_ArcadeRacer_01",
+   "name": "Racing arcade cabinet",
+   "type": "appliances/service/arcade-racer",
+   "tags": [
+    "arcade",
+    "cabinet",
+    "driving",
+    "game",
+    "indoor",
+    "new",
+    "racing",
+    "retro",
+    "seat"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1746,
+   "size": [
+    0.83,
+    1.68,
+    1.678
+   ],
+   "glb": "models/GH_ArcadeRacer_01.glb",
+   "thumb": "thumbs/GH_ArcadeRacer_01.png",
+   "parts": {
+    "Wheel": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.9,
+      0.08
+     ],
+     "limit": 90,
+     "rest": 0.0
+    },
+    "PedalL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.12,
+      0.116,
+      -0.087
+     ],
+     "limit": -8,
+     "rest": 0.0
+    },
+    "PedalR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.1,
+      0.116,
+      -0.087
+     ],
+     "limit": -8,
+     "rest": 0.0
+    },
+    "Shifter": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.33,
+      0.79,
+      0.045
+     ],
+     "limit": 20,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ArcadeRacer_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cabinet and base",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Seat",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Dashboard and bezel",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GH_ClawMachine_01",
+   "name": "Claw machine",
+   "type": "appliances/service/claw-machine",
+   "tags": [
+    "arcade",
+    "claw",
+    "crane",
+    "game",
+    "indoor",
+    "new",
+    "prize",
+    "retro"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2850,
+   "size": [
+    0.82,
+    1.9,
+    1.028
+   ],
+   "glb": "models/GH_ClawMachine_01.glb",
+   "thumb": "thumbs/GH_ClawMachine_01.png",
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.2,
+      0.565,
+      0.44
+     ],
+     "limit": -60,
+     "rest": 0.0
+    },
+    "Carriage": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.22,
+      1.561,
+      0.27
+     ],
+     "limit": 0.53,
+     "rest": 0.0
+    },
+    "Trolley": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.22,
+      1.578,
+      0.27
+     ],
+     "limit": 0.48,
+     "rest": 0.0
+    },
+    "Claw": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.22,
+      1.45,
+      0.27
+     ],
+     "limit": -0.3,
+     "rest": 0.0
+    },
+    "Prong1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.178,
+      1.35,
+      0.27
+     ],
+     "limit": -30,
+     "rest": 0.0
+    },
+    "Prong2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.22,
+      1.35,
+      0.228
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Prong3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.262,
+      1.35,
+      0.27
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Prong4": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.22,
+      1.35,
+      0.312
+     ],
+     "limit": -30,
+     "rest": 0.0
+    },
+    "Stick": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.08,
+      0.859,
+      0.5
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ClawMachine_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cabinet",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Chute and chamber floor",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Chrome posts and claw",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Panel art",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -4198,23 +5089,54 @@
     "new"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 48,
+   "interactive": true,
+   "triangles": 1144,
    "size": [
     0.3,
     0.43,
-    0.345
+    0.358
    ],
    "glb": "models/GH_CoffeeMachine_01.glb",
    "thumb": "thumbs/GH_CoffeeMachine_01.png",
-   "parts": {},
+   "parts": {
+    "Basket": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.072,
+      0.282,
+      0.06
+     ],
+     "limit": -90,
+     "rest": 0.0
+    },
+    "Carafe": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.06,
+      0.06
+     ],
+     "limit": -0.2,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_CoffeeMachine_01.interactions.json",
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -4227,6 +5149,11 @@
      "part": "Back panel",
      "swatch": 65,
      "hex": "#8A8D91"
+    },
+    {
+     "part": "Coffee",
+     "swatch": 58,
+     "hex": "#7A5A44"
     }
    ]
   },
@@ -4242,11 +5169,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 108,
+   "triangles": 568,
    "size": [
-    0.78,
+    0.764,
     0.46,
-    0.42
+    0.424
    ],
    "glb": "models/GI_Cooler_01.glb",
    "thumb": "thumbs/GI_Cooler_01.png",
@@ -4260,8 +5187,8 @@
      ],
      "pivot": [
       0.0,
-      0.4,
-      -0.2
+      0.413,
+      -0.187
      ],
      "limit": -110,
      "rest": -0.0
@@ -4272,7 +5199,7 @@
    "interactions": "models/GI_Cooler_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
@@ -4295,11 +5222,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 750,
+   "triangles": 2255,
    "size": [
-    0.84,
+    0.852,
     1.5,
-    0.681
+    0.705
    ],
    "glb": "models/GH_Jukebox_01.glb",
    "thumb": "thumbs/GH_Jukebox_01.png",
@@ -4310,7 +5237,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wooden case",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -4320,14 +5247,14 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Speaker cloth",
-     "swatch": 57,
-     "hex": "#C9A43A"
-    },
-    {
      "part": "Chrome trim and grille",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Speaker cloth",
+     "swatch": 57,
+     "hex": "#C9A43A"
     },
     {
      "part": "Window backing",
@@ -4351,30 +5278,106 @@
     "retro"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 560,
+   "interactive": true,
+   "triangles": 3270,
    "size": [
     0.728,
     1.93,
-    1.399
+    1.408
    ],
    "glb": "models/GH_Pinball_01.glb",
    "thumb": "thumbs/GH_Pinball_01.png",
-   "parts": {},
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.215,
+      0.9294,
+      -0.226
+     ],
+     "limit": 75,
+     "rest": 0.0
+    },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.112,
+      0.8369,
+      0.49
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.068,
+      0.8369,
+      0.49
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Plunger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.237,
+      0.828,
+      0.6137
+     ],
+     "limit": -0.05,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.237,
+      0.8296,
+      0.6
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_Pinball_01.interactions.json",
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Playfield",
+     "part": "Head and playfield",
      "swatch": 103,
      "hex": "#2F6F9F"
+    },
+    {
+     "part": "Cabinet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     },
     {
      "part": "Legs and rails",
@@ -4385,6 +5388,410 @@
      "part": "Coin door and speaker",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Art",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GH_Pinball_02",
+   "name": "Pinball machine, space",
+   "type": "appliances/service/pinball",
+   "tags": [
+    "arcade",
+    "diner",
+    "game",
+    "indoor",
+    "new",
+    "pinball",
+    "retro",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3716,
+   "size": [
+    0.728,
+    1.93,
+    1.408
+   ],
+   "glb": "models/GH_Pinball_02.glb",
+   "thumb": "thumbs/GH_Pinball_02.png",
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.215,
+      0.9294,
+      -0.226
+     ],
+     "limit": 75,
+     "rest": 0.0
+    },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.112,
+      0.8369,
+      0.49
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.068,
+      0.8369,
+      0.49
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Plunger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.237,
+      0.828,
+      0.6137
+     ],
+     "limit": -0.05,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.237,
+      0.8296,
+      0.6
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_Pinball_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cabinet",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Art background",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Head",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Legs and rails",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Screen art",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ]
+  },
+  {
+   "id": "GH_Pinball_03",
+   "name": "Pinball machine, haunted house",
+   "type": "appliances/service/pinball",
+   "tags": [
+    "arcade",
+    "diner",
+    "game",
+    "haunted",
+    "indoor",
+    "new",
+    "pinball",
+    "retro"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3282,
+   "size": [
+    0.728,
+    1.93,
+    1.408
+   ],
+   "glb": "models/GH_Pinball_03.glb",
+   "thumb": "thumbs/GH_Pinball_03.png",
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.215,
+      0.9294,
+      -0.226
+     ],
+     "limit": 75,
+     "rest": 0.0
+    },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.112,
+      0.8369,
+      0.49
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.068,
+      0.8369,
+      0.49
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Plunger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.237,
+      0.828,
+      0.6137
+     ],
+     "limit": -0.05,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.237,
+      0.8296,
+      0.6
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_Pinball_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cabinet",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Head and drain",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Legs and rails",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Playfield and ground art",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Coin door and speaker",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GH_SkeeBall_01",
+   "name": "Skee-ball lane",
+   "type": "appliances/service/skee-ball",
+   "tags": [
+    "arcade",
+    "ball",
+    "game",
+    "indoor",
+    "lane",
+    "new",
+    "retro",
+    "skee"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3396,
+   "size": [
+    0.78,
+    2.1,
+    3.015
+   ],
+   "glb": "models/GH_SkeeBall_01.glb",
+   "thumb": "thumbs/GH_SkeeBall_01.png",
+   "parts": {
+    "Ball1": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.7008,
+      1.3975
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball2": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.7049,
+      1.3195
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball3": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.7089,
+      1.2415
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball4": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.713,
+      1.1635
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball5": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.717,
+      1.0855
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_SkeeBall_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cabinet and cage",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Legs, gutter and back",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Rails and head",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Lane",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Front panel",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -4401,11 +5808,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 240,
+   "triangles": 2070,
    "size": [
     0.85,
     1.9,
-    0.863
+    0.873
    ],
    "glb": "models/GI_VendingMachine_01.glb",
    "thumb": "thumbs/GI_VendingMachine_01.png",
@@ -4418,9 +5825,9 @@
       0
      ],
      "pivot": [
-      -0.425,
+      -0.4105,
       1.1,
-      0.415
+      0.4155
      ],
      "limit": -100,
      "rest": -0.0
@@ -4434,8 +5841,8 @@
      ],
      "pivot": [
       -0.1,
-      0.32,
-      0.43
+      0.303,
+      0.4145
      ],
      "limit": -60,
      "rest": -0.0
@@ -4447,14 +5854,9 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 13,
      "hex": "#B8443B"
-    },
-    {
-     "part": "Shelves and handle",
-     "swatch": 2,
-     "hex": "#A9B4BC"
     },
     {
      "part": "Inside",
@@ -4462,9 +5864,9 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Display window",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Shelves and handle",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -10551,8 +11953,8 @@
     "new"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 64,
+   "interactive": true,
+   "triangles": 1984,
    "size": [
     2.04,
     1.3,
@@ -10560,24 +11962,106 @@
    ],
    "glb": "models/GH_LabBench_01.glb",
    "thumb": "thumbs/GH_LabBench_01.png",
-   "parts": {},
+   "parts": {
+    "DoorL1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.965,
+      0.41,
+      0.37
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorL2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.375,
+      0.41,
+      0.37
+     ],
+     "limit": 105,
+     "rest": 0.0
+    },
+    "Drawer": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.67,
+      0.76,
+      0.37
+     ],
+     "limit": -0.27,
+     "rest": 0.0
+    },
+    "DoorR1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.375,
+      0.41,
+      0.37
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorR2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.965,
+      0.41,
+      0.37
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GH_LabBench_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Fabric grey",
+     "part": "Worktop and inside",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Metal galv",
+     "part": "Cupboards",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Fittings",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Feet and sink",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -10593,11 +12077,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 56,
+   "triangles": 596,
    "size": [
     0.18,
-    0.383,
-    0.24
+    0.381,
+    0.28
    ],
    "glb": "models/GH_Microscope_01.glb",
    "thumb": "thumbs/GH_Microscope_01.png",
@@ -10608,12 +12092,17 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal galv",
+     "part": "Stage and eyepiece",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Knobs and lenses",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -10632,11 +12121,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 252,
+   "triangles": 1492,
    "size": [
     0.6,
     2.0,
-    0.825
+    0.842
    ],
    "glb": "models/GH_ServerRack_01.glb",
    "thumb": "thumbs/GH_ServerRack_01.png",
@@ -10647,14 +12136,19 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal dark",
+     "part": "Server fronts",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Handles and rails",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -11720,7 +13214,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 24,
+   "triangles": 256,
    "size": [
     0.5,
     0.7,
@@ -11733,12 +13227,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Glass",
+     "part": "Mirror",
      "swatch": 41,
      "hex": "#9FC8D8"
     }
@@ -11755,29 +13249,50 @@
     "shower"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 100,
+   "interactive": true,
+   "triangles": 888,
    "size": [
-    0.91,
+    0.92,
     2.0,
-    1.03
+    0.954
    ],
    "glb": "models/GH_Shower_01.glb",
    "thumb": "thumbs/GH_Shower_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.4035,
+      1.02,
+      0.43
+     ],
+     "limit": 92,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_Shower_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wall tiles",
      "swatch": 71,
      "hex": "#7FB3C8"
     },
     {
-     "part": "Porcelain",
+     "part": "Tray",
      "swatch": 59,
      "hex": "#EDEDE8"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -11794,11 +13309,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 56,
+   "triangles": 896,
    "size": [
     0.55,
     1.045,
-    0.42
+    0.428
    ],
    "glb": "models/GH_Sink_Bath_01.glb",
    "thumb": "thumbs/GH_Sink_Bath_01.png",
@@ -11808,14 +13323,19 @@
    "interactions": "models/GH_Sink_Bath_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Basin and pedestal",
      "swatch": 59,
      "hex": "#EDEDE8"
     },
     {
-     "part": "Metal galv",
+     "part": "Tap",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Copper",
+     "swatch": 70,
+     "hex": "#B06A3B"
     }
    ]
   },
@@ -11830,22 +13350,38 @@
     "toilet"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 88,
+   "interactive": true,
+   "triangles": 924,
    "size": [
     0.42,
-    0.65,
-    0.56
+    0.656,
+    0.582
    ],
    "glb": "models/GH_Toilet_01.glb",
    "thumb": "thumbs/GH_Toilet_01.png",
-   "parts": {},
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.425,
+      -0.07
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_Toilet_01.interactions.json",
    "paintable": [
     {
-     "part": "Porcelain",
+     "part": "Bowl and tank",
      "swatch": 59,
      "hex": "#EDEDE8"
     }
@@ -11864,11 +13400,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 252,
    "size": [
     0.7,
-    0.375,
-    0.12
+    0.382,
+    0.123
    ],
    "glb": "models/GH_TowelRail_01.glb",
    "thumb": "thumbs/GH_TowelRail_01.png",
@@ -11877,14 +13413,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Towel",
      "swatch": 63,
      "hex": "#56708F"
     },
     {
-     "part": "Metal galv",
+     "part": "Rail",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Towel stripe",
+     "swatch": 33,
+     "hex": "#E9DCC0"
     }
    ]
   },
@@ -11900,10 +13441,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 660,
    "size": [
     1.7,
-    0.75,
+    0.74,
     0.75
    ],
    "glb": "models/GH_Tub_01.glb",
@@ -11911,17 +13452,39 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Style",
+     "default": "Built-in",
+     "none": null,
+     "choices": [
+      {
+       "name": "Built-in",
+       "node": "Builtin_GH_Tub_01"
+      },
+      {
+       "name": "Claw-foot",
+       "node": "Clawfoot_GH_Tub_01"
+      }
+     ]
+    }
+   ],
    "interactions": "models/GH_Tub_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tub",
      "swatch": 59,
      "hex": "#EDEDE8"
     },
     {
-     "part": "Tile blue",
+     "part": "Wall tiles",
      "swatch": 71,
      "hex": "#7FB3C8"
+    },
+    {
+     "part": "Taps",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -11937,44 +13500,75 @@
     "sink"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 104,
+   "interactive": true,
+   "triangles": 1256,
    "size": [
     1.24,
     1.12,
-    0.64
+    0.671
    ],
    "glb": "models/GH_Sink_Kitchen_01.glb",
    "thumb": "thumbs/GH_Sink_Kitchen_01.png",
-   "parts": {},
+   "parts": {
+    "DoorL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.586,
+      0.45,
+      0.316
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.586,
+      0.45,
+      0.316
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_Sink_Kitchen_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Concrete",
-     "swatch": 46,
-     "hex": "#9A9A94"
-    },
-    {
-     "part": "Wood dark",
+     "part": "Door fronts",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Toe kick and basin inside",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Worktop",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Tap and handles",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -11993,11 +13587,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 196,
    "size": [
     0.07,
     1.28,
-    0.07
+    0.067
    ],
    "glb": "models/GL_BareBulb_01.glb",
    "thumb": "thumbs/GL_BareBulb_01.png",
@@ -12008,7 +13602,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cord",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -12016,6 +13610,11 @@
      "part": "Socket",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Contact",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -12031,7 +13630,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 232,
+   "triangles": 1104,
    "size": [
     1.8,
     1.08,
@@ -12049,8 +13648,8 @@
      ],
      "pivot": [
       -0.45,
-      1.04,
-      -0.47
+      1.0413,
+      -0.453
      ],
      "limit": -115,
      "rest": -0.0
@@ -12064,8 +13663,8 @@
      ],
      "pivot": [
       0.45,
-      1.04,
-      -0.47
+      1.0413,
+      -0.453
      ],
      "limit": -115,
      "rest": -0.0
@@ -12076,17 +13675,17 @@
    "interactions": "models/GI_Dumpster_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Container",
      "swatch": 39,
      "hex": "#3F7D3A"
     },
     {
-     "part": "Metal dark",
+     "part": "Lids and frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Black",
+     "part": "Wheels and grips",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -12106,7 +13705,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 200,
+   "triangles": 608,
    "size": [
     1.506,
     3.35,
@@ -12119,9 +13718,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Lamp housing",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Mast",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Lens",
@@ -12129,9 +13733,9 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Mast",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Feet and grips",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -12150,11 +13754,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 276,
    "size": [
-    0.36,
+    0.62,
     6.0,
-    1.07
+    1.195
    ],
    "glb": "models/GL_PoleLamp_01.glb",
    "thumb": "thumbs/GL_PoleLamp_01.png",
@@ -12165,7 +13769,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pole",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -12189,11 +13793,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 160,
+   "triangles": 680,
    "size": [
     0.54,
-    0.655,
-    0.54
+    0.658,
+    0.551
    ],
    "glb": "models/GI_TrashCan_01.glb",
    "thumb": "thumbs/GI_TrashCan_01.png",
@@ -12207,8 +13811,8 @@
      ],
      "pivot": [
       0.0,
-      0.6,
-      -0.26
+      0.611,
+      -0.284
      ],
      "limit": -100,
      "rest": -0.0
@@ -12219,14 +13823,9 @@
    "interactions": "models/GI_TrashCan_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bin and lid",
      "swatch": 2,
      "hex": "#A9B4BC"
-    },
-    {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
     }
    ]
   },
@@ -12243,11 +13842,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 716,
    "size": [
-    0.6,
+    0.61,
     0.4,
-    0.458
+    0.491
    ],
    "glb": "models/GH_AirConditioner_01.glb",
    "thumb": "thumbs/GH_AirConditioner_01.png",
@@ -12257,19 +13856,14 @@
    "interactions": "models/GH_AirConditioner_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Casing",
      "swatch": 69,
      "hex": "#EBDDB5"
     },
     {
-     "part": "Metal dark",
+     "part": "Vents",
      "swatch": 3,
      "hex": "#4A525A"
-    },
-    {
-     "part": "Fabric grey",
-     "swatch": 65,
-     "hex": "#8A8D91"
     }
    ]
   },
@@ -12285,11 +13879,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 244,
+   "triangles": 608,
    "size": [
     0.72,
     1.927,
-    0.78
+    0.798
    ],
    "glb": "models/GH_Boiler_01.glb",
    "thumb": "thumbs/GH_Boiler_01.png",
@@ -12299,17 +13893,17 @@
    "interactions": "models/GH_Boiler_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Casing",
      "swatch": 69,
      "hex": "#EBDDB5"
     },
     {
-     "part": "Metal dark",
+     "part": "Base and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Copper",
+     "part": "Pipes",
      "swatch": 70,
      "hex": "#B06A3B"
     }
@@ -12327,7 +13921,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 632,
    "size": [
     2.0,
     3.2,
@@ -12342,24 +13936,24 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Brickwork",
      "swatch": 67,
      "hex": "#A8553F"
     },
     {
-     "part": "Concrete",
+     "part": "Hearth and lintel",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Wood dark",
-     "swatch": 1,
-     "hex": "#6B4A2E"
-    },
-    {
-     "part": "Black",
+     "part": "Firebox",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Mantel",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -12376,7 +13970,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 168,
+   "triangles": 800,
    "size": [
     0.4,
     0.5,
@@ -12393,9 +13987,9 @@
       0
      ],
      "pivot": [
-      -0.2,
+      -0.193,
       0.0,
-      0.0575
+      0.058
      ],
      "limit": -110,
      "rest": -0.0
@@ -12406,19 +14000,24 @@
    "interactions": "models/GI_FuseBox_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Box and door",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Fabric grey",
+     "part": "Breaker panel",
      "swatch": 65,
      "hex": "#8A8D91"
     },
     {
-     "part": "Black",
+     "part": "Switches",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Latch",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -12434,11 +14033,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 716,
    "size": [
-    1.0,
-    0.63,
-    0.1
+    0.988,
+    0.68,
+    0.13
    ],
    "glb": "models/GH_Radiator_01.glb",
    "thumb": "thumbs/GH_Radiator_01.png",
@@ -12448,7 +14047,7 @@
    "interactions": "models/GH_Radiator_01.interactions.json",
    "paintable": [
     {
-     "part": "Body",
+     "part": "Radiator",
      "swatch": 68,
      "hex": "#F2F2EE"
     }
@@ -12470,11 +14069,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 236,
+   "triangles": 676,
    "size": [
     0.32,
     4.215,
-    0.185
+    0.184
    ],
    "glb": "models/GL_ServiceEntry_01.glb",
    "thumb": "thumbs/GL_ServiceEntry_01.png",
@@ -12483,7 +14082,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Conduit and meter box",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -12491,11 +14090,6 @@
      "part": "Meter ring, hub and fittings",
      "swatch": 3,
      "hex": "#4A525A"
-    },
-    {
-     "part": "Meter glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
     }
    ]
   },
@@ -12513,11 +14107,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 324,
+   "triangles": 584,
    "size": [
     2.0,
     8.215,
-    0.416
+    0.431
    ],
    "glb": "models/GL_UtilityPole_01.glb",
    "thumb": "thumbs/GL_UtilityPole_01.png",
@@ -12526,7 +14120,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pole",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -12557,7 +14151,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 552,
+   "triangles": 968,
    "size": [
     2.0,
     8.215,
@@ -12570,7 +14164,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pole",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -12601,11 +14195,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 492,
+   "triangles": 1232,
    "size": [
     2.0,
     8.215,
-    0.432
+    0.446
    ],
    "glb": "models/GL_UtilityPoleTransformer_01.glb",
    "thumb": "thumbs/GL_UtilityPoleTransformer_01.png",
@@ -12614,7 +14208,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pole",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -12648,11 +14242,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 208,
+   "triangles": 496,
    "size": [
-    0.52,
+    0.552,
     1.555,
-    0.605
+    0.613
    ],
    "glb": "models/GH_WaterHeater_01.glb",
    "thumb": "thumbs/GH_WaterHeater_01.png",
@@ -12662,14 +14256,19 @@
    "interactions": "models/GH_WaterHeater_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tank",
      "swatch": 68,
      "hex": "#F2F2EE"
     },
     {
-     "part": "Copper",
+     "part": "Pipes",
      "swatch": 70,
      "hex": "#B06A3B"
+    },
+    {
+     "part": "Controls",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -12685,30 +14284,46 @@
     "wood"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 104,
+   "interactive": true,
+   "triangles": 1082,
    "size": [
     0.55,
     1.8,
-    0.466
+    0.469
    ],
    "glb": "models/GH_WoodStove_01.glb",
    "thumb": "thumbs/GH_WoodStove_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1775,
+      0.42,
+      0.1945
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_WoodStove_01.interactions.json",
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Top, base and lining",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Stove body, door and legs",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -27014,103 +28629,43 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2060,
+   "triangles": 5674,
    "size": [
-    2.16,
-    1.68,
-    5.88
+    2.086,
+    1.845,
+    5.862
    ],
    "glb": "models/GV_Pickup_01.glb",
    "thumb": "thumbs/GV_Pickup_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.97,
-      1.05
+      0.9,
+      0.38,
+      1.75
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.96,
-      0.89,
-      0.93
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.96,
-      0.89,
-      0.11
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.96,
-      0.89,
-      0.93
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.96,
-      0.89,
-      0.11
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Tailgate": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.75,
-      -2.7
+      0.9,
+      0.38,
+      -1.7
      ],
-     "limit": -88.0,
+     "limit": 360.0,
      "rest": 0.0
     },
     "Wheel_FR": {
@@ -27143,34 +28698,109 @@
      "limit": 360.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Door_FR": {
+     "kind": "hinge",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
-      0.9,
-      0.38,
-      1.75
+      -0.94,
+      0.89,
+      0.93
      ],
-     "limit": 360.0,
+     "limit": 70.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.94,
+      0.89,
+      -0.06
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.94,
+      0.89,
+      0.93
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.94,
+      0.89,
+      -0.06
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.9,
-      0.38,
-      -1.7
+      0.0,
+      1.2046,
+      1.075
      ],
-     "limit": 360.0,
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.45,
+      0.994,
+      0.881
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Tailgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.79,
+      -2.66
+     ],
+     "limit": -88.0,
      "rest": 0.0
     }
    },
@@ -27179,29 +28809,29 @@
    "interactions": "models/GV_Pickup_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Frame and trim",
+     "part": "Trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Frame and engine",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
-     "part": "Bumpers and chrome",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
     },
     {
      "part": "Seats",
-     "swatch": 130,
-     "hex": "#5C6066"
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ],
    "aliases": [
@@ -27225,43 +28855,43 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1988,
+   "triangles": 3728,
    "size": [
-    2.92,
+    2.902,
     2.93,
-    3.92
+    3.91
    ],
    "glb": "models/GV_Tractor_01.glb",
    "thumb": "thumbs/GV_Tractor_01.png",
    "parts": {
-    "Engine_R": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
+      1,
       0,
-      0,
-      -1
+      0
      ],
      "pivot": [
-      -0.5,
-      1.5,
-      1.1
+      1.12,
+      0.85,
+      -0.5
      ],
-     "limit": 55.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Engine_L": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
+      1,
       0,
-      0,
-      -1
+      0
      ],
      "pivot": [
+      0.85,
       0.5,
-      1.5,
-      1.1
+      1.55
      ],
-     "limit": -55.0,
+     "limit": 360.0,
      "rest": 0.0
     },
     "Wheel_RR": {
@@ -27294,34 +28924,49 @@
      "limit": 360.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "Engine_R": {
+     "kind": "hinge",
      "axis": [
-      1,
       0,
-      0
+      0,
+      -1
      ],
      "pivot": [
-      1.12,
-      0.85,
-      -0.5
+      -0.485,
+      1.482,
+      1.1
      ],
-     "limit": 360.0,
+     "limit": 95.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Engine_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.485,
+      1.482,
+      1.1
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ToolLid": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.85,
-      0.5,
-      1.55
+      -0.61,
+      1.398,
+      -0.791
      ],
-     "limit": 360.0,
+     "limit": -100.0,
      "rest": 0.0
     }
    },
@@ -27390,43 +29035,43 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2020,
+   "triangles": 5632,
    "size": [
-    2.12,
+    2.09,
     2.52,
-    5.73
+    5.81
    ],
    "glb": "models/GV_Ambulance_White_01.glb",
    "thumb": "thumbs/GV_Ambulance_White_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.93,
-      2.0
+      0.9,
+      0.36,
+      1.75
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Door_FR": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
-      0,
       1,
+      0,
       0
      ],
      "pivot": [
-      -0.98,
-      0.755,
-      1.874
+      0.9,
+      0.36,
+      -1.75
      ],
-     "limit": 70.0,
+     "limit": 360.0,
      "rest": 0.0
     },
     "Wheel_FR": {
@@ -27459,6 +29104,21 @@
      "limit": 360.0,
      "rest": 0.0
     },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.95,
+      0.755,
+      1.874
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
     "Door_FL": {
      "kind": "hinge",
      "axis": [
@@ -27467,41 +29127,71 @@
       0
      ],
      "pivot": [
-      0.98,
+      0.95,
       0.755,
       1.874
      ],
      "limit": -70.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Hood": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.9,
-      0.36,
-      1.75
+      0.0,
+      1.2819,
+      2.015
      ],
-     "limit": 360.0,
+     "limit": -60.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "GloveBox": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.9,
-      0.36,
-      -1.75
+      -0.46,
+      1.169,
+      1.831
      ],
-     "limit": 360.0,
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "CabinetDoor_1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.64,
+      1.94,
+      -0.55
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "CabinetDoor_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.64,
+      1.94,
+      -1.95
+     ],
+     "limit": -95.0,
      "rest": 0.0
     },
     "RearDoor_R": {
@@ -27512,9 +29202,9 @@
       0
      ],
      "pivot": [
-      -0.98,
+      -0.935,
       1.45,
-      -2.7
+      -2.729
      ],
      "limit": 100.0,
      "rest": 0.0
@@ -27527,9 +29217,9 @@
       0
      ],
      "pivot": [
-      0.98,
+      0.935,
       1.45,
-      -2.7
+      -2.729
      ],
      "limit": -100.0,
      "rest": 0.0
@@ -27540,27 +29230,27 @@
    "interactions": "models/GV_Ambulance_White_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Underbody and trim",
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Stripe and cross",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
-     "part": "Engine, cargo floor and exhaust",
+     "part": "Floor and engine",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Bumpers and chrome",
+     "part": "Bumpers",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -27572,6 +29262,9 @@
    "type": "vehicles/road/motorcycle",
    "tags": [
     "bike",
+    "black",
+    "blue",
+    "green",
     "modern",
     "new",
     "red",
@@ -27579,11 +29272,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1120,
+   "triangles": 2714,
    "size": [
     0.9,
-    1.335,
-    2.04
+    1.36,
+    2.046
    ],
    "glb": "models/GV_Motorcycle_01.glb",
    "thumb": "thumbs/GV_Motorcycle_01.png",
@@ -27624,29 +29317,37 @@
    "interactions": "models/GV_Motorcycle_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 13,
      "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
     },
     {
-     "part": "Forks, rims and exhaust",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
     },
     {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
     },
     {
-     "part": "Engine and mechanics",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Frame and seat",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
     }
    ],
    "aliases": [
@@ -27658,6 +29359,7 @@
    "name": "Sheriff's cruiser",
    "type": "vehicles/road/police",
    "tags": [
+    "black",
     "car",
     "emergency",
     "enforcement",
@@ -27669,43 +29371,73 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2088,
+   "triangles": 5978,
    "size": [
-    1.92,
-    1.47,
-    4.93
+    2.03,
+    1.645,
+    5.045
    ],
    "glb": "models/GV_Police_Sheriff_01.glb",
    "thumb": "thumbs/GV_Police_Sheriff_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.68,
-      0.95
+      0.82,
+      0.345,
+      1.35
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Trunk": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.71,
-      -0.95
+      0.82,
+      0.345,
+      -1.35
      ],
-     "limit": 60.0,
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
      "rest": 0.0
     },
     "Door_FR": {
@@ -27716,7 +29448,7 @@
       0
      ],
      "pivot": [
-      -0.88,
+      -0.895,
       0.63,
       0.824
      ],
@@ -27731,41 +29463,11 @@
       0
      ],
      "pivot": [
-      -0.88,
+      -0.895,
       0.63,
-      0.024
+      -0.3
      ],
      "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      -1.35
-     ],
-     "limit": 360.0,
      "rest": 0.0
     },
     "Door_FL": {
@@ -27776,7 +29478,7 @@
       0
      ],
      "pivot": [
-      0.88,
+      0.895,
       0.63,
       0.824
      ],
@@ -27791,41 +29493,56 @@
       0
      ],
      "pivot": [
-      0.88,
+      0.895,
       0.63,
-      0.024
+      -0.3
      ],
      "limit": -70.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Hood": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.8,
-      0.33,
-      1.35
+      0.0,
+      0.9739,
+      0.975
      ],
-     "limit": 360.0,
+     "limit": -60.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "GloveBox": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.8,
-      0.33,
-      -1.35
+      -0.43,
+      0.674,
+      0.769
      ],
-     "limit": 360.0,
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
      "rest": 0.0
     }
    },
@@ -27834,29 +29551,29 @@
    "interactions": "models/GV_Police_Sheriff_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Body",
+     "part": "Engine and trim",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Doors and roof",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Stripe",
-     "swatch": 21,
-     "hex": "#B79A6A"
-    },
-    {
-     "part": "Bumpers and chrome",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -27881,135 +29598,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2052,
+   "triangles": 5584,
    "size": [
-    1.92,
-    1.38,
-    4.93
+    1.96,
+    1.505,
+    4.94
    ],
    "glb": "models/GV_Sedan_01.glb",
    "thumb": "thumbs/GV_Sedan_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.68,
-      0.95
-     ],
-     "limit": -60.0,
-     "rest": 0.0
-    },
-    "Trunk": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.71,
-      -0.95
-     ],
-     "limit": 60.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.88,
-      0.63,
-      0.824
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.88,
-      0.63,
-      0.024
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      -1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.88,
-      0.63,
-      0.824
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.88,
-      0.63,
-      0.024
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
     "Wheel_FL": {
      "kind": "spin",
      "axis": [
@@ -28018,7 +29615,7 @@
       0
      ],
      "pivot": [
-      0.8,
+      0.82,
       0.33,
       1.35
      ],
@@ -28033,11 +29630,146 @@
       0
      ],
      "pivot": [
-      0.8,
+      0.82,
       0.33,
       -1.35
      ],
      "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9736,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
      "rest": 0.0
     }
    },
@@ -28114,144 +29846,25 @@
    "tags": [
     "abandoned",
     "car",
+    "crashed",
     "damaged",
     "modern",
-    "rusty",
+    "red",
     "suburban",
     "urban",
     "wreck"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1736,
+   "triangles": 5798,
    "size": [
-    2.402,
-    1.417,
-    4.98
+    2.675,
+    1.973,
+    4.852
    ],
    "glb": "models/GV_Sedan_Damaged_01.glb",
    "thumb": "thumbs/GV_Sedan_Damaged_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.0292,
-      0.7008,
-      0.9502
-     ],
-     "limit": -60.0,
-     "rest": -13.3
-    },
-    "Trunk": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0603,
-      0.7323,
-      -0.9476
-     ],
-     "limit": 60.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.9033,
-      0.6706,
-      0.7832
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.8659,
-      0.6712,
-      -0.016
-     ],
-     "limit": 70.0,
-     "rest": 23.4
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8546,
-      0.3685,
-      1.3118
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.7285,
-      0.3706,
-      -1.3853
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.8544,
-      0.6312,
-      0.8654
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.8918,
-      0.6318,
-      0.0662
-     ],
-     "limit": -70.0,
-     "rest": -17.1
-    },
     "Wheel_FL": {
      "kind": "spin",
      "axis": [
@@ -28260,9 +29873,9 @@
       0
      ],
      "pivot": [
-      0.7432,
-      0.3326,
-      1.3865
+      0.82,
+      0.24,
+      1.35
      ],
      "limit": 360.0,
      "rest": 0.0
@@ -28275,12 +29888,147 @@
       0
      ],
      "pivot": [
-      0.8694,
-      0.3348,
-      -1.3106
+      0.82,
+      0.33,
+      -1.35
      ],
      "limit": 360.0,
      "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 16.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": -38.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9736,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": -46.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
+     "rest": 11.0
     }
    },
    "clips": [],
@@ -28290,24 +30038,29 @@
    "interactions": "models/GV_Sedan_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
     },
     {
-     "part": "Windows",
-     "swatch": 61,
-     "hex": "#1E2A33"
+     "part": "Engine",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
     },
     {
-     "part": "Bumpers and trim",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ],
    "aliases": [
@@ -28329,135 +30082,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2076,
+   "triangles": 5990,
    "size": [
-    1.92,
-    1.53,
-    4.93
+    1.96,
+    1.735,
+    4.97
    ],
    "glb": "models/GV_Taxi_Yellow_01.glb",
    "thumb": "thumbs/GV_Taxi_Yellow_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.68,
-      0.95
-     ],
-     "limit": -60.0,
-     "rest": 0.0
-    },
-    "Trunk": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.71,
-      -0.95
-     ],
-     "limit": 60.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.88,
-      0.63,
-      0.824
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.88,
-      0.63,
-      0.024
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      -1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.88,
-      0.63,
-      0.824
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.88,
-      0.63,
-      0.024
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
     "Wheel_FL": {
      "kind": "spin",
      "axis": [
@@ -28466,7 +30099,7 @@
       0
      ],
      "pivot": [
-      0.8,
+      0.82,
       0.33,
       1.35
      ],
@@ -28481,11 +30114,146 @@
       0
      ],
      "pivot": [
-      0.8,
+      0.82,
       0.33,
       -1.35
      ],
      "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9739,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
      "rest": 0.0
     }
    },
@@ -28494,24 +30262,29 @@
    "interactions": "models/GV_Taxi_Yellow_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Underbody and trim",
+     "part": "Engine",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Bumpers and chrome",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -28529,43 +30302,43 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1960,
+   "triangles": 5004,
    "size": [
-    2.12,
-    2.43,
-    5.73
+    2.09,
+    2.272,
+    5.81
    ],
    "glb": "models/GV_Van_01.glb",
    "thumb": "thumbs/GV_Van_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.93,
-      2.0
+      0.9,
+      0.36,
+      1.75
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Door_FR": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
-      0,
       1,
+      0,
       0
      ],
      "pivot": [
-      -0.98,
-      0.755,
-      1.874
+      0.9,
+      0.36,
+      -1.75
      ],
-     "limit": 70.0,
+     "limit": 360.0,
      "rest": 0.0
     },
     "Wheel_FR": {
@@ -28598,6 +30371,21 @@
      "limit": 360.0,
      "rest": 0.0
     },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.95,
+      0.755,
+      1.874
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
     "Door_FL": {
      "kind": "hinge",
      "axis": [
@@ -28606,41 +30394,56 @@
       0
      ],
      "pivot": [
-      0.98,
+      0.95,
       0.755,
       1.874
      ],
      "limit": -70.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "SideDoor": {
+     "kind": "slide",
      "axis": [
-      1,
       0,
-      0
+      0,
+      -1
      ],
      "pivot": [
-      0.9,
-      0.36,
-      1.75
+      -0.986,
+      0.5,
+      0.81
      ],
-     "limit": 360.0,
+     "limit": 0.85,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "Hood": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.9,
-      0.36,
-      -1.75
+      0.0,
+      1.2819,
+      2.015
      ],
-     "limit": 360.0,
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.46,
+      1.169,
+      1.831
+     ],
+     "limit": -80.0,
      "rest": 0.0
     },
     "RearDoor_R": {
@@ -28651,9 +30454,9 @@
       0
      ],
      "pivot": [
-      -0.98,
+      -0.935,
       1.45,
-      -2.7
+      -2.729
      ],
      "limit": 100.0,
      "rest": 0.0
@@ -28666,9 +30469,9 @@
       0
      ],
      "pivot": [
-      0.98,
+      0.935,
       1.45,
-      -2.7
+      -2.729
      ],
      "limit": -100.0,
      "rest": 0.0
@@ -28679,29 +30482,29 @@
    "interactions": "models/GV_Van_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Underbody and trim",
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Engine, cargo floor and exhaust",
+     "part": "Floor and engine",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Bumpers and chrome",
+     "part": "Bumpers",
      "swatch": 2,
      "hex": "#A9B4BC"
-    },
-    {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
     }
    ],
    "aliases": [

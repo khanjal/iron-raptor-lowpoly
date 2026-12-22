@@ -414,7 +414,7 @@ def tumbleweed_round():
 def tumbleweed_flattened():
     """A wind-flattened tumbleweed: a ball of forking stems pressed in on one side, the snapped root showing."""
     p = Prop("NT_Tumbleweed_02")
-    weed = Radial(13, 76, 58, 764)
+    weed = Radial(13, 76, 58, 766)
     turn = Matrix.Rotation(radians(105), 3, "Y")                  # tumbled over: the snapped root is out to one side
 
     def shape(pt):
