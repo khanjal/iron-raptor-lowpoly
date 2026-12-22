@@ -2149,7 +2149,7 @@
   "alien_grey": "Legs",
   "alien_dark": "Belly",
   "leather_brown": "Seats"
-  },
+ },
  "GN_Cow_faceted_01": {
   "black": "Patches, head and tail tip",
   "pink": "Muzzle and udder",
@@ -2490,5 +2490,145 @@
   ],
   "$main": "Skin",
   "mould": "Belly"
+ },
+ "CP_GasCanister_01": {
+  "$main": "Label stripe",
+  "metal_dark": "Valve and foot",
+  "label_white": "Label",
+  "metal_galv": "Can"
+ },
+ "CP_MessKit_01": {
+  "$main": "Tins",
+  "metal_galv": "Rims and cutlery"
+ },
+ "CP_EnamelMug_02": {
+  "$main": "Post",
+  "enamel_white": "Mugs",
+  "truck_blue": "Blue mug",
+  "label_red": "Red mug",
+  "wood_light": "Pegs and cut wood"
+ },
+ "CP_FryingPan_01": {
+  "$main": "Pan",
+  "black": "Cooking face and base",
+  "metal_galv": "Bare edge"
+ },
+ "CP_FryingPan_02": {
+  "$main": "Pan",
+  "metal_galv": "Handle",
+  "rubber": "Grip"
+ },
+ "CP_CampPot_02": {
+  "$main": "Pots",
+  "navy": "Rims",
+  "label_red": "Red pot",
+  "truck_blue": "Blue pot",
+  "tractor_green": "Green pot"
+ },
+ "CP_Stove_01": {
+  "$main": "Burner",
+  "metal_dark": "Supports",
+  "label_white": "Canister label",
+  "truck_blue": "Canister",
+  "black": "Burner head"
+ },
+ "CP_FireGrate_01": {
+  "$main": "Frame and legs",
+  "metal_galv": "Bars"
+ },
+ "CP_FirePit_01": {
+  "$main": "Ring wall",
+  "fur_grey": "Ash",
+  "black": "Inside and charcoal",
+  "metal_galv": "Bars and bolts",
+  "rust_dark": "Rim"
+ },
+ "CP_MarshmallowStick_01": {
+  "$main": "Sticks",
+  "wood_light": "Peeled grips",
+  "enamel_white": "Marshmallow",
+  "crust": "Toasting"
+ },
+ "CP_FireTripod_01": {
+  "$main": "Poles",
+  "rubber": "Pot foot",
+  "metal_dark": "Chain and handle",
+  "black": "Pot",
+  "tan": "Rope"
+ },
+ "CP_Binoculars_01": {
+  "$main": "Prism bodies",
+  "black": "Barrels",
+  "rubber": "Eyecups and focus wheel",
+  "metal_dark": "Bridge",
+  "glass": "Lenses"
+ },
+ "CP_BearCanister_01": {
+  "$main": "Ends",
+  "alien_dark": "Drum",
+  "metal_dark": "Lid",
+  "paint_white": "Label band"
+ },
+ "CP_Hatchet_01": {
+  "$main": "Handle",
+  "metal_dark": "Head",
+  "dark_brown": "Grip"
+ },
+ "CP_Map_01": {
+  "$main": "Paper",
+  "fabric_green": "Woods"
+ },
+ "CP_Map_02": {
+  "$main": "Paper",
+  "tan": "Cover"
+ },
+ "CP_TentPegs_01": {
+  "$main": "Cord band and grip",
+  "metal_galv": "Pegs",
+  "rubber": "Mallet head",
+  "wood_light": "Mallet handle"
+ },
+ "CP_TrekkingPoles_01": {
+  "$main": "Upper shafts",
+  "metal_galv": "Lower shafts",
+  "black": "Baskets and loops",
+  "rubber": "Grips",
+  "metal_dark": "Collars"
+ },
+ "CP_Headlamp_01": {
+  "$main": "Band",
+  "rubber": "Lamp box",
+  "basket_orange": "Button and tab",
+  "metal_galv": "Lens rim"
+ },
+ "CP_BaitBucket_01": {
+  "$main": "Pail",
+  "dirt": "Soil",
+  "metal_dark": "Handle and ears"
+ },
+ "CP_Creel_01": {
+  "$main": "Weave",
+  "tan_uniform": "Weave shading",
+  "wood_dark": "Base and lid top",
+  "wood_light": "Lid edge",
+  "leather_brown": "Strap"
+ },
+ "CP_LandingNet_01": {
+  "$main": "Net cords",
+  "metal_galv": "Hoop and shaft",
+  "wood_light": "Grip"
+ },
+ "CP_Lures_01": {
+  "$main": "Board",
+  "label_blue": "Plug",
+  "gold": "Spoon",
+  "office_grey": "Hooks",
+  "label_red": "Float"
+ },
+ "CP_RodHolder_01": {
+  "$main": "Spike",
+  "metal_dark": "Rest and collar",
+  "office_grey": "Stem",
+  "black": "Fork"
  }
 }

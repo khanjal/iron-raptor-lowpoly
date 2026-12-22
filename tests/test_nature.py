@@ -2,7 +2,10 @@
 solid is closed and right side out, nothing floats loose and the size is the brief's (docs/assets/briefs/nature.md)."""
 import json
 import unittest
-from itertools import islice
+from collections import Counter
+from functools import cached_property, lru_cache
+from itertools import chain
+from math import dist
 
 from tests import glbflicker
 from tests.glbrig import accessor, cross, dot, hit, read, sub
@@ -11,7 +14,8 @@ from tests.test_furniture_hinges import ROOT, add, rotate
 MOUNT = 0.002       # m: how near the floor, or a hanging model's mount, a model has to reach
 SHARE = 0.15        # how far a size may be from the brief's
 HANGING = ("nature/cave/stalactite", "nature/ice/icicles")
-SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01", "NT_LogPile_02")      # loose stones, pads or billets lying apart
+SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01", "NT_LogPile_02",     # loose stones, pads or billets lying apart
+             "NT_SteppingStones_01", "NT_SteppingStones_02")
 RAY = (0.3713, 0.5571, 0.7431)
 # width, depth, height in metres, as the brief's table has them; None where it gives no number
 SIZES = {
@@ -37,37 +41,59 @@ SIZES = {
 }
 
 
-def models():
+def assets(types):
+    """The manifest's entries whose type starts with `types` (a string or a tuple of them)."""
     manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-    return [a for a in manifest["assets"] if a["type"].startswith("nature/") and a["id"].startswith("NT_")]
+    return [a for a in manifest["assets"] if a["type"].startswith(types)]
 
 
+def terrain_tables():
+    """The size tables of tests/test_terrain.py: the terrain pieces and the water's edge. Imported here, as that module imports this one."""
+    from tests import test_terrain
+    return test_terrain.SPEC, test_terrain.WATER_SPEC
+
+
+def models():
+    return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_")]
+
+
+@lru_cache(maxsize=None)
 def coloured(path):
-    """The triangles of a model (glTF axes) and the palette cell of each: the colour is where a corner sits in the palette texture."""
+    """The triangles of a model (glTF axes) and the palette cell of each: the colour is where a corner sits in the palette texture.
+    Read once a model, for every rule: do not change what it returns."""
     doc, blob = read(path)
     tris, colours = [], []
 
+    def as_is(v):
+        return v
+
     def walk(index, place):
         node = doc["nodes"][index]
-        here = lambda v: place(add(rotate(node.get("rotation", (0, 0, 0, 1)), v), node.get("translation", (0, 0, 0))))
+        turn, move = node.get("rotation"), node.get("translation")
+        here = (lambda v: place(add(rotate(turn or (0, 0, 0, 1), v), move or (0, 0, 0)))) if turn or move else place
         for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
-            points = [here(v) for v in accessor(doc, blob, prim["attributes"]["POSITION"])]
-            uvs = accessor(doc, blob, prim["attributes"]["TEXCOORD_0"])
+            points = accessor(doc, blob, prim["attributes"]["POSITION"])
+            if here is not as_is:
+                points = [here(v) for v in points]
+            cells = [(int(u * 16), int(v * 16)) for u, v in accessor(doc, blob, prim["attributes"]["TEXCOORD_0"])]
             order = [i[0] for i in accessor(doc, blob, prim["indices"])]
             for k in range(0, len(order), 3):
                 tris.append(tuple(points[i] for i in order[k:k + 3]))
-                colours.append(tuple(int(c * 16) for c in uvs[order[k]]))
+                colours.append(cells[order[k]])
         for child in node.get("children", []):
             walk(child, here)
 
     for root in doc["scenes"][doc.get("scene", 0)]["nodes"]:
-        walk(root, lambda v: v)
+        walk(root, as_is)
     return tris, colours
 
 
 def welded(tris):
-    seen = {}
-    return [tuple(seen.get(p) or seen.setdefault(p, (round(p[0], 5), round(p[1], 5), round(p[2], 5))) for p in tri) for tri in tris]
+    """The same triangles with corners that round to one point made that one point."""
+    points = dict.fromkeys(chain.from_iterable(tris))
+    for x, y, z in points:
+        points[x, y, z] = (round(x, 5), round(y, 5), round(z, 5))
+    return [(points[a], points[b], points[c]) for a, b, c in tris]
 
 
 def edges(tri):
@@ -77,9 +103,9 @@ def edges(tri):
 
 def solids(tris):
     """The triangles grouped into the parts that are joined edge to edge."""
-    by_edge = {}
-    for i, tri in enumerate(tris):
-        for e in edges(tri):
+    by_edge, sides = {}, [edges(tri) for tri in tris]
+    for i, side in enumerate(sides):
+        for e in side:
             by_edge.setdefault(e, []).append(i)
     seen, out = set(), []
     for start in range(len(tris)):
@@ -88,9 +114,9 @@ def solids(tris):
         seen.add(start)
         group, todo = [], [start]
         while todo:
-            tri = tris[todo.pop()]
-            group.append(tri)
-            fresh = [j for e in edges(tri) for j in by_edge[e] if j not in seen]
+            at = todo.pop()
+            group.append(tris[at])
+            fresh = [j for e in sides[at] for j in by_edge[e] if j not in seen]
             seen.update(fresh)
             todo.extend(fresh)
         out.append(group)
@@ -98,11 +124,15 @@ def solids(tris):
 
 
 def closed(solid):
-    count = {}
-    for tri in solid:
-        for e in edges(tri):
-            count[e] = count.get(e, 0) + 1
-    return all(n == 2 for n in count.values())
+    return set(Counter(chain.from_iterable(map(edges, solid))).values()) <= {2}
+
+
+def surface_faults(parts):
+    """The solids that are open, turned over in part, inside out or flat."""
+    shut = [closed(part) for part in parts]
+    out = [f"solid {i} is open" for i, whole in enumerate(shut) if not whole]
+    out += [f"solid {i} has a face turned over" for i, part in enumerate(parts) if shut[i] and not one_way(part)]
+    return out + [f"solid {i} is inside out or flat" for i, part in enumerate(parts) if volume(part) <= 0]
 
 
 def volume(solid):
@@ -121,16 +151,10 @@ def box_of(points):
     return min(xs) - SLACK, min(ys) - SLACK, min(zs) - SLACK, max(xs) + SLACK, max(ys) + SLACK, max(zs) + SLACK
 
 
-def shares_box(a, boxed):
-    """The faces of `boxed` whose box meets the box of face a; they are sorted along x."""
-    _, y0, z0, x1, y1, z1 = a.box
-    x0 = a.box[0]
-    for b in boxed:
-        u0, v0, w0, u1, v1, w1 = b.box
-        if u0 > x1:
-            return
-        if u1 >= x0 and v0 <= y1 and v1 >= y0 and w0 <= z1 and w1 >= z0:
-            yield b
+def boxes_meet(a, b):
+    _, y0, z0, _, y1, z1 = a.box
+    _, v0, w0, _, v1, w1 = b.box
+    return v0 <= y1 and v1 >= y0 and w0 <= z1 and w1 >= z0
 
 
 def apart(a, b):
@@ -144,8 +168,14 @@ class Solid:
     def __init__(self, tris):
         self.tris = tris
         self.box = box_of([p for tri in tris for p in tri])
-        self.faces = [(tri, box_of(tri)) for tri in tris]
-        self.edges = [(p, sub(q, p), box_of((p, q))) for p, q in {e for tri in tris for e in edges(tri)}]
+
+    @cached_property
+    def faces(self):
+        return [(tri, box_of(tri)) for tri in self.tris]
+
+    @cached_property
+    def edges(self):
+        return [(p, sub(q, p), box_of((p, q))) for p, q in {e for tri in self.tris for e in edges(tri)}]
 
 
 def pierces(a, b):
@@ -210,6 +240,7 @@ def loose(boxed, hanging, scattered):
 
 
 FLAT = 1e-4          # m: faces this near one plane are in it (less for a model under half a metre)
+FACING = 0.999       # cosine of the widest angle between the normals of faces in one plane
 PATCH = 1e-6         # m2: an overlap smaller than this is not seen (less, by the square, for a small model)
 
 
@@ -221,6 +252,7 @@ class Face:
         self.tri, self.solid, self.colour, self.area = tri, solid, colour, size / 2
         self.normal = tuple(v / size for v in n) if size else (0.0, 0.0, 0.0)
         self.box = box_of(tri)
+        self.low, self.high = self.box[:3], self.box[3:]
 
 
 def shared(a, b):
@@ -261,7 +293,7 @@ def seen(point, normal, boxed, tol):
 def clashes(a, b, tol):
     """Whether two faces lie in one plane in a way that could flicker: two colours, or one colour on two solids facing the same way."""
     facing = dot(a.normal, b.normal)
-    if abs(facing) < 0.999 or (a.colour == b.colour and (a.solid == b.solid or facing < 0)):
+    if abs(facing) < FACING or (a.colour == b.colour and (a.solid == b.solid or facing < 0)):
         return False
     return all(abs(dot(sub(v, a.tri[0]), a.normal)) <= tol for v in b.tri)
 
@@ -274,18 +306,20 @@ def flicker(parts, colours, boxed):
     tol, least = max(2e-5, FLAT * scale), PATCH * scale * scale
     faces = [Face(tri, i, colours.get(tri)) for i, part in enumerate(parts) for tri in part]
     faces = sorted((f for f in faces if f.area > least), key=lambda f: f.box[0])
+    near = sorted((i, j) for j, second, earlier in glbflicker.in_reach(faces, FACING, 0, 0.0, either=True)
+                  for i in earlier if boxes_meet(faces[i], second))
     out = []
-    for i, first in enumerate(faces):
-        for second in shares_box(first, islice(faces, i + 1, None)):
-            a, b = (first, second) if first.area >= second.area else (second, first)
-            if not clashes(a, b, tol):
-                continue
-            common = shared(a, b)
-            if len(common) < 3 or area_of(common, a.normal) <= least:
-                continue
-            middle = tuple(sum(v[k] for v in common) / len(common) for k in range(3))
-            if abs(middle[1]) > tol and seen(middle, a.normal, boxed, tol):      # a face in the floor or the mount is never seen
-                out.append((a.solid, b.solid, area_of(common, a.normal) * 1e6, tuple(round(v, 3) for v in middle)))
+    for i, j in near:
+        first, second = faces[i], faces[j]
+        a, b = (first, second) if first.area >= second.area else (second, first)
+        if not clashes(a, b, tol):
+            continue
+        common = shared(a, b)
+        if len(common) < 3 or area_of(common, a.normal) <= least:
+            continue
+        middle = tuple(sum(v[k] for v in common) / len(common) for k in range(3))
+        if abs(middle[1]) > tol and seen(middle, a.normal, boxed, tol):      # a face in the floor or the mount is never seen
+            out.append((a.solid, b.solid, area_of(common, a.normal) * 1e6, tuple(round(v, 3) for v in middle)))
     return out
 
 
@@ -354,7 +388,7 @@ def slivers(tris):
     out = []
     for a, b, c in tris:
         n = cross(sub(b, a), sub(c, a))
-        longest = max(dot(v, v) for v in (sub(b, a), sub(c, b), sub(a, c))) ** 0.5
+        longest = max(dist(a, b), dist(b, c), dist(c, a))
         if longest > extent / 50 and dot(n, n) ** 0.5 / longest < extent / SLENDER and any(abs(p[1]) > 1e-4 for p in (a, b, c)):
             out.append((round(longest * 1000), a))
     return out
@@ -368,9 +402,7 @@ def faults(tris, size, hanging=False, scattered=False, colours=None):
     out = [f"the {'mount' if hanging else 'foot'} is at {end:.3f}"] if abs(end) > MOUNT else []
     parts = solids(tris)
     boxed = [Solid(part) for part in parts]
-    out += [f"solid {i} is open" for i, part in enumerate(parts) if not closed(part)]
-    out += [f"solid {i} has a face turned over" for i, part in enumerate(parts) if closed(part) and not one_way(part)]
-    out += [f"solid {i} is inside out or flat" for i, part in enumerate(parts) if volume(part) <= 0]
+    out += surface_faults(parts)
     out += [f"solid {i} {why}" for i, why in sorted(loose(boxed, hanging, scattered).items())]
     found = flicker(parts, colour_of, boxed)
     if found:
@@ -388,13 +420,16 @@ def box(lo, hi):
 
 class NatureModels(unittest.TestCase):
     def test_every_model_has_its_size(self):
-        self.assertEqual(sorted(a["id"] for a in models()), sorted(SIZES))
+        tabled = [aid for table in (SIZES, *terrain_tables()) for aid in table]
+        self.assertEqual(sorted(a["id"] for a in models()), sorted(tabled))          # each in exactly one table
 
     def test_models_are_sound(self):
+        elsewhere = {aid for table in terrain_tables() for aid in table}             # their sizes are checked there
         for a in models():
             with self.subTest(a["id"]):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
-                self.assertEqual(faults(tris, SIZES[a["id"]], a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
+                size = (None, None, None) if a["id"] in elsewhere else SIZES[a["id"]]
+                self.assertEqual(faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
                 self.assertEqual(slivers(welded(tris)), [])
                 if a["id"] in LOOSE:
                     self.assertEqual(heap_faults(tris), [])
@@ -486,6 +521,349 @@ class TheCheckFails(unittest.TestCase):
 
     def test_wrong_size(self):
         self.check(box((-0.5, 0, -0.5), (0.5, 2, 0.5)), "h is")
+
+
+# ---- grass (docs/assets/briefs/nature-ground.md): many blades that go into the ground, so it has rules of its own
+GRASS = "nature/grass/"
+GRASS_HEIGHTS = {"lawn": (0.06, 0.09), "medium": (0.18, 0.28), "meadow": (0.45, 0.7), "dry": (0.25, 0.4), "wind": (0.3, 0.45),
+                 "tussock": (0.35, 0.5), "seed": (0.5, 0.8), "wheat": (0.6, 0.8), "marsh": (0.6, 0.9)}
+PATCHES = {"01": (0.5, 0.08), "02": (1.0, 0.08), "03": (2.0, 0.12)}        # nominal size across, depth of the roots
+DENSE_MOST = {"01": 800, "02": 800, "03": 1200}                        # a dense patch's mat takes triangles of its own
+STRIPS = {"01": 1.0, "02": 2.0, "03": 1.0, "04": 2.0, "05": 2.0, "06": 2.0}  # length
+TUFT_ROOTS, STRIP_ROOTS = 0.05, 0.12
+# triangles of the kinds that take more than the rest: {kind: {(form, number) or "tuft": most}}
+GRASS_MOST = {"Marsh": {"tuft": 190, ("Patch", "02"): 1000, ("Patch", "03"): 1150, ("Dense", "01"): 1190, ("Dense", "02"): 1150,
+                        ("Dense", "03"): 1700},
+              "Tussock": {"tuft": 185, ("Patch", "03"): 950, ("Dense", "01"): 930, ("Dense", "02"): 960,
+                          ("Dense", "03"): 1400}}
+SHORTEST, TALLEST = 0.85, 1.12        # how far a height may be from the kind's range
+FOOTPRINT, GROUND = 0.1, 0.05         # a patch's or strip's size is its extent below GROUND, within this share of the nominal size
+
+
+def grass_rules(aid):
+    """(roots' depth, most triangles, footprint (width, depth; None where free)) of a grass model."""
+    number = aid[-2:]
+    words = aid.removeprefix("NT_Grass").split("_")                 # kind, form (none for a tuft), number
+    form = words[1] if len(words) == 3 else "tuft"
+    more = GRASS_MOST.get(words[0], {})
+    if "Dense" in aid:
+        across, depth = PATCHES[number]
+        return depth, more.get((form, number), DENSE_MOST[number]), (across, across)
+    if "Strip" in aid:
+        return STRIP_ROOTS, 800, (STRIPS[number], None)
+    if "Patch" in aid:
+        across, depth = PATCHES[number]
+        return depth, more.get((form, number), 800), (across, across)
+    return TUFT_ROOTS, more.get("tuft", 150), (None, None)
+
+
+def floating(boxed):
+    """The solids that are not held: a solid is held by the ground when its foot is below it, or by touching a held one."""
+    held = {i for i, a in enumerate(boxed) if min(heights(a.tris)) < 0}
+    todo, free = list(held), set(range(len(boxed))) - held
+    while todo:
+        i = todo.pop()
+        found = {j for j in free if touches(boxed[i], boxed[j])}
+        free -= found
+        todo.extend(found)
+    return sorted(free)
+
+
+def planted_faults(tris, depth, most, footprint):
+    """What is wrong with a plant that goes into the ground, or a thing that lies on it (glTF axes, welded): roots, triangles,
+    footprint, solids. `depth` is (the least, the most) its lowest point is under the ground."""
+    low = min(heights(tris))
+    shallow, deep = depth
+    out = [] if -deep - MOUNT <= low <= MOUNT - shallow else [f"the roots are at {low:.3f}, not {-shallow} to {-deep}"]
+    if len(tris) > most:
+        out.append(f"{len(tris)} triangles")
+    near = [p for tri in tris for p in tri if p[1] < GROUND]
+    for axis, k, want in (("w", 0, footprint[0]), ("d", 2, footprint[1])):
+        got = max(p[k] for p in near) - min(p[k] for p in near)
+        if want and abs(got - want) > FOOTPRINT * want:
+            out.append(f"{axis} at the ground is {got:.3f}, not {want}")
+    parts = solids(tris)
+    out += surface_faults(parts)
+    return out + [f"solid {i} touches nothing that stands in the ground" for i in floating([Solid(part) for part in parts])]
+
+
+def grass_faults(tris, depth, most, footprint, height):
+    """What is wrong with a grass model made of `tris` (glTF axes)."""
+    tris = welded(tris)
+    top = max(heights(tris))
+    out = planted_faults(tris, (depth, depth), most, footprint)
+    if not height[0] * SHORTEST <= top <= height[1] * TALLEST:
+        out.append(f"h is {top:.3f}, not {height}")
+    return out
+
+
+class GrassModels(unittest.TestCase):
+    def test_every_grass_is_there(self):
+        self.assertEqual(len(assets(GRASS)), 87)
+
+    def test_grass_is_sound(self):
+        for a in assets(GRASS):
+            with self.subTest(a["id"]):
+                low, high = GRASS_HEIGHTS[a["type"].removeprefix(GRASS)]
+                if "Strip" in a["id"]:
+                    low = 0.0                     # a strip's edge may be all short blades
+                tris, colours = coloured(ROOT / "site" / a["glb"])
+                self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
+                self.assertEqual(grass_faults(tris, *grass_rules(a["id"]), (low, high)), [])
+
+    def test_the_grass_check_fails(self):
+        blade = box((-0.01, -0.05, -0.01), (0.01, 0.3, 0.01))
+        rules = (0.05, 150, (None, None), (0.25, 0.4))
+        self.assertEqual(grass_faults(blade, *rules), [])
+        head = box((0.1, 0.2, 0), (0.12, 0.25, 0.02))
+        self.assertTrue(any("touches nothing" in f for f in grass_faults(blade + head, *rules)))
+        self.assertTrue(any("open" in f for f in grass_faults(blade[1:], *rules)))
+        self.assertTrue(any("roots" in f for f in grass_faults(blade, 0.08, *rules[1:])))
+        self.assertTrue(any("triangles" in f for f in grass_faults(blade, 0.05, 6, *rules[2:])))
+        self.assertTrue(any("at the ground" in f for f in grass_faults(blade, 0.05, 150, (0.5, None), rules[3])))
+
+
+# ---- weeds and wildflowers (groups 6 and 7 of the same brief): single plants, clumps and patches, rooted like the grass
+WEEDS, FLOWERS = "nature/weeds/", "nature/flowers/"
+CLUTTER = "nature/clutter/"
+PLANTED = (GRASS, WEEDS, FLOWERS, CLUTTER)
+PLANT_ROOTS = 0.05
+# (width over x and y, height above the ground); None where the brief gives none
+WEED_SIZES = {
+    "Dandelion_01": (0.2, 0.215), "Dandelion_02": (0.2, 0.215), "Dandelion_03": (0.2, 0.215), "Dandelion_04": (0.2, None),
+    "Thistle_01": (None, 1.0), "Thistle_02": (None, 0.6), "Thistle_03": (None, 0.12), "Dock_01": (None, 0.9),
+    "Dock_02": (None, 0.3), "Plantain_01": (0.2, None), "Plantain_02": (0.2, None), "Nettle_01": (None, 0.8),
+    "Nettle_02": (None, 0.45), "Burdock_01": (None, 1.2), "Burdock_02": (None, 0.35), "Ragweed_01": (None, 0.8),
+    "Ragweed_02": (None, 0.4), "Chickweed_01": (0.3, 0.06), "Chickweed_02": (0.5, 0.06), "Bindweed_01": (None, 1.1),
+    "Bindweed_02": (0.6, None), "Crabgrass_01": (0.4, None), "Crabgrass_02": (0.6, None),
+}
+CRACKS = ("CrackWeeds_01", "CrackWeeds_02", "CrackWeeds_03")
+CRACK_LONG = (0.5, 1.0)
+PLANT_MOST = 150                      # triangles, unless named below
+WEED_MOST = {220: ("Dandelion_04",), 250: ("Thistle_02",),
+             300: ("Dock_01", "Nettle_01", "Burdock_01", "Ragweed_01", "Crabgrass_01"), 400: ("Dandelion_01", "Dandelion_02"),
+             450: ("Dandelion_03", "Thistle_01", "Bindweed_01", "Bindweed_02", "Crabgrass_02"),
+             600: ("Nettle_02", "Chickweed_01", "Chickweed_02", *CRACKS)}
+
+
+def size_of(tris):
+    """(width over x and y, height above the ground) as the brief counts them; the glTF has y up."""
+    points = [p for tri in tris for p in tri]
+    return max(max(p[k] for p in points) - min(p[k] for p in points) for k in (0, 2)), max(heights(tris))
+
+
+def plant_faults(tris, depth, most, footprint, size):
+    """What is wrong with a weed or a flower made of `tris`."""
+    tris = welded(tris)
+    out = planted_faults(tris, depth, most, footprint)
+    for axis, got, want in zip("wh", size_of(tris), size):
+        if want and abs(got - want) > SHARE * want:
+            out.append(f"{axis} is {got:.3f}, not {want}")
+    return out
+
+
+def weed_rules(name):
+    most = next((most for most, names in WEED_MOST.items() if name in names), PLANT_MOST)
+    return (PLANT_ROOTS, PLANT_ROOTS), most, (None, None), WEED_SIZES.get(name, (None, None))
+
+
+class PlantCase(unittest.TestCase):
+    def assert_sound(self, a, rules, hairless=True):
+        tris, colours = coloured(ROOT / "site" / a["glb"])
+        self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
+        self.assertEqual(plant_faults(tris, *rules), [])
+        if hairless:
+            self.assertEqual(slivers(welded(tris)), [])
+
+
+class WeedModels(PlantCase):
+    def test_every_weed_is_there(self):
+        self.assertEqual(sorted(a["id"][3:] for a in assets(WEEDS)), sorted((*WEED_SIZES, *CRACKS)))
+
+    def test_weeds_are_sound(self):
+        for a in assets(WEEDS):
+            with self.subTest(a["id"]):
+                name = a["id"][3:]
+                self.assert_sound(a, weed_rules(name))
+                if name in CRACKS:
+                    long = size_of(coloured(ROOT / "site" / a["glb"])[0])[0]
+                    self.assertTrue(CRACK_LONG[0] <= long <= CRACK_LONG[1], long)
+
+    def test_the_plant_check_fails(self):
+        stem = box((-0.01, -0.05, -0.01), (0.01, 0.3, 0.01))
+        rules = ((0.05, 0.05), 150, (None, None), (None, 0.3))
+        self.assertEqual(plant_faults(stem, *rules), [])
+        pair = box((0.1, 0.1, 0.0), (0.14, 0.14, 0.04)) + box((0.12, 0.12, 0.02), (0.16, 0.16, 0.06))     # touch only each other
+        self.assertTrue(any("stands in the ground" in f for f in plant_faults(stem + pair, *rules)))
+        self.assertTrue(any("h is" in f for f in plant_faults(stem, *rules[:3], (None, 0.5))))
+        self.assertTrue(any("w is" in f for f in plant_faults(stem, *rules[:3], (0.2, None))))
+        self.assertTrue(any("roots" in f for f in plant_faults(stem, (0.0, 0.02), *rules[1:])))
+
+
+# width (the wider of x and z) over height: the two singles and the clump of each kind, and each mixed patch. The brief gives only the
+# heights, so these are what the approved models measure, with a quarter or a third either way
+FLOWER_SHAPES = {"daisy": ((0.45, 0.9), (0.7, 1.25)), "poppy": ((0.43, 0.77), (0.68, 1.2)), "clover": ((0.93, 1.75), (1.35, 2.35)),
+                 "cornflower": ((0.26, 0.8), (0.6, 1.05)), "buttercup": ((0.57, 1.05), (0.69, 1.2)),
+                 "lupin": ((0.4, 0.76), (0.57, 1.0)), "goldenrod": ((0.24, 0.8), (0.35, 0.62)), "yarrow": ((0.4, 0.76), (0.64, 1.12))}
+PATCH_SHAPES = {"01": (1.1, 1.9), "02": (1.7, 3.0), "03": (3.2, 5.4), "04": (1.25, 2.2)}
+
+
+def shape_faults(tris, proportion):
+    """What is wrong with the proportions of a model: its width over its height outside the range."""
+    spans = [max(p[k] for tri in tris for p in tri) - min(p[k] for tri in tris for p in tri) for k in range(3)]
+    got = max(spans[0], spans[2]) / max(heights(tris))
+    return [] if proportion[0] <= got <= proportion[1] else [f"width over height is {got:.2f}, not {proportion}"]
+
+
+# height of a kind's three forms; (roots, most triangles, size across) of the mixed patches
+FLOWER_HEIGHTS = {"daisy": 0.3, "poppy": 0.45, "clover": 0.12, "cornflower": 0.55, "buttercup": 0.35, "lupin": 0.8,
+                  "goldenrod": 0.9, "yarrow": 0.5}
+FLOWER_PATCHES = {"01": (0.08, 800, 0.5), "02": (0.08, 1000, 1.0), "03": (0.12, 1600, 2.0), "04": (0.08, 1000, 1.0)}
+CLUMP = "03"
+
+
+def flower_rules(a):
+    kind, number = a["type"].removeprefix(FLOWERS), a["id"][-2:]
+    if kind == "patch":
+        depth, most, across = FLOWER_PATCHES[number]
+        return (depth, depth), most, (across, across), (None, None)
+    clump, single = (800, 350) if kind == "goldenrod" else (600, 220)
+    return (PLANT_ROOTS, PLANT_ROOTS), clump if number == CLUMP else single, (None, None), (None, FLOWER_HEIGHTS[kind])
+
+
+def flower_shape(a):
+    kind, number = a["type"].removeprefix(FLOWERS), a["id"][-2:]
+    return PATCH_SHAPES[number] if kind == "patch" else FLOWER_SHAPES[kind][number == CLUMP]
+
+
+class FlowerModels(PlantCase):
+    def test_flowers_have_their_proportions(self):
+        for a in assets(FLOWERS):
+            with self.subTest(a["id"]):
+                self.assertEqual(shape_faults(coloured(ROOT / "site" / a["glb"])[0], flower_shape(a)), [])
+
+    def test_a_wide_flower_fails(self):
+        stem = box((-0.05, 0, -0.05), (0.05, 0.2, 0.05))
+        self.assertEqual(shape_faults(stem, (0.4, 0.8)), [])
+        wide = [tuple((3 * x, y, 3 * z) for x, y, z in tri) for tri in stem]
+        self.assertTrue(shape_faults(wide, (0.4, 0.8)))
+
+    def test_every_flower_is_there(self):
+        ids = [f"NT_{kind.title()}_{n:02d}" for kind in FLOWER_HEIGHTS for n in (1, 2, 3)]
+        ids += [f"NT_FlowerPatch_{n}" for n in FLOWER_PATCHES]
+        self.assertEqual(sorted(a["id"] for a in assets(FLOWERS)), sorted(ids))
+
+    def test_flowers_are_sound(self):
+        for a in assets(FLOWERS):
+            with self.subTest(a["id"]):
+                self.assert_sound(a, flower_rules(a))
+
+
+# ---- ground clutter (group 8 of the same brief): loose things, earth and moss, climbers and shrubs
+# (the least, the most) a model is below the ground: loose things lie on it, earth and moss have their edges under it,
+# stems go 5 cm down and a bramble's canes 7 to 10
+LYING, EARTH, STEMS, CANES, CLIMBING = (0.0, 0.035), (0.02, 0.05), (0.05, 0.05), (0.07, 0.1), (0.05, 0.08)
+# (below the ground, most triangles, width over x and y, height above the ground); None where the brief gives none
+CLUTTER_RULES = {
+    "LeafLitter_01": (LYING, 800, 0.5, None), "LeafLitter_02": (LYING, 800, 1.0, None), "LeafLitter_03": (LYING, 800, 0.6, None),
+    "Twigs_01": (LYING, 300, 0.5, None), "Twigs_02": (LYING, 800, 0.9, None),
+    "Gravel_01": (LYING, 800, 0.5, None), "Gravel_02": (LYING, 800, 1.0, None),
+    "PineNeedles_01": (LYING, 800, 0.5, None), "PineNeedles_02": (LYING, 1000, 1.0, None),
+    "SmallFern_01": (STEMS, 300, 0.35, None), "SmallFern_02": (STEMS, 300, 0.35, None), "SmallFern_03": (STEMS, 300, 0.35, None),
+    "Moss_01": (EARTH, 800, 0.3, None), "Moss_02": (EARTH, 800, 0.6, None), "Moss_03": (EARTH, 1000, 1.0, None),
+    "Ivy_01": (STEMS, 800, 0.8, None), "Ivy_02": (CLIMBING, 1400, 1.0, 1.2), "Ivy_03": (CLIMBING, 1200, None, 1.1),
+    "Ivy_04": (CLIMBING, 1400, None, None),
+    "Bramble_01": (CANES, 1000, 0.6, None), "Bramble_02": (CANES, 1500, 1.2, None), "Bramble_03": (CANES, 1800, 2.0, None),
+    "LowShrub_01": (EARTH, 900, 0.6, 0.28), "LowShrub_02": (STEMS, 600, 0.9, 0.25), "LowShrub_03": (STEMS, 900, 0.75, 0.5),
+    "LowShrub_04": (STEMS, 600, None, 0.5),
+    "DirtPatch_01": (EARTH, 800, 0.6, None), "DirtPatch_02": (EARTH, 800, 1.2, None), "DirtPatch_03": (EARTH, 1200, 2.0, None),
+    "WornPath_01": (EARTH, 1200, 2.0, None), "WornPath_02": (EARTH, 1200, None, None), "WornPath_03": (EARTH, 1200, None, None),
+}
+# a few needle-thin triangles lie flat within these surfaces (a sheet of shaded leaves, a heap of earth): no hair sticks out
+FLAT_SLIVERS = ("Moss_01", "Ivy_04", "DirtPatch_03")
+# where each path piece joins another: (axis, coordinate) in glTF axes, the bend's second side being Blender's +y
+JOINTS = {"WornPath_01": ((0, -1.0), (0, 1.0)), "WornPath_02": ((0, -1.0), (2, -1.0)), "WornPath_03": ((0, -1.0),)}
+
+
+def joint(tris, axis, at):
+    """The cross section of a path piece on the plane where it joins: its points as (across, height)."""
+    across = 2 - axis
+    return sorted({(round(p[across], 3), round(p[1], 3)) for tri in tris for p in tri if abs(p[axis] - at) < 1e-4})
+
+
+class ClutterModels(PlantCase):
+    def test_every_piece_is_there(self):
+        self.assertEqual(sorted(a["id"][3:] for a in assets(CLUTTER)), sorted(CLUTTER_RULES))
+
+    def test_clutter_is_sound(self):
+        for a in assets(CLUTTER):
+            with self.subTest(a["id"]):
+                name = a["id"][3:]
+                depth, most, width, height = CLUTTER_RULES[name]
+                self.assert_sound(a, (depth, most, (None, None), (width, height)), name not in FLAT_SLIVERS)
+
+    def test_the_path_pieces_join(self):
+        ends = [joint(coloured(ROOT / "site" / "models" / f"NT_{name}.glb")[0], *side)
+                for name, sides in JOINTS.items() for side in sides]
+        self.assertGreaterEqual(len(ends[0]), 7)
+        for end in ends[1:]:
+            self.assertEqual(end, ends[0])
+
+    def test_a_joint_that_differs_shows(self):
+        piece = box((-1.0, -0.05, -0.36), (1.0, 0.02, 0.36))
+        self.assertEqual(joint(piece, 0, -1.0), joint(piece, 0, 1.0))
+        self.assertNotEqual(joint(piece, 0, -1.0), joint(box((-1.0, -0.05, -0.3), (1.0, 0.02, 0.3)), 0, -1.0))
+
+
+# ---- every model sits over its origin
+# how far the middle may be off the origin, as a share of the wider of x and z: a planted model is judged by what is in the ground (a
+# tuft may lean any way from its root), a thing that stands or hangs by all of it
+OFF_ROOTS, OFF_WHOLE = 0.11, 0.06
+OFF_LEANING = 0.21
+LEANING = ("NT_GrassLawn_03", "NT_Thistle_03", "NT_Plantain_02")     # few or one-sided roots: a small foot beside the middle
+CORNERS = ("NT_Ivy_04",)                                            # in the corner of the walls x = 0 and z = 0 (glTF)
+PATHS = ("NT_WornPath_01", "NT_WornPath_02", "NT_WornPath_03")      # each inside its own 2 m grid cell
+EDGE = 0.02
+
+
+def centre_faults(aid, tris, planted):
+    """What is wrong with where a model sits about its origin."""
+    points = [p for tri in tris for p in tri]
+    low, high = ([end(p[k] for p in points) for k in (0, 2)] for end in (min, max))
+    if aid in CORNERS:
+        ok = high[0] <= EDGE and low[0] < -0.3 and low[1] >= -EDGE and high[1] > 0.3
+        return [] if ok else ["not in its corner"]
+    if aid in PATHS:
+        ok = max(map(abs, (*low, *high))) <= 1.0 + EDGE and low[0] <= -1.0 + EDGE
+        return [] if ok else ["not in its grid cell"]
+    share = OFF_WHOLE
+    if planted:
+        share = OFF_LEANING if aid in LEANING else OFF_ROOTS
+    size = max(high[0] - low[0], high[1] - low[1])
+    foot = [p for p in points if p[1] < 0.005] if planted else points
+    off = max(abs(min(p[k] for p in foot) + max(p[k] for p in foot)) / 2 for k in (0, 2))
+    return [f"{off:.3f} off its origin"] if off > size * share else []
+
+
+class Centres(unittest.TestCase):
+    def test_every_model_is_centred(self):
+        for a in assets("nature/"):
+            if a["id"].startswith("NT_"):
+                with self.subTest(a["id"]):
+                    tris = coloured(ROOT / "site" / a["glb"])[0]
+                    self.assertEqual(centre_faults(a["id"], tris, a["type"].startswith(PLANTED)), [])
+
+    def test_a_model_off_centre_fails(self):
+        rock, moved = box((-0.5, 0, -0.5), (0.5, 1, 0.5)), box((-0.4, 0, -0.5), (0.6, 1, 0.5))
+        self.assertEqual(centre_faults("a", rock, False), [])
+        self.assertTrue(centre_faults("a", moved, False))
+        self.assertEqual(centre_faults("a", box((-0.5, -0.05, -0.5), (0.5, 1, 0.5)) + moved, True), [])
+        self.assertTrue(centre_faults("a", box((0.2, -0.05, -0.5), (0.8, 1, 0.5)), True))
+        shifted = box((-0.35, -0.05, -0.5), (0.65, 1, 0.5))         # 15 % of its width
+        self.assertTrue(centre_faults("a", shifted, True))
+        self.assertEqual(centre_faults(LEANING[0], shifted, True), [])
+        self.assertTrue(centre_faults(CORNERS[0], rock, True))
+        self.assertTrue(centre_faults(PATHS[0], box((0.0, 0, -0.5), (2.0, 0.1, 0.5)), True))
 
 
 if __name__ == "__main__":

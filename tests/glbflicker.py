@@ -4,7 +4,7 @@ overlap can be seen. Same-colour overlaps look the same whichever wins, so they 
 Triangles are (swatch, ((x, y, z), ...)) in glTF's axes (y up), as tests.test_flush_marks.triangles reads them. Pairs are found by sweeping
 over the triangles' bounding boxes, so no pair can fall between two buckets.
 """
-from math import sqrt
+from math import floor, sqrt
 
 from tests.test_vehicle_seams import cross, dot, hit, minus
 
@@ -13,6 +13,8 @@ PARALLEL = 0.9995                                   # cosine of the widest angle
 AREA = 1e-4                                         # m2 of overlap that shows
 LOOKS = ((0.0, 0.0), (0.5, 0.2), (-0.5, -0.2), (0.2, -0.6), (-0.2, 0.6))     # tilts of the directions a face may be seen from
 BELOW = -0.35                                       # directions steeper than this downwards are not looked from: the underside
+SPAN = 128                                          # more cells than a normal's part can take, to number a cell with one integer
+AROUND = tuple((i * SPAN + j) * SPAN + k for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1))     # to each neighbouring cell
 
 
 class Face:
@@ -20,31 +22,64 @@ class Face:
 
     def __init__(self, swatch, tri, normal):
         self.swatch, self.tri, self.normal = swatch, tri, normal
-        self.low = [min(p[i] for p in tri) for i in range(3)]
-        self.high = [max(p[i] for p in tri) for i in range(3)]
+        (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = tri
+        self.low = (min(x0, x1, x2), min(y0, y1, y2), min(z0, z1, z2))
+        self.high = (max(x0, x1, x2), max(y0, y1, y2), max(z0, z1, z2))
 
 
 def faces(tris):
     out = []
     for swatch, tri in tris:
-        n = cross(minus(tri[1], tri[0]), minus(tri[2], tri[0]))
-        size = sqrt(dot(n, n))
+        (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = tri
+        ux, uy, uz, vx, vy, vz = x1 - x0, y1 - y0, z1 - z0, x2 - x0, y2 - y0, z2 - z0
+        x, y, z = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx           # the cross product, written out for speed
+        size = sqrt(x * x + y * y + z * z)
         if size > 1e-8:
-            out.append(Face(swatch, tri, (n[0] / size, n[1] / size, n[2] / size)))
+            out.append(Face(swatch, tri, (x / size, y / size, z / size)))
     return out
 
 
+def meet(a, b):
+    """Whether two faces are of different colours, near-parallel and, across x and y, have boxes that touch."""
+    return (a.swatch != b.swatch
+            and a.low[0] <= b.high[0] + APART and b.low[0] <= a.high[0] + APART
+            and a.low[1] <= b.high[1] + APART and b.low[1] <= a.high[1] + APART
+            and dot(a.normal, b.normal) >= PARALLEL)
+
+
+def in_reach(order, parallel, axis, slack, either=False):
+    """For each face of `order`, sorted by `low[axis]`: its number, the face and the numbers, in order, of the earlier faces that may face
+    within `parallel` (a cosine) of its way, or with `either` of the opposite way, and that still reach it along `axis`. The faces in
+    reach are kept by the way they face, so that only those in neighbouring cells of that are looked at."""
+    cell = 1.01 * sqrt(2 - 2 * parallel)        # normals that near are no farther apart, so in the same or neighbouring cells
+    ways = (1, -1) if either else (1,)
+    keys = [[(floor(s * x / cell) * SPAN + floor(s * y / cell)) * SPAN + floor(s * z / cell) for s in ways]
+            for x, y, z in (face.normal for face in order)]
+    cells = {key[0]: [] for key in keys}
+    near = {}
+    for i, (face, key) in enumerate(zip(order, keys)):
+        reach, met = face.low[axis] - slack, []
+        for way in key:
+            around = near.get(way)
+            if around is None:
+                around = near[way] = [cells[way + step] for step in AROUND if way + step in cells]
+            for bucket in around:
+                if bucket:
+                    bucket[:] = [j for j in bucket if order[j].high[axis] >= reach]
+                    met += bucket
+        yield i, face, sorted(set(met)) if either else sorted(met)
+        cells[key[0]].append(i)
+
+
 def pairs(found):
-    """The pairs of differently coloured, near-parallel faces whose boxes touch."""
-    active = []
-    for face in sorted(found, key=lambda f: f.low[2]):
-        active = [other for other in active if other.high[2] >= face.low[2] - APART]
-        for other in active:
-            if (other.swatch != face.swatch
-                    and all(other.low[i] <= face.high[i] + APART and face.low[i] <= other.high[i] + APART for i in (0, 1))
-                    and dot(other.normal, face.normal) >= PARALLEL):
-                yield other, face
-        active.append(face)
+    """The pairs of differently coloured, near-parallel faces whose boxes touch, found by a sweep along z."""
+    if len({face.swatch for face in found}) < 2:
+        return
+    order = sorted(found, key=lambda f: f.low[2])
+    for _, face, earlier in in_reach(order, PARALLEL, 2, APART):
+        for j in earlier:
+            if meet(order[j], face):
+                yield order[j], face
 
 
 def side_of(a, b, p):
@@ -105,6 +140,8 @@ def seen(found, point, normal):
 
 def flicker(tris):
     """[(area in m2, swatch, swatch, point)] of the overlaps that can be seen."""
+    if len({swatch for swatch, _ in tris}) < 2:
+        return []
     found = faces(tris)
     out = []
     for a, b in pairs(found):
