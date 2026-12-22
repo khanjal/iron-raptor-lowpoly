@@ -9,8 +9,8 @@
    "kind": "light",
    "position": [
     0.0,
-    0.0,
-    0.009
+    -0.032,
+    0.012
    ],
    "colour": "cool",
    "range": 0.061,

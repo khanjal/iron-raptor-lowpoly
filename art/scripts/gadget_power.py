@@ -254,17 +254,19 @@ def implant_injector():
 # ---- nerve implant in its case --------------------------------------------------------------------------------------------------
 
 LID_Y, LID_Z = 0.032, 0.029
+TRAY_TOP = 0.028                 # m: the rim the implant case's lid shuts on
 
 
 def _implant_case(p):
     """The case's tray with its latch, side strips and hinge barrels, and the cushion."""
-    kit.block(p, DARK, (-0.064, -0.039, 0.0), (0.064, 0.029, 0.028), cut=0.012)
+    # only its upright edges are cut: the lid sits on the whole of its top
+    kit.chip(p, DARK, (-0.064, -0.039, 0.0), (0.064, 0.029, TRAY_TOP), 0.012)
     kit.prism(p, CUSHION, kit.chamfered(0.0, -0.008, 0.053, 0.0245, 0.01), 0.025, 0.0325, bevel=0.003)
     kit.chip(p, GOLD, (-0.012, -0.043, 0.012), (0.012, -0.037, 0.027), 0.003, plane="y")
     _front(p, GOLD, (-0.038, -0.0395, 0.013), _panel(GOLD, 0.024, 0.009, 0.002), depth=0.003)
     _front(p, GOLD, (0.038, -0.0395, 0.013), _panel(GOLD, 0.024, 0.009, 0.002), depth=0.003)
     for x in (-0.042, 0.042):
-        kit.chip(p, DARK, (x - 0.01, 0.024, 0.012), (x + 0.01, 0.034, LID_Z - 0.001), 0.002, plane="x")
+        kit.chip(p, DARK, (x - 0.01, 0.024, 0.012), (x + 0.01, 0.034, LID_Z - 0.002), 0.002, plane="x")
         kit.disc(p, GOLD, (x, LID_Y, LID_Z), 0.0048, 0.022, axis=(1, 0, 0), n=6)
 
 
@@ -289,11 +291,11 @@ def _implant_lid(p):
         kit.disc(p, DARK, (0.0, LID_Y, LID_Z), 0.0048, 0.064, axis=(1, 0, 0), n=6)
         kit.chip(p, DARK, (-0.028, 0.022, 0.0305), (0.028, LID_Y, 0.037), 0.001, plane="x")
         outer = kit.chamfered(0.0, -0.008, 0.064, 0.034, 0.012)
-        kit.lib.frame(p, DARK, outer, kit.chamfered(0.0, -0.008, 0.056, 0.026, 0.008), 0.0292, 0.06, plane="z")
+        kit.lib.frame(p, DARK, outer, kit.chamfered(0.0, -0.008, 0.056, 0.026, 0.008), TRAY_TOP - kit.SEAT, 0.06, plane="z")
         kit.prism(p, DARK, kit.chamfered(0.0, -0.008, 0.065, 0.035, 0.0125), 0.058, 0.065, bevel=0.002)
         chart = [kit.wave_mark(CYAN, 0.0, 0.004, 0.084, 0.026, 0.0035), kit.oblong(GREEN, -0.02, -0.018, 0.034, 0.005),
                  kit.oblong(GOLD, 0.028, -0.018, 0.016, 0.005)]
-        kit.slab(p, SCREEN, (0.0, -0.008, 0.0565), (1, 0, 0), (0, -1, 0), _panel(SCREEN, 0.114, 0.054, 0.006), chart, depth=0.004)
+        kit.slab(p, SCREEN, (0.0, -0.008, 0.0575), (1, 0, 0), (0, -1, 0), _panel(SCREEN, 0.114, 0.054, 0.006), chart, depth=0.004)
         kit.slab(p, GOLD, (0.0, -0.008, 0.067), (1, 0, 0), (0, 1, 0), _panel(GOLD, 0.046, 0.03, 0.009),
                  [kit.dot_mark(DARK, 0.0, 0.0, 0.009, 8)], depth=0.003)
 

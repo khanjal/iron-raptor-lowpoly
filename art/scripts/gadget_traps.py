@@ -66,7 +66,7 @@ def stun_ball():
     _ball_body(p)
     _ball_top(p)
     kit.ball(p, AMBER, (0.0, 0.0, 0.086), 0.0075, n=8)
-    kit.lamp(p, "Band", (0.0, 0.0, 0.038), "warm")
+    kit.lamp(p, "Band", (0.0, -0.038, 0.038), "warm")
     return p
 
 
@@ -139,7 +139,7 @@ def throwing_disc():
     kit.torus(p, RUBBER, (0.0, 0.0, 0.012), 0.025, 0.0085, n=18, m=8)
     for k in range(3):
         _blade(p, 90 + 120 * k)
-    kit.lamp(p, "Rim", (0.0, 0.0, 0.02))
+    kit.lamp(p, "Rim", (0.0, 0.041, 0.025))
     return p
 
 
@@ -170,7 +170,7 @@ def _petal_frame(degrees):
 
 
 def _petal(p, number, degrees):
-    """One jaw petal with two teeth on its inner face, hinged on the ring; it swings out to open."""
+    """One petal with two teeth on its inner face, hinged on the ring; it swings out to open."""
     out, tangent, along, face = _petal_frame(degrees)
     hinge = out * RING_R + Vector((0.0, 0.0, HINGE_Z))
     for way in (-1, 1):
@@ -191,10 +191,10 @@ def _petal(p, number, degrees):
 
 
 def _pedal(p):
-    """The foot pedal in the gap at the front, with its sprung treadle and the pull cable to the ring."""
+    """The foot pedal in the gap at the front, with its sprung plate and the pull cable to the ring."""
     kit.chip(p, TRIM, (-0.055, -0.35, 0.0), (0.055, -0.252, 0.02), 0.012)
-    treadle = [(-0.345, 0.048), (-0.342, 0.058), (-0.265, 0.032), (-0.268, 0.022)]
-    kit.prism(p, LIME, treadle, -0.044, 0.044, bevel=0.003, plane="x")
+    plate = [(-0.345, 0.048), (-0.342, 0.058), (-0.265, 0.032), (-0.268, 0.022)]
+    kit.prism(p, LIME, plate, -0.044, 0.044, bevel=0.003, plane="x")
     for y in (-0.306,):
         z = 0.058 - (y + 0.342) * 0.338
         kit.lib.rod(p, BLACK, (-0.034, y, z), (0.034, y, z), 0.0045, n=4)

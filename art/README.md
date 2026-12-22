@@ -72,7 +72,7 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/nature_clutter.py` | Ground clutter (32 models, `docs/assets/briefs/nature-ground.md`): leaf litter, twigs, gravel, pine needles, small ferns, moss, ivy, bramble, low shrubs, bare earth and a modular worn path. `NT_` prefix |
 | `scripts/nature_terrain.py` | Terrain pieces (18 models, `docs/assets/briefs/nature-terrain.md`): modular cliffs and hill slopes, rock arches, cave mouths, dunes, snow, craters and mud. `NT_` prefix |
 | `scripts/nature_water.py` | Ground cover and the water's edge (12 models, same brief): lichen, saplings, stepping stones, rock pools, modular shore and beaver dam. `NT_` prefix |
-| `scripts/scifi_kit.py` | Shapes shared by the sci-fi gadgets, the alien devices and the laboratory: turned solids about any axis, painted faces, crystals, sparks, glass with fluid, grips, fins, cables, bolts and coils |
+| `scripts/scifi_kit.py` | Shapes shared by the sci-fi gadgets: turned solids about any axis, painted faces, crystals, sparks, glass with fluid, grips, fins, cables, bolts and coils |
 | `scripts/gadget_sense.py` | Sensing gadgets (8 models, `docs/assets/briefs/gadgets.md`): three scanners, a medical scanner, two trackers, a tag case and goggles. `SG_` prefix |
 | `scripts/gadget_talk.py` | Talking gadgets (6 models, same brief): communicators, an ear hook on its stand and two translators. `SG_` prefix |
 | `scripts/gadget_drones.py` | Repair drones and their dock (4 models, same brief). `SG_` prefix |

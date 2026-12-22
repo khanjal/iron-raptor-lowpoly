@@ -1,16 +1,18 @@
 """The sci-fi gadgets (SG_; docs/assets/briefs/gadgets.md) as they are on the site: closed, held up, free of flicker and slivers, their
-brief's size, within their triangles, moving parts clear all the way, grips a hand fits, and only the lights and sounds each one should have.
+brief's size, within their triangles, moving parts clear all the way, lids shut on their rims, grips a hand fits, only the lights and sounds
+each one should have, and every light by something that glows.
 
-A further family (AD_, ML_) adds its id prefix to PREFIXES and its rows to SIZES, FITTINGS and, where it has them, GRIPS; a new kind of
+A further family adds its id prefix to PREFIXES and its rows to SIZES, FITTINGS and, where it has them, GRIPS and SHUT; a new kind of
 type adds its ceiling to CEILINGS. The models are checked in a few worker processes, as the moving parts alone take half a minute.
 """
 import os
 import unittest
 from concurrent.futures import ProcessPoolExecutor
 
-from tests import glbflicker
+from tests import glbflicker, peoplerig, shut_lids
 from tests import test_camping as camp
 from tests import test_nature as nature
+from tests.test_attached import distance
 from tests.test_outdoor_doors import load
 
 PREFIXES = ("SG_",)
@@ -43,6 +45,7 @@ CEILINGS = {
 # the grips: (a point inside, Blender axes, metres; the axis the grip runs along)
 THICK = (0.028, 0.042)
 LENGTH = 0.095
+SECTIONS = (-0.02, 0.0007, 0.02)      # m from a grip's point, along its axis: where its thickness is measured
 SLACK = 0.002       # m: what a measured grip may miss by; a raked one measures a little off
 X, Z = 0, 2
 GRIPS = {
@@ -53,9 +56,24 @@ GRIPS = {
     "SG_NetLauncher_01": [((0.0, 0.135, 0.08), Z), ((0.0, -0.065, 0.08), Z)],
     "SG_GrappleLauncher_01": [((0.0, 0.133, 0.08), Z), ((0.0, -0.07, 0.08), Z)],
     "SG_MultiTool_01": [((0.0, 0.0, 0.095), Z)], "SG_PlasmaCutter_01": [((-0.105, 0.006, 0.09), Z)],
-    "SG_GripClamp_01": [((0.0, 0.0, 0.282), X)], "SG_ShieldEmitter_01": [((-0.135, 0.064, 0.40), Z)],
+    "SG_GripClamp_01": [((0.0, 0.0, 0.282), X)], "SG_ShieldEmitter_01": [((-0.135, 0.064, 0.068), Z)],
     "SG_Tracker_01": [((-0.14, 0.0, 0.08), Z), ((0.14, 0.0, 0.08), Z)],
 }
+# a model whose id says it is aimed and fired must have a row in GRIPS
+AIMED = ("Pistol", "Rifle", "Launcher")
+# the lids and doors that shut, and the rim each shuts on (tests.shut_lids)
+SHUT = {
+    "SG_FieldKit_01": {"Lid": shut_lids.box_rim((-0.215, -0.128, 0.0729), (0.215, 0.116, 0.0729))},
+    "SG_TrackerTags_01": {"Lid": shut_lids.box_rim((-0.092, -0.047, 0.0377), (0.092, 0.039, 0.0377))},
+    "SG_Implant_01": {"Lid": shut_lids.box_rim((-0.06, -0.038, 0.0278), (0.06, 0.022, 0.0278))},
+    "SG_WristUnit_01": {"Screen": shut_lids.box_rim((-0.036, -0.0205, 0.068), (0.036, 0.0365, 0.068))},
+    "SG_Scanner_02": {"Lid": shut_lids.box_rim((-0.049, -0.0495, 0.0387), (0.049, 0.047, 0.0387))},
+    "SG_Tracker_02": {"Lid": shut_lids.ring_rim((0.0, -0.002, 0.04), 0.039)},
+    "SG_RepairDrone_03": {"Drawer": shut_lids.box_rim((-0.126, -0.2503, 0.2242), (0.126, -0.2503, 0.318))},
+}
+LIDS = ("Lid", "Door", "Drawer")          # a moving part of one of these names must have a row in SHUT
+LIT = ("glow_", "clear_")
+NEAR_LIGHT = 0.03   # m: how far a light may be from the nearest face that glows or lets it through
 # the lights and sounds of each model (no switches or traits so far); a model not named here has none
 FITTINGS = {
     "SG_Scanner_01": "Light_Sensor", "SG_Scanner_02": "Light_Screen", "SG_Scanner_03": "Light_Pips", "SG_BioScanner_01": "Light_Lens",
@@ -94,9 +112,25 @@ def span(points, axis):
     return max(values) - min(values)
 
 
-def hand_fits(points, axis):
-    others = [span(points, k) for k in range(3) if k != axis]
-    return span(points, axis) >= LENGTH - SLACK and THICK[0] - SLACK <= min(others) <= THICK[1] + SLACK
+def section(solid, axis, at):
+    """Where the edges of a solid's triangles cross the plane `axis` = `at`."""
+    out = []
+    for t in solid:
+        for p, q in zip(t, t[1:] + t[:1]):
+            if (p[axis] - at) * (q[axis] - at) < 0:
+                share = (at - p[axis]) / (q[axis] - p[axis])
+                out.append(tuple(c + (d - c) * share for c, d in zip(p, q)))
+    return out
+
+
+def hand_fits(solid, point, axis):
+    """Long enough along `axis`, and cut across at SECTIONS both its thinner and its thicker dimension are within THICK. Each cut is
+    measured by itself, so that a raked grip counts as thick as it is."""
+    if span([p for t in solid for p in t], axis) < LENGTH - SLACK:
+        return False
+    cuts = [section(solid, axis, point[axis] + off) for off in SECTIONS]
+    sizes = [span(cut, k) for cut in cuts if cut for k in range(3) if k != axis]
+    return bool(cuts[1]) and all(THICK[0] - SLACK <= size <= THICK[1] + SLACK for size in sizes)
 
 
 def surrounds(points, point):
@@ -106,9 +140,33 @@ def surrounds(points, point):
 
 def grip_faults(tris, grips):
     """The grips no hand fits: tris in glTF axes, a grip being a solid round its point."""
-    found = [[(x, -z, y) for t in solid for x, y, z in t] for solid in nature.solids(nature.welded(tris))]
+    found = [[tuple((x, -z, y) for x, y, z in t) for t in solid] for solid in nature.solids(nature.welded(tris))]
     return [f"no grip a hand fits at {point}" for point, axis in grips
-            if not any(hand_fits(s, axis) for s in found if surrounds(s, point))]
+            if not any(hand_fits(s, point, axis) for s in found if surrounds([p for t in s for p in t], point))]
+
+
+def ungripped(ids, grips):
+    return [f"{i} is aimed and has no grip" for i in ids if any(word in i for word in AIMED) and not grips.get(i)]
+
+
+def unrimmed(assets, rims):
+    """The lids and doors among the models' moving parts that SHUT does not name."""
+    return [f"{a['id']}: {role} has no rim" for a in assets for role in a["parts"]
+            if role in LIDS and role not in rims.get(a["id"], {})]
+
+
+def light_faults(tris, cells, found):
+    """The lights (`found`: the sidecar) with nothing by them that glows or is clear; tris in glTF axes, a palette cell each."""
+    names = [peoplerig.PALETTE[row * 16 + column] for column, row in cells]
+    lit = [t for t, name in zip(tris, names) if name.startswith(LIT)]
+    out = []
+    for label, entry in (found.get("emitters") or {}).items():
+        if entry["kind"] == "light":
+            x, y, z = entry["position"]
+            gap = min((distance((x, z, -y), t) for t in lit), default=float("inf"))
+            if gap > NEAR_LIGHT:
+                out.append(f"{label} is {gap * 100:.1f} cm from anything that glows")
+    return out
 
 
 def fittings(labels):
@@ -127,6 +185,8 @@ def check(asset):
         "sound": sound,
         "size": camp.size_and_count_faults(tris, SIZES.get(model, (None, None, None)), CEILINGS.get(kind, 0)),
         "moving": camp.hinge_faults(*load(model), ridden=RIDDEN.get(model, ())) if asset["parts"] else [],
+        "lids": shut_lids.shut_faults(*load(model), SHUT[model]) if model in SHUT else [],
+        "lights": light_faults(tris, colours, found),
         "grips": grip_faults(tris, GRIPS.get(model, ())),
         "fittings": camp.fitting_faults(found, fittings(FITTINGS.get(model, "")), points),
     }
@@ -145,7 +205,9 @@ class DeviceModels(unittest.TestCase):
                 self.assertEqual(faults[name], [])
 
     def test_the_tables_name_the_models(self):
-        self.assertEqual(table_faults([a["id"] for a in devices()], SIZES, (GRIPS, FITTINGS, RIDDEN)), [])
+        self.assertEqual(table_faults([a["id"] for a in devices()], SIZES, (GRIPS, FITTINGS, RIDDEN, SHUT)), [])
+        self.assertEqual(ungripped([a["id"] for a in devices()], GRIPS), [])
+        self.assertEqual(unrimmed(devices(), SHUT), [])
 
     def test_models_are_sound(self):
         self.rule("sound")
@@ -155,6 +217,12 @@ class DeviceModels(unittest.TestCase):
 
     def test_moving_parts_clear_their_travel(self):
         self.rule("moving")
+
+    def test_shut_lids_sit_on_their_rims(self):
+        self.rule("lids")
+
+    def test_every_light_has_something_that_glows(self):
+        self.rule("lights")
 
     def test_a_hand_fits_each_grip(self):
         self.rule("grips")
@@ -172,13 +240,43 @@ class TheDeviceChecksFail(unittest.TestCase):
 
     def test_grips_too_short_too_thick_and_not_there(self):
         grips = [((0.0, 0.0, 0.05), Z)]
-        def bar(width, height):
-            return nature.box((-width / 2, 0.0, -width / 2), (width / 2, height, width / 2))
+        def bar(width, height, deep=None):
+            half = (deep or width) / 2
+            return nature.box((-width / 2, 0.0, -half), (width / 2, height, half))
         self.assertEqual(grip_faults(bar(0.035, 0.11), grips), [])
         self.assertTrue(grip_faults(bar(0.035, 0.07), grips))
         self.assertTrue(grip_faults(bar(0.06, 0.11), grips))
         self.assertTrue(grip_faults(bar(0.012, 0.11), grips))
+        self.assertTrue(grip_faults(bar(0.035, 0.11, deep=0.07), grips))
         self.assertTrue(grip_faults(bar(0.035, 0.11), [((0.3, 0.0, 0.05), Z)]))
+
+    def test_a_pistol_without_a_grip_and_a_lid_without_a_rim(self):
+        self.assertEqual(len(ungripped(["SG_BeamPistol_09", "SG_Scanner_09"], {})), 1)
+        self.assertEqual(len(unrimmed([{"id": "SG_A", "parts": {"Lid": {}, "Fan": {}}}], {})), 1)
+
+    def test_a_lid_that_floats_and_a_rim_on_one_side(self):
+        rim = shut_lids.box_rim((-0.04, -0.04, 0.02), (0.04, 0.04, 0.02))
+
+        def slab(low, high):
+            return [tuple((x, -z, y) for x, y, z in t) for t in nature.box((-0.05, low, -0.05), (0.05, high, 0.05))]
+
+        def faults(height, points):
+            entry = {"kind": "hinge", "axis": "x", "limit": -90, "rest": 0, "pivot": (0.0, 0.05, 0.02)}
+            return shut_lids.shut_faults({"Lid": slab(height, height + 0.01)}, slab(0.0, 0.02), {"Lid": entry}, {"Lid": points})
+
+        self.assertEqual(faults(0.0198, rim), [])
+        self.assertTrue(faults(0.023, rim))
+        self.assertTrue(faults(0.0198, [(x / 4, y, z) for x, y, z in rim]))
+        self.assertTrue(faults(0.0198, rim[:3]))
+
+    def test_a_light_with_nothing_lit_by_it(self):
+        cell = peoplerig.PALETTE.index("glow_cyan")
+        tris = nature.box((0.0, 0.0, 0.0), (0.01, 0.01, 0.01))
+        cells = [(cell % 16, cell // 16)] * len(tris)
+        def found(x):
+            return {"emitters": {"Light_A": {"kind": "light", "position": [x, 0.0, 0.005]}}}
+        self.assertEqual(light_faults(tris, cells, found(0.02)), [])
+        self.assertTrue(light_faults(tris, cells, found(0.2)))
 
     def test_a_light_nobody_meant_and_one_missing(self):
         light = {"kind": "light", "position": [0.0, 0.0, 0.05]}

@@ -70,7 +70,7 @@ def _mic_arm(p):
 @piece("Communicator01")
 def swing_arm_communicator():
     """Swing-arm communicator, 0.075 x 0.05 x 0.17. Upright slab 0.056 x 0.034 x 0.14 with proud rubber corners, round screen, keys and
-    speaker slots, a cell latch and vent on the left, a cell panel behind, a stub aerial on top, and a microphone arm hinged low on its right side."""
+    speaker slots, a cell latch and vent on the left, a cell panel behind, a stub antenna on top, and a microphone arm hinged low on its right side."""
     p = kit.Prop("SG_Communicator_01")
     kit.block(p, ORANGE, (-0.028, -0.017, 0.0), (0.028, 0.017, 0.14), cut=0.009)
     _corners(p, 0.025, 0.015, ((0.0, 0.024), (0.12, 0.142)))
@@ -111,7 +111,7 @@ def _radio_sides(p):
 
 
 def _radio_top(p):
-    """The channel knob and the blade aerial in its yoke."""
+    """The channel knob and the blade antenna in its yoke."""
     kit.turned(p, [(0.186, 0.015), (0.1906, 0.015)], GREY, origin=(0.019, 0.0, 0.0), n=8)
     with p.part("Knob", pivot=(0.019, 0.0, 0.19), kind="spin", axis="z", limit=360):
         kit.turned(p, [(0.1906 - kit.SEAT, 0.0125), (0.211, 0.0125), (0.214, 0.009)], [RUBBER, RUBBER], origin=(0.019, 0.0, 0.0), n=8,
@@ -120,7 +120,7 @@ def _radio_top(p):
     kit.case(p, TRIM, (-0.033, -0.011, 0.187), (-0.007, 0.011, 0.199), 0.004)
     for x in (-0.0285, -0.0115):
         kit.chip(p, TRIM, (x - 0.0022, -0.007, 0.196), (x + 0.0022, 0.007, 0.212), 0.003, plane="x")
-    with p.part("Aerial", pivot=(-0.02, 0.0, 0.205), kind="hinge", axis="x", limit=-90):
+    with p.part("Antenna", pivot=(-0.02, 0.0, 0.205), kind="hinge", axis="x", limit=-90):
         kit.disc(p, GREY, (-0.02, 0.0, 0.205), 0.0058, 0.0127, axis=(1, 0, 0), n=8)
         blade = [(-0.0255, 0.206), (-0.0145, 0.206), (-0.014, 0.22), (-0.0105, 0.232), (-0.0145, 0.318), (-0.0255, 0.318),
                  (-0.0295, 0.232), (-0.026, 0.22)]
@@ -132,7 +132,7 @@ def _radio_top(p):
 @piece("Communicator02")
 def field_radio():
     """Field radio, 0.10 x 0.06 x 0.34. Thick handset 0.076 x 0.052 x 0.19 with rubber corners, grille, screen and keys; talk bar on the
-    left, carrying loop on the right, cell pack and clip behind; channel knob (spins) and a blade aerial that folds back."""
+    left, carrying loop on the right, cell pack and clip behind; channel knob (spins) and a blade antenna that folds back."""
     p = kit.Prop("SG_Communicator_02")
     kit.block(p, OLIVE, (-0.039, -0.027, 0.0), (0.039, 0.027, 0.19), cut=0.012)
     _corners(p, 0.035, 0.023, ((0.0, 0.03), (0.168, 0.191)))
@@ -217,7 +217,7 @@ def ear_piece():
     p = kit.Prop("SG_EarPiece_01")
     _ear_stand(p)
     _ear_hook(p)
-    kit.lamp(p, "Foot", (0.0, 0.0, 0.009))
+    kit.lamp(p, "Foot", (0.0, -0.032, 0.012))
     return p
 
 

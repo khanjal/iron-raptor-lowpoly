@@ -115,6 +115,8 @@ def _knuckle(p, centre, radius, width, colour=GREY):
 def _folder_case(p):
     """Lower case with the nine keys, the dial, the status strip, side vent and cell window, and the fixed hinge barrels."""
     kit.case(p, ORANGE, (-0.055, -0.052, 0.0), (0.055, 0.05, 0.034), 0.012, bumper=RUBBER, proud=0.004)
+    kit.lib.frame(p, ORANGE, kit.chamfered(0.0, -0.0015, 0.0515, 0.0505, 0.01), kit.chamfered(0.0, -0.0015, 0.047, 0.046, 0.007),
+                  0.033, SCREEN_FLOOR + kit.SEAT, plane="z")
     _face_up(p, TRIM, (0.0, -0.002, 0.0348), kit.oblong(TRIM, 0, 0, 0.09, 0.086, 0.01)[1],
              [kit.oblong(GREEN, 0.0, 0.034, 0.066, 0.007)])
     for column in range(3):
@@ -122,7 +124,7 @@ def _folder_case(p):
             x, y = -0.032 + column * 0.015, -0.034 + row * 0.015
             kit.block(p, LIME if (column, row) == (2, 0) else GREY, (x - 0.0055, y - 0.0055, 0.0335), (x + 0.0055, y + 0.0055, 0.0368))
     kit.turned(p, [(0.034, 0.0135), (0.037, 0.012)], RUBBER, origin=(0.026, -0.019, 0.0), n=8)
-    kit.chip(p, LIME, (0.0245, -0.0305, 0.0362), (0.0275, -0.018, 0.0378), 0.001)
+    kit.block(p, LIME, (0.0245, -0.0305, 0.0362), (0.0275, -0.018, 0.0378))
     kit.slab(p, GREY, (-0.0565, 0.0, 0.017), (0, -1, 0), (0, 0, 1), kit.oblong(GREY, 0, 0, 0.056, 0.022, 0.004)[1],
              kit.bar_marks(BLACK, 0.0, 0.0, 0.044, 0.014, 3, upright=True), depth=0.005)
     kit.slab(p, TRIM, (0.0565, 0.0, 0.017), (0, 1, 0), (0, 0, 1), kit.oblong(TRIM, 0, 0, 0.056, 0.022, 0.004)[1],
@@ -138,18 +140,18 @@ def _folder_lid(p):
     """The lid: screen inside, stripe outside and the two sensor eyes past its free edge."""
     with p.part("Lid", pivot=(0.0, 0.052, 0.042), kind="hinge", axis="x", limit=-118, rest=-118):
         _knuckle(p, (0.0, 0.052, 0.042), 0.0065, 0.047, TRIM)
-        kit.block(p, ORANGE, (-0.052, -0.062, SCREEN_FLOOR), (0.052, 0.049, 0.05), cut=0.01)
+        kit.chip(p, ORANGE, (-0.052, -0.062, SCREEN_FLOOR), (0.052, 0.049, 0.05), 0.01)
         marks = [kit.oblong(SCREEN, 0.0, 0.0, 0.08, 0.074, 0.006), *kit.ring_marks(GREEN, SCREEN, -0.016, 0.01, 0.019, 0.003, n=8),
                  kit.dot_mark(LIME, -0.012, 0.015, 0.004, 6), kit.wave_mark(CYAN, 0.0, -0.021, 0.066, 0.018, 0.004),
                  *kit.bar_marks(CYAN, 0.021, 0.012, 0.024, 0.024, 2)]
-        _face_down(p, TRIM, (0.0, -0.006, 0.037), kit.oblong(TRIM, 0, 0, 0.092, 0.088, 0.008)[1], marks)
+        _face_down(p, TRIM, (0.0, -0.006, 0.038), kit.oblong(TRIM, 0, 0, 0.092, 0.088, 0.008)[1], marks)
         _face_up(p, TRIM, (0.0, -0.006, 0.0512), kit.oblong(TRIM, 0, 0, 0.076, 0.064, 0.012)[1],
                  kit.bar_marks(LIME, 0.0, 0.0, 0.056, 0.036, 2, share=0.4), depth=0.003)
         for side in (-1, 1):
             x = side * 0.031
             kit.turned(p, [(0.035, 0.0135), (0.043, 0.0145), (0.058, 0.0105)], [LIME, TRIM],
                        origin=(x, -0.0715, 0.0), n=8, caps=(BLACK, ORANGE))
-            kit.turned(p, [(0.03, 0.003), (0.033, 0.008), (0.036, 0.007)], CYAN, origin=(x, -0.0715, 0.0), n=6)
+            kit.turned(p, [(0.03, 0.003), (0.036, 0.008)], CYAN, origin=(x, -0.0715, 0.0), n=6)
 
 
 @piece("Scanner02")
@@ -210,7 +212,7 @@ def hoop_wand():
     kit.turned(p, [(0.15, 0.0095), (0.268, 0.0085)], GREY, n=8)
     _wand_readout(p)
     _wand_hoop(p)
-    kit.lamp(p, "Pips", (0.0, 0.0, HOOP_Z))
+    kit.lamp(p, "Pips", (0.031, 0.0, 0.308))
     return p
 
 
@@ -291,7 +293,7 @@ def _yoke(p, side):
         kit.sweep(p, ORANGE, [(side * 0.064, 0.0, start), (side * 0.1, 0.0, end), (side * 0.124, 0.0, end)], 0.01, n=4)
 
 
-def _fan_aerial(p):
+def _fan_antenna(p):
     """The fan of ribs on top."""
     foot = (0.0, 0.176)
     rim = [(0.064 * cos(a * pi / 180), foot[1] + 0.064 * sin(a * pi / 180)) for a in (40, 73, 107, 140)]
@@ -305,7 +307,7 @@ def _fan_aerial(p):
 @piece("Tracker01")
 def two_handed_tracker():
     """Two-handed tracker, 0.32 x 0.09 x 0.24. Round body r 0.086 with the sweep screen in front and a cell pack behind; two upright
-    grips at x +-0.14 on arms, standing on their feet, thumb buttons on top; fan aerial above."""
+    grips at x +-0.14 on arms, standing on their feet, thumb buttons on top; fan antenna above."""
     p = kit.Prop("SG_Tracker_01")
     profile = [(-0.028, 0.07), (-0.016, 0.085), (0.022, 0.085), (0.03, 0.078)]
     kit.turned(p, profile, [ORANGE, ORANGE, ORANGE], origin=(0.0, 0.0, DIAL_Z), axis=(0, -1, 0), n=16, caps=(TRIM, TRIM))
@@ -316,8 +318,8 @@ def two_handed_tracker():
     kit.chip(p, LIME, (-0.012, 0.046, DIAL_Z + 0.033), (0.012, 0.055, DIAL_Z + 0.047), 0.003, plane="x")
     for side in (-1, 1):
         _yoke(p, side)
-    _fan_aerial(p)
-    kit.lamp(p, "Screen", (0.0, -0.045, DIAL_Z))
+    _fan_antenna(p)
+    kit.lamp(p, "Screen", (0.012, -0.045, 0.09))
     return p
 
 
@@ -412,7 +414,7 @@ def _tag_base(p):
     """The case: tray, deck with four wells, corner bumpers, latch and hinge."""
     kit.block(p, TRIM, (-0.097, -0.052, 0.0), (0.097, 0.046, 0.024), cut=0.012)
     wells = [(None, kit.circle(10, 0.019, x, 0.0)) for x in TAG_X]
-    _face_up(p, BLUE, (0.0, TAG_Y, 0.036), kit.oblong(BLUE, 0, 0, 0.19, 0.094, 0.011)[1], wells, depth=0.013)
+    _face_up(p, BLUE, (0.0, TAG_Y, 0.0378), kit.oblong(BLUE, 0, 0, 0.19, 0.094, 0.011)[1], wells, depth=0.0148)
     for x in (-0.092, 0.092):
         for y in (-0.047, 0.041):
             kit.chip(p, RUBBER, (x - 0.01, y - 0.01, 0.0), (x + 0.01, y + 0.01, 0.022), 0.005)
@@ -458,12 +460,13 @@ def tag_case():
     for x in TAG_X:
         _tag(p, x)
     _tag_lid(p)
-    kit.lamp(p, "Map", (0.0, 0.05, 0.09))
+    kit.lamp(p, "Map", (0.0, 0.07, 0.105))
     return p
 
 
 # ---- scanner goggles ------------------------------------------------------------------------------------------------------------------
 
+EYE_GLASS = "clear_brown"      # dark see-through, to look out through
 LENS_Z = 0.0396                 # m: the middle of both lens tubes; the big rim's flat rests on the floor
 BIG_X, SMALL_X = -0.04, 0.042
 BAND_PATH = [(-0.07, -0.04, 0.04), (-0.081, 0.0, 0.031), (-0.072, 0.045, 0.019), (-0.044, 0.075, 0.012), (0.0, 0.086, 0.012),
@@ -482,26 +485,27 @@ def _strap(p, colour, path, thick, tall):
     kit.loft(p, rings, colour)
 
 
-def _lens_tube(p, x, profile, colours, ring, lens):
-    """One lens tube pointing to the front: the body, the lit ring deep in it and the glass over that."""
+def _lens_tube(p, x, profile, colours, ring, lens, bore):
+    """One lens tube pointing to the front, open right through: dark glass at the eye, the lit ring in the bore, the glass in front."""
     ahead = (0, -1, 0)
     origin = (x, -0.028, LENS_Z)
     end = profile[-1][0]
-    kit.turned(p, profile, colours, origin=origin, axis=ahead, n=12, phase=pi / 12, caps=(BLACK, "navy"))
-    kit.torus(p, ring, (x, -0.028 - end, LENS_Z), lens * 0.55, 0.0022, axis=ahead, n=7, m=4)
-    kit.turned(p, [(end - 0.002, lens), (end + 0.003, lens * 0.82), (end + 0.0065, lens * 0.45)], "clear_cyan", origin=origin,
-               axis=ahead, n=12,
-               phase=pi / 12)
+    section = [*profile, (end, bore), (0.0, bore)]
+    kit.ring_solid(p, [*colours, "navy", BLACK, LEATHER], origin, ahead, section, n=10, phase=pi / 10)
+    kit.turned(p, [(0.002, bore + 0.0012), (0.005, bore + 0.0012)], EYE_GLASS, origin=origin, axis=ahead, n=10, phase=pi / 10)
+    kit.torus(p, ring, (x, -0.028 - end + 0.008, LENS_Z), bore - 0.0008, 0.002, axis=ahead, n=6, m=4)
+    kit.turned(p, [(end - 0.002, lens), (end + 0.0065, lens * 0.55)], "clear_cyan", origin=origin,
+               axis=ahead, n=10, phase=pi / 10)
 
 
 def _goggle_tubes(p):
     """The wide tube with its side dial and the long tube wound with copper, joined by a bridge."""
     wide = [(0.0, 0.034), (0.014, 0.037), (0.018, 0.031), (0.046, 0.033), (0.05, 0.041), (0.064, 0.041)]
-    _lens_tube(p, BIG_X, wide, [LEATHER, LEATHER, COPPER, GOLD, GOLD], CYAN, 0.033)
+    _lens_tube(p, BIG_X, wide, [LEATHER, LEATHER, COPPER, GOLD, GOLD], CYAN, 0.033, 0.025)
     long = [(0.0, 0.029), (0.014, 0.031), (0.017, 0.025), (0.058, 0.026), (0.06, 0.033), (0.072, 0.033)]
-    _lens_tube(p, SMALL_X, long, [LEATHER, LEATHER, DARK, GOLD, GOLD], AMBER, 0.026)
+    _lens_tube(p, SMALL_X, long, [LEATHER, LEATHER, DARK, GOLD, GOLD], AMBER, 0.026, 0.019)
     for y in (-0.057, -0.072):
-        kit.torus(p, COPPER, (SMALL_X, y, LENS_Z), 0.027, 0.0035, axis=(0, 1, 0), n=10, m=4)
+        kit.torus(p, COPPER, (SMALL_X, y, LENS_Z), 0.027, 0.0035, axis=(0, 1, 0), n=8, m=4)
     kit.chip(p, DARK, (-0.011, -0.056, 0.04), (0.022, -0.04, 0.052), 0.004, plane="y")
     kit.disc(p, DARK, (BIG_X - 0.04, -0.055, LENS_Z), 0.014, 0.018, axis=(1, 0, 0), n=10, bevel=0.003)
     kit.disc(p, GOLD, (BIG_X - 0.049, -0.055, LENS_Z), 0.007, 0.004, axis=(1, 0, 0), n=8)
@@ -524,7 +528,7 @@ def _goggle_filter(p):
     with p.part("Filter", pivot=pivot, kind="hinge", axis="x", limit=-110):
         _knuckle(p, pivot, 0.0042, 0.0148, GOLD)
         kit.sweep(p, GOLD, [pivot, (SMALL_X, -0.114, 0.075), (SMALL_X, -0.114, 0.066)], 0.0032, n=4)
-        kit.torus(p, GOLD, (SMALL_X, -0.114, LENS_Z), 0.028, 0.0038, axis=(0, 1, 0), n=9, m=4)
+        kit.torus(p, GOLD, (SMALL_X, -0.114, LENS_Z), 0.028, 0.0038, axis=(0, 1, 0), n=8, m=4)
         kit.disc(p, "clear_violet", (SMALL_X, -0.114, LENS_Z), 0.027, 0.004, axis=(0, 1, 0), n=10)
 
 

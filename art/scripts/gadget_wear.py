@@ -159,7 +159,7 @@ def tripod_projector():
     _head(p)
     kit.turned(p, [(0.59, 0.075), (SHEET_Z + 0.003, 0.31)], BEAM, n=4, phase=pi / 4)
     _map(p)
-    kit.lamp(p, "Map", (0.0, 0.0, 0.7), flicker=True)
+    kit.lamp(p, "Map", (0.0, 0.045, 0.667), flicker=True)
     return p
 
 
@@ -202,10 +202,10 @@ def _wrist_case(p):
                 kit.bar_marks(GREEN, 0.0, 0.0, 0.036, 0.009, 4, share=0.65, upright=True))
     for y in (-0.014, 0.014):
         kit.disc(p, LIME, (-WRIST_A - 0.004, y, WRIST_Z), 0.0065, 0.007, axis=(1, 0, 0), n=8)
-    kit.chip(p, TRIM, (-0.037, -0.047, 0.056), (0.037, 0.047, 0.067), 0.006)
-    keys = [*kit.key_marks(GREY, 0.0, -0.01, 0.056, 0.044, 4, 3), kit.oblong(LIME, 0.0, -0.041, 0.05, 0.007),
-            kit.dot_mark(GREEN, 0.023, 0.022, 0.0035, 8)]
-    kit.slab(p, BLACK, (0.0, 0.0, 0.0682), (1, 0, 0), (0, 1, 0), _rect(BLACK, 0.066, 0.09, 0.006), keys, depth=0.003)
+    kit.chip(p, TRIM, (-0.039, -0.047, 0.056), (0.039, 0.047, 0.067), 0.006)
+    keys = [*kit.key_marks(GREY, 0.0, 0.008, 0.056, 0.036, 4, 3), kit.oblong(LIME, 0.0, -0.041, 0.05, 0.007),
+            kit.dot_mark(GREEN, 0.033, 0.022, 0.0035, 8)]
+    kit.slab(p, BLACK, (0.0, 0.0, 0.0682), (1, 0, 0), (0, 1, 0), _rect(BLACK, 0.076, 0.09, 0.006), keys, depth=0.003)
     for x in (-0.026, 0.026):
         kit.chip(p, GREY, (x - 0.005, 0.035, 0.064), (x + 0.005, 0.048, 0.0745), 0.003, plane="x")
 
@@ -215,6 +215,8 @@ def _wrist_screen(p):
     with p.part("Screen", pivot=WRIST_HINGE, kind="hinge", axis="x", limit=-68, rest=-68):
         kit.disc(p, GREY, WRIST_HINGE, 0.0045, 0.064, axis=(1, 0, 0), n=8)
         kit.chip(p, BLUE, (-0.038, -0.022, 0.0705), (0.038, 0.04, 0.0775), 0.008)
+        kit.lib.frame(p, BLUE, kit.chamfered(0.0, 0.009, 0.0375, 0.0305, 0.008), kit.chamfered(0.0, 0.007, 0.0345, 0.0265, 0.004),
+                      0.0682 - kit.SEAT, 0.0715, plane="z")
         marks = [kit.oblong(SCREEN, 0.0, 0.0, 0.064, 0.048), kit.wave_mark(CYAN, 0.0, 0.01, 0.054, 0.018, 0.0032),
                  *kit.bar_marks(GREEN, -0.014, -0.012, 0.028, 0.012, 3, share=0.6), kit.dot_mark(AMBER, 0.017, -0.012, 0.0065, 8)]
         kit.slab(p, TRIM, (0.0, 0.007, 0.0694), (1, 0, 0), (0, -1, 0), _rect(TRIM, 0.07, 0.054, 0.005), marks, depth=0.002)

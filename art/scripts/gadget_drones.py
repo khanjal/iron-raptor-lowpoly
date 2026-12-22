@@ -251,7 +251,7 @@ def _crawler_base(p):
 
 def _drawer_cabinet(p):
     """The open cabinet on the front half of the deck."""
-    kit.block(p, BLUE, (-0.1388, -0.249, 0.209), (0.1388, -0.033, 0.224))
+    kit.block(p, BLUE, (-0.1388, -0.252, 0.209), (0.1388, -0.033, 0.224))
     kit.chip(p, BLUE, (-0.142, -0.252, 0.318), (0.142, -0.028, 0.338), 0.008)
     for side in (-1, 1):
         xs = sorted((side * 0.124, side * 0.14))
@@ -272,7 +272,8 @@ def _tool_drawer(p):
         for x0, x1 in ((-0.118, -0.108), (0.108, 0.118)):
             kit.block(p, GREY, (x0, -0.256, 0.232), (x1, -0.05, 0.27))
         kit.block(p, GREY, (-0.11, -0.062, 0.232), (0.11, -0.051, 0.269))
-        kit.chip(p, TRIM, (-0.122, -0.264, 0.226), (0.122, -0.2495, 0.316), 0.008, plane="y")
+        # the front laps the cabinet's opening all round and shuts against it
+        kit.chip(p, TRIM, (-0.128, -0.264, 0.2245), (0.128, -0.2507, 0.3175), 0.005, plane="y")
         kit.sweep(p, LIME, [(-0.055, -0.262, 0.28), (-0.046, -0.28, 0.28), (0.046, -0.28, 0.28), (0.055, -0.262, 0.28)], 0.0075, n=4)
         kit.block(p, COPPER, (-0.085, -0.23, 0.234), (-0.062, -0.075, 0.248))
         kit.turned(p, [(0.0, 0.014), (0.07, 0.014), (0.072, 0.006), (0.15, 0.005)], [LIME, GREY, GREY], origin=(-0.01, -0.235, 0.248),

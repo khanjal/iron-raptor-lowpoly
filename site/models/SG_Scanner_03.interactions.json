@@ -8,9 +8,9 @@
   "Light_Pips": {
    "kind": "light",
    "position": [
+    0.031,
     0.0,
-    0.0,
-    0.35
+    0.308
    ],
    "colour": "cool",
    "range": 0.254,

@@ -25,7 +25,7 @@ def _group(name, script, tags, rows):
 
 _group("gadget_sense", "gadget_sense.py", "sensor screen", (
     ("SG_Scanner_01", "Pistol-grip scanner", GADGET + "scanner", "scanner dish trigger ranger expedition", SCANNERS),
-    ("SG_Scanner_02", "Folding scanner", GADGET + "scanner", "scanner tricorder lid keys ranger expedition", SCANNERS),
+    ("SG_Scanner_02", "Folding scanner", GADGET + "scanner", "scanner lid keys ranger expedition", SCANNERS),
     ("SG_Scanner_03", "Hoop wand", GADGET + "scanner", "scanner wand loop medical clinic", SCANNERS),
     ("SG_BioScanner_01", "Medical scanner", GADGET + "medical", "scanner probe heart health clinic", None),
     ("SG_Tracker_01", "Two-handed tracker", GADGET + "tracker", "radar motion sweep ranger expedition", TRACKERS),
@@ -36,7 +36,7 @@ _group("gadget_sense", "gadget_sense.py", "sensor screen", (
 
 _group("gadget_talk", "gadget_talk.py", "communication radio", (
     ("SG_Communicator_01", "Swing-arm communicator", GADGET + "communicator", "microphone handset ranger", COMMUNICATORS),
-    ("SG_Communicator_02", "Field radio", GADGET + "communicator", "walkie-talkie aerial handset ranger", COMMUNICATORS),
+    ("SG_Communicator_02", "Field radio", GADGET + "communicator", "walkie-talkie antenna handset ranger", COMMUNICATORS),
     ("SG_Communicator_03", "Collar clip communicator", GADGET + "communicator", "badge clip speaker clinic", COMMUNICATORS),
     ("SG_EarPiece_01", "Ear hook on charging stand", GADGET + "earpiece", "headset microphone charger clinic", None),
     ("SG_Translator_01", "Two-way translator", GADGET + "translator", "horns speaker desk clinic", "sg-translator"),
@@ -183,8 +183,8 @@ _paint("PlasmaCutter_01", "Copper", {"Tanks and nozzle": "copper", "Fittings": "
                                      "Torch grip": "leather_brown", "Hose": "rubber"}, {
     "Iron": ("metal_galv", "office_grey", "black", "dark_brown", "rust_dark"),
     "Verdigris": ("tile_green", "gold", "leaf_dark", "khaki_dark", "black"),
-    "Oxygen": ("truck_blue", "paint_white", "office_dark", "black", "navy"),
-    "Danger": ("label_red", "metal_galv", "black", "dark_brown", "office_dark"),
+    "Blue": ("truck_blue", "paint_white", "office_dark", "black", "navy"),
+    "Red": ("label_red", "metal_galv", "black", "dark_brown", "office_dark"),
 })
 _ranger("GripClamp_01", {"Body": "truck_blue", "Deck and joints": "office_dark", "Grip and heels": "rubber",
                          "Posts and shins": "metal_galv", "Button and pins": "hi_vis"}, base="Blue")
@@ -216,8 +216,8 @@ _clinic("Injector_01", {"Shell": "enamel_white", "Grip and panels": "trailer_tea
 _paint("Implant_01", "Gray and gold", {"Case": "metal_dark", "Latches and badge": "gold", "Cushion": "fabric_red",
                                        "Chip legs": "metal_galv", "Chip": "black"}, {
     "Ivory": ("enamel_cream", "copper", "fabric_blue", "gold", "dark_brown"),
-    "Clinic": ("enamel_white", "trailer_teal", "egg_blue", "office_grey", "navy"),
-    "Field": ("fabric_green", "tan", "khaki_dark", "wood_grey", "black_b"),
+    "White": ("enamel_white", "trailer_teal", "egg_blue", "office_grey", "navy"),
+    "Olive": ("fabric_green", "tan", "khaki_dark", "wood_grey", "black_b"),
     "Night": ("navy", "metal_galv", "black", "gold", "office_dark"),
 })
 _paint("Implant_02", "Steel and gold", {"Eyeball": "metal_galv", "Cup and lens ring": "gold", "Base": "metal_dark",
@@ -237,7 +237,7 @@ _group("gadget_beams", "gadget_beams.py", "weapon toy prop", (
     ("SG_BeamRifle_01", "Beam rifle", GADGET + "beam", "rifle tube bipod ranger expedition", "sg-beam"),
     ("SG_NetLauncher_01", "Net launcher", GADGET + "launcher", "net capture weights ranger", "sg-launcher"),
     ("SG_GrappleLauncher_01", "Grapple launcher", GADGET + "launcher", "grapple hook cable drum salvage", "sg-launcher"),
-    ("SG_ShieldEmitter_01", "Forearm shield", GADGET + "shield", "shield energy hexagon arm brace", None),
+    ("SG_ShieldEmitter_01", "Forearm shield", GADGET + "shield", "shield energy honeycomb arm brace", None),
 ))
 
 _paint("StunBaton_01", "Yellow", {"Guard and pommel": "paint_yellow", "Dock and shaft": "metal_dark", "Winding and dock band": "copper",
@@ -267,7 +267,7 @@ _paint("GrappleLauncher_01", "Copper", {"Barrel and drum": "copper", "Bands and 
     "Blackened": ("black", "rust", "office_dark", "metal_galv", "dark_brown"),
     "Red": ("label_red", "gold", "black", "metal_galv", "tan"),
 })
-_paint("ShieldEmitter_01", "Blue", {"Boss and nodes": "truck_blue", "Brace": "office_dark", "Ribs": "metal_galv",
+_paint("ShieldEmitter_01", "Blue", {"Emitter": "truck_blue", "Brace": "office_dark", "Posts and rings": "metal_galv",
                                     "Straps": "leather_brown", "Handle and pads": "rubber"}, {
     "Orange": ("basket_orange", "metal_dark", "office_grey", "black", "black_b"),
     "Olive": ("fabric_green", "khaki_dark", "tan", "dark_brown", "black"),
@@ -282,7 +282,7 @@ _group("gadget_traps", "gadget_traps.py", "trap device toy prop", (
     ("SG_Grenade_01", "Stun ball", GADGET + "grenade", "ball lever pin thrown", GRENADES),
     ("SG_Grenade_02", "Foam canister", GADGET + "grenade", "canister foam glass nozzles thrown", GRENADES),
     ("SG_Grenade_03", "Throwing disc", GADGET + "grenade", "disc blades ring thrown", GRENADES),
-    ("SG_SnareRing_01", "Snare trap", GADGET + "trap", "snare petals jaws pedal capture ranger", None),
+    ("SG_SnareRing_01", "Snare trap", GADGET + "trap", "snare petals pedal capture ranger", None),
     ("SG_TripBeam_01", "Trip beam posts", GADGET + "trap", "laser alarm stakes battery ranger", None),
     ("SG_Lure_01", "Noise lure", GADGET + "trap", "lure horn clockwork windup salvage", None),
 ))
@@ -307,8 +307,8 @@ _paint("Grenade_03", "Steel", {"Blades": "metal_galv", "Charge cells": "truck_bl
     "Brass": ("gold", "copper", "leather_brown"),
     "Night": ("metal_dark", "label_red", "black"),
 })
-_paint("SnareRing_01", "Olive", {"Jaws and ring": "fabric_green", "Jaw backs": "khaki_dark", "Teeth and lugs": "metal_galv",
-                                 "Pedal and floor": "office_dark", "Treadle": "hi_vis"}, {
+_paint("SnareRing_01", "Olive", {"Petals and ring": "fabric_green", "Petal backs": "khaki_dark", "Teeth and lugs": "metal_galv",
+                                 "Base and floor": "office_dark", "Pedal plate": "hi_vis"}, {
     "Orange": ("basket_orange", "office_dark", "office_grey", "metal_dark", "paint_white"),
     "Sand": ("tan", "dark_brown", "wood_grey", "khaki_dark", "basket_orange"),
     "Night": ("navy", "black", "office_grey", "metal_dark", "label_red"),

@@ -8,9 +8,9 @@
   "Light_Screen": {
    "kind": "light",
    "position": [
-    0.0,
+    0.012,
     -0.045,
-    0.103
+    0.09
    ],
    "colour": "cool",
    "range": 0.193,

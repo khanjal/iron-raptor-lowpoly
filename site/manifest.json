@@ -96898,7 +96898,7 @@
    "name": "Field radio",
    "type": "sci-fi/gadget/communicator",
    "tags": [
-    "aerial",
+    "antenna",
     "blue",
     "communication",
     "device",
@@ -96947,7 +96947,7 @@
      "short": "Knob",
      "group": "Other"
     },
-    "Aerial": {
+    "Antenna": {
      "kind": "hinge",
      "axis": [
       1,
@@ -96961,8 +96961,8 @@
      ],
      "limit": -90,
      "rest": 0.0,
-     "label": "Aerial",
-     "short": "Aerial",
+     "label": "Antenna",
+     "short": "Antenna",
      "group": "Other"
     }
    },
@@ -98074,10 +98074,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1196,
+   "triangles": 1188,
    "size": [
     0.174,
-    0.082,
+    0.084,
     0.21
    ],
    "glb": "models/SG_Goggles_01.glb",
@@ -98591,7 +98591,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1860,
+   "triangles": 1924,
    "size": [
     0.458,
     0.343,
@@ -99293,7 +99293,6 @@
    "tags": [
     "case",
     "chip",
-    "clinic",
     "cybernetic",
     "device",
     "field",
@@ -99307,12 +99306,14 @@
     "nerve",
     "new",
     "night",
+    "olive",
     "power",
-    "sci-fi"
+    "sci-fi",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1100,
+   "triangles": 1068,
    "size": [
     0.13,
     0.104,
@@ -99391,7 +99392,7 @@
      }
     },
     {
-     "name": "Clinic",
+     "name": "White",
      "hex": "#F2F2EE",
      "swap": {
       "3": "#F2F2EE",
@@ -99402,7 +99403,7 @@
      }
     },
     {
-     "name": "Field",
+     "name": "Olive",
      "hex": "#5E7F5A",
      "swap": {
       "3": "#5E7F5A",
@@ -100576,12 +100577,11 @@
     "sci-fi",
     "screen",
     "sensor",
-    "tricorder",
     "yellow"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1184,
+   "triangles": 1176,
    "size": [
     0.118,
     0.17,
@@ -100845,7 +100845,7 @@
     "gadget",
     "gear",
     "handheld",
-    "hexagon",
+    "honeycomb",
     "new",
     "olive",
     "orange",
@@ -100858,11 +100858,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1176,
+   "triangles": 1178,
    "size": [
-    0.744,
-    0.819,
-    0.241
+    0.716,
+    0.808,
+    0.222
    ],
    "glb": "models/SG_ShieldEmitter_01.glb",
    "thumb": "thumbs/SG_ShieldEmitter_01.png",
@@ -100873,7 +100873,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Boss and nodes",
+     "part": "Emitter",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
@@ -100883,7 +100883,7 @@
      "hex": "#5C6066"
     },
     {
-     "part": "Ribs",
+     "part": "Posts and rings",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -101569,11 +101569,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1184,
+   "triangles": 1080,
    "size": [
     0.225,
     0.17,
-    0.054
+    0.058
    ],
    "glb": "models/SG_MultiTool_02.glb",
    "thumb": "thumbs/SG_MultiTool_02.png",
@@ -101588,7 +101588,7 @@
      "pivot": [
       -0.074,
       0.063,
-      0.012
+      0.0135
      ],
      "limit": -150,
      "rest": -105,
@@ -101624,7 +101624,7 @@
      "pivot": [
       0.074,
       0.063,
-      -0.012
+      -0.0145
      ],
      "limit": 150,
      "rest": 104,
@@ -101734,9 +101734,9 @@
    "name": "Plasma cutter with tank",
    "type": "sci-fi/gadget/tool",
    "tags": [
+    "blue",
     "copper",
     "cutter",
-    "danger",
     "device",
     "equipment",
     "field",
@@ -101746,7 +101746,7 @@
     "handheld",
     "iron",
     "new",
-    "oxygen",
+    "red",
     "salvage",
     "sci-fi",
     "tanks",
@@ -101846,7 +101846,7 @@
      }
     },
     {
-     "name": "Oxygen",
+     "name": "Blue",
      "hex": "#2F5F8F",
      "swap": {
       "70": "#2F5F8F",
@@ -101857,7 +101857,7 @@
      }
     },
     {
-     "name": "Danger",
+     "name": "Red",
      "hex": "#C0392B",
      "swap": {
       "70": "#C0392B",
@@ -102728,7 +102728,6 @@
     "gear",
     "handheld",
     "iron",
-    "jaws",
     "new",
     "night",
     "olive",
@@ -102869,12 +102868,12 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Jaws and ring",
+     "part": "Petals and ring",
      "swatch": 56,
      "hex": "#5E7F5A"
     },
     {
-     "part": "Jaw backs",
+     "part": "Petal backs",
      "swatch": 143,
      "hex": "#9F8459"
     },
@@ -102884,12 +102883,12 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Pedal and floor",
+     "part": "Base and floor",
      "swatch": 130,
      "hex": "#5C6066"
     },
     {
-     "part": "Treadle",
+     "part": "Pedal plate",
      "swatch": 22,
      "hex": "#D6E04A"
     }
@@ -103092,7 +103091,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 960,
+   "triangles": 1024,
    "size": [
     0.094,
     0.133,

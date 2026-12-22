@@ -14,7 +14,7 @@
    "limit": 360,
    "rest": 0.0
   },
-  "Aerial": {
+  "Antenna": {
    "kind": "hinge",
    "axis": "x",
    "pivot": [

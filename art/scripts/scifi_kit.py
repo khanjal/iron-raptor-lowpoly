@@ -1,7 +1,7 @@
-"""Shapes shared by the sci-fi gadgets, the alien devices and the laboratory (gadget_*.py, alien_dev_*.py, lab_*.py).
+"""Shapes shared by the sci-fi gadgets (gadget_*.py).
 
 Everything is a closed solid added to a props_lib.Prop. Turned, path, ring and flat-faced shapes come from fresh_lib and appliance_kit;
-what is added here is a colour per band of a turned solid, a turned solid about any axis, and the parts these three families repeat:
+what is added here is a colour per band of a turned solid, a turned solid about any axis, and the parts such devices repeat:
 a flat painted face at any angle, crystals, sparks, glass with fluid in it, grips, fins, cables, bolts and coils.
 
 Parts that touch overlap: a solid has to cross its neighbour to hold on to it. A part that slides or turns against a face sits SEAT
@@ -190,7 +190,8 @@ def spark(p, a, b, seed, colour="glow_violet", radius=0.006, kinks=6, jitter=Non
     a, b = Vector(a), Vector(b)
     u, v, _ = axes(b - a)
     jitter = jitter if jitter is not None else (b - a).length * 0.09
-    rng = Random(seed)                                    # NOSONAR: seeded modelling variation, not security
+    # seeded modelling variation, not security
+    rng = Random(seed)                                    # NOSONAR
     points = [a]
     for i in range(1, kinks):
         side = jitter * (1 if i % 2 else -1)
@@ -251,7 +252,8 @@ def lamp(p, name, pos, colour="cool", flicker=False):
 
 # ---- glass and what is in it --------------------------------------------------------------------------------------------------------
 
-def glass(p, outer, wall=0.004, origin=(0.0, 0.0, 0.0), n=16, colour="clear_glass", open=False):  # NOSONAR: the kit's wording
+# `open` shadows the builtin: it is the kit's wording
+def glass(p, outer, wall=0.004, origin=(0.0, 0.0, 0.0), n=16, colour="clear_glass", open=False):  # NOSONAR
     """Glass of the outline `outer`, (height, radius) from the foot up. As it stands it is one closed solid, two see-through layers to
     look through; with `open`, a vessel of `wall` thickness with a floor and an open mouth at the last height."""
     profile = list(outer)

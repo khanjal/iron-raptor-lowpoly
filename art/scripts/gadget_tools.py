@@ -136,22 +136,38 @@ def drum_multi_tool():
 # ---- fold-out multi-tool ------------------------------------------------------------------------------------------------------------
 
 PIN_X, PIN_Z = 0.074, 0.063     # m: the two pins the arms turn on
+HALF_Y = 0.025                  # m: half the handle's depth
+CASE_TOP, SLOT_FLOOR = 0.078, 0.049
+SLOTS = ((-0.0188, -0.0082), (-0.0054, 0.0054), (0.0078, 0.0212))     # m: across the handle: cutter, pincer, probe
+CUTTER_Y, PROBE_Y = -0.0135, 0.0145
+
+
+def _slot_case(p):
+    """The handle as one length of its cross section: a floor and three open slots, one for each arm, open at both ends."""
+    outline = [(-HALF_Y, 0.006), (-HALF_Y + 0.006, 0.0), (HALF_Y - 0.006, 0.0), (HALF_Y, 0.006), (HALF_Y, CASE_TOP)]
+    for near, far in reversed(SLOTS):
+        outline += [(far, CASE_TOP), (far, SLOT_FLOOR), (near, SLOT_FLOOR), (near, CASE_TOP)]
+    outline.append((-HALF_Y, CASE_TOP))
+    kit.prism(p, ORANGE, outline, -0.087, 0.087, plane="x")
 
 
 def _slab_handle(p):
-    """The thick handle: bumpers, grip ribs and cell window in front, latch and vent behind, two pairs of cheeks and their pins."""
-    kit.case(p, ORANGE, (-0.087, -0.021, 0.0), (0.087, 0.021, 0.05), 0.011, bumper=RUBBER, proud=0.004)
+    """The thick handle: bumpers, grip ribs and cell window in front, latch and vent behind, the two pins and their caps."""
+    _slot_case(p)
+    for x_out in (-1, 1):
+        for y_out in (-1, 1):
+            xs = sorted((x_out * 0.091, x_out * 0.067))
+            ys = sorted((y_out * (HALF_Y + 0.004), y_out * (HALF_Y - 0.003)))
+            kit.chip(p, RUBBER, (xs[0], ys[0], 0.001), (xs[1], ys[1], CASE_TOP - 0.006), 0.0028)
     marks = [*kit.bar_marks(RUBBER, -0.02, 0.0, 0.062, 0.03, 5, upright=True), kit.oblong(TRIM, 0.038, 0.0, 0.036, 0.024, 0.004),
              *kit.bar_marks(GREEN, 0.038, 0.0, 0.028, 0.012, 3, share=0.65, upright=True)]
-    _front(p, TRIM, (0.0, -0.0225, 0.025), _panel(TRIM, 0.122, 0.038), marks)
-    _back(p, TRIM, (0.0, 0.0225, 0.025), _panel(TRIM, 0.122, 0.034),
+    _front(p, TRIM, (0.0, -HALF_Y - 0.0015, 0.029), _panel(TRIM, 0.122, 0.038), marks)
+    _back(p, TRIM, (0.0, HALF_Y + 0.0015, 0.029), _panel(TRIM, 0.122, 0.034),
           [*kit.bar_marks(BLACK, -0.02, 0.0, 0.046, 0.022, 4, upright=True), kit.oblong(LIME, 0.035, 0.0, 0.026, 0.01)])
-    kit.chip(p, GREY, (0.028, 0.02, 0.028), (0.042, 0.027, 0.044), 0.003, plane="y")
+    kit.chip(p, GREY, (0.028, HALF_Y - 0.001, 0.032), (0.042, HALF_Y + 0.004, 0.048), 0.0015, plane="y")
     for x in (-PIN_X, PIN_X):
-        for y in (-0.0205, 0.0205):
-            kit.chip(p, TRIM, (x - 0.012, y - 0.0028, 0.044), (x + 0.012, y + 0.0028, 0.072), 0.008, plane="y")
-        kit.disc(p, GREY, (x, 0.0, PIN_Z), 0.0048, 0.05, axis=(0, 1, 0), n=8)
-        for y in (-0.025, 0.025):
+        kit.disc(p, GREY, (x, 0.0, PIN_Z), 0.0048, 2 * HALF_Y + 0.001, axis=(0, 1, 0), n=8)
+        for y in (-HALF_Y - 0.001, HALF_Y + 0.001):
             kit.disc(p, LIME, (x, y, PIN_Z), 0.0068, 0.0045, axis=(0, 1, 0), n=6)
 
 
@@ -166,7 +182,7 @@ def _hub(p, x, y):
 
 def _cutter_arm(p):
     """The cutter: a flat shank and a hooked blade with a lit edge."""
-    y = -0.012
+    y = CUTTER_Y
     with p.part("Cutter", pivot=(-PIN_X, y, PIN_Z), kind="hinge", axis="y", limit=-150, rest=-105):
         _hub(p, -PIN_X, y)
         _arm_plate(p, GREY, -PIN_X, 1, y, [(0.004, -0.007), (0.052, -0.008), (0.052, 0.008), (0.004, 0.007)], 0.0086)
@@ -189,26 +205,27 @@ def _pincer_arm(p):
 
 def _probe_arm(p):
     """The probe: a thin rod through two rings to a lit tip."""
-    y = 0.012
+    y = PROBE_Y
     with p.part("Probe", pivot=(PIN_X, y, PIN_Z), kind="hinge", axis="y", limit=150, rest=104):
         _hub(p, PIN_X, y)
         stem = [(0.004, 0.0062), (0.045, 0.0055), (0.047, 0.0032), (0.092, 0.003)]
         kit.turned(p, stem, [GREY, GREY, GREY], origin=(PIN_X, y, PIN_Z), axis=(-1, 0, 0), n=8)
-        for t, radius in ((0.052, 0.0046), (0.07, 0.0056), (0.089, 0.0075)):
+        for t, radius in ((0.052, 0.0042), (0.07, 0.005), (0.089, 0.0062)):
             kit.disc(p, COPPER, (PIN_X - t, y, PIN_Z), radius, 0.0042, axis=(1, 0, 0), n=8)
-        kit.ball(p, CYAN, (PIN_X - 0.098, y, PIN_Z), 0.008, n=8, axis=(-1, 0, 0))
+        kit.ball(p, CYAN, (PIN_X - 0.098, y, PIN_Z), 0.0066, n=8, axis=(-1, 0, 0))
 
 
 @piece("MultiTool02")
 def fold_out_multi_tool():
-    """Fold-out multi-tool, 0.20 x 0.06 x 0.16. Slab handle 0.174 x 0.042 x 0.05 with rubber corners; cheeks and a pin at each end;
-    cutter and pincer share the left pin side by side and the probe turns on the right one, all half out."""
+    """Fold-out multi-tool, 0.20 x 0.06 x 0.17. Handle 0.174 x 0.05 x 0.078 with rubber corners and three slots along its top, a pin
+    at each end; cutter and pincer share the left pin side by side and the probe turns on the right one, all half out; shut, each
+    lies down in its slot."""
     p = kit.Prop("SG_MultiTool_02")
     _slab_handle(p)
     _cutter_arm(p)
     _pincer_arm(p)
     _probe_arm(p)
-    kit.lamp(p, "Edge", (-0.11, -0.012, 0.14), "warm")
+    kit.lamp(p, "Edge", (-0.11, CUTTER_Y, 0.14), "warm")
     return p
 
 
@@ -356,11 +373,14 @@ def lifting_clamp():
 
 DECK, HINGE_Y, HINGE_Z = 0.072, 0.133, 0.074
 FLOOR = 0.0595                  # m: the bottom of the wells
+LID_FOOT = 0.0728               # m: the underside of the shut lid
 
 
 def _kit_case(p):
     """Tray, deck with the fitted wells, bumpers, latches, carry handle and the fixed hinge barrels."""
     kit.block(p, OLIVE, (-0.222, -0.135, 0.0), (0.222, 0.128, 0.06), cut=0.02)
+    kit.lib.frame(p, OLIVE, kit.chamfered(0.0, -0.006, 0.2215, 0.1295, 0.02), kit.chamfered(0.0, -0.006, 0.208, 0.115, 0.014),
+                  0.058, LID_FOOT + kit.SEAT, plane="z")
     wells = [(None, _well(-0.142, -0.005, 0.082, 0.19)), (None, _well(0.015, -0.085, 0.19, 0.038)),
              (None, _well(0.015, -0.028, 0.168, 0.034)), (None, _well(-0.035, 0.043, 0.04, 0.108)),
              (None, _well(0.032, 0.043, 0.04, 0.108)), (None, _well(0.15, -0.002, 0.082, 0.17))]
@@ -428,7 +448,7 @@ def _kit_lid(p):
             kit.disc(p, OLIVE, (x, HINGE_Y, HINGE_Z), 0.0085, 0.07, axis=(1, 0, 0), n=6)
             kit.chip(p, OLIVE, (x - 0.033, 0.115, 0.076), (x + 0.033, HINGE_Y, 0.09), 0.003, plane="x")
         outer = kit.chamfered(0.0, -0.006, 0.222, 0.129, 0.02)
-        kit.lib.frame(p, OLIVE, outer, kit.chamfered(0.0, -0.006, 0.208, 0.115, 0.014), 0.0728, 0.112, plane="z")
+        kit.lib.frame(p, OLIVE, outer, kit.chamfered(0.0, -0.006, 0.208, 0.115, 0.014), LID_FOOT, 0.112, plane="z")
         kit.prism(p, OLIVE, kit.chamfered(0.0, -0.006, 0.224, 0.131, 0.021), 0.11, 0.122, bevel=0.003)
         screen = [kit.oblong(SCREEN, 0.0, 0.0, 0.176, 0.176), *kit.ring_marks(GREEN, SCREEN, -0.036, 0.03, 0.035, 0.006, n=8),
                   kit.wave_mark(CYAN, 0.0, -0.05, 0.15, 0.04, 0.006), *kit.bar_marks(CYAN, 0.045, 0.034, 0.05, 0.062, 3)]
@@ -454,7 +474,7 @@ def field_kit():
     _kit_vials(p)
     _kit_cell(p)
     _kit_lid(p)
-    kit.lamp(p, "Screen", (-0.104, 0.12, 0.22))
+    kit.lamp(p, "Screen", (-0.104, 0.158, 0.155))
     return p
 
 

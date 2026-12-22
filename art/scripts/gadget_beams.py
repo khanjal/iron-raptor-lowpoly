@@ -6,7 +6,7 @@ toy-like props of our own design.
 """
 
 import sys
-from math import cos, pi, sin
+from math import cos, pi, sin, sqrt
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -511,57 +511,67 @@ def grapple_launcher():
 
 # ---- forearm shield ------------------------------------------------------------------------------------------------------------------------------
 
-SHIELD_Y = -0.062
-BOSS_Z = 0.4
-CORNERS = [(-0.2, 0.022), (0.2, 0.022), (0.35, BOSS_Z), (0.2, 0.8), (-0.2, 0.8), (-0.35, BOSS_Z)]
+SHIELD_Y = -0.04                 # m: the plane of the field
+ARM_Z = 0.067                    # m: the line of the forearm, resting on its straps
+# the outline of the field, up from the emitter and round: (x, z)
+FIELD = [(-0.17, 0.13), (0.17, 0.13), (0.3, 0.27), (0.35, 0.46), (0.35, 0.71), (0.25, 0.78), (0.0, 0.8), (-0.25, 0.78),
+         (-0.35, 0.71), (-0.35, 0.46), (-0.3, 0.27)]
+CELL_R = 0.066                   # m: a cell's corner from its middle; the comb's pitch is CELL_PITCH
+CELL_PITCH = 0.0762
+# the cells of the comb by row: (height of the row's middle, the middles across it in half pitches)
+COMB = ((0.205, (-2, 0, 2)), (0.319, (-3, -1, 1, 3)), (0.433, (-4, -2, 0, 2, 4)), (0.548, (-3, -1, 1, 3)),
+        (0.662, (-4, -2, 0, 2, 4)))
 
 
-def _shield_sheet(p):
-    """The six-sided sheet of light, its lit rim, a node at each corner and the six ribs behind it."""
-    kit.light_sheet(p, CORNERS, SHIELD_Y, colour=GLASS, thick=0.006)
-    for (x0, z0), (x1, z1) in zip(CORNERS, CORNERS[1:] + CORNERS[:1]):
-        kit.lib.rod(p, CYAN, (x0, SHIELD_Y, z0), (x1, SHIELD_Y, z1), 0.0085, n=6)
-    for x, z in CORNERS:
-        kit.disc(p, BLUE, (x, SHIELD_Y + 0.006, z), 0.022, 0.032, axis=AHEAD, n=6)
-        way = [(x * share, SHIELD_Y + back, BOSS_Z + (z - BOSS_Z) * share) for share, back in ((0.1, 0.028), (0.55, 0.01), (0.97, 0.008))]
-        kit.sweep(p, GREY, way, (0.018, 0.014, 0.01), n=4)
+def _field(p):
+    """The tall shield of light: a clear sheet rising from the emitter, a honeycomb of cells standing through it, a lit edge."""
+    kit.light_sheet(p, FIELD, SHIELD_Y, colour=GLASS, thick=0.005)
+    half = CELL_PITCH * sqrt(3) / 2
+    for z, row in COMB:
+        for step in row:
+            x = step * half
+            cell = [(x + CELL_R * sin(k * pi / 3), z + CELL_R * cos(k * pi / 3)) for k in range(6)]
+            kit.prism(p, "clear_cyan", cell, SHIELD_Y - 0.006, SHIELD_Y + 0.006, plane="y")
+    edge = [(x, SHIELD_Y, z) for x, z in FIELD[1:] + FIELD[:1]]          # both ends run into the emitter
+    kit.sweep(p, CYAN, edge, 0.0095, n=3)
 
 
-def _boss(p):
-    """The six-sided boss with its lit lens, and the power pod with a charge window behind."""
-    boss = [(0.02, 0.08), (0.042, 0.108), (0.085, 0.108), (0.096, 0.072), (0.096, 0.052), (0.088, 0.046)]
-    _along(p, boss, [TRIM, BLUE, GREY, TRIM, TRIM], 0.0, BOSS_Z, n=6, caps=(TRIM, TRIM))
-    kit.ball(p, CYAN, (0.0, -0.088, BOSS_Z), 0.042, n=8, squash=0.45, axis=AHEAD)
-    kit.block(p, BLUE, (-0.055, -0.035, 0.455), (0.055, 0.028, 0.515), cut=0.012)
+def _emitter(p):
+    """The bar along the arm that throws the field up: its lit slot, three lenses in front and the power pod behind."""
+    kit.block(p, BLUE, (-0.21, -0.072, 0.07), (0.21, -0.005, 0.135), cut=0.012)
+    kit.block(p, CYAN, (-0.178, SHIELD_Y - 0.01, 0.132), (0.178, SHIELD_Y + 0.01, 0.141))
+    for x in (-0.12, 0.0, 0.12):
+        kit.turned(p, [(0.0, 0.024), (0.01, 0.022), (0.018, 0.011)], [GREY, CYAN], origin=(x, -0.07, 0.102), axis=AHEAD, n=6,
+                   caps=(GREY, CYAN))
+    kit.block(p, BLUE, (-0.06, -0.012, 0.102), (0.06, 0.032, 0.162), cut=0.012)
     window = [kit.oblong(SCREEN, 0.0, 0.0, 0.074, 0.028, 0.004), *kit.bar_marks(GREEN, 0.0, 0.0, 0.062, 0.018, 3, upright=True)]
-    _back(p, TRIM, (0.0, 0.0305, 0.485), _panel(TRIM, 0.088, 0.042, 0.008), window, depth=0.005)
+    _back(p, TRIM, (0.0, 0.0345, 0.132), _panel(TRIM, 0.088, 0.042, 0.008), window, depth=0.005)
 
 
 def _brace(p):
-    """The back plate, the handle, two closed straps with their pads and the rest leg down to the floor."""
-    kit.block(p, TRIM, (-0.17, -0.025, 0.355), (0.23, 0.02, 0.445), cut=0.014)
-    for z in (0.352, 0.448):
+    """The back plate, the upright handle at its end and two closed straps with their pads, which it rests on."""
+    kit.block(p, TRIM, (-0.17, -0.025, 0.028), (0.23, 0.02, 0.106), cut=0.014)
+    for z in (0.033, 0.101):
         kit.lib.rod(p, GREY, (-0.135, 0.012, z), (-0.135, 0.066, z), 0.012, n=6)
-    ribs = [(0.342 + 0.0231 * i, 0.019 if i % 2 else 0.017) for i in range(6)]
-    kit.turned(p, ribs, RUBBER, origin=(-0.135, 0.064, 0.0), n=8)
+    ribs = [(0.009 + 0.02887 * i, 0.019 if i % 2 else 0.017) for i in range(5)]
+    kit.turned(p, ribs, RUBBER, origin=(-0.135, 0.064, 0.0), n=6)
     for x in (0.035, 0.175):
-        kit.ring_solid(p, [LEATHER], (x, 0.062, BOSS_Z), (1, 0, 0),
-                       [(-0.022, 0.056), (0.022, 0.056), (0.022, 0.067), (-0.022, 0.067)], n=10)
-        kit.chip(p, GOLD, (x - 0.013, 0.122, BOSS_Z - 0.014), (x + 0.013, 0.134, BOSS_Z + 0.014), 0.004, plane="y")
-    kit.chip(p, RUBBER, (0.0, 0.012, 0.34), (0.21, 0.09, 0.356), 0.005, plane="x")
-    kit.lib.rod(p, GREY, (-0.04, 0.005, 0.37), (-0.04, 0.11, 0.012), 0.012, n=6)
-    kit.chip(p, RUBBER, (-0.07, 0.094, 0.0), (-0.01, 0.126, 0.018), 0.008)
+        kit.ring_solid(p, [LEATHER], (x, 0.062, ARM_Z), (1, 0, 0),
+                       [(-0.022, 0.056), (0.022, 0.056), (0.022, ARM_Z), (-0.022, ARM_Z)], n=8)
+        kit.block(p, GOLD, (x - 0.013, 0.122, ARM_Z - 0.014), (x + 0.013, 0.134, ARM_Z + 0.014))
+    kit.block(p, RUBBER, (0.0, 0.012, 0.006), (0.21, 0.09, 0.024))
 
 
 @piece("ShieldEmitter01")
 def shield_emitter():
-    """Forearm shield, 0.74 x 0.24 x 0.81. Six-sided see-through shield with a lit rim, a node at each corner (the lower two on the
-    floor) and six ribs to a six-sided boss with a lens; power pod; back plate with a handle, two arm straps and a rest leg."""
+    """Forearm shield, 0.72 x 0.21 x 0.81. A forearm mount lying on its two straps, an upright handle at one end; along its front an
+    emitter bar with three lenses and a lit slot, a power pod behind; up out of the slot a tall see-through shield of honeycomb cells
+    of light with a lit edge."""
     p = kit.Prop("SG_ShieldEmitter_01")
-    _shield_sheet(p)
-    _boss(p)
+    _field(p)
+    _emitter(p)
     _brace(p)
-    kit.lamp(p, "Shield", (0.0, -0.12, BOSS_Z))
+    kit.lamp(p, "Shield", (0.0, -0.06, 0.205))
     return p
 
 
