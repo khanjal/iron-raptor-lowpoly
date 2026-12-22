@@ -213,7 +213,7 @@ def _cradle(pose, t, upper, fore, inward):
 SCUTTLE = {"drop": 0.20, "lean": 30.0, "head": -26.0, "abdomen": 18.0, "upper": -14.0, "fore": -12.0, "small": -52.0, "feelers": -48.0}
 SPRINT = {"drop": 0.10, "lean": 36.0, "head": -30.0, "abdomen": 22.0, "upper": -48.0, "small": -95.0, "fore": -20.0, "feelers": -58.0}
 CROUCH = {"drop": 0.36, "lean": 56.0, "head": -46.0, "abdomen": 20.0, "upper": -48.0, "fore": -14.0, "small": -95.0, "feelers": -100.0}
-CREEP = dict(CROUCH, drop=0.28, lean=54.0, head=-44.0, tuck=0.05)          # moving: a little higher, so the knees come up under the small arms
+CREEP = dict(CROUCH, drop=0.29, lean=61.0, head=-50.0, tuck=0.062)          # moving: a little higher, so the knees come up under the small arms
 
 
 def _hold(pose, low, t, breath):
