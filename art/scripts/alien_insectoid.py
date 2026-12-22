@@ -177,8 +177,8 @@ def _gait(stride, lift, duty, lean, drop, bob, arms, raised=0.0, running=0.0):
         pose.turn("Abdomen", x=(4.0 + 6.0 * running) * wave(t, 2, 0.1) - lean * 0.3 + 8.0 + 14.0 * running, z=-(3.0 + 3.0 * running) * wave(t, 1, 0.05))
         pose.shift("Abdomen", (0, 0.03 + 0.02 * running, 0.05 + 0.03 * running))          # clear of thighs swung back
         for side, s in SIDES:
-            pose.turn(f"UpperArm_{side}", x=-arms * 0.5 * s * wave(t) - lean * 0.2 - raised * (1.0 + 0.7 * running) - 24.0 * running, y=-s * running * (4.0 + 2.0 * raised))
-            pose.turn(f"Fore_{side}", x=-arms * 0.4 * s * wave(t, 1, 0.1) - raised * (1.0 + 0.7 * running))
+            pose.turn(f"UpperArm_{side}", x=-arms * 0.5 * s * wave(t) - lean * 0.2 - raised - (0.0 if raised else 24.0) * running, y=-s * running * (4.0 + 2.0 * raised))
+            pose.turn(f"Fore_{side}", x=-arms * 0.4 * s * wave(t, 1, 0.1) - raised)
             pose.turn(f"Arm2_{side}", x=arms * s * wave(t) * (1.0 - 0.6 * running) - (0.0 if raised else 57.0) * running)          # held up out of the knees' way
         _face(pose, t, 1)
         for k, (side, _) in enumerate(SIDES):
