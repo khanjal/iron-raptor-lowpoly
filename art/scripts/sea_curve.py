@@ -209,16 +209,17 @@ def hind(sea, spec, toes, pivot, parent, colour):
 
 def trail(p, length, pivot, tip, behind, above, sway, splay=.06):
     """Swim: the hind flippers carried to `behind` (the left one's new pivot) and turned to trail there as a pair, soles facing each other.
-    pivot and tip: the left one at rest; above: the degrees its parents have turned about X; sway: degrees of side to side; splay: how far the
-    tips part for each unit of their length."""
+    pivot and tip: the left one at rest; above: the degrees its parents have turned about X; sway: degrees of side to side, one number for the
+    pair or one for each side; splay: how far the tips part for each unit of their length."""
+    sways = sway if isinstance(sway, tuple) else (sway, sway)
     back = Matrix.Rotation(radians(-above), 3, "X")
-    for side, tag in SIDES:
+    for (side, tag), swing in zip(SIDES, sways):
         rest = _mirror(side, tip) - _mirror(side, pivot)
         aim = back @ S.V((side * splay, 1, 0))
         turn = sea_rig.swing(rest, DOWN, aim, back @ S.V((-side, 0, 0)))
         axis, angle = turn.to_axis_angle()
         p.turn(f"{FOOT}{tag}", axis, degrees(angle))
-        p.turn(f"{FOOT}{tag}", (0, 0, 1), sway)
+        p.turn(f"{FOOT}{tag}", (0, 0, 1), swing)
         p.move(f"{FOOT}{tag}", (_mirror(side, behind) - _mirror(side, pivot)) * length)
 
 

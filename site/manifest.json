@@ -1900,7 +1900,7 @@
      "hex": "#7A5A44"
     },
     {
-     "part": "Fins",
+     "part": "Fins and eye rings",
      "swatch": 34,
      "hex": "#D9A441"
     }
@@ -1916,7 +1916,9 @@
      "hex": "#8FA04A",
      "swap": {
       "10": "#8FA04A",
-      "18": "#3F4A24"
+      "18": "#3F4A24",
+      "58": "#4E5A2C",
+      "34": "#A9B562"
      }
     },
     {
@@ -1924,7 +1926,9 @@
      "hex": "#9EA3A6",
      "swap": {
       "10": "#9EA3A6",
-      "18": "#33383C"
+      "18": "#33383C",
+      "58": "#4A5056",
+      "34": "#BCC1C4"
      }
     }
    ]
@@ -1978,7 +1982,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Spots",
+     "part": "Spots and fin tips",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
@@ -1988,7 +1992,7 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Fins",
+     "part": "Fins and eye rings",
      "swatch": 34,
      "hex": "#D9A441"
     }
@@ -2004,7 +2008,8 @@
      "hex": "#8FA04A",
      "swap": {
       "10": "#8FA04A",
-      "18": "#3F4A24"
+      "18": "#3F4A24",
+      "34": "#A9B562"
      }
     },
     {
@@ -2012,7 +2017,8 @@
      "hex": "#9EA3A6",
      "swap": {
       "10": "#9EA3A6",
-      "18": "#33383C"
+      "18": "#33383C",
+      "34": "#BCC1C4"
      }
     }
    ]
@@ -6361,7 +6367,7 @@
      "hex": "#E8DDBE"
     },
     {
-     "part": "Underside",
+     "part": "Underside and claw fingers",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -6995,7 +7001,7 @@
      "hex": "#E8DDBE"
     },
     {
-     "part": "Mouth line",
+     "part": "Nostrils and mouth",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -8731,7 +8737,7 @@
      "hex": "#E8DDBE"
     },
     {
-     "part": "Lower shell",
+     "part": "Lower shell and bands",
      "swatch": 33,
      "hex": "#E9DCC0"
     }
@@ -62288,7 +62294,7 @@
      "hex": "#C9A43A"
     },
     {
-     "part": "Stalk",
+     "part": "Stalk and holdfast",
      "swatch": 51,
      "hex": "#5A4630"
     },

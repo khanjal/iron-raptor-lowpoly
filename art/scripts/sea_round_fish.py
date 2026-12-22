@@ -130,10 +130,10 @@ def _beak(sea, front, head):
     _plate(sea, "mouth", [(front + .012, -.0135, -.0185, .026), (front - .003, -.0138, -.0182, .022)], S.DARK, head)
 
 
-def _puffer_fins(sea, spine, table, at):
+def _puffer_fins(sea, spine, table, at, tips=S.BROWN):
     """The little fins: dorsal and anal far back, a fan tail, rounded pectorals. at = (dorsal s, tail root s, pectoral s, pectoral half width)."""
     back, root, side, wide = at
-    fins = (S.GOLD, S.BROWN)
+    fins = (S.GOLD, tips)
     for name, up, spec in (("dorsal", 1, ((0, .02, .012), (.02, .06, .055), (.06, .11, .050), (.085, .12, .008))),
                            ("anal", -1, ((0, .02, .012), (.02, .06, .050), (.06, .10, .045), (.085, .11, .008)))):
         fish._median(sea, spine, table, name, tuple((back + a, back + b, h) for a, b, h in spec), fins, up=up)
@@ -263,5 +263,5 @@ def puffed(ident):
     lat = acos((BALL_AT - .17) / BALL_R)
     S.eyes(sea, S.BODY, .17, .5 * BALL_R * sin(lat), .040, S.GOLD, S.BLACK, head)
     _spines(sea, spine)
-    _puffer_fins(sea, spine, table, (.70, .84, .40, BALL_R * .93))
+    _puffer_fins(sea, spine, table, (.70, .84, .40, BALL_R * .93), BLOT)          # the tips go with the spots: five sections are the most a model has
     return _puffer_clips(sea, spine, .03)

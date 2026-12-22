@@ -137,7 +137,7 @@ KINDS = {
         {_WHITE: {_SHELL: "#E6E2D6", _FLOWER: "#B9B6B0", _PETALS: "#F7F5EC", _UNDER: "#D9D5C8"},
          "Purple (alive)": {_SHELL: "#6E4F7A", _FLOWER: "#453050", _PETALS: "#8A6A98", _UNDER: "#5A4064"}})),
     "scallop_pair": ("GN_Shell_ScallopPair_01", _shell("Scallop, closed", "scallop pair ribbed"), _paint(
-        "Rose", {_LID: "terracotta", _RIBS: _HORN, "Lower shell": _CREAM},
+        "Rose", {_LID: "terracotta", _RIBS: _HORN, "Lower shell and bands": _CREAM},
         {"Yellow": {_LID: "#D9A93A", _RIBS: "#F0DCA0"}, _PURPLE: {_LID: "#7A4A7A", _RIBS: "#C9A6C4"}})),
 }
 

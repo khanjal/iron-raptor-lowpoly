@@ -271,6 +271,7 @@ _SANDY = K_SANDY
 _GREY = K_GREY
 _BROWN = K_BROWN
 _BARS = "Bars"
+_SPOTS_TIPS, _FIN_EYES = "Spots and fin tips", "Fins and eye rings"
 _TIPS = "Fin tips"
 _BLOTCH = K_BLOTCHES
 _CREAM = K_CREAM
@@ -309,11 +310,12 @@ _NEW = {                             # key -> (id, asset row, paints)
          "Black moor": {_GOLD_SIDES: "#2A2628", _BACK: "#1B1B1E", _BLOTCH: "#3A3438", _BELLY: "#3E383A", _GOLD_TIPS: "#4A4448"},
          "Calico": {_GOLD_SIDES: "#E89245", _BACK: "#5A6A85", _BLOTCH: "#26242A", _BELLY: "#EDEBE2"}})),
     "pufferfish": ("GN_Pufferfish_01", _row("Pufferfish", _PUFFER_TYPE, "reef tropical spotted puffer"), _paint(
-        _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS: _BROWN_COAT, _TIPS: K_FABRIC_BROWN, _FINS: _GOLDEN},
-        {K_OLIVE: {_SKIN: K_HEX_8FA04A, _SPOTS: "#3F4A24"}, _GREY: {_SKIN: "#9EA3A6", _SPOTS: K_HEX_33383C}})),
+        _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS: _BROWN_COAT, _TIPS: K_FABRIC_BROWN, _FIN_EYES: _GOLDEN},
+        {K_OLIVE: {_SKIN: K_HEX_8FA04A, _SPOTS: "#3F4A24", _TIPS: "#4E5A2C", _FIN_EYES: "#A9B562"},
+         _GREY: {_SKIN: "#9EA3A6", _SPOTS: K_HEX_33383C, _TIPS: "#4A5056", _FIN_EYES: "#BCC1C4"}})),
     "puffed": ("GN_Pufferfish_Puffed_01", _row("Pufferfish, puffed up", _PUFFER_TYPE, "reef tropical spotted puffer spines ball"), _paint(
-        _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS: _BROWN_COAT, "Spines": _CREAM, _FINS: _GOLDEN},
-        {K_OLIVE: {_SKIN: K_HEX_8FA04A, _SPOTS: "#3F4A24"}, _GREY: {_SKIN: "#9EA3A6", _SPOTS: K_HEX_33383C}})),
+        _SANDY, {_SKIN: _STRAW, _BELLY: _PORCELAIN, _SPOTS_TIPS: _BROWN_COAT, "Spines": _CREAM, _FIN_EYES: _GOLDEN},
+        {K_OLIVE: {_SKIN: K_HEX_8FA04A, _SPOTS_TIPS: "#3F4A24", _FIN_EYES: "#A9B562"}, _GREY: {_SKIN: "#9EA3A6", _SPOTS_TIPS: K_HEX_33383C, _FIN_EYES: "#BCC1C4"}})),
     "flounder": ("GN_Flounder_01", _row("Flounder", _FISH + "flounder", "flatfish bottom brown spotted"), _paint(
         _SANDY, {_SKIN: K_TAN, _MOTTLES: "dirt", _FRINGE: K_FABRIC_BROWN, K_UNDERSIDE: _PORCELAIN, _SPOTS: K_DARK_BROWN},
         {K_DARK: {_SKIN: "#6E5A40", _MOTTLES: "#4A3A28", _FRINGE: "#3A2E20"},
@@ -360,7 +362,7 @@ _MAMMALS = {                         # key -> (id, asset row, paints)
         {"Pale": {_HIDE: "#C08A76", _DARKER: "#96665A", _PAD: "#D9B0A0", _ROUGH: "#A87464"},
          K_DARK: {_HIDE: "#5E4436", _DARKER: "#402E26", _PAD: "#8A6A56", _ROUGH: "#4A362C"}})),
     "manatee": ("GN_Manatee_01", _mammal("Manatee", "manatee", "cow river spring gray grey"), _paint(
-        _GREY, {_SKIN: "rock", _UNDER_MUZZLE: "fur_grey", _CREASES: "grey_cat", "Nails": K_HORN_CREAM, _LIPS: K_METAL_DARK},
+        _GREY, {_SKIN: "rock", _UNDER_MUZZLE: "fur_grey", _CREASES: "grey_cat", "Nails": K_HORN_CREAM, "Nostrils and mouth": K_METAL_DARK},
         {"Algae": {_SKIN: "#6E7A5A", _UNDER_MUZZLE: "#8A8E78", _CREASES: "#5A6248"},
          K_BROWN: {_SKIN: "#7A6A5C", _UNDER_MUZZLE: "#948474", _CREASES: "#5E5046"}})),
 }
@@ -419,7 +421,7 @@ _INVERTEBRATES = {                   # key -> (id, asset row, paints)
         {"Cooked": {_SHELL: "#C0533A", _LEGS: "#A6452E", _SHELL_EDGE: "#8E2F2A"},
          K_DARK: {_SHELL: "#5A3A30", _LEGS: "#4A322A", _SHELL_EDGE: "#33221E"}})),
     "fiddler_crab": ("GN_FiddlerCrab_01", _kind("Fiddler crab", K_CRAB, "crab crustacean claw shore mud small", _CRAB), _paint(
-        _BROWN, {_SHELL: K_FABRIC_BROWN, _LEGS: "dirt", "Great claw": _HORN, K_UNDERSIDE: K_CREAM, "Shell marks": K_TILE_BLUE},
+        _BROWN, {_SHELL: K_FABRIC_BROWN, _LEGS: "dirt", "Great claw": _HORN, "Underside and claw fingers": K_CREAM, "Shell marks": K_TILE_BLUE},
         {_BLUE: {_SHELL: "#2F5F8F", "Shell marks": "#8FD0E8"},
          "Red-jointed": {_SHELL: "#4A3A34", _LEGS: _RED_CLAW, "Great claw": "#E88A60"}})),
     "compass_jellyfish": ("GN_CompassJellyfish_01", _kind("Compass jellyfish", K_JELLYFISH, "jellyfish clear see-through brown", _JELLY), _paint(
