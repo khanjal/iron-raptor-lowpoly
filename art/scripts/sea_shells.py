@@ -13,7 +13,7 @@ PALE, ROSE, BROWN, SAND, DARK, WHITE = "horn_cream", "terracotta", "fabric_brown
 PINK_LIP, VIOLET = "pink", "alien_violet"
 
 
-def _quad(a, b, k, j):
+def quad(a, b, k, j):
     return S._handed([a[j], a[k], b[k], b[j]])
 
 
@@ -27,17 +27,17 @@ def _tube_rings(path, radii, n):
     return rings
 
 
-def _tube_faces(path, radii, colours, n):
+def tube_faces(path, radii, colours, n):
     """The faces of a tube along the path, capped, a colour a stretch."""
     rings = _tube_rings(path, radii, n)
     faces = [(colours[0], rings[0]), (colours[-1], rings[-1])]
     for i, (a, b) in enumerate(zip(rings, rings[1:])):
-        faces += [(colours[min(i, len(colours) - 1)], _quad(a, b, (j + 1) % n, j)) for j in range(n)]
+        faces += [(colours[min(i, len(colours) - 1)], quad(a, b, (j + 1) % n, j)) for j in range(n)]
     return faces
 
 
-def _tube(name, path, radii, colours, n, on, kind=S.BODY):
-    return S.make_shell(name, _tube_faces(path, radii, colours, n), kind, on)
+def tube(name, path, radii, colours, n, on, kind=S.BODY):
+    return S.make_shell(name, tube_faces(path, radii, colours, n), kind, on)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -106,8 +106,8 @@ def _scallop_faces():
     outer, inner = _scallop_grid(False), _scallop_grid(True)
     faces = []
     for r in range(len(RADII) - 1):
-        faces += [(BANDS[r], _quad(outer[r], outer[r + 1], i + 1, i)) for i in range(SAMPLES_ACROSS - 1)]
-        faces += [(WHITE, _quad(inner[r], inner[r + 1], i + 1, i)) for i in range(SAMPLES_ACROSS - 1)]
+        faces += [(BANDS[r], quad(outer[r], outer[r + 1], i + 1, i)) for i in range(SAMPLES_ACROSS - 1)]
+        faces += [(WHITE, quad(inner[r], inner[r + 1], i + 1, i)) for i in range(SAMPLES_ACROSS - 1)]
     return faces + _rows_apart(outer, inner) + _ears(outer, inner)
 
 
@@ -181,7 +181,7 @@ def _cockle_faces():
         top = UMBO + V((0, .0045, side * COCKLE_H * .99))           # the beak, leaning back over the hinge
         faces += [(SAND, [top, rows[0][i], rows[0][(i + 1) % n]]) for i in range(n)]
         for r, (a, b) in enumerate(zip(rows, rows[1:])):
-            faces += [(_cockle_band(r), _quad(a, b, (i + 1) % n, i)) for i in range(n)]
+            faces += [(_cockle_band(r), quad(a, b, (i + 1) % n, i)) for i in range(n)]
     return faces
 
 
@@ -279,7 +279,7 @@ def _spire(spec):
     for i, (a, b) in enumerate(zip(rings, rings[1:])):
         for j in range(RING):
             colour = spec.band if j in spec.bands else spec.base
-            faces.append((colour, _quad(a, b, (j + 1) % RING, j)))
+            faces.append((colour, quad(a, b, (j + 1) % RING, j)))
     return faces + _mouth(rings[-1], spec)
 
 
@@ -301,7 +301,7 @@ def _mouth(last, spec):
     deep = _ring(spec, end - .18, .55)
     faces = []
     for a, b, colour in ((last, lip, spec.base), (lip, rim, spec.lip), (rim, lining, spec.lip), (lining, throat, spec.lip), (throat, deep, spec.inside)):
-        faces += [(colour, _quad(a, b, (j + 1) % RING, j)) for j in range(RING)]
+        faces += [(colour, quad(a, b, (j + 1) % RING, j)) for j in range(RING)]
     faces.append((spec.inside, deep))
     return faces
 
@@ -321,7 +321,7 @@ def _rest(points):
     return best[1]
 
 
-def _spiral_shell(ident, length, spec, roll, yaw):
+def spiral_shell(ident, length, spec, roll, yaw):
     """The shell given its real length along the axis, rolled about it, laid down and turned so that its side shows."""
     sea = S.Sea(ident, length)
     faces = _spire(spec)
@@ -336,11 +336,11 @@ def _spiral_shell(ident, length, spec, roll, yaw):
 
 
 def whelk(ident):
-    return _spiral_shell(ident, .10, WHELK, 0, -38)
+    return spiral_shell(ident, .10, WHELK, 0, -38)
 
 
 def conch(ident):
-    return _spiral_shell(ident, .20, CONCH, -8, -38)
+    return spiral_shell(ident, .20, CONCH, -8, -38)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -361,7 +361,7 @@ class _Branches:
         name = f"branch{self.count}"
         tip = depth == 0
         radii = (radius, radius * .84, radius * (.36 if tip else .70))
-        self.sea.add(_tube(name, (foot, mid, end), radii, (ROSE, PALE if tip else ROSE), 5 if depth else 4, parent))
+        self.sea.add(tube(name, (foot, mid, end), radii, (ROSE, PALE if tip else ROSE), 5 if depth else 4, parent))
         if tip:
             return
         side = heading.cross(V((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))).normalized()
@@ -569,7 +569,7 @@ def _ribs(sea, points, violet):
             else:
                 path = [V((0, 0, .070))] + path
             radii = [max(.0016, .0062 - .00045 * (born + i)) for i in range(len(path))]
-            sea.add(_tube(f"rib{k}", path, radii, violet, 3, parent))
+            sea.add(tube(f"rib{k}", path, radii, violet, 3, parent))
             names[k] = f"rib{k}"
 
 
@@ -581,7 +581,7 @@ def _links(sea, points, violet):
             a, b = points[k][r], points[j][r]
             if (a - b).length < .016 and (n + r) % 2:
                 continue
-            sea.add(_tube(f"link{k}_{r}", (a, b), (.0018, .0018), violet, 3, f"rib{k}"))
+            sea.add(tube(f"link{k}_{r}", (a, b), (.0018, .0018), violet, 3, f"rib{k}"))
 
 
 def fan_coral(ident):
@@ -589,9 +589,9 @@ def fan_coral(ident):
     rng = random.Random(11)
     violet = (VIOLET,)
     hold = [V((0, 0, z)) for z in (0.0, .010, .022)]
-    sea.add(_tube(S.BODY, hold, (.052, .038, .016), violet, 8, ""))
+    sea.add(tube(S.BODY, hold, (.052, .038, .016), violet, 8, ""))
     stem = (V((0, 0, .012)), V((.003, 0, .042)), V((0, 0, .080)))
-    sea.add(_tube("stem", stem, (.016, .012, .008), violet, 6, S.BODY))
+    sea.add(tube("stem", stem, (.016, .012, .008), violet, 6, S.BODY))
     points = [[_fan_point(rng, k, r) for r in range(len(FAN_ROWS))] for k in range(FAN_SLOTS)]
     _ribs(sea, points, violet)
     _links(sea, points, violet)

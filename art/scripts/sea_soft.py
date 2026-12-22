@@ -28,14 +28,15 @@ MANTLE = "Mantle"
 ARM_LENGTH = .60
 ARM_U = (0, .08, .16, .24, .33, .42, .51, .60, .68, .755, .825, .89, .95, 1)
 ARM_JOINTS = (0, .09, .19, .30, .43, ARM_LENGTH)
+ROOT_GIRTH, ROOT_END = .84, .096                   # the share of its girth an arm keeps at the root, and how far out it has all of it
 SUCKERS = range(8, 12)                              # stretches with suckers, on the pairs whose tips turn up
 # per pair, front to back: (degrees from the front, how far the last quarter curls, how high the tip lifts, how far the underside turns out)
 ARMS = ((22.5, 340, .060, 165), (67.5, 310, 0.0, 0), (112.5, 345, .050, 165), (157.5, 310, 0.0, 0))
 # the Swim clip (degrees): the axis below level, the arms' angle off it shut and open, the body's and mantle's turn; the share of the loop spent opening
 # and each outer bone's delay, in loops
 AXIS_TILT, OPEN, BODY_PITCH, MANTLE_BEND = 10, 60, -75, 45
-CLOSED = (54, 34, 21, 14, 13)          # per bone: the arm roots stand wider, so that the eight thick ends do not run into one another
-SECTORS = (159, 115, 66, 21)         # per pair, degrees round the axis from below, the front pair on top as its roots are, so none cross
+CLOSED = (58, 34, 21, 14, 13)          # per bone: the arm roots stand wider, so that the eight thick ends do not run into one another
+SECTORS = (157.5, 112.5, 67.5, 22.5) # per pair, degrees round the axis from below, the front pair on top as its roots are, so none cross
 OPENING, LAG = .65, .05
 WEB_S = ((.060, .94), (.130, .85), (.200, .76))      # (distance along the arms, how far out the web between two of them reaches)
 
@@ -46,7 +47,9 @@ def _smooth(k):
 
 
 def _radius(s):
-    return .0050 + .0230 * max(0.0, 1 - s / ARM_LENGTH) ** .8
+    """The arm's half width at s; a little drawn in at the root, inside the web, so that eight of them fit round the shut bundle."""
+    neck = ROOT_GIRTH + (1 - ROOT_GIRTH) * _smooth((s - ROOT_END / 2) / (ROOT_END / 2))
+    return (.0050 + .0230 * max(0.0, 1 - s / ARM_LENGTH) ** .8) * neck
 
 
 @dataclass
@@ -464,9 +467,9 @@ def _tentacles(sea):
         sea.add(S.mirrored(tentacle, f"tentacle{i}_R"), _tentacle_skin((8 - group) % 8, TAU - a))
 
 
-ARM_PATH = ((.010, .098), (.020, .075), (.030, .052), (.038, .022), (.041, -.008), (.040, -.040), (.036, -.072), (.034, -.104),
-            (.038, -.133), (.048, -.156))
-ARM_WIDE = (.008, .019, .016, .020, .015, .016, .011, .010, .006, .001)
+ARM_PATH = ((.010, .098), (.020, .075), (.030, .052), (.038, .022), (.042, -.008), (.043, -.040), (.042, -.072), (.042, -.104),
+            (.045, -.133), (.052, -.156))
+ARM_WIDE = (.007, .016, .014, .017, .013, .014, .010, .009, .005, .001)          # narrow enough that no two arms meet
 
 
 def _frill_skin(names):

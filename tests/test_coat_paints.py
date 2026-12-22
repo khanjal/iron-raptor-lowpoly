@@ -14,7 +14,7 @@ GLINT, IRIS, NOSE, MOUTH = "enamel_white", "dark_brown", "rubber", "hair_black"
 # the swatches that are no part, and the most of the surface (percent) each may cover: more means fur was left in it
 DEER = {NOSE: 1.2, "black": 0.5, GLINT: 0.1}                                # nose and mouth; eyes
 DOG = {NOSE: 1.0, MOUTH: 0.1, GLINT: 0.1}                                   # nose and eyes; the mouth's line
-CAT = {NOSE: 0.4, "pink": 0.7, GLINT: 0.1}                                  # eyes and rims; ears' insides and nose
+CAT = {NOSE: 0.4, "rubber_b": 0.2, "pink": 0.7, GLINT: 0.1}                 # eyes and rims; the mouth's line; ears' insides and nose
 HOOF = "dark_brown"
 WILD = {"DeerDoe", "DeerBuck", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk"}
 NOT_FUR = {"DeerDoe": DEER, "DeerBuck": DEER, "DeerFawn": DEER,
@@ -29,7 +29,7 @@ NOT_FUR = {"DeerDoe": DEER, "DeerBuck": DEER, "DeerFawn": DEER,
            "DogRetriever": DOG, "DogBeagle": DOG, "DogBulldog": {**DOG, NOSE: 2.6}, "DogDachshund": DOG, "DogStray": DOG,
            "DogShepherd": {**DOG, "grey_suit": 0.1},                                              # the mouth's line on the black muzzle
            "CatTuxedo": {**CAT, "paint_yellow": 0.3}, "CatCalico": {**CAT, "corn_green": 0.3},
-           "CatSiamese": {**CAT, "tile_blue": 0.3}, "CatKitten": {**CAT, NOSE: 0.5, "tile_blue": 0.5},
+           "CatSiamese": {**CAT, "tile_blue": 0.4}, "CatKitten": {**CAT, NOSE: 0.8, "tile_blue": 0.5},      # (the redrawn faces: larger eyes; the eye rims and the mouth line)
            "Horse": {HOOF: 3.2, NOSE: 2.5, "shadow": 0.8, "paint_white": 0.9, GLINT: 0.1},    # hooves, nose, eyes, the blaze
            "Cow": {HOOF: 8.5, "horn_cream": 1.2, NOSE: 0.5, "bark": 0.3, "fabric_pink": 0.6, GLINT: 0.1},    # hooves, horns, nose, eyes, ears' insides
            "Pig": {HOOF: 6.0, NOSE: 0.6, "rust_dark": 0.4, GLINT: 0.1},

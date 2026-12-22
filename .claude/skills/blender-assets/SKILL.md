@@ -153,11 +153,13 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 28. **Cloth and limbs are checked at every key.** A robe split into panels opens at the seams: make it one closed skirt, share its points between the legs' bones, and give it rings enough to bend over a knee. No limb passes through another, at any key or half way to the next, for every pair (`tests/alienlimbs.py`). Key a fast clip at the file's own rate, or the guessed keys in between dip the feet.
 46. **A run is a run.** Land under the hips on a bent knee, sink in the support, push off and fly: never a drop into a split, never a foot under the floor between keys (key a fast clip finely), elbows bent, a shorter swing in a long skirt (`tests/test_people_run.py`).
 
-48. **What couples is tried coupled.** A semi trailer set on a tractor's real fifth wheel clears the cab turned 0, 45 and 90 degrees either way (`tests/test_roadside.py`, `test_coupled_trailers_turn_clear_of_the_truck`).
-49. **A figure is read, not just drawn.** Number marks have strokes thick enough to read at thumbnail size and stay inside their plate, and like figures are told apart (`test_the_coil_loops_and_the_figures_are_told_apart`).
-50. **A spring or coil shows.** It has loops one can see, clear of what it hangs beside, and tapers into both ends instead of stopping in mid-air.
-51. **An invented emblem is nobody's.** Compare it with the real brands of its kind (shape and colors together): a shell, a star in a ring or a winged mark on a pump or grille is read as theirs.
-52. **A post stands behind what it holds.** No post or pole stands in front of a sign's plate or passes through a panel.
+49. **A face is one shape, not parts stuck on it.** A mouth built from lumps reads as paw toes, and a nose that overhangs the muzzle reads as a beak. Loft the muzzle as one blunt piece, cut the mouth into it as a line, keep the nose the foremost point by only a few mm with the lips and a soft chin just behind it, and seat each ear's foot inside the skull (`tests/test_cat_faces.py`). Judge it large, from the front and straight from the side.
+48. **A paint part paints what its name says.** Render each part alone in a loud colour and look: a swatch shared with another place (a holdfast's bark on three fronds, a foot line that is the whole underside, an "Upper half" on the bottom) makes the name a lie. Rename it or give the other faces their own swatch (`tests/test_sea_paints.py`, `misplaced`).
+50. **What couples is tried coupled.** A semi trailer set on a tractor's real fifth wheel clears the cab turned 0, 45 and 90 degrees either way (`tests/test_roadside.py`, `test_coupled_trailers_turn_clear_of_the_truck`).
+51. **A figure is read, not just drawn.** Number marks have strokes thick enough to read at thumbnail size and stay inside their plate, and like figures are told apart (`test_the_coil_loops_and_the_figures_are_told_apart`).
+52. **A spring or coil shows.** It has loops one can see, clear of what it hangs beside, and tapers into both ends instead of stopping in mid-air.
+53. **An invented emblem is nobody's.** Compare it with the real brands of its kind (shape and colors together): a shell, a star in a ring or a winged mark on a pump or grille is read as theirs.
+54. **A post stands behind what it holds.** No post or pole stands in front of a sign's plate or passes through a panel.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
