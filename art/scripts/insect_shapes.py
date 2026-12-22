@@ -283,6 +283,12 @@ def _heights(p, xs, y, last, drop):
     return zs
 
 
+def _sag(row):
+    """How far a cover's row dips below the straight line between its two edges: its flat underside goes that much lower, or it shows through."""
+    (x0, _, z0), (x1, _, z1) = row[0], row[-1]
+    return max(0.0, *(z0 + (z1 - z0) * (x - x0) / (x1 - x0 or 1.0) - z for x, _, z in row))
+
+
 def cover(p, colour, s, rows, lift=0.2, thick=0.5, vein=None, tail=0.0):
     """A thin wing cover of side s lying on the back: rows (y, inner x, outer x) from the front. Its top follows the body `lift` above it and its
     underside is sunk in the body, so there is no step or daylight under it; past the body's end it runs on, falling `tail` per unit of y. vein is
@@ -298,7 +304,8 @@ def cover(p, colour, s, rows, lift=0.2, thick=0.5, vein=None, tail=0.0):
     rings = []
     for row in grid:
         top = [V((s * x, y, z)) for x, y, z in row]
-        rings.append(top + [V((q.x, q.y, q.z - thick)) for q in (top[-1], top[0])])
+        deep = thick + _sag(row)
+        rings.append(top + [V((q.x, q.y, q.z - deep)) for q in (top[-1], top[0])])
     paint = colour
     if vein:
         def paint(_, j):
@@ -390,7 +397,7 @@ def dome_rings(s, stations, base, angles=(0, 25, 52, 90), suture=0.03):
         top = [V((s * w * cos(a * pi / 180), y, base + h * sin(a * pi / 180) ** 0.85)) for a in angles]
         return top + [V((s * suture, y, base + h * 0.45)), V((s * w * 0.6, y, base + h * 0.2))]
     rings = [half(*a) for a in stations[:-1]]
-    rings.append([V((s * suture, stations[-1][0], base + 0.1))])
+    rings.append([V((0.0, stations[-1][0], base + 0.1))])             # on the midline: the two covers close with no slit
     return rings
 
 

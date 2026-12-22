@@ -270,19 +270,23 @@ def _between(points, a, b):
     return [i for _, i in sorted(found)]
 
 
+def _inside_ear(q, a, b, c, n):
+    return all((y - x).cross(q - x).dot(n) > 1e-9 for x, y in ((a, b), (b, c), (c, a)))
+
+
 def _fatness(points, loop, k, n):
     """How good an ear the corner k is: 0 if it is flat or another point lies on the side it would leave."""
     a, b, c = (points[loop[(k + d) % len(loop)]] for d in (-1, 0, 1))
     area = (b - a).cross(c - a).dot(n)
     side = c - a
     if area <= 1e-9 or _sliver(points, loop[:k] + loop[k + 1:]) or any((q - a).cross(side).length < NEAR * side.length and 0 < (q - a).dot(side) < side.length_squared
-                           for q in (points[i] for i in loop)):
+                           for q in (points[i] for i in loop)) or any(_inside_ear(points[i], a, b, c, n) for i in loop):
         return 0.0
     return area / max((b - a).length_squared, (c - b).length_squared, side.length_squared)
 
 
 def _ears(points, loop):
-    """Triangles of a convex face with points along its edges, none of them flat: cut the fattest ear off, over and over."""
+    """Triangles of a face, hollow corners and all, with points along its edges, none of them flat: cut the fattest ear off, over and over."""
     loop = list(loop)
     n = _normal([points[i] for i in loop])
     out = []
