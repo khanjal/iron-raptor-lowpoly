@@ -220,6 +220,15 @@ class Options(unittest.TestCase):
         self.a["options"][0]["choices"][0]["node"] = "Nowhere"
         self.assertTrue(any("no mesh node 'Nowhere'" in e for e in self.errors(lambda e: check_site.check_against_glb(self.a, self.glb, e))))
 
+    def test_a_choice_shown_with_more_nodes(self):
+        choice = self.a["options"][0]["choices"][0]
+        choice["with"] = ["Another"]
+        self.assertEqual(self.errors(lambda e: check_site.check_options(self.a, e)), [])
+        for bad in ("Another", ["Another", 3], None):
+            choice["with"] = bad
+            with self.subTest(with_=bad):
+                self.assertTrue(any("with should be a list" in e for e in self.errors(lambda e: check_site.check_options(self.a, e))))
+
     def test_bad_groups(self):
         damages = ((lambda a: a["options"][0].update(default="12-point"), "is not one of its choices"),
                    (lambda a: a["options"][0]["choices"].append(dict(a["options"][0]["choices"][0])), "distinct names"),
