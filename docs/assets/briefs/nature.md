@@ -51,7 +51,7 @@ Sizes w x d x h in metres. Budget in triangles.
 | `NT_Morel_02` | group of three, 0.07-0.11 | round, cone and leaning caps | 800 |
 | `NT_BracketFungus_01` | artist's conk on a log, log 0.8 long, brackets 0.18-0.26 | three half-round shelves, level, brown with a white rim and white below | 400 |
 | `NT_BracketFungus_02` | tiers on a standing dead trunk, 0.8 high | six thin shelves, 0.18-0.28 wide, in an overlapping staircase up one side, banded (turkey tail) | 400 |
-| `NT_Puffball_01` | giant puffball, 0.32 x 0.32 x 0.26 | a white, squashed globe, a folded foot with soil on it | 150 |
+| `NT_Puffball_01` | giant puffball, 0.32 x 0.32 x 0.26 | a white, squashed globe, a folded foot with soil on it | 300 |
 | `NT_Puffball_02` | common puffballs, 0.04-0.06 high | four squat pear shapes, one ripe and brown with a torn hole on top | 400 |
 | `NT_MushroomCluster_01` | honey fungus tuft, 0.2 wide, 0.14 high | nine honey caps on thin stems from one foot | 900 |
 | `NT_MushroomCluster_02` | ink caps, 0.16 wide, 0.18 high | five tall bell caps, pale, dark lower edge | 600 |

@@ -17,7 +17,7 @@ import nature_wood as wood
 import nature_plants as plants
 from fresh_lib import Prop
 from mathutils import Matrix, Vector
-from mathutils.geometry import tessellate_polygon
+from mathutils.geometry import delaunay_2d_cdt, tessellate_polygon
 
 SKIN, GROOVE, SPINE, FRUIT = "fabric_green", "leaf_dark", "straw", "berry_red"
 TAN, OLD, BREAK, WOODY = "tan", "wood_grey", "wood_light", "brown_coat"
@@ -28,8 +28,21 @@ GOLDEN = 2.399963
 PIECES, piece = lib.registry()
 
 
-def dotted(shell, index, spots, size, colour=SPINE):
-    """Small triangles of `colour` in the face `index`, at `spots` (points in its plane): the rest of the face is cut round them."""
+def even_fill(shell, every, rings, origin_point, along, over):
+    """Delaunay triangles of the face round its holes, which keep to the outline and the hole edges."""
+    flat = [Vector(((shell.verts[i] - origin_point).dot(along), (shell.verts[i] - origin_point).dot(over))) for i in every]
+    edges, first = [], 0
+    for ring in rings:
+        edges += [(first + k, first + (k + 1) % len(ring)) for k in range(len(ring))]
+        first += len(ring)
+    _co, _edges, faces, origin, _e, _f = delaunay_2d_cdt(flat, edges, [list(range(len(rings[0])))], 1, 1e-7)
+    made = [[every[origin[k][0]] for k in face] for face in faces]
+    return [tri for tri in made if not any(set(tri) <= set(hole) for hole in rings[1:])]
+
+
+def dotted(shell, index, spots, size, colour=SPINE, even=False):
+    """Small triangles of `colour` in the face `index`, at `spots` (points in its plane): the rest of the face is cut round them.
+    `even` cuts it into the most even triangles, for a wide face with few dots."""
     loop, base = shell.faces[index]
     pts = [shell.verts[i] for i in loop]
     along = (pts[1] - pts[0]).normalized()
@@ -40,8 +53,11 @@ def dotted(shell, index, spots, size, colour=SPINE):
         corners = [spot + over * size, spot - over * size * 0.5 + along * size * 0.8, spot - over * size * 0.5 - along * size * 0.8]
         holes.append([shell.vert(c) for c in corners])
     every = list(loop) + [i for hole in holes for i in hole]
-    rings = [[shell.verts[i] for i in ring] for ring in [loop] + holes]
-    made = [[every[k] for k in tri] for tri in tessellate_polygon(rings)]
+    if even:
+        made = even_fill(shell, every, [loop] + holes, pts[0], along, over)
+    else:
+        rings = [[shell.verts[i] for i in ring] for ring in [loop] + holes]
+        made = [[every[k] for k in tri] for tri in tessellate_polygon(rings)]
     shell.faces[index] = [made[0], base]
     for tri in made[1:]:
         shell.face(tri, base)
@@ -153,7 +169,7 @@ class Pad:
         for index, deep in ((len(self.shell.faces) - 2, -0.5), (len(self.shell.faces) - 1, 0.5)):
             spots = [self.at(u + rng.uniform(-0.05, 0.05), v + rng.uniform(-0.05, 0.05), deep)
                      for u, v in ((0.02, 0.3), (-0.24, 0.0), (0.22, -0.1))]
-            dotted(self.shell, index, spots, 0.014 * size)
+            dotted(self.shell, index, spots, 0.014 * size, even=True)
         for face in self.shell.faces:
             if face[1] != SPINE and sum(self.shell.verts[i].z for i in face[0]) / len(face[0]) < woody:
                 face[1] = OLDPAD

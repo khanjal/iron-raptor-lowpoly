@@ -121,10 +121,10 @@ def cluster_field():
     """Field stones: one big, two middle and three small ones leaning on each other."""
     p = Prop("NT_RockCluster_01")
     big = nat.rock_points((1.05, 0.9, 0.66), 41, 19, depth=(0.86, 1.02), big=[((-0.2, -0.4, 1), 0.74), ((0.9, -0.5, 0.3), 0.8)])
-    left = tucked(big, (0.72, 0.66, 0.43), 42, 16, 196, 0.16)
+    left = tucked(big, (0.72, 0.66, 0.43), 47, 16, 196, 0.16)
     right = tucked(big, (0.66, 0.66, 0.39), 43, 16, 18, 0.16)
     front = tucked(big, (0.45, 0.42, 0.27), 44, 12, 262)
-    third = tucked(left, (0.38, 0.36, 0.23), 45, 11, 285)
+    third = tucked(left, (0.38, 0.36, 0.23), 52, 11, 285)
     fourth = tucked(right, (0.34, 0.34, 0.2), 46, 11, 260)
     stones = [big, left, right, front, third, fourth]
     nat.fit([pt for s in stones for pt in s], (1.8, 1.4, 0.68))
@@ -249,8 +249,8 @@ def cairn_stone(p, rng, z0, size, centre, finish):
     rings = [[spin @ pt for pt in nat.ring(shape, t * h, r)] for t, r in levels]
     nat.fit([pt for r in rings for pt in r], (w, d, h))
     lean = Matrix.Rotation(radians(tip), 3, "Y")
-    sunk = w * 0.3 * sin(radians(abs(tip)))
-    moved = [[lean @ pt + Vector((centre[0], centre[1], z0 - sunk)) for pt in r] for r in rings]
+    low = min((lean @ pt).z for r in rings for pt in r)          # a leaning stone rests on its lower edge
+    moved = [[lean @ pt + Vector((centre[0], centre[1], z0 - low)) for pt in r] for r in rings]
     nat.Shell().loft(moved, colour, caps=(colour, top)).commit(p)
 
 
@@ -400,32 +400,51 @@ def curtain_lip(p):
     nat.Shell().loft(rings, lambda s, k: DAMP if k in (3, 4) and s % 3 else PALE, caps=(PALE, PALE)).commit(p)
 
 
+def curtain_sheets(shell):
+    """The vertices of the front and the back of the sheet, column by column from the root to the edge."""
+    rng = Random(132)
+    rows = len(CURTAIN_ROWS) - 1
+    wander = [[rng.uniform(-0.035, 0.035) if 0 < j < rows else 0.0 for j in range(rows + 1)] for _ in CURTAIN]
+    shake = [rng.uniform(-1, 1) for _ in CURTAIN]
+    drops = [drop for _u, drop in CURTAIN]
+    near = [drops[max(0, i - 2):i + 3] for i in range(len(drops))]
+    calm = [sum(some) / len(some) * 0.94 for some in near]
+
+    def column(i, side):
+        u, drop = CURTAIN[i]
+        return [shell.vert(curtain_point(u, calm[i] + (drop - calm[i]) * t ** 3, t + wander[i][j], side, shake[i]))
+                for j, t in enumerate(CURTAIN_ROWS)]
+    return [[column(i, side) for i in range(len(CURTAIN))] for side in (-1, 1)]
+
+
+def band_colours(i, band):
+    """The colours of the two triangles of a band's quad in column i: the band ends in a point where it stops short of the sheet's edge."""
+    colour, first, end = band
+    if not first <= i < end:
+        return PALE, PALE
+    return PALE if i == first != 0 else colour, PALE if i == end - 1 and end != len(CURTAIN) - 1 else colour
+
+
 @piece("Stalactite02")
 def curtain():
     """Cave bacon: a folded sheet hanging from a lip of rock, thick above and thin below, its rust bands following the wavy lower edge,
     which ends in six drips."""
     p = Prop("NT_Stalactite_02")
     curtain_lip(p)
-    rng = Random(132)
-    last, rows = len(CURTAIN) - 1, len(CURTAIN_ROWS) - 1
-    wander = [[rng.uniform(-0.035, 0.035) if 0 < j < rows else 0.0 for j in range(rows + 1)] for _ in CURTAIN]
-    shake = [rng.uniform(-1, 1) for _ in CURTAIN]
-    drops = [drop for _u, drop in CURTAIN]
-    calm = [sum(drops[max(0, i - 2):i + 3]) / len(drops[max(0, i - 2):i + 3]) * 0.94 for i in range(len(drops))]
     shell = nat.Shell()
-    front, back = ([[shell.vert(curtain_point(u, calm[i] + (drop - calm[i]) * t ** 3, t + wander[i][j], side, shake[i]))
-                     for j, t in enumerate(CURTAIN_ROWS)] for i, (u, drop) in enumerate(CURTAIN)] for side in (-1, 1))
+    front, back = curtain_sheets(shell)
+    last, rows = len(CURTAIN) - 1, len(CURTAIN_ROWS) - 1
     for i in range(last):
-        for j, (colour, first, end) in enumerate(CURTAIN_BANDS):
-            near = colour if first <= i < end else PALE
+        for j, band in enumerate(CURTAIN_BANDS):
+            upper, lower = band_colours(i, band)
             for sheet in (front, back):
                 a, b, c, d = sheet[i][j], sheet[i + 1][j], sheet[i + 1][j + 1], sheet[i][j + 1]
-                shell.face((a, b, c), near if i != first or first == 0 else PALE)
-                shell.face((a, c, d), near if i != end - 1 or end == last else PALE)
+                shell.face((a, b, c), upper)
+                shell.face((a, c, d), lower)
         for j in (0, rows):
             shell.face((front[i][j], front[i + 1][j], back[i + 1][j], back[i][j]), CREAM)
     for i in (0, last):
-        for j, (colour, _first, _end) in enumerate(CURTAIN_BANDS):
+        for j in range(rows):
             shell.face((front[i][j], front[i][j + 1], back[i][j + 1], back[i][j]), PALE)
     shell.commit(p)
     return p

@@ -302,7 +302,7 @@ class Comb:
 
 def _join(i0, upper, j0, lower):
     """Triangles between two rings of seeds, going round by angle; a ring of one is a pole."""
-    n, m = len(upper), max(1, len(lower))
+    n, m = max(1, len(upper)), max(1, len(lower))
     if n == 1:
         return [(i0, j0 + (k + 1) % m, j0 + k) for k in range(m)]
     angles = [atan2(p.y, p.x) % (2 * pi) for p in upper]
@@ -551,18 +551,34 @@ def _globe():
     return rings
 
 
+def soil_ring(n=15):
+    """The soil the puffball sits in: one uneven ring round its foot, ragged at the edge, the rim sunk under the floor."""
+    rng = Random(379)
+    reach = [0.158 + rng.uniform(-0.012, 0.03) for _ in range(n)]           # the ragged outer edge
+    crest = [rng.uniform(0.007, 0.017) for _ in range(n)]
+    shell = nat.Shell()
+    rows = [[(0.075, 0.0)] * n, [(0.105, z) for z in crest], [(r - 0.02, z * 0.55) for r, z in zip(reach, crest)],
+            [(r, -0.0015) for r in reach], [(0.075, -0.0015)] * n]
+    ids = [[shell.vert((r * cos(2 * pi * k / n), r * sin(2 * pi * k / n), z)) for k, (r, z) in enumerate(row)] for row in rows]
+    for low, high in zip(ids, ids[1:] + ids[:1]):
+        for k in range(n):
+            j = (k + 1) % n
+            shell.face((low[k], low[j], high[j]), SOIL)
+            shell.face((low[k], high[j], high[k]), SOIL)
+    return shell
+
+
 @piece("Puffball01")
 def puffball_giant():
-    """A giant puffball: a white squashed globe on a folded foot with soil on it."""
+    """A giant puffball: a white squashed globe on a folded foot, in a ragged ring of soil."""
     p = Prop("NT_Puffball_01")
     shell = nat.Shell()
 
-    def colour(segment, k, _half):
-        if segment == 0 and k in (2, 8):
-            return SOIL
+    def colour(segment, _k, _half):
         return LINEN if segment < 2 else WHITE
     turned(shell, _globe(), colour)
-    return wood.place(p, [shell], (0.32, 0.32, 0.26))
+    soil = soil_ring()
+    return wood.place(p, [shell, soil], (0.32, 0.32, 0.26))
 
 
 def pear(at, height, radius, seed, colour, lean):

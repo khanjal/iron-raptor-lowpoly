@@ -295,6 +295,71 @@ def size_faults(tris, size):
     return [f"{axis} is {got:.3f}, not {want}" for axis, got, want in zip("wdh", spans, size) if want and abs(got - want) > SHARE * want]
 
 
+# the pieces of a heap or a stack lie on each other; clusters and mounds are meant to grow into one another and are not listed
+LOOSE = ("NT_LogPile_01", "NT_LogPile_02", "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02")
+SUNK = 0.005          # m: how far one piece may go into another; those that rest well measure up to 2 mm
+SLENDER = 2000        # a triangle longer than a fiftieth of the model and thinner than a 2000th of it shows as a hair
+
+
+def directions(tris):
+    """The face normals and the edge directions of a piece, each once."""
+    normals, ways = {}, {}
+    for a, b, c in tris:
+        for store, v in ((normals, cross(sub(b, a), sub(c, a))), (ways, sub(b, a)), (ways, sub(c, b)), (ways, sub(a, c))):
+            length = dot(v, v) ** 0.5
+            if length > 1e-9:
+                unit = tuple(x / length for x in v)
+                store[tuple(round(abs(x), 3) for x in unit)] = unit
+    return list(normals.values()), list(ways.values())
+
+
+def overlap_along(axis, first, second):
+    length = dot(axis, axis) ** 0.5
+    a, b = [dot(p, axis) / length for p in first], [dot(p, axis) / length for p in second]
+    return min(max(a) - min(b), max(b) - min(a))
+
+
+def too_deep(a, b):
+    """Whether two convex pieces go more than SUNK into each other: they do when no direction parts them to within that."""
+    points = [list({p for tri in solid for p in tri}) for solid in (a, b)]
+    (first, first_ways), (second, second_ways) = directions(a), directions(b)
+    if any(overlap_along(axis, *points) <= SUNK for axis in first + second):
+        return False
+    crossed = (cross(u, v) for u in first_ways for v in second_ways)
+    return not any(dot(axis, axis) > 1e-9 and overlap_along(axis, *points) <= SUNK for axis in crossed)
+
+
+def middle_height(solid):
+    ys = heights(solid)
+    return sum(ys) / len(ys)
+
+
+def heap_faults(tris):
+    """What is wrong with a heap of loose pieces: one inside another, or one that nothing under it carries."""
+    boxed = [Solid(part) for part in solids(welded(tris))]
+    middles = [middle_height(a.tris) for a in boxed]
+    out = [f"piece {i} is inside piece {j}" for i, a in enumerate(boxed) for j in range(i + 1, len(boxed))
+           if not apart(a.box, boxed[j].box) and too_deep(a.tris, boxed[j].tris)]
+    carried = set()
+    for i in sorted(range(len(boxed)), key=middles.__getitem__):        # from the floor up
+        if supported(boxed[i].tris, False) or any(touches(boxed[i], boxed[j]) for j in carried):
+            carried.add(i)
+    return out + [f"piece {i} is carried by nothing" for i in range(len(boxed)) if i not in carried]
+
+
+def slivers(tris):
+    """The long hair-thin triangles that can be seen (one flat on the floor or the mount never is)."""
+    points = [p for tri in tris for p in tri]
+    extent = max(max(p[k] for p in points) - min(p[k] for p in points) for k in range(3))
+    out = []
+    for a, b, c in tris:
+        n = cross(sub(b, a), sub(c, a))
+        longest = max(dot(v, v) for v in (sub(b, a), sub(c, b), sub(a, c))) ** 0.5
+        if longest > extent / 50 and dot(n, n) ** 0.5 / longest < extent / SLENDER and any(abs(p[1]) > 1e-4 for p in (a, b, c)):
+            out.append((round(longest * 1000), a))
+    return out
+
+
 def faults(tris, size, hanging=False, scattered=False, colours=None):
     """What is wrong with a model made of `tris` (glTF axes), each with its colour."""
     tris = welded(tris)
@@ -330,6 +395,9 @@ class NatureModels(unittest.TestCase):
             with self.subTest(a["id"]):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
                 self.assertEqual(faults(tris, SIZES[a["id"]], a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
+                self.assertEqual(slivers(welded(tris)), [])
+                if a["id"] in LOOSE:
+                    self.assertEqual(heap_faults(tris), [])
                 self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
 
 
@@ -395,6 +463,26 @@ class TheCheckFails(unittest.TestCase):
         self.assertTrue(any("open" in f for f in faults(stem + cap[1:], size)))
         apart = box((-0.01, 0.0201, -0.01), (0.01, 0.028, 0.01))                                  # 0.1 mm over the stem
         self.assertTrue(any("touches nothing" in f for f in faults(stem + apart, size)))
+
+    def test_a_piece_inside_another(self):
+        low = box((0.0, 0.0, 0.0), (0.4, 0.2, 0.2))
+        self.assertEqual(heap_faults(low + box((0.398, 0.0, 0.0), (0.7, 0.2, 0.2))), [])          # 2 mm: resting
+        found = heap_faults(low + box((0.36, 0.0, 0.0), (0.7, 0.2, 0.2)))                         # 4 cm
+        self.assertTrue(any("inside" in f for f in found), found)
+
+    def test_a_lifted_billet(self):
+        low = box((0.0, 0.0, 0.0), (0.4, 0.1, 0.2))
+        self.assertEqual(heap_faults(low + box((0.1, 0.099, 0.0), (0.3, 0.2, 0.2))), [])
+        found = heap_faults(low + box((0.1, 0.129, 0.0), (0.3, 0.23, 0.2)))                       # 3 cm up
+        self.assertTrue(any("carried by nothing" in f for f in found), found)
+
+    def test_a_sliver(self):
+        fan = [((0.0, 0.5, 0.0), (1.0, 0.5, 0.0), (0.5, 0.5, 0.3))]
+        self.assertEqual(slivers(fan), [])
+        hair = ((0.0, 0.5, 0.0), (1.0, 0.5, 0.0), (0.5, 0.5, 0.0002))
+        self.assertEqual(len(slivers(fan + [hair])), 1)
+        floor = tuple((x, 0.0, z) for x, _y, z in hair)
+        self.assertEqual(slivers(fan + [floor]), [])
 
     def test_wrong_size(self):
         self.check(box((-0.5, 0, -0.5), (0.5, 2, 0.5)), "h is")

@@ -1,6 +1,6 @@
 # Grass, weeds, wildflowers and ground clutter (issue 139, third part)
 
-What a game scatters by the hundred so that open ground is not bland. Continues `nature.md`. The catalogue had none of these before (only cut flowers in a vase and houseplants). Generators: `art/scripts/scatter_lib.py` (blades, leaves, flower heads, layouts), `nature_grass.py`, `nature_weeds.py`, `nature_flowers.py`, `nature_clutter.py`. Sizes are of common North American and European plants from general knowledge, not looked up one by one; blades and stems are 2-3 times real thickness, because a true 4 mm blade vanishes at game distance.
+What a game scatters by the hundred so that open ground is not bland. Continues `nature.md`. The catalogue had none of these before (only cut flowers in a vase and houseplants). Generators (planned): `art/scripts/scatter_lib.py` (blades, leaves, flower heads, layouts), `nature_grass.py`, `nature_weeds.py`, `nature_flowers.py`, `nature_clutter.py`. Sizes are of common North American and European plants from general knowledge, not looked up one by one; blades and stems are 2-3 times real thickness, because a true 4 mm blade vanishes at game distance.
 
 ## Rules for everything scattered
 - **Budget**: a single plant 30-150 triangles, a patch or strip 300-800. One material (the palette).
