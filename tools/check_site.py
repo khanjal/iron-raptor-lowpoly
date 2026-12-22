@@ -10,7 +10,7 @@ What it checks:
              Blender -> glTF, counting the translations of the nodes above it) plus `rest` along the axis for a slide
   storeys    a building's storey nodes have their own names and are in the GLB
   interactions  an entry's `interactions` file exists, is the model's own and agrees with `parts` and `lights`
-  materials  only GlobalPaletteGlass is blended (see-through), and anything blended is called that
+  materials  only GlobalPaletteGlass and GlobalPaletteSmoke are blended (see-through), and anything blended is called one of them
   variants   name existing ids, and are symmetric
   pages      index.html and stress.html: every script, stylesheet and import-map target exists; every id the page's own script (app.js, stress.js) looks up
              exists in the page; the scripts import files that exist
@@ -35,6 +35,7 @@ TYPE_RE = re.compile(r"^[a-z0-9-]+(/[a-z0-9-]+)+$")
 TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 FIELDS = {"id": str, "name": str, "type": str, "tags": list, "rigged": bool, "interactive": bool, "triangles": int, "size": list, "glb": str, "thumb": str, "parts": dict, "clips": list, "variants": list}
 GLASS_MATERIAL = "GlobalPaletteGlass"   # art/scripts/common.py GLASS_MATERIAL_NAME
+SMOKE_MATERIAL = "GlobalPaletteSmoke"   # art/scripts/common.py SMOKE_MATERIAL_NAME
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
@@ -199,13 +200,13 @@ def _check_cover(role, under, roles, err):
 
 def _check_part(role, p, roles, err):
     """One moving part: a kind, a unit axis, a pivot, a limit and a rest, and only other parts of the model over it."""
-    if p.get("kind") not in ("hinge", "slide", "spin", "lift"):
+    if p.get("kind") not in ("hinge", "slide", "spin", "lift", "lamp"):
         err(f"part {role}: kind {p.get('kind')!r}")
     if not (isinstance(p.get("axis"), list) and len(p["axis"]) == 3 and abs(sum(v * v for v in p["axis"]) - 1) < 1e-6):
         err(f"part {role}: axis should be a unit vector")
     if not (isinstance(p.get("pivot"), list) and len(p["pivot"]) == 3):
         err(f"part {role}: pivot should be three numbers")
-    if not p.get("limit"):
+    if not p.get("limit") and p.get("kind") != "lamp":        # a lamp is a node to switch on: it goes nowhere
         err(f"part {role}: limit is zero or missing")
     if "rest" not in p:
         err(f"part {role}: rest missing")
@@ -373,8 +374,8 @@ def check_materials(doc, err):
     """Only the glass twin of the palette is see-through."""
     for m in doc.get("materials", []):
         blended = m.get("alphaMode") == "BLEND"
-        if blended != (m.get("name") == GLASS_MATERIAL):
-            err(f"material {m.get('name')!r} is {'blended' if blended else 'opaque'}; only {GLASS_MATERIAL} should be blended")
+        if blended != (m.get("name") in (GLASS_MATERIAL, SMOKE_MATERIAL)):
+            err(f"material {m.get('name')!r} is {'blended' if blended else 'opaque'}; only {GLASS_MATERIAL} and {SMOKE_MATERIAL} should be blended")
 
 
 def check_part_nodes(a, doc, err):

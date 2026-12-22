@@ -46,6 +46,7 @@ import fresh_vehicles as fv  # noqa: E402
 import road_cabs as rc  # noqa: E402
 import road_lib  # noqa: E402
 import road_trucks as rt  # noqa: E402
+import vehicle_lamps as lamp  # noqa: E402
 
 box, pipe = rt.box, rt.pipe
 CARGO = "cargo"
@@ -226,10 +227,15 @@ def _light_bar(p, c):
     """A bar of amber lenses on two feet on the roof."""
     y = c.front + 0.55
     box(p, rt.BLK, -0.64, 0.64, y - 0.11, y + 0.11, c.top - 0.002, c.top + 0.03)
-    for k, color in enumerate((rt.AMBER, rt.AMBER, LENS, rt.AMBER, rt.AMBER)):
-        x = -0.50 + 0.25 * k
-        rt.front_prism(p, color, [(x - 0.11, c.top + 0.028), (x + 0.11, c.top + 0.028), (x + 0.09, c.top + 0.11),
-                                  (x - 0.09, c.top + 0.11)], y - 0.09, y + 0.09)
+    for side, mid, colour, glow, strength, lenses in (("R", -0.375, rt.AMBER, "amber", 0.05, (0, 1)),
+                                                      ("C", 0.0, LENS, "cool", 0.03, (2,)),
+                                                      ("L", 0.375, rt.AMBER, "amber", 0.05, (3, 4))):
+        with lamp.node(p, side, (mid, y, c.top + 0.028)):
+            for k in lenses:
+                x = -0.50 + 0.25 * k
+                rt.front_prism(p, colour, [(x - 0.11, c.top + 0.028), (x + 0.11, c.top + 0.028), (x + 0.09, c.top + 0.11),
+                                           (x - 0.09, c.top + 0.11)], y - 0.09, y + 0.09)
+        lamp.marker(p, "Bar", side, (mid, y, c.top + 0.14), glow, 1.0, strength)
 
 
 def _tow_cab(p, c):

@@ -13,7 +13,7 @@ const TAG_GROUPS = [
   ['Condition', ['new', 'damaged', 'rotten', 'abandoned', 'fresh', 'weathered']],
   ['Color', ['red', 'blue', 'green', 'yellow', 'white', 'black', 'brown', 'grey', 'gray', 'cream', 'violet']],
 ];
-const FEATURES = [['animated', 'Animated (clips)', (a) => a.clips.length > 0], ['opens', 'Has moving parts', (a) => a.interactive], ['lit', 'Has lights', (a) => !!a.lights]];
+const FEATURES = [['animated', 'Animated (clips)', (a) => a.clips.length > 0], ['opens', 'Has moving parts', (a) => movingRoles(a).length > 0], ['lit', 'Has lights', (a) => !!a.lights]];
 
 const state = {
   assets: [], byId: new Map(), was: new Map(), wantPaint: null, wantTheme: null, themes: {}, glow: [], common: [], max: false,
@@ -108,7 +108,7 @@ function card(a) {
   img.addEventListener('error', () => { img.replaceWith(el('span', { class: 'muted', text: a.name[0] })); });
   const badges = el('div', { class: 'badges' });
   if (a.rigged && a.clips.length) badges.append(el('span', { class: 'badge', text: 'animated' }));
-  if (a.interactive) badges.append(el('span', { class: 'badge', text: 'opens' }));
+  if (movingRoles(a).length) badges.append(el('span', { class: 'badge', text: 'opens' }));
   if (a.variants.length) badges.append(el('span', { class: 'badge', text: a.variants.length + 1 + ' variants' }));
   const b = el('button', { type: 'button', onclick: () => open(a.id) },
     el('div', { class: 'img' }, img),
@@ -488,7 +488,7 @@ function fillDetails(a) {
   $('v-tris').textContent = a.triangles.toLocaleString();
   $('v-size').textContent = `${fmt(a.size[0])} × ${fmt(a.size[2])} × ${fmt(a.size[1])} m (width × depth × height)`;
   $('v-id').textContent = a.id;
-  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? movingText(Object.keys(a.parts).map((r) => partNames(r, a.parts[r]).label)) : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
+  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', movingRoles(a).length ? movingText(movingRoles(a).map((r) => partNames(r, a.parts[r]).label)) : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
   $('v-download').href = a.glb;
   $('v-download').setAttribute('download', a.id + '.glb');
   state.loaded = null;      // the panel still shows the last model until this one has loaded
@@ -499,6 +499,11 @@ function fillDetails(a) {
   $('v-about').open = false;
   $('hint').hidden = false;
   $('hint').textContent = 'Drag to turn, scroll to zoom.';
+}
+
+// The parts that move: a lamp is a part the game lights, not one that opens.
+function movingRoles(a) {
+  return Object.keys(a.parts).filter((r) => a.parts[r].kind !== 'lamp');
 }
 
 // The moving parts by name in the details; a building's run to hundreds, so those are only counted (its storeys list them as pills).

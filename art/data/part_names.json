@@ -2600,5 +2600,11 @@
   "office_grey": "Crater rims",
   "porcelain": "Tycho and its rays",
   "rock": "Crater floors"
- }
+ },
+ "GV_Police_MIB_Sedan_01": {"$main": "Body", "metal_dark": "Floor and grille bars", "office_dark": "Cabin", "black": "Bumpers and trim", "shadow": "Seats"},
+ "GV_Police_MIB_SUV_01": {"$main": "Body", "office_dark": "Cabin", "black": "Trim", "metal_dark": "Floor and engine", "shadow": "Seats"},
+ "GV_Police_FBI_SUV_01": {"$main": "Body", "office_dark": "Cabin", "black": "Trim", "metal_dark": "Floor and engine", "shadow": "Seats"},
+ "GV_Police_Deputy_01": {"$main": "Body", "office_dark": "Cabin", "metal_dark": "Engine and trim", "paint_white": "Doors and roof", "fabric_grey": "Seats"},
+ "GV_Police_StatePolice_01": {"$main": "Body", "metal_dark": "Engine and trim", "office_dark": "Cabin", "black": "Trim", "fabric_grey": "Seats"},
+ "GL_WorkLamp_01": {"$main": "Lamp shell", "metal_dark": "Stand", "black": "Cable and grips", "office_grey": "Lens"}
 }

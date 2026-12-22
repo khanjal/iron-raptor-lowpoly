@@ -1,12 +1,12 @@
-"""GT_Bucket_01: a galvanized pail, hollow, with a rolled rim, two ear lugs and a wire bail with a wooden grip that swings.
+"""GT_Bucket_01: a galvanized pail, hollow, with a rolled rim, two ear lugs and a wire bail with a wooden grip that lifts.
 
 Run:  blender --python art/scripts/gt_bucket.py
 Sizes and parts are in docs/assets/briefs/farm-extras.md. Front is -Y, the foot is on z = 0; the bail turns about the line
-through the lugs (the x axis).
+through the lugs (the x axis). At rest it hangs to the front with its grip on the rim, as on a real pail.
 """
 
 import sys
-from math import cos, pi, radians, sin
+from math import cos, radians, sin
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,7 +18,8 @@ SIDES = 14
 HEIGHT = 0.30
 BOTTOM_R, TOP_R, WALL = 0.108, 0.146, 0.006
 LUG_Z = HEIGHT - 0.035
-BAIL_R = 0.172                # past the rim, so that the bail swings down clear of it
+BAIL_R = 0.172                # past the rim, so that the bail swings clear of it
+BAIL_DOWN = 74.0              # degrees from upright at which the grip lies on the rim
 WIRE_R = 0.004
 
 PIECES, piece = lib.registry()
@@ -43,15 +44,20 @@ def body(p):
         lib.block(p, ZINC, (min(inner, outer), -0.012, LUG_Z - 0.013), (max(inner, outer), 0.012, LUG_Z + 0.011), cut=0.005)
 
 
+def on_the_bail(x, up):
+    """The point `up` from the lugs in the bail's own plane, which leans forward by BAIL_DOWN."""
+    return (x, -up * sin(radians(BAIL_DOWN)), LUG_Z + up * cos(radians(BAIL_DOWN)))
+
+
 def bail(p):
-    """A half circle of wire from lug to lug with a turned wooden grip at the top."""
-    with p.part("Handle", pivot=(0.0, 0.0, LUG_Z), kind="hinge", axis="x", limit=100.0):
-        arc = [(BAIL_R * cos(radians(a)), 0.0, LUG_Z + BAIL_R * sin(radians(a))) for a in range(0, 181, 15)]
+    """A half circle of wire from lug to lug with a turned wooden grip, lying forward on the rim."""
+    with p.part("Handle", pivot=(0.0, 0.0, LUG_Z), kind="hinge", axis="x", limit=-BAIL_DOWN):
+        arc = [on_the_bail(BAIL_R * cos(radians(a)), BAIL_R * sin(radians(a))) for a in range(0, 181, 15)]
         arc = [(BAIL_R - 0.018, 0.0, LUG_Z)] + arc + [(-BAIL_R + 0.018, 0.0, LUG_Z)]
         lib.sweep(p, WIRE, arc, WIRE_R, n=4)
-        top = LUG_Z + BAIL_R * sin(pi / 2) - 0.002
+        _, y, z = on_the_bail(0.0, BAIL_R - 0.002)
         grip = ((-0.052, 0.009), (-0.044, 0.014), (0.044, 0.014), (0.052, 0.009))
-        lib.lathe(p, GRIP, grip, centre=(0.0, top), axis="x", n=8)
+        lib.lathe(p, GRIP, grip, centre=(y, z), axis="x", n=8)
 
 
 @piece("Bucket_01")

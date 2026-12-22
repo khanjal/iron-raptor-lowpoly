@@ -69,11 +69,11 @@ class FarVersions(unittest.TestCase):
 
 
 PLANTS = ("NT_CornStalk_01", "NT_CornStalk_02", "NT_CornStalk_03", "NT_CornStalk_Young_01")
-HEIGHTS = {"GT_Bucket_01": (0.40, 0.48), "NT_CornStalk_01": (2.1, 2.5), "NT_CornStalk_02": (2.1, 2.5),
+HEIGHTS = {"GT_Bucket_01": (0.31, 0.35), "NT_CornStalk_01": (2.1, 2.5), "NT_CornStalk_02": (2.1, 2.5),
            "NT_CornStalk_03": (2.1, 2.5), "NT_CornStalk_Young_01": (1.1, 1.3),
            "GL_ServicePole_01": (5.0, 6.0), "GR_PlankBridge_01": (0.25, 0.4)}
 MOVING = ("GT_Bucket_01", "GC_FeedBin_01", "GL_PhoneBox_01")
-HINGE_ROOM = 0.06                               # m: this near its axis a part may run into what carries it
+HINGE_ROOM = 0.02                               # m: this near its axis a part may run into what carries it
 HANGING_SLOTS = ("Hook", "Tool")                # their clear height is below the point, not above it
 SHARED = {"GC_MilkCanStand_01": ("Can1", "GT_MilkCan_01"), "GC_FeedBin_01": ("BinLeft", "GT_FeedSack_01")}
 

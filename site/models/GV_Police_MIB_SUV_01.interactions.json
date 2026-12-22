@@ -1,0 +1,376 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GV_Police_MIB_SUV_01",
+ "space": "blender",
+ "parts": {
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.82,
+    -1.35,
+    0.38
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.82,
+    1.35,
+    0.38
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.82,
+    -1.35,
+    0.38
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.82,
+    1.35,
+    0.38
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Door_FR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.895,
+    -0.824,
+    0.63
+   ],
+   "limit": 70.0,
+   "rest": 0.0
+  },
+  "Door_RR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.895,
+    0.3,
+    0.63
+   ],
+   "limit": 70.0,
+   "rest": 0.0
+  },
+  "Door_FL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.895,
+    -0.824,
+    0.63
+   ],
+   "limit": -70.0,
+   "rest": 0.0
+  },
+  "Door_RL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.895,
+    0.3,
+    0.63
+   ],
+   "limit": -70.0,
+   "rest": 0.0
+  },
+  "Hood": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.975,
+    1.1236
+   ],
+   "limit": -60.0,
+   "rest": 0.0
+  },
+  "GloveBox": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.43,
+    -0.769,
+    0.674
+   ],
+   "limit": -80.0,
+   "rest": 0.0
+  },
+  "Liftgate": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    2.349,
+    1.788
+   ],
+   "limit": 80.0,
+   "rest": 0.0
+  },
+  "Light_L": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.27,
+    0.0,
+    0.9
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_R": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -0.27,
+    0.0,
+    0.9
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Glove_1": {
+   "position": [
+    -0.43,
+    -0.859,
+    0.68
+   ],
+   "size": [
+    0.3,
+    0.158,
+    0.12
+   ],
+   "part": null
+  },
+  "Seat_1": {
+   "position": [
+    0.43,
+    -0.2,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_2": {
+   "position": [
+    -0.43,
+    -0.2,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_3": {
+   "position": [
+    0.47,
+    0.77,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_4": {
+   "position": [
+    0.0,
+    0.77,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_5": {
+   "position": [
+    -0.47,
+    0.77,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Cargo_1": {
+   "position": [
+    0,
+    1.76,
+    0.84
+   ],
+   "size": [
+    1.4,
+    1.0,
+    0.8
+   ],
+   "part": null
+  }
+ },
+ "emitters": {
+  "Light_Grille_L": {
+   "kind": "light",
+   "position": [
+    0.17,
+    -2.44,
+    0.849
+   ],
+   "colour": "green",
+   "range": 2.5,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "spot",
+   "part": "Light_L",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.45
+   ],
+   "angle": 0.8
+  },
+  "Light_Screen_L": {
+   "kind": "light",
+   "position": [
+    0.29,
+    -0.515,
+    1.746
+   ],
+   "colour": "green",
+   "range": 2.5,
+   "intensity": 0.15,
+   "flicker": false,
+   "when": "on",
+   "shape": "spot",
+   "part": "Light_L",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.3
+   ],
+   "angle": 0.5
+  },
+  "Light_Shelf_L": {
+   "kind": "light",
+   "position": [
+    0.29,
+    2.305,
+    1.694
+   ],
+   "colour": "green",
+   "range": 1.5,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "spot",
+   "part": "Light_L",
+   "aim": [
+    0.0,
+    1.0,
+    -0.2
+   ],
+   "angle": 0.6
+  },
+  "Light_Grille_R": {
+   "kind": "light",
+   "position": [
+    -0.17,
+    -2.44,
+    0.849
+   ],
+   "colour": "green",
+   "range": 2.5,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "spot",
+   "part": "Light_R",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.45
+   ],
+   "angle": 0.8
+  },
+  "Light_Screen_R": {
+   "kind": "light",
+   "position": [
+    -0.29,
+    -0.515,
+    1.746
+   ],
+   "colour": "green",
+   "range": 2.5,
+   "intensity": 0.15,
+   "flicker": false,
+   "when": "on",
+   "shape": "spot",
+   "part": "Light_R",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.3
+   ],
+   "angle": 0.5
+  },
+  "Light_Shelf_R": {
+   "kind": "light",
+   "position": [
+    -0.29,
+    2.305,
+    1.694
+   ],
+   "colour": "green",
+   "range": 1.5,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "spot",
+   "part": "Light_R",
+   "aim": [
+    0.0,
+    1.0,
+    -0.2
+   ],
+   "angle": 0.6
+  }
+ }
+}
