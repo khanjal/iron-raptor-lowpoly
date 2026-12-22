@@ -1,0 +1,73 @@
+# Brief: US fire apparatus and ambulances
+
+This is the **US** set (models tagged `us`). Maps elsewhere would get their own sets, handled one country at a time; none is built now.
+What differs by country (lamp colours, lettering, paint and stripes) is one table, `COUNTRIES`, at the top of the script.
+
+Stage 1: rough shapes (`art/scripts/fire_ems_rough.py`, sheets in `out/fire-ems/`). Nothing is exported to the library.
+
+## Warning lamps
+
+**Ambulances**, from the federal specification KKK-A-1822F, section 3.8.2.1 (1): twelve fixed **red**, one fixed **white** (clear) and
+one fixed **amber**. Upper corners of the box; the white centred between the two front upper reds (or ahead of the box on the cab
+roof); the amber centred between the two rear reds; grille reds at least 0.76 m up, below the windscreen and at least 0.46 m apart;
+intersection reds high on the front fenders. No blue. The specification also accepts NFPA 1901 or SAE J2498 systems, so real
+ambulances differ. Its lamp table is a picture that was not read: two front, two rear, two per side, two grille and two fender reds is
+our split of the twelve.
+
+**Fire apparatus**, NFPA 1901 (2, 3): colour by zone, for vehicles of 7.6 m or more. Red anywhere; white not to the rear and off when
+parked at a scene; amber anywhere but the front while responding; blue allowed by the standard but state law decides: Washington
+permits rear blue on fire vehicles since 2022, California reserves blue for police (4, 5). The set uses **red, a white in the middle of
+the cab bar, amber at the rear centre**, which is legal nearly anywhere. Rear blue can be a later variant. No 50-state survey was made.
+
+**1970s ambulance**: before the specification's systems: a few red beacons. Not researched further.
+
+## Family
+
+Sizes are the rough models' length x width (with mirrors) x height, against the references.
+
+| Model (proposed id) | Reference, m | Rough, m | What makes it read | Lamps |
+| --- | --- | --- | --- | --- |
+| Type I (GV_Ambulance_TypeI_01) | heavy pickup chassis-cab with a 4.0 m box (6); no overall length found | 7.3 x 2.5 x 2.8 | pickup bonnet and cab, separate tall box, stripe, dual rear wheels, rear step | 14 |
+| Type II (GV_Ambulance_TypeII_01) | high-roof van, 6.0 long, 2.5-2.8 high (7, 8) | 6.4 x 2.5 x 2.7 | one-piece van, raised roof, short sloped nose, two rear doors | 14 |
+| Type III (GV_Ambulance_TypeIII_01) | cutaway van with a box, about 7 x 2.4 x 2.8; bigger than GV_Ambulance_White_01 (5.8) | 7.6 x 2.5 x 2.8 | van nose, cab hump into the box, compartments | 14 |
+| 1970s (GV_Ambulance_Classic_01) | long luxury-car chassis conversion, about 6 m (9); figures not confirmed | 6.7 x 2.0 x 2.1 | very long and low, raised rear roof, long windows, chrome, beacons | 4 |
+| Pumper (GV_Fire_Pumper_01) | 9.9-10.4 x 2.5 x 3.05 (10, 11) | 10.0 x 3.0 x 3.0 | cab forward, pump panel with gauges, hose bed, ground ladders, suction hose | red, white, amber |
+| Aerial (GV_Fire_Ladder_01) | rear-mount; 9-12 ft high, longer than a pumper (11); no rear-mount figure found | 12.3 x 3.0 x 3.5 | turntable, three-section ladder over the cab, stabilisers, tandem axles | the same |
+| Tanker (GV_Fire_Tanker_01) | 9.1-12 long (11), about 3 high (12) | 9.6 x 2.8 x 2.9 | big oval tank, bonneted cab, suction hose, dump valve, tandem axles | the same |
+| Brush truck (GV_Fire_Brush_01) | heavy pickup chassis with a small tank and pump; no dimensions found | 6.6 x 2.5 x 2.7 | pickup cab, flatbed, white tank, hose reel, brush guard | the same |
+| Chief's SUV (GV_Fire_Chief_01) | full-size SUV, about 5.4 x 2.05 x 1.9 (from memory, to be checked) | 5.6 x 2.5 x 2.1 | SUV with light bar, stripe, FIRE | the same |
+| 1950s engine (GV_Fire_Classic_01) | about 8 x 2.4 x 2.7 (13); dealer figures disagree | 7.7 x 2.4 x 2.6 | rounded bonnet and fenders, open cab, running boards, bell, hose bed | red beacons |
+
+## Paint (palette names)
+
+Ambulances: `enamel_white` with `food_orange` stripe and `book_blue` lettering (the specification's own scheme: orange stripe 15-36 cm
+below the cab windows, blue lettering, AMBULANCE mirrored above the grille (1)); `enamel_white` with `label_red`; `enamel_white` with
+`truck_blue`; `hi_vis` (lime) with `enamel_white`. Fire: `label_red` with `enamel_white` stripe and `gold` lettering; white over red;
+`hi_vis`. Lamp lenses: `book_red`, `paint_white`, `food_orange`, lit as `glow_red`, `glow_white`, `glow_amber`.
+
+No red cross on white, no Star of Life (both protected, although the specification asks for the Star of Life), no department names.
+
+## For the real models
+
+Doors that open, cabs with seats and wheel, a walk-in patient room with stretcher and bench, roll-up or hinged compartments that hold
+things, an engine under the bonnet or a tilting cab, each warning lamp its own node (`vehicle_lamps`; L, R, C grouping is not enough
+if the game flashes them singly), and a ladder whose turntable turns, whose bed lifts and whose two fly sections slide out (about 30 m
+extended). Budget 7,000 to 14,000 triangles.
+
+## Sources
+
+(1) https://www.alabamapublichealth.gov/ems/assets/gsa.kkk.1822f061915.pdf
+(2) https://legislature.vermont.gov/Documents/2020/WorkGroups/House%20Transportation/Bills/H.112/Written%20Testimony/H.112~Ken%20Morton~NFPA%20Large%20Apparatus%20Lighting%20Requirements~4-10-2019.pdf
+(3) https://piercemfg.com/pierce/blog/fire-apparatus-emergency-warning-lights
+(4) https://lawfilesext.leg.wa.gov/Law/WSR/2022/21/22-21-031.htm
+(5) https://www.chp.ca.gov/CommercialVehicleSectionSite/Documents/IB%20Warning%20Lights%20and%20Flashing%20Lights.pdf
+(6) https://www.boston.gov/sites/default/files/file/2026/11/Boston%20EMS%20Ambulance%20RFI.pdf
+(7) https://penncare.net/demers-ambulance/ford-transit/
+(8) https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Transit_Specs.pdf
+(9) https://www.thedrive.com/vintage/4415/11-facts-about-the-ghostbusters-ecto-1-you-never-knew
+(10) https://piercemfg.com/hubfs/FDIC%202025/Spec%20Sheets/Pumpers/42733/EnforcerTM%20PUCTM%20Pumper.pdf
+(11) https://www.jdpower.com/cars/shopping-guides/what-are-the-dimensions-of-firetrucks
+(12) https://www.emanuelco-ga.gov/DocumentCenter/View/993/Emanuel-County-3000-Gallon-Tanker-Engine---RFP-11325
+(13) https://www.fentonfire.com/equipment/1960-american-lafrance-pumper-u0968/
+
+Low-poly fire engines and ambulances by others were not looked at; do that, with a reference card, before the real models.
