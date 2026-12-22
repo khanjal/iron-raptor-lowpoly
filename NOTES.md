@@ -714,6 +714,33 @@ GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs
 
 Three models in a new `space` category (brief `docs/assets/briefs/earth.md`): the Earth by day and by night and the Moon, for a game's ship windows and menu; the site goes to 1,661 models. Their origin is at the centre, not on the floor. **Looked at:** headless Cycles renders at 900 px from the Americas, Europe and Africa, Asia and the north pole, and the Moon from four sides. `audit.py` (clipping and contact) was run: clean apart from the arms that run into their storm's eye; the three were opened in the site's viewer (the thumbnail page). The weather is its own layer: three sets of bands and four storms (see the brief). A choice of an option group may now be several meshes (`with`), and a moving part may be a choice. **Not done:** the Blender MCP was not used (headless `bpy` only); the models were not tried in a game engine. Weak: the coasts are simplified, the climate areas follow whole triangles.
 
+## Emergency lights and agency cars (2026-12-22)
+
+Lamp groups are parts of kind `lamp` (`Light_L`, `Light_R`, `Light_C`): nothing to open, modelled unlit, each lamp with a `light`
+marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game lights them; the site's Lights switch shows it.
+
+- New: the MIB sedan and SUV, the FBI SUV, the deputy's SUV, the state police car and a work lamp on a stand. The sheriff's car,
+  ambulance and FBI van have their roof lamps split into lamp parts (their red swatches no longer shine by themselves).
+- Smoked windows are palette slot `clear_smoke` on their own material, `GlobalPaletteSmoke`.
+- A marker may be a spot with `aim` (model space) and `angle` (half angle, radians): the hidden lamps use it so that nothing
+  behind a lamp is lit. The game has to honour it.
+- US ambulances run red, not red and blue: the ambulance has red lamps with a clear one in front and red, amber, red at the back.
+- The tow truck's amber bar is split the same way. The site lights a lamp's lens in the color of its marker.
+- The site goes to 1,669 models.
+- Known from `audit.py` with `AUDIT_CLIP`, in the car bodies these share with `main` (not changed here): the sheriff's car reports the
+  same 444 findings there and here, the ambulance's body the same 405. They are parts seated in each other by construction, and five
+  coplanar pairs: the quarter panels against the rear pillar (same color), the rear bumper irons against the tail panel's underside
+  (seen only from under the car) and the driveshaft in the differential (same color). The new cars built on those bodies add seating
+  of the same kind.
+
+## Ranger cabin and lookout tower (2026-12-22)
+
+GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by stairs only, no ladder; a hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture; the bathhouse and the pavilion of the brief are not built yet.
+
+## Grey saucer (2026-12-22)
+
+SH_GreySaucer_01 (`art/scripts/saucer.py`, brief `docs/assets/briefs/alien-ships.md`), the first of the ships by alien kind: an 18 m saucer whose middle lowers as a crew room 8 m across, with a ramp, a lift disc to the bridge and three legs; the site goes to 1,662 models. The ramp and the lift are `under` the pod, so the viewer moves them only with the pod down. Its lamps are listed as `surfaces` in the interactions file, for a game to light. **Looked at:** headless renders from round it, below, from the seats and inside; `audit.py` clipping and contact; the moving parts in the site's viewer. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the desk, terminals, trophy case and camera are empty slots.
+
 ## Alien ship inside pieces (2026-12-22)
 
 `docs/assets/briefs/ship-interior.md`. Trophies: a cow in a tractor beam, a tinfoil hat and a golden ear of corn
