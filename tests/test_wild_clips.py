@@ -121,7 +121,7 @@ class WildClips(unittest.TestCase):
                 states = foot_states(self.models[aid], clip)
                 for foot in feet:
                     runs = stays(states, foot)
-                    self.assertEqual([len(states) - 1], [len(run) for run in runs], f"{foot} leaves the floor")
+                    self.assertEqual([len(run) for run in runs], [len(states) - 1], f"{foot} leaves the floor")
                     for way in (0, 1):
                         gone = list(itertools.accumulate(step[way] for step in runs[0]))
                         self.assertLessEqual(max(map(abs, gone)), STRAY, f"{foot} slides")
