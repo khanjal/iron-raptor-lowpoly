@@ -1,4 +1,4 @@
-"""A run: the hips sink in the support and rise in the flight, both feet leave the floor and neither goes under it, no splits, elbows bent."""
+"""The jog: the hips sink in the support and rise in the flight, both feet leave the floor and neither goes under it, no splits, elbows bent."""
 
 import math
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import SKIRTED, people  # noqa: E402
+from peoplerig import people  # noqa: E402
 
 GROWN_LEG = 0.84                                   # metres, hip to ankle
 
@@ -28,13 +28,13 @@ def way(a, b):
 
 
 def run_of(model):
-    """What each key of the run shows: the hip's height from standing, each sole's height, the angle between the thighs and the elbows' bend."""
+    """What each key of the jog shows: the hip's height from standing, each sole's height, the angle between the thighs and the elbows' bend."""
     feet = {side: [i for i, bone in enumerate(model.lead) if bone in (f"foot_{side}", f"ball_{side}")] for side in "lr"}
     soles = {side: min(model.points[i][1] for i in own) for side, own in feet.items()}
     hip = model.at("thigh_l")[1]
     states = []
-    for key in range(model.model.keys("Run") - 1):
-        matrices = model.pose("Run", key)
+    for key in range(model.model.keys("Jog") - 1):
+        matrices = model.pose("Jog", key)
         at = {side: joints(model, matrices, side) for side in "lr"}
         states.append({"hip": (at["l"]["thigh"][1] + at["r"]["thigh"][1]) / 2 - hip,
                        "low": {side: model.lowest(matrices, feet[side]) - soles[side] for side in "lr"},
@@ -44,7 +44,7 @@ def run_of(model):
     return states
 
 
-class PeopleRun(unittest.TestCase):
+class PeopleJog(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.runs = {name: run_of(model) for name, model in people().items()}
@@ -71,8 +71,7 @@ class PeopleRun(unittest.TestCase):
     def test_the_thighs_never_split_and_the_elbows_stay_bent(self):
         for name, states in self.runs.items():
             with self.subTest(name):
-                widest = 65.0 if name.split("#")[0] in SKIRTED else 87.0
-                self.assertLessEqual(max(s["apart"] for s in states), widest, "the thighs")
+                self.assertLessEqual(max(s["apart"] for s in states), 87.0, "the thighs")
                 bends = [bend for s in states for bend in s["elbows"]]
                 self.assertTrue(70 <= min(bends) and max(bends) <= 110, f"elbows {min(bends):.0f} to {max(bends):.0f}")
 

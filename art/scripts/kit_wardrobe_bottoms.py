@@ -107,7 +107,7 @@ def leggings(colour="metal_dark"):
     return legwear(.19, draw)
 
 
-KNEE, BEHIND = (.485, .580), .03        # the stops the knee bends between, and how far up they move at the back
+KNEE, BEHIND = (.485, .580), .055        # the stops the knee bends between, and how far up they move at the back
 PART = .03                  # half the width of the strip of a skirt that both legs share
 
 

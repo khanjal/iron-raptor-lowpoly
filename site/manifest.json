@@ -65224,6 +65224,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [],
    "paintable": [
     {
@@ -65554,10 +65558,22 @@
    "clips": [
     "Idle",
     "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
     "Run",
+    "Sprint",
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "WalkFast": 2.4,
+    "Jog": 2.7,
+    "PlayerWalk": 3.5,
+    "Run": 4.8,
+    "Sprint": 6.2
+   },
    "variants": [],
    "paintable": [
     {
@@ -65966,10 +65982,22 @@
    "clips": [
     "Idle",
     "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
     "Run",
+    "Sprint",
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "WalkFast": 2.4,
+    "Jog": 2.7,
+    "PlayerWalk": 3.5,
+    "Run": 4.8,
+    "Sprint": 6.2
+   },
    "variants": [],
    "paintable": [
     {
@@ -66015,6 +66043,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [],
    "paintable": [
     {
@@ -66897,10 +66929,22 @@
    "clips": [
     "Idle",
     "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
     "Run",
+    "Sprint",
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "WalkFast": 2.4,
+    "Jog": 2.7,
+    "PlayerWalk": 3.5,
+    "Run": 4.8,
+    "Sprint": 6.2
+   },
    "variants": [],
    "options": [
     {
@@ -67099,6 +67143,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [],
    "paintable": [
     {
@@ -67274,10 +67322,22 @@
    "clips": [
     "Idle",
     "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
     "Run",
+    "Sprint",
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "WalkFast": 2.4,
+    "Jog": 2.7,
+    "PlayerWalk": 3.5,
+    "Run": 4.8,
+    "Sprint": 6.2
+   },
    "variants": [],
    "options": [
     {
@@ -67467,6 +67527,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [],
    "paintable": [
     {
@@ -67634,10 +67698,22 @@
    "clips": [
     "Idle",
     "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
     "Run",
+    "Sprint",
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "WalkFast": 2.4,
+    "Jog": 2.7,
+    "PlayerWalk": 3.5,
+    "Run": 4.8,
+    "Sprint": 6.2
+   },
    "variants": [],
    "paintable": [
     {
@@ -67811,6 +67887,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [],
    "paintable": [
     {
@@ -67994,6 +68074,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [],
    "paintable": [
     {
@@ -68167,6 +68251,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [
     "GP_FbiAgent_01"
    ],
@@ -68342,6 +68430,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [
     "GP_FbiAgentF_01"
    ],
@@ -68528,6 +68620,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [],
    "paintable": [
     {
@@ -68710,6 +68806,10 @@
     "Sit",
     "Look"
    ],
+   "gaits": {
+    "Walk": 1.8,
+    "Run": 4.8
+   },
    "variants": [],
    "paintable": [
     {

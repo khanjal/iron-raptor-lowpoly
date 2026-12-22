@@ -111,6 +111,9 @@ def build_entry(aid, a, meta, inter, groups):
         "parts": parts, "clips": list(meta["clips"]),
         "variants": [v for v in groups.get(a["group"], []) if v != aid] if a["group"] else [],
     }
+    speeds = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))
+    if a["type"].startswith("people/") and aid.startswith("GP_"):
+        entry["gaits"] = {clip: speeds[clip] for clip in entry["clips"] if clip in speeds}   # m/s at scale 1: how fast each gait's ground goes back
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
     if inter:
@@ -255,7 +258,7 @@ def refreshed_from_catalog(doc):
     return doc
 
 
-BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "variants", "options", "interactions",
+BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "gaits", "variants", "options", "interactions",
                "lights", "paintable", "paints", "themes", "aliases")
 
 

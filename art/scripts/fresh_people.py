@@ -441,7 +441,6 @@ def key_clip(rig, name, pose, frames):
     bpy.ops.object.mode_set(mode="POSE")
     gp_clips.reset(rig)
     gp_clips.REST_LOW = gp_clips.lowest_foot(rig)
-    frames = gp_clips.frames_of(rig, name, frames)
     action = bpy.data.actions.new(f"{rig.name}:{name}")
     rig.animation_data_create()
     rig.animation_data.action = action
@@ -455,7 +454,7 @@ def key_clip(rig, name, pose, frames):
     gp_clips.straighten(action)
     gp_clips.reset(rig)
     bpy.ops.object.mode_set(mode="OBJECT")
-    common.stash_clip(rig, action, name, fps=gp_clips.fps_of(name))
+    common.stash_clip(rig, action, name, fps=gp_clips.FPS)
 
 
 def assemble(key, coll):

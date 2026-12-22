@@ -17,6 +17,8 @@ How the poses are made: the rig faces -Y, +X is its left, Z is up. A bone is tur
 (turn), parents first, and the pose is keyed on every bone each frame, so a clip is a function of the loop time.
 """
 
+import functools
+import json
 import math
 import sys
 from pathlib import Path
@@ -33,10 +35,9 @@ import quadruped_rig
 for _m in (common, clip_kit, humanoid_rig, quadruped_rig):
     importlib.reload(_m)
 
-FPS = 24
-LOOP_FRAMES = 96                                   # a 4 second loop
+FPS = 60                                           # every clip is keyed at the rate the GLBs are sampled at
+LOOP_FRAMES = 240                                  # a 4 second loop
 SLIDES = ("pelvis", "Eye_L", "Eye_R")              # the bones whose place is keyed, not only their turn
-WALK_DUTY = 0.625                                  # the share of a walking cycle each foot is down (15 of its 24 keys)
 SEAT_THIGH = 86.0                                  # degrees the thighs of a sitting person are turned from hanging
 
 
@@ -177,34 +178,19 @@ def carrying_one(rig, t):
     ground(rig)
 
 
-# how each walks: stride as a part of the leg's length (both steps), the frames of one cycle at FPS, and how far the heel is carried off the floor all the
-# time (degrees; an animal that goes on its toes). By default a grown person: about 1.3 m/s.
-GAIT = {"stride": 1.7, "frames": 24, "toes": 0.0, "lift": 1.0,
-        "run_stride": 2.2, "run_frames": 32, "run_reach": 1.0, "run_spread": 0.0}     # run_frames: a multiple of 4, whole frames at 60 a second
-# run_reach: how far the legs swing (less in a long skirt); run_spread: how much wider the feet go (past a tail)
-SKIRT_RUN = {"run_stride": 1.7, "run_reach": 0.8}
-GAITS = {"GP_FarmerKid": {"stride": 1.65, "frames": 20, "run_frames": 28},
-         "GP_Grandparent": {"stride": 1.45, "frames": 30, "run_stride": 1.7, "run_frames": 36, "run_reach": 0.75},
-         "GP_Grey": {"stride": 1.55, "frames": 22, "run_frames": 28}, "GP_Reptilian": {"stride": 1.6, "frames": 26, "toes": 22.0, "lift": 1.2, "run_spread": 0.025},
-         "GP_Shadow": {"stride": 1.55, "frames": 28}, "GP_Nordic": {"stride": 1.6, "frames": 28, "lift": 1.27, **SKIRT_RUN},
-         "GP_Waitress": SKIRT_RUN, "GP_FarmerSpouse": SKIRT_RUN}
-# the foot's pitch (degrees, toes down) through the time it is down, as parts of the cycle: heel strike, flat, heel off, toe off
-STANCE = ((0.0, -14.0), (0.15, 0.0), (0.36, 0.0), (0.50, 14.0), (WALK_DUTY, 42.0))
-
-
-def gait_of(rig):
-    """How this one walks (GAITS, by the model's id in the rig's name)."""
-    return {**GAIT, **next((style for name, style in GAITS.items() if name in rig.name), {})}
-
-
-def frames_of(rig, clip, frames):
-    """The frames of a clip's loop for this rig: a walk and a run have each one's own pace."""
-    return gait_of(rig)[{"Walk": "frames", "Run": "run_frames"}[clip]] if clip in ("Walk", "Run") else frames
-
-
-def fps_of(clip):
-    """A run moves fast: it is keyed twice as finely, so that nothing dips between two keys."""
-    return FPS * 2 if clip == "Run" else FPS
+# Every clip is one and the same for every person: they share the skeleton and differ only in uniform size. A gait's speed is for one at scale 1
+# (art/data/gaits.json, copied into the manifest as `gaits`; the game scales its playback a little), its frames are one cycle at FPS.
+SPEEDS = json.loads((common.REPO / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))
+# walks: the share of the cycle each foot is down, how far the arms swing and how bent they are, how far the trunk leans (degrees)
+WALKS = {"Walk": {"frames": 54, "duty": 0.57, "swing": 22.0, "elbow": 17.0, "lean": 2.0},
+         "WalkFast": {"frames": 42, "duty": 0.52, "swing": 30.0, "elbow": 38.0, "lean": 5.0}}
+# The foot's shoe, the same for all: points of the sole from the ankle (x, y back, z) and how much of each turns with the toes; and the toe joint
+# (measured on the people's shoes: flat from under the ankle to the ball, the heel and the toe rounded up)
+SOLE = tuple((Vector((0.0, y, z)), toes) for y, z, toes in ((0.045, -0.095, 0.0), (0.034, -0.102, 0.0), (0.003, -0.107, 0.0), (-0.095, -0.107, 0.0), (-0.142, -0.102, 0.0),
+                                                            (-0.16, -0.097, 1.0), (-0.24, -0.102, 1.0)))
+TOE_JOINT = Vector((0.0, -0.149, -0.089))
+# a walking foot's pitch (degrees, toes down) through the time it is down, as parts of that time: heel strike, flat, heel off, toe off
+STANCE = ((0.0, -14.0), (0.24, 0.0), (0.58, 0.0), (0.8, 14.0), (1.0, 42.0))
 
 
 def smooth(keys, x):
@@ -216,36 +202,12 @@ def smooth(keys, x):
     return keys[-1][1]
 
 
-def sole_of(rig, side):
-    """The points of one shoe or foot at rest, each from the ankle: (offset, how much of it turns with the toes), and the toe joint from the ankle."""
-    ankle, ball = rest_ankle(rig, side), rig.data.bones[f"ball_{side}"].head_local
-    out = []
-    for obj in rig.children:
-        if obj.type != "MESH":
-            continue
-        place = rig.matrix_world.inverted() @ obj.matrix_world
-        groups = {g.index: g.name for g in obj.vertex_groups}
-        for vertex in obj.data.vertices:
-            weights = {groups[g.group]: g.weight for g in vertex.groups}
-            foot, toes = weights.get(f"foot_{side}", 0.0), weights.get(f"ball_{side}", 0.0)
-            if foot + toes > 0.5 * sum(weights.values()):
-                out.append((place @ vertex.co - ankle, toes / (foot + toes)))
-    return out, ball - ankle
-
-
 def posed_sole(sole, pitch):
-    """The points of sole_of with the foot tipped `pitch` degrees toes-down and, the heel up, the toes left flat."""
+    """The points of a sole with the foot tipped `pitch` degrees toes-down and, the heel up, the toes left flat."""
     points, joint = sole
     tip = Matrix.Rotation(math.radians(pitch), 3, "X")
     toes = Matrix.Rotation(math.radians(min(pitch, 0.0)), 3, "X")
     return [(tip @ at).lerp(tip @ joint + toes @ (at - joint), share) for at, share in points]
-
-
-def stance_pitch(style, phase):
-    toes = style["toes"]
-    if not toes:
-        return smooth(STANCE, phase)
-    return smooth(((0.0, toes * 0.6), (0.2, toes), (0.45, toes), (WALK_DUTY, 50.0)), phase)          # one that goes on its toes lands on them
 
 
 def resting_point(now, low, was, was_low):
@@ -253,7 +215,7 @@ def resting_point(now, low, was, was_low):
     return min(range(len(now)), key=lambda i: max(now[i].z - low, was[i].z - was_low))
 
 
-def planted(rig, sole, down, pace, pitch_at, lift_factor):
+def planted(rig, sole, down, pace, pitch_at):
     """A foot while it is down, keys 0 to `down`: (the floor's height under the ankle, [(y gone back, ankle height, pitch)], the last key's sole and its
     lowest). Whatever part of the sole is on the floor goes back with it, `pace` a key, so that the foot rolls from the heel to the toes without sliding."""
     floor = rest_ankle(rig, "l").z + min(p.z for p in posed_sole(sole, 0.0))
@@ -267,18 +229,18 @@ def planted(rig, sole, down, pace, pitch_at, lift_factor):
             contact = resting_point(now, low, was, was_low)
             y += pace - (now[contact].y - was[contact].y)
         # a rolling sole dips a hair between two keys, most as the heel comes up: the keys there stand that much higher
-        lift = smooth(((-1.0, 0.0013), (0.0, 0.0), (1.0, 0.0017), (20.0, 0.0009), (42.0, 0.0013)), pitch) * lift_factor / rig.scale.z
+        lift = smooth(((-1.0, 0.0013), (0.0, 0.0), (1.0, 0.0017), (20.0, 0.0009), (42.0, 0.0013)), pitch)
         path.append((y, floor - low + lift, pitch))
         before = now, low
     return floor, path, before
 
 
-def foot_path(rig, side, style, stride):
+def foot_path(rig, gait, stride):
     """[(ankle y from its rest place, ankle height, pitch)] at each key of one leg's walking cycle; while it is down the floor goes back `stride` a cycle."""
-    keys = style["frames"]
-    sole = sole_of(rig, side)
-    down = int(round(WALK_DUTY * keys))
-    floor, path, _ = planted(rig, sole, down, stride / keys, lambda key: stance_pitch(style, key / keys), style["lift"])
+    keys = gait["frames"]
+    sole = (SOLE, TOE_JOINT)
+    down = int(round(gait["duty"] * keys))
+    floor, path, before = planted(rig, sole, down, stride / keys, lambda key: smooth(STANCE, key / down))
     middle = (path[0][0] + path[-1][0]) / 2
     path = [(at - middle, height, pitch) for at, height, pitch in path]
     (y0, z0, p0), (y1, z1, p1) = path[-1], path[0]
@@ -301,42 +263,43 @@ def reach(rig, bend):
     return math.sqrt(thigh ** 2 + shin ** 2 + 2 * thigh * shin * math.cos(math.radians(bend)))
 
 
-def walking(rig, t):
+def stroll(rig, t, name):
     """A walk in place: heel, sole, toes on a floor that moves back under them; the legs nearly straight under the body, which rises over each foot;
     hips and shoulders turning against each other and the arms swinging."""
     w = 2 * math.pi * t
-    style = gait_of(rig)
-    keys = style["frames"]
+    gait = WALKS[name]
+    keys, duty, lean = gait["frames"], gait["duty"], gait["lean"]
     leg = sum(leg_parts(rig))
-    stride = style["stride"] * leg
+    stride = SPEEDS[name] * keys / FPS
+    path = foot_path(rig, gait, stride)
     lead = math.cos(w)                                              # +1 as the left foot lands in front, -1 as the right does
     turn(rig, "pelvis", z=-5 * lead, shift=(0.014 * math.sin(w), 0, 0))
-    turn(rig, "spine_01", x=0.8, z=4.2 * lead)
-    turn(rig, "spine_02", x=0.6, z=3.2 * lead)
-    turn(rig, "spine_03", x=0.6, z=2.6 * lead)
-    turn(rig, "Head", x=-1.6, z=-2.5 * lead)
+    turn(rig, "spine_01", x=0.4 * lean, z=4.2 * lead)
+    turn(rig, "spine_02", x=0.35 * lean, z=3.2 * lead)
+    turn(rig, "spine_03", x=0.25 * lean, z=2.6 * lead)
+    turn(rig, "Head", x=-0.8 * lean, z=-2.5 * lead)
     ankles, rise = {}, []
     for side, offset in (("l", 0.0), ("r", 0.5)):
         phase = (t + offset) % 1.0
-        y, height, pitch = foot_path(rig, side, style, stride)[int(round(phase * keys)) % keys]
+        y, height, pitch = path[int(round(phase * keys)) % keys]
         ankle = rest_ankle(rig, side)
         ankle.y += y
         ankle.z = height
         ankles[side] = (ankle, pitch)
         hip = rig.pose.bones[f"thigh_{side}"].head
         flat = math.hypot(ankle.x - hip.x, ankle.y - hip.y)
-        down = phase <= WALK_DUTY
+        down = phase <= duty
         rise.append(ankle.z + math.sqrt(max(0.0, reach(rig, 6 if down else 3) ** 2 - flat ** 2)) - hip.z)
     # highest as the body passes over a foot, lowest with both down; never so high that a leg has to stretch
-    stand = foot_path(rig, "l", style, stride)[int(round(0.31 * keys))][1]           # the ankle's height under the body
+    stand = path[int(round(duty / 2 * keys))][1]                     # the ankle's height under the body
     hips = rig.pose.bones["thigh_l"].head.z
     high = stand + reach(rig, 13)
-    over = high - 0.04 * leg * (1 - math.cos(4 * math.pi * (t - 0.31))) / 2 - hips        # 0.31: the body over the left foot
+    over = high - 0.04 * leg * (1 - math.cos(4 * math.pi * (t - duty / 2))) / 2 - hips     # duty / 2: the body over the left foot
     turn(rig, "pelvis", shift=(0, 0, min(over, *rise)))
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2)
         forward = sgn * lead                                        # an arm goes forward with the other side's leg
-        arm(rig, side, sgn, 76, swing=3 + 22 * forward, bend=-17 - 7 * max(0.0, -forward))
+        arm(rig, side, sgn, 76, swing=3 + gait["swing"] * forward, bend=-gait["elbow"] - 7 * max(0.0, -forward))
         ankle, pitch = ankles[side]
         plant_foot(rig, side, ankle, pitch)
         if pitch > 0:
@@ -376,62 +339,71 @@ def leg_end(rig, hip, thigh_angle, knee):
     return hip.y - thigh * math.sin(a) - shin * math.sin(b), hip.z - thigh * math.cos(a) - shin * math.cos(b)
 
 
-# A run, a jog of about 2.7 m/s: each foot is down RUN_DUTY of the cycle, so both are off the floor for a quarter of it
-RUN_DUTY = 0.375
-LAND = 0.14                                        # metres (of a grown person) the ankle lands ahead of the hip
-# the foot's pitch (degrees, toes down) while down: lands a little heel first, flat, then up onto the toes
-RUN_STANCE = ((0.0, -6.0), (0.06, 0.0), (0.16, 0.0), (0.24, 22.0), (0.31, 45.0), (RUN_DUTY, 65.0))
-# the hips' height from standing (metres) over one step: lowest in the middle of the support, highest in the flight
-RUN_HIPS = ((0.0, -0.030), (RUN_DUTY / 2, -0.055), (RUN_DUTY, -0.012), ((RUN_DUTY + 0.5) / 2, 0.020), (0.5, -0.030))
-# the leg through the air: (part of the way, thigh, knee, foot pitch); the ends are wherever it left the floor and lands
-RUN_SWING = ((0.1, -27.0, 70.0, 62.0), (0.22, -14.0, 102.0, 52.0), (0.36, 4.0, 112.0, 32.0), (0.52, 24.0, 100.0, 14.0), (0.67, 40.0, 76.0, 0.0),
+# The runs. Each foot is down `down` of the cycle's keys, so both are off the floor for the rest; `land`: how far ahead of the hip the ankle lands;
+# `hips`: height from standing (m) landing, in mid-support, leaving and in mid-flight; `lean`: the trunk; `arm`: its swing each way and the elbow;
+# `swing`: the leg through the air as (part of the way, thigh, knee, foot pitch), its ends wherever it left the floor and lands
+JOG_SWING = ((0.1, -27.0, 66.0, 62.0), (0.22, -14.0, 90.0, 52.0), (0.36, 4.0, 98.0, 32.0), (0.52, 24.0, 90.0, 14.0), (0.67, 40.0, 72.0, 0.0),
              (0.8, 46.0, 54.0, -5.0), (0.9, 45.0, 34.0, -7.0))
+RUN_SWING = ((0.1, -31.0, 70.0, 65.0), (0.22, -18.0, 96.0, 55.0), (0.36, 6.0, 108.0, 34.0), (0.52, 34.0, 106.0, 14.0), (0.67, 55.0, 90.0, 0.0),
+             (0.8, 60.0, 66.0, -5.0), (0.9, 54.0, 40.0, -7.0))
+SPRINT_SWING = ((0.1, -34.0, 76.0, 68.0), (0.22, -20.0, 96.0, 58.0), (0.36, 10.0, 106.0, 36.0), (0.52, 42.0, 110.0, 14.0), (0.67, 62.0, 100.0, 0.0),
+                (0.8, 64.0, 74.0, -5.0), (0.9, 56.0, 44.0, -7.0))
+RUNS = {"Jog": {"frames": 40, "down": 15, "land": 0.14, "hips": (-0.030, -0.055, -0.012, 0.020), "lean": 6.5, "arm": (34.0, 88.0), "swing": JOG_SWING},
+        "PlayerWalk": {"frames": 38, "down": 12, "land": 0.16, "hips": (-0.035, -0.055, -0.012, 0.022), "lean": 5.0, "arm": (30.0, 78.0), "swing": JOG_SWING},
+        "Run": {"frames": 38, "down": 9, "land": 0.19, "hips": (-0.050, -0.065, -0.025, 0.015), "lean": 14.0, "arm": (50.0, 92.0), "swing": RUN_SWING},
+        "Sprint": {"frames": 32, "down": 7, "land": 0.21, "hips": (-0.055, -0.070, -0.030, 0.010), "lean": 18.0, "arm": (62.0, 95.0), "swing": SPRINT_SWING}}
+# a running foot's pitch while down, as parts of that time: lands a little heel first, flat, then up onto the toes
+RUN_STANCE = ((0.0, -6.0), (0.16, 0.0), (0.42, 0.0), (0.64, 22.0), (0.82, 45.0), (1.0, 65.0))
+SPREAD = 0.025                                     # running, the feet go this much wider than the hips: past a tail
 FINGERS = ("index", "middle", "ring", "pinky")
 
 
-def run_hip(rig, phase):
+def run_hip(rig, gait, phase):
     """The height of the hip joint at this part of the cycle."""
-    unit = sum(leg_parts(rig)) / 0.84
-    return rig.data.bones["thigh_l"].head_local.z + unit * spline(RUN_HIPS, phase % 0.5)[0]
+    duty = gait["down"] / gait["frames"]
+    land, support, leave, fly = gait["hips"]
+    keys = ((0.0, land), (duty / 2, support), (duty, leave), ((duty + 0.5) / 2, fly), (0.5, land))
+    return rig.data.bones["thigh_l"].head_local.z + spline(keys, phase % 0.5)[0]
 
 
-def run_path(rig, side, style):
+def run_path(rig, name):
     """[(ankle y from the hip, ankle height, pitch)] at each key of one leg's running cycle."""
-    keys, leg = style["run_frames"], sum(leg_parts(rig))
-    down = int(round(RUN_DUTY * keys))
-    sole = sole_of(rig, side)
-    toes, wide = style["toes"], style["run_reach"]
-    floor, path, _last = planted(rig, sole, down, style["run_stride"] * leg / keys, lambda k: max(spline(RUN_STANCE, k / keys)[0], toes), style["lift"])
-    first = -LAND * wide * leg / 0.84 - path[0][0]
+    gait = RUNS[name]
+    keys, down, leg = gait["frames"], gait["down"], sum(leg_parts(rig))
+    sole = (SOLE, TOE_JOINT)
+    pace = SPEEDS[name] / FPS
+    floor, path, _last = planted(rig, sole, down, pace, lambda k: spline(RUN_STANCE, k / down)[0])
+    first = -gait["land"] - path[0][0]
     path = [(first + y, height, pitch) for y, height, pitch in path]
-    ends = [leg_angles(rig, Vector((0.0, 0.0, run_hip(rig, key / keys))), Vector((0.0, path[key][0], path[key][1]))) for key in (down, 0)]
-    fold = 0.4 + 0.6 * wide
-    swing = [(0.0, *ends[0], path[down][2]), *((q, a * wide, k * fold, p) for q, a, k, p in RUN_SWING), (1.0, *ends[1], path[0][2])]
+    ends = [leg_angles(rig, Vector((0.0, 0.0, run_hip(rig, gait, key / keys))), Vector((0.0, path[key][0], path[key][1]))) for key in (down, 0)]
+    swing = [(0.0, *ends[0], path[down][2]), *gait["swing"], (1.0, *ends[1], path[0][2])]
     for key in range(down + 1, keys):
         thigh, knee, pitch = spline(swing, (key - down) / (keys - down))
-        pitch = max(pitch, toes)
-        y, z = leg_end(rig, Vector((0.0, 0.0, run_hip(rig, key / keys))), thigh, knee)
+        y, z = leg_end(rig, Vector((0.0, 0.0, run_hip(rig, gait, key / keys))), thigh, knee)
         clear = floor - min(p.z for p in posed_sole(sole, pitch)) + 0.012 * leg
         path.append((y, max(z, clear), pitch))
     return path[:keys]
 
 
-def running(rig, t):
+def run(rig, t, name):
     """A run in place: land under the hips, sink onto a bent knee, push off the toes and fly, the other thigh lifted and the heel coming up behind; the
-    trunk leaning a little, the arms bent and swinging against the legs, the hands loosely closed."""
-    style = gait_of(rig)
-    keys = style["run_frames"]
-    lead = math.cos(2 * math.pi * (t - 0.875))                      # +1 as the left thigh is furthest forward
+    trunk leaning, the arms bent and swinging against the legs, the hands loosely closed."""
+    gait = RUNS[name]
+    keys, lean = gait["frames"], gait["lean"]
+    reach_, elbow = gait["arm"]
+    path = run_path(rig, name)
+    peak = 1.0 - 0.3 * (1.0 - gait["down"] / keys)                  # the part of the cycle at which the left thigh is furthest forward
+    lead = math.cos(2 * math.pi * (t - peak))                       # +1 then
     turn(rig, "pelvis", z=-4 * lead)
-    turn(rig, "spine_01", x=3.0, z=4.0 * lead)
-    turn(rig, "spine_02", x=2.0, z=3.0 * lead)
-    turn(rig, "spine_03", x=1.5, z=2.5 * lead)
-    turn(rig, "Head", x=-5.0, z=-5.5 * lead)
-    turn(rig, "pelvis", shift=(0, 0, run_hip(rig, t) - rig.pose.bones["thigh_l"].head.z))
+    turn(rig, "spine_01", x=0.45 * lean, z=4.0 * lead)
+    turn(rig, "spine_02", x=0.32 * lean, z=3.0 * lead)
+    turn(rig, "spine_03", x=0.23 * lean, z=2.5 * lead)
+    turn(rig, "Head", x=-0.8 * lean, z=-5.5 * lead)
+    turn(rig, "pelvis", shift=(0, 0, run_hip(rig, gait, t) - rig.pose.bones["thigh_l"].head.z))
     for side, sgn, offset in (("l", 1, 0.0), ("r", -1, 0.5)):
-        y, height, pitch = run_path(rig, side, style)[int(round(((t + offset) % 1.0) * keys)) % keys]
+        y, height, pitch = path[int(round(((t + offset) % 1.0) * keys)) % keys]
         ankle = rest_ankle(rig, side)
-        ankle.x += sgn * style["run_spread"]
+        ankle.x += sgn * SPREAD
         ankle.y, ankle.z = rig.data.bones[f"thigh_{side}"].head_local.y + y, height
         plant_foot(rig, side, ankle, pitch)
         if pitch > 0:
@@ -441,7 +413,11 @@ def running(rig, t):
                 turn(rig, f"{finger}_0{joint}_{side}", y=sgn * 40)
         turn(rig, f"clavicle_{side}", y=sgn * 2)
         back = sgn * lead                                           # an arm goes back as its own leg goes forward
-        arm(rig, side, sgn, 74, swing=8 + 34 * back, bend=-88 - 6 * max(0.0, -back))
+        arm(rig, side, sgn, 74, swing=8 + reach_ * back, bend=-elbow - 6 * max(0.0, -back))
+
+
+walking = functools.partial(stroll, name="Walk")
+running = functools.partial(run, name="Run")
 
 
 def glance(t, keys):
@@ -483,8 +459,10 @@ def looking(rig, t):
     ground(rig)
 
 
-CLIPS = {"Look": (looking, 144), "Idle": (standing, 96), "Sit": (seated, 96), "Walk": (walking, 24), "Run": (running, 32),
-         "Carry": (carrying, 96), "CarryOne": (carrying_one, 96)}   # the pose, and the frames in the loop
+CLIPS = {"Look": (looking, 360), "Idle": (standing, 240), "Sit": (seated, 240),
+         **{name: (functools.partial(stroll, name=name), gait["frames"]) for name, gait in WALKS.items()},
+         **{name: (functools.partial(run, name=name), gait["frames"]) for name, gait in RUNS.items()},
+         "Carry": (carrying, 240), "CarryOne": (carrying_one, 240)}   # the pose, and the frames in the loop
 
 
 def straighten(action):
@@ -521,7 +499,7 @@ def make_clip(name, pose, loop_frames=LOOP_FRAMES, keep=False):
     REST_LOW = lowest_foot(rig)
     quadruped_rig.fresh_action(rig, name)
     sc = bpy.context.scene
-    sc.render.fps = fps_of(name)
+    sc.render.fps = FPS
     sc.frame_start, sc.frame_end = 1, loop_frames + 1
     for frame in range(1, loop_frames + 2):
         reset(rig)
