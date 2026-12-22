@@ -610,6 +610,10 @@ Terrain pieces, ground cover and the water's edge (`docs/assets/briefs/nature-te
 
 Weak: the cliff corner reads as a pillar from its front quarter and the crescent dune as a flat pale patch. Not checked: nothing was tried in a game engine; the paint templates were not looked at one by one; FBX files were not exported.
 
+## Playable alien: Insectoid_01
+
+Scuttle, Sprint, Crouch, CrouchWalk and the hand points `HandSlot_L` / `HandSlot_R` (`docs/assets/briefs/aliens.md`, "Playable aliens"); the earlier clips and bones are as they were. The hand points are where the game measured them (Fore bone +-0.06, 0.662, 0.071): on top of the wrist, at the root of the hooked claw, not inside the hook. After the final review the knees turn out in Sprint and CrouchWalk and the small arms are held forward, so no limb sinks more than 0.9 cm into the thorax, head or abdomen (`tests/test_alien_playable_clear.py`, measured by `tests/aliendepth.py`). **Looked at:** eight frames of the four new clips from the side and three-quarter. **Not done:** tried in an engine; Attack, Hit and Death; the other aliens.
+
 ## Alien races (2026-12-21, branch `fresh/aliens`)
 
 Twenty-one `GA_` models, three each of seven races of our own design (`docs/assets/briefs/aliens.md`), rigged with Idle and Walk/Run or Hover/Dash (the Insectoid keeps its first bones and also Carry). `GA_EnergyBeing_01` and `GA_Insectoid_01` keep their ids and are drawn anew; `insectoid.py` is gone, and the site goes to 1,050 models, `aliens.py` builds them all, `tools/build_site_assets.py` group `aliens`. Five palette swatches appended (`glow_white`, `glow_violet`, `clear_cyan`, `clear_white`, `clear_violet`). The viewer now frames a hovering rigged model at its height and repaints the glow with the paint. They take the site to 748 models.
