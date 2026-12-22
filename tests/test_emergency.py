@@ -9,7 +9,7 @@ MODELS = ROOT / "site" / "models"
 BOTH, BAR = ("L", "R"), ("L", "R", "C")
 LAMPS = {"GV_Police_MIB_Sedan_01": BOTH, "GV_Police_MIB_SUV_01": BOTH, "GV_Police_FBI_SUV_01": BOTH, "GV_Police_Deputy_01": BAR,
          "GV_Police_StatePolice_01": BAR, "GV_Police_Sheriff_01": BAR, "GV_Ambulance_White_01": BOTH, "GV_Van_Fbi_01": BAR,
-         "GL_WorkLamp_01": ("C",)}
+         "RS_TowTruck_01": BAR, "GL_WorkLamp_01": ("C",)}
 SMOKED = ("GV_Police_MIB_Sedan_01", "GV_Police_MIB_SUV_01", "GV_Police_FBI_SUV_01")
 
 
@@ -45,7 +45,7 @@ class Lamps(unittest.TestCase):
         for aid in LAMPS:
             names = {m["name"] for m in gltf(aid)["materials"]}
             self.assertEqual("GlobalPaletteSmoke" in names, aid in SMOKED, aid)
-        for path in MODELS.glob("GV_*.glb"):
+        for path in MODELS.glob("*V_*.glb"):
             if path.stem not in SMOKED:
                 self.assertNotIn("GlobalPaletteSmoke", {m["name"] for m in gltf(path.stem)["materials"]}, path.stem)
 

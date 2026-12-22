@@ -395,7 +395,7 @@ class Police(Sedan):
         for x in (-0.48, 0.48):
             span(p, DARK, x - 0.05, x + 0.05, 0.14, 0.34, top - 0.002, top + 0.03)
         span(p, BLK, -0.68, 0.68, 0.12, 0.36, top + 0.028, top + 0.055)
-        for s, side, col, glow in ((-1, "R", RED, "red"), (1, "L", "tile_blue", "blue")):
+        for s, side, col, glow in ((-1, "R", RED, "red"), (1, "L", "book_blue", "blue")):
             with lamp.node(p, side, (s * 0.41, 0.24, top + 0.055)):
                 span(p, col, s * 0.16, s * 0.66, 0.14, 0.34, top + 0.055, top + 0.14)
             lamp.marker(p, "Bar", side, (s * 0.41, 0.24, top + 0.17), glow, 1.0, 0.05)

@@ -118758,6 +118758,60 @@
      "short": "Front right",
      "group": "Doors"
     },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.375,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.375,
+      2.508,
+      1.23
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
     "ToolDoor_1": {
      "kind": "hinge",
      "axis": [
@@ -118870,6 +118924,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/RS_TowTruck_01.interactions.json",
+   "lights": 3,
    "paintable": [
     {
      "part": "Cab and body",
@@ -162919,6 +162974,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Van_Fbi_01.interactions.json",
+   "lights": 3,
    "paintable": [
     {
      "part": "Body",
@@ -162945,8 +163001,7 @@
      "swatch": 2,
      "hex": "#A9B4BC"
     }
-   ],
-   "lights": 3
+   ]
   },
   {
    "id": "GV_ShipBunk_01",

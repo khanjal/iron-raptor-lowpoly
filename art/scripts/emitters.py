@@ -6,7 +6,7 @@ here makes a sound or lights anything in Blender: the markers say WHERE and the 
 interaction point that toggles what it `controls`.
 
 Marker kinds
-  light   colour (a name: warm, cool, red, green, blue, pink, flame), range (m), intensity, shape (point/spot), flicker, when; a spot
+  light   colour (a name: warm, cool, red, amber, green, blue, pink, flame), range (m), intensity, shape (point/spot), flicker, when; a spot
           may give aim (a direction in model space, default straight down) and angle (its half angle, radians)
   sound   event (the clip's name), loop, loudness (0..1: how far it carries; humans within it investigate), when
   switch  controls (names of the lights and sounds it toggles, or "power" / "room_lights" for the building), action (toggle/press/pull),

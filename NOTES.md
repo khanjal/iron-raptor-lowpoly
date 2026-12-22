@@ -702,5 +702,5 @@ marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game 
 - Smoked windows are palette slot `clear_smoke` on their own material, `GlobalPaletteSmoke`.
 - A marker may be a spot with `aim` (model space) and `angle` (half angle, radians): the hidden lamps use it so that nothing
   behind a lamp is lit. The game has to honour it.
-- Not done: the tow truck's beacon (the truck is on `main`, not yet in this branch).
-- The site goes to 1,435 models.
+- The tow truck's amber bar is split the same way. The site lights a lamp's lens in the color of its marker.
+- The site goes to 1,611 models.

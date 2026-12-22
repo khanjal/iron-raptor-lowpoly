@@ -61464,6 +61464,39 @@
      "limit": 72.0,
      "rest": 0.0
     },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.375,
+      -1.23,
+      2.508
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.23,
+      2.508
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.375,
+      -1.23,
+      2.508
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
     "ToolDoor_1": {
      "kind": "hinge",
      "axis": "y",
@@ -61611,6 +61644,53 @@
       0.75
      ],
      "part": null
+    }
+   },
+   "emitters": {
+    "Light_Bar_R": {
+     "kind": "light",
+     "position": [
+      -0.375,
+      -1.23,
+      2.62
+     ],
+     "colour": "amber",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_R"
+    },
+    "Light_Bar_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -1.23,
+      2.62
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_C"
+    },
+    "Light_Bar_L": {
+     "kind": "light",
+     "position": [
+      0.375,
+      -1.23,
+      2.62
+     ],
+     "colour": "amber",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_L"
     }
    }
   },

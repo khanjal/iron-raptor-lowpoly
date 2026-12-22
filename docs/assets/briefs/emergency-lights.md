@@ -20,7 +20,7 @@ light bar is 1.1 to 1.4 m wide with red on the driver's side and blue on the oth
 | GV_Police_Sheriff_01 | as it is | Light_L, Light_R, Light_C | its roof bar, split |
 | GV_Ambulance_White_01 | as it is | Light_L, Light_R | its roof lamps, split |
 | GV_Van_Fbi_01 | as it is | Light_L, Light_R, Light_C | its roof bar, split |
-| Tow truck | as it is | Light_L, Light_R | roof beacon, split |
+| RS_TowTruck_01 | as it is | Light_L, Light_R, Light_C | its roof bar, split: amber, amber, a white middle |
 | Work lamp on a stand | new, about 1.0 m | one lamp head | tripod or post with a foot |
 
 MIB vehicles: black paint (`rubber_b`), smoked glass (`clear_smoke`, 78 % opaque), a thin dark chrome line, pale headlamps, black wheels and bumpers, no writing, no badge, no roof bar.

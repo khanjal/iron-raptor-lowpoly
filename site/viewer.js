@@ -14,14 +14,14 @@ const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUG
 const GLASS_SHINE = 0.6; // how far the brightest reflection takes a pane towards white, seen square on (more at a slant, never all the way)
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
 const loader = new GLTFLoader();
-const LAMP_SHINE = 4; // how far a lit lamp's own colour is brightened
+const LAMP_SHINE = 5; // how far a lit lamp's own colour is brightened
 const FADE = 0.8; // how far the swatches that are not highlighted go towards the neutral
 const NEUTRAL = { light: '#c4c8cb', dark: '#454d55' }; // one that suits the stage in each scheme
 
 // The swatch a UV points at: column u, row v from the top, as tools/paints.py counts them.
 const swatchAt = (u, v) => Math.floor(u * GRID) + GRID * Math.floor(v * GRID);
 // emitter colour names (art/scripts/emitters.py) -> light colours
-const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, blue: 0x3b7cff, pink: 0xff6fb5 };
+const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, blue: 0x3b7cff, amber: 0xff9416, pink: 0xff6fb5 };
 
 // The nodes of a model's option groups (manifest `options`: separate meshes shown one at a time, the buck's antler sets): group -> (choice -> node).
 // Each group starts on its default choice, the others hidden; the stress page shows models this way too.
@@ -411,6 +411,7 @@ export class Viewer {
     for (const e of Object.values(doc.emitters || {})) {
       if (e.kind !== 'light' || e.working === false || e.when === 'trigger') continue;
       const colour = LIGHT_COLOURS[e.colour] || LIGHT_COLOURS.warm;
+      if (e.part) this.tints[e.part] = colour;
       const spot = e.shape === 'spot';
       const base = 3.2 * size * size * (e.intensity || 1);
       const light = spot ? new THREE.SpotLight(colour, base * 2, e.range, e.angle || 0.9, 0.55, 2) : new THREE.PointLight(colour, base, e.range, 2);
@@ -442,14 +443,14 @@ export class Viewer {
       l.light.visible = this.lightsOn && (l.when !== 'door_open' || open);
       l.light.intensity = l.base * this._lampShare();
     }
-    // a lit lamp shines in its own palette colours; unlit it has the glow map every other part has
+    // a lit lamp shines in its own palette colours, kept to the colour of its light (brightened, a pale lens would turn white); unlit it has the glow map every other part has
     for (const m of this.lamps || []) {
       m.userData.unlit ||= { strength: m.emissiveIntensity, colour: m.emissive.clone() };
       const { strength, colour } = m.userData.unlit;
       if (m.emissiveMap !== m.map) m.userData.dark = m.emissiveMap; // as loaded or as last repainted
       m.emissiveMap = this.lightsOn ? m.map : m.userData.dark;
       m.emissiveIntensity = this.lightsOn ? LAMP_SHINE : strength;
-      m.emissive = this.lightsOn ? new THREE.Color(0xffffff) : colour.clone();
+      m.emissive = this.lightsOn ? new THREE.Color(this.tints[m.userData.lamp] ?? 0xffffff) : colour.clone();
       m.needsUpdate = true;
     }
   }
@@ -492,11 +493,17 @@ export class Viewer {
   _parts(root, asset) {
     const defs = asset.parts || {};
     this.lamps = []; // the materials of the lamp nodes: nothing to open, lit by the Lights switch
+    this.tints = {}; // lamp node -> the colour of its light, filled from the interactions file
     for (const [role, d] of Object.entries(defs)) {
       const node = root.getObjectByName(role);
       if (!node) continue;
       if (d.kind === 'lamp') {
-        node.traverse((o) => { if (o.isMesh) this.lamps.push(o.material = copyMaterial(o.material)); });
+        node.traverse((o) => {
+          if (!o.isMesh) return;
+          o.material = copyMaterial(o.material);
+          o.material.userData.lamp = role;
+          this.lamps.push(o.material);
+        });
         continue;
       }
       const axis = new THREE.Vector3(...d.axis).normalize();
