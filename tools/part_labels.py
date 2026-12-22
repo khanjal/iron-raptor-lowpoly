@@ -1,9 +1,12 @@
 """What a moving part is called on the page: {label, short, group} for every role in a model's `parts` (standard library only).
 
 A role is the GLB node's name ("Door_FL", "Drawer2", "ShipLeg_1"). Its side words are kept as the role has them (a car's left is the driver's), and
-numbered drawers are named by where their pivots are, the top one first.
+numbered drawers are named by where their pivots are, the top one first. A walk-through building (one with an elevator car, kind "lift") has its own
+rules, in building_labels.py.
 """
 import re
+
+from building_labels import building_labels
 
 # side codes at the end of a role -> words in front of the noun
 SIDES = {"L": "left", "Left": "left", "R": "right", "Right": "right", "Front": "front", "Rear": "rear", "Back": "back",
@@ -81,6 +84,8 @@ def _drawers(parts):
 
 def part_labels(parts):
     """{role: {label, short, group}} for the `parts` of one manifest entry."""
+    if any(p.get("kind") == "lift" for p in parts.values()):
+        return building_labels(parts)
     drawers = _drawers(parts)
     return {role: drawers.get(role) or _entry(_role_label(role)) for role in parts}
 
