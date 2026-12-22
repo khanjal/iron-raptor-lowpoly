@@ -5,14 +5,15 @@ slides without crossing anything, shuts without daylight and opens wide enough; 
 node holds its own doors. The classes here run on the school wing; test_big_hospital.py, test_big_university.py and test_big_tower*.py run them
 again on the others.
 """
-import copy
 import functools
 import json
+import math
+import types
 import unittest
 
 from tests import walk
 from tests.glbrig import accessor, hit, read
-from tests.test_outdoor_doors import MODELS, box, crossing_steps, daylight, load, posed
+from tests.test_outdoor_doors import MODELS, STEPS, box, cells, daylight, load, meet, pierces, posed, prepared
 
 # names used over and over in the plan and the style
 K_NODES, K_PIVOT, K_POSITION, K_STOREYS = "nodes", "pivot", "position", "storeys"
@@ -68,26 +69,43 @@ class Building:
         self.parts, self.body, self.spec = load(model)
         self.slots = slots_of(model)
         self.shut = {role: posed(tris, self.spec[role], 0.0) for role, tris in self.parts.items()}
+        self.wide = {role: posed(tris, self.spec[role], 1.0) for role, tris in self.parts.items()}
+        self.cache = {}                  # what is made from this building once; a copy with other parts in it starts its own
         self._tiles = {}
         for owner, tris in ((None, self.body), *self.shut.items()):
             for tri in tris:
-                low, high = box(tri)
+                low, high = tri_box(tri)
                 for tile in self._over(low, high):
                     self._tiles.setdefault(tile, []).append((owner, tri, low, high))
 
     def triangles(self, is_open):
         """Everything, with the doors for which is_open(role) says so posed open; a lift car stays at the first floor."""
         out = list(self.body)
-        for role, tris in self.parts.items():
-            out += posed(tris, self.spec[role], 1.0) if self.spec[role]["kind"] != "lift" and is_open(role) else self.shut[role]
+        for role in self.parts:
+            out += self.wide[role] if self.spec[role]["kind"] != "lift" and is_open(role) else self.shut[role]
         return out
+
+    def still(self):
+        """The body's grid, ready: each plus() on it is quick."""
+        if "still" not in self.cache:
+            self.cache["still"] = walk.Grid(self.body).plus([]).index()
+        return self.cache["still"]
+
+    def grid(self, is_open):
+        """The body's grid with the parts added, the doors for which is_open(role) says so open. The same doors are made once."""
+        key = tuple(role for role in self.parts if self.spec[role]["kind"] != "lift" and is_open(role))
+        if key not in self.cache:
+            self.cache[key] = self.still().plus(self.triangles(is_open)[len(self.body):])
+        return self.cache[key]
 
     def near(self, low, high, without=()):
         """The body and the shut parts (but those of `without`) whose boxes reach into the box low..high."""
         found = {}
+        x0, y0, z0 = low
+        x1, y1, z1 = high
         for tile in self._over(low, high):
             for owner, tri, a, b in self._tiles.get(tile, ()):
-                if owner not in without and all(a[k] < high[k] and b[k] > low[k] for k in range(3)):
+                if a[0] < x1 and b[0] > x0 and a[1] < y1 and b[1] > y0 and a[2] < z1 and b[2] > z0 and owner not in without:
                     found[id(tri)] = tri
         return list(found.values())
 
@@ -114,11 +132,6 @@ class Walk(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.buildings = [loaded(model) for model in cls.IDS]
-        cls.still = {b.model: walk.Grid(b.body).plus([]) for b in cls.buildings}      # ready: each plus is quick
-
-    def grid(self, building, is_open):
-        """The body's grid, made once, with the parts added as posed."""
-        return self.still[building.model].plus(building.triangles(is_open)[len(building.body):])
 
     def outside(self, building, grid):
         """A place in front of the main doors, on the ground."""
@@ -128,22 +141,21 @@ class Walk(unittest.TestCase):
 
     def test_every_room_is_reached_with_the_doors_open(self):
         for building in self.buildings:
-            grid = self.grid(building, lambda role: True)
+            grid = building.grid(lambda role: True)
             found = grid.flood(self.outside(building, grid))
             missed = [name for name, at in building.rooms().items() if not grid.reaches(found, at, level=walk.ON_FLOOR)]
             self.assertEqual([], missed, building.model)
 
     def test_no_room_is_reached_with_the_doors_shut(self):
         for building in self.buildings:
-            grid = self.grid(building, lambda role: False)
+            grid = building.grid(lambda role: False)
             found = grid.flood(self.outside(building, grid))
             reached = [name for name, at in building.rooms().items() if grid.reaches(found, at)]
             self.assertEqual([], reached, building.model)
 
     def test_each_exit_leads_outside_on_its_own(self):
         for building in self.buildings:
-            body = self.still[building.model]
-            self.assertEqual([], dead_exits(building, body), building.model)
+            self.assertEqual([], dead_exits(building, building.still()), building.model)
 
 
 def outer_doorways(building):
@@ -158,14 +170,14 @@ def dead_exits(building, still):
     outer = outer_doorways(building)
     inner = still.plus([
         t for role in building.parts if stem(role) not in outer
-        for t in (posed(building.parts[role], building.spec[role], 1.0) if building.spec[role]["kind"] != "lift" else building.shut[role])])
+        for t in (building.wide[role] if building.spec[role]["kind"] != "lift" else building.shut[role])]).index()
     start = next(building.slots[name]["position"] for name in CORRIDORS if name in building.slots)
     leaves = [role for role in building.parts if stem(role) in outer]
 
     def gets_out(open_one):
-        grid = inner.plus([t for role in leaves
-                           for t in (posed(building.parts[role], building.spec[role], 1.0) if stem(role) == open_one else building.shut[role])])
-        return grid.reaches(grid.flood(start), (0.0, grid.y0 + 0.5, 0.0))
+        grid = inner.plus([t for role in leaves for t in (building.wide[role] if stem(role) == open_one else building.shut[role])])
+        street = (0.0, grid.y0 + 0.5, 0.0)
+        return grid.reaches(grid.flood(start, until=street), street)
 
     if gets_out(None):
         return ["shut in"]
@@ -181,6 +193,13 @@ def box_tris(x, y, z):
 
 
 class TheTestsSeeFaults(unittest.TestCase):
+    def test_a_wall_on_round_numbers_is_not_walked_through(self):
+        floor = box_tris((0.0, 4.0), (0.0, 3.0), (-0.1, 0.0))
+        for thick in (0.1, 0.2, 0.3):
+            for at in (1.9, 1.95, 2.0, 2.03):
+                grid = walk.Grid(floor + box_tris((at, at + thick), (-2.0, 5.0), (0.0, 2.6))).plus([])
+                self.assertFalse(grid.stands(grid.column(at + thick / 2, 1.5), 0.0), (thick, at))
+
     def test_a_room_without_its_floor_is_not_reached(self):
         walls = box_tris((-3.0, -2.9), (-3.0, 3.0), (0.0, 2.5))
         room = (0.0, 0.0, 0.15)
@@ -190,11 +209,48 @@ class TheTestsSeeFaults(unittest.TestCase):
             self.assertEqual(expected, grid.reaches(found, room, level=walk.ON_FLOOR))
 
     def test_a_blocked_exit_is_found(self):
-        building = copy.copy(loaded(SCHOOL[0]))
+        building = loaded(SCHOOL[0])
         x, y, z = building.spec["ExitEast_L"][K_PIVOT]
-        building.body = building.body + box_tris((x + 0.3, x + 0.4), (y - 2.0, y + 2.0), (0.0, 2.6))
-        building.body += box_tris((x, x + 0.4), (y - 2.0, y - 1.9), (0.0, 2.6)) + box_tris((x, x + 0.4), (y + 1.9, y + 2.0), (0.0, 2.6))
-        self.assertEqual(["ExitEast"], dead_exits(building, walk.Grid(building.body)))
+        fence = box_tris((x + 0.3, x + 0.4), (y - 2.0, y + 2.0), (0.0, 2.6))
+        fence += box_tris((x, x + 0.4), (y - 2.0, y - 1.9), (0.0, 2.6)) + box_tris((x, x + 0.4), (y + 1.9, y + 2.0), (0.0, 2.6))
+        self.assertEqual(["ExitEast"], dead_exits(building, building.still().plus(fence)))
+
+    def test_a_door_kept_shut_keeps_its_room_out_of_reach(self):
+        # the faces lie within cells, not on their edges, where the grid does not see an upright face
+        walls = box_tris((-2.0, -1.85), (-2.0, -0.55), (0.0, 2.5)) + box_tris((-2.0, -1.85), (0.55, 2.0), (0.0, 2.5))
+        walls += box_tris((1.85, 2.0), (-2.0, 2.0), (0.0, 2.5)) + box_tris((-2.0, 2.0), (1.85, 2.0), (0.0, 2.5))
+        walls += box_tris((-2.0, 2.0), (-2.0, -1.85), (0.0, 2.5))
+        still = walk.Grid(walls).plus([]).index()
+        for grid, expected in ((still, True), (still.plus(box_tris((-1.95, -1.85), (-0.55, 0.55), (0.0, 2.1))), False)):
+            found = grid.flood((grid.x0 + 0.5, 0.0, 0.0))
+            self.assertEqual(expected, grid.reaches(found, (0.0, 0.0, 0.0)))
+            self.assertEqual(len(found), len(set(found)))
+
+    def test_a_missing_tread_is_found(self):
+        def tread(k):
+            a, b, z = 0.28 * k, 0.28 * (k + 1), 0.165 * (k + 1)
+            return [((0.0, a, z), (1.2, a, z), (1.2, b, z)), ((0.0, a, z), (1.2, b, z), (0.0, b, z))]
+
+        treads = [tread(k) for k in range(8)]
+        flight = types.SimpleNamespace(name="stair", z=0.0, rise=9 * 0.165, first=0.0, run=8 * 0.28)
+        for kept, sound in ((treads, True), (treads[:3] + treads[4:], False)):
+            flight.faces = flight.tris = [t for step in kept for t in step]
+            if sound:
+                Stairs().check_flights(flight)
+            else:
+                self.assertRaises(AssertionError, Stairs().check_flights, flight)
+
+    def test_a_door_that_hits_a_wall_is_found(self):
+        leaf = box_tris((0.0, 0.9), (-0.02, 0.02), (0.0, 2.0))
+        entry = {"kind": "hinge", "axis": "z", "pivot": [0.0, 0.0, 0.0], "limit": 90.0}
+        self.assertEqual([], crossing_steps(leaf, box_tris((1.2, 1.4), (-1.0, 1.0), (0.0, 2.0)), entry))
+        self.assertTrue(crossing_steps(leaf, box_tris((0.4, 0.5), (0.4, 0.5), (0.0, 2.0)), entry))
+
+    def test_a_widened_baluster_gap_is_found(self):
+        posts = [box_tris((0.1 * k, 0.1 * k + 0.02), (-0.01, 0.01), (0.0, 1.0)) for k in range(11)]
+        for kept, sound in ((posts, True), (posts[:5] + posts[6:], False)):
+            tris = [t for post in kept for t in post]
+            self.assertEqual(sound, along_x(tris, 0.0, 1.0, 0.0, AT_WAIST) <= OPENING)
 
 
 def stem(role):
@@ -221,8 +277,82 @@ def near_swing(building, role, partners=(), pad=0.3):
     low, high = swept_box(building.parts[role], building.spec[role], pad)
     out = building.near(low, high, (role, *partners))
     for other in partners:
-        out += posed(building.parts[other], building.spec[other], 1.0)
+        out += building.wide[other]
     return out
+
+
+SEEN = {}                       # what a door check found, by the door and everything round it as seen from its pivot
+ALIKE = 5                       # decimals: a hundredth of a millimetre
+
+
+def round_it(tris, origin):
+    ox, oy, oz = origin
+    return tuple(sorted(tuple((round(x - ox, ALIKE), round(y - oy, ALIKE), round(z - oz, ALIKE)) for x, y, z in t) for t in tris))
+
+
+def once(check, part, around, entry):
+    """check(part, around, entry), done once for all the doors that are the same and have the same surroundings, as on alike storeys."""
+    pivot = entry[K_PIVOT]
+    key = (check.__name__, entry["kind"], str(entry["axis"]), entry["limit"], entry.get("rest", 0.0), round_it(part, pivot), round_it(around, pivot))
+    if key not in SEEN:
+        SEEN[key] = check(part, around, entry)
+    return SEEN[key]
+
+
+PREPARED = {}                   # a triangle that stands still: (itself, what prepared() makes of it)
+
+
+def ready(tri):
+    found = PREPARED.get(id(tri))
+    if found is None:
+        found = PREPARED[id(tri)] = (tri, prepared(tri))
+    return found[1]
+
+
+def tri_box(tri):
+    """box(), written out: it is asked for millions of times."""
+    (a, b, c), (d, e, f), (g, h, i) = tri
+    return (min(a, d, g), min(b, e, h), min(c, f, i)), (max(a, d, g), max(b, e, h), max(c, f, i))
+
+
+def crossing_steps(part, body, entry):
+    """As test_outdoor_doors.crossing_steps, but each triangle of the part first picks, once, what its whole way meets."""
+    swept = [posed(part, entry, k / (STEPS - 1)) for k in range(STEPS)]
+    boxes = [[tri_box(t) for t in step] for step in swept]
+    reach = (tuple(min(b[0][k] for step in boxes for b in step) for k in range(3)),
+             tuple(max(b[1][k] for step in boxes for b in step) for k in range(3)))
+    near = [t for t in map(ready, body) if t and meet(t, reach)]
+    grid = {}
+    for n, tri in enumerate(near):
+        for cell in cells(tri, reach):
+            grid.setdefault(cell, []).append(n)
+    bad = set()
+    for i in range(len(part)):
+        way = [step[i] for step in boxes]
+        close = met_on_the_way(way, near, grid, reach)
+        if close:
+            bad.update(k for k, corners in enumerate(way) if k not in bad and pierced(swept[k][i], corners, close))
+    return sorted(bad)
+
+
+def met_on_the_way(way, near, grid, reach):
+    """What of `near` the box round all the boxes of `way` meets."""
+    whole = (tuple(map(min, *[b[0] for b in way])), tuple(map(max, *[b[1] for b in way])))
+    found = set()
+    for cell in cells(whole, reach):
+        found.update(grid.get(cell, ()))
+    return [near[n] for n in found if meet(whole, near[n])]
+
+
+def pierced(tri, corners, close):
+    """Whether a triangle of the part, with its box, and one of `close` go through each other."""
+    met = [other for other in close if meet(corners, other)]
+    mine = prepared(tri) if met else None
+    return bool(mine) and any(pierces(mine, other) or pierces(other, mine) for other in met)
+
+
+def shut_daylight(part, around, _entry):
+    return daylight(part, around)
 
 
 def clip_band(tri, axis, low, high):
@@ -261,7 +391,7 @@ def opened_with(building, roles):
 
 def opened(building, roles):
     """The triangles of these parts, all open."""
-    return [t for role in sorted(roles) for t in posed(building.parts[role], building.spec[role], 1.0)]
+    return [t for role in sorted(roles) for t in building.wide[role]]
 
 
 def clear_width(building, roles):
@@ -296,7 +426,7 @@ class Doors(unittest.TestCase):
         partners = [other for other in building.parts if other != role and stem(other) == stem(role)]
         for state in ([], partners) if partners else ([],):
             close = near_swing(building, role, state)
-            self.assertEqual([], crossing_steps(building.parts[role], close, building.spec[role]), f"{building.model} {role}")
+            self.assertEqual([], once(crossing_steps, building.parts[role], close, building.spec[role]), f"{building.model} {role}")
 
     def test_the_lift_cars_and_their_doors_cross_nothing(self):
         for building in self.buildings:
@@ -305,7 +435,7 @@ class Doors(unittest.TestCase):
                 self.check_car(building, car)
             for role in (r for r in building.parts if r.startswith(CAR_DOOR)):
                 tris, own = building.parts[role], building.spec[role]
-                self.assertEqual([], crossing_steps(tris, near_swing(building, role), own), f"{building.model} {role}")
+                self.assertEqual([], once(crossing_steps, tris, near_swing(building, role), own), f"{building.model} {role}")
 
     def check_car(self, building, car):
         riding = [car, *[r for r in building.parts if stem(r) == CAR_DOOR + car[len(CAR):]]]
@@ -330,7 +460,7 @@ class Doors(unittest.TestCase):
                 if building.spec[role]["kind"] == "lift":
                     continue
                 close = near_swing(building, role)
-                self.assertLess(daylight(building.shut[role], close), SHUT, f"{building.model} {role}")
+                self.assertLess(once(shut_daylight, building.shut[role], close, building.spec[role]), SHUT, f"{building.model} {role}")
 
     def test_an_open_door_leaves_room_to_pass(self):
         for building in self.buildings:
@@ -372,13 +502,18 @@ class Flight:
 
 
 def stairs_of(building):
-    return [Flight(building, name, slot) for name, slot in building.slots.items() if name.startswith("Room_Stair")]
+    if "stairs" not in building.cache:
+        building.cache["stairs"] = [Flight(building, name, slot) for name, slot in building.slots.items() if name.startswith("Room_Stair")]
+    return building.cache["stairs"]
 
 
 def ceiling_over(tris, x, y, z):
     """The height of the first thing above (x, y, z)."""
     best = float("inf")
     for tri in tris:
+        a, b, c = tri
+        if x < min(a[0], b[0], c[0]) - 1e-6 or x > max(a[0], b[0], c[0]) + 1e-6 or y < min(a[1], b[1], c[1]) - 1e-6 or y > max(a[1], b[1], c[1]) + 1e-6:
+            continue                                            # the point is not under its box
         normal = walk._normal(tri)
         if normal and abs(normal[2]) > 0.01 and walk._inside(tri, x, y):
             offset = sum(normal[k] * tri[0][k] for k in range(3))
@@ -398,16 +533,36 @@ def crosses(tris, origin, direction):
     return any(d is not None and 0.0 <= d <= 1.0 for d in (hit(origin, direction, t) for t in tris))
 
 
+BOXED = {}                      # a list of triangles the guard rays are tried on: (itself, each triangle with its box)
+
+
+def by_ray(tris, axis, start, step, count):
+    """For rays across `axis`, the n-th at start + step * n along it: the triangles that span each one's place, the only ones it can meet."""
+    at = [[] for _ in range(count + 1)]
+    for t in tris:
+        first = max(0, math.ceil((min(p[axis] for p in t) - start - 1e-6) / step))
+        last = min(count, math.floor((max(p[axis] for p in t) - start + 1e-6) / step))
+        for n in range(first, last + 1):
+            at[n].append(t)
+    return at
+
+
 def widest_opening(tris, start, step, count, direction):
     """The longest stretch of a guard line with nothing across it: rays from `start` moved by `step`, `direction` long."""
     end = [start[k] + step[k] * count for k in range(3)]
     low = [min(start[k], end[k], start[k] + direction[k], end[k] + direction[k]) - 0.01 for k in range(3)]
     high = [max(start[k], end[k], start[k] + direction[k], end[k] + direction[k]) + 0.01 for k in range(3)]
-    near = [t for t in tris if all(min(p[k] for p in t) <= high[k] and max(p[k] for p in t) >= low[k] for k in range(3))]
+    if id(tris) not in BOXED:
+        BOXED[id(tris)] = (tris, [(t, *tri_box(t)) for t in tris])
+    (x0, y0, z0), (x1, y1, z1) = low, high
+    near = [t for t, a, b in BOXED[id(tris)][1] if a[0] <= x1 and b[0] >= x0 and a[1] <= y1 and b[1] >= y0 and a[2] <= z1 and b[2] >= z0]
+    along = next(k for k in range(3) if step[k])
+    at = by_ray(near, along, start[along], step[along], count)
+    assert direction[along] == 0.0
     worst = run = 0
     for n in range(count + 1):
         origin = [start[k] + step[k] * n for k in range(3)]
-        run = 0 if crosses(near, origin, direction) else run + 1
+        run = 0 if crosses(at[n], origin, direction) else run + 1
         worst = max(worst, run)
     return worst * EVERY
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from tests import test_big_buildings as big
 from tests.glbrig import read
-from tests.test_big_tower import CX, CY, GROUND, NAME, RISE, STOREYS, floor_z, subset
+from tests.test_big_tower import CX, CY, GROUND, NAME, RISE, STOREYS, floor_z, storeys_of
 from tests.test_outdoor_doors import MODELS
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art" / "scripts"))
@@ -24,8 +24,7 @@ class Stairs(big.Stairs):
             self.check_flights(flight)
 
     def flights(self):
-        building = big.loaded(NAME)
-        return big.stairs_of(subset(building, (0, 1, 2, 3))) + big.stairs_of(subset(building, (22, 23, STOREYS)))
+        return big.stairs_of(storeys_of((0, 1, 2, 3))) + big.stairs_of(storeys_of((22, 23, STOREYS)))
 
 
 class Guards(big.Guards):

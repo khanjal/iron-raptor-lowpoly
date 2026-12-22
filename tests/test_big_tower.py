@@ -1,6 +1,7 @@
-"""Walking the glass tower (GB_Skyscraper_01). Storeys 1 to 4, the restaurant, the plant storey and the roof are walked in full; both stairs are
-walked over their whole height; that the storeys between are copies is checked in test_big_tower_plan.py. Standard library only."""
+"""Walking the glass tower (GB_Skyscraper_01). Storeys 1 to 4, the restaurant, the plant storey and the roof are walked in full; both stairs over their
+whole height in test_big_tower_stairs.py; that the storeys between are copies is checked in test_big_tower_plan.py. Standard library only."""
 import copy
+import functools
 import unittest
 
 from tests import test_big_buildings as big
@@ -35,6 +36,7 @@ def subset(building, storeys):
     out.spec = {r: e for r, e in building.spec.items() if r in keep}
     out.shut = {r: t for r, t in building.shut.items() if r in keep}
     out.slots = {n: s for n, s in building.slots.items() if storey_of(s["position"][2]) in storeys}
+    out.cache = {}
     out._tiles = {}
     for owner, tris in ((None, out.body), *out.shut.items()):
         for tri in tris:
@@ -44,6 +46,12 @@ def subset(building, storeys):
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def storeys_of(storeys):
+    """subset() of the tower, made once for all the tests."""
+    return subset(big.loaded(NAME), storeys)
+
+
 def revolving(role):
     return role.startswith("Revolving")
 
@@ -51,11 +59,10 @@ def revolving(role):
 class LowerStoreys(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.building = subset(big.loaded(NAME), LOW)
-        cls.still = still = walk.Grid(cls.building.body).plus([])
-        body = len(cls.building.body)
-        cls.open = still.plus(cls.building.triangles(lambda role: not revolving(role))[body:])
-        cls.shut = still.plus(cls.building.triangles(lambda role: False)[body:])
+        cls.building = storeys_of(LOW)
+        cls.still = cls.building.still()
+        cls.open = cls.building.grid(lambda role: not revolving(role))
+        cls.shut = cls.building.grid(lambda role: False)
 
     def outside(self, grid):
         return 0.0, grid.y0 + 0.5, 0.0
@@ -76,12 +83,10 @@ class LowerStoreys(unittest.TestCase):
 
 class UpperStoreys(unittest.TestCase):
     def test_the_restaurant_the_plant_and_the_roof_are_reached_and_shut_off(self):
-        building = subset(big.loaded(NAME), HIGH)
-        still = walk.Grid(building.body)
-        body = len(building.body)
+        building = storeys_of(HIGH)
         start = building.slots["Room_Passage22" if "Room_Passage22" in building.slots else "Room_ServicePassage"]["position"]
         for is_open, expected in ((True, True), (False, False)):
-            grid = still.plus(building.triangles(lambda role, o=is_open: o)[body:])
+            grid = building.grid(lambda role, o=is_open: o)
             found = grid.flood(start)
             rooms = {n: at for n, at in building.rooms().items() if storey_of(at[2]) in HIGH and storey_of(at[2]) >= 22}
             if expected:
@@ -92,22 +97,6 @@ class UpperStoreys(unittest.TestCase):
                 shut_off = [n for n in ("Room_Terrace", "Room_Roof", "Room_Kitchen", "Room_PrivateDiningA", "Room_MachineW24")
                             if n in rooms and grid.reaches(found, rooms[n])]
                 self.assertEqual([], shut_off)
-
-
-class StairsAllTheWay(unittest.TestCase):
-    HALLS = {"W": (9.0, 12.4), "E": (20.6, 24.0)}
-
-    def test_each_stair_is_walked_from_storey_1_to_24_and_the_west_one_to_the_roof(self):
-        building = big.loaded(NAME)
-        for name, (x0, x1) in self.HALLS.items():
-            low, high = (x0 - CX - 0.3, 9.0 - CY - 0.3), (x1 - CX + 0.3, 15.9 - CY + 0.3)
-            tris = [t for t in building.body if all(min(p[k] for p in t) < high[k] and max(p[k] for p in t) > low[k] for k in (0, 1))]
-            grid = walk.Grid(tris).plus([])
-            slots = [(k, building.slots[f"Room_Stair{name}_{k}"]["position"]) for k in range(1, STOREYS + 1)]
-            found = grid.flood(slots[0][1])
-            self.assertEqual([], [k for k, at in slots if not grid.reaches(found, at)], f"stair {name}")
-            over = any(abs(z - floor_z(STOREYS)) < 0.01 for _, z in found)
-            self.assertEqual(name == "W", over, f"stair {name} and the roof")
 
 
 if __name__ == "__main__":

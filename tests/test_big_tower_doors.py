@@ -3,7 +3,7 @@ only."""
 import unittest
 
 from tests import test_big_buildings as big
-from tests.test_big_tower import HIGH, LOW, NAME, subset
+from tests.test_big_tower import HIGH, LOW, NAME, storeys_of
 
 PARTS = ("LiftCarA", "LiftCarD")
 
@@ -15,7 +15,7 @@ class Doors(big.Doors):
     def setUpClass(cls):
         building = big.loaded(NAME)
         cls.whole = building
-        cls.buildings = [subset(building, LOW), subset(building, HIGH)]
+        cls.buildings = [storeys_of(LOW), storeys_of(HIGH)]
 
     def test_a_door_crosses_nothing_on_its_way(self):
         for building in self.buildings:
@@ -30,7 +30,7 @@ class Doors(big.Doors):
             self.check_car(self.whole, car)
         for role in (r for r in self.whole.parts if r.startswith(big.CAR_DOOR)):
             own = self.whole.spec[role]
-            self.assertEqual([], big.crossing_steps(self.whole.parts[role], big.near_swing(self.whole, role), own), role)
+            self.assertEqual([], big.once(big.crossing_steps, self.whole.parts[role], big.near_swing(self.whole, role), own), role)
 
     def turning(self, role):
         return role.startswith("Revolving")
@@ -40,7 +40,7 @@ class Doors(big.Doors):
             for role in building.parts:
                 if building.spec[role]["kind"] != "lift" and not self.turning(role):
                     close = big.near_swing(building, role)
-                    self.assertLess(big.daylight(building.shut[role], close), big.SHUT, role)
+                    self.assertLess(big.once(big.shut_daylight, building.shut[role], close, building.spec[role]), big.SHUT, role)
 
     def test_an_open_door_leaves_room_to_pass(self):
         for building in self.buildings:

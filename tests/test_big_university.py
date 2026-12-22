@@ -42,8 +42,7 @@ class Theatre(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.building = big.loaded(NAME)
-        cls.bare = walk.Grid(cls.building.body).plus([])      # ready: each plus is quick
-        cls.grid = cls.bare.plus(cls.building.triangles(lambda role: True)[len(cls.building.body):])
+        cls.grid = cls.building.grid(lambda role: True)
 
     def reach_from(self, start, points):
         found = self.grid.flood(start)
@@ -61,8 +60,7 @@ class Theatre(unittest.TestCase):
 
     def only(self, prefix):
         """The building walked with just the doors that start with `prefix` open."""
-        body = len(self.building.body)
-        return self.bare.plus(self.building.triangles(lambda role: role.startswith(prefix))[body:])
+        return self.building.grid(lambda role: role.startswith(prefix))
 
     def test_each_lower_exit_climbs_its_well_to_the_ground(self):
         for door, x in (("ExitTheatreWest", 13.0), ("ExitTheatreEast", 35.0)):
