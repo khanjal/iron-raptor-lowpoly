@@ -48,6 +48,15 @@ class Cases(unittest.TestCase):
             self.assertEqual(slots["Top"]["part"], "Honor", model)
             self.assertIn("Plaque", slots, model)
 
+    def test_every_niche_and_the_top_have_a_lamp_of_their_own(self):
+        for model in CASES:
+            data = entry(model)
+            nodes = {where[0] for where, _, _, _ in paints.read_vertices(MODELS / f"{model}.glb")}
+            lamps = {f"Lamp_Niche_{name}" for name in data["slots"] if name not in ("Top", "Plaque")} | {"Lamp_Top"}
+            self.assertEqual({node for node in nodes if node.startswith("Lamp_")}, lamps, model)
+            self.assertEqual(set(data["surfaces"]), lamps, model)
+            self.assertFalse(lamps & set(data["parts"]), f"{model}: a lamp is not a moving part")
+
     def test_a_carousel_niche_declared_hidden_is_behind_the_cover(self):
         for model in (m for m in CASES if "Carousel" in m):
             data = entry(model)

@@ -100,6 +100,7 @@ def _entry_parts(aid, meta, inter):
             raise ValueError(f"{aid}: part {role} is in interactions.json but not in the GLB")
         parts[role] = convert_part(p)
     chosen = {c["node"] for g in meta.get("options") or [] for c in g["choices"]}     # option meshes are shown, not moved
+    chosen |= set((inter or {}).get("surfaces") or [])                              # lamps and screens the game lights or draws on
     for role in meta["part_nodes"].keys() - chosen:
         if role not in parts:
             raise ValueError(f"{aid}: node {role} is a child mesh but interactions.json has no part for it")

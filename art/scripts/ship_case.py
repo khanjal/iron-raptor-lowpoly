@@ -3,7 +3,8 @@
 SF_TrophyCase<Style>_01..03   one, two or three rings of six niches that each turn on the case's axis, a place of honor on top
 SF_TrophyCarousel<Style>_01   three rings behind a cover that hides the back, so the game can swap what stands in a niche out of sight
 
-Every niche is a slot (Slot_<ring>_<niche>) that rides on its ring, the place of honor is Slot_Top, and Slot_Plaque marks the blank plaque.
+Every niche is a slot (Slot_<ring>_<niche>) that rides on its ring and has a lamp of its own (Lamp_Niche_<ring>_<niche>; Lamp_Top is the
+place of honor's),  the place of honor is Slot_Top, and Slot_Plaque marks the blank plaque.
 The carousel's entry in interactions.json lists the ring turns at which each niche is out of sight.
 
     runpy.run_path(r"<repo>/art/scripts/ship_case.py", run_name="__main__")
@@ -65,21 +66,6 @@ def bar(p, color, a, rin, rout, w, z0, z1):
     p.box(color, tuple(pol(a, (rin + rout) / 2, (z0 + z1) / 2)), (rout - rin, w, z1 - z0), rot=(0, 0, a))
 
 
-def horn(p, color, pts, widths):
-    """A tapered square beam through pts."""
-    rings = []
-    for i, (q, w) in enumerate(zip(pts, widths)):
-        q = Vector(q)
-        d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
-        u = d.orthogonal().normalized()
-        side = Vector((-q.y, q.x, 0))
-        if side.length > 1e-3:
-            u = (side - d * side.dot(d)).normalized()
-        v = d.cross(u)
-        rings.append([q + u * (w / 2), q + v * (w / 2), q - u * (w / 2), q - v * (w / 2)])
-    lib.loft(p, color, rings)
-
-
 def gem(p, color, c, r, rz):
     c = Vector(c)
     mid = [c + Vector((r, 0, 0)), c + Vector((0, r, 0)), c - Vector((r, 0, 0)), c - Vector((0, r, 0))]
@@ -133,7 +119,6 @@ def ring(p, style, radius, height, closed=False, signs=False):
         lib.hoop(p, glow, 0.075, 0.092, 0.030, 0.037, 10, c, (at.x, at.y))
         core_a = core * cos(pi / NICHES)
         bar(p, trim, c, core_a - 0.004, core_a + 0.042, 0.055, top - 0.05, top - 0.035)
-        gem(p, "glow_white", pol(c, core_a + 0.016, top - 0.082), 0.024, 0.036)        # the niche's lamp
         if signs:
             bar(p, "horn_cream", c, radius - 0.022, radius - 0.009, 0.14, 0.003, 0.029)
 
@@ -152,7 +137,7 @@ def base(p, style):
         lib.disc(p, shell, 0.446, 0.335, 0.362, 7, ph)
         for k in range(7):
             a = ph + k * 360 / 7
-            horn(p, trim, [pol(a, 0.42, 0.019), pol(a, 0.36, 0.09), pol(a, 0.32, 0.21), pol(a, 0.37, 0.30), pol(a, 0.425, 0.345)],
+            lib.horn(p, trim, [pol(a, 0.42, 0.019), pol(a, 0.36, 0.09), pol(a, 0.32, 0.21), pol(a, 0.37, 0.30), pol(a, 0.425, 0.345)],
                  [0.05, 0.035, 0.022, 0.035, 0.035])
         lib.disc(p, trim, 0.11, 0.36, BASE_H, 12)                       # the bearing the rings turn on
         p.box(shell, (0, -0.325, 0.135), (0.24, 0.09, 0.10))
@@ -169,11 +154,12 @@ def honor(p, style, z, radius=CASE_R, sides=24, phase=None):
         lib.disc(p, shell, radius, 0.0, 0.028, sides, phase)
         lib.hoop(p, accent, radius - 0.03, radius - 0.004, 0.028, 0.040, sides, phase)
         props_lib.lathe(p, shell, [(0.028, 0.30), (0.052, 0.19)], n=14)
-        lib.hoop(p, "glow_white", 0.165, 0.200, 0.051, 0.062, 14)
         for a in (90, 25, 155):
-            horn(p, trim, [pol(a, radius - 0.06, 0.035), pol(a, radius - 0.02, 0.14), pol(a, radius - 0.06, 0.27), pol(a, 0.29, 0.37),
+            lib.horn(p, trim, [pol(a, radius - 0.06, 0.035), pol(a, radius - 0.02, 0.14), pol(a, radius - 0.06, 0.27), pol(a, 0.29, 0.37),
                            pol(a, 0.235, 0.39)], [0.06, 0.05, 0.036, 0.022, 0.008])
             gem(p, "glow_violet", pol(a, radius - 0.043, 0.19), 0.022, 0.042)
+    with lib.surface(p, "Lamp_Top", pivot=(0, 0, z + 0.056)):
+        lib.hoop(p, "glow_white", 0.165, 0.200, z + 0.051, z + 0.062, 14)
     with p.part("Honor", pivot=(0, 0, z + 0.052), kind="spin", axis="z", limit=360):
         with placed(p, z):
             lib.disc(p, trim, 0.155, 0.052, 0.068, 14)
@@ -195,13 +181,16 @@ def neck(p, style, z, length):
         for k in range(3):
             a0 = 90 + k * 120
             pts = [pol(a0 + 70 * t, 0.29 - 0.15 * sin(pi * t), 0.012 + (length - 0.024) * t) for t in (0, 0.2, 0.4, 0.6, 0.8, 1.0)]
-            horn(p, trim, pts, [0.06, 0.038, 0.028, 0.028, 0.038, 0.06])
+            lib.horn(p, trim, pts, [0.06, 0.038, 0.028, 0.028, 0.038, 0.06])
 
 
 # ===== the cover ====================================================================================================
 
 PANELS = 5
 EDGE = (0.0, 0.08, 0.5, 0.92, 1.0)
+# where the cover's facets break across a panel, for the styles that need other breaks than EDGE
+COLUMNS = {"Grown": (0.0, 0.08, 0.22, 0.36, 0.45, 0.5, 0.55, 0.64, 0.78, 0.92, 1.0)}
+LINE = 0.016                       # the clean cover's one inlaid line, as a share of a ring's height either side of its middle
 PLATES = ("metal_dark", "rust", "office_grey", "metal_galv", "tractor_green", "rust_dark")
 
 
@@ -211,16 +200,56 @@ def _cell(style, panel, row, i, j, half):
     border = i in (0, 3) or j in (0, 3)
     if style == "Royal":
         return inside if border else (accent if half else shell)                  # a gold diamond in a violet frame
-    if style == "Clean":
-        return glow if (i == 1 and j in (1, 2)) else shell                        # one thin line of light a panel
-    if style == "Grown":
-        if border:
-            return shell
-        return (glow if j == 1 and i == 1 else inside) if half else (trim if j == 2 else shell)   # bone ribs over a leaf
     plate = PLATES[(panel * 2 + row * 3 + (j > 1)) % len(PLATES)]                  # salvage: two plates a panel, never matched
     if border and j == 0 and panel % 2 == 0:
         return "paint_yellow"
     return "black" if border and i != 0 and j == 3 else plate
+
+
+def _rib_bands(u):
+    """[(height, color of what lies below it)] up one column of the grown cover at u across a panel, as shares of a ring's height."""
+    shell, trim, glow, inside, _ = STYLES["Grown"]
+    out = abs(2 * u - 1)                                   # 0 on the spine, 1 at the panel's edge
+    spine = out < 0.12
+    bands = []
+    for k in range(2):
+        mid = 0.34 + k / 2 if spine else 0.34 + k / 2 - 0.23 * out ** 2          # a rib leaves the spine and droops
+        half = 0.13 if spine else 0.085 * (1 - 0.85 * out ** 2)                   # and tapers (the spine's joint is thickest)
+        bands += [(mid - half - 0.07, glow if spine else shell), (mid - half, shell if spine else inside), (mid + half, trim)]
+    return bands + [(1.0, glow if spine else shell)]
+
+
+def _rib_panel(p, at, facing):
+    """The grown cover: a jointed spine down the middle of a panel with tapering ribs drooping from it, the same left and right."""
+    cols = COLUMNS["Grown"]
+    for u0, u1 in zip(cols, cols[1:]):
+        middle = (u0 + u1) / 2
+        if 0.45 <= middle <= 0.55:                         # the spine's facet is straight across
+            left = right = _rib_bands(0.5)
+        else:                                              # ribs run out from the spine's edge
+            left, right = _rib_bands(u0), _rib_bands(u1)
+        low = [0.0, 0.0]
+        for (v0, color), (v1, _) in zip(left, right):
+            high = [min(max(v0, low[0]), 1.0), min(max(v1, low[1]), 1.0)]
+            pts = []
+            for u, v in ((u0, low[0]), (u1, low[1]), (u1, high[1]), (u0, high[0])):
+                point = at(u, v)
+                if not any((point - other).length < 1e-6 for other in pts):
+                    pts.append(point)
+            if len(pts) > 2:
+                p.poly(color, pts, facing=facing(middle))
+            low = high
+
+
+def _plain_panel(p, at, facing, inlaid):
+    """The clean cover: plain, with one fine line of light around it on the middle ring."""
+    shell, _, glow, _, _ = STYLES["Clean"]
+    cuts = [(0.0, 1.0, shell)]
+    if inlaid:
+        cuts = [(0.0, 0.5 - LINE, shell), (0.5 - LINE, 0.5 + LINE, glow), (0.5 + LINE, 1.0, shell)]
+    for u0, u1 in zip(EDGE, EDGE[1:]):
+        for v0, v1, color in cuts:
+            p.poly(color, [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)], facing=facing((u0 + u1) / 2))
 
 
 def _panel(p, style, panel, row, z0, z1):
@@ -230,6 +259,15 @@ def _panel(p, style, panel, row, z0, z1):
 
     def at(u, v):
         return pol(a0 + u * wide, HOOD_OUT, z0 + v * (z1 - z0))
+
+    def facing(u):
+        return tuple(pol(a0 + u * wide, 1))
+    if style == "Grown":
+        _rib_panel(p, at, facing)
+        return
+    if style == "Clean":
+        _plain_panel(p, at, facing, row == 1)
+        return
     for i in range(4):
         for j in range(4):
             u0, u1, v0, v1 = EDGE[i], EDGE[i + 1], EDGE[j], EDGE[j + 1]
@@ -237,29 +275,31 @@ def _panel(p, style, panel, row, z0, z1):
             # split so the half nearer the panel's middle is one triangle: the four of them make a diamond
             inner = {(1, 1): 2, (2, 1): 3, (2, 2): 0, (1, 2): 1}.get((i, j))
             if inner is None:
-                p.poly(_cell(style, panel, row, i, j, 0), corners, facing=tuple(pol(a0 + (u0 + u1) / 2 * wide, 1)))
+                p.poly(_cell(style, panel, row, i, j, 0), corners, facing=facing((u0 + u1) / 2))
                 continue
             order = [corners[(inner + k) % 4] for k in range(4)]
             for half, tri in ((1, order[:2] + [order[3]]), (0, order[1:])):
-                p.poly(_cell(style, panel, row, i, j, half), tri, facing=tuple(pol(a0 + (u0 + u1) / 2 * wide, 1)))
+                p.poly(_cell(style, panel, row, i, j, half), tri, facing=facing((u0 + u1) / 2))
 
 
 def cover(p, style, rings):
     """The static back of the carousel, from the base to the place of honor."""
     shell, trim, _, _, _ = STYLES[style]
     top = rings * CAR_PITCH + 0.002
-    angs = [90 - HOOD_HALF + 2 * HOOD_HALF * u / PANELS + 2 * HOOD_HALF / PANELS * e for u in range(PANELS) for e in EDGE[:-1]] + [90 + HOOD_HALF]
+    foot = -0.019                                        # down onto the base's top plate: no slit under the cover
+    cols = COLUMNS.get(style, EDGE)
+    angs = [90 - HOOD_HALF + 2 * HOOD_HALF * u / PANELS + 2 * HOOD_HALF / PANELS * e for u in range(PANELS) for e in cols[:-1]] + [90 + HOOD_HALF]
     with placed(p, BASE_H):
         for a0, a1 in zip(angs, angs[1:]):
             mid = pol((a0 + a1) / 2, 1)
-            p.poly(shell, [pol(a0, HOOD_IN, -0.001), pol(a1, HOOD_IN, -0.001), pol(a1, HOOD_IN, top), pol(a0, HOOD_IN, top)], facing=tuple(-mid))
-            for z, up in ((-0.001, -1), (top, 1)):
+            p.poly(shell, [pol(a0, HOOD_IN, foot), pol(a1, HOOD_IN, foot), pol(a1, HOOD_IN, top), pol(a0, HOOD_IN, top)], facing=tuple(-mid))
+            for z, up in ((foot, -1), (top, 1)):
                 p.poly(trim, [pol(a0, HOOD_IN, z), pol(a1, HOOD_IN, z), pol(a1, HOOD_OUT, z), pol(a0, HOOD_OUT, z)], facing=(0, 0, up))
         for panel in range(PANELS):
             for row in range(rings):
-                _panel(p, style, panel, row, -0.001 if row == 0 else row * CAR_PITCH, top if row == rings - 1 else (row + 1) * CAR_PITCH)
+                _panel(p, style, panel, row, foot if row == 0 else row * CAR_PITCH, top if row == rings - 1 else (row + 1) * CAR_PITCH)
         for a in (90 - HOOD_HALF, 90 + HOOD_HALF):
-            bar(p, trim, a, CAR_R + 0.004, CASE_R - 0.001, 0.028, -0.002, top + 0.001)     # a lip into the gap: no grazing look past the mouth
+            bar(p, trim, a, CAR_R + 0.004, CASE_R - 0.001, 0.028, foot, top + 0.001)     # a lip into the gap: no grazing look past the mouth
 
 
 def hidden_turns(niche):
@@ -279,6 +319,11 @@ def _turning_ring(p, style, r, z, radius, height, **extra):
     for n in range(NICHES):
         at = pol(-90 + n * 360 / NICHES, SLOT_R, z + 0.037)
         p.slot(f"{r}_{n + 1}", (round(at.x, 4), round(at.y, 4), at.z), (0.30, 0.30, 0.36), part=f"Ring{r}")
+    top = height - (0.014 if extra.get("closed") else 0.0)
+    for n in range(NICHES):              # each niche's lamp is its own mesh, so the game can light the filled ones alone
+        at = pol(-90 + n * 360 / NICHES, 0.11 * cos(pi / NICHES) + 0.016, z + top - 0.082)
+        with lib.surface(p, f"Lamp_Niche_{r}_{n + 1}", pivot=tuple(at), on=f"Ring{r}"):
+            gem(p, "glow_white", at, 0.024, 0.036)
     p.emit("light", f"Ring{r}", pos=(0, 0, z + height - 0.05), colour="cool", range=1.2)
 
 
@@ -305,6 +350,7 @@ def carousel(style):
 
 def build_one(prop):
     obj, coll = prop.finish()
+    lib.unlist(prop.name)
     print(common.stats(obj))
     common.export_fbx(coll, f"Assets/Art/Global/SciFi/{prop.name}.fbx")
 

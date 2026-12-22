@@ -1,5 +1,5 @@
 {
- "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, possess, jam, blackout, noisy (what the alien abilities can do with it). See emitters.py for the fields.",
+ "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, possess, jam, blackout, noisy (what the alien abilities can do with it). surfaces: meshes of their own that do not move, for the game to light or draw on (lamps, screens). See emitters.py for the fields.",
  "props": {
   "CP_Carabiner_01": {
    "parts": {
@@ -61224,6 +61224,27 @@
      "range": 1.5
     }
    },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
    "hidden": {
     "1_1": [
      115.0,
@@ -61650,6 +61671,27 @@
      "range": 1.5
     }
    },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
    "hidden": {
     "1_1": [
      115.0,
@@ -62076,6 +62118,27 @@
      "range": 1.5
     }
    },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
    "hidden": {
     "1_1": [
      115.0,
@@ -62502,6 +62565,27 @@
      "range": 1.5
     }
    },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
    "hidden": {
     "1_1": [
      115.0,
@@ -62729,7 +62813,16 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseClean_02": {
    "parts": {
@@ -62982,7 +63075,22 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseClean_03": {
    "parts": {
@@ -63334,7 +63442,28 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseGrown_01": {
    "parts": {
@@ -63488,7 +63617,16 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseGrown_02": {
    "parts": {
@@ -63741,7 +63879,22 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseGrown_03": {
    "parts": {
@@ -64093,7 +64246,28 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseRoyal_01": {
    "parts": {
@@ -64247,7 +64421,16 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseRoyal_02": {
    "parts": {
@@ -64500,7 +64683,22 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseRoyal_03": {
    "parts": {
@@ -64852,7 +65050,28 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseSalvage_01": {
    "parts": {
@@ -65006,7 +65225,16 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseSalvage_02": {
    "parts": {
@@ -65259,7 +65487,22 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
   },
   "SF_TrophyCaseSalvage_03": {
    "parts": {
@@ -65611,7 +65854,28 @@
      "colour": "cool",
      "range": 1.5
     }
-   }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
   },
   "SH_AbductionUfo_01": {
    "parts": {
