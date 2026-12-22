@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_inlay as inlay
 import fresh_lib as lib
-from fresh_lib import Prop, block, lathe, prism, sweep
+from fresh_lib import Prop, block, lathe, prism, skin, sweep
 from mathutils import Vector
 
 ORANGE, WHITE, BLACK, RUBBER = "basket_orange", "paint_white", "black", "rubber"
@@ -106,13 +106,16 @@ def _side_y(z):
 
 
 def _ribs(p):
-    """Raised ribs running up both sloping faces."""
-    levels = (0.14, 0.3, 0.72)
+    """Raised ribs running up both sloping faces, their sides and ends sloped so that they catch the light."""
+    # (height, how far the rib's crest stands out of the face there)
+    levels = ((0.12, -0.002), (0.15, 0.03), (0.3, 0.03), (0.69, 0.03), (0.73, -0.002))
     for x in (-0.6, -0.2, 0.2, 0.6):
         for side in (-1, 1):
-            outer = [(side * (_side_y(z) + 0.026), z) for z in levels]
-            inner = [(side * (_side_y(z) - 0.008), z) for z in levels]
-            inlay.ribbon(p, ORANGE, outer, inner, x - 0.04, x + 0.04, lambda y, z, x_at: Vector((x_at, y, z)))
+            rings = []
+            for z, out in levels:
+                foot, crest = side * (_side_y(z) - 0.006), side * (_side_y(z) + out)
+                rings.append([(x - 0.055, foot, z), (x - 0.025, crest, z), (x + 0.025, crest, z), (x + 0.055, foot, z)])
+            skin(p, ORANGE, rings)
 
 
 def _knuckle(p, end, z0):

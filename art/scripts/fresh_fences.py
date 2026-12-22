@@ -6,6 +6,7 @@ Fence panels repeat along X with no gap: picket and privacy at a pitch of 2.4 m,
 half a pitch apart, so a row of panels has evenly spaced posts and none doubled.
 """
 
+from math import cos, pi, sin
 from pathlib import Path
 import sys
 
@@ -13,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_inlay as inlay
 import fresh_lib as lib
 from fresh_lib import Prop, block, lathe, prism, sweep
+from mathutils import Vector
 
 WHITE, IRON, GALV, BOARD, RAIL, DARK = "paint_white", "metal_dark", "metal_galv", "wood_light", "wood_dark", "shadow"
 HINGE = "hinge"
@@ -40,11 +42,14 @@ def _picket(p, x, y0, y1):
 def picket_fence():
     """Pointed pickets in front of two rails let into two capped posts (pitch 2.4 m)."""
     p = Prop("GR_Fence_Picket_01")
+    posts = (-0.6, 0.6)
     for k in range(20):
-        _picket(p, -1.14 + 0.12 * k, -0.038, -0.02)
+        x = -1.14 + 0.12 * k
+        if all(abs(x - at) > 0.08 for at in posts):     # no picket across a post: it stands in a gap of the row
+            _picket(p, x, -0.038, -0.02)
     for z in (0.25, 0.7):
         block(p, WHITE, (-1.2, -0.022, z - 0.045), (1.2, 0.022, z + 0.045))
-    for x in (-0.6, 0.6):
+    for x in posts:
         _square_post(p, WHITE, x, 1.0)
     return p
 
@@ -106,7 +111,19 @@ def _clip_line(start, along, outline):
     return (lo, hi) if hi - lo > 0.012 else None
 
 
-def _mesh(p, outline, step, y=0.0):
+def _cord(p, a, b, joint):
+    """A three-sided wire from a to b; an end at x = +-joint is cut off upright, to meet the next panel's wire."""
+    along = (Vector(b) - Vector(a)).normalized()
+    side = along.cross(Vector((0, 1, 0)))
+    offsets = [(side * cos(2 * pi * k / 3) + Vector((0, 1, 0)) * sin(2 * pi * k / 3)) * 0.0036 for k in range(3)]
+    rings = []
+    for end in (Vector(a), Vector(b)):
+        cut = abs(abs(end.x) - joint) < 1e-6
+        rings.append([end + o - along * (o.x / along.x if cut else 0.0) for o in offsets])
+    lib.skin(p, GALV, rings)
+
+
+def _mesh(p, outline, step, joint=-1.0):
     """Diamond wire at 45 degrees clipped to a convex outline in XZ; the two directions lie a wire apart, as woven."""
     for slant, depth in ((1, -0.0028), (-1, 0.0028)):
         for k in range(-32, 32):
@@ -114,8 +131,8 @@ def _mesh(p, outline, step, y=0.0):
             along = (slant * 2 ** -0.5, 2 ** -0.5)
             span = _clip_line(start, along, outline)
             if span:
-                ends = [(start[0] + along[0] * t, y + depth, along[1] * t) for t in span]
-                sweep(p, GALV, ends, 0.0036, n=3)
+                ends = [(start[0] + along[0] * t, depth, along[1] * t) for t in span]
+                _cord(p, *ends, joint)
 
 
 def _pipe_post(p, x, y, top, radius):
@@ -126,14 +143,12 @@ def _pipe_post(p, x, y, top, radius):
 
 @piece("Fence_ChainLink")
 def chain_link_fence():
-    """Diamond wire in a pipe frame on two posts with domed caps, a tension bar at each end (pitch 3.0 m)."""
+    """Diamond wire in a pipe frame on two posts with domed caps; the mesh runs on into the next panel (pitch 3.0 m, 25 diamonds)."""
     p = Prop("GR_Fence_ChainLink_01")
     low, high = 0.08, 1.74
     for z in (low, high):
         lib.tube(p, GALV, "x", [(-1.5, 0.022, 0.022, 0.0, z), (1.5, 0.022, 0.022, 0.0, z)], n=8)
-    _mesh(p, inlay.rect(-1.492, low, 1.492, high), 0.12)
-    for x in (-1.492, 1.492):
-        block(p, IRON, (x - 0.006, -0.008, low), (x + 0.006, 0.008, high))
+    _mesh(p, inlay.rect(-1.5, low, 1.5, high), 0.12, joint=1.5)
     for x in (-0.75, 0.75):
         _pipe_post(p, x, 0.035, 1.8, 0.03)
     return p

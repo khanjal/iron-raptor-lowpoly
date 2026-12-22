@@ -25371,7 +25371,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4280,
+   "triangles": 4152,
    "size": [
     2.2,
     1.0,
@@ -25813,7 +25813,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 724,
+   "triangles": 852,
    "size": [
     1.83,
     0.81,
@@ -25879,7 +25879,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 928,
+   "triangles": 904,
    "size": [
     3.0,
     1.8,
@@ -26014,7 +26014,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 504,
+   "triangles": 440,
    "size": [
     2.4,
     1.0,
@@ -26231,7 +26231,7 @@
    "triangles": 644,
    "size": [
     1.5,
-    0.45,
+    0.447,
     0.45
    ],
    "glb": "models/GR_Bench_Backless_01.glb",
@@ -26291,7 +26291,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 224,
+   "triangles": 208,
    "size": [
     1.8,
     0.8,
@@ -26968,7 +26968,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 324,
+   "triangles": 392,
    "size": [
     0.745,
     1.0,

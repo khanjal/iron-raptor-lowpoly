@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_inlay as inlay
 import fresh_lib as lib
-from fresh_lib import Prop, block, chamfered, lathe, prism, sweep
+from fresh_lib import Prop, block, lathe, prism, sweep
 from mathutils import Vector
 
 POST, GALV, IRON, BLACK = "black", "metal_galv", "metal_dark", "black"
@@ -27,7 +27,8 @@ _PROFILE = ((0.0, 0.14), (0.045, 0.14), (0.062, 0.122), (0.075, 0.098), (0.095, 
             (1.0, 0.008))
 _EYE_Z, _EYE_X = 0.77, 0.105       # height of the eyes and how far their middle is from the post's axis
 _EYE_RADIUS, _EYE_WIRE = 0.022, 0.0075
-_WIRE = 0.007                      # half the thickness of the rings and chain links
+_WIRE = 0.007                      # radius of the rings and chain links
+_FLAT = _WIRE * 2 ** -0.5          # half the thickness of a four-sided link wire, face to face
 
 
 def _eye(p, x, side):
@@ -65,7 +66,10 @@ def classic_bollard():
 
 # ===== Chain ====================================================================================================
 _LONG, _WIDE = 0.072, 0.042        # the middle line of a link
-_STEP = _LONG - 2 * _WIRE * 0.95   # from one link to the next: their end wires touch
+_CORNER = 0.012                    # how much each corner of a link is cut off
+_STEP = _LONG - 2 * _FLAT - 0.0003  # from one link to the next: the inner length, so their ends bear on each other
+# from the middle of an eye to the middle of the end wire bearing on it
+_SEAT = _EYE_RADIUS - _EYE_WIRE - _FLAT + 0.0005
 
 
 def _curve(x_end, sag, samples=400):
@@ -89,13 +93,10 @@ def _link(p, a, b, flat):
     along = (b - a).normalized()
     level = Vector((0, 1, 0))
     across = level if flat else along.cross(level).normalized()
-    half, mid = _WIDE / 2, (a + b) / 2
-    reach = (b - a).length / 2 - half
-    pts = []
-    for end, start in ((1, -90), (-1, 90)):
-        for k in range(4):
-            angle = radians(start + 60 * k)
-            pts.append(mid + along * (end * reach + half * cos(angle)) + across * (half * sin(angle)))
+    half, mid, reach = _WIDE / 2, (a + b) / 2, (b - a).length / 2
+    outline = ((reach, half - _CORNER), (reach - _CORNER, half), (_CORNER - reach, half), (-reach, half - _CORNER))
+    outline += tuple((-u, -v) for u, v in outline)
+    pts = [mid + along * u + across * v for u, v in outline]
     sweep(p, POST, pts, _WIRE, n=4, closed=True)
 
 
@@ -120,7 +121,7 @@ def chained_bollards():
     p = Prop("GR_Bollards_Chain_01")
     for x, outer in ((-0.96, -1), (0.96, 1)):
         _classic(p, x, (outer,))
-    _chain(p, 0.96 - _EYE_X, 31)
+    _chain(p, 0.96 - _EYE_X - _SEAT, 29)
     return p
 
 
@@ -136,14 +137,24 @@ _SECTION = ((-0.15, 0.02), (0.03, 0.02), (0.03, 0.70), (0.15, 0.82), (0.15, 0.95
 _END = 0.55
 
 
+def _seam(u0, v0, u1, v1):
+    """A thin dark joint round a panel, cut into the face as colour."""
+    return [(IRON, inlay.rect(u0, v0, u1, v1)), (CASE, inlay.rect(u0 + 0.007, v0 + 0.007, u1 - 0.007, v1 - 0.007))]
+
+
 def _cabinet(p):
     """The steel cabinet with rounded top edges, its reader plate cut into the flat of the top."""
     pts = list(_SECTION)
     for a, b in zip(pts, pts[1:] + pts[:1]):
-        if not a[1] == b[1] == 1.0:
+        if not (a[1] == b[1] == 1.0 or a[0] == b[0] == -0.15 or a[0] == b[0] == 0.03):
             inlay.face(p, CASE, [(a[0], -_END, a[1]), (a[0], _END, a[1]), (b[0], _END, b[1]), (b[0], -_END, b[1])])
     for y, facing in ((-_END, -1), (_END, 1)):
         inlay.face_towards(p, CASE, [(x, y, z) for x, z in pts], (0, facing, 0))
+    # the access door with its keyhole on the plain side, and the service panel's seam below the rotor
+    door = _seam(-0.42, 0.1, 0.42, 0.86) + [(IRON, inlay.regular(12, 0.014, 0.34, 0.56)),
+                                             (IRON, inlay.rect(0.335, 0.522, 0.345, 0.55))]
+    inlay.inlay(p, CASE, inlay.rect(-_END, 0.02, _END, 0.955), lambda u, v: Vector((-0.15, -u, v)), door)
+    inlay.inlay(p, CASE, inlay.rect(-_END, 0.02, _END, 0.70), lambda u, v: Vector((0.03, u, v)), _seam(-0.3, 0.1, 0.3, 0.56))
     marks = [(PLATE, inlay.rect(-0.07, -0.44, 0.07, -0.24)), (LAMP, inlay.rect(-0.03, -0.3, 0.03, -0.27))]
     inlay.inlay(p, CASE, inlay.rect(-0.105, -_END, 0.105, _END), lambda x, y: Vector((x, y, 1.0)), marks)
     block(p, IRON, (-0.145, -_END + 0.01, 0.0), (0.025, _END - 0.01, 0.022))
@@ -182,7 +193,7 @@ def backless_bench():
             inlay.bar(p, IRON, [(x, y * 1.08, 0.008), (x, y * 0.94, 0.385)], 0.028)
         block(p, IRON, (x - 0.035, -0.225, 0.0), (x + 0.035, 0.225, 0.02), cut=0.006)
         for y in (-0.172, -0.057, 0.058, 0.173):
-            lathe(p, IRON, [(0.443, 0.011), (0.45, 0.009)], centre=(x, y), n=6)
+            lathe(p, IRON, [(0.443, 0.011), (0.447, 0.01)], centre=(x, y), n=6)
     lib.tube(p, IRON, "x", [(-0.57, 0.018, 0.018, 0.0, 0.16), (0.57, 0.018, 0.018, 0.0, 0.16)], n=8)
     block(p, IRON, (-0.57, -0.19, 0.14), (-0.545, 0.19, 0.18))
     block(p, IRON, (0.545, -0.19, 0.14), (0.57, 0.19, 0.18))
@@ -194,8 +205,9 @@ def concrete_bench():
     """A thick concrete seat and a leaning back slab resting on two blocks."""
     p = Prop("GR_Bench_Concrete_01")
     for x in (-0.62, 0.62):
-        block(p, STONE, (x - 0.11, -0.22, 0.0), (x + 0.11, 0.27, 0.38), cut=0.015)
-    prism(p, STONE, chamfered(-0.065, 0.43, 0.235, 0.052, 0.018), -0.9, 0.9, bevel=0.012, plane="x")
+        block(p, STONE, (x - 0.11, -0.22, 0.0), (x + 0.11, 0.295, 0.38), cut=0.015)
+    seat = [(-0.282, 0.378), (0.19, 0.378), (0.19, 0.482), (-0.282, 0.482), (-0.3, 0.464), (-0.3, 0.396)]
+    prism(p, STONE, seat, -0.9, 0.9, bevel=0.012, plane="x")      # its back edge is square and runs into the back
     back = [(0.165, 0.379), (0.265, 0.379), (0.3, 0.785), (0.29, 0.8), (0.215, 0.8), (0.2, 0.787)]
     prism(p, STONE, back, -0.89, 0.89, bevel=0.012, plane="x")
     return p
