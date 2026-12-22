@@ -180,7 +180,7 @@ def wheelbarrow():
         leg = ((x * 1.35, 0.2, 0.34), (x * 1.5, 0.29, 0.02), (x * 1.5, 0.4, 0.02), (x * 1.4, 0.3, 0.38))
         for a, b in zip(leg, leg[1:]):
             tube(p, METAL_DARK, [a, b], [0.018, 0.018])
-        rod(p, METAL_DARK, (x, -0.43, 0.2), (x * 1.1, -0.28, 0.42), 0.025, 0.025)
+        tube(p, METAL_DARK, [(x, -0.43, 0.2), (x * 1.1, -0.28, 0.42)], [0.015, 0.015])          # the fork, from the beam to the tray
     tube(p, METAL_DARK, [(-0.205, 0.378, 0.1), (0.205, 0.378, 0.1)], [0.012, 0.012])
     p.slot(INSIDE, (0, 0.03, 0.37), (0.28, 0.42, 0.2))
     return p

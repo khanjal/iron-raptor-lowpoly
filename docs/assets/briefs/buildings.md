@@ -40,7 +40,7 @@ Footprints, openings, floor levels and heights are unchanged. Windows with a roo
 - Shed: board and batten, Z-braced door. Coop: hen house on legs, nest box, cleated ramp, wire run.
 - Outhouse: tin gable, plank door with a crescent moon. Well: stone ring, little roof, windlass and bucket.
 - Silo: banded tower, domed cap, ladder chute. Windmill: many-bladed wheel, red-tipped tail, braced tower.
-- Trailer: long rounded-eave box, stripe, steps, hitch. Garage: ribbed sectional door with lights.
+- Trailer: long rounded-eave box, stripe, steps, hitch. Garage: one-piece tilt-up door with lights and sprung side arms.
 - Town house: steep side gable, covered stoop, shutters, chimney. Diner: stainless bands, window wall onto booths, pole sign.
 
 ## Triangle limits

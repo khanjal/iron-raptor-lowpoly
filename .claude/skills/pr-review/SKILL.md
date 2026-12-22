@@ -34,6 +34,7 @@ Brief the reviewer with: the repo path; the diff range as `origin/<base>...<comm
 
 Point it at what matters most in this project:
 
+- **Like the real thing, first of all** (changed models): the reviewer renders each one large, also straight from the side, and answers the list in `blender-assets` ("Is it like the real thing?"): does it work as the real one does, are markings flat, do patterns mirror, is closed closed. Whoever approves looks at that size too, not at thumbnails. A new kind of fault goes into that list and, where numbers can catch it, into a test
 - **Licence and credit**: any file, mesh, image, font or script copied from somewhere else (it needs a `CREDITS.md` entry and a compatible licence); a library, Poly Pizza, Sketchfab or `generate_3d` model where the project builds its own; every GLB keeps `asset.copyright`
 - **Palette**: `common.PALETTE` is append-only; a reordered or removed swatch silently recolours every model. Colours by name, not RGB
 - **Axes and pivots**: front faces -Y in Blender (+Z in glTF); origin on the floor; moving parts have their origin on the pivot, and `manifest.json` part data is in **glTF axes**; the sign rule in `blender-assets`

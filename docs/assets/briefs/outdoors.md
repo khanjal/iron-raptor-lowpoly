@@ -24,3 +24,5 @@ What makes each one recognisable at 256 px. Sizes are those of the models they r
 ## Kit pieces
 - Exterior door: stiles and rails, raised panel, a clear pane with a glazing cross.
 - Window walls (brick, barn): same joining faces and opening, plus a lintel course and sloped sill.
+
+`GK_Window_Double` (2 m wide) needs a 2 m opening and no kit wall has one yet; the window walls' 1 m opening takes `GK_Window_Sash` or `GK_Window_Single`.

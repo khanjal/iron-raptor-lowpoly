@@ -1,6 +1,6 @@
 # Hand tools: batch 1 (2026-10-24)
 
-Source: the game's prop catalogue (`docs/from-game/art/prop-catalogue.csv`, "Hand and power tools": 64 rows, most `missing`). This batch builds ten common hand and garden tools in `art/scripts/hand_tools.py`; the rest of the category is listed under "Still to do". US reference sizes.
+Source: the game's prop catalogue (`docs/from-game/art/prop-catalogue.csv`, "Hand and power tools": 64 rows, most `missing`). This batch builds ten common hand and garden tools in `art/scripts/fresh_tools.py`. US reference sizes.
 
 | Model | Real size | What it shows |
 |---|---|---|
