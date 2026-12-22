@@ -49,7 +49,7 @@ def _digits(name, paws, spread, radius, letter, shape=_finger):
 def _animal(name, colours, d, head, coat):
     """The species from a drawing and a head (its net, eyes, ears, coat and parts)."""
     net = head["net"]
-    d = {**d, "net": net, "head": net.rings(), "ears": head["ears"], "eyes": head["eyes"], "mouth": "own", "feet": "hoof", "more": head["more"] + d["more"]}
+    d = {**d, "net": net, "head": net.rings(), "ears": head["ears"], "eyes": head["eyes"], "feet": "hoof", "more": head["more"] + d["more"]}
     coat = {**coat, "head": head["coat"], "head_caps": head["caps"]}
     return dict(ps.pet(name, colours, d, coat), flat_paw=True)          # they walk on the whole foot
 
