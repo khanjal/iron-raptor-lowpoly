@@ -152629,7 +152629,6 @@
     "amber",
     "being",
     "crystal",
-    "dead",
     "device",
     "energy",
     "graphite",
@@ -152641,6 +152640,7 @@
     "rods",
     "sci-fi",
     "silver-and-blue",
+    "unlit",
     "violet"
    ],
    "rigged": false,
@@ -152758,7 +152758,6 @@
     "arch",
     "being",
     "crystal",
-    "dead",
     "device",
     "door",
     "energy",
@@ -152770,6 +152769,7 @@
     "portal",
     "sci-fi",
     "silver-and-blue",
+    "unlit",
     "violet"
    ],
    "rigged": false,
@@ -152905,7 +152905,6 @@
     "amber",
     "being",
     "crystal",
-    "dead",
     "device",
     "energy",
     "flame",
@@ -152917,6 +152916,7 @@
     "ribs",
     "sci-fi",
     "silver-and-blue",
+    "unlit",
     "violet"
    ],
    "rigged": false,
@@ -153033,7 +153033,6 @@
     "amber",
     "being",
     "crystal",
-    "dead",
     "device",
     "energy",
     "graphite",
@@ -153044,6 +153043,7 @@
     "sci-fi",
     "silver-and-blue",
     "tool",
+    "unlit",
     "violet",
     "wand"
    ],
@@ -153161,7 +153161,6 @@
     "amber",
     "being",
     "carry",
-    "dead",
     "device",
     "energy",
     "flame",
@@ -153174,6 +153173,7 @@
     "new",
     "sci-fi",
     "silver-and-blue",
+    "unlit",
     "violet"
    ],
    "rigged": false,
@@ -160233,7 +160233,6 @@
     "alien",
     "blue",
     "case",
-    "dead",
     "device",
     "glass",
     "graphite",
@@ -160244,6 +160243,7 @@
     "sand",
     "sci-fi",
     "specimen",
+    "unlit",
     "vials",
     "white"
    ],
@@ -160367,7 +160367,6 @@
    "tags": [
     "alien",
     "blue",
-    "dead",
     "device",
     "egg",
     "graphite",
@@ -160380,6 +160379,7 @@
     "sci-fi",
     "screen",
     "terminal",
+    "unlit",
     "white"
    ],
    "rigged": false,
@@ -160485,7 +160485,6 @@
     "alien",
     "blue",
     "capsule",
-    "dead",
     "device",
     "glass",
     "graphite",
@@ -160497,6 +160496,7 @@
     "sleep",
     "sleeper",
     "stasis",
+    "unlit",
     "white"
    ],
    "rigged": false,
@@ -160622,7 +160622,6 @@
     "bead",
     "blue",
     "cup",
-    "dead",
     "device",
     "egg",
     "graphite",
@@ -160634,6 +160633,7 @@
     "sand",
     "sci-fi",
     "tool",
+    "unlit",
     "white"
    ],
    "rigged": false,
@@ -160740,7 +160740,6 @@
     "arm",
     "bed",
     "blue",
-    "dead",
     "device",
     "egg",
     "exam",
@@ -160753,6 +160752,7 @@
     "sand",
     "sci-fi",
     "tools",
+    "unlit",
     "white"
    ],
    "rigged": false,
@@ -160878,7 +160878,6 @@
     "blue",
     "bone",
     "comb",
-    "dead",
     "device",
     "green-shell",
     "hive",
@@ -160888,6 +160887,7 @@
     "rust",
     "sci-fi",
     "signal",
+    "unlit",
     "violet",
     "wings"
    ],
@@ -160995,7 +160995,6 @@
     "blue",
     "bone",
     "cells",
-    "dead",
     "desk",
     "device",
     "green-shell",
@@ -161008,6 +161007,7 @@
     "rust",
     "sci-fi",
     "shell",
+    "unlit",
     "violet"
    ],
    "rigged": false,
@@ -161113,7 +161113,6 @@
     "alien",
     "blue",
     "bone",
-    "dead",
     "device",
     "egg",
     "green-shell",
@@ -161125,6 +161124,7 @@
     "new",
     "rust",
     "sci-fi",
+    "unlit",
     "violet"
    ],
    "rigged": false,
@@ -161241,7 +161241,6 @@
     "blue",
     "bone",
     "claw",
-    "dead",
     "device",
     "green-shell",
     "handheld",
@@ -161252,6 +161251,7 @@
     "sting",
     "syringe",
     "tool",
+    "unlit",
     "violet"
    ],
    "rigged": false,
@@ -161356,7 +161356,6 @@
     "amber",
     "blue",
     "bone",
-    "dead",
     "device",
     "green-shell",
     "insectoid",
@@ -161368,6 +161367,7 @@
     "sci-fi",
     "seed",
     "specimen",
+    "unlit",
     "violet"
    ],
    "rigged": false,
@@ -161491,7 +161491,6 @@
    "tags": [
     "alien",
     "arches",
-    "dead",
     "device",
     "green",
     "healing",
@@ -161504,6 +161503,7 @@
     "rose",
     "sci-fi",
     "silver",
+    "unlit",
     "white-and-gold"
    ],
    "rigged": false,
@@ -161617,7 +161617,6 @@
    "type": "sci-fi/nordic-tech/console",
    "tags": [
     "alien",
-    "dead",
     "desk",
     "device",
     "green",
@@ -161632,6 +161631,7 @@
     "sci-fi",
     "silver",
     "strings",
+    "unlit",
     "white-and-gold"
    ],
    "rigged": false,
@@ -161746,7 +161746,6 @@
    "tags": [
     "alien",
     "arch",
-    "dead",
     "device",
     "door",
     "green",
@@ -161759,6 +161758,7 @@
     "rose",
     "sci-fi",
     "silver",
+    "unlit",
     "white-and-gold"
    ],
    "rigged": false,
@@ -161891,7 +161891,6 @@
    "type": "sci-fi/nordic-tech/lamp",
    "tags": [
     "alien",
-    "dead",
     "device",
     "drop",
     "floor",
@@ -161905,6 +161904,7 @@
     "rose",
     "sci-fi",
     "silver",
+    "unlit",
     "white-and-gold"
    ],
    "rigged": false,
@@ -162021,7 +162021,6 @@
     "amulet",
     "case",
     "chain",
-    "dead",
     "device",
     "green",
     "leaf",
@@ -162033,6 +162032,7 @@
     "sci-fi",
     "silver",
     "sun",
+    "unlit",
     "white-and-gold"
    ],
    "rigged": false,
@@ -162841,7 +162841,6 @@
     "alien",
     "black",
     "dark-red",
-    "dead",
     "device",
     "entity",
     "gray",
@@ -162855,7 +162854,8 @@
     "sci-fi",
     "shadow",
     "sleep",
-    "thorns"
+    "thorns",
+    "unlit"
    ],
    "rigged": false,
    "interactive": true,
@@ -162989,7 +162989,6 @@
     "alien",
     "black",
     "dark-red",
-    "dead",
     "desk",
     "device",
     "entity",
@@ -163003,7 +163002,8 @@
     "shadow",
     "shards",
     "slit",
-    "thorns"
+    "thorns",
+    "unlit"
    ],
    "rigged": false,
    "interactive": false,
@@ -163119,7 +163119,6 @@
     "arch",
     "black",
     "dark-red",
-    "dead",
     "device",
     "door",
     "entity",
@@ -163133,7 +163132,8 @@
     "sci-fi",
     "shadow",
     "slit",
-    "thorns"
+    "thorns",
+    "unlit"
    ],
    "rigged": false,
    "interactive": true,
@@ -163268,7 +163268,6 @@
     "black",
     "carry",
     "dark-red",
-    "dead",
     "device",
     "entity",
     "gray",
@@ -163282,7 +163281,8 @@
     "shadow",
     "shard",
     "slit",
-    "thorns"
+    "thorns",
+    "unlit"
    ],
    "rigged": false,
    "interactive": true,
