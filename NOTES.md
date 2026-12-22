@@ -409,6 +409,19 @@ Sizes that differ by more than 15 % on an axis from before the redraw, all kept:
 - Lunchbox: latches and hinge, 118 mm deep. Picnic basket: the handle runs outside the basket, 39 cm.
 - Thermos: a side handle (131 mm wide). Umbrella stand: the umbrellas' crooks reach past the stand (306 mm).
 
+## Outdoor redraw (farm props, structures, buildings, trees, kit pieces)
+48 models redrawn from scratch in place (same ids, footprints and slot names; see `docs/assets/briefs/outdoors.md` and `buildings.md`). The code is in `art/scripts/shapes.py`, `yard_props.py`, `trees.py`, `farm_buildings.py`, `town_buildings.py` and `bldg_parts.py`. The pine is the design from the other outdoor draft. The toolbox and hay flake are left to the tools and food redraws.
+
+- **Damaged buildings** have their own damage each (holes with rafters and sheets, broken and boarded windows, hanging doors, sagging porches, debris): the plans are in `wreck_plans.py`, the pieces in `wrecks.py`. Colours are the building's own, faded; rust only on metal.
+- **Hinges** (outhouse door, crate lid, mailbox flap and flag) turn on visible knuckles, with no crossing at 21 steps. The mailbox flag now swings front to back (axis x).
+- **Front doors open** on every building that has one (`doors.py`): its own part with a pivot on the hinge line or a slide along the track, an `interactions.json` entry, a doorway at least 0.8 x 2.0 m and a floor behind it. The chicken coop keeps its own scale. The barn's leaves slide (a damaged barn's left leaf is off its track), the garage door tilts up, the coop's pop door slides. A damaged door that still hangs stands ajar (`rest` 22 degrees). The well and windmill have no door and the dog house an open arch.
+- **Triangles:** buildings may use up to 3,200 and the farmhouse 6,000 (see `docs/assets/briefs/buildings.md`).
+- **Front doors** of the houses, workshop, diner and trailer are each their own kind (`doors.DESIGNS`), with sunk panels, a handle on both faces and see-through panes; damaged ones have the pane and a panel broken. The garage has a one-piece tilt-up door on two sprung arms; it ends flat under the lintel, mostly out over the drive. The farmhouse has a stair to its upper floor; the town house has one floor, so none.
+- **Paint:** these buildings, the barn and the shed have their own entries in `catalog.PAINTS`, so the walls come first and the front door is a part of its own; they offer a few wall colours instead of the common ones.
+- **Interiors:** every building is hollow with a floor. The barn has stalls, posts, a loft with a hatch and ladder, the diner booths and a counter, the workshop a bench.
+
+Weak or unchecked: the barn's cupolas are small at thumbnail size, because the height is fixed at 11 m; its upper roof slope is shallow (about 8 degrees) for the same reason. Engine exports were not opened in a game engine; most references were not viewed.
+
 ## Tools and sports equipment drawn again from scratch (2026-12-21, branch `fresh/tools`)
 
 All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the goals and nets (52 models) were drawn again in `art/scripts/fresh_*.py`; ids, names and origins are kept. The flashlight and the wheelbarrow belong to other branches. The eight balls (`fresh_balls.py`, 420 to 1,620 triangles, seams following the real patterns) came over unchanged in shape from the earlier refresh; `sports.py` is gone too. `hand_tools.py`, `tools_more.py` and `tools_extra.py` are gone (the batch notes above describe what they built).
@@ -421,4 +434,7 @@ All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the
 - Not done: nothing was tried in a game engine; the old batch briefs in `docs/assets/briefs/` were not rewritten; `.claude/skills/blender-assets` still names `sports.py`.
 
 ## Report links in the viewer (2026-12-21, branch `site/report-links`)
-Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. Not checked: the forms as GitHub fills them (nothing was opened or submitted).
+Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. The owner opened a prefilled problem form on GitHub and its title and model were filled in; the other two forms were not opened there.
+
+## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
+`.viewer.max` sets a `display`, which beat `.viewer[hidden]`: Back closed an expanded model but left it on screen, and Esc then did nothing. Back and Esc now shrink an expanded viewer first and close a normal one (on a narrow screen, where both fill the page, they close at once); the home link and the browser's back button close it from either size.
