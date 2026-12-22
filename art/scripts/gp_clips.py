@@ -278,7 +278,7 @@ def foot_path(rig, side, style, stride):
     keys = style["frames"]
     sole = sole_of(rig, side)
     down = int(round(WALK_DUTY * keys))
-    floor, path, before = planted(rig, sole, down, stride / keys, lambda key: stance_pitch(style, key / keys), style["lift"])
+    floor, path, _ = planted(rig, sole, down, stride / keys, lambda key: stance_pitch(style, key / keys), style["lift"])
     middle = (path[0][0] + path[-1][0]) / 2
     path = [(at - middle, height, pitch) for at, height, pitch in path]
     (y0, z0, p0), (y1, z1, p1) = path[-1], path[0]
