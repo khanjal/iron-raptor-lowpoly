@@ -1,0 +1,492 @@
+"""The nature and terrain models (NT_ ids), read from their committed GLBs: each stands on the floor or hangs from its mount, every
+solid is closed and right side out, nothing floats loose and the size is the brief's (docs/assets/briefs/nature.md)."""
+import json
+import unittest
+from itertools import islice
+
+from tests import glbflicker
+from tests.glbrig import accessor, cross, dot, hit, read, sub
+from tests.test_furniture_hinges import ROOT, add, rotate
+
+MOUNT = 0.002       # m: how near the floor, or a hanging model's mount, a model has to reach
+SHARE = 0.15        # how far a size may be from the brief's
+HANGING = ("nature/cave/stalactite", "nature/ice/icicles")
+SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01", "NT_LogPile_02")      # loose stones, pads or billets lying apart
+RAY = (0.3713, 0.5571, 0.7431)
+# width, depth, height in metres, as the brief's table has them; None where it gives no number
+SIZES = {
+    "NT_Boulder_01": (1.5, 1.2, 1.0), "NT_Boulder_02": (1.7, 1.2, 1.3), "NT_Boulder_03": (2.0, 1.3, 1.1),
+    "NT_RockCluster_01": (1.8, 1.4, 0.7), "NT_RockCluster_02": (1.6, 1.2, 1.3), "NT_FlatStone_01": (0.55, 0.42, 0.07),
+    "NT_FlatStone_02": (0.6, 0.5, 0.2), "NT_Pebbles_01": (0.45, None, None), "NT_Pebbles_02": (0.22, 0.2, 0.36),
+    "NT_Stalagmite_01": (0.45, 0.45, 1.1), "NT_Stalagmite_02": (0.9, 0.7, 0.8), "NT_Stalactite_01": (0.8, 0.5, 0.9),
+    "NT_Stalactite_02": (0.9, 0.2, 0.6), "NT_IceBlock_01": (1.02, 0.51, 0.25), "NT_IceBlock_02": (0.7, 0.5, 0.45),
+    "NT_Icicles_01": (1.0, None, 0.55), "NT_Icicles_02": (0.4, None, 0.8),
+    "NT_Log_01": (2.4, None, None), "NT_Log_02": (1.7, None, None), "NT_HollowLog_01": (1.6, 0.55, 0.55),
+    "NT_HollowLog_02": (1.3, 0.55, 0.55), "NT_Stump_01": (None, None, 0.42), "NT_Stump_02": (None, None, 1.0),
+    "NT_Branch_01": (1.5, None, None), "NT_Branch_02": (1.0, None, None), "NT_LogPile_01": (1.3, 0.42, 0.75),
+    "NT_LogPile_02": (1.2, 0.8, 0.5), "NT_Driftwood_01": (1.3, None, None), "NT_Driftwood_02": (0.9, 0.7, 0.65),
+    "NT_FlyAgaric_01": (0.15, 0.15, 0.17), "NT_FlyAgaric_02": (None, None, None), "NT_Morel_01": (0.045, 0.045, 0.12),
+    "NT_Morel_02": (None, None, 0.11), "NT_BracketFungus_01": (0.8, None, None), "NT_BracketFungus_02": (None, None, 0.8),
+    "NT_Puffball_01": (0.32, 0.32, 0.26), "NT_Puffball_02": (None, None, 0.06), "NT_MushroomCluster_01": (0.2, None, 0.14),
+    "NT_MushroomCluster_02": (0.16, None, 0.18),
+    "NT_Fern_01": (1.1, 1.1, 0.9), "NT_Fern_02": (0.5, 0.5, 0.4), "NT_Reeds_01": (None, None, 2.3),
+    "NT_Reeds_02": (None, None, 1.5), "NT_Cattail_01": (None, None, 2.0), "NT_Cattail_02": (None, None, 1.4),
+    "NT_LilyPad_01": (None, None, None), "NT_LilyPad_02": (0.3, None, None), "NT_Cactus_Saguaro_01": (None, None, 4.5),
+    "NT_Cactus_Saguaro_02": (None, None, 1.6), "NT_Cactus_PricklyPear_01": (1.1, None, 0.9),
+    "NT_Cactus_PricklyPear_02": (0.8, None, 0.35), "NT_Tumbleweed_01": (0.7, 0.7, 0.7), "NT_Tumbleweed_02": (0.82, 0.76, 0.62),
+}
+
+
+def models():
+    manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
+    return [a for a in manifest["assets"] if a["type"].startswith("nature/") and a["id"].startswith("NT_")]
+
+
+def coloured(path):
+    """The triangles of a model (glTF axes) and the palette cell of each: the colour is where a corner sits in the palette texture."""
+    doc, blob = read(path)
+    tris, colours = [], []
+
+    def walk(index, place):
+        node = doc["nodes"][index]
+        here = lambda v: place(add(rotate(node.get("rotation", (0, 0, 0, 1)), v), node.get("translation", (0, 0, 0))))
+        for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
+            points = [here(v) for v in accessor(doc, blob, prim["attributes"]["POSITION"])]
+            uvs = accessor(doc, blob, prim["attributes"]["TEXCOORD_0"])
+            order = [i[0] for i in accessor(doc, blob, prim["indices"])]
+            for k in range(0, len(order), 3):
+                tris.append(tuple(points[i] for i in order[k:k + 3]))
+                colours.append(tuple(int(c * 16) for c in uvs[order[k]]))
+        for child in node.get("children", []):
+            walk(child, here)
+
+    for root in doc["scenes"][doc.get("scene", 0)]["nodes"]:
+        walk(root, lambda v: v)
+    return tris, colours
+
+
+def welded(tris):
+    seen = {}
+    return [tuple(seen.get(p) or seen.setdefault(p, (round(p[0], 5), round(p[1], 5), round(p[2], 5))) for p in tri) for tri in tris]
+
+
+def edges(tri):
+    a, b, c = tri
+    return ((a, b) if a < b else (b, a)), ((b, c) if b < c else (c, b)), ((c, a) if c < a else (a, c))
+
+
+def solids(tris):
+    """The triangles grouped into the parts that are joined edge to edge."""
+    by_edge = {}
+    for i, tri in enumerate(tris):
+        for e in edges(tri):
+            by_edge.setdefault(e, []).append(i)
+    seen, out = set(), []
+    for start in range(len(tris)):
+        if start in seen:
+            continue
+        seen.add(start)
+        group, todo = [], [start]
+        while todo:
+            tri = tris[todo.pop()]
+            group.append(tri)
+            fresh = [j for e in edges(tri) for j in by_edge[e] if j not in seen]
+            seen.update(fresh)
+            todo.extend(fresh)
+        out.append(group)
+    return out
+
+
+def closed(solid):
+    count = {}
+    for tri in solid:
+        for e in edges(tri):
+            count[e] = count.get(e, 0) + 1
+    return all(n == 2 for n in count.values())
+
+
+def volume(solid):
+    return sum(dot(a, cross(b, c)) for a, b, c in solid) / 6
+
+
+def inside(point, solid):
+    return sum((hit(point, RAY, tri) or -1) > 0 for tri in solid) % 2 == 1
+
+
+SLACK = 1e-9        # boxes this far apart cannot touch
+
+
+def box_of(points):
+    xs, ys, zs = zip(*points)
+    return min(xs) - SLACK, min(ys) - SLACK, min(zs) - SLACK, max(xs) + SLACK, max(ys) + SLACK, max(zs) + SLACK
+
+
+def shares_box(a, boxed):
+    """The faces of `boxed` whose box meets the box of face a; they are sorted along x."""
+    _, y0, z0, x1, y1, z1 = a.box
+    x0 = a.box[0]
+    for b in boxed:
+        u0, v0, w0, u1, v1, w1 = b.box
+        if u0 > x1:
+            return
+        if u1 >= x0 and v0 <= y1 and v1 >= y0 and w0 <= z1 and w1 >= z0:
+            yield b
+
+
+def apart(a, b):
+    """Whether two boxes (from `box_of`) have nothing in common: then nothing in them can cross."""
+    return a[3] < b[0] or b[3] < a[0] or a[4] < b[1] or b[4] < a[1] or a[5] < b[2] or b[5] < a[2]
+
+
+class Solid:
+    """A solid with the boxes round it, its triangles and its edges."""
+
+    def __init__(self, tris):
+        self.tris = tris
+        self.box = box_of([p for tri in tris for p in tri])
+        self.faces = [(tri, box_of(tri)) for tri in tris]
+        self.edges = [(p, sub(q, p), box_of((p, q))) for p, q in {e for tri in tris for e in edges(tri)}]
+
+
+def pierces(a, b):
+    """Whether an edge of solid a crosses a face of solid b."""
+    for p, way, around in a.edges:
+        if apart(around, b.box):
+            continue
+        for tri, face in b.faces:
+            if not apart(around, face):
+                t = hit(p, way, tri)
+                if t is not None and 0 <= t <= 1:
+                    return True
+    return False
+
+
+def holds(solid, point):
+    return not apart(box_of((point,)), solid.box) and inside(point, solid.tris)
+
+
+def touches(a, b):
+    if apart(a.box, b.box):
+        return False
+    return pierces(a, b) or pierces(b, a) or holds(b, a.tris[0][0]) or holds(a, b.tris[0][0])
+
+
+def heights(solid):
+    return [p[1] for tri in solid for p in tri]
+
+
+def supported(solid, hanging):
+    """On the floor, or at the mount."""
+    return max(heights(solid)) > -MOUNT if hanging else min(heights(solid)) < MOUNT
+
+
+def one_way(solid):
+    """Whether every edge is run once in each direction by the two faces on it: a face turned over runs it the same way as its neighbour."""
+    run = [(tri[i], tri[(i + 1) % 3]) for tri in solid for i in range(3)]
+    ways = set(run)
+    return len(ways) == len(run) and all((b, a) in ways for a, b in ways)
+
+
+def loose(boxed, hanging, scattered):
+    """What hangs in the air: {number of the solid: why}. A solid has to reach the floor (or mount) through solids that touch, and,
+    except for the loose stones of a scattered model, touch a neighbour."""
+    if len(boxed) == 1:
+        return {}
+    held = {i for i, a in enumerate(boxed) if supported(a.tris, hanging)}
+    todo, free, met = list(held), set(range(len(boxed))) - held, set()
+    while todo:
+        i = todo.pop()
+        found = {j for j in free if touches(boxed[i], boxed[j])}
+        if found:
+            met |= found | {i}
+            free -= found
+            todo.extend(found)
+    out = {i: "has nothing under it" for i in free}
+    if not scattered:                                   # the rest that have met nothing yet: the floor alone is not enough
+        for i in set(range(len(boxed))) - met:
+            if not any(touches(boxed[i], other) for j, other in enumerate(boxed) if j != i):
+                out[i] = "touches nothing"
+    return out
+
+
+FLAT = 1e-4          # m: faces this near one plane are in it (less for a model under half a metre)
+PATCH = 1e-6         # m2: an overlap smaller than this is not seen (less, by the square, for a small model)
+
+
+class Face:
+    def __init__(self, tri, solid, colour):
+        a, b, c = tri
+        n = cross(sub(b, a), sub(c, a))
+        size = dot(n, n) ** 0.5
+        self.tri, self.solid, self.colour, self.area = tri, solid, colour, size / 2
+        self.normal = tuple(v / size for v in n) if size else (0.0, 0.0, 0.0)
+        self.box = box_of(tri)
+
+
+def shared(a, b):
+    """The polygon that triangle b, laid into the plane of triangle a, has in common with it."""
+    out = list(b.tri)
+    for i in range(3):
+        p, q = a.tri[i], a.tri[(i + 1) % 3]
+        inward = cross(a.normal, sub(q, p))
+        length = dot(inward, inward) ** 0.5
+        depths = [dot(sub(v, p), inward) / length for v in out]
+        clipped = []
+        for k, (v, d) in enumerate(zip(out, depths)):
+            w, e = out[(k + 1) % len(out)], depths[(k + 1) % len(out)]
+            if d >= 0:
+                clipped.append(v)
+            if d * e < 0:
+                t = d / (d - e)
+                clipped.append(tuple(x + (y - x) * t for x, y in zip(v, w)))
+        out = clipped
+        if len(out) < 3:
+            return []
+    return out
+
+
+def area_of(polygon, normal):
+    return abs(sum(dot(cross(sub(p, polygon[0]), sub(q, polygon[0])), normal) for p, q in zip(polygon[1:], polygon[2:]))) / 2
+
+
+def seen(point, normal, boxed, tol):
+    """Whether either side of a point of a surface is in the open: not inside any solid."""
+    for way in (2 * tol, -2 * tol):
+        at = tuple(p + n * way for p, n in zip(point, normal))
+        if not any(holds(solid, at) for solid in boxed):
+            return True
+    return False
+
+
+def clashes(a, b, tol):
+    """Whether two faces lie in one plane in a way that could flicker: two colours, or one colour on two solids facing the same way."""
+    facing = dot(a.normal, b.normal)
+    if abs(facing) < 0.999 or (a.colour == b.colour and (a.solid == b.solid or facing < 0)):
+        return False
+    return all(abs(dot(sub(v, a.tri[0]), a.normal)) <= tol for v in b.tri)
+
+
+def flicker(parts, colours, boxed):
+    """Overlapping coplanar faces that can be seen: (solid, solid, area in mm2, middle). tests/glbflicker.py looks for the same in
+    models of furniture size, from 1 cm2 of overlap up; a mushroom's spots are smaller than that, so this one goes by the model's size."""
+    points = [p for part in parts for tri in part for p in tri]
+    scale = min(1.0, max(max(p[k] for p in points) - min(p[k] for p in points) for k in range(3)) / 0.5)
+    tol, least = max(2e-5, FLAT * scale), PATCH * scale * scale
+    faces = [Face(tri, i, colours.get(tri)) for i, part in enumerate(parts) for tri in part]
+    faces = sorted((f for f in faces if f.area > least), key=lambda f: f.box[0])
+    out = []
+    for i, first in enumerate(faces):
+        for second in shares_box(first, islice(faces, i + 1, None)):
+            a, b = (first, second) if first.area >= second.area else (second, first)
+            if not clashes(a, b, tol):
+                continue
+            common = shared(a, b)
+            if len(common) < 3 or area_of(common, a.normal) <= least:
+                continue
+            middle = tuple(sum(v[k] for v in common) / len(common) for k in range(3))
+            if abs(middle[1]) > tol and seen(middle, a.normal, boxed, tol):      # a face in the floor or the mount is never seen
+                out.append((a.solid, b.solid, area_of(common, a.normal) * 1e6, tuple(round(v, 3) for v in middle)))
+    return out
+
+
+def size_faults(tris, size):
+    points = [p for tri in tris for p in tri]
+    spans = [max(p[k] for p in points) - min(p[k] for p in points) for k in (0, 2, 1)]       # glTF has y up
+    return [f"{axis} is {got:.3f}, not {want}" for axis, got, want in zip("wdh", spans, size) if want and abs(got - want) > SHARE * want]
+
+
+# the pieces of a heap or a stack lie on each other; clusters and mounds are meant to grow into one another and are not listed
+LOOSE = ("NT_LogPile_01", "NT_LogPile_02", "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02")
+SUNK = 0.005          # m: how far one piece may go into another; those that rest well measure up to 2 mm
+SLENDER = 2000        # a triangle longer than a fiftieth of the model and thinner than a 2000th of it shows as a hair
+
+
+def directions(tris):
+    """The face normals and the edge directions of a piece, each once."""
+    normals, ways = {}, {}
+    for a, b, c in tris:
+        for store, v in ((normals, cross(sub(b, a), sub(c, a))), (ways, sub(b, a)), (ways, sub(c, b)), (ways, sub(a, c))):
+            length = dot(v, v) ** 0.5
+            if length > 1e-9:
+                unit = tuple(x / length for x in v)
+                store[tuple(round(abs(x), 3) for x in unit)] = unit
+    return list(normals.values()), list(ways.values())
+
+
+def overlap_along(axis, first, second):
+    length = dot(axis, axis) ** 0.5
+    a, b = [dot(p, axis) / length for p in first], [dot(p, axis) / length for p in second]
+    return min(max(a) - min(b), max(b) - min(a))
+
+
+def too_deep(a, b):
+    """Whether two convex pieces go more than SUNK into each other: they do when no direction parts them to within that."""
+    points = [list({p for tri in solid for p in tri}) for solid in (a, b)]
+    (first, first_ways), (second, second_ways) = directions(a), directions(b)
+    if any(overlap_along(axis, *points) <= SUNK for axis in first + second):
+        return False
+    crossed = (cross(u, v) for u in first_ways for v in second_ways)
+    return not any(dot(axis, axis) > 1e-9 and overlap_along(axis, *points) <= SUNK for axis in crossed)
+
+
+def middle_height(solid):
+    ys = heights(solid)
+    return sum(ys) / len(ys)
+
+
+def heap_faults(tris):
+    """What is wrong with a heap of loose pieces: one inside another, or one that nothing under it carries."""
+    boxed = [Solid(part) for part in solids(welded(tris))]
+    middles = [middle_height(a.tris) for a in boxed]
+    out = [f"piece {i} is inside piece {j}" for i, a in enumerate(boxed) for j in range(i + 1, len(boxed))
+           if not apart(a.box, boxed[j].box) and too_deep(a.tris, boxed[j].tris)]
+    carried = set()
+    for i in sorted(range(len(boxed)), key=middles.__getitem__):        # from the floor up
+        if supported(boxed[i].tris, False) or any(touches(boxed[i], boxed[j]) for j in carried):
+            carried.add(i)
+    return out + [f"piece {i} is carried by nothing" for i in range(len(boxed)) if i not in carried]
+
+
+def slivers(tris):
+    """The long hair-thin triangles that can be seen (one flat on the floor or the mount never is)."""
+    points = [p for tri in tris for p in tri]
+    extent = max(max(p[k] for p in points) - min(p[k] for p in points) for k in range(3))
+    out = []
+    for a, b, c in tris:
+        n = cross(sub(b, a), sub(c, a))
+        longest = max(dot(v, v) for v in (sub(b, a), sub(c, b), sub(a, c))) ** 0.5
+        if longest > extent / 50 and dot(n, n) ** 0.5 / longest < extent / SLENDER and any(abs(p[1]) > 1e-4 for p in (a, b, c)):
+            out.append((round(longest * 1000), a))
+    return out
+
+
+def faults(tris, size, hanging=False, scattered=False, colours=None):
+    """What is wrong with a model made of `tris` (glTF axes), each with its colour."""
+    tris = welded(tris)
+    colour_of = dict(zip(tris, colours or [0] * len(tris)))
+    end = max(heights(tris)) if hanging else min(heights(tris))
+    out = [f"the {'mount' if hanging else 'foot'} is at {end:.3f}"] if abs(end) > MOUNT else []
+    parts = solids(tris)
+    boxed = [Solid(part) for part in parts]
+    out += [f"solid {i} is open" for i, part in enumerate(parts) if not closed(part)]
+    out += [f"solid {i} has a face turned over" for i, part in enumerate(parts) if closed(part) and not one_way(part)]
+    out += [f"solid {i} is inside out or flat" for i, part in enumerate(parts) if volume(part) <= 0]
+    out += [f"solid {i} {why}" for i, why in sorted(loose(boxed, hanging, scattered).items())]
+    found = flicker(parts, colour_of, boxed)
+    if found:
+        worst = max(found, key=lambda f: f[2])
+        out.append(f"{len(found)} overlapping coplanar faces, the worst {worst[2]:.0f} mm2 of solids {worst[0]} and {worst[1]} at {worst[3]}")
+    return out + size_faults(tris, size)
+
+
+def box(lo, hi):
+    """The twelve triangles of a box, facing out."""
+    p = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+    quads = ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))
+    return [tri for a, b, c, d in quads for tri in ((p[a], p[b], p[c]), (p[a], p[c], p[d]))]
+
+
+class NatureModels(unittest.TestCase):
+    def test_every_model_has_its_size(self):
+        self.assertEqual(sorted(a["id"] for a in models()), sorted(SIZES))
+
+    def test_models_are_sound(self):
+        for a in models():
+            with self.subTest(a["id"]):
+                tris, colours = coloured(ROOT / "site" / a["glb"])
+                self.assertEqual(faults(tris, SIZES[a["id"]], a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
+                self.assertEqual(slivers(welded(tris)), [])
+                if a["id"] in LOOSE:
+                    self.assertEqual(heap_faults(tris), [])
+                self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
+
+
+class TheCheckFails(unittest.TestCase):
+    """Each fault on an input made to have it."""
+
+    def check(self, tris, expect, hanging=False):
+        found = faults(tris, (1.0, 1.0, 1.0), hanging)
+        self.assertTrue(any(expect in f for f in found), found)
+
+    def test_a_sound_box_passes(self):
+        self.assertEqual(faults(box((-0.5, 0, -0.5), (0.5, 1, 0.5)), (1.0, 1.0, 1.0)), [])
+
+    def test_floating(self):
+        self.check(box((-0.5, 0.1, -0.5), (0.5, 1.1, 0.5)), "foot")
+        self.check(box((-0.5, -1.1, -0.5), (0.5, -0.1, 0.5)), "mount", hanging=True)
+
+    def test_open(self):
+        self.check(box((-0.5, 0, -0.5), (0.5, 1, 0.5))[1:], "open")
+
+    def test_inside_out(self):
+        self.check([tri[::-1] for tri in box((-0.5, 0, -0.5), (0.5, 1, 0.5))], "inside out")
+
+    def test_loose_solid(self):
+        self.check(box((-0.5, 0, -0.5), (0.2, 1, 0.5)) + box((0.3, 0.4, 0), (0.5, 0.6, 0.2)), "touches nothing")
+
+    def test_a_floating_pair(self):
+        pair = box((0.0, 0.5, 0.0), (0.2, 0.7, 0.2)) + box((0.1, 0.6, 0.1), (0.3, 0.8, 0.3))
+        self.check(box((-0.5, 0, -0.5), (-0.2, 1, 0.5)) + pair, "nothing under it")
+
+    def test_one_face_turned_over(self):
+        tris = box((-0.5, 0, -0.5), (0.5, 1, 0.5))
+        self.check([tris[0][::-1]] + tris[1:], "turned over")
+
+    def test_two_colours_in_one_plane(self):
+        big, small = box((-0.5, 0, -0.5), (0.5, 1, 0.5)), box((0.0, 0.5, 0.0), (0.4, 1, 0.4))
+        size = (1.0, 1.0, 1.0)
+        for second in (2, 1):                                   # another colour, or the same one on another solid
+            found = faults(big + small, size, colours=[1] * 12 + [second] * 12)
+            self.assertTrue(any("coplanar" in f for f in found), found)
+        stacked = box((-0.5, 0, -0.5), (0.5, 0.5, 0.5)) + box((-0.4, 0.5, -0.4), (0.4, 1, 0.4))
+        self.assertEqual(faults(stacked, size, colours=[1] * 12 + [2] * 12), [])        # face to face: hidden
+
+    def test_a_split_face_that_runs_over(self):
+        """The inner colour of a split face reaching past the face folds the ring round it over its neighbour."""
+        for corner, expect in ((0.3, False), (0.7, True)):
+            tris = box((-0.5, 0, -0.5), (0.5, 1, 0.5))
+            top = [t for t in tris if all(p[1] == 1 for p in t)]
+            outer = [(-0.5, 1, -0.5), (-0.5, 1, 0.5), (0.5, 1, 0.5), (0.5, 1, -0.5)]
+            inner = [(-0.3, 1, -0.3), (-0.3, 1, 0.3), (corner, 1, 0.3), (0.3, 1, -0.3)]
+            ring = [t for k in range(4) for t in ((outer[k], outer[(k + 1) % 4], inner[(k + 1) % 4]), (outer[k], inner[(k + 1) % 4], inner[k]))]
+            middle = [(inner[0], inner[1], inner[2]), (inner[0], inner[2], inner[3])]
+            made = [t for t in tris if t not in top] + ring + middle
+            found = faults(made, (1.0, 1.0, 1.0), colours=[1] * (len(made) - 2) + [2] * 2)
+            self.assertEqual(any("coplanar" in f for f in found), expect, found)
+
+    def test_open_and_loose_at_a_centimetre(self):
+        """The fungi are centimetres across: the rounding of `welded` must not hide a fault of that size."""
+        stem = box((-0.005, 0, -0.005), (0.005, 0.02, 0.005))
+        cap = box((-0.01, 0.019, -0.01), (0.01, 0.028, 0.01))
+        size = (None, None, None)
+        self.assertEqual(faults(stem + cap, size), [])
+        self.assertTrue(any("open" in f for f in faults(stem + cap[1:], size)))
+        apart = box((-0.01, 0.0201, -0.01), (0.01, 0.028, 0.01))                                  # 0.1 mm over the stem
+        self.assertTrue(any("touches nothing" in f for f in faults(stem + apart, size)))
+
+    def test_a_piece_inside_another(self):
+        low = box((0.0, 0.0, 0.0), (0.4, 0.2, 0.2))
+        self.assertEqual(heap_faults(low + box((0.398, 0.0, 0.0), (0.7, 0.2, 0.2))), [])          # 2 mm: resting
+        found = heap_faults(low + box((0.36, 0.0, 0.0), (0.7, 0.2, 0.2)))                         # 4 cm
+        self.assertTrue(any("inside" in f for f in found), found)
+
+    def test_a_lifted_billet(self):
+        low = box((0.0, 0.0, 0.0), (0.4, 0.1, 0.2))
+        self.assertEqual(heap_faults(low + box((0.1, 0.099, 0.0), (0.3, 0.2, 0.2))), [])
+        found = heap_faults(low + box((0.1, 0.129, 0.0), (0.3, 0.23, 0.2)))                       # 3 cm up
+        self.assertTrue(any("carried by nothing" in f for f in found), found)
+
+    def test_a_sliver(self):
+        fan = [((0.0, 0.5, 0.0), (1.0, 0.5, 0.0), (0.5, 0.5, 0.3))]
+        self.assertEqual(slivers(fan), [])
+        hair = ((0.0, 0.5, 0.0), (1.0, 0.5, 0.0), (0.5, 0.5, 0.0002))
+        self.assertEqual(len(slivers(fan + [hair])), 1)
+        floor = tuple((x, 0.0, z) for x, _y, z in hair)
+        self.assertEqual(slivers(fan + [floor]), [])
+
+    def test_wrong_size(self):
+        self.check(box((-0.5, 0, -0.5), (0.5, 2, 0.5)), "h is")
+
+
+if __name__ == "__main__":
+    unittest.main()
