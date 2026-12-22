@@ -6,6 +6,7 @@ Colours are logical slots (@wall, @trim...) that buildings.py maps to palette co
 from collections import namedtuple
 
 import props_lib
+import wrecks
 from shapes import CLEAR_GLASS, CONCRETE, METAL_GALV, WOOD_GREY, hull, prism_x, prism_y
 
 SLOT_TRIM = "@trim"
@@ -48,7 +49,8 @@ def walls(p, plan, height, sides, thick=THICK, colour=SLOT_WALL):
     runs = (("front", (-hw - h, -hd), (hw + h, -hd), h), ("back", (hw + h, hd), (-hw - h, hd), h),
             ("left", (-hw, hd - h), (-hw, -hd + h), -h), ("right", (hw, -hd + h), (hw, hd - h), -h))
     for side, a, b, shift in runs:
-        openings = [(off + shift, w, sill, oh) for off, w, sill, oh in sides.get(side, ())]
+        cut = list(sides.get(side, ())) + wrecks.ACTIVE.get("holes", {}).get((side, plan.z0), [])
+        openings = [(off + shift, w, sill, oh) for off, w, sill, oh in cut]
         props_lib.wall_run(p, colour, a, b, plan.z0, height, openings, thick=thick, fill=False, frame=False)
 
 
@@ -58,15 +60,22 @@ def window(p, plan, side, opening, thick=THICK, trim=SLOT_TRIM):
     at, size, out = face(plan, side)
     t = thick / 2
     mid = off + w / 2
+    state = wrecks.ACTIVE.get("windows", {}).get((side, off, plan.z0))
+    for u in (off, off + w):
+        p.box(trim, at(u, t - 0.01, sill + h / 2), size(0.09, 0.09, h))
+    p.box(trim, at(mid, t - 0.002, sill + h + 0.03), size(w + 0.22, 0.11, 0.12))
+    p.box(trim, at(mid, t + 0.01, sill - 0.03), size(w + 0.26, 0.13, 0.08))
+    if state == "broken":
+        wrecks.shards(p, at, out, off, sill, w, h, t)
+        return
+    if state == "boarded":
+        wrecks.boards(p, at, off, sill, w, h, t)
+        return
     pane = [at(off, t - 0.065, sill), at(off + w, t - 0.065, sill), at(off + w, t - 0.065, sill + h), at(off, t - 0.065, sill + h)]
     p.poly(CLEAR_GLASS, pane, facing=out)
     for u0, u1, z0, z1 in ((mid - 0.03, mid + 0.03, sill, sill + h), (off, mid - 0.03, sill + h * 0.53, sill + h * 0.53 + 0.06),
                            (mid + 0.03, off + w, sill + h * 0.53, sill + h * 0.53 + 0.06)):
         p.poly(trim, [at(u0, t - 0.06, z0), at(u1, t - 0.06, z0), at(u1, t - 0.06, z1), at(u0, t - 0.06, z1)], facing=out)
-    for u in (off, off + w):
-        p.box(trim, at(u, t - 0.01, sill + h / 2), size(0.09, 0.09, h))
-    p.box(trim, at(mid, t - 0.002, sill + h + 0.03), size(w + 0.22, 0.11, 0.12))
-    p.box(trim, at(mid, t + 0.01, sill - 0.03), size(w + 0.26, 0.13, 0.08))
 
 
 def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM):
@@ -75,13 +84,18 @@ def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM):
     at, size, _ = face(plan, side)
     t = thick / 2
     mid = off + w / 2
+    for u in (off, off + w):
+        p.box(trim, at(u, t - 0.012, h / 2 + 0.002), size(0.12, 0.1, h - 0.004))
+    p.box(trim, at(mid, t - 0.004, h + 0.04), size(w + 0.26, 0.12, 0.12))
+    state = wrecks.ACTIVE.get("doors", {}).get((side, off))
+    if state == "hanging":
+        wrecks.hanging_leaf(p, at, colour, off, w, h, t)
+    if state:
+        return
     p.box(colour, at(mid, t - 0.08, h / 2), size(w - 0.02, 0.06, h - 0.02))
     for z, high in ((h * 0.27, h * 0.36), (h * 0.72, h * 0.38)):
         p.box(colour, at(mid, t - 0.047, z), size(w * 0.64, 0.02, high))
     p.box(METAL_GALV, at(off + w * 0.86, t - 0.025, h * 0.48), size(0.07, 0.06, 0.07))
-    for u in (off, off + w):
-        p.box(trim, at(u, t - 0.012, h / 2 + 0.002), size(0.12, 0.1, h - 0.004))
-    p.box(trim, at(mid, t - 0.004, h + 0.04), size(w + 0.26, 0.12, 0.12))
 
 
 def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR):
@@ -103,6 +117,8 @@ def floors(p, plan, heights, colour=SLOT_FLOOR):
 def corner_boards(p, plan, height, width=0.24, colour=SLOT_TRIM):
     for x in (-1, 1):
         for y in (-1, 1):
+            if (x, y) in wrecks.ACTIVE.get("no_corner", ()):
+                continue
             p.box(colour, (x * (plan.w / 2 + 0.07), y * (plan.d / 2 + 0.07), plan.z0 + height / 2 - 0.003), (width, width, height - 0.006))
 
 
@@ -116,8 +132,13 @@ def gable(p, plan, roof, thick=0.18):
     half, end = span / 2 + roof.over, run / 2 + roof.over
     ze, top = plan.z0 + roof.z_eave, plan.z0 + roof.z_eave + roof.rise
     prism = prism_x if along_x else prism_y
+    holes = wrecks.ACTIVE.get("roof", {})
     for s in (-1, 1):
-        prism(p, SLOT_ROOF, [(s * half, ze), (0, top), (0, top - thick), (s * half, ze - thick)], -end, end)
+        if s in holes:
+            wrecks.holed_slope(p, SLOT_ROOF, prism, (s * half, ze), (0, top), (-end, end), holes[s], thick)
+        else:
+            prism(p, SLOT_ROOF, [(s * half, ze), (0, top), (0, top - thick), (s * half, ze - thick)], -end, end)
+        wrecks.rust_on_slope(p, prism, (s * half, ze), (0, top), wrecks.ACTIVE.get("rust_roof", {}).get(s, ()))
         for x0 in (-end - 0.012, end - 0.098):
             prism(p, SLOT_TRIM, [(s * (half + 0.012), ze - 0.012), (0, top - 0.012), (0, top - thick - 0.07), (s * (half + 0.012), ze - thick - 0.07)],
                   x0, x0 + 0.11)
@@ -130,6 +151,9 @@ def gable(p, plan, roof, thick=0.18):
 
 def porch(p, x0, x1, y_wall, depth, posts, eave_z):
     """A boarded deck in front of a wall with square posts, a sloping roof and a rail between the outer posts."""
+    if wrecks.ACTIVE.get("porch"):
+        wrecks.sagging_porch(p, x0, x1, y_wall, depth, posts, eave_z, SLOT_TRIM, SLOT_ROOF, wrecks.ACTIVE["porch"])
+        return
     y_out = y_wall - depth
     p.box(WOOD_GREY, ((x0 + x1) / 2, (y_wall + y_out) / 2, 0.125), (x1 - x0, depth, 0.25))
     for x in posts:
@@ -141,7 +165,9 @@ def porch(p, x0, x1, y_wall, depth, posts, eave_z):
 
 
 def rail(p, a, b, z=1.05, gap=0.8):
-    """A porch or landing rail from a to b (x, y): a top rail on balusters."""
+    """A porch or landing rail from a to b (x, y): a top rail on balusters (gone when the porch has sagged)."""
+    if wrecks.ACTIVE.get("porch"):
+        return
     length = abs(b[0] - a[0]) + abs(b[1] - a[1])
     n = max(int(length / gap), 1)
     rod(p, SLOT_TRIM, (a[0], a[1], z), (b[0], b[1], z), 0.09, 0.07)
@@ -159,6 +185,12 @@ def steps(p, x, y_top, width, count, rise, run=0.3, colour=WOOD_GREY):
 
 def chimney(p, x, y, z0, z1, side=1.1, colour="brick"):
     """A brick stack with a corbelled cap and a flue."""
+    if wrecks.ACTIVE.get("chimney_down"):                                  # broken off above the roof: a ragged stump
+        z1 -= wrecks.ACTIVE["chimney_down"]
+        p.box(colour, (x, y, (z0 + z1) / 2), (side, side, z1 - z0))
+        for dx, dy, high in ((-0.25, -0.25, 0.45), (0.25, -0.25, 0.2), (-0.25, 0.25, 0.25)):
+            p.box(colour, (x + dx * side, y + dy * side, z1 + high / 2 - 0.02), (side * 0.48, side * 0.48, high))
+        return
     p.box(colour, (x, y, (z0 + z1 - 0.3) / 2), (side, side, z1 - 0.3 - z0))
     p.box(colour, (x, y, z1 - 0.22), (side + 0.18, side + 0.18, 0.2))
     p.box(CONCRETE, (x, y, z1 - 0.1), (side + 0.05, side + 0.05, 0.08))

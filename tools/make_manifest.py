@@ -153,11 +153,14 @@ def apply_part_names(assets, entries=None):
 
 def name_parts(a, mapping, entries):
     """Rename one model's paintable parts after `mapping` (see apply_part_names); ValueError when two parts end up with the same name."""
+    first = mapping.get("$first")                                       # the main part, when the biggest swatch is not the obvious one
+    if first:
+        a["paintable"].sort(key=lambda p: entries[p["swatch"]][0] != first)
     for i, p in enumerate(a.get("paintable") or []):
         sw = entries[p["swatch"]][0]
         if i == 0 and "$main" in mapping and len(a["paintable"]) == 1:      # only a lone colour: a model that gains parts later keeps "Main"
             p["part"] = mapping["$main"]
-        elif i > 0 and sw in mapping:
+        elif sw in mapping:
             p["part"] = mapping[sw]
     labels = [p["part"] for p in a.get("paintable") or []]
     if len(labels) != len(set(labels)):

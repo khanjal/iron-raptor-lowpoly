@@ -562,7 +562,18 @@ def suitcase(a=0.0):
 
 @item("storage", "Toolbox")
 def toolbox(a=0.0):
-    return yard_props.toolbox()
+    p = Prop("GI_Toolbox_01")
+    shell(p, "cloth_red", 0.5, 0.22, 0.14, t=0.015, top=False, inner="metal_dark", front=True)
+    p.box("metal_dark", (0, 0.0, 0.1), (0.015, 0.2, 0.08))
+    lid_top = 0.14 + 0.05
+
+    def handle():
+        for x in (-0.1, 0.1):
+            p.box("metal_dark", (x, 0.0, lid_top + 0.0125 - SINK), (0.02, 0.02, 0.025))        # the posts, on the lid
+        p.box("metal_dark", (0, 0.0, lid_top + 0.025 + 0.015 - 2 * SINK), (0.24, 0.03, 0.03))  # the grip, on the posts
+    lid_back(p, "Lid", "cloth_red", 0, 0.11, 0.14, 0.5, 0.22, 0.05, a, limit=-110, extra=handle)
+    p.slot("Inside", (0, 0, 0.02), (0.44, 0.18, 0.1))
+    return p
 
 
 @item("storage", "MedicineCabinet")
@@ -663,7 +674,7 @@ def trash_can(a=0.0):
 
 @item("outdoor", "Mailbox")
 def mailbox(a=0.0):
-    return yard_props.mailbox()
+    return yard_props.mailbox(72.0 * a)
 
 
 # ===== Build all, in every style ===============================================================================

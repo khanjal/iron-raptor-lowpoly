@@ -1,7 +1,10 @@
 """The town buildings (buildings.py builds them once per skin). Footprints and openings are those the game's kit and doors expect."""
 
+import math
+
 import props_lib
 import common
+import wrecks
 from bldg_parts import (Plan, Roof, SLOT_BASE, SLOT_DOOR, SLOT_FLOOR, SLOT_ROOF, SLOT_TRIM, SLOT_WALL, chimney, corner_boards, door, dress, face,
                         floors, gable, porch, rail, steps, walls, win, window)
 from shapes import (BLACK, CLOTH_RED, CONCRETE, METAL_DARK, METAL_GALV, PAINT_WHITE, RUBBER, WOOD_GREY, WOOD_LIGHT, chamfer_box, hull,
@@ -27,10 +30,42 @@ def trailer_shell(p, plan):
     for y in (-hd - 0.13, hd + 0.13):
         for x0, x1 in ((-hw - 0.12, -hw + 1.9), (-hw + 3.0, hw + 0.12)) if y < 0 else ((-hw - 0.12, hw + 0.12),):
             p.box(CLOTH_RED, ((x0 + x1) / 2, y, plan.z0 + 0.45), (x1 - x0, 0.03, 0.22))
-    p.box(SLOT_TRIM, (0, 0, 0.25), (plan.w + 0.1, plan.d + 0.1, 0.5))
+    trailer_skirt(p, plan)
     top = plan.z0 + 2.5
-    prism_x(p, SLOT_ROOF, [(-2.15, top), (-2.15, top + 0.16), (-1.5, top + 0.42), (0, top + 0.55), (1.5, top + 0.42), (2.15, top + 0.16), (2.15, top)],
-            -7.35, 7.35)
+    trailer_roof(p, top)
+
+
+def trailer_skirt(p, plan):
+    """The skirt under the shell; when panels are gone the piers show in the gaps."""
+    hw, hd = (plan.w + 0.1) / 2, (plan.d + 0.1) / 2
+    if not wrecks.ACTIVE.get("skirt"):
+        p.box(SLOT_TRIM, (0, 0, 0.25), (hw * 2, hd * 2, 0.5))
+        return
+    p.box(SLOT_TRIM, (0, 0.9, 0.25), (hw * 2, hd * 2 - 1.8, 0.5))
+    for x0, x1 in ((-hw, -4.1), (-2.2, 0.4), (3.4, hw)):
+        p.box(SLOT_TRIM, ((x0 + x1) / 2, -hd + 0.05, 0.25), (x1 - x0, 0.1, 0.5))
+    for x in (-3.2, 1.3, 2.6):
+        p.box(CONCRETE, (x, -1.5, 0.25), (0.45, 0.45, 0.5))
+    rod(p, SLOT_TRIM, (0.6, -hd - 0.75, 0.03), (2.4, -hd - 0.35, 0.03), 0.5, 0.05)
+    rod(p, SLOT_TRIM, (-3.9, -hd - 0.5, 0.03), (-2.6, -hd, 0.45), 0.45, 0.05)
+
+
+def trailer_roof(p, top):
+    """The rounded-eave roof; a damaged one has lost a stretch of its front half."""
+    lift = 0.16
+    profile = ((-2.15, top + lift), (-1.5, top + 0.42), (0, top + 0.55), (1.5, top + 0.42), (2.15, top + lift))
+    hole = wrecks.ACTIVE.get("trailer_roof")
+    if not hole:
+        prism_x(p, SLOT_ROOF, [(-2.15, top), *profile, (2.15, top)], -7.35, 7.35)
+        return
+    for n, (a, b) in enumerate(zip(profile, profile[1:])):
+        if n == 1:
+            wrecks.holed_slope(p, SLOT_ROOF, prism_x, a, b, (-7.35, 7.35), hole, 0.14)
+        else:
+            prism_x(p, SLOT_ROOF, [a, b, (b[0], b[1] - 0.14), (a[0], a[1] - 0.14)], -7.35, 7.35)
+    for x0, x1 in ((-7.35, -7.2), (7.2, 7.35)):
+        prism_x(p, SLOT_ROOF, [(-2.15, top), *profile, (2.15, top)], x0, x1)
+    wrecks.rust_on_slope(p, prism_x, profile[1], profile[2], ((-6.5, -4.2, 0.1, 0.8), (3.9, 6.6, 0.06, 0.5)))
 
 
 def trailer_fittings(p):
@@ -69,13 +104,20 @@ def trailer():
 
 def rollup_door(p):
     """A closed sectional garage door with a row of lights, in its trim."""
-    for k in range(5):
+    wrecked = wrecks.ACTIVE.get("rollup")
+    for k in range(2 if wrecked else 0, 5):
+        if wrecked and k == 2:                                             # the lowest section left hangs by one end
+            hull(p, SLOT_DOOR, [(x, y, z) for x, low in ((-2.4, 0.0), (2.6, 0.75)) for y in (-3.04, -2.94) for z in (0.94 - low, 1.38 - low)])
+            continue
         chamfer_box(p, SLOT_DOOR, (0.1, -2.99, 0.04 + 0.45 * k + 0.22), (5.0, 0.1, 0.445), 0.025)
+    if wrecked:                                                            # a torn-out section propped against the jamb
+        rod(p, SLOT_DOOR, (-2.0, -4.2, 0.06), (-2.45, -3.14, 1.7), 0.5, 0.08)
     for i in range(4):
         x = -1.75 + i * 1.23
         p.box(SLOT_TRIM, (x, -3.045, 2.05), (0.9, 0.03, 0.3))
         p.box(BLACK, (x, -3.062, 2.05), (0.78, 0.02, 0.2))
-    p.box(METAL_GALV, (0.1, -3.05, 0.6), (0.3, 0.05, 0.06))
+    if not wrecked:
+        p.box(METAL_GALV, (0.1, -3.05, 0.6), (0.3, 0.05, 0.06))
     for x in (-2.47, 2.67):
         p.box(SLOT_TRIM, (x, -3.1, 1.16), (0.18, 0.14, 2.32))
     p.box(SLOT_TRIM, (0.1, -3.11, 2.41), (5.4, 0.15, 0.2))
@@ -123,11 +165,28 @@ def town_house():
     return p
 
 
+def diner_roof(p):
+    """The flat roof; a damaged one has fallen in over the right-hand booths."""
+    if not wrecks.ACTIVE.get("diner"):
+        p.box(SLOT_ROOF, (0, 0, 3.55), (18.0, 8.0, 0.24))
+        return
+    x0, x1, y0, y1 = 1.4, 6.6, -3.6, 0.2
+    for ax, bx, ay, by in ((-9.0, x0, -4.0, 4.0), (x1, 9.0, -4.0, 4.0), (x0, x1, -4.0, y0), (x0, x1, y1, 4.0)):
+        p.box(SLOT_ROOF, ((ax + bx) / 2, (ay + by) / 2, 3.55), (bx - ax, by - ay, 0.24))
+    for x in (2.6, 4.0, 5.4):
+        p.box(WOOD_GREY, (x, (y0 + y1) / 2, 3.48), (0.16, y1 - y0 + 0.2, 0.12))
+    hull(p, SLOT_ROOF, [(x, y, z) for x in (x0 + 0.2, x0 + 2.4) for y, z in ((y1 + 0.02, 3.53), (y1 + 0.02, 3.43), (y0 + 1.2, 1.6), (y0 + 1.2, 1.5))])
+
+
 def diner_front(p):
     """The stainless parapet, red bands, the door awning and the tall pole sign."""
+    wrecked = wrecks.ACTIVE.get("diner")
     for y in (-4.12, 4.12):
-        p.box(METAL_GALV, (0, y, 3.45), (18.5, 0.3, 0.5))
-        p.box(CLOTH_RED, (0, y * 1.035, 3.45), (18.54, 0.05, 0.14))
+        for x0, x1 in ((-9.25, 1.0), (7.0, 9.25)) if wrecked and y < 0 else ((-9.25, 9.25),):
+            p.box(METAL_GALV, ((x0 + x1) / 2, y, 3.45), (x1 - x0, 0.3, 0.5))
+            p.box(CLOTH_RED, ((x0 + x1) / 2, y * 1.035, 3.45), (x1 - x0 + 0.02, 0.05, 0.14))
+    if wrecked:                                                            # the fallen length of parapet leans from the ground to the roof
+        rod(p, METAL_GALV, (1.3, -5.6, 0.12), (6.8, -4.3, 2.3), 0.5, 0.2)
     for x in (-9.12, 9.12):
         p.box(METAL_GALV, (x, 0, 3.45), (0.3, 7.94, 0.5))
     for x in (-9.14, 9.14):
@@ -135,15 +194,30 @@ def diner_front(p):
             p.cyl(METAL_GALV, (x, y, 1.74), 0.16, 3.28, n=8)
     prism_y(p, CLOTH_RED, [(-9.1, 0.14), (-1.3, 0.14), (-1.3, 0.55), (-9.1, 0.55)], -4.19, -4.1)
     prism_y(p, CLOTH_RED, [(0.5, 0.14), (9.1, 0.14), (9.1, 0.55), (0.5, 0.55)], -4.19, -4.1)
-    prism_x(p, CLOTH_RED, [(-4.39, 2.35), (-4.39, 2.47), (-4.1, 2.85), (-4.1, 2.73)], -1.55, 0.75)
+    if wrecked:                                                            # the awning hangs by one end
+        hull(p, CLOTH_RED, [(x, y, z - low) for x, low in ((-1.55, 0.0), (0.75, 1.7)) for y, z in ((-4.39, 2.35), (-4.39, 2.47), (-4.1, 2.85), (-4.1, 2.73))])
+    else:
+        prism_x(p, CLOTH_RED, [(-4.39, 2.35), (-4.39, 2.47), (-4.1, 2.85), (-4.1, 2.73)], -1.55, 0.75)
     p.box(METAL_DARK, (-6.0, -4.2, 4.95), (0.22, 0.14, 2.6))
-    chamfer_box(p, CLOTH_RED, (-6.0, -4.2, 6.55), (3.2, 0.34, 1.1), 0.1)
-    p.box("glow_cyan", (-6.0, -4.38, 6.55), (2.6, 0.04, 0.6))
-    for i in range(4):
-        p.box(PAINT_WHITE, (-6.9 + i * 0.6, -4.405, 6.55), (0.36, 0.03, 0.34))
-    hull(p, "glow_amber", [(-4.4 + x, -4.2 + y, 7.0 + z) for x, y, z in
-                           ((0.18, 0, 0), (-0.18, 0, 0), (0, 0.1, 0), (0, -0.1, 0), (0, 0, 0.1), (0, 0, -0.18))])
-    rod(p, METAL_DARK, (-4.5, -4.2, 6.9), (-4.35, -4.2, 7.0), 0.06, 0.06)
+    diner_sign(p, 0.3 if wrecked else 0.0)
+
+
+def diner_sign(p, tip):
+    """The lit sign on its pole; a damaged one has slipped round, lost letters and gone dark."""
+    def at(x, y, z):
+        return (-6.0 + x * math.cos(tip) + z * math.sin(tip), y, 6.3 - x * math.sin(tip) + z * math.cos(tip))
+
+    def block(colour, cx, y0, y1, cz, w, h):
+        hull(p, colour, [at(cx + sx * w / 2, y, cz + sz * h / 2) for sx in (-1, 1) for y in (y0, y1) for sz in (-1, 1)])
+
+    block(CLOTH_RED, 0.0, -4.37, -4.03, 0.25, 3.2, 1.1)
+    block(BLACK if tip else "glow_cyan", 0.0, -4.4, -4.36, 0.25, 2.6, 0.6)
+    for i in (0, 3) if tip else range(4):
+        block(PAINT_WHITE, -0.9 + i * 0.6, -4.42, -4.39, 0.25, 0.36, 0.34)
+    if not tip:
+        hull(p, "glow_amber", [(-4.4 + x, -4.2 + y, 7.0 + z) for x, y, z in
+                               ((0.18, 0, 0), (-0.18, 0, 0), (0, 0.1, 0), (0, -0.1, 0), (0, 0, 0.1), (0, 0, -0.18))])
+        rod(p, METAL_DARK, (-4.5, -4.2, 6.9), (-4.35, -4.2, 7.0), 0.06, 0.06)
 
 
 def diner_booths(p):
@@ -172,7 +246,7 @@ def diner():
     walls(p, plan, 3.4, sides)
     dress(p, plan, sides, trim=METAL_GALV)
     floors(p, plan, (0.15,))
-    p.box(SLOT_ROOF, (0, 0, 3.55), (18.0, 8.0, 0.24))
+    diner_roof(p)
     chamfer_box(p, METAL_GALV, (4.0, 1.0, 3.85), (2.2, 1.6, 0.44), 0.08)
     diner_front(p)
     diner_booths(p)

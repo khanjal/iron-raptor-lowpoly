@@ -4469,9 +4469,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1898,
+   "triangles": 2094,
    "size": [
-    27.6,
+    27.624,
     11.4,
     32.6
    ],
@@ -4485,29 +4485,29 @@
    "interactions": "models/FM_Barn_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Walls",
      "swatch": 5,
      "hex": "#8E2F2A"
     },
     {
-     "part": "Metal galv",
+     "part": "Doors and stalls",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Roof",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Concrete",
+     "part": "Foundation",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Wood light",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Wood dark",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "part": "Trim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ],
    "aliases": [
@@ -4531,11 +4531,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1902,
+   "triangles": 2348,
    "size": [
-    27.6,
+    29.102,
     11.4,
-    32.6
+    33.205
    ],
    "glb": "models/FM_Barn_Damaged_01.glb",
    "thumb": "thumbs/FM_Barn_Damaged_01.png",
@@ -4547,24 +4547,24 @@
    "interactions": "models/FM_Barn_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Walls",
+     "swatch": 64,
+     "hex": "#9A3A38"
     },
     {
-     "part": "Concrete",
+     "part": "Doors and stalls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Roof",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Foundation",
      "swatch": 46,
      "hex": "#9A9A94"
-    },
-    {
-     "part": "Rust",
-     "swatch": 4,
-     "hex": "#9A5A3A"
-    },
-    {
-     "part": "Wood grey",
-     "swatch": 38,
-     "hex": "#8B8578"
     }
    ],
    "aliases": [
@@ -4600,27 +4600,27 @@
    "interactions": "models/FM_ChickenCoop_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Walls",
      "swatch": 5,
      "hex": "#8E2F2A"
     },
     {
-     "part": "Metal galv",
+     "part": "Roof",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Wood grey",
+     "part": "Floor and run frame",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Hay",
+     "part": "Straw",
      "swatch": 45,
      "hex": "#D8BE6A"
     },
     {
-     "part": "Wood dark",
+     "part": "Nest box and roosts",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -4661,24 +4661,19 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Paint white",
+     "part": "Walls",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Concrete",
+     "part": "Foundation and floors",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Roof",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ],
    "aliases": [
@@ -4702,11 +4697,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3282,
+   "triangles": 3832,
    "size": [
-    25.424,
-    10.104,
-    22.312
+    26.657,
+    9.4,
+    22.912
    ],
    "glb": "models/FM_Farmhouse_Damaged_01.glb",
    "thumb": "thumbs/FM_Farmhouse_Damaged_01.png",
@@ -4717,19 +4712,19 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 38,
-     "hex": "#8B8578"
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
     },
     {
-     "part": "Concrete",
+     "part": "Foundation and floors",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Rust dark",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Roof",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ],
    "aliases": [
@@ -4750,7 +4745,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 896,
+   "triangles": 1204,
    "size": [
     2.3,
     2.95,
@@ -4767,9 +4762,9 @@
       0
      ],
      "pivot": [
-      -0.6,
+      -0.5985,
       0.0,
-      0.94
+      0.868
      ],
      "limit": 100,
      "rest": 0.0
@@ -4780,27 +4775,27 @@
    "interactions": "models/FM_Outhouse_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Walls",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Rust",
+     "part": "Roof",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
     {
-     "part": "Dead wood",
+     "part": "Trim",
      "swatch": 55,
      "hex": "#7A7064"
     },
     {
-     "part": "Wood dark",
+     "part": "Door",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Wood light",
+     "part": "Door braces and seat",
      "swatch": 0,
      "hex": "#C9A06A"
     }
@@ -4839,22 +4834,22 @@
    "interactions": "models/FM_Shed_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 4,
-     "hex": "#9A5A3A"
-    },
-    {
-     "part": "Wood grey",
+     "part": "Walls",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Concrete",
+     "part": "Roof",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Foundation",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Dead wood",
+     "part": "Trim",
      "swatch": 55,
      "hex": "#7A7064"
     }
@@ -4879,11 +4874,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 528,
+   "triangles": 862,
    "size": [
-    3.824,
+    4.642,
     3.5,
-    4.612
+    5.315
    ],
    "glb": "models/FM_Shed_Damaged_01.glb",
    "thumb": "thumbs/FM_Shed_Damaged_01.png",
@@ -4895,22 +4890,22 @@
    "interactions": "models/FM_Shed_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 4,
-     "hex": "#9A5A3A"
-    },
-    {
-     "part": "Wood grey",
+     "part": "Walls",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Concrete",
+     "part": "Roof",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Foundation",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Dead wood",
+     "part": "Trim",
      "swatch": 55,
      "hex": "#7A7064"
     }
@@ -4947,12 +4942,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tank",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Metal dark",
+     "part": "Dome",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Bands and ladder",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -4988,27 +4988,27 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Stonework",
      "swatch": 53,
      "hex": "#8A8A85"
     },
     {
-     "part": "Roof red",
+     "part": "Roof",
      "swatch": 90,
      "hex": "#8A3A2E"
     },
     {
-     "part": "Wood dark",
+     "part": "Posts and windlass",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Navy",
+     "part": "Water",
      "swatch": 20,
      "hex": "#2B3A55"
     },
     {
-     "part": "Rust dark",
+     "part": "Roof ribs",
      "swatch": 47,
      "hex": "#6B3A28"
     }
@@ -5046,29 +5046,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tower",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Metal dark",
+     "part": "Gearbox and braces",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Glass",
+     "part": "Wheel and crossbars",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Footings",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Water",
      "swatch": 41,
      "hex": "#9FC8D8"
-    },
-    {
-     "part": "Wood light",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
     }
    ],
    "aliases": [
@@ -5106,19 +5106,19 @@
    "interactions": "models/FM_Workshop_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Walls",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Concrete",
+     "part": "Foundation and floor",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
     }
    ],
    "aliases": [
@@ -5142,11 +5142,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 648,
+   "triangles": 936,
    "size": [
     13.024,
     5.2,
-    11.312
+    12.401
    ],
    "glb": "models/FM_Workshop_Damaged_01.glb",
    "thumb": "thumbs/FM_Workshop_Damaged_01.png",
@@ -5158,19 +5158,24 @@
    "interactions": "models/FM_Workshop_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "part": "Walls",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
-     "part": "Concrete",
+     "part": "Foundation and floor",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Rust dark",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Rust stains",
+     "swatch": 4,
+     "hex": "#9A5A3A"
     }
    ],
    "aliases": [
@@ -5202,12 +5207,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Door",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Wood light",
+     "part": "Panels",
      "swatch": 0,
      "hex": "#C9A06A"
     }
@@ -5292,12 +5297,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wall",
      "swatch": 67,
      "hex": "#A8553F"
     },
     {
-     "part": "Paint white",
+     "part": "Window trim",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -5317,7 +5322,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2120,
+   "triangles": 2088,
    "size": [
     18.6,
     7.4,
@@ -5332,29 +5337,29 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 90,
-     "hex": "#8A3A2E"
-    },
-    {
-     "part": "Stucco",
+     "part": "Walls",
      "swatch": 93,
      "hex": "#D9CDB5"
     },
     {
-     "part": "Concrete",
+     "part": "Foundation and floor",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Wood light",
-     "swatch": 0,
-     "hex": "#C9A06A"
+     "part": "Roof",
+     "swatch": 90,
+     "hex": "#8A3A2E"
     },
     {
-     "part": "Metal galv",
+     "part": "Stainless trim",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Red trim and booths",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ],
    "aliases": [
@@ -5376,11 +5381,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1996,
+   "triangles": 2354,
    "size": [
-    18.6,
-    7.4,
-    8.72
+    18.98,
+    7.837,
+    10.163
    ],
    "glb": "models/GB_Diner_Damaged_01.glb",
    "thumb": "thumbs/GB_Diner_Damaged_01.png",
@@ -5391,27 +5396,27 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
     },
     {
-     "part": "Wood grey",
-     "swatch": 38,
-     "hex": "#8B8578"
-    },
-    {
-     "part": "Concrete",
+     "part": "Foundation and floor",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Rust",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "part": "Roof",
+     "swatch": 90,
+     "hex": "#8A3A2E"
     },
     {
-     "part": "Cloth red",
+     "part": "Stainless trim",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Red trim and booths",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -5450,22 +5455,27 @@
    "interactions": "models/GB_Garage_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Walls",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Metal dark",
+     "part": "Roof",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Concrete",
+     "part": "Foundation",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Wood dark",
+     "part": "Trim",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Doors",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -5489,11 +5499,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 704,
+   "triangles": 956,
    "size": [
-    7.224,
+    8.323,
     4.3,
-    6.824
+    7.764
    ],
    "glb": "models/GB_Garage_Damaged_01.glb",
    "thumb": "thumbs/GB_Garage_Damaged_01.png",
@@ -5505,14 +5515,29 @@
    "interactions": "models/GB_Garage_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
     },
     {
-     "part": "Concrete",
+     "part": "Roof",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Foundation",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Trim",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Doors",
+     "swatch": 58,
+     "hex": "#7A5A44"
     }
    ],
    "aliases": [
@@ -5548,27 +5573,22 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Brick",
+     "part": "Walls and chimney",
      "swatch": 67,
      "hex": "#A8553F"
     },
     {
-     "part": "Shingle",
-     "swatch": 92,
-     "hex": "#5B5F66"
-    },
-    {
-     "part": "Concrete",
+     "part": "Foundation and floors",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Paint white",
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Trim",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -5592,10 +5612,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1282,
+   "triangles": 1724,
    "size": [
-    11.024,
-    6.654,
+    11.997,
+    6.18,
     10.912
    ],
    "glb": "models/GB_TownHouse_Damaged_01.glb",
@@ -5607,19 +5627,24 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Walls and chimney",
+     "swatch": 67,
+     "hex": "#A8553F"
     },
     {
-     "part": "Wood grey",
-     "swatch": 38,
-     "hex": "#8B8578"
-    },
-    {
-     "part": "Concrete",
+     "part": "Foundation and floors",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Trim",
+     "swatch": 93,
+     "hex": "#D9CDB5"
     }
    ],
    "aliases": [
@@ -5655,24 +5680,24 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Wallpaper",
+     "part": "Walls",
      "swatch": 60,
      "hex": "#D9C9A8"
     },
     {
-     "part": "Paint white",
+     "part": "Floor",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Trim and skirt",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Roof",
+     "swatch": 88,
+     "hex": "#9EA3A6"
     }
    ],
    "aliases": [
@@ -5694,11 +5719,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1710,
+   "triangles": 2222,
    "size": [
     17.7,
-    3.95,
-    5.25
+    4.261,
+    5.55
    ],
    "glb": "models/GB_Trailer_Damaged_01.glb",
    "thumb": "thumbs/GB_Trailer_Damaged_01.png",
@@ -5709,19 +5734,24 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 38,
-     "hex": "#8B8578"
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
     },
     {
-     "part": "Concrete",
+     "part": "Floor and piers",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Rust",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "part": "Roof",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Trim and skirt",
+     "swatch": 93,
+     "hex": "#D9CDB5"
     }
    ],
    "aliases": [
@@ -9502,11 +9532,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 100,
+   "triangles": 24,
    "size": [
     0.4,
     0.124,
-    0.215
+    0.21
    ],
    "glb": "models/FD_HayFlake_01.glb",
    "thumb": "thumbs/FD_HayFlake_01.png",
@@ -9515,9 +9545,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Straw",
+     "part": "Main",
      "swatch": 45,
      "hex": "#D8BE6A"
+    },
+    {
+     "part": "Band",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -9546,17 +9581,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Staves",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal dark",
+     "part": "Hoops",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Wood light",
+     "part": "Head",
      "swatch": 0,
      "hex": "#C9A06A"
     }
@@ -9590,7 +9625,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Stump",
      "swatch": 51,
      "hex": "#5A4630"
     },
@@ -9600,12 +9635,12 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Top face",
+     "part": "Cut top",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Axe handle",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -9625,11 +9660,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 584,
+   "triangles": 892,
    "size": [
     0.536,
     0.5,
-    0.534
+    0.551
    ],
    "glb": "models/GT_Crate_01.glb",
    "thumb": "thumbs/GT_Crate_01.png",
@@ -9643,8 +9678,8 @@
      ],
      "pivot": [
       0.0,
-      0.466,
-      -0.26
+      0.4644,
+      -0.272
      ],
      "limit": -110,
      "rest": 0.0
@@ -9655,12 +9690,12 @@
    "interactions": "models/GT_Crate_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Planks",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Edge battens",
+     "part": "Frame and battens",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -9694,7 +9729,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Sack",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -9704,7 +9739,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Wood dark",
+     "part": "Tie",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -9738,7 +9773,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pale logs",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -9776,12 +9811,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dark logs",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Alternate logs",
+     "part": "Pale logs",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -9820,12 +9855,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pale logs",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Alternate logs",
+     "part": "Dark logs",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -9858,12 +9893,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dark logs",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Alternate logs",
+     "part": "Pale logs",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -9903,22 +9938,22 @@
    "interactions": "models/FM_Generator_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame and engine",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Metal galv",
+     "part": "Engine fins and panel",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Top cover",
+     "part": "Fuel tank",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Black",
+     "part": "Caps and pull start",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -9949,12 +9984,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Straw",
      "swatch": 45,
      "hex": "#D8BE6A"
     },
     {
-     "part": "Wood dark",
+     "part": "Rings and net",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -9988,7 +10023,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Straw",
      "swatch": 45,
      "hex": "#D8BE6A"
     },
@@ -10061,12 +10096,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Churn",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Lid knob and handles",
+     "part": "Lid and handles",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -10097,27 +10132,27 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shirt",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Denim",
+     "part": "Overalls",
      "swatch": 12,
      "hex": "#3F5F8C"
     },
     {
-     "part": "Wood dark",
+     "part": "Post and hat",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Cream",
+     "part": "Face",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Hay",
+     "part": "Straw",
      "swatch": 45,
      "hex": "#D8BE6A"
     }
@@ -10150,7 +10185,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -10190,12 +10225,12 @@
    "interactions": "models/FM_WaterTrough_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Trough",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Legs",
+     "part": "Straps",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -10226,12 +10261,17 @@
    "interactions": "models/FM_DogHouse_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Walls",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Wood dark",
+     "part": "Roof",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Trim",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -10299,17 +10339,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Gate",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Gate posts",
+     "part": "Gate post",
      "swatch": 38,
      "hex": "#8B8578"
     },
     {
-     "part": "Metal dark",
+     "part": "Hinges and latch",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -10328,10 +10368,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 352,
+   "triangles": 630,
    "size": [
-    0.22,
-    1.34,
+    0.216,
+    1.336,
     0.423
    ],
    "glb": "models/GI_Mailbox_01.glb",
@@ -10346,8 +10386,8 @@
      ],
      "pivot": [
       0.0,
-      1.05,
-      0.206
+      1.042,
+      0.1995
      ],
      "limit": 90,
      "rest": 0.0
@@ -10355,12 +10395,12 @@
     "Flag": {
      "kind": "hinge",
      "axis": [
+      1,
       0,
-      0,
-      -1
+      0
      ],
      "pivot": [
-      0.1,
+      0.1045,
       1.2,
       -0.0
      ],
@@ -10373,19 +10413,14 @@
    "interactions": "models/GI_Mailbox_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 1,
-     "hex": "#6B4A2E"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Box",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Fabric grey",
-     "swatch": 65,
-     "hex": "#8A8D91"
+     "part": "Post",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ]
   },
@@ -10417,14 +10452,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 38,
-     "hex": "#8B8578"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Box",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Post",
+     "swatch": 38,
+     "hex": "#8B8578"
     }
    ]
   },
@@ -10442,11 +10477,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 184,
+   "triangles": 132,
    "size": [
     0.5,
-    0.239,
-    0.227
+    0.241,
+    0.22
    ],
    "glb": "models/GI_Toolbox_01.glb",
    "thumb": "thumbs/GI_Toolbox_01.png",
@@ -10464,7 +10499,7 @@
       -0.11
      ],
      "limit": -110,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
    "clips": [],
@@ -10508,22 +10543,22 @@
    "interactions": "models/GT_Wheelbarrow_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tray",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Wood light",
+     "part": "Handles",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Rubber",
+     "part": "Tyre and grips",
      "swatch": 15,
      "hex": "#2E2E32"
     },
     {
-     "part": "Metal galv",
+     "part": "Rim and hub",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -17353,17 +17388,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Leaves",
      "swatch": 50,
      "hex": "#4F7A32"
     },
     {
-     "part": "Corn leaf",
+     "part": "Light leaves",
      "swatch": 49,
      "hex": "#8DB752"
     },
     {
-     "part": "Bark",
+     "part": "Trunk and limbs",
      "swatch": 51,
      "hex": "#5A4630"
     }
@@ -17395,17 +17430,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Needles",
      "swatch": 52,
      "hex": "#2F5A3A"
     },
     {
-     "part": "Plant green",
+     "part": "Needle tips",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Bark",
+     "part": "Trunk",
      "swatch": 51,
      "hex": "#5A4630"
     }

@@ -14,7 +14,7 @@ What makes each one recognisable at 256 px. Sizes are those of the models they r
 - Wheelbarrow: flared tray with a raked nose, one fat tyre, long handles.
 - Barrel: bulging staves, iron hoops, sunk head. Milk can: shoulder, neck, mushroom lid, loop handles.
 - Jerrycan: pressed cross, three-bar handle, spout. Feed sack: plump, eared top, red label.
-- Stool: thick round seat, splayed legs, stretchers. Toolbox: red tray, domed lid, bar grip.
+- Stool: thick round seat, splayed legs, stretchers.
 - Hay: square bale with two twines and ragged ends; round bale with rolled rings; flake of layered straw.
 - Firewood (four): wedge-shaped split billets with pale and dark ends.
 - Chopping block: ringed stump with an axe. Fence: posts with pointed caps and rails.

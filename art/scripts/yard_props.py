@@ -10,7 +10,7 @@ from mathutils import Vector
 
 import common
 import props_lib
-from shapes import (BARK, BLACK, CLOTH_RED, HAY, HINGE, METAL_DARK, METAL_GALV, PAINT_WHITE, RUBBER, WOOD_DARK, WOOD_GREY, WOOD_LIGHT, chamfer_box,
+from shapes import (hinge_barrel, BARK, BLACK, CLOTH_RED, HAY, HINGE, METAL_DARK, METAL_GALV, PAINT_WHITE, RUBBER, WOOD_DARK, WOOD_GREY, WOOD_LIGHT, chamfer_box,
                     disc_y, hull, prism_x, prism_y, tube)
 
 Prop = props_lib.Prop
@@ -34,27 +34,31 @@ def mailbox_box(p):
     inner = arch_outline(0.088, 1.062, 0.088)
     for i in range(len(outer)):
         j = (i + 1) % len(outer)
-        liner = METAL_DARK if i else "fabric_grey"
+        liner = METAL_DARK
         prism_y(p, liner, [outer[i], outer[j], inner[j], inner[i]], -0.199, 0.188)
     prism_y(p, METAL_DARK, outer, 0.188, 0.2)
 
 
-def mailbox():
+def mailbox(ajar=0.0):
     """US rural mailbox: the round-topped tin box with its red flag, on a timber post with a braced arm."""
     p = Prop("GI_Mailbox_01")
     chamfer_box(p, WOOD_DARK, (0, 0.02, 0.515), (0.09, 0.09, 1.03), 0.018)
     chamfer_box(p, WOOD_DARK, (0, 0.0, 1.036), (0.15, 0.36, 0.028), 0.006)
     rod(p, WOOD_DARK, (0, -0.01, 0.78), (0, -0.14, 1.03), 0.05, 0.05)
     mailbox_box(p)
-    p.cyl(METAL_GALV, (0.091, 0.0, 1.2), 0.022, 0.028, n=8, axis="x")
+    p.cyl(METAL_GALV, (0.0915, 0.0, 1.2), 0.022, 0.025, n=12, axis="x")     # the flag's hub on the side of the box
     for s in (-1, 1):
         p.box(PAINT_WHITE, (s * 0.101, 0.09, 1.12), (0.004, 0.14, 0.05))
-    with p.part("Flap", pivot=(0.0, -0.206, 1.05), kind=HINGE, axis="x", limit=90):
+    y, z = -0.1995, 1.042                                                  # the flap's hinge, under the box's front lip
+    hinge_barrel(p, METAL_GALV, (-0.1, y, z), (0.1, y, z), 0.008, False, knuckles=5)
+    with p.part("Flap", pivot=(0.0, y, z), kind=HINGE, axis="x", limit=90, rest=ajar):
+        hinge_barrel(p, METAL_GALV, (-0.1, y, z), (0.1, y, z), 0.008, True, knuckles=5)
         prism_y(p, METAL_DARK, arch_outline(0.104, 1.05, 0.1), -0.212, -0.2)
         p.box(METAL_GALV, (0, -0.217, 1.225), (0.04, 0.012, 0.022))
-    with p.part("Flag", pivot=(0.1, 0.0, 1.2), kind=HINGE, axis="y", limit=90):
-        p.box(CLOTH_RED, (0.1105, 0.0, 1.277), (0.01, 0.024, 0.126))
-        p.box(CLOTH_RED, (0.11, 0.047, 1.3), (0.008, 0.08, 0.072))
+    with p.part("Flag", pivot=(0.1045, 0.0, 1.2), kind=HINGE, axis="x", limit=90):
+        p.cyl(CLOTH_RED, (0.1088, 0.0, 1.2), 0.019, 0.0068, n=12, axis="x")
+        p.box(CLOTH_RED, (0.1085, 0.0, 1.268), (0.008, 0.024, 0.13))
+        p.box(CLOTH_RED, (0.1085, 0.047, 1.3), (0.0072, 0.08, 0.072))
     p.slot(INSIDE, (0, 0, 1.062), (0.16, 0.34, 0.15))
     return p
 
@@ -198,12 +202,16 @@ def crate_side(p, axis, sign):
 
 
 def crate_lid(p):
-    """The crate's lid: three planks and two battens, hinged along the back."""
-    with p.part("Lid", pivot=(0.0, 0.26, 0.466), kind=HINGE, axis="x", limit=-110):
+    """The crate's lid: three planks and two battens, on a piano hinge along the top of the back."""
+    r = 0.012
+    y, z = 0.26 + r, 0.4644
+    hinge_barrel(p, METAL_DARK, (-0.255, y, z), (0.255, y, z), r, False)
+    with p.part("Lid", pivot=(0.0, y, z), kind=HINGE, axis="x", limit=-110):
+        hinge_barrel(p, METAL_DARK, (-0.255, y, z), (0.255, y, z), r, True)
         for x in (-0.172, 0.0, 0.172):
             p.box(WOOD_LIGHT, (x, 0, 0.4798), (0.17, 0.52, 0.03))
-        for y in (-0.19, 0.19):
-            p.box(WOOD_DARK, (0, y, 0.495), (0.5, 0.06, 0.01))
+        for by in (-0.19, 0.19):
+            p.box(WOOD_DARK, (0, by, 0.495), (0.5, 0.06, 0.01))
 
 
 def crate():
@@ -336,19 +344,6 @@ def hay_round():
     for y in (-0.28, 0.28):
         band = [common.ring_y(y + d, 0, 0.6, r, r, n=14, p=2.0) for d, r in ((-0.02, 0.59), (-0.02, 0.608), (0.02, 0.608), (0.02, 0.59), (-0.02, 0.59))]
         p.loft_rings(WOOD_DARK, band, cap=False)
-    return p
-
-
-def hay_flake():
-    """One slice off a bale: flat layered straw with a ragged edge and a length of cut twine."""
-    p = Prop("FD_HayFlake_01")
-    for i, (w, d, z, turn) in enumerate(((0.4, 0.19, 0.022, 0.0), (0.38, 0.2, 0.06, 0.012), (0.36, 0.18, 0.096, -0.01))):
-        half_w, half_d = w / 2, d / 2
-        outline = ((-half_w, -half_d * 0.8), (-half_w * 0.5, -half_d), (half_w * 0.6, -half_d * 0.9), (half_w, -half_d * 0.4),
-                   (half_w * 0.9, half_d * 0.8), (half_w * 0.2, half_d), (-half_w * 0.8, half_d * 0.9))
-        low, high = max(z - 0.024, 0.0), min(z + 0.024, 0.118)
-        hull(p, HAY, [(x + turn * (i + 1) * 0.3, y + turn, h) for h in (low, high) for x, y in outline])
-    tube(p, WOOD_DARK, [(0.09, -0.098, 0.02), (0.11, -0.04, 0.119), (0.085, 0.05, 0.12), (0.12, 0.095, 0.05)], [0.006] * 4, n=4)
     return p
 
 
@@ -496,7 +491,7 @@ def doghouse():
     for s in (-1, 1):
         prism_y(p, WOOD_LIGHT, [(s * 0.4, 0.02), (s * 0.17, 0.02), (s * 0.17, 0.4), (s * 0.4, 0.4)], -0.5, -0.46)
         prism_y(p, WOOD_LIGHT, [(s * 0.4, 0.4), (s * 0.17, 0.4), (s * 0.09, 0.51), (0, 0.55), (0, 0.69), (s * 0.4, 0.69)], -0.5, -0.46)
-        prism_y(p, WOOD_DARK, [(s * 0.48, 0.66), (0, 0.97), (0, 1.0), (s * 0.48, 0.71)], -0.58, 0.58)
+        prism_y(p, "dark_brown", [(s * 0.48, 0.66), (0, 0.97), (0, 1.0), (s * 0.48, 0.71)], -0.58, 0.58)
     p.box(PAINT_WHITE, (0, -0.505, 0.62), (0.28, 0.016, 0.07))
     frame = ((-0.17, 0.035), (-0.17, 0.4), (-0.09, 0.51), (0, 0.55), (0.09, 0.51), (0.17, 0.4), (0.17, 0.035))
     for (x0, z0), (x1, z1) in zip(frame, frame[1:]):
@@ -541,32 +536,5 @@ def scarecrow():
 
 
 # ===== toolbox ==================================================================================================
-def toolbox_lid(p):
-    """The domed steel lid with its carrying grip and two front latches, hinged along the back."""
-    with p.part("Lid", pivot=(0.0, 0.11, 0.14), kind=HINGE, axis="x", limit=-110):
-        prism_x(p, CLOTH_RED, [(-0.11, 0.14), (0.11, 0.14), (0.11, 0.165), (0.07, 0.19), (-0.07, 0.19), (-0.11, 0.165)], -0.25, 0.25)
-        for x in (-0.1, 0.1):
-            p.box(METAL_DARK, (x, 0, 0.202), (0.022, 0.024, 0.036))
-        tube(p, METAL_DARK, [(-0.12, 0, 0.224), (0.12, 0, 0.224)], [0.016, 0.016])
-        for x in (-0.15, 0.15):
-            p.box(METAL_GALV, (x, -0.114, 0.146), (0.035, 0.007, 0.03))
-
-
-def toolbox():
-    """A steel carry toolbox: an open red tray with a dark lining, end trims, a domed hinged lid and a bar handle."""
-    p = Prop("GI_Toolbox_01")
-    p.box(CLOTH_RED, (0, 0, 0.008), (0.49, 0.21, 0.016))
-    p.box(METAL_DARK, (0, 0, 0.018), (0.46, 0.18, 0.006))
-    for y in (-0.102, 0.102):
-        p.box(CLOTH_RED, (0, y, 0.071), (0.5, 0.015, 0.134))
-    for x in (-0.242, 0.242):
-        p.box(CLOTH_RED, (x, 0, 0.07), (0.015, 0.2, 0.13))
-    for x in (-0.15, 0.15):
-        p.box(METAL_DARK, (x, -0.109, 0.11), (0.03, 0.006, 0.035))
-    toolbox_lid(p)
-    p.slot(INSIDE, (0, 0, 0.022), (0.44, 0.18, 0.1))
-    return p
-
-
 YARD = (crate, wheelbarrow, generator, gate, barrel, milk_can, jerrycan, feed_sack, stool, hay_square, hay_round, firewood_stack, firewood_triangle,
-        firewood_small, firewood_loose, chopping_block, fence_section, mailbox_post, water_trough, doghouse, scarecrow, hay_flake, toolbox, mailbox)
+        firewood_small, firewood_loose, chopping_block, fence_section, mailbox_post, water_trough, doghouse, scarecrow, mailbox)

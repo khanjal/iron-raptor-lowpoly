@@ -29,36 +29,36 @@ for _m in (common, props_lib, shapes):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
+import wrecks
 import bldg_parts
 import farm_buildings
 import town_buildings
-for _m in (bldg_parts, farm_buildings, town_buildings):
+import wreck_plans
+for _m in (wrecks, bldg_parts, wreck_plans, farm_buildings, town_buildings):
     importlib.reload(_m)
 from bldg_parts import SLOT_BASE, SLOT_DOOR, SLOT_FLOOR, SLOT_ROOF, SLOT_TRIM, SLOT_WALL
 
 SKINS = {   # logical colour -> palette colour
-    "White": {SLOT_WALL: "paint_white", SLOT_TRIM: "paint_white", SLOT_ROOF: "metal_dark", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_light", SLOT_BASE: "concrete"},
+    "White": {SLOT_WALL: "paint_white", SLOT_TRIM: "porcelain", SLOT_ROOF: "metal_dark", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "concrete", SLOT_BASE: "concrete"},
     "Yellow": {SLOT_WALL: "siding_yellow", SLOT_TRIM: "paint_white", SLOT_ROOF: "roof_red", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_light", SLOT_BASE: "concrete"},
     "Blue": {SLOT_WALL: "siding_blue", SLOT_TRIM: "paint_white", SLOT_ROOF: "shingle", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_light", SLOT_BASE: "concrete"},
     "Green": {SLOT_WALL: "siding_green", SLOT_TRIM: "paint_white", SLOT_ROOF: "roof_green", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_light", SLOT_BASE: "concrete"},
     "Grey": {SLOT_WALL: "siding_grey", SLOT_TRIM: "paint_white", SLOT_ROOF: "shingle", SLOT_DOOR: "tractor_green", SLOT_FLOOR: "wood_grey", SLOT_BASE: "concrete"},
-    "Brick": {SLOT_WALL: "brick", SLOT_TRIM: "paint_white", SLOT_ROOF: "shingle", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_light", SLOT_BASE: "concrete"},
+    "Brick": {SLOT_WALL: "brick", SLOT_TRIM: "paint_white", SLOT_ROOF: "shingle", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "concrete", SLOT_BASE: "concrete"},
     "Stone": {SLOT_WALL: "rock", SLOT_TRIM: "wood_dark", SLOT_ROOF: "roof_red", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_dark", SLOT_BASE: "rock"},
     "Log": {SLOT_WALL: "log", SLOT_TRIM: "wood_dark", SLOT_ROOF: "roof_green", SLOT_DOOR: "wood_light", SLOT_FLOOR: "wood_dark", SLOT_BASE: "rock"},
     "Block": {SLOT_WALL: "concrete", SLOT_TRIM: "metal_dark", SLOT_ROOF: "metal_galv", SLOT_DOOR: "metal_dark", SLOT_FLOOR: "concrete", SLOT_BASE: "concrete"},
-    "Metal": {SLOT_WALL: "metal_galv", SLOT_TRIM: "metal_dark", SLOT_ROOF: "metal_galv", SLOT_DOOR: "metal_dark", SLOT_FLOOR: "concrete", SLOT_BASE: "concrete"},
+    "Metal": {SLOT_WALL: "metal_galv", SLOT_TRIM: "metal_dark", SLOT_ROOF: "shingle", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "concrete", SLOT_BASE: "concrete"},
     "Weathered": {SLOT_WALL: "wood_grey", SLOT_TRIM: "dead_wood", SLOT_ROOF: "rust", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_grey", SLOT_BASE: "concrete"},
-    "Red": {SLOT_WALL: "barn_red", SLOT_TRIM: "paint_white", SLOT_ROOF: "metal_galv", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_grey", SLOT_BASE: "concrete"},
-    "Beige": {SLOT_WALL: "wallpaper", SLOT_TRIM: "paint_white", SLOT_ROOF: "metal_galv", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_light", SLOT_BASE: "concrete"},
+    "Red": {SLOT_WALL: "barn_red", SLOT_TRIM: "paint_white", SLOT_ROOF: "metal_galv", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "concrete", SLOT_BASE: "concrete"},
+    "Beige": {SLOT_WALL: "wallpaper", SLOT_TRIM: "paint_white", SLOT_ROOF: "siding_grey", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "concrete", SLOT_BASE: "concrete"},
     "Teal": {SLOT_WALL: "trailer_teal", SLOT_TRIM: "paint_white", SLOT_ROOF: "paint_white", SLOT_DOOR: "paint_white", SLOT_FLOOR: "wood_light", SLOT_BASE: "concrete"},
-    "Cream": {SLOT_WALL: "stucco", SLOT_TRIM: "tractor_green", SLOT_ROOF: "roof_red", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "wood_light", SLOT_BASE: "concrete"},
+    "Cream": {SLOT_WALL: "stucco", SLOT_TRIM: "tractor_green", SLOT_ROOF: "roof_red", SLOT_DOOR: "wood_dark", SLOT_FLOOR: "concrete", SLOT_BASE: "concrete"},
 }
 
-WRECK = {   # applied after the skin for the Damaged condition: paint faded, metal rusted, glass dark
-    "paint_white": "concrete", "siding_yellow": "wood_grey", "siding_blue": "siding_grey", "siding_green": "dead_wood", "siding_grey": "dead_wood",
-    "brick": "rust_dark", "stucco": "wood_grey", "trailer_teal": "dead_wood", "wallpaper": "wood_grey", "barn_red": "rust_dark",
-    "wood_dark": "rust_dark", "wood_light": "wood_grey", "metal_galv": "rust", "metal_dark": "rust_dark", "roof_red": "rust_dark",
-    "roof_green": "dead_wood", "shingle": "rust_dark", "glass": "screen", "clear_glass": "screen", "tractor_green": "dead_wood", "log": "wood_dark", "rock": "dead_wood",
+WRECK = {   # applied after the skin for the Damaged condition: the building keeps its own colours, faded (rust is added only on metal)
+    "paint_white": "stucco", "siding_yellow": "wallpaper", "siding_blue": "siding_grey", "barn_red": "fabric_red", "wood_dark": "fabric_brown",
+    "wood_light": "wood_grey", "tractor_green": "fabric_green", "porcelain": "linen",
 }
 
 
@@ -86,13 +86,17 @@ def _build_skin(key, fn, folder, cond, skin):
     if cond == "Damaged":
         theme = {**WRECK, **{k: WRECK.get(v, v) for k, v in theme.items()}}          # literal colours (glass, trim...) rot too
     props_lib.THEME = theme
+    wrecks.ACTIVE.clear()
+    if cond == "Damaged":
+        wrecks.ACTIVE.update(wrecks.plan_for(key))
     try:
         prop = fn()
+        if "extras" in wrecks.ACTIVE:
+            wrecks.ACTIVE["extras"](prop)
     finally:
         props_lib.THEME = {}
+        wrecks.ACTIVE.clear()
     prop.name = f"{prop.name}_{skin}" + ("" if cond == "New" else "_Damaged") + "_01"
-    if cond == "Damaged":
-        prop.damage(seed=sum(ord(c) for c in prop.name) % 1000, drop=0.10, tilt=0.0, grime=8, max_part=0.6, grime_scale=4.0, prune=True)
     obj, coll = prop.finish()
     common.export_fbx(coll, f"Assets/Art/{folder}/Buildings/{key.title().replace('_', '')}/{prop.name}.fbx")
     return obj

@@ -82,6 +82,15 @@ def disc_y(p, colour, centre, radius, depth, n=8):
     p.cyl(colour, centre, radius, depth, n=n, axis="y")
 
 
+def hinge_barrel(p, colour, a, b, radius, moving, knuckles=7):
+    """Every other knuckle of a piano hinge from a to b on the hinge axis: call it on the body (moving=False) and inside the part (moving=True).
+    The knuckles meet end to end; the leaf and the frame stay at least `radius` from the axis, so the barrel fills the slot between them."""
+    start, step = Vector(a), (Vector(b) - Vector(a)) / knuckles
+    gap = step.normalized() * 0.0004
+    for k in range(1 if moving else 0, knuckles, 2):
+        tube(p, colour, [start + step * k + gap, start + step * (k + 1) - gap], [radius, radius], n=12)
+
+
 @contextmanager
 def turned(p, degrees_about_z):
     """Everything added inside is turned about the model's vertical axis."""
