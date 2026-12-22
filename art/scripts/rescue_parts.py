@@ -335,16 +335,17 @@ def interp_top(belt, y):
     return fv.interp(belt, y)
 
 
-def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_back=None, rear_seats=0):
+def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_back=None, rear_seats=0, upright=False):
     """The crew's end of a bonneted cab from the cowl to y_back: two doors with windows and mirrors, a curved windscreen, a bevelled roof,
-    seats, a dash and a wheel on the left (+X)."""
+    seats, a dash and a wheel on the left (+X). upright: the sides stay the body's full width up to the roof, as on a van."""
     belt = [(y_cowl - 0.2, z_belt), (y_back, z_belt)]
     screen = ((y_cowl + 0.02, z_belt + 0.005), (y_cowl + 0.36, z_roof - 0.008))
     wide = (hw - 0.085, hw - 0.14)
     door0 = y_cowl + 0.035
     door1 = y_back - 0.09 if y_door_back is None else y_door_back
     zb = floor - 0.07
-    win = (hw - 0.045, hw - 0.095)
+    win = (hw - 0.004, hw - 0.012) if upright else (hw - 0.045, hw - 0.095)
+    post, rail, roof_hw = (hw, hw, hw) if upright else (hw - 0.02, hw - 0.045, hw - 0.075)
     top = z_roof - 0.1
     for s, side in ((1, "L"), (-1, "R")):
         fv.side_body(p, body, s * hw, y_cowl, door0 - fv.DOOR_R - fv.GAP, zb - 0.1, belt, drop=0.14)
@@ -362,12 +363,12 @@ def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_b
         fv.screen_pillar(p, body, s, screen, wide, ((win[0], door0 + 0.12, z_belt), (win[1], door0 + 0.38, top)), 0.06)
         for lo, hi, colour in bands(zb - 0.1, z_roof - 0.02, stripes, body):         # the post behind the door
             fv.span(p, colour, s * (hw - 0.09 if lo > z_belt - 0.2 else hw - 0.07), s * hw, door1 + 0.003, y_back, lo, min(hi, z_belt))
-        fv.span(p, body, s * (win[1] - 0.04), s * (hw - 0.02), door1 - 0.05, y_back, z_belt - 0.01, z_roof - 0.001)
-        fv.span(p, body, s * (win[1] - 0.05), s * (hw - 0.045), y_cowl + 0.3, y_back, top + 0.022, z_roof + 0.001)
+        fv.span(p, body, s * (win[1] - 0.04), s * post, door1 - 0.05, y_back, z_belt - 0.01, z_roof - 0.001)
+        fv.span(p, body, s * (win[1] - 0.05), s * rail, y_cowl + 0.3, y_back, top + 0.022, z_roof + 0.001)
         fv.span(p, body, s * (hw - 0.075), s * (hw - 0.005), door0 - 0.01, door1 + 0.01, zb - 0.1, zb - 0.002)
         fv.belt_strap(p, s, (hw - 0.09, door1 - 0.02, floor + 0.15), (hw - 0.14, door1 - 0.02, z_roof - 0.3))
-    roof(p, body, [(y_cowl + 0.32, hw - 0.14, z_roof - 0.002, z_roof + 0.04), (y_cowl + 0.55, hw - 0.075, z_roof - 0.002, z_roof + 0.1),
-                   (y_back + 0.01, hw - 0.075, z_roof - 0.002, z_roof + 0.11)])
+    roof(p, body, [(y_cowl + 0.32, roof_hw - 0.06, z_roof - 0.002, z_roof + 0.04), (y_cowl + 0.55, roof_hw, z_roof - 0.002, z_roof + 0.1),
+                   (y_back + 0.01, roof_hw, z_roof - 0.002, z_roof + 0.11)])
     fv.span(p, body, -hw + 0.1, hw - 0.1, y_cowl + 0.33, y_cowl + 0.42, z_roof - 0.03, z_roof + 0.002)
     for lo, hi, colour in ((floor - 0.02, z_belt, body), (z_roof - 0.15, z_roof, body)):
         fv.span(p, colour, -hw + 0.07, hw - 0.07, y_back - 0.045, y_back - 0.002, lo, hi)

@@ -5,9 +5,10 @@ The GLBs are read in Blender's axes: x the driver's side, -y forward, z up.
 """
 import json
 import math
+import struct
 import unittest
 
-from tests.test_furniture_hinges import ROOT, triangles
+from tests.test_furniture_hinges import ROOT, accessor, add, read_glb, rotate, triangles
 
 MODELS = ROOT / "site" / "models"
 BUDGET = {"GV_Ambulance_TypeI_01": 9500, "GV_Ambulance_TypeII_01": 9000, "GV_Ambulance_TypeIII_01": 9500, "GV_Fire_Pumper_01": 10000}
@@ -122,7 +123,115 @@ def _inside(q, shape):
     return False
 
 
+LETTERED = AMBULANCES + ("GV_Fire_Pumper_01", "GV_Fire_Ladder_01", "GV_Fire_Tanker_01", "GV_Fire_Chief_01", "GV_Ambulance_Classic_01",
+                          "GV_Fire_Classic_01")
+CLEAR = 0.02                                        # m: between a word and a lamp's bezel or a window's frame
+
+
+def coloured(aid):
+    """[(node, triangle, swatch)]: every triangle in Blender's axes, the swatch told by its place in the palette and the glass."""
+    doc, blob = read_glb(MODELS / f"{aid}.glb")
+    roles = set(sidecar(aid)["parts"])
+    out = []
+
+    def uvs(index):
+        acc = doc["accessors"][index]
+        view = doc["bufferViews"][acc["bufferView"]]
+        start = view.get("byteOffset", 0) + acc.get("byteOffset", 0)
+        stride = view.get("byteStride", 8)
+        return [struct.unpack_from("<2f", blob, start + i * stride) for i in range(acc["count"])]
+
+    def walk(index, place, owner):
+        node = doc["nodes"][index]
+
+        def here(v, node=node):
+            return place(add(rotate(node.get("rotation", (0, 0, 0, 1)), v), node.get("translation", (0, 0, 0))))
+
+        owner = node.get("name") if node.get("name") in roles else owner
+        for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else ():
+            glass = "glass" in doc["materials"][prim["material"]]["name"].lower()
+            points = [here(v) for v in accessor(doc, blob, prim["attributes"]["POSITION"])]
+            points = [(q[0], -q[2], q[1]) for q in points]
+            where = uvs(prim["attributes"]["TEXCOORD_0"])
+            order = [i[0] for i in accessor(doc, blob, prim["indices"])]
+            for k in range(0, len(order), 3):
+                ids = order[k:k + 3]
+                swatch = "glass" if glass else tuple(round(c, 3) for c in where[ids[0]])
+                out.append((owner, tuple(points[i] for i in ids), swatch))
+        for child in node.get("children", ()):
+            walk(child, here, owner)
+
+    for top in doc["scenes"][doc.get("scene", 0)]["nodes"]:
+        walk(top, lambda v: v, "")
+    return out
+
+
+def words(faces):
+    """[(axis, at, low, high)]: rows of four or more letter-sized shapes of one colour, one height and one foot on a flat face.
+    low and high are (along, up)."""
+    planes = {}
+    for _, tri, swatch in faces:
+        for axis in (0, 1):
+            if swatch != "glass" and max(p[axis] for p in tri) - min(p[axis] for p in tri) < 1e-4:
+                planes.setdefault((axis, round(tri[0][axis], 3), swatch), []).append([(p[1 - axis], p[2]) for p in tri])
+    found = []
+    for (axis, at, _), flat in planes.items():
+        rows = {}
+        for shape in _joined(flat):
+            us, vs = [p[0] for t in shape for p in t], [p[1] for t in shape for p in t]
+            h = max(vs) - min(vs)
+            if 0.08 < h < 0.3 and max(us) - min(us) < 1.05 * h:
+                rows.setdefault((round(min(vs), 2), round(h, 2)), []).append((min(us), max(us), min(vs), max(vs)))
+        for letters in rows.values():
+            run = []
+            for box in sorted(letters) + [(1e9, 1e9, 0, 0)]:
+                if run and box[0] - run[-1][1] > 0.6 * (run[-1][3] - run[-1][2]):
+                    if len(run) >= 4:
+                        found.append((axis, at, (run[0][0], run[0][2]), (run[-1][1], run[0][3])))
+                    run = []
+                run.append(box)
+    return found
+
+
+def covered(word, things):
+    """The names of the things (name, triangle) standing over or cut through a word, seen face on."""
+    axis, at, low, high = word
+    hit = set()
+    for name, tri in things:
+        if min(abs(p[axis] - at) for p in tri) > 0.12:
+            continue
+        us, vs = [p[1 - axis] for p in tri], [p[2] for p in tri]
+        if min(us) < high[0] + CLEAR and max(us) > low[0] - CLEAR and min(vs) < high[1] + CLEAR and max(vs) > low[1] - CLEAR:
+            hit.add(name)
+    return hit
+
+
 class Rescue(unittest.TestCase):
+    def test_no_lamp_or_window_on_the_lettering(self):
+        for aid in LETTERED:
+            if not (MODELS / f"{aid}.glb").exists():
+                continue
+            faces = coloured(aid)
+            things = [(node if node.startswith("Light") else "window", tri) for node, tri, swatch in faces
+                      if node.startswith("Light") or swatch == "glass"]
+            found = words(faces)
+            self.assertGreaterEqual(len(found), 2, f"{aid}: its lettering was not found")
+            if aid.startswith("GV_Ambulance_Type"):
+                self.assertTrue(any(axis == 1 and at > 0 for axis, at, _, _ in found), f"{aid}: no lettering at the back")
+            for word in found:
+                self.assertEqual(covered(word, things), set(), f"{aid} word at {'xy'[word[0]]}={word[1]}")
+
+    def test_a_made_up_lamp_on_a_word_is_caught(self):
+        def slab(u0, u1, z0, z1, x=1.0):
+            a, b, c, d = (x, u0, z0), (x, u1, z0), (x, u1, z1), (x, u0, z1)
+            return [(a, b, c), (a, c, d)]
+
+        faces = [("", tri, "ink") for k in range(4) for tri in slab(0.2 * k, 0.2 * k + 0.1, 1.0, 1.2)]
+        word = words(faces)
+        self.assertEqual(len(word), 1)
+        self.assertEqual(covered(word[0], [("Light_L", slab(0.3, 0.4, 1.3, 1.4, 1.02)[0])]), set())
+        self.assertEqual(covered(word[0], [("window", slab(0.3, 0.4, 1.1, 1.4, 0.99)[0])]), {"window"})
+
     def test_budgets_and_the_us_tag(self):
         entries = manifest()
         for aid, most in BUDGET.items():

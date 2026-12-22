@@ -102,7 +102,7 @@ def wagon(name="GV_Ambulance_Classic_01"):
         rp.panel(p, body, face, s * (hw - 0.088), 0.6, 2.7, 1.67, 1.87, deep=0.01, text=rp.US["words"]["ambulance"], ink=stripe,
                  h=0.15, foot=1.695)
     half = hw - 0.14
-    amb.rear_doors(p, hw, y1, 0.45, 1.66, body, stripes, half)
+    amb.rear_doors(p, hw, y1, 0.45, 1.66, body, stripes, half, win=(1.15, 1.5))
     fv.span(p, body, -(hw - 0.09), hw - 0.09, y1 - 0.05, y1 - 0.001, 1.659, 1.9)
     rp.roof(p, body, [(y_cab - 0.02, hw - 0.12, 1.64, 1.9), (0.55, hw - 0.09, 1.899, 1.96), (y1 + 0.01, hw - 0.09, 1.899, 1.96)])
     amb.interior_trim(p, 0.45, hw - rp.WALL, y_cab - 0.02, y1 - rp.WALL + 0.001, 1.9)

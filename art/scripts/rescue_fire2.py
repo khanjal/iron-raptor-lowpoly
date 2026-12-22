@@ -126,7 +126,7 @@ def bonneted(p, hw, r, y_nose, y_cowl, y_back, rear_axles, floor=0.95):
     front = y_cowl - (r + rp.ARCH_GAP) - 0.015
     rp.wheels(p, [(front, r, hw)] + [(y, r, hw) for y in rear_axles], 0.3, dual=tuple(range(1, 1 + len(rear_axles))))
     z_front, z_cowl, belt, roof_z = floor + 0.62, floor + 0.73, floor + 0.78, floor + 1.45
-    stripes = [(belt - 0.36, belt - 0.18, WHITE_STRIPE)]
+    stripes = [(floor + 0.24, floor + 0.42, WHITE_STRIPE)]
     rp.nose(p, RED, hw, y_nose, y_cowl, z_front, z_cowl, floor - 0.12, front, r, floor - 0.2, stripes)
     rp.cab(p, RED, hw, y_cowl, y_back, floor, belt, roof_z, stripes)
     for s in (-1, 1):
@@ -152,6 +152,7 @@ def oval(y, a, b, zc, n=20):
 
 def tanker(name="GV_Fire_Tanker_01"):
     p = props_lib.Prop(name)
+    stripes = [(1.19, 1.37, WHITE_STRIPE)]
     hw, r, axles, y1 = 1.22, 0.52, (2.4, 3.75), 4.75
     front = bonneted(p, hw, r, -4.3, -2.85, -1.45, axles)
     rp.frame_rails(p, -4.2, y1 - 0.1, 0.5, 0.72)
@@ -161,13 +162,14 @@ def tanker(name="GV_Fire_Tanker_01"):
         fv.span(p, fv.DARK, -0.7, 0.7, y - 0.08, y + 0.08, 0.7, 1.3)
     p.cyl(fv.TRIM, (0, 0.2, 2.42), 0.3, 0.1, n=12, axis="z")                       # the fill hatch
     for s, face in ((1, "+x"), (-1, "-x")):
-        rp.skirt(p, s, hw, -1.25, 1.55, 0.62, 1.12, RED)
-        rp.skirt(p, s, hw, 1.55, y1 - 0.15, 0.62, 1.12, RED, [(y, r) for y in axles])
+        rp.skirt(p, s, hw, -1.25, 1.55, 0.62, 1.19, RED)
+        rp.skirt(p, s, hw, 1.55, y1 - 0.15, 0.62, 1.19, RED, [(y, r) for y in axles])
+        rp.wall(p, s, hw, -1.25, y1 - 0.15, 1.19, 1.4, RED, (), stripes)
         for y in axles:
             rp.arch_trim(p, s, hw, hw - 0.7, y, r, 0.62)
-        fv.span(p, fv.TRIM, s * 0.65, s * (hw + 0.004), -1.26, y1 - 0.15, 1.118, 1.16)      # walkway over the fenders
+        fv.span(p, fv.TRIM, s * 0.65, s * (hw + 0.004), -1.26, y1 - 0.15, 1.398, 1.44)      # walkway over the fenders
         rp.panel(p, RED, face, s * 1.212, -0.1, 1.9, 1.62, 1.94, deep=0.08, text=FIRE, ink=INK, h=0.24, foot=1.66)
-    for x, z in ((hw - 0.1, 1.25), ):                                              # hard suction hose on the walkway, under the word
+    for x, z in ((hw - 0.06, 1.53), ):                                              # hard suction hose on the walkway, under the word
         fv._barrel(p, fv.TYRE, (x, 1.5, z), 0.09, 4.6, "y", n=10)
         for y in (-0.75, 3.75):
             fv._barrel(p, "gold", (x, y, z), 0.105, 0.14, "y", n=10)
@@ -177,7 +179,7 @@ def tanker(name="GV_Fire_Tanker_01"):
     fv._rod(p, fv.TRIM, (0.75, 4.55, 1.1), (0.75, 4.55, 2.2), 0.04)
     rp.tank(p, 1, hw - 0.3, -1.35, -0.35, 0.45, 0.19, frame_x=0.44)
     rp.rear_step(p, hw, y1, y1 - 0.15, 0.55, 0.72)
-    fv.span(p, fv.DARK, -hw + 0.02, hw - 0.02, y1 - 0.2, y1 + 0.001, 0.7, 1.12)
+    fv.span(p, fv.DARK, -hw + 0.02, hw - 0.02, y1 - 0.2, y1 + 0.001, 0.7, 1.19)
     rear_lamps(p, hw, y1, 0.92)
     fv.driveline(p, front + 0.5, axles[0] - 0.3, axles[0], 0.5, r)
     return p
@@ -188,16 +190,18 @@ def brush(name="GV_Fire_Brush_01"):
     hw, r, rear, y1, floor = 1.05, 0.45, 1.65, 3.05, 0.85
     front = bonneted(p, hw, r, -3.2, -1.8, -0.55, (rear,), floor)
     rp.frame_rails(p, -3.1, y1 - 0.05, 0.44, 0.62)
+    stripes = [(floor + 0.24, floor + 0.42, WHITE_STRIPE)]
     lockers = [(-0.35, 0.75, 0.72, 1.3), (2.35, 2.98, 0.72, 1.3)]
     number = 0
     for s, side in ((1, "L"), (-1, "R")):
-        rp.skirt(p, s, 1.17, 0.85, 2.3, 0.62, 1.38, RED, [(rear, r)])
+        rp.skirt(p, s, 1.17, 0.85, 2.3, 0.62, stripes[0][0], RED, [(rear, r)])
+        rp.wall(p, s, 1.17, 0.85, 2.3, stripes[0][0], 1.38, RED, (), stripes)
         for a, b in ((-0.45, 0.85), (2.3, y1)):
             rp.skirt(p, s, 1.17, a, b, 0.62, 0.72, RED)
-            rp.wall(p, s, 1.17, a, b, 0.72, 1.38, RED, [h for h in lockers if a < h[0] < b])
+            rp.wall(p, s, 1.17, a, b, 0.72, 1.38, RED, [h for h in lockers if a < h[0] < b], stripes)
         for k, (a, b, c, d) in enumerate(lockers, 1):
             number += 1
-            rp.compartment(p, f"Locker_{side}{k}", s, 1.17, a, b, c, d, RED, f"Cargo_{number}", depth=0.4)
+            rp.compartment(p, f"Locker_{side}{k}", s, 1.17, a, b, c, d, RED, f"Cargo_{number}", stripes, depth=0.4)
         rp.arch_trim(p, s, 1.17, 0.6, rear, r, 0.62)
     fv.span(p, fv.TRIM, -1.18, 1.18, -0.46, y1, 1.378, 1.42)                        # the flat bed
     for y in (-0.2, rear - 0.6, y1 - 0.3):
