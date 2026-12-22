@@ -18,16 +18,27 @@ TYPES = ("animals/fish/", "animals/sea/")
 MOVE = {"Swim", "Walk"}
 STARFISH = "animals/sea/starfish"
 IDLE_ONLY = {STARFISH}
+OCTOPUS_TYPE = "animals/sea/octopus"
+JELLY_TYPE = "animals/sea/jellyfish"
+CRAB_TYPE = "animals/sea/crab"
+SEAHORSE = "animals/fish/seahorse"
 LENGTH = {"animals/fish/perch": 0.25, "animals/fish/trout": 0.40, "animals/fish/clownfish": 0.10, "animals/fish/blue-tang": 0.25,   # metres, nose to tail
           "animals/fish/great-white": 4.5, "animals/fish/hammerhead": 3.0, "animals/fish/manta": 2.85, "animals/sea/dolphin": 2.6,
           "animals/sea/orca": 7.0, "animals/sea/whale": 14.0, "animals/sea/seal": 1.75, "animals/sea/turtle": 1.33,
-          "animals/sea/octopus": 0.89, "animals/sea/jellyfish": 0.307, "animals/sea/crab": 0.18, STARFISH: 0.20}
+          OCTOPUS_TYPE: 0.89, JELLY_TYPE: 0.307, CRAB_TYPE: 0.18, STARFISH: 0.20}
 # these are measured across (the larger horizontal span: curled arms, bell, legs), the others nose to tail
-ACROSS = {"animals/sea/octopus", "animals/sea/jellyfish", "animals/sea/crab", STARFISH}
+ACROSS = {OCTOPUS_TYPE, JELLY_TYPE, CRAB_TYPE, STARFISH}
+# group 4, the fish
+LENGTH.update({"animals/fish/tuna": 2.0, "animals/fish/swordfish": 3.0, "animals/fish/whale-shark": 10.0, "animals/fish/goldfish": 0.15,
+               "animals/fish/pufferfish": 0.25, "animals/fish/flounder": 0.40, "animals/fish/moray-eel": 1.2, SEAHORSE: 0.15})
+# group 5, the large mammals; the sea lion sits up, so it spans less than it is long
+LENGTH.update({"animals/sea/blue-whale": 25.0, "animals/sea/sea-lion": 1.7, "animals/sea/walrus": 3.2, "animals/sea/manatee": 3.0})
+TALL = {SEAHORSE}     # these are measured from the floor up
 # ids whose colours do not mirror left to right, and why
 OCTOPUS, CRAB = "GN_Octopus_01", "GN_ShoreCrab_01"
 ONE_SIDED = {OCTOPUS,                    # the funnel is on one side, as in life
              CRAB,                       # one claw is larger than the other
+             "GN_Flounder_01",           # both eyes and the twisted mouth are on the upper side, not mirrored, as in life
              "GN_Shell_Whelk_01", "GN_Shell_Conch_01",                        # spiral shells
              "GN_Coral_Branch_01", "GN_Coral_Brain_01", "GN_Coral_Fan_01"}    # corals grow irregularly
 TRIANGLES = 2700
@@ -48,6 +59,18 @@ GLINT = (BLACK, WHITE)                             # the swatches of an eye: a d
 EYE_SWATCHES = {OCTOPUS: (BLACK, "golden")}      # a golden eye with a bar (the crab's black bead on a stalk has the usual glint)
 MEMBRANE = 8                # a shell joined at rest to this many limbs is a membrane between them
 WITHOUT_EYES = {"GN_Jellyfish_01", "GN_Starfish_01"}
+CAP = 0.04                   # of the length, how wide (at its narrowest) a flat end of a body may be
+CAP_EDGE = 30                # degrees: a flat end shows as a disc only where the skin turns away from it by more than this
+CAP_FACES = 6                # triangles: the capped end of a loft is a polygon of many
+FLAT_ONE = 0.999             # the cosine between the normals of triangles in one plane
+PUFF = (0.035, 0.85, 0.35)   # a ball: at least this long (of the length), this round (a sphere is 1) and this much of it outside the body
+STEP = 0.003                 # of the length, how much the half width may jump within one slice of STEP_SLICE
+STEP_SLICE = 0.01            # of the length
+STEP_SPAN = (0.15, 0.85)     # of the body; the two ends round off quickly
+# bodies that are not one loft along the length: wings, an upright or bent body, legs, arms, a bell, and the puffed-up ball
+BALL_FISH = "GN_Pufferfish_Puffed_01"
+NOT_LOFTED = {"animals/fish/manta", SEAHORSE, "animals/sea/sea-lion", CRAB_TYPE, STARFISH, OCTOPUS_TYPE,
+              JELLY_TYPE}
 
 
 def rows(rigged=True):
@@ -61,7 +84,10 @@ def length_of(model):
 
 
 def span_of(a, model):
-    """The length the table gives: across the model for those in ACROSS, else nose to tail."""
+    """The length the table gives: across the model for those in ACROSS, its height for those in TALL, else nose to tail."""
+    if a["type"] in TALL:
+        ys = [p[1] for part in model.parts for p in part.points]
+        return max(ys) - min(ys)
     if a["type"] not in ACROSS:
         return length_of(model)
     return max(max(p[k] for part in model.parts for p in part.points) - min(p[k] for part in model.parts for p in part.points) for k in (0, 2))
@@ -285,6 +311,112 @@ def poses(model):
     return [(clip, key) for clip in model.clips for key in range(0, model.keys(clip), max(1, model.keys(clip) // POSES))]
 
 
+def _flat_patches(part):
+    """(patches, normals, beside): the triangles of a shell grouped with their neighbours in the same plane, as (normal, faces), each face's normal,
+    and the faces on each edge."""
+    normals = [_normal([part.points[v] for v in face]) for face in part.faces]
+    beside = {}
+    for f, face in enumerate(part.faces):
+        for u, v in zip(face, face[1:] + face[:1]):
+            beside.setdefault(frozenset((u, v)), []).append(f)
+    group = list(range(len(part.faces)))
+
+    def find(f):
+        while group[f] != f:
+            group[f] = group[group[f]]
+            f = group[f]
+        return f
+
+    for pair in beside.values():
+        if len(pair) == 2 and glbrig.dot(normals[pair[0]], normals[pair[1]]) > FLAT_ONE:
+            group[find(pair[0])] = find(pair[1])
+    patches = {}
+    for f in range(len(part.faces)):
+        patches.setdefault(find(f), []).append(f)
+    return [(normals[faces[0]], faces) for faces in patches.values()], normals, beside
+
+
+def _turn_at_rim(normal, faces, normals, beside, part):
+    """The mean angle, in degrees, between a flat patch and the faces round its rim."""
+    mine, angles = set(faces), []
+    for f in faces:
+        face = part.faces[f]
+        for u, v in zip(face, face[1:] + face[:1]):
+            for other in set(beside[frozenset((u, v))]) - mine:
+                angles.append(math.degrees(math.acos(max(-1.0, min(1.0, glbrig.dot(normal, normals[other]))))))
+    return sum(angles) / len(angles) if angles else 0.0
+
+
+def _narrowest(points, normal):
+    """The smaller of the two widths of flat points: across, and square to that."""
+    across = _normal([(0, 0, 0), normal, (0, 1, 0)])
+    spans = [[glbrig.dot(p, axis) for p in points] for axis in (across, glbrig.cross(normal, across))]
+    return min(max(span) - min(span) for span in spans)
+
+
+def end_discs(model):
+    """The widths (share of the length) of the flat ends of the body that show as discs: planes at the front or the back that nothing passes."""
+    part, length = model.parts[body_of(model)], length_of(model)
+    patches, normals, beside = _flat_patches(part)
+    bad = []
+    for normal, faces in patches:
+        if len(faces) < CAP_FACES or abs(normal[2]) < 0.8:
+            continue
+        points = [part.points[v] for f in faces for v in part.faces[f]]
+        outermost = max(glbrig.dot(p, normal) for p in part.points) <= max(glbrig.dot(p, normal) for p in points) + 0.002 * length
+        wide = _narrowest(points, normal) / length
+        if outermost and wide > CAP and _turn_at_rim(normal, faces, normals, beside, part) > CAP_EDGE:
+            bad.append(round(wide, 3))
+    return bad
+
+
+def _area(part):
+    total = 0.0
+    for a, b, c in part.faces:
+        n = glbrig.cross(glbrig.sub(part.points[b], part.points[a]), glbrig.sub(part.points[c], part.points[a]))
+        total += glbrig.dot(n, n) ** 0.5 / 2
+    return total
+
+
+def proud_balls(ident, model):
+    """(shell, roundness) of every shell but the body and the eyes that is a ball standing out of the body: round (6 sqrt(pi) volume / area^1.5,
+    1 for a sphere), big, and much of it outside the body."""
+    least, round_, outside = PUFF
+    body = body_of(model)
+    solid = glbskin.Solid(model.parts[body].points, model.parts[body].faces)
+    skip = {body, *eye_shells(ident, model)}
+    bad = []
+    for i, part in enumerate(model.parts):
+        if i in skip or extent(part.points) < least * length_of(model):
+            continue
+        roundness = 6 * math.sqrt(math.pi) * abs(glbskin.volume(part)) / _area(part) ** 1.5
+        if roundness > round_ and sum(not solid.inside(p) for p in part.points) > outside * len(part.points):
+            bad.append((i, round(roundness, 2)))
+    return bad
+
+
+def _half_width(part, z):
+    """How far the shell reaches to the side where the plane across it at z cuts it."""
+    xs = []
+    for u, v in part.edges:
+        a, b = part.points[u], part.points[v]
+        if (a[2] - z) * (b[2] - z) <= 0 and a[2] != b[2]:
+            xs.append(a[0] + (b[0] - a[0]) * (z - a[2]) / (b[2] - a[2]))
+    return max(xs, default=0.0)
+
+
+def width_steps(model):
+    """(where, size) of each sudden change of the body's half width, seen from above: the change over one slice less the mean of the changes two
+    slices before and after it."""
+    part, length = model.parts[body_of(model)], length_of(model)
+    low, high = (end(p[2] for p in part.points) for end in (min, max))
+    count = int((high - low) / (STEP_SLICE * length))
+    widths = [_half_width(part, low + (i + 0.5) * STEP_SLICE * length) / length for i in range(count)]
+    change = [b - a for a, b in zip(widths, widths[1:])]
+    jumps = [((i + 1) / count, abs(change[i] - (change[i - 2] + change[i + 2]) / 2)) for i in range(2, len(change) - 2)]
+    return [(round(at, 2), round(size, 4)) for at, size in jumps if STEP_SPAN[0] < at < STEP_SPAN[1] and size > STEP]
+
+
 def inside_out(model):
     return [i for i, part in enumerate(model.parts) if not (part.closed and glbskin.volume(part) > 0)]
 
@@ -370,6 +502,38 @@ class Group(unittest.TestCase):
         for name, model in self.models.items():
             with self.subTest(name):
                 self.assertEqual(inside_out(model), [])
+
+    def test_no_body_ends_in_a_flat_disc(self):
+        for name, model in self.models.items():
+            with self.subTest(name):
+                self.assertEqual(end_discs(model), [])
+
+    def test_no_ball_stands_proud_of_a_body(self):
+        for name, model in self.models.items():
+            with self.subTest(name):
+                self.assertEqual(proud_balls(name, model), [])
+
+    def test_the_outline_from_above_has_no_step(self):
+        for a in self.rows:
+            if a["type"] not in NOT_LOFTED and a["id"] != BALL_FISH:
+                with self.subTest(a["id"]):
+                    self.assertEqual(width_steps(self.models[a["id"]]), [])
+
+    def test_a_walrus_sculls_with_its_hind_flippers_in_turn(self):
+        """The hind flippers swing from side to side further than the fore ones beat, and each opens while the other is folded in."""
+        model = self.models["GN_Walrus_01"]
+        track = {limb: [] for limb in ("Hind_L", "Hind_R", "Hand_L")}
+        groups = {limb: [(i, v) for i, part in enumerate(model.parts) for v, own in enumerate(part.weights)
+                         if all(model.names[bone] == limb for bone, _ in own)] for limb in track}
+        for key in range(model.keys("Swim")):
+            points = model.skinned(model.pose("Swim", key))
+            for limb, where in groups.items():
+                track[limb].append([sum(points[i][v][c] for i, v in where) / len(where) for c in range(3)])
+        spread = {limb: [max(p[c] for p in path) - min(p[c] for p in path) for c in range(3)] for limb, path in track.items()}
+        for side in ("Hind_L", "Hind_R"):
+            self.assertGreater(spread[side][0], 1.5 * max(spread["Hand_L"]))
+        left, right = ([abs(p[0]) for p in track[limb]] for limb in ("Hind_L", "Hind_R"))
+        self.assertGreater(abs(left.index(max(left)) - right.index(max(right))), model.keys("Swim") // 3)
 
     def test_colours_mirror_left_to_right(self):
         for name, model in self.models.items():
