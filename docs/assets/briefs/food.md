@@ -24,8 +24,8 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 | `FD_Potato_01` | a lumpy tan oval with dark eyes. | 212 | 0.093 x 0.05 x 0.064 |
 | `FD_Onion_01` | a round golden bulb with papery stripes, a dry twisted neck and whiskery roots. | 329 | 0.08 x 0.097 x 0.08 |
 | `FD_Corn_01` | a long ear lying down, straight rows of two-yellow kernels, pale husks peeled back from a short stalk. | 887 | 0.193 x 0.061 x 0.139 |
-| `FD_Lettuce_01` | a flattish head of broad wavy leaves curling out round a pale heart, white ribs from the base, loose leaves lying open. | 1213 | 0.175 x 0.126 x 0.184 |
-| `FD_Cabbage_01` | a tight smooth blue-green ball, its leaves hugging it, with bold pale veins. | 1237 | 0.181 x 0.145 x 0.176 |
+| `FD_Lettuce_01` | a flattish head of broad wavy leaves curling out round a pale heart, white ribs from the base, loose leaves lying open. | 997 | 0.175 x 0.126 x 0.184 |
+| `FD_Cabbage_01` | a tight smooth blue-green ball, its leaves hugging it, with bold pale veins. | 1021 | 0.181 x 0.145 x 0.176 |
 | `FD_Pumpkin_01` | deep ribs round a squat orange globe and a curled stalk. | 553 | 0.298 x 0.237 x 0.268 |
 | `FD_Watermelon_Cut_01` | half a melon, its round face of red flesh, black seeds and white rind turned out. | 417 | 0.264 x 0.235 x 0.347 |
 | `FD_Watermelon_01` | a big uncut oval striped light and dark green, with a pale field spot and a stalk. | 473 | 0.36 x 0.25 x 0.26 |
@@ -60,51 +60,51 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 
 | Model | Reads at 256 px by | Triangles | Size (m, w x h x d) |
 |---|---|---|---|
-| `FD_MilkCarton_01` | the gable top, a blue band and a drop. | 195 | 0.07 x 0.25 x 0.073 |
-| `FD_MilkBottle_01` | an old glass bottle full of white milk with a wide neck and a foil cap. | 1578 | 0.08 x 0.23 x 0.08 |
+| `FD_MilkCarton_01` | the gable top, a blue band and a drop. | 147 | 0.07 x 0.25 x 0.073 |
+| `FD_MilkBottle_01` | an old glass bottle full of white milk with a wide neck and a foil cap. | 654 | 0.08 x 0.23 x 0.08 |
 | `FD_EggCarton_01` | two rows of six white and brown eggs in a pulp tray, lid thrown back. | 1104 | 0.313 x 0.144 x 0.185 |
 | `FD_CheeseWedge_01` | a yellow wedge full of holes with an orange rind on the round end. | 329 | 0.095 x 0.052 x 0.09 |
 | `FD_Butter_01` | a yellow block with two pats cut off it, on its opened paper. | 81 | 0.1 x 0.058 x 0.05 |
-| `FD_JuiceBox_01` | a small carton with a bent straw and an orange slice. | 851 | 0.06 x 0.13 x 0.042 |
+| `FD_JuiceBox_01` | a small carton with a bent straw and an orange slice. | 182 | 0.06 x 0.13 x 0.042 |
 
 ## Drinks
 
 | Model | Reads at 256 px by | Triangles | Size (m, w x h x d) |
 |---|---|---|---|
 | `FD_SodaCan_Red_01` | a necked can with a silver top, pull tab and a swoosh on the label | 288 | 0.068 x 0.124 x 0.068 |
-| `FD_BeerCan_01` | a tall can with a yellow label, a white medallion and an ear of barley. | 2965 | 0.068 x 0.154 x 0.068 |
+| `FD_BeerCan_01` | a tall can with a yellow label, a white medallion and an ear of barley. | 936 | 0.068 x 0.154 x 0.068 |
 | `FD_BeerBottle_01` | a brown long-necked bottle with a crimped cap and a white label. | 732 | 0.067 x 0.257 x 0.067 |
 | `FD_WaterBottle_01` | a ribbed clear bottle of water with a blue label and cap. | 474 | 0.071 x 0.232 x 0.071 |
 | `FD_WineBottle_01` | a tall dark bottle with sloped shoulders, a red capsule and a cream label. | 672 | 0.083 x 0.347 x 0.083 |
 | `FD_WhiskeyBottle_01` | a square-shouldered flask of amber with a black stopper and a big label. | 254 | 0.093 x 0.27 x 0.093 |
-| `FD_CoffeeCan_01` | a fat red tin with a black plastic lid and a steaming cup on the label. | 652 | 0.153 x 0.211 x 0.146 |
+| `FD_CoffeeCan_01` | a fat red tin with a black plastic lid and a steaming cup on the label. | 538 | 0.153 x 0.211 x 0.146 |
 
 ## Canned
 
 | Model | Reads at 256 px by | Triangles | Size (m, w x h x d) |
 |---|---|---|---|
 | `FD_Can_Soup_01` | a squat can with a two-colour label and a gold seal. | 444 | 0.082 x 0.104 x 0.082 |
-| `FD_Can_Beans_01` | a can with a pile of beans pictured on the label. | 1425 | 0.082 x 0.114 x 0.082 |
+| `FD_Can_Beans_01` | a can with a pile of beans pictured on the label. | 756 | 0.082 x 0.114 x 0.082 |
 | `FD_Jar_Pickles_01` | green bumpy pickles standing in a glass jar under a metal lid. | 1036 | 0.102 x 0.191 x 0.097 |
-| `FD_Jar_Jam_01` | a jar of dark jam with a gingham cloth over the lid, tied with string. | 694 | 0.084 x 0.125 x 0.084 |
-| `FD_Ketchup_01` | a waisted red squeeze bottle with a white cap and a tomato on the label. | 799 | 0.07 x 0.205 x 0.07 |
-| `FD_Mustard_01` | a yellow squeeze bottle with a pointed red nozzle. | 670 | 0.06 x 0.175 x 0.06 |
-| `FD_PeanutButter_01` | a wide jar of tan spread with a red screw lid and a peanut on the label. | 636 | 0.094 x 0.155 x 0.094 |
+| `FD_Jar_Jam_01` | a jar of dark jam with a gingham cloth over the lid, tied with string. | 688 | 0.084 x 0.125 x 0.084 |
+| `FD_Ketchup_01` | a waisted red squeeze bottle with a white cap and a tomato on the label. | 561 | 0.07 x 0.205 x 0.07 |
+| `FD_Mustard_01` | a yellow squeeze bottle with a pointed red nozzle. | 464 | 0.06 x 0.175 x 0.06 |
+| `FD_PeanutButter_01` | a wide jar of tan spread with a red screw lid and a peanut on the label. | 504 | 0.094 x 0.155 x 0.094 |
 
 ## Boxed
 
 | Model | Reads at 256 px by | Triangles | Size (m, w x h x d) |
 |---|---|---|---|
-| `FD_CerealBox_01` | a tall box with a title band and a heaped bowl of rings on the front. | 897 | 0.2 x 0.3 x 0.075 |
+| `FD_CerealBox_01` | a tall box with a title band and a heaped bowl of rings on the front. | 646 | 0.2 x 0.3 x 0.075 |
 | `FD_PastaBox_01` | a slim blue box with a window full of yellow sticks. | 112 | 0.1 x 0.24 x 0.044 |
 | `FD_CrackerBox_01` | a red box with two square crackers pricked with holes. | 344 | 0.16 x 0.2 x 0.053 |
-| `FD_FlourSack_01` | a fat white paper sack sagging at the foot, its top folded over, with a wheat ear label. | 582 | 0.24 x 0.324 x 0.121 |
+| `FD_FlourSack_01` | a fat white paper sack sagging at the foot, its top folded over, with a wheat ear label. | 288 | 0.24 x 0.324 x 0.121 |
 | `FD_SugarBag_01` | a tall square white bag, folded and sealed at the top, with sugar cubes on a blue label. | 140 | 0.12 x 0.264 x 0.061 |
-| `FD_ChipsBag_01` | a puffed pillow bag with crimped ends and a big chip on a red label. | 522 | 0.2 x 0.267 x 0.072 |
+| `FD_ChipsBag_01` | a puffed pillow bag with crimped ends and a big chip on a red label. | 392 | 0.2 x 0.267 x 0.072 |
 | `FD_CandyBar_01` | a chocolate bar in squares, half out of a red wrapper with torn foil. | 116 | 0.14 x 0.024 x 0.04 |
 | `FD_CerealBowl_01` | a bowl of milk full of little rings, a spoon standing in it. | 908 | 0.205 x 0.097 x 0.167 |
 | `FD_CerealPieces_01` | a scatter of little golden rings, some stacked. | 360 | 0.112 x 0.019 x 0.115 |
-| `FD_CerealBag_01` | an open liner bag standing with rings heaped at the mouth and spilled beside it. | 706 | 0.167 x 0.175 x 0.11 |
+| `FD_CerealBag_01` | an open liner bag standing with rings heaped at the mouth and spilled beside it. | 704 | 0.167 x 0.175 x 0.11 |
 
 ## Prepared
 

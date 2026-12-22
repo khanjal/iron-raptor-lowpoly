@@ -86,11 +86,13 @@ def soda_can(label):
 
 def _swoosh(f, r, z, rise):
     """A wavy stripe all round the can."""
+    start = len(f.faces.get(LABEL_WHITE, []))
     for k in range(14):
         a0, a1 = TAU * k / 14, TAU * (k + 1) / 14
         z0, z1 = z + rise * math.sin(a0 / 2) ** 2, z + rise * math.sin(a1 / 2) ** 2
         f.face(LABEL_WHITE, [(r * math.cos(a0), r * math.sin(a0), z0), (r * math.cos(a1), r * math.sin(a1), z1),
                              (r * math.cos(a1), r * math.sin(a1), z1 + 0.010), (r * math.cos(a0), r * math.sin(a0), z0 + 0.010)])
+    f.printed.update(id(face) for face in f.faces[LABEL_WHITE][start:])
 
 
 def beer_can(f):

@@ -76,6 +76,7 @@ class Food:
 
     def __init__(self):
         self.plain = set()                                        # ids of the faces of dishes and tools
+        self.printed = set()                                      # ids of the faces of labels: not a shape to cut another label by
         self.faces = {}
         self.matrix = Matrix.Identity(4)
         self.choices = []                                    # (group, choice, default, none, Food)
@@ -238,7 +239,9 @@ class Food:
             hit = tree.ray_cast(V((x, -1.0, z)), V((0, 1, 0)))[0]
             return hit.y if hit is not None else tree.find_nearest(V((x, -0.05, z)))[0].y
 
-        for piece in _facets(self, outline, depth):
+        facets = _facets(self, outline, depth)
+        start = len(self.faces.get(colour, []))
+        for piece in facets:
             front = [V((x, depth(x, z) - PROUD, z)) for x, z in piece]
             self.put(colour, front)
             for i, (x, z) in enumerate(piece):
@@ -246,6 +249,8 @@ class Food:
                 if _on_outline(((x + u) / 2, (z + w) / 2), outline):
                     j = (i + 1) % len(piece)
                     self.put(colour, [front[j], front[i], V((x, front[i].y + PROUD + SINK, z)), V((u, front[j].y + PROUD + SINK, w))])
+
+        self.printed.update(id(face) for face in self.faces.get(colour, [])[start:])
 
     def freckle(self, colour, count, radius, seed, rise=(0.2, 1.0)):
         """Patches of another colour lying on what has been drawn so far: skin spots, browning, flour."""
@@ -355,7 +360,8 @@ def _facets(q, outline, depth):
         return pieces
     for axis, index in ((0, 0), (1, 2)):
         low, high = min(p[axis] for p in outline), max(p[axis] for p in outline)
-        lines = sorted({round(p[index], 4) for p in q.points() if p.y < 0 and low + 0.001 < p[index] < high - 0.001})
+        lines = sorted({round(p[index], 4) for faces in q.faces.values() for face in faces if id(face) not in q.printed for p in face
+                        if p.y < 0 and low + 0.001 < p[index] < high - 0.001})
         for line in lines:
             pieces = [half for piece in pieces for half in (_clip(piece, axis, line, -1), _clip(piece, axis, line, 1)) if len(half) > 2]
     return [piece for piece in pieces if _area(piece) > 1e-7]

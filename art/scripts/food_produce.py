@@ -328,7 +328,7 @@ def _leaf_points(turn, at, radius, squash, half, low, high, curl, wavy):
 
 def _wrap(f, colour, turn, at, radius, squash, half, low, high, curl=0.0, wavy=0.0, vein=None):
     """A broad leaf from elevation `low` to `high` (degrees), `half` degrees to each side of `turn`, its rim curled out and waved."""
-    rows, cols = 4, 6
+    rows, cols = 3, 5
     point = _leaf_points(turn, at, radius, squash, half, low, high, curl, wavy)
     grid = [[point(i / rows, j / cols * 2 - 1) for j in range(cols + 1)] for i in range(rows + 1)]
     for a, b in zip(grid, grid[1:]):
