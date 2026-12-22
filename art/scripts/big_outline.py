@@ -60,6 +60,11 @@ def boundary(rects):
     return out
 
 
+def concave(seg, segs, end):
+    """Whether the stretch along x ends at `end` in an inside corner: a wall along y goes on from there to the side its face looks to."""
+    return any(s.axis == "y" and abs(s.line - end) < 1e-9 and abs((s.a if seg.out > 0 else s.b) - seg.line) < 1e-9 for s in segs)
+
+
 def covered(seg, segs):
     """Whether a segment lies wholly in one of the others."""
     return any(s.axis == seg.axis and abs(s.line - seg.line) < 1e-9 and s.a <= seg.a + 1e-9 and s.b >= seg.b - 1e-9 for s in segs)

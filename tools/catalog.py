@@ -153,6 +153,7 @@ BUILD = {
     "kit_door": {"script": "kit.py", "globals": {"KIT_LIST": ["Door_Exterior"]}, "ids": ["GK_Door_Exterior_01"]},
     "big_school": {"script": "school_wing.py", "ids": ["GB_SchoolWing_01"]},
     "big_hospital": {"script": "hospital.py", "ids": ["GB_Hospital_01"]},
+    "big_university": {"script": "university_hall.py", "ids": ["GB_UniversityHall_01"]},
     "veg": {"script": "vegetation.py", "globals": {"VEG_LIST": ["oak", "pine"]}, "ids": ["FM_TreeOak_01", "FM_TreePine_01"]},
     "insects": {"kind": "critters", "clips": ["Idle"],      # the clips come from art/scripts/insect_anim.py: Fly, Walk or Hop as well, by what the insect does
                     "critters": {"Ladybug": "GN_Ladybug_01", "Beetle": "GN_Beetle_01", "Firefly": "GN_Firefly_01", "Honeybee": "GN_Honeybee_01", "Butterfly_Blue": "GN_Butterfly_Blue_01",
@@ -206,6 +207,14 @@ PAINTS = {
                                    "Terracotta": {"set": {"Walls": "#C47A58", "Panel joints": "#A45C3E"}},
                                    "Sage": {"set": {"Walls": "#AFC0A4", "Panel joints": "#8CA083"}},
                                    "Sky blue": {"set": {"Walls": "#BCD3E3", "Panel joints": "#93B0C6"}}}},
+    "GB_UniversityHall_01": {"base": "Pale stone", "parts": {"Walls": "stucco", "Stone joints": "wood_grey", "Columns and trim": "paint_white",
+                                                             "Base": "concrete", "Roof": "shingle", "Exit doors": "book_blue", "Room doors": "wood_light",
+                                                             "Inside walls": "linen", "Corridor band": "tile_green", "Theatre platforms": "fabric_brown"},
+                             "presets": {"Red brick": {"set": {"Walls": "#A8553F", "Stone joints": "#D9CDB5"}},
+                                         "Grey granite": {"set": {"Walls": "#A7ABAE", "Stone joints": "#7D8286"}},
+                                         "Warm sandstone": {"set": {"Walls": "#D9B77E", "Stone joints": "#B08C55"}},
+                                         "White marble": {"set": {"Walls": "#E9E8E2", "Stone joints": "#BDBCB4", "Columns and trim": "#F4F3EE"}},
+                                         "Dark brownstone": {"set": {"Walls": "#8A5A44", "Stone joints": "#5E3A2C"}}}},
     "GB_SchoolWing_01": {"base": "Red brick", "parts": {"Walls": "brick", "Stone trim": "stucco", "Exit doors": "book_blue", "Room doors": "wood_light",
                                                        "Roof": "shingle", "Inside walls": "linen", "Corridor band": "tile_green", "Classroom floors": "tan",
                                                        "Corridor floors": "siding_grey"},
@@ -656,6 +665,7 @@ _a("GB_Diner_01", "Diner", "building/town/diner", "retro town restaurant cream e
 _a("GB_Diner_Damaged_01", "Diner, wrecked", "building/town/diner", "retro town restaurant exterior damaged abandoned ruined", "diner")
 # building kit and nature
 _a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-storey interior enterable walk-through stairs lift new")
+_a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theatre stone columns three-storey interior enterable walk-through stairs lift new")
 _a("GB_Hospital_01", "Community hospital", "building/civic/hospital", "town hospital emergency four-storey interior enterable walk-through stairs lifts helipad new")
 _a("GK_Wall_Window_Brick_01", "Window wall, brick", "building/kit/wall-window", "urban brick red new modular", "wall-window")
 _a("GK_Wall_Window_Barn_01", "Window wall, siding", "building/kit/wall-window", "rural barn red new modular", "wall-window")

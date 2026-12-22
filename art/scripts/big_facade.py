@@ -37,10 +37,10 @@ def mark_colour(mark, u, z, colours):
 class Skin:
     """What the outer face of one stretch of wall shows. joints: the step between upright joints; dark: [(u0, u1, z0, z1)], the fields in the
     colour of the window frames (the ribbon between a storey's windows, the panels of a glass front); level: the height of a level joint or None;
-    marks: hospital signs on this wall."""
+    marks: hospital signs on this wall; rows: the heights of the level joints of a rusticated base."""
 
-    def __init__(self, colours, step=None, dark=(), level=None, marks=()):
-        self.colours, self.step, self.dark, self.level, self.marks = colours, step, dark, level, marks
+    def __init__(self, colours, step=None, dark=(), level=None, marks=(), rows=()):
+        self.colours, self.step, self.dark, self.level, self.marks, self.rows = colours, step, dark, level, marks, rows
 
     def cuts(self, span, z):
         """(cuts along the wall, cuts in z) that the colours need."""
@@ -53,6 +53,8 @@ class Skin:
             up += field[2:]
         if self.level is not None:
             up += [self.level - JOINT_W / 2, self.level + JOINT_W / 2]
+        for row in self.rows:
+            up += [row - JOINT_W / 2, row + JOINT_W / 2]
         for mark in self.marks:
             a, b = mark_cuts(mark)
             along += a
@@ -67,6 +69,8 @@ class Skin:
         if any(a < u < b and low < z < high for a, b, low, high in self.dark):
             return self.colours[FRAME]
         if self.level is not None and abs(z - self.level) < JOINT_W / 2:
+            return self.colours["joint"]
+        if any(abs(z - row) < JOINT_W / 2 for row in self.rows):
             return self.colours["joint"]
         if self.step and abs(u - round(u / self.step) * self.step) < JOINT_W / 2:
             return self.colours["joint"]

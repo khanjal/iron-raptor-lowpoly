@@ -10178,6 +10178,1306 @@
    ]
   },
   {
+   "id": "GB_UniversityHall_01",
+   "name": "University hall",
+   "type": "building/civic/university",
+   "tags": [
+    "college",
+    "columns",
+    "dark-brownstone",
+    "enterable",
+    "grey-granite",
+    "interior",
+    "lecture",
+    "lift",
+    "new",
+    "pale-stone",
+    "red-brick",
+    "stairs",
+    "stone",
+    "theatre",
+    "three-storey",
+    "town",
+    "university",
+    "walk-through",
+    "warm-sandstone",
+    "white-marble"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 48644,
+   "size": [
+    53.18,
+    18.82,
+    37.41
+   ],
+   "glb": "models/GB_UniversityHall_01.glb",
+   "thumb": "thumbs/GB_UniversityHall_01.png",
+   "parts": {
+    "MainDoor_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.9195,
+      0.6,
+      16.962
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "MainDoor_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.9195,
+      0.6,
+      16.962
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "ExitWest_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -24.162,
+      0.6,
+      7.4195
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "ExitWest_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -24.162,
+      0.6,
+      5.5805
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ExitTheatreWest": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -7.162,
+      0.6,
+      -15.8605
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ExitTheatreEast": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      7.162,
+      0.6,
+      -15.8605
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "ExitEast_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      24.162,
+      0.6,
+      7.4195
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ExitEast_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      24.162,
+      0.6,
+      5.5805
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarA1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -15.2395,
+      0.6,
+      8.087
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarB1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -13.7605,
+      0.6,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStudentOffice": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.7395,
+      0.6,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarC1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      15.2395,
+      0.6,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_1_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -23.0995,
+      0.6,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_1_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -21.2605,
+      0.6,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorWomen1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -9.4605,
+      0.6,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorMen1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      8.5395,
+      0.6,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftA1_L": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      12.0648,
+      0.6,
+      4.905
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftA1_R": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      12.5353,
+      0.6,
+      4.905
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "DoorStairE_1_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      21.2605,
+      0.6,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_1_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      23.0995,
+      0.6,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarD1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -16.1605,
+      0.6,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarE1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      16.5395,
+      0.6,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorCleaner1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      11.087,
+      0.6,
+      1.0605
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorFoyer": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -6.7105,
+      0.6,
+      -3.713
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorFoyer_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      6.7105,
+      0.6,
+      -3.713
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarA2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -15.2395,
+      4.89,
+      8.087
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarB2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -13.7605,
+      4.89,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarC2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.7395,
+      4.89,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarD2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      15.2395,
+      4.89,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_2_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -23.0995,
+      4.89,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_2_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -21.2605,
+      4.89,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorWomen2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -9.4605,
+      4.89,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorMen2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      8.5395,
+      4.89,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftA2_L": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      12.0648,
+      4.89,
+      4.905
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftA2_R": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      12.5353,
+      4.89,
+      4.905
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "DoorStairE_2_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      21.2605,
+      4.89,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_2_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      23.0995,
+      4.89,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarE2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -16.1605,
+      4.89,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStudyLounge_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.3195,
+      4.89,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStudyLounge_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.4805,
+      4.89,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStudyLounge_L_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.4805,
+      4.89,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStudyLounge_R_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.3195,
+      4.89,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorSeminarF2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      16.5395,
+      4.89,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorCleaner2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      11.087,
+      4.89,
+      1.0605
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorProjection": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.4605,
+      4.89,
+      -0.887
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorLaboratoryA_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -18.6195,
+      9.18,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLaboratoryA_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -16.7805,
+      9.18,
+      8.087
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorPreparation": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -10.2105,
+      9.18,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLaboratoryB_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.7195,
+      9.18,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLaboratoryB_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.8805,
+      9.18,
+      8.087
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorMeetingA_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      7.6805,
+      9.18,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorMeetingA_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      9.5195,
+      9.18,
+      8.087
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorOffice1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      15.6145,
+      9.18,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorOffice2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      18.7645,
+      9.18,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorOffice3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      21.9395,
+      9.18,
+      8.087
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_3_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -23.0995,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairW_3_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -21.2605,
+      9.18,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorWomen3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -9.4605,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorMen3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      8.5395,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "LiftA3_L": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      12.0648,
+      9.18,
+      4.905
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftA3_R": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      12.5353,
+      9.18,
+      4.905
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    },
+    "DoorStairE_3_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      21.2605,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorStairE_3_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      23.0995,
+      9.18,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorOffice4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -19.2955,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorOffice5": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -16.1605,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorOffice6": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -13.0255,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorOffice7": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.7105,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorOffice8": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -2.2105,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorOffice9": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.2895,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorOffice10": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.7895,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorMeetingB_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      16.0805,
+      9.18,
+      4.913
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorMeetingB_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      17.9195,
+      9.18,
+      4.913
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorCleaner3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      11.087,
+      9.18,
+      1.0605
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "LiftCarA": {
+     "kind": "lift",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      12.3,
+      0.6,
+      4.83
+     ],
+     "limit": 8.58,
+     "rest": 0.0
+    },
+    "LiftCarDoorA_L": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      12.0648,
+      0.6,
+      4.8075
+     ],
+     "limit": -0.47,
+     "rest": 0.0
+    },
+    "LiftCarDoorA_R": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      12.5353,
+      0.6,
+      4.8075
+     ],
+     "limit": 0.47,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Floor 2",
+     "node": "Storey2"
+    },
+    {
+     "name": "Floor 3",
+     "node": "Storey3"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_UniversityHall_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Stone joints",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Columns and trim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Base",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Exit doors",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Corridor band",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Theatre platforms",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Red brick",
+     "hex": "#A8553F",
+     "swap": {
+      "93": "#A8553F",
+      "38": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Grey granite",
+     "hex": "#A7ABAE",
+     "swap": {
+      "93": "#A7ABAE",
+      "38": "#7D8286"
+     }
+    },
+    {
+     "name": "Warm sandstone",
+     "hex": "#D9B77E",
+     "swap": {
+      "93": "#D9B77E",
+      "38": "#B08C55"
+     }
+    },
+    {
+     "name": "White marble",
+     "hex": "#E9E8E2",
+     "swap": {
+      "93": "#E9E8E2",
+      "38": "#BDBCB4",
+      "6": "#F4F3EE"
+     }
+    },
+    {
+     "name": "Dark brownstone",
+     "hex": "#8A5A44",
+     "swap": {
+      "93": "#8A5A44",
+      "38": "#5E3A2C"
+     }
+    }
+   ]
+  },
+  {
    "id": "FM_Barn_01",
    "name": "Barn",
    "type": "building/farm/barn",

@@ -21,7 +21,7 @@ Order: **the school wing first, shown to the owner; the others only after a yes.
 | Hospital corridor where beds move | 2.45 m | 2.5 m clear | checked: Dubai health guidelines (close to the US 8 ft) |
 | Patient room door | 1.4 m clear in new work; 1.12 m leaf in older US hospitals | 1.4 m: a 1.1 m leaf and a 0.3 m one | first figure checked, second from memory |
 | Office storey | 3.7-4.2 m floor to floor, 2.7-3.0 m ceiling | 3.96 m, 2.9 m | checked: studies of tall buildings |
-| Office core to window | 9-15 m; core 20-25 % of the floor | 9.5 m; 18-22 % | checked, same |
+| Office core to window | 9-15 m; core 20-25 % of the floor | 9.0 m; 21 % | checked, same |
 | School, hospital storey | about 4.0 m; about 4.3-4.6 m | 3.96 m; 4.29 m | from memory |
 | Door leaf | 0.915 x 2.13 m | the same | from memory |
 | Passenger lift / bed lift car, inside | about 2.0 x 1.4 m / 1.7 x 2.6 m | 1.9 x 1.7 m / 1.75 x 2.7 m | from memory |
@@ -67,17 +67,10 @@ A block 60 x 21 with a 2.5 m corridor on each side of a service core (a "racetra
 | 3 | Two laboratories 11 x 8 with a preparation room 4 x 8, ten offices 3.0 x 4.2, meeting room 7 x 5 |
 | Every storey | Corridor 3.0, two stairs, one lift, toilets, cleaner's room |
 
-### Skyscraper (`GB_Skyscraper_01`, 24 storeys and a roof, 32 x 32, about 98 m)
+### Skyscraper (`GB_Skyscraper_01`, 24 storeys and a roof, 33 x 33, about 103 m with its crown)
 
-Core 13 x 14 in the middle (18 % of the floor): two enclosed stairs, six lifts facing each other across a 3 m lift lobby, two toilets, an electrical and a
-cleaner's room. Core to window 9.0-9.5 m.
-
-| Storeys | Rooms |
-|---|---|
-| 1-2 | Lobby through two storeys, revolving door between swing doors, reception, a shop 9 x 9, post room, security, loading dock at the back |
-| 3-22 (typical, two plans taking turns) | A: open offices on two sides, eight offices 3.0 x 4.5, two meeting rooms 6 x 4.5, kitchen. B: open plan all round with four meeting rooms at the corners |
-| 23 | Restaurant or board floor: one large room, kitchen, terrace |
-| 24 | Plant: louvred, lift machine rooms |
+Core 15 x 15 in the middle (21 % of the floor): two enclosed stairs, six lifts facing each other across a 3.2 m lift lobby, two toilets, electrical, network,
+store and cleaner's rooms. Core to window 9.0 m. The storeys are listed under "Glass tower: the floor plan".
 
 ### Community hospital: the floor plan
 
@@ -132,9 +125,9 @@ x 17-31, y 20.6-33.6, 7.2 m high inside under its own flat roof.
 
 | Storey | Front (x) | Back (x) |
 |---|---|---|
-| 1 | seminar 0-9.5 and 9.5-19, entrance hall 19-29 (open to the corridor, two storeys high), student office 29-38.5, seminar 38.5-48 | stair west 0-3.6, seminar 3.6-13, women 13-17, foyer 17-31 (open to the corridor, leads to the theatre's two rear doors), men 31-35, lift 35-37.6 with the cleaner behind it, seminar 37.6-44.4, stair east 44.4-48 |
+| 1 | seminar 0-9.5 and 9.5-19, entrance hall 19-29 (open to the corridor, two storeys high), student office 29-38.5, seminar 38.5-48 | stair west 0-3.6, seminar 3.6-13, women 13-17, foyer 17-31 (open to the corridor, leads to the theatre's two rear doors), men 31-35, lift 35-37.6 with the cleaner behind it (its door is in the men's room), seminar 37.6-44.4, stair east 44.4-48 |
 | 2 | seminar 0-9.5 and 9.5-19, void of the entrance hall with a gallery 2 m wide along the corridor side, seminar 29-38.5, seminar 38.5-48 | stairs, lift, cleaner and toilets as below; seminar 3.6-13; study lounge 17-31 with the projection room 22-26 in its back wall (door from the lounge, a pane into the theatre); seminar 37.6-44.4 |
-| 3 | laboratory 0-11, preparation 11-15, laboratory 15-26, meeting room 26-33, offices 33-38, 38-43 and 43-48 | stairs, lift, cleaner and toilets as below; six offices 3.6-13 (two rows would need a passage, so three of 3.13 wide) and four 17-31 (3.5 wide); meeting room 37.6-44.4 |
+| 3 | laboratory 0-12.7, preparation 12.7-15.8, laboratory 15.8-26.8, meeting room 26.8-38.5, three offices 38.5-48 (3.15 wide), so that no inside wall meets a front window | stairs, lift, cleaner and toilets as below; six offices 3.6-13 (two rows would need a passage, so three of 3.13 wide) and four 17-31 (3.5 wide); meeting room 37.6-44.4 |
 
 Theatre: the audience enters at the top of the rake from the foyer. Foyer floor and top row are at floor 1 level; ten rows of 0.95 m step down 0.12 m each towards
 the back of the wing, so the stage floor lies 1.2 m lower, 0.6 m below the ground outside (the wing's floor is dug in). Two side aisles 1.2 m wide with the same steps halved
@@ -146,6 +139,49 @@ course over storey 1, a cornice, a hipped roof of dark slate over the main block
 A second style is not built now.
 
 Limits: 60,000 triangles, the file under 4 MB.
+
+### Glass tower: the floor plan
+
+Wall centre lines, x from the west, y from the front, 33 x 33. The front of every side is a curtain wall in bays of 1.5 m (22 a side), so an inside wall that
+meets the glass does so on a multiple of 1.5, behind a mullion. Storeys of 24 risers (3.96 m), ceiling 2.9 m. Structure: a square column of 0.5 m behind the glass
+in each corner and at 9 and 24 m along each side (12).
+
+**Core, the same on every storey** (x 9-24, y 9-24):
+
+| Part | x | y | Door |
+|---|---|---|---|
+| Stair west | 9-12.4 | 9-15.9 | in its front wall (y 9), floor landing at the front |
+| Stair east (turned round) | 20.6-24 | 9-15.9 | in its side wall (x 24), floor landing at the back |
+| Lifts, three a side, shafts 2.3 along y | 12.4-14.9 and 18.1-20.6 | 9-15.9 | to the lobby |
+| Lift lobby, going on as a passage to the back | 14.9-18.1 | 9-24 | open at both ends |
+| Men / women | 9-14.9 / 18.1-24 | 15.9-20.4 | from the passage |
+| Cleaner / store | 12-14.9 / 18.1-21 | 20.4-24 | from the passage |
+| Electrical / network | 9-12 / 21-24 | 20.4-24 | from the floor behind (y 24) |
+
+**Storeys:**
+
+| Storey | Rooms (x, y) |
+|---|---|
+| 1 | Lobby 0-33, 0-9, two storeys high; shop 0-9, 9-18 (doors to the lobby and the street); post room 0-9, 18-24; east corridor 24-27, 9-24; security 27-33, 9-16.5; building office 27-33, 16.5-24; back corridor 0-33, 24-27 with an exit at each end; waste 0-9, 27-33; loading dock 9-24, 27-33 with a roller door 3.6 wide; bicycles 24-33, 27-33 with a door outside |
+| 2 | Void of the lobby 0-33, 0-6 with a guard; gallery 0-33, 6-9; conference rooms 0-9, 9-16.5 (door from the gallery) and 0-9, 16.5-24 (from the back corridor); back corridor 0-24, 24-27; lounge 24-33, 9-27, open to the gallery and the corridor; fitness 0-16.5 and training 16.5-33, both 27-33 |
+| 3, 5 ... 21 (A) | Copy room 0-4.5, 0-4.5; eight offices 0-4.5, 3.0 m each from y 4.5 to 28.5; kitchen 0-4.5, 28.5-33; meeting rooms 27-33, 0-4.5 and 27-33, 28.5-33; the rest is one open floor round the core |
+| 4, 6 ... 22 (B) | A meeting room 6 x 6 in each corner; the rest is open |
+| 23 | Terrace 0-33, 0-3 (roofed, no glass, a glass guard 1.07 high); restaurant 0-33, 3-24 round the core, two doors to the terrace; kitchen 9-24, 27-33; passage 9-24, 24-27; private dining rooms 0-9 and 24-33, 24-33 |
+| 24 | One plant room round the core, louvres instead of glass; the lifts end on 23 and their machine room lies over the shafts, with a door |
+
+Both stairs run from 1 to 24; the west one goes on to the roof, into a small house 2.6 m high.
+
+**Entrance** in the middle of the front, x 12-21: a revolving door 3 m wide between two pairs of swing doors, level with the paving, under a canopy. The walking test
+uses the swing doors; the revolving door turns about its middle.
+
+**Outside:** blue-grey glass from floor to ceiling, a dark glass band over each floor, slim mullions standing 0.1 m proud from the ground to the crown, stone round
+the foot of the first storey's back half. The crown is the same curtain wall carried on past the flat roof as a screen, its top edge sloping from 2 m at the front to 8 m
+at the back, so the tower ends in a slant; from the roof the frame that holds it is seen. Seen from far away the slant, the louvred storey and the open terrace
+make it this tower and not a box.
+
+**Limits:** 200,000 triangles drawn and 45,000 stored, the file under 5 MB. (The first guess, 150,000 and 25,000, was made before the hospital: there a storey's two stairs
+alone take 3,264 because of the balusters.) The tower's enclosed stairs therefore get solid guard panels, which real fire stairs also have. Storeys A and B are each stored
+once and drawn ten times.
 
 ## Types of each kind
 
@@ -164,7 +200,7 @@ a type. The number is the order in which they are built within their kind. The r
 | | 2. Library | 4, 36 x 30 | reading room through all storeys, galleries, stack rooms, study rooms | concrete fins and deep windows |
 | | 3. Lecture building | 2, 40 x 32 | four raked theatres round a foyer | brick and glass, sloping roofs |
 | | 4. Dormitory | 5, 46 x 15 | 24 rooms of 3.6 x 5.2 a storey, shared bathrooms, lounge at the end | brick, gables, stone base |
-| Skyscraper | 1. Glass tower * | 24, 32 x 32 | core in the middle, open floors | curtain wall, slanted top |
+| Skyscraper | 1. Glass tower * | 24, 33 x 33 | core in the middle, open floors | curtain wall, slanted top |
 | | 2. Art deco | 30, 36 x 36 stepping in to 18 x 18 | offices along corridors, smaller floors higher up | pale stone piers, set-backs, crown and mast |
 | | 3. Brick high-rise | 12, 24 x 30 | light court at the back, small offices | brick, stone base, heavy cornice |
 | | 4. Slim residential tower | 40, 20 x 24 | two to four flats a storey | concrete grid, balconies |
@@ -227,8 +263,8 @@ so 20 storeys cost the download of two. Rooms are slots in the interactions file
 
 **In the browser** a building has a "Show" row: whole building, or up to a storey, with everything above it hidden; doors can be clicked in the cut-away floor.
 
-**Triangles.** Far above a prop on purpose; the owner accepts it. Limits as drawn: school wing 22,000 (the first pass took 16,000 without balusters), university hall 60,000, hospital 120,000 drawn and 75,000 stored, skyscraper 150,000
-drawn and 25,000 stored. A file stays under 5 MB.
+**Triangles.** Far above a prop on purpose; the owner accepts it. Limits as drawn: school wing 22,000 (the first pass took 16,000 without balusters), university hall 60,000, hospital 120,000 drawn and 75,000 stored, skyscraper 200,000
+drawn and 45,000 stored. A file stays under 5 MB.
 
 **Not included:** furniture, sinks, toilets and beds (they are models of their own), lockers, boards, signs with words. Lights are panels in the ceiling's colour,
 not lamps.

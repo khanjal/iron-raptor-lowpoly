@@ -1,6 +1,7 @@
 """A walk-through building made from two inputs: a PLAN (storeys, rooms, walls, openings, stairs, lifts) and a STYLE (colours by role, window unit,
-entrance, skin, piers, band courses, roof). A building's own script holds one of each (school_wing.py, hospital.py). Stairs are in big_stairs.py,
-lifts in big_lifts.py, footprints in big_outline.py, the solids in big_parts.py and big_facade.py.
+entrance, skin, piers, band courses, roof). A building's own script holds one of each (school_wing.py, hospital.py, university_hall.py). Stairs are
+in big_stairs.py, lifts in big_lifts.py, footprints in big_outline.py, the solids in big_parts.py and big_facade.py, a raked theatre in
+big_theatre.py and the classical pieces (porch, columns, pediment, hipped roof, open floors) in big_portico.py.
 
 The plan's x and y are wall centre lines; the model is shifted so that the middle of `size` is the origin. The GLB has a node for each storey and
 one for the roof under the root (foundation, plinth, steps): everything cuts at the ceiling plane, so hiding a storey and all above it opens the
@@ -25,10 +26,13 @@ The plan:
   roof      {"units": [(x, y)], "scuppers": [x], "door": (leaf, u, hinge), "slot": (x, y), "plant": (x0, x1, y0, y1, height, mark),
              "pad": (x, y, radius)}
   decks     {level: {"units": [(x, y)]}}: what stands on the roof of a lower wing
+  theatre   see big_theatre.py; porch, portico, guards, liners, hatch: see big_portico.py
+  open      kinds of room that have no floor of their own (a room taller than a storey, the theatre)
 An opening is one of
   ("window" or "bay", u, width, sill, height)        ("glazed", u, width, sill, height, way)     ("open", u, width, height)
   ("door", leaf, u, way, hinge, sign)                ("double", leaf, u, way, sign)              ("uneven", leaf, u, way, hinge, sign)
   ("sliding", u, width, way, name)                   ("entrance", u)                             ("lift", u, tag)
+  ("sunk", leaf, u, way, hinge, sign): a door down at the theatre's front floor, out into a sunk landing
 u runs along the wall; way is +1 when a door opens (or slides over the face) towards +y (a wall along x) or +x (a wall along y); hinge is -1 at the
 low end of u; sign is the side (+1, -1 or 0) that carries an exit sign. A bay is a window with piers beside it.
 """
@@ -44,7 +48,9 @@ import big_parts as bp
 import big_facade as bf
 import big_outline as bo
 from big_lifts import Lifts
+from big_portico import Portico
 from big_stairs import Stairs
+from big_theatre import Theatre
 from props_lib import Prop
 
 # names used over and over in the plan and the style
@@ -74,6 +80,7 @@ K_SLIDING = "sliding"
 K_STAIR = "stair"
 K_STAIRS = "stairs"
 K_UNEVEN = "uneven"
+K_SUNK = "sunk"
 K_WIDTH = "width"
 K_WINDOW = "window"
 
@@ -83,7 +90,7 @@ CEILING = 2.9                # floor to ceiling
 FOUNDATION = 0.3             # how far the foundation reaches under the ground
 STEP_OUT = 0.04              # the plinth stands this far proud of the wall
 WIDE_LEAVES = (1.1, 0.3)     # the two leaves of an uneven doorway
-HINGED = (K_DOOR, K_DOUBLE, K_UNEVEN)
+HINGED = (K_DOOR, K_DOUBLE, K_UNEVEN, K_SUNK)
 ALONG = {"x": ((1, 0), (0, 1)), "y": ((0, 1), (1, 0))}        # a wall's axis -> (the unit along it, the unit across it)
 
 
@@ -101,7 +108,7 @@ def outward(seg):
     return (0, seg.out) if seg.axis == "x" else (seg.out, 0)
 
 
-class Building(Stairs, Lifts, Prop):
+class Building(Stairs, Lifts, Theatre, Portico, Prop):
     outer_thickness, inner_thickness, ceiling = OUTER, INNER, CEILING
 
     def __init__(self, name, plan, style):
@@ -223,9 +230,17 @@ class Building(Stairs, Lifts, Prop):
         if not spec and not marks and not dark:
             return None
         spec = spec or {}
+        rows = self._courses(spec.get("courses"))
         if spec.get("ribbon") and z is not None and seg.axis == "x":
             dark += self._ribbon(seg, z, spec["ribbon"])
-        return bf.Skin(self.colours, spec.get("step"), dark, level if spec.get("level") else None, marks)
+        return bf.Skin(self.colours, spec.get("step"), dark, level if spec.get("level") else None, marks, rows)
+
+    def _courses(self, spec):
+        """The heights of the level joints of a rusticated base: spec = (up to what height, how far apart)."""
+        if not spec:
+            return ()
+        base = self.plan[K_GROUND]
+        return tuple(base + spec[1] * i for i in range(1, int((spec[0] - base) / spec[1]) + 1))
 
     def _ribbon(self, seg, z, pier):
         """The dark fields between a storey's windows that stand no further apart than `pier`, which joins them into one band."""
@@ -371,6 +386,8 @@ class Building(Stairs, Lifts, Prop):
         if kind == "open":
             u, w, h = opening[1:4]
             return u - w / 2, u + w / 2, z, z + h
+        if kind == K_SUNK:
+            z -= self.sunk_drop()
         if kind in (*HINGED, K_SLIDING):
             u, half = u_of(opening), self._clear(opening) / 2 + bp.LINING
             return u - half, u + half, z, z + bp.LEAF_H + bp.HEAD_GAP + bp.LINING
@@ -400,19 +417,19 @@ class Building(Stairs, Lifts, Prop):
         return solids
 
     # ----- doors ---------------------------------------------------------------------------------------------------
-    def _hinged(self, body, k, leaf, loc, stem):
+    def _hinged(self, body, k, leaf, loc, stem, pivot_z):
         """One hinged leaf with its jamb; loc has the hinge axis at its origin."""
         du, dv = loc.du, loc.dv
         sense = du[0] * dv[1] - du[1] * dv[0]
         role = self.role(stem)
-        soup = self.part_soup(role, (*loc.origin, loc.floor), "hinge", "z", sense * bp.SWING, k)
+        soup = self.part_soup(role, (*loc.origin, pivot_z), "hinge", "z", sense * bp.SWING, k)
         bp.LEAVES[leaf](soup, loc, self.colours)
         bp.hinges(body, soup, loc, self.colours)
 
     def _leaves(self, opening):
         """[(hinge end, leaf, width)] of a hinged doorway, the frame's own end first."""
         kind, leaf = opening[:2]
-        if kind == K_DOOR:
+        if kind in (K_DOOR, K_SUNK):
             return [(opening[4], leaf, bp.LEAF_W)]
         if kind == K_DOUBLE:
             return [(-1, leaf, bp.LEAF_W), (1, leaf, bp.LEAF_W)]
@@ -426,10 +443,14 @@ class Building(Stairs, Lifts, Prop):
         dv = (across[0] * way, across[1] * way)
         clear = self._clear(opening)
         stem = self._door_name(k, run, u, way)
+        level = z                                                      # a hinge about z turns the same from any height on its axis
+        if opening[0] == K_SUNK:
+            z -= self.sunk_drop()
+            stem = "ExitTheatreWest" if way < 0 else "ExitTheatreEast"
         for n, (end, leaf, width) in enumerate(self._leaves(opening)):
             origin = at(axis, line, u + end * clear / 2, way * (thick / 2 + bp.KNUCKLE))
             loc = bp.Local(origin, (-end * along[0], -end * along[1]), dv, z, width)
-            self._hinged(body, k, leaf, loc, stem + ("" if opening[0] == K_DOOR else "_L" if end < 0 else "_R"))
+            self._hinged(body, k, leaf, loc, stem + ("" if opening[0] in (K_DOOR, K_SUNK) else "_L" if end < 0 else "_R"), level)
             if not n:
                 bp.door_frame(body, loc, clear, thick, self.colours)
         if sign:
@@ -506,6 +527,8 @@ class Building(Stairs, Lifts, Prop):
         bp.WINDOWS[spec["type"]](body, loc, (w, h), spec[K_DEPTH], self.colours, spec)
         if sill_stone and spec.get("sill", True):
             bp.window_sill(body, loc, w, spec[K_DEPTH] + 0.02, self.colours)
+        if sill_stone and spec.get("surround"):
+            self.surround(body, loc, (w, h))
 
     def _glazed(self, body, run, opening, z):
         """A closed window in an inside wall, its frame on the side `way`."""
@@ -642,7 +665,8 @@ class Building(Stairs, Lifts, Prop):
         """The floor of level k with the ceiling of the storey below on its underside, and the roof of what stops below it."""
         lights = self._lights(k - 1) if k else []
         if k < self.n:
-            self._floor_cells(k, self.rooms(k), self.footprint(k), lights, lambda kind: self.style["floor"][kind])
+            own = [room for room in self.rooms(k) if room[1] not in self.plan.get("open", ())]
+            self._floor_cells(k, own, self.footprint(k), lights, lambda kind: self.style["floor"][kind])
         if k:
             bare = bo.difference(self.footprint(k - 1), self.footprint(k))
             self._floor_cells(k, self.rooms(k - 1), bare, lights, lambda kind: self.colours["roof"])
@@ -679,8 +703,9 @@ class Building(Stairs, Lifts, Prop):
         z = self.floor_z(k)
         body = self.levels[k]
         height = (z - (self.rise - CEILING), z)
-        under = self.outline(k - 1)
-        outline = under + [s for s in self.outline(k) if not bo.covered(s, under)]
+        under, over = self.outline(k - 1), self.outline(k)
+        # a stretch of the lower outline that a longer one above runs along (the back wall either side of a wing) is that one's
+        outline = [s for s in under if s in over or not bo.covered(s, over)] + [s for s in over if not bo.covered(s, under)]
         windows = self._stair_windows(k, under)
         for seg in outline:
             self._band_wall(k, seg, (outline, under), [o for side, o in windows if side == self.side(seg) and seg.a < o[1] < seg.b])
@@ -930,15 +955,19 @@ class Building(Stairs, Lifts, Prop):
             if frame.spec["roof"]:
                 self._house(frame, gaps)
                 self.stair(n, frame)
-        self._parapet(n, gaps)
+        if self.style.get("hip"):
+            self.hip_roof()
+        else:
+            self._parapet(n, gaps)
         low = deck - (self.rise - CEILING)
         if self.style.get(K_PIERS):
             self._piers(n, (low, deck + self.style["roof"][K_HEIGHT]), deck + CEILING + 0.22)
         self._downpipes(n, (low, deck - 0.3))
         self._hoppers(body, deck)
         self._on_the_roof(body, deck)
-        x, y = self.plan["roof"]["slot"]
-        self._slot("Roof", (x, y, deck), (2.0, 2.0, 2.0))
+        if "slot" in self.plan["roof"]:                                  # none on a roof nobody can walk on
+            x, y = self.plan["roof"]["slot"]
+            self._slot("Roof", (x, y, deck), (2.0, 2.0, 2.0))
 
     def _on_the_roof(self, body, deck):
         spec = self.plan["roof"]
@@ -966,15 +995,21 @@ class Building(Stairs, Lifts, Prop):
         top = self.plan[K_GROUND]
         stone, inner = self.colours[K_PLINTH], OUTER / 2
         area, outline = self.footprint(0), self.outline(0)
-        for rect in area:
+        for rect in self.footing_rects():
             self.root.box(*bo.shrink(rect, area, -half), (-FOUNDATION, 0.0), stone)
+        if self.theatre():
+            self.pit_walls()
         for seg in outline:
+            if self.in_pit_wall(seg):
+                continue
             along = (seg.a - half, seg.b + half) if seg.axis == "x" else (seg.a + inner, seg.b - inner)
             across = (seg.line - half, seg.line + inner) if seg.out < 0 else (seg.line - inner, seg.line + half)
             x, y = (along, across) if seg.axis == "x" else (across, along)
             self.root.box(x, y, (0.0, top), stone)
         self._plinth()
         self._shoes()
+        if "porch" in self.plan:
+            self.porch()
         for seg in outline:
             for o in self.openings(0, seg):
                 self._way_up(seg, o)
@@ -983,7 +1018,11 @@ class Building(Stairs, Lifts, Prop):
         kind = opening[0]
         canopies = self.style.get("canopies", {})
         name = {K_ENTRANCE: "MainDoor", K_SLIDING: opening[4] if kind == K_SLIDING else None}.get(kind)
-        if name in canopies:
+        if kind == K_SUNK:
+            self.well(seg, u_of(opening))
+        elif kind == K_ENTRANCE and "porch" in self.plan:
+            return
+        elif name in canopies:
             self._apron(seg, opening[1], canopies[name])
         elif kind == K_ENTRANCE:
             self._ramp(seg, opening[1], self.style[K_ENTRANCE]["landing"])
@@ -1019,6 +1058,10 @@ class Building(Stairs, Lifts, Prop):
         long, half = seg.axis == "x", OUTER / 2
         start, end = seg.a - half, seg.b + half
         lo, hi = (start - proud, end + proud) if long else (start, end)
+        if long:                                        # in an inside corner it starts at the face of the other wall
+            outline = self.outline(0)
+            lo = seg.a + half + proud if bo.concave(seg, outline, seg.a) else lo
+            hi = seg.b - half - proud if bo.concave(seg, outline, seg.b) else hi
         wraps = []
         for a, b in (self.pier_spans(self.side(seg)) if self.style.get(K_PIERS) else []):
             wraps.append((a if not long and a <= start + 1e-6 else a - proud, b if not long and b >= end - 1e-6 else b + proud))
@@ -1059,6 +1102,9 @@ class Building(Stairs, Lifts, Prop):
         """A landing outside a side door and one step down from it."""
         top = self.plan[K_GROUND]
         loc = self._outside(seg, u)
+        if top > 0.3:
+            self.stoop(loc)
+            return
         loc.box(self.root, (-1.3, 1.3), (0.0, 1.4), (0.0, top), self.colours[K_PLINTH])
         loc.box(self.root, (-1.3, 1.3), (1.4, 1.75), (0.0, top / 2), self.colours[K_PLINTH])
 
@@ -1073,7 +1119,9 @@ class Building(Stairs, Lifts, Prop):
             if name.endswith("+"):                                  # the rest of an L-shaped room, which has its slot already
                 continue
             x, y = bo.shrink((x0, x1, y0, y1), self.footprint(k), OUTER / 2)
-            if kind == K_STAIR:
+            if self.theatre() and kind == "theatre":
+                self.theatre_slots(k)
+            elif kind == K_STAIR:
                 self.stair_slot(name, k, self.stair_at((x0 + x1) / 2, (y0 + y1) / 2))
             elif kind != "lift" or k == 0:
                 self._slot(name, (sum(x) / 2, sum(y) / 2, z), (x[1] - x[0] - INNER, y[1] - y[0] - INNER, CEILING))
@@ -1090,6 +1138,7 @@ class Building(Stairs, Lifts, Prop):
             self.car(lift)
         self.lower_roofs()
         self.roof()
+        self.extras()
 
     def _object(self, name, solids, origin, coll, shared=None):
         """A flat-shaded mesh object from plan-space solids, its origin at the plan point `origin`, painted from the palette. shared: a list of

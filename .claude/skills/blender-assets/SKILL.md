@@ -110,6 +110,10 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 10. **What stands, stands on something.** A canopy post or a step must not end in the grass beside its apron: the paving covers the whole footprint and runs on past it.
 11. **A wall taken off shows a plain top.** Cut-away views (a storey hidden) show the tops of walls and the ends of reveals: they take the wall's colour, not a room's.
 12. **No protected emblems.** The red cross, crescent and crystal are protected by law; a hospital's sign is a white H on blue.
+13. **An inside corner is not an outside one.** A band course or plinth that runs on past a corner by its own depth pokes through into the room behind it where the outline turns inwards (a wing behind a block).
+14. **One wall in one place.** Where an upper outline runs on past a shorter lower one (either side of a wing), the band between them must be one wall: two on top of each other render black and flicker.
+15. **What is dug in has walls all round and a way out.** A floor below ground needs pit walls up to floor 1 along every side, a sunk landing whose steps reach the ground, and a guard on the open sides; the walk test climbs out with only that door open.
+16. **A storey that opens into the one below fills the floor's depth.** A room two storeys high has no floor cells, so the walls beside it need liners through that depth, and its open edge a guard.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
