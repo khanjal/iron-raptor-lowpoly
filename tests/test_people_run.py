@@ -9,6 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from peoplerig import SKIRTED, people  # noqa: E402
 
+GROWN_LEG = 0.84                                   # metres, hip to ankle
+
 
 def joints(model, matrices, side):
     return {name: glbrig.apply(matrices[model.model.names.index(f"{name}_{side}")], model.at(f"{name}_{side}"))
@@ -37,6 +39,7 @@ def run_of(model):
         states.append({"hip": (at["l"]["thigh"][1] + at["r"]["thigh"][1]) / 2 - hip,
                        "low": {side: model.lowest(matrices, feet[side]) - soles[side] for side in "lr"},
                        "apart": between(way(at["l"]["thigh"], at["l"]["calf"]), way(at["r"]["thigh"], at["r"]["calf"])),
+                       "size": math.dist(model.at("thigh_l"), model.at("foot_l")) / GROWN_LEG,
                        "elbows": [between(way(j["upperarm"], j["lowerarm"]), way(j["lowerarm"], j["hand"])) for j in at.values()]})
     return states
 
@@ -50,8 +53,8 @@ class PeopleRun(unittest.TestCase):
         for name, states in self.runs.items():
             with self.subTest(name):
                 heights = [s["hip"] for s in states]
-                size = 0.7 if "Kid" in name else 1.0
-                self.assertTrue(.055 * size <= max(heights) - min(heights) <= .095, f"rise and fall {max(heights) - min(heights):.3f}")
+                size = min(1.0, states[0]["size"])
+                self.assertTrue(.06 * size <= max(heights) - min(heights) <= .095, f"rise and fall {max(heights) - min(heights):.3f}")
                 self.assertGreaterEqual(min(heights), -.07, "the hips drop")
                 lowest = min(states, key=lambda s: s["hip"])
                 self.assertLess(min(lowest["low"].values()), .012, "lowest with a foot down")
