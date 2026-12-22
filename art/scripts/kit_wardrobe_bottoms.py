@@ -213,8 +213,10 @@ def tube(f, rows, paints, border):
     outer_ids = [[f.s.vert(p, skirt_weights(p)) for p in ring] for ring in outer]
     # an inner vertex moves exactly as the outer one beside it, so the two walls never cross
     inner_ids = [[f.s.vert(p, skirt_weights(q)) for p, q in zip(ring, twin)] for ring, twin in zip(inner, outer)]
+    first = len(f.s.faces)
     f.s.part()
     skirt_wall(f.s, outer_ids, paints)
     skirt_wall(f.s, inner_ids, paints)
     skirt_rim(f.s, outer_ids[0], inner_ids[0], paints[0])
     skirt_rim(f.s, outer_ids[-1], inner_ids[-1], border)
+    f.lined.update(range(first, len(f.s.faces)))      # one looks up into a skirt: nothing of it is left out for being covered

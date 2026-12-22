@@ -48,6 +48,7 @@ class Worn:
     def __init__(self, base, mf, pieces):
         self.figure = Figure(base, mf, pieces)
         self.figure.hidden = set()
+        self.figure.lined = set()          # faces seen from inside, which what lies over them does not hide
         self.figure.has = lambda slot: any(slot in worn.fills for worn in pieces)
         self.figure.rise = max((worn.rise for worn in pieces), default=0.0)
 
@@ -117,7 +118,7 @@ def dress(recipe, mf=None, skin=None, body=True):
         s.layer = number
         worn.draw(figure, head)
     s.layer = 0
-    figure.hidden.update(under_cloth(figure, pieces))
+    figure.hidden.update(under_cloth(figure, pieces) - figure.lined)
     return figure
 
 

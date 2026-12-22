@@ -12,7 +12,7 @@ import glbrig  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 import paints  # noqa: E402
 
-PEOPLE = [a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["type"].startswith("people/")]
+PEOPLE = [a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"].startswith("GP_")]
 SKIRTED = ("GP_Waitress_01", "GP_FarmerSpouse_01", "GP_Nordic_01")          # their default outfit has no trousers to join
 EYES = ("Eye_L", "Eye_R")
 IDENTITY = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
