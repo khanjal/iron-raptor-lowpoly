@@ -49,7 +49,7 @@ def icosphere(freq):
     return list(out.values())
 
 
-def _segment_gap(p, a, b):
+def segment_gap(p, a, b):
     """Degrees from p to the short arc a-b (the chord is close enough for arcs of a few degrees)."""
     ab = b - a
     t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
@@ -72,7 +72,7 @@ class Sphere:
             edges |= {tuple(sorted((a, b))) for a, b in zip(ids, ids[1:] + ids[:1]) if a != b}
         segments = [(self.points[a], self.points[b]) for a, b in edges]
         for p in fill:
-            if all(_segment_gap(p, a, b) >= clear for a, b in segments):
+            if all(segment_gap(p, a, b) >= clear for a, b in segments):
                 self._index(index, p)
         self.turn = pole.normalized().rotation_difference(Vector((0, 0, 1))).to_matrix()
         self.flat = [self._project(p) for p in self.points]

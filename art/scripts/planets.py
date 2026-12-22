@@ -8,7 +8,7 @@ and the Moon's 0.27 m, so a game can scale both by one number. Parts: `Clouds` (
 `CityLights` (a mesh of its own, shown or hidden as an option).
 
 Parts:  body   sea at 0.986 m and land at 1.000 m (mountains a little higher), joined by walls along every coast, so the surface is closed
-        Clouds  closed patches with a ridged top, 1.022 to 1.048 m out, over the body, not touching it
+        Clouds  soft closed patches, thin at the rim, 1.012 to 1.026 m out, over the body, not touching it
         CityLights  small three-sided pyramids sunk into the land where the large cities are
 """
 
@@ -41,16 +41,19 @@ WHITE = "porcelain"
 DAY = {"sea": "book_blue", "shelf": "truck_blue", "land": "grass", "coast": "tan_b", "ice": "enamel_white", "icewall": WHITE,
        "tundra": "mould"}
 NIGHT_SEA, NIGHT_LAND, NIGHT_DRY, NIGHT_ICE, NIGHT_COAST = "navy", "roof_green", "alien_dark", "grey_cat", "alien_dark"
-ICE_RINGS = (coasts.GREENLAND, coasts.ANTARCTICA)
+NIGHT_CLOUD = "fabric_blue"
+HIGHLAND = "hair_grey"
+ICE_RINGS = (coasts.GREENLAND, coasts.ANTARCTICA, coasts.PACK_ICE)
 COLD_RINGS = (coasts.ELLESMERE, coasts.SVALBARD, coasts.VICTORIA)
 
 
+def _rings_of(outlines, step):
+    """Closed outlines of directions cut to about step degrees."""
+    return [[q for a, b in zip(pts, pts[1:] + pts[:1]) for q in mesh.slerp_points(a, b, step)] for pts in outlines]
+
+
 def _rings(outlines, step):
-    out = []
-    for ring in outlines:
-        pts = [mesh.direction(*p) for p in ring]
-        out.append([q for a, b in zip(pts, pts[1:] + pts[:1]) for q in mesh.slerp_points(a, b, step)])
-    return out
+    return _rings_of([[mesh.direction(*p) for p in ring] for ring in outlines], step)
 
 
 def _held(lat, lon, at):
@@ -68,14 +71,16 @@ def climate(c, ring):
         return DAY["tundra"]
     for colour, *at in places.BIOMES:
         if _held(lat, lon, at):
-            return colour
+            # the high plateaus of Asia are broken up: two faces in five are dry ground
+            broken = colour == places.ROCK and lon > 60 and int(abs(lat * 7 + lon * 3)) % 5 < 2
+            return places.DRY if broken else colour
     return places.BOREAL if lat > 50 else DAY["land"]
 
 
 def earth_shape():
     """The body's triangulation and, for each triangle, the number of the land outline it lies in (None: sea)."""
     outlines = coasts.LAND + coasts.WATER
-    sphere = mesh.Sphere(_rings(outlines, 9.0), mesh.icosphere(5), OCEAN_POLE, clear=2.6)
+    sphere = mesh.Sphere(_rings(outlines, 9.0), mesh.icosphere(4), OCEAN_POLE, clear=2.6)
     n = len(coasts.LAND)
     where = []
     for t in sphere.triangles:
@@ -107,9 +112,7 @@ def _face(p, colour, pts):
     p.poly(colour, pts, facing=(b - a).cross(c - a))
 
 
-def _sea_colour(c, t, shore, night):
-    if abs(mesh.lat_lon(c)[0]) > 80:
-        return NIGHT_ICE if night else DAY["ice"]
+def _sea_colour(t, shore, night):
     if night:
         return NIGHT_SEA
     return DAY["shelf"] if shore & set(t) else DAY["sea"]
@@ -140,7 +143,7 @@ def body(p, sphere, where, night):
             ring_at[(a, b)] = w
         c = sphere.centre(t)
         if w is None:
-            _face(p, _sea_colour(c, t, shore, night), [sphere.points[i] * SEA for i in t])
+            _face(p, _sea_colour(t, shore, night), [sphere.points[i] * SEA for i in t])
         else:
             _face(p, _land_colour(c, w, night), [sphere.points[i] * high[i] for i in t])
     for a, b in mesh.rim_edges(sphere, land):
@@ -151,7 +154,7 @@ def body(p, sphere, where, night):
     return high
 
 
-def _stations(spine, step=8.0):
+def _stations(spine, step=7.0):
     """The spine cut to about step degrees: (direction, half width in degrees) for each station."""
     out = []
     for (la, lo, w), (la2, lo2, w2) in zip(spine, spine[1:]):
@@ -162,52 +165,82 @@ def _stations(spine, step=8.0):
     return out + [(mesh.direction(la, lo), w)]
 
 
-def cloud(p, stations, mid, seed):
-    """A closed patch with a ridge along it along the stations, pointed at both ends."""
+def _closed(p, colour, faces):
+    """Add a closed shell round the outside of the globe whose faces are all wound the same way, turning them outward."""
+    flip = sum(a.dot(b.cross(c)) for a, b, c in faces) < 0
+    for a, b, c in faces:
+        _face(p, colour, [a, c, b] if flip else [a, b, c])
+
+
+def _beyond(end, before, far):
+    """The direction far degrees past end, going on from before."""
+    ahead = (end - before * end.dot(before)).normalized()
+    return (end * cos(radians(far)) + ahead * sin(radians(far))).normalized()
+
+
+def cloud(p, colour, stations, edge, seed):
+    """A soft closed patch along the stations: thin at its rim, thickest along the middle, its ends rounded off."""
+    shaped = []
+    for i, (d, w) in enumerate(stations):
+        ahead = stations[min(i + 1, len(stations) - 1)][0] - stations[max(i - 1, 0)][0]
+        shaped.append((d, min(4.8, w * (1 + 0.18 * sin(i * 2.3 + seed))), d.cross(ahead).normalized()))
+    (first, w0, s0), (last, w1, s1) = shaped[0], shaped[-1]
+    shaped.insert(0, (_beyond(first, shaped[1][0], w0 * 0.65), w0 * 0.68, s0))
+    shaped.append((_beyond(last, shaped[-2][0], w1 * 0.65), w1 * 0.68, s1))
     rows = []
-    for i, (d, w) in enumerate(stations[1:-1], start=1):
-        ahead = stations[i + 1][0] - stations[i - 1][0]
-        side = d.cross(ahead).normalized()
-        lump = 1 + 0.38 * sin(i * 2.3 + seed) + 0.15 * sin(i * 5.1 + seed * 2)
-        half = sin(radians(w * lump * 1.15))
-        along = 1 + 0.3 * sin(i * 3.7 + seed)
-        rows.append([(d + side * half * along).normalized() * mid, d * (mid + 0.014),
-                     (d - side * half * (2 - along)).normalized() * mid])
-    first, last = stations[0][0] * mid, stations[-1][0] * mid
+    for i, (d, w, side) in enumerate(shaped):
+        half = sin(radians(w))
+        lean = 1 + 0.2 * sin(i * 3.7 + seed)
+        rows.append([(d + side * half * lean).normalized() * edge, d * (edge + 0.0016 * min(w, 4.5)),
+                     (d - side * half * (2 - lean)).normalized() * edge])
+    start = _beyond(shaped[0][0], shaped[1][0], shaped[0][1]) * edge
+    stop = _beyond(shaped[-1][0], shaped[-2][0], shaped[-1][1]) * edge
     faces = []
     for a, b in zip(rows, rows[1:]):
         for k in range(3):
             faces += [(a[k], a[(k + 1) % 3], b[(k + 1) % 3]), (a[k], b[(k + 1) % 3], b[k])]
     for k in range(3):
-        faces += [(first, rows[0][(k + 1) % 3], rows[0][k]), (last, rows[-1][k], rows[-1][(k + 1) % 3])]
-    # wound one way all over (rows run left, top, right), so the sign of one face's volume settles them all
-    flip = sum(a.dot(b.cross(c)) / 6 for a, b, c in faces) < 0
-    for a, b, c in faces:
-        _face(p, WHITE, [a, c, b] if flip else [a, b, c])
+        faces += [(start, rows[0][(k + 1) % 3], rows[0][k]), (stop, rows[-1][k], rows[-1][(k + 1) % 3])]
+    _closed(p, colour, faces)
+
+
+def eye(p, colour, centre, radius, edge):
+    """The middle of a cyclone: a closed round cap with a small dimple for its eye."""
+    d = mesh.direction(*centre)
+    rim = _crater(centre[0], centre[1], radius, 1.0, 8)
+    inner = _crater(centre[0], centre[1], radius, 0.42, 8)
+    rim, inner = [q.normalized() * edge for q in rim], [q.normalized() * (edge + 0.0085) for q in inner]
+    top, bottom = d * (edge + 0.004), d * (edge - 0.001)
+    faces = []
+    for k in range(8):
+        j = (k + 1) % 8
+        faces += [(rim[k], rim[j], inner[j]), (rim[k], inner[j], inner[k]), (inner[k], inner[j], top), (rim[j], rim[k], bottom)]
+    _closed(p, colour, faces)
 
 
 def cyclone(centre, radius, turn):
-    """Spiral arms of a storm as cloud spines: two arms winding in to the eye."""
+    """The two spiral arms of a storm as cloud spines, winding out from the eye."""
     lat, lon = centre
     arms = []
     for arm in range(2):
         spine = []
-        for k in range(7):
-            f = k / 6
-            r = radius * (1 - 0.82 * f)
-            a = radians(arm * 180 + turn * 300 * f)
-            spine.append((lat + r * sin(a), lon + r * cos(a) / max(0.3, cos(radians(lat))), 0.8 + (radius * 0.24) * sin(3.14 * min(f * 0.8 + 0.12, 1))))
+        for k in range(8):
+            f = k / 7
+            r = radius * (0.17 + 0.83 * f)
+            a = radians(arm * 180 + turn * 225 * f)
+            spine.append((lat + r * sin(a), lon + r * cos(a) / max(0.3, cos(radians(lat))), radius * (0.2 - 0.12 * f)))
         arms.append(spine)
     return arms
 
 
-def clouds(p):
-    patches = list(places.CLOUD_BANDS)
-    for lat, lon, radius, turn in places.CYCLONES:
-        patches += cyclone((lat, lon), radius, turn)
+def clouds(p, colour):
     with p.part("Clouds", pivot=(0, 0, 0), kind="spin", axis="z", limit=360):
-        for k, spine in enumerate(patches):
-            cloud(p, _stations(spine), 1.026 + 0.0035 * (k % 4), k)
+        for k, spine in enumerate(places.CLOUD_BANDS):
+            cloud(p, colour, _stations(spine), 1.0146 + 0.0007 * (k % 3), k)
+        for k, (lat, lon, radius, turn) in enumerate(places.CYCLONES):
+            eye(p, colour, (lat, lon), radius * 0.25, 1.0165)
+            for arm, spine in enumerate(cyclone((lat, lon), radius, turn)):
+                cloud(p, colour, [(mesh.direction(la, lo), w) for la, lo, w in spine], 1.0152 + 0.0006 * arm, k)
 
 
 def _surface(land_faces, d):
@@ -220,27 +253,32 @@ def _surface(land_faces, d):
 
 
 def _scatter(faces, city, spots, rng):
-    """Add the lights of one city (lat, lon, count, spread) to spots, the first at its centre and the rest around it."""
+    """Add the lights of one city (lat, lon, count, spread) to spots: a great urban area has a large one with small ones close round it."""
     lat, lon, count, spread = city
-    wanted, placed = (count + 1) // 2, 0
+    great = (lat, lon) in places.GREAT
+    wanted = min(count, 4) if great else 1 + (count >= 5)
+    placed = 0
     for attempt in range(wanted * 8):
         if placed == wanted:
             return
-        off = 0 if attempt == 0 else spread * (0.4 + 0.6 * placed / wanted) + 0.3
+        off = 0 if attempt == 0 else max(spread, 1.6 if great else 1.0) * rng.uniform(0.8, 1.5)
         # seeded modelling variation, not security
-        a, r = rng.uniform(0, 6.283), off * rng.uniform(0.5, 1.0)  # NOSONAR
-        at = _surface(faces, mesh.direction(lat + r * sin(a), lon + r * cos(a) / max(0.3, cos(radians(lat)))))
-        if at is not None and all((at - q).length >= 0.018 for q, _ in spots):
-            spots.append((at, 0.0155 if placed == 0 and count >= 4 else 0.0108))
+        a = rng.uniform(0, 6.283)  # NOSONAR
+        at = _surface(faces, mesh.direction(lat + off * sin(a), lon + off * cos(a) / max(0.3, cos(radians(lat)))))
+        size = 0.026 if great and placed == 0 else 0.0105
+        if at is not None and all((at - q).length >= 0.6 * (size + other) + 0.004 for q, other in spots):
+            spots.append((at, size))
             placed += 1
 
 
 def light_places(sphere, where, high):
-    """Where the lights stand: points on the land, scattered round each city, none on top of another."""
+    """Where the lights stand: points on the land, the great areas first, then the other cities (one in four of the small towns)."""
     faces = [[sphere.points[i] * high[i] for i in t] for t, w in zip(sphere.triangles, where) if w is not None]
     rng = random.Random(1969)
     spots = []
-    for city in places.CITIES:
+    small = [c for c in places.CITIES if c[2] == 1]
+    cities = sorted((c for c in places.CITIES if c[2] > 1), key=lambda c: (c[0], c[1]) not in places.GREAT)
+    for city in cities + small[::4]:
         _scatter(faces, city, spots, rng)
     return spots
 
@@ -253,7 +291,7 @@ def lights_object(spots, coll, parent):
         east = Vector((0, 0, 1)).cross(up).normalized()
         north = up.cross(east)
         base = [at - up * 0.003 + (east * cos(radians(a)) + north * sin(radians(a))) * size for a in (90, 210, 330)]
-        tip = at + up * 0.008
+        tip = at + up * (0.004 + size * 0.4)
         v = [bm.verts.new(q) for q in base + [tip]]
         for f in ((0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)):
             bm.faces.new([v[i] for i in f])
@@ -271,7 +309,7 @@ def earth(name, night):
     sphere, where = earth_shape()
     p = props_lib.Prop(name)
     high = body(p, sphere, where, night)
-    clouds(p)
+    clouds(p, NIGHT_CLOUD if night else WHITE)
     obj, coll = p.finish()
     if night:
         lights_object(light_places(sphere, where, high), coll, obj)
@@ -287,26 +325,56 @@ def _crater(lat, lon, radius, scale, sides):
     return [d * cos(r) + (east * cos(6.2832 * k / sides) + north * sin(6.2832 * k / sides)) * sin(r) for k in range(sides)]
 
 
+def _ray(bearing, longest, taken):
+    """One of Tycho's rays as a thin outline, as long as it can be without coming near an outline already there (None: no room)."""
+    lat, lon, radius = places.TYCHO
+    d = mesh.direction(lat, lon)
+    east = Vector((0, 0, 1)).cross(d).normalized()
+    north = d.cross(east)
+    way = north * cos(radians(bearing)) + east * sin(radians(bearing))
+    side = d.cross(way).normalized()
+
+    def at(far, across):
+        q = d * cos(radians(far)) + way * sin(radians(far))
+        return (q + side * sin(radians(across))).normalized()
+
+    foot = radius * 1.45 + 2.0
+    reach = foot
+    while reach < longest and all(mesh.segment_gap(at(reach + 2, 0), a, b) > 3.0 for a, b in taken):
+        reach += 2
+    if reach < foot + 8:
+        return None
+    return [at(foot, 1.9), at(reach, 0), at(foot, -1.9)]
+
+
 def moon_shape():
     """The Moon's triangulation, its triangles' colours and its points' radii."""
     rings = _rings(places.MARIA, 9.0)
     seas = len(rings)
     radius_of, floors = {}, []
     for lat, lon, r in places.CRATERS:
-        sides = 10 if r > 6 else 8
-        for scale, height in ((1.45, 0.0), (1.0, 0.0062), (0.66, -0.0022)):
+        sides = 10 if r > 9 else 8 if r > 4 else 6
+        for scale, height in ((1.45, 0.0), (1.0, 0.0012 + 0.0005 * r), (0.66, -0.0022)):
             ring = _crater(lat, lon, r, scale, sides)
             radius_of.update({tuple(round(x, 5) for x in q.normalized()): MOON + height for q in ring})
             rings.append(ring)
         middle = mesh.direction(lat, lon)
         radius_of[tuple(round(x, 5) for x in middle)] = MOON + (0.001 if r > 7 else -0.003)
         floors.append(middle)
+    craters_end = len(rings)
+    for bearing, longest in places.RAYS:
+        taken = [(a, b) for ring in rings for a, b in zip(ring, ring[1:] + ring[:1])]
+        ray = _ray(bearing, longest, taken)
+        if ray:
+            rings += _rings_of([ray], 9.0)
     fill = floors + mesh.icosphere(6)
     sphere = mesh.Sphere(rings, fill, MOON_POLE, clear=2.0)
     radii = [radius_of.get(tuple(round(x, 5) for x in q), MOON) for q in sphere.points]
     colours = []
     for t in sphere.triangles:
-        colour = "hair_grey"
+        colour = HIGHLAND
+        if any(sphere.inside(ring, t) for ring in sphere.rings[craters_end:]):
+            colour = WHITE
         if any(sphere.inside(sphere.rings[k], t) for k in range(seas)):
             colour = "fur_grey"
         for n in range(len(places.CRATERS)):
@@ -314,7 +382,7 @@ def moon_shape():
             if sphere.inside(floor, t):
                 colour = "rock"
             elif sphere.inside(rim, t):
-                colour = WHITE
+                colour = WHITE if places.CRATERS[n] == places.TYCHO else "office_grey"
         colours.append(colour)
     return sphere, colours, radii
 

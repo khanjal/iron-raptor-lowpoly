@@ -2572,22 +2572,23 @@
   "black": "Fork"
  },
  "SP_Earth_Day_01": {
-  "$main": "Open sea",
-  "truck_blue": "Coastal shallows",
+  "$main": "Coastal shallows", "book_blue": "Open sea",
+  
   "porcelain": "Clouds",
   "grass": "Grasslands",
-  "hay": "Deserts"
+  "hay": "Deserts", "pine": "Forests"
  },
  "SP_Earth_Night_01": {
   "$main": "Sea",
-  "porcelain": "Clouds",
+  "fabric_blue": "Clouds",
   "roof_green": "Land",
-  "alien_dark": "Coasts and drylands"
+  "alien_dark": "Coasts and drylands", "grey_cat": "Ice"
  },
  "SP_Moon_01": {
   "$main": "Dark seas",
   "hair_grey": "Highlands",
-  "porcelain": "Crater rims",
+  "office_grey": "Crater rims",
+  "porcelain": "Tycho and its rays",
   "rock": "Crater floors"
  }
 }

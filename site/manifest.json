@@ -126633,7 +126633,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1922,
+   "triangles": 1956,
    "size": [
     0.54,
     0.54,
@@ -126657,13 +126657,18 @@
     },
     {
      "part": "Crater rims",
-     "swatch": 59,
-     "hex": "#EDEDE8"
+     "swatch": 129,
+     "hex": "#B8BBBE"
     },
     {
      "part": "Crater floors",
      "swatch": 53,
      "hex": "#8A8A85"
+    },
+    {
+     "part": "Tycho and its rays",
+     "swatch": 59,
+     "hex": "#EDEDE8"
     }
    ]
   },
@@ -126687,11 +126692,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3980,
+   "triangles": 4172,
    "size": [
-    2.033,
-    2.017,
-    2.029
+    1.998,
+    2.0,
+    1.982
    ],
    "glb": "models/SP_Earth_Day_01.glb",
    "thumb": "thumbs/SP_Earth_Day_01.png",
@@ -126722,14 +126727,14 @@
    "interactions": "models/SP_Earth_Day_01.interactions.json",
    "paintable": [
     {
-     "part": "Open sea",
-     "swatch": 75,
-     "hex": "#2E4A7A"
-    },
-    {
      "part": "Coastal shallows",
      "swatch": 40,
      "hex": "#2F5F8F"
+    },
+    {
+     "part": "Open sea",
+     "swatch": 75,
+     "hex": "#2E4A7A"
     },
     {
      "part": "Clouds",
@@ -126742,9 +126747,9 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Deserts",
-     "swatch": 45,
-     "hex": "#D8BE6A"
+     "part": "Forests",
+     "swatch": 52,
+     "hex": "#2F5A3A"
     }
    ]
   },
@@ -126768,11 +126773,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4836,
+   "triangles": 4952,
    "size": [
-    2.033,
-    2.017,
-    2.029
+    1.998,
+    2.0,
+    1.989
    ],
    "glb": "models/SP_Earth_Night_01.glb",
    "thumb": "thumbs/SP_Earth_Night_01.png",
@@ -126822,8 +126827,8 @@
     },
     {
      "part": "Clouds",
-     "swatch": 59,
-     "hex": "#EDEDE8"
+     "swatch": 63,
+     "hex": "#56708F"
     },
     {
      "part": "Land",
@@ -126834,6 +126839,11 @@
      "part": "Coasts and drylands",
      "swatch": 84,
      "hex": "#3A3F4A"
+    },
+    {
+     "part": "Ice",
+     "swatch": 37,
+     "hex": "#7C8088"
     }
    ]
   },
