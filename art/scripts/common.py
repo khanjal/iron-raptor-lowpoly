@@ -327,12 +327,17 @@ def palette_material():
 def glass_material():
     """The transparent twin of palette_material(): the same texture, GLASS_ALPHA opaque, glossy, blended (glTF alphaMode BLEND on export)."""
     mat = bpy.data.materials.get(GLASS_MATERIAL_NAME)
-    if mat is not None:
+    if mat is None:
+        mat = palette_material().copy()
+        mat.name = GLASS_MATERIAL_NAME
+    else:
         _refill_image(mat, palette_image())
-        return mat
-    base = palette_material()
-    mat = base.copy()
-    mat.name = GLASS_MATERIAL_NAME
+    _set_glass(mat)                                        # also on one already there: an older build may have left it with other settings
+    return mat
+
+
+def _set_glass(mat):
+    """What tells the glass material from the palette one."""
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs["Alpha"].default_value = GLASS_ALPHA
     bsdf.inputs["Roughness"].default_value = GLASS_ROUGHNESS
@@ -344,7 +349,6 @@ def glass_material():
         except (TypeError, AttributeError):
             pass
     mat.use_backface_culling = True
-    return mat
 
 
 def _sync_mesh_materials(me):

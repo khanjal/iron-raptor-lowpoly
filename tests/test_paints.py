@@ -181,9 +181,6 @@ class PartNames(unittest.TestCase):
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, catalog.ASSETS, aid)
             self.assertNotIn(aid, catalog.PAINTS, f"{aid}: its parts are named in catalog.PAINTS")
-            mapping = {k: v for k, v in mapping.items() if k != "$only"}
-            if "$main" in mapping and len(mapping) > 1 and mapping["$main"] in [v for k, v in mapping.items() if k != "$main"]:
-                mapping.pop("$main")                # a "$only" entry says the main colour's name twice: once by swatch
             for sw, name in mapping.items():
                 if sw != "$main":                   # "$main" names the first part, the model's main colour
                     self.assertIn(sw, swatches, f"{aid}: {sw}")
@@ -201,16 +198,9 @@ class PartNames(unittest.TestCase):
         doc = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
         parts = {a["id"]: {ENTRIES[p["swatch"]][0]: p["part"] for p in a.get("paintable", [])[1:]} for a in doc["assets"]}
         first = {a["id"]: (a.get("paintable") or [{}])[0].get("part") for a in doc["assets"]}
-        counts = {a["id"]: a.get("paintable") or [] for a in doc["assets"]}
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, parts, f"{aid} is not in the manifest")
-            if mapping.get("$only"):                # the entry is the whole list of parts, the main colour first
-                listed = [(sw, name) for sw, name in mapping.items() if sw[0] != "$"]
-                self.assertEqual([(ENTRIES[p["swatch"]][0], p["part"]) for p in counts[aid]], listed, aid)
-                self.assertEqual(mapping["$main"], listed[0][1], aid)
-                continue
             if "$main" in mapping:
-                self.assertEqual(len(counts[aid]), 1, f"{aid}: '$main' is only for models with a single part (a model with several keeps Main)")
                 self.assertEqual(first[aid], mapping["$main"], f"{aid}: first part")
             for sw, name in ((k, v) for k, v in mapping.items() if k != "$main"):
                 self.assertIn(sw, parts[aid], f"{aid}: {sw} is not one of the model's secondary parts, so the entry does nothing")

@@ -33,7 +33,7 @@ def _cheese_slice(f):
         ring.append((r * math.cos(a), r * math.sin(a), z, a))
     top = [V((x, y, z + 0.0022)) for x, y, z, _ in ring]
     low = [V((x, y, z - 0.0006)) for x, y, z, _ in ring]
-    mid = [V((0.047 * math.cos(a), 0.047 * math.sin(a), 0.0338)) for *_, a in ring]
+    mid = [V((0.034 * math.cos(a), 0.034 * math.sin(a), 0.0338)) for *_, a in ring]
     under = [V((v.x, v.y, 0.031)) for v in mid]
     for k in range(8):
         j = (k + 1) % 8

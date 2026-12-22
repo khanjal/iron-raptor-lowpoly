@@ -2,10 +2,15 @@
 closed shell is wound inside out (an engine that culls back faces would show holes)."""
 import json
 import struct
+import sys
 import unittest
 from pathlib import Path
 
-MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import paints  # noqa: E402
+
+MODELS = ROOT / "site" / "models"
 TOUCH = 0.00075            # the back of a one-sheet leaf stands 0.7 mm behind its front
 GLASS = "Glass"
 FORMATS = {5121: ("B", 1), 5123: ("H", 2), 5125: ("I", 4), 5126: ("f", 4)}
@@ -211,6 +216,15 @@ class FoodHoldsTogether(unittest.TestCase):
             for choice, shown in choices(triangles):
                 bad += [f"{path.stem} {choice or ''}: {fault}" for fault in faults(shown, seen)]
         self.assertEqual(bad, [])
+
+
+class FoodPartLists(unittest.TestCase):
+    def test_every_listed_part_is_on_its_model(self):
+        entries = paints.palette_entries()
+        names = [name for name, _ in entries]
+        for aid, listed in paints.part_lists().items():
+            on_model = {names[swatch] for swatch in paints.surface_by_swatch(MODELS / f"{aid}.glb") if swatch < len(names)}
+            self.assertEqual([sw for sw in listed if sw not in on_model], [], aid)
 
 
 if __name__ == "__main__":

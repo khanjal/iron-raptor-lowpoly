@@ -110,7 +110,7 @@ def _mini(f, at, icing, turn):
     with f.moved(at=at, turn=turn, scale=0.56):
         f.lathe(CRUST, [(0.000, 0.030), (0.020, 0.045)], n=6, bottom=False, top=False)
         f.lathe(icing, [(0.020, 0.045), (0.040, 0.031), (0.030, 0.015)], n=6, bottom=False, top=False)
-        f.lathe(DARK, [(0.000, 0.016), (0.030, 0.015)], n=6, bottom=False, top=False)
+        f.lathe(DARK, [(0.030, 0.015), (0.000, 0.016)], n=6, bottom=False, top=False)      # listed downward: it faces the hole
 
 
 def donut_box(f):
@@ -134,7 +134,7 @@ def _oh(f, at, tilt, turn, r=0.0085):
     """One ring of cereal."""
     with f.moved(at=at, turn=turn, tilt=tilt):
         rings = []
-        for reach, z in ((1.0, 0.0), (1.0, 0.62), (0.40, 0.62), (0.40, 0.0)):
+        for reach, z in ((1.0, 0.0), (1.0, 0.62), (0.40, 0.62), (0.40, 0.0), (1.0, 0.0)):
             rings.append([V((r * reach * math.cos(TAU * k / 5), r * reach * math.sin(TAU * k / 5), r * (z - 0.31))) for k in range(5)])
         f.loft(CRUST, rings, bottom=False, top=False)
 

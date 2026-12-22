@@ -499,7 +499,7 @@ def melon_slice(f, apex, y0, y1, radius=0.150, spread=38):
     for k in range(6):
         f.face(BERRY, [front[2][k + 1], front[2][k], top0])
         f.face(BERRY, [back[2][k], back[2][k + 1], top1])
-        f.face(LEAF, [front[0][k], back[0][k], back[0][k + 1], front[0][k + 1]])
+        f.face(LEAF, [front[0][k], front[0][k + 1], back[0][k + 1], back[0][k]])
     for end, flip in ((0, True), (6, False)):
         near = [front[0][end], front[1][end], front[2][end], top0]
         far = [back[0][end], back[1][end], back[2][end], top1]

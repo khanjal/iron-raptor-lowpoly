@@ -51,7 +51,12 @@ SITE_IDS = {
 }
 ALIASES = {new: old for old, new in SITE_IDS.items()}        # browser id -> the id it had before
 # foods whose rotten look was a colour preset and is now their Condition option: the old ids still find them
-ROTTEN_IDS = {"FD_Apple_01": ["FD_Apple_Rotten_01"], "FD_Orange_01": ["FD_Orange_Rotten_01"], "FD_Banana_01": ["FD_Banana_Rotten_01"], "FD_BananaBunch_01": ["FD_BananaBunch_Rotten_01"], "FD_Carrot_01": ["FD_Carrot_Rotten_01"], "FD_Tomato_01": ["FD_Tomato_Rotten_01"], "FD_Potato_01": ["FD_Potato_Rotten_01"], "FD_Onion_01": ["FD_Onion_Rotten_01"], "FD_Corn_01": ["FD_Corn_Rotten_01"], "FD_Lettuce_01": ["FD_Lettuce_Rotten_01"], "FD_Cabbage_01": ["FD_Cabbage_Rotten_01"], "FD_Pumpkin_01": ["FD_Pumpkin_Rotten_01"], "FD_Watermelon_01": ["FD_Watermelon_Rotten_01"], "FD_Baguette_01": ["FD_Baguette_Rotten_01"], "FD_Cake_01": ["FD_Cake_Rotten_01"], "FD_Donut_01": ["FD_Donut_Rotten_01"], "FD_CheeseWedge_01": ["FD_CheeseWedge_Rotten_01"], "FD_Butter_01": ["FD_Butter_Rotten_01"], "FD_Steak_01": ["FD_Steak_Rotten_01"], "FD_Sausages_01": ["FD_Sausages_Rotten_01"], "FD_Drumstick_01": ["FD_Drumstick_Rotten_01"], "FD_TurkeyRoast_01": ["FD_TurkeyRoast_Rotten_01"], "FD_Fish_01": ["FD_Fish_Rotten_01"], "FD_HotDog_01": ["FD_HotDog_Rotten_01"], "FD_Sandwich_01": ["FD_Sandwich_Rotten_01"]}
+ROTTEN_FOODS = (
+    "Apple", "Orange", "Banana", "BananaBunch", "Carrot", "Tomato", "Potato", "Onion", "Corn",
+    "Lettuce", "Cabbage", "Pumpkin", "Watermelon", "Baguette", "Cake", "Donut", "CheeseWedge", "Butter",
+    "Steak", "Sausages", "Drumstick", "TurkeyRoast", "Fish", "HotDog", "Sandwich",
+)
+ALIASES.update({f"FD_{food}_01": f"FD_{food}_Rotten_01" for food in ROTTEN_FOODS})
 
 
 def site_id(generator_id):
@@ -274,6 +279,8 @@ PAINTS = {
 
 def _a(id, name, type, tags, group=None):
     ASSETS[id] = {"name": name, "type": type, "tags": tags.split(), "group": group}
+    if id[3:-3] in ROTTEN_FOODS and id.startswith("FD_"):
+        ASSETS[id]["tags"].append("rotten")
 
 
 # vehicles
