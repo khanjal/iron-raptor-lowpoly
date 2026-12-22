@@ -504,18 +504,18 @@ def under_frame(p, half_w, line, depth=0.012, ends=(0.09, 0.06)):
         slope(p, DARK, -half_w + 0.04, half_w - 0.04, (y, interp(line, y) - depth), (y + 0.05, interp(line, y + 0.05) - depth), 0.028)
 
 
-def hinge_arm(p, x, pivot, reach, z_reach):
+def hinge_arm(p, x, pivot, reach, z_reach, drop=0.02):
     """The moving arm of a lid's hinge, beside the pivot: down and along to a point under the lid. x is signed, its outer face."""
     _, y, z = pivot
     s = 1 if x > 0 else -1
-    a, b = (y + 0.015 * (1 if reach > y else -1), z - 0.02), (reach, z_reach)
+    a, b = (y + 0.015 * (1 if reach > y else -1), z - drop), (reach, z_reach)
     prism(p, TRIM, [(y, z + 0.008), (a[0], a[1]), (b[0], b[1] - 0.02), (b[0], b[1])], x - s * 0.022, x)
 
 
-def hinge_bracket(p, x_in, x_out, pivot):
+def hinge_bracket(p, x_in, x_out, pivot, top=0.016):
     """The fixed half of that hinge, from 0.6 mm outside the arm (x_in) to the body (x_out), round the pivot."""
     _, y, z = pivot
-    span(p, DARK, x_in, x_out, y - 0.02, y + 0.012, z - 0.075, z - 0.016)
+    span(p, DARK, x_in, x_out, y - 0.02, y + 0.012, z - 0.075, z - top)
 
 
 def cull_buried(p):
@@ -830,8 +830,14 @@ def _ambulance_front(p, body, hw, belt):
         for ya, yb in ((-2.774, -2.0),):
             slope(p, body, s * 0.735, s * (hw - 0.04), (ya, interp(belt, ya) - 0.002), (yb, interp(belt, yb) - 0.012), 0.045)
     _hood_cowl(p, body, -2.015, interp(belt, -2.015), 0.727)
-    with p.part("Hood", pivot=(0, -2.015, interp(belt, -2.015) - LID_R), kind=HINGE, axis="x", limit=-60.0):
-        hinge(p, "Hood", "x", (0, -2.015, interp(belt, -2.015) - LID_R), LID_R, 1.45, (-0.5, 0.5), body)
+    pivot = (0, -2.015, interp(belt, -2.015) - LID_R)
+    for s in (-1, 1):
+        hinge_bracket(p, s * 0.6926, s * 0.72, pivot, top=0.024)
+    with p.part("Hood", pivot=pivot, kind=HINGE, axis="x", limit=-60.0):
+        hinge(p, "Hood", "x", pivot, LID_R, 1.36, (-0.5, 0.5), body)
+        under_frame(p, 0.66, [(-2.78, interp(belt, -2.78)), (-2.015, interp(belt, -2.015))], 0.016, ends=(0.09, 0.25))
+        for s in (-1, 1):
+            hinge_arm(p, s * 0.692, pivot, -2.21, interp(belt, -2.21) - 0.035, drop=0.032)
         a, b = (-2.78, interp(belt, -2.78)), (-2.015, interp(belt, -2.015))
         for s in (-1, 1):
             rings = [[(0.0, y, z + 0.03 * up), (s * 0.727, y, z), (s * 0.727, y, z - 0.03), (0.0, y, z - 0.012)]
@@ -842,16 +848,17 @@ def _ambulance_front(p, body, hw, belt):
     lamps_front(p, 0.70, -2.78, 0.92, w=0.24, h=0.16)
     span(p, TRIM, -hw - 0.02, hw + 0.02, -2.85, -2.68, 0.46, 0.66)
     span(p, BLK, -0.85, 0.85, -2.80, -2.66, 0.38, 0.47)
-    at = (0.0, -2.34, 0.51)
-    engine_bay(p, body, 0.70, -2.72, -2.0, 0.50, belt)
+    at, size = (0.0, -2.34, 0.43), (1.30, 1.05, 1.15)
+    engine_bay(p, body, 0.72, -2.72, -2.0, 0.50, belt)
     with tag(p, ENGINE):
-        engines.place(p, engines.DIESEL, at)
+        engines.place(p, engines.DIESEL, at, scale=size)
+        bay_fittings(p, 0.72, -2.60, -2.0, 0.50, interp(belt, -2.34))
         engines.radiator(p, (0, -2.66, 0.498), 0.94, 0.56)
         engines.battery(p, (0.54, -2.28, 0.68))
         span(p, DARK, 0.38, 0.72, -2.40, -2.16, 0.65, 0.682)
         engines.hose(p, [(-0.28, -2.64, 1.02), (-0.15, -2.56, 1.06), (0.0, -2.52, 1.0)])
         span(p, BLUE, -0.701, -0.50, -2.18, -2.03, 0.82, 0.98)
-    exhaust_run(p, engines.outlet(engines.DIESEL, at), 0.30, 2.84, 0.62)
+    exhaust_run(p, engines.outlet(engines.DIESEL, at, scale=size), 0.30, 2.84, 0.62)
 
 
 def _ambulance_cab(p, body, floor, hip_z):
@@ -895,31 +902,62 @@ def _ambulance_box(p, body):
         span(p, CUSHION, -0.921, -0.87, -0.12, 0.12, hip_z + 0.62, hip_z + 0.95)
         span(p, CUSHION, -0.921, -0.87, 0.73, 0.97, hip_z + 0.62, hip_z + 0.95)
         _stretcher(p, z)
+        _cabinets(p, z)
         span(p, WHITE, -0.921, -0.66, 1.75, 2.55, 1.72, 2.20)
         span(p, RED, -0.662, -0.652, 2.05, 2.25, 1.92, 1.99)
         span(p, TRIM, -0.02, 0.02, -0.5, 2.3, 2.33, 2.381)
     for n, y in ((3, 0.0), (4, 0.86)):
         seat_mark(p, n, (-0.72, y, hip_z), facing=90)
-    mark(p, "slots", "Stretcher_1", (0.50, 0.70, 1.04), (0.55, 1.85, 0.5))
+    mark(p, "slots", "Stretcher_1", (0.24, 0.70, 1.04), (0.55, 1.85, 0.5))
     mark(p, CARGO, CARGO_1, (-0.31, 2.02, z), (0.84, 1.30, 1.00))
 
 
 def _stretcher(p, z):
     for y in (-0.15, 1.45):
-        for x in (0.28, 0.72):
+        for x in (0.02, 0.46):
             _rod(p, TRIM, (x, y, z - 0.005), (x, y + 0.12, 0.90), 0.035)
-    span(p, TRIM, 0.22, 0.78, -0.26, 1.66, 0.88, 0.93)
-    span(p, BODY_BLUE, 0.24, 0.76, -0.22, 1.62, 0.925, 1.01)
-    span(p, WHITE, 0.30, 0.70, -0.20, 0.14, 1.005, 1.08)
+    span(p, TRIM, -0.04, 0.52, -0.26, 1.66, 0.88, 0.93)
+    span(p, BODY_BLUE, -0.02, 0.50, -0.22, 1.62, 0.925, 1.01)
+    span(p, WHITE, 0.04, 0.44, -0.20, 0.14, 1.005, 1.08)
     for y in (0.55, 1.15):
-        span(p, BLK, 0.232, 0.768, y - 0.03, y + 0.03, 0.96, 1.018)
+        span(p, BLK, -0.028, 0.508, y - 0.03, y + 0.03, 0.96, 1.018)
+
+
+def _cabinets(p, z):
+    """On the driver's-side wall: an upper cupboard with two doors that open, over a counter of drawers."""
+    face, back = 0.655, 0.921
+    y0, y1, z0, z1 = 0.55, 1.95, 1.66, 2.22
+    for za, zb in ((z0 - 0.02, z0), (z1, z1 + 0.02)):
+        span(p, CABIN, face, back, y0 - 0.02, y1 + 0.02, za, zb)
+    for y in (y0 - 0.02, y1):
+        span(p, CABIN, face, back, y - (0.012 if y > y0 else 0.0), y + (0.032 if y < y0 else 0.02), z0 - 0.001, z1 + 0.001)
+    span(p, DARK, back - 0.012, back, y0, y1, z0, z1)
+    span(p, TRIM, face + 0.02, back - 0.011, y0, y1, 1.93, 1.945)
+    for y, colour in ((0.70, RED), (0.98, WHITE), (1.42, BODY_BLUE), (1.72, WHITE)):
+        span(p, colour, 0.72, 0.88, y - 0.09, y + 0.09, 1.944, 2.07)
+        span(p, WHITE, 0.72, 0.88, y - 0.08, y + 0.08, z0 - 0.001, z0 + 0.11)
+    hx, radius = face - GAP - 0.012, 0.012
+    for n, (hy, way) in enumerate(((y0, 1), (y1, -1)), 1):
+        role, pivot = f"CabinetDoor_{n}", (hx, hy, (z0 + z1) / 2)
+        with p.part(role, pivot=pivot, kind=HINGE, axis="z", limit=95.0 * way):
+            hinge(p, role, "z", pivot, radius, z1 - z0, (-0.18, 0.18), CABIN)
+            far = hy + way * ((y1 - y0) / 2 - 0.003)
+            span(p, CABIN, hx - radius, hx + radius, hy, far, z0 + 0.003, z1 - 0.003)
+            span(p, TRIM, hx - radius - 0.014, hx - radius + 0.001, far - way * 0.09, far - way * 0.05, 1.86, 2.02)
+    span(p, CABIN, 0.62, back, 1.20, 2.55, z - 0.002, 1.02)
+    span(p, TRIM, 0.61, back, 1.19, 2.56, 1.018, 1.045)
+    for y in (1.43, 1.875, 2.32):
+        for h in (0.70, 0.88):
+            span(p, DARK, 0.612, 0.621, y - 0.2, y + 0.2, h - 0.004, h + 0.004)
+            span(p, TRIM, 0.604, 0.621, y - 0.06, y + 0.06, h + 0.04, h + 0.065)
+    mark(p, CARGO, "Cargo_2", (0.79, 1.25, z0), (0.24, 1.30, 0.26))
 
 
 def _ambulance_rear(p, body):
     z = BOX_FLOOR
     for s in (-1, 1):
         side = "L" if s > 0 else "R"
-        span(p, body, s * (0.935 + 0.021 + GAP), s * 0.98, 2.685, 2.729, z - 0.04, 2.39)
+        span(p, body, s * (0.935 + 0.021 + GAP), s * 0.98, 2.685, 2.734, z - 0.04, 2.39)
         with p.part(f"RearDoor_{side}", pivot=(s * 0.935, 2.729, 1.45), kind=HINGE, axis="z", limit=-100.0 * s):
             hinge(p, f"RearDoor_{side}", "z", (s * 0.935, 2.729, (z - 0.01 + 2.375) / 2), 0.021, 2.385 - z, (-0.6, 0.0, 0.6), body)
             span(p, body, s * 0.006, s * 0.935, 2.708, 2.75, z - 0.01, 1.62)
@@ -929,7 +967,7 @@ def _ambulance_rear(p, body):
             span(p, BLK, s * 0.215, s * 0.765, 2.712, 2.745, 1.612, 1.635)
             span(p, BLK, s * 0.215, s * 0.765, 2.712, 2.745, 2.085, 2.108)
             p.poly(GLASS, [(s * 0.22, 2.73, 1.63), (s * 0.76, 2.73, 1.63), (s * 0.76, 2.73, 2.09), (s * 0.22, 2.73, 2.09)], facing=(0, 1, 0))
-            span(p, RED, s * 0.006, s * 0.925, 2.748, 2.758, 0.88, 1.02)
+            span(p, RED, s * 0.006, s * 0.90, 2.748, 2.758, 0.88, 1.02)
             span(p, TRIM, s * 0.06, s * 0.10, 2.748, 2.775, 1.25, 1.45)
             span(p, RED, s * 0.68, s * 0.90, 2.748, 2.765, 1.14, 1.40)
     span(p, TRIM, -0.95, 0.95, 2.64, 2.88, 0.40, 0.52)
