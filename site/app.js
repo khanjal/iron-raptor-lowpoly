@@ -331,9 +331,15 @@ function setMax(on) {
   state.max = on;
   $('viewer').classList.toggle('max', on);
   $('maximize').textContent = on ? 'Shrink' : 'Expand';
+  $('close').title = on ? 'Shrink the preview' : 'Close the viewer';
   document.body.style.overflow = on || matchMedia('(max-width: 62rem)').matches ? 'hidden' : '';   // the page behind a maximised viewer does not scroll
   try { localStorage.setItem('lowpoly-max', on ? '1' : ''); } catch (e) { /* private window: not remembered */ }
   if (state.viewer) state.viewer.resize();
+}
+
+// Back and Esc: one step at a time, an expanded viewer shrinks first and a normal one closes.
+function backOut() {
+  if (state.max) setMax(false); else closeViewer();
 }
 
 function closeViewer(updateHash = true) {
@@ -553,7 +559,7 @@ $('filters-toggle').addEventListener('click', () => {
   const on = $('filters').classList.toggle('open');
   $('filters-toggle').setAttribute('aria-expanded', on);
 });
-$('close').addEventListener('click', () => closeViewer());
+$('close').addEventListener('click', backOut);
 $('maximize').addEventListener('click', () => setMax(!state.max));
 $('reset-view').addEventListener('click', () => state.viewer?.resetView());
 $('open-all').addEventListener('click', () => {
@@ -570,7 +576,7 @@ $('play').addEventListener('click', () => {
 });
 // Read the address again as a link is about to be used, however it was changed.
 for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus', 'click']) $(id).addEventListener(type, updateReportLinks);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) { if (state.max) setMax(false); else closeViewer(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) backOut(); });
 
 try { state.max = localStorage.getItem('lowpoly-max') === '1'; } catch (e) { /* no storage: not maximised */ }
 try { await init(); } catch (e) { $('count').textContent = 'Could not start the browser: ' + e.message; console.error(e); }
