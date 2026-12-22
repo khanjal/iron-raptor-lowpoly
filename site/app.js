@@ -3,6 +3,7 @@ import { Viewer } from './viewer.js';
 import { reportWords } from './report.js';
 import { Panel, el, partNames } from './panel.js';
 import { insets } from './framing.js';
+import { placeIn, keyStep, swipeStep, loadAhead } from './browse.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -12,12 +13,12 @@ const TAG_GROUPS = [
   ['Condition', ['new', 'damaged', 'rotten', 'abandoned', 'fresh', 'weathered']],
   ['Color', ['red', 'blue', 'green', 'yellow', 'white', 'black', 'brown', 'grey', 'gray', 'cream', 'violet']],
 ];
-const FEATURES = [['animated', 'Animated (clips)', (a) => a.clips.length > 0], ['opens', 'Has moving parts', (a) => a.interactive], ['lit', 'Has lights', (a) => !!a.lights]];
+const FEATURES = [['animated', 'Animated (clips)', (a) => a.clips.length > 0], ['opens', 'Has moving parts', (a) => movingRoles(a).length > 0], ['lit', 'Has lights', (a) => !!a.lights]];
 
 const state = {
   assets: [], byId: new Map(), was: new Map(), wantPaint: null, wantTheme: null, themes: {}, glow: [], common: [], max: false,
   q: '', category: '', tags: new Set(), features: new Set(),
-  current: null, loaded: null, viewer: null, expanded: new Set(),
+  current: null, loaded: null, viewer: null, expanded: new Set(), list: [], browsed: false,
 };
 
 // The panel is there before the viewer: the other versions of a model are links that work without WebGL.
@@ -90,6 +91,7 @@ function matches(a, skip = {}) {
 
 function render() {
   const list = state.assets.filter((a) => matches(a));
+  state.list = list;
   const grid = $('grid');
   grid.replaceChildren(...list.map(card));
   $('count').textContent = list.length === state.assets.length ? `${list.length} models` : `${list.length} of ${state.assets.length} models`;
@@ -98,6 +100,7 @@ function render() {
   $('clear').hidden = !active;
   updateTree();
   updateChips();
+  if (state.current) syncSteps();
 }
 
 function card(a) {
@@ -105,7 +108,7 @@ function card(a) {
   img.addEventListener('error', () => { img.replaceWith(el('span', { class: 'muted', text: a.name[0] })); });
   const badges = el('div', { class: 'badges' });
   if (a.rigged && a.clips.length) badges.append(el('span', { class: 'badge', text: 'animated' }));
-  if (a.interactive) badges.append(el('span', { class: 'badge', text: 'opens' }));
+  if (movingRoles(a).length) badges.append(el('span', { class: 'badge', text: 'opens' }));
   if (a.variants.length) badges.append(el('span', { class: 'badge', text: a.variants.length + 1 + ' variants' }));
   const b = el('button', { type: 'button', onclick: () => open(a.id) },
     el('div', { class: 'img' }, img),
@@ -323,7 +326,11 @@ function syncFromHash() {
   let a = state.byId.get(id);
   if (!a && state.was.has(id)) { const w = state.was.get(id); a = w.asset; state.wantPaint = w.paint; state.wantTheme = w.theme; history.replaceState(null, '', location.pathname + location.search + '#' + a.id); }
   if (!a) { closeViewer(false); return; }
-  showAsset(a).catch((e) => { $('status').textContent = 'Could not open ' + a.name + ': ' + e.message; console.error(e); });
+  show(a);
+}
+
+function show(a, keepView = false) {
+  showAsset(a, keepView).catch((e) => { $('status').textContent = 'Could not open ' + a.name + ': ' + e.message; console.error(e); });
 }
 
 // Maximised: the viewer covers the page and the stage fills it (css .viewer.max). The choice is remembered for the next model and visit.
@@ -343,13 +350,55 @@ function backOut() {
   if (shrinksFirst()) setMax(false); else closeViewer();
 }
 
+// ---- previous and next --------------------------------------------------------------------------------------------------------------------
+const place = () => placeIn(state.list, state.assets, state.current);
+
+function syncStep(button, to, word) {
+  button.disabled = !to;
+  button.setAttribute('aria-label', to ? `${word} model: ${to.name}` : `No ${word.toLowerCase()} model`);
+  button.title = to ? to.name : '';
+}
+
+// The two buttons and "12 of 57". A button that is switched off under the focus hands it to the other one.
+function syncSteps() {
+  const at = place(), prev = $('v-prev'), next = $('v-next'), had = document.activeElement;
+  syncStep(prev, at.prev, 'Previous');
+  syncStep(next, at.next, 'Next');
+  $('v-place').textContent = `${at.index + 1} of ${at.count}`;
+  if (had === prev && prev.disabled) next.focus();
+  if (had === next && next.disabled) prev.focus();
+}
+
+// One model back or on. The address is replaced, not added to, so the browser's back button still leaves the model in one press.
+function browse(step) {
+  if (!state.current || !step) return;
+  const to = step < 0 ? place().prev : place().next;
+  if (!to) return;
+  state.browsed = true;
+  state.wantPaint = state.wantTheme = null; // colours asked for by a link belong to that link's model
+  history.replaceState(null, '', location.pathname + location.search + '#' + to.id);
+  show(to, true);
+  $('v-announce').textContent = `${to.name}, ${$('v-place').textContent}`;
+}
+
+// Closed after browsing: the list comes back at the model that was shown last, not at the one that was opened.
+function returnToCard(id) {
+  const button = document.querySelector(`.card[data-id="${CSS.escape(id)}"] button`);
+  if (!button) return;
+  button.parentElement.scrollIntoView({ block: 'nearest' });
+  button.focus({ preventScroll: true });
+}
+
 function closeViewer(updateHash = true) {
   if (updateHash && location.hash) history.pushState(null, '', location.pathname + location.search);
+  const last = state.current;
   state.current = null;
   updateReportLinks();
   $('viewer').hidden = true;
   $('layout').classList.remove('has-viewer');
   for (const c of document.querySelectorAll('.card.current')) c.classList.remove('current');
+  if (last && state.browsed) returnToCard(last);
+  state.browsed = false;
 }
 
 // Where the settings are scrolled to: always in the panel, the model above or beside it stays put.
@@ -362,19 +411,20 @@ function taken(height) {
   return insets(height, $('close').getBoundingClientRect().bottom - stage.top, hint.height ? hint.top - stage.top : height);
 }
 
-async function showAsset(a) {
+async function showAsset(a, keepView) {
   const before = state.byId.get(state.current);
   const sameFamily = before && (before.id === a.id || before.variants.includes(a.id));
   state.current = a.id;
   $('viewer').hidden = false;
   $('layout').classList.add('has-viewer');
   setMax(state.max);
-  const place = sameFamily ? scrollPlace() : 0; // another version of the model keeps the place in the settings
+  const scrolled = sameFamily ? scrollPlace() : 0; // another version of the model keeps the place in the settings
   $('filters').classList.remove('open');
   document.title = a.name + ' · Iron Raptor Lowpoly';
   for (const c of document.querySelectorAll('.card')) c.classList.toggle('current', c.dataset.id === a.id);
   fillDetails(a);
-  scrollTo(place);
+  scrollTo(scrolled);
+  syncSteps();
 
   if (!state.viewer) {
     try { state.viewer = new Viewer($('canvas'), { glow: state.glow, taken }); }
@@ -382,12 +432,21 @@ async function showAsset(a) {
     window.lowpolyViewer = state.viewer; // handy in the browser console
     panel.attach(state.viewer);
   }
+  if (keepView) state.viewer.holdView(); else state.viewer.firstView();
   state.viewer.resize();
+  await loadModel(a);
+}
+
+// Load the model into the viewer. A load that another model has overtaken is dropped, its error too.
+async function loadModel(a) {
+  const stage = $('canvas').parentElement;
+  stage.classList.add('loading');
   $('status').textContent = 'Loading…';
   try {
     const info = await state.viewer.load(a);
     if (!info || state.current !== a.id) return;
     $('status').textContent = '';
+    stage.classList.remove('loading');
     const now = scrollPlace(); // the person may have scrolled while it loaded
     panel.render(a, info, { paint: state.wantPaint, theme: state.wantTheme });
     state.viewer.refit(); // the hint may take two lines now
@@ -395,7 +454,9 @@ async function showAsset(a) {
     state.wantPaint = state.wantTheme = null;
     state.loaded = a.id;
     updateReportLinks();
+    loadAhead(place().next?.glb);
   } catch (e) {
+    if (state.current !== a.id) return;
     $('status').textContent = 'Could not load ' + a.glb + ': ' + e.message;
     console.error(e);
   }
@@ -427,7 +488,7 @@ function fillDetails(a) {
   $('v-tris').textContent = a.triangles.toLocaleString();
   $('v-size').textContent = `${fmt(a.size[0])} × ${fmt(a.size[2])} × ${fmt(a.size[1])} m (width × depth × height)`;
   $('v-id').textContent = a.id;
-  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? movingText(Object.keys(a.parts).map((r) => partNames(r, a.parts[r]).label)) : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
+  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', movingRoles(a).length ? movingText(movingRoles(a).map((r) => partNames(r, a.parts[r]).label)) : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
   $('v-download').href = a.glb;
   $('v-download').setAttribute('download', a.id + '.glb');
   state.loaded = null;      // the panel still shows the last model until this one has loaded
@@ -438,6 +499,11 @@ function fillDetails(a) {
   $('v-about').open = false;
   $('hint').hidden = false;
   $('hint').textContent = 'Drag to turn, scroll to zoom.';
+}
+
+// The parts that move: a lamp is a part the game lights, not one that opens.
+function movingRoles(a) {
+  return Object.keys(a.parts).filter((r) => a.parts[r].kind !== 'lamp');
 }
 
 // The moving parts by name in the details; a building's run to hundreds, so those are only counted (its storeys list them as pills).
@@ -465,6 +531,23 @@ $('filters-toggle').addEventListener('click', () => {
 $('close').addEventListener('click', backOut);
 $('maximize').addEventListener('click', () => setMax(!state.max));
 $('reset-view').addEventListener('click', () => state.viewer?.resetView());
+$('v-prev').addEventListener('click', () => browse(-1));
+$('v-next').addEventListener('click', () => browse(1));
+document.addEventListener('keydown', (e) => {
+  const step = state.current ? keyStep(e) : 0;
+  if (!step) return;
+  e.preventDefault();
+  browse(step);
+});
+// A swipe over the name strip; not over the picture, where dragging turns the model.
+let swipeFrom = null;
+const strip = document.querySelector('.panel-head');
+strip.addEventListener('pointerdown', (e) => { swipeFrom = e.pointerType === 'touch' && e.isPrimary ? { x: e.clientX, y: e.clientY } : null; });
+strip.addEventListener('pointercancel', () => { swipeFrom = null; });
+strip.addEventListener('pointerup', (e) => {
+  if (swipeFrom) browse(swipeStep(e.clientX - swipeFrom.x, e.clientY - swipeFrom.y));
+  swipeFrom = null;
+});
 // Read the address again as a link is about to be used, however it was changed.
 for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus', 'click']) $(id).addEventListener(type, updateReportLinks);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) backOut(); });

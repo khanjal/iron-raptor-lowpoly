@@ -39,6 +39,26 @@ const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = 
   assert.deepEqual(v.parts.Car.meshes.map((m) => m.name), ['Shell'], 'a car without its doors');
 }
 
+// a part under another: opening it opens the other first, closing the other closes it first (a hinge past upright, a slide all the way)
+{
+  for (const [kind, limit, clear] of [['slide', -2.75, 1], ['hinge', 160, 100 / 160]]) {
+    const v = viewer();
+    Object.assign(v, { onPartsChanged() {}, _applyLights() {} });
+    v._parts(group('root', 0, group('Cover', 0, mesh('Shell')), group('Ramp', 0, mesh('Leaf'))),
+      { parts: { Cover: { kind, axis: [0, 1, 0], limit }, Ramp: { kind: 'hinge', axis: [1, 0, 0], limit: 90, under: ['Cover'] } } });
+    const { Cover, Ramp } = v.parts;
+    const run = (check) => { for (let i = 0; i < 200; i++) { for (const p of [Cover, Ramp]) { v._stepPart(p, 0.02); check(); } } };
+    v.togglePart('Ramp');
+    assert.equal(Cover.target, 1, 'its cover opens too');
+    run(() => assert.ok(Ramp.s === 0 || Cover.s >= clear - 1e-9, `${kind}: waits for the cover`));
+    assert.deepEqual([Cover.s, Ramp.s], [1, 1]);
+    v.togglePart('Cover');
+    assert.equal(Ramp.target, 0, 'and closes with it');
+    run(() => assert.ok(Ramp.s === 0 || Cover.s >= clear - 1e-9, `${kind}: the cover waits for it`));
+    assert.deepEqual([Cover.s, Ramp.s], [0, 0]);
+  }
+}
+
 // a lift car sent up is not left hanging over a cut building, and is back with the whole building
 {
   const car = group('Car', 0, mesh('Shell')), door = group('Door2', 4, mesh('Leaf'));
@@ -89,12 +109,31 @@ const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = 
   v.setHighlight(null);
   meshes.forEach((m, i) => assert.equal(m.material.map, bases[i % 2]));
 }
+
+// a fire's lamp shines only while its flames are shown, and an option of several nodes (the Earth's storms) switches them all
+{
+  const flames = group('Flames', 0), north = group('North', 0), south = group('South', 0);
+  const v = Object.assign(viewer(), { options: {}, lights: [], ambient: [[{ intensity: 1 }, 1]], lightsOn: true, evenLight: false });
+  v._options(group('root', 0, flames, north, south), { options: [
+    { name: 'Fire', default: 'Out', none: 'Out', choices: [{ name: 'Burning', node: 'Flames' }] },
+    { name: 'Storms', default: 'On', none: 'Off', choices: [{ name: 'On', node: 'North', with: ['South'] }] }] });
+  v.lights = [{ light: { visible: true }, base: 1, when: 'on', option: ['Fire', 'Burning'] }];
+  const lit = () => { v._applyLights(); return v.lights[0].light.visible; };
+  assert.equal(lit(), false, 'the fire is out at first');
+  assert.equal(v.ambient[0][0].intensity, 1, 'and the room is not dimmed for it');
+  v.setOption('Fire', 'Burning');
+  assert.equal(v.lights[0].light.visible, true, 'the lamp comes with the flames');
+  v.setOption('Fire', 'Out');
+  assert.equal(v.lights[0].light.visible, false, 'and goes with them');
+  v.setOption('Storms', 'Off');
+  assert.deepEqual([north.visible, south.visible], [false, false], 'both storms are gone');
+}
 """
 
 
 @unittest.skipUnless(NODE, "Node is not installed")
 class ViewerParts(unittest.TestCase):
-    def test_hover_cut_and_paint(self):
+    def test_hover_cut_paint_and_options(self):
         with tempfile.TemporaryDirectory() as folder:
             script = Path(folder) / "viewer_parts.mjs"
             script.write_text(SCRIPT, encoding="utf-8")

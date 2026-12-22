@@ -11,9 +11,11 @@ from peoplerig import people  # noqa: E402
 
 
 class PeopleFeet(unittest.TestCase):
+    HALF = 0                     # every other one: test_people_feet_rest.py takes the others, and the runner runs the two side by side
+
     @classmethod
     def setUpClass(cls):
-        cls.models = people()
+        cls.models = dict(list(people().items())[cls.HALF::2])
 
     def test_a_walk_lands_and_stands_on_a_straight_leg(self):
         for name, model in self.models.items():
@@ -24,9 +26,9 @@ class PeopleFeet(unittest.TestCase):
                 self.assertLess(under, 20.0, f"{name} {side} knee at mid-stance")
 
     def test_planted_feet_stay_on_the_floor_and_still(self):
-        """Idle, Sit, Look and Walk. A walk is in place: the planted ankle goes back at one even speed. (Run is replaced by the animation work.)"""
+        """Idle, Sit and Look (the gaits are in test_people_moves.py)."""
         for name, model in self.models.items():
-            for clip in ("Idle", "Sit", "Look", "Walk"):
+            for clip in ("Idle", "Sit", "Look"):
                 with self.subTest(name, clip=clip):
                     sunk, lifted, slid = foot_faults(model, clip)
                     self.assertGreaterEqual(sunk, -.002, "a foot goes through the floor")
@@ -48,12 +50,12 @@ def foot_faults(model, clip):
         for side in "lr":
             if low[side] < .0015:
                 down[side].append((key, [(points[i][0], points[i][1] - soles[side], points[i][2]) for i in feet[side]]))
-    return sunk, lifted, max(slid(run, clip == "Walk") for run in down.values())
+    return sunk, lifted, max(slid(run) for run in down.values())
 
 
-def slid(samples, walking):
+def slid(samples):
     """How far the sole's contact with the floor moves over it, from [(key, the foot's points)] of the keys the foot is down. From one key to the next the
-    contact is the point nearest the floor at both; walking, the floor goes back at one even speed."""
+    contact is the point nearest the floor at both."""
     if not samples:
         return 1.0
     moves = []
@@ -62,12 +64,11 @@ def slid(samples, walking):
             continue
         at = min(range(len(was)), key=lambda i: max(was[i][1], now[i][1]))
         moves.append((now[at][0] - was[at][0], now[at][2] - was[at][2], after))
-    speed = sorted(move[1] for move in moves)[len(moves) // 2] if walking else 0.0
     worst, x, z, last = 0.0, 0.0, 0.0, None
     for side_step, along, key in moves:
         if last is None or key != last + 1:
             x, z = 0.0, 0.0
-        x, z, last = x + side_step, z + along - speed, key
+        x, z, last = x + side_step, z + along, key
         worst = max(worst, abs(x), abs(z))
     return worst
 

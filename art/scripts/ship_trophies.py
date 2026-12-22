@@ -1,4 +1,4 @@
-"""The alien ship's example trophies (docs/assets/briefs/ship-interior.md): a cow in a tractor beam, a tinfoil hat on a stand and a golden
+"""The alien ship's example trophies (docs/assets/briefs/ship-interior.md): a cow in a tractor beam, a bust in a tinfoil hat and a golden
 ear of corn, each on a 14 cm foot. The rank metal is the `gold` swatch and nothing else uses it, so bronze, silver and alien are paints
 (tools/catalog_ship.py).
 
@@ -9,7 +9,8 @@ The cow is the library's faceted cow, posed with its legs dangling, then thinned
 import importlib
 import random
 import sys
-from math import radians
+from itertools import product
+from math import cos, radians, sin
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +24,6 @@ from mathutils.bvhtree import BVHTree
 import common
 import props_lib
 import ship_interior_lib as lib
-from ship_kit import put
 importlib.reload(common)
 importlib.reload(props_lib)
 
@@ -99,6 +99,18 @@ def _islands(faces):
     return out.values()
 
 
+def _stone(swatch, lo, hi):
+    """The eight faces of a stone filling the box from lo to hi."""
+    mid = (Vector(lo) + Vector(hi)) / 2
+    half = [max((h - l) / 2, 0.0008) for h, l in zip(hi, lo)]
+    axis = [Vector([half[k] if j == k else 0.0 for j in range(3)]) for k in range(3)]
+    out = []
+    for sx, sy, sz in product((1, -1), repeat=3):
+        tri = [mid + axis[0] * sx, mid + axis[1] * sy, mid + axis[2] * sz]
+        out.append((swatch, tri if sx * sy * sz > 0 else tri[::-1]))
+    return out
+
+
 def _plain_bits(faces):
     """Eyes, teats and other bits under TINY across become eight-sided stones of the same size: nobody can see more on a 12 cm cow."""
     out = []
@@ -108,14 +120,7 @@ def _plain_bits(faces):
         if len(ids) <= 12 or max(h - l for h, l in zip(hi, lo)) >= TINY:
             out.extend(faces[i] for i in ids)
             continue
-        mid = (Vector(lo) + Vector(hi)) / 2
-        half = [max((h - l) / 2, 0.0008) for h, l in zip(hi, lo)]
-        axis = [Vector([half[k] if j == k else 0.0 for j in range(3)]) for k in range(3)]
-        for sx in (1, -1):
-            for sy in (1, -1):
-                for sz in (1, -1):
-                    tri = [mid + axis[0] * sx, mid + axis[1] * sy, mid + axis[2] * sz]
-                    out.append((faces[ids[0]][0], tri if sx * sy * sz > 0 else tri[::-1]))
+        out.extend(_stone(faces[ids[0]][0], lo, hi))
     return out
 
 
@@ -163,107 +168,192 @@ def cow(name="SF_TrophyCow_01"):
 
 
 # the dark head-and-neck form, no face: height, half width, how far the ring sits to the front (the chin)
-HEAD = ((0.030, 0.050, 0.000), (0.044, 0.033, 0.000), (0.092, 0.029, 0.000), (0.104, 0.042, 0.008), (0.126, 0.058, 0.007),
-        (0.155, 0.069, 0.002), (0.190, 0.074, 0.000), (0.225, 0.069, 0.000), (0.254, 0.054, 0.000), (0.272, 0.033, 0.000), (0.280, 0.006, 0.000))
-HEAD_DEEP = 1.08                  # the head is a little longer than it is wide
-FOIL = ("metal_galv", "metal_galv", "metal_galv", "paint_white", "office_grey")
-HAT_SIDES = 15
-HAT_EDGE, HAT_TOP = 0.190, 0.281  # the foil ends at the forehead and rests on the crown
+# the bust that wears the hat, in the rank metal: (height, half width, half depth, how far forward), bottom to top
+SHOULDERS = ((0.030, 0.060, 0.038, 0.0), (0.058, 0.076, 0.044, 0.0), (0.076, 0.068, 0.040, 0.0), (0.090, 0.034, 0.030, 0.0),
+             (0.097, 0.027, 0.028, 0.0), (0.126, 0.027, 0.029, 0.0))
+HEAD = ((0.107, 0.022, 0.030, 0.017), (0.120, 0.041, 0.048, 0.009), (0.140, 0.051, 0.057, 0.004), (0.165, 0.055, 0.061, 0.002),
+        (0.190, 0.058, 0.064, 0.0), (0.215, 0.054, 0.060, 0.0), (0.234, 0.042, 0.047, 0.0), (0.246, 0.018, 0.020, 0.0))
+FOIL, FOIL_SHINE, FOIL_SHADE = "porcelain", "enamel_white", "office_grey"      # light enough to stand off the silver rank
+CAP_SIDES = 16
+SHADOW = "office_dark"
+CAP_EDGE, CAP_TOP = 0.179, 0.255          # the foil ends just above the brow and ears and rests on the crown
 
 
-def _head_radius(z):
-    for (z0, r0, _), (z1, r1, _) in zip(HEAD, HEAD[1:]):
-        if z0 <= z <= z1:
-            return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
-    return 0.006
+def _head_at(z):
+    """The head's half width, half depth and forward shift at height z."""
+    for low, high in zip(HEAD, HEAD[1:]):
+        if low[0] <= z <= high[0]:
+            t = (z - low[0]) / (high[0] - low[0])
+            return tuple(low[i] + (high[i] - low[i]) * t for i in (1, 2, 3))
+    return HEAD[-1][1:]
 
 
 def _over_head(a, z, gap):
-    """A point `gap` outside the head at azimuth `a` and height z."""
-    r = _head_radius(z) + gap
-    at = lib.pol(a, r, z)
-    return Vector((at.x, at.y * HEAD_DEEP, at.z))
+    """A point `gap` outside the head at azimuth `a` (-90 is the face) and height z."""
+    wide, deep, forward = _head_at(z)
+    return Vector(((wide + gap) * cos(radians(a)), (deep + gap) * sin(radians(a)) - forward, z))
 
 
-def _hat_rows(rng):
-    """The foil, from its torn edge to the crown: every point somewhere else, so it creases into uneven flat facets."""
-    step = 360 / HAT_SIDES
-    rows = [[], [], [], [], []]
-    for i in range(HAT_SIDES):
-        a = i * step + rng.uniform(-6, 6)
-        edge = HAT_EDGE + rng.uniform(-0.012, 0.014)
-        rows[0].append(_over_head(a, edge, rng.uniform(0.008, 0.015)))                          # flared and torn
-        rows[1].append(_over_head(a + rng.uniform(-4, 4), edge + 0.018, rng.uniform(0.002, 0.007)))
-        rows[2].append(_over_head(a + step / 2, 0.231 + rng.uniform(-0.008, 0.008), rng.uniform(0.002, 0.011)))
-        rows[3].append(_over_head(a + rng.uniform(-6, 6), 0.256 + rng.uniform(-0.006, 0.006), rng.uniform(0.003, 0.012)))
-        rows[4].append(_over_head(a + step / 2, 0.273 + rng.uniform(-0.003, 0.004), rng.uniform(0.003, 0.010)))
+def _oval(z, wide, deep, forward, sides=12):
+    return [Vector((wide * cos(radians(i * 360 / sides - 90)), deep * sin(radians(i * 360 / sides - 90)) - forward, z)) for i in range(sides)]
+
+
+def _bust(p):
+    """A plain human bust: short shoulders, neck, a smooth head with ears, brow and nose."""
+    lib.loft(p, METAL, [_oval(*row) for row in SHOULDERS])
+    sunk = [(z, w - 0.006, d - 0.006, f) if z > CAP_EDGE else (z, w, d, f) for z, w, d, f in HEAD]      # under the foil
+    lib.loft(p, METAL, [_oval(*row) for row in sunk])
+    for side in (-1, 1):
+        wide = _head_at(0.158)[0]
+        ear = [Vector((side * (wide - 0.004), y, z)) for y, z in ((-0.006, 0.141), (0.012, 0.149), (0.018, 0.171), (0.004, 0.178),
+                                                                  (-0.010, 0.166))]
+        lib.loft(p, METAL, [ear, [q + Vector((side * 0.015, 0.004, 0)) for q in ear]])
+    brow = [-140 + 20 * i for i in range(6)]
+    for a, b in zip(brow, brow[1:]):
+        quad = [_over_head(a, 0.164, -0.002), _over_head(b, 0.164, -0.002), _over_head(b, 0.175, -0.002), _over_head(a, 0.175, -0.002)]
+        lib.loft(p, METAL, [quad, [_over_head(a, 0.166, 0.006), _over_head(b, 0.166, 0.006), _over_head(b, 0.174, 0.006),
+                                   _over_head(a, 0.174, 0.006)]])
+    bridge, tip = Vector((0, -0.060, 0.170)), Vector((0, -0.080, 0.141))
+    left, right, under = Vector((-0.012, -0.058, 0.139)), Vector((0.012, -0.058, 0.139)), Vector((0, -0.060, 0.134))
+    middle = Vector((0, -0.062, 0.148))
+    for tri in ((bridge, left, tip), (bridge, tip, right), (tip, left, under), (tip, under, right)):
+        p.poly(METAL, list(tri), away_from=middle)
+
+
+def _edge(a):
+    """The height of the cap's lower edge: lower at the nape than over the brow."""
+    return CAP_EDGE - 0.016 * max(0.0, sin(radians(a))) ** 2
+
+
+def _dome_rows(angles):
+    """The rings of points the creases run through, from the rim up."""
+    rows = [[] for _ in range(4)]
+    for i, a in enumerate(angles):
+        ridge = 0.0095 if i % 2 else 0.0030                        # ridge and valley in turn: a crease each
+        low = _edge(a)
+        for k, (share, turn) in enumerate(((0.0, 0), (0.42, 3), (0.72, -3), (0.93, 2))):
+            rows[k].append(_over_head(a + turn, low + (CAP_TOP - 0.004 - low) * share, ridge * (1.0, 1.1, 0.9, 0.7)[k] + 0.001))
     return rows
 
 
-def _foil(shades, rng, tri):
-    bm = shades[rng.choice(FOIL)]
-    bm.faces.new([bm.verts.new(q) for q in tri])
+def _dome(p, rows):
+    crown = Vector((0.002, -0.002, CAP_TOP))
+    for i in range(CAP_SIDES):
+        j = (i + 1) % CAP_SIDES
+        shade = FOIL if i % 2 else FOIL_SHADE
+        for k, (low, high) in enumerate(zip(rows, rows[1:])):
+            color = FOIL_SHINE if (i * 3 + k) % 7 == 1 else shade
+            p.poly(color, [low[i], low[j], high[j]], away_from=(0, 0, 0.17))
+            p.poly(shade, [low[i], high[j], high[i]], away_from=(0, 0, 0.17))
+        p.poly(shade, [rows[-1][i], rows[-1][j], crown], away_from=(0, 0, 0.17))
 
 
-def _twist(shades, rng):
-    """The pinched twist of foil left on top."""
-    rings = [[Vector((0, 0, z)) + lib.pol(turn + i * 120, r) for i in range(3)]
-             for z, r, turn in ((HAT_TOP - 0.004, 0.012, 0), (HAT_TOP + 0.006, 0.004, 55), (HAT_TOP + 0.017, 0.008, 110))]
-    for a, b in zip(rings, rings[1:]):
-        for i in range(3):
-            j = (i + 1) % 3
-            _foil(shades, rng, (a[i], a[j], b[j]))
-            _foil(shades, rng, (a[i], b[j], b[i]))
-    _foil(shades, rng, rings[-1])
+def _rim(p, angles, rng):
+    """The foil folded back up over itself all round; returns the points of its torn lower edge."""
+    lows, tops, inner_low, inner_top = [], [], [], []
+    for a in angles:
+        low, high = _edge(a) - 0.003, _edge(a) + (0.034 if len(tops) % 2 else 0.020) + rng.uniform(-0.004, 0.004)
+        out = rng.uniform(0.011, 0.019)
+        lows.append(_over_head(a, low + rng.uniform(-0.006, 0.004), out))
+        tops.append(_over_head(a + rng.uniform(-5, 5), high, out + rng.uniform(-0.003, 0.007)))
+        inner_low.append(_over_head(a, low + 0.002, -0.001))
+        inner_top.append(_over_head(a, high - 0.006, 0.002))
+    for i in range(CAP_SIDES):
+        j = (i + 1) % CAP_SIDES
+        p.poly(FOIL_SHINE if i % 3 == 0 else FOIL, [lows[i], lows[j], tops[j], tops[i]][:3], away_from=(0, 0, 0.19))
+        p.poly(FOIL, [lows[i], tops[j], tops[i]], away_from=(0, 0, 0.19))
+        p.poly(FOIL_SHADE, [tops[i], tops[j], inner_top[j], inner_top[i]], facing=(0, 0, 1))
+        p.poly(FOIL_SHADE, [inner_low[i], inner_low[j], lows[j], lows[i]], facing=(0, 0, -1))
+    return lows
 
 
-def _antenna(p, side):
-    """A short strip of foil twisted into a bent aerial with a pellet on its end."""
-    pts = [Vector((side * x, -0.004, z)) for x, z in ((0.036, 0.262), (0.050, 0.296), (0.046, 0.318), (0.064, 0.336))]
-    for (a, wa), (b, wb) in zip(zip(pts, (0.0055, 0.004, 0.0032)), zip(pts[1:], (0.004, 0.0032, 0.0028))):
+def _rim_line(p, angles, lows):
+    """A dark line along the rim's own torn edge: the foil stands off the pale alien metal too."""
+    drop = Vector((0, 0, 0.0065))
+    for i in range(CAP_SIDES):
+        j = (i + 1) % CAP_SIDES
+        foot_i, foot_j = lows[i] - drop, lows[j] - drop
+        p.poly(SHADOW, [lows[i], lows[j], foot_j, foot_i], away_from=(0, 0, lows[i].z))
+        p.poly(SHADOW, [foot_i, foot_j, _over_head(angles[j], foot_j.z, 0.0008), _over_head(angles[i], foot_i.z, 0.0008)], facing=(0, 0, -1))
+
+
+def _cap(p, rng):
+    """Kitchen foil pressed over the skull: broad creases from the rim to the crown, and a rough folded-up rim all round."""
+    step = 360 / CAP_SIDES
+    angles = [-90 + i * step + rng.uniform(-3, 3) for i in range(CAP_SIDES)]
+    _dome(p, _dome_rows(angles))
+    _rim_line(p, angles, _rim(p, angles, rng))
+
+
+def _rod(p, color, pts, widths):
+    """A strip of foil twisted into a square rod through pts."""
+    for (a, wa), (b, wb) in zip(zip(pts, widths), zip(pts[1:], widths[1:])):
         d = (b - a).normalized()
         u = d.orthogonal().normalized()
         v = d.cross(u)
-        lib.loft(p, "metal_galv", [[a + u * wa, a + v * wa, a - u * wa, a - v * wa], [b + u * wb, b + v * wb, b - u * wb, b - v * wb]])
-    c, r = pts[-1], 0.010
-    ball = [c + Vector((r, 0, 0)), c + Vector((0, r, 0)), c - Vector((r, 0, 0)), c - Vector((0, r, 0))]
+        lib.loft(p, color, [[a + u * wa, a + v * wa, a - u * wa, a - v * wa], [b + u * wb, b + v * wb, b - u * wb, b - v * wb]])
+
+
+def _pellet(p, c, r):
+    ring = [c + Vector((r, 0, 0)), c + Vector((0, r, 0)), c - Vector((r, 0, 0)), c - Vector((0, r, 0))]
     for i in range(4):
         for tip in (c + Vector((0, 0, r)), c - Vector((0, 0, r))):
-            p.poly("paint_white" if i % 2 else "metal_galv", [ball[i], ball[(i + 1) % 4], tip], away_from=c)
+            p.poly(FOIL_SHINE if i % 2 else FOIL_SHADE, [ring[i], ring[(i + 1) % 4], tip], away_from=c)
+
+
+def _aerials(p):
+    """Two bent aerials with balls, leaning apart: a taller one and a drooping one."""
+    for xz in (((-0.020, 0.246), (-0.050, 0.282), (-0.046, 0.298), (-0.072, 0.314)),
+               ((0.020, 0.246), (0.036, 0.286), (0.064, 0.296), (0.080, 0.264))):
+        pts = [Vector((x, 0.0, z)) for x, z in xz]
+        _rod(p, FOIL_SHADE, pts, (0.0065, 0.0055, 0.0048, 0.0042))
+        _pellet(p, pts[-1], 0.0145)
+
+
+def _side_aerial(p):
+    """One crooked aerial out of the side of the cap."""
+    pts = [Vector((x, 0.0, z)) for x, z in ((0.058, 0.210), (0.084, 0.232), (0.070, 0.256), (0.084, 0.290))]
+    _rod(p, FOIL_SHADE, pts, (0.0065, 0.0055, 0.0048, 0.0042))
+    _pellet(p, pts[-1], 0.0145)
+
+
+def _round(x, y, z, r, sides=8):
+    """A ring of points in an upright plane facing the front."""
+    return [Vector((x + r * cos(radians(i * 360 / sides + 90)), y, z + r * sin(radians(i * 360 / sides + 90)))) for i in range(sides)]
+
+
+def _glasses(p):
+    """Round staring glasses: thick dark rims, pale lenses, a bridge over the nose and arms back to the ears."""
+    for side in (-1, 1):
+        x, z = side * 0.029, 0.151
+        front, back = -0.079, -0.068
+        outer = [_round(x, back, z, 0.024), _round(x, front, z, 0.024)]
+        inner = [_round(x, front, z, 0.015), _round(x, back, z, 0.015)]
+        rings = outer + inner
+        for one, two in zip(rings, rings[1:]):
+            for i in range(8):
+                j = (i + 1) % 8
+                quad = [one[i], one[j], two[j], two[i]]
+                mid = sum(quad, Vector()) / 4
+                core = Vector((x, (front + back) / 2, z)) + (mid - Vector((x, mid.y, z))).normalized() * 0.0195
+                p.poly(SHADOW, quad, away_from=core)
+        p.poly("paint_white", _round(x, -0.076, z, 0.016), facing=(0, -1, 0))
+        _rod(p, SHADOW, [Vector((side * 0.050, -0.072, 0.158)), Vector((side * 0.064, -0.036, 0.164)), Vector((side * 0.066, 0.006, 0.166))],
+             (0.0042,) * 3)
+    _rod(p, SHADOW, [Vector((-0.009, -0.078, 0.158)), Vector((0.0, -0.082, 0.165)), Vector((0.009, -0.078, 0.158))], (0.0040,) * 3)
 
 
 def hat(name="SF_TrophyHat_01", antennae=False):
-    """A sheet of kitchen foil pressed over the top of a head."""
+    """A plain bust in the rank metal wearing a tinfoil cap: with two aerials, or with round glasses and one aerial at the side."""
     p = props_lib.Prop(name)
     foot(p)
-    lib.loft(p, "office_dark", [[lib.pol(i * 30 - 90, r, z) for i in range(12)] for z, r, _ in HEAD[:3]])
-    under = [(z - 0.006 if z > 0.21 else z, r - 0.007 if z > 0.21 else r, fwd) for z, r, fwd in HEAD[2:]]     # sunk where the foil covers it
-    lib.loft(p, "office_dark", [[Vector((q.x, q.y * HEAD_DEEP - fwd, q.z)) for q in (lib.pol(i * 30 - 90, max(r, 0.004), z) for i in range(12))]
-                           for z, r, fwd in under])
-    for side in (-1, 1):      # plain ears, so that the form reads as a head
-        ear = [Vector((side * (_head_radius(z) - 0.002), y, z)) for y, z in ((-0.004, 0.136), (0.013, 0.146), (0.017, 0.170), (0.002, 0.180),
-                                                                           (-0.010, 0.162))]
-        lib.loft(p, "office_dark", [ear, [q + Vector((side * 0.013, 0.003, 0)) for q in ear]])
-    rng = random.Random(11)     # NOSONAR: seeded modelling variation, not security
-    rows = _hat_rows(rng)
-    shades = {c: bmesh.new() for c in dict.fromkeys(FOIL)}
-    crown = Vector((0.004, -0.002, HAT_TOP))
-    for k, (a, b) in enumerate(zip(rows, rows[1:])):
-        for i in range(HAT_SIDES):
-            j = (i + 1) % HAT_SIDES
-            tris = ((a[i], a[j], b[i]), (a[j], b[j], b[i])) if (i + k) % 3 else ((a[i], a[j], b[j]), (a[i], b[j], b[i]))
-            for tri in tris:
-                _foil(shades, rng, tri)
-                if k == 0:      # the flared edge is seen from below too
-                    _foil(shades, rng, [q * 0.985 + Vector((0, 0, 0.003)) for q in reversed(tri)])
-    for i in range(HAT_SIDES):
-        _foil(shades, rng, (rows[-1][i], rows[-1][(i + 1) % HAT_SIDES], crown))
-    _twist(shades, rng)
-    for color, bm in shades.items():
-        put(p, bm, color)
+    _bust(p)
+    _cap(p, random.Random(11))     # seeded, so every build creases the same way
     if antennae:
-        for side in (-1, 1):
-            _antenna(p, side)
+        _aerials(p)
+    else:
+        _glasses(p)
+        _side_aerial(p)
     return p
 
 

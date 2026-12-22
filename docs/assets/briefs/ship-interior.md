@@ -1,6 +1,6 @@
 # Ship interior pieces: trophy case, helm consoles, stations
 
-The trophies and trophy cases are built; the other pieces are a stage 1 concept whose ids are proposals. The pieces are for a co-op alien game: players collect things, bank them and show them on their ship. All sizes are in meters, front is -Y, origin on the floor at the center unless said otherwise. Colors are palette names; no new swatches and no new glass.
+The trophies, trophy cases and helm consoles are built; the other pieces are plans whose ids are proposals. The pieces are for a co-op alien game: players collect things, bank them and show them on their ship. All sizes are in meters, front is -Y, origin on the floor at the center unless said otherwise. Colors are palette names; no new swatches and no new glass.
 
 Look: an alien crew's prize, not a shop display. Color sections: shell `alien_dark`, trim `alien_gold`, glow `glow_cyan` / `glow_white`, inside `alien_violet`.
 
@@ -13,6 +13,7 @@ Four styles, each its own shapes: royal (`alien_dark`, `alien_violet`, `alien_go
 | Id | Size | What it is |
 |---|---|---|
 | `SF_TrophyCase<Style>_01`..`_03` | 1.00 x 1.00 x 2.13 | open case with one, two or three rings of six niches |
+| `SF_TrophyStand<Style>_01` | 1.00 x 1.00 x 1.63 | one tall place on the same foot: `Slot_Tall` (up to 1.0 high, 0.55 across), `Lamp_Tall` over it |
 | `SF_TrophyCarousel<Style>_01` | 1.00 x 1.00 x 2.15 | three rings behind a cover over 190 degrees of the back, for any number of trophies |
 
 Parts: `Ring1`, `Ring2`, `Ring3` turn on the axis (spin, any way, each by itself) and `Honor` turns the top place. Markers: `Slot_<ring>_<niche>` (ring 1 is the lowest, niche 1 faces front at rest, counting counterclockwise from above; radius 0.315, rides on its ring), `Slot_Top` on `Honor`, `Slot_Plaque` on the blank plaque. Lights: `Light_Ring1`..`3` and `Light_Top`. Lamps as meshes of their own, not moving parts, so the game can light only the filled niches and make the proudest brighter: `Lamp_Niche_<ring>_<niche>` (rides on its ring) and `Lamp_Top`.
@@ -27,7 +28,7 @@ The cover's pattern is color in its surface: royal gold diamonds in a violet fra
 
 ## Alternative: upright belt for a wall niche
 
-A paternoster, 0.92 x 0.77 x 2.37. Six shelves (0.78 x 0.24, 0.40 clear above, three things each) rise in front and sink behind a middle panel. Loop radius 0.20, sprocket centers z 0.29 and 1.72, one shelf every 0.686 of travel, window z 0.62 to 1.52. Swap zone: the back run between z 0.57 and 1.43; at least one shelf is in it at any time. Planned markers: `Slot_S1_1`..`Slot_S6_3`, `Lamp_Belt`.
+A paternoster, 0.92 x 0.77 x 2.37. Six shelves (0.78 x 0.24, 0.40 clear above, three things each) rise in front and sink behind a middle panel. Loop radius 0.20, sprocket centers z 0.29 and 1.72, one shelf every 0.686 of travel, window z 0.62 to 1.52. Swap zone: the back run between z 0.57 and 1.43; at least one shelf is in it at any time. Planned markers: `Slot_S1_1`..`Slot_S6_3`, `Lamp_Belt`. Not built.
 
 ## Example trophies
 
@@ -36,7 +37,7 @@ Built (`art/scripts/ship_trophies.py`). All share a round foot 0.14 across, stay
 | Id | Trophy | Size | Triangles (ceiling) | Says |
 |---|---|---|---|---|
 | `SF_TrophyCow_01` | the library cow, thinned, legs dangling and nose up, 0.17 long, filling an open `clear_green` cone of light that widens downward and stops 3 cm above the foot; the ring it comes from on top | 0.20 x 0.20 x 0.35 | about 1,350 (1,600) | first abduction |
-| `SF_TrophyHat_01`, `_02` | a tinfoil hat: kitchen foil pressed over a head, a low dome in crumpled flat facets with a short torn edge and a pinched twist on top, on a plain dark head-and-neck form; `_02` has two bent foil antennae | 0.17 x 0.18 x 0.30 (0.35) | about 670 and 760 (900) | fun |
+| `SF_TrophyHat_01`, `_02` | a plain human bust in the rank metal (ears, brow, nose) wearing a low cap of kitchen foil with a rough folded-up rim and broad creases; `_02` (the main one) has two bent aerials with balls, `_01` round staring glasses and one crooked aerial at the side | 0.18 x 0.16 x 0.33 (0.30) | about 1,100 and 960 (1,100) | fun |
 | `SF_TrophyCorn_01` | ear of corn with rows of single pyramid kernels, three broad husk leaves round the lower half, all in the rank metal | 0.16 x 0.16 x 0.34 | 900 (900) | the farm |
 
 The cow and its beam float above the foot on purpose.
@@ -54,20 +55,22 @@ Each 0.10 to 0.40, readable at a glance.
 
 ## Helm console, three styles
 
+Built (`art/scripts/ship_helm.py`): `SF_HelmClean_01`, `SF_HelmGrown_01`, `SF_HelmSalvage_01` (about 1,800 to 2,600 triangles).
+
 All within 1.60 x 0.80 x 1.08 with the same use point, `Slot_Use` at (0, -0.62, 0). The deck rises from z 0.86 at the front edge to 0.935; controls sit about 0.19 up the deck, screens behind them lean back to z 1.08. Chosen for crew from 1.4 to 2.1 tall (not yet tried with a posed rig).
 
-Styles: clean (`GV_ShipHelm_01`, one seamless body on two flowing legs), grown (`_02`, bone legs that branch into ribs under the deck, resin cells set in the front), salvage (`_03`, patched panels, odd screens, spare switches, cables).
+Styles: clean (one seamless body on two flowing legs), grown (bone legs that branch into ribs under the deck, resin cells set in the front), salvage (patched panels, odd screens, spare switches, cables).
 
-| Part | Purpose | Motion |
+| Part | Purpose | Motion and limit |
 |---|---|---|
-| `Control_Heading` (palm orb) | heading | spin |
-| `Control_Height` (long throttle) | height | hinge X |
-| `Control_Power` (red lever) | power | hinge X |
-| `Control_Scanner` (dial) | scanner | spin |
-| `Control_Gear` (rocker by a three-leg mark) | landing gear | hinge X |
-| `Control_Beam` (guarded button) | beam | slide |
-| `Screen_Heading`, `Screen_Ship`, `Screen_Scan` | heading; height and gear; scanner | none |
-| `Lamp_Strip` | status light | none |
+| `Control_Heading` (palm orb) | heading | spins, square to the deck |
+| `Control_Height` (long throttle) | height | hinge X, 0 to -50 degrees (away from the pilot) |
+| `Control_Power` (stick with a red knob) | power | hinge X, 0 to 70 degrees |
+| `Control_Scanner` (knob) | scanner | spins, square to the deck |
+| `Control_Gear` (second lever, by a three-leg mark) | landing gear | hinge X, 0 to 40 degrees |
+| `Control_Beam` (guarded button) | beam | slides 0.01 down |
+
+Meshes of their own that do not move, listed under `surfaces` in `interactions.json` for the game to light and draw on: `Screen_Heading`, `Screen_Ship` (height and gear), `Screen_Scan`, `Lamp_Strip` (status light). The screens carry a picture in palette colors that the game may replace.
 
 ## Desk and terminals (numbers from the game, to keep)
 

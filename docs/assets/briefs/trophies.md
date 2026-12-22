@@ -6,7 +6,7 @@ What the alien crew proudly brings home from Earth, or gets for a deed. Status: 
 
 - **Named within a second by its outline**, by someone who was not told. One object per trophy; the joke is the second look. The tinfoil hat failed here: a tall cone with a bent tip is a wizard's hat.
 - A trophy is a thing seen through alien eyes: something ordinary, taken for a treasure.
-- Normal place: at most 0.28 wide and 0.36 high, foot 0.14 across, 300 to 1,200 triangles. Tall middle place: up to 1.0 high and 0.55 across.
+- Normal place: at most 0.28 wide and 0.36 high, foot 0.14 across, 300 to 1,200 triangles. Tall stand (`SF_TrophyStand<Style>_01`): up to 1.0 high and 0.55 across.
 - The rank metal is the `gold` swatch and nothing else on the model uses it: bronze `copper`, silver `metal_galv`, gold `gold`, alien `glow_white`. Every foot has a ring of it, and so has one large part of the trophy where the real colors are not needed to recognize it.
 - Front is -Y, origin on the floor at the center. No brands, no characters owned by others.
 

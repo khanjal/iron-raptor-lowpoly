@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Walk, Run, Sit, Look; the hen has no clips (the art scripts have none for birds). Carry / CarryOne and the turkey's Display clip are not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne; the hen has no clips (the art scripts have none for birds). The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -692,14 +692,68 @@ below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED
 `common.export_fbx` keeps a part hung on another part in its place (Blender's exporter only gets a baked child right when its parent has none) and writes only an option group's shown choice. `common._measure` takes sizes from vertices, not from the corners of each mesh's box: 17 manifest sizes changed, no GLB did. A person's manifest size is taken with the arms down while the GLB rests with them out, so `tests/test_model_sizes.py` compares only their height.
 A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.
 
+## Open on the people (branch `models/people-moves`)
+
+- Nordic, `Run`: at key 15 the back of the robe stretches into a tube round the kicked-up shin. To try on the night clips branch: the back hem follows the higher shin less and the stretch spreads over two rings.
+
+## Sci-fi gadgets
+
+**Hand gadgets** (`docs/assets/briefs/gadgets.md`): 47 models, `SG_` ids, type `sci-fi/gadget/<kind>`, built by `art/scripts/gadget_*.py` on `scifi_kit.py`; the site goes to 1,652 models. Scanners, trackers, communicators, translators, repair drones and their dock, projectors, wrist gear, tools and kits, power cells, implants, stunners, beam weapons, launchers, a shield, grenades, traps and a lure, all of our own design, with moving parts, lights, sounds and color sections. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut lids (`tests/shut_lids.py`), grips, lights and sounds; a further family adds its rows to it. Where a model was changed on purpose (multi-tool bits fanned out, the injector's longer grip, the wrist computer drawn open) the brief's size was brought in line with it.
+
+After the final review: the five lids that hovered a few millimeters now shut on their rims, the goggles can be looked through from behind, the forearm shield is a honeycomb field with no spokes and the fold-out multi-tool's arms lie in slots. Weak: the honeycomb is faint seen edge on; the fold-out multi-tool's slots hide the folded arms from the side; the thin trip beams and the baton's wire nearly vanish in a thumbnail; the snare is built snapped shut (its slanted hinges cannot have a rest pose), so the set, flat trap shows only when opened, and then reaches well past its shut footprint; the lamps are faint, so that the paint keeps its color. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only the snare trap, hover drone, pointer tracker, swing-arm communicator and globe projector were opened (moving parts and presets), the others as thumbnails.
+
+## The first house (2026-12-22)
+
+GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/small-buildings.md`): `art/scripts/houses.py` holds its plan, `house_building.py` / `house_roof.py` / `house_parts.py` build it on the large buildings' generator, which now takes ceiling height, wall thicknesses, inside door sizes and riser and tread from the plan (the four large buildings rebuild with the same geometry). Tests: `tests/house_checks.py`, one table row per house, run by a `tests/test_house_*.py` module each.
+
+## Five more houses (2026-12-22)
+
+GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs/assets/briefs/small-buildings.md`, which has their plans), one plan module each (`art/scripts/house_*.py`). New shared pieces: hipped and pyramid roofs, front and side gables, a dormer on a hip, porches with square or tapered posts, eave brackets, a tip-up garage door with its garage, end chimneys, a door pediment, a picture window, brick to sill height, a flat roof behind a parapet with a cornice, and a stoop with rails. The row house's side walls are blank and exactly 6.0 m apart, so copies stand side by side. With the six houses the site goes to 1,658 models. In every house, the Cape Cod rebuilt with them, the stairs' risers and stringers are pale and the treads wood. About 9,700 to 19,600 triangles. No baseboard crosses a doorway (open doorways have a frame), floors are a mid wood tone with gray tile in kitchens and baths. **Looked at:** each house headless in Blender: street, back, front, side, every story from above, stairs or living room, kitchen, a doorway, a bath and a close joint. **Not done:** batch 2 and 3 of the brief; no furniture, no ceiling lights.
+
+## Earth and Moon (2026-12-22)
+
+Three models in a new `space` category (brief `docs/assets/briefs/earth.md`): the Earth by day and by night and the Moon, for a game's ship windows and menu; the site goes to 1,661 models. Their origin is at the centre, not on the floor. **Looked at:** headless Cycles renders at 900 px from the Americas, Europe and Africa, Asia and the north pole, and the Moon from four sides. `audit.py` (clipping and contact) was run: clean apart from the arms that run into their storm's eye; the three were opened in the site's viewer (the thumbnail page). The weather is its own layer: three sets of bands and four storms (see the brief). A choice of an option group may now be several meshes (`with`), and a moving part may be a choice. **Not done:** the Blender MCP was not used (headless `bpy` only); the models were not tried in a game engine. Weak: the coasts are simplified, the climate areas follow whole triangles.
+
+## Emergency lights and agency cars (2026-12-22)
+
+Lamp groups are parts of kind `lamp` (`Light_L`, `Light_R`, `Light_C`): nothing to open, modelled unlit, each lamp with a `light`
+marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game lights them; the site's Lights switch shows it.
+
+- New: the MIB sedan and SUV, the FBI SUV, the deputy's SUV, the state police car and a work lamp on a stand. The sheriff's car,
+  ambulance and FBI van have their roof lamps split into lamp parts (their red swatches no longer shine by themselves).
+- Smoked windows are palette slot `clear_smoke` on their own material, `GlobalPaletteSmoke`.
+- A marker may be a spot with `aim` (model space) and `angle` (half angle, radians): the hidden lamps use it so that nothing
+  behind a lamp is lit. The game has to honour it.
+- US ambulances run red, not red and blue: the ambulance has red lamps with a clear one in front and red, amber, red at the back.
+- The tow truck's amber bar is split the same way. The site lights a lamp's lens in the color of its marker.
+- The site goes to 1,669 models.
+- Known from `audit.py` with `AUDIT_CLIP`, in the car bodies these share with `main` (not changed here): the sheriff's car reports the
+  same 444 findings there and here, the ambulance's body the same 405. They are parts seated in each other by construction, and five
+  coplanar pairs: the quarter panels against the rear pillar (same color), the rear bumper irons against the tail panel's underside
+  (seen only from under the car) and the driveshaft in the differential (same color). The new cars built on those bodies add seating
+  of the same kind.
+
+## Ranger cabin and lookout tower (2026-12-22)
+
+GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by stairs only, no ladder; a hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture; the bathhouse and the pavilion of the brief are not built yet.
+
+## Grey saucer (2026-12-22)
+
+SH_GreySaucer_01 (`art/scripts/saucer.py`, brief `docs/assets/briefs/alien-ships.md`), the first of the ships by alien kind: an 18 m saucer whose middle lowers as a crew room 8 m across, with a ramp, a lift disc to the bridge and three legs; the site goes to 1,662 models. The ramp and the lift are `under` the pod, so the viewer moves them only with the pod down. Its lamps are listed as `surfaces` in the interactions file, for a game to light. **Looked at:** headless renders from round it, below, from the seats and inside; `audit.py` clipping and contact; the moving parts in the site's viewer. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the desk, terminals, trophy case and camera are empty slots.
+
 ## Alien ship inside pieces (2026-12-22)
 
 `docs/assets/briefs/ship-interior.md`. Trophies: a cow in a tractor beam, a tinfoil hat and a golden ear of corn
-(`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). The site goes
-to 1,637 models with the twelve below. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
+(`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). With the cases and consoles the site goes
+to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
 
 Twelve joke trophies (`art/scripts/trophies.py`, `docs/assets/briefs/trophies.md`), same four paints: eleven go in a niche (up to
-28 cm across, where the first three allow 20), and the stop sign stands on the floor. The other ideas in the brief are not built.
+28 cm across, where the first three allow 20), and the stop sign goes on a stand of its own, `SF_TrophyStand<Style>_01` (one place up to 1.0 m high, four styles, `art/scripts/ship_case.py`).
+With these the site goes to 1,709 models. The other ideas in the brief are not built, and nothing was tried in a game engine.
 
 Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
-tried in a game engine; the game's reach and camera were not tried at the case; the niche lamps are not separate parts.
+tried in a game engine; the game's reach and camera were not tried at the case.
+
+Helm consoles: three styles with the same controls, screens and use point (`art/scripts/ship_helm.py`). Lamps and screens on these and on
+the trophy cases are meshes of their own listed as `surfaces` in `interactions.json`, so `tools/make_manifest.py` accepts them without
+offering them as moving parts. Not done: the reach of each control was chosen for crew from 1.4 to 2.1 tall and not tried with a posed rig.

@@ -1,9 +1,10 @@
 """Small shapes shared by the alien ship's inside pieces (docs/assets/briefs/ship-interior.md): trophies, trophy case and helm consoles."""
+from contextlib import contextmanager
 from math import cos, sin, radians
 
 import bmesh
 import props_lib
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from ship_kit import ngon, prism, put, ring_solid, solid
 
@@ -55,6 +56,21 @@ def surface(p, role, pivot=(0, 0, 0), on=None):
     """Everything added inside is a mesh of its own called `role` (a lamp, a screen) for the game to light or draw on. It does not move:
     call unlist() after finish() so it is not offered as a moving part."""
     return p.part(role, pivot=pivot, kind="slide", axis="z", limit=0.001, on=on)
+
+
+@contextmanager
+def turned(p, about, degrees):
+    """Everything added inside is tipped `degrees` about the line through `about` along X: built upright, it sits square to a slope."""
+    parts = p._cur["parts"] if p._cur is not None else p.parts
+    before = {colour: len(bm.verts) for colour, bm in parts.items()}
+    try:
+        yield
+    finally:
+        tip = Matrix.Translation(about) @ Matrix.Rotation(radians(degrees), 4, "X") @ Matrix.Translation(-about)
+        for colour, bm in parts.items():
+            bm.verts.ensure_lookup_table()
+            for v in bm.verts[before.get(colour, 0):]:
+                v.co = tip @ v.co
 
 
 def is_surface(role):
