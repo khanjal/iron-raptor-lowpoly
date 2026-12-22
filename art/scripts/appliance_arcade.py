@@ -196,13 +196,13 @@ def arcade_cabaret():
 def _wheel(p, y, z, r=0.15, n=10):
     """A steering wheel facing the seat, with three spokes: a part that turns on its column."""
 
-    def at(a, radius):
-        return (radius * cos(a), y, z + radius * sin(a))
+    def at(a, radius, back=0.0):
+        return (radius * cos(a), y - back, z + radius * sin(a))
 
     for k in range(n):
         props_lib.rod(p, BLACK, at(2 * pi * k / n, r), at(2 * pi * (k + 1) / n, r), w=0.034)
     for a in (0.0, pi, 1.5 * pi):
-        props_lib.rod(p, CHROME, at(a, 0.0), at(a, r), w=0.022)
+        props_lib.rod(p, CHROME, at(a, 0.0, 0.001), at(a, r, 0.001), w=0.022)          # just in front of the hub's back
     disc(p, RED, (0, y - 0.004, z), 0.042, 0.03, n=10)
 
 

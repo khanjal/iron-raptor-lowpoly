@@ -134,8 +134,8 @@ def _turned(q, v):
     return (v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx)
 
 
-def triangles(path):
-    """[(swatch, three points)] of a GLB, each node in its place."""
+def triangles(path, without=()):
+    """[(swatch, three points)] of a GLB, each node in its place; the nodes named in `without` are left out."""
     raw = path.read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
     doc, blob = json.loads(raw[20:20 + length]), raw[20 + length + 8:]
@@ -145,7 +145,7 @@ def triangles(path):
     def walk(i, chain):
         node = nodes[i]
         chain = [node] + chain
-        for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
+        for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node and node.get("name") not in without else []:
             pos = paints.read_column(doc, blob, path, prim["attributes"]["POSITION"])
             uv = paints.read_column(doc, blob, path, prim["attributes"]["TEXCOORD_0"])
             points = [tuple(pos[k * 3:k * 3 + 3]) for k in range(len(pos) // 3)]

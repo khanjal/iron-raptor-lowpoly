@@ -56,7 +56,7 @@ def trash_can(a=0.0):
     skin(p, [ring("z", z, oval(0, 0, r, r, n=n)) for z, r in profile], CHROME)
     for x in (-0.258, 0.258):
         p.box(DARK, (x, 0, 0.5), (0.024, 0.11, 0.022))
-    p.box(DARK, (0, 0.27, 0.592), (0.096, 0.03, 0.016))                                     # the hinge bracket on the drum
+    p.box(DARK, (0, 0.27, 0.591), (0.096, 0.03, 0.016))                                     # the hinge bracket, just under the rim
     knuckles(p, DARK, "x", (0, 0.284, 0.611), (-0.035, 0.035), 0.009, (0, 0, -1), 0.009)
     with p.part("Lid", pivot=(0, 0.284, 0.611), axis="x", limit=-100):
         barrel(p, CHROME, "x", (0, 0.284, 0.611), -0.035, 0.035, 0.009)
