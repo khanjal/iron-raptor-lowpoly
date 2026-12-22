@@ -2,7 +2,7 @@
 
 The shared parts and the pickup, ambulance, motorcycle and tractor; the sedans are in fresh_sedans.py. Built by fresh_build.py.
 
-All face -Y, wheels on the ground, 1 unit = 1 m. Driver side is -X, the front passenger sits at +X; role names keep L for +X.
+All face -Y, wheels on the ground, 1 unit = 1 m. The driver sits on the left, at +X (the front passenger at -X); role names keep L for +X.
 Seat_N markers are the hip point on the cushion, Cargo_N and Glove_1 markers the middle of a floor with its free size.
 Parts (shared): wheel (spin), side panel with arch, door (leaning window frame, glass, handle), seat, dashboard with glove box, steering wheel,
 pedals, engine bay (engines.py).
@@ -17,7 +17,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
 import bpy  # noqa: E402  (bpy before mathutils)
-from mathutils import Vector as V  # noqa: E402
+from mathutils import Matrix, Vector as V  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import common  # noqa: E402
@@ -127,13 +127,19 @@ def tag(p, name):
     """Remember the triangles added inside, for the clearance checks and the budget."""
     bms = p._cur["parts"] if p._cur is not None else p.parts
     before = {c: len(bm.faces) for c, bm in bms.items()}
-    yield
-    tris = FACTS.setdefault(p.name, {}).setdefault("tags", {}).setdefault(name, [])
+    try:
+        yield
+    finally:
+        _keep_triangles(FACTS.setdefault(p.name, {}).setdefault("tags", {}).setdefault(name, []), bms, before)
+
+
+def _keep_triangles(tris, bms, before):
+    """Add to `tris` the triangles of the faces made since `before` (colour -> face count)."""
     for c, bm in bms.items():
         bm.faces.ensure_lookup_table()
         for f in bm.faces[before.get(c, 0):]:
             pts = [list(v.co) for v in f.verts]
-            tris += [[pts[0], pts[k], pts[k + 1]] for k in range(1, len(pts) - 1)]
+            tris.extend([pts[0], pts[k], pts[k + 1]] for k in range(1, len(pts) - 1))
 
 
 def mark(p, kind, name, pos, size, part=None):
@@ -170,12 +176,64 @@ def wheel(p, role, x, y, r, w, hub=TRIM, n=10):
     """A road wheel spinning about X: a tyre with chamfered shoulders, rim, dark dish and cap on the outer face."""
     out = 1 if x >= 0 else -1
     with p.part(role, pivot=(x, y, r), kind="spin", axis="x", limit=360.0):
-        rings = [common.ring_x(x + dx, y, r, rr, rr, n=n, p=2.0) for dx, rr in
-                 ((-w / 2, r - 0.04), (-w / 2 + 0.04, r), (w / 2 - 0.04, r), (w / 2, r - 0.04))]
-        p.loft_rings(TYRE, rings)
+        p.loft_rings(TYRE, _tyre_rings(x, y, r, r, w, n))
         face = x + out * w / 2
         for colour, proud, share, sides in ((hub, 0.008, 0.62, n), (BLK, 0.012, 0.40, 8), (hub, 0.016, 0.14, 6)):
             disc(p, colour, "x", (face + out * proud, y, r), r * share, sides, out)
+
+
+def _tyre_rings(x, y, z, r, w, n):
+    """A tyre's cross-sections along X with chamfered shoulders, turned so that a corner is at the bottom: it stands on the floor, not above it."""
+    rings = [common.ring_x(x + dx, y, z, rr, rr, n=n, p=2.0) for dx, rr in
+             ((-w / 2, r - 0.04), (-w / 2 + 0.04, r), (w / 2 - 0.04, r), (w / 2, r - 0.04))]
+    low = min(rings[1], key=lambda q: q.z)
+    turn = Matrix.Rotation(-math.pi / 2 - math.atan2(low.z - z, low.y - y), 3, "X")
+    centre = V((0.0, y, z))
+    return [[turn @ (q - centre) + centre for q in ring] for ring in rings]
+
+
+def spare_wheel(p, centre, r, w, way):
+    """A spare standing across X with its rim toward `way` (1 or -1)."""
+    x, y, z = centre
+    p.loft_rings(TYRE, _tyre_rings(x, y, z, r, w, 8))
+    disc(p, TRIM, "x", (x + way * (w / 2 + 0.0015), y, z), r * 0.6, 8, way)
+    disc(p, BLK, "x", (x + way * (w / 2 + 0.003), y, z), r * 0.3, 6, way)
+
+
+def flat_spare(p, centre, r, w):
+    """A spare lying flat, its rim downwards (under a truck's bed)."""
+    x, y, z = centre
+    p.loft_rings(TYRE, [common.ring_z(z + dz, x, y, rr, rr, n=10) for dz, rr in ((-w / 2, r - 0.04), (-w / 2 + 0.04, r), (w / 2 - 0.04, r), (w / 2, r - 0.04))])
+    disc(p, TRIM, "z", (x, y, z - w / 2 - 0.004), r * 0.6, 10, -1)
+
+
+def fuel_flap(p, colour, s, x_out, y, z):
+    """A filler flap on a flank: a dark gap round a painted door with a small catch. x_out is the panel's face (unsigned)."""
+    for col, proud, hy, hz, dy in ((BLK, 0.001, 0.085, 0.075, 0.0), (colour, 0.0025, 0.07, 0.06, 0.0), (TRIM, 0.004, 0.012, 0.025, 0.05)):
+        x = s * (x_out + proud)
+        p.poly(col, [(x, y + dy - hy, z - hz), (x, y + dy + hy, z - hz), (x, y + dy + hy, z + hz), (x, y + dy - hy, z + hz)], facing=(s, 0, 0))
+
+
+def belt_strap(p, s, low, high):
+    """A front seat's belt at rest: the strap down the inside of the pillar from its guide, and the tongue on it. low, high are (x, y, z), x unsigned."""
+    a, b = (s * low[0], low[1], low[2]), (s * high[0], high[1], high[2])
+    _rod(p, DARK, a, b, 0.012)
+    mid = V(a).lerp(V(b), 0.55)
+    x = mid.x - s * 0.008
+    p.poly(TRIM, [(x, mid.y - 0.02, mid.z - 0.03), (x, mid.y + 0.02, mid.z - 0.03), (x, mid.y + 0.02, mid.z + 0.03), (x, mid.y - 0.02, mid.z + 0.03)],
+           facing=(-s, 0, 0))
+
+
+def lap_strap(p, x0, x1, y0, y1, z):
+    """A belt lying flat on a cushion."""
+    p.poly(DARK, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], facing=(0, 0, 1))
+
+
+def driveline(p, y_front, y_bend, y_axle, z, z_axle):
+    """The shaft under the floor from the gearbox to the differential on the rear axle."""
+    _rod(p, DARK, (0, y_front, z), (0, y_bend, z), 0.06)
+    _rod(p, DARK, (0, y_bend - 0.01, z), (0, y_axle, z_axle), 0.06)
+    p.box(DARK, (0, y_axle, z_axle), (0.22, 0.18, 0.15))
 
 
 def four_wheels(p, x, y_front, y_rear, r, w):
@@ -201,7 +259,7 @@ def hinge(p, role, axis, centre, radius, length, collars, colour):
 
     The body's face stands GAP from the rounded edge, and HUG from the knuckles. centre is the middle of the line, axis "x", "y" or "z";
     collars are offsets along the line from centre."""
-    _barrel(p, colour, centre, radius, length, axis)
+    _barrel(p, colour, centre, radius, length, axis, n=8)
     k = "xyz".index(axis)
     for off in collars:
         at = list(centre)
@@ -232,6 +290,9 @@ def bucket_seat(p, hip, floor, top, head, width=0.52):
           x - width / 2, x + width / 2)
     for s in (-1, 1):
         span(p, DARK, x + s * 0.17, x + s * 0.20, y - 0.2, y + 0.18, floor - 0.005, seat - 0.1)
+    buckle = x - math.copysign(width / 2 + 0.014, x)                 # the buckle on its stalk, on the side towards the middle
+    span(p, BLK, buckle - 0.014, buckle + 0.014, y + 0.10, y + 0.145, floor - 0.003, seat + 0.05)
+    span(p, RED, buckle - 0.010, buckle + 0.010, y + 0.105, y + 0.14, seat + 0.049, seat + 0.056)
     seat_back(p, x, y, z, width - 0.04, top, head)
 
 
@@ -244,7 +305,11 @@ def bench_seat(p, hips, floor, top, head, half_w, base_from=-0.2):
     span(p, CABIN, -half_w + 0.02, half_w - 0.02, y + base_from, y + 0.20, floor - 0.005, seat - 0.10)
     each = 2 * half_w / len(hips)
     for k in range(len(hips)):
-        seat_back(p, -half_w + each * (k + 0.5), y, z, each - 0.015, top, head)
+        mid = -half_w + each * (k + 0.5)
+        seat_back(p, mid, y, z, each - 0.015, top, head)
+        lap_strap(p, mid + 0.09, mid + 0.125, y - 0.19, y + 0.14, seat + 0.003)
+        p.poly(BLK, [(mid - 0.13, y + 0.05, seat + 0.002), (mid - 0.09, y + 0.05, seat + 0.002), (mid - 0.09, y + 0.11, seat + 0.002),
+                     (mid - 0.13, y + 0.11, seat + 0.002)], facing=(0, 0, 1))
 
 
 @contextmanager
@@ -252,12 +317,19 @@ def behind(p, screen):
     """Push back every corner added inside that would reach in front of the windscreen `screen`."""
     (y0, z0), (y1, z1) = screen
     before = {c: len(bm.verts) for c, bm in p.parts.items()}
-    yield
-    for colour, bm in p.parts.items():
-        bm.verts.ensure_lookup_table()
-        for v in bm.verts[before.get(colour, 0):]:
-            if v.co.z > z0 - 0.03:
-                v.co.y = max(v.co.y, y0 + (v.co.z - z0) * (y1 - y0) / (z1 - z0) + SWEEP + 0.015)
+    try:
+        yield
+    finally:
+        for colour, bm in p.parts.items():
+            bm.verts.ensure_lookup_table()
+            _push_back(bm.verts[before.get(colour, 0):], (y0, z0), (y1, z1))
+
+
+def _push_back(verts, foot, head):
+    (y0, z0), (y1, z1) = foot, head
+    for v in verts:
+        if v.co.z > z0 - 0.03:
+            v.co.y = max(v.co.y, y0 + (v.co.z - z0) * (y1 - y0) / (z1 - z0) + SWEEP + 0.015)
 
 
 def closed_ring(p, colour, centre, across, up, radius, thick, n=12):
@@ -280,7 +352,7 @@ def steering_wheel(p, centre, radius, column_to):
     lean = math.radians(25)
     across, up = V((1, 0, 0)), V((0, -math.sin(lean), math.cos(lean)))
     with tag(p, "wheel"):
-        closed_ring(p, BLK, centre, across, up, radius, 0.028)
+        closed_ring(p, BLK, centre, across, up, radius, 0.028, n=10)
         for way in (across, -across, -up):
             _rod(p, DARK, centre, tuple(V(centre) + way * (radius - 0.008)), 0.025)
         p.box(DARK, centre, (0.08, 0.04, 0.06), rot=(25, 0, 0))
@@ -376,8 +448,8 @@ def _door_hinge(p, role, s, colour, pivot, z_low, belt):
     z_shoulder = z_top - 0.14
     length = z_shoulder - z_low
     hinge(p, role, "z", (x, y, z_low + length / 2), DOOR_R, length, (-length / 2 + 0.07, length / 2 - 0.05), colour)
-    p.loft_rings(colour, [common.ring_z(z_shoulder - 0.002, x, y, DOOR_R, DOOR_R, n=12),
-                          common.ring_z(z_top, x - s * DOOR_R, y, DOOR_R, DOOR_R, n=12)])
+    p.loft_rings(colour, [common.ring_z(z_shoulder - 0.002, x, y, DOOR_R, DOOR_R, n=8),
+                          common.ring_z(z_top, x - s * DOOR_R, y, DOOR_R, DOOR_R, n=8)])
 
 
 def _window(p, s, window, belt):
@@ -419,7 +491,7 @@ def arch_lip(p, x_out, yc, zc, r, zb):
     """A narrow dark lip standing just proud of the body round a wheel arch."""
     s = 1 if x_out > 0 else -1
     a = math.asin((zb - zc) / r)
-    angles = [math.pi - a + (2 * a - math.pi) * k / 8 for k in range(9)]
+    angles = [math.pi - a + (2 * a - math.pi) * k / 6 for k in range(7)]
     for t0, t1 in zip(angles, angles[1:]):
         inner = [(yc + r * math.cos(t), zc + r * math.sin(t)) for t in (t0, t1)]
         outer = [(yc + (r + 0.035) * math.cos(t), zc + (r + 0.035) * math.sin(t)) for t in (t0, t1)]
@@ -537,16 +609,20 @@ def _islands(bm):
     for first in bm.faces:
         if first in seen:
             continue
-        island, todo = [first], [first]
-        seen.add(first)
-        while todo:
-            for e in todo.pop().edges:
-                for f in e.link_faces:
-                    if f not in seen:
-                        seen.add(f)
-                        island.append(f)
-                        todo.append(f)
-        yield island
+        yield _flood(first, seen)
+
+
+def _flood(first, seen):
+    """The faces joined to `first` by edges; adds them to `seen`."""
+    island, todo = [first], [first]
+    seen.add(first)
+    while todo:
+        for f in [f for e in todo.pop().edges for f in e.link_faces]:
+            if f not in seen:
+                seen.add(f)
+                island.append(f)
+                todo.append(f)
+    return island
 
 
 def _solid(island):
@@ -658,15 +734,18 @@ def _pickup_side(p, body, s, hw, belt):
     door(p, f"{FRONT_DOOR}{side}", s, body, (s * 0.94, -0.93, 0.89), [(-0.93, 0.52), (-0.008, 0.52)], belt,
          (x_low, x_high, top, (-0.89, -0.64, -0.06, -0.06)), mirror_at=(BLK, 0.955, -0.84, 1.12), extra=paint)
     door(p, f"Door_R{side}", s, body, (s * 0.94, 0.06, 0.89), [(0.06, 0.52), (0.985, 0.52)], belt,
-         (x_low, x_high, top, (0.12, 0.12, 0.91, 0.91)), extra=paint)
+         (x_low, x_high, top, (0.12, 0.12, 0.928, 0.953)), extra=paint)
     foot = [(hw - 0.005, -1.07, 1.21), (hw - 0.005, -1.015, 1.21), (hw - 0.08, -1.015, 1.21), (hw - 0.08, -1.07, 1.21)]
     head = [(hw - 0.15, -0.74, PICKUP_TOP), (hw - 0.15, -0.685, PICKUP_TOP), (hw - 0.22, -0.685, PICKUP_TOP), (hw - 0.22, -0.74, PICKUP_TOP)]
     hexa(p, body, [(s * x, y, z) for x, y, z in foot], [(s * x, y, z) for x, y, z in head])
     side_body(p, body, s * hw, 0.06 - DOOR_R - GAP - 0.03, 0.06 - DOOR_R - GAP, 0.51, belt)
     _rod(p, BLK, (s * 0.82, 0.01, 0.50), (s * 0.82, 0.01, 1.22), 0.06)
     _rod(p, BLK, (s * 0.825, 0.01, 1.21), (s * 0.73, 0.01, PICKUP_TOP), 0.05)
-    post = [(0.965, 1.0, 1.215), (0.965, 1.065, 1.215), (0.84, 1.065, PICKUP_TOP), (0.84, 0.975, PICKUP_TOP)]
+    post = [(0.965, 0.989, 1.215), (0.965, 1.065, 1.215), (0.84, 1.065, PICKUP_TOP), (0.84, 0.956, PICKUP_TOP)]
     hexa(p, body, [(s * x, y, z) for x, y, z in post], [(s * (x - 0.06), y, z) for x, y, z in post])
+    belt_strap(p, s, (0.783, 0.01, 0.62), (0.757, 0.01, 1.50))
+    if s > 0:
+        fuel_flap(p, body, s, hw, 2.30, 0.92)
 
 
 def _pickup_front(p, body, hw, belt):
@@ -762,6 +841,9 @@ def _pickup_bed(p, body, hw):
     plate(p, WHITE, -0.2, 0.2, 2.866, 0.49, 0.59, 1)
     span(p, DARK, -0.06, 0.06, 2.84, 3.04, 0.48, 0.54)
     p.cyl(TRIM, (0, 3.05, 0.565), 0.04, 0.06, n=8)
+    flat_spare(p, (0, 2.22, 0.69), 0.36, 0.20)
+    span(p, DARK, -0.03, 0.03, 2.19, 2.25, 0.58, 0.80)                # the winch bolt that holds it up to the bed
+    driveline(p, -1.55, 1.40, 1.70, 0.30, 0.38)
     mark(p, CARGO, CARGO_1, (0, 1.86, 0.833), (1.78, 1.50, 0.45))
 
 
@@ -777,7 +859,7 @@ def ambulance(body="paint_white", name="GV_Ambulance_White_01"):
     four_wheels(p, 0.9, -1.75, 1.75, 0.36, 0.28)
     span(p, BLK, -0.45, 0.45, -2.6, 2.6, 0.33, 0.47)
     for s in (-1, 1):
-        _cab_side(p, body, s, hw, belt)
+        _ambulance_cab_side(p, body, s, hw, belt)
         _cross(p, s, hw, 1.05, 1.45)
         _ambulance_box_side(p, body, s, hw)
     _truck_front(p, body, hw, belt, _ambulance_face)
@@ -785,18 +867,23 @@ def ambulance(body="paint_white", name="GV_Ambulance_White_01"):
     _ambulance_box(p, body)
     _ambulance_rear(p, body)
     FACTS[name][CEILING] = 2.38
+    fuel_flap(p, body, 1, hw, 2.45, 0.70)
+    driveline(p, -1.60, 1.45, 1.75, 0.30, 0.36)
     return p
 
 
-def _cab_side(p, body, s, hw, belt, top=2.38):
+def _cab_side(p, body, s, hw, belt, top=2.38, extra=None):
     side = "L" if s > 0 else "R"
     side_body(p, body, s * hw, -2.78, -1.874 - DOOR_R - GAP, 0.50, belt, arch=(-1.75, 0.36, 0.45), drop=0.18)
     arc = [(-1.75 + 0.47 * math.cos(math.radians(a)), 0.36 + 0.47 * math.sin(math.radians(a))) for a in (104, 85, 65, 45, 25, 13)]
     door(p, f"{FRONT_DOOR}{side}", s, body, (s * 0.96, -1.874, 0.755), [(-1.874, arc[0][1])] + arc + [(-0.93, 0.47)], belt,
          (0.945, 0.90, 1.98, (-1.72, -1.38, -0.97, -0.97)), limit=70.0,
-         mirror_at=(BLK, 0.987, -1.80, 1.18))
+         mirror_at=(BLK, 0.97, -1.80, 1.18), extra=extra)
+    belt_strap(p, s, (0.893, -0.912, 0.70), (0.893, -0.912, 1.68))
     prism(p, body, [(-1.30, 0.34), (-0.915, 0.34), (-0.915, 0.455), (-1.28, 0.455)], s * 0.90, s * 0.975)
     span(p, BLK, s * 0.80, s * 1.0, -1.26, -0.92, 0.30, 0.345)
+    for y in (-1.20, -0.98):                                          # the step's irons, off the chassis
+        span(p, DARK, s * 0.43, s * 0.81, y - 0.025, y + 0.025, 0.332, 0.346)
     _rod(p, body, (s * 0.93, -1.97, 1.29), (s * 0.89, -1.56, 2.07), 0.09)
     span(p, body, s * 0.90, s * 0.975, -0.918, -0.86, 0.46, top - 0.02)
     span(p, body, s * 0.86, s * 0.94, -1.58, -0.89, 2.01, 2.13)
@@ -808,15 +895,27 @@ def _cross(p, s, hw, y, z):
         span(p, RED, s * hw, s * (hw + 0.012), y - 0.09, y + 0.09, a, b)
 
 
+def _cab_stripe(p, s, x_out, y0, y1):
+    span(p, RED, x_out - s * 0.001, x_out + s * 0.008, y0 + 0.004, y1 - 0.004, 0.88, 1.02)
+
+
+def _ambulance_cab_side(p, body, s, hw, belt):
+    """A cab side with the box's stripe carried on over the pillar, the door and the wing."""
+    _cab_side(p, body, s, hw, belt, extra=_cab_stripe)
+    span(p, RED, s * 0.97, s * (hw + 0.008), -0.918, -0.855, 0.88, 1.02)
+    span(p, RED, s * (hw - 0.004), s * (hw + 0.008), -2.775, -1.874 - DOOR_R - GAP - 0.004, 0.88, 1.02)
+
+
 def _ambulance_box_side(p, body, s, hw):
     low = arch_points(1.75, 0.36, 0.45, 0.45, -0.858, 2.69)
     prism(p, body, low + [(2.69, 1.05), (-0.858, 1.05)], s * (hw - 0.06), s * hw)
     span(p, RED, s * hw, s * (hw + 0.008), -0.85, 2.68, 0.88, 1.02)
     span(p, body, s * (hw - 0.06), s * hw, -0.858, 2.69, 1.05, 1.62)
-    span(p, body, s * (hw - 0.06), s * hw, -0.858, -0.25, 1.62, 2.02)
-    span(p, body, s * (hw - 0.06), s * hw, 0.45, 2.69, 1.62, 2.02)
+    w0, w1 = (-0.25, 0.45) if s > 0 else (-0.80, -0.18)           # the kerb side's window is ahead of the seats' head pads
+    span(p, body, s * (hw - 0.06), s * hw, -0.858, w0, 1.62, 2.02)
+    span(p, body, s * (hw - 0.06), s * hw, w1, 2.69, 1.62, 2.02)
     span(p, body, s * (hw - 0.06), s * hw, -0.858, 2.69, 2.02, 2.38)
-    quad = [(s * (hw - 0.03), y, z) for y, z in ((-0.25, 1.623), (0.45, 1.623), (0.45, 2.017), (-0.25, 2.017))]
+    quad = [(s * (hw - 0.03), y, z) for y, z in ((w0, 1.623), (w1, 1.623), (w1, 2.017), (w0, 2.017))]
     for a, b in zip(quad, quad[1:] + quad[:1]):
         _rod(p, BLK, a, b, 0.04)
     p.poly(GLASS, quad, facing=(s, 0, 0))
@@ -859,8 +958,8 @@ def _truck_front(p, body, hw, belt, face):
         engines.place(p, engines.DIESEL, at, scale=size)
         bay_fittings(p, 0.72, -2.60, -2.0, 0.50, interp(belt, -2.34))
         engines.radiator(p, (0, -2.66, 0.498), 0.94, 0.56)
-        engines.battery(p, (0.54, -2.28, 0.68))
-        span(p, DARK, 0.38, 0.72, -2.40, -2.16, 0.65, 0.682)
+        engines.battery(p, (0.54, -2.50, 0.68))
+        span(p, DARK, 0.38, 0.72, -2.62, -2.38, 0.65, 0.682)
         engines.hose(p, [(-0.28, -2.64, 1.02), (-0.15, -2.56, 1.06), (0.0, -2.52, 1.0)])
         span(p, BLUE, -0.701, -0.50, -2.18, -2.03, 0.82, 0.98)
     exhaust_run(p, engines.outlet(engines.DIESEL, at, scale=size), 0.30, 2.84, 0.62)
@@ -918,12 +1017,14 @@ def _ambulance_box(p, body):
         span(p, TRIM, -0.02, 0.02, -0.5, 2.3, 2.33, 2.381)
     for n, y in ((3, 0.0), (4, 0.86)):
         seat_mark(p, n, (-0.72, y, hip_z), facing=90)
+        lap_strap(p, -0.86, -0.43, y + 0.09, y + 0.125, hip_z + 0.003)
+        span(p, BLK, -0.60, -0.54, y - 0.13, y - 0.09, hip_z - 0.002, hip_z + 0.022)
     mark(p, "slots", "Stretcher_1", (0.24, 0.70, 1.04), (0.55, 1.85, 0.5))
     mark(p, CARGO, CARGO_1, (-0.31, 2.02, z), (0.84, 1.30, 1.00))
 
 
 def _stretcher(p, z):
-    for y in (-0.15, 1.45):
+    for y in (0.34, 1.45):                                           # clear of the feet of whoever sits in Seat_3
         for x in (0.02, 0.46):
             _rod(p, TRIM, (x, y, z - 0.005), (x, y + 0.12, 0.90), 0.035)
     span(p, TRIM, -0.04, 0.52, -0.26, 1.66, 0.88, 0.93)
@@ -987,7 +1088,8 @@ def _ambulance_rear(p, body):
 
 # ===== van ========================================================================================================================
 VAN_TOP = 2.20                     # the underside of the roof
-SLIDE_Y0, SLIDE_Y1 = -0.80, 0.55   # the side door's opening
+SLIDE_Y0, SLIDE_Y1 = -0.80, 0.52   # the side door's opening
+SLIDE_RUN = 0.85                   # how far it slides: 0.84 m open, and its rear edge stops short of the rear wheel
 SLIDE_TOP = 1.98
 
 
@@ -1007,6 +1109,7 @@ def van(body="fabric_brown", name="GV_Van_01"):
     _van_roof(p, body)
     _van_cargo(p, body)
     _van_rear(p, body)
+    driveline(p, -1.60, 1.45, 1.75, 0.30, 0.36)
     FACTS[name][CEILING] = VAN_TOP
     return p
 
@@ -1029,8 +1132,7 @@ def _van_left(p, body, hw):
     span(p, body, hw - 0.06, hw, -0.858, 2.69, 1.05, VAN_TOP + 0.02)
     for z in (0.93, 1.78):
         span(p, body, hw - 0.001, hw + 0.012, -0.80, 2.60, z, z + 0.05)
-    plate_x = hw + 0.004
-    span(p, DARK, hw - 0.001, plate_x, 0.90, 1.08, 1.12, 1.30)
+    fuel_flap(p, body, 1, hw, 0.99, 1.21)
 
 
 def _van_right(p, body, hw):
@@ -1048,8 +1150,8 @@ def _van_right(p, body, hw):
 def _van_side_door(p, body, hw):
     """Outside the skin, so that it can run back along it; its back face stands on the rails."""
     x_in, x_out = -hw - 0.006, -hw - 0.045
-    y0, y1 = SLIDE_Y0 - 0.04, SLIDE_Y1 + 0.04
-    with p.part("SideDoor", pivot=(x_in, y0, 0.50), kind="slide", axis="y", limit=1.30):
+    y0, y1 = SLIDE_Y0 - 0.01, SLIDE_Y1 + 0.01
+    with p.part("SideDoor", pivot=(x_in, y0, 0.50), kind="slide", axis="y", limit=SLIDE_RUN):
         span(p, body, x_in, x_out, y0, y1, 0.49, SLIDE_TOP + 0.06)
         for z in (0.93, 1.78):
             span(p, body, x_out + 0.001, x_out - 0.012, y0 + 0.05, y1 - 0.05, z, z + 0.05)
@@ -1084,6 +1186,8 @@ def _van_cargo(p, body):
         _rod(p, DARK, (x, -0.882, 1.34), (x, -0.882, VAN_TOP), 0.025)
     for h in (1.62, 1.91):
         _rod(p, DARK, (-0.92, -0.882, h), (0.92, -0.882, h), 0.02)
+    spare_wheel(p, (0.81, 1.75, 1.239), 0.34, 0.18, -1)                # standing on the wheel box, strapped to the wall
+    span(p, DARK, 0.70, 0.925, 1.72, 1.78, 1.55, 1.60)
     mark(p, CARGO, CARGO_1, (-0.30, 1.92, z + 0.008), (0.70, 1.40, 1.20))
     mark(p, CARGO, "Cargo_2", (0.33, 1.92, z + 0.008), (0.56, 1.40, 1.20))
     mark(p, CARGO, "Cargo_3", (0.20, 0.30, z + 0.008), (1.30, 1.70, 1.20))
@@ -1121,19 +1225,50 @@ def motorcycle(body="cloth_red", name="GV_Motorcycle_01"):
     at = (0.0, -0.11, 0.24)
     with tag(p, ENGINE):
         engines.place(p, "twin", at)
-    for s in (-1, 1):
-        _rod(p, TRIM, (s * 0.16, 0.02, 0.29), (s * 0.14, 0.42, 0.32), 0.045)
-        p.cyl(TRIM, (s * 0.14, 0.66, 0.35), 0.055, 0.52, n=8, axis="y", rot=(5, 0, 0))
-        _rod(p, DARK, (s * 0.09, 0.62, 0.36), (s * 0.14, 0.60, 0.35), 0.025)
+    _moto_exhausts(p)
+    _moto_drive(p)
+    _moto_stand(p)
     for n, hip in enumerate([(0.0, 0.24, 0.82), (0.0, 0.87, 0.90)], 1):
         seat_mark(p, n, hip)
     FACTS[name][CEILING] = None
     return p
 
 
+def _moto_exhausts(p):
+    """Both silencers on the right, one over the other; the chain has the left. The left cylinder's pipe crosses under the engine."""
+    _rod(p, TRIM, (-0.16, 0.02, 0.29), (-0.14, 0.42, 0.32), 0.045)
+    for a, b in (((0.16, 0.02, 0.29), (0.10, 0.05, 0.19)), ((0.10, 0.05, 0.19), (-0.16, 0.08, 0.21)), ((-0.16, 0.08, 0.21), (-0.17, 0.44, 0.47))):
+        _rod(p, TRIM, a, b, 0.045)
+    for z in (0.35, 0.485):
+        p.cyl(TRIM, (-0.15 if z < 0.4 else -0.17, 0.66, z), 0.055, 0.52, n=8, axis="y", rot=(5, 0, 0))
+    _rod(p, DARK, (-0.09, 0.62, 0.36), (-0.15, 0.60, 0.35), 0.025)
+    _rod(p, DARK, (-0.09, 0.57, 0.70), (-0.17, 0.58, 0.49), 0.025)
+
+
+def _moto_drive(p):
+    """The gearbox sprocket, and the chain round it and the rear wheel's sprocket."""
+    x = 0.13
+    _rod(p, DARK, (0.08, 0.16, 0.34), (x, 0.16, 0.34), 0.035)
+    p.cyl(TRIM, (x, 0.16, 0.34), 0.055, 0.012, n=10, axis="x")
+
+    def on(y, z, r, deg):
+        return (x, y + r * math.cos(math.radians(deg)), z + r * math.sin(math.radians(deg)))
+    loop = [on(0.16, 0.34, 0.06, a) for a in (90, 135, 180, 225, 270)] + [on(0.70, 0.32, 0.112, a) for a in (270, 315, 0, 45, 90)]
+    for a, b in zip(loop, loop[1:] + loop[:1]):
+        _rod(p, BLK, a, b, 0.014)
+
+
+def _moto_stand(p):
+    """The side stand, folded back along the left side."""
+    _rod(p, DARK, (0.05, 0.08, 0.29), (0.17, 0.07, 0.24), 0.03)
+    _rod(p, DARK, (0.17, 0.06, 0.24), (0.19, 0.42, 0.17), 0.028)
+    span(p, BLK, 0.165, 0.235, 0.39, 0.46, 0.155, 0.175)
+
+
 def _moto_wheel(p, role, y, r, w):
     with p.part(role, pivot=(0, y, r), kind="spin", axis="x", limit=360.0):
-        outer = [common.ring_x(x, y, r, rr, rr, n=16, p=2.0) for x, rr in ((-w / 2, r - 0.06), (-w / 4, r), (w / 4, r), (w / 2, r - 0.06))]
+        outer = [common.ring_x(x, y, r, rr, rr, n=16, p=2.0) for x, rr in            # the beads are tucked into the rim all round
+                 ((-0.40 * w, r - 0.074), (-w / 2, r - 0.06), (-w / 4, r), (w / 4, r), (w / 2, r - 0.06), (0.40 * w, r - 0.074))]
         p.loft_rings(TYRE, outer, cap=False)
         for k in range(16):
             a, b = (math.radians(360 * i / 16) for i in (k, k + 1))
@@ -1143,6 +1278,10 @@ def _moto_wheel(p, role, y, r, w):
             a = math.radians(360 * k / 7)
             _rod(p, TRIM, (0, y, r), (0, y + (r - 0.075) * math.cos(a), r + (r - 0.075) * math.sin(a)), 0.016)
         p.cyl(DARK, (0, y, r), 0.055, w + 0.09, n=8, axis="x")
+        if y < 0:
+            p.cyl(TRIM, (0.056, y, r), 0.13, 0.006, n=12, axis="x")    # the brake disc
+        else:
+            p.cyl(TRIM, (0.128, y, r), 0.11, 0.012, n=12, axis="x")    # the chain's sprocket
 
 
 def _moto_frame(p):
@@ -1161,6 +1300,9 @@ def _moto_frame(p):
         _rod(p, BLK, (s * 0.31, -0.142, 1.129), (s * 0.44, -0.09, 1.133), 0.04)
         _rod(p, DARK, (s * 0.30, -0.15, 1.13), (s * 0.40, -0.20, 1.30), 0.014)
         p.cyl(BLK, (s * 0.40, -0.20, 1.31), 0.05, 0.03, n=8, axis="y")
+        _rod(p, DARK, (s * 0.30, -0.146, 1.129), (s * 0.30, -0.19, 1.129), 0.022)     # the clutch (left) and brake levers
+        _rod(p, TRIM, (s * 0.30, -0.186, 1.129), (s * 0.43, -0.145, 1.131), 0.016)
+    span(p, BLK, 0.040, 0.072, -0.66, -0.59, 0.40, 0.47)             # the brake caliper, on the left fork leg
     p.box(DARK, (0, -0.46, 0.94), (0.24, 0.09, 0.05))
     p.box(DARK, (0, -0.51, 0.76), (0.22, 0.07, 0.05))
     _rod(p, BLK, (0, -0.46, 0.78), (0, -0.40, 0.94), 0.07)

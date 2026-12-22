@@ -1,7 +1,7 @@
 """The four-door sedans: the family car, the taxi, the sheriff's car and the wreck, on one body with their own faces, fittings and colours.
 
 Sized to the shared people in the drive_pose "Drive" and "Ride" layouts: floor at 0.20 m, hip point 0.30 above it, headroom above the head.
-Parts and origins as in fresh_vehicles; Seat_1 driver (-X), Seat_2 front passenger, Seat_3 and Seat_5 the adults on the rear bench, Seat_4 the
+Parts and origins as in fresh_vehicles; Seat_1 driver (+X), Seat_2 front passenger, Seat_3 and Seat_5 the adults on the rear bench, Seat_4 the
 middle place, which is a child's.
 """
 
@@ -10,9 +10,9 @@ import math
 import engines
 import props_lib
 from fresh_vehicles import (AMBER, BLK, CABIN, CABIN_TAG, CARGO, CARGO_1, CEILING, DARK, DOOR_R, ENGINE, FACTS, FLOOR, FRONT_DOOR, GAP,
-                            HINGE, LAMP, LID_R, RED, TRIM, WHITE, FOUR_SIZE, V8_SIZE, _hood_cowl, _rod, _roof_rails, bay_fittings, hinge_arm, hinge_bracket, under_frame, arch_lip, bench_seat, bucket_seat, bumper,
-                            crease, dashboard, disc, door, engine_bay, exhaust_run, grille, hexa, hinge, interp, mark, pane, pedals, plate, seat_mark,
-                            shoulder, side_body, slope, span, steering_wheel, tag, wheel, wheel_liner)
+                            HINGE, LAMP, LID_R, RED, TRIM, WHITE, FOUR_SIZE, V8_SIZE, _hood_cowl, _rod, _roof_rails, bay_fittings, hinge_arm, hinge_bracket, under_frame, arch_lip, belt_strap, bench_seat, bucket_seat, bumper,
+                            crease, dashboard, disc, door, driveline, engine_bay, exhaust_run, fuel_flap, grille, hexa, hinge, interp, mark, pane, pedals, plate, prism, seat_mark,
+                            shoulder, side_body, slope, span, spare_wheel, steering_wheel, tag, wheel, wheel_liner)
 
 FLOOR_Z = 0.20
 HIP = FLOOR_Z + 0.30
@@ -64,6 +64,7 @@ class Sedan:
             wheel_liner(p, s * 0.648, s * (self.hw - 0.05), 1.35, r, ARCH_R, 0.20)
         for y in (-1.35, 1.35):
             p.cyl(BLK, (0, y, r), 0.045, 2 * 0.82 - w * 0.5, n=6, axis="x")
+        driveline(p, -1.13, 1.12, 1.35, 0.155, r)
 
     # ---- sides and doors ---------------------------------------------------------------------------------------------------
     def side(self, s):
@@ -76,6 +77,8 @@ class Sedan:
         side_body(p, body, s * hw, 1.765, 2.40, 0.36, belt)
         for y in (-1.35, 1.35):
             arch_lip(p, s * hw, y, r, ARCH_R, 0.24)
+        if s > 0:
+            fuel_flap(p, body, s, hw, 2.02, 0.56)
         span(p, BLK, s * 0.80, s * (hw - 0.012), -0.93, 0.93, 0.18, 0.229)
         for ya, yb in ((-2.385, -1.765), (-1.765, F_DOOR - DOOR_R - GAP), (0.90, 1.765), (1.765, 2.385)):
             if self.shoulder_line:
@@ -95,7 +98,8 @@ class Sedan:
         door(p, f"Door_R{side}", s, colour, (s * (hw - DOOR_R), R_DOOR, 0.63), [(R_DOOR, 0.235), (0.896, 0.235)], belt,
              (x_low, x_high, top, (0.36, 0.36, 0.93, 0.865)), extra=self.door_paint(False))
 
-    def door_paint(self, front):  # NOSONAR: the subclasses paint the front doors differently
+    # front is unused here: the subclasses paint the front doors differently
+    def door_paint(self, front):  # NOSONAR
         """What goes on a door: the shoulder line."""
         def paint(p, s, x_out, y0, y1):
             if self.shoulder_line:
@@ -112,7 +116,8 @@ class Sedan:
         side_body(p, body, s * hw, b, b + 0.03, 0.23, self.belt)
         _rod(p, BLK, (s * (hw - 0.16), b + 0.015, 0.24), (s * (hw - 0.16), b + 0.015, 0.99), 0.05)
         _rod(p, BLK, (s * (hw - 0.155), b + 0.015, 0.98), (s * (hw - 0.19), b + 0.015, top - 0.005), 0.05)
-        post = [(hw - 0.04, 0.94, 0.985), (hw - 0.02, 1.54, 0.985), (hw - 0.17, 1.19, top), (hw - 0.17, 1.02, top)]
+        belt_strap(p, s, (hw - 0.19, b + 0.015, 0.36), (hw - 0.203, b + 0.015, 1.24))
+        post = [(hw - 0.04, 0.898, 0.985), (hw - 0.02, 1.54, 0.985), (hw - 0.17, 1.19, top), (hw - 0.17, 0.966, top)]
         hexa(p, body, [(s * x, y, z) for x, y, z in post], [(s * (x - 0.045), y, z) for x, y, z in post])
 
     # ---- nose --------------------------------------------------------------------------------------------------------------
@@ -183,7 +188,8 @@ class Sedan:
         front, rear = self.front_hip, self.rear_hip
         with tag(p, CABIN_TAG):
             dashboard(p, hw - 0.095, -0.95, -0.78, HIP, -FRONT_X, self.screen())
-            steering_wheel(p, (FRONT_X, -0.57, HIP + 0.31), 0.165, (FRONT_X, -0.76, HIP + 0.21))
+            span(p, DARK, -0.62, 0.62, -0.957, -0.945, HIP + 0.345, 0.868)      # the dash's top is fixed to the cowl
+            steering_wheel(p, (FRONT_X, -0.57, HIP + 0.31), 0.165, (FRONT_X, -0.79, HIP + 0.21))
             pedals(p, FRONT_X, -1.13, FLOOR_Z)
             for s in (-1, 1):
                 bucket_seat(p, (s * FRONT_X, front, HIP), FLOOR_Z, 0.42, 0.70)
@@ -204,6 +210,8 @@ class Sedan:
             span(p, DARK, s * 0.648, s * 0.86, 1.20, 1.78, 0.42, 0.775)
             for ya, yb in ((1.53, 2.25), (2.25, 2.394)):
                 slope(p, body, s * 0.80, s * (hw - 0.035), (ya, interp(belt, ya) - 0.002), (yb, interp(belt, yb) - 0.002), 0.035)
+            corner = [(2.345, 0.73), (2.40, 0.73), (2.40, interp(belt, 2.40) - 0.004), (2.345, interp(belt, 2.345) - 0.004)]
+            prism(p, body, corner, s * 0.795, s * (hw - 0.055))        # the tail panel beside the lid
         z = interp(belt, 1.53) - LID_R
         span(p, body, -0.81, 0.81, 1.53 - LID_R - GAP - 0.028, 1.53 - LID_R - GAP, z - 0.022, z + 0.008)
         for s in (-1, 1):
@@ -215,10 +223,13 @@ class Sedan:
                 hinge_arm(p, s * 0.76, (0, 1.53, z), 1.82, interp(belt, 1.82) - 0.045)
             for ya, yb in ((1.53, 2.25), (2.25, 2.405)):
                 slope(p, body, -0.792, 0.792, (ya, interp(belt, ya)), (yb, interp(belt, yb)), 0.028)
-            span(p, body, -0.76, 0.76, 2.372, 2.40, 0.745, 0.905)
+            span(p, body, -0.792, 0.792, 2.372, 2.40, 0.745, 0.905)
             span(p, TRIM, -0.12, 0.12, 2.398, 2.41, 0.82, 0.85)
         span(p, body, -hw + 0.061, hw - 0.061, 2.345, 2.40, 0.40, 0.737)
         self.tail()
+        spare_wheel(p, (-0.73, 2.06, 0.67), 0.25, 0.15, 1)           # upright against the right side, behind the wheel well
+        span(p, DARK, -hw + 0.059, -0.74, 2.04, 2.08, 0.86, 0.89)
+        span(p, DARK, -hw + 0.059, -hw + 0.085, 2.04, 2.08, 0.67, 0.88)
         mark(p, CARGO, CARGO_1, (0, 1.76, 0.42), (1.26, 1.05, 0.50))
 
     def tail(self):

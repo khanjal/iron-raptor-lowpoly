@@ -1,7 +1,7 @@
 """Vehicles and the crashed ship (asset list GV-01, GV-20, GV-30...): flat faceted models from simple solids.
 
 Run in Blender:  import runpy; runpy.run_path(r"<repo>/art/scripts/vehicles.py", run_name="__main__")
-Optional global VEHICLE_LIST, e.g. ["pickup"]. Exports Assets/Art/<Global|Farm>/Vehicles/<name>.fbx.
+Optional global VEHICLE_LIST, e.g. ["ship"]. Exports Assets/Art/<Global|Farm>/Vehicles/<name>.fbx.
 
 Real sizes: the pickup is 5.4 x 2.0 x 1.9 m, the tractor 4.1 x 2.4 x 2.8 m, the sheriff cruiser 5.0 m. Vehicles face -Y with
 their origin on the ground at the centre; wheels are separate boxes so Unity can spin them later (this first pass is one mesh).
@@ -523,7 +523,7 @@ def crashed_ship(name="GV_CrashedShip_01"):
 
 
 VEHICLES = {
-    "pickup": (pickup, "Global"), "tractor": (tractor, "Global"), "cruiser": (cruiser, "Global"), "ship": (crashed_ship, "Global"),
+    "cruiser": (cruiser, "Global"), "ship": (crashed_ship, "Global"),       # the pickup and tractor are fresh_vehicles.py's; pickup() and tractor() here paint cars.py's others
 }
 
 def run():

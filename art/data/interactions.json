@@ -15641,6 +15641,229 @@
    },
    "slots": {}
   },
+  "GV_Pickup_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.9,
+      -1.75,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.9,
+      1.7,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.9,
+      -1.75,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.9,
+      1.7,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.94,
+      -0.93,
+      0.89
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.94,
+      0.06,
+      0.89
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.94,
+      -0.93,
+      0.89
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.94,
+      0.06,
+      0.89
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.075,
+      1.2046
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.45,
+      -0.881,
+      0.994
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Tailgate": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      2.66,
+      0.79
+     ],
+     "limit": -88.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.45,
+      -0.955,
+      1.0
+     ],
+     "size": [
+      0.3,
+      0.126,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.45,
+      -0.36,
+      0.82
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_2": {
+     "position": [
+      -0.45,
+      -0.36,
+      0.82
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_3": {
+     "position": [
+      0.45,
+      0.6,
+      0.82
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_4": {
+     "position": [
+      0.0,
+      0.6,
+      0.82
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_5": {
+     "position": [
+      -0.45,
+      0.6,
+      0.82
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Cargo_1": {
+     "position": [
+      0,
+      1.86,
+      0.833
+     ],
+     "size": [
+      1.78,
+      1.5,
+      0.45
+     ],
+     "part": null
+    }
+   }
+  },
   "GV_Pickup_Black_01": {
    "parts": {
     "Hood": {
@@ -23787,6 +24010,116 @@
    },
    "slots": {}
   },
+  "GV_Tractor_01": {
+   "parts": {
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.12,
+      0.5,
+      0.85
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.85,
+      -1.55,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.12,
+      0.5,
+      0.85
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.85,
+      -1.55,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Engine_R": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.485,
+      -1.1,
+      1.482
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Engine_L": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.485,
+      -1.1,
+      1.482
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ToolLid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.61,
+      0.791,
+      1.398
+     ],
+     "limit": -100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.0,
+      0.42,
+      1.625
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Cargo_1": {
+     "position": [
+      -0.61,
+      0.625,
+      1.2
+     ],
+     "size": [
+      0.28,
+      0.31,
+      0.18
+     ],
+     "part": null
+    }
+   }
+  },
   "GV_Tractor_Blue_01": {
    "parts": {
     "Engine_R": {
@@ -24871,10 +25204,10 @@
      "axis": "y",
      "pivot": [
       -0.986,
-      -0.84,
+      -0.81,
       0.5
      ],
-     "limit": 1.3,
+     "limit": 0.85,
      "rest": 0.0
     },
     "Hood": {

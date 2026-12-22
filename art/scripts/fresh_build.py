@@ -52,7 +52,7 @@ def main(names=None):
         (OUT / f"{name}.interactions.json").write_text(json.dumps(reg, indent=1), encoding="utf-8")
         tris = sum(len(q.vertices) - 2 for o in coll.all_objects if o.type == "MESH" for q in o.data.polygons)
         fresh_vehicles.FACTS[name]["triangles"] = tris
-        for o in list(coll.all_objects):
+        for o in coll.all_objects[:]:
             bpy.data.objects.remove(o, do_unlink=True)
         print("FACT", name, tris)
     (OUT / "facts.json").write_text(json.dumps(fresh_vehicles.FACTS), encoding="utf-8")

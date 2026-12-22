@@ -21473,10 +21473,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5638,
+   "triangles": 5712,
    "size": [
     2.112,
-    1.826,
+    1.845,
     5.862
    ],
    "glb": "models/GV_Pickup_01.glb",
@@ -21699,7 +21699,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3840,
+   "triangles": 3800,
    "size": [
     2.902,
     2.933,
@@ -21879,10 +21879,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5518,
+   "triangles": 5656,
    "size": [
-    2.124,
-    2.502,
+    2.112,
+    2.52,
     5.81
    ],
    "glb": "models/GV_Ambulance_White_01.glb",
@@ -22116,7 +22116,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2224,
+   "triangles": 2714,
    "size": [
     0.9,
     1.36,
@@ -22215,10 +22215,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5932,
+   "triangles": 5972,
    "size": [
     2.03,
-    1.628,
+    1.645,
     5.045
    ],
    "glb": "models/GV_Police_Sheriff_01.glb",
@@ -22442,10 +22442,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5610,
+   "triangles": 5648,
    "size": [
     1.96,
-    1.489,
+    1.505,
     4.94
    ],
    "glb": "models/GV_Sedan_01.glb",
@@ -22700,7 +22700,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5678,
+   "triangles": 5716,
    "size": [
     2.675,
     1.973,
@@ -22926,10 +22926,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5932,
+   "triangles": 5970,
    "size": [
     1.96,
-    1.719,
+    1.735,
     4.97
    ],
    "glb": "models/GV_Taxi_Yellow_01.glb",
@@ -23146,10 +23146,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4846,
+   "triangles": 4976,
    "size": [
-    2.124,
-    2.254,
+    2.112,
+    2.272,
     5.81
    ],
    "glb": "models/GV_Van_01.glb",
@@ -23255,9 +23255,9 @@
      "pivot": [
       -0.986,
       0.5,
-      0.84
+      0.81
      ],
-     "limit": 1.3,
+     "limit": 0.85,
      "rest": 0.0
     },
     "Hood": {
