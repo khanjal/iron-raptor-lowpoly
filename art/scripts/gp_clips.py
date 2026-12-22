@@ -180,12 +180,12 @@ def carrying_one(rig, t):
 # how each walks: stride as a part of the leg's length (both steps), the frames of one cycle at FPS, and how far the heel is carried off the floor all the
 # time (degrees; an animal that goes on its toes). By default a grown person: about 1.3 m/s.
 GAIT = {"stride": 1.7, "frames": 24, "toes": 0.0, "lift": 1.0,
-        "run_stride": 2.2, "run_frames": 32, "run_reach": 1.0, "run_spread": 0.0}
+        "run_stride": 2.2, "run_frames": 32, "run_reach": 1.0, "run_spread": 0.0}     # run_frames: a multiple of 4, whole frames at 60 a second
 # run_reach: how far the legs swing (less in a long skirt); run_spread: how much wider the feet go (past a tail)
 SKIRT_RUN = {"run_stride": 1.7, "run_reach": 0.8}
 GAITS = {"GP_FarmerKid": {"stride": 1.65, "frames": 20, "run_frames": 28},
          "GP_Grandparent": {"stride": 1.45, "frames": 30, "run_stride": 1.7, "run_frames": 36, "run_reach": 0.75},
-         "GP_Grey": {"stride": 1.55, "frames": 22, "run_frames": 30}, "GP_Reptilian": {"stride": 1.6, "frames": 26, "toes": 22.0, "lift": 1.2, "run_spread": 0.025},
+         "GP_Grey": {"stride": 1.55, "frames": 22, "run_frames": 28}, "GP_Reptilian": {"stride": 1.6, "frames": 26, "toes": 22.0, "lift": 1.2, "run_spread": 0.025},
          "GP_Shadow": {"stride": 1.55, "frames": 28}, "GP_Nordic": {"stride": 1.6, "frames": 28, "lift": 1.27, **SKIRT_RUN},
          "GP_Waitress": SKIRT_RUN, "GP_FarmerSpouse": SKIRT_RUN}
 # the foot's pitch (degrees, toes down) through the time it is down, as parts of the cycle: heel strike, flat, heel off, toe off
