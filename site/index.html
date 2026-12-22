@@ -45,58 +45,69 @@
         <button id="close" class="btn" title="Close the viewer"><span aria-hidden="true">&larr;</span> Back</button>
         <span class="spacer"></span>
         <button id="maximize" class="btn" title="Make the preview bigger (Esc shrinks it)">Expand</button>
-        <button id="reset-view" class="btn" title="Reset the camera">Reset view</button>
+        <button id="reset-view" class="btn" title="Put the camera back">Reset camera</button>
       </div>
       <p id="hint" class="hint" hidden></p>
       <output id="status" class="status" aria-live="polite"></output>
     </div>
 
     <div class="panel">
-      <h2 id="v-name">Model</h2>
-      <nav id="v-type" class="muted" aria-label="Category"></nav>
-
-      <div id="v-themes" class="row" hidden>
-        <span class="label">Style</span>
-        <div class="pills" id="v-theme-list"></div>
+      <div class="panel-head">
+        <div>
+          <h2 id="v-name" tabindex="-1">Model</h2>
+          <nav id="v-type" class="muted" aria-label="Category"></nav>
+        </div>
+        <button id="start-over" class="btn small" disabled>Start over</button>
       </div>
 
-      <div id="v-paints" class="row" hidden>
-        <span class="label">Colour</span>
-        <div class="pills" id="v-paint-list"></div>
-        <div class="pills" id="v-paint-parts"></div>
-      </div>
+      <section id="v-variation" class="sec" hidden>
+        <header><h3>Variation</h3><span id="v-variation-note" class="note"></span></header>
+        <div id="v-themes" class="group" hidden><span class="label">Style</span><div class="pills" id="v-theme-list"></div></div>
+        <div id="v-options"></div>
+        <div id="v-variants" class="group" hidden><span class="label">Other versions</span><div id="v-variant-list" class="pills"></div></div>
+      </section>
 
-      <div id="v-options" hidden></div>
+      <section id="v-colors" class="sec" hidden>
+        <header><h3>Colors</h3><span class="note">tap a part here or on the model</span><button id="reset-colors" class="link" type="button" hidden>Reset colors</button></header>
+        <div id="v-presets"></div>
+        <p id="v-even" class="note" hidden>shown in even light</p>
+        <div id="v-color-list" class="list"></div>
+      </section>
 
-      <div id="v-variants" class="row" hidden>
-        <span class="label">Variants</span>
-        <div id="v-variant-list" class="pills"></div>
-      </div>
+      <section id="v-storeys" class="sec" hidden>
+        <header><h3>Show</h3><span class="note">look into the rooms</span></header>
+        <div id="v-storey-list" class="pills"></div>
+      </section>
 
-      <div id="v-storeys" class="row" hidden>
-        <span class="label">Show</span>
-        <div class="pills" id="v-storey-list"></div>
-      </div>
+      <section id="v-parts" class="sec" hidden>
+        <header><h3>Moving parts</h3><span class="note">or tap them on the model</span><button id="open-all" class="link" type="button">Open all</button></header>
+        <div id="v-part-list"></div>
+      </section>
 
-      <div id="v-parts" class="row" hidden>
-        <span class="label">Moving parts</span>
-        <div class="pills" id="v-part-list"></div>
-        <button id="open-all" class="btn small">Open all</button>
-      </div>
-
-      <div id="v-lights" class="row" hidden>
-        <span class="label">Lights</span>
+      <section id="v-lights" class="sec" hidden>
+        <header><h3>Lights</h3></header>
         <button id="lights-toggle" class="btn small" aria-pressed="true">Lights on</button>
-      </div>
+      </section>
 
-      <div id="v-clips" class="row" hidden>
-        <label class="label" for="clip">Animation</label>
-        <select id="clip"></select>
-        <button id="play" class="btn small" aria-pressed="true">Pause</button>
-        <label class="label" for="speed">Speed <output id="speed-out">1.0×</output></label>
-        <input id="speed" type="range" min="0.1" max="2.5" step="0.1" value="1">
-      </div>
+      <section id="v-clips" class="sec" hidden>
+        <header><h3>Animation</h3></header>
+        <div class="row">
+          <select id="clip" aria-label="Clip"></select>
+          <button id="play" class="btn small" aria-pressed="true">Pause</button>
+          <label class="label" for="speed">Speed <output id="speed-out">1.0×</output></label>
+          <input id="speed" type="range" min="0.1" max="2.5" step="0.1" value="1">
+        </div>
+      </section>
 
+      <section class="sec">
+      <p><a id="v-download" class="btn small" download>Download GLB</a></p>
+      <p class="feedback"><a id="v-report" href="https://github.com/khanjal/iron-raptor-lowpoly/issues/new?template=model_problem.yml" target="_blank" rel="noopener">Report a problem</a> · <a id="v-suggest" href="https://github.com/khanjal/iron-raptor-lowpoly/issues/new?template=model_request.yml" target="_blank" rel="noopener">Suggest an improvement</a><br>
+        Needs a free GitHub account; reports are public.</p>
+      <p class="credit">Free to use, commercial or not, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: please credit <em>khanjal, Iron Raptor Lowpoly</em>. <a href="https://github.com/khanjal/iron-raptor-lowpoly/blob/main/LICENSES.md" target="_blank" rel="noopener">Copy-paste credit line</a>.</p>
+      </section>
+
+      <details id="v-about" class="sec">
+        <summary><h3>About this model</h3><span class="note">size, triangles, tags</span></summary>
       <dl class="facts">
         <dt>Triangles</dt><dd id="v-tris"></dd>
         <dt>Size</dt><dd id="v-size"></dd>
@@ -104,10 +115,7 @@
         <dt>Traits</dt><dd id="v-traits"></dd>
       </dl>
       <div id="v-tags" class="pills"></div>
-      <p><a id="v-download" class="btn small" download>Download GLB</a></p>
-      <p class="feedback"><a id="v-report" href="https://github.com/khanjal/iron-raptor-lowpoly/issues/new?template=model_problem.yml" target="_blank" rel="noopener">Report a problem</a> · <a id="v-suggest" href="https://github.com/khanjal/iron-raptor-lowpoly/issues/new?template=model_request.yml" target="_blank" rel="noopener">Suggest an improvement</a><br>
-        Needs a free GitHub account; reports are public.</p>
-      <p class="credit">Free to use, commercial or not, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: please credit <em>khanjal, Iron Raptor Lowpoly</em>. <a href="https://github.com/khanjal/iron-raptor-lowpoly/blob/main/LICENSES.md" target="_blank" rel="noopener">Copy-paste credit line</a>.</p>
+      </details>
     </div>
   </section>
 </div>

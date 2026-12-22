@@ -21,10 +21,11 @@ register('data:text/javascript,' + encodeURIComponent(`export async function res
 const context = { drawImage() {}, fillRect() {}, putImageData() {},
   getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }), createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) };
 globalThis.document = { createElement: () => ({ getContext: () => context }) };
+globalThis.window = { matchMedia: () => ({ matches: false }) };
 const THREE = await import('three');
 const { Viewer } = await import(site + 'viewer.js');
 
-const viewer = () => Object.assign(Object.create(Viewer.prototype), { parts: {}, storeys: [], glow: [{ index: 0 }], cut: Infinity, canvas: { style: {} }, onHover() {} });
+const viewer = () => Object.assign(Object.create(Viewer.prototype), { parts: {}, storeys: [], glow: [{ index: 0 }], cut: Infinity, paint: {}, highlight: null, canvas: { style: {} }, onHover() {} });
 const mesh = (name, material = new THREE.MeshStandardMaterial()) => Object.assign(new THREE.Mesh(new THREE.BufferGeometry(), material), { name });
 const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = name; g.position.y = y; if (children.length) g.add(...children); return g; };
 
@@ -82,6 +83,11 @@ const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = 
   v.setPaint({});
   assert.deepEqual([...disposed.values()], [1, 1, 1, 1, 1, 1, 1, 1]);
   meshes.forEach((m, i) => { assert.equal(m.material.map, bases[i % 2]); assert.equal(m.material.emissiveMap, glows[i % 2]); });
+  // a highlight shares them the same way
+  v.setHighlight([2]);
+  assert.equal(new Set(meshes.flatMap((m) => [m.material.map, m.material.emissiveMap])).size, 4);
+  v.setHighlight(null);
+  meshes.forEach((m, i) => assert.equal(m.material.map, bases[i % 2]));
 }
 """
 
