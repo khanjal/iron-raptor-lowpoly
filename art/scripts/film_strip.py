@@ -4,7 +4,7 @@ Run headless:  python art/scripts/film_strip.py file.glb outdir [--clips Run,Att
 
 Writes <outdir>/<id>_<clip>_<view>.png. Frames run left to right, top to bottom, numbered from 0: a loop shows t = k / frames, a one-shot t = k /
 (frames - 1) so its last pose shows. The camera (orthographic) is the same for every frame of a clip. "side" looks from the model's left, a little
-above; "angle" is a 3/4 view of its front and left. --single T renders one 900 px picture at time T (0..1) per clip and view instead
+above; "angle" is a 3/4 view of its front and left; "front" looks at its face. --single T renders one 900 px picture at time T (0..1) per clip and view instead
 (<id>_<clip>_<view>_t<T>.png). A floor square is about a quarter of the model's length; its size is printed.
 """
 
@@ -23,13 +23,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import catalog
 
 FPS = 60                                     # common.GLB_FPS: the importer places key times on this frame rate
-VIEWS = {"side": (1.0, 0.0, 0.08), "angle": (0.65, -1.0, 0.38)}        # the direction from the model to the camera (+X is its left, -Y its front)
+VIEWS = {"side": (1.0, 0.0, 0.08), "angle": (0.65, -1.0, 0.38), "front": (0.0, -1.0, 0.08)}        # the direction from the model to the camera (+X is its left, -Y its front)
 FLOOR_TONES = ((0.80, 0.82, 0.76, 1.0), (0.52, 0.58, 0.52, 1.0))
 BACKGROUND = (0.36, 0.44, 0.56)
 EXPOSURE = 0.6                               # the studio light alone is dim
 FILL = 1.08                                  # the frame is this much wider than what it must hold
 COLUMNS = 4
 GUTTER = 4
+FRAME_FILE = "frame.png"
 SINGLE_SIZE = 900
 DIGITS = ("111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001",
           "111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111")
@@ -41,9 +42,9 @@ def load(path):
     bpy.context.scene.render.fps = FPS
     bpy.ops.import_scene.gltf(filepath=str(path))
     rigs = [o for o in bpy.context.scene.objects if o.type == "ARMATURE"]
-    for o in list(bpy.context.scene.objects):
-        if o.type == "MESH" and not o.find_armature() and o.parent is None:
-            bpy.data.objects.remove(o)                # the importer's bone shape
+    shapes = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.find_armature() and o.parent is None]
+    for o in shapes:
+        bpy.data.objects.remove(o)                    # the importer's bone shape
     return rigs
 
 
@@ -219,7 +220,7 @@ def strip(span, ts, out, temp):
     pictures = []
     for k, t in enumerate(ts):
         pose_at(span, t)
-        pictures.append(render(temp / "frame.png"))
+        pictures.append(render(temp / FRAME_FILE))
         number(pictures[-1], k)
     montage(pictures, out)
 
@@ -238,8 +239,8 @@ def strips(rigs, cam, args, temp):
             else:
                 out = args.outdir / f"{model}_{clip}_{view}_t{args.single:.2f}.png"
                 pose_at(spans[0], args.single)
-                render(temp / "frame.png")
-                shutil.copyfile(temp / "frame.png", out)
+                render(temp / FRAME_FILE)
+                shutil.copyfile(temp / FRAME_FILE, out)
             print("WROTE", out)
 
 

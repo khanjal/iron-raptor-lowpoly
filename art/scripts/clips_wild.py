@@ -20,6 +20,7 @@ EARS = ("Ear_L", "Ear_R")
 NECK = ("Neck1", "Neck2")
 MUZZLE = ("Head",)
 POLES = {"LF": (0, -1, 0), "RF": (0, -1, 0), "LH": (0, 1, 0), "RH": (0, 1, 0)}
+MISS = 0.002                             # metres a standing foot may miss its place by
 _BEND = {}
 
 
@@ -48,10 +49,13 @@ def put(rig, legs, foot, target, turn=0.0):
 
 
 def stand(rig, legs, ahead):
-    """All four feet flat on the floor, each `ahead` (share of the leg) in front of its rest place."""
+    """All four feet flat on the floor, each `ahead` (share of the leg) in front of its rest place; a place out of the leg's reach is an error (the
+    foot would hang in the air)."""
     for foot in gallop.FEET:
         place = legs.feet[foot]["ankle"] + Vector((0.0, -ahead.get(foot, 0.0) * legs.length, 0.0))
-        put(rig, legs, foot, place)
+        missed = put(rig, legs, foot, place)
+        if missed > MISS:
+            raise ValueError(f"{rig.name}: {foot} stands {missed * 1000:.0f} mm short of its place")
 
 
 def tail(rig, lift, swing=(0.0, 0.0, 0.0)):
@@ -254,7 +258,7 @@ def _deer(graze_p, alert_p, bolt_p):
     }
 
 
-GRAZE = {"pitch": 3.0, "drop": 0.002, "chest": 10.0, "ahead": {"LF": 0.36, "RF": -0.33}, "split": 0.74, "long": 1.24, "gaze": -82.0, "muzzle": 0.02}
+GRAZE = {"pitch": 3.0, "drop": 0.002, "chest": 10.0, "ahead": {"LF": 0.22, "RF": -0.33}, "split": 0.74, "long": 1.24, "gaze": -82.0, "muzzle": 0.02}
 ALERT = {"raise": (-20.0, -6.0, 8.0), "tail": 55.0}
 BOLT = {
     "rate": 2.4,
@@ -262,7 +266,7 @@ BOLT = {
     "duty": {"LH": 0.18, "RH": 0.18, "LF": 0.18, "RF": 0.18},
     "reach": {"Front": 0.98, "Hind": 0.98},
     "centre": {"Front": -0.08, "Hind": -0.16},
-    "width": {"Front": 0.0, "Hind": 0.07},
+    "width": {"Front": -0.02, "Hind": 0.13},
     "lift": {"Front": 0.30, "Hind": 0.32},
     "fold": {"Front": 88.0, "Hind": 70.0},
     "slide": {"Front": 0.24, "Hind": 0.14},
@@ -276,16 +280,19 @@ BOLT = {
     "tail": (112.0, 48.0, 14.0),
     "tail_wave": 9.0,
 }
-FAWN_BOLT = dict(BOLT, rate=2.9)
+# short in the body, so its legs gather further past each other than the grown deer's
+FAWN_BOLT = dict(BOLT, rate=2.9, gather={"Front": -0.03, "Hind": 0.04}, splay={"Front": 0.6, "Hind": 0.7})
 BEAR_RUN = {
     "rate": 1.95,
     "touchdown": {"LH": 0.0, "RH": 0.11, "LF": 0.39, "RF": 0.45},
-    "duty": {"LH": 0.19, "RH": 0.19, "LF": 0.19, "RF": 0.19},
-    "reach": {"Front": 0.98, "Hind": 0.98},
+    "duty": {"LH": 0.16, "RH": 0.16, "LF": 0.16, "RF": 0.16},
+    "reach": {"Front": 0.82, "Hind": 0.82},
     "centre": {"Front": -0.06, "Hind": -0.10},
-    "width": {"Front": -0.03, "Hind": 0.04},
-    "lift": {"Front": 0.09, "Hind": 0.20},
-    "fold": {"Front": 40.0, "Hind": 48.0},
+    "width": {"Front": -0.05, "Hind": 0.14},                # the hind paws land outside and ahead of the front ones
+    "gather": {"Front": -0.06, "Hind": 0.04},
+    "splay": {"Front": 0.4, "Hind": 0.5},
+    "lift": {"Front": 0.09, "Hind": 0.14},
+    "fold": {"Front": 40.0, "Hind": 30.0},
     "heel": {"Front": 26.0, "Hind": 26.0},
     "slide": {"Front": 0.26, "Hind": 0.14},
     "stiff": {"Front": 0.5, "Hind": 0.0},
@@ -299,7 +306,7 @@ BEAR_RUN = {
     "tail": (8.0, 4.0, 0.0),
     "tail_wave": 3.0,
 }
-EAT = {"pitch": 0.8, "drop": 0.0, "chest": 4.0, "ahead": {"RF": 0.19, "LF": -0.07}, "split": 0.6, "long": 1.24, "gaze": -80.0, "muzzle": 0.045, "swallow": 17.0}
+EAT = {"pitch": 0.8, "drop": 0.0, "chest": 4.0, "ahead": {"RF": 0.11, "LF": -0.07}, "split": 0.6, "long": 1.24, "gaze": -80.0, "muzzle": 0.045, "swallow": 17.0}
 REAR = {"pitch": 70.0, "spine": 9.0, "back": 0.09, "sink": 0.04}
 
 CLIPS = {

@@ -1,6 +1,7 @@
 """The clips of the bear and the white-tailed deer: they are there, the runs keep their planted feet on the ground that goes back at the stated speed,
 RearUp leaves and returns to Idle, grazing comes within reach of the grass and the alert head is up. The models themselves did not change."""
 
+import itertools
 import json
 import statistics
 import sys
@@ -20,9 +21,11 @@ TRIANGLES = {"GN_DeerDoe_faceted_01": 1652, "GN_DeerBuck_faceted_01": 1884, "GN_
 RATE = 60                              # keys a second
 DOWN = 0.008                           # metres: a sole this near the floor bears on it
 SINK = 0.005                           # metres a foot may go under the floor
+RISE = 0.5                             # metres the bear's head goes up in RearUp, at least
 CLEAR = 0.02                           # of the leg: how high a whole foot rises in its swing, at least
 STRAY = 0.01                           # metres a planted foot may creep over one stay
 FEET = tuple(f"{end}Foot_{side}" for end in ("Front", "Hind") for side in "LR")
+STANDING = [(aid, "Graze", FEET) for aid in DEER] + [(BEAR, "Eat", FEET), (BEAR, "RearUp", FEET[2:])]          # the feet that do not leave their place
 
 ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in CLIPS}
 
@@ -83,8 +86,10 @@ class WildClips(unittest.TestCase):
                     self.assertGreaterEqual(max(min(p[1] for p in s[foot]) for s in states), CLEAR * leg, f"{foot} drags in its swing")
                 self.assertAlmostEqual((model.model.keys(clip) - 1) / RATE, gait["seconds"], delta=0.001)
                 pace = gait["speed"] / RATE
-                every = [run for f in FEET for run in stays(states, f)]
-                self.assertGreaterEqual(len(every), len(FEET))
+                landings = {f: stays(states, f) for f in FEET}
+                for foot, runs in landings.items():
+                    self.assertGreaterEqual(len(runs), 1, f"{foot} never lands")
+                every = [run for runs in landings.values() for run in runs]
                 self.assertAlmostEqual(statistics.median(step for run in every for step, _ in run) / pace, 1.0, delta=0.05)
                 for run in every:
                     for way, ground in ((0, pace), (1, 0.0)):
@@ -101,6 +106,33 @@ class WildClips(unittest.TestCase):
                 for row_a, row_b in zip(a, b):
                     for x, y in zip(row_a, row_b):
                         self.assertAlmostEqual(x, y, delta=0.002)
+
+    def test_rear_up_leaves_idle(self):
+        model = self.models[BEAR]
+        head = part(model, ("Head",))
+        skin = Skinning(model.points, model.held, head)
+        keys = model.model.keys("RearUp")
+        start, middle = (statistics.mean(placed(model, skin, "RearUp", key)[i][1] for i in head) for key in (0, keys // 2))
+        self.assertGreaterEqual(middle - start, RISE)
+
+    def test_standing_clips_keep_their_feet_planted(self):
+        for aid, clip, feet in STANDING:
+            with self.subTest(aid, clip=clip):
+                states = foot_states(self.models[aid], clip)
+                for foot in feet:
+                    runs = stays(states, foot)
+                    self.assertEqual([len(states) - 1], [len(run) for run in runs], f"{foot} leaves the floor")
+                    for way in (0, 1):
+                        gone = list(itertools.accumulate(step[way] for step in runs[0]))
+                        self.assertLessEqual(max(map(abs, gone)), STRAY, f"{foot} slides")
+
+    def test_standing_clips_do_not_sink(self):
+        for aid, clip, _feet in STANDING:
+            with self.subTest(aid, clip=clip):
+                model = self.models[aid]
+                skin = Skinning(model.points, model.held, range(len(model.points)))
+                low = min(skin.lowest(model.model.pose(clip, key)) for key in range(0, model.model.keys(clip), 5))
+                self.assertGreaterEqual(low, -SINK)
 
     def test_grazing_reaches_the_ground(self):
         for aid in DEER:

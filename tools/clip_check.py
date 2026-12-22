@@ -9,6 +9,7 @@ line. WARN lines use the thresholds below; a WARN may be right for a clip (read 
 """
 
 import argparse
+import itertools
 import json
 import math
 import struct
@@ -25,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog
 
-GROUNDED_EXEMPT = ("Run", "Trot", "Gallop", "Jump", "Fly", "Hop")      # clips that may leave the floor
+GROUNDED_EXEMPT = ("Run", "Trot", "Gallop", "Bolt", "Jump", "Fly", "Hop")      # clips that may leave the floor
 CONTACT_SHARE = 0.003                 # a sole within this share of the model's height of the floor is planted (1% counted a low swing as planted) ...
 CONTACT_MIN = 0.0003                  # ... or within this many metres (small props) ...
 CONTACT_MIN_SHARE = 0.004             # ... but for a model millimetres long, within this share of its length: 0.3 mm is its whole swing
@@ -213,7 +214,10 @@ def default_feet(bones):
 
 class Gltf:
     def __init__(self, path):
-        raw = Path(path).read_bytes()
+        path = Path(path).resolve()
+        if path.suffix.lower() != ".glb" or not path.is_relative_to(ROOT):
+            raise ValueError(f"not a GLB of this project: {path.name}")
+        raw = path.read_bytes()
         length = struct.unpack_from("<I", raw, 12)[0]
         self.doc, self.binary = json.loads(raw[20:20 + length]), raw[28 + length:]
         self.nodes = self.doc["nodes"]
@@ -411,7 +415,7 @@ def verdict(bad):
     return "WARN" if bad else "PASS"
 
 
-def pose_difference(model, a, b):
+def pose_difference(a, b):
     """The worst bone rotation (degrees) and joint movement (mm) between two sets of bone matrices."""
     ra = a[:, :3, :3] / np.linalg.norm(a[:, :3, :3], axis=1, keepdims=True)
     rb = b[:, :3, :3] / np.linalg.norm(b[:, :3, :3], axis=1, keepdims=True)
@@ -433,7 +437,7 @@ def check_ends(model, clip, idle):
             pairs.append(("last pose vs Idle", clip.matrices[-1], idle))
     data, lines = {}, []
     for label, a, b in pairs:
-        deg, mm = pose_difference(model, a, b)
+        deg, mm = pose_difference(a, b)
         data[label] = {"deg": round(deg, 3), "mm": round(mm, 3)}
         lines.append(f"  {label}: {deg:.2f} deg, {mm:.2f} mm  {verdict(deg > CLOSE_DEG or mm > limit)}")
     return data, lines
@@ -637,23 +641,33 @@ def overlapping(parts, verts, a, b):
     return len(inside(parts, verts, a, b)) > 0 or len(inside(parts, verts, b, a)) > 0
 
 
+def separate_pairs(model, parts, poses):
+    """The pairs of unrelated bones whose parts are clear of each other in every one of the poses, both ways round."""
+    pairs = []
+    for a, b in itertools.combinations(sorted(parts), 2):
+        if not related(model, a, b) and not any(overlapping(parts, v, a, b) for v in poses):
+            pairs += [(a, b), (b, a)]
+    return pairs
+
+
+def deepest_overlaps(parts, clip, pairs):
+    """{(part, the part it is inside): [keys, greatest depth (m), the key of it]} over a clip."""
+    found = {}
+    for (key, verts), (one, other) in itertools.product(enumerate(clip.verts), pairs):
+        pts = inside(parts, verts, one, other)
+        if len(pts):
+            deep = depth_in(pts, verts, parts[other][0])
+            entry = found.setdefault((one, other), [set(), 0.0, 0])
+            entry[0].add(key)
+            if deep > entry[1]:
+                entry[1], entry[2] = deep, key
+    return found
+
+
 def check_clipping(model, clip, idle_verts):
     parts = part_table(model)
-    bones = sorted(parts)
     poses = [model.rest] + ([idle_verts] if idle_verts is not None else [])
-    pairs = [(a, b) for i, a in enumerate(bones) for b in bones[i + 1:]
-             if not related(model, a, b) and not any(overlapping(parts, v, a, b) for v in poses)]
-    found = {}
-    for key, verts in enumerate(clip.verts):
-        for a, b in pairs:
-            for one, other in ((a, b), (b, a)):
-                pts = inside(parts, verts, one, other)
-                if len(pts):
-                    deep = depth_in(pts, verts, parts[other][0])
-                    entry = found.setdefault((one, other), [set(), 0.0, 0])
-                    entry[0].add(key)
-                    if deep > entry[1]:
-                        entry[1], entry[2] = deep, key
+    found = deepest_overlaps(parts, clip, separate_pairs(model, parts, poses))
     worst = sorted(found.items(), key=lambda kv: -kv[1][1])
     limit = CLIP_SHARE * model.length
     deepest = worst[0][1][1] if worst else 0.0
@@ -767,6 +781,19 @@ def check_falling(model, clip):
 
 # ===== running ====================================================================================================
 
+def clip_checks(model, clip, feet, idle):
+    """[(name of the check, (facts, lines))] of one clip."""
+    parts = [("ends", check_ends(model, clip, idle.matrices[0] if idle else None)), ("floor", check_floor(model, clip)),
+             ("feet", check_feet(model, clip, feet)),
+             ("crossing", check_crossing(model, clip, feet)), ("clipping", check_clipping(model, clip, idle.verts[0] if idle else None)),
+             ("joints", check_joints(model, clip))]
+    if clip.name == "Death":
+        parts.append(("death", check_death(model, clip)))
+    if clip.name in catalog.ONE_SHOT_CLIPS:
+        parts.append(("falling", check_falling(model, clip)))
+    return parts
+
+
 def check(path, clips=None, feet=None):
     """(facts per clip, printed lines) of one GLB."""
     model = Model(path)
@@ -783,14 +810,7 @@ def check(path, clips=None, feet=None):
     for name in names:
         clip = Clip(model, name)
         lines.append(f"{name}: {clip.seconds:.2f} s, {len(clip.times)} keys, {'loop' if clip.loop else 'one-shot'}")
-        parts = [("ends", check_ends(model, clip, idle.matrices[0] if idle else None)), ("floor", check_floor(model, clip)),
-                 ("feet", check_feet(model, clip, feet)),
-                 ("crossing", check_crossing(model, clip, feet)), ("clipping", check_clipping(model, clip, idle.verts[0] if idle else None)),
-                 ("joints", check_joints(model, clip))]
-        if name == "Death":
-            parts.append(("death", check_death(model, clip)))
-        if name in catalog.ONE_SHOT_CLIPS:
-            parts.append(("falling", check_falling(model, clip)))
+        parts = clip_checks(model, clip, feet, idle)
         facts[name] = {"seconds": round(clip.seconds, 3), **{k: v[0] for k, v in parts}}
         for _, (_, more) in parts:
             lines += more
@@ -807,7 +827,7 @@ def main(argv):
     if np is None:
         ap.error("numpy is needed: run this with the Blender venv's python")
     try:
-        import bpy  # noqa: F401  # NOSONAR  (mathutils, for the depths, comes with it)
+        import bpy  # noqa: F401 (mathutils, for the depths, comes with it)
     except ImportError:
         pass
     feet = {f: f.split("+") for f in args.feet.split(",")} if args.feet else None

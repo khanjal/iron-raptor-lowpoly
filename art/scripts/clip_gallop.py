@@ -36,6 +36,8 @@ DEFAULTS = {                         # a horse: transverse gallop on the right l
     "reach": {"Front": 0.78, "Hind": 0.78},      # how far a planted toe travels under the body; keep reach / duty the same for all legs
     "centre": {"Front": -0.04, "Hind": -0.04},   # where the middle of the stance is from the rest place (+ is back)
     "width": {"Front": 0.0, "Hind": 0.012},      # set out from the rest place
+    "gather": {"Front": 0.0, "Hind": 0.0},       # further out in mid swing (- is in), so that front and hind legs pass beside each other
+    "splay": {"Front": 0.0, "Hind": 0.0},        # share of that and of the width that the top of the leg makes itself
     "lift": {"Front": 0.25, "Hind": 0.22},       # the toe's height in mid swing
     "fold": {"Front": 105.0, "Hind": 80.0},      # wrist / fetlock fold in the swing
     "heel": {"Front": 30.0, "Hind": 30.0},       # heel up at toe-off
@@ -178,10 +180,17 @@ def _fit(legs, foot, p, back):
     need = info["ankle"].z + height - info["top"].z + legs.length * p["drop"]
     if need > 0:
         need *= p["stiff"][end]                             # only a stiff leg pushes its top up to stay straight
-    elif p["stiff"][end] == 0.0:
+    elif not p["stiff"][end]:
         need = min(0.0, info["ankle"].z + math.sqrt(max(0.0, (kit.REACH * info["bones"]) ** 2 - across ** 2)) - info["top"].z + legs.length * p["drop"])
     limit = p["shift_limit"] * legs.length
     return max(-limit, min(limit, need))
+
+
+def _out(foot, p, legs, swing):
+    """How far to the side of its rest place the foot is (+ is the animal's left); constant while it is down."""
+    end, side = FEET[foot]
+    share = p["width"][end] + (0.0 if swing is None else p["gather"][end] * math.sin(math.pi * swing) ** 2)
+    return (1.0 if side == "L" else -1.0) * share * legs.length
 
 
 def _top_shift(legs, foot, p, back, stance, swing):
@@ -193,19 +202,18 @@ def _top_shift(legs, foot, p, back, stance, swing):
         mid = p["centre"][end] * legs.length
         rise = (_fit(legs, foot, p, mid + span / 2) * (1.0 - smooth(swing / 0.35))
                 + _fit(legs, foot, p, mid - span / 2) * smooth((swing - 0.65) / 0.35))
-    return Vector((0.0, p["slide"][end] * back, rise))
+    return Vector((p["splay"][end] * _out(foot, p, legs, swing), p["slide"][end] * back, rise))
 
 
 def place(rig, t, foot, p, legs):
     """Put one foot where it belongs at time t; returns how far the toe missed (armature units)."""
     info = legs.feet[foot]
-    end, side = FEET[foot]
+    end = info["end"]
     (back, up), turn, stance, swing = toe_path(t, foot, p, legs)
     upper, lower, hoof = info["chain"]
     # the top follows the foot; over the swing the body's bob is left in
     kit.turn(rig, upper, shift=_top_shift(legs, foot, p, back, stance, swing))
-    out = 1.0 if side == "L" else -1.0
-    goal = info["toe"] + Vector((out * p["width"][end] * legs.length, back, up))
+    goal = info["toe"] + Vector((_out(foot, p, legs, swing), back, up))
     rotation = Matrix.Rotation(math.radians(turn), 3, "X") @ rig.data.bones[hoof].matrix_local.to_3x3()
     target = goal - Matrix.Rotation(math.radians(turn), 3, "X") @ (info["toe"] - info["ankle"])
     for _ in range(FITS):

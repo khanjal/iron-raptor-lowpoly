@@ -103,6 +103,7 @@ def site_id(generator_id):
 
 # clips that play once; every other clip loops (tools/clip_check.py, art/scripts/film_strip.py)
 ONE_SHOT_CLIPS = ("RearUp",)
+HELD_CLIPS = ()                         # one-shot clips that stay in their last pose instead of going back to Idle
 
 
 # ===== How to build ==============================================================================================
