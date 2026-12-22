@@ -133,7 +133,9 @@ def build_entry(aid, a, meta, inter, groups):
     if aid in GAITS:
         entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
     if aid.startswith("GP_"):
-        entry["gaits"] = people_gaits(ROOT / "site" / "models" / f"{aid}.glb")
+        glb = ROOT / "site" / "models" / f"{aid}.glb"
+        entry["gaits"] = people_gaits(glb)
+        entry["size"][1] = glb_size.size(glb)[1]                    # the mesh's height; width and depth stay as built, with the arms down
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
     if meta.get("storeys"):

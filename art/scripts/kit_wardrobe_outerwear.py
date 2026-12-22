@@ -77,7 +77,7 @@ def coat(f, colour, look, seat=False):
 def open_coat(colour, look):
     end = look[1]
     covers = ((ARM, 0.0, end - .05),) if end else ()
-    return Piece(lambda f, _head: coat(f, colour, look), covers, ("outer",), LAYERS["outer"])
+    return Piece(lambda f, _head: coat(f, colour, look, seat=True), covers, ("outer",), LAYERS["outer"])
 
 
 @piece

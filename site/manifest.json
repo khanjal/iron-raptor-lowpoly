@@ -92450,7 +92450,7 @@
    "triangles": 1680,
    "size": [
     0.55,
-    1.397,
+    1.402,
     0.291
    ],
    "glb": "models/GP_Grey_01.glb",
@@ -92856,7 +92856,7 @@
    "triangles": 3288,
    "size": [
     0.953,
-    2.099,
+    2.108,
     0.451
    ],
    "glb": "models/GP_Nordic_01.glb",
@@ -93312,7 +93312,7 @@
    "triangles": 2260,
    "size": [
     0.852,
-    2.003,
+    2.012,
     1.286
    ],
    "glb": "models/GP_Reptilian_01.glb",
@@ -93401,7 +93401,7 @@
    "triangles": 1620,
    "size": [
     0.927,
-    2.062,
+    2.071,
     0.553
    ],
    "glb": "models/GP_Shadow_01.glb",
@@ -94334,7 +94334,7 @@
    "triangles": 2914,
    "size": [
     0.785,
-    1.923,
+    1.963,
     0.389
    ],
    "glb": "models/GP_Farmer_01.glb",
@@ -94576,7 +94576,7 @@
    "triangles": 3038,
    "size": [
     0.746,
-    1.792,
+    1.8,
     0.431
    ],
    "glb": "models/GP_Grandparent_01.glb",
@@ -94800,7 +94800,7 @@
    "triangles": 2346,
    "size": [
     0.53,
-    1.377,
+    1.382,
     0.31
    ],
    "glb": "models/GP_FarmerKid_01.glb",
@@ -95034,7 +95034,7 @@
    "triangles": 3176,
    "size": [
     0.7,
-    1.683,
+    1.69,
     0.36
    ],
    "glb": "models/GP_FarmerSpouse_01.glb",
@@ -95250,7 +95250,7 @@
    "triangles": 3362,
    "size": [
     0.719,
-    1.721,
+    1.728,
     0.402
    ],
    "glb": "models/GP_Waitress_01.glb",
@@ -95468,7 +95468,7 @@
    "triangles": 2768,
    "size": [
     0.774,
-    1.909,
+    1.917,
     0.477
    ],
    "glb": "models/GP_Worker_01.glb",
@@ -95696,7 +95696,7 @@
    "triangles": 2763,
    "size": [
     0.756,
-    1.833,
+    1.841,
     0.321
    ],
    "glb": "models/GP_Deputy_01.glb",
@@ -95914,7 +95914,7 @@
    "triangles": 2881,
    "size": [
     0.72,
-    1.74,
+    1.747,
     0.304
    ],
    "glb": "models/GP_FbiAgentF_01.glb",
@@ -96134,7 +96134,7 @@
    "triangles": 2787,
    "size": [
     0.774,
-    1.87,
+    1.878,
     0.347
    ],
    "glb": "models/GP_FbiAgent_01.glb",
@@ -96365,7 +96365,7 @@
    "triangles": 2953,
    "size": [
     0.779,
-    1.87,
+    1.878,
     0.373
    ],
    "glb": "models/GP_Mib_01.glb",
@@ -96592,7 +96592,7 @@
    "triangles": 2849,
    "size": [
     0.83,
-    2.056,
+    2.064,
     0.546
    ],
    "glb": "models/GP_Sheriff_01.glb",
