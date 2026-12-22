@@ -37,7 +37,7 @@ Walk-through buildings are sized for a tall game character (2.3 m high, a capsul
 | Chassis | a pair of steel beams, 8 ft (2.44) apart for a 16 ft home | the same | HUD foundation guide |
 | Piers | 5 to 10 ft apart along the beams | about 2.5 m | a maker's guide |
 | Outside door | about 0.86 x 1.93 to 2.03 | leaf 1.28 x 2.22, at least 1.20 x 2.20 clear | the game; real size from memory |
-| Room door | about 0.61 to 0.76 | at least 0.95 clear | the game; real size from memory |
+| Room door | about 0.61 to 0.76 x 2.0 | leaf 1.06 x 2.20, at least 1.02 clear: a walker 1.0 wide passes | the game; real size from memory |
 | Hall | about 0.75 to 0.9 | 1.20 clear | the game; real size from memory |
 | Travel trailer | 8 ft wide (2.44), 10 to 11 ft high, 6 ft 6 to 7 ft inside | 2.6 wide, 2.4 inside | makers' data sheets |
 | Class C motorhome, 24 ft | 7 ft 6 to 8 ft 6 wide, 11 ft high, 6 ft 8 to 7 ft inside | 2.6 wide, 2.4 inside | makers' data sheets |
@@ -77,6 +77,27 @@ a deck or metal steps that plainly came later. Built on `art/scripts/house_build
 
 Windows are see-through; each room except the hall has one. Rooms are empty and have a slot each, named as in the houses.
 
+### Detail
+
+| Part | Home | Size (m) and look | Attaches to |
+|---|---|---|---|
+| Ribbed walls | Single_02 | upright ribs 0.03 wide, 0.012 proud, 0.20 apart, over both colors, broken at openings, corner strips over the ends | wall face, sunk |
+| Banded walls | Single_03 | level laps 0.15 high on the lower color, 0.30 on the upper | wall face |
+| Sliding windows | Single_02, Single_03 | flat metal frame 0.05, one upright where the two panes meet, one pane a little behind the other; no glazing bars | reveal |
+| Louver windows | Single_03, living room and bedroom fronts | six glass slats, thin level bars | reveal |
+| Metal doors | Single_02, Single_03 | flat leaf, one small square pane at eye height, thin edge frame, plain frame 0.06 outside without a cap | doorway |
+| Open steps | Single_02 | metal: two side plates, treads with gaps, pipe rails on both sides | landing on four legs |
+| Wooden steps | the others | two stringers, thick treads, open risers, rails where there is no deck | deck or a landing on posts |
+| Paneling | Single_02, Single_03 | dark wood walls, grooves 0.012 wide as color in the surface, about 0.40 apart | inside walls |
+| Door awning | Single_02 | 1.9 wide, 1.2 out, sheet with rolled edge, two braces | wall under the roof edge |
+| Patio awning | Single_03 | 6.0 x 2.8, ribbed sheet from 3.44 at the wall to 3.05, scalloped edge, four thin posts on pads | wall, ground |
+| Hitch, wheels | Single_03 | tongue (two rails to a coupler) slid in under the kitchen end; two axles with four wheels of 0.34 radius under the back half | beams; seen when the panel is off |
+| Rust | Single_03 | streaks below the roof rail and window corners on the upper wall, with a swatch of their own close to the wall's, so that a preset turns them to rust | cut into the wall face |
+| Hall windows | Single_02 | two sliders of 0.7 in the back wall by the hall | reveal |
+
+The room slots are the houses' own; kitchen runs and bath fixtures are furniture and are left out. Every home has at least five color presets, sun-faded ones among them; Single_03
+also has the worn one with rust.
+
 ### Plans
 
 Coordinates between the centre lines of the outer walls (0.20 thick), x along the home, y from the front. Inside walls are 0.12.
@@ -96,7 +117,7 @@ bath x 7.4 to 9.8, y 0 to 2.94; bedroom1 x 9.8 to 13.2. Front door in the living
 x 0 to 2.6 behind it; utility room x 2.6 to 5.0 off the kitchen, with the back door; hall x 11.2 to 13.3, y 3.4 to 4.72; bedroom2 x 11.2 to 16.4, y 0 to 3.4; bath2
 x 11.2 to 13.3, y 4.72 to 8.2; bedroom3 x 13.3 to 16.4, y 3.4 to 8.2.
 
-Colors by role, painted as in the houses: outer walls, second wall color or shutters, trim, roof, front door, skirt, inside walls, room doors, floors. At least four presets each.
+Colors by role, painted as in the houses: outer walls, second wall color or shutters, trim, roof, front door, skirt, inside walls, room doors, floors. At least five presets each.
 
 ## Group 2: campers and the park's fittings (prefix `TP_`)
 
