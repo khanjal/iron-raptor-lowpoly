@@ -1,5 +1,6 @@
 """Every food GLB holds together, in every choice of every option group: no separate piece hangs in the air, nothing is below the floor, and no
 closed shell is wound inside out (an engine that culls back faces would show holes)."""
+import itertools
 import json
 import struct
 import sys
@@ -38,16 +39,15 @@ def rotate(q, p):
     return (p[0] + w * tx + y * tz - z * ty, p[1] + w * ty + z * tx - x * tz, p[2] + w * tz + x * ty - y * tx)
 
 
-def node_triangles(doc, blob, index, move):
-    """[(option or None, triangle, is glass)] for a node and everything under it."""
+def node_triangles(doc, blob, index, move, options=None, inherited=None):
+    """[((group, choice) or None, triangle, is glass)] for a node and everything under it. `options` maps the names of the option nodes to their (group, choice)."""
     node = doc["nodes"][index]
     turn, shift = node.get("rotation", (0, 0, 0, 1)), node.get("translation", (0, 0, 0))
 
     def here(p):
         return move(tuple(a + b for a, b in zip(rotate(turn, p), shift)))
 
-    extras = node.get("extras", {})
-    option = (extras["option_group"], extras["option"], bool(extras.get("option_default"))) if "option_group" in extras else None
+    option = (options or {}).get(node.get("name"), inherited)
     out = []
     for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
         points = [here(p) for p in accessor(doc, blob, prim["attributes"]["POSITION"])]
@@ -55,17 +55,28 @@ def node_triangles(doc, blob, index, move):
         glass = GLASS in doc["materials"][prim["material"]]["name"]
         out += [(option, tuple(points[i] for i in order[k:k + 3]), glass) for k in range(0, len(order), 3)]
     for child in node.get("children", []):
-        out += node_triangles(doc, blob, child, here)
+        out += node_triangles(doc, blob, child, here, options, option)
     return out
 
 
-def choices(triangles):
-    """The model as the site can show it: every choice with the other groups at their default."""
-    options = sorted({t[0] for t in triangles if t[0]})
-    states = [None] + [o for o in options if not o[2]]
-    for state in states:
-        yield state and f"{state[0]}={state[1]}", [t for t in triangles
-                                                  if t[0] is None or t[0] == state or (t[0][2] and (state is None or t[0][0] != state[0]))]
+def option_nodes(entry):
+    """{node name: (group, choice)} from a manifest entry: the GLB itself says nothing about its choices."""
+    return {c["node"]: (g["name"], c["name"]) for g in entry.get("options", []) for c in g["choices"] if c.get("node")}
+
+
+def choices(triangles, groups):
+    """Every combination the site can show, one choice of each option group at a time, as (what was chosen, triangles shown)."""
+    names = [[(g["name"], c["name"]) for c in g["choices"]] + ([(g["name"], g["none"])] if g.get("none") else []) for g in groups]
+    for state in itertools.product(*names):
+        label = " ".join(f"{group}={choice}" for group, choice in state)
+        yield label, [t for t in triangles if t[0] is None or t[0] in state]
+
+
+def load(entry):
+    """The triangles of a manifest entry's model, each tagged with the choice it belongs to."""
+    doc, blob = read_glb(MODELS / f"{entry['id']}.glb")
+    nodes = option_nodes(entry)
+    return [t for i in doc["scenes"][0]["nodes"] for t in node_triangles(doc, blob, i, lambda p: p, nodes)]
 
 
 def key(p):
@@ -209,19 +220,59 @@ def part_box_inside(inner, outer):
     return all(inner[0][i] >= outer[0][i] - 0.001 and inner[1][i] <= outer[1][i] + 0.001 for i in range(3))
 
 
+def food_entries():
+    manifest = json.loads((MODELS.parent / "manifest.json").read_text(encoding="utf-8"))
+    return [a for a in manifest["assets"] if a["id"].startswith("FD_")]
+
+
 class FoodHoldsTogether(unittest.TestCase):
     def test_no_floating_sunken_or_inside_out_pieces(self):
-        manifest = json.loads((MODELS.parent / "manifest.json").read_text(encoding="utf-8"))
-        files = sorted(MODELS / f"{a['id']}.glb" for a in manifest["assets"] if a["id"].startswith("FD_"))
-        self.assertGreater(len(files), 50)
+        entries = food_entries()
+        self.assertGreater(len(entries), 50)
         bad = []
-        for path in files:
-            doc, blob = read_glb(path)
-            triangles = [t for i in doc["scenes"][0]["nodes"] for t in node_triangles(doc, blob, i, lambda p: p)]
+        for entry in entries:
             seen = {}
-            for choice, shown in choices(triangles):
-                bad += [f"{path.stem} {choice or ''}: {fault}" for fault in faults(shown, seen)]
+            for choice, shown in choices(load(entry), entry.get("options", [])):
+                bad += [f"{entry['id']} {choice}: {fault}" for fault in faults(shown, seen)]
         self.assertEqual(bad, [])
+
+    def test_every_option_node_is_told_apart(self):
+        for entry in food_entries():
+            tagged = {t[0] for t in load(entry) if t[0]}
+            self.assertEqual(tagged, set(option_nodes(entry).values()), entry["id"])
+
+    def test_a_floating_topping_is_found(self):
+        def tetrahedron(x, y, size):
+            a, b, c, d = (x, y, 0), (x + size, y, 0), (x, y + size, 0), (x, y, size)
+            return [(a, c, b), (a, b, d), (b, c, d), (a, d, c)]
+
+        def tagged(option, triangles):
+            return [(option, t, False) for t in triangles]
+
+        groups = [{"name": "Topping", "choices": [{"name": "Near"}, {"name": "Far"}], "none": "Plain"}]
+        body = tagged(None, tetrahedron(0.0, 0.0, 0.02))
+        model = body + tagged(("Topping", "Near"), tetrahedron(0.004, 0.014, 0.004)) + tagged(("Topping", "Far"), tetrahedron(0.004, 0.05, 0.004))
+        found = {label for label, shown in choices(model, groups) if faults(shown, {})}
+        self.assertEqual(found, {"Topping=Far"})
+
+
+class FoodStaysWhereItIsPut(unittest.TestCase):
+    def test_nothing_goes_through_the_floor(self):
+        below = []
+        for entry in food_entries():
+            triangles = load(entry)
+            low = min(point[1] for _, triangle, _ in triangles for point in triangle)
+            if low < -0.001:
+                below.append(f"{entry['id']}: {low * 1000:.1f} mm")
+        self.assertEqual([], below)
+
+    def test_no_fry_pokes_through_the_carton(self):
+        entry = next(entry for entry in food_entries() if entry["id"] == "FD_Fries_01")
+        triangles = load(entry)
+        fresh = [point for tag, triangle, _ in triangles if tag == ("Condition", "Fresh") for point in triangle]
+        # the carton (the body) is 8.6 cm wide at its mouth and narrower below; a standing fry stays inside that taper
+        half = lambda height: 0.030 + 0.013 * height / 0.062
+        self.assertEqual([], [p for p in fresh if p[1] < 0.062 and abs(p[0]) > half(p[1])])
 
 
 class FoodPartLists(unittest.TestCase):

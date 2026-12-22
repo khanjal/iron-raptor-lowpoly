@@ -7,9 +7,11 @@ from food_kit import (BARK, BERRY, BLUE_MOULD, CREAM, CRUST, DARK, DOUGH, GREEN,
 from food_produce import melon_slice
 
 ICING = "dark_brown"
+SEAM = "fabric_brown"
 BOWL = "cloth_red"
 LEMON = "lemon"
 FRY = "corn_cob"
+SPOILT_FRY = ("tan", "fabric_brown", "tan", "mould", "fabric_mustard")
 
 
 # ===== Donut shapes ============================================================================================
@@ -17,8 +19,8 @@ def _filled(f):
     f.lathe(lambda i, _k: DOUGH if i == 2 else CRUST,
             [(0, 0.026), (0.006, 0.040), (0.018, 0.047), (0.024, 0.047), (0.037, 0.039), (0.045, 0.024), (0.048, 0.008)], n=14)
     f.lathe(LABEL_WHITE, [(0.0455, 0.022), (0.0487, 0.007)], n=9, wave=lambda _i, k: 1.0 + 0.15 * (k % 2), bottom=False)
-    f.ico(BERRY, (0.004, -0.046, 0.022), 0.011, scale=(1.1, 0.8, 0.9))
-    f.ico(BERRY, (0.009, -0.049, 0.012), 0.006)
+    f.ico(BERRY, (0.004, -0.0455, 0.021), 0.011, scale=(1.3, 0.45, 0.8))
+    f.tube(BERRY, [(0.005, -0.047, 0.020), (0.008, -0.0465, 0.010)], [0.0045, 0.0028], n=5)
 
 
 def donut_filled(f):
@@ -35,18 +37,39 @@ def _pill(x, hw, z0, z1, n=12):
     return out
 
 
+def _long_john_skin(x, a, shape):
+    """The point of the bar's surface at x, angle a round it (a = 90 degrees on top)."""
+    for (x0, *one), (x1, *two) in zip(shape, shape[1:]):
+        if x0 <= x <= x1:
+            t = (x - x0) / (x1 - x0)
+            hw, z0, z1 = (u + (w - u) * t for u, w in zip(one, two))
+            c, s = math.cos(a), math.sin(a)
+            return V((x, math.copysign(hw * abs(c) ** 0.7, c), (z0 + z1) / 2 + math.copysign((z1 - z0) / 2 * abs(s) ** 0.7, s)))
+    return None
+
+
 def _long_john(f):
     shape = [(-0.075, 0.010, 0.010, 0.026), (-0.068, 0.022, 0.003, 0.032), (-0.045, 0.027, 0.000, 0.036), (0.045, 0.027, 0.000, 0.036),
              (0.068, 0.022, 0.003, 0.032), (0.075, 0.010, 0.010, 0.026)]
     f.loft(lambda _i, k: DOUGH if k in (0, 5) else CRUST, [_pill(*s) for s in shape])
-    top = [(-0.068, 0.010, 0.029, 0.037), (-0.052, 0.021, 0.029, 0.042), (0.052, 0.021, 0.029, 0.042), (0.068, 0.010, 0.029, 0.037)]
-    f.loft(ICING, [_pill(*s) for s in top])
-    for x, side in ((-0.040, -1), (0.012, -1), (0.046, 1), (-0.014, 1)):
-        f.tube(ICING, [(x, side * 0.016, 0.040), (x, side * 0.0272, 0.031), (x, side * 0.0276, 0.022)], [0.006, 0.0042, 0.0022], n=5)
+    across, rows = 8, []
+    for i in range(17):                                       # the icing: a thin coat with a wavy edge, following the bar
+        x = -0.069 + 0.138 * i / 16
+        edge = math.radians(38 + 13 * math.sin(i * 1.9) + 5 * math.sin(i * 4.1) + (22 if i in (0, 16) else 0))
+        row = []
+        for k in range(across + 1):
+            a = edge + (math.pi - 2 * edge) * k / across
+            out = V((0, math.cos(a), math.sin(a)))
+            rise = -0.0006 if i in (0, 16) or k in (0, across) else 0.0022
+            row.append(_long_john_skin(x, a, shape) + out * rise)
+        rows.append(row)
+    for one, two in zip(rows, rows[1:]):
+        for k in range(across):
+            f.face(ICING, [one[k], two[k], two[k + 1], one[k + 1]][::-1])
 
 
 def long_john(f):
-    """Reads by: a long rounded bar with a slab of chocolate icing."""
+    """Reads by: a long rounded bar with a coat of chocolate icing."""
     f.condition(_long_john, sag=0.1, mould=4, seed=411)
 
 
@@ -69,7 +92,7 @@ def twist(f):
     f.condition(_twist, sag=0.1, mould=4, spore=BLUE_MOULD, seed=421)
 
 
-def _ridged_torus(f, colour, profile, n=30, depth=0.07):
+def _ridged_torus(f, paint, profile, n=30, depth=0.07):
     rings = []
     for r, z, ridge in profile:
         ring = []
@@ -78,12 +101,17 @@ def _ridged_torus(f, colour, profile, n=30, depth=0.07):
             a = TAU * k / n + z * 14
             ring.append(V((s * math.cos(a), s * math.sin(a), z - ridge * 0.0028 * (k % 2))))
         rings.append(ring)
-    f.loft(colour, rings, bottom=False, top=False)
+    f.loft(paint, rings, bottom=False, top=False)
+
+
+def _crest(_band, k):
+    """Every other stripe round a cruller is a golden crest, top and bottom alike."""
+    return CRUST if k % 2 == 0 else DOUGH
 
 
 def _cruller(f):
-    _ridged_torus(f, CRUST, [(0.018, 0.010, 0), (0.028, 0.000, 0), (0.043, 0.006, 1), (0.048, 0.018, 1)])
-    _ridged_torus(f, DOUGH, [(0.048, 0.018, 1), (0.041, 0.032, 1), (0.030, 0.037, 1), (0.019, 0.030, 1), (0.014, 0.019, 0), (0.018, 0.010, 0)])
+    _ridged_torus(f, _crest, [(0.018, 0.010, 0), (0.028, 0.000, 0), (0.043, 0.006, 1), (0.048, 0.018, 1)])
+    _ridged_torus(f, _crest, [(0.048, 0.018, 1), (0.041, 0.032, 1), (0.030, 0.037, 1), (0.019, 0.030, 1), (0.014, 0.019, 0), (0.018, 0.010, 0)])
 
 
 def cruller(f):
@@ -176,10 +204,11 @@ def cereal_bag(f):
     f.decal(BOWL, [(-0.042, 0.040), (0.042, 0.040), (0.042, 0.100), (-0.042, 0.100)])
     for colour, r in ((CRUST, 0.018), (PAPER, 0.007)):
         f.decal(colour, [(r * math.cos(TAU * k / 8), 0.070 + r * math.sin(TAU * k / 8)) for k in range(8)])
+    f.box(CRUST, (0, 0, 0.142), (0.106, 0.052, 0.012))       # the cereal filling it, which the top rings lie on
     rng = Random(14)
     for i in range(12):
         x, y = -0.040 + 0.016 * (i % 6), rng.uniform(-0.018, 0.018)
-        _oh(f, (x, y, 0.1555 + 0.0066 * (i // 6)), rng.uniform(-40, 40), rng.uniform(0, 60), r=0.0100)
+        _oh(f, (x, y, 0.1508 + 0.0066 * (i // 6)), rng.uniform(-40, 40), rng.uniform(0, 60), r=0.0100)
     for x, y in ((0.066, -0.040), (0.084, -0.028), (0.052, -0.054), (0.090, -0.052)):
         f.rest(lambda q, x=x, y=y: _oh(q, (x, y, 0), 0, x * 900, r=0.0100))
 
@@ -353,39 +382,32 @@ def _roll_ring(x, hy, high, n=16):
     return out
 
 
-def _spiral(f, x, side):
-    """The rolled dough seen on a cut end: a browned coil on the pale crumb, and the two sticks of chocolate inside it."""
-    coil = []
-    for i in range(29):
-        a, r = i / 28 * TAU * 1.9 + 0.6, 0.20 + 0.66 * i / 28
-        coil.append((0.0330 * r * math.cos(a), 0.0180 + 0.0165 * r * math.sin(a)))
-    for i, ((y0, z0), (y1, z1)) in enumerate(zip(coil, coil[1:])):
-        across = V((0, z0 - z1, y1 - y0)).normalized() * 0.0016
-        quad = [V((x, y0, z0)) - across, V((x, y1, z1)) - across, V((x, y1, z1)) + across, V((x, y0, z0)) + across]
-        outward = (quad[1] - quad[0]).cross(quad[3] - quad[0]).x * side > 0
-        f.face(CRUST, quad if outward else quad[::-1])
-    for y in (-0.011, 0.011):
-        f.disc(ICING, (x, y, 0.018), (side, 0, 0), 0.0072, n=6, lift=0.0014)
+def _cut_end(f, x, side):
+    """A cut end: flat layers of dough seen edge on, and the ends of the two chocolate sticks side by side."""
+    for z in (0.009, 0.0165, 0.031):
+        f.paint_end(CRUST, x, [(-0.026, z - 0.0011), (0.026, z - 0.0011), (0.026, z + 0.0011), (-0.026, z + 0.0011)])
+    for y in (-0.0085, 0.0085):
+        f.box(ICING, (x + side * 0.0004, y, 0.0232), (0.0036, 0.0130, 0.0080))
 
 
 def _choc(f):
-    """One flat roll, golden and domed, three straight ridges across its top."""
-    half = 0.048
-    stations = [(-half, 0.0360, 0.0350)]
-    for k in range(3):
-        x = -0.030 + k * 0.030
-        stations += [(x - 0.011, 0.0385, 0.0370), (x, 0.0390, 0.0415), (x + 0.007, 0.0385, 0.0372)]
-    stations.append((half, 0.0360, 0.0350))
+    """A flat pillow of laminated dough: golden and glossy on top, fine lines across it, the seam underneath, both short ends cut open."""
+    half = 0.053
+    stations = [(-half, 0.0300, 0.0355), (-0.044, 0.0345, 0.0390), (-0.020, 0.0355, 0.0405), (0.020, 0.0355, 0.0405), (0.044, 0.0345, 0.0390),
+                (half, 0.0300, 0.0355)]
     rings = [_roll_ring(*at) for at in stations]
-    f.loft(lambda i, k: DOUGH if i in (3, 6, 9) and 2 <= k <= 5 else CRUST, rings, bottom=False, top=False)
+    f.loft(CRUST, rings, bottom=False, top=False)
     f.face(DOUGH, rings[0][::-1])
     f.face(DOUGH, rings[-1])
-    for x, side in ((-half - 0.0005, -1), (half + 0.0005, 1)):
-        _spiral(f, x, side)
+    for x in (-0.030, -0.010, 0.012, 0.033):                  # the layers that opened in the oven
+        f.paint(DOUGH, [(x - 0.0012, -0.026), (x + 0.0012, -0.026), (x + 0.0032, 0.026), (x + 0.0008, 0.026)], "top")
+    f.paint(SEAM, [(-0.046, -0.001), (0.046, -0.001), (0.046, 0.003), (-0.046, 0.003)], "bottom")
+    for x, side in ((-half, -1), (half, 1)):
+        _cut_end(f, x, side)
 
 
 def chocolate_croissant(f):
-    """Reads by: a flat ridged roll of pastry whose ends show the coil of dough and two dots of dark chocolate."""
+    """Reads by: a flat golden pillow of flaky pastry whose open ends show its layers and two sticks of chocolate."""
     f.condition(_choc, sag=0.14, mould=4, seed=521)
 
 
@@ -397,11 +419,16 @@ def _carton_ring(z, hx, hy, dip):
     return [V((x, y, z + dip * lift)) for x, y, lift in pts]
 
 
+def _wall(z, inset=0.0):
+    """The carton's cross-section at height z: it widens upwards, and only the mouth is scooped."""
+    t = z / 0.062
+    return _carton_ring(z, 0.030 + 0.013 * t - inset, 0.017 + 0.008 * t - inset, 0.030 if z >= 0.0615 else 0.0)
+
+
 def _carton(f):
-    rings = [_carton_ring(0, 0.030, 0.017, 0), _carton_ring(0.062, 0.043, 0.025, 0.030)]
-    inner = [_carton_ring(0.0015, 0.0285, 0.0155, 0), _carton_ring(0.0615, 0.0415, 0.0235, 0.030)]
-    f.loft(RED, rings + inner[::-1])
-    f.loft(PAPER, [_carton_ring(0.014, 0.0322, 0.0195, 0.0), _carton_ring(0.026, 0.0348, 0.0210, 0.0)], bottom=False, top=False)
+    rings = [_wall(z) for z in (0.0, 0.014, 0.026, 0.062)]
+    inner = [_wall(0.0015, 0.0015), _wall(0.0615, 0.0015)]
+    f.loft(lambda i, _k: PAPER if i == 1 else RED, rings + inner[::-1])            # the band is printed on the wall
 
 
 def _fry(f, x, y, z0, z1, lean_x, lean_y):
@@ -414,14 +441,32 @@ def _carton_fries(f):
 
 
 def _sticks(f, seed, count, low, high):
+    """Fries standing in the carton, inside its walls all the way up to the mouth."""
     rng = Random(seed)
     for i in range(count):
-        x = -0.028 + 0.056 * ((i * 7) % count) / count + rng.uniform(-0.003, 0.003)
-        y = -0.012 + 0.012 * (i % 3) + rng.uniform(-0.002, 0.002)
-        _fry(f, x, y * 0.6, 0.0018, rng.uniform(low, high), x * 0.42 + rng.uniform(-0.005, 0.005), y * 0.4)
+        x = -0.021 + 0.042 * ((i * 7) % count) / count + rng.uniform(-0.002, 0.002)
+        y = -0.008 + 0.008 * (i % 3) + rng.uniform(-0.001, 0.001)
+        _fry(f, x, y, 0.0018, rng.uniform(low, high), x * 0.30 + rng.uniform(-0.003, 0.003), y * 0.3)
+
+
+def _limp_fries(f):
+    """The same serving gone off: shrivelled, bent over the mouth of the carton, grey, brown and furred with mould."""
+    rng = Random(17)
+    for i in range(20):
+        x = -0.021 + 0.042 * ((i * 7) % 20) / 20
+        y = -0.008 + 0.008 * (i % 3)
+        out = 1.0 if x >= 0 else -1.0
+        top = rng.uniform(0.084, 0.102)
+        droop = rng.uniform(0.010, 0.030)
+        path = [(x, y, 0.0018), (x * 1.3, y * 1.3, 0.070), (x * 1.5 + out * droop * 0.5, y * 1.4, top),
+                (x * 1.5 + out * droop, y * 1.6, top - rng.uniform(0.006, 0.020))]
+        f.tube(SPOILT_FRY[(i * 3) % len(SPOILT_FRY)], path, [0.0034, 0.0042, 0.0034, 0.0020], n=4)
+    f.clumps(WHITE_MOULD[0], 4, 0.0048, 534, balls=6)
+    f.clumps(WHITE_MOULD[1], 3, 0.0040, 535, balls=5)
 
 
 def fries(f):
     """Reads by: yellow sticks fanning out of a scooped red carton."""
     _carton(f)
-    f.condition(_carton_fries, blotch=-0.05, sag=0.0, mould=5, bruise=2, spore=WHITE_MOULD, seed=531)
+    f.option("Condition", "Fresh", _carton_fries, default=True)
+    f.option("Condition", "Rotten", _limp_fries)

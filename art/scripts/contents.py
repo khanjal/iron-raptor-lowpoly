@@ -132,7 +132,7 @@ FOODS = {
         ("Sausages", food_meals.sausages, (0.2, 0.1, 0.035)),
         ("Drumstick", food_meals.drumstick, (0.196, 0.072, 0.072)),
         ("TurkeyRoast", food_meals.turkey_roast, (0.44, 0.418, 0.198)),
-        ("Fish", food_meals.fish, (0.36, 0.096, 0.056)),
+        ("Fish", food_meals.fish, (0.36, 0.140, 0.038)),
         ("Hamburger", food_meals.hamburger, (0.108, 0.108, 0.08)),
         ("HotDog", food_meals.hot_dog, (0.17, 0.04, 0.048)),
         ("PizzaBox", food_meals.pizza_box, (0.36, 0.363, 0.04)),

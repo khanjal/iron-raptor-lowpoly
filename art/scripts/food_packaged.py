@@ -54,7 +54,7 @@ def _can(f, label, r, h, lid=STEEL, band=None, seal=None, n=14):
         f.lathe(band, [(h * 0.36, r * 0.995), (h * 0.62, r * 0.995)], n=n, bottom=False, top=False)
     if seal:
         _round_front(f, seal, 0, h * 0.49, r * 0.34, -r * 0.975)
-    with f.moved(at=(0, -r * 0.18, h - 0.0038)):
+    with f.moved(at=(0, -r * 0.18, h - 0.0051)):
         f.lathe(METAL, [(0, r * 0.30), (0.0022, r * 0.30)], n=8)
         f.box(METAL, (0, r * 0.42, 0.0012), (r * 0.18, r * 0.36, 0.0016))
 
@@ -80,19 +80,17 @@ def soda_can(label):
         f.lathe(STEEL, [(h - 0.004, 0.0255), (h - 0.003, 0.025)], n=14, bottom=False)
         f.lathe(label, [(0.012, r + 0.0004), (h - 0.018, r + 0.0004)], n=14, bottom=False, top=False)
         _swoosh(f, r + 0.001, 0.040, 0.030)
-        f.box(METAL, (0, 0.002, h - 0.0018), (0.008, 0.018, 0.0022))
+        f.box(METAL, (0, 0.002, h - 0.0021), (0.008, 0.018, 0.0022))
     return draw
 
 
 def _swoosh(f, r, z, rise):
     """A wavy stripe all round the can."""
-    start = len(f.faces.get(LABEL_WHITE, []))
     for k in range(14):
         a0, a1 = TAU * k / 14, TAU * (k + 1) / 14
         z0, z1 = z + rise * math.sin(a0 / 2) ** 2, z + rise * math.sin(a1 / 2) ** 2
         f.face(LABEL_WHITE, [(r * math.cos(a0), r * math.sin(a0), z0), (r * math.cos(a1), r * math.sin(a1), z1),
                              (r * math.cos(a1), r * math.sin(a1), z1 + 0.010), (r * math.cos(a0), r * math.sin(a0), z0 + 0.010)])
-    f.printed.update(id(face) for face in f.faces[LABEL_WHITE][start:])
 
 
 def beer_can(f):
@@ -149,7 +147,7 @@ def mustard(f):
 def peanut_butter(f):
     """Reads by: a wide jar of tan spread with a red screw lid and a peanut on the label."""
     f.lathe(CLEAR, [(0, 0.040), (0.008, 0.046), (0.112, 0.046), (0.126, 0.040), (0.132, 0.040)], n=14, top=False)
-    f.lathe(TAN, [(0.0015, 0.038), (0.009, 0.0435), (0.111, 0.0435), (0.120, 0.039)], n=14)
+    f.lathe(TAN, [(0.0005, 0.038), (0.009, 0.0435), (0.111, 0.0435), (0.120, 0.039)], n=14)
     f.lathe(RED, [(0.130, 0.047), (0.152, 0.047), (0.155, 0.042)], n=18, wave=lambda _i, k: 1.0 - 0.03 * (k % 2))
     _label(f, LABEL_WHITE, 0.028, 0.098, 0.0464, n=14)
     for x, z in ((-0.009, 0.056), (0.008, 0.069)):
@@ -159,7 +157,7 @@ def peanut_butter(f):
 def jar_jam(f):
     """Reads by: a jar of dark jam with a gingham cloth over the lid, tied with string."""
     f.lathe(CLEAR, [(0, 0.034), (0.008, 0.040), (0.078, 0.040), (0.090, 0.032), (0.100, 0.032)], n=14, top=False)
-    f.lathe(JAM, [(0.0015, 0.032), (0.009, 0.0375), (0.076, 0.0375), (0.083, 0.033)], n=14)
+    f.lathe(JAM, [(0.0005, 0.032), (0.009, 0.0375), (0.076, 0.0375), (0.083, 0.033)], n=14)
     f.lathe(RED, [(0.092, 0.044), (0.104, 0.038), (0.120, 0.035), (0.125, 0.018)], n=16, wave=lambda i, k: 1.0 + (0.07 if i == 0 and k % 2 else 0))
     f.lathe(TAN, [(0.101, 0.0392), (0.106, 0.0392)], n=16, bottom=False, top=False)
     _front(f, PAPER, 0, 0.046, 0.040, 0.034, -0.0392)
@@ -175,7 +173,7 @@ def jar_pickles(f):
         r = 0.028 if k < 6 else 0.0
         x, y = r * math.cos(a), r * math.sin(a)
         h = 0.118 + 0.022 * (k % 3)
-        f.tube(PICKLE, [(x, y, 0.001), (x * 1.08, y * 1.08, 0.030), (x * 1.05, y * 1.05, h - 0.016), (x * 0.9, y * 0.9, h)],
+        f.tube(PICKLE, [(x, y, 0.0004), (x * 1.08, y * 1.08, 0.030), (x * 1.05, y * 1.05, h - 0.016), (x * 0.9, y * 0.9, h)],
                [0.006, 0.0125, 0.012, 0.005], n=6)
     f.lathe(METAL, [(0.170, 0.043), (0.188, 0.043), (0.191, 0.038)], n=14)
     _front(f, LABEL_WHITE, 0, 0.070, 0.040, 0.044, -0.0505)
@@ -185,7 +183,7 @@ def jar_pickles(f):
 def beer_bottle(f):
     """Reads by: a brown long-necked bottle with a crimped cap and a white label."""
     f.lathe(BROWN_GLASS, [(0, 0.028), (0.008, 0.0325), (0.140, 0.0325), (0.170, 0.019), (0.195, 0.013), (0.240, 0.012), (0.244, 0.0145)], n=12, top=False)
-    f.lathe(BEER, [(0.0015, 0.026), (0.009, 0.0300), (0.139, 0.0300), (0.168, 0.0170), (0.195, 0.0105), (0.222, 0.0095)], n=12)
+    f.lathe(BEER, [(0.0005, 0.026), (0.009, 0.0300), (0.139, 0.0300), (0.168, 0.0170), (0.195, 0.0105), (0.222, 0.0095)], n=12)
     _label(f, LABEL_WHITE, 0.040, 0.112, 0.0330)
     _label(f, LABEL_WHITE, 0.196, 0.214, 0.0133)
     f.lathe(METAL, [(0.242, 0.0175), (0.249, 0.0165), (0.257, 0.013)], n=16, wave=lambda i, k: 1.0 - (0.12 if i == 0 and k % 2 else 0))
@@ -197,7 +195,7 @@ def water_bottle(f):
     profile = [(0, 0.028), (0.008, 0.0355), (0.028, 0.0325), (0.040, 0.0355), (0.140, 0.0355), (0.152, 0.0325), (0.165, 0.0355), (0.190, 0.026),
                (0.208, 0.013), (0.218, 0.013)]
     f.lathe(CLEAR, profile, n=12, top=False)
-    f.lathe(WATER, [(0.0015, 0.026), (0.009, 0.032), (0.028, 0.030), (0.040, 0.032), (0.140, 0.032), (0.165, 0.031), (0.184, 0.024)], n=12)
+    f.lathe(WATER, [(0.0005, 0.026), (0.009, 0.032), (0.028, 0.030), (0.040, 0.032), (0.140, 0.032), (0.165, 0.031), (0.184, 0.024)], n=12)
     _label(f, LABEL_BLUE, 0.070, 0.128, 0.0360)
     f.lathe(LABEL_BLUE, [(0.214, 0.017), (0.232, 0.017)], n=16, wave=lambda _i, k: 1.0 - 0.07 * (k % 2))
 
@@ -205,7 +203,7 @@ def water_bottle(f):
 def wine_bottle(f):
     """Reads by: a tall dark bottle with sloped shoulders, a red capsule and a cream label."""
     f.lathe(BOTTLE, [(0.004, 0.030), (0.000, 0.0415), (0.195, 0.0415), (0.230, 0.030), (0.258, 0.016), (0.330, 0.0142)], n=14, top=False)
-    f.lathe(WINE, [(0.006, 0.027), (0.009, 0.0390), (0.194, 0.0390), (0.228, 0.0275), (0.256, 0.0135), (0.285, 0.0120)], n=14)
+    f.lathe(WINE, [(0.005, 0.027), (0.009, 0.0390), (0.194, 0.0390), (0.228, 0.0275), (0.256, 0.0135), (0.285, 0.0120)], n=14)
     f.lathe(RED, [(0.288, 0.0155), (0.338, 0.0150), (0.340, 0.0175), (0.347, 0.0170)], n=10)
     _label(f, PAPER, 0.055, 0.155, 0.0421, n=14)
     _round_front(f, RED, 0, 0.122, 0.011, -0.0412)
@@ -217,7 +215,7 @@ def whiskey_bottle(f):
     """Reads by: a square-shouldered flask of amber with a black stopper and a big label."""
     f.loft(CLEAR, [_rect(0.040, 0.026, 0, 0.008), _rect(0.0465, 0.031, 0.012, 0.010), _rect(0.0465, 0.031, 0.170, 0.010),
                    _rect(0.022, 0.018, 0.200, 0.006), _rect(0.015, 0.015, 0.212, 0.004), _rect(0.015, 0.015, 0.240, 0.004)], top=False)
-    f.loft(GOLD, [_rect(0.037, 0.023, 0.0015, 0.008), _rect(0.0435, 0.028, 0.013, 0.010), _rect(0.0435, 0.028, 0.168, 0.010),
+    f.loft(GOLD, [_rect(0.037, 0.023, 0.0005, 0.008), _rect(0.0435, 0.028, 0.013, 0.010), _rect(0.0435, 0.028, 0.168, 0.010),
                   _rect(0.019, 0.015, 0.196, 0.006)])
     f.lathe(BLACK, [(0.238, 0.018), (0.246, 0.020), (0.270, 0.019)], n=10)
     _front(f, LABEL_WHITE, 0, 0.092, 0.066, 0.094, -0.031)
@@ -229,7 +227,7 @@ def whiskey_bottle(f):
 def milk_bottle(f):
     """Reads by: an old glass bottle full of white milk with a wide neck and a foil cap."""
     f.lathe(CLEAR, [(0, 0.032), (0.010, 0.040), (0.140, 0.040), (0.172, 0.027), (0.222, 0.0255)], n=14, top=False)
-    f.lathe(LABEL_WHITE, [(0.0012, 0.0312), (0.0108, 0.0392), (0.1398, 0.0392), (0.1715, 0.0262), (0.208, 0.0248)], n=14)
+    f.lathe(LABEL_WHITE, [(0.0004, 0.0312), (0.0108, 0.0392), (0.1398, 0.0392), (0.1715, 0.0262), (0.208, 0.0248)], n=14)
     f.lathe(METAL, [(0.215, 0.028), (0.230, 0.027)], n=14)
     for k in range(3):
         _round_front(f, LABEL_BLUE, -0.010 + 0.010 * k, 0.085 + 0.006 * (k % 2), 0.010, -0.0397 + 0.0006 * (k != 1), n=8)
@@ -248,7 +246,8 @@ def milk_carton(f):
     f.box(LABEL_BLUE, (0, 0, 0.050), (0.0712, 0.0712, 0.064))
     _round_front(f, LABEL_BLUE, 0, 0.128, 0.015, -0.035)
     f.decal(LABEL_BLUE, [(-0.0135, 0.135), (0.0135, 0.135), (0, 0.165)])
-    f.lathe(LABEL_BLUE, [(0, 0.009), (0.008, 0.009)], n=8, at=(0, -0.022, 0.214))
+    with f.moved(at=(0, -0.0205, 0.2093), roll=53):                              # the cap sits flat on the sloping roof
+        f.lathe(LABEL_BLUE, [(-0.001, 0.009), (0.007, 0.009)], n=8)
 
 
 def juice_box(f):
@@ -265,8 +264,8 @@ def juice_box(f):
 
 def _cereal_bits(f, spots, y):
     for x, z in spots:
-        _round_front(f, CRUST, x, z, 0.0085, y + 0.0005 * (x > 0), n=7)
-        _round_front(f, DOUGH, x, z, 0.0030, y - 0.003 + 0.0005 * (x > 0) - 0.0004, n=5)
+        _round_front(f, CRUST, x, z, 0.0085, y, n=7)
+        _round_front(f, DOUGH, x, z, 0.0030, y, n=5)
 
 
 def _box_top_open(f):
@@ -281,7 +280,7 @@ def _box_top_open(f):
 
 def _box_top_closed(f):
     f.box(ORANGE, (0, 0, 0.2665), (0.200, 0.075, 0.009), taper=0.985)
-    f.box(LABEL_BLUE, (0, -0.006, 0.2715), (0.080, 0.030, 0.0012))
+    f.paint(LABEL_BLUE, [(-0.040, -0.021), (0.040, -0.021), (0.040, 0.009), (-0.040, 0.009)], "top")
 
 
 def cereal_box(f):
@@ -289,16 +288,11 @@ def cereal_box(f):
     f.box(ORANGE, (0, 0, 0.131), (0.200, 0.075, 0.262))
     y = -0.0375
     _front(f, YELLOW, 0, 0.120, 0.180, 0.222, y)
-    _front(f, LABEL_BLUE, 0, 0.205, 0.192, 0.040, y - 0.0012)
+    _front(f, LABEL_BLUE, 0, 0.205, 0.192, 0.040, y)
     for x, w in ((-0.052, 0.030), (-0.012, 0.022), (0.022, 0.022), (0.056, 0.020)):
-        _front(f, PAPER, x, 0.205, w, 0.018, y - 0.0024)
-    bowl = [(-0.075, 0.092), (-0.060, 0.058), (-0.034, 0.040), (0.034, 0.040), (0.060, 0.058), (0.075, 0.092)]
-    near = [V((x, y - 0.006, z)) for x, z in bowl]
-    f.face(RED, near)
-    for k in range(len(bowl)):
-        j = (k + 1) % len(bowl)
-        f.face(RED, [near[j], near[k], near[k] + V((0, 0.006, 0)), near[j] + V((0, 0.006, 0))])
-    _cereal_bits(f, ((-0.054, 0.100), (-0.027, 0.107), (0.002, 0.102), (0.030, 0.108), (0.056, 0.099), (-0.012, 0.124), (0.020, 0.126)), y - 0.0012)
+        _front(f, PAPER, x, 0.205, w, 0.018, y)
+    f.decal(RED, [(-0.075, 0.092), (-0.060, 0.058), (-0.034, 0.040), (0.034, 0.040), (0.060, 0.058), (0.075, 0.092)])
+    _cereal_bits(f, ((-0.054, 0.100), (-0.027, 0.107), (0.002, 0.102), (0.030, 0.108), (0.056, 0.099), (-0.012, 0.124), (0.020, 0.126)), y)
     f.option("Top", "Open", _box_top_open, default=True)
     f.option("Top", "Closed", _box_top_closed)
 
@@ -308,12 +302,11 @@ def cracker_box(f):
     f.box(RED, (0, 0, 0.100), (0.160, 0.053, 0.200))
     y = -0.0265
     _front(f, CRUST, 0, 0.158, 0.130, 0.040, y)
-    _front(f, PAPER, 0, 0.158, 0.096, 0.014, y - 0.0012)
-    for k, (x, z) in enumerate(((-0.026, 0.058), (0.022, 0.086))):
-        with f.moved(at=(x, y - 0.0016 - 0.0022 * k, z)):
-            f.box(DOUGH, (0, 0, 0), (0.062, 0.0032, 0.062))
-            for i in range(9):
-                _round_front(f, CRUST, -0.017 + 0.017 * (i % 3), -0.017 + 0.017 * (i // 3), 0.0038, -0.0016, n=6)
+    _front(f, PAPER, 0, 0.158, 0.096, 0.014, y)
+    for x, z in ((-0.031, 0.048), (0.031, 0.104)):
+        _front(f, DOUGH, x, z, 0.054, 0.054, y)
+        for i in range(9):
+            _round_front(f, CRUST, x - 0.015 + 0.015 * (i % 3), z - 0.015 + 0.015 * (i // 3), 0.0038, y, n=6)
 
 
 def pasta_box(f):
@@ -339,10 +332,10 @@ def flour_sack(f):
                           (0.300, 0.100, 0.010)])
     _bag(f, LABEL_WHITE, [(0.296, 0.100, 0.014), (0.324, 0.094, 0.013)])
     _front(f, LABEL_BLUE, 0, 0.130, 0.130, 0.110, -0.0568)
-    f.tube(GOLD, [(0, -0.0625, 0.092), (0, -0.0625, 0.168)], [0.0022, 0.0022], n=4)
+    _front(f, GOLD, 0, 0.130, 0.004, 0.078, -0.0568)                        # the stalk of a wheat ear
     for i in range(4):
         for s in (-1, 1):
-            _round_front(f, GOLD, s * 0.009, 0.120 + 0.014 * i, 0.0075, -0.061, n=6, squash=1.4)
+            _round_front(f, GOLD, s * 0.010, 0.120 + 0.014 * i, 0.0065, -0.0568, n=6, squash=1.4)
 
 
 def sugar_bag(f):
@@ -376,7 +369,7 @@ def candy_bar(f):
         for j in range(2):
             f.box(BROWN, (-0.057 + 0.0225 * i, -0.0095 + 0.019 * j, 0.0182), (0.019, 0.016, 0.0055), taper=0.75)
     f.box(RED, (0.034, 0, 0.012), (0.072, 0.043, 0.024), taper=0.93)
-    f.box(YELLOW, (0.040, 0, 0.0245), (0.044, 0.022, 0.0016))
+    f.paint(YELLOW, [(0.018, -0.011), (0.062, -0.011), (0.062, 0.011), (0.018, 0.011)], "top")
     for i in range(4):
         y = -0.015 + 0.010 * i
         f.two_sided(METAL, [(-0.002, y - 0.005, 0.0228), (-0.013 - 0.004 * (i % 2), y, 0.0262), (-0.002, y + 0.005, 0.0228)])
@@ -399,12 +392,10 @@ def seed_bag(f):
     y = -0.035
     _front(f, GREEN, 0, 0.085, 0.104, 0.096, y)
     for k in range(9):
-        a = TAU * k / 9
-        base = V((0.012 * math.cos(a), y - 0.0055, 0.090 + 0.012 * math.sin(a)))
-        side = V((-math.sin(a), 0, math.cos(a))) * 0.007
-        tip = V((0.034 * math.cos(a), y - 0.0050, 0.090 + 0.034 * math.sin(a)))
-        f.face(YELLOW, [base + side, base - side, tip])
-    _round_front(f, DARK, 0, 0.090, 0.014, y - 0.004, n=9)
+        c, s = math.cos(TAU * k / 9), math.sin(TAU * k / 9)
+        f.decal(YELLOW, [(0.012 * c - 0.007 * s, 0.090 + 0.012 * s + 0.007 * c), (0.012 * c + 0.007 * s, 0.090 + 0.012 * s - 0.007 * c),
+                         (0.034 * c, 0.090 + 0.034 * s)])
+    _round_front(f, DARK, 0, 0.090, 0.014, y, n=9)
 
 
 def hay_flake(f):
@@ -441,9 +432,9 @@ def _carton_lid(f):
         f.box(CARTON, (0, y, 0.052), (2 * HX + 0.009, 0.003, 0.036))
     for x in (-HX - 0.003, HX + 0.003):
         f.box(CARTON, (x, 0, 0.052), (0.003, 2 * HY - 0.006, 0.036))
-    f.box(LABEL_RED, (0, 0, 0.0738), (0.170, 0.060, 0.0016))
+    f.paint(LABEL_RED, [(-0.085, -0.030), (0.085, -0.030), (0.085, 0.030), (-0.085, 0.030)], "top")
     for x in (-0.045, -0.015, 0.015, 0.045):
-        f.lathe(EGG, [(0.0744, 0.011), (0.0750, 0.010)], n=8, at=(x, 0, 0), sx=0.8, sy=1.2, bottom=False)
+        f.lathe(EGG, [(0.0728, 0.011), (0.0736, 0.010)], n=8, at=(x, 0, 0), sx=0.8, sy=1.2, bottom=False)
 
 
 def egg_carton(f):
@@ -460,7 +451,7 @@ def egg_carton(f):
     for k in range(5):
         x = (k - 2) * 0.0487
         f.lathe(CARTON, [(0.008, 0.011), (0.040, 0.004)], n=6, at=(x, 0, 0), bottom=False)
-    f.box(LABEL_RED, (0, -HY - 0.0008, 0.019), (0.200, 0.0016, 0.016))
+    f.decal(LABEL_RED, [(-0.100, 0.011), (0.100, 0.011), (0.100, 0.027), (-0.100, 0.027)])
     f.part("Lid", (0, HY, TOP), "x", -105.0, -105.0, _carton_lid)
 
 

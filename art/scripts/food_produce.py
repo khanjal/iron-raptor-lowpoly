@@ -28,9 +28,17 @@ def _stalk(f, base, height, r, lean=0.006, colour=BARK, n=5):
     f.tube(colour, [(x, y, z), (x + lean * 0.3, y, z + height * 0.6), (x + lean, y, z + height)], [r, r * 0.8, r * 0.9], n=n)
 
 
-def apple_body(f, colour):
+def _blushed(colour, blush, bands, columns, n):
+    """A lathe paint: a ragged patch of `blush` on one cheek."""
+    def pick(band, k):
+        near = min(abs(k - columns), n - abs(k - columns))
+        return blush if band in bands and near <= (2 if band == bands[len(bands) // 2] else 1) else colour
+    return pick
+
+
+def apple_body(f, colour, blush=None):
     profile = [(0.004, 0.014), (0.000, 0.023), (0.012, 0.035), (0.034, 0.042), (0.056, 0.040), (0.071, 0.030), (0.074, 0.016), (0.066, 0.002)]
-    f.lathe(colour, profile, n=15, wave=_ridged(5, 0.05, 3))
+    f.lathe(_blushed(colour, blush, (2, 3, 4), 11, 15) if blush else colour, profile, n=15, wave=_ridged(5, 0.05, 3))
 
 
 BLUSH = {"cloth_red": "berry_red", APPLE_GREEN: "pear_green"}
@@ -38,8 +46,7 @@ BLUSH = {"cloth_red": "berry_red", APPLE_GREEN: "pear_green"}
 
 def _apple(colour, seed):
     def build(f):
-        apple_body(f, colour)
-        f.freckle(BLUSH.get(colour, "golden"), 2, 0.017, seed + 3, rise=(0.0, 0.5))
+        apple_body(f, colour, BLUSH.get(colour, "golden"))
         _stalk(f, (0, 0, 0.064), 0.024, 0.0026)
         f.leaf(GREEN, (0.003, 0, 0.078), (0.036, -0.008, 0.084), 0.018)
 
@@ -53,12 +60,16 @@ apple_green = _apple(APPLE_GREEN, 202)
 apple_yellow = _apple("apple_yellow", 203)
 
 
+def _pores(skin, pore):
+    """A lathe or loft paint: peel with a few faces a shade darker."""
+    return lambda i, k: pore if i in (1, 2, 3, 4) and (i * 5 + k * 3) % 17 == 0 else skin
+
+
 def _orange(f):
-    f.lathe(ORANGE, [(0.001, 0.010), (0.006, 0.024), (0.020, 0.036), (0.038, 0.039), (0.056, 0.035), (0.069, 0.024), (0.074, 0.010),
+    f.lathe(_pores(ORANGE, "basket_orange"), [(0.001, 0.010), (0.006, 0.024), (0.020, 0.036), (0.038, 0.039), (0.056, 0.035), (0.069, 0.024), (0.074, 0.010),
                      (0.072, 0.001)], n=14, wave=lambda i, k: 1 - 0.018 * ((i + k) % 2))
     f.lathe(GREEN, [(0.071, 0.008), (0.076, 0.004)], n=5, bottom=False)
     f.leaf(GREEN, (0.002, 0, 0.074), (0.034, 0.006, 0.079), 0.017)
-    f.freckle("basket_orange", 12, 0.0028, 112)
 
 
 def orange(f):
@@ -92,23 +103,47 @@ def banana(f):
     f.condition(_banana, sag=0.1, mould=2, bruise=4, seed=221)
 
 
+FINGERS = ((0.0, -0.170, 0.066), (0.08, -0.158, 0.048), (0.3, -0.120, 0.022), (0.52, -0.078, 0.016), (0.72, -0.044, 0.026), (0.9, -0.018, 0.048),
+           (1.0, -0.004, 0.062))
+
+
+def _finger(turn, i, crown):
+    a = math.radians(turn)
+    return [V((crown.x + x * math.cos(a), x * math.sin(a) * (1.15 - 0.15 * t), z + 0.005 * (i % 2))) for t, x, z in FINGERS]
+
+
 def _hand(f):
     crown = V((0.092, 0, 0.066))
     for i, turn in enumerate((-33, -16, 1, 18, 35)):
-        a = math.radians(turn)
-        path = []
-        for t, x, z in ((0.0, -0.170, 0.066), (0.08, -0.158, 0.048), (0.3, -0.120, 0.022), (0.52, -0.078, 0.016), (0.72, -0.044, 0.026),
-                        (0.9, -0.018, 0.048), (1.0, -0.004, 0.062)):
-            path.append(V((crown.x + x * math.cos(a), x * math.sin(a) * (1.15 - 0.15 * t), z + 0.005 * (i % 2))))
+        path = _finger(turn, i, crown)
         radii = [0.004, 0.010, 0.0155, 0.0165, 0.015, 0.011, 0.0075]
         f.tube(YELLOW, path, radii, n=5)
         f.tube(BLACK, [path[0] + (path[0] - path[1]) * 0.3, path[0]], [0.002, 0.0044], n=5)
     f.tube(NECK, [(0.074, 0, 0.064), (0.096, 0, 0.074), (0.112, 0, 0.088)], [0.022, 0.016, 0.0105], n=6)
 
 
+SOFT = (BLACK, "dark_brown", "fabric_brown", "dark_brown", BLACK)
+
+
+def _black_hand(f):
+    """The same bunch gone soft: black, slumped flat, each finger shrunken and out of line, the neck dried brown and furred."""
+    crown = V((0.092, 0, 0.040))
+    for i, turn in enumerate((-40, -15, 4, 17, 44)):
+        path = []
+        for k, p in enumerate(_finger(turn, i, crown)):
+            low = 0.012 + max(p.z - 0.016, 0.0) * (0.15 + 0.1 * (i % 3))
+            path.append(V((p.x + 0.012 * (k < 3), p.y * (1.0 + 0.06 * (k % 2)), low if k < 6 else crown.z)))
+        radii = [0.0022, 0.0062, 0.0135, 0.0100, 0.0128, 0.0075, 0.0055]
+        f.tube(lambda band, k, i=i: SOFT[(band * 2 + k + i) % len(SOFT)], path, radii, n=5)
+    f.tube("dirt", [(0.074, 0, 0.040), (0.094, 0, 0.042), (0.108, 0.004, 0.038)], [0.018, 0.012, 0.0070], n=6)
+    f.clumps(WHITE_MOULD[0], 3, 0.0060, 232)
+    f.clumps(WHITE_MOULD[1], 2, 0.0055, 233)
+
+
 def banana_bunch(f):
     """Reads by: a fanned hand of curved yellow fingers joined at a green crown."""
-    f.condition(_hand, sag=0.1, mould=2, bruise=6, seed=231)
+    f.option("Condition", "Fresh", _hand, default=True)
+    f.option("Condition", "Rotten", _black_hand)
 
 
 def _carrot(f):
@@ -168,9 +203,8 @@ def _along_x(f, colour, stations, n, cz, wave=1.0):
 def _lemon(f):
     stations = [(-0.0375, 0.0025), (-0.032, 0.006), (-0.028, 0.015), (-0.018, 0.025), (0.000, 0.029), (0.018, 0.025), (0.028, 0.015),
                 (0.033, 0.0065), (0.0375, 0.004)]
-    _along_x(f, LEMON, stations, 12, 0.029, wave=0.975)
+    _along_x(f, _pores(LEMON, GOLD), stations, 12, 0.029, wave=0.975)
     f.disc(GREEN, (0.0375, 0, 0.029), (1, 0, 0), 0.0042)
-    f.freckle(GOLD, 9, 0.0032, 111)
 
 
 def lemon(f):
@@ -181,10 +215,9 @@ def lemon(f):
 def _pear(f):
     profile = [(0.003, 0.014), (0.000, 0.022), (0.014, 0.034), (0.033, 0.037), (0.052, 0.030), (0.068, 0.019), (0.084, 0.0145), (0.096, 0.011),
                (0.102, 0.003)]
-    f.lathe(PEAR, profile, n=11)
+    f.lathe(_blushed(PEAR, GOLD, (1, 2, 3), 8, 11), profile, n=11)
     _stalk(f, (0, 0, 0.098), 0.024, 0.0024, lean=0.009)
     f.leaf(GREEN, (0.002, 0, 0.108), (0.032, -0.006, 0.112), 0.016)
-    f.freckle(GOLD, 2, 0.016, 113, rise=(0.0, 0.5))
     f.freckle("dead_wood", 7, 0.0022, 114)
 
 
@@ -227,7 +260,7 @@ def _potato(f):
     for x, a in ((-0.026, 100), (0.012, 62), (0.030, 140), (-0.004, 190), (0.002, 120), (-0.032, 30), (0.022, -20)):
         a = math.radians(a)
         r = 0.0262 if abs(x) < 0.03 else 0.0225
-        f.disc(EYE, (x, 1.22 * r * math.cos(a), 0.026 + r * math.sin(a)), (0, math.cos(a), math.sin(a)), 0.0036, n=5, lift=0.0012)
+        f.disc(EYE, (x, 1.22 * r * math.cos(a), 0.026 + r * math.sin(a)), (0, math.cos(a), math.sin(a)), 0.0030, n=5, lift=0.0005)
     f.freckle("fabric_brown", 6, 0.0085, 115)
 
 
@@ -291,6 +324,9 @@ def _husk(f, colour, path):
             f.two_sided(colour, [a[j], b[j], b[j + 1], a[j + 1]])
 
 
+SILK = "hay"
+
+
 def _corn(f):
     _ear(f)
     for side, colour, end in ((-1, BLADE, 0.012), (1, STEM, -0.010)):
@@ -298,8 +334,8 @@ def _corn(f):
                           (end + 0.030, side * 0.050, 0.003, 0.004)))
     _husk(f, STEM, ((-0.090, 0.000, 0.022, 0.014), (-0.066, 0.002, 0.004, 0.026), (-0.030, 0.004, 0.002, 0.021), (0.000, 0.012, 0.001, 0.003)))
     f.tube(STEM, [(-0.118, 0, 0.016), (-0.102, 0, 0.022), (-0.086, 0, 0.027)], [0.0085, 0.0095, 0.019], n=7)
-    for y, z in ((-0.016, 0.040), (-0.004, 0.047), (0.012, 0.043)):
-        f.tube(GOLD, [(-0.087, y * 0.4, 0.040), (-0.096, y, z + 0.006), (-0.112, y * 1.5, z - 0.004)], [0.0016, 0.0012, 0.0004], n=3)
+    for y, z in ((-0.014, 0.036), (-0.003, 0.049), (0.013, 0.040)):          # the silk hangs from the tip
+        f.tube(SILK, [(0.082, y * 0.2, 0.040), (0.096, y, z + 0.003), (0.112, y * 1.6, z - 0.008)], [0.0016, 0.0012, 0.0004], n=3)
 
 
 def _lying_corn(f):
@@ -560,7 +596,7 @@ def _whole_melon(f):
     xs = [-a + 0.0005, -0.165, -0.125, -0.065, 0.0, 0.065, 0.125, 0.165, a - 0.0005]
     rings = [_melon_ring(x, a, b, c, 0, 0.07 if i % 2 else -0.07, n=24) for i, x in enumerate(xs)]
     f.loft(lambda _i, k: LEAF if k % 4 in (0, 1) else GRASS, rings)
-    f.freckle(PITH, 1, 0.042, 352, rise=(-0.15, 0.05))
+    f.paint(PITH, [(0.028 + 0.042 * math.cos(TAU * k / 9), 0.078 + 0.030 * math.sin(TAU * k / 9)) for k in range(9)])   # where it lay
     f.tube(BARK, [(a - 0.006, 0, c), (a + 0.012, 0, c + 0.004), (a + 0.018, -0.010, c + 0.016)], [0.006, 0.0045, 0.0035], n=5)
 
 

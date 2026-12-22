@@ -5,6 +5,7 @@ from random import Random
 from food_kit import BEAN, CHILI, KETCHUP, SAUCE_CHEESE, TAU, TOPPING, V, WHITE_MOULD, Food
 
 FRY = "corn_cob"
+SPOILT_FRY = ("tan", "fabric_brown", "tan", "mould", "fabric_mustard")
 KRAFT = "tan"
 CHINA = "porcelain"
 CLEAR = "clear_glass"
@@ -24,8 +25,9 @@ BOX_PILE = (0.081, 0.056, (34, 26, 17, 9))
 PLATE_PILE = (0.047, 0.041, (16, 13, 9, 5))
 
 
-def _lay(f, rng, at, turn, floor, cap):
-    """One fry, a square stick, laid on whatever is under it but never above `cap`, so a heap settles instead of towering."""
+def _lay(f, rng, at, turn, floor, cap, limp=False):
+    """One fry, a square stick, laid on whatever is under it but never above `cap`, so a heap settles instead of towering.
+    A limp one has shrivelled: thinner, shorter, kinked in the middle and gone grey or brown."""
     x, y = at
     half = rng.uniform(0.020, 0.028)
     dx, dy = half * math.cos(turn), half * math.sin(turn)
@@ -35,10 +37,16 @@ def _lay(f, rng, at, turn, floor, cap):
         ex, ey = x + side * dx, y + side * dy
         under = floor if tree is None else max(_surface(tree, ex * k + x * (1 - k), ey * k + y * (1 - k), floor) for k in (0.2, 0.7, 1.0))
         ends.append(V((ex, ey, min(under, cap) + FRY_R * 0.62 + rng.uniform(0.0, 0.0012))))      # no two tops in one plane
-    f.tube(FRY, ends, [FRY_R, FRY_R], n=4)
+    if not limp:
+        f.tube(FRY, ends, [FRY_R, FRY_R], n=4)
+        return
+    mid = (ends[0] + ends[1]) / 2
+    bend = V((-dy, dx, 0)).normalized() * rng.uniform(-0.007, 0.007)
+    path = [mid + (ends[0] - mid) * 0.86, mid + bend + V((0, 0, -0.0012)), mid + (ends[1] - mid) * rng.uniform(0.66, 0.86)]
+    f.tube(rng.choice(SPOILT_FRY), path, [FRY_R * 0.68, FRY_R * 0.9, FRY_R * 0.5], n=4)
 
 
-def _scatter(f, rng, pile, count, layer, floor):
+def _scatter(f, rng, pile, count, layer, floor, limp=False):
     """`count` fries spread over the pile's floor, shrunk towards the middle for the upper layers, none reaching past its edge."""
     hx, hy, _ = pile
     shrink, cap = 1.0 - 0.17 * layer, floor + 1.45 * FRY_R * layer
@@ -48,21 +56,21 @@ def _scatter(f, rng, pile, count, layer, floor):
         turn = rng.uniform(-0.5, 0.5) + (math.pi / 2 if i % 3 == 2 else 0.0)
         x = max(-1.0, min(1.0, 1.25 * reach * math.cos(a))) * max(hx - 0.026 * abs(math.cos(turn)) - 0.004, 0.0)
         y = max(-1.0, min(1.0, 1.25 * reach * math.sin(a))) * max(hy - 0.026 * abs(math.sin(turn)) - 0.004, 0.0)
-        _lay(f, rng, (x, y), turn, floor, cap)
+        _lay(f, rng, (x, y), turn, floor, cap, limp)
 
 
-def _heap(f, pile, floor):
+def _heap(f, pile, floor, limp=False):
     """A heap of fries standing on `floor`, each layer narrower than the one below."""
     rng = Random(61)
     for layer, count in enumerate(pile[2]):
-        _scatter(f, rng, pile, count, layer, floor)
+        _scatter(f, rng, pile, count, layer, floor, limp)
 
 
-def _top_fries(f, pile, floor):
-    """The last few on top: the choice called Plain, and part of every loaded one. They lie on `f.under`."""
+def _top_fries(f, pile, floor, limp=False):
+    """The last few on top of the heap."""
     rng = Random(67)
     for x, y, turn in ((-0.22, 0.12, 0.5), (0.24, -0.14, 2.2), (0.03, 0.18, -0.3)):
-        _lay(f, rng, (x * pile[0], y * pile[1]), turn, floor, floor + 1.45 * FRY_R * len(pile[2]))
+        _lay(f, rng, (x * pile[0], y * pile[1]), turn, floor, floor + 1.45 * FRY_R * len(pile[2]), limp)
 
 
 def _surface(tree, x, y, floor):
@@ -70,78 +78,98 @@ def _surface(tree, x, y, floor):
     return max(hit.z, floor) if hit is not None else floor
 
 
-def _drape(f, colour, at, size, thick, floor):
-    """One wavy-edged pool lying over whatever is under it, every point of its underside sunk into that."""
-    cx, cy = at
-    rx, ry = size
+def _pool(f, colour, at, size, thick, floor, seed):
+    """A low irregular pool lying on whatever is under it: it follows the tops, dips a little between them and hangs in short thick drips
+    at a few places round its edge."""
+    rng = Random(seed)
     tree = f.tree()
-    spokes, shares = 16, (0.34, 0.68, 1.0)
+    spokes, shares = 18, (0.3, 0.58, 0.82, 1.0)
+    reach = [rng.uniform(0.74, 1.2) for _ in range(spokes)]
+    drips = {k: rng.uniform(0.004, 0.008) for k in range(seed % 3, spokes, 4)}
 
-    def point(k, share):
+    def high_near(x, y):
+        return max(_surface(tree, x + dx, y + dy, floor) for dx, dy in ((0, 0), (0.0035, 0), (-0.0035, 0), (0, 0.0035), (0, -0.0035)))
+
+    def top(x, y):
+        round_it = ((0, 0), (0.008, 0), (-0.008, 0), (0, 0.008), (0, -0.008))
+        return max(sum(high_near(x + dx, y + dy) for dx, dy in round_it) / len(round_it), _surface(tree, x, y, floor))
+
+    peak = top(*at)
+
+    def ring(share, k, rise):
         a = TAU * k / spokes
-        wave = share * (1.0 + share * (0.14 * math.sin(3 * a + 1) + 0.08 * math.sin(5 * a)))
-        return cx + rx * wave * math.cos(a), cy + ry * wave * math.sin(a)
+        out = share * (1.0 + (reach[k] - 1.0) * share)
+        x, y = at[0] + size[0] * out * math.cos(a), at[1] + size[1] * out * math.sin(a)
+        return V((x, y, max(top(x, y), min(peak, top(*at)) - 0.011) + rise))
 
-    def skin(x, y, rise):
-        near = max(_surface(tree, x + dx, y + dy, floor) for dx, dy in ((0, 0), (0.004, 0), (-0.004, 0), (0, 0.004), (0, -0.004)))
-        return V((x, y, near + rise))
-
-    under = [[skin(*point(k, s), -0.003) for k in range(spokes)] for s in shares]
-    over = [[skin(*point(k, s), thick * (1.0 - 0.55 * s * s)) for k in range(spokes)] for s in shares]
-    low, high = skin(cx, cy, -0.003), skin(cx, cy, thick * 1.15)
+    over, under = [], []
+    for i, share in enumerate(shares):
+        edge = i == len(shares) - 1
+        over.append([ring(share, k, (0.0012 - drips.get(k, 0.0) * 0.5) if edge else thick * (1.0 - 0.45 * share * share)) for k in range(spokes)])
+        under.append([ring(share, k, (-0.0030 - drips.get(k, 0.0)) if edge else -0.0028) for k in range(spokes)])
+    z = top(*at)
+    high, low = V((at[0], at[1], z + thick)), V((at[0], at[1], z - 0.0028))
     for k in range(spokes):
         j = (k + 1) % spokes
         f.face(colour, [high, over[0][k], over[0][j]])
         f.face(colour, [low, under[0][j], under[0][k]])
-        for i in range(2):
+        for i in range(len(shares) - 1):
             f.face(colour, [over[i][k], over[i + 1][k], over[i + 1][j], over[i][j]])
             f.face(colour, [under[i][j], under[i + 1][j], under[i + 1][k], under[i][k]])
-        f.face(colour, [over[2][k], under[2][k], under[2][j], over[2][j]])
-    return [over[2][k] for k in range(spokes)], tree
+        f.face(colour, [over[-1][k], under[-1][k], under[-1][j], over[-1][j]])
 
 
-def _drips(f, colour, rim, tree, floor, spokes):
-    """Thick runs from the pool's edge down to what lies below."""
-    for k in spokes:
-        top = rim[k]
-        out = V((top.x, top.y * 1.6, 0)).normalized() * 0.008
-        end = top + out
-        foot = _surface(tree, end.x, end.y, floor)
-        f.tube(colour, [top - out * 0.6, top + out * 0.6, V((end.x, end.y, max(foot - 0.001, (top.z + foot) / 2))), V((end.x, end.y, foot - 0.0012))],
-               [0.0045, 0.0052, 0.0042, 0.0058], n=5)
+def _poking(f, pile, floor, seed):
+    """A few fries whose ends stick up out of the sauce."""
+    rng = Random(seed)
+    tree = f.tree()
+    for u, v, turn in ((-0.42, 0.12, 2.8), (0.34, 0.20, 0.5), (0.16, -0.36, -1.0)):
+        x, y = u * pile[0], v * pile[1]
+        low = V((x, y, _surface(tree, x, y, floor) - 0.004))
+        lean = V((math.cos(turn), math.sin(turn), 0)) * rng.uniform(0.018, 0.023)
+        f.tube(FRY, [low, low + lean + V((0, 0, rng.uniform(0.005, 0.007)))], [FRY_R, FRY_R], n=4)
 
 
 def _sauce(f, colour, pile, floor):
-    rim, tree = _drape(f, colour, (0.0, 0.0), (pile[0] * 0.64, pile[1] * 0.64), 0.0085, floor)
-    _drips(f, colour, rim, tree, floor, (1, 5, 10, 12, 14))
+    _pool(f, colour, (0.0, 0.0), (pile[0] * 0.74, pile[1] * 0.74), 0.0046, floor, 4)
+    _poking(f, pile, floor, 5)
 
 
 def _chili_cheese(f, pile, floor):
     hx, hy, _ = pile
-    _sauce(f, SAUCE_CHEESE, pile, floor)
-    _drape(f, CHILI, (0.002, 0.000), (hx * 0.44, hy * 0.44), 0.0100, floor)
+    _pool(f, SAUCE_CHEESE, (0.0, 0.0), (hx * 0.74, hy * 0.74), 0.0042, floor, 4)
+    _pool(f, CHILI, (0.002, 0.000), (hx * 0.46, hy * 0.46), 0.0062, floor, 9)
     tree = f.tree()
     spots = ((-0.22, -0.18), (0.04, 0.16), (0.26, -0.12), (-0.04, -0.28), (0.18, 0.24), (-0.18, 0.20), (0.30, 0.08), (-0.30, 0.02))
     for i, (u, v) in enumerate(spots):
         x, y = u * hx, v * hy
-        f.ico(BEAN, (x, y, _surface(tree, x, y, floor) + 0.001), 0.0048, scale=(1.5, 1, 0.8), turn=i * 1.4)
+        f.ico(BEAN, (x, y, _surface(tree, x, y, floor) + 0.001), 0.0042, scale=(1.5, 1, 0.8), turn=i * 1.4)
+    _poking(f, pile, floor, 8)
 
 
 def _served(f, pile, floor):
     """The heap as the Fresh and Rotten choices, and what may be poured on it."""
-    f.condition(lambda q: _heap(q, pile, floor), sag=0.0, mould=4, bruise=1, spore=WHITE_MOULD, seed=531)
+    def whole(q, limp):
+        _heap(q, pile, floor, limp)
+        _top_fries(q, pile, floor, limp)
+        if limp:
+            q.clumps(WHITE_MOULD[0], 4, 0.0042, 532, balls=6)
+            q.clumps(WHITE_MOULD[1], 3, 0.0036, 533, balls=5)
 
-    def topped(pour=None):
+    f.option("Condition", "Fresh", lambda q: whole(q, False), default=True)
+    f.option("Condition", "Rotten", lambda q: whole(q, True))
+
+    def topped(pour):
         def build(q):
             under = Food()
-            _heap(under, pile, floor)
+            whole(under, False)
             q.under = under
-            _top_fries(q, pile, floor)
-            if pour:
-                pour(q, pile, floor)
+            pour(q, pile, floor)
         return build
 
-    f.option(TOPPING, "Plain", topped(), default=True)
+    # Plain pours nothing: an option group needs a default node, so its one is a fry buried at the foot of the heap, the same in either condition
+    f.option(TOPPING, "Plain", lambda q: q.tube(FRY, [(-0.012, 0, floor + FRY_R * 0.6), (0.012, 0, floor + FRY_R * 0.6)], [FRY_R * 0.6] * 2, n=4),
+             default=True)
     f.option(TOPPING, "Ketchup", topped(lambda q, p, z: _sauce(q, KETCHUP, p, z)))
     f.option(TOPPING, "Cheese sauce", topped(lambda q, p, z: _sauce(q, SAUCE_CHEESE, p, z)))
     f.option(TOPPING, "Chili cheese", topped(_chili_cheese))

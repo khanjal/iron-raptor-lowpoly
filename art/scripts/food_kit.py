@@ -57,8 +57,7 @@ TRAY = "porcelain"
 DRIED, SPOILT, OLIVE = "fabric_mustard", "rust_dark", "mould"      # what yellows, reds and greens turn
 KETCHUP, SAUCE_CHEESE, CHILI, BEAN = "berry_red", "food_orange", "rust_dark", "meat_red"        # sauces
 TOPPING = "Topping"
-PROUD = 0.0006                                                     # how far a printed label stands off its pack
-SINK = 0.0009                                                      # how far a mark's edge goes into what carries it                                                # the option group of what goes on top
+SINK = 0.0009                                                      # how far a mark's edge goes into what carries it
 GONE_OFF = {CRUST: BROWN, DOUGH: TAN, CREAM: TAN, BROWN: DARK, YELLOW: DRIED, BANANA: BROWN, GOLD: BROWN, ORANGE: RUST, TAN: BROWN,
             RED: SPOILT, BERRY: SPOILT, BARN: SPOILT, PINK: TAN, MEAT: BROWN, RUST: DARK, GREEN: OLIVE, LEAF: "dirt",
             GRASS: OLIVE, "fabric_green": OLIVE, "siding_green": "dirt", STEM: DRIED, BLADE: DRIED, HEART: "straw", CHEESE: DRIED, "cheese_rind": BROWN,
@@ -76,7 +75,6 @@ class Food:
 
     def __init__(self):
         self.plain = set()                                        # ids of the faces of dishes and tools
-        self.printed = set()                                      # ids of the faces of labels: not a shape to cut another label by
         self.faces = {}
         self.matrix = Matrix.Identity(4)
         self.choices = []                                    # (group, choice, default, none, Food)
@@ -225,32 +223,67 @@ class Food:
     def dish(self):
         """What the food is served on or cut with: rot and speckles leave it alone."""
         before = {colour: len(faces) for colour, faces in self.faces.items()}
-        yield
-        for colour, faces in self.faces.items():
-            self.plain.update(id(face) for face in faces[before.get(colour, 0):])
+        try:
+            yield
+        finally:
+            for colour, faces in self.faces.items():
+                self.plain.update(id(face) for face in faces[before.get(colour, 0):])
+
+    def paint(self, colour, outline, view="front"):
+        """A marking that is part of the surface, with no height: the faces seen from the front (or from the top) are cut along the convex
+        `outline` ((x, z) from the front, (x, y) from the top) and what is inside takes `colour`."""
+        look = _VIEWS[view]
+        shift = (self.matrix.translation[look.along], self.matrix.translation[look.across])       # markings are moved, never turned
+        outline = [(u + shift[0], v + shift[1]) for u, v in outline]
+        if _area_signed(outline) < 0:
+            outline = outline[::-1]
+        tree = self.tree()
+        marked = []
+        for key, faces in list(self.faces.items()):
+            kept = []
+            for face in faces:
+                cut = _cut_face(face, outline, look, tree)
+                if cut is None:
+                    kept.append(face)
+                    continue
+                inside, outside = cut
+                marked.append((id(face) in self.plain, inside))
+                kept.extend(outside)
+                if id(face) in self.plain:
+                    self.plain.update(id(part) for part in outside)
+            self.faces[key] = kept
+        for plain, inside in marked:
+            self.faces.setdefault(colour, []).append(inside)
+            if plain:
+                self.plain.add(id(inside))
+
+    def paint_end(self, colour, x, outline):
+        """paint() for a flat cut end facing along X at `x`: a (y, z) outline."""
+        self.paint(colour, outline, "right" if x > 0 else "left")
 
     def decal(self, colour, outline):
-        """A label printed on the front: an (x, z) outline, anticlockwise from the front, pressed onto whatever is already drawn there.
-        It is cut where the pack's facets meet, so it lies on a round or soft pack as closely as on a flat one."""
+        """A label printed on the front: see paint()."""
+        self.paint(colour, outline)
+
+    def clumps(self, colour, count, radius, seed, balls=4):
+        """Fuzzy tufts of mould: little clusters of balls half sunk into what faces up."""
         tree = self.tree()
-        outline = [(x + self.matrix.translation.x, z + self.matrix.translation.z) for x, z in outline]          # decals are moved, never turned
-
-        def depth(x, z):
-            hit = tree.ray_cast(V((x, -1.0, z)), V((0, 1, 0)))[0]
-            return hit.y if hit is not None else tree.find_nearest(V((x, -0.05, z)))[0].y
-
-        facets = _facets(self, outline, depth)
-        start = len(self.faces.get(colour, []))
-        for piece in facets:
-            front = [V((x, depth(x, z) - PROUD, z)) for x, z in piece]
-            self.put(colour, front)
-            for i, (x, z) in enumerate(piece):
-                u, w = piece[(i + 1) % len(piece)]
-                if _on_outline(((x + u) / 2, (z + w) / 2), outline):
-                    j = (i + 1) % len(piece)
-                    self.put(colour, [front[j], front[i], V((x, front[i].y + PROUD + SINK, z)), V((u, front[j].y + PROUD + SINK, w))])
-
-        self.printed.update(id(face) for face in self.faces.get(colour, [])[start:])
+        lo, hi = _bounds(self.points())
+        rng = Random(seed)
+        placed = 0
+        for _ in range(count * 30):
+            if placed == count:
+                return
+            x, y = rng.uniform(lo.x, hi.x), rng.uniform(lo.y, hi.y)
+            hit, normal, _, _ = tree.ray_cast(V((x, y, hi.z + 0.1)), V((0, 0, -1)))
+            if hit is None or normal.z < 0.4:
+                continue
+            placed += 1
+            self.ico(colour, hit, radius, scale=(1, 1, 0.75), turn=rng.uniform(0, TAU))
+            for i in range(balls - 1):
+                a = TAU * i / (balls - 1) + rng.uniform(-0.5, 0.5)
+                near = tree.find_nearest(hit + V((math.cos(a), math.sin(a), 0)) * radius * 1.1)[0]
+                self.ico(colour, near, radius * rng.uniform(0.45, 0.7), turn=a)
 
     def freckle(self, colour, count, radius, seed, rise=(0.2, 1.0)):
         """Patches of another colour lying on what has been drawn so far: skin spots, browning, flour."""
@@ -327,57 +360,70 @@ def _blotch(point, seed, scale):
     return total / 3
 
 
-def _clip(poly, axis, value, keep):
-    """The part of a flat polygon on one side of a line x = value (axis 0) or z = value (axis 1)."""
-    out = []
-    for i, a in enumerate(poly):
-        b = poly[(i + 1) % len(poly)]
-        da, db = (a[axis] - value) * keep, (b[axis] - value) * keep
-        if da >= 0:
-            out.append(a)
-        if da * db < 0:
-            t = da / (da - db)
-            out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
-    return out
+class _View:
+    """Which way a marking is looked at: `across` is the second axis of its outline, `depth` the axis of the line of sight, `toward` its sign."""
+
+    def __init__(self, across, depth, toward, along=0):
+        self.along, self.across, self.depth, self.toward = along, across, depth, toward
+
+    def flat(self, p):
+        return p[self.along], p[self.across]
+
+    def seen(self, point, tree):
+        """Whether nothing drawn lies between the eye and `point`."""
+        origin, direction = V(point), V((0, 0, 0))
+        origin[self.depth] = self.toward
+        direction[self.depth] = -self.toward
+        hit = tree.ray_cast(origin, direction)[0]
+        return hit is not None and abs(hit[self.depth] - point[self.depth]) < 0.0002
 
 
-def _is_flat(outline, depth):
-    """Whether what lies behind an outline is one plane."""
-    mid = (sum(x for x, _ in outline) / len(outline), sum(z for _, z in outline) / len(outline))
-    pts = list(outline) + [((x + mid[0]) / 2, (z + mid[1]) / 2) for x, z in outline] + [mid]
-    samples = [V((x, depth(x, z), z)) for x, z in pts]
-    normal = (samples[1] - samples[0]).cross(samples[2] - samples[0])
-    if normal.length < 1e-9:
-        return False
-    normal.normalize()
-    return all(abs((p - samples[0]).dot(normal)) < 0.0002 for p in samples)
+_VIEWS = {"front": _View(2, 1, -1.0), "top": _View(1, 2, 1.0), "bottom": _View(1, 2, -1.0), "left": _View(2, 0, -1.0, along=1), "right": _View(2, 0, 1.0, along=1)}
 
 
-def _facets(q, outline, depth):
-    """The outline cut along the lines of the vertices behind it."""
-    pieces = [list(outline)]
-    if _is_flat(outline, depth):
-        return pieces
-    for axis, index in ((0, 0), (1, 2)):
-        low, high = min(p[axis] for p in outline), max(p[axis] for p in outline)
-        lines = sorted({round(p[index], 4) for faces in q.faces.values() for face in faces if id(face) not in q.printed for p in face
-                        if p.y < 0 and low + 0.001 < p[index] < high - 0.001})
-        for line in lines:
-            pieces = [half for piece in pieces for half in (_clip(piece, axis, line, -1), _clip(piece, axis, line, 1)) if len(half) > 2]
-    return [piece for piece in pieces if _area(piece) > 1e-7]
+def _area_signed(poly):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1])) / 2
 
 
-def _area(poly):
-    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1]))) / 2
+def _split(points, flats, a, b):
+    """A polygon (its points and their flat coordinates) cut by the line a-b: (the part to its left, the part to its right)."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    side = [dx * (v - a[1]) - dy * (u - a[0]) for u, v in flats]
+    left, right = [], []
+    for i, p in enumerate(points):
+        j = (i + 1) % len(points)
+        if side[i] >= -1e-12:
+            left.append((p, flats[i]))
+        if side[i] <= 1e-12:
+            right.append((p, flats[i]))
+        if side[i] * side[j] < -1e-24:
+            t = side[i] / (side[i] - side[j])
+            q = p.lerp(points[j], t)
+            flat = (flats[i][0] + (flats[j][0] - flats[i][0]) * t, flats[i][1] + (flats[j][1] - flats[i][1]) * t)
+            left.append((q, flat))
+            right.append((q, flat))
+    return left, right
 
 
-def _on_outline(point, outline):
+def _cut_face(face, outline, look, tree):
+    """(the part of `face` inside `outline`, the pieces outside it), or None where the marking does not touch what is seen of it."""
+    normal = (face[1] - face[0]).cross(face[2] - face[0])
+    if len(face) > 3:
+        normal += (face[2] - face[0]).cross(face[3] - face[0])
+    if normal.length < 1e-12 or normal.normalized()[look.depth] * look.toward < 0.2:
+        return None
+    points, flats = list(face), [look.flat(p) for p in face]
+    outside = []
     for a, b in zip(outline, outline[1:] + outline[:1]):
-        dx, dz = b[0] - a[0], b[1] - a[1]
-        length = math.hypot(dx, dz)
-        if length and abs((point[0] - a[0]) * dz - (point[1] - a[1]) * dx) / length < 1e-6:
-            return True
-    return False
+        left, right = _split(points, flats, a, b)
+        if len(right) > 2 and abs(_area_signed([f for _, f in right])) > 1e-8:
+            outside.append([p for p, _ in right])
+        if len(left) < 3:
+            return None
+        points, flats = [p for p, _ in left], [f for _, f in left]
+    if abs(_area_signed(flats)) < 1e-7 or not look.seen(sum(points, V((0, 0, 0))) / len(points), tree):
+        return None
+    return points, outside
 
 
 def _bounds(pts):

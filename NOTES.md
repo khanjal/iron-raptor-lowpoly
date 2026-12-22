@@ -394,3 +394,10 @@ The owner compared three versions and chose the fresh drawing as the base for al
 **Back faces:** checked by casting rays with back-face culling. No solid is wound inside out; what is left is the hairline edge of two-sheet leaves, wrappers and foil, and the backs of labels seen through glass.
 **Held together:** `tests/test_food_glb.py` checks every food GLB in every choice: no piece more than 0.75 mm from everything (unless resting on the floor or held by glass), nothing under the floor, no closed shell inside out. Labels are wrapped on the pack's facets (`Food.decal`); rot patches stay on one piece of food and never on a dish.
 **Known weak:** corn is the plainest of the produce; the pizza box thumbnail was rendered without its hidden open lid (the viewer frames hidden choices too), and a full thumbnail run would undo that; `audit.py` still reports coplanar faces on some cans, the cookie jar, juice box and milk bottle.
+
+## Food: after the first review of the redraw (2026-12-21)
+- **Markings are part of the surface.** Labels, printed pictures, sear marks, marbling and the pizza-box print are cut into the faces under them (`Food.paint`, seen from the front, top, bottom or an end), so they have no height and cannot flicker.
+- **Rotten shapes of their own** for the four fries, the banana bunch and the bread slices; the other foods still go off by slump, colour and mould patches.
+- **Fries "Plain"** draws one fry buried at the foot of the heap (an option group needs a default node); the last three fries on top are now part of each condition.
+- Glass jars with a label painted on the glass show no label from inside. The mould patches on the other rotten foods are still rounded blobs, and the lettuce and cabbage are still over the 800-triangle budget.
+
