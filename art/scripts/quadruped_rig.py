@@ -61,8 +61,9 @@ def parent_of(name, hierarchy=None):
 def stride_share(name):
     """The share of the stride its legs could reach that a species takes in the walk and the trot: less where a hind paw would land through a front one."""
     apart = ("DogBulldog", "DogDachshund")                       # their paws stay apart at the full stride
-    if name == "Bear" or name.startswith("Deer"):                   # long legs under a short body
-        return 0.45 if name == "DeerFawn" else 0.55 if name.startswith("Deer") else 0.65
+    under_long_legs = {"DeerFawn": 0.45, "DeerDoe": 0.55, "DeerBuck": 0.55, "Bear": 0.65}       # long legs under a short body
+    if name in under_long_legs:
+        return under_long_legs[name]
     return 0.8 if name == "Sheep" or (name.startswith("Dog") and name not in apart) else 1.0
 
 

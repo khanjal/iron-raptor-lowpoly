@@ -10,6 +10,7 @@ side of the head); the parts audit (audit_animals.py) lists what each species mu
 import math
 
 import pet_shapes as ps
+import leg_weld
 import species_critters
 import species_farm as farm
 import species_farm_dog
@@ -101,15 +102,6 @@ def _antlers(ctx, _p, _tree):
 
 
 # ===== White-tailed deer, drawn in centimetres on pet_shapes' planes (0.92 m at the withers): an upright neck, a fine long face, huge ears =====
-_PULL = {"front": (0.1, 0.15, 0.35, 0.45, 0.45, 0.4, 0.3, 0.1), "hind": (0.2, 0.45, 0.5, 0.5, 0.5, 0.55, 0.4, 0.15)}
-
-
-def _weld(front, hind, swell=1.0):
-    """The legs grown out of the trunk (leg_weld.py). front, hind: (the trunk section the opening starts at, the rings under it, the profile ring used after them)."""
-    return {kind: {"at": at, "start": start, "rings": rings, "pull": _PULL[kind], "blend": (0.85, 1.0), "swell": swell}
-            for kind, (at, rings, start) in (("front", front), ("hind", hind))}
-
-
 _NECK = 5                                                             # the hide's first sections are the neck; the two after them the chest
 
 
@@ -140,7 +132,7 @@ def _adult(name, neck=1.0, chest=1.0, more=()):
         "ears": [((4.8, -49.5, 119.5), (1.7, 1.2, -1.6), (-0.6, 0.8, 0)), ((8.1, -48.1, 124), (2.5, 1.9, -2.3), (-0.48, 0.64, 0)), ((11.4, -46.7, 128.5), (2.7, 2, -2.5), (-0.36, 0.48, 0)),
                  ((14.4, -45.5, 132.7), (1.9, 1.4, -1.8), (-0.24, 0.33, 0)), ((17, -44.4, 136.2), (0.3, 0.2, -0.2), (-0.15, 0.2, 0))],
         "ear_inner": ("P", 0.62),
-        "weld": _weld((4, [(46, 0, 4.2, 5.8, 1.0, 4, -1), (40, 0.6, 3.2, 3.9, 0, 1, 0)], 5), (8, [(52, -7, 4.6, 8, 1.5, 5, 6), (43, 3, 2.8, 4.4, 0, 1, 3)], 6)),
+        "weld": leg_weld.spec((4, [(46, 0, 4.2, 5.8, 1.0, 4, -1), (40, 0.6, 3.2, 3.9, 0, 1, 0)], 5), (8, [(52, -7, 4.6, 8, 1.5, 5, 6), (43, 3, 2.8, 4.4, 0, 1, 3)], 6)),
         "tail": [(46, 88, 2.6), (51.5, 86, 4.2), (54.5, 78, 4.8), (55.5, 70, 3.8), (55, 63, 1.2)],
         "eyes": farm._side_eyes(8, -56.5, 115.5, 2.3, rim=0.22, rim_c="C", out=60, iris="E", clear=True),
         "feet": "cloven", "mouth": "own", "gait_leg": 55.0,
@@ -175,11 +167,11 @@ def _fawn():
         "ears": [((2.8, -28.5, 78), (1.35, 1.0, -1.35), (-0.45, 0.6, 0)), ((5.1, -27.4, 82), (2.2, 1.6, -2.1), (-0.36, 0.48, 0)), ((7.4, -26.2, 86), (2.45, 1.75, -2.2), (-0.27, 0.36, 0)),
                  ((9.5, -25.2, 89.5), (1.7, 1.25, -1.6), (-0.18, 0.25, 0)), ((11.2, -24.4, 92.5), (0.25, 0.2, -0.2), (-0.1, 0.15, 0))],
         "ear_inner": ("P", 0.62),
-        "weld": _weld((4, [(31, 0, 2.3, 3.0, 0.5, 3, -1), (26, 0.4, 1.7, 2.0, 0, 1, 0)], 5), (8, [(36, -4, 2.7, 4.4, 0.8, 3, 4), (29, 1, 1.8, 2.8, 0, 0.5, 2)], 6), swell=0.5),
+        "weld": leg_weld.spec((4, [(31, 0, 2.3, 3.0, 0.5, 3, -1), (26, 0.4, 1.7, 2.0, 0, 1, 0)], 5), (8, [(36, -4, 2.7, 4.4, 0.8, 3, 4), (29, 1, 1.8, 2.8, 0, 0.5, 2)], 6), swell=0.5),
         "tail": [(21.3, 54, 1.7), (24.3, 52, 2.4), (26, 47, 2.6), (26.4, 43, 1.9), (26, 40, 0.6)],
-        "eyes": farm._side_eyes(5.5, -32, 73.5, 2.5, rim=0.42, rim_c="C", out=56, dome=0.9, iris="E", clear=True),
+        "eyes": farm._side_eyes(5.5, -32, 73.5, 2.5, rim=0.3, rim_c="D", out=56, dome=0.9, iris="E", clear=True),
         "feet": "cloven", "mouth": "own", "gait_leg": 37.0,
-        "more": [_nostrils(0.6, -40.7, 66.5, 0.42), _chin(1.4, 64.4, 1.3, -39, -34, 1.0, "C")],
+        "more": [_nostrils(0.6, -40.5, 66.5, 0.42), _chin(1.4, 64.4, 1.3, -39, -34, 1.0, "C")],
         "spots": (rows, 1.7, "W", 47),          # flat white spots, cut into the skin
         **farm._legs(4.4, -15, [(46, 2, 1.45, 3.5, -2), (41, 0.5, 2.2, 4.8, 1.7), (36, -0.5, 2.7, 4.3, 1.3), (32, 0, 2.5, 3.2, 0.4), (27, 0.4, 1.75, 2.1), (19.5, 0.2, 1.4, 1.7), (12, 0, 1.05, 1.22), (6, -0.1, 1.35, 1.55), (3, -0.7, 1.25, 1.48), (0, -1.2, 1.65, 2.1)],
                      4.1, 15.7, [(54, 0, 1.45, 3.9, -1), (49, -1, 2.7, 6.4, 2.0), (43, -3.5, 3.0, 6.4, 1.3), (37, -5, 2.8, 4.6, 0.4), (31, -1, 2.0, 3.2), (25, 4, 1.4, 2.1), (17.5, 2.6, 1.05, 1.28), (6.5, 0.3, 1.35, 1.55), (3, -0.4, 1.25, 1.48), (0, -1, 1.65, 2.0)], roots=(1, 1)),
@@ -229,11 +221,11 @@ def _bear():
                  ((57, 80), (55, 45), 19, 0.42, 0.68, 0.30), ((63, 66), (60, 52), 8, 0.50, 0.66, 0.34)],
         "muscles": ((14, 45, 8, 12, -1.5),),
         "neck": [(-36, 65, 18, 22, 20), (-50, 70, 13, 16, 15), (-58, 72, 10, 13, 10)],
-        "head": farm._skull([(-50, 85.5, 57, 13.2), (-57.5, 89, 55, 15.6), (-65.5, 86, 54, 14.8), (-71, 75, 51.5, 8.8), (-76.5, 71.5, 51.5, 7.5), (-84, 68.5, 52, 6.8), (-88.5, 65.5, 54.5, 5.0)]),
-        "ears": [((10.4, -56.5, 85), (4.0, 2.4, -1.4), (-1.4, 2.4, 0)), ((12.0, -56, 91), (4.5, 2.7, -1.8), (-1.4, 2.3, 0)), ((13.2, -55.8, 95.5), (3.6, 2.2, -1.4), (-1.2, 2.0, 0)),
-                 ((13.8, -55.6, 98.5), (1.4, 0.8, -0.5), (-0.6, 1.0, 0))],
+        "head": farm._skull([(-50, 85.5, 57, 13.2), (-57.5, 89, 55, 15.6), (-65.5, 84, 54, 14.8), (-71, 79.5, 51.5, 9.2), (-76.5, 75, 51.5, 7.6), (-84, 69.5, 52, 6.8), (-88.5, 66, 54.5, 5.0)]),
+        "ears": [((10.4, -56.5, 84.5), (4.0, 2.4, -1.4), (-1.4, 2.4, 0)), ((11.6, -56, 89.5), (4.6, 2.8, -1.8), (-1.4, 2.3, 0)), ((12.4, -55.8, 93), (3.9, 2.4, -1.5), (-1.2, 2.0, 0)),
+                 ((12.9, -55.6, 95), (2.0, 1.2, -0.8), (-0.6, 1.0, 0))],
         "ear_inner": ("D", 0.58),
-        "weld": _weld((3, [(30, -0.5, 8.4, 9.8, 0, 2, -1)], 5), (6, [(32, -2, 8.8, 10.8, 0.4, 3, 3)], 5)),
+        "weld": leg_weld.spec((3, [(30, -0.5, 8.4, 9.8, 0, 2, -1)], 5), (6, [(32, -2, 8.8, 10.8, 0.4, 3, 3)], 5)),
         "tail": [(60, 68, 4.0), (65, 64, 3.6), (67.5, 58, 1.6)],
         "eyes": farm._side_eyes(9.5, -68, 78.5, 2.9, out=34, glint=0.34, iris="E", rim=0.45, rim_c="R", pupil=(0.62, 0.62), clear=True),
         "nose": (4.2, 4.2, 2.4, "K"), "feet": "paw", "mouth": "own", "gait_leg": 50.0,
@@ -241,11 +233,11 @@ def _bear():
         **farm._legs(15, -30, [(70, 2, 4, 10, -5), (60, 0, 8.6, 15, 1.2), (50, -1, 10, 13.5, 1), (40, 0, 9.4, 11.5), (31, 0, 8.2, 9.6), (22, -0.5, 7.4, 8.4), (14, -1, 7.1, 8.3), (8, -1.5, 7.5, 9), (4, -4, 8.2, 11), (0, -4, 8.0, 11.5)],
                      15.5, 40, [(78, 2, 4, 12, -5), (68, 0, 10, 19, 1.6), (56, -4, 11.6, 18.5, 0.8), (44, -6, 10.4, 14), (32, -2, 8.6, 10.6), (22, 3, 7.3, 8.6), (14, 3, 7.3, 8.8), (8, 0, 7.6, 9.5), (4, -4, 8.2, 12), (0, -4, 8.2, 12.5)], roots=(1, 1)),
     }
-    head = ["TAASS", "TTASS", "TAACC", "C", "C", "C"]                                  # the muzzle pale from the stop, a paler brow spot above it
-    # the black in three close swatches, by plane: lit along the top, darkest underneath, so it does not read flat
-    coat = {"hide": ["TAAAS"] * 10, "body": ["A"] * 6, "neck": ["A"] * 2, "head": head, "head_caps": "AC", "front": ["A"] * 5 + ["S"] * 2, "hind": ["A"] * 5 + ["S"] * 2,
+    head = ["AAAAA", "AAAAA", "AAACC", "C", "C", "C"]                                  # the muzzle pale from the stop, a paler brow spot above it
+    # one swatch for the whole coat, so that a recolour takes all of it: the planes are told apart by the light
+    coat = {"hide": ["A"] * 10, "body": ["A"] * 6, "neck": ["A"] * 2, "head": head, "head_caps": "AC", "front": ["A"] * 7, "hind": ["A"] * 7,
             "tail": ["A"] * 2, "ears": ["A"] * 3}
-    bear = ps.pet("Bear", {"A": "black", "T": "rubber", "S": "shadow", "C": "tan", "D": DARK, "K": "shadow", "E": DARK, "N": "horn_cream", "R": "brown_coat", "H": "enamel_white"}, d, coat)
+    bear = ps.pet("Bear", {"A": "black", "C": "tan", "D": DARK, "K": "shadow", "E": DARK, "N": "horn_cream", "R": "brown_coat", "H": "enamel_white"}, d, coat)
     return dict(bear, flat_paw=True)                                   # it walks on the whole foot
 
 

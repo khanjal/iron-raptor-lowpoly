@@ -5,12 +5,12 @@ from tests.eyerim import narrowest, rims
 
 SHARE = 0.6                     # of the rim's usual width: the narrowest it may be anywhere
 # name: (the iris' colour, whether to look above the middle: a goat's eyelid covers it there)
-EYES = {"CatTabby": ("corn_green", True), "CatTuxedo": ("paint_yellow", True), "CatCalico": ("corn_green", True), "CatSiamese": ("tile_blue", True),
+EYES = {"Opossum": ("dark_brown", True), "Skunk": ("dark_brown", True), "CatTabby": ("corn_green", True), "CatTuxedo": ("paint_yellow", True), "CatCalico": ("corn_green", True), "CatSiamese": ("tile_blue", True),
         "CatKitten": ("tile_blue", True), "DogHusky": ("tile_blue", True), "Fox": ("paint_yellow", True), "Sheep": ("paint_yellow", True), "Goat": ("paint_yellow", False)}
 
 
 # the deer's, the bear's and the raccoon's: a paler ring round a dark eye. name: (the iris' colour, the rim's)
-PALE = {"DeerDoe": ("black", "cream"), "DeerBuck": ("black", "cream"), "DeerFawn": ("black", "cream"), "Bear": ("dark_brown", "brown_coat"),
+PALE = {"DeerDoe": ("black", "cream"), "DeerBuck": ("black", "cream"), "DeerFawn": ("black", "brown_coat"), "Bear": ("dark_brown", "brown_coat"),
         "Raccoon": ("dark_brown", "paint_white")}
 
 
