@@ -3474,11 +3474,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2136,
+   "triangles": 2146,
    "size": [
     0.164,
-    0.426,
-    0.7
+    0.427,
+    0.691
    ],
    "glb": "models/GN_CatCalico_faceted_01.glb",
    "thumb": "thumbs/GN_CatCalico_faceted_01.png",
@@ -3564,11 +3564,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2686,
+   "triangles": 2650,
    "size": [
     0.105,
     0.228,
-    0.275
+    0.26
    ],
    "glb": "models/GN_CatKitten_faceted_01.glb",
    "thumb": "thumbs/GN_CatKitten_faceted_01.png",
@@ -3631,8 +3631,12 @@
      "swap": {
       "33": "#1F1A17",
       "35": "#1B1B1E",
-      "6": "#5A5F66"
-     }
+      "6": "#5A5F66",
+      "150": "#EFB3AC"
+     },
+     "also": [
+      150
+     ]
     }
    ]
   },
@@ -3657,11 +3661,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2144,
+   "triangles": 2194,
    "size": [
-    0.156,
+    0.16,
     0.471,
-    0.573
+    0.563
    ],
    "glb": "models/GN_CatSiamese_faceted_01.glb",
    "thumb": "thumbs/GN_CatSiamese_faceted_01.png",
@@ -3747,11 +3751,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2644,
+   "triangles": 2602,
    "size": [
     0.164,
     0.428,
-    0.554
+    0.545
    ],
    "glb": "models/GN_CatTabby_faceted_01.glb",
    "thumb": "thumbs/GN_CatTabby_faceted_01.png",
@@ -3810,8 +3814,12 @@
      "swap": {
       "32": "#1B1B1E",
       "4": "#1B1B1E",
-      "6": "#1B1B1E"
-     }
+      "6": "#1B1B1E",
+      "150": "#EFB3AC"
+     },
+     "also": [
+      150
+     ]
     },
     {
      "name": "Gray",
@@ -3845,11 +3853,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2136,
+   "triangles": 2106,
    "size": [
     0.164,
-    0.426,
-    0.567
+    0.427,
+    0.558
    ],
    "glb": "models/GN_CatTuxedo_faceted_01.glb",
    "thumb": "thumbs/GN_CatTuxedo_faceted_01.png",
