@@ -31,6 +31,9 @@ PIVOT_X = 1.232
 PIVOT_Y = -3.0335
 DOOR_Z = (0.165, 2.44)
 FRONT = -3.029
+BLADE_Y = (-3.041, -3.031)
+LIP_Y = (-3.0235, -3.0165)
+DOORS = (("DoorLeft", -1, ("DoorRight",)), ("DoorRight", 1, ()))          # role, side, the doors that lie over it
 _HOLE_ANGLES = (-35, 35, 55, 125, 145, 215, 235, 305)
 
 
@@ -192,8 +195,14 @@ def _leaf(p, s, bent=0.0):
         _box(p, BARS, _span(x, x + away * 0.3), (-3.044, -3.032), (grip - 0.018, grip + 0.018))
         _box(p, BARS, _span(x + away * 0.24, x + away * 0.29), (-3.036, -3.003), (grip - 0.035, grip + 0.035))
     for z in (0.45, 1.0, 1.75, 2.22):
-        _box(p, BODY, _span(s * 0.99, s * (PIVOT_X - 0.002)), (-3.036, -3.015), (z + 0.012, z + 0.05))
+        # the blade: deep on the door, and only its front half over the post, so that it swings clear of the post's face
+        _box(p, BODY, _span(s * 0.99, s * 1.166), (BLADE_Y[0], -3.015), (z + 0.012, z + 0.05))
+        _box(p, BODY, _span(s * 1.16, s * (PIVOT_X - 0.002)), BLADE_Y, (z + 0.012, z + 0.05))
         lathe(p, BODY, [(z + 0.002, 0.0115), (z + 0.062, 0.0115)], centre=(s * PIVOT_X, PIVOT_Y), n=8)
+    if s > 0:
+        # the lip that covers the slit between the doors: fixed to this one, a hair in front of the other, so this one opens first
+        _box(p, BODY, (0.017, 0.045), LIP_Y, (z0 + 0.02, z1 - 0.02))
+        _box(p, BODY, (-0.03, 0.02), (LIP_Y[0], -3.0186), (z0 + 0.02, z1 - 0.02))
 
 
 def _fittings(p, s):
@@ -213,9 +222,9 @@ def shipping_container():
     _frame_members(p)
     _sheets(p)
     _floor(p)
-    for role, s in (("DoorLeft", -1), ("DoorRight", 1)):
+    for role, s, over in DOORS:
         _fittings(p, s)
-        with p.part(role, pivot=(s * PIVOT_X, PIVOT_Y, 0), kind="hinge", axis="z", limit=s * 260):
+        with p.part(role, pivot=(s * PIVOT_X, PIVOT_Y, 0), kind="hinge", axis="z", limit=s * 260, under=over):
             _leaf(p, s)
     return p
 
@@ -337,9 +346,9 @@ def rusty_container():
     _back(p)
     _sagging_roof(p)
     _floor(p)
-    for role, s, ajar, bent in (("DoorLeft", -1, 0, 0.0), ("DoorRight", 1, 25, 0.035)):
+    for (role, s, over), ajar, bent in zip(DOORS, (0, 25), (0.0, 0.035)):
         _fittings(p, s)
-        with p.part(role, pivot=(s * PIVOT_X, PIVOT_Y, 0), kind="hinge", axis="z", limit=s * 260, rest=s * ajar):
+        with p.part(role, pivot=(s * PIVOT_X, PIVOT_Y, 0), kind="hinge", axis="z", limit=s * 260, rest=s * ajar, under=over):
             _leaf(p, s, bent)
     _fade(p)
     return p

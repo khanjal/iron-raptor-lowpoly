@@ -12,7 +12,10 @@
     0.0
    ],
    "limit": -260,
-   "rest": 0
+   "rest": 0,
+   "under": [
+    "DoorRight"
+   ]
   },
   "DoorRight": {
    "kind": "hinge",
