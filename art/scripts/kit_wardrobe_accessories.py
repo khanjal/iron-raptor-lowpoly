@@ -5,7 +5,7 @@ from mathutils import Vector
 from fresh_people import HEAD
 from kit_body import HAND
 from kit_hands import hand
-from kit_pieces import LAYERS, OUTER_EASE, SHIRT_EASE, SIDES, TOP_EASE, UNDER_EASE, Piece, piece
+from kit_pieces import LAYERS, OUTER_EASE, SHIRT_EASE, SIDES, TOP_EASE, UNDER_EASE, Piece, laid, piece
 from kit_wardrobe_bottoms import skirt_rows, skirt_wall, skirt_weights
 
 
@@ -86,9 +86,7 @@ def tie(colour="metal_dark"):
 def badge(colour="gold"):
     """A shield on the left of the chest."""
     def draw(f, _head):
-        y = f.torso_at(1.37)[1] - (OUTER_EASE if f.has("outer") else SHIRT_EASE) - .022
-        shield = ((.060, 1.395), (.100, 1.395), (.098, 1.355), (.080, 1.335), (.062, 1.355))
-        f.s.plate([(x, y, z) for x, z in shield], (0, .016, 0), colour, "spine_03")
+        laid(f, ((.060, 1.395), (.100, 1.395), (.098, 1.355), (.080, 1.335), (.062, 1.355)), .006, colour, "spine_03")
 
     return Piece(draw, (), ("badge",), LAYERS["worn"])
 
@@ -109,7 +107,7 @@ def apron(colour="paint_white"):
                                                                                                              range(len(rows) - 2, 0, -1)]
         for (i, k), (j, m) in zip(round_edge, round_edge[1:] + round_edge[:1]):
             f.s.face((front[i][k], front[j][m], back[j][m], back[i][k]), colour)
-        string = [f.torso_skin(z, TOP_EASE) for z in (1.070, 1.095)]
+        string = [f.torso_skin(z, TOP_EASE + .004) for z in (1.078, 1.102)]       # clear of a skirt that flares from its waist
         f.s.loft(string, colour, f.torso_weights, caps=(False, False))
 
     return Piece(draw, (), ("apron",), LAYERS["top"])

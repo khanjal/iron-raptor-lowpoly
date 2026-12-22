@@ -22,6 +22,7 @@ LAYERS = {"skin": 0, "under": 1, "tucked": 2, "bottom": 3, "top": 4, "outer": 5,
 UNDER_EASE, SHIRT_EASE, TROUSER_EASE, TOP_EASE, OUTER_EASE = .004, .010, .022, .029, .040
 HAT_ROOM = .012              # hair under a hat is no thicker than this, and a hat is built to clear it
 NO_HAT = 9.0
+NECK_ROOT = 1.52               # a body that reaches this high has a collar to close
 WARDROBE = {}                # name -> (group, function)
 
 
@@ -71,6 +72,19 @@ def steps(samples, lo, hi):
     return [lo, *[v for v in samples if lo + .012 < v < hi - .012], hi]
 
 
+def laid(figure, outline, proud, colour, weights, hit=None):
+    """A small flat thing fixed to what is under it (a badge, a button, a buckle): the outline [(x, z)] and its middle follow that surface, tilted with
+    it, proud by a little and the edge sunk in. hit: the ray finder over that surface, by default everything drawn so far."""
+    hit = hit or figure.s.surface()
+    mid = (sum(x for x, _z in outline) / len(outline), sum(z for _x, z in outline) / len(outline))
+    deep = hit(*mid)
+    front = [Vector((x, hit(x, z, deep) - proud, z)) for x, z in (*outline, mid)]
+    n = len(outline)
+    sunk = [front[k] + Vector((0, proud + .006, 0)) for k in range(n)]
+    faces = [(k, (k + 1) % n, n) for k in range(n)] + [(k, n + 1 + k, n + 1 + (k + 1) % n, (k + 1) % n) for k in range(n)]
+    figure.s.solid(front + sunk, faces, colour, weights)
+
+
 def lip(figure, ring, centre, inset, shift, colour, weights):
     """Turn an open edge inwards: from the ring to a smaller one, a little back into the tube."""
     c, move = Vector(centre), Vector(shift)
@@ -82,7 +96,25 @@ def lip(figure, ring, centre, inset, shift, colour, weights):
 
 def torso_tube(figure, zs, ease, colour, opening=None):
     """A garment's body from the one surface of torso and arms; returns it, for its sleeves or armholes (kit_body.Figure.upper)."""
-    return figure.upper(zs, ease, colour, opening)
+    body = figure.upper(zs, ease, colour, opening)
+    heights, rows, _group = body
+    if opening is None and heights[-1] >= NECK_ROOT:
+        neck_closed(figure, rows[-1], colour(heights[-1]) if callable(colour) else colour)
+    return body
+
+
+def neck_closed(figure, ring, colour):
+    """The top of a garment's body turned in to the neck, so that nothing shows between collar and neck."""
+    r = figure.neck_radius() * .9
+    mid = figure.lean(NECK_ROOT) + .002
+    inner = []
+    for i in ring:
+        p = figure.s.verts[i]
+        way = Vector((p.x, p.y - mid, 0.0)).normalized()
+        inner.append(figure.s.vert((way.x * r, mid + way.y * r, NECK_ROOT - .012), "spine_03"))
+    start = len(figure.s.faces)
+    figure.s.bridge(ring, inner, colour)
+    figure.s.aim(start, (0, 0, 1))
 
 
 def armholes(figure, body, ease, colour):

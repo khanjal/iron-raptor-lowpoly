@@ -34,6 +34,7 @@ for _m in (common, humanoid_rig, quadruped_rig):
 
 FPS = 24
 LOOP_FRAMES = 96                                   # a 4 second loop
+SLIDES = ("pelvis", "Eye_L", "Eye_R")              # the bones whose place is keyed, not only their turn
 
 
 def turn(rig, name, x=0.0, y=0.0, z=0.0, shift=(0.0, 0.0, 0.0)):
@@ -184,7 +185,46 @@ def running(rig, t):
     gait(rig, t, thigh_swing=50, knee_bend=100, arm_swing=50, elbow=-85, lean=10, yaw=7)
 
 
-CLIPS = {"Idle": (standing, 96), "Sit": (seated, 96), "Walk": (walking, 24), "Run": (running, 16),
+def glance(t, keys):
+    """The (yaw, pitch) at t from keys [(time, yaw, pitch)], easing from each to the next."""
+    for (t0, y0, p0), (t1, y1, p1) in zip(keys, keys[1:]):
+        if t <= t1:
+            f = max(0.0, min(1.0, (t - t0) / (t1 - t0)))
+            f = f * f * (3 - 2 * f)
+            return y0 + (y1 - y0) * f, p0 + (p1 - p0) * f
+    return keys[-1][1:]
+
+
+# where the eyes and then the head go: left, right, up, back to the front. +yaw is to the character's left, +pitch is up
+EYES_LOOK = ((0, 0, 0), (.04, 0, 0), (.09, 25, 0), (.22, 0, 0), (.30, 0, 0), (.35, -25, 0), (.48, 0, 0), (.62, 0, 0), (.67, 0, 15), (.78, 0, 0), (1, 0, 0))
+HEAD_LOOK = ((0, 0, 0), (.09, 0, 0), (.22, 55, 0), (.30, 55, 0), (.35, 55, 0), (.48, -55, 0), (.62, -55, 0), (.67, 0, 0), (.78, 0, 28), (.86, 0, 28), (.96, 0, 0),
+             (1, 0, 0))
+
+
+def look_to(rig, head, eyes):
+    """Turn the head (yaw, pitch in degrees; the turn shared with the neck) and slide the eyes (the same, for where they look within the head: 25 to
+    a side and 15 up or down stay inside the lids). The body is not moved."""
+    for name, share in (("neck_01", .4), ("Head", .6)):
+        turn(rig, name, x=-head[1] * share, z=head[0] * share)
+    for name in ("Eye_L", "Eye_R"):
+        if name in rig.pose.bones:
+            bone = rig.pose.bones[name]
+            out = (bone.bone.tail_local - bone.bone.head_local).normalized()      # square to the face; the eye slides across it
+            across = Vector((-out.y, out.x, 0.0)).normalized()
+            along = (rig.pose.bones["Head"].matrix @ rig.data.bones["Head"].matrix_local.inverted()).to_3x3()
+            slide = across * math.sin(math.radians(eyes[0])) + out.cross(across) * math.sin(math.radians(eyes[1]))
+            turn(rig, name, shift=along @ slide * bone.bone.length)
+
+
+def looking(rig, t):
+    """Standing quite still and looking about: the eyes lead, the head follows."""
+    for side, sgn in (("l", 1), ("r", -1)):
+        arm(rig, side, sgn, down=78, bend=8)
+    look_to(rig, glance(t, HEAD_LOOK), glance(t, EYES_LOOK))
+    ground(rig)
+
+
+CLIPS = {"Look": (looking, 144), "Idle": (standing, 96), "Sit": (seated, 96), "Walk": (walking, 24), "Run": (running, 16),
          "Carry": (carrying, 96), "CarryOne": (carrying_one, 96)}   # the pose, and the frames in the loop
 
 
@@ -222,7 +262,7 @@ def make_clip(name, pose, loop_frames=LOOP_FRAMES, keep=False):
         pose(rig, ((frame - 1) % loop_frames) / loop_frames)
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
-            if pb.name == "pelvis":
+            if pb.name in SLIDES:
                 pb.keyframe_insert("location", frame=frame)
     bpy.context.scene.frame_set(1)
     bpy.ops.object.mode_set(mode="OBJECT")

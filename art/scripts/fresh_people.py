@@ -17,13 +17,14 @@ import gp_clips
 import kit_hands
 import humanoid_rig
 import quadruped_rig
-from fresh_mesh import Skin, blend, ellipse, mirrored
+from fresh_mesh import Skin, blend, ellipse, mirrored, leg_round
 
 ROOT = Path(__file__).resolve().parents[2]
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 SIDES = (("l", 1), ("r", -1))
 TORSO_STOPS = [(1.02, "pelvis"), (1.10, "spine_01"), (1.22, "spine_02"), (1.37, "spine_03")]
 HEAD = "Head"
+EYE_REACH = .025                 # the length of an eye bone: looking a degrees to one side slides the eye by this times sin a
 FRONT_SIDES = (0, 1, 10, 11)                 # the four faces across the front of a torso ring
 
 # ---------------------------------------------------------------- heads: (z above the chin, [seven (x, y, dz)] from the front centre to the back centre)
@@ -47,11 +48,18 @@ REPTILE_HEAD = [
 ]
 
 
+def grown_eyes(eyes, grow):
+    """Where the eye bones of a head grown about (0, 0, 1.56) stand: side -> (head, tail)."""
+    pivot = Vector((0.0, 0.0, 1.56))
+    return {side: (pivot + (at - pivot) * grow, pivot + (at - pivot) * grow + normal * (EYE_REACH * grow)) for side, (at, normal) in eyes.items()}
+
+
 class Body:
     """One person being built: the skin and the parts that go on it."""
 
     def __init__(self):
         self.s = Skin()
+        self.eyes = {}                      # side -> the point an eye turns about (before the head is grown)
 
     # ---------------------------------------------------------------- torso: (z, half width, front y, back y, colour)
     def torso_ring(self, z, w, front, back):
@@ -72,6 +80,39 @@ class Body:
 
         self.s.loft(rings, colour, lambda p, _i: blend(p.z, TORSO_STOPS))
         return first
+
+    def hip_weights(self, p):
+        """The hips stay mostly with the pelvis, their sides going a little way with their thigh."""
+        side = max(0.0, min(1.0, .5 + p.x / .12))
+        return {"pelvis": .65, "thigh_l": .35 * side, "thigh_r": .35 * (1.0 - side)}
+
+    def bare_body(self, rows, profile, colour):
+        """Torso, hips and both legs of a bare body as one skin. rows: the torso from the hips up, (z, half width, front y, back y, colour of the
+        band above); profile: a leg from the thigh down, (z, centre y, radius x, radius y)."""
+        def torso_weights(p):
+            return blend(p.z, TORSO_STOPS)
+
+        rows = rows[::-1]                                                     # from the neck down
+        fronts = [row[4][0] if isinstance(row[4], tuple) else row[4] for row in rows]
+        top = [(self.torso_ring(*row[:4]), torso_weights if row is not rows[-1] else self.hip_weights,
+                row[4][1] if isinstance(row[4], tuple) else row[4]) for row in rows]
+        z, _w, front, back = rows[-1][:4]
+        crotch = (Vector((0.0, (front + back) / 2, z - .065)), {"pelvis": .6, "thigh_l": .2, "thigh_r": .2})
+        legs = []
+        for side, sgn in SIDES:
+            stops = [(.14, f"foot_{side}"), (.20, f"calf_{side}"), (.485, f"calf_{side}"), (.580, f"thigh_{side}"), (.90, f"thigh_{side}"),
+                     (1.02, "pelvis")]
+            weights = (lambda held: lambda p: blend(p.z, held))(stops)
+            legs.append([(leg_round(sgn, .092, y, rx, ry, level), weights, colour) for level, y, rx, ry in profile])
+        first = len(self.s.verts)
+        made = len(self.s.faces)
+        self.s.fork(top, crotch, legs)
+        for band, front in enumerate(fronts[1:]):                             # a belly of its own colour
+            for k in FRONT_SIDES:
+                self.s.colours[made + band * 12 + k] = front
+        self.s.face(list(range(first, first + 12)), top[0][2])
+        for _side, ring in zip(SIDES, (len(self.s.verts) - 8, len(self.s.verts) - 8 - 8 * len(profile))):
+            self.s.face(list(range(ring, ring + 8)), colour)
 
     def head_ring_points(self, row, h):
         z, half = row
@@ -111,7 +152,7 @@ class Body:
         self.s.loft(rings, lambda band, _s: colours[band], lambda p, _i: blend(p.z, stops))
 
     # ---------------------------------------------------------------- the face
-    def eye(self, hit, x, z, w, h, colour="black", tilt=0.0, lift=.004):
+    def eye(self, hit, x, z, w, h, colour="black", tilt=0.0, lift=.004, bone=HEAD):
         """A six-sided eye laid on the face; tilt raises the outer end (degrees)."""
         sgn = 1 if x > 0 else -1
         ca, sa = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
@@ -128,7 +169,17 @@ class Body:
         faces = [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + [(n + k, n + (k + 1) % n, 2 * n) for k in range(n)]
         faces += [(k, 2 * n + 1 + k, 2 * n + 1 + (k + 1) % n, (k + 1) % n) for k in range(n)]
         faces.append([2 * n + 1 + k for k in reversed(range(n))])
-        self.s.solid(points, faces, colour, HEAD)
+        self.s.solid(points, faces, colour, bone)
+
+    def turns(self, hit, x, z, reach=.012, travel=1.0, lean_back=False):
+        """The bone of the eye at (x, z) of the face; +x is the left. It stands square to the surface there, so that sliding it keeps what it carries
+        flush on the face. travel: how far this eye slides, as a part of an ordinary one (its bone's length). lean_back: the face also slopes up and down there."""
+        side = "L" if x > 0 else "R"
+        y = hit(x, z)
+        lean = [(hit(at + reach, z, y) - hit(at - reach, z, y)) / (2 * reach) for at in (x, -x)]
+        slope = (lean[0] - lean[1]) / 2                  # the same on both sides, however the facets under the two eyes happen to be cut
+        self.eyes[side] = (Vector((x, y, z)), Vector((slope, -1.0, (hit(x, z + reach, y) - hit(x, z - reach, y)) / (2 * reach) if lean_back else 0.0)).normalized() * travel)
+        return f"Eye_{side}"
 
     def bar(self, hit, x0, z0, x1, z1, thick, colour, proud=.006):
         """A brow or a mouth: a bar on the face from (x0, z0) to (x1, z1)."""
@@ -145,17 +196,17 @@ def grey(body):
     hit = body.s.surface(first)
     for sgn in (1, -1):
         body.eye(hit, sgn * .074, 1.545 + .158, .066, .038, tilt=34, lift=.007)
-        body.eye(hit, sgn * .090, 1.545 + .180, .010, .008, "paint_white", tilt=34, lift=.012)
+        body.eye(hit, sgn * .090, 1.545 + .180, .010, .008, "paint_white", tilt=34, lift=.012, bone=body.turns(hit, sgn * .090, 1.545 + .180))
         body.eye(hit, sgn * .012, 1.545 + .078, .004, .007, lift=.003)
     body.bar(hit, -.020, 1.545 + .040, .020, 1.545 + .040, .0030, "black", proud=.003)
-    body.torso([(0.88, .050, -.030, .050, skin), (0.95, .098, -.052, .076, skin), (1.07, .064, -.038, .052, skin), (1.19, .086, -.074, .056, skin),
-                (1.33, .122, -.092, .086, skin), (1.43, .156, -.052, .098, skin), (1.49, .070, -.028, .066, skin), (1.51, .032, -.024, .040, skin)])
+    body.bare_body([(0.93, .126, -.052, .074, skin), (1.07, .066, -.038, .052, skin), (1.19, .086, -.074, .056, skin), (1.33, .122, -.092, .086, skin),
+                    (1.43, .156, -.052, .098, skin), (1.49, .070, -.028, .066, skin), (1.51, .032, -.024, .040, skin)],
+                   [(.82, .004, .040, .046), (.57, .000, .027, .028), (.53, -.010, .036, .038), (.49, .004, .028, .030), (.30, .030, .030, .034),
+                    (.10, .038, .018, .020)], skin)
     for side, sgn in SIDES:
         body.arm(side, sgn, [(.10, .024, .024), (.195, .031, .031), (.27, .022, .022), (.44, .018, .018), (.468, .030, .030), (.50, .020, .020),
                              (.62, .024, .022), (.74, .016, .014)], [skin] * 7)
         long_fingers(body, side, sgn, skin, ((.028, .150, .016), (.064, .175, .016), (.100, .140, .015)))
-        body.leg(side, sgn, [(0.97, .006, .040, .046), (.88, .004, .050, .052), (.57, .000, .027, .028), (.53, -.010, .036, .038),
-                             (.49, .004, .028, .030), (.30, .030, .030, .034), (.10, .038, .018, .020)], [skin] * 6)
         flat_foot(body, side, sgn, skin)
 
 
@@ -225,11 +276,12 @@ def reptilian(body):
     body.s.loft([ellipse((0, .030, 1.42), .100, .094, 8, X, Y), ellipse((0, .000, 1.545), .072, .082, 8, X, Y),
                  ellipse((0, -.020, 1.66), .066, .070, 8, X, Y)], skin, lambda p, _i: blend(p.z, [(1.46, "spine_03"), (1.54, "neck_01"), (1.62, HEAD)]))
     first = body.head(REPTILE_HEAD, h, skin)
+    body.s.split_mirrored(first)
     hit = body.s.surface(first)
     s, chin, y = body.s, h["chin"], h["y"]
     for sgn in (1, -1):
-        body.eye(hit, sgn * .068, chin + .152, .026, .014, "paint_yellow", tilt=18, lift=.006)
-        body.eye(hit, sgn * .068, chin + .152, .005, .013, lift=.010)
+        body.eye(hit, sgn * .052, chin + .163, .021, .014, "paint_yellow", tilt=18, lift=.006)
+        body.eye(hit, sgn * .052, chin + .163, .005, .008, lift=.009, bone=body.turns(hit, sgn * .052, chin + .163, .008, .55, lean_back=True))
         body.bar(hit, sgn * .026, chin + .178, sgn * .112, chin + .204, .010, skin, proud=.012)       # a heavy brow ridge
         s.plate([(sgn * x, yy + y, chin + z) for x, yy, z in ((.022, -.238, .116), (.010, -.232, .116), (.016, -.226, .130))], (0, .012, .002), "black", HEAD)
         # the mouth's dark line down the jaw, and the teeth along it
@@ -242,15 +294,15 @@ def reptilian(body):
             s.solid([(sgn * x, yy + y - .012, chin + .060), (sgn * x, yy + y + .012, chin + .060), (sgn * (x + .004), yy + y, chin + .034),
                      (sgn * (x - .014), yy + y, chin + .060)], [(0, 1, 2), (1, 3, 2), (3, 0, 2), (0, 3, 1)], "horn_cream", HEAD)
     crest(body, h, pale)
-    body.torso(scutes([(0.86, .110, -.070, .090), (0.95, .172, -.110, .132), (1.06, .146, -.102, .112), (1.18, .172, -.140, .120),
-                       (1.30, .235, -.162, .158), (1.42, .268, -.138, .180), (1.51, .170, -.080, .160), (1.55, .070, -.040, .100)], skin, pale))
+    body.bare_body(scutes([(0.93, .190, -.108, .134), (1.06, .146, -.102, .112), (1.18, .172, -.140, .120), (1.30, .235, -.162, .158),
+                           (1.42, .268, -.138, .180), (1.51, .170, -.080, .160), (1.55, .070, -.040, .100)], skin, pale),
+                   [(.82, -.012, .096, .118), (.60, -.040, .066, .072), (.50, -.030, .060, .072), (.36, .050, .052, .064), (.22, .105, .038, .042),
+                    (.07, .030, .040, .044)], skin)
     tail(body, skin, pale)
     for side, sgn in SIDES:
         body.arm(side, sgn, [(.15, .090, .090), (.21, .108, .106), (.34, .072, .074), (.452, .052, .052), (.50, .060, .062), (.60, .066, .064),
                              (.74, .036, .032)], [skin] * 6)
         long_fingers(body, side, sgn, skin, ((.026, .165, .021), (.066, .185, .021), (.106, .160, .020)), claw="horn_cream")
-        body.leg(side, sgn, [(1.00, .012, .086, .100), (.84, -.012, .112, .128), (.60, -.040, .066, .072), (.50, -.030, .060, .072),
-                             (.36, .050, .052, .064), (.22, .105, .038, .042), (.07, .030, .040, .044)], [skin] * 6)
         claw_foot(body, side, sgn, skin, "horn_cream")
 
 
@@ -333,9 +385,11 @@ def shadow(body):
     first = body.head(SHADOW_HEAD, {"chin": 1.560, "size": (1.0, 1.0, 1.0), "y": -.004}, skin)
     hit = body.s.surface(first)
     for sgn in (1, -1):
-        body.eye(hit, sgn * .033, 1.560 + .122, .019, .009, "glow_cyan", tilt=12, lift=.006)
-    body.torso([(0.88, .075, -.052, .070, skin), (0.96, .122, -.078, .098, skin), (1.09, .086, -.062, .070, skin), (1.22, .120, -.090, .090, skin),
-                (1.34, .186, -.114, .116, skin), (1.45, .232, -.070, .122, skin), (1.51, .140, -.040, .100, skin), (1.55, .046, -.030, .054, skin)])
+        body.eye(hit, sgn * .033, 1.560 + .122, .019, .009, "glow_cyan", tilt=12, lift=.006, bone=body.turns(hit, sgn * .033, 1.560 + .122))
+    body.bare_body([(0.93, .146, -.076, .096, skin), (1.09, .086, -.062, .070, skin), (1.22, .120, -.090, .090, skin), (1.34, .186, -.114, .116, skin),
+                    (1.45, .232, -.070, .122, skin), (1.51, .140, -.040, .100, skin), (1.55, .046, -.030, .054, skin)],
+                   [(.82, .000, .056, .064), (.57, .000, .034, .036), (.52, -.008, .040, .044), (.38, .018, .042, .050), (.22, .028, .024, .028),
+                    (.07, .036, .022, .026)], skin)
     for bone, width, path in SHADOW_BACK:
         strip(body, bone, width, path)
     for side, sgn in SIDES:
@@ -345,8 +399,6 @@ def shadow(body):
         for x, length, width in ((.52, .22, .052), (.62, .17, .040)):
             strip(body, f"lowerarm_{side}", width, [(sgn * x, .072, 1.441), (sgn * (x + length * .35), .150, 1.437),
                                                     (sgn * (x + length * .70), .186, 1.444), (sgn * (x + length), .250, 1.438)])
-        body.leg(side, sgn, [(0.98, .004, .058, .064), (.86, .000, .068, .074), (.57, .000, .034, .036), (.52, -.008, .040, .044),
-                             (.38, .018, .042, .050), (.22, .028, .024, .028), (.07, .036, .022, .026)], [skin] * 6)
         strip(body, f"calf_{side}", .058, [(sgn * .092, .040, .430), (sgn * .102, .136, .350), (sgn * .088, .160, .265), (sgn * .106, .215, .175)])
         plain_foot(body, side, sgn, skin)
 
@@ -383,7 +435,7 @@ def key_clip(rig, name, pose, frames):
         pose(rig, ((frame - 1) % frames) / frames)
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
-            if pb.name == "pelvis":
+            if pb.name in gp_clips.SLIDES:
                 pb.keyframe_insert("location", frame=frame)
     gp_clips.reset(rig)
     bpy.ops.object.mode_set(mode="OBJECT")
@@ -397,6 +449,7 @@ def assemble(key, coll):
     body = Body()
     make(body)
     body.s.grow_head(head_size)
+    humanoid_rig.add_eyes(rig, grown_eyes(body.eyes, head_size))
     mesh = body.s.make(pid, coll)
     quadruped_rig.bind(mesh, rig)
     top = max(v.co.z for v in mesh.data.vertices)

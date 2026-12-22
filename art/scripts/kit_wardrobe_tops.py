@@ -4,8 +4,8 @@ from mathutils import Vector
 
 from fresh_mesh import blend, ellipse
 from fresh_people import TORSO_STOPS, X
-from kit_body import ARM, NECK, TORSO
-from kit_pieces import LAYERS, SHIRT_EASE, SIDES, SPINE, TOP_EASE, Piece, piece, square, steps, torso_tube
+from kit_body import ARM, NECK, SHOULDER_LIFT, TORSO
+from kit_pieces import LAYERS, SHIRT_EASE, SIDES, SPINE, TOP_EASE, Piece, laid, piece, square, steps, torso_tube
 
 
 def patch(f, hit, corners, proud, colour, cells=(2, 2)):
@@ -37,8 +37,7 @@ def shirt_front(f, hit, trim):
     """The placket with its buttons."""
     patch(f, hit, ((-.015, 1.065), (.015, 1.065), (.015, 1.44), (-.015, 1.44)), .002, trim, (1, 2) if f.has("outer") else (1, 5))
     for z in (1.11, 1.22, 1.33):
-        y = hit(0.0, z) - .007
-        f.s.plate([(x, y, zz) for x, zz in square(-.007, .007, z - .007, z + .007)], (0, .010, 0), "straw", blend(z, TORSO_STOPS))
+        laid(f, square(-.007, .007, z - .007, z + .007), .005, "straw", blend(z, TORSO_STOPS), hit)
 
 
 def shirt_chest(f, hit, sgn, colour, trim):
@@ -137,12 +136,12 @@ def surface_y(f, x, z, side, ease):
 
 def shoulder_strap(f, sgn, low, width, ease, colour):
     """A strap from the height low in front, over the shoulder and down to the same height behind, lying ease off the skin."""
-    heights = [low, *(z for z in (1.33, 1.38, 1.43, 1.47, 1.505) if z > low + .02)]
+    heights = [low, *(z for z in (1.33, 1.38, 1.43, 1.47) if z > low + .02)]
     front = [(z, surface_y(f, .080, z, -1, ease)) for z in heights]
     back = [(z, surface_y(f, .080, z, 1, ease)) for z in reversed(heights)]
-    top = f.torso_skin(1.53, ease)[0].z + .012
+    top = 1.505 + SHOULDER_LIFT * .8 + ease
     path = [*front, (top, -.004 + f.lean(1.53)), *back]
-    strap = [[Vector((sgn * (.074 + d), y, z + (.008 if z > 1.49 else 0.0))) for d in (-width / 2, width / 2)] for z, y in path]
+    strap = [[Vector((sgn * (.074 + d), y, z)) for d in (-width / 2, width / 2)] for z, y in path]
     for (a, b), (c, d) in zip(strap, strap[1:]):
         out = Vector((0, a.y + c.y - 2 * f.lean(1.4), max(0.0, a.z + c.z - 2.9))).normalized()
         f.s.plate([a, b, d, c], tuple(-out * .010), colour, f.torso_weights(a.lerp(c, .5)))
@@ -185,8 +184,7 @@ def polo(colour="leaf_dark", trim="paint_white"):
         for sgn in (1, -1):
             collar_wing(f, hit, sgn, trim)
         for z in (1.40, 1.45):
-            y = hit(0.0, z) - .009
-            f.s.plate([(x, y, zz) for x, zz in square(-.007, .007, z - .007, z + .007)], (0, .010, 0), trim, SPINE)
+            laid(f, square(-.007, .007, z - .007, z + .007), .005, trim, SPINE, hit)
 
     return pull_on(1.02, .36, draw)
 

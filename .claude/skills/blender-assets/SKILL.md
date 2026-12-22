@@ -108,6 +108,10 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 9. **Cloth lies on cloth.** Pockets, collars, plackets and aprons follow the surface under them, corner by corner, with the same bone weights (and, on a skirt, the same columns and diagonals), or they stand off as boards when the body bends.
 10. **A haircut is a shape**: a hairline that rises and falls, volume on one side, something tied or hanging. One smooth dome with a straight rim reads as a swim cap, and two of the cast must not share a cut.
 11. **Themed variants are models too.** Render them and run `audit.gaps` on the Damaged ones: a dropped part must not leave what hung from it (a broom's knob, an aerial's tip) or what is painted on it floating. `prop.supports_stay` keeps supports; `decor_shapes.paint` holds on to what it colours.
+12. **A joint is looked at from behind and from the side, close** (within half a metre), at rest and at the ends of its turn. From the front, a neck that stops short of the skull, a collar standing 3 cm open and a flat rim under the head all look right. The neck goes up into the skull and down into the collar, and the turn is spread along it (`tests/test_people_joints.py`).
+13. **Trunk and legs are one skin.** Legs lofted as tubes of their own leave a rim and a notch round the hip: the hips are the widest part and fork into both thighs (`Skin.fork`).
+14. **A small flat thing follows what it is fixed to** (badge, button, buckle, cap patch): tilted with the slope, edge sunk (`kit_pieces.laid`), never an upright plate.
+15. **What slides on a surface slides, not turns.** A plate turned about a point behind it tips one edge into the surface; the eye bones are keyed by position, square to the face.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

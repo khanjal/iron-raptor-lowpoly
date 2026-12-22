@@ -4,8 +4,8 @@ from mathutils import Vector
 
 from fresh_mesh import blend
 from fresh_people import TORSO_STOPS
-from kit_body import LEG, PELVIS, TORSO
-from kit_pieces import LAYERS, SIDES, TROUSER_EASE, Piece, lip, piece, steps
+from kit_body import LEG, PELVIS, THIGH, TORSO
+from kit_pieces import LAYERS, SIDES, TROUSER_EASE, Piece, laid, lip, piece, steps
 
 
 def ankle_free(figure, side):
@@ -19,34 +19,29 @@ def worn_over(f):
     return any(worn.layer == LAYERS["top"] and "top" in worn.fills for worn in f.pieces)
 
 
-def seat(f, colour, belt, buckle):
-    """The part from the hips to the waist that every pair of trousers shares, with its belt."""
+def breeches(f, colour, belt, buckle, hem, cut):
+    """A pair of trousers, one skin from the belt down both legs to hem. cut: (ease, the turn-up's swatch or None)."""
+    ease, turnup = cut
     under = worn_over(f)
     waist = 1.04 if under else 1.085
-    zs = [.86, .94, waist] if under else [.86, .94, 1.04, waist]
-    rings = [f.torso_skin(z, TROUSER_EASE + (.007 if z > 1.0 and not under else 0.0)) for z in zs]
-    f.s.loft(rings, lambda band, _s: belt if band == len(zs) - 2 and not under else colour, f.torso_weights, caps=(True, False))
-    if under:
-        return
-    _w, front, back = f.torso_at(waist)
-    lip(f, rings[-1], (0, (front + back) / 2, waist), TROUSER_EASE + .022, (0, 0, -.02), belt, f.torso_weights)
-    if buckle:
-        y = front - TROUSER_EASE
-        f.s.plate([(x, y - .006, z) for x, z in ((-.022, 1.048), (.022, 1.048), (.022, 1.084), (-.022, 1.084))], (0, .012, 0), buckle, PELVIS)
-
-
-def legs(f, colour, hem, cut):
-    """Both trouser legs down to hem. cut: (ease, the turn-up's swatch or None)."""
-    ease, turnup = cut
-    for side, sgn in SIDES:
-        zs = steps([.16, .27, .39, .49, .57, .74, .88], hem, .90 if f.has("outer") else .97)
+    top = [(waist, TROUSER_EASE + (.007 if not under else 0.0)), (.97, TROUSER_EASE)]
+    if not under:
+        top.insert(1, (1.045, TROUSER_EASE + .007))
+    zs = steps([.16, .27, .39, .49, .57, .70, THIGH], hem, THIGH + .02)[::-1]
+    rows = [(z, ease + (.012 if z < .2 else 0.0)) for z in zs]
+    ring, ends = f.breeches(top, rows, lambda z: belt if not under and z >= 1.04 else colour)
+    for (side, sgn), end in zip(SIDES, ends):
         hang = ankle_free(f, side)
-        rings = [f.leg_skin(sgn, z, ease + (.012 if z < .2 else 0.0)) for z in zs]
-        f.s.loft(rings, colour, hang, caps=(False, True))
         if turnup:
             cuff = [f.leg_skin(sgn, z, e) for z, e in ((hem, ease + .023), (hem + .058, ease + .020), (hem + .062, ease + .001))]
             f.s.loft(cuff, turnup, hang, caps=(False, False))
-        lip(f, rings[0], (sgn * f.leg_x(), f.leg_at(hem)[0], hem), ease + .009, (0, 0, .025), colour, hang)
+        lip(f, end, (sgn * f.leg_x(), f.leg_at(hem)[0], hem), ease + .009, (0, 0, .025), colour, hang)
+    if under:
+        return
+    _w, front, back = f.torso_at(waist)
+    lip(f, ring, (0, (front + back) / 2, waist), TROUSER_EASE + .022, (0, 0, -.02), belt, f.torso_weights)
+    if buckle:
+        laid(f, ((-.022, 1.048), (.022, 1.048), (.022, 1.080), (-.022, 1.080)), .005, buckle, PELVIS)
 
 
 def hem_height(f, low):
@@ -60,12 +55,12 @@ def legwear(low, draw):
 
 
 @piece
-def trousers(colour="denim", belt="wood_dark", buckle="straw"):
-    """Jeans: a seat up to the waist, legs shaped to the thigh and calf, a turned-up cuff, a belt."""
+def trousers(colour="denim", belt="wood_dark", buckle="straw", turnup=None):
+    """Legs shaped to the thigh and calf, and a belt. Jeans (denim) have a turned-up cuff; turnup overrides that."""
     def draw(f, _head):
         hem = hem_height(f, .19)
-        seat(f, colour, belt, buckle)
-        legs(f, colour, hem, (.013, None if f.rise else colour))
+        rolled = (colour == "denim") if turnup is None else turnup
+        breeches(f, colour, belt, buckle, hem, (.013, colour if rolled and not f.rise else None))
 
     return legwear(.19, draw)
 
@@ -74,8 +69,7 @@ def trousers(colour="denim", belt="wood_dark", buckle="straw"):
 def shorts(colour="tan_uniform", belt="leather_brown"):
     """To just above the knee, a little wide in the leg."""
     def draw(f, _head):
-        seat(f, colour, belt, None)
-        legs(f, colour, .60, (.018, colour))
+        breeches(f, colour, belt, None, .60, (.018, colour))
 
     return legwear(.62, draw)
 
@@ -85,8 +79,7 @@ def cargo_trousers(colour="leaf_dark", belt="dark_brown"):
     """Loose work trousers with a flapped pocket on each thigh."""
     def draw(f, _head):
         hem = hem_height(f, .19)
-        seat(f, colour, belt, "metal_dark")
-        legs(f, colour, hem, (.019, None))
+        breeches(f, colour, belt, "metal_dark", hem, (.019, None))
         for _side, sgn in SIDES:
             cy, rx, _ry = f.leg_at(.68)
             x = sgn * (f.leg_x() + rx + .020)
@@ -101,8 +94,7 @@ def cargo_trousers(colour="leaf_dark", belt="dark_brown"):
 def leggings(colour="metal_dark"):
     """Close to the leg, down to the ankle."""
     def draw(f, _head):
-        seat(f, colour, colour, None)
-        legs(f, colour, max(.19, f.rise - .035), (.006, None))
+        breeches(f, colour, colour, None, max(.19, f.rise - .035), (.006, None))
 
     return legwear(.19, draw)
 
@@ -125,9 +117,9 @@ def skirt_rows(f, hem, top=None):
 
 def skirt_weights(p, _i=0):
     """Above the knee a skirt lies on the thighs, below it hangs with the shins."""
-    drop = max(0.0, min(1.0, (1.03 - p.z) / .22))
-    shin = .45 * max(0.0, min(1.0, (.62 - p.z) / .12))              # part way only: a running knee must not fold the hem back through itself
-    left = max(0.0, min(1.0, .5 + p.x / .30))
+    drop = .9 * max(0.0, min(1.0, (1.03 - p.z) / .30))       # part stays with the hips, so a stride does not fold it
+    shin = .30 * max(0.0, min(1.0, (.62 - p.z) / .12))              # part way only: a running knee must not fold the hem back through itself
+    left = max(0.0, min(1.0, .5 + p.x / .60))
     out = {bone: share * (1.0 - drop) for bone, share in blend(p.z, TORSO_STOPS).items()}
     for side, share in (("l", left), ("r", 1.0 - left)):
         out[f"thigh_{side}"] = drop * (1 - shin) * share

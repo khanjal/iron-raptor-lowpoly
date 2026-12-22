@@ -62,6 +62,43 @@ class Skin:
             self.face(rows[-1][::-1], pick(len(rows) - 2, 0))
         return rows
 
+    def fork(self, top, crotch, legs):
+        """Waist, seat and both thighs as one skin. top: rings from the waist down to the hips, each (twelve points, weights(point), the colour of the
+        band above it); crotch: (point, weights); legs: for the +x and then the -x side, rings from the upper thigh down, each (eight points as leg_round
+        gives them, weights(point), colour). Each thigh grows out of half the hip ring and the crotch, so the two share the front, back and crotch."""
+        self.part()
+        above = None
+        for points, weights, colour in top:
+            ring = [self.vert(p, weights(p)) for p in points]
+            if above:
+                self.bridge(above, ring, colour)
+            above = ring
+        under = self.vert(crotch[0], crotch[1])
+        for half, rings in zip((range(7), (0, 11, 10, 9, 8, 7, 6)), legs):
+            last = [*(above[k] for k in half), under]
+            for points, weights, colour in rings:
+                ring = [self.vert(p, weights(p)) for p in points]
+                self.bridge(last, ring, colour)
+                last = ring
+
+    def bridge(self, near, far, colour):
+        """The quads between two closed rings of vertex numbers."""
+        for k in range(len(near)):
+            t = (k + 1) % len(near)
+            self.face((near[k], near[t], far[t], far[k]), colour)
+
+    def split_mirrored(self, first):
+        """Cut every quad made since face `first` into two triangles, the diagonals on the -x side mirroring those on the +x side: a bent quad cut the
+        same way round on both sides leaves the two halves of a face centimetres apart."""
+        made = []
+        for face, colour, group in zip(self.faces[first:], self.colours[first:], self.groups[first:]):
+            if len(face) != 4:
+                made.append((face, colour, group))
+                continue
+            a, b, c, d = face if sum(self.verts[i].x for i in face) > 0 else [*face[1:], face[0]]
+            made += [([a, b, c], colour, group), ([a, c, d], colour, group)]
+        self.faces[first:], self.colours[first:], self.groups[first:] = (list(column) for column in zip(*made))
+
     def solid(self, points, faces, colour, weights):
         self.part()
         ids = [self.vert(p, weights) for p in points]
@@ -105,7 +142,7 @@ class Skin:
         """Scale everything on the Head bone about the chin; a vertex partly on it moves by that part."""
         centre = Vector(pivot)
         for i, weights in enumerate(self.weights):
-            share = weights.get("Head", 0.0) / sum(weights.values())
+            share = sum(weights.get(bone, 0.0) for bone in ("Head", "Eye_L", "Eye_R")) / sum(weights.values())
             self.verts[i] = centre + (self.verts[i] - centre) * (1.0 + (size - 1.0) * share)
 
     def surface(self, first=0):
@@ -191,6 +228,12 @@ def ellipse(centre, a, b, n, axis_a, axis_b, power=1.0, turn=0.5):
         cs, sn = math.cos(t), math.sin(t)
         out.append(c + u * (a * math.copysign(abs(cs) ** power, cs)) + v * (b * math.copysign(abs(sn) ** power, sn)))
     return out
+
+
+def leg_round(sgn, x, y, rx, ry, z):
+    """Eight points round a leg whose middle is (sgn * x, y): from the inner front, by the front, the outer side and the back, to the inside."""
+    angles = (math.radians(45 * k - 135) for k in range(8))
+    return [Vector((sgn * max(.003, x + rx * math.cos(a)), y + ry * math.sin(a), z)) for a in angles]
 
 
 def mirrored(half):

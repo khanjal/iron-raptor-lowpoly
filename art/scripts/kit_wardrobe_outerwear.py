@@ -70,12 +70,14 @@ def jacket(colour="denim", trim="wood_dark"):
 def suit_jacket(colour="navy"):
     """A suit coat: one cloth throughout, longer than a work jacket, with a flat lapel down each side of the opening."""
     def draw(f, _head):
-        hit = coat(f, colour, (.97, .70, None, None))
+        hit = coat(f, colour, (.93, .70, None, None))
         for sgn in (1, -1):
             roll, peak, neck, fold = (gap(1.22) + .004, 1.22), (gap(1.42) + .052, 1.42), (gap(1.505) + .014, 1.505), (gap(1.43), 1.43)
             # one flat shape, made of two triangles that share its fold
             for shape in ((roll, peak, fold), (peak, neck, fold)):
-                f.s.plate([(sgn * x, hit(sgn * max(x, gap(z) + .006), z) - .009, z) for x, z in shape], (0, .007, 0), colour, "spine_03")
+                # the fold lies on the coat and the outer points stand up, so the lapel is a plane of its own
+                f.s.plate([(sgn * x, hit(sgn * max(x, gap(z) + .006), z) - {peak[0]: .016, neck[0]: .006, roll[0]: .004}.get(x, .002), z)
+                           for x, z in shape], (0, .012, 0), colour, "spine_03")
 
     return Piece(draw, ((ARM, 0.0, .65),), ("outer",), LAYERS["outer"])
 

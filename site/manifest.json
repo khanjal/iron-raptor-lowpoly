@@ -18636,7 +18636,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1726,
+   "triangles": 1680,
    "size": [
     1.33,
     1.402,
@@ -18649,7 +18649,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -18676,7 +18677,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2408,
+   "triangles": 2524,
    "size": [
     2.091,
     2.108,
@@ -18689,7 +18690,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -18725,7 +18727,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2378,
+   "triangles": 2260,
    "size": [
     2.061,
     2.012,
@@ -18738,7 +18740,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -18769,7 +18772,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1666,
+   "triangles": 1620,
    "size": [
     2.612,
     2.071,
@@ -18782,7 +18785,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -18809,7 +18813,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2562,
+   "triangles": 2692,
    "size": [
     1.881,
     1.931,
@@ -18822,7 +18826,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "options": [
@@ -18895,7 +18900,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2894,
+   "triangles": 2960,
    "size": [
     1.793,
     1.8,
@@ -18908,7 +18913,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -18962,7 +18968,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2216,
+   "triangles": 2346,
    "size": [
     1.271,
     1.382,
@@ -18975,7 +18981,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "options": [
@@ -19038,7 +19045,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2860,
+   "triangles": 2932,
    "size": [
     1.684,
     1.69,
@@ -19051,7 +19058,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -19096,7 +19104,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2885,
+   "triangles": 2957,
    "size": [
     1.727,
     1.728,
@@ -19109,7 +19117,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -19156,7 +19165,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2634,
+   "triangles": 2700,
    "size": [
     1.85,
     1.917,
@@ -19169,7 +19178,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -19227,7 +19237,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2458,
+   "triangles": 2523,
    "size": [
     1.816,
     1.841,
@@ -19240,7 +19250,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -19287,7 +19298,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2676,
+   "triangles": 2726,
    "size": [
     1.733,
     1.747,
@@ -19300,7 +19311,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [
     "GP_FbiAgent_01"
@@ -19349,7 +19361,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2656,
+   "triangles": 2706,
    "size": [
     1.856,
     1.878,
@@ -19362,7 +19374,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [
     "GP_FbiAgentF_01"
@@ -19418,11 +19431,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2818,
+   "triangles": 2868,
    "size": [
     1.868,
     1.878,
-    0.379
+    0.374
    ],
    "glb": "models/GP_Mib_01.glb",
    "thumb": "thumbs/GP_Mib_01.png",
@@ -19431,7 +19444,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [
@@ -19483,7 +19497,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2560,
+   "triangles": 2629,
    "size": [
     1.987,
     2.064,
@@ -19496,7 +19510,8 @@
     "Idle",
     "Walk",
     "Run",
-    "Sit"
+    "Sit",
+    "Look"
    ],
    "variants": [],
    "paintable": [

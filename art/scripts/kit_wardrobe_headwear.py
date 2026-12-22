@@ -3,7 +3,7 @@
 from mathutils import Vector
 
 from fresh_people import HEAD
-from kit_pieces import LAYERS, Piece, lip, piece
+from kit_pieces import LAYERS, Piece, lip, piece, laid
 
 
 @piece
@@ -14,11 +14,13 @@ def cap(colour="flannel", badge="straw"):
         outline = ((0, -.120), (.070, -.108), (.114, -.040), (.116, .050), (.074, .118), (0, .134), (-.074, .118), (-.116, .050), (-.114, -.040), (-.070, -.108))
         rings = [[Vector((x * k * w, yy * k + y0 + dy, chin + z + (-.012 if yy > 0 else 0) + (lift if yy < -.05 else 0))) for x, yy in outline]
                  for z, k, dy, lift in ((.228, 1.01, 0, .004), (.272, 1.01, 0, .012), (.320, .76, .010, .020), (.340, .34, .012, .010))]
+        start = len(f.s.faces)
         f.s.loft(rings, colour, HEAD, caps=(False, True))
+        front = f.s.surface(start)
         lip(f, rings[0], (0, y0, chin + .228), .012, (0, 0, .018), colour, HEAD)
         peak = [(-.082, -.100, .234), (-.070, -.168, .244), (-.030, -.190, .247), (.030, -.190, .247), (.070, -.168, .244), (.082, -.100, .234), (0, -.112, .244)]
         f.s.plate([(x * w, y + y0, chin + z) for x, y, z in peak], (0, 0, -.012), colour, HEAD)
-        f.s.plate([(x, -.124 + y0, chin + z) for x, z in ((-.030, .248), (.030, .248), (.024, .292), (-.024, .292))], (0, .016, 0), badge, HEAD)
+        laid(f, [(x, chin + z) for x, z in ((-.030, .250), (.030, .250), (.024, .290), (-.024, .290))], .004, badge, HEAD, front)
 
     return Piece(draw, (), ("headwear",), LAYERS["worn"], hat_line=.226)
 

@@ -130,7 +130,9 @@ def make(recipe, name, coll, **options):
 def add_mesh(recipe, name, coll, rig, **options):
     """One dressed figure bound to a rig; returns (mesh, the scale that gives it the recipe's height)."""
     figure = dress(recipe, **options)
-    figure.s.grow_head(HEAD_SIZE[recipe["base"]])
+    grow = HEAD_SIZE[recipe["base"]]
+    figure.s.grow_head(grow)
+    humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(figure.eyes, grow))
     mesh = figure.s.make(name, coll, figure.hidden)
     quadruped_rig.bind(mesh, rig)
     tall = figure.s.verts

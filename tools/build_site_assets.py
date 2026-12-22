@@ -111,7 +111,7 @@ def key_person_clip(rig, name, pose, frames):
         pose(rig, ((frame - 1) % frames) / frames)
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
-            if pb.name == "pelvis":
+            if pb.name in gp_clips.SLIDES:
                 pb.keyframe_insert("location", frame=frame)
     gp_clips.reset(rig)
     bpy.ops.object.mode_set(mode="OBJECT")

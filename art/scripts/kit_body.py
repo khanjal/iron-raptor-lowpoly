@@ -10,7 +10,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 import builds
-from fresh_mesh import blend, ellipse
+from fresh_mesh import blend, ellipse, leg_round
 from fresh_people import Body, HEAD, TORSO_STOPS, X, Y, Z
 from kit_hands import hand
 
@@ -24,9 +24,9 @@ FACE = {"width": 1.0, "eyes": 1.0, "apart": 1.0, "brow": 1.0, "tilt": 0.0, "nose
 
 # head rings: (z above the chin, [seven (x, y, dz)] from the front centre to the back centre). The brow stands out only a little, so no shadow hides the eyes.
 FACE_HEAD = [
-    (0.000, [(0, -.092, 0), (.032, -.088, 0), (.058, -.052, .018), (.080, -.006, .045), (.068, .036, .060), (.038, .058, .062), (0, .064, .062)]),
-    (0.060, [(0, -.103, 0), (.036, -.099, 0), (.072, -.068, 0), (.096, -.012, 0), (.090, .046, 0), (.052, .084, 0), (0, .092, 0)]),
-    (0.108, [(0, -.106, 0), (.038, -.101, 0), (.084, -.074, 0), (.102, -.012, 0), (.100, .052, 0), (.060, .100, 0), (0, .110, 0)]),
+    (0.000, [(0, -.076, .006), (.030, -.073, .008), (.058, -.048, .024), (.080, -.004, .050), (.068, .034, .060), (.038, .056, .062), (0, .064, .062)]),
+    (0.060, [(0, -.103, 0), (.036, -.099, 0), (.072, -.068, 0), (.096, -.012, 0), (.086, .038, 0), (.047, .063, 0), (0, .068, 0)]),
+    (0.108, [(0, -.106, 0), (.038, -.101, 0), (.084, -.074, 0), (.102, -.012, 0), (.100, .052, 0), (.058, .092, 0), (0, .100, 0)]),
     (0.152, [(0, -.104, 0), (.040, -.100, 0), (.080, -.082, 0), (.100, -.014, 0), (.104, .056, 0), (.064, .106, 0), (0, .118, 0)]),
     (0.190, [(0, -.110, 0), (.042, -.108, 0), (.086, -.088, 0), (.103, -.022, 0), (.106, .056, 0), (.064, .108, 0), (0, .120, 0)]),
     (0.240, [(0, -.102, 0), (.040, -.100, 0), (.076, -.080, 0), (.096, -.018, 0), (.098, .052, 0), (.060, .098, 0), (0, .110, 0)]),
@@ -46,6 +46,8 @@ TORSOS = {
 TORSOS["elder"] = [(.86, .105, -.062, .082), (.94, .160, -.108, .122), (1.07, .160, -.136, .096), (1.20, .154, -.120, .140), (1.33, .162, -.096, .196),
                    (1.40, .172, -.070, .200), (1.47, .112, -.052, .150), (1.53, .054, -.044, .074)]
 # the shoulder: the torso's side has a hole between these heights, and the arm grows out of its very edge, so the two are one surface
+HIP, HIP_TOP, HIP_GIRTH = .91, 1.04, .80        # the hip ring, where its swell ends, and the thigh it must hold
+THIGH, CROTCH = .80, .845                       # the first ring of a leg below the hips, and the lowest point between the two
 ARMHOLE = (1.33, 1.43, 1.505)
 SIDE_COLUMNS = (2, 3, 4, 8, 9, 10)       # of the twelve points of a torso ring
 SHOULDER_LIFT = .016                     # how much higher the sides of the top rings stand: the slope from the neck to the arm
@@ -64,6 +66,7 @@ LEGS = {"man": [(.98, .006, .072, .086), (.88, .004, .088, .096), (.74, .004, .0
         "woman": [(.98, .006, .064, .076), (.88, .004, .084, .092), (.74, .004, .064, .070), (.57, .002, .044, .048), (.53, .000, .042, .046),
                   (.49, .008, .042, .046), (.39, .022, .052, .058), (.27, .032, .036, .040), (.16, .034, .029, .032), (.10, .036, .031, .035)]}
 LEGS["elder"] = LEGS["kid"] = LEGS["man"]
+HEAD_PIVOT = Vector((0.0, 0.0, 1.56))      # the head is grown about this point (fresh_mesh.Skin.grow_head)
 HEAD_SIZE = {"man": 1.17, "woman": 1.16, "elder": 1.16, "kid": 1.55}
 STOOP = {"elder": .075}
 SLUMP = {"elder": .032}                 # how far an older head has sunk into its shoulders
@@ -126,15 +129,47 @@ class Figure(Body):
         belly = interpolate(z, list(zip(FACTOR_Z, self.factor["belly"])))[0]
         mid = (front + back) / 2
         lean = self.lean(z)
+        if z < HIP_TOP:                             # the hips are the widest of the lower body: the thighs grow out of them without a step
+            hips = self.leg_x() + self.leg_at(HIP_GIRTH)[1]
+            return max(w * wide, interpolate(z, [(.86, hips * .96), (.92, hips), (HIP_TOP, 0.0)])[0]), \
+                mid + (front - mid) * deep + belly + lean, mid + (back - mid) * deep + lean
         return w * wide, mid + (front - mid) * deep + belly + lean, mid + (back - mid) * deep + lean
 
     def torso_skin(self, z, ease=0.0):
         w, front, back = self.torso_at(z)
-        ring = self.torso_ring(z, w + ease, front - ease, back + ease)
+        near = max(0.0, min(1.0, (z - 1.505) / .025))             # at the neck root a garment hugs the neck, however loose below
+        r, mid = self.neck_radius(), self.lean(z) + .003
+        ring = self.torso_ring(z, w + ease + (r * 1.12 - w - ease) * near, front - ease + (mid - r * 1.14 - front + ease) * near,
+                               back + ease + (mid + r * 1.16 - back - ease) * near)
         rise = SHOULDER_LIFT * max(0.0, min(1.0, (z - 1.43) / .075))
         for i in SIDE_COLUMNS:
             ring[i].z += rise
         return ring
+
+    def leg_hang(self, side):
+        """The weights of a leg ring; below the shin's foot it does not fold with the ankle."""
+        bones = self.leg_weights(side)
+        return lambda p: bones(Vector((p.x, p.y, max(p.z, .2))))
+
+    def breeches(self, waist, leg_rows, paint):
+        """One skin from the waist rows down through the hips into both legs. waist: (z, ease) from the top down, above the hips; leg_rows: (z, ease)
+        from the thigh down; paint(z) -> the swatch of the band above that height. The hips take the ease of the lowest waist row. Returns the top ring
+        and, for each side, the bottom ring."""
+        hips = waist[-1][1]
+        top = [(self.torso_skin(z, e), self.torso_weights, paint(z)) for z, e in waist]
+        top.append((self.torso_skin(HIP, hips), self.hip_weights, paint(HIP)))
+        _w, front, back = self.torso_at(HIP)
+        crotch = (Vector((0.0, (front + back) / 2, CROTCH - hips)), {PELVIS: .6, "thigh_l": .2, "thigh_r": .2})
+        legs = []
+        for side, sgn in (("l", 1), ("r", -1)):
+            hang = self.leg_hang(side)
+            rings = []
+            for z, e in leg_rows:
+                cy, rx, ry = self.leg_at(z)
+                rings.append((leg_round(sgn, self.leg_x(), cy, rx + e, ry + e, z), hang, paint(z)))
+            legs.append(rings)
+        self.s.fork(top, crotch, legs)
+        return top[0][0], [rings[-1][0] for rings in legs]
 
     # ------------------------------------------------------------ the one surface of torso and arms: the skin and every top are cut from it
     def upper(self, zs, ease, colour, opening=None, shown=None):
@@ -327,17 +362,50 @@ class Figure(Body):
                 run = [*run, b] if run else [a, b]
         return runs + [run] if run else runs
 
+    def neck_radius(self):
+        return .050 * self.factor["neck"] * (.86 if self.base == "woman" else 1.0)
+
+    def skin_neck(self, skin, chin):
+        """The neck, from down inside the collar up into the skull: at the back it meets the head's own curve at the height of the ears, so no
+        ledge and no gap. It is measured as the finished figure is (the head grown), then shrunk back by each vertex's share of the head, and its
+        turning is spread evenly from neck_01 at the collar to Head at the nape."""
+        rows = self.neck_rows(chin)
+        nape = rows[-2][0]
+        stops = [(1.47, SPINE_TOP), (1.505, "neck_01"), (nape, HEAD)]
+        grow = HEAD_SIZE[self.base]
+        for run in self.bare(NECK, [row[0] for row in rows]):
+            self.s.part()
+            rings = []
+            for z in run:
+                front, back, rx = interpolate(z, rows)
+                ring = []
+                for p in ellipse((0, (front + back) / 2, z), rx, (back - front) / 2, 10, X, Y):
+                    weights = blend(z, stops)
+                    scale = 1.0 + (grow - 1.0) * weights.get(HEAD, 0.0) / sum(weights.values())
+                    ring.append(self.s.vert(HEAD_PIVOT + (p - HEAD_PIVOT) / scale, weights))
+                rings.append(ring)
+            for low, high in zip(rings, rings[1:]):
+                self.s.bridge(low, high, skin)
+
+    def neck_rows(self, chin):
+        """(height, front y, back y, half width) of the neck's rings, from the root up."""
+        r, grow = self.neck_radius(), HEAD_SIZE[self.base]
+        nape = HEAD_PIVOT.z + (chin + .062 - HEAD_PIVOT.z) * grow
+        top = HEAD_PIVOT.z + (chin + .105 - HEAD_PIVOT.z) * grow
+        behind = (.066 - .004 + self.lean(1.6)) * grow              # where the back of the head comes down to
+        root = (1.505, self.lean(1.505) + .004 - r * 1.05, self.lean(1.505) + .004 + r * 1.05, r * 1.04)
+        front = self.lean(1.55) + .006 - r
+        between = [(root[0] + (nape - root[0]) * t, root[1] + (front - root[1]) * t, root[2] + (behind - root[2]) * t * t, r) for t in (.4, .7)]
+        foot = (1.44, self.lean(1.44) + .002 - r * 1.1, self.lean(1.44) + .002 + r * 1.1, r * 1.15)
+        return [foot, root, *between, (nape, front, behind + .002, r), (top, front + .004, behind - .002, r * .9)]
+
     def skin_body(self, skin, chin):
         """Torso, neck, arms, hands, legs and feet, less what the pieces cover."""
         rows = [row[0] for row in TORSOS[self.base]]
         cuts = [v for lo, hi in self.covered(TORSO) for v in (lo + OVERLAP, hi - OVERLAP) if rows[0] < v < rows[-1]]
         body = self.upper(sorted(set(rows) | set(cuts)), 0.0, skin, shown=self.seen(TORSO))
         self.sleeves(body, .74, 0.0, skin, shown=self.seen(ARM), edge=False)
-        r = .050 * self.factor["neck"] * (.86 if self.base == "woman" else 1.0)
-        neck_stops = [(1.46, SPINE_TOP), (1.53, "neck_01"), (1.60, HEAD)]
-        for run in self.bare(NECK, [1.44, 1.52, chin + .05]):
-            rings = [ellipse((0, self.lean(z) + .002, z), r, r, 8, X, Y) for z in run]
-            self.s.loft(rings, skin, lambda p, _i: blend(p.z, neck_stops))
+        self.skin_neck(skin, chin)
         for side, sgn in (("l", 1), ("r", -1)):
             for run in self.bare(LEG, [row[0] for row in LEGS[self.base]]):
                 self.s.loft([self.leg_skin(sgn, z) for z in run], self.leg_paint(skin, run), self.leg_weights(side))
@@ -394,17 +462,25 @@ class Figure(Body):
         w, h = size
         skin, pupil = look["skin"], look.get("eye", PUPIL)
 
-        def lay(points, lift, colour):
-            pts = [Vector((x + u, hit(x + u, z + v, hit(x, z)) - lift, z + v)) for u, v in points]
-            self.s.plate(pts, (0, lift + .010, 0), colour, HEAD)
+        turns = self.turns(hit, x, z, w)
+        # the eye is one flat plane, leaning as the face does there, so the iris stays on the white wherever it slides
+        slope = (hit(x + w, z, hit(x, z)) - hit(x - w, z, hit(x, z))) / (2 * w)
+        front = min(hit(x + u, z + v, hit(x, z)) - slope * u for u in (-w, -w * .5, 0.0, w * .5, w) for v in (-h, 0.0, h))
 
-        lay(((-w, 0), (-w * .50, h), (w * .45, h), (w, 0), (w * .45, -h), (-w * .50, -h)), .002, WHITE)
-        lay(((-.0105, .001), (-.0070, h), (.0070, h), (.0105, .001), (.0065, -h), (-.0065, -h)), .0035, pupil)
-        lay(((.0015, .0045), (.0050, .0010), (.0085, .0045), (.0050, .0080)), .0048, WHITE)
-        lid = ((-w * 1.10, .0010), (-w * .50, h - .0022), (w * .45, h - .0022), (w * 1.10, .0010), (w * .50, h + .0060), (-w * .55, h + .0060))
-        lay(lid, .0062, skin)
+        def lay(points, lift, colour, bone=HEAD):
+            pts = [Vector((x + u, front + slope * u - lift, z + v)) for u, v in points]
+            self.s.plate(pts, (0, lift + .010, 0), colour, bone)
+
+        # the white is flat-ended, so that the iris can slide a centimetre to either side and stay on it; the lids cover what slides up or down
+        lay(((-w, 0), (-w * .70, h), (w * .70, h), (w, 0), (w * .70, -h), (-w * .70, -h)), .002, WHITE)
+        lay(((-.0085, .001), (-.0060, h), (.0060, h), (.0085, .001), (.0055, -h), (-.0055, -h)), .0042, pupil, turns)
+        lay(((.0010, .0045), (.0042, .0010), (.0072, .0045), (.0042, .0080)), .0052, WHITE, turns)
+        lid = ((-w * 1.10, .0010), (-w * .70, h - .0022), (w * .70, h - .0022), (w * 1.10, .0010), (w * .72, h + .0075), (-w * .74, h + .0075))
+        lay(lid, .0064, skin)
+        low = ((-w * 1.10, -.0006), (-w * .70, .0012 - h), (w * .70, .0012 - h), (w * 1.10, -.0006), (w * .72, -h - .0075), (-w * .74, -h - .0075))
+        lay(low, .0064, skin)
         for (u0, v0), (u1, v1) in zip(lid[:3], lid[1:4]):
-            self.bar(hit, x + u0, z + v0, x + u1, z + v1, .0017, PUPIL, proud=.0068)
+            self.bar(lambda at, _z: front + slope * (at - x), x + u0, z + v0, x + u1, z + v1, .0017, PUPIL, proud=.0070)
 
     def nose(self, hit, head, colour, size=1.0):
         """A short nose with a blunt tip."""
