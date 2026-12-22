@@ -192,6 +192,9 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 82. **A brace ends on a timber.** Both ends of every brace, rail and stringer lie in a post, beam or pad, and a post's pad does not stand in the way of the stair's foot (`tests/test_camp_lookout.py`).
 83. **What is shut looks shut from below too.** A hatch in a deck that does not open has boards, battens and a frame on its underside; a dark square there reads as a hole.
 84. **A cut for a moving part's swing stays inside the skin, and a dark patch reads as a hole.** The trough a saucer's ramp rolls in broke through its pod's chamfered foot, and the lit room showed from below; flat black lens marks on the belly read as openings. Look from below and all round with every part in and out (`test_the_saucers_pod_is_not_cut_open_from_below` in `tests/test_ship_shut.py`).
+86. **A small display piece reads by its black outline and at 256 px.** What it is must not hang on color or facets: a creased grey cone read as a wizard's hat and a creased cap as hair. Give it its own cues (a folded rim, aerials, the head under it) and look at the outline alone.
+87. **What a game lights or draws on is a mesh of its own** (a niche lamp, a screen, a status strip), listed under `surfaces` in `interactions.json`, never a facet of a moving part (`tests/test_ship_interior.py`).
+88. **A spinning part is built square to its own axis and centered on it.** On a tilted deck, an orb squashed and raised along world Z wobbled: build it upright and tip it with `ship_interior_lib.turned`, and test that one facet of turn lands every corner on a corner.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

@@ -152779,6 +152779,512 @@
    ]
   },
   {
+   "id": "SF_HelmClean_01",
+   "name": "Clean helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "clean",
+    "cockpit",
+    "console",
+    "controls",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1808,
+   "size": [
+    1.6,
+    1.08,
+    0.803
+   ],
+   "glb": "models/SF_HelmClean_01.glb",
+   "thumb": "thumbs/SF_HelmClean_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmGrown_01",
+    "SF_HelmSalvage_01"
+   ],
+   "interactions": "models/SF_HelmClean_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Deck",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Screens",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_HelmGrown_01",
+   "name": "Grown helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "cockpit",
+    "console",
+    "controls",
+    "grown",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2588,
+   "size": [
+    1.57,
+    1.078,
+    0.799
+   ],
+   "glb": "models/SF_HelmGrown_01.glb",
+   "thumb": "thumbs/SF_HelmGrown_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmClean_01",
+    "SF_HelmSalvage_01"
+   ],
+   "interactions": "models/SF_HelmGrown_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Deck",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Bone legs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Screens",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    }
+   ]
+  },
+  {
+   "id": "SF_HelmSalvage_01",
+   "name": "Salvage helm console",
+   "type": "sci-fi/console/helm",
+   "tags": [
+    "alien",
+    "cockpit",
+    "console",
+    "controls",
+    "helm",
+    "interior",
+    "levers",
+    "new",
+    "salvage",
+    "sci-fi",
+    "screens",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2232,
+   "size": [
+    1.6,
+    1.079,
+    0.794
+   ],
+   "glb": "models/SF_HelmSalvage_01.glb",
+   "thumb": "thumbs/SF_HelmSalvage_01.png",
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.8912,
+      0.2126
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Control gear",
+     "short": "Control gear",
+     "group": "Other"
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.4,
+      0.8912,
+      0.2126
+     ],
+     "limit": -50,
+     "rest": 0.0,
+     "label": "Control height",
+     "short": "Control height",
+     "group": "Other"
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.0,
+      0.8991,
+      0.2139
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control heading",
+     "short": "Control heading",
+     "group": "Other"
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      0.98639392,
+      0.16439899
+     ],
+     "pivot": [
+      0.3,
+      0.8912,
+      0.2126
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Control scanner",
+     "short": "Control scanner",
+     "group": "Other"
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.48,
+      0.8912,
+      0.2126
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Control beam",
+     "short": "Control beam",
+     "group": "Other"
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.66,
+      0.8912,
+      0.2126
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Control power",
+     "short": "Control power",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_HelmClean_01",
+    "SF_HelmGrown_01"
+   ],
+   "interactions": "models/SF_HelmSalvage_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Pedestal and panel",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Legs and panel",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Wells and feet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Screen frames",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
    "id": "SH_CableTangle_01",
    "name": "Cable tangle",
    "type": "sci-fi/debris/cable-tangle",
@@ -160628,6 +161134,2269 @@
      "part": "Clamps",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCarouselClean_01",
+   "name": "Clean trophy carousel",
+   "type": "sci-fi/trophy-case/carousel",
+   "tags": [
+    "alien",
+    "carousel",
+    "case",
+    "clean",
+    "cover",
+    "display",
+    "endless",
+    "interior",
+    "lit",
+    "new",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6820,
+   "size": [
+    0.999,
+    2.145,
+    1.004
+   ],
+   "glb": "models/SF_TrophyCarouselClean_01.glb",
+   "thumb": "thumbs/SF_TrophyCarouselClean_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.383,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.839,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.295,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.803,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCarouselRoyal_01",
+    "SF_TrophyCarouselGrown_01",
+    "SF_TrophyCarouselSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyCarouselClean_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCarouselGrown_01",
+   "name": "Grown trophy carousel",
+   "type": "sci-fi/trophy-case/carousel",
+   "tags": [
+    "alien",
+    "carousel",
+    "case",
+    "cover",
+    "display",
+    "endless",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 9296,
+   "size": [
+    0.999,
+    2.145,
+    1.004
+   ],
+   "glb": "models/SF_TrophyCarouselGrown_01.glb",
+   "thumb": "thumbs/SF_TrophyCarouselGrown_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.383,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.839,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.295,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.803,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCarouselRoyal_01",
+    "SF_TrophyCarouselClean_01",
+    "SF_TrophyCarouselSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyCarouselGrown_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCarouselRoyal_01",
+   "name": "Royal trophy carousel",
+   "type": "sci-fi/trophy-case/carousel",
+   "tags": [
+    "alien",
+    "carousel",
+    "case",
+    "cover",
+    "display",
+    "endless",
+    "interior",
+    "lit",
+    "new",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 7352,
+   "size": [
+    0.999,
+    2.145,
+    1.004
+   ],
+   "glb": "models/SF_TrophyCarouselRoyal_01.glb",
+   "thumb": "thumbs/SF_TrophyCarouselRoyal_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.383,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.839,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.295,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.803,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCarouselClean_01",
+    "SF_TrophyCarouselGrown_01",
+    "SF_TrophyCarouselSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyCarouselRoyal_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Niche walls",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCarouselSalvage_01",
+   "name": "Salvage trophy carousel",
+   "type": "sci-fi/trophy-case/carousel",
+   "tags": [
+    "alien",
+    "carousel",
+    "case",
+    "cover",
+    "display",
+    "endless",
+    "interior",
+    "lit",
+    "new",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 7532,
+   "size": [
+    0.999,
+    2.145,
+    1.004
+   ],
+   "glb": "models/SF_TrophyCarouselSalvage_01.glb",
+   "thumb": "thumbs/SF_TrophyCarouselSalvage_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.383,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.839,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.295,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.803,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCarouselRoyal_01",
+    "SF_TrophyCarouselClean_01",
+    "SF_TrophyCarouselGrown_01"
+   ],
+   "interactions": "models/SF_TrophyCarouselSalvage_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wall panels",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Posts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Old patches",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseClean_01",
+   "name": "Clean trophy case, one ring",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "clean",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3408,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseClean_01.glb",
+   "thumb": "thumbs/SF_TrophyCaseClean_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseClean_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseClean_02",
+   "name": "Clean trophy case, two rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "clean",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 4908,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseClean_02.glb",
+   "thumb": "thumbs/SF_TrophyCaseClean_02.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseClean_02.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseClean_03",
+   "name": "Clean trophy case, three rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "clean",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5840,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseClean_03.glb",
+   "thumb": "thumbs/SF_TrophyCaseClean_03.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.28,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseClean_03.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Edge lips",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseGrown_01",
+   "name": "Grown trophy case, one ring",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3540,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseGrown_01.glb",
+   "thumb": "thumbs/SF_TrophyCaseGrown_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseGrown_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseGrown_02",
+   "name": "Grown trophy case, two rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5172,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseGrown_02.glb",
+   "thumb": "thumbs/SF_TrophyCaseGrown_02.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseGrown_02.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseGrown_03",
+   "name": "Grown trophy case, three rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6236,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseGrown_03.glb",
+   "thumb": "thumbs/SF_TrophyCaseGrown_03.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.28,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseGrown_03.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseRoyal_01",
+   "name": "Royal trophy case, one ring",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3492,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseRoyal_01.glb",
+   "thumb": "thumbs/SF_TrophyCaseRoyal_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseRoyal_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Niche walls",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseRoyal_02",
+   "name": "Royal trophy case, two rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5076,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseRoyal_02.glb",
+   "thumb": "thumbs/SF_TrophyCaseRoyal_02.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseRoyal_02.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Niche walls",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseRoyal_03",
+   "name": "Royal trophy case, three rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6092,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseRoyal_03.glb",
+   "thumb": "thumbs/SF_TrophyCaseRoyal_03.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.28,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseRoyal_03.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Niche walls",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseSalvage_01",
+   "name": "Salvage trophy case, one ring",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3552,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseSalvage_01.glb",
+   "thumb": "thumbs/SF_TrophyCaseSalvage_01.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_02",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseSalvage_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wall panels",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Posts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseSalvage_02",
+   "name": "Salvage trophy case, two rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5196,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseSalvage_02.glb",
+   "thumb": "thumbs/SF_TrophyCaseSalvage_02.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_03"
+   ],
+   "interactions": "models/SF_TrophyCaseSalvage_02.interactions.json",
+   "lights": 3,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wall panels",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Posts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCaseSalvage_03",
+   "name": "Salvage trophy case, three rings",
+   "type": "sci-fi/trophy-case/open",
+   "tags": [
+    "alien",
+    "case",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "open",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "trophy",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6272,
+   "size": [
+    1.0,
+    2.124,
+    1.005
+   ],
+   "glb": "models/SF_TrophyCaseSalvage_03.glb",
+   "thumb": "thumbs/SF_TrophyCaseSalvage_03.png",
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.38,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 1",
+     "short": "Ring 1",
+     "group": "Other"
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.83,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 2",
+     "short": "Ring 2",
+     "group": "Other"
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.28,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ring 3",
+     "short": "Ring 3",
+     "group": "Other"
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.782,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Honor",
+     "short": "Honor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SF_TrophyCaseRoyal_01",
+    "SF_TrophyCaseRoyal_02",
+    "SF_TrophyCaseRoyal_03",
+    "SF_TrophyCaseClean_01",
+    "SF_TrophyCaseClean_02",
+    "SF_TrophyCaseClean_03",
+    "SF_TrophyCaseGrown_01",
+    "SF_TrophyCaseGrown_02",
+    "SF_TrophyCaseGrown_03",
+    "SF_TrophyCaseSalvage_01",
+    "SF_TrophyCaseSalvage_02"
+   ],
+   "interactions": "models/SF_TrophyCaseSalvage_03.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wall panels",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Posts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Patches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCow_01",
+   "name": "Abducted cow trophy",
+   "type": "sci-fi/trophy/cow",
+   "tags": [
+    "abduction",
+    "alien",
+    "animal",
+    "award",
+    "beam",
+    "bronze",
+    "cow",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "tractor",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1354,
+   "size": [
+    0.2,
+    0.354,
+    0.2
+   ],
+   "glb": "models/SF_TrophyCow_01.glb",
+   "thumb": "thumbs/SF_TrophyCow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCorn_01",
+   "name": "Golden corn trophy",
+   "type": "sci-fi/trophy/golden-corn",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "circle",
+    "cob",
+    "corn",
+    "crop",
+    "farm",
+    "gold",
+    "interior",
+    "maize",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 900,
+   "size": [
+    0.16,
+    0.342,
+    0.16
+   ],
+   "glb": "models/SF_TrophyCorn_01.glb",
+   "thumb": "thumbs/SF_TrophyCorn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyHat_01",
+   "name": "Tinfoil hat trophy with glasses",
+   "type": "sci-fi/trophy/tinfoil-hat",
+   "tags": [
+    "aerial",
+    "alien",
+    "award",
+    "bronze",
+    "bust",
+    "foil",
+    "glasses",
+    "gold",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "tinfoil",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1096,
+   "size": [
+    0.176,
+    0.304,
+    0.163
+   ],
+   "glb": "models/SF_TrophyHat_01.glb",
+   "thumb": "thumbs/SF_TrophyHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyHat_02"
+   ],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyHat_02",
+   "name": "Tinfoil hat trophy with aerials",
+   "type": "sci-fi/trophy/tinfoil-hat",
+   "tags": [
+    "aerial",
+    "alien",
+    "antennae",
+    "award",
+    "bronze",
+    "bust",
+    "foil",
+    "gold",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "tinfoil",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 960,
+   "size": [
+    0.181,
+    0.329,
+    0.16
+   ],
+   "glb": "models/SF_TrophyHat_02.glb",
+   "thumb": "thumbs/SF_TrophyHat_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyHat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
     }
    ]
   },

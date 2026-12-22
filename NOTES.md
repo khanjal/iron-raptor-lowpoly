@@ -740,3 +740,16 @@ GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildin
 ## Grey saucer (2026-12-22)
 
 SH_GreySaucer_01 (`art/scripts/saucer.py`, brief `docs/assets/briefs/alien-ships.md`), the first of the ships by alien kind: an 18 m saucer whose middle lowers as a crew room 8 m across, with a ramp, a lift disc to the bridge and three legs; the site goes to 1,662 models. The ramp and the lift are `under` the pod, so the viewer moves them only with the pod down. Its lamps are listed as `surfaces` in the interactions file, for a game to light. **Looked at:** headless renders from round it, below, from the seats and inside; `audit.py` clipping and contact; the moving parts in the site's viewer. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the desk, terminals, trophy case and camera are empty slots.
+
+## Alien ship inside pieces (2026-12-22)
+
+`docs/assets/briefs/ship-interior.md`. Trophies: a cow in a tractor beam, a tinfoil hat and a golden ear of corn
+(`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). With the cases and consoles the site goes
+to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
+
+Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
+tried in a game engine; the game's reach and camera were not tried at the case.
+
+Helm consoles: three styles with the same controls, screens and use point (`art/scripts/ship_helm.py`). Lamps and screens on these and on
+the trophy cases are meshes of their own listed as `surfaces` in `interactions.json`, so `tools/make_manifest.py` accepts them without
+offering them as moving parts. Not done: the reach of each control was chosen for crew from 1.4 to 2.1 tall and not tried with a posed rig.
