@@ -3,7 +3,6 @@
 Plain data, no Blender: tools/build_site_assets.py (in Blender) reads BUILD, tools/make_manifest.py reads ASSETS.
 """
 
-CARS_PY = "cars.py"
 SHIPS_PY = "ships.py"
 INTERACTIVE_PY = "interactive.py"
 CONTENTS_PY = "contents.py"
@@ -48,6 +47,8 @@ SITE_IDS = {
     "GB_Diner_Cream_01": "GB_Diner_01",
     "GB_Diner_Cream_Damaged_01": "GB_Diner_Damaged_01",
 }
+# files published under a generator's name before it had a browser id of its own: not in the manifest, kept so that a direct link still loads
+KEPT_OLD = tuple(old for old in SITE_IDS if old.startswith("GV_") and "Tractor" not in old)
 ALIASES = {new: old for old, new in SITE_IDS.items()}        # browser id -> the id it had before
 
 
@@ -60,16 +61,9 @@ def site_id(generator_id):
 # kind "static": run the art script `script` with `globals`, keep the models in `ids`.
 # kind "people" / "animals" / "critters": one model at a time, then its clips; the dict maps the art script's key to the model id.
 BUILD = {
-    "cars_sedan": {"script": CARS_PY, "globals": {"CAR_LIST": ["Sedan"], "VARIANT_LIST": ["Blue", "Red"]},
-                       "ids": ["GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01"]},
-    "cars_taxi": {"script": CARS_PY, "globals": {"CAR_LIST": ["Taxi"], "VARIANT_LIST": ["Yellow"], "CONDITIONS": ["New"]}, "ids": ["GV_Taxi_Yellow_01"]},
-    "cars_van": {"script": CARS_PY, "globals": {"CAR_LIST": ["Van"], "VARIANT_LIST": ["Brown"], "CONDITIONS": ["New"]}, "ids": ["GV_Van_Brown_01"]},
-    "cars_police": {"script": CARS_PY, "globals": {"CAR_LIST": ["Police"], "VARIANT_LIST": ["Sheriff"], "CONDITIONS": ["New"]}, "ids": ["GV_Police_Sheriff_01"]},
-    "cars_ambulance": {"script": CARS_PY, "globals": {"CAR_LIST": ["Ambulance"], "CONDITIONS": ["New"]}, "ids": ["GV_Ambulance_White_01"]},
-    "cars_moto": {"script": CARS_PY, "globals": {"CAR_LIST": ["Motorcycle"], "VARIANT_LIST": ["Red"], "CONDITIONS": ["New"]}, "ids": ["GV_Motorcycle_Red_01"]},
-    "cars_tractor": {"script": CARS_PY, "globals": {"CAR_LIST": ["Tractor"], "VARIANT_LIST": ["Green", "Red"], "CONDITIONS": ["New"]},
-                         "ids": ["GV_Tractor_Green_01"]},
-    "cars_pickup": {"script": CARS_PY, "globals": {"CAR_LIST": ["Pickup"], "VARIANT_LIST": ["Blue"], "CONDITIONS": ["New"]}, "ids": ["GV_Pickup_Blue_01"]},
+    "cars_fresh": {"script": "fresh_site.py",
+                   "ids": ["GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01", "GV_Taxi_Yellow_01", "GV_Van_Brown_01", "GV_Police_Sheriff_01", "GV_Ambulance_White_01",
+                           "GV_Motorcycle_Red_01", "GV_Tractor_Green_01", "GV_Pickup_Blue_01"]},
     "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Dart"]}, "ids": ["SH_Scout_01", "SH_Dart_01"]},
     "ship_parts": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["parts"]},
                        "ids": ["SH_PowerCell_01", "SH_HullPanel_01", "SH_NavCrystal_01", "SH_EngineCoil_01", "SH_ThrusterNozzle_01", "SH_FuelCanister_01", "SH_ShieldEmitter_01",
@@ -216,6 +210,8 @@ PAINTS = {
     "GV_Tractor_01": {"base": "Green", "parts": {"Body": "tractor_green"}, "presets": {
         "Red": {"was": "GV_Tractor_Red_01", "set": {"Body": "cloth_red"}}, "Orange": {"set": {"Body": "orange_cat"}},
         "Blue": {"set": {"Body": "truck_blue"}}, "Yellow": {"set": {"Body": "paint_yellow"}}}},
+    "GV_Motorcycle_01": {"base": "Red", "parts": {"Body": "cloth_red"}, "presets": {
+        "Blue": {"set": {"Body": "truck_blue"}}, "Black": {"set": {"Body": "black"}}, "Green": {"set": {"Body": "tractor_green"}}}},
     "FD_Apple_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Leaf": "plant_green"}, "presets": {
         "Green": {"was": "FD_Apple_Green_01", "set": {"Skin": "#8FBF3A"}}, "Yellow": {"was": "FD_Apple_Yellow_01", "set": {"Skin": "#E8D25A"}},
         "Rotten": {"was": "FD_Apple_Rotten_01", "set": {"Skin": "#6F7F4A", "Leaf": "#6F7F4A"}}}},
@@ -269,10 +265,10 @@ def _a(id, name, type, tags, group=None):
 THEMED = {}
 
 _a("GV_Sedan_01", "Sedan", "vehicles/road/sedan", "modern urban suburban car blue red new civilian", "sedan")
-_a("GV_Sedan_Damaged_01", "Sedan, wrecked", "vehicles/road/sedan", "modern urban suburban car damaged wreck rusty abandoned", "sedan")
+_a("GV_Sedan_Damaged_01", "Sedan, wrecked", "vehicles/road/sedan", "modern urban suburban car damaged wreck crashed red abandoned", "sedan")
 _a("GV_Taxi_Yellow_01", "Taxi", "vehicles/road/taxi", "modern urban car yellow new cab service")
 _a("GV_Van_01", "Delivery van", "vehicles/road/van", "modern urban brown new delivery service")
-_a("GV_Police_Sheriff_01", "Sheriff's cruiser", "vehicles/road/police", "rural law enforcement car white new emergency sheriff")
+_a("GV_Police_Sheriff_01", "Sheriff's cruiser", "vehicles/road/police", "rural law enforcement car black white new emergency sheriff")
 _a("GV_Ambulance_White_01", "Ambulance", "vehicles/road/ambulance", "modern urban white new emergency medical van")
 _a("GV_Motorcycle_01", "Motorcycle", "vehicles/road/motorcycle", "modern red new bike two-wheeler")
 _a("GV_Tractor_01", "Tractor", "vehicles/farm/tractor", "rural farm green red new machine")

@@ -3,101 +3,13 @@
  "id": "GV_Sedan_Damaged_01",
  "space": "blender",
  "parts": {
-  "Hood": {
-   "kind": "hinge",
-   "axis": "x",
-   "pivot": [
-    -0.0474,
-    -0.9551,
-    0.6889
-   ],
-   "limit": -60.0,
-   "rest": -13.3
-  },
-  "Trunk": {
-   "kind": "hinge",
-   "axis": "x",
-   "pivot": [
-    0.0389,
-    0.9426,
-    0.7364
-   ],
-   "limit": 60.0,
-   "rest": 0.0
-  },
-  "Door_FR": {
-   "kind": "hinge",
-   "axis": "z",
-   "pivot": [
-    -0.9204,
-    -0.7886,
-    0.635
-   ],
-   "limit": 70.0,
-   "rest": 0.0
-  },
-  "Door_RR": {
-   "kind": "hinge",
-   "axis": "z",
-   "pivot": [
-    -0.884,
-    0.0105,
-    0.6424
-   ],
-   "limit": 70.0,
-   "rest": 23.4
-  },
-  "Wheel_FR": {
-   "kind": "spin",
-   "axis": "x",
-   "pivot": [
-    -0.8627,
-    -1.315,
-    0.3307
-   ],
-   "limit": 360.0,
-   "rest": 0.0
-  },
-  "Wheel_RR": {
-   "kind": "spin",
-   "axis": "x",
-   "pivot": [
-    -0.7397,
-    1.3821,
-    0.3556
-   ],
-   "limit": 360.0,
-   "rest": 0.0
-  },
-  "Door_FL": {
-   "kind": "hinge",
-   "axis": "z",
-   "pivot": [
-    0.8377,
-    -0.8689,
-    0.6451
-   ],
-   "limit": -70.0,
-   "rest": 0.0
-  },
-  "Door_RL": {
-   "kind": "hinge",
-   "axis": "z",
-   "pivot": [
-    0.8741,
-    -0.0697,
-    0.6525
-   ],
-   "limit": -70.0,
-   "rest": -17.1
-  },
   "Wheel_FL": {
    "kind": "spin",
    "axis": "x",
    "pivot": [
-    0.7357,
-    -1.388,
-    0.3398
+    0.82,
+    -1.35,
+    0.24
    ],
    "limit": 360.0,
    "rest": 0.0
@@ -106,13 +18,209 @@
    "kind": "spin",
    "axis": "x",
    "pivot": [
-    0.8586,
-    1.3091,
-    0.3647
+    0.82,
+    1.35,
+    0.33
    ],
    "limit": 360.0,
    "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.82,
+    -1.35,
+    0.33
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.82,
+    1.35,
+    0.33
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Door_FR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.885,
+    -0.824,
+    0.63
+   ],
+   "limit": 70.0,
+   "rest": 0.0
+  },
+  "Door_RR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.885,
+    0.3,
+    0.63
+   ],
+   "limit": 70.0,
+   "rest": 16.0
+  },
+  "Door_FL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.885,
+    -0.824,
+    0.63
+   ],
+   "limit": -70.0,
+   "rest": -38.0
+  },
+  "Door_RL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.885,
+    0.3,
+    0.63
+   ],
+   "limit": -70.0,
+   "rest": 0.0
+  },
+  "Hood": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.975,
+    0.9736
+   ],
+   "limit": -60.0,
+   "rest": -46.0
+  },
+  "GloveBox": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.43,
+    -0.769,
+    0.674
+   ],
+   "limit": -80.0,
+   "rest": 0.0
+  },
+  "Trunk": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    1.53,
+    0.975
+   ],
+   "limit": 60.0,
+   "rest": 11.0
   }
  },
- "slots": {}
+ "slots": {
+  "Glove_1": {
+   "position": [
+    -0.43,
+    -0.859,
+    0.68
+   ],
+   "size": [
+    0.3,
+    0.158,
+    0.12
+   ],
+   "part": null
+  },
+  "Seat_1": {
+   "position": [
+    0.43,
+    -0.17,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_2": {
+   "position": [
+    -0.43,
+    -0.17,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_3": {
+   "position": [
+    0.47,
+    0.75,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_4": {
+   "position": [
+    0.0,
+    0.75,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_5": {
+   "position": [
+    -0.47,
+    0.75,
+    0.5
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Cargo_1": {
+   "position": [
+    0,
+    1.76,
+    0.42
+   ],
+   "size": [
+    1.26,
+    1.05,
+    0.5
+   ],
+   "part": null
+  }
+ }
 }
