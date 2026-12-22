@@ -22,8 +22,6 @@ python tools/run_tests.py                     # unit tests, several modules at a
 python tools/check_site.py                    # manifest, GLBs, thumbnails, pivots, credit lines, page files
 ```
 
-On the owner's computer run only the modules of what you changed, one run at a time; GitHub runs the whole suite after a push (a draft is enough). Test workers are limited there by themselves (`tests/inworkers.py`, `LOWPOLY_WORKERS`): two whole runs once took all its memory.
-
 Report what each printed: PASS, FAIL or SKIPPED. **SKIPPED is not a pass**, and nothing here compiles or renders the Blender scripts in CI: if you changed `art/scripts/`, say which models you rebuilt and looked at, and which you did not. Never write "works" for something nobody ran or looked at. For anything visible in the browser, run the site locally and look (see `blender-assets`, "After the build").
 
 ## 4. Document it

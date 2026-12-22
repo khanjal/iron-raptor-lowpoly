@@ -12,7 +12,7 @@ AT_HOME = 4
 def workers(env=os.environ):
     """How many worker processes a module's tests may start."""
     asked = env.get("LOWPOLY_WORKERS", "")
-    if asked.isdigit() and int(asked):
+    if asked.isdecimal() and int(asked):
         return int(asked)
     return min(16 if env.get("GITHUB_ACTIONS") else AT_HOME, os.cpu_count() or 1)
 
