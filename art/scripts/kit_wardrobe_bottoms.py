@@ -136,20 +136,20 @@ def parted(ring):
     return [toward(0, 1), *ring[1:6], toward(6, 5), toward(6, 7), *ring[7:], toward(0, 11)]
 
 
-def skirt_stops(p):
+def skirt_stops(p, behind):
     """The leg's own stops; behind the knee the cloth goes with the shin from a little higher, so a heel kicked up does not come through it."""
     if p.y <= 0:
         return LEG_STOPS
-    return [(z + BEHIND if z in KNEE else z, name) for z, name in LEG_STOPS]
+    return [(z + behind if z in KNEE else z, name) for z, name in LEG_STOPS]
 
 
-def skirt_weights(p, _i=0):
+def skirt_weights(p, _i=0, behind=BEHIND):
     """The cloth on each side goes with that side's leg, weighted as the leg is at the same height, so the leg cannot pass through it; across the
     middle it is shared between the two."""
     left = max(0.0, min(1.0, .5 + p.x / (2 * PART)))
     out = {}
     for side, share in (("l", left), ("r", 1.0 - left)):
-        for bone, part in blend(max(p.z, .2), [(z, name.format(side)) for z, name in skirt_stops(p)]).items():
+        for bone, part in blend(max(p.z, .2), [(z, name.format(side)) for z, name in skirt_stops(p, behind)]).items():
             if bone != PELVIS:
                 out[bone] = out.get(bone, 0.0) + share * part
     for bone, part in blend(p.z, TORSO_STOPS).items():           # what the leg leaves to the hips
@@ -205,15 +205,15 @@ def short_skirt(colour="denim", belt="leather_brown"):
     return Piece(draw, ((TORSO, 0.0, 1.085), (LEG, hem + .05, 1.2)), ("bottom",), LAYERS["bottom"])
 
 
-def tube(f, rows, paints, border):
+def tube(f, rows, paints, border, behind=BEHIND):
     """A skirt's two walls and the strips that close them at the waist and hem."""
     f.skirted = rows[-1][0] < .6                      # a long one: its wearer crouches less deeply (gp_clips.squat)
     outer = [parted(f.torso_ring(*row)) for row in rows]
     walls = [.022] + [.012] * (len(rows) - 1)         # deeper at the waist, so the top edge reaches into whatever is worn inside it
     inner = [parted(f.torso_ring(z, a - d, b + d, c - d)) for (z, a, b, c), d in zip(rows, walls)]
-    outer_ids = [[f.s.vert(p, skirt_weights(p)) for p in ring] for ring in outer]
+    outer_ids = [[f.s.vert(p, skirt_weights(p, behind=behind)) for p in ring] for ring in outer]
     # an inner vertex moves exactly as the outer one beside it, so the two walls never cross
-    inner_ids = [[f.s.vert(p, skirt_weights(q)) for p, q in zip(ring, twin)] for ring, twin in zip(inner, outer)]
+    inner_ids = [[f.s.vert(p, skirt_weights(q, behind=behind)) for p, q in zip(ring, twin)] for ring, twin in zip(inner, outer)]
     first = len(f.s.faces)
     f.s.part()
     skirt_wall(f.s, outer_ids, paints)

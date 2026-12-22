@@ -40,9 +40,11 @@ def hand_over_shoulder(model, clip, key):
 
 
 class PeopleArms(unittest.TestCase):
+    WHOSE = PEOPLE[::2]          # every other one: test_people_arms_rest.py takes the others, and the runner runs the two side by side
+
     @classmethod
     def setUpClass(cls):
-        cls.people = [(asset, Skinned(ROOT / "site" / asset["glb"])) for asset in PEOPLE]
+        cls.people = [(asset, Skinned(ROOT / "site" / asset["glb"])) for asset in cls.WHOSE]
 
     def test_no_hand_comes_near_the_head(self):
         for asset, model in self.people:

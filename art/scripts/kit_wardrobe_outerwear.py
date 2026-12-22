@@ -1,6 +1,6 @@
 """Outerwear: jackets and coats, over any top (see kit_pieces)."""
 
-from kit_body import ARM, LEG, NECK, TORSO
+from kit_body import ARM, LEG, NECK, PELVIS, TORSO
 from kit_pieces import LAYERS, OUTER_EASE, SHIRT_EASE, SPINE, TOP_EASE, UNDER_EASE, Piece, armholes, piece, square, steps, torso_tube
 from kit_wardrobe_bottoms import skirt_rows, skirt_weights, tube, worn_over
 
@@ -36,18 +36,28 @@ def edges(f, rows, inside, paints):
 LAP = .995                 # below this height a coat rides on the thighs
 
 
-def ride(f, first):
-    """The tails of a coat, below the hips, ride on the thighs like a skirt, so that sitting and running do not bring a leg through them."""
+SEAT = (.83, .97)             # up this stretch (the upper end is the ring the trousers are widest at) the back of a long coat goes over to the hips, as the seat of the trousers under it does
+
+
+def ride(f, first, seat):
+    """The tails of a coat, below the hips, ride on the thighs like a skirt, so that sitting and running do not bring a leg through them. With `seat`,
+    the back stays on the hips as far as the seat does: a squat folds the thighs away from under it."""
     for i in range(first, len(f.s.verts)):
         if f.s.verts[i].z < LAP:
-            f.s.weights[i] = skirt_weights(f.s.verts[i])
+            p = f.s.verts[i]
+            weights = skirt_weights(p)
+            hips = max(0.0, min(1.0, (p.z - SEAT[0]) / (SEAT[1] - SEAT[0]))) if seat and p.y > 0 else 0.0
+            if hips:
+                weights = {bone: share * (1.0 - hips) for bone, share in weights.items()}
+                weights[PELVIS] = weights.get(PELVIS, 0.0) + hips
+            f.s.weights[i] = weights
 
 
-def coat(f, colour, look):
+def coat(f, colour, look, seat=False):
     """An open coat: look is (hem, sleeve end or 0 for none, the hem band's swatch or None, the edges' swatch or None). One shell a constant distance
     out, its front, hem and neck edges turned in to give it thickness. Returns the ray finder over it."""
     hem, end, band_colour, facing = look
-    zs = steps([1.07, 1.20, 1.33, 1.43, 1.505], hem, 1.525)
+    zs = steps([*((SEAT[1],) if seat else ()), 1.07, 1.20, 1.33, 1.43, 1.505], hem, 1.525)
     out = OUTER_EASE + (.008 if worn_over(f) else 0.0)      # a loose top underneath wants more room
     start, first = len(f.s.faces), len(f.s.verts)
     body = torso_tube(f, zs, out, lambda z: band_colour if band_colour and z < 1.07 else colour, gap)
@@ -60,7 +70,7 @@ def coat(f, colour, look):
         f.sleeves(body, end, lambda x: out - .006 if x < .3 else out - .018, lambda x: (facing or colour) if x > end - .045 else colour)
     else:
         armholes(f, body, colour)
-    ride(f, first)
+    ride(f, first, seat)
     return hit
 
 
@@ -81,7 +91,7 @@ def suit_jacket(colour="navy"):
     """A suit coat: one cloth throughout, longer than a work jacket, with a satin lapel down each side of the opening."""
     def draw(f, _head):
         start = len(f.s.faces)
-        coat(f, colour, (.93, .70, None, None))
+        coat(f, colour, (.93, .70, None, None), seat=True)
         for sgn in (1, -1):
             roll, peak, neck, fold = (gap(1.22), 1.22), (gap(1.42) + .052, 1.42), (gap(1.52) + .016, 1.52), (gap(1.43) - .006, 1.43)
             for shape in ((roll, peak, fold), (peak, neck, fold)):           # two triangles that share the fold
@@ -117,6 +127,9 @@ def vest(colour="leather_brown", trim="wood_dark"):
     return open_coat(colour, (.98, 0.0, None, trim))
 
 
+ROBE_BEHIND = .15           # the robe is longer than a skirt: behind the knee it goes with the shin from higher still, or a crouch brings the leg through it
+
+
 @piece
 def robe(colour="linen", sash="straw"):
     """A long robe: a high collar, wide open sleeves, a sash, and a skirt to the shins with a band down its front and round its hem."""
@@ -129,7 +142,7 @@ def robe(colour="linen", sash="straw"):
         collar = [f.torso_skin(z, ease) for z, ease in ((1.515, TOP_EASE + .004), (1.565, SHIRT_EASE + .006), (1.590, SHIRT_EASE + .008))]
         f.s.loft(collar, colour, SPINE, caps=(False, False))
         skirt = skirt_rows(f, hem, (1.085, TOP_EASE - .002))
-        tube(f, skirt, [colour] * (len(skirt) - 3) + [sash, sash], sash)
+        tube(f, skirt, [colour] * (len(skirt) - 3) + [sash, sash], sash, ROBE_BEHIND)
         f.s.inlay(start, square(-.018, .018, hem, 1.53), sash, lambda middle: middle.y < f.lean(middle.z))
         belt = [f.torso_skin(z, ease) for z, ease in ((1.050, SHIRT_EASE), (1.050, TOP_EASE + .010), (1.112, TOP_EASE + .010), (1.112, SHIRT_EASE))]
         rows = f.s.loft(belt, sash, f.torso_weights, caps=(False, False))

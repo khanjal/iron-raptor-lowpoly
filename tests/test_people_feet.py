@@ -11,9 +11,11 @@ from peoplerig import people  # noqa: E402
 
 
 class PeopleFeet(unittest.TestCase):
+    HALF = 0                     # every other one: test_people_feet_rest.py takes the others, and the runner runs the two side by side
+
     @classmethod
     def setUpClass(cls):
-        cls.models = people()
+        cls.models = dict(list(people().items())[cls.HALF::2])
 
     def test_a_walk_lands_and_stands_on_a_straight_leg(self):
         for name, model in self.models.items():
