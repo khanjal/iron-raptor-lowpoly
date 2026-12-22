@@ -91,6 +91,14 @@ def pole(soup, ends, radius, colour, cut=None, n=8):
     hp.solid(soup, rings, paint)
 
 
+def seated_pole(soup, ends, radius, colour, cut, top, n=6):
+    """A pole lying on a level surface at `top`: its lowest corners 2 mm into it, however its facets are turned."""
+    first = len(soup.verts)
+    pole(soup, ends, radius, colour, cut, n)
+    drop = min(v[2] for v in soup.verts[first:]) - (top - 0.002)
+    soup.verts[first:] = [(x, y, z - drop) for x, y, z in soup.verts[first:]]
+
+
 def _noise(*keys):
     """A number from 0 to 1 that is always the same for the same keys."""
     return (math.sin(sum(k * f for k, f in zip(keys, (12.9898, 78.233, 37.719)))) * 43758.5453) % 1.0

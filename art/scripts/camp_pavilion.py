@@ -176,7 +176,7 @@ def ash(soup):
 def logs(soup):
     for x, _way in fire_places():
         for u, lean in ((-0.07, 0.04), (0.07, -0.04)):
-            cb.pole(soup, ((x + u - lean, -0.3, MOUTH[1] + 0.065), (x + u + lean, 0.3, MOUTH[1] + 0.065)), 0.05, "wood_dark", "hair_blond", n=6)
+            cb.seated_pole(soup, ((x + u - lean, -0.3, MOUTH[1]), (x + u + lean, 0.3, MOUTH[1])), 0.05, "log", "hair_blond", MOUTH[1])
 
 
 class Pavilion:
@@ -233,7 +233,7 @@ class Pavilion:
         places = {}
         for n, (x, y) in enumerate(itertools.product(TABLES_X, TABLES_Y), 1):
             empty(f"Slot_PicnicTable{n}", (x, y, FLOOR), root)
-            places[f"PicnicTable{n}"] = {"position": [x, y, FLOOR], "size": list(TABLE)}
+            places[f"PicnicTable{n}"] = {"position": [x, y, FLOOR], "size": list(TABLE), "facing": 0}
         props_lib.INTERACTIONS[NAME] = {"parts": {}, "slots": places, "emitters": emitters}
         return root, coll
 

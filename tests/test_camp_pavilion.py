@@ -12,7 +12,7 @@ from tests import test_big_buildings as big
 from tests import test_nature
 from tests import test_paints
 from tests import walk
-from tests.test_camp_cabin import capsule, looked
+from tests.test_camp_cabin import capsule, firewood_foot, lies_on, looked
 from tests.test_camp_lookout import cross, ends, sloped
 from tests.test_outdoor_doors import MODELS
 
@@ -23,6 +23,7 @@ POSTS_X, POST_Y = (-5.2, -1.73, 1.73, 5.2), 3.55
 COLUMNS = (-3.47, 0.0, 3.47)            # the middles of the tables
 AISLE, PIER_GAP, FIRE_GAP = 1.2, 1.15, 1.2
 HEAD = 2.3
+HEARTH_TOP = 0.35                       # the floor of the two fireboxes
 HEARTH = (5.05, 0.0, FLOOR)             # the spot before the fireplace
 NARROW_ROWS = 1.15                      # rows this far from the middle leave less than a walker's width
 # between every two posts that have a way between them: the long sides, the west end, the two sides of the fireplace
@@ -189,6 +190,20 @@ class Pavilion(unittest.TestCase):
         emitters = json.loads((MODELS / (MODEL + ".interactions.json")).read_text(encoding="utf-8"))["emitters"]
         for name in ("Light_Fire1", "Light_Fire2"):
             self.assertEqual(["Fire", "Burning"], emitters[name]["option"])
+
+    def test_the_firewood_lies_on_the_hearth(self):
+        """The logs are there with the fire out and burning alike."""
+        foot = firewood_foot(MODEL)
+        self.assertTrue(lies_on(foot, HEARTH_TOP), foot)
+        self.assertFalse(lies_on(HEARTH_TOP + 0.017, HEARTH_TOP))
+
+    def test_each_table_slot_takes_the_real_table_as_it_faces(self):
+        (x0, x1), (y0, y1) = rect(table_model())
+        for name, slot in big.loaded(MODEL).slots.items():
+            with self.subTest(name):
+                self.assertEqual(0, slot["facing"])
+                self.assertAlmostEqual(x1 - x0, slot["size"][0], delta=0.01)
+                self.assertAlmostEqual(y1 - y0, slot["size"][1], delta=0.01)
 
     def test_no_two_colours_lie_in_one_plane(self):
         self.assertEqual([], looks()[flicker])

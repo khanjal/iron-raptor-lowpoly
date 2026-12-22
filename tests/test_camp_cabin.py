@@ -8,6 +8,8 @@ import unittest
 from tests import building_checks as checks
 from tests import house_checks
 from tests import inworkers
+from tests import test_nature
+from tests import test_paints
 from tests import test_big_buildings as big
 from tests import walk
 from tests.test_outdoor_doors import MODELS
@@ -67,6 +69,17 @@ def past_the_shut_back_door():
     axis, line, middle, thick = DOORWAYS[BACK]
     return [n for n in range(12)
             if not checks._block(near, (axis, line, thick, middle - 0.6 + n / 10, middle - 0.5 + n / 10, FLOOR + 0.3, 1.5))]
+
+
+def firewood_foot(model):
+    """The height of the lowest point of the firewood (the only thing of the swatch "log")."""
+    triangles, cells = test_nature.coloured(MODELS / (model + ".glb"))
+    return min(p[1] for tri, (column, row) in zip(triangles, cells) if test_paints.ENTRIES[row * 16 + column][0] == "log" for p in tri)
+
+
+def lies_on(foot, top):
+    """Whether something whose lowest point is `foot` lies on a surface at `top`: at it, or up to 4 mm in."""
+    return top - 0.004 <= foot <= top + 1e-4
 
 
 def flicker():
@@ -139,6 +152,12 @@ class RangerCabin(unittest.TestCase):
         self.assertEqual(("Fire", "Out", ["Out", "Burning"]), (fire["name"], fire["default"], [c["name"] for c in fire["choices"]]))
         emitters = json.loads((MODELS / (MODEL + ".interactions.json")).read_text(encoding="utf-8"))["emitters"]
         self.assertEqual(["Fire", "Burning"], emitters["Light_Fire"]["option"])
+
+    def test_the_firewood_lies_on_the_hearth(self):
+        """The logs are there with the fire out and burning alike."""
+        top = FLOOR + 0.05
+        self.assertTrue(lies_on(firewood_foot(MODEL), top), firewood_foot(MODEL))
+        self.assertFalse(lies_on(top + 0.017, top))
 
     def test_the_beams_leave_headroom(self):
         heights = checks.columns(checks.body_of(MODEL))

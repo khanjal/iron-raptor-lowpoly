@@ -31,10 +31,11 @@ BASINS = (-1.45, -0.8, -0.15)
 DRAIN = (1.6, 0.07)                  # its place from the middle and half its width
 TILE = 0.45
 SHOWER_TILE = 0.2
+PORCH_EAVE, PORCH_HEAD = (-5.65, 2.45), (-D + 0.01, 2.72)      # (y, underside) of the porch roofs
 BAND = (FLOOR + 1.2, FLOOR + 1.4)      # the blue row of tiles
 BLOCK_LONG, BLOCK_HIGH, JOINT = 0.6, 0.3, 0.012
 RAIL = 2.345                          # the shower curtains' rail, from the middle of the house
-BENCH = (1.95, -3.39)
+BENCH = (1.95, -3.43)
 MEN, WOMEN = "Men", "Women"
 
 C = {"block": "concrete", "block2": "fur_grey", "mortar": "office_grey", "board": "wood_light", "board2": "tan", "inside": "cream",
@@ -112,7 +113,7 @@ def blocks(soup, axis, run, faces, top, back):
     skin(soup, to3, block_rows(run, top), block_paint, (back, C["trim"]))
 
 
-def siding_paint(normal, centre):
+def siding_paint(_normal, centre):
     """Boards with a thin line between them."""
     return C["board2" if (centre[2] - BLOCK) % 0.2 > 0.2 - JOINT else "board"]
 
@@ -299,6 +300,12 @@ def stall_door(a):
     return leaf, hinge
 
 
+def porch_under(y):
+    """The height of a porch roof's underside at y."""
+    (ya, za), (yb, zb) = PORCH_EAVE, PORCH_HEAD
+    return za + (zb - za) * (y - ya) / (yb - ya)
+
+
 def screen_half(soup):
     """The screen before the entrance with its two posts, and the beams that carry the porch roof."""
     middle = sum(SCREEN_Y) / 2
@@ -309,8 +316,12 @@ def screen_half(soup):
     soup.box((POSTS[0], POSTS[1]), (SCREEN_Y[0] - 0.025, SCREEN_Y[1] + 0.025), (FLOOR + 1.99, FLOOR + 2.05), C["trim"])
     for x in POSTS:
         soup.box((x - 0.07, x + 0.07), (middle - 0.07, middle + 0.07), (FLOOR, 2.4), C["trim"])
-        hp.prism_x(soup, [(middle, 2.33), (-D + 0.02, 2.58), (-D + 0.02, 2.73), (middle, 2.48)], (x - 0.05, x + 0.05), C["trim"])
-    soup.box((POSTS[0] - 0.12, POSTS[1] + 0.12), (middle - 0.06, middle + 0.06), (2.31, 2.475), C["trim"])
+        wall = -D + 0.02                        # the rafter's top 6 mm into the roof
+        hp.prism_x(soup, [(middle, porch_under(middle) - 0.144), (wall, porch_under(wall) - 0.144), (wall, porch_under(wall) + 0.006),
+                          (middle, porch_under(middle) + 0.006)], (x - 0.05, x + 0.05), C["trim"])
+    near, far = middle - 0.06, middle + 0.06
+    hp.prism_x(soup, [(near, 2.31), (far, 2.31), (far, porch_under(far) + 0.004), (near, porch_under(near) + 0.004)],
+               (POSTS[0] - 0.12, POSTS[1] + 0.12), C["trim"])
 
 
 def mirrored(soup, part):
@@ -402,14 +413,14 @@ def roof(soup):
         slope(soup, (-W - 0.3, W + 0.3), (0.0, RIDGE), (way * EAVE, under(EAVE)), 0.11)
     soup.box((-W - 0.32, W + 0.32), (-0.1, 0.1), (RIDGE + 0.07, RIDGE + 0.17), C["trim"])
     for x in ((POSTS[0] - 0.25, POSTS[1] + 0.25), (-POSTS[1] - 0.25, -POSTS[0] + 0.25)):
-        slope(soup, x, (-D + 0.01, 2.72), (-5.65, 2.45), 0.08)
+        slope(soup, x, PORCH_HEAD, PORCH_EAVE, 0.08)
 
 
 # ----- the model ----------------------------------------------------------------------------------------------------------
 def utility_door():
     hinge = (-0.645, D + 0.017, FLOOR)
     leaf = bp.Solids()
-    leaf.box((hinge[0] + 0.004, 0.64), (hinge[1] - 0.045, hinge[1]), (FLOOR + 0.006, FLOOR + 2.23), C["door"])
+    leaf.box((hinge[0] + 0.011, 0.634), (hinge[1] - 0.045, hinge[1]), (FLOOR + 0.006, FLOOR + 2.23), C["door"])
     leaf.box((0.46, 0.58), (hinge[1] - 0.1, hinge[1] + 0.055), (FLOOR + 1.0, FLOOR + 1.04), C["iron"])
     return leaf, hinge
 
@@ -430,18 +441,21 @@ def doors():
 
 
 def slots():
-    """{name: (position, size)} of the fixtures' places and the rooms."""
+    """{name: (position, size, facing)} of the fixtures' places and the rooms. A fixture's model (GH_Toilet_01, GH_Sink_Bath_01,
+    GH_Mirror_01, GH_Bench_01) is put at the position and turned by `facing`, degrees about Z from -Y; the size is as it then lies. A room
+    has no facing."""
     out = {}
     for way, who in ((1, WOMEN), (-1, MEN)):
+        inward, outward = (90, 270) if way > 0 else (270, 90)         # looking from the utility wall, and from the outer wall
         for n, (a, b) in enumerate(stall_spans(), 1):
-            out[f"Toilet{who}{n}"] = ((way * (W - T - 0.33), (a + b) / 2, FLOOR), (0.6, 0.45, 0.7))
+            out[f"Toilet{who}{n}"] = ((way * (W - T - 0.31), (a + b) / 2, FLOOR), (0.58, 0.42, 0.66), outward)
         for n, y in enumerate(BASINS, 1):
-            out[f"Basin{who}{n}"] = ((way * (UTILITY[1] + 0.22), y, FLOOR), (0.43, 0.55, 1.05))
-            out[f"Mirror{who}{n}"] = ((way * (UTILITY[1] + 0.018), y, FLOOR + 1.15), (0.036, 0.6, 0.9))
-        out[f"Bench{who}"] = ((way * BENCH[0], BENCH[1], FLOOR), (1.5, 0.45, 0.45))
+            out[f"Basin{who}{n}"] = ((way * (UTILITY[1] + 0.214), y, FLOOR), (0.43, 0.55, 1.05), inward)
+            out[f"Mirror{who}{n}"] = ((way * (UTILITY[1] + 0.018), y, FLOOR + 1.5), (0.036, 0.5, 0.7), inward)
+        out[f"Bench{who}"] = ((way * BENCH[0], BENCH[1], FLOOR), (1.5, 0.43, 0.48), 180)
         middle = way * (UTILITY[1] + W - T) / 2
-        out[f"Room_{who}"] = ((middle, 0.0, FLOOR), (W - T - UTILITY[1], 2 * BACK, CEILING - FLOOR))
-    out["Room_Utility"] = ((0.0, 0.0, FLOOR), (2 * UTILITY[0], 2 * BACK, CEILING - FLOOR))
+        out[f"Room_{who}"] = ((middle, 0.0, FLOOR), (W - T - UTILITY[1], 2 * BACK, CEILING - FLOOR), None)
+    out["Room_Utility"] = ((0.0, 0.0, FLOOR), (2 * UTILITY[0], 2 * BACK, CEILING - FLOOR), None)
     return out
 
 
@@ -481,11 +495,13 @@ class Bathhouse:
             thing(name, leaf, hinge, floor, (0.0, 0.0, FLOOR))
             parts[name] = {"kind": "hinge", "axis": "z", "pivot": [round(v, 4) for v in hinge], "limit": limit, "rest": 0.0}
         places = {}
-        for name, (at, size) in slots().items():
+        for name, (at, size, turn) in slots().items():
             slot = bpy.data.objects.new(f"{pre}Slot_{name}", None)
             coll.objects.link(slot)
             slot.parent, slot.location = root, at
             places[name] = {"position": [round(v, 4) for v in at], "size": [round(v, 4) for v in size]}
+            if turn is not None:
+                places[name]["facing"] = turn
         props_lib.INTERACTIONS[NAME] = {"parts": parts, "slots": places}
         return root, coll
 
