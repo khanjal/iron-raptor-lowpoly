@@ -1,21 +1,11 @@
 """The beetles: ladybug, green beetle, firefly, scarab, stag beetle and weevil (shapes: insect_shapes.py; the brief: docs/assets/briefs/insects.md)."""
 
-from insect_shapes import (BLACK, DARK, GLASS, LEAF_DARK, RED, RUST, V, WHITE, antenna, ball, body, critter, dome, dot, eye, legs, part,
-                           plate, tube)
+from insect_shapes import (BLACK, DARK, GLASS, LEAF_DARK, RED, RUST, WHITE, antenna, ball, body, critter, disc, dome, dome_rings, eye, facet, legs,
+                           loft, part, patch, plate, ring, side, tube)
 
 GROUP = "beetles"
 WALK = "walk"                                              # the motion insect_anim keys
 NAVY, SHELL, GLOW = "navy", "beetle_green", "glow_amber"
-
-
-def facet_spot(p, rings, i, j, inner, r):
-    """A spot in the middle of a dome's facet (between stations i, i+1 and angles j, j+1)."""
-    q = [rings[i][j], rings[i][j + 1], rings[i + 1][j + 1], rings[i + 1][j]]
-    c = sum(q, V()) / 4
-    nv = (q[2] - q[0]).cross(q[3] - q[1])
-    if nv.dot(c - V(inner)) < 0:
-        nv = -nv
-    dot(p, BLACK, c, nv, r, n=6, rise=0.16)
 
 
 def walker_legs(p, hips, feet, radii, colour=BLACK, knee_z=1.0):
@@ -35,17 +25,16 @@ def ladybug(p):
     stations = [(-2.5, 2.7, 2.3), (-1.2, 3.8, 3.3), (0.7, 4.15, 3.7), (2.6, 3.5, 3.1), (3.9, 2.2, 1.9), (4.75, 0, 0)]
     for s in (-1, 1):
         with part(p, "Elytron", s, (s * 0.3, -2.4, 4.0)):
-            rings = dome(p, RED, s, stations, 1.4)
-            for i, j, r in ((1, 1, 1.25), (3, 0, 0.95), (3, 1, 0.9)):
-                facet_spot(p, rings, i, j, (0, 0.7, 1.4), r)
+            rings = dome_rings(s, stations, 1.4)
+            marks = [facet(BLACK, rings, i, j, k) for i, j, k in ((1, 1, 0.95), (3, 0, 0.9), (3, 1, 0.82))]
+            marks.append(disc(BLACK, (0, -1.9, 4.2), (0, 0, 1), 1.0, n=8, reach=1.5))           # the seventh spot, half on each cover
+            dome(p, RED, s, stations, 1.4, marks=marks)
     body(p, BLACK, [(-2.7, 1.45, 2.0, 1.0, 0.85), (-0.5, 1.45, 2.8, 0.95, 0.95), (2.2, 1.45, 2.4, 0.85, 0.85), (4.1, 1.45, 0, 0)])
-    ball(p, BLACK, (0, -2.0, 3.75), (1.0, 1.05, 0.7), rings=1)                                  # the seventh spot, on the suture
-    body(p, BLACK, [(-4.3, 2.0, 1.6, 1.3, 0.7), (-3.3, 2.2, 2.7, 2.1, 0.85), (-2.1, 2.15, 2.7, 2.0, 0.8)], n=6)
+    pronotum = [ring(-4.3, 2.0, 1.6, 1.3, 0.7, n=6), ring(-3.3, 2.2, 2.7, 2.1, 0.85, n=6), ring(-2.1, 2.15, 2.7, 2.0, 0.8, n=6)]
+    loft(p, BLACK, pronotum, marks=[facet(WHITE, pronotum, 0, j, 0.82) for j in (0, 4)])                  # the white cheeks
     body(p, BLACK, [(-5.9, 1.95, 0.9, 0.6), (-5.0, 2.15, 1.7, 1.15), (-4.0, 1.95, 1.4, 0.9)], n=6)
     for s in (-1, 1):
-        dot(p, WHITE, (s * 1.75, -3.8, 3.3), (s * 0.55, -0.55, 0.62), 0.9, rise=0.1)
-        eye(p, s, (1.3, -5.3, 2.6), (0.6, 0.65, 0.65))
-        dot(p, WHITE, (s * 1.5, -5.85, 2.85), (s * 0.3, -1, 0.3), 0.2, n=4, rise=0.06)
+        eye(p, s, (1.3, -5.3, 2.6), (0.6, 0.65, 0.65), glint=0.2)
         with part(p, "WingH", s, (s * 0.7, -1.4, 2.5)):
             plate(p, [(s * x, y, 2.45) for x, y in ((0.4, -1.0), (2.0, -0.5), (2.5, 1.6), (1.4, 3.3), (0.4, 3.1))], GLASS, thick=0.1)
         antenna(p, s, [(0.6, -5.0, 2.4), (1.25, -5.9, 2.85), (1.65, -6.35, 2.9)], 0.15, club=0.36)
@@ -56,13 +45,13 @@ def ladybug(p):
 def green_beetle(p):
     """A metallic green chafer: a big domed back split by a black seam, a wide collar, a small black head with fanned clubs on its feelers."""
     stations = [(-2.4, 6.4, 5.0), (0.5, 8.6, 7.0), (5.0, 9.0, 7.6), (9.5, 7.4, 6.2), (13.0, 4.6, 3.2), (15.0, 0, 0)]
+    marks = [patch(LEAF_DARK, [(-2.6, -3.0, 10.5), (2.6, -3.0, 10.5), (0, 1.8, 11.5)], reach=4.0),           # the scutellum
+             patch(BLACK, [(-0.55, -3.0, 10.0), (0.55, -3.0, 10.0), (0.55, 16.0, 10.0), (-0.55, 16.0, 10.0)], reach=9.0)]       # the seam
     for s in (-1, 1):
-        rings = dome(p, lambda i, j, side=s: LEAF_DARK if j == 0 else SHELL, s, stations, 4.6, suture=0.25)
-    tube(p, BLACK, [(0, q[3].y, q[3].z + 0.05) for q in rings[:-1]], [0.5] * (len(rings) - 1))                 # the seam
+        dome(p, lambda i, j: LEAF_DARK if j == 0 else SHELL, s, stations, 4.6, suture=0.25, marks=marks)
     body(p, BLACK, [(-6.0, 4.8, 4.0, 1.6, 2.0), (0.0, 4.8, 6.0, 1.0, 2.4), (8.0, 4.8, 5.0, 1.0, 2.0), (13.5, 4.8, 0, 0)])
-    body(p, lambda i, j: LEAF_DARK if j in (2, 5) else SHELL,
+    body(p, lambda i, j: LEAF_DARK if side(8, j) == 3 else SHELL,
          [(-8.6, 6.4, 3.4, 2.6, 2.0), (-6.0, 7.0, 6.0, 3.9, 2.6), (-3.0, 7.0, 6.6, 3.8, 2.6), (-2.2, 6.8, 5.6, 3.0, 2.4)], n=8)
-    dot(p, LEAF_DARK, (0, -0.5, 10.0), (0, -0.4, 1), 2.0, n=3, rise=0.25)                      # the scutellum
     body(p, BLACK, [(-13.0, 5.4, 1.8, 1.0), (-11.4, 6.0, 3.0, 2.2), (-8.4, 6.2, 3.0, 2.2), (-7.6, 6.2, 2.0, 1.6)], n=6)
     for s in (-1, 1):
         eye(p, s, (2.9, -11.0, 6.8), (1.2, 1.3, 1.2), glint=0.4)
@@ -78,8 +67,8 @@ def firefly(p):
         dome(p, lambda i, j: BLACK if j == 0 else DARK, s, stations, 2.3)
     body(p, lambda i, j: GLOW if i >= 2 else BLACK,
          [(-1.8, 2.0, 1.2, 0.6, 0.7), (1.0, 2.0, 1.6, 0.6, 0.9), (3.4, 1.9, 1.7, 0.6, 1.1), (5.2, 1.9, 1.5, 1.0, 1.0), (6.6, 1.9, 0, 0)])
-    body(p, RED, [(-4.6, 2.8, 1.2, 0.5, 0.5), (-3.8, 3.0, 2.1, 1.1, 0.7), (-1.8, 3.1, 1.9, 1.2, 0.8)])
-    dot(p, BLACK, (0, -3.1, 4.05), (0, -0.2, 1), 0.7, rise=0.1)
+    body(p, RED, [(-4.6, 2.8, 1.2, 0.5, 0.5), (-3.8, 3.0, 2.1, 1.1, 0.7), (-1.8, 3.1, 1.9, 1.2, 0.8)],
+         marks=[disc(BLACK, (0, -3.0, 4.2), (0, 0, 1), 0.7, n=6, reach=1.0)])
     body(p, BLACK, [(-5.7, 2.2, 0.5, 0.4), (-5.0, 2.4, 1.0, 0.8), (-4.0, 2.4, 0.8, 0.7)], n=6)
     for s in (-1, 1):
         eye(p, s, (0.95, -5.1, 2.6), (0.62, 0.7, 0.7), glint=0.2)
@@ -126,7 +115,7 @@ def stag_beetle(p):
 @critter(GROUP, "Weevil", "GN_Weevil_01", WALK, 11.1, -1.66)
 def weevil(p):
     """A fat ridged pear of a back and a snout as long as its thorax, curved down, with elbowed feelers half way along it."""
-    body(p, lambda i, j: RUST if j in (1, 6) else DARK,
+    body(p, lambda i, j: RUST if side(8, j) == 1 else DARK,
          [(-0.4, 2.6, 1.0, 1.0, 0.8), (0.8, 3.0, 2.1, 2.0, 1.4), (2.6, 3.1, 2.5, 2.3, 1.6), (4.2, 2.8, 1.9, 1.7, 1.2), (5.2, 2.3, 0, 0)])
     body(p, DARK, [(-2.4, 2.5, 0.9, 0.9, 0.7), (-1.4, 2.8, 1.5, 1.4, 1.1), (0.0, 2.7, 1.2, 1.1, 0.9)], n=6)
     ball(p, RUST, (0, -2.7, 2.7), (1.05, 1.0, 1.05), rings=2)

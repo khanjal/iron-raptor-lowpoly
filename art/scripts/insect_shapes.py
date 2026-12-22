@@ -2,6 +2,9 @@
 
 A model is a function `build(p)` registered with @critter. Every body part is one closed, tapered surface with its colours painted on whole faces, so
 colours end on edges; limbs are tubes that taper through their joints. What moves goes inside moving() (a bone in the rigged build, see insect_anim.py).
+
+A marking (a spot, a stripe, a glint) is colour in the surface, never a piece standing on it: pass `marks=` (see disc() and patch()) to the surface it is on,
+which is cut along the mark's outline so that the colour lies exactly in it (insect_marks.py).
 """
 
 from contextlib import nullcontext
@@ -9,8 +12,10 @@ from math import cos, pi, sin
 
 import bmesh
 from mathutils import Vector
+from mathutils.geometry import intersect_ray_tri
 
 import props_lib
+from insect_marks import inlay
 
 V = Vector
 MM = 0.001
@@ -92,8 +97,45 @@ def fit(p, size, centre, span):
 # ----------------------------------------------------------------------------------------------------------------------
 # Surfaces
 # ----------------------------------------------------------------------------------------------------------------------
-def solid(p, faces):
-    """faces: [(colour, [points])] of one closed surface. Points that coincide are welded, normals turned outwards, then each face goes to its colour."""
+def side(n, j):
+    """How far face j of an n-sided ring is from the top: 0 is the top face, 1 the pair beside it, and so on. Mirrored faces give the same number."""
+    k = (j + 1) % n
+    return min(k, n - k)
+
+
+def disc(colour, centre, normal, r, n=8, long=1.0, both=False, reach=1.0):
+    """A round (n-sided) mark of radius r, seen along `normal`; long stretches it along the second axis (Y when seen from above)."""
+    d = V(normal).normalized()
+    a = V((0, 0, 1)).cross(d)
+    a = a.normalized() if a.length > 1e-3 else V((1, 0, 0))
+    b = d.cross(a)
+    c = V(centre)
+    pts = [c + a * (cos(2 * pi * (k + 0.5) / n) * r) + b * (sin(2 * pi * (k + 0.5) / n) * r * long) for k in range(n)]
+    return (colour, pts, d, both, r * max(long, 1.0) + reach)
+
+
+def facet(colour, rings, i, j, scale=0.85, cut=0.28):
+    """A rounded spot drawn inside face (i, j) of a loft's rings: the face's own outline drawn in by `scale`, its corners cut off."""
+    n = max(len(r) for r in rings)
+    q = [rings[i][j], rings[i][(j + 1) % n], rings[i + 1][(j + 1) % n], rings[i + 1][j]]
+    mid = sum(q, V()) / 4
+    inner = [mid + (c - mid) * scale for c in q]
+    pts = [inner[k].lerp(inner[(k + d) % 4], cut) for k in range(4) for d in (-1, 1)]
+    normal = (q[2] - q[0]).cross(q[3] - q[1])
+    if normal.dot(mid - sum((c for r in rings for c in r), V()) / sum(len(r) for r in rings)) < 0:
+        normal = -normal
+    return (colour, pts, normal.normalized(), False, 1.0)
+
+
+def patch(colour, pts, normal=(0, 0, 1), both=False, reach=3.0):
+    """A mark of any outline: points (near the surface), seen along `normal`. both marks the far face of a thin wing too; reach is how far (mm) from
+    the points, along normal, the surface may be. A concave outline has to lie within one face."""
+    return (colour, [V(q) for q in pts], V(normal).normalized(), both, reach)
+
+
+def solid(p, faces, marks=None):
+    """faces: [(colour, [points])] of one closed surface. Points that coincide are welded, normals turned outwards, the marks cut into it, then each
+    face goes to its colour."""
     bm = bmesh.new()
     welded, names, made = {}, [], []
     for colour, pts in faces:
@@ -103,10 +145,11 @@ def solid(p, faces):
         made.append(bm.faces.new(verts))
         names.append(colour)
     bmesh.ops.recalc_face_normals(bm, faces=made)
-    for face, colour in zip(made, names):
-        out = p._bm(colour)
-        out.faces.new([out.verts.new(v.co) for v in face.verts])
+    done = [(colour, [v.co.copy() for v in face.verts]) for face, colour in zip(made, names)]
     bm.free()
+    for colour, pts in inlay(done, marks) if marks else done:
+        out = p._bm(colour)
+        out.faces.new([out.verts.new(q) for q in pts])
 
 
 def _welded(bm, welded, pts):
@@ -120,7 +163,7 @@ def _welded(bm, welded, pts):
     return verts
 
 
-def loft(p, colour, rings):
+def loft(p, colour, rings, marks=None):
     """A surface through cross-sections of equal size (a ring of one point is a tip). colour: a name, or f(segment, side) -> name."""
     pick = colour if callable(colour) else (lambda i, j: colour)
     n = max(len(r) for r in rings)
@@ -132,7 +175,7 @@ def loft(p, colour, rings):
     for end, seg in ((rings[0], 0), (rings[-1], len(rings) - 2)):
         if len(end) > 2:
             faces.append((pick(seg, 0), list(end)))
-    solid(p, faces)
+    solid(p, faces, marks)
 
 
 def ring(y, z, rx, up, down=None, n=8, x=0.0, fuzz=0.0):
@@ -145,17 +188,17 @@ def ring(y, z, rx, up, down=None, n=8, x=0.0, fuzz=0.0):
         t = 2 * pi * (j + 0.5) / n
         c = cos(t)
         h = up if c > 0 else low
-        grow = 1.0 + fuzz * (1 if j % 2 else -1)
+        grow = 1.0 + fuzz * (-1 if min(j, n - 1 - j) % 2 else 1)
         out.append(V((x + rx * sin(t) * grow, y, z + h * c * grow)))
     return out
 
 
-def body(p, colour, stations, n=8):
+def body(p, colour, stations, n=8, marks=None):
     """A loft along Y through stations (y, z, half width, height above[, height below])."""
-    loft(p, colour, [ring(*s[:4], *s[4:5], n=n) for s in stations])
+    loft(p, colour, [ring(*s[:4], *s[4:5], n=n) for s in stations], marks)
 
 
-def ball(p, colour, c, r, n=6, rings=2):
+def ball(p, colour, c, r, n=6, rings=2, marks=None):
     cx, cy, cz = c
     rx, ry, rz = r
     out = []
@@ -163,7 +206,7 @@ def ball(p, colour, c, r, n=6, rings=2):
         phi = pi * k / (rings + 1)
         s = sin(phi) if 0 < k <= rings else 0.0
         out.append(ring(cy - ry * cos(phi), cz, rx * s, rz * s, n=n, x=cx))
-    loft(p, colour, out)
+    loft(p, colour, out, marks)
 
 
 def tube(p, colour, pts, radii, n=3):
@@ -182,7 +225,7 @@ def tube(p, colour, pts, radii, n=3):
     loft(p, (lambda i, j: colour[i]) if isinstance(colour, list) else colour, rings)
 
 
-def plate(p, outline, fill, rim=None, thick=0.25, inset=0.8):
+def plate(p, outline, fill, rim=None, thick=0.25, inset=0.8, marks=None):
     """A thin wing or flap: outline points (3D), inside colour `fill`, and a band of `rim` (a name, or one per edge) inset to `inset` of the outline."""
     out = [V(q) for q in outline]
     mid = sum(out, V()) / len(out)
@@ -195,7 +238,7 @@ def plate(p, outline, fill, rim=None, thick=0.25, inset=0.8):
             faces.append((fill, [q + dz for q in out]))
         else:
             faces.extend(_banded(out, mid, inset, dz, fill, edge))
-    solid(p, faces)
+    solid(p, faces, marks)
 
 
 def _banded(out, mid, inset, dz, fill, edge):
@@ -208,28 +251,77 @@ def _banded(out, mid, inset, dz, fill, edge):
     return faces
 
 
-def dot(p, colour, c, normal, r, n=6, rise=0.12):
-    """A low cone of colour sitting on a surface at c: its rim is sunk, its middle raised, so it never shares a plane with what it marks."""
-    nv = V(normal).normalized()
-    a = nv.orthogonal().normalized()
-    b = nv.cross(a)
-    c = V(c)
-    spoke = [a * cos(2 * pi * j / n) + b * sin(2 * pi * j / n) for j in range(n)]
-    rim = [c + d * r - nv * 0.22 for d in spoke]
-    top = [c + d * r * 0.8 + nv * rise for d in spoke]
-    faces = [(colour, [rim[j], rim[(j + 1) % n], top[(j + 1) % n], top[j]]) for j in range(n)]
-    solid(p, faces + [(colour, top)])
+def height(p, x, y):
+    """The top of the body built so far at (x, y), or None beyond its edge."""
+    best = None
+    for bm in p.parts.values():
+        for f in bm.faces:
+            q = [v.co for v in f.verts]
+            for i in range(1, len(q) - 1):
+                hit = intersect_ray_tri(q[0], q[i], q[i + 1], V((0, 0, -1)), V((x, y, 1000.0)), True)
+                if hit is not None and (best is None or hit.z > best):
+                    best = hit.z
+    return best
+
+
+def cover(p, colour, s, rows, lift=0.2, thick=0.5, vein=None, tail=0.0):
+    """A thin wing cover of side s lying on the back: rows (y, inner x, outer x) from the front. Its top follows the body `lift` above it and its
+    underside is sunk in the body, so there is no step or daylight under it; past the body's end it runs on, falling `tail` per unit of y. vein is
+    the colour of a narrow strip along it."""
+    across = (0.0, 0.45, 0.62, 1.0) if vein else (0.0, 0.45, 1.0)
+    grid, before, last = [], None, [0.0] * len(across)
+    for y, inner, outer in rows:
+        xs = [inner + (outer - inner) * u for u in across]
+        found = [height(p, x if abs(x) > 0.02 else 0.02, y) for x in xs]
+        zs = []
+        for k, z in enumerate(found):
+            if z is None and k and found[0] is not None:                  # off the body's side: drape down
+                z = zs[-1] - 0.45 * (xs[k] - xs[k - 1])
+            elif z is None:                                                # past its end: run on
+                z = last[k] - tail * (y - before)
+            zs.append(z)
+        last, before = zs, y
+        grid.append([[x, y, z + lift] for x, z in zip(xs, zs)])
+    _clear(p, grid, lift / 2)
+    rings = []
+    for row in grid:
+        top = [V((s * x, y, z)) for x, y, z in row]
+        rings.append(top + [V((q.x, q.y, q.z - thick)) for q in (top[-1], top[0])])
+    loft(p, (lambda i, j: vein if j == 1 else colour) if vein else colour, rings)
+
+
+def _clear(p, grid, margin):
+    """Raise the corners of a cover's cells wherever the body comes within `margin` of the flat cell between them."""
+    steps = (0.2, 0.4, 0.6, 0.8)
+    for _ in range(2):
+        for a, b in zip(grid, grid[1:]):
+            for k in range(len(a) - 1):
+                cell = (a[k], a[k + 1], b[k + 1], b[k])
+                short = 0.0
+                for i, u in enumerate((0.0,) + steps + (1.0,)):
+                    for v in (0.0,) + steps + (1.0,):
+                        w = ((1 - u) * (1 - v), u * (1 - v), u * v, (1 - u) * v)
+                        x, y, z = (sum(f * q[c] for f, q in zip(w, cell)) for c in range(3))
+                        body_z = height(p, x if abs(x) > 0.02 else 0.02, y)
+                        if body_z is not None:
+                            short = max(short, body_z + margin - z)
+                for q in cell:
+                    q[2] += short
 
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Parts many of them share
 # ----------------------------------------------------------------------------------------------------------------------
-def eye(p, s, at, radii, colour=BLACK, glint=0.0):
+def glint_mark(s, at, radii, r):
+    """A small white glint up and forward on an eye at side s (at is (|x|, y, z))."""
+    x, y, z = at
+    return disc(WHITE, (s * (x + radii[0] * 0.45), y - radii[1] * 0.65, z + radii[2] * 0.45), (s * 0.5, -0.7, 0.5), r, n=4)
+
+
+def eye(p, s, at, radii, colour=BLACK, glint=0.0, marks=()):
     """An eye at side s: at is (|x|, y, z). A glint is a small white facet up and forward."""
     x, y, z = at
-    ball(p, colour, (s * x, y, z), radii, n=6, rings=2)
-    if glint:
-        dot(p, WHITE, (s * (x + radii[0] * 0.45), y - radii[1] * 0.65, z + radii[2] * 0.45), (s * 0.5, -0.7, 0.5), glint, n=4, rise=0.06)
+    ball(p, colour, (s * x, y, z), radii, n=6, rings=2, marks=list(marks) + ([glint_mark(s, at, radii, glint)] if glint else []))
 
 
 def buried(pts):
@@ -263,12 +355,16 @@ def moving_leg(p, moves, s, i, hip):
     return nullcontext()
 
 
-def dome(p, colour, s, stations, base, angles=(0, 25, 52, 90), suture=0.03):
-    """Half a domed wing cover on side s: stations (y, half width, height) over z = base, closed to a point at the last y. Returns the rings."""
+def dome_rings(s, stations, base, angles=(0, 25, 52, 90), suture=0.03):
+    """The cross-sections of dome()."""
     def half(y, w, h):
         top = [V((s * w * cos(a * pi / 180), y, base + h * sin(a * pi / 180) ** 0.85)) for a in angles]
         return top + [V((s * suture, y, base + h * 0.45)), V((s * w * 0.6, y, base + h * 0.2))]
     rings = [half(*a) for a in stations[:-1]]
     rings.append([V((s * suture, stations[-1][0], base + 0.1))])
-    loft(p, colour, rings)
     return rings
+
+
+def dome(p, colour, s, stations, base, angles=(0, 25, 52, 90), suture=0.03, marks=None):
+    """Half a domed wing cover on side s: stations (y, half width, height) over z = base, closed to a point at the last y."""
+    loft(p, colour, dome_rings(s, stations, base, angles, suture), marks)
