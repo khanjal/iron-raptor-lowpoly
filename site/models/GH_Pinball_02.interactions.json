@@ -2,12 +2,46 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GH_Pinball_02",
  "space": "blender",
- "parts": {},
+ "parts": {
+  "Flap": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.215,
+    0.226,
+    0.9294
+   ],
+   "limit": 75,
+   "rest": 0.0
+  },
+  "Plunger": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.237,
+    -0.6137,
+    0.828
+   ],
+   "limit": -0.05,
+   "rest": 0.0
+  },
+  "Ball": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.237,
+    -0.6,
+    0.8296
+   ],
+   "limit": 360,
+   "rest": 0.0
+  }
+ },
  "slots": {
   "CoinSlot": {
    "position": [
     0.0,
-    -0.73,
+    -0.715,
     0.73
    ],
    "size": [
@@ -23,7 +57,7 @@
    "kind": "light",
    "position": [
     0.0,
-    0.2503,
+    0.3178,
     1.6405
    ],
    "colour": "warm",
@@ -37,7 +71,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.0995,
+    -0.0245,
     1.158
    ],
    "event": "pinball",

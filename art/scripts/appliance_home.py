@@ -2,7 +2,8 @@
 in docs/assets/briefs/appliances-fixtures.md."""
 
 from appliance_kit import (BLACK, CHROME, DARK, DOOR, PORCELAIN, WHITE, add_option, barrel, block, disc, frame, inset, knuckles, legs, oval,
-                           pane, prop, ring, rrect, shell, skin, slab)
+                           painted, pane, prop, ring, rrect, shell, skin, side_door,
+                           slab)
 
 TILE = "tile_blue"
 COPPER = "copper"
@@ -112,30 +113,43 @@ def sink_bath():
     return p
 
 
+def _shower_door(p):
+    """The glass door in the front screen, hinged on the right-hand post."""
+    pivot = (0.4035, -0.43, 0)
+    knuckles(p, CHROME, "z", pivot, (0.16, 1.89), 0.008, (1, 0, 0), 0.01)
+    with side_door(p, DOOR, "right", 0.4035, -0.43, 1.02, limit=92):
+        barrel(p, CHROME, "z", pivot, 0.16, 1.89, 0.008)
+        frame(p, CHROME, rrect(-0.401, 0.3945, 0.128, 1.922, 0.008, seg=1), rrect(-0.381, 0.375, 0.148, 1.902, 0.006, seg=1), "y", -0.438, -0.422,
+              bev=0.002)
+        pane(p, "y", -0.43, rrect(-0.385, 0.379, 0.144, 1.906, 0.006, seg=1))
+        block(p, CHROME, (-0.37, -0.466, 0.95), (-0.35, -0.448, 1.25), r=0.006)                       # pull
+        for z in (0.98, 1.22):
+            p.box(CHROME, (-0.362, -0.444, z), (0.016, 0.018, 0.016))
+
+
 def shower():
     """A corner cubicle: tiled back and left walls, clear screens in chrome frames on the other two sides, a rose on an arm."""
     p = prop("GH_Shower_01")
     frame(p, PORCELAIN, rrect(-0.455, 0.455, -0.455, 0.455, 0.02, seg=1), rrect(-0.41, 0.41, -0.41, 0.41, 0.05, seg=1), "z", 0.1, 0.03)
     block(p, PORCELAIN, (-0.42, -0.42, 0.0), (0.42, 0.42, 0.05), r=0.02, axis="z")
-    block(p, TILE, (-0.455, 0.405, 0.09), (0.455, 0.465, 2.0), r=0.008)                                 # back wall
-    block(p, TILE, (-0.465, -0.455, 0.09), (-0.405, 0.41, 2.0), r=0.008, axis="x")                      # left wall
-    for z in (0.55, 1.03, 1.51):                                                                        # tile courses
-        p.box(PORCELAIN, (0, 0.404, z), (0.81, 0.006, 0.012))
-        p.box(PORCELAIN, (-0.404, -0.02, z), (0.006, 0.84, 0.012))
+    wall = [(-0.455, 0.09), (0.455, 0.09), (0.455, 2.0), (-0.455, 2.0)]
+    courses = [(PORCELAIN, [(-0.405, z - 0.006), (0.405, z - 0.006), (0.405, z + 0.006), (-0.405, z + 0.006)]) for z in (0.55, 1.03, 1.51)]
+    painted(p, TILE, wall, courses, lambda x, z: (x, 0.405, z), (0, -1, 0), depth=(0, 0.06, 0))              # back wall, the grout in it
+    side = [(-0.455, 0.09), (0.41, 0.09), (0.41, 2.0), (-0.455, 2.0)]
+    courses = [(PORCELAIN, [(-0.44, z - 0.006), (0.4, z - 0.006), (0.4, z + 0.006), (-0.44, z + 0.006)]) for z in (0.55, 1.03, 1.51)]
+    painted(p, TILE, side, courses, lambda y, z: (-0.405, y, z), (1, 0, 0), depth=(-0.06, 0, 0))             # left wall
     for x, y in ((0.43, -0.43), (-0.43, -0.43), (0.43, 0.41)):
         p.box(CHROME, (x, y, 1.02), (0.035, 0.035, 1.88))                                               # posts
     for z in (0.11, 1.94):
         p.box(CHROME, (0, -0.43, z), (0.84, 0.028, 0.03))
         p.box(CHROME, (0.43, -0.01, z), (0.028, 0.82, 0.03))
-    pane(p, "y", -0.43, rrect(-0.425, 0.425, 0.115, 1.935, 0.01, seg=1))
     pane(p, "x", 0.43, rrect(-0.425, 0.405, 0.115, 1.935, 0.01, seg=1), outward=1)
-    block(p, CHROME, (-0.03, -0.466, 0.95), (-0.01, -0.442, 1.25), r=0.006)                             # door pull
-    for z in (0.98, 1.22):
-        p.box(CHROME, (-0.02, -0.44, z), (0.016, 0.02, 0.016))
+    _shower_door(p)
     disc(p, CHROME, (-0.2, 0.3, 1.9), 0.012, 0.22, n=6, axis="y")                                       # arm
     skin(p, [ring("z", z, oval(-0.2, 0.19, r, r, n=10)) for z, r in ((1.845, 0.085), (1.87, 0.085), (1.9, 0.02))], CHROME)
-    disc(p, CHROME, (-0.2, 0.51, 1.9), 0.012, 0.1, n=6, axis="y")                                      # supply stub behind the wall
-    disc(p, CHROME, (-0.2, 0.559, 1.9), 0.045, 0.012, axis="y")
+    disc(p, CHROME, (-0.2, 0.401, 1.9), 0.035, 0.008, axis="y")                                       # the arm's wall plate
+    for x in (-0.26, -0.14):
+        disc(p, COPPER, (x, 0.476, 1.1), 0.014, 0.024, n=6, axis="y")                                 # supply stubs on the back
     disc(p, CHROME, (-0.2, 0.39, 1.1), 0.05, 0.035, axis="y")                                           # valve
     p.box(CHROME, (-0.2, 0.365, 1.1), (0.018, 0.02, 0.085))
     disc(p, CHROME, (0, 0, 0.052), 0.04, 0.008, axis="z")                                               # drain

@@ -152,7 +152,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.05,
+    -0.046,
     0.95
    ],
    "event": "arcade",
@@ -164,7 +164,7 @@
    "kind": "switch",
    "position": [
     0.287,
-    -0.509,
+    -0.5086,
     0.855
    ],
    "controls": [

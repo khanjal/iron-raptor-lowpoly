@@ -23,7 +23,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.0025,
+    0.011,
     1.0
    ],
    "event": "server_fans",

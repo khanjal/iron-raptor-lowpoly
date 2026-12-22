@@ -3,8 +3,8 @@ Each has its own outline, controls and art, all plain shapes of our own. Parts a
 
 from math import atan2, cos, degrees, pi, radians, sin
 
-from appliance_games import AMBER, BLUE, CYAN, GLOW_RED, GREEN, OAK, RED, SCREEN, WHITE, YELLOW, coin, disc_outline, star, stick
-from appliance_kit import BLACK, CHROME, DARK, block, disc, prop, ring, skin
+from appliance_games import AMBER, BLUE, CYAN, GLOW_RED, GREEN, OAK, RED, SCREEN, WHITE, YELLOW, coin, disc_outline, screen_marks, star, stick
+from appliance_kit import BLACK, CHROME, DARK, block, disc, painted, prop, ring, skin
 import props_lib
 
 PURPLE = "fabric_pink"
@@ -16,19 +16,12 @@ def _prism(p, colour, outline, x0, x1):
     skin(p, [ring("x", x0, outline), ring("x", x1, outline)], colour)
 
 
-def _shell(p, side, core, half, side_colour, core_colour):
-    """Two side panels with a narrower body between them."""
+def _shell(p, side, core, half, side_colour, core_colour, layers):
+    """Two side panels, their art painted in (layers of (colour, outline) in (y, z)), with a narrower body between them."""
+    art = [mark for layer in layers for mark in layer]
     for s in (-1, 1):
-        _prism(p, side_colour, side, s * (half - 0.028), s * half)
+        painted(p, side_colour, side, art, lambda u, v, x=s * half: (x, u, v), (s, 0, 0), depth=(-0.028 * s, 0, 0))
     _prism(p, core_colour, core, -half + 0.024, half - 0.024)
-
-
-def _art(p, half, layers):
-    """Side art on both sides: each layer is a list of (colour, outline) a hair proud of the one before."""
-    for s in (-1, 1):
-        for k, layer in enumerate(layers):
-            for n, (colour, outline) in enumerate(layer):
-                _prism(p, colour, outline, s * (half - 0.0005 + 0.0025 * k), s * (half + 0.0025 * (k + 1) + 0.0005 * n))
 
 
 def _face(low, high):
@@ -45,20 +38,17 @@ def _face(low, high):
 
 def _monitor(p, low, high, width, shapes):
     """A dark bezel and a screen on a leaning face; shapes are (colour, x, y, w, h) on the screen."""
-    at, tilt = _face(low, high)
+    at, _ = _face(low, high)
     tall = ((high[0] - low[0]) ** 2 + (high[1] - low[1]) ** 2) ** 0.5
-    p.box(DARK, at(0, 0, 0.006), (width, 0.016, tall), rot=(tilt, 0, 0))
-    p.box(SCREEN, at(0, 0, 0.014), (width - 0.08, 0.008, tall - 0.09), rot=(tilt, 0, 0))
-    for k, (colour, x, y, w, h) in enumerate(shapes):                                  # each a hair further out: overlaps never share a plane
-        p.box(colour, at(x, y, 0.019 + 0.0006 * k), (w, 0.004, h), rot=(tilt, 0, 0))
+    marks = screen_marks([(SCREEN, 0.0, 0.0, width - 0.08, tall - 0.09)] + list(shapes))
+    back = tuple(a - b for a, b in zip(at(0, 0, -0.002), at(0, 0, 0.014)))
+    painted(p, DARK, screen_marks([(DARK, 0.0, 0.0, width, tall)])[0][1], marks, lambda x, y: at(x, y, 0.014), (0, -1, 0), depth=back)
 
 
 def _marquee(p, half, y, z0, z1, glow, shapes):
-    """A lit sign across the top front: the box, then flat shapes (colour, outline in (x, z)) on its face."""
-    block(p, glow, (-half + 0.026, y, z0), (half - 0.026, y + 0.04, z1), r=0.012)
-    for k, (colour, outline) in enumerate(shapes):
-        front = y - 0.004 - 0.001 * k
-        skin(p, [ring("y", front, outline), ring("y", y + 0.001, outline)], colour)
+    """A lit sign across the top front, the shapes (colour, outline in (x, z)) painted on its face."""
+    face = [(-half + 0.026, z0), (half - 0.026, z0), (half - 0.026, z1), (-half + 0.026, z1)]
+    painted(p, glow, face, shapes, lambda x, z: (x, y, z), (0, -1, 0), depth=(0, 0.04, 0))
 
 
 def _deck(p, colour, half, near, far):
@@ -92,8 +82,8 @@ def arcade_fighter():
     side = [(-0.34, 0.0), (0.42, 0.0), (0.42, 1.66), (0.34, 1.74), (-0.32, 1.74), (-0.34, 1.52), (-0.16, 1.47), (-0.2, 1.05), (-0.47, 0.97), (-0.47, 0.85),
             (-0.34, 0.74)]
     core = [(-0.3, 0.02), (0.41, 0.02), (0.41, 1.72), (-0.27, 1.72), (-0.27, 1.52), (-0.02, 1.45), (-0.12, 1.02), (-0.34, 0.9), (-0.3, 0.76)]
-    _shell(p, side, core, 0.43, RED, BLACK)
-    _art(p, 0.43, ([(BLACK, [(-0.3, 0.1), (0.38, 0.1), (0.38, 1.6), (0.1, 1.6)])],
+    _shell(p, side, core, 0.43, RED, BLACK,
+           ([(BLACK, [(-0.3, 0.1), (0.38, 0.1), (0.38, 1.6), (0.1, 1.6)])],
                    [(YELLOW, [(-0.22, 0.1), (0.06, 0.62), (-0.02, 0.66), (0.24, 1.2), (0.02, 0.72), (0.12, 0.68), (-0.04, 0.1)]),
                     (WHITE, star(0.2, 0.42, 0.12, 0.05, 8))],
                    [(RED, star(0.2, 0.42, 0.06, 0.025, 8))]))
@@ -129,8 +119,8 @@ def arcade_shooter():
     side = [(-0.3, 0.0), (0.4, 0.0), (0.4, 1.6), (0.28, 1.8), (0.06, 1.86), (-0.22, 1.8), (-0.36, 1.62), (-0.2, 1.57), (-0.14, 1.04), (-0.38, 0.95),
             (-0.38, 0.82), (-0.3, 0.72)]
     core = [(-0.27, 0.02), (0.39, 0.02), (0.39, 1.59), (0.27, 1.78), (-0.2, 1.77), (-0.31, 1.63), (0.0, 1.55), (-0.09, 1.02), (-0.27, 0.92), (-0.27, 0.73)]
-    _shell(p, side, core, 0.37, "tractor_green", BLACK)
-    _art(p, 0.37, ([(BLACK, [(-0.25, 0.08), (0.36, 0.08), (0.36, 0.55), (0.14, 0.42), (0.02, 0.7), (-0.1, 0.38), (-0.25, 0.5)])],
+    _shell(p, side, core, 0.37, "tractor_green", BLACK,
+           ([(BLACK, [(-0.25, 0.08), (0.36, 0.08), (0.36, 0.55), (0.14, 0.42), (0.02, 0.7), (-0.1, 0.38), (-0.25, 0.5)])],
                    [(ORANGE, disc_outline(0.1, 1.28, 0.19, n=12))],
                    [(BLACK, disc_outline(0.1, 1.28, 0.12, n=12))],
                    [(ORANGE, disc_outline(0.1, 1.28, 0.05, n=8)), (WHITE, [(0.08, 1.02), (0.12, 1.02), (0.12, 1.54), (0.08, 1.54)]),
@@ -155,8 +145,8 @@ def arcade_trackball():
     side = [(-0.32, 0.0), (0.3, 0.0), (0.44, 1.3), (0.34, 1.66), (-0.16, 1.66), (-0.26, 1.52), (-0.07, 1.45), (-0.19, 1.02), (-0.44, 0.93), (-0.44, 0.84),
             (-0.26, 0.68)]
     core = [(-0.27, 0.02), (0.28, 0.02), (0.42, 1.3), (0.33, 1.64), (-0.15, 1.64), (-0.21, 1.52), (0.04, 1.43), (-0.1, 1.0), (-0.3, 0.88), (-0.23, 0.69), (-0.27, 0.58)]
-    _shell(p, side, core, 0.32, PURPLE, BLACK)
-    _art(p, 0.32, ([(BLUE, [(-0.24, 0.1), (0.26, 0.1), (0.38, 1.22), (0.18, 0.86), (0.0, 0.94), (-0.24, 0.62)])],
+    _shell(p, side, core, 0.32, PURPLE, BLACK,
+           ([(BLUE, [(-0.24, 0.1), (0.26, 0.1), (0.38, 1.22), (0.18, 0.86), (0.0, 0.94), (-0.24, 0.62)])],
                    [(CYAN, disc_outline(0.06, 0.55, 0.16, n=12)), (YELLOW, star(0.14, 1.34, 0.11, 0.035, 4))],
                    [(WHITE, disc_outline(0.02, 0.59, 0.05, n=8)), (PURPLE, [(-0.18, 0.5), (0.28, 0.62), (0.28, 0.66), (-0.18, 0.54)])]))
     _marquee(p, 0.32, -0.21, 1.48, 1.63, CYAN, ((PURPLE, disc_outline(0.0, 1.555, 0.06)), (YELLOW, [(-0.23, 1.54), (0.23, 1.555), (0.23, 1.57), (-0.23, 1.555)]),
@@ -179,8 +169,8 @@ def arcade_cabaret():
     side = [(-0.24, 0.0), (0.3, 0.0), (0.3, 1.3), (0.24, 1.4), (0.1, 1.45), (-0.12, 1.43), (-0.21, 1.33), (-0.09, 1.27), (-0.14, 0.95), (-0.31, 0.89),
             (-0.31, 0.79), (-0.24, 0.74)]
     core = [(-0.2, 0.02), (0.29, 0.02), (0.29, 1.3), (0.23, 1.39), (0.1, 1.43), (-0.11, 1.41), (-0.17, 1.33), (0.03, 1.25), (-0.05, 0.92), (-0.2, 0.84)]
-    _shell(p, side, core, 0.27, OAK, BLACK)
-    _art(p, 0.27, ([(ORANGE, [(-0.2, 0.5), (0.27, 0.72), (0.27, 0.86), (-0.2, 0.64)])], [(YELLOW, [(-0.2, 0.55), (0.27, 0.77), (0.27, 0.81), (-0.2, 0.59)])]))
+    _shell(p, side, core, 0.27, OAK, BLACK,
+           ([(ORANGE, [(-0.2, 0.5), (0.27, 0.72), (0.27, 0.86), (-0.2, 0.64)])], [(YELLOW, [(-0.2, 0.55), (0.27, 0.77), (0.27, 0.81), (-0.2, 0.59)])]))
     _marquee(p, 0.27, -0.165, 1.28, 1.39, AMBER, ((ORANGE, disc_outline(-0.11, 1.335, 0.035)), (RED, disc_outline(0.0, 1.335, 0.035)),
                                                   (BLUE, disc_outline(0.11, 1.335, 0.035))))
     _monitor(p, (-0.085, 0.96), (-0.01, 1.25), 0.45, ((GREEN, -0.08, -0.02, 0.05, 0.05), (GREEN, -0.03, -0.02, 0.05, 0.05), (GREEN, 0.02, 0.03, 0.05, 0.05),
@@ -224,8 +214,8 @@ def arcade_racer():
     _seat(p)
     side = [(0.06, 0.0), (0.72, 0.0), (0.72, 1.5), (0.6, 1.68), (0.14, 1.68), (0.06, 1.54), (0.28, 1.46), (0.18, 0.98), (0.02, 0.9), (0.06, 0.6)]
     core = [(0.1, 0.02), (0.71, 0.02), (0.71, 1.49), (0.59, 1.66), (0.15, 1.66), (0.1, 1.55), (0.38, 1.44), (0.27, 0.96), (0.08, 0.88), (0.1, 0.6)]
-    _shell(p, side, core, 0.4, BLUE, BLACK)
-    _art(p, 0.4, ([(WHITE, [(0.1, 0.2), (0.68, 0.62), (0.68, 0.86), (0.1, 0.44)])],
+    _shell(p, side, core, 0.4, BLUE, BLACK,
+           ([(WHITE, [(0.1, 0.2), (0.68, 0.62), (0.68, 0.86), (0.1, 0.44)])],
                   [(RED, [(0.1, 0.27), (0.68, 0.69), (0.68, 0.79), (0.1, 0.37)]), (YELLOW, disc_outline(0.5, 1.2, 0.15, n=12))],
                   [(BLACK, disc_outline(0.5, 1.2, 0.07, n=10))]))
     checks = [(WHITE if (k % 2) else RED, [(-0.36 + 0.09 * k, 1.56), (-0.27 + 0.09 * k, 1.56), (-0.27 + 0.09 * k, 1.63), (-0.36 + 0.09 * k, 1.63)])

@@ -3,7 +3,7 @@ Bright art in plain shapes: no words, logos or anyone's characters. Parts and si
 
 from math import atan2, cos, degrees, pi, radians, sin
 
-from appliance_kit import BLACK, CHROME, DARK, block, disc, facet, frame, prop, ring, rrect, shell, skin, slab
+from appliance_kit import BLACK, CHROME, DARK, block, disc, facet, frame, painted, prop, ring, rrect, shell, skin
 import props_lib
 
 RED = "cloth_red"
@@ -59,18 +59,17 @@ def _tube(p, colour, half, z0, spring, y, radius, n=8, sides=6):
 
 
 def _record(p, x, y, z, radius, label):
-    disc(p, BLACK, (x, y, z), radius, 0.008, n=8, axis="z")
-    disc(p, label, (x, y, z + 0.005), radius * 0.34, 0.004, n=8, axis="z")
+    painted(p, BLACK, disc_outline(x, y, radius, n=8), ((label, disc_outline(x, y, radius * 0.34, n=8)),), lambda u, v: (u, v, z), (0, 0, 1), depth=(0, 0, -0.007))
 
 
 def _changer(p):
     """What shows behind the dome: the stack of records, the turntable with one playing, its arm and a fan of sleeves behind."""
-    p.box(CHROME, (0, -0.14, 0.955), (0.46, 0.19, 0.02))
+    p.box(CHROME, (0, -0.14, 0.9575), (0.46, 0.19, 0.02))
     for k in range(4):                                                                      # the stack
         disc(p, BLACK if k % 2 else DARK, (-0.115, -0.13, 0.98 + 0.028 * k), 0.085, 0.018, n=10, axis="z")
-    disc(p, YELLOW, (-0.115, -0.13, 1.09), 0.03, 0.004, n=8, axis="z")
+    disc(p, YELLOW, (-0.115, -0.13, 1.0745), 0.03, 0.004, n=8, axis="z")
     disc(p, CHROME, (0.09, -0.14, 0.982), 0.098, 0.036, n=8, axis="z")                     # turntable
-    _record(p, 0.09, -0.14, 1.006, 0.09, RED)
+    _record(p, 0.09, -0.14, 1.0055, 0.09, RED)
     props_lib.rod(p, WHITE, (0.19, -0.075, 1.075), (0.11, -0.17, 1.026), w=0.014)
     disc(p, CHROME, (0.19, -0.075, 1.02), 0.012, 0.13, n=6, axis="z")
     for k, colour in enumerate((RED, YELLOW, BLUE, WHITE, RED)):
@@ -95,13 +94,13 @@ def _cards(p):
     """The sloping title cards over a row of buttons."""
     slope = [(-0.248, 0.945), (-0.335, 0.8), (-0.335, 0.755), (-0.248, 0.755)]
     skin(p, [ring("x", x, slope) for x in (-0.262, 0.262)], CHROME)
-    lean = degrees(atan2(0.087, 0.145))
+    marks = []
     for row in range(2):
         t = 0.3 + 0.42 * row
-        y, z = -0.335 + 0.087 * t, 0.8 + 0.145 * t
         for k in range(4):
-            p.box(WHITE, (-0.165 + 0.11 * k, y - 0.003, z + 0.002), (0.075, 0.004, 0.045), rot=(-lean, 0, 0))
-            p.box(RED if (k + row) % 2 else BLUE, (-0.165 + 0.11 * k, y - 0.006, z + 0.003), (0.045, 0.004, 0.012), rot=(-lean, 0, 0))
+            x = -0.165 + 0.11 * k
+            marks += [(WHITE, _rect(x, t, 0.075, 0.27)), (RED if (k + row) % 2 else BLUE, _rect(x, t, 0.045, 0.08))]
+    painted(p, CHROME, _rect(0.0, 0.5, 0.5, 0.96), marks, lambda x, t: (x, -0.335 + 0.087 * t - 0.001, 0.8 + 0.145 * t), (0, -1, 0.6))
     for k in range(6):
         p.box(RED if k % 2 else WHITE, (-0.175 + 0.07 * k, -0.34, 0.777), (0.03, 0.012, 0.03))
 
@@ -155,49 +154,51 @@ def stick(p, x, y, z, colour=RED):
     props_lib.ball(p, colour, (x, y, z + 0.066), 0.022, n=8, rings=3)
 
 
-def maze(lit):
-    """A little game on a screen: lit(colour, x, y, width, height) in the screen's own plane."""
-    blocks = ((-0.12, 0.11, 0.12, 0.014, BLUE), (0.12, 0.11, 0.12, 0.014, BLUE), (0.0, 0.0, 0.26, 0.014, BLUE), (-0.17, -0.06, 0.014, 0.11, BLUE),
-              (0.17, -0.06, 0.014, 0.11, BLUE), (0.0, -0.12, 0.16, 0.014, BLUE), (-0.07, 0.06, 0.016, 0.016, WHITE), (0.0, 0.06, 0.016, 0.016, WHITE),
-              (0.07, 0.06, 0.016, 0.016, WHITE), (0.07, -0.06, 0.04, 0.04, AMBER), (-0.08, -0.06, 0.036, 0.04, GLOW_RED), (0.02, 0.135, 0.036, 0.03, GREEN))
-    for x, y, width, height, colour in blocks:
-        lit(colour, x, y, width, height)
+# a little game on a screen: (x, y, width, height, colour) in the screen's own plane
+MAZE = ((-0.12, 0.11, 0.12, 0.014, BLUE), (0.12, 0.11, 0.12, 0.014, BLUE), (0.0, 0.0, 0.26, 0.014, BLUE), (-0.17, -0.06, 0.014, 0.11, BLUE),
+        (0.17, -0.06, 0.014, 0.11, BLUE), (0.0, -0.12, 0.16, 0.014, BLUE), (-0.07, 0.06, 0.016, 0.016, WHITE), (0.0, 0.06, 0.016, 0.016, WHITE),
+        (0.07, 0.06, 0.016, 0.016, WHITE), (0.07, -0.06, 0.04, 0.04, AMBER), (-0.08, -0.06, 0.036, 0.04, GLOW_RED), (0.02, 0.135, 0.036, 0.03, GREEN))
 
 
-def _side_art(p, x0, x1):
-    """Bold art on one side of the upright: a field, a planet, a star and two speed stripes, each a hair proud of the one below."""
-    step = (x1 - x0) / 3
-    layers = (
-        ((BLUE, [(-0.22, 0.08), (0.37, 0.08), (0.37, 1.66), (-0.18, 1.66), (-0.18, 1.5), (-0.07, 1.46), (-0.22, 0.95), (-0.34, 0.88)]),),
-        ((RED, [(-0.22, 0.2), (0.37, 0.72), (0.37, 0.9), (-0.22, 0.38)]), (YELLOW, disc_outline(0.1, 1.34, 0.17, n=12))),
-        ((YELLOW, [(-0.22, 0.43), (0.37, 0.95), (0.37, 1.04), (-0.22, 0.52)]), (WHITE, star(0.12, 0.42, 0.13, 0.055)), (RED, disc_outline(0.1, 1.34, 0.08))),
-    )
-    for k, layer in enumerate(layers):
-        for n, (colour, outline) in enumerate(layer):
-            skin(p, [ring("x", x0 + step * k, outline), ring("x", x0 + step * (k + 1) + n * step / 4, outline)], colour)
+def _rect(x, y, width, height):
+    return [(x - width / 2, y - height / 2), (x + width / 2, y - height / 2), (x + width / 2, y + height / 2), (x - width / 2, y + height / 2)]
+
+
+def _side_panel(p, side, x):
+    """One side of the upright, its art painted in: a field, a planet, a star and two speed stripes."""
+    art = ((BLUE, [(-0.22, 0.08), (0.37, 0.08), (0.37, 1.66), (-0.18, 1.66), (-0.18, 1.5), (-0.07, 1.46), (-0.22, 0.95), (-0.34, 0.88)]),
+           (RED, [(-0.22, 0.2), (0.37, 0.72), (0.37, 0.9), (-0.22, 0.38)]), (YELLOW, disc_outline(0.1, 1.34, 0.17, n=12)),
+           (YELLOW, [(-0.22, 0.43), (0.37, 0.95), (0.37, 1.04), (-0.22, 0.52)]), (WHITE, star(0.12, 0.42, 0.13, 0.055)),
+           (RED, disc_outline(0.1, 1.34, 0.08)))
+    out = 1 if x > 0 else -1
+    painted(p, BLACK, side, art, lambda u, v: (x, u, v), (out, 0, 0), depth=(-0.028 * out, 0, 0))
 
 
 def _marquee(p):
-    block(p, AMBER, (-0.3, -0.245, 1.565), (0.3, -0.205, 1.725), r=0.012)
-    slab(p, BLUE, [(-0.28, 1.585), (0.28, 1.585), (0.28, 1.705), (-0.28, 1.705)], "y", -0.25, -0.244, bev=0.001)
-    for colour, outline, y in ((YELLOW, star(-0.17, 1.645, 0.055, 0.025), -0.253), (YELLOW, star(0.17, 1.645, 0.055, 0.025), -0.253),
-                               (RED, disc_outline(0.0, 1.645, 0.052), -0.253), (WHITE, disc_outline(0.0, 1.645, 0.025, n=8), -0.256)):
-        slab(p, colour, outline, "y", y, y + 0.004, bev=0.0008)
+    shapes = [(BLUE, _rect(0.0, 1.645, 0.56, 0.12))]
+    shapes += [(YELLOW, star(x, 1.645, 0.055, 0.025)) for x in (-0.17, 0.17)]
+    shapes += [(RED, disc_outline(0.0, 1.645, 0.052)), (WHITE, disc_outline(0.0, 1.645, 0.025, n=8))]
+    painted(p, AMBER, _rect(0.0, 1.645, 0.6, 0.16), shapes, lambda x, z: (x, -0.245, z), (0, -1, 0), depth=(0, 0.04, 0))
+
+
+def screen_marks(blocks):
+    """(colour, x, y, width, height) blocks on a screen as paint marks."""
+    return [(colour, _rect(x, y, width, height)) for colour, x, y, width, height in blocks]
 
 
 def _screen(p):
     """The bezel and screen leaning back between the sides."""
     slope = atan2(0.14, 0.56)
-    tilt = -degrees(slope)
 
     def on_face(x, along, out):
         return (x, -0.075 - cos(slope) * out + sin(slope) * along, 1.21 + sin(slope) * out + cos(slope) * along)
 
-    p.box(DARK, on_face(0, 0.0, 0.006), (0.59, 0.016, 0.55), rot=(tilt, 0, 0))
-    p.box(SCREEN, on_face(0, 0.02, 0.014), (0.45, 0.008, 0.38), rot=(tilt, 0, 0))
-    maze(lambda colour, x, y, w, h: p.box(colour, on_face(x, y + 0.02, 0.019), (w, 0.004, h), rot=(tilt, 0, 0)))
-    for x, colour in ((-0.245, RED), (0.245, YELLOW)):
-        p.box(colour, on_face(x, 0.0, 0.016), (0.035, 0.006, 0.46), rot=(tilt, 0, 0))
+    marks = screen_marks([(c, x, y + 0.02, w, h) for x, y, w, h, c in MAZE])
+    marks += screen_marks([(RED, -0.245, 0.0, 0.035, 0.46), (YELLOW, 0.245, 0.0, 0.035, 0.46)])
+    marks.append((SCREEN, _rect(0.0, 0.02, 0.45, 0.38)))
+    marks = marks[-1:] + marks[:-1]
+    back = tuple(a - b for a, b in zip(on_face(0, 0, -0.002), on_face(0, 0, 0.014)))
+    painted(p, DARK, _rect(0.0, 0.0, 0.59, 0.55), marks, lambda x, along: on_face(x, along, 0.014), (0, -1, 0), depth=back)
 
 
 def arcade_upright():
@@ -205,10 +206,8 @@ def arcade_upright():
     p = prop("GH_ArcadeUpright_01")
     side = [(-0.34, 0.0), (0.42, 0.0), (0.42, 1.68), (0.36, 1.75), (-0.22, 1.75), (-0.27, 1.71), (-0.27, 1.55), (-0.14, 1.49), (-0.2, 1.2),
             (-0.29, 0.99), (-0.4, 0.94), (-0.423, 0.9), (-0.423, 0.83), (-0.3, 0.76), (-0.3, 0.12)]
-    for x0, x1 in ((-0.323, -0.295), (0.295, 0.323)):
-        skin(p, [ring("x", x0, side), ring("x", x1, side)], BLACK)
-    _side_art(p, 0.3225, 0.328)
-    _side_art(p, -0.3225, -0.328)
+    for x in (-0.323, 0.323):
+        _side_panel(p, side, x)
     core = [(-0.27, 0.02), (0.41, 0.02), (0.41, 1.74), (-0.21, 1.74), (-0.21, 1.53), (0.0, 1.49), (-0.14, 0.93), (-0.3, 0.83), (-0.27, 0.8)]
     skin(p, [ring("x", x, core) for x in (-0.3, 0.3)], BLACK)
     _marquee(p)
@@ -243,8 +242,8 @@ def arcade_cocktail():
             disc(p, BLACK, (sx * 0.36, sy * 0.233, 0.014), 0.035, 0.028, n=8, axis="z")
     block(p, WALNUT, (-0.29, -0.19, 0.11), (0.29, 0.19, 0.16), r=0.03, axis="z")
     frame(p, WALNUT, rrect(-0.36, 0.36, -0.265, 0.265, 0.05), rrect(-0.245, 0.245, -0.18, 0.18, 0.015), "z", 0.746, 0.68, bev=0.014)
-    p.box(SCREEN, (0, 0, 0.705), (0.5, 0.37, 0.034))
-    maze(lambda colour, x, y, w, h: p.box(colour, (x * 1.1, y * 1.05, 0.724), (w, h, 0.005)))
+    painted(p, SCREEN, _rect(0.0, 0.0, 0.5, 0.37), screen_marks([(c, x * 1.1, y * 1.05, w, h) for x, y, w, h, c in MAZE]),
+            lambda x, y: (x, y, 0.722), (0, 0, 1), depth=(0, 0, -0.034))
     facet(p, "clear_glass", [(x, y, 0.752) for x, y in rrect(-0.33, 0.33, -0.235, 0.235, 0.03)], (0, 0, 1))
     for x, y in ((-0.305, -0.21), (0.305, -0.21), (-0.305, 0.21), (0.305, 0.21)):
         disc(p, CHROME, (x, y, 0.749), 0.015, 0.012, n=6, axis="z")

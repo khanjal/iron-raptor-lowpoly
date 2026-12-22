@@ -32,7 +32,7 @@ def dumpster(a=0.0):
         block(p, DARK, (s * 0.868 - 0.032, -0.25, 0.7), (s * 0.868 + 0.032, 0.25, 0.8), r=0.01, axis="y")
         for y in (-0.31, 0.31):
             p.box(DARK, (s * 0.72, y, 0.145), (0.11, 0.11, 0.03))
-            disc(p, RUBBER, (s * 0.72, y, 0.07), 0.07, 0.06, n=10, axis="x")
+            disc(p, RUBBER, (s * 0.72, y, 0.07), 0.07, 0.06, n=12, axis="x")
             disc(p, CHROME, (s * 0.72, y, 0.07), 0.024, 0.072, n=6, axis="x")
     for role, x in (("LidL", -0.45), ("LidR", 0.45)):
         knuckles(p, DARK, "x", (x, 0.453, 1.0413), (x - 0.436, x + 0.436), 0.017, (0, 0, -1), 0.026, length=0.006)
@@ -130,16 +130,21 @@ def _insulator(p, x, y, z):
     skin(p, [ring("z", z + h, oval(x, y, r, r, n=6)) for h, r in profile], CHINA)
 
 
+def _skin_at(z):
+    """The pole's radius at a height: it tapers, and one corner of its eight faces the street."""
+    return 0.17 - 0.06 * z / 8.0
+
+
 def _pole(p):
     profile = ((0.0, 0.17), (8.0, 0.11))
     skin(p, [ring("z", z, oval(0, 0, r, r, n=8)) for z, r in profile], POLE)
     skin(p, [ring("z", z, oval(0, 0, r, r, n=8)) for z, r in ((0.75, 0.175), (0.78, 0.18), (1.25, 0.173))], TIMBER)
     skin(p, [ring("z", z, oval(0, 0, r, r, n=8)) for z, r in ((7.99, 0.115), (8.045, 0.06))], TIMBER)
     _insulator(p, 0, 0, 8.045)
-    p.box(DARK, (0, -0.145, 3.0), (0.026, 0.02, 2.4))                                       # ground wire cover
+    props_lib.rod(p, DARK, (0, -_skin_at(1.8) - 0.007, 1.8), (0, -_skin_at(4.2) - 0.007, 4.2), w=0.026, h=0.02)   # ground wire cover
     for z in (2.2, 3.0, 3.8):
-        p.box(CHROME, (0, -0.158, z), (0.055, 0.012, 0.03))
-    p.box(CHROME, (0, -0.15, 5.2), (0.11, 0.012, 0.15))                                     # pole tag
+        p.box(CHROME, (0, -_skin_at(z) - 0.02, z), (0.055, 0.012, 0.03))
+    p.box(CHROME, (0, -_skin_at(5.2) - 0.004, 5.2), (0.11, 0.012, 0.15))                    # pole tag, on the wood
 
 
 def _arm_along_x(p, z, middle):

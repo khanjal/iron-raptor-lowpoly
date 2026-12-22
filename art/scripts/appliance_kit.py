@@ -4,11 +4,11 @@ A closed surface is lofted through outline rings (skin) and handed to a Prop, so
 insides without overlapping boxes. Brief with parts and sizes: docs/assets/briefs/appliances-fixtures.md.
 """
 
-from math import cos, sin, tau
+from math import cos, pi, sin, tau
 
 import bpy  # first: outside Blender's own Python, bmesh and mathutils only load after it
 import bmesh
-from mathutils import Vector
+from mathutils import Vector, geometry
 
 import common
 import props_lib
@@ -21,8 +21,109 @@ PORCELAIN = "porcelain"
 DOOR = "Door"
 
 
-def prop(name):
-    return props_lib.Prop(name)
+# ===== What connects a machine, on its back =======================================================================
+FLEX = "fabric_grey"                                                  # light enough to show on a black back
+METAL = "metal_galv"
+BRASS = "copper"
+
+
+def _lead(x, y, z, r):
+    """A power lead coiled against the back face at y, round (x, z) with radius r; see _cord."""
+    return ("cord", (x, y, z, r))
+
+
+def _pipe(colour, w, *points):
+    return ("pipe", (colour, w, points))
+
+
+def _trap(x, y, z):
+    """A sink's waste trap, short, against the back."""
+    return _pipe(METAL, 0.028, (x, y, z), (x, y + 0.04, z), (x, y + 0.04, z - 0.12), (x + 0.07, y + 0.04, z - 0.12),
+                 (x + 0.07, y + 0.04, z - 0.03), (x + 0.07, y, z - 0.03))
+
+
+def _stubs(x, y, z):
+    """Hot and cold water out of the wall behind a cupboard."""
+    return tuple(_pipe(BRASS, 0.018, (x + dx, y, z), (x + dx, y + 0.025, z)) for dx in (0.0, 0.06))
+
+
+FRIDGE = (_lead(0.15, 0.348, 0.25, 0.055),)
+WIDE_FRIDGE = (_lead(0.15, 0.362, 0.25, 0.055),)
+BACKS = {
+    "GI_Fridge_01": FRIDGE, "GI_Fridge_Modern_01": WIDE_FRIDGE, "GI_Fridge_Retro_01": (_lead(0.15, 0.35, 0.25, 0.055),),
+    "GI_Fridge_Dispenser_01": WIDE_FRIDGE + (_pipe(FLEX, 0.014, (-0.2, 0.362, 0.5), (-0.2, 0.378, 0.5), (-0.2, 0.378, 0.12), (-0.26, 0.362, 0.12)),),
+    "GI_Stove_01": (_pipe(BRASS, 0.03, (0.18, 0.32, 0.18), (0.18, 0.345, 0.18), (0.18, 0.345, 0.07)), _pipe("paint_yellow", 0.016,
+                    (0.15, 0.345, 0.13), (0.21, 0.345, 0.13))),
+    "GI_Microwave_01": (_lead(0.1, 0.196, 0.12, 0.045),),
+    "GI_Toaster_01": (_lead(0.0, 0.077, 0.07, 0.03),),
+    "GH_CoffeeMachine_01": (_lead(0.0, 0.175, 0.17, 0.045),),
+    "GI_Washer_01": (_lead(-0.17, 0.333, 0.55, 0.05),
+                     _pipe(FLEX, 0.022, (0.06, 0.333, 0.8), (0.06, 0.352, 0.8), (0.06, 0.352, 0.55), (0.12, 0.333, 0.55)),
+                     _pipe(FLEX, 0.022, (0.16, 0.333, 0.8), (0.16, 0.352, 0.8), (0.16, 0.352, 0.62), (0.22, 0.333, 0.62)),
+                     _pipe(METAL, 0.036, (0.2, 0.333, 0.16), (0.2, 0.358, 0.16), (0.2, 0.358, 0.46), (0.14, 0.358, 0.46), (0.14, 0.333, 0.46))),
+    "GI_Dryer_01": (_lead(-0.19, 0.333, 0.62, 0.05),
+                    ("duct", (0.1, 0.333, 0.27, 0.52))),
+    "GH_Sink_Kitchen_01": (_trap(0.0, 0.3, 0.55),) + _stubs(-0.14, 0.3, 0.5),
+    "GH_Sink_Bath_01": (_trap(0.0, 0.106, 0.62),) + tuple(_pipe(BRASS, 0.016, (x, 0.135, 0.0), (x, 0.135, 0.76), (x, 0.11, 0.76))
+                                                       for x in (-0.05, 0.09)),           # the supplies rise from the floor
+    "GH_LabBench_01": (_trap(0.6, 0.38, 0.55),) + _stubs(0.46, 0.38, 0.5),
+    "GH_AirConditioner_01": (_lead(0.15, 0.233, 0.09, 0.04),),
+    "GH_Toilet_01": (_pipe(BRASS, 0.016, (-0.14, 0.275, 0.45), (-0.14, 0.292, 0.45), (-0.14, 0.292, 0.15), (-0.14, 0.302, 0.15)),
+                     _pipe(CHROME, 0.05, (-0.14, 0.298, 0.15), (-0.14, 0.306, 0.15))),
+    "GI_VendingMachine_01": (_lead(0.25, 0.4, 0.25, 0.055),),
+    "GH_Jukebox_01": (_lead(0.2, 0.341, 0.25, 0.055),),
+    "GH_ArcadeUpright_01": (_lead(0.15, 0.41, 0.25, 0.055),), "GH_ArcadeUpright_02": (_lead(0.15, 0.41, 0.25, 0.055),),
+    "GH_ArcadeUpright_03": (_lead(0.15, 0.39, 0.25, 0.055),), "GH_ArcadeUpright_04": (_lead(0.15, 0.307, 0.25, 0.035),),
+    "GH_ArcadeUpright_05": (_lead(0.12, 0.29, 0.25, 0.05),), "GH_ArcadeRacer_01": (_lead(0.2, 0.71, 0.25, 0.055),),
+    "GH_ArcadeCocktail_01": (_lead(0.0, 0.215, 0.42, 0.05),),
+    "GH_Pinball_01": (_lead(0.15, 0.445, 0.88, 0.05),), "GH_Pinball_02": (_lead(0.15, 0.445, 0.88, 0.05),),
+    "GH_Pinball_03": (_lead(0.15, 0.445, 0.88, 0.05),),
+    "GH_ClawMachine_01": (_lead(0.2, 0.45, 0.25, 0.055),),
+    "GH_AirHockey_01": (_lead(0.7, 0.57, 0.65, 0.045),),
+    "GH_SkeeBall_01": (_lead(0.15, 1.39, 0.7, 0.055),),
+    "GH_ServerRack_01": (_lead(0.15, 0.414, 0.25, 0.055),),
+    "GH_Microscope_01": (_pipe(FLEX, 0.008, (0.0, 0.119, 0.02), (0.0, 0.15, 0.02), (0.04, 0.15, 0.02)), _pipe(FLEX, 0.02,
+                         (0.035, 0.15, 0.02), (0.06, 0.15, 0.02))),
+    "GO_Copier_01": (_lead(0.25, 0.35, 0.25, 0.055),),
+    "GO_Printer_Desktop_01": (_lead(0.1, 0.19, 0.12, 0.04),),
+    "GO_WaterCooler_01": (_lead(0.0, 0.17, 0.25, 0.045),),
+    "GO_Shredder_01": (_lead(0.0, 0.13, 0.25, 0.045),),
+}
+
+
+def _run(p, colour, w, points):
+    """Rods end to end through the points, a block filling each elbow."""
+    for a, b in zip(points, points[1:]):
+        props_lib.rod(p, colour, a, b, w=w)
+    for point in points[1:-1]:
+        p.box(colour, point, (w * 0.96, w * 0.96, w * 0.96))
+
+
+def _cord(p, x, y, z, r):
+    """The coil leaves the back at its top and ends in a two-pin plug."""
+    turns = [pi / 2 - 2 * pi * k / 12 for k in range(11)]
+    disc(p, BLACK, (x, y + 0.004, z + r), 0.011, 0.01, n=8)
+    _run(p, FLEX, 0.008, [(x + r * cos(t), y + 0.0048, z + r * sin(t)) for t in turns])
+    end = (x + r * cos(turns[-1]), z + r * sin(turns[-1]))
+    block(p, BLACK, (end[0] - 0.014, y - 0.001, end[1] - 0.008), (end[0] + 0.014, y + 0.018, end[1] + 0.026), r=0.004, bev=0.002)
+    for dx in (-0.006, 0.006):
+        p.box(CHROME, (end[0] + dx, y + 0.009, end[1] + 0.033), (0.004, 0.008, 0.016))
+
+
+def _duct(p, x, y, z0, z1, r=0.05):
+    """A dryer's round exhaust duct: out of the back low down, up, and into the wall."""
+    for z in (z0, z1):
+        disc(p, METAL, (x, y + 0.03, z), r, 0.06, n=8)
+        disc(p, CHROME, (x, y + 0.004, z), r + 0.012, 0.01, n=8)
+    disc(p, METAL, (x, y + 0.06, (z0 + z1) / 2), r, z1 - z0 + 2 * r, n=8, axis="z")
+
+
+def prop(name, back=None):
+    """A new prop, with its leads and pipes already on its back (`back` names whose, when it is not the prop's own name)."""
+    p = props_lib.Prop(name)
+    for kind, args in BACKS.get(back or name, ()):
+        {"cord": _cord, "duct": _duct, "pipe": _run}[kind](p, *args)
+    return p
 
 
 # ===== Outlines (2D, counter-clockwise) ===========================================================================
@@ -164,6 +265,61 @@ def pane(p, axis, at, outline, outward=-1):
     facing = [0, 0, 0]
     facing["xyz".index(axis)] = outward
     facet(p, "clear_glass", ring(axis, at, outline), facing)
+
+
+def _inside(point, outline):
+    """Whether a 2D point lies within an outline (crossing count)."""
+    crossings = sum(1 for a, b in zip(outline, outline[1:] + outline[:1])
+                    if (a.y > point.y) != (b.y > point.y) and point.x < a.x + (b.x - a.x) * (point.y - a.y) / (b.y - a.y))
+    return crossings % 2 == 1
+
+
+def _tiles(base, marks):
+    """The base outline cut along every mark's outline: (points, triangles, the number of the topmost outline over each triangle)."""
+    points, edges, loops = [], [], []
+    for outline in [base] + [outline for _, outline in marks]:
+        start = len(points)
+        points += [Vector((u, v)) for u, v in outline]
+        loops.append(list(range(start, len(points))))
+    found, _, triangles = geometry.delaunay_2d_cdt(points, edges, loops, 0, 1e-6)[:3]
+    outlines = [[points[i] for i in loop] for loop in loops]
+    out = []
+    for tri in triangles:
+        middle = (found[tri[0]] + found[tri[1]] + found[tri[2]]) / 3
+        over = [k for k, outline in enumerate(outlines) if _inside(middle, outline)]
+        if over and over[0] == 0:
+            out.append((tri, over[-1]))
+    return found, out
+
+
+def painted(p, colour, outline, marks, place, facing, depth=None):
+    """A flat face with its markings in it: stripes, art and print are colour in the surface, never shapes standing on it.
+
+    outline and each mark's outline are 2D points; marks are (colour, outline), later ones over earlier ones, and a colour of None cuts a
+    hole. place(u, v) gives the 3D point and facing the way the face looks. With `depth` (a vector from the face back into the body) it is a
+    closed slab: the same face, its sides, a plain back and the walls of any hole."""
+    points, triangles = _tiles(outline, marks)
+    colours = [colour] + [c for c, _ in marks]
+    kept = [(tri, colours[top]) for tri, top in triangles if colours[top] is not None]
+    bm = bmesh.new()
+    front = [bm.verts.new(Vector(place(u, v))) for u, v in points]
+    faces = [(bm.faces.new([front[i] for i in tri]), c) for tri, c in kept]
+    if depth is None:
+        for face, _ in faces:
+            face.normal_update()
+            if face.normal.dot(Vector(facing)) < 0:
+                face.normal_flip()
+    else:
+        back = [bm.verts.new(v.co + Vector(depth)) for v in front]
+        faces += [(bm.faces.new([back[i] for i in tri[::-1]]), colour) for tri, _ in kept]
+        count = {}
+        for tri, _ in kept:
+            for a, b in zip(tri, list(tri[1:]) + [tri[0]]):
+                count[frozenset((a, b))] = count.get(frozenset((a, b)), []) + [(a, b)]
+        faces += [(bm.faces.new((front[a], front[b], back[b], back[a])), colour) for a, b in (pair[0] for pair in count.values() if len(pair) == 1)]
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    _pour(p, faces)
+    bm.free()
 
 
 def shell(p, colour, inner, outline, hole, y_front, y_back, y_floor, bev=0.012):

@@ -23,7 +23,7 @@
    "kind": "light",
    "position": [
     0.0,
-    -0.3381,
+    -0.3373,
     1.302
    ],
    "colour": "cool",
@@ -37,7 +37,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.1741,
+    -0.1717,
     1.116
    ],
    "event": "arcade",

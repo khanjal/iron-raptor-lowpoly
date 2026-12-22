@@ -137,7 +137,7 @@
    "kind": "light",
    "position": [
     0.0,
-    -0.103,
+    -0.0966,
     0.96
    ],
    "colour": "cool",
@@ -151,7 +151,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.199,
+    0.2118,
     0.48
    ],
    "event": "fridge_hum",

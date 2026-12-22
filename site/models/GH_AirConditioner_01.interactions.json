@@ -9,7 +9,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.0035,
+    0.0055,
     0.0
    ],
    "event": "ac_hum",

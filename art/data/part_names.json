@@ -110,8 +110,7 @@
   "$main": "Cabinet",
   "label_blue": "Side art",
   "cloth_red": "Control panel and stripe",
-  "metal_dark": "Bezel and coin door",
-  "paint_yellow": "Art stripes"
+  "metal_dark": "Bezel and coin door"
  },
  "GH_ArcadeCocktail_01": {
   "$main": "Cabinet",
@@ -124,8 +123,7 @@
   "$main": "Head and playfield",
   "black": "Cabinet",
   "metal_galv": "Legs and rails",
-  "metal_dark": "Coin door and speaker",
-  "cloth_red": "Red art and bumpers"
+  "metal_dark": "Coin door and speaker"
  },
  "GH_Jukebox_01": {
   "$main": "Wooden case",
@@ -1026,10 +1024,10 @@
   "$main": "Bin and lid"
  },
  "GH_LabBench_01": {
-  "$main": "Frame",
-  "fabric_grey": "Worktop",
+  "$main": "Worktop and inside",
   "metal_galv": "Fittings",
-  "black": "Feet and sink"
+  "black": "Feet and sink",
+  "metal_dark": "Cupboards"
  },
  "GH_ServerRack_01": {
   "$main": "Cabinet",
@@ -1049,8 +1047,7 @@
  "GH_ArcadeUpright_03": {
   "$main": "Side panels",
   "black": "Cabinet",
-  "metal_dark": "Bezel and control panel",
-  "rust": "Orange art"
+  "metal_dark": "Bezel and control panel"
  },
  "GH_ArcadeUpright_04": {
   "$main": "Side panels",
@@ -1065,11 +1062,10 @@
   "metal_dark": "Bezel and coin door"
  },
  "GH_ArcadeRacer_01": {
-  "$main": "Side panels",
-  "black": "Cabinet and base",
+  "$main": "Cabinet and base",
   "metal_dark": "Dashboard and bezel",
   "cloth_red": "Seat",
-  "paint_white": "White trim"
+  "label_blue": "Side panels"
  },
  "GH_Pinball_02": {
   "$main": "Cabinet",
@@ -1083,7 +1079,7 @@
   "black": "Head and drain",
   "fabric_green": "Playfield and ground art",
   "metal_galv": "Legs and rails",
-  "fabric_brown": "Backglass sky"
+  "metal_dark": "Coin door and speaker"
  },
  "GH_AirHockey_01": {
   "$main": "Cabinet",

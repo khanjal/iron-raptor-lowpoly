@@ -36,7 +36,7 @@
    "kind": "light",
    "position": [
     0.0,
-    0.052,
+    0.0568,
     1.26
    ],
    "colour": "cool",
@@ -50,7 +50,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.052,
+    0.0568,
     1.008
    ],
    "event": "arcade",
@@ -62,7 +62,7 @@
    "kind": "switch",
    "position": [
     -0.166,
-    -0.0315,
+    -0.0271,
     0.8736
    ],
    "controls": [

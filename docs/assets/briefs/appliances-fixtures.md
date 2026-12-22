@@ -6,23 +6,23 @@ Shapes were drawn from general reference photographs of each kind of thing; no p
 
 | Id | Recognised by | Size | Triangles | Moving parts |
 |---|---|---|---|---|
-| GI_Fridge_01 | tall cream box, small freezer door over a long one, steel bar handles | 0.7 x 1.8 x 0.773 | 1088 | Door, DoorFreezer, Crisper |
-| GI_Fridge_Modern_01 | steel French doors over a pull-out freezer drawer with black bar handles | 0.9 x 1.85 x 0.795 | 1480 | DoorL, DoorR, DrawerFreezer, Crisper |
-| GI_Fridge_Dispenser_01 | the French-door fridge with a dark ice and water recess in one door | 0.9 x 1.85 x 0.832 | 1624 | DoorL, DoorR, DrawerFreezer, Crisper |
-| GI_Fridge_Retro_01 | one rounded cream door with a chrome trim strip and badge | 0.72 x 1.6 x 0.797 | 1048 | Door, Crisper |
-| GI_Fridge_Damaged_01 | the plain fridge in rust and grey | 0.739 x 1.804 x 1.399 | 1102 | Door, DoorFreezer, Crisper |
-| GI_Stove_01 | four burner rings on a black hob, knob row, oven door with a window | 0.604 x 1.1 x 0.723 | 1098 | Rack, Door |
-| GI_Microwave_01 | wide white box, dark window left, keypad right | 0.5 x 0.3 x 0.438 | 814 | Door |
-| GI_Toaster_01 | domed chrome body, two slots, side lever | 0.308 x 0.185 x 0.163 | 616 | Lever |
+| GI_Fridge_01 | tall cream box, small freezer door over a long one, steel bar handles | 0.7 x 1.8 x 0.791 | 1428 | Door, DoorFreezer, Crisper |
+| GI_Fridge_Modern_01 | steel French doors over a pull-out freezer drawer with black bar handles | 0.9 x 1.85 x 0.813 | 1820 | DoorL, DoorR, DrawerFreezer, Crisper |
+| GI_Fridge_Dispenser_01 | the French-door fridge with a dark ice and water recess in one door | 0.9 x 1.85 x 0.855 | 2024 | DoorL, DoorR, DrawerFreezer, Crisper |
+| GI_Fridge_Retro_01 | one rounded cream door with a chrome trim strip and badge | 0.72 x 1.6 x 0.813 | 1388 | Door, Crisper |
+| GI_Fridge_Damaged_01 | the plain fridge in rust and grey | 0.739 x 1.804 x 1.417 | 1392 | Door, DoorFreezer, Crisper |
+| GI_Stove_01 | four burner rings on a black hob, knob row, oven door with a window | 0.604 x 1.1 x 0.763 | 1146 | Rack, Door |
+| GI_Microwave_01 | wide white box, dark window left, keypad right | 0.5 x 0.3 x 0.457 | 1154 | Door |
+| GI_Toaster_01 | domed chrome body, two slots, side lever | 0.308 x 0.185 x 0.178 | 956 | Lever |
 | GI_Counter_Kitchen_01 | wood cabinet with three drawers, a door and a grey worktop | 1.24 x 0.91 x 0.678 | 1040 | Drawer1, Drawer2, Drawer3, Door |
 | GI_BreadBox_01 | rounded cream bin with a lift lid and knob | 0.4 x 0.255 x 0.262 | 372 | Lid |
-| GI_Washer_01 | white front loader with a round porthole and soap drawer | 0.6 x 0.9 x 0.718 | 1178 | Detergent, Door |
-| GI_Dryer_01 | cream front loader with a porthole, dials and a vent grille | 0.6 x 0.9 x 0.718 | 1078 | Door |
-| GH_Sink_Kitchen_01 | two doors on an open cupboard, an 18 cm steel bowl in the worktop, gooseneck tap | 1.24 x 1.12 x 0.671 | 1148 | DoorL, DoorR |
-| GH_Toilet_01 | porcelain bowl, tank and hinged lid | 0.42 x 0.656 x 0.556 | 852 | Lid |
+| GI_Washer_01 | white front loader with a round porthole and soap drawer | 0.6 x 0.9 x 0.761 | 1722 | Detergent, Door |
+| GI_Dryer_01 | cream front loader with a porthole, dials and a vent grille | 0.6 x 0.9 x 0.828 | 1558 | Door |
+| GH_Sink_Kitchen_01 | two doors on an open cupboard, an 18 cm steel bowl in the worktop, gooseneck tap | 1.24 x 1.12 x 0.705 | 1280 | DoorL, DoorR |
+| GH_Toilet_01 | porcelain bowl, tank and hinged lid | 0.42 x 0.656 x 0.582 | 924 | Lid |
 | GH_Tub_01 | built-in bath with a tiled wall, or a claw-foot tub (Style option) | 1.7 x 0.74 x 0.75 | 660 | - |
-| GH_Sink_Bath_01 | pedestal basin with a single tap | 0.55 x 1.045 x 0.428 | 740 | - |
-| GH_Shower_01 | tiled corner, tray, shower head and glass | 0.92 x 2.0 x 1.031 | 704 | - |
+| GH_Sink_Bath_01 | pedestal basin with a single tap | 0.55 x 1.045 x 0.428 | 920 | - |
+| GH_Shower_01 | tiled corner with painted grout, tray, shower head, a glass door that opens, supply stubs | 0.92 x 2.0 x 0.954 | 888 | Door |
 | GH_Mirror_01 | framed mirror | 0.5 x 0.7 x 0.036 | 256 | - |
 | GH_TowelRail_01 | striped towel over a chrome rail | 0.7 x 0.382 x 0.123 | 252 | - |
 | GH_Fireplace_01 | brick chimney breast, mantel and open firebox | 2.0 x 3.2 x 1.15 | 632 | - |
@@ -30,24 +30,24 @@ Shapes were drawn from general reference photographs of each kind of thing; no p
 | GH_Boiler_01 | cream casing with pipes and a gauge | 0.72 x 1.927 x 0.798 | 608 | - |
 | GH_WaterHeater_01 | tall white tank with copper pipes | 0.552 x 1.555 x 0.613 | 496 | - |
 | GH_Radiator_01 | row of white columns on two feet | 0.988 x 0.68 x 0.13 | 716 | - |
-| GH_AirConditioner_01 | cream box with vent slats | 0.61 x 0.4 x 0.473 | 376 | - |
+| GH_AirConditioner_01 | cream box with vent slats | 0.61 x 0.4 x 0.491 | 716 | - |
 | GI_FuseBox_01 | grey wall box, hinged door over breaker rows | 0.4 x 0.5 x 0.148 | 800 | Door |
-| GI_VendingMachine_01 | red cabinet, rows of cans behind glass, keypad, pick-up flap | 0.85 x 1.9 x 0.855 | 1730 | Door, Flap |
-| GI_Cooler_01 | blue ice chest with a white hinged lid | 0.78 x 0.46 x 0.424 | 568 | Lid |
-| GI_Dumpster_01 | sloped green container with two lids and wheels | 1.8 x 1.077 x 0.94 | 1072 | LidL, LidR |
+| GI_VendingMachine_01 | red cabinet, rows of cans behind glass, keypad, pick-up flap | 0.85 x 1.9 x 0.873 | 2070 | Door, Flap |
+| GI_Cooler_01 | blue ice chest with a white hinged lid | 0.764 x 0.46 x 0.424 | 568 | Lid |
+| GI_Dumpster_01 | sloped green container with two lids and wheels | 1.8 x 1.08 x 0.94 | 1104 | LidL, LidR |
 | GI_TrashCan_01 | ribbed steel can with a hinged lid | 0.54 x 0.658 x 0.551 | 680 | Lid |
-| GH_CoffeeMachine_01 | filter machine with a glass pot of coffee on a hot plate | 0.3 x 0.43 x 0.34 | 804 | Basket, Carafe |
-| GH_Jukebox_01 | full round arch of lit tubes, record changer under a dome, fan grille | 0.852 x 1.5 x 0.687 | 1969 | - |
-| GH_ArcadeUpright_01 | notched side profile, lit marquee, stick and six buttons | 0.658 x 1.75 x 0.843 | 1568 | - |
-| GH_ArcadeCocktail_01 | low wood table, screen under glass, a player at each end | 0.922 x 0.84 x 0.546 | 1354 | - |
-| GH_Pinball_01 | sunken playfield under glass, star backglass, chrome legs | 0.736 x 1.93 x 1.399 | 2014 | - |
-| GH_LabBench_01 | two cabinets, dark worktop, sink with a gooseneck | 2.04 x 1.3 x 0.84 | 1116 | - |
-| GH_ServerRack_01 | black rack of server fronts with lamps | 0.6 x 2.0 x 0.825 | 1152 | - |
-| GH_Microscope_01 | curved arm, stage, objective turret and eyepiece | 0.18 x 0.381 x 0.24 | 548 | - |
-| GO_Copier_01 | office copier with three trays and a lifting scanner lid | 0.866 x 0.982 x 0.722 | 1304 | Tray1, Tray2, Tray3, Lid |
-| GO_Printer_Desktop_01 | flat printer with a paper tray and lifting cover | 0.42 x 0.292 x 0.395 | 676 | Tray, Cover |
-| GO_WaterCooler_01 | clear bottle upside down on a white cabinet with two taps | 0.33 x 1.49 x 0.437 | 1240 | Door |
-| GO_Shredder_01 | shredder head over a pull-out bin | 0.4 x 0.71 x 0.318 | 558 | Bin |
+| GH_CoffeeMachine_01 | filter machine with a glass pot of coffee on a hot plate | 0.3 x 0.43 x 0.358 | 1144 | Basket, Carafe |
+| GH_Jukebox_01 | full round arch of lit tubes, record changer under a dome, fan grille | 0.852 x 1.5 x 0.705 | 2251 | - |
+| GH_ArcadeUpright_01 | notched side profile, lit marquee, stick and six buttons | 0.646 x 1.75 x 0.851 | 1876 | - |
+| GH_ArcadeCocktail_01 | low wood table, screen under glass, a player at each end | 0.922 x 0.84 x 0.546 | 1742 | - |
+| GH_Pinball_01 | playfield 0.51 x 1.07 m for a 27 mm ball: walls, shooter lane, arch with one-way flap, rollovers, bumpers, slingshots, in and out lanes, flippers, drain and trough | 0.728 x 1.93 x 1.408 | 3190 | Flap, Plunger, Ball |
+| GH_LabBench_01 | two cupboards with doors, a drawer, dark worktop, sink with a gooseneck | 2.04 x 1.3 x 0.854 | 2008 | DoorL1, DoorL2, Drawer, DoorR1, DoorR2 |
+| GH_ServerRack_01 | black rack of server fronts with lamps | 0.6 x 2.0 x 0.842 | 1492 | - |
+| GH_Microscope_01 | curved arm, stage, objective turret and eyepiece | 0.18 x 0.381 x 0.28 | 596 | - |
+| GO_Copier_01 | office copier with three trays and a lifting scanner lid | 0.866 x 0.982 x 0.74 | 1644 | Tray1, Tray2, Tray3, Lid |
+| GO_Printer_Desktop_01 | flat printer with a paper tray and lifting cover | 0.42 x 0.292 x 0.413 | 1016 | Tray, Cover |
+| GO_WaterCooler_01 | clear bottle upside down on a white cabinet with two taps | 0.33 x 1.49 x 0.45 | 1580 | Door |
+| GO_Shredder_01 | shredder head over a pull-out bin | 0.4 x 0.71 x 0.318 | 898 | Bin |
 | GL_BareBulb_01 | bulb hanging on a cord | 0.07 x 1.28 x 0.067 | 196 | - |
 | GL_PoleLamp_01 | wooden pole with an arm and a wide shaded lamp | 0.62 x 6.0 x 1.195 | 276 | - |
 | GL_FloodlightStand_01 | work light on a mast with feet | 1.506 x 3.35 x 1.32 | 608 | - |
@@ -55,16 +55,16 @@ Shapes were drawn from general reference photographs of each kind of thing; no p
 | GL_UtilityPole_01 | wood pole with a crossarm and insulators | 2.0 x 8.215 x 0.431 | 584 | - |
 | GL_UtilityPoleCorner_01 | the pole with two crossarms at right angles | 2.0 x 8.215 x 2.0 | 968 | - |
 | GL_UtilityPoleTransformer_01 | the pole with a can transformer | 2.0 x 8.215 x 0.446 | 1232 | - |
-| GH_ArcadeUpright_02 | wide two-player cabinet, two sticks, twelve buttons | 0.875 x 1.74 x 0.89 | 1472 | - |
-| GH_ArcadeUpright_03 | tall hooded cabinet with two holstered light guns | 0.762 x 1.86 x 0.82 | 1244 | - |
-| GH_ArcadeUpright_04 | raked cabinet with a trackball and spinner | 0.656 x 1.66 x 0.88 | 1112 | - |
-| GH_ArcadeUpright_05 | small wood-sided cabaret cabinet | 0.55 x 1.45 x 0.61 | 800 | - |
-| GH_ArcadeRacer_01 | bucket seat, steering wheel, pedals, shifter and wide screen | 0.83 x 1.68 x 1.67 | 1278 | - |
-| GH_Pinball_02 | space table: orbit, wire ramp, rocket, blue backglass | 0.736 x 1.93 x 1.399 | 2006 | - |
-| GH_Pinball_03 | haunted table: pumpkin bumpers, gravestones, house backglass | 0.736 x 1.93 x 1.399 | 2018 | - |
-| GH_AirHockey_01 | white holed field, blue rails, end goals, score bar | 2.261 x 1.4 x 1.25 | 1754 | MalletL, MalletR, Puck |
-| GH_ClawMachine_01 | glass box of prizes, four-prong claw on a front-back and side-side gantry, home over the chute | 0.82 x 1.9 x 1.02 | 2474 | Flap, Carriage, Trolley, Claw, Prong1, Prong2, Prong3, Prong4 |
-| GH_SkeeBall_01 | long sloping lane, hump, ringed holes, score head | 0.78 x 2.1 x 3.015 | 1742 | - |
+| GH_ArcadeUpright_02 | wide two-player cabinet, two sticks, twelve buttons | 0.86 x 1.74 x 0.898 | 1844 | - |
+| GH_ArcadeUpright_03 | tall hooded cabinet with two holstered light guns | 0.74 x 1.86 x 0.828 | 2028 | - |
+| GH_ArcadeUpright_04 | raked cabinet with a trackball and spinner | 0.64 x 1.66 x 0.88 | 1576 | - |
+| GH_ArcadeUpright_05 | small wood-sided cabaret cabinet | 0.54 x 1.45 x 0.618 | 1132 | - |
+| GH_ArcadeRacer_01 | bucket seat, steering wheel, pedals, shifter and wide screen | 0.83 x 1.68 x 1.678 | 1622 | - |
+| GH_Pinball_02 | space table on the same layout: wire ramp over the bumpers into the left in-lane, rocket, blue backglass | 0.728 x 1.93 x 1.408 | 3552 | Flap, Plunger, Ball |
+| GH_Pinball_03 | haunted table: pumpkin bumpers, gravestones, house backglass | 0.728 x 1.93 x 1.408 | 3202 | Flap, Plunger, Ball |
+| GH_AirHockey_01 | white field with painted lines and air holes, blue rails, a goal pocket at each end open for taking the puck out, score bar | 2.261 x 1.4 x 1.25 | 3180 | MalletL, MalletR, Puck |
+| GH_ClawMachine_01 | glass box of prizes, four-prong claw on a front-back and side-side gantry, home over the chute | 0.82 x 1.9 x 1.028 | 2838 | Flap, Carriage, Trolley, Claw, Prong1, Prong2, Prong3, Prong4 |
+| GH_SkeeBall_01 | long sloping lane, hump, seven open holes (10-50 and two 100s), box behind the board, open return down the side to the tray, score head | 0.78 x 2.1 x 3.015 | 3396 | - |
 
 ## Room inside (slot boxes, cm: wide x deep x high)
 
@@ -97,6 +97,7 @@ Shapes were drawn from general reference photographs of each kind of thing; no p
 | GH_ArcadeUpright_01 | CoinSlot 3 x 2 x 5 |
 | GH_ArcadeCocktail_01 | CoinSlot 3 x 2 x 5 |
 | GH_Pinball_01 | CoinSlot 3 x 2 x 5 |
+| GH_LabBench_01 | CabinetL 54 x 60 x 40; Drawer 50 x 50 x 6; CabinetR 54 x 60 x 40 |
 | GO_Copier_01 | Tray1 51 x 55 x 5; Tray2 51 x 55 x 5; Tray3 51 x 55 x 5; Glass 45 x 33 x 0 |
 | GO_Printer_Desktop_01 | Tray 29 x 25 x 3 |
 | GO_WaterCooler_01 | Inside 26 x 28 x 50; Cup 8 x 6 x 10 |

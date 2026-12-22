@@ -59,7 +59,7 @@
    "kind": "sound",
    "position": [
     -0.248,
-    0.06,
+    0.0804,
     1.008
    ],
    "event": "tap_water",
@@ -71,7 +71,7 @@
    "kind": "switch",
    "position": [
     -0.248,
-    0.19,
+    0.2172,
     1.064
    ],
    "controls": [

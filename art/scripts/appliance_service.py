@@ -1,10 +1,8 @@
 """Games, drinks, lab, office and cupboard equipment (household.py, office.py and interactive.py register them). Parts and sizes are in
 docs/assets/briefs/appliances-fixtures.md."""
 
-from math import atan2, cos, degrees, pi, radians, sin
-
-from appliance_kit import (hang, BLACK, CHROME, DARK, DOOR, WHITE, barrel, block, disc, facet, frame, inset, knuckles, legs, oval, pane, prop, ring,
-                           rrect, shell, side_door, skin, slab)
+from appliance_kit import (hang, BLACK, CHROME, DARK, DOOR, WHITE, barrel, block, disc, frame, inset, knuckles, oval, painted, pane, prop, ring,
+                           rrect, shell, side_door, skin)
 import props_lib
 
 RED = "cloth_red"
@@ -120,7 +118,7 @@ def cooler(a=0.0):
     skin(p, [ring("z", 0.0, inset(outline, 0.03)), ring("z", 0.035, inset(outline, 0.012)), ring("z", 0.37, outline),
              ring("z", 0.398, outline), ring("z", 0.398, hole), ring("z", 0.04, hole)],
          ["truck_blue"] * 3 + ["paint_white", "paint_white", "truck_blue", "paint_white"])
-    for x in (-0.372, 0.372):
+    for x in (-0.364, 0.364):
         block(p, DARK, (x - 0.018, -0.08, 0.285), (x + 0.018, 0.08, 0.325), r=0.012, axis="z")
     knuckles(p, DARK, "x", (0, 0.187, 0.413), (-0.35, 0.35), 0.013, (0, 0, -1), 0.018, length=0.0055)
     with p.part("Lid", pivot=(0, 0.187, 0.413), axis="x", limit=-110):
@@ -148,7 +146,8 @@ def fuse_box(a=0.0):
         barrel(p, DARK, "z", (-0.193, -0.058, 0), -0.236, 0.236, 0.007)
         block(p, DARK, (-0.193, -0.065, -0.236), (0.2, -0.051, 0.236), r=0.006, bev=0.003)
         frame(p, DARK, rrect(-0.165, 0.165, -0.215, 0.215, 0.012), rrect(-0.14, 0.14, -0.19, 0.19, 0.01), "y", -0.072, -0.064, bev=0.003)
-        p.box(RED, (0.06, -0.069, -0.13), (0.09, 0.008, 0.05))                              # warning label
+        label = [(0.015, -0.155), (0.105, -0.155), (0.105, -0.105), (0.015, -0.105)]        # warning label, a sticker
+        painted(p, RED, label, [], lambda x, z: (x, -0.0725, z), (0, -1, 0), depth=(0, 0.001, 0))
         block(p, CHROME, (0.168, -0.098, -0.03), (0.186, -0.064, 0.03), r=0.005, bev=0.002)
     p.slot("Inside", (0, 0, -0.23), (0.3, 0.06, 0.1))
     hang(p, a)
@@ -157,21 +156,51 @@ def fuse_box(a=0.0):
 
 # ===== Jukebox and arcade =========================================================================================
 # ===== Lab and server =============================================================================================
+def _bench_door(p, role, x, s, free):
+    """A lab bench cupboard door hinged at x (s = -1 on its left, 1 on its right), reaching to `free`."""
+    pivot = (x, -0.37, 0)
+    knuckles(p, CHROME, "z", pivot, (0.155, 0.665), 0.009, (0, 1, 0), 0.012)
+    with side_door(p, role, "left" if s < 0 else "right", x, -0.37, 0.41, limit=105):
+        barrel(p, CHROME, "z", pivot, 0.155, 0.665, 0.009)
+        block(p, CHROME, (min(x, free), -0.379, 0.156), (max(x, free), -0.361, 0.664), r=0.008, bev=0.003)
+        p.box(BLACK, (free + 0.03 * s, -0.386, 0.56), (0.016, 0.016, 0.1))
+
+
+def _bench_drawer(p, x0, x1):
+    """The drawer over the left cupboard, out on its runners."""
+    mid = (x0 + x1) / 2
+    with p.part("Drawer", pivot=(mid, -0.37, 0.76), kind="slide", axis="y", limit=-0.27):
+        block(p, CHROME, (x0 + 0.015, -0.379, 0.7), (x1 - 0.015, -0.361, 0.82), r=0.008, bev=0.003)
+        p.box(BLACK, (mid, -0.386, 0.76), (0.16, 0.016, 0.016))
+        p.box("fabric_grey", (mid, -0.03, 0.718), (x1 - x0 - 0.07, 0.662, 0.012))
+        for x in (x0 + 0.041, x1 - 0.041):
+            p.box("fabric_grey", (x, -0.03, 0.757), (0.012, 0.662, 0.07))
+        p.box("fabric_grey", (mid, 0.295, 0.757), (x1 - x0 - 0.094, 0.012, 0.07))
+    for x in (x0 + 0.025, x1 - 0.025):
+        p.box(CHROME, (x, 0.0, 0.725), (0.018, 0.68, 0.016))                                # runners
+    p.slot("Drawer", (mid, -0.05, 0.726), (x1 - x0 - 0.12, 0.5, 0.06), part="Drawer")
+
+
+def _bench_carcass(p, x0, x1, top):
+    """One cupboard carcass, open to the front behind its two doors."""
+    shell(p, DARK, "fabric_grey", rrect(x0, x1, 0.1, top, 0.012, seg=1), rrect(x0 + 0.015, x1 - 0.015, 0.125, top - 0.015, 0.008, seg=1),
+          -0.36, 0.38, 0.34, bev=0.006)
+    block(p, BLACK, (x0 + 0.03, -0.31, 0.0), (x1 - 0.03, 0.35, 0.11), r=0.01, axis="z")
+    mid = (x0 + x1) / 2
+    side = "L" if x0 < 0 else "R"
+    _bench_door(p, f"Door{side}1", x0 + 0.015, -1, mid - 0.004)
+    _bench_door(p, f"Door{side}2", x1 - 0.015, 1, mid + 0.004)
+    p.slot(f"Cabinet{side}", (mid, 0.0, 0.125), (x1 - x0 - 0.08, 0.6, 0.4))
+
+
 def lab_bench():
     p = prop("GH_LabBench_01")
-    for x0, x1 in ((-0.98, -0.36), (0.36, 0.98)):
-        if x0 < 0:
-            block(p, DARK, (x0, -0.36, 0.1), (x1, 0.38, 0.85), r=0.012, axis="z")
-        else:                                                                    # this carcass is open at the top, round the sink
-            block(p, DARK, (x0, -0.36, 0.1), (x1, 0.38, 0.705), r=0.012, axis="z")
-            frame(p, DARK, rrect(x0, x1, -0.36, 0.38, 0.012, seg=1), rrect(0.44, 0.82, -0.22, 0.24, 0.05, seg=1), "z", 0.85, 0.704, bev=0.001)
-        block(p, BLACK, (x0 + 0.03, -0.31, 0.0), (x1 - 0.03, 0.35, 0.11), r=0.01, axis="z")
-        mid = (x0 + x1) / 2
-        for a, b, knob in ((x0 + 0.015, mid - 0.004, mid - 0.04), (mid + 0.004, x1 - 0.015, mid + 0.04)):
-            block(p, CHROME, (a, -0.378, 0.14), (b, -0.359, 0.68), r=0.01, bev=0.004)
-            p.box(BLACK, (knob, -0.387, 0.56), (0.016, 0.018, 0.1))
-        block(p, CHROME, (x0 + 0.015, -0.378, 0.7), (x1 - 0.015, -0.359, 0.82), r=0.01, bev=0.004)
-        p.box(BLACK, (mid, -0.387, 0.76), (0.16, 0.018, 0.016))
+    _bench_carcass(p, -0.98, -0.36, 0.85)
+    p.box("fabric_grey", (-0.67, 0.0, 0.692), (0.59, 0.68, 0.012))                          # the floor under the drawer
+    _bench_drawer(p, -0.98, -0.36)
+    _bench_carcass(p, 0.36, 0.98, 0.705)                                                    # open at the top, round the sink
+    frame(p, DARK, rrect(0.36, 0.98, -0.36, 0.38, 0.012, seg=1), rrect(0.44, 0.82, -0.22, 0.24, 0.05, seg=1), "z", 0.85, 0.704, bev=0.001)
+    block(p, CHROME, (0.375, -0.379, 0.7), (0.965, -0.359, 0.82), r=0.008, bev=0.003)       # the fixed front before the bowl
     p.box(DARK, (0, 0.36, 0.5), (0.74, 0.03, 0.7))
     frame(p, "fabric_grey", rrect(-1.02, 1.02, -0.42, 0.42, 0.02), rrect(0.46, 0.8, -0.2, 0.22, 0.05), "z", 0.91, 0.845, bev=0.01)
     bowl = rrect(0.46, 0.8, -0.2, 0.22, 0.05)

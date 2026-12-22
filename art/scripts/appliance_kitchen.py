@@ -156,8 +156,8 @@ def _french_door(p, role, side, x0, x1, dispenser):
             _door_rack(p, f"{role}Rack{k + 1}", role, rack_x, rack_x + 0.27, -0.362, z)
 
 
-def _french(name, dispenser=False):
-    p = prop(name)
+def _french(name, dispenser=False, back=None):
+    p = prop(name, back)
     for x in (-0.408, 0.408):                                                            # the freezer drawer's runners
         p.box(CHROME, (x, 0.0, 0.32), (0.014, 0.62, 0.02))
     shell(p, STEEL, LINER, rrect(-0.45, 0.45, 0.645, 1.85, 0.008, 0.035), rrect(-0.415, 0.415, 0.665, 1.815, 0.02), -0.36, 0.362, 0.31)
@@ -177,7 +177,7 @@ def _french(name, dispenser=False):
 
 
 def fridge_modern(a=0.0):
-    p = _french("GI_Fridge_01")
+    p = _french("GI_Fridge_01", back="GI_Fridge_Modern_01")
     hang(p, a)
     return p
 

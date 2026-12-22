@@ -3128,7 +3128,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0035,
+      0.0055,
       0.0
      ],
      "event": "ac_hum",
@@ -3434,7 +3434,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.052,
+      0.0568,
       1.26
      ],
      "colour": "cool",
@@ -3448,7 +3448,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.052,
+      0.0568,
       1.008
      ],
      "event": "arcade",
@@ -3460,7 +3460,7 @@
      "kind": "switch",
      "position": [
       -0.166,
-      -0.0315,
+      -0.0271,
       0.8736
      ],
      "controls": [
@@ -3501,7 +3501,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.3387,
+      -0.3379,
       1.225
      ],
      "colour": "cool",
@@ -3515,7 +3515,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.1701,
+      -0.1677,
       1.05
      ],
      "event": "arcade",
@@ -3551,7 +3551,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.381,
+      -0.3802,
       1.218
      ],
      "colour": "cool",
@@ -3565,7 +3565,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.203,
+      -0.2006,
       1.044
      ],
      "event": "arcade",
@@ -3601,7 +3601,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.3381,
+      -0.3373,
       1.302
      ],
      "colour": "cool",
@@ -3615,7 +3615,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.1741,
+      -0.1717,
       1.116
      ],
      "event": "arcade",
@@ -3701,7 +3701,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.249,
+      -0.2482,
       1.015
      ],
      "colour": "cool",
@@ -3715,7 +3715,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.127,
+      -0.1246,
       0.87
      ],
      "event": "arcade",
@@ -3969,7 +3969,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.05,
+      -0.046,
       0.95
      ],
      "event": "arcade",
@@ -3981,7 +3981,7 @@
      "kind": "switch",
      "position": [
       0.287,
-      -0.509,
+      -0.5086,
       0.855
      ],
      "controls": [
@@ -4058,7 +4058,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.005,
+      0.014,
       0.172
      ],
      "event": "brew",
@@ -4639,7 +4639,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.1399,
+      -0.1345,
       0.75
      ],
      "event": "jukebox",
@@ -4763,6 +4763,106 @@
     "power"
    ]
   },
+  "GH_LabBench_01": {
+   "parts": {
+    "DoorL1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.965,
+      -0.37,
+      0.41
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorL2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.375,
+      -0.37,
+      0.41
+     ],
+     "limit": 105,
+     "rest": 0.0
+    },
+    "Drawer": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.67,
+      -0.37,
+      0.76
+     ],
+     "limit": -0.27,
+     "rest": 0.0
+    },
+    "DoorR1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.375,
+      -0.37,
+      0.41
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorR2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.965,
+      -0.37,
+      0.41
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "CabinetL": {
+     "position": [
+      -0.67,
+      0.0,
+      0.125
+     ],
+     "size": [
+      0.54,
+      0.6,
+      0.4
+     ],
+     "part": null
+    },
+    "Drawer": {
+     "position": [
+      -0.67,
+      -0.05,
+      0.726
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.06
+     ],
+     "part": "Drawer"
+    },
+    "CabinetR": {
+     "position": [
+      0.67,
+      0.0,
+      0.125
+     ],
+     "size": [
+      0.54,
+      0.6,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
   "GH_Microscope_01": {
    "parts": {},
    "slots": {},
@@ -4771,7 +4871,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.0,
+      0.02,
       0.0761
      ],
      "colour": "warm",
@@ -5125,12 +5225,46 @@
    ]
   },
   "GH_Pinball_01": {
-   "parts": {},
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.215,
+      0.226,
+      0.9294
+     ],
+     "limit": 75,
+     "rest": 0.0
+    },
+    "Plunger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.237,
+      -0.6137,
+      0.828
+     ],
+     "limit": -0.05,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.237,
+      -0.6,
+      0.8296
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
       0.0,
-      -0.73,
+      -0.715,
       0.73
      ],
      "size": [
@@ -5146,7 +5280,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.2503,
+      0.3178,
       1.6405
      ],
      "colour": "warm",
@@ -5160,7 +5294,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0995,
+      -0.0245,
       1.158
      ],
      "event": "pinball",
@@ -5175,12 +5309,46 @@
    ]
   },
   "GH_Pinball_02": {
-   "parts": {},
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.215,
+      0.226,
+      0.9294
+     ],
+     "limit": 75,
+     "rest": 0.0
+    },
+    "Plunger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.237,
+      -0.6137,
+      0.828
+     ],
+     "limit": -0.05,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.237,
+      -0.6,
+      0.8296
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
       0.0,
-      -0.73,
+      -0.715,
       0.73
      ],
      "size": [
@@ -5196,7 +5364,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.2503,
+      0.3178,
       1.6405
      ],
      "colour": "warm",
@@ -5210,7 +5378,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0995,
+      -0.0245,
       1.158
      ],
      "event": "pinball",
@@ -5225,12 +5393,46 @@
    ]
   },
   "GH_Pinball_03": {
-   "parts": {},
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.215,
+      0.226,
+      0.9294
+     ],
+     "limit": 75,
+     "rest": 0.0
+    },
+    "Plunger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.237,
+      -0.6137,
+      0.828
+     ],
+     "limit": -0.05,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.237,
+      -0.6,
+      0.8296
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
       0.0,
-      -0.73,
+      -0.715,
       0.73
      ],
      "size": [
@@ -5246,7 +5448,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.2503,
+      0.3178,
       1.6405
      ],
      "colour": "warm",
@@ -5260,7 +5462,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0995,
+      -0.0245,
       1.158
      ],
      "event": "pinball",
@@ -5369,7 +5571,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0025,
+      0.011,
       1.0
      ],
      "event": "server_fans",
@@ -5498,7 +5700,19 @@
    ]
   },
   "GH_Shower_01": {
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.4035,
+      -0.43,
+      1.02
+     ],
+     "limit": 92,
+     "rest": 0.0
+    }
+   },
    "slots": {},
    "emitters": {
     "Sound_Water": {
@@ -5869,7 +6083,7 @@
      "kind": "sound",
      "position": [
       -0.248,
-      0.06,
+      0.0804,
       1.008
      ],
      "event": "tap_water",
@@ -5881,7 +6095,7 @@
      "kind": "switch",
      "position": [
       -0.248,
-      0.19,
+      0.2172,
       1.064
      ],
      "controls": [
@@ -6031,7 +6245,7 @@
      "position": [
       0.258,
       -0.86,
-      0.706
+      0.728
      ],
      "size": [
       0.08,
@@ -6473,7 +6687,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.169,
+      0.1898,
       0.5248
      ],
      "event": "flush",
@@ -6485,7 +6699,7 @@
      "kind": "switch",
      "position": [
       0.0,
-      0.2245,
+      0.2479,
       0.5248
      ],
      "controls": [
@@ -8861,7 +9075,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.022,
+      0.033,
       0.45
      ],
      "event": "washer",
@@ -9708,7 +9922,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.0936,
+      -0.0864,
       1.08
      ],
      "colour": "cool",
@@ -9722,7 +9936,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.2008,
+      0.2152,
       0.54
      ],
      "event": "fridge_hum",
@@ -9896,7 +10110,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.0936,
+      -0.0864,
       1.0824
      ],
      "colour": "cool",
@@ -9911,7 +10125,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.2008,
+      0.2152,
       0.5412
      ],
      "event": "fridge_hum",
@@ -10277,7 +10491,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.094,
+      -0.0868,
       1.11
      ],
      "colour": "cool",
@@ -10291,7 +10505,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.21,
+      0.2244,
       0.555
      ],
      "event": "fridge_hum",
@@ -10441,7 +10655,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.103,
+      -0.0966,
       0.96
      ],
      "colour": "cool",
@@ -10455,7 +10669,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.199,
+      0.2118,
       0.48
      ],
      "event": "fridge_hum",
@@ -11334,7 +11548,7 @@
      "kind": "light",
      "position": [
       -0.05,
-      -0.0588,
+      -0.0514,
       0.15
      ],
      "colour": "warm",
@@ -11348,7 +11562,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0164,
+      -0.0072,
       0.15
      ],
      "event": "microwave",
@@ -11360,7 +11574,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0164,
+      -0.0072,
       0.15
      ],
      "event": "ding",
@@ -12157,7 +12371,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.1728,
+      -0.1608,
       0.44
      ],
      "colour": "warm",
@@ -12679,7 +12893,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.0015,
+      0.006,
       0.1295
      ],
      "colour": "red",
@@ -12693,7 +12907,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0015,
+      0.006,
       0.148
      ],
      "event": "toast_pop",
@@ -13307,7 +13521,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.015,
+      -0.006,
       0.95
      ],
      "event": "vending_hum",
@@ -14077,7 +14291,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.026,
+      -0.0045,
       0.45
      ],
      "event": "washer",

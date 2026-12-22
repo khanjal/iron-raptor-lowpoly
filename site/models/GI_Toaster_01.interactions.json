@@ -48,7 +48,7 @@
    "kind": "light",
    "position": [
     0.0,
-    -0.0015,
+    0.006,
     0.1295
    ],
    "colour": "red",
@@ -62,7 +62,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.0015,
+    0.006,
     0.148
    ],
    "event": "toast_pop",
