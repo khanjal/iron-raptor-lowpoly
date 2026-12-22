@@ -19,6 +19,7 @@ from pathlib import Path
 
 import bpy
 import bmesh
+import slots_last
 
 PALETTE_PNG = "GlobalPalette.png"
 
@@ -925,6 +926,8 @@ def export_glb(coll, name, rigged=None, meta=True):
             o.select_set(True)
     if name_prefix():
         _strip_prefix(out, d)
+    if rigged:
+        slots_last.reorder(out)
     if meta:
         md = out_dir() / "meta"
         md.mkdir(parents=True, exist_ok=True)
