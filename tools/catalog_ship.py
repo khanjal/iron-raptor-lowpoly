@@ -1,4 +1,4 @@
-"""The alien ship's inside pieces (art/scripts/ship_trophies.py, ship_case.py): how they are built, how the browser describes them and their paints.
+"""The alien ship's inside pieces (art/scripts/ship_trophies.py, trophies.py, ship_case.py): how they are built, how the browser describes them and their paints.
 
 Plain data like catalog.py, which merges BUILD_SHIP, ASSETS_SHIP and PAINTS_SHIP at its end.
 """
@@ -17,6 +17,24 @@ ASSETS_SHIP = {
 
 BUILD_SHIP = {"ship_trophies": {"script": "ship_trophies.py", "ids": list(ASSETS_SHIP)}}
 
+# the joke trophies (art/scripts/trophies.py, docs/assets/briefs/trophies.md)
+_JOKES = {f"SF_Trophy{short}_01": {"name": f"{name} trophy", "type": f"sci-fi/trophy/{kind}", "tags": f"{_TROPHY} {tags}", "group": None}
+          for short, name, kind, tags in (
+              ("Flamingo", "Flamingo", "flamingo", "flamingo lawn bird pink"),
+              ("Marshmallow", "Marshmallow", "marshmallow", "marshmallow campfire camping fire roast"),
+              ("Burger", "Burger", "burger", "burger diner food flag"),
+              ("Globe", "Globe", "globe", "globe earth planet flag conquest"),
+              ("Clock", "Alarm clock", "alarm-clock", "alarm clock time bells"),
+              ("Agent", "Man in black", "man-in-black", "agent suit hat glasses bust"),
+              ("Crew", "Whole crew", "whole-crew", "saucer ufo crew aliens home"),
+              ("Grey", "Grey cowboy", "grey-cowboy", "grey cowboy hat sheriff bust"),
+              ("Duck", "Rubber duck", "rubber-duck", "rubber duck antennae bath toy"),
+              ("Throne", "Throne", "throne", "throne toilet bathroom seat"),
+              ("Sock", "Lone sock", "sock", "sock laundry washing line peg missing"),
+              ("Stop", "Stop sign", "stop-sign", "stop sign road post stolen"))}
+ASSETS_SHIP.update(_JOKES)
+BUILD_SHIP["trophies"] = {"script": "trophies.py", "ids": list(_JOKES)}
+
 _STYLES = ("Royal", "Clean", "Grown", "Salvage")
 _CASE = "sci-fi alien ship interior trophy case display stand turning lit new"
 _CASES = {f"SF_TrophyCase{style}_{rings:02d}": {"name": f"{style} trophy case, {word}", "type": "sci-fi/trophy-case/open",
@@ -33,4 +51,4 @@ BUILD_SHIP["ship_case"] = {"script": "ship_case.py", "ids": [*_CASES, *_CAROUSEL
 _RANKS = {"base": "Gold", "parts": {"Rank metal": "gold"},
           "presets": {name: {"set": {"Rank metal": swatch}} for name, swatch in (("Bronze", "copper"), ("Silver", "metal_galv"), ("Alien", "glow_white"))}}
 
-PAINTS_SHIP = {aid: _RANKS for aid in BUILD_SHIP["ship_trophies"]["ids"]}
+PAINTS_SHIP = {aid: _RANKS for group in ("ship_trophies", "trophies") for aid in BUILD_SHIP[group]["ids"]}

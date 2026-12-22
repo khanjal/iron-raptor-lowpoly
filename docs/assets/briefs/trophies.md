@@ -1,6 +1,6 @@
 # Trophies for the ship's case
 
-What the alien crew proudly brings home from Earth, or gets for a deed. Status: ideas and rough samples; the owner has not chosen yet, so nothing here has a final id. The case, its places and the ranks are in `ship-interior.md`.
+What the alien crew proudly brings home from Earth, or gets for a deed. Status: 12 built (the table at the end); the other ideas are not built. The case, its places and the ranks are in `ship-interior.md`.
 
 ## Rules
 
@@ -12,7 +12,9 @@ What the alien crew proudly brings home from Earth, or gets for a deed. Status: 
 
 ## Ideas
 
-**Bold** = sample built. (G) = on the game session's list. Built before: cow in a beam (first cow), foil hat (nobody believed the witness), ear of corn (first farm mission).
+**Bold** = built. (G) = on the game session's list. Built before: cow in a beam (first cow), foil hat (nobody believed the witness), ear of corn (first farm mission).
+
+Order wished by the game session for the ideas not built yet (the owner has not picked these): first sleeping owl, dog bone, police hat, pitchfork with straw hat, popped fuse, bent fork and the other race busts; then the two-race mask and the TV remote; later more for the school, the diner and the boardwalk. A place not yet earned shows its trophy as a dark shape (one dark material in the game, no extra models), so the outline has to be enough.
 
 ### One or more per map
 
@@ -78,7 +80,7 @@ A bust of every race wearing one silly thing from Earth, so that the set is a ro
 
 | Trophy | Looks like | For | Known by |
 |---|---|---|---|
-| **The other sock** | one striped sock standing by itself | found the missing sock; so it was the aliens | sock |
+| **The other sock** | one striped sock pegged to a washing-line post, the other peg empty | found the missing sock; so it was the aliens | sock |
 | Toast | toast popping out of a toaster, a face burnt into it | used the toaster three times | toaster |
 | Big foot | a very large hairy foot | met something else in the woods | foot, five toes |
 | TV remote | remote with every button worn off but one | turned the TV on to scare someone | weak outline; needs work |
@@ -93,9 +95,9 @@ A bust of every race wearing one silly thing from Earth, so that the set is a ro
 | Mailbox | mailbox torn off with its post, flag up | 100 collected things | arched box, flag |
 | Vending machine | small snack machine with one snack stuck | 1,000 collected things | glass front, coil |
 
-## The 12 samples: parts
+## The 12 built: parts
 
-Generator `art/scripts/trophies.py`; pictures in `out/trophies/`. All sizes in meters, z from the case floor. All but the sign stand on the shared foot (0.14 across, top at z 0.032). R = rank metal.
+Generator `art/scripts/trophies.py`. All sizes in meters, z from the case floor. All but the sign stand on the shared foot (0.14 across, top at z 0.032). R = rank metal. Four paints each: gold, bronze, silver, alien.
 
 | Sample | Main parts and heights | R parts |
 |---|---|---|
@@ -109,5 +111,20 @@ Generator `art/scripts/trophies.py`; pictures in `out/trophies/`. All sizes in m
 | Grey | head 0.14 wide at the brow, narrow chin, slanted black eyes, thin neck, small shoulders, cowboy hat with rolled brim 0.21 across; to z 0.35 | star on the hat, shoulders |
 | Duck | body 0.19 long, tail tip up, head 0.10, orange bill, black eyes, two feelers with balls; to z 0.33 | feelers |
 | Throne | bowl with a foot, open seat ring, tank, lid up against the tank, flush lever; 0.15 wide, 0.21 deep, to z 0.30 | everything but the water and the lever |
-| Other sock | flat-ish leg, foot 0.15 long, round heel, wrinkles at the ankle, stripes, open top; to z 0.32. Weakest outline: without its stripes it is a boot | heel, toe, cuff |
+| Other sock | T-shaped washing-line post to z 0.35 with a 0.21 bar; a flat striped sock 0.19 high, foot 0.12, pointing outward with the toe drooping, round heel, orange heel, toe and cuff, hung by a wooden peg; an empty peg where its partner should be | post and bar |
 | Stop sign | octagon 0.50 across, 0.012 thick, white edge and letters cut in, post with holes, bent a little, clod of earth with grass 0.26 across at the bottom; 1.0 high | bolts, ring round the clod |
+
+| Id | Name | Wide x deep x high | Triangles |
+|---|---|---|---|
+| `SF_TrophyFlamingo_01` | Flamingo trophy | 0.23 x 0.14 x 0.35 | 1188 |
+| `SF_TrophyMarshmallow_01` | Marshmallow trophy | 0.18 x 0.15 x 0.33 | 1012 |
+| `SF_TrophyBurger_01` | Burger trophy | 0.24 x 0.24 x 0.32 | 1145 |
+| `SF_TrophyGlobe_01` | Globe trophy | 0.21 x 0.17 x 0.34 | 1168 |
+| `SF_TrophyClock_01` | Alarm clock trophy | 0.19 x 0.14 x 0.32 | 1168 |
+| `SF_TrophyAgent_01` | Man in black trophy | 0.19 x 0.20 x 0.33 | 1180 |
+| `SF_TrophyCrew_01` | Whole crew trophy | 0.28 x 0.28 x 0.27 | 1152 |
+| `SF_TrophyGrey_01` | Grey cowboy trophy | 0.22 x 0.25 x 0.35 | 1180 |
+| `SF_TrophyDuck_01` | Rubber duck trophy | 0.24 x 0.16 x 0.33 | 1198 |
+| `SF_TrophyThrone_01` | Throne trophy | 0.23 x 0.24 x 0.32 | 1200 |
+| `SF_TrophySock_01` | Lone sock trophy | 0.25 x 0.14 x 0.35 | 870 |
+| `SF_TrophyStop_01` | Stop sign trophy | 0.50 x 0.27 x 1.00 | 1200 |

@@ -1,19 +1,18 @@
-"""Twelve rough trophy samples for the ship's case (docs/assets/briefs/trophies.md, the last table). Nothing is exported.
+"""The twelve joke trophies for the alien ship's cases (docs/assets/briefs/trophies.md), each on the 14 cm foot of ship_trophies.py, except
+the stop sign, which stands on the clod it was pulled up with and is too big for a niche. The rank metal is the `gold` swatch and nothing
+else uses it, so bronze, silver and alien are paints (tools/catalog_ship.py).
 
-Headless only, with the bpy module:  python art/scripts/trophies.py [singles] [outline] [sheet] [case]
-Pictures go to out/trophies/.
+    runpy.run_path(r"<repo>/art/scripts/trophies.py", run_name="__main__")
 """
-import ctypes
+import importlib
 import random
 import sys
 from math import cos, sin, radians, pi, tau, sqrt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "out" / "trophies"
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
 
-import bpy
 import bmesh
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
@@ -21,14 +20,29 @@ from mathutils.geometry import delaunay_2d_cdt
 
 import common
 import props_lib
-import ship_interior as si
 import ship_interior_lib as lib
-import ship_trophies
 from ship_kit import put, solid
 from ship_trophies import foot
+importlib.reload(common)
+importlib.reload(props_lib)
 
-common.configure(out=str(OUT / "export"))
-R = "gold"          # the rank metal
+R = "gold"              # the rank metal: the only swatch the paints repaint
+BLACK = "black"
+DARK = "metal_dark"
+GALV = "metal_galv"
+WHITE = "paint_white"
+GREY = "alien_grey"
+LINEN = "linen"
+STICK = "wood_light"
+BLUE = "label_blue"
+ORANGE = "food_orange"
+SHADOW = "shadow"
+PINK = "pink"
+RED = "label_red"
+EMBER = "glow_red"
+ENAMEL = "enamel_white"
+CRUST = "crust"
+YELLOW = "banana_yellow"
 
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 
@@ -104,39 +118,46 @@ def ellipsoid(p, color, c, rx, ry, rz, n=12, rings=7, at=None):
     return body(p, color, sec, at)
 
 
-def mark(p, color, tree, c, out, u, half_u, half_v, n=10, lift=0.0012, pinch=1.0, steps=(0.55, 1.0)):
+def _laid(tree, q, out, up):
+    """q laid on the surface along -out, lifted `up` off it."""
+    hit = tree.ray_cast(q + out * 0.08, -out)[0]
+    if hit is None:
+        hit = tree.find_nearest(q)[0]
+    return hit + out * up
+
+
+def _facing(bm, points, out):
+    """A face of bm through points, turned to look along `out`."""
+    f = bm.faces.new([bm.verts.new(q) for q in points])
+    f.normal_update()
+    if f.normal.dot(out) < 0:
+        f.normal_flip()
+
+
+def mark(p, color, tree, c, out, u, half_u, half_v, n=10, lift=0.0012, pinch=1.0, steps=(0.55, 1.0), crisp=False):
     """A thin mark that follows a surface: an oval (pinch > 1: an almond) round c, ray-laid from the direction `out`, its rim sunk."""
     c, out = Vector(c), Vector(out).normalized()
     u = Vector(u)
     u = (u - out * u.dot(out)).normalized()
     v = out.cross(u)
-
-    def laid(q, up):
-        hit, normal, _, _ = tree.ray_cast(q + out * 0.08, -out)
-        if hit is None:
-            hit, normal, _, _ = tree.find_nearest(q)
-        return hit + out * up
-
     rows = []
-    for f, up in [(f, lift) for f in steps[:-1]] + [(1.0, -0.0003)]:
+    for f, up in [(f, lift) for f in steps[:-1]] + [(1.0, lift if crisp else -0.0003)]:
         row = []
         for k in range(n):
-            t = tau * k / n
-            sn = sin(t)
-            row.append(laid(c + u * (half_u * f * cos(t)) + v * (half_v * f * (abs(sn) ** pinch) * (1 if sn >= 0 else -1)), up))
+            sn = sin(tau * k / n)
+            across = half_v * f * abs(sn) ** pinch * (1 if sn >= 0 else -1)
+            row.append(_laid(tree, c + u * (half_u * f * cos(tau * k / n)) + v * across, out, up))
         rows.append(row)
-    mid = laid(c, lift)
+    if crisp:           # the rim stays up and drops straight down, so the facets under it cannot fray the outline
+        rows.append([_laid(tree, q, out, -0.0006) for q in rows[-1]])
+    mid = _laid(tree, c, out, lift)
     bm = p._bm(color)
     for k in range(n):
         j = (k + 1) % n
-        tris = [(mid, rows[0][k], rows[0][j])]
+        _facing(bm, (mid, rows[0][k], rows[0][j]), out)
         for a, b in zip(rows, rows[1:]):
-            tris += [(a[k], b[k], b[j]), (a[k], b[j], a[j])]
-        for tri in tris:
-            f = bm.faces.new([bm.verts.new(q) for q in tri])
-            f.normal_update()
-            if f.normal.dot(out) < 0:
-                f.normal_flip()
+            _facing(bm, (a[k], b[k], b[j]), out)
+            _facing(bm, (a[k], b[j], a[j]), out)
 
 
 def flat(p, color, points, y0, y1):
@@ -156,6 +177,38 @@ def turned(p, deg):
 
 # ===== 1 Flamingo ================================================================================================
 
+# the folded wing seen from the side (x, z) and the three slots between its long feathers
+WING = ((-0.036, 0.214), (-0.022, 0.226), (0.000, 0.229), (0.022, 0.225), (0.044, 0.222), (0.072, 0.228), (0.056, 0.212),
+        (0.038, 0.195), (0.018, 0.184), (-0.004, 0.181), (-0.024, 0.189), (-0.034, 0.200))
+FEATHERS = (((-0.006, 0.2150), (0.020, 0.2135), (0.052, 0.2185), (0.020, 0.2095)),
+            ((-0.010, 0.2035), (0.014, 0.2015), (0.040, 0.2055), (0.014, 0.1975)),
+            ((-0.012, 0.1920), (0.006, 0.1905), (0.026, 0.1935), (0.006, 0.1870)))
+
+
+def _wing(p, tree, s):
+    """The wing as one skin on the flank (s = side): a clean edge all round, the feather slots a colour of the same skin."""
+    points = list(WING)
+    edges = [(i, (i + 1) % len(WING)) for i in range(len(WING))]
+    for loop in FEATHERS:
+        first = len(points)
+        points += loop
+        edges += [(first + i, first + (i + 1) % len(loop)) for i in range(len(loop))]
+    for x, z in ((col * 0.016 - 0.024, row * 0.014 + 0.186) for col in range(6) for row in range(4)):
+        if _in_poly(x, z, WING) and not any(_in_poly(x, z, f) for f in FEATHERS):
+            points.append((x, z))
+    verts, _, faces = delaunay_2d_cdt([Vector(q) for q in points], edges, [list(range(len(WING)))], 1, 1e-6)[:3]
+    out = V(0, s, 0)
+    for tri in faces:
+        x, z = (sum(verts[i][k] for i in tri) / 3 for k in (0, 1))
+        color = "fabric_red" if any(_in_poly(x, z, f) for f in FEATHERS) else "fabric_pink"
+        _facing(p._bm(color), [_laid(tree, V(verts[i].x, 0, verts[i].y), out, 0.0026) for i in tri], out)
+    for a, b in zip(WING, WING[1:] + WING[:1]):
+        top = [_laid(tree, V(x, 0, z), out, 0.0026) for x, z in (a, b)]
+        low = [_laid(tree, V(x, 0, z), out, -0.0006) for x, z in (b, a)]
+        rim = V((a[0] + b[0]) / 2 - 0.012, 0, (a[1] + b[1]) / 2 - 0.205)
+        _facing(p._bm("fabric_pink"), top + low, rim.normalized() + out * 0.3)
+
+
 def flamingo():
     p = props_lib.Prop("SF_TrophyFlamingo_01")
     foot(p)
@@ -165,20 +218,18 @@ def flamingo():
     stations = ((-0.066, 0.206, 0.008, 0.009), (-0.055, 0.204, 0.025, 0.028), (-0.034, 0.199, 0.036, 0.042), (-0.006, 0.197, 0.041, 0.047),
                 (0.022, 0.198, 0.037, 0.043), (0.046, 0.205, 0.028, 0.032), (0.066, 0.216, 0.018, 0.021), (0.084, 0.232, 0.009, 0.010),
                 (0.103, 0.252, 0.001, 0.0012))
-    tree = body(p, "pink", [ring((x, 0, z), Y, Z, a, b, 14) for x, z, a, b in stations])
-    for s in (-1, 1):        # folded wing and two feather lines
-        mark(p, "fabric_pink", tree, (0.014, 0, 0.205), (0, s, 0), (1, 0, 0.22), 0.050, 0.022, n=9, lift=0.0028, pinch=1.3, steps=(0.4, 0.75, 1.0))
-        for dz in (-0.004, 0.009):
-            mark(p, "fabric_red", tree, (0.030, 0, 0.199 + dz), (0, s, 0), (1, 0, 0.34), 0.028, 0.0028, n=6, lift=0.0042)
+    tree = body(p, PINK, [ring((x, 0, z), Y, Z, a, b, 14) for x, z, a, b in stations])
+    for s in (-1, 1):
+        _wing(p, tree, s)
     neck = [(-0.040, 0, 0.208, 0.020), (-0.076, 0, 0.217, 0.015), (-0.093, 0, 0.244, 0.0115), (-0.080, 0, 0.272, 0.0102),
             (-0.052, 0, 0.294, 0.0098), (-0.043, 0, 0.320, 0.0098), (-0.056, 0, 0.339, 0.0105), (-0.076, 0, 0.339, 0.012)]
-    tube(p, "pink", spline(neck, 2), n=8)
-    head = ellipsoid(p, "pink", (-0.075, 0, 0.337), 0.022, 0.018, 0.018, n=10, rings=5)
+    tube(p, PINK, spline(neck, 2), n=8)
+    head = ellipsoid(p, PINK, (-0.075, 0, 0.337), 0.022, 0.018, 0.018, n=10, rings=5)
     for s in (-1, 1):
-        mark(p, "black", head, (-0.080, 0, 0.343), (0, s, 0), X, 0.0045, 0.0045, n=6)
+        mark(p, BLACK, head, (-0.080, 0, 0.343), (0, s, 0), X, 0.0045, 0.0045, n=6)
     # the bent beak: out, then straight down
     tube(p, "horn_cream", spline([(-0.088, 0, 0.336, 0.0115), (-0.107, 0, 0.332, 0.0105), (-0.118, 0, 0.320, 0.0095)], 2), n=8)
-    tube(p, "black", spline([(-0.117, 0, 0.322, 0.0097), (-0.122, 0, 0.306, 0.0072), (-0.119, 0, 0.288, 0.0012)], 2), n=8)
+    tube(p, BLACK, spline([(-0.117, 0, 0.322, 0.0097), (-0.122, 0, 0.306, 0.0072), (-0.119, 0, 0.288, 0.0012)], 2), n=8)
     return p
 
 
@@ -203,10 +254,10 @@ def marshmallow():
         lo = V(0.082 * cos(a), 0.082 * sin(a), 0.043)
         hi = V(-0.034 * cos(a) - 0.007 * sin(a), -0.034 * sin(a) + 0.007 * cos(a), 0.128)
         axis = (hi - lo).normalized()
-        tube(p, lambda c, n, axis=axis: "wood_light" if abs(n.dot(axis)) > 0.9 else "log", [(*lo, 0.0130), (*hi, 0.0110)], n=8)
+        tube(p, lambda c, n, axis=axis: STICK if abs(n.dot(axis)) > 0.9 else "log", [(*lo, 0.0130), (*hi, 0.0110)], n=8)
     _flame(p, "glow_amber", (0.000, 0.004, 0.036), (-0.008, 0.000, 0.208), 0.036, (0.018, 0, 0))
-    _flame(p, "glow_red", (-0.024, 0.008, 0.038), (-0.070, 0.006, 0.142), 0.028, (-0.012, 0, 0))
-    _flame(p, "glow_red", (0.024, 0.008, 0.038), (0.060, 0.010, 0.150), 0.028, (0.014, 0, 0))
+    _flame(p, EMBER, (-0.024, 0.008, 0.038), (-0.070, 0.006, 0.142), 0.028, (-0.012, 0, 0))
+    _flame(p, EMBER, (0.024, 0.008, 0.038), (0.060, 0.010, 0.150), 0.028, (0.014, 0, 0))
     _flame(p, "straw", (0.000, -0.018, 0.036), (0.012, -0.026, 0.120), 0.022, (-0.012, -0.004, 0))
     # the stick: from the edge of the foot, leaning over the fire
     end = V(-0.022, -0.030, 0.272)
@@ -218,23 +269,35 @@ def marshmallow():
     u = axis.orthogonal().normalized()
     prof = ((-0.041, 0.020), (-0.036, 0.032), (-0.024, 0.036), (0.000, 0.0375), (0.024, 0.036), (0.036, 0.032), (0.041, 0.020))
 
-    def toast(c, n):
+    def toast(_, n):
         if n.z < -0.72:
             return "rust"
         if n.z < -0.25:
-            return "crust"
-        return "dough" if n.z < 0.15 else "linen"
+            return CRUST
+        return "dough" if n.z < 0.15 else LINEN
     body(p, toast, [ring(mid + axis * t, u, axis.cross(u), r, r, 12) for t, r in prof])
     return p
 
 
 # ===== 3 Burger ==================================================================================================
 
+def _cheese(p):
+    """A square slice: flat out to where the patty has curved away, its four corners bent down from a straight hinge."""
+    half, cut, z, t = 0.092, 0.052, 0.1035, 0.00175
+    spin = turn(38)
+    flat_part = [(half, -cut), (half, cut), (cut, half), (-cut, half), (-half, cut), (-half, -cut), (-cut, -half), (cut, -half)]
+    put(p, solid([[spin @ V(x, y, z + dz) for x, y in flat_part] for dz in (-t, t)]), "paint_yellow")
+    for k in range(4):
+        hinge = spin @ turn(90 * k)
+        flap = ((half, cut, z), (cut, half, z), (0.087, 0.087, 0.078))
+        put(p, solid([[hinge @ V(x, y, h + dz) for x, y, h in flap] for dz in (-t, t)]), "paint_yellow")
+
+
 def burger():
     p = props_lib.Prop("SF_TrophyBurger_01")
     foot(p)
     zloft(p, R, [(0.028, 0.060, 0.060), (0.038, 0.105, 0.105), (0.047, 0.112, 0.112), (0.043, 0.094, 0.094)], n=12)
-    zloft(p, "crust", [(0.040, 0.072, 0.072), (0.055, 0.093, 0.093), (0.070, 0.086, 0.086)], n=12)
+    zloft(p, CRUST, [(0.040, 0.072, 0.072), (0.055, 0.093, 0.093), (0.070, 0.086, 0.086)], n=12)
     # wavy lettuce
     n = 20
     rows = []
@@ -243,31 +306,20 @@ def burger():
                              z + wave * sin(k * tau * 5 / n)) for k in range(n)])
     p.quads("corn_leaf", rows, thick=0.004, wrap=True, facing=(0, 0, 1))
     zloft(p, "dark_brown", [(0.070, 0.082, 0.082), (0.077, 0.096, 0.096), (0.093, 0.098, 0.098), (0.101, 0.084, 0.084)], n=12)
-    # cheese: a square sheet, its corners hanging over the patty
-    grid = []
-    spin = turn(38)
-    for j in range(5):
-        row = []
-        for i in range(5):
-            x, y = (i - 2) / 2 * 0.092, (j - 2) / 2 * 0.092
-            over = max(0.0, sqrt(x * x + y * y) - 0.090)
-            k = 1.0 - over * 0.30 / max(sqrt(x * x + y * y), 0.01)
-            row.append(spin @ V(x * k, y * k, 0.1035 - over * 0.95))
-        grid.append(row)
-    p.quads("paint_yellow", grid, thick=0.0035, facing=(0, 0, 1))
-    zloft(p, "label_red", [(0.103, 0.082, 0.082, 0.006, -0.004), (0.112, 0.095, 0.095, 0.006, -0.004),
+    _cheese(p)
+    zloft(p, RED, [(0.103, 0.082, 0.082, 0.006, -0.004), (0.112, 0.095, 0.095, 0.006, -0.004),
                            (0.122, 0.078, 0.078, 0.006, -0.004)], n=12)
-    dome = zloft(p, "crust", [(0.119, 0.074, 0.074), (0.123, 0.095, 0.095), (0.137, 0.099, 0.099), (0.158, 0.090, 0.090),
+    dome = zloft(p, CRUST, [(0.119, 0.074, 0.074), (0.123, 0.095, 0.095), (0.137, 0.099, 0.099), (0.158, 0.090, 0.090),
                               (0.176, 0.071, 0.071), (0.188, 0.046, 0.046), (0.195, 0.016, 0.016)], n=14)
     for az, el in ((-90, 62), (-55, 40), (-125, 42), (-20, 55), (-160, 55), (-50, 72), (-130, 72)):
         d = V(cos(radians(el)) * cos(radians(az)), cos(radians(el)) * sin(radians(az)), sin(radians(el)))
         hit, _, _, _ = dome.ray_cast(V(0, 0, 0.130) + d * 0.3, -d)
         mark(p, "cream", dome, hit, d, (cos(radians(az * 3)), sin(radians(az * 3)), 0.3), 0.0076, 0.0048, n=5, lift=0.0016)
     # the pick and the alien flag
-    tube(p, "wood_light", [(0, 0, 0.185, 0.0028), (0, 0, 0.318, 0.0028)], n=4)
+    tube(p, STICK, [(0, 0, 0.185, 0.0028), (0, 0, 0.318, 0.0028)], n=4)
     flat(p, "alien_green", [(0.0015, 0.314), (0.064, 0.303), (0.050, 0.290), (0.064, 0.275), (0.0015, 0.266)], -0.0014, 0.0014)
-    flat(p, "black", [(0.012, 0.296), (0.019, 0.286), (0.028, 0.284), (0.023, 0.294)], -0.0024, 0.0024)
-    flat(p, "black", [(0.033, 0.284), (0.042, 0.286), (0.049, 0.296), (0.038, 0.294)], -0.0024, 0.0024)
+    flat(p, BLACK, [(0.012, 0.296), (0.019, 0.286), (0.028, 0.284), (0.023, 0.294)], -0.0024, 0.0024)
+    flat(p, BLACK, [(0.033, 0.284), (0.042, 0.286), (0.049, 0.296), (0.038, 0.294)], -0.0024, 0.0024)
     return p
 
 
@@ -283,8 +335,11 @@ LAND = (
     ((-80, 9), (-62, 11), (-50, 1), (-35, -6), (-41, -22), (-56, -36), (-67, -55), (-74, -50), (-71, -19), (-81, -5)),
     ((-166, 66), (-130, 71), (-95, 69), (-80, 72), (-57, 51), (-75, 36), (-80, 25), (-85, 30), (-97, 27), (-95, 18), (-83, 14),
      (-83, 11), (-105, 20), (-124, 40), (-135, 58)),
-    ((-45, 60), (-21, 70), (-25, 82), (-58, 79), (-52, 68)),
-    ((114, -22), (131, -12), (137, -16), (142, -11), (153, -27), (146, -39), (131, -32), (115, -34)),
+    ((-45, 60), (-21, 70), (-25, 76), (-58, 76), (-52, 68)),
+    ((113, -20), (132, -10), (142, -9), (160, -24), (154, -40), (134, -36), (115, -36)),                      # Australia
+    ((166, -30), (176, -38), (172, -50), (162, -44)),                                                          # New Zealand
+    ((-176, 6), (-170, 18), (-158, 25), (-152, 14), (-143, 10), (-150, -4), (-165, -5)),                      # islands mid-ocean
+    ((-162, -22), (-150, -14), (-140, -19), (-127, -28), (-138, -37), (-149, -33)),
 )
 
 
@@ -308,8 +363,11 @@ def _cdt(points, loops):
     return [[verts[i] for i in f] for f in faces]
 
 
-def _ball_map(p, c, radius, tilt):
-    """The globe's own faces coloured: a triangulation in longitude and latitude that follows the coasts."""
+ICE = 79                # the latitude of the north cap's edge
+
+
+def _coast_loops():
+    """The land outlines with no edge longer than 24 degrees, so that the coasts bend with the ball."""
     loops = []
     for poly in LAND:
         loop = []
@@ -317,32 +375,41 @@ def _ball_map(p, c, radius, tilt):
             n = max(1, int(max(abs(b[0] - a[0]), abs(b[1] - a[1])) / 24) + 1)
             loop += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n)]
         loops.append(loop)
+    return loops
 
-    def near(x, y):
-        return any(abs(x - a) < 6 and abs(y - b) < 6 for loop in loops for a, b in loop)
+
+def _ball_grid(loops):
+    """Points of longitude and latitude all over the ball, keeping clear of the coasts."""
+    coast = [q for loop in loops for q in loop]
     grid = []
-    for lat, step in ((-90, 30), (-72, 30), (-52, 24), (-32, 20), (-12, 20), (8, 20), (28, 20), (48, 24), (68, 30), (80, 45), (90, 45)):
+    for lat, step in ((-90, 30), (-72, 30), (-52, 24), (-32, 20), (-12, 20), (8, 20), (28, 20), (48, 24), (68, 30), (ICE, 45), (90, 45)):
         lons = [-180 + i * step for i in range(int(360 / step) + 1)]
         lons[-1] = 180
-        grid += [(x, lat) for x in lons if abs(x) == 180 or abs(lat) == 90 or not near(x, lat)]
+        grid += [(x, lat) for x in lons if abs(x) == 180 or abs(lat) == 90 or all(abs(x - a) >= 6 or abs(lat - b) >= 6 for a, b in coast)]
+    return grid
 
-    def world(lon, lat):
-        lo, la = radians(lon - 12), radians(lat)
-        q = V(cos(la) * sin(lo), -cos(la) * cos(lo), sin(la)) * radius
-        return Vector(c) + Matrix.Rotation(radians(tilt), 3, "Y") @ q
 
-    made = {}
-    for tri in _cdt(grid, loops):
-        x, y = (sum(v[k] for v in tri) / 3 for k in (0, 1))
-        pts = [world(v.x, v.y) for v in tri]
+def _ground(x, y):
+    if y < -70 or y > ICE:
+        return WHITE
+    return "apple_green" if any(_in_poly(x, y, poly) for poly in LAND) else BLUE
+
+
+def _ball_map(p, c, radius, tilt):
+    """The globe's own faces coloured: a triangulation in longitude and latitude that follows the coasts."""
+    lean = Matrix.Rotation(radians(tilt), 3, "Y")
+
+    def world(v):
+        lo, la = radians(v.x - 12), radians(v.y)
+        return c + lean @ (V(cos(la) * sin(lo), -cos(la) * cos(lo), sin(la)) * radius)
+    loops = _coast_loops()
+    cap = [(lon, ICE) for lon in range(-180, 181, 45)] + [(180, 90), (-180, 90)]      # its edge is kept as it is
+    for tri in _cdt(_ball_grid(loops), loops + [cap]):
+        pts = [world(v) for v in tri]
         if (pts[1] - pts[0]).cross(pts[2] - pts[0]).length < 1e-8:
             continue
-        color = "paint_white" if y < -70 or y > 80 else "apple_green" if any(_in_poly(x, y, poly) for poly in LAND) else "label_blue"
-        bm = made.setdefault(color, p._bm(color))
-        f = bm.faces.new([bm.verts.new(q) for q in pts])
-        f.normal_update()
-        if f.normal.dot(pts[0] - Vector(c)) < 0:
-            f.normal_flip()
+        color = _ground(sum(v.x for v in tri) / 3, sum(v.y for v in tri) / 3)
+        _facing(p._bm(color), pts, pts[0] - c)
 
 
 def globe():
@@ -360,8 +427,8 @@ def globe():
     zloft(p, R, [(0.028, 0.040, 0.040), (0.040, 0.036, 0.036), (0.052, 0.012, 0.012), (0.085, 0.009, 0.009), (0.107, 0.012, 0.012)], n=10)
     d = V(-0.42, -0.34, 0.84).normalized()
     a, b = c + d * 0.080, c + d * 0.150
-    tube(p, "metal_dark", [(*a, 0.0024), (*b, 0.0024)], n=5)
-    ellipsoid(p, "metal_dark", b, 0.0045, 0.0045, 0.0045, n=6, rings=2)
+    tube(p, DARK, [(*a, 0.0024), (*b, 0.0024)], n=5)
+    ellipsoid(p, DARK, b, 0.0045, 0.0045, 0.0045, n=6, rings=2)
     back = (b - a).normalized()
     foot_of = b - back * 0.040
     cloth = [b - back * 0.004, b - back * 0.010 + V(-0.050, 0, -0.004), foot_of]
@@ -371,92 +438,111 @@ def globe():
 
 # ===== 5 Alarm clock =============================================================================================
 
-def clock():
-    p = props_lib.Prop("SF_TrophyClock_01")
-    foot(p)
-    c = V(0, 0, 0.162)
+def _circle(c, y, r, n=16):
+    return ring(c + V(0, y, 0), X, Z, r, r, n, pi / 2)
 
-    def circ(y, r, n=24):
-        return ring(c + V(0, y, 0), X, Z, r, r, n, pi / 2)
-    body(p, "label_red", [circ(y, r, 16) for y, r in ((-0.028, 0.083), (-0.018, 0.088), (0.022, 0.088), (0.036, 0.074), (0.040, 0.050))])
-    # the rim: a closed ring standing proud of the face
-    sec = ((-0.027, 0.075), (-0.042, 0.078), (-0.037, 0.090), (-0.022, 0.087))
-    rows = [circ(y, r, 16) for y, r in sec]
+
+def _hoop_solid(p, color, rows):
+    """A closed ring of section `rows` (loops of equal length)."""
     bm = bmesh.new()
     vs = [[bm.verts.new(q) for q in row] for row in rows]
+    n = len(vs[0])
     for a, b in zip(vs, vs[1:] + vs[:1]):
-        for k in range(16):
-            bm.faces.new((a[k], a[(k + 1) % 16], b[(k + 1) % 16], b[k]))
+        for k in range(n):
+            bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    put(p, bm, R)
-    # face: its twelve marks are faces of the dial itself
+    put(p, bm, color)
+
+
+def _dial(p, c, y):
+    """The face: its twelve marks are faces of the dial itself."""
     angs, hot = [], []
     for h in range(12):
         half = 4.2 if h % 3 == 0 else 2.6
         angs += [h * 30 - half, h * 30 + half]
         hot += [True, False]
-    y = -0.033
 
-    def at(a, r, yy=y):
-        return c + V(sin(radians(a)) * r, yy, cos(radians(a)) * r)
+    def at(a, r):
+        return c + V(sin(radians(a)) * r, y, cos(radians(a)) * r)
     for i, a in enumerate(angs):
         b = angs[(i + 1) % len(angs)]
-        for r0, r1, color in ((0.0, 0.052, "enamel_white"), (0.052, 0.069, "black" if hot[i] else "enamel_white"),
-                              (0.069, 0.078, "enamel_white")):
+        for r0, r1, color in ((0.0, 0.052, ENAMEL), (0.052, 0.069, BLACK if hot[i] else ENAMEL), (0.069, 0.078, ENAMEL)):
             pts = [at(a, r1), at(b, r1)] + ([at(b, r0), at(a, r0)] if r0 else [c + V(0, y, 0)])
             p.poly(color, pts, facing=(0, -1, 0))
 
-    def hand(a, length, w, y0):
-        d = V(sin(radians(a)), 0, cos(radians(a)))
-        s = V(d.z, 0, -d.x)
-        pts = [c - d * 0.010 + s * w, c + d * length * 0.8 + s * w * 0.8, c + d * length, c + d * length * 0.8 - s * w * 0.8,
-               c - d * 0.010 - s * w]
-        flat(p, "black", [(q.x, q.z) for q in pts], y0, -0.0322)
-    hand(176, 0.043, 0.0060, -0.0370)       # just before six
-    hand(-30, 0.064, 0.0042, -0.0390)       # five to
-    ellipsoid(p, "black", c + V(0, -0.0375, 0), 0.007, 0.004, 0.007, n=6, rings=2)
+
+def _hand(p, c, a, length, w, y0):
+    d = V(sin(radians(a)), 0, cos(radians(a)))
+    s = V(d.z, 0, -d.x)
+    pts = [c - d * 0.010 + s * w, c + d * length * 0.8 + s * w * 0.8, c + d * length, c + d * length * 0.8 - s * w * 0.8,
+           c - d * 0.010 - s * w]
+    flat(p, BLACK, [(q.x, q.z) for q in pts], y0, -0.0322)
+
+
+def _bells(p, c):
     for s in (-1, 1):
         d = V(s * sin(radians(37)), 0, cos(radians(37)))
         base = c + d * 0.104
         m = Matrix.Translation(base) @ Matrix.Rotation(radians(s * 37), 4, "Y")
         zloft(p, R, [(-0.008, 0.038, 0.038), (-0.002, 0.040, 0.040), (0.012, 0.034, 0.034), (0.024, 0.022, 0.022), (0.029, 0.006, 0.006)],
               n=10, at=m)
-        tube(p, "metal_dark", [(*(c + d * 0.078), 0.0045), (*(base + d * 0.034), 0.0045)], n=6)
-        ellipsoid(p, "metal_dark", base + d * 0.036, 0.007, 0.007, 0.007, n=6, rings=1)
-        tube(p, "metal_dark", [(s * 0.048, 0, 0.104, 0.009), (s * 0.058, 0, 0.029, 0.0055)], n=6)
+        tube(p, DARK, [(*(c + d * 0.078), 0.0045), (*(base + d * 0.034), 0.0045)], n=6)
+        ellipsoid(p, DARK, base + d * 0.036, 0.007, 0.007, 0.007, n=6, rings=1)
+        tube(p, DARK, [(s * 0.048, 0, 0.104, 0.009), (s * 0.058, 0, 0.029, 0.0055)], n=6)
     # handle over the bells and the hammer between them
-    tube(p, "metal_dark", spline([(-0.069, 0.016, 0.269, 0.0042), (-0.048, 0.016, 0.306, 0.0042), (0, 0.016, 0.320, 0.0042),
-                                  (0.048, 0.016, 0.306, 0.0042), (0.069, 0.016, 0.269, 0.0042)], 2), n=6)
-    tube(p, "metal_dark", [(0, 0, 0.244, 0.0042), (0, 0, 0.280, 0.0042)], n=6)
-    ellipsoid(p, "metal_dark", (0, 0, 0.283), 0.014, 0.010, 0.010, n=6, rings=2)
+    tube(p, DARK, spline([(-0.069, 0.016, 0.269, 0.0042), (-0.048, 0.016, 0.306, 0.0042), (0, 0.016, 0.320, 0.0042),
+                          (0.048, 0.016, 0.306, 0.0042), (0.069, 0.016, 0.269, 0.0042)], 2), n=6)
+    tube(p, DARK, [(0, 0, 0.244, 0.0042), (0, 0, 0.280, 0.0042)], n=6)
+    ellipsoid(p, DARK, (0, 0, 0.283), 0.014, 0.010, 0.010, n=6, rings=2)
+
+
+def clock():
+    p = props_lib.Prop("SF_TrophyClock_01")
+    foot(p)
+    c = V(0, 0, 0.162)
+    body(p, RED, [_circle(c, y, r) for y, r in ((-0.028, 0.083), (-0.018, 0.088), (0.022, 0.088), (0.036, 0.074), (0.040, 0.050))])
+    # the rim: a closed ring standing proud of the face
+    _hoop_solid(p, R, [_circle(c, y, r) for y, r in ((-0.027, 0.075), (-0.042, 0.078), (-0.037, 0.090), (-0.022, 0.087))])
+    _dial(p, c, -0.033)
+    _hand(p, c, 176, 0.043, 0.0060, -0.0370)       # just before six
+    _hand(p, c, -30, 0.064, 0.0042, -0.0390)       # five to
+    ellipsoid(p, BLACK, c + V(0, -0.0375, 0), 0.007, 0.004, 0.007, n=6, rings=2)
+    _bells(p, c)
     return p
 
 
 # ===== 6 Man in black ============================================================================================
 
-def agent():
-    p = props_lib.Prop("SF_TrophyAgent_01")
-    foot(p)
-    chest = ((0.027, 0.066, 0.038), (0.048, 0.080, 0.045), (0.085, 0.085, 0.047), (0.104, 0.074, 0.042), (0.118, 0.052, 0.034),
-             (0.128, 0.030, 0.028))
-    zloft(p, "black", chest, n=12, pw=0.85)
+CHEST = ((0.027, 0.066, 0.038), (0.048, 0.080, 0.045), (0.085, 0.085, 0.047), (0.104, 0.074, 0.042), (0.118, 0.052, 0.034),
+         (0.128, 0.030, 0.028))
 
-    def front(z):
-        for (z0, _, b0), (z1, _, b1) in zip(chest, chest[1:]):
-            if z0 <= z <= z1:
-                return -(b0 + (b1 - b0) * (z - z0) / (z1 - z0))
-        return -0.028
 
-    def panel(color, rows, lift):
-        grid = [[V(x0 + (x1 - x0) * i, front(z) - lift, z) for i in range(2)] for z, x0, x1 in rows]
-        p.quads(color, grid, thick=lift + 0.0015, facing=(0, -1, 0))
-    zs = (0.052, 0.085, 0.104, 0.118, 0.130)
-    panel("paint_white", [(z, -w, w) for z, w in zip(zs, (0.003, 0.022, 0.029, 0.030, 0.028))], 0.0035)
-    panel("black", [(0.056, -0.002, 0.002), (0.070, -0.010, 0.010), (0.104, -0.006, 0.006), (0.116, -0.008, 0.008)], 0.0075)
+def _front(z):
+    """How far forward the chest reaches at height z."""
+    for (z0, _, b0), (z1, _, b1) in zip(CHEST, CHEST[1:]):
+        if z0 <= z <= z1:
+            return -(b0 + (b1 - b0) * (z - z0) / (z1 - z0))
+    return -0.028
+
+
+def _panel(p, color, rows, lift):
+    """A piece of clothing laid on the front of the chest, from rows of (z, left x, right x)."""
+    grid = [[V(x0 + (x1 - x0) * i, _front(z) - lift, z) for i in range(2)] for z, x0, x1 in rows]
+    p.quads(color, grid, thick=lift + 0.0015, facing=(0, -1, 0))
+
+
+def _clothes(p):
+    zloft(p, BLACK, CHEST, n=12, pw=0.85)
+    zs = (0.052, 0.085, 0.104, 0.116, 0.126)
+    _panel(p, WHITE, [(z, -w, w) for z, w in zip(zs, (0.003, 0.022, 0.029, 0.028, 0.022))], 0.0035)
+    _panel(p, BLACK, [(0.056, -0.002, 0.002), (0.070, -0.010, 0.010), (0.104, -0.006, 0.006), (0.116, -0.008, 0.008)], 0.0075)
     for s in (-1, 1):
         rows = [(z, min(s * a, s * b), max(s * a, s * b)) for z, a, b in
-                ((0.052, 0.003, 0.010), (0.085, 0.020, 0.038), (0.104, 0.028, 0.050), (0.110, 0.029, 0.039), (0.126, 0.028, 0.038))]
-        panel("office_dark", rows, 0.0058)
+                ((0.052, 0.003, 0.010), (0.085, 0.020, 0.038), (0.104, 0.028, 0.050), (0.110, 0.029, 0.039), (0.116, 0.028, 0.038))]
+        _panel(p, "office_dark", rows, 0.0058)
+
+
+def _face(p):
     zloft(p, R, [(0.112, 0.024, 0.024), (0.150, 0.023, 0.023)], n=8)
     # smooth head with a chin and a nose
     head = zloft(p, R, [(0.133, 0.012, 0.012, 0, -0.022), (0.143, 0.028, 0.028, 0, -0.013), (0.160, 0.040, 0.043, 0, -0.005),
@@ -476,7 +562,7 @@ def agent():
             hit = head.ray_cast(V(0, 0, z) + d * 0.2, -d)[0]
             row.append(hit + d * 0.0062)
         rows.append(row)
-    p.quads("black", rows, thick=0.0055, away_from=(0, 0, 0.21))
+    p.quads(BLACK, rows, thick=0.0055, away_from=(0, 0, 0.21))
     for a in (-42, -30):      # one glint
         d = V(sin(radians(a)), -cos(radians(a)), 0)
         hit = head.ray_cast(V(0, 0, 0.21) + d * 0.2, -d)[0]
@@ -484,6 +570,9 @@ def agent():
         side = V(cos(radians(a)), sin(radians(a)), 0)
         p.poly("glass", [q + side * 0.001 + V(0, 0, -0.009), q + side * 0.006 + V(0, 0, -0.009), q + side * 0.010 + V(0, 0, 0.011),
                          q + side * 0.005 + V(0, 0, 0.011)], facing=d)
+
+
+def _fedora(p):
     # fedora: brim, dark band, crown pinched at the front and dented on top
     n = 16
     tip = Matrix.Translation((0, 0, 0.252)) @ Matrix.Rotation(radians(4), 4, "X")
@@ -509,7 +598,15 @@ def agent():
                 q.z -= 0.009
             row.append(tip @ q)
         crown.append(row)
-    body(p, lambda c, nn: "black" if (tip.inverted() @ c).z < 0.018 else "grey_suit", crown)
+    body(p, lambda c, nn: BLACK if (tip.inverted() @ c).z < 0.018 else "grey_suit", crown)
+
+
+def agent():
+    p = props_lib.Prop("SF_TrophyAgent_01")
+    foot(p)
+    _clothes(p)
+    _face(p)
+    _fedora(p)
     return p
 
 
@@ -518,7 +615,7 @@ def agent():
 def _grey_eye(p, tree, c, s, scale, n=8, lift=0.0014):
     """One slanted eye on a grey head whose face looks toward -Y; s = side."""
     d = V(s * 0.45, -1, 0).normalized()
-    mark(p, "black", tree, c, d, (s * 1.0, 0.0, 0.62), 0.028 * scale, 0.0145 * scale, n=n, lift=lift, pinch=1.25)
+    mark(p, BLACK, tree, c, d, (s * 1.0, 0.0, 0.62), 0.028 * scale, 0.0145 * scale, n=n, lift=lift, pinch=1.25, crisp=True)
 
 
 def crew():
@@ -534,12 +631,12 @@ def crew():
                      (0.170, 0.1365, 0.1365), (0.186, 0.066, 0.066)], n=12)
     for k in range(6):
         a = radians(k * 60)
-        ellipsoid(p, "glow_amber" if k % 2 else "glow_red", (0.126 * cos(a), 0.126 * sin(a), 0.1665), 0.0115, 0.0115, 0.0115, n=4, rings=1)
+        ellipsoid(p, "glow_amber" if k % 2 else EMBER, (0.126 * cos(a), 0.126 * sin(a), 0.1665), 0.0115, 0.0115, 0.0115, n=4, rings=1)
     for a in (-30, 90, 210):        # three short splayed legs
         d = V(cos(radians(a)), sin(radians(a)), 0)
         knee, end = d * 0.052 + V(0, 0, 0.150), d * 0.100 + V(0, 0, 0.106)
-        tube(p, "metal_dark", [(*knee, 0.0065), (*end, 0.0050)], n=4)
-        zloft(p, "metal_dark", [(0.099, 0.014, 0.014, end.x, end.y), (0.109, 0.009, 0.009, end.x, end.y)], n=4)
+        tube(p, DARK, [(*knee, 0.0065), (*end, 0.0050)], n=4)
+        zloft(p, DARK, [(0.099, 0.014, 0.014, end.x, end.y), (0.109, 0.009, 0.009, end.x, end.y)], n=4)
     base_z = 0.184
     heads = ((-0.030, -0.026, 0.022, -20, 0.80), (0.030, -0.026, 0.022, -10, 0.80), (-0.019, 0.008, 0.054, -20, 0.80),
              (0.019, 0.008, 0.054, -10, 0.80))
@@ -547,12 +644,12 @@ def crew():
         z = base_z + up
         m = Matrix.Translation((x, y, z)) @ turn(yaw)
         sec = ((-0.023, 0.004, 0.004), (-0.012, 0.014, 0.013), (0.005, 0.021, 0.019), (0.018, 0.017, 0.016), (0.025, 0.007, 0.007))
-        tree = zloft(p, "alien_grey", [(sz * k, a * k, b * k) for sz, a, b in sec], n=7, at=m)
+        tree = zloft(p, GREY, [(sz * k, a * k, b * k) for sz, a, b in sec], n=7, at=m)
         for s in (-1, 1):
             d = m.to_3x3() @ V(s * 0.42, -1, 0).normalized()
-            mark(p, "black", tree, m @ V(s * 0.0095 * k, -0.018 * k, 0.001), d, m.to_3x3() @ V(s, 0, 0.6), 0.0100 * k, 0.0060 * k,
+            mark(p, BLACK, tree, m @ V(s * 0.0095 * k, -0.018 * k, 0.001), d, m.to_3x3() @ V(s, 0, 0.6), 0.0100 * k, 0.0060 * k,
                  n=5, pinch=1.2, lift=0.0018)
-        tube(p, "alien_grey", [(x, y, base_z - 0.004, 0.0075), (x, y, z - 0.015, 0.0055)], n=5)
+        tube(p, GREY, [(x, y, base_z - 0.004, 0.0075), (x, y, z - 0.015, 0.0055)], n=5)
     # the bubble: a half ellipsoid, round all the way up
     n = 12
     dome = [[lib.pol(i * 360 / n, 0.065 * cos(t), base_z + 0.085 * sin(t)) for i in range(n)]
@@ -560,7 +657,7 @@ def crew():
     p.quads("clear_glass", dome, wrap=True, away_from=(0, 0, base_z))
     for i in range(n):
         p.poly("clear_glass", [dome[-1][i], dome[-1][(i + 1) % n], (0, 0, base_z + 0.085)], away_from=(0, 0, base_z))
-    lib.hoop(p, "metal_dark", 0.060, 0.071, 0.182, 0.189, 9)
+    lib.hoop(p, DARK, 0.060, 0.071, 0.182, 0.189, 9)
     return p
 
 
@@ -571,15 +668,15 @@ def grey():
     foot(p)
     zloft(p, R, [(0.027, 0.046, 0.028), (0.044, 0.062, 0.036, 0, -0.004), (0.060, 0.076, 0.033, 0, -0.002), (0.071, 0.069, 0.028),
                  (0.084, 0.041, 0.022), (0.096, 0.015, 0.015)], n=10, pw=0.9)
-    zloft(p, "alien_grey", [(0.085, 0.016, 0.016), (0.110, 0.012, 0.012), (0.148, 0.014, 0.014)], n=8)
-    head = zloft(p, "alien_grey", [(0.123, 0.007, 0.007, 0, -0.012), (0.131, 0.018, 0.018, 0, -0.010), (0.147, 0.027, 0.028, 0, -0.007),
+    zloft(p, GREY, [(0.085, 0.016, 0.016), (0.110, 0.012, 0.012), (0.148, 0.014, 0.014)], n=8)
+    head = zloft(p, GREY, [(0.123, 0.007, 0.007, 0, -0.012), (0.131, 0.018, 0.018, 0, -0.010), (0.147, 0.027, 0.028, 0, -0.007),
                                    (0.168, 0.040, 0.040, 0, -0.003), (0.192, 0.058, 0.053), (0.216, 0.070, 0.062), (0.240, 0.072, 0.064),
                                    (0.262, 0.064, 0.058), (0.280, 0.044, 0.042), (0.290, 0.018, 0.018)], n=14)
     for s in (-1, 1):
-        _grey_eye(p, head, (s * 0.030, -0.06, 0.196), s, 1.08, n=14, lift=0.0024)
-        mark(p, "paint_white", head, (s * 0.020, -0.06, 0.205), (s * 0.4, -1, 0), X, 0.0042, 0.0042, n=6, lift=0.0042)
-        mark(p, "shadow", head, (s * 0.0045, -0.06, 0.160), (0, -1, 0), (s, 0, 1), 0.0028, 0.0016, n=6)
-    mark(p, "shadow", head, (0, -0.05, 0.144), (0, -1, 0), X, 0.011, 0.0018, n=8)
+        _grey_eye(p, head, (s * 0.030, -0.06, 0.196), s, 1.08, n=12, lift=0.0026)
+        mark(p, WHITE, head, (s * 0.020, -0.06, 0.205), (s * 0.4, -1, 0), X, 0.0042, 0.0042, n=6, lift=0.0044, steps=(1.0,))
+        mark(p, SHADOW, head, (s * 0.0045, -0.06, 0.160), (0, -1, 0), (s, 0, 1), 0.0028, 0.0016, n=6, steps=(1.0,))
+    mark(p, SHADOW, head, (0, -0.05, 0.144), (0, -1, 0), X, 0.011, 0.0018, n=8)
     # cowboy hat: the brim rolled up at both sides, a creased crown
     n = 16
     tip = Matrix.Translation((0, 0, 0.262)) @ Matrix.Rotation(radians(-3), 4, "X")
@@ -588,14 +685,14 @@ def grey():
         row = []
         for k in range(n):
             a = tau * k / n - pi / 2
-            x = cos(a) * (0.054 + 0.056 * f)
-            y = sin(a) * (0.054 + 0.068 * f)
+            x = cos(a) * (0.062 + 0.050 * f)
+            y = sin(a) * (0.060 + 0.064 * f)
             up = 0.042 * abs(cos(a)) ** 2.5 * f ** 2 - 0.012 * abs(sin(a)) ** 3 * f
             row.append(tip @ V(x * (1 - 0.06 * f * f * abs(cos(a))), y, up))
         brim.append(row)
-    p.quads("leather_brown", brim, thick=0.005, wrap=True, facing=(0, 0, 1))
+    p.quads("hat_brown", brim, thick=0.005, wrap=True, facing=(0, 0, 1))
     crown = []
-    for z, a, b, crease in ((-0.004, 0.057, 0.060, 0), (0.018, 0.055, 0.058, 0), (0.046, 0.050, 0.055, 0), (0.072, 0.047, 0.052, 0),
+    for z, a, b, crease in ((-0.006, 0.068, 0.064, 0), (0.018, 0.061, 0.060, 0), (0.046, 0.050, 0.055, 0), (0.072, 0.047, 0.052, 0),
                             (0.084, 0.036, 0.041, 0.006), (0.078, 0.018, 0.026, 0.008)):
         row = []
         for q in ring((0, 0, z), X, Y, a, b, 14, -pi / 2):
@@ -603,7 +700,7 @@ def grey():
                 q.z -= crease * 1.6
             row.append(tip @ q)
         crown.append(row)
-    body(p, lambda c, nn: "hat_brown" if (tip.inverted() @ c).z < 0.018 else "leather_brown", crown)
+    body(p, lambda c, nn: "dark_brown" if (tip.inverted() @ c).z < 0.018 else "hat_brown", crown)
     star = []
     for k in range(10):
         a = k * pi / 5
@@ -621,21 +718,21 @@ def duck():
     stations = ((-0.078, 0.092, 0.020, 0.026), (-0.064, 0.090, 0.047, 0.050), (-0.035, 0.086, 0.065, 0.058), (0.000, 0.085, 0.070, 0.057),
                 (0.036, 0.087, 0.062, 0.052), (0.064, 0.096, 0.045, 0.040), (0.086, 0.113, 0.027, 0.028), (0.104, 0.138, 0.013, 0.015),
                 (0.114, 0.160, 0.002, 0.002))
-    body(p, "banana_yellow", [ring((x, 0, z), Y, Z, a, b, 12, 0, 0.92) for x, z, a, b in stations])
-    zloft(p, "banana_yellow", [(0.115, 0.038, 0.038, -0.036, 0), (0.160, 0.031, 0.031, -0.046, 0)], n=10)
-    head = ellipsoid(p, "banana_yellow", (-0.048, 0, 0.195), 0.052, 0.050, 0.050, n=12, rings=7)
+    body(p, YELLOW, [ring((x, 0, z), Y, Z, a, b, 12, 0, 0.92) for x, z, a, b in stations])
+    zloft(p, YELLOW, [(0.115, 0.038, 0.038, -0.036, 0), (0.160, 0.031, 0.031, -0.046, 0)], n=10)
+    head = ellipsoid(p, YELLOW, (-0.048, 0, 0.195), 0.052, 0.050, 0.050, n=12, rings=7)
     for s in (-1, 1):
         d = V(-0.55, s, 0.18).normalized()
         at_ = V(-0.048, 0, 0.195) + d * 0.051
-        mark(p, "black", head, at_, d, X, 0.0085, 0.0100, n=8, lift=0.0018)
-        mark(p, "paint_white", head, at_ + V(-0.002, 0, 0.004), d, X, 0.0028, 0.0028, n=6, lift=0.0032)
+        mark(p, BLACK, head, at_, d, X, 0.0085, 0.0100, n=8, lift=0.0018)
+        mark(p, WHITE, head, at_ + V(-0.002, 0, 0.004), d, X, 0.0028, 0.0028, n=6, lift=0.0032)
         wing = [(-0.028, s * 0.064, 0.096, 0.004), (0.004, s * 0.067, 0.092, 0.011, 0.028), (0.040, s * 0.058, 0.096, 0.008, 0.018),
                 (0.070, s * 0.040, 0.116, 0.002)]
         tube(p, "paint_yellow", spline(wing, 2), n=6, side=Y)
     bill = [(-0.088, 0, 0.186, 0.028, 0.013), (-0.106, 0, 0.183, 0.030, 0.008), (-0.124, 0, 0.183, 0.026, 0.006),
             (-0.138, 0, 0.188, 0.012, 0.004)]
-    tube(p, "food_orange", bill, n=8)
-    tube(p, "food_orange", [(-0.086, 0, 0.172, 0.020, 0.008), (-0.108, 0, 0.171, 0.019, 0.005), (-0.122, 0, 0.172, 0.009, 0.003)], n=5)
+    tube(p, ORANGE, bill, n=8)
+    tube(p, ORANGE, [(-0.086, 0, 0.172, 0.020, 0.008), (-0.108, 0, 0.171, 0.019, 0.005), (-0.122, 0, 0.172, 0.009, 0.003)], n=5)
     for s in (-1, 1):
         stalk = [(-0.045, s * 0.016, 0.236, 0.004), (-0.046, s * 0.028, 0.276, 0.0034), (-0.060, s * 0.046, 0.308, 0.0034)]
         tube(p, R, spline(stalk, 2), n=5)
@@ -681,71 +778,99 @@ def throne():
     body(p, R, [lid(-0.008, 0.90), lid(-0.006, 1.0), lid(0.004, 1.0), lid(0.006, 0.92)])
     for s in (-1, 1):
         tube(p, R, [(s * 0.030 - 0.010, 0.026, 0.163, 0.008), (s * 0.030 + 0.010, 0.026, 0.163, 0.008)], n=8, side=Z)
-    tube(p, "metal_galv", [(-0.056, 0.046, 0.244, 0.0065), (-0.056, 0.030, 0.244, 0.0065)], n=8, side=Z)
-    tube(p, "metal_galv", [(-0.056, 0.031, 0.244, 0.0055), (-0.092, 0.028, 0.236, 0.0065)], n=8, side=Z)
+    tube(p, GALV, [(-0.056, 0.046, 0.244, 0.0065), (-0.056, 0.030, 0.244, 0.0065)], n=8, side=Z)
+    tube(p, GALV, [(-0.056, 0.031, 0.244, 0.0055), (-0.092, 0.028, 0.236, 0.0065)], n=8, side=Z)
     turned(p, 40)
     return p
 
 
 # ===== 11 The other sock =========================================================================================
 
+# the sock flat against the air, seen from the front (x, z): cuff at the top, foot pointing away from the pole, toe drooping
+SOCK = ((-0.071, 0.300), (-0.072, 0.275), (-0.072, 0.252), (-0.072, 0.230), (-0.072, 0.208), (-0.072, 0.186), (-0.073, 0.172),
+        (-0.078, 0.162), (-0.090, 0.149), (-0.105, 0.143), (-0.112, 0.141), (-0.128, 0.134), (-0.135, 0.124), (-0.133, 0.114),
+        (-0.124, 0.108), (-0.112, 0.108), (-0.105, 0.110), (-0.090, 0.114), (-0.075, 0.119), (-0.060, 0.122), (-0.048, 0.125),
+        (-0.034, 0.128), (-0.023, 0.133), (-0.017, 0.143), (-0.017, 0.155), (-0.020, 0.166), (-0.025, 0.176), (-0.026, 0.186),
+        (-0.026, 0.208), (-0.026, 0.230), (-0.026, 0.252), (-0.026, 0.275), (-0.027, 0.300))
+HEEL = ((-0.034, 0.128), (-0.040, 0.138), (-0.043, 0.151), (-0.038, 0.164), (-0.025, 0.176))       # the curve that cuts the heel off
+# the stripe edges: pairs of outline points joined across the sock (cuff, the leg's bands, then the foot's and the toe's)
+SEAMS = (((-0.072, 0.275), (-0.026, 0.275)), ((-0.072, 0.252), (-0.026, 0.252)), ((-0.072, 0.230), (-0.026, 0.230)),
+         ((-0.072, 0.208), (-0.026, 0.208)), ((-0.072, 0.186), (-0.026, 0.186)), ((-0.060, 0.122), (-0.072, 0.186)),
+         ((-0.075, 0.119), (-0.078, 0.162)), ((-0.090, 0.114), (-0.090, 0.149)), ((-0.105, 0.110), (-0.105, 0.143)),
+         ((-0.112, 0.108), (-0.112, 0.141)))
+HEEL_AREA = HEEL + ((-0.010, 0.177), (-0.010, 0.120), (-0.034, 0.120))
+THICK = 0.0115          # half the sock's depth
+
+
+def _sock_color(x, z):
+    if _in_poly(x, z, HEEL_AREA) or z > 0.275 or (x < -0.112 and z < 0.142):
+        return ORANGE
+    if z > 0.186:
+        return BLUE if 0.230 < z < 0.252 or 0.186 < z < 0.208 else LINEN
+    front = x + 0.012 * (z - 0.12) / 0.066 if x > -0.075 else x
+    return BLUE if -0.075 < front < -0.0615 or -0.105 < x < -0.090 else LINEN
+
+
+def _sock_shape(p):
+    """A flat, soft sock: two striped faces and a rounded edge all round."""
+    points = [Vector(q) for q in SOCK] + [Vector(q) for q in HEEL[1:-1]]
+    n = len(SOCK)
+    first = SOCK.index(HEEL[0])
+    chain = [first] + list(range(n, len(points))) + [SOCK.index(HEEL[-1])]
+    edges = [(i, (i + 1) % n) for i in range(n)] + list(zip(chain, chain[1:]))
+    edges += [(SOCK.index(a), SOCK.index(b)) for a, b in SEAMS]
+    verts, _, faces = delaunay_2d_cdt(points, edges, [list(range(n))], 1, 1e-6)[:3]
+    for tri in faces:
+        pts = [verts[i] for i in tri]
+        color = _sock_color(sum(v.x for v in pts) / 3, sum(v.y for v in pts) / 3)
+        for y in (-THICK, THICK):
+            _facing(p._bm(color), [V(v.x, y, v.y) for v in pts], V(0, y, 0))
+    outline = [Vector((x, 0, z)) for x, z in SOCK]
+    for i, a in enumerate(outline):
+        b = outline[(i + 1) % n]
+        along = (b - a).normalized()
+        out = V(-along.z, 0, along.x)       # the outline runs anticlockwise seen from the front
+        if out.dot((a + b) / 2 - V(-0.048, 0, 0.190)) < 0 and i != n - 1:
+            out = -out
+        mid = (a + b) / 2 - out * 0.004
+        bm = p._bm(_sock_color(mid.x, mid.z))
+        lip_a, lip_b = a + _bulge(outline, i), b + _bulge(outline, (i + 1) % n)
+        for y in (-THICK, THICK):
+            _facing(bm, [a + V(0, y, 0), b + V(0, y, 0), lip_b, lip_a], _bulge(outline, i) + V(0, y, 0))
+
+
+def _bulge(outline, i):
+    """How far the rounded edge stands out from outline point i."""
+    a, q, b = outline[i - 1], outline[i], outline[(i + 1) % len(outline)]
+    e0, e1 = (q - a).normalized(), (b - q).normalized()
+    n0, n1 = V(e0.z, 0, -e0.x), V(e1.z, 0, -e1.x)
+    n = (n0 + n1).normalized()
+    return n * 0.0035 * SPIN
+
+
+SPIN = 1.0 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(SOCK, SOCK[1:] + SOCK[:1])) > 0 else -1.0
+
+
+def _peg(p, x, gap):
+    """A wooden clothes peg astride the bar, its two legs `gap` either side of the middle at the bottom."""
+    for s in (-1, 1):
+        leg = [(x, s * gap, 0.286, 0.0062, 0.0035), (x, s * 0.0078, 0.332, 0.0062, 0.0035), (x, s * 0.0125, 0.354, 0.0055, 0.0030)]
+        tube(p, STICK, leg, n=6, side=X)
+    tube(p, GALV, [(x, -0.0120, 0.3265, 0.0032), (x, 0.0120, 0.3265, 0.0032)], n=6, side=X)
+
+
 def sock():
     p = props_lib.Prop("SF_TrophySock_01")
     foot(p)
-    # toe, sole, round heel, then a straight leg: (x, z, half depth y, half width in the sock's side view)
-    foot_part = [(-0.077, 0.056, 0.004, 0.005), (-0.072, 0.056, 0.018, 0.020), (-0.058, 0.057, 0.027, 0.028),
-                 (-0.034, 0.059, 0.029, 0.029), (-0.004, 0.061, 0.028, 0.030), (0.023, 0.069, 0.029, 0.040),
-                 (0.035, 0.091, 0.028, 0.044), (0.032, 0.114, 0.0275, 0.040)]
-    leg = [(z, 0.031, 0.0275, 0.0425) for z in (0.128, 0.142, 0.156, 0.170, 0.190, 0.211, 0.232, 0.253, 0.272)]
-    rows = spline([(x, 0, z, a, b) for x, z, a, b in foot_part], 2)
-    rows += [[x, 0, z, a, b] for z, x, a, b in leg]
-    rows += [[0.0305, 0, 0.276, 0.031, 0.047], [0.026, 0, 0.314, 0.031, 0.047]]      # the cuff: a little wider, tipped
-    lengths = [0.0]
-    for a, b in zip(rows, rows[1:]):
-        lengths.append(lengths[-1] + (Vector(b[:3]) - Vector(a[:3])).length)
-    total = lengths[-1]
-    n = 14
-    u_prev = Y.copy()
-    rings = []
-    for i, row in enumerate(rows):
-        d = (Vector(rows[min(i + 1, len(rows) - 1)][:3]) - Vector(rows[max(i - 1, 0)][:3])).normalized()
-        u_prev = (u_prev - d * u_prev.dot(d)).normalized()
-        rings.append(ring(Vector(row[:3]), u_prev, d.cross(u_prev), row[3], row[4], n))
-        for q in rings[-1]:        # two shallow wrinkles across the front of the ankle
-            if q.x < row[0] - 0.02:
-                q.x += {0.128: 0.0045, 0.142: -0.002, 0.156: 0.0045}.get(round(row[2], 3), 0.0)
-    cols = {}
-    cuff = len(rows) - 3        # whole rings, so the cuff's edge is clean
-
-    def color_of(i, pts):
-        s = (lengths[i] + lengths[i + 1]) / 2
-        c = sum(pts, Vector()) / len(pts)
-        if s < 0.030 or i >= cuff or (c - V(0.068, 0, 0.066)).length < 0.049:
-            return R
-        return "cloth_red" if int((lengths[cuff] - s) / 0.024) % 2 == 0 else "paint_white"
-
-    def face(color, pts, out):
-        bm = cols.setdefault(color, p._bm(color))
-        f = bm.faces.new([bm.verts.new(v) for v in pts])
-        f.normal_update()
-        if f.normal.dot(out) < 0:
-            f.normal_flip()
-    for i, (a, b) in enumerate(zip(rings, rings[1:])):
-        mid = (Vector(rows[i][:3]) + Vector(rows[i + 1][:3])) / 2
-        for k in range(n):
-            pts = [a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]]
-            face(color_of(i, pts), pts, sum(pts, Vector()) / 4 - mid)
-    face(R, rings[0], V(0, 0, -1))
-    # the open mouth: a lip, the inside wall and a dark bottom
-    top, axis = Vector(rows[-1][:3]), (Vector(rows[-1][:3]) - Vector(rows[-2][:3])).normalized()
-    lip = [top + (q - top) * 0.82 for q in rings[-1]]
-    deep = [top + (q - top) * 0.70 - axis * 0.030 for q in rings[-1]]
-    for k in range(n):
-        j = (k + 1) % n
-        face(R, [rings[-1][k], rings[-1][j], lip[j], lip[k]], axis)
-        face("barn_red", [lip[k], lip[j], deep[j], deep[k]], top - lip[k])
-    face("shadow", deep, axis)
-    turned(p, 4)
+    # a washing-line post: a slim pole with its bar, a knob on every end
+    tube(p, R, [(0, 0, 0.028, 0.0070), (0, 0, 0.336, 0.0055)], n=8)
+    tube(p, R, [(-0.105, 0, 0.334, 0.0052), (0.105, 0, 0.334, 0.0052)], n=8, side=Y)
+    for x, z in ((-0.107, 0.334), (0.107, 0.334), (0.0, 0.340)):
+        ellipsoid(p, R, (x, 0, z), 0.0085, 0.0085, 0.0085, n=8, rings=3)
+    zloft(p, R, [(0.028, 0.016, 0.016), (0.046, 0.008, 0.008)], n=8)
+    _sock_shape(p)
+    _peg(p, -0.049, THICK + 0.0030)         # holding the cuff
+    _peg(p, 0.062, 0.0040)                  # and the empty one, where the partner should be
     return p
 
 
@@ -793,48 +918,52 @@ def _letters(cz):
     return out
 
 
-def stop():
-    p = props_lib.Prop("SF_TrophyStop_01")
-    cz = 0.748
-    flats = 0.250
-    rc = flats / cos(pi / 8)
+CZ = 0.748             # the sign's middle
 
-    def octagon(r):
-        return [(r * cos(pi / 8 + k * pi / 4), cz + r * sin(pi / 8 + k * pi / 4)) for k in range(8)]
-    outer, ri, ro = octagon(rc), octagon(rc - 0.030), octagon(rc - 0.012)
-    letters = _letters(cz)
-    loops = [outer, ri, ro]
-    for a, hole in letters:
-        loops.append(a)
-        if hole:
-            loops.append(hole)
+
+def _octagon(r):
+    return [(r * cos(pi / 8 + k * pi / 4), CZ + r * sin(pi / 8 + k * pi / 4)) for k in range(8)]
+
+
+def _is_white(x, z, ring_in, ring_out, letters):
+    if _in_poly(x, z, ring_out) and not _in_poly(x, z, ring_in):
+        return True
+    return any(_in_poly(x, z, a) and not (hole and _in_poly(x, z, hole)) for a, hole in letters)
+
+
+def _plate(p):
+    rc = 0.250 / cos(pi / 8)
+    outer, ri, ro = _octagon(rc), _octagon(rc - 0.030), _octagon(rc - 0.012)
+    letters = _letters(CZ)
+    loops = [outer, ri, ro] + [loop for pair in letters for loop in pair if loop]
     y0, y1 = -0.006, 0.006
     for tri in _cdt([], loops):
         x, z = (sum(v[k] for v in tri) / 3 for k in (0, 1))
-        if not _in_poly(x, z, outer):
-            continue
-        white = _in_poly(x, z, ro) and not _in_poly(x, z, ri)
-        for a, hole in letters:
-            white = white or (_in_poly(x, z, a) and not (hole and _in_poly(x, z, hole)))
-        p.poly("paint_white" if white else "label_red", [(v.x, y0, v.y) for v in tri], facing=(0, -1, 0))
-    p.poly("metal_galv", [(x, y1, z) for x, z in outer], facing=(0, 1, 0))
+        if _in_poly(x, z, outer):
+            p.poly(WHITE if _is_white(x, z, ri, ro, letters) else RED, [(v.x, y0, v.y) for v in tri], facing=(0, -1, 0))
+    p.poly(GALV, [(x, y1, z) for x, z in outer], facing=(0, 1, 0))
     for a, b in zip(outer, outer[1:] + outer[:1]):
-        p.poly("paint_white", [(a[0], y0, a[1]), (b[0], y0, b[1]), (b[0], y1, b[1]), (a[0], y1, a[1])], away_from=(0, 0, cz))
-    for z in (cz + 0.180, cz - 0.180):
+        p.poly(WHITE, [(a[0], y0, a[1]), (b[0], y0, b[1]), (b[0], y1, b[1]), (a[0], y1, a[1])], away_from=(0, 0, CZ))
+    for z in (CZ + 0.180, CZ - 0.180):
         tube(p, R, [(0, -0.013, z, 0.014), (0, -0.003, z, 0.014)], n=8, side=X)
-    # the post, behind the plate, a little bent, with its row of holes
+
+
+def _post(p):
+    """The post behind the plate, a little bent, with its row of holes."""
     y = 0.018
-    post = [(0.030, 0.075), (0.006, 0.300), (0.000, 0.520), (0.000, 0.860)]
-    for (xa, za), (xb, zb) in zip(post, post[1:]):
-        body(p, "metal_galv", [[V(x + dx, y + dy, z) for dx, dy in ((-0.022, -0.0125), (0.022, -0.0125), (0.022, 0.0125), (-0.022, 0.0125))]
-                               for x, z in ((xa, za - 0.004), (xb, zb + 0.004))])
+    points = [(0.030, 0.075), (0.006, 0.300), (0.000, 0.520), (0.000, 0.860)]
+    section = ((-0.022, -0.0125), (0.022, -0.0125), (0.022, 0.0125), (-0.022, 0.0125))
+    for (xa, za), (xb, zb) in zip(points, points[1:]):
+        body(p, GALV, [[V(x + dx, y + dy, z) for dx, dy in section] for x, z in ((xa, za - 0.004), (xb, zb + 0.004))])
         k = za + 0.035
         while k < min(zb, 0.49):
             x = xa + (xb - xa) * (k - za) / (zb - za)
-            hole = [(x + 0.0090 * cos(i * tau / 6), k + 0.0090 * sin(i * tau / 6)) for i in range(6)]
-            flat(p, "black", hole, y - 0.0137, y - 0.0115)
+            flat(p, BLACK, [(x + 0.0090 * cos(i * tau / 6), k + 0.0090 * sin(i * tau / 6)) for i in range(6)], y - 0.0137, y - 0.0115)
             k += 0.070
-    # the torn-out clod: earth with turf on top and roots trailing to the floor
+
+
+def _clod(p):
+    """The torn-out lump of earth with turf on top; returns a ray tree of it."""
     rng = random.Random(5)     # NOSONAR: seeded modelling variation
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
@@ -846,404 +975,49 @@ def stop():
             z = 0.092 + rng.uniform(-0.006, 0.006) + (q.z - 0.45) * 0.012
         v.co = (0.022 + q.x * 0.122 * lump, 0.008 + q.y * 0.100 * lump, z)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    top = BVHTree.FromBMesh(bm)
+    tree = BVHTree.FromBMesh(bm)
     put(p, bm, lambda c, n: "grass" if c.z > 0.083 and n.z > 0.55 else "dirt")
+    return tree
+
+
+def _growth(p, top):
+    """Tufts of grass on the clod, roots trailing to the floor and two stones."""
     for i in range(7):
         a, r = i * 2.4, 0.035 + 0.070 * ((i * 7) % 11) / 11
-        x, yy = 0.022 + r * cos(a), 0.008 + r * sin(a) * 0.82
-        hit = top.ray_cast(V(x, yy, 0.4), V(0, 0, -1))[0]
-        if hit is None:
-            continue
-        tip = V(x + 0.018 * cos(a), yy + 0.018 * sin(a), hit.z + 0.028 + 0.012 * (i % 3))
-        tube(p, "leaf_dark" if i % 3 == 0 else "grass", [(x, yy, hit.z - 0.006, 0.0075, 0.003), (*tip, 0.0007)], n=4)
+        x, y = 0.022 + r * cos(a), 0.008 + r * sin(a) * 0.82
+        hit = top.ray_cast(V(x, y, 0.4), V(0, 0, -1))[0]
+        if hit is not None:
+            tip = V(x + 0.018 * cos(a), y + 0.018 * sin(a), hit.z + 0.028 + 0.012 * (i % 3))
+            tube(p, "leaf_dark" if i % 3 == 0 else "grass", [(x, y, hit.z - 0.006, 0.0075, 0.003), (*tip, 0.0007)], n=4)
+    o = V(0.022, 0.008, 0)
     for a, reach in ((200, 0.145), (235, 0.138), (305, 0.142), (345, 0.142), (90, 0.135)):
         d = V(cos(radians(a)), sin(radians(a)), 0)
-        o = V(0.022, 0.008, 0)
         root = [(*(o + d * 0.085 + V(0, 0, 0.040)), 0.0085), (*(o + d * 0.118 + V(0, 0, 0.032)), 0.0060),
                 (*(o + d * reach + V(0, 0, 0.004)), 0.0022)]
         tube(p, "bark", spline(root, 2), n=4, side=Z)
-    for x, yy in ((-0.085, -0.075), (0.130, -0.060)):
-        ellipsoid(p, "rock", (x, yy, 0.020), 0.022, 0.020, 0.020, n=7, rings=2)
-    si.hoop(p, R, 0.096, 0.134, 0.028, 0.042, 14, 0.0, 0.022, 0.008)
+    for x, y in ((-0.085, -0.075), (0.130, -0.060)):
+        ellipsoid(p, "rock", (x, y, 0.020), 0.022, 0.020, 0.020, n=7, rings=2)
+
+
+def stop():
+    p = props_lib.Prop("SF_TrophyStop_01")
+    _plate(p)
+    _post(p)
+    _growth(p, _clod(p))
+    lib.hoop(p, R, 0.096, 0.134, 0.028, 0.042, 14, 0.0, (0.022, 0.008))
     return p
 
 
-BUILDERS = {
-    "Flamingo": flamingo,
-    "Marshmallow": marshmallow,
-    "Burger": burger,
-    "Globe": globe,
-    "Alarm clock": clock,
-    "Man in black": agent,
-    "Whole crew home": crew,
-    "Grey": grey,
-    "Rubber duck": duck,
-    "Throne": throne,
-    "The other sock": sock,
-    "Stop sign": stop,
-}
-TALL = "Stop sign"
-
-# how each is looked at in the sheet: (azimuth, elevation); negative azimuth = from the front left
-VIEWS = {"Flamingo": (0, 6), "Marshmallow": (-8, 14), "Burger": (-10, 16), "Globe": (-6, 8), "Alarm clock": (-16, 8),
-         "Man in black": (-20, 8), "Whole crew home": (-6, 6), "Grey": (-18, 6), "Rubber duck": (-8, 12), "Throne": (-4, 30),
-         "The other sock": (-4, 14), "Stop sign": (-18, 8)}
+BUILDERS = (flamingo, marshmallow, burger, globe, clock, agent, crew, grey, duck, throne, sock, stop)
 
 
-# ===== Build and check ===========================================================================================
-
-def stats(obj):
-    me = obj.data
-    me.calc_loop_triangles()
-    co = [v.co for v in me.vertices]
-    lo = Vector([min(c[i] for c in co) for i in range(3)])
-    hi = Vector([max(c[i] for c in co) for i in range(3)])
-    return len(me.loop_triangles), lo, hi
-
-
-def loose(obj):
-    """Centres of the parts that touch nothing that leads back to the lowest part."""
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)
-    bm.verts.index_update()
-    seen, parts = set(), []
-    for start in bm.verts:
-        if start in seen:
-            continue
-        stack, verts = [start], []
-        seen.add(start)
-        while stack:
-            v = stack.pop()
-            verts.append(v)
-            for e in v.link_edges:
-                o = e.other_vert(v)
-                if o not in seen:
-                    seen.add(o)
-                    stack.append(o)
-        faces = {f for v in verts for f in v.link_faces}
-        if not faces:
-            continue
-        index = {v: i for i, v in enumerate(verts)}
-        tree = BVHTree.FromPolygons([v.co for v in verts], [[index[v] for v in f.verts] for f in faces])
-        pts = [v.co.copy() for v in verts] + [f.calc_center_median() for f in faces]
-        parts.append((tree, pts, min(v.co.z for v in verts)))
-
-    def touch(a, b):
-        return bool(a[0].overlap(b[0])) or any(b[0].find_nearest(q, 0.0015)[0] is not None for q in a[1]) \
-            or any(a[0].find_nearest(q, 0.0015)[0] is not None for q in b[1])
-    reached = {min(range(len(parts)), key=lambda i: parts[i][2])}
-    todo = list(reached)
-    while todo:
-        i = todo.pop()
-        for j in range(len(parts)):
-            if j not in reached and touch(parts[i], parts[j]):
-                reached.add(j)
-                todo.append(j)
-    bm.free()
-    return [tuple(round(x, 3) for x in sum(parts[j][1], Vector()) / len(parts[j][1])) for j in range(len(parts)) if j not in reached]
-
-
-def build_all():
-    """name -> finished object (hidden). Fails if one is over its limit."""
-    objs, bad = {}, []
-    for name, build in BUILDERS.items():
-        obj, _ = build().finish()
-        tris, lo, hi = stats(obj)
-        size = hi - lo
-        wide, high = (0.55, 1.0) if name == TALL else (0.28, 0.36)
-        print(f"TROPHY {name}: {size.x:.3f} x {size.y:.3f} x {size.z:.3f} m, z {lo.z:.3f}..{hi.z:.3f}, {tris} tris")
-        if size.x > wide + 1e-4 or size.y > wide + 1e-4 or hi.z > high + 1e-3 or lo.z < -1e-3 or not 300 <= tris <= 1200:
-            bad.append(name)
-        stray = loose(obj)
-        if stray:
-            print(f"LOOSE {name}: {len(stray)}", stray[:8])
-        objs[name] = obj
-    for o in objs.values():
-        o.hide_render = True
-    if bad:
-        raise SystemExit(f"OVER LIMIT: {bad}")
-    return objs
-
-
-# ===== Pictures ==================================================================================================
-
-def instance(obj, loc=(0, 0, 0), rz=0.0):
-    """Copies of a trophy on the stage: its solid faces, and its glass faces as their own object."""
-    made = []
-    for glassy in (False, True):
-        bm = bmesh.new()
-        bm.from_mesh(obj.data)
-        uv = bm.loops.layers.uv.active
-        drop = []
-        for f in bm.faces:
-            at = sum((lp[uv].uv for lp in f.loops), Vector((0, 0))) / len(f.loops)
-            if common.PALETTE[common.swatch_of_uv(at.x, at.y)][0].startswith("clear_") != glassy:
-                drop.append(f)
-        bmesh.ops.delete(bm, geom=drop, context="FACES")
-        if bm.faces:
-            me = bpy.data.meshes.new("glass" if glassy else "solid")
-            bm.to_mesh(me)
-            for m in obj.data.materials:
-                me.materials.append(m)
-            o = bpy.data.objects.new(("Beam" if glassy else "inst") + obj.name, me)
-            o.location, o.rotation_euler = loc, (0, 0, radians(rz))
-            si.STAGE.objects.link(o)
-            made.append(o)
-        bm.free()
-    return made
-
-
-def setup():
-    cam = si.render_setup()
-    sc = bpy.context.scene
-    sc.display.shading.cavity_type = "BOTH"
-    sc.world.color = (0.50, 0.53, 0.57)
-    sc.view_settings.exposure = 0.15
-    sc.render.film_transparent = False
-    return cam
-
-
-def render_to(path, w, h):
-    """Render (glass blended over what is behind it) and hand back the pixels, rows from the top."""
-    import numpy
-    sc = bpy.context.scene
-    sc.render.resolution_x, sc.render.resolution_y = w, h
-    sc.render.filepath = str(path)
-    bpy.context.view_layer.update()
-    bpy.ops.render.render(write_still=True)
-    img = si.pixels(sc.render.filepath)
-    panes = [o for o in si.STAGE.objects if o.name.startswith("Beam")]
-    if panes:
-        for o in panes:
-            o.hide_render = True
-        bpy.ops.render.render(write_still=True)
-        img = si.pixels(sc.render.filepath) * 0.72 + img * 0.28
-        for o in panes:
-            o.hide_render = False
-    out = img.reshape(h, w, 4)[::-1].copy()
-    save(out, path)
-    return out
-
-
-def save(arr, path):
-    import numpy
-    h, w = arr.shape[:2]
-    im = bpy.data.images.new("out", w, h, alpha=True)
-    im.pixels.foreach_set(numpy.ascontiguousarray(arr[::-1], dtype=numpy.float32).ravel())
-    im.filepath_raw, im.file_format = str(path), "PNG"
-    im.save()
-    bpy.data.images.remove(im)
-
-
-def look(cam, objs, az, el, size_w=1, size_h=1, margin=1.08, ortho=False):
-    """Aim the camera from azimuth/elevation so that the objects fill the frame."""
-    ob, data = cam
-    bpy.context.view_layer.update()
-    pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
-    d = V(sin(radians(az)) * cos(radians(el)), -cos(radians(az)) * cos(radians(el)), sin(radians(el)))
-    rot = (-d).to_track_quat("-Z", "Y")
-    right, up = rot @ X, rot @ Y
-    xs, ys, zs = ([q.dot(a) for q in pts] for a in (right, up, d))
-    mx, my, mz = ((max(a) + min(a)) / 2 for a in (xs, ys, zs))
-    wx, wy = max(xs) - min(xs), max(ys) - min(ys)
-    centre = right * mx + up * my + d * mz
-    frame = margin * max(wx, wy * size_w / size_h)
-    ob.rotation_euler = rot.to_euler()
-    data.shift_x = data.shift_y = 0
-    data.sensor_fit = "HORIZONTAL"
-    if ortho:
-        data.type, data.ortho_scale = "ORTHO", frame
-        ob.location = centre + d * 3
-    else:
-        data.type, data.lens = "PERSP", 180
-        ob.location = centre + d * (frame * 180 / 36 + (max(zs) - min(zs)) / 2)
-
-
-def label(cam, text, w, h):
-    """The name as a strip of pixels, dark on the sheet's background."""
-    ob, data = cam
-    cu = bpy.data.curves.new("t", "FONT")
-    cu.body, cu.size, cu.align_x, cu.align_y = text, 1.0, "CENTER", "CENTER"
-    cu.offset = 0.018
-    t = bpy.data.objects.new("t", cu)
-    si.STAGE.objects.link(t)
-    sh = bpy.context.scene.display.shading
-    sh.light, sh.color_type, sh.single_color, cav = "FLAT", "SINGLE", (0.012, 0.012, 0.016), sh.show_cavity
-    sh.show_cavity = False
-    data.type, data.ortho_scale = "ORTHO", 9.2
-    ob.location, ob.rotation_euler = (0, 0, 10), (0, 0, 0)
-    out = render_to(OUT / "_label.png", w, h)
-    sh.light, sh.color_type, sh.show_cavity = "STUDIO", "TEXTURE", cav
-    bpy.data.objects.remove(t)
-    (OUT / "_label.png").unlink()
-    return out
-
-
-def grid(cells, cols):
-    import numpy
-    rows = [numpy.concatenate(cells[i:i + cols], axis=1) for i in range(0, len(cells), cols)]
-    return numpy.concatenate(rows, axis=0)
-
-
-def slug(name):
-    return name.lower().replace(" ", "_")
-
-
-def pic_singles(cam, objs):
-    import numpy
-    cells = []
-    for name, obj in objs.items():
-        si.clear_stage()
-        made = instance(obj)
-        pair = []
-        for tag, az, el in (("34", -35, 18), ("side", -90, 0)):
-            look(cam, made, az, el, margin=1.12)
-            pair.append(render_to(OUT / f"single_{slug(name)}_{tag}.png", 600, 600))
-        cells.append(numpy.concatenate(pair, axis=1))
-    save(grid(cells[:6], 1), OUT / "singles_a.png")
-    save(grid(cells[6:], 1), OUT / "singles_b.png")
-
-
-def pic_outline(cam, objs):
-    sc = bpy.context.scene
-    sh = sc.display.shading
-    old = sc.world.color[:], sc.view_settings.exposure
-    sc.world.color = (1, 1, 1)
-    sc.view_settings.exposure = 0.0
-    sh.light, sh.color_type, sh.single_color, sh.show_cavity = "FLAT", "SINGLE", (0, 0, 0), False
-    cells = []
-    for name, obj in objs.items():
-        si.clear_stage()
-        made = instance(obj)
-        for o in made:                       # a silhouette has no see-through
-            o.name = "solid_" + o.name[4:]
-        look(cam, made, VIEWS[name][0] if name in ("Grey", "Man in black") else 0, 5, ortho=True, margin=1.15)
-        cells.append(render_to(OUT / "_cell.png", 300, 300))
-    (OUT / "_cell.png").unlink()
-    save(grid(cells, 4), OUT / "outline.png")
-    sc.world.color, sc.view_settings.exposure = old
-    sh.light, sh.color_type, sh.show_cavity = "STUDIO", "TEXTURE", True
-
-
-def pic_sheet(cam, objs):
-    import numpy
-    cells = []
-    for name, obj in objs.items():
-        si.clear_stage()
-        made = instance(obj)
-        look(cam, made, *VIEWS[name], margin=1.07)
-        pic = render_to(OUT / "_cell.png", 480, 480)
-        si.clear_stage()
-        cell = numpy.concatenate([pic, label(cam, name, 480, 80)], axis=0)
-        cell[:, :2, :3] = 1.0
-        cell[:2, :, :3] = 1.0
-        cells.append(cell)
-    (OUT / "_cell.png").unlink()
-    save(grid(cells, 4), OUT / "sheet.png")
-
-
-def pic_case(cam, objs):
-    si.niche_ring("TC_Ring")
-    si.base("TC_Base", True)
-    si.honor("TC_Honor")
-    si.widen(si.neck("TC_Neck1", si.RH), 1.1)
-    si.widen(si.tall_center(), si.STACK_R / 0.45)
-    bpy.context.view_layer.update()
-    for root in si.TEMPLATES.values():
-        for o in [root] + list(root.children_recursive):
-            o.hide_render = True
-    corn, _ = ship_trophies.corn().finish()
-    corn.hide_render = True
-    every = dict(objs, Corn=corn)
-    sc = bpy.context.scene
-    sc.view_settings.exposure = 0.6
-    sc.display.shading.cavity_type = "WORLD"
-    si.clear_stage()
-    mine, furniture = [], []
-
-    def piece(name, loc, turn_=None):
-        o = si.place(name, loc, 0, turn_)
-        furniture.extend([o] + list(o.children_recursive))
-
-    def put_on(name, loc):
-        mine.append((name, instance(every[name], loc)))
-
-    def stacked(x, rings, niches, top):
-        piece("TC_Base", (x, 0, 0), {"Turntable": 30})
-        for k in range(rings):
-            z = si.BASE_H + k * si.RH
-            o = si.place("TC_Ring", (x, 0, z), 30)
-            furniture.extend([o] + list(o.children_recursive))
-            for name, az in zip(niches[rings - 1 - k], (-120, -60)):        # rows are listed from the top down
-                at_ = si.pol(az, si.slot_radius(6))
-                put_on(name, (x + at_.x, at_.y, z + 0.037))
-        if rings < 3:
-            piece(f"TC_Neck{3 - rings}", (x, 0, si.BASE_H + rings * si.RH))
-        zt = si.BASE_H + 3 * si.RH
-        piece("TC_Honor", (x, 0, zt))
-        put_on(top, (x, 0, zt + 0.072))
-
-    step = 1.12
-    stacked(0.0, 3, (("Alarm clock", "Burger"), ("Flamingo", "Globe"), ("Marshmallow", "Rubber duck")), "Grey")
-    stacked(step, 2, (("Whole crew home", "Throne"), ("The other sock", "Corn")), "Man in black")
-    piece("TC_Base", (2 * step, 0, 0))
-    piece("TC_Plinth", (2 * step, 0, si.BASE_H))
-    put_on(TALL, (2 * step, 0, si.BASE_H + 0.10))
-    check_case(mine, furniture)
-    # straight on, from far off and a touch above; the frame is the bounding box of everything
-    bpy.context.view_layer.update()
-    shown = furniture + [o for _, made in mine for o in made]
-    look(cam, [o for o in shown if o.type == "MESH" and not o.hide_render], 0, 4, 2600, 1800, margin=1.025, ortho=True)
-    xs, zs = [], []
-    inverse = cam[0].matrix_world.copy()
-    bpy.context.view_layer.update()
-    inverse = cam[0].matrix_world.inverted()
-    for o in shown:
-        if o.type == "MESH" and not o.hide_render:
-            for v in o.data.vertices:
-                q = inverse @ (o.matrix_world @ v.co)
-                xs.append(q.x)
-                zs.append(q.y)
-    wide, high = max(xs) - min(xs), max(zs) - min(zs)
-    w = 2600
-    h = int(round(w * (high + 0.06) / (wide + 0.06)))
-    cam[1].ortho_scale = max(wide + 0.06, (high + 0.06) * w / h)
-    render_to(OUT / "case.png", w, h)
-
-
-def _world_tree(o, lift=0.0):
-    me = o.data
-    pts = [o.matrix_world @ v.co + V(0, 0, lift) for v in me.vertices]
-    return BVHTree.FromPolygons(pts, [list(f.vertices) for f in me.polygons])
-
-
-def check_case(mine, furniture):
-    """Nothing a trophy is made of may cross a wall, post, lamp or shelf (each is lifted 1.5 mm off what it stands on)."""
-    bpy.context.view_layer.update()
-    trees = [(o.name, _world_tree(o)) for o in furniture if o.type == "MESH"]
-    hits = 0
-    for name, made in mine:
-        for o in made:
-            tree = _world_tree(o, 0.0015)
-            for other, t in trees:
-                n = len(tree.overlap(t))
-                if n:
-                    hits += 1
-                    print(f"TOUCH {name} - {other}: {n} face pairs")
-    print(f"CASE: {len(mine)} trophies checked against {len(trees)} case parts, {hits} touching")
+def run():
+    for build in BUILDERS:
+        prop = build()
+        obj, coll = prop.finish()
+        print(common.stats(obj))
+        common.export_fbx(coll, f"Assets/Art/Global/SciFi/{prop.name}.fbx")
 
 
 if __name__ == "__main__":
-    if sys.platform == "win32":                                   # below normal priority: other work shares the machine
-        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
-    bpy.ops.wm.read_factory_settings(use_empty=True)               # headless only: never run this in a shared Blender
-    OUT.mkdir(parents=True, exist_ok=True)
-    si.STAGE = bpy.data.collections.new("stage")
-    bpy.context.scene.collection.children.link(si.STAGE)
-    args = sys.argv[1:]
-    built = build_all()
-    camera = setup()
-    for arg, fn in (("singles", pic_singles), ("outline", pic_outline), ("sheet", pic_sheet), ("case", pic_case)):
-        if arg in args:
-            fn(camera, built)
+    run()
