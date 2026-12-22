@@ -42,6 +42,11 @@ class Body:
         with self.p.part(name, pivot=self.bones[name][1]):
             yield self.p
 
+    def empty(self, name, parent, head):
+        """A bone with nothing drawn on it, which only cloth or a marker follows."""
+        with self.bone(name, parent, head) as prop:
+            return prop
+
     def head(self, name):
         return self.bones[name][1].copy()
 

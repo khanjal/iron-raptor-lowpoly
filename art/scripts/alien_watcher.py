@@ -10,8 +10,9 @@ from alien_shapes import ball, eye, flow, path, skin, spike
 SKIN, LIGHT, PUPIL = "linen", "glow_amber", "black"
 SIDES = (("L", 1), ("R", -1))
 FOLDS = 16
-CLOSED = 0.004                  # radians of front opening below the waist: none to speak of
-HEM = ("HemB_L", "HemB_R")
+FULL = 0.11                     # metres the lower robe is fuller than the body above, mostly to the front
+CLOSED = 0.0                    # radians of front opening below the thighs: the two edges of the cloth meet
+HEM = ("HemF", "HemB")
 KNEE = 0.52                     # the height of a Watcher's knee at rest
 
 
@@ -32,21 +33,17 @@ def _robe(body, colour, trim, under, rows, hem=0.09):
     """The skirt: one closed length of folded cloth, with a hem band and a darker under-robe inside. The cloth is shared
     between the body and four hem bones (front and back, left and right), so that it goes with the legs and streams without ever splitting."""
     rows = [(*row[:4], CLOSED, row[5]) for row in rows[:-2]] + rows[-2:]          # a closed skirt: shins never cut through an edge
+    full = [FULL if z < 0.3 else 0.5 * FULL if z < 0.9 else 0.0 for z, *_ in rows]          # room for the knees, most at the hem
+    rows = [(z, cy - 0.2 * f, rx + 0.2 * f, ry + f, gap, deep) for f, (z, cy, rx, ry, gap, deep) in zip(full, rows)]
     low, waist = rows[0], rows[-2]
-    edge = (low[0] + hem, low[1], low[2] * 0.93, low[3] * 0.93, low[4] * 0.97, low[5])
-    hip, knee = (0, 0.03, 0.96), (0, -0.06, KNEE)
+    edge = (low[0] + hem, low[1], low[2] * 0.85, low[3] * 0.85, low[4] * 0.97, low[5])
     for name in HEM:
-        with body.bone(name, body.main, (0, waist[1], waist[0])):
-            pass                                                # empty bones: only the skirt follows them
-    for side, x in SIDES:
-        with body.bone(f"Drape_{side}", body.main, (x * 0.09, hip[1], hip[2])):
-            pass
-        with body.bone(f"Fold_{side}", f"Drape_{side}", (x * 0.09, knee[1], knee[2])):
-            pass
+        body.empty(name, body.main, (0, waist[1], waist[0]))          # these bones only the skirt follows
     with body.bone("Skirt", body.main, (0, waist[1], waist[0])) as p:
         _sheet(p, trim, [low, edge])
-        _sheet(p, colour, _finer([edge] + rows[1:-1]))
-    body.soft["Skirt"] = _drape(body.main, low[0], waist[0], waist[1])
+        shut = (*((a + b) / 2 for a, b in zip(rows[-3][:4], waist[:4])), CLOSED, (rows[-3][5] + waist[5]) / 2)          # the front opens only above the thighs
+        _sheet(p, colour, _finer([edge] + rows[1:-2] + [shut, waist], cuts=2))
+    body.soft["Skirt"] = _drape(body.main, waist[0], waist[1])
     _sheet(body.p, colour, rows[-2:])
     top = rows[-1]
     skin(body.p, [((0, waist[1], waist[0] - 0.14), (0, 0, 1), waist[2] * 0.7, waist[3] * 0.7), ((0, waist[1], waist[0]), (0, 0, 1), waist[2] * 0.85, waist[3] * 0.85), ((0, top[1], top[0] + 0.03), (0, 0, 1), top[2] * 0.88, top[3] * 0.88)],
@@ -65,38 +62,22 @@ def _ramp(u):
     return smooth(min(max(u, 0.0), 1.0))
 
 
-def _drape(main, low, waist, middle):
-    """Which bones a point of the skirt follows: the body at the waist, lower down the leg of its side (above or below the knee),
-    and at the back partly the streaming hem."""
+def _drape(main, waist, middle):
+    """Which bones a point of the skirt follows: the body at the waist, and the lower it hangs the more the front or the back of the hem. Three
+    bones at most, the same for points side by side, so the cloth never splits."""
     def weigh(co):
-        down = min(max((waist - co.z) / (waist - KNEE - 0.1), 0.0), 1.0) ** 0.5 * (0.55 + 0.45 * _ramp(co.z / 0.45))          # less at the ground, or the hem swings into the floor
-        below = _ramp((KNEE + 0.1 - co.z) / 0.2)
-        left = _ramp(0.5 + co.x / 0.14)
-        stream = 0.45 * _ramp(0.5 + (co.y - middle) / 0.22) * _ramp((waist - co.z) / (waist - low))
-        shares = {main: 1.0 - down}
-        for side, f in (("L", left), ("R", 1.0 - left)):
-            shares[f"Drape_{side}"] = down * f * (1.0 - stream) * (1.0 - below)
-            shares[f"Fold_{side}"] = down * f * (1.0 - stream) * below
-            shares[f"Hem_{side}"] = down * f * stream
-        shares["HemB_L"], shares["HemB_R"] = shares.pop("Hem_L"), shares.pop("Hem_R")
-        return shares
+        down = min(max((waist - co.z) / (waist - KNEE), 0.0), 1.0) ** 0.6
+        front = _ramp(0.5 - (co.y - middle) / 0.3)
+        return {main: 1.0 - down, "HemF": down * front, "HemB": down * (1.0 - front)}
     return weigh
 
 
 def _hem(pose, t, stride, lift, duty, trail, rise, sway):
-    """The robe goes with the legs inside it, and `trail` and `rise` stream its back out."""
-    for side, offset in (("L", 0.0), ("R", 0.5)):
-        by = step(t + offset, stride, lift, duty)[0]
-        aside = sway * wave(t, 1, 0.55)
-        flutter = wave(t, 2, 0.15 + offset * 0.3)
-        pose.shift(f"HemB_{side}", (aside * 1.5, max(by.y, 0.0) + trail * (1.0 + 0.2 * flutter), rise * (1.0 + 0.3 * flutter)))
-
-
-def _follow(pose):
-    """The skirt's leg bones turn as the legs do, but keep their own height: the hips drop inside the robe."""
-    for side, _ in SIDES:
-        pose.aim(f"Drape_{side}", pose.rot(f"Thigh_{side}"))
-        pose.aim(f"Fold_{side}", pose.rot(f"Shin_{side}"))
+    """The hem goes out fore and aft with the feet inside it, a level bell that stretches and closes; `trail` and `rise` stream its back out."""
+    ahead, behind = sorted(step(t + offset, stride, lift, duty)[0].y for offset in (0.0, 0.5))
+    aside, flutter = sway * wave(t, 1, 0.55), wave(t, 2, 0.15)
+    pose.shift("HemF", (aside, ahead - 0.08, 0))
+    pose.shift("HemB", (aside, behind + trail * (1.0 + 0.2 * flutter), rise * (1.0 + 0.3 * flutter)))
 
 
 def _legs(body, stance):
@@ -153,14 +134,12 @@ def _idle(eyes, hang):
     def move(pose, t):
         pose.turn("Torso", x=1.2 * wave(t))
         pose.turn("Head", z=16.0 * wave(t, 1, 0.1), x=1.5 * wave(t, 2))
-        for side, _ in SIDES:
-            pose.shift(f"HemB_{side}", (0, 0.02 * (1.0 + wave(t, 1, 0.2)), 0))
+        pose.shift("HemB", (0, 0.02 * (1.0 + wave(t, 1, 0.2)), 0))
         _look(pose, t, eyes)
         for side, s in SIDES:
             pose.turn(f"Arm_{side}", x=1.0 * wave(t, 1, 0.1 * s), y=-s * hang)
             pose.turn(f"Hand_{side}", x=6.0 * wave(t, 2, 0.2 * s))
         stand(pose, LEGS)
-        _follow(pose)
     return move
 
 
@@ -174,40 +153,38 @@ def _walk(eyes, hang):
     """A slow glide: the robe sways, the arms hang still."""
     def move(pose, t):
         pose.shift("Body", (0.05 * wave(t), 0, 0.008 * (1.0 + wave(t, 2, 0.25))))
-        _crouch(pose, 0.03)
+        _crouch(pose, 0.028)
         pose.turn("Body", y=2.0 * wave(t, 1, 0.05), z=3.5 * wave(t, 1, 0.3))
         pose.turn("Torso", x=2.0, y=-1.5 * wave(t, 1, 0.05), z=-3.0 * wave(t, 1, 0.3))
-        _hem(pose, t, 0.36, 0.06, 0.68, 0.04, 0.01, 0.03)
+        _hem(pose, t, 0.26, 0.047, 0.68, 0.04, 0.01, 0.03)
         pose.turn("Head", x=-2.0, z=-2.0 * wave(t))
         _look(pose, t, eyes)
         for side, s in SIDES:
             pose.turn(f"Arm_{side}", y=-s * hang)
-        plant(pose, LEGS, t, 0.36, 0.085, 0.68, toe=9.0)
-        _follow(pose)
+        plant(pose, LEGS, t, 0.26, 0.047, 0.68, toe=4.0)
     return move
 
 
 def _run(eyes, hang):
-    """Leaning into it, the robe streaming out behind and the long hands reaching ahead."""
+    """A fast glide: quick small steps under the robe, the body leaning, the robe streaming out behind and the long hands reaching ahead."""
     def move(pose, t):
         pose.shift("Body", (0.02 * wave(t), 0, 0.022 * (1.0 + wave(t, 2, 0.25))))
-        _crouch(pose, 0.07)
+        _crouch(pose, 0.03)
         pose.turn("Torso", x=22.0 + 3.0 * wave(t, 2), z=4.0 * wave(t))
         pose.turn("Neck", x=-8.0)
         pose.turn("Head", x=-12.0, z=-3.0 * wave(t))
-        _hem(pose, t, 0.66, 0.16, 0.45, 0.22, 0.12, 0.03)
+        _hem(pose, t, 0.34, 0.043, 0.62, 0.2, 0.08, 0.03)
         _look(pose, t, eyes)
         for side, s in SIDES:
             pose.turn(f"Arm_{side}", x=-62.0 + 9.0 * s * wave(t), y=-s * hang)
             pose.turn(f"Fore_{side}", x=-24.0 + 7.0 * wave(t, 2, 0.2 * s))
             pose.turn(f"Hand_{side}", x=-10.0 + 14.0 * wave(t, 2, 0.35 + 0.1 * s))
-        plant(pose, LEGS, t, 0.66, 0.16, 0.45, toe=16.0)
-        _follow(pose)
+        plant(pose, LEGS, t, 0.34, 0.043, 0.62, toe=3.0)
     return move
 
 
 def _clips(eyes, hang=0.0):
-    return [("Idle", _idle(eyes, hang), 120), ("Walk", _walk(eyes, hang), 80), ("Run", _run(eyes, hang), 26)]
+    return [("Idle", _idle(eyes, hang), 120), ("Walk", _walk(eyes, hang), 80), ("Run", _run(eyes, hang), 16)]
 
 
 # ----------------------------------------------------------------------------------------------------------------------
