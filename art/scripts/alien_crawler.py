@@ -121,8 +121,9 @@ def _idle(legs, tails, jaws, spine, breathe):
     return move
 
 
-def _gait(legs, tails, jaws, spine, pace):
-    """`pace` = stride, lift, duty, drop, bob, weave (side to side), pitch (nose up and down), flex (the back arching)."""
+def _gait(legs, tails, jaws, spine, pace, flare=(0.0, 0.0)):
+    """`flare` = degrees the front and the hind elbows swing out, clear of the body.
+    `pace` = stride, lift, duty, drop, bob, weave (side to side), pitch (nose up and down), flex (the back arching)."""
     stride, lift, duty, drop, bob, weave, pitch, flex = pace
 
     def move(pose, t):
@@ -135,14 +136,16 @@ def _gait(legs, tails, jaws, spine, pace):
         _head_moves(pose, t, 2, jaws, 12.0)
         _tails(pose, t, tails, 18.0, 0.9 * abs(pitch) + 0.6 * flex)
         plant(pose, legs, t, stride, lift, duty, toe=5.0)
+        for n, (upper, lower, hand, _) in enumerate(legs):
+            pose.flare(upper, lower, hand, flare[2 * n // len(legs)] * (1.0 if upper.endswith("L") else -1.0))
     return move
 
 
-def _clips(legs, tails, jaws, spine, walk, run, run_order, breathe=0.014):
+def _clips(legs, tails, jaws, spine, walk, run, run_order, breathe=0.014, run_flare=(0.0, 0.0), walk_flare=(0.0, 0.0)):
     """`run_order`: the phase of each leg when running (walking uses the phases in `legs`)."""
     fast = [(u, low, hand, o) for (u, low, hand, _), o in zip(legs, run_order)]
-    return walking((_idle(legs, tails, jaws, spine, breathe), 96), (_gait(legs, tails, jaws, spine, walk), 36),
-                   (_gait(fast, tails, jaws, spine, run), 20))
+    return walking((_idle(legs, tails, jaws, spine, breathe), 96), (_gait(legs, tails, jaws, spine, walk, walk_flare), 36),
+                   (_gait(fast, tails, jaws, spine, run, run_flare), 20))
 
 
 def _legs(limbs, offsets):
@@ -179,7 +182,7 @@ def crawler_1():
         _tail(b, f"Tail_{side}", "Haunch", ((s * 0.05, 0.8, 0.33), (s * 0.2, 1.2, 0.31), (s * 0.34, 1.45, 0.26), (s * 0.52, 1.64, 0.2)), 0.09, hide)
     legs = _legs(limbs, (0.0, 0.5, 0.5, 0.0))
     return b, _clips(legs, ("Tail_L", "Tail_R"), [("Jaw", (0.8, 0), 1)], ("Haunch",), (0.64, 0.26, 0.62, 0.04, 0.035, 5.0, 3.0, 6.0),
-                     (0.82, 0.4, 0.36, -0.05, 0.085, 3.0, 7.0, 14.0), (0.0, 0.1, 0.46, 0.56))
+                     (0.82, 0.4, 0.36, -0.13, 0.085, 3.0, 7.0, 14.0), (0.0, 0.1, 0.46, 0.56), run_flare=(15.0, 0.0))
 
 
 def _long_neck(b, hide, ridge, belly):
@@ -246,7 +249,8 @@ def crawler_2():
     legs = _legs(limbs, offsets)
     run_order = [(k * 0.1 + (0.0 if s > 0 else 0.5)) % 1.0 for k in range(4) for _, s in SIDES]
     return b, _clips(legs, ("Tail",), jaws, ("Mid", "Rear"), (0.36, 0.24, 0.64, 0.01, 0.028, 6.0, 1.5, 4.0),
-                     (0.52, 0.34, 0.4, -0.02, 0.07, 9.0, 3.0, 13.0), run_order, breathe=0.01)
+                     (0.52, 0.26, 0.4, -0.06, 0.07, 9.0, 3.0, 13.0), run_order, breathe=0.01,
+                     run_flare=(15.0, 21.0), walk_flare=(0.0, 15.0))
 
 
 def crawler_3():

@@ -110,6 +110,12 @@ class Pose:
         side = base @ rest_side
         return (side - way * side.dot(way)).normalized()
 
+    def flare(self, upper, lower, end, degrees):
+        """Swing a solved limb's middle joint round the line from its root to its end, which both stay where they are."""
+        about = Quaternion((self.head(end) - self.head(upper)).normalized(), radians(degrees))
+        for bone in (upper, lower):
+            self.aim(bone, about @ self.rot(bone))
+
     def reach(self, upper, lower, end, target):
         """Turn `upper` and `lower` so that the head of `end` lands on `target`; the joint keeps bending the way it does at rest."""
         a, b, c = (self.bones[n][1] for n in (upper, lower, end))

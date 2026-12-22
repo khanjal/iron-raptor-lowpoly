@@ -11063,9 +11063,9 @@
    "interactive": true,
    "triangles": 1392,
    "size": [
-    0.739,
+    0.7,
     1.804,
-    1.417
+    1.41
    ],
    "glb": "models/GI_Fridge_Damaged_01.glb",
    "thumb": "thumbs/GI_Fridge_Damaged_01.png",
@@ -37908,8 +37908,8 @@
    "triangles": 828,
    "size": [
     0.56,
-    0.442,
-    0.494
+    0.439,
+    0.49
    ],
    "glb": "models/CP_Stove_02.glb",
    "thumb": "thumbs/CP_Stove_02.png",
@@ -39789,8 +39789,8 @@
    "triangles": 704,
    "size": [
     0.44,
-    0.381,
-    0.389
+    0.379,
+    0.357
    ],
    "glb": "models/CP_TackleBox_01.glb",
    "thumb": "thumbs/CP_TackleBox_01.png",
@@ -40337,8 +40337,8 @@
    "triangles": 540,
    "size": [
     0.068,
-    0.078,
-    0.134
+    0.075,
+    0.132
    ],
    "glb": "models/CP_Compass_01.glb",
    "thumb": "thumbs/CP_Compass_01.png",
@@ -46296,7 +46296,7 @@
    "size": [
     0.776,
     0.81,
-    0.789
+    0.786
    ],
    "glb": "models/GC_Box_Large_Open_01.glb",
    "thumb": "thumbs/GC_Box_Large_Open_01.png",
@@ -46520,7 +46520,7 @@
    "size": [
     0.776,
     0.61,
-    0.789
+    0.786
    ],
    "glb": "models/GC_Box_Medium_Open_01.glb",
    "thumb": "thumbs/GC_Box_Medium_Open_01.png",
@@ -46744,7 +46744,7 @@
    "size": [
     0.624,
     0.442,
-    0.533
+    0.53
    ],
    "glb": "models/GC_Box_Small_Open_01.glb",
    "thumb": "thumbs/GC_Box_Small_Open_01.png",
@@ -48287,9 +48287,9 @@
    "interactive": true,
    "triangles": 6897,
    "size": [
-    2.504,
+    2.487,
     2.59,
-    6.636
+    6.588
    ],
    "glb": "models/GC_ShippingContainer_Rusty_01.glb",
    "thumb": "thumbs/GC_ShippingContainer_Rusty_01.png",
@@ -59997,7 +59997,7 @@
    "size": [
     0.188,
     0.167,
-    0.23
+    0.226
    ],
    "glb": "models/FD_Fries_Clamshell_01.glb",
    "thumb": "thumbs/FD_Fries_Clamshell_01.png",
@@ -65345,7 +65345,7 @@
    "interactive": true,
    "triangles": 872,
    "size": [
-    1.044,
+    1.015,
     1.9,
     1.031
    ],
@@ -93735,7 +93735,8 @@
     "Scuttle",
     "Sprint",
     "Crouch",
-    "CrouchWalk"
+    "CrouchWalk",
+    "CrouchCarry"
    ],
    "gaits": {
     "Walk": {
@@ -102975,7 +102976,7 @@
    "size": [
     0.665,
     2.015,
-    0.821
+    0.816
    ],
    "glb": "models/RS_FuelPump_06.glb",
    "thumb": "thumbs/RS_FuelPump_06.png",
@@ -124004,8 +124005,8 @@
    "triangles": 3376,
    "size": [
     1.2,
-    1.718,
-    0.795
+    1.715,
+    0.79
    ],
    "glb": "models/SL_MilkCooler_01.glb",
    "thumb": "thumbs/SL_MilkCooler_01.png",
@@ -132100,9 +132101,9 @@
    "interactive": true,
    "triangles": 2310,
    "size": [
-    0.538,
+    0.53,
     1.83,
-    0.572
+    0.565
    ],
    "glb": "models/SL_Locker_04.glb",
    "thumb": "thumbs/SL_Locker_04.png",
@@ -159638,9 +159639,9 @@
    "interactive": true,
    "triangles": 9432,
    "size": [
-    3.171,
+    3.141,
     3.318,
-    9.484
+    9.48
    ],
    "glb": "models/GV_SchoolBus_03.glb",
    "thumb": "thumbs/GV_SchoolBus_03.png",
@@ -160215,8 +160216,8 @@
    "interactive": true,
    "triangles": 5798,
    "size": [
-    2.675,
-    1.973,
+    2.637,
+    1.866,
     4.852
    ],
    "glb": "models/GV_Sedan_Damaged_01.glb",
@@ -162358,7 +162359,7 @@
    "triangles": 5239,
    "size": [
     13.597,
-    7.12,
+    7.09,
     17.92
    ],
    "glb": "models/GV_CrashedShip_01.glb",
@@ -162611,7 +162612,7 @@
    "triangles": 4839,
    "size": [
     16.0,
-    13.41,
+    13.38,
     17.538
    ],
    "glb": "models/GV_ShipEgg_01.glb",
@@ -162851,7 +162852,7 @@
    "triangles": 5284,
    "size": [
     15.68,
-    8.99,
+    8.96,
     20.838
    ],
    "glb": "models/GV_ShipFreighter_01.glb",

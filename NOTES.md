@@ -614,7 +614,7 @@ Weak: the cliff corner reads as a pillar from its front quarter and the crescent
 
 ## Playable alien: Insectoid_01
 
-Scuttle, Sprint, Crouch, CrouchWalk and the hand points `HandSlot_L` / `HandSlot_R` (`docs/assets/briefs/aliens.md`, "Playable aliens"); the earlier clips and bones are as they were. The hand points are where the game measured them (Fore bone +-0.06, 0.662, 0.071): on top of the wrist, at the root of the hooked claw, not inside the hook. After the final review the knees turn out in Sprint and CrouchWalk and the small arms are held forward, so no limb sinks more than 0.9 cm into the thorax, head or abdomen (`tests/test_alien_playable_clear.py`, measured by `tests/aliendepth.py`). **Looked at:** eight frames of the four new clips from the side and three-quarter. **Not done:** tried in an engine; Attack, Hit and Death; the other aliens.
+Scuttle, Sprint, Crouch, CrouchWalk and the hand points `HandSlot_L` / `HandSlot_R` (`docs/assets/briefs/aliens.md`, "Playable aliens"); Idle, Walk and the bones are as they were (Run and Carry were redone later, see "Alien clips" below). The hand points are where the game measured them (Fore bone +-0.06, 0.662, 0.071): on top of the wrist, at the root of the hooked claw, not inside the hook. After the final review the knees turn out in Sprint and CrouchWalk and the small arms are held forward, so no limb sinks more than 0.9 cm into the thorax, head or abdomen (`tests/aliencheck.py`, measured by `tests/aliendepth.py`). **Looked at:** eight frames of the four new clips from the side and three-quarter. **Not done:** tried in an engine; Attack, Hit and Death; the other aliens.
 
 ## Alien races (2026-12-21, branch `fresh/aliens`)
 
@@ -641,6 +641,12 @@ Every dog, cat, the horse, cow, pig, goat, sheep, hen and fox has colour presets
 
 ## The model stays in view on a phone (2026-12-22)
 Up to 62 rem wide the viewer sheet does not scroll any more: the model keeps the top 42 % of the visible height (60 % when expanded) and only the settings under it scroll. On a phone on its side the model stands beside the settings (half and half, 60 % when expanded). CSS only (`site/style.css`), desktop rules unchanged; `tests/test_site_phone_viewer.py` holds the rules in place. **Looked at** in headless Chrome at 360 x 740, 390 x 844, 412 x 915, 844 x 390 and 768 x 1024, light and dark, with emulated touch (dragging the settings leaves the model alone, one finger turns it, two fingers zoom) and Tab through the controls. **Not checked:** a real phone, Safari, Firefox.
+
+## Alien clips: nothing sinks into anything (2026-12-22)
+
+Every clip of all 21 aliens is measured on the exported GLB: no part goes more than 1 cm into another limb or the body (`tests/aliendepth.py`, run per race by `tests/aliencheck.py`, in worker processes: `tests/inworkers.py`). Not counted: what is already inside at rest, and the socket round a limb's first joint. Overlaps that are meant are listed with their reason and depth in `aliendepth.MEANT`: energy beings (light), the signal iris, blade roots and threaded rings, one phasing body, the synthetic biologics' hoses, one watcher's hood.
+
+Clips changed to pass: crawler 1 and 2 (walk or run), the three insectoids, the three synthetic biologics (idle turn smaller, head 1 cm forward, the brute's run arm out; `SyntheticBiologic_01`'s Walk changed too), watcher 1 (head held forward). Stride and stance times are untouched, so travel speeds are the same. Insectoid_01 also: Carry brought down to chest height, CrouchWalk lifts its feet about 4.5 cm, new CrouchCarry: deeper than Crouch, the thorax more upright and the head drawn back and up, the hands low and 0.9 m forward, with room for a thing 35 cm a side between them in Carry and CrouchCarry. Clips under 40 keys are measured at every key. **Looked at:** the worst frame before and after, front and side. **Not done:** tried in an engine.
 
 ## Roadside: diner, gas station, trucks and highway signs
 
@@ -680,3 +686,8 @@ service pole, a phone box, a plank bridge and a black agents' van. The site goes
 A distant version is a model of its own (`NT_ConiferFar_01`), held to the near one by `tests/farlod.py`: seen from four sides at
 30 m, mean colour and covered area within 5 % and outlines overlapping by more than 85 %. The spruce is the one model that reaches
 below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED`.
+
+## FBX nested parts and options, sizes from vertices (branch `fix/fbx-export`)
+
+`common.export_fbx` keeps a part hung on another part in its place (Blender's exporter only gets a baked child right when its parent has none) and writes only an option group's shown choice. `common._measure` takes sizes from vertices, not from the corners of each mesh's box: 17 manifest sizes changed, no GLB did. A person's manifest size is taken with the arms down while the GLB rests with them out, so `tests/test_model_sizes.py` compares only their height.
+A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.
