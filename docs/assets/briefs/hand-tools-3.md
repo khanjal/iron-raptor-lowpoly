@@ -1,6 +1,6 @@
 # Hand tools: batch 3 (2026-10-24)
 
-Continues `hand-tools.md` and `hand-tools-2.md`. Ten more household, garden and workshop items, in `art/scripts/tools_extra.py` (group `tools_extra`). US reference sizes. Origin on the floor at the middle of the footprint; the mallet and snow shovel lie along X, working end at +X; the rest stand, front -Y.
+Continues `hand-tools.md` and `hand-tools-2.md`. Ten more household, garden and workshop items, in `art/scripts/fresh_household.py`, `fresh_workshop.py` and `fresh_garden.py`. US reference sizes. Origin on the floor at the middle of the footprint; the mallet and snow shovel lie along X, working end at +X; the rest stand, front -Y.
 
 | Model | Real size | What it shows |
 |---|---|---|

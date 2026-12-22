@@ -1,6 +1,6 @@
 # Hand tools: batch 2 (2026-10-24)
 
-Continues `hand-tools.md` (batch 1). Ten more common household, garden and workshop items from the game's prop catalogue, in `art/scripts/tools_more.py` (group `tools_more`). US reference sizes. Origin on the floor at the middle of the footprint; shears and poker lie along X, working end at +X.
+Continues `hand-tools.md` (batch 1). Ten more common household, garden and workshop items from the game's prop catalogue, in `art/scripts/fresh_garden.py`, `fresh_household.py` and `fresh_workshop.py`. US reference sizes. Origin on the floor at the middle of the footprint; shears and poker lie along X, working end at +X.
 
 | Model | Real size | What it shows |
 |---|---|---|
