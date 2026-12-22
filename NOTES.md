@@ -736,3 +736,17 @@ marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game 
 ## Ranger cabin and lookout tower (2026-12-22)
 
 GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by stairs only, no ladder; a hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture; the bathhouse and the pavilion of the brief are not built yet.
+
+## Space set (2026-12-22)
+
+21 models that float past a game ship's windows (brief `docs/assets/briefs/space-set.md`, with real sizes and the factor a game
+would show each at): Hubble, Webb, Voyager, Sputnik, a space station, a rover, a satellite with a blinking lamp, three rocks and a
+cluster, three pieces of junk, a spent rocket stage, a lost glove, a waving astronaut, an astronaut in a red open sports car (a
+design of its own), a cow in a bubble, a comet and a rubber duck. No logos, flags or lettering. Origins are at the centre. Lamps are
+their own nodes, listed under `surfaces`. The bubble is only four strokes of light round the cow, so that the cow shows at any size.
+
+- **Looked at:** headless Cycles renders of all 21, one view each, with a 40 px silhouette. `audit.py` clipping and contact was run
+  per model and on each model as a whole: what is left are parts seated in each other by construction; the rock cluster and the
+  bubble's strokes hang free on purpose.
+- **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
+- The site goes to 1,690 models.

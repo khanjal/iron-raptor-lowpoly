@@ -160632,6 +160632,1127 @@
    ]
   },
   {
+   "id": "SP_Probe_Voyager_01",
+   "name": "Voyager probe",
+   "type": "space/craft/probe",
+   "tags": [
+    "boom",
+    "dish",
+    "golden",
+    "new",
+    "probe",
+    "record",
+    "space",
+    "voyager"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 660,
+   "size": [
+    18.197,
+    8.492,
+    2.85
+   ],
+   "glb": "models/SP_Probe_Voyager_01.glb",
+   "thumb": "thumbs/SP_Probe_Voyager_01.png",
+   "parts": {
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      0.45
+     ],
+     "limit": 20.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    },
+    "RecordDisc": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.24
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Record disc",
+     "short": "Record disc",
+     "group": "Other"
+    },
+    "Boom": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.7,
+      0.0,
+      0.1
+     ],
+     "limit": 10.0,
+     "rest": 0.0,
+     "label": "Boom",
+     "short": "Boom",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Probe_Voyager_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Dish",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Boom and whips",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Body and struts",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Instruments and feed",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Record and box",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rover_01",
+   "name": "Rover",
+   "type": "space/craft/rover",
+   "tags": [
+    "camera",
+    "collectible",
+    "mars",
+    "new",
+    "rover",
+    "space",
+    "wheels"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1136,
+   "size": [
+    3.1,
+    2.87,
+    4.11
+   ],
+   "glb": "models/SP_Rover_01.glb",
+   "thumb": "thumbs/SP_Rover_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.45,
+      1.55,
+      0.95
+     ],
+     "limit": 170.0,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.45,
+      0.55,
+      -0.6
+     ],
+     "limit": 170.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Rover_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Wheels and deck",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Body and head",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Legs and arm",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Hubs and fins",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Satellite_01",
+   "name": "Satellite",
+   "type": "space/craft/satellite",
+   "tags": [
+    "blinking",
+    "dish",
+    "lamp",
+    "new",
+    "panels",
+    "satellite",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 352,
+   "size": [
+    14.1,
+    3.851,
+    3.274
+   ],
+   "glb": "models/SP_Satellite_01.glb",
+   "thumb": "thumbs/SP_Satellite_01.png",
+   "parts": {
+    "Panel_L": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Left panel",
+     "short": "Left panel",
+     "group": "Other"
+    },
+    "Panel_R": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Right panel",
+     "short": "Right panel",
+     "group": "Other"
+    },
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -0.4,
+      1.0
+     ],
+     "limit": 45.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Satellite_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Solar panels",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Body",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Panel lines and arms",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Dish",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Satellite_Sputnik_01",
+   "name": "Sputnik",
+   "type": "space/craft/satellite",
+   "tags": [
+    "aerials",
+    "ball",
+    "new",
+    "retro",
+    "satellite",
+    "space",
+    "sputnik"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 608,
+   "size": [
+    2.414,
+    2.414,
+    2.635
+   ],
+   "glb": "models/SP_Satellite_Sputnik_01.glb",
+   "thumb": "thumbs/SP_Satellite_Sputnik_01.png",
+   "parts": {
+    "Aerial_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Aerial 1",
+     "short": "Aerial 1",
+     "group": "Other"
+    },
+    "Aerial_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.15,
+      0.15,
+      0.15
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Aerial 2",
+     "short": "Aerial 2",
+     "group": "Other"
+    },
+    "Aerial_3": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.15,
+      -0.15,
+      0.15
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Aerial 3",
+     "short": "Aerial 3",
+     "group": "Other"
+    },
+    "Aerial_4": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.15,
+      -0.15,
+      0.15
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Aerial 4",
+     "short": "Aerial 4",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Satellite_Sputnik_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Antennae and seam",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Ball",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "SP_Station_01",
+   "name": "Space station",
+   "type": "space/craft/station",
+   "tags": [
+    "arrays",
+    "modules",
+    "new",
+    "orbit",
+    "solar",
+    "space",
+    "station"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2516,
+   "size": [
+    108.4,
+    8.55,
+    76.6
+   ],
+   "glb": "models/SP_Station_01.glb",
+   "thumb": "thumbs/SP_Station_01.png",
+   "parts": {
+    "Array_1A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -48.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 1a",
+     "short": "Array 1a",
+     "group": "Other"
+    },
+    "Array_1B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -48.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 1b",
+     "short": "Array 1b",
+     "group": "Other"
+    },
+    "Array_2A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -33.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 2a",
+     "short": "Array 2a",
+     "group": "Other"
+    },
+    "Array_2B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -33.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 2b",
+     "short": "Array 2b",
+     "group": "Other"
+    },
+    "Array_3A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      33.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 3a",
+     "short": "Array 3a",
+     "group": "Other"
+    },
+    "Array_3B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      33.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 3b",
+     "short": "Array 3b",
+     "group": "Other"
+    },
+    "Array_4A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      48.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 4a",
+     "short": "Array 4a",
+     "group": "Other"
+    },
+    "Array_4B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      48.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 4b",
+     "short": "Array 4b",
+     "group": "Other"
+    },
+    "Radiator_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -14.0,
+      0.0,
+      -1.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Radiator 1",
+     "short": "Radiator 1",
+     "group": "Other"
+    },
+    "Radiator_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      14.0,
+      0.0,
+      -1.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Radiator 2",
+     "short": "Radiator 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Station_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Solar cells",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Modules and radiators",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Truss and nodes",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Masts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cell lines",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SP_Telescope_Hubble_01",
+   "name": "Hubble space telescope",
+   "type": "space/craft/telescope",
+   "tags": [
+    "hubble",
+    "new",
+    "orbit",
+    "panels",
+    "silver",
+    "space",
+    "telescope"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 796,
+   "size": [
+    20.7,
+    8.789,
+    12.142
+   ],
+   "glb": "models/SP_Telescope_Hubble_01.glb",
+   "thumb": "thumbs/SP_Telescope_Hubble_01.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.6,
+      5.75
+     ],
+     "limit": -105.0,
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
+    },
+    "Panel_L": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.5,
+      0.0,
+      0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Left panel",
+     "short": "Left panel",
+     "group": "Other"
+    },
+    "Panel_R": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.5,
+      0.0,
+      0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Right panel",
+     "short": "Right panel",
+     "group": "Other"
+    },
+    "Dish_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.52,
+      -0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Dish 1",
+     "short": "Dish 1",
+     "group": "Other"
+    },
+    "Dish_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -1.52,
+      -0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Dish 2",
+     "short": "Dish 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Telescope_Hubble_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Tube and door",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Body bands",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Solar panels",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Arms and collar",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Aperture",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Telescope_Webb_01",
+   "name": "James Webb space telescope",
+   "type": "space/craft/telescope",
+   "tags": [
+    "gold",
+    "mirror",
+    "new",
+    "space",
+    "sunshield",
+    "telescope",
+    "webb"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1100,
+   "size": [
+    14.2,
+    11.53,
+    21.2
+   ],
+   "glb": "models/SP_Telescope_Webb_01.glb",
+   "thumb": "thumbs/SP_Telescope_Webb_01.png",
+   "parts": {
+    "Sunshield": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 10.0,
+     "rest": 0.0,
+     "label": "Sunshield",
+     "short": "Sunshield",
+     "group": "Other"
+    },
+    "SecondMirror": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      4.6,
+      6.4
+     ],
+     "limit": 30.0,
+     "rest": 0.0,
+     "label": "Second mirror",
+     "short": "Second mirror",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Telescope_Webb_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Middle shade layers",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Alternate shade layers",
+     "swatch": 141,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Top shade layer",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Mirror and base",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Mirror backs",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Bolt_01",
+   "name": "Lost bolt",
+   "type": "space/junk/bolt",
+   "tags": [
+    "bolt",
+    "debris",
+    "junk",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 328,
+   "size": [
+    0.06,
+    0.149,
+    0.052
+   ],
+   "glb": "models/SP_Junk_Bolt_01.glb",
+   "thumb": "thumbs/SP_Junk_Bolt_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Head and shank",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Thread",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Head cap",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Glove_01",
+   "name": "Lost glove",
+   "type": "space/junk/glove",
+   "tags": [
+    "astronaut",
+    "glove",
+    "junk",
+    "lost",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 766,
+   "size": [
+    0.195,
+    0.365,
+    0.136
+   ],
+   "glb": "models/SP_Glove_01.glb",
+   "thumb": "thumbs/SP_Glove_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Glove",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Cuff rings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cuff stripe",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Fingertips",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Panel_01",
+   "name": "Broken panel",
+   "type": "space/junk/panel",
+   "tags": [
+    "bent",
+    "debris",
+    "junk",
+    "new",
+    "panel",
+    "solar",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 120,
+   "size": [
+    2.469,
+    1.602,
+    1.25
+   ],
+   "glb": "models/SP_Junk_Panel_01.glb",
+   "thumb": "thumbs/SP_Junk_Panel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Solar cells",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Frame and wire",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Hinge rod",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "SP_RocketStage_01",
+   "name": "Spent rocket stage",
+   "type": "space/junk/rocket-stage",
+   "tags": [
+    "booster",
+    "engine",
+    "junk",
+    "new",
+    "rocket",
+    "space",
+    "stage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 824,
+   "size": [
+    3.12,
+    12.0,
+    3.042
+   ],
+   "glb": "models/SP_RocketStage_01.glb",
+   "thumb": "thumbs/SP_RocketStage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Nozzle and scorching",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Tank skin",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Inner wall and mount",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Rings and spheres",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Aft rim and throat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Tank_01",
+   "name": "Drifting tank",
+   "type": "space/junk/tank",
+   "tags": [
+    "debris",
+    "fuel",
+    "junk",
+    "new",
+    "space",
+    "tank"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 396,
+   "size": [
+    1.027,
+    1.962,
+    0.916
+   ],
+   "glb": "models/SP_Junk_Tank_01.glb",
+   "thumb": "thumbs/SP_Junk_Tank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank shell",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Straps",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Valve and pipe",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
    "id": "SP_Moon_01",
    "name": "Moon",
    "type": "space/moon/moon",
@@ -160684,6 +161805,237 @@
      "part": "Tycho and its rays",
      "swatch": 59,
      "hex": "#EDEDE8"
+    }
+   ]
+  },
+  {
+   "id": "SP_Astronaut_01",
+   "name": "Waving astronaut",
+   "type": "space/oddity/astronaut",
+   "tags": [
+    "astronaut",
+    "floating",
+    "new",
+    "space",
+    "spacesuit",
+    "waving"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1104,
+   "size": [
+    1.512,
+    2.077,
+    0.842
+   ],
+   "glb": "models/SP_Astronaut_01.glb",
+   "thumb": "thumbs/SP_Astronaut_01.png",
+   "parts": {
+    "Arm_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.62,
+      0.36,
+      0.02
+     ],
+     "limit": 45.0,
+     "rest": 0.0,
+     "label": "Right arm",
+     "short": "Right arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Astronaut_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Suit",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Backpack and cuffs",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Rings and fittings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Boots",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "SP_CarAstronaut_01",
+   "name": "Astronaut in a sports car",
+   "type": "space/oddity/car",
+   "tags": [
+    "astronaut",
+    "car",
+    "headlights",
+    "new",
+    "open",
+    "red",
+    "space",
+    "sports"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1148,
+   "size": [
+    2.07,
+    1.731,
+    4.12
+   ],
+   "glb": "models/SP_CarAstronaut_01.glb",
+   "thumb": "thumbs/SP_CarAstronaut_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_CarAstronaut_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Floor and dash",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Tires",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Trim and hubs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "SP_CowBubble_01",
+   "name": "Cow in a bubble",
+   "type": "space/oddity/cow",
+   "tags": [
+    "abduction",
+    "bubble",
+    "cow",
+    "floating",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 958,
+   "size": [
+    2.922,
+    3.24,
+    2.814
+   ],
+   "glb": "models/SP_CowBubble_01.glb",
+   "thumb": "thumbs/SP_CowBubble_01.png",
+   "parts": {
+    "Cow": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Cow",
+     "short": "Cow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_CowBubble_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Patches",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Muzzle and udder",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ]
+  },
+  {
+   "id": "SP_Duck_01",
+   "name": "Rubber duck",
+   "type": "space/oddity/duck",
+   "tags": [
+    "duck",
+    "floating",
+    "new",
+    "rubber",
+    "space",
+    "toy",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 932,
+   "size": [
+    0.073,
+    0.078,
+    0.112
+   ],
+   "glb": "models/SP_Duck_01.glb",
+   "thumb": "thumbs/SP_Duck_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body and head",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Upper bill",
+     "swatch": 100,
+     "hex": "#E8922A"
     }
    ]
   },
@@ -161147,6 +162499,191 @@
      "part": "Ice",
      "swatch": 37,
      "hex": "#7C8088"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_01",
+   "name": "Small space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "drifting",
+    "new",
+    "rock",
+    "small",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 80,
+   "size": [
+    1.746,
+    1.276,
+    1.407
+   ],
+   "glb": "models/SP_Rock_01.glb",
+   "thumb": "thumbs/SP_Rock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Surface",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_02",
+   "name": "Long space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "craters",
+    "drifting",
+    "new",
+    "rock",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 320,
+   "size": [
+    6.21,
+    2.826,
+    3.852
+   ],
+   "glb": "models/SP_Rock_02.glb",
+   "thumb": "thumbs/SP_Rock_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Surface",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Craters",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_03",
+   "name": "Large space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "craters",
+    "drifting",
+    "large",
+    "new",
+    "rock",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 320,
+   "size": [
+    9.525,
+    9.847,
+    8.358
+   ],
+   "glb": "models/SP_Rock_03.glb",
+   "thumb": "thumbs/SP_Rock_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Crater faces",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Surface",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ]
+  },
+  {
+   "id": "SP_RockCluster_01",
+   "name": "Rock cluster",
+   "type": "space/rock/cluster",
+   "tags": [
+    "asteroid",
+    "cluster",
+    "drifting",
+    "new",
+    "rocks",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 560,
+   "size": [
+    6.637,
+    5.808,
+    2.712
+   ],
+   "glb": "models/SP_RockCluster_01.glb",
+   "thumb": "thumbs/SP_RockCluster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Small warm rocks",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Large rock",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Small cold rocks",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ]
+  },
+  {
+   "id": "SP_Comet_01",
+   "name": "Comet",
+   "type": "space/rock/comet",
+   "tags": [
+    "comet",
+    "ice",
+    "new",
+    "space",
+    "tail"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 520,
+   "size": [
+    19.145,
+    7.036,
+    4.2
+   ],
+   "glb": "models/SP_Comet_01.glb",
+   "thumb": "thumbs/SP_Comet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Icy head",
+     "swatch": 110,
+     "hex": "#B5D3CE"
     }
    ]
   },

@@ -179,6 +179,13 @@ def adrift_cow(triangles):
     mod.ratio = min(1.0, triangles / sum(len(f.vertices) - 2 for f in posed.polygons))
     bpy.context.view_layer.objects.active = out
     bpy.ops.object.modifier_apply(modifier=mod.name)
+    bm = bmesh.new()                      # the reducing leaves slivers that the GLB export drops: take them out here
+    bm.from_mesh(out.data)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges)
+    bm.to_mesh(out.data)
+    bm.free()
+    out.data.validate()
     corners = [v.co for v in out.data.vertices]
     mid = Vector(tuple((min(c[i] for c in corners) + max(c[i] for c in corners)) / 2 for i in range(3)))
     out.data.transform(Matrix.Translation(-mid))
@@ -213,4 +220,6 @@ def cow_bubble(name):
         c.objects.unlink(cow)
     coll.objects.link(cow)
     cow.parent = obj
+    turn = {"kind": "spin", "axis": "z", "pivot": [0.0, 0.0, 0.0], "limit": 360.0, "rest": 0.0}     # the game may tumble the cow
+    props_lib.INTERACTIONS[name] = {"parts": {"Cow": turn}, "slots": {}}
     return obj, coll
