@@ -6,8 +6,9 @@ A pilot station fits a seated person of GP_Farmer_01's size in the Sit clip (hea
 `Seat_<name>` is the middle of the cushion's top: a sitter's origin is SEAT_HEIGHT below it and SEAT_BACK behind it, facing the station's way.
 """
 
-from ship_kit import (ACID, AMBER, BLUE, CYAN, DARK, GREY, METAL, RUST, WOOD, YELLOW, At, chain, polar, put, ring, turned_solid, circle, dome)
+from ship_kit import (barrel_z, ACID, AMBER, BLUE, CYAN, DARK, GREY, METAL, RUST, WOOD, YELLOW, At, chain, polar, put, ring, turned_solid, circle, dome)
 
+SEATS = "leather_brown"                                   # every chair and bench, so seats are one paint part
 SEAT_HEIGHT = 0.48
 SEAT_BACK = 0.04
 
@@ -16,8 +17,8 @@ def seat(p, where, colour, frame=METAL, yaw=180.0):
     """A pilot's chair: pedestal, cushion, leaning-height back."""
     a = At(p, *where, yaw=yaw)
     a.box(frame, (0, 0.07, 0.23), (0.22, 0.22, 0.46))
-    a.box(colour, (0, 0.04, SEAT_HEIGHT - 0.03), (0.52, 0.42, 0.06))
-    a.box(colour, (0, 0.28, 0.87), (0.5, 0.1, 0.8))
+    a.box(SEATS, (0, 0.04, SEAT_HEIGHT - 0.03), (0.52, 0.42, 0.06))
+    a.box(SEATS, (0, 0.28, 0.87), (0.5, 0.1, 0.8))
     a.box(frame, (0, 0.29, 1.31), (0.3, 0.1, 0.08))
 
 
@@ -86,10 +87,25 @@ def cabinet(p, where, width, depth, height, colour, inner=DARK, yaw=0.0, door_ro
         inner_h = inner_h / 2 - 0.03
     for z in levels:
         cargo_at(a, (0, -t / 2, z), (inner_w, inner_d, inner_h))
-    hinge = a.v((-half, -deep - 0.02, height / 2))
+    hinge = a.v((-half, -deep - 0.02, height / 2))        # on the door's own edge: it is notched for the body's barrels
+    notches = [(z + s * 0.0758 - 0.025, z + s * 0.0758 + 0.025) for z in (height * 0.22, height * 0.78) for s in (-1, 1)]
+
+    def barrel(z0, z1):
+        x, y, _ = a.v((-half, -deep - 0.02, 0.0))
+        put(p, barrel_z(x, y, where[2] + z0, where[2] + z1, 0.0195), METAL)
+
+    for low, high in notches:
+        barrel(low, high)
+        a.box(METAL, (-half - 0.002, -deep + 0.0135, (low + high) / 2), (0.034, 0.033, high - low - 0.002))
+    strip = 0.0205
     with p.part(door_role, pivot=tuple(hinge), kind="hinge", axis="z", limit=-open_degrees, rest=0.0):
-        a.box(colour, (0, -deep - 0.02, height / 2), (width, 0.028, height - 0.01))
+        a.box(colour, (strip / 2, -deep - 0.02, height / 2), (width - strip, 0.032, height - 0.01))
+        cuts = [0.005, *[v for low, high in notches for v in (low - 0.0008, high + 0.0008)], height - 0.005]
+        for low, high in zip(cuts[::2], cuts[1::2]):
+            a.box(colour, (-half + strip / 2, -deep - 0.02, (low + high) / 2), (strip, 0.032, high - low))
         a.box(METAL, (half - 0.09, -deep - 0.052, height / 2), (0.05, 0.034, 0.22))
+        for z in (height * 0.22, height * 0.78):
+            barrel(z - 0.05, z + 0.05)
 
 
 def cargo_at(a, local, size):
@@ -203,16 +219,16 @@ def arc_bench(p, centre, radius, start, stop, colour, base=DARK, seats=4):
         a = At(p, centre[0] + x, centre[1] + y, centre[2], yaw=deg - 90)
         width = radius * step * 0.0165
         a.box(base, (0, 0, 0.2), (width - 0.14, 0.34, 0.4))
-        a.box(colour, (0, 0.0, 0.44), (width, 0.54, 0.08))
-        a.box(colour, (0, 0.3, 0.74), (width - 0.06, 0.1, 0.55))
+        a.box(SEATS, (0, 0.0, 0.44), (width, 0.54, 0.08))
+        a.box(SEATS, (0, 0.3, 0.74), (width - 0.06, 0.1, 0.55))
         seat_at(a, size=(width, 0.48, 0.0))
 
 
 def fold_seat(p, where, colour, yaw=0.0):
     """A fold-down seat hinged to the wall behind it, on a prop, with a back pad."""
     a = At(p, *where, yaw=yaw)
-    a.box(colour, (0, -0.02, 0.45), (0.56, 0.4, 0.07))
-    a.box(colour, (0, 0.18, 0.95), (0.5, 0.06, 0.6))
+    a.box(SEATS, (0, -0.02, 0.45), (0.56, 0.4, 0.07))
+    a.box(SEATS, (0, 0.18, 0.95), (0.5, 0.06, 0.6))
     a.rod(METAL, (0, -0.14, 0.43), (0, 0.19, 0.12), 0.05)
     a.box(METAL, (0, 0.205, 0.45), (0.56, 0.05, 0.1))
     seat_at(a, local_y=-0.04, height=0.485, size=(0.56, 0.4, 0.0))

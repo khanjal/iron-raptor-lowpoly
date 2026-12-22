@@ -17,7 +17,6 @@ tool on a hook on the back plate, a jar's specimen on a plinth inside it).
 """
 
 import importlib
-import math
 import sys
 from math import cos, radians, sin
 from pathlib import Path
@@ -216,7 +215,7 @@ def navscreen(name="GV_ShipNavScreen_01"):
     for i in range(4):
         a, b = (xs[i], ys[i]), (xs[i + 1], ys[i + 1])
         put(p, solid([[(x, y + d, z) for x, y, z in ((*a, 0.9), (*b, 0.9), (*b, 2.1), (*a, 2.1))] for d in (0.0, 0.1)]), DARK)
-        p.poly("screen", [(x, y - 0.012, z) for x, y, z in ((*a, 1.0), (*b, 1.0), (*b, 2.0), (*a, 2.0))], facing=(0, -1, 0))
+        put(p, solid([[(x, y + d, z) for x, y, z in ((*a, 1.0), (*b, 1.0), (*b, 2.0), (*a, 2.0))] for d in (-0.012, 0.0)]), "screen")
     course = [(-0.7, -0.055, 1.2), (-0.3, 0.045, 1.55), (0.15, 0.08, 1.4), (0.65, 0.0, 1.78)]
     chain(p, CYAN, course, 0.025)
     for q, colour in zip(course, (ACID, CYAN, CYAN, AMBER)):
@@ -263,7 +262,7 @@ def drums(name="GV_ShipDrums_01"):
     for y in (-0.3, 0.3):
         p.box("wood_dark", (0, y, 0.04), (1.5, 0.14, 0.08))
     p.box("wood_dark", (0, 0.03, 0.1), (1.5, 0.84, 0.04))
-    for x, y, colour in ((-0.46, -0.12, "truck_blue"), (0.04, 0.16, "paint_yellow"), (0.5, -0.1, "wood_dark")):
+    for x, y, colour in ((-0.46, -0.12, "truck_blue"), (0.04, 0.16, "paint_yellow"), (0.5, -0.1, "barn_red")):
         p.cyl(colour, (x, y, 0.5), 0.25, 0.76, n=10)
         for z in (0.3, 0.7):
             p.cyl(DARK, (x, y, z), 0.262, 0.05, n=10)

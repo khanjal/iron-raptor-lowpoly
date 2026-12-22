@@ -49,6 +49,7 @@ def bell(p, centre, radius, length, axis="y", n=8, skin=METAL, glow=AMBER):
     outer_back, outer_mouth = loop(centre, radius * 0.6, 0.0, axis, n), loop(centre, radius, length, axis, n)
     inner_mouth, inner_back = loop(centre, radius * 0.84, length, axis, n), loop(centre, radius * 0.42, length * 0.2, axis, n)
     band(p, skin, outer_back, outer_mouth)
+    p.poly(skin, outer_back, facing=tuple(-AXES[axis][2]))             # the throat end is shut from behind
     for i in range(n):
         j = (i + 1) % n
         p.poly(GREY, [outer_mouth[i], outer_mouth[j], inner_mouth[j], inner_mouth[i]], facing=tuple(AXES[axis][2]))

@@ -50,12 +50,14 @@ def plate(points, z0, z1):
 
 
 def lid(p, role, hinge, size, colour):
-    """A hatch over a bay, hinged at its back edge, shut in the model (it lifts)."""
+    """A hatch over a bay, hinged at its back edge, shut in the model (it lifts). hinge is on the barrel's axis."""
     x, y, z = hinge
     w, d = size
+    ship_kit.hinge_lugs(p, METAL, w / 2, y, z, ship_kit.LID_PIN, leaf=0.05)
     with p.part(role, pivot=hinge, kind="hinge", axis="x", limit=-80.0, rest=0.0):
-        p.box(colour, (x, y - d / 2, z + 0.03), (w, d, 0.05))
-        p.box(METAL, (x, y - d + 0.06, z + 0.07), (0.3, 0.05, 0.03))
+        p.box(colour, (x, y - d / 2, z), (w, d, 0.05))
+        p.box(METAL, (x, y - d + 0.06, z + 0.04), (0.3, 0.05, 0.03))
+        ship_kit.put(p, ship_kit.barrel_x(x - w / 2, x + w / 2, y, z, ship_kit.LID_PIN), METAL)
 
 
 # ===== small craft: a cockpit ======================================================================================================
@@ -83,9 +85,9 @@ def triangle():
     outline = mirrored([(0.3, -5.5), (5.22, 3.6), (4.3, 4.61), (1.6, 3.0)])
     hull = solid([[(x * 0.8, y * 0.8, 0.9) for x, y in outline], [(x, y, 1.3) for x, y in outline], [(x * 0.45, y * 0.45, 1.75) for x, y in outline]])
     boot = box_bm(-0.45, 0.45, 0.9, 1.6, 1.0, 3.0)
-    cockpit_hull(p, hull, 0.0, 0.3, 0.92, SHADOW, extra=(boot,), open_degrees=48.0)
-    fit_.station(p, (0.0, 0.3, 0.92), DARK, yaw=0.0)
-    lid(p, "CargoLid", (0.0, 1.6, 1.76), (0.98, 0.72), SHADOW)
+    cockpit_hull(p, hull, 0.0, 0.3, 0.9, SHADOW, extra=(boot,), open_degrees=48.0)
+    fit_.station(p, (0.0, 0.3, 0.9), DARK, yaw=0.0)
+    lid(p, "CargoLid", (0.0, 1.6, 1.781), (0.98, 0.68), SHADOW)
     fit_.hold(p, (0.0, 1.25, 1.0), (0.9, 0.7, 0.7))
     for x, y in ((0.0, -3.9), (-3.5, 2.95), (3.5, 2.95)):
         eng.antigrav(p, (x, y, 0.82), 0.5, 6, coil_size=0.16, emitters=False)
@@ -200,7 +202,7 @@ def drop_cabin(p):
     fit_.cabinet(p, (0.86, -0.1, 0.6), 0.6, 0.45, 1.5, DARK, yaw=-90.0)
     p.box(CYAN, (0, 1.6, 2.59), (0.3, 2.6, 0.03))
     fit_.hold(p, (0.0, 1.0, 0.6), (0.36, 1.2, 1.9))
-    fit_.hold(p, (0.0, 3.0, 0.6), (1.4, 0.6, 1.9))
+    fit_.hold(p, (0.0, 3.16, 0.6), (1.4, 0.34, 1.9))
 
 
 @piece("ships", "Scout")
@@ -250,7 +252,7 @@ def cigar():
         hulls.append((solid([oval(y - 0.4, w - 0.15), oval(y - 0.2, w), oval(y + 0.2, w), oval(y + 0.4, w - 0.15)]), METAL))
     ship_kit.hull_with_door(p, entry, hulls, box_room(1.7, -4.3, 4.5, 2.1, 4.3), (GREY, METAL, GREY, METAL), 2.6, 2.6)
     for y, w in collars:
-        for x, _, z in oval(y, w + 0.03, n=10):
+        for x, _, z in oval(y, w)[::2]:
             p.box(CYAN, (x, y, z), (0.2, 0.3, 0.2))
     for sx in (1, -1):
         p.box(AMBER, (sx * 0.55, -7.9, 3.9), (0.3, 0.5, 0.14))

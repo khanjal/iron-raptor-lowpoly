@@ -4,6 +4,8 @@
 
 from math import cos, radians, sin
 
+import bmesh
+
 import props_lib
 import ship_engines as eng
 from ship_kit import (ACID, AMBER, BLACK, CYAN, DARK, GREY, METAL, VIOLET, YELLOW, chain, circle, dome, fit, piece, polar, put, ring,
@@ -310,7 +312,9 @@ def translator():
 def jagged(p, points, lift, thick, colour):
     """A torn plate over plan points, each lifted by its own height."""
     low = [(x, y, z) for (x, y), z in zip(points, lift)]
-    put(p, solid([low, [(x, y, z + thick) for x, y, z in low]]), colour)
+    bm = solid([low, [(x, y, z + thick) for x, y, z in low]])
+    bmesh.ops.triangulate(bm, faces=bm.faces)          # a twisted face has no one front; its triangles do
+    put(p, bm, colour)
 
 
 @piece("debris", "HullShard_A")

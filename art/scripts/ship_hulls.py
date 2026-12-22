@@ -33,8 +33,8 @@ import ship_engines as eng
 import ship_fittings as fit_
 for _m in (common, props_lib, ship_kit, eng, fit_):
     importlib.reload(_m)
-from ship_kit import (CLEAR, circle, dome, in_box, AMBER, BLACK, BLUE, CONCRETE, CYAN, DARK, DIRT, GALV, GAP, GOLD, GREEN, GREY, METAL, RED, RUST, VIOLET, WOOD, YELLOW, At, box_bm, door, leg,
-                      ngon, prism, put, ring_solid, round_solid, solid, turned_solid, well, yz_prism)
+from ship_kit import (SILL, hinge_sockets, CLEAR, circle, dome, AMBER, BLACK, BLUE, CONCRETE, CYAN, DARK, DIRT, GALV, GAP, GREEN, GREY, METAL, RED, RUST, VIOLET, YELLOW, At, box_bm, door, leg,
+                      ngon, prism, put, ring_solid, round_solid, solid, well, yz_prism)
 
 Prop = props_lib.Prop
 rod = props_lib.rod
@@ -48,9 +48,9 @@ PANEL_W = 2 * R_IN * math.tan(radians(15)) + 0.06
 def walk_cutters():
     """The room, the doorway (door-sized, as deep as the door) and the passage behind it."""
     room = prism(ngon(R_IN / cos(radians(15)), 12, 15), DECK - 0.05, CEIL + 0.05)
-    frame = box_bm(-DOOR_W / 2 - GAP, DOOR_W / 2 + GAP, -9.0, DOOR_Y + DOOR_T + 0.02, DOOR_Z - 0.01, DOOR_Z + DOOR_L + GAP)
+    frame = box_bm(-DOOR_W / 2 - GAP, DOOR_W / 2 + GAP, -9.0, DOOR_Y + DOOR_T + 0.02, DOOR_Z - SILL, DOOR_Z + DOOR_L + GAP)
     passage = box_bm(-1.425, 1.425, DOOR_Y + DOOR_T, -4.9, DECK - 0.004, 2.9)
-    return [room, frame, passage]
+    return [room, frame, passage, *hinge_sockets(DOOR_Y, DOOR_Z, DOOR_W)]
 
 
 def is_inside(c):
@@ -74,7 +74,7 @@ def shell(p, wall, band, glow, seat, cap, floor):
         p.box(wall, (R_IN * cos(a), R_IN * sin(a), (DECK + CEIL) / 2), (PANEL_W, 0.06, CEIL - DECK), rot=rot)
         p.box(band, ((R_IN - 0.05) * cos(a), (R_IN - 0.05) * sin(a), DECK + 1.1), (PANEL_W - 0.4, 0.04, 0.5), rot=rot)
     lathe(p, wall, [(CEIL, R_IN + 0.05), (CEIL + 0.15, R_IN + 0.05)], n=12, phase=15)
-    lathe(p, glow, [(CEIL - 0.15, R_IN), (CEIL, R_IN)], n=12, cap=False, phase=15)
+    put(p, ring_solid([(R_IN - 0.03, CEIL - 0.15), (R_IN, CEIL - 0.15), (R_IN, CEIL), (R_IN - 0.03, CEIL)], 12, phase=15), glow)
     p.cyl(glow, (0, 0, CEIL - 0.02), 0.5, 0.04, n=6)
     for sx in (1, -1):
         fit_.station(p, (sx * 1.0, 2.6, DECK), seat, glow=glow)
@@ -102,6 +102,7 @@ def walk_door(p, edge, panel, stripe, tread, bands):
 
 # ===== 2. egg ship ===============================================================================================================
 
+SHELL, TRIM, KEEL, LIT = "alien_gold", "alien_violet", "alien_dark", "glow_green"
 EGG = [(0.16, 5.0), (0.45, 6.05), (1.5, 6.35), (3.0, 6.45), (4.4, 6.2), (5.9, 5.55), (7.4, 4.65), (8.9, 3.5), (9.9, 2.4), (10.8, 1.3), (11.4, 0.35)]
 
 
@@ -110,6 +111,32 @@ def egg_r(z):
         if z0 <= z <= z1:
             return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
     return EGG[-1][1]
+
+
+def egg_halo(p):
+    # the halo: a diamond-section ring on three blades
+    put(p, ring_solid([(7.0, 0.0), (7.45, 0.42), (7.95, 0.0), (7.45, -0.42)], 28, cz=6.5),
+        lambda c, n: TRIM if n.z > 0 else KEEL)
+    put(p, ring_solid([(7.9, -0.07), (8.0, -0.07), (8.0, 0.07), (7.9, 0.07)], 28, cz=6.5), LIT)
+    for deg in (90, 210, 330):
+        a = radians(deg)
+        u, t = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0)) * 0.12
+        pts = [u * 4.7 + Vector((0, 0, 5.6)), u * 7.3 + Vector((0, 0, 6.35)), u * 7.3 + Vector((0, 0, 6.65)), u * 4.2 + Vector((0, 0, 7.6))]
+        put(p, solid([[q - t for q in pts], [q + t for q in pts]]), TRIM)
+
+
+def egg_claws(p, legs, travel, half, wells, cutters):
+    # four claws: each leg's well is in the flat underside of one
+    for i, (x, y) in enumerate(legs):
+        a = math.atan2(y, x)
+        u, t = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0))
+        section = [(5.7, travel), (8.2, travel), (8.3, 2.0), (7.9, 2.95), (6.6, 4.0), (5.4, 4.5)]
+        widths = [0.85, 0.8, 0.8, 0.75, 0.5, 0.4]
+        rings = [[u * r + t * s * w + Vector((0, 0, z)) for (r, z), w in zip(section, widths)] for s in (-1, 1)]
+        put(p, solid(rings), lambda c, n: KEEL if c.z < 2.0 else TRIM, cutters + [wells[i]])
+        leg(p, i + 1, x, y, half, travel, KEEL, TRIM, angle=a)
+
+    fit_.cabinet(p, (3.6, 1.6, DECK), 1.0, 0.55, 1.7, TRIM, yaw=-90)
 
 
 def egg():
@@ -123,53 +150,35 @@ def egg():
 
     def hull_colour(c, n):
         if is_inside(c):
-            return "alien_gold"
+            return SHELL
         if abs(c.z - DECK) < 0.02 and n.z > 0.9:
-            return "alien_dark"
+            return KEEL
         if c.z < 1.5:
-            return "alien_dark"
+            return KEEL
         if 4.4 < c.z < 5.9 and int((math.degrees(math.atan2(c.y, c.x)) + 369) // 18) % 2:
             return "glow_amber"                          # a band of lamps: it lies above the ceiling, so there is nothing to see into
         if c.z > 9.8:
-            return "alien_violet"
-        return "alien_gold"
+            return TRIM
+        return SHELL
     put(p, round_solid(EGG, 20, 9.0, front), hull_colour, cutters + [gate_solid()])
-    gatehouse(p, "alien_violet", "alien_gold", "alien_dark", cutters)
-    lathe(p, "alien_violet", [(0.09, 3.6), (0.19, 4.3)], n=20, cap=False, phase=9)
-    lathe(p, "glow_green", [(0.08, 2.6), (0.18, 2.9)], n=20, phase=9)
-    lathe(p, "alien_violet", [(9.7, egg_r(9.7) + 0.14), (10.05, egg_r(10.05) + 0.1)], n=20, phase=9)
-    rod(p, "alien_dark", (0, 0, 11.3), (0, 0, 13.2), 0.16)
-    p.cyl("glow_green", (0, 0, 13.25), 0.2, 0.26, n=6)
+    gatehouse(p, TRIM, SHELL, KEEL, cutters)
+    lathe(p, TRIM, [(0.09, 3.6), (0.19, 4.3)], n=20, cap=False, phase=9)
+    lathe(p, LIT, [(0.08, 2.6), (0.18, 2.9)], n=20, phase=9)
+    lathe(p, TRIM, [(9.7, egg_r(9.7) + 0.14), (10.05, egg_r(10.05) + 0.1)], n=20, phase=9)
+    rod(p, KEEL, (0, 0, 11.3), (0, 0, 13.2), 0.16)
+    p.cyl(LIT, (0, 0, 13.25), 0.2, 0.26, n=6)
 
-    # the halo: a diamond-section ring on three blades
-    put(p, ring_solid([(7.0, 0.0), (7.45, 0.42), (7.95, 0.0), (7.45, -0.42)], 28, cz=6.5),
-        lambda c, n: "alien_violet" if n.z > 0 else "alien_dark")
-    put(p, ring_solid([(7.9, -0.07), (8.0, -0.07), (8.0, 0.07), (7.9, 0.07)], 28, cz=6.5), "glow_green")
-    for deg in (90, 210, 330):
-        a = radians(deg)
-        u, t = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0)) * 0.12
-        pts = [u * 4.7 + Vector((0, 0, 5.6)), u * 7.3 + Vector((0, 0, 6.35)), u * 7.3 + Vector((0, 0, 6.65)), u * 4.2 + Vector((0, 0, 7.6))]
-        put(p, solid([[q - t for q in pts], [q + t for q in pts]]), "alien_violet")
+    egg_halo(p)
+    egg_claws(p, legs, travel, half, wells, cutters)
 
-    # four claws: each leg's well is in the flat underside of one
-    for i, (x, y) in enumerate(legs):
-        a = math.atan2(y, x)
-        u, t = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0))
-        section = [(5.7, travel), (8.2, travel), (8.3, 2.0), (7.9, 2.95), (6.6, 4.0), (5.4, 4.5)]
-        widths = [0.85, 0.8, 0.8, 0.75, 0.5, 0.4]
-        rings = [[u * r + t * s * w + Vector((0, 0, z)) for (r, z), w in zip(section, widths)] for s in (-1, 1)]
-        put(p, solid(rings), lambda c, n: "alien_dark" if c.z < 2.0 else "alien_violet", cutters + [wells[i]])
-        leg(p, i + 1, x, y, half, travel, "alien_dark", "alien_violet", angle=a)
-
-    fit_.cabinet(p, (3.6, 1.6, DECK), 1.0, 0.55, 1.7, "alien_violet", yaw=-90)
     for start, stop in ((165, 222), (-42, 15)):
         fit_.arc_bench(p, (0.0, 0.0, DECK), 3.2, start, stop, VIOLET, seats=3)
     for sx in (-1, 1):
         fit_.tube(p, (sx * 2.2, -2.8, DECK), specimen=GREEN, base=VIOLET)
-    eng.reactor(p, (-3.6, 1.8, DECK), 2.9, radius=0.5, glow="glow_green")
+    eng.reactor(p, (-3.6, 1.8, DECK), 2.9, radius=0.5, glow=LIT)
     eng.rail(p, [(-3.95, 0.85), (-2.75, 1.25), (-2.75, 2.45), (-3.5, 2.95)], DECK)
-    shell(p, "alien_gold", "alien_violet", "glow_green", "alien_violet", "alien_dark", "alien_dark")
-    walk_door(p, "alien_violet", "alien_gold", "glow_green", "alien_dark", bands=((1.3, 1.45), (2.7, 2.85)))
+    shell(p, SHELL, TRIM, LIT, TRIM, KEEL, KEEL)
+    walk_door(p, TRIM, SHELL, LIT, KEEL, bands=((1.3, 1.45), (2.7, 2.85)))
     return fit_.done(p)
 
 

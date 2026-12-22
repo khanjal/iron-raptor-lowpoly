@@ -117,6 +117,35 @@ def face(p, colour, pts, out):
 
 # ===== the door ==================================================================================================================
 
+KNUCKLE, SLIP, SILL = 0.03, 0.0008, 0.004               # hinge barrel radius, the play between barrels, the sill's gap under a door
+CANOPY_PIN, LID_PIN = 0.033, 0.03
+
+
+def barrel_x(x0, x1, y, z, radius=KNUCKLE):
+    """A hinge barrel along x."""
+    return yz_prism([(y + radius * cos(radians(30 * k)), z + radius * sin(radians(30 * k))) for k in range(12)], x0, x1)
+
+
+def barrel_z(x, y, z0, z1, radius):
+    """A hinge barrel standing upright."""
+    return prism([(x + radius * cos(radians(30 * k)), y + radius * sin(radians(30 * k))) for k in range(12)], z0, z1)
+
+
+def hinge_sockets(hinge_y, hinge_z, width):
+    """Cutters that let a ramp's own barrels turn in the sill."""
+    w = width / 2
+    return [barrel_x(*sorted((sx * (w - 0.245), sx * (w + GAP))), hinge_y, hinge_z, KNUCKLE + 0.003) for sx in (-1, 1)]
+
+
+def hinge_lugs(p, colour, half, y, z, radius, leaf=0.0):
+    """The body's side of a hinge along x: a lug just beyond each end of the moving barrel, with a leaf `leaf` m down into the hull."""
+    for sx in (-1, 1):
+        span = sorted((sx * (half + SLIP), sx * (half + 0.1)))
+        put(p, barrel_x(span[0], span[1], y, z, radius), colour)
+        if leaf:
+            put(p, box_bm(span[0] + 0.001, span[1] - 0.001, y - radius * 0.7, y + radius * 0.7, z - leaf, z), colour)
+
+
 def door(p, hinge_y, hinge_z, width, length, thick, front, colours, rest_open, bands=(), treads=7):
     """The part `ShipRamp`, built shut: a slab standing in its frame with its outer face flush at y = hinge_y, hinged on its outer bottom edge.
     front is -1 for a door in the front face, +1 for one in the rear. Returns the opening angle that puts its tip on the ground (z 0).
@@ -126,9 +155,12 @@ def door(p, hinge_y, hinge_z, width, length, thick, front, colours, rest_open, b
     limit = angle if front < 0 else -angle
     y_out, y_in = hinge_y, hinge_y - front * thick
     w = width / 2
+    hinge_lugs(p, edge, w, hinge_y, hinge_z, KNUCKLE)
     with p.part(RAMP, pivot=(0, hinge_y, hinge_z), kind=HINGE, axis="x", limit=round(limit, 3), rest=round(limit, 3) if rest_open else 0.0):
         def quad(colour, y, x0, x1, u0, u1, out):
             face(p, colour, [(x0, y, hinge_z + u0), (x1, y, hinge_z + u0), (x1, y, hinge_z + u1), (x0, y, hinge_z + u1)], (0, out, 0))
+        for sx in (-1, 1):
+            put(p, barrel_x(*sorted((sx * (w - 0.24), sx * w)), hinge_y, hinge_z), edge)
         rim = 0.14
         cuts = sorted({0.0, rim, length - rim, length, *[u for b in bands for u in b]})
         for u0, u1 in zip(cuts, cuts[1:]):
@@ -196,10 +228,10 @@ class Entry:
         """The door's own recess and the passage from behind it, `reach` m into the hull."""
         inner = self.y - self.front * (THICK + 0.02)
         ys = sorted((self.y + self.front * 3.0, inner))
-        frame = box_bm(-self.width / 2 - GAP, self.width / 2 + GAP, ys[0], ys[1], self.hinge - 0.01, self.hinge + self.length + GAP)
+        frame = box_bm(-self.width / 2 - GAP, self.width / 2 + GAP, ys[0], ys[1], self.hinge - SILL, self.hinge + self.length + GAP)
         deep = sorted((self.y - self.front * THICK, self.y - self.front * reach))
         passage = box_bm(-self.width / 2 - 0.02, self.width / 2 + 0.02, deep[0], deep[1], self.floor, self.hinge + self.length - 0.02)
-        return [frame, passage]
+        return [frame, passage, *hinge_sockets(self.y, self.hinge, self.width)]
 
     def door(self, p, colours, rest_open=False, bands=(), treads=5):
         return door(p, self.y, self.hinge, self.width, self.length, THICK, self.front, colours, rest_open, bands=bands, treads=treads)
@@ -320,6 +352,7 @@ def canopy(p, x, y, floor, frame=METAL, open_degrees=65.0):
             rings.append([(x + u * w, y + dy, base + v * h) for u, v in ((-1, 0), (1, 0), (0.93, 0.62), (0.5, 1), (-0.5, 1), (-0.93, 0.62))])
         return rings
     pivot = (x, y + 0.56, base)
+    edge = stations[-2][1] + 0.027                       # half the back edge, rails included
     with p.part("Canopy", pivot=pivot, kind=HINGE, axis="x", limit=-open_degrees, rest=0.0):
         outer = shell_at(0.0)
         for a, b in zip(outer, outer[1:]):
@@ -330,6 +363,11 @@ def canopy(p, x, y, floor, frame=METAL, open_degrees=65.0):
         for i in (0, 1):                                 # the sill rails, and a hoop behind the pilot's head
             chain(p, frame, [r[i] for r in outer], 0.05)
         chain(p, frame, [outer[3][i] for i in (0, 5, 4, 3, 2, 1)], 0.05)
+        put(p, barrel_x(x - edge, x + edge, pivot[1], base, CANOPY_PIN), frame)
+    for sx in (-1, 1):
+        lug = sorted((x + sx * (edge + SLIP), x + sx * (edge + 0.09)))
+        put(p, barrel_x(lug[0], lug[1], pivot[1], base, CANOPY_PIN), METAL)
+        put(p, box_bm(lug[0] + 0.001, lug[1] - 0.001, pivot[1] - 0.02, pivot[1] + 0.02, base - 0.07, base), METAL)
 
 
 def dome(p, rings, colour=CLEAR):

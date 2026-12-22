@@ -87,7 +87,7 @@ def abduction_ufo():
         fit_.tube(p, (x, y, FLOOR), height=1.7, radius=0.3)
     eng.reactor(p, (1.55, 1.15, FLOOR), 2.0, radius=0.3)
     eng.rail(p, [(0.98, 1.55), (1.0, 0.65), (2.05, 0.62)], FLOOR)
-    fit_.cabinet(p, (-1.45, -1.25, FLOOR), 0.8, 0.45, 1.3, METAL, yaw=135)
+    fit_.cabinet(p, (-1.55, -1.02, FLOOR), 0.8, 0.45, 1.3, METAL, yaw=90)
     fit_.hold(p, (0.0, -1.3, FLOOR), (1.0, 0.8, 1.9))
     entry.door(p, (METAL, GREY, CYAN, DARK), bands=((0.95, 1.1),), treads=5)
     return fit_.done(p)

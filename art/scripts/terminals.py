@@ -46,7 +46,7 @@ import props_lib
 import ship_kit
 for _m in (common, props_lib, ship_kit):
     importlib.reload(_m)
-from ship_kit import chain, put, ring_solid, round_solid, solid, yz_prism
+from ship_kit import chain, put, ring_solid, solid, yz_prism
 Prop = props_lib.Prop
 rod = props_lib.rod
 
@@ -96,6 +96,7 @@ def lamp_objects(prop_name, body, coll, plane, v, h, us, size=0.06):
 
 
 HOUSING_DARK, TRIM, DARK_TRIM = "alien_dark", "metal_dark", "black"
+GREEN_GLOW, AMBER_GLOW = "glow_green", "glow_amber"
 
 
 def disc_ring(p, colour, centre, r_out, width, height=0.02, n=6):
@@ -114,7 +115,7 @@ def ship_console(name="GV_ShipConsole_01"):
                       [(sx * x, y, z) for x, y, z in ((1.72, -0.24, 0.93), (2.219, -0.05, 0.93), (2.219, 0.44, 0.93), (1.72, 0.44, 0.93))]]), TRIM)
         put(p, yz_prism([(-0.517, 0.79), (-0.24, 0.93), (-0.24, 0.79), (-0.5, 0.75)], min(sx * 0.42, sx * 1.72), max(sx * 0.42, sx * 1.72)), TRIM)
         for k in range(9):
-            colour = ("glow_cyan", "alien_violet", "glow_amber")[k % 3]
+            colour = ("glow_cyan", "alien_violet", AMBER_GLOW)[k % 3]
             front.box(p, colour, sx * (0.55 + 0.13 * k), 0.09, 0.01, (0.075, 0.075, 0.025))
             front.box(p, DARK_TRIM, sx * (0.55 + 0.13 * k), 0.215, 0.008, (0.07, 0.07, 0.02))
         for x in (0.55, 1.65):
@@ -123,7 +124,7 @@ def ship_console(name="GV_ShipConsole_01"):
         p.box("glow_cyan", (sx * 1.1, -0.245, 0.815), (1.1, 0.015, 0.025))
         chain(p, "black", [(sx * 0.62, 0.3, 0.86), (sx * 0.85, 0.43, 0.45), (sx * 1.05, 0.43, 0.03)], 0.05)
         p.box(HOUSING_DARK, (sx * 2.09, 0.33, 1.13), (0.12, 0.2, 0.42), taper=0.6)
-        p.box("glow_amber", (sx * 2.09, 0.26, 1.35), (0.06, 0.05, 0.03))
+        p.box(AMBER_GLOW, (sx * 2.09, 0.26, 1.35), (0.06, 0.05, 0.03))
     p.cyl(HOUSING_DARK, (0, -0.02, 0.45), 0.24, 0.8, n=6)
     p.cyl(TRIM, (0, -0.02, 0.03), 0.34, 0.07, n=6)
     p.cyl("glow_cyan", (0, -0.02, 0.62), 0.25, 0.05, n=6)
@@ -156,7 +157,7 @@ def _terminal_body(p, housing, glow):
 def bank_terminal(name="GV_ShipTerminalBank_01"):
     """Green: an intake slot with chevrons, a bar ledger on the screen, a stack of coins turning over the face."""
     p = Prop(name)
-    screen, face = _terminal_body(p, "plant_green", "glow_green")
+    screen, face = _terminal_body(p, "plant_green", GREEN_GLOW)
     for k, h in enumerate((0.1, 0.16, 0.13, 0.22, 0.2, 0.3)):
         screen.box(p, DARK_TRIM, -0.36 + 0.09 * k, 0.09 + h / 2, 0.018, (0.055, h, 0.008))
     for k in range(3):
@@ -165,14 +166,14 @@ def bank_terminal(name="GV_ShipTerminalBank_01"):
     face.box(p, DARK_TRIM, -0.3, 0.2, 0.04, (0.32, 0.035, 0.012))
     for k in range(3):
         for sx in (-1, 1):
-            face.box(p, "glow_green", -0.3 + sx * 0.03, 0.04 + 0.04 * k, 0.012, (0.07, 0.015, 0.012), spin=sx * -30)
+            face.box(p, GREEN_GLOW, -0.3 + sx * 0.03, 0.04 + 0.04 * k, 0.012, (0.07, 0.015, 0.012), spin=sx * -30)
     for row in range(3):
         for col in range(4):
-            face.box(p, ("glow_green", "metal_galv", "alien_green")[(row + col) % 3], 0.12 + 0.09 * col, 0.09 + 0.09 * row, 0.022, (0.055, 0.055, 0.03))
+            face.box(p, (GREEN_GLOW, "metal_galv", "alien_green")[(row + col) % 3], 0.12 + 0.09 * col, 0.09 + 0.09 * row, 0.022, (0.055, 0.055, 0.03))
     rod(p, TRIM, (0.43, 0.02, 0.36), (0.43, 0.02, 0.62), 0.018)
     for k, r in enumerate((0.085, 0.07, 0.055)):
-        disc_ring(p, "glow_green", (0.43, 0.02, 0.45 + 0.07 * k), r, 0.025, n=10)
-        rod(p, "glow_green", (0.43 - r + 0.012, 0.02, 0.46 + 0.07 * k), (0.43 + r - 0.012, 0.02, 0.46 + 0.07 * k), 0.012)
+        disc_ring(p, GREEN_GLOW, (0.43, 0.02, 0.45 + 0.07 * k), r, 0.025, n=10)
+        rod(p, GREEN_GLOW, (0.43 - r + 0.012, 0.02, 0.46 + 0.07 * k), (0.43 + r - 0.012, 0.02, 0.46 + 0.07 * k), 0.012)
     return p, {"plane": screen, "v": 0.535, "h": 0.05, "us": (-0.12, 0.0, 0.12)}
 
 
@@ -188,7 +189,7 @@ def launch_terminal(name="GV_ShipTerminalLaunch_01"):
     for k in range(9):
         face.box(p, "hi_vis" if k % 2 else DARK_TRIM, -0.48 + 0.12 * k, 0.385, 0.012, (0.12, 0.04, 0.014))
     face.box(p, TRIM, -0.32, 0.19, 0.02, (0.24, 0.22, 0.03))
-    p.cyl("glow_amber", tuple(face.at(-0.32, 0.19, 0.055)), 0.065, 0.045, n=8, rot=(30, 0, 0))
+    p.cyl(AMBER_GLOW, tuple(face.at(-0.32, 0.19, 0.055)), 0.065, 0.045, n=8, rot=(30, 0, 0))
     for sx in (-1, 1):
         rod(p, "hi_vis", tuple(face.at(-0.32 + sx * 0.1, 0.09, 0.03)), tuple(face.at(-0.32 + sx * 0.1, 0.19, 0.12)), 0.02)
         rod(p, "hi_vis", tuple(face.at(-0.32 + sx * 0.1, 0.19, 0.12)), tuple(face.at(-0.32 + sx * 0.1, 0.29, 0.03)), 0.02)
@@ -196,7 +197,7 @@ def launch_terminal(name="GV_ShipTerminalLaunch_01"):
     rod(p, "metal_galv", tuple(face.at(0.34, 0.14, 0.02)), (0.34, -0.27, 0.45), 0.04)
     p.cyl("glow_red", (0.34, -0.27, 0.46), 0.045, 0.07, n=7)
     for col in range(3):
-        face.box(p, ("glow_red", "glow_amber", "glow_cyan")[col], -0.08 + 0.09 * col, 0.17, 0.022, (0.055, 0.09, 0.03))
+        face.box(p, ("glow_red", AMBER_GLOW, "glow_cyan")[col], -0.08 + 0.09 * col, 0.17, 0.022, (0.055, 0.09, 0.03))
     return p, {"plane": screen, "v": 0.535, "h": 0.05, "us": (-0.12, 0.0, 0.12)}
 
 
