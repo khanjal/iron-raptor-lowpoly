@@ -83,7 +83,7 @@ def swing_arm_communicator():
     kit.ball(p, LIME, (-0.013, 0.0, 0.169), 0.0072, n=6)
     kit.chip(p, GREEN, (0.006, -0.006, 0.138), (0.018, 0.006, 0.1435), 0.002)
     _mic_arm(p)
-    p.emit("light", "Screen", pos=(0.0, -0.022, 0.098), colour="cool", range=0.3, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Screen", (0.0, -0.022, 0.098))
     return p
 
 
@@ -139,7 +139,7 @@ def field_radio():
     _radio_face(p)
     _radio_sides(p)
     _radio_top(p)
-    p.emit("light", "Screen", pos=(0.0, -0.035, 0.098), colour="cool", range=0.3, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Screen", (0.0, -0.035, 0.098))
     return p
 
 
@@ -180,7 +180,7 @@ def collar_clip():
     p = kit.Prop("SG_Communicator_03")
     _clip_front(p)
     _clip_jaws(p)
-    p.emit("light", "Bar", pos=(0.0, -0.018, 0.0105), colour="cool", range=0.15, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Bar", (0.0, -0.018, 0.0105))
     return p
 
 
@@ -217,7 +217,7 @@ def ear_piece():
     p = kit.Prop("SG_EarPiece_01")
     _ear_stand(p)
     _ear_hook(p)
-    p.emit("light", "Foot", pos=(0.0, 0.0, 0.009), colour="cool", range=0.25, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Foot", (0.0, 0.0, 0.009))
     return p
 
 
@@ -259,7 +259,7 @@ def two_way_translator():
     _talk_body(p)
     for side in (-1, 1):
         _horn(p, side)
-    p.emit("light", "Screen", pos=(0.0, -0.035, TALK_Z), colour="cool", range=0.4, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Screen", (0.0, -0.035, TALK_Z))
     return p
 
 
@@ -308,7 +308,7 @@ def translator_collar():
     with p.part("HalfRight", pivot=(0.0, NECK_Y, 0.017), kind="hinge", axis="z", limit=35, rest=14):
         _half_band(p, -73, 85, 0)
         kit.disc(p, TEAL, (0.076 * cos(-73 * pi / 180), 0.066 * sin(-73 * pi / 180), 0.017), 0.0078, 0.03, n=8)
-    p.emit("light", "Line", pos=(0.0, -0.083, 0.011), colour="cool", range=0.3, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Line", (0.0, -0.083, 0.011))
     return p
 
 

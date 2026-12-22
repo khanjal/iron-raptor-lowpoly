@@ -84,7 +84,7 @@ def pistol_scanner():
     _dish(p)
     _screen(p)
     _handle(p)
-    p.emit("light", "Sensor", pos=(0.0, -0.13, 0.178), colour="cool", range=0.6, intensity=0.5, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Sensor", (0.0, -0.13, 0.178))
     return p
 
 
@@ -159,7 +159,7 @@ def folding_scanner():
     p = kit.Prop("SG_Scanner_02")
     _folder_case(p)
     _folder_lid(p)
-    p.emit("light", "Screen", pos=(0.0, 0.06, 0.1), colour="cool", range=0.5, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Screen", (0.0, 0.06, 0.1))
     return p
 
 
@@ -210,7 +210,7 @@ def hoop_wand():
     kit.turned(p, [(0.15, 0.0095), (0.268, 0.0085)], GREY, n=8)
     _wand_readout(p)
     _wand_hoop(p)
-    p.emit("light", "Pips", pos=(0.0, 0.0, HOOP_Z), colour="cool", range=0.6, intensity=0.5, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Pips", (0.0, 0.0, HOOP_Z))
     return p
 
 
@@ -260,7 +260,7 @@ def medical_scanner():
     _bio_shell(p)
     _bio_probe(p)
     _bio_strap(p)
-    p.emit("light", "Lens", pos=(0.0, -0.056, 0.053), colour="cool", range=0.3, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Lens", (0.0, -0.056, 0.053))
     return p
 
 
@@ -317,7 +317,7 @@ def two_handed_tracker():
     for side in (-1, 1):
         _yoke(p, side)
     _fan_aerial(p)
-    p.emit("light", "Screen", pos=(0.0, -0.045, DIAL_Z), colour="cool", range=0.5, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Screen", (0.0, -0.045, DIAL_Z))
     return p
 
 
@@ -368,7 +368,9 @@ def _pointer_lid(p):
     with p.part("Lid", pivot=(0.0, 0.04, 0.039), kind="hinge", axis="x", limit=-90, rest=-90):
         _knuckle(p, (0.0, 0.04, 0.039), 0.0042, 0.0136, DARK)
         kit.chip(p, GOLD, (-0.006, 0.03, 0.0409), (0.006, 0.041, 0.046), 0.0015, plane="x")
-        section = [(0.061, 0.005), (0.06, 0.024), (0.053, 0.0315), (0.0405, 0.033), (0.0405, 0.037), (0.053, 0.0355), (0.06, 0.028),
+        # the rim sits SEAT into the degree ring and reaches the bowl's edge, so the shut lid closes over the whole dome
+        rim = 0.04 - kit.SEAT
+        section = [(0.061, 0.005), (0.06, 0.024), (0.053, 0.034), (rim, 0.037), (rim, 0.042), (0.053, 0.0385), (0.06, 0.028),
                    (0.0645, 0.005)]
         kit.ring_solid(p, [GOLD], (0.0, EYE_Y, 0.0), (0, 0, 1), section, n=14)
         sight = [*kit.ring_marks(GOLD, "navy", 0.0, 0.0, 0.019, 0.003, n=10), kit.dot_mark(GOLD, 0.0, 0.0, 0.004, 6),
@@ -386,7 +388,7 @@ def pointer_tracker():
     _pointer(p)
     kit.turned(p, [(0.039, 0.0312), (0.046, 0.029), (0.053, 0.021), (0.0565, 0.007)], GLASS, origin=(0.0, EYE_Y, 0.0), n=12)
     _pointer_lid(p)
-    p.emit("light", "Arrow", pos=(0.0, EYE_Y, 0.047), colour="warm", range=0.3, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Arrow", (0.0, EYE_Y, 0.047), "warm")
     return p
 
 
@@ -456,7 +458,7 @@ def tag_case():
     for x in TAG_X:
         _tag(p, x)
     _tag_lid(p)
-    p.emit("light", "Map", pos=(0.0, 0.05, 0.09), colour="cool", range=0.5, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Map", (0.0, 0.05, 0.09))
     return p
 
 
@@ -534,8 +536,7 @@ def scanner_goggles():
     _goggle_tubes(p)
     _goggle_band(p)
     _goggle_filter(p)
-    p.emit("light", "Lenses", pos=(BIG_X, -0.095, LENS_Z), colour="cool", range=0.3, intensity=0.3, flicker=False, when="on",
-           shape="point")
+    kit.lamp(p, "Lenses", (BIG_X, -0.095, LENS_Z))
     return p
 
 

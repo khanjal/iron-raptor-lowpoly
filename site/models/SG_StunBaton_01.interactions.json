@@ -13,8 +13,8 @@
     0.53
    ],
    "colour": "cool",
-   "range": 0.7,
-   "intensity": 0.7,
+   "range": 0.331,
+   "intensity": 0.25,
    "flicker": true,
    "when": "on",
    "shape": "point"

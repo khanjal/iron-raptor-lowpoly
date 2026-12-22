@@ -5,6 +5,11 @@ its rows with `_group` and its colors to PAINTS_GADGET.
 """
 
 GADGET = "sci-fi/gadget/"
+SCANNERS = "sg-scanner"
+TRACKERS = "sg-tracker"
+COMMUNICATORS = "sg-communicator"
+REPAIR_DRONES = "sg-repair-drone"
+GRENADES = "sg-grenade"
 COMMON_TAGS = "sci-fi gadget device handheld field gear new"
 
 BUILD_GADGET, ASSETS_GADGET, PAINTS_GADGET = {}, {}, {}
@@ -19,29 +24,29 @@ def _group(name, script, tags, rows):
 
 
 _group("gadget_sense", "gadget_sense.py", "sensor screen", (
-    ("SG_Scanner_01", "Pistol-grip scanner", GADGET + "scanner", "scanner dish trigger ranger expedition", "sg-scanner"),
-    ("SG_Scanner_02", "Folding scanner", GADGET + "scanner", "scanner tricorder lid keys ranger expedition", "sg-scanner"),
-    ("SG_Scanner_03", "Hoop wand", GADGET + "scanner", "scanner wand loop medical clinic", "sg-scanner"),
+    ("SG_Scanner_01", "Pistol-grip scanner", GADGET + "scanner", "scanner dish trigger ranger expedition", SCANNERS),
+    ("SG_Scanner_02", "Folding scanner", GADGET + "scanner", "scanner tricorder lid keys ranger expedition", SCANNERS),
+    ("SG_Scanner_03", "Hoop wand", GADGET + "scanner", "scanner wand loop medical clinic", SCANNERS),
     ("SG_BioScanner_01", "Medical scanner", GADGET + "medical", "scanner probe heart health clinic", None),
-    ("SG_Tracker_01", "Two-handed tracker", GADGET + "tracker", "radar motion sweep ranger expedition", "sg-tracker"),
-    ("SG_Tracker_02", "Pointer tracker", GADGET + "tracker", "compass arrow dome brass salvage", "sg-tracker"),
-    ("SG_TrackerTags_01", "Tag case", GADGET + "tracker", "tags beacons case map ranger", "sg-tracker"),
+    ("SG_Tracker_01", "Two-handed tracker", GADGET + "tracker", "radar motion sweep ranger expedition", TRACKERS),
+    ("SG_Tracker_02", "Pointer tracker", GADGET + "tracker", "compass arrow dome brass salvage", TRACKERS),
+    ("SG_TrackerTags_01", "Tag case", GADGET + "tracker", "tags beacons case map ranger", TRACKERS),
     ("SG_Goggles_01", "Scanner goggles", GADGET + "goggles", "goggles lenses eyewear salvage steampunk", None),
 ))
 
 _group("gadget_talk", "gadget_talk.py", "communication radio", (
-    ("SG_Communicator_01", "Swing-arm communicator", GADGET + "communicator", "microphone handset ranger", "sg-communicator"),
-    ("SG_Communicator_02", "Field radio", GADGET + "communicator", "walkie-talkie aerial handset ranger", "sg-communicator"),
-    ("SG_Communicator_03", "Collar clip communicator", GADGET + "communicator", "badge clip speaker clinic", "sg-communicator"),
+    ("SG_Communicator_01", "Swing-arm communicator", GADGET + "communicator", "microphone handset ranger", COMMUNICATORS),
+    ("SG_Communicator_02", "Field radio", GADGET + "communicator", "walkie-talkie aerial handset ranger", COMMUNICATORS),
+    ("SG_Communicator_03", "Collar clip communicator", GADGET + "communicator", "badge clip speaker clinic", COMMUNICATORS),
     ("SG_EarPiece_01", "Ear hook on charging stand", GADGET + "earpiece", "headset microphone charger clinic", None),
     ("SG_Translator_01", "Two-way translator", GADGET + "translator", "horns speaker desk clinic", "sg-translator"),
     ("SG_Translator_02", "Translator collar", GADGET + "translator", "neck band wearable speaker clinic", "sg-translator"),
 ))
 
 _group("gadget_drones", "gadget_drones.py", "drone robot repair", (
-    ("SG_RepairDrone_01", "Hover repair drone", GADGET + "drone", "flying rotors fans welder ranger", "sg-repair-drone"),
-    ("SG_RepairDrone_02", "Walking repair drone", GADGET + "drone", "legs walker welder rack ranger", "sg-repair-drone"),
-    ("SG_RepairDrone_03", "Tracked repair drone", GADGET + "drone", "tracks crane drawer pincer lamp ranger", "sg-repair-drone"),
+    ("SG_RepairDrone_01", "Hover repair drone", GADGET + "drone", "flying rotors fans welder ranger", REPAIR_DRONES),
+    ("SG_RepairDrone_02", "Walking repair drone", GADGET + "drone", "legs walker welder rack ranger", REPAIR_DRONES),
+    ("SG_RepairDrone_03", "Tracked repair drone", GADGET + "drone", "tracks crane drawer pincer lamp ranger", REPAIR_DRONES),
     ("SG_DroneDock_01", "Drone dock", GADGET + "drone", "landing pad charger cable ranger", None),
 ))
 
@@ -274,9 +279,9 @@ _paint("ShieldEmitter_01", "Blue", {"Boss and nodes": "truck_blue", "Brace": "of
 # ---- thrown and set devices -------------------------------------------------------------------------------------------------------
 
 _group("gadget_traps", "gadget_traps.py", "trap device toy prop", (
-    ("SG_Grenade_01", "Stun ball", GADGET + "grenade", "ball lever pin thrown", "sg-grenade"),
-    ("SG_Grenade_02", "Foam canister", GADGET + "grenade", "canister foam glass nozzles thrown", "sg-grenade"),
-    ("SG_Grenade_03", "Throwing disc", GADGET + "grenade", "disc blades ring thrown", "sg-grenade"),
+    ("SG_Grenade_01", "Stun ball", GADGET + "grenade", "ball lever pin thrown", GRENADES),
+    ("SG_Grenade_02", "Foam canister", GADGET + "grenade", "canister foam glass nozzles thrown", GRENADES),
+    ("SG_Grenade_03", "Throwing disc", GADGET + "grenade", "disc blades ring thrown", GRENADES),
     ("SG_SnareRing_01", "Snare trap", GADGET + "trap", "snare petals jaws pedal capture ranger", None),
     ("SG_TripBeam_01", "Trip beam posts", GADGET + "trap", "laser alarm stakes battery ranger", None),
     ("SG_Lure_01", "Noise lure", GADGET + "trap", "lure horn clockwork windup salvage", None),

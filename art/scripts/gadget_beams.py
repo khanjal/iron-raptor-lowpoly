@@ -6,7 +6,7 @@ toy-like props of our own design.
 """
 
 import sys
-from math import cos, pi, radians, sin
+from math import cos, pi, sin
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -117,7 +117,7 @@ def stun_baton():
     _baton_grip(p)
     _baton_shaft(p)
     _baton_head(p)
-    p.emit("light", "Spark", pos=(0.0, 0.0, 0.53), colour="cool", range=0.7, intensity=0.7, flicker=True, when="on", shape="point")
+    kit.lamp(p, "Spark", (0.0, 0.0, 0.53), flicker=True)
     p.emit("sound", "Buzz", pos=(0.0, 0.0, 0.53), event="zap", loop=True, loudness=0.3, when="on")
     return p
 
@@ -179,7 +179,7 @@ def stun_pistol():
     kit.chip(p, TEAL, (-0.012, -0.008, 0.098), (0.012, 0.024, 0.108), 0.003, plane="x")
     kit.trigger_guard(p, TEAL, (0.0, -0.022, 0.112), (0.0, 0.044, 0.058))
     _trigger(p, LIME, 0.006, 0.098)
-    p.emit("light", "Forks", pos=(0.0, -0.142, 0.14), colour="cool", range=0.5, intensity=0.5, flicker=True, when="on", shape="point")
+    kit.lamp(p, "Forks", (0.0, -0.142, 0.14), flicker=True)
     return p
 
 
@@ -252,7 +252,7 @@ def beam_pistol():
     kit.trigger_guard(p, GOLD, (0.0, -0.002, 0.122), (0.0, 0.062, 0.066))
     kit.chip(p, DARK, (-0.012, 0.012, 0.102), (0.012, 0.044, 0.124), 0.003)
     _trigger(p, COPPER, 0.025, 0.102)
-    p.emit("light", "Crystal", pos=(0.0, -0.03, BEAM_Z), colour="cool", range=0.6, intensity=0.6, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Crystal", (0.0, -0.03, BEAM_Z))
     return p
 
 
@@ -341,7 +341,7 @@ def beam_rifle():
     kit.trigger_guard(p, TRIM, (0.0, 0.004, 0.14), (0.0, 0.074, 0.092))
     _trigger(p, LIME, 0.034, 0.135)
     _rifle_bipod(p)
-    p.emit("light", "Core", pos=(0.0, -0.07, TUBE_Z), colour="cool", range=0.8, intensity=0.6, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Core", (0.0, -0.07, TUBE_Z))
     return p
 
 
@@ -373,7 +373,7 @@ def _net(p):
     kit.ball(p, "straw", (0.0, -0.165, NET_Z), 0.058, n=8, squash=0.55, axis=AHEAD)
     y = MOUTH_Y - 0.125
     for off in (-0.032, 0.0, 0.032):
-        reach = 0.082 if off == 0.0 else 0.068
+        reach = 0.068 if off else 0.082
         kit.lib.rod(p, "linen", (-reach, y, NET_Z + off), (reach, y, NET_Z + off), 0.0038, n=4)
         kit.lib.rod(p, "linen", (off, y - 0.002, NET_Z - reach), (off, y - 0.002, NET_Z + reach), 0.0038, n=4)
     for k in range(4):
@@ -429,7 +429,7 @@ def net_launcher():
     kit.trigger_guard(p, TRIM, (0.0, 0.066, 0.136), (0.0, 0.126, 0.086))
     _trigger(p, LIME, 0.09, 0.132)
     _shoulder(p, GREY, 0.232, 0.17, 0.11, 0.215)
-    p.emit("light", "Sight", pos=(0.0, 0.01, 0.252), colour="warm", range=0.25, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Sight", (0.0, 0.01, 0.252), "warm")
     return p
 
 
@@ -561,7 +561,7 @@ def shield_emitter():
     _shield_sheet(p)
     _boss(p)
     _brace(p)
-    p.emit("light", "Shield", pos=(0.0, -0.12, BOSS_Z), colour="cool", range=1.5, intensity=0.6, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Shield", (0.0, -0.12, BOSS_Z))
     return p
 
 

@@ -101,7 +101,7 @@ def hover_drone():
     _skids(p)
     _tool_arm(p, "ArmLeft", -1, _welder)
     _tool_arm(p, "ArmRight", 1, _pincer)
-    p.emit("light", "Beacon", pos=(0.0, 0.0, 0.303), colour="warm", range=1.0, intensity=0.6, flicker=True, when="on", shape="point")
+    kit.lamp(p, "Beacon", (0.0, 0.0, 0.303), "warm", flicker=True)
     p.emit("sound", "Rotors", pos=(0.0, 0.0, 0.24), event="drone_hum", loop=True, loudness=0.35, when="on")
     return p
 
@@ -192,7 +192,7 @@ def walking_drone():
         _walker_leg(p, x, y)
     _walker_rack(p)
     _walker_snout(p)
-    p.emit("light", "Arc", pos=(0.0, -0.23, 0.11), colour="warm", range=0.6, intensity=0.5, flicker=True, when="on", shape="point")
+    kit.lamp(p, "Arc", (0.0, -0.23, 0.11), "warm", flicker=True)
     p.emit("sound", "Steps", pos=(0.0, 0.0, 0.1), event="drone_hum", loop=True, loudness=0.2, when="on")
     return p
 
@@ -338,8 +338,7 @@ def tracked_drone():
     _crane_post(p)
     _crane_arm(p)
     _crawler_back(p)
-    p.emit("light", "Mast", pos=(0.165, 0.16, 0.667), colour="cool", range=2.0, intensity=0.8, flicker=False, when="on",
-           shape="point")
+    kit.lamp(p, "Mast", (0.165, 0.16, 0.667))
     p.emit("sound", "Tracks", pos=(0.0, 0.0, 0.1), event="drone_hum", loop=True, loudness=0.3, when="on")
     return p
 
@@ -431,8 +430,7 @@ def drone_dock():
     _dock_post(p)
     _charge_arm(p)
     _cable_drum(p)
-    p.emit("light", "Status", pos=(0.0, 0.31, 0.095), colour="cool", range=0.8, intensity=0.5, flicker=False, when="on",
-           shape="point")
+    kit.lamp(p, "Status", (0.0, 0.31, 0.095))
     return p
 
 

@@ -129,8 +129,7 @@ def drum_multi_tool():
         kit.turned(p, [(0.207, 0.0125), (0.228, 0.0105), (0.236, 0.006)], [COPPER, GOLD], n=10)
         for k, draw in enumerate((_bit_blade, _bit_driver, _bit_hook, _bit_torch, _bit_clamp)):
             _bit(p, k, draw)
-    p.emit("light", "Torch", pos=tuple(_fan_out(_bit_spot(3, 0.265), 3)), colour="warm", range=0.6, intensity=0.5, flicker=False, when="on",
-           shape="point")
+    kit.lamp(p, "Torch", tuple(_fan_out(_bit_spot(3, 0.265), 3)), "warm")
     return p
 
 
@@ -209,7 +208,7 @@ def fold_out_multi_tool():
     _cutter_arm(p)
     _pincer_arm(p)
     _probe_arm(p)
-    p.emit("light", "Edge", pos=(-0.11, -0.012, 0.14), colour="warm", range=0.3, intensity=0.3, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Edge", (-0.11, -0.012, 0.14), "warm")
     return p
 
 
@@ -288,7 +287,7 @@ def plasma_cutter():
     hose = [(TORCH_X, 0.038, 0.167), (-0.098, 0.074, 0.182), (-0.062, 0.079, 0.232), (-0.018, 0.055, 0.236), (0.008, 0.022, 0.218),
             (0.03, TANK_Y, 0.212)]
     kit.cable(p, RUBBER, hose, 0.0072, plug=GOLD, plug_radius=0.0115)
-    p.emit("light", "Flame", pos=(TORCH_X, -0.13, 0.14), colour="cool", range=1.0, intensity=0.8, flicker=True, when="on", shape="point")
+    kit.lamp(p, "Flame", (TORCH_X, -0.13, 0.14), flicker=True)
     return p
 
 
@@ -349,7 +348,7 @@ def lifting_clamp():
     _claw(p, "ClawLeft", -0.049, -0.048, -1, -0.031)
     _claw(p, "ClawRight", 0.049, -0.048, -1, 0.031)
     _claw(p, "ClawBack", 0.0, 0.052, 1, 0.0)
-    p.emit("light", "Ring", pos=(0.0, -0.085, 0.173), colour="cool", range=0.6, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Ring", (0.0, -0.085, 0.173))
     return p
 
 
@@ -455,7 +454,7 @@ def field_kit():
     _kit_vials(p)
     _kit_cell(p)
     _kit_lid(p)
-    p.emit("light", "Screen", pos=(-0.104, 0.12, 0.22), colour="cool", range=0.7, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Screen", (-0.104, 0.12, 0.22))
     return p
 
 
@@ -510,8 +509,7 @@ def sample_tubes():
     for i, (sample, level) in enumerate(SAMPLES):
         _tube(p, -0.0875 + 0.035 * i, sample, level)
     _bail(p)
-    p.emit("light", "Readout", pos=(-0.04, -0.064, 0.018), colour="cool", range=0.3, intensity=0.3, flicker=False, when="on",
-           shape="point")
+    kit.lamp(p, "Readout", (-0.04, -0.064, 0.018))
     return p
 
 

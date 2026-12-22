@@ -36,8 +36,8 @@
     0.047
    ],
    "colour": "warm",
-   "range": 0.3,
-   "intensity": 0.3,
+   "range": 0.057,
+   "intensity": 0.2,
    "flicker": false,
    "when": "on",
    "shape": "point"

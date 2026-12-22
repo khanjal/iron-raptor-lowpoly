@@ -227,6 +227,28 @@ def flame(p, base, height, radius, lean=(0.0, 0.0), twist=100.0, colours=("glow_
     loft(p, rings, [low, low, middle, middle, tip], caps=(low, tip))
 
 
+# ---- lamps --------------------------------------------------------------------------------------------------------------------------
+
+LAMP_RANGE = 0.6                # a lamp reaches this share of the model's largest dimension
+LAMP = 0.25                     # viewer intensity of a gadget's lamp
+SMALL_LAMP = 0.2                # the same for a model under SMALL
+SMALL = 0.3                     # m
+
+
+def _span(p):
+    """The largest dimension of everything built so far, moving parts included."""
+    meshes = [*p.parts.values(), *(bm for group in p.groups.values() for bm in group["parts"].values())]
+    points = [vert.co for bm in meshes for vert in bm.verts]
+    return max(max(c[k] for c in points) - min(c[k] for c in points) for k in range(3))
+
+
+def lamp(p, name, pos, colour="cool", flicker=False):
+    """A light that glows round its own spot: range and strength follow the model's size. Call it after the last part is built."""
+    span = _span(p)
+    p.emit("light", name, pos=pos, colour=colour, range=round(LAMP_RANGE * span, 3), intensity=SMALL_LAMP if span < SMALL else LAMP,
+           flicker=flicker, when="on", shape="point")
+
+
 # ---- glass and what is in it --------------------------------------------------------------------------------------------------------
 
 def glass(p, outer, wall=0.004, origin=(0.0, 0.0, 0.0), n=16, colour="clear_glass", open=False):  # NOSONAR: the kit's wording

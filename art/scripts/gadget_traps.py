@@ -66,7 +66,7 @@ def stun_ball():
     _ball_body(p)
     _ball_top(p)
     kit.ball(p, AMBER, (0.0, 0.0, 0.086), 0.0075, n=8)
-    p.emit("light", "Band", pos=(0.0, 0.0, 0.038), colour="warm", range=0.3, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Band", (0.0, 0.0, 0.038), "warm")
     return p
 
 
@@ -139,14 +139,15 @@ def throwing_disc():
     kit.torus(p, RUBBER, (0.0, 0.0, 0.012), 0.025, 0.0085, n=18, m=8)
     for k in range(3):
         _blade(p, 90 + 120 * k)
-    p.emit("light", "Rim", pos=(0.0, 0.0, 0.02), colour="cool", range=0.3, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Rim", (0.0, 0.0, 0.02))
     return p
 
 
 # ---- snare ring --------------------------------------------------------------------------------------------------------------------------
 
 RING_R, HINGE_Z = 0.19, 0.043
-PETAL_UP = 56                   # degrees from flat, leaning out: half open
+PETAL_SHUT = 128                # degrees from flat leaning out, as built: snapped shut over the floor
+PETAL_SWING = -132              # opens them outward to a little below flat: the set trap
 
 
 def _snare_floor(p):
@@ -160,7 +161,7 @@ def _snare_floor(p):
 
 def _petal_frame(degrees):
     """(out, tangent, along the petal, its inner face's normal) for the petal at `degrees`."""
-    a, up = radians(degrees), radians(PETAL_UP)
+    a, up = radians(degrees), radians(PETAL_SHUT)
     out = Vector((cos(a), sin(a), 0.0))
     tangent = out.cross(Vector((0, 0, 1)))
     along = out * cos(up) + Vector((0, 0, sin(up)))
@@ -169,13 +170,13 @@ def _petal_frame(degrees):
 
 
 def _petal(p, number, degrees):
-    """One jaw petal with two teeth on its inner face, hinged on the ring; it snaps inward."""
+    """One jaw petal with two teeth on its inner face, hinged on the ring; it swings out to open."""
     out, tangent, along, face = _petal_frame(degrees)
     hinge = out * RING_R + Vector((0.0, 0.0, HINGE_Z))
     for way in (-1, 1):
         lug = hinge + tangent * (way * 0.043)
         kit.disc(p, GREY, lug, 0.014, 0.012, axis=tangent, n=6)
-    with p.part(f"Petal{number}", pivot=tuple(hinge), kind="hinge", axis=tuple(round(v, 6) for v in tangent), limit=74):
+    with p.part(f"Petal{number}", pivot=tuple(hinge), kind="hinge", axis=tuple(round(v, 6) for v in tangent), limit=PETAL_SWING):
         kit.disc(p, TRIM, hinge, 0.01, 0.076, axis=tangent, n=6)
         rings = []
         for length, wide, thick, curl in ((0.0, 0.072, 0.014, 0.0), (0.075, 0.108, 0.015, -0.01), (0.15, 0.07, 0.012, -0.004),
@@ -205,14 +206,14 @@ def _pedal(p):
 
 @piece("SnareRing01")
 def snare_ring():
-    """Snare trap, 0.62 x 0.61 x 0.23. Low ring r 0.215 with a lit floor; six petals 0.215 long with teeth, hinged on the ring between
-    lugs and standing half open; a foot pedal in the gap at the front with a pull cable to the ring."""
+    """Snare trap, 0.43 x 0.57 x 0.21 shut. Low ring r 0.215 with a lit floor; six petals 0.215 long with teeth, hinged on the ring between
+    lugs, shut over the floor (they open flat); a foot pedal in the gap at the front with a pull cable to the ring."""
     p = kit.Prop("SG_SnareRing_01")
     _snare_floor(p)
     for number, degrees in enumerate((0, 60, 120, 180, 240, 300), 1):
         _petal(p, number, degrees)
     _pedal(p)
-    p.emit("light", "Floor", pos=(0.0, 0.0, 0.03), colour="cool", range=0.8, intensity=0.5, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Floor", (0.0, 0.0, 0.03))
     return p
 
 
@@ -264,7 +265,7 @@ def trip_beam():
     for z in BEAM_HEIGHTS:
         kit.lib.rod(p, RED, (-POST_X + 0.053, 0.0, z), (POST_X - 0.053, 0.0, z), 0.0065, n=4)
     _battery(p)
-    p.emit("light", "Beams", pos=(0.0, 0.0, 0.43), colour="warm", range=1.2, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Beams", (0.0, 0.0, 0.43), "warm")
     return p
 
 

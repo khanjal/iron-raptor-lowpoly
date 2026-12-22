@@ -32408,8 +32408,8 @@
       0.148
      ],
      "colour": "cool",
-     "range": 0.6,
-     "intensity": 0.6,
+     "range": 0.167,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32451,8 +32451,8 @@
       0.228
      ],
      "colour": "cool",
-     "range": 0.8,
-     "intensity": 0.6,
+     "range": 0.494,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32483,8 +32483,8 @@
       0.053
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.4,
+     "range": 0.07,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32515,8 +32515,8 @@
       0.1
      ],
      "colour": "cool",
-     "range": 0.6,
-     "intensity": 0.4,
+     "range": 0.159,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32569,8 +32569,8 @@
       0.055
      ],
      "colour": "cool",
-     "range": 0.5,
-     "intensity": 0.4,
+     "range": 0.204,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32601,8 +32601,8 @@
       0.098
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.3,
+     "range": 0.106,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32644,8 +32644,8 @@
       0.098
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.3,
+     "range": 0.204,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32676,8 +32676,8 @@
       0.0105
      ],
      "colour": "cool",
-     "range": 0.15,
-     "intensity": 0.3,
+     "range": 0.035,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32708,8 +32708,8 @@
       0.095
      ],
      "colour": "cool",
-     "range": 0.8,
-     "intensity": 0.5,
+     "range": 0.48,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32728,8 +32728,8 @@
       0.009
      ],
      "colour": "cool",
-     "range": 0.25,
-     "intensity": 0.3,
+     "range": 0.061,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32760,8 +32760,8 @@
       0.22
      ],
      "colour": "cool",
-     "range": 0.7,
-     "intensity": 0.4,
+     "range": 0.275,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32792,8 +32792,8 @@
       0.0396
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.3,
+     "range": 0.126,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32840,8 +32840,8 @@
       0.038
      ],
      "colour": "warm",
-     "range": 0.3,
-     "intensity": 0.4,
+     "range": 0.056,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32876,8 +32876,8 @@
       0.02
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.4,
+     "range": 0.087,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32930,8 +32930,8 @@
       0.173
      ],
      "colour": "cool",
-     "range": 0.6,
-     "intensity": 0.4,
+     "range": 0.18,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32950,8 +32950,8 @@
       0.054
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.3,
+     "range": 0.071,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -32970,8 +32970,8 @@
       0.232
      ],
      "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.7,
+     "range": 0.182,
+     "intensity": 0.25,
      "flicker": true,
      "when": "on",
      "shape": "point"
@@ -32990,8 +32990,8 @@
       0.7
      ],
      "colour": "cool",
-     "range": 1.5,
-     "intensity": 0.8,
+     "range": 0.469,
+     "intensity": 0.25,
      "flicker": true,
      "when": "on",
      "shape": "point"
@@ -33022,8 +33022,8 @@
       0.058
      ],
      "colour": "warm",
-     "range": 0.3,
-     "intensity": 0.4,
+     "range": 0.078,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33042,8 +33042,8 @@
       0.087
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.4,
+     "range": 0.071,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33074,8 +33074,8 @@
       0.175
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.4,
+     "range": 0.119,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33136,8 +33136,8 @@
       0.275
      ],
      "colour": "warm",
-     "range": 0.6,
-     "intensity": 0.5,
+     "range": 0.178,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33190,8 +33190,8 @@
       0.14
      ],
      "colour": "warm",
-     "range": 0.3,
-     "intensity": 0.3,
+     "range": 0.109,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33222,8 +33222,8 @@
       0.252
      ],
      "colour": "warm",
-     "range": 0.25,
-     "intensity": 0.3,
+     "range": 0.299,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33254,8 +33254,8 @@
       0.14
      ],
      "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.8,
+     "range": 0.198,
+     "intensity": 0.25,
      "flicker": true,
      "when": "on",
      "shape": "point"
@@ -33341,8 +33341,8 @@
       0.303
      ],
      "colour": "warm",
-     "range": 1.0,
-     "intensity": 0.6,
+     "range": 0.37,
+     "intensity": 0.25,
      "flicker": true,
      "when": "on",
      "shape": "point"
@@ -33385,8 +33385,8 @@
       0.11
      ],
      "colour": "warm",
-     "range": 0.6,
-     "intensity": 0.5,
+     "range": 0.305,
+     "intensity": 0.25,
      "flicker": true,
      "when": "on",
      "shape": "point"
@@ -33440,8 +33440,8 @@
       0.667
      ],
      "colour": "cool",
-     "range": 2.0,
-     "intensity": 0.8,
+     "range": 0.42,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33484,8 +33484,8 @@
       0.018
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.3,
+     "range": 0.161,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33516,8 +33516,8 @@
       0.178
      ],
      "colour": "cool",
-     "range": 0.6,
-     "intensity": 0.5,
+     "range": 0.15,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33548,8 +33548,8 @@
       0.1
      ],
      "colour": "cool",
-     "range": 0.5,
-     "intensity": 0.4,
+     "range": 0.086,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33568,8 +33568,8 @@
       0.35
      ],
      "colour": "cool",
-     "range": 0.6,
-     "intensity": 0.5,
+     "range": 0.254,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33588,8 +33588,8 @@
       0.4
      ],
      "colour": "cool",
-     "range": 1.5,
-     "intensity": 0.6,
+     "range": 0.491,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33610,7 +33610,7 @@
       0.0,
       0.043
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0
     },
     "Petal2": {
@@ -33625,7 +33625,7 @@
       0.1645,
       0.043
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0
     },
     "Petal3": {
@@ -33640,7 +33640,7 @@
       0.1645,
       0.043
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0
     },
     "Petal4": {
@@ -33655,7 +33655,7 @@
       0.0,
       0.043
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0
     },
     "Petal5": {
@@ -33670,7 +33670,7 @@
       -0.1645,
       0.043
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0
     },
     "Petal6": {
@@ -33685,7 +33685,7 @@
       -0.1645,
       0.043
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0
     }
    },
@@ -33699,8 +33699,8 @@
       0.03
      ],
      "colour": "cool",
-     "range": 0.8,
-     "intensity": 0.5,
+     "range": 0.339,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33719,8 +33719,8 @@
       0.53
      ],
      "colour": "cool",
-     "range": 0.7,
-     "intensity": 0.7,
+     "range": 0.331,
+     "intensity": 0.25,
      "flicker": true,
      "when": "on",
      "shape": "point"
@@ -33763,8 +33763,8 @@
       0.14
      ],
      "colour": "cool",
-     "range": 0.5,
-     "intensity": 0.5,
+     "range": 0.152,
+     "intensity": 0.2,
      "flicker": true,
      "when": "on",
      "shape": "point"
@@ -33795,8 +33795,8 @@
       0.09
      ],
      "colour": "cool",
-     "range": 0.5,
-     "intensity": 0.3,
+     "range": 0.122,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33815,8 +33815,8 @@
       0.103
      ],
      "colour": "cool",
-     "range": 0.5,
-     "intensity": 0.4,
+     "range": 0.193,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33858,8 +33858,8 @@
       0.047
      ],
      "colour": "warm",
-     "range": 0.3,
-     "intensity": 0.3,
+     "range": 0.057,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33878,8 +33878,8 @@
       0.108
      ],
      "colour": "cool",
-     "range": 0.4,
-     "intensity": 0.4,
+     "range": 0.097,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33910,8 +33910,8 @@
       0.011
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.3,
+     "range": 0.101,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33930,8 +33930,8 @@
       0.43
      ],
      "colour": "warm",
-     "range": 1.2,
-     "intensity": 0.4,
+     "range": 0.912,
+     "intensity": 0.25,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33962,8 +33962,8 @@
       0.1
      ],
      "colour": "cool",
-     "range": 0.3,
-     "intensity": 0.4,
+     "range": 0.06,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -33994,8 +33994,8 @@
       0.1068
      ],
      "colour": "cool",
-     "range": 0.4,
-     "intensity": 0.3,
+     "range": 0.144,
+     "intensity": 0.2,
      "flicker": true,
      "when": "on",
      "shape": "point"

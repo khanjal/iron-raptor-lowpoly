@@ -74,7 +74,7 @@ def pocket_projector():
     _puck(p)
     kit.turned(p, [(0.055, 0.019), (0.176, 0.052)], BEAM, n=12)
     _wire_globe(p)
-    p.emit("light", "Globe", pos=(0.0, 0.0, GLOBE_Z), colour="cool", range=1.0, intensity=0.7, flicker=True, when="on", shape="point")
+    kit.lamp(p, "Globe", (0.0, 0.0, GLOBE_Z), flicker=True)
     return p
 
 
@@ -159,7 +159,7 @@ def tripod_projector():
     _head(p)
     kit.turned(p, [(0.59, 0.075), (SHEET_Z + 0.003, 0.31)], BEAM, n=4, phase=pi / 4)
     _map(p)
-    p.emit("light", "Map", pos=(0.0, 0.0, 0.7), colour="cool", range=1.5, intensity=0.8, flicker=True, when="on", shape="point")
+    kit.lamp(p, "Map", (0.0, 0.0, 0.7), flicker=True)
     return p
 
 
@@ -229,7 +229,7 @@ def wrist_computer():
     p = kit.Prop("SG_WristUnit_01")
     _wrist_case(p)
     _wrist_screen(p)
-    p.emit("light", "Screen", pos=(0.0, 0.02, 0.1), colour="cool", range=0.3, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Screen", (0.0, 0.02, 0.1))
     return p
 
 
@@ -328,8 +328,7 @@ def forearm_unit():
     _keys(p)
     _dish(p)
     _coil_post(p)
-    p.emit("light", "Cells", pos=(0.0, CELLS[1], _top(CELLS[1]) + 0.03), colour="cool", range=0.4, intensity=0.3, flicker=True,
-           when="on", shape="point")
+    kit.lamp(p, "Cells", (0.0, CELLS[1], _top(CELLS[1]) + 0.03), flicker=True)
     return p
 
 

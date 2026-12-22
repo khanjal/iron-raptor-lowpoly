@@ -81242,7 +81242,7 @@
    "triangles": 1520,
    "size": [
     0.094,
-    0.117,
+    0.122,
     0.113
    ],
    "glb": "models/SG_Tracker_02.glb",
@@ -81804,9 +81804,9 @@
    "interactive": true,
    "triangles": 1172,
    "size": [
-    0.591,
-    0.236,
-    0.612
+    0.43,
+    0.201,
+    0.565
    ],
    "glb": "models/SG_SnareRing_01.glb",
    "thumb": "thumbs/SG_SnareRing_01.png",
@@ -81823,7 +81823,7 @@
       0.043,
       -0.0
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0,
      "label": "Petal 1",
      "short": "Petal 1",
@@ -81841,7 +81841,7 @@
       0.043,
       -0.1645
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0,
      "label": "Petal 2",
      "short": "Petal 2",
@@ -81859,7 +81859,7 @@
       0.043,
       -0.1645
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0,
      "label": "Petal 3",
      "short": "Petal 3",
@@ -81877,7 +81877,7 @@
       0.043,
       -0.0
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0,
      "label": "Petal 4",
      "short": "Petal 4",
@@ -81895,7 +81895,7 @@
       0.043,
       0.1645
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0,
      "label": "Petal 5",
      "short": "Petal 5",
@@ -81913,7 +81913,7 @@
       0.043,
       0.1645
      ],
-     "limit": 74,
+     "limit": -132,
      "rest": 0.0,
      "label": "Petal 6",
      "short": "Petal 6",

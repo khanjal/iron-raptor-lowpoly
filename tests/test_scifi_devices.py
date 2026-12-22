@@ -28,7 +28,7 @@ SIZES = {
     "SG_BlockCell_01": (0.22, 0.16, 0.26), "SG_CellCharger_01": (0.34, 0.20, 0.20), "SG_HoloProjector_01": (0.14, 0.14, 0.30),
     "SG_HoloProjector_02": (0.55, 0.55, 0.75), "SG_WristUnit_01": (0.09, 0.10, 0.132), "SG_WristUnit_02": (0.12, 0.24, 0.124),
     "SG_Grenade_01": (0.07, 0.07, 0.10), "SG_Grenade_02": (0.07, 0.066, 0.15), "SG_Grenade_03": (0.14, 0.14, 0.03),
-    "SG_SnareRing_01": (0.60, 0.60, 0.22), "SG_TripBeam_01": (1.50, 0.12, 0.60), "SG_Lure_01": (0.24, 0.24, 0.30),
+    "SG_SnareRing_01": (0.43, 0.57, 0.21), "SG_TripBeam_01": (1.50, 0.12, 0.60), "SG_Lure_01": (0.24, 0.24, 0.30),
     "SG_ShieldEmitter_01": (0.70, 0.22, 0.80), "SG_Goggles_01": (0.17, 0.19, 0.09), "SG_FieldKit_01": (0.46, 0.36, 0.36),
     "SG_SampleTubes_01": (0.26, 0.12, 0.24), "SG_RepairDrone_01": (0.62, 0.62, 0.32), "SG_RepairDrone_02": (0.50, 0.50, 0.36),
     "SG_RepairDrone_03": (0.46, 0.60, 0.70), "SG_DroneDock_01": (0.80, 0.80, 0.35),
@@ -99,19 +99,20 @@ def hand_fits(points, axis):
     return span(points, axis) >= LENGTH - SLACK and THICK[0] - SLACK <= min(others) <= THICK[1] + SLACK
 
 
+def surrounds(points, point):
+    """Whether the box of `points` holds `point`."""
+    return all(min(p[k] for p in points) <= point[k] <= max(p[k] for p in points) for k in range(3))
+
+
 def grip_faults(tris, grips):
     """The grips no hand fits: tris in glTF axes, a grip being a solid round its point."""
     found = [[(x, -z, y) for t in solid for x, y, z in t] for solid in nature.solids(nature.welded(tris))]
-    out = []
-    for point, axis in grips:
-        here = [s for s in found if all(min(p[k] for p in s) <= point[k] <= max(p[k] for p in s) for k in range(3))]
-        if not any(hand_fits(s, axis) for s in here):
-            out.append(f"no grip a hand fits at {point}")
-    return out
+    return [f"no grip a hand fits at {point}" for point, axis in grips
+            if not any(hand_fits(s, axis) for s in found if surrounds(s, point))]
 
 
 def fittings(labels):
-    return {label: None for label in labels.split()}, []
+    return dict.fromkeys(labels.split()), []
 
 
 def check(asset):

@@ -65,8 +65,7 @@ def hand_cells():
     _hand_cell(p, -CELL_X, BLUE, (GREEN, GREEN, GREEN, GREEN))
     _hand_cell(p, CELL_X, DARK, (RED, None, None, None))
     kit.chip(p, RUBBER, (-0.0115, -0.0065, 0.036), (0.0115, 0.0065, 0.082), 0.004, plane="y")
-    p.emit("light", "Charge", pos=(-CELL_X, -0.032, 0.054), colour="cool", range=0.3, intensity=0.3, flicker=False, when="on",
-           shape="point")
+    kit.lamp(p, "Charge", (-CELL_X, -0.032, 0.054))
     return p
 
 
@@ -127,7 +126,7 @@ def block_cell():
     _block_body(p)
     _block_top(p)
     _block_handle(p)
-    p.emit("light", "Window", pos=(0.0, -0.082, 0.1), colour="cool", range=0.6, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Window", (0.0, -0.082, 0.1))
     return p
 
 
@@ -188,7 +187,7 @@ def cell_charger():
     for k, bars in enumerate(LOADS):
         _charger_cell(p, k, bars)
     _lead(p)
-    p.emit("light", "Lamps", pos=(0.033, -0.07, 0.055), colour="cool", range=0.5, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Lamps", (0.033, -0.07, 0.055))
     return p
 
 
@@ -248,7 +247,7 @@ def implant_injector():
         kit.turned(p, [(0.034, BORE_R + kit.SEAT), (0.041, BORE_R + kit.SEAT)], RUBBER, origin=(0.0, 0.0, BORE_Z), axis=(0, 1, 0),
                    n=12, phase=pi / 12)
         kit.disc(p, LIME, (0.0, 0.0885, BORE_Z), 0.019, 0.008, axis=(0, 1, 0), n=10, bevel=0.002)
-    p.emit("light", "Vial", pos=(0.0, -0.004, 0.15 + LIFT), colour="cool", range=0.3, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Vial", (0.0, -0.004, 0.15 + LIFT))
     return p
 
 
@@ -307,7 +306,7 @@ def nerve_implant():
     _implant_case(p)
     _chip(p)
     _implant_lid(p)
-    p.emit("light", "Eye", pos=(0.0, -0.005, 0.058), colour="warm", range=0.3, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Eye", (0.0, -0.005, 0.058), "warm")
     return p
 
 
@@ -361,7 +360,7 @@ def eye_implant():
     _stand(p)
     _eyeball(p)
     _wires(p)
-    p.emit("light", "Iris", pos=(0.0, -0.04, EYE_Z), colour="cool", range=0.3, intensity=0.4, flicker=False, when="on", shape="point")
+    kit.lamp(p, "Iris", (0.0, -0.04, EYE_Z))
     return p
 
 

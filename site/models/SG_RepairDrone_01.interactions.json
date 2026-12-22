@@ -80,8 +80,8 @@
     0.303
    ],
    "colour": "warm",
-   "range": 1.0,
-   "intensity": 0.6,
+   "range": 0.37,
+   "intensity": 0.25,
    "flicker": true,
    "when": "on",
    "shape": "point"

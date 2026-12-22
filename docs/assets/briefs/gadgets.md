@@ -59,7 +59,7 @@ Sizes are width x depth x height in metres. "Moves" names the part, its kind and
 | SG_Grenade_01 | Stun ball | 0.07 x 0.07 x 0.10 | ball cut by a lit equator, lever along its side, ring pin | Lever hinge |
 | SG_Grenade_02 | Foam canister | 0.07 x 0.066 x 0.15 | glass body with fluid between two caps, twist top, three nozzles | Top spin |
 | SG_Grenade_03 | Throwing disc | 0.14 x 0.14 x 0.03 | three-bladed flat disc with a finger ring and lit rim | none |
-| SG_SnareRing_01 | Snare trap | 0.60 x 0.60 x 0.22 | low ring with six petals standing half open, lit floor in the middle, pull cable to a foot pedal | six petal hinges |
+| SG_SnareRing_01 | Snare trap | 0.43 x 0.57 x 0.21 (shut) | low ring with six petals snapped shut over it (they open flat), lit floor in the middle, pull cable to a foot pedal | six petal hinges |
 | SG_TripBeam_01 | Trip beam posts | 1.50 x 0.12 x 0.60 | two stakes with heads facing each other, three thin red beams between, battery at one foot | none |
 | SG_Lure_01 | Noise lure | 0.24 x 0.24 x 0.30 | squat tripod, horn that turns, wind-up key | Horn spin |
 | SG_ShieldEmitter_01 | Forearm shield | 0.70 x 0.22 x 0.80 | brace with a handle and two straps, center boss, six-sided see-through shield held by six ribs | none |
