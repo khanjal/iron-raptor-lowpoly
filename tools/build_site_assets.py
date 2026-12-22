@@ -221,6 +221,7 @@ def build_aliens(g):
     """The alien races: alien_rig.py builds each one from its race's script, rigs it and keys its clips."""
     import aliens
     import alien_rig
+    import glb_bones
     done = []
     for key, aid in g["aliens"].items():
         if ONLY and key not in ONLY:
@@ -228,7 +229,10 @@ def build_aliens(g):
         common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={aid})
         with SceneGuard():
             coll = alien_rig.build(aliens.MODELS[key])[2]
-            common.export_glb(coll, aid)
+            path = common.export_glb(coll, aid)
+            slots = sorted(b.name for o in coll.all_objects if o.type == "ARMATURE" for b in o.data.bones if b.name.startswith("HandSlot_"))
+            if slots:
+                glb_bones.move_to_end(path, slots)
             purge_collection(coll)
         common.configure(reset=True)
         done.append(aid)

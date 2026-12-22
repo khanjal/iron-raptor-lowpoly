@@ -65264,7 +65264,11 @@
     "Idle",
     "Walk",
     "Run",
-    "Carry"
+    "Carry",
+    "Scuttle",
+    "Sprint",
+    "Crouch",
+    "CrouchWalk"
    ],
    "variants": [
     "GA_Insectoid_02",
