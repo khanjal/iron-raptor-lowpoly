@@ -496,11 +496,11 @@ def crouch_arms(rig, swing=0.0):
     """Arms bent, the hands just ahead of the leading knee and ready to steady or grab, the right a little higher; swing: metres each hand goes forward
     against the other."""
     knee = min(rig.pose.bones[f"calf_{side}"].head.y for side in "lr")
-    for side, sgn, over in (("l", 1, -0.27), ("r", -1, -0.19)):
+    for side, sgn, over in (("l", 1, -0.21), ("r", -1, -0.13)):
         kit_hands.close(rig, sgn, "relaxed")
         turn(rig, f"clavicle_{side}", y=sgn * 2)
         shoulder = rig.pose.bones[f"upperarm_{side}"].head
-        wrist = Vector((sgn * 0.235, min(knee - 0.02, shoulder.y - 0.06) - sgn * swing, shoulder.z + over + sgn * 0.3 * swing))
+        wrist = Vector((sgn * 0.25, min(knee - 0.05, shoulder.y - 0.06) - sgn * swing, shoulder.z + over + sgn * 0.3 * swing))
         ahead = Matrix.Rotation(math.radians(22), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 90), 3, "Z")     # fingers ahead and a little down
         clip_kit.plant(rig, f"upperarm_{side}", f"lowerarm_{side}", f"hand_{side}", wrist,
                        ahead @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 0.7, -0.2))
