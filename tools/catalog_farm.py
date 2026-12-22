@@ -22,7 +22,8 @@ def _vegetable(kind, name, group, rows):
                  tuple((f"NT_{suffix}", f"{name}{more}", tags) for suffix, more, tags in rows))
 
 
-_SINGLE, _ROW, _FIELD = "single", "row modular tile", "row modular tile"
+_SINGLE, _ROW = "single", "row modular tile"
+_FIELD, _COVER_AT = _ROW, "nature/plants/cover"
 _ROW_NAME, _FIELD_NAME = " row, kitchen garden", " row, field"
 
 ASSETS_GARDEN = {
@@ -40,18 +41,18 @@ ASSETS_GARDEN = {
                  (("Tomato_01", " plant on a stake", "single stake cover"), ("TomatoRow_01", _ROW_NAME, "row modular tile stake cover"))),
     **_vegetable("beans", "Bean", "nt-beans",
                  (("Beans_01", "s on a pole", "single pole cover"), ("BeanRow_01", _ROW_NAME, "row modular tile pole cover"))),
-    **_rows("nature/plants/cover", f"{_COVER} hay grass meadow", "nt-cover-grass",
+    **_rows(_COVER_AT, f"{_COVER} hay grass meadow", "nt-cover-grass",
             (("NT_CoverGrass_01", "Uncut hay clump", "straw"), ("NT_CoverGrass_02", "Meadow grass clump", "green"))),
-    **_rows("nature/plants/cover", f"{_COVER} weeds overgrown corner", "nt-cover-weeds",
+    **_rows(_COVER_AT, f"{_COVER} weeds overgrown corner", "nt-cover-weeds",
             (("NT_CoverWeeds_01", "Tall weeds", ""), ("NT_CoverWeeds_02", "Tall weeds, wide", ""))),
-    **_rows("nature/plants/cover", f"{_COVER} bracken fern forest edge", "nt-cover-bracken",
+    **_rows(_COVER_AT, f"{_COVER} bracken fern forest edge", "nt-cover-bracken",
             (("NT_CoverBracken_01", "Bracken clump", ""), ("NT_CoverBracken_02", "Bracken clump, wide", ""))),
     **_rows("nature/crops/hay", "nature crop hay stubble straw field farm outdoor", None,
             (("NT_HayStubble_01", "Hay stubble strip", "row modular tile cut"),)),
     **_rows("nature/plants/reeds", "reeds grass plume wetland pond marsh water outdoor", "nt-reeds",
             (("NT_ReedsLight_01", "Reed clump, light", "lod cheap"),)),
     **_rows("nature/plants/flowers", "nature flower bed border garden plant outdoor farm", None,
-            (("NT_FlowerBed_01", "Flower bed strip", "row modular tile"),)),
+            (("NT_FlowerBed_01", "Flower bed strip", _ROW),)),
     **_rows("containers/freight/shipping-container", "container cargo freight shipping industrial rust old weathered", None,
             (("GC_ShippingContainer_RustyLight_01", "Shipping container, 20 ft, rusty, light", "lod shut cheap"),)),
 }
@@ -77,7 +78,7 @@ ASSETS_YARD = {
     **_rows("farm/garden/raised-bed", f"{_YARD} bed wood timber vegetable", "gt-raised-bed",
             (("GT_RaisedBed_01", "Raised bed", "empty soil"), ("GT_RaisedBedPlanted_01", "Raised bed, planted", "planted"))),
     **_rows("farm/garden/soil", f"{_YARD} soil tilled earth furrow", None,
-            (("GT_SoilStrip_01", "Tilled soil strip", "row modular tile"),)),
+            (("GT_SoilStrip_01", "Tilled soil strip", _ROW),)),
     **_rows("farm/garden/trellis", f"{_YARD} trellis climber flower lattice", "gt-trellis",
             (("GT_TrellisClematis_01", "Trellis with clematis", "purple"), ("GT_TrellisRose_01", "Trellis with climbing roses", "pink"))),
     **_rows("farm/garden/bird-bath", f"{_YARD} bird bath stone water ornament", None, (("GT_BirdBath_01", "Bird bath", "pedestal"),)),
@@ -98,7 +99,7 @@ ASSETS_FARM = {
     **_rows("nature/crops/corn", _CORN, "nt-corn",
             (("NT_CornStalk_01", "Corn stalk", _EARS), ("NT_CornStalk_02", "Corn stalk, two ears", _EARS),
              ("NT_CornStalk_03", "Corn stalk, tall", _EARS), ("NT_CornStalk_Young_01", "Young corn", "young"),
-             ("NT_CornRow_01", "Corn row strip", "row modular tile"), ("NT_CornFlat_01", "Trampled corn", "flat trampled patch"))),
+             ("NT_CornRow_01", "Corn row strip", _ROW), ("NT_CornFlat_01", "Trampled corn", "flat trampled patch"))),
     **_rows("containers/shelving/pegboard", _STORE, None, (("GC_Pegboard_01", "Pegboard", "wall hooks tools"),)),
     **_rows("containers/shelving/tool-rail", _STORE, None, (("GC_ToolRack_01", "Tool rail", "wall long-handled tools"),)),
     **_rows("containers/shelving/shop-shelf", _SHELVES, None, (("GC_ShopShelf_01", "Shop shelving", "metal freestanding"),)),
@@ -178,6 +179,10 @@ def _without(table, *parts):
 
 
 _SHADED, _SEEDS = "Shaded leaves", "Seed heads"
+_STALKS = "Stalks and leaves"
+_FIRST = "First blooms"
+_DEEP = "Shaded fronds"
+_PALE = "Pale blades"
 _SOIL_PART, _STAKES = "Soil", "Stakes"
 _BED = (_SOIL_PART, "dirt", "dirt", "dirt")
 # the vegetables: (part, as built, the other two presets)
@@ -208,29 +213,29 @@ _GARDEN_PAINTS = {
     **dict.fromkeys(("NT_PumpkinVine_01", "NT_PumpkinRow_01", "NT_PumpkinPatch_01"), _crop(_PUMPKIN, "Orange", "White", "Unripe")),
     **dict.fromkeys(("NT_Tomato_01", "NT_TomatoRow_01"), _crop(_TOMATOES, "Ripe", "Unripe", "Yellow")),
     **dict.fromkeys(("NT_Beans_01", "NT_BeanRow_01"), _crop(_BEAN_PODS, "Green", "Yellow", "Purple")),
-    "NT_CoverGrass_01": _paint("Hay", {"Blades": "hay", "Pale blades": "straw", _SEEDS: "tan"},
-                               Green={"Blades": "grass", "Pale blades": "corn_leaf"},
-                               Dry={"Blades": "tan", "Pale blades": "wood_light", _SEEDS: "dead_wood"}),
-    "NT_CoverGrass_02": _paint("Green", {"Blades": "grass", "Pale blades": "corn_leaf", _SEEDS: "tan"},
-                               Summer={"Blades": "hay", "Pale blades": "straw"},
-                               Dry={"Blades": "tan", "Pale blades": "wood_light", _SEEDS: "dead_wood"}),
+    "NT_CoverGrass_01": _paint("Hay", {"Blades": "hay", _PALE: "straw", _SEEDS: "tan"},
+                               Green={"Blades": "grass", _PALE: "corn_leaf"},
+                               Dry={"Blades": "tan", _PALE: "wood_light", _SEEDS: "dead_wood"}),
+    "NT_CoverGrass_02": _paint("Green", {"Blades": "grass", _PALE: "corn_leaf", _SEEDS: "tan"},
+                               Summer={"Blades": "hay", _PALE: "straw"},
+                               Dry={"Blades": "tan", _PALE: "wood_light", _SEEDS: "dead_wood"}),
     **dict.fromkeys(("NT_CoverWeeds_01", "NT_CoverWeeds_02"),
                     _paint("Green", {"Leaves": "corn_green", _SHADED: "leaf_dark", _SEEDS: "straw"},
                            Autumn={"Leaves": "golden", _SHADED: "rust"},
                            Dry={"Leaves": "tan", _SHADED: "tan_uniform", _SEEDS: "dead_wood"})),
     **dict.fromkeys(("NT_CoverBracken_01", "NT_CoverBracken_02"),
-                    _paint("Green", {"Fronds": "corn_green", "Shaded fronds": "leaf_dark", "Stems": "fabric_brown"},
-                           Autumn={"Fronds": "rust", "Shaded fronds": "rust_dark"},
-                           Dry={"Fronds": "tan", "Shaded fronds": "tan_uniform", "Stems": "dark_brown"})),
+                    _paint("Green", {"Fronds": "corn_green", _DEEP: "leaf_dark", "Stems": "fabric_brown"},
+                           Autumn={"Fronds": "rust", _DEEP: "rust_dark"},
+                           Dry={"Fronds": "tan", _DEEP: "tan_uniform", "Stems": "dark_brown"})),
     "NT_HayStubble_01": _paint("Straw", {"Stubble": "straw", "Ground": "tan_uniform"},
                                Green={"Stubble": "corn_leaf", "Ground": "dirt"}, Old={"Stubble": "wood_grey", "Ground": "fabric_brown"}),
     "NT_ReedsLight_01": _paint("Green", {"Leaves": "corn_green", "Stems": "straw", "Plumes": "fabric_brown"},
                                Autumn={"Leaves": "golden", "Stems": "tan"}, Dry={"Leaves": "tan", "Stems": "wood_light"}),
     "NT_FlowerBed_01": _paint(
-        "Summer", {"First blooms": "berry_red", "Second blooms": "paint_yellow", "Third blooms": "egg_white",
+        "Summer", {_FIRST: "berry_red", "Second blooms": "paint_yellow", "Third blooms": "egg_white",
                    "Leaves": "plant_green", _SOIL_PART: "dirt"},
-        Pink={"First blooms": "fabric_pink", "Second blooms": "grape_purple", "Leaves": "leaf_dark"},
-        Gold={"First blooms": "food_orange", "Third blooms": "berry_red", "Leaves": "corn_green"}),
+        Pink={_FIRST: "fabric_pink", "Second blooms": "grape_purple", "Leaves": "leaf_dark"},
+        Gold={_FIRST: "food_orange", "Third blooms": "berry_red", "Leaves": "corn_green"}),
     "GC_ShippingContainer_RustyLight_01": _paint(
         "Faded blue", {"Body": "fabric_blue", "Floor": "wood_dark", "Locking bars": "metal_galv", "Rust patches": "rust"},
         Rust_red={"Body": "barn_red"}, Green={"Body": "book_green"}, Gray={"Body": "office_grey"},
@@ -273,10 +278,10 @@ def _shrub(flowers, **blooms):
 
 
 _SUNFLOWER = _paint(
-    "Yellow", {"Petals": "paint_yellow", _SEEDS: "dark_brown", "Stalks and leaves": "corn_green", _SHADED: "leaf_dark",
+    "Yellow", {"Petals": "paint_yellow", _SEEDS: "dark_brown", _STALKS: "corn_green", _SHADED: "leaf_dark",
                _SOIL_PART: "dirt"},
     Orange_petals={"Petals": "food_orange"}, Red_petals={"Petals": "barn_red"},
-    Autumn={"Stalks and leaves": "golden", _SHADED: "rust"}, Dry={"Stalks and leaves": "tan", _SHADED: "tan_uniform"})
+    Autumn={_STALKS: "golden", _SHADED: "rust"}, Dry={_STALKS: "tan", _SHADED: "tan_uniform"})
 _TRELLIS = {"Uprights and rails": "wood_light", "Posts": "wood_dark", "Leaves": "corn_green", _SHADED: "leaf_dark"}
 _PAINTS_YARD = {
     "NT_Rose_01": _shrub({"Blooms": "berry_red", "Bloom hearts": "cloth_red"}, Pink_blooms=("fabric_pink", "berry_red"),

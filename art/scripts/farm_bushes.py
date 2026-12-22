@@ -168,19 +168,24 @@ def blossom(at, size, colour, shade, rng):
     return faces + [(shade if k == 0 else colour, [ring[k], ring[(k + 1) % 3], top]) for k in range(3)]
 
 
-def flower_groups(spots, high, rng):
-    """Blossoms in groups of three to five, all round the upper two thirds, standing just clear of the leaves."""
-    upper = [spot for spot in spots if high * 0.4 < spot[0][2] < high * 0.85]
-    rng.shuffle(upper)
+def group_places(spots):
+    """One spot for each group of blossoms, each in its own part of the way round and clear of the others."""
     chosen = []
-    for k in range(len(BUDS)):              # one group to each part of the way round
-        for at, out in upper:
+    for k in range(len(BUDS)):
+        for at, out in spots:
             angle = (atan2(at[1], at[0]) + pi / len(BUDS)) % (2 * pi)
             if int(angle / (2 * pi) * len(BUDS)) == k and all(leaf.length_of(leaf.plus(at, o, -1.0)) > 0.3 for o, _ in chosen):
                 chosen.append((at, out))
                 break
+    return chosen
+
+
+def flower_groups(spots, high, rng):
+    """Blossoms in groups of three to five, all round the upper two thirds, standing just clear of the leaves."""
+    upper = [spot for spot in spots if high * 0.4 < spot[0][2] < high * 0.85]
+    rng.shuffle(upper)
     faces = []
-    for (at, out), number in zip(chosen, BUDS):
+    for (at, out), number in zip(group_places(upper), BUDS):
         side = leaf.unit(leaf.cross(out, (0.0, 0.0, 1.0)))
         up = leaf.cross(side, out)
         for k in range(number):

@@ -109,8 +109,8 @@ def rose_flower(p, at, radius, rng):
     kit.globe(p, at + Vector((0.0, -radius * 0.7, radius * 0.2)), radius * 0.5, ROSE, rng)
 
 
-def climber(p, rng, flower, count, size):
-    """Stems winding up the front of a lattice from two roots, with leaves off them and flowers on them."""
+def climbing_stems(p, rng):
+    """Two stems winding up the front of a lattice; returns the places along them where leaves grow."""
     nodes = []
     for side in (-1.0, 1.0):
         line = [Vector((side * 0.25, -0.045, 0.0))]
@@ -120,6 +120,12 @@ def climber(p, rng, flower, count, size):
         for a, b in zip(line, line[1:]):
             kit.bar(p, a, b, 0.016, STEM, thin=0.9)
             nodes += [a.lerp(b, t) for t in (0.35, 0.8)]
+    return nodes
+
+
+def climber(p, rng, flower, count, size):
+    """Stems winding up the front of a lattice from two roots, with leaves off them and flowers on them."""
+    nodes = climbing_stems(p, rng)
     for n, at in enumerate(nodes):
         for k in range(3):
             angle = rng.uniform(-0.3, pi + 0.3) + (pi if rng.random() < 0.15 else 0.0)
