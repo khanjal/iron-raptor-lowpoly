@@ -117,9 +117,9 @@ Order: one or two pieces of each group first, then the rest in batches. New peop
 
 ## Varieties for everything (owner, 2026-12-21)
 
-Scenes use many copies of a model, and identical ones side by side look wrong. So every object, animal and thing gets varieties: another shape, proportion, part, wear or content, as options on the model or as further ids. A recolour alone does not count. On 2026-12-21, 428 of the library's 455 kinds had one model and no variants.
+Scenes use many copies of a model, and identical ones side by side look wrong. So every object, animal and thing gets varieties, of the kind that suits it. For simple things (mugs, books, crates, cushions, cans) a few ready-made colour templates can be enough. Things whose outline people notice (trees, houses, cars, animals, people, chairs) also need other shapes, parts, wear or contents, as options on the model or as further ids. A state is never only a colour: rotten or damaged must look it. On 2026-12-21, 428 of the library's 455 kinds had one model and no variants.
 
-After a group's redraw is in, it gets a variety pass, in this order: things used in numbers first (trees and plants, fences and crates, houses and their parts, cars, chairs and shelves, books and boxes, farm and wild animals, people), then what stands alone in a room, then one-offs (a large ship, an arcade machine). Aim for three to five per kind in the first tier and two or three in the second.
+After a group's redraw is in, it gets a variety pass, in this order: things used in numbers first (trees and plants, fences and crates, houses and their parts, cars, chairs and shelves, books and boxes, farm and wild animals, people), then what stands alone in a room, then one-offs (a large ship, an arcade machine). Aim for three to five per kind in the first tier and two or three in the second; the brief says for each kind whether colour templates are enough or it needs shapes.
 
 ## Food varieties (2026-12-21)
 
