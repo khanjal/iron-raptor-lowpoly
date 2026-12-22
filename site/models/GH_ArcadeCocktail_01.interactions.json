@@ -2,15 +2,52 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GH_ArcadeCocktail_01",
  "space": "blender",
- "parts": {},
- "slots": {},
+ "parts": {
+  "StickL": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.42,
+    0.08,
+    0.761
+   ],
+   "limit": 18,
+   "rest": 0.0
+  },
+  "StickR": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.42,
+    -0.08,
+    0.761
+   ],
+   "limit": 18,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.0,
+    -0.252,
+    0.31
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Light_Screen": {
    "kind": "light",
    "position": [
     0.0,
-    0.0,
-    0.7719
+    -0.0,
+    0.7124
    ],
    "colour": "cool",
    "range": 3,
@@ -23,8 +60,8 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.0,
-    0.498
+    -0.0,
+    0.4596
    ],
    "event": "arcade",
    "loop": true,

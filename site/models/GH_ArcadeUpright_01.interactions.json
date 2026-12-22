@@ -2,14 +2,40 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GH_ArcadeUpright_01",
  "space": "blender",
- "parts": {},
- "slots": {},
+ "parts": {
+  "Stick": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.17,
+    -0.3,
+    0.9327
+   ],
+   "limit": 18,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.0,
+    -0.31,
+    0.4
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Light_Screen": {
    "kind": "light",
    "position": [
     0.0,
-    -0.3389,
+    -0.3379,
     1.225
    ],
    "colour": "cool",
@@ -23,7 +49,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.1703,
+    -0.1677,
     1.05
    ],
    "event": "arcade",

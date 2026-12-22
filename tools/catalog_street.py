@@ -147,7 +147,7 @@ BIN_ROWS = {
     "GR_LitterBin_01": _row("Street litter bin", FURNITURE_TYPE + "litter-bin", "new litter trash bin street slats dome park"),
 }
 SIGN_MORE_ROWS = {
-    "GR_RailCrossing_01": _row("Railway crossing signal", SIGN_TYPE + "rail-crossing", "new railway rail crossing crossbuck lamps bell"),
+    "GR_RailCrossing_01": _row("Railroad crossing signal", SIGN_TYPE + "rail-crossing", "new railroad railway rail crossing crossbuck lamps bell"),
     "GR_StreetSign_01": _row("Street name post", SIGN_TYPE + "street-name", "new street name sign post blades blank"),
     "GR_Sign_Yard_01": _row("No trespassing sign", SIGN_TYPE + "yard", "new sign yard no trespassing hand stake keep out"),
     "GR_Sign_Warning_01": _row("Radiation warning sign", SIGN_TYPE + "yard", "new sign radiation warning trefoil hazard stake"),
@@ -193,7 +193,7 @@ ROAD_ROWS = {
     "GR_Road_T_01": _row("Road, T junction", ROAD_TYPE, "new road street junction intersection sidewalk modular"),
     "GR_Road_Crossroads_01": _row("Road, crossroads", ROAD_TYPE, "new road street crossroads intersection sidewalk modular"),
     "GR_Road_Manhole_01": _row("Road with manhole", ROAD_TYPE, "new road street manhole sewer shaft cover modular"),
-    "GR_Road_RailCrossing_01": _row("Road over a railway", ROAD_TYPE, "new road rail railway level crossing track modular"),
+    "GR_Road_RailCrossing_01": _row("Road with railroad crossing", ROAD_TYPE, "new road rail railroad railway level crossing track modular"),
 }
 WALK_ROWS = {
     "GR_Sidewalk_01": _row("Sidewalk", WALK_TYPE, "new sidewalk pavement curb kerb modular"),
@@ -209,9 +209,9 @@ WALK_ROWS = {
     "GR_StormGrate_01": _row("Storm drain grate", GROUND_TYPE + "drain", "new storm drain grate grating iron sewer"),
 }
 RAIL_ROWS = {
-    "GR_RailTrack_01": _row("Railway track", RAIL_TYPE + "track", "new rail railway track sleepers ballast modular"),
-    "GR_RailBuffer_01": _row("Buffer stop", RAIL_TYPE + "buffer", "new rail railway buffer stop end track"),
-    "GR_RailGate_01": _row("Level crossing gate", RAIL_TYPE + "gate", "new rail railway crossing gate barrier arm lamps"),
+    "GR_RailTrack_01": _row("Railroad track", RAIL_TYPE + "track", "new rail railroad railway track ties sleepers ballast modular"),
+    "GR_RailBuffer_01": _row("Track bumper", RAIL_TYPE + "buffer", "new rail railroad railway buffer bumper stop end track"),
+    "GR_RailGate_01": _row("Railroad crossing gate", RAIL_TYPE + "gate", "new rail railroad railway level crossing gate barrier arm lamps"),
     "GR_Footbridge_01": _row("Timber footbridge", BRIDGE_TYPE + "footbridge", "new bridge footbridge timber wooden handrail park"),
     "GR_Culvert_01": _row("Pipe culvert", BRIDGE_TYPE + "culvert", "weathered culvert pipe drain headwall ditch"),
 }
