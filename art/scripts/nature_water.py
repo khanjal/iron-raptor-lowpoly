@@ -326,7 +326,7 @@ def lichen_boulder():
 OVATE = ((0.1, 0.55, 0.08), (0.3, 1.0, 0.18), (0.55, 0.92, 0.16), (0.8, 0.5, 0.06))
 SEED_LEAF = ((0.18, 0.75), (0.55, 1.0), (0.86, 0.66))
 TRUE_LEAF = ((0.16, 0.7), (0.42, 1.0), (0.6, 0.68), (0.66, 0.74))
-GREENS = (("leaf_dark", "plant_green", "corn_leaf", "corn_leaf"), ("plant_green", "grass", "corn_leaf", "corn_leaf"),
+GREENS = (("plant_green", "plant_green", "corn_leaf", "corn_leaf"), ("plant_green", "grass", "corn_leaf", "corn_leaf"),
           ("grass", "corn_green", "corn_leaf", "corn_leaf"))
 
 
@@ -558,6 +558,9 @@ def slab_pool():
     _pebble(p, (-0.11, -0.05, 0.068), 0.016, PALE_ROCK)
     basin.water(p, 0.145)
     _raise_to(p, 0.2)
+    for bm in p.parts.values():             # the slab reaches further right than left: its middle goes to the origin
+        for vert in bm.verts:
+            vert.co.x -= 0.061
     return p
 
 
@@ -817,10 +820,10 @@ def _bridge(samples):
 
 
 # pale peeled and bark sticks in turn: (bark, gnawed wood, broken wood)
-FRESH = (("laminate", "cream", "tan_uniform"), ("bark", "laminate", "tan_uniform"), ("tan_uniform", "cream", "laminate"),
-         ("fabric_brown", "laminate", "tan_uniform"), ("laminate", "cream", "tan_uniform"), ("wood_dark", "laminate", "tan_uniform"))
+FRESH = (("laminate", "cream", "laminate"), ("bark", "laminate", "laminate"), ("laminate", "cream", "laminate"),
+         ("bark", "laminate", "laminate"), ("laminate", "cream", "laminate"), ("wood_dark", "laminate", "laminate"))
 WORN_STICKS = (("wood_grey", "hair_grey", "dead_wood"), ("dead_wood", "wood_grey", "wood_grey"), ("bark", "dead_wood", "dead_wood"),
-               ("fur_grey", "hair_grey", "dead_wood"), ("wood_dark", "dead_wood", "wood_grey"))
+               ("wood_grey", "hair_grey", "dead_wood"), ("bark", "dead_wood", "wood_grey"))
 
 
 def _thickness(rng, n):

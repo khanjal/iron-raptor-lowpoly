@@ -2300,5 +2300,8 @@
   "$main": "Pipe",
   "concrete": "Headwalls",
   "office_grey": "Coping"
+ },
+ "NT_SnowDrift_02": {
+  "$main": "Snow"
  }
 }

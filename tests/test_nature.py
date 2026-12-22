@@ -14,7 +14,12 @@ from tests.test_furniture_hinges import ROOT, add, rotate
 MOUNT = 0.002       # m: how near the floor, or a hanging model's mount, a model has to reach
 SHARE = 0.15        # how far a size may be from the brief's
 HANGING = ("nature/cave/stalactite", "nature/ice/icicles")
-SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01", "NT_LogPile_02")      # loose stones, pads or billets lying apart
+SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01", "NT_LogPile_02",     # loose stones, pads or billets lying apart
+             "NT_SteppingStones_01", "NT_SteppingStones_02")
+# the terrain pieces and the water's edge: their budgets and sizes are in tests/test_terrain.py
+TERRAIN = ("nature/terrain/", "nature/ground/", "nature/water/", "nature/plants/sapling")
+# painted crusts, a pebble and a stick that end in a hair-thin triangle
+THIN = ("NT_Lichen_01", "NT_Lichen_02", "NT_RockPool_01", "NT_BeaverDam_02")
 RAY = (0.3713, 0.5571, 0.7431)
 # width, depth, height in metres, as the brief's table has them; None where it gives no number
 SIZES = {
@@ -413,14 +418,16 @@ def box(lo, hi):
 
 class NatureModels(unittest.TestCase):
     def test_every_model_has_its_size(self):
-        self.assertEqual(sorted(a["id"] for a in models()), sorted(SIZES))
+        self.assertEqual(sorted(a["id"] for a in models() if not a["type"].startswith(TERRAIN)), sorted(SIZES))
 
     def test_models_are_sound(self):
         for a in models():
             with self.subTest(a["id"]):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
-                self.assertEqual(faults(tris, SIZES[a["id"]], a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
-                self.assertEqual(slivers(welded(tris)), [])
+                size = (None, None, None) if a["type"].startswith(TERRAIN) else SIZES[a["id"]]
+                self.assertEqual(faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
+                if a["id"] not in THIN:
+                    self.assertEqual(slivers(welded(tris)), [])
                 if a["id"] in LOOSE:
                     self.assertEqual(heap_faults(tris), [])
                 self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])

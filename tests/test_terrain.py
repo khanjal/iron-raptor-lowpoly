@@ -189,7 +189,7 @@ SHORE_ENDS = (("NT_Shore_Straight_01", 0, -1.5), ("NT_Shore_Straight_01", 0, 1.5
 DAM_ENDS = (("NT_BeaverDam_01", 0, -1.5), ("NT_BeaverDam_01", 0, 1.5), ("NT_BeaverDam_02", 0, -0.9))
 CLEAR_WATER = (8, 8)                                     # the palette cell of `clear_water`
 # places (x, z) where one looks down through the water at bare floor
-FLOOR_AT = {"NT_RockPool_01": ((0.0, -0.02),), "NT_RockPool_02": ((-0.05, 0.08),),
+FLOOR_AT = {"NT_RockPool_01": ((0.0, -0.02),), "NT_RockPool_02": ((-0.11, 0.08),),
             "NT_Shore_Straight_01": ((0.0, 1.0), (-1.2, 1.3)), "NT_Shore_Corner_01": ((0.5, 0.8),)}
 DEPTH = 0.03                                             # m of water over that floor, at least
 
