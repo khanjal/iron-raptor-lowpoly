@@ -1,11 +1,14 @@
 """The alien races together: three of each, rigged with their clips and within budget, told apart by their black shapes, and every race
 looked at by its own tests/test_alien_<race>.py (what each model is held to is in tests/aliencheck.py)."""
 import json
+import re
 import unittest
 from itertools import combinations
 from pathlib import Path
 
 from tests import alienlimbs, glbrig
+from tests.test_flush_marks import triangles
+from tools import paints
 
 MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
 MANIFEST = MODELS.parent / "manifest.json"
@@ -78,6 +81,17 @@ class Group(unittest.TestCase):
             with self.subTest(a=a, b=b):
                 overlap = [len(x & y) / len(x | y) for x, y in zip(shapes[a], shapes[b])]
                 self.assertLess(min(overlap), ALIKE)
+
+    def test_swatches_name_the_colours_the_scripts_ask_for(self):
+        """A colour is a place in the palette: appended to by two branches at once, a built model would show another's colour."""
+        names = [name for name, _ in paints.palette_entries()]
+        asked = set()
+        for script in (MODELS.parents[1] / "art" / "scripts").glob("alien_*.py"):
+            asked.update(re.findall(r'"([a-z]+(?:_[a-z]+)*)"', script.read_text(encoding="utf-8")))
+        for a in self.assets:
+            with self.subTest(a["id"]):
+                used = {names[swatch] for swatch, _ in triangles(MODELS / f"{a['id']}.glb")}
+                self.assertEqual(used - asked, set())
 
     def test_every_alien_is_looked_at_by_its_race(self):
         tested = {p.stem for p in Path(__file__).parent.glob("test_alien_*.py")}

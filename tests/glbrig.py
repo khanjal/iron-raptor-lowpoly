@@ -25,7 +25,10 @@ def accessor(doc, binary, index):
     width = WIDTHS[acc["type"]]
     start = view.get("byteOffset", 0) + acc.get("byteOffset", 0)
     stride = view.get("byteStride") or size * width
-    return [struct.unpack_from("<%d%s" % (width, code), binary, start + i * stride) for i in range(acc["count"])]
+    layout = "<%d%s" % (width, code)
+    if stride == size * width:                        # packed: read the run of them in one go
+        return list(struct.iter_unpack(layout, binary[start:start + stride * acc["count"]]))
+    return [struct.unpack_from(layout, binary, start + i * stride) for i in range(acc["count"])]
 
 
 def between(output, key):

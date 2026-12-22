@@ -11,6 +11,8 @@ tools/catalog.PAINTS declares, per model, its paintable parts (a part = a palett
                         presets={"Green": dict(was="FD_Apple_Green_01", set={"Skin": "#8FBF3A"})})
 
 `was` is the id of the model that used to be built for the preset (old links keep working); `set` gives a swatch name or a hex per part.
+A preset may also recolour swatches that have no colour box, `also={swatch name: swatch name or hex}` (a season turns every green, not only
+the five that are parts); the manifest lists their indices in the paint's `also`.
 
     python tools/paints.py check [DIR]  # (DIR = a folder of GLBs instead of site/models; it must be inside the project) every preset with a `was` whose GLB is still around must equal the swap worked out from the two GLBs
     python tools/paints.py A B        # print the swap that turns GLB A into GLB B, or say why it is not a pure recolour
@@ -54,6 +56,29 @@ def colour(value, entries):
     raise ValueError(f"{value!r} is neither a swatch name nor a #RRGGBB colour")
 
 
+def part_swaps(name, given, parts, entries):
+    """{swatch index: hex} of the colours a preset gives to the model's parts."""
+    index = {row["part"]: row["swatch"] for row in parts}
+    swap = {}
+    for part, value in given.items():
+        if part not in index:
+            raise ValueError(f"preset {name}: {part} is not a part of the model")
+        swap[str(index[part])] = colour(value, entries)
+    return swap
+
+
+def also_swaps(name, also, parts, entries):
+    """{swatch index: hex} of the colours a preset gives to swatches that have no colour box."""
+    names = [n for n, _ in entries]
+    boxed = {names[row["swatch"]] for row in parts}
+    swap = {}
+    for swatch, value in also.items():
+        if swatch not in names or swatch in boxed:
+            raise ValueError(f"preset {name}: {swatch} is not a swatch outside the parts")
+        swap[str(names.index(swatch))] = colour(value, entries)
+    return swap
+
+
 def resolve(spec, entries):
     """One catalog.PAINTS entry -> (paintable, paints) as the manifest stores them.
     paintable: [{part, swatch, hex}]; paints: [{name, hex (the chip), swap {swatch index: hex}, was?}], the model's own paint first with an empty swap."""
@@ -65,18 +90,15 @@ def resolve(spec, entries):
         parts.append({"part": part, "swatch": names.index(swatch), "hex": entries[names.index(swatch)][1]})
     out = [{"name": spec["base"], "hex": parts[0]["hex"], "swap": {}}]
     for name, p in spec["presets"].items():
-        swap = {}
-        for part, value in p["set"].items():
-            row = next((x for x in parts if x["part"] == part), None)
-            if row is None:
-                raise ValueError(f"preset {name}: {part} is not a part of the model")
-            swap[str(row["swatch"])] = colour(value, entries)
+        swap = {**part_swaps(name, p["set"], parts, entries), **also_swaps(name, p.get("also", {}), parts, entries)}
         if not swap:
             raise ValueError(f"preset {name} sets nothing")
         chip = swap.get(str(parts[0]["swatch"]), parts[0]["hex"])
         entry = {"name": name, "hex": chip, "swap": swap}
         if p.get("was"):
             entry["was"] = p["was"]
+        if p.get("also"):
+            entry["also"] = [names.index(swatch) for swatch in p["also"]]
         out.append(entry)
     return parts, out
 
