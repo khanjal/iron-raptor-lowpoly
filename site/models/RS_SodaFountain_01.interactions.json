@@ -1,0 +1,88 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_SodaFountain_01",
+ "space": "blender",
+ "parts": {
+  "Lever_1": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.2875,
+    -0.1,
+    0.511
+   ],
+   "limit": 14.0,
+   "rest": 0.0
+  },
+  "Lever_2": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.1725,
+    -0.1,
+    0.511
+   ],
+   "limit": 14.0,
+   "rest": 0.0
+  },
+  "Lever_3": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.0575,
+    -0.1,
+    0.511
+   ],
+   "limit": 14.0,
+   "rest": 0.0
+  },
+  "Lever_4": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0575,
+    -0.1,
+    0.511
+   ],
+   "limit": 14.0,
+   "rest": 0.0
+  },
+  "Lever_5": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.1725,
+    -0.1,
+    0.511
+   ],
+   "limit": 14.0,
+   "rest": 0.0
+  },
+  "Lever_6": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.2875,
+    -0.1,
+    0.511
+   ],
+   "limit": 14.0,
+   "rest": 0.0
+  },
+  "Lid": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.306,
+    0.808
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "traits": [
+  "power"
+ ]
+}
