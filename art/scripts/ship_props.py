@@ -215,7 +215,7 @@ def navscreen(name="GV_ShipNavScreen_01"):
     for i in range(4):
         a, b = (xs[i], ys[i]), (xs[i + 1], ys[i + 1])
         put(p, solid([[(x, y + d, z) for x, y, z in ((*a, 0.9), (*b, 0.9), (*b, 2.1), (*a, 2.1))] for d in (0.0, 0.1)]), DARK)
-        put(p, solid([[(x, y + d, z) for x, y, z in ((*a, 1.0), (*b, 1.0), (*b, 2.0), (*a, 2.0))] for d in (-0.012, 0.0)]), "screen")
+        p.poly("screen", [(x, y - 0.002, z) for x, y, z in ((*a, 1.0), (*b, 1.0), (*b, 2.0), (*a, 2.0))], facing=(0, -1, 0))   # just off its backing
     course = [(-0.7, -0.055, 1.2), (-0.3, 0.045, 1.55), (0.15, 0.08, 1.4), (0.65, 0.0, 1.78)]
     chain(p, CYAN, course, 0.025)
     for q, colour in zip(course, (ACID, CYAN, CYAN, AMBER)):
