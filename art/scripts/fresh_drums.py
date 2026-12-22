@@ -177,11 +177,12 @@ def _rust_patches():
         marks.append((RUST, [(angle - wide, hoop - 0.012), (angle - wide * 0.3, hoop - 0.028), (angle - 2, hoop - drop),
                              (angle + 3, hoop - drop * 0.55), (angle + wide * 0.4, hoop - 0.032), (angle + wide, hoop - 0.006),
                              (angle + wide * 0.7, hoop + 0.014), (angle - wide * 0.6, hoop + 0.011)]))
-    marks.append((RUST, [(190, 0.352), (207, 0.384), (226, 0.421), (244, 0.459), (266, 0.507), (259, 0.534), (238, 0.501), (222, 0.466),
-                         (204, 0.434), (192, 0.398)]))
-    marks.append((RUST_DARK, [(204, 0.39), (222, 0.423), (241, 0.468), (252, 0.497), (236, 0.482), (218, 0.446), (207, 0.418)]))
-    marks.append((RUST, [(214, 0.853), (236, 0.846), (251, 0.868), (238, 0.879), (221, 0.876)]))
-    return marks
+    return marks + [
+        (RUST, [(190, 0.352), (207, 0.384), (226, 0.421), (244, 0.459), (266, 0.507), (259, 0.534), (238, 0.501), (222, 0.466),
+                (204, 0.434), (192, 0.398)]),
+        (RUST_DARK, [(204, 0.39), (222, 0.423), (241, 0.468), (252, 0.497), (236, 0.482), (218, 0.446), (207, 0.418)]),
+        (RUST, [(214, 0.853), (236, 0.846), (251, 0.868), (238, 0.879), (221, 0.876)]),
+    ]
 
 
 def _dented_wall(p):
@@ -275,7 +276,7 @@ def rain_barrel():
     """A rain barrel: bulged and ribbed, a domed lid with a sunk mesh inlet and a handle, a brass tap low on the front, an overflow stub."""
     p = Prop("GC_RainBarrel_01")
     inlay.turned(p, BARREL, BARREL_PROFILE, 14)
-    lid = [ring for ring in ((0.868, 0.27), (0.888, 0.268), (0.912, 0.19), (0.918, 0.125), (0.914, 0.112), (0.894, 0.108))]
+    lid = ((0.868, 0.27), (0.888, 0.268), (0.912, 0.19), (0.918, 0.125), (0.914, 0.112), (0.894, 0.108))
     rings = [inlay.ring(14, r, z) for z, r in lid]
     inlay.shell(p, rings, lambda i, k: BARREL, caps=(BARREL, BLACK))
     for k in range(4):

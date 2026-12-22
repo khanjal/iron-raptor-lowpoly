@@ -34,7 +34,8 @@ def _leaf(p, base, outline, at, thick, marks, edge, inner=()):
         inlay.face(p, colour, [at(*points[n], -thick / 2) for n in (k, j, i)])
         for a, b in ((i, j), (j, k), (k, i)):
             used[(a, b)] = True
-    for a, b in used:
+    for side in used:
+        a, b = side
         (au, av), (bu, bv) = points[a], points[b]
         shared = abs(au - bu) < 1e-6 and any(abs(au - cut) < 1e-6 for cut in inner)
         if (b, a) not in used and not shared:

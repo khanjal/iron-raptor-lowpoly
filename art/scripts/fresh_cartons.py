@@ -65,7 +65,7 @@ def _on(corners, weights, lift=0.0015):
     return a * weights[0] + b * weights[1] + c * weights[2] + normal * lift
 
 
-def _crushed_walls(pts):
+def _crushed_walls():
     """The four creased walls of the sagging box as (colour, point names): each a fan of folded planes over a damp foot."""
     walls = (
         (["F0", "G0", "F1", "K", "T1", "T0"], "Cf", ["B0", "B1"]),
@@ -80,24 +80,31 @@ def _crushed_walls(pts):
     return faces
 
 
-def _closed_skin(p, faces, pts):
-    """Adds a closed skin with every face turned outwards: each takes the winding its neighbour across a shared edge asks for (a direction
-    per face goes wrong on a fold that leans back, and the box is then see-through there)."""
+def _sides(names):
+    return zip(names, names[1:] + names[:1])
+
+
+def _same_winding(faces):
+    """The faces' point names, all wound the same way round: each takes the winding its neighbour across a shared edge asks for."""
     edges = {}
     for n, (_, names) in enumerate(faces):
-        for a, b in zip(names, names[1:] + names[:1]):
+        for a, b in _sides(names):
             edges.setdefault(frozenset((a, b)), []).append(n)
     wound, queue = {0: faces[0][1]}, [0]
     while queue:
-        names = wound[queue.pop()]
-        for a, b in zip(names, names[1:] + names[:1]):
-            for n in edges[frozenset((a, b))]:
-                if n in wound:
-                    continue
+        for a, b in _sides(wound[queue.pop()]):
+            for n in [n for n in edges[frozenset((a, b))] if n not in wound]:
                 other = faces[n][1]
                 same_way = other[(other.index(a) + 1) % len(other)] == b
                 wound[n] = other[::-1] if same_way else other
                 queue.append(n)
+    return wound
+
+
+def _closed_skin(p, faces, pts):
+    """Adds a closed skin with every face turned outwards (a direction per face goes wrong on a fold that leans back, and the box is then
+    see-through there)."""
+    wound = _same_winding(faces)
     volume = 0.0
     for names in wound.values():
         first = Vector(pts[names[0]])
@@ -119,7 +126,7 @@ def box_crushed():
         "Cl": (-0.226, 0.0, 0.19), "M0": (-0.23, 0.0, 0.318), "M1a": (0.212, -0.016, 0.238), "M1b": (0.222, 0.016, 0.244),
         "D": (0.19, 0.0, 0.2), "Qa": (0.0, -0.004, 0.268), "Qb": (0.0, 0.004, 0.268),
     }
-    faces = _crushed_walls(pts) + [(DARK, ["B0", "B1", "B2", "B3"])]
+    faces = _crushed_walls() + [(DARK, ["B0", "B1", "B2", "B3"])]
     top = (("T0", "T1", "Qa"), ("T0", "Qa", "M0"), ("T1", "M1a", "Qa"), ("M0", "Qb", "T3"), ("Qb", "T2", "T3"), ("Qb", "M1b", "T2"))
     faces += [(CARD, list(tri)) for tri in top]
     faces += [(DARK, list(tri)) for tri in (("M0", "Qa", "Qb"), ("Qa", "M1a", "D"), ("Qa", "D", "Qb"), ("Qb", "D", "M1b"))]

@@ -34,7 +34,11 @@
     0.602
    ],
    "limit": -240,
-   "rest": -200
+   "rest": -200,
+   "under": [
+    "FlapFront",
+    "FlapBack"
+   ]
   },
   "FlapRight": {
    "kind": "hinge",
@@ -45,7 +49,11 @@
     0.602
    ],
    "limit": 240,
-   "rest": 115
+   "rest": 115,
+   "under": [
+    "FlapFront",
+    "FlapBack"
+   ]
   }
  },
  "slots": {}

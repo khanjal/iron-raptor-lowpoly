@@ -128,7 +128,8 @@ def slab(p, base, outline, place, depth, marks=(), holes=(), back_colour=None):
         face(p, plain, [back[n] for n in (k, j, i)])
         for a, b in ((i, j), (j, k), (k, i)):
             edges[(a, b)] = True
-    for a, b in edges:
+    for edge in edges:
+        a, b = edge
         if (b, a) not in edges:
             face(p, plain, [place(*points[b]), place(*points[a]), back[a], back[b]])
 

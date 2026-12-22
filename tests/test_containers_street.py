@@ -84,6 +84,14 @@ class ContainersAndStreet(unittest.TestCase):
                 self.assertLessEqual(closest_on_line(mesh[""], mesh[role], part), REACH, "the body misses the hinge line")
                 self.assertLessEqual(closest_on_line(mesh[role], mesh[role], part), REACH, "the part misses the hinge line")
 
+    def test_a_boxs_short_flaps_wait_for_the_long_ones(self):
+        boxes = [a for a in pieces().values() if "FlapLeft" in a.get("parts", {})]
+        self.assertEqual(len(boxes), 3)
+        for asset in boxes:
+            for role, part in asset["parts"].items():
+                with self.subTest(model=asset["id"], part=role):
+                    self.assertEqual(part.get("under", []), ["FlapFront", "FlapBack"] if role in ("FlapLeft", "FlapRight") else [])
+
     def test_drawers_stay_in_their_cases(self):
         for asset, role, part in moving("slide"):
             with self.subTest(model=asset["id"], part=role):
