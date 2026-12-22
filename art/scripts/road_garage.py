@@ -4,7 +4,7 @@ creeper, oil drain, oil racks and battery charger. Tires and the tire rack are i
 Fronts face -Y, origin mid-base. Brief: docs/assets/briefs/roadside.md (C). Parts of every model are listed in its function's docstring.
 """
 
-from math import cos, pi, radians, sin, tau
+from math import cos, radians, sin, tau
 from pathlib import Path
 import sys
 

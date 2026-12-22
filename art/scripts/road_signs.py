@@ -274,6 +274,15 @@ def _post_frame(p, broken=False):
         _bar(p, TRIM, (2.75, y, z), (3.2, y, z), 0.025, n=4)
 
 
+def _slat_end(a, lean, low, high):
+    """Where the slat rising from a ends, (x, z): at the top rail, or short of it at the skirt's end."""
+    b = a + lean * (high - low) * 0.8
+    if -2.6 <= b <= 2.6:
+        return b, high
+    limit = 2.6 if b > 0 else -2.6
+    return limit, low + (high - low) * (limit - a) / (b - a)
+
+
 def _lattice_skirt(p, gone=()):
     """Crossed slats between two rails under the walk; `gone` lists slats that have dropped out."""
     low, high = 0.25, 1.75
@@ -282,16 +291,11 @@ def _lattice_skirt(p, gone=()):
     count = 0
     for lean, y in ((1, 0.0), (-1, 0.035)):
         for i in range(10):
-            x = -2.7 + i * 0.6
-            a, b = x, x + lean * (high - low) * 0.8
-            z0, z1 = low, high
-            if b > 2.6 or b < -2.6:
-                limit = 2.6 if b > 0 else -2.6
-                z1 = low + (high - low) * (limit - a) / (b - a)
-                b = limit
+            a = -2.7 + i * 0.6
+            b, top = _slat_end(a, lean, low, high)
             count += 1
-            if count not in gone and z1 - z0 > 0.2 and abs(a) <= 2.7:
-                _bar(p, TRIM, (a, y, z0), (b, y, z1), 0.025, n=4)
+            if count not in gone and top - low > 0.2 and abs(a) <= 2.7:
+                _bar(p, TRIM, (a, y, low), (b, y, top), 0.025, n=4)
 
 
 def poster_board():

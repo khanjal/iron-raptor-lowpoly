@@ -10,6 +10,9 @@ A family below is a set of presets by role, so that the models of one diner, sta
 import paints
 
 COMMON_TAGS = "roadside highway"
+# the condition the browser filters by: "new" unless a model is listed here
+CONDITIONS = {"FuelPump_06": "damaged", "Billboard_03": "damaged", "TireStack_02": "weathered", "MileMarker_02": "weathered",
+              **dict.fromkeys(("Milkshake_01", "Milkshake_02", "ServingTray_01", "Breakfast_01", "Breakfast_02", "Breakfast_03", "BluePlate_01"), "fresh")}
 HEX = dict(paints.palette_entries())
 
 BUILD_ROAD, ASSETS_ROAD, PAINTS_ROAD = {}, {}, {}
@@ -19,7 +22,7 @@ def _group(name, script, tags, rows):
     """One build group. Each row is (id, name, type, extra tags, variant group or None); `tags` go on every model of the group."""
     BUILD_ROAD[name] = {"script": script, "ids": [f"RS_{row[0]}" for row in rows]}
     for aid, label, type_, extra, group in rows:
-        words = f"{COMMON_TAGS} {tags} {extra}".split()
+        words = f"{COMMON_TAGS} {tags} {extra} {CONDITIONS.get(aid, 'new')}".split()
         ASSETS_ROAD[f"RS_{aid}"] = {"name": label, "type": f"roadside/{type_}", "tags": " ".join(dict.fromkeys(words)),
                                     "group": f"rs-{group}" if group else None}
 
@@ -205,7 +208,10 @@ _group("road_trucks2", "road_trucks2.py", "truck semi vehicle", (
     ("SemiTruck_03", "Semi tractor, 1950s day cab", "trucks/tractor", "vintage retro big rig diesel", "semi-truck"),
 ))
 
-# road_trucks3.py: TowTruck_01 and FuelTruck_01 get a group here once its MODELS has them (and their paint under "trucks and trailers")
+_group("road_trucks3", "road_trucks3.py", "truck vehicle", (
+    ("TowTruck_01", "Tow truck with boom", "trucks/wrecker", "wrecker hook breakdown recovery", None),
+    ("FuelTruck_01", "Fuel delivery truck", "trucks/tanker", "gasoline diesel hose reel", None),
+))
 
 _group("road_trailers", "road_trailers.py", "trailer truck freight", (
     ("Trailer_Reefer_01", "Refrigerated trailer", "trailers/van", "reefer semi cold", "trailer"),
@@ -435,8 +441,8 @@ _paint("DinerClock_01", "Red neon", "Neon tube:glow_red:n1|Face:porcelain|Case:m
 
 # ----- counter machines ------------------------------------------------------------------------------------------------------------
 
-_paint("CoffeeBrewer_01", "Chrome", "Body:metal_galv:a|Warmers and basket:black+rubber|Black handle:shoe_black|Orange handle:food_orange", DINER)
-_paint("CoffeeUrn_01", "Chrome", "Base stripe:label_red:a|Base:office_dark:e|Tanks and lids:metal_galv|Bands and fittings:metal_dark|Taps and knobs:black", DINER,
+_paint("CoffeeBrewer_01", "Chrome", "Body:metal_galv:a|Warmers and basket:black+rubber|Regular handle:shoe_black|Decaf handle:food_orange", DINER)
+_paint("CoffeeUrn_01", "Chrome", "Base stripe:label_red:a|Base:office_dark:e|Tanks and lids:metal_galv|Bands and fittings:metal_dark|Faucets and knobs:black", DINER,
        Copper="- - copper - -")
 _paint("EspressoMachine_01", "Red and chrome", "Side cheeks:label_red:a|Cup stripes:cloth_red:a2|Cups:porcelain:l|Case:metal_galv|Handles and knobs:black", DINER)
 _paint("CoffeePot_01", "Black handle", "Handle:black", Orange_handle="food_orange", Green_handle="tractor_green", Brown_handle="wood_dark")
@@ -445,7 +451,7 @@ _paint("SodaFountain_01", "Stainless", "Cabinet:metal_galv:a|Head panel:office_d
 _paint("SodaFountain_02", "Marble", "Counter block:porcelain:t|Veins:hair_grey|Plinth:office_grey:a|Arms and grate:metal_galv+fur_grey", DINER)
 _paint("IceCreamFreezer_01", "White and pink", "Front stripe:fabric_pink:a|Cabinet:enamel_white:l|Thin stripe:trailer_teal:a2|Kickplate:office_dark|Deck and lids:metal_galv",
        DINER)
-_paint("CashRegister_01", "Brass", "Body and drawer:copper|Marble shelf:porcelain|Trim and crank:metal_galv|Red keys:label_red|Plain keys:paint_white",
+_paint("CashRegister_01", "Brass", "Body and drawer:copper|Marble shelf:porcelain|Trim and crank:metal_galv|Right keys:label_red|Plain keys:paint_white",
        Nickel="#B8BEC4 - - - -", Gilt="gold - - - -", Black_enamel="#2A2A2E - - - -", Green_enamel="#3F6A52 - - - -")
 _paint("CashRegister_02", "Cream", "Body:enamel_cream|Drawer front:office_grey|Keyboard and pole:office_dark|Side keys:fabric_blue",
        Gray="#B8BBBE #8A8D91 - -", Black="#2A2A2E #5C6066 #1B1B1E -", White="enamel_white enamel_white - -")
@@ -469,9 +475,9 @@ _paint("StrawJar_01", "Red stripes", "Straw stripes:label_red|Straws:paint_white
        Yellow_stripes="paint_yellow - -", Pink_stripes="#E58FAA - -")
 _paint("SqueezeBottles_01", "Classic", "Ketchup bottle:label_red|Ketchup cap:cap_red|Mustard bottle:paint_yellow",
        Barbecue="rust_dark dark_brown -", Green_relish="- - tractor_green", White_mayo="- - #EBDDB5")
-_paint("CondimentCaddy_01", "Chrome wire", "Wire:metal_galv:a|Mustard:paint_yellow|Pink packets:pink|Blue packets:fabric_blue", DINER, Black_wire="#2A2A2E - - -")
+_paint("CondimentCaddy_01", "Chrome wire", "Wire:metal_galv:a|Mustard:paint_yellow|Sweetener packets:pink|Middle packet:fabric_blue", DINER, Black_wire="#2A2A2E - - -")
 _paint("CondimentCaddy_02", "Chrome wire", "Wire:metal_galv:a|Front menu:navy:e|Mustard:paint_yellow|Napkins:paper", DINER, Black_wire="#2A2A2E - - -")
-_paint("CakeStand_01", "White china", "Rim band:cloth_red:a|Stand:porcelain:l|Knob:metal_galv|Pink icing:pink|Brown icing:fabric_brown", DINER)
+_paint("CakeStand_01", "White china", "Rim band:cloth_red:a|Stand:porcelain:l|Knob:metal_galv|Strawberry icing:pink|Chocolate icing:fabric_brown", DINER)
 _paint("TipJar_01", "Bills and coins", "Bills:fabric_green|Coins:gold", Blue_bills="#5A7A98 -", Silver_coins="- #B8BEC4")
 _paint("CoffeeCup_01", "Red stripes", "Stripes:cloth_red:a|Cup and saucer:porcelain:l|Coffee:hair_black|Spoon:metal_galv", DINER)
 _paint("DinerMenu_01", "Navy", "Covers:navy:a|Headings:label_red:a2|Pages:paper|Text lines:hair_grey", DINER, Black="#2A2A2E - - -")
@@ -485,7 +491,7 @@ _paint("Breakfast_01 Breakfast_02 Breakfast_03 BluePlate_01", "Red band", "Rim b
 _paint("Griddle_01", "Stainless", "Case and guard:metal_galv|Legs:office_grey|Stand shelf:siding_grey|Knobs and handles:black",
        Black_enamel="#2A2A2E #5C6066 - -", Red_knobs="- - - label_red", aged=("Grimy",))
 _paint("DeepFryer_01", "Stainless", "Cabinet and tank:metal_galv|Knobs and grips:black|Oil:golden", Black_enamel="#2A2A2E - -", Red_grips="- label_red -", aged=("Grimy",))
-_paint("RangeHood_01", "Stainless", "Canopy:metal_galv|Filters:office_grey", Copper="copper #8A5030", Black="#2A2A2E #5C6066", aged=("Grimy",))
+_paint("RangeHood_01", "Stainless", "Canopy:metal_galv|Filters:office_grey|Duct collar:fur_grey|Fire pipe:label_red", Copper="copper #8A5030", Black="#2A2A2E #5C6066", aged=("Grimy",))
 _paint("RangeCooker_01", "Stainless", "Body:metal_galv|Legs and hinges:office_grey|Door handles:hair_grey|Stock pot:grey_cat|Knobs and handles:black",
        Black_enamel="#2A2A2E - - - -", Red_enamel="label_red - - - -", Blue_enamel="truck_blue - - - -", aged=("Grimy",))
 _paint("ToasterConveyor_01", "Stainless", "Cheeks and cover:metal_galv|Belt and tray:office_grey+siding_grey|Knobs:black", Black="#2A2A2E - -", Red="label_red - -",
@@ -539,6 +545,10 @@ _paint("WheelChocks_01", "Yellow", "Wedges:paint_yellow:a|Rope:straw|Rope eyes:m
 _paint("SemiTruck_01", "Red and white", "Body:cloth_red:a|Stripe:paint_white:s|Fuel tanks:office_grey|Rims and hubs:beard_grey|Bumper and grille:metal_galv", TRUCK)
 _paint("SemiTruck_02", "Blue and white", "Cab:truck_blue:a|Stripe:paint_white:s|Fuel tanks:office_grey|Rims and hubs:beard_grey|Bumper and grille:metal_galv", TRUCK)
 _paint("SemiTruck_03", "Green and cream", "Cab and fenders:tractor_green:a|Stripe and visor:cream:s|Fuel tank:office_grey|Rims and hubs:beard_grey|Bumper and grille:metal_galv", TRUCK)
+_paint("TowTruck_01", "White and red", "Cab and body:paint_white:a|Stripe:fabric_red:s|Boom:barn_red|Fuel tanks:office_grey|Rims and hubs:beard_grey",
+       {name: scheme for name, scheme in TRUCK.items() if name != "Blue and silver"})
+_paint("FuelTruck_01", "Orange and white", "Cab and tank band:food_orange:a|Cab stripe:paint_white:s|Tank:enamel_white|Fuel tank:office_grey|Rims and hubs:beard_grey",
+       {name: scheme for name, scheme in TRUCK.items() if name != "Blue and silver"})
 _paint("Trailer_Reefer_01", "White and blue", "Side walls:enamel_white:a|Stripe:truck_blue:s|Roof:porcelain|Rear doors:egg_white:a|Rims and hubs:beard_grey", TRUCK)
 _paint("Trailer_Dry_01", "White and red", "Side walls:paint_white:a|Stripe:cloth_red:s|Roof:porcelain|Rear door:egg_white:a|Rims and hubs:beard_grey", TRUCK)
 _paint("Trailer_Cattle_01", "Aluminum", "Side sheets and bars:metal_galv:a|Stripe:truck_blue:s|Roof:porcelain|Rear door:egg_white|Rims and hubs:beard_grey", TRUCK)

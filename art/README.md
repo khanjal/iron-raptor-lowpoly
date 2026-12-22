@@ -91,6 +91,9 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/road_tableware.py` | Diner tableware and food (19 models): shakes, condiments, cups, menus, plates of food and a serving tray. `RS_` prefix |
 | `scripts/road_kitchen.py` | Diner kitchen, cooking side (7 models): griddle, fryer, hood, range, toaster, waffle iron and ticket rail. `RS_` prefix |
 | `scripts/road_kitchen_cold.py` | Diner kitchen, cold and wash side (7 models): prep table, sandwich unit, fridge, sinks, dish machine, shelf and bussing cart; shared kitchen shapes. `RS_` prefix |
+| `scripts/road_trucks.py` | Long-nose sleeper tractor (1 model) and the running gear the other trucks share. `RS_` prefix |
+| `scripts/road_trucks2.py` | Tractors (2 models): a flat-nose cab-over and a 1950s day cab, cabs from `road_cabs.py`. `RS_` prefix |
+| `scripts/road_trucks3.py` | Working trucks (2 models): a wrecker and a fuel delivery tanker. `RS_` prefix |
 | `scripts/road_trailers.py` | Trailers (7 models): refrigerated, box, livestock, two tankers, flatbed and a gooseneck stock trailer. `RS_` prefix |
 | `scripts/road_tires.py` | Tires (8 models): tires and wheels, a stack, a heap, a rack and wheel chocks. `RS_` prefix |
 | `scripts/road_signs.py` | Billboards and signs (15 models): billboards, price signs, neon signs and big roadside signs. `RS_` prefix |

@@ -61,7 +61,8 @@ SIZES = {
     "Tire_01": (0.66, 0.21, 0.66), "Tire_02": (1.05, 0.28, 1.05), "Tire_03": (0.66, 0.21, 0.66), "Tire_04": (1.05, 0.29, 1.05),
     "TireStack_01": (0.7, 0.7, 1.05), "TireStack_02": (2.1, 1.6, 0.85), "TireRack_01": (1.6, 0.65, 1.7), "WheelChocks_01": (0.5, 0.3, 0.18),
     # a tractor's width takes in its mirrors, a reefer's length its cooling unit
-    "SemiTruck_01": (None, 7.9, 3.9), "SemiTruck_02": (None, 6.1, 3.2), "SemiTruck_03": (2.4, 6.4, 2.8),
+    "SemiTruck_01": (None, 8.93, 3.9), "SemiTruck_02": (None, 6.1, 3.2), "SemiTruck_03": (2.4, 6.82, 2.8),
+    "TowTruck_01": (None, 6.5, 2.5), "FuelTruck_01": (None, 7.6, 3.0),
     "Trailer_Reefer_01": (2.59, 15.1, 4.1), "Trailer_Dry_01": (2.59, 8.5, 4.1), "Trailer_Cattle_01": (2.59, 14.6, 4.0),
     "Trailer_Tanker_01": (2.5, 13.0, 3.3), "Trailer_Tanker_02": (2.5, 12.4, 3.7), "Trailer_Flatbed_01": (2.59, 14.6, None),
     "Trailer_Stock_01": (2.2, 6.5, 2.4),
@@ -90,12 +91,12 @@ CEILINGS = {
     "DinerClock_01": 1400, "CoffeePot_01": 650, "MilkshakeMixer_01": 2090, "MilkshakeMixer_02": 1040, "IceCreamFreezer_01": 3500, "CashRegister_02": 2130,
     "CardTerminal_01": 940, "TableJukebox_01": 1710, "ServiceBell_01": 660, "NapkinDispenser_01": 730, "NapkinDispenser_02": 690, "Milkshake_01": 850,
     "SaltPepper_01": 900, "SugarPourer_01": 530, "Creamer_01": 660, "SqueezeBottles_01": 410, "CoffeeCup_01": 750, "DinerMenu_01": 770,
-    "GuestCheck_01": 900, "DeepFryer_01": 3500, "RangeHood_01": 1060, "ToasterConveyor_01": 1770, "WaffleIron_01": 1720, "PrepTable_01": 2470,
+    "GuestCheck_01": 900, "DeepFryer_01": 3500, "RangeHood_01": 1840, "ToasterConveyor_01": 1770, "WaffleIron_01": 1720, "PrepTable_01": 2470,
     "DishMachine_01": 2080, "WireShelf_01": 3150, "BusCart_01": 3390, "CarLift_01": 2570, "TireChanger_01": 1920, "FloorJack_01": 1440,
     "JackStands_01": 760, "EngineHoist_01": 3130, "AirCompressor_01": 2710, "ToolCart_01": 3500, "Creeper_01": 1760, "OilDrain_01": 1790,
     "OilRack_01": 3500, "OilRack_02": 2130, "BatteryCharger_01": 1760, "Tire_01": 710, "Tire_02": 710, "Tire_03": 1370,
     "Tire_04": 1550, "TireStack_01": 1330, "TireStack_02": 2650, "TireRack_01": 2750, "WheelChocks_01": 690, "SemiTruck_01": 10000,
-    "SemiTruck_02": 10000, "SemiTruck_03": 10000, "Trailer_Reefer_01": 5500, "Trailer_Dry_01": 5500, "Trailer_Cattle_01": 5500, "Trailer_Tanker_01": 5500,
+    "SemiTruck_02": 10000, "SemiTruck_03": 10000, "TowTruck_01": 10000, "FuelTruck_01": 10000, "Trailer_Reefer_01": 5500, "Trailer_Dry_01": 5500, "Trailer_Cattle_01": 5500, "Trailer_Tanker_01": 5500,
     "Trailer_Tanker_02": 5500, "Trailer_Flatbed_01": 5500, "Trailer_Stock_01": 5500, "Billboard_01": 2730, "Billboard_02": 2000, "Billboard_03": 2670,
     "Billboard_04": 1040, "PriceSign_01": 1490, "PriceSign_02": 1280, "PriceSign_03": 1190, "NeonSign_01": 1080, "NeonSign_02": 1370,
     "NeonSign_03": 1500, "NeonSign_04": 1180, "NeonSign_05": 1330, "NeonSign_06": 1120, "RoadsideSign_01": 1390, "RoadsideSign_02": 820,
@@ -120,8 +121,8 @@ MOVES = {
     "IceChest_02": "Door", "PropaneCage_01": "DoorLeft DoorRight", "PropaneCage_02": "Door", "SodaChest_01": "LidLeft LidRight",
     "SodaMachine_01": "Door BottleDoor", "SnackMachine_01": "Door Flap", "CoffeeVendor_01": "Door Flap", "GumballMachine_01": "Knob Chute",
     "GumballMachine_02": "Knob_1 Knob_2 Knob_3", "NewsRack_01": "Door_1 Door_2 Door_3", "Atm_01": "Door", "CoinRide_01": "Rocket",
-    "CoinViewer_01": "Head", "Payphone_01": "Handset CoinDoor", "Payphone_02": "Handset", "PhoneBooth_01": "DoorA DoorB",
-    "PhoneBooth_02": "DoorA DoorB", "PostcardRack_01": "Rack", "CarLift_01": "ArmsLeft ArmsRight", "TireChanger_01": "Arm Table",
+    "CoinViewer_01": "Head", "Payphone_01": "Handset CoinDoor", "Payphone_02": "Handset", "PhoneBooth_01": "HingeDoor FoldDoor",
+    "PhoneBooth_02": "HingeDoor FoldDoor", "PostcardRack_01": "Rack", "CarLift_01": "ArmsLeft ArmsRight", "TireChanger_01": "Arm Table",
     "FloorJack_01": "Handle Saddle", "JackStands_01": "Post_1 Post_2", "ToolCart_01": "Drawer_1 Drawer_2 Drawer_3 Drawer_4 Drawer_5 Lid",
     "OilDrain_01": "Funnel", "DinerStool_01": "Seat", "DinerStool_02": "Seat", "DinerCounter_04": "Flap Gate",
     "BackCounter_01": "Door_1 Door_2 Drawer_1 Drawer_2", "PassWindow_01": "Wheel Shutter", "PieCase_01": "Door", "PieCase_02": "Door Shelves",
@@ -132,14 +133,17 @@ MOVES = {
     "Griddle_01": "Drawer", "DeepFryer_01": "Basket_1 Basket_2 Door", "RangeCooker_01": "OvenDoor_1 OvenDoor_2", "PrepTable_01": "Drawer",
     "SandwichUnit_01": "Door_1 Door_2 Lid", "DishMachine_01": "Hood", "WaffleIron_01": "Lid", "CallBox_01": "Door", "ArrowBoard_01": "Board",
     "SemiTruck_01": "Hood Door_FL Door_FR Hatch_L Hatch_R", "SemiTruck_02": "Cab Door_FL Door_FR", "SemiTruck_03": "HoodLeft HoodRight Door_FL Door_FR",
+    "TowTruck_01": "Hood Door_FL Door_FR ToolDoor_1 ToolDoor_2 ToolDoor_3 ToolDoor_4 Boom Hook",
+    "FuelTruck_01": "Hood Door_FL Door_FR HoseDoor HoseReel",
     "Trailer_Reefer_01": "DoorLeft DoorRight Legs", "Trailer_Dry_01": "Door Legs", "Trailer_Cattle_01": "Ramp Door Gate",
     "Trailer_Tanker_01": "Lid1",
 }
 # parts that move with another one, as COUPLED in the builders: (carrier, rider)
 COUPLED = {
     "SodaMachine_01": (("Door", "BottleDoor"),), "SnackMachine_01": (("Door", "Flap"),), "CoffeeVendor_01": (("Door", "Flap"),),
-    "PhoneBooth_01": (("DoorA", "DoorB"),), "PhoneBooth_02": (("DoorA", "DoorB"),), "EngineHoist_01": (("Boom", "Load"),),
+    "PhoneBooth_01": (("HingeDoor", "FoldDoor"),), "PhoneBooth_02": (("HingeDoor", "FoldDoor"),), "EngineHoist_01": (("Boom", "Load"),),
     "SemiTruck_02": (("Cab", "Door_FL"), ("Cab", "Door_FR")),
+    "TowTruck_01": (("Boom", "Hook"),),
     "Trailer_Reefer_01": (("DoorRight", "VentDoor"),), "Trailer_Stock_01": (("Door", "SlideDoor"),),
 }
 # hung on a wall: the back is at y = 0 and the origin at the mount's middle
@@ -150,7 +154,8 @@ SEATS = {
     "Booth_01": (0.52, 0.57), "Booth_02": (0.52, 0.57), "Booth_03": (0.52, 0.57), "Booth_04": (0.52, 0.57), "Booth_05": (0.52, 0.57),
     "BoothSet_01": (0.52, 0.57), "DinerChair_01": (0.52, 0.58), "WaitBench_01": (0.52, 0.58), "DinerStool_01": (0.69, 0.75),
 }
-TRUCKS = ("SemiTruck_01", "SemiTruck_02", "SemiTruck_03")
+TRUCKS = ("SemiTruck_01", "SemiTruck_02", "SemiTruck_03")          # the tractors
+RIGIDS = ("TowTruck_01", "FuelTruck_01")
 TRAILERS = ("Trailer_Reefer_01", "Trailer_Dry_01", "Trailer_Cattle_01", "Trailer_Tanker_01", "Trailer_Tanker_02", "Trailer_Flatbed_01")
 TURNS = (-90, -45, 0, 45, 90)   # degrees a coupled semi trailer is turned on the fifth wheel
 COUPLER = 1.19          # m: the fifth wheel's and the kingpin's height
@@ -173,7 +178,9 @@ def model_path(model):
 
 
 def sidecar(model):
-    return json.loads((MODELS / f"RS_{model}.interactions.json").read_text(encoding="utf-8"))
+    """The model's sidecar; the site has none for a model with nothing to do with it."""
+    path = MODELS / f"RS_{model}.interactions.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"parts": {}}
 
 
 def size_faults(tris, size):
@@ -299,18 +306,26 @@ def turned(trailer_tris, king, fifth, angle):
     return [tuple((x * c + (z - king) * s, y, (z - king) * c - x * s + fifth) for x, y, z in t) for t in trailer_tris]
 
 
+def _crossing_above(a, b, boxed, floor):
+    """Where the edge from a to b crosses one of the boxed triangles above `floor`, or None."""
+    around = box_of((a, b))
+    way = tuple(q - p for p, q in zip(a, b))
+    for other, face in boxed:
+        if not apart(around, face):
+            k = hit(a, way, other)
+            if k is not None and 0 <= k <= 1 and a[1] + k * way[1] > floor:
+                return tuple(round(p + k * w, 2) for p, w in zip(a, way))
+    return None
+
+
 def pierced_above(edged, faced, floor):
     """A point above `floor` where an edge of one set of triangles crosses a triangle of the other, or None."""
     boxed = [(t, box_of(t)) for t in faced]
     for tri in edged:
         for a, b in edges(tri):
-            around = box_of((a, b))
-            for other, face in boxed:
-                if not apart(around, face):
-                    way = tuple(q - p for p, q in zip(a, b))
-                    k = hit(a, way, other)
-                    if k is not None and 0 <= k <= 1 and a[1] + k * way[1] > floor:
-                        return tuple(round(p + k * w, 2) for p, w in zip(a, way))
+            found = _crossing_above(a, b, boxed, floor)
+            if found:
+                return found
     return None
 
 
@@ -498,14 +513,14 @@ class RoadsideModels(unittest.TestCase):
                     self.assertEqual(turn_faults(self.read[truck][0], self.slots[truck], self.read[trailer][0], self.slots[trailer]), [])
 
     def test_a_tall_person_has_room_in_the_cab(self):
-        for truck in TRUCKS:
+        for truck in TRUCKS + RIGIDS:
             with self.subTest(truck):
                 self.assertEqual(headroom_faults(self.read[truck][0], self.slots[truck]), [])
 
     def test_a_tall_person_walks_into_the_booths(self):
         for m, axis, wall, middle in DOORWAYS:
             with self.subTest(m):
-                leaves = tuple(r for r in sidecar(m)["parts"] if r.startswith("Door"))
+                leaves = tuple(r for r in sidecar(m)["parts"] if "Door" in r)
                 body = [t for _, t in triangles(model_path(m), leaves)]
                 self.assertEqual(door_faults(body, axis, wall, middle), [])
                 self.assertGreaterEqual(above(self.read[m][0], (0.0, 0.2, 0.0)) + 0.2, INSIDE)

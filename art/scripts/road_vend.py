@@ -268,6 +268,15 @@ def coffee_vendor():
     return p
 
 
+def _packed(centre, step, count):
+    """The places of a close packing about `centre`, `count` steps each way, layer by layer upwards."""
+    cx, cy, cz = centre
+    for k in range(-count, count + 1):
+        for j in range(-count, count + 1):
+            for i in range(-count, count + 1):
+                yield cx + (i + 0.5 * ((j + k) % 2)) * step, cy + (j + 0.5 * (k % 2)) * step * 0.87, cz + k * step * 0.82
+
+
 def _heap(p, centre, radius, ball, level, colours, floor):
     """Balls packed in a globe: a plain core stands on `floor` and only the outer layer and the top are drawn, none above `level`."""
     cx, cy, cz = centre
@@ -279,19 +288,14 @@ def _heap(p, centre, radius, ball, level, colours, floor):
     profile = [(at, max((core ** 2 - (at - cz) ** 2) ** 0.5 if abs(at - cz) < core else 0.0, ball)) for at in
                (low + (high - low) * i / 3 for i in range(4))]
     lib.lathe(p, colours[-1], [(floor - 0.004, profile[0][1])] + profile[1:], centre=(cx, cy), n=8)
-    for k in range(-count, count + 1):
-        z = cz + k * step * 0.82
+    for x, y, z in _packed(centre, step, count):
         if z < floor + ball * 0.75 or z > level:
             continue
-        for j in range(-count, count + 1):
-            y = cy + (j + 0.5 * (k % 2)) * step * 0.87
-            for i in range(-count, count + 1):
-                x = cx + (i + 0.5 * ((j + k) % 2)) * step
-                far = ((x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) ** 0.5
-                top = z > level - step * 0.82
-                if far <= radius and (far > radius - step * 0.75 or top):
-                    road.ball(p, colours[n % len(colours)], (x, y, z), ball)
-                    n += 3
+        far = ((x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) ** 0.5
+        top = z > level - step * 0.82
+        if far <= radius and (far > radius - step * 0.75 or top):
+            road.ball(p, colours[n % len(colours)], (x, y, z), ball)
+            n += 3
 
 
 def _chute(p, role, x, y, z, colour):

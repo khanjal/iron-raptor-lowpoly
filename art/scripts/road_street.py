@@ -299,6 +299,23 @@ def _card_place(turn, lean_z, bottom, top):
     return place
 
 
+def _postcards(p, turn, tier, z):
+    """The two cards leaning in one pocket, each with its view."""
+    place = _card_place(turn, z, 0.165, 0.11)
+    facing = ((0, -1, 0.3), (1, 0, 0.3), (0, 1, 0.3), (-1, 0, 0.3))[turn]
+    back = tuple(-0.006 * c for c in facing)
+    for k, x in enumerate((-0.068, 0.068)):
+        kind = (turn + tier + k) % 3
+        picture = road.rect(x - 0.048, z + 0.015, x + 0.048, z + 0.155)
+        ground = road.rect(x - 0.048, z + 0.015, x + 0.048, z + 0.065)
+        hill = [(x - 0.046, z + 0.064), (x - 0.012, z + 0.12), (x + 0.03, z + 0.064)]
+        marks = [("water_blue", picture), (("tan", "tractor_green", "truck_blue")[kind], ground),
+                 (YELLOW, road.circle(x + 0.022, z + 0.122, 0.018, 6))]
+        if kind < 2:
+            marks.append(("tractor_green" if kind == 0 else "tan", hill))
+        road.card(p, LABEL, road.rect(x - 0.058, z + 0.004, x + 0.058, z + 0.17), marks, place, facing, back)
+
+
 def postcard_rack():
     """A revolving postcard rack.
 
@@ -327,19 +344,8 @@ def postcard_rack():
         for turn in range(4):
             for tier in range(4):
                 z = 0.62 + 0.245 * tier
+                _postcards(p, turn, tier, z)
                 place = _card_place(turn, z, 0.165, 0.11)
-                facing = ((0, -1, 0.3), (1, 0, 0.3), (0, 1, 0.3), (-1, 0, 0.3))[turn]
-                back = tuple(-0.006 * c for c in facing)
-                for k, x in enumerate((-0.068, 0.068)):
-                    kind = (turn + tier + k) % 3
-                    picture = road.rect(x - 0.048, z + 0.015, x + 0.048, z + 0.155)
-                    ground = road.rect(x - 0.048, z + 0.015, x + 0.048, z + 0.065)
-                    hill = [(x - 0.046, z + 0.064), (x - 0.012, z + 0.12), (x + 0.03, z + 0.064)]
-                    marks = [("water_blue", picture), (("tan", "tractor_green", "truck_blue")[kind], ground),
-                             (YELLOW, road.circle(x + 0.022, z + 0.122, 0.018, 6))]
-                    if kind < 2:
-                        marks.append(("tractor_green" if kind == 0 else "tan", hill))
-                    road.card(p, LABEL, road.rect(x - 0.058, z + 0.004, x + 0.058, z + 0.17), marks, place, facing, back)
                 lip = _card_place(turn, z, 0.175, 0.175)
                 lib.rod(p, CHROME, lip(-0.14, z + 0.022), lip(0.14, z + 0.022), 0.006, n=4)
                 for u in (-0.134, 0.134):

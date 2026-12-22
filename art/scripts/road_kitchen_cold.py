@@ -5,7 +5,7 @@ MODELS into its own.
 Each function's docstring lists its parts (size, place, what carries them) and its paint sections (swatch -> name).
 """
 
-from math import cos, pi, sin, tau
+from math import cos, sin, tau
 from pathlib import Path
 import sys
 

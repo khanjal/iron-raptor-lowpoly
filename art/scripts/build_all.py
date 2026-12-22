@@ -18,7 +18,8 @@ camp_sleep, camp_fishing,
 camp_shelter, camp_site,
 road_fuel, road_shop, road_vend, road_street, road_outside, road_diner, road_display,
 road_garage, road_tires, road_signs, road_highway, road_counter, road_tableware, road_kitchen,
-road_kitchen_cold, road_trailers.
+road_kitchen_cold, road_trailers, road_trucks, road_trucks2,
+road_trucks3.
 Not in any group (run it directly, it exports its own FBX): gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 
@@ -54,7 +55,8 @@ SCRIPTS = {
     "camp_shelter": "camp_shelter.py", "camp_site": "camp_site.py",
     "nature_terrain": "nature_terrain.py", "nature_water": "nature_water.py",
     **{f"road_{n}": f"road_{n}.py" for n in ("fuel", "shop", "vend", "street", "outside", "diner", "display", "garage", "tires", "signs", "highway",
-                                                  "counter", "tableware", "kitchen", "kitchen_cold", "trailers")},
+                                                  "counter", "tableware", "kitchen", "kitchen_cold", "trailers",
+                                                  "trucks", "trucks2", "trucks3")},
 }
 groups = globals().get("GROUPS") or list(SCRIPTS)
 if not globals().get("GROUPS"):

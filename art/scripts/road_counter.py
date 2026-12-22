@@ -143,7 +143,7 @@ def brewer():
 
     Paint sections: metal_galv -> Body; black -> Warmers; rubber -> Filter basket; metal_dark -> Runners and trim; label_red ->
     Lower switch; glow_green -> Upper switch; clear_glass -> Pot necks; clear_brown -> Pot bowls; dark_brown -> Coffee;
-    shoe_black -> Black handle; food_orange -> Orange handle; leather_brown -> Grounds; paint_white ->
+    shoe_black -> Regular handle; food_orange -> Decaf handle; leather_brown -> Grounds; paint_white ->
     Panel marks
     """
     p = kit.prop("RS_CoffeeBrewer_01")
@@ -206,7 +206,7 @@ def _urn_lid(p, x, role):
 def coffee_urn():
     """A twin urn: a base cabinet with a drip tray, two hollow tanks with coffee in them, taps, sight glasses and Lid_1, Lid_2.
 
-    Paint sections: metal_galv -> Tanks and lids; office_dark -> Base; metal_dark -> Bands and fittings; black -> Taps and knobs;
+    Paint sections: metal_galv -> Tanks and lids; office_dark -> Base; metal_dark -> Bands and fittings; black -> Faucets and knobs;
     clear_glass -> Sight glass tops; clear_brown -> Sight glass levels; dark_brown -> Coffee; label_red -> Base stripe
     """
     p = kit.prop("RS_CoffeeUrn_01")
@@ -564,7 +564,7 @@ def register_old():
     of round keys on a sloping bank, a glass window with the figures popped up in it, and a Crank.
 
     Paint sections: copper -> Body and drawer; porcelain -> Marble shelf; hair_grey -> Veins; metal_galv -> Trim; siding_grey ->
-    Crank; paint_white -> Plain keys; black -> Dark keys; hair_black -> Figures; label_red -> Red keys; paper -> Figure cards;
+    Crank; paint_white -> Plain keys; black -> Dark keys; hair_black -> Figures; label_red -> Right keys; paper -> Figure cards;
     clear_glass -> Window; metal_dark -> Till; fabric_green, plant_green -> Bills; gold -> Gold coins; fur_grey -> Silver coins
     """
     p = kit.prop("RS_CashRegister_01")

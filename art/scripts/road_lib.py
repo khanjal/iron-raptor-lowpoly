@@ -38,7 +38,7 @@ def circle(cu, cv, r, n=16):
     return [(cu + r * cos(tau * k / n), cv + r * sin(tau * k / n)) for k in range(n)]
 
 
-def card(p, colour, outline, marks, place, facing, depth):
+def card(p, colour, outline, marks, place, _facing, depth):
     """A closed plate whose front carries `marks` (as kit.painted) and whose back is one plain face, `depth` behind (a vector). Marks must
     stay inside the outline."""
     points, triangles = kit._tiles(outline, marks)

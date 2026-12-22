@@ -182,6 +182,17 @@ def _bars(p, a, b, step, z0, z1, half=0.008):
         p.box(DARK, (at.x, at.y, (z0 + z1) / 2), (2 * half, 2 * half, z1 - z0))
 
 
+def _cage_shelves(p, half, shelves):
+    """The slatted shelves, each on its own frame of four rails."""
+    for z in shelves:
+        for y in (-0.378, 0.378):
+            p.box(CHROME, (0, y, z - 0.02), (2 * half - 0.04, 0.03, 0.04))
+        for x in (-half + 0.02, half - 0.02):
+            p.box(CHROME, (x, 0, z - 0.02), (0.03, 0.73, 0.04))
+        for i in range(5):
+            p.box(DARK, (0, -0.3 + 0.15 * i, z - 0.01), (2 * half - 0.05, 0.05, 0.02))
+
+
 def _cage(p, half, posts_x, shelves):
     """The fixed cage: posts, rails, bars behind and at the sides, two slatted shelves, roof and sign."""
     for x in posts_x:
@@ -190,13 +201,7 @@ def _cage(p, half, posts_x, shelves):
     for x in (-half + 0.02, half - 0.02):
         for y in (-0.378, 0.378):
             p.box(BLACK, (x, y, 0.015), (0.06, 0.06, 0.03))
-    for z in shelves:
-        for y in (-0.378, 0.378):
-            p.box(CHROME, (0, y, z - 0.02), (2 * half - 0.04, 0.03, 0.04))
-        for x in (-half + 0.02, half - 0.02):
-            p.box(CHROME, (x, 0, z - 0.02), (0.03, 0.73, 0.04))
-        for i in range(5):
-            p.box(DARK, (0, -0.3 + 0.15 * i, z - 0.01), (2 * half - 0.05, 0.05, 0.02))
+    _cage_shelves(p, half, shelves)
     for z in (1.0, 1.62):
         p.box(CHROME, (0, 0.378, z), (2 * half - 0.04, 0.025, 0.035))
         for x in (-half + 0.02, half - 0.02):

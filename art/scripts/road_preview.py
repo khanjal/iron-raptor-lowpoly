@@ -7,7 +7,7 @@ One id gives six views in a 3 x 2 grid; several give a row of four views each.
 import json
 import os
 import sys
-from math import cos, pi, radians, sin
+from math import cos, radians, sin
 from pathlib import Path
 
 import bpy
@@ -156,9 +156,9 @@ def aim(cam, lo, hi, pts, view):
 
 
 def render(path):
-    bpy.context.scene.render.filepath = str(path)
+    bpy.context.scene.render.filepath = str(path.resolve())
     bpy.ops.render.render(write_still=True)
-    image = bpy.data.images.load(str(path))
+    image = bpy.data.images.load(str(path.resolve()))
     width, height = image.size
     pixels = np.empty(width * height * 4, dtype=np.float32)
     image.pixels.foreach_get(pixels)
@@ -170,14 +170,14 @@ def save(array, path):
     height, width, _ = array.shape
     image = bpy.data.images.new("sheet", width, height, alpha=True)
     image.pixels.foreach_set(np.ascontiguousarray(array[::-1], dtype=np.float32).ravel())
-    image.filepath_raw = str(path)
+    image.filepath_raw = str(path.resolve())
     image.file_format = "PNG"
     image.save()
 
 
 def shoot(cam, name, views, size):
     objs = load(name)
-    lo, hi, pts = bounds(objs)
+    lo, hi, _ = bounds(objs)
     ground = floor((hi - lo).length)
     ground.location.z = min(0.0, lo.z) - 0.001 * (lo.z < 0)      # a wall piece hangs below its origin
     cells = []

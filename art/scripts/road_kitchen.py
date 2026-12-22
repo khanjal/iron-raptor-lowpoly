@@ -15,7 +15,7 @@ import appliance_kit as kit
 import fresh_lib as lib
 import road_kitchen_cold as cold
 import road_lib as road
-from road_kitchen_cold import BLACK, CHINA, CHROME, DARK, PAPER, STEEL, bar_handle, box, grid, heap, leg, plates, rod, thin
+from road_kitchen_cold import BLACK, CHROME, DARK, PAPER, STEEL, bar_handle, box, grid, heap, leg, plates, rod, thin
 from road_tableware import SINK, turn
 
 OIL = "golden"
@@ -189,7 +189,7 @@ def fryer():
 
 
 # ===== Range hood ==================================================================================================
-HOOD_SIDE = [(0.0, -0.3), (-1.0, -0.3), (-1.0, -0.12), (-0.45, 0.3), (0.0, 0.3)]
+HOOD_SIDE = [(0.0, -0.3), (-1.0, -0.3), (-1.0, -0.12), (-0.45, 0.22), (0.0, 0.22)]
 
 
 def _filters(p):
@@ -203,23 +203,62 @@ def _filters(p):
         kit.painted(p, CHROME, road.rect(x + 0.002, 0.0, x + 0.578, 1.0), slots, place, (0, 0.36, -0.95), depth=(0, -0.008, 0.02))
 
 
-def range_hood():
-    """A wall-hung hood 1.8 x 1.0 x 0.6, open underneath: front lip and sloping front, top and back, two end walls, three slanted
-    filters inside, a grease gutter along the front with its cup, and two lamps on the back wall.
+def _hood_seams(p):
+    """Two panel seams running up the sloped front, each a raised strip with five rivets."""
+    length = (0.55 ** 2 + 0.34 ** 2) ** 0.5
+    along, out = (0.55 / length, 0.34 / length), (-0.34 / length, 0.55 / length)
 
-    Paint sections: metal_galv -> Canopy; office_grey -> Filters; siding_grey -> Grease gutter; metal_dark -> Filter slots;
-    office_dark -> Grease cup; black -> Lamp housings; glow_white -> Lamps
+    def at(t, lift):
+        d = t * length
+        return (-1.0 + along[0] * d + out[0] * lift, -0.12 + along[1] * d + out[1] * lift)
+
+    for x in (-0.3, 0.3):
+        strip = [at(0.02, -0.002), at(0.98, -0.002), at(0.98, 0.006), at(0.02, 0.006)]
+        kit.skin(p, [kit.ring("x", x + side, strip) for side in (-0.012, 0.012)], "hair_grey")
+        for i in range(5):
+            t = 0.1 + 0.2 * i
+            rings = [[(x + radius * cos(tau * k / 4), *at(t + radius * sin(tau * k / 4) / length, lift)) for k in range(4)]
+                     for radius, lift in ((0.011, 0.005), (0.006, 0.012))]
+            kit.skin(p, [[kit.Vector(point) for point in ring] for ring in rings], "hair_grey")
+
+
+def _fire_pipe(p):
+    """The fire suppression pipe under the front edge, hung from the gutter at both ends, with four nozzles."""
+    rod(p, "label_red", (-0.77, -0.955, -0.298), (0.77, -0.955, -0.298), 0.014, n=8)
+    for x in (-0.74, 0.74):
+        thin(p, "label_red", (x - 0.012, -0.967, -0.3), (x + 0.012, -0.945, -0.258))
+    for x in (-0.6, -0.2, 0.2, 0.6):
+        turn(p, "label_red", [(0, 0.022), (0.012, 0.018), (0.03, 0.008)], (x, -0.955), n=6, z=-0.334)
+
+
+def range_hood():
+    """A wall-hung canopy hood 1.8 x 1.0 x 0.66, open underneath: front lip and sloping front with two riveted seams, top and back,
+    two end walls, a flanged duct collar on top at the back, three slanted filters inside, a drip gutter along the front with its
+    grease cup at the right corner, a fire suppression pipe under the front edge, a switch box with two switches on the front lip
+    and two lamps on the back wall.
+
+    Paint sections: metal_galv -> Canopy; office_grey -> Filters; hair_grey -> Seams and rivets; fur_grey -> Duct collar;
+    siding_grey -> Drip gutter; metal_dark -> Filter slots; office_dark -> Grease cup; label_red -> Fire pipe; grey_suit -> Switch
+    box; rubber -> Switches; black -> Lamp housings; glow_white -> Lamps
     """
     p = kit.prop("RS_RangeHood_01")
-    shell = [(-1.0, -0.3), (-1.0, -0.12), (-0.45, 0.3), (0.0, 0.3), (0.0, -0.3), (-0.025, -0.3), (-0.025, 0.275),
-             (-0.442, 0.275), (-0.975, -0.132), (-0.975, -0.3)]
+    shell = [(-1.0, -0.3), (-1.0, -0.12), (-0.45, 0.22), (0.0, 0.22), (0.0, -0.3), (-0.025, -0.3), (-0.025, 0.195),
+             (-0.442, 0.195), (-0.975, -0.132), (-0.975, -0.3)]
     kit.skin(p, [kit.ring("x", x, shell) for x in (-0.877, 0.877)], STEEL)
     for x0, x1 in ((-0.9, -0.875), (0.875, 0.9)):
         kit.slab(p, STEEL, HOOD_SIDE, "x", x0, x1, bev=0.006)
+    turn(p, "fur_grey", [(0, 0.16), (0.08, 0.16), (0.08, 0.19), (0.1, 0.19), (0.1, 0.145), (0, 0.145)], (0.0, -0.21), n=12,
+         z=0.22 - SINK, loop=True)
+    _hood_seams(p)
     box(p, "siding_grey", (-0.9, -1.012, -0.3), (0.9, -0.99, -0.262), r=0.006, axis="x")
     _filters(p)
     box(p, "siding_grey", (-0.877, -0.977, -0.262), (0.877, -0.925, -0.246), r=0.002, axis="x")
-    turn(p, "office_dark", [(0, 0.026), (0.008, 0.032), (0.062, 0.036), (0.062, 0.03), (0.01, 0.025)], (0.8, -0.945), n=12, z=-0.3225)
+    turn(p, "office_dark", [(0, 0.032), (0.01, 0.042), (0.075, 0.046), (0.075, 0.038), (0.012, 0.03)], (0.82, -0.95), n=12,
+         z=-0.335)
+    _fire_pipe(p)
+    box(p, "grey_suit", (-0.72, -1.028, -0.238), (-0.5, -0.999, -0.142), r=0.01, axis="y")
+    for x in (-0.665, -0.555):
+        box(p, "rubber", (x - 0.018, -1.044, -0.218), (x + 0.018, -1.027, -0.162), r=0.005, axis="y")
     for x in (-0.5, 0.5):
         box(p, BLACK, (x - 0.09, -0.11, -0.25), (x + 0.09, -0.022, -0.2), r=0.012, axis="y")
         box(p, "glow_white", (x - 0.065, -0.095, -0.264), (x + 0.065, -0.04, -0.249), r=0.006)

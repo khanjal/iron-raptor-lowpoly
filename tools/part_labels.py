@@ -7,7 +7,7 @@ import re
 
 # side codes at the end of a role -> words in front of the noun
 SIDES = {"L": "left", "Left": "left", "R": "right", "Right": "right", "Front": "front", "Rear": "rear", "Back": "back",
-         "FL": "front left", "FR": "front right", "RL": "rear left", "RR": "rear right",
+         "FL": "front left", "FR": "front right", "ML": "middle left", "MR": "middle right", "RL": "rear left", "RR": "rear right",
          "UL": "upper left", "UR": "upper right", "LL": "lower left", "LR": "lower right"}
 # roles the splitting below would not word well
 FIXED = {"DoorFreezer": "Freezer door", "DrawerFreezer": "Freezer drawer", "GloveBox": "Glove box", "ShipRamp": "Ramp",

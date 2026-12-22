@@ -323,8 +323,8 @@ def caddy_plain():
     """Wire caddy with ketchup and mustard in rings, salt and pepper in rings, sugar packets in a wire box.
 
     Paint sections: metal_galv -> Wire; label_red -> Ketchup; cap_red -> Ketchup cap; paint_yellow -> Mustard; clear_glass ->
-    Glass; clear_brown -> Pepper glass; paint_white -> Salt; paper -> White packets; dark_brown -> Pepper; pink -> Pink packets;
-    fabric_blue -> Blue packets; black -> Holes
+    Glass; clear_brown -> Pepper glass; paint_white -> Salt; paper -> White packets; dark_brown -> Pepper; pink -> Sweetener packets;
+    fabric_blue -> Middle packet; black -> Holes
     """
     p = kit.prop("RS_CondimentCaddy_01")
     _wire_caddy(p, menus=False)
@@ -355,7 +355,7 @@ def donut(p, at, z, icing, r=0.037, thick=0.0175):
 def cake_stand():
     """A china pedestal plate with five donuts, three below and two stacked on them, under a glass dome with a knob that lifts off.
 
-    Paint sections: porcelain -> Stand; cloth_red -> Rim band; crust -> Donuts; pink -> Pink icing; fabric_brown -> Brown icing;
+    Paint sections: porcelain -> Stand; cloth_red -> Rim band; crust -> Donuts; pink -> Strawberry icing; fabric_brown -> Chocolate icing;
     paint_white -> White icing; dough -> Plain icing; clear_glass -> Dome; metal_galv -> Knob
     """
     p = kit.prop("RS_CakeStand_01")

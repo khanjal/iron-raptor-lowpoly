@@ -70,8 +70,8 @@ Low-poly direction: general habits of the style, no single model followed; paid 
 | RS_CoinViewer_01 | scenic viewer | 0.5 x 0.6 x 1.65 | twin-lens head on a post with a step; *Head* turns |
 | RS_Payphone_01 | wall payphone with side wings | 0.65 x 0.4 x 0.85 | armored cord, keypad, coin return; *Handset*, *CoinDoor* |
 | RS_Payphone_02 | pedestal, open hood | 0.7 x 0.6 x 2.1 | curved hood on a post, shelf with a phone book; *Handset* |
-| RS_PhoneBooth_01 | aluminum and glass | 0.95 x 0.95 x 2.5 | lit header, *DoorA, DoorB* fold in the middle, phone, seat shelf, book |
-| RS_PhoneBooth_02 | wooden, indoors | 0.95 x 0.95 x 2.5 | paneled wood, bench, ceiling lamp, *DoorA, DoorB* |
+| RS_PhoneBooth_01 | aluminum and glass | 0.95 x 0.95 x 2.5 | lit header, *HingeDoor, FoldDoor* fold in the middle, phone, seat shelf, book |
+| RS_PhoneBooth_02 | wooden, indoors | 0.95 x 0.95 x 2.5 | paneled wood, bench, ceiling lamp, *HingeDoor, FoldDoor* |
 | RS_PostcardRack_01 | revolving rack | 0.5 x 0.5 x 1.7 | four sides of cards; *Rack* turns |
 | RS_FirewoodRack_01 | bundles for sale | 1.2 x 0.5 x 1.4 | steel rack, shrink-wrapped bundles with handles |
 
@@ -185,11 +185,13 @@ Low-poly direction: general habits of the style, no single model followed; paid 
 Coupling: fifth-wheel plate top 1.19 m off the ground; kingpin 0.91 m behind the trailer's nose. Slot `FifthWheel` on the tractors and `Kingpin` on the trailers, same height, so that putting one on the other couples them; a trailer's front corner clears the sleeper through a 60 degree turn.
 | Id | What | Size | Recognized by; moving parts |
 |---|---|---|---|
-| RS_SemiTruck_01 | conventional, high-roof sleeper | 2.5 x 7.9 x 3.9 | long hood that tips forward with the fenders (*Hood*), inline six diesel, chrome stacks and tanks, two air-ride seats, bunk, cupboards, curtain; *Door_FL, Door_FR*, ten *Wheel_* , side-box *Hatch_L, Hatch_R* |
+| RS_SemiTruck_01 | conventional, high-roof sleeper | 2.5 x 8.9 x 3.9 | long hood that tips forward with the fenders (*Hood*), inline six diesel, chrome stacks and tanks, two air-ride seats, bunk, cupboards, curtain; *Door_FL, Door_FR*, ten *Wheel_* , side-box *Hatch_L, Hatch_R* |
 | RS_SemiTruck_02 | flat-nose, cab over engine | 2.45 x 6.1 x 3.2 | flat face, two-piece screen, whole cab tips (*Cab*), engine under it |
-| RS_SemiTruck_03 | 1950s day cab | 2.4 x 6.4 x 2.8 | round fenders, tall narrow grille, butterfly hood *HoodLeft, HoodRight*, visor, roof lamps |
-| RS_TowTruck_01 | wrecker | 2.2 x 6.5 x 2.5 | boom and hook (*Boom*), light bar, tool side boxes |
-| RS_FuelTruck_01 | delivery tanker, rigid | 2.4 x 7.6 x 3.0 | oval tank, hose reel in a side bay |
+| RS_SemiTruck_03 | 1950s day cab | 2.4 x 6.8 x 2.9 | round fenders, tall narrow grille, butterfly hood *HoodLeft, HoodRight*, visor, roof lamps |
+| RS_TowTruck_01 | wrecker | 2.2 x 6.5 x 2.6 | boom and hook (*Boom*, *Hook*), hood (*Hood*), *ToolDoor_1* to *4*, light bar, tool side boxes |
+| RS_FuelTruck_01 | delivery tanker, rigid | 2.4 x 7.6 x 3.0 | oval tank, *Hood*, hose reel in a side bay (*HoseDoor*, *HoseReel*) |
+
+Truck widths are of the body; mirrors add up to 0.6. Behind a tractor's cab or sleeper nothing above 1.15 is nearer than 1.65 to the fifth wheel's pin: a semi trailer's nose corners sweep 1.59 round the pin (half width 1.3, 0.91 ahead), so a coupled trailer turns 90 degrees without touching (`tests/test_roadside.py`). This is why SemiTruck_01 and _03 have long frames.
 | RS_Trailer_Reefer_01 | refrigerated | 2.59 x 14.6 x 4.1 | cooling unit on the nose, ribbed floor, lined walls, *DoorLeft, DoorRight*, *Legs* |
 | RS_Trailer_Dry_01 | short dry van | 2.59 x 8.5 x 4.1 | roll-up *Door*, wood floor, *Legs* |
 | RS_Trailer_Cattle_01 | livestock | 2.59 x 14.6 x 4.0 | punched aluminum sides with rows of slots, inner gate, ramp *Ramp*, two decks, *Door* |

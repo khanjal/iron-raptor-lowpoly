@@ -119,6 +119,15 @@ def _column(p, x, y):
     kit.slab(p, STEEL, kit.rrect(x - 0.21, x + 0.21, y - 0.21, y + 0.21, 0.04, seg=1), "z", 4.6, 4.73, 0.01)
 
 
+def _downpipe(p, x):
+    """The downpipe on the outer face of the back column at x, with its two straps."""
+    face = x * 1.064
+    foot = face + (0.11 if x > 0 else -0.11)
+    lib.sweep(p, DARK, [(face, 1.9, 4.75), (face, 1.9, 1.45), (foot, 1.9, 1.2), (foot, 1.9, 0.02)], 0.06, n=8)
+    for z in (1.8, 3.3):
+        lib.block(p, DARK, (min(x, face), 1.87, z), (max(x, face), 1.93, z + 0.06))
+
+
 def canopy_modern():
     """A flat canopy 9 x 7 m on four columns over two islands, 4.6 m clear.
 
@@ -140,10 +149,7 @@ def canopy_modern():
     for x in (-2.9, 2.9):
         for y in (-1.9, 1.9):
             _column(p, x, y)
-        lib.sweep(p, DARK, [(x * 1.064, 1.9, 4.75), (x * 1.064, 1.9, 1.45), (x * 1.064 + (0.11 if x > 0 else -0.11), 1.9, 1.2),
-                            (x * 1.064 + (0.11 if x > 0 else -0.11), 1.9, 0.02)], 0.06, n=8)
-        for z in (1.8, 3.3):
-            lib.block(p, DARK, (min(x, x * 1.064), 1.87, z), (max(x, x * 1.064), 1.93, z + 0.06))
+        _downpipe(p, x)
     for x in (-2.85, 2.85):
         for y in (-2.75, 2.75):
             p.emit("light", f"Panel_{'L' if x < 0 else 'R'}{'F' if y < 0 else 'B'}", (x, y, 4.65), color="#fff4e0", energy=6)

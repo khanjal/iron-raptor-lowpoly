@@ -4,7 +4,7 @@ RS_PhoneBooth_01 parts (size, where, touches)
   floor plate 0.95 x 0.95 x 0.05; four posts 0.06 square from it to the header; lit header 0.95 x 0.95 x 0.12 on the posts
   back and side walls: kick panels, rails and glass between the posts; phone board on two back rails, phone box on the board,
   handset hung on the box's side, armored cord from the box's foot to the handset's foot; book shelf under the phone, seat shelf
-  DoorA: left leaf, hinged on the left post; DoorB: right leaf, hinged on DoorA's far edge (rides on it), folds inward
+  HingeDoor: left leaf, hinged on the left post; FoldDoor: right leaf, hinged on HingeDoor's far edge (rides on it), folds inward
 """
 
 from pathlib import Path
@@ -112,10 +112,10 @@ def _doors(p):
     pivot_a = (-EDGE + LEAF, FRONT_PLANE, 1.2)
     joint = (0.0, FRONT_PLANE - LEAF, 1.2)
     kit.knuckles(p, "fur_grey", "z", pivot_a, (0.3, 2.1), LEAF, (-1, 0, 0), 0.02, length=0.06)
-    with p.part("DoorA", pivot=pivot_a, axis="z", limit=80):
+    with p.part("HingeDoor", pivot=pivot_a, axis="z", limit=80):
         kit.barrel(p, "fur_grey", "z", pivot_a, 0.3, 2.1, LEAF)
         _leaf(p, pivot_a[0], -0.0015)
-    with p.part("DoorB", pivot=joint, axis="z", limit=-160, on="DoorA"):
+    with p.part("FoldDoor", pivot=joint, axis="z", limit=-160, on="HingeDoor"):
         _leaf(p, 0.0015, EDGE - 0.0035)
         for z in (0.45, 1.2, 1.95):
             kit.disc(p, "fur_grey", (0.0, joint[1], z), 0.009, 0.14, n=8, axis="z")
@@ -304,31 +304,33 @@ def payphone_pedestal():
     return p
 
 
+def _wall_box(p, side, colour, u0, u1, z0, z1, half):
+    """A board of the wall `side`, from u0 to u1 along it and `half` thick each way; the trim is rounded."""
+    at = 0.44
+    if side == "back":
+        lo, hi = (u0, at - half, z0), (u1, at + half, z1)
+    else:
+        x = -at if side == "left" else at
+        lo, hi = (x - half, u0, z0), (x + half, u1, z1)
+    if colour == TRIM:
+        kit.block(p, colour, lo, hi, r=0.006, bev=0.004, axis="y" if side == "back" else "x")
+    else:
+        p.box(colour, [(a + b) / 2 for a, b in zip(lo, hi)], [b - a for a, b in zip(lo, hi)])
+
+
 def _wood_wall(p, side, glazed):
     """One wooden wall: rails with raised panels between them; a side has a window in its upper part."""
-    def box(colour, u0, u1, z0, z1, half):
-        at = 0.44
-        if side == "back":
-            lo, hi = (u0, at - half, z0), (u1, at + half, z1)
-        else:
-            x = -at if side == "left" else at
-            lo, hi = (x - half, u0, z0), (x + half, u1, z1)
-        if colour == TRIM:
-            kit.block(p, colour, lo, hi, r=0.006, bev=0.004, axis="y" if side == "back" else "x")
-        else:
-            p.box(colour, [(a + b) / 2 for a, b in zip(lo, hi)], [b - a for a, b in zip(lo, hi)])
-
     u = 0.41
     for z0, z1 in ((0.045, 0.19), (0.95, 1.07), (2.29, 2.435)):
-        box(WOOD, -u, u, z0, z1, 0.026)
+        _wall_box(p, side, WOOD, -u, u, z0, z1, 0.026)
     spans = [(0.19, 0.95)] if glazed else [(0.19, 0.95), (1.07, 2.29)]
     for z0, z1 in spans:
-        box(PANELS, -u, u, z0 - 0.01, z1 + 0.01, 0.01)
-        box(TRIM, -u + 0.08, u - 0.08, z0 + 0.08, z1 - 0.08, 0.022)
+        _wall_box(p, side, PANELS, -u, u, z0 - 0.01, z1 + 0.01, 0.01)
+        _wall_box(p, side, TRIM, -u + 0.08, u - 0.08, z0 + 0.08, z1 - 0.08, 0.022)
     if glazed:
         _glass(p, (-0.444 if side == "left" else 0.436, -u, 1.06), (-0.436 if side == "left" else 0.444, u, 2.3))
-        box(WOOD, -0.02, 0.02, 1.06, 2.3, 0.016)
-        box(WOOD, -u, u, 1.66, 1.7, 0.014)
+        _wall_box(p, side, WOOD, -0.02, 0.02, 1.06, 2.3, 0.016)
+        _wall_box(p, side, WOOD, -u, u, 1.66, 1.7, 0.014)
 
 
 def _wood_leaf(p, x0, x1):
@@ -398,10 +400,10 @@ def phone_booth_wood():
     _handset(p, -0.15, 0.35, 1.36, 1.6)
     pivot_a, joint = (-WOOD_EDGE + 0.015, -0.445, 1.2), (0.0, -0.46, 1.2)
     kit.knuckles(p, WOOD, "z", pivot_a, (0.3, 2.1), 0.015, (-1, 0, 0), 0.025, length=0.06)
-    with p.part("DoorA", pivot=pivot_a, axis="z", limit=80):
+    with p.part("HingeDoor", pivot=pivot_a, axis="z", limit=80):
         kit.barrel(p, WOOD, "z", pivot_a, 0.3, 2.1, 0.015)
         _wood_leaf(p, pivot_a[0], -0.0015)
-    with p.part("DoorB", pivot=joint, axis="z", limit=-160, on="DoorA"):
+    with p.part("FoldDoor", pivot=joint, axis="z", limit=-160, on="HingeDoor"):
         _wood_leaf(p, 0.0015, WOOD_EDGE - 0.0035)
         for z in (0.45, 1.2, 1.95):
             kit.disc(p, "gold", joint[:2] + (z,), 0.009, 0.14, n=8, axis="z")
@@ -413,7 +415,7 @@ def phone_booth_wood():
 
 MODELS = {"RS_Payphone_01": payphone_wall, "RS_Payphone_02": payphone_pedestal, "RS_PhoneBooth_01": phone_booth,
           "RS_PhoneBooth_02": phone_booth_wood}
-COUPLED = {"RS_PhoneBooth_01": (("DoorA", "DoorB"),), "RS_PhoneBooth_02": (("DoorA", "DoorB"),)}
+COUPLED = {"RS_PhoneBooth_01": (("HingeDoor", "FoldDoor"),), "RS_PhoneBooth_02": (("HingeDoor", "FoldDoor"),)}
 
 
 if __name__ == "__main__":
