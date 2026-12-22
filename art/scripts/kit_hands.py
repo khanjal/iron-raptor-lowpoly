@@ -114,6 +114,8 @@ POSES = {
                    "ring": finger(STRAIGHT, 13), "pinky": finger(STRAIGHT, 17)}),
     "grip": (0, {"thumb": [Vector((.62, -.30, -.72)), Vector((.62, .20, -.76)), Vector((.40, .55, -.73))],
                  **{name: finger((34, 92, 138)) for name in FINGERS}}),
+    "relaxed": (0, {"thumb": [Vector((.74, -.62, -.26)), Vector((.76, -.50, -.41)), Vector((.72, -.40, -.56))], "index": finger((12, 32, 48), -3),
+                    "middle": finger((15, 37, 55), -1), "ring": finger((18, 42, 62), 3), "pinky": finger((21, 47, 68), 6)}),
 }
 
 
@@ -126,14 +128,19 @@ def turn(pose_bone, rotation):
 
 def pose(rig, name):
     """Put both hands of a rig into one of POSES."""
-    roll, digits = POSES[name]
+    roll = POSES[name][0]
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig.pose.bones[f"hand_{side}"], Quaternion((1, 0, 0), math.radians(roll)))
-        for digit, directions in digits.items():
-            points, bones = joints(digit, sgn)
-            reached = Quaternion()
-            for start, end, direction, bone in zip(points, points[1:], directions, bones):
-                wanted = Vector((sgn * direction.x, direction.y, direction.z)).normalized()
-                turned = (end - start).normalized().rotation_difference(wanted)
-                turn(rig.pose.bones[bone], reached.inverted() @ turned)
-                reached = turned
+        close(rig, side, sgn, name)
+
+
+def close(rig, side, sgn, name):
+    """Put the digits of one hand into one of POSES; the hand itself is left as it is."""
+    for digit, directions in POSES[name][1].items():
+        points, bones = joints(digit, sgn)
+        reached = Quaternion()
+        for start, end, direction, bone in zip(points, points[1:], directions, bones):
+            wanted = Vector((sgn * direction.x, direction.y, direction.z)).normalized()
+            turned = (end - start).normalized().rotation_difference(wanted)
+            turn(rig.pose.bones[bone], reached.inverted() @ turned)
+            reached = turned

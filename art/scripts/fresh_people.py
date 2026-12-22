@@ -465,6 +465,7 @@ def assemble(key, coll):
     make(body)
     body.s.grow_head(head_size)
     humanoid_rig.add_eyes(rig, grown_eyes(body.eyes, head_size))
+    humanoid_rig.add_hand_slots(rig)
     mesh = body.s.make(pid, coll)
     quadruped_rig.bind(mesh, rig)
     top = max(v.co.z for v in mesh.data.vertices)

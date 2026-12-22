@@ -65548,9 +65548,9 @@
    "interactive": false,
    "triangles": 3288,
    "size": [
-    0.861,
-    2.108,
-    0.418
+    0.953,
+    2.099,
+    0.451
    ],
    "glb": "models/GP_Nordic_01.glb",
    "thumb": "thumbs/GP_Nordic_01.png",
@@ -65564,7 +65564,12 @@
     "Run",
     "Sprint",
     "Sit",
-    "Look"
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
    ],
    "gaits": {
     "Walk": 1.8,
@@ -65572,7 +65577,9 @@
     "Jog": 2.7,
     "PlayerWalk": 3.5,
     "Run": 4.8,
-    "Sprint": 6.2
+    "Sprint": 6.2,
+    "CrouchWalk": 1.8,
+    "CarryWalk": 1.8
    },
    "variants": [],
    "paintable": [
@@ -65972,8 +65979,8 @@
    "interactive": false,
    "triangles": 2260,
    "size": [
-    0.744,
-    2.012,
+    0.852,
+    2.003,
     1.286
    ],
    "glb": "models/GP_Reptilian_01.glb",
@@ -65988,7 +65995,12 @@
     "Run",
     "Sprint",
     "Sit",
-    "Look"
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
    ],
    "gaits": {
     "Walk": 1.8,
@@ -65996,7 +66008,9 @@
     "Jog": 2.7,
     "PlayerWalk": 3.5,
     "Run": 4.8,
-    "Sprint": 6.2
+    "Sprint": 6.2,
+    "CrouchWalk": 1.8,
+    "CarryWalk": 1.8
    },
    "variants": [],
    "paintable": [
@@ -66919,9 +66933,9 @@
    "interactive": false,
    "triangles": 2914,
    "size": [
-    0.681,
-    1.931,
-    0.393
+    0.785,
+    1.923,
+    0.389
    ],
    "glb": "models/GP_Farmer_01.glb",
    "thumb": "thumbs/GP_Farmer_01.png",
@@ -66935,7 +66949,12 @@
     "Run",
     "Sprint",
     "Sit",
-    "Look"
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
    ],
    "gaits": {
     "Walk": 1.8,
@@ -66943,7 +66962,9 @@
     "Jog": 2.7,
     "PlayerWalk": 3.5,
     "Run": 4.8,
-    "Sprint": 6.2
+    "Sprint": 6.2,
+    "CrouchWalk": 1.8,
+    "CarryWalk": 1.8
    },
    "variants": [],
    "options": [
@@ -67312,8 +67333,8 @@
    "interactive": false,
    "triangles": 2346,
    "size": [
-    0.459,
-    1.382,
+    0.53,
+    1.377,
     0.31
    ],
    "glb": "models/GP_FarmerKid_01.glb",
@@ -67328,7 +67349,12 @@
     "Run",
     "Sprint",
     "Sit",
-    "Look"
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
    ],
    "gaits": {
     "Walk": 1.8,
@@ -67336,7 +67362,9 @@
     "Jog": 2.7,
     "PlayerWalk": 3.5,
     "Run": 4.8,
-    "Sprint": 6.2
+    "Sprint": 6.2,
+    "CrouchWalk": 1.8,
+    "CarryWalk": 1.8
    },
    "variants": [],
    "options": [
@@ -67513,9 +67541,9 @@
    "interactive": false,
    "triangles": 3176,
    "size": [
-    0.607,
-    1.69,
-    0.332
+    0.7,
+    1.683,
+    0.36
    ],
    "glb": "models/GP_FarmerSpouse_01.glb",
    "thumb": "thumbs/GP_FarmerSpouse_01.png",
@@ -67523,13 +67551,28 @@
    "clips": [
     "Idle",
     "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
     "Run",
+    "Sprint",
     "Sit",
-    "Look"
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
    ],
    "gaits": {
     "Walk": 1.8,
-    "Run": 4.8
+    "WalkFast": 2.4,
+    "Jog": 2.7,
+    "PlayerWalk": 3.5,
+    "Run": 4.8,
+    "Sprint": 6.2,
+    "CrouchWalk": 1.8,
+    "CarryWalk": 1.8
    },
    "variants": [],
    "paintable": [
@@ -67688,9 +67731,9 @@
    "interactive": false,
    "triangles": 3394,
    "size": [
-    0.623,
-    1.728,
-    0.373
+    0.719,
+    1.721,
+    0.406
    ],
    "glb": "models/GP_Waitress_01.glb",
    "thumb": "thumbs/GP_Waitress_01.png",
@@ -67704,7 +67747,12 @@
     "Run",
     "Sprint",
     "Sit",
-    "Look"
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
    ],
    "gaits": {
     "Walk": 1.8,
@@ -67712,7 +67760,9 @@
     "Jog": 2.7,
     "PlayerWalk": 3.5,
     "Run": 4.8,
-    "Sprint": 6.2
+    "Sprint": 6.2,
+    "CrouchWalk": 1.8,
+    "CarryWalk": 1.8
    },
    "variants": [],
    "paintable": [
