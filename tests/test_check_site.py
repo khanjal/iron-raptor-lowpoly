@@ -35,7 +35,7 @@ class Damage(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
-        for name in ("index.html", "app.js", "report.js", "viewer.js", "style.css", "stress.html", "stress.js"):
+        for name in ("index.html", "app.js", "report.js", "viewer.js", "panel.js", "framing.js", "style.css", "stress.html", "stress.js"):
             shutil.copy(SITE / name, self.tmp / name)
         (self.tmp / "vendor").mkdir()
         shutil.copytree(SITE / "vendor" / "three", self.tmp / "vendor" / "three")
@@ -67,6 +67,13 @@ class Damage(unittest.TestCase):
     def test_duplicate_id(self):
         self.doc["assets"].append(dict(self.entry("GI_Dresser_01")))
         self.assertTrue(any("duplicate id" in p for p in self.problems()))
+
+    def test_a_part_named_like_a_piece_of_a_two_material_mesh(self):
+        doc = {"meshes": [{"name": "Door1", "primitives": [{}, {}]}, {"name": "Lid", "primitives": [{}]}]}
+        for role, bad in (("Door1_2", True), ("Door1B", False), ("Door1", False), ("Lid_2", False)):
+            errs = []
+            check_site.check_part_names({"parts": {role: {}}}, doc, errs.append)
+            self.assertEqual(bool(errs), bad, role)
 
     def test_a_blended_material_must_be_the_glass_one(self):
         a = self.entry("GI_Dresser_01")

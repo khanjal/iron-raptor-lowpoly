@@ -2,7 +2,7 @@
 
     python tools/make_manifest.py
     python tools/make_manifest.py --catalog-only    # no Blender: refresh names, tags, folded colour variants (paints) in the existing manifest
-    python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json (area names of the paintable parts, MAIN_KEY for a single-colour model)
+    python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json and tools/part_labels.py (area names of the paintable parts, MAIN_KEY for a single-colour model)
 
 Plain Python, no Blender. Needs the models: run tools/build_site_assets.py in Blender first (see README.md).
 
@@ -11,6 +11,7 @@ the viewer uses is converted here, once:
   size   [width, height, depth] in metres (glTF x, y, z)
   options  [{name, default, none, choices: [{name, node}]}]: groups of separate meshes of which one is shown at a time (the buck's antler sets);
            `node` is the GLB node's name, `none` the label of showing no choice (null when the group always shows one)
+  storeys  [{name, node}], bottom first: a walk-through building's nodes, so that everything above a storey can be hidden
   parts  pivot = the part's origin as the GLB node holds it; axis = a unit vector in glTF space (Blender x stays x, Blender z becomes y, Blender y becomes -z).
          The mapping is a proper rotation, so a hinge turns by `limit` degrees about `axis` in the same direction as in Blender, and a slide moves
          `limit` metres along `axis`. `rest` is how far open the part already is in the exported pose (0 = shut).
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog
 import paints as paints_tool
+from part_labels import apply_part_labels
 
 AXES = {"x": [1, 0, 0], "y": [0, 0, -1], "z": [0, 1, 0]}
 GAITS = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))
@@ -116,6 +118,8 @@ def build_entry(aid, a, meta, inter, groups):
         entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
+    if meta.get("storeys"):
+        entry["storeys"] = meta["storeys"]                          # a walk-through building's storey nodes, bottom first: common.describe
     if inter:
         entry["interactions"] = f"models/{sidecar_name(aid)}"   # the model's own file: parts, slots, emitters, traits
         lights = sum(1 for e in (inter.get("emitters") or {}).values() if e.get("kind") == "light" and e.get("working", True))
@@ -130,6 +134,12 @@ def variant_groups(assets):
         if a["group"]:
             groups.setdefault(a["group"], []).append(aid)
     return groups
+
+
+def paint_tags(name):
+    """The search tags of a preset name. An American "gray" keeps the "grey" tag too, so a search either way finds the model."""
+    tag = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return {tag, tag.replace("gray", "grey")}
 
 
 def apply_paints(assets, paint_specs, entries, models=None):
@@ -149,7 +159,7 @@ def apply_paints(assets, paint_specs, entries, models=None):
                 a["paintable"] = parts
             continue
         a["paintable"], a["paints"] = paints_tool.resolve(spec, entries)
-        a["tags"] = sorted(set(a["tags"]) | {re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-") for p in a["paints"]})
+        a["tags"] = sorted(set(a["tags"]) | {tag for p in a["paints"] for tag in paint_tags(p["name"])})
 
 
 MAIN_KEY = "$main"          # in part_names.json: the name of a model's first part
@@ -250,6 +260,7 @@ def refreshed_from_catalog(doc):
     entries = paints_tool.palette_entries()
     apply_paints(assets, catalog.PAINTS, entries)
     apply_part_names(assets)
+    apply_part_labels(assets)
     apply_aliases(assets)
     apply_themes(doc, assets, entries)
     doc.setdefault("palette", {})["common"] = paints_tool.common_colours(entries)
@@ -258,7 +269,7 @@ def refreshed_from_catalog(doc):
     return doc
 
 
-BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "gaits", "variants", "options", "interactions",
+BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "gaits", "variants", "options", "storeys", "interactions",
                "lights", "paintable", "paints", "themes", "aliases")
 
 
@@ -278,6 +289,7 @@ def part_names_only():
             for i, p in enumerate(a.get("paintable") or []):
                 p["part"] = "Main" if i == 0 else paints_tool.part_label(entries[p["swatch"]][0])
     apply_part_names(doc["assets"], entries)
+    apply_part_labels(doc["assets"])
     path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     print("applied art/data/part_names.json to site/manifest.json")
 
@@ -305,6 +317,7 @@ def main():
     assets.sort(key=lambda x: (x["type"], x["id"]))
     apply_paints(assets, catalog.PAINTS, paints_tool.palette_entries())
     apply_part_names(assets)
+    apply_part_labels(assets)
     apply_aliases(assets)
     write_sidecars([x["id"] for x in assets], inter, ROOT / "site" / "models")
     doc = {"version": 1, "generated_from": "tools/make_manifest.py", "palette": {"glow": glow_swatches(), "common": paints_tool.common_colours(paints_tool.palette_entries()), "realistic": paints_tool.REALISTIC}, "assets": assets}
