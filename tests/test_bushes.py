@@ -1,0 +1,79 @@
+"""The bushes and hedges (art/scripts/farm_bushes.py): within budget, no gap to look through at a crouching player, hedge pieces that
+reach both ends, and distant versions that pass for the near ones."""
+import unittest
+from itertools import product
+
+from tests import farlod
+from tests.glbrig import hit, read
+from tests.test_furniture_hinges import ROOT
+from tests.test_nature import coloured, has_leaves
+
+BUSHES = ("Bush_01", "Bush_02", "Bush_03")
+HEDGES = {"Hedge_01": 1.25, "Hedge_02": 2.0}
+NAMES = (*BUSHES, *HEDGES)
+EYE, AWAY, BEHIND = 1.65, 5.0, 0.55
+# from each side: (towards the looker, across), glTF axes
+FRONT_AND_BACK = (((0, 0, 1), (1, 0, 0)), ((0, 0, -1), (-1, 0, 0)))
+ENDS = (((1, 0, 0), (0, 0, -1)), ((-1, 0, 0), (0, 0, 1)))
+CLOSE, TINT, OVERLAP = 0.05, 0.07, 0.85       # outline and area cast the shadow; a flat outline's colour is looser
+
+
+def far_of(name):
+    kind, number = name.split("_")
+    return f"NT_{kind}Far_{number}"
+
+
+def triangles(aid):
+    return coloured(ROOT / "site" / "models" / f"{aid}.glb")[0]
+
+
+def gaps(tris, ways):
+    """The sight lines from a standing player's eye to a crouching one behind (1 m wide, up to 1 m) that nothing stops."""
+    found = []
+    for (toward, across), i, j in product(ways, range(11), range(9)):
+        u, y = i / 10 - 0.5, 0.03 + j * 0.97 / 8
+        target = tuple(across[k] * u - toward[k] * BEHIND + (y if k == 1 else 0.0) for k in range(3))
+        origin = tuple(across[k] * u + toward[k] * AWAY + (EYE if k == 1 else 0.0) for k in range(3))
+        way = tuple(t - o for t, o in zip(target, origin))
+        if not any(0 < (hit(origin, way, tri) or -1) < 1 for tri in tris):
+            found.append((toward, round(u, 2), round(y, 2)))
+    return found
+
+
+class Bushes(unittest.TestCase):
+    def test_budgets_and_leaves(self):
+        for name in NAMES:
+            hedge = name in HEDGES
+            with self.subTest(name):
+                self.assertLessEqual(len(triangles(f"NT_{name}")), 900 if hedge else 650)
+                self.assertLessEqual(len(triangles(far_of(name))), 100 if hedge else 80)
+                self.assertTrue(has_leaves(ROOT / "site" / "models" / f"NT_{name}.glb"))
+                self.assertEqual(len(read(ROOT / "site" / "models" / f"NT_{name}.glb")[0]["meshes"]), 1)
+
+    def test_no_gap_to_look_through(self):
+        for name in NAMES:
+            with self.subTest(name):
+                self.assertEqual(gaps(triangles(f"NT_{name}"), FRONT_AND_BACK + (() if name in HEDGES else ENDS)), [])
+
+    def test_a_grass_clump_leaves_gaps(self):
+        self.assertTrue(gaps(triangles("NT_CarrotRow_01"), FRONT_AND_BACK))
+
+    def test_hedges_are_as_high_as_said_and_reach_both_ends(self):
+        for name, high in HEDGES.items():
+            points = [p for tri in triangles(f"NT_{name}") for p in tri]
+            with self.subTest(name):
+                self.assertAlmostEqual(max(p[1] for p in points), high, delta=0.02)
+                self.assertAlmostEqual(min(p[0] for p in points), -1.0, delta=1e-4)
+                self.assertAlmostEqual(max(p[0] for p in points), 1.0, delta=1e-4)
+
+    def test_distant_versions_pass_for_the_near_ones(self):
+        for name in NAMES:
+            with self.subTest(name):
+                got = farlod.compare(f"NT_{name}", far_of(name))
+                self.assertLess(got["colour"], TINT, got)
+                self.assertLess(got["area"], CLOSE, got)
+                self.assertGreater(got["overlap"], OVERLAP, got)
+
+
+if __name__ == "__main__":
+    unittest.main()

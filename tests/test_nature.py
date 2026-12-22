@@ -52,6 +52,11 @@ SIZES = {
     "NT_PumpkinVine_01": (0.99, 0.81, 0.31), "NT_ReedsLight_01": (1.47, 1.50, 2.09),
     "NT_TomatoRow_01": (2.32, 0.90, 1.66), "NT_Tomato_01": (0.85, 0.92, 1.66),
     "NT_FlowerBed_01": (2.00, 0.48, 0.58),
+    "NT_BushFar_01": (1.66, 1.63, 1.37), "NT_BushFar_02": (1.75, 1.53, 1.35),
+    "NT_BushFar_03": (1.51, 1.54, 1.46), "NT_Bush_01": (1.70, 1.55, 1.47),
+    "NT_Bush_02": (1.75, 1.50, 1.43), "NT_Bush_03": (1.56, 1.54, 1.65),
+    "NT_HedgeFar_01": (2.00, 0.79, 1.25), "NT_HedgeFar_02": (2.00, 0.90, 2.00),
+    "NT_Hedge_01": (2.00, 0.91, 1.25), "NT_Hedge_02": (2.00, 1.08, 2.00),
     "NT_CornStalk_01": (None, None, 2.35), "NT_CornStalk_02": (None, None, 2.23), "NT_CornStalk_03": (None, None, 2.47),
     "NT_CornStalk_Young_01": (None, None, 1.2), "NT_CornRow_01": (3.8, None, 2.4), "NT_CornFlat_01": (1.74, 1.32, 0.24),
 }

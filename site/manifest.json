@@ -87267,6 +87267,911 @@
    ]
   },
   {
+   "id": "NT_BushFar_01",
+   "name": "Leafy bush, distant",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "cover",
+    "distant",
+    "dry",
+    "farm",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "lod",
+    "nature",
+    "outdoor",
+    "plant",
+    "shrub"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 62,
+   "size": [
+    1.661,
+    1.374,
+    1.627
+   ],
+   "glb": "models/NT_BushFar_01.glb",
+   "thumb": "thumbs/NT_BushFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bush_01",
+    "NT_Bush_02",
+    "NT_BushFar_02",
+    "NT_Bush_03",
+    "NT_BushFar_03"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_BushFar_02",
+   "name": "Wild bush, distant",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "cover",
+    "distant",
+    "dry",
+    "farm",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "lod",
+    "nature",
+    "outdoor",
+    "plant",
+    "shrub",
+    "wild"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 62,
+   "size": [
+    1.748,
+    1.346,
+    1.534
+   ],
+   "glb": "models/NT_BushFar_02.glb",
+   "thumb": "thumbs/NT_BushFar_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bush_01",
+    "NT_BushFar_01",
+    "NT_Bush_02",
+    "NT_Bush_03",
+    "NT_BushFar_03"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_BushFar_03",
+   "name": "Flowering shrub, distant",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "cover",
+    "distant",
+    "dry",
+    "farm",
+    "flowers",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "lilac",
+    "lod",
+    "nature",
+    "outdoor",
+    "plant",
+    "shrub",
+    "white-blossom"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 62,
+   "size": [
+    1.512,
+    1.461,
+    1.545
+   ],
+   "glb": "models/NT_BushFar_03.glb",
+   "thumb": "thumbs/NT_BushFar_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bush_01",
+    "NT_BushFar_01",
+    "NT_Bush_02",
+    "NT_BushFar_02",
+    "NT_Bush_03"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Blossom",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A",
+      "81": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E",
+      "81": "#7A7064"
+     }
+    },
+    {
+     "name": "White blossom",
+     "hex": "#2F5A3A",
+     "swap": {
+      "81": "#F2EBDD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bush_01",
+   "name": "Leafy bush",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "cover",
+    "dry",
+    "farm",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "nature",
+    "outdoor",
+    "plant",
+    "shrub"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 560,
+   "size": [
+    1.702,
+    1.473,
+    1.546
+   ],
+   "glb": "models/NT_Bush_01.glb",
+   "thumb": "thumbs/NT_Bush_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_BushFar_01",
+    "NT_Bush_02",
+    "NT_BushFar_02",
+    "NT_Bush_03",
+    "NT_BushFar_03"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "New leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Stems",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A",
+      "48": "#D9A441",
+      "49": "#E8922A",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E",
+      "48": "#D9B957",
+      "49": "#C9A06A",
+      "51": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bush_02",
+   "name": "Wild bush",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "cover",
+    "dry",
+    "farm",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "nature",
+    "outdoor",
+    "plant",
+    "shrub",
+    "wild"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 608,
+   "size": [
+    1.749,
+    1.428,
+    1.499
+   ],
+   "glb": "models/NT_Bush_02.glb",
+   "thumb": "thumbs/NT_Bush_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bush_01",
+    "NT_BushFar_01",
+    "NT_BushFar_02",
+    "NT_Bush_03",
+    "NT_BushFar_03"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "New leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Stems",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A",
+      "48": "#D9A441",
+      "49": "#E8922A",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E",
+      "48": "#D9B957",
+      "49": "#C9A06A",
+      "51": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Bush_03",
+   "name": "Flowering shrub",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "cover",
+    "dry",
+    "farm",
+    "flowers",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "lilac",
+    "nature",
+    "outdoor",
+    "plant",
+    "shrub",
+    "white-blossom"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 612,
+   "size": [
+    1.561,
+    1.654,
+    1.536
+   ],
+   "glb": "models/NT_Bush_03.glb",
+   "thumb": "thumbs/NT_Bush_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Bush_01",
+    "NT_BushFar_01",
+    "NT_Bush_02",
+    "NT_BushFar_02",
+    "NT_BushFar_03"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Blossom",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Blossom tips",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A",
+      "48": "#D9A441",
+      "81": "#7A5A44",
+      "66": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E",
+      "48": "#D9B957",
+      "81": "#7A7064",
+      "66": "#B79A6A"
+     }
+    },
+    {
+     "name": "White blossom",
+     "hex": "#2F5A3A",
+     "swap": {
+      "81": "#F2EBDD",
+      "66": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_HedgeFar_01",
+   "name": "Hedge, 1.25 m, distant",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "clipped",
+    "cover",
+    "distant",
+    "dry",
+    "farm",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "lod",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "row",
+    "shrub",
+    "tile"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 62,
+   "size": [
+    2.0,
+    1.25,
+    0.794
+   ],
+   "glb": "models/NT_HedgeFar_01.glb",
+   "thumb": "thumbs/NT_HedgeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Hedge_01",
+    "NT_Hedge_02",
+    "NT_HedgeFar_02"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_HedgeFar_02",
+   "name": "Hedge, 2 m, distant",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "clipped",
+    "cover",
+    "distant",
+    "dry",
+    "farm",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "lod",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "row",
+    "shrub",
+    "tall",
+    "tile"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 62,
+   "size": [
+    2.0,
+    2.0,
+    0.902
+   ],
+   "glb": "models/NT_HedgeFar_02.glb",
+   "thumb": "thumbs/NT_HedgeFar_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Hedge_01",
+    "NT_HedgeFar_01",
+    "NT_Hedge_02"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Hedge_01",
+   "name": "Hedge, 1.25 m",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "clipped",
+    "cover",
+    "dry",
+    "farm",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "row",
+    "shrub",
+    "tile"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 828,
+   "size": [
+    2.0,
+    1.25,
+    0.914
+   ],
+   "glb": "models/NT_Hedge_01.glb",
+   "thumb": "thumbs/NT_Hedge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_HedgeFar_01",
+    "NT_Hedge_02",
+    "NT_HedgeFar_02"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "New leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Stems",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A",
+      "48": "#D9A441",
+      "49": "#E8922A",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E",
+      "48": "#D9B957",
+      "49": "#C9A06A",
+      "51": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Hedge_02",
+   "name": "Hedge, 2 m",
+   "type": "nature/plants/hedge",
+   "tags": [
+    "autumn",
+    "bush",
+    "clipped",
+    "cover",
+    "dry",
+    "farm",
+    "garden",
+    "green",
+    "hedge",
+    "hide",
+    "leaves",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "row",
+    "shrub",
+    "tall",
+    "tile"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 808,
+   "size": [
+    2.0,
+    2.0,
+    1.079
+   ],
+   "glb": "models/NT_Hedge_02.glb",
+   "thumb": "thumbs/NT_Hedge_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Hedge_01",
+    "NT_HedgeFar_01",
+    "NT_HedgeFar_02"
+   ],
+   "paintable": [
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "New leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Stems",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#6B3A28",
+     "swap": {
+      "52": "#6B3A28",
+      "78": "#9A5A3A",
+      "48": "#D9A441",
+      "49": "#E8922A",
+      "51": "#5A4630"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "52": "#B79A6A",
+      "78": "#C49A5E",
+      "48": "#D9B957",
+      "49": "#C9A06A",
+      "51": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Kelp_01",
    "name": "Kelp plant",
    "type": "nature/plants/kelp",

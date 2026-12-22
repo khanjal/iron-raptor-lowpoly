@@ -55,8 +55,20 @@ ASSETS_GARDEN = {
             (("GC_ShippingContainer_RustyLight_01", "Shipping container, 20 ft, rusty, light", "lod shut cheap"),)),
 }
 
+_HEDGE_TAGS = "nature plant hedge bush shrub cover hide leaves outdoor garden farm"
+_BUSHES = (("Bush_01", "Leafy bush", "green"), ("Bush_02", "Wild bush", "wild"), ("Bush_03", "Flowering shrub", "lilac flowers"))
+_HEDGES = (("Hedge_01", "Hedge, 1.25 m", "clipped row modular tile"), ("Hedge_02", "Hedge, 2 m", "clipped tall row modular tile"))
+_LEAFY = tuple((aid.replace("_", suffix), name + more, f"{tags} {extra}".strip(), group)
+               for rows, group in ((_BUSHES, "nt-bush"), (_HEDGES, "nt-hedge"))
+               for aid, name, tags in rows
+               for suffix, more, extra in (("_", "", ""), ("Far_", ", distant", "distant lod")))
+
+ASSETS_BUSHES = {key: row for aid, name, tags, group in _LEAFY
+                 for key, row in _rows("nature/plants/hedge", _HEDGE_TAGS, group, ((f"NT_{aid}", name, tags),)).items()}
+
 ASSETS_FARM = {
     **ASSETS_GARDEN,
+    **ASSETS_BUSHES,
     **_rows("nature/trees/spruce", "nature tree spruce conifer evergreen forest outdoor", "nt-conifer",
             (("NT_Conifer_01", "Spruce", ""), ("NT_ConiferFar_01", "Spruce, distant", "distant lod"))),
     **_rows("farm/props/bucket", "bucket pail metal farm water rural", None, (("GT_Bucket_01", "Bucket", "galvanized new"),)),
@@ -94,6 +106,7 @@ BUILD_FARM = {
     "farm_vegetables": _build("farm_vegetables.py", *_garden(("NT_Cabbage", "NT_Lettuce", "NT_Carrot", "NT_Pumpkin"))),
     "farm_staked": _build("farm_staked.py", *_garden(("NT_Tomato", "NT_Bean"))),
     "farm_cover": _build("farm_cover.py", *_garden(("NT_Cover", "NT_HayStubble", "NT_ReedsLight"))),
+    "farm_bushes": _build("farm_bushes.py", *ASSETS_BUSHES),
     "farm_flowerbed": _build("farm_flowerbed.py", "NT_FlowerBed_01"),
     "farm_container": _build("farm_container_light.py", "GC_ShippingContainer_RustyLight_01"),
     "farm_trees": _build("farm_conifer.py", "NT_Conifer_01", "NT_ConiferFar_01"),
@@ -198,7 +211,32 @@ _GARDEN_PAINTS = {
         Orange={"Body": "food_orange"}, White={"Body": "paint_white"}),
 }
 
+_DARK, _MID, _LIGHT, _NEW, _WOOD = "Dark leaves", "Leaves", "Light leaves", "New leaves", "Stems"
+_SEASONS = {_DARK: ("pine", "rust_dark", "tan_uniform"), _MID: ("plant_green", "rust", "tan"),
+            _LIGHT: ("corn_green", "golden", "straw"), _NEW: ("corn_leaf", "food_orange", "wood_light"), _WOOD: ("bark", "bark", "dark_brown")}
+_BLOOM, _BLOOM_TIPS = "Blossom", "Blossom tips"
+
+
+def _foliage(*names, flowers=()):
+    """The season presets of a leafy plant with the parts `names`; `flowers` are (part, swatch, autumn, dry, white) rows."""
+    rows = [(n, *_SEASONS[n]) for n in names] + [row[:4] for row in flowers]
+    extra = {"White blossom": {row[0]: row[4] for row in flowers}} if flowers else {}
+    paint = _swatched(rows, Autumn=None, Dry=None)
+    paint["presets"].update({k: {"set": v} for k, v in extra.items()})
+    return paint
+
+
+_LILAC = ((_BLOOM, "alien_violet", "fabric_brown", "dead_wood", "egg_white"), (_BLOOM_TIPS, "fabric_pink", "tan", "tan_uniform", "white_b"))
+_FULL = _foliage(_DARK, _MID, _LIGHT, _NEW, _WOOD)
+_PAINTS_BUSHES = {
+    **{f"NT_{kind}_0{n}": _FULL for kind in ("Bush", "Hedge") for n in (1, 2)},
+    "NT_Bush_03": _foliage(_DARK, _MID, _LIGHT, flowers=_LILAC),
+    **{f"NT_{kind}Far_0{n}": _foliage(_DARK, _MID) for kind in ("Bush", "Hedge") for n in (1, 2)},
+    "NT_BushFar_03": _foliage(_DARK, _MID, flowers=_LILAC[:1]),
+}
+
 PAINTS_FARM = {
+    **_PAINTS_BUSHES,
     **_GARDEN_PAINTS,
     "NT_Conifer_01": _CONIFER, "NT_ConiferFar_01": _CONIFER,
     "GT_Bucket_01": _paint("New", {"Pail": "metal_galv", "Handle wire": "metal_dark", "Grip": "wood_light"},

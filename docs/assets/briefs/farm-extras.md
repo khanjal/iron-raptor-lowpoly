@@ -107,3 +107,19 @@ shared in `farm_garden_kit.py`). Repeating strips run along x, end flat at half 
 
 The cover and the tomato and bean rows hide at least 90 % of someone crouching (1.05 m high, 0.6 m wide) behind
 their middle, seen from eight sides (`tests/test_garden.py`).
+
+## Bushes and hedges of single leaves
+
+Built with `art/scripts/leaf_lib.py` by `art/scripts/farm_bushes.py`: soft lobes, each a dark closed core with rosettes of folded leaves
+(two triangles each, no back: the model wears the double-sided `GlobalPaletteLeaf`), three-sided stems, and thin dark sheets in the middle so
+that nothing shows through below 1 m. Each has a distant version: one closed outline.
+
+| id | parts | size (m) | triangles near / far |
+|---|---|---|---|
+| Bush_01, BushFar_01 | four lobes, leaves, stems, heart | about 1.7 x 1.5, 1.5 high | 650 / 80 |
+| Bush_02, BushFar_02 | five lobes, wilder outline | about 1.7 x 1.4, 1.4 high | 650 / 80 |
+| Bush_03, BushFar_03 | three lobes, nine lilac spikes | about 1.6 x 1.2, 1.65 high | 650 / 80 |
+| Hedge_01, HedgeFar_01 | four columns, flat top, ends cut square to repeat | 2.0 long, 1.25 high | 900 / 100 |
+| Hedge_02, HedgeFar_02 | the same, taller | 2.0 long, 2.0 high | 900 / 100 |
+
+The game must draw both sides of `GlobalPaletteLeaf`: the FBX carries no double-sided flag.
