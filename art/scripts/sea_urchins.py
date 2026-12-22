@@ -91,19 +91,15 @@ def _test_colour(band, j):
 def _bumps(sea, rows):
     """Rows of small round knobs where the spines stood, up and down the shell."""
     middle = V((0, 0, .022))
-    for j in (1, 3, 4, 6):
-        for k in range(5):
-            column = k * 8 + j
-            if column >= COLUMNS // 2:
-                continue
-            for i in range(2, 7):
-                pts = [rows[i][column], rows[i][column + 1], rows[i + 1][column + 1], rows[i + 1][column]]
-                at = sum(pts, V()) / 4
-                out = (pts[1] - pts[0]).cross(pts[3] - pts[0]).normalized()
-                if out.dot(at - middle) < 0:
-                    out = -out
-                size = .0022 if j in (3, 4) else .0017
-                F.pair(sea, F.spike(f"bump{column}_{i}", at - out * .0005, at + out * (size * .9), size, TEST_BUMP, S.BODY, 4))
+    columns = [(k * 8 + j, .0022 if j in (3, 4) else .0017) for j in (1, 3, 4, 6) for k in range(5) if k * 8 + j < COLUMNS // 2]
+    for column, size in columns:
+        for i in range(2, 7):
+            pts = [rows[i][column], rows[i][column + 1], rows[i + 1][column + 1], rows[i + 1][column]]
+            at = sum(pts, V()) / 4
+            out = (pts[1] - pts[0]).cross(pts[3] - pts[0]).normalized()
+            if out.dot(at - middle) < 0:
+                out = -out
+            F.pair(sea, F.spike(f"bump{column}_{i}", at - out * .0005, at + out * (size * .9), size, TEST_BUMP, S.BODY, 4))
 
 
 def bare_test(ident):

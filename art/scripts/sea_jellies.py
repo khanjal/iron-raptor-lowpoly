@@ -181,14 +181,29 @@ def _barrel_bell(sea):
     _bell(sea, outer, inner, .208, .164, colour)
 
 
+FRILL_LIFT = {1: .34, 3: -.34}                      # of a ragged section's corners, how far every other outer one rides up or down
+
+
+def _frill_corner(j, ragged):
+    """How far corner j stands out and rides up, in shares of the section's radius."""
+    if not ragged:
+        return .9, 0.0
+    return 1.0 if j % 2 else .42, FRILL_LIFT.get(j % 4, 0.0)
+
+
+def _frill_colour(i, j):
+    if i >= CLUB:
+        return B_TIP
+    return B_FRILL if j % 2 else B_ARM
+
+
 def _frill_ring(centre, radius, turn, ragged):
     """An eight-sided section of a mouth arm: ragged, every other corner stands out and rides up or down; else a plain round one."""
     pts = []
     for j in range(8):
         a = turn + TAU * j / 8
-        out = (1.0 if j % 2 else .42) if ragged else .9
-        lift = radius * (.34 if j % 4 == 1 else -.34 if j % 4 == 3 else 0.0) if ragged else 0.0
-        pts.append(centre + V((cos(a), sin(a), 0)) * (radius * out) + V((0, 0, lift)))
+        out, lift = _frill_corner(j, ragged)
+        pts.append(centre + V((cos(a), sin(a), 0)) * (radius * out) + V((0, 0, radius * lift)))
     return pts
 
 
@@ -208,7 +223,7 @@ def _barrel_arms(sea):
         out = V((sin(a), cos(a), 0))
         chain = k // 2
         sections = [_frill_ring(out * r * 1.07 + V((0, 0, z)), w * .76, i * .47 - a, ragged) for i, (r, z, w, ragged) in enumerate(BARREL_ARM)]
-        arm = S.loft(f"frill{k}_L", sections, lambda i, j: B_TIP if i >= CLUB else (B_FRILL if j % 2 else B_ARM), on=STOMACH)
+        arm = S.loft(f"frill{k}_L", sections, _frill_colour, on=STOMACH)
         sea.add(arm, _arm_skin([f"Frill{chain}_{i}" for i in range(3)], levels))
         sea.add(S.mirrored(arm, f"frill{k}_R"), _arm_skin([f"Frill{3 - chain}_{i}" for i in range(3)], levels))
 

@@ -211,7 +211,7 @@ def _serrated_arm(sea, k):
 
     parent = sea_rig.BODY_BONE
     for name, r in zip(names, JOINTS[1:]):
-        nearest = min(path, key=lambda p: abs(p.xy.length - r))
+        nearest = min(path, key=lambda p, r=r: abs(p.xy.length - r))
         sea.bones.append((name, nearest.copy(), parent))
         parent = name
     sea.add(S.loft(f"arm{k}", rings, colour, on=S.BODY), skin)

@@ -106,13 +106,19 @@ def cork_float(ident):
     return sea
 
 
+def _buoy_colour(k):
+    if k == 4:
+        return "label_white"
+    return BAIT if k < 8 else "metal_dark"
+
+
 def plastic_float(ident):
     """A long orange buoy on its side, a white band round it and an eye at one end."""
     sea = S.Sea(ident, .30)
     sea.centred = True
     profile = [(0, -.130), (.036, -.120), (.058, -.090), (.065, -.035), (.065, .015), (.065, .040), (.058, .090), (.036, .118), (.018, .128),
                (.018, .142), (0, .142)]
-    solid(sea, S.BODY, turned(profile, 14, lambda k: "label_white" if k == 4 else BAIT if k < 8 else "metal_dark", "X", (0, 0, .065)))
+    solid(sea, S.BODY, turned(profile, 14, _buoy_colour, "X", (0, 0, .065)))
     hoop(sea, "eye", (.160, 0, .065), .020, .0055, "metal_dark", "Y")
     bar(sea, "cord", ((.176, 0, .058), (.200, .010, .030), (.215, .035, .007), (.190, .070, .007), (.150, .085, .007)), .0065, ROPE, 5, "eye")
     return sea

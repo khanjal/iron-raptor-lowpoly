@@ -22,8 +22,11 @@ SECTORS = 8
 RINGS = ((22, .037, 62, .060), (18, .025, 30, .050))
 
 
-def _ridged(j, radius, level):
-    return radius * (1.0 if j % 2 else .90) if 1 <= level <= 4 else radius
+def _ridged(j, radius, level, last=4, groove=.90):
+    """The radius at corner j: from level 1 to the last ridged one every other corner lies in a groove."""
+    if j % 2 or not 1 <= level <= last:
+        return radius
+    return radius * groove
 
 
 def _column_colour(band, _j):
@@ -147,7 +150,7 @@ def _bead_skin(co):
 def closed_anemone(ident):
     sea = S.Sea(ident, .062)
     sea.centred = True
-    rows = [F.around(N, lambda j, a, r=r, i=i: r * (1.0 if j % 2 else .93) if 1 <= i <= 5 else r, z) for i, (r, z) in enumerate(BEAD_ROWS)]
+    rows = [F.around(N, lambda j, a, r=r, i=i: _ridged(j, r, i, 5, .93), z) for i, (r, z) in enumerate(BEAD_ROWS)]
     sea.bones.append((K_TOP, V((0, 0, .018)), sea_rig.BODY_BONE))
     sea.add(F.closed(S.BODY, V((0, 0, .0)), rows, V((0, 0, .025)), _bead_colour), _bead_skin)
     sea.clips = [("Idle", _breathe, 120, sea_rig.FPS)]

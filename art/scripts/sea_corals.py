@@ -101,26 +101,29 @@ RIBS = 72                                     # corners round the disc: every ot
 # (radius, height, how far the crests stand above the grooves)
 MUSHROOM = ((.052, .000, 0.0), (.074, .004, 0.0), (.080, .010, .001), (.072, .016, .006), (.054, .024, .009), (.034, .030, .009),
             (.017, .032, .006))
+SLIT = {5: (.55, 1.0), 6: (.28, 1.25)}        # the rows drawn in to the mouth, a slit from front to back: shares across and along
+
+
+def _mushroom_row(k):
+    r, z, crest = MUSHROOM[k]
+    row = F.around(RIBS, lambda j, a: r * (1.0 if j % 2 else .97), lambda j, a: z + (crest if j % 2 else 0.0))
+    across, along = SLIT.get(k, (1.0, 1.0))
+    return [V((p.x * across, p.y * along, p.z)) for p in row]
+
+
+def _mushroom_colour(band, j):
+    if band < 3:
+        return BASE
+    if band >= 7:
+        return DARK
+    return TAN if ((j + 1) // 2) % 2 else DEEP
 
 
 def mushroom_coral(ident):
     sea = S.Sea(ident, .16)
     sea.centred = True
-    rows = []
-    for k, (r, z, crest) in enumerate(MUSHROOM):
-        row = F.around(RIBS, lambda j, a, r=r: r * (1.0 if j % 2 else .97), lambda j, a, z=z, c=crest: z + (c if j % 2 else 0.0))
-        if k >= 5:                            # the mouth is a slit from front to back
-            row = [V((p.x * (.55 if k == 5 else .28), p.y * (1.0 if k == 5 else 1.25), p.z)) for p in row]
-        rows.append(row)
-
-    def colour(band, j):
-        if band < 3:
-            return BASE
-        if band >= 7:
-            return DARK
-        return TAN if ((j + 1) // 2) % 2 else DEEP
-
-    sea.add(F.closed(S.BODY, V((0, 0, .0)), rows, V((0, 0, .027)), colour))
+    rows = [_mushroom_row(k) for k in range(len(MUSHROOM))]
+    sea.add(F.closed(S.BODY, V((0, 0, .0)), rows, V((0, 0, .027)), _mushroom_colour))
     return sea
 
 
@@ -187,7 +190,13 @@ def _blade(name, path, widths, thick, on, tip_from):
         up = up if up.z > 0 else -up
         rings.append([p + side * w, p + side * (w * .55) + up * h, p - side * (w * .55) + up * h, p - side * w,
                       p - side * (w * .55) - up * h, p + side * (w * .55) - up * h])
-    return S.loft(name, rings, lambda i, j: PALE if i >= tip_from else (DEEP if j >= 3 else TAN), on=on)
+
+    def colour(i, j):
+        if i >= tip_from:
+            return PALE
+        return DEEP if j >= 3 else TAN
+
+    return S.loft(name, rings, colour, on=on)
 
 
 def _antler(sea, rng, k, heading, reach, rise):

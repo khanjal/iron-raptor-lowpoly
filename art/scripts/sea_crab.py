@@ -210,7 +210,9 @@ def claw(sea, tag, side, size, spec=None):
     thick = size * spec.scale
     ahead = (end - wrist).normalized()
     wide = S.Z.cross(ahead).normalized()
-    gap = (wide if wide.x * side < 0 else -wide) if spec.level else S.Z            # from the fixed finger to the moving one
+    gap = S.Z                                                                      # from the fixed finger to the moving one
+    if spec.level:
+        gap = wide if wide.x * side < 0 else -wide
     hinge = end + gap * (.0048 * thick * spec.wide)
     names = (f"Claw{tag}a", f"Claw{tag}h", f"Claw{tag}f")
     for name, head, parent in ((names[0], shoulder, sea_rig.BODY_BONE), (names[1], wrist, names[0]), (names[2], hinge, names[1])):
