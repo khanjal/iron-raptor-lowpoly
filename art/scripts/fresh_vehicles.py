@@ -49,10 +49,11 @@ FRONT_DOOR = "Door_F"
 BOX_FLOOR = 0.60             # the ambulance's patient floor
 SWEEP = 0.045                # how far the outer panes of a windscreen are swept back
 GAP = 0.003                  # between a hinge edge and the body
-HUG = 0.0008                 # between a knuckle and the body
+HUG = 0.0003                 # between a knuckle and the body (its flat sides stay under 1 mm from it)
 DOOR_R = 0.03                # the rounded front edge of a side door: half its thickness
 LID_R = 0.015                # the rounded hinge edge of a hood or lid
-SEAT_DROP = 0.475          # hip point above the floor: what the game's held Sit pose needs
+SEAT_DROP = 0.445          # hip point above the floor for an upright seat (drive_pose "Upright")
+CUSHION_DROP = 0.07        # the cushion's top under the hip point
 FACTS = {}                 # model name -> {"tags": {tag: [triangles]}, "tris": {...}, "seats": [...], "cargo": [...]}
 _rod = props_lib.rod
 
@@ -144,8 +145,27 @@ def seat_mark(p, n, hip, facing=0):
     FACTS[p.name]["seats"][-1]["facing"] = facing
 
 
+def disc(p, colour, axis, centre, radius, n, way):
+    """A flat n-sided face across `axis`, facing `way` (1 or -1) along it: a hub cap, a dial, a lamp's lens."""
+    k = "xyz".index(axis)
+    pts = []
+    for i in range(n):
+        a = math.radians(360 * i / n)
+        q = [radius * math.cos(a), radius * math.sin(a)]
+        q.insert(k, 0.0)
+        pts.append(tuple(c + d for c, d in zip(centre, q)))
+    facing = [0, 0, 0]
+    facing[k] = way
+    p.poly(colour, pts, facing=tuple(facing))
+
+
+def plate(p, colour, x0, x1, y, z0, z1, way):
+    """A thin flat detail lying just proud of the nose (way -1) or the tail (way 1): a lamp, a grille bar, a number plate."""
+    p.poly(colour, [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], facing=(0, way, 0))
+
+
 # ===== wheels =====================================================================================================================
-def wheel(p, role, x, y, r, w, hub=TRIM, n=12):
+def wheel(p, role, x, y, r, w, hub=TRIM, n=10):
     """A road wheel spinning about X: a tyre with chamfered shoulders, rim, dark dish and cap on the outer face."""
     out = 1 if x >= 0 else -1
     with p.part(role, pivot=(x, y, r), kind="spin", axis="x", limit=360.0):
@@ -153,9 +173,8 @@ def wheel(p, role, x, y, r, w, hub=TRIM, n=12):
                  ((-w / 2, r - 0.04), (-w / 2 + 0.04, r), (w / 2 - 0.04, r), (w / 2, r - 0.04))]
         p.loft_rings(TYRE, rings)
         face = x + out * w / 2
-        p.cyl(hub, (face + out * 0.004, y, r), r * 0.62, 0.016, n=n, axis="x")
-        p.cyl(BLK, (face + out * 0.012, y, r), r * 0.40, 0.012, n=8, axis="x")
-        p.cyl(hub, (face + out * 0.020, y, r), r * 0.14, 0.016, n=6, axis="x")
+        for colour, proud, share, sides in ((hub, 0.008, 0.62, n), (BLK, 0.012, 0.40, 8), (hub, 0.016, 0.14, 6)):
+            disc(p, colour, "x", (face + out * proud, y, r), r * share, sides, out)
 
 
 def four_wheels(p, x, y_front, y_rear, r, w):
@@ -167,13 +186,13 @@ def four_wheels(p, x, y_front, y_rear, r, w):
 
 
 # ===== hinges =====================================================================================================================
-def _barrel(p, colour, centre, radius, length, axis):
+def _barrel(p, colour, centre, radius, length, axis, n=10):
     """A truly round cylinder: Prop.cyl squares off the ones lying along y, which then rub as they turn."""
     if axis != "y":
-        p.cyl(colour, tuple(centre), radius, length, n=12, axis=axis)
+        p.cyl(colour, tuple(centre), radius, length, n=n, axis=axis)
         return
     x, y, z = centre
-    p.loft_rings(colour, [common.ring_y(y + end * length / 2, x, z, radius, radius, n=12, p=2.0) for end in (-1, 1)])
+    p.loft_rings(colour, [common.ring_y(y + end * length / 2, x, z, radius, radius, n=n, p=2.0) for end in (-1, 1)])
 
 
 def hinge(p, role, axis, centre, radius, length, collars, colour):
@@ -186,40 +205,42 @@ def hinge(p, role, axis, centre, radius, length, collars, colour):
     for off in collars:
         at = list(centre)
         at[k] += off
-        _barrel(p, TRIM, at, radius + GAP - HUG, 0.07, axis)
+        _barrel(p, TRIM, at, radius + GAP - HUG, 0.07, axis, n=16)
     FACTS[p.name].setdefault("hinges", []).append({"role": role, "axis": axis, "centre": list(centre), "radius": radius,
                                                    "length": length, "collars": list(collars)})
 
 
 # ===== cabin ======================================================================================================================
 def seat_back(p, x, y, z, width, top, head):
-    """A leaning back from the cushion top z to z + top, and a headrest to z + head (when there is room for one)."""
-    y0 = y + 0.155
-    prism(p, CUSHION, [(y0, z - 0.02), (y0 + 0.09, z - 0.02), (y0 + 0.145, z + top), (y0 + 0.055, z + top)],
-          x - width / 2, x + width / 2)
+    """A leaning back behind the hip point (y, z), from the cushion to z + top, and a headrest to z + head (when there is room for one).
+
+    The front face follows a sitter's back in drive_pose: 0.15 behind the hip at the cushion, 0.31 behind it at z + top."""
+    y0, y1, low = y + 0.15, y + 0.31, z - 0.09
+    prism(p, CUSHION, [(y0, low), (y0 + 0.09, low), (y1 + 0.075, z + top), (y1, z + top)], x - width / 2, x + width / 2)
     if head > top + 0.05:
-        prism(p, CABIN, [(y0 + 0.06, z + top + 0.02), (y0 + 0.14, z + top + 0.02), (y0 + 0.15, z + head), (y0 + 0.07, z + head)],
+        prism(p, CABIN, [(y + 0.375, z + top + 0.04), (y + 0.45, z + top + 0.04), (y + 0.465, z + head), (y + 0.39, z + head)],
               x - 0.11, x + 0.11)
-        for dx in (-0.06, 0.06):
-            _rod(p, DARK, (x + dx, y0 + 0.095, z + top - 0.02), (x + dx, y0 + 0.11, z + top + 0.04), 0.018)
+        _rod(p, DARK, (x, y1 + 0.05, z + top - 0.02), (x, y + 0.41, z + top + 0.06), 0.03)
 
 
 def bucket_seat(p, hip, floor, top, head, width=0.52):
     """A front seat: cushion with a raised front, back, headrest and two runners (feet of the row behind go between them)."""
     x, y, z = hip
-    prism(p, CUSHION, [(y - 0.29, z - 0.11), (y - 0.29, z - 0.01), (y - 0.22, z), (y + 0.25, z), (y + 0.25, z - 0.11)],
+    seat = z - CUSHION_DROP
+    prism(p, CUSHION, [(y - 0.29, seat - 0.11), (y - 0.29, seat - 0.02), (y - 0.20, seat), (y + 0.22, seat), (y + 0.22, seat - 0.11)],
           x - width / 2, x + width / 2)
     for s in (-1, 1):
-        span(p, DARK, x + s * 0.21, x + s * 0.25, y - 0.2, y + 0.2, floor - 0.005, z - 0.1)
+        span(p, DARK, x + s * 0.17, x + s * 0.20, y - 0.2, y + 0.18, floor - 0.005, seat - 0.1)
     seat_back(p, x, y, z, width - 0.04, top, head)
 
 
 def bench_seat(p, hips, floor, top, head, half_w, base_from=-0.2):
     """A rear bench: one cushion on a closed base and a back and headrest for every place."""
     y, z = hips[0][1], hips[0][2]
-    prism(p, CUSHION, [(y - 0.28, z - 0.12), (y - 0.28, z - 0.01), (y - 0.22, z), (y + 0.25, z), (y + 0.25, z - 0.12)],
+    seat = z - CUSHION_DROP
+    prism(p, CUSHION, [(y - 0.28, seat - 0.11), (y - 0.28, seat - 0.02), (y - 0.20, seat), (y + 0.22, seat), (y + 0.22, seat - 0.11)],
           -half_w, half_w)
-    span(p, CABIN, -half_w + 0.02, half_w - 0.02, y + base_from, y + 0.22, floor - 0.005, z - 0.11)
+    span(p, CABIN, -half_w + 0.02, half_w - 0.02, y + base_from, y + 0.20, floor - 0.005, seat - 0.10)
     each = 2 * half_w / len(hips)
     for k in range(len(hips)):
         seat_back(p, -half_w + each * (k + 0.5), y, z, each - 0.015, top, head)
@@ -277,7 +298,7 @@ def dashboard(p, half_w, y_wall, y_face, z_hip, glove_x, screen):
         span(p, DARK, g0 - 0.018, g1 + 0.018, y_wall + 0.001, y_wall + 0.012, floor - 0.005, ceil + 0.005)
         span(p, BLK, -glove_x - 0.17, -glove_x + 0.17, y_face - 0.1, y_face - 0.005, z1 - 0.005, z1 + 0.045)
         for dx in (-0.07, 0.07):
-            p.cyl("label_white", (-glove_x + dx, y_face + 0.0, z1 + 0.018), 0.022, 0.012, n=8, axis="y")
+            disc(p, "label_white", "y", (-glove_x + dx, y_face - 0.004, z1 + 0.018), 0.022, 8, 1)
         span(p, BLK, -0.11, 0.11, y_face - 0.004, y_face + 0.008, z0 + 0.07, z0 + 0.19)
     pivot = (glove_x, y_face + 0.011, floor - 0.006)
     span(p, CABIN, g0 - 0.02, g1 + 0.02, y_face - 0.01, y_face + 0.012, pivot[2] - 0.006 - GAP - 0.018, pivot[2] - 0.006 - GAP)
@@ -368,16 +389,23 @@ def grille(p, half_w, y, z0, z1, bars=3):
     span(p, BLK, -half_w, half_w, y - 0.008, y + 0.01, z0, z1)
     for k in range(bars):
         z = z0 + (z1 - z0) * (k + 0.5) / bars
-        span(p, TRIM, -half_w + 0.02, half_w - 0.02, y - 0.02, y - 0.006, z - 0.012, z + 0.012)
+        plate(p, TRIM, -half_w + 0.02, half_w - 0.02, y - 0.012, z - 0.012, z + 0.012, -1)
 
 
 def arch_lip(p, x_out, yc, zc, r, zb):
     """A narrow dark lip standing just proud of the body round a wheel arch."""
     s = 1 if x_out > 0 else -1
     a = math.asin((zb - zc) / r)
-    pts = [(yc + r * math.cos(t), zc + r * math.sin(t)) for t in (math.pi - a + (2 * a - math.pi) * k / 8 for k in range(9))]
-    for u, w in zip(pts, pts[1:]):
-        _rod(p, BLK, (x_out + s * 0.004, u[0], u[1]), (x_out + s * 0.004, w[0], w[1]), 0.035)
+    angles = [math.pi - a + (2 * a - math.pi) * k / 8 for k in range(9)]
+    for t0, t1 in zip(angles, angles[1:]):
+        inner = [(yc + r * math.cos(t), zc + r * math.sin(t)) for t in (t0, t1)]
+        outer = [(yc + (r + 0.035) * math.cos(t), zc + (r + 0.035) * math.sin(t)) for t in (t0, t1)]
+        x = x_out + s * 0.008
+        p.poly(BLK, [(x, *inner[0]), (x, *inner[1]), (x, *outer[1]), (x, *outer[0])], facing=(s, 0, 0))
+        for edge, way in ((inner, -1), (outer, 1)):
+            mid = (t0 + t1) / 2
+            p.poly(BLK, [(x_out - s * 0.002, *edge[0]), (x_out - s * 0.002, *edge[1]), (x, *edge[1]), (x, *edge[0])],
+                   facing=(0, way * math.cos(mid), way * math.sin(mid)))
 
 
 def wheel_liner(p, x_in, x_out, yc, zc, r, zb):
@@ -385,18 +413,17 @@ def wheel_liner(p, x_in, x_out, yc, zc, r, zb):
     a = math.asin(max(-1.0, min(1.0, (zb - zc) / (r + 0.01))))
     pts = [(yc + (r + 0.01) * math.cos(t), zc + (r + 0.01) * math.sin(t))
            for t in (math.pi - a + (2 * a - math.pi) * k / 8 for k in range(9))]
-    s = 1 if x_out > 0 else -1
-    prism(p, BLK, pts, x_in, x_in + s * 0.02)
-    for u, w in zip(pts, pts[1:]):
-        slope(p, BLK, x_in + s * 0.019, x_out, u, w, 0.012)
+    p.poly(BLK, [(x_in, y, z) for y, z in pts], facing=(1 if x_out > 0 else -1, 0, 0))
+    for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+        p.poly(BLK, [(x_in, y0, z0), (x_in, y1, z1), (x_out, y1, z1), (x_out, y0, z0)], toward=(x_in, yc, zc))
 
 
 def crease(p, colour, s, x_out, line):
     """A narrow raised line along a side through the (y, z) points `line`: the body's shoulder. x_out is the panel's face (unsigned)."""
     for (ya, za), (yb, zb) in zip(line, line[1:]):
-        rings = [[(s * (x_out - 0.004), y, z - 0.022), (s * (x_out + 0.012), y, z), (s * (x_out - 0.004), y, z + 0.022)]
-                 for y, z in ((ya, za), (yb, zb))]
-        hexa(p, colour, rings[0], rings[1])
+        for dz in (-0.022, 0.022):
+            p.poly(colour, [(s * (x_out - 0.004), ya, za + dz), (s * (x_out - 0.004), yb, zb + dz),
+                            (s * (x_out + 0.012), yb, zb), (s * (x_out + 0.012), ya, za)], facing=(s, 0, 1 if dz > 0 else -1))
 
 
 def shoulder(belt, y0, y1, drop=0.14):
@@ -432,14 +459,15 @@ def _hood_cowl(p, colour, y_hinge, z_top, half_w):
     span(p, colour, -half_w - 0.02, half_w + 0.02, y_hinge + LID_R + GAP, y_hinge + LID_R + GAP + 0.03, z_top - 0.035, z_top - 0.004)
 
 
-def exhaust_run(p, start, down_to, y_end, x_end):
+def exhaust_run(p, start, down_to, y_end, x_end, lift=None):
     """The pipe from the manifold down through the bay floor, back under the floor to a muffler and tail pipe."""
     a = (start[0], start[1], down_to)
     b = (x_end, start[1] + 0.35, down_to)
-    c = (x_end, y_end, down_to)
-    for u, w in ((start, a), (a, b), (b, c)):
+    rise_y, high = lift or (y_end, down_to)                        # behind rise_y the pipe runs higher, under a boot floor
+    path = [start, a, b, (x_end, rise_y, down_to), (x_end, rise_y + 0.12, high), (x_end, y_end, high)]
+    for u, w in zip(path, path[1:]):
         _rod(p, DARK, u, w, 0.055)
-    p.cyl(TRIM, (x_end, y_end - 0.7, down_to), 0.075, 0.45, n=8, axis="y")
+    p.cyl(TRIM, (x_end, y_end - 0.55, high), 0.075, 0.45, n=8, axis="y")
 
 
 # ===== pickup =====================================================================================================================
