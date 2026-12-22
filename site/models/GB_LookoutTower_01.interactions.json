@@ -1,0 +1,32 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GB_LookoutTower_01",
+ "space": "blender",
+ "parts": {
+  "CabDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.64,
+    2.18,
+    9.0
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "FireFinder": {
+   "position": [
+    0.0,
+    0.0,
+    9.0
+   ],
+   "size": [
+    0.9,
+    0.9,
+    1.1
+   ]
+  }
+ }
+}

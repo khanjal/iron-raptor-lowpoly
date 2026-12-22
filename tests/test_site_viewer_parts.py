@@ -89,12 +89,31 @@ const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = 
   v.setHighlight(null);
   meshes.forEach((m, i) => assert.equal(m.material.map, bases[i % 2]));
 }
+
+// a fire's lamp shines only while its flames are shown, and an option of several nodes (the Earth's storms) switches them all
+{
+  const flames = group('Flames', 0), north = group('North', 0), south = group('South', 0);
+  const v = Object.assign(viewer(), { options: {}, lights: [], ambient: [[{ intensity: 1 }, 1]], lightsOn: true, evenLight: false });
+  v._options(group('root', 0, flames, north, south), { options: [
+    { name: 'Fire', default: 'Out', none: 'Out', choices: [{ name: 'Burning', node: 'Flames' }] },
+    { name: 'Storms', default: 'On', none: 'Off', choices: [{ name: 'On', node: 'North', with: ['South'] }] }] });
+  v.lights = [{ light: { visible: true }, base: 1, when: 'on', option: ['Fire', 'Burning'] }];
+  const lit = () => { v._applyLights(); return v.lights[0].light.visible; };
+  assert.equal(lit(), false, 'the fire is out at first');
+  assert.equal(v.ambient[0][0].intensity, 1, 'and the room is not dimmed for it');
+  v.setOption('Fire', 'Burning');
+  assert.equal(v.lights[0].light.visible, true, 'the lamp comes with the flames');
+  v.setOption('Fire', 'Out');
+  assert.equal(v.lights[0].light.visible, false, 'and goes with them');
+  v.setOption('Storms', 'Off');
+  assert.deepEqual([north.visible, south.visible], [false, false], 'both storms are gone');
+}
 """
 
 
 @unittest.skipUnless(NODE, "Node is not installed")
 class ViewerParts(unittest.TestCase):
-    def test_hover_cut_and_paint(self):
+    def test_hover_cut_paint_and_options(self):
         with tempfile.TemporaryDirectory() as folder:
             script = Path(folder) / "viewer_parts.mjs"
             script.write_text(SCRIPT, encoding="utf-8")
