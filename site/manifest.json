@@ -158166,11 +158166,156 @@
      "label": "Clouds",
      "short": "Clouds",
      "group": "Other"
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds b",
+     "short": "Clouds b",
+     "group": "Other"
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds c",
+     "short": "Clouds c",
+     "group": "Other"
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.306,
+      0.7241,
+      -0.6562
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 01",
+     "short": "Storm n 01",
+     "group": "Other"
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.8211,
+      0.3334,
+      0.5131
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 02",
+     "short": "Storm n 02",
+     "group": "Other"
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "pivot": [
+      0.8469,
+      -0.5726,
+      0.0592
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm s 01",
+     "short": "Storm s 01",
+     "group": "Other"
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.7104,
+      0.367,
+      -0.6397
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 03",
+     "short": "Storm n 03",
+     "group": "Other"
     }
    },
    "clips": [],
    "variants": [
     "SP_Earth_Night_01"
+   ],
+   "options": [
+    {
+     "name": "Clouds",
+     "default": "A",
+     "none": "None",
+     "choices": [
+      {
+       "name": "A",
+       "node": "Clouds"
+      },
+      {
+       "name": "B",
+       "node": "Clouds_B"
+      },
+      {
+       "name": "C",
+       "node": "Clouds_C"
+      }
+     ]
+    },
+    {
+     "name": "Storms",
+     "default": "On",
+     "none": "Off",
+     "choices": [
+      {
+       "name": "On",
+       "node": "Storm_N_01",
+       "with": [
+        "Storm_N_02",
+        "Storm_S_01",
+        "Storm_N_03"
+       ]
+      }
+     ]
+    }
    ],
    "interactions": "models/SP_Earth_Day_01.interactions.json",
    "paintable": [
@@ -158180,14 +158325,14 @@
      "hex": "#2F5F8F"
     },
     {
-     "part": "Open sea",
-     "swatch": 75,
-     "hex": "#2E4A7A"
-    },
-    {
      "part": "Clouds",
      "swatch": 59,
      "hex": "#EDEDE8"
+    },
+    {
+     "part": "Open sea",
+     "swatch": 75,
+     "hex": "#2E4A7A"
     },
     {
      "part": "Grasslands",
@@ -158247,6 +158392,114 @@
      "label": "Clouds",
      "short": "Clouds",
      "group": "Other"
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds b",
+     "short": "Clouds b",
+     "group": "Other"
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds c",
+     "short": "Clouds c",
+     "group": "Other"
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.306,
+      0.7241,
+      -0.6562
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 01",
+     "short": "Storm n 01",
+     "group": "Other"
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.8211,
+      0.3334,
+      0.5131
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 02",
+     "short": "Storm n 02",
+     "group": "Other"
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "pivot": [
+      0.8469,
+      -0.5726,
+      0.0592
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm s 01",
+     "short": "Storm s 01",
+     "group": "Other"
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.7104,
+      0.367,
+      -0.6397
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Storm n 03",
+     "short": "Storm n 03",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -158255,6 +158508,25 @@
    ],
    "options": [
     {
+     "name": "Clouds",
+     "default": "A",
+     "none": "None",
+     "choices": [
+      {
+       "name": "A",
+       "node": "Clouds"
+      },
+      {
+       "name": "B",
+       "node": "Clouds_B"
+      },
+      {
+       "name": "C",
+       "node": "Clouds_C"
+      }
+     ]
+    },
+    {
      "name": "City lights",
      "default": "On",
      "none": "Off",
@@ -158262,6 +158534,22 @@
       {
        "name": "On",
        "node": "CityLights"
+      }
+     ]
+    },
+    {
+     "name": "Storms",
+     "default": "On",
+     "none": "Off",
+     "choices": [
+      {
+       "name": "On",
+       "node": "Storm_N_01",
+       "with": [
+        "Storm_N_02",
+        "Storm_S_01",
+        "Storm_N_03"
+       ]
       }
      ]
     }

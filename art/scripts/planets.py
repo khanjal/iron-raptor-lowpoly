@@ -4,11 +4,13 @@ Run in Blender:  import runpy; runpy.run_path(r"<repo>/art/scripts/planets.py", 
 Exports Assets/Art/Global/Space/SP_Earth_Night_01.fbx, SP_Earth_Day_01.fbx and SP_Moon_01.fbx.
 
 These hang in space: the origin is at the centre (not on the floor), north is +Z and longitude 0 faces -Y. The Earth's land surface is 1 m from the centre
-and the Moon's 0.27 m, so a game can scale both by one number. Parts: `Clouds` (a shell of patches that turns about the poles by itself) and, by night,
-`CityLights` (a mesh of its own, shown or hidden as an option).
+and the Moon's 0.27 m, so a game can scale both by one number. The weather is a layer of its own: three sets of cloud bands (`Clouds`, `Clouds_B`,
+`Clouds_C`, one shown at a time) that turn about the poles, and four storms (`Storm_N_01` to `_03`, `Storm_S_01`), each with its origin in its middle and
+its Z pointing outward. By night, `CityLights` is a mesh of its own, shown or hidden as an option.
 
 Parts:  body   sea at 0.986 m and land at 1.000 m (mountains a little higher), joined by walls along every coast, so the surface is closed
-        Clouds  soft closed patches, thin at the rim, 1.012 to 1.026 m out, over the body, not touching it
+        Clouds, Clouds_B, Clouds_C  soft closed patches, thin at the rim, 1.012 to 1.022 m out, over the body, not touching it
+        Storm_*  an eye and two arms, 1.022 to 1.029 m out, over the bands
         CityLights  small three-sided pyramids sunk into the land where the large cities are
 """
 
@@ -22,7 +24,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.geometry import intersect_ray_tri
 
 import common
@@ -36,6 +38,7 @@ for _m in (common, props_lib, coasts, mesh, places):
 SEA, LAND, PEAK = 0.986, 1.0, 0.008
 OCEAN_POLE = mesh.direction(-30, -138)
 MOON = 0.27
+STORM = 1.024                  # the storms' height, above every band, so that nothing cuts when the bands turn beneath
 MOON_POLE = mesh.direction(-5, 100)
 WHITE = "porcelain"
 DAY = {"sea": "book_blue", "shelf": "truck_blue", "land": "grass", "coast": "tan_b", "ice": "enamel_white", "icewall": WHITE,
@@ -191,7 +194,7 @@ def cloud(p, colour, stations, edge, seed):
     for i, (d, w, side) in enumerate(shaped):
         half = sin(radians(w))
         lean = 1 + 0.2 * sin(i * 3.7 + seed)
-        rows.append([(d + side * half * lean).normalized() * edge, d * (edge + 0.0016 * min(w, 4.5)),
+        rows.append([(d + side * half * lean).normalized() * edge, d * (edge + 0.0012 * min(w, 4.5)),
                      (d - side * half * (2 - lean)).normalized() * edge])
     start = _beyond(shaped[0][0], shaped[1][0], shaped[0][1]) * edge
     stop = _beyond(shaped[-1][0], shaped[-2][0], shaped[-1][1]) * edge
@@ -218,29 +221,39 @@ def eye(p, colour, centre, radius, edge):
     _closed(p, colour, faces)
 
 
-def cyclone(centre, radius, turn):
-    """The two spiral arms of a storm as cloud spines, winding out from the eye."""
-    lat, lon = centre
-    arms = []
-    for arm in range(2):
-        spine = []
-        for k in range(8):
-            f = k / 7
-            r = radius * (0.17 + 0.83 * f)
-            a = radians(arm * 180 + turn * 225 * f)
-            spine.append((lat + r * sin(a), lon + r * cos(a) / max(0.3, cos(radians(lat))), radius * (0.2 - 0.12 * f)))
-        arms.append(spine)
-    return arms
-
-
 def clouds(p, colour):
-    with p.part("Clouds", pivot=(0, 0, 0), kind="spin", axis="z", limit=360):
-        for k, spine in enumerate(places.CLOUD_BANDS):
-            cloud(p, colour, _stations(spine), 1.0146 + 0.0007 * (k % 3), k)
-        for k, (lat, lon, radius, turn) in enumerate(places.CYCLONES):
-            eye(p, colour, (lat, lon), radius * 0.25, 1.0165)
-            for arm, spine in enumerate(cyclone((lat, lon), radius, turn)):
-                cloud(p, colour, [(mesh.direction(la, lo), w) for la, lo, w in spine], 1.0152 + 0.0006 * arm, k)
+    """The weather as parts: three sets of bands that turn about the poles, and each storm above them on an axis of its own."""
+    for role, _, bands in places.CLOUD_SETS:
+        with p.part(role, pivot=(0, 0, 0), kind="spin", axis="z", limit=360):
+            for k, spine in enumerate(bands):
+                cloud(p, colour, _stations(spine), 1.0146 + 0.0007 * (k % 3), k)
+    for k, (role, (lat, lon, radius, turn)) in enumerate(zip(places.STORMS, places.CYCLONES)):
+        # about the part's own outward axis: anticlockwise seen from above in the north, clockwise in the south
+        axis = (0, 0, 1) if lat > 0 else (0, 0, -1)
+        with p.part(role, pivot=mesh.direction(lat, lon) * STORM, kind="spin", axis=axis, limit=360):
+            eye(p, colour, (lat, lon), radius * 0.25, STORM + 0.0006)
+            for arm, spine in enumerate(places.cyclone((lat, lon), radius, turn)):
+                cloud(p, colour, [(mesh.direction(la, lo), w) for la, lo, w in spine], STORM + 0.0005 * arm, k)
+
+
+def _option(obj, group, choice, default, order, none):
+    obj["option_group"], obj["option"], obj["option_default"], obj["option_order"], obj["option_none"] = group, choice, default, order, none
+    obj["moving"] = True                                      # an option that is also a moving part
+
+
+def weather(coll):
+    """Mark the cloud sets and storms as options, and turn each storm's frame so that its Z points away from the globe."""
+    named = {common.plain(o.name): o for o in coll.all_objects}
+    for order, (role, choice, _) in enumerate(places.CLOUD_SETS):
+        _option(named[role], "Clouds", choice, order == 0, order, "None")
+    for order, (role, (lat, lon, *_)) in enumerate(zip(places.STORMS, places.CYCLONES)):
+        obj = named[role]
+        out = mesh.direction(lat, lon)
+        east = Vector((0, 0, 1)).cross(out).normalized()
+        frame = Matrix((east, out.cross(east), out)).transposed()
+        obj.data.transform(frame.inverted().to_4x4())
+        obj.rotation_euler = frame.to_euler()
+        _option(obj, "Storms", "On", True, len(places.CLOUD_SETS) + order, "Off")
 
 
 def _surface(land_faces, d):
@@ -311,6 +324,7 @@ def earth(name, night):
     high = body(p, sphere, where, night)
     clouds(p, NIGHT_CLOUD if night else WHITE)
     obj, coll = p.finish()
+    weather(coll)
     if night:
         lights_object(light_places(sphere, where, high), coll, obj)
     return obj, coll
@@ -399,7 +413,8 @@ def run():
     for build, name in ((lambda n: earth(n, True), "SP_Earth_Night_01"), (lambda n: earth(n, False), "SP_Earth_Day_01"), (moon, "SP_Moon_01")):
         obj, coll = build(name)
         print(common.stats(obj))
-        common.export_fbx(coll, f"Assets/Art/Global/Space/{name}.fbx", sockets=False)
+        # the game switches the weather itself, so the file carries every set and storm as a mesh of its own
+        common.export_fbx(coll, f"Assets/Art/Global/Space/{name}.fbx", sockets=False, every_choice=True)
     props_lib.write_interactions()
     print("planets done")
 

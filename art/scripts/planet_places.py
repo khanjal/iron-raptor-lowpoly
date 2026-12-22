@@ -3,6 +3,8 @@
 Places are (latitude, longitude) in degrees, from general knowledge.
 """
 
+from math import cos, radians, sin
+
 # ===== Climate: (colour, lat, lon, half height, half width) ellipses, the first that holds a place wins ==============
 DESERT, DRY, ROCK, FOREST, BOREAL = "hay", "tan", "fabric_brown", "leaf_dark", "pine"
 BIOMES = [
@@ -91,8 +93,49 @@ CLOUD_BANDS = [
     [(-25, 165, 2), (-35, -176, 4), (-45, -162, 2)],
 ]
 
-# cyclones: (lat, lon, radius in degrees, 1 for anticlockwise or -1)
-CYCLONES = [(45, -155, 13, 1), (19, -58, 11, 1), (-34, 86, 12, -1), (21, 132, 11, 1)]
+# two more days of weather, one with little cloud and one overcast
+CLOUD_BANDS_B = [
+    [(7, -100, 2.5), (8, -86, 3.6), (5, -72, 2)], [(2, 20, 2), (4, 32, 3.4), (3, 44, 2)], [(-4, 168, 2), (-2, -178, 3.5), (-5, -164, 2)],
+    [(48, 0, 2), (53, 16, 3.6), (52, 34, 2)], [(34, 166, 2), (44, -178, 3.8), (51, -160, 2)],
+    [(-48, -80, 2), (-54, -60, 3.8), (-55, -38, 2)], [(-46, 70, 2), (-52, 92, 3.8), (-50, 112, 2)], [(-50, -176, 2), (-55, -154, 3.5), (-51, -134, 2)],
+]
+CLOUD_BANDS_C = [
+    # the equator belt
+    [(6, -178, 2.5), (8, -164, 4.2), (5, -148, 2)], [(8, -134, 2), (6, -118, 4.5), (9, -102, 2.5)], [(3, -90, 2), (6, -76, 4), (4, -62, 2)],
+    [(8, -46, 2.5), (5, -30, 4.5), (7, -14, 2)], [(2, -2, 2), (5, 14, 4), (3, 30, 2.5)], [(-3, 46, 2), (0, 60, 4.5), (-2, 76, 2)],
+    [(4, 90, 2.5), (7, 106, 4.2), (5, 122, 2)], [(-6, 136, 2), (-3, 150, 4.5), (-7, 164, 2.5)],
+    # fronts of the north
+    [(30, -175, 2), (40, -160, 4.5), (47, -142, 2)], [(33, -118, 2), (43, -103, 4), (48, -86, 2.5)], [(34, -55, 2), (45, -40, 4.5), (52, -22, 2)],
+    [(38, -8, 2), (47, 8, 4.2), (50, 28, 2)], [(48, 46, 2.5), (55, 66, 4.5), (52, 86, 2)], [(36, 100, 2), (44, 116, 4), (50, 134, 2)],
+    [(58, 148, 2), (62, 166, 4), (60, -172, 2)],
+    # the storm belt of the south
+    [(-44, -160, 2), (-52, -140, 4.5), (-55, -120, 2)], [(-50, -104, 2.5), (-55, -84, 4.5), (-52, -66, 2)],
+    [(-40, -48, 2), (-48, -30, 4.5), (-55, -12, 2)], [(-55, 2, 2), (-58, 24, 4), (-55, 46, 2)], [(-44, 52, 2), (-47, 68, 3.5), (-52, 82, 2)],
+    [(-52, 96, 2.5), (-56, 118, 4.5), (-52, 138, 2)], [(-40, 146, 2), (-46, 162, 4.2), (-52, 178, 2)],
+    [(-22, -130, 2), (-30, -112, 3.8), (-38, -96, 2)],
+]
+# the three sets of bands by the name of their part
+CLOUD_SETS = (("Clouds", "A", CLOUD_BANDS), ("Clouds_B", "B", CLOUD_BANDS_B), ("Clouds_C", "C", CLOUD_BANDS_C))
+
+# cyclones: (lat, lon, radius in degrees, turn). turn is how the arms wind going OUTWARD from the eye, seen from above:
+# -1 clockwise (north of the equator, where the air turns anticlockwise as it flows inward), 1 anticlockwise (south)
+CYCLONES = [(45, -155, 13, -1), (19, -58, 11, -1), (-34, 86, 12, 1), (21, 132, 11, -1)]
+STORMS = ("Storm_N_01", "Storm_N_02", "Storm_S_01", "Storm_N_03")          # the part of each cyclone, in the same order
+
+
+def cyclone(centre, radius, turn):
+    """The two spiral arms of a storm as cloud spines, winding out from the eye."""
+    lat, lon = centre
+    arms = []
+    for arm in range(2):
+        spine = []
+        for k in range(8):
+            f = k / 7
+            r = radius * (0.17 + 0.83 * f)
+            a = radians(arm * 180 + turn * 225 * f)
+            spine.append((lat + r * sin(a), lon + r * cos(a) / max(0.3, cos(radians(lat))), radius * (0.2 - 0.12 * f)))
+        arms.append(spine)
+    return arms
 
 # ===== The Moon: the dark seas as closed outlines ======================================================================
 MARE_WEST = [        # Procellarum, Imbrium and Frigoris as one sea

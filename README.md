@@ -81,7 +81,7 @@ It has to be served over http (a `file://` page cannot load the models). Publish
 | `clips` | animation names in the GLB |
 | `storeys` | (walk-through buildings) `name` and GLB `node` of each storey and the roof, bottom first |
 | `variants` | ids of the same model in another skin |
-| `options` | (some models) groups of separate meshes of which one is shown at a time: `name` (`Antlers`), `default`, `none` (the label of showing none, or `null`), `choices` (`name` and the GLB `node`); `triangles` and `size` are of the default choice |
+| `options` | (some models) groups of separate meshes of which one is shown at a time: `name` (`Antlers`), `default`, `none` (the label of showing none, or `null`), `choices` (`name` and the GLB `node`, plus `with` when several meshes are shown together); `triangles` and `size` are of the default choice |
 
 ## Rebuilding the assets
 

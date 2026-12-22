@@ -12,15 +12,24 @@ For a co-op alien game: the Earth turns outside a mothership's windows and behin
 
 ## Not floor-standing
 
-The origin is at the **centre**, north is +Z and longitude 0 faces -Y (towards the viewer, east to the right), in Blender; in a GLB that is +Y north and longitude 0 towards +Z. A game scales the Earth and the Moon by the same number. The radius is that of the land; the clouds reach 1.03 m.
+The origin is at the **centre**, north is +Z and longitude 0 faces -Y (towards the viewer, east to the right), in Blender; in a GLB that is +Y north and longitude 0 towards +Z. A game scales the Earth and the Moon by the same number. The radius is that of the land; the storms reach 1.03 m.
 
 ## Parts
 
 | Part | Size | Sits on |
 |---|---|---|
 | body | sea at 0.986 m, land at 1.000 m, mountains 1.008 m | itself: coast walls join sea and land, the surface is closed |
-| `Clouds` | soft closed patches, thin at the rim, 1.014 to 1.026 m | over the body without touching it; turns about the north pole (`spin` on Blender's Z) |
+| `Clouds`, `Clouds_B`, `Clouds_C` | soft closed patches, thin at the rim, 1.014 to 1.022 m: a usual day, a clear one and an overcast one | over the body without touching it; each turns about the north pole (`spin` on Blender's Z); option group "Clouds" (A shown, B, C, none) |
+| `Storm_N_01`, `_02`, `_03`, `Storm_S_01` | an eye and two spiral arms, 11 to 13 degrees across the radius, 1.022 to 1.029 m | above every band, so nothing cuts when the bands turn; origin in the storm's middle, its outward axis is Blender's local Z, the node's +Y in the GLB and the FBX; option group "Storms" (on, off) |
 | `CityLights` (night) | small pyramids, 10 to 26 mm (a large one for each great urban area, small ones round it) | sunk 3 mm into the land; its own mesh, offered as the "City lights" option (On, Off) |
+
+## Weather
+
+The weather is a layer of its own, so a game can change it: show one set of bands or none, turn the set slowly about the poles, and treat each storm separately (turn it on itself, move it over the globe by rotating it about the planet's center, scale it, hide it).
+
+- `Storm_N_*` belong north of the equator, `Storm_S_01` south of it; moved across, they would wind the wrong way.
+- On itself a northern storm turns anticlockwise seen from above about its outward axis, a southern one clockwise (its `spin` axis points inward). The arms trail behind: followed outward from the eye they wind clockwise in the north, anticlockwise in the south.
+- The arms run into their storm's eye, which the clipping audit lists (two per storm); that is the joint.
 
 ## What makes it recognisable
 
@@ -36,4 +45,4 @@ Coastlines are hand-typed from general knowledge (no map data was used), about 4
 
 ## Triangles
 
-Earth by day about 4,200, by night about 4,900 (body 2,920, clouds 1,250, lights 720); the Moon about 1,950.
+As shown (the default choices), Earth by day about 4,200 and by night about 4,900 (body 2,920, bands A 640, storms 610, lights 720); the whole files, with sets B (370) and C (1,130), about 5,700 and 6,400. The Moon about 1,950.
