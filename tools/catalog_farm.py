@@ -177,6 +177,7 @@ def _without(table, *parts):
     return tuple(row for row in table if row[0] not in parts)
 
 
+_SHADED, _SEEDS = "Shaded leaves", "Seed heads"
 _SOIL_PART, _STAKES = "Soil", "Stakes"
 _BED = (_SOIL_PART, "dirt", "dirt", "dirt")
 # the vegetables: (part, as built, the other two presets)
@@ -187,7 +188,7 @@ _LETTUCE = (("Frilled leaves", "apple_green", "book_red", "corn_green"), ("Inner
 _CARROT = (("Fronds", "plant_green", "corn_leaf", "leaf_dark"), ("Leaflets", "corn_leaf", "corn_green", "plant_green"), ("Carrots", "food_orange", "paint_yellow", "grape_purple"), _BED)
 _PUMPKIN = (("Pumpkins", "food_orange", "egg_white", "banana_green"), ("Leaves", "plant_green", "corn_leaf", "golden"),
             ("Vine and shaded leaves", "leaf_dark", "plant_green", "tan_uniform"), _BED)
-_STAKED = ((_STAKES, "wood_light", "wood_light", "wood_light"), ("Shaded leaves", "leaf_dark", "leaf_dark", "leaf_dark"),
+_STAKED = ((_STAKES, "wood_light", "wood_light", "wood_light"), (_SHADED, "leaf_dark", "leaf_dark", "leaf_dark"),
            ("Leaves", "corn_green", "corn_green", "corn_green"), _BED)
 _TOMATOES = (("Tomatoes", "berry_red", "apple_green", "paint_yellow"), *_STAKED)
 _BEAN_PODS = (("Pods", "lettuce_heart", "banana_yellow", "grape_purple"), *_STAKED)
@@ -207,16 +208,16 @@ _GARDEN_PAINTS = {
     **dict.fromkeys(("NT_PumpkinVine_01", "NT_PumpkinRow_01", "NT_PumpkinPatch_01"), _crop(_PUMPKIN, "Orange", "White", "Unripe")),
     **dict.fromkeys(("NT_Tomato_01", "NT_TomatoRow_01"), _crop(_TOMATOES, "Ripe", "Unripe", "Yellow")),
     **dict.fromkeys(("NT_Beans_01", "NT_BeanRow_01"), _crop(_BEAN_PODS, "Green", "Yellow", "Purple")),
-    "NT_CoverGrass_01": _paint("Hay", {"Blades": "hay", "Pale blades": "straw", "Seed heads": "tan"},
+    "NT_CoverGrass_01": _paint("Hay", {"Blades": "hay", "Pale blades": "straw", _SEEDS: "tan"},
                                Green={"Blades": "grass", "Pale blades": "corn_leaf"},
-                               Dry={"Blades": "tan", "Pale blades": "wood_light", "Seed heads": "dead_wood"}),
-    "NT_CoverGrass_02": _paint("Green", {"Blades": "grass", "Pale blades": "corn_leaf", "Seed heads": "tan"},
+                               Dry={"Blades": "tan", "Pale blades": "wood_light", _SEEDS: "dead_wood"}),
+    "NT_CoverGrass_02": _paint("Green", {"Blades": "grass", "Pale blades": "corn_leaf", _SEEDS: "tan"},
                                Summer={"Blades": "hay", "Pale blades": "straw"},
-                               Dry={"Blades": "tan", "Pale blades": "wood_light", "Seed heads": "dead_wood"}),
+                               Dry={"Blades": "tan", "Pale blades": "wood_light", _SEEDS: "dead_wood"}),
     **dict.fromkeys(("NT_CoverWeeds_01", "NT_CoverWeeds_02"),
-                    _paint("Green", {"Leaves": "corn_green", "Shaded leaves": "leaf_dark", "Seed heads": "straw"},
-                           Autumn={"Leaves": "golden", "Shaded leaves": "rust"},
-                           Dry={"Leaves": "tan", "Shaded leaves": "tan_uniform", "Seed heads": "dead_wood"})),
+                    _paint("Green", {"Leaves": "corn_green", _SHADED: "leaf_dark", _SEEDS: "straw"},
+                           Autumn={"Leaves": "golden", _SHADED: "rust"},
+                           Dry={"Leaves": "tan", _SHADED: "tan_uniform", _SEEDS: "dead_wood"})),
     **dict.fromkeys(("NT_CoverBracken_01", "NT_CoverBracken_02"),
                     _paint("Green", {"Fronds": "corn_green", "Shaded fronds": "leaf_dark", "Stems": "fabric_brown"},
                            Autumn={"Fronds": "rust", "Shaded fronds": "rust_dark"},
@@ -272,11 +273,11 @@ def _shrub(flowers, **blooms):
 
 
 _SUNFLOWER = _paint(
-    "Yellow", {"Petals": "paint_yellow", "Seed heads": "dark_brown", "Stalks and leaves": "corn_green", "Shaded leaves": "leaf_dark",
+    "Yellow", {"Petals": "paint_yellow", _SEEDS: "dark_brown", "Stalks and leaves": "corn_green", _SHADED: "leaf_dark",
                _SOIL_PART: "dirt"},
     Orange_petals={"Petals": "food_orange"}, Red_petals={"Petals": "barn_red"},
-    Autumn={"Stalks and leaves": "golden", "Shaded leaves": "rust"}, Dry={"Stalks and leaves": "tan", "Shaded leaves": "tan_uniform"})
-_TRELLIS = {"Uprights and rails": "wood_light", "Posts": "wood_dark", "Leaves": "corn_green", "Shaded leaves": "leaf_dark"}
+    Autumn={"Stalks and leaves": "golden", _SHADED: "rust"}, Dry={"Stalks and leaves": "tan", _SHADED: "tan_uniform"})
+_TRELLIS = {"Uprights and rails": "wood_light", "Posts": "wood_dark", "Leaves": "corn_green", _SHADED: "leaf_dark"}
 _PAINTS_YARD = {
     "NT_Rose_01": _shrub({"Blooms": "berry_red", "Bloom hearts": "cloth_red"}, Pink_blooms=("fabric_pink", "berry_red"),
                          White_blooms=("egg_white", "paint_yellow"), Yellow_blooms=("paint_yellow", "food_orange")),
@@ -285,10 +286,10 @@ _PAINTS_YARD = {
     "NT_Sunflower_01": _SUNFLOWER, "NT_SunflowerClump_01": _SUNFLOWER,
     "GT_TrellisClematis_01": _paint("Purple", {"Flowers": "grape_purple", **_TRELLIS},
                                     Blue_flowers={"Flowers": "tile_blue"}, White_flowers={"Flowers": "egg_white"},
-                                    Autumn_leaves={"Leaves": "golden", "Shaded leaves": "rust"}),
+                                    Autumn_leaves={"Leaves": "golden", _SHADED: "rust"}),
     "GT_TrellisRose_01": _paint("Pink", {"Flowers": "fabric_pink", **_TRELLIS},
                                 Red_flowers={"Flowers": "berry_red"}, Yellow_flowers={"Flowers": "paint_yellow"},
-                                Autumn_leaves={"Leaves": "golden", "Shaded leaves": "rust"}),
+                                Autumn_leaves={"Leaves": "golden", _SHADED: "rust"}),
     "GT_Gnome_01": _paint("Teal hat", {"Hat": "tile_green", "Smock": "golden", "Pants": "navy", "Beard": "paint_white"},
                           Red_hat={"Hat": "cloth_red", "Smock": "fabric_blue"}, Green_smock={"Smock": "book_green", "Hat": "barn_red"}),
     "GT_BirdHouse_01": _paint("Blue", {"House": "tile_blue", "Roof": "barn_red", "Post": "wood_dark"},

@@ -105,7 +105,7 @@ def lettuce(p, x, y, rng, full=True):
     for k in range(7 if full else 5):
         angle = turn + 2 * pi * k / (7 if full else 5) + rng.uniform(-0.2, 0.2)
         if full:
-            kit.blade(p, base, angle, rng.uniform(0.18, 0.22), 0.17, 0.11 + 0.02 * (k % 2), 0.01, FRILL)
+            kit.blade(p, base, angle, (rng.uniform(0.18, 0.22), 0.17, 0.11 + 0.02 * (k % 2), 0.01), FRILL)
         else:
             kit.tip(p, base, base + bearing(angle) * 0.23 + UP * 0.15, 0.22, FRILL)
     if full:
@@ -172,7 +172,7 @@ def vine(p, points, rng, leaves, size=0.24, low=(), ends=None):
             rise = 0.04
         if ends and abs(root.x + cos(angle) * long) > ends:
             angle = pi - angle
-        kit.blade(p, root, angle, long, size * 1.05, rise, 0.03, LEAF if k % 3 else VINE)
+        kit.blade(p, root, angle, (long, size * 1.05, rise, 0.03), LEAF if k % 3 else VINE)
 
 
 # ---- the models ----------------------------------------------------------------------------------------------------------------------

@@ -52,7 +52,7 @@ def _frame(p):
                 _box(p, FADED, (sx * (HALF_X - wx), sx * HALF_X), (sy * (HALF_Y - wy), sy * HALF_Y), (z0, z0 + wz))
             _box(p, RUST if sy < 0 else FADED, (sx * 1.14, sx * (HALF_X - 0.001)), (sy * 2.91, sy * 3.029), (wz, HEIGHT - wz))
         _box(p, RUST, (sx * 1.16, sx * 1.219), (-2.852, 2.852), (0.0, 0.07))
-        _box(p, FADED, (sx * 1.16, sx * 1.219), (-2.852, 2.852), (0.07, 0.16))
+        _box(p, FADED, (sx * 1.161, sx * 1.218), (-2.851, 2.851), (0.069, 0.16))       # let into the one below: no shared face
         _box(p, FADED, (sx * 1.16, sx * 1.219), (-2.852, 2.852), (2.5, 2.585))
     for sy in (-1, 1):
         y = (sy * 2.91, sy * 3.029)

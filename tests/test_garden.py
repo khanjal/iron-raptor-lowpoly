@@ -11,6 +11,8 @@ from tests.test_furniture_hinges import ROOT
 CROUCH, SHOULDERS = 1.05, 0.6                   # someone crouching behind a hedge
 LOOKS = 8 * 13 * 15                 # the rays of holes()
 HIDDEN = 0.9
+OVER = 0.15                         # how far a row may reach past each end of its tile
+LONG = 6.076                        # a 20 foot container
 # id: (most triangles, length it repeats at or None)
 MODELS = {
     **{f"NT_{kind}_01": (600, None) for kind in ("Cabbage", "Lettuce", "CarrotTop", "PumpkinVine", "Tomato", "Beans")},
@@ -29,7 +31,7 @@ YARD = {
     "NT_Rose_01": (800, 1.35), "NT_Hydrangea_01": (850, 1.04), "NT_Sunflower_01": (200, 2.0), "NT_SunflowerClump_01": (1200, 1.98),
     "GT_RaisedBed_01": (200, 0.42), "GT_RaisedBedPlanted_01": (500, 0.51), "GT_SoilStrip_01": (60, 0.09),
     "GT_TrellisClematis_01": (1250, 1.9), "GT_TrellisRose_01": (1250, 1.91), "GT_BirdBath_01": (300, 0.75),
-    "GT_BirdHouse_01": (150, 1.82), "GT_GardenArch_01": (400, 2.27), FRAME: (320, 0.46), "GT_Gnome_01": (650, 0.68),
+    "GT_BirdHouse_01": (150, 1.82), "GT_GardenArch_01": (400, 2.27), FRAME: (320, 0.51), "GT_Gnome_01": (650, 0.68),
 }
 COVER = tuple(aid for aid in MODELS if aid.startswith("NT_Cover"))
 TALL = ("NT_TomatoRow_01", "NT_BeanRow_01")
@@ -81,12 +83,15 @@ class Garden(unittest.TestCase):
         for aid, (most, high) in YARD.items():
             with self.subTest(aid):
                 self.assertLessEqual(len(model(aid)[0]), most)
-                self.assertAlmostEqual(max(p[1] for p in points(aid)), high, delta=0.06)
+                self.assertAlmostEqual(max(p[1] for p in points(aid)), high, delta=0.01)
                 self.assertEqual(set(entry(aid)["parts"]), {"Lid"} if aid == FRAME else set())
 
     def test_the_cold_frame_lid_hinges_at_the_back_and_is_glass(self):
         lid = entry(FRAME)["parts"]["Lid"]
         self.assertEqual((lid["kind"], lid["limit"] != 0), ("hinge", True))
+        # the front is +z here, so the back is the least z; the pivot is on that edge, up on the rim
+        self.assertAlmostEqual(lid["pivot"][2], min(p[2] for p in points(FRAME)), delta=0.02)
+        self.assertGreater(lid["pivot"][1], 0.4)
         materials = read(ROOT / "site" / "models" / f"{FRAME}.glb")[0]["materials"]
         self.assertIn("GlobalPaletteGlass", [m["name"] for m in materials])
 
@@ -109,6 +114,14 @@ class Garden(unittest.TestCase):
                 self.assertGreaterEqual(len(end(aid, 1, length)), 4)
                 self.assertEqual(end(aid, -1, length), end(aid, 1, length))
 
+    def test_rows_stay_near_their_tile(self):
+        """Leaves may lap into the next tile, but not grow through its plants."""
+        for aid, (_, length) in MODELS.items():
+            if length is None:
+                continue
+            with self.subTest(aid):
+                self.assertLessEqual(max(abs(p[0]) for p in points(aid)), length / 2 + OVER + 1e-3)
+
     def test_cover_hides_someone_crouching(self):
         for aid in (*COVER, *TALL):
             with self.subTest(aid):
@@ -118,10 +131,11 @@ class Garden(unittest.TestCase):
         self.assertLess(hidden("NT_CabbageRow_01"), 0.5)
 
     def test_the_light_container_is_the_same_size(self):
-        for k in range(3):
-            light, full = ([p[k] for p in points(aid)] for aid in (LIGHT, FULL))
-            self.assertAlmostEqual(min(light), min(full), delta=0.03)
-        self.assertEqual(entry(LIGHT)["size"][1], entry(FULL)["size"][1])
+        light, full = ([(min(c), max(c)) for c in zip(*points(aid))] for aid in (LIGHT, FULL))
+        for k, side in ((0, 0), (0, 1), (1, 0), (1, 1), (2, 0)):
+            self.assertAlmostEqual(light[k][side], full[k][side], delta=0.03)
+        # the full one's doors stand out further, so its length is held to the 20 foot box itself
+        self.assertAlmostEqual(light[2][1] - light[2][0], LONG, delta=0.03)
         self.assertLess(len(model(LIGHT)[0]), len(model(FULL)[0]) / 2)
 
 

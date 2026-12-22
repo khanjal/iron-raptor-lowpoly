@@ -51,8 +51,9 @@ def tip(p, root, end, width, colour, cup=0.3, roll=0.0):
     return sum(shell.verts, Vector()) / len(shell.verts)
 
 
-def blade(p, root, angle, length, width, rise, droop, colour):
-    """An arching six-triangle leaf: up and out to its widest point, then down to the tip."""
+def blade(p, root, angle, shape, colour):
+    """An arching six-triangle leaf: up and out to its widest point, then down to the tip. `shape` is (length, width, rise, droop)."""
+    length, width, rise, droop = shape
     root, out = Vector(root), bearing(angle)
     side = bearing(angle + pi / 2) * width / 2
     middle = root + out * length * 0.5 + UP * rise
@@ -89,6 +90,21 @@ def centre(obj):
         off = (min(values) + max(values)) / 2
         for v in verts:
             v.co[axis] -= off
+
+
+def tile(length, over=0.15):
+    """A Prop's `post` hook for a row `length` long: draw whatever reaches past its ends in, to at most `over` past them."""
+    def squeeze(obj):
+        half = length / 2
+        verts = obj.data.vertices
+        for side in (-1.0, 1.0):
+            most = max(v.co.x * side for v in verts) - half
+            if most > over:
+                for v in verts:
+                    past = v.co.x * side - half
+                    if past > 0:
+                        v.co.x = side * (half + past * over / most)
+    return squeeze
 
 
 def spots(count, length):

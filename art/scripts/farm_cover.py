@@ -221,7 +221,7 @@ def reeds():
         kit.bar(p, at + UP * 0.001, top, 0.012, REED_STEM, thin=0.6)
         for j in range(2 if k < 8 else 1):
             root = at.lerp(top, 0.2 + 0.28 * j + rng.uniform(-0.05, 0.05))
-            kit.blade(p, root, angle + 2.6 * j + rng.uniform(-0.4, 0.4), rng.uniform(0.3, 0.45), 0.055, 0.34, 0.14, REED)
+            kit.blade(p, root, angle + 2.6 * j + rng.uniform(-0.4, 0.4), (rng.uniform(0.3, 0.45), 0.055, 0.34, 0.14), REED)
         if k % 3 != 2:
             kit.tip(p, top - UP * 0.03, top + bearing(angle) * 0.09 + UP * rng.uniform(0.14, 0.2), 0.07, PLUME, cup=0.5)
         else:

@@ -164,8 +164,9 @@ def bird_house():
     lib.block(p, POST, (-0.045, -0.045, 0.0), (0.045, 0.045, 1.42))
     lib.block(p, POST, (-0.1, -0.1, 1.38), (0.1, 0.1, 1.43))
     lib.prism(p, "tile_blue", [(-0.14, 1.42), (0.14, 1.42), (0.14, 1.68), (0.0, 1.79), (-0.14, 1.68)], -0.12, 0.12, plane="y")
-    for side in (-1.0, 1.0):
-        lib.prism(p, "barn_red", [(0.0, 1.775), (side * 0.2, 1.62), (side * 0.2, 1.665), (0.0, 1.825)], -0.17, 0.15, plane="y")
+    # both slopes as one solid: two that met at the ridge would share a face, and lose it
+    lib.prism(p, "barn_red", [(-0.2, 1.62), (0.0, 1.775), (0.2, 1.62), (0.2, 1.665), (0.0, 1.825), (-0.2, 1.665)], -0.17, 0.15,
+              plane="y")
     lib.lathe(p, "black", [(-0.128, 0.042), (-0.115, 0.042)], centre=(0.0, 1.62), axis="y", n=8)
     lib.rod(p, WOOD, (0.0, -0.115, 1.525), (0.0, -0.19, 1.525), 0.012)
     return p

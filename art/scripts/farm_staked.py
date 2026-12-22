@@ -102,6 +102,7 @@ def tomato_one():
 @piece("TomatoRow_01")
 def tomato_row():
     p = Prop("NT_TomatoRow_01")
+    p.post = kit.tile(2.0)
     rng = Random(5502)
     kit.ridge(p, -1.0, 1.0, 0.3)
     for x in kit.spots(4, 2.0):
@@ -120,6 +121,7 @@ def beans_one():
 @piece("BeanRow_01")
 def bean_row():
     p = Prop("NT_BeanRow_01")
+    p.post = kit.tile(2.0)
     rng = Random(5602)
     kit.ridge(p, -1.0, 1.0, 0.25)
     for x in kit.spots(5, 2.0):
