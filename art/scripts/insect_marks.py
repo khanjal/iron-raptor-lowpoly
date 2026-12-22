@@ -224,7 +224,20 @@ def _cut(piece, mark_colour, shape):
 
 def _closed(faces):
     """Weld the points, give every edge the points other faces put on it, and triangulate the faces that got any."""
-    points, ids = [], []
+    points, loops = _welded(faces)
+    out = []
+    for colour, loop in loops:
+        full = [i for a, b in zip(loop, loop[1:] + loop[:1]) for i in [a, *_between(points, a, b)]]
+        if len(full) == len(loop) <= 4:               # a longer face, a cap say, may have corners in a line
+            out.append((colour, [points[i] for i in loop]))
+        else:
+            out.extend((colour, [points[i] for i in tri]) for tri in _ears(points, full))
+    return out
+
+
+def _welded(faces):
+    """(points, [(colour, [point number])]): points within a hair are one, and faces left flat are dropped."""
+    points, loops = [], []
 
     def index(q):
         for i, p in enumerate(points):
@@ -234,24 +247,10 @@ def _closed(faces):
         return len(points) - 1
 
     for colour, pts in faces:
-        loop = []
-        for q in pts:
-            i = index(q)
-            if i not in loop:
-                loop.append(i)
+        loop = list(dict.fromkeys(index(q) for q in pts))
         if len(loop) > 2 and not _sliver(points, loop):
-            ids.append((colour, loop))
-    out = []
-    for colour, loop in ids:
-        full = []
-        for a, b in zip(loop, loop[1:] + loop[:1]):
-            full.append(a)
-            full.extend(_between(points, a, b))
-        if len(full) == len(loop) <= 4:               # a longer face, a cap say, may have corners in a line
-            out.append((colour, [points[i] for i in loop]))
-        else:
-            out.extend((colour, [points[i] for i in tri]) for tri in _ears(points, full))
-    return out
+            loops.append((colour, loop))
+    return points, loops
 
 
 def _sliver(points, loop):

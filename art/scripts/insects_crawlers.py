@@ -116,7 +116,8 @@ def cricket(p):
     """A big round glossy head, a black collar, flat brown wing covers, two spiked tail feelers and folded jumping legs."""
     body(p, DARK, [(-3.0, 6.4, 3.8, 3.0, 3.0), (3.0, 6.2, 3.9, 2.8, 3.0), (8.0, 5.8, 3.2, 2.3, 2.5), (11.5, 5.4, 1.8, 1.4, 1.5), (13.0, 5.3, 0, 0)])
     for s in (-1, 1):                                                  # before the collar; a cricket's right cover lies over its left
-        cover(p, BROWN, s, [(-2.8, 0.2, 3.4), (3.0, 0.2, 4.6), (8.0, 0.2, 3.7), (12.0, 0.2, 0.8)], lift=0.2 + 0.12 * (s < 0))
+        nudge = -0.1 if s < 0 else 0.0                              # no two end faces in one plane
+        cover(p, BROWN, s, [(-2.8 + nudge, -0.08, 3.4), (3.0, -0.08, 4.6), (8.0, -0.08, 3.7), (12.0 + nudge, -0.08, 0.8)], lift=0.2 + 0.2 * (s < 0))
     body(p, BLACK, [(-7.6, 7.4, 3.8, 3.2, 2.8), (-5.2, 7.7, 4.5, 3.8, 3.0), (-2.4, 7.4, 4.2, 3.3, 3.0)], n=8)
     loft(p, DARK, [ring(-13.4, 6.4, 2.2, 2.4, 2.8), ring(-12.0, 7.4, 3.9, 3.8, 3.6), ring(-9.0, 8.0, 4.1, 4.0, 3.6), ring(-6.8, 7.6, 3.0, 2.8, 2.6)])
     for s in (-1, 1):
@@ -146,8 +147,9 @@ def grasshopper(p):
         (-2.0, 7.6, 3.4, 3.0, 3.2), (3.0, 7.4, 3.5, 2.8, 3.1), (7.0, 7.1, 3.2, 2.5, 2.8), (11.0, 6.8, 2.6, 2.1, 2.3), (15.0, 6.6, 1.7, 1.5, 1.5))]
          + [ring(19.0, 6.6, 0, 0)])
     for s in (-1, 1):                                                  # before the saddle, so their fronts tuck under it
-        cover(p, LEAF, s, [(-0.8, 0.15, 1.8), (6.0, 0.15, 3.1), (17.0, 0.15, 2.6), (25.5, 0.15, 0.6)],
-              lift=0.25 + 0.1 * (s > 0), vein=BROWN, tail=0.08)
+        nudge = -0.1 if s > 0 else 0.0                              # no two end faces in one plane
+        cover(p, LEAF, s, [(-0.8 + nudge, -0.08, 1.8), (6.0, -0.08, 3.1), (17.0, -0.08, 2.6), (25.5 + nudge, -0.08, 0.6)],
+              lift=0.25 + 0.2 * (s > 0), vein=BROWN, tail=0.08)
     loft(p, lambda i, j: LEAF_DARK if side(8, j) == 0 else LEAF, [ring(-10.5, 8.4, 3.4, 3.5, 2.8), ring(-7.5, 8.8, 3.6, 3.8, 3.2), ring(-2.0, 9.0, 4.3, 3.9, 3.6),
                                                              ring(0.4, 8.8, 4.0, 3.5, 3.0)])
     loft(p, LEAF, [ring(-16.0, 6.0, 1.5, 1.6, 1.8), ring(-15.0, 7.0, 2.8, 3.2, 3.2), ring(-13.0, 8.2, 3.3, 3.7, 3.4), ring(-9.8, 8.4, 3.0, 3.0, 3.0)])
@@ -169,7 +171,8 @@ def mantis(p):
     loft(p, GREEN, [ring(-18.2, 19.0, 0.8, 0.8, n=6), ring(-16.4, 21.6, 4.6, 2.2, 1.8, n=6), ring(-13.8, 22.4, 4.8, 2.2, 1.7, n=6),
                     ring(-12.4, 21.6, 1.6, 1.4, n=6)])
     for s in (-1, 1):
-        cover(p, LEAF_DARK, s, [(2.0, 0.2, 1.4), (7.0, 0.2, 4.0), (16.0, 0.2, 4.9), (24.0, 0.2, 3.3), (31.5, 0.2, 0.8)], lift=0.2 + 0.1 * (s > 0), tail=0.03)
+        nudge = -0.1 if s > 0 else 0.0                              # no two end faces in one plane
+        cover(p, LEAF_DARK, s, [(2.0 + nudge, -0.08, 1.4), (7.0, -0.08, 4.0), (16.0, -0.08, 4.9), (24.0, -0.08, 3.3), (31.5 + nudge, -0.08, 0.8)], lift=0.2 + 0.2 * (s > 0), tail=0.03)
     for s in (-1, 1):
         eye(p, s, (4.4, -15.6, 22.8), (1.9, 2.0, 2.3), LEAF, marks=[disc(BLACK, (s * 5.25, -17.2, 23.0), (s * 0.45, -0.85, 0.2), 0.75, n=6)])
         antenna(p, s, [(1.4, -16.6, 23.6), (4.0, -21.0, 29.0), (7.0, -19.0, 31.0)], 0.25, LEAF_DARK)

@@ -939,7 +939,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 601,
+   "triangles": 602,
    "size": [
     0.027,
     0.011,
@@ -1090,7 +1090,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 570,
+   "triangles": 594,
    "size": [
     0.037,
     0.009,
@@ -1422,7 +1422,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 687,
+   "triangles": 700,
    "size": [
     0.012,
     0.005,
