@@ -17,6 +17,18 @@ ASSETS_SHIP = {
 
 BUILD_SHIP = {"ship_trophies": {"script": "ship_trophies.py", "ids": list(ASSETS_SHIP)}}
 
+_STYLES = ("Royal", "Clean", "Grown", "Salvage")
+_CASE = "sci-fi alien ship interior trophy case display stand turning lit new"
+_CASES = {f"SF_TrophyCase{style}_{rings:02d}": {"name": f"{style} trophy case, {word}", "type": "sci-fi/trophy-case/open",
+                                                "tags": f"{_CASE} {style.lower()} open", "group": "sf-trophy-case"}
+          for style in _STYLES for rings, word in ((1, "one ring"), (2, "two rings"), (3, "three rings"))}
+_CAROUSELS = {f"SF_TrophyCarousel{style}_01": {"name": f"{style} trophy carousel", "type": "sci-fi/trophy-case/carousel",
+                                               "tags": f"{_CASE} {style.lower()} carousel endless cover", "group": "sf-trophy-carousel"}
+              for style in _STYLES}
+ASSETS_SHIP.update(_CASES)
+ASSETS_SHIP.update(_CAROUSELS)
+BUILD_SHIP["ship_case"] = {"script": "ship_case.py", "ids": [*_CASES, *_CAROUSELS]}
+
 # the rank is the `gold` swatch and nothing else on a trophy uses it (swatch names, not colours)
 _RANKS = {"base": "Gold", "parts": {"Rank metal": "gold"},
           "presets": {name: {"set": {"Rank metal": swatch}} for name, swatch in (("Bronze", "copper"), ("Silver", "metal_galv"), ("Alien", "glow_white"))}}

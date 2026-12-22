@@ -16,12 +16,12 @@ def loft(p, color, rings):
     put(p, solid(rings), color)
 
 
-def disc(p, color, r, z0, z1, n=12, phase=0.0):
-    put(p, prism([(x, y) for x, y in ngon(r, n, phase)], z0, z1), color)
+def disc(p, color, r, z0, z1, n=12, phase=0.0, at=(0.0, 0.0)):
+    put(p, prism([(at[0] + x, at[1] + y) for x, y in ngon(r, n, phase)], z0, z1), color)
 
 
-def hoop(p, color, r_in, r_out, z0, z1, n=12, phase=0.0):
-    put(p, ring_solid([(r_in, z0), (r_out, z0), (r_out, z1), (r_in, z1)], n, 0.0, 0.0, 0.0, phase), color)
+def hoop(p, color, r_in, r_out, z0, z1, n=12, phase=0.0, at=(0.0, 0.0)):
+    put(p, ring_solid([(r_in, z0), (r_out, z0), (r_out, z1), (r_in, z1)], n, at[0], at[1], 0.0, phase), color)
 
 
 def tube(p, color, rows):

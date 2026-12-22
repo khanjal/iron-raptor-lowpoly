@@ -2581,5 +2581,21 @@
  "GL_PhoneBox_01": {"$main": "Case", "black": "Cable and terminal board", "metal_galv": "Conduit", "metal_dark": "Latch and fittings"},
  "GL_ServicePole_01": {"$main": "Pole", "wood_dark": "Crossarm", "metal_galv": "Bracket and bands"},
  "GR_PlankBridge_01": {"$main": "Planks", "wood_dark": "Beams and sills", "wood_grey": "Weathered planks"},
- "GV_Van_Fbi_01": {"$main": "Body", "black": "Trim", "metal_dark": "Floor and engine", "metal_galv": "Bumpers", "office_dark": "Cabin"}
+ "GV_Van_Fbi_01": {"$main": "Body", "black": "Trim", "metal_dark": "Floor and engine", "metal_galv": "Bumpers", "office_dark": "Cabin"},
+ "SF_TrophyCarouselClean_01": {"$main": "Body", "alien_dark": "Niche walls"},
+ "SF_TrophyCarouselGrown_01": {"$main": "Shell", "shadow": "Niche walls", "horn_cream": "Ribs"},
+ "SF_TrophyCarouselRoyal_01": {"$main": "Niche walls", "alien_dark": "Shell", "alien_gold": "Trim"},
+ "SF_TrophyCarouselSalvage_01": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "rust_dark": "Old patches"},
+ "SF_TrophyCaseClean_01": {"$main": "Body", "alien_dark": "Niche walls"},
+ "SF_TrophyCaseClean_02": {"$main": "Body", "alien_dark": "Niche walls"},
+ "SF_TrophyCaseClean_03": {"$main": "Body", "alien_dark": "Niche walls", "alien_gold": "Edge lips"},
+ "SF_TrophyCaseGrown_01": {"$main": "Shell", "shadow": "Niche walls", "horn_cream": "Ribs"},
+ "SF_TrophyCaseGrown_02": {"$main": "Shell", "shadow": "Niche walls", "horn_cream": "Ribs"},
+ "SF_TrophyCaseGrown_03": {"$main": "Shell", "shadow": "Niche walls", "horn_cream": "Ribs"},
+ "SF_TrophyCaseRoyal_01": {"$main": "Shell", "alien_violet": "Niche walls", "alien_gold": "Trim"},
+ "SF_TrophyCaseRoyal_02": {"$main": "Niche walls", "alien_dark": "Shell", "alien_gold": "Trim"},
+ "SF_TrophyCaseRoyal_03": {"$main": "Niche walls", "alien_dark": "Shell", "alien_gold": "Trim"},
+ "SF_TrophyCaseSalvage_01": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches"},
+ "SF_TrophyCaseSalvage_02": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "office_dark": "Side panels"},
+ "SF_TrophyCaseSalvage_03": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "office_dark": "Side panels"}
 }

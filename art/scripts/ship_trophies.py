@@ -236,14 +236,14 @@ def hat(name="SF_TrophyHat_01", antennae=False):
     """A sheet of kitchen foil pressed over the top of a head."""
     p = props_lib.Prop(name)
     foot(p)
-    lib.loft(p, "rubber", [[lib.pol(i * 30 - 90, r, z) for i in range(12)] for z, r, _ in HEAD[:3]])
+    lib.loft(p, "office_dark", [[lib.pol(i * 30 - 90, r, z) for i in range(12)] for z, r, _ in HEAD[:3]])
     under = [(z - 0.006 if z > 0.21 else z, r - 0.007 if z > 0.21 else r, fwd) for z, r, fwd in HEAD[2:]]     # sunk where the foil covers it
-    lib.loft(p, "rubber", [[Vector((q.x, q.y * HEAD_DEEP - fwd, q.z)) for q in (lib.pol(i * 30 - 90, max(r, 0.004), z) for i in range(12))]
+    lib.loft(p, "office_dark", [[Vector((q.x, q.y * HEAD_DEEP - fwd, q.z)) for q in (lib.pol(i * 30 - 90, max(r, 0.004), z) for i in range(12))]
                            for z, r, fwd in under])
     for side in (-1, 1):      # plain ears, so that the form reads as a head
-        ear = [Vector((side * (_head_radius(z) - 0.005), y, z)) for y, z in ((-0.004, 0.136), (0.013, 0.146), (0.017, 0.170), (0.002, 0.180),
+        ear = [Vector((side * (_head_radius(z) - 0.002), y, z)) for y, z in ((-0.004, 0.136), (0.013, 0.146), (0.017, 0.170), (0.002, 0.180),
                                                                            (-0.010, 0.162))]
-        lib.loft(p, "rubber", [ear, [q + Vector((side * 0.011, 0.003, 0)) for q in ear]])
+        lib.loft(p, "office_dark", [ear, [q + Vector((side * 0.013, 0.003, 0)) for q in ear]])
     rng = random.Random(11)     # NOSONAR: seeded modelling variation, not security
     rows = _hat_rows(rng)
     shades = {c: bmesh.new() for c in dict.fromkeys(FOIL)}

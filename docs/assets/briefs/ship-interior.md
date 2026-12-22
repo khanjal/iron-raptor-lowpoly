@@ -1,39 +1,29 @@
 # Ship interior pieces: trophy case, helm consoles, stations
 
-The trophies are built; the other pieces are a stage 1 concept whose ids are proposals. The pieces are for a co-op alien game: players collect things, bank them and show them on their ship. All sizes are in meters, front is -Y, origin on the floor at the center unless said otherwise. Colors are palette names; no new swatches and no new glass.
+The trophies and trophy cases are built; the other pieces are a stage 1 concept whose ids are proposals. The pieces are for a co-op alien game: players collect things, bank them and show them on their ship. All sizes are in meters, front is -Y, origin on the floor at the center unless said otherwise. Colors are palette names; no new swatches and no new glass.
 
 Look: an alien crew's prize, not a shop display. Color sections: shell `alien_dark`, trim `alien_gold`, glow `glow_cyan` / `glow_white`, inside `alien_violet`.
 
 ## Trophy case
 
-At most 1.0 across. The place of honor on top stays at one height whatever the number of rings; a neck piece fills in for missing rings. Generator: `art/scripts/ship_interior.py` (headless, draws into `out/ship_interior`).
+Built (`art/scripts/ship_case.py`). At most 1.0 across, and nothing below the place of honor reaches past 0.50 from the axis, because crew walk by with boxes in their arms. The place of honor stays at one height whatever the number of rings; a neck piece fills in for missing rings. It does not depend on the room's size.
 
-Four styles of the same pieces and markers: royal (gold and violet: `alien_dark`, `alien_gold`, `alien_violet`, `glow_cyan`), clean (`alien_grey`, `alien_dark`, thin gold lips), grown (bone posts `horn_cream`, `alien_violet`, `shadow`, resin gems), salvage (mismatched panels and posts, `metal_dark`, `rust`, `office_grey`, `glow_amber`).
+Four styles, each its own shapes: royal (`alien_dark`, `alien_violet`, `alien_gold`, pointed arches, `glow_cyan`), clean (`alien_grey`, `alien_dark`, thin posts), grown (bone posts `horn_cream`, `alien_violet`, `shadow`, resin gems, arches), salvage (mismatched walls and posts, bolted plates, `glow_amber`).
 
-| Piece (proposed id) | Size (w x d x h) | What it is | Markers and parts |
-|---|---|---|---|
-| Base (`GV_ShipTrophyBase_01`) | 1.00 x 1.00 x 0.38 | claw-footed drum | `Turntable` (turns on Z, full turn), `Counter` (blank field) |
-| Ring (`GV_ShipTrophyRing_01`) | 1.00 x 1.00 x 0.45 | 6 niches on round plates, stacks up to 3, rides on the turntable | `Slot_01`..`Slot_06` (radius 0.315, z 0.037), `Lamp_01`..`Lamp_06` |
-| Neck (`GV_ShipTrophyNeck_01`, `_02`) | 0.73 across x 0.45 or 0.90 | stands in for 1 or 2 missing rings | turns with the rings |
-| Honor top (`GV_ShipTrophyTop_01`) | 1.00 x 1.00 x 0.39 | three horns over a lit disk; static | `Honor` (turns slowly by itself), `Slot_Top` on it, `Lamp_Top`, three horn lamps |
-| Tall center (`GV_ShipTrophyCenter_01`) | 0.95 x 0.94 x 1.25 | replaces the rings for one thing up to 1.0 tall, about 0.55 across | `Slot_01` (z 0.10), `Lamp_01` |
-| Wall version (`GV_ShipTrophyWall_01`) | 1.00 x 0.32 x 1.05 | 6 niches, center column raised; origin at the mount's center, hung at z 1.30 | `Slot_01`..`06`, `Lamp_01`..`06` |
+| Id | Size | What it is |
+|---|---|---|
+| `SF_TrophyCase<Style>_01`..`_03` | 1.00 x 1.00 x 2.13 | open case with one, two or three rings of six niches |
+| `SF_TrophyCarousel<Style>_01` | 1.00 x 1.00 x 2.15 | three rings behind a cover over 190 degrees of the back, for any number of trophies |
 
-With three rings `Slot_Top` is at z 1.80, so a 0.40 trophy ends at 2.20 with its middle at 2.00.
+Parts: `Ring1`, `Ring2`, `Ring3` turn on the axis (spin, any way, each by itself) and `Honor` turns the top place. Markers: `Slot_<ring>_<niche>` (ring 1 is the lowest, niche 1 faces front at rest, counting counterclockwise from above; radius 0.315, rides on its ring), `Slot_Top` on `Honor`, `Slot_Plaque` on the blank plaque. Lights: `Light_Ring1`..`3` and `Light_Top`; the little lamp in each niche is a glowing facet of the ring, not a part of its own.
 
 Niche room: 0.30 wide and 0.36 tall. The top place takes 0.40 x 0.40.
 
-## Carousel (any number of trophies, no growth)
+### Carousel: when to swap
 
-The ring of niches turns through a closed housing. The game swaps what stands in a niche while it is behind the housing. The stacking rings stay as the look for the first dozens.
+The model's `interactions.json` has `hidden`: for each niche, the first and last turn of its ring (degrees about the axis, counterclockwise from above, from the pose as exported) at which the whole niche is behind the cover. Swap what stands in a niche only then. At least two niches of every ring are hidden at any turn. 150 degrees of cover would guarantee only one, which is why it is 190. A lip at each mouth edge stops a grazing look.
 
-| Piece | Size | Notes |
-|---|---|---|
-| Ring (`GV_ShipCarouselRing_01`) | 0.94 across, pitch 0.456 | 6 niches; `Slot_01`..`06` (radius 0.315), `Lamp_nn` and a blank `Sign_nn` per niche; all turn with the ring; neighbors may counter-turn |
-| Housing (`GV_ShipCarouselHousing_01`..`03`) | 190 degrees of the back, 1.0 across | 1 to 3 rings; 2 cm to the ring; a lip at each mouth edge |
-| Base and honor top | as above, static | `Counter` on the base |
-
-At least two niches are completely hidden at any turn. A niche counts as hidden when its whole 60 degree sector is inside the housing's arc; swap only then. With six niches, two hidden ones need more than half the circle: 150 degrees would guarantee only one.
+The cover's pattern is color in its surface: royal gold diamonds in a violet frame, clean one line of light a panel, grown bone ribs over amber leaves, salvage mismatched plates.
 
 ## Alternative: upright belt for a wall niche
 
