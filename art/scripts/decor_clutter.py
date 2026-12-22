@@ -26,7 +26,7 @@ from mathutils import Vector
 
 from decor_shapes import (BLACK, BLUE, CLUTTER, COPPER, CREAM, GALV, GRASS, GREEN, GREY, LEAF, METAL, MUSTARD, PLANTS, RED, RUBBER, TRIM, WHITE,
                           WOOD_DARK, WOOD_LIGHT, YELLOW, blob, block, flat, hoop, oval, piece, post, prism, rrect, shell, side_prism, slab, star,
-                          tube, turned)
+                          tube, turned, paint, recolour, fan)
 from props_lib import Prop, lathe
 
 SKIN = "skin"
@@ -71,8 +71,9 @@ def _blade(p, root, bearing, lean, tall, half, twist):
     faces = ((0, -1, -1), (1, 0, -1), (2, 0, -1), (3, 1, -1), (4, 1, 1), (5, 0, 1), (6, 0, 1), (7, -1, 1))
     turn = a + pi / 2 + radians(twist) * 0.5
     u, n = Vector((cos(turn), sin(turn), 0)), Vector((-sin(turn), cos(turn), 0))
+    green = LEAF if bearing % 2 else "pine"
     for k, su, sn in faces:
-        colour = YELLOW if k in (0, 3, 4, 7) else (LEAF if bearing % 2 else "pine")
+        colour = YELLOW if k in (0, 3, 4, 7) else green
         p.quads(colour, [[row[k], row[(k + 1) % 8]] for row in rows], facing=tuple(u * su * 0.5 + n * sn))
 
 
@@ -156,9 +157,10 @@ def doll():
     for s in (-1, 1):
         tube(p, "hair_blond", [(s * 0.055, 0.008, 0.268), (s * 0.078, 0.004, 0.232), (s * 0.076, 0.000, 0.196)], [0.020, 0.018, 0.008], n=6)
         blob(p, RED, (s * 0.075, 0.004, 0.232), (0.022, 0.022, 0.008), n=6, rings=1)
-        blob(p, BLACK, (s * 0.022, -0.054, 0.254), (0.0075, 0.005, 0.009), n=6, rings=1)
-        blob(p, "pink", (s * 0.036, -0.043, 0.233), (0.010, 0.005, 0.007), n=6, rings=1)
-    tube(p, RED, [(-0.012, -0.050, 0.228), (0, -0.051, 0.222), (0.012, -0.050, 0.228)], 0.0028, n=4)
+    face = [(BLACK, oval(s * 0.022, 0.254, 0.0075, 0.009)) for s in (-1, 1)]
+    face += [("pink", oval(s * 0.036, 0.233, 0.010, 0.007)) for s in (-1, 1)]
+    face += [(RED, [(s * 0.012, 0.2300), (0.0, 0.2240), (0.0, 0.2195), (s * 0.012, 0.2255)]) for s in (-1, 1)]
+    paint(p, SKIN, face, where=lambda c: c.y < -0.02 and abs(c.x) < 0.06 and c.z > 0.20)
     return p
 
 
@@ -171,20 +173,19 @@ def _toy_block(p, colour, mark, centre, turn, shape):
         p.box(colour, centre, (size, size, size), rot=(0, 0, turn))
     a = radians(turn)
     front = Vector((sin(a), -cos(a), 0))
-    right = Vector((cos(a), sin(a), 0))
-    origin = Vector(centre) + front * (size / 2)
-    pts = [origin + right * x + Vector((0, 0, z)) for x, z in shape]
-    p.loft_rings(mark, [[v - front * 0.001 for v in pts], [v + front * 0.003 for v in pts]])
-    flat(p, mark, oval(cx, cy, 0.017, 0.017, 4, a), cz + size / 2 - 0.001, cz + size / 2 + 0.002)
+    origin = Vector(centre)
+    across, out = origin.dot(Vector((cos(a), sin(a), 0))), origin.dot(front) + size / 2
+    paint(p, colour, [(mark, [(across + x, cz + z) for x, z in part]) for part in shape], view=front,
+          where=lambda c: abs(c.dot(front) - out) < 0.001)
 
 
 @piece("toys", "ToyBlocks")
 def toy_blocks():
     p = Prop("GD_ToyBlocks_01")
-    _toy_block(p, RED, WHITE, (-0.066, 0.006, 0.030), 0, star(0, 0, 0.021, 0.009, 5, pi / 2))
-    _toy_block(p, BLUE, WHITE, (0.000, -0.004, 0.030), 0, oval(0, 0, 0.018, 0.018, 8))
-    _toy_block(p, YELLOW, WHITE, (0.066, 0.008, 0.030), 0, [(-0.019, -0.015), (0.019, -0.015), (0.0, 0.020)])
-    _toy_block(p, GREEN, WHITE, (-0.030, 0.000, 0.090), 22, turned(0, 0, 0.028, 0.028))
+    _toy_block(p, RED, WHITE, (-0.066, 0.006, 0.030), 0, fan(0, 0, star(0, 0, 0.021, 0.009, 5, pi / 2)))
+    _toy_block(p, BLUE, WHITE, (0.000, -0.004, 0.030), 0, [oval(0, 0, 0.018, 0.018, 8)])
+    _toy_block(p, YELLOW, WHITE, (0.066, 0.008, 0.030), 0, [[(-0.019, -0.015), (0.019, -0.015), (0.0, 0.020)]])
+    _toy_block(p, GREEN, WHITE, (-0.030, 0.000, 0.090), 22, [turned(0, 0, 0.028, 0.028)])
     return p
 
 
@@ -303,20 +304,22 @@ def coat_hooks():
 def doormat():
     p = Prop("GD_Doormat_01")
     block(p, BROWN, (0, 0), (0.700, 0.450), 0.030, 0.0, 0.020, 0.005, steps=1)
-    for inset, colour in ((0.050, MUSTARD), (0.072, BROWN)):
-        flat(p, colour, rrect(0, 0, 0.700 - 2 * inset, 0.450 - 2 * inset, 0.020, 1), 0.018 + inset * 0.02, 0.020 + inset * 0.04)
+    top = lambda c: c.z > 0.019
+    for base, colour, inset in ((BROWN, MUSTARD, 0.050), (MUSTARD, BROWN, 0.072)):
+        paint(p, base, [(colour, rrect(0, 0, 0.700 - 2 * inset, 0.450 - 2 * inset, 0.020, 1))], view=(0, 0, 1), where=top)
     peaks = [(-0.240 + 0.080 * k, 0.045 if k % 2 else -0.045) for k in range(7)]
-    flat(p, MUSTARD, [(x, y + 0.028) for x, y in peaks] + [(x, y - 0.028) for x, y in reversed(peaks)], 0.0222, 0.0255)
+    zigzag = [[(x0, y0 + 0.028), (x0, y0 - 0.028), (x1, y1 - 0.028), (x1, y1 + 0.028)] for (x0, y0), (x1, y1) in zip(peaks, peaks[1:])]
+    paint(p, BROWN, [(MUSTARD, part) for part in zigzag], view=(0, 0, 1), where=top)
     return p
 
 
 @piece(CLUTTER, "FireExtinguisher")
 def fire_extinguisher():
     p = Prop("GD_FireExtinguisher_01")
-    lathe(p, RED, [(0.0, 0.060), (0.018, 0.070), (0.350, 0.070), (0.392, 0.055), (0.415, 0.026)], n=12)
-    lathe(p, BLACK, [(0.0, 0.0615), (0.016, 0.0715)], n=12, cap=False)
-    lathe(p, CREAM, [(0.140, 0.0712), (0.265, 0.0712)], n=12, cap=False)
-    prism(p, RED, turned(0, 0.215, 0.050, 0.030), -0.073, -0.068)
+    lathe(p, RED, [(0.0, 0.060), (0.018, 0.070), (0.140, 0.070), (0.200, 0.070), (0.230, 0.070), (0.265, 0.070), (0.350, 0.070), (0.392, 0.055), (0.415, 0.026)], n=12)
+    shell(p, BLACK, [(0.0, 0.0597), (0.0, 0.063), (0.018, 0.0725), (0.018, 0.0697)], n=12)
+    recolour(p, RED, CREAM, lambda c, n: 0.140 < c.z < 0.265 and abs(n.z) < 0.1)          # the label is painted on the cylinder
+    recolour(p, CREAM, RED, lambda c, n: 0.200 < c.z < 0.230 and c.y < -0.05)
     post(p, GALV, (0, 0, 0.410), (0, 0, 0.455), 0.028, 0.024, n=8)
     p.box(BLACK, (0.038, 0, 0.471), (0.118, 0.026, 0.016), rot=(0, -10, 0))
     p.box(BLACK, (0.032, 0, 0.454), (0.096, 0.024, 0.014))
@@ -417,7 +420,7 @@ def thermos():
     p = Prop("GD_Thermos_01")
     lathe(p, GREEN, [(0.0, 0.040), (0.014, 0.046), (0.200, 0.046), (0.232, 0.034), (0.246, 0.034)], n=12)
     for z in (0.026, 0.182):
-        lathe(p, GALV, [(z - 0.009, 0.0475), (z + 0.009, 0.0475)], n=12, cap=False)
+        shell(p, GALV, [(z - 0.009, 0.0458), (z - 0.009, 0.0475), (z + 0.009, 0.0475), (z + 0.009, 0.0458)], n=12)
     lathe(p, GALV, [(0.240, 0.038), (0.292, 0.035), (0.308, 0.027)], n=12)
     tube(p, BLACK, [(0.043, 0, 0.175), (0.076, 0, 0.162), (0.076, 0, 0.078), (0.043, 0, 0.062)], 0.008, n=6)
     return p
@@ -428,7 +431,8 @@ def trash_can():
     p = Prop("GD_TrashCan_01")
     lathe(p, GALV, [(0.0, 0.155), (0.022, 0.165), (0.320, 0.190)], n=12)
     for z in (0.035, 0.295):
-        lathe(p, METAL, [(h, 0.1660 + (h - 0.022) * 0.0839) for h in (z - 0.011, z + 0.011)], n=12, cap=False)
+        wall = [(z - 0.011, 0.1647), (z - 0.011, 0.1665), (z + 0.011, 0.1665), (z + 0.011, 0.1647)]
+        shell(p, METAL, [(h, r + (h - 0.022) * 0.0839) for h, r in wall], n=12)
     for k in range(12):
         a = radians(30 * k + 15)
         tube(p, METAL, [(r * cos(a), r * sin(a), z) for r, z in ((0.163, 0.050), (0.180, 0.275))], 0.005, n=4)
@@ -443,7 +447,7 @@ def umbrella_stand():
     shell(p, METAL, [(0.0, 0.112), (0.470, 0.112), (0.482, 0.126), (0.500, 0.112), (0.480, 0.096), (0.030, 0.096)], n=10)
     lathe(p, METAL, [(0.004, 0.105), (0.030, 0.108)], n=10)
     for z in (0.060, 0.420):
-        lathe(p, COPPER, [(z - 0.012, 0.1135), (z + 0.012, 0.1135)], n=10, cap=False)
+        shell(p, COPPER, [(z - 0.012, 0.1117), (z - 0.012, 0.1135), (z + 0.012, 0.1135), (z + 0.012, 0.1117)], n=10)
     for colour, foot, head in ((BLUE, (0.030, -0.010, 0.030), (0.088, -0.020, 0.800)), (RED, (-0.030, 0.020, 0.030), (-0.082, 0.050, 0.770))):
         a, b = Vector(foot), Vector(head)
         d = b - a

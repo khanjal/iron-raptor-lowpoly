@@ -14,7 +14,8 @@ from math import cos, pi, radians, sin
 
 from mathutils import Vector
 
-from decor_shapes import BLACK, CLUTTER, CREAM, GALV, GREY, METAL, RED, SHADE, STRAP, WHITE, WOOD_DARK, WOOD_LIGHT, piece, prism, rrect, star, tube, turned
+from decor_shapes import (BLACK, CLUTTER, CREAM, GALV, GREY, METAL, RED, SHADE, STRAP, WHITE, WOOD_DARK, WOOD_LIGHT, fan, paint, piece, prism, rrect,
+                          star, tube, turned)
 from props_lib import Prop
 
 KNUCKLE = 0.008
@@ -71,9 +72,8 @@ def first_aid():
     with p.part("Lid", pivot=(-wide / 2, split, zc), kind="hinge", axis="z", limit=-105):
         _hollow(p, WHITE, place, [(0.027, high, wide, 0.024, 0.008), (0.0, high, wide, 0.024, 0.008), (0.0, high, wide, 0.024, 0.0),
                                   (0.026, high, wide, 0.024, 0.0), (0.033, high - 0.012, wide - 0.006, 0.020, 0.0)])
-        cross = [(-0.022, 0.050), (0.022, 0.050), (0.022, 0.022), (0.050, 0.022), (0.050, -0.022), (0.022, -0.022), (0.022, -0.050),
-                 (-0.022, -0.050), (-0.022, -0.022), (-0.050, -0.022), (-0.050, 0.022), (-0.022, 0.022)]
-        prism(p, RED, [(x, z + zc) for x, z in cross], -0.051, -0.044)
+        cross = ((0.0, 0.0, 0.044, 0.100), (-0.036, 0.0, 0.028, 0.044), (0.036, 0.0, 0.028, 0.044))
+        paint(p, WHITE, [(RED, turned(x, z + zc, w, h)) for x, z, w, h in cross], where=lambda c: c.y < -0.044)
         for z in (zc - 0.045, zc + 0.045):
             p.box(GALV, (0.108, -0.048, z), (0.026, 0.008, 0.030))
         _knuckles(p, place, (-0.050, 0.050), door, 1)
@@ -120,8 +120,9 @@ def suitcase():
         for sx in (-1, 1):
             p.box(GALV, (sx * 0.150, -0.1170, 0.385), (0.060, 0.008, 0.040))
             p.box(STRAP, (sx * 0.150, -0.1215, 0.385), (0.026, 0.004, 0.018))
-        prism(p, "label_red", star(0.040, 0.175, 0.052, 0.048, 8), -0.1110, -0.105)
-        prism(p, SHADE, star(0.040, 0.175, 0.028, 0.014, 5, pi / 2), -0.1125, -0.108)
+        for base, colour, outline in ((case, "label_red", star(0.040, 0.175, 0.052, 0.048, 8)),
+                                      ("label_red", SHADE, star(0.040, 0.175, 0.028, 0.014, 5, pi / 2))):        # a printed sticker
+            paint(p, base, [(colour, part) for part in fan(0.040, 0.175, outline)], where=lambda c: c.y < -0.1)
         _knuckles(p, place, (-0.140, 0.140), door, 1, length=0.090)
     p.slot("Inside", (0.0, 0.050, 0.020), (0.52, 0.08, 0.40))
     return p
@@ -138,7 +139,7 @@ def lunchbox():
     body, lid = _sectors(105)
     _hollow(p, GALV, place, [(-high, wide - 0.012, deep - 0.006, 0.014, 0.0), (-high + 0.008, wide, deep, 0.018, 0.0), (0.0, wide, deep, 0.018, 0.0),
                              (0.0, wide, deep, 0.018, 0.006), (-high + 0.008, wide, deep, 0.018, 0.006)])
-    prism(p, CREAM, turned(0, 0.066, 0.090, 0.050), -0.054, -0.047)
+    paint(p, GALV, [(CREAM, turned(0, 0.066, 0.090, 0.050))], where=lambda c: c.y < 0.001)
     _knuckles(p, place, (-0.072, 0.072), body, 0, length=0.048)
     with p.part("Lid", pivot=(0.0, back, high), kind="hinge", axis="x", limit=-105):
         _hollow(p, RED, place, [(0.060, 0.090, deep, 0.008, 0.007), (0.046, 0.176, deep, 0.008, 0.007), (0.0, 0.236, deep, 0.012, 0.007),
@@ -156,6 +157,24 @@ def _wicker_ring(width, depth, z):
     return [Vector((x, y, z)) for x, y in rrect(0, 0, width, depth, 0.060, 2)]
 
 
+def _gingham(p, rim):
+    """A folded cloth hanging over the front rim from under the flap, to a point: one thin sheet, its checks faces of the sheet."""
+    across, down = 6, 4
+    xs = [0.040 + 0.140 * i / across for i in range(across + 1)]
+    hem = (0.150, 0.135, 0.118, 0.100, 0.118, 0.135, 0.150)
+
+    def at(i, j, back=0.0):
+        t = j / down
+        fold = 0.0035 * (i % 2) * min(1.0, 2 * t)
+        return Vector((xs[i], -0.1606 - 0.0022 * min(1.0, 3 * t) - fold + back, rim + (hem[i] - rim) * t))
+
+    for i in range(across):
+        for j in range(down):
+            corners = ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))
+            p.poly(WHITE if (i + j) % 2 else "fabric_red", [at(a, b) for a, b in corners], facing=(0, -1, 0))
+            p.poly("fabric_red", [at(a, b, 0.0008) for a, b in corners], facing=(0, 1, 0))
+
+
 @piece(CLUTTER, "PicnicBasket")
 def picnic_basket():
     p = Prop("GD_PicnicBasket_01")
@@ -170,9 +189,7 @@ def picnic_basket():
     handle = [(0, -0.146, 0.100), (0, -0.181, 0.200), (0, -0.181, 0.285), (0, -0.095, 0.365), (0, 0.095, 0.365), (0, 0.181, 0.285),
               (0, 0.181, 0.200), (0, 0.146, 0.100)]
     tube(p, WOOD_DARK, handle, 0.014, n=6)
-    prism(p, "fabric_red", [(0.040, rim - 0.003), (0.200, rim - 0.003), (0.120, 0.080)], -0.173, -0.150)
-    for k, (x, z) in enumerate(((0.080, 0.192), (0.130, 0.192), (0.105, 0.157), (0.155, 0.192), (0.120, 0.122))):
-        prism(p, WHITE, turned(x, z, 0.022, 0.022), -0.1755 - 0.0002 * k, -0.170)
+    _gingham(p, rim)
     body, flap = _sectors(65)[0], (65, 90)                   # the bar lies behind each hinge: a flap's slice must not turn down into it
     for s, role in ((1, "LidRight"), (-1, "LidLeft")):
         def place(x, y, z, s=s):

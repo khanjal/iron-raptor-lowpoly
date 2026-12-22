@@ -8,7 +8,7 @@
   "Light_Led": {
    "kind": "light",
    "position": [
-    -0.0002,
+    0.0,
     -0.2415,
     0.264
    ],
@@ -22,7 +22,7 @@
   "Sound_Fan": {
    "kind": "sound",
    "position": [
-    -0.0002,
+    0.0,
     -0.0083,
     0.22
    ],

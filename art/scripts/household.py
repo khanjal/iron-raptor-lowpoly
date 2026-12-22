@@ -22,7 +22,7 @@ for _m in (common, props_lib):
 Prop = props_lib.Prop
 from mathutils import Vector  # noqa: E402
 from props_lib import lathe  # noqa: E402
-from decor_shapes import (CREAM, TILE, blob, block, flat, oval, post, shell, side_prism, tube, turned)  # noqa: E402
+from decor_shapes import (CREAM, TILE, blob, block, flat, oval, post, shell, side_prism, tube, turned, recolour)  # noqa: E402
 
 PIECES = {}
 
@@ -673,9 +673,9 @@ def mug():
     """A red mug of coffee with a round handle and a cream band."""
     p = Prop("GH_Mug_01")
     lathe(p, "cloth_red", [(0.0, 0.033), (0.006, 0.040)], n=12)
-    shell(p, "cloth_red", [(0.005, 0.040), (0.100, 0.040), (0.100, 0.034), (0.005, 0.034)], n=12)
+    shell(p, "cloth_red", [(0.005, 0.040), (0.030, 0.040), (0.044, 0.040), (0.100, 0.040), (0.100, 0.034), (0.005, 0.034)], n=12)
     lathe(p, "dark_brown", [(0.004, 0.035), (0.086, 0.035)], n=12)
-    shell(p, CREAM, [(0.030, 0.0412), (0.044, 0.0412), (0.044, 0.038), (0.030, 0.038)], n=12)
+    recolour(p, "cloth_red", CREAM, lambda c, n: 0.030 < c.z < 0.044 and n.x * c.x + n.y * c.y > 0)     # the band is glaze
     tube(p, "cloth_red", [(0.037, 0, 0.082), (0.060, 0, 0.076), (0.064, 0, 0.052), (0.056, 0, 0.032), (0.037, 0, 0.024)], 0.0065, n=6)
     return p
 

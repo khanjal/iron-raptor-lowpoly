@@ -5,6 +5,7 @@ from math import atan2, cos, pi, radians, sin
 
 from mathutils import Euler, Vector
 
+import bmesh
 import common
 from props_lib import lathe
 
@@ -72,6 +73,25 @@ def blob(p, colour, centre, radii, n=8, rings=3, rot=(0, 0, 0)):
     p.loft_rings(colour, out)
 
 
+def _ways(pts, closed):
+    """The direction of a path at each of its points; a closed path wraps round."""
+    first, last = (pts[-2], pts[1]) if closed else (pts[0], pts[-1])
+    before = [first] + pts[:-1]
+    after = pts[1:] + [last]
+    return [(b - a).normalized() for a, b in zip(before, after)]
+
+
+def _carried(ways):
+    """One side of the cross-section at each point, carried along the path so it never flips."""
+    u = ways[0].orthogonal() if abs(ways[0].y) > 0.99 else ways[0].cross(Vector((0, 1, 0)))
+    across = []
+    for d in ways:
+        u = u - d * u.dot(d)
+        u = (u if u.length > 1e-6 else d.orthogonal()).normalized()
+        across.append(u)
+    return across
+
+
 def tube(p, colour, path, radii, n=5, cap=True):
     """A round bar along a path of points; radii is one number or one per point. The cross-section is carried along the path, so it never flips;
     a path that ends where it began is closed, its twist shared out so the two ends meet."""
@@ -79,17 +99,8 @@ def tube(p, colour, path, radii, n=5, cap=True):
     if not isinstance(radii, (list, tuple)):
         radii = [radii] * len(pts)
     closed = len(pts) > 2 and (pts[0] - pts[-1]).length < 1e-6
-    ways = []
-    for i in range(len(pts)):
-        before = pts[i - 1 if i else (-2 if closed else 0)]
-        after = pts[i + 1] if i + 1 < len(pts) else pts[1 if closed else -1]
-        ways.append((after - before).normalized())
-    u = ways[0].orthogonal() if abs(ways[0].y) > 0.99 else ways[0].cross(Vector((0, 1, 0)))
-    across = []
-    for d in ways:
-        u = u - d * u.dot(d)
-        u = (u if u.length > 1e-6 else d.orthogonal()).normalized()
-        across.append(u)
+    ways = _ways(pts, closed)
+    across = _carried(ways)
     twist = atan2(across[-1].cross(across[0]).dot(ways[0]), across[-1].dot(across[0])) if closed else 0.0
     loops = []
     for i, (pt, d, u) in enumerate(zip(pts, ways, across)):
@@ -210,3 +221,136 @@ def flame(p, base, radius, height, n=6):
     x, y, z = base
     lathe(p, FLAME, [(0, radius * 0.45), (height * 0.28, radius), (height * 0.62, radius * 0.6)], n=n, cx=x, cy=y, z0=z)
     lathe(p, FLAME_TIP, [(height * 0.55, radius * 0.68), (height * 0.75, radius * 0.36), (height, 0.0005)], n=n, cx=x, cy=y, z0=z)
+
+
+def recolour(p, base, colour, where):
+    """Paint whole faces: every face of the `base` colour for which where(centre, normal) holds becomes `colour`, where it is."""
+    bm = p._bm(base)
+    bm.normal_update()
+    picked = [f for f in bm.faces if where(f.calc_center_median(), f.normal)]
+    for f in picked:
+        p.poly(colour, [v.co.copy() for v in f.verts], facing=f.normal.copy())
+    bmesh.ops.delete(bm, geom=picked, context="FACES")
+    _join(p, colour)
+
+
+def _cut(poly, a, b):
+    """Split a convex polygon of (u, v, point) by the line a -> b into the parts left and right of it."""
+    left, right = [], []
+    side = [(b[0] - a[0]) * (v - a[1]) - (b[1] - a[1]) * (u - a[0]) for u, v, _ in poly]
+    for i, here in enumerate(poly):
+        j = (i + 1) % len(poly)
+        if side[i] >= -1e-10:
+            left.append(here)
+        if side[i] <= 1e-10:
+            right.append(here)
+        if (side[i] > 1e-10 and side[j] < -1e-10) or (side[i] < -1e-10 and side[j] > 1e-10):
+            t = side[i] / (side[i] - side[j])
+            there = poly[j]
+            mid = (here[0] + (there[0] - here[0]) * t, here[1] + (there[1] - here[1]) * t, here[2].lerp(there[2], t))
+            left.append(mid)
+            right.append(mid)
+    return left, right
+
+
+def _area(poly):
+    return sum(poly[i - 1][0] * poly[i][1] - poly[i][0] * poly[i - 1][1] for i in range(len(poly))) / 2 if len(poly) > 2 else 0.0
+
+
+def _split(poly, mark):
+    """A face against a convex mark: the pieces of the face round it, and the piece under it (None when they do not meet)."""
+    round_it, rest = [], poly
+    for i in range(len(mark)):
+        rest, outside = _cut(rest, mark[i - 1], mark[i])
+        if abs(_area(outside)) > 1e-9:
+            round_it.append(outside)
+        if abs(_area(rest)) <= 1e-9:
+            return [], None
+    return round_it, rest
+
+
+def _island(start, seen):
+    """The corners connected to `start`, which are added to `seen`."""
+    island, queue = [], [start]
+    seen.add(start)
+    while queue:
+        v = queue.pop()
+        island.append(v.co)
+        fresh = [e.other_vert(v) for e in v.link_edges if e.other_vert(v) not in seen]
+        seen.update(fresh)
+        queue.extend(fresh)
+    return island
+
+
+def _join(p, colour):
+    """Weld a colour's coincident corners, and tell damage() that what is painted on is not a loose part that can go missing."""
+    bm = p._bm(colour)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    seen = set()
+    for start in bm.verts:
+        if start in seen:
+            continue
+        island = _island(start, seen)
+        lo = [min(c[i] for c in island) for i in range(3)]
+        hi = [max(c[i] for c in island) for i in range(3)]
+        if min(h - l for h, l in zip(hi, lo)) < 0.0005:                        # flat: paint, a label
+            p.keep_solid([(h + l) / 2 for h, l in zip(hi, lo)], [h - l for h, l in zip(hi, lo)], new=True)
+
+
+def _cut_into(p, base, colour, mark, frame, where, level):
+    """One convex mark cut into the faces of one colour. frame = (look, across, up); faces already painted above `level` are left."""
+    look, across, up = frame
+    bm = p._bm(base)
+    height = bm.faces.layers.int.get("paint") or bm.faces.layers.int.new("paint")
+    bm.normal_update()
+    for f in list(bm.faces):
+        if f[height] > level or f.normal.dot(look) < 0.2 or (where and not where(f.calc_center_median())):
+            continue
+        face = [(v.co.dot(across), v.co.dot(up), v.co.copy()) for v in f.verts]
+        round_it, under = _split(face, mark)
+        if under is None:
+            continue
+        normal, was = f.normal.copy(), f[height]
+        bmesh.ops.delete(bm, geom=[f], context="FACES")
+        for colour_to, poly, at in [(base, part, was) for part in round_it] + [(colour, under, level)]:
+            _add(p, colour_to, poly, normal, at)
+
+
+def _add(p, colour, poly, normal, level):
+    """A piece of a cut face, with the height of the paint on it."""
+    pts = [pt for i, (_, _, pt) in enumerate(poly) if (pt - poly[i - 1][2]).length > 1e-7]
+    if len(pts) < 3:
+        return
+    bm = p._bm(colour)
+    height = bm.faces.layers.int.get("paint") or bm.faces.layers.int.new("paint")
+    p.poly(colour, pts, facing=normal)
+    bm.faces.ensure_lookup_table()
+    bm.faces[-1][height] = level
+
+
+def paint(p, base, marks, view=(0, -1, 0), where=None, level=1):
+    """Print, paint and labels as colour IN a surface: the faces of the `base` colour (None: of whatever colour) that look along `view`
+    are cut along each mark's outline and the inside takes the mark's colour, at zero height. marks: (colour, convex outline) with the
+    outline as (across, height) for a level view, (x, y) seen from above; where(centre) narrows it to one surface; a mark does not
+    cover paint of a higher level."""
+    look = Vector(view).normalized()
+    upright = abs(look.z) < 0.9
+    across = Vector((-look.y, look.x, 0)) if upright else Vector((1, 0, 0))
+    frame = (look, across, Vector((0, 0, 1)) if upright else Vector((0, 1, 0)))
+    touched = set()
+    for colour, outline in marks:
+        mark = [(u, v, None) for u, v in outline]
+        if _area(mark) < 0:
+            mark.reverse()
+        parts = p._cur["parts"] if p._cur is not None else p.parts
+        for under in [base] if base else list(parts):
+            _cut_into(p, under, colour, mark, frame, where, level)
+            touched.add(under)
+        touched.add(colour)
+    for colour in touched:
+        _join(p, colour)
+
+
+def fan(cx, cz, pts):
+    """A star-shaped outline as convex pieces: a triangle from the centre to each side."""
+    return [[(cx, cz), pts[i - 1], pts[i]] for i in range(len(pts))]

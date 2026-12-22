@@ -18,7 +18,7 @@ from mathutils import Vector
 import common
 from props_lib import Prop, lathe
 from decor_shapes import (BLACK, COPPER, ELECTRONICS, GALV, GLOW_GREEN, GREY, METAL, RED, SCREEN, SHADE, TRIM, WHITE, WOOD_DARK, WOOD_LIGHT, YELLOW,
-                          blob, block, flat, piece, post, prism, rrect, side_prism, slab, tube, turned)
+                          blob, block, flat, piece, post, prism, rrect, side_prism, slab, tube, turned, paint)
 
 
 @piece(ELECTRONICS, "TV_CRT")
@@ -282,7 +282,7 @@ def computer_tower():
     p.cyl(METAL, (0, -0.236, 0.264), 0.024, 0.006, n=12, axis="y")
     p.cyl(GLOW_GREEN, (0, -0.2395, 0.264), 0.011, 0.004, n=10, axis="y")
     for k in range(6):
-        p.box(METAL, (-0.0985, 0.030 + 0.026 * k, 0.140), (0.004, 0.010, 0.120))
+        paint(p, GREY, [(METAL, turned(-0.030 - 0.026 * k, 0.140, 0.010, 0.120))], view=(-1, 0, 0), where=lambda c: c.x < -0.09)
     for x in (-0.075, 0.075):
         for y in (-0.180, 0.180):
             p.box(BLACK, (x, y, 0.009), (0.030, 0.040, 0.018))

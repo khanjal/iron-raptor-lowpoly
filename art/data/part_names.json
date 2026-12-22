@@ -959,8 +959,7 @@
   "$main": "Large envelope",
   "paper": "Letter",
   "paint_white": "Top letter",
-  "wallpaper": "Flaps",
-  "metal_dark": "Addresses"
+  "wallpaper": "Flaps"
  },
  "GD_Frame_Landscape_02": {
   "$main": "Frame",
@@ -978,7 +977,6 @@
   "$main": "Frame",
   "wallpaper": "Backdrop",
   "fabric_brown": "Coat",
-  "dark_brown": "Hair",
   "skin": "Face"
  },
  "GD_Frame_Portrait_02": {
@@ -1013,13 +1011,13 @@
   "$main": "Frame",
   "copper": "Cork",
   "paper": "Large notes",
-  "paint_yellow": "Small notes",
-  "fabric_pink": "Square note"
+  "paint_yellow": "Small notes"
  },
  "GD_NewspaperClippings_01": {
   "$main": "Cuttings",
   "fabric_grey": "Photos and print",
-  "black": "Headlines"
+  "black": "Headlines",
+  "cloth_red": "Pins and string"
  },
  "GD_Poster_01": {
   "$main": "Paper",
@@ -1110,8 +1108,7 @@
  },
  "GD_FirstAidKit_01": {
   "$main": "Case",
-  "fabric_grey": "Lining",
-  "cloth_red": "Cross"
+  "fabric_grey": "Lining"
  },
  "GD_Flashlight_01": {
   "$main": "Barrel",

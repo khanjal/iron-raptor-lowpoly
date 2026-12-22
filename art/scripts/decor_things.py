@@ -11,7 +11,7 @@ from mathutils import Vector
 import common
 from props_lib import Prop, lathe
 from decor_shapes import (BLACK, CREAM, GALV, LEAF, RED, RUBBER, SHADE, STRAP, WHITE, YELLOW, blob, piece, prism, rect_loop, rrect, side_prism, slab,
-                          star, tube)
+                          star, tube, paint, oval)
 
 
 @piece("toys", "TeddyBear")
@@ -19,18 +19,18 @@ def teddy_bear():
     p = Prop("GD_TeddyBear_01")
     fur, pale = "teddy", CREAM
     blob(p, fur, (0, 0.005, 0.145), (0.076, 0.055, 0.085))
-    blob(p, pale, (0, -0.040, 0.136), (0.056, 0.018, 0.064), rings=2)
+    paint(p, fur, [(pale, oval(0, 0.136, 0.052, 0.060, 10))], where=lambda c: c.y < -0.02)
     blob(p, fur, (0, 0, 0.272), (0.075, 0.060, 0.070))
     blob(p, pale, (0, -0.050, 0.251), (0.043, 0.025, 0.033), rings=2)
     blob(p, BLACK, (0, -0.074, 0.264), (0.014, 0.008, 0.009), n=6, rings=1)
     for s in (-1, 1):
         blob(p, BLACK, (s * 0.029, -0.052, 0.296), (0.009, 0.007, 0.010), n=6, rings=1)
         blob(p, fur, (s * 0.058, 0.002, 0.337), (0.033, 0.019, 0.033), rings=2)
-        blob(p, pale, (s * 0.058, -0.015, 0.337), (0.018, 0.006, 0.018), n=6, rings=1)
         blob(p, fur, (s * 0.084, -0.008, 0.155), (0.029, 0.031, 0.072), n=6, rot=(0, -s * 24, 0))
         blob(p, fur, (s * 0.050, 0.004, 0.066), (0.040, 0.043, 0.058), n=6, rings=2)
         blob(p, fur, (s * 0.056, -0.022, 0.033), (0.040, 0.047, 0.033), n=7, rings=2)
-        blob(p, pale, (s * 0.056, -0.062, 0.034), (0.025, 0.006, 0.023), n=7, rings=1)
+        paint(p, fur, [(pale, oval(s * 0.058, 0.337, 0.018, 0.018))], where=lambda c, s=s: c.z > 0.31 and s * c.x > 0.035 and c.y > -0.025)
+        paint(p, fur, [(pale, oval(s * 0.056, 0.034, 0.025, 0.023))], where=lambda c, s=s: c.z < 0.07 and s * c.x > 0.015 and c.y < -0.05)
         wing = [(0, 0.212), (s * 0.038, 0.232), (s * 0.038, 0.194)]
         prism(p, RED, wing, -0.066, -0.050)
     blob(p, RED, (0, -0.062, 0.212), (0.012, 0.010, 0.012), n=6, rings=1)

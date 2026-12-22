@@ -13,11 +13,13 @@
 from math import cos, pi, radians, sin
 
 from mathutils import Vector
+from mathutils.geometry import tessellate_polygon
 
 import common
 from props_lib import Prop, lathe
 from decor_shapes import (BLACK, COPPER, CREAM, GALV, GRASS, GREY, METAL, PAPER, PAPERWORK, RED, TEDDY, TILE, TRIM, WALL, WALLPAPER, WHITE,
-                          WOOD_DARK, WOOD_GREY, WOOD_LIGHT, YELLOW, blob, block, flat, hoop, oval, piece, prism, side_prism, star, tube, turned)
+                          WOOD_DARK, WOOD_GREY, WOOD_LIGHT, YELLOW, blob, block, flat, hoop, oval, piece, prism, side_prism, star, tube, turned,
+                          paint)
 
 
 def _framed(p, w, h, background, frame=WOOD_DARK, border=0.046):
@@ -32,16 +34,21 @@ def _framed(p, w, h, background, frame=WOOD_DARK, border=0.046):
 
 
 def _paint(p, colour, xz, layer=1, base=0.0):
-    """A flat shape of paint: one outward face `layer` steps (0.6 mm each) in front of `base`."""
-    y = base - 0.0006 * layer
-    p.poly(colour, [Vector((x, y, z)) for x, z in xz], facing=(0, -1, 0))
+    """Paint on the surface at y = base: the shape is cut into it, at zero height; a higher `layer` lies over a lower one."""
+    tris = tessellate_polygon([[Vector((x, z, 0)) for x, z in xz]])
+    paint(p, None, [(colour, [xz[i] for i in tri]) for tri in tris], where=lambda c: abs(c.y - base) < 0.0002, level=layer)
 
 
-def _stroke(p, colour, a, b, wide, layer, base=0.0):
+def _bar(a, b, wide):
+    """The corners of a straight stroke from a to b."""
     d = Vector((b[0] - a[0], b[1] - a[1])).normalized() * (wide / 2)
     side = Vector((-d.y, d.x))
     pts = [Vector(a) - d + side, Vector(a) - d - side, Vector(b) + d - side, Vector(b) + d + side]
-    _paint(p, colour, [(v.x, v.y) for v in pts], layer, base)
+    return [(v.x, v.y) for v in pts]
+
+
+def _stroke(p, colour, a, b, wide, layer, base=0.0):
+    _paint(p, colour, _bar(a, b, wide), layer, base)
 
 
 # each letter as strokes on a 2 x 4 grid: x 0..2 across, z 0..4 up
@@ -52,14 +59,17 @@ _FONT = {
 }
 
 
-def _word(p, colour, text, z, height, base):
+def _word(text, z, height):
+    """The strokes of a word centred across the sign, each a four-cornered outline."""
     unit = height / 4
     pitch = unit * 3.6
+    strokes = []
     x0 = -(pitch * len(text) - unit * 1.6) / 2
     for i, char in enumerate(text):
-        for k, (ax, az, bx, bz) in enumerate(_FONT[char]):
+        for ax, az, bx, bz in _FONT[char]:
             x = x0 + i * pitch
-            _stroke(p, colour, (x + ax * unit, z + az * unit), (x + bx * unit, z + bz * unit), unit * 0.62, k + 1, base)
+            strokes.append(_bar((x + ax * unit, z + az * unit), (x + bx * unit, z + bz * unit), unit * 0.62))
+    return strokes
 
 
 @piece(WALL, "Frame_Landscape")
@@ -255,9 +265,9 @@ def calendar():
     _paint(p, GREY, [(-0.130, 0.027), (0.130, 0.027), (0.040, 0.130), (-0.005, 0.080), (-0.050, 0.115)], 2, base)
     _paint(p, RED, turned(0, -0.004, 0.264, 0.038), 1, base)
     for r in range(4):
-        for c in range(5):
-            colour = RED if (r, c) == (1, 2) else GREY
-            _paint(p, colour, turned(-0.104 + 0.052 * c, -0.052 - 0.042 * r, 0.034, 0.028), 1, base)
+        for c in range(7):
+            colour = RED if (r, c) == (1, 3) else GREY
+            _paint(p, colour, turned(-0.1140 + 0.038 * c, -0.052 - 0.042 * r, 0.027, 0.028), 1, base)
     for x in (-0.070, 0.070):
         hoop(p, GREY, (x, -0.004, 0.198), 0.010, 0.012, 0.003)
         p.cyl(METAL, (x, -0.004, 0.207), 0.0035, 0.018, n=6, axis="y")          # the nail in the wall it hangs from
@@ -276,11 +286,10 @@ def bulletin_board():
     notes = ((PAPER, -0.270, 0.090, 0.200, 0.250, 5), ("paint_yellow", -0.040, 0.120, 0.150, 0.140, -8), ("fabric_pink", 0.160, 0.100, 0.150, 0.150, 10),
              (PAPER, 0.300, -0.080, 0.130, 0.220, -6), ("paint_yellow", -0.230, -0.140, 0.160, 0.130, -4), (PAPER, 0.050, -0.100, 0.230, 0.170, 3))
     for k, (colour, x, z, w, h, turn) in enumerate(notes):
-        depth = -0.004 - 0.001 * k
-        _sheet(p, colour, (x, z), (w, h), turn, 0.001, -depth + 0.001)
+        paint(p, COPPER, [(colour, turned(x, z, w, h, turn))])
         for line in range(3):
-            _paint(p, WOOD_DARK, turned(x, z + h * 0.18 - line * h * 0.18, w * (0.70 - 0.12 * line), 0.012, turn), 1, depth)
-        _pin(p, x, z + h * 0.38, RED if k % 2 else "truck_blue", depth)
+            paint(p, colour, [(WOOD_DARK, turned(x, z + h * 0.18 - line * h * 0.18, w * (0.70 - 0.12 * line), 0.012, turn))])
+        _pin(p, x, z + h * 0.38, RED if k % 2 else "truck_blue", 0.0)
     tube(p, RED, [(-0.270, -0.013, 0.185), (0.160, -0.015, 0.157)], 0.003, n=4)
     return p
 
@@ -289,20 +298,20 @@ def bulletin_board():
 def clippings():
     """A cluster of cuttings pinned up crooked, headlines and photos, joined by red string."""
     p = Prop("GD_NewspaperClippings_01")
-    rows = ((-0.250, 0.060, 0.280, 0.240, 7), (0.110, 0.090, 0.260, 0.200, -9), (-0.130, -0.190, 0.240, 0.260, -5), (0.200, -0.140, 0.270, 0.230, 8))
+    rows = ((-0.250, 0.060, 0.280, 0.240, 7), (0.110, 0.090, 0.260, 0.200, -9), (-0.130, -0.222, 0.240, 0.260, -5), (0.200, -0.140, 0.270, 0.230, 8))
     pins = []
     for k, (x, z, w, h, turn) in enumerate(rows):
-        depth = -0.003 - 0.0012 * k
-        _sheet(p, PAPER, (x, z), (w, h), turn, 0.002, 0.002 - depth)
+        depth = 0.0015 - 0.0001 * k                        # the cutting itself, under 1 mm of paper against the wall
+        back = 0.002 - 0.00005 * k
+        _sheet(p, PAPER, (x, z), (w, h), turn, back, back - depth)
         a = radians(turn)
 
         def spot(u, v, x=x, z=z, a=a):
             return (x + u * cos(a) - v * sin(a), z + u * sin(a) + v * cos(a))
 
-        _paint(p, BLACK, turned(*spot(0, h * 0.31), w * 0.82, h * 0.13, turn), 1, depth)
-        _paint(p, GREY, turned(*spot(-w * 0.18, -h * 0.10), w * 0.46, h * 0.52, turn), 1, depth)
-        for line in range(4):
-            _paint(p, GREY, turned(*spot(w * 0.26, h * 0.10 - line * h * 0.14), w * 0.32, h * 0.06, turn), 1, depth)
+        ink = [(BLACK, turned(*spot(0, h * 0.31), w * 0.82, h * 0.13, turn)), (GREY, turned(*spot(-w * 0.18, -h * 0.10), w * 0.46, h * 0.52, turn))]
+        ink += [(GREY, turned(*spot(w * 0.26, h * 0.10 - line * h * 0.14), w * 0.32, h * 0.06, turn)) for line in range(4)]
+        paint(p, PAPER, ink, where=lambda c, y=depth: abs(c.y - y) < 0.00004)
         px, pz = spot(0, h * 0.44)
         pins.append((px, depth - 0.010, pz))
         _pin(p, px, pz, RED, depth)
@@ -370,12 +379,12 @@ def mirror_wall():
 def hand_lettered_sign():
     """Three rough planks on two battens, KEEP painted in black over OUT in red."""
     p = Prop("GD_HandLetteredSign_01")
-    for z, shift, turn in ((0.100, 0.008, 1.2), (0.0, -0.010, -0.8), (-0.100, 0.006, 0.9)):
+    for z, shift, turn in ((0.102, 0.008, 0.6), (0.0, -0.010, -0.4), (-0.102, 0.006, 0.5)):
         p.box(WOOD_GREY, (shift, 0, z), (0.580, 0.028, 0.096), rot=(0, turn, 0))
     for x in (-0.230, 0.230):
         p.box(WOOD_DARK, (x, 0.0205, 0), (0.050, 0.017, 0.280))
-    _word(p, BLACK, "KEEP", 0.022, 0.105, -0.014)
-    _word(p, RED, "OUT", -0.128, 0.105, -0.014)
+    for colour, text, z in ((BLACK, "KEEP", 0.022), (RED, "OUT", -0.128)):
+        paint(p, WOOD_GREY, [(colour, stroke) for stroke in _word(text, z, 0.105)])
     return p
 
 
@@ -397,11 +406,9 @@ def tinfoil_pane():
             a, b, c, d = point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)
             for tri in ((a, b, c), (a, c, d)):
                 p.poly(GALV, tri, facing=(0, -1, 0))
-    for z in (-0.522, 0.522):
-        p.box(GREY, (0, -0.0035, z), (0.900, 0.006, 0.056))
-    for x in (-0.422, 0.422):
-        p.box(GREY, (x, -0.0045, 0), (0.056, 0.006, 0.988))
-    p.box(GREY, (0.040, -0.0095, 0.010), (0.500, 0.004, 0.050), rot=(0, 34, 0))
+    tape = [turned(0, z, 0.892, 0.056) for z in (-0.518, 0.518)] + [turned(x, 0, 0.056, 0.988) for x in (-0.418, 0.418)]
+    tape.append(turned(0.040, 0.010, 0.500, 0.050, -34))                       # one more across a tear
+    paint(p, GALV, [(GREY, strip) for strip in tape])
     return p
 
 
@@ -418,7 +425,11 @@ def _book(p, z, size, high, cover, turn, shift=(0.0, 0.0)):
     flat(p, cover, shape(-w / 2, w / 2, -d / 2, d / 2), z + high - 0.006, z + high)
     flat(p, cover, shape(-w / 2, w / 2, -d / 2, -d / 2 + 0.012), z + 0.006, z + high - 0.006)
     flat(p, PAPER, shape(-w / 2 + 0.006, w / 2 - 0.006, -d / 2 + 0.010, d / 2 - 0.007), z + 0.005, z + high - 0.005)
-    flat(p, YELLOW, shape(-w * 0.22, w * 0.22, -d / 2 - 0.0015, -d / 2 + 0.006), z + high * 0.35, z + high * 0.65)
+    front = Vector((sin(a), -cos(a), 0))
+    out = front.dot(Vector((cx, cy, 0))) + d / 2
+    middle = cx * cos(a) + cy * sin(a)
+    label = turned(middle, z + high * 0.5, w * 0.44, high * 0.30)                    # printed on the spine
+    paint(p, cover, [(YELLOW, label)], view=front, where=lambda c: abs(c.dot(front) - out) < 0.001)
 
 
 @piece(PAPERWORK, "BookStack")
@@ -473,14 +484,18 @@ def newspaper():
     for k, (dx, dy) in enumerate(((0.0, 0.0), (0.004, -0.004))):
         block(p, PAPER, (dx * 0.5, dy * 0.5), (0.392, 0.292), 0.006, 0.0095 * k, 0.0095 * k + 0.0105, 0.003, steps=1)
 
-    def ink(colour, x, y, w, d, z=0.0196):
-        p.box(colour, (x, y, z + 0.0005), (w, d, 0.003))
+    def ink(colour, x, y, w, d):
+        print_on(colour, turned(x, y, w, d))
+
+    def print_on(colour, outline):
+        paint(p, PAPER, [(colour, outline)], view=(0, 0, 1), where=lambda c: c.z > 0.019)
 
     for k, x in enumerate((-0.140, -0.098, -0.056, -0.014, 0.028, 0.070, 0.112)):
         ink(BLACK, x, 0.108, 0.030 if k % 3 else 0.036, 0.040)
     ink(BLACK, 0.0, 0.074, 0.340, 0.008)
     ink(GREY, -0.082, -0.020, 0.176, 0.150)
-    flat(p, BLACK, [(-0.160, -0.085), (-0.010, -0.085), (-0.060, -0.010), (-0.095, -0.045), (-0.120, -0.020)], 0.0199, 0.0218)
+    for peak in (((-0.160, -0.085), (-0.060, -0.085), (-0.095, -0.045), (-0.120, -0.020)), ((-0.060, -0.085), (-0.010, -0.085), (-0.060, -0.010), (-0.095, -0.045))):
+        paint(p, GREY, [(BLACK, list(peak))], view=(0, 0, 1), where=lambda c: c.z > 0.019)
     for k in range(5):
         ink(GREY, 0.092, 0.045 - 0.034 * k, 0.150, 0.015)
     ink(BLACK, -0.082, -0.118, 0.176, 0.016)
@@ -496,12 +511,12 @@ def _envelope(p, colour, centre, size, turn, z, stamp=True):
         return [(cx + x * cos(a) - y * sin(a), cy + x * sin(a) + y * cos(a)) for x, y in pts]
 
     flat(p, colour, place(((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))), z, z + 0.006)
-    top = z + 0.0075
-    flat(p, WALLPAPER, place(((-w / 2 + 0.004, d / 2 - 0.004), (w / 2 - 0.004, d / 2 - 0.004), (0, 0.004))), z + 0.004, top)
-    flat(p, METAL, place(((-w * 0.18, -d * 0.30), (w * 0.22, -d * 0.30), (w * 0.22, -d * 0.22), (-w * 0.18, -d * 0.22))), z + 0.004, top)
+    marks = [(WALLPAPER, place(((-w / 2 + 0.004, d / 2 - 0.004), (w / 2 - 0.004, d / 2 - 0.004), (0, 0.004)))),
+             (METAL, place(((-w * 0.18, -d * 0.30), (w * 0.22, -d * 0.30), (w * 0.22, -d * 0.22), (-w * 0.18, -d * 0.22))))]
     if stamp:
         x, y = w / 2 - 0.030, -d / 2 + 0.030
-        flat(p, RED, place(((x - 0.018, y - 0.020), (x + 0.018, y - 0.020), (x + 0.018, y + 0.020), (x - 0.018, y + 0.020))), z + 0.004, top + 0.0005)
+        marks.append((RED, place(((x - 0.018, y - 0.020), (x + 0.018, y - 0.020), (x + 0.018, y + 0.020), (x - 0.018, y + 0.020)))))
+    paint(p, colour, marks, view=(0, 0, 1), where=lambda c: abs(c.z - z - 0.006) < 0.0005)
 
 
 @piece(PAPERWORK, "MailPile")
