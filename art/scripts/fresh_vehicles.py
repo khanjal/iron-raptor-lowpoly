@@ -206,7 +206,7 @@ def hinge(p, role, axis, centre, radius, length, collars, colour):
     for off in collars:
         at = list(centre)
         at[k] += off
-        _barrel(p, TRIM, at, radius + GAP - HUG, 0.07, axis, n=16 if radius < 0.03 else 24)
+        _barrel(p, TRIM, at, radius + GAP - HUG, 0.07, axis, n=16 if radius < 0.035 else 24)
     FACTS[p.name].setdefault("hinges", []).append({"role": role, "axis": axis, "centre": list(centre), "radius": radius,
                                                    "length": length, "collars": list(collars)})
 

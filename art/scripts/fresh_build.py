@@ -28,9 +28,11 @@ OUT = ROOT / "out" / "fresh"
 MODELS = {**fresh_sedans.MODELS, **fresh_vehicles.MODELS, **fresh_wreck.MODELS}
 
 
-def build(name):
+def build(model, name=None):
+    """Build MODELS[model] under `name` (default: the model's own id)."""
+    name = name or model
     fresh_vehicles.FACTS[name] = {"tags": {}}
-    prop = MODELS[name](name=name)
+    prop = MODELS[model](name=name)
     fresh_vehicles.cull_buried(prop)
     obj, coll = prop.finish()
     seats = fresh_vehicles.FACTS[name].get("seats", [])

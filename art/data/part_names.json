@@ -120,38 +120,39 @@
   "wood_light": "Top beam"
  },
  "GV_Pickup_01": {
-  "rubber": "Tyres",
-  "black": "Frame and trim",
-  "metal_galv": "Bumpers and chrome",
-  "office_dark": "Seats"
- },
- "GV_Motorcycle_01": {
-  "rubber": "Tyres",
-  "metal_galv": "Forks, rims and exhaust",
-  "metal_dark": "Engine and mechanics",
-  "black": "Frame and seat"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Frame and engine",
+  "office_dark": "Cabin",
+  "fabric_grey": "Seats"
  },
  "GV_Police_Sheriff_01": {
-  "rubber": "Tyres",
-  "metal_galv": "Bumpers and chrome",
-  "paint_white": "Body",
-  "tan_uniform": "Stripe"
+  "$main": "Body",
+  "paint_white": "Doors and roof",
+  "metal_dark": "Engine and trim",
+  "office_dark": "Cabin",
+  "fabric_grey": "Seats"
  },
  "GV_Taxi_Yellow_01": {
-  "rubber": "Tyres",
-  "black": "Underbody and trim",
-  "metal_galv": "Bumpers and chrome"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Engine",
+  "office_dark": "Cabin",
+  "fabric_grey": "Seats"
  },
  "GV_Van_01": {
-  "rubber": "Tyres",
-  "black": "Underbody and trim",
-  "metal_galv": "Bumpers and chrome",
-  "metal_dark": "Engine, cargo floor and exhaust"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Floor and engine",
+  "metal_galv": "Bumpers",
+  "office_dark": "Cabin"
  },
  "GV_Sedan_Damaged_01": {
-  "rubber": "Tyres",
-  "screen": "Windows",
-  "rust": "Bumpers and trim"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Engine",
+  "office_dark": "Cabin",
+  "fabric_grey": "Seats"
  },
  "GI_Microwave_01": {
   "glass": "Door window",
@@ -311,10 +312,11 @@
   "$main": "Poker"
  },
  "GV_Ambulance_White_01": {
-  "black": "Underbody and trim",
-  "metal_galv": "Bumpers and chrome",
-  "metal_dark": "Engine, cargo floor and exhaust",
-  "cloth_red": "Stripe and cross"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Floor and engine",
+  "metal_galv": "Bumpers",
+  "office_dark": "Cabin"
  },
  "GT_Mallet_01": {
   "rubber": "Head"

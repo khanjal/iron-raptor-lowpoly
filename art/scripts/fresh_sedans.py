@@ -9,11 +9,10 @@ import math
 
 import engines
 import props_lib
-from fresh_vehicles import (AMBER, BLK, CABIN, CABIN_TAG, CARGO, CARGO_1, CEILING, CUSHION, DARK, DOOR_R, ENGINE, FACTS, FLOOR, FRONT_DOOR, GAP,
+from fresh_vehicles import (AMBER, BLK, CABIN, CABIN_TAG, CARGO, CARGO_1, CEILING, DARK, DOOR_R, ENGINE, FACTS, FLOOR, FRONT_DOOR, GAP,
                             HINGE, LAMP, LID_R, RED, TRIM, WHITE, FOUR_SIZE, V8_SIZE, _hood_cowl, _rod, _roof_rails, bay_fittings, hinge_arm, hinge_bracket, under_frame, arch_lip, bench_seat, bucket_seat, bumper,
-                            crease, dashboard, disc, door, engine_bay, exhaust_run, grille, hexa, hinge, interp, mark, pane, pedals, plate, prism, seat_mark,
+                            crease, dashboard, disc, door, engine_bay, exhaust_run, grille, hexa, hinge, interp, mark, pane, pedals, plate, seat_mark,
                             shoulder, side_body, slope, span, steering_wheel, tag, wheel, wheel_liner)
-import common
 
 FLOOR_Z = 0.20
 HIP = FLOOR_Z + 0.30
@@ -96,7 +95,7 @@ class Sedan:
         door(p, f"Door_R{side}", s, colour, (s * (hw - DOOR_R), R_DOOR, 0.63), [(R_DOOR, 0.235), (0.896, 0.235)], belt,
              (x_low, x_high, top, (0.36, 0.36, 0.93, 0.865)), extra=self.door_paint(False))
 
-    def door_paint(self, front):
+    def door_paint(self, front):  # NOSONAR: the subclasses paint the front doors differently
         """What goes on a door: the shoulder line."""
         def paint(p, s, x_out, y0, y1):
             if self.shoulder_line:
