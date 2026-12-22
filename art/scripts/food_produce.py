@@ -91,7 +91,7 @@ def _banana_one(f, path, neck=True):
         f.tube(STEM, [path[-1], path[-1] + way * 0.016], [0.0068, 0.0055], n=5)
         f.tube(BARK, [path[-1] + way * 0.016, path[-1] + way * 0.024], [0.0057, 0.0045], n=5)
     for i in (2, 3, 4):
-        f.disc(BARK, path[i] + V((0, -0.0150 - 0.001 * (i == 3), 0.002 * (i - 3))), (0, -1, 0.2), 0.0017, n=4, lift=0.0006)
+        f.spot(BARK, path[i] + V((0.006 * (i - 3), -0.0165, 0.002 * (i - 3))), 0.0019)
 
 
 def _banana(f):
@@ -218,7 +218,9 @@ def _pear(f):
     f.lathe(_blushed(PEAR, GOLD, (1, 2, 3), 8, 11), profile, n=11)
     _stalk(f, (0, 0, 0.098), 0.024, 0.0024, lean=0.009)
     f.leaf(GREEN, (0.002, 0, 0.108), (0.032, -0.006, 0.112), 0.016)
-    f.freckle("dead_wood", 7, 0.0022, 114)
+    for x, y, z in ((-0.020, -0.028, 0.024), (0.012, -0.033, 0.040), (-0.006, -0.026, 0.060), (0.026, -0.022, 0.018), (0.030, 0.012, 0.035),
+                    (-0.028, 0.014, 0.046), (0.004, 0.030, 0.022)):
+        f.spot("dead_wood", (x, y, z), 0.0019)
 
 
 def pear(f):
@@ -233,8 +235,7 @@ def _strawberry(f):
         for k in range(5):
             a = TAU * k / 5 + turn + 0.31
             z, r = (z0 + z1) / 2, (r0 + r1) / 2 * math.cos(math.pi / 10) ** 0.3
-            normal = V((math.cos(a) * (z1 - z0), math.sin(a) * (z1 - z0), r0 - r1))
-            f.disc(GOLD, (r * math.cos(a), r * math.sin(a), z), normal, 0.0020, n=4, lift=0.0006)
+            f.spot(GOLD, (r * math.cos(a), r * math.sin(a), z), 0.0015)
     _star(f, (0, 0, 0.0555), 0.022, GREEN, points=6, lift=0.001)
     _stalk(f, (0, 0, 0.051), 0.015, 0.0022, colour=GREEN)
 
@@ -260,8 +261,10 @@ def _potato(f):
     for x, a in ((-0.026, 100), (0.012, 62), (0.030, 140), (-0.004, 190), (0.002, 120), (-0.032, 30), (0.022, -20)):
         a = math.radians(a)
         r = 0.0262 if abs(x) < 0.03 else 0.0225
-        f.disc(EYE, (x, 1.22 * r * math.cos(a), 0.026 + r * math.sin(a)), (0, math.cos(a), math.sin(a)), 0.0030, n=5, lift=0.0005)
-    f.freckle("fabric_brown", 6, 0.0085, 115)
+        f.spot(EYE, (x, 1.22 * r * math.cos(a), 0.026 + r * math.sin(a)), 0.0034, dent=0.0014)
+    for x, y, z in ((-0.012, -0.030, 0.030), (0.026, -0.022, 0.044), (-0.030, 0.008, 0.050), (0.014, 0.030, 0.022), (-0.004, 0.012, 0.052),
+                    (0.034, 0.014, 0.014)):
+        f.spot("fabric_brown", (x, y, z), 0.0050)
 
 
 def potato(f):
@@ -517,7 +520,19 @@ def grapes_purple(f):
 
 
 # ===== Watermelon ==============================================================================================
-def _melon_ring(x, a, b, c, centre_y, jag, n=20):
+STRIPE, GROUND = "plant_green", "corn_leaf"
+STRIPES = 9
+
+
+def _striped(_band, k):
+    return STRIPE if k % 3 == 0 else GROUND
+
+
+def _jag(i):
+    return (0.085, -0.075, 0.035, -0.095, 0.070)[i % 5]
+
+
+def _melon_ring(x, a, b, c, centre_y, jag, n=STRIPES * 3):
     s = math.sqrt(max(1 - (x / a) ** 2, 0.0004))
     out = []
     for k in range(n):
@@ -538,15 +553,15 @@ def _seed(f, at, up, side, normal):
 def _cut_melon(f):
     a, b, c, x0, centre_y = 0.225, 0.100, 0.120, -0.104, 0.030
     xs = [x0, -0.045, 0.025, 0.100, 0.160, 0.200, a - 0.0005]
-    rings = [_melon_ring(x, a, b, c, centre_y, 0.06 if i % 2 else -0.06) for i, x in enumerate(xs)]
-    f.loft(lambda _i, k: LEAF if k % 4 == 0 else GRASS, rings, bottom=False, top=True)
+    rings = [_melon_ring(x, a, b, c, centre_y, _jag(i)) for i, x in enumerate(xs)]
+    f.loft(_striped, rings, bottom=False, top=True)
     outer = rings[0]
     mid = V((x0, centre_y, c))
     pith = [mid + (v - mid) * 0.92 + V((-0.0005, 0, 0)) for v in outer]
     flesh = [mid + (v - mid) * 0.80 + V((-0.001, 0, 0)) for v in outer]
     for k in range(len(outer)):
         j = (k + 1) % len(outer)
-        f.face(GRASS, [outer[j], outer[k], pith[k], pith[j]])
+        f.face(GROUND, [outer[j], outer[k], pith[k], pith[j]])
         f.face(PITH, [pith[j], pith[k], flesh[k], flesh[j]])
         f.face(BERRY, [flesh[j], flesh[k], mid + V((-0.006, 0, 0))])
     for k in range(8):
@@ -593,11 +608,15 @@ def melon_slice(f, apex, y0, y1, radius=0.150, spread=38):
 
 def _whole_melon(f):
     a, b, c = 0.180, 0.126, 0.124
-    xs = [-a + 0.0005, -0.165, -0.125, -0.065, 0.0, 0.065, 0.125, 0.165, a - 0.0005]
-    rings = [_melon_ring(x, a, b, c, 0, 0.07 if i % 2 else -0.07, n=24) for i, x in enumerate(xs)]
-    f.loft(lambda _i, k: LEAF if k % 4 in (0, 1) else GRASS, rings)
-    f.paint(PITH, [(0.028 + 0.042 * math.cos(TAU * k / 9), 0.078 + 0.030 * math.sin(TAU * k / 9)) for k in range(9)])   # where it lay
-    f.tube(BARK, [(a - 0.006, 0, c), (a + 0.012, 0, c + 0.004), (a + 0.018, -0.010, c + 0.016)], [0.006, 0.0045, 0.0035], n=5)
+    xs = [-a + 0.0005, -0.165, -0.132, -0.095, -0.058, -0.020, 0.020, 0.058, 0.095, 0.132, 0.165, a - 0.0005]
+    rings = [_melon_ring(x, a, b, c, 0, _jag(i)) for i, x in enumerate(xs)]
+    f.loft(_striped, rings)
+    f.paint(PITH, [(-0.020 + 0.075 * math.cos(TAU * k / 9), -0.020 + 0.050 * math.sin(TAU * k / 9)) for k in range(9)], "bottom")  # where it lay
+    stalk = [(a - 0.006, 0, c), (a + 0.010, 0, c + 0.004)]
+    for k in range(9):                                          # the dry tendril curls
+        turn, r = k * 1.35, 0.009 - 0.0006 * k
+        stalk.append((a + 0.013 + 0.0022 * k, r * math.sin(turn), c + 0.012 + r * math.cos(turn)))
+    f.tube(BARK, stalk, [0.0062, 0.0046] + [0.0032 - 0.0002 * k for k in range(9)], n=5)
 
 
 def watermelon(f):

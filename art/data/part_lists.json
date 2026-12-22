@@ -10,7 +10,7 @@
  "FD_Lettuce_01": ["apple_green", "corn_leaf", "lettuce_heart", "cream"],
  "FD_Cabbage_01": ["fabric_green", "siding_green", "roof_green", "lettuce_heart"],
  "FD_Pumpkin_01": ["food_orange", "plant_green"],
- "FD_Watermelon_01": ["grass", "leaf_dark", "lettuce_heart"],
+ "FD_Watermelon_01": ["corn_leaf", "plant_green", "lettuce_heart"],
  "FD_Baguette_01": ["crust", "dough", "rust_dark"],
  "FD_Cake_01": ["paint_white", "fabric_pink", "metal_galv", "paint_yellow", "cloth_red"],
  "FD_Butter_01": ["paint_yellow", "paint_white", "label_red", "golden"],

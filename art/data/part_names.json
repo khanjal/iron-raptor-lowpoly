@@ -1123,7 +1123,7 @@
  },
  "FD_Watermelon_01": {
   "$main": "Rind",
-  "leaf_dark": "Stripes",
+  "plant_green": "Stripes",
   "lettuce_heart": "Field spot"
  },
  "FD_Baguette_01": {

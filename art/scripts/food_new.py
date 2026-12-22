@@ -19,8 +19,9 @@ def _filled(f):
     f.lathe(lambda i, _k: DOUGH if i == 2 else CRUST,
             [(0, 0.026), (0.006, 0.040), (0.018, 0.047), (0.024, 0.047), (0.037, 0.039), (0.045, 0.024), (0.048, 0.008)], n=14)
     f.lathe(LABEL_WHITE, [(0.0455, 0.022), (0.0487, 0.007)], n=9, wave=lambda _i, k: 1.0 + 0.15 * (k % 2), bottom=False)
-    f.ico(BERRY, (0.004, -0.0455, 0.021), 0.011, scale=(1.3, 0.45, 0.8))
-    f.tube(BERRY, [(0.005, -0.047, 0.020), (0.008, -0.0465, 0.010)], [0.0045, 0.0028], n=5)
+    f.disc(SEAM, (0.0, -0.047, 0.022), (0, -1, 0), 0.0102, n=10, lift=0.0006)          # the hole it was filled through
+    f.ico(BERRY, (0.0, -0.0475, 0.0205), 0.0100, sub=2, scale=(1.0, 0.55, 0.85))
+    f.ico(BERRY, (0.0012, -0.0478, 0.0135), 0.0062, sub=2, scale=(0.9, 0.6, 1.1))
 
 
 def donut_filled(f):
@@ -372,38 +373,52 @@ def croissant(f):
     f.condition(_croissant, sag=0.14, mould=4, spore=BLUE_MOULD, seed=511)
 
 
-def _roll_ring(x, hy, high, n=16):
-    """The cross-section of a flattened roll of pastry: flat underneath, rounded at the sides, domed on top."""
-    out = []
-    for k in range(n):
-        a = TAU * k / n
-        c, s = math.cos(a), math.sin(a)
-        out.append(V((x, math.copysign(hy * abs(c) ** 0.55, c), max(0.0, high * (0.42 + math.copysign(0.58 * abs(s) ** 0.75, s))))))
-    return out
+# half the cross-section of the folded pastry, from the floor up: (share of the half width, share of the height, a groove between layers)
+FOLD = ((0.90, 0.00, False), (1.00, 0.13, False), (0.99, 0.27, True), (0.89, 0.32, True), (1.00, 0.38, False), (0.99, 0.52, True),
+        (0.89, 0.57, True), (0.99, 0.63, False), (0.93, 0.76, False), (0.76, 0.91, False), (0.42, 0.985, False))
 
 
-def _cut_end(f, x, side):
-    """A cut end: flat layers of dough seen edge on, and the ends of the two chocolate sticks side by side."""
-    for z in (0.009, 0.0165, 0.031):
-        f.paint_end(CRUST, x, [(-0.026, z - 0.0011), (0.026, z - 0.0011), (0.026, z + 0.0011), (-0.026, z + 0.0011)])
-    for y in (-0.0085, 0.0085):
-        f.box(ICING, (x + side * 0.0004, y, 0.0232), (0.0036, 0.0130, 0.0080))
+def _fold_ring(x, hy, high):
+    right = [V((x, hy * w, high * h)) for w, h, _ in FOLD]
+    return right + [V((x, 0.0, high))] + [V((x, -p.y, p.z)) for p in right[::-1]]
+
+
+def _cut_end(f, x, ring, side):
+    """A cut end: the layers of dough seen edge on, pale, with a darker line at each fold."""
+    count = len(FOLD)
+    top, mirror = ring[count], ring[count + 1:][::-1]
+    for i in range(count):
+        upper = [ring[i + 1], mirror[i + 1]] if i + 1 < count else [top]
+        strip = [ring[i], *upper, mirror[i]]                    # seen from outside at the far end: right, then left
+        colour = CRUST if FOLD[i][2] and FOLD[min(i + 1, count - 1)][2] else DOUGH
+        f.face(colour, strip[::-1] if side < 0 else strip)
 
 
 def _choc(f):
-    """A flat pillow of laminated dough: golden and glossy on top, fine lines across it, the seam underneath, both short ends cut open."""
-    half = 0.053
-    stations = [(-half, 0.0300, 0.0355), (-0.044, 0.0345, 0.0390), (-0.020, 0.0355, 0.0405), (0.020, 0.0355, 0.0405), (0.044, 0.0345, 0.0390),
-                (half, 0.0300, 0.0355)]
-    rings = [_roll_ring(*at) for at in stations]
-    f.loft(CRUST, rings, bottom=False, top=False)
-    f.face(DOUGH, rings[0][::-1])
-    f.face(DOUGH, rings[-1])
-    for x in (-0.030, -0.010, 0.012, 0.033):                  # the layers that opened in the oven
-        f.paint(DOUGH, [(x - 0.0012, -0.026), (x + 0.0012, -0.026), (x + 0.0032, 0.026), (x + 0.0008, 0.026)], "top")
+    """A flat pillow of laminated dough: golden on top with fine darker cuts, three layers down each side, flared ends cut open on
+    two sticks of chocolate."""
+    half, high = 0.053, 0.037
+    stations = [(-half, 0.0360, high), (-0.044, 0.0345, high * 1.04), (-0.022, 0.0320, high), (0.022, 0.0320, high),
+                (0.044, 0.0345, high * 1.04), (half, 0.0360, high)]
+    rings = [_fold_ring(*at) for at in stations]
+    grooves = [a[2] and b[2] for a, b in zip(FOLD, FOLD[1:])]
+    columns = len(rings[0])
+    seam = columns - 1                                          # the column across the floor
+
+    def paint(_band, k):
+        if k == seam:
+            return CRUST
+        side = min(k, columns - 2 - k)
+        return DOUGH if side < len(grooves) and grooves[side] else CRUST
+
+    f.loft(paint, rings, bottom=False, top=False)
+    _cut_end(f, -half, rings[0], -1)
+    _cut_end(f, half, rings[-1], 1)
+    for x in (-0.024, 0.0, 0.024):                              # fine cuts across the glossy top
+        f.paint(SEAM, [(x - 0.0007, -0.022), (x + 0.0007, -0.022), (x + 0.0025, 0.022), (x + 0.0011, 0.022)], "top")
     f.paint(SEAM, [(-0.046, -0.001), (0.046, -0.001), (0.046, 0.003), (-0.046, 0.003)], "bottom")
-    for x, side in ((-half, -1), (half, 1)):
-        _cut_end(f, x, side)
+    for y in (-0.0125, 0.0125):
+        f.box(ICING, (0, y, 0.0150), (2 * half + 0.0044, 0.0125, 0.0085))
 
 
 def chocolate_croissant(f):

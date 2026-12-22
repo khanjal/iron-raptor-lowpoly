@@ -147,7 +147,7 @@ def mustard(f):
 def peanut_butter(f):
     """Reads by: a wide jar of tan spread with a red screw lid and a peanut on the label."""
     f.lathe(CLEAR, [(0, 0.040), (0.008, 0.046), (0.112, 0.046), (0.126, 0.040), (0.132, 0.040)], n=14, top=False)
-    f.lathe(TAN, [(0.0005, 0.038), (0.009, 0.0435), (0.111, 0.0435), (0.120, 0.039)], n=14)
+    f.lathe("rust", [(0.0005, 0.038), (0.009, 0.0435), (0.111, 0.0435), (0.120, 0.039)], n=14)
     f.lathe(RED, [(0.130, 0.047), (0.152, 0.047), (0.155, 0.042)], n=18, wave=lambda _i, k: 1.0 - 0.03 * (k % 2))
     _label(f, LABEL_WHITE, 0.028, 0.098, 0.0464, n=14)
     for x, z in ((-0.009, 0.056), (0.008, 0.069)):
@@ -204,7 +204,7 @@ def wine_bottle(f):
     """Reads by: a tall dark bottle with sloped shoulders, a red capsule and a cream label."""
     f.lathe(BOTTLE, [(0.004, 0.030), (0.000, 0.0415), (0.195, 0.0415), (0.230, 0.030), (0.258, 0.016), (0.330, 0.0142)], n=14, top=False)
     f.lathe(WINE, [(0.005, 0.027), (0.009, 0.0390), (0.194, 0.0390), (0.228, 0.0275), (0.256, 0.0135), (0.285, 0.0120)], n=14)
-    f.lathe(RED, [(0.288, 0.0155), (0.338, 0.0150), (0.340, 0.0175), (0.347, 0.0170)], n=10)
+    f.lathe(RED, [(0.288, 0.0170), (0.338, 0.0164), (0.340, 0.0178), (0.347, 0.0174)], n=14)
     _label(f, PAPER, 0.055, 0.155, 0.0421, n=14)
     _round_front(f, RED, 0, 0.122, 0.011, -0.0412)
     _front(f, DARK, 0, 0.092, 0.018, 0.005, -0.0408)
@@ -215,7 +215,7 @@ def whiskey_bottle(f):
     """Reads by: a square-shouldered flask of amber with a black stopper and a big label."""
     f.loft(CLEAR, [_rect(0.040, 0.026, 0, 0.008), _rect(0.0465, 0.031, 0.012, 0.010), _rect(0.0465, 0.031, 0.170, 0.010),
                    _rect(0.022, 0.018, 0.200, 0.006), _rect(0.015, 0.015, 0.212, 0.004), _rect(0.015, 0.015, 0.240, 0.004)], top=False)
-    f.loft(GOLD, [_rect(0.037, 0.023, 0.0005, 0.008), _rect(0.0435, 0.028, 0.013, 0.010), _rect(0.0435, 0.028, 0.168, 0.010),
+    f.loft(CRUST, [_rect(0.037, 0.023, 0.0005, 0.008), _rect(0.0435, 0.028, 0.013, 0.010), _rect(0.0435, 0.028, 0.168, 0.010),
                   _rect(0.019, 0.015, 0.196, 0.006)])
     f.lathe(BLACK, [(0.238, 0.018), (0.246, 0.020), (0.270, 0.019)], n=10)
     _front(f, LABEL_WHITE, 0, 0.092, 0.066, 0.094, -0.031)
@@ -243,7 +243,9 @@ def milk_carton(f):
     """Reads by: the gable top, a blue band and a drop."""
     _carton(f, LABEL_WHITE, 0.035, 0.035, 0, 0.190)
     _gable(f, LABEL_WHITE, 0.035, 0.035, 0.190, 0.232, 0.018)
-    f.box(LABEL_BLUE, (0, 0, 0.050), (0.0712, 0.0712, 0.064))
+    band = [(-0.040, 0.018), (0.040, 0.018), (0.040, 0.082), (-0.040, 0.082)]
+    for view in ("front", "back", "left", "right"):
+        f.paint(LABEL_BLUE, band, view)
     _round_front(f, LABEL_BLUE, 0, 0.128, 0.015, -0.035)
     f.decal(LABEL_BLUE, [(-0.0135, 0.135), (0.0135, 0.135), (0, 0.165)])
     with f.moved(at=(0, -0.0205, 0.2093), roll=53):                              # the cap sits flat on the sloping roof

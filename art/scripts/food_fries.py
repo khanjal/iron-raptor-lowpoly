@@ -18,6 +18,7 @@ HINGE_Y, HINGE_Z, HINGE_R = BOX_Y + 0.0045, BOX_Z + 0.0014, 0.0036
 
 
 FRY_R = 0.0056
+POOL_ACROSS, POOL_DEEP = 9, 7
 
 # how much floor a serving covers: half width, half depth, fries in each layer from the bottom up
 TRAY_PILE = (0.059, 0.039, (17, 14, 10, 5))
@@ -78,45 +79,63 @@ def _surface(tree, x, y, floor):
     return max(hit.z, floor) if hit is not None else floor
 
 
-def _pool(f, colour, at, size, thick, floor, seed):
-    """A low irregular pool lying on whatever is under it: it follows the tops, dips a little between them and hangs in short thick drips
-    at a few places round its edge."""
+def _resting_height(tree, x, y, floor):
+    """Where a sauce settles over the fries: their tops, evened out a little."""
+    def high_near(u, v):
+        return max(_surface(tree, u + dx, v + dy, floor) for dx, dy in ((0, 0), (0.0035, 0), (-0.0035, 0), (0, 0.0035), (0, -0.0035)))
+
+    round_it = ((0, 0), (0.008, 0), (-0.008, 0), (0, 0.008), (0, -0.008))
+    return max(sum(high_near(x + dx, y + dy) for dx, dy in round_it) / len(round_it), _surface(tree, x, y, floor))
+
+
+def _on_edge(i, j):
+    return i in (0, POOL_ACROSS - 1) or j in (0, POOL_DEEP - 1)
+
+
+def _pool_sheets(tree, at, size, thick, floor, seed):
+    """The top and underside of a pool, as rows of points over an irregular oval."""
     rng = Random(seed)
-    tree = f.tree()
-    spokes, shares = 18, (0.3, 0.58, 0.82, 1.0)
-    reach = [rng.uniform(0.74, 1.2) for _ in range(spokes)]
-    drips = {k: rng.uniform(0.004, 0.008) for k in range(seed % 3, spokes, 4)}
+    wobble = [rng.uniform(0, TAU) for _ in range(2)]
+    highs = [(rng.uniform(-0.55, -0.2), rng.uniform(-0.3, 0.4), 1.0), (rng.uniform(0.2, 0.55), rng.uniform(-0.4, 0.2), 0.8),
+             (rng.uniform(-0.1, 0.25), rng.uniform(0.3, 0.55), 0.65)]
+    lowest = _resting_height(tree, *at, floor) - 0.011
 
-    def high_near(x, y):
-        return max(_surface(tree, x + dx, y + dy, floor) for dx, dy in ((0, 0), (0.0035, 0), (-0.0035, 0), (0, 0.0035), (0, -0.0035)))
+    def pair(i, j):
+        u, v = 2 * i / (POOL_ACROSS - 1) - 1, 2 * j / (POOL_DEEP - 1) - 1
+        x, y = u * math.sqrt(1 - v * v / 2), v * math.sqrt(1 - u * u / 2)
+        a = math.atan2(y, x)
+        reach = 1.0 + 0.16 * math.sin(3 * a + wobble[0]) + 0.10 * math.sin(5 * a + wobble[1])
+        px, py = at[0] + size[0] * x * reach, at[1] + size[1] * y * reach
+        edge = _on_edge(i, j)
+        drip = rng.uniform(0.004, 0.008) if edge and (i + 2 * j + seed) % 4 == 0 else 0.0
+        swell = sum(h * math.exp(-((x - hx) ** 2 + (y - hy) ** 2) / 0.09) for hx, hy, h in highs)
+        base = max(_resting_height(tree, px, py, floor), lowest)
+        over = V((px, py, base + (0.0012 - drip * 0.5 if edge else thick * (0.55 + swell))))
+        return over, V((px, py, base - (0.0030 + drip if edge else 0.0028)))
 
-    def top(x, y):
-        round_it = ((0, 0), (0.008, 0), (-0.008, 0), (0, 0.008), (0, -0.008))
-        return max(sum(high_near(x + dx, y + dy) for dx, dy in round_it) / len(round_it), _surface(tree, x, y, floor))
+    rows = [[pair(i, j) for i in range(POOL_ACROSS)] for j in range(POOL_DEEP)]
+    return [[p[0] for p in row] for row in rows], [[p[1] for p in row] for row in rows]
 
-    peak = top(*at)
 
-    def ring(share, k, rise):
-        a = TAU * k / spokes
-        out = share * (1.0 + (reach[k] - 1.0) * share)
-        x, y = at[0] + size[0] * out * math.cos(a), at[1] + size[1] * out * math.sin(a)
-        return V((x, y, max(top(x, y), min(peak, top(*at)) - 0.011) + rise))
+def _sheet(f, colour, rows, up):
+    for j in range(POOL_DEEP - 1):
+        for i in range(POOL_ACROSS - 1):
+            a, b, c, d = rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]
+            for part in ([(a, b, c), (a, c, d)] if (i + j) % 2 else [(a, b, d), (b, c, d)]):
+                f.face(colour, list(part) if up else list(part)[::-1])
 
-    over, under = [], []
-    for i, share in enumerate(shares):
-        edge = i == len(shares) - 1
-        over.append([ring(share, k, (0.0012 - drips.get(k, 0.0) * 0.5) if edge else thick * (1.0 - 0.45 * share * share)) for k in range(spokes)])
-        under.append([ring(share, k, (-0.0030 - drips.get(k, 0.0)) if edge else -0.0028) for k in range(spokes)])
-    z = top(*at)
-    high, low = V((at[0], at[1], z + thick)), V((at[0], at[1], z - 0.0028))
-    for k in range(spokes):
-        j = (k + 1) % spokes
-        f.face(colour, [high, over[0][k], over[0][j]])
-        f.face(colour, [low, under[0][j], under[0][k]])
-        for i in range(len(shares) - 1):
-            f.face(colour, [over[i][k], over[i + 1][k], over[i + 1][j], over[i][j]])
-            f.face(colour, [under[i][j], under[i + 1][j], under[i + 1][k], under[i][k]])
-        f.face(colour, [over[-1][k], under[-1][k], under[-1][j], over[-1][j]])
+
+def _pool(f, colour, at, size, thick, floor, seed):
+    """A low irregular pool lying on whatever is under it: it follows the tops, swells to a few soft high points and hangs in short
+    drips round its edge."""
+    over, under = _pool_sheets(f.tree(), at, size, thick, floor, seed)
+    _sheet(f, colour, over, True)
+    _sheet(f, colour, under, False)
+    across, deep = POOL_ACROSS, POOL_DEEP
+    rim = [(i, 0) for i in range(across)] + [(across - 1, j) for j in range(1, deep)]
+    rim += [(i, deep - 1) for i in range(across - 2, -1, -1)] + [(0, j) for j in range(deep - 2, 0, -1)]
+    for (i, j), (k, m) in zip(rim, rim[1:] + rim[:1]):
+        f.face(colour, [under[j][i], under[m][k], over[m][k], over[j][i]])
 
 
 def _poking(f, pile, floor, seed):

@@ -5,7 +5,7 @@ from random import Random
 from mathutils.geometry import tessellate_polygon
 
 from food_kit import (LABEL_RED, Food, SAUCE_CHEESE, KETCHUP, BEAN, CHILI, TOPPING, BARN, BERRY, BLACK, BLUE_MOULD, BROWN, CHEESE, CREAM, CRUST, DARK, DOUGH, GREEN, HORN, LABEL_BLUE, LABEL_WHITE, LEAF,
-                      MEAT, METAL, ORANGE, PINK, RED, RUST, TAN, TAU, V, WHITE, WHITE_MOULD, YELLOW)
+                      MEAT, METAL, ORANGE, PINK, RED, RUST, TAN, TAU, V, WHITE, WHITE_MOULD, YELLOW, _grow)
 
 AMBER = "glow_amber"
 HOLE = "cheese_hole"
@@ -111,13 +111,13 @@ def _frank(f):
     f.tube(FRANK, [(x, 0, SAUSAGE_Z + _lift(x)) for x in xs], [0.004, 0.0085, 0.0105, 0.0105, 0.0105, 0.0105, 0.0105, 0.0085, 0.004], n=8)
 
 
-def _zigzag(f, colour):
+def _zigzag(f, colour, fat=0.0028):
     path = []
     for i in range(21):
         x = -0.060 + 0.006 * i
         y = (0.0, 0.0058, 0.0, -0.0058)[i % 4]
         path.append((x, y, SAUSAGE_Z + _lift(x) + math.sqrt(0.0108 ** 2 - y * y)))
-    f.tube(colour, path, [0.0028] * len(path), n=4)
+    f.tube(colour, path, [fat] * len(path), n=4)
 
 
 def _ketchup(f):
@@ -137,16 +137,30 @@ def _drip(f, colour, top, out, drop, fat):
     f.tube(colour, path, [fat, fat * 0.8, fat * 0.95, fat * 0.45], n=5)
 
 
+# the top of bun and sausage across the hot dog: (y, height), which the cheese sauce lies on
+POURED = ((-0.0195, 0.0348), (-0.0150, 0.0358), (-0.0110, 0.0350), (-0.0075, 0.0352), (-0.0040, 0.0366), (0.0, 0.0371), (0.0040, 0.0366),
+          (0.0075, 0.0352), (0.0110, 0.0350), (0.0150, 0.0358), (0.0195, 0.0348))
+
+
 def _cheese_pour(f):
-    """A wide band of cheese sauce over the sausage and both lips of the bun, running down the sides."""
-    section = [(-0.0235, 0.031), (-0.0195, 0.0400), (-0.009, 0.0425), (0, 0.0440), (0.009, 0.0425), (0.0195, 0.0400), (0.0235, 0.031),
-               (0.017, 0.032), (0.008, 0.034), (0, 0.035), (-0.008, 0.034), (-0.017, 0.032)]
+    """A soft coat of cheese sauce a few millimetres thick over the sausage and both lips of the bun, wavy at its edge, with drips."""
     rings = []
-    for x, wide in ((-0.056, 0.45), (-0.046, 0.95), (-0.028, 0.86), (-0.008, 1.04), (0.014, 0.88), (0.034, 1.02), (0.048, 0.90), (0.057, 0.45)):
-        rings.append([V((x, y * wide, z + _lift(x))) for y, z in section])
+    for i in range(17):
+        x = -0.060 + 0.0075 * i
+        ripple = math.sin(i * 1.7) + 0.5 * math.sin(i * 3.9)
+        thin = 0.35 if i in (0, 16) else 1.0
+        wide = 0.6 if i in (0, 16) else 1.0
+        over = [(y * wide, z + 0.0028 * thin) for y, z in POURED]
+        under = [(y * wide, z - 0.0016) for y, z in POURED]
+        edges = [(side * (0.0222 + 0.0004 * ripple * side) * wide, 0.0322 - 0.0022 * ripple * side) for side in (-1, 1)]
+        section = [edges[0], *over, edges[1], *under[::-1]]
+        rings.append([V((x, y, z + _lift(x))) for y, z in section])
     f.loft(SAUCE_CHEESE, [r[::-1] for r in rings])
-    for x, side, drop in ((-0.040, -1, 0.010), (-0.008, -1, 0.014), (0.034, -1, 0.009), (-0.026, 1, 0.010), (0.022, 1, 0.012)):
-        _drip(f, SAUCE_CHEESE, (x, side * 0.0222, 0.0345 + _lift(x)), side * 0.0028, drop, 0.0046)
+    for x, side, drop in ((-0.038, -1, 0.010), (-0.004, -1, 0.007), (0.030, -1, 0.012), (0.012, 1, 0.009)):
+        top = 0.0325 + _lift(x)
+        path = [(x, side * 0.0214, top), (x, side * 0.0223, top - drop * 0.5), (x, side * 0.0222, top - drop)]
+        f.tube(SAUCE_CHEESE, path, [0.0034, 0.0027, 0.0033], n=6)
+        f.ico(SAUCE_CHEESE, (x, side * 0.0222, top - drop - 0.001), 0.0034, scale=(1, 0.75, 1))
 
 
 def _chili(f):
@@ -166,9 +180,42 @@ def _chili(f):
             f.box(YELLOW, (0, 0, 0), (0.013, 0.0024, 0.0022))
 
 
+SHRIVELLED = "mould"                                          # the sausage's dull grey-green skin
+
+
+def _split_bun(f):
+    """The bun gone off: split open down the middle of its floor, its lips slumped and uneven, the crust in dark patches."""
+    section = [(-0.008, 0), (0.008, 0), (0.0175, 0.008), (0.024, 0.020), (0.0232, 0.030), (0.0170, 0.0325), (0.0050, 0.0140),
+               (-0.0050, 0.0140), (-0.0170, 0.0335), (-0.0228, 0.0320), (-0.0245, 0.021), (-0.0175, 0.008)]
+    rings = []
+    for i, (x, s) in enumerate(((-0.066, 0.50), (-0.058, 0.90), (-0.040, 0.86), (-0.020, 1.04), (0.0, 0.80), (0.022, 1.02), (0.040, 0.84),
+                                (0.058, 0.88), (0.066, 0.50))):
+        sag = (0.80, 1.0, 0.72, 0.95, 0.66, 0.92, 0.75, 0.96, 0.80)[i]
+        rings.append([V((x + 0.004 * (z > 0.02) * (i % 3 - 1), y * s * (1.0 + 0.12 * (1 - sag)) + 0.006 * (x / 0.066) ** 2,
+                         z * (0.5 + 0.5 * sag if y > 0 else 1.3 - sag * 0.4) * (0.75 + 0.25 * s) + 0.6 * _lift(x))) for y, z in section])
+    skin = ("tan", "tan", "fabric_brown", "tan", "dirt", "tan", "fabric_brown", "tan")
+    f.loft(lambda i, k: "rust" if k in (5, 7) else skin[(i + k // 3) % 8], rings)
+
+
+def _rotten_frank(f):
+    """Reads by: a split, slumped bun and a shrivelled grey-green sausage, its ends curled, dried mustard and flat mould."""
+    _split_bun(f)
+    xs = (-0.078, -0.072, -0.058, -0.044, -0.030, -0.014, 0.0, 0.016, 0.030, 0.045, 0.058, 0.070, 0.076)
+    radii = (0.0030, 0.0058, 0.0098, 0.0082, 0.0102, 0.0084, 0.0100, 0.0082, 0.0103, 0.0085, 0.0096, 0.0056, 0.0028)
+    path = []
+    for x in xs:
+        bent = max(abs(x) - 0.056, 0.0)
+        path.append((x, bent * (0.55 if x > 0 else -0.35), SAUSAGE_Z + _lift(x) + bent * (0.45 if x > 0 else -0.15)))
+    f.tube(lambda i, k: "rust_dark" if (i * 3 + k) % 11 == 0 else SHRIVELLED, path, radii, n=8)
+    _zigzag(f, "rust", 0.0031)
+    f.clumps(WHITE_MOULD[1], 2, 0.0040, 24, balls=3)
+    _grow(f, 5, 2, WHITE_MOULD, 21)
+
+
 def hot_dog(f):
     """Reads by: a sausage longer than the V-split bun it sits down in, with a topping along the top."""
-    f.condition(_frank, sag=0.0, mould=4, bruise=1, spore=WHITE_MOULD, seed=21)
+    f.option("Condition", "Fresh", _frank, default=True)
+    f.option("Condition", "Rotten", _rotten_frank)
     f.option(TOPPING, "Mustard", lambda q: _zigzag(q, YELLOW), default=True, none="Plain")
     f.option(TOPPING, "Ketchup", _ketchup)
     f.option(TOPPING, "Cheese sauce", _cheese_pour)
@@ -254,7 +301,7 @@ def _drizzle(f):
 
 def donut(f):
     """Reads by: a fat ring with dripping icing."""
-    f.condition(donut_ring, sag=0.0, mould=4, bruise=1, seed=31)
+    f.condition(donut_ring, blotch=-0.55, sag=0.0, mould=5, bruise=2, seed=31, shape=0.0)
     f.option(TOPPING, "Sprinkles", _sprinkles, default=True, none="Plain glaze")
     f.option(TOPPING, "Drizzle", _drizzle)
 
@@ -304,7 +351,7 @@ def _wedge(f):
 
 def cheese(f):
     """Reads by: a yellow wedge full of holes with an orange rind on the round end."""
-    f.condition(_wedge, sag=0.08, mould=5, bruise=0, spore=BLUE_MOULD, seed=41)
+    f.condition(_wedge, sag=0.08, mould=5, bruise=0, spore=BLUE_MOULD, seed=41, shape=0.55)
 
 
 # ===== Pie =====================================================================================================
@@ -624,7 +671,7 @@ def _butter(f):
 
 def butter(f):
     """Reads by: a yellow block with two pats cut off it, on its opened paper."""
-    f.condition(_butter, sag=0.15, mould=3, bruise=1, seed=111)
+    f.condition(_butter, sag=0.15, mould=3, bruise=1, seed=111, shape=0.7)
 
 
 def _cookie(f, at, lean, seed):

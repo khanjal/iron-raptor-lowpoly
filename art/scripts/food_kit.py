@@ -10,7 +10,7 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
-from mathutils.geometry import tessellate_polygon
+from mathutils.geometry import barycentric_transform, tessellate_polygon
 
 import common
 import props_lib
@@ -257,6 +257,39 @@ class Food:
             if plain:
                 self.plain.add(id(inside))
 
+    def spot(self, colour, at, r, dent=0.0):
+        """A round mark in the surface itself: the face nearest to `at` is cut up round a spot of `colour`, with no height; `dent`
+        sinks the middle of it."""
+        point = self.matrix @ V(at)
+        faces = [(colour_, i, face) for colour_, group in self.faces.items() for i, face in enumerate(group)]
+        verts, polys = [], []
+        for _, _, face in faces:
+            polys.append(list(range(len(verts), len(verts) + len(face))))
+            verts.extend(face)
+        hit, normal, index, _ = BVHTree.FromPolygons(verts, polys).find_nearest(point)
+        old, i, face = faces[index]
+        middle = sum(face, V()) / len(face)
+        room = min(_from_edge(middle, a, b) for a, b in zip(face, face[1:] + face[:1]))
+        centre = hit
+        for _ in range(8):                                   # pull the spot in from the edges until it has room
+            if min(_from_edge(centre, a, b) for a, b in zip(face, face[1:] + face[:1])) >= min(r, room * 0.7):
+                break
+            centre = centre.lerp(middle, 0.3)
+        r = min(r, 0.9 * min(_from_edge(centre, a, b) for a, b in zip(face, face[1:] + face[:1])))
+        n = len(face)
+        corners = [centre + (p - centre).normalized() * r for p in face]
+        mids = [centre + ((face[k] + face[(k + 1) % n]) / 2 - centre).normalized() * r for k in range(n)]
+        del self.faces[old][i]
+        ring = []
+        for k in range(n):
+            j = (k + 1) % n
+            for part in ((face[k], mids[k], corners[k]), (face[k], face[j], mids[k]), (face[j], corners[j], mids[k])):
+                self.put(old, list(part))
+            ring += [corners[k], mids[k]]
+        sunk = centre - normal * dent
+        for k, p in enumerate(ring):
+            self.put(colour, [p, ring[(k + 1) % len(ring)], sunk])
+
     def paint_end(self, colour, x, outline):
         """paint() for a flat cut end facing along X at `x`: a (y, z) outline."""
         self.paint(colour, outline, "right" if x > 0 else "left")
@@ -315,10 +348,11 @@ class Food:
         build(other)
         self.parts.append((role, V(pivot), axis, limit, rest, other))
 
-    def condition(self, build, blotch=0.15, sag=0.12, mould=4, bruise=2, spore=GREEN_MOULD, seed=1):
-        """Draw `build` as the Fresh choice of a Condition group, and again gone off as the Rotten one."""
+    def condition(self, build, blotch=-0.2, sag=0.12, mould=4, bruise=2, spore=GREEN_MOULD, seed=1, shape=1.0):
+        """Draw `build` as the Fresh choice of a Condition group, and again gone off as the Rotten one: shrunken, wrinkled, bent and caved
+        in by `shape` (0 where a topping has to go on lying on it), dulled in patches and furred with mould."""
         self.option("Condition", "Fresh", build, default=True)
-        self.option("Condition", "Rotten", _rotten(build, sag, mould, bruise, spore, seed, blotch))
+        self.option("Condition", "Rotten", _rotten(build, sag, mould, bruise, spore, seed, blotch, shape))
 
     def tree(self):
         """What can be lain on: this drawing and, when a choice is built over one, the drawing under it."""
@@ -378,7 +412,14 @@ class _View:
         return hit is not None and abs(hit[self.depth] - point[self.depth]) < 0.0002
 
 
-_VIEWS = {"front": _View(2, 1, -1.0), "top": _View(1, 2, 1.0), "bottom": _View(1, 2, -1.0), "left": _View(2, 0, -1.0, along=1), "right": _View(2, 0, 1.0, along=1)}
+_VIEWS = {"front": _View(2, 1, -1.0), "back": _View(2, 1, 1.0), "top": _View(1, 2, 1.0), "bottom": _View(1, 2, -1.0), "left": _View(2, 0, -1.0, along=1), "right": _View(2, 0, 1.0, along=1)}
+
+
+def _from_edge(p, a, b):
+    way = b - a
+    if way.length < 1e-9:
+        return (p - a).length
+    return (p - (a + way * max(0.0, min(1.0, (p - a).dot(way) / way.length_squared)))).length
 
 
 def _area_signed(poly):
@@ -432,30 +473,100 @@ def _bounds(pts):
     return lo, hi
 
 
-def _rotten(build, sag, mould, bruise, spore, seed, blotch):
+def _rotten(build, sag, mould, bruise, spore, seed, blotch, shape):
     def make(q):
         build(q)
-        lo, hi = _bounds(q.points())
-        mid, size = (lo + hi) / 2, max(hi - lo)
-        lean = Random(seed).uniform(0, TAU)
-
-        def slump(p):
-            side = ((p.x - mid.x) * math.cos(lean) + (p.y - mid.y) * math.sin(lean)) / size
-            drop = 1.0 - sag * min(max(0.5 + side * 1.6, 0.0), 1.0)
-            return V((p.x, p.y, lo.z + (p.z - lo.z) * drop))
-
-        faces, plain = {}, set()
-        for colour, polys in q.faces.items():
-            for poly in polys:
-                off = id(poly) not in q.plain and _blotch(sum(poly, V()) / len(poly), seed, 9.0 / size) > blotch
-                new = GONE_OFF.get(colour, colour) if off else colour
-                slumped = [slump(p) for p in poly]
-                faces.setdefault(new, []).append(slumped)
-                if id(poly) in q.plain:
-                    plain.add(id(slumped))
-        q.faces, q.plain = faces, plain
+        _wither(q, sag, seed, blotch, shape)
         _grow(q, mould, bruise, spore, seed)
     return make
+
+
+def _wither(q, sag, seed, blotch, shape):
+    """Slumps, shrivels and dulls everything drawn that is not a dish."""
+    food = [p for faces in q.faces.values() for f in faces if id(f) not in q.plain for p in f]
+    lo, hi = _bounds(food)
+    size = max(hi - lo)
+    collapse = _collapse(lo, hi, sag, seed, shape)
+    small = _small_pieces(q, size * 0.36) if shape else set()
+    loose = [(colour, poly) for colour, polys in q.faces.items() for poly in polys if id(poly) not in q.plain]
+    carried = [(colour, part) for colour, poly in loose if id(poly) not in small
+               for part in (_crumple(poly, size * 0.2) if shape else [poly])]
+    follow = _Follow([part for _, part in carried], collapse, lo.z)
+    moves = [(colour, part, collapse) for colour, part in carried] + [(colour, poly, follow) for colour, poly in loose if id(poly) in small]
+    faces = {colour: [poly for poly in polys if id(poly) in q.plain] for colour, polys in q.faces.items()}
+    plain = {id(poly) for polys in faces.values() for poly in polys}
+    for colour, part, move in moves:
+        off = _blotch(sum(part, V()) / len(part), seed, 9.0 / size) > blotch
+        faces.setdefault(GONE_OFF.get(colour, colour) if off else colour, []).append([move(p) for p in part])
+    q.faces, q.plain = {colour: polys for colour, polys in faces.items() if polys}, plain
+
+
+def _small_pieces(q, limit):
+    """The ids of the polygons of pieces smaller than `limit` (seeds, sprigs, stalks): they ride on the surface under them."""
+    pieces = _pieces(q)
+    small = [polys for polys in pieces if max(_extent(polys)) < limit]
+    if len(small) == len(pieces):
+        return set()
+    return {id(poly) for polys in small for poly in polys}
+
+
+def _extent(polys):
+    lo, hi = _bounds([p for poly in polys for p in poly])
+    return hi - lo
+
+
+class _Follow:
+    """Moves a point as the surface nearest to it moves, so what was touching that surface still is."""
+
+    def __init__(self, parts, move, floor):
+        self.floor = floor
+        self.triangles = [(part[0], part[i], part[i + 1]) for part in parts for i in range(1, len(part) - 1)]
+        self.move = move
+        verts = [p for t in self.triangles for p in t]
+        self.tree = BVHTree.FromPolygons(verts, [(i, i + 1, i + 2) for i in range(0, len(verts), 3)]) if verts else None
+
+    def __call__(self, p):
+        if self.tree is None:
+            return self.move(p)
+        point, _, index, _ = self.tree.find_nearest(p)
+        a, b, c = self.triangles[index]
+        moved = barycentric_transform(point, a, b, c, *(self.move(v) for v in (a, b, c))) + (p - point)
+        moved.z = max(moved.z, self.floor)
+        return moved
+
+
+def _crumple(poly, longest):
+    """A face cut up wherever its edges are longer than `longest`, so that it has corners to wrinkle at. Neighbours cut the same edge alike."""
+    ring = []
+    for i, a in enumerate(poly):
+        b = poly[(i + 1) % len(poly)]
+        parts = max(math.ceil((b - a).length / longest), 1)
+        ring += [a.lerp(b, k / parts) for k in range(parts)]
+    if len(ring) == len(poly):
+        return [poly]
+    middle = sum(ring, V()) / len(ring)
+    return [[ring[i], ring[(i + 1) % len(ring)], middle] for i in range(len(ring))]
+
+
+def _collapse(lo, hi, sag, seed, shape):
+    """Where a point of the fresh food ends up once it has gone off. The floor under it stays where it is."""
+    mid, size = (lo + hi) / 2, max(hi - lo)
+    height = max(hi.z - lo.z, 1e-6)
+    lean = Random(seed).uniform(0, TAU)
+    drop = max(sag, 0.2 * shape)
+
+    def move(p):
+        dx, dy = p.x - mid.x, p.y - mid.y
+        lump = _blotch(p, seed + 3, 11.0 / size)
+        spread = 1.0 - 0.09 * shape + 0.2 * shape * lump
+        side = (dx * math.cos(lean) + dy * math.sin(lean)) / size
+        up = (p.z - lo.z) / height
+        cave = math.exp(-(dx * dx + dy * dy) / (0.28 * size) ** 2)
+        down = 1.0 - drop * min(max(0.5 + side * 1.6, 0.0), 1.0) - 0.22 * shape * cave * up + 0.12 * shape * lump * up
+        bend = shape * 0.13 * size * (4 * (dx / size) ** 2 - 0.35)
+        return V((mid.x + dx * spread, mid.y + dy * spread + bend, lo.z + (p.z - lo.z) * down))
+
+    return move
 
 
 def _tree(*drawings):
@@ -508,7 +619,7 @@ def _grow(q, mould, bruise, spore, seed):
     lo, hi = _bounds([p for poly in food for p in poly])
     mid, size = (lo + hi) / 2, max(hi - lo)
     rng = Random(seed + 7)
-    wanted = [(BRUISE, 0.12, 0.0009)] * bruise + [(spore, 0.092, 0.0016)] * mould
+    wanted = [((BRUISE[(i + 1) % 2], BRUISE[(i + 1) % 2]), 0.13, 0.0003) for i in range(bruise)] + [((spore[1], spore[1]), 0.11, 0.0005)] * mould
     placed = []
     for colours, share, lift in wanted:
         for _ in range(60):
@@ -516,14 +627,36 @@ def _grow(q, mould, bruise, spore, seed):
             out = V((math.cos(turn) * (1 - rise * 0.5), math.sin(turn) * (1 - rise * 0.5) - 0.25, rise)).normalized()
             aim = mid + V((rng.uniform(-0.3, 0.3) * (hi.x - lo.x), rng.uniform(-0.3, 0.3) * (hi.y - lo.y), 0))
             hit, normal, _, _ = whole.ray_cast(aim + out * size * 2, -out)
-            if hit is None or normal.dot(out) <= 0.2 or any((hit - other).length <= size * 0.16 for other in placed):
+            if not _room(hit, normal, out, placed, size * 0.16):
                 continue
             tree = next((t for t in solids if (t.find_nearest(hit)[0] - hit).length < 1e-5), None)
             radius = size * share * rng.uniform(0.75, 1.1)
-            height = lift * max(size / 0.1, 0.6)
-            if tree and any(_patch(q, tree, hit, normal, radius * s, colours, height, rng) for s in (1.0, 0.65, 0.4)):
+            if tree and _blot(q, tree, hit, normal, radius, colours, lift, rng):
                 placed.append(hit)
+                if colours[0] == spore[1]:
+                    _fuzz(q, tree, hit, normal, radius, spore[0], rng)
                 break
+
+
+def _room(hit, normal, out, placed, apart):
+    """Whether a ray landed squarely on something, clear of the patches already there."""
+    return hit is not None and normal.dot(out) > 0.2 and all((hit - other).length > apart for other in placed)
+
+
+def _blot(q, tree, hit, normal, radius, colours, lift, rng):
+    """One patch, smaller if the full size will not lie there."""
+    return any(_patch(q, tree, hit, normal, radius * s, colours, lift, rng, n=11) for s in (1.0, 0.65, 0.4))
+
+
+def _fuzz(q, tree, centre, normal, radius, colour, rng):
+    """The pale down round a mould patch: a few small ragged flecks just over its edge."""
+    u = normal.orthogonal().normalized()
+    w = normal.cross(u)
+    for i in range(3):
+        a = TAU * i / 3 + rng.uniform(-0.6, 0.6)
+        near = tree.find_nearest(centre + (u * math.cos(a) + w * math.sin(a)) * radius * 0.85)
+        if near[0] is not None:
+            _patch(q, tree, near[0], near[1], radius * rng.uniform(0.35, 0.5), (colour, colour), 0.0008, rng, n=7)
 
 
 def _patch(q, tree, centre, normal, radius, colours, lift, rng, n=9):
@@ -538,7 +671,7 @@ def _patch(q, tree, centre, normal, radius, colours, lift, rng, n=9):
             return None
         return point + normal * height
 
-    reach = [radius * rng.uniform(0.85, 1.15) for _ in range(n)]
+    reach = [radius * rng.uniform(0.65, 1.25) for _ in range(n)]
     outer = [settle(TAU * k / n, reach[k], -SINK) for k in range(n)]
     inner = [settle(TAU * k / n, reach[k] * 0.55, lift) for k in range(n)]
     if None in outer or None in inner:

@@ -420,3 +420,9 @@ All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the
 
 ## Report links in the viewer (2026-12-21, branch `site/report-links`)
 Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. Not checked: the forms as GitHub fills them (nothing was opened or submitted).
+
+## Food: second review (2026-12-21)
+- **Gone off is a shape.** The shared `condition()` shrivels, wrinkles, bends and caves in everything that is not a dish, lets small pieces ride on the surface under them, dulls most faces and lays flat ragged mould. The hot dog has its own split bun and shrivelled grey-green sausage; the donut keeps its shape on top so its toppings still sit on it.
+- **Spots are cut into the skin** (`Food.spot`): banana, pear, potato eyes and patches, strawberry seeds.
+- Jars and bottles already held their contents; the glass is checked with see-through renders.
+

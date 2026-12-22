@@ -11825,11 +11825,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 415,
+   "triangles": 385,
    "size": [
     0.11,
-    0.041,
-    0.071
+    0.038,
+    0.072
    ],
    "glb": "models/FD_ChocolateCroissant_01.glb",
    "thumb": "thumbs/FD_ChocolateCroissant_01.png",
@@ -12307,11 +12307,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 254,
+   "triangles": 388,
    "size": [
     0.094,
     0.049,
-    0.097
+    0.099
    ],
    "glb": "models/FD_Donut_Filled_01.glb",
    "thumb": "thumbs/FD_Donut_Filled_01.png",
@@ -13650,8 +13650,8 @@
    "paintable": [
     {
      "part": "Peanut butter",
-     "swatch": 35,
-     "hex": "#C49A5E"
+     "swatch": 4,
+     "hex": "#9A5A3A"
     },
     {
      "part": "Label",
@@ -13672,14 +13672,14 @@
    "paints": [
     {
      "name": "Smooth",
-     "hex": "#C49A5E",
+     "hex": "#9A5A3A",
      "swap": {}
     },
     {
      "name": "Chocolate",
      "hex": "#5A3A28",
      "swap": {
-      "35": "#5A3A28"
+      "4": "#5A3A28"
      }
     }
    ]
@@ -14135,7 +14135,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 152,
+   "triangles": 172,
    "size": [
     0.07,
     0.25,
@@ -14612,8 +14612,8 @@
    "paintable": [
     {
      "part": "Whiskey",
-     "swatch": 34,
-     "hex": "#D9A441"
+     "swatch": 95,
+     "hex": "#C98A4B"
     },
     {
      "part": "Label",
@@ -14629,14 +14629,14 @@
    "paints": [
     {
      "name": "Amber",
-     "hex": "#D9A441",
+     "hex": "#C98A4B",
      "swap": {}
     },
     {
      "name": "Dark",
      "hex": "#8A4A1A",
      "swap": {
-      "34": "#8A4A1A"
+      "95": "#8A4A1A"
      }
     }
    ]
@@ -14658,7 +14658,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 486,
+   "triangles": 518,
    "size": [
     0.083,
     0.347,
@@ -16253,7 +16253,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 127,
+   "triangles": 169,
    "size": [
     0.202,
     0.052,
@@ -17251,7 +17251,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 212,
+   "triangles": 345,
    "size": [
     0.093,
     0.05,
@@ -17370,7 +17370,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 271,
+   "triangles": 481,
    "size": [
     0.048,
     0.066,
@@ -17583,7 +17583,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 467,
+   "triangles": 763,
    "size": [
     0.36,
     0.25,
@@ -17614,13 +17614,13 @@
    "paintable": [
     {
      "part": "Rind",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "swatch": 49,
+     "hex": "#8DB752"
     },
     {
      "part": "Stripes",
-     "swatch": 50,
-     "hex": "#4F7A32"
+     "swatch": 78,
+     "hex": "#3F7A3A"
     },
     {
      "part": "Field spot",
@@ -17645,7 +17645,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 417,
+   "triangles": 543,
    "size": [
     0.264,
     0.235,
@@ -17676,13 +17676,13 @@
    "paintable": [
     {
      "part": "Rind",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "swatch": 49,
+     "hex": "#8DB752"
     },
     {
      "part": "Stripes",
-     "swatch": 50,
-     "hex": "#4F7A32"
+     "swatch": 78,
+     "hex": "#3F7A3A"
     },
     {
      "part": "Flesh",
@@ -17703,12 +17703,12 @@
    "paints": [
     {
      "name": "Fresh",
-     "hex": "#5E8C4A",
+     "hex": "#8DB752",
      "swap": {}
     },
     {
      "name": "Yellow",
-     "hex": "#5E8C4A",
+     "hex": "#8DB752",
      "swap": {
       "123": "#E0B83A"
      }
