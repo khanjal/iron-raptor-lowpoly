@@ -3,7 +3,21 @@
  "id": "GH_Fireplace_01",
  "space": "blender",
  "parts": {},
- "slots": {},
+ "slots": {
+  "Firebox": {
+   "position": [
+    0,
+    0.0,
+    0.11
+   ],
+   "size": [
+    0.6,
+    0.24,
+    0.4
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Light_Fire": {
    "kind": "light",
