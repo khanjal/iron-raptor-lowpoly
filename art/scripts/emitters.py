@@ -88,6 +88,10 @@ SPECS = {
     "ArcadeUpright": ([light("Screen", (0.5, 0.1, 0.7), colour="cool", range=3), sound("Attract", (0.5, 0.3, 0.6), "arcade", loop=True, loudness=0.4)], ("power", "noisy")),
     "ArcadeCocktail": ([light("Screen", (0.5, 0.5, 0.93), colour="cool", range=3), sound("Attract", (0.5, 0.5, 0.6), "arcade", loop=True, loudness=0.4)], ("power", "noisy")),
     "Pinball": ([light("Backglass", (0.5, 0.75, 0.85), colour="warm", range=3), sound("Attract", (0.5, 0.5, 0.6), "pinball", loop=True, loudness=0.5)], ("power", "noisy")),
+    "ArcadeRacer": ([light("Screen", (0.5, 0.6, 0.75), colour="cool", range=3), sound("Attract", (0.5, 0.6, 0.6), "arcade", loop=True, loudness=0.4), switch("Start", (0.3, 0.55, 0.52), ("Light_Screen", "Sound_Attract"))], ("power", "noisy")),
+    "AirHockey": ([light("Score", (0.5, 0.5, 0.95), colour="red", range=1.5), sound("Air", (0.5, 0.5, 0.45), "ac_hum", loop=True, loudness=0.3), switch("Start", (0.82, 0.0, 0.45), ("Light_Score", "Sound_Air"))], ("power", "noisy")),
+    "ClawMachine": ([light("Header", (0.5, 0.0, 0.92), colour="warm", range=3), sound("Attract", (0.5, 0.5, 0.5), "arcade", loop=True, loudness=0.4), switch("Start", (0.85, 0.05, 0.45), ("Light_Header", "Sound_Attract"))], ("power", "noisy")),
+    "SkeeBall": ([light("Score", (0.5, 0.9, 0.89), colour="warm", range=2.5), sound("Roll", (0.5, 0.4, 0.4), "pinball", loop=True, loudness=0.4), switch("Start", (0.23, 0.0, 0.33), ("Light_Score", "Sound_Roll"))], ("power", "noisy")),
     "Jukebox": ([light("Glow", (0.5, 0.0, 0.6), colour="warm", range=4), sound("Music", (0.5, 0.3, 0.5), "jukebox", loop=True, loudness=0.7)], ("power", "noisy")),
     "CoffeeMachine": ([sound("Brew", (0.5, 0.5, 0.4), "brew", loop=True, loudness=0.2), light("Led", (0.5, 0.0, 0.5), colour="red", range=0.3, intensity=0.3)], ("power", "noisy")),
     "AirConditioner": ([sound("Hum", (0.5, 0.5, 0.5), "ac_hum", loop=True, loudness=0.3)], ("power", "noisy")),
@@ -116,6 +120,9 @@ SPECS = {
 _STYLES = "Modern|Retro|Damaged|Classic|Smashed|Fallen|Torn|Tipped|Overturned"
 _TRAILING_STYLE = re.compile(r"_(" + _STYLES + r")$")
 _BROKEN = ("_Damaged_", "_Smashed_", "_Fallen_", "_Torn_", "_Tipped_", "_Overturned_")
+
+for _kind, _numbers in (("ArcadeUpright", (2, 3, 4, 5)), ("Pinball", (2, 3))):      # further machines of a kind, each with its own id
+    SPECS.update({f"{_kind}_{_n:02d}": SPECS[_kind] for _n in _numbers})
 
 
 def candidates(name):

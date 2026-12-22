@@ -2,15 +2,27 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GH_Shower_01",
  "space": "blender",
- "parts": {},
+ "parts": {
+  "Door": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.4035,
+    -0.43,
+    1.02
+   ],
+   "limit": 92,
+   "rest": 0.0
+  }
+ },
  "slots": {},
  "emitters": {
   "Sound_Water": {
    "kind": "sound",
    "position": [
-    -0.005,
-    0.065,
-    1.6
+    -0.2,
+    0.19,
+    1.8
    ],
    "event": "shower",
    "loop": true,
@@ -20,9 +32,9 @@
   "Switch_Tap": {
    "kind": "switch",
    "position": [
-    -0.005,
-    0.477,
-    1.0
+    -0.2,
+    0.35,
+    1.1
    ],
    "controls": [
     "Water"
