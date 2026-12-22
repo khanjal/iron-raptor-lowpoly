@@ -1879,6 +1879,280 @@
   "berry_red": "Tomato",
   "cheese_cut": "Cheese"
  },
+ "SH_CableTangle_01": {
+  "$main": "Violet cables",
+  "metal_dark": "Steel cables",
+  "alien_grey": "Junction box"
+ },
+ "SH_HullShard_A_01": {
+  "$main": "Hull plate",
+  "metal_dark": "Rib"
+ },
+ "SH_HullShard_B_01": {
+  "$main": "Hull plate",
+  "metal_dark": "Rib",
+  "alien_dark": "Loose fragments"
+ },
+ "SH_ScorchedGround_01": {
+  "$main": "Scorch rays",
+  "black": "Burnt centre"
+ },
+ "SH_ContainmentPod_01": {
+  "$main": "Casing",
+  "alien_green": "Specimen",
+  "metal_dark": "Guard bars"
+ },
+ "SH_RepairTool_01": {
+  "$main": "Body",
+  "metal_dark": "Grip and nozzle",
+  "paint_yellow": "Top stripe"
+ },
+ "SH_Scanner_01": {
+  "$main": "Body",
+  "metal_dark": "Grip and prongs"
+ },
+ "SH_SpecimenJar_01": {
+  "$main": "Lid and base",
+  "alien_green": "Specimen"
+ },
+ "SH_Translator_01": {
+  "$main": "Case",
+  "metal_dark": "Aerial and grille"
+ },
+ "SH_BlackBox_01": {
+  "$main": "Casing",
+  "black": "Bands",
+  "metal_dark": "Handles and plate"
+ },
+ "SH_CommsArray_01": {
+  "$main": "Dish",
+  "metal_dark": "Mast"
+ },
+ "SH_ConsoleModule_01": {
+  "$main": "Casing",
+  "metal_dark": "Side panels"
+ },
+ "SH_EngineCoil_01": {
+  "$main": "Mounting feet",
+  "alien_dark": "Coil formers",
+  "metal_dark": "Ring and core cap"
+ },
+ "SH_FuelCanister_01": {
+  "$main": "Tank",
+  "metal_dark": "Collars",
+  "alien_green": "Level strip"
+ },
+ "SH_HullPanel_01": {
+  "$main": "Hull plate",
+  "metal_dark": "Porthole frame"
+ },
+ "SH_LandingLeg_01": {
+  "$main": "Leg and foot",
+  "metal_dark": "Joint and brace"
+ },
+ "SH_NavCrystal_01": {
+  "$main": "Crystal",
+  "metal_dark": "Cradle"
+ },
+ "SH_PowerCell_01": {
+  "$main": "End caps",
+  "metal_dark": "Cage and handle"
+ },
+ "SH_ShieldEmitter_01": {
+  "$main": "Dish and legs",
+  "alien_grey": "Hub"
+ },
+ "SH_ThrusterNozzle_01": {
+  "$main": "Bell",
+  "metal_dark": "Mounting flange",
+  "alien_dark": "Bell lining and bolts"
+ },
+ "SH_WarpRingSegment_01": {
+  "$main": "Ring section",
+  "metal_dark": "Clamps"
+ },
+ "GV_ShipBunk_01": {
+  "$main": "Frame",
+  "alien_dark": "Bed boards",
+  "alien_grey": "Top blanket and pillows",
+  "truck_blue": "Bottom blanket"
+ },
+ "GV_ShipConduit_01": {
+  "$main": "Backboard",
+  "metal_dark": "Outer pipes",
+  "alien_violet": "Middle pipe"
+ },
+ "GV_ShipConsole_01": {
+  "$main": "Desk top",
+  "metal_dark": "Wings and legs",
+  "black": "Cables and keys"
+ },
+ "GV_ShipCouch_01": {
+  "$main": "Stand and wall panel",
+  "alien_grey": "Bed"
+ },
+ "GV_ShipCrates_01": {
+  "$main": "Brown crate",
+  "metal_dark": "Corner posts",
+  "alien_dark": "Straps",
+  "alien_grey": "Grey crate",
+  "truck_blue": "Blue crate"
+ },
+ "GV_ShipDrums_01": {
+  "$main": "Pallet",
+  "alien_dark": "Hoops",
+  "truck_blue": "Blue drum",
+  "paint_yellow": "Yellow drum",
+  "barn_red": "Red drum"
+ },
+ "GV_ShipHelm_01": {
+  "$main": "Frame and base",
+  "alien_dark": "Console and sides",
+  "screen": "Display",
+  "leather_brown": "Seats"
+ },
+ "GV_ShipHoloTable_01": {
+  "$main": "Table",
+  "metal_dark": "Table rim"
+ },
+ "GV_ShipJars_01": {
+  "$main": "Cabinet",
+  "alien_dark": "Front panel and collars",
+  "alien_green": "Green specimens",
+  "alien_violet": "Violet specimen"
+ },
+ "GV_ShipLockers_01": {
+  "$main": "Cabinet",
+  "metal_dark": "Top and plinth",
+  "alien_grey": "Door panels"
+ },
+ "GV_ShipMess_01": {
+  "$main": "Table tops",
+  "metal_dark": "Legs",
+  "alien_grey": "Seats"
+ },
+ "GV_ShipNavScreen_01": {
+  "$main": "Screen surround",
+  "metal_dark": "Stand",
+  "screen": "Display"
+ },
+ "GV_ShipPod_01": {
+  "$main": "Side cover",
+  "alien_dark": "End caps",
+  "metal_dark": "Side rail"
+ },
+ "GV_ShipRadarPost_01": {
+  "$main": "Base and tray",
+  "metal_dark": "Post",
+  "screen": "Radar face",
+  "alien_grey": "Dish"
+ },
+ "GV_ShipSampleRack_01": {
+  "$main": "Frame",
+  "alien_dark": "Shelves",
+  "alien_grey": "Tube caps"
+ },
+ "GV_ShipTerminalBank_01": {
+  "$main": "Housing",
+  "metal_dark": "Side posts and ledge",
+  "black": "Base and markings"
+ },
+ "GV_ShipTerminalLaunch_01": {
+  "$main": "Housing",
+  "metal_dark": "Side posts and ledge",
+  "black": "Base and markings"
+ },
+ "GV_ShipToolRack_01": {
+  "$main": "Backboard",
+  "metal_dark": "Hand tools",
+  "alien_dark": "Bench top",
+  "paint_yellow": "Drill",
+  "alien_violet": "Cable coil"
+ },
+ "SH_AbductionUfo_01": {
+  "$main": "Hull",
+  "metal_dark": "Trim and claws",
+  "alien_dark": "Belly",
+  "leather_brown": "Seats"
+ },
+ "SH_MIBCraft_01": {
+  "$main": "Hull",
+  "metal_dark": "Deck and frames",
+  "alien_dark": "Engine fittings",
+  "leather_brown": "Seats"
+ },
+ "SH_Cigar_01": {
+  "$main": "Hull",
+  "metal_dark": "Collars and hatch",
+  "leather_brown": "Seats",
+  "alien_dark": "Decks and ramp treads"
+ },
+ "GV_CrashedShip_01": {
+  "$main": "Hull",
+  "alien_dark": "Decks and consoles",
+  "metal_dark": "Belly and struts",
+  "dirt": "Earth",
+  "leather_brown": "Seats"
+ },
+ "SH_Dart_01": {
+  "$main": "Hull",
+  "metal_dark": "Fins and canopy frame",
+  "alien_dark": "Engine nozzles",
+  "leather_brown": "Seats"
+ },
+ "SH_DropShip_01": {
+  "$main": "Hull",
+  "metal_dark": "Frames and skids",
+  "alien_dark": "Roof vents",
+  "leather_brown": "Seats"
+ },
+ "GV_ShipEgg_01": {
+  "$main": "Hull",
+  "alien_dark": "Belly",
+  "alien_violet": "Ring, cap and legs",
+  "leather_brown": "Seats"
+ },
+ "SH_EscapePod_01": {
+  "$main": "Hull",
+  "metal_dark": "Hatch frame",
+  "alien_dark": "Heat shield",
+  "paint_yellow": "Stripe",
+  "leather_brown": "Seats"
+ },
+ "GV_ShipFreighter_01": {
+  "$main": "Hull",
+  "concrete": "Hoops and foot pads",
+  "metal_dark": "Legs and pipes",
+  "truck_blue": "Trim stripes",
+  "leather_brown": "Seats"
+ },
+ "SH_Mothership_01": {
+  "$main": "Hull",
+  "alien_grey": "Pods and tower",
+  "leather_brown": "Seats"
+ },
+ "SH_ProbeDrone_01": {
+  "$main": "Hull",
+  "alien_grey": "Paddles and lens"
+ },
+ "SH_Scout_01": {
+  "$main": "Hull",
+  "metal_dark": "Belly and frames",
+  "alien_dark": "Rim and cockpit",
+  "leather_brown": "Seats"
+ },
+ "SH_Triangle_01": {
+  "$main": "Hull",
+  "metal_dark": "Deck",
+  "alien_dark": "Engine fittings",
+  "leather_brown": "Seats"
+ },
+ "SH_Lander_01": {
+  "$main": "Hull",
+  "alien_grey": "Legs",
+  "alien_dark": "Belly",
+  "leather_brown": "Seats"
+  },
  "GN_Cow_faceted_01": {
   "black": "Patches, head and tail tip",
   "pink": "Muzzle and udder",

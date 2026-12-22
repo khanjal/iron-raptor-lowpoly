@@ -87,7 +87,7 @@ BUILD = {
     "cars_fresh": {"script": "fresh_site.py",
                    "ids": ["GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01", "GV_Taxi_Yellow_01", "GV_Van_Brown_01", "GV_Police_Sheriff_01", "GV_Ambulance_White_01",
                            "GV_Motorcycle_Red_01", "GV_Tractor_Green_01", "GV_Pickup_Blue_01"]},
-    "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Dart"]}, "ids": ["SH_Scout_01", "SH_Dart_01"]},
+    "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Lander", "Dart"]}, "ids": ["SH_Scout_01", "SH_Lander_01", "SH_Dart_01"]},
     "ship_parts": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["parts"]},
                        "ids": ["SH_PowerCell_01", "SH_HullPanel_01", "SH_NavCrystal_01", "SH_EngineCoil_01", "SH_ThrusterNozzle_01", "SH_FuelCanister_01", "SH_ShieldEmitter_01",
                             "SH_CommsArray_01", "SH_BlackBox_01", "SH_WarpRingSegment_01", "SH_LandingLeg_01", "SH_ConsoleModule_01", "SH_Beacon_01", "SH_SpecimenJar_01",
@@ -467,6 +467,7 @@ _a("GV_Motorcycle_01", "Motorcycle", "vehicles/road/motorcycle", "modern red new
 _a("GV_Tractor_01", "Tractor", "vehicles/farm/tractor", "rural farm green red new machine")
 _a("GV_Pickup_01", "Farm pickup", "vehicles/farm/pickup", "rural farm truck blue new")
 _a("SH_Scout_01", "Scout ship", "vehicles/ship/scout", "sci-fi alien ship flying saucer ufo violet glow new")
+_a("SH_Lander_01", "Lander", "vehicles/ship/lander", "sci-fi alien ship lander four legs walk-in new")
 _a("SH_Dart_01", "Dart ship", "vehicles/ship/dart", "sci-fi alien ship flyer fast glow new")
 # sci-fi: alien ship parts, devices and wreckage (the landed ship's interior and its terminals are under vehicles)
 _a("SH_PowerCell_01", "Power cell", "sci-fi/ship-part/power-cell", "glow cylinder energy carriable sci-fi alien ship new")

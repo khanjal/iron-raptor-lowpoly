@@ -32070,11 +32070,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 60,
+   "triangles": 228,
    "size": [
     0.849,
     0.095,
-    1.071
+    1.072
    ],
    "glb": "models/SH_CableTangle_01.glb",
    "thumb": "thumbs/SH_CableTangle_01.png",
@@ -32083,14 +32083,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Violet cables",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Metal dark",
+     "part": "Steel cables",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Junction box",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     }
    ]
   },
@@ -32111,10 +32116,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 76,
    "size": [
-    1.012,
-    0.191,
+    1.011,
+    0.196,
     0.756
    ],
    "glb": "models/SH_HullShard_A_01.glb",
@@ -32124,17 +32129,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull plate",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Rib",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32157,11 +32157,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 36,
+   "triangles": 60,
    "size": [
-    0.515,
-    0.612,
-    0.802
+    0.516,
+    0.606,
+    0.801
    ],
    "glb": "models/SH_HullShard_B_01.glb",
    "thumb": "thumbs/SH_HullShard_B_01.png",
@@ -32170,12 +32170,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull plate",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
+     "part": "Rib",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Loose fragments",
      "swatch": 84,
      "hex": "#3A3F4A"
     }
@@ -32199,11 +32204,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 136,
+   "triangles": 203,
    "size": [
-    3.025,
+    3.026,
     0.017,
-    3.025
+    3.026
    ],
    "glb": "models/SH_ScorchedGround_01.glb",
    "thumb": "thumbs/SH_ScorchedGround_01.png",
@@ -32212,12 +32217,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Scorch rays",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Black",
+     "part": "Burnt centre",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -32239,7 +32244,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 160,
+   "triangles": 252,
    "size": [
     0.4,
     1.3,
@@ -32275,7 +32280,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 184,
+   "triangles": 468,
    "size": [
     0.65,
     1.23,
@@ -32288,12 +32293,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Casing",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Specimen",
+     "swatch": 82,
+     "hex": "#7FD36B"
+    },
+    {
+     "part": "Guard bars",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32315,10 +32325,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 64,
+   "triangles": 176,
    "size": [
     0.1,
-    0.187,
+    0.19,
     0.435
    ],
    "glb": "models/SH_RepairTool_01.glb",
@@ -32328,14 +32338,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Grip and nozzle",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Top stripe",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -32355,7 +32370,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 56,
+   "triangles": 156,
    "size": [
     0.14,
     0.28,
@@ -32368,12 +32383,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Grip and prongs",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32395,7 +32410,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 244,
    "size": [
     0.25,
     0.325,
@@ -32408,12 +32423,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Lid and base",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien green",
+     "part": "Specimen",
      "swatch": 82,
      "hex": "#7FD36B"
     }
@@ -32435,11 +32450,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 148,
    "size": [
     0.13,
     0.2,
-    0.113
+    0.112
    ],
    "glb": "models/SH_Translator_01.glb",
    "thumb": "thumbs/SH_Translator_01.png",
@@ -32448,12 +32463,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Metal dark",
+     "part": "Aerial and grille",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32476,7 +32491,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 48,
+   "triangles": 196,
    "size": [
     0.34,
     0.24,
@@ -32489,19 +32504,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Casing",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Black",
+     "part": "Bands",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Handles and plate",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -32521,7 +32536,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 156,
+   "triangles": 180,
    "size": [
     0.52,
     0.9,
@@ -32534,12 +32549,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dish",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Mast",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32562,7 +32577,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 84,
+   "triangles": 188,
    "size": [
     0.6,
     0.549,
@@ -32575,12 +32590,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Casing",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Side panels",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32603,7 +32618,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 344,
+   "triangles": 692,
    "size": [
     0.6,
     0.245,
@@ -32616,12 +32631,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Mounting feet",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Coil formers",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Ring and core cap",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32643,7 +32663,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 188,
+   "triangles": 280,
    "size": [
     0.29,
     0.54,
@@ -32656,17 +32676,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Tank",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Collars",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien green",
+     "part": "Level strip",
      "swatch": 82,
      "hex": "#7FD36B"
     }
@@ -32689,10 +32709,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 96,
+   "triangles": 238,
    "size": [
-    0.851,
-    0.111,
+    0.85,
+    0.112,
     0.505
    ],
    "glb": "models/SH_HullPanel_01.glb",
@@ -32702,17 +32722,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull plate",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Porthole frame",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32734,7 +32749,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 64,
+   "triangles": 156,
    "size": [
     0.43,
     0.8,
@@ -32747,12 +32762,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Leg and foot",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Joint and brace",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32775,7 +32790,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 184,
    "size": [
     0.24,
     0.6,
@@ -32788,12 +32803,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Crystal",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Metal dark",
+     "part": "Cradle",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32815,11 +32830,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 116,
+   "triangles": 140,
    "size": [
     0.25,
     0.405,
-    0.217
+    0.216
    ],
    "glb": "models/SH_PowerCell_01.glb",
    "thumb": "thumbs/SH_PowerCell_01.png",
@@ -32828,12 +32843,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "End caps",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Cage and handle",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -32856,7 +32871,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 148,
+   "triangles": 180,
    "size": [
     0.416,
     0.66,
@@ -32869,12 +32884,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dish and legs",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
+     "part": "Hub",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -32897,7 +32912,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 176,
+   "triangles": 309,
    "size": [
     0.6,
     0.54,
@@ -32910,19 +32925,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bell",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Mounting flange",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Bell lining and bolts",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     }
    ]
   },
@@ -32943,9 +32958,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 216,
+   "triangles": 150,
    "size": [
-    0.933,
+    0.934,
     0.292,
     0.24
    ],
@@ -32956,12 +32971,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Ring section",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Clamps",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -39801,7 +39816,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 228,
+   "triangles": 216,
    "size": [
     2.01,
     1.9,
@@ -39814,29 +39829,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien dark",
+     "part": "Bed boards",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Fabric blue",
-     "swatch": 63,
-     "hex": "#56708F"
+     "part": "Top blanket and pillows",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     },
     {
-     "part": "Fabric grey",
-     "swatch": 65,
-     "hex": "#8A8D91"
-    },
-    {
-     "part": "Fabric red",
-     "swatch": 64,
-     "hex": "#9A3A38"
+     "part": "Bottom blanket",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     }
    ]
   },
@@ -39856,10 +39866,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 440,
+   "triangles": 592,
    "size": [
     1.3,
-    2.806,
+    2.8,
     0.375
    ],
    "glb": "models/GV_ShipConduit_01.glb",
@@ -39869,19 +39879,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Backboard",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
+     "part": "Outer pipes",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Middle pipe",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     }
    ]
   },
@@ -39902,11 +39912,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1754,
+   "triangles": 1140,
    "size": [
     4.438,
-    1.37,
-    0.982
+    1.365,
+    0.98
    ],
    "glb": "models/GV_ShipConsole_01.glb",
    "thumb": "thumbs/GV_ShipConsole_01.png",
@@ -39915,19 +39925,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Desk top",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
+     "part": "Wings and legs",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Cables and keys",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -39948,7 +39958,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 284,
+   "triangles": 196,
    "size": [
     1.97,
     1.8,
@@ -39961,19 +39971,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Stand and wall panel",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
+     "part": "Bed",
      "swatch": 43,
      "hex": "#A9B5A4"
-    },
-    {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
     }
    ]
   },
@@ -39993,7 +39998,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 192,
+   "triangles": 336,
    "size": [
     2.3,
     1.47,
@@ -40006,29 +40011,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Brown crate",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal dark",
+     "part": "Corner posts",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Straps",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     },
     {
-     "part": "Alien gold",
-     "swatch": 83,
-     "hex": "#C9A94A"
+     "part": "Grey crate",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     },
     {
-     "part": "Rust",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "part": "Blue crate",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     }
    ]
   },
@@ -40049,7 +40054,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 432,
    "size": [
     1.5,
     0.94,
@@ -40062,29 +40067,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pallet",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Truck blue",
+     "part": "Hoops",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Blue drum",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Paint yellow",
+     "part": "Red drum",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Yellow drum",
      "swatch": 42,
      "hex": "#E0B83A"
-    },
-    {
-     "part": "Alien gold",
-     "swatch": 83,
-     "hex": "#C9A94A"
-    },
-    {
-     "part": "Rust",
-     "swatch": 4,
-     "hex": "#9A5A3A"
     }
    ]
   },
@@ -40105,35 +40110,36 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 336,
    "size": [
     1.46,
     1.63,
-    1.43
+    1.4
    ],
    "glb": "models/GV_ShipHelm_01.glb",
    "thumb": "thumbs/GV_ShipHelm_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/GV_ShipHelm_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Frame and base",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Console and sides",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     },
     {
-     "part": "Screen",
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Display",
      "swatch": 61,
      "hex": "#1E2A33"
     }
@@ -40156,7 +40162,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 244,
+   "triangles": 396,
    "size": [
     1.48,
     1.86,
@@ -40169,17 +40175,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Table",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Table rim",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -40204,7 +40205,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 866,
+   "triangles": 432,
    "size": [
     2.04,
     1.8,
@@ -40217,24 +40218,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien dark",
+     "part": "Front panel and collars",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Green specimens",
+     "swatch": 82,
+     "hex": "#7FD36B"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Violet specimen",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     }
    ]
   },
@@ -40253,11 +40254,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 372,
+   "triangles": 216,
    "size": [
     2.16,
     2.1,
-    0.662
+    0.663
    ],
    "glb": "models/GV_ShipLockers_01.glb",
    "thumb": "thumbs/GV_ShipLockers_01.png",
@@ -40266,19 +40267,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Top and plinth",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Door panels",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     }
    ]
   },
@@ -40298,7 +40299,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 296,
+   "triangles": 328,
    "size": [
     1.6,
     1.35,
@@ -40309,26 +40310,22 @@
    "parts": {},
    "clips": [],
    "variants": [],
+   "interactions": "models/GV_ShipMess_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Table tops",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Legs",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Fabric brown",
-     "swatch": 58,
-     "hex": "#7A5A44"
+     "part": "Seats",
+     "swatch": 43,
+     "hex": "#A9B5A4"
     }
    ]
   },
@@ -40349,7 +40346,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 204,
+   "triangles": 428,
    "size": [
     1.94,
     2.1,
@@ -40362,24 +40359,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Screen surround",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Screen",
-     "swatch": 61,
-     "hex": "#1E2A33"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Stand",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Display",
+     "swatch": 61,
+     "hex": "#1E2A33"
     }
    ]
   },
@@ -40400,9 +40392,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 288,
+   "triangles": 296,
    "size": [
-    0.831,
+    0.832,
     2.23,
     0.956
    ],
@@ -40413,17 +40405,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Side cover",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
+     "part": "End caps",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
+     "part": "Side rail",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -40444,7 +40436,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 268,
+   "triangles": 896,
    "size": [
     0.776,
     1.735,
@@ -40457,19 +40449,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Base and tray",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
+     "part": "Post",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Dish",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Radar face",
+     "swatch": 61,
+     "hex": "#1E2A33"
     }
    ]
   },
@@ -40489,7 +40486,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 708,
+   "triangles": 540,
    "size": [
     1.2,
     1.6,
@@ -40502,17 +40499,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien dark",
+     "part": "Shelves",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien grey",
+     "part": "Tube caps",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -40535,11 +40532,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1596,
+   "triangles": 807,
    "size": [
     1.31,
     1.081,
-    0.706
+    0.699
    ],
    "glb": "models/GV_ShipTerminalBank_01.glb",
    "thumb": "thumbs/GV_ShipTerminalBank_01.png",
@@ -40548,24 +40545,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Housing",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Side posts and ledge",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien green",
-     "swatch": 82,
-     "hex": "#7FD36B"
+     "part": "Base and markings",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -40587,11 +40579,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1840,
+   "triangles": 494,
    "size": [
     1.31,
     1.081,
-    0.785
+    0.796
    ],
    "glb": "models/GV_ShipTerminalLaunch_01.glb",
    "thumb": "thumbs/GV_ShipTerminalLaunch_01.png",
@@ -40600,24 +40592,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Housing",
      "swatch": 5,
      "hex": "#8E2F2A"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Side posts and ledge",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Label red",
-     "swatch": 102,
-     "hex": "#C0392B"
+     "part": "Base and markings",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -40637,7 +40624,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 516,
+   "triangles": 320,
    "size": [
     1.5,
     2.0,
@@ -40650,29 +40637,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Backboard",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Hand tools",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Bench top",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     },
     {
-     "part": "Alien gold",
-     "swatch": 83,
-     "hex": "#C9A94A"
+     "part": "Drill",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Cable coil",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     }
    ]
   },
@@ -40693,33 +40680,70 @@
     "ufo"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 552,
+   "interactive": true,
+   "triangles": 4523,
    "size": [
-    6.74,
-    3.64,
-    7.17
+    7.128,
+    3.626,
+    7.13
    ],
    "glb": "models/SH_AbductionUfo_01.glb",
    "thumb": "thumbs/SH_AbductionUfo_01.png",
-   "parts": {},
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.2,
+      1.1,
+      -1.455
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.39,
+      3.1
+     ],
+     "limit": 101.245,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_AbductionUfo_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
+     "part": "Trim and claws",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Belly",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -40737,33 +40761,55 @@
     "ship"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 664,
+   "interactive": true,
+   "triangles": 1068,
    "size": [
-    6.758,
-    2.119,
+    6.76,
+    2.05,
     8.35
    ],
    "glb": "models/SH_MIBCraft_01.glb",
    "thumb": "thumbs/SH_MIBCraft_01.png",
-   "parts": {},
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.806,
+      -0.46
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_MIBCraft_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 44,
      "hex": "#15131A"
     },
     {
-     "part": "Metal dark",
+     "part": "Deck and frames",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Engine fittings",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -40782,28 +40828,70 @@
     "ship"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1260,
+   "interactive": true,
+   "triangles": 3430,
    "size": [
-    5.919,
-    4.48,
+    5.6,
+    4.47,
     18.2
    ],
    "glb": "models/SH_Cigar_01.glb",
    "thumb": "thumbs/SH_Cigar_01.png",
-   "parts": {},
+   "parts": {
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.32,
+      -1.6
+     ],
+     "limit": -23.45,
+     "rest": 0.0
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.15,
+      2.9,
+      -3.8
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Cigar_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Collars and hatch",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Decks and ramp treads",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -40827,15 +40915,30 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2614,
+   "triangles": 5239,
    "size": [
-    12.521,
-    7.159,
-    17.068
+    13.597,
+    7.12,
+    17.92
    ],
    "glb": "models/GV_CrashedShip_01.glb",
    "thumb": "thumbs/GV_CrashedShip_01.png",
    "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.305,
+      1.35,
+      0.1
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
     "ShipRamp": {
      "kind": "hinge",
      "axis": [
@@ -40848,8 +40951,8 @@
       0.44,
       5.95
      ],
-     "limit": 85.0,
-     "rest": 85.0
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "clips": [],
@@ -40857,19 +40960,29 @@
    "interactions": "models/GV_CrashedShip_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Alien dark",
+     "part": "Decks and consoles",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Metal dark",
+     "part": "Belly and struts",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -40887,33 +41000,55 @@
     "ship"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 672,
+   "interactive": true,
+   "triangles": 834,
    "size": [
-    5.811,
-    1.35,
+    5.82,
+    1.811,
     7.21
    ],
    "glb": "models/SH_Dart_01.glb",
    "thumb": "thumbs/SH_Dart_01.png",
-   "parts": {},
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.506,
+      -0.86
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Dart_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Fins and canopy frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Engine nozzles",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -40931,38 +41066,70 @@
     "transport"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 772,
+   "interactive": true,
+   "triangles": 3771,
    "size": [
-    8.484,
-    2.85,
-    8.09
+    8.46,
+    2.95,
+    7.98
    ],
    "glb": "models/SH_DropShip_01.glb",
    "thumb": "thumbs/SH_DropShip_01.png",
-   "parts": {},
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.615,
+      1.35,
+      -0.2
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.54,
+      -3.55
+     ],
+     "limit": -106.077,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_DropShip_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Frames and skids",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien dark",
+     "part": "Roof vents",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Glass",
-     "swatch": 41,
-     "hex": "#9FC8D8"
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -40986,30 +41153,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2146,
+   "triangles": 4839,
    "size": [
-    15.842,
-    13.119,
-    17.968
+    16.0,
+    13.41,
+    17.538
    ],
    "glb": "models/GV_ShipEgg_01.glb",
    "thumb": "thumbs/GV_ShipEgg_01.png",
    "parts": {
-    "ShipRamp": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.44,
-      5.95
-     ],
-     "limit": 85.0,
-     "rest": 85.0
-    },
     "ShipLeg_1": {
      "kind": "slide",
      "axis": [
@@ -41018,9 +41170,9 @@
       0
      ],
      "pivot": [
-      4.5,
+      5.2,
       0.0,
-      -4.5
+      -5.2
      ],
      "limit": -1.2,
      "rest": -1.2
@@ -41033,9 +41185,9 @@
       0
      ],
      "pivot": [
-      -4.5,
+      -5.2,
       0.0,
-      -4.5
+      -5.2
      ],
      "limit": -1.2,
      "rest": -1.2
@@ -41048,9 +41200,9 @@
       0
      ],
      "pivot": [
-      -4.5,
+      -5.2,
       0.0,
-      4.5
+      5.2
      ],
      "limit": -1.2,
      "rest": -1.2
@@ -41063,12 +41215,42 @@
       0
      ],
      "pivot": [
-      4.5,
+      5.2,
       0.0,
-      4.5
+      5.2
      ],
      "limit": -1.2,
      "rest": -1.2
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.305,
+      1.35,
+      -2.1
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.44,
+      5.95
+     ],
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "clips": [],
@@ -41076,19 +41258,24 @@
    "interactions": "models/GV_ShipEgg_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 83,
      "hex": "#C9A94A"
     },
     {
-     "part": "Alien dark",
+     "part": "Belly",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
     {
-     "part": "Alien violet",
+     "part": "Ring, cap and legs",
      "swatch": 81,
      "hex": "#6E4FA0"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -41108,38 +41295,60 @@
     "small"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 804,
+   "interactive": true,
+   "triangles": 1436,
    "size": [
-    2.325,
-    2.77,
-    2.408
+    2.407,
+    2.775,
+    2.64
    ],
    "glb": "models/SH_EscapePod_01.glb",
    "thumb": "thumbs/SH_EscapePod_01.png",
-   "parts": {},
+   "parts": {
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.49,
+      1.22
+     ],
+     "limit": 104.945,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_EscapePod_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 43,
      "hex": "#A9B5A4"
     },
     {
-     "part": "Metal dark",
+     "part": "Hatch frame",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Paint yellow",
+     "part": "Heat shield",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Stripe",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Alien dark",
-     "swatch": 84,
-     "hex": "#3A3F4A"
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -41163,30 +41372,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1664,
+   "triangles": 5284,
    "size": [
-    15.1,
-    8.479,
-    20.848
+    15.68,
+    8.99,
+    20.838
    ],
    "glb": "models/GV_ShipFreighter_01.glb",
    "thumb": "thumbs/GV_ShipFreighter_01.png",
    "parts": {
-    "ShipRamp": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.44,
-      5.95
-     ],
-     "limit": 85.0,
-     "rest": 85.0
-    },
     "ShipLeg_1": {
      "kind": "slide",
      "axis": [
@@ -41246,6 +41440,36 @@
      ],
      "limit": -1.5,
      "rest": -1.5
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.98,
+      1.4,
+      -1.95
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.44,
+      5.95
+     ],
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "clips": [],
@@ -41253,24 +41477,111 @@
    "interactions": "models/GV_ShipFreighter_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Concrete",
+     "part": "Hoops and foot pads",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
-     "part": "Truck blue",
+     "part": "Legs and pipes",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Trim stripes",
      "swatch": 40,
      "hex": "#2F5F8F"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ]
+  },
+  {
+   "id": "SH_Lander_01",
+   "name": "Lander",
+   "type": "vehicles/ship/lander",
+   "tags": [
+    "alien",
+    "four",
+    "lander",
+    "legs",
+    "new",
+    "sci-fi",
+    "ship",
+    "walk-in"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3388,
+   "size": [
+    9.7,
+    5.024,
+    9.7
+   ],
+   "glb": "models/SH_Lander_01.glb",
+   "thumb": "thumbs/SH_Lander_01.png",
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.03,
+      2.0,
+      -1.5
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.14,
+      2.9
+     ],
+     "limit": 116.006,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SH_Lander_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Legs",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Belly",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -41288,28 +41599,80 @@
     "ship"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 2728,
+   "interactive": true,
+   "triangles": 9720,
    "size": [
     81.0,
     34.0,
-    81.0
+    73.218
    ],
    "glb": "models/SH_Mothership_01.glb",
    "thumb": "thumbs/SH_Mothership_01.png",
-   "parts": {},
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      11.93,
+      3.2,
+      -8.2
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "LockerDoor_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -11.93,
+      3.2,
+      -6.2
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.94,
+      37.0
+     ],
+     "limit": 104.034,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Mothership_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
+     "part": "Pods and tower",
      "swatch": 43,
      "hex": "#A9B5A4"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -41329,11 +41692,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 620,
+   "triangles": 417,
    "size": [
     2.14,
     1.6,
-    1.853
+    1.854
    ],
    "glb": "models/SH_ProbeDrone_01.glb",
    "thumb": "thumbs/SH_ProbeDrone_01.png",
@@ -41342,12 +41705,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
+     "part": "Paddles and lens",
      "swatch": 43,
      "hex": "#A9B5A4"
     }
@@ -41369,28 +41732,55 @@
     "violet"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1924,
+   "interactive": true,
+   "triangles": 1820,
    "size": [
-    9.34,
+    9.161,
     5.0,
-    9.48
+    9.161
    ],
    "glb": "models/SH_Scout_01.glb",
    "thumb": "thumbs/SH_Scout_01.png",
-   "parts": {},
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      3.086,
+      -0.71
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Scout_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Belly and frames",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Alien grey",
-     "swatch": 43,
-     "hex": "#A9B5A4"
+     "part": "Rim and cockpit",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   },
@@ -41409,28 +41799,70 @@
     "triangle"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 564,
+   "interactive": true,
+   "triangles": 2324,
    "size": [
-    10.446,
-    1.35,
+    10.44,
+    1.881,
     10.11
    ],
    "glb": "models/SH_Triangle_01.glb",
    "thumb": "thumbs/SH_Triangle_01.png",
-   "parts": {},
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.786,
+      -0.86
+     ],
+     "limit": -48.0,
+     "rest": 0.0
+    },
+    "CargoLid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.781,
+      -1.6
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/SH_Triangle_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Hull",
      "swatch": 44,
      "hex": "#15131A"
     },
     {
-     "part": "Metal dark",
+     "part": "Deck",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Engine fittings",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
     }
    ]
   }
