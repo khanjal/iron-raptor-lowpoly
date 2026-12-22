@@ -106,14 +106,14 @@
   "Light_Fire": {
    "kind": "light",
    "colour": "flame",
-   "range": 5,
-   "intensity": 1.0,
+   "range": 4,
+   "intensity": 0.1,
    "flicker": true,
    "shape": "point",
    "position": [
-    -4.14,
+    -3.99,
     0.06,
-    0.66
+    0.72
    ],
    "when": "on",
    "option": [
@@ -127,9 +127,9 @@
    "loop": true,
    "loudness": 0.2,
    "position": [
-    -4.14,
+    -3.99,
     0.06,
-    0.66
+    0.72
    ],
    "when": "on",
    "option": [

@@ -1,13 +1,16 @@
 """GB_LookoutTower_01: the way up (steps of 0.20 at most, a walker 1.0 m wide, a clear 1.0 x 2.2 tunnel, 1.2 between the rails), guarded edges,
 timbers that meet, see-through panes, no flicker and the cab's doorway (docs/assets/briefs/campground-buildings.md)."""
+import functools
+import itertools
 import math
 import unittest
 
 from tests import building_checks as checks
+from tests import inworkers
 from tests import test_big_buildings as big
 from tests import test_nature, test_paints
 from tests import walk
-from tests.test_camp_cabin import capsule
+from tests.test_camp_cabin import capsule, looked
 from tests.test_outdoor_doors import MODELS
 
 MODEL = "GB_LookoutTower_01"
@@ -46,9 +49,23 @@ def cross(a, b):
     return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
 
-def inside(tris, box):
+def bucketed(tris, size=0.5):
+    """query(box): the triangles whose own boxes share a cube of `size` with the box, so that a look at a place costs what is there."""
+    cells = {}
+    for tri in tris:
+        spans = [range(int(min(p[k] for p in tri) // size), int(max(p[k] for p in tri) // size) + 1) for k in range(3)]
+        for key in itertools.product(*spans):
+            cells.setdefault(key, []).append(tri)
+
+    def query(box):
+        spans = [range(int(low // size), int(high // size) + 1) for low, high in box]
+        return {t for key in itertools.product(*spans) for t in cells.get(key, ())}
+    return query
+
+
+def inside(near, box):
     """The triangles that enter the box."""
-    return [t for t in tris if overlaps(t, box)]
+    return [t for t in near(box) if overlaps(t, box)]
 
 
 def flights():
@@ -81,13 +98,15 @@ def stops(heights):
             last = here
 
 
-def free_room(tris, x, y, floor, across):
+def free_room(near, x, y, floor, across):
     """(height, width) free at a stop: the lowest thing over a strip 1.0 wide across the way, and how far apart what is nearest on the two
     sides stands, between a step's height and 2.2."""
     place, along = (x, y), 1 - across
     slab = (along, place[along] - 0.05, place[along] + 0.05)
     height, sides = 9.0, [3.0, 3.0]
-    for tri in tris:
+    around = [None, None, (floor + 0.25, floor + 9.25)]
+    around[along], around[across] = slab[1:], (place[across] - 3.05, place[across] + 3.05)
+    for tri in near(around):
         if min(p[along] for p in tri) > slab[2] or max(p[along] for p in tri) < slab[1] or max(p[2] for p in tri) < floor + 0.25:
             continue
         over = bounded(tri, [slab, (across, place[across] - 0.5, place[across] + 0.5), (2, floor + 0.25, floor + 20.0)])
@@ -104,11 +123,11 @@ def free_room(tris, x, y, floor, across):
     return height, sum(sides)
 
 
-def smallest_room(tris, heights):
+def smallest_room(near, way):
     """((height, where), (width, where)) of the tightest stops on the way up."""
     tightest = [(9.0, None), (9.0, None)]
-    for x, y, floor, across, _ in stops(heights):
-        for k, value in enumerate(free_room(tris, x, y, floor, across)):
+    for x, y, floor, across, _ in way:
+        for k, value in enumerate(free_room(near, x, y, floor, across)):
             if value < tightest[k][0]:
                 tightest[k] = (round(value, 3), (round(x, 2), round(y, 2), round(floor, 2)))
     return tightest
@@ -160,77 +179,146 @@ def held(point, solids, own):
                                                   for k in range(3)) for _, corners, square in solids)
 
 
+@functools.lru_cache(maxsize=None)
+def near(is_open):
+    """The model's triangles with the door shut or open, bucketed once a process."""
+    return bucketed(big.loaded(MODEL).triangles(lambda role: is_open))
+
+
+@functools.lru_cache(maxsize=None)
+def way_up():
+    return tuple(stops(checks.columns(big.loaded(MODEL).body)))
+
+
+def steps():
+    """(the highest step, the height the way ends at)."""
+    return max(abs(stop[4]) for stop in way_up()), way_up()[-1][2]
+
+
+def room():
+    return smallest_room(near(True), way_up())
+
+
+def tunnel():
+    """[(where, what stands in it)] of the flights' and landings' clear boxes."""
+    out = []
+    for number, foot, lane, way in flights():
+        for d in stations(0.1):
+            x = (way * (d - EDGE) - 0.05, way * (d - EDGE) + 0.05)
+            top = foot + RISE * min(STEPS, int((d + 0.071) / GOING) + 1)
+            for half, high in ((0.5, 2.2), (0.6, 1.2)):
+                found = inside(near(False), (x, (lane - half, lane + half), (top + 0.02, top + high)))
+                if found:
+                    out.append((("flight", number, round(d, 2), half), found[:2]))
+    for side, z, y in ((1, 2.25, (4.2, 6.55)), (-1, 4.5, (4.2, 6.55)), (1, 6.75, (4.2, 6.55)), (-1, FLOOR, (4.2, 5.2))):
+        found = inside(near(False), (tuple(sorted((side * 1.6, side * 3.0))), y, (z + 0.02, z + 2.2)))
+        if found:
+            out.append((("landing", z), found[:2]))
+    return out
+
+
+def catwalk():
+    """[(side, door open, what stands there)] of the catwalk all round."""
+    long, band = (-3.812, 3.812), (2.312, 3.812)
+    away = (-band[1], -band[0])
+    out = []
+    for name, x, y in (("front", long, away), ("back", long, band), ("west", away, long), ("east", band, long)):
+        for is_open in (False, True):
+            found = inside(near(is_open), (x, y, (FLOOR + 0.02, FLOOR + 2.2)))
+            if found:
+                out.append((name, is_open, found[:2]))
+    return out
+
+
+def edge_runs():
+    """(from, to, floor, lowest and highest above it) of every open edge."""
+    for a, b in (((-3.86, -3.86), (3.86, -3.86)), ((3.86, -3.86), (3.86, 3.86)), ((-3.86, -3.86), (-3.86, 3.86)),
+                 ((-3.86, 3.86), (-3.06, 3.86)), ((-1.64, 3.86), (3.86, 3.86))):
+        yield a, b, FLOOR, (0.3, 1.15)
+    for side, z in ((1, 2.25), (-1, 4.5), (1, 6.75)):
+        yield (side * 3.1, 4.05), (side * 3.1, 6.68), z, (0.3, 1.15)
+        for y in (4.05, 6.68):
+            yield (side * EDGE, y), (side * 3.1, y), z, (0.3, 1.15)
+    yield (-3.1, 3.86), (-3.1, 5.36), FLOOR, (0.3, 1.15)
+    yield (-3.1, 5.36), (-EDGE, 5.36), FLOOR, (0.3, 1.15)
+    for _, foot, lane, way in flights():
+        for d in stations(0.2):
+            for y in RAILS[lane]:
+                yield (way * (d - EDGE), y), (way * (d - EDGE), y), foot + RISE * (d / GOING + 1), (0.4, 1.05)
+
+
+def unguarded():
+    """The points of the open edges, every 0.15, with no guard."""
+    out = []
+    for a, b, z, (low, high) in edge_runs():
+        count = int(math.dist(a, b) / 0.15) + 1
+        for n in range(count + 1):
+            x, y = (a[k] + (b[k] - a[k]) * n / count for k in range(2))
+            if not inside(near(False), ((x - 0.08, x + 0.08), (y - 0.08, y + 0.08), (z + low, z + high))):
+                out.append((round(x, 2), round(y, 2), round(z, 2)))
+    return out
+
+
+def walker():
+    """The spots of the cab and catwalk the wide walker does not reach."""
+    model = big.loaded(MODEL)
+    opened = model.triangles(lambda role: True)
+    # its footprint spans two treads of 0.1875, so what stops it starts 0.5 up; the steps themselves are measured above
+    with capsule():
+        walk.KNEE = 0.5
+        grid = walk.Grid(model.body).plus([]).index().plus(opened[len(model.body):])
+        found = grid.flood((-6.0, FAR, 0.0))
+        return [spot for spot in ((0.0, 0.8, FLOOR), (0.0, -3.1, FLOOR), (3.1, 0.0, FLOOR))
+                if not grid.reaches(found, spot, level=walk.ON_FLOOR)]
+
+
+def doorway():
+    """Whether the cab's doorway is clear somewhere within 8 cm of its middle, the leaf open."""
+    found = checks.bucketed(big.loaded(MODEL).triangles(lambda role: True))
+    return any(not checks._block(found, ("x", 2.24, 0.12, k / 100 - 0.6, k / 100 + 0.6, FLOOR, 2.2)) for k in range(-8, 9))
+
+
+def flicker():
+    return checks.flickering(MODEL)[:8]
+
+
+@functools.lru_cache(maxsize=None)
+def looks():
+    """The slow looks, side by side in worker processes."""
+    inworkers.WORKERS = min(8, inworkers.WORKERS)
+    works = (flicker, steps, room, tunnel, catwalk, unguarded, walker, doorway)
+    return dict(zip(works, inworkers.each(looked, works)))
+
+
 class Lookout(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.model = big.loaded(MODEL)
-        cls.shut, cls.open = cls.model.triangles(lambda role: False), cls.model.triangles(lambda role: True)
+        cls.shut = big.loaded(MODEL).triangles(lambda role: False)
         cls.solids = timbers()
 
     def test_no_step_on_the_way_up_is_higher_than_a_stride(self):
-        way = list(stops(checks.columns(self.model.body)))
-        self.assertLessEqual(max(abs(stop[4]) for stop in way), STEP_MAX)
-        self.assertAlmostEqual(way[-1][2], FLOOR, delta=0.02)
+        worst, end = looks()[steps]
+        self.assertLessEqual(worst, STEP_MAX)
+        self.assertAlmostEqual(end, FLOOR, delta=0.02)
 
     def test_the_way_up_has_headroom_and_width_everywhere(self):
         """Flights, half landings and their turns, the first step and the arrival on the catwalk."""
-        (height, low), (width, narrow) = smallest_room(self.open, checks.columns(self.model.body))
+        (height, low), (width, narrow) = looks()[room]
         self.assertGreaterEqual(height, 2.2, low)
         self.assertGreaterEqual(width, 1.2, narrow)
 
     def test_the_walker_reaches_the_cab(self):
-        # its footprint spans two treads of 0.1875, so what stops it starts 0.5 up; the steps themselves are measured above
-        with capsule():
-            walk.KNEE = 0.5
-            grid = walk.Grid(self.model.body).plus([]).index().plus(self.open[len(self.model.body):])
-            found = grid.flood((-6.0, FAR, 0.0))
-            for spot in ((0.0, 0.8, FLOOR), (0.0, -3.1, FLOOR), (3.1, 0.0, FLOOR)):
-                with self.subTest(spot):
-                    self.assertTrue(grid.reaches(found, spot, level=walk.ON_FLOOR))
+        self.assertEqual([], looks()[walker])
 
     def test_the_stair_has_a_clear_tunnel_and_width(self):
-        for number, foot, lane, way in flights():
-            for d in stations(0.1):
-                x = (way * (d - EDGE) - 0.05, way * (d - EDGE) + 0.05)
-                top = foot + RISE * min(STEPS, int((d + 0.071) / GOING) + 1)
-                with self.subTest(flight=number, d=round(d, 2)):
-                    self.assertEqual([], inside(self.shut, (x, (lane - 0.5, lane + 0.5), (top + 0.02, top + 2.2)))[:2])
-                    self.assertEqual([], inside(self.shut, (x, (lane - 0.6, lane + 0.6), (top + 0.02, top + 1.2)))[:2])
-        for side, z, y in ((1, 2.25, (4.2, 6.55)), (-1, 4.5, (4.2, 6.55)), (1, 6.75, (4.2, 6.55)), (-1, FLOOR, (4.2, 5.2))):
-            with self.subTest(landing=z):
-                box = (tuple(sorted((side * 1.6, side * 3.0))), y, (z + 0.02, z + 2.2))
-                self.assertEqual([], inside(self.shut, box)[:2])
+        self.assertEqual([], looks()[tunnel][:4])
 
     def test_the_catwalk_is_clear_all_round(self):
         """1.5 between the cab's wall and the rail, the door open or shut, and nothing lower than 2.2."""
-        long, band = (-3.812, 3.812), (2.312, 3.812)
-        away = (-band[1], -band[0])
-        for name, x, y in (("front", long, away), ("back", long, band), ("west", away, long), ("east", band, long)):
-            for state, tris in (("shut", self.shut), ("open", self.open)):
-                with self.subTest(name, door=state):
-                    self.assertEqual([], inside(tris, (x, y, (FLOOR + 0.02, FLOOR + 2.2)))[:2])
+        self.assertEqual([], looks()[catwalk])
 
     def test_every_open_edge_has_a_guard(self):
-        def run(a, b, z, low=0.3, high=1.15):
-            count = int(math.dist(a, b) / 0.15) + 1
-            for n in range(count + 1):
-                x, y = (a[k] + (b[k] - a[k]) * n / count for k in range(2))
-                with self.subTest(at=(round(x, 2), round(y, 2), z)):
-                    self.assertTrue(inside(self.shut, ((x - 0.08, x + 0.08), (y - 0.08, y + 0.08), (z + low, z + high))))
-        for a, b in (((-3.86, -3.86), (3.86, -3.86)), ((3.86, -3.86), (3.86, 3.86)), ((-3.86, -3.86), (-3.86, 3.86)),
-                     ((-3.86, 3.86), (-3.06, 3.86)), ((-1.64, 3.86), (3.86, 3.86))):
-            run(a, b, FLOOR)
-        for side, z in ((1, 2.25), (-1, 4.5), (1, 6.75)):
-            run((side * 3.1, 4.05), (side * 3.1, 6.68), z)
-            for y in (4.05, 6.68):
-                run((side * EDGE, y), (side * 3.1, y), z)
-        run((-3.1, 3.86), (-3.1, 5.36), FLOOR)
-        run((-3.1, 5.36), (-EDGE, 5.36), FLOOR)
-        for _, foot, lane, way in flights():
-            for d in stations(0.2):
-                nose = foot + RISE * (d / GOING + 1)
-                for y in RAILS[lane]:
-                    run((way * (d - EDGE), y), (way * (d - EDGE), y), nose, 0.4, 1.05)
+        self.assertEqual([], looks()[unguarded][:8])
 
     def test_every_brace_and_handrail_ends_in_a_timber(self):
         checked = 0
@@ -262,12 +350,10 @@ class Lookout(unittest.TestCase):
         self.assertEqual([], checks.blind_panes(MODEL))
 
     def test_no_two_colours_lie_in_one_plane(self):
-        self.assertEqual([], checks.flickering(MODEL)[:8])
+        self.assertEqual([], looks()[flicker])
 
     def test_the_doorway_is_clear_with_the_leaf_open(self):
-        fits = [shift for shift in (k / 100 for k in range(-8, 9))
-                if not checks.blocked_doorways(MODEL, [("x", 2.24, 0.12, shift - 0.6, shift + 0.6, FLOOR, 2.2)], self.open)]
-        self.assertTrue(fits)
+        self.assertTrue(looks()[doorway])
 
     def test_it_is_within_its_budget(self):
         self.assertLessEqual(len(self.shut), TRIANGLES)

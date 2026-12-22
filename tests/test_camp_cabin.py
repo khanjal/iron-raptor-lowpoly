@@ -1,11 +1,13 @@
 """GB_RangerCabin_01: floors, roof, panes, faces, doorways 1.20 x 2.20 clear with the leaf open, and a walker 1.0 m wide to every room over
 steps of 0.20 at most (docs/assets/briefs/campground-buildings.md)."""
 import contextlib
+import functools
 import json
 import unittest
 
 from tests import building_checks as checks
 from tests import house_checks
+from tests import inworkers
 from tests import test_big_buildings as big
 from tests import walk
 from tests.test_outdoor_doors import MODELS
@@ -34,13 +36,45 @@ def capsule():
         walk.SIZE, walk.KNEE = size, knee
 
 
-def reached(is_open):
-    """The rooms the wide walker gets to from the ground before the porch."""
+SHUT_OFF = (("DoorBunk", {"Room_Bunk"}), ("DoorBath", {"Room_Bath"}), (BACK, set()))
+
+
+def reached():
+    """{the door left shut, "" none, "*" all: the rooms the wide walker gets to from the ground before the porch}. The body's grid is made once."""
     house = big.loaded(MODEL)
+    out = {}
     with capsule():
-        grid = walk.Grid(house.body).plus([]).index().plus(house.triangles(is_open)[len(house.body):])
-        found = grid.flood((house.spec[MAIN]["pivot"][0] + 0.6, grid.y0 + 0.5, 0.0))
-        return {name for name, at in house.rooms().items() if grid.reaches(found, at, level=walk.ON_FLOOR)}
+        still = walk.Grid(house.body).plus([]).index()
+        start = (house.spec[MAIN]["pivot"][0] + 0.6, still.y0 + 0.5, 0.0)
+        for shut in ("", "*", *[door for door, _ in SHUT_OFF]):
+            grid = still.plus(house.triangles(lambda role, shut=shut: shut != "*" and role != shut)[len(house.body):])
+            found = grid.flood(start)
+            out[shut] = {name for name, at in house.rooms().items() if grid.reaches(found, at, level=walk.ON_FLOOR)}
+    return out
+
+
+def doorways():
+    """{doorway: whether it is clear somewhere within 8 cm of the frame's middle}, every leaf open; the triangles are bucketed once."""
+    near = checks.bucketed(big.loaded(MODEL).triangles(lambda role: True))
+    return {door: any(not checks._block(near, (axis, line, thick, middle + k / 100 - 0.6, middle + k / 100 + 0.6, FLOOR, 2.2))
+                      for k in range(-8, 9))
+            for door, (axis, line, middle, thick) in DOORWAYS.items()}
+
+
+def flicker():
+    return checks.flickering(MODEL)[:8]
+
+
+def looked(work):
+    return work()
+
+
+@functools.lru_cache(maxsize=None)
+def looks():
+    """The three slow looks, side by side in worker processes."""
+    inworkers.WORKERS = min(8, inworkers.WORKERS)
+    works = (reached, doorways, flicker)
+    return dict(zip(works, inworkers.each(looked, works)))
 
 
 class RangerCabin(unittest.TestCase):
@@ -55,25 +89,23 @@ class RangerCabin(unittest.TestCase):
         self.assertEqual([], checks.blind_panes(MODEL))
 
     def test_no_two_colours_lie_in_one_plane(self):
-        self.assertEqual([], checks.flickering(MODEL)[:8])
+        self.assertEqual([], looks()[flicker])
 
     def test_every_doorway_is_clear_with_its_leaf_open(self):
         """1.20 wide and 2.20 high somewhere within 8 cm of the frame's middle (an open leaf takes its thickness at the hinge)."""
-        opened = big.loaded(MODEL).triangles(lambda role: True)
-        for door, (axis, line, middle, thick) in DOORWAYS.items():
+        for door, fits in looks()[doorways].items():
             with self.subTest(door):
-                fits = [shift for shift in (k / 100 for k in range(-8, 9))
-                        if not checks.blocked_doorways(MODEL, [(axis, line, thick, middle + shift - 0.6, middle + shift + 0.6, FLOOR, 2.2)], opened)]
                 self.assertTrue(fits)
 
     def test_the_walker_reaches_every_room(self):
-        self.assertEqual(set(ROOMS), reached(lambda role: True))
+        self.assertEqual(set(ROOMS), looks()[reached][""])
 
     def test_each_door_shuts_off_what_it_should(self):
-        self.assertEqual(set(), reached(lambda role: False))
-        for door, rooms in (("DoorBunk", {"Room_Bunk"}), ("DoorBath", {"Room_Bath"}), (BACK, set())):
+        found = looks()[reached]
+        self.assertEqual(set(), found["*"])
+        for door, rooms in SHUT_OFF:
             with self.subTest(door):
-                self.assertEqual(set(ROOMS) - rooms, reached(lambda role, door=door: role != door))
+                self.assertEqual(set(ROOMS) - rooms, found[door])
 
     def test_no_step_is_higher_than_a_stride(self):
         """The ground under a line from outdoors in through each outside door, every 2 cm."""

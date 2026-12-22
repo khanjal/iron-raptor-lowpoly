@@ -65,7 +65,7 @@ BEAMS = (1.3, 2.55, 4.05, 5.3)          # the middles of the office's ceiling be
 BEAM = (0.14, 0.18)                     # across, deep
 # the two looks of the fireplace, the one shown first
 FIRE, FIRE_OUT, BURNING = "Fire", "Out", "Burning"
-FIRE_AT = (0.36, 3.36, 0.3)             # the middle of the flames, over the floor
+FIRE_AT = (0.51, 3.36, 0.36)            # the lamp and the crackle: just inside the firebox opening, before the flames; over the floor
 SIGN = (2.2, (2.62, 2.98))   # its width and the heights it covers on the porch's eave
 K_STONE, K_STONE_B, K_PLINTH, K_POST = "stone", "stone_b", "plinth", "post"
 K_LOG, K_SAWN, K_BOARD, K_TRIM = "log", "log_end", "sign", "trim"
@@ -388,7 +388,7 @@ class Cabin(hb.House):
         x, y, high = FIRE_AT
         at = (round(x - self.width / 2, 4), round(y - self.depth / 2, 4), round(self.floor_z(0) + high, 4))
         common_fields = {"position": list(at), "when": "on", "option": [FIRE, BURNING]}
-        emitters = {"Light_Fire": {"kind": "light", "colour": "flame", "range": 5, "intensity": 1.0, "flicker": True, "shape": "point",
+        emitters = {"Light_Fire": {"kind": "light", "colour": "flame", "range": 4, "intensity": 0.1, "flicker": True, "shape": "point",
                                    **common_fields},
                     "Sound_Crackle": {"kind": "sound", "event": "fire_crackle", "loop": True, "loudness": 0.2, **common_fields}}
         for name in emitters:

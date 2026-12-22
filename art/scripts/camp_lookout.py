@@ -137,10 +137,19 @@ def framed(soup, x, y, z, width, colour):
 
 
 def hatch(soup):
-    """The shut lid over the ladder, part of the deck: a frame under it, and on top a panel in a frame, 2 cm proud at most, and a flat ring."""
+    """The shut lid over the ladder, part of the deck: underneath, pale boards in a frame with two cross battens and a ring, so that it reads
+    as shut from the ground; on top a panel in a frame, 2 cm proud at most, and a flat ring."""
     x, y = (-0.4, 0.4), (-2.96, -2.33)
-    soup.box(x, y, (8.885, 8.925), C["brace"])
+    joints = [x[0] + BOARD * i for i in range(1, 4)]
+
+    def pale(_normal, centre):
+        return C["board2" if sum(j < centre[0] for j in joints) % 2 else "board"]
+    soup.box(x, y, (8.885, 8.925), pale, cuts=(joints, (), ()))
     framed(soup, x, y, (8.87, 8.928), 0.092, C["trim"])
+    for at in (y[0] + 0.17, y[1] - 0.17):
+        soup.box((x[0] + 0.03, x[1] - 0.03), (at - 0.035, at + 0.035), (8.862, 8.89), C["brace"])
+    middle = sum(y) / 2
+    framed(soup, (-0.07, 0.07), (middle - 0.06, middle + 0.06), (8.864, 8.889), 0.022, C["iron"])
     soup.box(x, y, (FLOOR - 0.01, FLOOR + 0.01), C["brace"])
     framed(soup, x, y, (FLOOR - 0.008, FLOOR + 0.018), 0.06, C["trim"])
     framed(soup, (-0.07, 0.07), (y[0] + 0.1, y[0] + 0.22), (FLOOR + 0.006, FLOOR + 0.02), 0.018, C["iron"])
