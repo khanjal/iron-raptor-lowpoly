@@ -777,9 +777,10 @@ def ambulance(body="paint_white", name="GV_Ambulance_White_01"):
     four_wheels(p, 0.9, -1.75, 1.75, 0.36, 0.28)
     span(p, BLK, -0.45, 0.45, -2.6, 2.6, 0.33, 0.47)
     for s in (-1, 1):
-        _ambulance_cab_side(p, body, s, hw, belt)
+        _cab_side(p, body, s, hw, belt)
+        _cross(p, s, hw, 1.05, 1.45)
         _ambulance_box_side(p, body, s, hw)
-    _ambulance_front(p, body, hw, belt)
+    _truck_front(p, body, hw, belt, _ambulance_face)
     _ambulance_cab(p, body, floor, hip_z)
     _ambulance_box(p, body)
     _ambulance_rear(p, body)
@@ -787,7 +788,7 @@ def ambulance(body="paint_white", name="GV_Ambulance_White_01"):
     return p
 
 
-def _ambulance_cab_side(p, body, s, hw, belt):
+def _cab_side(p, body, s, hw, belt, top=2.38):
     side = "L" if s > 0 else "R"
     side_body(p, body, s * hw, -2.78, -1.874 - DOOR_R - GAP, 0.50, belt, arch=(-1.75, 0.36, 0.45), drop=0.18)
     arc = [(-1.75 + 0.47 * math.cos(math.radians(a)), 0.36 + 0.47 * math.sin(math.radians(a))) for a in (104, 85, 65, 45, 25, 13)]
@@ -797,9 +798,8 @@ def _ambulance_cab_side(p, body, s, hw, belt):
     prism(p, body, [(-1.30, 0.34), (-0.915, 0.34), (-0.915, 0.455), (-1.28, 0.455)], s * 0.90, s * 0.975)
     span(p, BLK, s * 0.80, s * 1.0, -1.26, -0.92, 0.30, 0.345)
     _rod(p, body, (s * 0.93, -1.97, 1.29), (s * 0.89, -1.56, 2.07), 0.09)
-    span(p, body, s * 0.90, s * 0.975, -0.918, -0.86, 0.46, 2.36)
+    span(p, body, s * 0.90, s * 0.975, -0.918, -0.86, 0.46, top - 0.02)
     span(p, body, s * 0.86, s * 0.94, -1.58, -0.89, 2.01, 2.13)
-    _cross(p, s, hw, 1.05, 1.45)
 
 
 def _cross(p, s, hw, y, z):
@@ -825,7 +825,13 @@ def _ambulance_box_side(p, body, s, hw):
         span(p, AMBER, s * hw, s * (hw + 0.02), y - 0.09, y + 0.09, 2.17, 2.28)
 
 
-def _ambulance_front(p, body, hw, belt):
+def _ambulance_face(p):
+    grille(p, 0.50, -2.785, 0.72, 1.00, bars=4)
+    lamps_front(p, 0.70, -2.78, 0.92, w=0.24, h=0.16)
+
+
+def _truck_front(p, body, hw, belt, face):
+    """The short nose of a cab-over-engine chassis: wings, hood, a diesel under it; face(p) adds the grille and lamps."""
     for s in (-1, 1):
         for ya, yb in ((-2.774, -2.0),):
             slope(p, body, s * 0.735, s * (hw - 0.04), (ya, interp(belt, ya) - 0.002), (yb, interp(belt, yb) - 0.012), 0.045)
@@ -844,8 +850,7 @@ def _ambulance_front(p, body, hw, belt):
                      for (y, z), up in ((a, 1), (b, 0))]
             hexa(p, body, rings[0], rings[1])
     span(p, body, -hw + 0.061, hw - 0.061, -2.78, -2.72, 0.62, 1.105)
-    grille(p, 0.50, -2.785, 0.72, 1.00, bars=4)
-    lamps_front(p, 0.70, -2.78, 0.92, w=0.24, h=0.16)
+    face(p)
     span(p, TRIM, -hw - 0.02, hw + 0.02, -2.85, -2.68, 0.46, 0.66)
     span(p, BLK, -0.85, 0.85, -2.80, -2.66, 0.38, 0.47)
     at, size = (0.0, -2.34, 0.43), (1.30, 1.05, 1.15)
@@ -861,7 +866,8 @@ def _ambulance_front(p, body, hw, belt):
     exhaust_run(p, engines.outlet(engines.DIESEL, at, scale=size), 0.30, 2.84, 0.62)
 
 
-def _ambulance_cab(p, body, floor, hip_z):
+def _truck_cab(p, floor, hip_z):
+    """The inside of that cab: floor, dash, wheel on the left (+X), pedals, two seats and the windscreen."""
     span(p, FLOOR, -0.912, 0.912, -1.97, -0.875, floor - 0.035, floor)
     for s in (-1, 1):
         span(p, CABIN, s * 0.74, s * 0.90, -1.975, -1.33, floor - 0.002, 0.87)
@@ -875,6 +881,10 @@ def _ambulance_cab(p, body, floor, hip_z):
     for n, s in ((1, 1), (2, -1)):
         seat_mark(p, n, (s * x, y_seat, hip_z))
     pane(p, 0.90, 0.86, *AMBULANCE_SCREEN, -1)
+
+
+def _ambulance_cab(p, body, floor, hip_z):
+    _truck_cab(p, floor, hip_z)
     with tag(p, "roof"):
         hexa(p, body, [(-0.91, -1.60, 2.06), (0.91, -1.60, 2.06), (0.91, -1.555, 2.13), (-0.91, -1.555, 2.13)],
              [(-0.95, -1.22, 2.38), (0.95, -1.22, 2.38), (0.95, -1.19, 2.42), (-0.95, -1.19, 2.42)])
@@ -970,6 +980,131 @@ def _ambulance_rear(p, body):
             span(p, RED, s * 0.006, s * 0.90, 2.748, 2.758, 0.88, 1.02)
             span(p, TRIM, s * 0.06, s * 0.10, 2.748, 2.775, 1.25, 1.45)
             span(p, RED, s * 0.68, s * 0.90, 2.748, 2.765, 1.14, 1.40)
+    span(p, TRIM, -0.95, 0.95, 2.64, 2.88, 0.40, 0.52)
+    span(p, BLK, -0.97, 0.97, 2.63, 2.70, 0.51, 0.556)
+    span(p, WHITE, -0.2, 0.2, 2.876, 2.886, 0.42, 0.50)
+
+
+# ===== van ========================================================================================================================
+VAN_TOP = 2.20                     # the underside of the roof
+SLIDE_Y0, SLIDE_Y1 = -0.80, 0.55   # the side door's opening
+SLIDE_TOP = 1.98
+
+
+def van(body="fabric_brown", name="GV_Van_01"):
+    p = props_lib.Prop(name)
+    belt = [(-2.78, 1.14), (-2.0, 1.30), (-0.9, 1.30)]
+    hw, floor = 0.98, 0.55
+    four_wheels(p, 0.9, -1.75, 1.75, 0.36, 0.28)
+    span(p, BLK, -0.45, 0.45, -2.6, 2.6, 0.33, 0.47)
+    for s in (-1, 1):
+        _cab_side(p, body, s, hw, belt, top=VAN_TOP + 0.02)
+    _van_left(p, body, hw)
+    _van_right(p, body, hw)
+    _van_side_door(p, body, hw)
+    _truck_front(p, body, hw, belt, _van_face)
+    _truck_cab(p, floor, floor + SEAT_DROP)
+    _van_roof(p, body)
+    _van_cargo(p, body)
+    _van_rear(p, body)
+    FACTS[name][CEILING] = VAN_TOP
+    return p
+
+
+def _van_face(p):
+    """A chrome grille frame with three bars and a pair of round lamps each side."""
+    span(p, TRIM, -0.48, 0.48, -2.795, -2.775, 0.72, 1.04)
+    grille(p, 0.43, -2.80, 0.75, 1.01, bars=3)
+    for s in (-1, 1):
+        for x in (0.60, 0.79):
+            disc(p, TRIM, "y", (s * x, -2.787, 0.91), 0.085, 10, -1)
+            disc(p, LAMP, "y", (s * x, -2.789, 0.91), 0.062, 10, -1)
+        span(p, AMBER, s * 0.60, s * 0.82, -2.79, -2.775, 0.74, 0.80)
+
+
+def _van_left(p, body, hw):
+    """The whole driver's side: one panel over the rear wheel, with two pressed ribs and a fuel flap."""
+    low = arch_points(1.75, 0.36, 0.45, 0.45, -0.858, 2.69)
+    prism(p, body, low + [(2.69, 1.05), (-0.858, 1.05)], hw - 0.06, hw)
+    span(p, body, hw - 0.06, hw, -0.858, 2.69, 1.05, VAN_TOP + 0.02)
+    for z in (0.93, 1.78):
+        span(p, body, hw - 0.001, hw + 0.012, -0.80, 2.60, z, z + 0.05)
+    plate_x = hw + 0.004
+    span(p, DARK, hw - 0.001, plate_x, 0.90, 1.08, 1.12, 1.30)
+
+
+def _van_right(p, body, hw):
+    """The kerb side: the door opening, the panel behind it, and the three rails the sliding door rides on."""
+    low = arch_points(1.75, 0.36, 0.45, 0.45, SLIDE_Y1, 2.69)
+    prism(p, body, low + [(2.69, 1.05), (SLIDE_Y1, 1.05)], -hw + 0.06, -hw)
+    span(p, body, -hw, -hw + 0.06, SLIDE_Y1, 2.69, 1.05, VAN_TOP + 0.02)
+    span(p, body, -hw, -hw + 0.06, -0.858, SLIDE_Y0, BOX_FLOOR - 0.04, SLIDE_TOP)
+    span(p, body, -hw, -hw + 0.06, -0.858, SLIDE_Y1, SLIDE_TOP, VAN_TOP + 0.02)
+    span(p, body, -hw, -hw + 0.06, -0.858, SLIDE_Y1, 0.45, BOX_FLOOR - 0.041)
+    for z, y0, y1 in ((SLIDE_TOP + 0.02, SLIDE_Y0, 1.95), (1.20, SLIDE_Y1 + 0.02, 1.95), (0.50, SLIDE_Y0, 1.95)):
+        span(p, TRIM, -hw - 0.0054, -hw + 0.001, y0, y1, z, z + 0.035)
+
+
+def _van_side_door(p, body, hw):
+    """Outside the skin, so that it can run back along it; its back face stands on the rails."""
+    x_in, x_out = -hw - 0.006, -hw - 0.045
+    y0, y1 = SLIDE_Y0 - 0.04, SLIDE_Y1 + 0.04
+    with p.part("SideDoor", pivot=(x_in, y0, 0.50), kind="slide", axis="y", limit=1.30):
+        span(p, body, x_in, x_out, y0, y1, 0.49, SLIDE_TOP + 0.06)
+        for z in (0.93, 1.78):
+            span(p, body, x_out + 0.001, x_out - 0.012, y0 + 0.05, y1 - 0.05, z, z + 0.05)
+        span(p, BLK, x_out + 0.001, x_out - 0.02, y0 + 0.08, y0 + 0.24, 1.20, 1.25)
+        for ya, yb, za, zb in ((y0, y0 + 0.018, 0.49, SLIDE_TOP + 0.06), (y1 - 0.018, y1, 0.49, SLIDE_TOP + 0.06),
+                               (y0, y1, SLIDE_TOP + 0.042, SLIDE_TOP + 0.06), (y0, y1, 0.49, 0.508)):
+            span(p, BLK, x_out + 0.001, x_out - 0.006, ya, yb, za, zb)
+
+
+def _van_roof(p, body):
+    z = VAN_TOP
+    with tag(p, "roof"):
+        hexa(p, body, [(-0.91, -1.60, 2.06), (0.91, -1.60, 2.06), (0.91, -1.555, 2.11), (-0.91, -1.555, 2.11)],
+             [(-0.95, -1.22, z), (0.95, -1.22, z), (0.95, -1.19, z + 0.05), (-0.95, -1.19, z + 0.05)])
+        span(p, body, -0.975, 0.975, -1.22, 2.75, z, z + 0.05)
+    for s in (-1, 1):
+        prism(p, body, [(-1.58, 2.11), (-0.90, 2.11), (-0.90, z + 0.005), (-1.22, z + 0.005)], s * 0.90, s * 0.945)
+        for y in (-0.9, 0.4, 1.7):
+            span(p, TRIM, s * 0.78, s * 0.84, y, y + 0.7, z + 0.048, z + 0.072)
+
+
+def _van_cargo(p, body):
+    z = BOX_FLOOR
+    span(p, FLOOR, -0.925, 0.925, -0.875, 2.705, z - 0.04, z)
+    for x in (-0.6, -0.3, 0.0, 0.3, 0.6):
+        span(p, BLK, x - 0.02, x + 0.02, -0.82, 2.66, z - 0.002, z + 0.008)
+    for s in (-1, 1):
+        span(p, DARK, s * 0.66, s * 0.925, 1.30, 2.20, z - 0.002, 0.90)
+        span(p, "wood_light", s * 0.895, s * 0.922, 0.60, 2.65, 1.18, 1.34)
+    span(p, body, -0.92, 0.92, -0.90, -0.865, z - 0.039, 1.35)
+    for x in (-0.91, -0.46, 0.0, 0.46, 0.91):
+        _rod(p, DARK, (x, -0.882, 1.34), (x, -0.882, VAN_TOP), 0.025)
+    for h in (1.62, 1.91):
+        _rod(p, DARK, (-0.92, -0.882, h), (0.92, -0.882, h), 0.02)
+    mark(p, CARGO, CARGO_1, (-0.30, 1.92, z + 0.008), (0.70, 1.40, 1.20))
+    mark(p, CARGO, "Cargo_2", (0.33, 1.92, z + 0.008), (0.56, 1.40, 1.20))
+    mark(p, CARGO, "Cargo_3", (0.20, 0.30, z + 0.008), (1.30, 1.70, 1.20))
+
+
+def _van_rear(p, body):
+    z, top = BOX_FLOOR, VAN_TOP
+    for s in (-1, 1):
+        side = "L" if s > 0 else "R"
+        span(p, body, s * (0.935 + 0.021 + GAP), s * 0.98, 2.685, 2.734, z - 0.04, top + 0.015)
+        with p.part(f"RearDoor_{side}", pivot=(s * 0.935, 2.729, 1.45), kind=HINGE, axis="z", limit=-100.0 * s):
+            hinge(p, f"RearDoor_{side}", "z", (s * 0.935, 2.729, (z - 0.01 + top - 0.005) / 2), 0.021, top + 0.005 - z, (-0.55, 0.0, 0.55), body)
+            span(p, body, s * 0.006, s * 0.935, 2.708, 2.75, z - 0.01, 1.55)
+            for x0, x1 in ((0.006, 0.22), (0.76, 0.935)):
+                span(p, body, s * x0, s * x1, 2.708, 2.75, 1.55, 1.95)
+            span(p, body, s * 0.006, s * 0.935, 2.708, 2.75, 1.95, top - 0.005)
+            span(p, BLK, s * 0.215, s * 0.765, 2.712, 2.745, 1.542, 1.565)
+            span(p, BLK, s * 0.215, s * 0.765, 2.712, 2.745, 1.935, 1.958)
+            p.poly(GLASS, [(s * 0.22, 2.73, 1.56), (s * 0.76, 2.73, 1.56), (s * 0.76, 2.73, 1.94), (s * 0.22, 2.73, 1.94)], facing=(0, 1, 0))
+            span(p, TRIM, s * 0.06, s * 0.10, 2.748, 2.775, 1.20, 1.40)
+            span(p, RED, s * 0.68, s * 0.90, 2.748, 2.765, 1.08, 1.34)
     span(p, TRIM, -0.95, 0.95, 2.64, 2.88, 0.40, 0.52)
     span(p, BLK, -0.97, 0.97, 2.63, 2.70, 0.51, 0.556)
     span(p, WHITE, -0.2, 0.2, 2.876, 2.886, 0.42, 0.50)
@@ -1207,4 +1342,4 @@ def _tractor_rear(p, body):
     mark(p, CARGO, CARGO_1, (-0.61, 0.625, z0 + 0.02), (0.28, 0.31, 0.18))
 
 
-MODELS = {"GV_Pickup_01": pickup, "GV_Ambulance_White_01": ambulance, "GV_Motorcycle_01": motorcycle, "GV_Tractor_01": tractor}
+MODELS = {"GV_Pickup_01": pickup, "GV_Ambulance_White_01": ambulance, "GV_Van_01": van, "GV_Motorcycle_01": motorcycle, "GV_Tractor_01": tractor}
