@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site" / "models"
 BOTH, BAR = ("L", "R"), ("L", "R", "C")
 LAMPS = {"GV_Police_MIB_Sedan_01": BOTH, "GV_Police_MIB_SUV_01": BOTH, "GV_Police_FBI_SUV_01": BOTH, "GV_Police_Deputy_01": BAR,
-         "GV_Police_StatePolice_01": BAR, "GV_Police_Sheriff_01": BAR, "GV_Ambulance_White_01": BOTH, "GV_Van_Fbi_01": BAR,
+         "GV_Police_StatePolice_01": BAR, "GV_Police_Sheriff_01": BAR, "GV_Ambulance_White_01": BAR + ("Rear_L", "Rear_R", "Rear_C"), "GV_Van_Fbi_01": BAR,
          "RS_TowTruck_01": BAR, "GL_WorkLamp_01": ("C",)}
 SMOKED = ("GV_Police_MIB_Sedan_01", "GV_Police_MIB_SUV_01", "GV_Police_FBI_SUV_01")
 

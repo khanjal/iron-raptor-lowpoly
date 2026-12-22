@@ -697,7 +697,7 @@ V8_SIZE = (1.10, 1.00, 1.32)        # engines.py's V8 stretched to 75 x 65 x 70 
 FOUR_SIZE = (0.98, 1.11, 1.25)      # its inline four, mounted across, to 60 x 55 x 65 cm
 
 
-def bay_fittings(p, wall_x, y_front, y_fire, z_floor, z_hood):
+def bay_fittings(p, wall_x, y_front, y_fire, z_floor, z_hood, duct_z=None):
     """What stands round an engine: the two suspension towers, a fuse box, a washer bottle, a coolant tank, the air duct."""
     y_tower = (y_front + y_fire) / 2 + 0.05
     for s in (-1, 1):
@@ -706,7 +706,7 @@ def bay_fittings(p, wall_x, y_front, y_fire, z_floor, z_hood):
     span(p, BLK, wall_x - 0.20, wall_x + 0.001, y_fire - 0.28, y_fire - 0.08, z_hood - 0.24, z_hood - 0.13)
     span(p, "label_white", -wall_x - 0.001, -wall_x + 0.16, y_fire - 0.24, y_fire - 0.08, z_hood - 0.30, z_hood - 0.14)
     p.cyl(LAMP, (-wall_x + 0.08, y_fire - 0.16, z_hood - 0.125), 0.028, 0.03, n=6)
-    _rod(p, BLK, (-0.12, y_front + 0.62, z_hood - 0.11), (-wall_x + 0.02, y_front + 0.50, z_hood - 0.18), 0.09)
+    _rod(p, BLK, (-0.12, y_front + 0.62, duct_z or z_hood - 0.11), (-wall_x + 0.02, y_front + 0.50, z_hood - 0.18), 0.09)
 
 
 def under_frame(p, half_w, line, depth=0.012, ends=(0.09, 0.06)):
@@ -1133,6 +1133,12 @@ def _truck_cab(p, floor, hip_z):
     pane(p, *AMBULANCE_SCREEN_W, *AMBULANCE_SCREEN, -1)
 
 
+AMBULANCE_FRONT_LAMPS = (("R", -0.55, -0.11, RED, "red", 0.05), ("L", 0.11, 0.55, RED, "red", 0.05),
+                         ("C", -0.09, 0.09, TRIM, "cool", 0.03))
+AMBULANCE_REAR_LAMPS = (("Rear_R", -0.76, -0.46, RED, "red", 0.05), ("Rear_L", 0.46, 0.76, RED, "red", 0.05),
+                        ("Rear_C", -0.13, 0.13, AMBER, "amber", 0.05))
+
+
 def _ambulance_cab(p, body, floor, hip_z):
     _truck_cab(p, floor, hip_z)
     with tag(p, "roof"):
@@ -1141,11 +1147,23 @@ def _ambulance_cab(p, body, floor, hip_z):
         span(p, body, -0.975, 0.975, -1.22, 2.75, 2.38, 2.43)
     for s in (-1, 1):
         prism(p, body, [(-1.58, 2.13), (-0.90, 2.13), (-0.90, 2.385), (-1.22, 2.385)], s * 0.90, s * 0.945)
-    for s, side, colour, glow in ((-1, "R", RED, "red"), (1, "L", BODY_BLUE, "blue")):
-        with lamp.node(p, side, (s * 0.29, -1.02, 2.43)):
-            span(p, colour, s * 0.03, s * 0.55, -1.12, -0.92, 2.43, 2.52)
-        lamp.marker(p, "Roof", side, (s * 0.29, -1.02, 2.55), glow, 1.0, 0.05)
-    span(p, TRIM, -0.03, 0.03, -1.12, -0.92, 2.43, 2.50)
+    _ambulance_lamps(p)
+
+
+def _ambulance_lamps(p):
+    """US ambulance lamps: red with a clear one between them in front, two red and an amber along the roof's rear edge."""
+    for side, x0, x1, colour, glow, strength in AMBULANCE_FRONT_LAMPS:
+        _roof_lamp(p, side, (x0, x1), (-1.12, -0.92), colour, glow, strength)
+    for side, x0, x1, colour, glow, strength in AMBULANCE_REAR_LAMPS:
+        _roof_lamp(p, side, (x0, x1), (2.55, 2.72), colour, glow, strength)
+
+
+def _roof_lamp(p, side, across, along, colour, glow, strength):
+    """One lamp standing on the box's roof, with its light just above it."""
+    x, y = sum(across) / 2, sum(along) / 2
+    with lamp.node(p, side, (x, y, 2.43)):
+        span(p, colour, *across, *along, 2.43, 2.52)
+    lamp.marker(p, "Roof", side, (x, y, 2.55), glow, 1.0, strength)
 
 
 def _ambulance_box(p, body):

@@ -166,6 +166,7 @@ class Sedan:
         span(p, BLK, -0.80, 0.80, -2.38, -2.33, 0.28, 0.42)
 
     # ---- engine bay ----------------------------------------------------------------------------------------------------------
+    duct_z = None                                # where the air duct ends, when not just under the hood
     engine_kind, engine_size, engine_turn, engine_at = "inline_four", FOUR_SIZE, True, (0.0, -1.55, 0.225)
 
     def engine(self):
@@ -179,7 +180,7 @@ class Sedan:
             engines.battery(p, (-0.50, -2.0, 0.56))
             span(p, DARK, -0.644, -0.37, -2.13, -1.87, 0.53, 0.562)
             engines.hose(p, [(0.22, -2.17, 0.76), (0.28, -1.95, 0.80), (0.20, -1.70, 0.74)], 0.07)
-            bay_fittings(p, 0.645, -2.15, -1.135, 0.22, interp(belt, -1.5))
+            bay_fittings(p, 0.645, -2.15, -1.135, 0.22, interp(belt, -1.5), self.duct_z)
         exhaust_run(p, engines.outlet(kind, at, turn=turn, scale=size), 0.16, 2.34, 0.33, lift=(1.0, 0.31))
 
     # ---- cabin -------------------------------------------------------------------------------------------------------------

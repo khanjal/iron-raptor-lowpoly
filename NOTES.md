@@ -702,6 +702,14 @@ A branch whose models were measured the old way: `python tools/make_manifest.py 
 
 After the final review: the five lids that hovered a few millimeters now shut on their rims, the goggles can be looked through from behind, the forearm shield is a honeycomb field with no spokes and the fold-out multi-tool's arms lie in slots. Weak: the honeycomb is faint seen edge on; the fold-out multi-tool's slots hide the folded arms from the side; the thin trip beams and the baton's wire nearly vanish in a thumbnail; the snare is built snapped shut (its slanted hinges cannot have a rest pose), so the set, flat trap shows only when opened, and then reaches well past its shut footprint; the lamps are faint, so that the paint keeps its color. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only the snare trap, hover drone, pointer tracker, swing-arm communicator and globe projector were opened (moving parts and presets), the others as thumbnails.
 
+## The first house (2026-12-22)
+
+GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/small-buildings.md`): `art/scripts/houses.py` holds its plan, `house_building.py` / `house_roof.py` / `house_parts.py` build it on the large buildings' generator, which now takes ceiling height, wall thicknesses, inside door sizes and riser and tread from the plan (the four large buildings rebuild with the same geometry). Tests: `tests/house_checks.py`, one table row per house, run by a `tests/test_house_*.py` module each.
+
+## Five more houses (2026-12-22)
+
+GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs/assets/briefs/small-buildings.md`, which has their plans), one plan module each (`art/scripts/house_*.py`). New shared pieces: hipped and pyramid roofs, front and side gables, a dormer on a hip, porches with square or tapered posts, eave brackets, a tip-up garage door with its garage, end chimneys, a door pediment, a picture window, brick to sill height, a flat roof behind a parapet with a cornice, and a stoop with rails. The row house's side walls are blank and exactly 6.0 m apart, so copies stand side by side. With the six houses the site goes to 1,658 models. In every house, the Cape Cod rebuilt with them, the stairs' risers and stringers are pale and the treads wood. About 9,700 to 19,600 triangles. No baseboard crosses a doorway (open doorways have a frame), floors are a mid wood tone with gray tile in kitchens and baths. **Looked at:** each house headless in Blender: street, back, front, side, every story from above, stairs or living room, kitchen, a doorway, a bath and a close joint. **Not done:** batch 2 and 3 of the brief; no furniture, no ceiling lights.
+
 ## Emergency lights and agency cars (2026-12-22)
 
 Lamp groups are parts of kind `lamp` (`Light_L`, `Light_R`, `Light_C`): nothing to open, modelled unlit, each lamp with a `light`
@@ -712,5 +720,11 @@ marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game 
 - Smoked windows are palette slot `clear_smoke` on their own material, `GlobalPaletteSmoke`.
 - A marker may be a spot with `aim` (model space) and `angle` (half angle, radians): the hidden lamps use it so that nothing
   behind a lamp is lit. The game has to honour it.
+- US ambulances run red, not red and blue: the ambulance has red lamps with a clear one in front and red, amber, red at the back.
 - The tow truck's amber bar is split the same way. The site lights a lamp's lens in the color of its marker.
-- The site goes to 1,658 models.
+- The site goes to 1,664 models.
+- Known from `audit.py` with `AUDIT_CLIP`, in the car bodies these share with `main` (not changed here): the sheriff's car reports the
+  same 444 findings there and here, the ambulance's body the same 405. They are parts seated in each other by construction, and five
+  coplanar pairs: the quarter panels against the rear pillar (same color), the rear bumper irons against the tail panel's underside
+  (seen only from under the car) and the driveshaft in the differential (same color). The new cars built on those bodies add seating
+  of the same kind.
