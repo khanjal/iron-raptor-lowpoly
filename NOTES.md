@@ -700,4 +700,10 @@ The tall hedge waits for the new bush design.
 A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.
 
 The bushes and hedges are rebuilt from single leaves (`leaf_lib.py`, `farm_bushes.py`): three bushes and two hedges with distant versions,
-ten models; the site goes to 1,641. In an engine, `GlobalPaletteLeaf` must be drawn from both sides (FBX cannot say so).
+ten models; the site goes to 1,688. In an engine, `GlobalPaletteLeaf` must be drawn from both sides (FBX cannot say so).
+
+## Sci-fi gadgets
+
+**Hand gadgets** (`docs/assets/briefs/gadgets.md`): 47 models, `SG_` ids, type `sci-fi/gadget/<kind>`, built by `art/scripts/gadget_*.py` on `scifi_kit.py`; the site goes to 1,652 models. Scanners, trackers, communicators, translators, repair drones and their dock, projectors, wrist gear, tools and kits, power cells, implants, stunners, beam weapons, launchers, a shield, grenades, traps and a lure, all of our own design, with moving parts, lights, sounds and color sections. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut lids (`tests/shut_lids.py`), grips, lights and sounds; a further family adds its rows to it. Where a model was changed on purpose (multi-tool bits fanned out, the injector's longer grip, the wrist computer drawn open) the brief's size was brought in line with it.
+
+After the final review: the five lids that hovered a few millimeters now shut on their rims, the goggles can be looked through from behind, the forearm shield is a honeycomb field with no spokes and the fold-out multi-tool's arms lie in slots. Weak: the honeycomb is faint seen edge on; the fold-out multi-tool's slots hide the folded arms from the side; the thin trip beams and the baton's wire nearly vanish in a thumbnail; the snare is built snapped shut (its slanted hinges cannot have a rest pose), so the set, flat trap shows only when opened, and then reaches well past its shut footprint; the lamps are faint, so that the paint keeps its color. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only the snare trap, hover drone, pointer tracker, swing-arm communicator and globe projector were opened (moving parts and presets), the others as thumbnails.
