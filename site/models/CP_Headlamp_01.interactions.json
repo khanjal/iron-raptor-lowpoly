@@ -18,6 +18,22 @@
    "flicker": false,
    "when": "on",
    "shape": "spot"
+  },
+  "Switch_Switch": {
+   "kind": "switch",
+   "position": [
+    0.0,
+    -0.1125,
+    0.052
+   ],
+   "controls": [
+    "Lamp"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
   }
  }
 }

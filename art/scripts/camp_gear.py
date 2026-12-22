@@ -38,6 +38,11 @@ def glow(p, at, reach, shape="point"):
     p.emit("light", "Lamp", pos=at, colour="warm", range=reach, intensity=1.0, flicker=False, when="on", shape=shape)
 
 
+def lamp_switch(p, at):
+    """The button that turns the lamp on and off."""
+    p.emit("switch", "Switch", pos=at, controls=["Lamp"], action="toggle", by=["human", "alien"])
+
+
 def _face_up(z):
     return inlay.plane((0, 0, z), (1, 0, 0), (0, 1, 0))
 
@@ -100,6 +105,7 @@ def lantern_electric():
     cook.ears(p, IRON, 0.052, top + 0.016)
     cook.bail(p, 0.055, top + 0.016, 0.075, steps=10)
     glow(p, (0, 0, 0.11), 5)
+    lamp_switch(p, (0.0, -0.067, 0.026))
     return p
 
 
@@ -115,6 +121,7 @@ def lantern_folded():
     path += [(0.062, 0.0, z), (0.06, 0.0, top + 0.016)]
     cook.tube(p, IRON, path, 0.0045, n=5)
     glow(p, (0, 0, 0.06), 3)
+    lamp_switch(p, (0.0, -0.067, 0.026))
     return p
 
 
@@ -144,6 +151,7 @@ def headlamp():
                [(WHITE, [(-0.008, 0.002), (-0.002, 0.008), (0.001, 0.005), (-0.005, -0.001)])])
     block(p, ORANGE, (-0.012, -0.12, 0.043), (0.012, -0.105, 0.052), cut=0.003)
     glow(p, (0, -0.15, 0.023), 8, shape="spot")
+    lamp_switch(p, (0.0, -0.1125, 0.052))
     return p
 
 

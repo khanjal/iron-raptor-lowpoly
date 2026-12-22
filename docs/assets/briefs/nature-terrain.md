@@ -43,8 +43,8 @@ Continues `nature.md` (same style, colour rules, checks and `NT_` ids). Generato
 | `NT_RockPool_02` | small pool in one slab, 0.9 x 0.7 x 0.2 | a basin in the stone, limpets and an anemone | 450 | 352: 0.899 x 0.699 x 0.2 |
 | `NT_Shore_Straight_01` | shoreline, modular, 3.0 x 3.0 x 0.3 | sand to wet sand to shallow water with a foam line; ends butt | 200 | 180: 3 x 3 x 0.3 |
 | `NT_Shore_Corner_01` | its outer corner | same cross-section turned 90 degrees | 200 | 176: 3 x 3 x 0.3 |
-| `NT_BeaverDam_01` | dam piece, 3.0 x 1.4 x 0.9 | criss-cross peeled sticks with pointed gnawed ends, mud packed low; ends butt | 1200 | 1112: 3 x 1.385 x 0.897 |
-| `NT_BeaverDam_02` | broken end of the dam, 1.8 x 1.4 (added) | weathered grey sticks, one end butts, the other falls away | 900 | 608: 1.8 x 1.409 x 0.727 |
+| `NT_BeaverDam_01` | dam piece, 3.0 x 1.4 x 0.9 | criss-cross peeled sticks with pointed gnawed ends, mud packed low; ends butt, the mud the same from both sides there | 1200 | 1112: 3 x 1.385 x 0.897 |
+| `NT_BeaverDam_02` | broken end of the dam, 1.8 x 1.4 (added) | weathered grey sticks, one end butts either end of the dam (turned round), the other falls away | 900 | 608: 1.8 x 1.409 x 0.727 |
 
 30 models of 14 kinds. Grass, thistles, clover and moss are in `nature-ground.md`, which is built first. The mud patch, the lichen and the beaver dam got a second shape when their groups were judged.
 
