@@ -1,0 +1,57 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SH_Triangle_01",
+ "space": "blender",
+ "parts": {
+  "Canopy": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.86,
+    1.786
+   ],
+   "limit": -48.0,
+   "rest": 0.0
+  },
+  "CargoLid": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    1.6,
+    1.781
+   ],
+   "limit": -80.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Seat_1": {
+   "position": [
+    0.0,
+    0.34,
+    1.38
+   ],
+   "size": [
+    0.52,
+    0.42,
+    0.0
+   ],
+   "part": null
+  },
+  "Cargo_1": {
+   "position": [
+    0.0,
+    1.25,
+    1.0
+   ],
+   "size": [
+    0.9,
+    0.7,
+    0.7
+   ],
+   "part": null
+  }
+ }
+}

@@ -18223,6 +18223,17 @@
   },
   "GV_CrashedShip_01": {
    "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.305,
+      -0.1,
+      1.35
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
     "ShipRamp": {
      "kind": "hinge",
      "axis": "x",
@@ -18231,8 +18242,8 @@
       -5.95,
       0.44
      ],
-     "limit": 85.0,
-     "rest": 85.0
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "slots": {
@@ -18285,6 +18296,71 @@
       0.8,
       0.8,
       0.0
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      2.1,
+      -3.16,
+      0.98
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -2.1,
+      -3.16,
+      0.98
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      -4.58,
+      0.4,
+      0.54
+     ],
+     "size": [
+      0.51,
+      0.92,
+      0.78
+     ],
+     "part": null
+    },
+    "Cargo_2": {
+     "position": [
+      -4.58,
+      0.4,
+      1.35
+     ],
+     "size": [
+      0.51,
+      0.92,
+      0.78
+     ],
+     "part": null
+    },
+    "Cargo_3": {
+     "position": [
+      -1.3,
+      1.6,
+      0.5
+     ],
+     "size": [
+      1.0,
+      1.0,
+      1.9
      ],
      "part": null
     }
@@ -27284,23 +27360,12 @@
   },
   "GV_ShipEgg_01": {
    "parts": {
-    "ShipRamp": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -5.95,
-      0.44
-     ],
-     "limit": 85.0,
-     "rest": 85.0
-    },
     "ShipLeg_1": {
      "kind": "slide",
      "axis": "z",
      "pivot": [
-      4.5,
-      4.5,
+      5.2,
+      5.2,
       0.0
      ],
      "limit": -1.2,
@@ -27310,8 +27375,8 @@
      "kind": "slide",
      "axis": "z",
      "pivot": [
-      -4.5,
-      4.5,
+      -5.2,
+      5.2,
       0.0
      ],
      "limit": -1.2,
@@ -27321,8 +27386,8 @@
      "kind": "slide",
      "axis": "z",
      "pivot": [
-      -4.5,
-      -4.5,
+      -5.2,
+      -5.2,
       0.0
      ],
      "limit": -1.2,
@@ -27332,19 +27397,41 @@
      "kind": "slide",
      "axis": "z",
      "pivot": [
-      4.5,
-      -4.5,
+      5.2,
+      -5.2,
       0.0
      ],
      "limit": -1.2,
      "rest": -1.2
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      3.305,
+      2.1,
+      1.35
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -5.95,
+      0.44
+     ],
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "slots": {
     "ShipFoot_1": {
      "position": [
-      4.5,
-      4.5,
+      5.2,
+      5.2,
       0.0
      ],
      "size": [
@@ -27356,8 +27443,8 @@
     },
     "ShipFoot_2": {
      "position": [
-      -4.5,
-      4.5,
+      -5.2,
+      5.2,
       0.0
      ],
      "size": [
@@ -27369,8 +27456,8 @@
     },
     "ShipFoot_3": {
      "position": [
-      -4.5,
-      -4.5,
+      -5.2,
+      -5.2,
       0.0
      ],
      "size": [
@@ -27382,14 +27469,144 @@
     },
     "ShipFoot_4": {
      "position": [
-      4.5,
-      -4.5,
+      5.2,
+      -5.2,
       0.0
      ],
      "size": [
       1.0,
       1.0,
       0.0
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      2.2,
+      -3.16,
+      0.98
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -2.2,
+      -3.16,
+      0.98
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_3": {
+     "position": [
+      2.7326,
+      -1.7409,
+      0.98
+     ],
+     "size": [
+      0.8976,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_4": {
+     "position": [
+      -2.7326,
+      -1.7409,
+      0.98
+     ],
+     "size": [
+      0.8976,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_5": {
+     "position": [
+      3.1222,
+      -0.8659,
+      0.98
+     ],
+     "size": [
+      0.8976,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_6": {
+     "position": [
+      -3.1222,
+      -0.8659,
+      0.98
+     ],
+     "size": [
+      0.8976,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_7": {
+     "position": [
+      3.2389,
+      0.0848,
+      0.98
+     ],
+     "size": [
+      0.8976,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_8": {
+     "position": [
+      -3.2389,
+      0.0848,
+      0.98
+     ],
+     "size": [
+      0.8976,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      3.58,
+      1.6,
+      0.54
+     ],
+     "size": [
+      0.51,
+      0.92,
+      0.78
+     ],
+     "part": null
+    },
+    "Cargo_2": {
+     "position": [
+      3.58,
+      1.6,
+      1.35
+     ],
+     "size": [
+      0.51,
+      0.92,
+      0.78
      ],
      "part": null
     }
@@ -27397,17 +27614,6 @@
   },
   "GV_ShipFreighter_01": {
    "parts": {
-    "ShipRamp": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -5.95,
-      0.44
-     ],
-     "limit": 85.0,
-     "rest": 85.0
-    },
     "ShipLeg_1": {
      "kind": "slide",
      "axis": "z",
@@ -27451,6 +27657,28 @@
      ],
      "limit": -1.5,
      "rest": -1.5
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.98,
+      1.95,
+      1.4
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -5.95,
+      0.44
+     ],
+     "limit": 97.02,
+     "rest": 97.02
     }
    },
    "slots": {
@@ -27502,6 +27730,159 @@
      "size": [
       1.1,
       1.1,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      -3.0,
+      -2.86,
+      7.03
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      3.41,
+      -2.55,
+      0.98
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_3": {
+     "position": [
+      1.29,
+      -2.55,
+      0.98
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_4": {
+     "position": [
+      -4.9,
+      -0.45,
+      0.985
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_5": {
+     "position": [
+      -4.9,
+      0.45,
+      0.985
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      3.28,
+      1.45,
+      0.54
+     ],
+     "size": [
+      0.56,
+      0.92,
+      0.83
+     ],
+     "part": null
+    },
+    "Cargo_2": {
+     "position": [
+      3.28,
+      1.45,
+      1.4
+     ],
+     "size": [
+      0.56,
+      0.92,
+      0.83
+     ],
+     "part": null
+    },
+    "Cargo_3": {
+     "position": [
+      0.0,
+      -0.4,
+      0.5
+     ],
+     "size": [
+      2.6,
+      2.4,
+      2.2
+     ],
+     "part": null
+    }
+   }
+  },
+  "GV_ShipHelm_01": {
+   "parts": {},
+   "slots": {
+    "Seat_1": {
+     "position": [
+      -0.0,
+      -0.77,
+      0.48
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    }
+   }
+  },
+  "GV_ShipMess_01": {
+   "parts": {},
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.4,
+      -0.59,
+      0.48
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -0.4,
+      -0.59,
+      0.48
+     ],
+     "size": [
+      0.52,
+      0.42,
       0.0
      ],
      "part": null
@@ -31051,6 +31432,942 @@
     }
    },
    "slots": {}
+  },
+  "SH_AbductionUfo_01": {
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.2,
+      1.455,
+      1.1
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -3.1,
+      0.39
+     ],
+     "limit": 101.245,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      1.05,
+      -0.66,
+      0.93
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -1.05,
+      -0.66,
+      0.93
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      -0.8,
+      1.68,
+      0.49
+     ],
+     "size": [
+      0.72,
+      0.41,
+      0.58
+     ],
+     "part": null
+    },
+    "Cargo_2": {
+     "position": [
+      -0.8,
+      1.68,
+      1.1
+     ],
+     "size": [
+      0.72,
+      0.41,
+      0.58
+     ],
+     "part": null
+    },
+    "Cargo_3": {
+     "position": [
+      0.0,
+      -1.3,
+      0.45
+     ],
+     "size": [
+      1.0,
+      0.8,
+      1.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_Cigar_01": {
+   "parts": {
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      1.6,
+      1.32
+     ],
+     "limit": -23.45,
+     "rest": 0.0
+    },
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.15,
+      3.8,
+      2.9
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.85,
+      -3.06,
+      2.58
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -0.85,
+      -3.06,
+      2.58
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_3": {
+     "position": [
+      1.44,
+      -0.8,
+      2.585
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_4": {
+     "position": [
+      -1.44,
+      -0.8,
+      2.585
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_5": {
+     "position": [
+      1.44,
+      0.3,
+      2.585
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_6": {
+     "position": [
+      -1.44,
+      0.3,
+      2.585
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      1.4,
+      3.3,
+      2.14
+     ],
+     "size": [
+      0.46,
+      0.92,
+      0.73
+     ],
+     "part": null
+    },
+    "Cargo_2": {
+     "position": [
+      1.4,
+      3.3,
+      2.9
+     ],
+     "size": [
+      0.46,
+      0.92,
+      0.73
+     ],
+     "part": null
+    },
+    "Cargo_3": {
+     "position": [
+      0.0,
+      -1.3,
+      2.1
+     ],
+     "size": [
+      1.4,
+      1.2,
+      2.0
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_Dart_01": {
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.86,
+      1.506
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.0,
+      0.34,
+      1.1
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_DropShip_01": {
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.615,
+      0.2,
+      1.35
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      3.55,
+      0.54
+     ],
+     "limit": -106.077,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.46,
+      -2.26,
+      1.08
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -0.46,
+      -2.26,
+      1.08
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_3": {
+     "position": [
+      0.82,
+      0.75,
+      1.085
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_4": {
+     "position": [
+      -0.82,
+      0.75,
+      1.085
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_5": {
+     "position": [
+      0.82,
+      1.65,
+      1.085
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_6": {
+     "position": [
+      -0.82,
+      1.65,
+      1.085
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_7": {
+     "position": [
+      0.82,
+      2.55,
+      1.085
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_8": {
+     "position": [
+      -0.82,
+      2.55,
+      1.085
+     ],
+     "size": [
+      0.56,
+      0.4,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      0.84,
+      -0.1,
+      0.64
+     ],
+     "size": [
+      0.41,
+      0.52,
+      0.68
+     ],
+     "part": null
+    },
+    "Cargo_2": {
+     "position": [
+      0.84,
+      -0.1,
+      1.35
+     ],
+     "size": [
+      0.41,
+      0.52,
+      0.68
+     ],
+     "part": null
+    },
+    "Cargo_3": {
+     "position": [
+      0.0,
+      1.0,
+      0.6
+     ],
+     "size": [
+      0.36,
+      1.2,
+      1.9
+     ],
+     "part": null
+    },
+    "Cargo_4": {
+     "position": [
+      0.0,
+      3.16,
+      0.6
+     ],
+     "size": [
+      1.4,
+      0.34,
+      1.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_EscapePod_01": {
+   "parts": {
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.22,
+      0.49
+     ],
+     "limit": 104.945,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.0,
+      0.26,
+      1.03
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_Lander_01": {
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.03,
+      1.5,
+      2.0
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -2.9,
+      1.14
+     ],
+     "limit": 116.006,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      1.0,
+      -0.56,
+      1.68
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -1.0,
+      -0.56,
+      1.68
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      1.28,
+      1.15,
+      1.24
+     ],
+     "size": [
+      0.46,
+      0.62,
+      0.73
+     ],
+     "part": null
+    },
+    "Cargo_2": {
+     "position": [
+      1.28,
+      1.15,
+      2.0
+     ],
+     "size": [
+      0.46,
+      0.62,
+      0.73
+     ],
+     "part": null
+    },
+    "Cargo_3": {
+     "position": [
+      0.0,
+      0.9,
+      1.2
+     ],
+     "size": [
+      1.0,
+      0.9,
+      1.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_MIBCraft_01": {
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.46,
+      2.806
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.0,
+      -0.06,
+      2.4
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_Mothership_01": {
+   "parts": {
+    "LockerDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      11.93,
+      8.2,
+      3.2
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "LockerDoor_2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -11.93,
+      6.2,
+      3.2
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -37.0,
+      1.94
+     ],
+     "limit": 104.034,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      6.2,
+      -11.46,
+      2.48
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      -6.2,
+      -11.46,
+      2.48
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_3": {
+     "position": [
+      5.5802,
+      -2.3114,
+      2.48
+     ],
+     "size": [
+      1.485,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_4": {
+     "position": [
+      -5.5802,
+      -2.3114,
+      2.48
+     ],
+     "size": [
+      1.485,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_5": {
+     "position": [
+      5.9883,
+      -0.7884,
+      2.48
+     ],
+     "size": [
+      1.485,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_6": {
+     "position": [
+      -5.9883,
+      -0.7884,
+      2.48
+     ],
+     "size": [
+      1.485,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_7": {
+     "position": [
+      5.9883,
+      0.7884,
+      2.48
+     ],
+     "size": [
+      1.485,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_8": {
+     "position": [
+      -5.9883,
+      0.7884,
+      2.48
+     ],
+     "size": [
+      1.485,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_9": {
+     "position": [
+      5.5802,
+      2.3114,
+      2.48
+     ],
+     "size": [
+      1.485,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Seat_10": {
+     "position": [
+      -5.5802,
+      2.3114,
+      2.48
+     ],
+     "size": [
+      1.485,
+      0.48,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      12.38,
+      7.2,
+      2.04
+     ],
+     "size": [
+      0.86,
+      1.92,
+      1.13
+     ],
+     "part": null
+    },
+    "Cargo_2": {
+     "position": [
+      12.38,
+      7.2,
+      3.2
+     ],
+     "size": [
+      0.86,
+      1.92,
+      1.13
+     ],
+     "part": null
+    },
+    "Cargo_3": {
+     "position": [
+      4.0,
+      5.6,
+      2.0
+     ],
+     "size": [
+      2.2,
+      2.4,
+      5.0
+     ],
+     "part": null
+    },
+    "Cargo_4": {
+     "position": [
+      -12.38,
+      7.2,
+      2.04
+     ],
+     "size": [
+      0.86,
+      1.92,
+      1.13
+     ],
+     "part": null
+    },
+    "Cargo_5": {
+     "position": [
+      -12.38,
+      7.2,
+      3.2
+     ],
+     "size": [
+      0.86,
+      1.92,
+      1.13
+     ],
+     "part": null
+    },
+    "Cargo_6": {
+     "position": [
+      -4.0,
+      5.6,
+      2.0
+     ],
+     "size": [
+      2.2,
+      2.4,
+      5.0
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_Scout_01": {
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.71,
+      3.086
+     ],
+     "limit": -65.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.0,
+      0.19,
+      2.68
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    }
+   }
+  },
+  "SH_Triangle_01": {
+   "parts": {
+    "Canopy": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.86,
+      1.786
+     ],
+     "limit": -48.0,
+     "rest": 0.0
+    },
+    "CargoLid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      1.6,
+      1.781
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Seat_1": {
+     "position": [
+      0.0,
+      0.34,
+      1.38
+     ],
+     "size": [
+      0.52,
+      0.42,
+      0.0
+     ],
+     "part": null
+    },
+    "Cargo_1": {
+     "position": [
+      0.0,
+      1.25,
+      1.0
+     ],
+     "size": [
+      0.9,
+      0.7,
+      0.7
+     ],
+     "part": null
+    }
+   }
   }
  }
 }
