@@ -743,11 +743,13 @@ def shore_corner():
 # the mud's cross-section, downstream to upstream: (y, z)
 BANK = ((-0.42, 0.0), (-0.3, 0.13), (-0.12, 0.27), (0.06, 0.4), (0.24, 0.45), (0.48, 0.3), (0.7, 0.0))
 DAM_HEIGHT = 0.9
+# the cross-section where two pieces of dam join: the same from both sides, so that an end piece turned round fits the other end
+JOINT = ((-0.56, 0.0), (-0.38, 0.18), (-0.18, 0.36), (0.0, 0.45), (0.18, 0.36), (0.38, 0.18), (0.56, 0.0))
 
 
 def _bank_point(rng, row, x, tall, wide, end):
-    """One point of the bank's cross-section (row `row` of BANK) at x; inside the ends it is shaken."""
-    y, z = BANK[row]
+    """One point of the bank's cross-section (row `row`) at x: inside the ends it is shaken, at a full-height end it is JOINT's."""
+    y, z = JOINT[row] if end and tall >= 1.0 else BANK[row]
     shake, slip = 1.0, 0.0
     if not end:
         shake = rng.uniform(0.7, 1.2)

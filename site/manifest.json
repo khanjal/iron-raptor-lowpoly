@@ -55002,8 +55002,13 @@
      "hex": "#C49A5E",
      "swap": {
       "53": "#C49A5E",
-      "92": "#9A5530"
-     }
+      "92": "#9A5530",
+      "21": "#6F7F4A",
+      "45": "#5E7F5A"
+     },
+     "also": [
+      45
+     ]
     },
     {
      "name": "Dark basalt",
@@ -55077,8 +55082,13 @@
      "hex": "#C49A5E",
      "swap": {
       "53": "#C49A5E",
-      "92": "#9A5530"
-     }
+      "92": "#9A5530",
+      "21": "#6F7F4A",
+      "45": "#5E7F5A"
+     },
+     "also": [
+      45
+     ]
     },
     {
      "name": "Dark basalt",
@@ -55152,7 +55162,8 @@
      "swap": {
       "53": "#C49A5E",
       "46": "#B79A6A",
-      "31": "#D6C6A5"
+      "31": "#D6C6A5",
+      "19": "#D9CDB5"
      }
     },
     {
@@ -55161,7 +55172,8 @@
      "swap": {
       "53": "#5B5F66",
       "46": "#5C6066",
-      "31": "#8A8D91"
+      "31": "#8A8D91",
+      "19": "#5A5F66"
      }
     }
    ]
@@ -57725,9 +57737,12 @@
     },
     {
      "name": "Frost",
-     "hex": "#8A8A85",
+     "hex": "#9EA3A6",
      "swap": {
-      "8": "#A8BDA0"
+      "8": "#A8BDA0",
+      "53": "#9EA3A6",
+      "46": "#9A9A94",
+      "31": "#F0EFE8"
      }
     }
    ]
@@ -57826,9 +57841,12 @@
     },
     {
      "name": "Frost",
-     "hex": "#8A8A85",
+     "hex": "#9EA3A6",
      "swap": {
-      "8": "#A8BDA0"
+      "8": "#A8BDA0",
+      "53": "#9EA3A6",
+      "46": "#9A9A94",
+      "31": "#F0EFE8"
      }
     }
    ]
@@ -57926,9 +57944,12 @@
     },
     {
      "name": "Frost",
-     "hex": "#8A8A85",
+     "hex": "#9EA3A6",
      "swap": {
-      "8": "#A8BDA0"
+      "8": "#A8BDA0",
+      "53": "#9EA3A6",
+      "46": "#9A9A94",
+      "31": "#F0EFE8"
      }
     }
    ]
@@ -57938,13 +57959,14 @@
    "name": "Impact crater",
    "type": "nature/terrain/crater",
    "tags": [
+    "brown-earth",
     "crater",
-    "dark-basalt",
     "dirt",
-    "grey-rock",
+    "grey-dust",
     "meteor",
     "nature",
-    "sandstone",
+    "red-clay",
+    "sand",
     "terrain"
    ],
    "rigged": false,
@@ -57984,24 +58006,38 @@
    ],
    "paints": [
     {
-     "name": "Grey rock",
+     "name": "Brown earth",
      "hex": "#7A5C3E",
      "swap": {}
     },
     {
-     "name": "Sandstone",
-     "hex": "#7A5C3E",
+     "name": "Red clay",
+     "hex": "#9A5A3A",
      "swap": {
-      "53": "#C49A5E",
-      "31": "#D6C6A5"
+      "9": "#9A5A3A",
+      "36": "#6B3A28",
+      "53": "#9A5530",
+      "31": "#B79A6A"
      }
     },
     {
-     "name": "Dark basalt",
-     "hex": "#7A5C3E",
+     "name": "Grey dust",
+     "hex": "#8A8D91",
      "swap": {
-      "53": "#5B5F66",
-      "31": "#8A8D91"
+      "9": "#8A8D91",
+      "36": "#5A5F66",
+      "53": "#B8BBBE",
+      "31": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "9": "#C49A5E",
+      "36": "#B79A6A",
+      "53": "#9A5530",
+      "31": "#D6C6A5"
      }
     }
    ]
@@ -58011,10 +58047,14 @@
    "name": "Blast crater",
    "type": "nature/terrain/crater",
    "tags": [
+    "brown-earth",
     "crater",
     "dirt",
     "explosion",
+    "grey-dust",
     "nature",
+    "red-clay",
+    "sand",
     "scorched",
     "terrain"
    ],
@@ -58046,6 +58086,40 @@
      "part": "Scorched middle",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown earth",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Red clay",
+     "hex": "#6B3A28",
+     "swap": {
+      "9": "#9A5A3A",
+      "36": "#6B3A28",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Grey dust",
+     "hex": "#5A5F66",
+     "swap": {
+      "9": "#8A8D91",
+      "36": "#5A5F66",
+      "7": "#2E2E32"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#B79A6A",
+     "swap": {
+      "9": "#C49A5E",
+      "36": "#B79A6A",
+      "7": "#4A3322"
+     }
     }
    ]
   },
@@ -58307,7 +58381,9 @@
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "50": "#A9B5A4"
+      "50": "#A9B5A4",
+      "53": "#9EA3A6",
+      "31": "#F0EFE8"
      }
     }
    ]

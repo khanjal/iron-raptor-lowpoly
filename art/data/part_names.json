@@ -2301,11 +2301,6 @@
   "concrete": "Headwalls",
   "office_grey": "Coping"
  },
- "NT_Crater_02": {
-  "$main": "Dark earth",
-  "dirt": "Earth",
-  "black": "Scorched middle"
- },
  "CP_GasCanister_01": {
   "$main": "Label stripe",
   "metal_dark": "Valve and foot",
