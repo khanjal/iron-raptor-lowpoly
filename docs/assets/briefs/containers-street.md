@@ -121,7 +121,7 @@ The owner asked for more of both issues (2026-12-21). The same rules hold. Built
 | `GR_CrowdBarrier_01` | 2.3 x 0.6 x 1.1 | bent-tube frame, thin uprights, flat feet, hooks at the ends | - |
 | `GR_Bollard_Classic_01` | 0.28 dia x 1.0 | turned iron bollard with a ball top and a ring for a chain | - |
 | `GR_Bollards_Chain_01` | 2.2 long | two posts with a sagging chain of real links | - |
-| `GR_Fence_Picket_01`, `_Picket_Gate_01` | 2.4 x 1.0; 1.0 | pointed pickets on two rails, posts with caps; braced gate | `Gate` hinge |
+| `GR_Fence_Picket_01`, `_Picket_Gate_01` | 2.4 x 1.0; 1.0 | pointed pickets on two rails, evenly spaced between the posts and across the joint, posts with caps; braced gate, its latch bar lifting out of a keeper before it can swing | `Gate` hinge, `Latch` hinge riding on it |
 | `GR_Fence_ChainLink_01`, `_ChainLink_Gate_01` | 3.0 x 1.8; 1.2 | see-through diamond wire in a pipe frame | `Gate` hinge |
 | `GR_Fence_Privacy_01` | 2.4 x 1.8 | boards on rails, capped posts, slightly uneven tops | - |
 | `GR_GuardRail_01` | 3.8 x 0.35 x 0.75 | two-wave steel beam bolted to blocks on posts | - |
@@ -129,4 +129,42 @@ The owner asked for more of both issues (2026-12-21). The same rules hold. Built
 | `GR_Bench_Backless_01`, `GR_Bench_Concrete_01` | 1.5 x 0.45 x 0.45; 1.8 x 0.6 x 0.8 | slats on two steel frames; thick slab seat and back on two blocks | - |
 
 ### Group G: road and ground pieces, 3 m module
-Straight road (two lanes, 6 m wide), crosswalk, corner, T-junction, crossroads; curb and sidewalk straight and corner, curb ramp; gravel drive; speed bump, wheel stop, manhole cover, storm drain; railway track and level crossing; footbridge; culvert under a ditch. Pieces butt at the module edge with no bevel and no gap, and lane lines, which are in the surface, meet from piece to piece. The road's top is at z 0 and the sidewalk's 0.15 above it, so models stand on the road unchanged. `ground.py` and its textures are checked first so that nothing is made twice.
+
+Checked first: `art/scripts/ground.py` has seven older road pieces (`GI_Road_*`, `GI_Sidewalk_01`, `GI_Curb_01`, `GI_Driveway_Gravel_01`) for the game. They are not on the site, are 7 or 8 m long, do not share a module, and their lines are raised blocks. They stay as they are; the set below is new and has its own ids. The tile textures and decals of that script are not repeated.
+
+**How the pieces fit**
+- A road is 6 m wide and runs along Y. Its top is z 0 and its slab goes down to z -0.15, so every model that stands on z 0 stands on the road unchanged. Pieces are whole multiples of 3 m and butt with no bevel and no gap.
+- Section of the road, from the middle: asphalt to 2.7 m, a concrete gutter from 2.7 to 3.0 m. The sidewalk is a separate piece from 3.0 to 4.5 m: a 0.15 m curb, then 1.35 m of paving. Its top is z 0.15 and its foot z -0.15.
+- The centre line is a yellow dash 0.10 m wide and 3 m long, centred on a 6 m piece, so that two pieces make an even 3 m dash and 3 m gap. All lines and joints are colour in the surface.
+- Origins are at the centre of the piece's plan, at road level.
+
+| Id | Size (m) | What it shows | Moves |
+|---|---|---|---|
+| `GR_Road_Straight_01` | 6 x 6 | asphalt, gutters, one dash | - |
+| `GR_Road_Straight_Worn_01` | 6 x 6 | as above, with two square repairs, sealed cracks and a worn dash | - |
+| `GR_Road_Crosswalk_01` | 6 x 6 | six white bars along the road, a stop line in the arriving lane on each side, no dash | - |
+| `GR_Road_Corner_01` | 9 x 9 | quarter turn, inner radius 3, outer 9; two dashes on the curve with 1.5 m of gap at each end | - |
+| `GR_Road_T_01` | 12 x 9 | through road along X, a leg to -Y; both corners have a 1.5 m curb return with the sidewalk round it; stop line on the leg | - |
+| `GR_Road_Crossroads_01` | 12 x 12 | four legs, four corners like the T's, four stop lines | - |
+| `GR_Road_Manhole_01` | 6 x 6 | straight road with a round brick shaft 0.61 wide and 1.5 deep, iron rungs, hinged cover | `Cover` hinge |
+| `GR_Road_RailCrossing_01` | 6 x 6 | road over a track along X: rail heads level with the road, slots beside them, rubber panels, a stop line each side | - |
+| `GR_Sidewalk_01` | 1.5 x 3 | curb, two slabs with joints | - |
+| `GR_Sidewalk_Ramp_01` | 1.5 x 3 | dropped curb: 1.2 m ramp with sloped sides and a yellow panel of studs drawn in the surface. It rises 1:8.6, steeper than the 1:12 of a new ramp: 0.14 m at 1:12 takes 1.68 m, more than the 1.5 m walk is deep, and a level strip has to stay behind it | - |
+| `GR_Sidewalk_Driveway_01` | 1.5 x 6 | the walk dips to a 3 m wide driveway apron | - |
+| `GR_Sidewalk_Inner_01`, `GR_Sidewalk_Outer_01` | radius 1.5 to 3; 9 to 10.5 | quarter rings for the road corner, joints on the radius | - |
+| `GR_Sidewalk_Drain_01` | 1.5 x 3 | storm inlet: a real opening under the curb with a chamber behind, iron plate on top | - |
+| `GR_Sidewalk_RailCrossing_01` | 1.5 x 6 | the walk beside the road's rail crossing: down to the rails at 1:12 on both sides, a yellow panel of studs in each slope, the track with its rubber panels and flange gaps level through the middle | - |
+| `GR_Drive_Gravel_01` | 3 x 3 | gravel drive, two paler wheel tracks, grass down the middle | - |
+| `GR_SpeedBump_01` | 1.83 x 0.30 x 0.055 | rubber bump, black with yellow blocks, bolts | - |
+| `GR_WheelStop_01` | 1.83 x 0.15 x 0.10 | concrete wheel stop, chamfered, drain slots, two pins | - |
+| `GR_ManholeCover_01` | 0.76 dia | loose frame and cover for any surface, raised ring pattern as colour, pick holes | - |
+| `GR_StormGrate_01` | 0.60 x 0.90 | iron grate with open slots in a frame | - |
+| `GR_RailTrack_01` | 3.0 long | ballast bed, five timber ties at 0.6, two flat-bottom rails at 1.435 gauge, plates and spikes | - |
+| `GR_RailBuffer_01` | 2.4 x 1.3 | buffer stop: bent rails, red and white beam, two buffers; stands on the track piece | - |
+| `GR_RailGate_01` | arm 4.0 | crossing gate: machine box on a post, red and white arm, counterweight, three lamps | `Arm` hinge |
+| `GR_Footbridge_01` | 1.5 x 4.5 | timber deck on two beams, handrails with posts and braces | - |
+| `GR_Culvert_01` | 0.9 dia x 6 | corrugated pipe you see through, a concrete headwall with wing walls at each end | - |
+
+Ties are 2.6 x 0.23 x 0.18 and the track repeats every 3 m along Y (first tie 0.3 m from the end). The track piece stands on z 0; at the crossing its rail heads must be level with the road, so it is placed lower by its own height, which the script states.
+
+Checks: each pair that is meant to join is placed together in a picture, and a test reads the edge vertices: the same section and the same line positions on both sides of every joint.
