@@ -139,19 +139,29 @@
   "glass": "Scanner glass"
  },
  "GH_Bed_Bunk_01": {
-  "linen": "Bedding"
+  "$main": "Boards and rails",
+  "linen": "Mattresses and pillows",
+  "fabric_blue": "Blankets",
+  "wood_dark": "Posts and ladder"
  },
  "GH_Bed_Child_01": {
-  "linen": "Pillow"
+  "$main": "Bed frame",
+  "linen": "Sheet and pillow",
+  "fabric_pink": "Quilt"
  },
  "GH_Bed_Single_01": {
-  "linen": "Mattress and pillow"
+  "$main": "Bed frame",
+  "linen": "Sheet and pillow",
+  "fabric_red": "Blanket"
  },
  "GH_Cot_01": {
+  "$main": "Cot frame",
   "linen": "Bedding"
  },
  "GH_Gurney_01": {
-  "linen": "Mattress"
+  "$main": "Frame",
+  "linen": "Mattress",
+  "metal_dark": "Straps and fittings"
  },
  "SH_Beacon_01": {
   "$main": "Casing"
@@ -442,50 +452,64 @@
   "paint_white": "Palps and patch"
  },
  "GT_Crate_01": {
-  "wood_dark": "Edge battens"
+  "$main": "Planks",
+  "wood_dark": "Frame and battens"
  },
  "GT_MilkCan_01": {
-  "metal_dark": "Lid knob and handles"
+  "$main": "Churn",
+  "metal_dark": "Lid and handles"
  },
  "GT_HayBale_Square_01": {
+  "$main": "Straw",
   "wood_dark": "Twine"
  },
  "GT_Jerrycan_01": {
   "$main": "Can"
  },
  "GT_FeedSack_01": {
-  "cloth_red": "Label"
+  "$main": "Sack",
+  "cloth_red": "Label",
+  "wood_dark": "Tie"
  },
  "GT_Stool_01": {
+  "$main": "Legs",
   "wood_light": "Seat"
  },
  "GT_FirewoodStack_01": {
-  "wood_light": "Alternate logs",
+  "$main": "Dark logs",
+  "wood_light": "Pale logs",
   "wood_grey": "Posts and rails"
  },
  "GT_FirewoodStack_Triangle_01": {
-  "wood_light": "Alternate logs",
+  "$main": "Dark logs",
+  "wood_light": "Pale logs",
   "wood_grey": "Posts and rails"
  },
  "GT_FirewoodStack_Small_01": {
-  "wood_dark": "Alternate logs"
+  "$main": "Pale logs",
+  "wood_dark": "Dark logs"
  },
  "GT_FirewoodPile_Loose_01": {
+  "$main": "Pale logs",
   "wood_dark": "Dark logs"
  },
  "GT_ChoppingBlock_01": {
-  "wood_light": "Top face",
-  "wood_grey": "Split logs"
+  "$main": "Stump",
+  "wood_grey": "Split logs",
+  "wood_light": "Cut top",
+  "wood_dark": "Axe handle"
  },
  "GI_FenceSection_01": {
   "$main": "Boards and posts"
  },
  "GI_Gate_01": {
-  "wood_grey": "Gate posts"
+  "$main": "Gate",
+  "wood_grey": "Gate post",
+  "metal_dark": "Hinges and latch"
  },
  "GT_MailboxPost_01": {
-  "wood_grey": "Post",
-  "cloth_red": "Flag"
+  "$main": "Post",
+  "metal_dark": "Box"
  },
  "GL_BareBulb_01": {
   "$main": "Cord",
@@ -526,12 +550,14 @@
   "black": "Feet and grips"
  },
  "FM_Generator_01": {
-  "paint_yellow": "Top cover",
-  "rubber": "Feet"
+  "$main": "Frame and engine",
+  "metal_galv": "Engine fins and panel",
+  "paint_yellow": "Fuel tank",
+  "black": "Caps and pull start"
  },
  "FM_WaterTrough_01": {
-  "glass": "Water",
-  "wood_dark": "Legs"
+  "$main": "Trough",
+  "wood_dark": "Straps"
  },
  "GI_BreadBox_01": {
   "$main": "Body and lid",
@@ -672,6 +698,246 @@
  "GN_TurkeyHen_faceted_01": {
   "tan": "Tail band",
   "pink": "Legs"
+ },
+ "GH_Bed_Double_Modern_01": {
+  "$main": "Frame",
+  "paint_white": "Sheet and pillows",
+  "fabric_grey": "Blanket",
+  "grey_suit": "Headboard padding"
+ },
+ "GO_Cubicle_OverheadBin_01": {
+  "$main": "Body and flap",
+  "office_dark": "Inside and handle"
+ },
+ "GO_Cubicle_Panel_Glass_01": {
+  "$main": "Fabric",
+  "office_dark": "Frame and feet"
+ },
+ "GO_Cubicle_Panel_High_01": {
+  "$main": "Fabric",
+  "office_dark": "Frame and feet"
+ },
+ "GO_Cubicle_Panel_Low_01": {
+  "$main": "Fabric",
+  "office_dark": "Frame and feet"
+ },
+ "GO_Cubicle_Pod_01": {
+  "$main": "Panel fabric",
+  "office_dark": "Frames and monitor",
+  "laminate": "Desktop",
+  "wood_dark": "Desk edge"
+ },
+ "GO_Cubicle_Worksurface_01": {
+  "$main": "Top",
+  "metal_dark": "Supports",
+  "wood_dark": "Edge"
+ },
+ "GO_Chair_Office_01": {
+  "$main": "Seat and back",
+  "black": "Base and arm posts",
+  "fabric_grey": "Armrests and castors"
+ },
+ "GO_ConferenceTable_01": {
+  "$main": "Edge and beam",
+  "laminate": "Table top",
+  "office_dark": "Pedestals and cable port"
+ },
+ "GO_Desk_L_01": {
+  "$main": "Top and back panel",
+  "metal_dark": "Legs and rails"
+ },
+ "GO_Desk_Steel_01": {
+  "$main": "Body and legs",
+  "office_grey": "Top rim and handles",
+  "black": "Writing top and feet"
+ },
+ "GO_Desk_Wood_01": {
+  "$main": "Cabinet and side panel",
+  "laminate": "Top",
+  "office_grey": "Drawer boxes and handles",
+  "metal_galv": "Drawer runners"
+ },
+ "GO_FilingCabinet_01": {
+  "$main": "Cabinet",
+  "office_grey": "Drawer fronts and boxes",
+  "metal_galv": "Drawer runners"
+ },
+ "GO_Wastebasket_01": {
+  "$main": "Wire sides",
+  "paper": "Paper balls",
+  "black": "Top rim and bottom",
+  "metal_galv": "Middle band"
+ },
+ "GO_Whiteboard_Stand_01": {
+  "$main": "Board",
+  "metal_galv": "Stand and tray",
+  "metal_dark": "Writing, pens and feet"
+ },
+ "GH_Whiteboard_01": {
+  "$main": "Easel frame",
+  "enamel_white": "Board",
+  "metal_dark": "Writing and braces"
+ },
+ "GH_Armchair_Retro_01": {
+  "$main": "Upholstery",
+  "rust_dark": "Cushion and arm buttons"
+ },
+ "GH_BarStool_01": {
+  "$main": "Column and base",
+  "cloth_red": "Seat cushion"
+ },
+ "GH_Chair_Dining_01": {
+  "$main": "Chair frame",
+  "fabric_brown": "Seat cushion"
+ },
+ "GH_RockingChair_01": {
+  "$main": "Chair",
+  "wood_dark": "Rockers and arms"
+ },
+ "GH_Sofa_Modern_01": {
+  "$main": "Frame and back cushions",
+  "paint_white": "Seat cushions",
+  "cream": "Throw pillows"
+ },
+ "GH_Sofa_Retro_01": {
+  "$main": "Upholstery",
+  "rust_dark": "Legs and base trim",
+  "rust": "Throw pillows"
+ },
+ "GH_Bookcase_02": {
+  "$main": "Bookcase",
+  "cream": "Books, set A",
+  "fabric_mustard": "Books, set B",
+  "book_red": "Books, set C",
+  "book_green": "Books, set D"
+ },
+ "GH_Bookcase_03": {
+  "$main": "Bookcase",
+  "paper": "Books, set A",
+  "terracotta": "Books, set B",
+  "fabric_brown": "Books, set C",
+  "book_green": "Books, set D"
+ },
+ "GH_Bookcase_04": {
+  "$main": "Bookcase",
+  "navy": "Binders, set A",
+  "black": "Binders, set B",
+  "fabric_brown": "Binders, set C",
+  "fabric_grey": "Binders, set D and labels"
+ },
+ "GH_Bookcase_05": {
+  "$main": "Bookcase",
+  "pink": "Books, set A",
+  "cloth_red": "Books, set B",
+  "book_blue": "Books, set C",
+  "paint_yellow": "Books, set D"
+ },
+ "GH_Bookcase_Modern_01": {
+  "$main": "Shelving",
+  "paint_white": "Books, set A",
+  "fabric_grey": "Books, set B",
+  "office_dark": "Back panels",
+  "wood_light": "Books, set C"
+ },
+ "GI_Cabinet_01": {
+  "$main": "Cabinet",
+  "wood_dark": "Top and lower doors",
+  "paint_white": "Back panel",
+  "metal_dark": "Plinth and knobs"
+ },
+ "GI_Chest_01": {
+  "$main": "Chest and lid",
+  "wood_dark": "Floor and feet",
+  "metal_dark": "Iron straps"
+ },
+ "GH_CoatRack_01": {
+  "$main": "Stand",
+  "fabric_grey": "Coat",
+  "fabric_brown": "Hat"
+ },
+ "GI_Dresser_01": {
+  "$main": "Case",
+  "wood_light": "Top and drawer fronts"
+ },
+ "GH_JarShelf_01": {
+  "$main": "Shelf frame",
+  "wood_dark": "Top board and rails",
+  "cloth_red": "Jar fillings, set A",
+  "plant_green": "Jar fillings, set B",
+  "metal_galv": "Jar lids"
+ },
+ "GI_Locker_01": {
+  "$main": "Locker",
+  "metal_galv": "Shelf and hardware"
+ },
+ "GI_MedicineCabinet_01": {
+  "$main": "Cabinet",
+  "glass": "Mirror",
+  "fabric_grey": "Shelves and knob"
+ },
+ "GI_Nightstand_01": {
+  "$main": "Cabinet",
+  "wood_dark": "Front panels"
+ },
+ "GI_Safe_01": {
+  "$main": "Safe body",
+  "metal_galv": "Dial, handle and trim",
+  "fabric_grey": "Door panel"
+ },
+ "GH_Shelf_Wall_01": {
+  "$main": "Plank",
+  "metal_dark": "Iron brackets"
+ },
+ "GH_Shelf_Wall_02": {
+  "$main": "Board",
+  "black": "Pipe brackets and rail"
+ },
+ "GH_Shelf_Wall_03": {
+  "$main": "Shelf box",
+  "wood_dark": "Back panel"
+ },
+ "GH_Shelf_Wall_04": {
+  "$main": "Ledge",
+  "metal_galv": "Rod and end plates"
+ },
+ "GH_Shelf_Wall_05": {
+  "$main": "Slab",
+  "rust": "Brackets and apron"
+ },
+ "GI_Suitcase_01": {
+  "$main": "Case",
+  "fabric_mustard": "Straps and corners"
+ },
+ "GI_Wardrobe_01": {
+  "$main": "Cabinet and doors",
+  "wood_dark": "Door panels and trim"
+ },
+ "GI_Wardrobe_Damaged_01": {
+  "$main": "Cabinet and doors",
+  "wood_grey": "Boards and panels"
+ },
+ "GH_Counter_Bar_01": {
+  "$main": "Counter body",
+  "wood_light": "Top and front panels"
+ },
+ "GH_Table_Dining_01": {
+  "$main": "Table top",
+  "wood_dark": "Trestle and end boards"
+ },
+ "GH_Table_Side_01": {
+  "$main": "Top and pedestal",
+  "wood_dark": "Feet and base"
+ },
+ "GH_Workbench_01": {
+  "$main": "Frame and shelf",
+  "wood_light": "Worktop and top rail",
+  "metal_galv": "Tools and vice"
+ },
+ "GH_ToyBox_01": {
+  "$main": "Box",
+  "wood_light": "Rim and feet",
+  "cloth_red": "Block and rattle",
+  "tractor_green": "Ball"
  },
  "GT_Hammer_01": {
   "$main": "Handle",
@@ -954,6 +1220,103 @@
  "GS_BowlingBall_01": {
   "$main": "Ball",
   "black": "Finger holes"
+ },
+ "FM_ChickenCoop_01": {
+  "$main": "Walls",
+  "metal_galv": "Roof",
+  "wood_grey": "Floor and run frame",
+  "hay": "Straw",
+  "wood_dark": "Nest box and roosts"
+ },
+ "FM_Outhouse_01": {
+  "$main": "Walls",
+  "rust": "Roof",
+  "dead_wood": "Trim",
+  "wood_dark": "Door",
+  "wood_light": "Door braces and seat"
+ },
+ "FM_Silo_01": {
+  "$main": "Tank",
+  "shingle": "Dome",
+  "metal_dark": "Bands and ladder",
+  "concrete": "Floor"
+ },
+ "FM_Well_01": {
+  "$main": "Stonework",
+  "roof_red": "Roof",
+  "wood_dark": "Posts and windlass",
+  "navy": "Water",
+  "rust_dark": "Roof ribs"
+ },
+ "FM_Windmill_01": {
+  "$main": "Gearbox and braces",
+  "porcelain": "Wheel and crossbars",
+  "paint_white": "Tower",
+  "concrete": "Footings",
+  "glass": "Water"
+ },
+ "GK_Door_Exterior_01": {
+  "$main": "Door",
+  "wood_light": "Panels"
+ },
+ "GK_Wall_Window_Brick_01": {
+  "$main": "Wall",
+  "paint_white": "Window trim"
+ },
+ "GB_Garage_01": {
+  "$main": "Walls",
+  "metal_dark": "Roof",
+  "concrete": "Foundation",
+  "porcelain": "Trim",
+  "wood_dark": "Doors"
+ },
+ "GB_Garage_Damaged_01": {
+  "$main": "Walls",
+  "metal_dark": "Roof",
+  "concrete": "Foundation",
+  "linen": "Trim",
+  "fabric_brown": "Doors"
+ },
+ "GT_Barrel_01": {
+  "$main": "Staves",
+  "metal_dark": "Hoops",
+  "wood_light": "Head"
+ },
+ "GT_HayBale_Round_01": {
+  "$main": "Straw",
+  "wood_dark": "Rings and net"
+ },
+ "FM_Scarecrow_01": {
+  "$main": "Shirt",
+  "denim": "Overalls",
+  "wood_dark": "Post and hat",
+  "cream": "Face",
+  "hay": "Straw"
+ },
+ "FM_DogHouse_01": {
+  "$main": "Walls",
+  "dark_brown": "Roof",
+  "wood_dark": "Trim"
+ },
+ "GI_Mailbox_01": {
+  "$main": "Post",
+  "metal_dark": "Box"
+ },
+ "GT_Wheelbarrow_01": {
+  "$main": "Tray",
+  "wood_light": "Handles",
+  "rubber": "Tyre and grips",
+  "metal_galv": "Rim and hub"
+ },
+ "FM_TreeOak_01": {
+  "$main": "Leaves",
+  "corn_leaf": "Light leaves",
+  "bark": "Trunk and limbs"
+ },
+ "FM_TreePine_01": {
+  "$main": "Needles",
+  "plant_green": "Needle tips",
+  "bark": "Trunk"
  },
  "GH_Sink_Kitchen_01": {
   "$main": "Cabinet",

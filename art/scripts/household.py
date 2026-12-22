@@ -16,6 +16,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
+import furniture_home
+import furniture_shapes
+import furniture_storage
 import props_lib
 import appliance_kit
 import appliance_kitchen
@@ -25,7 +28,7 @@ import appliance_games
 import appliance_pinball
 import appliance_arcade
 import appliance_tables
-for _m in (common, props_lib, appliance_kit, appliance_kitchen, appliance_home, appliance_service, appliance_games, appliance_pinball, appliance_arcade, appliance_tables):
+for _m in (common, props_lib, appliance_kit, appliance_kitchen, appliance_home, appliance_service, appliance_games, appliance_pinball, appliance_arcade, appliance_tables, furniture_shapes, furniture_home, furniture_storage):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
@@ -72,29 +75,6 @@ def legs(p, colour, w, d, h, t=0.05, inset=0.03, cx=0.0, cy=0.0):
 
 
 # ===== Seating (GH-01) =========================================================================================
-@piece("seating", "Chair_Kitchen")
-def chair_kitchen():
-    p = Prop("GH_Chair_Kitchen_01")
-    legs(p, "wood_light", 0.42, 0.42, 0.45, 0.04)
-    p.box("wood_light", (0, 0, 0.47), (0.44, 0.44, 0.04))
-    p.box("wood_light", (0, 0.2, 0.7), (0.4, 0.03, 0.4))
-    for x in (-0.12, 0.0, 0.12):
-        p.box("wood_light", (x, 0.2, 0.7), (0.03, 0.035, 0.38))
-    return p
-
-
-@piece("seating", "Chair_Dining")
-def chair_dining():
-    p = Prop("GH_Chair_Dining_01")
-    legs(p, "wood_dark", 0.44, 0.44, 0.46, 0.045)
-    p.box("fabric_brown", (0, 0, 0.485), (0.44, 0.44, 0.06))
-    for x in (-0.19, 0.19):
-        p.box("wood_dark", (x, 0.2, 0.75), (0.04, 0.04, 0.58))
-    p.box("wood_dark", (0, 0.2, 0.92), (0.42, 0.04, 0.12))
-    p.box("wood_dark", (0, 0.2, 0.74), (0.34, 0.03, 0.14))
-    return p
-
-
 @piece("seating", "Chair_Office")
 def chair_office():
     p = Prop("GH_Chair_Office_01")
@@ -122,21 +102,6 @@ def armchair():
     return p
 
 
-@piece("seating", "RockingChair")
-def rocking_chair():
-    p = Prop("GH_RockingChair_01")
-    for s in (-1, 1):
-        p.box("wood_dark", (s * 0.27, 0, 0.04), (0.04, 0.95, 0.05), rot=(0, 0, 0))             # the rockers
-        p.box("wood_dark", (s * 0.27, -0.28, 0.25), (0.04, 0.04, 0.45), rot=(8, 0, 0))
-        p.box("wood_dark", (s * 0.27, 0.28, 0.3), (0.04, 0.04, 0.55), rot=(-8, 0, 0))
-        p.box("wood_dark", (s * 0.27, 0.0, 0.62), (0.04, 0.5, 0.04))                           # arm
-    p.box("wood_light", (0, -0.02, 0.45), (0.5, 0.5, 0.04))
-    p.box("wood_light", (0, 0.3, 0.82), (0.5, 0.04, 0.6), rot=(-10, 0, 0))
-    for x in (-0.15, 0, 0.15):
-        p.box("wood_dark", (x, 0.3, 0.82), (0.03, 0.05, 0.56), rot=(-10, 0, 0))
-    return p
-
-
 @piece("seating", "Sofa")
 def sofa():
     p = Prop("GH_Sofa_01")
@@ -151,52 +116,7 @@ def sofa():
     return p
 
 
-@piece("seating", "Bench")
-def bench():
-    p = Prop("GH_Bench_01")
-    p.box("wood_grey", (0, 0, 0.45), (1.5, 0.4, 0.05))
-    for x in (-0.6, 0.6):
-        p.box("wood_grey", (x, 0, 0.22), (0.06, 0.34, 0.44))
-    return p
-
-
-@piece("seating", "BarStool")
-def bar_stool():
-    p = Prop("GH_BarStool_01")
-    p.cyl("cloth_red", (0, 0, 0.74), 0.19, 0.08, n=8)
-    p.cyl("metal_galv", (0, 0, 0.36), 0.03, 0.72, n=6)
-    p.cyl("metal_galv", (0, 0, 0.02), 0.22, 0.04, n=8)
-    p.cyl("metal_galv", (0, 0, 0.3), 0.15, 0.02, n=8)
-    return p
-
-
 # ===== Tables (GH-02) ==========================================================================================
-@piece("tables", "Table_Dining")
-def table_dining():
-    p = Prop("GH_Table_Dining_01")
-    p.box("wood_light", (0, 0, 0.74), (1.6, 0.9, 0.05))
-    legs(p, "wood_dark", 1.6, 0.9, 0.72, 0.08, 0.05)
-    return p
-
-
-@piece("tables", "Table_Coffee")
-def table_coffee():
-    p = Prop("GH_Table_Coffee_01")
-    p.box("wood_dark", (0, 0, 0.42), (1.0, 0.55, 0.04))
-    legs(p, "wood_dark", 1.0, 0.55, 0.4, 0.05, 0.03)
-    p.box("wood_dark", (0, 0, 0.16), (0.9, 0.45, 0.02))
-    return p
-
-
-@piece("tables", "Table_Side")
-def table_side():
-    p = Prop("GH_Table_Side_01")
-    p.cyl("wood_light", (0, 0, 0.55), 0.25, 0.04, n=8)
-    p.cyl("wood_dark", (0, 0, 0.27), 0.03, 0.54, n=6)
-    p.cyl("wood_dark", (0, 0, 0.02), 0.17, 0.04, n=8)
-    return p
-
-
 @piece("tables", "Desk_Wood")
 def desk_wood():
     p = Prop("GH_Desk_Wood_01")
@@ -220,17 +140,6 @@ def desk_office():
     return p
 
 
-@piece("tables", "Workbench")
-def workbench():
-    p = Prop("GH_Workbench_01")
-    p.box("wood_light", (0, 0, 0.9), (2.0, 0.7, 0.06))
-    legs(p, "wood_dark", 2.0, 0.7, 0.88, 0.1, 0.04)
-    p.box("wood_dark", (0, 0, 0.25), (1.8, 0.6, 0.04))
-    p.box("wood_dark", (0, 0.32, 1.15), (2.0, 0.04, 0.5))                              # pegboard back
-    p.box("metal_dark", (0.85, -0.2, 0.98), (0.14, 0.24, 0.12))                         # a vise
-    return p
-
-
 @piece("tables", "Counter_Kitchen")
 def counter_kitchen():
     p = Prop("GH_Counter_Kitchen_01")
@@ -239,15 +148,6 @@ def counter_kitchen():
     for x in (-0.66, 0.0, 0.66):
         p.box("wood_light", (x, -0.305, 0.45), (0.6, 0.02, 0.64))
         p.box("metal_galv", (x + 0.22, -0.325, 0.62), (0.02, 0.02, 0.12))
-    return p
-
-
-@piece("tables", "Counter_Bar")
-def counter_bar():
-    p = Prop("GH_Counter_Bar_01")
-    p.box("wood_dark", (0, 0, 0.55), (2.6, 0.6, 1.1))
-    p.box("wood_light", (0, -0.05, 1.12), (2.7, 0.75, 0.05))
-    p.box("metal_galv", (0, -0.36, 0.2), (2.4, 0.04, 0.04))
     return p
 
 
@@ -262,68 +162,6 @@ def bed_double():
     p.box("linen", (0.38, 0.8, 0.58), (0.55, 0.3, 0.1))
     p.box("wood_dark", (0, 1.04, 0.62), (1.66, 0.08, 0.9))                              # headboard
     p.box("wood_dark", (0, -1.02, 0.34), (1.66, 0.06, 0.4))                             # footboard
-    return p
-
-
-@piece("beds", "Bed_Single")
-def bed_single():
-    p = Prop("GH_Bed_Single_01")
-    p.box("wood_light", (0, 0, 0.2), (0.95, 2.0, 0.22))
-    p.box("linen", (0, 0, 0.4), (0.88, 1.9, 0.2))
-    p.box("fabric_red", (0, -0.2, 0.5), (0.9, 1.4, 0.05))
-    p.box("linen", (0, 0.8, 0.54), (0.5, 0.3, 0.1))
-    p.box("wood_light", (0, 1.04, 0.5), (0.98, 0.06, 0.7))
-    return p
-
-
-@piece("beds", "Bed_Bunk")
-def bed_bunk():
-    p = Prop("GH_Bed_Bunk_01")
-    for z in (0.35, 1.45):
-        p.box("wood_light", (0, 0, z), (0.95, 2.0, 0.1))
-        p.box("linen", (0, 0, z + 0.14), (0.88, 1.9, 0.18))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.box("wood_dark", (sx * 0.46, sy * 0.96, 0.9), (0.07, 0.07, 1.8))
-    p.box("wood_dark", (-0.47, 0.0, 1.7), (0.03, 1.6, 0.18))                            # top guard rail
-    for z in (0.5, 0.8, 1.1):
-        p.box("wood_dark", (0.47, -0.97, z), (0.4, 0.03, 0.04), rot=(0, 0, 0))          # ladder rungs
-    return p
-
-
-@piece("beds", "Bed_Child")
-def bed_child():
-    p = Prop("GH_Bed_Child_01")
-    p.box("wood_light", (0, 0, 0.18), (0.8, 1.6, 0.18))
-    p.box("fabric_pink", (0, 0, 0.34), (0.74, 1.5, 0.16))
-    p.box("linen", (0, 0.6, 0.46), (0.45, 0.28, 0.1))
-    p.box("wood_light", (0, 0.82, 0.45), (0.84, 0.05, 0.6))
-    return p
-
-
-@piece("beds", "Cot")
-def cot():
-    p = Prop("GH_Cot_01")
-    p.box("wood_light", (0, 0, 0.3), (0.65, 1.25, 0.05))
-    p.box("linen", (0, 0, 0.36), (0.6, 1.2, 0.07))
-    for sx in (-1, 1):
-        p.box("wood_light", (sx * 0.32, 0, 0.75), (0.04, 1.25, 0.06))
-        for k in range(8):
-            p.box("wood_light", (sx * 0.32, -0.52 + k * 0.15, 0.55), (0.03, 0.03, 0.5))
-    for sy in (-1, 1):
-        p.box("wood_light", (0, sy * 0.62, 0.62), (0.65, 0.04, 0.7))
-    return p
-
-
-@piece("beds", "Gurney")
-def gurney():
-    p = Prop("GH_Gurney_01")
-    p.box("metal_galv", (0, 0, 0.8), (0.7, 1.9, 0.05))
-    p.box("linen", (0, 0, 0.86), (0.66, 1.85, 0.07))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.box("metal_dark", (sx * 0.28, sy * 0.8, 0.4), (0.04, 0.04, 0.8))
-            p.cyl("rubber", (sx * 0.28, sy * 0.8, 0.07), 0.07, 0.04, n=6, axis="x")
     return p
 
 
@@ -475,26 +313,6 @@ def bookcase():
     return _bookcase("GH_Bookcase_01", 11, BOOK_COLOURS, "mixed")
 
 
-@piece("storage", "Bookcase_02")
-def bookcase_02():
-    return _bookcase("GH_Bookcase_02", 22, ["book_red", "book_blue", "book_green", "paper", "cream", "fabric_mustard"], "novels")
-
-
-@piece("storage", "Bookcase_03")
-def bookcase_03():
-    return _bookcase("GH_Bookcase_03", 33, ["book_green", "fabric_brown", "terracotta", "paper"], "sparse")
-
-
-@piece("storage", "Bookcase_04")
-def bookcase_04():
-    return _bookcase("GH_Bookcase_04", 44, ["navy", "fabric_grey"], "binders")
-
-
-@piece("storage", "Bookcase_05")
-def bookcase_05():
-    return _bookcase("GH_Bookcase_05", 55, ["pink", "paint_yellow", "fabric_blue", "cloth_red", "fabric_green", "book_blue"], "bright")
-
-
 @piece("storage", "Cabinet")
 def cabinet():
     p = Prop("GH_Cabinet_01")
@@ -543,55 +361,6 @@ def chest():
     for x in (-0.3, 0.3):
         p.box("metal_dark", (x, 0, 0.3), (0.06, 0.52, 0.5))
     p.box("metal_galv", (0, -0.27, 0.42), (0.08, 0.02, 0.1))
-    return p
-
-
-@piece("storage", "Shelf_Wall")
-def shelf_wall():
-    p = Prop("GH_Shelf_Wall_01")
-    p.box("wood_light", (0, 0, 0.0), (1.0, 0.22, 0.03))
-    for x in (-0.38, 0.38):
-        p.box("metal_dark", (x, 0.05, -0.08), (0.03, 0.12, 0.14), rot=(0, 0, 0))
-    return p
-
-
-@piece("storage", "Shelf_Wall_02")
-def shelf_wall_02():
-    p = Prop("GH_Shelf_Wall_02")                                                    # a dark plank on two black L brackets
-    p.box("wood_dark", (0, 0, 0.0), (1.0, 0.22, 0.035))
-    for x in (-0.4, 0.4):
-        p.box("black", (x, 0.1, -0.07), (0.025, 0.02, 0.14))
-        p.box("black", (x, 0.0, -0.032), (0.025, 0.2, 0.025))
-    return p
-
-
-@piece("storage", "Shelf_Wall_03")
-def shelf_wall_03():
-    p = Prop("GH_Shelf_Wall_03")                                                    # a white-painted board on three wooden corbels
-    p.box("paint_white", (0, 0, 0.0), (1.0, 0.22, 0.03))
-    for x in (-0.42, 0.0, 0.42):
-        p.box("wood_dark", (x, 0.06, -0.055), (0.04, 0.1, 0.08), taper=0.6)
-    return p
-
-
-@piece("storage", "Shelf_Wall_04")
-def shelf_wall_04():
-    p = Prop("GH_Shelf_Wall_04")                                                    # an old grey plank on galvanised brackets
-    p.box("wood_grey", (0, 0, 0.0), (1.0, 0.22, 0.03))
-    for x in (-0.36, 0.36):
-        p.box("metal_galv", (x, 0.09, -0.07), (0.03, 0.03, 0.14))
-        p.box("metal_galv", (x, 0.0, -0.03), (0.03, 0.2, 0.025))
-    return p
-
-
-@piece("storage", "Shelf_Wall_05")
-def shelf_wall_05():
-    p = Prop("GH_Shelf_Wall_05")                                                    # two thin boards side by side on rusty rod brackets
-    p.box("wood_light", (0, -0.055, 0.0), (1.0, 0.105, 0.025))
-    p.box("wood_light", (0, 0.055, 0.0), (1.0, 0.105, 0.025))
-    for x in (-0.4, 0.4):
-        p.box("rust", (x, 0.1, -0.08), (0.02, 0.02, 0.15))
-        p.box("rust", (x, 0.0, -0.04), (0.02, 0.2, 0.02))
     return p
 
 
@@ -725,50 +494,6 @@ def rug_oval():
     return p
 
 
-@piece("soft", "ToyBox")
-def toy_box():
-    p = Prop("GH_ToyBox_01")                                                        # a painted wooden toy chest with a few toys over the rim
-    p.box("fabric_blue", (0, 0, 0.2), (0.8, 0.45, 0.4))
-    p.box("paint_yellow", (0, -0.226, 0.2), (0.3, 0.01, 0.12))                      # a stripe on the front
-    p.box("wood_light", (0, 0, 0.42), (0.82, 0.47, 0.04))
-    p.box("cloth_red", (-0.2, 0.0, 0.51), (0.14, 0.14, 0.14))                        # a block
-    p.box("paint_yellow", (0.1, 0.05, 0.50), (0.12, 0.12, 0.12), rot=(0, 0, 20))
-    p.cyl("pink", (0.25, -0.05, 0.51), 0.07, 0.14, n=6)                              # a bucket
-    return p
-
-
-@piece("soft", "CoatRack")
-def coat_rack():
-    p = Prop("GH_CoatRack_01")                                                      # a standing rack with a coat and a hat
-    p.cyl("wood_dark", (0, 0, 0.02), 0.22, 0.04, n=8)
-    p.cyl("wood_dark", (0, 0, 0.9), 0.025, 1.76, n=6)
-    for k in range(4):
-        a = math.radians(45 + k * 90)
-        p.box("wood_dark", (0.07 * math.cos(a), 0.07 * math.sin(a), 1.7), (0.14, 0.03, 0.03), rot=(0, 0, math.degrees(a)))
-        p.box("wood_dark", (0.12 * math.cos(a), 0.12 * math.sin(a), 1.74), (0.03, 0.03, 0.06))
-    p.box("fabric_grey", (0.13, 0.13, 1.37), (0.34, 0.2, 0.74), rot=(0, 0, 135), taper=0.45)    # a coat on the hook at 45 degrees (its top at 1.74), its width across the hook and clear of the pole: narrow at the shoulders
-    p.box("fabric_brown", (-0.15, -0.15, 1.78), (0.28, 0.28, 0.04), rot=(0, 0, 45))   # a hat on the opposite hook, its brim clear of the pole
-    p.cyl("fabric_brown", (-0.15, -0.15, 1.82), 0.09, 0.08, n=8)
-    return p
-
-
-@piece("kitchen", "JarShelf")
-def jar_shelf():
-    p = Prop("GH_JarShelf_01")                                                      # a wall shelf unit of preserves: three boards with jars and tins; origin at the mount's centre
-    for z in (-0.3, 0.0, 0.3):
-        p.box("wood_light", (0, 0.07, z), (0.9, 0.16, 0.025))
-    p.box("wood_dark", (-0.44, 0.07, 0.0), (0.025, 0.16, 0.7))
-    p.box("wood_dark", (0.44, 0.07, 0.0), (0.025, 0.16, 0.7))
-    cols = ["cloth_red", "terracotta", "plant_green", "fabric_mustard", "book_blue", "paint_yellow"]
-    for row, z in enumerate((-0.3, 0.0, 0.3)):
-        for k in range(6):
-            x = -0.36 + k * 0.145
-            hgt = 0.14 + 0.03 * ((k + row) % 3)
-            p.cyl(cols[(k + row * 2) % len(cols)], (x, 0.07, z + 0.0125 + hgt / 2), 0.045, hgt, n=6)
-            p.cyl("metal_galv", (x, 0.07, z + 0.0125 + hgt + 0.008), 0.047, 0.016, n=6)       # the lid
-    return p
-
-
 @piece("soft", "Curtains_Open")
 def curtains_open():
     p = Prop("GH_Curtains_Open_01")
@@ -823,15 +548,6 @@ def fuse_box():
 
 
 # ===== Office and lab (GH-10) ==================================================================================
-@piece("office", "Whiteboard")
-def whiteboard():
-    p = Prop("GH_Whiteboard_01")
-    p.box("metal_galv", (0, 0, 1.4), (1.5, 0.04, 1.0))
-    p.box("enamel_white", (0, -0.025, 1.4), (1.44, 0.01, 0.94))
-    p.box("metal_galv", (0, -0.05, 0.9), (1.5, 0.08, 0.03))
-    for s in (-1, 1):
-        p.box("metal_dark", (s * 0.7, 0.18, 0.45), (0.04, 0.5, 0.9))
-        p.box("metal_dark", (s * 0.7, 0.0, 0.04), (0.04, 0.5, 0.08))
     return p
 
 
@@ -878,6 +594,11 @@ def cooler():
     for sx in (-1, 1):
         p.box("metal_dark", (sx * 0.38, 0, 0.3), (0.04, 0.12, 0.04))
     return p
+
+
+# the furniture pieces the asset browser lists are drawn in furniture_home.py and furniture_storage.py
+for _group, _name, _id, _fn in furniture_home.HOUSEHOLD + furniture_storage.HOUSEHOLD:
+    PIECES[_name] = (furniture_shapes.maker(_id, _fn), _group)
 
 
 def run():

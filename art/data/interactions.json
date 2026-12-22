@@ -33,6 +33,404 @@
    },
    "slots": {}
   },
+  "FM_Barn_Red_01": {
+   "parts": {
+    "DoorL": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": -4.0,
+     "rest": 0.0
+    },
+    "DoorR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "StallL1": {
+     "position": [
+      -9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL2": {
+     "position": [
+      -9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL3": {
+     "position": [
+      -9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL4": {
+     "position": [
+      -9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR1": {
+     "position": [
+      9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR2": {
+     "position": [
+      9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR3": {
+     "position": [
+      9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR4": {
+     "position": [
+      9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      11.0,
+      29.0,
+      4.6
+     ],
+     "part": null
+    },
+    "Loft": {
+     "position": [
+      0,
+      0,
+      5.1
+     ],
+     "size": [
+      18.0,
+      29.0,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Barn_Red_Damaged_01": {
+   "parts": {
+    "DoorR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "StallL1": {
+     "position": [
+      -9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL2": {
+     "position": [
+      -9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL3": {
+     "position": [
+      -9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL4": {
+     "position": [
+      -9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR1": {
+     "position": [
+      9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR2": {
+     "position": [
+      9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR3": {
+     "position": [
+      9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR4": {
+     "position": [
+      9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      11.0,
+      29.0,
+      4.6
+     ],
+     "part": null
+    },
+    "Loft": {
+     "position": [
+      0,
+      0,
+      5.1
+     ],
+     "size": [
+      18.0,
+      29.0,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_ChickenCoop_Red_01": {
+   "parts": {
+    "Door": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.446,
+      1.0
+     ],
+     "limit": 0.42,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0.4,
+      0.49
+     ],
+     "size": [
+      2.2,
+      1.4,
+      1.0
+     ],
+     "part": null
+    },
+    "NestBox": {
+     "position": [
+      1.34,
+      0.4,
+      0.97
+     ],
+     "size": [
+      0.26,
+      0.74,
+      0.34
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_DogHouse_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      0.7,
+      0.9,
+      0.55
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Farmhouse_White_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.4985,
+      -8.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_Farmhouse_White_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.4985,
+      -8.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
   "FM_Generator_01": {
    "parts": {},
    "slots": {},
@@ -41,7 +439,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0,
+      -0.0006,
       0.6
      ],
      "event": "generator",
@@ -53,7 +451,7 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.4,
+      -0.4063,
       0.84
      ],
      "controls": [
@@ -77,12 +475,336 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.6,
-      -0.94,
+      -0.5985,
+      -0.868,
       0.0
      ],
      "limit": 100,
      "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      -0.2,
+      0.04
+     ],
+     "size": [
+      1.6,
+      1.1,
+      1.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Shed_Weathered_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.6985,
+      -1.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      2.9,
+      3.7,
+      2.3
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Shed_Weathered_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.6985,
+      -1.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      2.9,
+      3.7,
+      2.3
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Silo_Metal_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4598,
+      -2.3223,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_WaterTrough_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.16
+     ],
+     "size": [
+      1.4,
+      0.34,
+      0.38
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Workshop_Metal_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.4985,
+      -4.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      -0.6,
+      0.12
+     ],
+     "size": [
+      11.2,
+      8.0,
+      2.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Workshop_Metal_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.4985,
+      -4.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      -0.6,
+      0.12
+     ],
+     "size": [
+      11.2,
+      8.0,
+      2.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_Diner_Cream_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Diner_Cream_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Garage_White_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      -2.452,
+      1.81
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      6.0,
+      5.6,
+      2.7
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_Garage_White_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      -2.452,
+      1.81
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      6.0,
+      5.6,
+      2.7
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_TownHouse_Brick_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_TownHouse_Brick_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Trailer_Beige_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.9985,
+      -1.663,
+      0.5
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Trailer_Beige_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.9985,
+      -1.663,
+      0.5
+     ],
+     "limit": 100.0,
+     "rest": 22.0
     }
    },
    "slots": {}
@@ -7575,8 +8297,8 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.4,
-      -0.2025,
+      -0.39,
+      -0.1908,
       0.885
      ],
      "limit": -105,
@@ -7586,8 +8308,8 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.4,
-      -0.2025,
+      0.39,
+      -0.1908,
       0.885
      ],
      "limit": 105,
@@ -7597,8 +8319,8 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.4,
-      -0.2025,
+      -0.39,
+      -0.1908,
       0.315
      ],
      "limit": -105,
@@ -7608,8 +8330,8 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.4,
-      -0.2025,
+      0.39,
+      -0.1908,
       0.315
      ],
      "limit": 105,
@@ -7621,12 +8343,12 @@
      "position": [
       0,
       0,
-      0.61
+      0.611
      ],
      "size": [
       0.7,
       0.3,
-      0.5
+      0.27
      ],
      "part": null
     },
@@ -7634,12 +8356,12 @@
      "position": [
       0,
       0,
-      0.03
+      0.061
      ],
      "size": [
       0.7,
       0.3,
-      0.55
+      0.51
      ],
      "part": null
     },
@@ -8687,7 +9409,7 @@
       -0.25,
       0.165
      ],
-     "limit": -0.38,
+     "limit": -0.36,
      "rest": -0.0
     },
     "Drawer2": {
@@ -8698,7 +9420,7 @@
       -0.25,
       0.45
      ],
-     "limit": -0.38,
+     "limit": -0.36,
      "rest": -0.0
     },
     "Drawer3": {
@@ -8709,7 +9431,7 @@
       -0.25,
       0.74
      ],
-     "limit": -0.38,
+     "limit": -0.36,
      "rest": -0.0
     }
    },
@@ -8717,12 +9439,12 @@
     "Drawer1": {
      "position": [
       0,
-      -0.03,
+      -0.007,
       0.07
      ],
      "size": [
       1.02,
-      0.4,
+      0.45,
       0.1944
      ],
      "part": "Drawer1"
@@ -8730,12 +9452,12 @@
     "Drawer2": {
      "position": [
       0,
-      -0.03,
+      -0.007,
       0.36
      ],
      "size": [
       1.02,
-      0.4,
+      0.45,
       0.1872
      ],
      "part": "Drawer2"
@@ -8743,12 +9465,12 @@
     "Drawer3": {
      "position": [
       0,
-      -0.03,
+      -0.007,
       0.64
      ],
      "size": [
       1.02,
-      0.4,
+      0.45,
       0.2016
      ],
      "part": "Drawer3"
@@ -10956,8 +11678,8 @@
      "axis": "z",
      "pivot": [
       0.2,
-      -0.2625,
-      0.9
+      -0.251,
+      0.885
      ],
      "limit": 110,
      "rest": 0.0
@@ -10973,7 +11695,7 @@
      "size": [
       0.32,
       0.4,
-      0.35
+      0.3
      ],
      "part": null
     },
@@ -10981,12 +11703,12 @@
      "position": [
       0,
       0,
-      0.03
+      0.056
      ],
      "size": [
       0.32,
       0.4,
-      1.25
+      1.23
      ],
      "part": null
     }
@@ -11128,17 +11850,17 @@
      "axis": "x",
      "pivot": [
       0.0,
-      -0.206,
-      1.05
+      -0.1995,
+      1.042
      ],
      "limit": 90,
      "rest": 0.0
     },
     "Flag": {
      "kind": "hinge",
-     "axis": "y",
+     "axis": "x",
      "pivot": [
-      0.1,
+      0.1045,
       0.0,
       1.2
      ],
@@ -11165,8 +11887,8 @@
     "Sound_Flag": {
      "kind": "sound",
      "position": [
-      0.06,
-      0.0,
+      0.0626,
+      -0.0036,
       1.0
      ],
      "event": "flag_clank",
@@ -11349,7 +12071,7 @@
      "axis": "z",
      "pivot": [
       -0.2,
-      -0.08,
+      -0.0695,
       0.0
      ],
      "limit": -110,
@@ -11379,7 +12101,7 @@
      "size": [
       0.34,
       0.1,
-      0.15
+      0.125
      ],
      "part": null
     }
@@ -11896,16 +12618,16 @@
       -0.2,
       0.435
      ],
-     "limit": -0.3,
+     "limit": -0.27,
      "rest": -0.0
     },
     "Door": {
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.21,
-      -0.21,
-      0.16
+      0.225,
+      -0.1975,
+      0.182
      ],
      "limit": 100,
      "rest": 0.0
@@ -11915,13 +12637,13 @@
     "Drawer1": {
      "position": [
       0,
-      -0.03,
-      0.35
+      -0.012,
+      0.363
      ],
      "size": [
       0.3,
-      0.3,
-      0.18
+      0.35,
+      0.16
      ],
      "part": "Drawer1"
     },
@@ -12161,8 +12883,8 @@
      "axis": "z",
      "pivot": [
       0.25,
-      -0.275,
-      0.3
+      -0.26,
+      0.315
      ],
      "limit": 110,
      "rest": 0.0
@@ -12748,8 +13470,8 @@
       0.02
      ],
      "size": [
-      0.52,
-      0.32,
+      0.47,
+      0.29,
       0.12
      ],
      "part": null
@@ -13971,8 +14693,8 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.5,
-      -0.2875,
+      -0.49,
+      -0.2766,
       0.955
      ],
      "limit": -110,
@@ -13982,8 +14704,8 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.5,
-      -0.2875,
+      0.49,
+      -0.2766,
       0.955
      ],
      "limit": 110,
@@ -14000,7 +14722,7 @@
      "size": [
       0.9,
       0.4,
-      0.74
+      0.72
      ],
      "part": null
     },
@@ -14008,12 +14730,12 @@
      "position": [
       0,
       0,
-      0.51
+      0.597
      ],
      "size": [
       0.9,
       0.45,
-      0.45
+      0.375
      ],
      "part": null
     },
@@ -14021,7 +14743,7 @@
      "position": [
       0,
       0,
-      0.06
+      0.07
      ],
      "size": [
       0.9,
@@ -14038,8 +14760,8 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.5,
-      -0.2875,
+      -0.49,
+      -0.2766,
       0.955
      ],
      "limit": -110,
@@ -14049,8 +14771,8 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.5,
-      -0.2875,
+      0.49,
+      -0.2766,
       0.955
      ],
      "limit": 110,
@@ -14067,7 +14789,7 @@
      "size": [
       0.9,
       0.4,
-      0.74
+      0.72
      ],
      "part": null
     },
@@ -14075,12 +14797,12 @@
      "position": [
       0,
       0,
-      0.51
+      0.645
      ],
      "size": [
       0.9,
       0.45,
-      0.45
+      0.33
      ],
      "part": null
     },
@@ -14088,12 +14810,12 @@
      "position": [
       0,
       0,
-      0.06
+      0.095
      ],
      "size": [
       0.9,
       0.45,
-      0.42
+      0.4
      ],
      "part": null
     }
@@ -14607,14 +15329,28 @@
      "axis": "x",
      "pivot": [
       0.0,
-      -0.37,
-      0.16
+      -0.36,
+      0.195
      ],
      "limit": -100,
-     "rest": 0.0
+     "rest": -0.0
     }
    },
-   "slots": {}
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      -0.19,
+      -0.17
+     ],
+     "size": [
+      1.4,
+      0.32,
+      0.32
+     ],
+     "part": null
+    }
+   }
   },
   "GO_Desk_Steel_01": {
    "parts": {
@@ -14652,7 +15388,47 @@
      "rest": 0.0
     }
    },
-   "slots": {}
+   "slots": {
+    "Drawer1": {
+     "position": [
+      0.57,
+      -0.06,
+      0.0597
+     ],
+     "size": [
+      0.33,
+      0.53,
+      0.17
+     ],
+     "part": "Drawer1"
+    },
+    "Drawer2": {
+     "position": [
+      0.57,
+      -0.06,
+      0.284
+     ],
+     "size": [
+      0.33,
+      0.53,
+      0.17
+     ],
+     "part": "Drawer2"
+    },
+    "Drawer3": {
+     "position": [
+      0.57,
+      -0.06,
+      0.5083
+     ],
+     "size": [
+      0.33,
+      0.53,
+      0.17
+     ],
+     "part": "Drawer3"
+    }
+   }
   },
   "GO_Desk_Wood_01": {
    "parts": {
@@ -14690,7 +15466,47 @@
      "rest": 0.0
     }
    },
-   "slots": {}
+   "slots": {
+    "Drawer1": {
+     "position": [
+      0.57,
+      -0.06,
+      0.0597
+     ],
+     "size": [
+      0.33,
+      0.53,
+      0.17
+     ],
+     "part": "Drawer1"
+    },
+    "Drawer2": {
+     "position": [
+      0.57,
+      -0.06,
+      0.284
+     ],
+     "size": [
+      0.33,
+      0.53,
+      0.17
+     ],
+     "part": "Drawer2"
+    },
+    "Drawer3": {
+     "position": [
+      0.57,
+      -0.06,
+      0.5083
+     ],
+     "size": [
+      0.33,
+      0.53,
+      0.17
+     ],
+     "part": "Drawer3"
+    }
+   }
   },
   "GO_FilingCabinet_01": {
    "parts": {
@@ -14702,8 +15518,8 @@
       -0.31,
       0.1778
      ],
-     "limit": -0.5,
-     "rest": 0.0
+     "limit": -0.43,
+     "rest": -0.0
     },
     "Drawer2": {
      "kind": "slide",
@@ -14713,8 +15529,8 @@
       -0.31,
       0.4992
      ],
-     "limit": -0.5,
-     "rest": 0.0
+     "limit": -0.43,
+     "rest": -0.0
     },
     "Drawer3": {
      "kind": "slide",
@@ -14724,8 +15540,8 @@
       -0.31,
       0.8207
      ],
-     "limit": -0.5,
-     "rest": 0.0
+     "limit": -0.43,
+     "rest": -0.0
     },
     "Drawer4": {
      "kind": "slide",
@@ -14735,11 +15551,64 @@
       -0.31,
       1.1422
      ],
-     "limit": -0.5,
-     "rest": 0.0
+     "limit": -0.43,
+     "rest": -0.0
     }
    },
-   "slots": {}
+   "slots": {
+    "Drawer1": {
+     "position": [
+      0,
+      -0.024,
+      0.0648
+     ],
+     "size": [
+      0.35,
+      0.57,
+      0.26
+     ],
+     "part": "Drawer1"
+    },
+    "Drawer2": {
+     "position": [
+      0,
+      -0.024,
+      0.3862
+     ],
+     "size": [
+      0.35,
+      0.57,
+      0.26
+     ],
+     "part": "Drawer2"
+    },
+    "Drawer3": {
+     "position": [
+      0,
+      -0.024,
+      0.7077
+     ],
+     "size": [
+      0.35,
+      0.57,
+      0.26
+     ],
+     "part": "Drawer3"
+    },
+    "Drawer4": {
+     "position": [
+      0,
+      -0.024,
+      1.0292
+     ],
+     "size": [
+      0.35,
+      0.57,
+      0.26
+     ],
+     "part": "Drawer4"
+    }
+   }
   },
   "GO_Printer_Desktop_01": {
    "parts": {
@@ -14914,6 +15783,36 @@
    },
    "slots": {}
   },
+  "GT_Crate_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.272,
+      0.4644
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.037
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
   "GT_HandTruck_01": {
    "parts": {
     "Wheels": {
@@ -15021,6 +15920,24 @@
       0.15,
       0.13,
       0.23
+     ],
+     "part": null
+    }
+   }
+  },
+  "GT_Wheelbarrow_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0.03,
+      0.37
+     ],
+     "size": [
+      0.28,
+      0.42,
+      0.2
      ],
      "part": null
     }
