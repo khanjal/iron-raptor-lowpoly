@@ -19482,11 +19482,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 716,
+   "triangles": 880,
    "size": [
-    0.307,
-    0.063,
-    0.479
+    0.245,
+    0.083,
+    0.328
    ],
    "glb": "models/GS_BaseballGlove_01.glb",
    "thumb": "thumbs/GS_BaseballGlove_01.png",
@@ -19661,19 +19661,24 @@
    ],
    "paintable": [
     {
-     "part": "Shaft",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
      "part": "Driver head",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
+     "part": "Shaft",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
      "part": "Grip",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Iron head",
+     "swatch": 88,
+     "hex": "#9EA3A6"
     }
    ]
   },
@@ -19691,11 +19696,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 752,
+   "triangles": 1144,
    "size": [
-    0.312,
-    0.252,
-    0.329
+    0.31,
+    0.255,
+    0.35
    ],
    "glb": "models/GS_FootballHelmet_01.glb",
    "thumb": "thumbs/GS_FootballHelmet_01.png",
@@ -19738,11 +19743,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 324,
+   "triangles": 538,
    "size": [
     1.584,
     0.029,
-    0.243
+    0.247
    ],
    "glb": "models/GS_HockeyStick_01.glb",
    "thumb": "thumbs/GS_HockeyStick_01.png",
@@ -20102,10 +20107,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1128,
+   "triangles": 1400,
    "size": [
     10.8,
-    2.58,
+    3.23,
     0.5
    ],
    "glb": "models/GS_VolleyballNet_01.glb",
@@ -20274,7 +20279,7 @@
    "interactive": true,
    "triangles": 332,
    "size": [
-    0.195,
+    0.188,
     0.016,
     0.098
    ],
@@ -20289,7 +20294,7 @@
       0
      ],
      "pivot": [
-      0.0,
+      0.036,
       0.0078,
       -0.0
      ],
@@ -20745,7 +20750,7 @@
    "interactive": false,
    "triangles": 184,
    "size": [
-    0.344,
+    0.335,
     0.046,
     0.12
    ],
@@ -21288,11 +21293,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 516,
+   "triangles": 528,
    "size": [
     0.24,
     0.215,
-    0.173
+    0.17
    ],
    "glb": "models/GT_CarBattery_01.glb",
    "thumb": "thumbs/GT_CarBattery_01.png",
@@ -21314,11 +21319,6 @@
      "part": "Label",
      "swatch": 104,
      "hex": "#F0EFE8"
-    },
-    {
-     "part": "Positive cap and stripe",
-     "swatch": 13,
-     "hex": "#B8443B"
     }
    ]
   },
@@ -21406,9 +21406,9 @@
    "interactive": false,
    "triangles": 700,
    "size": [
-    0.06,
+    0.07,
     0.253,
-    0.36
+    0.286
    ],
    "glb": "models/GT_CordlessDrill_01.glb",
    "thumb": "thumbs/GT_CordlessDrill_01.png",
@@ -21519,11 +21519,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 624,
+   "triangles": 632,
    "size": [
-    0.168,
-    0.189,
-    0.182
+    0.169,
+    0.188,
+    0.176
    ],
    "glb": "models/GT_PaintCan_01.glb",
    "thumb": "thumbs/GT_PaintCan_01.png",

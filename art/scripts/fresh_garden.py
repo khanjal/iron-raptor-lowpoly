@@ -78,24 +78,35 @@ def pitchfork():
     return p
 
 
+SHEAR_PIVOT = 0.036                                                 # from the middle: 6 cm of blade ahead of it, 13 cm of handle behind
+
+
+def sized(outline):
+    """A pruner outline drawn about its pivot, with the blades shortened and the handles lengthened to real proportions."""
+    return [(SHEAR_PIVOT + x * (0.6 if x > 0 else 1.33), y) for x, y in outline]
+
+
 @piece("PruningShears")
 def pruning_shears():
     """Bypass pruners lying open: red grips, a dark hooked blade below and the bright cutting blade above, which closes on it."""
     p = Prop("GT_PruningShears_01")
     frame_arm = [(0.012, -0.004), (0.008, 0.008), (-0.01, 0.006), (-0.03, -0.012), (-0.092, -0.033), (-0.09, -0.043), (-0.03, -0.028), (0.0, -0.013)]
     hook = [(-0.004, -0.004), (0.03, 0.002), (0.064, 0.016), (0.087, 0.012), (0.095, -0.002), (0.082, 0.004), (0.066, 0.006), (0.04, -0.01), (0.004, -0.011)]
+    frame_arm, hook = sized(frame_arm), sized(hook)
     prism(p, IRON, frame_arm, 0.001, 0.0072, bevel=0.001)
     prism(p, IRON, hook, 0.0016, 0.0066, bevel=0.001)
     grip = [(-0.033, -0.009), (-0.09, -0.029), (-0.097, -0.04), (-0.09, -0.049), (-0.03, -0.031)]
+    grip = sized(grip)
     prism(p, RED, grip, 0.0, 0.0075, bevel=0.0028)
-    with p.part("CuttingBlade", pivot=(0, 0, 0.0078), kind="hinge", axis="z", limit=17):
+    with p.part("CuttingBlade", pivot=(SHEAR_PIVOT, 0, 0.0078), kind="hinge", axis="z", limit=17):
         arm = [(y, -x) for y, x in ((0.01, -0.006), (0.008, 0.008), (-0.03, 0.028), (-0.09, 0.043), (-0.092, 0.033), (-0.03, 0.012), (-0.008, -0.008))]
-        arm = [(x, -y) for x, y in arm]
+        arm = sized([(x, -y) for x, y in arm])
         blade = [(-0.004, 0.006), (0.004, -0.012), (0.04, -0.018), (0.075, -0.015), (0.098, -0.003), (0.07, -0.001), (0.03, 0.006)]
+        blade = sized(blade)
         prism(p, IRON, arm, 0.0078, 0.0138, bevel=0.001)
         prism(p, STEEL, blade, 0.0084, 0.0126, bevel=0.001)
         prism(p, RED, [(x, -y) for x, y in grip], 0.0092, 0.0156, bevel=0.0028)
-        lathe(p, STEEL, [(0.0136, 0.0065), (0.0150, 0.0065)], n=8)
+        lathe(p, STEEL, [(0.0136, 0.0065), (0.0150, 0.0065)], centre=(SHEAR_PIVOT, 0), n=8)
     return p
 
 

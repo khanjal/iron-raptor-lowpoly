@@ -136,19 +136,19 @@ def _bb_corner(f, target, sx, sz, sw):
     return Vector((sx * math.cos(rho), math.sin(rho) * math.cos(th), sz * math.sin(rho) * math.sin(th)))
 
 
-def _bb_quarter(p, rows, corner, sx, sz, R, c, steps):
+def _bb_quarter(p, rows, corner, sx, sz, radius, c, steps):
     """The bands of one quarter of the ball, and its share of the equator seam at the front and back."""
     g = [[corner(k / steps, row, sx, sz) for k in range(steps + 1)] for row in rows]
     for n, (a, b) in enumerate(zip(g, g[1:])):
         colour = "black" if n == 3 else "basket_orange"
         for k in range(steps):
-            _sphere_face(p, colour, [a[k], a[k + 1], b[k + 1], b[k]], R, c)
+            _sphere_face(p, colour, [a[k], a[k + 1], b[k + 1], b[k]], radius, c)
 
 
-def _bb_equator(p, rows, corner, sx, R, c):
+def _bb_equator(p, rows, corner, sx, radius, c):
     for f in (0, 1):                                                 # the equator seam, front and back
         for a, b in zip(rows, rows[1:]):
-            _sphere_face(p, "black", [corner(f, a, sx, 1), corner(f, b, sx, 1), corner(f, b, sx, -1), corner(f, a, sx, -1)], R, c)
+            _sphere_face(p, "black", [corner(f, a, sx, 1), corner(f, b, sx, 1), corner(f, b, sx, -1), corner(f, a, sx, -1)], radius, c)
 
 
 @piece("Basketball")
@@ -271,16 +271,16 @@ def _by_length(point, samples=2000):
     return on_curve, length
 
 
-def _panel_strip(p, edge, first, pairs, count, across, R, c):
+def _panel_strip(p, edge, first, pairs, count, across, radius, c):
     """One dogbone panel between its two stitched edges, running from one of its ends to the other."""
     rows = [[edge[(first + 2 * k) % count].slerp(edge[(first - 2 * k) % count], j / across) for j in range(across + 1)] for k in range(pairs // 2 + 1)]
     for k, (r0, r1) in enumerate(zip(rows, rows[1:])):
         for j in range(1, across - 1):
-            _sphere_face(p, "label_white", [r0[j], r0[j + 1], r1[j + 1], r1[j]], R, c)
+            _sphere_face(p, "label_white", [r0[j], r0[j + 1], r1[j + 1], r1[j]], radius, c)
         for j0, j1, mid in ((0, 1, edge[(first + 2 * k + 1) % count]), (across, across - 1, edge[(first - 2 * k - 1) % count])):
-            _sphere_face(p, "label_white", [r0[j0], mid, r0[j1]], R, c)
-            _sphere_face(p, "label_white", [mid, r1[j0], r1[j1]], R, c)
-            _sphere_face(p, "label_white", [mid, r1[j1], r0[j1]], R, c)
+            _sphere_face(p, "label_white", [r0[j0], mid, r0[j1]], radius, c)
+            _sphere_face(p, "label_white", [mid, r1[j0], r1[j1]], radius, c)
+            _sphere_face(p, "label_white", [mid, r1[j1], r0[j1]], radius, c)
 
 
 @piece("Baseball")
@@ -369,7 +369,7 @@ def football():
     return p
 
 
-def _volley_end(p, colour, face, strip, us, vs, at, R, c):
+def _volley_end(p, colour, face, strip, us, vs, at, radius, c):
     """The side that meets the next face's strip ends: it takes that face's corners, so the two faces share every point and nothing gapes."""
     edge, inner = strip
     a = b = 0
@@ -380,20 +380,20 @@ def _volley_end(p, colour, face, strip, us, vs, at, R, c):
         else:
             tri = [at(face, edge, us[a]), at(face, inner, vs[b + 1]), at(face, inner, vs[b])]
             b += 1
-        _sphere_face(p, colour, tri, R, c)
+        _sphere_face(p, colour, tri, radius, c)
 
 
-def _volley_face(p, face, us, vs, at, R, c):
+def _volley_face(p, face, us, vs, at, radius, c):
     """One side of the cube: its three panels side by side, with the seam round each."""
     for i, (u0, u1) in enumerate(zip(us, us[1:])):
         panel = "label_blue" if i in (4, 5) else "paint_yellow"
         colour = "fabric_grey" if i in (0, 3, 6, 9) else panel
         if i in (0, len(us) - 2):
-            _volley_end(p, colour, face, (u0, u1) if i == 0 else (u1, u0), us, vs, at, R, c)
+            _volley_end(p, colour, face, (u0, u1) if i == 0 else (u1, u0), us, vs, at, radius, c)
             continue
         for j, (v0, v1) in enumerate(zip(vs, vs[1:])):
             _sphere_face(p, "fabric_grey" if j in (0, len(vs) - 2) else colour,
-                         [at(face, u0, v0), at(face, u1, v0), at(face, u1, v1), at(face, u0, v1)], R, c)
+                         [at(face, u0, v0), at(face, u1, v0), at(face, u1, v1), at(face, u0, v1)], radius, c)
 
 
 @piece("Volleyball")

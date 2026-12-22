@@ -106,31 +106,48 @@ def baseball_bat():
     return p
 
 
+def oval_ring(cy, hx, hy, z, n=14):
+    return [(hx * cos(2 * pi * k / n), cy + hy * sin(2 * pi * k / n), z) for k in range(n)]
+
+
+def glove_pocket(p):
+    """The cupped palm: a thick bowl resting on its bottom, its rim raised all round, with a suede patch in the hollow."""
+    skin(p, LEATHER, [oval_ring(-0.045, hx, hy, z) for hx, hy, z in (
+        (0.04, 0.04, 0.0), (0.075, 0.07, 0.008), (0.092, 0.088, 0.032), (0.084, 0.08, 0.046), (0.07, 0.066, 0.032), (0.045, 0.043, 0.018))])
+    skin(p, SUEDE, [oval_ring(-0.045, 0.048, 0.046, 0.017), oval_ring(-0.045, 0.043, 0.041, 0.022)])
+
+
+def glove_web(p):
+    """The webbing between thumb and index finger: a leather panel, a strip along its top and two laces across."""
+    thumb = [(-0.092, -0.03, 0.038), (-0.106, 0.035, 0.052), (-0.104, 0.095, 0.066)]
+    index = [(-0.045, -0.01, 0.032), (-0.047, 0.06, 0.042), (-0.048, 0.12, 0.062)]
+    rings = [[(a[0], a[1], a[2] - 0.006), (b[0], b[1], b[2] - 0.006), (b[0], b[1], b[2] + 0.002), (a[0], a[1], a[2] + 0.002)]
+             for a, b in zip(thumb, index)]
+    skin(p, SUEDE, rings)
+    sweep(p, SUEDE, [thumb[2], (-0.078, 0.122, 0.07), index[2]], 0.008, n=6)
+    for k in (0, 1):
+        a, b = (Vector(line[k]).lerp(Vector(line[k + 1]), 0.6) for line in (thumb, index))
+        sweep(p, WOOD, [(a.x, a.y, a.z + 0.004), (b.x, b.y, b.z + 0.004)], 0.004, n=4)
+
+
 @piece("BaseballGlove")
 def baseball_glove():
-    """A fielder's glove lying palm up: four thick fingers fanned from a cupped palm, a long thumb, a laced web between them and a
-    wrist strap."""
+    """A fielder's glove, 30 cm, lying on its back: a cupped pocket, four fingers side by side and laced, a thumb, webbing and a strapped wrist."""
     p = Prop("GS_BaseballGlove_01")
-    palm = [(-0.085, -0.14), (0.05, -0.14), (0.094, -0.05), (0.09, 0.09), (-0.07, 0.095), (-0.105, 0.02), (-0.11, -0.07)]
-    prism(p, LEATHER, palm, 0.0, 0.03, bevel=0.01)
-    prism(p, SUEDE, [(-0.06, -0.085), (0.035, -0.085), (0.06, -0.01), (0.05, 0.055), (-0.04, 0.06), (-0.075, -0.01)], 0.027, 0.035, bevel=0.003)
-    fingers = [(0.062, 0.072, 0.228), (0.018, 0.024, 0.282), (-0.028, -0.028, 0.296), (-0.072, -0.078, 0.254)]
-    joined = [(-0.092, 0.02), (0.088, 0.02), (0.086, 0.19), (0.028, 0.245), (-0.03, 0.26), (-0.088, 0.22)]     # no gaps between the fingers
-    prism(p, LEATHER, joined, 0.008, 0.028, bevel=0.004)
-    prism(p, SUEDE, [(-0.075, -0.11), (-0.185, 0.04), (-0.19, 0.15), (-0.14, 0.2), (-0.08, 0.2), (-0.06, 0.03)], 0.012, 0.024, bevel=0.003)
-    for x, tip_x, tip_y in fingers:
-        mid = ((x + tip_x) / 2, (0.05 + tip_y) / 2 + 0.01, 0.025)
-        sweep(p, LEATHER, [(x, 0.04, 0.0232), mid, (tip_x, tip_y - 0.022, 0.033), (tip_x * 0.97, tip_y, 0.047)], [0.025, 0.0245, 0.023, 0.016], n=8)
-    for (x0, t0, y0), (x1, t1, y1) in zip(fingers, fingers[1:]):
-        y = min(y0, y1) - 0.055
-        sweep(p, WOOD, [((x0 + t0) / 2, y, 0.049), ((x1 + t1) / 2, y, 0.049)], 0.0045, n=4)
-    sweep(p, LEATHER, [(-0.07, -0.1, 0.0322), (-0.145, -0.04, 0.0312), (-0.19, 0.06, 0.035), (-0.195, 0.14, 0.047)], [0.033, 0.03, 0.025, 0.017], n=8)
-    for k in range(4):                                                          # the web: laces from the thumb to the first finger
-        y = 0.045 + k * 0.038
-        sweep(p, WOOD, [(-0.187, y, 0.04), (-0.085, y + 0.02, 0.033)], 0.005, n=4)
-    sweep(p, SUEDE, [(-0.19, 0.04, 0.045), (-0.19, 0.15, 0.052), (-0.14, 0.2, 0.05), (-0.09, 0.21, 0.04)], 0.009, n=4)
-    block(p, SUEDE, (-0.09, -0.175, 0.004), (0.055, -0.125, 0.052), cut=0.012)
-    block(p, "wood_dark", (-0.05, -0.172, 0.05), (0.015, -0.13, 0.058), cut=0.006)
+    glove_pocket(p)
+    fingers = [(-0.033, -0.037, 0.142, 0.071), (0.005, 0.006, 0.152, 0.074), (0.043, 0.049, 0.14, 0.07), (0.079, 0.09, 0.112, 0.064)]
+    for x, tip_x, tip_y, tip_z in fingers:
+        sweep(p, LEATHER, [(x, -0.025, 0.033), ((x + tip_x) / 2, 0.05, 0.031), (tip_x, tip_y - 0.035, 0.043), (tip_x, tip_y - 0.008, 0.059),
+                           (tip_x, tip_y, tip_z)], [0.022, 0.022, 0.021, 0.019, 0.012], n=8)
+    for (_, t0, y0, z0), (_, t1, y1, z1) in zip(fingers, fingers[1:]):
+        y, z = min(y0, y1) - 0.035, min(z0, z1) - 0.009
+        sweep(p, WOOD, [(t0, y, z), ((t0 + t1) / 2, y + 0.006, z + 0.003), (t1, y, z)], 0.0038, n=4)
+    sweep(p, LEATHER, [(-0.045, -0.1, 0.028), (-0.092, -0.06, 0.036), (-0.114, 0.015, 0.051), (-0.108, 0.082, 0.067), (-0.103, 0.1, 0.072)],
+          [0.027, 0.026, 0.022, 0.017, 0.011], n=8)
+    glove_web(p)
+    sweep(p, LEATHER, [(-0.052, -0.112, 0.024), (-0.062, -0.14, 0.022), (-0.046, -0.148, 0.05)], 0.02, n=8)             # the open wrist: two sides
+    sweep(p, LEATHER, [(0.05, -0.112, 0.024), (0.062, -0.14, 0.022), (0.046, -0.148, 0.05)], 0.02, n=8)
+    block(p, SUEDE, (-0.056, -0.156, 0.05), (0.056, -0.136, 0.064), cut=0.004)                                         # and the strap over it
     return p
 
 
@@ -169,6 +186,9 @@ def frisbee():
     return p
 
 
+IRON_HEAD = "siding_grey"
+
+
 @piece("GolfClub")
 def golf_club():
     """A golf club lying along X: grip, steel shaft and a hosel into a driver head or an angled iron."""
@@ -181,47 +201,58 @@ def golf_club():
         sweep(q, IRON, [(0.455, 0, 0.016), (0.49, 0.0, 0.022)], 0.009, n=6)
         head = [(0.476, -0.014), (0.53, -0.014), (0.545, 0.02), (0.542, 0.078), (0.52, 0.106), (0.49, 0.1), (0.472, 0.066), (0.47, 0.016)]
         prism(q, IRON, head, 0.0, 0.064, bevel=0.014)
-        prism(q, STEEL, [(0.488, 0.006), (0.524, 0.006), (0.528, 0.03), (0.524, 0.07), (0.492, 0.074), (0.484, 0.04)], 0.063, 0.066)
+        prism(q, IRON, [(0.488, 0.006), (0.524, 0.006), (0.528, 0.03), (0.524, 0.07), (0.492, 0.074), (0.484, 0.04)], 0.063, 0.066)
         for y in (0.028, 0.04, 0.052):
             sweep(q, IRON, [(0.494, y, 0.066), (0.518, y, 0.066)], 0.0018, n=4)
 
     def iron(q):
-        sweep(q, STEEL, [(0.455, 0, 0.016), (0.51, 0.006, 0.017)], 0.0085, n=6)
+        sweep(q, IRON_HEAD, [(0.455, 0, 0.016), (0.51, 0.006, 0.017)], 0.0085, n=6)
         face = [(0.5, -0.006), (0.524, -0.012), (0.56, 0.04), (0.554, 0.075), (0.524, 0.062), (0.5, 0.012)]
-        prism(q, STEEL, face, 0.004, 0.024, bevel=0.004)
+        prism(q, IRON_HEAD, face, 0.004, 0.024, bevel=0.004)
         for k in range(3):
             y = 0.016 + k * 0.013
-            sweep(q, IRON, [(0.515, y, 0.024), (0.546, y, 0.024)], 0.0026, n=4)
+            sweep(q, IRON_HEAD, [(0.515, y, 0.024), (0.546, y, 0.024)], 0.0026, n=4)
     option(p, "Head", "Driver", True, 0, driver)
     option(p, "Head", "Iron", False, 1, iron)
     return p
 
 
+# the shell ring by ring from the rim to the crown: height, half width, half depth
+SHELL = [(0.0, 0.11, 0.116), (0.035, 0.129, 0.135), (0.075, 0.141, 0.146), (0.12, 0.146, 0.151), (0.17, 0.138, 0.142),
+         (0.213, 0.11, 0.114), (0.242, 0.068, 0.072), (0.252, 0.03, 0.033)]
+CROWN = len(SHELL) - 1
+OPEN_FACE = (-45.0, -22.5, 0.0, 22.5)                               # the cells left out below the brow, by their left edge
+BROW = 4
+
+
 def helmet_point(azimuth, level, inner):
-    """A point on the helmet's shell: `azimuth` in degrees round from the front (-Y), `level` 0 (bottom rim) to 5 (crown)."""
-    z, hx, hy = [(0.0, 0.118, 0.122), (0.06, 0.14, 0.141), (0.115, 0.143, 0.147), (0.17, 0.138, 0.14), (0.218, 0.11, 0.112),
-                 (0.249, 0.045, 0.05)][level]
+    """A point on the shell: `azimuth` in degrees round from the front (-Y), `level` 0 (rim) to CROWN. The jaw flaps come forward at the bottom
+    and the rim rises behind them, under the ears."""
+    z, hx, hy = SHELL[level]
+    turn = abs((azimuth + 180) % 360 - 180)
+    if level == 0:
+        z = {90: 0.03, 112: 0.026, 135: 0.016, 157: 0.012, 180: 0.012}.get(int(turn), z)
+    if turn == 45 and level < 3:
+        turn = (27, 30, 38)[level]
+        azimuth = turn if (azimuth + 180) % 360 - 180 > 0 else -turn
     if inner:
-        z, hx, hy = min(z, 0.237), hx - 0.012, hy - 0.012
+        z, hx, hy = min(z, 0.24), hx - 0.012, hy - 0.012
     a = radians(azimuth)
     return (hx * sin(a), 0.0 - hy * cos(a), z)
-
-
-OPEN_FACE = (-45.0, -22.5, 0.0, 22.5)
 
 
 def _close_edges(bm, cells, corners, i, j, vert):
     """Join the outside to the lining along every side of cell (i, j) that has no neighbouring cell (the crown's ring closes itself)."""
     for k, neighbour in enumerate(((i, j - 1), ((i + 1) % 16, j), (i, j + 1), ((i - 1) % 16, j))):
         a, b = corners[k], corners[(k + 1) % 4]
-        if neighbour not in cells and neighbour[1] != 5:
+        if neighbour not in cells and neighbour[1] != CROWN:
             bm.faces.new((vert(*b, False), vert(*a, False), vert(*a, True, bm), vert(*b, True, bm)))
 
 
 def helmet_shell(p):
     """A thick shell, open underneath and at the face; the same grid inside and out, joined along every open edge."""
     azimuths = [-180 + k * 22.5 for k in range(16)]
-    cells = {(i, j) for i in range(16) for j in range(5) if not (j < 3 and azimuths[i] in OPEN_FACE)}
+    cells = {(i, j) for i in range(16) for j in range(CROWN) if not (j < BROW and azimuths[i] in OPEN_FACE)}
     bm, lining = p._bm(BLUE), p._bm(BLACK)
     made = {}
 
@@ -237,13 +268,13 @@ def helmet_shell(p):
         lining.faces.new([vert(a, b, True) for a, b in reversed(corners)])
         _close_edges(bm, cells, corners, i, j, vert)
     for inner in (False, True):
-        ring = [vert(i, 5, inner) for i in range(16)]
+        ring = [vert(i, CROWN, inner) for i in range(16)]
         (lining if inner else bm).faces.new(ring[::-1] if inner else ring)
 
 
 def helmet_stripe(p, half=0.012, proud=0.0027):
     """A white band lying on the shell's middle ridge, facet by facet, from the top of the face opening over to the back rim."""
-    ridge = [(0, level) for level in (3, 4, 5)] + [(180, level) for level in (5, 4, 3, 2, 1, 0)]
+    ridge = [(0, level) for level in range(BROW, CROWN + 1)] + [(180, level) for level in range(CROWN, -1, -1)]
     mids = [Vector(helmet_point(a, level, False)) for a, level in ridge]
     rings = []
     for i, ((azimuth, level), mid) in enumerate(zip(ridge, mids)):
@@ -266,15 +297,31 @@ def football_helmet():
     helmet_shell(p)
     helmet_stripe(p)
     for side in (-1, 1):
-        lathe(p, BLACK, [(side * 0.135, 0.028), (side * 0.148, 0.024)], centre=(0.01, 0.09), axis="x", n=10)
-        lathe(p, STEEL, [(side * 0.148, 0.008), (side * 0.156, 0.006)], centre=(0.01, 0.09), axis="x", n=6)
-        sweep(p, STEEL, [(side * 0.128, -0.06, 0.115), (side * 0.105, -0.145, 0.098), (side * 0.06, -0.171, 0.094), (0, -0.173, 0.093)],
-              0.006, n=5)
-        sweep(p, STEEL, [(side * 0.115, -0.07, 0.045), (side * 0.092, -0.14, 0.046), (side * 0.052, -0.168, 0.046), (0, -0.171, 0.046)],
-              0.006, n=5)
-        sweep(p, STEEL, [(side * 0.055, -0.168, 0.045), (side * 0.062, -0.17, 0.095)], 0.0055, n=5)
-    sweep(p, STEEL, [(0, -0.171, 0.043), (0, -0.173, 0.096)], 0.0055, n=5)
+        lathe(p, BLACK, [(side * 0.141, 0.027), (side * 0.149, 0.023)], centre=(0.012, 0.092), axis="x", n=10)          # the ear hole
+        lathe(p, STEEL, [(side * 0.149, 0.008), (side * 0.155, 0.006)], centre=(0.012, 0.092), axis="x", n=6)
+        upper, lower = (Vector(helmet_point(side * 67.5, level, False)) for level in (3, 1))
+        for bolt in (upper, lower):
+            block(p, STEEL, tuple(c - 0.008 for c in bolt), tuple(c + 0.008 for c in bolt), cut=0.004)              # bolted on at the sides
+        sweep(p, STEEL, [tuple(upper), (side * 0.11, -0.15, 0.1), (side * 0.06, -0.186, 0.095), (0, -0.19, 0.094)], 0.006, n=5)
+        sweep(p, STEEL, [tuple(lower), (side * 0.092, -0.145, 0.03), (side * 0.05, -0.178, 0.033), (0, -0.182, 0.034)], 0.006, n=5)
+        sweep(p, STEEL, [(side * 0.055, -0.18, 0.033), (side * 0.062, -0.185, 0.095)], 0.0055, n=5)
+    sweep(p, STEEL, [(0, -0.182, 0.032), (0, -0.19, 0.096)], 0.0055, n=5)
     return p
+
+
+BLADE_TOP = [(0.6, 0.018), (0.635, -0.022), (0.722, -0.085), (0.822, -0.172)]
+BLADE_SOLE = [(0.584, -0.03), (0.596, -0.067), (0.675, -0.138), (0.79, -0.226)]
+
+
+def blade_section(at):
+    """A cross-section of the hockey blade, `at` 0 (the neck) to 3 (the toe): a flat bar with its corners taken off."""
+    i = min(int(at), 2)
+    f = at - i
+    top, sole = (Vector((*line[i], 0)).lerp(Vector((*line[i + 1], 0)), f) for line in (BLADE_TOP, BLADE_SOLE))
+    inward = (top - sole).normalized() * 0.003
+    flat = [(sole, 0.007), (sole + inward, 0.004), (top - inward, 0.004), (top, 0.007), (top, 0.022), (top - inward, 0.025),
+            (sole + inward, 0.025), (sole, 0.022)]
+    return [(q.x, q.y, z) for q, z in flat]
 
 
 @piece("HockeyStick")
@@ -284,13 +331,10 @@ def hockey_stick():
     block(p, WOOD, (-0.76, -0.012, 0.002), (0.55, 0.018, 0.027), cut=0.004)
     block(p, BLACK, (-0.55, -0.0126, 0.0015), (0.35, 0.0186, 0.0275), cut=0.0042)
     block(p, WHITE, (-0.762, -0.015, 0.0), (-0.68, 0.021, 0.029), cut=0.006)
-    blade = [(0.54, 0.018), (0.54, -0.012), (0.584, -0.03), (0.596, -0.067), (0.675, -0.138), (0.777, -0.22), (0.815, -0.222), (0.822, -0.172),
-             (0.722, -0.085), (0.635, -0.022), (0.6, 0.018)]
-    prism(p, WOOD, blade, 0.004, 0.025, bevel=0.003)
-    for k in range(5):                                                          # tape wound round the blade, across it
-        x, y = 0.662 + k * 0.026, -0.078 - k * 0.023
-        band = [(x - 0.023, y - 0.026), (x - 0.0142, y - 0.0339), (x + 0.0262, y + 0.0211), (x + 0.0174, y + 0.029)]
-        prism(p, WHITE, band, 0.0246, 0.0262)
+    prism(p, WOOD, [(0.54, 0.018), (0.54, -0.012), (0.584, -0.03), (0.6, 0.018)], 0.004, 0.025, bevel=0.003)          # the neck
+    skin(p, WOOD, [blade_section(0.0), blade_section(1.0)])                                                            # the heel
+    for k in range(11):                                                         # tape wound right round: every other band of the blade is white
+        skin(p, WHITE if k % 2 else WOOD, [blade_section(1 + 2 * k / 11), blade_section(1 + 2 * (k + 1) / 11)])
     return p
 
 

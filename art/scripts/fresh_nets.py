@@ -152,9 +152,9 @@ def volleyball_net():
         for z in (low + 0.025, high - 0.035):
             cord(p, BLACK, [(s * half, 0, z), (x, 0, z)], 0.012)
         block(p, WHITE, (s * half - 0.025, -0.012, low), (s * half + 0.025, 0.012, high))
-        for k in range(4):
-            z = high - 0.25 + k * 0.1
-            lathe(p, RED if k % 2 == 0 else WHITE, [(z, 0.012), (z + 0.1, 0.012)], centre=(s * (half - 0.25), -0.022), n=6)
+        for k in range(18):                                        # a 1.8 m antenna in 10 cm bands, from the net's foot to 80 cm above it
+            z = low + k * 0.1
+            lathe(p, RED if k % 2 else WHITE, [(z, 0.007), (z + 0.1, 0.007)], centre=(s * half, -0.018), n=4)
     block(p, WHITE, (-half, -0.011, high - 0.07), (half, 0.011, high))
     block(p, WHITE, (-half, -0.01, low), (half, 0.01, low + 0.05))
     mesh(p, BLACK, [(-half, 0, high - 0.07), (half, 0, high - 0.07), (half, 0, low + 0.05), (-half, 0, low + 0.05)], 68, 7, 0.0048)

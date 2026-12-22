@@ -59,8 +59,8 @@ def car_battery():
     block(p, BLACK, (-0.12, -0.085, 0.0), (0.12, 0.085, 0.02), cut=0.006)
     block(p, BLACK, (-0.116, -0.081, 0.018), (0.116, 0.081, 0.17), cut=0.01)
     block(p, IRON, (-0.12, -0.085, 0.166), (0.12, 0.085, 0.19), cut=0.008)
-    block(p, "label_white", (-0.085, -0.087, 0.05), (0.085, -0.079, 0.135))
-    block(p, "cloth_red", (-0.0865, -0.0885, 0.06), (0.0865, -0.0795, 0.078))
+    for z0, z1, colour in ((0.05, 0.06, "label_white"), (0.06, 0.078, "cloth_red"), (0.078, 0.135, "label_white")):
+        block(p, colour, (-0.085, -0.0813, z0), (0.085, -0.079, z1))                 # printed bands, their edges sunk into the case
     for k in range(6):
         lathe(p, BLACK, [(0.188, 0.012), (0.196, 0.011)], centre=(-0.072 + k * 0.029, 0.035), n=8)
     for side, colour in ((-1, IRON), (1, "cloth_red")):
@@ -76,10 +76,10 @@ def cord_reel():
     for x in (-0.128, 0.128):
         sweep(p, BLACK, [(x, -0.068, 0.0085), (x, 0.068, 0.0085)], 0.012, n=4)
     for y in (-0.068, 0.068):
-        sweep(p, BLACK, [(-0.128, y, 0.0085), (-0.045, y, 0.02), (0, y, 0.15), (0, y * 0.92, 0.3)], 0.009, n=4)
+        sweep(p, BLACK, [(-0.128, y, 0.0085), (-0.045, y, 0.02), (0, y, 0.15), (0, y, 0.3)], 0.009, n=4)
         sweep(p, BLACK, [(0.128, y, 0.0085), (0.045, y, 0.02), (0, y, 0.15)], 0.0085, n=4)
     tube(p, BLACK, "y", [(-0.072, 0.014, 0.014, 0, 0.315), (0.072, 0.014, 0.014, 0, 0.315)], n=8)
-    for y in (-0.063, 0.063):
+    for y in (-0.068, 0.068):
         sweep(p, BLACK, [(0, y, 0.29), (0, y, 0.318)], 0.009, n=6)
     lathe(p, IRON, [(-0.08, 0.012), (0.08, 0.012)], centre=(0, 0.15), axis="y", n=8)
     with p.part("Drum", pivot=(0, 0, 0.15), kind="spin", axis="y", limit=360):
@@ -90,11 +90,11 @@ def cord_reel():
         lathe(p, CORD, wound, centre=(0, 0.15), axis="y", n=12)
         sweep(p, CORD, [(0.02, 0.0, 0.249), (0.068, 0.008, 0.234), (0.092, 0.015, 0.208)], 0.007, n=5)
         sweep(p, BLACK, [(0.088, 0.014, 0.213), (0.106, 0.018, 0.181)], 0.0125, n=8)                 # the plug, lying on the winding
-        sweep(p, BLACK, [(0.075, -0.054, 0.19), (0.075, -0.0565, 0.19)], 0.011, n=8)                # the winding knob
+        sweep(p, BLACK, [(0.075, -0.054, 0.19), (0.075, -0.0575, 0.19)], 0.011, n=8)                # the winding knob
         for x in (-0.042, 0.042):                                                                  # the sockets on the front face
-            lathe(p, BLACK, [(-0.0568, 0.019), (-0.054, 0.019)], centre=(x, 0.1), axis="y", n=10)
+            lathe(p, BLACK, [(-0.0563, 0.019), (-0.054, 0.019)], centre=(x, 0.1), axis="y", n=10)
             for dx in (-0.007, 0.007):
-                lathe(p, IRON, [(-0.0575, 0.003), (-0.056, 0.003)], centre=(x + dx, 0.1), axis="y", n=5)
+                lathe(p, IRON, [(-0.0571, 0.003), (-0.0555, 0.003)], centre=(x + dx, 0.1), axis="y", n=5)
     return p
 
 
@@ -130,8 +130,8 @@ def paint_can():
           -0.0835, -0.078, plane="y")
     for side in (-1, 1):
         lathe(p, IRON, [(side * 0.076, 0.009), (side * 0.084, 0.009)], centre=(0, 0.15), axis="x", n=6)
-    sweep(p, IRON, [(-0.082, 0, 0.15), (-0.08, -0.07, 0.172), (-0.04, -0.095, 0.186), (0.04, -0.095, 0.186), (0.08, -0.07, 0.172), (0.082, 0, 0.15)],
-          0.003, n=4)
+    hang = [(0.089 * cos(radians(a)), -0.089 * sin(radians(a)), 0.15 - 0.072 * sin(radians(a))) for a in (35, 62, 90, 118, 145)]
+    sweep(p, IRON, [(0.082, 0, 0.15)] + hang + [(-0.082, 0, 0.15)], 0.003, n=4)          # the bail, hanging down the front
     with p.part("Lid", pivot=(0, 0, 0.176), kind="slide", axis="z", limit=0.1):
         lathe(p, STEEL, [(0.1762, 0.083), (0.184, 0.083), (0.187, 0.072), (0.183, 0.066), (0.183, 0.045), (0.188, 0.04)], n=12)
     p.slot("Inside", (0, 0, 0.12), (0.13, 0.13, 0.05))

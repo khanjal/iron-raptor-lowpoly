@@ -779,8 +779,7 @@
  "GT_CarBattery_01": {
   "$main": "Case",
   "metal_dark": "Top cover",
-  "label_white": "Label",
-  "cloth_red": "Positive cap and stripe"
+  "label_white": "Label"
  },
  "GT_CordReel_01": {
   "$main": "Reel",
@@ -839,9 +838,10 @@
   "$main": "Disc"
  },
  "GS_GolfClub_01": {
-  "$main": "Shaft",
-  "metal_dark": "Driver head",
-  "black": "Grip"
+  "$main": "Driver head",
+  "metal_galv": "Shaft",
+  "black": "Grip",
+  "siding_grey": "Iron head"
  },
  "GS_FootballHelmet_01": {
   "$main": "Shell",
