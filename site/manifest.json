@@ -4493,11 +4493,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 106542,
+   "triangles": 111938,
    "size": [
-    86.12,
+    88.13,
     21.03,
-    25.19
+    27.2
    ],
    "glb": "models/GB_Hospital_01.glb",
    "thumb": "thumbs/GB_Hospital_01.png",
@@ -4510,11 +4510,11 @@
       0
      ],
      "pivot": [
-      -13.761,
+      -14.041,
       0.15,
       10.322
      ],
-     "limit": -0.9,
+     "limit": -1.46,
      "rest": 0.0
     },
     "MainDoor_R": {
@@ -4525,11 +4525,11 @@
       0
      ],
      "pivot": [
-      -12.8105,
+      -12.5305,
       0.15,
       10.322
      ],
-     "limit": 0.9,
+     "limit": 1.46,
      "rest": 0.0
     },
     "WaitingDoor_L": {
@@ -9436,7 +9436,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 21420,
+   "triangles": 21696,
    "size": [
     29.48,
     11.65,

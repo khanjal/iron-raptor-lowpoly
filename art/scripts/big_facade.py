@@ -1,4 +1,4 @@
-"""Facade pieces a style chooses for a walk-through building: a painted skin (panel joints, ribbon windows, a cross), sliding glass doors, a glass
+"""Facade pieces a style chooses for a walk-through building: a painted skin (panel joints, ribbon windows, a hospital sign), sliding glass doors, a glass
 entrance, a canopy on posts, a plant room and a helipad. Built like big_parts.py, out of closed solids in plan coordinates; callers pass `colours`.
 """
 
@@ -16,27 +16,28 @@ PANEL_OVER = 0.05               # how far a shut sliding leaf laps over the wall
 HEAD = bp.LEAF_H + 0.05         # a sliding leaf's top
 
 
-def cross_cuts(mark):
-    """(cuts along the wall, cuts in z) of a cross: mark = (u, z of its middle, the field's side)."""
+def mark_cuts(mark):
+    """(cuts along the wall, cuts in z) of a hospital sign, a white H on a blue square: mark = (u, z of its middle, the square's side)."""
     u, z, side = mark
-    edges = (-side / 2, -side * 0.35, -side * 0.11, side * 0.11, side * 0.35, side / 2)
-    return [u + e for e in edges], [z + e for e in edges]
+    across = (-side / 2, -side * 0.3, -side * 0.16, side * 0.16, side * 0.3, side / 2)
+    up = (-side / 2, -side * 0.36, -side * 0.07, side * 0.07, side * 0.36, side / 2)
+    return [u + e for e in across], [z + e for e in up]
 
 
-def cross_colour(mark, u, z, colours):
-    """The colour of a cross's field at (u, z), or None outside it."""
+def mark_colour(mark, u, z, colours):
+    """The colour of the sign at (u, z), or None outside it."""
     mu, mz, side = mark
     du, dz = abs(u - mu), abs(z - mz)
     if du > side / 2 or dz > side / 2:
         return None
-    arm, reach = side * 0.11, side * 0.35
-    return colours["cross"] if (du < arm and dz < reach) or (dz < arm and du < reach) else colours["cross_field"]
+    letter = du < side * 0.3 and dz < side * 0.36 and (du > side * 0.16 or dz < side * 0.07)
+    return colours["mark" if letter else "mark_field"]
 
 
 class Skin:
     """What the outer face of one stretch of wall shows. joints: the step between upright joints; dark: [(u0, u1, z0, z1)], the fields in the
     colour of the window frames (the ribbon between a storey's windows, the panels of a glass front); level: the height of a level joint or None;
-    marks: crosses on this wall."""
+    marks: hospital signs on this wall."""
 
     def __init__(self, colours, step=None, dark=(), level=None, marks=()):
         self.colours, self.step, self.dark, self.level, self.marks = colours, step, dark, level, marks
@@ -53,14 +54,14 @@ class Skin:
         if self.level is not None:
             up += [self.level - JOINT_W / 2, self.level + JOINT_W / 2]
         for mark in self.marks:
-            a, b = cross_cuts(mark)
+            a, b = mark_cuts(mark)
             along += a
             up += b
         return [u for u in along if span[0] < u < span[1]], [h for h in up if z[0] < h < z[1]]
 
     def colour(self, u, z):
         for mark in self.marks:
-            found = cross_colour(mark, u, z, self.colours)
+            found = mark_colour(mark, u, z, self.colours)
             if found:
                 return found
         if any(a < u < b and low < z < high for a, b, low, high in self.dark):
@@ -92,27 +93,37 @@ def sliding_doors(body, leaves, loc, width, colours):
 
 
 def glass_front(body, loc, spec, colours):
-    """The fixed glazing of a glass entrance in an opening spec[K_OPENING] wide and spec["height"] high, round a doorway spec["door"] wide.
-    loc: a from the opening's middle, b outwards from the wall's outer face, z from the floor."""
+    """The fixed glazing of a glass entrance in an opening spec[K_OPENING] wide and spec["height"] high, round a doorway spec["door"] wide: bays
+    between posts spec["post"] wide at spec["posts"] (from the opening's middle), lights about spec["light"] wide, a sill rail 0.1 high and a
+    row of lights over the door head. loc: a from the opening's middle, b outwards from the wall's outer face, z from the floor."""
     half, door, top = spec[K_OPENING] / 2, spec["door"] / 2, spec["height"]
-    frame, wall = colours[FRAME], spec["wall"]
-    plane = (-wall / 2 - 0.03, -wall / 2 + 0.03)
-    pane = (-wall / 2 - 0.006, -wall / 2 + 0.006)
+    wall, post = spec["wall"], spec["post"] / 2
+    plane = (-0.08, -0.02)                                                      # as near the face as the windows stand
+    pane = (-0.056, -0.044)
     over = bp.LEAF_H + bp.HEAD_GAP
-    for end in (-1, 1):
-        a = sorted((end * door, end * half))
-        n = max(1, round((a[1] - a[0]) / spec["light"]))
-        step = (a[1] - a[0]) / n
+    posts = [-half, *spec["posts"], half]
+    for left, right in zip(posts, posts[1:]):
+        a, b = left + post, right - post
+        n = max(1, round((b - a) / spec["light"]))
+        step = (b - a) / n
         for i in range(n):
-            x0, x1 = a[0] + i * step, a[0] + (i + 1) * step
-            loc.ring(body, (x0, x1, 0.0, over), (x0 + 0.04, x1 - 0.04, 0.12, over - 0.05), plane, frame)
-            loc.box(body, (x0 + 0.03, x1 - 0.03), pane, (0.11, over - 0.04), colours[GLASS])
-    n = max(1, round(spec[K_OPENING] / spec["light"]))
-    step = spec[K_OPENING] / n
-    for i in range(n):
-        x0, x1 = -half + i * step, -half + (i + 1) * step
-        loc.ring(body, (x0, x1, over, top), (x0 + 0.04, x1 - 0.04, over + 0.05, top - 0.05), plane, frame)
-        loc.box(body, (x0 + 0.03, x1 - 0.03), pane, (over + 0.04, top - 0.04), colours[GLASS])
+            x = (a + i * step, a + (i + 1) * step)
+            if x[0] < -door - 0.01 or x[1] > door + 0.01:                       # not the doorway
+                _light(body, loc, x, (0.0, over), (0.1, plane, pane), colours)
+            _light(body, loc, x, (over, top), (0.04, plane, pane), colours)
+    for u in posts:
+        a = (max(-half, u - post), min(half, u + post))
+        loc.box(body, a, plane, (over if abs(u) < door else 0.0, top), colours[FRAME])
+    for end in (-1, 1):                                                         # the doorway's lining, back to the leaves
+        loc.box(body, tuple(sorted((end * door, end * (door + 0.04)))), (-wall, plane[0]), (0.0, over + 0.04), colours[FRAME])
+    loc.box(body, (-door, door), (-wall, plane[0]), (over, over + 0.04), colours[FRAME])
+
+
+def _light(body, loc, x, z, how, colours):
+    """One fixed light over x and z: how = (its bottom rail's height, the frame's depth range, the pane's)."""
+    rail, plane, pane = how
+    loc.ring(body, (x[0], x[1], z[0], z[1]), (x[0] + 0.03, x[1] - 0.03, z[0] + rail, z[1] - 0.04), plane, colours[FRAME])
+    loc.box(body, (x[0] + 0.02, x[1] - 0.02), pane, (z[0] + rail - 0.01, z[1] - 0.03), colours[GLASS])
 
 
 def canopy_on_posts(body, loc, size, height, colours, edge=None):
@@ -122,19 +133,19 @@ def canopy_on_posts(body, loc, size, height, colours, edge=None):
     loc.box(body, (-half, half), (0.0, deep), (height, height + 0.18), colours["trim"])
     loc.box(body, (-half - 0.03, half + 0.03), (deep - 0.03, deep + 0.03), (height + 0.03, height + 0.21), colours[edge or FRAME])
     for a in (-half + 0.2, half - 0.2):
-        loc.box(body, (a - 0.07, a + 0.07), (deep - 0.27, deep - 0.13), (-loc.floor, height), colours[FRAME])
+        loc.box(body, (a - 0.07, a + 0.07), (deep - 0.27, deep - 0.13), (-loc.floor - bp.SUNK, height), colours[FRAME])
 
 
 # ===== Roof =============================================================================================================
 def plant_room(body, x, y, deck, height, mark, colours):
-    """A lift motor and plant room on the roof: louvres high on every face, a cross on the front, a cap."""
-    u, up = cross_cuts(mark) if mark else ([], [])
+    """A lift motor and plant room on the roof: louvres high on every face, the sign on the front, a cap."""
+    u, up = mark_cuts(mark) if mark else ([], [])
     rows = [deck + height - 0.9 + 0.1 * i for i in range(7)]
 
     def paint(normal, centre):
         h = centre[2] - deck
         if mark and normal[1] < -0.5:
-            found = cross_colour(mark, centre[0], centre[2], colours)
+            found = mark_colour(mark, centre[0], centre[2], colours)
             if found:
                 return found
         if abs(normal[2]) < 0.5 and height - 0.9 < h < height - 0.3 and int((h - height + 0.9) / 0.1) % 2 == 0:

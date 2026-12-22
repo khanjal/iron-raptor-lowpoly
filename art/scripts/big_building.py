@@ -20,7 +20,7 @@ The plan:
             storey's number, from 1.)
   stairs    see big_stairs.py, any number, climbing any of four ways
   lifts     see big_lifts.py
-  marks     {(axis, line): [(u, z, side)]}: crosses in the colour of an outside wall
+  marks     {(axis, line): [(u, z, side)]}: hospital signs (a white H on a blue square) in the colour of an outside wall
   panels    {(axis, line): [(u0, u1, z0, z1)]}: fields of an outside wall in the frames' colour, which make one glass front of windows over windows
   roof      {"units": [(x, y)], "scuppers": [x], "door": (leaf, u, hinge), "slot": (x, y), "plant": (x0, x1, y0, y1, height, mark),
              "pad": (x, y, radius)}
@@ -168,16 +168,16 @@ class Building(Stairs, Lifts, Prop):
         return [o for o in self.plan_of(k)[K_OUTER].get(self.side(seg), []) if seg.a - 1e-6 <= u_of(o) <= seg.b + 1e-6]
 
     # ----- painting ------------------------------------------------------------------------------------------------
-    def _wall_paint(self, k, base, dado, top=None, skin=None):
+    def _wall_paint(self, k, base, dado, top=None, skin=None, reveal=None):
         """The colour of a wall's face: the room it looks into, or the outside. base is the floor the dado is measured from; skin = (Skin, seg)."""
         style = self.style
 
         def paint(normal, centre):
             if normal[2] > 0.5:                            # what a storey taken off shows of a wall
                 return top or self.colours["wall"]
-            if skin and abs(normal[0 if skin[1].axis == "x" else 1]) > 0.5:     # a skinned wall's reveals are the outside's
+            if reveal and abs(normal[reveal[0]]) < 0.5 and (centre[reveal[0]] - reveal[1]) * reveal[2] > 0:    # outside the frames
                 return self.colours["wall"]
-            room = self._faced(k, normal, centre)
+            room = self._faced(k, normal, self._room_side(reveal, normal, centre))
             if room is None:                               # an inside wall has no outside: its reveals are the inside colour
                 return top or self._outside_colour(skin, normal, centre)
             kind = room[1]
@@ -185,6 +185,15 @@ class Building(Stairs, Lifts, Prop):
                 return style["dado"][kind]
             return style[K_INSIDE][kind]
         return paint
+
+    @staticmethod
+    def _room_side(reveal, normal, centre):
+        """A point of a reveal moved to the room's side of the wall's line, so that the whole of it looks into the room and its dado runs level."""
+        if not reveal or abs(normal[reveal[0]]) >= 0.5:
+            return centre
+        moved = list(centre)
+        moved[reveal[0]] = reveal[3]
+        return moved
 
     def _outside_colour(self, skin, normal, centre):
         if skin:
@@ -255,21 +264,31 @@ class Building(Stairs, Lifts, Prop):
         samples = [u0 + 0.01, (u0 + u1) / 2, u1 - 0.01, *[c + 0.1 for c in cuts_u if u0 < c < u1 - 0.1]]
         return any(colour for u in samples for _, colour in self._finishes(k, run, u, True))
 
-    def _wall(self, soup, k, run, span, z, holes, dado=True, skin=None, under=None):
+    def _reveal(self, run, out):
+        """How an outside wall's reveals are painted: ((the plan axis across it, the plane of the windows' frames, outwards, a place on the room's
+        side of the wall's line), where to cut the reveals at the frames, with the room's face, or None where they reach the inner face)."""
+        axis, line, thick = run
+        window = self.style[K_WINDOW]
+        frame = line + out * (thick / 2 - window[K_DEPTH])
+        inner = thick - window[K_DEPTH] - window[K_FRAME]                        # what is left of the wall behind a frame
+        return (1 if axis == "x" else 0, frame - out * 0.001, out, line - out * 0.07), (frame, 0 if out > 0 else 1) if inner > 0.01 else None
+
+    def _wall(self, soup, k, run, span, z, holes, dado=True, skin=None, under=None, out=0):
         """A wall on run = (axis, line, thickness) over span along it and z, left open at holes [(u0, u1, z0, z1)]. under: the colour of its
         underside where it is seen from the room below."""
         thick = run[2]
         cuts_u = self._colour_changes(k, run, span, dado)
-        paint = self._wall_paint(k, z[0], dado, self.style["wall_top"] if thick < OUTER else None, skin)
-        if under:
-            paint = self._with_underside(paint, under)
+        reveal, split = self._reveal(run, out) if out else (None, None)
+        paint = self._wall_paint(k, z[0], dado, self.style["wall_top"] if thick < OUTER else None, skin, reveal)
+        paint = self._with_underside(paint, under)
         for u0, u1, z0, z1 in self._pieces(span, z, holes):
             if u1 - u0 < 1e-4 or z1 - z0 < 1e-4:
                 continue
             cuts_z = [z[0] + self.style["dado_height"]] if dado and self._banded(k, run, (u0, u1), cuts_u) else []
-            self._wall_piece(soup, run, ((u0, u1), (z0, z1)), paint, (cuts_u, cuts_z), skin)
+            self._wall_piece(soup, run, ((u0, u1), (z0, z1)), paint, (cuts_u, cuts_z), skin,
+                             split if any(u0 <= h[1] + 1e-4 and u1 >= h[0] - 1e-4 for h in holes) else None)
 
-    def _wall_piece(self, soup, run, piece, paint, inner, skin):
+    def _wall_piece(self, soup, run, piece, paint, inner, skin, split=None):
         """One box of a wall. inner = (cuts along, cuts in z) for the rooms' colours; with a skin, the outer face has the skin's cuts instead."""
         axis, line, thick = run
         along, z = piece
@@ -278,7 +297,7 @@ class Building(Stairs, Lifts, Prop):
             faces = [inner, inner]
             outer = skin[0].cuts(along, z)
             faces[1 if skin[1].out > 0 else 0] = outer
-            soup.faced_box(axis, along, (line - half, line + half), z, paint, faces)
+            soup.faced_box(axis, along, (line - half, line + half), z, paint, faces, split)
             return
         (x0, y0), (x1, y1) = at(axis, line, along[0], -half), at(axis, line, along[1], half)
         cuts_u, cuts_z = inner
@@ -287,6 +306,9 @@ class Building(Stairs, Lifts, Prop):
 
     @staticmethod
     def _with_underside(paint, under):
+        if not under:
+            return paint
+
         def shade(normal, centre):
             return under if normal[2] < -0.5 else paint(normal, centre)
         return shade
@@ -538,7 +560,7 @@ class Building(Stairs, Lifts, Prop):
             run = (seg.axis, seg.line, OUTER)
             look = self.skin(seg, z=height[0])
             self._wall(self.fit[k], k, run, bo.span(seg, outline, OUTER / 2), height, [self._hole(o, height[0]) for o in openings],
-                       skin=(look, seg) if look else None)
+                       skin=(look, seg) if look else None, out=seg.out)
             for o in openings:
                 self._opening(k, run, o, seg)
 
@@ -648,7 +670,7 @@ class Building(Stairs, Lifts, Prop):
         look = self.skin(seg, level=z - 0.03)
         self._wall(body, min(k, self.n - 1), (seg.axis, seg.line, OUTER), bo.span(seg, outline, OUTER / 2), (z - (self.rise - CEILING), z),
                    [self._hole(o, below) for o in holes], dado=False, skin=(look, seg) if look else None,
-                   under=None if seg in under else self.colours["ceiling"])
+                   under=None if seg in under else self.colours["ceiling"], out=seg.out)
         for o in holes:
             self._window(body, seg, o, below, sill_stone=False)
 
@@ -959,12 +981,25 @@ class Building(Stairs, Lifts, Prop):
 
     def _way_up(self, seg, opening):
         kind = opening[0]
-        if kind == K_ENTRANCE:
+        canopies = self.style.get("canopies", {})
+        name = {K_ENTRANCE: "MainDoor", K_SLIDING: opening[4] if kind == K_SLIDING else None}.get(kind)
+        if name in canopies:
+            self._apron(seg, opening[1], canopies[name])
+        elif kind == K_ENTRANCE:
             self._ramp(seg, opening[1], self.style[K_ENTRANCE]["landing"])
         elif kind == K_SLIDING:
             self._ramp(seg, opening[1], opening[2] + 1.6)
         elif kind in HINGED:
             self._step(seg, opening[2])
+
+    def _apron(self, seg, u, canopy):
+        """Concrete at floor level under the whole of a canopy and a little past it, falling to the ground at 1 in 12 round its open edges."""
+        top, stone = self.plan[K_GROUND], self.colours[K_PLINTH]
+        loc = self._outside(seg, u)
+        half, deep, fall = canopy[0] / 2 + 0.4, canopy[1] + 0.2, 12 * top
+        loops = [[loc.at(-wide, 0.0, z), loc.at(wide, 0.0, z), loc.at(wide, out, z), loc.at(-wide, out, z)]
+                 for wide, out, z in ((half + fall, deep + fall, 0.0), (half, deep, top))]
+        self.root.closed_loft(loops, stone)
 
     def _doorways(self, seg):
         """(u0, u1) of the plinth's breaks on a stretch: the outside doors and the portal."""

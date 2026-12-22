@@ -751,22 +751,22 @@
      "kind": "slide",
      "axis": "x",
      "pivot": [
-      -13.761,
+      -14.041,
       -10.322,
       0.15
      ],
-     "limit": -0.9,
+     "limit": -1.46,
      "rest": 0.0
     },
     "MainDoor_R": {
      "kind": "slide",
      "axis": "x",
      "pivot": [
-      -12.8105,
+      -12.5305,
       -10.322,
       0.15
      ],
-     "limit": 0.9,
+     "limit": 1.46,
      "rest": 0.0
     },
     "WaitingDoor_L": {

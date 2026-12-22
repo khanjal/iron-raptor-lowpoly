@@ -106,6 +106,11 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 7. **Several of them side by side do not look the same**: simple things get colour templates, others different shapes; damaged or rotten is a shape of its own, never only a colour.
 8. **Themed variants are models too.** Render them and run `audit.gaps` on the Damaged ones: a dropped part must not leave what hung from it (a broom's knob, an aerial's tip) or what is painted on it floating. `prop.supports_stay` keeps supports; `decor_shapes.paint` holds on to what it colours.
 
+9. **A guard has balusters** (or panels) close enough that no child goes through; a rail on two posts is not a guard.
+10. **What stands, stands on something.** A canopy post or a step must not end in the grass beside its apron: the paving covers the whole footprint and runs on past it.
+11. **A wall taken off shows a plain top.** Cut-away views (a storey hidden) show the tops of walls and the ends of reveals: they take the wall's colour, not a room's.
+12. **No protected emblems.** The red cross, crescent and crystal are protected by law; a hospital's sign is a white H on blue.
+
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
 ## Markers and `interactions.json`

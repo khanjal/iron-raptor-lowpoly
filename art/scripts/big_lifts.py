@@ -62,6 +62,8 @@ class Lifts:
         loc.box(body, (-half, half), across, (DOOR_HEIGHT, DOOR_HEIGHT + bp.LINING), self.colours[K_FRAME])
         loc.box(body, (-half - 0.05, half + 0.05), (0.0, face + 0.07), (-0.1, 0.0), self.colours[K_HARDWARE])
         self._panels(f"Lift{lift['tag']}{k + 1}", loc, car, (face, face + 0.04), k)
+        beside = half + bp.LINING + 0.1                                                   # the call plate, on the side people wait on
+        bp.button_plate(body, loc, (beside, beside + 0.12), (-face - 0.015, -face), (1.0, 1.26), (-loc.dv[0], -loc.dv[1]), self.colours)
 
     def car(self, lift):
         """The lift car with its own doors, at the first floor."""
@@ -93,6 +95,7 @@ class Lifts:
         loc.box(body, (-half + 0.24, half - 0.24), (back - 0.11, back - 0.07), (0.9, 0.94), rail)
         for end in (-half + 0.29, half - 0.29):
             loc.box(body, (end - 0.02, end + 0.02), (back - 0.07, back - 0.04), (0.9, 0.94), rail)
+        bp.button_plate(body, loc, (inner - 0.015, inner), (front + 0.2, front + 0.42), (0.95, 1.45), (-loc.du[0], -loc.du[1]), self.colours)
         reach = car[K_PANEL] + car[K_SLIDE]
         if reach > half:                                    # doors wider than the car when open: their sill and the rail they hang from
             for end in (-1, 1):

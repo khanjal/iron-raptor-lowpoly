@@ -525,6 +525,7 @@ function setupStoreys(a) {
 function fillParts(a) {
   const v = state.viewer;
   const roles = v.partStates().filter((p) => !a.storeys || p.storey === state.topStorey).map((p) => p.role);
+  $('v-part-list').classList.toggle('scrolls', !!a.storeys);
   $('v-part-list').replaceChildren(...roles.map((r) => el('button', { class: 'pill', type: 'button', 'data-role': r, 'aria-pressed': 'false', onclick: () => v.togglePart(r) }, r)));
   updatePartButtons(v.partStates());
 }

@@ -33,7 +33,6 @@ K_HEIGHT = "height"
 K_WIDTH = "width"
 K_SHAFT = "shaft"
 SOLID = "solid"
-K_CROSS = "cross"
 K_STAIR = "stair"
 K_GROUND = "ground"
 K_WARDS = "wards"
@@ -48,10 +47,11 @@ BATH_W, BATH_D = 1.8, 2.2
 OUTER = big_building.OUTER
 STAIR_FIRST = 5.5                                # the first riser, from the outside wall the stair climbs towards
 ENTRY_AT = 6 * MODULE                            # the main doors' middle
+BAY, POST = 4.2, 0.36                            # the glass front: four bays between posts, the upper partitions landing behind the posts
 
 # kinds of room
 CORRIDOR, CROSS, STAIR, LIFT, TOILET, LOBBY, CAFE, SHOP, OFFICE, WAITING, PHARMACY = (
-    "corridor", K_CROSS, K_STAIR, "lift", "toilet", "lobby", "cafe", "shop", "office", "waiting", "pharmacy")
+    "corridor", "cross", K_STAIR, "lift", "toilet", "lobby", "cafe", "shop", "office", "waiting", "pharmacy")
 STATION, CLINIC, UTILITY, STAFF, KITCHEN, LAB, XRAY, CONTROL, EXAM, STORE = (
     "station", "clinic", "utility", "staff", "kitchen", "lab", "xray", "control", "exam", "store")
 THEATRE, SCRUB, WARD, ENTRY, DAY = "theatre", "scrub", "patient", "entry", "day"
@@ -98,9 +98,9 @@ def opening(u, width):
     return (OPEN, u, width, 2.4)
 
 
-def tall_windows():
-    """The two storey-2 windows over the main doors."""
-    return [window(ENTRY_AT + side * 1.99, 3.82, 0.05, 2.85) for side in (-1, 1)]
+def front_bays():
+    """The four windows of the glass front's upper storey, one to a lobby module, between the posts of the entrance below."""
+    return [window(ENTRY_AT + i * BAY, BAY - POST, 0.05, 2.85) for i in (-1.5, -0.5, 0.5, 1.5)]
 
 
 def walls_across(places, y0, y1):
@@ -212,7 +212,7 @@ def ground():
         ("y", 26.46, BACK, DEPTH, [glazed(18.5, 1.4, -1)]),
     ]
     front = [
-        *[window(middle(i)) for i in (1, 2, 3, 4)], window(19.45), window(31.98), *[window(middle(i)) for i in (9, 10, 11, 12, 13, 14)],
+        *[window(middle(i)) for i in (1, 2, 3, 4)], *[window(middle(i)) for i in (9, 10, 11, 12, 13, 14)],
         window(62.25, 3.0), window(66.0, 1.8), window(72.0, 1.8), window(75.75, 3.0),
         ("entrance", ENTRY_AT), (SLIDING, 69.0, 1.8, 1, "WaitingDoor"),
     ]
@@ -268,7 +268,7 @@ def surgery():
         ("y", module(6)[1], BACK, DEPTH, [door(18.0, 1)]),
         *walls_across((module(9)[0], module(12)[0], module(14)[0]), BACK, DEPTH),
     ]
-    front = [*[window(middle(i)) for i in (1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14)], *tall_windows()]
+    front = [*[window(middle(i)) for i in (1, 2, 3, 4, 9, 10, 11, 12, 13, 14)], *front_bays()]
     back = [window(middle(i)) for i in (9, 10, 11, 12, 13)]
     return upper(rooms, walls, front, back, [])
 
@@ -344,12 +344,13 @@ PLAN = {
         {"tag": "C", K_SHAFT: (27.45, 29.95, CORE, CORE_END), "door": 28.7, "side": "+y", "car": "bed"},
         {"tag": "D", K_SHAFT: (29.95, 32.45, CORE, CORE_END), "door": 31.2, "side": "+y", "car": "bed"},
     ],
-    # the red cross on the block's end wall over the emergency wing
+    # the hospital's sign on the block's end wall over the emergency wing
     "marks": {("y", BLOCK): [(2.8, 6.85, 2.4)]},
-    # the glass front two storeys high: dark wall round the windows over the main doors
-    "panels": {("x", 0.0): [(ENTRY_AT - 4.0, ENTRY_AT + 4.0, 2.9, 7.45)]},
+    # the glass front two storeys high: one dark field round the glazing of the lobby's modules, the canopy between its two halves
+    "panels": {("x", 0.0): [(ENTRY_AT - 8.55, ENTRY_AT + 8.55, 2.9, 7.45),
+                            (ENTRY_AT - 8.55, ENTRY_AT - 8.4, 0.15, 2.9), (ENTRY_AT + 8.4, ENTRY_AT + 8.55, 0.15, 2.9)]},
     "roof": {"units": [(44.0, 4.0), (44.0, 17.0), (49.0, 17.0)], "scuppers": [], "door": ("exit", CORE_MID, -1), "slot": (45.0, 10.5),
-             "plant": (22.25, 38.85, 6.0, 15.0, 3.3, (30.55, 1.9, 1.8)), "pad": (11.0, 10.5, 7.5)},
+             "plant": (22.25, 38.85, 6.0, 15.0, 3.3, (30.55, 1.9, 1.8)), "pad": (11.0, 10.5, 6.5)},
     "decks": {1: {"units": [(65.0, 5.0), (72.0, 5.0), (69.0, 17.5)]}},
 }
 
@@ -365,7 +366,7 @@ STYLE = {
         "wall": "paint_white", "joint": OFFICE_GREY, "trim": METAL_GALV, "frame": "metal_dark", "roof": "shingle", "ceiling": "enamel_white",
         "plinth": CONCRETE, K_GLASS: "clear_glass", "door": WOOD_LIGHT, "steel_door": OFFICE_GREY, "exit_door": "book_blue",
         "hardware": METAL_GALV, "lamp": "enamel_white", "sign": "glow_red", STAIR: CONCRETE, "rail": "metal_dark", "unit": METAL_GALV,
-        "car": METAL_GALV, K_CROSS: "label_red", "cross_field": "label_white", "pad": SIDING_GREY, "pad_side": CONCRETE,
+        "car": METAL_GALV, "accent": "label_red", "mark": "label_white", "mark_field": "book_blue", "pad": SIDING_GREY, "pad_side": CONCRETE,
         "pad_ring": "paint_yellow", "pad_mark": "label_white",
     },
     "floor": FLOORS,
@@ -379,12 +380,13 @@ STYLE = {
     "lights": {CORRIDOR: (12, 1), CROSS: (1, 2), LOBBY: (4, 2), CAFE: (3, 2), SHOP: (1, 2), OFFICE: (1, 1), WAITING: (2, 1), PHARMACY: (2, 1),
                STATION: (2, 1), CLINIC: (1, 2), UTILITY: (1, 1), STAFF: (2, 1), TOILET: (1, 1), KITCHEN: (2, 1), LAB: (3, 2), XRAY: (1, 2),
                CONTROL: (1, 1), EXAM: (1, 1), STORE: (2, 1), THEATRE: (2, 2), SCRUB: (1, 2), WARD: (1, 1), DAY: (2, 1)},
-    "window": {"type": "grid", "frame": 0.06, "light": 1.2, "transom": 0.68, "transom_over": 1.0, "transom_wider": 100.0, "depth": 0.24,
+    "window": {"type": "grid", "frame": 0.06, "light": 1.2, "transom": 0.68, "transom_over": 1.0, "transom_wider": 100.0, "depth": 0.02,
                "sill": False},
     "stair_window": {K_WIDTH: 3.6, K_HEIGHT: 1.2},
-    "entrance": {"type": K_GLASS, "opening": 8.0, K_HEIGHT: 2.75, "door": 1.8, "light": 1.55, "landing": 9.0},
+    "entrance": {"type": K_GLASS, "opening": 4 * BAY, K_HEIGHT: 2.75, "door": 2 * ((BAY - POST) / 3 + POST / 2), "light": 1.2,
+                 "posts": (-BAY, 0.0, BAY), "post": POST, "landing": 9.0},
     # outside doorway -> (width, depth, height over the floor) of its canopy on posts
-    "canopies": {"MainDoor": (10.2, 3.8, 3.0), "WaitingDoor": (5.0, 2.6, 2.7), "Ambulance": (6.0, 6.0, 3.3, K_CROSS)},
+    "canopies": {"MainDoor": (10.2, 3.8, 3.0), "WaitingDoor": (5.0, 2.6, 2.7), "Ambulance": (6.0, 6.0, 3.3, "accent")},
     "skin": {"step": MODULE / 2, "ribbon": 1.0, "level": True},
     "roof": {"type": "parapet", K_HEIGHT: 0.9, "cap_out": 0.06},
 }

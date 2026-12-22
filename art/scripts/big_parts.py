@@ -88,7 +88,7 @@ class Solids:
     def _shade(self, paint, normal, quad):
         if not callable(paint):
             return paint
-        return paint(normal, tuple(sum(self.verts[v][n] for v in quad) / 4 for n in range(3)))
+        return paint(normal, tuple(sum(self.verts[v][n] for v in quad) / len(quad) for n in range(3)))
 
     def _adder(self, axis, across, paint):
         """A function that adds a face of a faced_box, from corners (along, side, height) and a normal in (along, across, up)."""
@@ -111,33 +111,38 @@ class Solids:
 
         return add
 
-    def faced_box(self, axis, along, across, z, paint, faces):
+    def faced_box(self, axis, along, across, z, paint, faces, split=None):
         """A box whose two long faces are cut each in its own way, so that a painted skin outside costs nothing inside. It runs along `axis`
         ("x" or "y") over `along`, `across` thick; faces = ((cuts along, cuts in z) of the low face, the same of the high face). The top, the
-        bottom and the ends are zipped between the two, so the box stays closed."""
+        bottom and the ends are zipped between the two, so the box stays closed. split: (a place across, the face that is the room's) where those
+        are cut in two, so that each half takes its own colour (a window's reveal inside and outside its frame)."""
         spans = [[sorted({lo, hi, *[c for c in cut if lo + 1e-4 < c < hi - 1e-4]}) for (lo, hi), cut in zip((along, z), cuts)] for cuts in faces]
-        add = self._adder(axis, across, paint)
-        self._long_faces(spans, add)
-        self._edge_faces(spans, (along, z), add)
+        lines, places = spans, (across[0], across[1])
+        if split is not None and across[0] + 1e-4 < split[0] < across[1] - 1e-4:
+            # cut like the room's face, so that the colours of the room's half change level and not aslant; the outer half is one colour
+            lines, places = [spans[0], spans[split[1]], spans[1]], (across[0], split[0], across[1])
+        add = self._adder(axis, places, paint)
+        self._long_faces(lines, add)
+        self._edge_faces(lines, (along, z), add)
 
     @staticmethod
-    def _long_faces(spans, add):
+    def _long_faces(lines, add):
         """The two cut faces of a faced_box; add takes corners (along, side, height) and a normal in (along, across, up)."""
-        for side, (us, hs) in enumerate(spans):
+        for side, sign in ((0, -1), (len(lines) - 1, 1)):
+            us, hs = lines[side]
             for a, b in zip(us, us[1:]):
                 for low, high in zip(hs, hs[1:]):
-                    add([(a, side, low), (b, side, low), (b, side, high), (a, side, high)], (0, 2 * side - 1, 0))
+                    add([(a, side, low), (b, side, low), (b, side, high), (a, side, high)], (0, sign, 0))
 
     @staticmethod
-    def _edge_faces(spans, extent, add):
-        """Its top and bottom, then its ends, each zipped between the two cut faces."""
+    def _edge_faces(lines, extent, add):
+        """Its top and bottom, then its ends, each zipped from one line along the box to the next."""
         along, z = extent
-        for end, h in enumerate(z):
-            for tri in _zip(spans[0][0], spans[1][0]):
-                add([(u, side, h) for u, side in tri], (0, 0, 2 * end - 1))
-        for end, u in enumerate(along):
-            for tri in _zip(spans[0][1], spans[1][1]):
-                add([(u, side, h) for h, side in tri], (2 * end - 1, 0, 0))
+        for low, (one, two) in enumerate(zip(lines, lines[1:])):
+            for (end, h), tri in itertools.product(enumerate(z), list(_zip(one[0], two[0]))):
+                add([(u, low + side, h) for u, side in tri], (0, 0, 2 * end - 1))
+            for (end, u), tri in itertools.product(enumerate(along), list(_zip(one[1], two[1]))):
+                add([(u, low + side, h) for h, side in tri], (2 * end - 1, 0, 0))
 
     def extrude_x(self, outline, x0, x1, paint):
         """An outline of (y, z) points, counter-clockwise seen from +x (it may be hollow-sided, like a stair's), pushed from x0 to x1."""
@@ -281,6 +286,26 @@ def door_frame(body, loc, clear, wall_t, colours, lining=LINING):
 def _span(loc):
     """The leaf in its own axes: (a range, b range, z range)."""
     return (GAP, GAP + loc.width), (-KNUCKLE - LEAF_T, -KNUCKLE), (UNDER, UNDER + LEAF_H)
+
+
+def button_plate(body, loc, a, b, z, front, colours):
+    """A metal call plate over a x b x z in the local axes of `loc`, with two dark buttons one over the other as colour in the face that looks
+    along `front`, a unit vector of the plan."""
+    (x0, y0), (x1, y1) = loc.point(a[0], b[0]), loc.point(a[1], b[1])
+    x, y, high = tuple(sorted((x0, x1))), tuple(sorted((y0, y1))), (loc.floor + z[0], loc.floor + z[1])
+    wide = 1 if front[0] else 0                                                 # the plan axis that runs across the face
+    middle = sum((x, y)[wide]) / 2
+    buttons = [(high[0] + (high[1] - high[0]) * f - 0.02, high[0] + (high[1] - high[0]) * f + 0.02) for f in (0.33, 0.67)]
+
+    def paint(normal, centre):
+        seen = normal[0] * front[0] + normal[1] * front[1] > 0.5
+        if seen and abs(centre[wide] - middle) < 0.02 and any(low < centre[2] < top for low, top in buttons):
+            return colours[FRAME]
+        return colours[HARDWARE]
+
+    cuts = [(), (), [h for pair in buttons for h in pair]]
+    cuts[wide] = (middle - 0.02, middle + 0.02)
+    body.box(x, y, high, paint, cuts=cuts)
 
 
 def lever(leaf, loc, colours):

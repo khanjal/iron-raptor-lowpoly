@@ -30,7 +30,7 @@ One riser (165 mm) serves all of them: a storey is 24 risers (3.96 m) or 26 (4.2
 
 ## The four buildings
 
-Sizes are between wall centre lines, width x depth in metres. Every building has two ways out from every storey, a stair to the roof, toilets as rooms and a lift.
+Sizes are between wall centre lines, width x depth in metres. Every building has two ways out from every storey, a stair to the roof (a flat one), toilets as rooms and a lift.
 
 ### School wing (`GB_SchoolWing_01`, 25.6 x 19.8, two storeys)
 
@@ -118,6 +118,35 @@ stair end, a white H on a blue square as colour in the wall (never a red cross: 
 
 Limits: 120,000 triangles drawn, 75,000 stored, the file under 5 MB.
 
+### University hall: the floor plan
+
+Wall centre lines, x from the west end, y from the front. Main block 48 x 20.6, three storeys of 26 risers (4.29 m), ceiling 2.9 m, floor 1 at 0.6 m above the
+ground (a stone base): the front steps have four risers of 0.15 m, with a ramp 1:12 beside them. The lecture theatre is a wing of its own behind the middle,
+x 17-31, y 20.6-33.6, 7.2 m high inside under its own flat roof.
+
+| Band | y | Use |
+|---|---|---|
+| Front rooms | 0-8.8 | windows to the front |
+| Corridor | 8.8-11.8 | 2.85 m clear, the whole length, a window (storey 1: an exit) at each end |
+| Back rooms | 11.8-20.6 | windows to the back, except where the theatre stands |
+
+| Storey | Front (x) | Back (x) |
+|---|---|---|
+| 1 | seminar 0-9.5 and 9.5-19, entrance hall 19-29 (open to the corridor, two storeys high), student office 29-38.5, seminar 38.5-48 | stair west 0-3.6, seminar 3.6-13, women 13-17, foyer 17-31 (open to the corridor, leads to the theatre's two rear doors), men 31-35, lift 35-37.6 with the cleaner behind it, seminar 37.6-44.4, stair east 44.4-48 |
+| 2 | seminar 0-9.5 and 9.5-19, void of the entrance hall with a gallery 2 m wide along the corridor side, seminar 29-38.5, seminar 38.5-48 | stairs, lift, cleaner and toilets as below; seminar 3.6-13; study lounge 17-31 with the projection room 22-26 in its back wall (door from the lounge, a pane into the theatre); seminar 37.6-44.4 |
+| 3 | laboratory 0-11, preparation 11-15, laboratory 15-26, meeting room 26-33, offices 33-38, 38-43 and 43-48 | stairs, lift, cleaner and toilets as below; six offices 3.6-13 (two rows would need a passage, so three of 3.13 wide) and four 17-31 (3.5 wide); meeting room 37.6-44.4 |
+
+Theatre: the audience enters at the top of the rake from the foyer. Foyer floor and top row are at floor 1 level; ten rows of 0.95 m step down 0.12 m each towards
+the back of the wing, so the stage floor lies 1.2 m lower, 0.6 m below the ground outside (the wing's floor is dug in). Two side aisles 1.2 m wide with the same steps halved
+(0.06 m is too little for a step, so the aisles are ramps 1:8). The stage is flat, 13 x 2.6 m, with an exit door in each side wall up to the ground by four steps outside in a sunk landing with guards.
+The rows are bare platforms: no seats, no desk.
+
+Outside: pale stone on a rusticated base (joints as colour in the surface), six two-storey columns and a pediment before the entrance hall, tall windows with stone surrounds, a string
+course over storey 1, a cornice, a hipped roof of dark slate over the main block (attic closed, no roof stair; one hatch with a ladder in the cleaner's room of storey 3 leads to it).
+A second style is not built now.
+
+Limits: 60,000 triangles, the file under 4 MB.
+
 ## Types of each kind
 
 Every kind comes in at least three types that differ in floor plan, height, footprint and outside style; colour templates come on top of that and do not count as
@@ -198,7 +227,7 @@ so 20 storeys cost the download of two. Rooms are slots in the interactions file
 
 **In the browser** a building has a "Show" row: whole building, or up to a storey, with everything above it hidden; doors can be clicked in the cut-away floor.
 
-**Triangles.** Far above a prop on purpose; the owner accepts it. Limits as drawn: school wing 22,000 (the first pass took 16,000 without balusters), university hall 40,000, hospital 120,000 drawn and 75,000 stored, skyscraper 150,000
+**Triangles.** Far above a prop on purpose; the owner accepts it. Limits as drawn: school wing 22,000 (the first pass took 16,000 without balusters), university hall 60,000, hospital 120,000 drawn and 75,000 stored, skyscraper 150,000
 drawn and 25,000 stored. A file stays under 5 MB.
 
 **Not included:** furniture, sinks, toilets and beds (they are models of their own), lockers, boards, signs with words. Lights are panels in the ceiling's colour,
