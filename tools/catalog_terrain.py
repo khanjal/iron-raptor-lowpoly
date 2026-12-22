@@ -47,13 +47,13 @@ def _pick(parts, *tables):
 
 
 # part names used in several places
-_GREY_ROCK = "Grey rock"
+_GREY_ROCK = "Gray rock"
 _PALE_SAND = "Pale sand"
 _RED_SAND_NAME = "Red sand"
 _SHALLOW = "Shallow floor"
 _BEDS = "Second beds"
-_RED_BAND = "Red band"
-_STONE, _SECOND, _TOP, _SHADE = "Stone", "Second stone", "Ledge tops", "Shaded stone"
+_RED_BAND = "Thin band"
+_STONE, _SECOND, _TOP, _SHADE = "Rock faces", "Second stone", "Ledge tops", "Shaded stone"
 _TURF, _TUFTS = "Grass", "Dark grass"
 _SAND, _BAND = "Sand", "Shaded sand"
 _SANDSTONE, _BASALT = "Sandstone", "Dark basalt"
@@ -64,7 +64,7 @@ _GREY_SUIT = "grey_suit"
 _WHITE = "label_white"
 _BLACK = "black"
 _DARK_RUST = "rust_dark"
-_PRESETS, _OCHRE, _RED_CLAY = "presets", "Ochre lichen", "Red clay"
+_PRESETS, _OCHRE, _RED_CLAY = "presets", "Dry lichen", "Red clay"
 _EARTH, _DARK_EARTH, _SCORCHED = "Earth", "Dark earth", "Scorched middle"
 
 _ROCK = {_SANDSTONE: {_STONE: "tan", _SECOND: "tan_uniform", _TOP: "laminate", _SHADE: _LEATHER, _THIRD: "stucco"},
@@ -85,7 +85,7 @@ _CAVE_MOUTH = _paint(_GREY_ROCK, {_STONE: "rock", _TOP: "hair_grey", _SHADE: "sh
 def _craters(*parts):
     ground = {_RED_CLAY: {_EARTH: "rust", _DARK_EARTH: _DARK_RUST, _SCORCHED: "dark_brown", _STONE: _LEATHER,
                            _TOP: "tan_uniform"},
-              "Grey dust": {_EARTH: "fabric_grey", _DARK_EARTH: _GREY_SUIT, _SCORCHED: "rubber", _STONE: "office_grey",
+              "Gray dust": {_EARTH: "fabric_grey", _DARK_EARTH: _GREY_SUIT, _SCORCHED: "rubber", _STONE: "office_grey",
                             _TOP: "hair_grey"},
               "Sand": {_EARTH: "tan", _DARK_EARTH: "tan_uniform", _SCORCHED: "dark_brown", _STONE: _LEATHER,
                        _TOP: "laminate"}}
@@ -103,7 +103,7 @@ _SNOW = _paint("Clean snow", {"Snow": _WHITE, _SNOW_SHADE: "siding_grey"},
                 "Blue shade": {"Snow": "clear_glass", _SNOW_SHADE: "siding_blue"}})
 _MUD_PATCH = _paint(_BROWN_MUD, {"Mud": "dark_brown", "Rim": "dirt", "Water": "shingle", _PRINTS: _BLACK},
                     {_RED_CLAY: {"Mud": _DARK_RUST, "Rim": "rust", "Water": _LEATHER, _PRINTS: "dark_brown"},
-                     "Grey mud": {"Mud": "office_dark", "Rim": "dead_wood", "Water": "fabric_grey", _PRINTS: "rubber"}})
+                     "Gray mud": {"Mud": "office_dark", "Rim": "dead_wood", "Water": "fabric_grey", _PRINTS: "rubber"}})
 
 PAINTS_TERRAIN = {
     "NT_SnowDrift_01": _SNOW,
@@ -150,7 +150,7 @@ ASSETS_TERRAIN.update(_WATER)
 BUILD_TERRAIN["nature_water"] = {"script": "nature_water.py", "ids": list(_WATER)}
 
 # ---- the water templates: seasons for the saplings, stone and sand tones for the rest --------------------------------------------
-_STEM, _LEAF, _LIGHT_LEAF, _PALE_LEAF, _SHOOT = "Stem", "Leaves", "Light leaves", "Pale leaf sides", "Green shoots"
+_STEM, _LEAF, _LIGHT_LEAF, _PALE_LEAF, _SHOOT = "Stem", "Leaves", "Light leaves", "Pale leaf sides", "Shoots"
 _SEASONS = {"Spring": {_LEAF: "corn_leaf", _LIGHT_LEAF: "lettuce_heart", _PALE_LEAF: "lettuce_heart",
                        _SHOOT: "corn_leaf"},
             "Autumn": {_LEAF: "copper", _LIGHT_LEAF: "golden", _PALE_LEAF: "straw", _SHOOT: "tan"},
@@ -159,7 +159,7 @@ _SAPLING = _paint("Summer", {_STEM: "bark", _LEAF: "plant_green", _LIGHT_LEAF: "
                              _SHOOT: "corn_green"}, _SEASONS)
 _SEEDLING = _paint("Summer", {_LEAF: "plant_green", _LIGHT_LEAF: "grass", _PALE_LEAF: "corn_leaf", _SHOOT: "corn_green"}, _SEASONS)
 
-_LICHEN = _paint(_GREY_ROCK, {_STONE: "rock", _SHADE: "shingle", "Grey-green lichen": "alien_grey", _OCHRE: "tan_uniform"}, _ROCK)
+_LICHEN = _paint(_GREY_ROCK, {_STONE: "rock", _SHADE: "shingle", "Pale lichen": "alien_grey", _OCHRE: "tan_uniform"}, _ROCK)
 _PATH = _paint(_GREY_ROCK, {_STONE: "rock", _SECOND: "concrete", _TOP: "hair_grey", _THIRD: "fur_grey"}, _ROCK)
 # the ochre crusts are as pale as sandstone: there they turn a dark grey-green, both their tones
 _LICHEN[_PRESETS][_SANDSTONE]["set"][_OCHRE] = "mould"
@@ -168,9 +168,9 @@ _CROSSING = _paint(_GREY_ROCK, {_STONE: "rock", _SECOND: "concrete", _TOP: "hair
 _RED_SAND = {_RED_SAND_NAME: {_SAND: "terracotta", _BAND: "brick", _SHALLOW: "copper"}}
 _SHORE = _paint(_PALE_SAND, {_SAND: "stucco", _BAND: "tan_uniform", _SHALLOW: "wallpaper", "Deep floor": "tile_green"},
                 _RED_SAND,
-                {"Grey sand": {_SAND: "fabric_grey", _BAND: _GREY_SUIT, _SHALLOW: "concrete"}})
+                {"Gray sand": {_SAND: "fabric_grey", _BAND: _GREY_SUIT, _SHALLOW: "concrete"}})
 _MUD, _EARTH, _PEELED, _BARK = "Mud", "Earth", "Peeled wood", "Bark"
-_MUDS = {"Grey silt": {_MUD: "office_dark", _EARTH: "dead_wood"}, _RED_CLAY: {_MUD: _DARK_RUST, _EARTH: "rust"}}
+_MUDS = {"Gray silt": {_MUD: "office_dark", _EARTH: "dead_wood"}, _RED_CLAY: {_MUD: _DARK_RUST, _EARTH: "rust"}}
 
 PAINTS_TERRAIN.update({
     "NT_Lichen_01": _LICHEN, "NT_Lichen_02": _LICHEN, "NT_Sapling_01": _SAPLING, "NT_Sapling_02": _SEEDLING,
@@ -180,6 +180,6 @@ PAINTS_TERRAIN.update({
     "NT_Shore_Straight_01": _SHORE, "NT_Shore_Corner_01": _SHORE,
     "NT_BeaverDam_01": _paint(_BROWN_MUD, {_MUD: "dark_brown", _EARTH: "dirt", _PEELED: "laminate", _BARK: "bark",
                               "Dark wood": "wood_dark"}, _MUDS),
-    "NT_BeaverDam_02": _paint(_BROWN_MUD, {_MUD: "dark_brown", _EARTH: "dirt", "Worn wood": "wood_grey", "Dead wood": "dead_wood",
+    "NT_BeaverDam_02": _paint(_BROWN_MUD, {_MUD: "dark_brown", _EARTH: "dirt", "Worn wood": "wood_grey", "Dead branches": "dead_wood",
                               _BARK: "bark"}, _MUDS),
 })

@@ -33,7 +33,7 @@ def _crawler(hide, joint, ridge, belly):
 
 def _synth():
     parts = _parts(("Muscle", "Deep muscle", "Skin", "Bone", "Glow"), "meat_red", "fabric_red", "pink", "horn_cream", "glow_green")
-    return _spec(parts, {"Grey flesh": ("fur_grey", "grey_suit", "office_grey", None, "glow_amber"), "Blue flesh": ("truck_blue", "navy", "fabric_blue", None, "glow_cyan")})
+    return _spec(parts, {"Gray flesh": ("fur_grey", "grey_suit", "office_grey", None, "glow_amber"), "Blue flesh": ("truck_blue", "navy", "fabric_blue", None, "glow_cyan")})
 
 
 def _signal():
