@@ -170584,6 +170584,177 @@
    ]
   },
   {
+   "id": "SH_GreySaucer_01",
+   "name": "Grey saucer shuttle",
+   "type": "vehicles/ship/grey-saucer",
+   "tags": [
+    "alien",
+    "flying",
+    "grey",
+    "legs",
+    "lift",
+    "new",
+    "ramp",
+    "saucer",
+    "sci-fi",
+    "ship",
+    "shuttle",
+    "silver",
+    "ufo",
+    "walk-in"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 7092,
+   "size": [
+    18.18,
+    8.44,
+    18.18
+   ],
+   "glb": "models/SH_GreySaucer_01.glb",
+   "thumb": "thumbs/SH_GreySaucer_01.png",
+   "parts": {
+    "ShipPod": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      3.0,
+      -0.0
+     ],
+     "limit": -2.75,
+     "rest": -2.75,
+     "label": "Ship pod",
+     "short": "Ship pod",
+     "group": "Other"
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.45,
+      -4.05
+     ],
+     "limit": -100.522,
+     "rest": -100.522,
+     "label": "Ramp",
+     "short": "Ramp",
+     "group": "Other"
+    },
+    "LiftDisc": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.45,
+      0.45,
+      0.7
+     ],
+     "limit": 6.12,
+     "rest": 0.0,
+     "label": "Lift disc",
+     "short": "Lift disc",
+     "group": "Other"
+    },
+    "ShipLeg_1": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.0,
+      -0.866025
+     ],
+     "pivot": [
+      4.2435,
+      3.3609,
+      -2.45
+     ],
+     "limit": 79.491,
+     "rest": 79.491,
+     "label": "Landing leg 1",
+     "short": "Landing leg 1",
+     "group": "Other"
+    },
+    "ShipLeg_2": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.0,
+      0.866025
+     ],
+     "pivot": [
+      -4.2435,
+      3.3609,
+      -2.45
+     ],
+     "limit": 79.491,
+     "rest": 79.491,
+     "label": "Landing leg 2",
+     "short": "Landing leg 2",
+     "group": "Other"
+    },
+    "ShipLeg_3": {
+     "kind": "hinge",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pivot": [
+      -0.0,
+      3.3609,
+      4.9
+     ],
+     "limit": 79.491,
+     "rest": 79.491,
+     "label": "Landing leg 3",
+     "short": "Landing leg 3",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SH_GreySaucer_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Trim, legs and ribs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Room walls",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Floors",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Ceiling",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ]
+  },
+  {
    "id": "SH_Lander_01",
    "name": "Lander",
    "type": "vehicles/ship/lander",

@@ -2042,8 +2042,7 @@
   "metal_dark": "Trim, legs and ribs",
   "alien_dark": "Floors",
   "alien_grey": "Room walls",
-  "porcelain": "Ceiling",
-  "black": "Vents and lenses"
+  "porcelain": "Ceiling"
  },
  "SH_MIBCraft_01": {
   "$main": "Hull",

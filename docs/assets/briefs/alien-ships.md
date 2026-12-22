@@ -31,9 +31,12 @@ Players may put one race's interior into another race's hull, so the shuttles sh
 
 | What | Size (m) |
 |---|---|
-| Room | round, 8.0 across, at least 2.8 high (3.0 where the outline allows); flat floor |
-| Doorway | 2.0 wide x 2.3 high |
-| Ramp | 2.0 wide, at most 33 degrees; sill about 0.45 |
+| Room | round, 8.0 across, 3.0 high (final, after the game's four-player walk test); flat floor |
+| Doorway | 2.4 wide (two bodies need 2.16) x 2.3 high |
+| Ramp | 2.4 wide, at most 29 degrees; lip at its foot under 0.05; sill about 0.45 |
+| Threshold | no crack between ramp and floor: a straight threshold plate closes it with the ramp down and does not clip with it up |
+| Lift disc | may stand up to 0.08 proud of the floor |
+| Terminals | about 1.31 wide, 1.08 high, set back 0.2 to 0.3 further than the first concept so a carried box clears them |
 | Path | 1.2 wide and clear from the door to the bank and launch terminals |
 | Fittings | console with bank and launch terminals, two seats, four crew |
 
@@ -123,12 +126,27 @@ The owner chose the saucer as the Grey shuttle (2026-12-22); the earlier eggs, r
 - Outline: thin rim 18 m across, shallow upper cone, slightly tinted dome (5.4 m), a softly lit band under the rim, one smooth skin with one seam on the rim and few openings. It must read as a saucer from the side, from below and at 256 px.
 - Lift: the rim, with a coil ring under it; reactor in the space around the pod well.
 - Bridge: two couches and palm pads in the dome. The disc hides the ground from there, so lenses under the front rim feed the screens. A 1.2 m lift disc, off the clear path, carries one up from the room through the pod roof.
-- Crew room: the round middle section is a pod (8.0 m room, 3.0 m high) that lowers 2.75 m to the ground; doorway aft with a 2.0 m ramp. Beam from the center of the pod's floor, used with the pod up.
+- Crew room: the round middle section is a pod (8.0 m room, 3.0 m high) that lowers 2.75 m to the ground; doorway aft with a 2.4 m ramp. Beam from the center of the pod's floor, used with the pod up.
 - Gear: three legs under the rim that swing up sideways into flush wells.
 - Sensors: lenses under the front rim. Heat: a flush dark arc on the rear upper skin.
 - Size: 18 m, not 16, so that the 8.6 m round pod and a slim outline both fit; 8.3 m high landed, 5.4 m in flight.
 - Outside variations (flat and wide, tall dome with a stepped hat rim) take the same pod, so a game can mix them.
 - Small craft: a saucer of 6 to 7 m with the same parts, to be drawn.
+
+## SH_GreySaucer_01 (built)
+
+18.2 m across, 8.4 m high landed, about 7,100 triangles; script `art/scripts/saucer.py`. Exported landed: pod and ramp down, legs out.
+
+| Part | What it does |
+|---|---|
+| body | disc with bay, leg grooves, dome and lenses |
+| `RimLight` | the lit line and band on the rim, its own node for the game to light |
+| `ShipPod` | the round room; slides 2.75 down |
+| `ShipRamp` | the door, on the pod; 2.4 x 2.3, about 10 degrees when down |
+| `LiftDisc` | on the pod; from the room floor to the dome floor |
+| `ShipLeg_1` to `_3` | fold up into grooves in the belly |
+
+Markers (empty places for the station models): `Desk`, `Bank`, `Launch`, `Helm`, `Seat_1`, `Seat_2`, `Camera`, `TrophyCase`, `ShipFoot_1` to `_3`. The flat and hat-rim variations get their own ids once this one is approved.
 
 ## First rough models of reported shapes
 
@@ -139,7 +157,7 @@ All four hold the round 8.0 x 3.0 m room, so none needed the 8 x 5 m exception. 
 | Nordic bell scout | 12.4 across, 6.7 high | the three balls are the gear; lift disc to a domed bridge |
 | Reptilian V | 30 span, 19 long, 4.1 high | room in the apex, way in from the notch, glazed apex cockpit |
 | Shadow triangle | 18 a side, 4.0 high | glazed nose cockpit, a light at each corner |
-| Energy Being cube in a sphere | 9 cube, 15.7 sphere, 12.6 high | far larger than reported; an Energy Being (2.0 wide) needs a 2.4 doorway |
+| Energy Being cube in a sphere | 9 cube, 15.7 sphere, 12.6 high | far larger than reported; the larger of the two forms; the orb is the small scout |
 
 ## Nordic: paired sweeping curves
 
