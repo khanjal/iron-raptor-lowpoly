@@ -535,55 +535,14 @@
   "fabric_grey": "Back panel",
   "fabric_brown": "Coffee"
  },
- "GN_CatTuxedo_faceted_01": {
-  "paint_white": "Chest, belly, paws and muzzle"
- },
- "GN_CatCalico_faceted_01": {
-  "orange_cat": "Orange patches",
-  "black": "Black patches"
- },
- "GN_CatSiamese_faceted_01": {
-  "dark_brown": "Points"
- },
- "GN_CatKitten_faceted_01": {
-  "tan": "Stripes",
-  "paint_white": "Chest, belly, socks and muzzle"
- },
- "GN_DogRetriever_faceted_01": {
-  "cream": "Chest and muzzle",
-  "tan": "Ears"
- },
- "GN_DogDachshund_faceted_01": {
-  "copper": "Tan points"
- },
- "GN_DogBeagle_faceted_01": {
-  "paint_white": "White markings",
-  "black": "Saddle",
-  "brown_coat": "Ears"
- },
- "GN_DogBulldog_faceted_01": {
-  "tan": "Patches and ears"
- },
- "GN_DogShepherd_faceted_01": {
-  "black": "Saddle, mask and ears"
- },
- "GN_DogStray_faceted_01": {
-  "cream": "Chest, belly, socks and tail tip",
-  "dark_brown": "Patches and ears"
- },
- "GN_Pig_faceted_01": {
-  "dark_brown": "Hooves"
- },
- "GN_Fox_faceted_01": {
-  "paint_white": "Chest, cheeks and tail tip",
-  "black": "Stockings and ear tips"
- },
  "GN_TurkeyTom_faceted_01": {
+  "$main": "Body feathers",
   "dark_brown": "Breast, back and tail",
   "tan": "Tail band",
   "pink": "Legs"
  },
  "GN_TurkeyHen_faceted_01": {
+  "$main": "Body feathers",
   "tan": "Tail band",
   "pink": "Legs"
  },
@@ -2143,31 +2102,6 @@
   "alien_grey": "Legs",
   "alien_dark": "Belly",
   "leather_brown": "Seats"
- },
- "GN_Cow_faceted_01": {
-  "black": "Patches, head and tail tip",
-  "pink": "Muzzle and udder",
-  "dark_brown": "Hooves"
- },
- "GN_Horse_faceted_01": {
-  "black": "Mane, tail and legs",
-  "dark_brown": "Hooves"
- },
- "GN_DogCollie_faceted_01": {
-  "$main": "Collar, chest and paws",
-  "black": "Coat"
- },
- "GN_Sheep_faceted_01": {
-  "black": "Face, ears and legs",
-  "dark_brown": "Hooves"
- },
- "GN_DogHusky_faceted_01": {
-  "grey_suit": "Coat"
- },
- "GN_Goat_faceted_01": {
-  "paint_white": "Sides, stripes, muzzle and beard",
-  "dark_brown": "Hooves",
-  "horn_cream": "Horns"
  },
  "NT_IceBlock_02": {
   "$main": "Snow"

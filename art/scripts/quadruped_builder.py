@@ -23,6 +23,7 @@ import math
 import bmesh
 import bpy
 
+import collie_marks
 import common
 import leg_weld
 import quadruped_rig
@@ -323,13 +324,17 @@ def build(sp, style="smooth", rig_name=None):
 
     _record_parts(name, parts + options)
     seam = [v.co.copy() for o in parts if sp.get("weld") and "_leg_" in o.name for v in o.data.vertices[:8]]
+    if "marks" in sp:
+        collie_marks.tag(parts)
     mesh = common.join(parts, name)
     if seam:
         leg_weld.close_seams(mesh, seam)
     mesh.location = (0, 0, 0)
+    quadruped_rig.bind(mesh, rig)
+    if "marks" in sp:
+        collie_marks.apply(mesh, *sp["marks"])
     if sp.get("uv_jitter"):
         _jitter_uvs(mesh)
-    quadruped_rig.bind(mesh, rig)
     for o in options:                                                               # each option choice skinned on its own, beside the joined animal
         quadruped_rig.bind(o, rig)
     if not math.isclose(sp.get("scale", 1.0), 1.0):                                 # the drawn animal scaled to its real size (the wildlife, the fawn)

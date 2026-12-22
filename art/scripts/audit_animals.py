@@ -92,7 +92,7 @@ REFERENCE = {
     "pig": ((0.70, 1.00), (1.20, 1.80), None),
     "goat": ((0.65, 0.95), (0.90, 1.40), None),
     # the farm dog and its coats (#275): a collie / shepherd cross, 0.46-0.62 m at the shoulder (docs/art/animal-notes.md, "Farm dog")
-    **{k: ((0.46, 0.62), (0.80, 1.05), (0.28, 0.42)) for k in ("dog_collie", "dog_collie_brown_white", "dog_collie_grey_merle", "dog_collie_yellow", "dog_collie_brindle")},
+    **{k: ((0.46, 0.62), (0.80, 1.05), (0.28, 0.42)) for k in ("dog_collie", "dog_collie_brown_white", "dog_collie_grey_merle", "dog_collie_yellow", "dog_collie_brindle", "dog_collie_merle")},
 }
 COMMON = ["body", "head", "tail", "eyes", "ears", "leg_front_l", "leg_front_r", "leg_hind_l", "leg_hind_r"]
 ATTACH = 0.015                      # metres

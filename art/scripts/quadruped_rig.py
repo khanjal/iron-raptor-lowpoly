@@ -82,7 +82,7 @@ def idle_trunk(name):
 def tail_carry(name):
     """(the share of the side to side swing, degrees more lift at a run) for a species' tail in its gaits. The two dogs whose tails hang low between their hind
     legs swing them less and carry them further back and higher, or the tail passes through a leg."""
-    return (0.4, 50.0) if name in ("DogShepherd", "DogCollie") else (1.0, 0.0)
+    return (0.4, 50.0) if name == "DogShepherd" or name.startswith("DogCollie") else (1.0, 0.0)
 
 
 def paw_limit(name):
