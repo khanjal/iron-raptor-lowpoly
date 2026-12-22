@@ -53,8 +53,15 @@ def terrain_tables():
     return test_terrain.SPEC, test_terrain.WATER_SPEC
 
 
+def forest_table():
+    """The size table of tests/test_forest.py: those trees are checked there. Imported here, as that module imports this one."""
+    from tests import test_forest
+    return test_forest.SPEC
+
+
 def models():
-    return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_")]
+    forest = forest_table()
+    return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_") and a["id"] not in forest]
 
 
 @lru_cache(maxsize=None)
@@ -394,12 +401,12 @@ def slivers(tris):
     return out
 
 
-def faults(tris, size, hanging=False, scattered=False, colours=None):
+def faults(tris, size, hanging=False, scattered=False, colours=None, root=0.0):
     """What is wrong with a model made of `tris` (glTF axes), each with its colour."""
     tris = welded(tris)
     colour_of = dict(zip(tris, colours or [0] * len(tris)))
     end = max(heights(tris)) if hanging else min(heights(tris))
-    out = [f"the {'mount' if hanging else 'foot'} is at {end:.3f}"] if abs(end) > MOUNT else []
+    out = [f"the {'mount' if hanging else 'foot'} is at {end:.3f}"] if abs(end + root) > MOUNT else []
     parts = solids(tris)
     boxed = [Solid(part) for part in parts]
     out += surface_faults(parts)
@@ -847,11 +854,13 @@ def centre_faults(aid, tris, planted):
 
 class Centres(unittest.TestCase):
     def test_every_model_is_centred(self):
+        forest = forest_table()
         for a in assets("nature/"):
             if a["id"].startswith("NT_"):
                 with self.subTest(a["id"]):
                     tris = coloured(ROOT / "site" / a["glb"])[0]
-                    self.assertEqual(centre_faults(a["id"], tris, a["type"].startswith(PLANTED)), [])
+                    planted = a["type"].startswith(PLANTED) or a["id"] in forest      # a tree's origin is the foot of its trunk
+                    self.assertEqual(centre_faults(a["id"], tris, planted), [])
 
     def test_a_model_off_centre_fails(self):
         rock, moved = box((-0.5, 0, -0.5), (0.5, 1, 0.5)), box((-0.4, 0, -0.5), (0.6, 1, 0.5))

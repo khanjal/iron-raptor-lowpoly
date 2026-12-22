@@ -87173,6 +87173,555 @@
    ]
   },
   {
+   "id": "NT_ConiferFar_06",
+   "name": "Black spruce, distant",
+   "type": "nature/trees/black-spruce",
+   "tags": [
+    "black",
+    "blue",
+    "campground",
+    "conifer",
+    "distant",
+    "evergreen",
+    "forest",
+    "green",
+    "lod",
+    "nature",
+    "outdoor",
+    "slim",
+    "spruce",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 40,
+   "size": [
+    1.728,
+    8.468,
+    1.473
+   ],
+   "glb": "models/NT_ConiferFar_06.glb",
+   "thumb": "thumbs/NT_ConiferFar_06.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Conifer_06"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FA98A",
+     "swap": {
+      "52": "#7FA98A",
+      "91": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Conifer_06",
+   "name": "Black spruce",
+   "type": "nature/trees/black-spruce",
+   "tags": [
+    "black",
+    "blue",
+    "campground",
+    "conifer",
+    "evergreen",
+    "forest",
+    "green",
+    "nature",
+    "outdoor",
+    "slim",
+    "spruce",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 300,
+   "size": [
+    1.896,
+    8.5,
+    1.567
+   ],
+   "glb": "models/NT_Conifer_06.glb",
+   "thumb": "thumbs/NT_Conifer_06.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_ConiferFar_06"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Dead twigs",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FA98A",
+     "swap": {
+      "52": "#7FA98A",
+      "91": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_ConiferFar_05",
+   "name": "Cedar, distant",
+   "type": "nature/trees/cedar",
+   "tags": [
+    "campground",
+    "cedar",
+    "conifer",
+    "distant",
+    "evergreen",
+    "forest",
+    "green",
+    "lod",
+    "nature",
+    "outdoor",
+    "tree",
+    "yellow-green"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 40,
+   "size": [
+    2.945,
+    12.651,
+    2.87
+   ],
+   "glb": "models/NT_ConiferFar_05.glb",
+   "thumb": "thumbs/NT_ConiferFar_05.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Conifer_05"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Yellow green",
+     "hex": "#6E9A3E",
+     "swap": {
+      "50": "#6E9A3E",
+      "78": "#8DB752"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Conifer_05",
+   "name": "Cedar",
+   "type": "nature/trees/cedar",
+   "tags": [
+    "campground",
+    "cedar",
+    "conifer",
+    "evergreen",
+    "forest",
+    "green",
+    "nature",
+    "outdoor",
+    "tree",
+    "yellow-green"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 358,
+   "size": [
+    2.937,
+    12.65,
+    2.977
+   ],
+   "glb": "models/NT_Conifer_05.glb",
+   "thumb": "thumbs/NT_Conifer_05.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_ConiferFar_05"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Yellow green",
+     "hex": "#6E9A3E",
+     "swap": {
+      "50": "#6E9A3E",
+      "78": "#8DB752"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_ConiferFar_03",
+   "name": "Douglas fir, distant",
+   "type": "nature/trees/douglas-fir",
+   "tags": [
+    "blue",
+    "campground",
+    "conifer",
+    "distant",
+    "douglas",
+    "evergreen",
+    "fir",
+    "forest",
+    "green",
+    "lod",
+    "nature",
+    "outdoor",
+    "ponderosa",
+    "tall",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 48,
+   "size": [
+    6.237,
+    21.501,
+    5.275
+   ],
+   "glb": "models/NT_ConiferFar_03.glb",
+   "thumb": "thumbs/NT_ConiferFar_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Conifer_03"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "50": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Conifer_03",
+   "name": "Douglas fir",
+   "type": "nature/trees/douglas-fir",
+   "tags": [
+    "blue",
+    "campground",
+    "conifer",
+    "douglas",
+    "evergreen",
+    "fir",
+    "forest",
+    "green",
+    "nature",
+    "outdoor",
+    "ponderosa",
+    "tall",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 372,
+   "size": [
+    6.546,
+    21.5,
+    5.903
+   ],
+   "glb": "models/NT_Conifer_03.glb",
+   "thumb": "thumbs/NT_Conifer_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_ConiferFar_03"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark plates",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Stub ends",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "50": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_ConiferFar_02",
+   "name": "Balsam fir, young, distant",
+   "type": "nature/trees/fir",
+   "tags": [
+    "balsam",
+    "blue",
+    "campground",
+    "conifer",
+    "distant",
+    "evergreen",
+    "fir",
+    "forest",
+    "green",
+    "lod",
+    "nature",
+    "outdoor",
+    "tree",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 40,
+   "size": [
+    1.598,
+    3.701,
+    1.625
+   ],
+   "glb": "models/NT_ConiferFar_02.glb",
+   "thumb": "thumbs/NT_ConiferFar_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Conifer_02"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "78": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Conifer_02",
+   "name": "Balsam fir, young",
+   "type": "nature/trees/fir",
+   "tags": [
+    "balsam",
+    "blue",
+    "campground",
+    "conifer",
+    "evergreen",
+    "fir",
+    "forest",
+    "green",
+    "nature",
+    "outdoor",
+    "tree",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 304,
+   "size": [
+    1.662,
+    3.7,
+    1.609
+   ],
+   "glb": "models/NT_Conifer_02.glb",
+   "thumb": "thumbs/NT_Conifer_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_ConiferFar_02"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "78": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FM_TreeOak_01",
    "name": "Oak tree",
    "type": "nature/trees/oak",
@@ -87253,6 +87802,140 @@
      "part": "Trunk",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "NT_ConiferFar_04",
+   "name": "White pine, distant",
+   "type": "nature/trees/white-pine",
+   "tags": [
+    "blue",
+    "campground",
+    "conifer",
+    "distant",
+    "evergreen",
+    "forest",
+    "green",
+    "lod",
+    "nature",
+    "outdoor",
+    "pine",
+    "tall",
+    "tree",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 80,
+   "size": [
+    6.141,
+    15.339,
+    6.267
+   ],
+   "glb": "models/NT_ConiferFar_04.glb",
+   "thumb": "thumbs/NT_ConiferFar_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Conifer_04"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "78": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Conifer_04",
+   "name": "White pine",
+   "type": "nature/trees/white-pine",
+   "tags": [
+    "blue",
+    "campground",
+    "conifer",
+    "evergreen",
+    "forest",
+    "green",
+    "nature",
+    "outdoor",
+    "pine",
+    "tall",
+    "tree",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 396,
+   "size": [
+    6.271,
+    15.598,
+    6.268
+   ],
+   "glb": "models/NT_Conifer_04.glb",
+   "thumb": "thumbs/NT_Conifer_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_ConiferFar_04"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "78": "#7FA98A"
+     }
     }
    ]
   },

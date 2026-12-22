@@ -662,3 +662,9 @@ The furnishings of a school and the bus outside (`docs/assets/briefs/school.md`)
 Weak: many models are over the brief's triangle ceilings (the highest, the skeleton, has 3,940; `GV_SchoolBus_03` has 9,432 against 9,000); the ceiling diffuser is dim even seen from below.
 
 Not checked: no person model was walked through the bus or sat at the furniture; the colour presets were looked at only small, in contact sheets of 144 px cells; nothing was tried in a game engine; FBX files were not exported.
+
+## Campground forest
+
+Five conifers (`NT_Conifer_02` to `_06`: balsam fir, Douglas fir, white pine, cedar, black spruce), each with a far version of 40 triangles or fewer (80 at most for the Douglas fir and white pine, which need them for sky between the tiers) (`NT_ConiferFar_02` to `_06`), 10 models; the site goes to 1,419 (`docs/assets/briefs/campground-trees.md`). Sources are `art/scripts/forest_*.py`, names and color presets `tools/catalog_forest.py`; `tests/test_forest.py` holds triangle budgets, root depth, clear trunks beside paths and far against near at 30 m in every preset. The far numbers were fitted by a search against the near models: refit after changing a near tree. Still to do: dead and fallen trees, a path-side cedar, and the broadleaves and bushes (waiting for a new leaf design).
+
+Weak: the far trees read as large flat blades up close (the white pine most), the far Douglas fir and white pine show a hair-thin trunk tip above the crown; nothing was tried in a game engine; FBX files were not committed.

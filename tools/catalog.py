@@ -1654,3 +1654,12 @@ BUILD.update(catalog_school.BUILD_SCHOOL)
 PAINTS.update(catalog_school.PAINTS_SCHOOL)
 for _id, _r in catalog_school.ASSETS_SCHOOL.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Campground forest (tools/catalog_forest.py) =====================================================================
+import catalog_forest  # noqa: E402
+
+BUILD.update(catalog_forest.BUILD_FOREST)
+PAINTS.update(catalog_forest.PAINTS_FOREST)
+for _id, _r in catalog_forest.ASSETS_FOREST.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
