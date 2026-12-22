@@ -148,6 +148,9 @@ def apply_part_names(assets, entries=None):
         mapping = names.get(a["id"])
         if not mapping or a["id"] in catalog.PAINTS:
             continue
+        if "$parts" in mapping:                                  # the parts are listed, not worked out from the areas (the people: skin, hair, each garment)
+            a["paintable"] = _listed_parts(mapping, entries)
+            continue
         name_parts(a, mapping, entries)
 
 
@@ -162,6 +165,16 @@ def name_parts(a, mapping, entries):
     labels = [p["part"] for p in a.get("paintable") or []]
     if len(labels) != len(set(labels)):
         raise ValueError(f"{a['id']}: two parts called the same after part_names.json: {labels}")
+
+
+def _listed_parts(mapping, entries):
+    """The paintable parts of a part_names.json entry with "$parts": those swatches in that order, "$main" naming the first."""
+    names = [name for name, _ in entries]
+    out = []
+    for i, swatch in enumerate(mapping["$parts"]):
+        index = names.index(swatch)
+        out.append({"part": mapping["$main"] if i == 0 else mapping[swatch], "swatch": index, "hex": entries[index][1]})
+    return out
 
 
 def apply_aliases(assets):

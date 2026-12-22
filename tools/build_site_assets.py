@@ -119,7 +119,9 @@ def key_person_clip(rig, name, pose, frames):
 
 
 def build_people(g):
+    import fresh_people
     import gp_clips
+    import kit_people
     importlib.reload(gp_clips)
     done = []
     for key, pid in g["people"].items():
@@ -127,8 +129,11 @@ def build_people(g):
             continue
         common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={pid})
         with SceneGuard():
-            ns = runpy.run_path(str(SCRIPTS / "gp_cast.py"), init_globals={"CAST_LIST": [key]}, run_name="__main__")
-            rig, coll = ns["rig"], ns["coll"]
+            coll = common.fresh_collection(pid)
+            if key in fresh_people.CAST:
+                rig = fresh_people.assemble(key, coll)[1]
+            else:
+                rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)
             for clip in g["clips"]:
                 pose, frames = gp_clips.CLIPS[clip]

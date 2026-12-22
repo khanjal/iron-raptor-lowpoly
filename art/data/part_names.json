@@ -241,12 +241,6 @@
  "GH_Table_Coffee_01": {
   "$main": "Table"
  },
- "GP_Grey_01": {
-  "$main": "Skin"
- },
- "GP_Shadow_01": {
-  "$main": "Body"
- },
  "GS_GolfBall_01": {
   "$main": "Ball"
  },
@@ -713,5 +707,189 @@
  "GN_TurkeyHen_faceted_01": {
   "tan": "Tail band",
   "pink": "Legs"
+ },
+ "GP_Farmer_01": {
+  "$parts": [
+   "flannel",
+   "denim",
+   "cap_red",
+   "skin_tan",
+   "hair_grey"
+  ],
+  "$main": "Shirt",
+  "denim": "Trousers",
+  "cap_red": "Hat",
+  "skin_tan": "Skin",
+  "hair_grey": "Hair"
+ },
+ "GP_FarmerSpouse_01": {
+  "$parts": [
+   "cream",
+   "wood_dark",
+   "skin_pale",
+   "hair_blond",
+   "dark_brown"
+  ],
+  "$main": "Dress",
+  "wood_dark": "Bodice",
+  "skin_pale": "Skin",
+  "hair_blond": "Hair",
+  "dark_brown": "Shoes"
+ },
+ "GP_FarmerKid_01": {
+  "$parts": [
+   "rust",
+   "denim",
+   "skin_pale",
+   "hair_blond",
+   "rubber"
+  ],
+  "$main": "Shirt",
+  "denim": "Trousers",
+  "skin_pale": "Skin",
+  "hair_blond": "Hair",
+  "rubber": "Shoes"
+ },
+ "GP_Sheriff_01": {
+  "$parts": [
+   "tan_uniform",
+   "navy",
+   "hat_brown",
+   "skin",
+   "hair_black"
+  ],
+  "$main": "Shirt",
+  "navy": "Trousers",
+  "hat_brown": "Hat",
+  "skin": "Skin",
+  "hair_black": "Hair"
+ },
+ "GP_Deputy_01": {
+  "$parts": [
+   "tan_uniform",
+   "navy",
+   "black",
+   "skin_dark",
+   "hair_black"
+  ],
+  "$main": "Shirt",
+  "navy": "Trousers",
+  "black": "Shoes",
+  "skin_dark": "Skin",
+  "hair_black": "Hair"
+ },
+ "GP_FbiAgent_01": {
+  "$parts": [
+   "navy",
+   "paint_white",
+   "skin_pale",
+   "hair_blond",
+   "black"
+  ],
+  "$main": "Suit",
+  "paint_white": "Shirt",
+  "skin_pale": "Skin",
+  "hair_blond": "Hair",
+  "black": "Shoes"
+ },
+ "GP_FbiAgentF_01": {
+  "$parts": [
+   "navy",
+   "paint_white",
+   "skin_tan",
+   "hair_black",
+   "black"
+  ],
+  "$main": "Suit",
+  "paint_white": "Shirt",
+  "skin_tan": "Skin",
+  "hair_black": "Hair",
+  "black": "Shoes"
+ },
+ "GP_Mib_01": {
+  "$parts": [
+   "black",
+   "paint_white",
+   "skin_pale",
+   "hair_black",
+   "shoe_black"
+  ],
+  "$main": "Suit",
+  "paint_white": "Shirt",
+  "skin_pale": "Skin",
+  "hair_black": "Hair",
+  "shoe_black": "Shoes"
+ },
+ "GP_Worker_01": {
+  "$parts": [
+   "hi_vis",
+   "denim",
+   "grey_suit",
+   "skin_dark",
+   "paint_yellow"
+  ],
+  "$main": "Vest",
+  "denim": "Shirt",
+  "grey_suit": "Trousers",
+  "skin_dark": "Skin",
+  "paint_yellow": "Hat"
+ },
+ "GP_Waitress_01": {
+  "$parts": [
+   "cloth_red",
+   "paint_white",
+   "skin_tan",
+   "hair_black",
+   "black"
+  ],
+  "$main": "Dress",
+  "paint_white": "Apron",
+  "skin_tan": "Skin",
+  "hair_black": "Hair",
+  "black": "Shoes"
+ },
+ "GP_Grandparent_01": {
+  "$parts": [
+   "grey_suit",
+   "brown_coat",
+   "black",
+   "skin_pale",
+   "hair_grey"
+  ],
+  "$main": "Cardigan",
+  "brown_coat": "Trousers",
+  "black": "Hat",
+  "skin_pale": "Skin",
+  "hair_grey": "Hair"
+ },
+ "GP_Nordic_01": {
+  "$parts": [
+   "linen",
+   "skin_pale",
+   "hair_blond"
+  ],
+  "$main": "Robe",
+  "skin_pale": "Skin",
+  "hair_blond": "Hair"
+ },
+ "GP_Grey_01": {
+  "$parts": [
+   "alien_grey"
+  ],
+  "$main": "Skin"
+ },
+ "GP_Shadow_01": {
+  "$parts": [
+   "shadow"
+  ],
+  "$main": "Body"
+ },
+ "GP_Reptilian_01": {
+  "$parts": [
+   "leaf_dark",
+   "mould"
+  ],
+  "$main": "Skin",
+  "mould": "Belly"
  }
 }

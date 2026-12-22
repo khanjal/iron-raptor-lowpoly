@@ -48,7 +48,8 @@ def skirt_rows(f, waist, hem):
     w, front, back = f.torso_at(waist)
     hip_w, hip_front, hip_back = f.torso_at(.94)
     return [(waist, w + .026, front - .026, back + .026), (.95, hip_w + .030, hip_front - .032, hip_back + .026),
-            (.76, .200 * wide, -.150, .165), (.57, .240 * wide, -.158, .178), (.49, .254 * wide, -.160, .182), (hem, .268 * wide, -.162, .186)]
+            (.76, .200 * wide, -.150, .165), (.57, .240 * wide, -.158, .178), (.49, .254 * wide, -.160, .182),
+            (hem, .268 * wide, -.162, .186)]
 
 
 def skirt_weights(p, _i=0):

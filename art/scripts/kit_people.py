@@ -24,28 +24,12 @@ ROOT = Path(__file__).resolve().parents[2]
 SKIN_TONES = {"Pale": "skin_pale", "Fair": "skin", "Tan": "skin_tan", "Brown": "skin_dark", "Deep": "skin_deep"}
 DARK_SKIN = (SKIN_TONES["Brown"], SKIN_TONES["Deep"])      # lips are lighter on these, so the mouth still reads
 CLIPS = ("Idle", "Walk", "Run", "Sit")
-WEAR = kit_pieces.load()
 
-# the pieces the farmer lends out, each with its colours
-FARMER_CAP = WEAR["cap"]("flannel", "straw")
-FARMER_SHIRT = WEAR["work_shirt"]("flannel", "barn_red")
-FARMER_BOOTS = WEAR["boots"]("wood_dark", "rubber")
-JEANS = WEAR["trousers"]("denim")
+from kit_cast import RECIPES, WEAR
 
-# id and height are the committed model's; role gives the build (art/data/content/builds.json)
-RECIPES = {
-    "farmer": {"id": "GP_Farmer_01", "height": 1.931, "role": "Farmer", "base": "man",
-               "look": {"skin": "skin_tan", "brow": "hair_grey"},
-               "pieces": [FARMER_CAP, WEAR["short_hair"]("hair_grey"), WEAR["full_beard"]("hair_grey", "wood_dark"), FARMER_SHIRT, JEANS, FARMER_BOOTS]},
-    "farmer_spouse": {"id": "GP_FarmerSpouse_01", "height": 1.690, "role": "Spouse", "base": "woman",
-                      "look": {"skin": "skin_pale", "brow": "hair_blond", "mouth": "meat_red"},
-                      "pieces": [WEAR["braid_hair"]("hair_blond", "wood_dark"), WEAR["dress_top"]("cream", "wood_dark"),
-                                 WEAR["long_skirt"]("cream", "wood_dark"), WEAR["boots"]("wood_dark", "wood_dark", size=.80)]},
-    "kid": {"id": "GP_FarmerKid_01", "height": 1.382, "role": "Kid", "base": "kid",
-            "look": {"skin": "skin_pale", "brow": "hair_blond", "mouth": "meat_red"},
-            "pieces": [WEAR["mop_hair"]("hair_blond"), WEAR["tee"]("rust", "cream"), WEAR["trousers"]("denim"),
-                       WEAR["boots"]("rubber", "paint_white", top=.22, size=.90)]},
-}
+# the pieces the farmer lends out
+FARMER_CAP, _HAIR, _BEARD, FARMER_SHIRT, JEANS, FARMER_BOOTS = RECIPES["farmer"]["pieces"]
+
 # the proof of swapping: the farmer's hat, shirt and boots on the other base
 RECIPES["crossed"] = {"id": "GP_Crossed_Test", "height": 1.720, "role": "Spouse", "base": "woman",
                       "look": {"skin": "skin_dark", "brow": "hair_black", "mouth": "meat_red"},
@@ -97,7 +81,7 @@ def under_cloth(figure, pieces):
 def dress(recipe, mf=None, skin=None, body=True):
     """The figure of a recipe, built into its Skin. mf: another build; skin: another tone; body=False leaves the skin out (to picture the pieces)."""
     pieces = recipe["pieces"]
-    role = builds.region_mf(recipe["role"], mf)
+    role = builds.region_mf(recipe["role"], recipe.get("mf") if mf is None else mf)
     if kit_pieces.clashes(pieces):
         raise ValueError(f"two pieces want the same: {kit_pieces.clashes(pieces)}")
     figure = Worn(recipe["base"], role, pieces).figure
@@ -135,6 +119,12 @@ def make(recipe, name, coll, **options):
     scale = recipe["height"] / (top - low)
     rig.scale = (scale, scale, scale)
     return mesh, rig, scale
+
+
+def build_into(key, coll):
+    """One person of the cast in the given collection, without clips; returns its rig (tools/build_site_assets.py keys them and exports)."""
+    _mesh, rig, _scale = make(RECIPES[key], RECIPES[key]["id"], coll)
+    return rig
 
 
 def export(recipe, out, file_name=None, **options):

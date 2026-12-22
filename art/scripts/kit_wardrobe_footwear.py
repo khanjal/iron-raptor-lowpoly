@@ -39,3 +39,9 @@ def boots(colour="wood_dark", sole="rubber", top=.235, size=.86, over=False):
             lip(f, shaft[-1], (sgn * f.leg_x(), f.leg_at(top)[0], top), .014, (0, 0, -.025), colour, f.leg_weights(side))
 
     return Piece(draw, ((FOOT, 0.0, 1.0), (LEG, 0.0, top)), ("footwear",), LAYERS["top" if over else "under"], rise=top if over else 0.0)
+
+
+@piece
+def dress_shoes(colour="shoe_black", sole="rubber"):
+    """Low polished shoes."""
+    return boots(colour, sole, top=.115, size=.83)

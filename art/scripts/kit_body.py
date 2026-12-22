@@ -16,6 +16,8 @@ OVERLAP = .015                 # how far the skin goes on under the open edge of
 PELVIS, SPINE_TOP = "pelvis", "spine_03"
 # swatches of the face that no clothes use, so that repainting clothes never repaints an eye
 WHITE, PUPIL = "label_white", "shadow"
+# what makes one face unlike another, as factors (tilt: metres the outer end of a brow rises)
+FACE = {"width": 1.0, "eyes": 1.0, "apart": 1.0, "brow": 1.0, "tilt": 0.0, "nose": 1.0, "mouth": 1.0, "smile": 1.0}
 
 # head rings: (z above the chin, [seven (x, y, dz)] from the front centre to the back centre). The brow stands out only a little, so no shadow hides the eyes.
 FACE_HEAD = [
@@ -232,47 +234,54 @@ class Figure(Body):
     # ------------------------------------------------------------ head and face
     def face(self, look):
         """The head with its face. look: skin, brow, mouth (swatch names). Returns what head pieces need."""
+        own = {**FACE, **look.get("face", {})}
         chin = self.chin()
-        head = {"chin": chin, "size": (self.factor["face"] * (.98 if self.base == "woman" else 1.02), 1.0, 1.0), "y": -.004 + self.lean(1.6)}
+        head = {"chin": chin, "size": (self.factor["face"] * (.98 if self.base == "woman" else 1.02) * own["width"], 1.0, 1.0),
+                "y": -.004 + self.lean(1.6)}
         first = self.head(FACE_HEAD, head, look["skin"])
         head["skull"] = len(self.s.faces)
         hit = self.s.surface(first)
         w = head["size"][0]
-        big = {"woman": 1.10, "kid": 1.25}.get(self.base, 1.0)
+        big = {"woman": 1.10, "kid": 1.25}.get(self.base, 1.0) * own["eyes"]
         for sgn in (1, -1):
-            self.calm_eye(hit, (sgn * .046 * w, chin + .148), (.023 * big, .0115 * big), look["skin"])
-            self.bar(hit, sgn * .022 * w, chin + .181, sgn * .050 * w, chin + .189, .0042, look["brow"])
-            self.bar(hit, sgn * .050 * w, chin + .189, sgn * .075 * w, chin + .182, .0036, look["brow"])
-        self.nose(hit, head, look["skin"])
+            apart = own["apart"]
+            self.calm_eye(hit, (sgn * .046 * w * apart, chin + .148), (.023 * big, .0115 * big), look)
+            thick, rise = own["brow"], own["tilt"]
+            inner, middle, outer = (sgn * .022 * w * apart, chin + .181 - rise), (sgn * .050 * w * apart, chin + .189), (sgn * .075 * w * apart, chin + .182 + rise)
+            self.bar(hit, *inner, *middle, .0042 * thick, look["brow"])
+            self.bar(hit, *middle, *outer, .0036 * thick, look["brow"])
+        self.nose(hit, head, look["skin"], own["nose"])
         if look.get("mouth"):
-            smile = [(-.030, .064), (-.013, .056), (.013, .056), (.030, .064)]
+            curve = own["smile"]
+            smile = [(-.030, .060 + .004 * curve), (-.013, .060 - .004 * curve), (.013, .060 - .004 * curve), (.030, .060 + .004 * curve)]
             for (x0, z0), (x1, z1) in zip(smile, smile[1:]):
-                self.bar(hit, x0 * w, chin + z0, x1 * w, chin + z1, .0040, look["mouth"], proud=.004)
+                self.bar(hit, x0 * w * own["mouth"], chin + z0, x1 * w * own["mouth"], chin + z1, .0040, look["mouth"], proud=.004)
         self.ears(head, look["skin"])
         head["first"], head["hit"] = first, hit
         return head
 
-    def calm_eye(self, hit, centre, size, skin):
+    def calm_eye(self, hit, centre, size, look):
         """A narrow almond of white, an iris that reaches both lids, and the upper lid over its top, so no white shows above it."""
         x, z = centre
         w, h = size
+        skin, pupil = look["skin"], look.get("eye", PUPIL)
 
         def lay(points, lift, colour):
             pts = [Vector((x + u, hit(x + u, z + v, hit(x, z)) - lift, z + v)) for u, v in points]
             self.s.plate(pts, (0, lift + .010, 0), colour, HEAD)
 
         lay(((-w, 0), (-w * .50, h), (w * .45, h), (w, 0), (w * .45, -h), (-w * .50, -h)), .002, WHITE)
-        lay(((-.0105, .001), (-.0070, h), (.0070, h), (.0105, .001), (.0065, -h), (-.0065, -h)), .0035, PUPIL)
+        lay(((-.0105, .001), (-.0070, h), (.0070, h), (.0105, .001), (.0065, -h), (-.0065, -h)), .0035, pupil)
         lay(((.0015, .0045), (.0050, .0010), (.0085, .0045), (.0050, .0080)), .0048, WHITE)
         lid = ((-w * 1.10, .0010), (-w * .50, h - .0022), (w * .45, h - .0022), (w * 1.10, .0010), (w * .50, h + .0060), (-w * .55, h + .0060))
         lay(lid, .0062, skin)
         for (u0, v0), (u1, v1) in zip(lid[:3], lid[1:4]):
             self.bar(hit, x + u0, z + v0, x + u1, z + v1, .0017, PUPIL, proud=.0068)
 
-    def nose(self, hit, head, colour):
+    def nose(self, hit, head, colour, size=1.0):
         """A short nose with a blunt tip."""
         chin = head["chin"]
-        out, width = (.017, .018) if self.base in ("woman", "kid") else (.023, .023)
+        out, width = [v * size for v in ((.017, .018) if self.base in ("woman", "kid") else (.023, .023))]
         z_top, z_low = chin + .158, chin + .096
         base = hit(0, z_low)
         points = [(0, hit(0, z_top) - .002, z_top), (width * .35, base - out, z_low + .010), (width, hit(width, z_low) + .002, z_low + .002),

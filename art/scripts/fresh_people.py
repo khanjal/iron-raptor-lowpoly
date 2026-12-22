@@ -247,9 +247,29 @@ def claw_foot(body, side, sgn, colour, claw):
         body.s.loft(tip, claw, bones)
 
 
+def shadow(body):
+    """The shadow entity: tall and very thin, a long head with two glowing eyes, arms and fingers that reach too far."""
+    skin = "shadow"
+    body.neck(skin, .024, 1.60)
+    first = body.head(GREY_HEAD, {"chin": 1.555, "size": (.62, .72, .86), "y": -.008}, skin)
+    hit = body.s.surface(first)
+    for sgn in (1, -1):
+        body.eye(hit, sgn * .040, 1.555 + .150, .030, .012, "glow_cyan", tilt=22, lift=.008)
+    body.torso([(0.90, .044, -.030, .044, skin), (0.97, .070, -.040, .058, skin), (1.09, .040, -.026, .036, skin), (1.22, .066, -.050, .044, skin),
+                (1.36, .108, -.070, .070, skin), (1.45, .150, -.040, .086, skin), (1.50, .058, -.022, .054, skin), (1.52, .026, -.020, .034, skin)])
+    for side, sgn in SIDES:
+        body.arm(side, sgn, [(.09, .018, .018), (.195, .026, .026), (.30, .015, .015), (.44, .012, .012), (.468, .022, .022), (.50, .013, .013),
+                             (.62, .016, .014), (.74, .010, .009)], [skin] * 7)
+        long_fingers(body, side, sgn, skin, ((.028, .230, .010), (.064, .260, .010), (.100, .210, .009)))
+        body.leg(side, sgn, [(0.98, .006, .028, .032), (.88, .004, .036, .038), (.57, .000, .017, .018), (.53, -.008, .024, .026),
+                             (.49, .004, .018, .019), (.30, .026, .019, .021), (.10, .038, .012, .013)], [skin] * 6)
+        flat_foot(body, side, sgn, skin)
+
+
 # key: (id, manifest height in metres, builder, head size)
 CAST = {
-    "grey": ("GP_Grey_01", 1.402, grey, 1.0),
+    "grey": ("GP_Grey_01", 1.402, grey, 1.16),
+    "shadow": ("GP_Shadow_01", 2.071, shadow, 1.0),
     "reptilian": ("GP_Reptilian_01", 2.012, reptilian, 1.26),
 }
 
@@ -275,12 +295,9 @@ def key_clip(rig, name, pose, frames):
     common.stash_clip(rig, action, name, fps=gp_clips.FPS)
 
 
-def build(key):
-    """Build, rig, animate and export one person; returns the triangle count."""
+def assemble(key, coll):
+    """One alien in the given collection, without clips; returns (mesh, rig, scale)."""
     pid, height, make, head_size = CAST[key]
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    common.configure(reset=True, out=str(ROOT / "out"), glb=str(ROOT / "out" / "fresh"), formats="glb", only={pid})
-    coll = common.fresh_collection(pid)
     rig = humanoid_rig.build(f"{pid}_Rig", coll)
     body = Body()
     make(body)
@@ -291,15 +308,25 @@ def build(key):
     low = min(v.co.z for v in mesh.data.vertices)
     scale = height / (top - low)
     rig.scale = (scale, scale, scale)
+    return mesh, rig, scale
+
+
+def build(key):
+    """Build, rig, animate and export one alien; returns the triangle count."""
+    pid, height = CAST[key][:2]
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    common.configure(reset=True, out=str(ROOT / "out"), glb=str(ROOT / "out" / "fresh"), formats="glb", only={pid})
+    coll = common.fresh_collection(pid)
+    mesh, rig, scale = assemble(key, coll)
     for clip in ("Idle", "Walk", "Run", "Sit"):
         key_clip(rig, clip, *gp_clips.CLIPS[clip])
     common.export_glb(coll, pid)
     mesh.data.calc_loop_triangles()
     tris = len(mesh.data.loop_triangles)
-    print(f"BUILT {pid} tris={tris} low={low:.4f} height={height} scale={scale:.3f}")
+    print(f"BUILT {pid} tris={tris} height={height} scale={scale:.3f}")
     return tris
 
 
 if __name__ == "__main__":
-    for name in (sys.argv[1].split(",") if len(sys.argv) > 1 else CAST):
-        build(name)
+    for who in (sys.argv[1].split(",") if len(sys.argv) > 1 else CAST):
+        build(who)

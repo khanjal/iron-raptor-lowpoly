@@ -228,6 +228,10 @@ PALETTE = [
     ("clear_green",  "3E8F55"),   # 135 see-through wine bottles
     ("clear_water",  "5DAEDC"),   # 136 see-through water: the level in a cooler jug
     ("skin_deep",    "5C3A28"),   # 137 the deepest of the skin presets
+    # a garment on a person has a swatch of its own, so that repainting it leaves the others alone: the same colour as another swatch
+    ("cap_red",      "A8453A"),   # 138 the farmer's cap (flannel's colour)
+    ("hat_brown",    "6B4A2E"),   # 139 the sheriff's hat (wood_dark's colour)
+    ("shoe_black",   "1B1B1E"),   # 140 black shoes (black's colour)
 ]
 GRID = 16
 SWATCH_PX = 4

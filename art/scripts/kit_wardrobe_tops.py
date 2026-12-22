@@ -93,3 +93,20 @@ def tee(colour="rust", trim="cream"):
             f.s.loft(band, trim, f.arm_weights(side), caps=(False, False))
 
     return Piece(draw, ((TORSO, hem, 1.53), (ARM, 0.0, end), (NECK, 1.0, 1.515)), ("top",), LAYERS["top"])
+
+
+@piece
+def sweater(colour="cream", trim="cream"):
+    """A long-sleeved crew-neck with ribbed hem and cuffs."""
+    hem, end = 1.02, .72
+
+    def draw(f, _head):
+        torso_tube(f, steps([1.07, 1.20, 1.33, 1.43, 1.505], hem, 1.53), TOP_EASE, lambda z: trim if z < 1.07 else colour)
+        neck = [f.torso_skin(z, ease) for z, ease in ((1.522, TOP_EASE + .006), (1.540, SHIRT_EASE))]
+        f.s.loft(neck, trim, SPINE, caps=(False, False))
+        for side, sgn in SIDES:
+            sleeve(f, side, sgn, end, .012, colour)
+            band = [f.arm_skin(sgn, x, ease) for x, ease in ((end - .05, .013), (end - .046, .019), (end + .004, .017))]
+            f.s.loft(band, trim, f.arm_weights(side), caps=(False, False))
+
+    return Piece(draw, ((TORSO, hem, 1.53), (ARM, 0.0, end), (NECK, 1.0, 1.515)), ("top",), LAYERS["top"])

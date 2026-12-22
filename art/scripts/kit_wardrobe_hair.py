@@ -90,3 +90,81 @@ def full_beard(colour="hair_grey", lips="wood_dark"):
         f.s.plate([(x, -.1265 + y0, chin + z) for x, z in mouth], (0, .02, 0), lips, HEAD)
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
+
+
+def hang(f, head, colour, rows):
+    """A sheet of hair down the back of the head: rows of (height above the chin, half width, depth behind). It lies on whatever is worn on the back."""
+    chin, y0 = head["chin"], head["y"]
+    over = .040 if f.has("outer") else .022
+    stops = [(1.45, "spine_03"), (1.60, HEAD)]
+    rings = []
+    for z, w, back in rows:
+        behind = f.torso_at(chin + z)[2] + over + .02 if z < -.03 else 0.0
+        rings.append(ellipse((0, max(back + y0, behind), chin + z), w, .028, 8, X, Y))
+    f.s.loft(rings, colour, lambda p, _i: blend(p.z, stops))
+
+
+def crown(c, chin, y0):
+    """The faces of the skull that a full head of hair grows from."""
+    z = c.z - chin
+    return z > .200 or (z > .185 and abs(c.x) > .055) or (c.y > y0 - .050 and z > .105) or (c.y > y0 + .030 and z > .050)
+
+
+@piece
+def buzz_cut(colour="hair_black"):
+    """Clipped to the skull."""
+    def draw(f, head):
+        chin, y0 = head["chin"], head["y"]
+        head_cover(f, head, lambda c: crown(c, chin, y0), colour, .006)
+
+    return Piece(draw, (), ("hair",), LAYERS["worn"])
+
+
+@piece
+def long_hair(colour="hair_blond"):
+    """Loose to below the shoulders."""
+    def draw(f, head):
+        chin, y0 = head["chin"], head["y"]
+        head_cover(f, head, lambda c: crown(c, chin, y0), colour, .022)
+        hang(f, head, colour, ((.150, .095, .100), (.060, .100, .110), (-.040, .108, .110), (-.140, .100, .120), (-.200, .060, .125)))
+
+    return Piece(draw, (), ("hair",), LAYERS["worn"])
+
+
+@piece
+def bob(colour="dark_brown"):
+    """Cut level with the chin."""
+    def draw(f, head):
+        chin, y0, w = head["chin"], head["y"], head["size"][0]
+        head_cover(f, head, lambda c: crown(c, chin, y0), colour, .022)
+        hang(f, head, colour, ((.160, .100, .096), (.080, .116, .088), (.010, .112, .084), (-.012, .080, .084)))
+        for sgn in (1, -1):
+            side = ((.098, -.030, .165), (.118, .050, .165), (.120, .070, .010), (.092, -.020, .014))
+            f.s.plate([(sgn * x * w, y + y0, chin + z) for x, y, z in side], (sgn * .020, 0, 0), colour, HEAD)
+
+    return Piece(draw, (), ("hair",), LAYERS["worn"])
+
+
+@piece
+def bun(colour="hair_black"):
+    """Drawn back into a knot high on the back of the head."""
+    def draw(f, head):
+        chin, y0 = head["chin"], head["y"]
+        head_cover(f, head, lambda c: crown(c, chin, y0), colour, .016)
+        z = .170 if head["hat"] < NO_HAT else .235
+        knot = [ellipse((0, y + y0, chin + z), r, r, 8, X, (0, 0, 1)) for y, r in ((.100, .040), (.128, .058), (.158, .050), (.176, .022))]
+        f.s.loft(knot, colour, HEAD)
+
+    return Piece(draw, (), ("hair",), LAYERS["worn"])
+
+
+@piece
+def moustache(colour="hair_black"):
+    """Under the nose, drooping a little past the mouth."""
+    def draw(f, head):
+        chin, y0, w = head["chin"], head["y"], head["size"][0]
+        for sgn in (1, -1):
+            tash = ((0, -.128, .086), (sgn * .044 * w, -.116, .068), (sgn * .040 * w, -.118, .052), (0, -.130, .070))
+            f.s.plate([(x, y + y0, chin + z) for x, y, z in tash], (0, .028, 0), colour, HEAD)
+
+    return Piece(draw, (), ("moustache",), LAYERS["worn"])

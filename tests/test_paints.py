@@ -181,11 +181,14 @@ class PartNames(unittest.TestCase):
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, catalog.ASSETS, aid)
             self.assertNotIn(aid, catalog.PAINTS, f"{aid}: its parts are named in catalog.PAINTS")
-            for sw, name in mapping.items():
+            names = {sw: name for sw, name in mapping.items() if sw != "$parts"}
+            for sw in mapping.get("$parts", []):
+                self.assertIn(sw, swatches, f"{aid}: {sw}")
+            for sw, name in names.items():
                 if sw != "$main":                   # "$main" names the first part, the model's main colour
                     self.assertIn(sw, swatches, f"{aid}: {sw}")
                 self.assertTrue(name.strip() and name != "Main", f"{aid}: {sw} -> {name!r}")
-            self.assertEqual(len(set(mapping.values())), len(mapping), f"{aid}: two swatches with the same part name")
+            self.assertEqual(len(set(names.values())), len(names), f"{aid}: two swatches with the same part name")
 
     def test_a_lone_main_part_has_a_name_of_its_own(self):
         """The models with a single colour have no secondary part to tell it apart from, so they are named after what the colour covers (Case, Fur, Skin)."""
@@ -201,12 +204,18 @@ class PartNames(unittest.TestCase):
         counts = {a["id"]: a.get("paintable") or [] for a in doc["assets"]}
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, parts, f"{aid} is not in the manifest")
+            names = {sw: name for sw, name in mapping.items() if sw not in ("$main", "$parts")}
+            if "$parts" in mapping:
+                listed = [ENTRIES[p["swatch"]][0] for p in counts[aid]]
+                self.assertEqual(listed, mapping["$parts"], f"{aid}: parts")
             if "$main" in mapping:
-                self.assertEqual(len(counts[aid]), 1, f"{aid}: '$main' is only for models with a single part (a model with several keeps Main)")
+                if "$parts" not in mapping:
+                    self.assertEqual(len(counts[aid]), 1, f"{aid}: '$main' without '$parts' is only for models with a single part (a model with several keeps Main)")
                 self.assertEqual(first[aid], mapping["$main"], f"{aid}: first part")
-            for sw, name in ((k, v) for k, v in mapping.items() if k != "$main"):
-                self.assertIn(sw, parts[aid], f"{aid}: {sw} is not one of the model's secondary parts, so the entry does nothing")
-                self.assertEqual(parts[aid][sw], name, f"{aid}: {sw}")
+            for sw, name in names.items():
+                if sw != mapping.get("$parts", [""])[0]:
+                    self.assertIn(sw, parts[aid], f"{aid}: {sw} is not one of the model's secondary parts, so the entry does nothing")
+                    self.assertEqual(parts[aid][sw], name, f"{aid}: {sw}")
 
     def test_part_names_do_not_repeat_within_a_model(self):
         doc = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))

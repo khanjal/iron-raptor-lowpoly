@@ -17319,11 +17319,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 978,
+   "triangles": 1478,
    "size": [
-    1.331,
+    1.33,
     1.402,
-    0.306
+    0.291
    ],
    "glb": "models/GP_Grey_01.glb",
    "thumb": "thumbs/GP_Grey_01.png",
@@ -17359,11 +17359,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1054,
+   "triangles": 2338,
    "size": [
-    2.074,
+    2.094,
     2.108,
-    0.401
+    0.387
    ],
    "glb": "models/GP_Nordic_01.glb",
    "thumb": "thumbs/GP_Nordic_01.png",
@@ -17377,17 +17377,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Robe",
      "swatch": 62,
      "hex": "#E6DFCF"
     },
     {
-     "part": "Skin pale",
+     "part": "Skin",
      "swatch": 25,
      "hex": "#F0C9B0"
     },
     {
-     "part": "Hair blond",
+     "part": "Hair",
      "swatch": 30,
      "hex": "#C9A25A"
     }
@@ -17408,11 +17408,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1344,
+   "triangles": 1898,
    "size": [
-    2.04,
+    1.955,
     2.012,
-    1.313
+    1.286
    ],
    "glb": "models/GP_Reptilian_01.glb",
    "thumb": "thumbs/GP_Reptilian_01.png",
@@ -17426,12 +17426,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Skin",
      "swatch": 50,
      "hex": "#4F7A32"
     },
     {
-     "part": "Mould",
+     "part": "Belly",
      "swatch": 101,
      "hex": "#6F7F4A"
     }
@@ -17452,11 +17452,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 948,
+   "triangles": 1386,
    "size": [
-    2.443,
+    2.266,
     2.071,
-    0.363
+    0.362
    ],
    "glb": "models/GP_Shadow_01.glb",
    "thumb": "thumbs/GP_Shadow_01.png",
@@ -17492,11 +17492,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 968,
+   "triangles": 2466,
    "size": [
-    1.854,
+    1.881,
     1.931,
-    0.369
+    0.387
    ],
    "glb": "models/GP_Farmer_01.glb",
    "thumb": "thumbs/GP_Farmer_01.png",
@@ -17510,29 +17510,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shirt",
      "swatch": 28,
      "hex": "#A8453A"
     },
     {
-     "part": "Denim",
+     "part": "Trousers",
      "swatch": 12,
      "hex": "#3F5F8C"
     },
     {
-     "part": "Skin tan",
+     "part": "Hat",
+     "swatch": 138,
+     "hex": "#A8453A"
+    },
+    {
+     "part": "Skin",
      "swatch": 24,
      "hex": "#C58C65"
     },
     {
-     "part": "Hair grey",
+     "part": "Hair",
      "swatch": 31,
      "hex": "#B9B6B0"
-    },
-    {
-     "part": "Wood dark",
-     "swatch": 1,
-     "hex": "#6B4A2E"
     }
    ]
   },
@@ -17551,11 +17551,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 980,
+   "triangles": 2702,
    "size": [
-    1.688,
+    1.793,
     1.8,
-    0.344
+    0.432
    ],
    "glb": "models/GP_Grandparent_01.glb",
    "thumb": "thumbs/GP_Grandparent_01.png",
@@ -17569,29 +17569,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 18,
-     "hex": "#7A4A2E"
-    },
-    {
-     "part": "Grey suit",
+     "part": "Cardigan",
      "swatch": 26,
      "hex": "#5A5F66"
     },
     {
-     "part": "Skin pale",
-     "swatch": 25,
-     "hex": "#F0C9B0"
+     "part": "Trousers",
+     "swatch": 18,
+     "hex": "#7A4A2E"
     },
     {
-     "part": "Black",
+     "part": "Hat",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Wood dark",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "part": "Skin",
+     "swatch": 25,
+     "hex": "#F0C9B0"
+    },
+    {
+     "part": "Hair",
+     "swatch": 31,
+     "hex": "#B9B6B0"
     }
    ]
   },
@@ -17608,11 +17608,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 876,
+   "triangles": 2292,
    "size": [
-    1.303,
+    1.28,
     1.382,
-    0.256
+    0.324
    ],
    "glb": "models/GP_FarmerKid_01.glb",
    "thumb": "thumbs/GP_FarmerKid_01.png",
@@ -17626,27 +17626,27 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shirt",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
     {
-     "part": "Denim",
+     "part": "Trousers",
      "swatch": 12,
      "hex": "#3F5F8C"
     },
     {
-     "part": "Skin pale",
+     "part": "Skin",
      "swatch": 25,
      "hex": "#F0C9B0"
     },
     {
-     "part": "Hair blond",
+     "part": "Hair",
      "swatch": 30,
      "hex": "#C9A25A"
     },
     {
-     "part": "Rubber",
+     "part": "Shoes",
      "swatch": 15,
      "hex": "#2E2E32"
     }
@@ -17667,11 +17667,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 968,
+   "triangles": 2518,
    "size": [
-    1.652,
+    1.685,
     1.69,
-    0.344
+    0.326
    ],
    "glb": "models/GP_FarmerSpouse_01.glb",
    "thumb": "thumbs/GP_FarmerSpouse_01.png",
@@ -17685,24 +17685,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dress",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Skin pale",
+     "part": "Bodice",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Skin",
      "swatch": 25,
      "hex": "#F0C9B0"
     },
     {
-     "part": "Hair blond",
+     "part": "Hair",
      "swatch": 30,
      "hex": "#C9A25A"
     },
     {
-     "part": "Wood dark",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "part": "Shoes",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -17720,11 +17725,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 968,
+   "triangles": 2550,
    "size": [
-    1.688,
+    1.726,
     1.728,
-    0.356
+    0.345
    ],
    "glb": "models/GP_Waitress_01.glb",
    "thumb": "thumbs/GP_Waitress_01.png",
@@ -17738,22 +17743,27 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dress",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Skin tan",
+     "part": "Apron",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Skin",
      "swatch": 24,
      "hex": "#C58C65"
     },
     {
-     "part": "Hair black",
+     "part": "Hair",
      "swatch": 29,
      "hex": "#1F1A17"
     },
     {
-     "part": "Black",
+     "part": "Shoes",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -17775,11 +17785,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1040,
+   "triangles": 2410,
    "size": [
-    1.799,
+    1.85,
     1.917,
-    0.351
+    0.479
    ],
    "glb": "models/GP_Worker_01.glb",
    "thumb": "thumbs/GP_Worker_01.png",
@@ -17793,29 +17803,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 12,
-     "hex": "#3F5F8C"
-    },
-    {
-     "part": "Grey suit",
-     "swatch": 26,
-     "hex": "#5A5F66"
-    },
-    {
-     "part": "Hi vis",
+     "part": "Vest",
      "swatch": 22,
      "hex": "#D6E04A"
     },
     {
-     "part": "Skin dark",
+     "part": "Shirt",
+     "swatch": 12,
+     "hex": "#3F5F8C"
+    },
+    {
+     "part": "Trousers",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    },
+    {
+     "part": "Skin",
      "swatch": 23,
      "hex": "#8D5A3B"
     },
     {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Hat",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -17836,11 +17846,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 888,
+   "triangles": 2334,
    "size": [
-    1.799,
+    1.847,
     1.841,
-    0.34
+    0.288
    ],
    "glb": "models/GP_Deputy_01.glb",
    "thumb": "thumbs/GP_Deputy_01.png",
@@ -17854,27 +17864,27 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 20,
-     "hex": "#2B3A55"
-    },
-    {
-     "part": "Tan uniform",
+     "part": "Shirt",
      "swatch": 21,
      "hex": "#B79A6A"
     },
     {
-     "part": "Skin dark",
-     "swatch": 23,
-     "hex": "#8D5A3B"
+     "part": "Trousers",
+     "swatch": 20,
+     "hex": "#2B3A55"
     },
     {
-     "part": "Black",
+     "part": "Shoes",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Hair black",
+     "part": "Skin",
+     "swatch": 23,
+     "hex": "#8D5A3B"
+    },
+    {
+     "part": "Hair",
      "swatch": 29,
      "hex": "#1F1A17"
     }
@@ -17896,11 +17906,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 992,
+   "triangles": 2554,
    "size": [
-    1.707,
+    1.738,
     1.747,
-    0.339
+    0.3
    ],
    "glb": "models/GP_FbiAgentF_01.glb",
    "thumb": "thumbs/GP_FbiAgentF_01.png",
@@ -17916,22 +17926,27 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Suit",
      "swatch": 20,
      "hex": "#2B3A55"
     },
     {
-     "part": "Skin tan",
+     "part": "Shirt",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Skin",
      "swatch": 24,
      "hex": "#C58C65"
     },
     {
-     "part": "Hair black",
+     "part": "Hair",
      "swatch": 29,
      "hex": "#1F1A17"
     },
     {
-     "part": "Black",
+     "part": "Shoes",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -17953,11 +17968,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 960,
+   "triangles": 2436,
    "size": [
-    1.835,
+    1.876,
     1.878,
-    0.345
+    0.344
    ],
    "glb": "models/GP_FbiAgent_01.glb",
    "thumb": "thumbs/GP_FbiAgent_01.png",
@@ -17973,24 +17988,29 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Suit",
      "swatch": 20,
      "hex": "#2B3A55"
     },
     {
-     "part": "Skin pale",
+     "part": "Shirt",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Skin",
      "swatch": 25,
      "hex": "#F0C9B0"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Hair blond",
+     "part": "Hair",
      "swatch": 30,
      "hex": "#C9A25A"
+    },
+    {
+     "part": "Shoes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -18012,11 +18032,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 972,
+   "triangles": 2630,
    "size": [
-    1.835,
+    1.885,
     1.878,
-    0.345
+    0.379
    ],
    "glb": "models/GP_Mib_01.glb",
    "thumb": "thumbs/GP_Mib_01.png",
@@ -18030,19 +18050,29 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Suit",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Skin pale",
+     "part": "Shirt",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Skin",
      "swatch": 25,
      "hex": "#F0C9B0"
     },
     {
-     "part": "Hair black",
+     "part": "Hair",
      "swatch": 29,
      "hex": "#1F1A17"
+    },
+    {
+     "part": "Shoes",
+     "swatch": 140,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -18062,11 +18092,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 992,
+   "triangles": 2466,
    "size": [
-    1.909,
+    1.987,
     2.064,
-    0.419
+    0.547
    ],
    "glb": "models/GP_Sheriff_01.glb",
    "thumb": "thumbs/GP_Sheriff_01.png",
@@ -18080,18 +18110,18 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 20,
-     "hex": "#2B3A55"
-    },
-    {
-     "part": "Tan uniform",
+     "part": "Shirt",
      "swatch": 21,
      "hex": "#B79A6A"
     },
     {
-     "part": "Wood dark",
-     "swatch": 1,
+     "part": "Trousers",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Hat",
+     "swatch": 139,
      "hex": "#6B4A2E"
     },
     {
@@ -18100,9 +18130,9 @@
      "hex": "#D9A98B"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
     }
    ]
   },
