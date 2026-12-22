@@ -47,8 +47,8 @@ import props_lib  # noqa: E402
 BODY, STRIPE = "cloth_red", "paint_white"               # body and stripe
 CHROME, TANK, STACK = "metal_galv", "office_grey", "siding_grey"            # front bright-work, fuel tanks, stacks and cleaners
 RIM, HARDWARE, FITTING = "beard_grey", "hair_grey", "concrete"              # for wheels, for mirrors with handles, for horns
-STORE, DARK, SPRING = "grey_cat", "metal_dark", "black_c"                   # boxes and deck plate; frame; springs and air tanks
-BLK, VOIDS, TIRE, RUBBER = "black", "shadow", "rubber", "rubber_b"         # seals; slots and holes; tires; hoses and flaps
+STORE, DARK, SPRING = "grey_cat", "metal_dark", "black_c"                   # for boxes and deck plate, the frame, and springs with air tanks
+BLK, VOIDS, TIRE, RUBBER = "black", "shadow", "rubber", "rubber_b"         # for seals, slots and holes, tires, and hoses with flaps
 GLASS, MIRROR_GLASS = "clear_glass", "glass"
 CABIN, CUSHION, LINER = "office_dark", "fabric_grey", "enamel_cream"
 PANEL, GRIP = "screen", "black_b"                                           # instrument panels, the steering wheel
@@ -248,14 +248,15 @@ def _bridge(bm, a, b):
     """The triangles between two concentric rings of unequal counts, both starting at the same angle."""
     if not a or not b:
         raise ValueError("a ring to bridge is empty")
+    ring_a, ring_b = [*a, a[0]], [*b, b[0]]
     n, m, i, j = len(a), len(b), 0, 0
     faces = []
     while i < n or j < m:
         if j >= m or (i < n and (i + 1) * m <= (j + 1) * n):
-            faces.append(bm.faces.new((a[i % n], a[(i + 1) % n], b[j % m])))
+            faces.append(bm.faces.new((ring_a[i], ring_a[i + 1], ring_b[j])))
             i += 1
         else:
-            faces.append(bm.faces.new((a[i % n], b[(j + 1) % m], b[j % m])))
+            faces.append(bm.faces.new((ring_a[i], ring_b[j + 1], ring_b[j])))
             j += 1
     return faces
 
