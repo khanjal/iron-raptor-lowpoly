@@ -1,0 +1,114 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SG_SnareRing_01",
+ "space": "blender",
+ "parts": {
+  "Petal1": {
+   "kind": "hinge",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "pivot": [
+    0.19,
+    0.0,
+    0.043
+   ],
+   "limit": -132,
+   "rest": 0.0
+  },
+  "Petal2": {
+   "kind": "hinge",
+   "axis": [
+    0.866025,
+    -0.5,
+    0.0
+   ],
+   "pivot": [
+    0.095,
+    0.1645,
+    0.043
+   ],
+   "limit": -132,
+   "rest": 0.0
+  },
+  "Petal3": {
+   "kind": "hinge",
+   "axis": [
+    0.866025,
+    0.5,
+    -0.0
+   ],
+   "pivot": [
+    -0.095,
+    0.1645,
+    0.043
+   ],
+   "limit": -132,
+   "rest": 0.0
+  },
+  "Petal4": {
+   "kind": "hinge",
+   "axis": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "pivot": [
+    -0.19,
+    0.0,
+    0.043
+   ],
+   "limit": -132,
+   "rest": 0.0
+  },
+  "Petal5": {
+   "kind": "hinge",
+   "axis": [
+    -0.866025,
+    0.5,
+    0.0
+   ],
+   "pivot": [
+    -0.095,
+    -0.1645,
+    0.043
+   ],
+   "limit": -132,
+   "rest": 0.0
+  },
+  "Petal6": {
+   "kind": "hinge",
+   "axis": [
+    -0.866025,
+    -0.5,
+    0.0
+   ],
+   "pivot": [
+    0.095,
+    -0.1645,
+    0.043
+   ],
+   "limit": -132,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Floor": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    0.03
+   ],
+   "colour": "cool",
+   "range": 0.339,
+   "intensity": 0.25,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  }
+ }
+}
