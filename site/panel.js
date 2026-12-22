@@ -99,6 +99,17 @@ export function partNames(role, def = {}) {
   return { label, group: def.group || label.split(' ')[0], short: def.short || label };
 }
 
+// The order people look for: doors before wheels, the front, top and left ones first, the rest by name or number.
+const PLACES = ['Front', 'Upper', 'Top', 'Middle', 'Left', 'Lower', 'Bottom', 'Right', 'Rear'];
+const GROUPS = ['Doors', 'Drawers', 'Lids', 'Other', 'Wheels'];
+const rank = (list, word) => (list.includes(word) ? list.indexOf(word) : list.length);
+export function partOrder(named) {
+  const place = (n) => rank(PLACES, n.short.split(' ')[0]);
+  const side = (n) => (n.short.endsWith('right') ? 1 : 0);
+  return [...named].sort((x, y) => rank(GROUPS, x.group) - rank(GROUPS, y.group) || place(x) - place(y) || side(x) - side(y)
+    || x.short.localeCompare(y.short, 'en', { numeric: true }));
+}
+
 // ---- the panel ---------------------------------------------------------------------------------------------------------------------------
 export class Panel {
   constructor({ onOpen, themes = () => ({}), common = () => [] }) {
@@ -450,7 +461,7 @@ export class Panel {
     this.partButtons = [];
     this.spinAll = [];
     const list = $('v-part-list');
-    const named = roles.map((role) => ({ role, ...partNames(role, this.asset.parts[role]) }));
+    const named = partOrder(roles.map((role) => ({ role, ...partNames(role, this.asset.parts[role]) })));
     $('v-parts').hidden = roles.length === 0;
     if (named.length <= 4) {
       list.replaceChildren(el('div', { class: 'pills' }, ...named.map((n) => this.partButton(n, n.label))));

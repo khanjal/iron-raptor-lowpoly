@@ -57,6 +57,14 @@ class PanelLogic(unittest.TestCase):
         self.assertEqual({"label": "Front left door", "group": "Doors", "short": "Front left"},
                          self.run_js("partNames('Door_FL', { label: 'Front left door', group: 'Doors', short: 'Front left' })"))
 
+    def test_moving_parts_come_in_the_order_people_look_for(self):
+        def order(group, *shorts):
+            parts = json.dumps([{"group": g, "short": s} for g, s in [("Wheels", "Rear"), *((group, s) for s in shorts)]])
+            return self.run_js(f"partOrder({parts}).map((n) => n.short)")
+        self.assertEqual(["Front left", "Front right", "Rear left", "Rear right", "Rear"], order("Doors", "Front right", "Rear right", "Front left", "Rear left"))
+        self.assertEqual(["Top", "Middle", "Bottom", "Rear"], order("Drawers", "Bottom", "Middle", "Top"))
+        self.assertEqual(["1 (top)", "2", "10", "Rear"], order("Drawers", "10", "2", "1 (top)"))
+
 
 if __name__ == "__main__":
     unittest.main()

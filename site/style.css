@@ -199,7 +199,8 @@ header > .note { flex: 1; margin: 0; }
 .sec > summary .note::after { content: " \25B8"; }
 .sec[open] > summary .note::after { content: " \25BE"; }
 
-.group { display: grid; grid-template-columns: 6.2rem 1fr; gap: .35rem .6rem; align-items: center; margin-bottom: .45rem; }
+.group { display: grid; grid-template-columns: 6.2rem 1fr; gap: .35rem .6rem; align-items: start; margin-bottom: .45rem; }
+.group > .label { padding-top: .25rem; }
 .group[hidden] { display: none; }
 .list { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 #v-options.list { margin-bottom: .45rem; }
