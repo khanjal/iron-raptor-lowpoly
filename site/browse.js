@@ -22,12 +22,14 @@ export function swipeStep(dx, dy) {
   return dx < 0 ? 1 : -1;
 }
 
-// One file at a time goes into the browser's cache ahead of being asked for; not for someone who asks to save data.
+// One file at a time goes into the browser's cache ahead of being asked for; not for someone who asks to save data. Only this site's own models:
+// the name is taken out of the address and put into a fixed one.
 let ahead = null;
 export function loadAhead(url, connection = globalThis.navigator?.connection) {
-  if (!url || connection?.saveData || url === ahead?.url) return;
+  const name = /^models\/(\w+)\.glb$/.exec(url || '')?.[1];
+  if (!name || connection?.saveData || name === ahead?.name) return;
   ahead?.stop.abort();
   const stop = new AbortController();
-  ahead = { url, stop };
-  fetch(url, { signal: stop.signal, priority: 'low' }).then((r) => r.arrayBuffer()).catch(() => { /* quiet: opening the model loads it again */ });
+  ahead = { name, stop };
+  fetch(`models/${encodeURIComponent(name)}.glb`, { signal: stop.signal, priority: 'low' }).then((r) => r.arrayBuffer()).catch(() => { /* quiet: opening the model loads it again */ });
 }
