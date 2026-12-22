@@ -1273,11 +1273,13 @@
  },
  "GH_Rug_01": {
   "$main": "Field",
-  "wallpaper": "Pattern"
+  "wallpaper": "Pattern",
+  "horn_cream": "Fringe"
  },
  "GH_Rug_02": {
   "$main": "Field",
-  "cream": "Pattern"
+  "cream": "Pattern",
+  "horn_cream": "Fringe"
  },
  "GH_Rug_03": {
   "$main": "Outer ring",

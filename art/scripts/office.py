@@ -26,7 +26,7 @@ Prop = props_lib.Prop
 stack_fronts, front_rail = props_lib.stack_fronts, props_lib.front_rail
 SINK = props_lib.SINK
 rod, lathe, ball = props_lib.rod, props_lib.lathe, props_lib.ball
-from decor_shapes import blob, block, post, prism, side_prism, slab, tube, turned  # noqa: E402
+from decor_shapes import blob, block, paint, post, prism, side_prism, slab, tube, turned  # noqa: E402
 
 PIECES = {}
 
@@ -205,10 +205,9 @@ def workstation():
     slab(p, "black", (0, 0.340), (0.560, 0.340), 0.016, 0.074, 0.112, 0.006, steps=1)
     slab(p, "black", (0, 0.335), (0.300, 0.200), 0.040, 0.106, 0.140, 0.012, steps=1)
     prism(p, "screen", turned(0, 0.345, 0.520, 0.296), 0.069, 0.078)
-    p.box("office_grey", (-0.070, 0.0690, 0.420), (0.280, 0.004, 0.026))
-    for k, wide in enumerate((0.200, 0.240, 0.160)):
-        p.box("office_grey", (-0.110 + wide / 2 - 0.040, 0.0690, 0.370 - 0.040 * k), (wide, 0.004, 0.012))
-    p.box("glow_green", (0.250, 0.073, 0.182), (0.016, 0.004, 0.008))
+    lines = [turned(-0.070, 0.420, 0.280, 0.026)] + [turned(-0.150 + wide / 2, 0.370 - 0.040 * k, wide, 0.012) for k, wide in enumerate((0.200, 0.240, 0.160))]
+    paint(p, "screen", [("office_grey", line) for line in lines], where=lambda c: abs(c.y - 0.069) < 0.0002)      # the window on the screen
+    paint(p, "black", [("glow_green", turned(0.250, 0.182, 0.016, 0.008))], where=lambda c: abs(c.y - 0.074) < 0.0002)     # the power light
     side_prism(p, "office_grey", [(-0.270, 0.0), (-0.270, 0.012), (-0.130, 0.022), (-0.130, 0.0)], 0.220, 0.006, cx=-0.050)
     for r in range(4):
         for c in range(11):

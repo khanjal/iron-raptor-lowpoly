@@ -1,7 +1,7 @@
 """Print, paint and labels are colour in the surface, not blocks standing on it: read from the exported GLBs, without Blender.
 
-A mark is one connected patch of a listed colour. Where it has an edge (a flat mark), every point of the edge must lie on or within 2 mm of
-another colour; where it is closed (a solid), every one of its corners must.
+A mark is one connected patch of a listed colour. Every corner of it, flat or solid, with or without a bottom face, must lie on or within
+1 mm of another colour. Every decor model is either in MARKS or in UNMARKED, with why.
 """
 import json
 import struct
@@ -13,24 +13,84 @@ from pathlib import Path
 from tools import paints
 
 MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
-LIMIT = 0.002
+LIMIT = 0.00105
 
-# model -> the colours of what is printed, painted or stuck on it
-MARKS = {
-    "GD_Doll_01": ("black", "pink"),
-    "GD_PicnicBasket_01": ("paint_white",),
-    "GD_BookStack_01": ("paint_yellow",),
-    "GD_BulletinBoard_01": ("paper", "paint_yellow", "fabric_pink"),
-    "GD_NewspaperClippings_01": ("black", "fabric_grey"),
-    "GD_FireExtinguisher_01": ("horn_cream",),
-    "GD_Lunchbox_01": ("horn_cream",),
-    "GH_Mug_01": ("horn_cream",),
-    "GD_Suitcase_01": ("label_red",),
-    "GD_ToyBlocks_01": ("paint_white",),
-    "GD_FirstAidKit_01": ("cloth_red",),
-    "GD_Doormat_01": ("fabric_mustard",),
-    "GD_HandLetteredSign_01": ("black", "cloth_red"),
-    "GD_TinfoilPane_01": ("fabric_grey",),
+# the decor redrawn from scratch: every one is looked at below
+DECOR = ("GD_TeddyBear_01 GD_ToyTruck_01 GD_Chandelier_01 GD_TableLamp_Retro_01 GD_Candle_01 GD_TV_CRT_01 GD_Radio_Retro_01 GD_Clock_Wall_Retro_01 "
+         "GD_VaseFlowers_01 GD_Frame_Landscape_01 GH_Cushion_01 GD_Suitcase_01 GD_TV_Flat_Modern_01 GD_Monitor_01 GD_Laptop_01 GH_Kettle_01 GH_Mug_01 "
+         "GH_Plates_01 GH_Pot_01 GH_Blanket_01 GH_Curtains_Closed_01 GH_Curtains_Open_01 GH_Pillow_01 GH_Rug_01 GH_Rug_02 GH_Rug_03 GH_Rug_04 "
+         "GD_FloorLamp_01 GD_DeskLamp_01 GD_CeilingShade_01 GD_Fluorescent_01 GD_KeroseneLamp_01 GD_NeonSign_01 GD_Radio_CB_01 GD_Radio_Handheld_01 "
+         "GD_MobilePhone_01 GD_RotaryPhone_01 GD_SecurityCamera_01 GD_LightSwitch_01 GD_Keyboard_01 GD_ComputerTower_01 GD_Intercom_01 "
+         "GE_LandlinePhone_01 GO_Workstation_01 GO_Phone_01 GD_BookStack_01 GD_OpenBook_01 GD_Newspaper_01 GD_MailPile_01 GD_Frame_Landscape_02 "
+         "GD_Frame_Landscape_03 GD_Frame_Portrait_01 GD_Frame_Portrait_02 GD_KidDrawing_01 GD_KidDrawing_02 GD_PhotoFrame_01 GD_Calendar_01 "
+         "GD_BulletinBoard_01 GD_NewspaperClippings_01 GD_Poster_01 GD_DeerTrophy_01 GD_Mirror_Wall_01 GD_HandLetteredSign_01 GD_TinfoilPane_01 "
+         "GD_PottedPlant_01 GD_Cactus_01 GD_HangingPlant_01 GD_Doll_01 GD_ToyBlocks_01 GD_Backpack_01 GD_BootsPair_01 GD_Broom_01 GD_CoatHooks_01 "
+         "GD_Doormat_01 GD_FireExtinguisher_01 GD_FirstAidKit_01 GD_Flashlight_01 GD_IroningBoard_01 GD_LaundryBasket_01 GD_Lunchbox_01 "
+         "GD_MopBucket_01 GD_PicnicBasket_01 GD_Thermos_01 GD_TrashCan_01 GD_UmbrellaStand_01").split()
+
+# model -> the colours of what is printed, painted, woven or stuck on it
+MARKS = {model: colours for model, *colours in (line.split() for line in """
+GD_Doll_01 black pink
+GD_PicnicBasket_01 paint_white
+GD_BookStack_01 paint_yellow
+GD_BulletinBoard_01 paper paint_yellow fabric_pink
+GD_NewspaperClippings_01 black fabric_grey
+GD_FireExtinguisher_01 horn_cream
+GD_Lunchbox_01 horn_cream
+GH_Mug_01 horn_cream
+GD_Suitcase_01 label_red lamp_shade
+GD_ToyBlocks_01 paint_white
+GD_FirstAidKit_01 cloth_red
+GD_Doormat_01 fabric_mustard
+GD_HandLetteredSign_01 black cloth_red
+GD_TinfoilPane_01 fabric_grey
+GO_Workstation_01 office_grey glow_green
+GD_PhotoFrame_01 tile_blue grass skin cloth_red navy
+GD_Clock_Wall_Retro_01 black
+GD_IroningBoard_01 fabric_blue
+GD_Frame_Landscape_01 grass paint_yellow pine
+GD_Frame_Landscape_02 paint_white pine rock tile_blue
+GD_Frame_Landscape_03 paint_yellow rust_dark tile_blue
+GD_Frame_Portrait_01 paint_white black skin cloth_red dark_brown fabric_brown
+GD_Frame_Portrait_02 paint_white black skin cloth_red hair_black
+GD_KidDrawing_01 black cloth_red paint_yellow alien_grey wallpaper tile_blue
+GD_KidDrawing_02 wood_dark barn_red grass paint_yellow wallpaper
+GD_Calendar_01 cloth_red tile_blue fabric_grey
+GD_Poster_01 black truck_blue paint_yellow alien_grey tile_blue lamp_shade
+GD_Newspaper_01 black fabric_grey
+GD_MailPile_01 metal_dark cloth_red wallpaper
+GD_OpenBook_01 metal_dark grass tile_blue
+GD_Mirror_Wall_01 paint_white
+GD_TV_CRT_01 paint_white
+GD_Radio_Retro_01 cloth_red
+GH_Blanket_01 fabric_red
+GH_Rug_01 wallpaper
+GH_Rug_02 cream fabric_mustard
+GH_Rug_03 cream terracotta
+GH_Rug_04 fabric_mustard
+GH_Plates_01 tile_blue
+""".strip().splitlines())}
+
+# models with no marks, and why
+UNMARKED = {}
+for _model in ("GD_Chandelier_01 GD_TableLamp_Retro_01 GD_Candle_01 GD_FloorLamp_01 GD_DeskLamp_01 GD_CeilingShade_01 GD_Fluorescent_01 GD_KeroseneLamp_01 "
+               "GD_NeonSign_01").split():
+    UNMARKED[_model] = "lamps and lights: glass, flames and shades are shapes"
+for _model in ("GD_TV_Flat_Modern_01 GD_Monitor_01 GD_Laptop_01 GD_Radio_CB_01 GD_Radio_Handheld_01 GD_MobilePhone_01 GD_RotaryPhone_01 GD_SecurityCamera_01 "
+               "GD_LightSwitch_01 GD_Keyboard_01 GD_ComputerTower_01 GD_Intercom_01 GE_LandlinePhone_01 GO_Phone_01").split():
+    UNMARKED[_model] = "screens, keys, dials and indicator lamps are parts of the case; no print at this scale"
+for _model in ("GD_TeddyBear_01 GD_ToyTruck_01 GD_VaseFlowers_01 GH_Cushion_01 GH_Pillow_01 GH_Curtains_Closed_01 GH_Curtains_Open_01 GD_PottedPlant_01 "
+               "GD_Cactus_01 GD_HangingPlant_01 GD_DeerTrophy_01").split():
+    UNMARKED[_model] = "soft things, toys and plants: the colours are volumes"
+for _model in ("GH_Kettle_01 GH_Pot_01 GD_Backpack_01 GD_BootsPair_01 GD_Broom_01 GD_CoatHooks_01 GD_Flashlight_01 GD_LaundryBasket_01 GD_MopBucket_01 "
+               "GD_Thermos_01 GD_TrashCan_01 GD_UmbrellaStand_01").split():
+    UNMARKED[_model] = "every colour on it is a part with a shape of its own (handles, knobs, seams, trim); nothing is printed or painted"
+
+# (model, colour) -> which of its patches are real parts standing clear, not marks
+PARTS = {
+    ("GD_Clock_Wall_Retro_01", "black"): lambda patch: length(patch) > 0.040,          # the hands, above the face on their pin
+    ("GD_Calendar_01", "fabric_grey"): lambda patch: patch[0][0][1] > 0.18,            # the loops it hangs by
+    ("GO_Workstation_01", "office_grey"): lambda patch: deep(patch) > 0.008,           # the keyboard and the mouse
 }
 
 
@@ -139,15 +199,13 @@ def _surrounded(p, patch):
             total += acos(max(-1.0, min(1.0, _dot(u, v) / ((_dot(u, u) * _dot(v, v)) ** 0.5 or 1.0))))
         elif any(_to_segment(p, tri[i - 1], tri[i]) < 2e-5 for i in range(3)):
             total += pi
-    return total > 2 * pi - 0.02
+    return total > 2 * pi - 0.6          # paint over a curved surface closes to less than a full turn; a box corner to far less
 
 
 def stands_off(patch, others):
-    """How far the patch's edge (or, for a solid, its corners) is from the nearest other colour, at worst."""
-    edges = Counter(frozenset((_key(tri[i - 1]), _key(tri[i]))) for tri in patch for i in range(3))
-    points = {p for edge, n in edges.items() if n == 1 for p in edge} or {_key(p) for tri in patch for p in tri}
+    """How far the patch's corners are from the nearest other colour, at worst (a corner the patch goes all round lies inside a flat mark)."""
     worst = 0.0
-    for p in points:
+    for p in {_key(p) for tri in patch for p in tri}:
         near = [t for t in others if all(min(c[i] for c in t) - LIMIT * 5 <= p[i] <= max(c[i] for c in t) + LIMIT * 5 for i in range(3))]
         off = min((_distance(p, t) for t in near), default=LIMIT * 5)
         if off > worst and not (off > LIMIT and _surrounded(p, patch)):
@@ -155,19 +213,55 @@ def stands_off(patch, others):
     return worst
 
 
+def length(patch):
+    """The longest side of the box round a patch."""
+    return max(max(p[i] for tri in patch for p in tri) - min(p[i] for tri in patch for p in tri) for i in range(3))
+
+
+def deep(patch):
+    """How far a patch reaches front to back."""
+    return max(p[2] for tri in patch for p in tri) - min(p[2] for tri in patch for p in tri)
+
+
+def worst_mark(tris, swatch, real=None):
+    """The farthest any patch of `swatch` stands off the other colours; `real` picks out patches that are parts, not marks."""
+    mine = [t for s, t in tris if s == swatch]
+    others = [t for s, t in tris if s != swatch]
+    found = [stands_off(patch, others) for patch in patches(mine) if not (real and real(patch))]
+    return max(found) if found else None
+
+
 class FlushMarks(unittest.TestCase):
+    def test_every_decor_model_is_accounted_for(self):
+        self.assertEqual(len(DECOR), 85)
+        self.assertEqual(sorted(set(MARKS) | set(UNMARKED)), sorted(DECOR))
+        self.assertFalse(set(MARKS) & set(UNMARKED))
+
     def test_marks_lie_on_the_surface_they_mark(self):
         names = [name for name, _ in paints.palette_entries()]
         for model, colours in MARKS.items():
             tris = triangles(MODELS / f"{model}.glb")
             for colour in colours:
-                swatch = names.index(colour)
-                mine = [t for s, t in tris if s == swatch]
-                others = [t for s, t in tris if s != swatch]
                 with self.subTest(model=model, colour=colour):
-                    self.assertTrue(mine, "no such colour on the model")
-                    off = max(stands_off(patch, others) for patch in patches(mine))
+                    off = worst_mark(tris, names.index(colour), PARTS.get((model, colour)))
+                    self.assertIsNotNone(off, "no such mark on the model")
                     self.assertLessEqual(off, LIMIT, f"a mark stands {off * 1000:.1f} mm off the surface")
+
+    def test_a_raised_mark_is_caught_with_or_without_a_bottom(self):
+        def face(a, b, c, d):
+            return [(a, b, c), (a, c, d)]
+
+        def square(half, z):
+            return ((-half, -half, z), (half, -half, z), (half, half, z), (-half, half, z))
+
+        floor = [(0, t) for t in face(*square(0.1, 0.0))]
+        low, high = square(0.01, 0.0), square(0.01, 0.0015)
+        walls = [t for i in range(4) for t in face(low[i - 1], low[i], high[i], high[i - 1])]
+        for name, block in (("open underneath", walls + face(*high)), ("closed", walls + face(*high) + face(*low)),
+                            ("a floating sheet", face(*high))):
+            with self.subTest(name):
+                self.assertGreater(worst_mark(floor + [(1, t) for t in block], 1), LIMIT)
+        self.assertLessEqual(worst_mark(floor + [(1, t) for t in face(*low)], 1), LIMIT)
 
 
 if __name__ == "__main__":

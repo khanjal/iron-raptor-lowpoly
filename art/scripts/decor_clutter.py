@@ -360,8 +360,8 @@ def ironing_board():
     outline = [(0.600, 0.130), (0.200, 0.160), (-0.260, 0.135), (-0.520, 0.060), (-0.600, 0.000), (-0.520, -0.060), (-0.260, -0.135), (0.200, -0.160), (0.600, -0.130)]
     flat(p, GREY, outline, 0.820, 0.840)
     flat(p, GREY, [(x * 1.004, y * 1.03) for x, y in outline], 0.838, 0.866)
-    for k in range(4):
-        flat(p, DENIM, turned(-0.280 + 0.220 * k, 0.0, 0.050, 0.240), 0.865, 0.8675)
+    stripes = [(DENIM, turned(-0.280 + 0.220 * k, 0.0, 0.050, 0.240)) for k in range(4)]
+    paint(p, GREY, stripes, view=(0, 0, 1), where=lambda c: abs(c.z - 0.866) < 0.0002)          # printed on the cover
     for x0, x1, y in ((-0.320, 0.360, 0.085), (0.320, -0.360, 0.060)):
         for s in (-1, 1):
             tube(p, GALV, [(x0, s * y, 0.012), (x1, s * y, 0.825)], 0.014, n=6)

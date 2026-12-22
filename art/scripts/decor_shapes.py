@@ -312,7 +312,7 @@ def _cut_into(p, base, colour, mark, frame, where, level):
     bm = p._bm(base)
     height = bm.faces.layers.int.get("paint") or bm.faces.layers.int.new("paint")
     bm.normal_update()
-    for f in list(bm.faces):
+    for f in bm.faces[:]:                  # a copy: faces are cut up and replaced on the way
         if f[height] > level or f.normal.dot(look) < 0.2 or (where and not where(f.calc_center_median())):
             continue
         face = [(v.co.dot(across), v.co.dot(up), v.co.copy()) for v in f.verts]

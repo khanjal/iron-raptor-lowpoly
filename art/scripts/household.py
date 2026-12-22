@@ -25,7 +25,7 @@ for _m in (common, props_lib, furniture_shapes, furniture_home, furniture_storag
 Prop = props_lib.Prop
 from mathutils import Vector  # noqa: E402
 from props_lib import lathe  # noqa: E402
-from decor_shapes import (CREAM, TILE, blob, block, flat, oval, post, shell, side_prism, tube, turned, recolour)  # noqa: E402
+from decor_shapes import (CREAM, TILE, blob, block, flat, oval, paint, post, shell, side_prism, tube, turned, recolour)  # noqa: E402
 
 PIECES = {}
 
@@ -432,8 +432,8 @@ def plates():
         lathe(p, "porcelain", [(z, 0.050), (z + 0.005, 0.056), (z + 0.012, 0.104), (z + 0.0165, 0.110)], n=14)
         lathe(p, TILE, [(z + 0.0132, 0.1072), (z + 0.0168, 0.1108)], n=14, cap=False)
     shell(p, "porcelain", [(0.0822, 0.110), (0.0875, 0.110), (0.0875, 0.096), (0.0822, 0.090)], n=14)
-    shell(p, TILE, [(0.087, 0.107), (0.0892, 0.107), (0.0892, 0.099), (0.087, 0.099)], n=14)
-    shell(p, TILE, [(0.0822, 0.054), (0.0844, 0.054), (0.0844, 0.046), (0.0822, 0.046)], n=14)
+    shell(p, TILE, [(0.087, 0.107), (0.0880, 0.107), (0.0880, 0.099), (0.087, 0.099)], n=14)
+    shell(p, TILE, [(0.0822, 0.054), (0.0830, 0.054), (0.0830, 0.046), (0.0822, 0.046)], n=14)
     return p
 
 
@@ -522,11 +522,16 @@ def towel_rail():
 
 
 # ===== Soft furnishings (GH-07) ================================================================================
+def _woven(p, marks, top, level=1):
+    """A rug's pattern: colour in its top face, each shape over the ones before it."""
+    for k, (colour, shape) in enumerate(marks):
+        paint(p, None, [(colour, shape)], view=(0, 0, 1), where=lambda c: abs(c.z - top) < 0.0002, level=level + k)
+
+
 def _layers(p, colours, shapes, top=0.022):
-    """Rug layers from the floor up, each a flat shape standing a little above the one under it."""
-    step = top / (len(shapes) + 1)
-    for k, (colour, shape) in enumerate(zip(colours, shapes)):
-        flat(p, colour, shape, 0.0 if k == 0 else step * k, step * (k + 2))
+    """A rug `top` thick in the first colour and shape, the rest woven into it, each inside the last."""
+    flat(p, colours[0], shapes[0], 0.0, top)
+    _woven(p, list(zip(colours, shapes))[1:], top)
 
 
 def _box2(w, d):
@@ -547,9 +552,8 @@ def rug():
     red, pale = "fabric_red", "wallpaper"
     _layers(p, (red, pale, red, pale, red, pale), (_box2(1.88, 1.40), _box2(1.66, 1.18), _box2(1.54, 1.06), oval(0, 0, 0.56, 0.40, 4),
                                                    oval(0, 0, 0.38, 0.27, 4), oval(0, 0, 0.15, 0.11, 8)))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            flat(p, pale, [(sx * 0.73, sy * 0.49), (sx * 0.49, sy * 0.49), (sx * 0.73, sy * 0.29)], 0.009, 0.0140)
+    corners = [[(sx * 0.73, sy * 0.49), (sx * 0.49, sy * 0.49), (sx * 0.73, sy * 0.29)] for sx in (-1, 1) for sy in (-1, 1)]
+    _woven(p, [(pale, corner) for corner in corners], 0.022, level=10)
     for s in (-1, 1):
         for k in range(16):
             p.box(CREAM, (s * 0.970, -0.66 + 0.088 * k, 0.003), (0.062, 0.044, 0.006))
@@ -561,9 +565,8 @@ def rug_runner():
     """A long blue hall runner: a cream border, three diamonds, fringed ends."""
     p = Prop("GH_Rug_02")
     _layers(p, ("fabric_blue", "cream", "fabric_blue"), (_box2(0.80, 2.26), _box2(0.64, 2.10), _box2(0.52, 1.98)))
-    for y in (-0.64, 0.0, 0.64):
-        flat(p, "cream", oval(0, y, 0.20, 0.27, 4), 0.014, 0.0232)
-        flat(p, "fabric_mustard", oval(0, y, 0.09, 0.13, 4), 0.020, 0.0246)
+    diamonds = [(colour, oval(0, y, rx, ry, 4)) for y in (-0.64, 0.0, 0.64) for colour, rx, ry in (("cream", 0.20, 0.27), ("fabric_mustard", 0.09, 0.13))]
+    _woven(p, diamonds, 0.022, level=10)
     _fringe(p, 0.80, 1.165, 12)
     return p
 
@@ -586,14 +589,17 @@ def rug_oval():
     return p
 
 
-def _drape(p, folds, shape):
-    """A pleated cloth hanging in folds: `shape` is (height, centre x, half width, depth) from the floor up."""
+def _drape(p, folds, shape, colour="fabric_green", hem=None):
+    """A pleated cloth hanging in folds: `shape` is (height, centre x, half width, depth) from the floor up;
+    `hem` lifts the bottom edge by these heights in turn, a torn one."""
     steps = folds * 4
     loops = []
     for z, cx, half, depth in shape:
         front = [(cx - half + 2 * half * k / steps, depth * math.sin(math.pi / 2 * k), z) for k in range(steps + 1)]
+        if hem and not loops:
+            front = [(x, y, hem[k % len(hem)]) for k, (x, y, _) in enumerate(front)]
         loops.append(front + [(x, y + 0.012, z) for x, y, z in reversed(front)])
-    p.loft_rings("fabric_green", [[Vector(v) for v in loop] for loop in loops])
+    p.loft_rings(colour, [[Vector(v) for v in loop] for loop in loops])
 
 
 def _rod(p):
@@ -646,9 +652,8 @@ def blanket():
         z = 0.029 * k
         fold = [(y, z + dz) for y, dz in ((-0.225, 0.0), (0.240, 0.0), (0.250, 0.012), (0.240, 0.029), (-0.225, 0.029), (-0.250, 0.0145))]
         side_prism(p, "fabric_mustard", fold, 0.350 - 0.006 * k, 0.010)
-    for x in (-0.200, 0.200):
-        band = [(y, 0.076 + dz) for y, dz in ((-0.222, 0.0), (0.232, 0.0), (0.232, 0.014), (-0.222, 0.014))]
-        side_prism(p, "fabric_red", band, 0.035, 0.002, cx=x)
+    stripes = [("fabric_red", turned(x, 0.0, 0.060, 0.600)) for x in (-0.200, 0.200)]
+    paint(p, "fabric_mustard", stripes, view=(0, 0, 1), where=lambda c: c.z > 0.068)          # woven into the top fold
     return p
 
 

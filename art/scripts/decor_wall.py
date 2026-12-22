@@ -237,20 +237,19 @@ def photo_frame():
     def plate(colour, xz, front, back):
         p.loft_rings(colour, [[at(x, z, y) for x, z in xz] for y in (front, back)])
 
-    def paint(colour, xz, out):
-        p.poly(colour, [at(x, z, out) for x, z in xz], facing=(0, -1, 0))
-
     steps = [(0.0, 0.008), (0.0, -0.012), (0.014, -0.014), (0.019, -0.012), (0.019, 0.008)]           # the moulding: (inset, depth)
     p.loft_rings(WOOD_DARK, [[at(x, z, y) for x, z in turned(0, h / 2, w - 2 * inset, h - 2 * inset)] for inset, y in steps + steps[:1]], cap=False)
     plate(PAPER, turned(0, h / 2, w - 0.034, h - 0.034), -0.004, 0.004)          # the mount and picture, held behind the lip
     plate(WOOD_DARK, turned(0, h / 2, w - 0.012, h - 0.012), 0.003, 0.009)       # the back board
     leg = [at(0, 0.108, 0.008), at(0, 0.098, 0.016), Vector((0, 0.064, 0.0)), Vector((0, 0.050, 0.0))]
     p.loft_rings(WOOD_DARK, [[v + Vector((s * 0.018, 0, 0)) for v in leg] for s in (-1, 1)])     # the easel leg, down to the table
-    paint(TILE, turned(0, h / 2, w - 0.060, h - 0.060), -0.0046)
-    paint(GRASS, turned(0, 0.047, w - 0.062, 0.032), -0.0052)
-    for x, tall, coat, layer in ((-0.028, 0.074, RED, 0), (0.026, 0.084, "navy", 1)):
-        paint(coat, [(x - 0.028, 0.032), (x + 0.028, 0.032), (x + 0.018, tall), (x - 0.018, tall)], -0.0058 - 0.0006 * layer)
-        paint("skin", oval(x, tall + 0.015, 0.016, 0.018, 8), -0.0065 - 0.0006 * layer)
+    marks = [(TILE, turned(0, h / 2, w - 0.060, h - 0.060)), (GRASS, turned(0, 0.047, w - 0.062, 0.032))]
+    for x, tall, coat in ((-0.028, 0.074, RED), (0.026, 0.084, "navy")):
+        marks += [(coat, [(x - 0.028, 0.032), (x + 0.028, 0.032), (x + 0.018, tall), (x - 0.018, tall)]), ("skin", oval(x, tall + 0.015, 0.016, 0.018, 8))]
+    face, out = at(0, 0, -0.004), Vector((0, cos(lean), -sin(lean)))             # the picture is colour in the mount's leaning front
+    for level, (colour, xz) in enumerate(marks, 1):
+        shape = [(v.x, v.z) for v in (at(x, up, -0.004) for x, up in xz)]
+        paint(p, None, [(colour, shape)], where=lambda c: abs((c - face).dot(out)) < 0.0003, level=level)
     side_prism(p, WOOD_DARK, [(0.004, 0.110), (0.015, 0.108), (0.081, 0.0), (0.067, 0.0)], 0.022, 0.002)
     return p
 
@@ -461,10 +460,10 @@ def open_book():
         return page[-1][1]
 
     def on_page(colour, x, y, w, d, layer=1):
-        """Print that follows the curve of the page: a strip of flat faces, each 0.6 mm above the slope it lies on."""
+        """Print that follows the curve of the page: a strip of flat faces, each 0.4 mm above the slope it lies on."""
         cuts = [x - w / 2] + sorted(s * c for s in (-1, 1) for c, _ in page if x - w / 2 < s * c < x + w / 2) + [x + w / 2]
         for a, b in zip(cuts, cuts[1:]):
-            p.poly(colour, [Vector((px, py, height(px) + 0.0006 * layer)) for px, py in ((a, y - d / 2), (b, y - d / 2), (b, y + d / 2), (a, y + d / 2))],
+            p.poly(colour, [Vector((px, py, height(px) + 0.0004 * layer)) for px, py in ((a, y - d / 2), (b, y - d / 2), (b, y + d / 2), (a, y + d / 2))],
                    facing=(0, 0, 1))
 
     for k, wide in enumerate((0.110, 0.100, 0.110, 0.070)):

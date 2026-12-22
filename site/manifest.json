@@ -6357,10 +6357,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 252,
+   "triangles": 230,
    "size": [
     1.205,
-    0.867,
+    0.866,
     0.33
    ],
    "glb": "models/GD_IroningBoard_01.glb",
@@ -6380,14 +6380,14 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Stripes",
-     "swatch": 63,
-     "hex": "#56708F"
-    },
-    {
      "part": "Feet",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 63,
+     "hex": "#56708F"
     }
    ]
   },
@@ -6866,7 +6866,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 956,
+   "triangles": 932,
    "size": [
     0.627,
     0.51,
@@ -7358,7 +7358,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 646,
+   "triangles": 642,
    "size": [
     0.4,
     0.519,
@@ -7531,7 +7531,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1060,
+   "triangles": 1052,
    "size": [
     0.6,
     0.84,
@@ -7664,7 +7664,7 @@
    "triangles": 1016,
    "size": [
     0.222,
-    0.089,
+    0.088,
     0.216
    ],
    "glb": "models/GH_Plates_01.glb",
@@ -8475,10 +8475,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 188,
+   "triangles": 156,
    "size": [
     0.7,
-    0.09,
+    0.087,
     0.5
    ],
    "glb": "models/GH_Blanket_01.glb",
@@ -8648,7 +8648,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 504,
+   "triangles": 469,
    "size": [
     2.002,
     0.022,
@@ -8669,6 +8669,11 @@
      "part": "Pattern",
      "swatch": 60,
      "hex": "#D9C9A8"
+    },
+    {
+     "part": "Fringe",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     }
    ]
   },
@@ -8685,7 +8690,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 456,
+   "triangles": 284,
    "size": [
     2.8,
     0.024,
@@ -8722,7 +8727,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 476,
+   "triangles": 285,
    "size": [
     1.6,
     0.022,
@@ -8764,10 +8769,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 396,
+   "triangles": 373,
    "size": [
     0.8,
-    0.025,
+    0.022,
     2.4
    ],
    "glb": "models/GH_Rug_02.glb",
@@ -8785,6 +8790,11 @@
      "part": "Pattern",
      "swatch": 33,
      "hex": "#E9DCC0"
+    },
+    {
+     "part": "Fringe",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     }
    ]
   },
@@ -9090,7 +9100,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 682,
+   "triangles": 692,
    "size": [
     0.56,
     0.56,
@@ -9610,7 +9620,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 124,
+   "triangles": 218,
    "size": [
     0.2,
     0.175,
