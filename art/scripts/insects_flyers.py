@@ -1,7 +1,7 @@
 """The fliers: honeybee, wasp, butterflies, moth, dragonfly, housefly and mosquito (shapes: insect_shapes.py; the brief: docs/assets/briefs/insects.md)."""
 
-from insect_shapes import (BLACK, DARK, GLASS, GOLD, GREY, RED, V, WHITE, YELLOW, antenna, ball, body, critter, dot, eye, legs, loft,
-                           moving, part, plate, ring, side_tag, tube)
+from insect_shapes import (BLACK, DARK, GLASS, GOLD, GREY, RED, V, WHITE, YELLOW, antenna, ball, body, critter, disc, eye, legs, loft,
+                           moving, part, patch, plate, ring, side, side_tag, tube)
 
 GROUP = "flyers"
 WING = "Wing"
@@ -28,7 +28,7 @@ def honeybee(p):
     bands = [GOLD, GOLD, BLACK, GOLD, BLACK, GOLD, BLACK]
     body(p, lambda i, j: bands[i], stations)
     tube(p, BLACK, [(0, 9.1, 4.2), (0, 10.2, 3.8)], [0.32, 0], n=4)
-    loft(p, lambda i, j: GOLD if i < 2 and j in (0, 5) else BLACK,
+    loft(p, lambda i, j: GOLD if i < 2 and side(6, j) <= 1 else BLACK,
          [ring(-5.7, 4.9, 0.8, 0.9, 0.9, n=6), ring(-4.8, 5.5, 2.3, 2.1, 2.3, n=6), ring(-3.3, 5.8, 2.1, 1.9, 1.6, n=6), ring(-2.6, 5.9, 0.8, 0.8, n=6)])
     for s in (-1, 1):
         eye(p, s, (2.1, -4.65, 5.7), (1.15, 1.3, 2.05), glint=0.45)
@@ -45,9 +45,9 @@ def honeybee(p):
 @critter(GROUP, "Wasp", "GN_Wasp_01", "wasp", 21.3, -0.45)
 def wasp(p):
     """Sharp and lean: a yellow face, a black thorax with yellow shoulders, a thread of a waist, a pointed abdomen ringed hard, a long sting, yellow legs."""
-    body(p, BLACK, [(-5.2, 6.4, 1.2, 1.2), (-3.8, 6.7, 2.4, 2.4, 1.9), (-1.6, 6.6, 2.5, 2.3, 1.9), (0.2, 6.2, 1.3, 1.3)], n=6)
-    for s in (-1, 1):
-        tube(p, YELLOW, [(s * 1.5, -4.2, 8.6), (s * 2.1, -1.4, 8.3)], [0.55, 0.45], n=4)
+    shoulders = [patch(YELLOW, [(s * x, y, z) for x, y, z in ((1.4, -3.5, 8.55), (2.0, -3.5, 7.5), (2.05, -1.9, 7.45), (1.45, -1.9, 8.4))],
+                       (s * 0.87, 0, 0.49), reach=1.0) for s in (-1, 1)]
+    body(p, BLACK, [(-5.2, 6.4, 1.2, 1.2), (-3.8, 6.7, 2.4, 2.4, 1.9), (-1.6, 6.6, 2.5, 2.3, 1.9), (0.2, 6.2, 1.3, 1.3)], n=6, marks=shoulders)
     tube(p, BLACK, [(0, 0.0, 6.1), (0, 1.2, 5.7), (0, 2.4, 5.5)], [0.55, 0.4, 0.55], n=4)
     stations = [(2.2, 5.5, 0.6, 0.6), (3.2, 5.45, 2.2, 2.2), (4.4, 5.3, 2.9, 2.7), (5.2, 5.2, 3.0, 2.75), (6.6, 4.95, 2.8, 2.55), (7.4, 4.8, 2.5, 2.3),
                 (9.0, 4.3, 1.7, 1.55), (10.8, 3.6, 0, 0)]
@@ -73,12 +73,13 @@ def butterfly(p, fill):
     bands = [BLACK, GREY, BLACK, GREY, BLACK]
     body(p, lambda i, j: bands[i], [(1.0, 3.6, 1.9, 1.9), (4.0, 3.4, 2.5, 2.3), (7.0, 3.3, 2.3, 2.1), (10.0, 3.2, 1.7, 1.6), (13.0, 3.2, 0.9, 0.9),
                                     (15.0, 3.2, 0, 0)], n=6)
-    loft(p, lambda i, j: GREY if j in (0, 5) else BLACK,
+    loft(p, lambda i, j: GREY if side(6, j) == 0 else BLACK,
          [ring(-7.6, 4.4, 1.8, 2.0, n=6), ring(-5.6, 5.0, 4.2, 4.8, 3.2, n=6), ring(-2.0, 4.9, 4.5, 4.9, 3.2, n=6), ring(1.4, 3.8, 1.8, 1.9, n=6)])
     loft(p, lambda i, j: GREY if i == 0 else BLACK,
          [ring(-12.8, 5.0, 1.8, 1.9, n=6), ring(-10.8, 6.6, 4.4, 4.4, n=6), ring(-8.6, 6.1, 3.5, 3.6, n=6), ring(-7.2, 5.0, 1.0, 1.0, n=6)])
     for s in (-1, 1):
-        eye(p, s, (3.5, -11.2, 7.8), (2.6, 2.5, 3.0), glint=1.2)
+        glint = disc(WHITE, (s * 4.67, -12.8, 9.15), (s * 0.5, -0.7, 0.5), 1.3, n=3)          # a triangle: the cheapest glint
+        eye(p, s, (3.5, -11.2, 7.8), (2.6, 2.5, 3.0), marks=[glint])
         antenna(p, s, [(1.4, -11.2, 10.0), (5.6, -19.0, 14.0), (7.6, -22.6, 15.0)], 0.45, club=1.15)
         butterfly_wings(p, s, fill)
     table = []
@@ -89,29 +90,32 @@ def butterfly(p, fill):
 
 def butterfly_wings(p, s, fill):
     lift = 0.44
-    up = V((-lift * s, 0, 1)).normalized()
-
     def at(x, y, lo=0.0):
-        return V((s * x, y, 3.8 + lo + lift * max(0.0, x - 1.5)))
+        return V((s * x, y, 3.8 + lo + lift * (x - 1.5)))                       # one flat plane, its root a hair inside the thorax
 
     fore = [(1.4, -7.0), (13, -20.0), (37, -27.0), (43.5, -23.0), (38, -7.0), (20, -2.2), (1.4, -2.6)]
     hind = [(1.4, -2.0), (22, -0.5), (33.5, 9.0), (28, 19.5), (18, 23.0), (1.4, 4.0)]
+    def dots(outline, inset, at_edge, lo, both):                          # white dots in the black margin
+        mid = [sum(q[k] for q in outline) / len(outline) for k in (0, 1)]
+        out = []
+        for edge, t in at_edge:
+            (ax, ay), (bx, by) = outline[edge], outline[edge + 1]
+            x, y = ax + (bx - ax) * t, ay + (by - ay) * t
+            deep = (1.0 - inset) / 2                                      # half way across the margin
+            x, y = x + (mid[0] - x) * deep, y + (mid[1] - y) * deep
+            out.append(disc(WHITE, at(x, y, lo), (0, 0, 1), 1.45, n=4, both=both, reach=0.6))
+        return out
+
+    def vein(root, tip, lo):                                              # a black wedge from the root out into the colour
+        a, b = at(*root, lo), at(*tip, lo)
+        across = V((-(b.y - a.y), b.x - a.x, 0)).normalized()
+        return patch(BLACK, [a + across * 0.8, a - across * 0.8, b], reach=1.0)
+
     with part(p, WING, s, (s * 1.5, -4.0, 3.8)):
-        plate(p, [at(x, y) for x, y in fore], fill, BLACK, thick=0.7, inset=0.73)
-        plate(p, [at(x, y, -0.45) for x, y in hind], fill, BLACK, thick=0.7, inset=0.72)
-        for x, y in ((38.3, -23.6), (38.8, -16.2), (35.2, -8.6)):
-            dot(p, WHITE, at(x, y), up, 1.9, n=4, rise=0.3)
-        for x, y in ((29.3, 8.0), (23.0, 18.0)):
-            dot(p, WHITE, at(x, y, -0.45), up, 1.75, n=4, rise=0.3)
-        for tip, root, lo in (((31, -17), (2, -5.0), 0.0), ((22, 10), (2, 0.0), -0.45)):
-            vein(p, at(*root, lo), at(*tip, lo), up)
-
-
-def vein(p, a, b, up):
-    across = (b - a).cross(up).normalized() * 0.8
-    lift = up * 0.3
-    top = [a + across + lift, a - across + lift, b - across * 0.25 + lift, b + across * 0.25 + lift]
-    loft(p, BLACK, [top, [q - up * 0.4 for q in top]])
+        plate(p, [at(x, y) for x, y in fore], fill, BLACK, thick=0.7, inset=0.73,
+              marks=dots(fore, 0.73, ((2, 0.5), (3, 0.3), (3, 0.75)), 0.0, True) + [vein((12, -10.0), (28.0, -17.5), 0.0)])
+        plate(p, [at(x, y, -0.45) for x, y in hind], fill, BLACK, thick=0.7, inset=0.72,
+              marks=dots(hind, 0.72, ((2, 0.5), (3, 0.5)), -0.45, False) + [vein((10, 4.0), (20.5, 10.0), -0.45)])
 
 
 @critter(GROUP, "Butterfly_Monarch", "GN_Butterfly_Monarch_01", "butterfly", 81.2, -0.5, span=True)
@@ -140,24 +144,23 @@ def moth(p):
                   LINEN, thick=0.3)
         with part(p, WING, s, (s * 1.8, -2.5, 3.4)):
             fore = [(1.6, -5.4), (10, -8.4), (23.6, -6.0), (21, 2.0), (13, 5.6), (1.6, 1.0)]
-            plate(p, [(s * x, y, 4.0 + 0.1 * x) for x, y in fore], FUR, GREY, thick=0.6, inset=0.86)
+            band = [(6.0, -5.6), (9.5, -2.4), (7.6, 0.6), (11.5, 3.0), (14.2, 2.4), (11.0, 0.2), (12.8, -2.6), (9.0, -6.4)]
+            marks = [patch(LINEN, [(s * x, y, 4.0 + 0.1 * x) for x, y in band], reach=1.0),                  # the pale zigzag
+                     disc(DARK, (s * 16.8, -3.4, 5.68), (-s * 0.1, 0, 1), 2.0, n=8)]                          # the eyespot
+            plate(p, [(s * x, y, 4.0 + 0.1 * x) for x, y in fore], FUR, GREY, thick=0.6, inset=0.86, marks=marks)
             plate(p, [(s * x, y, 3.4 + 0.08 * x) for x, y in ((1.6, 0.0), (13, 1.5), (18.5, 8.0), (13, 13.0), (5, 11.0), (3.2, 4.8))], GREY, LINEN,
                   thick=0.4, inset=0.72)
-            band = [(6.0, -5.6), (9.5, -2.4), (7.6, 0.6), (11.5, 3.4), (14.2, 2.8), (11.0, 0.2), (12.8, -2.6), (9.0, -6.6)]
-            plate(p, [(s * x, y, 4.3 + 0.1 * x) for x, y in band], LINEN, thick=0.4)
-            dot(p, DARK, (s * 16.5, -3.4, 5.66), (-s * 0.1, 0, 1), 2.0, rise=0.34)
-    table = [((1.6, y0, 2.4), (3.8, (y0 + fy) / 2, 2.6), (5.0, fy, 0.3)) for y0, fy in ((-4.5, -7.5), (-1.5, 2.5))]
+    table = [((1.6, y0, 2.4), (3.8, (y0 + fy) / 2, 2.6), (5.0, fy, 0.3)) for y0, fy in ((-4.5, -7.5), (-1.5, 1.5), (0.6, 5.0))]
     legs(p, table, [0.6, 0.45, 0.25], colour=FUR, moves=False)
 
 
 @critter(GROUP, "Dragonfly", "GN_Dragonfly_01", "dragonfly", 61.2, 16.39)
 def dragonfly(p):
     """Goggle eyes that meet on top, a humped thorax with dark side stripes, a long needle of a banded tail, four long flat wings."""
+    stripes = [patch(BLACK, [(s * 3.0, y0 - 0.4, 6.75), (s * 3.0, y0 + 0.4, 6.75), (s * 3.0, y1 + 0.4, 5.6), (s * 3.0, y1 - 0.4, 5.6)],
+                     (s, 0, -0.45), reach=2.0) for s in (-1, 1) for y0, y1 in ((-6.8, -5.4), (-2.6, -1.2))]
     loft(p, STRIPE, [ring(y, z, w, h, low, n=6) for y, z, w, h, low in ((-9.8, 6.4, 1.6, 1.5, 1.5), (-7.8, 6.8, 3.0, 2.9, 2.5), (-3.6, 7.0, 3.3, 3.3, 2.6),
-                                                                      (0.2, 6.6, 2.5, 2.4, 2.0), (2.4, 6.3, 1.2, 1.2, 1.2))])
-    for s in (-1, 1):
-        for y0, y1 in ((-7.2, -5.2), (-3.6, -1.4)):
-            tube(p, BLACK, [(s * 2.6, y0, 8.2), (s * 3.2, y1, 5.6)], [0.42, 0.42], n=4)
+                                                                      (0.2, 6.6, 2.5, 2.4, 2.0), (2.4, 6.3, 1.2, 1.2, 1.2))], marks=stripes)
     cols = [TEAL, BLACK] * 3
     stations = ((2.0, 1.5), (9.0, 1.2), (11.6, 1.15), (20.0, 1.1), (22.6, 1.2), (30.5, 1.85), (34.0, 0.7))
     loft(p, lambda i, j: cols[i], [ring(y, 6.3 - 0.02 * y, w, w, n=4) for y, w in stations])
@@ -166,8 +169,7 @@ def dragonfly(p):
     loft(p, BLACK, [ring(-13.8, 6.2, 1.2, 1.0), ring(-12.2, 6.4, 2.0, 1.8), ring(-9.4, 6.5, 1.6, 1.5)])
     loft(p, TEAL, [ring(-14.2, 5.7, 0.7, 0.45), ring(-13.3, 5.6, 1.4, 0.7), ring(-12.3, 5.5, 0.9, 0.55)])
     for s in (-1, 1):
-        ball(p, BLUE_EYE, (s * 2.35, -11.3, 7.7), (2.8, 3.0, 2.8))
-        dot(p, BLACK, (s * 3.45, -13.4, 8.7), (s * 0.45, -0.75, 0.45), 1.0, n=5)
+        ball(p, BLUE_EYE, (s * 2.35, -11.3, 7.7), (2.8, 3.0, 2.8), marks=[disc(BLACK, (s * 3.45, -13.4, 8.7), (s * 0.45, -0.75, 0.45), 1.0, n=6)])
         dragonfly_side(p, s)
 
 
@@ -186,7 +188,7 @@ def dragonfly_side(p, s):
 @critter(GROUP, "Housefly", "GN_Housefly_01", "fold", 7.2, 0.4)
 def housefly(p):
     """Two huge red eyes, a humped grey thorax with black stripes, a plump grey abdomen and two clear wings."""
-    body(p, lambda i, j: BLACK if j in (1, 6) and i == 1 else ASH, [(-1.7, 2.6, 0.9, 0.9), (-0.8, 2.9, 1.55, 1.5, 1.1), (0.6, 2.9, 1.6, 1.5, 1.1), (1.5, 2.6, 0.8, 0.8)])
+    body(p, lambda i, j: BLACK if side(8, j) == 1 and i == 1 else ASH, [(-1.7, 2.6, 0.9, 0.9), (-0.8, 2.9, 1.55, 1.5, 1.1), (0.6, 2.9, 1.6, 1.5, 1.1), (1.5, 2.6, 0.8, 0.8)])
     body(p, ASH, [(1.2, 2.4, 0.8, 0.8), (2.0, 2.4, 1.55, 1.35), (3.0, 2.3, 1.6, 1.35), (3.8, 2.2, 1.2, 1.0),
                                                     (4.6, 2.0, 0, 0)])
     body(p, ASH, [(-3.1, 2.3, 0.5, 0.5), (-2.4, 2.6, 0.9, 1.0), (-1.5, 2.7, 0.7, 0.8)], n=6)
