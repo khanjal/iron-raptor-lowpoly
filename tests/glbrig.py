@@ -51,7 +51,8 @@ def compose(t, r, s):
 
 
 def times(a, b):
-    return [[sum(a[i][k] * b[k][j] for k in range(3)) + (a[i][3] if j == 3 else 0.0) for j in range(4)] for i in range(3)]
+    (p, q, r, s), (t, u, v, w), (x, y, z, o) = b
+    return [[i * p + j * t + k * x, i * q + j * u + k * y, i * r + j * v + k * z, i * s + j * w + k * o + m] for i, j, k, m in a]
 
 
 def apply(m, p):

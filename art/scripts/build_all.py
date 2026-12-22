@@ -5,11 +5,12 @@ Optional globals: GROUPS (a list of group names, default all) and WITH_CLIPS (Tr
 which do not depend on the palette and are slow).
 
 Needed whenever common.py's palette changes shape (a new grid size moves every swatch in the texture), and a handy way to check
-that nothing has rotted. Groups: bucket, base, animals, birds, people, props, vehicles, buildings, kit, vegetation, aliens, household, decor, homestyles (about a minute), ships, cars, other_vehicles, cars_fresh, ground, contents, interactive (about a minute), terminals, ship_props, ship_hulls,
+that nothing has rotted. Groups: bucket, base, animals, birds, people, props, vehicles, buildings, kit, vegetation, aliens, household, decor, homestyles (about a minute), office, ships, cars, other_vehicles, cars_fresh, ground, contents, interactive (about a minute), terminals, ship_props, ship_hulls,
 fresh_tools, fresh_garden, fresh_household, fresh_workshop, fresh_sports, fresh_nets, fresh_balls,
 fresh_drums, fresh_boxes, fresh_pallets, fresh_cases, fresh_container, fresh_roadside, fresh_signs, fresh_street, fresh_shelter,
 fresh_tanks, fresh_cartons, fresh_baskets, fresh_bins,
 fresh_signs_more, fresh_lights,
+fresh_barriers, fresh_fences, fresh_posts, fresh_roads, fresh_walks, fresh_rail,
 nature_rocks, nature_wood, nature_fungi, nature_plants, nature_desert.
 Not in any group (run it directly, it exports its own FBX): gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
@@ -27,14 +28,15 @@ sys.path.insert(0, str(HERE))
 SCRIPTS = {
     "bucket": "gt_bucket.py", "base": "gp_humanoid.py", "animals": "gn_animals.py", "birds": "gn_birds.py", "people": "gp_cast.py",
     "props": "props_farm.py", "vehicles": "vehicles.py", "buildings": "buildings.py", "kit": "kit.py", "vegetation": "vegetation.py",
-    "aliens": "aliens.py", "household": "household.py", "decor": "decor.py", "homestyles": "home_styles.py", "ships": "ships.py",
+    "aliens": "aliens.py", "household": "household.py", "decor": "decor.py", "homestyles": "home_styles.py", "office": "office.py", "ships": "ships.py",
     "cars": "cars.py", "other_vehicles": "other_vehicles.py", "cars_fresh": "fresh_site.py",
     "ground": "ground.py", "contents": "contents.py", "interactive": "interactive.py", "terminals": "terminals.py",
-    "ship_props": "ship_props.py", "ship_hulls": "ship_hulls.py",
+    "ship_props": "ship_props.py", "ship_hulls": "ship_hulls.py", "ufo": "ufo.py",
     **{f"fresh_{n}": f"fresh_{n}.py" for n in ("tools", "garden", "household", "workshop", "sports", "nets", "balls",
                                               "drums", "boxes", "pallets", "cases", "container", "roadside", "signs", "street", "shelter",
                                               "tanks", "cartons", "baskets", "bins",
-                                              "signs_more", "lights")},
+                                              "signs_more", "lights", "barriers", "fences", "posts",
+                                              "roads", "walks", "rail")},
     "nature_rocks": "nature_rocks.py", "nature_wood": "nature_wood.py",
     "nature_fungi": "nature_fungi.py", "nature_plants": "nature_plants.py", "nature_desert": "nature_desert.py",
 }
