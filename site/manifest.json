@@ -22,6 +22,16 @@
     "name": "glow_amber",
     "index": 107,
     "hex": "#FFB938"
+   },
+   {
+    "name": "glow_white",
+    "index": 151,
+    "hex": "#E6FFFB"
+   },
+   {
+    "name": "glow_violet",
+    "index": 152,
+    "hex": "#B98CFF"
    }
   ],
   "common": [
@@ -63424,6 +63434,576 @@
    ]
   },
   {
+   "id": "GA_Crawler_01",
+   "name": "Crawler, hammer head",
+   "type": "people/alien/crawler",
+   "tags": [
+    "alien",
+    "as-built",
+    "bone",
+    "four-legged",
+    "grey",
+    "horror",
+    "low",
+    "pitch",
+    "rigged",
+    "sci-fi"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3244,
+   "size": [
+    2.036,
+    0.88,
+    2.845
+   ],
+   "glb": "models/GA_Crawler_01.glb",
+   "thumb": "thumbs/GA_Crawler_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_Crawler_02",
+    "GA_Crawler_03"
+   ],
+   "paintable": [
+    {
+     "part": "Hide",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    },
+    {
+     "part": "Joints",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Ridge",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Belly",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#5A5F66",
+     "swap": {}
+    },
+    {
+     "name": "Bone",
+     "hex": "#E6DFCF",
+     "swap": {
+      "26": "#E6DFCF",
+      "15": "#7A7064",
+      "44": "#8B8578",
+      "19": "#D9CDB5",
+      "106": "#FFB938"
+     }
+    },
+    {
+     "name": "Pitch",
+     "hex": "#1B1B1E",
+     "swap": {
+      "26": "#1B1B1E",
+      "15": "#2E2E32",
+      "44": "#15131A",
+      "19": "#4A525A",
+      "106": "#5DF28A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_Crawler_02",
+   "name": "Crawler, shield head",
+   "type": "people/alien/crawler",
+   "tags": [
+    "alien",
+    "as-built",
+    "bone",
+    "brown",
+    "horror",
+    "low",
+    "many-legged",
+    "pitch",
+    "rigged",
+    "sci-fi"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3688,
+   "size": [
+    1.433,
+    0.702,
+    3.885
+   ],
+   "glb": "models/GA_Crawler_02.glb",
+   "thumb": "thumbs/GA_Crawler_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_Crawler_01",
+    "GA_Crawler_03"
+   ],
+   "paintable": [
+    {
+     "part": "Hide",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Joints",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Ridge",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Belly",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A7064",
+     "swap": {}
+    },
+    {
+     "name": "Bone",
+     "hex": "#E6DFCF",
+     "swap": {
+      "55": "#E6DFCF",
+      "36": "#7A7064",
+      "58": "#8B8578",
+      "38": "#D9CDB5",
+      "106": "#FFB938"
+     }
+    },
+    {
+     "name": "Pitch",
+     "hex": "#1B1B1E",
+     "swap": {
+      "55": "#1B1B1E",
+      "36": "#2E2E32",
+      "58": "#15131A",
+      "38": "#4A525A",
+      "106": "#5DF28A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_Crawler_03",
+   "name": "Crawler, dragger",
+   "type": "people/alien/crawler",
+   "tags": [
+    "alien",
+    "as-built",
+    "bone",
+    "grey",
+    "horror",
+    "long-armed",
+    "low",
+    "pitch",
+    "rigged",
+    "sci-fi"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2320,
+   "size": [
+    2.634,
+    1.092,
+    3.056
+   ],
+   "glb": "models/GA_Crawler_03.glb",
+   "thumb": "thumbs/GA_Crawler_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_Crawler_01",
+    "GA_Crawler_02"
+   ],
+   "paintable": [
+    {
+     "part": "Hide",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Joints",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    },
+    {
+     "part": "Ridge",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Belly",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8C8C88",
+     "swap": {}
+    },
+    {
+     "name": "Bone",
+     "hex": "#E6DFCF",
+     "swap": {
+      "19": "#E6DFCF",
+      "26": "#7A7064",
+      "3": "#8B8578",
+      "129": "#D9CDB5",
+      "106": "#FFB938"
+     }
+    },
+    {
+     "name": "Pitch",
+     "hex": "#1B1B1E",
+     "swap": {
+      "19": "#1B1B1E",
+      "26": "#2E2E32",
+      "3": "#15131A",
+      "129": "#4A525A",
+      "106": "#5DF28A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_EnergyBeing_01",
+   "name": "Energy being, flame",
+   "type": "people/alien/energy-being",
+   "tags": [
+    "alien",
+    "amber",
+    "as-built",
+    "cyan",
+    "floating",
+    "glow",
+    "green",
+    "light",
+    "rigged",
+    "sci-fi",
+    "see-through",
+    "violet"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2694,
+   "size": [
+    2.041,
+    2.245,
+    1.675
+   ],
+   "glb": "models/GA_EnergyBeing_01.glb",
+   "thumb": "thumbs/GA_EnergyBeing_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_EnergyBeing_02",
+    "GA_EnergyBeing_03"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 153,
+     "hex": "#4FD6D0"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Core",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Wisps",
+     "swatch": 154,
+     "hex": "#E4FAF8"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#4FD6D0",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#8660C8",
+     "swap": {
+      "153": "#8660C8",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3E8F55",
+     "swap": {
+      "153": "#3E8F55",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#7A4F2A",
+     "swap": {
+      "153": "#7A4F2A",
+      "14": "#FFB938"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_EnergyBeing_02",
+   "name": "Energy being, horned",
+   "type": "people/alien/energy-being",
+   "tags": [
+    "alien",
+    "amber",
+    "as-built",
+    "cyan",
+    "floating",
+    "glow",
+    "green",
+    "light",
+    "rigged",
+    "sci-fi",
+    "see-through",
+    "violet"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2894,
+   "size": [
+    2.868,
+    2.614,
+    1.267
+   ],
+   "glb": "models/GA_EnergyBeing_02.glb",
+   "thumb": "thumbs/GA_EnergyBeing_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_EnergyBeing_01",
+    "GA_EnergyBeing_03"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 153,
+     "hex": "#4FD6D0"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Core",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Wisps",
+     "swatch": 154,
+     "hex": "#E4FAF8"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#4FD6D0",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#8660C8",
+     "swap": {
+      "153": "#8660C8",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3E8F55",
+     "swap": {
+      "153": "#3E8F55",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#7A4F2A",
+     "swap": {
+      "153": "#7A4F2A",
+      "14": "#FFB938"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_EnergyBeing_03",
+   "name": "Energy being, trailing",
+   "type": "people/alien/energy-being",
+   "tags": [
+    "alien",
+    "amber",
+    "as-built",
+    "cyan",
+    "floating",
+    "glow",
+    "green",
+    "light",
+    "rigged",
+    "sci-fi",
+    "see-through",
+    "violet"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2482,
+   "size": [
+    1.365,
+    1.63,
+    1.083
+   ],
+   "glb": "models/GA_EnergyBeing_03.glb",
+   "thumb": "thumbs/GA_EnergyBeing_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_EnergyBeing_01",
+    "GA_EnergyBeing_02"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 153,
+     "hex": "#4FD6D0"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Core",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Wisps",
+     "swatch": 154,
+     "hex": "#E4FAF8"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#4FD6D0",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#8660C8",
+     "swap": {
+      "153": "#8660C8",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3E8F55",
+     "swap": {
+      "153": "#3E8F55",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#7A4F2A",
+     "swap": {
+      "153": "#7A4F2A",
+      "14": "#FFB938"
+     }
+    }
+   ]
+  },
+  {
    "id": "GP_Grey_01",
    "name": "Grey alien",
    "type": "people/alien/grey",
@@ -63457,6 +64037,286 @@
      "part": "Skin",
      "swatch": 43,
      "hex": "#A9B5A4"
+    }
+   ]
+  },
+  {
+   "id": "GA_Insectoid_01",
+   "name": "Insectoid, mantis",
+   "type": "people/alien/insectoid",
+   "tags": [
+    "alien",
+    "as-built",
+    "black",
+    "bug",
+    "claws",
+    "green",
+    "mandibles",
+    "rigged",
+    "rust",
+    "sand",
+    "sci-fi"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3100,
+   "size": [
+    0.81,
+    2.457,
+    1.732
+   ],
+   "glb": "models/GA_Insectoid_01.glb",
+   "thumb": "thumbs/GA_Insectoid_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Carry"
+   ],
+   "variants": [
+    "GA_Insectoid_02",
+    "GA_Insectoid_03"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Underside",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Joints",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#6B3A28",
+     "swap": {
+      "39": "#6B3A28",
+      "49": "#9A5A3A",
+      "50": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C98A4B",
+     "swap": {
+      "39": "#C98A4B",
+      "49": "#A9784A",
+      "50": "#4A3322"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E",
+      "49": "#2E2E32",
+      "50": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_Insectoid_02",
+   "name": "Insectoid, horned",
+   "type": "people/alien/insectoid",
+   "tags": [
+    "alien",
+    "as-built",
+    "blue",
+    "brown",
+    "bug",
+    "claws",
+    "green",
+    "mandibles",
+    "rigged",
+    "sci-fi"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3052,
+   "size": [
+    1.604,
+    2.36,
+    1.685
+   ],
+   "glb": "models/GA_Insectoid_02.glb",
+   "thumb": "thumbs/GA_Insectoid_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Carry"
+   ],
+   "variants": [
+    "GA_Insectoid_01",
+    "GA_Insectoid_03"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Underside",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Joints",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "47": "#3F7D3A",
+      "4": "#8DB752",
+      "36": "#4F7A32"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "47": "#2F5F8F",
+      "4": "#4A90E2",
+      "36": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_Insectoid_03",
+   "name": "Insectoid, slender",
+   "type": "people/alien/insectoid",
+   "tags": [
+    "alien",
+    "as-built",
+    "bug",
+    "claws",
+    "green",
+    "mandibles",
+    "rigged",
+    "sci-fi",
+    "tan",
+    "white"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3164,
+   "size": [
+    1.322,
+    1.426,
+    2.044
+   ],
+   "glb": "models/GA_Insectoid_03.glb",
+   "thumb": "thumbs/GA_Insectoid_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Carry"
+   ],
+   "variants": [
+    "GA_Insectoid_01",
+    "GA_Insectoid_02"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Underside",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Joints",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "95": "#3F7D3A",
+      "80": "#8DB752",
+      "36": "#4F7A32"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "95": "#F2F2EE",
+      "80": "#E6DFCF",
+      "36": "#8A8D91"
+     }
     }
    ]
   },
@@ -63616,6 +64476,277 @@
    ]
   },
   {
+   "id": "GA_PhaseEntity_01",
+   "name": "Phase entity, upright",
+   "type": "people/alien/phase-entity",
+   "tags": [
+    "alien",
+    "as-built",
+    "ember",
+    "floating",
+    "glow",
+    "rigged",
+    "sci-fi",
+    "see-through",
+    "slices",
+    "teal",
+    "violet"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2576,
+   "size": [
+    1.584,
+    1.95,
+    0.481
+   ],
+   "glb": "models/GA_PhaseEntity_01.glb",
+   "thumb": "thumbs/GA_PhaseEntity_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_PhaseEntity_02",
+    "GA_PhaseEntity_03"
+   ],
+   "paintable": [
+    {
+     "part": "Solid side",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Middle",
+     "swatch": 155,
+     "hex": "#8660C8"
+    },
+    {
+     "part": "Faded side",
+     "swatch": 154,
+     "hex": "#E4FAF8"
+    },
+    {
+     "part": "Edge light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "81": "#5FA5A0",
+      "155": "#4FD6D0",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Ember",
+     "hex": "#6B3A28",
+     "swap": {
+      "81": "#6B3A28",
+      "155": "#7A4F2A",
+      "152": "#FFB938"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_PhaseEntity_02",
+   "name": "Phase entity, ray",
+   "type": "people/alien/phase-entity",
+   "tags": [
+    "alien",
+    "as-built",
+    "ember",
+    "eye",
+    "floating",
+    "glow",
+    "rigged",
+    "sci-fi",
+    "see-through",
+    "slices",
+    "teal",
+    "violet"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2224,
+   "size": [
+    1.659,
+    0.689,
+    1.843
+   ],
+   "glb": "models/GA_PhaseEntity_02.glb",
+   "thumb": "thumbs/GA_PhaseEntity_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_PhaseEntity_01",
+    "GA_PhaseEntity_03"
+   ],
+   "paintable": [
+    {
+     "part": "Solid side",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Middle",
+     "swatch": 155,
+     "hex": "#8660C8"
+    },
+    {
+     "part": "Faded side",
+     "swatch": 154,
+     "hex": "#E4FAF8"
+    },
+    {
+     "part": "Edge light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "81": "#5FA5A0",
+      "155": "#4FD6D0",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Ember",
+     "hex": "#6B3A28",
+     "swap": {
+      "81": "#6B3A28",
+      "155": "#7A4F2A",
+      "152": "#FFB938"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_PhaseEntity_03",
+   "name": "Phase entity, hook",
+   "type": "people/alien/phase-entity",
+   "tags": [
+    "alien",
+    "as-built",
+    "ember",
+    "floating",
+    "glow",
+    "rigged",
+    "sci-fi",
+    "see-through",
+    "slices",
+    "teal",
+    "violet"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1888,
+   "size": [
+    1.615,
+    1.454,
+    0.385
+   ],
+   "glb": "models/GA_PhaseEntity_03.glb",
+   "thumb": "thumbs/GA_PhaseEntity_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_PhaseEntity_01",
+    "GA_PhaseEntity_02"
+   ],
+   "paintable": [
+    {
+     "part": "Solid side",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Middle",
+     "swatch": 155,
+     "hex": "#8660C8"
+    },
+    {
+     "part": "Faded side",
+     "swatch": 154,
+     "hex": "#E4FAF8"
+    },
+    {
+     "part": "Edge light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "81": "#5FA5A0",
+      "155": "#4FD6D0",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Ember",
+     "hex": "#6B3A28",
+     "swap": {
+      "81": "#6B3A28",
+      "155": "#7A4F2A",
+      "152": "#FFB938"
+     }
+    }
+   ]
+  },
+  {
    "id": "GP_Reptilian_01",
    "name": "Reptilian alien",
    "type": "people/alien/reptilian",
@@ -63697,6 +64828,838 @@
      "part": "Body",
      "swatch": 44,
      "hex": "#15131A"
+    }
+   ]
+  },
+  {
+   "id": "GA_SignalIntelligence_01",
+   "name": "Signal intelligence, array",
+   "type": "people/alien/signal-intelligence",
+   "tags": [
+    "alien",
+    "antenna",
+    "as-built",
+    "black",
+    "brass",
+    "eye",
+    "floating",
+    "glow",
+    "machine",
+    "rigged",
+    "rings",
+    "sci-fi",
+    "white"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3152,
+   "size": [
+    1.527,
+    1.984,
+    0.782
+   ],
+   "glb": "models/GA_SignalIntelligence_01.glb",
+   "thumb": "thumbs/GA_SignalIntelligence_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_SignalIntelligence_02",
+    "GA_SignalIntelligence_03"
+   ],
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Struts",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Eye",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Pupil",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Brass",
+     "hex": "#C9A94A",
+     "swap": {
+      "2": "#C9A94A",
+      "3": "#6B3A28",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#F2F2EE",
+      "3": "#B8BBBE",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "3": "#1B1B1E",
+      "107": "#B98CFF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_SignalIntelligence_02",
+   "name": "Signal intelligence, fan",
+   "type": "people/alien/signal-intelligence",
+   "tags": [
+    "alien",
+    "antenna",
+    "as-built",
+    "black",
+    "blades",
+    "brass",
+    "eye",
+    "floating",
+    "glow",
+    "machine",
+    "rigged",
+    "sci-fi",
+    "white"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2330,
+   "size": [
+    1.978,
+    2.02,
+    0.475
+   ],
+   "glb": "models/GA_SignalIntelligence_02.glb",
+   "thumb": "thumbs/GA_SignalIntelligence_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_SignalIntelligence_01",
+    "GA_SignalIntelligence_03"
+   ],
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Struts",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Eye",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Pupil",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Brass",
+     "hex": "#C9A94A",
+     "swap": {
+      "2": "#C9A94A",
+      "3": "#6B3A28",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#F2F2EE",
+      "3": "#B8BBBE",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "3": "#1B1B1E",
+      "107": "#B98CFF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_SignalIntelligence_03",
+   "name": "Signal intelligence, stack",
+   "type": "people/alien/signal-intelligence",
+   "tags": [
+    "alien",
+    "antenna",
+    "as-built",
+    "black",
+    "brass",
+    "eye",
+    "floating",
+    "glow",
+    "machine",
+    "rigged",
+    "rings",
+    "sci-fi",
+    "white"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2956,
+   "size": [
+    1.961,
+    1.965,
+    0.944
+   ],
+   "glb": "models/GA_SignalIntelligence_03.glb",
+   "thumb": "thumbs/GA_SignalIntelligence_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Hover",
+    "Dash"
+   ],
+   "variants": [
+    "GA_SignalIntelligence_01",
+    "GA_SignalIntelligence_02"
+   ],
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Struts",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Eye",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Pupil",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Brass",
+     "hex": "#C9A94A",
+     "swap": {
+      "2": "#C9A94A",
+      "3": "#6B3A28",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#F2F2EE",
+      "3": "#B8BBBE",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "3": "#1B1B1E",
+      "107": "#B98CFF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_SyntheticBiologic_01",
+   "name": "Synthetic biologic, brute",
+   "type": "people/alien/synthetic-biologic",
+   "tags": [
+    "alien",
+    "as-built",
+    "blue-flesh",
+    "bone",
+    "grey-flesh",
+    "grown",
+    "muscle",
+    "red",
+    "rigged",
+    "sci-fi"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3228,
+   "size": [
+    1.907,
+    1.944,
+    1.152
+   ],
+   "glb": "models/GA_SyntheticBiologic_01.glb",
+   "thumb": "thumbs/GA_SyntheticBiologic_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_SyntheticBiologic_02",
+    "GA_SyntheticBiologic_03"
+   ],
+   "paintable": [
+    {
+     "part": "Muscle",
+     "swatch": 97,
+     "hex": "#B04848"
+    },
+    {
+     "part": "Deep muscle",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Skin",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Bone",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Glow",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B04848",
+     "swap": {}
+    },
+    {
+     "name": "Grey flesh",
+     "hex": "#8C8C88",
+     "swap": {
+      "97": "#8C8C88",
+      "64": "#5A5F66",
+      "16": "#B8BBBE",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue flesh",
+     "hex": "#2F5F8F",
+     "swap": {
+      "97": "#2F5F8F",
+      "64": "#2B3A55",
+      "16": "#56708F",
+      "105": "#6FE8E0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_SyntheticBiologic_02",
+   "name": "Synthetic biologic, lancer",
+   "type": "people/alien/synthetic-biologic",
+   "tags": [
+    "alien",
+    "as-built",
+    "blue-flesh",
+    "bone",
+    "grey-flesh",
+    "grown",
+    "lance",
+    "muscle",
+    "red",
+    "rigged",
+    "sci-fi"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3122,
+   "size": [
+    1.679,
+    2.22,
+    2.142
+   ],
+   "glb": "models/GA_SyntheticBiologic_02.glb",
+   "thumb": "thumbs/GA_SyntheticBiologic_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_SyntheticBiologic_01",
+    "GA_SyntheticBiologic_03"
+   ],
+   "paintable": [
+    {
+     "part": "Muscle",
+     "swatch": 97,
+     "hex": "#B04848"
+    },
+    {
+     "part": "Deep muscle",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Skin",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Bone",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Glow",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B04848",
+     "swap": {}
+    },
+    {
+     "name": "Grey flesh",
+     "hex": "#8C8C88",
+     "swap": {
+      "97": "#8C8C88",
+      "64": "#5A5F66",
+      "16": "#B8BBBE",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue flesh",
+     "hex": "#2F5F8F",
+     "swap": {
+      "97": "#2F5F8F",
+      "64": "#2B3A55",
+      "16": "#56708F",
+      "105": "#6FE8E0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_SyntheticBiologic_03",
+   "name": "Synthetic biologic, bulwark",
+   "type": "people/alien/synthetic-biologic",
+   "tags": [
+    "alien",
+    "as-built",
+    "blue-flesh",
+    "bone",
+    "grey-flesh",
+    "grown",
+    "muscle",
+    "red",
+    "rigged",
+    "sci-fi",
+    "shield"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3632,
+   "size": [
+    2.006,
+    2.153,
+    1.147
+   ],
+   "glb": "models/GA_SyntheticBiologic_03.glb",
+   "thumb": "thumbs/GA_SyntheticBiologic_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_SyntheticBiologic_01",
+    "GA_SyntheticBiologic_02"
+   ],
+   "paintable": [
+    {
+     "part": "Muscle",
+     "swatch": 97,
+     "hex": "#B04848"
+    },
+    {
+     "part": "Deep muscle",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Skin",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Bone",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Glow",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B04848",
+     "swap": {}
+    },
+    {
+     "name": "Grey flesh",
+     "hex": "#8C8C88",
+     "swap": {
+      "97": "#8C8C88",
+      "64": "#5A5F66",
+      "16": "#B8BBBE",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue flesh",
+     "hex": "#2F5F8F",
+     "swap": {
+      "97": "#2F5F8F",
+      "64": "#2B3A55",
+      "16": "#56708F",
+      "105": "#6FE8E0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_Watcher_01",
+   "name": "Watcher, one eye",
+   "type": "people/alien/watcher",
+   "tags": [
+    "alien",
+    "as-built",
+    "blue",
+    "crimson",
+    "eye",
+    "gold",
+    "moss",
+    "rigged",
+    "robe",
+    "sci-fi",
+    "tall"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3236,
+   "size": [
+    1.289,
+    2.99,
+    0.996
+   ],
+   "glb": "models/GA_Watcher_01.glb",
+   "thumb": "thumbs/GA_Watcher_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_Watcher_02",
+    "GA_Watcher_03"
+   ],
+   "paintable": [
+    {
+     "part": "Robe",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Under-robe",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Skin",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Crimson",
+     "hex": "#9A3A38",
+     "swap": {
+      "20": "#9A3A38",
+      "63": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Moss",
+     "hex": "#5E7F5A",
+     "swap": {
+      "20": "#5E7F5A",
+      "83": "#B06A3B",
+      "63": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_Watcher_02",
+   "name": "Watcher, many eyes",
+   "type": "people/alien/watcher",
+   "tags": [
+    "alien",
+    "as-built",
+    "eyes",
+    "mustard",
+    "rigged",
+    "robe",
+    "sci-fi",
+    "sea",
+    "tall",
+    "violet"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3636,
+   "size": [
+    1.782,
+    2.812,
+    1.128
+   ],
+   "glb": "models/GA_Watcher_02.glb",
+   "thumb": "thumbs/GA_Watcher_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_Watcher_01",
+    "GA_Watcher_03"
+   ],
+   "paintable": [
+    {
+     "part": "Robe",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Trim",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Under-robe",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Skin",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Sea",
+     "hex": "#5FA5A0",
+     "swap": {
+      "81": "#5FA5A0",
+      "72": "#C9A94A",
+      "65": "#2B3A55"
+     }
+    },
+    {
+     "name": "Mustard",
+     "hex": "#C9A43A",
+     "swap": {
+      "81": "#C9A43A",
+      "72": "#7A5A44",
+      "65": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA_Watcher_03",
+   "name": "Watcher, ancient",
+   "type": "people/alien/watcher",
+   "tags": [
+    "alien",
+    "as-built",
+    "bent",
+    "brown",
+    "crest",
+    "eye",
+    "plum",
+    "rigged",
+    "robe",
+    "sci-fi",
+    "slate",
+    "tall"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3414,
+   "size": [
+    1.242,
+    2.833,
+    1.334
+   ],
+   "glb": "models/GA_Watcher_03.glb",
+   "thumb": "thumbs/GA_Watcher_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "variants": [
+    "GA_Watcher_01",
+    "GA_Watcher_02"
+   ],
+   "paintable": [
+    {
+     "part": "Robe",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Trim",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Under-robe",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Skin",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Slate",
+     "hex": "#8A8D91",
+     "swap": {
+      "58": "#8A8D91",
+      "70": "#A9B4BC",
+      "36": "#15131A"
+     }
+    },
+    {
+     "name": "Plum",
+     "hex": "#6E4FA0",
+     "swap": {
+      "58": "#6E4FA0",
+      "70": "#C9A94A",
+      "36": "#1B1B1E"
+     }
     }
    ]
   },

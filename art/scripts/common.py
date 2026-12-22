@@ -235,6 +235,19 @@ PALETTE = [
     ("beard_grey",   "B9B6B0"),   # 141 a grey beard, apart from the hair
     ("tash_black",   "1F1A17"),   # 142 a black moustache, apart from the hair
     ("khaki_dark",   "9F8459"),   # 143 the seams and plackets of a khaki shirt
+    # the same colours again, so that two areas of a coat that look alike by default can be painted apart (tools/catalog.PAINTS, the collie)
+    ("black_b",      "1B1B1E"),   # 144
+    ("black_c",      "1B1B1E"),   # 145
+    ("tan_b",        "C49A5E"),   # 146
+    ("tan_c",        "C49A5E"),   # 147
+    ("tan_d",        "C49A5E"),   # 148
+    ("white_b",      "E6E2D6"),   # 149
+    ("rubber_b",     "2E2E32"),   # 150
+    ("glow_white",   "E6FFFB"),   # 151 the heart of an energy being, phase eyes
+    ("glow_violet",  "B98CFF"),   # 152 lit violet
+    ("clear_cyan",   "4FD6D0"),   # 153 see-through light: veils, wisps
+    ("clear_white",  "E4FAF8"),   # 154 see-through light, fading out
+    ("clear_violet", "8660C8"),   # 155 the fading side of a phase entity
 ]
 GRID = 16
 SWATCH_PX = 4

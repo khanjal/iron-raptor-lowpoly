@@ -1355,6 +1355,14 @@ BUILD.update(catalog_rooms.BUILD_ROOMS)
 for _id, _r in catalog_rooms.ASSETS_ROOMS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== Alien races (tools/catalog_aliens.py) =========================================================================
+import catalog_aliens  # noqa: E402
+
+BUILD.update(catalog_aliens.BUILD_ALIENS)
+PAINTS.update(catalog_aliens.PAINTS_ALIENS)
+for _id, _r in catalog_aliens.ASSETS_ALIENS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Containers and street furniture (tools/catalog_street.py) =====================================================
 import catalog_street  # noqa: E402
 

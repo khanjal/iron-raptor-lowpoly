@@ -147,6 +147,10 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 44. **A walk lands on a straight leg.** Keeping feet still with flat soles and low hips reads as creeping: heel strike, roll to the toes (the contact goes back with the floor, not the ankle), knees under 20 degrees at strike and mid-stance, hips rising over each foot (`gp_clips.walking`, `GAITS`).
 45. **Long clothes go with the legs.** A skirt or coat weighted to the hips is walked through: weight each side like that side's leg at the same height, with cloth rows where the leg bends, and check every second key of every clip (`tests/test_people_cloth.py`). A hat needs an underside, or one looks up into it and through.
 
+27. **A clip that barely moves is a fault.** Look at eight frames of each clip from the side and the front: a walk strides, a run is faster, strides further and carries the body differently, a hover's parts stir against each other. `tests/aliencheck.py` holds the alien ones to a share of the body's size. A limb that bends fore and aft swings like a hinge (`Pose.reach`), or a long stride flings the knee out sideways. A robe glides: small steps inside it, and a test that no leg vertex is outside the cloth above the hem at every second key.
+
+28. **Cloth and limbs are checked at every key.** A robe split into panels opens at the seams: make it one closed skirt, share its points between the legs' bones, and give it rings enough to bend over a knee. No limb passes through another, at any key or half way to the next, for every pair (`tests/alienlimbs.py`). Key a fast clip at the file's own rate, or the guessed keys in between dip the feet.
+
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
 ## Markers and `interactions.json`
