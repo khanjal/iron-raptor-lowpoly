@@ -618,3 +618,11 @@ Every dog, cat, the horse, cow, pig, goat, sheep, hen and fox has colour presets
 
 ## The model stays in view on a phone (2026-12-22)
 Up to 62 rem wide the viewer sheet does not scroll any more: the model keeps the top 42 % of the visible height (60 % when expanded) and only the settings under it scroll. On a phone on its side the model stands beside the settings (half and half, 60 % when expanded). CSS only (`site/style.css`), desktop rules unchanged; `tests/test_site_phone_viewer.py` holds the rules in place. **Looked at** in headless Chrome at 360 x 740, 390 x 844, 412 x 915, 844 x 390 and 768 x 1024, light and dark, with emulated touch (dragging the settings leaves the model alone, one finger turns it, two fingers zoom) and Tab through the controls. **Not checked:** a real phone, Safari, Firefox.
+
+## Roadside: diner, gas station, trucks and highway signs
+
+A stop on a two-lane highway: a forecourt with pumps of five ages under a canopy, the shop's outdoor machines and telephones, a garage bay with tires, a diner's room, counter, tableware and kitchen, tractors with trailers that couple at 1.19 m, billboards, neon and road signs. Sizes and parts are in `docs/assets/briefs/roadside.md`; the models are under Roadside in the browser, ids `RS_`, generators `art/scripts/road_*.py` with shared shapes in `road_lib.py`, catalog rows and paints in `tools/catalog_road.py`. With them the site goes to <TOTAL> models (<N> new). `tests/test_roadside.py` holds sizes, triangle ceilings, hinges, wall pieces, coupling, counter joints, seat heights and doorways.
+
+One diner, station, garage or truck can be painted as a set: the diner schemes (red and cream, mint and cream, turquoise and white, pink and black, mustard and brown), fuel liveries (red and white, blue and white, green and yellow, orange and cream), shop colors and truck liveries are each defined once and applied by role. Moving parts are doors, lids, drawers, nozzles with their hoses, shelves and levers. No brands or words beyond figures and plain sign words.
+
+Weak: <FILL after the sheets are reviewed>. Not checked: nothing was tried in a game engine or set in a scene; the paint templates were not looked at one by one; no person model was sat in a booth or a cab.
