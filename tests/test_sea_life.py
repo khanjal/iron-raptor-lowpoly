@@ -2,12 +2,15 @@
 import copy
 import itertools
 import json
+import math
 import unittest
 from pathlib import Path
 
 from tests import glbrig, glbskin
+from tools import paints
 
 SITE = Path(__file__).resolve().parents[1] / "site"
+SWATCH = {name: i for i, (name, _) in enumerate(paints.palette_entries())}
 TYPES = ("animals/fish/", "animals/sea/")
 MOVE = {"Swim", "Walk"}
 STARFISH = "animals/sea/starfish"
@@ -19,15 +22,29 @@ LENGTH = {"animals/fish/perch": 0.25, "animals/fish/trout": 0.40, "animals/fish/
 # these are measured across (the larger horizontal span: curled arms, bell, legs), the others nose to tail
 ACROSS = {"animals/sea/octopus", "animals/sea/jellyfish", "animals/sea/crab", STARFISH}
 # ids whose colours do not mirror left to right, and why
-ONE_SIDED = {"GN_Octopus_01",            # the funnel is on one side, as in life
-             "GN_ShoreCrab_01",          # one claw is larger than the other
+OCTOPUS, CRAB = "GN_Octopus_01", "GN_ShoreCrab_01"
+ONE_SIDED = {OCTOPUS,                    # the funnel is on one side, as in life
+             CRAB,                       # one claw is larger than the other
              "GN_Shell_Whelk_01", "GN_Shell_Conch_01",                        # spiral shells
              "GN_Coral_Branch_01", "GN_Coral_Brain_01", "GN_Coral_Fan_01"}    # corals grow irregularly
 TRIANGLES = 2700
-MORE_TRIANGLES = {"GN_Octopus_01": 3000}     # eight separate arms, their web and suckers on the curled tips
+MORE_TRIANGLES = {OCTOPUS: 3000, "GN_Coral_Brain_01": 3000}     # eight separate arms, their web and suckers on the curled tips
+# (the brain coral's narrow winding grooves need a fine grid)
 FLOOR = 0.0005               # of the length, how far below y = 0 a key may dip
 NEAR = 0.004                 # of the length, how close a mirrored face must be to one of its colour
 SAMPLES = 6                  # poses of each clip looked at for parts coming apart
+POSES = 8                    # poses of each clip looked at for limbs through bodies and eyes
+SKIN_DEPTH = 0.005           # of the length, how deep a limb may press into another shell where skin touches skin
+SPACING = 0.015             # of the length, how far apart the points along a limb's edges are
+OUTER = 0.25                 # the first quarter of a limb, from its root, may sit in whatever it grows from
+RIM_GAP = 0.03               # of an eye's width, how far its rim may stand off the skin
+CENTRE = 0.05                # of the length, how far the middle of the bounding box may be from the origin, across and along
+EYE_SHARE = 0.12             # no eye is wider than this share of the length
+BLACK, WHITE, BURIED = "black", "paint_white", "buried"
+GLINT = (BLACK, WHITE)                             # the swatches of an eye: a dark pupil and a white glint
+EYE_SWATCHES = {OCTOPUS: (BLACK, "golden")}      # a golden eye with a bar (the crab's black bead on a stalk has the usual glint)
+MEMBRANE = 8                # a shell joined at rest to this many limbs is a membrane between them
+WITHOUT_EYES = {"GN_Jellyfish_01", "GN_Starfish_01"}
 
 
 def rows(rigged=True):
@@ -49,6 +66,220 @@ def span_of(a, model):
 
 def lowest(model, pose):
     return model.lowest(pose)
+
+
+def middle_off(model, across_span):
+    """(x, z): how far the middle of the bounding box is from the origin, as a share of the length."""
+    points = [p for part in model.parts for p in part.points]
+    return tuple(abs(max(p[k] for p in points) + min(p[k] for p in points)) / 2 / across_span for k in (0, 2))
+
+
+def extent(points):
+    return max(max(p[k] for p in points) - min(p[k] for p in points) for k in range(3))
+
+
+def eye_shells(ident, model):
+    """The indices of the eyes: small shells that have every one of their swatches."""
+    if ident in WITHOUT_EYES:
+        return []
+    wanted = {SWATCH[name] for name in EYE_SWATCHES.get(ident, GLINT)}
+    limit = EYE_SHARE * length_of(model)
+    only = ident == CRAB
+    return [i for i, part in enumerate(model.parts)
+            if extent(part.points) < limit and (set(part.swatches) == wanted if only else wanted <= set(part.swatches))]
+
+
+def body_of(model):
+    return max(range(len(model.parts)), key=lambda i: len(model.parts[i].faces))
+
+
+class Anatomy:
+    """What is joined to what at rest, which shells are eyes and limbs, and the points of each limb past its first quarter."""
+
+    def __init__(self, ident, model, length):
+        self.model, self.length, self.body = model, length, body_of(model)
+        self.rest = glbskin.Posed(model, model.pose())
+        seen, count = {}, len(model.parts)
+        self.joined = [set() for _ in range(count)]
+        for i, j in itertools.combinations(range(count), 2):
+            if self.rest.touch(i, j, seen):
+                self.joined[i].add(j)
+                self.joined[j].add(i)
+        self.eyes = eye_shells(ident, model)
+        self.hosts = {e: self._host(e) for e in self.eyes}
+        solids = self.solids(self.rest.points)
+        self.samples = {i: self._outer(i, solids) for i in range(count) if i != self.body and i not in self.eyes}
+        self.webs = {i for i in self.samples if len(self.joined[i] & set(self.samples)) >= MEMBRANE}
+        self.sunk = {(i, j, n) for i, rows in self.samples.items() for j in self.joined[i]
+                     for n, row in enumerate(rows) if solids[j].inside(_sample(self.rest.points[i], row))}
+
+    def solids(self, points):
+        return [glbskin.Solid(shell, part.faces) for shell, part in zip(points, self.model.parts)]
+
+    def _host(self, eye):
+        """The shell the eye sits in: of those joined to it, the one that holds most of its corners."""
+        solids = {j: glbskin.Solid(self.rest.points[j], self.model.parts[j].faces) for j in self.joined[eye] if j not in self.eyes}
+        return max(solids, key=lambda j: sum(solids[j].inside(p) for p in self.rest.points[eye]))
+
+    def _root(self, i, solids):
+        """The rest points of shell i inside a shell nearer the body; the point nearest the body's middle where none is."""
+        order = self._order()
+        hosts = [j for j in self.joined[i] if order[j] < order[i]]
+        points = self.rest.points[i]
+        root = [p for p in points if any(solids[j].inside(p) for j in hosts)]
+        if root:
+            return root
+        middle = _mean(self.rest.points[self.body], range(len(self.rest.points[self.body])))
+        return [min(points, key=lambda p: math.dist(p, middle))]
+
+    def _order(self):
+        order = {i: len(self.model.parts) for i in range(len(self.model.parts))}
+        order[self.body], todo = 0, [self.body]
+        for here in todo:
+            for other in self.joined[here]:
+                if order[other] > order[here] + 1:
+                    order[other] = order[here] + 1
+                    todo.append(other)
+        return order
+
+    def _outer(self, i, solids):
+        """The corners and edge middles of shell i past the first quarter of the way out from its root."""
+        root, points = self._root(i, solids), self.rest.points[i]
+        away = [min(math.dist(p, q) for q in root) for p in points]
+        limit = OUTER * max(away)
+        far = [a > limit for a in away]
+        rows = [((v, v, 0.0),) for v in range(len(points)) if far[v]]
+        for a, b in self.model.parts[i].edges:
+            if far[a] and far[b]:
+                steps = math.ceil(math.dist(points[a], points[b]) / (SPACING * self.length))
+                rows.extend(((a, b, k / steps),) for k in range(1, steps))
+        return rows
+
+    def _membrane(self, i, j):
+        """Whether i is skin stretched between limbs and j one of them (the octopus's web): it goes into them as they close, out of sight."""
+        return i in self.webs and j in self.joined[i] and j != self.body
+
+    def through(self, points):
+        """(limb, shell, depth) wherever a limb's outer part is deeper inside another shell than skin contact."""
+        built = {}
+        boxes = [([min(c) for c in zip(*shell)], [max(c) for c in zip(*shell)]) for shell in points]
+        bad = []
+        for i, rows in self.samples.items():
+            near = _neighbours(boxes, i)
+            for n, row in enumerate(rows):
+                p = _sample(points[i], row)
+                around = [j for j in near if _holds(boxes[j], p)]
+                bad += [(i, j, depth) for j, depth in self._inside(i, n, p, around, points, built)]
+        return bad
+
+    def _inside(self, i, n, p, around, points, built):
+        """(shell, depth) for each shell of `around` that sample n of limb i, at p, is too deep in; `built` keeps the shells already solid."""
+        for j in around:
+            if (i, j, n) in self.sunk or self._membrane(i, j):
+                continue
+            if j not in built:
+                built[j] = glbskin.Solid(points[j], self.model.parts[j].faces)
+            if built[j].inside(p) and built[j].deeper(p, SKIN_DEPTH * self.length):
+                yield j, round(built[j].distance(p), 4)
+
+    def crossed_eyes(self, posed):
+        """(eye, limb) wherever a limb goes through an eye."""
+        return [(e, i) for e in self.eyes for i in self.samples
+                if i != self.hosts[e] and (posed.crossing(e, i) or posed.crossing(i, e))]
+
+    def eye_faults(self, eye, points):
+        """What is wrong with an eye in these points: "buried" (its pupil inside the host) or "floating" (its rim off the skin)."""
+        part, host = self.model.parts[eye], self.hosts[eye]
+        solid = glbskin.Solid(points[host], self.model.parts[host].faces)
+        mine = points[eye]
+        centre = _mean(mine, range(len(mine)))
+        dark = [(f, _mean(mine, f)) for f, colour in zip(part.faces, part.swatches) if colour in (SWATCH[BLACK], SWATCH[WHITE])]
+        front = [(f, mid) for f, mid in dark if not solid.inside(mid)]
+        if not front:
+            return [BURIED]
+        out = _axis(part, mine, solid, front)
+        heights = [glbrig.dot(p, out) for p in mine]
+        half = (max(heights) + min(heights)) / 2
+        pupil = [mid for f, mid in dark if glbrig.dot(mid, out) > half and _facing(mine, f, out) > 0.7]
+        faults = [BURIED] if any(solid.inside(mid) for mid in pupil) else []
+        if _off_skin(solid, mine, centre, out):
+            faults.append("floating")
+        return faults
+
+
+def _off_skin(solid, points, centre, out):
+    """Whether part of an eye's rim (the points furthest from its axis) stands off its host."""
+    radial = [math.dist(p, _along(centre, out, glbrig.dot(glbrig.sub(p, centre), out))) for p in points]
+    width = 2 * max(radial)
+    rim = [p for p, r in zip(points, radial) if r > 0.9 * width / 2]
+    return any(not solid.inside(p) and solid.distance(p) > RIM_GAP * width for p in rim)
+
+
+def _holds(box, p):
+    lo, hi = box
+    return lo[0] < p[0] < hi[0] and lo[1] < p[1] < hi[1] and lo[2] < p[2] < hi[2]
+
+
+def _neighbours(boxes, i):
+    """The shells whose box overlaps shell i's."""
+    return [j for j, box in enumerate(boxes) if j != i and _overlap(box, boxes[i])]
+
+
+def _overlap(one, other):
+    """Whether two boxes (lowest corner, highest corner) overlap."""
+    return all(one[0][k] < other[1][k] and other[0][k] < one[1][k] for k in (0, 1, 2))
+
+
+def _axis(part, points, solid, front):
+    """The way an eye looks: out of its glint (the top of its dome), else out of the dark face furthest from the host."""
+    glint = [row for row in front if part.swatches[part.faces.index(row[0])] == SWATCH[WHITE]]
+    top, _ = glint[0] if glint else max(front, key=lambda row: solid.distance(row[1]))
+    return _normal([points[v] for v in top])
+
+
+def _sample(points, row):
+    """The point of a sample: the share k of the way along an edge."""
+    (a, b, k), = row
+    (ax, ay, az), (bx, by, bz) = points[a], points[b]
+    return ax + (bx - ax) * k, ay + (by - ay) * k, az + (bz - az) * k
+
+
+def _mean(points, row):
+    return tuple(sum(points[v][k] for v in row) / len(row) for k in range(3))
+
+
+def _along(point, direction, far):
+    return tuple(point[k] + direction[k] * far for k in range(3))
+
+
+def _normal(tri):
+    n = glbrig.cross(glbrig.sub(tri[1], tri[0]), glbrig.sub(tri[2], tri[0]))
+    size = glbrig.dot(n, n) ** 0.5 or 1.0
+    return tuple(c / size for c in n)
+
+
+def _facing(points, face, out):
+    return glbrig.dot(_normal([points[v] for v in face]), out)
+
+
+def _outward(solid, point):
+    """The outward normal of the solid's face nearest to the point."""
+    return _normal(min(solid.triangles, key=lambda tri: math.dist(point, _mean(tri, (0, 1, 2)))))
+
+
+_ANATOMY = {}
+
+
+def anatomy_of(a, model):
+    """The Anatomy of a manifest row, worked out once."""
+    if a["id"] not in _ANATOMY:
+        _ANATOMY[a["id"]] = Anatomy(a["id"], model, LENGTH[a["type"]])
+    return _ANATOMY[a["id"]]
+
+
+def poses(model):
+    """(clip, key) for POSES keys of every clip."""
+    return [(clip, key) for clip in model.clips for key in range(0, model.keys(clip), max(1, model.keys(clip) // POSES))]
 
 
 def inside_out(model):
@@ -143,6 +374,29 @@ class Group(unittest.TestCase):
                 with self.subTest(name):
                     self.assertEqual(unmirrored(model)[:5], [])
 
+    def test_no_limb_goes_through_a_body_and_no_eye_is_crossed(self):
+        for a in self.rows:
+            model = self.models[a["id"]]
+            anatomy = anatomy_of(a, model)
+            for clip, key in poses(model):
+                with self.subTest(a["id"], clip=clip, key=key):
+                    posed = glbskin.Posed(model, model.pose(clip, key))
+                    self.assertEqual(anatomy.through(posed.points)[:4], [])
+                    self.assertEqual(anatomy.crossed_eyes(posed)[:4], [])
+
+    def test_every_eye_sits_in_the_skin(self):
+        for a in self.rows:
+            anatomy = anatomy_of(a, self.models[a["id"]])
+            with self.subTest(a["id"]):
+                self.assertEqual(len(anatomy.eyes), 0 if a["id"] in WITHOUT_EYES else 2)
+                for eye in anatomy.eyes:
+                    self.assertEqual(anatomy.eye_faults(eye, anatomy.rest.points), [])
+
+    def test_the_origin_is_under_the_middle(self):
+        for a in self.rows:
+            with self.subTest(a["id"]):
+                self.assertLess(max(middle_off(self.models[a["id"]], span_of(a, self.models[a["id"]]))), CENTRE)
+
     def test_triangles_and_real_length(self):
         for a in self.rows:
             with self.subTest(a["id"]):
@@ -171,10 +425,17 @@ class StillLife(unittest.TestCase):
                 with self.subTest(name):
                     self.assertEqual(unmirrored(model)[:5], [])
 
+    def test_the_origin_is_under_the_middle(self):
+        for a in self.rows:
+            with self.subTest(a["id"]):
+                points = [p for part in self.models[a["id"]].parts for p in part.points]
+                span = max(max(p[k] for p in points) - min(p[k] for p in points) for k in (0, 2))
+                self.assertLess(max(middle_off(self.models[a["id"]], span)), CENTRE)
+
     def test_triangles_and_floor(self):
         for a in self.rows:
             with self.subTest(a["id"]):
-                self.assertLessEqual(a["triangles"], TRIANGLES)
+                self.assertLessEqual(a["triangles"], MORE_TRIANGLES.get(a["id"], TRIANGLES))
                 low = min(p[1] for part in self.models[a["id"]].parts for p in part.points)
                 self.assertAlmostEqual(low, 0.0, delta=FLOOR * 0.5)
 
@@ -209,6 +470,36 @@ class TheChecksCanFail(unittest.TestCase):
         part.swatches = list(part.swatches)
         part.swatches[left] = 255
         self.assertTrue(unmirrored(model))
+
+    def anatomy(self):
+        first = rows()[0]
+        return Anatomy(first["id"], self.model, LENGTH[first["type"]])
+
+    def test_a_fin_through_the_body_is_seen(self):
+        anatomy = self.anatomy()
+        limb = max(anatomy.samples, key=lambda i: len(anatomy.samples[i]))
+        points = list(anatomy.rest.points)
+        middle = _mean(points[anatomy.body], range(len(points[anatomy.body])))
+        here = _mean(points[limb], range(len(points[limb])))
+        points[limb] = [tuple(p[k] + middle[k] - here[k] for k in range(3)) for p in points[limb]]
+        self.assertTrue(anatomy.through(points))
+
+    def test_a_floating_or_buried_eye_is_seen(self):
+        anatomy = self.anatomy()
+        eye = anatomy.eyes[0]
+        mine = anatomy.rest.points[eye]
+        host = anatomy.hosts[eye]
+        out = _outward(glbskin.Solid(anatomy.rest.points[host], self.model.parts[host].faces), _mean(mine, range(len(mine))))
+        for share, fault in ((0.6, "floating"), (-0.6, BURIED)):
+            points = list(anatomy.rest.points)
+            points[eye] = [_along(p, out, share * extent(mine)) for p in mine]
+            self.assertIn(fault, anatomy.eye_faults(eye, points))
+
+    def test_an_origin_off_the_middle_is_seen(self):
+        model = self.broken()
+        for part in model.parts:
+            part.points = [(x + length_of(self.model), y, z) for x, y, z in part.points]
+        self.assertGreater(max(middle_off(model, length_of(self.model))), CENTRE)
 
     def test_a_dip_under_the_floor_is_seen(self):
         model = self.broken()

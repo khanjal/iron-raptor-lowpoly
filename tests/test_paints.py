@@ -141,10 +141,12 @@ class AutoColours(unittest.TestCase):
         self.assertNotEqual(self.parts("GP_Waitress_01")[0]["hex"], "#C58C65")          # her uniform, not her skin
 
     def test_no_glowing_or_see_through_swatch_is_offered(self):
+        """Only for parts worked out from a GLB: an entry in catalog.PAINTS may offer them on purpose (the aliens' lights and see-through bodies)."""
         names = {i: n for i, (n, _) in enumerate(ENTRIES)}
         for a in json.loads((ROOT / "site" / "manifest.json").read_text())["assets"]:
             for p in a.get("paintable", []):
-                self.assertFalse(names[p["swatch"]].startswith(("glow_", "clear_")), a["id"])
+                if a["id"] not in catalog.PAINTS:
+                    self.assertFalse(names[p["swatch"]].startswith(("glow_", "clear_")), a["id"])
                 self.assertLessEqual(len(a["paintable"]), paints.MAX_PARTS, a["id"])
 
     def test_a_model_without_presets_gets_parts_only(self):

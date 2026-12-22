@@ -1,6 +1,6 @@
 # Sea life, batch 1 (issue #127)
 
-Sixteen animals, then a few shells and a coral. Style: that of the redrawn pets: planes that follow the form, markings as flat colour in the surface (never raised), large readable eyes. Everything is real size (1 unit = 1 m), faces -Y, and has its origin under the middle of the body with the lowest point on the floor. A clip swims in place.
+Sixteen animals, then a few shells and a coral. Style: that of the redrawn pets: planes that follow the form, markings as flat colour in the surface (never raised), large readable eyes. Everything is real size (1 unit = 1 m), faces -Y, and has its origin under the middle of the body (the middle of its box, within 5 % of its length, front to back and side to side; static shells and coral too) with the lowest point on the floor. A clip swims in place.
 
 Lengths come from the pages named at the end; where a page gave no number the size is general knowledge and marked *. Nothing was downloaded, traced or copied.
 
@@ -29,7 +29,7 @@ Lengths come from the pages named at the end; where a page gave no number the si
 
 **Varieties.** Four fish shapes, and named colours on each (paint presets): perch yellow and river green; trout brown and rainbow; clownfish orange, black and maroon; tang blue and yellow; dolphin grey and pink (river); turtle green and loggerhead; seal silver, dark and pup white; octopus red, brown and blue; jellyfish clear, pink and blue; crab green, red and blue; starfish orange, violet and red; shells and coral in several.
 
-**Budget.** Small fish and shells 600 to 1,400 triangles, large animals 1,600 to 2,600, the sea fan about 2,200, the crab about 1,300 and the octopus up to 3,000 (eight separate arms, web and suckers).
+**Budget.** Small fish and shells 600 to 1,400 triangles, large animals 1,600 to 2,600, the sea fan about 2,200, the brain coral about 2,800, the crab about 1,300 and the octopus up to 3,000 (eight separate arms, web and suckers).
 
 ## Parts (share of total length L unless said; y from the nose)
 
@@ -41,12 +41,12 @@ Lengths come from the pages named at the end; where a page gave no number the si
 | Dolphin, orca, humpback | body with the upper jaw (0 to 0.93); lower jaw sunk in under it; dorsal; flippers at 0.23 to 0.29, rooted low on the side; flukes level, from 0.89, tips at 0.98, notch between them |
 | Turtle (shell lengths) | shell dome 1.0 x 0.80 x 0.27 with a rim; flat pale underside closed to the rim; neck and head out of the front; front flippers 0.62 long from the front corners; hind flippers 0.30; tail stub |
 | Seal | body with neck and head in one loft; muzzle pads and nose in the surface; fore flippers at 0.33, hind flippers side by side from 0.86 |
-| Octopus | mantle and head one loft; eye mounds; web cone; eight arms, five bones each, starting inside the web; suckers are colour on the underside |
+| Octopus | mantle and head one loft; eye mounds; web cone; eight arms, five bones each, starting inside the web, each keeping to its own sector round the body so that none cross; suckers are colour on the underside |
 | Jellyfish | bell outside and inside skin, one closed shell; horseshoes inside, clear of the skin; fringe rooted in the rim; four arms from the middle |
-| Crab | shell, underside, eyestalks in their notches, claws of three pieces (arm, hand, moving finger), 4 legs a side of three segments, the last pair flattened |
+| Crab | shell, underside, eyestalks in their notches, claws of three pieces (arm, hand, moving finger), 4 legs a side of three segments, the last pair slightly flattened |
 | Starfish | one closed star; knobs are colour in the surface |
-| Shells | scallop: one valve cup down with ears at the hinge; cockle: two valves meeting round the rim; whelk and conch: one swept spiral skin with a hollow mouth |
-| Corals | base, then branches starting inside the parent's end; brain dome closed underneath; fan net of rays from a stem with links between them |
+| Shells | scallop: one valve, the deep cup down (domed outside on the floor, inside up, the hinge a little raised so the inside shows) with ears at the hinge; cockle: two valves meeting round the rim; whelk and conch: one swept spiral skin with a hollow mouth |
+| Corals | base, then branches starting inside the parent's end; brain dome closed underneath, its grid bent so that narrow grooves (about 40 %) and wider raised ridges wind over it, with forks and turns; fan net of rays from a stem with links between them |
 
 No doors, lights or sounds. Moving pieces are bones.
 

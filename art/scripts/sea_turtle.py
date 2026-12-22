@@ -343,6 +343,7 @@ def _idle(p, t):
 
 def green_turtle(ident):
     sea = S.Sea(ident, SHELL_L)
+    sea.centred = True
     body = sea_rig.rigid(sea_rig.BODY_BONE)
     neck = _bones(sea)
     sea.add(_shell(sea), body)

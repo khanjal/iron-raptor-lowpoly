@@ -81,7 +81,7 @@ def _midline(sea, spine, name, spec, colours, thick=.007, rim=.62):
     sea.add(S.fan(name, base, edge, thick * sea.length, colours, S.X, rim), spine.skin)
 
 
-def _spiny(sea, table):
+def _spiny(table):
     spec = []
     for i in range(13):
         s = .275 + .235 * i / 12
@@ -94,7 +94,7 @@ def _spiny(sea, table):
 
 def _median_fins(sea, spine):
     table = S.stations(PERCH, 1.8)
-    _midline(sea, spine, "dorsal_spiny", _spiny(sea, table), (S.OLIVE, S.DARK))
+    _midline(sea, spine, "dorsal_spiny", _spiny(table), (S.OLIVE, S.DARK))
     soft = [(s, S.at(table, s).top - .014, e, S.at(table, min(e, .8)).top + h)
             for s, e, h in ((.555, .575, .030), (.59, .625, .066), (.63, .675, .062), (.68, .725, .046), (.715, .752, .024))]
     _midline(sea, spine, "dorsal_soft", soft, (S.OLIVE, S.LEAF_DARK))
@@ -157,7 +157,7 @@ def perch(ident):
     _median_fins(sea, spine)
     S.pair(sea, _pectoral(sea), lambda tag: fin_skin(sea, spine, f"Pectoral_{tag}", tag, (.038, .238, -.031), (.11, .33, -.05), 2))
     S.pair(sea, _pelvic(sea), lambda tag: fin_skin(sea, spine, f"Pelvic_{tag}", tag, (.018, .29, -.102), (.040, .39, -.160), 1))
-    sea.clips = [("Swim", _swim(spine, .09, 8, 1, .9), 24, sea_rig.FPS), ("Idle", _swim(spine, .025, 22, 2, .8), 48, sea_rig.FPS)]
+    sea.clips = [("Swim", _swim(spine, .09, 8, 1, .9), 24, sea_rig.FPS), ("Idle", _swim(spine, .025, 17, 2, .8), 48, sea_rig.FPS)]
     return sea
 
 
@@ -192,7 +192,7 @@ def _spine_for(sea, table, ss):
     return sea_rig.Spine(sea, ss, lambda s: (S.at(table, min(s, end)).top + S.at(table, min(s, end)).bot) / 2)
 
 
-def _low_fin(sea, spine, table, name, s, reach, colours, rim=.62):
+def _low_fin(sea, table, name, s, reach, colours, rim=.62):
     """The pelvic pair: three roots under the belly from s on, reach [(out, back, down)]."""
     base = [sea.pt(x, a, S.at(table, a).bot + .016) for x, a in ((.008, s), (.016, s + .035), (.014, s + .065))]
     edge = [base[1] + S.V((x, y, -z)) * sea.length for x, y, z in reach]
@@ -204,15 +204,13 @@ def _pairs(sea, spine, table, pectoral, pelvic, root, tip):
     S.pair(sea, pectoral, lambda tag: fin_skin(sea, spine, f"Pectoral_{tag}", tag, root, tip, 2))
     s = pelvic[0]
     low = S.at(table, s + .04).bot
-    fin = _low_fin(sea, spine, table, "pelvic", s, *pelvic[1:])
+    fin = _low_fin(sea, table, "pelvic", s, *pelvic[1:])
     S.pair(sea, fin, lambda tag: fin_skin(sea, spine, f"Pelvic_{tag}", tag, (.016, s + .035, low + .006), (.035, s + .12, low - .045), 1))
 
 
-def _mouth(sea, path, width, skin, colour):
+def _mouth(sea, path, width, colour):
     """A mouth line in the surface along [(s, z)], both sides."""
-    line = S.strip("mouth_L", (sea.shell(S.BODY),), [(sea.pt(0, s, z).y, sea.pt(0, s, z).z) for s, z in path], width * sea.length, colour)
-    sea.add(line, skin)
-    sea.add(S.mirrored(line, "mouth_R"), skin)
+    S.line(sea.shell(S.BODY), [(sea.pt(0, s, z).y, sea.pt(0, s, z).z) for s, z in path], width * sea.length, colour)
 
 
 def _face_at(sea, s, degrees, side):
@@ -261,7 +259,7 @@ def trout(ident):
     sea.add(S.body(sea, full, lambda s, band: TROUT_BANDS[band], 12), spine.skin)
     _trout_spots(sea)
     head = sea_rig.rigid(spine.names[0])
-    _mouth(sea, ((.004, -.008), (.035, -.015), (.07, -.019), (.108, -.024)), .007, head, S.DARK)
+    _mouth(sea, ((.004, -.008), (.035, -.015), (.07, -.019), (.108, -.024)), .007, S.DARK)
     S.eyes(sea, S.BODY, .075, .016, .017, S.GOLD, S.BLACK, head)
     fins = (S.BROWN, S.DARK)
     _median(sea, spine, table, "dorsal", ((.40, .415, .030), (.43, .47, .066), (.47, .51, .058), (.50, .535, .040), (.53, .555, .008)), fins)
@@ -310,7 +308,7 @@ def clownfish(ident):
     cuts = [c for a, b in WHITE_BANDS for c in (a - EDGE_LINE, a, b, b + EDGE_LINE)]
     sea.add(S.body(sea, S.refine(table, cuts + [.015]), _clown_coat, 12, _clown_lean), spine.skin)
     head = sea_rig.rigid(spine.names[0])
-    _mouth(sea, ((.006, -.006), (.030, -.017), (.060, -.024)), .012, head, S.BLACK)
+    _mouth(sea, ((.006, -.006), (.030, -.017), (.060, -.024)), .012, S.BLACK)
     S.eyes(sea, S.BODY, .11, .040, .038, "orange_cat", S.BLACK, head)
     fins = (S.ORANGE, S.BLACK)
     _median(sea, spine, table, "dorsal", ((.24, .25, .025), (.30, .315, .082), (.37, .395, .082), (.45, .465, .052), (.52, .545, .078),
@@ -375,7 +373,7 @@ def blue_tang(ident):
     cuts = [MARK[0], ARM[0], .28, HOLE[0], .36, .40, .50, .56, HOLE[1], .64, ARM[1], .72, MARK[1], .015]
     sea.add(S.body(sea, S.refine(table, cuts), _tang_coat, 12, warp=S.level_warp(12, _tang_levels)), spine.skin)
     head = sea_rig.rigid(spine.names[0])
-    _mouth(sea, ((.014, -.012), (.028, -.016), (.042, -.018)), .007, head, S.BLACK)
+    _mouth(sea, ((.014, -.012), (.028, -.016), (.042, -.018)), .007, S.BLACK)
     S.eyes(sea, S.BODY, .115, .046, .024, S.GOLD, S.BLACK, head)
     fins = ("wing_blue", S.BLACK)
     _median(sea, spine, table, "dorsal", ((.16, .175, .020), (.24, .27, .045), (.36, .395, .050), (.48, .52, .050), (.60, .645, .048),
@@ -390,4 +388,4 @@ def blue_tang(ident):
     pelvic = (.28, ((.028, .045, .060), (.028, .100, .058), (.014, .105, .030)), fins, .6)
     _pairs(sea, spine, table, side_fin(sea, "pectoral", roots, reach, 34, ("wing_blue", YELLOW_TAIL), rim=.55), pelvic,
            (.055, .27, -.045), (.10, .37, -.06))
-    return _fish_clips(sea, spine, .07, 25, 25)
+    return _fish_clips(sea, spine, .07, 18, 18)

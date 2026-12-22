@@ -2,7 +2,7 @@
 
 import random
 from dataclasses import dataclass
-from math import cos, pi, radians, sin
+from math import atan2, cos, pi, radians, sin
 
 from mathutils import Matrix
 
@@ -41,7 +41,7 @@ def _tube(name, path, radii, colours, n, on, kind=S.BODY):
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# Scallop: one valve cup down, domed side up, hinge to +Y
+# Scallop: one valve, lying on its domed outside with the hollow inside up, hinge to +Y
 # ----------------------------------------------------------------------------------------------------------------------
 RIBS = 11
 SPAN = radians(62)
@@ -54,7 +54,7 @@ SAMPLES_ACROSS = 3 * RIBS + 1
 EAR_ROWS = 2                                        # rows of the fan's side edge that the ears take up
 HINGE_BACK = .001
 EAR_HINGE = ((.0110, .0010), (.0210, -.0016))       # half width and height of the ridge and of the ear's tip
-TIP_UP = 15.0                                       # degrees the hinge stands above the front edge
+TIP_UP = 16.0                                       # degrees the hinge stands above the front edge, so that the inside faces the viewer
 
 
 def _scallop_point(i, row, inner):
@@ -118,7 +118,8 @@ def _tipped(faces, degrees):
 
 def scallop(ident):
     sea = S.Sea(ident, .08)
-    sea.add(S.make_shell(S.BODY, _tipped(_scallop_faces(), TIP_UP)))
+    cup = [(c, [V((p.x, p.y, -p.z)) for p in pts]) for c, pts in _scallop_faces()]          # the dome is underneath
+    sea.add(S.make_shell(S.BODY, _tipped(cup, TIP_UP)))
     return sea
 
 
@@ -147,14 +148,16 @@ def _cockle_angles():
 def _cockle_point(i, a, q, side):
     """The point on rib sample i at share q from the umbo to the rim, on the upper (side 1) or lower valve. The umbo swells back over the hinge, so
     that the two valves make a heart seen from the end."""
-    ridge = (1.0 if i % 2 else -1.0) if i <= 2 * COCKLE_RIBS else 0.0
+    ridge = 0.0
+    if i <= 2 * COCKLE_RIBS:
+        ridge = 1.0 if i % 2 else -1.0
     rim = _outline_point(a) * (1 + .030 * ridge)
     p = UMBO.lerp(rim, q)
     backwards = max(0.0, -cos(a)) ** .6
     swell = max(0.0, 1 - q ** 2.0) ** .65 * (1 - .28 * max(0.0, cos(a)) * q)
     p.y += .0095 * backwards * sin(pi * min(1.0, q * .9 + .05))
     z = side * COCKLE_H * swell * (1 + .045 * ridge)
-    if q == 1.0:
+    if q >= 1.0:
         z = .0009 * ridge                                                        # the two edges lock in a zigzag
     return V((p.x, p.y, z))
 
@@ -184,6 +187,7 @@ def _cockle_faces():
 
 def cockle(ident):
     sea = S.Sea(ident, .05)
+    sea.centred = True
     m = Matrix.Rotation(radians(-9), 3, "X")
     sea.add(S.make_shell(S.BODY, [(c, [m @ p for p in pts]) for c, pts in _cockle_faces()]))
     return sea
@@ -247,7 +251,9 @@ def _ring(spec, t, scale=1.0, knob=0.0):
 def _knobbed(spec, i, steps):
     """Blunt knobs on every other section of the last turn and a half."""
     late = i > steps - 1.5 * spec.steps and i < steps
-    return spec.knob * (1.0 if i % 2 == 0 else .12) if late else 0.0
+    if not late:
+        return 0.0
+    return spec.knob * (1.0 if i % 2 == 0 else .12)
 
 
 def _lip(spec, t, scale, wing):
@@ -324,6 +330,7 @@ def _spiral_shell(ident, length, spec, roll, yaw):
     faces = [(c, [Matrix.Rotation(radians(roll), 3, "Y") @ p * scale for p in pts]) for c, pts in faces]
     down = _rest([p for _, pts in faces for p in pts])
     turn = Matrix.Rotation(radians(yaw), 3, "Z") @ down
+    sea.centred = True
     sea.add(S.make_shell(S.BODY, [(c, [turn @ p for p in pts]) for c, pts in faces]))
     return sea
 
@@ -388,49 +395,78 @@ def branch_coral(ident):
     return sea
 
 
-BRAIN_SEG, BRAIN_RINGS = 34, 11
+# the brain coral is a grid laid over the dome whose rows are the pattern: a narrow groove, then a wide ridge in two halves, and so on; bending the
+# grid winds them, and short cuts and cross links make them fork and turn back
+BRAIN_COLUMNS, BRAIN_PERIODS = 40, 11
+BRAIN_ROWS = (.40, .30, .30)        # of a period: the groove, and the two halves of the ridge
+BRAIN_SEED = 7
+RIDGE_LIFT = .045                   # how far the crests stand out from the grooves, as a share of the radius
+GROOVE_COLOUR, RIDGE_COLOUR = SAND, "leaf_dark"
 
 
-def _maze(cols, rows, seed):
-    """Cells of a labyrinth on a grid that wraps round: carved passages are True."""
-    rng = random.Random(seed)
-    open_ = set()
-    start = (0, 0)
-    seen, stack = {start}, [start]
-    open_.add(start)
-    while stack:
-        x, y = stack[-1]
-        options = [((x + dx * 2) % cols, y + dy * 2, (x + dx) % cols, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-        options = [o for o in options if 0 <= o[1] < rows and (o[0], o[1]) not in seen]
-        if not options:
-            stack.pop()
-            continue
-        nx, ny, wx, wy = rng.choice(options)
-        seen.add((nx, ny))
-        open_.update(((nx, ny), (wx, wy)))
-        stack.append((nx, ny))
-    return open_
+def _dome_point(x, y):
+    """The point of the dome over (x, y) of the unit disc, whose edge lies on the floor; a gentle lump keeps it from being a perfect dome."""
+    r, a = min(1.0, (x * x + y * y) ** .5), atan2(y, x)
+    up = radians(90 * (1 - r))
+    lump = 1.0 + .06 * sin(3 * a + 1) * cos(up) * sin(up) * 2
+    reach = .200 * cos(up) ** .7 * lump
+    return V((reach * cos(a), reach * sin(a) * .9, .165 * sin(up) * lump))
+
+
+def _wind(u, v):
+    """(u, v) of the square grid bent into winding rows; its four edges stay where they are."""
+    bent_v = v + (1 - v * v) * (.10 * sin(8.5 * u + 3.1 * v) + .045 * sin(15 * u - 5 * v + 2))
+    bent_u = u + (1 - u * u) * .12 * sin(7 * v + 1)
+    return bent_u, bent_v
+
+
+def _brain_lines():
+    """The heights v of the rows' edges, from -1 to 1, and each row's part of its period."""
+    edges, parts = [-1.0], []
+    for _ in range(BRAIN_PERIODS):
+        for part, share in enumerate(BRAIN_ROWS):
+            edges.append(edges[-1] + share * 2 / BRAIN_PERIODS)
+            parts.append(part)
+    edges[-1] = 1.0
+    return edges, parts
+
+
+def _brain_grooves(parts):
+    """The cells (column, row) that are groove: the groove rows, cut here and there, with links across a ridge to the next groove."""
+    rng = random.Random(BRAIN_SEED)
+    rows = [j for j, part in enumerate(parts) if part == 0][1:]      # the first row is the ridge round the foot
+    grooves = {(i, j) for i in range(BRAIN_COLUMNS) for j in rows}
+    for low, high in zip(rows, rows[1:]):
+        i = rng.randrange(2, 8)
+        while i < BRAIN_COLUMNS - 2:
+            grooves.update((i, j) for j in range(low, high))          # a link
+            grooves.discard((i + 1, low if rng.random() < .5 else high))
+            i += rng.randrange(7, 12)
+    return grooves
 
 
 def brain_coral(ident):
     sea = S.Sea(ident, .40)
-    groove = _maze(BRAIN_SEG, BRAIN_RINGS, 3)
-    rings = []
-    for r in range(BRAIN_RINGS + 1):
-        up = radians(2 + 87 * r / BRAIN_RINGS)
-        pts = []
-        for j in range(BRAIN_SEG):
-            a = TAU * j / BRAIN_SEG
-            dip = .965 if (j, r) in groove and 0 < r < BRAIN_RINGS else 1.0
-            lump = 1.0 + .06 * sin(3 * a + 1) * cos(up * 2)
-            reach = .200 * cos(up) ** .7 * dip * lump
-            pts.append(V((reach * cos(a), reach * sin(a) * .9, .165 * sin(up) * dip * lump)))
-        rings.append(pts)
-    faces = [(SAND, rings[0]), (SAND, rings[-1])]
-    for r, (a, b) in enumerate(zip(rings, rings[1:])):
-        for j in range(BRAIN_SEG):
-            colour = "leaf_dark" if (j, r) in groove else SAND
-            faces.append((colour, _quad(a, b, (j + 1) % BRAIN_SEG, j)))
+    edges, parts = _brain_lines()
+    grid = []
+    for j, v in enumerate(edges):
+        line = []
+        for i in range(BRAIN_COLUMNS + 1):
+            u, w = _wind(2 * i / BRAIN_COLUMNS - 1, v)
+            p = _dome_point(u * (1 - w * w / 2) ** .5, w * (1 - u * u / 2) ** .5)
+            crest = j < len(parts) and parts[j] == 2                # the edge between a ridge's two halves
+            inner = 0 < i < BRAIN_COLUMNS and 0 < j < len(edges) - 1
+            line.append(p * (1 + RIDGE_LIFT) if crest and inner else p)
+        grid.append(line)
+    grooves, faces = _brain_grooves(parts), []
+    for j, (low, high) in enumerate(zip(grid, grid[1:])):
+        for i in range(BRAIN_COLUMNS):
+            colour = GROOVE_COLOUR if (i, j) in grooves else RIDGE_COLOUR
+            a, b, c, d = low[i], low[i + 1], high[i + 1], high[i]
+            halves = ((a, b, c), (a, c, d)) if (i + j) % 2 else ((a, b, d), (b, c, d))
+            faces += [(colour, list(half)) for half in halves]
+    rim = grid[0][:-1] + [line[-1] for line in grid[:-1]] + grid[-1][:0:-1] + [line[0] for line in grid[:0:-1]]
+    faces += [(SAND, [V((0, 0, 0)), rim[(k + 1) % len(rim)], rim[k]]) for k in range(len(rim))]
     sea.add(S.make_shell(S.BODY, faces))
     return sea
 
@@ -463,7 +499,7 @@ def _ribs(sea, points, violet):
         for k in [k for k in range(FAN_SLOTS) if _fan_born(k) == born]:
             path, parent = [points[k][r] for r in range(born, len(FAN_ROWS))], "stem"
             if born:
-                near = min(names, key=lambda other: (abs(other - k), other))
+                near = min(names, key=lambda other, k=k: (abs(other - k), other))
                 path, parent = [points[near][born - 1]] + path, names[near]
             else:
                 path = [V((0, 0, .070))] + path

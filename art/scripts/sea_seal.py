@@ -38,13 +38,14 @@ def _table():
         st.top += up
         st.bot = max(st.bot + up, FLOOR)
         st.axis = max(axis, st.bot + .01)
-        if st.bot == FLOOR:
+        if st.bot <= FLOOR:
             st.low = 3.2
     return table
 
 
 def _coat(s, band):
-    return PALE if band >= (6 if s > .12 else 5) else COAT
+    lowest = 6 if s > .12 else 5
+    return PALE if band >= lowest else COAT
 
 
 def _axis(s):
@@ -129,14 +130,12 @@ def _face(sea, head):
     _muzzle(sea, head)
     body = sea.shell(S.BODY)
     path = [(sea.pt(0, s, z + _lift(s)).y, sea.pt(0, s, z + _lift(s)).z) for s, z in ((.012, -.029), (.024, -.031), (.046, -.031), (.064, -.036))]
-    line = S.strip("mouth_L", (body,), path, .007 * sea.length, NOSE)
-    sea.add(line, head)
-    sea.add(S.mirrored(line, "mouth_R"), head)
+    S.line(body, path, .007 * sea.length, NOSE)
     for side, tag in ((1, "L"), (-1, "R")):
-        out = S.V((side * .72, -.68, .14)).normalized()
-        target = sea.pt(0, .075, _lift(.075) + .026)
+        out = S.V((side * .93, -.34, .16)).normalized()
+        target = sea.pt(0, .078, _lift(.078) + .027)
         point, _, _ = S.hit(body, target + out * sea.length, -out)
-        sea.add(S.eye(f"eye_{tag}", point, out, .0145 * sea.length, S.BLACK, S.BLACK, body), head)
+        sea.add(S.eye(f"eye_{tag}", point, out, .0160 * sea.length, S.BLACK, S.BLACK, body, bulge=.14), head)
 
 
 def _claws(sea, skin_left, skin_right):

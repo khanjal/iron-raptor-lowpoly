@@ -92,7 +92,7 @@ def _underside(sh):
             S.spot(sh, face(side * x, j), S.METAL, (size, size * 1.4), axes=(S.X, S.Y))
 
 
-def _lobe(sea):
+def _lobe():
     """A head lobe: a paddle curling in and down ahead of the mouth's corner."""
     rows = [((.25, .20, .07), (.25, .20, -.08), .07), ((.255, .03, .065), (.27, .03, -.095), .055), ((.235, -.12, .025), (.265, -.11, -.12), .045),
             ((.200, -.23, -.035), (.225, -.23, -.115), .028), ((.175, -.28, -.070), (.185, -.28, -.095), .010)]
@@ -101,7 +101,7 @@ def _lobe(sea):
 
 def _eyes(sea, sh, skin):
     out = S.V((.70, -.62, .34)).normalized()
-    point, _, _ = S.hit(sh, _at(.345, .19, .035) + out, -out)
+    point, _, _ = S.hit(sh, _at(.335, .215, .035) + out, -out)
     left = S.eye("eye_L", point, out, .045, S.BLACK, S.BLACK, sh, S.DARK_GREY)
     sea.add(left, skin)
     sea.add(S.mirrored(left, "eye_R"), skin)
@@ -149,6 +149,7 @@ def _motion(share):
 
 def manta(ident):
     sea = S.Sea(ident, 1.0)
+    sea.centred = True
     disc_skin, tail_skin = _bones(sea)
     body = sea_rig.rigid(sea_rig.BODY_BONE)
     disc = sea.add(_disc(), disc_skin)
@@ -159,7 +160,7 @@ def manta(ident):
         side = 1 if tag == "L" else -1
         return sea_rig.limb(sea, f"Lobe_{tag}", [_at(side * .25, .18, 0), _at(side * .18, -.28, -.08)], sea_rig.BODY_BONE, body)
 
-    S.pair(sea, _lobe(sea), lobe_skin)
+    S.pair(sea, _lobe(), lobe_skin)
     sea.add(_tail(sea), tail_skin)
     sea.add(_dorsal(), tail_skin)
     sea.clips = [("Swim", _motion(1.0), 60, sea_rig.FPS), ("Idle", _motion(1 / 3), 96, sea_rig.FPS)]

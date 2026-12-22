@@ -808,7 +808,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1208,
+   "triangles": 1252,
    "size": [
     0.057,
     0.134,
@@ -882,7 +882,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1276,
+   "triangles": 1360,
    "size": [
     0.038,
     0.053,
@@ -1149,7 +1149,6 @@
     "lake",
     "river",
     "river-green",
-    "sea",
     "water",
     "wild",
     "yellow"
@@ -1233,7 +1232,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1764,
+   "triangles": 1844,
    "size": [
     0.075,
     0.107,
@@ -2983,11 +2982,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 812,
+   "triangles": 2786,
    "size": [
-    0.401,
-    0.17,
-    0.363
+    0.416,
+    0.173,
+    0.375
    ],
    "glb": "models/GN_Coral_Brain_01.glb",
    "thumb": "thumbs/GN_Coral_Brain_01.png",
@@ -3197,10 +3196,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1308,
+   "triangles": 1424,
    "size": [
     0.182,
-    0.031,
+    0.032,
     0.108
    ],
    "glb": "models/GN_ShoreCrab_01.glb",
@@ -3284,7 +3283,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1400,
+   "triangles": 1670,
    "size": [
     0.848,
     0.797,
@@ -3387,6 +3386,11 @@
    "variants": [],
    "paintable": [
     {
+     "part": "Bell",
+     "swatch": 136,
+     "hex": "#5DAEDC"
+    },
+    {
      "part": "Rings",
      "swatch": 66,
      "hex": "#D9A0A8"
@@ -3410,13 +3414,14 @@
    "paints": [
     {
      "name": "Clear",
-     "hex": "#D9A0A8",
+     "hex": "#5DAEDC",
      "swap": {}
     },
     {
      "name": "Pink",
-     "hex": "#C0486A",
+     "hex": "#E8A6B8",
      "swap": {
+      "136": "#E8A6B8",
       "66": "#C0486A",
       "16": "#D9788C",
       "33": "#E8A6B8"
@@ -3424,8 +3429,9 @@
     },
     {
      "name": "Blue",
-     "hex": "#4A7FD0",
+     "hex": "#8FB0E0",
      "swap": {
+      "136": "#8FB0E0",
       "66": "#4A7FD0",
       "16": "#8FB0E0",
       "33": "#B7C9DA",
@@ -3540,7 +3546,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1740,
+   "triangles": 1916,
    "size": [
     2.772,
     3.025,
@@ -3594,7 +3600,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2054,
+   "triangles": 2170,
    "size": [
     0.618,
     0.398,
@@ -3837,8 +3843,8 @@
    "triangles": 968,
    "size": [
     0.08,
-    0.028,
-    0.05
+    0.023,
+    0.052
    ],
    "glb": "models/GN_Shell_Scallop_01.glb",
    "thumb": "thumbs/GN_Shell_Scallop_01.png",
@@ -4052,8 +4058,8 @@
    "type": "animals/sea/turtle",
    "tags": [
     "animal",
+    "dark",
     "green",
-    "leatherback-dark",
     "loggerhead",
     "ocean",
     "reptile",
@@ -4123,7 +4129,7 @@
      }
     },
     {
-     "name": "Leatherback-dark",
+     "name": "Dark",
      "hex": "#2C2F36",
      "swap": {
       "101": "#2C2F36",
@@ -4151,7 +4157,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2544,
+   "triangles": 2672,
    "size": [
     8.467,
     3.005,

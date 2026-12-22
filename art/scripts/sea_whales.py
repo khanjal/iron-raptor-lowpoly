@@ -130,10 +130,9 @@ def _clips(sea, spine, amp, frames, idle_frames):
     return sea
 
 
-def _mouth(sea, head, path, width, colour):
-    line = S.strip("mouth_L", (sea.shell(S.BODY),), [(sea.pt(0, s, z).y, sea.pt(0, s, z).z) for s, z in path], width * sea.length, colour)
-    sea.add(line, head)
-    sea.add(S.mirrored(line, "mouth_R"), head)
+def _mouth(sea, path, width, colour):
+    """A mouth line coloured in the skin along [(s, z)], both sides."""
+    S.line(sea.shell(S.BODY), [(sea.pt(0, s, z).y, sea.pt(0, s, z).z) for s, z in path], width * sea.length, colour)
 
 
 def orca(ident):
@@ -143,7 +142,7 @@ def orca(ident):
     head = sea_rig.rigid(spine.names[0])
     cuts = [.012, .042, .085, PATCH[0], .125, .14, .152, .165, .178, PATCH[1], .22, .24, *SADDLE_FRONT, *SADDLE_REAR, .65, .70, .72, .75]
     sea.add(S.body(sea, S.refine(table, cuts), _orca_coat, N, warp=S.level_warp(N, _orca_levels, 2.1)), spine.skin)
-    _mouth(sea, head, ((.010, -.008), (.025, -.013), (.040, -.018), (.055, -.021), (.070, -.024), (.084, -.026), (.098, -.028),
+    _mouth(sea, ((.010, -.008), (.025, -.013), (.040, -.018), (.055, -.021), (.070, -.024), (.084, -.026), (.098, -.028),
                         (.110, -.024)), .0058, S.METAL)
     S.eyes(sea, S.BODY, .108, -.001, .0075, S.BLACK, S.BLACK, head)
     dorsal = [(.400, .085, .528, .085, .020), (.424, .170, .532, .170, .013), (.452, .245, .537, .245, .008), (.476, .292, .539, .291, .005),
@@ -174,7 +173,7 @@ PLEATS_END = .52
 PLEAT_ENDS = (.34, .39, .42, .47, .49, .52)    # further apart across the wide pale strips than the lines
 PLEAT_FROM = 7                       # the first band of the throat, counted from the top
 LINE_IN = 3.6                        # degrees each side of a dark line is drawn in, so the lines are narrower than the pale strips
-MOUTH = ((.012, -.012), (.035, -.016), (.070, -.022), (.110, -.028), (.150, -.036), (.175, -.044), (.195, -.056), (.205, -.072))
+MOUTH = ((.012, -.012), (.070, -.022), (.110, -.028), (.150, -.036), (.180, -.047), (.205, -.072))
 # (s, degrees from the top) of the bumps down the middle of the head, along each side of it and along the jaw
 MID_KNOBS = (.030, .055, .085, .120)
 SIDE_KNOBS = ((.030, 55), (.060, 50), (.095, 48), (.135, 45))
@@ -259,7 +258,7 @@ def humpback(ident):
     cuts = [.012, .05, .115, .19, .21, .27, *PLEAT_ENDS, .57, .77]
     sea.add(S.body(sea, S.refine(table, cuts), _hump_coat, HUMP_N, warp=_pleat_warp, cap=HUMP_BACK), spine.skin)
     _knobs(sea, head)
-    _mouth(sea, head, MOUTH, .0048, S.BLACK)
+    _mouth(sea, MOUTH, .0048, S.BLACK)
     S.eyes(sea, S.BODY, .212, -.048, .0072, S.BLACK, S.BLACK, head)
     _hump_back_fin(sea, spine)
     sea.add(_hump_flukes(sea), spine.skin)

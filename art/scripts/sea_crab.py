@@ -4,7 +4,6 @@ from math import atan2, cos, pi, sin
 
 import sea_rig
 import sea_shapes as S
-import sea_whales
 
 V, TAU = S.V, 2 * pi
 SHELL, RELIEF, LEG, JOINT, UNDER, FLAP, SPOT = "fabric_green", "leaf_dark", "mould", "food_orange", "cream", "horn_cream", "horn_cream"
@@ -108,9 +107,10 @@ def _knee(hip, foot, a, b, lift):
 
 class Leg:
     def __init__(self, sea, tag, side, i):
-        hip_y, foot_y, reach = ((-.0075, -.0270, .083), (.0035, .0010, .091), (.0125, .0275, .089), (.0205, .0510, .073))[i]
+        hip_y, foot_y, reach, hip_x = ((-.0098, -.0270, .083, .0260), (.0019, .0010, .091, .0260), (.0130, .0275, .089, .0252),
+                                       (.0235, .0510, .073, .0215))[i]
         self.tag, self.side, self.i = tag, side, i
-        self.hip = V((side * .0260, hip_y, .0125))
+        self.hip = V((side * hip_x, hip_y, .0125))
         self.knee = V((side * (reach - .030), hip_y + (foot_y - hip_y) * .45, .0250 - .002 * (i == 3)))
         self.shin = V((side * (reach - .011), hip_y + (foot_y - hip_y) * .8, .0130))
         self.foot = V((side * reach, foot_y, 0.0))
@@ -119,12 +119,14 @@ class Leg:
         sea.bones.append((self.names[1], self.knee, self.names[0]))
 
     def build(self, sea):
-        flat = .0034 if self.i == 3 else .0028
+        last = self.i == 3                                  # the last pair is a little flattened, as a shore crab's is
+        flat = .0034 if last else .0028
+        squash = .8 if last else 1.0
         tag = f"leg{self.tag}{self.i}"
-        thigh = _prism(f"{tag}_thigh", self.hip, self.knee, .0072, .0050, LEG, S.BODY, flat=.45)
+        thigh = _prism(f"{tag}_thigh", self.hip, self.knee, .0072, .0050, LEG, S.BODY, flat=.45 * squash)
         sea.add(thigh, sea_rig.rigid(self.names[0]))
         lower = sea_rig.rigid(self.names[1])
-        sea.add(_prism(f"{tag}_shin", self.knee, self.shin, .0044, flat, LEG, thigh.name, flat=.65), lower)
+        sea.add(_prism(f"{tag}_shin", self.knee, self.shin, .0044, flat, LEG, thigh.name, flat=.65 * squash), lower)
         sea.add(_toe(f"{tag}_toe", self.shin, self.foot, flat, f"{tag}_shin"), lower)
 
     def pose(self, p, foot, body=None):
@@ -197,14 +199,31 @@ def _finger(name, path, size, on):
     return S.loft(name, rings, lambda i, j: S.DARK if i >= 1 else LEG, on=on)
 
 
+def _eyeball(name, a, b, rb, on):
+    """The glossy black cap over the whole end of the stalk from a to b: a little wider than the stalk, rounded, with one white glint facet on top."""
+    ahead = (b - a).normalized()
+    u = ahead.cross(S.Y if abs(ahead.y) < .8 else S.X).normalized()
+    w = ahead.cross(u)
+    end, r = b + ahead * (rb * .4), rb + .0002
+    rings = [[end + ahead * h + u * (q * cos(TAU * (j + .5) / 8)) + w * (q * sin(TAU * (j + .5) / 8)) for j in range(8)]
+             for h, q in ((-.0024, .0028), (0.0, r), (.0024, r * .86), (.0040, r * .52))]
+    top = sum(rings[-1], S.V()) / 8
+    faces = [(S.BLACK, rings[0])]
+    for low, high in zip(rings, rings[1:]):
+        faces += [(S.BLACK, [low[j], low[(j + 1) % 8], high[(j + 1) % 8], high[j]]) for j in range(8)]
+    glint = max(range(8), key=lambda j: (rings[-1][j] + rings[-1][(j + 1) % 8]).z)
+    faces += [(S.WHITE if j == glint else S.BLACK, [top, rings[-1][j], rings[-1][(j + 1) % 8]]) for j in range(8)]
+    return S.make_shell(name, faces, S.EYE, on)
+
+
 def _face(sea):
     for side, tag in ((1, "L"), (-1, "R")):
         root, top = V((side * .0140, -.0235, .0180)), V((side * .0172, -.0312, .0262))
         sea.bones.append((f"Eye{tag}", root, sea_rig.BODY_BONE))
         skin = sea_rig.rigid(f"Eye{tag}")
         if side > 0:
-            stalk = _prism("stalk_L", root, top, .0024, .0019, LEG, S.BODY)
-            ball = sea_whales.knob("eye_L", "stalk_L", top, (top - root).normalized(), .0032, .0034, S.BLACK, 6)
+            stalk = _prism("stalk_L", root, top, .0028, .0040, LEG, S.BODY, 8)
+            ball = _eyeball("eye_L", root, top, .0040, "stalk_L")
             feeler = _prism("feeler_L", V((.0055, -.0280, .0150)), V((.0105, -.0425, .0165)), .0012, .0004, LEG, S.BODY, 3)
         sea.add(stalk if side > 0 else S.mirrored(stalk, "stalk_R"), skin)
         other = ball if side > 0 else S.mirrored(ball, "eye_R")

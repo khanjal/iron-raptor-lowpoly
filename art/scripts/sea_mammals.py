@@ -27,7 +27,10 @@ def _belly(s):
         return N
     if s < .16:
         return 5
-    return 4 if s < .30 else 5 if s < .40 else 6 if s < .68 else 7
+    for end, band in ((.30, 4), (.40, 5), (.68, 6)):
+        if s < end:
+            return band
+    return 7
 
 
 def _coat(s, band):
@@ -107,13 +110,11 @@ def _face(sea, head):
 MOUTH = ((.040, -.0122), (.060, -.0122), (.072, -.0132), (.083, -.0134), (.091, -.0115), (.097, -.0082))
 
 
-def _mouth(sea, head):
-    """The mouth line, running back from the beak and turning up at its corner."""
-    hosts = (sea.shell(S.BODY), sea.shell(S.JAW))
+def _mouth(sea):
+    """The mouth line, running back from the beak and turning up at its corner, coloured in the skin of both jaws."""
     path = [(sea.pt(0, s, z).y, sea.pt(0, s, z).z) for s, z in MOUTH]
-    line = S.strip("mouth_L", hosts, path, .0056 * sea.length, S.METAL)
-    sea.add(line, head)
-    sea.add(S.mirrored(line, "mouth_R"), head)
+    for name in (S.BODY, S.JAW):
+        S.line(sea.shell(name), path, .0056 * sea.length, S.METAL)
 
 
 def _fin_skin(sea, spine, tag):
@@ -140,7 +141,7 @@ def dolphin(ident):
     sea.add(_body(sea, table), spine.skin)
     sea.add(_jaw(sea), head)
     _face(sea, head)
-    _mouth(sea, head)
+    _mouth(sea)
     sea.add(_dorsal(sea), spine.skin)
     sea.add(_flukes(sea), spine.skin)
     S.pair(sea, _flipper(sea), lambda tag: _fin_skin(sea, spine, tag))

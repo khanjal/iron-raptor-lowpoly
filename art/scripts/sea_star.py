@@ -10,7 +10,7 @@ SKIN, KNOB, UNDER, GROOVE, PORE = "food_orange", "straw", "cream", "tan", "horn_
 # degrees from the front (-Y) toward the left, and how far the arm bends sideways: mirrored, so no star is quite even
 ARMS = ((0, 0.0), (72, .012), (144, -.008), (-144, .008), (-72, -.012))
 STATIONS = (.040, .053, .067, .081, .093, .101)         # distance from the middle
-WIDTH = (.0225, .0185, .0143, .0103, .0070, .0040)      # half width
+WIDTH = (.0196, .0176, .0143, .0103, .0070, .0040)      # half width
 HIGH = (.0190, .0167, .0140, .0114, .0092, .0064)       # height of the ridge
 LIFT = (0, 0, 0, 0, .0008, .0028)                   # the tips turn up
 NOTCH = .0350                                           # the middle of the angle between two arms: the disc
@@ -146,6 +146,7 @@ def _idle(p, t):
 
 def starfish(ident):
     sea = S.Sea(ident, .20)
+    sea.centred = True
     names = _bones(sea)
     sea.add(_star(), _skin(names))
     sea.clips = [("Idle", _idle, 120, sea_rig.FPS)]

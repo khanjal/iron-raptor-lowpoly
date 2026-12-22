@@ -31,6 +31,12 @@ ARM_JOINTS = (0, .09, .19, .30, .43, ARM_LENGTH)
 SUCKERS = range(8, 12)                              # stretches with suckers, on the pairs whose tips turn up
 # per pair, front to back: (degrees from the front, how far the last quarter curls, how high the tip lifts, how far the underside turns out)
 ARMS = ((22.5, 340, .060, 165), (67.5, 310, 0.0, 0), (112.5, 345, .050, 165), (157.5, 310, 0.0, 0))
+# the Swim clip (degrees): the axis below level, the arms' angle off it shut and open, the body's and mantle's turn; the share of the loop spent opening
+# and each outer bone's delay, in loops
+AXIS_TILT, OPEN, BODY_PITCH, MANTLE_BEND = 10, 60, -75, 45
+CLOSED = (32, 22, 17, 14, 13)          # per bone: the arm roots stand wider, so that the eight thick ends do not run into one another
+SECTORS = (22.5, 63, 117, 157.5)     # per pair, degrees round the axis from below: the two side pairs, whose tips curl widest, stand apart
+OPENING, LAG = .65, .05
 WEB_S = ((.060, .94), (.130, .85), (.200, .76))      # (distance along the arms, how far out the web between two of them reaches)
 
 
@@ -231,32 +237,33 @@ def _body(sea):
 
 
 def _bar_eye(name, centre, normal, host):
-    """A golden dome with a level black bar, sunk in the eye mound."""
+    """A golden dome with a level black bar, laid on the eye mound with its rim sunk."""
     out = V(normal).normalized()
     u = out.cross(S.Z).normalized()
     v = u.cross(out).normalized()
     if v.z < 0:
         v = -v
-    r = .0176
+    r = .0165
 
     def ring(a, b, h):
-        return [centre + u * (a * cos(TAU * (j + .5) / 8)) + v * (b * sin(TAU * (j + .5) / 8)) + out * h for j in range(8)]
+        flat = [centre + u * (a * cos(TAU * (j + .5) / 8)) + v * (b * sin(TAU * (j + .5) / 8)) for j in range(8)]
+        return [S._onto((host,), p, out, 3 * r) + out * h for p in flat]
 
-    rings = [ring(r * .9, r * .9, -.006), ring(r, r, .0015), ring(r * .82, r * .74, .0052), ring(r * .74, r * .26, .0068)]
+    rings = [ring(r * .8, r * .8, -.006), ring(r, r, -.0012), ring(r * .82, r * .74, .0040), ring(r * .74, r * .26, .0056)]
     faces = [(BLOTCH, rings[0]), (S.BLACK, rings[-1])]
     for a, b, colour in zip(rings, rings[1:], (BLOTCH, S.GOLD, S.GOLD)):
         faces += [(colour, [a[j], a[(j + 1) % 8], b[(j + 1) % 8], b[j]]) for j in range(8)]
-    return S.make_shell(name, faces, S.EYE, host)
+    return S.make_shell(name, faces, S.EYE, host.name)
 
 
 def _eyes(sea):
     skin = sea_rig.rigid(sea_rig.BODY_BONE)
-    axis = V((.55, -.22, .80)).normalized()
-    foot = V((.036, -.030, .116))
+    axis = V((.62, -.16, .77)).normalized()
+    foot = V((.036, -.004, .118))
     mound = sea_whales.knob("mound_L", S.BODY, foot, axis, .037, .026, SKIN, 8)
     mound.kind = S.FIN
-    look = V((.82, -.45, .36)).normalized()
-    eye = _bar_eye("eye_L", foot + axis * .013 + look * .0190, look, "mound_L")
+    look = V((.84, -.36, .40)).normalized()
+    eye = _bar_eye("eye_L", foot + axis * .016 + look * .0190, look, mound)
     for shell, name in ((mound, "mound_R"), (eye, "eye_R")):
         sea.add(shell, skin)
         other = S.mirrored(shell, name)
@@ -267,7 +274,7 @@ def _eyes(sea):
 
 def _funnel(sea):
     """The siphon, on one side below the mantle as in life."""
-    path = (V((.030, .060, .096)), V((.062, .040, .078)), V((.082, .016, .064)))
+    path = (V((.030, .060, .096)), V((.060, .044, .082)), V((.074, .026, .072)))
     ahead = (path[-1] - path[0]).normalized()
     a = ahead.cross(S.Z).normalized()
     b = a.cross(ahead)
@@ -291,32 +298,38 @@ def _idle(arms):
     return pose
 
 
-def _trail(arm, opening, wave):
-    """The direction and the underside of an arm trailing behind, `opening` degrees off the line of travel."""
-    a = radians(22.5 + 45 * int(arm.tag[1]))
+def _trail(arm, opening):
+    """The direction and the underside of an arm trailing behind, `opening` degrees off the swim axis, which dips a little below level. Each arm keeps
+    its own sector round that axis."""
+    a = radians(SECTORS[int(arm.tag[1])])
     side = 1 if arm.tag[0] == "L" else -1
-    radial = V((side * sin(a), 0, -cos(a)))
+    dip = radians(AXIS_TILT)
+    line = V((0, -cos(dip), -sin(dip)))
+    across = V((0, -sin(dip), cos(dip)))
+    radial = V((side * sin(a), 0, 0)) - across * cos(a)
     o = radians(opening)
-    direction = V((0, -cos(o), 0)) + radial * sin(o)
-    return direction + radial * wave, -radial
+    return line * cos(o) + radial * sin(o), line * sin(o) - radial * cos(o)
 
 
-def _opening(t):
+def _opening(t, closed):
+    """Degrees off the axis: opening slowly like an umbrella for the first OPENING of the loop, then snapping shut."""
     t %= 1.0
-    return 13 + 36 * (_smooth(t / .66) if t < .66 else 1 - _smooth((t - .66) / .34))
+    k = _smooth(t / OPENING) if t < OPENING else 1 - _smooth((t - OPENING) / (1 - OPENING))
+    return closed + (OPEN - closed) * k
 
 
 def _swim(arms):
+    """Jet propulsion, mantle first: the outer bones follow the inner ones late, so the arms bow out as they open and stream straight when shut."""
     def pose(p, t):
-        body = Quaternion((1, 0, 0), radians(-25))
-        p.rot[sea_rig.BODY_BONE] = body
-        p.move(sea_rig.BODY_BONE, (0, 0, .13 + .012 * sin(TAU * t)))
-        p.turn(MANTLE, (1, 0, 0), 3 * sin(TAU * t))
+        p.rot[sea_rig.BODY_BONE] = Quaternion((1, 0, 0), radians(BODY_PITCH))
+        surge = .03 * cos(TAU * (t - .05))                   # thrown forward as the arms shut, drifting back while they open
+        p.move(sea_rig.BODY_BONE, (0, surge, .13))
+        p.turn(MANTLE, (1, 0, 0), MANTLE_BEND - 3 * cos(TAU * (t - .05)))
         for arm in arms:
             before = p.rot[sea_rig.BODY_BONE]
             for i, bone in enumerate(arm.bones()):
                 chord = arm.at(ARM_JOINTS[i + 1]) - arm.at(ARM_JOINTS[i])
-                now, down = _trail(arm, _opening(t - .045 * i) * (1.0 if i < 3 else .6), .09 * sin(TAU * t - 1.5 * i) * (i > 0))
+                now, down = _trail(arm, _opening(t - LAG * i, CLOSED[i]))
                 absolute = sea_rig.swing(chord, (0, 0, -1), now, down)
                 p.rot[bone] = before.inverted() @ absolute
                 before = absolute
@@ -482,7 +495,7 @@ def _frills(sea):
         across = V((out.y, -out.x, 0))
         sections = []
         for i, ((r, z), wide) in enumerate(zip(ARM_PATH, ARM_WIDE)):
-            mid = out * r + across * (.010 * sin(i * .62)) + V((0, 0, z))
+            mid = out * r + across * (.006 * sin(i * .62)) + V((0, 0, z))
             wavy = out * (.005 if i % 2 else -.005)
             sections.append([mid + across * wide + wavy, mid + out * .0045, mid - across * wide + wavy, mid - out * .0045])
         frill = S.loft(f"frill{n}_L", sections, lambda i, j: TENTACLE if j in (0, 1) else ARM_PALE, on=CUSHION)

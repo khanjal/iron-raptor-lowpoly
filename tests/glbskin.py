@@ -3,6 +3,8 @@
 A shell is one connected surface: corners in one place with the same weights are welded. Each face keeps its palette swatch, read from its UV.
 Positions are metres, glTF axes (Y up).
 """
+import math
+
 from tests import glbrig
 
 GRID = 16                        # the palette image is GRID x GRID swatches (art/scripts/common.py)
@@ -35,7 +37,7 @@ def _indexed(doc, binary, prim, corners, welded, points, weights, uv):
 def _blend(flat, pairs):
     """The weighted sum of the bones' matrices (each twelve numbers) by the (bone, weight) pairs."""
     bone, w = pairs[0]
-    if w == 1.0:
+    if abs(w - 1.0) < 1e-12:
         return flat[bone]
     sums = [v * w for v in flat[bone]]
     for bone, w in pairs[1:]:
@@ -182,3 +184,74 @@ class Static(Model):
 def volume(shell):
     """The signed volume of a closed shell: positive when its faces look out."""
     return sum(glbrig.dot(shell.points[a], glbrig.cross(shell.points[b], shell.points[c])) for a, b, c in shell.faces) / 6.0
+
+
+class Solid:
+    """A closed shell in one pose, for asking whether a point is inside it and how deep. The faces are binned by the two axes across the ray."""
+
+    CELLS = 16
+    NUDGE = (1.7e-7, 2.9e-7)         # so that the ray along X never runs exactly through an edge
+
+    def __init__(self, points, faces):
+        self.triangles = [(points[a], points[b], points[c]) for a, b, c in faces]
+        self.lo, self.hi = [min(c) for c in zip(*points)], [max(c) for c in zip(*points)]
+        _, y0, z0 = self.lo
+        dy, dz = (max(self.hi[k] - self.lo[k], 1e-9) / self.CELLS for k in (1, 2))
+        self.cell = (y0, dy, z0, dz)
+        self.bins = {}
+        for (ax, ay, az), (bx, by, bz), (cx, cy, cz) in self.triangles:
+            uy, uz, vy, vz = by - ay, bz - az, cy - ay, cz - az
+            det = uy * vz - uz * vy
+            if abs(det) < 1e-18:                      # seen edge on: the ray along X cannot cross it
+                continue
+            flat = (ay, az, vz / det, -vy / det, -uz / det, uy / det, ax, bx - ax, cx - ax)
+            for i in range(int((min(ay, by, cy) - y0) / dy - 1e-4), int((max(ay, by, cy) - y0) / dy + 1e-4) + 1):
+                for j in range(int((min(az, bz, cz) - z0) / dz - 1e-4), int((max(az, bz, cz) - z0) / dz + 1e-4) + 1):
+                    self.bins.setdefault((i, j), []).append(flat)
+
+    def inside(self, point):
+        """Whether the point is inside: an odd number of faces lie beyond it along X."""
+        x, y, z = point
+        if not (self.lo[0] <= x <= self.hi[0] and self.lo[1] <= y <= self.hi[1] and self.lo[2] <= z <= self.hi[2]):
+            return False
+        y, z = y + self.NUDGE[0], z + self.NUDGE[1]
+        y0, dy, z0, dz = self.cell
+        odd = False
+        for ay, az, a, b, c, d, ax, ux, vx in self.bins.get((int((y - y0) / dy), int((z - z0) / dz)), ()):
+            u = a * (y - ay) + b * (z - az)
+            if u >= 0.0:
+                v = c * (y - ay) + d * (z - az)
+                if v >= 0.0 and u + v <= 1.0 and ax + u * ux + v * vx > x:
+                    odd = not odd
+        return odd
+
+    def deeper(self, point, allowed):
+        """Whether the whole surface is more than `allowed` from the point."""
+        x, y, z = point
+        for tri in self.triangles:
+            (ax, ay, az), (bx, by, bz), (cx, cy, cz) = tri
+            if (min(ax, bx, cx) - allowed <= x <= max(ax, bx, cx) + allowed and min(ay, by, cy) - allowed <= y <= max(ay, by, cy) + allowed
+                    and min(az, bz, cz) - allowed <= z <= max(az, bz, cz) + allowed and _to_triangle(point, tri) <= allowed):
+                return False
+        return True
+
+    def distance(self, point):
+        """How far the point is from the surface."""
+        return min(_to_triangle(point, tri) for tri in self.triangles)
+
+
+def _to_segment(p, a, b):
+    ab = glbrig.sub(b, a)
+    length = glbrig.dot(ab, ab)
+    k = max(0.0, min(1.0, glbrig.dot(glbrig.sub(p, a), ab) / length)) if length else 0.0
+    return math.dist(p, (a[0] + ab[0] * k, a[1] + ab[1] * k, a[2] + ab[2] * k))
+
+
+def _to_triangle(p, tri):
+    a, b, c = tri
+    n = glbrig.cross(glbrig.sub(b, a), glbrig.sub(c, a))
+    size = glbrig.dot(n, n)
+    edges = ((a, b), (b, c), (c, a))
+    if size and all(glbrig.dot(glbrig.cross(glbrig.sub(v, u), glbrig.sub(p, u)), n) >= 0 for u, v in edges):
+        return abs(glbrig.dot(n, glbrig.sub(p, a))) / size ** 0.5
+    return min(_to_segment(p, u, v) for u, v in edges)

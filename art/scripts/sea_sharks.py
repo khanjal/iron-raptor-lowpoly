@@ -74,8 +74,8 @@ def _shape_mouth(st):
 
 def _table():
     table = S.stations(GREAT_WHITE, 2.0)
-    next(st for st in table if st.s == .86).p = 1.3
-    next(st for st in table if st.s == .86).low = 1.3
+    tail = next(st for st in table if abs(st.s - .86) < 1e-9)
+    tail.p = tail.low = 1.3
     cuts = [c for a in SLITS for c in (a, a + SLIT)] + [.036, .046, .052, ROOF[0][0], .08, .122, .125, .132, .148, .16]
     full = S.refine(table, cuts)
     for st in full:

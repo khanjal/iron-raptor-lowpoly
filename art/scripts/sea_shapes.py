@@ -50,6 +50,7 @@ class Sea:
     shells: list = field(default_factory=list)
     bones: list = field(default_factory=list)
     clips: list = field(default_factory=list)
+    centred: bool = False           # put the middle of the box in x and y on the origin (else the builder's own origin stays)
 
     def pt(self, x, s, z):
         """A point given in shares of the length."""
@@ -195,8 +196,8 @@ class Station:
     bot: float
     w: float
     p: float = 2.0
-    axis: float = None
-    low: float = None                # the power of the lower half, when it differs
+    axis: float | None = None
+    low: float | None = None         # the power of the lower half, when it differs
 
     def __post_init__(self):
         if self.axis is None:
@@ -405,8 +406,9 @@ def _onto(hosts, p, out, reach):
 EYE_LEVELS = ((1.0, -0.14), (0.88, 0.14), (0.72, 0.24), (0.56, 0.29))     # (radius, height), in eye radii
 
 
-def eye(name, where, normal, r, iris, pupil, host, rim=None):
-    """A low dome lying on the host: a sunk rim, iris ring and a pupil with one small white glint facet. Every point is laid on the skin."""
+def eye(name, where, normal, r, iris, pupil, host, rim=None, bulge=0.0):
+    """A low dome lying on the host: a sunk rim, iris ring and a pupil with one small white glint facet. Every point is laid on the skin. bulge (in eye
+    radii) stands the middle further out where the skin curves tightly."""
     out = V(normal).normalized()
     u = out.cross(Z).normalized()
     v = u.cross(out).normalized()
@@ -419,8 +421,8 @@ def eye(name, where, normal, r, iris, pupil, host, rim=None):
         return [_onto((host,), p, out, 3 * r) + out * (r * height) for p in points]
 
     colours = (rim or iris, rim or iris, iris, pupil)
-    rings = [laid(_circle(where, u, v, r * k, n), h) for k, h in EYE_LEVELS]
-    glint = laid(_circle(where + (front + v) * (r * 0.17), u, v, r * 0.19, n), 0.32)
+    rings = [laid(_circle(where, u, v, r * k, n), h + (bulge if i else 0.0)) for i, (k, h) in enumerate(EYE_LEVELS)]
+    glint = laid(_circle(where + (front + v) * (r * 0.17), u, v, r * 0.19, n), 0.32 + bulge)
     back = laid(_circle(where, u, v, r * 0.8, n), -0.5)
     faces = [(colours[0], back)]
     bands = [(back, rings[0], colours[0])] + [(rings[i], rings[i + 1], colours[i + 1]) for i in range(3)] + [(rings[3], glint, pupil)]
@@ -441,23 +443,84 @@ def eyes(sea, host, s, z, r, iris, pupil, skin, rim=None):
     sea.add(mirrored(left, "eye_R"), skin)
 
 
-def strip(name, hosts, path, width, colour, steps=3):
-    """A thin ridge lying on the side (+X) of the hosts along the path of points: a line in the skin (a mouth). path points are (y, z) in metres."""
-    sections = []
-    reach = width * 40
-    fine = [(a[0] + (b[0] - a[0]) * i / steps, a[1] + (b[1] - a[1]) * i / steps) for a, b in zip(path, path[1:]) for i in range(steps)]
-    for y, z in fine + [path[-1]]:
-        sec = []
-        for dz, lift in ((width / 2, -0.25), (0.0, 0.2), (-width / 2, -0.25)):
-            sec.append(_onto(hosts, V((reach / 2, y, z + dz)), X, reach) + X * (width * lift))
-        sections.append(sec)
-    faces = []
-    for a, b in zip(sections, sections[1:]):
-        for j in range(3):
-            k = (j + 1) % 3
-            faces.append((colour, [a[j], a[k], b[k], b[j]]))
-    faces.extend((colour, list(sec)) for sec in (sections[0], sections[-1]))
-    return make_shell(name, faces, EYE, hosts[0].name)
+def _band(path, width):
+    """The quads, in (y, z), of a band of `width` along the polyline, its corners mitred."""
+    sides = []
+    for i, p in enumerate(path):
+        ahead = V(path[min(len(path) - 1, i + 1)]) - V(path[max(0, i - 1)])
+        across = V((-ahead.y, ahead.x)).normalized() * (width / 2)
+        sides.append((V(p) + across, V(p) - across))
+    return [(a[0], b[0], b[1], a[1]) for a, b in zip(sides, sides[1:])]
+
+
+def _in_quad(p, quad):
+    turns = [(b - a).cross(p - a) for a, b in zip(quad, quad[1:] + quad[:1])]
+    return all(t >= 0 for t in turns) or all(t <= 0 for t in turns)
+
+
+def _sideways(face, side):
+    """Whether a bmesh face is on this side of the model and looks out to it."""
+    face.normal_update()
+    return face.calc_center_median().x * side > 0 and face.normal.x * side > 0.25
+
+
+def _near(face, a, b):
+    """Whether the face's box in (y, z) meets the box of the segment a, b."""
+    ys, zs = [v.co.y for v in face.verts], [v.co.z for v in face.verts]
+    return min(ys) <= max(a.x, b.x) and max(ys) >= min(a.x, b.x) and min(zs) <= max(a.y, b.y) and max(zs) >= min(a.y, b.y)
+
+
+def _cut(bm, side, a, b):
+    """Split the faces of one side along the line a, b (in (y, z)), as far as the segment reaches; neighbours get the new corners too."""
+    faces = [f for f in bm.faces if _sideways(f, side) and _near(f, a, b)]
+    if not faces:
+        return
+    edges = {e for f in faces for e in f.edges}
+    verts = {v for f in faces for v in f.verts}
+    along = b - a
+    bmesh.ops.bisect_plane(bm, geom=[*verts, *edges, *faces], plane_co=V((0, a.x, a.y)), plane_no=V((0, -along.y, along.x)).normalized(), dist=1e-6)
+
+
+def _triangulate(bm, faces, layer):
+    """Fan each face from its first corner (as it is exported), so that a cut leaves its shape alone."""
+    for face in faces:
+        corners = list(face.verts)
+        if len(corners) > 3:
+            colour = face[layer]
+            bm.faces.remove(face)
+            for b, c in zip(corners[1:], corners[2:]):
+                bm.faces.new((corners[0], b, c))[layer] = colour
+
+
+def _paint_band(bm, side, quads, layer, index):
+    """Cut one side's faces along the band's quads and give the pieces inside them the colour's index."""
+    _triangulate(bm, [f for f in bm.faces if _sideways(f, side) and any(_near(f, q[0], q[2]) for q in quads)], layer)
+    for quad in quads:
+        for a, b in zip(quad, quad[1:] + quad[:1]):
+            _cut(bm, side, a, b)
+    for face in bm.faces:
+        mid = face.calc_center_median()
+        if _sideways(face, side) and any(_in_quad(V((mid.y, mid.z)), q) for q in quads):
+            face[layer] = index
+
+
+def line(sh, path, width, colour):
+    """A line in the skin of the shell (a mouth): the side faces are cut along a band of `width` round the path and the pieces inside it coloured,
+    with no height. path points are (y, z) in metres; both sides get it."""
+    bm = bmesh.new()
+    layer = bm.faces.layers.int.new("colour")
+    names = sorted(set(sh.colours) | {colour})
+    verts = [bm.verts.new(v) for v in sh.verts]
+    for f, c in zip(sh.faces, sh.colours):
+        bm.faces.new([verts[i] for i in f])[layer] = names.index(c)
+    quads = _band(path, width)
+    for side in (1, -1):
+        _paint_band(bm, side, quads, layer, names.index(colour))
+    bm.verts.index_update()
+    sh.verts = [v.co.copy() for v in bm.verts]
+    sh.faces = [[v.index for v in f.verts] for f in bm.faces]
+    sh.colours = [names[f[layer]] for f in bm.faces]
+    bm.free()
 
 
 def pair(sea, shell, skin_for):

@@ -120,7 +120,11 @@ def static(sea):
 
 
 def _floor(sea):
-    return V((0, 0, -min(v.z for sh in sea.shells for v in sh.verts)))
+    """The shift that puts the lowest point on the floor and, for a centred model, the middle of its box over the origin."""
+    xs, ys, zs = zip(*(v for sh in sea.shells for v in sh.verts))
+    if not sea.centred:
+        return V((0, 0, -min(zs)))
+    return V((-(max(xs) + min(xs)) / 2, -(max(ys) + min(ys)) / 2, -min(zs)))
 
 
 def _mesh(coll, sea, lift):
