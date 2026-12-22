@@ -104,6 +104,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 5. **A planted foot is measured sideways, along and in height**, on the exported GLB. A check along the walk only missed 11 cm of sideways slide.
 6. **The file is the script's.** Rebuild after the last edit and compare: a fix in the script that never reached the GLB is not a fix. A full `build_all.py` must not put old shapes or old `interactions.json` entries back.
 7. **Several of them side by side do not look the same**: simple things get colour templates, others different shapes; damaged or rotten is a shape of its own, never only a colour.
+8. **Themed variants are models too.** Render them and run `audit.gaps` on the Damaged ones: a dropped part must not leave what hung from it (a broom's knob, an aerial's tip) or what is painted on it floating. `prop.supports_stay` keeps supports; `decor_shapes.paint` holds on to what it colours.
 
 8. **A rotten block is a few deliberate planes, not a crumpled one.** Cutting big flat faces up to wrinkle them leaves fans of needle triangles that read as torn paper: draw the slumped shape (`Food.condition(warp=...)`, `planes=True` or its own drawing). A label on a round jar follows the glass facet by facet; a flat one stands off at its corners.
 

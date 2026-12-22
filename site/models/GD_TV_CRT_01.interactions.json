@@ -8,9 +8,9 @@
   "Light_Screen": {
    "kind": "light",
    "position": [
-    -0.03,
-    -0.25,
-    0.462
+    -0.06,
+    -0.253,
+    0.5628
    ],
    "colour": "cool",
    "range": 4,
@@ -22,9 +22,9 @@
   "Sound_Audio": {
    "kind": "sound",
    "position": [
-    -0.03,
-    -0.061,
-    0.42
+    0.198,
+    -0.2213,
+    0.4788
    ],
    "event": "tv",
    "loop": true,
@@ -34,9 +34,9 @@
   "Switch_Power": {
    "kind": "switch",
    "position": [
-    0.21,
-    -0.25,
-    0.126
+    0.198,
+    -0.253,
+    0.6804
    ],
    "controls": [
     "Screen",

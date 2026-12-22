@@ -8,9 +8,9 @@
   "Light_Led": {
    "kind": "light",
    "position": [
-    0.0,
-    -0.21,
-    -0.0125
+    0.0184,
+    -0.1859,
+    -0.0077
    ],
    "colour": "red",
    "range": 0.5,
@@ -23,8 +23,8 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.065,
-    -0.0125
+    -0.0557,
+    -0.0025
    ],
    "event": "servo",
    "loop": false,

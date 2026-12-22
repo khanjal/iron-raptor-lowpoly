@@ -9,8 +9,8 @@
    "kind": "light",
    "position": [
     0.0,
-    -0.11,
-    0.326
+    -0.1,
+    0.273
    ],
    "colour": "cool",
    "range": 3,
@@ -23,8 +23,8 @@
    "kind": "sound",
    "position": [
     0.0,
-    0.022,
-    0.188
+    0.02,
+    0.1365
    ],
    "event": "fan",
    "loop": true,
