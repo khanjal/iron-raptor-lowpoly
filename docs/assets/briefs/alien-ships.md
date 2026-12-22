@@ -4,6 +4,68 @@ Status: **design, not built**. Rough blockouts (proportions and main colors only
 
 Two ships for each of the eleven races: a small craft (one or two pilots) and a larger ship with rooms, 22 in all. Original designs only: nothing recognizable from films, games or series. The shape language of each race is the one its alien devices use (`alien-devices.md`); the bodies and sizes are in `aliens.md`.
 
+## A ship starts from what it does (owner, 2026-12-22)
+
+The race shows in **how** a ship is made (joints, surfaces, materials, how it opens, how it is lit), never as a portrait: no faces, eyes, robes, claws, jaws, tails or walking legs taken from a body. Every ship has, each as something you can point at and name:
+
+1. lift or drive, and where its energy comes from;
+2. a bridge or cockpit with a view forward and down;
+3. a hatch and a ramp;
+4. landing gear that carries the weight and folds somewhere real;
+5. crew space (large ships: the shared envelope);
+6. cargo or specimen space;
+7. sensors;
+8. the beam's place, with a free view downward;
+9. heat or exhaust;
+10. hull breaks where plates or sections meet.
+
+The race sections below describe the **first blockouts**, drawn before this rule; several are portraits of a body and will be redrawn under it, the Grey first (three shuttle ideas: ring lifter, pod carrier, lens and spine).
+
+## Large ships are shuttles for four
+
+Each crew has a home ship that stays in space (its own plan later) and lands in the large ship with four on board. It needs: clear height 2.2 m, or the race's height + 0.3 m if more; a door at least 1.2 m wide (the race's width + 0.4 m if more); a ramp under 40 degrees; room for four, a bank for finds and a launch panel. Small craft stay one- or two-seaters.
+
+First blockouts, measured (clear = tallest free height inside the outer shell less 0.15 m walls; ramps and doors read from the blockout):
+
+| Hull | Needs (clear, door) | As drawn | What would change |
+|---|---|---|---|
+| Grey Strand | 2.2, 1.2 | no: ramp 42 degrees, stem corridor 1.7 m | longer ramp (37), stem 2.6 m across, larger rear egg |
+| Nordic Harp | 2.41, 1.26 | no: 2.33 clear | hull 0.3 m deeper |
+| Reptilian Bastion | 2.31, 1.2 | yes | |
+| Insectoid Brood | 2.76, 1.21 | height and ramp yes; room short for four and a bank | longer thorax |
+| Energy Comet | 2.3, 2.4 | no: chamber too short, no deck or ramp | larger chamber, a deck and a short ramp |
+| Crawler Den | 2.2, 2.45 | no: 2.16 clear | segments 0.4 m taller |
+| Synthetic Ox | 2.24, 2.3 | no: ramp 1.8 m wide | ramp 2.4 m, body a little longer |
+| Signal Array | 2.28, 1.9 | no: pod far too small, no ramp | pod about 5.4 x 8 x 4.8 m, a ramp |
+| Watcher Vigil | 3.29, 1.7 | no: door 1.2 m | door 1.7 m; the lift disc is the way up |
+| Phase Hook | 2.25, 2.0 | no: 1.6 clear | thicker slices, wider opening |
+| Shadow Crown | 2.37, 1.26 | no: 2.21 clear | hull 0.2 m taller |
+
+## Shared inner envelope (hulls and interiors can be swapped)
+
+Players may put one race's interior into another race's hull, so the shuttles share one inner box. One size class:
+
+| What | Size (m) | Place |
+|---|---|---|
+| Clear room | 6.0 long x 3.2 wide x 2.8 high | hidden inside the hull; flat floor |
+| Front window | 2.0 wide x 1.2 high | centered on the front wall, sill 1.0 |
+| Side windows | two a side, 1.0 x 0.7 | sill 1.2, centers 1.0 and 2.4 from the front |
+| Door | 2.4 wide x 2.6 high | centered in the rear wall |
+| Ramp | 2.4 wide, at most 35 degrees | hinged at the door sill |
+
+A window place may sit behind the race's own glass shape. **Races that fit:** all up to 2.46 m (Insectoid 2.76 with headroom). **Watchers do not** (they need 3.3): either their interiors stay in their own hulls, or a second, taller class. Four Crawlers (2.0 x 2.85 each) fit only as two tiers of resting ledges. Door and window places are not yet checked against the hulls, and the first blockouts' ramps are mostly elsewhere.
+
+Does the clear room, with 0.15 m walls, fit each first blockout? (Measured on the closed parts; "scaled" scales the whole hull, which also raises its floor and lengthens its ramp.)
+
+| Hull | Result |
+|---|---|
+| Reptilian Bastion, Watcher Vigil | fits as drawn |
+| Nordic Harp, Energy Comet, Synthetic Ox | fits scaled x1.3 |
+| Grey Strand, Insectoid Brood | fits scaled x1.4 |
+| Shadow Crown | fits scaled x1.5 |
+| Crawler Den | needs x1.85: new shape |
+| Signal Array, Phase Hook | no fit even at x2: new shape |
+
 ## Existing ships: who flies them
 
 They keep their ids and looks. The new ships are drawn so none of these is doubled.
