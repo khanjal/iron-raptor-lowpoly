@@ -1,0 +1,209 @@
+"""tools/vr_check.py: each point passes and fails for the reason meant, on a small made-up rig; a few facts of real GLBs."""
+
+import math
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import vr_check as vr  # noqa: E402
+
+SKELETON = [("neck_01", None, (0, 1.45, 0)), ("Head", "neck_01", (0, 1.55, 0)), ("Eye_L", "Head", (0.05, 1.70, 0.1)),
+            ("Eye_R", "Head", (-0.05, 1.70, 0.1))]
+for side, sign in (("l", 1), ("r", -1)):
+    SKELETON += [("clavicle_" + side, None, (sign * 0.05, 1.4, 0)), ("upperarm_" + side, "clavicle_" + side, (sign * 0.2, 1.4, 0)),
+                 ("lowerarm_" + side, "upperarm_" + side, (sign * 0.45, 1.4, 0)), ("hand_" + side, "lowerarm_" + side, (sign * 0.72, 1.4, 0))]
+    for k, digit in enumerate(("thumb", "index", "middle")):
+        above = "hand_" + side
+        for n in (1, 2, 3):
+            name = "%s_0%d_%s" % (digit, n, side)
+            SKELETON.append((name, above, (sign * (0.75 + 0.03 * n), 1.4, 0.03 - 0.03 * k)))
+            above = name
+
+
+class Build:
+    """A made-up body: a column that holds every joint, a head box, a hand and a sleeve on each side that overlap."""
+
+    def __init__(self, sleeve_end=0.73, hand_start=0.71, head_reach=0.15, floor=0.0):
+        self.points, self.shares, self.faces = [], [], []
+        for joint, _above, at in SKELETON:
+            if joint[0] not in "tim":
+                continue
+            self.triangle(joint, at, (at[0], at[1] + 0.01, at[2]), (at[0], at[1], at[2] + 0.01))
+        self.triangle("neck_01", (-0.1, floor, -0.1), (0.1, floor, -0.1), (0, floor, 0.1))
+        self.triangle("neck_01", (-0.1, 1.45, 0), (0.1, 1.45, 0), (0, 1.5, 0))
+        z = 0.1 + head_reach
+        self.triangle("Head", (-0.1, 1.55, z), (0.1, 1.55, z), (0, 1.85, z))
+        for side, sign in (("l", 1), ("r", -1)):
+            self.triangle("lowerarm_" + side, (sign * 0.5, 1.44, 0), (sign * sleeve_end, 1.44, 0), (sign * 0.5, 1.36, 0))
+            self.triangle("hand_" + side, (sign * hand_start, 1.42, 0), (sign * 0.78, 1.42, 0), (sign * 0.78, 1.38, 0))
+
+    def triangle(self, joint, *corners):
+        first = len(self.points)
+        self.points += corners
+        self.shares += [((joint, 1.0),)] * 3
+        self.faces.append((first, first + 1, first + 2))
+
+    def rig(self, drop=(), add=(), **changes):
+        parent = {j: p for j, p, _a in SKELETON if j not in drop}
+        at = {j: a for j, _p, a in SKELETON if j not in drop}
+        for joint, above, place in add:
+            parent[joint], at[joint] = above, place
+        rig = vr.Rig(parent, at, self.points, self.shares, self.faces)
+        for name, value in changes.items():
+            setattr(rig, name, value)
+        return rig
+
+
+def slots(parent="hand_"):
+    return [("HandSlot_%s" % s, parent + s.lower(), (sign * 0.76, 1.37, 0)) for s, sign in (("L", 1), ("R", -1))]
+
+
+def wrist_rig(weights, sides):
+    """A tube along +x from the elbow to past the wrist; `weights` gives the hand's share of each ring."""
+    points, shares, faces = [], [], []
+    for r, weight in enumerate(weights):
+        for k in range(sides):
+            a = math.tau * k / sides
+            points.append((0.5 + 0.03 * r, 1.4 + 0.04 * math.cos(a), 0.04 * math.sin(a)))
+            shares.append(tuple((j, w) for j, w in (("lowerarm_l", 1 - weight), ("hand_l", weight)) if w > 0))
+    for r in range(len(weights) - 1):
+        for k in range(sides):
+            a, b = sides * r + k, sides * r + (k + 1) % sides
+            faces += [(a, b, b + sides), (a, b + sides, a + sides)]
+    base = Build().rig()
+    return vr.Rig(base.parent, base.at, points + [(0, 0, 0)], shares + [(("neck_01", 1.0),)], faces)
+
+
+class Points(unittest.TestCase):
+    def setUp(self):
+        self.good = Build().rig(add=slots())
+
+    def test_a_good_body_is_ready(self):
+        out = vr.measure([self.good])
+        self.assertEqual(("body", []), (out["level"], out["missing"]), out["points"])
+        self.assertTrue(out["points"]["rest_pose"]["pass"])
+
+    def test_neck_must_be_above_the_head_and_hold_skin(self):
+        self.assertFalse(vr.neck(Build().rig(drop=("neck_01",)))["pass"])
+        self.good.parent["Head"] = None
+        self.assertIn("above", vr.neck(self.good)["note"])
+
+    def test_eye_point_is_the_middle_ahead_of_and_level_with_the_head(self):
+        found = vr.eyes(self.good)
+        self.assertEqual([0.0, 1.7, 0.1], found["point"])
+        self.assertEqual([0.0, 0.15, 0.1], found["offset"])
+        for place, word in (((0.0, 1.7, -0.1), "ahead"), ((0.0, 2.5, 0.1), "height")):
+            self.good.at["Eye_L"] = self.good.at["Eye_R"] = place
+            self.assertIn(word, vr.eyes(self.good)["note"])
+
+    def test_hidden_head_must_leave_nothing_in_front_of_the_eyes(self):
+        self.assertEqual("by joint", vr.head_hides(self.good)["how"])
+        near = Build(head_reach=0.2)                                     # a collar of the body 5 cm before the eyes
+        near.triangle("neck_01", (-0.1, 1.6, 0.15), (0.1, 1.6, 0.15), (0, 1.8, 0.15))
+        found = vr.head_hides(near.rig())
+        self.assertFalse(found["pass"])
+        self.assertAlmostEqual(0.05, found["clearance"], 3)
+
+    def test_head_that_is_a_part_of_its_own_and_arms_below_the_head(self):
+        head = vr.head_points(self.good)
+        self.assertEqual("own part", vr.head_hides(Build().rig(groups=[head]))["how"])
+        self.good.parent["upperarm_l"] = "Head"
+        self.assertFalse(vr.head_hides(self.good)["pass"])
+
+    def test_arms_need_the_chain_but_not_a_shoulder(self):
+        found = vr.arms(Build().rig(drop=("clavicle_l",)))
+        self.assertTrue(found["pass"])
+        self.assertIn("no shoulder L", found["note"])
+        self.assertEqual(["hand L"], vr.arms(Build().rig(drop=("hand_l",)))["missing"])
+        self.good.parent["lowerarm_l"] = None
+        self.assertFalse(vr.arms(self.good)["pass"])
+
+    def test_a_front_limb_that_walks_is_no_arm(self):
+        walking = Build()
+        walking.triangle("hand_l", (0.7, 0.05, 0), (0.72, 0.05, 0), (0.7, 0.07, 0))
+        found = vr.arms(walking.rig())
+        self.assertFalse(found["pass"])
+        self.assertIn("front limb L walks", found["note"])
+
+    def test_wrist_twist_of_one_blended_ring_collapses_and_a_gradual_one_does_not(self):
+        one_ring = vr.wrist_side(wrist_rig((0, 0, 0.5, 1, 1), 8), "L")
+        gradual = vr.wrist_side(wrist_rig((0, 0.25, 0.5, 0.75, 1), 32), "L")
+        self.assertFalse(one_ring[0], one_ring)
+        self.assertTrue(gradual[0], gradual)
+
+    def test_separate_shells_turn_inside_the_cuff_only_if_the_hand_reaches_in(self):
+        self.assertEqual("L cuff 20mm, R cuff 20mm; no forearm twist joint", vr.wrist_twist(self.good)["note"])
+        self.assertFalse(vr.wrist_twist(Build(sleeve_end=0.7).rig())["pass"])
+        self.assertFalse(vr.wrist_twist(Build().rig(drop=("hand_l", "hand_r")))["pass"])
+
+    def test_fingers_need_a_thumb_and_two_with_two_moving_joints(self):
+        found = vr.fingers(self.good)
+        self.assertEqual(([3, 3], True), (found["digits"], found["pinch"]))
+        self.assertFalse(vr.fingers(Build().rig(drop=("thumb_01_l", "thumb_02_l", "thumb_03_l")))["pass"])
+        self.assertFalse(vr.fingers(Build().rig(drop=("index_02_r", "index_03_r")))["pass"])
+
+    def test_grip_slots_hang_from_the_hands(self):
+        self.assertTrue(vr.grip(self.good)["pass"])
+        self.assertFalse(vr.grip(Build().rig())["pass"])
+        self.assertIn("not under", vr.grip(Build().rig(add=slots("lowerarm_")))["note"])
+
+    def test_floor_height_origin_and_scale(self):
+        self.assertTrue(vr.floor_scale(self.good)["pass"])
+        feet = [("foot_l", None, (0.1, 0.1, 0))]
+        self.assertIn("lowest", vr.floor_scale(Build(floor=0.1).rig(add=feet))["note"])
+        scaled = vr.floor_scale(Build().rig(scales=[[0.69] * 3]))
+        self.assertEqual((True, 0.69), (scaled["pass"], scaled["scale"]))
+        self.assertIn("give it the inverse", scaled["note"])
+        self.assertFalse(vr.floor_scale(Build().rig(scales=[[0.69, 0.8, 0.69]]))["pass"])
+        moved = [(x + 1, y, z) for x, y, z in self.good.points]
+        self.assertIn("origin", vr.floor_scale(Build().rig(points=moved, add=feet))["note"])
+        tall = [(x, y * 2, z) for x, y, z in self.good.points]
+        self.assertIn("height", vr.floor_scale(Build().rig(points=tall))["note"])
+
+    def test_a_body_without_feet_may_float_and_is_centered_on_its_head(self):
+        def floating(height):
+            body = Build(floor=height)                      # lift everything that was at the floor
+            return body.rig()
+
+        found = vr.floor_scale(floating(0.25))
+        self.assertTrue(found["pass"], found["note"])
+        self.assertIn("floats 0.25 m", found["note"])
+        self.assertFalse(vr.floor_scale(floating(0.35))["pass"])
+        off = floating(0.25)
+        off.at["Head"] = (0.0, 1.55, 0.2)
+        self.assertIn("origin not under the Head", vr.floor_scale(off)["note"])
+
+    def test_rest_pose_is_advice(self):
+        self.good.at["hand_l"] = (0.3, 0.9, 0)
+        found = vr.rest_pose(self.good)
+        self.assertEqual((False, True), (found["pass"], found["advice"]))
+
+
+class Levels(unittest.TestCase):
+    def test_levels(self):
+        def points(*failed):
+            return {name: {"pass": name not in failed} for name in vr.POINTS}
+
+        self.assertEqual(("body", []), vr.level(points("rest_pose")))
+        self.assertEqual(("no-fingers", ["fingers"]), vr.level(points("fingers")))
+        self.assertEqual((None, ["fingers", "grip"]), vr.level(points("fingers", "grip")))
+
+
+class RealModels(unittest.TestCase):
+    @staticmethod
+    def bodies(name):
+        return vr.load(ROOT / "site" / "models" / (name + ".glb"))
+
+    def test_the_farmer_has_five_digits_and_the_grey_four(self):
+        for name, count in (("GP_Farmer_01", 5), ("GP_Grey_01", 4)):
+            for rig in self.bodies(name):
+                self.assertEqual([count, count], vr.fingers(rig)["digits"], name)
+
+    def test_the_phase_entity_has_no_arms(self):
+        self.assertFalse(vr.arms(self.bodies("GA_PhaseEntity_01")[0])["pass"])
+
+
+if __name__ == "__main__":
+    unittest.main()
