@@ -14034,6 +14034,308 @@
    ]
   },
   {
+   "id": "GB_Bathhouse_01",
+   "name": "Campground bathhouse",
+   "type": "building/camp/bathhouse",
+   "tags": [
+    "bathhouse",
+    "campground",
+    "camping",
+    "dark-siding-green-roof",
+    "dark-siding-rust-roof",
+    "enterable",
+    "gray-siding-brown-roof",
+    "gray-siding-green-roof",
+    "grey-siding-brown-roof",
+    "grey-siding-green-roof",
+    "honey-siding-brown-roof",
+    "honey-siding-green-roof",
+    "honey-siding-rust-roof",
+    "new",
+    "park",
+    "restroom",
+    "showers",
+    "stalls",
+    "toilets",
+    "walk-through",
+    "washhouse"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 14810,
+   "size": [
+    14.04,
+    4.26,
+    10.02
+   ],
+   "glb": "models/GB_Bathhouse_01.glb",
+   "thumb": "thumbs/GB_Bathhouse_01.png",
+   "parts": {
+    "DoorWomen1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.79,
+      0.05,
+      0.915
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Door women 1",
+     "short": "Women 1",
+     "group": "Doors"
+    },
+    "DoorMen1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.79,
+      0.05,
+      0.915
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Door men 1",
+     "short": "Men 1",
+     "group": "Doors"
+    },
+    "DoorWomen2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.79,
+      0.05,
+      -0.645
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Door women 2",
+     "short": "Women 2",
+     "group": "Doors"
+    },
+    "DoorMen2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.79,
+      0.05,
+      -0.645
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Door men 2",
+     "short": "Men 2",
+     "group": "Doors"
+    },
+    "DoorWomen3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.79,
+      0.05,
+      -2.205
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Door women 3",
+     "short": "Women 3",
+     "group": "Doors"
+    },
+    "DoorMen3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.79,
+      0.05,
+      -2.205
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Door men 3",
+     "short": "Men 3",
+     "group": "Doors"
+    },
+    "DoorUtility": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.645,
+      0.05,
+      -3.817
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Door utility",
+     "short": "Utility",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_Bathhouse_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Siding",
+     "swatch": 0,
+     "hex": "#C9A06A",
+     "with": [
+      35
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Concrete blocks",
+     "swatch": 46,
+     "hex": "#9A9A94",
+     "with": [
+      19
+     ]
+    },
+    {
+     "part": "Trim",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Stalls",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Doors",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Ceiling",
+     "swatch": 17,
+     "hex": "#E8DDBE",
+     "with": [
+      146
+     ]
+    },
+    {
+     "part": "Curtains",
+     "swatch": 12,
+     "hex": "#3F5F8C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey siding, green roof",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Honey siding, brown roof",
+     "hex": "#C9A06A",
+     "swap": {
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Honey siding, rust roof",
+     "hex": "#C9A06A",
+     "swap": {
+      "91": "#8A4A30"
+     }
+    },
+    {
+     "name": "Dark siding, green roof",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "35": "#5E4128"
+     },
+     "also": [
+      35
+     ]
+    },
+    {
+     "name": "Dark siding, rust roof",
+     "hex": "#6B4A2E",
+     "swap": {
+      "91": "#8A4A30",
+      "0": "#6B4A2E",
+      "35": "#5E4128"
+     },
+     "also": [
+      35
+     ]
+    },
+    {
+     "name": "Gray siding, green roof",
+     "hex": "#9EA3A6",
+     "swap": {
+      "0": "#9EA3A6",
+      "35": "#94999C"
+     },
+     "also": [
+      35
+     ]
+    },
+    {
+     "name": "Gray siding, brown roof",
+     "hex": "#9EA3A6",
+     "swap": {
+      "91": "#5A4630",
+      "0": "#9EA3A6",
+      "35": "#94999C"
+     },
+     "also": [
+      35
+     ]
+    }
+   ]
+  },
+  {
    "id": "GB_LookoutTower_01",
    "name": "Fire lookout tower",
    "type": "building/camp/lookout",
@@ -14220,6 +14522,161 @@
       "139": "#77716A",
       "51": "#77716A",
       "91": "#8A4A30"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_Pavilion_01",
+   "name": "Picnic pavilion",
+   "type": "building/camp/pavilion",
+   "tags": [
+    "campground",
+    "camping",
+    "dark-timber-green-roof",
+    "dark-timber-rust-roof",
+    "enterable",
+    "fireplace",
+    "gray-timber-brown-roof",
+    "gray-timber-green-roof",
+    "grey-timber-brown-roof",
+    "grey-timber-green-roof",
+    "grill",
+    "honey-timber-brown-roof",
+    "honey-timber-green-roof",
+    "honey-timber-rust-roof",
+    "new",
+    "park",
+    "pavilion",
+    "picnic",
+    "shelter",
+    "shelterhouse",
+    "tables",
+    "timber",
+    "trusses",
+    "walk-through"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3998,
+   "size": [
+    13.12,
+    5.75,
+    8.5
+   ],
+   "glb": "models/GB_Pavilion_01.glb",
+   "thumb": "thumbs/GB_Pavilion_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "options": [
+    {
+     "name": "Fire",
+     "default": "Out",
+     "none": null,
+     "choices": [
+      {
+       "name": "Out",
+       "node": "Fire_Out"
+      },
+      {
+       "name": "Burning",
+       "node": "Fire_Burning"
+      }
+     ]
+    }
+   ],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_Pavilion_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Timber",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Braces and purlins",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Roof boards",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey timber, green roof",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Honey timber, brown roof",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Honey timber, rust roof",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#8A4A30"
+     }
+    },
+    {
+     "name": "Dark timber, green roof",
+     "hex": "#6B4A2E",
+     "swap": {
+      "80": "#6B4A2E",
+      "1": "#3F2C1C"
+     }
+    },
+    {
+     "name": "Dark timber, rust roof",
+     "hex": "#6B4A2E",
+     "swap": {
+      "91": "#8A4A30",
+      "80": "#6B4A2E",
+      "1": "#3F2C1C"
+     }
+    },
+    {
+     "name": "Gray timber, green roof",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "1": "#6E685E"
+     }
+    },
+    {
+     "name": "Gray timber, brown roof",
+     "hex": "#8B8578",
+     "swap": {
+      "91": "#5A4630",
+      "80": "#8B8578",
+      "1": "#6E685E"
      }
     }
    ]

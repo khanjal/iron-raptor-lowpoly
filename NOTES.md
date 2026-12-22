@@ -755,7 +755,7 @@ to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file h
 
 Twelve joke trophies (`art/scripts/trophies.py`, `docs/assets/briefs/trophies.md`), same four paints: eleven go in a niche (up to
 28 cm across, where the first three allow 20), and the stop sign goes on a stand of its own, `SF_TrophyStand<Style>_01` (one place up to 1.0 m high, four styles, `art/scripts/ship_case.py`).
-With these the site goes to 1,738 models. The other ideas in the brief are not built, and nothing was tried in a game engine.
+With these the site goes to 1,740 models. The other ideas in the brief are not built, and nothing was tried in a game engine.
 
 Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
 tried in a game engine; the game's reach and camera were not tried at the case.
@@ -767,3 +767,9 @@ offering them as moving parts. Not done: the reach of each control was chosen fo
 ## People's eyes (2026-12-22)
 
 **People's eyes** are built at 80 % (`EYE_SIZE` in `art/scripts/kit_body.py`: white, iris, lids, the eye's slide and the brows' height), the owner's pick from a comparison at 100, 80 and 65 %; the sheriff's and worker's own eye factors are 1.05 so that no human's eye falls under 0.16 of the face's width, and the Nordic's is 1.12 (from 1.15) so that it stays under 0.23 (`tests/test_people_eye_size.py`). The aliens' own eyes are unchanged; the Nordic is built with the human ones and has the change.
+
+GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by the stairs only; the iron ladder under the hatch is for looks and cannot be used. The hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture.
+
+## Bathhouse and pavilion (2026-12-22)
+
+GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py` and `camp_pavilion.py`; the site goes to 1,665 models. The bathhouse has two halves with three toilet stalls and two curtained showers each and 1.13 m free past an open stall door; toilets, sinks, mirrors and benches are slots. The pavilion has open timber trusses on stone piers, six slots for picnic tables with a 1.22 m aisle, and a two-sided fireplace whose flames are an option, off by default. Tests: `tests/test_camp_bathhouse.py`, `tests/test_camp_pavilion.py`. **Looked at:** both headless in Blender, outside and inside, the bathhouse also against a bright pink sky, where light between wall and roof would show: none. **Not done:** not tried in a game engine; the pavilion's firelight was not seen in the site's viewer.
