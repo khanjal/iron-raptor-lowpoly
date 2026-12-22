@@ -56,11 +56,11 @@ def ammo_can():
     return p
 
 
-def _on(corners, weights, lift=0.0015):
-    """A point of a triangle by weights, lifted off it along its upward normal."""
+def _on(corners, weights, out=(0, 0, 1), lift=0.0008):
+    """A point of a triangle by weights, lifted off it on the side that faces `out`."""
     a, b, c = (Vector(q) for q in corners)
     normal = (b - a).cross(c - a).normalized()
-    if normal.z < 0:
+    if normal.dot(Vector(out)) < 0:
         normal.negate()
     return a * weights[0] + b * weights[1] + c * weights[2] + normal * lift
 
@@ -126,7 +126,7 @@ def box_crushed():
         "Cl": (-0.226, 0.0, 0.19), "M0": (-0.23, 0.0, 0.318), "M1a": (0.212, -0.016, 0.238), "M1b": (0.222, 0.016, 0.244),
         "D": (0.19, 0.0, 0.2), "Qa": (0.0, -0.004, 0.268), "Qb": (0.0, 0.004, 0.268),
     }
-    faces = _crushed_walls() + [(DARK, ["B0", "B1", "B2", "B3"])]
+    faces = _crushed_walls() + [(DAMP, ["B0", "B1", "B2", "B3"])]
     top = (("T0", "T1", "Qa"), ("T0", "Qa", "M0"), ("T1", "M1a", "Qa"), ("M0", "Qb", "T3"), ("Qb", "T2", "T3"), ("Qb", "M1b", "T2"))
     faces += [(CARD, list(tri)) for tri in top]
     faces += [(DARK, list(tri)) for tri in (("M0", "Qa", "Qb"), ("Qa", "M1a", "D"), ("Qa", "D", "Qb"), ("Qb", "D", "M1b"))]
@@ -136,8 +136,10 @@ def box_crushed():
         if sign > 0:
             strip = [_on(tri, w) for w in ((1.0, 0.0, 0.0), (0.72, 0.28, 0.0), (0.24, 0.6, 0.16), (0.83, 0.0, 0.17))]
         inlay.face_towards(p, TAPE, strip, (0, 0, 1))
-    inlay.face_towards(p, TAPE, [(-0.2315, -0.025, 0.262), (-0.2315, 0.025, 0.262), (-0.2315, 0.025, 0.318), (-0.2315, -0.025, 0.318)],
-                       (-1, 0, 0))
+    left = (-1, 0, 0)
+    for corner in ("T0", "T3"):                                       # the tape's end, folded down over the crease of the left wall
+        tri = [pts[n] for n in ("M0", corner, "Cl")]
+        inlay.face_towards(p, TAPE, [_on(tri, w, left) for w in ((1.0, 0.0, 0.0), (0.89, 0.11, 0.0), (0.45, 0.11, 0.44), (0.56, 0.0, 0.44))], left)
     return p
 
 

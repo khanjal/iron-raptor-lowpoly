@@ -101,7 +101,7 @@ def hamper():
     with p.part("Lid", pivot=(0.0, pivot_y, pivot_z), kind=HINGE, axis="x", limit=-105):
         prism(p, WOOD, chamfered(0, 0, 0.232, 0.182, 0.01), 0.579, 0.6, bevel=0.004)
         prism(p, WOOD, chamfered(0, 0, 0.18, 0.13, 0.008), 0.598, 0.608, bevel=0.002)
-        block(p, IRON, (-0.04, -0.152, 0.606), (0.04, -0.132, 0.62), cut=0.004)
+        block(p, IRON, (-0.04, -0.152, 0.598), (0.04, -0.132, 0.62), cut=0.004)
         for x in (-0.12, 0.12):
             lathe(p, BRASS, [(x - 0.01, 0.006), (x + 0.01, 0.006)], centre=(pivot_y, pivot_z), axis="x", n=8)
             block(p, BRASS, (x - 0.01, 0.172, 0.583), (x + 0.01, 0.19, 0.59))

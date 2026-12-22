@@ -7333,7 +7333,7 @@
       0.99,
       -0.34
      ],
-     "limit": -235,
+     "limit": -214,
      "rest": 0.0
     }
    },
@@ -7540,9 +7540,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 56,
+   "triangles": 58,
    "size": [
-    0.494,
+    0.493,
     0.33,
     0.493
    ],

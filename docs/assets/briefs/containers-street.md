@@ -103,7 +103,7 @@ The owner asked for more of both issues (2026-12-21). The same rules hold. Built
 | `GR_Sign_Crossing_01` | 0.76 diamond | walking figure on yellow |
 | `GR_RailCrossing_01` | crossed boards 1.22 long, 3.4 high | white crossbuck, two red lamps with hoods on a crossarm, bell |
 | `GR_StreetSign_01` | 3.0 high | two blank green blades crossed on a post |
-| `GR_Sign_Yard_01`, `GR_Sign_Warning_01` | 0.36 x 0.25; 0.36 triangle | no-trespassing hand and radiation trefoil, each on a short stake |
+| `GR_Sign_Yard_01`, `GR_Sign_Warning_01` | 0.36 x 0.25; 0.36 triangle | no-trespassing hand and radiation trefoil, each on a short stake. The trefoil is drawn as in the figure of 10 CFR 20.1901 (read on ecfr.gov, 2026-12-21): one blade straight down, a disc of radius A, blades from 1.5 A to 5 A, 60 degrees wide |
 | `GR_StreetLamp_Arm_01` | 8.0 high, 2.4 arm | tapered pole, curved arm, flat lamp head with its lens underneath |
 | `GR_StreetLamp_Double_01` | 3.9 high | two globes on a crossbar over a fluted post |
 | `GR_TrafficLight_Arm_01` | 6.2 high, 5 m arm | mast arm carrying two heads with backplates, a third on the pole, pedestrian signal |

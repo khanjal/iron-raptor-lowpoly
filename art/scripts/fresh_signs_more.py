@@ -147,11 +147,16 @@ def yard_sign():
     return p
 
 
+# the radiation symbol as drawn in 10 CFR 20.1901: a disc of radius A, blades from 1.5 A to 5 A, one of them straight down
+TREFOIL = 0.0132
+
+
 def _blade_of_trefoil(cz, heading):
     """A blade 60 degrees wide about `heading` degrees."""
+    inside, outside = 1.5 * TREFOIL, 5 * TREFOIL
     angles = [radians(heading - 30 + 60 * k / 6) for k in range(7)]
-    outer = [(0.064 * cos(a), cz + 0.064 * sin(a)) for a in angles]
-    return outer + [(0.023 * cos(a), cz + 0.023 * sin(a)) for a in angles[::-1]]
+    outer = [(outside * cos(a), cz + outside * sin(a)) for a in angles]
+    return outer + [(inside * cos(a), cz + inside * sin(a)) for a in angles[::-1]]
 
 
 @piece("WarningSign")
@@ -163,7 +168,7 @@ def warning_sign():
     centre = z0 + half / 3 ** 0.5
     outline = [(-half, z0), (half, z0), (0.0, top)]
     _stake(p, 0.581)
-    marks = [(BLACK, inset(outline, 0.006)), (YELLOW, inset(outline, 0.02)), (BLACK, inlay.regular(20, 0.015, 0.0, centre))]
+    marks = [(BLACK, inset(outline, 0.006)), (YELLOW, inset(outline, 0.02)), (BLACK, inlay.regular(20, TREFOIL, 0.0, centre))]
     marks += [(BLACK, _blade_of_trefoil(centre, heading)) for heading in (270, 30, 150)]
     _small_sheet(p, YELLOW, outline, marks, (z0 + 0.03, top - 0.06))
     return p

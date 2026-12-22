@@ -230,7 +230,7 @@ def recycling_bin():
     for x in (-0.255, 0.255):
         block(p, CART, (x - 0.022, 0.29, 0.945), (x + 0.022, 0.35, 0.985), cut=0.008)
     lib.tube(p, IRON, "x", [(-0.275, 0.015, 0.015, 0.34, 0.99), (0.275, 0.015, 0.015, 0.34, 0.99)], n=8)
-    with p.part("Lid", pivot=(0, 0.34, 0.99), kind=HINGE, axis="x", limit=-235):
+    with p.part("Lid", pivot=(0, 0.34, 0.99), kind=HINGE, axis="x", limit=-214):
         prism(p, CART_LID, chamfered(0, -0.016, 0.315, 0.332, 0.05), 0.975, 1.012, bevel=0.008)
         prism(p, CART_LID, chamfered(0, -0.03, 0.26, 0.26, 0.05), 1.008, 1.04, bevel=0.012)
         for x in (-0.13, 0.13):
