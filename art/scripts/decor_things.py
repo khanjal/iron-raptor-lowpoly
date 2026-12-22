@@ -83,7 +83,8 @@ def vase_flowers():
     p = Prop("GD_VaseFlowers_01")
     glass = "clear_glass"
     body = [(0.008, 0.050), (0.045, 0.069), (0.095, 0.064), (0.170, 0.034), (0.215, 0.032), (0.245, 0.047)]
-    lathe(p, glass, [(0, 0.043)] + body, n=10, cap=False)                        # one outward layer: see-through
+    p.quads(glass, [common.ring_z(z, 0, 0, r, r, n=10) for z, r in [(0, 0.043)] + body], wrap=True,          # one outward layer: see-through
+            away_from=(0, 0, 0.110))
     p.poly(glass, common.ring_z(0.0, 0, 0, 0.043, 0.043, n=10), facing=(0, 0, -1))
     heads = {
         "daisy_high": (0.000, 0.000, 0.424),

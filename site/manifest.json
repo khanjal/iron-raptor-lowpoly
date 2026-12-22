@@ -216,11 +216,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 452,
+   "triangles": 430,
    "size": [
     0.011,
-    0.004,
-    0.009
+    0.005,
+    0.01
    ],
    "glb": "models/GN_JumpingSpider_01.glb",
    "thumb": "thumbs/GN_JumpingSpider_01.png",
@@ -232,7 +232,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -245,6 +245,11 @@
      "part": "Abdomen",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Palps and patch",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -264,11 +269,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 436,
+   "triangles": 610,
    "size": [
     0.04,
-    0.017,
-    0.027
+    0.018,
+    0.029
    ],
    "glb": "models/GN_OrbWeaver_01.glb",
    "thumb": "thumbs/GN_OrbWeaver_01.png",
@@ -280,7 +285,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs and head",
      "swatch": 47,
      "hex": "#6B3A28"
     },
@@ -306,10 +311,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 604,
+   "triangles": 698,
    "size": [
     0.034,
-    0.021,
+    0.023,
     0.055
    ],
    "glb": "models/GN_Scorpion_01.glb",
@@ -322,7 +327,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and legs",
      "swatch": 35,
      "hex": "#C49A5E"
     },
@@ -349,10 +354,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 364,
+   "triangles": 387,
    "size": [
     0.027,
-    0.008,
+    0.011,
     0.016
    ],
    "glb": "models/GN_Spider_01.glb",
@@ -365,12 +370,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Black",
+     "part": "Legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -391,11 +396,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 412,
+   "triangles": 634,
    "size": [
     0.044,
-    0.014,
-    0.034
+    0.013,
+    0.037
    ],
    "glb": "models/GN_WolfSpider_01.glb",
    "thumb": "thumbs/GN_WolfSpider_01.png",
@@ -407,7 +412,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs and sides",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -415,6 +420,11 @@
      "part": "Abdomen",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 35,
+     "hex": "#C49A5E"
     }
    ]
   },
@@ -793,10 +803,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 368,
+   "triangles": 514,
    "size": [
-    0.006,
-    0.004,
+    0.01,
+    0.005,
     0.014
    ],
    "glb": "models/GN_Ant_01.glb",
@@ -809,12 +819,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Head, gaster and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Rust dark",
+     "part": "Thorax and jaws",
      "swatch": 47,
      "hex": "#6B3A28"
     }
@@ -834,10 +844,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 268,
+   "triangles": 342,
    "size": [
-    0.002,
-    0.002,
+    0.004,
+    0.003,
     0.005
    ],
    "glb": "models/GN_Aphid_01.glb",
@@ -850,7 +860,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
@@ -883,10 +893,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 428,
+   "triangles": 612,
    "size": [
-    0.016,
-    0.012,
+    0.022,
+    0.009,
     0.016
    ],
    "glb": "models/GN_Honeybee_01.glb",
@@ -899,14 +909,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Yellow bands",
      "swatch": 34,
      "hex": "#D9A441"
     },
     {
-     "part": "Black",
+     "part": "Dark bands and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Thorax fur",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -924,10 +939,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 372,
+   "triangles": 535,
    "size": [
-    0.02,
-    0.011,
+    0.027,
+    0.012,
     0.03
    ],
    "glb": "models/GN_Beetle_01.glb",
@@ -940,17 +955,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 128,
      "hex": "#2F8F5A"
     },
     {
-     "part": "Black",
+     "part": "Head and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Leaf dark",
+     "part": "Shell edges",
      "swatch": 50,
      "hex": "#4F7A32"
     }
@@ -971,11 +986,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 468,
+   "triangles": 686,
    "size": [
     0.081,
-    0.025,
-    0.053
+    0.021,
+    0.047
    ],
    "glb": "models/GN_Butterfly_01.glb",
    "thumb": "thumbs/GN_Butterfly_01.png",
@@ -1025,10 +1040,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 684,
    "size": [
-    0.005,
-    0.006,
+    0.007,
+    0.009,
     0.036
    ],
    "glb": "models/GN_Caterpillar_01.glb",
@@ -1041,22 +1056,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Corn leaf",
+     "part": "Back stripe",
      "swatch": 49,
      "hex": "#8DB752"
     },
     {
-     "part": "Paint yellow",
+     "part": "Spots",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Cloth red",
+     "part": "Head",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -1075,9 +1090,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 360,
+   "triangles": 494,
    "size": [
-    0.032,
+    0.037,
     0.009,
     0.055
    ],
@@ -1091,7 +1106,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and legs",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -1116,10 +1131,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 312,
+   "triangles": 566,
    "size": [
-    0.015,
-    0.013,
+    0.028,
+    0.019,
     0.038
    ],
    "glb": "models/GN_Cricket_01.glb",
@@ -1132,7 +1147,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Head and body",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -1162,10 +1177,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 564,
+   "triangles": 666,
    "size": [
-    0.044,
-    0.012,
+    0.07,
+    0.014,
     0.061
    ],
    "glb": "models/GN_Dragonfly_01.glb",
@@ -1178,22 +1193,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Dark markings and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Tile green",
+     "part": "Thorax",
      "swatch": 72,
      "hex": "#7FA98A"
     },
     {
-     "part": "Trailer teal",
+     "part": "Tail bands",
      "swatch": 89,
      "hex": "#5FA5A0"
     },
     {
-     "part": "Tile blue",
+     "part": "Eyes",
      "swatch": 71,
      "hex": "#7FB3C8"
     }
@@ -1213,10 +1228,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 336,
+   "triangles": 480,
    "size": [
-    0.009,
-    0.003,
+    0.012,
+    0.004,
     0.022
    ],
    "glb": "models/GN_Earwig_01.glb",
@@ -1229,7 +1244,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -1260,9 +1275,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 332,
+   "triangles": 462,
    "size": [
-    0.007,
+    0.008,
     0.004,
     0.013
    ],
@@ -1276,17 +1291,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wing covers",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Black",
+     "part": "Head and body",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Cloth red",
+     "part": "Collar",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -1308,10 +1323,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 392,
+   "triangles": 442,
    "size": [
-    0.01,
-    0.005,
+    0.009,
+    0.004,
     0.007
    ],
    "glb": "models/GN_Housefly_01.glb",
@@ -1324,7 +1339,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -1355,10 +1370,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 662,
    "size": [
-    0.017,
-    0.017,
+    0.022,
+    0.02,
     0.052
    ],
    "glb": "models/GN_Grasshopper_01.glb",
@@ -1371,22 +1386,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 49,
      "hex": "#8DB752"
     },
     {
-     "part": "Leaf dark",
+     "part": "Back stripes",
      "swatch": 50,
      "hex": "#4F7A32"
     },
     {
-     "part": "Fabric brown",
+     "part": "Shins and eyes",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Black",
+     "part": "Antennae and pupils",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -1407,10 +1422,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 922,
+   "triangles": 634,
    "size": [
-    0.011,
-    0.004,
+    0.012,
+    0.005,
     0.012
    ],
    "glb": "models/GN_Ladybug_01.glb",
@@ -1424,12 +1439,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wing covers",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Black",
+     "part": "Head, spots and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -1448,10 +1463,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 396,
+   "triangles": 464,
    "size": [
-    0.023,
-    0.018,
+    0.034,
+    0.035,
     0.062
    ],
    "glb": "models/GN_Mantis_01.glb",
@@ -1464,7 +1479,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
@@ -1495,9 +1510,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 384,
+   "triangles": 440,
    "size": [
-    0.007,
+    0.008,
     0.004,
     0.008
    ],
@@ -1511,7 +1526,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Legs and head",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -1536,10 +1551,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 336,
+   "triangles": 662,
    "size": [
     0.048,
-    0.006,
+    0.007,
     0.028
    ],
    "glb": "models/GN_Moth_01.glb",
@@ -1552,17 +1567,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wings and fur",
      "swatch": 55,
      "hex": "#7A7064"
     },
     {
-     "part": "Linen",
+     "part": "Pale markings",
      "swatch": 62,
      "hex": "#E6DFCF"
     },
     {
-     "part": "Wood grey",
+     "part": "Wing shading",
      "swatch": 38,
      "hex": "#8B8578"
     }
@@ -1582,10 +1597,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 348,
+   "triangles": 466,
    "size": [
-    0.032,
-    0.012,
+    0.029,
+    0.01,
     0.027
    ],
    "glb": "models/GN_Scarab_01.glb",
@@ -1598,7 +1613,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shell",
      "swatch": 20,
      "hex": "#2B3A55"
     },
@@ -1624,10 +1639,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 408,
+   "triangles": 530,
    "size": [
-    0.029,
-    0.012,
+    0.03,
+    0.009,
     0.043
    ],
    "glb": "models/GN_StagBeetle_01.glb",
@@ -1640,7 +1655,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wing covers and jaws",
      "swatch": 47,
      "hex": "#6B3A28"
     },
@@ -1665,9 +1680,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 300,
+   "triangles": 390,
    "size": [
-    0.014,
+    0.019,
     0.006,
     0.02
    ],
@@ -1681,7 +1696,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shield",
      "swatch": 58,
      "hex": "#7A5A44"
     },
@@ -1713,10 +1728,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 532,
+   "triangles": 608,
    "size": [
     0.023,
-    0.011,
+    0.009,
     0.021
    ],
    "glb": "models/GN_Wasp_01.glb",
@@ -1729,12 +1744,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Yellow bands and legs",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Thorax and bands",
+     "part": "Thorax and dark bands",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -1754,9 +1769,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 336,
+   "triangles": 390,
    "size": [
-    0.005,
+    0.007,
     0.004,
     0.011
    ],
@@ -1770,7 +1785,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -6256,8 +6271,8 @@
    "interactive": false,
    "triangles": 542,
    "size": [
-    0.067,
-    0.067,
+    0.07,
+    0.07,
     0.248
    ],
    "glb": "models/GD_Flashlight_01.glb",
@@ -6355,7 +6370,7 @@
      "hex": "#8A8D91"
     },
     {
-     "part": "Legs and base",
+     "part": "Legs",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -6384,7 +6399,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 468,
+   "triangles": 624,
    "size": [
     0.542,
     0.598,
@@ -6402,7 +6417,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Bands",
+     "part": "Bands and slats",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -6415,6 +6430,11 @@
      "part": "Sheet",
      "swatch": 62,
      "hex": "#E6DFCF"
+    },
+    {
+     "part": "Red shirt",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ]
   },
@@ -6839,7 +6859,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Monitor casing",
+     "part": "Monitor and stand",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -6852,11 +6872,6 @@
      "part": "Keyboard and mouse",
      "swatch": 129,
      "hex": "#B8BBBE"
-    },
-    {
-     "part": "Stand",
-     "swatch": 130,
-     "hex": "#5C6066"
     },
     {
      "part": "Keys",
@@ -7140,8 +7155,8 @@
     },
     {
      "part": "Screen",
-     "swatch": 61,
-     "hex": "#1E2A33"
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -7839,14 +7854,14 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Arm and base",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
      "part": "Shade and joints",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Arm and base",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -8789,8 +8804,8 @@
     },
     {
      "part": "Hair",
-     "swatch": 42,
-     "hex": "#E0B83A"
+     "swatch": 30,
+     "hex": "#C9A25A"
     },
     {
      "part": "Skin",
@@ -8872,14 +8887,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Round-mark block",
-     "swatch": 40,
-     "hex": "#2F5F8F"
-    },
-    {
      "part": "Top block",
      "swatch": 39,
      "hex": "#3F7D3A"
+    },
+    {
+     "part": "Round-mark block",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     },
     {
      "part": "Triangle block",

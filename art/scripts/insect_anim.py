@@ -15,6 +15,7 @@ the +X side down, so a wing's lift on side s (+1 left, -1 right) is -s times its
 import importlib
 import math
 import sys
+from functools import partial
 from math import radians
 from pathlib import Path
 
@@ -28,7 +29,7 @@ import insects
 for _m in (common, props_lib, insects):
     importlib.reload(_m)
 
-MM = insects.MM
+MM = 0.001
 BONE = 0.004                                                          # every bone is 4 mm long, pointing up (its direction does not matter, its head does)
 
 
@@ -67,6 +68,25 @@ def sides(rig, prefix):
 # The poses (t runs 0..1 over the loop; w is the same as an angle)
 # ----------------------------------------------------------------------------------------------------------------------
 
+CLEARANCE = 0.00008                                            # metres
+
+
+def grounded(rig):
+    """Lift the whole animal by however far its lowest point is under the floor in this pose (a pitched body or hanging legs would dip through it)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    low = min((_lowest(o, dg) for o in rig.children if o.type == "MESH"), default=0.0)
+    if low < 0.0:
+        turn(rig, "Body", shift=(0, 0, CLEARANCE - low))                  # a hair over, so the frames between keys stay above too
+
+
+def _lowest(obj, dg):
+    e = obj.evaluated_get(dg)
+    mesh = e.to_mesh()
+    low = min((e.matrix_world @ v.co).z for v in mesh.vertices)
+    e.to_mesh_clear()
+    return low
+
+
 def antennae(rig, w, amp=6.0):
     for name, s in sides(rig, "Antenna"):
         turn(rig, name, x=amp * 0.6 * math.sin(3 * w + s), z=s * amp * math.sin(2 * w + 0.5 * s))
@@ -78,10 +98,10 @@ def wings(rig, prefix, angle, base=0.0):
         turn(rig, name, y=-s * (base + angle))
 
 
-def idle_flyer(rig, t, rest=6.0, fan=4.0):
+def idle_flyer(rig, t, fan=4.0):
     """Perched: the antennae feel about, the wings fan a little."""
     w = 2 * math.pi * t
-    turn(rig, "Body", x=1.2 * math.sin(w))
+    turn(rig, "Body", shift=(0, 0, 0.00012 * (0.5 - 0.5 * math.cos(w))))
     antennae(rig, w)
     wings(rig, "Wing", fan * math.sin(w), base=0.0)
     wings(rig, "WingF", fan * math.sin(w))
@@ -91,26 +111,30 @@ def idle_flyer(rig, t, rest=6.0, fan=4.0):
 def fold_wings(rig, prefix="Wing", back=72.0, down=14.0, spread=0.0, lift=0.0, gap=0.0):
     """Wings laid back along the body, as a fly or mosquito holds them when landed: swung back about Z, then the tail end dropped about X to follow the back.
     The two folded wings overlap over the abdomen like a landed fly's, so they never share a plane: the right one is `gap` mm above the left one. `down` is how far
-    the tail end drops (follow the abdomen's slope); `spread` moves each wing outward (mm) and `lift` raises both, if one is needed."""
+    the tail end drops; `spread` moves each wing outward (mm) and `lift` raises both."""
     for name, s in sides(rig, prefix):
         turn(rig, name, z=s * back, shift=(s * spread * MM, 0, (lift + (gap if s < 0 else 0.0)) * MM))
         turn(rig, name, x=-down)
 
 
-def idle_folded(rig, t, back=72.0, down=14.0, spread=0.0, lift=0.0, gap=0.0, prefixes=("Wing",)):
-    """Landed: wings folded back over the abdomen (a small shiver), the antennae feel about (a housefly has none). prefixes names the wing bones: a bee or wasp has WingF and WingH."""
+def idle_folded(rig, t, folds):
+    """Landed: wings folded back over the abdomen (a small shiver), the antennae feel about. folds: (bone prefix, fold_wings options) for each pair."""
     w = 2 * math.pi * t
-    turn(rig, "Body", x=1.2 * math.sin(w))
+    turn(rig, "Body", shift=(0, 0, 0.0001 * (0.5 - 0.5 * math.cos(w))))
     antennae(rig, w)
-    for prefix in prefixes:
-        fold_wings(rig, prefix, back=back + 2.0 * math.sin(w), down=down, spread=spread, lift=lift, gap=gap)
+    for prefix, fold in folds:
+        fold_wings(rig, prefix, **dict(fold, back=fold["back"] + 2.0 * math.sin(w)))
+
+
+def folded(*folds):
+    return partial(idle_folded, folds=folds)
 
 
 def hang_legs(rig, droop=126.0, trail=15.0, raise_by=0.0012):
-    """Legs dangling in flight, nearly straight down: each thigh (Leg_) swings down about Y from the hip by `droop` degrees (the rest knee is 51 degrees up, so 126 leaves it
-    75 degrees below the hip) and back about X by `trail`; the shin (Shin_, a child of its thigh, so the knee stays closed in any blend between clips) is turned back by
-    the same angles, so it keeps its own rest direction, which is already down. The body is raised `raise_by` metres for the whole clip (a constant, not a bob) so the
-    clip fills the viewer's frame, which is fitted to the resting pose, about as well as the Idle does."""
+    """Legs dangling in flight, nearly straight down: each thigh (Leg_) swings down about Y from the hip by `droop` degrees and back about X by `trail`;
+    the shin (Shin_, a child of its thigh, so the knee stays closed in any blend between clips) is turned back by the same angles, so it keeps its own
+    rest direction, which is already down. The body is raised `raise_by` metres for the whole clip so the clip fills the viewer's frame about as well as
+    the Idle does."""
     turn(rig, "Body", shift=(0, 0, raise_by))
     for name, s in sides(rig, "Leg"):
         shin = "Shin" + name[3:]
@@ -120,24 +144,24 @@ def hang_legs(rig, droop=126.0, trail=15.0, raise_by=0.0012):
         turn(rig, shin, y=-s * droop)
 
 
-def fly_hanging_legs(rig, t, amp, base):
+def fly_hanging_legs(rig, t, amp, base, droop):
     fly(rig, t, amp, base, 0.0, 0.0)
-    hang_legs(rig)
+    hang_legs(rig, droop)
 
 
 def idle_butterfly(rig, t):
     """Wings opening and closing slowly, like a butterfly sunning itself."""
     w = 2 * math.pi * t
-    turn(rig, "Body", x=1.0 * math.sin(w))
     antennae(rig, w, amp=8.0)
     wings(rig, "Wing", 28.0 * (0.5 + 0.5 * math.sin(w)) - 6.0)
 
 
 def fly(rig, t, amp, base, bob, pitch, counter=False):
-    """A flapping cycle per loop. bob (m, half the travel) and pitch (degrees) make the body rise on the downstroke and pitch with it: only for the slow flapping butterfly and moth,
-    and gently (a butterfly 25 mm tall moves 3 mm). A bee, wasp, fly, mosquito or dragonfly holds its body still and only the wings beat (bob = pitch = 0; issue #96). The dragonfly's hind wings beat against its fore wings."""
+    """A flapping cycle per loop. bob (m, half the travel) and pitch (degrees) make the body rise on the downstroke and pitch with it: only for the slow flapping
+    butterfly and moth, and gently. A bee, wasp, fly, mosquito or dragonfly holds its body still and only the wings beat (bob = pitch = 0; issue #96). The
+    dragonfly's hind wings beat against its fore wings."""
     w = 2 * math.pi * t
-    turn(rig, "Body", x=-pitch * math.sin(w), shift=(0, 0, -bob * math.cos(w)))
+    turn(rig, "Body", x=-pitch * math.sin(w), shift=(0, 0, bob * (1.0 - math.cos(w))))
     antennae(rig, w, amp=3.0)
     wings(rig, "Wing", amp * math.sin(w) + base)
     wings(rig, "WingF", amp * math.sin(w) + base)
@@ -145,16 +169,14 @@ def fly(rig, t, amp, base, bob, pitch, counter=False):
 
 
 def idle_walker(rig, t):
-    w = 2 * math.pi * t
-    turn(rig, "Body", x=1.4 * math.sin(w), z=1.0 * math.sin(2 * w))
-    antennae(rig, w, amp=9.0)
+    """Standing: only the feelers move, so every foot stays planted."""
+    antennae(rig, 2 * math.pi * t, amp=9.0)
 
 
-def walk(rig, t, swing=22.0, lift=16.0):
+def walk(rig, t, swing=16.0, lift=16.0):
     """Alternating tripods (or fours, for the spider): a leg's group follows from its number and side; it sweeps back while on the ground and
-    forward in the air, raised only while it swings forward."""
+    forward in the air, raised only while it swings forward. The body does not move, so no planted foot sinks."""
     w = 2 * math.pi * t
-    turn(rig, "Body", z=2.0 * math.sin(w), shift=(0, 0, 0.0002 * math.sin(2 * w)))
     antennae(rig, w, amp=7.0)
     for name, s in sides(rig, "Leg"):
         i = int(name[5:])
@@ -163,12 +185,12 @@ def walk(rig, t, swing=22.0, lift=16.0):
 
 
 def idle_spider(rig, t):
-    """Standing: the body rocks a little on its legs, the front pair feels the air."""
+    """Standing: the feelers move and the front pair feels the air."""
     w = 2 * math.pi * t
-    turn(rig, "Body", x=1.5 * math.sin(w))
+    idle_walker(rig, t)
     for name, s in sides(rig, "Leg"):
-        if len(name) == 6 and name.endswith("0"):
-            turn(rig, name, y=-s * (8.0 + 8.0 * math.sin(w + (0.0 if s > 0 else 1.3))), z=s * 5.0 * math.sin(2 * w))
+        if name.endswith("0"):
+            turn(rig, name, y=-s * (6.0 + 6.0 * math.sin(w + (0.0 if s > 0 else 1.3))))
 
 
 def _caterpillar(rig, t, amp, head):
@@ -177,7 +199,7 @@ def _caterpillar(rig, t, amp, head):
         if pb.name.startswith("Seg"):
             i = int(pb.name[3:])
             turn(rig, pb.name, shift=(0, 0, amp * MM * (0.5 + 0.5 * math.sin(w - 0.9 * i))))
-    turn(rig, "Head", x=head * math.sin(w - 0.9 * -1), z=head * 0.7 * math.sin(w * 2),
+    turn(rig, "Head", x=head * math.sin(w + 0.9), z=head * 0.7 * math.sin(w * 2),
          shift=(0, 0, amp * MM * (0.5 + 0.5 * math.sin(w + 0.9))))
 
 
@@ -190,10 +212,9 @@ def idle_caterpillar(rig, t):
 
 
 def open_ladybug(rig, t):
-    """The wing covers (Elytron_L/R) open like a gull's wings (lifted about a lengthwise line at the suture, the rear swung a little outward) and the hindwings (WingH_L/R) unfold sideways from under them, then all fold back."""
+    """The wing covers (Elytron_L/R) open like a gull's wings and the hindwings (WingH_L/R) unfold sideways from under them, then all fold back."""
     w = 2 * math.pi * t
     a = min(1.0, 1.5 * (0.5 - 0.5 * math.cos(w)))
-    turn(rig, "Body", x=-1.5 * a)
     antennae(rig, w, amp=4.0)
     for name, s in sides(rig, "Elytron"):
         turn(rig, name, y=-s * 55.0 * a, z=-s * 14.0 * a)
@@ -202,31 +223,44 @@ def open_ladybug(rig, t):
 
 
 def hop(rig, t):
-    """Crouch on the hind legs, kick off, arc through the air with the legs trailing, land and settle (a quarter of the loop each)."""
+    """Sit back onto the hind legs, spring, sail nose-up then nose-down, land and settle."""
     w = 2 * math.pi * t
-    crouch = math.sin(math.pi * min(t / 0.25, 1.0)) if t < 0.25 else 0.0
-    air = math.sin(math.pi * (t - 0.25) / 0.5) if 0.25 <= t < 0.75 else 0.0
-    settle = math.sin(math.pi * (t - 0.75) / 0.25) * 0.4 if t >= 0.75 else 0.0
-    turn(rig, "Body", x=-8.0 * crouch + 22.0 * air - 6.0 * settle, shift=(0, 0, 0.022 * air - 0.0015 * crouch))
+    crouch = math.sin(math.pi * t / 0.25) if t < 0.25 else 0.0
+    u = (t - 0.25) / 0.5 if 0.25 <= t < 0.75 else 0.0
+    air = math.sin(math.pi * u)
+    settle = math.sin(math.pi * (t - 0.75) / 0.25) if t >= 0.75 else 0.0
+    turn(rig, "Body", x=-4.0 * crouch - 16.0 * math.sin(2 * math.pi * u), shift=(0, 0, 0.022 * air + 0.0004 * (crouch + settle) + 2 * CLEARANCE * math.sin(math.pi * t)))
     antennae(rig, w, amp=6.0)
     for name, s in sides(rig, "Hind"):
-        turn(rig, name, x=-28.0 * crouch + 30.0 * air + 10.0 * settle)
+        turn(rig, name, x=4.0 * crouch - 32.0 * air + 1.0 * settle)
 
 
 # motion -> clips: (name, pose, frames, fps)
+IDLE, FLY, WALK = "Idle", "Fly", "Walk"
+WING_PAIRS = ("WingF", "WingH")
+WALKER = ((IDLE, idle_walker, 48, 24), (WALK, walk, 24, 24))
+BEAT = partial(fly, amp=38.0, base=12.0, bob=0.0, pitch=0.0)
+
+
+def _pairs(back, down, spread, lift, gap, prefixes=WING_PAIRS):
+    """The same fold for each wing pair, the hind pair a little under the fore pair."""
+    return tuple((prefix, {"back": back, "down": down - 2.0 * n, "spread": spread, "lift": lift - 0.15 * n, "gap": gap})
+                 for n, prefix in enumerate(prefixes))
+
+
 MOTIONS = {
-    "butterfly": (("Idle", idle_butterfly, 48, 24), ("Fly", lambda r, t: fly(r, t, 38.0, 14.0, 0.0015, 3.0), 8, 24)),
-    "moth": (("Idle", idle_flyer, 48, 24), ("Fly", lambda r, t: fly(r, t, 34.0, 12.0, 0.001, 2.5), 6, 24)),
-    "bee": (("Idle", lambda r, t: idle_folded(r, t, back=86.0, down=35.0, spread=-0.41, lift=-0.2, gap=1.0, prefixes=("WingF", "WingH")), 48, 24), ("Fly", lambda r, t: fly(r, t, 38.0, 12.0, 0.0, 0.0), 4, 24)),
-    "wasp": (("Idle", lambda r, t: idle_folded(r, t, back=86.0, down=25.0, spread=-0.45, lift=-0.2, gap=0.8, prefixes=("WingF", "WingH")), 48, 24), ("Fly", lambda r, t: fly(r, t, 38.0, 12.0, 0.0, 0.0), 4, 24)),
-    "fold": (("Idle", lambda r, t: idle_folded(r, t, back=86.0, down=22.0, spread=-0.48, lift=-0.15, gap=0.25), 48, 24), ("Fly", lambda r, t: fly(r, t, 38.0, 12.0, 0.0, 0.0), 4, 24)),
-    "mosquito": (("Idle", lambda r, t: idle_folded(r, t, back=86.0, down=15.0, spread=-0.24, gap=0.12), 48, 24), ("Fly", lambda r, t: fly_hanging_legs(r, t, 38.0, 12.0), 4, 24)),
-    "dragonfly": (("Idle", idle_flyer, 48, 24), ("Fly", lambda r, t: fly(r, t, 26.0, 4.0, 0.0, 0.0, counter=True), 6, 24)),
-    "walk": (("Idle", idle_walker, 48, 24), ("Walk", walk, 24, 24)),
-    "spider": (("Idle", idle_spider, 48, 24), ("Walk", lambda r, t: walk(r, t, swing=15.0, lift=14.0), 24, 24)),
-    "caterpillar": (("Idle", idle_caterpillar, 48, 24), ("Walk", walk_caterpillar, 36, 24)),
-    "ladybug": (("Idle", idle_walker, 48, 24), ("Walk", walk, 24, 24), ("Open", open_ladybug, 48, 24)),
-    "hop": (("Idle", idle_walker, 48, 24), ("Hop", hop, 36, 24)),
+    "butterfly": ((IDLE, idle_butterfly, 48, 24), (FLY, partial(fly, amp=38.0, base=14.0, bob=0.0015, pitch=3.0), 8, 24)),
+    "moth": ((IDLE, idle_flyer, 48, 24), (FLY, partial(fly, amp=34.0, base=12.0, bob=0.001, pitch=2.5), 6, 24)),
+    "bee": ((IDLE, folded(*_pairs(70.0, 6.0, -0.3, 0.15, 0.24)), 48, 24), (FLY, BEAT, 4, 24)),
+    "wasp": ((IDLE, folded(*_pairs(62.0, 8.0, -0.3, -0.2, 0.27)), 48, 24), (FLY, BEAT, 4, 24)),
+    "fold": ((IDLE, folded(*_pairs(48.0, 10.0, -0.3, 0.0, 0.15, ("Wing",))), 48, 24), (FLY, BEAT, 4, 24)),
+    "mosquito": ((IDLE, folded(*_pairs(64.0, 6.0, -0.2, 0.0, 0.12, ("Wing",))), 48, 24), (FLY, partial(fly_hanging_legs, amp=38.0, base=12.0, droop=104.0), 4, 24)),
+    "dragonfly": ((IDLE, idle_flyer, 48, 24), (FLY, partial(fly, amp=26.0, base=4.0, bob=0.0, pitch=0.0, counter=True), 6, 24)),
+    "walk": WALKER,
+    "spider": ((IDLE, idle_spider, 48, 24), (WALK, partial(walk, swing=9.0, lift=12.0), 24, 24)),
+    "caterpillar": ((IDLE, idle_caterpillar, 48, 24), (WALK, walk_caterpillar, 36, 24)),
+    "ladybug": WALKER + (("Open", open_ladybug, 48, 24),),
+    "hop": ((IDLE, idle_walker, 48, 24), ("Hop", hop, 36, 24)),
 }
 
 
@@ -266,11 +300,11 @@ def build_rigged(key):
     clips being the (name, pose, frames, fps) to key. The pieces' names are role names, so a Blender file that has others of that name is not safe
     unless common.configure(prefix=...) is set (the site build does)."""
     fn, _ = insects.CRITTERS[key]
-    insects.RIGGED = True
+    insects.STATE["rigged"] = True
     try:
         prop = fn()
     finally:
-        insects.RIGGED = False
+        insects.STATE["rigged"] = False
     obj, coll = prop.finish()
     props_lib.INTERACTIONS.pop(prop.name, None)                       # the pieces are bones, not the doors and drawers interactions.json describes
     bpy.context.view_layer.update()
@@ -313,6 +347,7 @@ def key_clip(rig, name, pose, frames, fps):
     for frame in range(1, frames + 2):
         reset(rig)
         pose(rig, ((frame - 1) % frames) / frames)
+        grounded(rig)
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
             pb.keyframe_insert("location", frame=frame)

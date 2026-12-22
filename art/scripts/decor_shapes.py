@@ -116,6 +116,7 @@ def slab(p, colour, centre_xz, size_wh, r, y0, y1, bevel=0.008, steps=2):
     """A round-cornered box running along Y (y0 the front) with bevelled front and back edges."""
     cx, cz = centre_xz
     w, h = size_wh
+    bevel = min(bevel, (y1 - y0) * 0.45)          # wider than half the thickness, the rings cross and the slab is inside out
     loops = []
     for y, inset in ((y0, bevel), (y0 + bevel, 0.0), (y1 - bevel, 0.0), (y1, bevel)):
         pts = rrect(cx, cz, w - 2 * inset, h - 2 * inset, max(r - inset, 0.001), steps)
@@ -127,6 +128,7 @@ def block(p, colour, centre_xy, size_wd, r, z0, z1, bevel=0.006, steps=2):
     """A round-cornered box standing up (seen from above), with bevelled bottom and top edges."""
     cx, cy = centre_xy
     w, d = size_wd
+    bevel = min(bevel, (z1 - z0) * 0.45)
     loops = []
     for z, inset in ((z0, bevel), (z0 + bevel, 0.0), (z1 - bevel, 0.0), (z1, bevel)):
         pts = rrect(cx, cy, w - 2 * inset, d - 2 * inset, max(r - inset, 0.001), steps)

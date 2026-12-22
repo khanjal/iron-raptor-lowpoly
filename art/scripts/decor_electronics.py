@@ -155,7 +155,7 @@ def mobile_phone():
     """A smartphone lying face up: rounded corners, a dark screen with three lit app rows, a camera dot."""
     p = Prop("GD_MobilePhone_01")
     block(p, BLACK, (0, 0), (0.070, 0.140), 0.012, 0.0, 0.0085, 0.002, steps=2)
-    flat(p, SCREEN, rrect(0, -0.001, 0.062, 0.126, 0.008), 0.0075, 0.0095)
+    flat(p, "metal_dark", rrect(0, -0.001, 0.062, 0.126, 0.008), 0.0075, 0.0095)
     for row, colour in enumerate((GLOW_GREEN, "glow_amber", "glow_red")):
         for c in range(3):
             p.box(colour, (-0.018 + 0.018 * c, -0.012 + 0.020 * row, 0.0095), (0.011, 0.011, 0.001))

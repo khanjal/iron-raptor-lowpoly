@@ -1,4 +1,49 @@
 {
+ "GN_Moth_01": {
+  "$main": "Wings and fur",
+  "linen": "Pale markings",
+  "wood_grey": "Wing shading"
+ },
+ "GN_Ladybug_01": {
+  "$main": "Wing covers",
+  "black": "Head, spots and legs"
+ },
+ "GN_Grasshopper_01": {
+  "$main": "Body",
+  "leaf_dark": "Back stripes",
+  "fabric_brown": "Shins and eyes",
+  "black": "Antennae and pupils"
+ },
+ "GN_Firefly_01": {
+  "$main": "Wing covers",
+  "black": "Head and body",
+  "cloth_red": "Collar"
+ },
+ "GN_Dragonfly_01": {
+  "$main": "Dark markings and legs",
+  "tile_green": "Thorax",
+  "trailer_teal": "Tail bands",
+  "tile_blue": "Eyes"
+ },
+ "GN_Caterpillar_01": {
+  "$main": "Body",
+  "corn_leaf": "Back stripe",
+  "paint_yellow": "Spots",
+  "cloth_red": "Head"
+ },
+ "GN_Beetle_01": {
+  "$main": "Shell",
+  "black": "Head and legs",
+  "leaf_dark": "Shell edges"
+ },
+ "GN_Ant_01": {
+  "$main": "Head, gaster and legs",
+  "rust_dark": "Thorax and jaws"
+ },
+ "GN_Spider_01": {
+  "$main": "Body",
+  "black": "Legs"
+ },
  "GT_Hoe_01": {
   "metal_dark": "Blade and neck"
  },
@@ -448,60 +493,83 @@
   "paint_yellow": "Stripes"
  },
  "GN_StinkBug_01": {
+  "$main": "Shield",
   "dark_brown": "Head and legs",
   "tan": "Pronotum"
  },
  "GN_Housefly_01": {
+  "$main": "Body",
   "black": "Head and legs",
   "cloth_red": "Eyes"
  },
  "GN_Mosquito_01": {
+  "$main": "Legs and head",
   "wood_grey": "Body"
  },
  "GN_Wasp_01": {
-  "black": "Thorax and bands"
+  "$main": "Yellow bands and legs",
+  "black": "Thorax and dark bands"
  },
  "GN_Cockroach_01": {
+  "$main": "Body and legs",
   "rust_dark": "Wings"
  },
  "GN_Cricket_01": {
+  "$main": "Head and body",
   "fabric_brown": "Wing covers and shins",
   "black": "Pronotum and antennae"
  },
  "GN_Mantis_01": {
+  "$main": "Body",
   "leaf_dark": "Wing covers",
   "corn_leaf": "Prothorax"
  },
  "GN_Earwig_01": {
+  "$main": "Body",
   "rust_dark": "Head and legs",
   "black": "Pincers"
  },
  "GN_Aphid_01": {
+  "$main": "Body",
   "leaf_dark": "Legs and antennae",
   "black": "Cornicles"
  },
  "GN_Weevil_01": {
+  "$main": "Body",
   "black": "Snout, antennae and legs",
   "rust_dark": "Head"
  },
  "GN_StagBeetle_01": {
+  "$main": "Wing covers and jaws",
   "black": "Pronotum, head, antennae and legs"
  },
  "GN_Scarab_01": {
+  "$main": "Shell",
   "black": "Head, antennae and legs"
  },
  "GN_Scorpion_01": {
+  "$main": "Body and legs",
   "dark_brown": "Claws and stinger"
  },
+ "GN_Honeybee_01": {
+  "$main": "Yellow bands",
+  "black": "Dark bands and legs",
+  "dark_brown": "Thorax fur"
+ },
  "GN_WolfSpider_01": {
-  "fabric_brown": "Abdomen"
+  "$main": "Legs and sides",
+  "fabric_brown": "Abdomen",
+  "tan": "Stripes"
  },
  "GN_OrbWeaver_01": {
+  "$main": "Legs and head",
   "fabric_brown": "Abdomen"
  },
  "GN_JumpingSpider_01": {
+  "$main": "Legs",
   "black": "Cephalothorax and eyes",
-  "fabric_brown": "Abdomen"
+  "fabric_brown": "Abdomen",
+  "paint_white": "Palps and patch"
  },
  "GT_Rake_01": {
   "metal_dark": "Head and socket",
@@ -739,7 +807,6 @@
  },
  "GD_TableLamp_Retro_01": {
   "$main": "Shade",
-  "$lead": "paint_yellow",
   "rust_dark": "Trim and neck",
   "tractor_green": "Base"
  },
@@ -767,7 +834,6 @@
  },
  "GD_VaseFlowers_01": {
   "$main": "Red blooms",
-  "$lead": "cloth_red",
   "plant_green": "Stems and leaves",
   "paint_white": "Daisies"
  },
@@ -799,7 +865,6 @@
  },
  "GH_Pot_01": {
   "$main": "Pot",
-  "$lead": "metal_galv",
   "metal_dark": "Lid and rim",
   "black": "Handle"
  },
@@ -834,7 +899,6 @@
  },
  "GD_NeonSign_01": {
   "$main": "Frame",
-  "$lead": "cloth_red",
   "black": "Board"
  },
  "GD_Radio_Handheld_01": {
@@ -863,12 +927,10 @@
   "cloth_red": "Call button"
  },
  "GO_Workstation_01": {
-  "$main": "Monitor casing",
-  "$lead": "black",
-  "screen": "Screen",
-  "metal_dark": "Keys",
+  "$main": "Monitor and stand",
   "office_grey": "Keyboard and mouse",
-  "office_dark": "Stand"
+  "screen": "Screen",
+  "metal_dark": "Keys"
  },
  "GO_Phone_01": {
   "$main": "Body",
@@ -962,7 +1024,6 @@
  },
  "GD_Poster_01": {
   "$main": "Paper",
-  "$lead": "paper",
   "truck_blue": "Night sky",
   "lamp_shade": "Beam"
  },
@@ -1002,18 +1063,16 @@
  },
  "GD_Doll_01": {
   "$main": "Dress",
-  "$lead": "fabric_pink",
-  "paint_yellow": "Hair",
+  "hair_blond": "Hair",
   "skin": "Skin",
   "dark_brown": "Shoes",
   "paint_white": "Hem"
  },
  "GD_ToyBlocks_01": {
-  "$main": "Round-mark block",
-  "$lead": "truck_blue",
-  "cloth_red": "Star block",
+  "$main": "Top block",
+  "truck_blue": "Round-mark block",
   "paint_yellow": "Triangle block",
-  "tractor_green": "Top block",
+  "cloth_red": "Star block",
   "paint_white": "Shapes"
  },
  "GD_Backpack_01": {
@@ -1056,27 +1115,24 @@
  },
  "GD_Flashlight_01": {
   "$main": "Barrel",
-  "$lead": "metal_dark",
   "black": "Grip",
   "metal_galv": "Head rim"
  },
  "GD_IroningBoard_01": {
   "$main": "Cover",
-  "$lead": "fabric_grey",
-  "metal_galv": "Legs and base",
+  "metal_galv": "Legs",
   "fabric_blue": "Stripes",
   "metal_dark": "Feet"
  },
  "GD_LaundryBasket_01": {
   "$main": "Basket",
-  "$lead": "wood_light",
-  "wood_dark": "Bands",
+  "wood_dark": "Bands and slats",
   "fabric_blue": "Blue jeans",
-  "linen": "Sheet"
+  "linen": "Sheet",
+  "cloth_red": "Red shirt"
  },
  "GD_Lunchbox_01": {
   "$main": "Box",
-  "$lead": "metal_galv",
   "cloth_red": "Lid",
   "metal_dark": "Handle and catches"
  },
@@ -1088,7 +1144,6 @@
  },
  "GD_PicnicBasket_01": {
   "$main": "Wicker",
-  "$lead": "wood_light",
   "straw": "Weave bands",
   "wood_dark": "Lids and handle"
  },
@@ -1104,14 +1159,12 @@
   "copper": "Bands"
  },
  "GD_DeskLamp_01": {
-  "$main": "Arm and base",
-  "$lead": "metal_dark",
-  "paint_yellow": "Shade and joints"
+  "$main": "Shade and joints",
+  "metal_dark": "Arm and base"
  },
  "GD_MobilePhone_01": {
   "$main": "Case",
-  "$lead": "black",
-  "screen": "Screen"
+  "metal_dark": "Screen"
  },
  "GD_Mirror_Wall_01": {
   "$main": "Frame",

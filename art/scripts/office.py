@@ -421,8 +421,8 @@ def wastebasket():
 def workstation():
     """A flat monitor showing a window with a title bar, a keyboard with rows of keys and a mouse."""
     p = Prop("GO_Workstation_01")
-    block(p, "office_dark", (0, 0.090), (0.240, 0.190), 0.060, 0.0, 0.018)
-    side_prism(p, "office_dark", [(0.110, 0.014), (0.095, 0.200), (0.130, 0.200), (0.152, 0.014)], 0.032, 0.006)
+    block(p, "black", (0, 0.090), (0.240, 0.190), 0.060, 0.0, 0.018)
+    side_prism(p, "black", [(0.110, 0.014), (0.095, 0.200), (0.130, 0.200), (0.152, 0.014)], 0.032, 0.006)
     slab(p, "black", (0, 0.340), (0.560, 0.340), 0.016, 0.074, 0.112, 0.006, steps=1)
     slab(p, "black", (0, 0.335), (0.300, 0.200), 0.040, 0.106, 0.140, 0.012, steps=1)
     prism(p, "screen", turned(0, 0.345, 0.520, 0.296), 0.069, 0.078)
@@ -436,7 +436,7 @@ def workstation():
             y = -0.250 + 0.031 * r
             p.box("metal_dark", (-0.238 + 0.0376 * c, y, 0.0162 + 0.071 * (y + 0.250)), (0.029, 0.023, 0.006), rot=(4.1, 0, 0))
     blob(p, "office_grey", (0.315, -0.190, 0.019), (0.035, 0.056, 0.019), n=10, rings=2)
-    p.box("office_dark", (0.315, -0.225, 0.0325), (0.008, 0.028, 0.006))
+    p.box("black", (0.315, -0.225, 0.0325), (0.008, 0.028, 0.006))
     return p
 
 
