@@ -1,0 +1,19 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SL_Stapler_01",
+ "space": "blender",
+ "parts": {
+  "Arm": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    0.067,
+    0.0,
+    0.04
+   ],
+   "limit": 75,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

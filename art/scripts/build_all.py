@@ -19,7 +19,10 @@ camp_shelter, camp_site,
 road_fuel, road_shop, road_vend, road_street, road_outside, road_diner, road_display,
 road_garage, road_tires, road_signs, road_highway, road_counter, road_tableware, road_kitchen,
 road_kitchen_cold, road_trailers, road_trucks, road_trucks2,
-road_trucks3.
+road_trucks3,
+school_desks, school_boards, school_supply, school_bags, school_vents, school_clean, school_fittings, school_bus, school_hall,
+school_canteen, school_canteen_more, school_lab, school_lab_glass, school_models, school_art, school_music, school_gym,
+school_gym_more, school_gym_small.
 Not in any group (run it directly, it exports its own FBX): gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 
@@ -57,6 +60,9 @@ SCRIPTS = {
     **{f"road_{n}": f"road_{n}.py" for n in ("fuel", "shop", "vend", "street", "outside", "diner", "display", "garage", "tires", "signs", "highway",
                                                   "counter", "tableware", "kitchen", "kitchen_cold", "trailers",
                                                   "trucks", "trucks2", "trucks3")},
+    **{f"school_{n}": f"school_{n}.py" for n in ("desks", "boards", "supply", "bags", "vents", "clean", "fittings", "bus", "hall",
+                                              "canteen", "canteen_more", "lab", "lab_glass", "models", "art", "music",
+                                              "gym", "gym_more", "gym_small")},
 }
 groups = globals().get("GROUPS") or list(SCRIPTS)
 if not globals().get("GROUPS"):

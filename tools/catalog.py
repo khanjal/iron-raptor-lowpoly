@@ -41,6 +41,17 @@ FRIES_TYPE = "food/prepared/fries"
 CEREAL_TYPE = "food/boxed/cereal"
 DONUT_TYPE = "food/bakery/donut"
 DONUT_TAGS = "baked dessert fresh diner"
+OUTER_WALLS = "Outer walls"
+WALL_JOINTS = "Wall joints"
+OUTER_TRIM = "Outer trim"
+INSIDE_WALLS = "Inside walls"
+ROOM_DOORS = "Room doors"
+EXIT_DOORS = "Exit doors"
+WALL_BANDS = "Wall bands"
+FLOOR_BANDS = "Floor bands"
+WINDOW_FRAMES = "Window frames"
+WINDOW_GLASS = "Window glass"
+COLUMNS_AND_TRIM = "Columns and trim"
 
 # ===== Ids ===========================================================================================================
 # The generators (art/scripts) name a model after its paint as built: GV_Tractor_Green_01. In the browser a colour is a paint, so a model whose colour is only
@@ -177,6 +188,10 @@ BUILD = {
     "kit": {"script": "kit.py", "globals": {"KIT_LIST": ["Wall_Window"], "SKIN_LIST": ["Brick", "Clapboard", "Barn"]},
                 "ids": ["GK_Wall_Window_Brick_01", "GK_Wall_Window_Barn_01"]},
     "kit_door": {"script": "kit.py", "globals": {"KIT_LIST": ["Door_Exterior"]}, "ids": ["GK_Door_Exterior_01"]},
+    "big_school": {"script": "school_wing.py", "ids": ["GB_SchoolWing_01"]},
+    "big_hospital": {"script": "hospital.py", "ids": ["GB_Hospital_01"]},
+    "big_university": {"script": "university_hall.py", "ids": ["GB_UniversityHall_01"]},
+    "big_tower": {"script": "glass_tower.py", "ids": ["GB_Skyscraper_01"]},
     "veg": {"script": "vegetation.py", "globals": {"VEG_LIST": ["oak", "pine"]}, "ids": ["FM_TreeOak_01", "FM_TreePine_01"]},
     "insects": {"kind": "critters", "clips": ["Idle"],      # the clips come from art/scripts/insect_anim.py: Fly, Walk or Hop as well, by what the insect does
                     "critters": {"Ladybug": "GN_Ladybug_01", "Beetle": "GN_Beetle_01", "Firefly": "GN_Firefly_01", "Honeybee": "GN_Honeybee_01", "Butterfly_Blue": "GN_Butterfly_Blue_01",
@@ -205,6 +220,7 @@ BUILD = {
     "wildlife": {"kind": "animals", "clips": ["Idle", "Walk"],
                      "animals": {"raccoon": "GN_Raccoon_faceted_01", "opossum": "GN_Opossum_faceted_01", "skunk": "GN_Skunk_faceted_01", "fox": "GN_Fox_faceted_01",
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
+    "small_pets": {"kind": "animals", "clips": ["Idle", "Walk"], "animals": {"hamster": "GN_Hamster_01"}},
     "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"]},
                   "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
     "nature_rocks": {"script": "nature_rocks.py", "ids": [
@@ -313,6 +329,9 @@ PAINTS = {
     "FD_CookieJar_01": {"base": "Terracotta", "parts": {"Cookies": "crust", "Lid": "terracotta", "Chocolate chips": "dark_brown"}, "presets": {"Green": {"set": {"Lid": "#3F7A3A"}}}},
     "FD_Lemon_Cut_01": {"base": "Original", "parts": {"Skin": "lemon", "Flesh": "banana_yellow", "Pith": "paper"}, "presets": {"Lime": {"set": {"Skin": "#7FA63A", "Flesh": "#A9C45A"}}}},
     "FD_Pear_01": {"base": "Original", "parts": {"Skin": "pear_green", "Blush": "golden", "Leaf": "plant_green", "Stalk": "bark", "Speckles": "dead_wood"}, "presets": {"Yellow": {"set": {"Skin": "#E0C44A"}}}},
+    "GN_Hamster_01": _coat_paints("Golden", {"Coat": "tan", "Belt": "tan_b", "Belly and muzzle": ("paint_white", "white_b"), "Cheek stripe": "dark_brown", "Ear backs": "teddy"}, {
+        "Cream": (("#E8CB96", "#E8CB96", None, "#C79F6A", "#D2AE78"),), "Gray": (("#8F9196", "#8F9196", None, "#4A4C52", "#6E7076"),),
+        "Black banded": (("#2C2A2C", "#E6E2D6", None, "#1B1B1E", "#2C2A2C"),), "Cinnamon": (("#C8733A", "#C8733A", None, "#8A4A2A", "#A85C2E"),)}),
     "FD_Grapes_01": {"base": "Green", "parts": {"Fruit": "grape_green", "Stem": "bark", "Leaf": "plant_green"}, "presets": {"Purple": {"was": "FD_Grapes_Purple_01", "set": {"Fruit": "#5A2E6B"}}, "Red": {"set": {"Fruit": "#A8384C"}}, "Black": {"set": {"Fruit": "#33284A"}}}},
     "FD_BellPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}, "Orange": {"set": {"Skin": "#D9741F"}}}},
     "FD_ChiliPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}}},
@@ -365,6 +384,38 @@ PAINTS = {
     "FD_Fries_Clamshell_01": {"base": "Gray rim", "parts": {"Fries": "corn_cob", "Box rim": "office_grey"}, "presets": {"Black rim": {"set": {"Box rim": "#33333A"}}}},
     "FD_Watermelon_Cut_01": {"base": "Original", "parts": {"Rind": "corn_leaf", "Stripes": "plant_green", "Flesh": "berry_red", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
     "FD_BreadSlices_01": {"base": "Original", "parts": {"Crumb": "dough", "Crust": "crust"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Crumb": "#B0844F"}}}},
+    # A walk-through building has more parts than a box building: the inside is seen too (tests/test_paints.py allows it where there are storeys).
+    "GB_Hospital_01": {"base": "White", "parts": {OUTER_WALLS: "paint_white", WALL_JOINTS: "hair_grey", OUTER_TRIM: "beard_grey",
+                                                  EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light", "Roof": "shingle", INSIDE_WALLS: "linen",
+                                                  WALL_BANDS: "tile_blue", "Corridor floors": "siding_grey", "Ward floors": "laminate"},
+                       "presets": {"Sandstone": {"set": {OUTER_WALLS: "#D9C8A4", WALL_JOINTS: "#B7A078"}},
+                                   "Slate": {"set": {OUTER_WALLS: "#8D99A6", WALL_JOINTS: "#6C7885"}},
+                                   "Terracotta": {"set": {OUTER_WALLS: "#C47A58", WALL_JOINTS: "#A45C3E"}},
+                                   "Sage": {"set": {OUTER_WALLS: "#AFC0A4", WALL_JOINTS: "#8CA083"}},
+                                   "Sky blue": {"set": {OUTER_WALLS: "#BCD3E3", WALL_JOINTS: "#93B0C6"}}}},
+    "GB_Skyscraper_01": {"base": "Blue steel", "parts": {WINDOW_GLASS: "clear_tint", FLOOR_BANDS: "curtain_dark", WINDOW_FRAMES: "metal_dark",
+                                                         "Solid walls": "stucco", COLUMNS_AND_TRIM: "paint_white", INSIDE_WALLS: "linen",
+                                                         "Open office floors": "fabric_grey", ROOM_DOORS: "wood_light", EXIT_DOORS: "book_blue",
+                                                         "Stair guards": "hair_grey"},
+                         "presets": {"Green glass": {"set": {WINDOW_GLASS: "#86BFA6", FLOOR_BANDS: "#2F5A4E", WINDOW_FRAMES: "#9DA6A8"}},
+                                     "Bronze": {"set": {WINDOW_GLASS: "#B89468", FLOOR_BANDS: "#5A4534", WINDOW_FRAMES: "#6B4F3A"}},
+                                     "Silver": {"set": {WINDOW_GLASS: "#D3E0E8", FLOOR_BANDS: "#7C8A94", WINDOW_FRAMES: "#D9DEE2"}},
+                                     "Black glass": {"set": {WINDOW_GLASS: "#6B7C88", FLOOR_BANDS: "#1F2830", WINDOW_FRAMES: "#22262B"}},
+                                     "Gold": {"set": {WINDOW_GLASS: "#D8BC72", FLOOR_BANDS: "#8A6A2C", WINDOW_FRAMES: "#C9B27A"}}}},
+    "GB_UniversityHall_01": {"base": "Pale stone", "parts": {OUTER_WALLS: "stucco", WALL_JOINTS: "wood_grey", COLUMNS_AND_TRIM: "paint_white",
+                                                             "Base and steps": "fur_grey", "Roof": "shingle", EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light",
+                                                             INSIDE_WALLS: "linen", WALL_BANDS: "tile_green", "Theater tiers": "fabric_brown"},
+                             "presets": {"Red brick": {"set": {OUTER_WALLS: "#A8553F", WALL_JOINTS: "#D9CDB5"}},
+                                         "Gray granite": {"set": {OUTER_WALLS: "#A7ABAE", WALL_JOINTS: "#7D8286"}},
+                                         "Warm sandstone": {"set": {OUTER_WALLS: "#D9B77E", WALL_JOINTS: "#B08C55"}},
+                                         "White marble": {"set": {OUTER_WALLS: "#E9E8E2", WALL_JOINTS: "#BDBCB4", COLUMNS_AND_TRIM: "#F4F3EE"}},
+                                         "Dark brownstone": {"set": {OUTER_WALLS: "#8A5A44", WALL_JOINTS: "#5E3A2C"}}}},
+    "GB_SchoolWing_01": {"base": "Red brick", "parts": {OUTER_WALLS: "brick", OUTER_TRIM: "stucco", EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light",
+                                                       "Roof": "shingle", INSIDE_WALLS: "linen", WALL_BANDS: "tile_green", "Room floors": "tan",
+                                                       "Hall floors": "siding_grey"},
+                         "presets": {"Buff brick": {"set": {OUTER_WALLS: "#C9A66B"}}, "Brown brick": {"set": {OUTER_WALLS: "#7A5038"}},
+                                     "Painted white": {"set": {OUTER_WALLS: "#E9E6DC", OUTER_TRIM: "#A9A398"}},
+                                     "Blue-gray": {"set": {OUTER_WALLS: "#7D8E9E"}}}},
     # The buildings' own paints: the walls come first (the floor is the biggest surface, so the automatic pick would offer it first).
     "FM_Farmhouse_01": {"base": AS_BUILT, "parts": {"Walls": "paint_white", DOOR_PART: "barn_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "porcelain"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
     "FM_Farmhouse_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "stucco", DOOR_PART: "fabric_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "linen"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
@@ -1114,6 +1165,7 @@ _a("GN_CatTuxedo_faceted_01", "Cat, tuxedo", CAT_TYPE, "pet cat animal quadruped
 _a("GN_CatCalico_faceted_01", "Cat, calico", CAT_TYPE, "pet cat animal quadruped calico orange black white", "cat")
 _a("GN_CatSiamese_faceted_01", "Cat, Siamese", CAT_TYPE, "pet cat animal quadruped siamese cream brown points", "cat")
 _a("GN_CatKitten_faceted_01", "Kitten", CAT_TYPE, "pet cat animal quadruped kitten young small cream tabby")
+_a("GN_Hamster_01", "Hamster", "animals/pet/hamster", "pet hamster syrian golden rodent small science classroom cage animal quadruped")
 _a("GN_Raccoon_faceted_01", "Raccoon", "animals/wild/raccoon", "wild woodland suburban raccoon mask grey ringed-tail animal quadruped")
 _a("GN_Opossum_faceted_01", "Opossum", "animals/wild/opossum", "wild woodland suburban opossum possum grey white pink animal quadruped")
 _a("GN_Skunk_faceted_01", "Skunk", "animals/wild/skunk", "wild woodland suburban skunk black white striped animal quadruped")
@@ -1421,6 +1473,10 @@ _a("GB_TownHouse_Damaged_01", "Town house, wrecked", "building/town/house", "urb
 _a("GB_Diner_01", "Diner", "building/town/diner", "retro town restaurant cream exterior new", "diner")
 _a("GB_Diner_Damaged_01", "Diner, wrecked", "building/town/diner", "retro town restaurant exterior damaged abandoned ruined", "diner")
 # building kit and nature
+_a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-story interior enterable walk-through stairs elevator new")
+_a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theater stone columns three-story interior enterable walk-through stairs elevator new")
+_a("GB_Skyscraper_01", "Glass tower", "building/civic/skyscraper", "urban office skyscraper tower glass twenty-four-story interior enterable walk-through stairs elevators terrace new")
+_a("GB_Hospital_01", "Community hospital", "building/civic/hospital", "town hospital emergency four-story interior enterable walk-through stairs elevators helipad new")
 _a("GK_Wall_Window_Brick_01", "Window wall, brick", "building/kit/wall-window", "urban brick red new modular", "wall-window")
 _a("GK_Wall_Window_Barn_01", "Window wall, siding", "building/kit/wall-window", "rural barn red new modular", "wall-window")
 _a("GK_Door_Exterior_01", "Exterior door", "building/kit/door", "classic wood new modular")
@@ -1597,4 +1653,13 @@ import catalog_terrain  # noqa: E402
 BUILD.update(catalog_terrain.BUILD_TERRAIN)
 PAINTS.update(catalog_terrain.PAINTS_TERRAIN)
 for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== School (tools/catalog_school.py) ===============================================================================
+import catalog_school  # noqa: E402
+
+BUILD.update(catalog_school.BUILD_SCHOOL)
+PAINTS.update(catalog_school.PAINTS_SCHOOL)
+for _id, _r in catalog_school.ASSETS_SCHOOL.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
