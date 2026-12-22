@@ -1768,3 +1768,11 @@ import catalog_emergency  # noqa: E402
 BUILD.update(catalog_emergency.BUILD_EMERGENCY)
 for _id, _r in catalog_emergency.ASSETS_EMERGENCY.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Small finds (tools/catalog_finds.py) ============================================================================
+import catalog_finds  # noqa: E402
+
+BUILD.update(catalog_finds.BUILD_FINDS)
+PAINTS.update(catalog_finds.PAINTS_FINDS)
+for _id, _r in catalog_finds.ASSETS_FINDS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

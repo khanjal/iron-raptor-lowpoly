@@ -732,3 +732,10 @@ marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game 
   coplanar pairs: the quarter panels against the rear pillar (same color), the rear bumper irons against the tail panel's underside
   (seen only from under the car) and the driveshaft in the differential (same color). The new cars built on those bodies add seating
   of the same kind.
+
+## Small finds (2026-12-22)
+
+- Fifteen models (`art/scripts/small_finds.py`, brief `docs/assets/briefs/small-finds.md`): three garden gnomes, five US warning signs, 28 and 18 inch traffic cones, two cow bells with a swinging clapper, and three paint tins.
+- `RS_IceCreamFreezer_01`'s lids now lift from the server's side and hinge towards the sneeze guard (80 degrees, so they stay clear of it). The other serving counters and cases were checked and open the right way.
+- Seen and not changed: `RS_HostStand_01`'s top slants down towards the guest's side, so the booking pages face away from the host.
+- The site goes to 1,682 models.

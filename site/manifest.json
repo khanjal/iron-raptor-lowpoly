@@ -53070,6 +53070,238 @@
    ]
   },
   {
+   "id": "GD_Gnome_Fishing_01",
+   "name": "Garden gnome fishing",
+   "type": "decor/garden/gnome",
+   "tags": [
+    "brown-coat-blue-hat",
+    "fishing",
+    "garden",
+    "gnome",
+    "green-coat-red-hat",
+    "lawn",
+    "new",
+    "ornament",
+    "red-coat",
+    "red-coat-green-hat",
+    "toadstool",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1380,
+   "size": [
+    0.26,
+    0.48,
+    0.414
+   ],
+   "glb": "models/GD_Gnome_Fishing_01.glb",
+   "thumb": "thumbs/GD_Gnome_Fishing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Gnome_Lantern_01",
+    "GD_Gnome_Shovel_01"
+   ],
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Hat",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red coat",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green coat, red hat",
+     "hex": "#5E7F5A",
+     "swap": {
+      "13": "#5E7F5A",
+      "57": "#A8453A"
+     }
+    },
+    {
+     "name": "Red coat, green hat",
+     "hex": "#B8443B",
+     "swap": {
+      "13": "#B8443B",
+      "57": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Brown coat, blue hat",
+     "hex": "#7A5A44",
+     "swap": {
+      "13": "#7A5A44",
+      "57": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Gnome_Lantern_01",
+   "name": "Garden gnome with a lantern",
+   "type": "decor/garden/gnome",
+   "tags": [
+    "blue-coat",
+    "brown-coat-blue-hat",
+    "garden",
+    "gnome",
+    "green-coat-red-hat",
+    "lantern",
+    "lawn",
+    "new",
+    "ornament",
+    "red-coat-green-hat",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1140,
+   "size": [
+    0.274,
+    0.465,
+    0.24
+   ],
+   "glb": "models/GD_Gnome_Lantern_01.glb",
+   "thumb": "thumbs/GD_Gnome_Lantern_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Gnome_Shovel_01",
+    "GD_Gnome_Fishing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Hat",
+     "swatch": 138,
+     "hex": "#A8453A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue coat",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Green coat, red hat",
+     "hex": "#5E7F5A",
+     "swap": {
+      "63": "#5E7F5A",
+      "138": "#A8453A"
+     }
+    },
+    {
+     "name": "Red coat, green hat",
+     "hex": "#B8443B",
+     "swap": {
+      "63": "#B8443B",
+      "138": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Brown coat, blue hat",
+     "hex": "#7A5A44",
+     "swap": {
+      "63": "#7A5A44",
+      "138": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Gnome_Shovel_01",
+   "name": "Garden gnome with a shovel",
+   "type": "decor/garden/gnome",
+   "tags": [
+    "brown-coat-blue-hat",
+    "garden",
+    "gnome",
+    "green-coat",
+    "green-coat-red-hat",
+    "lawn",
+    "new",
+    "ornament",
+    "red-coat-green-hat",
+    "shovel",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1056,
+   "size": [
+    0.24,
+    0.465,
+    0.246
+   ],
+   "glb": "models/GD_Gnome_Shovel_01.glb",
+   "thumb": "thumbs/GD_Gnome_Shovel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Gnome_Lantern_01",
+    "GD_Gnome_Fishing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Hat",
+     "swatch": 138,
+     "hex": "#A8453A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green coat",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Green coat, red hat",
+     "hex": "#5E7F5A",
+     "swap": {
+      "56": "#5E7F5A",
+      "138": "#A8453A"
+     }
+    },
+    {
+     "name": "Red coat, green hat",
+     "hex": "#B8443B",
+     "swap": {
+      "56": "#B8443B",
+      "138": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Brown coat, blue hat",
+     "hex": "#7A5A44",
+     "swap": {
+      "56": "#7A5A44",
+      "138": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GH_Kettle_01",
    "name": "Kettle",
    "type": "decor/kitchenware/kettle",
@@ -56954,6 +57186,176 @@
      "part": "Box",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "FM_CowBell_01",
+   "name": "Steel cow bell",
+   "type": "farm/tools/cowbell",
+   "tags": [
+    "bell",
+    "black",
+    "cattle",
+    "clapper",
+    "cow",
+    "farm",
+    "galvanized",
+    "new",
+    "ranch",
+    "red",
+    "rusty",
+    "steel"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 232,
+   "size": [
+    0.132,
+    0.18,
+    0.08
+   ],
+   "glb": "models/FM_CowBell_01.glb",
+   "thumb": "thumbs/FM_CowBell_01.png",
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.142,
+      -0.0
+     ],
+     "limit": 22.0,
+     "rest": 0.0,
+     "label": "Clapper",
+     "short": "Clapper",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "FM_CowBell_02"
+   ],
+   "interactions": "models/FM_CowBell_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Bell",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Rusty",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "47": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Galvanized",
+     "hex": "#A9B4BC",
+     "swap": {
+      "47": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "47": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FM_CowBell_02",
+   "name": "Brass cow bell on a strap",
+   "type": "farm/tools/cowbell",
+   "tags": [
+    "bell",
+    "black-strap",
+    "brass",
+    "brown-strap",
+    "cattle",
+    "clapper",
+    "cow",
+    "farm",
+    "leather",
+    "new",
+    "red-strap"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 564,
+   "size": [
+    0.116,
+    0.191,
+    0.113
+   ],
+   "glb": "models/FM_CowBell_02.glb",
+   "thumb": "thumbs/FM_CowBell_02.png",
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.082,
+      -0.0
+     ],
+     "limit": 22.0,
+     "rest": 0.0,
+     "label": "Clapper",
+     "short": "Clapper",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "FM_CowBell_01"
+   ],
+   "interactions": "models/FM_CowBell_02.interactions.json",
+   "paintable": [
+    {
+     "part": "Strap",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown strap",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black strap",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red strap",
+     "hex": "#B8443B",
+     "swap": {
+      "126": "#B8443B"
+     }
     }
    ]
   },
@@ -101276,9 +101678,9 @@
      "pivot": [
       -0.303,
       0.912,
-      -0.306
+      0.298
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0,
      "label": "Lid 1",
      "short": "1",
@@ -101294,9 +101696,9 @@
      "pivot": [
       0.303,
       0.912,
-      -0.306
+      0.298
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0,
      "label": "Lid 2",
      "short": "2",
@@ -162192,6 +162594,125 @@
    ]
   },
   {
+   "id": "GR_TrafficCone_02",
+   "name": "Traffic cone, 28 inch",
+   "type": "street/barriers/cone",
+   "tags": [
+    "cone",
+    "lime",
+    "new",
+    "orange",
+    "road",
+    "safety",
+    "traffic",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 300,
+   "size": [
+    0.36,
+    0.71,
+    0.36
+   ],
+   "glb": "models/GR_TrafficCone_02.glb",
+   "thumb": "thumbs/GR_TrafficCone_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_TrafficCone_03"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#D6E04A",
+     "swap": {
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficCone_03",
+   "name": "Traffic cone, 18 inch",
+   "type": "street/barriers/cone",
+   "tags": [
+    "cone",
+    "lime",
+    "new",
+    "orange",
+    "road",
+    "safety",
+    "small",
+    "traffic",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 236,
+   "size": [
+    0.26,
+    0.46,
+    0.26
+   ],
+   "glb": "models/GR_TrafficCone_03.glb",
+   "thumb": "thumbs/GR_TrafficCone_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_TrafficCone_02"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#D6E04A",
+     "swap": {
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_CrowdBarrier_01",
    "name": "Crowd control barrier",
    "type": "street/barriers/crowd",
@@ -166174,6 +166695,291 @@
    ]
   },
   {
+   "id": "GR_Sign_Merge_01",
+   "name": "Merging traffic sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "diamond",
+    "green-post",
+    "highway",
+    "lane",
+    "merge",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "traffic",
+    "warning"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 204,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Merge_01.glb",
+   "thumb": "thumbs/GR_Sign_Merge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_StopAhead_01",
+    "GR_Sign_SignalAhead_01",
+    "GR_Sign_TwoWay_01",
+    "GR_Sign_RoadWork_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_RoadWork_01",
+   "name": "Road work sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "construction",
+    "diamond",
+    "green-post",
+    "metal-post",
+    "new",
+    "orange",
+    "road",
+    "sign",
+    "traffic",
+    "warning",
+    "worker",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 292,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_RoadWork_01.glb",
+   "thumb": "thumbs/GR_Sign_RoadWork_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_StopAhead_01",
+    "GR_Sign_SignalAhead_01",
+    "GR_Sign_TwoWay_01",
+    "GR_Sign_Merge_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_SignalAhead_01",
+   "name": "Signal ahead sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "ahead",
+    "diamond",
+    "green-post",
+    "light",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "signal",
+    "traffic",
+    "warning"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 328,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_SignalAhead_01.glb",
+   "thumb": "thumbs/GR_Sign_SignalAhead_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_StopAhead_01",
+    "GR_Sign_TwoWay_01",
+    "GR_Sign_Merge_01",
+    "GR_Sign_RoadWork_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_StopAhead_01",
+   "name": "Stop ahead sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "ahead",
+    "diamond",
+    "green-post",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "stop",
+    "traffic",
+    "warning"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 244,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_StopAhead_01.glb",
+   "thumb": "thumbs/GR_Sign_StopAhead_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_SignalAhead_01",
+    "GR_Sign_TwoWay_01",
+    "GR_Sign_Merge_01",
+    "GR_Sign_RoadWork_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_TwoWay_01",
+   "name": "Two-way traffic sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "arrows",
+    "diamond",
+    "green-post",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "traffic",
+    "two",
+    "warning",
+    "way"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 208,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_TwoWay_01.glb",
+   "thumb": "thumbs/GR_Sign_TwoWay_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_StopAhead_01",
+    "GR_Sign_SignalAhead_01",
+    "GR_Sign_Merge_01",
+    "GR_Sign_RoadWork_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_Sign_Warning_01",
    "name": "Radiation warning sign",
    "type": "street/signs/yard",
@@ -167890,6 +168696,238 @@
      "part": "Paint drip",
      "swatch": 42,
      "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GT_PaintCan_02",
+   "name": "Paint tin, quart",
+   "type": "tools/workshop/paint-can",
+   "tags": [
+    "blue",
+    "can",
+    "garage",
+    "green",
+    "metal",
+    "new",
+    "paint",
+    "quart",
+    "red",
+    "shed",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 612,
+   "size": [
+    0.112,
+    0.126,
+    0.109
+   ],
+   "glb": "models/GT_PaintCan_02.glb",
+   "thumb": "thumbs/GT_PaintCan_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GT_PaintCan_03",
+    "GT_PaintCan_04"
+   ],
+   "paintable": [
+    {
+     "part": "Label stripes",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GT_PaintCan_03",
+   "name": "Paint pail, five gallon",
+   "type": "tools/workshop/paint-can",
+   "tags": [
+    "blue",
+    "bucket",
+    "five",
+    "gallon",
+    "garage",
+    "green",
+    "new",
+    "pail",
+    "paint",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 852,
+   "size": [
+    0.314,
+    0.372,
+    0.351
+   ],
+   "glb": "models/GT_PaintCan_03.glb",
+   "thumb": "thumbs/GT_PaintCan_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GT_PaintCan_02",
+    "GT_PaintCan_04"
+   ],
+   "paintable": [
+    {
+     "part": "Label stripes",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GT_PaintCan_04",
+   "name": "Open paint tin with brush",
+   "type": "tools/workshop/paint-can",
+   "tags": [
+    "blue",
+    "brush",
+    "can",
+    "garage",
+    "green",
+    "lid",
+    "new",
+    "open",
+    "paint",
+    "red",
+    "shed",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1072,
+   "size": [
+    0.405,
+    0.192,
+    0.18
+   ],
+   "glb": "models/GT_PaintCan_04.glb",
+   "thumb": "thumbs/GT_PaintCan_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GT_PaintCan_02",
+    "GT_PaintCan_03"
+   ],
+   "paintable": [
+    {
+     "part": "Label stripes",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
     }
    ]
   },

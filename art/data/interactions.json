@@ -1364,6 +1364,38 @@
     }
    }
   },
+  "FM_CowBell_01": {
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.142
+     ],
+     "limit": 22.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_CowBell_02": {
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.082
+     ],
+     "limit": 22.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "FM_DogHouse_01": {
    "parts": {},
    "slots": {
@@ -61332,10 +61364,10 @@
      "axis": "x",
      "pivot": [
       -0.303,
-      0.306,
+      -0.298,
       0.912
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0
     },
     "Lid_2": {
@@ -61343,10 +61375,10 @@
      "axis": "x",
      "pivot": [
       0.303,
-      0.306,
+      -0.298,
       0.912
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0
     }
    },
