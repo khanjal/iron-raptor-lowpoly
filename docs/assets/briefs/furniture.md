@@ -91,7 +91,7 @@ Everything that opens is hollow and empty. Each place a game can put items is a 
 | `GI_Dresser_01` | Drawer3 | Drawer3 | 102 x 45 x 20 |
 | `GI_Dresser_01` | Top |  | 110 x 40 x 40 |
 | `GI_Locker_01` | Shelf |  | 32 x 40 x 30 |
-| `GI_Locker_01` | Floor |  | 32 x 40 x 125 |
+| `GI_Locker_01` | Floor |  | 32 x 40 x 123 |
 | `GI_MedicineCabinet_01` | ShelfLow |  | 34 x 10 x 15 |
 | `GI_MedicineCabinet_01` | ShelfHigh |  | 34 x 10 x 12 |
 | `GI_Nightstand_01` | Drawer1 | Drawer1 | 30 x 35 x 16 |

@@ -15336,7 +15336,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 776,
    "size": [
     0.315,
     0.365,
@@ -15386,7 +15386,7 @@
    "triangles": 528,
    "size": [
     1.24,
-    1.902,
+    1.906,
     0.64
    ],
    "glb": "models/GO_Whiteboard_Stand_01.glb",
@@ -15425,7 +15425,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 320,
+   "triangles": 316,
    "size": [
     1.502,
     1.883,
@@ -15502,7 +15502,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 472,
+   "triangles": 468,
    "size": [
     0.44,
     0.78,
@@ -15678,7 +15678,7 @@
    "size": [
     2.139,
     0.922,
-    1.269
+    1.273
    ],
    "glb": "models/GH_Sofa_Damaged_01.glb",
    "thumb": "thumbs/GH_Sofa_Damaged_01.png",
@@ -16024,7 +16024,7 @@
    "triangles": 720,
    "size": [
     1.23,
-    1.548,
+    1.545,
     0.34
    ],
    "glb": "models/GH_Bookcase_Modern_01.glb",
@@ -16418,7 +16418,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 480,
+   "triangles": 496,
    "size": [
     0.411,
     1.8,
@@ -16866,9 +16866,9 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 428,
+   "triangles": 476,
    "size": [
-    0.602,
+    0.608,
     0.224,
     0.436
    ],
@@ -16943,7 +16943,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Toy figure",
+     "part": "Block and rattle",
      "swatch": 13,
      "hex": "#B8443B"
     },
