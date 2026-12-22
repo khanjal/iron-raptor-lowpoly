@@ -4,7 +4,9 @@ import io
 import os
 import tempfile
 import unittest
+from unittest import mock
 
+from tests import inworkers
 from tools import run_tests
 
 HEAD = "import unittest\n\n\nclass T(unittest.TestCase):\n"
@@ -57,6 +59,16 @@ class RunTests(unittest.TestCase):
         found = [name[:-3] for _, _, names in os.walk(folder) for name in names if name.startswith("test") and name.endswith(".py")]
         self.assertEqual(sorted(found), sorted(run_tests.modules(folder)))
         self.assertLessEqual(set(run_tests.SLOW), set(run_tests.modules(folder)))
+
+    def test_a_persons_computer_is_not_filled_up(self):
+        """GitHub gives every core; elsewhere a few processes must do, unless somebody asks for more."""
+        with mock.patch("os.cpu_count", return_value=32):
+            self.assertEqual((run_tests.at_a_time({}), inworkers.workers({})), (3, 4))
+            self.assertEqual((run_tests.at_a_time({"GITHUB_ACTIONS": "true"}), inworkers.workers({"GITHUB_ACTIONS": "true"})), (32, 16))
+            self.assertEqual(inworkers.workers({"LOWPOLY_WORKERS": "7"}), 7)
+            self.assertEqual(inworkers.workers({"LOWPOLY_WORKERS": "0"}), 4)
+        with mock.patch("os.cpu_count", return_value=2):
+            self.assertEqual((run_tests.at_a_time({}), inworkers.workers({})), (2, 2))
 
 
 if __name__ == "__main__":

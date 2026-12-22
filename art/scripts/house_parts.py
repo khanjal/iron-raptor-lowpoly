@@ -129,19 +129,19 @@ def picture_window(body, loc, size, depth, colours):
         loc.box(body, (a - 0.025, a + 0.025), (mid - 0.022, mid + 0.022), (f - 0.005, height - f + 0.005), frame)
 
 
-def window_trim(body, loc, size, colours, head=True):
-    """Boards round a window and a sill under it. loc as for the window."""
+def window_trim(body, loc, size, colours, head=True, proud=PROUD):
+    """Boards round a window and a sill under it. loc as for the window; proud: how far they stand off the wall."""
     width, height = size
     for a in ((-SURROUND, 0.0), (width, width + SURROUND)):
-        loc.box(body, a, (0.0, PROUD), (0.0, height), colours[TRIM])
+        loc.box(body, a, (0.0, proud), (0.0, height), colours[TRIM])
     if head:
-        window_head(body, loc, size, colours)
+        window_head(body, loc, size, colours, proud)
     bp.window_sill(body, loc, width, 0.14, colours)
 
 
-def window_head(body, loc, size, colours):
+def window_head(body, loc, size, colours, proud=PROUD):
     width, height = size
-    loc.box(body, (-SURROUND - 0.02, width + SURROUND + 0.02), (0.0, PROUD + 0.012), (height, height + 0.11), colours[TRIM])
+    loc.box(body, (-SURROUND - 0.02, width + SURROUND + 0.02), (0.0, proud + 0.012), (height, height + 0.11), colours[TRIM])
 
 
 def shutter_spans(u0, width):
@@ -195,13 +195,13 @@ bp.LEAVES["front"] = front_leaf
 bp.LEAVES["panel"] = bp.LEAVES["bath"] = panel_leaf
 
 
-def door_trim(body, loc, half, height, colours):
+def door_trim(body, loc, half, height, colours, proud=PROUD):
     """Flat pilasters and a head with a cap round a front door's opening, `half` wide each side of a = 0; z from the floor."""
     trim = colours[TRIM]
     for side in (-1, 1):
-        loc.box(body, tuple(sorted((side * half, side * (half + 0.14)))), (-SINK, PROUD + 0.01), (0.0, height), trim)
-    loc.box(body, (-half - 0.14, half + 0.14), (-SINK, PROUD + 0.02), (height, height + 0.16), trim)
-    loc.box(body, (-half - 0.19, half + 0.19), (-SINK, PROUD + 0.05), (height + 0.16, height + 0.22), trim)
+        loc.box(body, tuple(sorted((side * half, side * (half + 0.14)))), (-SINK, proud + 0.01), (0.0, height), trim)
+    loc.box(body, (-half - 0.14, half + 0.14), (-SINK, proud + 0.02), (height, height + 0.16), trim)
+    loc.box(body, (-half - 0.19, half + 0.19), (-SINK, proud + 0.05), (height + 0.16, height + 0.22), trim)
 
 
 # ===== Chimney ==========================================================================================================
