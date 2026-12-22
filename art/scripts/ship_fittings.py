@@ -72,25 +72,33 @@ def screen_slab(p, at, rect, colour, base, marks):
         p.poly(paint, [at(u, v, False) for u, v in poly], facing=out)
 
 
+def solid_piece(poly):
+    """A polygon with some area, not a sliver left by a cut along its edge."""
+    return len(poly) > 2 and abs(area(poly)) > 1e-8
+
+
+def cut_piece(old, poly, paint, shape):
+    """One (u, v) piece cut by one mark (anticlockwise): what lies outside keeps the colour `old`, what lies inside takes `paint`."""
+    kept, inside = [], poly
+    for k, b in enumerate(shape):
+        outside = clip_half(inside, shape[k - 1], b, -1)
+        if solid_piece(outside):
+            kept.append((old, outside))
+        inside = clip_half(inside, shape[k - 1], b, 1)
+        if len(inside) < 3:
+            break
+    if solid_piece(inside):
+        kept.append((paint, inside))
+    return kept
+
+
 def split_shapes(corners, base, marks):
     """A convex (u, v) polygon cut by the marks: [(colour, convex polygon)] that cover it once."""
     pieces = [(base, corners)]
     for paint, shape in marks:
         if area(shape) < 0:
             shape = shape[::-1]
-        kept = []
-        for old, poly in pieces:
-            inside = poly
-            for k, b in enumerate(shape):
-                outside = clip_half(inside, shape[k - 1], b, -1)
-                if len(outside) > 2 and abs(area(outside)) > 1e-8:
-                    kept.append((old, outside))
-                inside = clip_half(inside, shape[k - 1], b, 1)
-                if len(inside) < 3:
-                    break
-            if len(inside) > 2 and abs(area(inside)) > 1e-8:
-                kept.append((paint, inside))
-        pieces = kept
+        pieces = [new for old, poly in pieces for new in cut_piece(old, poly, paint, shape)]
     return pieces
 
 
