@@ -2,31 +2,29 @@
 
 Plain data; catalog_sea.py adds it to its own tables. KINDS: key -> (id, asset row, paints).
 """
+from catalog_sea_paint import paint as _paint
 
 FLOAT_GROUP, WEED_GROUP, TRAP_GROUP = "gn-float", "gn-seaweed", "gn-trap"
 _FLOAT, _NET, _TRAP = "equipment/fishing/float", "equipment/fishing/net", "equipment/fishing/trap"
-_ROPE, _ROPE_DARK, _GLASS, _PAPER, _CORK, _FLOATS, _WOOD, _BAIT = "Rope", "Knots", "Glass", "Paper", "Cork", "Floats", "Wood", "Bait"
+_ROPE, _ROPE_DARK, _PAPER, _FLOATS, _BAIT = "Rope", "Knots", "Paper", "Floats", "Bait"
+_BALL, _BOTTLE, _SLATS = "Ball", "Bottle", "Slats"
 _WEED, _BLADDERS, _STALK = "Fronds", "Bladders", "Stalk"
 _TAN, _BROWN, _STRAW, _ORANGE = "tan", "fabric_brown", "straw", "food_orange"
 _RED, _BLUE, _GREEN = "Red", "Blue", "Green"
-_TOP = "Top"
-_UNDER = "Under"
+_TOP = "Upper half"
+_UNDER = "Lower half"
 _ENDS = "Ends"
 _BODY = "Body"
 _NETTING = "Net"
-_UNDER_NET = "Under net"
-_WIRE = "Wire"
+_UNDER_NET = "Inner folds"
+_WIRE = "Cage"
 _POUCH = "Pouch"
 _EDGES = "Edges"
 _BARK = "bark"
-_DARK_FRONDS = "Dark fronds"
+_DARK_FRONDS = "Old fronds"
 _BLADES = "Blades"
-_PALE_BLADES = "Pale blades"
+_PALE_BLADES = "Young blades"
 _BRICK_DARK = "#8E2F2A"
-
-
-def _paint(base, parts, presets):
-    return {"base": base, "parts": parts, "presets": {name: {"set": colours} for name, colours in presets.items()}}
 
 
 def _row(name, kind, tags, group=None):
@@ -38,11 +36,11 @@ KINDS = {
         "White", {_TOP: "porcelain", _UNDER: "egg_white"},
         {"Pink": {_TOP: "#F2D4CE", _UNDER: "#E2B8B0"}, "Black": {_TOP: "#4A4A58", _UNDER: "#2B2B36"}, "Golden": {_TOP: "#F0DCA0", _UNDER: "#D9C074"}})),
     "glass_float": ("GN_Float_Glass_01", _row("Glass net float", _FLOAT, "float buoy glass net rope green weathered", FLOAT_GROUP), _paint(
-        _GREEN, {_GLASS: "clear_green", _ROPE: _STRAW, _ROPE_DARK: _TAN},
-        {"Aqua": {_GLASS: "#5DAEDC"}, "Amber": {_GLASS: "#C8862A"}})),
+        _GREEN, {_BALL: "clear_green", _ROPE: _STRAW, _ROPE_DARK: _TAN},
+        {"Aqua": {_BALL: "#5DAEDC"}, "Amber": {_BALL: "#C8862A"}})),
     "cork_float": ("GN_Float_Cork_01", _row("Cork float", _FLOAT, "float cork rope weathered", FLOAT_GROUP), _paint(
-        "Cork", {_CORK: _TAN, _ENDS: _BROWN, _ROPE: _STRAW},
-        {_RED: {_CORK: "#B8443B", _ENDS: _BRICK_DARK}, "White": {_CORK: "#E6E2D6", _ENDS: "#B9B6B0"}})),
+        "Cork", {_BODY: _TAN, _ENDS: _BROWN, _ROPE: _STRAW},
+        {_RED: {_BODY: "#B8443B", _ENDS: _BRICK_DARK}, "White": {_BODY: "#E6E2D6", _ENDS: "#B9B6B0"}})),
     "plastic_float": ("GN_Float_Plastic_01", _row("Plastic buoy", _FLOAT, "float buoy plastic orange new", FLOAT_GROUP), _paint(
         "Orange", {_BODY: _ORANGE, "Band": "label_white", "Fittings": "metal_dark", _ROPE: _STRAW},
         {_RED: {_BODY: "#C8302A"}, _BLUE: {_BODY: "#2F5F9F"}, "Yellow": {_BODY: "#E8C432"}})),
@@ -50,14 +48,14 @@ KINDS = {
         "Teal", {_NETTING: "trailer_teal", _UNDER_NET: "roof_green", "Edge rope": _STRAW, _FLOATS: _TAN, "Float ends": _BROWN},
         {_GREEN: {_NETTING: "#5E8C4A", _UNDER_NET: "#3F5F32"}, "Grey": {_NETTING: "#9A9A94", _UNDER_NET: "#62625E"}})),
     "lobster_pot": ("GN_LobsterPot_01", _row("Lobster pot", _TRAP, "lobster pot creel wood trap harbour weathered", TRAP_GROUP), _paint(
-        "Weathered", {_WOOD: "wood_grey", "Frame": "wood_dark", "Netting": _STRAW, "Mouth ring": _TAN, _BAIT: _ORANGE},
-        {"New wood": {_WOOD: "#C49A5E", "Frame": "#8A6A3A"}, "Green net": {"Netting": "#5E8C4A", "Mouth ring": "#3F5F32"}})),
+        "Weathered", {_SLATS: "wood_grey", "Frame": "wood_dark", "Netting": _STRAW, "Mouth ring": _TAN, _BAIT: _ORANGE},
+        {"New wood": {_SLATS: "#C49A5E", "Frame": "#8A6A3A"}, "Green net": {"Netting": "#5E8C4A", "Mouth ring": "#3F5F32"}})),
     "crab_trap": ("GN_CrabTrap_01", _row("Crab trap", _TRAP, "crab trap cage wire harbour new", TRAP_GROUP), _paint(
         "Galvanised", {_WIRE: "metal_galv", _BAIT: _ORANGE},
         {"Rusty": {_WIRE: "#8A5A3A"}, _GREEN: {_WIRE: "#4F6A32"}})),
     "message_bottle": ("GN_MessageBottle_01", _row("Message in a bottle", "nature/shore/bottle", "bottle glass message letter paper weathered"), _paint(
-        "Clear", {_GLASS: "clear_glass", _PAPER: "paper", "Paper ends": _TAN, "String": "fabric_red"},
-        {_GREEN: {_GLASS: "#3E8F55"}, "Brown": {_GLASS: "#7A4F2A"}})),
+        "Clear", {_BOTTLE: "clear_glass", _PAPER: "paper", "Paper ends": _TAN, "String": "fabric_red"},
+        {_GREEN: {_BOTTLE: "#3E8F55"}, "Brown": {_BOTTLE: "#7A4F2A"}})),
     "egg_case": ("GN_EggCase_01", _row("Mermaid's purse", "nature/shore/egg-case", "egg case skate ray purse weathered"), _paint(
         "Black-brown", {_POUCH: "dark_brown", _EDGES: _BARK},
         {"Olive": {_POUCH: "#6F7F4A", _EDGES: "#4F5F32"}, "Amber": {_POUCH: "#9A6A2A", _EDGES: "#6B4A1E"}})),

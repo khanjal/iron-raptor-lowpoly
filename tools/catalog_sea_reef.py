@@ -2,6 +2,7 @@
 
 Plain data; catalog_sea.py adds it to its own tables. KINDS: key -> (id, asset row, paints). GROUPS: the earlier models that join a kind's variants.
 """
+from catalog_sea_paint import paint as _paint
 
 SHELL_GROUP, CORAL_GROUP, URCHIN_GROUP, ANEMONE_GROUP = "gn-seashell", "gn-coral", "gn-urchin", "gn-anemone"
 _SEA = "animals/sea/"
@@ -33,13 +34,9 @@ _BRICK = "#B8443B"
 _BRICK_DARK = "#8E2F2A"
 _PLUM = "#6E4FA0"
 # the colours a coral comes in: (the living branches or face, its paler tips, its shaded face)
-_CORAL_COLOURS = {_TAN: ("#C49A5E", "#E8DDBE", "#B79A6A"), _PURPLE: ("#7A58A8", "#D0C0E8", "#5E4488"),
+_CORAL_COLOURS = {_TAN: ("#C49A5E", "#F0D29A", "#B79A6A"), _PURPLE: ("#7A58A8", "#D0C0E8", "#5E4488"),
                   _PINK: ("#D9788C", "#F2D4CE", "#B85C74"), _GREEN: ("#9AAE45", "#E2EDA0", "#748A36"),
                   _WHITE: ("#EDEBE2", "#F7F5EC", "#CFCCC0")}
-
-
-def _paint(base, parts, presets):
-    return {"base": base, "parts": parts, "presets": {name: {"set": colours} for name, colours in presets.items()}}
 
 
 def _coral(base, parts, main, tip, shade=None):
@@ -70,7 +67,7 @@ def _reef(name, tags):
 
 
 _COWRIE = _paint(
-        "Tiger", {_BACK: "golden", "Sides": _TAN_SWATCH, _SPOTS: _BROWN_COAT, "Teeth": _PORCELAIN, "Margin": _CREAM},
+        "Tiger", {_BACK: "golden", "Sides": _TAN_SWATCH, _SPOTS: _BROWN_COAT, "Teeth": _PORCELAIN, "Base edge": _CREAM},
         {"Pale": {_BACK: "#E8DDBE", "Sides": "#EBDDB5", _SPOTS: "#C49A5E"}, "Dark": {_BACK: "#7A4A2E", _SPOTS: "#2B2626"}})
 
 KINDS = {
@@ -81,12 +78,13 @@ KINDS = {
         _BROWN, {_SPINES: "rust", _BODY: _BROWN_COAT, "Spine collars": _HORN, _TIPS: "rust_dark"},
         {_RED: {_SPINES: _BRICK, _BODY: "#6B3A28", _TIPS: _BRICK_DARK}})),
     "urchin_test": ("GN_SeaUrchin_Test_01", _row("Sea urchin shell", _URCHIN, "urchin beach shore shell pink", URCHIN_GROUP), _paint(
-        _PINK, {_SHELL: "fabric_pink", _BANDS: "terracotta", "Lines": _HORN, "Knobs": _CREAM, "Apex": _BROWN_COAT},
+        _PINK, {_SHELL: "fabric_pink", _BANDS: "terracotta", "Lines": _HORN, "Knobs": _CREAM, "Crown": _BROWN_COAT},
         {_LEAF: {_SHELL: "#8FA878", _BANDS: "#5E7F5A"}, _PURPLE: {_SHELL: "#A88AC0", _BANDS: _PLUM}})),
     _ANEMONE: ("GN_Anemone_01", _row("Sea anemone", _ANEMONE, "animal reef anemone tentacles purple", ANEMONE_GROUP), _paint(
-        "Purple tips", {_ARMS: _HORN, _TIPS: "alien_violet", _COLUMN: _BROWN_WOOD, _DISC: _TAN_SWATCH, "Mouth": "straw"},
+        "Purple tips", {_ARMS: _HORN, _TIPS: "alien_violet", _COLUMN: (_BROWN_WOOD, _DARK), _DISC: _TAN_SWATCH, "Mouth": "straw"},
         {_LEAF: {_ARMS: "#9CCB6A", _TIPS: "#E2EDA0", _COLUMN: "#4F6A32", _DISC: "#6E8C4A"},
-         _RED: {_ARMS: "#E08A70", _TIPS: "#F2D4CE", _COLUMN: _BRICK_DARK, _DISC: _BRICK}})),
+         _RED: {_ARMS: "#E08A70", _TIPS: "#F2D4CE", _COLUMN: _BRICK_DARK, _DISC: _BRICK}},
+        {_LEAF: {_DARK: "#2F4020"}, _RED: {_DARK: "#5A1E1C"}})),
     "closed_anemone": ("GN_Anemone_Closed_01", _row("Sea anemone, closed", _ANEMONE, "animal reef shore anemone beadlet red", ANEMONE_GROUP),
                        _paint(_RED, {_BODY: "cloth_red", _STRIPES: _FABRIC_RED, _EDGE: "barn_red", "Foot line": "tile_blue"},
                               {_LEAF: {_BODY: "#4F7A32", _STRIPES: "#5E8C4A", _EDGE: "#3F5F32"},
@@ -106,7 +104,7 @@ KINDS = {
                      _coral(_TAN, {_BRANCHES: _TAN_SWATCH, _TIPS: _HORN, _BASE: _BROWN_WOOD}, _BRANCHES, _TIPS)),
     "feather_fan": ("GN_Coral_Fan_02", _reef("Feather sea fan", "fan tall red"), _coral(_RED, {"Fan": _FABRIC_RED}, "Fan", None)),
     "razor_clam": ("GN_Shell_Razor_01", _shell("Razor clam shell", "clam long brown"), _paint(
-        _BROWN, {_SHELL: _BROWN_COAT, _BANDS: _TAN_SWATCH, "Middle": _HORN, _INSIDE: _PORCELAIN, "Inner rim": _CREAM},
+        _BROWN, {_SHELL: _BROWN_COAT, _BANDS: _TAN_SWATCH, "Center band": _HORN, _INSIDE: _PORCELAIN, "Inner rim": _CREAM},
         {"Olive": {_SHELL: "#6F7F4A", _BANDS: "#A3B24A"}})),
     "mussel": ("GN_Shell_Mussel_01", _shell("Blue mussel shell", "mussel pair blue black"), _paint(
         "Blue-black", {_SHELL: "navy", _BANDS: "shadow", _INSIDE: "siding_blue", "Pearly edge": _PORCELAIN},
@@ -115,11 +113,11 @@ KINDS = {
         _GREY, {_SHELL: _CONCRETE, "Patches": "fur_grey", "Ridges": "wood_grey", "Edge": "dead_wood", _INSIDE: _PORCELAIN},
         {_BROWN: {_SHELL: "#9A8466", "Patches": "#7A6048", "Ridges": "#8A7460", "Edge": "#5E4A38"}})),
     "giant_clam": ("GN_Shell_GiantClam_01", _shell("Giant clam", "clam giant reef animal mantle blue"), _paint(
-        _GREY, {_SHELL: _CONCRETE, "Folds": "linen", _LIP: _HORN, _MANTLE: "trailer_teal", _MANTLE_SPOTS: "tile_blue"},
+        _GREY, {_SHELL: _CONCRETE, "Folds": "linen", "Lip and inside": (_HORN, _PORCELAIN), _MANTLE: "trailer_teal", _MANTLE_SPOTS: "tile_blue"},
         {_PURPLE: {_MANTLE: _PLUM, _MANTLE_SPOTS: "#A88AC0"}, _BROWN: {_MANTLE: "#8A6A3A", _MANTLE_SPOTS: "#C9A86A"}})),
     "limpet": ("GN_Shell_Limpet_01", _shell("Limpet shell", "limpet cone grey ribbed"), _paint(
-        _GREY, {_RIBS: _CONCRETE, _GROOVES: "fur_grey", "Crown": "wood_grey", _INSIDE: _HORN},
-        {_BROWN: {_RIBS: "#9A8466", _GROOVES: "#7A6048", "Crown": "#6B4A2E"}})),
+        _GREY, {_RIBS: _CONCRETE, _GROOVES: "fur_grey", "Crown": "wood_grey", _INSIDE: _HORN, _EDGE: "dead_wood"},
+        {_BROWN: {_RIBS: "#9A8466", _GROOVES: "#7A6048", "Crown": "#6B4A2E", _EDGE: "#5E4A38"}})),
     "top_shell": ("GN_Shell_Top_01", _shell("Top shell", "snail spiral cone red"), _paint(
         _RED, {_SHELL: _HORN, _FLAMES: _FABRIC_RED, _LIP: _PORCELAIN, _INSIDE: "egg_blue"},
         {_PURPLE: {_FLAMES: _PLUM}, _LEAF: {_SHELL: "#D9CDB5", _FLAMES: "#5E7F5A"}})),

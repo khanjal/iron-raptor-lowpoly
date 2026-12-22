@@ -1815,7 +1815,10 @@
     {
      "part": "Bars",
      "swatch": 36,
-     "hex": "#4A3322"
+     "hex": "#4A3322",
+     "with": [
+      50
+     ]
     },
     {
      "part": "Lower fins",
@@ -2226,7 +2229,10 @@
     {
      "part": "Back",
      "swatch": 58,
-     "hex": "#7A5A44"
+     "hex": "#7A5A44",
+     "with": [
+      36
+     ]
     },
     {
      "part": "Lower flanks and fins",
@@ -2256,10 +2262,14 @@
      "swap": {
       "34": "#B9C2C4",
       "58": "#3F6B5A",
+      "36": "#2A453A",
       "35": "#D9909A",
       "33": "#E6E4DA",
       "13": "#33383C"
-     }
+     },
+     "also": [
+      36
+     ]
     }
    ]
   },
@@ -5013,7 +5023,10 @@
     {
      "part": "Column",
      "swatch": 58,
-     "hex": "#7A5A44"
+     "hex": "#7A5A44",
+     "with": [
+      36
+     ]
     },
     {
      "part": "Disc",
@@ -5039,8 +5052,12 @@
       "17": "#9CCB6A",
       "81": "#E2EDA0",
       "58": "#4F6A32",
+      "36": "#2F4020",
       "35": "#6E8C4A"
-     }
+     },
+     "also": [
+      36
+     ]
     },
     {
      "name": "Red",
@@ -5049,8 +5066,12 @@
       "17": "#E08A70",
       "81": "#F2D4CE",
       "58": "#8E2F2A",
+      "36": "#5A1E1C",
       "35": "#B8443B"
-     }
+     },
+     "also": [
+      36
+     ]
     }
    ]
   },
@@ -5550,7 +5571,7 @@
      "hex": "#B79A6A",
      "swap": {
       "56": "#C49A5E",
-      "17": "#E8DDBE",
+      "17": "#F0D29A",
       "101": "#B79A6A"
      }
     },
@@ -6105,9 +6126,9 @@
    "interactive": false,
    "triangles": 1104,
    "size": [
-    0.348,
+    0.354,
     0.362,
-    0.306
+    0.31
    ],
    "glb": "models/GN_Coral_Tube_01.glb",
    "thumb": "thumbs/GN_Coral_Tube_01.png",
@@ -6157,7 +6178,7 @@
      "hex": "#C49A5E",
      "swap": {
       "10": "#C49A5E",
-      "17": "#E8DDBE"
+      "17": "#F0D29A"
      }
     },
     {
@@ -6243,7 +6264,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Edge",
+     "part": "Shell edge",
      "swatch": 47,
      "hex": "#6B3A28"
     },
@@ -6340,7 +6361,7 @@
      "hex": "#E8DDBE"
     },
     {
-     "part": "Pale underside",
+     "part": "Underside",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -6615,7 +6636,7 @@
      "hex": "#E6DFCF"
     },
     {
-     "part": "Arm tips and rim lobes",
+     "part": "Arm tips and lobes",
      "swatch": 71,
      "hex": "#7FB3C8"
     }
@@ -7444,10 +7465,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2032,
+   "triangles": 2304,
    "size": [
-    0.095,
-    0.019,
+    0.096,
+    0.018,
     0.018
    ],
    "glb": "models/GN_Shell_Auger_01.glb",
@@ -7768,7 +7789,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Margin",
+     "part": "Base edge",
      "swatch": 33,
      "hex": "#E9DCC0"
     }
@@ -7870,7 +7891,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Margin",
+     "part": "Base edge",
      "swatch": 33,
      "hex": "#E9DCC0"
     }
@@ -7964,9 +7985,12 @@
      "hex": "#E6DFCF"
     },
     {
-     "part": "Lip",
+     "part": "Lip and inside",
      "swatch": 17,
-     "hex": "#E8DDBE"
+     "hex": "#E8DDBE",
+     "with": [
+      59
+     ]
     },
     {
      "part": "Mantle",
@@ -8071,6 +8095,11 @@
      "part": "Inside",
      "swatch": 17,
      "hex": "#E8DDBE"
+    },
+    {
+     "part": "Rim",
+     "swatch": 55,
+     "hex": "#7A7064"
     }
    ],
    "paints": [
@@ -8085,7 +8114,8 @@
      "swap": {
       "46": "#9A8466",
       "19": "#7A6048",
-      "38": "#6B4A2E"
+      "38": "#6B4A2E",
+      "55": "#5E4A38"
      }
     }
    ]
@@ -8110,7 +8140,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1680,
+   "triangles": 1704,
    "size": [
     0.054,
     0.06,
@@ -8291,11 +8321,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1868,
+   "triangles": 1800,
    "size": [
-    0.092,
+    0.164,
     0.144,
-    0.163
+    0.117
    ],
    "glb": "models/GN_Shell_Nautilus_01.glb",
    "thumb": "thumbs/GN_Shell_Nautilus_01.png",
@@ -8510,7 +8540,7 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "Middle",
+     "part": "Center band",
      "swatch": 17,
      "hex": "#E8DDBE"
     },
@@ -9064,7 +9094,10 @@
     {
      "part": "Fins",
      "swatch": 16,
-     "hex": "#EFB3AC"
+     "hex": "#EFB3AC",
+     "with": [
+      17
+     ]
     }
    ],
    "paints": [
@@ -9081,8 +9114,12 @@
       "108": "#E8B0A0",
       "4": "#7A2838",
       "24": "#B8443B",
-      "16": "#D9788C"
-     }
+      "16": "#D9788C",
+      "17": "#F0C8B8"
+     },
+     "also": [
+      17
+     ]
     },
     {
      "name": "Pale",
@@ -9092,8 +9129,12 @@
       "108": "#F7F5EC",
       "4": "#B08A80",
       "24": "#DCCFC0",
-      "16": "#E6DCD6"
-     }
+      "16": "#E6DCD6",
+      "17": "#F2EEE0"
+     },
+     "also": [
+      17
+     ]
     }
    ]
   },
@@ -9137,12 +9178,12 @@
    ],
    "paintable": [
     {
-     "part": "Dark bands",
+     "part": "Arms",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Pale bands",
+     "part": "Arm bands",
      "swatch": 35,
      "hex": "#C49A5E"
     },
@@ -9402,7 +9443,7 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Centre and edge",
+     "part": "Center and edge",
      "swatch": 100,
      "hex": "#E8922A"
     },
@@ -9482,12 +9523,18 @@
     {
      "part": "Shell rim",
      "swatch": 1,
-     "hex": "#6B4A2E"
+     "hex": "#6B4A2E",
+     "with": [
+      36
+     ]
     },
     {
      "part": "Skin",
      "swatch": 58,
-     "hex": "#7A5A44"
+     "hex": "#7A5A44",
+     "with": [
+      62
+     ]
     },
     {
      "part": "Underside",
@@ -9508,9 +9555,15 @@
       "101": "#9A5A30",
       "50": "#B0703C",
       "1": "#7A4422",
+      "36": "#4A2A18",
       "58": "#C08A58",
+      "62": "#E0C79A",
       "33": "#E8CF8A"
-     }
+     },
+     "also": [
+      36,
+      62
+     ]
     },
     {
      "name": "Dark",
@@ -9519,9 +9572,15 @@
       "101": "#2C2F36",
       "50": "#353941",
       "1": "#22252B",
+      "36": "#15171C",
       "58": "#30343C",
+      "62": "#7A7C80",
       "33": "#C9C6BE"
-     }
+     },
+     "also": [
+      36,
+      62
+     ]
     }
    ]
   },
@@ -9717,7 +9776,7 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Apex",
+     "part": "Crown",
      "swatch": 18,
      "hex": "#7A4A2E"
     }
@@ -31183,7 +31242,7 @@
    ],
    "paintable": [
     {
-     "part": "Cork",
+     "part": "Body",
      "swatch": 35,
      "hex": "#C49A5E"
     },
@@ -31259,7 +31318,7 @@
    ],
    "paintable": [
     {
-     "part": "Glass",
+     "part": "Ball",
      "swatch": 135,
      "hex": "#3E8F55"
     },
@@ -31420,7 +31479,7 @@
      "hex": "#5FA5A0"
     },
     {
-     "part": "Under net",
+     "part": "Inner folds",
      "swatch": 91,
      "hex": "#3F5F46"
     },
@@ -31500,7 +31559,7 @@
    ],
    "paintable": [
     {
-     "part": "Wire",
+     "part": "Cage",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -31568,7 +31627,7 @@
    ],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Slats",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -62224,7 +62283,7 @@
      "hex": "#6F7F4A"
     },
     {
-     "part": "Pale blades",
+     "part": "Young blades",
      "swatch": 57,
      "hex": "#C9A43A"
     },
@@ -62804,7 +62863,7 @@
      "hex": "#6F7F4A"
     },
     {
-     "part": "Dark fronds",
+     "part": "Old fronds",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -63682,7 +63741,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Glass",
+     "part": "Bottle",
      "swatch": 133,
      "hex": "#BFE0EC"
     },
@@ -63825,12 +63884,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Top",
+     "part": "Upper half",
      "swatch": 59,
      "hex": "#EDEDE8"
     },
     {
-     "part": "Under",
+     "part": "Lower half",
      "swatch": 108,
      "hex": "#F2EBDD"
     }

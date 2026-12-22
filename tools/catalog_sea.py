@@ -4,6 +4,7 @@ Plain data like catalog.py, which merges BUILD_SEA, ASSETS_SEA and PAINTS_SEA at
 (Swim or Walk, and Idle; the shells and corals stand still), so tools/build_site_assets.py takes ONLY=["perch"] as for the animals.
 """
 
+from catalog_sea_paint import paint as _paint
 import catalog_sea_reef
 import catalog_sea_shore
 
@@ -165,7 +166,7 @@ ASSETS_SEA = {
 
 # At most five parts each (paints.MAX_PARTS): the areas a person would colour apart.
 PAINTS_SEA = {
-    K_GN_PERCH_01: {K_BASE: K_YELLOW, K_PARTS: {K_SIDES: K_PAINT_YELLOW, K_BACK: K_MOULD, K_BELLY: K_CREAM, "Bars": K_DARK_BROWN, "Lower fins": K_FOOD_ORANGE},
+    K_GN_PERCH_01: {K_BASE: K_YELLOW, K_PARTS: {K_SIDES: K_PAINT_YELLOW, K_BACK: K_MOULD, K_BELLY: K_CREAM, "Bars": (K_DARK_BROWN, K_LEAF_DARK), "Lower fins": K_FOOD_ORANGE},
                     K_PRESETS: {"River green": {K_SET: {K_SIDES: K_HEX_8FA04A, K_BACK: "#4F6A32", "Lower fins": "#C8762A"}}}},
     K_GN_GREATWHITESHARK_01: {K_BASE: K_GREY,
                               K_PARTS: {K_BACK: "grey_cat", K_BELLY: K_PORCELAIN, "Gills and fin tips": K_METAL_DARK, "Mouth": "meat_red", "Teeth": K_LABEL_WHITE},
@@ -177,16 +178,16 @@ PAINTS_SEA = {
                                                          "Mouth line and blowhole": "#8A5A60", EYE_PATCHES: "#EBC2BC"}},
                                   K_DARK: {K_SET: {K_SIDES: "#565B62", BACK_AND_FINS: "#34383E", EYE_PATCHES: "#6E7276"}}}},
     K_GN_SEATURTLE_01: {K_BASE: K_GREEN,
-                        K_PARTS: {SHELL_PLATES: K_MOULD, ALTERNATE_PLATES: K_LEAF_DARK, SHELL_RIM: "wood_dark", K_SKIN: K_FABRIC_BROWN,
+                        K_PARTS: {SHELL_PLATES: K_MOULD, ALTERNATE_PLATES: K_LEAF_DARK, SHELL_RIM: ("wood_dark", K_DARK_BROWN), K_SKIN: (K_FABRIC_BROWN, "linen"),
                                   K_UNDERSIDE: K_CREAM},
                         K_PRESETS: {"Loggerhead": {K_SET: {SHELL_PLATES: "#9A5A30", ALTERNATE_PLATES: "#B0703C", SHELL_RIM: "#7A4422", K_SKIN: "#C08A58",
-                                                           K_UNDERSIDE: "#E8CF8A"}},
+                                                           K_UNDERSIDE: "#E8CF8A"}, "also": {K_DARK_BROWN: "#4A2A18", "linen": "#E0C79A"}},
                                     K_DARK: {K_SET: {SHELL_PLATES: "#2C2F36", ALTERNATE_PLATES: "#353941", SHELL_RIM: "#22252B",
-                                                                 K_SKIN: "#30343C", K_UNDERSIDE: "#C9C6BE"}}}},
+                                                                 K_SKIN: "#30343C", K_UNDERSIDE: "#C9C6BE"}, "also": {K_DARK_BROWN: "#15171C", "linen": "#7A7C80"}}}},
     K_GN_TROUT_01: {K_BASE: K_BROWN,
-                    K_PARTS: {K_SIDES: K_GOLDEN, K_BACK: K_FABRIC_BROWN, "Lower flanks and fins": K_TAN, K_BELLY: K_CREAM, "Red spots": "cloth_red"},
+                    K_PARTS: {K_SIDES: K_GOLDEN, K_BACK: (K_FABRIC_BROWN, K_DARK_BROWN), "Lower flanks and fins": K_TAN, K_BELLY: K_CREAM, "Red spots": "cloth_red"},
                     K_PRESETS: {"Rainbow": {K_SET: {K_SIDES: "#B9C2C4", K_BACK: "#3F6B5A", "Lower flanks and fins": "#D9909A", K_BELLY: "#E6E4DA",
-                                                    "Red spots": K_HEX_33383C}}}},
+                                                    "Red spots": K_HEX_33383C}, "also": {K_DARK_BROWN: "#2A453A"}}}},
     K_GN_CLOWNFISH_01: {K_BASE: K_ORANGE,
                         K_PARTS: {BODY_AND_FINS: K_FOOD_ORANGE, "White bands": K_LABEL_WHITE, "Edging": K_BLACK, EYE_RINGS: "orange_cat"},
                         K_PRESETS: {"Black": {K_SET: {BODY_AND_FINS: "#2B2626", EYE_RINGS: "#4A3A30"}},
@@ -285,10 +286,6 @@ _BACK, _SIDES, _BELLY, _SKIN, _SPOTS, _FINS = K_BACK, K_SIDES, K_BELLY, K_SKIN, 
 _PORCELAIN, _BROWN_COAT, _STRAW = K_PORCELAIN, "brown_coat", K_STRAW
 
 
-def _paint(base, parts, presets):
-    return {K_BASE: base, K_PARTS: parts, K_PRESETS: {name: {K_SET: colours} for name, colours in presets.items()}}
-
-
 def _row(name, kind, tags):
     return {K_NAME: name, K_TYPE: kind, K_TAGS: f"animal fish sea ocean water wild {tags}", K_GROUP: None}
 
@@ -381,10 +378,11 @@ _FRECKLES = "Freckles"
 _RAYS = "Rays"
 _LOBES = "Rim lobes"
 _EDGE = "Edge"
+_SHELL_EDGE = "Shell edge"
 _KNOBS = K_KNOBS
-_CENTRE = "Centre and edge"
-_DARKB = "Dark bands"
-_PALEB = "Pale bands"
+_CENTRE = "Center and edge"
+_DARKB = "Arms"
+_PALEB = "Arm bands"
 _DISC = "Disc"
 _BODY_PART = K_BODY
 _RIM_PART = "Rim"
@@ -398,9 +396,10 @@ def _kind(name, kind, tags, group=None):
 
 _INVERTEBRATES = {                   # key -> (id, asset row, paints)
     "squid": ("GN_Squid_01", _kind("Common squid", "squid", "squid mollusc tentacles pink"), _paint(
-        "Pale pink", {_SKIN: "skin_pale", _UNDER: K_EGG_WHITE, _FRECKLES: K_RUST, _ARMS: "skin_tan", _FINS: K_PINK},
+        "Pale pink", {_SKIN: "skin_pale", _UNDER: K_EGG_WHITE, _FRECKLES: K_RUST, _ARMS: "skin_tan", _FINS: (K_PINK, K_HORN_CREAM)},
         {K_RED: {_SKIN: "#C8605C", _UNDER: "#E8B0A0", _FRECKLES: K_HEX_7A2838, _ARMS: K_HEX_B8443B, _FINS: K_HEX_D9788C},
-         "Pale": {_SKIN: "#EBE6DA", _UNDER: K_HEX_F7F5EC, _FRECKLES: "#B08A80", _ARMS: "#DCCFC0", _FINS: "#E6DCD6"}})),
+         "Pale": {_SKIN: "#EBE6DA", _UNDER: K_HEX_F7F5EC, _FRECKLES: "#B08A80", _ARMS: "#DCCFC0", _FINS: "#E6DCD6"}},
+        {K_RED: {K_HORN_CREAM: "#F0C8B8"}, "Pale": {K_HORN_CREAM: "#F2EEE0"}})),
     "lobster": ("GN_Lobster_01", _kind("American lobster", "lobster", "lobster crustacean claws dark green coast"), _paint(
         "Dark brown", {_SHELL: K_DARK_BROWN, K_SIDES_AND_LEGS: "bark", _UNDER: K_TAN, _JOINTS_PART: K_FOOD_ORANGE, _FEELERS: K_RUST},
         {"Cooked red": {_SHELL: K_HEX_C8302A, _UNDER: "#E8A070", _JOINTS_PART: "#F2802A", _FEELERS: K_HEX_B8443B, K_SIDES_AND_LEGS: "#8E2F2A"},
@@ -411,11 +410,11 @@ _INVERTEBRATES = {                   # key -> (id, asset row, paints)
                             _FEELERS: _PALE_FEELERS},
          _GREY: {_BODY_PART: "#B9BDB8", _BACK: "#7C807C", _STRIPE: "#D9DCD6", _LIMBS: "#9A9E98", _FEELERS: "#8A8D91"}})),
     "edible_crab": ("GN_EdibleCrab_01", _kind("Edible crab", K_CRAB, "crab crustacean claws shore brown", _CRAB), _paint(
-        _BROWN, {_SHELL: K_RUST, _LEGS: _BROWN_COAT, _EDGE: "rust_dark", _UNDER: _HORN, _CLAW_TIPS: "shadow"},
-        {"Cooked": {_SHELL: "#C0533A", _LEGS: "#A6452E", _EDGE: "#8E2F2A"},
-         K_DARK: {_SHELL: "#5A3A30", _LEGS: "#4A322A", _EDGE: "#33221E"}})),
+        _BROWN, {_SHELL: K_RUST, _LEGS: _BROWN_COAT, _SHELL_EDGE: "rust_dark", _UNDER: _HORN, _CLAW_TIPS: "shadow"},
+        {"Cooked": {_SHELL: "#C0533A", _LEGS: "#A6452E", _SHELL_EDGE: "#8E2F2A"},
+         K_DARK: {_SHELL: "#5A3A30", _LEGS: "#4A322A", _SHELL_EDGE: "#33221E"}})),
     "fiddler_crab": ("GN_FiddlerCrab_01", _kind("Fiddler crab", K_CRAB, "crab crustacean claw shore mud small", _CRAB), _paint(
-        _BROWN, {_SHELL: K_FABRIC_BROWN, _LEGS: "dirt", "Great claw": _HORN, "Pale underside": K_CREAM, "Shell marks": K_TILE_BLUE},
+        _BROWN, {_SHELL: K_FABRIC_BROWN, _LEGS: "dirt", "Great claw": _HORN, K_UNDERSIDE: K_CREAM, "Shell marks": K_TILE_BLUE},
         {_BLUE: {_SHELL: "#2F5F8F", "Shell marks": "#8FD0E8"},
          "Red-jointed": {_SHELL: "#4A3A34", _LEGS: _RED_CLAW, "Great claw": "#E88A60"}})),
     "compass_jellyfish": ("GN_CompassJellyfish_01", _kind("Compass jellyfish", K_JELLYFISH, "jellyfish clear see-through brown", _JELLY), _paint(
@@ -423,9 +422,9 @@ _INVERTEBRATES = {                   # key -> (id, asset row, paints)
         {K_RED: {_RAYS: _RED_CLAW, _LOBES: "#7A2C2A"}, K_VIOLET: {_RAYS: K_HEX_7A58A8, _LOBES: "#54367E"}})),
     "barrel_jellyfish": ("GN_BarrelJellyfish_01", _kind("Barrel jellyfish", K_JELLYFISH, "jellyfish clear see-through violet big", _JELLY),
                          _paint("White", {_BELL: "clear_glass", _RIM_PART: K_ALIEN_VIOLET, _ARMS: K_PORCELAIN, "Frills": "linen",
-                                          "Arm tips and rim lobes": K_TILE_BLUE},
+                                          "Arm tips and lobes": K_TILE_BLUE},
                                 {_BLUE: {_BELL: K_HEX_8FB0E0, _RIM_PART: K_HEX_2B4C78},
-                                 K_PINK_2: {_BELL: K_HEX_E8A6B8, _RIM_PART: "#9A3A68", "Arm tips and rim lobes": K_HEX_D9788C}})),
+                                 K_PINK_2: {_BELL: K_HEX_E8A6B8, _RIM_PART: "#9A3A68", "Arm tips and lobes": K_HEX_D9788C}})),
     "cushion_star": ("GN_CushionStar_01", _kind("Cushion star", K_STARFISH, "starfish reef shore orange", _STAR), _paint(
         K_ORANGE, {_SKIN: K_TERRACOTTA, _EDGE: K_TAN, _KNOBS: K_STRAW, _UNDER: _HORN},
         {K_RED: {_SKIN: "#A6302A", _KNOBS: "#F0DCA0"}, K_OLIVE: {_SKIN: "#6E7A3A", _EDGE: "#9AA05A", _KNOBS: "#D9C86A"}})),

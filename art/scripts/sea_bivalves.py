@@ -205,7 +205,8 @@ def _scallop_outline():
         a = -SCALLOP_SPAN + 2 * SCALLOP_SPAN * i / (count - 1)
         reach = SCALLOP_R * (1 - .08 * (a / SCALLOP_SPAN) ** 2) * (1.0 if i % 3 else .95)
         out.append((reach * sin(a), SCALLOP_HINGE - reach * cos(a)))
-    ear = [(.021, .015), (.031, .022), (.028, .027)]                  # a notch under each ear, then the straight hinge line
+    # each ear is the fan's own skin, meeting it all along the shoulder (no cut between them), then the straight hinge line
+    ear = [(.040, .011), (.033, .019), (.031, .027)]
     return out + ear + [(0, .027)] + [(-x, y) for x, y in ear[::-1]]
 
 

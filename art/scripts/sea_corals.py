@@ -73,6 +73,7 @@ TUBES = ((.000, .010, .340, .042, .00, .00), (.075, -.015, .250, .036, .18, -.04
          (.030, -.075, .175, .032, .10, -.24), (-.040, -.070, .125, .028, -.14, -.26), (.050, .070, .215, .034, .14, .22),
          (-.055, .065, .160, .030, -.20, .20), (.110, .045, .120, .026, .34, .10), (-.112, -.045, .095, .025, -.36, -.12))
 TUBE, TUBE_LIP, TUBE_HOLE = MUSTARD, PALE, DARK
+TUBE_FOOT = .012                                # the height the pipes start at, low enough that each is sunk in the foot
 
 
 def _pipe(name, foot, height, radius, lean):
@@ -90,7 +91,7 @@ def tube_coral(ident):
     sea.centred = True
     _foot(sea, random.Random(7), .150, .035)
     for i, (x, y, height, radius, lx, ly) in enumerate(TUBES):
-        sea.add(_pipe(f"tube{i}", V((x, y, .022)), height, radius, (lx, ly)))
+        sea.add(_pipe(f"tube{i}", V((x, y, TUBE_FOOT)), height + .022 - TUBE_FOOT, radius, (lx, ly)))
     return sea
 
 

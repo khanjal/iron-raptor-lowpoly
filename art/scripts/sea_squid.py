@@ -22,6 +22,9 @@ FINS = ((.130, .050, .000), (.170, .088, .009), (.225, .128, .018), (.270, .088,
 PUMP = (("PumpL", V((1, 0, 0))), ("PumpR", V((-1, 0, 0))), ("PumpU", V((0, 0, 1))), ("PumpD", V((0, 0, -1))))
 ARM_Y = -.090                                   # where the arms start, inside the head
 CLUB_TIP = -.325
+# the four arms of a side, from the top one down, evenly round the head, so that neighbours never share their room
+ARM_ANGLES = (22.5, 67.5, 112.5, 157.5)
+ARM_ROOT = .0078                                # the radius of an arm where it leaves the head
 
 
 def _ring(y, wide, high, z=AXIS, n=N):
@@ -111,7 +114,7 @@ def _chain(names, joints):
 
 def _arm(sea, k, side, tag):
     """One of the four arms of a side, `k` from the top one down: a tapering cone member."""
-    a = radians((28, 68, 112, 154)[k])
+    a = radians(ARM_ANGLES[k])
     way = V((side * sin(a), 0, cos(a)))
     reach = (.110, .128, .140, .122)[k]
     path = []
@@ -119,7 +122,7 @@ def _arm(sea, k, side, tag):
         u = i / 5
         spread = .0215 + .0080 * sin(pi * u) - .0065 * u
         path.append(V((0, ARM_Y - reach * u, AXIS)) + way * spread)
-    radii = [.0090 * (1 - .84 * (i / 5) ** 1.1) for i in range(6)]
+    radii = [ARM_ROOT * (1 - .84 * (i / 5) ** 1.1) for i in range(6)]
     names = [f"Arm{tag}{k}a", f"Arm{tag}{k}b"]
     sea.bones.append((names[0], path[0], sea_rig.BODY_BONE))
     sea.bones.append((names[1], path[2], names[0]))
@@ -190,10 +193,10 @@ def _spread(p, degrees_, t):
     """Turn every arm a little away from the axis and back, the outer part later."""
     for side, tag in ((1, "L"), (-1, "R")):
         for k in range(4):
-            a = radians((28, 68, 112, 154)[k])
+            a = radians(ARM_ANGLES[k])
             axis = V((0, -1, 0)).cross(V((side * sin(a), 0, cos(a))))
             for bone, lag, share in (("a", 0.0, .6), ("b", .12, 1.0)):
-                p.turn(f"Arm{tag}{k}{bone}", -axis, degrees_ * share * (1 - cos(TAU * (t - lag))) / 2)
+                p.turn(f"Arm{tag}{k}{bone}", axis, degrees_ * share * (1 - cos(TAU * (t - lag))) / 2)
 
 
 def _swim(p, t):

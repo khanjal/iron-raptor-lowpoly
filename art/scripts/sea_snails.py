@@ -20,14 +20,22 @@ SHELL_TAN, GOLDEN = "tan", "golden"
 # the opening's outline of each coiled shell, (distance from the axis, depth below the apex), from the inner side over the top and round
 MOON = sea_whorl.Whorl(curve=((.03, .52), (.22, .39), (.41, .33), (.62, .36), (.85, .52), (1.0, .80), (1.03, 1.09), (.93, 1.36), (.72, 1.53),
                               (.45, 1.60), (.20, 1.53), (.03, 1.32)),
-                       grow=2.3, turns=3.5, steps=18, thick=(0, 10, 11), mouth=(.68, .80, 1.25), settle=.12)
+                       grow=2.3, turns=3.5, steps=18, settle=.12, roll=.05, thick=(0, 1, 2, 10, 11),
+                       # a smooth D: the straight side runs close past the body, where the lip is broadest, the rest is a thin rounded edge
+                       inner=((.50, .52), (.52, .47), (.57, .43), (.68, .45), (.82, .58), (.93, .81), (.96, 1.08), (.87, 1.31), (.69, 1.46),
+                              (.46, 1.52), (.25, 1.42), (.375, .97)))
 TOP = sea_whorl.Whorl(curve=((.02, .66), (.42, .72), (.535, .787), (.575, .812), (.638, .902), (.702, .992), (.64, 1.022), (.35, 1.035),
                              (.02, 1.0)),
                       grow=1.28, turns=8.0, steps=14, back=.3, floor=1.035 / 1.28 * 1.05, mouth=(.62, .42, .74))
-AUGER = sea_whorl.Whorl(curve=((.012, .80), (.065, .835), (.078, .856), (.084, .87), (.090, .935), (.096, 1.0), (.082, 1.016), (.012, 1.0)),
-                        grow=1.17, turns=12.0, steps=10, back=.25)
-NAUTILUS = sea_whorl.Whorl(curve=((.02, 0.0), (.04, -.15), (.16, -.28), (.38, -.36), (.62, -.35), (.82, -.27), (.95, -.15), (1.0, 0.0),
-                                  (.95, .15), (.82, .27), (.62, .35), (.38, .36), (.16, .28), (.04, .15)),
+AUGER = sea_whorl.Whorl(curve=((.012, .80), (.065, .835), (.078, .856), (.084, .87), (.090, .935), (.0935, .972), (.0895, 1.0), (.072, 1.022),
+                               (.012, 1.01)),             # rounded off below, so the last whorl does not end in a square plate
+                        grow=1.17, turns=12.0, steps=10, back=.25, roll=.01, thick=tuple(range(9)),
+                        # a teardrop, pointed towards the axis, close inside the whorl's own outline
+                        inner=((.022, .862), (.050, .874), (.066, .886), (.073, .900), (.080, .937), (.083, .968), (.078, .989), (.062, 1.005),
+                               (.022, .980)))
+# the nautilus's section is full from the axis out (half width .28 at a tenth of the radius, .38 at a third), so the last whorl covers the earlier ones
+NAUTILUS = sea_whorl.Whorl(curve=((.004, 0.0), (.02, -.18), (.10, -.28), (.33, -.38), (.60, -.36), (.82, -.27), (.95, -.15), (1.0, 0.0),
+                                  (.95, .15), (.82, .27), (.60, .36), (.33, .38), (.10, .28), (.02, .18)),
                            grow=3.1, turns=2.5, steps=24, back=.45, mouth=(.80, .93, 0.0), sweep=.42)
 
 
@@ -50,10 +58,7 @@ def moon_snail(ident):
     def paint(_i, k):
         return "fabric_brown" if k == 3 else SHELL_TAN
 
-    def lip(k):
-        return PORCELAIN if k in MOON.thick or k in (8, 9) else SHELL_TAN
-
-    return sea_whorl.shell(ident, .065, MOON, .037, _turned((38, "Z")) @ _axis_sideways(-8), (paint, lip, BROWN))
+    return sea_whorl.shell(ident, .065, MOON, .037, _turned((38, "Z")) @ _axis_sideways(-8), (paint, lambda k: PORCELAIN, BROWN))
 
 
 TOP_SIZE = .034
@@ -95,12 +100,13 @@ def nautilus(ident):
 
     def paint(i, k):
         from_rim = abs(k - 6.5)                         # corners from the middle of the disc's rim
-        if steps - 3 <= i <= steps and from_rim < 3:
+        if steps - 3 <= i <= steps and from_rim < 2:
             return "shadow"
         stripe = steps // 3 < i and (i + int(from_rim) // 2) % 4 < 2 and from_rim < 6
         return BROWN if stripe else HORN
 
-    lie = _turned((-50, "X"), (25, "Y")) @ Matrix(((0, 0, 1), (0, 1, 0), (-1, 0, 0)))
+    lie = _turned((-50, "X"), (25, "Y"), (-62, "Z")) @ Matrix(((0, 0, 1), (0, 1, 0), (-1, 0, 0)))
+
     def lip(k):
         return "rust" if 3 <= k <= 10 else HORN
 

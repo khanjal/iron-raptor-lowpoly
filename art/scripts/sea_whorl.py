@@ -14,6 +14,7 @@ import sea_shapes as S
 V, TAU = S.V, 2 * pi
 
 WALL = .86                                        # the mouth's inner outline, as a share of the outer one
+ON_BODY = .55                                     # where the lip stands on the body, how far in from the edge its own colour starts
 BACK_STEPS = 5                                    # sections of the hollow behind the mouth
 
 
@@ -21,8 +22,11 @@ BACK_STEPS = 5                                    # sections of the hollow behin
 class Whorl:
     """curve: (distance from the axis, depth below the apex) round the last opening; grow: the factor per turn; thick: the curve's points at
     which the lip is thicker; back: how far in, in turns, the hollow goes. floor: the depth the whorls stop at, so that the last turn runs
-    level and the base is flat; mouth: (share, r, d), the opening as the curve shrunk to that share towards (r, d); settle: the last turns that
-    no longer grow; sweep: how far round, in radians, the middle of the opening's edge bulges forward."""""
+    level and the base is flat; mouth: (share, r, d), the opening as the curve shrunk to that share towards (r, d); inner: the opening's own
+    outline instead, a point for each of the curve's, so the lip between the two is as wide as drawn; roll: the angle by which the middle of the
+    lip stands forward, which rounds it (`thick` then names the points where the lip stands on the body, so that only its part by the opening
+    is lip coloured); settle: the last turns that no longer grow; sweep: how far round, in radians, the middle of the opening's edge
+    bulges forward."""""
 
     curve: tuple
     grow: float
@@ -32,6 +36,8 @@ class Whorl:
     back: float = .4
     floor: float = 0.0
     mouth: tuple = ()
+    inner: tuple = ()
+    roll: float = 0.0
     settle: float = 0.0
     sweep: float = 0.0
 
@@ -55,13 +61,26 @@ class Whorl:
     def ring(self, t, shrink=1.0):
         return [self.point(t, k, shrink * (.82 if k in self.thick and shrink < 1 else 1.0)) for k in range(len(self.curve))]
 
-    def hollow(self, t, share):
-        """A section of the inside: the wall's share of the curve, or of the mouth's outline."""
-        if not self.mouth:
-            return self.ring(t, WALL * share)
+    def _outline(self):
+        """The opening on the curve's plane: its own outline, or the curve shrunk towards the mouth's point."""
+        if self.inner:
+            return self.inner
         scale, r0, d0 = self.mouth
         deepest = self.floor * .95 if self.floor else float("inf")           # clear of the flat base
-        lip = [self.place(t, r0 + (r - r0) * scale, min(d0 + (d - d0) * scale, deepest)) for r, d in self.curve]
+        return [(r0 + (r - r0) * scale, min(d0 + (d - d0) * scale, deepest)) for r, d in self.curve]
+
+    def rim(self):
+        """The ring that rounds the lip, between the edge and the opening and a little forward; none where the lip is flat."""
+        if not self.roll:
+            return []
+        shares = [ON_BODY if k in self.thick else .5 for k in range(len(self.curve))]
+        return [[self.place(self.roll, r + (a - r) * q, d + (b - d) * q) for (r, d), (a, b), q in zip(self.curve, self.inner, shares)]]
+
+    def hollow(self, t, share):
+        """A section of the inside: the wall's share of the curve, or of the mouth's outline."""
+        if not (self.mouth or self.inner):
+            return self.ring(t, WALL * share)
+        lip = [self.place(t, r, d) for r, d in self._outline()]
         mid = sum(lip, V()) / len(lip)
         return [mid + (p - mid) * share for p in lip]
 
@@ -81,17 +100,21 @@ def coil(spec, paint, lip, inside):
     outer = [spec.ring(TAU * (i - count) / spec.steps) for i in range(count + 1)]
     inner = [spec.hollow(-TAU * spec.back * i / BACK_STEPS, 1 - .5 * i / BACK_STEPS) for i in range(BACK_STEPS + 1)]
 
+    rim = spec.rim()
+
     def colour(band, k):
         if band == 0:
             return paint(count, 0)
         if band <= count:
             return paint(count - band, k)
-        return lip(k) if band == count + 1 else inside
+        if rim and band == count + 1 and k in spec.thick:
+            return paint(0, k)
+        return lip(k) if band <= count + 1 + len(rim) else inside
 
     top = 0.0 if spec.floor else min(d for _, d in spec.curve) * spec.grow ** -spec.turns * .93
     apex = V((0, 0, -top))                      # a flat-based cone runs to its true point
     deep = sum(inner[-1], V()) / len(inner[-1])
-    faces = F.skin_faces(apex, outer + inner, deep, colour)
+    faces = F.skin_faces(apex, outer + rim + inner, deep, colour)
     if _signed_volume(faces) < 0:
         faces = [(c, pts[::-1]) for c, pts in faces]
     return faces

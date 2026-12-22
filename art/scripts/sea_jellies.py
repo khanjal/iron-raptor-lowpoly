@@ -147,7 +147,7 @@ def _compass_arms(sea):
     _arm_bones(sea, range(4), .030, levels)
     path = ((.012, .066), (.024, .040), (.034, .012), (.042, -.028), (.046, -.070), (.042, -.112), (.046, -.154), (.042, -.196),
             (.050, -.232), (.056, -.262))
-    wide = (.010, .024, .018, .026, .019, .024, .016, .018, .009, .001)
+    wide = (.008, .019, .014, .020, .015, .019, .013, .015, .008, .001)          # narrow enough that no two ribbons meet
     for n in range(2):
         a = TAU * (n + .5) / 4
         out = V((sin(a), cos(a), 0))
@@ -211,6 +211,7 @@ def _frill_ring(centre, radius, turn, ragged):
 BARREL_ARM = ((.030, .140, .022, False), (.050, .094, .030, True), (.056, .068, .022, False), (.062, .038, .038, True), (.068, .008, .024, False),
               (.073, -.022, .042, True), (.078, -.052, .026, False), (.082, -.080, .040, True), (.085, -.106, .024, False), (.088, -.130, .034, True),
               (.090, -.156, .013, False), (.093, -.190, .025, False), (.095, -.222, .006, False))
+ARM_GIRTH = .60                                     # of each section's radius, so that neighbouring arms keep a gap
 CLUB = 10                                           # the stretch from which the arm is a plain club
 
 
@@ -222,7 +223,7 @@ def _barrel_arms(sea):
         a = TAU * (k + .5) / 8
         out = V((sin(a), cos(a), 0))
         chain = k // 2
-        sections = [_frill_ring(out * r * 1.07 + V((0, 0, z)), w * .76, i * .47 - a, ragged) for i, (r, z, w, ragged) in enumerate(BARREL_ARM)]
+        sections = [_frill_ring(out * r * 1.07 + V((0, 0, z)), w * ARM_GIRTH, i * .47 - a, ragged) for i, (r, z, w, ragged) in enumerate(BARREL_ARM)]
         arm = S.loft(f"frill{k}_L", sections, _frill_colour, on=STOMACH)
         sea.add(arm, _arm_skin([f"Frill{chain}_{i}" for i in range(3)], levels))
         sea.add(S.mirrored(arm, f"frill{k}_R"), _arm_skin([f"Frill{3 - chain}_{i}" for i in range(3)], levels))
