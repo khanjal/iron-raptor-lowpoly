@@ -6,9 +6,11 @@ Plain data like catalog_camp.py; catalog.py merges BUILD_CAMP_BUILDINGS, ASSETS_
 CABIN = "GB_RangerCabin_01"
 TOWER = "GB_LookoutTower_01"
 BATHHOUSE = "GB_Bathhouse_01"
+PAVILION = "GB_Pavilion_01"
 BUILD_CAMP_BUILDINGS = {"camp_buildings": {"script": "camp_ranger.py", "ids": [CABIN]},
                         "camp_lookout": {"script": "camp_lookout.py", "ids": [TOWER]},
-                        "camp_bathhouse": {"script": "camp_bathhouse.py", "ids": [BATHHOUSE]}}
+                        "camp_bathhouse": {"script": "camp_bathhouse.py", "ids": [BATHHOUSE]},
+                        "camp_pavilion": {"script": "camp_pavilion.py", "ids": [PAVILION]}}
 ASSETS_CAMP_BUILDINGS = {
     CABIN: {"name": "Ranger station", "type": "building/camp/ranger-station", "group": None,
             "tags": "camping campground park forest rural ranger station log cabin porch chimney fireplace one-story interior enterable walk-through new"},
@@ -16,11 +18,15 @@ ASSETS_CAMP_BUILDINGS = {
             "tags": "camping campground park forest rural fire lookout watchtower tower stairs catwalk cab enterable walk-through new"},
     BATHHOUSE: {"name": "Campground bathhouse", "type": "building/camp/bathhouse", "group": None,
                 "tags": "camping campground park washhouse bathhouse restroom toilets showers stalls enterable walk-through new"},
+    PAVILION: {"name": "Picnic pavilion", "type": "building/camp/pavilion", "group": None,
+               "tags": "camping campground park picnic pavilion shelter shelterhouse fireplace grill tables timber trusses enterable walk-through new"},
 }
 
 LOGS, LOG_ENDS, ROOF = "Logs", "Log ends", "Roof"
 _DARK, _GRAY = ("#5A3E28", "#9A7A50"), ("#8B8578", "#B9B3A6")
 _BROWN, _RUST = "#5A4630", "#8A4A30"
+TIMBER, BRACES = "Timber", "Braces and purlins"
+_DARK_TIMBER, _GRAY_TIMBER = ("#6B4A2E", "#3F2C1C"), ("#8B8578", "#6E685E")
 SIDING = "Siding"
 _DARK_SIDING, _GRAY_SIDING = ("#6B4A2E", "#5E4128"), ("#9EA3A6", "#94999C")
 
@@ -40,6 +46,13 @@ def _sided(pair, roof=None):
     preset = _preset(None, roof)
     preset["set"][SIDING] = pair[0]
     return {**preset, "also": {"tan": pair[1]}}
+
+
+def _timbered(pair, roof=None):
+    """The pavilion's posts and beams in one colour and its braces in a darker one."""
+    preset = _preset(None, roof)
+    preset["set"].update(zip((TIMBER, BRACES), pair))
+    return preset
 
 
 PAINTS_CAMP_BUILDINGS = {
@@ -73,6 +86,15 @@ PAINTS_CAMP_BUILDINGS = {
             "Honey siding, brown roof": {"set": {ROOF: _BROWN}}, "Honey siding, rust roof": {"set": {ROOF: _RUST}},
             "Dark siding, green roof": _sided(_DARK_SIDING), "Dark siding, rust roof": _sided(_DARK_SIDING, _RUST),
             "Gray siding, green roof": _sided(_GRAY_SIDING), "Gray siding, brown roof": _sided(_GRAY_SIDING, _BROWN),
+        },
+    },
+    PAVILION: {
+        "base": "Honey timber, green roof",
+        "parts": {TIMBER: "teddy", BRACES: "wood_dark", ROOF: "roof_green", "Roof boards": "wood_light", "Trim": "dark_brown"},
+        "presets": {
+            "Honey timber, brown roof": _preset(None, _BROWN), "Honey timber, rust roof": _preset(None, _RUST),
+            "Dark timber, green roof": _timbered(_DARK_TIMBER), "Dark timber, rust roof": _timbered(_DARK_TIMBER, _RUST),
+            "Gray timber, green roof": _timbered(_GRAY_TIMBER), "Gray timber, brown roof": _timbered(_GRAY_TIMBER, _BROWN),
         },
     },
 }

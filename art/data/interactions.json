@@ -9819,6 +9819,156 @@
     }
    }
   },
+  "GB_Pavilion_01": {
+   "parts": {},
+   "slots": {
+    "PicnicTable1": {
+     "position": [
+      -3.47,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ]
+    },
+    "PicnicTable2": {
+     "position": [
+      -3.47,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ]
+    },
+    "PicnicTable3": {
+     "position": [
+      0.0,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ]
+    },
+    "PicnicTable4": {
+     "position": [
+      0.0,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ]
+    },
+    "PicnicTable5": {
+     "position": [
+      3.47,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ]
+    },
+    "PicnicTable6": {
+     "position": [
+      3.47,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ]
+    }
+   },
+   "emitters": {
+    "Light_Fire1": {
+     "kind": "light",
+     "colour": "flame",
+     "range": 4,
+     "intensity": 0.1,
+     "flicker": true,
+     "shape": "point",
+     "position": [
+      5.8,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Sound_Crackle1": {
+     "kind": "sound",
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.15,
+     "position": [
+      5.8,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Light_Fire2": {
+     "kind": "light",
+     "colour": "flame",
+     "range": 4,
+     "intensity": 0.1,
+     "flicker": true,
+     "shape": "point",
+     "position": [
+      6.5,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Sound_Crackle2": {
+     "kind": "sound",
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.15,
+     "position": [
+      6.5,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
   "GB_RangerCabin_01": {
    "parts": {
     "MainDoor": {

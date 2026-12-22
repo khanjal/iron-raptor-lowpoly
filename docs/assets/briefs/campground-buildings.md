@@ -85,12 +85,12 @@ An open picnic pavilion: heavy timber posts on stone piers, king-post trusses wi
 
 | Part | Size (m) | Where | Attaches to |
 |---|---|---|---|
-| Concrete slab with sloped edges | 12.6 x 7.5 (plan: 11; longer for the fireplace), top 0.05 | under all of it | ground |
+| Concrete slab with sloped edges | 12.7 x 7.9 (plan: 11 x 7.5; larger for the fireplace and the aisle), top 0.05 | under all of it | ground |
 | Stone piers x8 | 0.45 square, to 0.55, a cap on each | posts' feet | slab |
-| Posts x8 | 0.25 square, to 2.66 | x -5.2, -1.73, 1.73, 5.2; y -3.35, 3.35 | piers |
+| Posts x8 | 0.25 square, to 2.66 | x -5.2, -1.73, 1.73, 5.2; y -3.55, 3.55 | piers |
 | Wall plates x2 | 0.20 x 0.24, underside 2.62 | along both rows of posts | post tops |
 | Trusses x4: tie beam, king post, two rafters, two struts | tie 0.18 x 0.20; rafters 0.16 x 0.18 | over each pair of posts | plates |
-| Knee braces | 0.12 square, from 2.32 on the post to the plate and the tie beam | every post, along both ways | post and beam |
+| Knee braces | 0.12 square, from 2.42 on the post to the plate and the tie beam | every post, along both ways | post and beam |
 | Purlins x8 | 0.12 square | four to a slope | rafters |
 | Roof deck with shingle courses | slope 0.4, eaves at 0.7 beyond the posts | over all | purlins |
 | Ridge cap | | ridge | deck |
@@ -98,4 +98,4 @@ An open picnic pavilion: heavy timber posts on stone piers, king-post trusses wi
 | Chimney and flashing | 0.6 x 1.0, to 5.6 | through the ridge | fireplace |
 | Flames and ash (option Fire: Out, Burning) | | both fireboxes, hidden at first | hearths |
 
-Slots: six CP_PicnicTable_01 (1.83 x 1.52) in two rows of three, 1.5 m or more from every post.
+Slots: six CP_PicnicTable_01 (1.83 x 1.52) in two rows of three, with an aisle of 1.2 m between the rows, 1.15 m or more from the stone piers and 1.2 m or more from the fireplace.
