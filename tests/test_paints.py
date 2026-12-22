@@ -182,7 +182,7 @@ class PartNames(unittest.TestCase):
             self.assertIn(aid, catalog.ASSETS, aid)
             self.assertNotIn(aid, catalog.PAINTS, f"{aid}: its parts are named in catalog.PAINTS")
             for sw, name in mapping.items():
-                if sw not in ("$main", "$first"):    # "$main" names a lone part; "$first" says which swatch is the main one
+                if sw != "$main":                   # "$main" names the first part, the model's main colour
                     self.assertIn(sw, swatches, f"{aid}: {sw}")
                 self.assertTrue(name.strip() and name != "Main", f"{aid}: {sw} -> {name!r}")
             self.assertEqual(len(set(mapping.values())), len(mapping), f"{aid}: two swatches with the same part name")
@@ -196,15 +196,13 @@ class PartNames(unittest.TestCase):
 
     def test_the_manifest_uses_them(self):
         doc = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-        parts = {a["id"]: {ENTRIES[p["swatch"]][0]: p["part"] for p in a.get("paintable", [])} for a in doc["assets"]}
+        parts = {a["id"]: {ENTRIES[p["swatch"]][0]: p["part"] for p in a.get("paintable", [])[1:]} for a in doc["assets"]}
         first = {a["id"]: (a.get("paintable") or [{}])[0].get("part") for a in doc["assets"]}
         for aid, mapping in self.NAMES.items():
             self.assertIn(aid, parts, f"{aid} is not in the manifest")
             if "$main" in mapping:
                 self.assertEqual(first[aid], mapping["$main"], f"{aid}: first part")
-            if "$first" in mapping:
-                self.assertEqual(ENTRIES[counts[aid][0]["swatch"]][0], mapping["$first"], f"{aid}: first part")
-            for sw, name in ((k, v) for k, v in mapping.items() if k not in ("$main", "$first")):
+            for sw, name in ((k, v) for k, v in mapping.items() if k != "$main"):
                 self.assertIn(sw, parts[aid], f"{aid}: {sw} is not one of the model's secondary parts, so the entry does nothing")
                 self.assertEqual(parts[aid][sw], name, f"{aid}: {sw}")
 
