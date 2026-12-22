@@ -1,0 +1,164 @@
+"""Shapes the space set is made of: tubes along a path, spheres colored face by face, lumpy rocks, thin lined plates and hollow shells.
+
+Everything goes into a props_lib.Prop. Parts that move are hinges; lamps are meshes of their own, listed under `surfaces`.
+"""
+
+import importlib
+import random
+from math import cos, pi, sin
+
+import bmesh
+from mathutils import Vector
+
+import common
+import props_lib
+for _m in (common, props_lib):
+    importlib.reload(_m)
+
+SILVER, DARK, WHITE, GOLD = "metal_galv", "metal_dark", "enamel_white", "gold"
+BLACK, BLUE, PALE, SUIT = "black", "navy", "office_grey", "porcelain"
+ROCK, BROWN, ASH = "rock", "fabric_brown", "hair_grey"
+
+
+def part(p, role, pivot=(0, 0, 0), axis="z", limit=90.0):
+    """A mesh of its own that swings about its pivot."""
+    return p.part(role, pivot=pivot, kind="hinge", axis=axis, limit=limit)
+
+
+def lamp(p, role, pivot):
+    """A lamp: a mesh of its own for the game to light. It does not move; unlist() takes it out of the moving parts after finish()."""
+    return p.part(role, pivot=pivot, kind="slide", axis="z", limit=0.001)
+
+
+def unlist(name):
+    """Move the lamps of the prop called `name` from its moving parts to its `surfaces`."""
+    entry = props_lib.INTERACTIONS.get(name)
+    if not entry:
+        return
+    entry["surfaces"] = sorted(r for r in entry["parts"] if r.startswith("Lamp_"))
+    for role in entry["surfaces"]:
+        del entry["parts"][role]
+
+
+def ring(centre, u, v, ru, rv, n, phase=0.0):
+    return [centre + u * (ru * cos(phase + 2 * pi * k / n)) + v * (rv * sin(phase + 2 * pi * k / n)) for k in range(n)]
+
+
+def tube(p, colour, points, radii, n=7, ends=True):
+    """A rounded limb or rod along a path of points with a radius at each; `ends` rounds both ends off."""
+    path = [Vector(q) for q in points]
+    sizes = list(radii)
+    if ends:
+        for end, inward in ((0, 1), (-1, -2)):
+            way = (path[end] - path[inward]).normalized()
+            r = sizes[end]
+            cap = [(path[end] + way * r * 0.7, r * 0.55)]
+            if end == 0:
+                path[:0], sizes[:0] = [q for q, _ in cap], [s for _, s in cap]
+            else:
+                path += [q for q, _ in cap]
+                sizes += [s for _, s in cap]
+    rings, u = [], None
+    for i, (q, r) in enumerate(zip(path, sizes)):
+        way = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        u = way.orthogonal().normalized() if u is None else (u - way * u.dot(way)).normalized()
+        rings.append(ring(q, u, way.cross(u), r, r, n))
+    p.loft_rings(colour, rings)
+
+
+def globe(p, centre, radii, paint, n=12, rings=8):
+    """A faceted ball (radii: x, y, z) whose faces take their color from paint(direction of the face from the center)."""
+    c = Vector(centre)
+    rx, ry, rz = radii
+
+    def at(k, j):
+        polar, turn = pi * j / rings, 2 * pi * k / n
+        return c + Vector((rx * sin(polar) * cos(turn), ry * sin(polar) * sin(turn), -rz * cos(polar)))
+
+    for j in range(rings):
+        for k in range(n):
+            pts = [at(k, j), at(k + 1, j), at(k + 1, j + 1), at(k, j + 1)]
+            if j == 0:
+                pts = pts[1:]
+            elif j == rings - 1:
+                pts = pts[:3]
+            mid = sum(pts, Vector()) / len(pts)
+            p.poly(paint((mid - c).normalized()), pts, away_from=c)
+
+
+def lump(p, centre, radius, seed, colour, stretch=(1, 1, 1), rough=0.24, pits=0, pit_colour=DARK, blunt=False):
+    """A lumpy rock, with `pits` craters: a point pushed in, its faces darker. `blunt` leaves the +X end round, with no notch."""
+    rng = random.Random(seed)
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3 if pits else 2, radius=1.0)
+    bm.verts.ensure_lookup_table()
+    scale = {v.index: 1 + rng.uniform(-rough, rough) for v in bm.verts}  # NOSONAR: seeded modelling variation, not security
+    if blunt:
+        scale.update({v.index: 1.0 for v in bm.verts if v.co.x > 0.45})
+    holes = []
+    # craters face the best view (-Y), apart from each other
+    for v in sorted(bm.verts, key=lambda v: (v.co.y > -0.45, rng.random())):
+        near = {e.other_vert(v).index for e in v.link_edges}
+        if blunt and v.co.x > 0.3:
+            continue
+        if len(holes) < pits and all(v.index != h and h not in near for h in holes) and len(near) == 6:
+            holes.append(v.index)
+            scale[v.index] = 0.68
+            scale.update({i: 1.06 for i in near})
+    c = Vector(centre)
+    moved = {v.index: c + Vector((v.co.x * stretch[0], v.co.y * stretch[1], v.co.z * stretch[2])) * radius * scale[v.index] for v in bm.verts}
+    for f in bm.faces:
+        index = [v.index for v in f.verts]
+        p.poly(pit_colour if set(index) & set(holes) else colour, [moved[i] for i in index], away_from=c)
+    bm.free()
+
+
+def plate(p, centre, along, across, thick, colour, line, cells):
+    """A thin flat panel (half-sizes `along` and `across` as vectors) with `cells` broad strips parted by fine lines in the surface."""
+    c, u, v = Vector(centre), Vector(along), Vector(across)
+    up = u.cross(v).normalized() * (thick / 2)
+    cuts = [-1.0]
+    for i in range(1, cells):
+        x = -1.0 + 2.0 * i / cells
+        cuts += [x - 0.12 / cells, x + 0.12 / cells]
+    cuts.append(1.0)
+    for i, (a, b) in enumerate(zip(cuts, cuts[1:])):
+        shade = line if i % 2 else colour
+        for side in (up, -up):
+            p.poly(shade, [c + u * a - v + side, c + u * b - v + side, c + u * b + v + side, c + u * a + v + side], away_from=c)
+    for end, side in ((-u, v), (u, v), (-v, u), (v, u)):
+        p.poly(line, [c + end - side - up, c + end + side - up, c + end + side + up, c + end - side + up], away_from=c)
+
+
+def shell(p, profile, thick, outer, inner, n=12):
+    """A hollow open bell or tube about the Z axis: profile is (z, radius) pairs, the wall `thick`."""
+    out = [common.ring_z(z, 0, 0, r, r, n=n) for z, r in profile]
+    back = [common.ring_z(z, 0, 0, r - thick, r - thick, n=n) for z, r in profile]
+    for rows, colour, sign in ((out, outer, 1), (back, inner, -1)):
+        for a, b in zip(rows, rows[1:]):
+            for k in range(n):
+                pts = [a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]]
+                mid = sum(pts, Vector()) / 4
+                p.poly(colour, pts, facing=Vector((mid.x, mid.y, 0)) * sign)
+    for end, way in ((0, -1), (-1, 1)):
+        for k in range(n):
+            p.poly(outer, [out[end][k], out[end][(k + 1) % n], back[end][(k + 1) % n], back[end][k]], facing=Vector((0, 0, way)))
+
+
+def disc(p, colour, centre, radius, depth, axis="z", n=10):
+    p.cyl(colour, centre, radius, depth, n=n, axis=axis)
+
+
+def dish(p, colour, centre, radius, depth, facing, n=14):
+    """A shallow bowl opening towards `facing`, with a rim and a back."""
+    c, f = Vector(centre), Vector(facing).normalized()
+    u = f.orthogonal().normalized()
+    v = f.cross(u)
+    rim = ring(c, u, v, radius, radius, n)
+    half = ring(c - f * depth * 0.75, u, v, radius * 0.55, radius * 0.55, n)
+    deep, back = c - f * depth, c - f * depth * 1.45
+    for k in range(n):
+        j = (k + 1) % n
+        p.poly(colour, [rim[k], rim[j], half[j], half[k]], toward=c + f * radius * 2)
+        p.poly(colour, [half[k], half[j], deep], toward=c + f * radius * 2)
+        p.poly(colour, [rim[k], rim[j], back], away_from=c + f * radius * 2)

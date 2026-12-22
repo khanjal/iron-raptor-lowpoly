@@ -119,6 +119,8 @@ BUILD = {
                        "ids": ["SH_Cigar_01", "SH_Triangle_01", "SH_EscapePod_01", "SH_ProbeDrone_01", "SH_DropShip_01", "SH_MIBCraft_01", "SH_Mothership_01"]},
     "ship_ufo": {"script": "ufo.py", "ids": ["SH_AbductionUfo_01"]},
     "planets": {"script": "planets.py", "ids": ["SP_Earth_Day_01", "SP_Earth_Night_01", "SP_Moon_01"]},
+    "space_set": {"script": "space_set.py",
+                  "ids": ["SP_Telescope_Hubble_01", "SP_Telescope_Webb_01", "SP_Probe_Voyager_01", "SP_Satellite_Sputnik_01", "SP_Station_01", "SP_Rover_01", "SP_Satellite_01", "SP_Rock_01", "SP_Rock_02", "SP_Rock_03", "SP_RockCluster_01", "SP_Junk_Panel_01", "SP_Junk_Bolt_01", "SP_Junk_Tank_01", "SP_RocketStage_01", "SP_Glove_01", "SP_Astronaut_01", "SP_CarAstronaut_01", "SP_CowBubble_01", "SP_Comet_01", "SP_Duck_01"]},
     "ship_saucer": {"script": "vehicles.py", "globals": {"VEHICLE_LIST": ["ship"]}, "ids": ["GV_CrashedShip_01"]},
     "ship_hulls": {"script": "ship_hulls.py", "ids": ["GV_ShipEgg_01", "GV_ShipFreighter_01"]},
     "ship_props": {"script": "ship_props.py", "ids": ["GV_ShipLockers_01", "GV_ShipPod_01", "GV_ShipJars_01", "GV_ShipConduit_01", "GV_ShipHoloTable_01", "GV_ShipCouch_01",
@@ -1194,6 +1196,27 @@ _a("SH_AbductionUfo_01", "Abduction UFO", "vehicles/ship/abduction-ufo", "sci-fi
 _a("SP_Earth_Day_01", "Earth by day", "space/planet/earth", "space planet earth globe world day continents clouds sky orbit blue new", "sp-earth")
 _a("SP_Earth_Night_01", "Earth at night", "space/planet/earth", "space planet earth globe world night city lights clouds orbit dark new", "sp-earth")
 _a("SP_Moon_01", "Moon", "space/moon/moon", "space moon lunar craters seas sky orbit grey new")
+_a("SP_Telescope_Hubble_01", "Hubble space telescope", "space/craft/telescope", "space telescope hubble orbit silver panels new")
+_a("SP_Telescope_Webb_01", "James Webb space telescope", "space/craft/telescope", "space telescope webb mirror gold sunshield new")
+_a("SP_Probe_Voyager_01", "Voyager probe", "space/craft/probe", "space probe voyager dish boom golden record new")
+_a("SP_Satellite_Sputnik_01", "Sputnik", "space/craft/satellite", "space satellite sputnik ball aerials retro new")
+_a("SP_Station_01", "Space station", "space/craft/station", "space station orbit modules solar arrays new")
+_a("SP_Rover_01", "Rover", "space/craft/rover", "space rover mars wheels camera collectible new")
+_a("SP_Satellite_01", "Satellite", "space/craft/satellite", "space satellite panels dish blinking lamp new")
+_a("SP_Rock_01", "Small space rock", "space/rock/asteroid", "space rock asteroid small drifting new")
+_a("SP_Rock_02", "Long space rock", "space/rock/asteroid", "space rock asteroid craters drifting new")
+_a("SP_Rock_03", "Large space rock", "space/rock/asteroid", "space rock asteroid large craters drifting new")
+_a("SP_RockCluster_01", "Rock cluster", "space/rock/cluster", "space rocks asteroid cluster drifting new")
+_a("SP_Junk_Panel_01", "Broken panel", "space/junk/panel", "space junk debris bent solar panel new")
+_a("SP_Junk_Bolt_01", "Lost bolt", "space/junk/bolt", "space junk debris bolt new")
+_a("SP_Junk_Tank_01", "Drifting tank", "space/junk/tank", "space junk debris fuel tank new")
+_a("SP_RocketStage_01", "Spent rocket stage", "space/junk/rocket-stage", "space junk rocket stage booster engine new")
+_a("SP_Glove_01", "Lost glove", "space/junk/glove", "space junk astronaut glove lost new")
+_a("SP_Astronaut_01", "Waving astronaut", "space/oddity/astronaut", "space astronaut spacesuit waving floating new")
+_a("SP_CarAstronaut_01", "Astronaut in a sports car", "space/oddity/car", "space astronaut red open sports car headlights new")
+_a("SP_CowBubble_01", "Cow in a bubble", "space/oddity/cow", "space cow bubble floating abduction new")
+_a("SP_Comet_01", "Comet", "space/rock/comet", "space comet ice tail new")
+_a("SP_Duck_01", "Rubber duck", "space/oddity/duck", "space rubber duck yellow toy floating new")
 _a("GV_CrashedShip_01", "Crashed saucer", "vehicles/ship/crashed-saucer", "sci-fi alien ship saucer landed crashed walkable interior ramp grey cyan damaged")
 _a("GV_ShipEgg_01", "Egg ship", "vehicles/ship/egg", "sci-fi alien ship egg gold violet landed walkable interior ramp legs new")
 _a("GV_ShipFreighter_01", "Freighter ship", "vehicles/ship/freighter", "sci-fi alien ship freighter cargo containers landed walkable interior ramp legs new")
