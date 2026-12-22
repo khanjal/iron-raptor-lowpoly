@@ -8,6 +8,7 @@ which is cut along the mark's outline so that the colour lies exactly in it (ins
 """
 
 from contextlib import nullcontext
+from itertools import combinations, product
 from math import cos, pi, sin
 
 import bmesh
@@ -147,7 +148,7 @@ def solid(p, faces, marks=None):
     bmesh.ops.recalc_face_normals(bm, faces=made)
     done = [(colour, [v.co.copy() for v in face.verts]) for face, colour in zip(made, names)]
     bm.free()
-    for colour, pts in inlay(done, marks) if marks else done:
+    for colour, pts in inlay(done, marks or []):                   # also without marks: it triangulates long faces well
         out = p._bm(colour)
         out.faces.new([out.verts.new(q) for q in pts])
 
@@ -252,59 +253,87 @@ def _banded(out, mid, inset, dz, fill, edge):
 
 
 def height(p, x, y):
-    """The top of the body built so far at (x, y), or None beyond its edge."""
+    """The top of the body built so far at (x, y), or None beyond its edge. A bent four-sided face counts whichever way it is split."""
     best = None
+    down, above = V((0, 0, -1)), V((x, y, 1000.0))
     for bm in p.parts.values():
         for f in bm.faces:
             q = [v.co for v in f.verts]
-            for i in range(1, len(q) - 1):
-                hit = intersect_ray_tri(q[0], q[i], q[i + 1], V((0, 0, -1)), V((x, y, 1000.0)), True)
+            for i, j, k in combinations(range(len(q)), 3):
+                hit = intersect_ray_tri(q[i], q[j], q[k], down, above, True)
                 if hit is not None and (best is None or hit.z > best):
                     best = hit.z
     return best
 
 
+def _top(p, x, y):
+    return height(p, x if abs(x) > 0.02 else 0.02, y)
+
+
+def _heights(p, xs, y, last, drop):
+    """The height of each column of a cover's row: the body's, draped down beyond its side, run on (falling `drop`) past its end."""
+    found = [_top(p, x, y) for x in xs]
+    zs = []
+    for k, z in enumerate(found):
+        if z is None and k and found[0] is not None:
+            z = zs[-1] - 0.45 * (xs[k] - xs[k - 1])
+        elif z is None:
+            z = last[k] - drop
+        zs.append(z)
+    return zs
+
+
 def cover(p, colour, s, rows, lift=0.2, thick=0.5, vein=None, tail=0.0):
     """A thin wing cover of side s lying on the back: rows (y, inner x, outer x) from the front. Its top follows the body `lift` above it and its
     underside is sunk in the body, so there is no step or daylight under it; past the body's end it runs on, falling `tail` per unit of y. vein is
-    the colour of a narrow strip along it."""
+    the colour of a narrow strip along it. Build it before the collar, so that its front lies flat on the back and tucks under the collar."""
     across = (0.0, 0.45, 0.62, 1.0) if vein else (0.0, 0.45, 1.0)
-    grid, before, last = [], None, [0.0] * len(across)
+    grid, before, last = [], 0.0, [0.0] * len(across)
     for y, inner, outer in rows:
         xs = [inner + (outer - inner) * u for u in across]
-        found = [height(p, x if abs(x) > 0.02 else 0.02, y) for x in xs]
-        zs = []
-        for k, z in enumerate(found):
-            if z is None and k and found[0] is not None:                  # off the body's side: drape down
-                z = zs[-1] - 0.45 * (xs[k] - xs[k - 1])
-            elif z is None:                                                # past its end: run on
-                z = last[k] - tail * (y - before)
-            zs.append(z)
-        last, before = zs, y
-        grid.append([[x, y, z + lift] for x, z in zip(xs, zs)])
+        last = _heights(p, xs, y, last, tail * (y - before))
+        before = y
+        grid.append([[x, y, z + lift] for x, z in zip(xs, last)])
     _clear(p, grid, lift / 2)
     rings = []
     for row in grid:
         top = [V((s * x, y, z)) for x, y, z in row]
         rings.append(top + [V((q.x, q.y, q.z - thick)) for q in (top[-1], top[0])])
-    loft(p, (lambda i, j: vein if j == 1 else colour) if vein else colour, rings)
+    paint = colour
+    if vein:
+        def paint(_, j):
+            return vein if j == 1 else colour
+    loft(p, paint, rings)
+
+
+def _shortfall(p, cell, margin):
+    """How far a cover's cell (four corners) has to rise to stay `margin` above the body, however it is split into triangles."""
+    short = 0.0
+    steps = [i / 8 for i in range(9)]
+    for u, v in product(steps, steps):
+        w = ((1 - u) * (1 - v), u * (1 - v), u * v, (1 - u) * v)
+        x, y = (sum(f * q[c] for f, q in zip(w, cell)) for c in range(2))
+        body_z = _top(p, x, y)
+        if body_z is not None:
+            short = max(short, body_z + margin - min(_split_heights(cell, u, v)))
+    return short
+
+
+def _split_heights(cell, u, v):
+    """The height at (u, v) of the cell split along one diagonal and along the other."""
+    a, b, c, d = (q[2] for q in cell)
+    one = a + (b - a) * u + (c - b) * v if u >= v else a + (c - d) * u + (d - a) * v
+    other = a + (b - a) * u + (d - a) * v if u + v <= 1 else c + (d - c) * (1 - u) + (b - c) * (1 - v)
+    return one, other
 
 
 def _clear(p, grid, margin):
-    """Raise the corners of a cover's cells wherever the body comes within `margin` of the flat cell between them."""
-    steps = (0.2, 0.4, 0.6, 0.8)
-    for _ in range(2):
+    """Raise the corners of a cover's cells wherever the body comes within `margin` of them."""
+    for _ in range(3):
         for a, b in zip(grid, grid[1:]):
             for k in range(len(a) - 1):
                 cell = (a[k], a[k + 1], b[k + 1], b[k])
-                short = 0.0
-                for i, u in enumerate((0.0,) + steps + (1.0,)):
-                    for v in (0.0,) + steps + (1.0,):
-                        w = ((1 - u) * (1 - v), u * (1 - v), u * v, (1 - u) * v)
-                        x, y, z = (sum(f * q[c] for f, q in zip(w, cell)) for c in range(3))
-                        body_z = height(p, x if abs(x) > 0.02 else 0.02, y)
-                        if body_z is not None:
-                            short = max(short, body_z + margin - z)
+                short = _shortfall(p, cell, margin)
                 for q in cell:
                     q[2] += short
 

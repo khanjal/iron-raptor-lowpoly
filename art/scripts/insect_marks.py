@@ -38,7 +38,21 @@ def _marked(colour, pts, marks):
     u = (edge - n * edge.dot(n)).normalized()
     v = n.cross(u)
     flat = [((q - origin).dot(u), (q - origin).dot(v)) for q in pts]
-    bent = max(abs((q - pts[0]).dot(n)) for q in pts) > 0.01
+    bent = max(abs((q - pts[0]).dot(n)) for q in pts) > NEAR / 10    # points put back on it must lie on it, or cracks open
+    drawn = _drawn(touching, flat, (origin, u, v, n))
+    if not drawn:
+        return [(colour, pts)]
+    lift = _lifter(pts, flat, (origin, u, v, n), bent)
+    if all(_within(shape, flat) for _, shape in drawn) and not _overlapping(drawn):
+        return _holed(colour, pts, flat, drawn, lift)
+    if bent:                                                     # crossed and not flat: mark its triangles one by one
+        return [piece for tri in _fan(pts) for piece in _marked(colour, tri, marks)]
+    return _sliced(colour, pts, flat, drawn, lift)
+
+
+def _drawn(touching, flat, frame):
+    """(colour, outline) of each mark that lands on the face, in the face's own two axes."""
+    origin, u, v, n = frame
     drawn = []
     for m in touching:
         shape = []
@@ -49,25 +63,48 @@ def _marked(colour, pts, marks):
             shape.reverse()
         if _meets(shape, flat):
             drawn.append((m[0], shape))
-    if not drawn:
-        return [(colour, pts)]
+    return drawn
+
+
+def _on_outline(p2, pts, flat):
+    """The point of the face's outline that p2 lies on, or None. Taken along the 3D edge itself, so that the face on the other side gets the same
+    edge: a point put back from the flat drawing of a face that is not quite flat would leave a hairline crack."""
+    for i, a in enumerate(flat):
+        j = (i + 1) % len(flat)
+        dx, dy = flat[j][0] - a[0], flat[j][1] - a[1]
+        t = max(0.0, min(1.0, ((p2[0] - a[0]) * dx + (p2[1] - a[1]) * dy) / (dx * dx + dy * dy or 1.0)))
+        if (p2[0] - a[0] - t * dx) ** 2 + (p2[1] - a[1] - t * dy) ** 2 < (2 * NEAR) ** 2:
+            return pts[i].lerp(pts[j], t)
+    return None
+
+
+def _lifter(pts, flat, frame, bent):
+    """p2 -> the point of the face (of the fan of triangles it is drawn as) under it."""
+    origin, u, v, n = frame
 
     def lift(p2):
-        """The point of the face (of the fan of triangles it is drawn as) under p2."""
+        edge = _on_outline(p2, pts, flat)
+        if edge is not None:
+            return edge
         q = origin + u * p2[0] + v * p2[1]
-        for i in range(1, len(pts) - 1) if bent else ():
-            hit = intersect_ray_tri(pts[0], pts[i], pts[i + 1], n, q - n * 100.0, True)
+        for tri in _fan(pts) if bent else ():
+            hit = intersect_ray_tri(*tri, n, q - n * 100.0, True)
             if hit is not None:
                 return hit
         return q
 
-    if all(_within(shape, flat) for _, shape in drawn) and not _overlapping(drawn):
-        return _holed(colour, pts, flat, drawn, lift)
-    if bent:                                                     # crossed and not flat: mark its triangles one by one
-        a = 0 if len(pts) != 4 or (pts[0] - pts[2]).length <= (pts[1] - pts[3]).length else 1
-        turned = pts[a:] + pts[:a]
-        parts = [[turned[0], turned[i], turned[i + 1]] for i in range(1, len(turned) - 1)]
-        return [piece for tri in parts for piece in _marked(colour, tri, marks)]
+    return lift
+
+
+def _fan(pts):
+    """The triangles of a face, across its shorter diagonal if it has four sides."""
+    a = 0 if len(pts) != 4 or (pts[0] - pts[2]).length <= (pts[1] - pts[3]).length else 1
+    turned = pts[a:] + pts[:a]
+    return [[turned[0], turned[i], turned[i + 1]] for i in range(1, len(turned) - 1)]
+
+
+def _sliced(colour, pts, flat, drawn, lift):
+    """The face cut along the edges of its (convex) marks."""
     pieces = [(colour, flat)]
     for mark_colour, shape in drawn:
         pieces = [out for piece in pieces for out in _cut(piece, mark_colour, shape)]
@@ -202,7 +239,7 @@ def _closed(faces):
             i = index(q)
             if i not in loop:
                 loop.append(i)
-        if len(loop) > 2:
+        if len(loop) > 2 and not _sliver(points, loop):
             ids.append((colour, loop))
     out = []
     for colour, loop in ids:
@@ -210,11 +247,18 @@ def _closed(faces):
         for a, b in zip(loop, loop[1:] + loop[:1]):
             full.append(a)
             full.extend(_between(points, a, b))
-        if len(full) == len(loop):
+        if len(full) == len(loop) <= 4:               # a longer face, a cap say, may have corners in a line
             out.append((colour, [points[i] for i in loop]))
         else:
             out.extend((colour, [points[i] for i in tri]) for tri in _ears(points, full))
     return out
+
+
+def _sliver(points, loop):
+    """Whether all the corners lie on one line."""
+    corners = [points[i] for i in loop]
+    a, b = max(((p, q) for p in corners for q in corners), key=lambda pair: (pair[0] - pair[1]).length_squared)
+    return all((q - a).cross(b - a).length <= 2 * NEAR * (b - a).length for q in corners)
 
 
 def _between(points, a, b):
@@ -227,23 +271,24 @@ def _between(points, a, b):
     return [i for _, i in sorted(found)]
 
 
+def _fatness(points, loop, k, n):
+    """How good an ear the corner k is: 0 if it is flat or another point lies on the side it would leave."""
+    a, b, c = (points[loop[(k + d) % len(loop)]] for d in (-1, 0, 1))
+    area = (b - a).cross(c - a).dot(n)
+    side = c - a
+    if area <= 1e-9 or _sliver(points, loop[:k] + loop[k + 1:]) or any((q - a).cross(side).length < NEAR * side.length and 0 < (q - a).dot(side) < side.length_squared
+                           for q in (points[i] for i in loop)):
+        return 0.0
+    return area / max((b - a).length_squared, (c - b).length_squared, side.length_squared)
+
+
 def _ears(points, loop):
     """Triangles of a convex face with points along its edges, none of them flat: cut the fattest ear off, over and over."""
     loop = list(loop)
     n = _normal([points[i] for i in loop])
-
-    def fatness(k):
-        a, b, c = (points[loop[(k + d) % len(loop)]] for d in (-1, 0, 1))
-        area = (b - a).cross(c - a).dot(n)
-        longest = max((b - a).length_squared, (c - b).length_squared, (a - c).length_squared)
-        if area <= 1e-9 or any((q - a).cross(c - a).length < NEAR * (c - a).length and 0 < (q - a).dot(c - a) < (c - a).length_squared
-                               for q in (points[i] for i in loop)):
-            return 0.0
-        return area / longest
-
     out = []
     while len(loop) > 3:
-        k = max(range(len(loop)), key=fatness)
+        k = max(range(len(loop)), key=lambda i: _fatness(points, loop, i, n))
         out.append([loop[k - 1], loop[k], loop[(k + 1) % len(loop)]])
         del loop[k]
     return out + [loop]
