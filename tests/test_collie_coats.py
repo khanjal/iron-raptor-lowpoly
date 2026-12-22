@@ -1,4 +1,5 @@
 """The merle and the brindle are the collie with their markings cut in: a game swaps one for another on the dog in the scene."""
+import hashlib
 import json
 import struct
 import sys
@@ -56,6 +57,11 @@ class Glb:
         return out
 
 
+def digest(data):
+    """A short stand-in for skeletons and clips, whose differences would be pages long."""
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
 def sub(a, b):
     return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
@@ -98,8 +104,8 @@ class CollieCoats(unittest.TestCase):
     def test_the_bones_and_clips_are_the_collie_s(self):
         for model, coat in self.coats.items():
             with self.subTest(model):
-                self.assertTrue(coat.skeleton() == self.collie.skeleton(), "bones, their order or the bind pose differ")
-                self.assertTrue(coat.clips() == self.collie.clips(), "clips differ")
+                self.assertEqual(digest(coat.skeleton()), digest(self.collie.skeleton()), "bones, their order or the bind pose differ")
+                self.assertEqual(digest(coat.clips()), digest(self.collie.clips()), "clips differ")
 
     def test_the_skin_at_the_collie_s_vertices_is_the_collie_s(self):
         here = self.collie.skinned()

@@ -267,18 +267,26 @@ class _Skin:
                 return tri.corners[i]
         edge = _edge_key(tri.corners, weights)
         if edge:
-            (a, b), t = edge
-            near = NEAR / tri.lengths[edge[0]]
-            if t < near or t > 1.0 - near:
-                return a if t < near else b
-            known = self.along.setdefault((a, b), [])
-            t = next((k for k in known if abs(k - t) < near), t)
-            if t not in known:
-                known.append(t)
-        key = (edge[0], t) if edge else (number, tuple(round(w, 4) for w in weights))
+            return self._edge_point(tri, weights, *edge)
+        return self._new_point((number, tuple(round(w, 4) for w in weights)), ("in", number), tri, weights)
+
+    def _edge_point(self, tri, weights, edge, t):
+        """The vertex `t` of the way along `edge`: its end when that near, else the one a neighbour put there, else a new one."""
+        a, b = edge
+        near = NEAR / tri.lengths[edge]
+        if t < near or t > 1.0 - near:
+            return a if t < near else b
+        known = self.along.setdefault(edge, [])
+        t = next((k for k in known if abs(k - t) < near), t)
+        if t not in known:
+            known.append(t)
+        return self._new_point((edge, t), edge, tri, weights)
+
+    def _new_point(self, key, on, tri, weights):
+        """The new vertex of `key`, made if it is not there yet, with the corners' bone weights mixed."""
         if key not in self.made:
             self.made[key] = len(self.co)
-            self.on[len(self.co)] = edge[0] if edge else ("in", number)
+            self.on[len(self.co)] = on
             self.co.append(sum((self.co[i] * w for i, w in zip(tri.corners, weights)), Vector()))
             blend = {}
             for i, w in zip(tri.corners, weights):
@@ -349,20 +357,28 @@ class _Skin:
     def thin(self):
         """Drop every point that no colour boundary needs, then the short edges that make slivers."""
         for slack, near in ((0.0008, None), (0.0035, 0.005), (0.0008, None)):
-            changed = True
-            while changed:
-                changed = False
-                for u in sorted(self.on):
-                    if u in self.around and any(self.collapse(u, w, slack) for w in self._reach(u) if near is None or (self.co[w] - self.co[u]).length < near):
-                        changed = True
+            while self._drop(slack, near):
+                pass
             self.flip()
-        for u in sorted(self.on):                             # what is left: needles, and a corner that happens to be square
+        self._mend()
+        self.flip()
+
+    def _drop(self, slack, near):
+        """One pass over the new points, taking out those that can go (within `near` of their neighbour, when given); True when any went."""
+        changed = False
+        for u in sorted(self.on):
+            if u in self.around and any(self.collapse(u, w, slack) for w in self._reach(u) if near is None or (self.co[w] - self.co[u]).length < near):
+                changed = True
+        return changed
+
+    def _mend(self):
+        """What is left: needles, and a corner that happens to be square."""
+        for u in sorted(self.on):
             if u in self.around and (self._needle(u) or self._square(u)):
                 any(self.collapse(u, w, 0.012) for w in self._reach(u))
         for u in sorted(self.on):
             if u in self.around and self._square(u):
                 self.lean(u)
-        self.flip()
 
     def lean(self, u):
         """Move a new point a little along what it lies on (so the surface stays) until neither its corner nor a neighbour's is square."""
@@ -395,38 +411,56 @@ class _Skin:
     def flip(self):
         """Turn the inner edge of two triangles of one colour on one face where that leaves them less thin."""
         for _ in range(4):
-            edges = {}
-            for f, verts in enumerate(self.faces):
-                for k in range(3 if verts else 0):
-                    edges.setdefault(frozenset((verts[k], verts[(k + 1) % 3])), []).append(f)
             touched = set()
-            for edge, both in edges.items():
-                if len(both) != 2 or touched.intersection(both):
-                    continue
-                f, g = sorted(both, key=lambda h: _height(*(self.co[v] for v in self.faces[h])))
-                needle = _height(*(self.co[v] for v in self.faces[f])) < 0.0004         # too thin to see: it may take its neighbour's colour
-                if self.colours[f] != self.colours[g] and not needle:
-                    continue
-                a, b = self.faces[f], self.faces[g]
-                c, d = next(v for v in a if v not in edge), next(v for v in b if v not in edge)
-                k = a.index(c)
-                p, q = a[(k + 1) % 3], a[(k + 2) % 3]
-                new = [c, p, d], [c, d, q]
-                n0, n1 = self._normal(b).normalized(), self._normal(a).normalized()
-                thin = min(_height(*(self.co[v] for v in t)) for t in (a, b))
-                if (n0.dot(n1) < 0.9999 and not needle) or thin > 0.0012 or min(_height(*(self.co[v] for v in t)) for t in new) <= thin:
-                    continue
-                if any(self._normal(t).dot(n0) <= 0 for t in new):
-                    continue
-                self.colours[f] = self.colours[g]
-                for h, t in zip((f, g), new):
-                    for v in self.faces[h]:
-                        self.around[v].discard(h)
-                    self.faces[h] = t
-                for h, t in zip((f, g), new):
-                    for v in t:
-                        self.around[v].add(h)
-                touched.update(both)
+            for edge, both in self._share_edge().items():
+                if len(both) == 2 and not touched.intersection(both) and self._try_flip(edge, both):
+                    touched.update(both)
+
+    def _share_edge(self):
+        """{edge: the numbers of the triangles with it}."""
+        edges = {}
+        for f, verts in enumerate(self.faces):
+            for k in range(3 if verts else 0):
+                edges.setdefault(frozenset((verts[k], verts[(k + 1) % 3])), []).append(f)
+        return edges
+
+    def _thinnest(self, triangles):
+        return min(_height(*(self.co[v] for v in t)) for t in triangles)
+
+    def _try_flip(self, edge, both):
+        """Turn `edge` of the two triangles `both` if it helps; True when turned."""
+        f, g = sorted(both, key=lambda h: self._thinnest((self.faces[h],)))
+        needle = self._thinnest((self.faces[f],)) < 0.0004         # too thin to see: it may take its neighbour's colour
+        if self.colours[f] != self.colours[g] and not needle:
+            return False
+        a, b = self.faces[f], self.faces[g]
+        c, d = next(v for v in a if v not in edge), next(v for v in b if v not in edge)
+        k = a.index(c)
+        p, q = a[(k + 1) % 3], a[(k + 2) % 3]
+        new = [c, p, d], [c, d, q]
+        if not self._flat_enough((a, b), new, needle):
+            return False
+        self._turn(f, g, new)
+        return True
+
+    def _flat_enough(self, old, new, needle):
+        """Whether the triangles `old` (the thinner first) may become `new`: flat together (a needle need not be), thin now, less thin after, none turned over."""
+        n0, n1 = self._normal(old[1]).normalized(), self._normal(old[0]).normalized()
+        thin = self._thinnest(old)
+        if (n0.dot(n1) < 0.9999 and not needle) or thin > 0.0012 or self._thinnest(new) <= thin:
+            return False
+        return all(self._normal(t).dot(n0) > 0 for t in new)
+
+    def _turn(self, f, g, new):
+        """Put the triangles `new` in the places f and g, both in g's colour."""
+        self.colours[f] = self.colours[g]
+        for h, t in zip((f, g), new):
+            for v in self.faces[h]:
+                self.around[v].discard(h)
+            self.faces[h] = t
+        for h, t in zip((f, g), new):
+            for v in t:
+                self.around[v].add(h)
 
 
 def apply(obj, coat, mark, pattern):
