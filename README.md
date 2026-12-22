@@ -78,7 +78,7 @@ It has to be served over http (a `file://` page cannot load the models). Publish
 | `triangles`, `size` | triangle count; `[width, height, depth]` in metres |
 | `glb`, `thumb` | paths under `site/` |
 | `parts` | moving parts: `kind` (`hinge`, `slide`, or `spin` for a wheel that turns freely about its axis; its `limit` is 360), `axis` (a unit vector), `pivot`, `limit` (degrees to open, or metres to slide; the sign is the direction), `rest` (how far open the exported pose is; 0 = shut), **in glTF axes** |
-| `clips` | animation names in the GLB |
+| `clips` | animation names in the GLB; the top-level `one_shot_clips` and `held_clips` (written once a model has one) name the clips that play once, and those that stay on their last pose; the rest loop |
 | `variants` | ids of the same model in another skin |
 | `options` | (some models) groups of separate meshes of which one is shown at a time: `name` (`Antlers`), `default`, `none` (the label of showing none, or `null`), `choices` (`name` and the GLB `node`); `triangles` and `size` are of the default choice |
 
@@ -163,6 +163,7 @@ People share one rig: **65 bones**, the layout of Quaternius's Universal Animati
 - **Godot 4.x**: in the advanced import dialog set a `BoneMap` with the `SkeletonProfileHumanoid` profile; Godot auto-maps by name patterns and recommends common English bone names; the profile's reference pose is a T-pose facing +Z, which is how these models arrive (`docs.godotengine.org`, "Retargeting 3D skeletons"). The Retarget import options let clips from one model play on another. Untested here.
 - **Unreal**: create an IK Rig for the source and the target, define the retarget chains, and an IK Retargeter between them; match the retarget poses when the reference poses differ (`dev.epicgames.com`, "IK Rig Animation Retargeting"). Untested here.
 - Animals use a different, quadruped skeleton (`art/scripts/quadruped_rig.py`) with its own Idle / Walk (dogs also Trot / Run) clips; birds have a biped-bird rig and no clips yet. They are Generic rigs.
+- The walking insects, spiders, scorpion and hoppers have rigs of their own with Idle, Walk (hoppers: Hop), Run (not the hoppers), Attack, Hit and Death clips (spiders also Threat). Attack, Hit and Death play once; Death holds its last pose.
 
 ### Parts with choices (the buck's antlers)
 

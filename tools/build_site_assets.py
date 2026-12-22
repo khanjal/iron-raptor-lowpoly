@@ -196,9 +196,14 @@ def build_animals(g):
 
 
 def build_critters(g):
-    """The insects: insect_anim.py rigs each one from the moving pieces insects.py marks and keys its clips; one model at a time under the build prefix."""
+    """The insects: insect_anim.py rigs each one from the moving pieces insects.py marks and keys its clips; one model at a time under the build prefix.
+    The walkers (catalog.CRAWLERS) also get leg joints and the clips of clips_crawlers.py."""
     import insect_anim
-    importlib.reload(insect_anim)
+    import clip_kit
+    import crawler_rig
+    import clips_crawlers
+    for module in (insect_anim, clip_kit, crawler_rig, clips_crawlers):
+        importlib.reload(module)
     done = []
     for key, aid in g["critters"].items():
         if ONLY and key not in ONLY:
@@ -207,7 +212,12 @@ def build_critters(g):
         try:
             with SceneGuard():
                 _, rig, coll, clips = insect_anim.build_rigged(key)
+                crawler = key in catalog.CRAWLERS
+                if crawler:
+                    clips_crawlers.prepare(rig, key)
                 insect_anim.key_clips(rig, clips)
+                if crawler:
+                    clips_crawlers.key_all(rig, key)
                 common.export_glb(coll, aid)
                 purge_collection(coll)
         finally:

@@ -24,6 +24,19 @@ def rot(axis, deg, v):
     return [v[i] * math.cos(a) + cross[i] * math.sin(a) + k[i] * dot * (1 - math.cos(a)) for i in range(3)]
 
 
+class ClipKinds(unittest.TestCase):
+    def test_only_the_kinds_some_model_has_are_listed(self):
+        doc = {"assets": [{"clips": ["Idle", "Death", "Attack"]}, {"clips": ["Idle"]}]}
+        mm.apply_clip_kinds(doc)
+        self.assertEqual(["Attack", "Death"], doc["one_shot_clips"])
+        self.assertEqual(["Death"], doc["held_clips"])
+
+    def test_loops_only_adds_nothing(self):
+        doc = {"assets": [{"clips": ["Idle", "Walk"]}], "held_clips": ["Death"]}
+        mm.apply_clip_kinds(doc)
+        self.assertEqual(["assets"], list(doc))
+
+
 class AxisConversion(unittest.TestCase):
     def test_point(self):
         self.assertEqual(mm.to_gltf([1, 2, 3]), [1, 3, -2])

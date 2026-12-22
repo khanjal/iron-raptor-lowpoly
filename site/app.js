@@ -24,7 +24,7 @@ const TAG_GROUPS = [
 const FEATURES = [['animated', 'Animated (clips)', (a) => a.clips.length > 0], ['opens', 'Has moving parts', (a) => a.interactive], ['lit', 'Has lights', (a) => !!a.lights]];
 
 const state = {
-  assets: [], byId: new Map(), was: new Map(), wantPaint: null, wantTheme: null, themes: {}, glow: [], common: [], max: false,
+  assets: [], byId: new Map(), was: new Map(), wantPaint: null, wantTheme: null, themes: {}, glow: [], oneShot: [], held: [], common: [], max: false,
   q: '', category: '', tags: new Set(), features: new Set(),
   current: null, viewer: null, expanded: new Set(),
 };
@@ -46,6 +46,8 @@ async function loadManifest() {
 function indexManifest(doc) {
   state.assets = doc.assets;
   state.glow = doc.palette?.glow || [];
+  state.oneShot = doc.one_shot_clips || []; // clips that are not loops; a manifest without them has loops only
+  state.held = doc.held_clips || [];
   state.common = doc.palette?.common || [];
   state.realistic = doc.palette?.realistic || {};
   state.themes = doc.themes || {};
@@ -366,10 +368,11 @@ async function showAsset(a) {
   fillDetails(a);
 
   if (!state.viewer) {
-    try { state.viewer = new Viewer($('canvas'), { glow: state.glow }); }
+    try { state.viewer = new Viewer($('canvas'), { glow: state.glow, oneShot: state.oneShot, held: state.held }); }
     catch (e) { $('status').textContent = 'WebGL is not available here: ' + e.message; return; }
     window.lowpolyViewer = state.viewer; // handy in the browser console
     state.viewer.onPartsChanged = updatePartButtons;
+    state.viewer.onClipChanged = updateClipControls;
     state.viewer.onHover = (role) => {
       const verb = state.viewer.parts[role]?.kind === 'spin' ? 'start or stop' : 'open or close';
       $('hint').textContent = role ? `Click to ${verb}: ${role}` : defaultHint();
@@ -530,11 +533,20 @@ function setupControls(a, info) {
   if (clips.length) sel.value = v.clip;
   $('speed').value = v.speed;
   $('speed-out').textContent = v.speed.toFixed(1) + '×';
-  $('play').textContent = v.playing ? 'Pause' : 'Play';
+  updateClipControls();
   state.loaded = a.id;
   state.startClip = v.clip;
   state.startOpen = new Set(v.partStates().filter((p) => p.open).map((p) => p.role));
   updateReportLinks();
+}
+
+// The dropdown shows the chosen clip, and the play button says what it will do (Replay once a one-shot has ended).
+function updateClipControls() {
+  const v = state.viewer;
+  if (v.clip) $('clip').value = v.clip;
+  let label = v.playing ? 'Pause' : 'Play';
+  if (v.ended) label = 'Replay';
+  $('play').textContent = label;
 }
 
 function setLightsButton(on) {
@@ -573,8 +585,9 @@ $('clip').addEventListener('change', (e) => state.viewer.setClip(e.target.value)
 $('speed').addEventListener('input', (e) => { const v = Number.parseFloat(e.target.value); state.viewer.setSpeed(v); $('speed-out').textContent = v.toFixed(1) + '×'; });
 $('play').addEventListener('click', () => {
   const v = state.viewer;
+  if (v.ended) { v.replay(); return; }
   v.setPlaying(!v.playing);
-  $('play').textContent = v.playing ? 'Pause' : 'Play';
+  updateClipControls();
 });
 // Read the address again as a link is about to be used, however it was changed.
 for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus', 'click']) $(id).addEventListener(type, updateReportLinks);

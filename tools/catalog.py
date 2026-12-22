@@ -927,3 +927,12 @@ BUILD.update(catalog_street.BUILD_STREET)
 PAINTS.update(catalog_street.PAINTS_STREET)
 for _id, _r in catalog_street.ASSETS_STREET.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Clips =====================================================================================================
+ONE_SHOT_CLIPS = ("Attack", "Hit", "Jump", "Death")   # clips that are not loops: they start at the first frame of Idle and, unless held, end there
+HELD_CLIPS = ("Death",)                               # one-shots that hold their last pose
+# the insects and arachnids (insects.CRITTERS names) that art/scripts/clips_crawlers.py gives Run, Attack, Hit and Death (the spiders Threat too); the hoppers
+# have no Run, their Hop is it. The flyers are not among them.
+HOPPERS = ("Cricket", "Grasshopper")
+CRAWLERS = ("Ladybug", "Beetle", "Firefly", "Ant", "Caterpillar", "StinkBug", "Cockroach", "Mantis", "Earwig", "Aphid", "Weevil", "StagBeetle", "Scarab",
+            "Spider", "Scorpion", "WolfSpider", "OrbWeaver", "JumpingSpider") + HOPPERS

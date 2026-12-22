@@ -119,6 +119,17 @@ def build_entry(aid, a, meta, inter, groups):
     return entry
 
 
+def apply_clip_kinds(doc):
+    """doc["one_shot_clips"] and doc["held_clips"]: those of catalog.ONE_SHOT_CLIPS / HELD_CLIPS that some model has, for the viewer (which loops the rest).
+    Neither is written while no model has one."""
+    used = {c for a in doc["assets"] for c in a["clips"]}
+    for key, names in (("one_shot_clips", catalog.ONE_SHOT_CLIPS), ("held_clips", catalog.HELD_CLIPS)):
+        found = [c for c in names if c in used]
+        doc.pop(key, None)
+        if found:
+            doc[key] = found
+
+
 def variant_groups(assets):
     groups = {}
     for aid, a in assets.items():
@@ -234,6 +245,7 @@ def refreshed_from_catalog(doc):
     doc.setdefault("palette", {})["common"] = paints_tool.common_colours(entries)
     doc["palette"]["realistic"] = paints_tool.REALISTIC
     doc["assets"] = [_in_build_order(a) for a in assets]
+    apply_clip_kinds(doc)
     return doc
 
 
@@ -289,6 +301,7 @@ def main():
     doc = {"version": 1, "generated_from": "tools/make_manifest.py", "palette": {"glow": glow_swatches(), "common": paints_tool.common_colours(paints_tool.palette_entries()), "realistic": paints_tool.REALISTIC}, "assets": assets}
     apply_themes(doc, assets, paints_tool.palette_entries())
     doc["assets"] = [_in_build_order(a) for a in assets]          # the same field order as a catalog-only refresh
+    apply_clip_kinds(doc)
     (ROOT / "site" / MANIFEST_NAME).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     counts = {}
     for x in assets:

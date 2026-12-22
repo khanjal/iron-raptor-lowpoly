@@ -1,6 +1,6 @@
-"""Read a rigidly skinned GLB (one bone per part, as the insects are) and ask whether its parts touch in a pose. Standard library only.
+"""Read a skinned GLB (the insects: one bone per part, but for the joints of the legs) and ask whether its parts touch in a pose. Standard library only.
 
-A part is one welded shell of one bone. Two parts touch when an edge of one crosses a face of the other, or one holds a corner of the other inside it.
+A part is one welded shell (of one bone, or of the bones a jointed leg bends between). Two parts touch when an edge of one crosses a face of the other, or one holds a corner of the other inside it.
 Positions are metres, glTF axes (Y up).
 """
 import json
@@ -82,10 +82,21 @@ def within(points, lo, hi):
     return all(max(p[k] for p in points) >= lo[k] and min(p[k] for p in points) <= hi[k] for k in range(3))
 
 
+def skinned(pose, point, weights):
+    """The point moved by its joints' skin matrices, blended: weights = ((joint, weight), ...)."""
+    if len(weights) == 1:
+        return apply(pose[weights[0][0]], point)
+    moved = [(apply(pose[joint], point), w) for joint, w in weights]
+    total = sum(w for _, w in moved)
+    return tuple(sum(p[k] * w for p, w in moved) / total for k in range(3))
+
+
 class Part:
-    def __init__(self, bone, points, faces):
-        self.bone = bone
+    def __init__(self, points, faces, weights):
+        self.bone = max(weights[0], key=lambda pair: pair[1])[0]
+        self.rigid = all(len(w) == 1 and w[0][0] == self.bone for w in weights)          # one bone moves all of it
         self.points = points
+        self.weights = weights
         self.faces = faces
         edges = {}
         for f in faces:
@@ -110,10 +121,10 @@ class Model:
         self.clips = {a["name"]: self._channels(a) for a in self.doc.get("animations", [])}
 
     def _parts(self):
-        welded, points, bones, faces = {}, [], [], []
+        welded, points, weights, faces = {}, [], [], []
         for mesh in self.doc["meshes"]:
             for prim in mesh["primitives"]:
-                faces.extend(self._faces(prim, welded, points, bones))
+                faces.extend(self._faces(prim, welded, points, weights))
         root = list(range(len(points)))
 
         def find(a):
@@ -132,21 +143,21 @@ class Model:
         for shell in shells.values():
             used = sorted({i for f in shell for i in f})
             local = {v: i for i, v in enumerate(used)}
-            out.append(Part(bones[used[0]], [points[v] for v in used], [tuple(local[i] for i in f) for f in shell]))
+            out.append(Part([points[v] for v in used], [tuple(local[i] for i in f) for f in shell], [weights[v] for v in used]))
         return out
 
-    def _faces(self, prim, welded, points, bones):
-        """The primitive's triangles as indices into `points`, corners of one bone in one place welded."""
+    def _faces(self, prim, welded, points, influences):
+        """The primitive's triangles as indices into `points`, corners of the same bones in one place welded."""
         attributes = prim["attributes"]
         position, joints, weights = (accessor(self.doc, self.binary, attributes[a]) for a in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
         ids = []
         for p, j, w in zip(position, joints, weights):
-            bone = j[max(range(4), key=w.__getitem__)]
-            key = (bone,) + tuple(round(c, 6) for c in p)
+            pairs = tuple(sorted((joint, round(share, 4)) for joint, share in zip(j, w) if share > 0.0))
+            key = (pairs,) + tuple(round(c, 6) for c in p)
             if key not in welded:
                 welded[key] = len(points)
                 points.append(p)
-                bones.append(bone)
+                influences.append(pairs)
             ids.append(welded[key])
         index = [i[0] for i in accessor(self.doc, self.binary, prim["indices"])]
         return [(ids[index[i]], ids[index[i + 1]], ids[index[i + 2]]) for i in range(0, len(index), 3)]
@@ -184,8 +195,7 @@ class Model:
         return [times(at(j), self.inverse[n]) for n, j in enumerate(self.joints)]
 
     def lowest(self, pose):
-        return min(pose[part.bone][1][0] * p[0] + pose[part.bone][1][1] * p[1] + pose[part.bone][1][2] * p[2] + pose[part.bone][1][3]
-                   for part in self.parts for p in part.points)
+        return min(skinned(pose, p, w)[1] for part in self.parts for p, w in zip(part.points, part.weights))
 
 
 class Posed:
@@ -193,7 +203,7 @@ class Posed:
 
     def __init__(self, model, pose):
         self.parts = model.parts
-        self.points = [[apply(pose[part.bone], p) for p in part.points] for part in model.parts]
+        self.points = [[skinned(pose, p, w) for p, w in zip(part.points, part.weights)] for part in model.parts]
         self.boxes = [([min(c) for c in zip(*points)], [max(c) for c in zip(*points)]) for points in self.points]
 
     def near(self, i, j):
@@ -231,7 +241,7 @@ class Posed:
 
     def touch(self, i, j, seen):
         """Whether parts i and j touch. `seen` remembers the edge and face that crossed last time, which mostly still cross in the next pose."""
-        if self.parts[i].bone == self.parts[j].bone:                          # rigid together: the answer is the same in every pose
+        if self.parts[i].rigid and self.parts[j].rigid and self.parts[i].bone == self.parts[j].bone:          # rigid together: the answer is the same in every pose
             if (i, j, STILL) not in seen:
                 seen[(i, j, STILL)] = self._meet(i, j, seen)
             return seen[(i, j, STILL)]

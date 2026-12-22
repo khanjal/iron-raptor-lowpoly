@@ -5,6 +5,7 @@ Reads the GLBs in the rest pose (standard library only). The last test makes bad
 """
 import json
 import math
+import re
 import sys
 import unittest
 from itertools import product
@@ -75,6 +76,9 @@ def models():
     return [a["id"] for a in assets if a["type"].startswith(GROUP_TYPES)]
 
 
+JOINT = re.compile(r"^(?:Shin_|Tip_|HindShin_|HindTip_)")
+
+
 def triangles(model_id):
     """(bone name, three corners, swatch name) of every triangle."""
     names = [name for name, _ in paints.palette_entries()]
@@ -89,6 +93,7 @@ def triangles(model_id):
                 corners = index[k:k + 3]
                 u, v = uv[corners[0]]
                 bone = bones[joints[corners[0]][max(range(4), key=weights[corners[0]].__getitem__)]]
+                bone = JOINT.sub("Hind_" if bone.startswith("Hind") else "Leg_", bone)                   # a jointed leg is one piece: its knee and ankle bones are the leg's
                 yield bone, [position[i] for i in corners], names[int(u * paints.GRID) + paints.GRID * int(v * paints.GRID)]
 
 
