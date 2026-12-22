@@ -1672,3 +1672,11 @@ BUILD.update(catalog_farm.BUILD_FARM)
 PAINTS.update(catalog_farm.PAINTS_FARM)
 for _id, _r in catalog_farm.ASSETS_FARM.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Alien ship inside pieces (tools/catalog_ship.py) ===============================================================
+import catalog_ship  # noqa: E402
+
+BUILD.update(catalog_ship.BUILD_SHIP)
+PAINTS.update(catalog_ship.PAINTS_SHIP)
+for _id, _r in catalog_ship.ASSETS_SHIP.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

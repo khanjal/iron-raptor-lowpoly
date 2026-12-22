@@ -1,6 +1,6 @@
 # Ship interior pieces: trophy case, helm consoles, stations
 
-Stage 1 concept. Nothing here is on the site yet; ids are proposals. The pieces are for a co-op alien game: players collect things, bank them and show them on their ship. All sizes are in meters, front is -Y, origin on the floor at the center unless said otherwise. Colors are palette names; no new swatches and no new glass.
+The trophies are built; the other pieces are a stage 1 concept whose ids are proposals. The pieces are for a co-op alien game: players collect things, bank them and show them on their ship. All sizes are in meters, front is -Y, origin on the floor at the center unless said otherwise. Colors are palette names; no new swatches and no new glass.
 
 Look: an alien crew's prize, not a shop display. Color sections: shell `alien_dark`, trim `alien_gold`, glow `glow_cyan` / `glow_white`, inside `alien_violet`.
 
@@ -41,15 +41,13 @@ A paternoster, 0.92 x 0.77 x 2.37. Six shelves (0.78 x 0.24, 0.40 clear above, t
 
 ## Example trophies
 
-All share a round foot 0.14 across and stay within 0.28 wide and 0.36 tall. The metal is its own color section, so ranks are colors only: bronze `copper`, silver `metal_galv`, gold `gold`, alien `glow_white` (cool, pale, lit).
+Built (`art/scripts/ship_trophies.py`). All share a round foot 0.14 across and stay within 0.19 wide and 0.34 tall. The rank metal is the `gold` swatch and nothing else uses it, so ranks are paints: bronze `copper`, silver `metal_galv`, gold `gold`, alien `glow_white` (cool, pale).
 
-| Trophy | Size | Says |
-|---|---|---|
-| The library cow (`GN_Cow_faceted_01`), legs dangling and nose up, in a `clear_green` cone of light under a metal ring | 0.26 x 0.26 x 0.34 | first abduction |
-| Crinkled foil hat with a bent tip on a dark dressmaker's stand | 0.19 x 0.19 x 0.29 | fun |
-| Ear of corn with curved husk leaves | 0.18 x 0.17 x 0.34 | the farm |
-
-The cow and the corn are still over the 300 to 900 triangle budget (about 1,900 and 1,100): thin them before they ship.
+| Id | Trophy | Size | Triangles | Says |
+|---|---|---|---|---|
+| `SF_TrophyCow_01` | the library cow, thinned, legs dangling and nose up, 0.114 long, in a `clear_green` cone of light under a metal ring; the light stays inside the foot's rim | 0.14 x 0.14 x 0.34 | about 1,100 (at most 1,200) | first abduction |
+| `SF_TrophyHat_01` | crinkled foil cone with a turned-up brim edge and a bent tip on a dark dressmaker's stand | 0.17 x 0.17 x 0.31 | about 640 | fun |
+| `SF_TrophyCorn_01` | ear of corn with curved husk leaves, all in the rank metal | 0.18 x 0.17 x 0.34 | about 580 (at most 600) | the farm |
 
 ### Further trophy ideas
 

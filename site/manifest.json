@@ -150480,6 +150480,219 @@
    ]
   },
   {
+   "id": "SF_TrophyCow_01",
+   "name": "Abducted cow trophy",
+   "type": "sci-fi/trophy/cow",
+   "tags": [
+    "abduction",
+    "alien",
+    "animal",
+    "award",
+    "beam",
+    "bronze",
+    "cow",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "tractor",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1087,
+   "size": [
+    0.14,
+    0.338,
+    0.14
+   ],
+   "glb": "models/SF_TrophyCow_01.glb",
+   "thumb": "thumbs/SF_TrophyCow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCorn_01",
+   "name": "Golden corn trophy",
+   "type": "sci-fi/trophy/golden-corn",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "circle",
+    "cob",
+    "corn",
+    "crop",
+    "farm",
+    "gold",
+    "interior",
+    "maize",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    0.184,
+    0.34,
+    0.166
+   ],
+   "glb": "models/SF_TrophyCorn_01.glb",
+   "thumb": "thumbs/SF_TrophyCorn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyHat_01",
+   "name": "Tinfoil hat trophy",
+   "type": "sci-fi/trophy/tinfoil-hat",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "foil",
+    "gold",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "stand",
+    "tinfoil",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 636,
+   "size": [
+    0.165,
+    0.311,
+    0.167
+   ],
+   "glb": "models/SF_TrophyHat_01.glb",
+   "thumb": "thumbs/SF_TrophyHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
    "id": "GS_Football_01",
    "name": "American football",
    "type": "sports/ball/american-football",

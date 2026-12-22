@@ -691,3 +691,9 @@ below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED
 
 `common.export_fbx` keeps a part hung on another part in its place (Blender's exporter only gets a baked child right when its parent has none) and writes only an option group's shown choice. `common._measure` takes sizes from vertices, not from the corners of each mesh's box: 17 manifest sizes changed, no GLB did. A person's manifest size is taken with the arms down while the GLB rests with them out, so `tests/test_model_sizes.py` compares only their height.
 A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.
+
+## Alien ship inside pieces (2026-12-22)
+
+`docs/assets/briefs/ship-interior.md`. Trophies: a cow in a tractor beam, a tinfoil hat and a golden ear of corn
+(`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). The site goes
+to 1,608 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
