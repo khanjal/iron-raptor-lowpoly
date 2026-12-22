@@ -480,7 +480,7 @@ class Figure(Body):
             pts = [Vector((x + k * u, front + slope * k * u - lift, z + k * v)) for u, v in points]
             self.s.plate(pts, (0, lift + .010, 0), colour, bone)
 
-        # the white is flat-ended, so that the iris can slide a centimetre to either side and stay on it; the lids cover what slides up or down
+        # the white is flat-ended, so that the iris can slide 8 mm to either side and stay on it; the lids cover what slides up or down
         lay(((-w, 0), (-w * .70, h), (w * .70, h), (w, 0), (w * .70, -h), (-w * .70, -h)), .002, WHITE)
         lay(((-.0085, .001), (-.0060, h), (.0060, h), (.0085, .001), (.0055, -h), (-.0055, -h)), .0042, pupil, turns)
         lay(((.0010, .0045), (.0042, .0010), (.0072, .0045), (.0042, .0080)), .0052, WHITE, turns)

@@ -287,9 +287,9 @@ def used_swatches(path):
     return {sw for _, _, _, sw in read_vertices(path)}
 
 
-def read_vertices(path):
+def read_vertices(path, places=3):
     """[(where, position, normal, swatch)] of every mesh of a GLB. `where` is the node (its name, or ROOT for the model's own node) with its transform, so a part
-    that sits in a different place or pose (a door left open) is a different shape. Positions and normals are rounded so two exports compare equal."""
+    that sits in a different place or pose (a door left open) is a different shape. Positions (to `places` decimals) and normals are rounded so two exports compare equal."""
     path = Path(path)
     raw = path.read_bytes()
     jlen = struct.unpack_from("<I", raw, 12)[0]
@@ -309,11 +309,11 @@ def read_vertices(path):
         if "mesh" not in node:
             continue
         name = node.get("name", "")
-        where = ("ROOT" if name == path.stem else name,) + tuple(tuple(round(x, 3) for x in node.get(k, ())) for k in ("translation", "rotation", "scale"))
+        where = ("ROOT" if name == path.stem else name,) + tuple(tuple(round(x, places) for x in node.get(k, ())) for k in ("translation", "rotation", "scale"))
         for prim in doc["meshes"][node["mesh"]]["primitives"]:
             at = prim["attributes"]
             for pos, nor, uv in zip(column(at["POSITION"], 3), column(at["NORMAL"], 3), column(at["TEXCOORD_0"], 2)):
-                out.append((where, tuple(round(x, 3) for x in pos), tuple(round(x, 2) for x in nor), int(uv[0] * GRID) + GRID * int(uv[1] * GRID)))
+                out.append((where, tuple(round(x, places) for x in pos), tuple(round(x, 2) for x in nor), int(uv[0] * GRID) + GRID * int(uv[1] * GRID)))
     return out
 
 

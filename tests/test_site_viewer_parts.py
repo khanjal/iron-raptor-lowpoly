@@ -39,6 +39,26 @@ const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = 
   assert.deepEqual(v.parts.Car.meshes.map((m) => m.name), ['Shell'], 'a car without its doors');
 }
 
+// a part under another: opening it opens the other first, closing the other closes it first (a hinge past upright, a slide all the way)
+{
+  for (const [kind, limit, clear] of [['slide', -2.75, 1], ['hinge', 160, 100 / 160]]) {
+    const v = viewer();
+    Object.assign(v, { onPartsChanged() {}, _applyLights() {} });
+    v._parts(group('root', 0, group('Cover', 0, mesh('Shell')), group('Ramp', 0, mesh('Leaf'))),
+      { parts: { Cover: { kind, axis: [0, 1, 0], limit }, Ramp: { kind: 'hinge', axis: [1, 0, 0], limit: 90, under: ['Cover'] } } });
+    const { Cover, Ramp } = v.parts;
+    const run = (check) => { for (let i = 0; i < 200; i++) { for (const p of [Cover, Ramp]) { v._stepPart(p, 0.02); check(); } } };
+    v.togglePart('Ramp');
+    assert.equal(Cover.target, 1, 'its cover opens too');
+    run(() => assert.ok(Ramp.s === 0 || Cover.s >= clear - 1e-9, `${kind}: waits for the cover`));
+    assert.deepEqual([Cover.s, Ramp.s], [1, 1]);
+    v.togglePart('Cover');
+    assert.equal(Ramp.target, 0, 'and closes with it');
+    run(() => assert.ok(Ramp.s === 0 || Cover.s >= clear - 1e-9, `${kind}: the cover waits for it`));
+    assert.deepEqual([Cover.s, Ramp.s], [0, 0]);
+  }
+}
+
 // a lift car sent up is not left hanging over a cut building, and is back with the whole building
 {
   const car = group('Car', 0, mesh('Shell')), door = group('Door2', 4, mesh('Leaf'));
