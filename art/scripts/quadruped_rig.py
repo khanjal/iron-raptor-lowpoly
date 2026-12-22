@@ -74,7 +74,7 @@ def walk_drop(name):
 
 def idle_trunk(name):
     """The share of the trunk's sway and breathing a species takes at rest: its legs hang from the trunk, and a hoof a long way out sinks into the floor with it."""
-    if name in ("Cow", "Horse", "Pig", "Goat", "Sheep", "Bear") or name.startswith("Deer"):
+    if name in ("Cow", "Horse", "Pig", "Goat", "Sheep", "Bear", "Hamster") or name.startswith("Deer"):
         return 0.4
     return 0.8 if name.startswith(("Dog", "Cat")) or name == "Fox" else 1.0
 
@@ -92,7 +92,7 @@ def paw_limit(name):
     bones, and quadruped_walk.py places its planted paws in every gait. It needs nothing else of the species. The dogs' other coats are named Dog... too."""
     if name.startswith("Cat"):
         return 0.001
-    if name.startswith("Deer") or name in ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Cow", "Horse", "Pig", "Goat", "Bear", "Raccoon", "Opossum", "Skunk"):
+    if name.startswith("Deer") or name in ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Cow", "Horse", "Pig", "Goat", "Bear", "Raccoon", "Opossum", "Skunk", "Hamster"):
         return 0.005
     return 0.01 if name.startswith("Dog") or name == "Sheep" else 0.0
 
