@@ -4,7 +4,8 @@ Plan coordinates; the porch is on the front (-Y). Posts and rail stand on the de
 cut views of the floors stay clear.
 
 spec: {"x": (x0, x1) of the deck, "depth", "posts": [x of the posts' middles], "post": "square" or "tapered", "steps": (u, width) or None,
-       "roof": "gable" or "shed", "over", "slope": rise to run of its roof, "beam": the beam's top over the deck}
+       "roof": "gable" or "shed", "over", "slope": rise to run of its roof, "beam": the beam's top over the deck,
+       and where wanted "open": True for boards on legs in place of a solid deck, "back": how far a gable roof runs back over the house}
 """
 
 import big_parts as bp
@@ -102,8 +103,20 @@ def _deck(root, spec, floor, colours):
 
     def paint(normal, _centre):
         return colours["deck"] if normal[2] > 0.5 else colours["plinth"]
-    root.box((x0, x1), (y0, -OUT - 0.035), (-0.02, floor - 0.001), paint)
+    if spec.get("open"):
+        _open_deck(root, (x0, x1), (y0, -OUT), floor, colours["deck"])
+    else:
+        root.box((x0, x1), (y0, -OUT - 0.035), (-0.02, floor - 0.001), paint)
     root.box((x0 - 0.03, x1 + 0.03), (y0 - 0.03, y0), (floor - 0.08, floor - 0.003), colours[K_STONE])
+
+
+def _open_deck(root, x, y, floor, colour):
+    """Boards up to the wall on square legs, open underneath."""
+    under = floor - 0.14
+    root.box(x, y, (under, floor - 0.001), colour)
+    for a in (x[0] + 0.08, (x[0] + x[1]) / 2, x[1] - 0.08):
+        for b in (y[0] + 0.08, y[1] - 0.08):
+            root.box((a - 0.06, a + 0.06), (b - 0.06, b + 0.06), (-0.02, under + 0.002), colour)
 
 
 def _step_posts(root, run, gap, at, colour):
@@ -171,14 +184,15 @@ def _gable_roof(body, spec, z, colours):
     top = z + slope * half
     a, b = x0 - over, x1 + over
     low = z - slope * over
+    back = spec.get("back", 0.0)
     for edge in (a, b):
         outline = [(edge, low), (mid, top), (mid, top + ROOF_T), (edge, low + ROOF_T)]
-        hp.prism_y(body, outline, (front, 0.0), lambda n: colours["roof"] if n[2] > 0.3 else colours["trim"])
-        hc.courses_on(body, ((edge, front + 0.03, low + ROOF_T), (edge, -0.02, low + ROOF_T)),
-                      ((mid, front + 0.03, top + ROOF_T), (mid, -0.02, top + ROOF_T)), colours["roof"], 0.4)
+        hp.prism_y(body, outline, (front, back), lambda n: colours["roof"] if n[2] > 0.3 else colours["trim"])
+        hc.courses_on(body, ((edge, front + 0.03, low + ROOF_T), (edge, back - 0.02, low + ROOF_T)),
+                      ((mid, front + 0.03, top + ROOF_T), (mid, back - 0.02, top + ROOF_T)), colours["roof"], 0.4)
         rake = [(edge, low - 0.03), (mid, top - 0.03), (mid, top + ROOF_T + 0.02), (edge, low + ROOF_T + 0.02)]
         hp.prism_y(body, rake, (front - 0.035, front + 0.005), colours["trim"])
-    hc.bar(body, (mid, front, top + ROOF_T + 0.01), (mid, -0.02, top + ROOF_T + 0.01), colours["roof"], 0.08)
+    hc.bar(body, (mid, front, top + ROOF_T + 0.01), (mid, back - 0.02, top + ROOF_T + 0.01), colours["roof"], 0.08)
     wall_y = -OUT - spec[K_DEPTH] + 0.14
     hp.prism_y(body, [(x0 + 0.02, z - 0.005), (x1 - 0.02, z - 0.005), (mid, top)], (wall_y, wall_y + 0.1), colours["wall"])
 

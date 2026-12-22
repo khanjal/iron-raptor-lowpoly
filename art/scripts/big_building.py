@@ -653,10 +653,14 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         x, y = frame.rect((min(us), max(us)), (min(vs), frame.first))
         return (*x, *y)
 
+    def ground_slab_foot(self):
+        """The underside of the first floor's slab: it reaches down to the ground."""
+        return 0.0
+
     def _floor_cells(self, k, rooms, region, lights, top):
         """A slab under every room's part of the region, with its ceiling's lights."""
         z = self.floor_z(k)
-        bottom = 0.0 if k == 0 else z - (self.rise - self.ceiling)
+        bottom = self.ground_slab_foot() if k == 0 else z - (self.rise - self.ceiling)
         for _, kind, x0, x1, y0, y1 in rooms:
             for area in region:
                 piece = (max(x0, area[0]), min(x1, area[1]), max(y0, area[2]), min(y1, area[3]))
