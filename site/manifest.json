@@ -173154,6 +173154,9 @@
      ],
      "limit": -100.522,
      "rest": -100.522,
+     "under": [
+      "ShipPod"
+     ],
      "label": "Ramp",
      "short": "Ramp",
      "group": "Other"
@@ -173172,6 +173175,9 @@
      ],
      "limit": 6.12,
      "rest": 0.0,
+     "under": [
+      "ShipPod"
+     ],
      "label": "Lift disc",
      "short": "Lift disc",
      "group": "Other"
@@ -173295,7 +173301,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Trim, legs and ribs",
+     "part": "Trim and legs",
      "swatch": 3,
      "hex": "#4A525A"
     },

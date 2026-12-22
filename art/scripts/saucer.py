@@ -14,7 +14,8 @@ Parts (size in m; what it hangs on):
   ShipLegPad_1..3  a flat 0.9 m foot pad on an ankle that keeps it level with the ground, or with the belly when stowed (on ShipLeg_n)
 Lamps, each a node of its own: RimLight, PodRing, PortholeLight (beside the body); DoorLight, WallLight, CeilingLight, LiftLight (on ShipPod);
 RampLight (on ShipRamp).
-The stations (desk, terminals, helm, trophy case, camera, seats) are slots only; their places are left free.
+The stations (desk, terminals, trophy case, camera) are slots only; their places are left free. The seats are built; Seat_n and Helm (the pilot's
+place, in the left-hand seat at the console) are the places to sit on them.
 """
 
 import importlib
@@ -42,8 +43,10 @@ from ship_kit import At, box_bm, circle, dome, put, ring_solid, round_solid, yz_
 Prop = props_lib.Prop
 
 NAME = "SH_GreySaucer_01"
+POD = "ShipPod"                              # the lowering room's node
 SKIN, TRIM, FLOORING, WALL, CEILING = "metal_galv", "metal_dark", "siding_grey", "paint_white", "porcelain"
 TEAL, LAMP, SEAT, GLASS = "glow_cyan", "glow_white", "alien_grey", "clear_glass"
+GREEN, AMBER = "glow_green", "glow_amber"
 SIDES = 64
 FLOOR, ROOM_R, ROOM_H = 0.45, 4.0, 3.0
 POD_Z0, POD_R, POD_H = 0.25, 4.28, 3.5
@@ -285,7 +288,7 @@ def seat_solids(half, front, rear, z0, z1, top):
 def bridge(p):
     """What shows through the dome: a curved console with lit screens, two seats, the lit edge of the lift's opening."""
     section = [(1.55, 0.001), (2.1, 0.001), (2.1, 0.99), (2.02, 0.95), (1.66, 0.76), (1.55, 0.72)]
-    screens = ("glow_cyan", "glow_cyan", "glow_green", None, "glow_cyan", "glow_cyan", "glow_cyan", None, "glow_amber", "glow_cyan", "glow_cyan", None, "glow_green", "glow_cyan")
+    screens = (TEAL, TEAL, GREEN, None, TEAL, TEAL, TEAL, None, AMBER, TEAL, TEAL, None, GREEN, TEAL)
     bearings = [226 + 5.8 * k for k in range(len(screens) + 1)]
 
     def colour(c, n):
@@ -304,21 +307,32 @@ def bridge(p):
             lambda c, n: SEAT if c.z > DECK + 0.4 and n.z > -0.5 else TRIM)
 
 
-def pod_colour(c, n):
+def in_room(c):
+    """Whether a point of the pod is a face of the round room or its doorway, not of the shell."""
     r = sqrt(c.x * c.x + c.y * c.y)
     z = c.z - TRAVEL
-    inside = r < ROOM_R + 0.2 and c.y < FACE - 0.001 and FLOOR - 0.04 <= z <= FLOOR + ROOM_H + 0.01
-    if inside and (r < ROOM_R + 0.01 or (abs(c.x) < DOOR_W / 2 + 0.01 and c.y < HINGE_Y + 0.01) or z < FLOOR + 1.3):
-        if n.z > 0.7:
-            return TRIM if r > 3.99 and c.y > HINGE_Y - 0.27 else FLOORING
-        if n.z < -0.7:
-            return CEILING
-        for d, screen in zip(NICHES, ("glow_green", "glow_amber")):                  # bank, launch
-            if r > 4.0 and abs(degrees(atan2(c.y, c.x)) % 360 - d) < 11 and c.x * cos(radians(d)) + c.y * sin(radians(d)) > 4.154:
-                return screen
-        niche = any(r > 4.0 and abs(degrees(atan2(c.y, c.x)) % 360 - d) < 11 for d in NICHES)
-        return TRIM if niche or (c.y > 3.7 and abs(c.x) < DOOR_W / 2 + 0.01) else WALL
-    if Vector((c.x - LIFT[0], c.y - LIFT[1])).length < 0.66 and z > FLOOR + ROOM_H - 0.01:
+    if not (r < ROOM_R + 0.2 and c.y < FACE - 0.001 and FLOOR - 0.04 <= z <= FLOOR + ROOM_H + 0.01):
+        return False
+    return r < ROOM_R + 0.01 or (abs(c.x) < DOOR_W / 2 + 0.01 and c.y < HINGE_Y + 0.01) or z < FLOOR + 1.3
+
+
+def room_colour(c, n):
+    r = sqrt(c.x * c.x + c.y * c.y)
+    if n.z > 0.7:
+        return TRIM if r > 3.99 and c.y > HINGE_Y - 0.27 else FLOORING
+    if n.z < -0.7:
+        return CEILING
+    bearing = degrees(atan2(c.y, c.x)) % 360
+    for d, screen in zip(NICHES, (GREEN, AMBER)):                                    # bank, launch
+        if r > 4.0 and abs(bearing - d) < 11:
+            return screen if c.x * cos(radians(d)) + c.y * sin(radians(d)) > 4.154 else TRIM
+    return TRIM if c.y > 3.7 and abs(c.x) < DOOR_W / 2 + 0.01 else WALL
+
+
+def pod_colour(c, n):
+    if in_room(c):
+        return room_colour(c, n)
+    if Vector((c.x - LIFT[0], c.y - LIFT[1])).length < 0.66 and c.z - TRAVEL > FLOOR + ROOM_H - 0.01:
         return TRIM
     return SKIN
 
@@ -361,7 +375,7 @@ def pod_body(p):
         at = polar(3.72, deg, floor)
         put(p, framed(union(solids), at.x, at.y, at.z, deg - 90), lambda c, n, floor=floor: SEAT if c.z > floor + 0.46 else TRIM)
     p.cyl(TRIM, (0, 0, z0 - 0.04), 1.1, 0.08, n=24)                                  # the beam emitter
-    p.cyl("glow_green", (0, 0, z0 - 0.095), 0.72, 0.03, n=24)
+    p.cyl(GREEN, (0, 0, z0 - 0.095), 0.72, 0.03, n=24)
 
 
 def floor_rings(p, floor):
@@ -401,15 +415,15 @@ def ramp(p):
         if n.y < -0.9 and c.y < HINGE_Y + 0.01 and c.z > floor:
             return TRIM if int((c.z - floor) / 0.23) % 2 else FLOORING                  # treads in the surface
         return SKIN
-    with p.part("ShipRamp", pivot=(0, HINGE_Y, floor), kind="hinge", axis="x", limit=round(-down, 3), rest=round(-down, 3), on="ShipPod"):
+    with p.part("ShipRamp", pivot=(0, HINGE_Y, floor), kind="hinge", axis="x", limit=round(-down, 3), rest=round(-down, 3), under=(POD,), on=POD):
         put(p, yz_prism([(HINGE_Y + d, floor + u) for d, u in outline], -DOOR_W / 2, DOOR_W / 2), colour)
 
 
 def lift_disc(p):
     floor = FLOOR + TRAVEL
-    with p.part("LiftDisc", pivot=(*LIFT, floor), kind="slide", axis="z", limit=round(DECK - 0.08 - FLOOR, 3), on="ShipPod"):
+    with p.part("LiftDisc", pivot=(*LIFT, floor), kind="slide", axis="z", limit=round(DECK - 0.08 - FLOOR, 3), under=(POD,), on=POD):
         p.cyl(TRIM, (*LIFT, floor + 0.04), LIFT_R, 0.08, n=24)
-        ship_kit.ring(p, "glow_green", (*LIFT, floor + 0.07), LIFT_R - 0.14, LIFT_R - 0.08, 0.014, n=24)
+        ship_kit.ring(p, GREEN, (*LIFT, floor + 0.07), LIFT_R - 0.14, LIFT_R - 0.08, 0.014, n=24)
 
 
 def legs(p):
@@ -449,14 +463,14 @@ def markers(p):
     """Where the other branches' stations go. Positions are with everything shut (the pod up), as the slot rule asks."""
     floor = FLOOR + TRAVEL
     bank, launch = polar(3.72, 225, floor), polar(3.72, 315, floor)
-    p.slot("Desk", (0, -3.4, floor), size=(1.6, 0.9, 0.93), part="ShipPod")
-    p.slot("Bank", tuple(bank), size=(1.31, 0.7, 1.08), part="ShipPod")
-    p.slot("Launch", tuple(launch), size=(1.31, 0.7, 1.08), part="ShipPod")
-    p.slot("TrophyCase", (-2.7, 1.9, floor), size=(1.0, 1.0, 2.0), part="ShipPod")
-    p.slot("Camera", (2.7, -2.65, floor + 2.5), size=(0.2, 0.2, 0.2), part="ShipPod")
+    p.slot("Desk", (0, -3.4, floor), size=(1.6, 0.9, 0.93), part=POD)
+    p.slot("Bank", tuple(bank), size=(1.31, 0.7, 1.08), part=POD)
+    p.slot("Launch", tuple(launch), size=(1.31, 0.7, 1.08), part=POD)
+    p.slot("TrophyCase", (-2.7, 1.9, floor), size=(1.0, 1.0, 2.0), part=POD)
+    p.slot("Camera", (2.7, -2.65, floor + 2.5), size=(0.2, 0.2, 0.2), part=POD)
     for k, deg in enumerate(SEATS):
-        p.slot(f"Seat_{k + 1}", tuple(polar(3.67, deg, floor + 0.56)), size=(0.56, 0.5, 0.0), part="ShipPod")
-    p.slot("Helm", (0, -1.3, DECK), size=(1.6, 0.8, 1.08))
+        p.slot(f"Seat_{k + 1}", tuple(polar(3.67, deg, floor + 0.56)), size=(0.56, 0.5, 0.0), part=POD)
+    p.slot("Helm", tuple(polar(1.02, 298, DECK + 0.51)), size=(0.5, 0.5, 0.0))     # in the left-hand pilot's seat, at the console
 
 
 def lamp(coll, name, colour, solids, parent=None, pivot=(0, 0, 0)):
@@ -488,7 +502,7 @@ def lamps(coll):
     floor = FLOOR + TRAVEL
     ceiling = floor + ROOM_H
     half = DOOR_W / 2
-    pod = dict(parent="ShipPod", pivot=(0, 0, POD_Z0 + TRAVEL))
+    pod = {"parent": POD, "pivot": (0, 0, POD_Z0 + TRAVEL)}
 
     def under(r0, r1, low, high):
         b0, b1 = along(BOTTOM, r0), along(BOTTOM, r1)
@@ -504,15 +518,16 @@ def lamps(coll):
     lamp(coll, "WallLight", LAMP, arcs(skip, 3.92, 4.01, floor - 0.005, floor + 0.06)
          + [ring_solid([(3.92, ceiling - 0.075), (4.01, ceiling - 0.075), (4.01, ceiling + 0.004), (3.92, ceiling + 0.004)], SIDES)] + niche, **pod)
     lamp(coll, "CeilingLight", LAMP, [cylinder(0.62, ceiling - 0.05, ceiling + 0.003, n=24)], **pod)
-    lamp(coll, "LiftLight", "glow_green", [ring_solid([(0.63, ceiling - 0.03), (0.76, ceiling - 0.03), (0.76, ceiling + 0.004), (0.63, ceiling + 0.004)], 24, *LIFT)], **pod)
+    lamp(coll, "LiftLight", GREEN, [ring_solid([(0.63, ceiling - 0.03), (0.76, ceiling - 0.03), (0.76, ceiling + 0.004), (0.63, ceiling + 0.004)], 24, *LIFT)], **pod)
     lamp(coll, "RampLight", TEAL, [box_bm(*sorted((s * 1.11, s * 1.16)), HINGE_Y - 0.008, HINGE_Y + 0.004, floor + 0.25, floor + 2.2) for s in (-1, 1)],
          parent="ShipRamp", pivot=(0, HINGE_Y, floor))
+    return ("RimLight", "PodRing", "PortholeLight", "DoorLight", "WallLight", "CeilingLight", "LiftLight", "RampLight")
 
 
 def grey_saucer():
     p = Prop(NAME)
     disc(p)
-    with p.part("ShipPod", pivot=(0, 0, POD_Z0 + TRAVEL), kind="slide", axis="z", limit=-TRAVEL, rest=-TRAVEL):
+    with p.part(POD, pivot=(0, 0, POD_Z0 + TRAVEL), kind="slide", axis="z", limit=-TRAVEL, rest=-TRAVEL):
         pod_body(p)
     ramp(p)
     lift_disc(p)
@@ -533,8 +548,10 @@ def settle(entries):
 def run():
     prop = grey_saucer()
     obj, coll = prop.finish()
-    lamps(coll)
-    settle(props_lib.INTERACTIONS[prop.name]["parts"])
+    lit = lamps(coll)
+    entry = props_lib.INTERACTIONS[prop.name]
+    entry["surfaces"] = sorted(lit)                  # the game lights them; they are not moving parts
+    settle(entry["parts"])
     print(common.stats(obj))
     common.export_fbx(coll, f"Assets/Art/Global/Ships/{prop.name}.fbx")
     props_lib.write_interactions()

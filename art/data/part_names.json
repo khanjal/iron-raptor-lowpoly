@@ -2039,7 +2039,7 @@
  },
  "SH_GreySaucer_01": {
   "$main": "Hull",
-  "metal_dark": "Trim, legs and ribs",
+  "metal_dark": "Trim and legs",
   "siding_grey": "Floors",
   "paint_white": "Room walls",
   "alien_grey": "Seats"

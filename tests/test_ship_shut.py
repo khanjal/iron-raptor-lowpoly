@@ -162,7 +162,7 @@ class ShipsShut(unittest.TestCase):
         for model, (tris, spec) in self.models.items():
             parts = spec.get("parts", {})
             for role, entry in parts.items():
-                if role.startswith(("ShipLeg", "Lift")):        # a leg and a lift are not doors
+                if role.startswith("ShipLeg") or role == "LiftDisc":        # a leg and a lift are not doors
                     continue
                 mine = closed([t for r, t, _, _ in tris if r == role], spec, role)
                 others = [t for r, t, _, _ in tris if r is None]
@@ -189,6 +189,11 @@ class ShipsShut(unittest.TestCase):
         foot = first_above(pod, 0.0, 2.0)                                 # the pod's flat underside, beside the beam emitter
         deep = [(x / 20, y / 20) for x in range(-22, 23) for y in range(66, 84) if first_above(pod, x / 20, y / 20) > foot + 0.125]
         self.assertEqual(deep, [], "open from below at these (x, y)")
+
+    def test_the_saucers_lift_and_ramp_move_only_with_the_pod_down(self):
+        parts = json.loads((MODELS / "SH_GreySaucer_01.interactions.json").read_text(encoding="utf-8"))["parts"]
+        for role in ("LiftDisc", "ShipRamp"):
+            self.assertEqual(["ShipPod"], parts[role].get("under"), role)
 
     def test_a_hole_in_a_box_is_caught(self):
         def wall(a, b, c, d):
