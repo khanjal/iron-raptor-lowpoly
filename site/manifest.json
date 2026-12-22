@@ -196,6 +196,26 @@
     "Red",
     "Yellow",
     "Blue"
+   ],
+   "containers": [
+    "Blue",
+    "Black",
+    "Red",
+    "Green",
+    "Grey",
+    "White",
+    "Brown",
+    "Orange",
+    "Yellow"
+   ],
+   "street": [
+    "Yellow",
+    "Orange",
+    "Red",
+    "Black",
+    "Green",
+    "Grey",
+    "White"
    ]
   }
  },
@@ -8181,6 +8201,3643 @@
      "part": "Top towel",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GC_CharcoalBag_01",
+   "name": "Bag of charcoal",
+   "type": "containers/bags/charcoal",
+   "tags": [
+    "bag",
+    "barbecue",
+    "black",
+    "blue",
+    "charcoal",
+    "grill",
+    "kraft-paper",
+    "new",
+    "paper",
+    "sack",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 152,
+   "size": [
+    0.36,
+    0.55,
+    0.166
+   ],
+   "glb": "models/GC_CharcoalBag_01.glb",
+   "thumb": "thumbs/GC_CharcoalBag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bag",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Flame",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft paper",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "80": "#1B1B1E",
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "80": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "80": "#2F5F8F",
+      "102": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_FirewoodBasket_01",
+   "name": "Firewood cradle",
+   "type": "containers/baskets/firewood",
+   "tags": [
+    "black",
+    "black-iron",
+    "copper",
+    "cradle",
+    "firewood",
+    "grey",
+    "hearth",
+    "hoop",
+    "iron",
+    "logs",
+    "new"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1492,
+   "size": [
+    0.542,
+    0.452,
+    0.4
+   ],
+   "glb": "models/GC_FirewoodBasket_01.glb",
+   "thumb": "thumbs/GC_FirewoodBasket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cradle",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Knobs",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black iron",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#4A525A",
+     "swap": {
+      "34": "#B06A3B"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "3": "#8A8D91",
+      "34": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_FlowerPots_01",
+   "name": "Terracotta flower pots",
+   "type": "containers/baskets/flower-pots",
+   "tags": [
+    "blue",
+    "brown",
+    "flower",
+    "garden",
+    "grey",
+    "new",
+    "planter",
+    "pots",
+    "saucer",
+    "terracotta",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1172,
+   "size": [
+    0.633,
+    0.262,
+    0.349
+   ],
+   "glb": "models/GC_FlowerPots_01.glb",
+   "thumb": "thumbs/GC_FlowerPots_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pots",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "79": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "79": "#8A8D91"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "79": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "79": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Hamper_01",
+   "name": "Laundry hamper with lid",
+   "type": "containers/baskets/hamper",
+   "tags": [
+    "bathroom",
+    "dark-stain",
+    "hamper",
+    "laundry",
+    "lid",
+    "liner",
+    "natural-wood",
+    "new",
+    "slatted",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1056,
+   "size": [
+    0.466,
+    0.62,
+    0.379
+   ],
+   "glb": "models/GC_Hamper_01.glb",
+   "thumb": "thumbs/GC_Hamper_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.583,
+      -0.19
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_Hamper_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Liner",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Natural wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark stain",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "77": "#56708F"
+     }
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "77": "#E6DFCF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_LaundryCart_01",
+   "name": "Laundry cart",
+   "type": "containers/baskets/laundry-cart",
+   "tags": [
+    "blue",
+    "canvas",
+    "cart",
+    "castors",
+    "green",
+    "grey",
+    "hotel",
+    "laundry",
+    "natural-canvas",
+    "new",
+    "red",
+    "trolley"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1104,
+   "size": [
+    0.772,
+    0.797,
+    0.564
+   ],
+   "glb": "models/GC_LaundryCart_01.glb",
+   "thumb": "thumbs/GC_LaundryCart_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Canvas",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Frame",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Natural canvas",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "62": "#56708F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "62": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "62": "#B8443B"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "62": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_CompostBin_01",
+   "name": "Compost bin",
+   "type": "containers/bins/compost",
+   "tags": [
+    "bin",
+    "black",
+    "brown",
+    "compost",
+    "garden",
+    "green",
+    "grey",
+    "hatch",
+    "lid",
+    "new",
+    "slots"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1396,
+   "size": [
+    0.7,
+    0.9,
+    0.712
+   ],
+   "glb": "models/GC_CompostBin_01.glb",
+   "thumb": "thumbs/GC_CompostBin_01.png",
+   "parts": {
+    "Hatch": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.022,
+      0.356
+     ],
+     "limit": 90,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.867,
+      -0.292
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_CompostBin_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Lid and hatch",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E",
+      "7": "#8A8D91"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "91": "#7A5A44"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "91": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_RecyclingBin_01",
+   "name": "Wheeled recycling cart",
+   "type": "containers/bins/recycling",
+   "tags": [
+    "bin",
+    "black-with-yellow-lid",
+    "blue",
+    "brown",
+    "cart",
+    "curb",
+    "green",
+    "new",
+    "recycling",
+    "waste",
+    "wheels"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1254,
+   "size": [
+    0.63,
+    1.04,
+    0.718
+   ],
+   "glb": "models/GC_RecyclingBin_01.glb",
+   "thumb": "thumbs/GC_RecyclingBin_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.99,
+      -0.34
+     ],
+     "limit": -214,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_RecyclingBin_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Lid",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A",
+      "103": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black with yellow lid",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E",
+      "103": "#E0B83A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "40": "#7A5A44",
+      "103": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_RecyclingTub_01",
+   "name": "Kerbside recycling tub",
+   "type": "containers/bins/recycling",
+   "tags": [
+    "black",
+    "blue",
+    "bottles",
+    "cans",
+    "curb",
+    "green",
+    "grey",
+    "new",
+    "recycling",
+    "red",
+    "tub",
+    "waste"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1736,
+   "size": [
+    0.636,
+    0.469,
+    0.426
+   ],
+   "glb": "models/GC_RecyclingTub_01.glb",
+   "thumb": "thumbs/GC_RecyclingTub_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_BoxStack_01",
+   "name": "Stack of boxes",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "dark",
+    "kraft",
+    "moving",
+    "new",
+    "pile",
+    "stack",
+    "storage",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    0.932,
+    1.033,
+    0.46
+   ],
+   "glb": "models/GC_BoxStack_01.glb",
+   "thumb": "thumbs/GC_BoxStack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Box_Crushed_01",
+   "name": "Cardboard box, crushed",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "carton",
+    "crushed",
+    "damaged",
+    "damp",
+    "kraft",
+    "pale",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 58,
+   "size": [
+    0.493,
+    0.33,
+    0.493
+   ],
+   "glb": "models/GC_Box_Crushed_01.glb",
+   "thumb": "thumbs/GC_Box_Crushed_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#E6DFCF",
+     "swap": {
+      "35": "#E6DFCF",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Box_Large_01",
+   "name": "Moving box, large",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "carton",
+    "dark",
+    "kraft",
+    "moving",
+    "new",
+    "storage",
+    "taped",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 80,
+   "size": [
+    0.462,
+    0.611,
+    0.46
+   ],
+   "glb": "models/GC_Box_Large_01.glb",
+   "thumb": "thumbs/GC_Box_Large_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GC_Box_Small_01",
+    "GC_Box_Medium_01",
+    "GC_Box_Small_Open_01",
+    "GC_Box_Medium_Open_01",
+    "GC_Box_Large_Open_01"
+   ],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Box_Large_Open_01",
+   "name": "Moving box, large open",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "carton",
+    "dark",
+    "flaps",
+    "kraft",
+    "moving",
+    "new",
+    "open",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 96,
+   "size": [
+    0.776,
+    0.81,
+    0.789
+   ],
+   "glb": "models/GC_Box_Large_Open_01.glb",
+   "thumb": "thumbs/GC_Box_Large_Open_01.png",
+   "parts": {
+    "FlapFront": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.602,
+      0.23
+     ],
+     "limit": 240,
+     "rest": 230
+    },
+    "FlapBack": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.602,
+      -0.23
+     ],
+     "limit": -240,
+     "rest": -140
+    },
+    "FlapLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.23,
+      0.602,
+      -0.0
+     ],
+     "limit": -240,
+     "rest": -200,
+     "under": [
+      "FlapFront",
+      "FlapBack"
+     ]
+    },
+    "FlapRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.23,
+      0.602,
+      -0.0
+     ],
+     "limit": 240,
+     "rest": 115,
+     "under": [
+      "FlapFront",
+      "FlapBack"
+     ]
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GC_Box_Small_01",
+    "GC_Box_Medium_01",
+    "GC_Box_Large_01",
+    "GC_Box_Small_Open_01",
+    "GC_Box_Medium_Open_01"
+   ],
+   "interactions": "models/GC_Box_Large_Open_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Inside",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "60": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "60": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Box_Medium_01",
+   "name": "Moving box, medium",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "carton",
+    "dark",
+    "kraft",
+    "moving",
+    "new",
+    "storage",
+    "taped",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 84,
+   "size": [
+    0.462,
+    0.411,
+    0.46
+   ],
+   "glb": "models/GC_Box_Medium_01.glb",
+   "thumb": "thumbs/GC_Box_Medium_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GC_Box_Small_01",
+    "GC_Box_Large_01",
+    "GC_Box_Small_Open_01",
+    "GC_Box_Medium_Open_01",
+    "GC_Box_Large_Open_01"
+   ],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Box_Medium_Open_01",
+   "name": "Moving box, medium open",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "carton",
+    "dark",
+    "flaps",
+    "kraft",
+    "moving",
+    "new",
+    "open",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 96,
+   "size": [
+    0.776,
+    0.61,
+    0.789
+   ],
+   "glb": "models/GC_Box_Medium_Open_01.glb",
+   "thumb": "thumbs/GC_Box_Medium_Open_01.png",
+   "parts": {
+    "FlapFront": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.402,
+      0.23
+     ],
+     "limit": 240,
+     "rest": 230
+    },
+    "FlapBack": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.402,
+      -0.23
+     ],
+     "limit": -240,
+     "rest": -140
+    },
+    "FlapLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.23,
+      0.402,
+      -0.0
+     ],
+     "limit": -240,
+     "rest": -200,
+     "under": [
+      "FlapFront",
+      "FlapBack"
+     ]
+    },
+    "FlapRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.23,
+      0.402,
+      -0.0
+     ],
+     "limit": 240,
+     "rest": 115,
+     "under": [
+      "FlapFront",
+      "FlapBack"
+     ]
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GC_Box_Small_01",
+    "GC_Box_Medium_01",
+    "GC_Box_Large_01",
+    "GC_Box_Small_Open_01",
+    "GC_Box_Large_Open_01"
+   ],
+   "interactions": "models/GC_Box_Medium_Open_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Inside",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "60": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "60": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Box_Small_01",
+   "name": "Moving box, small",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "carton",
+    "dark",
+    "kraft",
+    "moving",
+    "new",
+    "storage",
+    "taped",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 56,
+   "size": [
+    0.412,
+    0.311,
+    0.31
+   ],
+   "glb": "models/GC_Box_Small_01.glb",
+   "thumb": "thumbs/GC_Box_Small_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GC_Box_Medium_01",
+    "GC_Box_Large_01",
+    "GC_Box_Small_Open_01",
+    "GC_Box_Medium_Open_01",
+    "GC_Box_Large_Open_01"
+   ],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Box_Small_Open_01",
+   "name": "Moving box, small open",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "cardboard",
+    "carton",
+    "dark",
+    "flaps",
+    "kraft",
+    "moving",
+    "new",
+    "open",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 96,
+   "size": [
+    0.624,
+    0.442,
+    0.533
+   ],
+   "glb": "models/GC_Box_Small_Open_01.glb",
+   "thumb": "thumbs/GC_Box_Small_Open_01.png",
+   "parts": {
+    "FlapFront": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.302,
+      0.155
+     ],
+     "limit": 240,
+     "rest": 230
+    },
+    "FlapBack": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.302,
+      -0.155
+     ],
+     "limit": -240,
+     "rest": -140
+    },
+    "FlapLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.205,
+      0.302,
+      -0.0
+     ],
+     "limit": -240,
+     "rest": -200,
+     "under": [
+      "FlapFront",
+      "FlapBack"
+     ]
+    },
+    "FlapRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.205,
+      0.302,
+      -0.0
+     ],
+     "limit": 240,
+     "rest": 115,
+     "under": [
+      "FlapFront",
+      "FlapBack"
+     ]
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GC_Box_Small_01",
+    "GC_Box_Medium_01",
+    "GC_Box_Large_01",
+    "GC_Box_Medium_Open_01",
+    "GC_Box_Large_Open_01"
+   ],
+   "interactions": "models/GC_Box_Small_Open_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Inside",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "60": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "60": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Parcel_01",
+   "name": "Parcel",
+   "type": "containers/boxes/cardboard",
+   "tags": [
+    "box",
+    "dark",
+    "delivery",
+    "kraft",
+    "mail",
+    "new",
+    "package",
+    "parcel",
+    "tape",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 76,
+   "size": [
+    0.362,
+    0.122,
+    0.263
+   ],
+   "glb": "models/GC_Parcel_01.glb",
+   "thumb": "thumbs/GC_Parcel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "35": "#7A5A44",
+      "95": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_MilkCrate_01",
+   "name": "Milk crate",
+   "type": "containers/boxes/crate",
+   "tags": [
+    "black",
+    "blue",
+    "crate",
+    "dairy",
+    "green",
+    "grey",
+    "milk",
+    "new",
+    "orange",
+    "plastic",
+    "red",
+    "storage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1280,
+   "size": [
+    0.33,
+    0.28,
+    0.33
+   ],
+   "glb": "models/GC_MilkCrate_01.glb",
+   "thumb": "thumbs/GC_MilkCrate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "13": "#8A8D91"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "13": "#D9702A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_ProduceCrate_01",
+   "name": "Produce crate",
+   "type": "containers/boxes/crate",
+   "tags": [
+    "blue",
+    "crate",
+    "field",
+    "fruit",
+    "green",
+    "market",
+    "new",
+    "new-wood",
+    "red",
+    "slatted",
+    "vegetable",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 408,
+   "size": [
+    0.5,
+    0.27,
+    0.35
+   ],
+   "glb": "models/GC_ProduceCrate_01.glb",
+   "thumb": "thumbs/GC_ProduceCrate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "New wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "0": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "0": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "0": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_StorageBox_01",
+   "name": "Storage box with latches",
+   "type": "containers/boxes/storage",
+   "tags": [
+    "black",
+    "blue",
+    "box",
+    "clear",
+    "green",
+    "grey",
+    "latch",
+    "lid",
+    "new",
+    "plastic",
+    "red",
+    "storage",
+    "tub"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 576,
+   "size": [
+    0.626,
+    0.332,
+    0.42
+   ],
+   "glb": "models/GC_StorageBox_01.glb",
+   "thumb": "thumbs/GC_StorageBox_01.png",
+   "parts": {
+    "LatchLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.306,
+      0.25,
+      -0.0
+     ],
+     "limit": -95,
+     "rest": 0.0
+    },
+    "LatchRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.306,
+      0.25,
+      -0.0
+     ],
+     "limit": 95,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_StorageBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Lid",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Tote_01",
+   "name": "Attached-lid tote",
+   "type": "containers/boxes/tote",
+   "tags": [
+    "bin",
+    "black",
+    "green",
+    "grey-and-blue",
+    "moving",
+    "new",
+    "plastic",
+    "red",
+    "storage",
+    "tote",
+    "warehouse"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 920,
+   "size": [
+    0.556,
+    0.318,
+    0.443
+   ],
+   "glb": "models/GC_Tote_01.glb",
+   "thumb": "thumbs/GC_Tote_01.png",
+   "parts": {
+    "LidFront": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.306,
+      0.214
+     ],
+     "limit": 265,
+     "rest": 0.0
+    },
+    "LidBack": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.306,
+      -0.214
+     ],
+     "limit": -265,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_Tote_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Lids",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey and blue",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#B8BBBE",
+     "swap": {
+      "129": "#B8BBBE",
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8BBBE",
+     "swap": {
+      "129": "#B8BBBE",
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E",
+      "40": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_AmmoCan_01",
+   "name": "Ammo can",
+   "type": "containers/cases/ammo-can",
+   "tags": [
+    "ammo",
+    "ammunition",
+    "army-green",
+    "black",
+    "box",
+    "brown",
+    "can",
+    "grey",
+    "military",
+    "new",
+    "steel",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 444,
+   "size": [
+    0.298,
+    0.188,
+    0.143
+   ],
+   "glb": "models/GC_AmmoCan_01.glb",
+   "thumb": "thumbs/GC_AmmoCan_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.142,
+      0.155,
+      -0.0
+     ],
+     "limit": -115,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_AmmoCan_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Army green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "91": "#8A8D91"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "91": "#C49A5E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "91": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Footlocker_01",
+   "name": "Footlocker",
+   "type": "containers/cases/footlocker",
+   "tags": [
+    "army",
+    "army-green",
+    "black",
+    "blue",
+    "brown",
+    "chest",
+    "military",
+    "new",
+    "storage",
+    "trunk"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1136,
+   "size": [
+    0.882,
+    0.34,
+    0.436
+   ],
+   "glb": "models/GC_Footlocker_01.glb",
+   "thumb": "thumbs/GC_Footlocker_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.26,
+      -0.207
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_Footlocker_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Metal trim",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Army green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "56": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "56": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "56": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_ToolChest_01",
+   "name": "Rolling tool chest",
+   "type": "containers/cases/tool-chest",
+   "tags": [
+    "black",
+    "blue",
+    "chest",
+    "drawers",
+    "garage",
+    "grey",
+    "new",
+    "red",
+    "tool",
+    "wheels",
+    "workshop",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1908,
+   "size": [
+    0.737,
+    1.02,
+    0.497
+   ],
+   "glb": "models/GC_ToolChest_01.glb",
+   "thumb": "thumbs/GC_ToolChest_01.png",
+   "parts": {
+    "Drawer1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.8273,
+      0.234
+     ],
+     "limit": -0.28,
+     "rest": 0.0
+    },
+    "Drawer2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.7099,
+      0.234
+     ],
+     "limit": -0.28,
+     "rest": 0.0
+    },
+    "Drawer3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.5777,
+      0.234
+     ],
+     "limit": -0.28,
+     "rest": 0.0
+    },
+    "Drawer4": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.4245,
+      0.234
+     ],
+     "limit": -0.28,
+     "rest": 0.0
+    },
+    "Drawer5": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.2445,
+      0.234
+     ],
+     "limit": -0.28,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -0.234
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_ToolChest_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Handles",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "13": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Drum_Plastic_01",
+   "name": "Plastic drum",
+   "type": "containers/drums/plastic",
+   "tags": [
+    "barrel",
+    "black",
+    "blue",
+    "chemical",
+    "drum",
+    "green",
+    "new",
+    "plastic",
+    "red",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 808,
+   "size": [
+    0.584,
+    0.93,
+    0.584
+   ],
+   "glb": "models/GC_Drum_Plastic_01.glb",
+   "thumb": "thumbs/GC_Drum_Plastic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Bungs",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6",
+      "6": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_DrumRack_01",
+   "name": "Drum rack with two drums",
+   "type": "containers/drums/rack",
+   "tags": [
+    "barrel",
+    "black",
+    "blue",
+    "cradle",
+    "drum",
+    "green",
+    "grey",
+    "new",
+    "oil",
+    "orange",
+    "rack",
+    "tap",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2184,
+   "size": [
+    0.94,
+    1.464,
+    1.22
+   ],
+   "glb": "models/GC_DrumRack_01.glb",
+   "thumb": "thumbs/GC_DrumRack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Drums",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Rack",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Tap levers",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Drum_01",
+   "name": "Steel drum, closed",
+   "type": "containers/drums/steel",
+   "tags": [
+    "barrel",
+    "black",
+    "blue",
+    "drum",
+    "farm",
+    "green",
+    "grey",
+    "industrial",
+    "metal",
+    "new",
+    "red",
+    "storage",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 720,
+   "size": [
+    0.588,
+    0.88,
+    0.588
+   ],
+   "glb": "models/GC_Drum_01.glb",
+   "thumb": "thumbs/GC_Drum_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GC_Drum_Open_01",
+    "GC_Drum_Dented_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Drum_Dented_01",
+   "name": "Steel drum, dented and rusty",
+   "type": "containers/drums/steel",
+   "tags": [
+    "abandoned",
+    "barrel",
+    "black",
+    "blue",
+    "damaged",
+    "drum",
+    "green",
+    "grey",
+    "industrial",
+    "metal",
+    "red",
+    "rust",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1582,
+   "size": [
+    0.588,
+    0.88,
+    0.588
+   ],
+   "glb": "models/GC_Drum_Dented_01.glb",
+   "thumb": "thumbs/GC_Drum_Dented_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GC_Drum_01",
+    "GC_Drum_Open_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Rust",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Drum_Open_01",
+   "name": "Steel drum, open head",
+   "type": "containers/drums/steel",
+   "tags": [
+    "barrel",
+    "black",
+    "blue",
+    "drum",
+    "green",
+    "grey",
+    "industrial",
+    "lid",
+    "metal",
+    "new",
+    "red",
+    "storage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.774,
+    0.894,
+    0.614
+   ],
+   "glb": "models/GC_Drum_Open_01.glb",
+   "thumb": "thumbs/GC_Drum_Open_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GC_Drum_01",
+    "GC_Drum_Dented_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Ring",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "7": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "7": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "7": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_ShippingContainer_01",
+   "name": "Shipping container, 20 ft",
+   "type": "containers/freight/shipping-container",
+   "tags": [
+    "blue",
+    "cargo",
+    "container",
+    "doors",
+    "freight",
+    "green",
+    "grey",
+    "industrial",
+    "new",
+    "orange",
+    "rust-red",
+    "shipping",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5696,
+   "size": [
+    2.487,
+    2.59,
+    6.075
+   ],
+   "glb": "models/GC_ShippingContainer_01.glb",
+   "thumb": "thumbs/GC_ShippingContainer_01.png",
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      0.0,
+      3.0335
+     ],
+     "limit": -260,
+     "rest": 0.0,
+     "under": [
+      "DoorRight"
+     ]
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      0.0,
+      3.0335
+     ],
+     "limit": 260,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_ShippingContainer_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Floor",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Locking bars",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Rust red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "5": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "5": "#8A8D91"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "5": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "5": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_ShippingContainer_Rusty_01",
+   "name": "Shipping container, 20 ft, rusty",
+   "type": "containers/freight/shipping-container",
+   "tags": [
+    "abandoned",
+    "cargo",
+    "container",
+    "damaged",
+    "dented",
+    "doors",
+    "faded-blue",
+    "freight",
+    "green",
+    "grey",
+    "orange",
+    "rust",
+    "rust-red",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6897,
+   "size": [
+    2.504,
+    2.59,
+    6.636
+   ],
+   "glb": "models/GC_ShippingContainer_Rusty_01.glb",
+   "thumb": "thumbs/GC_ShippingContainer_Rusty_01.png",
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      0.0,
+      3.0335
+     ],
+     "limit": -260,
+     "rest": 0,
+     "under": [
+      "DoorRight"
+     ]
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      0.0,
+      3.0335
+     ],
+     "limit": 260,
+     "rest": 25
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_ShippingContainer_Rusty_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Floor",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Locking bars",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Rust",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Faded blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Rust red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "63": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "63": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "63": "#8A8D91"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "63": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "63": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_PalletLoad_01",
+   "name": "Wrapped pallet load",
+   "type": "containers/pallets/load",
+   "tags": [
+    "blue-pallet",
+    "boxes",
+    "freight",
+    "kraft",
+    "load",
+    "new",
+    "old-pallet",
+    "pallet",
+    "stretch",
+    "warehouse",
+    "white-boxes",
+    "wrap"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1824,
+   "size": [
+    1.22,
+    1.235,
+    1.02
+   ],
+   "glb": "models/GC_PalletLoad_01.glb",
+   "thumb": "thumbs/GC_PalletLoad_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tape",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Stringers",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Kraft",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White boxes",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "95": "#8C8C88"
+     }
+    },
+    {
+     "name": "Old pallet",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#8B8578",
+      "80": "#7A7064"
+     }
+    },
+    {
+     "name": "Blue pallet",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#2F5F8F",
+      "80": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_PalletStack_01",
+   "name": "Pallet stack",
+   "type": "containers/pallets/wood",
+   "tags": [
+    "all-new",
+    "all-weathered",
+    "freight",
+    "mixed",
+    "pallet",
+    "stack",
+    "warehouse",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2384,
+   "size": [
+    1.3,
+    0.726,
+    1.09
+   ],
+   "glb": "models/GC_PalletStack_01.glb",
+   "thumb": "thumbs/GC_PalletStack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GC_Pallet_01"
+   ],
+   "paintable": [
+    {
+     "part": "New wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Weathered wood",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "New stringers",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Weathered stringers",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mixed",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "All new",
+     "hex": "#C9A06A",
+     "swap": {
+      "38": "#C9A06A",
+      "55": "#A9784A"
+     }
+    },
+    {
+     "name": "All weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "80": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_Pallet_01",
+   "name": "Wooden pallet",
+   "type": "containers/pallets/wood",
+   "tags": [
+    "blue",
+    "freight",
+    "new",
+    "new-wood",
+    "pallet",
+    "shipping",
+    "warehouse",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 960,
+   "size": [
+    1.22,
+    0.121,
+    1.02
+   ],
+   "glb": "models/GC_Pallet_01.glb",
+   "thumb": "thumbs/GC_Pallet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GC_PalletStack_01"
+   ],
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Stringers",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "New wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "80": "#7A7064"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "0": "#2F5F8F",
+      "80": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_FuelCan_01",
+   "name": "Fuel can",
+   "type": "containers/tanks/fuel-can",
+   "tags": [
+    "can",
+    "diesel",
+    "fuel",
+    "garage",
+    "gas",
+    "jerry",
+    "kerosene",
+    "new",
+    "petrol",
+    "spout"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 648,
+   "size": [
+    0.24,
+    0.391,
+    0.422
+   ],
+   "glb": "models/GC_FuelCan_01.glb",
+   "thumb": "thumbs/GC_FuelCan_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Spout cap",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Petrol",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Diesel",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A",
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Kerosene",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_GasCylinder_01",
+   "name": "Gas cylinder",
+   "type": "containers/tanks/gas-cylinder",
+   "tags": [
+    "black-and-brown",
+    "black-and-white",
+    "cylinder",
+    "gas",
+    "green-and-white",
+    "grey",
+    "new",
+    "oxygen",
+    "red",
+    "welding",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 748,
+   "size": [
+    0.236,
+    1.45,
+    0.236
+   ],
+   "glb": "models/GC_GasCylinder_01.glb",
+   "thumb": "thumbs/GC_GasCylinder_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Shoulder",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and white",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "39": "#B8443B",
+      "6": "#B8443B"
+     }
+    },
+    {
+     "name": "Black and brown",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E",
+      "6": "#7A5A44"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "39": "#8A8D91",
+      "6": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_OilTank_01",
+   "name": "Heating oil tank",
+   "type": "containers/tanks/heating-oil",
+   "tags": [
+    "basement",
+    "black",
+    "fuel",
+    "green",
+    "grey",
+    "heating",
+    "legs",
+    "new",
+    "oil",
+    "red",
+    "tank",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 692,
+   "size": [
+    1.485,
+    1.4,
+    0.69
+   ],
+   "glb": "models/GC_OilTank_01.glb",
+   "thumb": "thumbs/GC_OilTank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Legs and pipes",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "65": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "65": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "65": "#B8443B"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "65": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_OilCan_01",
+   "name": "Oil can and funnel",
+   "type": "containers/tanks/oil-can",
+   "tags": [
+    "black",
+    "blue",
+    "can",
+    "funnel",
+    "garage",
+    "green",
+    "new",
+    "oil",
+    "oiler",
+    "red",
+    "spout",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 500,
+   "size": [
+    0.328,
+    0.239,
+    0.109
+   ],
+   "glb": "models/GC_OilCan_01.glb",
+   "thumb": "thumbs/GC_OilCan_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Can",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Funnel",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_PropaneTank_01",
+   "name": "Propane cylinder",
+   "type": "containers/tanks/propane",
+   "tags": [
+    "camping",
+    "cylinder",
+    "gas",
+    "green",
+    "grey",
+    "grill",
+    "new",
+    "propane",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1160,
+   "size": [
+    0.318,
+    0.455,
+    0.318
+   ],
+   "glb": "models/GC_PropaneTank_01.glb",
+   "thumb": "thumbs/GC_PropaneTank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "6": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "6": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_PropaneTank_Large_01",
+   "name": "Large propane tank",
+   "type": "containers/tanks/propane",
+   "tags": [
+    "dome",
+    "farm",
+    "gas",
+    "green",
+    "grey",
+    "heating",
+    "new",
+    "propane",
+    "silver",
+    "tank",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1060,
+   "size": [
+    3.05,
+    1.268,
+    0.95
+   ],
+   "glb": "models/GC_PropaneTank_Large_01.glb",
+   "thumb": "thumbs/GC_PropaneTank_Large_01.png",
+   "parts": {
+    "Dome": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.19,
+      -0.183
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_PropaneTank_Large_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Tank",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Saddles",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "6": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "6": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "6": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_RainBarrel_01",
+   "name": "Rain barrel",
+   "type": "containers/tanks/rain-barrel",
+   "tags": [
+    "barrel",
+    "black",
+    "brown",
+    "garden",
+    "green",
+    "grey",
+    "new",
+    "rain",
+    "tap",
+    "terracotta",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1092,
+   "size": [
+    0.639,
+    0.927,
+    0.652
+   ],
+   "glb": "models/GC_RainBarrel_01.glb",
+   "thumb": "thumbs/GC_RainBarrel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "91": "#7A5A44"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Terracotta",
+     "hex": "#C0643A",
+     "swap": {
+      "91": "#C0643A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "91": "#8A8D91"
+     }
     }
    ]
   },
@@ -26376,6 +30033,2257 @@
      "part": "Bases",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GR_Barricade_01",
+   "name": "Folding barricade",
+   "type": "street/barriers/barricade",
+   "tags": [
+    "barricade",
+    "closed",
+    "lamp",
+    "new",
+    "orange",
+    "red",
+    "road",
+    "stripes",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    0.91,
+    1.049,
+    0.604
+   ],
+   "glb": "models/GR_Barricade_01.glb",
+   "thumb": "thumbs/GR_Barricade_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "124": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Bollard_01",
+   "name": "Steel bollard",
+   "type": "street/barriers/bollard",
+   "tags": [
+    "black",
+    "bollard",
+    "grey",
+    "new",
+    "parking",
+    "pipe",
+    "post",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 392,
+   "size": [
+    0.26,
+    1.07,
+    0.26
+   ],
+   "glb": "models/GR_Bollard_01.glb",
+   "thumb": "thumbs/GR_Bollard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "42": "#E6E2D6",
+      "7": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E",
+      "7": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B",
+      "7": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "42": "#8A8D91",
+      "7": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficCone_01",
+   "name": "Traffic cone",
+   "type": "street/barriers/cone",
+   "tags": [
+    "cone",
+    "lime",
+    "new",
+    "orange",
+    "road",
+    "safety",
+    "traffic",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 300,
+   "size": [
+    0.36,
+    0.91,
+    0.36
+   ],
+   "glb": "models/GR_TrafficCone_01.glb",
+   "thumb": "thumbs/GR_TrafficCone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#D6E04A",
+     "swap": {
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_JerseyBarrier_01",
+   "name": "Concrete road barrier",
+   "type": "street/barriers/jersey",
+   "tags": [
+    "barrier",
+    "concrete",
+    "highway",
+    "jersey",
+    "orange",
+    "road",
+    "weathered",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 216,
+   "size": [
+    3.208,
+    0.81,
+    0.61
+   ],
+   "glb": "models/GR_JerseyBarrier_01.glb",
+   "thumb": "thumbs/GR_JerseyBarrier_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "46": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "46": "#D9702A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "46": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ParkBench_01",
+   "name": "Park bench",
+   "type": "street/furniture/bench",
+   "tags": [
+    "bench",
+    "cast",
+    "green",
+    "grey",
+    "iron",
+    "new",
+    "park",
+    "red",
+    "seat",
+    "slats",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 964,
+   "size": [
+    1.52,
+    0.825,
+    0.643
+   ],
+   "glb": "models/GR_ParkBench_01.glb",
+   "thumb": "thumbs/GR_ParkBench_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Slats",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "0": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "0": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "0": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BusShelter_01",
+   "name": "Bus stop shelter",
+   "type": "street/furniture/bus-shelter",
+   "tags": [
+    "bench",
+    "blue",
+    "bus",
+    "dark-grey",
+    "glass",
+    "green",
+    "grey",
+    "new",
+    "shelter",
+    "stop",
+    "transit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1318,
+   "size": [
+    3.05,
+    2.5,
+    1.45
+   ],
+   "glb": "models/GR_BusShelter_01.glb",
+   "thumb": "thumbs/GR_BusShelter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "3": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "3": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FlagPole_01",
+   "name": "Flag pole with US flag",
+   "type": "street/furniture/flag-pole",
+   "tags": [
+    "american",
+    "black",
+    "bronze",
+    "flag",
+    "new",
+    "pole",
+    "silver-ball",
+    "silver-pole",
+    "stars",
+    "stripes",
+    "us",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2476,
+   "size": [
+    1.738,
+    6.1,
+    0.26
+   ],
+   "glb": "models/GR_FlagPole_01.glb",
+   "thumb": "thumbs/GR_FlagPole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pole",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Ball",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver pole",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "2": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver ball",
+     "hex": "#A9B4BC",
+     "swap": {
+      "34": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_LitterBin_01",
+   "name": "Street litter bin",
+   "type": "street/furniture/litter-bin",
+   "tags": [
+    "bin",
+    "blue",
+    "brown",
+    "dark-grey",
+    "dome",
+    "green",
+    "litter",
+    "new",
+    "park",
+    "red",
+    "slats",
+    "street",
+    "trash"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1432,
+   "size": [
+    0.6,
+    1.05,
+    0.6
+   ],
+   "glb": "models/GR_LitterBin_01.glb",
+   "thumb": "thumbs/GR_LitterBin_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {
+      "39": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "39": "#7A5A44"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "39": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CollectionBox_01",
+   "name": "Mail collection box",
+   "type": "street/furniture/mail-box",
+   "tags": [
+    "blue",
+    "box",
+    "collection",
+    "green",
+    "grey",
+    "letter",
+    "mail",
+    "new",
+    "post",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 656,
+   "size": [
+    0.5,
+    1.27,
+    0.531
+   ],
+   "glb": "models/GR_CollectionBox_01.glb",
+   "thumb": "thumbs/GR_CollectionBox_01.png",
+   "parts": {
+    "Hopper": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.78,
+      0.25
+     ],
+     "limit": 45,
+     "rest": 0.0
+    },
+    "CollectionDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.18,
+      0.45,
+      0.25
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_CollectionBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GC_NewsBox_01",
+   "name": "Newspaper box",
+   "type": "street/furniture/news-box",
+   "tags": [
+    "black",
+    "blue",
+    "box",
+    "coin",
+    "green",
+    "new",
+    "newspaper",
+    "red",
+    "street",
+    "vending",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 962,
+   "size": [
+    0.44,
+    1.25,
+    0.401
+   ],
+   "glb": "models/GC_NewsBox_01.glb",
+   "thumb": "thumbs/GC_NewsBox_01.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.52,
+      0.188
+     ],
+     "limit": 95,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_NewsBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "103": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "103": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "103": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ParkingMeter_01",
+   "name": "Parking meter",
+   "type": "street/furniture/parking-meter",
+   "tags": [
+    "blue",
+    "coin",
+    "dark-grey",
+    "green",
+    "grey",
+    "kerb",
+    "meter",
+    "new",
+    "parking",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 568,
+   "size": [
+    0.194,
+    1.48,
+    0.14
+   ],
+   "glb": "models/GR_ParkingMeter_01.glb",
+   "thumb": "thumbs/GR_ParkingMeter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "3": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "3": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "3": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ParkingMeter_Double_01",
+   "name": "Double parking meter",
+   "type": "street/furniture/parking-meter",
+   "tags": [
+    "blue",
+    "coin",
+    "dark-grey",
+    "double",
+    "green",
+    "grey",
+    "kerb",
+    "meter",
+    "new",
+    "parking"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 940,
+   "size": [
+    0.458,
+    1.5,
+    0.16
+   ],
+   "glb": "models/GR_ParkingMeter_Double_01.glb",
+   "thumb": "thumbs/GR_ParkingMeter_Double_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "3": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "3": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_01",
+   "name": "Lantern street lamp",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "black",
+    "brown",
+    "cast",
+    "green",
+    "grey",
+    "iron",
+    "lamp",
+    "lantern",
+    "light",
+    "new",
+    "post",
+    "street",
+    "victorian"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1048,
+   "size": [
+    0.476,
+    3.8,
+    0.43
+   ],
+   "glb": "models/GR_StreetLamp_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "7": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "7": "#8A8D91"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "7": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_Arm_01",
+   "name": "Road lamp on an arm",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "arm",
+    "black",
+    "brown",
+    "dark-grey",
+    "green",
+    "grey",
+    "highway",
+    "lamp",
+    "light",
+    "new",
+    "post",
+    "road",
+    "silver",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    0.38,
+    8.0,
+    2.71
+   ],
+   "glb": "models/GR_StreetLamp_Arm_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_Arm_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "130": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "130": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "130": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "130": "#8A8D91"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "130": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_Double_01",
+   "name": "Double globe lamp post",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "black",
+    "brown",
+    "dark-grey",
+    "globe",
+    "green",
+    "grey",
+    "lamp",
+    "light",
+    "new",
+    "park",
+    "post",
+    "street",
+    "two"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2052,
+   "size": [
+    1.27,
+    3.895,
+    0.4
+   ],
+   "glb": "models/GR_StreetLamp_Double_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_Double_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "130": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "130": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "130": "#8A8D91"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "130": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficLight_01",
+   "name": "Traffic light",
+   "type": "street/lights/traffic-light",
+   "tags": [
+    "amber-lit",
+    "black-head",
+    "crossing",
+    "green-head",
+    "green-lit",
+    "light",
+    "new",
+    "red-lit",
+    "road",
+    "signal",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1372,
+   "size": [
+    0.36,
+    4.05,
+    0.677
+   ],
+   "glb": "models/GR_TrafficLight_01.glb",
+   "thumb": "thumbs/GR_TrafficLight_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Red lens",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Amber lens",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Green lens",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Post",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lit",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Amber lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "70": "#FFB938"
+     }
+    },
+    {
+     "name": "Green lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "76": "#5DF28A"
+     }
+    },
+    {
+     "name": "Black head",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green head",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficLight_Arm_01",
+   "name": "Traffic light on a mast arm",
+   "type": "street/lights/traffic-light",
+   "tags": [
+    "amber-lit",
+    "arm",
+    "black-head",
+    "green-head",
+    "green-lit",
+    "intersection",
+    "light",
+    "mast",
+    "new",
+    "red-lit",
+    "signal",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3980,
+   "size": [
+    5.64,
+    6.2,
+    0.947
+   ],
+   "glb": "models/GR_TrafficLight_Arm_01.glb",
+   "thumb": "thumbs/GR_TrafficLight_Arm_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Red lens",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Amber lens",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Green lens",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Post",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lit",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Amber lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "70": "#FFB938"
+     }
+    },
+    {
+     "name": "Green lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "76": "#5DF28A"
+     }
+    },
+    {
+     "name": "Black head",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green head",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficLight_Hanging_01",
+   "name": "Hanging traffic light",
+   "type": "street/lights/traffic-light",
+   "tags": [
+    "amber-lit",
+    "black-head",
+    "green-head",
+    "green-lit",
+    "hanging",
+    "light",
+    "new",
+    "red-lit",
+    "signal",
+    "traffic",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 992,
+   "size": [
+    1.2,
+    1.264,
+    0.402
+   ],
+   "glb": "models/GR_TrafficLight_Hanging_01.glb",
+   "thumb": "thumbs/GR_TrafficLight_Hanging_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Red lens",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Amber lens",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Green lens",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lit",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Amber lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "70": "#FFB938"
+     }
+    },
+    {
+     "name": "Green lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "76": "#5DF28A"
+     }
+    },
+    {
+     "name": "Black head",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green head",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_DoNotEnter_01",
+   "name": "Do not enter sign",
+   "type": "street/signs/do-not-enter",
+   "tags": [
+    "black",
+    "brown",
+    "do",
+    "enter",
+    "green",
+    "metal-post",
+    "new",
+    "not",
+    "road",
+    "sign",
+    "traffic",
+    "way",
+    "wrong"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 280,
+   "size": [
+    0.76,
+    2.89,
+    0.046
+   ],
+   "glb": "models/GR_Sign_DoNotEnter_01.glb",
+   "thumb": "thumbs/GR_Sign_DoNotEnter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_SpeedLimit_01",
+    "GR_Sign_OneWay_01",
+    "GR_Sign_NoParking_01",
+    "GR_Sign_Crossing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_NoParking_01",
+   "name": "No parking sign",
+   "type": "street/signs/no-parking",
+   "tags": [
+    "black",
+    "brown",
+    "green",
+    "kerb",
+    "metal-post",
+    "new",
+    "no",
+    "parking",
+    "road",
+    "sign",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 504,
+   "size": [
+    0.3,
+    2.59,
+    0.046
+   ],
+   "glb": "models/GR_Sign_NoParking_01.glb",
+   "thumb": "thumbs/GR_Sign_NoParking_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_DoNotEnter_01",
+    "GR_Sign_SpeedLimit_01",
+    "GR_Sign_OneWay_01",
+    "GR_Sign_Crossing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_OneWay_01",
+   "name": "One way sign",
+   "type": "street/signs/one-way",
+   "tags": [
+    "arrow",
+    "black",
+    "brown",
+    "green",
+    "metal-post",
+    "new",
+    "one",
+    "road",
+    "sign",
+    "traffic",
+    "way"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 164,
+   "size": [
+    0.91,
+    2.43,
+    0.046
+   ],
+   "glb": "models/GR_Sign_OneWay_01.glb",
+   "thumb": "thumbs/GR_Sign_OneWay_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_DoNotEnter_01",
+    "GR_Sign_SpeedLimit_01",
+    "GR_Sign_NoParking_01",
+    "GR_Sign_Crossing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RailCrossing_01",
+   "name": "Railway crossing signal",
+   "type": "street/signs/rail-crossing",
+   "tags": [
+    "bell",
+    "black",
+    "crossbuck",
+    "crossing",
+    "grey",
+    "lamps",
+    "new",
+    "rail",
+    "railway",
+    "silver-post",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1132,
+   "size": [
+    1.04,
+    3.4,
+    0.34
+   ],
+   "glb": "models/GR_RailCrossing_01.glb",
+   "thumb": "thumbs/GR_RailCrossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver post",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "2": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_SpeedLimit_01",
+   "name": "Speed limit sign",
+   "type": "street/signs/speed-limit",
+   "tags": [
+    "25",
+    "black",
+    "brown",
+    "green",
+    "limit",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "speed",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 884,
+   "size": [
+    0.61,
+    2.89,
+    0.046
+   ],
+   "glb": "models/GR_Sign_SpeedLimit_01.glb",
+   "thumb": "thumbs/GR_Sign_SpeedLimit_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_DoNotEnter_01",
+    "GR_Sign_OneWay_01",
+    "GR_Sign_NoParking_01",
+    "GR_Sign_Crossing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Stop_01",
+   "name": "Stop sign",
+   "type": "street/signs/stop",
+   "tags": [
+    "green-post",
+    "metal-post",
+    "new",
+    "octagon",
+    "road",
+    "sign",
+    "stop",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 392,
+   "size": [
+    0.76,
+    2.89,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Stop_01.glb",
+   "thumb": "thumbs/GR_Sign_Stop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_Yield_01",
+    "GR_Sign_Curve_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetSign_01",
+   "name": "Street name post",
+   "type": "street/signs/street-name",
+   "tags": [
+    "black",
+    "blades",
+    "blank",
+    "brown",
+    "green",
+    "name",
+    "new",
+    "post",
+    "sign",
+    "silver-post",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 296,
+   "size": [
+    0.75,
+    3.0,
+    0.75
+   ],
+   "glb": "models/GR_StreetSign_01.glb",
+   "thumb": "thumbs/GR_StreetSign_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver post",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "2": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "2": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Crossing_01",
+   "name": "Pedestrian crossing sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "black",
+    "brown",
+    "crossing",
+    "diamond",
+    "green",
+    "metal-post",
+    "new",
+    "pedestrian",
+    "road",
+    "sign",
+    "traffic",
+    "walking"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1216,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Crossing_01.glb",
+   "thumb": "thumbs/GR_Sign_Crossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_DoNotEnter_01",
+    "GR_Sign_SpeedLimit_01",
+    "GR_Sign_OneWay_01",
+    "GR_Sign_NoParking_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Curve_01",
+   "name": "Curve warning sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "bend",
+    "curve",
+    "diamond",
+    "green-post",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "traffic",
+    "warning"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Curve_01.glb",
+   "thumb": "thumbs/GR_Sign_Curve_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_Stop_01",
+    "GR_Sign_Yield_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Warning_01",
+   "name": "Radiation warning sign",
+   "type": "street/signs/yard",
+   "tags": [
+    "dark-stain",
+    "hazard",
+    "new",
+    "pine-stake",
+    "radiation",
+    "sign",
+    "stake",
+    "trefoil",
+    "warning",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 340,
+   "size": [
+    0.36,
+    0.632,
+    0.04
+   ],
+   "glb": "models/GR_Sign_Warning_01.glb",
+   "thumb": "thumbs/GR_Sign_Warning_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stake",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pine stake",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578"
+     }
+    },
+    {
+     "name": "Dark stain",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Yard_01",
+   "name": "No trespassing sign",
+   "type": "street/signs/yard",
+   "tags": [
+    "dark-stain",
+    "hand",
+    "keep",
+    "new",
+    "no",
+    "out",
+    "pine-stake",
+    "sign",
+    "stake",
+    "trespassing",
+    "weathered",
+    "white",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1012,
+   "size": [
+    0.36,
+    0.6,
+    0.04
+   ],
+   "glb": "models/GR_Sign_Yard_01.glb",
+   "thumb": "thumbs/GR_Sign_Yard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stake",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pine stake",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578"
+     }
+    },
+    {
+     "name": "Dark stain",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Yield_01",
+   "name": "Yield sign",
+   "type": "street/signs/yield",
+   "tags": [
+    "give",
+    "green-post",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "traffic",
+    "triangle",
+    "way",
+    "yield"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 140,
+   "size": [
+    0.91,
+    2.918,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Yield_01.glb",
+   "thumb": "thumbs/GR_Sign_Yield_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_Stop_01",
+    "GR_Sign_Curve_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FireHydrant_01",
+   "name": "Fire hydrant",
+   "type": "street/utilities/fire-hydrant",
+   "tags": [
+    "chains",
+    "fire",
+    "firefighting",
+    "green",
+    "hydrant",
+    "new",
+    "red",
+    "silver",
+    "water",
+    "white-with-blue-caps",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2736,
+   "size": [
+    0.472,
+    0.76,
+    0.394
+   ],
+   "glb": "models/GR_FireHydrant_01.glb",
+   "thumb": "thumbs/GR_FireHydrant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Caps",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A",
+      "64": "#E0B83A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "13": "#A9B4BC",
+      "64": "#A9B4BC"
+     }
+    },
+    {
+     "name": "White with blue caps",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6",
+      "64": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "64": "#3F7D3A"
+     }
     }
    ]
   },
