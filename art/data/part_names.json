@@ -2419,5 +2419,35 @@
   "rubber": "Lamp box",
   "basket_orange": "Button and tab",
   "metal_galv": "Lens rim"
+ },
+ "CP_BaitBucket_01": {
+  "$main": "Pail",
+  "dirt": "Soil",
+  "metal_dark": "Handle and ears"
+ },
+ "CP_Creel_01": {
+  "$main": "Weave",
+  "tan_uniform": "Weave shading",
+  "wood_dark": "Base and lid top",
+  "wood_light": "Lid edge",
+  "leather_brown": "Strap"
+ },
+ "CP_LandingNet_01": {
+  "$main": "Net cords",
+  "metal_galv": "Hoop and shaft",
+  "wood_light": "Grip"
+ },
+ "CP_Lures_01": {
+  "$main": "Board",
+  "label_blue": "Plug",
+  "gold": "Spoon",
+  "office_grey": "Hooks",
+  "label_red": "Float"
+ },
+ "CP_RodHolder_01": {
+  "$main": "Spike",
+  "metal_dark": "Rest and collar",
+  "office_grey": "Stem",
+  "black": "Fork"
  }
 }

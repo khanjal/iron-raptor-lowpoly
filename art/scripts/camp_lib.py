@@ -78,14 +78,16 @@ class Cloth:
 
 
 def _flat_faces(bm, made):
-    """Cut every bent face into triangles, so the two sides of the sheet fold along the same lines and cannot cross."""
+    """Cut every bent face into triangles, so the two sides of the sheet fold along the same lines and cannot cross; a flat face of
+    more than four corners too, or points in a line along its edge end up in hair-thin triangles."""
     out = []
     for face, colour in made:
         origin, normal = face.verts[0].co.copy(), face.normal.copy()
-        if all(abs((v.co - origin).dot(normal)) < 1e-4 for v in face.verts):
+        flat = all(abs((v.co - origin).dot(normal)) < 1e-4 for v in face.verts)
+        if flat and len(face.verts) <= 4:
             out.append((face, colour))
         else:
-            out.extend((part, colour) for part in bmesh.ops.triangulate(bm, faces=[face])["faces"])
+            out.extend((part, colour) for part in bmesh.ops.triangulate(bm, faces=[face], ngon_method="BEAUTY")["faces"])
     bm.normal_update()
     return out
 
@@ -139,17 +141,10 @@ def panel(corners, nu, nv, sag=0.0, way=(0, 0, -1)):
     """Rows of points over the four corners (low left, low right, high right, high left): `nv` rows of `nu` cells. Inner points
     move `sag` along `way`; the edges, which are seams, stay straight."""
     a, b, c, d = (Vector(v) for v in corners)
-    rows = []
-    for i in range(nv + 1):
-        v = i / nv
-        left, right = a.lerp(d, v), b.lerp(c, v)
-        row = []
-        for j in range(nu + 1):
-            u = j / nu
-            belly = Vector(way) * (sag * sin(pi * u) * sin(pi * v))
-            row.append(left.lerp(right, u) + belly)
-        rows.append(row)
-    return rows
+    def point(left, right, u, v):
+        return left.lerp(right, u) + Vector(way) * (sag * sin(pi * u) * sin(pi * v))
+    ends = [(i / nv, a.lerp(d, i / nv), b.lerp(c, i / nv)) for i in range(nv + 1)]
+    return [[point(left, right, j / nu, v) for j in range(nu + 1)] for v, left, right in ends]
 
 
 def tube(p, colour, points, radius, n=5):
@@ -177,13 +172,11 @@ def hoop(p, colour, centre, radius, thick, normal, n=8):
     ref = UP if abs(normal.z) < 0.9 else Vector((1, 0, 0))
     side = normal.cross(ref).normalized()
     over = normal.cross(side)
-    rings = []
-    for k in range(n):
-        a = 2 * pi * k / n
+    def ring(a):
         out = side * cos(a) + over * sin(a)
         here = Vector(centre) + out * radius
-        rings.append([here + out * thick, here + normal * thick, here - out * thick, here - normal * thick])
-    lib.skin(p, colour, rings, cap=False, wrap=True)
+        return [here + out * thick, here + normal * thick, here - out * thick, here - normal * thick]
+    lib.skin(p, colour, [ring(2 * pi * k / n) for k in range(n)], cap=False, wrap=True)
 
 
 def peg(p, at, lean):

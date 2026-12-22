@@ -136,14 +136,14 @@ Crossing tubes of a folding frame pass side by side and are joined by a pivot bo
 A scratch scene of about 12 x 10 m made only from the site's models: two tents on grass, a burning ring with log benches and chairs, tripod, cooking corner on a picnic table, clothesline, tackle and rods by a log, food locker, sign, boulders, ferns and grass patches. Prints the instances and triangles. Judged from eye height and from above.
 
 ## Parts: shelter (`camp_shelter.py`)
-Metres, door toward -Y, ground z = 0. Every cloth piece is one closed sheet (tents 8 mm, flaps 6 mm), so seams cannot open; flaps lie 1 mm into the wall they close. Every guy is a cord from the cloth or a pole to a peg's head.
+Metres, door toward -Y, ground z = 0. Every cloth piece is one closed sheet (tents 8 mm, flaps 6 mm), so seams cannot open; flaps lie 0.4 mm into the wall they close. Every guy is a cord from the cloth or a pole to a peg's head.
 
 | model | part | size / position | attaches to |
 |---|---|---|---|
-| TentDome_01 | fly and walls, one sheet; floor tray | ring half-width 1.09 cos(t)^0.85, height 1.26 sin(t)^0.95; side panels drawn in 11%; an upright door frame 0.76 x 1.0 stands forward of the front | floor slab 1.2 cm inside the foot of the walls |
+| TentDome_01 | fly and walls, one sheet; floor tray | ring half-width 1.09 cos(t)^0.85, height 1.26 sin(t)^0.95; side panels drawn in 11%; a trapezoid doorway in the curved front | floor slab 1.2 cm inside the foot of the walls |
 | | 2 poles, r 0.012 | corner to corner over the apex, the second 2 cm higher (top 1.30) | 9 mm outside the corner seams |
-| | 4 corner cords and pegs; `Door` (hinge z down its left side, -130) | | pole feet; flap over the frame's opening |
-| TentDome_02 | the dome, centre y = +0.4; porch fly; porch hoop | hoop 1.8 wide, 1.25 high at y = -1.5 | fly from the dome's front poles to the hoop; `Door` -115 |
+| | 4 corner cords and pegs; `Door` (curved panel on a tilted hinge along its left seam, -120) | | pole feet; curved flap over the opening |
+| TentDome_02 | the dome, centre y = +0.4; porch fly; porch hoop | hoop 1.8 wide, 1.25 high at y = -1.5 | fly from the dome's front poles to the hoop; `Door` -55 (the porch fly limits it) |
 | TentRidge_01 | slopes and end walls, one sheet | half-width 0.75, ridge 1.17, length 2.1; doorway 0.6 x 0.98 | floor slab inside |
 | | 2 A pole pairs; apex guys; corner pegs; `DoorLeft`, `DoorRight` (hinge z at the outer sides, 105) | poles 2.2 cm apart in y, side by side | along the end walls' edges, crossing at the ridge |
 | TentSolo_01 | tunnel sheet with both ends; 3 hoops; `Door` (-105) | sections: 0.9 x 0.92 front, 0.86 x 0.78 middle, 0.78 x 0.55 back, 2.2 long | hoops on the seams; guys from the front shoulders and the back |
@@ -159,7 +159,7 @@ Metres, door toward -Y, ground z = 0. Every cloth piece is one closed sheet (ten
 | | front A poles, two loose back poles, `DoorRight` only | | back poles from the sunk end to the ground |
 | Tarp_01 | tarp; 2 poles; 4 guys, 3 pegs | 2.4 wide, 1.7 high in front, to the ground 2.0 back, sag 9 cm | corners through the pole tops |
 | Tarp_02 | 2 triangle wings; ridge rope; 2 poles; 4 guys | ridge 1.45, side corners 0.32 high at x = 1.2 | cloth rides on the rope |
-| ScreenHouse_01 | corner and door posts, eave tubes, low skirt, mesh, peaked roof, floor | 2.94 square, eave 1.85, peak 2.1 | roof on the eave tubes |
+| ScreenHouse_01 | corner and door posts, eave tubes, low skirt, mesh, peaked roof, floor; `Door` (-100), 0.84 wide, its stiles just short of the jamb posts | 2.94 square, eave 1.85, peak 2.1 | roof on the eave tubes; two knuckles hang the door on the left jamb |
 | | `Door` 0.86 x 1.78 (-100): frame, kick panel, mesh, handle | | hinge beside the left door post |
 | Canopy_01 | 4 legs on foot plates, 4 scissor sides with pivots, 4 rafters, top with valance | 2.94 square, valance foot 1.85, peak 2.58 | crossing tubes 1.6 cm apart on a pin |
 | Hammock_01 | sling, 2 posts with collars, eyes and ropes | posts at x = +-1.54, 1.36 high; sling low point 0.45 | ropes from the gathered ends to the eyes |
@@ -207,8 +207,8 @@ Front -Y, ground z = 0. Signs are blank; arrows come from the board's shape.
 | TrailSign_01 / _02 | post; one arrow board, or two pointing opposite ways; bolts | post 1.35; boards 0.72 x 0.18 | boards on the post's front |
 | TrailSign_03 | 2 short posts, board with a routed border | 1.15 x 0.55 | board across the posts |
 | InfoBoard_01 | 2 legs, board, frame, blank sheets as colour, gable roof | 1.7 x 0.5 x 2.1 | legs from the ground into the roof |
-| FoodLocker_01 | hollow steel case on 4 feet, shelf, centre post; `DoorLeft`, `DoorRight` (hinge z, 110) with latches | 1.2 x 0.76 x 0.95 | knuckles at the outer edges |
-| TentPad_01 | 4 timbers, gravel fill, corner spikes | 3.6 x 3.0 x 0.1; flat top, so every tent to 3.6 x 2.7 fits | gravel to the timbers |
+| FoodLocker_01 | hollow steel case on 4 feet, shelf, centre post; `DoorLeft`, `DoorRight` (hinge z, 110) with latches | 1.2 x 0.76 x 0.95 | knuckles at the outer edges, each door turning about their middle |
+| TentPad_01 | 4 timbers, gravel fill in 20 cm facets, corner spikes, 26 pebbles | 3.6 x 3.0 x 0.1; top 1-2 cm uneven, every tent to 3.6 x 2.7 fits | gravel to the timbers, pebbles sunk in it along them |
 | TrailMarker_01 | post with cap and a painted blaze | 0.1 x 0.1 x 1.1 | |
 | WaterTap_01 | wooden post, standpipe, 2 straps, tap, handle, drain base with grate | 0.9 high | straps round the pipe into the post |
 | TrailCamera_01 | cut trunk, camera case, lens, sensor, strap round the trunk | 1.2 high, camera at 0.9 | strap through the case's back |

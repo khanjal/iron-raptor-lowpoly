@@ -560,7 +560,7 @@ Ground clutter: 32 models (leaf litter, twigs, gravel, pine needles, small ferns
 
 ## Camping (issue 137)
 
-Sizes and parts are in `docs/assets/briefs/camping.md`; the models are under Camping in the browser, ids `CP_`, and `tests/test_camping.py` holds them to their sizes, triangle ceilings, hinges, seat heights and the free-hanging pot. The first four groups take the site to 930 models.
+Sizes and parts are in `docs/assets/briefs/camping.md`; the models are under Camping in the browser, ids `CP_`, and `tests/test_camping.py` holds them to their sizes, triangle ceilings, hinges, seat heights and the free-hanging pot; a laid-out bag fits every pitched tent (two in the dome and cabin), the doorways of the cabin and wall tents, screen house and canopy are at least 1.78 x 0.6 m, the pad takes every tent and every guy line ends at a peg. The eight groups take the site to 976 models.
 
 Fires: 12 models in `art/scripts/camp_fire.py`. Flames are closed twisted tongues in the glowing swatches and `food_orange`; the fires carry a light and a sound marker (not working on the cold and empty rings). Weak: the flames are still and read as solid shapes from close by; there is no yellow glow swatch, so the palest flame is `glow_amber`. Not checked: the lights and sounds were not tried in a game engine.
 
@@ -569,4 +569,12 @@ Cooking: 14 models in `art/scripts/camp_cook.py`, enamelware with templates in b
 Light and gear: 18 models in `art/scripts/camp_gear.py`. Weak: the hatchet and the saw lie flat, so their profile shows from above and not from the side; the trekking poles and walking stick are thin at a distance; the clothesline has 1546 triangles. Not checked: the lantern glass was only seen in the site's viewer.
 
 Seats and tables: 9 models in `art/scripts/camp_seats.py`. The folding frames pass tube beside tube and are pinned; they are drawn open and do not fold. Weak: the cloth sags evenly, with no seams or creases. Not checked: no person model was sat in them.
+
+Sleeping: 10 models in `art/scripts/camp_sleep.py`, bags in orange, green, blue, tan canvas and grey. Weak: the flat bags and mats are thin, so from the side they read as slabs; the rolled jacket pillow can pass for a rolled mat. Not checked: the bags are not yet tried inside the tents.
+
+Fishing: 11 models in `art/scripts/camp_fishing.py`. The tackle tray lifts 6 cm and waits for the lid, so the lid shuts only over a lowered tray. Weak: the spinning and fly rods are thin lines in a thumbnail and at a distance; the lines and net cords are 5 mm so they show at all. Not checked: no rod was tried in the rod rest or in a person's hands.
+
+Shelter: 14 models in `art/scripts/camp_shelter.py`, tent cloth in orange, green, blue, tan canvas and grey. The dome doors lie in the curve of the fly on a slanted hinge line and lap its seam for the first 30 degrees of opening, which does not show; the porch stops the second door at 55 degrees. Weak: the cloth is smooth, with no creases; the doors swing as stiff panels rather than rolling up. Not checked: no person model was walked through a doorway or laid in a tent; the hammocks have no one in them.
+
+Site: 11 models in `art/scripts/camp_site.py`, timber brown, new or weathered. Weak: the signs and the board are blank; the gravel pad is flat, and at 2072 triangles is the heaviest of the group. Not checked: the trail camera was only seen in the thumbnail.
 

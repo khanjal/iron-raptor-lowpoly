@@ -10,7 +10,7 @@ import unittest
 from tests.test_containers_street import CHAIN_GATE, HUNG, PICKET_GATE, PITCHES, RIDERS, SUNK, mesh_of, pieces
 from tests.test_flush_marks import triangles as coloured
 from tests.test_furniture_hinges import ROOT, dot, near, sub
-from tests.test_outdoor_doors import THROUGH, meet, pierces, posed, prepared, shifted
+from tests.test_outdoor_doors import THROUGH, direction, meet, pierces, posed, prepared, shifted
 from tools import paints
 
 TOUCH = 0.001                       # m: pieces nearer than this are joined, and so is what is this near the floor
@@ -163,8 +163,10 @@ def off_hinge(point, entry):
     """How far a point is from the hinge line; a slide has none."""
     if entry["kind"] != "hinge":
         return math.inf
-    axis = "xyz".index(entry["axis"])
-    return math.dist(*[[p[k] for k in range(3) if k != axis] for p in (point, entry["pivot"])])
+    along = direction(entry["axis"])
+    off = sub(point, entry["pivot"])
+    on = dot(off, along)
+    return math.hypot(*(o - on * a for o, a in zip(off, along)))
 
 
 def crossings(part, others, entry):
