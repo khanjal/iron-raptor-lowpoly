@@ -24,6 +24,16 @@ Lengths come from the pages named at the end; where a page gave no number the si
 | GN_Jellyfish_01 | moon jelly, bell 0.30 m* | see-through dome, four horseshoes inside, short fringe, four frilled arms | about 16 tentacles a quarter of the bell across long; arms longer | Swim, Idle (drifting) |
 | GN_ShoreCrab_01 | green shore crab, shell 80 x 60 mm (up to 90 x 60) | fan-shaped shell with 5 teeth each side and 3 lobes between the eyes, two claws, four pairs of legs, small eyes on short stalks | claws a fifth larger | Walk (sideways), Idle |
 | GN_Starfish_01 | common starfish, 0.20 m across (up to 0.30) | five tapering arms, a paler row of knobs down each, grooved pale underside | | Idle |
+| GN_Squid_01 | common squid (Loligo), mantle 0.35 m, 0.65 m with the arms (Wikipedia, FAO species sheets)* | torpedo mantle, two fins at the end making a rhombus, big black eyes with a pale ring, eight short arms in a cone, two long tentacles with leaf-shaped clubs, funnel below, red-brown freckles denser on top | freckles few and large | Swim, Idle |
+| GN_Lobster_01 | American lobster, 0.40 m from rostrum to tail fan (0.20 to 0.60 commonly; NOAA), claws reaching 0.13 m further | smooth carapace with a pointed rostrum, six overlapping tail segments, tail fan of five plates, a heavy crusher and a slimmer cutter claw, each about as long as the carapace and hand as wide as half its length, with short curved toothed fingers, very dark brown-green with orange only at joints and tips, four pairs of walking legs, long antennae swept back | teeth few and blunt; antennae shorter than in life | Walk, Idle |
+| GN_Prawn_01 | prawn, 0.12 m body (common prawn and cleaner shrimp; MarLIN)* | humped curved tail, blunt head with a thin upturned toothed rostrum, very long antennae, paddles under the tail, thin walking legs, tail fan | pale pink-cream, not see-through (no pale see-through swatch) | Swim, Idle |
+| GN_EdibleCrab_01 | edible crab, shell 0.24 m wide (up to 0.25; MarLIN) | wide oval shell with a pie-crust edge, heavy black-tipped claws, short legs | edge notches larger | Walk, Idle |
+| GN_FiddlerCrab_01 | fiddler crab (male), shell 0.030 m wide, about 0.07 m across (Smithsonian and Wikipedia)* | squarish shell, one huge pale claw, one small one, thin eyestalks with small caps close together | one claw waves in Idle | Walk, Idle |
+| GN_CompassJellyfish_01 | compass jellyfish, bell 0.30 m (MarLIN) | tall saucer bell with brown V-shaped rays and dark lobes on the rim, long thin tentacles, four long frilly mouth arms | 12 tentacles drawn (24 in life) | Swim, Idle |
+| GN_BarrelJellyfish_01 | barrel jellyfish, bell 0.40 m (up to 0.90; MarLIN) | high dome with a violet margin, eight arms thick and ragged-frilled for the upper two thirds with plain clubs below, no tentacles | the arms share four bone chains | Swim, Idle |
+| GN_CushionStar_01 | cushion star, 0.20 m across* | a puffed pentagon with very short arms (inner radius about 0.72 of the outer), soft edge, small even spots in rows | | Idle |
+| GN_BrittleStar_01 | brittle star, 0.20 m across, disc 0.03 m (MarLIN)* | small round disc, five thin snaky arms with a fringe of side spines | spines are the ragged edge of the arm | Walk, Idle |
+| GN_SunStar_01 | common sun star, 0.25 m across (8 to 14 arms; MarLIN) | wide disc, eleven short arms, pale bands round the middle | | Idle |
 | Shells: scallop, whelk, cockle, conch (GN_Shell_*_01) | 8 cm*, 10 cm*, 5 cm*, 20 cm* | ribs and ears; spire and flared lip; ribbed heart; knobbed spire and pink flared lip | conch and whelk not mirrored (spirals) | none |
 | Corals: staghorn, brain, sea fan (GN_Coral_*_01) | 0.35 m high*, 0.40 m across*, 0.45 m high* | forked branches with pale tips; winding grooves; flat net with real gaps | irregular, not mirrored | none |
 | GN_Tuna_01 | Atlantic bluefin tuna, 2.0 m* | deep spindle, navy over silver, two dorsals close together, second dorsal and anal sickles, 8 yellow finlets above and below, thin crescent tail, one keel | finlets a little larger | Swim (rear third), Idle |
@@ -53,6 +63,12 @@ Lengths come from the pages named at the end; where a page gave no number the si
 | Flounder | one flat loft lying on its underside, eyes on two low mounds, a fringe each side and a level tail fan |
 | Moray, seahorse | moray: a long loft, lower jaw, teeth, one fin round the tail; seahorse: a loft along a curved middle line with coronet cones and two fans |
 | Sharks | body (0 to 0.91) with a keel each side; jaw, mouth floor and teeth under the snout (0.05 to 0.12); 5 slits in the surface at 0.19 to 0.25; dorsal 0.36 to 0.47, second dorsal and anal near 0.73, pelvics at 0.62; pectorals at 0.26 to 0.34, 0.2 long; tail crescent from 0.88. Hammer: one wide flat loft across the head with the eyes on its ends |
+| Squid | mantle one loft along y with its point at the back; head loft sunk into the front of it; eyes on the head's sides; eight arms tapering, rooted inside the front of the head on a circle of 0.022 m; two tentacles from inside that circle, ending in flat clubs; fins one loft each side, rooted inside the back half of the mantle; funnel under the head |
+| Lobster, prawn | carapace one loft ending in the rostrum; six tail segments each tucked into the one before, the last carrying the fan plates; claws of arm, forearm, hand and moving finger, rooted inside the carapace; legs rooted under the shell; antennae and stalked eyes rooted in the front of the head; prawn paddles rooted under the segments |
+| Edible and fiddler crab | the shore crab's rig (shell, stalked eyes, claws of four pieces, four legs a side of three segments) with their own outlines and sizes |
+| Compass and barrel jellyfish | bell outside and inside as one closed shell; stomach dome under the middle; tentacles rooted in the rim; arms rooted in the stomach |
+| Cushion and sun star | one closed pillow from a lobed outline, knobs and bands as colour |
+| Brittle star | a closed disc; five tapered arms starting inside it |
 | Manta | disc: one loft wing tip to wing tip with the body's thickness in the middle; two head lobes at the front corners; tail from the rear edge; small dorsal at its root; eyes on the head's sides |
 | Dolphin, orca, humpback | body with the upper jaw (0 to 0.93); lower jaw sunk in under it; dorsal; flippers at 0.23 to 0.29, rooted low on the side; flukes level, from 0.89, tips at 0.98, notch between them |
 | Turtle (shell lengths) | shell dome 1.0 x 0.80 x 0.27 with a rim; flat pale underside closed to the rim; neck and head out of the front; front flippers 0.62 long from the front corners; hind flippers 0.30; tail stub |
@@ -79,8 +95,77 @@ No doors, lights or sounds. Moving pieces are bones.
 - **Crab**: legs step in two groups, reaching and pulling along X.
 - Every loop closes. Each clip is raised by one fixed amount if anything in it would go below the floor.
 
+## Reef animals and shells (the second part of the issue)
+
+All still models except the anemones, which only have Idle: they are fixed to the rock. All sizes below are general knowledge (field guide and encyclopedia figures from memory, not checked against a page), so every one is marked *.
+
+| Id | Real animal and size used* | Recognised by (kept) | Clips |
+|---|---|---|---|
+| GN_SeaUrchin_01 | long-spined sea urchin (Diadema), 0.12 m across the spines | black body, very long thin spines spread evenly (sunflower spacing), short violet spines between | none |
+| GN_SeaUrchin_Pencil_01 | slate pencil urchin, 0.13 m across | short thick blunt rust spines with pale collars on a brown body | none |
+| GN_SeaUrchin_Test_01 | a cleaned urchin shell, 0.09 m across | flattened ball, ten bands (five double), rows of bumps, open top | none |
+| GN_Anemone_01 | a large anemone, 0.18 m across | ridged column on a wide foot, flat disc with a mouth, two rings of about 40 tapered tentacles with swollen tips | Idle |
+| GN_Anemone_Closed_01 | beadlet anemone shut, 0.06 m | dome with a small hole, stripes, a blue line round the foot | Idle |
+| GN_Coral_Table_01 | table Acropora, 0.77 m across | thick stalk and a flat plate covered in short nubs | none |
+| GN_Coral_Tube_01 | tube (pillar) coral, 0.36 m high | a cluster of open pipes of different heights | none |
+| GN_Coral_Mushroom_01 | mushroom coral (Fungia), 0.16 m across | a free domed disc of thin radial ribs round a slit mouth | none |
+| GN_Coral_Cabbage_01 | cabbage (leaf) coral, 0.55 m across | cupped leaves round each other with a pale rim | none |
+| GN_Coral_Elkhorn_01 | elkhorn coral, 0.9 m across | a short trunk and broad flat antler blades with pale tips | none |
+| GN_Coral_Branch_02 | staghorn thicket, 0.75 m across | many forked round branches, bigger and denser than the first staghorn | none |
+| GN_Coral_Fan_02 | feather sea fan, 0.95 m high | one tall bowed stem with side branches in one plane, unlike the net fan | none |
+| GN_Shell_Razor_01 | razor clam, 0.16 m | long straight narrow pair, gaping on the hinge along its back | none |
+| GN_Shell_Mussel_01 | blue mussel, 0.07 m | two equal pointed blue-black valves with growth lines, opened flat like a book, joined by a dark strip near the pointed end, pearl inside with a blue rim | none |
+| GN_Shell_Oyster_01 | oyster, 0.10 m | rough layered grey valves, the lid half open on the beaks that touch, a small muscle scar in each, a pearl | none |
+| GN_Shell_GiantClam_01 | giant clam, 0.6 m | two deep folded valves with wavy lips and a blue-green mantle between | none |
+| GN_Shell_ScallopPair_01 | scallop, both valves shut, 0.09 m | ribbed fan with its own thin ears and a straight hinge line, red-brown lid over a pale cup | none |
+| GN_Shell_Moon_01 | moon snail, 0.065 m | glossy globe, small low spire, D-shaped opening with a thick white inner lip, lying on the opening's edge | none |
+| GN_Shell_Top_01 | top shell, 0.043 m | a straight-sided cone to a clean point on one level flat base, slanting red flames, a low opening at the rim, pearly inside | none |
+| GN_Shell_Auger_01 | auger shell, 0.10 m | slim cone five times as long as wide, twelve flat-sided whorls, small opening, lying on its side | none |
+| GN_Shell_Nautilus_01 | chambered nautilus, 0.16 m | a coil whose last whorl covers the rest, brown flame stripes over the back, dark patch in a wide opening, leaning on coil and lip | none |
+| GN_Shell_Cowrie_01, _02 | tiger cowrie, 0.09 m | glossy egg highest behind the middle, round spots denser at the edge, pale margin; flat underside with a narrow toothed slit (_01 rests on it, _02 lies on its back) | none |
+| GN_Shell_Limpet_01 | limpet, 0.055 m | low ribbed cone with a gently wavy rim | none |
+| GN_Shell_SandDollar_01 | sand dollar, 0.084 m | flat disc with a five-petal flower as colour | none |
+
+Spiral shells and irregular corals and the oyster are not mirrored, as in life. The pearl gets its own model later.
+
+| Model | Parts, where they sit and what holds them |
+|---|---|
+| Urchins | one closed body on the floor; each spine a cone whose root is inside the body, along the body's normal; the test is a closed shell with bumps sunk in it |
+| Anemones | column loft from a wide foot to a collar; disc closing the top; tentacle roots sunk in the disc, outer ring longer; eight sway bones for the open one, one breathing bone for the closed one |
+| Corals | a base on the floor; stalks, leaves and branches start inside their parent; nubs sunk in the plate; ribs are one surface with the disc |
+| Hinged pairs (razor, mussel, oyster, scallop) | two closed valves that meet at the hinge; the hinge is the shells' own edge |
+| Giant clam | two folded closed valves meeting at the floor; mantle ribbons rooted in each lip |
+| Spiral shells | one outline of the opening turned about an axis, growing by a fixed factor a turn so whorls lie on each other; a lip and a hollow half a turn deep |
+| Cowrie, limpet, sand dollar | one closed surface each; spots, teeth and petals are colour |
+
+## Shore props (the third part of the issue)
+
+Fishing gear and things washed up. Sizes are general knowledge*, as above. Driftwood is not made again: `NT_Driftwood_01` and `_02` (nature group) are the beach's driftwood.
+
+| Id | Real thing and size used* | Recognised by (kept) | Clips |
+|---|---|---|---|
+| GN_Pearl_01 | pearl, 8 mm | small smooth ball; the oyster has one inside | none |
+| GN_Float_Glass_01 | Japanese-style glass net float, 0.20 m | see-through green ball in a diamond rope net that touches it, a loop to tie it by | none |
+| GN_Float_Cork_01 | cork float, 0.10 m long (0.31 m with its rope) | a barrel with a hole, one round rope through it, stopped by a knot at each end | none |
+| GN_Float_Plastic_01 | plastic buoy, 0.30 m long (0.35 m with its eye and cord) | orange with a white band, a moulded eye and a cord | none |
+| GN_NetHeap_01 | a heap of net, 0.9 x 0.65 m, 0.17 m high | four slumped rounded folds of diamond mesh, the head rope with cork floats wandering over and round them | none |
+| GN_LobsterPot_01 | lath lobster pot, 0.8 x 0.55 x 0.42 m | three hoops with laths over a slatted floor, netted end, a funnel of cords in, bait hung inside, hollow | none |
+| GN_CrabTrap_01 | wire crab trap, 0.6 x 0.6 x 0.29 m | thin wire grid, a narrowing way in at two sides, bait box in a little cage | none |
+| GN_MessageBottle_01 | wine-type bottle, 0.29 m | clear glass on its side, cork, a rolled paper tied with string inside | none |
+| GN_EggCase_01 | skate egg case (mermaid's purse), 0.18 m with horns | flat dark pouch with a curled horn at each corner | none |
+| GN_Seaweed_Dried_01 | dried wrack, 0.5 m across | flat forked fronds with bladders from one holdfast | none |
+| GN_Kelp_01 | young giant kelp, 1.5 m | holdfast roots, a stalk, long crimped blades each on a gas float | Idle (sways) |
+
+| Model | Parts, where they sit and what holds them |
+|---|---|
+| Floats | turned solids; net ropes lie on the glass ball and tie to two rings; the cork's rope runs through its hole with a knot each side; the buoy's eye is sunk in its end and the cord runs through it |
+| Net heap | each fold a closed dark-green core flat on the sand with mesh cords along its faces; the head rope lies on the folds and the floats are threaded on it |
+| Lobster pot, crab trap | runners, slats, hoops, laths and wires as thin bars that run into each other; the funnel cords run from the end hoop to the mouth ring |
+| Bottle | one closed glass shell, the cork in the neck, the paper resting on the inside |
+| Egg case, seaweed, kelp | horns, fronds and blades start inside what they grow from; kelp has four bones up the stalk |
+
 ## Sources of the sizes
 Florida Museum species profiles (great white, scalloped hammerhead, manta, clownfish), FAO species sheets, Colorado Parks and Wildlife (yellow perch), Animal Diversity Web and FishBase (palette surgeonfish), Manta Trust, NOAA (orca, humpback), SeaWorld and Wikipedia (green turtle, harbour seal, common octopus), Alaska Fish and Game (harbour seal), MarLIN and Wikipedia (shore crab).
 
 ## Not in this batch
-Squid, sea urchin, lobster, shrimp, anemone, the clam family and the props of the issue.
+Nothing of the issue's list; new driftwood (it exists already in the nature group).
