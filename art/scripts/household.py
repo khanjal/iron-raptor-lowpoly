@@ -657,14 +657,15 @@ def pot():
 
 @piece("kitchen", "Plates")
 def plates():
-    """A stack of five plates with raised blue-lined rims."""
+    """A stack of five plates, each with its own foot, flared well and blue-lined rim."""
     p = Prop("GH_Plates_01")
     for k in range(5):
         z = k * 0.0165
-        lathe(p, "porcelain", [(z, 0.064), (z + 0.012, 0.106), (z + 0.017, 0.110)], n=14)
-    shell(p, "porcelain", [(0.081, 0.110), (0.086, 0.110), (0.086, 0.094), (0.081, 0.090)], n=14)
-    shell(p, TILE, [(0.0855, 0.106), (0.0875, 0.106), (0.0875, 0.099), (0.0855, 0.099)], n=14)
-    shell(p, TILE, [(0.0825, 0.054), (0.0845, 0.054), (0.0845, 0.046), (0.0825, 0.046)], n=14)
+        lathe(p, "porcelain", [(z, 0.050), (z + 0.005, 0.056), (z + 0.012, 0.104), (z + 0.0165, 0.110)], n=14)
+        lathe(p, TILE, [(z + 0.0132, 0.1072), (z + 0.0168, 0.1108)], n=14, cap=False)
+    shell(p, "porcelain", [(0.0822, 0.110), (0.0875, 0.110), (0.0875, 0.096), (0.0822, 0.090)], n=14)
+    shell(p, TILE, [(0.087, 0.107), (0.0892, 0.107), (0.0892, 0.099), (0.087, 0.099)], n=14)
+    shell(p, TILE, [(0.0822, 0.054), (0.0844, 0.054), (0.0844, 0.046), (0.0822, 0.046)], n=14)
     return p
 
 

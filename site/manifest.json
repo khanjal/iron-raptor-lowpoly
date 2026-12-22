@@ -5943,7 +5943,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pack",
      "swatch": 39,
      "hex": "#3F7D3A"
     },
@@ -5985,7 +5985,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Leather",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -6026,7 +6026,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bristles",
      "swatch": 10,
      "hex": "#D9B957"
     },
@@ -6073,12 +6073,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Long coat",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Blue coat",
+     "part": "Short coat",
      "swatch": 63,
      "hex": "#56708F"
     },
@@ -6124,7 +6124,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Mat",
      "swatch": 58,
      "hex": "#7A5A44"
     },
@@ -6161,7 +6161,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bottle",
      "swatch": 13,
      "hex": "#B8443B"
     },
@@ -6195,26 +6195,43 @@
     "new"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 296,
+   "interactive": true,
+   "triangles": 396,
    "size": [
-    0.264,
-    0.209,
+    0.268,
+    0.208,
     0.097
    ],
    "glb": "models/GD_FirstAidKit_01.glb",
    "thumb": "thumbs/GD_FirstAidKit_01.png",
-   "parts": {},
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.13,
+      -0.012,
+      0.012
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GD_FirstAidKit_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Seam",
+     "part": "Lining",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -6237,11 +6254,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 476,
+   "triangles": 542,
    "size": [
-    0.065,
-    0.065,
-    0.25
+    0.067,
+    0.067,
+    0.248
    ],
    "glb": "models/GD_Flashlight_01.glb",
    "thumb": "thumbs/GD_Flashlight_01.png",
@@ -6250,17 +6267,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Barrel",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Black",
+     "part": "Grip",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Bezel",
+     "part": "Head rim",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -6291,7 +6308,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Planks",
      "swatch": 38,
      "hex": "#8B8578"
     },
@@ -6333,14 +6350,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Fabric grey",
+     "part": "Cover",
      "swatch": 65,
      "hex": "#8A8D91"
+    },
+    {
+     "part": "Legs and base",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Stripes",
@@ -6380,22 +6397,22 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 1,
-     "hex": "#6B4A2E"
-    },
-    {
-     "part": "Wood light",
+     "part": "Basket",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Blue clothes",
+     "part": "Bands",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Blue jeans",
      "swatch": 63,
      "hex": "#56708F"
     },
     {
-     "part": "White clothes",
+     "part": "Sheet",
      "swatch": 62,
      "hex": "#E6DFCF"
     }
@@ -6412,38 +6429,50 @@
     "new"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 168,
+   "interactive": true,
+   "triangles": 384,
    "size": [
     0.25,
     0.244,
-    0.112
+    0.118
    ],
    "glb": "models/GD_Lunchbox_01.glb",
    "thumb": "thumbs/GD_Lunchbox_01.png",
-   "parts": {},
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.144,
+      -0.05
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GD_Lunchbox_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
-     "part": "Metal galv",
+     "part": "Box",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Lid",
+     "swatch": 13,
+     "hex": "#B8443B"
     },
     {
      "part": "Handle and catches",
      "swatch": 3,
      "hex": "#4A525A"
-    },
-    {
-     "part": "Label",
-     "swatch": 17,
-     "hex": "#E8DDBE"
     }
    ]
   },
@@ -6473,7 +6502,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bucket",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
@@ -6506,26 +6535,53 @@
     "picnic"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 432,
+   "interactive": true,
+   "triangles": 880,
    "size": [
     0.484,
     0.377,
-    0.35
+    0.386
    ],
    "glb": "models/GD_PicnicBasket_01.glb",
    "thumb": "thumbs/GD_PicnicBasket_01.png",
-   "parts": {},
+   "parts": {
+    "LidRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.02,
+      0.215,
+      -0.0
+     ],
+     "limit": -65,
+     "rest": 0.0
+    },
+    "LidLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.02,
+      0.215,
+      -0.0
+     ],
+     "limit": 65,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GD_PicnicBasket_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 10,
-     "hex": "#D9B957"
-    },
-    {
-     "part": "Wood light",
+     "part": "Wicker",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -6533,6 +6589,11 @@
      "part": "Lids and handle",
      "swatch": 1,
      "hex": "#6B4A2E"
+    },
+    {
+     "part": "Weave bands",
+     "swatch": 10,
+     "hex": "#D9B957"
     }
    ]
   },
@@ -6547,21 +6608,38 @@
     "suitcase"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 600,
+   "interactive": true,
+   "triangles": 780,
    "size": [
-    0.6,
-    0.564,
-    0.238
+    0.604,
+    0.566,
+    0.237
    ],
    "glb": "models/GD_Suitcase_01.glb",
    "thumb": "thumbs/GD_Suitcase_01.png",
-   "parts": {},
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.296,
+      0.253,
+      -0.0
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/GD_Suitcase_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 58,
      "hex": "#7A5A44"
     },
@@ -6597,7 +6675,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bottle",
      "swatch": 39,
      "hex": "#3F7D3A"
     },
@@ -6639,7 +6717,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Foil",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -6675,7 +6753,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Can",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -6712,17 +6790,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Stand",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Blue umbrella",
+     "part": "First umbrella",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Red umbrella",
+     "part": "Second umbrella",
      "swatch": 13,
      "hex": "#B8443B"
     },
@@ -6761,7 +6839,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Monitor casing",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -6779,6 +6857,11 @@
      "part": "Stand",
      "swatch": 130,
      "hex": "#5C6066"
+    },
+    {
+     "part": "Keys",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -6810,7 +6893,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -6847,7 +6930,7 @@
    "interactions": "models/GD_Intercom_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Backing plate",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -6888,7 +6971,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Base",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -6927,7 +7010,7 @@
    "interactions": "models/GE_LandlinePhone_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Phone",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -6950,7 +7033,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 592,
+   "triangles": 648,
    "size": [
     0.34,
     0.244,
@@ -6965,7 +7048,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -6978,6 +7061,11 @@
      "part": "Keys",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Trackpad and hinges",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -7008,7 +7096,7 @@
    "interactions": "models/GD_LightSwitch_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Plate",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -7046,14 +7134,14 @@
    "interactions": "models/GD_MobilePhone_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 61,
-     "hex": "#1E2A33"
-    },
-    {
-     "part": "Black",
+     "part": "Case",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Screen",
+     "swatch": 61,
+     "hex": "#1E2A33"
     }
    ]
   },
@@ -7084,7 +7172,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -7121,7 +7209,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 130,
      "hex": "#5C6066"
     },
@@ -7168,12 +7256,12 @@
    "interactions": "models/GD_Radio_CB_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case and microphone",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Face and leads",
+     "part": "Front panel",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -7211,12 +7299,12 @@
    "interactions": "models/GD_Radio_Handheld_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and aerial",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Screen, slats and keys",
+     "part": "Trim",
      "swatch": 65,
      "hex": "#8A8D91"
     }
@@ -7249,12 +7337,12 @@
    "interactions": "models/GD_Radio_Retro_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Case",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Grille and dial",
+     "part": "Grille cloth",
      "swatch": 73,
      "hex": "#E8D9A0"
     },
@@ -7302,7 +7390,7 @@
    "interactions": "models/GD_RotaryPhone_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Phone",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -7341,7 +7429,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body and hood",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -7380,7 +7468,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Stand",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -7408,7 +7496,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 948,
+   "triangles": 1060,
    "size": [
     0.6,
     0.84,
@@ -7423,7 +7511,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -7469,7 +7557,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -7510,7 +7598,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cup",
      "swatch": 13,
      "hex": "#B8443B"
     },
@@ -7538,11 +7626,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 736,
+   "triangles": 1016,
    "size": [
-    0.22,
-    0.087,
-    0.214
+    0.222,
+    0.089,
+    0.216
    ],
    "glb": "models/GH_Plates_01.glb",
    "thumb": "thumbs/GH_Plates_01.png",
@@ -7551,7 +7639,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Plates",
      "swatch": 59,
      "hex": "#EDEDE8"
     },
@@ -7587,12 +7675,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pot",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Metal dark",
+     "part": "Lid and rim",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -7630,7 +7718,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Holder",
      "swatch": 70,
      "hex": "#B06A3B"
     },
@@ -7654,7 +7742,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 416,
+   "triangles": 436,
    "size": [
     0.4,
     0.59,
@@ -7669,7 +7757,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shade",
      "swatch": 73,
      "hex": "#E8D9A0"
     },
@@ -7707,7 +7795,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 70,
      "hex": "#B06A3B"
     },
@@ -7751,14 +7839,14 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 42,
-     "hex": "#E0B83A"
-    },
-    {
-     "part": "Metal dark",
+     "part": "Arm and base",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Shade and joints",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -7790,7 +7878,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shade",
      "swatch": 73,
      "hex": "#E8D9A0"
     },
@@ -7828,7 +7916,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Housing",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -7872,7 +7960,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Font",
      "swatch": 70,
      "hex": "#B06A3B"
     },
@@ -7910,7 +7998,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shade",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -7956,7 +8044,7 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 13,
      "hex": "#B8443B"
     },
@@ -7993,7 +8081,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Bottom book",
      "swatch": 75,
      "hex": "#2E4A7A"
     },
@@ -8045,7 +8133,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Large envelope",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -8096,12 +8184,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Sheets",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Print",
+     "part": "Photo and columns",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -8138,12 +8226,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cover",
      "swatch": 74,
      "hex": "#8A2E2E"
     },
     {
-     "part": "Paper",
+     "part": "Pages",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
@@ -8184,7 +8272,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Stem and arms",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
@@ -8231,7 +8319,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
@@ -8269,11 +8357,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 476,
+   "triangles": 660,
    "size": [
     0.352,
     0.766,
-    0.335
+    0.344
    ],
    "glb": "models/GD_PottedPlant_01.glb",
    "thumb": "thumbs/GD_PottedPlant_01.png",
@@ -8282,9 +8370,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
+    },
+    {
+     "part": "Young leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
     },
     {
      "part": "Pot",
@@ -8292,9 +8385,9 @@
      "hex": "#C0643A"
     },
     {
-     "part": "Young leaves",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
     },
     {
      "part": "Soil",
@@ -8316,11 +8409,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 670,
+   "triangles": 744,
    "size": [
     0.138,
     0.46,
-    0.142
+    0.159
    ],
    "glb": "models/GD_VaseFlowers_01.glb",
    "thumb": "thumbs/GD_VaseFlowers_01.png",
@@ -8329,24 +8422,19 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 78,
-     "hex": "#3F7A3A"
-    },
-    {
-     "part": "Tulips",
+     "part": "Red blooms",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Stems and leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
     },
     {
      "part": "Daisies",
      "swatch": 6,
      "hex": "#E6E2D6"
-    },
-    {
-     "part": "Pompom",
-     "swatch": 66,
-     "hex": "#D9A0A8"
     }
    ]
   },
@@ -8375,7 +8463,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Blanket",
      "swatch": 57,
      "hex": "#C9A43A"
     },
@@ -8475,7 +8563,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cover",
      "swatch": 57,
      "hex": "#C9A43A"
     },
@@ -8543,7 +8631,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Field",
      "swatch": 64,
      "hex": "#9A3A38"
     },
@@ -8580,12 +8668,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Field",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Mustard rings",
+     "part": "Rings",
      "swatch": 57,
      "hex": "#C9A43A"
     }
@@ -8617,17 +8705,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Outer ring",
      "swatch": 56,
      "hex": "#5E7F5A"
     },
     {
-     "part": "Cream rings",
+     "part": "Pale rings",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Terracotta rings",
+     "part": "Inner rings",
      "swatch": 79,
      "hex": "#C0643A"
     }
@@ -8659,7 +8747,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Field",
      "swatch": 63,
      "hex": "#56708F"
     },
@@ -8695,14 +8783,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 42,
-     "hex": "#E0B83A"
-    },
-    {
-     "part": "Fabric pink",
+     "part": "Dress",
      "swatch": 66,
      "hex": "#D9A0A8"
+    },
+    {
+     "part": "Hair",
+     "swatch": 42,
+     "hex": "#E0B83A"
     },
     {
      "part": "Skin",
@@ -8710,14 +8798,14 @@
      "hex": "#D9A98B"
     },
     {
-     "part": "Eyes and shoes",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
      "part": "Hem",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Shoes",
+     "swatch": 36,
+     "hex": "#4A3322"
     }
    ]
   },
@@ -8747,7 +8835,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Fur",
      "swatch": 80,
      "hex": "#A9784A"
     },
@@ -8784,14 +8872,9 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
-     "part": "Yellow block",
-     "swatch": 42,
-     "hex": "#E0B83A"
+     "part": "Round-mark block",
+     "swatch": 40,
+     "hex": "#2F5F8F"
     },
     {
      "part": "Top block",
@@ -8799,9 +8882,14 @@
      "hex": "#3F7D3A"
     },
     {
-     "part": "Blue block",
-     "swatch": 40,
-     "hex": "#2F5F8F"
+     "part": "Triangle block",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Star block",
+     "swatch": 13,
+     "hex": "#B8443B"
     },
     {
      "part": "Shapes",
@@ -8836,19 +8924,24 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Wheels and chassis",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Chassis",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
      "part": "Cab",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Tyres",
+     "swatch": 15,
+     "hex": "#2E2E32"
     },
     {
      "part": "Windows",
@@ -8883,27 +8976,27 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Copper",
+     "part": "Cork",
      "swatch": 70,
      "hex": "#B06A3B"
     },
     {
-     "part": "Notes",
+     "part": "Large notes",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Yellow notes",
+     "part": "Small notes",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Pink note",
+     "part": "Square note",
      "swatch": 66,
      "hex": "#D9A0A8"
     }
@@ -8934,12 +9027,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Pages",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Picture sky",
+     "part": "Picture",
      "swatch": 71,
      "hex": "#7FB3C8"
     },
@@ -8980,7 +9073,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Rays",
      "swatch": 42,
      "hex": "#E0B83A"
     },
@@ -9022,12 +9115,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Plaque",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Teddy",
+     "part": "Head",
      "swatch": 80,
      "hex": "#A9784A"
     },
@@ -9068,7 +9161,7 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -9119,7 +9212,7 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -9175,12 +9268,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Sky",
+     "part": "Sunset sky",
      "swatch": 16,
      "hex": "#EFB3AC"
     },
@@ -9220,7 +9313,7 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -9230,12 +9323,17 @@
      "hex": "#D9C9A8"
     },
     {
-     "part": "Coat and hair",
+     "part": "Coat",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Skin",
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Face",
      "swatch": 11,
      "hex": "#D9A98B"
     }
@@ -9270,12 +9368,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Backdrop and pearls",
+     "part": "Backdrop",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
@@ -9290,7 +9388,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Skin",
+     "part": "Face",
      "swatch": 11,
      "hex": "#D9A98B"
     }
@@ -9324,7 +9422,7 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Paper",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
@@ -9363,12 +9461,12 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Paper",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Grass and leaves",
+     "part": "Grass and tree",
      "swatch": 8,
      "hex": "#5E8C4A"
     },
@@ -9410,12 +9508,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Glass",
+     "part": "Mirror",
      "swatch": 41,
      "hex": "#9FC8D8"
     }
@@ -9447,7 +9545,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cuttings",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
@@ -9490,7 +9588,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Frame",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -9531,12 +9629,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Paper",
      "swatch": 77,
      "hex": "#F0EBDD"
     },
     {
-     "part": "Truck blue",
+     "part": "Night sky",
      "swatch": 40,
      "hex": "#2F5F8F"
     },

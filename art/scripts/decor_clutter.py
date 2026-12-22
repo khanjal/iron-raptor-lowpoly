@@ -11,13 +11,10 @@
   coat hooks     coats with collars and sleeves, a scarf and a hat on a rail
   doormat        a bordered coir mat with a zigzag
   extinguisher   a domed red bottle with a valve, lever, hose and label
-  first aid kit  a white case with a raised red cross, handle and catches
-  flashlight     a ribbed barrel with a flared head and a warm lens
+  flashlight     a ribbed barrel; reflector and warm bulb behind a clear lens
   ironing board  a pointed top on crossed legs
   laundry basket a slatted basket heaped with clothes, a sleeve hanging out
-  lunchbox       a tin with a domed lid, handle and catches
   mop bucket     a bucket with a wringer and a string mop standing in it
-  picnic basket  banded wicker with a high arched handle and a checked cloth
   thermos        a banded bottle with a cup cap and a side handle
   trash can      a ribbed tapered can with a domed lid and knob
   umbrella stand two furled umbrellas with hooked handles in a tube
@@ -62,11 +59,13 @@ def potted_plant():
     p = Prop("GD_PottedPlant_01")
     lathe(p, TERRACOTTA, [(0.0, 0.115), (0.215, 0.158), (0.215, 0.174), (0.262, 0.176)], n=10)
     lathe(p, "dirt", [(0.256, 0.150), (0.272, 0.120)], n=10)
+    for k in range(8):
+        _leaf(p, (0, 0, 0.265), 45 * k, 0.172, 0.150 + 0.050 * (k % 2), 0.078, LEAF if k % 2 else "pine")
     for k in range(7):
-        _leaf(p, (0, 0, 0.265), 51.4 * k, 0.170, 0.190 + 0.035 * (k % 2), 0.050)
-    for k in range(5):
-        _leaf(p, (0, 0, 0.268), 72 * k + 25, 0.100, 0.340 + 0.040 * (k % 2), 0.046, "plant_green" if k % 2 else GRASS)
-    _leaf(p, (0, 0, 0.270), 200, 0.030, 0.490, 0.036, GRASS)
+        _leaf(p, (0, 0, 0.268), 51.4 * k + 20, 0.128, 0.285 + 0.045 * (k % 2), 0.074, LEAF if k % 3 else GRASS)
+    for k in range(4):
+        _leaf(p, (0, 0, 0.270), 90 * k + 50, 0.072, 0.400 + 0.035 * (k % 2), 0.064, GRASS if k % 2 else LEAF)
+    _leaf(p, (0, 0, 0.270), 200, 0.030, 0.490, 0.050, GRASS)
     return p
 
 
@@ -120,7 +119,7 @@ def hanging_plant():
 def doll():
     p = Prop("GD_Doll_01")
     for s in (-1, 1):
-        blob(p, BLACK, (s * 0.024, -0.008, 0.014), (0.017, 0.027, 0.014), n=8, rings=1)
+        blob(p, "dark_brown", (s * 0.024, -0.008, 0.014), (0.017, 0.027, 0.014), n=8, rings=1)
         tube(p, SKIN, [(s * 0.022, 0, 0.018), (s * 0.022, 0, 0.085)], 0.012, n=6)
         tube(p, PINK, [(s * 0.028, 0, 0.175), (s * 0.052, 0, 0.158)], [0.020, 0.015], n=6)
         tube(p, SKIN, [(s * 0.050, 0, 0.160), (s * 0.074, -0.004, 0.112)], 0.010, n=6)
@@ -158,9 +157,9 @@ def _toy_block(p, colour, mark, centre, turn, shape):
 @piece("toys", "ToyBlocks")
 def toy_blocks():
     p = Prop("GD_ToyBlocks_01")
-    _toy_block(p, RED, YELLOW, (-0.066, 0.006, 0.030), 0, star(0, 0, 0.021, 0.009, 5, pi / 2))
+    _toy_block(p, RED, WHITE, (-0.066, 0.006, 0.030), 0, star(0, 0, 0.021, 0.009, 5, pi / 2))
     _toy_block(p, BLUE, WHITE, (0.000, -0.004, 0.030), 0, oval(0, 0, 0.018, 0.018, 8))
-    _toy_block(p, YELLOW, RED, (0.066, 0.008, 0.030), 0, [(-0.019, -0.015), (0.019, -0.015), (0.0, 0.020)])
+    _toy_block(p, YELLOW, WHITE, (0.066, 0.008, 0.030), 0, [(-0.019, -0.015), (0.019, -0.015), (0.0, 0.020)])
     _toy_block(p, GREEN, WHITE, (-0.030, 0.000, 0.090), 22, turned(0, 0, 0.028, 0.028))
     return p
 
@@ -283,20 +282,6 @@ def fire_extinguisher():
     return p
 
 
-@piece(CLUTTER, "FirstAidKit")
-def first_aid():
-    p = Prop("GD_FirstAidKit_01")
-    slab(p, WHITE, (0, -0.012), (0.260, 0.176), 0.024, -0.045, 0.045, 0.008)
-    slab(p, GREY, (0, -0.012), (0.264, 0.180), 0.026, -0.004, 0.004, 0.002, steps=2)
-    cross = [(-0.022, 0.050), (0.022, 0.050), (0.022, 0.022), (0.050, 0.022), (0.050, -0.022), (0.022, -0.022), (0.022, -0.050), (-0.022, -0.050),
-             (-0.022, -0.022), (-0.050, -0.022), (-0.050, 0.022), (-0.022, 0.022)]
-    prism(p, RED, [(x, z - 0.012) for x, z in cross], -0.051, -0.043)
-    tube(p, METAL, [(-0.046, 0, 0.070), (-0.038, 0, 0.098), (0.038, 0, 0.098), (0.046, 0, 0.070)], 0.010, n=6)
-    for x in (-0.085, 0.085):
-        p.box(GALV, (x, -0.047, 0.056), (0.026, 0.010, 0.034))
-    return p
-
-
 @piece(CLUTTER, "Flashlight")
 def flashlight():
     """Lying on the floor, the lens towards the front."""
@@ -310,9 +295,14 @@ def flashlight():
     for k in range(5):
         along(METAL, [(0.078 - 0.022 * k, 0.0235), (0.066 - 0.022 * k, 0.0235)])
     along(METAL, [(0.126, 0.024), (0.108, 0.024)])
-    along(METAL, [(-0.046, 0.022), (-0.070, 0.033), (-0.112, 0.033)])
-    along(GALV, [(-0.108, 0.0335), (-0.120, 0.0335)])
-    along("glow_amber", [(-0.118, 0.027), (-0.124, 0.024)])
+    def rings(colour, stations):
+        p.loft_rings(colour, [[Vector((r * cos(2 * pi * k / 12), y, axis + r * sin(2 * pi * k / 12))) for k in range(12)] for y, r in stations],
+                     cap=False)
+
+    rings(METAL, [(-0.046, 0.0208), (-0.070, 0.033), (-0.108, 0.033)])
+    rings(GALV, [(-0.108, 0.033), (-0.110, 0.035), (-0.122, 0.035), (-0.122, 0.029), (-0.100, 0.009), (-0.096, 0.0002)])
+    blob(p, "glow_amber", (0, -0.102, axis), (0.0065, 0.0065, 0.0065), n=6, rings=2)
+    p.poly("clear_glass", [(0.0292 * cos(2 * pi * k / 12), -0.1215, axis + 0.0292 * sin(2 * pi * k / 12)) for k in range(12)], facing=(0, -1, 0))
     p.box(RED, (0, -0.014, 0.055), (0.016, 0.028, 0.008))
     return p
 
@@ -353,19 +343,6 @@ def laundry_basket():
     return p
 
 
-@piece(CLUTTER, "Lunchbox")
-def lunchbox():
-    p = Prop("GD_Lunchbox_01")
-    slab(p, GALV, (0, 0.072), (0.250, 0.144), 0.018, -0.050, 0.050, 0.008, steps=1)
-    lid = [(-0.125, 0.140), (0.125, 0.140), (0.122, 0.168), (0.095, 0.198), (0.050, 0.212), (-0.050, 0.212), (-0.095, 0.198), (-0.122, 0.168)]
-    prism(p, RED, lid, -0.052, 0.052)
-    tube(p, METAL, [(-0.052, 0, 0.206), (-0.044, 0, 0.234), (0.044, 0, 0.234), (0.052, 0, 0.206)], 0.010, n=6)
-    for x in (-0.070, 0.070):
-        p.box(METAL, (x, -0.055, 0.142), (0.024, 0.010, 0.038))
-    prism(p, CREAM, turned(0, 0.066, 0.090, 0.050), -0.054, -0.047)
-    return p
-
-
 @piece(CLUTTER, "MopBucket")
 def mop_bucket():
     p = Prop("GD_MopBucket_01")
@@ -380,26 +357,6 @@ def mop_bucket():
         a = radians(40 * k)
         d = Vector((cos(a), sin(a), 0))
         tube(p, CREAM, [foot, Vector((-0.030, -0.010, 0.150)) + d * 0.065, Vector((-0.030, -0.010, 0.078)) + d * 0.095], 0.017, n=5)
-    return p
-
-
-@piece(CLUTTER, "PicnicBasket")
-def picnic_basket():
-    p = Prop("GD_PicnicBasket_01")
-
-    def ring(w, d, z):
-        return [Vector((x, y, z)) for x, y in rrect(0, 0, w, d, 0.060, 2)]
-
-    p.loft_rings(WOOD_LIGHT, [ring(0.420, 0.270, 0.0), ring(0.480, 0.320, 0.215)])
-    for z, w, d in ((0.045, 0.438, 0.284), (0.110, 0.456, 0.299), (0.175, 0.475, 0.314)):
-        p.loft_rings("straw", [ring(w, d, z - 0.014), ring(w + 0.004, d + 0.003, z + 0.014)])
-    for s in (-1, 1):
-        block(p, WOOD_DARK, (s * 0.124, 0), (0.236, 0.328), 0.040, 0.212, 0.244, 0.007, steps=1)
-    tube(p, WOOD_DARK, [(0, -0.150, 0.130), (0, -0.160, 0.270), (0, -0.080, 0.365), (0, 0.080, 0.365), (0, 0.160, 0.270), (0, 0.150, 0.130)], 0.015, n=6)
-    cloth = [(0.040, 0.228), (0.200, 0.228), (0.120, 0.090)]
-    prism(p, "fabric_red", cloth, -0.174, -0.160)
-    for k, (x, z) in enumerate(((0.080, 0.205), (0.130, 0.205), (0.105, 0.170), (0.155, 0.205), (0.120, 0.135))):
-        prism(p, WHITE, turned(x, z, 0.022, 0.022), -0.1765 - 0.0002 * k, -0.170)
     return p
 
 

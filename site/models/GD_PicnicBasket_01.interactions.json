@@ -1,0 +1,44 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GD_PicnicBasket_01",
+ "space": "blender",
+ "parts": {
+  "LidRight": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    0.02,
+    0.0,
+    0.215
+   ],
+   "limit": -65,
+   "rest": 0.0
+  },
+  "LidLeft": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -0.02,
+    0.0,
+    0.215
+   ],
+   "limit": 65,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Inside": {
+   "position": [
+    0.0,
+    0.0,
+    0.02
+   ],
+   "size": [
+    0.36,
+    0.22,
+    0.16
+   ],
+   "part": null
+  }
+ }
+}

@@ -24,11 +24,12 @@ import decor_electronics
 import decor_wall
 import decor_things
 import decor_clutter
+import decor_hinge
 for _m in (common, props_lib):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
-for _m in (decor_shapes, decor_lamps, decor_electronics, decor_wall, decor_things, decor_clutter):
+for _m in (decor_shapes, decor_lamps, decor_electronics, decor_wall, decor_things, decor_clutter, decor_hinge):
     importlib.reload(_m)                        # decor_shapes first: it empties the registry the others fill again
 PIECES, piece = decor_shapes.PIECES, decor_shapes.piece
 

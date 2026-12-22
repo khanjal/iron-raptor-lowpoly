@@ -107,11 +107,11 @@ def frame_landscape_03():
 def frame_portrait():
     p = Prop("GD_Frame_Portrait_01")
     _framed(p, 0.36, 0.50, WALLPAPER)
-    brown, skin = "fabric_brown", "skin"
+    brown, hair, skin = "fabric_brown", "dark_brown", "skin"
     _paint(p, brown, [(-0.125, -0.208), (0.125, -0.208), (0.105, -0.105), (0.040, -0.070), (-0.040, -0.070), (-0.105, -0.105)], 1)
     _paint(p, WHITE, [(-0.030, -0.071), (0.030, -0.071), (0.0, -0.140)], 2)
     _paint(p, skin, turned(0, -0.050, 0.044, 0.062), 3)
-    _paint(p, brown, oval(0, 0.052, 0.082, 0.098, 10), 4)
+    _paint(p, hair, oval(0, 0.052, 0.082, 0.098, 10), 4)
     _paint(p, skin, oval(0, 0.028, 0.060, 0.078, 10), 5)
     for x in (-0.023, 0.023):
         _paint(p, BLACK, turned(x, 0.038, 0.014, 0.012), 6)
@@ -134,7 +134,7 @@ def frame_portrait_02():
     _paint(p, RED, turned(0, -0.022, 0.030, 0.011), 6)
     for k in range(7):
         a = radians(215 + 18 * k)
-        _paint(p, PAPER, oval(0.050 * cos(a), -0.075 + 0.045 * sin(a), 0.008, 0.008, 6), 4)
+        _paint(p, WHITE, oval(0.050 * cos(a), -0.075 + 0.045 * sin(a), 0.008, 0.008, 6), 4)
     return p
 
 

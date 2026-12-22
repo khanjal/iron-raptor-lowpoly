@@ -141,7 +141,7 @@ def apply_paints(assets, paint_specs, entries, models=None):
 
 def apply_part_names(assets, entries=None):
     """Name the paintable parts after the area they colour where art/data/part_names.json says so: a part whose swatch has an entry for its model gets that name
-    (the first part, the model's main colour, stays "Main" unless the model has a single part and the entry a "$main" name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
+    (the first part, the model's main colour, takes the entry's "$main" name, and "$lead" names the swatch that is the main colour). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
     entries = entries or paints_tool.palette_entries()
     names = paints_tool.part_names()
     for a in assets:
@@ -152,13 +152,18 @@ def apply_part_names(assets, entries=None):
 
 
 def name_parts(a, mapping, entries):
-    """Rename one model's paintable parts after `mapping` (see apply_part_names); ValueError when two parts end up with the same name."""
-    for i, p in enumerate(a.get("paintable") or []):
+    """Rename one model's paintable parts after `mapping` (see apply_part_names), moving the swatch "$lead" names to the front (the main colour is the model's
+    most obvious part, which is not always its largest area); ValueError when two parts end up with the same name."""
+    parts = a.get("paintable") or []
+    for p in [x for x in parts if entries[x["swatch"]][0] == mapping.get("$lead")]:
+        parts.remove(p)
+        parts.insert(0, p)
+    for i, p in enumerate(parts):
         sw = entries[p["swatch"]][0]
-        if i == 0 and "$main" in mapping and len(a["paintable"]) == 1:      # only a lone colour: a model that gains parts later keeps "Main"
+        if i == 0 and "$main" in mapping:
             p["part"] = mapping["$main"]
-        elif i > 0 and sw in mapping:
-            p["part"] = mapping[sw]
+        elif i > 0:
+            p["part"] = mapping.get(sw, paints_tool.part_label(sw) if p["part"] == "Main" else p["part"])
     labels = [p["part"] for p in a.get("paintable") or []]
     if len(labels) != len(set(labels)):
         raise ValueError(f"{a['id']}: two parts called the same after part_names.json: {labels}")
