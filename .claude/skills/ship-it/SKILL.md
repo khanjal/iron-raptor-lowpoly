@@ -18,7 +18,7 @@ Match the surrounding style. Don't refactor unrelated code in passing. For a mod
 ## 3. Run the checks and report real results
 
 ```bash
-python -m unittest discover -s tests -t .     # unit tests
+python tools/run_tests.py                     # unit tests, several modules at a time
 python tools/check_site.py                    # manifest, GLBs, thumbnails, pivots, credit lines, page files
 ```
 
