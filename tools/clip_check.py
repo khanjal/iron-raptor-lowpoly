@@ -827,7 +827,8 @@ def main(argv):
     if np is None:
         ap.error("numpy is needed: run this with the Blender venv's python")
     try:
-        import bpy  # noqa: F401 (mathutils, for the depths, comes with it)
+        # mathutils, for the depths, comes with it
+        import bpy  # noqa: F401
     except ImportError:
         pass
     feet = {f: f.split("+") for f in args.feet.split(",")} if args.feet else None
