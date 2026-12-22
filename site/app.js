@@ -468,6 +468,10 @@ $('reset-view').addEventListener('click', () => state.viewer?.resetView());
 // Read the address again as a link is about to be used, however it was changed.
 for (const id of ['v-report', 'v-suggest', 'site-report']) for (const type of ['pointerdown', 'focus', 'click']) $(id).addEventListener(type, updateReportLinks);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.current) backOut(); });
+// On a wide window the list scrolls, not the page: with nothing focused, the scroll keys go to the list.
+document.addEventListener('keydown', (e) => {
+  if (e.target === document.body && ['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', ' '].includes(e.key)) document.querySelector('main').focus({ preventScroll: true });
+});
 
 try { state.max = localStorage.getItem('lowpoly-max') === '1'; } catch (e) { /* no storage: not maximised */ }
 try { await init(); } catch (e) { $('count').textContent = 'Could not start the browser: ' + e.message; console.error(e); }

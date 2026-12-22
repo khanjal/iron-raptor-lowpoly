@@ -81,9 +81,16 @@ class ModelInView(unittest.TestCase):
     def test_on_a_wide_window_the_page_never_scrolls(self):
         css = re.sub(r"/\*.*?\*/", "", (SITE / "style.css").read_text(encoding="utf-8"), flags=re.S)
         wide = re.search(r"@media \(min-width: 62\.01rem\) \{(.*?)\n\}", css, flags=re.S)[1]
-        self.assertRegex(wide, r"html, body \{[^}]*overflow:\s*hidden")
+        self.assertRegex(wide, r"html, body \{[^}]*height:\s*100dvh;\s*min-height:\s*0;\s*overflow:\s*hidden")
+        self.assertRegex(wide, r"\.layout, \.layout\.has-viewer \{[^}]*min-height:\s*0;[^}]*grid-template-rows:\s*minmax\(0, 1fr\)")
         self.assertRegex(wide, r"main \{[^}]*overflow:\s*auto")
         self.assertRegex(self.rule("#filters"), r"overscroll-behavior:\s*contain")
+
+    def test_the_list_takes_the_scroll_keys_and_goes_back_to_its_top(self):
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        self.assertIn('<main tabindex="-1">', (SITE / "index.html").read_text(encoding="utf-8"))
+        self.assertRegex(app, r"e\.target === document\.body && \[[^]]*'PageDown'[^]]*\]\.includes\(e\.key\)\) document\.querySelector\('main'\)\.focus")
+        self.assertIn("document.querySelector('main').scrollTo(0, 0);", app)
 
     def test_the_page_behind_a_drawer_or_a_model_stays_put(self):
         css = (SITE / "style.css").read_text(encoding="utf-8")

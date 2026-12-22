@@ -268,10 +268,11 @@ footer { padding: 1rem; color: var(--muted); font-size: .85rem; border-top: 1px 
 
 /* wide windows: the page itself never scrolls. The filters, the list of models and a model's settings are three columns, and each scrolls on its own. */
 @media (min-width: 62.01rem) {
-  html, body { height: 100vh; height: 100dvh; overflow: hidden; }
+  html, body { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }   /* min-height: body's own 100vh is taller than what a tablet shows */
   .layout, .layout.has-viewer { min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
   #filters, .viewer:not(.max) { position: static; max-height: none; }
   main { overflow: auto; overscroll-behavior: contain; }
+  main:focus { outline: none; }   /* it only takes the focus so that the keys scroll it */
   footer { padding: .4rem 1rem; }
 }
 
