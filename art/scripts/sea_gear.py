@@ -99,10 +99,10 @@ def cork_float(ident):
     sea = S.Sea(ident, .11)
     sea.centred = True
     profile = [(.012, -.050), (.034, -.050), (.045, -.028), (.048, 0.0), (.045, .028), (.034, .050), (.012, .050)]
-    solid(sea, S.BODY, turned(profile, 14, lambda k: CORK_DARK if k in (0, 2, 6) else CORK, "X", (0, 0, .048), loop=True))
+    solid(sea, S.BODY, turned(profile, 14, lambda k: CORK_DARK if k in (0, 5, 6) else CORK, "X", (0, 0, .048), loop=True))
     bar(sea, "rope", CORK_ROPE, .010, ROPE, 6)
     for name, x in (("knot_a", -.058), ("knot_b", .058)):
-        sea.add(F.ball(name, V((x, 0, .048)), .017, ROPE_DARK, S.BODY, 8))            # wider than the hole
+        sea.add(F.ball(name, V((x, 0, .048)), .017, ROPE, S.BODY, 8))            # wider than the hole
     return sea
 
 

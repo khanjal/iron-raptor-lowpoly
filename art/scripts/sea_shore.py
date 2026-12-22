@@ -20,7 +20,7 @@ def pearl(ident):
     sea = S.Sea(ident, .008)
     sea.centred = True
     profile = [(.004 * sin(pi * k / 8), -.004 * cos(pi * k / 8)) for k in range(9)]
-    G.solid(sea, S.BODY, G.turned(profile, 14, lambda k: "porcelain" if k < 5 else "egg_white", "Z", (0, 0, .004)))
+    G.solid(sea, S.BODY, G.turned(profile, 14, lambda k: "porcelain" if k < 4 else "egg_white", "Z", (0, 0, .004)))
     return sea
 
 
@@ -32,7 +32,7 @@ def message_bottle(ident):
              (.016, .137), (0, .137)]
     G.solid(sea, S.BODY, G.turned(glass, 16, lambda k: GLASS, "X", (0, 0, .037)))
     cork = [(0, .122), (.0105, .122), (.0118, .156), (0, .156)]
-    G.solid(sea, "cork", G.turned(cork, 10, lambda k: "tan", "X", (0, 0, .037)))
+    G.solid(sea, "cork", G.turned(cork, 10, lambda k: "wood_light", "X", (0, 0, .037)))
     roll = [(0, -.108), (.007, -.104), (.0145, -.105), (.0145, .022), (.007, .021), (0, .026)]
     G.solid(sea, "paper", G.turned(roll, 12, lambda k: "tan" if k in (0, 4) else PAPER, "X", (0, 0, .0165)))
     G.hoop(sea, "string", (-.040, 0, .0165), .0147, .0016, "fabric_red", "X")
@@ -82,7 +82,7 @@ def dried_seaweed(ident):
         for i in range(1, 8):
             bend = a + curl * .45 * sin(pi * i / 3.5)
             path.append(path[-1] + V((cos(bend), sin(bend), 0)) * (length / 7))
-        colour = (WEED_DARK, WEED, CASE_RIM)[k % 3]
+        colour = (WEED_DARK, WEED)[k % 2]            # not the holdfast's bark
         _ribbon(sea, f"frond{k}", path, (.006, .014, .019, .016, .022, .017, .013, .004), .0022, colour, S.BODY)
         fork = path[3] + (path[5] - path[3]).cross(S.Z) * .55 * (1 if k % 2 else -1)
         _ribbon(sea, f"fork{k}", [path[3], path[3].lerp(fork, .55), fork], (.010, .012, .003), .0017, colour, f"frond{k}")

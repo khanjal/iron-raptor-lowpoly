@@ -1333,7 +1333,7 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "Mottles",
+     "part": "Mottles and fringe edge",
      "swatch": 9,
      "hex": "#7A5C3E"
     },
@@ -1416,7 +1416,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Sides",
+     "part": "Sides and fins",
      "swatch": 100,
      "hex": "#E8922A"
     },
@@ -1431,7 +1431,7 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Fin tips",
+     "part": "Fin tips and eyes",
      "swatch": 108,
      "hex": "#F2EBDD"
     },
@@ -2144,7 +2144,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Back",
+     "part": "Back, sword and fins",
      "swatch": 84,
      "hex": "#3A3F4A"
     },
@@ -2386,7 +2386,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Back",
+     "part": "Back and fins",
      "swatch": 63,
      "hex": "#56708F"
     },
@@ -5193,7 +5193,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Back",
+     "part": "Back, flippers and flukes",
      "swatch": 63,
      "hex": "#56708F"
     },
@@ -6264,7 +6264,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Shell edge",
+     "part": "Shell and claw edges",
      "swatch": 47,
      "hex": "#6B3A28"
     },
@@ -6631,7 +6631,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Frills",
+     "part": "Frills and center",
      "swatch": 62,
      "hex": "#E6DFCF"
     },
@@ -6897,7 +6897,7 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "Joints",
+     "part": "Leg tips and joints",
      "swatch": 100,
      "hex": "#E8922A"
     },
@@ -6980,7 +6980,7 @@
      "hex": "#8A8A85"
     },
     {
-     "part": "Belly and muzzle",
+     "part": "Underside and muzzle",
      "swatch": 19,
      "hex": "#8C8C88"
     },
@@ -7465,7 +7465,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2304,
+   "triangles": 2688,
    "size": [
     0.096,
     0.018,
@@ -7789,7 +7789,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Base edge",
+     "part": "Base",
      "swatch": 33,
      "hex": "#E9DCC0"
     }
@@ -7891,7 +7891,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Base edge",
+     "part": "Base",
      "swatch": 33,
      "hex": "#E9DCC0"
     }
@@ -7945,7 +7945,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1212,
+   "triangles": 1532,
    "size": [
     0.6,
     0.409,
@@ -8269,13 +8269,13 @@
     },
     {
      "part": "Inside",
-     "swatch": 86,
-     "hex": "#8FAEC4"
-    },
-    {
-     "part": "Pearly edge",
      "swatch": 59,
      "hex": "#EDEDE8"
+    },
+    {
+     "part": "Inner rim",
+     "swatch": 86,
+     "hex": "#8FAEC4"
     }
    ],
    "paints": [
@@ -8321,7 +8321,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1800,
+   "triangles": 2132,
    "size": [
     0.164,
     0.144,
@@ -8453,7 +8453,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Edge",
+     "part": "Layers and edge",
      "swatch": 55,
      "hex": "#7A7064"
     },
@@ -8869,7 +8869,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2162,
+   "triangles": 2970,
    "size": [
     0.041,
     0.029,
@@ -9092,7 +9092,7 @@
      "hex": "#C58C65"
     },
     {
-     "part": "Fins",
+     "part": "Fins, eyes and tips",
      "swatch": 16,
      "hex": "#EFB3AC",
      "with": [
@@ -9604,9 +9604,9 @@
    "interactive": false,
    "triangles": 1072,
    "size": [
-    0.121,
-    0.074,
-    0.116
+    0.354,
+    0.218,
+    0.341
    ],
    "glb": "models/GN_SeaUrchin_01.glb",
    "thumb": "thumbs/GN_SeaUrchin_01.png",
@@ -31328,7 +31328,7 @@
      "hex": "#D9B957"
     },
     {
-     "part": "Knots",
+     "part": "Rings",
      "swatch": 35,
      "hex": "#C49A5E"
     }
@@ -31479,7 +31479,7 @@
      "hex": "#5FA5A0"
     },
     {
-     "part": "Inner folds",
+     "part": "Folds",
      "swatch": 91,
      "hex": "#3F5F46"
     },
@@ -63759,6 +63759,11 @@
      "part": "String",
      "swatch": 64,
      "hex": "#9A3A38"
+    },
+    {
+     "part": "Stopper",
+     "swatch": 0,
+     "hex": "#C9A06A"
     }
    ],
    "paints": [
@@ -63817,7 +63822,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Pouch",
+     "part": "Pouch and horns",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -63885,43 +63890,43 @@
    "paintable": [
     {
      "part": "Upper half",
-     "swatch": 59,
-     "hex": "#EDEDE8"
+     "swatch": 108,
+     "hex": "#F2EBDD"
     },
     {
      "part": "Lower half",
-     "swatch": 108,
-     "hex": "#F2EBDD"
+     "swatch": 59,
+     "hex": "#EDEDE8"
     }
    ],
    "paints": [
     {
      "name": "White",
-     "hex": "#EDEDE8",
+     "hex": "#F2EBDD",
      "swap": {}
     },
     {
      "name": "Pink",
      "hex": "#F2D4CE",
      "swap": {
-      "59": "#F2D4CE",
-      "108": "#E2B8B0"
+      "108": "#F2D4CE",
+      "59": "#E2B8B0"
      }
     },
     {
      "name": "Black",
      "hex": "#4A4A58",
      "swap": {
-      "59": "#4A4A58",
-      "108": "#2B2B36"
+      "108": "#4A4A58",
+      "59": "#2B2B36"
      }
     },
     {
      "name": "Golden",
      "hex": "#F0DCA0",
      "swap": {
-      "59": "#F0DCA0",
-      "108": "#D9C074"
+      "108": "#F0DCA0",
+      "59": "#D9C074"
      }
     }
    ]

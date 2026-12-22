@@ -30,16 +30,17 @@ def _on_skin(direction, wide, high, share):
 
 
 def urchin(ident):
-    """Long black needle spines all round, a fur of short ones between them."""
-    sea = S.Sea(ident, .12)
+    """Diadema: very long thin black needles all round, short violet spines between them."""
+    sea = S.Sea(ident, .36)
     sea.centred = True
-    wide, high = .022, .017
+    wide, high = .0375, .020
     _globe(sea, wide, high, "shadow")
-    for count, low, length, radius, colour in ((72, -.34, .040, .0013, "black"), (34, -.20, .013, .0012, "grape_purple")):
+    for count, low, length, radius, colour in ((72, -.34, .146, .0019, "black"), (34, -.19, .038, .0016, "grape_purple")):
         for i, d in _spread(count, low):
-            reach = length * (1.0 - .22 * ((i * 7) % 5) / 4)
+            reach = length * (1.0 - .24 * ((i * 7) % 5) / 4)
+            lean = d + V((sin(i * 2.3), sin(i * 3.7), sin(i * 5.1))) * .07
             base = _on_skin(d, wide, high, .86)
-            tip = _on_skin(d, wide, high, 1.0) + d * reach
+            tip = _on_skin(d, wide, high, 1.0) + lean.normalized() * reach
             F.pair(sea, F.spike(f"spine{count}_{i}", base, tip, radius, colour, S.BODY))
     return sea
 
@@ -81,7 +82,7 @@ TEST_BASE, TEST_BAND, TEST_LINE, TEST_BUMP = "fabric_pink", "terracotta", "horn_
 
 def _test_colour(band, j):
     if band < 2:
-        return TEST_LINE
+        return TEST_BASE                          # underneath
     step = min(j % 8, 7 - j % 8)
     if step == 0:
         return TEST_BAND

@@ -18,7 +18,7 @@ FINGER = ((0, 1.00, 1.0, 1.0), (.22, 1.22, .86, 1.45), (.38, 1.24, .72, .75), (.
 @dataclass
 class Claw:
     """One claw on the left side: the arm's joints, the palm's end, the length of the fingers, the palm's half width and half thickness, the fingers'
-    root half width, and the colours (top, sides, underside and joints, tips)."""
+    root half width, and the colours (top, sides, underside, tips, joints)."""
     shoulder: tuple
     elbow: tuple
     wrist: tuple
@@ -44,7 +44,7 @@ def _paint(top, side, under, j, n=8):
 
 def _finger(name, spec, root, ahead, inward, size, on):
     """A short curved finger from `root`, bowing away from the other and coming back to the tip; `inward` points to the gap."""
-    top, _side, under, tip = spec.colours
+    top, _side, under, tip, _joint = spec.colours
     half = spec.root * size
     rings = []
     for s, out, w, tooth in FINGER:
@@ -69,16 +69,16 @@ def claw(sea, tag, side, spec):
     across = S.Z.cross(ahead).normalized()
     inward = across if across.x * side < 0 else -across
     hinge = end + inward * (spec.wide * .45)
-    top, side_colour, under, _tip = spec.colours
+    top, side_colour, under, _tip, joint = spec.colours
     names = (f"Claw{tag}a", f"Claw{tag}h", f"Claw{tag}f")
     for name, head, parent in ((names[0], shoulder, sea_rig.BODY_BONE), (names[1], wrist, names[0]), (names[2], hinge, names[1])):
         sea.bones.append((name, head, parent))
     arm, hand, finger = (sea_rig.rigid(n) for n in names)
     key = f"claw{tag}"
     at_shoulder, at_elbow, at_wrist = spec.arm
-    upper = sea_crab.prism(f"{key}_arm", shoulder, elbow, at_shoulder, at_elbow, side_colour, S.BODY, sides=6, joint=under)
+    upper = sea_crab.prism(f"{key}_arm", shoulder, elbow, at_shoulder, at_elbow, side_colour, S.BODY, sides=6, joint=joint)
     sea.add(upper, arm)
-    sea.add(sea_crab.prism(f"{key}_fore", elbow, wrist, at_elbow, at_wrist, side_colour, upper.name, sides=6, joint=under), arm)
+    sea.add(sea_crab.prism(f"{key}_fore", elbow, wrist, at_elbow, at_wrist, side_colour, upper.name, sides=6, joint=joint), arm)
     rings = [_ring(wrist.lerp(end, s), across, spec.wide * w, spec.thick * t) for s, w, t in PALM]
     palm = S.loft(f"{key}_hand", rings, lambda i, j: _paint(top, side_colour, under, j), on=f"{key}_fore")
     sea.add(palm, hand)

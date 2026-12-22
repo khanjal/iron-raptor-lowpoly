@@ -63,18 +63,27 @@ def moon_snail(ident):
 
 TOP_SIZE = .034
 PEARL = "egg_blue"
+# a flame's middle (sections on from its start) and width at each point of the curve, from where it starts to where it ends
+TOP_FLAME = {1: (-.8, 0), 2: (-.2, .8), 3: (.6, 1.15), 4: (1.7, 1.25), 5: (2.8, 1.0), 6: (3.3, .7), 7: (3.5, 0)}
+AUGER_FLAME = {2: (0, 0), 3: (.3, .65), 4: (.95, .8), 5: (1.5, .6), 6: (1.8, 0)}
+
+
+def _flames(shape, starts):
+    """Bands for sea_whorl: one flame of `shape` from each start."""
+    return [{v: (u + middle - wide / 2, u + middle + wide / 2) for v, (middle, wide) in shape.items()} for u in starts]
 
 
 def top_shell(ident):
-    """Stands on its flat base: its whorls line up to a point, a low opening at the rim."""
-    def paint(i, k):
-        return "fabric_red" if k in (3, 4) and (i + 2 * k) % 7 < 3 else HORN
+    """Stands on its flat base: its whorls line up to a point, a low opening at the rim. Slanting flames, five to a turn, run on as wavy streaks."""
+    def paint(_i, _k):
+        return HORN
 
     def lip(k):
         return PORCELAIN if 1 <= k <= 6 else HORN
 
     lie = _turned((-25, "Z"))
-    sea = sea_whorl.shell(ident, .046, TOP, TOP_SIZE, lie, (paint, lip, PEARL))
+    flames = ("fabric_red", HORN, _flames(TOP_FLAME, [1.6 + TOP.steps / 5 * n for n in range(27)]))
+    sea = sea_whorl.shell(ident, .046, TOP, TOP_SIZE, lie, (paint, lip, PEARL, flames))
     sea.add(_tip(lie))
     return sea
 
@@ -87,30 +96,42 @@ def _tip(lie):
 
 
 def auger(ident):
-    def paint(i, k):
-        return BROWN if k in (3, 4) and (i + k) % 5 < 2 else HORN
+    """A row of slanting, slightly wavy flames on each whorl, between the sutures."""
+    def paint(_i, _k):
+        return HORN
 
     lie = _turned((6, "Y")) @ _axis_sideways(30)
-    return sea_whorl.shell(ident, .11, AUGER, .105, lie, (paint, lambda k: CREAM, DARK))
+    flames = (BROWN, HORN, _flames(AUGER_FLAME, [1.1 + AUGER.steps / 5 * n for n in range(32)]))
+    return sea_whorl.shell(ident, .11, AUGER, .105, lie, (paint, lambda k: CREAM, DARK, flames))
+
+
+NAUTILUS_RIM = 7                                    # the curve's point on the rim of the disc
+
+
+def _nautilus_flame(start, reach):
+    """A flame from the rim, where it is widest, towards the coil on both sides, tapering to a point and bending back as it goes."""
+    band = {}
+    for m in range(reach + 1):
+        middle, wide = start + .1 * m * m, 1.35 * (1 - (m / reach) ** 1.4)
+        band[NAUTILUS_RIM - m] = band[NAUTILUS_RIM + m] = (middle - wide / 2, middle + wide / 2)
+    return band
 
 
 def nautilus(ident):
-    """Flame stripes radiate over the back of the last whorl; the earlier coil shows dark where the hood lay, just inside the opening."""
+    """Flames radiate from the coil over the back of the last whorl; the earlier coil shows dark where the hood lay, just inside the opening."""
     steps = NAUTILUS.steps
 
     def paint(i, k):
-        from_rim = abs(k - 6.5)                         # corners from the middle of the disc's rim
-        if steps - 3 <= i <= steps and from_rim < 2:
-            return "shadow"
-        stripe = steps // 3 < i and (i + int(from_rim) // 2) % 4 < 2 and from_rim < 6
-        return BROWN if stripe else HORN
+        hood = steps - 3 <= i <= steps and abs(k - 6.5) < 2
+        return "shadow" if hood else HORN
 
     lie = _turned((-50, "X"), (25, "Y"), (-62, "Z")) @ Matrix(((0, 0, 1), (0, 1, 0), (-1, 0, 0)))
 
     def lip(k):
         return "rust" if 3 <= k <= 10 else HORN
 
-    return sea_whorl.shell(ident, .18, NAUTILUS, .115, lie, (paint, lip, PORCELAIN))
+    flames = (BROWN, HORN, [_nautilus_flame(6.6 + 2.1 * n, 4 + (n + 1) % 2) for n in range(10)])
+    return sea_whorl.shell(ident, .18, NAUTILUS, .115, lie, (paint, lip, PORCELAIN, flames))
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -239,10 +260,9 @@ def limpet(ident):
             return HORN
         if band == 3:
             return "dead_wood"
-        ridge = ((j + 1) // 2) % 2
         if band == 5:
-            return "wood_grey" if ridge else "dead_wood"
-        return "concrete" if ridge else "fur_grey"
+            return "wood_grey"
+        return "concrete" if ((j + 1) // 2) % 2 else "fur_grey"
 
     sea.add(F.closed(S.BODY, V((0, .004, .013)), hollow + rows, LIMPET_APEX, colour))
     return sea

@@ -128,7 +128,9 @@ BEAD, BEAD_LIGHT, BEAD_FOOT, BEAD_NECK = "cloth_red", "fabric_red", "tile_blue",
 
 
 def _bead_colour(band, j):
-    if band <= 1:
+    if band == 0:
+        return BEAD                               # underneath
+    if band == 1:
         return BEAD_FOOT
     if band >= 8:
         return PIT

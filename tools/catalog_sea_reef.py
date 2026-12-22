@@ -67,7 +67,7 @@ def _reef(name, tags):
 
 
 _COWRIE = _paint(
-        "Tiger", {_BACK: "golden", "Sides": _TAN_SWATCH, _SPOTS: _BROWN_COAT, "Teeth": _PORCELAIN, "Base edge": _CREAM},
+        "Tiger", {_BACK: "golden", "Sides": _TAN_SWATCH, _SPOTS: _BROWN_COAT, "Teeth": _PORCELAIN, _BASE: _CREAM},
         {"Pale": {_BACK: "#E8DDBE", "Sides": "#EBDDB5", _SPOTS: "#C49A5E"}, "Dark": {_BACK: "#7A4A2E", _SPOTS: "#2B2626"}})
 
 KINDS = {
@@ -107,11 +107,11 @@ KINDS = {
         _BROWN, {_SHELL: _BROWN_COAT, _BANDS: _TAN_SWATCH, "Center band": _HORN, _INSIDE: _PORCELAIN, "Inner rim": _CREAM},
         {"Olive": {_SHELL: "#6F7F4A", _BANDS: "#A3B24A"}})),
     "mussel": ("GN_Shell_Mussel_01", _shell("Blue mussel shell", "mussel pair blue black"), _paint(
-        "Blue-black", {_SHELL: "navy", _BANDS: "shadow", _INSIDE: "siding_blue", "Pearly edge": _PORCELAIN},
+        "Blue-black", {_SHELL: "navy", _BANDS: "shadow", _INSIDE: _PORCELAIN, "Inner rim": "siding_blue"},
         {_BROWN: {_SHELL: "#6B4A2E", _BANDS: "#4A3322"}, "Green-lipped": {_SHELL: "#3F7D3A", _BANDS: "#2F5A3A"}})),
     "oyster": ("GN_Shell_Oyster_01", _shell("Oyster with a pearl", "oyster pearl pair grey rough"), _paint(
-        _GREY, {_SHELL: _CONCRETE, "Patches": "fur_grey", "Ridges": "wood_grey", "Edge": "dead_wood", _INSIDE: _PORCELAIN},
-        {_BROWN: {_SHELL: "#9A8466", "Patches": "#7A6048", "Ridges": "#8A7460", "Edge": "#5E4A38"}})),
+        _GREY, {_SHELL: _CONCRETE, "Patches": "fur_grey", "Ridges": "wood_grey", "Layers and edge": "dead_wood", _INSIDE: _PORCELAIN},
+        {_BROWN: {_SHELL: "#9A8466", "Patches": "#7A6048", "Ridges": "#8A7460", "Layers and edge": "#5E4A38"}})),
     "giant_clam": ("GN_Shell_GiantClam_01", _shell("Giant clam", "clam giant reef animal mantle blue"), _paint(
         _GREY, {_SHELL: _CONCRETE, "Folds": "linen", "Lip and inside": (_HORN, _PORCELAIN), _MANTLE: "trailer_teal", _MANTLE_SPOTS: "tile_blue"},
         {_PURPLE: {_MANTLE: _PLUM, _MANTLE_SPOTS: "#A88AC0"}, _BROWN: {_MANTLE: "#8A6A3A", _MANTLE_SPOTS: "#C9A86A"}})),

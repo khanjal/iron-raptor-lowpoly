@@ -15,6 +15,7 @@ NET_TRIANGLES = 2400
 LONGEST = {"GN_Pearl_01": .008, "GN_Float_Glass_01": .26, "GN_Float_Cork_01": .31, "GN_Float_Plastic_01": .35, "GN_NetHeap_01": .93,
            "GN_LobsterPot_01": .79, "GN_CrabTrap_01": .62, "GN_MessageBottle_01": .30, "GN_EggCase_01": .185, "GN_Seaweed_Dried_01": .49,
            "GN_Kelp_01": 1.49}
+URCHIN, URCHIN_ACROSS = "GN_SeaUrchin_01", .36       # metres across the long spines of a Diadema
 RIGGED = "GN_Kelp_01"
 GLASS = {"GN_Float_Glass_01": "clear_green", "GN_MessageBottle_01": "clear_glass"}
 ROOT = .10                  # metres: below the first bone's top the kelp is holdfast and must not move
@@ -53,6 +54,11 @@ class Shore(unittest.TestCase):
             with self.subTest(a["id"]):
                 self.assertAlmostEqual(max(sides(self.models[a["id"]])), LONGEST[a["id"]], delta=.05 * LONGEST[a["id"]])
                 self.assertLessEqual(a["triangles"], NET_TRIANGLES if a["id"] == "GN_NetHeap_01" else TRIANGLES)
+
+    def test_the_long_spined_urchin_is_its_real_size(self):
+        urchin = glbskin.Static(SITE / rows_of([URCHIN])[0]["glb"])
+        self.assertAlmostEqual(max(sides(urchin)), URCHIN_ACROSS, delta=.05 * URCHIN_ACROSS)
+        self.assertGreaterEqual(min(p[1] for p in points_of(urchin)), -1e-4)
 
     def test_rests_on_the_floor_under_its_middle(self):
         for name, model in self.models.items():

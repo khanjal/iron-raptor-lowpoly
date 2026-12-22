@@ -6,7 +6,7 @@ from catalog_sea_paint import paint as _paint
 
 FLOAT_GROUP, WEED_GROUP, TRAP_GROUP = "gn-float", "gn-seaweed", "gn-trap"
 _FLOAT, _NET, _TRAP = "equipment/fishing/float", "equipment/fishing/net", "equipment/fishing/trap"
-_ROPE, _ROPE_DARK, _PAPER, _FLOATS, _BAIT = "Rope", "Knots", "Paper", "Floats", "Bait"
+_ROPE, _ROPE_DARK, _PAPER, _FLOATS, _BAIT = "Rope", "Rings", "Paper", "Floats", "Bait"
 _BALL, _BOTTLE, _SLATS = "Ball", "Bottle", "Slats"
 _WEED, _BLADDERS, _STALK = "Fronds", "Bladders", "Stalk"
 _TAN, _BROWN, _STRAW, _ORANGE = "tan", "fabric_brown", "straw", "food_orange"
@@ -16,9 +16,9 @@ _UNDER = "Lower half"
 _ENDS = "Ends"
 _BODY = "Body"
 _NETTING = "Net"
-_UNDER_NET = "Inner folds"
+_UNDER_NET = "Folds"
 _WIRE = "Cage"
-_POUCH = "Pouch"
+_POUCH = "Pouch and horns"
 _EDGES = "Edges"
 _BARK = "bark"
 _DARK_FRONDS = "Old fronds"
@@ -33,7 +33,7 @@ def _row(name, kind, tags, group=None):
 
 KINDS = {
     "pearl": ("GN_Pearl_01", _row("Pearl", "nature/shore/pearl", "oyster gem jewel new"), _paint(
-        "White", {_TOP: "porcelain", _UNDER: "egg_white"},
+        "White", {_TOP: "egg_white", _UNDER: "porcelain"},
         {"Pink": {_TOP: "#F2D4CE", _UNDER: "#E2B8B0"}, "Black": {_TOP: "#4A4A58", _UNDER: "#2B2B36"}, "Golden": {_TOP: "#F0DCA0", _UNDER: "#D9C074"}})),
     "glass_float": ("GN_Float_Glass_01", _row("Glass net float", _FLOAT, "float buoy glass net rope green weathered", FLOAT_GROUP), _paint(
         _GREEN, {_BALL: "clear_green", _ROPE: _STRAW, _ROPE_DARK: _TAN},
@@ -54,7 +54,7 @@ KINDS = {
         "Galvanised", {_WIRE: "metal_galv", _BAIT: _ORANGE},
         {"Rusty": {_WIRE: "#8A5A3A"}, _GREEN: {_WIRE: "#4F6A32"}})),
     "message_bottle": ("GN_MessageBottle_01", _row("Message in a bottle", "nature/shore/bottle", "bottle glass message letter paper weathered"), _paint(
-        "Clear", {_BOTTLE: "clear_glass", _PAPER: "paper", "Paper ends": _TAN, "String": "fabric_red"},
+        "Clear", {_BOTTLE: "clear_glass", _PAPER: "paper", "Paper ends": _TAN, "String": "fabric_red", "Stopper": "wood_light"},
         {_GREEN: {_BOTTLE: "#3E8F55"}, "Brown": {_BOTTLE: "#7A4F2A"}})),
     "egg_case": ("GN_EggCase_01", _row("Mermaid's purse", "nature/shore/egg-case", "egg case skate ray purse weathered"), _paint(
         "Black-brown", {_POUCH: "dark_brown", _EDGES: _BARK},

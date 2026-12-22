@@ -59,6 +59,7 @@ ONE_SIDED = {OCTOPUS,                    # the funnel is on one side, as in life
              "GN_Coral_Fan_02"}
 TRIANGLES = 2700
 MORE_TRIANGLES = {OCTOPUS: 3000, "GN_Coral_Brain_01": 3000}     # eight separate arms, their web and suckers on the curled tips
+MORE_TRIANGLES["GN_Shell_Top_01"] = 3000                        # its flames are cut into the faces, whorl after whorl
 # (the brain coral's narrow winding grooves need a fine grid)
 FLOOR = 0.0005               # of the length, how far below y = 0 a key may dip
 NEAR = 0.004                 # of the length, how close a mirrored face must be to one of its colour
@@ -89,8 +90,10 @@ STEP_SPAN = (0.15, 0.85)     # of the body; the two ends round off quickly
 BALL_FISH = "GN_Pufferfish_Puffed_01"
 NOT_LOFTED = {ANEMONE, "animals/fish/manta", SEAHORSE, "animals/sea/sea-lion", CRAB_TYPE, STARFISH, OCTOPUS_TYPE,
               JELLY_TYPE}
-# bodies in several pieces, one ending against the next (a shell on its tail, a mantle round a head), with round hands, eyes and arm tips
-JOINTED = {"animals/sea/squid", "animals/sea/lobster", "animals/sea/prawn", CRAB_TYPE, JELLY_TYPE}
+# bodies in several pieces, one ending against the next (a shell on its tail, a mantle round a head): these two show the joint as a flat disc
+DISC_JOINTED = {"GN_Squid_01", "GN_Lobster_01"}
+# these have round hands, eyes, knobs or arm tips that stand out of the body as they do in life
+BALL_JOINTED = {"GN_Squid_01", "GN_Prawn_01", "GN_EdibleCrab_01", "GN_FiddlerCrab_01", "GN_BarrelJellyfish_01"}
 
 
 def rows(rigged=True):
@@ -535,13 +538,13 @@ class Group(unittest.TestCase):
 
     def test_no_body_ends_in_a_flat_disc(self):
         for a in self.rows:
-            if a[K_TYPE] not in JOINTED:
+            if a["id"] not in DISC_JOINTED:
                 with self.subTest(a["id"]):
                     self.assertEqual(end_discs(self.models[a["id"]]), [])
 
     def test_no_ball_stands_proud_of_a_body(self):
         for a in self.rows:
-            if a[K_TYPE] not in JOINTED:
+            if a["id"] not in BALL_JOINTED:
                 with self.subTest(a["id"]):
                     self.assertEqual(proud_balls(a["id"], self.models[a["id"]]), [])
 

@@ -101,7 +101,7 @@ All still models except the anemones, which only have Idle: they are fixed to th
 
 | Id | Real animal and size used* | Recognised by (kept) | Clips |
 |---|---|---|---|
-| GN_SeaUrchin_01 | long-spined sea urchin (Diadema), 0.12 m across the spines | black body, very long thin spines spread evenly (sunflower spacing), short violet spines between | none |
+| GN_SeaUrchin_01 | long-spined sea urchin (Diadema), 0.36 m across the spines (test about 0.075 m wide and 0.04 m high, long spines about 0.14 m) | black body, very long thin spines spread evenly (sunflower spacing), a little uneven in length and lean, short violet spines between | none |
 | GN_SeaUrchin_Pencil_01 | slate pencil urchin, 0.13 m across | short thick blunt rust spines with pale collars on a brown body | none |
 | GN_SeaUrchin_Test_01 | a cleaned urchin shell, 0.09 m across | flattened ball, ten bands (five double), rows of bumps, open top | none |
 | GN_Anemone_01 | a large anemone, 0.18 m across | ridged column on a wide foot, flat disc with a mouth, two rings of about 40 tapered tentacles with swollen tips | Idle |
@@ -119,9 +119,9 @@ All still models except the anemones, which only have Idle: they are fixed to th
 | GN_Shell_GiantClam_01 | giant clam, 0.6 m | two deep folded valves with wavy lips and a blue-green mantle between | none |
 | GN_Shell_ScallopPair_01 | scallop, both valves shut, 0.09 m | ribbed fan with its own thin ears, one skin with the fan all along the shoulder, and a straight hinge line, red-brown lid over a pale cup | none |
 | GN_Shell_Moon_01 | moon snail, 0.065 m | glossy globe, small low spire, smooth D-shaped opening with a thin rounded white edge, broader on the inner side, lying on the opening's edge | none |
-| GN_Shell_Top_01 | top shell, 0.043 m | a straight-sided cone to a clean point on one level flat base, slanting red flames, a low opening at the rim, pearly inside | none |
-| GN_Shell_Auger_01 | auger shell, 0.10 m | slim cone five times as long as wide, twelve flat-sided whorls, small narrow teardrop opening flush with the whorl, lying on its side | none |
-| GN_Shell_Nautilus_01 | chambered nautilus, 0.16 m | a coil whose last whorl covers the rest (one disc with a closed centre, width about half the diameter), a low dark hump of the earlier coil in the opening, brown flame stripes over the back, dark patch in a wide opening, leaning on coil and lip | none |
+| GN_Shell_Top_01 | top shell, 0.043 m | a straight-sided cone to a clean point on one level flat base, slanting red flames that run on from whorl to whorl as wavy streaks, a low opening at the rim, pearly inside | none |
+| GN_Shell_Auger_01 | auger shell, 0.10 m | slim cone five times as long as wide, twelve flat-sided whorls, a row of slanting brown flames on each between the sutures, small narrow teardrop opening flush with the whorl, lying on its side | none |
+| GN_Shell_Nautilus_01 | chambered nautilus, 0.16 m | a coil whose last whorl covers the rest (one disc with a closed centre, width about half the diameter), a low dark hump of the earlier coil in the opening, ten tapering brown flames radiating from the coil over the back, mirrored, dark patch in a wide opening, leaning on coil and lip | none |
 | GN_Shell_Cowrie_01, _02 | tiger cowrie, 0.09 m | glossy egg highest behind the middle, round spots denser at the edge, pale margin; flat underside with a narrow toothed slit (_01 rests on it, _02 lies on its back) | none |
 | GN_Shell_Limpet_01 | limpet, 0.055 m | low ribbed cone with a gently wavy rim | none |
 | GN_Shell_SandDollar_01 | sand dollar, 0.084 m | flat disc with a five-petal flower as colour | none |
@@ -151,7 +151,7 @@ Fishing gear and things washed up. Sizes are general knowledge*, as above. Drift
 | GN_NetHeap_01 | a heap of net, 0.9 x 0.65 m, 0.17 m high | four slumped rounded folds of diamond mesh, the head rope with cork floats wandering over and round them | none |
 | GN_LobsterPot_01 | lath lobster pot, 0.8 x 0.55 x 0.42 m | three hoops with laths over a slatted floor, netted end, a funnel of cords in, bait hung inside, hollow | none |
 | GN_CrabTrap_01 | wire crab trap, 0.6 x 0.6 x 0.29 m | thin wire grid, a narrowing way in at two sides, bait box in a little cage | none |
-| GN_MessageBottle_01 | wine-type bottle, 0.29 m | clear glass on its side, cork, a rolled paper tied with string inside | none |
+| GN_MessageBottle_01 | wine-type bottle, 0.29 m | clear glass on its side, a light brown cork, a rolled paper tied with string inside | none |
 | GN_EggCase_01 | skate egg case (mermaid's purse), 0.18 m with horns | flat dark pouch with a curled horn at each corner | none |
 | GN_Seaweed_Dried_01 | dried wrack, 0.5 m across | flat forked fronds with bladders from one holdfast | none |
 | GN_Kelp_01 | young giant kelp, 1.5 m | holdfast roots, a stalk, long crimped blades each on a gas float | Idle (sways) |

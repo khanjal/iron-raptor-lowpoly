@@ -149,7 +149,7 @@ def _lobster_fan(sea, on, bone):
 
 
 def _lobster_claws(sea):
-    colours = (L_SHELL, L_SIDE, L_JOINT, L_TIP)
+    colours = (L_SHELL, L_SIDE, L_UNDER, L_TIP, L_JOINT)
     crusher = sea_claws.Claw(shoulder=(.030, -.122, .052), elbow=(.066, -.136, .052), wrist=(.072, -.168, .052), end=(.066, -.268, .052),
                              fingers=.052, wide=.0262, thick=.0195, root=.0130, arm=(.0125, .0165, .0150), colours=colours)
     sea_claws.claw(sea, "L", 1, crusher)

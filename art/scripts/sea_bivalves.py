@@ -234,7 +234,7 @@ def scallop_pair(ident):
         return CREAM
 
     levels = (.25, .48, .68, .86, 1.0)
-    low = _lying(_valve(outline, boss, .019, .0022, _ribbed(HORN, CREAM), within, lambda i: -_rib(i), levels))
+    low = _lying(_valve(outline, boss, .019, .0022, _ribbed(CREAM, HORN), within, lambda i: -_rib(i), levels))
     _shell(sea, S.BODY, low)
     lid = _valve(outline, boss, .009, .0022, _ribbed("terracotta", HORN), within, _rib, levels)
     _shell(sea, LID, F.placed(lid, Matrix.Translation(V((0, 0, -.0003)))))
@@ -298,14 +298,13 @@ def _mantle(sea):
                    (0, -.075))
         rings.append([V((x, y, z + h)) for y, h in section])
 
-    def colour(i, j):
-        if j in (2, 3):
-            return NAVY
-        if j >= 6:
-            return "trailer_teal"
-        return "tile_blue" if (min(i, ALONG - 1 - i) + j) % 3 == 0 else "trailer_teal"
-
-    sea.add(S.loft("mantle", rings, colour, on=S.BODY))
+    mantle = S.loft("mantle", rings, lambda _i, j: NAVY if j in (2, 3) else "trailer_teal", on=S.BODY)
+    n = len(rings[0])
+    for i in range(ALONG):
+        for j in (0, 1, 4, 5):
+            if (min(i, ALONG - 1 - i) + j) % 3 == 0:                # round spots, cut into the faces (the caps are the first two)
+                S.spot(mantle, 2 + i * n + j, "tile_blue", (.36, .36), (S.X, S.Y))
+    sea.add(mantle)
 
 
 def giant_clam(ident):

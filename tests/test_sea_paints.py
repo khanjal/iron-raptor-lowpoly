@@ -20,11 +20,19 @@ BRITISH = {"centre", "centred", "grey", "colour", "coloured", "mould", "moult", 
 # fin edges" is too long
 FIRST_GROUP_NAMES = {"GN_Clownfish_01", "GN_Trout_01", "GN_Orca_01", "GN_BlueTang_01"}
 THINGS = {"skin"}       # palette names that are also the thing itself
+# a part's first word says where it is
+UPPER, LOWER = {"upper", "back", "crown", "top"}, {"lower", "belly", "underside", "base"}
+UPSIDE_DOWN = {"GN_Shell_Cowrie_02"}       # washed up on its back: its parts keep the names they have alive
+HOLLOW = .5             # of an "Inside", how much looks into the model, or its mean upward or downward lean in an open shell
+
+
+def normal(tri):
+    a, b, c = tri
+    return glbrig.cross(glbrig.sub(b, a), glbrig.sub(c, a))
 
 
 def area(tri):
-    a, b, c = tri
-    n = glbrig.cross(glbrig.sub(b, a), glbrig.sub(c, a))
+    n = normal(tri)
     return glbrig.dot(n, n) ** .5 / 2
 
 
@@ -43,6 +51,64 @@ def unchanged(row, palette):
     return [(paint["name"], part["part"]) for paint in row.get("paints", ())[1:] for part in row["paintable"]
             if (given := [(s, paint["swap"][str(s)]) for s in swatches_of(part) if str(s) in paint["swap"]])
             and all(colour.upper() == palette[s] for s, colour in given)]
+
+
+def of_part(found, part):
+    return [tri for swatch, tri in found if swatch in swatches_of(part) and area(tri) > 0]
+
+
+def height(tris):
+    """The area-weighted height of these triangles' middles (glTF's up is Y)."""
+    return sum(area(t) * sum(p[1] for p in t) / 3 for t in tris) / sum(map(area, tris))
+
+
+def lean(tris):
+    """The mean upward part of the normals, from -1 (all facing down) to 1."""
+    return sum(normal(t)[1] / 2 for t in tris) / sum(map(area, tris))
+
+
+def hits(start, way, tri):
+    """Whether the ray from `start` along `way` passes through the triangle."""
+    e1, e2 = glbrig.sub(tri[1], tri[0]), glbrig.sub(tri[2], tri[0])
+    h = glbrig.cross(way, e2)
+    det = glbrig.dot(e1, h)
+    if abs(det) < 1e-14:
+        return False
+    s = glbrig.sub(start, tri[0])
+    u = glbrig.dot(s, h) / det
+    q = glbrig.cross(s, e1)
+    v = glbrig.dot(way, q) / det
+    return u >= 0 and v >= 0 and u + v <= 1 and glbrig.dot(e2, q) / det > 1e-6
+
+
+def looking_in(tris, every):
+    """The share of the triangles' area that sees another face of the model straight ahead."""
+    seen = 0.0
+    for t in tris:
+        n = normal(t)
+        way = tuple(c / (2 * area(t)) for c in n)
+        start = tuple(sum(p[k] for p in t) / 3 for k in range(3))
+        seen += area(t) * any(hits(start, way, other) for other in every if other is not t)
+    return seen / sum(map(area, tris))
+
+
+def upside_down(placed, first):
+    """[fault] each upper part that does not lie above each lower one."""
+    return [f"{high} below {low}" for high in placed if first[high] in UPPER for low in placed
+            if first[low] in LOWER and height(placed[high]) <= height(placed[low])]
+
+
+def misplaced(ident, found, paintable):
+    """[part] whose name says a place its faces are not in."""
+    placed = {p["part"]: of_part(found, p) for p in paintable}
+    first = {name: name.split()[0].strip(",").lower() for name in placed}
+    out = [] if ident in UPSIDE_DOWN else upside_down(placed, first)
+    for name, tris in placed.items():
+        if first[name] == "underside" and lean(tris) >= 0:
+            out.append(f"{name} faces up")
+        if first[name] == "inside" and abs(lean(tris)) < HOLLOW and looking_in(tris, [t for _, t in found]) < HOLLOW:
+            out.append(f"{name} does not face the hollow")
+    return out
 
 
 def wrong_name(name, palette_labels):
@@ -94,6 +160,18 @@ class SeaPaints(unittest.TestCase):
             used = {swatch for swatch, tri in triangles(SITE / a[K_GLB]) if area(tri) > 0}
             with self.subTest(a["id"]):
                 self.assertEqual([p["part"] for p in a["paintable"] if not used & set(swatches_of(p))], [])
+
+    def test_parts_are_where_their_names_say(self):
+        for a in self.rows:
+            with self.subTest(a["id"]):
+                self.assertEqual(misplaced(a["id"], triangles(SITE / a[K_GLB]), a["paintable"]), [])
+
+    def test_a_part_in_the_wrong_place_is_seen(self):
+        up, down = ((0, 1, 0), (0, 1, 1), (1, 1, 0)), ((0, 0, 0), (1, 0, 0), (0, 0, 1))
+        parts = [{"part": "Upper half", "swatch": 1}, {"part": "Lower half", "swatch": 2}]
+        self.assertEqual(misplaced("x", [(1, up), (2, down)], parts), [])
+        self.assertEqual(len(misplaced("x", [(2, up), (1, down)], parts)), 1)
+        self.assertEqual(len(misplaced("x", [(1, up)], [{"part": "Underside", "swatch": 1}])), 1)
 
     def test_a_bad_name_is_seen(self):
         for name in ("Main", "Dark fins", "Two  Words Too Many Here", "Glass", "Centre"):

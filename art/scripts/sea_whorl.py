@@ -93,9 +93,124 @@ def _signed_volume(faces):
     return total
 
 
-def coil(spec, paint, lip, inside):
+def _split(poly, side):
+    """A convex polygon of (u, v) cut where side() changes sign, side() being straight over it: (the part below, the part above)."""
+    low, high = [], []
+    for p, q in zip(poly, poly[1:] + poly[:1]):
+        a, b = side(p), side(q)
+        if a <= 0:
+            low.append(p)
+        if a >= 0:
+            high.append(p)
+        if a * b < 0:
+            t = a / (a - b)
+            cut = (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+            low.append(cut)
+            high.append(cut)
+    return low, high
+
+
+def _area(poly):
+    return abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, poly[1:] + poly[:1]))) / 2
+
+
+def _cut_cell(i, k, bands):
+    """The cell from section i to i + 1 and curve point k to k + 1, cut along the edges of the bands that cross it: [(inside a band, its (u, v))]."""
+    rest, marked = [[(i + 1, k), (i + 1, k + 1), (i, k + 1), (i, k)]], []
+    for band in bands:
+        if k not in band or k + 1 not in band:
+            continue
+        (a0, b0), (a1, b1) = band[k], band[k + 1]
+        pieces, rest = rest, []
+        for poly in pieces:
+            before, onward = _split(poly, lambda p: p[0] - a0 - (a1 - a0) * (p[1] - k))
+            within, after = _split(onward, lambda p: p[0] - b0 - (b1 - b0) * (p[1] - k))
+            rest += [part for part in (before, after) if _area(part) > 1e-6]
+            if _area(within) > 1e-6:
+                marked.append(within)
+    return [(False, poly) for poly in rest] + [(True, poly) for poly in marked]
+
+
+def _on_grid(outer, count, uv):
+    """The point of the skin at (u, v): u sections back from the opening, v points round the curve, straight between them."""
+    u, v = uv
+    i, k = min(int(u), count - 1), int(v)
+    n = len(outer[0])
+    a, b = outer[count - i], outer[count - i - 1]
+    near = a[k % n].lerp(a[(k + 1) % n], v - k)
+    return near.lerp(b[k % n].lerp(b[(k + 1) % n], v - k), u - i)
+
+
+def _lines(p, n):
+    """The grid lines a (u, v) point lies on, each with the point's place along it: [(line, place)]."""
+    u, v = p
+    out = []
+    if abs(v - round(v)) < 1e-7:
+        out.append((("v", round(v) % n), u))
+    if abs(u - round(u)) < 1e-7:
+        out.append((("u", round(u)), v))
+    return out
+
+
+def _stitched(poly, on_line, n):
+    """The polygon with every cut point of its neighbours that lies on one of its sides, so that the skin stays closed."""
+    out = []
+    for p, q in zip(poly, poly[1:] + poly[:1]):
+        out.append(p)
+        ends = dict(_lines(q, n))
+        for line, start in _lines(p, n):
+            if line in ends:
+                stop = ends[line]
+                low, high = min(start, stop) + 1e-6, max(start, stop) - 1e-6
+                between = sorted((t for t in on_line.get(line, ()) if low < t < high), reverse=start > stop)
+                out += [(t, p[1]) if line[0] == "v" else (p[0], t) for t in between]
+    return out
+
+
+def _cells(faces, count, n, ground, bands):
+    """[(the outside's face, its curve point, its pieces cut by the bands)] section by section, as F.skin_faces lays them after the apex."""
+    out = []
+    for q in range(count):
+        for k in range(n):
+            was = faces[n + q * n + k]
+            out.append((was, k, _cut_cell(count - q - 1, k, bands if was[0] == ground else ())))
+    return out
+
+
+def _cut_points(cells, n):
+    """{grid line: the places along it where a piece has a corner}."""
+    found = {}
+    for _, _, pieces in cells:
+        for p in (p for _, poly in pieces for p in poly):
+            for line, place in _lines(p, n):
+                found.setdefault(line, set()).add(round(place, 9))
+    return found
+
+
+def _mark(faces, outer, count, marks):
+    """Cut the marking's outline into the outside's faces. marks: (its colour, the ground it may cover, its bands). A band is {v: (a, b)}: it
+    covers u from a to b at the curve point v, straight between the points; where a == b it ends in a point. a and b within a hair of a section
+    are put on it, so that no sliver is cut off."""
+    if not marks:
+        return faces
+    colour, ground, bands = marks
+    bands = [{v: tuple(round(u) if abs(u - round(u)) < .12 else u for u in ends) for v, ends in band.items()} for band in bands]
+    n = len(outer[0])
+    cells = _cells(faces, count, n, ground, bands)
+    on_line = _cut_points(cells, n)
+    out = faces[:n]
+    for was, _, pieces in cells:
+        stitched = [(inside, _stitched(poly, on_line, n)) for inside, poly in pieces]
+        if len(stitched) == 1 and len(stitched[0][1]) == 4 and not stitched[0][0]:
+            out.append(was)
+        else:
+            out += [(colour if inside else was[0], [_on_grid(outer, count, uv) for uv in poly]) for inside, poly in stitched]
+    return out + faces[n + count * n:]
+
+
+def coil(spec, paint, lip, inside, marks=None):
     """The faces of a coiled shell. paint(i, k) colours the outside between points k and k + 1 of section i (counted back from the opening, 0 the
-    last one); lip(k) colours the rim of the opening; inside is the hollow's colour."""
+    last one); lip(k) colours the rim of the opening; inside is the hollow's colour; marks: see _mark."""
     count = int(round(spec.turns * spec.steps))
     outer = [spec.ring(TAU * (i - count) / spec.steps) for i in range(count + 1)]
     inner = [spec.hollow(-TAU * spec.back * i / BACK_STEPS, 1 - .5 * i / BACK_STEPS) for i in range(BACK_STEPS + 1)]
@@ -115,13 +230,14 @@ def coil(spec, paint, lip, inside):
     apex = V((0, 0, -top))                      # a flat-based cone runs to its true point
     deep = sum(inner[-1], V()) / len(inner[-1])
     faces = F.skin_faces(apex, outer + rim + inner, deep, colour)
+    faces = _mark(faces, outer, count, marks)
     if _signed_volume(faces) < 0:
         faces = [(c, pts[::-1]) for c, pts in faces]
     return faces
 
 
 def shell(ident, length, spec, size, lie, colours):
-    """One coiled shell as a model: `size` metres to a unit of the curve, `lie` the rotation it rests in, colours (paint, lip, inside)."""
+    """One coiled shell as a model: `size` metres to a unit of the curve, `lie` the rotation it rests in, colours (paint, lip, inside and any marks)."""
     sea = S.Sea(ident, length)
     sea.centred = True
     faces = F.placed(coil(spec, *colours), lie.to_4x4() @ Matrix.Scale(size, 4))
