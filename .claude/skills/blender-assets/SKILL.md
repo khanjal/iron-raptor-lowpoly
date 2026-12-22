@@ -61,6 +61,7 @@ What a model is judged on is a sheet: the references in one row, **the model as 
 - `Prop.box(taper=)` scales the **top** face: `taper < 1` narrows the top, `taper > 1` widens it. A bucket wider at the rim needs `taper > 1`.
 - Hollow things must be hollow if anyone can see inside or put something in: floor + walls (+ roof) with openings (`wall_run(..., fill=False)`), not a solid box with a dark patch. A part that moves (door, lid, drawer) is a separate object with its origin on its pivot: `with p.part(role, pivot=..., kind="hinge"|"slide", axis=..., limit=...)`.
 - Things that must be see-through (a fence, a grille) are thin bars, not a panel; a palette swatch named `clear_*` goes on the blended glass material.
+- **Glass is a `clear_*` swatch** (see-through and glossy) wherever something is behind it: oven, microwave, washer and vending doors, canopies, car and house windows with a room behind, jars, bottles; put real contents behind it. The solid `glass*` swatches are only for screens and panes with nothing behind.
 - `Prop.damage()` puts grime only on flat, uncovered upward faces and re-seats the prop on the floor only when it tilts it.
 
 ## Check it before you export

@@ -141,7 +141,7 @@ def apply_paints(assets, paint_specs, entries, models=None):
 
 def apply_part_names(assets, entries=None):
     """Name the paintable parts after the area they colour where art/data/part_names.json says so: a part whose swatch has an entry for its model gets that name
-    (the first part, the model's main colour, stays "Main" unless the model has a single part and the entry a "$main" name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
+    (the first part, the model's main colour, stays "Main" unless the entry has a "$main" name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
     entries = entries or paints_tool.palette_entries()
     names = paints_tool.part_names()
     for a in assets:
@@ -155,7 +155,7 @@ def name_parts(a, mapping, entries):
     """Rename one model's paintable parts after `mapping` (see apply_part_names); ValueError when two parts end up with the same name."""
     for i, p in enumerate(a.get("paintable") or []):
         sw = entries[p["swatch"]][0]
-        if i == 0 and "$main" in mapping and len(a["paintable"]) == 1:      # only a lone colour: a model that gains parts later keeps "Main"
+        if i == 0 and "$main" in mapping:
             p["part"] = mapping["$main"]
         elif i > 0 and sw in mapping:
             p["part"] = mapping[sw]
