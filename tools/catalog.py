@@ -22,8 +22,6 @@ DEER_TYPE = "animals/wild/deer"
 # The generators (art/scripts) name a model after its paint as built: GV_Tractor_Green_01. In the browser a colour is a paint, so a model whose colour is only
 # a paint has an id without it. SITE_IDS maps the generator's name to the browser's (BUILD keeps the generator's names; ASSETS, PAINTS and the files in site/
 # use the browser's, tools/rename_glb.py moves a build into place); the old ids stay as `aliases` in the manifest, so old links and downloads still resolve.
-# files published under a generator's name before it had a browser id of its own: not in the manifest, kept so that a direct link still loads
-KEPT_OLD = ("GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01", "GV_Van_Brown_01", "GV_Motorcycle_Red_01", "GV_Pickup_Blue_01")
 SITE_IDS = {
     "GV_Sedan_Blue_01": "GV_Sedan_01", "GV_Sedan_Red_Damaged_01": "GV_Sedan_Damaged_01", "GV_Van_Brown_01": "GV_Van_01", "GV_Motorcycle_Red_01": "GV_Motorcycle_01",
     "GV_Tractor_Green_01": "GV_Tractor_01", "GV_Pickup_Blue_01": "GV_Pickup_01", "GN_Butterfly_Blue_01": "GN_Butterfly_01", "FD_Grapes_Green_01": "FD_Grapes_01",
@@ -49,6 +47,8 @@ SITE_IDS = {
     "GB_Diner_Cream_01": "GB_Diner_01",
     "GB_Diner_Cream_Damaged_01": "GB_Diner_Damaged_01",
 }
+# files published under a generator's name before it had a browser id of its own: not in the manifest, kept so that a direct link still loads
+KEPT_OLD = tuple(old for old in SITE_IDS if old.startswith("GV_") and "Tractor" not in old)
 ALIASES = {new: old for old, new in SITE_IDS.items()}        # browser id -> the id it had before
 
 

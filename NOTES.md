@@ -405,6 +405,7 @@ The nine road and farm vehicles of the browser are now built by `fresh_sedans.py
 - **Pickup sills** are at the running board (about 0.4 m), not the cars' 17-20 cm.
 - **Budget:** at most 6,000 triangles each with engine and interior (`tests/test_vehicles.py`); faces buried inside other solids are culled at build time.
 - **Old-named files:** `site/models/` and `site/thumbs/` keep `GV_Sedan_Blue_01`, `GV_Sedan_Red_Damaged_01`, `GV_Van_Brown_01`, `GV_Motorcycle_Red_01` and `GV_Pickup_Blue_01` exactly as on `main`: the old shapes, not in the manifest, so the browser never lists them. They are only there so that a direct link to one of those files still loads; delete them when nothing needs that. A rebuild leaves them alone (`catalog.KEPT_OLD`, `rename_glb.keeping`).
+- **After review:** jambs behind every door seam (`tests/test_vehicle_seams.py`), lamps and grille bars with closed sides, painted markings cut into the panels (`inlay`), flat pieces held along an edge (`tests/test_vehicle_flat_parts.py`), spare wheels strapped to the wall. `office.py` is still not in `build_all.py`, so a full build drops its eight `interactions.json` entries.
 - **At rest:** seat belts hang at the pillar or lie on the cushion (no buckled pose); the spare is in the sedans' boot side, under the pickup's bed and on the van's wheel box; the motorcycle's side stand is folded.
 - **Not checked:** Unity, Godot or Unreal; the vehicles' moving parts clicked one by one in the site's viewer.
 

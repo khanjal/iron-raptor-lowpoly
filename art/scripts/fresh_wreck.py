@@ -52,8 +52,9 @@ class Wreck(Sedan):
         for bm in group["parts"].values():
             for v in bm.verts:
                 z = v.co.z - FLAT_DROP
-                if z < 0.02:
-                    v.co.x = group["pivot"].x + (v.co.x - group["pivot"].x) * 1.3
+                off = v.co.x - group["pivot"].x
+                if z < 0.02 and abs(off) < self.wheel_w / 2 - 0.02:          # the tread only: the side the hub sits on stays flat
+                    v.co.x = group["pivot"].x + off * 1.5
                 v.co.z = max(z, 0.0)
 
     # ---- the face, with a lamp gone ------------------------------------------------------------------------------------------

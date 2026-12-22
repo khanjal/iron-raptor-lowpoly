@@ -10,6 +10,9 @@ import catalog  # noqa: E402
 import rename_glb  # noqa: E402
 import stamp_glb  # noqa: E402
 
+OLD, NEW = "GV_Old_01", "GV_New_01"
+PUBLISHED, PICTURE = b"published", b"old picture"
+
 
 class RebuildKeepsOldFiles(unittest.TestCase):
     def test_every_kept_file_is_in_the_repository(self):
@@ -21,17 +24,17 @@ class RebuildKeepsOldFiles(unittest.TestCase):
             site = Path(folder) / "site"
             (site / "models").mkdir(parents=True)
             (site / "thumbs").mkdir()
-            old, picture = site / "models" / "GV_Old_01.glb", site / "thumbs" / "GV_Old_01.png"
-            old.write_bytes(b"published")
-            picture.write_bytes(b"old picture")
+            old, picture = site / "models" / f"{OLD}.glb", site / "thumbs" / f"{OLD}.png"
+            old.write_bytes(PUBLISHED)
+            picture.write_bytes(PICTURE)
             built = stamp_glb.rewrite_json((ROOT / "site" / "models" / "GV_Sedan_01.glb").read_bytes(), lambda doc: True)
-            with rename_glb.keeping(("GV_Old_01",), folder):
+            with rename_glb.keeping((OLD,), folder):
                 old.write_bytes(built)
-                rename_glb.rename_group(["GV_Old_01"], {"GV_Old_01": "GV_New_01"}, folder, kept_ids=("GV_Old_01",))
-            self.assertEqual(old.read_bytes(), b"published")
-            self.assertEqual(picture.read_bytes(), b"old picture")
-            self.assertTrue((site / "models" / "GV_New_01.glb").is_file())
-            self.assertFalse((site / "thumbs" / "GV_New_01.png").exists())
+                rename_glb.rename_group([OLD], {OLD: NEW}, folder, kept_ids=(OLD,))
+            self.assertEqual(old.read_bytes(), PUBLISHED)
+            self.assertEqual(picture.read_bytes(), PICTURE)
+            self.assertTrue((site / "models" / f"{NEW}.glb").is_file())
+            self.assertFalse((site / "thumbs" / f"{NEW}.png").exists())
 
 
 if __name__ == "__main__":
