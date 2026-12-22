@@ -10,6 +10,8 @@ from tests.test_furniture_hinges import DRAWER_KEPT, ROOT, SAMPLES, drawer_kept,
 FLOOR = 0.001       # m: how far the lowest point may be from the floor
 REACH = 0.005       # m: from the hinge line to the body and to the part
 TYPES = ("containers/", "street/")
+# Hung pieces: their origin is where they are held (the signal's on its span wire), so they are below it, not on the floor.
+HUNG = ("GR_TrafficLight_Hanging_01",)
 
 FLAPS = ("FlapLeft", "FlapRight", "FlapFront", "FlapBack")
 # The moving parts the brief names.
@@ -59,6 +61,8 @@ def closest_on_line(tris, part_tris, part):
 class ContainersAndStreet(unittest.TestCase):
     def test_every_piece_stands_on_the_floor(self):
         for asset in pieces().values():
+            if asset["id"] in HUNG:
+                continue
             with self.subTest(model=asset["id"]):
                 lowest = min(c[1] for tris in mesh_of(asset).values() for tri in tris for c in tri)
                 self.assertAlmostEqual(lowest, 0.0, delta=FLOOR)

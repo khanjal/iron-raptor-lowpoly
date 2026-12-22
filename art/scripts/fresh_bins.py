@@ -3,7 +3,7 @@
 Run through tools/build_site_assets.py, group "street_bins".
 """
 
-from math import cos, radians, sin
+from math import radians
 from pathlib import Path
 import sys
 
@@ -14,11 +14,12 @@ import furniture_shapes as shapes
 from fresh_lib import Prop, block, chamfered, frame, lathe, prism, sweep
 from mathutils import Matrix, Vector
 
-BIN, LID, IRON, STEEL, BLACK = "roof_green", "black", "metal_dark", "metal_galv", "black"
+BIN, IRON, STEEL, BLACK = "roof_green", "metal_dark", "metal_galv", "black"
+LID = BLACK
 NEWS, PAPER, PRINT, GLASS = "label_blue", "paper", "fabric_grey", "clear_glass"
 TUB, CAN, CAP = "truck_blue", "metal_galv", "golden"
 CARD, TAPE = "tan", "crust"
-SLATS, LINER = "tractor_green", "black"
+SLATS, LINER = "tractor_green", BLACK
 HINGE = "hinge"
 
 PIECES, piece = lib.registry()
@@ -167,166 +168,37 @@ def _tub_walls(p):
 
 
 # what lies in the tub, as (along its axis, radius) pairs
+_BOTTLE_KIND, _CAN_KIND = "bottle", "can"
 _BOTTLE = ((0.0, 0.035), (0.006, 0.039), (0.2, 0.039), (0.25, 0.016), (0.318, 0.014))
-_CAN = ((0.0, 0.028), (0.008, 0.033), (0.108, 0.033), (0.116, 0.028))
 _BIG = ((0.0, 0.043), (0.012, 0.05), (0.262, 0.05), (0.338, 0.017), (0.374, 0.015))
 _JUG = ((0.0, 0.064), (0.014, 0.074), (0.19, 0.074), (0.255, 0.022), (0.295, 0.019))
-_SHAPES = {"bottle": _BOTTLE, "big": _BIG, "jug": _JUG, "can": _CAN}
+_SHAPES = {_BOTTLE_KIND: _BOTTLE, "big": _BIG, "jug": _JUG}
 
 
-def _radius(profile, t):
-    for (a, ra), (b, rb) in zip(profile, profile[1:]):
-        if a <= t <= b:
-            return ra + (rb - ra) * (t - a) / (b - a)
-    return None
-
-
-def _skin_points(profile):
-    """Points all over a thing's skin, about its own axis."""
-    top = profile[-1][0]
-    rings = [(top * i / 24, _radius(profile, top * i / 24)) for i in range(25)] + list(profile)
-    points = [Vector((r * cos(radians(a)), r * sin(radians(a)), t)) for t, r in rings for a in range(0, 360, 20)]
-    ends = ((0.0, profile[0][1]), (top, profile[-1][1]))
-    points += [Vector((r * k * cos(radians(a)), r * k * sin(radians(a)), t)) for t, r in ends for k in (0.0, 0.5) for a in range(0, 360, 60)]
-    return points
-
-
-def _inside_solid(profile, q):
-    r = _radius(profile, q.z)
-    return r is not None and q.x * q.x + q.y * q.y < (r - 0.0004) ** 2
-
-
-def _inside_tub(q):
-    """Whether a point is clear of the floor, the walls and the rim."""
-    hx, hy = 0.27 + 0.11 * q.z - 0.0095, 0.175 + 0.09 * q.z - 0.0095
-    if 0.325 < q.z < 0.353:
-        hx, hy = min(hx, 0.2965), min(hy, 0.1935)
-    return q.z >= 0.012 and (q.z > 0.353 or (abs(q.x) <= hx and abs(q.y) <= hy))
-
-
-class _Pile:
-    """Things let down into the tub one at a time until they rest on the floor, a wall or each other."""
-
-    def __init__(self, walls):
-        self.laid = [(walls[0], walls[1], walls[2])]          # (profile or box half sizes, matrix, skin points in the tub)
-
-    def fits(self, profile, points, matrix):
-        placed = [matrix @ q for q in points]
-        if not all(_inside_tub(q) for q in placed):
-            return False
-        inverse = matrix.inverted()
-        for other, turned_, theirs in self.laid:
-            back = turned_.inverted()
-            if any(_inside(other, back @ q) for q in placed) or any(_inside(profile, inverse @ q) for q in theirs):
-                return False
-        return True
-
-    def lower(self, profile, points, x, y, turn):
-        """The lowest place the thing comes to, let straight down at (x, y); None where it cannot be lowered in."""
-        def at(z):
-            return Matrix.Translation(Vector((x, y, z))) @ turn
-
-        z = 0.55
-        if not self.fits(profile, points, at(z)):
-            return None
-        while self.fits(profile, points, at(z - 0.008)):
-            z -= 0.008
-        low = z - 0.008
-        for _ in range(7):
-            mid = (low + z) / 2
-            low, z = (low, mid) if self.fits(profile, points, at(mid)) else (mid, z)
-        return z
-
-    def add(self, profile, points, matrix):
-        self.laid.append((profile, matrix, [matrix @ q for q in points]))
-
-
-def _inside(solid, q):
-    if len(solid) == 3 and not isinstance(solid[0], tuple):
-        return all(abs(c) < h - 0.0004 for c, h in zip(q, solid))
-    return _inside_solid(solid, q)
-
-
-# the flattened box standing on its edge against the back wall: half sizes and where
-_CARD_HALF = (0.15, 0.008, 0.155)
-
-
+# the flattened box stands on its edge against the back wall
 def _card_matrix():
     return Matrix.Translation(Vector((-0.02, 0.163, 0.167))) @ Matrix.Rotation(radians(-5), 4, "X")
 
 
-def _card_points():
-    hx, hy, hz = _CARD_HALF
-    return [Vector((hx * i / 6, hy * j, hz * k / 6)) for i in range(-6, 7) for j in (-1, 1) for k in range(-6, 7)]
-
-
-# in the order they are put in: (kind, colour, how, x, y, heading, tilt from upright, push)
-_RUBBISH = (
-    ("jug", "clear_water", "drop", -0.08, -0.045, 0, 0, (0, 0)), ("jug", "clear_glass", "drop", 0.1, -0.025, 0, 0, (-1, 0)),
-    ("big", "clear_green", "drop", -0.01, 0.087, 0, 0, (0, 0)), ("bottle", "glass_brown", "lean", -0.21, 0.06, 0, 0, (0, 0)),
-    ("bottle", "clear_brown", "lean", 0.22, -0.05, 180, 0, (0, 0)), ("bottle", "glass_green", "settle", -0.155, -0.05, 8, 90, (0, 0)),
-    ("can", "label_red", "settle", -0.05, 0.005, 40, 90, (0, 0)), ("can", "label_blue", "settle", 0.09, -0.06, 150, 90, (0, 0)),
-    ("can", "paint_yellow", "drop", 0.05, -0.132, 0, 90, (0, 0)), ("can", "tractor_green", "drop", 0.21, 0.09, 0, 0, (1, 1)),
-    ("can", "food_orange", "drop", -0.2, -0.12, 0, 0, (-1, -1)),
+# Each bottle and can where it came to rest when let into the tub against the others: (kind, colour, where its foot is, heading,
+# tilt from upright in degrees).
+_LOAD = (
+    ("jug", "clear_water", (-0.0799999982, -0.0450000018, 0.0120000001), 0, 0),
+    ("jug", "clear_glass", (0.0659999996, -0.0250000004, 0.0120000001), 0, 0),
+    ("big", "clear_green", (-0.00999999978, 0.0869999975, 0.0120000001), 0, 0),
+    (_BOTTLE_KIND, "glass_brown", (-0.209999993, 0.0599999987, 0.0285133999), 0, 27.78125),
+    (_BOTTLE_KIND, "clear_brown", (0.219999999, -0.0500000007, 0.0205653552), 180, 13.828125),
+    (_BOTTLE_KIND, "glass_green", (-0.155000001, -0.0500000007, 0.353562504), 8, 93),
+    (_CAN_KIND, "label_red", (-0.0500000007, 0.00499999989, 0.397312492), 40, 81),
+    (_CAN_KIND, "label_blue", (0.0900000036, -0.0599999987, 0.390812486), 150, 63),
+    (_CAN_KIND, "paint_yellow", (0.0500000007, -0.131999999, 0.0450000018), 0, 90),
+    (_CAN_KIND, "tractor_green", (0.228, 0.108000003, 0.0120000001), 0, 0),
+    (_CAN_KIND, "food_orange", (-0.214000002, -0.134000003, 0.0120000001), 0, 0),
 )
 
 
 def _turn(heading, tilt):
     return Matrix.Rotation(radians(heading), 4, "Z") @ Matrix.Rotation(radians(tilt), 4, "Y")
-
-
-def _pushed(pile, profile, points, turn, x, y, push):
-    """Where a thing gets to, slid along the floor or the heap until it meets something."""
-    z = pile.lower(profile, points, x, y, turn)
-    while any(push) and pile.fits(profile, points, Matrix.Translation(Vector((x + push[0] * 0.002, y + push[1] * 0.002, z))) @ turn):
-        x, y = x + push[0] * 0.002, y + push[1] * 0.002
-    return Matrix.Translation(Vector((x, y, pile.lower(profile, points, x, y, turn)))) @ turn
-
-
-def _leant(pile, profile, points, heading, x, y):
-    """A thing with its foot on the floor at (x, y), tipped towards `heading` until it rests against something."""
-    def at(tilt):
-        return Matrix.Translation(Vector((x, y, 0.0122 + profile[0][1] * sin(radians(tilt))))) @ _turn(heading, tilt)
-
-    tilt = 0.0
-    while tilt < 80.0 and pile.fits(profile, points, at(tilt + 2.0)):
-        tilt += 2.0
-    low, high = tilt, tilt + 2.0
-    for _ in range(7):
-        mid = (low + high) / 2
-        low, high = (mid, high) if pile.fits(profile, points, at(mid)) else (low, mid)
-    return at(low)
-
-
-def _settled(pile, profile, points, heading, tilt, x, y):
-    """A thing let down onto the heap and tipped to whichever angle lets its middle come lowest, so it lies across what is under it."""
-    best = None
-    for angle in range(int(tilt) - 30, int(tilt) + 31, 3):
-        z = pile.lower(profile, points, x, y, _turn(heading, angle))
-        if z is None:
-            continue
-        middle = z + cos(radians(angle)) * profile[-1][0] / 2
-        if best is None or middle < best[0]:
-            best = (middle, Matrix.Translation(Vector((x, y, z))) @ _turn(heading, angle))
-    return best[1]
-
-
-def tub_load():
-    """Every bottle and can put into the tub against the others: (kind, colour, matrix)."""
-    pile = _Pile((_CARD_HALF, _card_matrix(), [_card_matrix() @ q for q in _card_points()]))
-    load = []
-    for kind, colour, how, x, y, heading, tilt, push in _RUBBISH:
-        profile = _SHAPES[kind]
-        points = _skin_points(profile)
-        if how == "lean":
-            matrix = _leant(pile, profile, points, heading, x, y)
-        elif how == "settle":
-            matrix = _settled(pile, profile, points, heading, tilt, x, y)
-        else:
-            matrix = _pushed(pile, profile, points, _turn(heading, tilt), x, y, push)
-        pile.add(profile, points, matrix)
-        load.append((kind, colour, matrix))
-    return load
 
 
 def _bottle(p, profile, colour, matrix):
@@ -356,8 +228,9 @@ def recycling_tub():
     fold = [(TAPE, inlay.rect(-0.012, -0.155, 0.012, 0.155))]
     inlay.slab(p, CARD, inlay.rect(-0.15, -0.155, 0.15, 0.155), inlay.plane((0, -0.008, 0), (1, 0, 0), (0, 0, 1)), 0.016, fold)
     shapes.move_since(p, before, _card_matrix())
-    for kind, colour, matrix in tub_load():
-        if kind == "can":
+    for kind, colour, foot, heading, tilt in _LOAD:
+        matrix = Matrix.Translation(Vector(foot)) @ _turn(heading, tilt)
+        if kind == _CAN_KIND:
             _can(p, colour, matrix)
         else:
             _bottle(p, _SHAPES[kind], colour, matrix)

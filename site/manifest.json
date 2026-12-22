@@ -25466,6 +25466,85 @@
    ]
   },
   {
+   "id": "GR_FlagPole_01",
+   "name": "Flag pole with US flag",
+   "type": "street/furniture/flag-pole",
+   "tags": [
+    "american",
+    "black",
+    "bronze",
+    "flag",
+    "new",
+    "pole",
+    "silver-ball",
+    "silver-pole",
+    "stars",
+    "stripes",
+    "us",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2476,
+   "size": [
+    1.738,
+    6.1,
+    0.26
+   ],
+   "glb": "models/GR_FlagPole_01.glb",
+   "thumb": "thumbs/GR_FlagPole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pole",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Ball",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver pole",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "2": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver ball",
+     "hex": "#A9B4BC",
+     "swap": {
+      "34": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_LitterBin_01",
    "name": "Street litter bin",
    "type": "street/furniture/litter-bin",
@@ -25800,6 +25879,71 @@
    ]
   },
   {
+   "id": "GR_ParkingMeter_Double_01",
+   "name": "Double parking meter",
+   "type": "street/furniture/parking-meter",
+   "tags": [
+    "blue",
+    "coin",
+    "dark-grey",
+    "double",
+    "green",
+    "grey",
+    "kerb",
+    "meter",
+    "new",
+    "parking"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 940,
+   "size": [
+    0.458,
+    1.5,
+    0.16
+   ],
+   "glb": "models/GR_ParkingMeter_Double_01.glb",
+   "thumb": "thumbs/GR_ParkingMeter_Double_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "3": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "3": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_StreetLamp_01",
    "name": "Lantern street lamp",
    "type": "street/lights/lamp-post",
@@ -25863,6 +26007,164 @@
      "hex": "#7A5A44",
      "swap": {
       "7": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_Arm_01",
+   "name": "Road lamp on an arm",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "arm",
+    "black",
+    "brown",
+    "dark-grey",
+    "green",
+    "grey",
+    "highway",
+    "lamp",
+    "light",
+    "new",
+    "post",
+    "road",
+    "silver",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    0.38,
+    8.0,
+    2.71
+   ],
+   "glb": "models/GR_StreetLamp_Arm_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_Arm_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "130": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "130": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "130": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "130": "#8A8D91"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "130": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_Double_01",
+   "name": "Double globe lamp post",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "black",
+    "brown",
+    "dark-grey",
+    "globe",
+    "green",
+    "grey",
+    "lamp",
+    "light",
+    "new",
+    "park",
+    "post",
+    "street",
+    "two"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2052,
+   "size": [
+    1.27,
+    3.895,
+    0.4
+   ],
+   "glb": "models/GR_StreetLamp_Double_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_Double_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "130": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "130": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "130": "#8A8D91"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "130": "#7A5A44"
      }
     }
    ]
@@ -25963,6 +26265,544 @@
    ]
   },
   {
+   "id": "GR_TrafficLight_Arm_01",
+   "name": "Traffic light on a mast arm",
+   "type": "street/lights/traffic-light",
+   "tags": [
+    "amber-lit",
+    "arm",
+    "black-head",
+    "green-head",
+    "green-lit",
+    "intersection",
+    "light",
+    "mast",
+    "new",
+    "red-lit",
+    "signal",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3980,
+   "size": [
+    5.64,
+    6.2,
+    0.947
+   ],
+   "glb": "models/GR_TrafficLight_Arm_01.glb",
+   "thumb": "thumbs/GR_TrafficLight_Arm_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Red lens",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Amber lens",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Green lens",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Post",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lit",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Amber lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "70": "#FFB938"
+     }
+    },
+    {
+     "name": "Green lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "76": "#5DF28A"
+     }
+    },
+    {
+     "name": "Black head",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green head",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficLight_Hanging_01",
+   "name": "Hanging traffic light",
+   "type": "street/lights/traffic-light",
+   "tags": [
+    "amber-lit",
+    "black-head",
+    "green-head",
+    "green-lit",
+    "hanging",
+    "light",
+    "new",
+    "red-lit",
+    "signal",
+    "traffic",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 992,
+   "size": [
+    1.2,
+    1.264,
+    0.402
+   ],
+   "glb": "models/GR_TrafficLight_Hanging_01.glb",
+   "thumb": "thumbs/GR_TrafficLight_Hanging_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Red lens",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Amber lens",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Green lens",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lit",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Amber lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "70": "#FFB938"
+     }
+    },
+    {
+     "name": "Green lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "76": "#5DF28A"
+     }
+    },
+    {
+     "name": "Black head",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green head",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_DoNotEnter_01",
+   "name": "Do not enter sign",
+   "type": "street/signs/do-not-enter",
+   "tags": [
+    "black",
+    "brown",
+    "do",
+    "enter",
+    "green",
+    "metal-post",
+    "new",
+    "not",
+    "road",
+    "sign",
+    "traffic",
+    "way",
+    "wrong"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 280,
+   "size": [
+    0.76,
+    2.89,
+    0.046
+   ],
+   "glb": "models/GR_Sign_DoNotEnter_01.glb",
+   "thumb": "thumbs/GR_Sign_DoNotEnter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_SpeedLimit_01",
+    "GR_Sign_OneWay_01",
+    "GR_Sign_NoParking_01",
+    "GR_Sign_Crossing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_NoParking_01",
+   "name": "No parking sign",
+   "type": "street/signs/no-parking",
+   "tags": [
+    "black",
+    "brown",
+    "green",
+    "kerb",
+    "metal-post",
+    "new",
+    "no",
+    "parking",
+    "road",
+    "sign",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 504,
+   "size": [
+    0.3,
+    2.59,
+    0.046
+   ],
+   "glb": "models/GR_Sign_NoParking_01.glb",
+   "thumb": "thumbs/GR_Sign_NoParking_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_DoNotEnter_01",
+    "GR_Sign_SpeedLimit_01",
+    "GR_Sign_OneWay_01",
+    "GR_Sign_Crossing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_OneWay_01",
+   "name": "One way sign",
+   "type": "street/signs/one-way",
+   "tags": [
+    "arrow",
+    "black",
+    "brown",
+    "green",
+    "metal-post",
+    "new",
+    "one",
+    "road",
+    "sign",
+    "traffic",
+    "way"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 164,
+   "size": [
+    0.91,
+    2.43,
+    0.046
+   ],
+   "glb": "models/GR_Sign_OneWay_01.glb",
+   "thumb": "thumbs/GR_Sign_OneWay_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_DoNotEnter_01",
+    "GR_Sign_SpeedLimit_01",
+    "GR_Sign_NoParking_01",
+    "GR_Sign_Crossing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RailCrossing_01",
+   "name": "Railway crossing signal",
+   "type": "street/signs/rail-crossing",
+   "tags": [
+    "bell",
+    "black",
+    "crossbuck",
+    "crossing",
+    "grey",
+    "lamps",
+    "new",
+    "rail",
+    "railway",
+    "silver-post",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1132,
+   "size": [
+    1.04,
+    3.4,
+    0.34
+   ],
+   "glb": "models/GR_RailCrossing_01.glb",
+   "thumb": "thumbs/GR_RailCrossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver post",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "2": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_SpeedLimit_01",
+   "name": "Speed limit sign",
+   "type": "street/signs/speed-limit",
+   "tags": [
+    "25",
+    "black",
+    "brown",
+    "green",
+    "limit",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "speed",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 884,
+   "size": [
+    0.61,
+    2.89,
+    0.046
+   ],
+   "glb": "models/GR_Sign_SpeedLimit_01.glb",
+   "thumb": "thumbs/GR_Sign_SpeedLimit_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_DoNotEnter_01",
+    "GR_Sign_OneWay_01",
+    "GR_Sign_NoParking_01",
+    "GR_Sign_Crossing_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_Sign_Stop_01",
    "name": "Stop sign",
    "type": "street/signs/stop",
@@ -26010,6 +26850,144 @@
      "hex": "#3F7D3A",
      "swap": {
       "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetSign_01",
+   "name": "Street name post",
+   "type": "street/signs/street-name",
+   "tags": [
+    "black",
+    "blades",
+    "blank",
+    "brown",
+    "green",
+    "name",
+    "new",
+    "post",
+    "sign",
+    "silver-post",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 296,
+   "size": [
+    0.75,
+    3.0,
+    0.75
+   ],
+   "glb": "models/GR_StreetSign_01.glb",
+   "thumb": "thumbs/GR_StreetSign_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver post",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "2": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "2": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Crossing_01",
+   "name": "Pedestrian crossing sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "black",
+    "brown",
+    "crossing",
+    "diamond",
+    "green",
+    "metal-post",
+    "new",
+    "pedestrian",
+    "road",
+    "sign",
+    "traffic",
+    "walking"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1216,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Crossing_01.glb",
+   "thumb": "thumbs/GR_Sign_Crossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_DoNotEnter_01",
+    "GR_Sign_SpeedLimit_01",
+    "GR_Sign_OneWay_01",
+    "GR_Sign_NoParking_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "129": "#7A5A44"
      }
     }
    ]
@@ -26064,6 +27042,140 @@
      "hex": "#3F7D3A",
      "swap": {
       "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Warning_01",
+   "name": "Radiation warning sign",
+   "type": "street/signs/yard",
+   "tags": [
+    "dark-stain",
+    "hazard",
+    "new",
+    "pine-stake",
+    "radiation",
+    "sign",
+    "stake",
+    "trefoil",
+    "warning",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 340,
+   "size": [
+    0.36,
+    0.632,
+    0.04
+   ],
+   "glb": "models/GR_Sign_Warning_01.glb",
+   "thumb": "thumbs/GR_Sign_Warning_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stake",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pine stake",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578"
+     }
+    },
+    {
+     "name": "Dark stain",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Yard_01",
+   "name": "No trespassing sign",
+   "type": "street/signs/yard",
+   "tags": [
+    "dark-stain",
+    "hand",
+    "keep",
+    "new",
+    "no",
+    "out",
+    "pine-stake",
+    "sign",
+    "stake",
+    "trespassing",
+    "weathered",
+    "white",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1012,
+   "size": [
+    0.36,
+    0.6,
+    0.04
+   ],
+   "glb": "models/GR_Sign_Yard_01.glb",
+   "thumb": "thumbs/GR_Sign_Yard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stake",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pine stake",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578"
+     }
+    },
+    {
+     "name": "Dark stain",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6"
      }
     }
    ]

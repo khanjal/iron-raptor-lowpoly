@@ -1,6 +1,6 @@
 """Containers and street furniture (art/scripts/fresh_drums.py, fresh_boxes.py, fresh_container.py,
 fresh_roadside.py, fresh_signs.py, fresh_street.py, fresh_shelter.py, fresh_tanks.py, fresh_cartons.py, fresh_baskets.py,
-fresh_bins.py): how they are built, described and painted.
+fresh_bins.py, fresh_signs_more.py, fresh_lights.py): how they are built, described and painted.
 
 Plain data like catalog_rooms.py and catalog.PAINTS; catalog.py merges BUILD_STREET, ASSETS_STREET and PAINTS_STREET at its end.
 """
@@ -36,6 +36,7 @@ SIGN_TYPE = "street/signs/"
 LIGHT_TYPE = "street/lights/"
 FURNITURE_TYPE = "street/furniture/"
 SIGN_GROUP = "road-sign"
+NOTICE_GROUP = "traffic-sign"
 POST = "Post"
 CAPS = "Caps"
 BANDS = "Bands"
@@ -45,6 +46,10 @@ RED_LENS, AMBER_LENS, GREEN_LENS = "Red lens", "Amber lens", "Green lens"
 KRAFT, CRUST, FUR, IRON, TANK, SHOULDER = "Kraft", "crust", "fur_grey", "metal_dark", "Tank", "Shoulder"
 DARK_WOOD, LINEN, ROOF, SOFT_BLUE = "wood_dark", "linen", "roof_green", "fabric_blue"
 DARK_GREY, WEATHERED, LINER, CRADLE, KNOBS, FLAME = "Dark grey", "Weathered", "Liner", "Cradle", "Knobs", "Flame"
+
+LAMP_TYPE, SIGNAL_TYPE = LIGHT_TYPE + "lamp-post", LIGHT_TYPE + "traffic-light"
+RED_ON, AMBER_OFF, GREEN_OFF, DARK_POLE, POST_GREY = "label_red", "copper", "book_green", "office_dark", "office_grey"
+RED_LIT_NAME, POLE_PART, SILVER = "Red lit", "Pole", "Silver"
 
 
 def _row(name, type_, tags, group=None):
@@ -107,10 +112,15 @@ SIGN_ROWS = {
     "GR_Sign_Stop_01": _row("Stop sign", SIGN_TYPE + "stop", "new sign road traffic stop octagon", SIGN_GROUP),
     "GR_Sign_Yield_01": _row("Yield sign", SIGN_TYPE + "yield", "new sign road traffic yield give way triangle", SIGN_GROUP),
     "GR_Sign_Curve_01": _row("Curve warning sign", SIGN_TYPE + "warning", "new sign road traffic curve bend warning diamond", SIGN_GROUP),
+    "GR_Sign_DoNotEnter_01": _row("Do not enter sign", SIGN_TYPE + "do-not-enter", "new sign road traffic do not enter wrong way", NOTICE_GROUP),
+    "GR_Sign_SpeedLimit_01": _row("Speed limit sign", SIGN_TYPE + "speed-limit", "new sign road traffic speed limit 25", NOTICE_GROUP),
+    "GR_Sign_OneWay_01": _row("One way sign", SIGN_TYPE + "one-way", "new sign road traffic one way arrow", NOTICE_GROUP),
+    "GR_Sign_NoParking_01": _row("No parking sign", SIGN_TYPE + "no-parking", "new sign road traffic no parking kerb", NOTICE_GROUP),
+    "GR_Sign_Crossing_01": _row("Pedestrian crossing sign", SIGN_TYPE + "warning", "new sign road traffic pedestrian crossing walking diamond", NOTICE_GROUP),
 }
 FURNITURE_ROWS = {
-    "GR_StreetLamp_01": _row("Lantern street lamp", LIGHT_TYPE + "lamp-post", "new lamp post lantern street light victorian cast iron"),
-    "GR_TrafficLight_01": _row("Traffic light", LIGHT_TYPE + "traffic-light", "new traffic light signal road crossing"),
+    "GR_StreetLamp_01": _row("Lantern street lamp", LAMP_TYPE, "new lamp post lantern street light victorian cast iron"),
+    "GR_TrafficLight_01": _row("Traffic light", SIGNAL_TYPE, "new traffic light signal road crossing"),
     "GR_ParkingMeter_01": _row("Parking meter", FURNITURE_TYPE + "parking-meter", "new parking meter coin kerb"),
     "GR_ParkBench_01": _row("Park bench", FURNITURE_TYPE + "bench", "new bench park seat slats cast iron"),
 }
@@ -131,7 +141,21 @@ BIN_ROWS = {
     "GC_RecyclingTub_01": _row("Kerbside recycling tub", "containers/bins/recycling", "new recycling tub bottles cans curb waste"),
     "GR_LitterBin_01": _row("Street litter bin", FURNITURE_TYPE + "litter-bin", "new litter trash bin street slats dome park"),
 }
-ASSETS_STREET = {**DRUM_ROWS, **TANK_ROWS, **BOX_ROWS, **CARTON_ROWS, **CONTAINER_ROWS, **ROADSIDE_ROWS, **SIGN_ROWS, **FURNITURE_ROWS, **SHELTER_ROWS, **BASKET_ROWS, **BIN_ROWS}
+SIGN_MORE_ROWS = {
+    "GR_RailCrossing_01": _row("Railway crossing signal", SIGN_TYPE + "rail-crossing", "new railway rail crossing crossbuck lamps bell"),
+    "GR_StreetSign_01": _row("Street name post", SIGN_TYPE + "street-name", "new street name sign post blades blank"),
+    "GR_Sign_Yard_01": _row("No trespassing sign", SIGN_TYPE + "yard", "new sign yard no trespassing hand stake keep out"),
+    "GR_Sign_Warning_01": _row("Radiation warning sign", SIGN_TYPE + "yard", "new sign radiation warning trefoil hazard stake"),
+    "GR_FlagPole_01": _row("Flag pole with US flag", FURNITURE_TYPE + "flag-pole", "new flag pole us american stars stripes"),
+}
+LIGHT_ROWS = {
+    "GR_StreetLamp_Arm_01": _row("Road lamp on an arm", LAMP_TYPE, "new lamp post street light road arm highway"),
+    "GR_StreetLamp_Double_01": _row("Double globe lamp post", LAMP_TYPE, "new lamp post street light globe park two"),
+    "GR_TrafficLight_Arm_01": _row("Traffic light on a mast arm", SIGNAL_TYPE, "new traffic light signal mast arm intersection"),
+    "GR_TrafficLight_Hanging_01": _row("Hanging traffic light", SIGNAL_TYPE, "new traffic light signal hanging wire"),
+    "GR_ParkingMeter_Double_01": _row("Double parking meter", FURNITURE_TYPE + "parking-meter", "new parking meter double coin kerb"),
+}
+ASSETS_STREET = {**DRUM_ROWS, **TANK_ROWS, **BOX_ROWS, **CARTON_ROWS, **CONTAINER_ROWS, **ROADSIDE_ROWS, **SIGN_ROWS, **FURNITURE_ROWS, **SHELTER_ROWS, **BASKET_ROWS, **BIN_ROWS, **SIGN_MORE_ROWS, **LIGHT_ROWS}
 
 
 def _group(script, rows):
@@ -150,6 +174,8 @@ BUILD_STREET = {
     "street_shelter": _group("fresh_shelter.py", SHELTER_ROWS),
     "street_baskets": _group("fresh_baskets.py", BASKET_ROWS),
     "street_bins": _group("fresh_bins.py", BIN_ROWS),
+    "street_signs_more": _group("fresh_signs_more.py", SIGN_MORE_ROWS),
+    "street_lights": _group("fresh_lights.py", LIGHT_ROWS),
 }
 
 
@@ -171,7 +197,13 @@ _OPEN = _paint(KRAFT, {CARD: TAN, INSIDE: "wallpaper"}, {WHITE_NAME: {CARD: WHIT
 _CONTAINER = _paint("Rust red", {BODY: "barn_red", "Floor": DARK_WOOD, "Locking bars": GALV},
                     _bodies((BLUE_NAME, BLUE), (GREEN_NAME, GREEN), (GREY_NAME, GREY), (ORANGE_NAME, ORANGE), (WHITE_NAME, WHITE)))
 
-_SIGN = _paint("Metal post", {POST: "office_grey"}, {"Green post": {POST: GREEN}})
+_SIGN = _paint("Metal post", {POST: POST_GREY}, {"Green post": {POST: GREEN}})
+_NEW_SIGN = _paint("Metal post", {POST: POST_GREY}, _bodies((GREEN_NAME, GREEN), (BLACK_NAME, BLACK), (BROWN_NAME, BROWN), part=POST))
+_STAKE = _paint("Pine stake", {"Stake": NEW}, _bodies((WEATHERED, OLD), ("Dark stain", DARK_WOOD), (WHITE_NAME, WHITE), part="Stake"))
+_POLE_COLOURS = ((BLACK_NAME, BLACK), (GREEN_NAME, GREEN), (GREY_NAME, GREY), (BROWN_NAME, BROWN))
+_SIGNAL_PRESETS = {"Amber lit": {RED_LENS: "book_red", AMBER_LENS: "glow_amber"},
+                   "Green lit": {RED_LENS: "book_red", GREEN_LENS: "glow_green"},
+                   "Black head": {BODY: BLACK}, "Green head": {BODY: GREEN}}
 _STREET_COLOURS = ((RED_NAME, RED), (GREEN_NAME, GREEN), (GREY_NAME, GREY))
 
 PAINTS_STREET = {
@@ -183,15 +215,13 @@ PAINTS_STREET = {
                             {WHITE_NAME: {BODY: WHITE, BANDS: RED}, BLACK_NAME: {BODY: BLACK, BANDS: YELLOW},
                              RED_NAME: {BODY: RED, BANDS: WHITE}, GREY_NAME: {BODY: GREY, BANDS: BLACK}}),
     "GR_FireHydrant_01": _paint(RED_NAME, {BODY: RED, CAPS: "fabric_red"},
-                                {YELLOW_NAME: {BODY: YELLOW, CAPS: YELLOW}, "Silver": {BODY: GALV, CAPS: GALV},
+                                {YELLOW_NAME: {BODY: YELLOW, CAPS: YELLOW}, SILVER: {BODY: GALV, CAPS: GALV},
                                  "White with blue caps": {BODY: WHITE, CAPS: BLUE}, GREEN_NAME: {BODY: GREEN, CAPS: GREEN}}),
     "GR_Sign_Stop_01": _SIGN, "GR_Sign_Yield_01": _SIGN, "GR_Sign_Curve_01": _SIGN,
     "GR_StreetLamp_01": _paint(BLACK_NAME, {BODY: BLACK}, _bodies((GREEN_NAME, GREEN), (GREY_NAME, GREY), (BROWN_NAME, BROWN))),
-    "GR_TrafficLight_01": _paint("Red lit", {BODY: YELLOW, RED_LENS: "label_red", AMBER_LENS: "copper", GREEN_LENS: "book_green",
-                                             POST: "office_dark"},
-                                 {"Amber lit": {RED_LENS: "book_red", AMBER_LENS: "glow_amber"},
-                                  "Green lit": {RED_LENS: "book_red", GREEN_LENS: "glow_green"},
-                                  "Black head": {BODY: BLACK}, "Green head": {BODY: GREEN}}),
+    "GR_TrafficLight_01": _paint(RED_LIT_NAME, {BODY: YELLOW, RED_LENS: RED_ON, AMBER_LENS: AMBER_OFF, GREEN_LENS: GREEN_OFF,
+                                             POST: DARK_POLE},
+                                 _SIGNAL_PRESETS),
     "GR_ParkingMeter_01": _paint(DARK_GREY, {BODY: IRON}, _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), (BLUE_NAME, BLUE),
                                                                           (RED_NAME, RED))),
     "GR_ParkBench_01": _paint("Wood", {"Slats": NEW}, _bodies(*_STREET_COLOURS, part="Slats")),
@@ -236,7 +266,7 @@ PAINTS_STREET = {
     "GC_OilTank_01": _paint(GREY_NAME, {TANK: GREY, "Legs and pipes": IRON},
                             _bodies((BLACK_NAME, BLACK), (GREEN_NAME, GREEN), (RED_NAME, RED), (WHITE_NAME, WHITE), part=TANK)),
     "GC_PropaneTank_Large_01": _paint(WHITE_NAME, {TANK: WHITE, "Saddles": IRON},
-                                      _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), ("Silver", GALV), part=TANK)),
+                                      _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), (SILVER, GALV), part=TANK)),
     "GC_GasCylinder_01": _paint("Green and white", {BODY: GREEN, SHOULDER: WHITE},
                                 {"Black and white": {BODY: BLACK}, RED_NAME: {BODY: RED, SHOULDER: RED},
                                  "Black and brown": {BODY: BLACK, SHOULDER: BROWN}, GREY_NAME: {BODY: GREY, SHOULDER: GREY}}),
@@ -260,10 +290,10 @@ PAINTS_STREET = {
                            {"Dark stain": {WOOD: DARK_WOOD}, WHITE_NAME: {WOOD: WHITE, LINER: SOFT_BLUE},
                             WEATHERED: {WOOD: OLD, LINER: LINEN}}),
     "GC_FirewoodBasket_01": _paint("Black iron", {CRADLE: IRON, KNOBS: "golden"},
-                                   {BLACK_NAME: {CRADLE: BLACK}, "Copper": {KNOBS: "copper"}, GREY_NAME: {CRADLE: GREY, KNOBS: GREY}}),
+                                   {BLACK_NAME: {CRADLE: BLACK}, "Copper": {KNOBS: AMBER_OFF}, GREY_NAME: {CRADLE: GREY, KNOBS: GREY}}),
     "GC_FlowerPots_01": _paint("Terracotta", {"Pots": "terracotta"},
                                _bodies((WHITE_NAME, WHITE), (GREY_NAME, GREY), (BLUE_NAME, BLUE), (BROWN_NAME, BROWN), part="Pots")),
-    "GC_CharcoalBag_01": _paint("Kraft paper", {"Bag": "teddy", FLAME: "label_red"},
+    "GC_CharcoalBag_01": _paint("Kraft paper", {"Bag": "teddy", FLAME: RED_ON},
                                 {BLACK_NAME: {"Bag": BLACK, FLAME: ORANGE}, WHITE_NAME: {"Bag": WHITE},
                                  BLUE_NAME: {"Bag": BLUE, FLAME: YELLOW}}),
     "GC_CompostBin_01": _paint(GREEN_NAME, {BODY: ROOF, "Lid and hatch": BLACK},
@@ -275,4 +305,18 @@ PAINTS_STREET = {
                                  _bodies((GREEN_NAME, GREEN), (BLACK_NAME, BLACK), (GREY_NAME, GREY), (RED_NAME, RED))),
     "GR_LitterBin_01": _paint(GREEN_NAME, {BODY: GREEN},
                               _bodies((DARK_GREY, IRON), (BLUE_NAME, BLUE), (BROWN_NAME, BROWN), (RED_NAME, RED))),
+    "GR_Sign_DoNotEnter_01": _NEW_SIGN, "GR_Sign_SpeedLimit_01": _NEW_SIGN, "GR_Sign_OneWay_01": _NEW_SIGN,
+    "GR_Sign_NoParking_01": _NEW_SIGN, "GR_Sign_Crossing_01": _NEW_SIGN, "GR_StreetSign_01": _paint(SILVER + " post", {POST: GALV}, _bodies((GREEN_NAME, GREEN), (BLACK_NAME, BLACK), (BROWN_NAME, BROWN), part=POST)),
+    "GR_Sign_Yard_01": _STAKE, "GR_Sign_Warning_01": _STAKE,
+    "GR_RailCrossing_01": _paint(SILVER + " post", {POST: GALV}, _bodies((WHITE_NAME, WHITE), (BLACK_NAME, BLACK), (GREY_NAME, GREY), part=POST)),
+    "GR_FlagPole_01": _paint(SILVER + " pole", {POLE_PART: GALV, "Ball": "golden"},
+                             {WHITE_NAME: {POLE_PART: WHITE}, BLACK_NAME: {POLE_PART: BLACK}, "Bronze": {POLE_PART: AMBER_OFF},
+                              SILVER + " ball": {"Ball": GALV}}),
+    "GR_StreetLamp_Arm_01": _paint(DARK_GREY, {POST: DARK_POLE}, _bodies((SILVER, GALV), *_POLE_COLOURS, part=POST)),
+    "GR_StreetLamp_Double_01": _paint(DARK_GREY, {POST: DARK_POLE}, _bodies(*_POLE_COLOURS, part=POST)),
+    "GR_TrafficLight_Arm_01": _paint(RED_LIT_NAME, {BODY: YELLOW, RED_LENS: RED_ON, AMBER_LENS: AMBER_OFF, GREEN_LENS: GREEN_OFF,
+                                                 POST: DARK_POLE}, _SIGNAL_PRESETS),
+    "GR_TrafficLight_Hanging_01": _paint(RED_LIT_NAME, {BODY: YELLOW, RED_LENS: RED_ON, AMBER_LENS: AMBER_OFF,
+                                                     GREEN_LENS: GREEN_OFF}, _SIGNAL_PRESETS),
+    "GR_ParkingMeter_Double_01": _paint(DARK_GREY, {BODY: IRON}, _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN), (BLUE_NAME, BLUE))),
 }

@@ -104,6 +104,17 @@ def _visor(p, z):
     inlay.ribbon(p, VISOR, outer, inner, -0.497, -0.274, lambda x, up, y: Vector((x, y, up)))
 
 
+def signal_head(p, base):
+    """The three lamps in their boxes, the lowest at height `base`, facing front with its back at y -0.095."""
+    for i, lens in enumerate((GREEN_DARK, AMBER_DARK, RED_LIT)):
+        z0 = base + i * 0.3435
+        block(p, HEAD, (-0.17, -0.275, z0), (0.17, -0.095, z0 + 0.3455), cut=0.014)
+        mid = z0 + 0.168
+        lathe(p, VISOR, [(-0.282, 0.122), (-0.273, 0.122)], centre=(0.0, mid), axis="y", n=14)
+        lathe(p, lens, [(-0.296, 0.085), (-0.29, 0.103), (-0.28, 0.103)], centre=(0.0, mid), axis="y", n=14)
+        _visor(p, mid)
+
+
 @piece("TrafficLight")
 def traffic_light():
     """A three-lamp signal on a post: red over amber over green, each lens under its visor, the head carried by two brackets."""
@@ -116,13 +127,7 @@ def traffic_light():
     for z0, z1 in ((2.955, 2.995), (4.005, 4.045)):
         block(p, POLE, (-0.05, -0.16, z0), (0.05, 0.0, z1), cut=0.006)
         lathe(p, POLE, [(z0 - 0.004, 0.067), (z1 + 0.004, 0.067)], n=12)
-    for i, lens in enumerate((GREEN_DARK, AMBER_DARK, RED_LIT)):
-        z0 = 2.99 + i * 0.3435
-        block(p, HEAD, (-0.17, -0.275, z0), (0.17, -0.095, z0 + 0.3455), cut=0.014)
-        mid = z0 + 0.168
-        lathe(p, VISOR, [(-0.282, 0.122), (-0.273, 0.122)], centre=(0.0, mid), axis="y", n=14)
-        lathe(p, lens, [(-0.296, 0.085), (-0.29, 0.103), (-0.28, 0.103)], centre=(0.0, mid), axis="y", n=14)
-        _visor(p, mid)
+    signal_head(p, 2.99)
     block(p, HEAD, (-0.055, -0.108, 0.98), (0.055, -0.045, 1.14), cut=0.008)
     lathe(p, GALV, [(-0.122, 0.024), (-0.104, 0.024)], centre=(0.0, 1.04), axis="y", n=10)
     return p
@@ -148,6 +153,14 @@ def _meter_face(p):
     inlay.slab(p, IRON, _meter_outline(), inlay.plane((0, -0.07, 0), (1, 0, 0), (0, 0, 1)), 0.016, marks)
 
 
+def meter_head(p):
+    """One meter head, its foot at height 1.17: the case, the face and the winding knob."""
+    prism(p, IRON, _meter_outline(), -0.056, 0.07, plane="y")
+    _meter_face(p)
+    lathe(p, GALV, [(0.084, 0.012), (0.096, 0.012)], centre=(0.0, 1.265), axis="x", n=8)
+    lathe(p, GALV, [(0.095, 0.026), (0.108, 0.026)], centre=(0.0, 1.265), axis="x", n=8)
+
+
 @piece("ParkingMeter")
 def parking_meter():
     """A single-space parking meter on its post, dial and coin slot facing the front, a winding knob on the side."""
@@ -156,10 +169,7 @@ def parking_meter():
     _bolts(p, GALV, [(0.048 * cos(a), 0.048 * sin(a)) for a in (pi / 4, 3 * pi / 4, 5 * pi / 4, 7 * pi / 4)], 0.018, 0.009)
     lathe(p, IRON, [(0.015, 0.03), (1.13, 0.03)], n=10)
     lathe(p, IRON, [(1.11, 0.034), (1.135, 0.052), (1.165, 0.052), (1.18, 0.04)], n=10)
-    prism(p, IRON, _meter_outline(), -0.056, 0.07, plane="y")
-    _meter_face(p)
-    lathe(p, GALV, [(0.084, 0.012), (0.096, 0.012)], centre=(0.0, 1.265), axis="x", n=8)
-    lathe(p, GALV, [(0.095, 0.026), (0.108, 0.026)], centre=(0.0, 1.265), axis="x", n=8)
+    meter_head(p)
     return p
 
 
