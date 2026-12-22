@@ -4,7 +4,7 @@ Run in Blender:  import runpy; runpy.run_path(r"<repo>/art/scripts/props_farm.py
 Optional global PROP_LIST to build only some, e.g. PROP_LIST = ["barrel", "crate"]. Each exports to
 Assets/Art/<Global or Farm>/Props/<name>.fbx. Props stand in a row along X for looking at.
 
-Sizes are real: a rake is 1.6 m, a barrel 0.9 m tall, a square bale 0.9 x 0.45 x 0.45 m. Every prop is built facing -Y with its
+Sizes are real: a barrel 0.9 m tall, a square bale 0.9 x 0.45 x 0.45 m. Every prop is built facing -Y with its
 origin on the floor at the centre of its base. Add a prop by writing a function that returns a Prop and listing it in PROPS.
 """
 
@@ -23,35 +23,6 @@ for _m in (common, props_lib):
 Prop = props_lib.Prop
 wheel = props_lib.wheel
 gable_roof = props_lib.gable_roof
-
-
-def rake():
-    p = Prop("GT_Rake_01")
-    p.cyl("wood_light", (0, 0, 0.82), 0.016, 1.4, n=6)                                  # from inside the socket (up from z 0.12) to the top
-    p.box("metal_dark", (0, -0.0, 0.03), (0.42, 0.03, 0.03))
-    for i in range(8):
-        p.box("metal_galv", (-0.18 + i * 0.0514, 0.0, 0.035), (0.012, 0.012, 0.07), taper=0.5)
-    p.box("metal_dark", (0, 0, 0.095), (0.036, 0.036, 0.15))                            # the socket: from the head bar (z 0.015-0.045) up to z 0.17
-    return p
-
-
-def shovel():
-    p = Prop("GT_Shovel_01")
-    p.cyl("wood_light", (0, 0, 0.775), 0.016, 1.01, n=6)                                 # from inside the socket (z 0.27) to inside the D handle (z 1.28)
-    p.box("wood_light", (0, 0, 1.28), (0.12, 0.02, 0.03))              # D handle
-    p.box("metal_galv", (0, -0.03, 0.15), (0.22, 0.012, 0.30), taper=0.55)
-    p.box("metal_dark", (0, -0.01, 0.32), (0.035, 0.056, 0.12))                         # the socket: it holds the shaft and touches the blade
-    return p
-
-
-def pitchfork():
-    p = Prop("GT_Pitchfork_01")
-    p.cyl("wood_light", (0, 0, 0.99), 0.016, 1.48, n=6)                                  # from inside the socket (z 0.25) to the top
-    p.box("metal_dark", (0, 0, 0.3), (0.035, 0.035, 0.12))                              # the socket the handle sits in
-    p.box("metal_dark", (0, 0, 0.26), (0.20, 0.014, 0.014))
-    for x in (-0.09, 0.0, 0.09):
-        p.box("metal_dark", (x, 0, 0.13), (0.012, 0.012, 0.26), taper=0.3)
-    return p
 
 
 def barrel():
@@ -444,7 +415,7 @@ def floodlight_stand():
 
 
 PROPS = {
-    "rake": (rake, "Global"), "shovel": (shovel, "Global"), "pitchfork": (pitchfork, "Global"), "barrel": (barrel, "Global"),
+    "barrel": (barrel, "Global"),
     "crate": (crate, "Global"), "milk_can": (milk_can, "Global"), "hay_square": (hay_square, "Global"), "hay_round": (hay_round, "Global"),
     "wheelbarrow": (wheelbarrow, "Global"), "jerrycan": (jerrycan, "Global"), "feed_sack": (feed_sack, "Global"),
     "stool": (stool, "Global"), "firewood": (firewood_stack, "Global"), "firewood_triangle": (firewood_triangle, "Global"), "firewood_small": (firewood_small, "Global"),
