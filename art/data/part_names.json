@@ -1712,7 +1712,8 @@
  "GR_Road_Manhole_01": {
   "$main": "Asphalt",
   "concrete": "Gutters",
-  "brick": "Shaft brick"
+  "brick": "Shaft brick",
+  "fabric_grey": "Cover frame"
  },
  "GR_Road_RailCrossing_01": {
   "$main": "Asphalt",
@@ -1756,9 +1757,9 @@
  },
  "GR_ManholeCover_01": {
   "$main": "Cover",
-  "office_dark": "Frame",
-  "black": "Lower plate",
-  "grey_suit": "Rings"
+  "fabric_grey": "Frame",
+  "fur_grey": "Rings",
+  "black": "Pick holes"
  },
  "GR_StormGrate_01": {
   "$main": "Pit",
@@ -1769,7 +1770,8 @@
   "$main": "Ballast",
   "dark_brown": "Ties",
   "rust_dark": "Rails",
-  "wood_grey": "Ballast foot"
+  "wood_grey": "Stones",
+  "rock": "Pale stones"
  },
  "GR_RailBuffer_01": {
   "$main": "Bent rails",

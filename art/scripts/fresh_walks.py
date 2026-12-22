@@ -263,9 +263,9 @@ def wheel_stop():
 @piece("ManholeCover")
 def manhole_cover():
     p = Prop("GR_ManholeCover_01")
-    profile = ((0.0, 0.38), (0.022, 0.38), (0.035, 0.366), (0.035, 0.32), (0.0, 0.32))
+    profile = ((0.0, 0.38), (0.022, 0.38), (0.035, 0.366), (0.035, 0.32), (0.034, 0.32), (0.0, 0.32 - road.COVER_TAPER))
     rings = [inlay.ring(24, r, z) for z, r in profile]
-    inlay.shell(p, rings + rings[:1], lambda i, k: CAST)
+    inlay.shell(p, rings + rings[:1], lambda i, k: road.COVER_FRAME)
     road.cover_disc(p, (0.0, 0.0), 0.32, 0.0, 0.034)
     return p
 

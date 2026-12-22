@@ -9,7 +9,7 @@ Parts (size w x d x h m; where; what it sits on):
 - corner: one slab, a quarter ring 3..9 m about the corner (4.5, -4.5).
 - T: one slab 12 x 9 less the two corners; a corner sidewalk (top 0.15) on each, against its curb line.
 - crossroads: one slab 12 x 12 less four corners; four corner sidewalks.
-- manhole: the slab with a 0.84 hole at (1.35, 0); iron frame ring in the hole, its ledge 0.04 down; brick shaft 0.61 inside x 1.45
+- manhole: the slab with a 0.9 hole at (1.35, 0); iron frame ring in the hole, its ledge 0.04 down; brick shaft 0.61 inside x 1.45
   deep hung under the frame, a floor disc in its foot, rungs in its wall; the cover (part) on the ledge, hinged at its +Y edge.
 - rail crossing: asphalt slabs 6 x 1.75 either side of the track; rubber panels fitted to the rails' sides between and beside them,
   down to -0.15; two rails 6 long (the track's section), heads at z 0; a 0.06 flangeway inside each rail.
@@ -224,9 +224,9 @@ def crossroads():
 
 # ===== Manhole ==================================================================================================
 HOLE = (1.35, 0.0)                              # in the middle of one lane
-FRAME_OUT, SEAT, BORE = 0.42, 0.38, 0.305
+FRAME_OUT, SEAT, BORE = 0.45, 0.38, 0.305
 LEDGE, SHAFT_FOOT, SHAFT_FLOOR = -0.04, -1.6, -1.5
-WALL_OUT = 0.405
+WALL_OUT = 0.43
 COURSE, MORTAR = 0.12, 0.015
 BRICK = "brick"
 
@@ -259,10 +259,10 @@ def _rung(p, z, wall_y):
 
 def _frame(p):
     """The iron frame ring in the road, with the ledge the cover rests on."""
-    profile = ((0.0, FRAME_OUT), (-road.SLAB, FRAME_OUT), (-road.SLAB, BORE), (LEDGE, BORE), (LEDGE, SEAT), (0.0, SEAT))
+    profile = ((0.0, FRAME_OUT), (-road.SLAB, FRAME_OUT), (-road.SLAB, BORE), (LEDGE, BORE), (LEDGE, SEAT - road.COVER_TAPER), (0.0, SEAT))
     rings = [inlay.ring(24, r, z, *HOLE) for z, r in profile[::-1]]
     rings.append(rings[0])
-    inlay.shell(p, rings, lambda i, k: road.IRON)
+    inlay.shell(p, rings, lambda i, k: road.COVER_FRAME)
 
 
 @piece("Road_Manhole")

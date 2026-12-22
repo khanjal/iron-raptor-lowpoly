@@ -249,16 +249,31 @@ def straight_rail(p, axis, centre, base, length):
 
 
 # ===== Manhole cover ============================================================================================
+COVER_TAPER = 0.008                             # how much smaller the cover's edge is underneath; the frame's seat matches
+COVER_FRAME, COVER_RING = "fabric_grey", "fur_grey"
 def circle(n, radius, cx=0.0, cy=0.0):
     return inlay.regular(n, radius, cx, cy)
 
 
-def cover_disc(p, centre, radius, z0, z1, colour=IRON, ring=SEAM):
-    """A cast cover: rings of raised pattern as colour and two pick holes, right through its upper plate, over a black one."""
+def cover_disc(p, centre, radius, z0, z1, colour=IRON, ring=COVER_RING):
+    """A cast cover: its edge tapered COVER_TAPER inwards underneath, rings of raised pattern as colour and two pick holes through to a
+    black bottom half way down."""
     cx, cy = centre
     middle = (z0 + z1) / 2
-    plate = [inlay.ring(24, radius, z, cx, cy) for z in (z0, middle)]
-    inlay.shell(p, plate, lambda i, k: colour, caps=(colour, BLACK))      # its black top shows in the pick holes
+    edge = [inlay.ring(24, radius - COVER_TAPER, z0, cx, cy), inlay.ring(24, radius, z1, cx, cy)]
+    inlay.shell(p, edge, lambda i, k: colour, caps=(colour, None))
     marks = [(ring if k % 2 == 0 else colour, circle(24, radius * f, cx, cy)) for k, f in enumerate((0.9, 0.78, 0.55, 0.43, 0.2))]
     holes = [inlay.rect(cx - 0.035, cy + side * 0.66 * radius - 0.012, cx + 0.035, cy + side * 0.66 * radius + 0.012) for side in (-1, 1)]
-    inlay.slab(p, colour, circle(24, radius, cx, cy), lambda x, y: Vector((x, y, z1)), z1 - middle, marks=marks, holes=holes)
+    inlay.inlay(p, colour, circle(24, radius, cx, cy), lambda x, y: Vector((x, y, z1)), marks=marks, holes=holes)
+    for hole in holes:
+        _pit(p, hole, middle, z1, colour)
+
+
+def _pit(p, outline, foot, top, colour):
+    """The walls and black floor of a small rectangular hole."""
+    mid = Vector((sum(x for x, _ in outline) / 4, sum(y for _, y in outline) / 4, 0.0))
+    for (ax, ay), (bx, by) in zip(outline, outline[1:] + outline[:1]):
+        wall = [Vector((ax, ay, top)), Vector((bx, by, top)), Vector((bx, by, foot)), Vector((ax, ay, foot))]
+        inward = mid - (wall[0] + wall[1]) / 2
+        inlay.face_towards(p, colour, wall, (inward.x, inward.y, 0.0))
+    inlay.face_towards(p, BLACK, [Vector((x, y, foot)) for x, y in outline], (0, 0, 1))

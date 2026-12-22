@@ -27253,7 +27253,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 948,
+   "triangles": 654,
    "size": [
     0.76,
     0.035,
@@ -27272,18 +27272,18 @@
     },
     {
      "part": "Frame",
-     "swatch": 130,
-     "hex": "#5C6066"
-    },
-    {
-     "part": "Lower plate",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "swatch": 65,
+     "hex": "#8A8D91"
     },
     {
      "part": "Rings",
-     "swatch": 26,
-     "hex": "#5A5F66"
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Pick holes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -28048,7 +28048,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1576,
+   "triangles": 1871,
    "size": [
     3.6,
     0.425,
@@ -28076,9 +28076,14 @@
      "hex": "#6B3A28"
     },
     {
-     "part": "Ballast foot",
+     "part": "Stones",
      "swatch": 38,
      "hex": "#8B8578"
+    },
+    {
+     "part": "Pale stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
     }
    ]
   },
@@ -28221,7 +28226,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2756,
+   "triangles": 2414,
    "size": [
     6.0,
     1.6,
@@ -28264,6 +28269,11 @@
      "part": "Gutters",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Cover frame",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },

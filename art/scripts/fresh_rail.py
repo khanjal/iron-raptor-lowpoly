@@ -6,8 +6,8 @@ rail crossing. The track runs along Y and stands on z 0 with its rail heads at z
 whose rail heads are level with the road, it is placed at z -0.425.
 
 Parts (size w x d x h m; where; what it sits on):
-- track: ballast bed 3.6 wide at the ground, 3.1 at its top z 0.235, stones on it; five ties 2.6 x 0.23 x 0.18 from z 0.08 at 0.6,
-  the first 0.3 from the end; under each rail a plate 0.3 x 0.16 x 0.015 on the tie; rails 3.0 long on the plates; two spikes a side.
+- track: ballast bed 3.6 wide at the ground, 3.1 at its top z 0.235, pebbles on it between the ties; five ties 2.6 x 0.23 x 0.18 from z 0.08 at 0.6,
+  the first 0.3 from the end; under each rail a plate 0.3 x 0.16 x 0.015 on the tie; rails 3.0 long on the plates; one spike each side.
 - buffer: z 0 is the top of the track's rails (place it at z 0.425). Under each side a rail bent from lying forward to upright; a strut
   rail from the post down to the back; the beam 2.4 x 0.2 x 0.25 across the fronts of the posts (top 1.3); two buffers on it.
 - gate: a base plate and post; the machine box on the post; an axle out of the box's front; on it (part Arm) the hub, the 4 m arm,
@@ -18,7 +18,6 @@ Parts (size w x d x h m; where; what it sits on):
   wing walls splayed from each headwall.
 """
 
-from math import cos, pi, sin
 from pathlib import Path
 import random
 import sys
@@ -42,30 +41,44 @@ TIE_TOP = TIE_FOOT + TIE_HEIGHT
 RAIL_FOOT = TIE_TOP + PLATE_HEIGHT
 TRACK_TOP = RAIL_FOOT + road.RAIL_HEIGHT
 TIE_STEP = 0.6
-STONES = ("rock", "fur_grey", "concrete", "wood_grey")
+BED, STONES = "dead_wood", ("wood_grey", "wood_grey", "rock")
+STONE_COUNT, TIE_WIDE = 94, 0.23
 
 
-def _stone(p, rng, x, y):
+def _pebble(p, rng, x, y, radius):
+    """A low rounded stone of five or six sides with a flat top, its foot sunk into the bed."""
     # seeded modelling variation, not security
-    size = rng.uniform(0.04, 0.085)  # NOSONAR
-    turn = rng.uniform(0.0, 2.0)  # NOSONAR
-    base = [(x + size * cos(turn + j * 2 * pi / 3), y + size * sin(turn + j * 2 * pi / 3), BALLAST_TOP - 0.01) for j in range(3)]
-    tip = (x, y, BALLAST_TOP + size * 0.55)
+    sides = 5 + rng.randrange(2)  # NOSONAR
+    turn = rng.uniform(0.0, 360.0)  # NOSONAR
+    high = radius * rng.uniform(0.3, 0.45)  # NOSONAR
     colour = rng.choice(STONES)  # NOSONAR
-    for a, b in zip(base, base[1:] + base[:1]):
-        inlay.face(p, colour, [a, b, tip])
-    inlay.face(p, colour, base[::-1])
+    foot = inlay.ring(sides, radius, BALLAST_TOP - 0.008, x, y, turn)
+    top = inlay.ring(sides, radius * 0.62, BALLAST_TOP + high, x, y, turn)
+    inlay.shell(p, [foot, top], lambda i, k: colour)
+    inlay.face(p, colour, top)
+
+
+def _clear(x, y, radius, placed):
+    """Whether a stone here lies on no tie, under no rail and not on another stone."""
+    ties = [-TRACK_HALF + TIE_STEP / 2 + TIE_STEP * k for k in range(5)]
+    on_tie = abs(x) < 1.3 + radius and any(abs(y - t) < TIE_WIDE / 2 + radius for t in ties)
+    under_rail = abs(abs(x) - road.RAIL_CENTRE) < road.FOOT_HALF + radius
+    return not on_tie and not under_rail and all((x - u) ** 2 + (y - v) ** 2 > (0.9 * (radius + r)) ** 2 for u, v, r in placed)
 
 
 def _ballast(p):
     bed = [(-BALLAST_FOOT, 0.0), (BALLAST_FOOT, 0.0), (BALLAST_HEAD, BALLAST_TOP), (-BALLAST_HEAD, BALLAST_TOP)]
-    road.extrude(p, road.along_y(bed, (-TRACK_HALF, TRACK_HALF)), lambda i, k: "dead_wood" if k >= 0 else "wood_grey")
+    road.extrude(p, road.along_y(bed, (-TRACK_HALF, TRACK_HALF)), lambda i, k: BED)
     rng = random.Random(11)  # NOSONAR: seeded modelling variation
-    for i in range(12):
-        for j in range(12):
-            x = -1.48 + 2.96 * (i + rng.uniform(0.1, 0.9)) / 12  # NOSONAR
-            y = -1.41 + 2.82 * (j + rng.uniform(0.1, 0.9)) / 12  # NOSONAR
-            _stone(p, rng, x, y)
+    placed = []
+    while len(placed) < STONE_COUNT:
+        # seeded modelling variation, not security
+        radius = rng.uniform(0.04, 0.07)  # NOSONAR
+        x = rng.uniform(radius - 1.5, 1.5 - radius)  # NOSONAR
+        y = rng.uniform(radius - TRACK_HALF, TRACK_HALF - radius)  # NOSONAR
+        if _clear(x, y, radius, placed):
+            placed.append((x, y, radius))
+            _pebble(p, rng, x, y, radius)
 
 
 def _fastening(p, x, y):
@@ -73,8 +86,8 @@ def _fastening(p, x, y):
     block(p, IRON, (x - 0.15, y - 0.08, TIE_TOP), (x + 0.15, y + 0.08, RAIL_FOOT))
     for side in (-1, 1):
         u = x + side * (road.FOOT_HALF + 0.008)
-        for v in (y - 0.045, y + 0.045):
-            block(p, "rust", (u - 0.014, v - 0.018, RAIL_FOOT - 0.004), (u + 0.014, v + 0.018, RAIL_FOOT + 0.022))
+        v = y + side * 0.045
+        block(p, "rust", (u - 0.014, v - 0.018, RAIL_FOOT - 0.004), (u + 0.014, v + 0.018, RAIL_FOOT + 0.022))
 
 
 @piece("RailTrack")
@@ -83,7 +96,7 @@ def track():
     _ballast(p)
     for k in range(5):
         y = -TRACK_HALF + TIE_STEP / 2 + TIE_STEP * k
-        block(p, "dark_brown", (-1.3, y - 0.115, TIE_FOOT), (1.3, y + 0.115, TIE_TOP), cut=0.012)
+        block(p, "dark_brown", (-1.3, y - TIE_WIDE / 2, TIE_FOOT), (1.3, y + TIE_WIDE / 2, TIE_TOP))
         for side in (-1, 1):
             _fastening(p, side * road.RAIL_CENTRE, y)
     for side in (-1, 1):
