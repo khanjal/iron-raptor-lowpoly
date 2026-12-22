@@ -1,0 +1,47 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "AD_GreyPod_01",
+ "space": "blender",
+ "parts": {
+  "Front": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.3048,
+    1.853
+   ],
+   "limit": -55,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Bed": {
+   "kind": "light",
+   "position": [
+    -0.0,
+    -0.2198,
+    1.3609
+   ],
+   "colour": "green",
+   "range": 1.125,
+   "intensity": 0.25,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Hum": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "event": "pod_hum",
+   "loop": true,
+   "loudness": 0.2,
+   "when": "on"
+  }
+ }
+}

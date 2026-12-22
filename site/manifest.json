@@ -154107,6 +154107,686 @@
    ]
   },
   {
+   "id": "AD_EnergyConsole_01",
+   "name": "Energy light harp",
+   "type": "sci-fi/energy-tech/console",
+   "tags": [
+    "alien",
+    "amber",
+    "being",
+    "crystal",
+    "device",
+    "energy",
+    "graphite",
+    "green",
+    "harp",
+    "horns",
+    "lyre",
+    "new",
+    "rods",
+    "sci-fi",
+    "silver-and-blue",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1696,
+   "size": [
+    1.119,
+    1.302,
+    0.594
+   ],
+   "glb": "models/AD_EnergyConsole_01.glb",
+   "thumb": "thumbs/AD_EnergyConsole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_EnergyConsole_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Horns",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripes and base",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Crystals and rods",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Bright tips",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver and blue",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6E4FA0",
+      "14": "#B98CFF",
+      "151": "#E6FFFB",
+      "132": "#8660C8"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6B3A28",
+      "14": "#FFB938",
+      "151": "#E6FFFB",
+      "132": "#E8922A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#3F5F46",
+      "14": "#5DF28A",
+      "151": "#E6FFFB",
+      "132": "#7FA98A"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "2": "#5C6066",
+      "40": "#1B1B1E",
+      "14": "#6FE8E0",
+      "151": "#E6FFFB",
+      "132": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#2F5F8F",
+      "14": "#1E2A33",
+      "151": "#B8BBBE",
+      "132": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_EnergyGate_01",
+   "name": "Energy flame gateway",
+   "type": "sci-fi/energy-tech/gateway",
+   "tags": [
+    "alien",
+    "amber",
+    "arch",
+    "being",
+    "crystal",
+    "device",
+    "door",
+    "energy",
+    "flames",
+    "graphite",
+    "green",
+    "light",
+    "new",
+    "portal",
+    "sci-fi",
+    "silver-and-blue",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1736,
+   "size": [
+    2.4,
+    3.303,
+    0.723
+   ],
+   "glb": "models/AD_EnergyGate_01.glb",
+   "thumb": "thumbs/AD_EnergyGate_01.png",
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.2,
+      -0.0
+     ],
+     "limit": -2.86,
+     "rest": 0.0,
+     "label": "Field",
+     "short": "Field",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_EnergyGate_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Ribs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripes and base",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Crystals",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Bright tips",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver and blue",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6E4FA0",
+      "14": "#B98CFF",
+      "151": "#E6FFFB",
+      "132": "#8660C8"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6B3A28",
+      "14": "#FFB938",
+      "151": "#E6FFFB",
+      "132": "#E8922A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#3F5F46",
+      "14": "#5DF28A",
+      "151": "#E6FFFB",
+      "132": "#7FA98A"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "2": "#5C6066",
+      "40": "#1B1B1E",
+      "14": "#6FE8E0",
+      "151": "#E6FFFB",
+      "132": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#2F5F8F",
+      "14": "#1E2A33",
+      "151": "#B8BBBE",
+      "132": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_EnergyLamp_01",
+   "name": "Energy light cradle",
+   "type": "sci-fi/energy-tech/lamp",
+   "tags": [
+    "alien",
+    "amber",
+    "being",
+    "crystal",
+    "device",
+    "energy",
+    "flame",
+    "floor",
+    "graphite",
+    "green",
+    "light",
+    "new",
+    "ribs",
+    "sci-fi",
+    "silver-and-blue",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1020,
+   "size": [
+    0.577,
+    1.401,
+    0.577
+   ],
+   "glb": "models/AD_EnergyLamp_01.glb",
+   "thumb": "thumbs/AD_EnergyLamp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_EnergyLamp_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Ribs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripes and base",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Crystals",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Bright tips",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver and blue",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6E4FA0",
+      "14": "#B98CFF",
+      "151": "#E6FFFB",
+      "132": "#8660C8"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6B3A28",
+      "14": "#FFB938",
+      "151": "#E6FFFB",
+      "132": "#E8922A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#3F5F46",
+      "14": "#5DF28A",
+      "151": "#E6FFFB",
+      "132": "#7FA98A"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "2": "#5C6066",
+      "40": "#1B1B1E",
+      "14": "#6FE8E0",
+      "151": "#E6FFFB",
+      "132": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#2F5F8F",
+      "14": "#1E2A33",
+      "151": "#B8BBBE",
+      "132": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_EnergyShard_01",
+   "name": "Energy hand shard",
+   "type": "sci-fi/energy-tech/shard",
+   "tags": [
+    "alien",
+    "amber",
+    "being",
+    "crystal",
+    "device",
+    "energy",
+    "graphite",
+    "green",
+    "grip",
+    "handheld",
+    "new",
+    "sci-fi",
+    "silver-and-blue",
+    "tool",
+    "unlit",
+    "violet",
+    "wand"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 812,
+   "size": [
+    0.12,
+    0.319,
+    0.106
+   ],
+   "glb": "models/AD_EnergyShard_01.glb",
+   "thumb": "thumbs/AD_EnergyShard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_EnergyShard_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Ribs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripes and base",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Crystal",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Bright tips",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver and blue",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6E4FA0",
+      "14": "#B98CFF",
+      "151": "#E6FFFB",
+      "132": "#8660C8"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6B3A28",
+      "14": "#FFB938",
+      "151": "#E6FFFB",
+      "132": "#E8922A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#3F5F46",
+      "14": "#5DF28A",
+      "151": "#E6FFFB",
+      "132": "#7FA98A"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "2": "#5C6066",
+      "40": "#1B1B1E",
+      "14": "#6FE8E0",
+      "151": "#E6FFFB",
+      "132": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#2F5F8F",
+      "14": "#1E2A33",
+      "151": "#B8BBBE",
+      "132": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_EnergyVessel_01",
+   "name": "Energy traveling vessel",
+   "type": "sci-fi/energy-tech/vessel",
+   "tags": [
+    "alien",
+    "amber",
+    "being",
+    "carry",
+    "device",
+    "energy",
+    "flame",
+    "flask",
+    "glass",
+    "graphite",
+    "green",
+    "lantern",
+    "lid",
+    "new",
+    "sci-fi",
+    "silver-and-blue",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1132,
+   "size": [
+    0.415,
+    0.851,
+    0.424
+   ],
+   "glb": "models/AD_EnergyVessel_01.glb",
+   "thumb": "thumbs/AD_EnergyVessel_01.png",
+   "parts": {
+    "Cap": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.566,
+      -0.066
+     ],
+     "limit": -100,
+     "rest": 0.0,
+     "label": "Cap",
+     "short": "Cap",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_EnergyVessel_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Ribs and loop",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripes and base",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Flame",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Bright tips",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver and blue",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6E4FA0",
+      "14": "#B98CFF",
+      "151": "#E6FFFB",
+      "132": "#8660C8"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "40": "#6B3A28",
+      "14": "#FFB938",
+      "151": "#E6FFFB",
+      "132": "#E8922A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#3F5F46",
+      "14": "#5DF28A",
+      "151": "#E6FFFB",
+      "132": "#7FA98A"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "2": "#5C6066",
+      "40": "#1B1B1E",
+      "14": "#6FE8E0",
+      "151": "#E6FFFB",
+      "132": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#2F5F8F",
+      "14": "#1E2A33",
+      "151": "#B8BBBE",
+      "132": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
    "id": "SG_BeamPistol_01",
    "name": "Beam pistol",
    "type": "sci-fi/gadget/beam",
@@ -160262,24 +160942,24 @@
    "tags": [
     "brass",
     "clockwork",
+    "cream",
     "device",
     "field",
     "gadget",
     "gear",
     "handheld",
     "horn",
-    "iron",
     "lure",
     "new",
-    "olive",
     "orange",
     "prop",
-    "red",
     "salvage",
     "sci-fi",
+    "silver",
     "toy",
     "trap",
-    "windup"
+    "windup",
+    "yellow"
    ],
    "rigged": false,
    "interactive": true,
@@ -160359,7 +161039,7 @@
      }
     },
     {
-     "name": "Olive",
+     "name": "Yellow",
      "hex": "#E0B83A",
      "swap": {
       "27": "#E0B83A",
@@ -160370,7 +161050,7 @@
      }
     },
     {
-     "name": "Red",
+     "name": "Cream",
      "hex": "#EBDDB5",
      "swap": {
       "27": "#EBDDB5",
@@ -160381,7 +161061,7 @@
      }
     },
     {
-     "name": "Iron",
+     "name": "Silver",
      "hex": "#A9B4BC",
      "swap": {
       "27": "#A9B4BC",
@@ -161027,6 +161707,3458 @@
       "27": "#7FA98A",
       "70": "#D4AF37",
       "2": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_GreyCase_01",
+   "name": "Grey sample egg",
+   "type": "sci-fi/grey-tech/case",
+   "tags": [
+    "alien",
+    "blue",
+    "case",
+    "device",
+    "glass",
+    "graphite",
+    "grey",
+    "lid",
+    "new",
+    "sage",
+    "sand",
+    "sci-fi",
+    "specimen",
+    "unlit",
+    "vials",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2216,
+   "size": [
+    0.362,
+    0.342,
+    0.306
+   ],
+   "glb": "models/AD_GreyCase_01.glb",
+   "thumb": "thumbs/AD_GreyCase_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.165,
+      -0.147
+     ],
+     "limit": -105,
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_GreyCase_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Seams and legs",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Lining and feet",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "43": "#EDEDE8",
+      "130": "#B8BBBE",
+      "88": "#A9B4BC",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "43": "#5C6066",
+      "130": "#1B1B1E",
+      "88": "#4A525A",
+      "105": "#5DF28A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#E6DFCF",
+     "swap": {
+      "43": "#E6DFCF",
+      "130": "#7A5A44",
+      "88": "#C49A5E",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "43": "#8FAEC4",
+      "130": "#2B3A55",
+      "88": "#B8BBBE",
+      "105": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B5A4",
+     "swap": {
+      "43": "#A9B5A4",
+      "130": "#5C6066",
+      "88": "#9EA3A6",
+      "105": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_GreyConsole_01",
+   "name": "Grey palm console",
+   "type": "sci-fi/grey-tech/console",
+   "tags": [
+    "alien",
+    "blue",
+    "device",
+    "egg",
+    "graphite",
+    "grey",
+    "hand",
+    "new",
+    "pad",
+    "sage",
+    "sand",
+    "sci-fi",
+    "screen",
+    "terminal",
+    "unlit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1340,
+   "size": [
+    0.523,
+    0.968,
+    0.55
+   ],
+   "glb": "models/AD_GreyConsole_01.glb",
+   "thumb": "thumbs/AD_GreyConsole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_GreyConsole_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Seams and legs",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Palm pad",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "43": "#EDEDE8",
+      "130": "#B8BBBE",
+      "88": "#A9B4BC",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "43": "#5C6066",
+      "130": "#1B1B1E",
+      "88": "#4A525A",
+      "105": "#5DF28A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#E6DFCF",
+     "swap": {
+      "43": "#E6DFCF",
+      "130": "#7A5A44",
+      "88": "#C49A5E",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "43": "#8FAEC4",
+      "130": "#2B3A55",
+      "88": "#B8BBBE",
+      "105": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B5A4",
+     "swap": {
+      "43": "#A9B5A4",
+      "130": "#5C6066",
+      "88": "#9EA3A6",
+      "105": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_GreyPod_01",
+   "name": "Grey sleeping egg",
+   "type": "sci-fi/grey-tech/pod",
+   "tags": [
+    "alien",
+    "blue",
+    "capsule",
+    "device",
+    "glass",
+    "graphite",
+    "grey",
+    "new",
+    "sage",
+    "sand",
+    "sci-fi",
+    "sleep",
+    "sleeper",
+    "stasis",
+    "unlit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2032,
+   "size": [
+    1.018,
+    1.875,
+    1.019
+   ],
+   "glb": "models/AD_GreyPod_01.glb",
+   "thumb": "thumbs/AD_GreyPod_01.png",
+   "parts": {
+    "Front": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.853,
+      -0.3048
+     ],
+     "limit": -55,
+     "rest": 0.0,
+     "label": "Front",
+     "short": "Front",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_GreyPod_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Seams and legs",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Bed and feet",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "43": "#EDEDE8",
+      "130": "#B8BBBE",
+      "88": "#A9B4BC",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "43": "#5C6066",
+      "130": "#1B1B1E",
+      "88": "#4A525A",
+      "105": "#5DF28A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#E6DFCF",
+     "swap": {
+      "43": "#E6DFCF",
+      "130": "#7A5A44",
+      "88": "#C49A5E",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "43": "#8FAEC4",
+      "130": "#2B3A55",
+      "88": "#B8BBBE",
+      "105": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B5A4",
+     "swap": {
+      "43": "#A9B5A4",
+      "130": "#5C6066",
+      "88": "#9EA3A6",
+      "105": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_GreyProbe_01",
+   "name": "Grey probe in its rest",
+   "type": "sci-fi/grey-tech/probe",
+   "tags": [
+    "alien",
+    "bead",
+    "blue",
+    "cup",
+    "device",
+    "egg",
+    "graphite",
+    "grey",
+    "handheld",
+    "medical",
+    "new",
+    "sage",
+    "sand",
+    "sci-fi",
+    "tool",
+    "unlit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 980,
+   "size": [
+    0.112,
+    0.117,
+    0.292
+   ],
+   "glb": "models/AD_GreyProbe_01.glb",
+   "thumb": "thumbs/AD_GreyProbe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_GreyProbe_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Handle and cup",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Seams and legs",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Feet and base",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "43": "#EDEDE8",
+      "130": "#B8BBBE",
+      "88": "#A9B4BC",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "43": "#5C6066",
+      "130": "#1B1B1E",
+      "88": "#4A525A",
+      "105": "#5DF28A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#E6DFCF",
+     "swap": {
+      "43": "#E6DFCF",
+      "130": "#7A5A44",
+      "88": "#C49A5E",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "43": "#8FAEC4",
+      "130": "#2B3A55",
+      "88": "#B8BBBE",
+      "105": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B5A4",
+     "swap": {
+      "43": "#A9B5A4",
+      "130": "#5C6066",
+      "88": "#9EA3A6",
+      "105": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_GreyTable_01",
+   "name": "Grey examination table",
+   "type": "sci-fi/grey-tech/table",
+   "tags": [
+    "alien",
+    "arm",
+    "bed",
+    "blue",
+    "device",
+    "egg",
+    "exam",
+    "graphite",
+    "grey",
+    "lamp",
+    "medical",
+    "new",
+    "sage",
+    "sand",
+    "sci-fi",
+    "tools",
+    "unlit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2440,
+   "size": [
+    0.895,
+    1.588,
+    1.9
+   ],
+   "glb": "models/AD_GreyTable_01.glb",
+   "thumb": "thumbs/AD_GreyTable_01.png",
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.385,
+      0.66,
+      -0.1
+     ],
+     "limit": 50,
+     "rest": 0.0,
+     "label": "Arm",
+     "short": "Arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_GreyTable_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Seams and legs",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Pad and feet",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "43": "#EDEDE8",
+      "130": "#B8BBBE",
+      "88": "#A9B4BC",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "43": "#5C6066",
+      "130": "#1B1B1E",
+      "88": "#4A525A",
+      "105": "#5DF28A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#E6DFCF",
+     "swap": {
+      "43": "#E6DFCF",
+      "130": "#7A5A44",
+      "88": "#C49A5E",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "43": "#8FAEC4",
+      "130": "#2B3A55",
+      "88": "#B8BBBE",
+      "105": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B5A4",
+     "swap": {
+      "43": "#A9B5A4",
+      "130": "#5C6066",
+      "88": "#9EA3A6",
+      "105": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_InsectoidBeacon_01",
+   "name": "Insectoid hive beacon",
+   "type": "sci-fi/insectoid-tech/beacon",
+   "tags": [
+    "alien",
+    "blue",
+    "bone",
+    "comb",
+    "device",
+    "green-shell",
+    "hive",
+    "insectoid",
+    "light",
+    "new",
+    "rust",
+    "sci-fi",
+    "signal",
+    "unlit",
+    "violet",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2496,
+   "size": [
+    0.659,
+    1.723,
+    0.659
+   ],
+   "glb": "models/AD_InsectoidBeacon_01.glb",
+   "thumb": "thumbs/AD_InsectoidBeacon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_InsectoidBeacon_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    },
+    {
+     "part": "Inner shell",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Comb",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green shell",
+     "hex": "#2F8F5A",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "128": "#9A5A3A",
+      "50": "#6B3A28",
+      "17": "#E8DDBE",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2E4A7A",
+     "swap": {
+      "128": "#2E4A7A",
+      "50": "#2B3A55",
+      "17": "#B8BBBE",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Bone",
+     "hex": "#C49A5E",
+     "swap": {
+      "128": "#C49A5E",
+      "50": "#7A5A44",
+      "17": "#4A3322",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "128": "#6E4FA0",
+      "50": "#5A2E6B",
+      "17": "#E8DDBE",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F8F5A",
+     "swap": {
+      "128": "#2F8F5A",
+      "50": "#4F7A32",
+      "17": "#E8DDBE",
+      "107": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_InsectoidConsole_01",
+   "name": "Insectoid cell console",
+   "type": "sci-fi/insectoid-tech/console",
+   "tags": [
+    "alien",
+    "blue",
+    "bone",
+    "cells",
+    "desk",
+    "device",
+    "green-shell",
+    "hive",
+    "honeycomb",
+    "insectoid",
+    "legs",
+    "light",
+    "new",
+    "rust",
+    "sci-fi",
+    "shell",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2436,
+   "size": [
+    1.208,
+    1.206,
+    0.837
+   ],
+   "glb": "models/AD_InsectoidConsole_01.glb",
+   "thumb": "thumbs/AD_InsectoidConsole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_InsectoidConsole_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    },
+    {
+     "part": "Inner shell",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Cells",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green shell",
+     "hex": "#2F8F5A",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "128": "#9A5A3A",
+      "50": "#6B3A28",
+      "17": "#E8DDBE",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2E4A7A",
+     "swap": {
+      "128": "#2E4A7A",
+      "50": "#2B3A55",
+      "17": "#B8BBBE",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Bone",
+     "hex": "#C49A5E",
+     "swap": {
+      "128": "#C49A5E",
+      "50": "#7A5A44",
+      "17": "#4A3322",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "128": "#6E4FA0",
+      "50": "#5A2E6B",
+      "17": "#E8DDBE",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F8F5A",
+     "swap": {
+      "128": "#2F8F5A",
+      "50": "#4F7A32",
+      "17": "#E8DDBE",
+      "107": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_InsectoidCradle_01",
+   "name": "Insectoid egg cradle",
+   "type": "sci-fi/insectoid-tech/cradle",
+   "tags": [
+    "alien",
+    "blue",
+    "bone",
+    "device",
+    "egg",
+    "green-shell",
+    "hive",
+    "insectoid",
+    "larva",
+    "light",
+    "nest",
+    "new",
+    "rust",
+    "sci-fi",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2266,
+   "size": [
+    0.929,
+    1.098,
+    0.807
+   ],
+   "glb": "models/AD_InsectoidCradle_01.glb",
+   "thumb": "thumbs/AD_InsectoidCradle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_InsectoidCradle_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    },
+    {
+     "part": "Inner shell",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Larva",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Cells and resin",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green shell",
+     "hex": "#2F8F5A",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "128": "#9A5A3A",
+      "50": "#6B3A28",
+      "17": "#E8DDBE",
+      "33": "#E9DCC0",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2E4A7A",
+     "swap": {
+      "128": "#2E4A7A",
+      "50": "#2B3A55",
+      "17": "#B8BBBE",
+      "33": "#A9B5A4",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Bone",
+     "hex": "#C49A5E",
+     "swap": {
+      "128": "#C49A5E",
+      "50": "#7A5A44",
+      "17": "#4A3322",
+      "33": "#F2EBDD",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "128": "#6E4FA0",
+      "50": "#5A2E6B",
+      "17": "#E8DDBE",
+      "33": "#A9B5A4",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F8F5A",
+     "swap": {
+      "128": "#2F8F5A",
+      "50": "#4F7A32",
+      "17": "#E8DDBE",
+      "33": "#E9DCC0",
+      "107": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_InsectoidStinger_01",
+   "name": "Insectoid stinger injector",
+   "type": "sci-fi/insectoid-tech/injector",
+   "tags": [
+    "alien",
+    "blue",
+    "bone",
+    "claw",
+    "device",
+    "green-shell",
+    "handheld",
+    "insectoid",
+    "new",
+    "rust",
+    "sci-fi",
+    "sting",
+    "syringe",
+    "tool",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1072,
+   "size": [
+    0.132,
+    0.205,
+    0.462
+   ],
+   "glb": "models/AD_InsectoidStinger_01.glb",
+   "thumb": "thumbs/AD_InsectoidStinger_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    },
+    {
+     "part": "Inner shell",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Claws and sting",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Sac",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green shell",
+     "hex": "#2F8F5A",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "128": "#9A5A3A",
+      "50": "#6B3A28",
+      "17": "#E8DDBE",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2E4A7A",
+     "swap": {
+      "128": "#2E4A7A",
+      "50": "#2B3A55",
+      "17": "#B8BBBE",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Bone",
+     "hex": "#C49A5E",
+     "swap": {
+      "128": "#C49A5E",
+      "50": "#7A5A44",
+      "17": "#4A3322",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "128": "#6E4FA0",
+      "50": "#5A2E6B",
+      "17": "#E8DDBE",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F8F5A",
+     "swap": {
+      "128": "#2F8F5A",
+      "50": "#4F7A32",
+      "17": "#E8DDBE",
+      "107": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_InsectoidResinJar_01",
+   "name": "Insectoid resin sample jar",
+   "type": "sci-fi/insectoid-tech/jar",
+   "tags": [
+    "alien",
+    "amber",
+    "blue",
+    "bone",
+    "device",
+    "green-shell",
+    "insectoid",
+    "lid",
+    "new",
+    "pod",
+    "resin",
+    "rust",
+    "sci-fi",
+    "seed",
+    "specimen",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1152,
+   "size": [
+    0.229,
+    0.338,
+    0.207
+   ],
+   "glb": "models/AD_InsectoidResinJar_01.glb",
+   "thumb": "thumbs/AD_InsectoidResinJar_01.png",
+   "parts": {
+    "Cap": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.282,
+      -0.052
+     ],
+     "limit": -105,
+     "rest": 0.0,
+     "label": "Cap",
+     "short": "Cap",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_InsectoidResinJar_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    },
+    {
+     "part": "Inner shell",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Cells and resin",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green shell",
+     "hex": "#2F8F5A",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "128": "#9A5A3A",
+      "50": "#6B3A28",
+      "17": "#E8DDBE",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2E4A7A",
+     "swap": {
+      "128": "#2E4A7A",
+      "50": "#2B3A55",
+      "17": "#B8BBBE",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Bone",
+     "hex": "#C49A5E",
+     "swap": {
+      "128": "#C49A5E",
+      "50": "#7A5A44",
+      "17": "#4A3322",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "128": "#6E4FA0",
+      "50": "#5A2E6B",
+      "17": "#E8DDBE",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F8F5A",
+     "swap": {
+      "128": "#2F8F5A",
+      "50": "#4F7A32",
+      "17": "#E8DDBE",
+      "107": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_NordicBed_01",
+   "name": "Nordic healing bed",
+   "type": "sci-fi/nordic-tech/bed",
+   "tags": [
+    "alien",
+    "arches",
+    "device",
+    "green",
+    "healing",
+    "leaf",
+    "light",
+    "medical",
+    "navy",
+    "new",
+    "nordic",
+    "rose",
+    "sci-fi",
+    "silver",
+    "unlit",
+    "white-and-gold"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2280,
+   "size": [
+    0.9,
+    1.515,
+    2.1
+   ],
+   "glb": "models/AD_NordicBed_01.glb",
+   "thumb": "thumbs/AD_NordicBed_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_NordicBed_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Soft leaf",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Light",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Touch stones",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and gold",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "68": "#A9B4BC",
+      "83": "#EDEDE8",
+      "86": "#B8BBBE",
+      "151": "#E6FFFB",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "68": "#5E7F5A",
+      "83": "#B06A3B",
+      "86": "#E6DFCF",
+      "151": "#E6FFFB",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "83": "#C9A94A",
+      "86": "#2E4A7A",
+      "151": "#E6FFFB",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Rose",
+     "hex": "#EFB3AC",
+     "swap": {
+      "68": "#EFB3AC",
+      "83": "#B06A3B",
+      "86": "#F2EBDD",
+      "151": "#E6FFFB",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#F2F2EE",
+     "swap": {
+      "68": "#F2F2EE",
+      "83": "#C9A94A",
+      "86": "#8FAEC4",
+      "151": "#3A3F4A",
+      "14": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_NordicConsole_01",
+   "name": "Nordic harp console",
+   "type": "sci-fi/nordic-tech/console",
+   "tags": [
+    "alien",
+    "desk",
+    "device",
+    "green",
+    "harp",
+    "leaf",
+    "light",
+    "lyre",
+    "navy",
+    "new",
+    "nordic",
+    "rose",
+    "sci-fi",
+    "silver",
+    "strings",
+    "unlit",
+    "white-and-gold"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2486,
+   "size": [
+    1.294,
+    1.501,
+    0.6
+   ],
+   "glb": "models/AD_NordicConsole_01.glb",
+   "thumb": "thumbs/AD_NordicConsole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_NordicConsole_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Leaf veins",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Light",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Touch stones",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and gold",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "68": "#A9B4BC",
+      "83": "#EDEDE8",
+      "86": "#B8BBBE",
+      "151": "#E6FFFB",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "68": "#5E7F5A",
+      "83": "#B06A3B",
+      "86": "#E6DFCF",
+      "151": "#E6FFFB",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "83": "#C9A94A",
+      "86": "#2E4A7A",
+      "151": "#E6FFFB",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Rose",
+     "hex": "#EFB3AC",
+     "swap": {
+      "68": "#EFB3AC",
+      "83": "#B06A3B",
+      "86": "#F2EBDD",
+      "151": "#E6FFFB",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#F2F2EE",
+     "swap": {
+      "68": "#F2F2EE",
+      "83": "#C9A94A",
+      "86": "#8FAEC4",
+      "151": "#3A3F4A",
+      "14": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_NordicGate_01",
+   "name": "Nordic leaf gateway",
+   "type": "sci-fi/nordic-tech/gateway",
+   "tags": [
+    "alien",
+    "arch",
+    "device",
+    "door",
+    "green",
+    "leaf",
+    "light",
+    "navy",
+    "new",
+    "nordic",
+    "portal",
+    "rose",
+    "sci-fi",
+    "silver",
+    "unlit",
+    "white-and-gold"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1836,
+   "size": [
+    2.606,
+    3.381,
+    0.7
+   ],
+   "glb": "models/AD_NordicGate_01.glb",
+   "thumb": "thumbs/AD_NordicGate_01.png",
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.3,
+      -0.0
+     ],
+     "limit": -2.8,
+     "rest": 0.0,
+     "label": "Field",
+     "short": "Field",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_NordicGate_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Leaf veins",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Light",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Touch stones",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and gold",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "68": "#A9B4BC",
+      "83": "#EDEDE8",
+      "86": "#B8BBBE",
+      "151": "#E6FFFB",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "68": "#5E7F5A",
+      "83": "#B06A3B",
+      "86": "#E6DFCF",
+      "151": "#E6FFFB",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "83": "#C9A94A",
+      "86": "#2E4A7A",
+      "151": "#E6FFFB",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Rose",
+     "hex": "#EFB3AC",
+     "swap": {
+      "68": "#EFB3AC",
+      "83": "#B06A3B",
+      "86": "#F2EBDD",
+      "151": "#E6FFFB",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#F2F2EE",
+     "swap": {
+      "68": "#F2F2EE",
+      "83": "#C9A94A",
+      "86": "#8FAEC4",
+      "151": "#3A3F4A",
+      "14": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_NordicLamp_01",
+   "name": "Nordic leaf lamp",
+   "type": "sci-fi/nordic-tech/lamp",
+   "tags": [
+    "alien",
+    "device",
+    "drop",
+    "floor",
+    "green",
+    "lamp",
+    "leaf",
+    "light",
+    "navy",
+    "new",
+    "nordic",
+    "rose",
+    "sci-fi",
+    "silver",
+    "unlit",
+    "white-and-gold"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2064,
+   "size": [
+    0.396,
+    1.601,
+    0.397
+   ],
+   "glb": "models/AD_NordicLamp_01.glb",
+   "thumb": "thumbs/AD_NordicLamp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_NordicLamp_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stems",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Leaf veins",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Light",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Touch stone",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and gold",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "68": "#A9B4BC",
+      "83": "#EDEDE8",
+      "86": "#B8BBBE",
+      "151": "#E6FFFB",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "68": "#5E7F5A",
+      "83": "#B06A3B",
+      "86": "#E6DFCF",
+      "151": "#E6FFFB",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "83": "#C9A94A",
+      "86": "#2E4A7A",
+      "151": "#E6FFFB",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Rose",
+     "hex": "#EFB3AC",
+     "swap": {
+      "68": "#EFB3AC",
+      "83": "#B06A3B",
+      "86": "#F2EBDD",
+      "151": "#E6FFFB",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#F2F2EE",
+     "swap": {
+      "68": "#F2F2EE",
+      "83": "#C9A94A",
+      "86": "#8FAEC4",
+      "151": "#3A3F4A",
+      "14": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_NordicMedallion_01",
+   "name": "Nordic medallion in a case",
+   "type": "sci-fi/nordic-tech/medallion",
+   "tags": [
+    "alien",
+    "amulet",
+    "case",
+    "chain",
+    "device",
+    "green",
+    "leaf",
+    "medallion",
+    "navy",
+    "new",
+    "nordic",
+    "rose",
+    "sci-fi",
+    "silver",
+    "sun",
+    "unlit",
+    "white-and-gold"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1118,
+   "size": [
+    0.18,
+    0.162,
+    0.158
+   ],
+   "glb": "models/AD_NordicMedallion_01.glb",
+   "thumb": "thumbs/AD_NordicMedallion_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.042,
+      -0.059
+     ],
+     "limit": -100.0,
+     "rest": -100.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_NordicMedallion_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Lining",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Light",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Disc gem",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and gold",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "68": "#A9B4BC",
+      "83": "#EDEDE8",
+      "86": "#B8BBBE",
+      "151": "#E6FFFB",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "68": "#5E7F5A",
+      "83": "#B06A3B",
+      "86": "#E6DFCF",
+      "151": "#E6FFFB",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "83": "#C9A94A",
+      "86": "#2E4A7A",
+      "151": "#E6FFFB",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Rose",
+     "hex": "#EFB3AC",
+     "swap": {
+      "68": "#EFB3AC",
+      "83": "#B06A3B",
+      "86": "#F2EBDD",
+      "151": "#E6FFFB",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#F2F2EE",
+     "swap": {
+      "68": "#F2F2EE",
+      "83": "#C9A94A",
+      "86": "#8FAEC4",
+      "151": "#3A3F4A",
+      "14": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_ReptilianBlaster_01",
+   "name": "Reptilian claw-guard blaster",
+   "type": "sci-fi/reptilian-tech/blaster",
+   "tags": [
+    "alien",
+    "black",
+    "claws",
+    "device",
+    "fangs",
+    "green-and-gold",
+    "gun",
+    "handheld",
+    "new",
+    "red",
+    "reptilian",
+    "sand",
+    "sci-fi",
+    "stand",
+    "teal",
+    "unlit",
+    "weapon"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1042,
+   "size": [
+    0.14,
+    0.257,
+    0.506
+   ],
+   "glb": "models/AD_ReptilianBlaster_01.glb",
+   "thumb": "thumbs/AD_ReptilianBlaster_01.png",
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.12,
+      -0.0
+     ],
+     "limit": 0.012,
+     "rest": 0.0,
+     "label": "Trigger",
+     "short": "Trigger",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ReptilianBlaster_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stonework",
+     "swatch": 50,
+     "hex": "#4F7A32",
+     "with": [
+      52,
+      47
+     ]
+    },
+    {
+     "part": "Scales",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Fangs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and gold",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "50": "#C49A5E",
+      "52": "#7A5A44",
+      "47": "#4A3322",
+      "56": "#7A5A44",
+      "83": "#B06A3B",
+      "17": "#F2EBDD",
+      "107": "#FFB938"
+     },
+     "also": [
+      52,
+      47
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#3A3F4A",
+      "52": "#4A525A",
+      "47": "#1B1B1E",
+      "56": "#4A525A",
+      "83": "#B06A3B",
+      "17": "#E8DDBE",
+      "107": "#FFB938"
+     },
+     "also": [
+      52,
+      47
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "50": "#8E2F2A",
+      "52": "#8A2E2E",
+      "47": "#4A3322",
+      "56": "#9A5A3A",
+      "83": "#D4AF37",
+      "17": "#E8DDBE",
+      "107": "#FFB938"
+     },
+     "also": [
+      52,
+      47
+     ]
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "50": "#5FA5A0",
+      "52": "#3F5F46",
+      "47": "#2B3A55",
+      "56": "#3F5F46",
+      "83": "#C9A94A",
+      "17": "#E6DFCF",
+      "107": "#FFB938"
+     },
+     "also": [
+      52,
+      47
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4F7A32",
+     "swap": {
+      "50": "#4F7A32",
+      "52": "#2F5A3A",
+      "47": "#6B3A28",
+      "56": "#5E7F5A",
+      "83": "#C9A94A",
+      "17": "#E8DDBE",
+      "107": "#1E2A33"
+     },
+     "also": [
+      52,
+      47
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AD_ReptilianBrazier_01",
+   "name": "Reptilian signal brazier",
+   "type": "sci-fi/reptilian-tech/brazier",
+   "tags": [
+    "alien",
+    "black",
+    "bowl",
+    "coals",
+    "device",
+    "fangs",
+    "fire",
+    "flame",
+    "green-and-gold",
+    "new",
+    "red",
+    "reptilian",
+    "sand",
+    "sci-fi",
+    "signal",
+    "teal",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1680,
+   "size": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "glb": "models/AD_ReptilianBrazier_01.glb",
+   "thumb": "thumbs/AD_ReptilianBrazier_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ReptilianBrazier_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stonework",
+     "swatch": 50,
+     "hex": "#4F7A32",
+     "with": [
+      52,
+      47
+     ]
+    },
+    {
+     "part": "Scales",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Fangs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938",
+     "with": [
+      106
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and gold",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "50": "#C49A5E",
+      "52": "#7A5A44",
+      "47": "#4A3322",
+      "56": "#7A5A44",
+      "83": "#B06A3B",
+      "17": "#F2EBDD",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#3A3F4A",
+      "52": "#4A525A",
+      "47": "#1B1B1E",
+      "56": "#4A525A",
+      "83": "#B06A3B",
+      "17": "#E8DDBE",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "50": "#8E2F2A",
+      "52": "#8A2E2E",
+      "47": "#4A3322",
+      "56": "#9A5A3A",
+      "83": "#D4AF37",
+      "17": "#E8DDBE",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "50": "#5FA5A0",
+      "52": "#3F5F46",
+      "47": "#2B3A55",
+      "56": "#3F5F46",
+      "83": "#C9A94A",
+      "17": "#E6DFCF",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4F7A32",
+     "swap": {
+      "50": "#4F7A32",
+      "52": "#2F5A3A",
+      "47": "#6B3A28",
+      "56": "#5E7F5A",
+      "83": "#C9A94A",
+      "17": "#E8DDBE",
+      "107": "#1E2A33",
+      "106": "#1E2A33"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AD_ReptilianConsole_01",
+   "name": "Reptilian war console",
+   "type": "sci-fi/reptilian-tech/console",
+   "tags": [
+    "alien",
+    "black",
+    "desk",
+    "device",
+    "fangs",
+    "green-and-gold",
+    "levers",
+    "map",
+    "new",
+    "red",
+    "reptilian",
+    "sand",
+    "scales",
+    "sci-fi",
+    "stone",
+    "teal",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1956,
+   "size": [
+    1.622,
+    1.397,
+    0.946
+   ],
+   "glb": "models/AD_ReptilianConsole_01.glb",
+   "thumb": "thumbs/AD_ReptilianConsole_01.png",
+   "parts": {
+    "LeverLeft": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.55,
+      1.032,
+      -0.0
+     ],
+     "limit": 40,
+     "rest": 0,
+     "label": "Left lever",
+     "short": "Left lever",
+     "group": "Other"
+    },
+    "LeverRight": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.55,
+      1.032,
+      -0.0
+     ],
+     "limit": 40,
+     "rest": 14,
+     "label": "Right lever",
+     "short": "Right lever",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ReptilianConsole_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stonework",
+     "swatch": 50,
+     "hex": "#4F7A32",
+     "with": [
+      52,
+      47
+     ]
+    },
+    {
+     "part": "Scales",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Fangs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938",
+     "with": [
+      106
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and gold",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "50": "#C49A5E",
+      "52": "#7A5A44",
+      "47": "#4A3322",
+      "56": "#7A5A44",
+      "83": "#B06A3B",
+      "17": "#F2EBDD",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#3A3F4A",
+      "52": "#4A525A",
+      "47": "#1B1B1E",
+      "56": "#4A525A",
+      "83": "#B06A3B",
+      "17": "#E8DDBE",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "50": "#8E2F2A",
+      "52": "#8A2E2E",
+      "47": "#4A3322",
+      "56": "#9A5A3A",
+      "83": "#D4AF37",
+      "17": "#E8DDBE",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "50": "#5FA5A0",
+      "52": "#3F5F46",
+      "47": "#2B3A55",
+      "56": "#3F5F46",
+      "83": "#C9A94A",
+      "17": "#E6DFCF",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4F7A32",
+     "swap": {
+      "50": "#4F7A32",
+      "52": "#2F5A3A",
+      "47": "#6B3A28",
+      "56": "#5E7F5A",
+      "83": "#C9A94A",
+      "17": "#E8DDBE",
+      "107": "#1E2A33",
+      "106": "#1E2A33"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AD_ReptilianGate_01",
+   "name": "Reptilian stepped gateway",
+   "type": "sci-fi/reptilian-tech/gateway",
+   "tags": [
+    "alien",
+    "black",
+    "device",
+    "door",
+    "fangs",
+    "green-and-gold",
+    "light",
+    "new",
+    "portal",
+    "red",
+    "reptilian",
+    "sand",
+    "scales",
+    "sci-fi",
+    "steps",
+    "teal",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2844,
+   "size": [
+    3.0,
+    3.006,
+    1.109
+   ],
+   "glb": "models/AD_ReptilianGate_01.glb",
+   "thumb": "thumbs/AD_ReptilianGate_01.png",
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.2,
+      -0.0
+     ],
+     "limit": -2.4,
+     "rest": 0.0,
+     "label": "Field",
+     "short": "Field",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ReptilianGate_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stonework",
+     "swatch": 50,
+     "hex": "#4F7A32",
+     "with": [
+      52,
+      47
+     ]
+    },
+    {
+     "part": "Scales",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Fangs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and gold",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "50": "#C49A5E",
+      "52": "#7A5A44",
+      "47": "#4A3322",
+      "56": "#7A5A44",
+      "83": "#B06A3B",
+      "17": "#F2EBDD",
+      "107": "#FFB938"
+     },
+     "also": [
+      52,
+      47
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#3A3F4A",
+      "52": "#4A525A",
+      "47": "#1B1B1E",
+      "56": "#4A525A",
+      "83": "#B06A3B",
+      "17": "#E8DDBE",
+      "107": "#FFB938"
+     },
+     "also": [
+      52,
+      47
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "50": "#8E2F2A",
+      "52": "#8A2E2E",
+      "47": "#4A3322",
+      "56": "#9A5A3A",
+      "83": "#D4AF37",
+      "17": "#E8DDBE",
+      "107": "#FFB938"
+     },
+     "also": [
+      52,
+      47
+     ]
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "50": "#5FA5A0",
+      "52": "#3F5F46",
+      "47": "#2B3A55",
+      "56": "#3F5F46",
+      "83": "#C9A94A",
+      "17": "#E6DFCF",
+      "107": "#FFB938"
+     },
+     "also": [
+      52,
+      47
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4F7A32",
+     "swap": {
+      "50": "#4F7A32",
+      "52": "#2F5A3A",
+      "47": "#6B3A28",
+      "56": "#5E7F5A",
+      "83": "#C9A94A",
+      "17": "#E8DDBE",
+      "107": "#1E2A33"
+     },
+     "also": [
+      52,
+      47
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AD_ReptilianIncubator_01",
+   "name": "Reptilian egg warmer",
+   "type": "sci-fi/reptilian-tech/incubator",
+   "tags": [
+    "alien",
+    "black",
+    "device",
+    "eggs",
+    "green-and-gold",
+    "heat",
+    "hood",
+    "nest",
+    "new",
+    "red",
+    "reptilian",
+    "sand",
+    "sci-fi",
+    "stones",
+    "teal",
+    "trough",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2424,
+   "size": [
+    1.251,
+    0.971,
+    0.887
+   ],
+   "glb": "models/AD_ReptilianIncubator_01.glb",
+   "thumb": "thumbs/AD_ReptilianIncubator_01.png",
+   "parts": {
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.5,
+      -0.36
+     ],
+     "limit": -85,
+     "rest": -30,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ReptilianIncubator_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stonework",
+     "swatch": 50,
+     "hex": "#4F7A32",
+     "with": [
+      52,
+      47
+     ]
+    },
+    {
+     "part": "Scales",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Fangs",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938",
+     "with": [
+      106
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and gold",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "50": "#C49A5E",
+      "52": "#7A5A44",
+      "47": "#4A3322",
+      "56": "#7A5A44",
+      "83": "#B06A3B",
+      "17": "#F2EBDD",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#3A3F4A",
+      "52": "#4A525A",
+      "47": "#1B1B1E",
+      "56": "#4A525A",
+      "83": "#B06A3B",
+      "17": "#E8DDBE",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "50": "#8E2F2A",
+      "52": "#8A2E2E",
+      "47": "#4A3322",
+      "56": "#9A5A3A",
+      "83": "#D4AF37",
+      "17": "#E8DDBE",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "50": "#5FA5A0",
+      "52": "#3F5F46",
+      "47": "#2B3A55",
+      "56": "#3F5F46",
+      "83": "#C9A94A",
+      "17": "#E6DFCF",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4F7A32",
+     "swap": {
+      "50": "#4F7A32",
+      "52": "#2F5A3A",
+      "47": "#6B3A28",
+      "56": "#5E7F5A",
+      "83": "#C9A94A",
+      "17": "#E8DDBE",
+      "107": "#1E2A33",
+      "106": "#1E2A33"
+     },
+     "also": [
+      52,
+      47,
+      106
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AD_ShadowCoffin_01",
+   "name": "Shadow rest coffin",
+   "type": "sci-fi/shadow-tech/coffin",
+   "tags": [
+    "alien",
+    "black",
+    "dark-red",
+    "device",
+    "entity",
+    "gray",
+    "grey",
+    "lid",
+    "mirror",
+    "navy",
+    "new",
+    "purple",
+    "sarcophagus",
+    "sci-fi",
+    "shadow",
+    "sleep",
+    "thorns",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1252,
+   "size": [
+    0.977,
+    2.323,
+    0.761
+   ],
+   "glb": "models/AD_ShadowCoffin_01.glb",
+   "thumb": "thumbs/AD_ShadowCoffin_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.415,
+      1.0,
+      0.15
+     ],
+     "limit": -105,
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ShadowCoffin_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Thorns",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Edges",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Slit",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "84": "#5A2E6B",
+      "44": "#2B3A55",
+      "3": "#6E4FA0",
+      "7": "#15131A",
+      "151": "#B98CFF"
+     }
+    },
+    {
+     "name": "Dark red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "84": "#8A2E2E",
+      "44": "#4A3322",
+      "3": "#8E2F2A",
+      "7": "#15131A",
+      "151": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55",
+      "44": "#1E2A33",
+      "3": "#2E4A7A",
+      "7": "#15131A",
+      "151": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "84": "#B8BBBE",
+      "44": "#5C6066",
+      "3": "#9EA3A6",
+      "7": "#1E2A33",
+      "151": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#3A3F4A",
+     "swap": {
+      "84": "#3A3F4A",
+      "44": "#15131A",
+      "3": "#4A525A",
+      "7": "#1B1B1E",
+      "151": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_ShadowConsole_01",
+   "name": "Shadow broken-mirror console",
+   "type": "sci-fi/shadow-tech/console",
+   "tags": [
+    "alien",
+    "black",
+    "dark-red",
+    "desk",
+    "device",
+    "entity",
+    "gray",
+    "grey",
+    "mirror",
+    "navy",
+    "new",
+    "purple",
+    "sci-fi",
+    "shadow",
+    "shards",
+    "slit",
+    "thorns",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 646,
+   "size": [
+    1.12,
+    1.5,
+    0.67
+   ],
+   "glb": "models/AD_ShadowConsole_01.glb",
+   "thumb": "thumbs/AD_ShadowConsole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ShadowConsole_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Thorns",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Edges",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Slit",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "84": "#5A2E6B",
+      "44": "#2B3A55",
+      "3": "#6E4FA0",
+      "7": "#15131A",
+      "151": "#B98CFF"
+     }
+    },
+    {
+     "name": "Dark red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "84": "#8A2E2E",
+      "44": "#4A3322",
+      "3": "#8E2F2A",
+      "7": "#15131A",
+      "151": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55",
+      "44": "#1E2A33",
+      "3": "#2E4A7A",
+      "7": "#15131A",
+      "151": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "84": "#B8BBBE",
+      "44": "#5C6066",
+      "3": "#9EA3A6",
+      "7": "#1E2A33",
+      "151": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#3A3F4A",
+     "swap": {
+      "84": "#3A3F4A",
+      "44": "#15131A",
+      "3": "#4A525A",
+      "7": "#1B1B1E",
+      "151": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_ShadowGate_01",
+   "name": "Shadow thorn gateway",
+   "type": "sci-fi/shadow-tech/gateway",
+   "tags": [
+    "alien",
+    "arch",
+    "black",
+    "dark-red",
+    "device",
+    "door",
+    "entity",
+    "gray",
+    "grey",
+    "light",
+    "navy",
+    "new",
+    "portal",
+    "purple",
+    "sci-fi",
+    "shadow",
+    "slit",
+    "thorns",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 892,
+   "size": [
+    2.608,
+    3.312,
+    0.758
+   ],
+   "glb": "models/AD_ShadowGate_01.glb",
+   "thumb": "thumbs/AD_ShadowGate_01.png",
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.2,
+      -0.0
+     ],
+     "limit": -2.56,
+     "rest": 0.0,
+     "label": "Field",
+     "short": "Field",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ShadowGate_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Thorns",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Edges",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Slit",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "84": "#5A2E6B",
+      "44": "#2B3A55",
+      "3": "#6E4FA0",
+      "7": "#15131A",
+      "151": "#B98CFF"
+     }
+    },
+    {
+     "name": "Dark red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "84": "#8A2E2E",
+      "44": "#4A3322",
+      "3": "#8E2F2A",
+      "7": "#15131A",
+      "151": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55",
+      "44": "#1E2A33",
+      "3": "#2E4A7A",
+      "7": "#15131A",
+      "151": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "84": "#B8BBBE",
+      "44": "#5C6066",
+      "3": "#9EA3A6",
+      "7": "#1E2A33",
+      "151": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#3A3F4A",
+     "swap": {
+      "84": "#3A3F4A",
+      "44": "#15131A",
+      "3": "#4A525A",
+      "7": "#1B1B1E",
+      "151": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_ShadowLantern_01",
+   "name": "Shadow dark lantern",
+   "type": "sci-fi/shadow-tech/lantern",
+   "tags": [
+    "alien",
+    "black",
+    "carry",
+    "dark-red",
+    "device",
+    "entity",
+    "gray",
+    "grey",
+    "handle",
+    "light",
+    "navy",
+    "new",
+    "purple",
+    "sci-fi",
+    "shadow",
+    "shard",
+    "slit",
+    "thorns",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 682,
+   "size": [
+    0.295,
+    0.596,
+    0.318
+   ],
+   "glb": "models/AD_ShadowLantern_01.glb",
+   "thumb": "thumbs/AD_ShadowLantern_01.png",
+   "parts": {
+    "Bail": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.42,
+      -0.0
+     ],
+     "limit": 65,
+     "rest": 0.0,
+     "label": "Bail",
+     "short": "Bail",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_ShadowLantern_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Thorns",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Edges",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Deep facets",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Slit",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "84": "#5A2E6B",
+      "44": "#2B3A55",
+      "3": "#6E4FA0",
+      "7": "#15131A",
+      "151": "#B98CFF"
+     }
+    },
+    {
+     "name": "Dark red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "84": "#8A2E2E",
+      "44": "#4A3322",
+      "3": "#8E2F2A",
+      "7": "#15131A",
+      "151": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55",
+      "44": "#1E2A33",
+      "3": "#2E4A7A",
+      "7": "#15131A",
+      "151": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "84": "#B8BBBE",
+      "44": "#5C6066",
+      "3": "#9EA3A6",
+      "7": "#1E2A33",
+      "151": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#3A3F4A",
+     "swap": {
+      "84": "#3A3F4A",
+      "44": "#15131A",
+      "3": "#4A525A",
+      "7": "#1B1B1E",
+      "151": "#1E2A33"
      }
     }
    ]

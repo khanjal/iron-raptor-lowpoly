@@ -1787,6 +1787,14 @@ PAINTS.update(catalog_ship.PAINTS_SHIP)
 for _id, _r in catalog_ship.ASSETS_SHIP.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== Alien devices (tools/catalog_alien_tech.py) ===================================================================
+import catalog_alien_tech  # noqa: E402
+
+BUILD.update(catalog_alien_tech.BUILD_ALIEN_TECH)
+PAINTS.update(catalog_alien_tech.PAINTS_ALIEN_TECH)
+for _id, _r in catalog_alien_tech.ASSETS_ALIEN_TECH.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Small finds (tools/catalog_finds.py) ============================================================================
 import catalog_finds  # noqa: E402
 

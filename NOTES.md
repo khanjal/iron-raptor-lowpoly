@@ -702,6 +702,12 @@ A branch whose models were measured the old way: `python tools/make_manifest.py 
 
 After the final review: the five lids that hovered a few millimeters now shut on their rims, the goggles can be looked through from behind, the forearm shield is a honeycomb field with no spokes and the fold-out multi-tool's arms lie in slots. Weak: the honeycomb is faint seen edge on; the fold-out multi-tool's slots hide the folded arms from the side; the thin trip beams and the baton's wire nearly vanish in a thumbnail; the snare is built snapped shut (its slanted hinges cannot have a rest pose), so the set, flat trap shows only when opened, and then reaches well past its shut footprint; the lamps are faint, so that the paint keeps its color. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only the snare trap, hover drone, pointer tracker, swing-arm communicator and globe projector were opened (moving parts and presets), the others as thumbnails.
 
+**Alien devices** (`docs/assets/briefs/alien-devices.md`): 29 models, `AD_` ids, type `sci-fi/<race>-tech/<kind>`, built by `art/scripts/alien_dev_*.py` on `scifi_kit.py`; with them the site goes to 1,690 models. Six races (Grey, Nordic, Reptilian, Insectoid, Shadow Entity, Energy Being): gateways, consoles, pods, lamps, vessels and hand pieces of our own design, with moving parts, one light or more each, and color sections. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut lids, lamps, grips and a 1.0 x 2.0 m way through each gateway. A gateway's light sheet slides down through the sill, so it shows under the floor where there is none. The sleeping egg's front and the egg warmer's hood may lie on their rims for the first 2 degrees of swing. The preset "Unlit" is the device with all its lights off.
+
+`SG_Lure_01`'s color presets were renamed with them: they were named after the color of the drum, and are now named after the horn's, the part that carries the color.
+
+Weak: the Shadow devices are near black and read on the dark stage mostly by their lighter edges and white slits; the Grey probe, the stinger and the leaf lamp are thin in a thumbnail; the resin jar and the medallion case have no grip of their own, being held whole. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only five models were opened (leaf gateway, rest coffin, harp console, war console, egg warmer), the others as thumbnails.
+
 ## The first house (2026-12-22)
 
 GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/small-buildings.md`): `art/scripts/houses.py` holds its plan, `house_building.py` / `house_roof.py` / `house_parts.py` build it on the large buildings' generator, which now takes ceiling height, wall thicknesses, inside door sizes and riser and tread from the plan (the four large buildings rebuild with the same geometry). Tests: `tests/house_checks.py`, one table row per house, run by a `tests/test_house_*.py` module each.
@@ -759,4 +765,4 @@ offering them as moving parts. Not done: the reach of each control was chosen fo
 - Fifteen models (`art/scripts/small_finds.py`, brief `docs/assets/briefs/small-finds.md`): three garden gnomes, five US warning signs, 28 and 18 inch traffic cones, two cow bells with a swinging clapper, and three paint tins.
 - `RS_IceCreamFreezer_01`'s lids now lift from the server's side and hinge towards the sneeze guard (80 degrees, so they stay clear of it). The other serving counters and cases were checked and open the right way.
 - `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
-- The site goes to 1,708 models.
+- The site goes to 1,737 models.
