@@ -44,10 +44,10 @@ def star_layer(shell, layer, rng):
         long = radius * rng.uniform(0.88, 1.06)
         low = droop * rng.uniform(0.85, 1.15)
         notch = turn + step * (k - 0.5) + rng.uniform(-0.08, 0.08) * step
-        ring.append(point(notch, radius * rng.uniform(0.44, 0.54), z + 0.12 * radius))
-        ring.append(point(angle - 0.25 * step, long * 0.80, z - low * 0.92))
-        ring.append(point(angle, long, z - low * 0.82))
-        ring.append(point(angle + 0.24 * step, long * 0.76, z - low * 0.98))
+        ring.extend((point(notch, radius * rng.uniform(0.44, 0.54), z + 0.12 * radius),
+                     point(angle - 0.25 * step, long * 0.80, z - low * 0.92),
+                     point(angle, long, z - low * 0.82),
+                     point(angle + 0.24 * step, long * 0.76, z - low * 0.98)))
     top = shell.vert((0, 0, z + min(RISE, HEIGHT - 0.55 - z)))
     under = shell.vert((0, 0, z + 0.18))
     rows = [shell.vert(pt) for pt in ring]
