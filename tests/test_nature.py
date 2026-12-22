@@ -808,7 +808,9 @@ class ClutterModels(PlantCase):
 # ---- every model sits over its origin
 # how far the middle may be off the origin, as a share of the wider of x and z: a planted model is judged by what is in the ground (a
 # tuft may lean any way from its root), a thing that stands or hangs by all of it
-OFF_ROOTS, OFF_WHOLE = 0.25, 0.06
+OFF_ROOTS, OFF_WHOLE = 0.11, 0.06
+OFF_LEANING = 0.21
+LEANING = ("NT_GrassLawn_03", "NT_Thistle_03", "NT_Plantain_02")     # few or one-sided roots: a small foot beside the middle
 CORNERS = ("NT_Ivy_04",)                                            # in the corner of the walls x = 0 and z = 0 (glTF)
 PATHS = ("NT_WornPath_01", "NT_WornPath_02", "NT_WornPath_03")      # each inside its own 2 m grid cell
 EDGE = 0.02
@@ -824,10 +826,13 @@ def centre_faults(aid, tris, planted):
     if aid in PATHS:
         ok = max(map(abs, (*low, *high))) <= 1.0 + EDGE and low[0] <= -1.0 + EDGE
         return [] if ok else ["not in its grid cell"]
+    share = OFF_WHOLE
+    if planted:
+        share = OFF_LEANING if aid in LEANING else OFF_ROOTS
     size = max(high[0] - low[0], high[1] - low[1])
     foot = [p for p in points if p[1] < 0.005] if planted else points
     off = max(abs(min(p[k] for p in foot) + max(p[k] for p in foot)) / 2 for k in (0, 2))
-    return [f"{off:.3f} off its origin"] if off > size * (OFF_ROOTS if planted else OFF_WHOLE) else []
+    return [f"{off:.3f} off its origin"] if off > size * share else []
 
 
 class Centres(unittest.TestCase):
@@ -844,6 +849,9 @@ class Centres(unittest.TestCase):
         self.assertTrue(centre_faults("a", moved, False))
         self.assertEqual(centre_faults("a", box((-0.5, -0.05, -0.5), (0.5, 1, 0.5)) + moved, True), [])
         self.assertTrue(centre_faults("a", box((0.2, -0.05, -0.5), (0.8, 1, 0.5)), True))
+        shifted = box((-0.35, -0.05, -0.5), (0.65, 1, 0.5))         # 15 % of its width
+        self.assertTrue(centre_faults("a", shifted, True))
+        self.assertEqual(centre_faults(LEANING[0], shifted, True), [])
         self.assertTrue(centre_faults(CORNERS[0], rock, True))
         self.assertTrue(centre_faults(PATHS[0], box((0.0, 0, -0.5), (2.0, 0.1, 0.5)), True))
 

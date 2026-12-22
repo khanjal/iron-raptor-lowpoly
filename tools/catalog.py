@@ -1250,6 +1250,7 @@ _a("NT_Tumbleweed_01", "Tumbleweed", "nature/plants/tumbleweed", "tumbleweed dry
 _a("NT_Tumbleweed_02", "Tumbleweed, flattened", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs flattened outdoor", "nt-tumbleweed")
 
 
+DENSE_STEP = ", lay 1.5 m apart"
 SPARSE = (", sparse, for thin ground", " sparse thin ground")
 
 
@@ -1266,7 +1267,7 @@ for _kind in GRASS_KINDS:
     for _n, _across in enumerate(GRASS_PATCHES, 1):
         _note, _tags = SPARSE if _n == 3 else ("", "")        # the 2 m patches are clumps with bare ground between
         _grass_model(f"NT_Grass{_kind}_Patch_{_n:02d}", f"{_label}, patch {_across}{_note}", _kind, "patch", _tags)
-        _grass_model(f"NT_Grass{_kind}_Dense_{_n:02d}", f"{_label}, dense patch {_across}", _kind, "dense")
+        _grass_model(f"NT_Grass{_kind}_Dense_{_n:02d}", f"{_label}, dense patch {_across}{DENSE_STEP if _n == 3 else ''}", _kind, "dense")
 for _n, (_kind, _length) in enumerate(GRASS_STRIPS, 1):
     _grass_model(f"NT_GrassStrip_{_n:02d}", f"{_kind} grass, strip {_length}", _kind, "strip")
 

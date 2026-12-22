@@ -20,7 +20,7 @@ Parts of each kind (part, size in m, what it rests on or attaches to):
   Ivy         runners (ground, wall or post); five-pointed leaves 0.08-0.11 (runners; on walls large dark leaves under them);
               wall: flat on the plane y = 0; post: square post 0.1 x 1.1 with a winding stem; corner: two walls' inner faces
   Bramble     arching canes rooted at both ends (ground); thorns (canes); three-part toothed leaves (canes and short side shoots); berry clusters (canes)
-  LowShrub    01 one flat lumpy cushion (ground), green, under a close stand of upright flower spikes; 02 hidden root (ground) with ten flat
+  LowShrub    01 one flat lumpy cushion (ground), green at the foot, blossom on top, under a close stand of upright flower spikes; 02 hidden root (ground) with ten flat
               feathery boughs; 03 trunk and twigs (ground), shoots on the twig ends with leaf clusters; 04 forking bare twigs
 """
 
@@ -328,7 +328,7 @@ def ragged(radius, rng, depth=0.16):
 
 def stitched(shell, inner, outer, colour):
     """Triangles between two closed rings of (angle, vertex), both starting near angle 0; `colour(a, b, c)` paints each."""
-    a, b = len(inner), len(outer)
+    a, b = max(1, len(inner)), max(1, len(outer))
     i = j = 0
 
     def turn(ring, k):
@@ -1406,7 +1406,7 @@ def spread_on(dome, count, lowest, rng):
 
 def heather_spikes(dome, count, clumps, rng):
     """Upright flower spikes rooted 1 cm inside the cushion; their colours in loose clumps: 60 % violet, 20 % each purple and pink."""
-    spots = spread_on(dome, count, 0.3 * HEATHER_TOP, rng)
+    spots = spread_on(dome, count, 0.22 * HEATHER_TOP, rng)
     order = sorted(range(count), key=lambda i: clumps(spots[i].x, spots[i].y) + rng.uniform(-0.08, 0.08))
     colours = dict.fromkeys(order, VIOLET)
     fifth = count // 5
@@ -1414,24 +1414,26 @@ def heather_spikes(dome, count, clumps, rng):
     colours.update(dict.fromkeys(order[count - fifth:], GRAPE))
     shells = []
     for i, hit in enumerate(spots):
-        lean = radians(rng.uniform(0, 15))
+        lean = radians(rng.uniform(5, 32))         # so that each shows its side from above too
         way = out(rng.uniform(0, 2 * pi), sin(lean), cos(lean))
         base = hit - Vector((0, 0, 0.01))
-        shells.append(sc.needle(base, base + way * rng.uniform(0.065, 0.09), 0.025, colours[i]))
+        shells.append(sc.needle(base, base + way * rng.uniform(0.065, 0.09), 0.034, colours[i]))
     return shells
 
 
 def heather(seed):
-    """A flat lumpy green cushion with a close stand of upright flower spikes over it."""
+    """A flat lumpy cushion, green at the foot and in flower on top, with a close stand of upright flower spikes over it."""
     rng = Random(seed)
 
     def height(x, y, f):
         return HEATHER_TOP * max(0.3, hump_height(x, y)) * max(0.0, 1 - f ** 3) ** 0.7 + rng.uniform(-0.006, 0.006)
 
     def colour(_x, _y, z):
-        return SHOOT if z > 0.45 * HEATHER_TOP else DEEP
-    cushion = sheet(ragged(0.29, rng, 0.17), 9, 0.062, height, colour, rng, edge=-0.025)
-    return [cushion] + heather_spikes(tree_of(cushion), 145, sc.noise(seed, 0.11), rng)
+        if z < 0.42 * HEATHER_TOP:
+            return DEEP
+        return rng.choice((GRAPE, VIOLET, VIOLET, SHOOT))       # blossom deep between the spikes
+    cushion = sheet(ragged(0.29, rng, 0.17), 5, 0.13, height, colour, rng, edge=-0.025)
+    return [cushion] + heather_spikes(tree_of(cushion), 195, sc.noise(seed, 0.11), rng)
 
 
 # a feathery spray: side twigs that point forward, both sides
