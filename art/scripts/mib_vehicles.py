@@ -6,7 +6,10 @@ node (Light_L, Light_R), modelled unlit; a light marker on every lamp names its 
 """
 
 import sys
+from contextlib import contextmanager
 from pathlib import Path
+
+from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_build
@@ -15,8 +18,10 @@ import fresh_vehicles as fv
 import props_lib
 
 NAME = "GV_Police_MIB_Sedan_01"
-PAINT, SMOKED, LENS, HOUSING = "black_b", "clear_brown", "book_green", "black"
+PAINT, SMOKED, LENS, HOUSING = "rubber_b", "clear_smoke", "book_green", "black"
 SEATS = "shadow"
+CHROME, CHROME_HELD = "fabric_grey", "wood_light"  # the thin dark chrome line; built in a stand-in colour, since CHROME is also the seats' cloth
+HEADLAMP = "metal_galv"                            # a clear lens, unlit
 LAMP_PART = "lamp"                               # the kind of a node the game switches on
 REACH = 2.0                                      # m: how far a lamp's light carries
 
@@ -36,15 +41,17 @@ class Plain(sedans.Police):
         for z in (0.58, 0.66, 0.74):
             fv.plate(p, fv.DARK, -0.34, 0.34, -2.416, z - 0.012, z + 0.012, -1)
         for s in (-1, 1):
-            fv.span(p, fv.DARK, s * 0.45, s * 0.81, -2.408, -2.385, 0.62, 0.77)
-            fv.plate(p, fv.LAMP, s * 0.48, s * 0.78, -2.414, 0.645, 0.745, -1)
+            fv.span(p, HOUSING, s * 0.45, s * 0.81, -2.408, -2.385, 0.62, 0.77)
+            fv.plate(p, HEADLAMP, s * 0.48, s * 0.78, -2.414, 0.645, 0.745, -1)
         self.dark_bumper(-2.395, -1, hw + 0.015)
         fv.span(p, HOUSING, -0.80, 0.80, -2.38, -2.33, 0.28, 0.42)
 
     def dark_bumper(self, y, way, half):
         """fresh_vehicles.bumper in the dark trim: a bar standing proud on two irons."""
         near, far = sorted((y + way * 0.022, y + way * 0.075))
-        fv.span(self.p, fv.DARK, -half, half, near, far, 0.37, 0.50)
+        fv.span(self.p, HOUSING, -half, half, near, far, 0.37, 0.50)
+        start, end = sorted((y + way * 0.068, y + way * 0.082))
+        fv.span(self.p, CHROME_HELD, -half + 0.01, half - 0.01, start, end, 0.462, 0.484)
         for x in (-0.5, 0.5):
             start, end = sorted((y - way * 0.02, y + way * 0.026))
             fv.span(self.p, HOUSING, x - 0.05, x + 0.05, start, end, 0.40, 0.47)
@@ -83,13 +90,35 @@ class Plain(sedans.Police):
 def smoke(p):
     """Every pane in smoked glass instead of clear, and black seats, so that the cabin does not show up pale through it."""
     for meshes in (p.parts, *(group["parts"] for group in p.groups.values())):
-        for old, new in ((fv.GLASS, SMOKED), (fv.CUSHION, SEATS)):
+        for old, new in ((fv.GLASS, SMOKED), (fv.CUSHION, SEATS), (CHROME_HELD, CHROME)):
             if old in meshes:
                 meshes[new] = meshes.pop(old)
 
 
+@contextmanager
+def chrome_windows():
+    """While this holds, every window seal gets a thin chrome line laid along its outer face."""
+    seal = fv.frame
+
+    def lined(p, colour, points, w):
+        seal(p, colour, points, w)
+        pts = [Vector(q) for q in points]
+        middle = sum(pts, Vector((0.0, 0.0, 0.0))) / len(pts)
+        normal = sum(((a - middle).cross(b - middle) for a, b in zip(pts, pts[1:] + pts[:1])), Vector((0.0, 0.0, 0.0))).normalized()
+        if normal.dot(middle - Vector((0.0, 0.4, 0.8))) < 0:
+            normal = -normal
+        seal(p, CHROME_HELD, [q + normal * (w / 2 - 0.002) for q in pts], 0.012)
+
+    fv.frame = lined
+    try:
+        yield
+    finally:
+        fv.frame = seal
+
+
 def mib_sedan(name=NAME):
-    p = Plain(name).build()
+    with chrome_windows():
+        p = Plain(name).build()
     smoke(p)
     return p
 

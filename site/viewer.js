@@ -11,6 +11,7 @@ const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUG
 const GLASS_SHINE = 0.6; // how far the brightest reflection takes a pane towards white, seen square on (more at a slant, never all the way)
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
 const loader = new GLTFLoader();
+const LAMP_SHINE = 2.5; // how far a lit lamp's own colour is brightened
 const FADE = 0.8; // how far the swatches that are not highlighted go towards the neutral
 const NEUTRAL = { light: '#c4c8cb', dark: '#454d55' }; // one that suits the stage in each scheme
 
@@ -336,6 +337,7 @@ export class Viewer {
     });
     for (const t of this._painted || []) t.dispose(); // the last call's, now on no material
     this._painted = painted ? [...made.values()].flatMap((p) => [p.map, p.glow]).filter(Boolean) : [];
+    this._applyLights(); // a lit lamp shines in the new picture
   }
 
   // Which swatches each mesh uses, worked out once from its UVs.
@@ -429,6 +431,16 @@ export class Viewer {
       l.light.visible = this.lightsOn && (l.when !== 'door_open' || open);
       l.light.intensity = l.base * this._lampShare();
     }
+    // a lit lamp shines in its own palette colours; unlit it has the glow map every other part has
+    for (const m of this.lamps || []) {
+      m.userData.unlit ||= { strength: m.emissiveIntensity, colour: m.emissive.clone() };
+      const { strength, colour } = m.userData.unlit;
+      if (m.emissiveMap !== m.map) m.userData.dark = m.emissiveMap; // as loaded or as last repainted
+      m.emissiveMap = this.lightsOn ? m.map : m.userData.dark;
+      m.emissiveIntensity = this.lightsOn ? LAMP_SHINE : strength;
+      m.emissive = this.lightsOn ? new THREE.Color(0xffffff) : colour.clone();
+      m.needsUpdate = true;
+    }
   }
 
   // ---- options ---------------------------------------------------------------------------------------------------------------------------
@@ -468,9 +480,14 @@ export class Viewer {
   // ---- moving parts ----------------------------------------------------------------------------------------------------------------------
   _parts(root, asset) {
     const defs = asset.parts || {};
+    this.lamps = []; // the materials of the lamp nodes: nothing to open, lit by the Lights switch
     for (const [role, d] of Object.entries(defs)) {
       const node = root.getObjectByName(role);
       if (!node) continue;
+      if (d.kind === 'lamp') {
+        node.traverse((o) => { if (o.isMesh) this.lamps.push(o.material = copyMaterial(o.material)); });
+        continue;
+      }
       const axis = new THREE.Vector3(...d.axis).normalize();
       const rest = d.rest || 0;
       const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, under: d.under || [], meshes: [], s: 0, target: 0, storey: this._storeyOf(node) };

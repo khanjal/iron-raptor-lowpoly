@@ -250,6 +250,7 @@ PALETTE = [
     ("clear_violet", "8660C8"),   # 155 the fading side of a phase entity
     ("clear_tint",   "8FAFC6"),   # 156 see-through blue-grey: a tower's curtain glass
     ("curtain_dark", "41576B"),   # 157 the dark glass band over each floor of a curtain wall
+    ("clear_smoke",  "20262B"),   # 158 see-through near-black: the smoked windows of the agency cars
 ]
 GRID = 16
 SWATCH_PX = 4
