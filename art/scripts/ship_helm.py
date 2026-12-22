@@ -126,14 +126,16 @@ def controls(p, style):
         rod(p, knob, tuple(D.at(-0.458, DECK_V - 0.02, 0.135)), tuple(D.at(-0.342, DECK_V - 0.02, 0.135)), 0.04)
     # heading: a palm orb in a ring
     c = D.at(0.0, DECK_V, 0.008)
-    lib.hoop(p, knob, 0.105, 0.135, c.z - 0.028, c.z + 0.022, 12, 0, (c.x, c.y))
-    with p.part("Control_Heading", pivot=tuple(c), kind="spin", axis=D.up(), limit=360):
+    with lib.turned(p, c, t):
+        lib.hoop(p, knob, 0.105, 0.135, c.z - 0.028, c.z + 0.022, 12, 0, (c.x, c.y))
+    with p.part("Control_Heading", pivot=tuple(c), kind="spin", axis=D.up(), limit=360), lib.turned(p, c, t):
         props_lib.ball(p, "glow_violet" if style == "grown" else GLOW, (c.x, c.y, c.z + 0.012), 0.088, n=10, squash=0.85, rings=4)
     for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
         D.box(p, knob, dx * 0.175, DECK_V + dy * 0.155, 0.004, (0.03, 0.03, 0.008))
     # scanner: a turning dial
     s = D.at(0.30, DECK_V, 0.0)
-    lib.hoop(p, well, 0.062, 0.082, s.z - 0.014, s.z + 0.012, 10, 0, (s.x, s.y))
+    with lib.turned(p, s, t):
+        lib.hoop(p, well, 0.062, 0.082, s.z - 0.014, s.z + 0.012, 10, 0, (s.x, s.y))
     with p.part("Control_Scanner", pivot=tuple(s), kind="spin", axis=D.up(), limit=360):
         p.cyl(knob, tuple(D.at(0.30, DECK_V, 0.030)), 0.058, 0.05, n=10, rot=(t, 0, 0))
         D.box(p, "glow_green", 0.30, DECK_V + 0.022, 0.058, (0.016, 0.062, 0.012))

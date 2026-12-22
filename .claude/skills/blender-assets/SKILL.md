@@ -190,6 +190,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 80. **Things that turn or wind have a real direction** (storms, screws, clocks, snail shells): look it up and test it. Both Earths' cyclones were built mirrored (`tests/test_planets.py`).
 86. **A small display piece reads by its black outline and at 256 px.** What it is must not hang on color or facets: a creased grey cone read as a wizard's hat and a creased cap as hair. Give it its own cues (a folded rim, aerials, the head under it) and look at the outline alone.
 87. **What a game lights or draws on is a mesh of its own** (a niche lamp, a screen, a status strip), listed under `surfaces` in `interactions.json`, never a facet of a moving part (`tests/test_ship_interior.py`).
+88. **A spinning part is built square to its own axis and centered on it.** On a tilted deck, an orb squashed and raised along world Z wobbled: build it upright and tip it with `ship_interior_lib.turned`, and test that one facet of turn lands every corner on a corner.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
