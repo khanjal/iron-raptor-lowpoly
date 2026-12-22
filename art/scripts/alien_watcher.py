@@ -129,8 +129,10 @@ def _look(pose, t, eyes):
         pose.turn(name, z=13.0 * wave(t, 1, 0.13 * k) + 5.0 * wave(t, 2, 0.31 * k), x=5.0 * wave(t, 2, 0.21 * k))
 
 
-def _idle(eyes, hang):
+def _idle(eyes, hang, forward):
+    """`forward` holds the head out in front of the collar (metres)."""
     def move(pose, t):
+        pose.shift("Head", (0, -forward, 0))
         pose.turn("Torso", x=1.2 * wave(t))
         pose.turn("Head", z=16.0 * wave(t, 1, 0.1), x=1.5 * wave(t, 2))
         pose.shift("HemB", (0, 0.02 * (1.0 + wave(t, 1, 0.2)), 0))
@@ -164,14 +166,15 @@ def _walk(eyes, hang):
     return move
 
 
-def _run(eyes, hang):
+def _run(eyes, hang, forward):
     """A fast glide: quick small steps under the robe, the body leaning, the robe streaming out behind and the long hands reaching ahead."""
     def move(pose, t):
         pose.shift("Body", (0.02 * wave(t), 0, 0.022 * (1.0 + wave(t, 2, 0.25))))
         _crouch(pose, 0.03)
         pose.turn("Torso", x=22.0 + 3.0 * wave(t, 2), z=4.0 * wave(t))
         pose.turn("Neck", x=-8.0)
-        pose.turn("Head", x=-12.0, z=-3.0 * wave(t))
+        pose.turn("Head", x=-12.0 + 80.0 * forward, z=-3.0 * wave(t))
+        pose.shift("Head", (0, -forward, 0))
         _hem(pose, t, 0.34, 0.043, 0.62, 0.2, 0.08, 0.03)
         _look(pose, t, eyes)
         for side, s in SIDES:
@@ -182,8 +185,9 @@ def _run(eyes, hang):
     return move
 
 
-def _clips(eyes, hang=0.0):
-    return walking((_idle(eyes, hang), 120), (_walk(eyes, hang), 80), (_run(eyes, hang), 16))
+def _clips(eyes, hang=0.0, forward=(0.0, 0.0)):
+    """`forward`: how far the head is held out in the idle and the run."""
+    return walking((_idle(eyes, hang, forward[0]), 120), (_walk(eyes, hang), 80), (_run(eyes, hang, forward[1]), 16))
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -212,7 +216,7 @@ def watcher_1():
     _legs(b, 0.09)
     for side, s in SIDES:
         _arm(b, s, side, (0.28, 0, 2.08), (0.53, 0.02, 1.52), (0.52, -0.08, 0.94), robe, trim, 0.4)
-    return b, _clips(("Eye",))
+    return b, _clips(("Eye",), forward=(0.025, 0.077))
 
 
 def watcher_2():

@@ -2571,9 +2571,19 @@
   "office_grey": "Stem",
   "black": "Fork"
  },
+ "GC_FeedBin_01": {"$main": "Front and back", "wood_grey": "Lid and ends", "wood_dark": "Floor and braces"},
+ "GC_MilkCanStand_01": {"$main": "Planks", "wood_grey": "Weathered planks", "wood_dark": "Legs"},
+ "GC_Pegboard_01": {"$main": "Board", "wood_light": "Battens", "metal_galv": "Hooks"},
+ "GC_WoodShelf_01": {"$main": "Boards", "wood_grey": "Weathered boards", "wood_dark": "Braces"},
+ "GC_SaddleRack_01": {"$main": "Legs", "leather_brown": "Saddle tree", "wood_light": "Shelf"},
+ "GC_ShopShelf_01": {"$main": "Shelves", "metal_dark": "Posts and braces"},
+ "GC_ToolRack_01": {"$main": "Rail", "metal_galv": "Clips"},
+ "GL_PhoneBox_01": {"$main": "Case", "black": "Cable and terminal board", "metal_galv": "Conduit", "metal_dark": "Latch and fittings"},
+ "GL_ServicePole_01": {"$main": "Pole", "wood_dark": "Crossarm", "metal_galv": "Bracket and bands"},
+ "GR_PlankBridge_01": {"$main": "Planks", "wood_dark": "Beams and sills", "wood_grey": "Weathered planks"},
+ "GV_Van_Fbi_01": {"$main": "Body", "black": "Trim", "metal_dark": "Floor and engine", "metal_galv": "Bumpers", "office_dark": "Cabin"},
  "SP_Earth_Day_01": {
   "$main": "Coastal shallows", "book_blue": "Open sea",
-  
   "porcelain": "Clouds",
   "grass": "Grasslands",
   "hay": "Deserts", "pine": "Forests"

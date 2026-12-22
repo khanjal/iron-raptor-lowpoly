@@ -1642,6 +1642,15 @@ for _id, _r in catalog_camp.ASSETS_CAMP.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 
+# ===== Roadside (tools/catalog_road.py) ===============================================================================
+import catalog_road  # noqa: E402
+
+BUILD.update(catalog_road.BUILD_ROAD)
+PAINTS.update(catalog_road.PAINTS_ROAD)
+for _id, _r in catalog_road.ASSETS_ROAD.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
 # ===== Terrain and water (tools/catalog_terrain.py) ====================================================================
 import catalog_terrain  # noqa: E402
 
@@ -1651,10 +1660,28 @@ for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 
+# ===== Hand gadgets (tools/catalog_gadgets.py) =======================================================================
+import catalog_gadgets  # noqa: E402
+
+BUILD.update(catalog_gadgets.BUILD_GADGET)
+PAINTS.update(catalog_gadgets.PAINTS_GADGET)
+for _id, _r in catalog_gadgets.ASSETS_GADGET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
 # ===== School (tools/catalog_school.py) ===============================================================================
 import catalog_school  # noqa: E402
 
 BUILD.update(catalog_school.BUILD_SCHOOL)
 PAINTS.update(catalog_school.PAINTS_SCHOOL)
 for _id, _r in catalog_school.ASSETS_SCHOOL.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Farm extras (tools/catalog_farm.py) =============================================================================
+import catalog_farm  # noqa: E402
+
+BUILD.update(catalog_farm.BUILD_FARM)
+PAINTS.update(catalog_farm.PAINTS_FARM)
+for _id, _r in catalog_farm.ASSETS_FARM.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

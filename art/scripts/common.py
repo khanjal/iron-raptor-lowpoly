@@ -12,6 +12,7 @@ Typical use from a build script in this folder:
     common.export_fbx(coll, "Assets/Art/Global/Props/GT_Bucket_01.fbx")
 """
 
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -629,11 +630,56 @@ def add_sockets(coll):
     return made
 
 
+@contextlib.contextmanager
+def _shown_only(coll):
+    """Take the choices of an option group that are not shown first (a food's Rotten mesh) out of coll for the length of an export, then put them back: an
+    FBX has no switch for them, so they would all show at once, one inside the other."""
+    homes = [(o, list(o.users_collection)) for o in coll.all_objects if "option_group" in o and not o["option_default"]]
+    try:
+        for o, colls in homes:
+            for c in colls:
+                c.objects.unlink(o)
+        yield
+    finally:
+        for o, colls in homes:
+            for c in colls:
+                if o.name not in c.objects:
+                    c.objects.link(o)
+
+
+def _is_baked_child(wrapper, scene_data):
+    """Whether the FBX exporter writes this object in the space of a parent object, with both transforms baked."""
+    parent = wrapper.parent
+    return bool(parent and wrapper.is_object and parent.is_object and wrapper.has_valid_parent(scene_data.objects) and not wrapper.parented_to_armature
+                and wrapper.use_bake_space_transform(scene_data) and parent.use_bake_space_transform(scene_data))
+
+
+@contextlib.contextmanager
+def _nested_parts_in_place():
+    """With bake_space_transform, Blender's FBX exporter converts a child's transform right only when its parent has no parent itself: a part hung on another
+    part (a zip pull on a tent's door) is written displaced. While the file is written, every baked child gets G @ local @ G^-1, the conversion at any depth."""
+    from io_scene_fbx import fbx_utils
+    plain_matrix = fbx_utils.ObjectWrapper.fbx_object_matrix
+
+    def matrix(wrapper, scene_data, rest=False, local_space=False, global_space=False):
+        if global_space or not _is_baked_child(wrapper, scene_data):
+            return plain_matrix(wrapper, scene_data, rest=rest, local_space=local_space, global_space=global_space)
+        inverse = scene_data.settings.global_matrix_inv
+        return inverse.inverted() @ (wrapper.matrix_rest_local if rest else wrapper.matrix_local) @ inverse
+
+    fbx_utils.ObjectWrapper.fbx_object_matrix = matrix
+    try:
+        yield
+    finally:
+        fbx_utils.ObjectWrapper.fbx_object_matrix = plain_matrix
+
+
 def export_fbx(coll, rel_path, rigged=False, sockets=True):
     """Export one collection as FBX for Unity: -Z forward, Y up, scale 1. rel_path is under the output folder (out_dir()).
 
     Static meshes get their transforms baked in. Rigged ones keep bake_space_transform off, because baking rotates armature bones; Unity applies the axis conversion on import (check Bake Axis Conversion there).
     Socket_Front and Socket_Back empties (add_sockets) travel with the model unless sockets=False.
+    Of an option group only the choice shown first is written; a part hung on another part keeps its place.
 
     Also the single place every build script calls when a model is finished, so the other formats hang off it: with "glb" in formats() a static model is also
     written as GLB (export_glb), and configure(only=...) skips the models that are not wanted. A rigged model's GLB is written by the caller, after its clips exist.
@@ -648,6 +694,13 @@ def export_fbx(coll, rel_path, rigged=False, sockets=True):
         return None
     out = out_dir() / rel_path
     out.parent.mkdir(parents=True, exist_ok=True)
+    with _shown_only(coll), _nested_parts_in_place():
+        _write_fbx(coll, out, rigged, sockets)
+    return out
+
+
+def _write_fbx(coll, out, rigged, sockets):
+    """export_fbx's file: the FBX of coll as it stands, with its sockets."""
     made = add_sockets(coll) if sockets else []
     bpy.ops.object.select_all(action="DESELECT")
     types = {"MESH", "ARMATURE"} if rigged else {"MESH"}
@@ -677,7 +730,6 @@ def export_fbx(coll, rel_path, rigged=False, sockets=True):
     finally:
         for e in made:
             bpy.data.objects.remove(e, do_unlink=True)
-    return out
 
 
 # ===== glTF (GLB) for the web viewer ============================================================================
@@ -728,13 +780,14 @@ def _mute_clips(rigs):
 
 
 def _measure(meshes):
-    """(triangles, lowest corner, highest corner) of the meshes in their current pose; the corners are zeros when there are no meshes."""
-    import mathutils
+    """(triangles, lowest corner, highest corner) of the meshes in their current pose; the corners are zeros when there are no meshes. Measured from the
+    vertices as modifiers and bones leave them: the corners of a turned mesh's own box reach past the mesh (an open lid, a sagging door)."""
+    graph = bpy.context.evaluated_depsgraph_get()
     pts, tris = [], 0
     for o in meshes:
         o.data.calc_loop_triangles()
         tris += len(o.data.loop_triangles)
-        pts += [o.matrix_world @ mathutils.Vector(c) for c in o.bound_box]
+        pts += [o.matrix_world @ v.co for v in o.evaluated_get(graph).data.vertices]
     lo = [min(p[i] for p in pts) for i in range(3)] if pts else [0, 0, 0]
     hi = [max(p[i] for p in pts) for i in range(3)] if pts else [0, 0, 0]
     return tris, lo, hi

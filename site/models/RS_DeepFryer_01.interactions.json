@@ -1,0 +1,44 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_DeepFryer_01",
+ "space": "blender",
+ "parts": {
+  "Door": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.172,
+    -0.374,
+    0.385
+   ],
+   "limit": -105,
+   "rest": 0.0
+  },
+  "Basket_1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.09,
+    0.31,
+    1.05
+   ],
+   "limit": 0.2,
+   "rest": 0.0
+  },
+  "Basket_2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.09,
+    0.31,
+    1.05
+   ],
+   "limit": 0.2,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "traits": [
+  "power"
+ ]
+}
