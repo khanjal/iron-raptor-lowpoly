@@ -324,7 +324,7 @@ _paint("TripBeam_01", "Orange", {"Heads": "basket_orange", "Caps and feet": "off
 _paint("Lure_01", "Brass", {"Horn and dials": "gold", "Drum": "truck_blue", "Trim and grille": "office_dark", "Legs": "metal_galv",
                             "Key and horn lip": "copper"}, {
     "Orange": ("basket_orange", "office_grey", "black", "metal_dark", "hi_vis"),
-    "Olive": ("paint_yellow", "fabric_green", "khaki_dark", "tan", "dark_brown"),
-    "Red": ("enamel_cream", "label_red", "dark_brown", "gold", "rust_dark"),
-    "Iron": ("metal_galv", "metal_dark", "black", "office_grey", "rust"),
+    "Yellow": ("paint_yellow", "fabric_green", "khaki_dark", "tan", "dark_brown"),
+    "Cream": ("enamel_cream", "label_red", "dark_brown", "gold", "rust_dark"),
+    "Silver": ("metal_galv", "metal_dark", "black", "office_grey", "rust"),
 })
