@@ -33,6 +33,404 @@
    },
    "slots": {}
   },
+  "FM_Barn_Red_01": {
+   "parts": {
+    "DoorL": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": -4.0,
+     "rest": 0.0
+    },
+    "DoorR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "StallL1": {
+     "position": [
+      -9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL2": {
+     "position": [
+      -9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL3": {
+     "position": [
+      -9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL4": {
+     "position": [
+      -9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR1": {
+     "position": [
+      9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR2": {
+     "position": [
+      9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR3": {
+     "position": [
+      9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR4": {
+     "position": [
+      9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      11.0,
+      29.0,
+      4.6
+     ],
+     "part": null
+    },
+    "Loft": {
+     "position": [
+      0,
+      0,
+      5.1
+     ],
+     "size": [
+      18.0,
+      29.0,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Barn_Red_Damaged_01": {
+   "parts": {
+    "DoorR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "StallL1": {
+     "position": [
+      -9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL2": {
+     "position": [
+      -9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL3": {
+     "position": [
+      -9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL4": {
+     "position": [
+      -9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR1": {
+     "position": [
+      9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR2": {
+     "position": [
+      9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR3": {
+     "position": [
+      9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR4": {
+     "position": [
+      9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      11.0,
+      29.0,
+      4.6
+     ],
+     "part": null
+    },
+    "Loft": {
+     "position": [
+      0,
+      0,
+      5.1
+     ],
+     "size": [
+      18.0,
+      29.0,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_ChickenCoop_Red_01": {
+   "parts": {
+    "Door": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.446,
+      1.0
+     ],
+     "limit": 0.42,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0.4,
+      0.49
+     ],
+     "size": [
+      2.2,
+      1.4,
+      1.0
+     ],
+     "part": null
+    },
+    "NestBox": {
+     "position": [
+      1.34,
+      0.4,
+      0.97
+     ],
+     "size": [
+      0.26,
+      0.74,
+      0.34
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_DogHouse_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      0.7,
+      0.9,
+      0.55
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Farmhouse_White_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.4985,
+      -8.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_Farmhouse_White_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.4985,
+      -8.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
   "FM_Generator_01": {
    "parts": {},
    "slots": {},
@@ -41,7 +439,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0,
+      -0.0006,
       0.6
      ],
      "event": "generator",
@@ -53,7 +451,7 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.4,
+      -0.4063,
       0.84
      ],
      "controls": [
@@ -77,12 +475,336 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.6,
-      -0.94,
+      -0.5985,
+      -0.868,
       0.0
      ],
      "limit": 100,
      "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      -0.2,
+      0.04
+     ],
+     "size": [
+      1.6,
+      1.1,
+      1.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Shed_Weathered_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.6985,
+      -1.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      2.9,
+      3.7,
+      2.3
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Shed_Weathered_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.6985,
+      -1.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      2.9,
+      3.7,
+      2.3
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Silo_Metal_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4598,
+      -2.3223,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_WaterTrough_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.16
+     ],
+     "size": [
+      1.4,
+      0.34,
+      0.38
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Workshop_Metal_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.4985,
+      -4.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      -0.6,
+      0.12
+     ],
+     "size": [
+      11.2,
+      8.0,
+      2.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Workshop_Metal_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.4985,
+      -4.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      -0.6,
+      0.12
+     ],
+     "size": [
+      11.2,
+      8.0,
+      2.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_Diner_Cream_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Diner_Cream_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Garage_White_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      -2.452,
+      1.81
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      6.0,
+      5.6,
+      2.7
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_Garage_White_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      -2.452,
+      1.81
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      6.0,
+      5.6,
+      2.7
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_TownHouse_Brick_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_TownHouse_Brick_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Trailer_Beige_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.9985,
+      -1.663,
+      0.5
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Trailer_Beige_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.9985,
+      -1.663,
+      0.5
+     ],
+     "limit": 100.0,
+     "rest": 22.0
     }
    },
    "slots": {}
@@ -9607,17 +10329,17 @@
      "axis": "x",
      "pivot": [
       0.0,
-      -0.206,
-      1.05
+      -0.1995,
+      1.042
      ],
      "limit": 90,
      "rest": 0.0
     },
     "Flag": {
      "kind": "hinge",
-     "axis": "y",
+     "axis": "x",
      "pivot": [
-      0.1,
+      0.1045,
       0.0,
       1.2
      ],
@@ -9644,8 +10366,8 @@
     "Sound_Flag": {
      "kind": "sound",
      "position": [
-      0.06,
-      0.0,
+      0.0626,
+      -0.0036,
       1.0
      ],
      "event": "flag_clank",
@@ -13358,6 +14080,36 @@
    },
    "slots": {}
   },
+  "GT_Crate_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.272,
+      0.4644
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.037
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
   "GT_HandTruck_01": {
    "parts": {
     "Wheels": {
@@ -13465,6 +14217,24 @@
       0.15,
       0.13,
       0.23
+     ],
+     "part": null
+    }
+   }
+  },
+  "GT_Wheelbarrow_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0.03,
+      0.37
+     ],
+     "size": [
+      0.28,
+      0.42,
+      0.2
      ],
      "part": null
     }
