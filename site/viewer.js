@@ -132,6 +132,9 @@ function partMeshes(node, defs) {
   return node.children.filter((c) => !(c.name in defs)).flatMap((c) => partMeshes(c, defs));
 }
 
+// The front faces +Z: a model is first looked at from the front, a little to the right and above.
+const FIRST_VIEW = [0.7, 0.42, 1];
+
 // How far open (0..1) a hinged part must be to clear the parts under it: past upright.
 const clearOf = (st) => Math.min(1, 100 / Math.abs(st.limit));
 
@@ -191,6 +194,7 @@ export class Viewer {
     this.taken = taken; // stage height -> pixels at its top and bottom that lie under the buttons and the hint
     this.free = 1; // the share of the height that is left
     this._home = null; // where the camera starts
+    this._dir = null; // and the side it looks from, when not the first view
     this._bindPointer();
     this._frame = this._frame.bind(this);
     this._raf = requestAnimationFrame(this._frame);
@@ -217,7 +221,7 @@ export class Viewer {
     if (!this._home) return;
     const moved = this.camera.position.distanceTo(this._home.pos) + this.controls.target.distanceTo(this._home.target) > this._home.dist * 1e-3;
     this._placeHome();
-    if (!moved) this.resetView();
+    if (!moved) this._goHome();
   }
 
   // ---- loading ---------------------------------------------------------------------------------------------------------------------------
@@ -666,7 +670,7 @@ export class Viewer {
     this.camera.near = Math.max(0.0005, this._home.dist / 200);
     this.camera.far = this._home.dist * 40;
     this.camera.updateProjectionMatrix();
-    this.resetView();
+    this._goHome();
   }
 
   // Where the camera starts: far enough for the model to fit the stage, and to stay clear of the buttons and the hint.
@@ -674,7 +678,7 @@ export class Viewer {
     const home = this._home;
     const half = THREE.MathUtils.degToRad(this.camera.fov) / 2, tan = Math.tan(half);
     const round = home.radius / Math.sin(Math.atan(tan * Math.min(1, this.camera.aspect)));
-    const dir = new THREE.Vector3(0.7, 0.42, 1).normalize(); // the front faces +Z: look at it from the front, a little to the right and above
+    const dir = this._dir || new THREE.Vector3(...FIRST_VIEW).normalize();
     home.dist = Math.max(round, fitDistance(home.size, dir.toArray(), tan * this.free, tan * this.camera.aspect)) * 1.05;
     home.pos.copy(home.target).addScaledVector(dir, home.dist);
   }
@@ -721,8 +725,21 @@ export class Viewer {
     return Number.isFinite(low) && low > 0.1 ? low : 0;
   }
 
+  // The next model to load is looked at from the side this one is looked at now (previous and next), or from the first view again.
+  holdView() {
+    if (this._home) this._dir = new THREE.Vector3().subVectors(this.camera.position, this.controls.target).normalize();
+  }
+
+  firstView() { this._dir = null; }
+
   resetView() {
     if (!this._home) return;
+    this.firstView();
+    this._placeHome();
+    this._goHome();
+  }
+
+  _goHome() {
     this.camera.position.copy(this._home.pos);
     this.controls.target.copy(this._home.target);
     this.controls.update();
