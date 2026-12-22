@@ -6,7 +6,7 @@ Plain data like catalog.py, which merges BUILD_FINDS, ASSETS_FINDS and PAINTS_FI
 from catalog_street import PAINTS_STREET, SIGN_TYPE
 
 GNOME, BELL, TIN = "decor/garden/gnome", "farm/tools/cowbell", "tools/workshop/paint-can"
-CAP, RED, GREEN = "cap_red", "cloth_red", "fabric_green"
+CAP, RED, GREEN, BLACK = "cap_red", "cloth_red", "fabric_green", "black"
 
 
 def _row(name, type_, tags, group=None):
@@ -54,7 +54,7 @@ def _bodied(base, part, swatch, choices):
 
 _CONE = PAINTS_STREET["GR_TrafficCone_01"]
 _TIN = _bodied("Blue", "Label stripes", "truck_blue", (("Red", RED), ("Green", "tractor_green"), ("Yellow", "paint_yellow"),
-                                               ("Black", "black")))
+                                               ("Black", BLACK)))
 
 PAINTS_FINDS = {
     "GD_Gnome_Lantern_01": _gnome("Blue", "fabric_blue", CAP),
@@ -63,8 +63,8 @@ PAINTS_FINDS = {
     **{aid: PAINTS_STREET["GR_Sign_Curve_01"] for aid in ASSETS_FINDS if aid.startswith("GR_Sign_")},
     "GR_TrafficCone_02": _CONE,
     "GR_TrafficCone_03": _CONE,
-    "FM_CowBell_01": _bodied("Rusty", "Bell", "rust_dark", (("Black", "black"), ("Galvanized", "metal_galv"), ("Red", "barn_red"))),
-    "FM_CowBell_02": _bodied("Brown strap", "Strap", "leather_brown", (("Black strap", "black"), ("Red strap", RED))),
+    "FM_CowBell_01": _bodied("Rusty", "Bell", "rust_dark", (("Black", BLACK), ("Galvanized", "metal_galv"), ("Red", "barn_red"))),
+    "FM_CowBell_02": _bodied("Brown strap", "Strap", "leather_brown", (("Black strap", BLACK), ("Red strap", RED))),
     "GT_PaintCan_02": _TIN,
     "GT_PaintCan_03": _TIN,
     "GT_PaintCan_04": _TIN,

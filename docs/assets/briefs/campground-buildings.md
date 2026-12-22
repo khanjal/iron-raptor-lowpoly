@@ -50,3 +50,52 @@ lightning rod. Sizes are typical ones from memory, not from a measured source.
 | Slot | fire finder, 0.9 square | middle of the cab | floor |
 
 Budget: 14,000 triangles.
+
+## GB_Bathhouse_01
+
+A campground washhouse, 13.4 x 7.6 m, floor 0.05 (level entry). Grey concrete blocks (0.6 x 0.3, running bond) to 1.2 m with board siding over them, a low gable with its ridge along the long side, high ribbon windows under the eaves. Two mirrored halves (Men at the left, Women at the right as you face the front) with a utility room between them. Each half is entered from a porch behind a screen wall that carries the plaque.
+
+| Part | Size (m) | Where | Attaches to |
+|---|---|---|---|
+| Slab and floor tiles | 13.4 x 9.5, top 0.05 | under the house and both porches | ground |
+| Outer walls | 0.15 thick, to 2.90 | round the house | slab |
+| Ribbon windows (clear glass) | 2.20 to 2.60 | sides, back, front middle | walls |
+| Entrance, open | 1.30 x 2.25 | front, 4.15 from the middle | wall |
+| Screen wall | 3.20 x 2.00, 0.12 thick | 1.50 before the entrance | porch posts |
+| Plaque, man or woman in the surface | 0.50 x 0.60 | outer face of the screen | screen |
+| Porch posts, beams and shed roof | posts 0.14, roof 2.45 to 2.79 | before each entrance | slab, wall |
+| Utility room | 1.50 wide, full depth | middle | walls |
+| Utility door | 1.28 x 2.22 leaf | back wall, opens out | frame |
+| Toilet stalls x3 | 1.52 x 1.72 inside | outer side wall, at the back | wall, legs on the floor |
+| Stall partitions and fronts | 0.04 thick, 0.25 to 1.95 over the floor | stalls | side wall, legs |
+| Stall doors x3 | 1.25 leaf, 1.23 clear | open out into the aisle, 90 degrees | front legs side |
+| Shower stalls x2 | 1.47 x 1.56, tiled (0.2) with a blue band, drain | inner wall, at the back | utility wall, floor |
+| Shower head, pipe, valve, soap ledge | head at 2.0 | tiled back and side walls | walls |
+| Rail and folded curtain | rail at 2.1, curtain 0.22 wide, 1.25 free beside it | across each shower front | stall walls |
+| Basin places x3 | 0.65 apart | inner wall before the showers | wall |
+| Aisle | 2.38 (1.13 past an open door) | between showers and stalls | |
+| Ceiling boards | 2.78 | inside | walls |
+| Gables, roof, ridge | slope 0.3, eaves 0.5 out | over all | walls |
+
+Slots: GH_Toilet_01 (0.42 x 0.58) in each stall; GH_Sink_Bath_01 (0.55 x 0.43) and over it GD_Mirror_Wall_01 (0.6 x 0.9) at each basin place; a bench (GH_Bench_01, 1.5 x 0.48) along each front wall.
+
+## GB_Pavilion_01
+
+An open picnic pavilion: heavy timber posts on stone piers, king-post trusses with nothing closing them, the same green shingle roof as the washhouse, a double stone fireplace at one end. Level with the ground all round; walk in from any side.
+
+| Part | Size (m) | Where | Attaches to |
+|---|---|---|---|
+| Concrete slab with sloped edges | 12.7 x 7.9 (plan: 11 x 7.5; larger for the fireplace and the aisle), top 0.05 | under all of it | ground |
+| Stone piers x8 | 0.45 square, to 0.55, a cap on each | posts' feet | slab |
+| Posts x8 | 0.25 square, to 2.66 | x -5.2, -1.73, 1.73, 5.2; y -3.55, 3.55 | piers |
+| Wall plates x2 | 0.20 x 0.24, underside 2.62 | along both rows of posts | post tops |
+| Trusses x4: tie beam, king post, two rafters, two struts | tie 0.18 x 0.20; rafters 0.16 x 0.18 | over each pair of posts | plates |
+| Knee braces | 0.12 square, from 2.42 on the post to the plate and the tie beam | every post, along both ways | post and beam |
+| Purlins x8 | 0.12 square | four to a slope | rafters |
+| Roof deck with shingle courses | slope 0.4, eaves at 0.7 beyond the posts | over all | purlins |
+| Ridge cap | | ridge | deck |
+| Double fireplace | 0.8 x 1.7 base, a firebox to each side | east end, on the slab | slab |
+| Chimney and flashing | 0.6 x 1.0, to 5.6 | through the ridge | fireplace |
+| Flames and ash (option Fire: Out, Burning) | | both fireboxes, hidden at first | hearths |
+
+Slots: six CP_PicnicTable_01 (1.83 x 1.52) in two rows of three, with an aisle of 1.2 m between the rows, 1.15 m or more from the stone piers and 1.2 m or more from the fireplace.

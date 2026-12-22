@@ -1,5 +1,5 @@
 """The campground map's fire lookout (GB_LookoutTower_01; docs/assets/briefs/campground-buildings.md): a glazed cab on four timber legs, a
-catwalk round it and a switchback stair behind. Run through tools/build_site_assets.py, group "camp_buildings".
+catwalk round it and a switchback stair behind. Run through tools/build_site_assets.py, group "camp_lookout".
 
 Positions are in metres round the middle of the tower, z up from the ground, the front towards -Y.
 """

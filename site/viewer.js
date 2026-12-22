@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { fitDistance } from './framing.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
+const LEAF = 'GlobalPaletteLeaf'; // the double-sided one: single-face leaves
 const SMOKE = 'GlobalPaletteSmoke'; // smoked windows: the same, far less see-through (common.py SMOKE_ALPHA)
 const SMOKE_SHINE = 0.12; // and mirroring far less, so a dark pane stays dark
 export const isPane = (name) => name === GLASS || name === SMOKE;
@@ -296,7 +297,7 @@ export class Viewer {
       m.flatShading = true;
       m.roughness = 1;
       m.metalness = 0;
-      m.side = THREE.FrontSide;
+      m.side = m.name === LEAF ? THREE.DoubleSide : THREE.FrontSide;
       if (isPane(m.name)) {
         glaze(o, this.renderer, asset);
         o.userData.glass = true;
