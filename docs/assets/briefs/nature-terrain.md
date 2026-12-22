@@ -1,6 +1,6 @@
 # Terrain pieces, ground cover and the water's edge (issue 139, second part)
 
-Continues `nature.md` (same style, colour rules, checks and `NT_` ids). Generators: `art/scripts/nature_terrain.py` (group 9) and `nature_ground.py` (group 10). Everything is a solid that stands at z = 0, front -Y, origin at the middle of the footprint. None of these has an official size: sizes are the project's choice, picked to fit a person of 1.8 m and the building kit's 3 m grid, and small plants are at real size from general knowledge (not looked up).
+Continues `nature.md` (same style, colour rules, checks and `NT_` ids). Generators (planned): `art/scripts/nature_terrain.py` (group 9) and `nature_ground.py` (group 10). Everything is a solid that stands at z = 0, front -Y, origin at the middle of the footprint. None of these has an official size: sizes are the project's choice, picked to fit a person of 1.8 m and the building kit's 3 m grid, and small plants are at real size from general knowledge (not looked up).
 
 ## Rules for terrain pieces
 - **A piece that butts against another has flat ends exactly on the grid** (x = -1.5 and 1.5), and both end outlines are the same points, so any two pieces of the set join without a step or a gap. The test compares the two outlines.

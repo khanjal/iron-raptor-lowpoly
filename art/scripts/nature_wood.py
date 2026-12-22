@@ -569,7 +569,7 @@ def pile_rounds():
     """Nine firewood rounds in a pyramid, seen end on from the front, each a different thickness."""
     p = Prop("NT_LogPile_01")
     rng = Random(281)
-    radii = ((0.168, 0.152, 0.175, 0.148), (0.15, 0.132, 0.142), (0.136, 0.124))
+    radii = ((0.168, 0.152, 0.175, 0.148), (0.144, 0.132, 0.142), (0.136, 0.124))
     shells = []
     for i, (outline, x, z, _row) in enumerate(stacked(radii)):
         front, back = -0.205 + rng.uniform(-0.012, 0.012), 0.205 + rng.uniform(-0.012, 0.012)
@@ -605,7 +605,7 @@ HEAP = (
     ("s", 0.11, 0.37, (0.0762, 0.0144, 0.3798), (0.2099, -0.7283, 0.6509, -0.0422)),
 )
 # three fallen off, lying on a split face round the foot: (kind, radius, length, (x, y), degrees turned on the floor)
-FALLEN = (("s", 0.11, 0.39, (0.5, -0.14), 24), ("q", 0.105, 0.37, (-0.5, -0.19), -58), ("s", 0.115, 0.36, (0.13, -0.42), 79))
+FALLEN = (("s", 0.11, 0.39, (0.5, -0.14), 24), ("q", 0.105, 0.37, (-0.555, -0.32), -68), ("s", 0.115, 0.36, (0.13, -0.42), 79))
 # the angle a piece was split at, and into how many flats its bark is cut
 SPLIT = {"q": (90, 2), "s": (60, 2), "h": (180, 3)}
 

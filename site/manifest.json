@@ -21151,7 +21151,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 142,
+   "triangles": 292,
    "size": [
     0.32,
     0.26,
@@ -22155,7 +22155,7 @@
    "interactive": false,
    "triangles": 260,
    "size": [
-    0.341,
+    0.303,
     0.123,
     0.287
    ],
@@ -22777,7 +22777,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 328,
+   "triangles": 332,
    "size": [
     1.8,
     0.68,
@@ -23141,7 +23141,7 @@
    "triangles": 330,
    "size": [
     0.222,
-    0.36,
+    0.367,
     0.19
    ],
    "glb": "models/NT_Pebbles_02.glb",
@@ -24013,7 +24013,7 @@
    "interactive": false,
    "triangles": 944,
    "size": [
-    1.305,
+    1.368,
     0.509,
     0.734
    ],

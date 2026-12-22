@@ -530,10 +530,10 @@ def curled_pad():
         off = atan2(sin(angle - radians(100)), cos(angle - radians(100)))
         return 0.022 * max(0.0, 1 - (off / radians(100)) ** 2)
     pad = Pad((0.0, 0.0), 0.15, radians(285), 16, 9, lift=lift, seed=611)
-    at = polar((0.0, 0.0), 0.172, radians(5), 0.0)
-    stalk = [at + Vector((x, 0, z)) for x, z in ((-0.03, 0.0), (-0.016, 0.022), (0.0, 0.052), (0.008, 0.085), (0.018, 0.122))]
+    out = polar((0.0, 0.0), 1.0, radians(285), 0.0)              # the way the notch opens: the young leaf rises in it
+    stalk = [out * (0.105 + x) + Vector((0, 0, z)) for x, z in ((-0.03, 0.0), (-0.016, 0.022), (0.0, 0.052), (0.008, 0.085), (0.018, 0.122))]
     spear = tube(stalk, [0.0065, 0.0095, 0.016, 0.0115, 0.0025], 7, 612, lambda _s, k: {0: LIGHT, 3: DEEP}.get(k, GREEN))
-    runner = tube([polar((0.0, 0.0), 0.11, radians(5), 0.004), stalk[0] + Vector((0.004, 0, 0.006))], [0.004, 0.0055], 4, 613, COAT)
+    runner = tube([out * -0.02 + Vector((0, 0, 0.003)), stalk[0] + Vector((0, 0, 0.004))], [0.0027, 0.0045], 4, 613, COAT)
     return wood.place(p, floored([pad.shell, spear, runner]))
 
 
