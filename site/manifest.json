@@ -45838,6 +45838,74 @@
    ]
   },
   {
+   "id": "GC_FeedBin_01",
+   "name": "Feed bin",
+   "type": "containers/bins/feed-bin",
+   "tags": [
+    "animals",
+    "bin",
+    "empty",
+    "farm",
+    "grain",
+    "lid",
+    "new",
+    "shed",
+    "shelf",
+    "storage",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 260,
+   "size": [
+    1.27,
+    1.016,
+    0.7
+   ],
+   "glb": "models/GC_FeedBin_01.glb",
+   "thumb": "thumbs/GC_FeedBin_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.994,
+      -0.332
+     ],
+     "limit": -100.0,
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_FeedBin_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Front and back",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Lid and ends",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Floor and braces",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
    "id": "GC_RecyclingBin_01",
    "name": "Wheeled recycling cart",
    "type": "containers/bins/recycling",
@@ -48558,6 +48626,282 @@
       "0": "#2F5F8F",
       "80": "#2F5F8F"
      }
+    }
+   ]
+  },
+  {
+   "id": "GC_MilkCanStand_01",
+   "name": "Milk can stand",
+   "type": "containers/shelving/milk-stand",
+   "tags": [
+    "dairy",
+    "empty",
+    "farm",
+    "milk",
+    "new",
+    "platform",
+    "shed",
+    "shelf",
+    "storage",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 132,
+   "size": [
+    1.322,
+    0.4,
+    0.509
+   ],
+   "glb": "models/GC_MilkCanStand_01.glb",
+   "thumb": "thumbs/GC_MilkCanStand_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_MilkCanStand_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Planks",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Weathered planks",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Legs",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "id": "GC_Pegboard_01",
+   "name": "Pegboard",
+   "type": "containers/shelving/pegboard",
+   "tags": [
+    "empty",
+    "farm",
+    "hooks",
+    "new",
+    "shed",
+    "shelf",
+    "storage",
+    "tools",
+    "wall",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1028,
+   "size": [
+    1.2,
+    0.9,
+    0.162
+   ],
+   "glb": "models/GC_Pegboard_01.glb",
+   "thumb": "thumbs/GC_Pegboard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_Pegboard_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Battens",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Hooks",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GC_WoodShelf_01",
+   "name": "Plank shelving",
+   "type": "containers/shelving/plank-shelf",
+   "tags": [
+    "empty",
+    "farm",
+    "new",
+    "rough",
+    "shed",
+    "shelf",
+    "storage",
+    "wood",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 156,
+   "size": [
+    1.175,
+    1.5,
+    0.426
+   ],
+   "glb": "models/GC_WoodShelf_01.glb",
+   "thumb": "thumbs/GC_WoodShelf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_WoodShelf_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Boards",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Weathered boards",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Braces",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "id": "GC_SaddleRack_01",
+   "name": "Saddle rack",
+   "type": "containers/shelving/saddle-rack",
+   "tags": [
+    "empty",
+    "farm",
+    "horse",
+    "new",
+    "shed",
+    "shelf",
+    "stable",
+    "storage",
+    "tack",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 152,
+   "size": [
+    0.576,
+    1.03,
+    0.64
+   ],
+   "glb": "models/GC_SaddleRack_01.glb",
+   "thumb": "thumbs/GC_SaddleRack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_SaddleRack_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Legs",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Saddle tree",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Shelf",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ]
+  },
+  {
+   "id": "GC_ShopShelf_01",
+   "name": "Shop shelving",
+   "type": "containers/shelving/shop-shelf",
+   "tags": [
+    "empty",
+    "farm",
+    "freestanding",
+    "metal",
+    "new",
+    "shed",
+    "shelf",
+    "storage",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 216,
+   "size": [
+    1.036,
+    1.8,
+    0.49
+   ],
+   "glb": "models/GC_ShopShelf_01.glb",
+   "thumb": "thumbs/GC_ShopShelf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_ShopShelf_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shelves",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Posts and braces",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GC_ToolRack_01",
+   "name": "Tool rail",
+   "type": "containers/shelving/tool-rail",
+   "tags": [
+    "empty",
+    "farm",
+    "long-handled",
+    "new",
+    "shed",
+    "shelf",
+    "storage",
+    "tools",
+    "wall",
+    "workshop"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 332,
+   "size": [
+    1.2,
+    0.12,
+    0.147
+   ],
+   "glb": "models/GC_ToolRack_01.glb",
+   "thumb": "thumbs/GC_ToolRack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GC_ToolRack_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Rail",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Clips",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -53656,6 +54000,104 @@
    ]
   },
   {
+   "id": "GT_Bucket_01",
+   "name": "Bucket",
+   "type": "farm/props/bucket",
+   "tags": [
+    "bucket",
+    "farm",
+    "galvanized",
+    "metal",
+    "new",
+    "pail",
+    "painted-blue",
+    "painted-red",
+    "rural",
+    "rusty",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 656,
+   "size": [
+    0.356,
+    0.449,
+    0.308
+   ],
+   "glb": "models/GT_Bucket_01.glb",
+   "thumb": "thumbs/GT_Bucket_01.png",
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.265,
+      -0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0,
+     "label": "Handle",
+     "short": "Handle",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GT_Bucket_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Pail",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Handle wire",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Grip",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "New",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Rusty",
+     "hex": "#9A5A3A",
+     "swap": {
+      "2": "#9A5A3A",
+      "3": "#6B3A28",
+      "0": "#8B8578"
+     }
+    },
+    {
+     "name": "Painted red",
+     "hex": "#B8443B",
+     "swap": {
+      "2": "#B8443B"
+     }
+    },
+    {
+     "name": "Painted blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "2": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GT_ChoppingBlock_01",
    "name": "Chopping block",
    "type": "farm/props/chopping-block",
@@ -55484,6 +55926,76 @@
    ]
   },
   {
+   "id": "GL_PhoneBox_01",
+   "name": "Phone junction box",
+   "type": "fixtures/utilities/phone-box",
+   "tags": [
+    "door",
+    "house",
+    "new",
+    "rural",
+    "telephone",
+    "terminals",
+    "utility",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 652,
+   "size": [
+    0.316,
+    0.811,
+    0.143
+   ],
+   "glb": "models/GL_PhoneBox_01.glb",
+   "thumb": "thumbs/GL_PhoneBox_01.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.156,
+      0.0,
+      0.118
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GL_PhoneBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Cable and terminal board",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Conduit",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Latch and fittings",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
    "id": "GH_Radiator_01",
    "name": "Radiator",
    "type": "fixtures/utilities/radiator",
@@ -55552,6 +56064,53 @@
      "part": "Meter and fittings",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GL_ServicePole_01",
+   "name": "Service pole",
+   "type": "fixtures/utilities/service-pole",
+   "tags": [
+    "drop",
+    "insulators",
+    "line",
+    "new",
+    "outdoor",
+    "pole",
+    "power",
+    "rural",
+    "utility",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 500,
+   "size": [
+    0.84,
+    5.5,
+    0.353
+   ],
+   "glb": "models/GL_ServicePole_01.glb",
+   "thumb": "thumbs/GL_ServicePole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pole",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Crossarm",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Bracket and bands",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ]
   },
@@ -68823,6 +69382,528 @@
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "53": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CornFlat_01",
+   "name": "Trampled corn",
+   "type": "nature/crops/corn",
+   "tags": [
+    "corn",
+    "crop",
+    "dry",
+    "farm",
+    "field",
+    "flat",
+    "green",
+    "maize",
+    "nature",
+    "outdoor",
+    "patch",
+    "plant",
+    "ripe",
+    "trampled"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    1.735,
+    0.241,
+    1.321
+   ],
+   "glb": "models/NT_CornFlat_01.glb",
+   "thumb": "thumbs/NT_CornFlat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CornStalk_01",
+    "NT_CornStalk_02",
+    "NT_CornStalk_03",
+    "NT_CornStalk_Young_01",
+    "NT_CornRow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stalks",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Ears",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Ripe",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "112": "#E3C255",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "48": "#B79A6A",
+      "49": "#C9A06A",
+      "112": "#C49A5E",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CornRow_01",
+   "name": "Corn row strip",
+   "type": "nature/crops/corn",
+   "tags": [
+    "corn",
+    "crop",
+    "dry",
+    "farm",
+    "field",
+    "green",
+    "maize",
+    "modular",
+    "nature",
+    "outdoor",
+    "plant",
+    "ripe",
+    "row",
+    "tile"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 548,
+   "size": [
+    3.805,
+    2.428,
+    1.535
+   ],
+   "glb": "models/NT_CornRow_01.glb",
+   "thumb": "thumbs/NT_CornRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CornStalk_01",
+    "NT_CornStalk_02",
+    "NT_CornStalk_03",
+    "NT_CornStalk_Young_01",
+    "NT_CornFlat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stalks",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Ears",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Tassels",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Ripe",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "112": "#E3C255",
+      "45": "#C49A5E",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "48": "#B79A6A",
+      "49": "#C9A06A",
+      "112": "#C49A5E",
+      "45": "#8B8578",
+      "9": "#7A5C3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CornStalk_01",
+   "name": "Corn stalk",
+   "type": "nature/crops/corn",
+   "tags": [
+    "corn",
+    "crop",
+    "dry",
+    "ear",
+    "farm",
+    "field",
+    "green",
+    "maize",
+    "nature",
+    "outdoor",
+    "plant",
+    "ripe",
+    "tall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 56,
+   "size": [
+    1.401,
+    2.35,
+    1.001
+   ],
+   "glb": "models/NT_CornStalk_01.glb",
+   "thumb": "thumbs/NT_CornStalk_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CornStalk_02",
+    "NT_CornStalk_03",
+    "NT_CornStalk_Young_01",
+    "NT_CornRow_01",
+    "NT_CornFlat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stalks",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Ears",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Tassels",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Ripe",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "112": "#E3C255",
+      "45": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "48": "#B79A6A",
+      "49": "#C9A06A",
+      "112": "#C49A5E",
+      "45": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CornStalk_02",
+   "name": "Corn stalk, two ears",
+   "type": "nature/crops/corn",
+   "tags": [
+    "corn",
+    "crop",
+    "dry",
+    "ear",
+    "farm",
+    "field",
+    "green",
+    "maize",
+    "nature",
+    "outdoor",
+    "plant",
+    "ripe",
+    "tall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 56,
+   "size": [
+    0.441,
+    2.23,
+    1.341
+   ],
+   "glb": "models/NT_CornStalk_02.glb",
+   "thumb": "thumbs/NT_CornStalk_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CornStalk_01",
+    "NT_CornStalk_03",
+    "NT_CornStalk_Young_01",
+    "NT_CornRow_01",
+    "NT_CornFlat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stalks",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Ears",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Tassels",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Ripe",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "112": "#E3C255",
+      "45": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "48": "#B79A6A",
+      "49": "#C9A06A",
+      "112": "#C49A5E",
+      "45": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CornStalk_03",
+   "name": "Corn stalk, tall",
+   "type": "nature/crops/corn",
+   "tags": [
+    "corn",
+    "crop",
+    "dry",
+    "ear",
+    "farm",
+    "field",
+    "green",
+    "maize",
+    "nature",
+    "outdoor",
+    "plant",
+    "ripe",
+    "tall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 56,
+   "size": [
+    1.528,
+    2.47,
+    1.173
+   ],
+   "glb": "models/NT_CornStalk_03.glb",
+   "thumb": "thumbs/NT_CornStalk_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CornStalk_01",
+    "NT_CornStalk_02",
+    "NT_CornStalk_Young_01",
+    "NT_CornRow_01",
+    "NT_CornFlat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stalks",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Ears",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Tassels",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Ripe",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "112": "#E3C255",
+      "45": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "48": "#B79A6A",
+      "49": "#C9A06A",
+      "112": "#C49A5E",
+      "45": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CornStalk_Young_01",
+   "name": "Young corn",
+   "type": "nature/crops/corn",
+   "tags": [
+    "corn",
+    "crop",
+    "dry",
+    "farm",
+    "field",
+    "green",
+    "maize",
+    "nature",
+    "outdoor",
+    "plant",
+    "ripe",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 50,
+   "size": [
+    0.742,
+    1.249,
+    0.777
+   ],
+   "glb": "models/NT_CornStalk_Young_01.glb",
+   "thumb": "thumbs/NT_CornStalk_Young_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_CornStalk_01",
+    "NT_CornStalk_02",
+    "NT_CornStalk_03",
+    "NT_CornRow_01",
+    "NT_CornFlat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stalks",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Ripe",
+     "hex": "#C49A5E",
+     "swap": {
+      "48": "#C49A5E",
+      "49": "#D9B957"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "48": "#B79A6A",
+      "49": "#C9A06A"
      }
     }
    ]
@@ -87253,6 +88334,152 @@
      "part": "Trunk",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "NT_ConiferFar_01",
+   "name": "Spruce, distant",
+   "type": "nature/trees/spruce",
+   "tags": [
+    "blue-spruce",
+    "conifer",
+    "distant",
+    "dry",
+    "evergreen",
+    "forest",
+    "green",
+    "lod",
+    "nature",
+    "outdoor",
+    "spruce",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 38,
+   "size": [
+    3.977,
+    10.5,
+    3.977
+   ],
+   "glb": "models/NT_ConiferFar_01.glb",
+   "thumb": "thumbs/NT_ConiferFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Conifer_01"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue spruce",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "78": "#7FA98A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#7A5A44",
+     "swap": {
+      "52": "#7A5A44",
+      "78": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Conifer_01",
+   "name": "Spruce",
+   "type": "nature/trees/spruce",
+   "tags": [
+    "blue-spruce",
+    "conifer",
+    "dry",
+    "evergreen",
+    "forest",
+    "green",
+    "nature",
+    "outdoor",
+    "spruce",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 358,
+   "size": [
+    3.99,
+    10.5,
+    4.021
+   ],
+   "glb": "models/NT_Conifer_01.glb",
+   "thumb": "thumbs/NT_Conifer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_ConiferFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue spruce",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "78": "#7FA98A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#7A5A44",
+     "swap": {
+      "52": "#7A5A44",
+      "78": "#B79A6A"
+     }
     }
    ]
   },
@@ -151243,6 +152470,52 @@
    ]
   },
   {
+   "id": "GR_PlankBridge_01",
+   "name": "Plank bridge",
+   "type": "street/bridges/plank-bridge",
+   "tags": [
+    "bridge",
+    "crossing",
+    "farm",
+    "new",
+    "outdoor",
+    "planks",
+    "pond",
+    "rural",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 264,
+   "size": [
+    1.165,
+    0.324,
+    2.992
+   ],
+   "glb": "models/GR_PlankBridge_01.glb",
+   "thumb": "thumbs/GR_PlankBridge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Planks",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Beams and sills",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Weathered planks",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ]
+  },
+  {
    "id": "GR_Fence_ChainLink_01",
    "name": "Chain link fence",
    "type": "street/fences/chain-link",
@@ -159693,6 +160966,264 @@
    ],
    "aliases": [
     "GV_Van_Brown_01"
+   ]
+  },
+  {
+   "id": "GV_Van_Fbi_01",
+   "name": "Agents' van",
+   "type": "vehicles/road/van",
+   "tags": [
+    "agents",
+    "bar",
+    "black",
+    "emergency",
+    "fbi",
+    "government",
+    "lettering",
+    "light",
+    "modern",
+    "new",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5294,
+   "size": [
+    2.09,
+    2.36,
+    5.81
+   ],
+   "glb": "models/GV_Van_Fbi_01.glb",
+   "thumb": "thumbs/GV_Van_Fbi_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.9,
+      0.36,
+      1.75
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.9,
+      0.36,
+      -1.75
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.9,
+      0.36,
+      1.75
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.9,
+      0.36,
+      -1.75
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.95,
+      0.755,
+      1.874
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.95,
+      0.755,
+      1.874
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "SideDoor": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.986,
+      0.5,
+      0.81
+     ],
+     "limit": 0.85,
+     "rest": 0.0,
+     "label": "Side door",
+     "short": "Side",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.2819,
+      2.015
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.46,
+      1.169,
+      1.831
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "RearDoor_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.935,
+      1.45,
+      -2.729
+     ],
+     "limit": 100.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "RearDoor_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.935,
+      1.45,
+      -2.729
+     ],
+     "limit": -100.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Van_Fbi_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Floor and engine",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Bumpers",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
    ]
   },
   {
