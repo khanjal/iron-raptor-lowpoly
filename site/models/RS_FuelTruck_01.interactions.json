@@ -1,0 +1,171 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_FuelTruck_01",
+ "space": "blender",
+ "parts": {
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    1.02,
+    -2.9,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -1.02,
+    -2.9,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_ML": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.915,
+    1.9,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_MR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.915,
+    1.9,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.915,
+    3.05,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.915,
+    3.05,
+    0.52
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Hood": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -3.645,
+    0.86
+   ],
+   "limit": 60.0,
+   "rest": 0.0
+  },
+  "Door_FL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.12,
+    -2.02,
+    1.45
+   ],
+   "limit": -72.0,
+   "rest": 0.0
+  },
+  "Door_FR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.12,
+    -2.02,
+    1.45
+   ],
+   "limit": 72.0,
+   "rest": 0.0
+  },
+  "HoseDoor": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    1.175,
+    0.1,
+    1.097
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  },
+  "HoseReel": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.82,
+    0.02,
+    0.78
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Seat_2": {
+   "position": [
+    -0.52,
+    -1.23,
+    1.585
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_1": {
+   "position": [
+    0.52,
+    -1.23,
+    1.585
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Cargo_1": {
+   "position": [
+    0.82,
+    0.45,
+    0.44
+   ],
+   "size": [
+    0.45,
+    0.25,
+    0.3
+   ],
+   "part": null
+  }
+ }
+}

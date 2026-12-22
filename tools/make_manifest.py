@@ -1,6 +1,7 @@
 """Write site/manifest.json from the facts the Blender build left in out/meta/, the descriptions in tools/catalog.py and art/data/interactions.json.
 
     python tools/make_manifest.py
+    python tools/make_manifest.py --sizes           # no Blender: static sizes from the GLBs' vertices, where the manifest is more than 2 mm off
     python tools/make_manifest.py --catalog-only    # no Blender: refresh names, tags, folded colour variants (paints) in the existing manifest
     python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json and tools/part_labels.py (area names of the paintable parts, MAIN_KEY for a single-colour model)
 
@@ -29,6 +30,7 @@ MANIFEST_NAME = "manifest.json"
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog
+import glb_size
 import paints as paints_tool
 from part_labels import apply_part_labels
 
@@ -310,7 +312,20 @@ def part_names_only():
     print("applied art/data/part_names.json to site/manifest.json")
 
 
+def sizes_only():
+    """Set the size of every static entry of site/manifest.json from the vertices of its GLB (tools/glb_size.py), for models measured before the sizes were
+    taken that way; prints the ids changed."""
+    path = ROOT / "site" / MANIFEST_NAME
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    changed = glb_size.correct(doc["assets"], ROOT / "site")
+    if changed:
+        path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    print("sizes changed:", len(changed), " ".join(changed))
+
+
 def main():
+    if "--sizes" in sys.argv:
+        return sizes_only()
     if "--catalog-only" in sys.argv:
         return catalog_only()
     if "--part-names" in sys.argv:
