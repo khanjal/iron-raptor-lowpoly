@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # id: (width, height, depth) in metres, glTF axes
 SIZES = {
     "GR_TrafficCone_02": (0.36, 0.71, 0.36), "GR_TrafficCone_03": (0.26, 0.46, 0.26),
-    "FM_CowBell_01": (0.166, 0.182, 0.094), "FM_CowBell_02": (0.116, 0.19, 0.113),
+    "FM_CowBell_01": (0.162, 0.197, 0.092), "FM_CowBell_02": (0.116, 0.19, 0.113),
     "GT_PaintCan_02": (0.112, 0.126, 0.111), "GT_PaintCan_03": (0.314, 0.372, 0.351), "GT_PaintCan_04": (0.405, 0.192, 0.18),
     "GD_Gnome_Lantern_01": (0.274, 0.465, 0.24), "GD_Gnome_Shovel_01": (0.24, 0.47, 0.24), "GD_Gnome_Fishing_01": (0.26, 0.48, 0.414),
 }

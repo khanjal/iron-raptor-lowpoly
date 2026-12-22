@@ -236,20 +236,23 @@ def _bell_ring(hu, hv, z, arch=0.0):
 
 @piece("CowBellSteel")
 def cow_bell_steel():
-    """The American cow bell: folded steel, wider than deep, its mouth flared and arched so that the clapper shows, a riveted seam
-    bent over down each side and a strap loop on top."""
+    """The American cow bell: folded steel, wider than deep, a slightly flared and nearly straight mouth, a riveted seam bent over
+    down each side and a strap loop on top. It rests on its clapper, which hangs below the rim."""
     p = Prop("FM_CowBell_01")
-    shell = [(0.076, 0.047, 0.0, 0.05), (0.059, 0.036, 0.052, 0.008), (0.046, 0.028, 0.135, 0.0), (0.034, 0.02, 0.15, 0.0),
-             (0.028, 0.015, 0.143, 0.0), (0.041, 0.023, 0.13, 0.0), (0.054, 0.031, 0.052, 0.008), (0.071, 0.042, 0.0, 0.05)]
-    skin(p, "rust_dark", [_bell_ring(*r) for r in shell], wrap=True)
-    lib.block(p, "rust_dark", (-0.033, -0.019, 0.142), (0.033, 0.019, 0.151))
+    rim = 0.017
+    shell = [(0.074, 0.046, 0.0, 0.005), (0.059, 0.036, 0.046, 0.0), (0.046, 0.028, 0.135, 0.0), (0.034, 0.02, 0.15, 0.0),
+             (0.028, 0.015, 0.143, 0.0), (0.041, 0.023, 0.13, 0.0), (0.054, 0.031, 0.046, 0.0), (0.069, 0.041, 0.0, 0.005)]
+    skin(p, "rust_dark", [_bell_ring(hu, hv, rim + z, arch) for hu, hv, z, arch in shell], wrap=True)
+    lib.block(p, "rust_dark", (-0.033, -0.019, rim + 0.142), (0.033, 0.019, rim + 0.151))
     for side in (-1, 1):
-        seam = [(side * x, z) for x, z in ((0.074, 0.0), (0.083, 0.0), (0.065, 0.052), (0.052, 0.136), (0.044, 0.136), (0.057, 0.052))]
+        seam = [(side * x, rim + z)
+                for x, z in ((0.072, 0.0), (0.081, 0.0), (0.065, 0.046), (0.052, 0.136), (0.044, 0.136), (0.057, 0.046))]
         prism(p, "rust", seam, -0.007, 0.007, bevel=0.0015, plane="y")
         for x, z in ((0.0724, 0.027), (0.0613, 0.072), (0.055, 0.113)):
-            lathe(p, IRON, [(side * (x - 0.002), 0.0055), (side * (x + 0.004), 0.003)], centre=(0.0, z), axis="x", n=8)
-    sweep(p, IRON, [(-0.024, 0, 0.148), (-0.022, 0, 0.176), (0.022, 0, 0.176), (0.024, 0, 0.148)], 0.0055, n=6)
-    _clapper(p, 0.142, 0.003, swing=10.0)
+            lathe(p, IRON, [(side * (x - 0.002), 0.0055), (side * (x + 0.004), 0.003)], centre=(0.0, rim + z), axis="x", n=8)
+    loop = [(-0.024, 0.148), (-0.022, 0.176), (0.022, 0.176), (0.024, 0.148)]
+    sweep(p, IRON, [(x, 0, rim + z) for x, z in loop], 0.0055, n=6)
+    _clapper(p, rim + 0.142, 0.0, swing=10.0)
     return p
 
 
