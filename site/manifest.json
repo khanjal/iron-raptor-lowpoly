@@ -11758,7 +11758,9 @@
     "baked",
     "cookies",
     "fresh",
-    "jar"
+    "green",
+    "jar",
+    "terracotta"
    ],
    "rigged": false,
    "interactive": false,
@@ -11789,6 +11791,20 @@
      "swatch": 36,
      "hex": "#4A3322"
     }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#C98A4B",
+     "swap": {
+      "79": "#3F7A3A"
+     }
+    }
    ]
   },
   {
@@ -11804,11 +11820,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 533,
+   "triangles": 485,
    "size": [
-    0.128,
-    0.056,
-    0.082
+    0.1,
+    0.042,
+    0.078
    ],
    "glb": "models/FD_ChocolateCroissant_01.glb",
    "thumb": "thumbs/FD_ChocolateCroissant_01.png",
@@ -11871,7 +11887,9 @@
    "tags": [
     "baked",
     "breakfast",
-    "fresh"
+    "dark-bake",
+    "fresh",
+    "golden"
    ],
    "rigged": false,
    "interactive": false,
@@ -11913,6 +11931,20 @@
      "part": "Pale layers",
      "swatch": 96,
      "hex": "#E8C98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Golden",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Dark bake",
+     "hex": "#8A5A2E",
+     "swap": {
+      "95": "#8A5A2E"
+     }
     }
    ]
   },
@@ -13475,6 +13507,7 @@
     "bottle",
     "condiment",
     "diner",
+    "hot",
     "ketchup",
     "new",
     "red"
@@ -13507,6 +13540,20 @@
      "part": "Tomato picture",
      "swatch": 123,
      "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Hot",
+     "hex": "#8A2A1A",
+     "swap": {
+      "13": "#8A2A1A"
+     }
     }
    ]
   },
@@ -13638,11 +13685,13 @@
    "type": "food/canned/pickles",
    "tags": [
     "canned",
+    "dill",
     "glass",
     "green",
     "jar",
     "new",
-    "pickles"
+    "pickles",
+    "red-peppers"
    ],
    "rigged": false,
    "interactive": false,
@@ -13672,6 +13721,20 @@
      "part": "Label",
      "swatch": 104,
      "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dill",
+     "hex": "#6E9A3E",
+     "swap": {}
+    },
+    {
+     "name": "Red peppers",
+     "hex": "#B8443B",
+     "swap": {
+      "48": "#B8443B"
+     }
     }
    ]
   },
@@ -13920,10 +13983,12 @@
    "name": "Egg carton",
    "type": "food/dairy/egg-carton",
    "tags": [
+    "blue",
     "carton",
     "dairy",
     "eggs",
-    "fresh"
+    "fresh",
+    "mixed"
    ],
    "rigged": false,
    "interactive": true,
@@ -13975,6 +14040,20 @@
      "part": "Label",
      "swatch": 102,
      "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mixed",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#8AA6B8",
+     "swap": {
+      "93": "#8AA6B8"
+     }
     }
    ]
   },
@@ -15024,11 +15103,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 560,
+   "triangles": 1292,
    "size": [
     0.188,
-    0.166,
-    0.227
+    0.167,
+    0.23
    ],
    "glb": "models/FD_Fries_Clamshell_01.glb",
    "thumb": "thumbs/FD_Fries_Clamshell_01.png",
@@ -15042,7 +15121,7 @@
      ],
      "pivot": [
       0.0,
-      0.0316,
+      0.0314,
       -0.0705
      ],
      "limit": -112.0,
@@ -15132,10 +15211,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 668,
+   "triangles": 836,
    "size": [
     0.216,
-    0.037,
+    0.048,
     0.216
    ],
    "glb": "models/FD_Fries_Plate_01.glb",
@@ -15224,10 +15303,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 428,
+   "triangles": 632,
    "size": [
     0.162,
-    0.033,
+    0.044,
     0.112
    ],
    "glb": "models/FD_Fries_Tray_01.glb",
@@ -16235,7 +16314,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1021,
+   "triangles": 1405,
    "size": [
     0.181,
     0.145,
@@ -16270,7 +16349,7 @@
      "hex": "#5E7F5A"
     },
     {
-     "part": "Ribs and top",
+     "part": "Top",
      "swatch": 87,
      "hex": "#A8BDA0"
     },
@@ -16278,6 +16357,11 @@
      "part": "Lower leaves",
      "swatch": 91,
      "hex": "#3F5F46"
+    },
+    {
+     "part": "Veins",
+     "swatch": 112,
+     "hex": "#E2EDA0"
     }
    ],
    "aliases": [
@@ -16510,6 +16594,7 @@
     "citrus",
     "fresh",
     "fruit",
+    "unripe",
     "yellow"
    ],
    "rigged": false,
@@ -16552,6 +16637,20 @@
      "part": "Pores",
      "swatch": 34,
      "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#F2DC3C",
+     "swap": {}
+    },
+    {
+     "name": "Unripe",
+     "hex": "#B8C94A",
+     "swap": {
+      "119": "#B8C94A"
+     }
     }
    ]
   },
@@ -16642,11 +16741,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 997,
+   "triangles": 1357,
    "size": [
-    0.175,
-    0.126,
-    0.184
+    0.18,
+    0.135,
+    0.18
    ],
    "glb": "models/FD_Lettuce_01.glb",
    "thumb": "thumbs/FD_Lettuce_01.png",
@@ -16672,24 +16771,24 @@
    ],
    "paintable": [
     {
+     "part": "Frilly edge",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
      "part": "Leaves",
      "swatch": 49,
      "hex": "#8DB752"
     },
     {
-     "part": "Heart",
+     "part": "Midribs",
      "swatch": 112,
      "hex": "#E2EDA0"
     },
     {
-     "part": "Loose leaves",
-     "swatch": 48,
-     "hex": "#6E9A3E"
-    },
-    {
-     "part": "Ribs",
-     "swatch": 87,
-     "hex": "#A8BDA0"
+     "part": "Cut stem",
+     "swatch": 33,
+     "hex": "#E9DCC0"
     }
    ],
    "aliases": [
@@ -17261,7 +17360,8 @@
     "berry",
     "fresh",
     "fruit",
-    "red"
+    "red",
+    "unripe"
    ],
    "rigged": false,
    "interactive": false,
@@ -17308,6 +17408,20 @@
      "part": "Seeds",
      "swatch": 34,
      "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Unripe",
+     "hex": "#C9D27A",
+     "swap": {
+      "123": "#C9D27A"
+     }
     }
    ]
   },

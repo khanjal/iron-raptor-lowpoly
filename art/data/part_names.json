@@ -696,15 +696,6 @@
   "$main": "Skin",
   "plant_green": "Stalk and calyx"
  },
- "FD_Lemon_01": {
-  "$main": "Skin",
-  "golden": "Pores"
- },
- "FD_Strawberry_01": {
-  "$main": "Fruit",
-  "plant_green": "Leaves",
-  "golden": "Seeds"
- },
  "FD_Potato_01": {
   "$main": "Skin",
   "fabric_brown": "Skin patches",
@@ -722,15 +713,16 @@
   "corn_leaf": "Outer husk"
  },
  "FD_Lettuce_01": {
-  "$main": "Leaves",
-  "lettuce_heart": "Heart",
-  "corn_green": "Loose leaves",
-  "siding_green": "Ribs"
+  "$main": "Frilly edge",
+  "corn_leaf": "Leaves",
+  "lettuce_heart": "Midribs",
+  "cream": "Cut stem"
  },
  "FD_Cabbage_01": {
   "$main": "Outer leaves",
-  "siding_green": "Ribs and top",
-  "roof_green": "Lower leaves"
+  "siding_green": "Top",
+  "roof_green": "Lower leaves",
+  "lettuce_heart": "Veins"
  },
  "FD_Pumpkin_01": {
   "$main": "Skin",
@@ -753,36 +745,11 @@
   "paint_yellow": "Candle flames",
   "cloth_red": "Cherry"
  },
- "FD_CookieJar_01": {
-  "$main": "Cookies",
-  "terracotta": "Lid",
-  "dark_brown": "Chocolate chips"
- },
- "FD_Croissant_01": {
-  "$main": "Crust",
-  "dough": "Pale layers"
- },
- "FD_EggCarton_01": {
-  "$main": "Carton",
-  "egg_brown": "Brown eggs",
-  "egg_white": "White eggs",
-  "label_red": "Label"
- },
  "FD_Butter_01": {
   "$main": "Butter",
   "paint_white": "Wrapper",
   "label_red": "Label",
   "golden": "Score marks"
- },
- "FD_Jar_Pickles_01": {
-  "$main": "Pickles",
-  "metal_galv": "Lid",
-  "label_white": "Label"
- },
- "FD_Ketchup_01": {
-  "$main": "Bottle",
-  "label_white": "Label and cap",
-  "berry_red": "Tomato picture"
  },
  "FD_Steak_01": {
   "$main": "Meat",

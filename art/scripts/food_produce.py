@@ -6,6 +6,7 @@ from food_kit import (BANANA, BARK, BERRY, BLACK, BLADE, BLUE_MOULD, GOLD, GRASS
                       YELLOW)
 
 RIB = "siding_green"
+APPLE_GREEN, CUT_END = "apple_green", "cream"
 DRY = "dead_wood"
 EYE = "dirt"
 KERNEL = "corn_cob"
@@ -32,7 +33,7 @@ def apple_body(f, colour):
     f.lathe(colour, profile, n=15, wave=_ridged(5, 0.05, 3))
 
 
-BLUSH = {"cloth_red": "berry_red", "apple_green": "pear_green"}
+BLUSH = {"cloth_red": "berry_red", APPLE_GREEN: "pear_green"}
 
 
 def _apple(colour, seed):
@@ -48,7 +49,7 @@ def _apple(colour, seed):
 
 
 apple = _apple(RED, 201)
-apple_green = _apple("apple_green", 202)
+apple_green = _apple(APPLE_GREEN, 202)
 apple_yellow = _apple("apple_yellow", 203)
 
 
@@ -316,60 +317,71 @@ def _shell_point(at, radius, squash, turn, rise):
     return V((x + radius * math.cos(rise) * math.cos(turn), y + radius * math.cos(rise) * math.sin(turn), z + radius * squash * math.sin(rise)))
 
 
-def _leaf_points(turn, at, radius, squash, half, low, high, curl, wavy):
+def _leaf_points(turn, at, radius, squash, half, low, high):
     """The surface of a leaf lying round a head: u from its foot to its rim, v from one side to the other."""
     def point(u, v):
         narrow = 1.0 - 0.30 * u ** 4 - 0.40 * (1.0 - u) ** 2
         rise = math.radians(low + (high - low) * u * (1.0 - 0.22 * v * v))
-        ripple = wavy * math.sin(v * 7.5) * u ** 3
-        return _shell_point(at, radius * (1.0 + curl * u ** 3 + ripple), squash, math.radians(turn + v * half * narrow), rise)
+        return _shell_point(at, radius, squash, math.radians(turn + v * half * narrow), rise)
     return point
 
 
-def _wrap(f, colour, turn, at, radius, squash, half, low, high, curl=0.0, wavy=0.0, vein=None):
-    """A broad leaf from elevation `low` to `high` (degrees), `half` degrees to each side of `turn`, its rim curled out and waved."""
-    rows, cols = 3, 5
-    point = _leaf_points(turn, at, radius, squash, half, low, high, curl, wavy)
+def _wrap(f, colour, turn, at, radius, squash, half, low, high, vein=None):
+    """A broad leaf from elevation `low` to `high` (degrees), `half` degrees to each side of `turn`, lying round a head."""
+    rows, cols = 4, 6
+    point = _leaf_points(turn, at, radius, squash, half, low, high)
     grid = [[point(i / rows, j / cols * 2 - 1) for j in range(cols + 1)] for i in range(rows + 1)]
     for a, b in zip(grid, grid[1:]):
         for j in range(cols):
             f.two_sided(colour, [a[j], a[j + 1], b[j + 1], b[j]])
     if vein:
-        _veins(f, vein, point, at, radius)
+        _veins(f, vein, grid, at)
 
 
-def _veins(f, colour, point, at, radius):
-    """A midrib from the foot of a leaf with a rib branching off to each side, half sunk in the leaf."""
-    def on(v, u):
-        p = point(u, v)
-        return p + (p - V(at)).normalized() * radius * 0.004
+def _on_leaf(grid, u, v):
+    """The point of a leaf's faceted surface at u (foot to rim) and v (-1..1 across), on the triangle two_sided drew there."""
+    rows, cols = len(grid) - 1, len(grid[0]) - 1
+    i, j = min(int(u * rows), rows - 1), min(int((v + 1) / 2 * cols), cols - 1)
+    s, t = (v + 1) / 2 * cols - j, u * rows - i
+    foot, side, far, up = grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]
+    if s >= t:
+        return foot + (side - foot) * (s - t) + (far - foot) * t
+    return foot + (far - foot) * s + (up - foot) * (t - s)
 
-    f.tube(colour, [on(0, u) for u in (0.04, 0.25, 0.5, 0.75)], [radius * 0.060, radius * 0.045, radius * 0.028, radius * 0.010], n=4)
+
+def _ribbon(f, colour, grid, at, path, width):
+    """A flat stripe lying on a leaf along `path` [(u, v)], tapering to nothing at its end."""
+    steps = []
+    for (u0, v0), (u1, v1) in zip(path, path[1:]):
+        steps += [(u0 + (u1 - u0) * k / 8, v0 + (v1 - v0) * k / 8) for k in range(8)]
+    steps.append(path[-1])
+    edges = []
+    for n, (u, v) in enumerate(steps):
+        wide = width * (1.0 - n / len(steps))
+        across = [_on_leaf(grid, u, v + side * wide) for side in (-1, 0, 1)]      # the middle one rides over the crease between facets
+        edges.append([p + (p - V(at)).normalized() * 0.0008 for p in across])
+    for lower, upper in zip(edges, edges[1:]):
+        for j in (0, 1):
+            quad = [lower[j], lower[j + 1], upper[j + 1], upper[j]]
+            outward = (quad[1] - quad[0]).cross(quad[3] - quad[0]).dot(quad[0] - V(at)) > 0
+            f.face(colour, quad if outward else quad[::-1])
+
+
+def _veins(f, colour, grid, at):
+    """A midrib up the middle of a leaf with a rib branching to each side, all of it flat and inside the leaf's edge."""
+    _ribbon(f, colour, grid, at, [(0.04, 0.0), (0.45, 0.0), (0.82, 0.0)], 0.125)
     for side in (-1, 1):
-        f.tube(colour, [on(0, 0.25), on(side * 0.30, 0.50), on(side * 0.55, 0.66)], [radius * 0.035, radius * 0.022, radius * 0.007], n=4)
-
-
-def _flat_leaf(f, colour, turn, reach):
-    """A loose outer leaf lying open, broad and round at the rim."""
-    with f.moved(turn=turn):
-        spine = ((0.030, 0.016, 0.012), (0.058, 0.044, 0.005), (reach * 0.86, 0.054, 0.008), (reach * 0.97, 0.040, 0.017),
-                 (reach, 0.018, 0.022))
-        rows = [[V((r, -half, z + 0.009)), V((r, -half * 0.5, z)), V((r + 0.004, 0, z + 0.003)), V((r, half * 0.5, z)), V((r, half, z + 0.010))]
-                for r, half, z in spine]
-        for a, b in zip(rows, rows[1:]):
-            for j in range(4):
-                f.two_sided(colour, [a[j], b[j], b[j + 1], a[j + 1]])
-        f.tube(RIB, [(0.028, 0, 0.014), (0.060, 0, 0.0085), (reach * 0.82, 0, 0.0105)], [0.0044, 0.0030, 0.0010], n=4)
+        _ribbon(f, colour, grid, at, [(0.36, 0.0), (0.58, side * 0.34), (0.74, side * 0.62)], 0.075)
 
 
 def _cabbage(f):
     centre = (0, 0, 0.072)
-    f.lathe(SAVOY_PALE, [(0.000, 0.028), (0.012, 0.050)] + [(0.072 - 0.068 * math.cos(math.radians(d)), 0.072 * math.sin(math.radians(d)))
+    f.lathe(SAVOY_PALE, [(0.000, 0.028), (0.012, 0.048)] + [(0.072 - 0.068 * math.cos(math.radians(d)), 0.0695 * math.sin(math.radians(d)))
                                                              for d in (55, 80, 105, 130, 155)] + [(0.140, 0.004)], n=16)
-    for turn in (-90, 30, 150):
-        _wrap(f, SAVOY, turn, centre, 0.0738, 0.96, 66, -62, 46, vein=RIB)
     for turn in (-30, 90, 210):
-        _wrap(f, SAVOY_DEEP, turn, centre, 0.0762, 0.96, 54, -70, 12, vein=RIB)
+        _wrap(f, SAVOY, turn, centre, 0.0736, 0.96, 66, -62, 46)
+    for turn in (-90, 30, 150):
+        _wrap(f, SAVOY_DEEP, turn, centre, 0.0768, 0.96, 54, -70, 44, vein=HEART)
 
 
 def cabbage(f):
@@ -377,20 +389,49 @@ def cabbage(f):
     f.condition(_cabbage, sag=0.18, mould=4, spore=WHITE_MOULD, seed=321)
 
 
+LEAF_ACROSS = (-1.0, -0.62, -0.18, 0.18, 0.62, 1.0)
+LEAF_SPINE = ((0.00, 0.12), (0.26, 0.40), (0.55, 0.86), (0.80, 1.00), (0.95, 0.86), (1.00, 0.56))
+
+
+def _leaf_row(u, half, foot, length, lean, curl, phase):
+    """One row across an upright leaf: the two sides fall away towards the tip, which rounds it off, and the rim waves in and out."""
+    row = []
+    for k, v in enumerate(LEAF_ACROSS):
+        wave = math.sin(k * 2.2 + u * 7.0 + phase) * u ** 2
+        out = foot + length * u * math.sin(lean) + curl * u ** 3 + 0.006 * wave - 0.010 * v * v * u
+        rise = 0.006 + length * u * math.cos(lean) * (1.0 - 0.26 * v * v * u ** 3) - curl * 0.6 * u ** 4
+        row.append(V((out, v * half, rise + 0.003 * wave * abs(v))))
+    return row
+
+
+def _frilled_leaf(f, turn, foot, length, width, lean, curl, phase):
+    """One upright leaf of a loose lettuce: a narrow pale stalk end opening into a broad bright blade with a waved edge."""
+    rows = [_leaf_row(u, width * share / 2, foot, length, lean, curl, phase) for u, share in LEAF_SPINE]
+    with f.moved(turn=turn):
+        for i, (a, b) in enumerate(zip(rows, rows[1:])):
+            for j in range(len(LEAF_ACROSS) - 1):
+                f.two_sided(_leaf_colour(i, j), [a[j], b[j], b[j + 1], a[j + 1]])
+
+
+def _leaf_colour(row, column):
+    """Pale by the stalk and along the midrib, bright along the frilly edge."""
+    if row == 0 or (column == 2 and row < 3):
+        return HEART
+    if row >= 3 or (row > 1 and column in (0, 4)):
+        return APPLE_GREEN
+    return BLADE
+
+
 def _lettuce(f):
-    centre = (0, 0, 0.052)
-    f.ball(HEART, centre, 0.064, n=12, rings=5, squash=0.68)
-    for turn in (-70, 50, 170):
-        _wrap(f, HEART, turn, centre, 0.069, 0.68, 72, -50, 72, curl=0.02, wavy=0.040)
-    for turn in (-130, -10, 110):
-        _wrap(f, BLADE, turn, centre, 0.077, 0.62, 78, -66, 46, curl=0.10, wavy=0.050, vein=RIB)
-    for turn, reach in ((-100, 0.104), (25, 0.110), (150, 0.100)):
-        _flat_leaf(f, STEM, turn, reach)
-    f.lathe(RIB, [(0.000, 0.024), (0.014, 0.030)], n=10)
+    f.lathe(CUT_END, [(0.000, 0.016), (0.006, 0.018), (0.024, 0.012)], n=10)          # the cut stem
+    for k in range(8):
+        _frilled_leaf(f, 45 * k, 0.010, 0.122 + 0.010 * (k % 3), 0.092, math.radians(34 + 8 * (k % 2)), 0.014, k * 1.7)
+    for k in range(5):
+        _frilled_leaf(f, 72 * k + 20, 0.004, 0.142 - 0.010 * (k % 2), 0.076, math.radians(12 + 4 * (k % 2)), 0.008, k * 2.3 + 1)
 
 
 def lettuce(f):
-    """Reads by: a flattish head of broad wavy leaves curling out round a pale heart, white ribs from the base, loose leaves lying open."""
+    """Reads by: an open bunch of upright frilled leaves, bright at the waved edge and pale towards the ribs and the cut stem."""
     f.condition(_lettuce, sag=0.2, mould=3, spore=WHITE_MOULD, seed=331)
 
 

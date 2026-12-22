@@ -155,18 +155,24 @@ def spans(island):
     return [(tri, (tuple(map(min, *tri)), tuple(map(max, *tri)))) for _, tri, _ in island]
 
 
+def corner_near(island, box_of_other, near):
+    """Whether a corner of `island` is within TOUCH of the other."""
+    corners = {p for _, tri, _ in island for p in tri}
+    reach = (p for p in corners if meet((p, p), box_of_other, TOUCH))
+    return any(meet((p, p), b, TOUCH) and point_distance(p, tri) <= TOUCH for p in reach for tri, b in near)
+
+
+def edge_through(island, box_of_other, near):
+    """Whether an edge of `island` passes through the other."""
+    edges = (edge for _, (p, q, r), _ in island for edge in ((p, q), (q, r), (r, p)))
+    spanned = ((u, v, (tuple(map(min, u, v)), tuple(map(max, u, v)))) for u, v in edges)
+    return any(meet(span, b, 0) and pierces(u, v, tri) for u, v, span in spanned if meet(span, box_of_other, 0) for tri, b in near)
+
+
 def touches(one, other, one_box, other_box, near_one, near_other):
     """Whether any corner of either island is within TOUCH of the other, or an edge passes through it."""
-    for first, second, second_box, near in ((one, other, other_box, near_other), (other, one, one_box, near_one)):
-        for p in {p for _, tri, _ in first for p in tri}:
-            if meet((p, p), second_box, TOUCH) and any(meet((p, p), b, TOUCH) and point_distance(p, tri) <= TOUCH for tri, b in near):
-                return True
-        for _, (p, q, r), _ in first:
-            for u, v in ((p, q), (q, r), (r, p)):
-                span = (tuple(map(min, u, v)), tuple(map(max, u, v)))
-                if meet(span, second_box, 0) and any(meet(span, b, 0) and pierces(u, v, tri) for tri, b in near):
-                    return True
-    return False
+    pairs = ((one, other_box, near_other), (other, one_box, near_one))
+    return any(corner_near(*pair) or edge_through(*pair) for pair in pairs)
 
 
 def hanging(i, parts, boxes, near, seen):

@@ -24,8 +24,8 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 | `FD_Potato_01` | a lumpy tan oval with dark eyes. | 212 | 0.093 x 0.05 x 0.064 |
 | `FD_Onion_01` | a round golden bulb with papery stripes, a dry twisted neck and whiskery roots. | 329 | 0.08 x 0.097 x 0.08 |
 | `FD_Corn_01` | a long ear lying down, straight rows of two-yellow kernels, pale husks peeled back from a short stalk. | 887 | 0.193 x 0.061 x 0.139 |
-| `FD_Lettuce_01` | a flattish head of broad wavy leaves curling out round a pale heart, white ribs from the base, loose leaves lying open. | 997 | 0.175 x 0.126 x 0.184 |
-| `FD_Cabbage_01` | a tight smooth blue-green ball, its leaves hugging it, with bold pale veins. | 1021 | 0.181 x 0.145 x 0.176 |
+| `FD_Lettuce_01` | an open bunch of upright frilled leaves, bright at the waved edge and pale towards the ribs and the cut stem. | 1357 | 0.18 x 0.135 x 0.18 |
+| `FD_Cabbage_01` | a tight smooth blue-green ball, its leaves hugging it, with bold pale veins. | 1405 | 0.181 x 0.145 x 0.176 |
 | `FD_Pumpkin_01` | deep ribs round a squat orange globe and a curled stalk. | 553 | 0.298 x 0.237 x 0.268 |
 | `FD_Watermelon_Cut_01` | half a melon, its round face of red flesh, black seeds and white rind turned out. | 417 | 0.264 x 0.235 x 0.347 |
 | `FD_Watermelon_01` | a big uncut oval striped light and dark green, with a pale field spot and a stalk. | 473 | 0.36 x 0.25 x 0.26 |
@@ -54,7 +54,7 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 | `FD_DonutHoles_01` | a little heap of round donut holes in different glazes. | 919 | 0.103 x 0.067 x 0.086 |
 | `FD_DonutBox_01` | an open pink box holding a dozen donuts in mixed icing. | 660 | 0.24 x 0.191 x 0.229 |
 | `FD_Croissant_01` | a crescent of puffed layers with curled horns. | 757 | 0.137 x 0.058 x 0.085 |
-| `FD_ChocolateCroissant_01` | a squared roll of flaky layers with two bars of dark chocolate out of each end. | 533 | 0.128 x 0.056 x 0.082 |
+| `FD_ChocolateCroissant_01` | a flat ridged roll of pastry whose ends show the coil of dough and two dots of dark chocolate. | 485 | 0.1 x 0.042 x 0.078 |
 
 ## Dairy
 
@@ -102,9 +102,9 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 | `FD_SugarBag_01` | a tall square white bag, folded and sealed at the top, with sugar cubes on a blue label. | 140 | 0.12 x 0.264 x 0.061 |
 | `FD_ChipsBag_01` | a puffed pillow bag with crimped ends and a big chip on a red label. | 392 | 0.2 x 0.267 x 0.072 |
 | `FD_CandyBar_01` | a chocolate bar in squares, half out of a red wrapper with torn foil. | 116 | 0.14 x 0.024 x 0.04 |
-| `FD_CerealBowl_01` | a bowl of milk full of little rings, a spoon standing in it. | 908 | 0.205 x 0.097 x 0.167 |
-| `FD_CerealPieces_01` | a scatter of little golden rings, some stacked. | 360 | 0.112 x 0.019 x 0.115 |
-| `FD_CerealBag_01` | an open liner bag standing with rings heaped at the mouth and spilled beside it. | 704 | 0.167 x 0.175 x 0.11 |
+| `FD_CerealBowl_01` | a bowl of milk full of little rings, a spoon standing in it. | 1088 | 0.205 x 0.097 x 0.167 |
+| `FD_CerealPieces_01` | a scatter of little golden rings, some stacked. | 480 | 0.112 x 0.019 x 0.115 |
+| `FD_CerealBag_01` | an open liner bag standing with rings heaped at the mouth and spilled beside it. | 864 | 0.167 x 0.175 x 0.11 |
 
 ## Prepared
 
@@ -121,9 +121,9 @@ Every food was redrawn from scratch (2026-12-21) on `art/scripts/food_kit.py`, w
 | `FD_Sandwich_01` | two triangles side by side, their stripy overfilled cut sides to the front. | 337 | 0.12 x 0.063 x 0.1 |
 | `FD_TVDinner_01` | a tray split into compartments of meat, orange cubes and peas, with a foil rim. | 447 | 0.2 x 0.037 x 0.16 |
 | `FD_Fries_01` | yellow sticks fanning out of a scooped red carton. | 364 | 0.088 x 0.132 x 0.053 |
-| `FD_Fries_Tray_01` | a heap of fries in a shallow paper boat with sloping sides and a red band. | 428 | 0.162 x 0.033 x 0.112 |
-| `FD_Fries_Plate_01` | a heap of fries in the middle of a round white plate. | 668 | 0.216 x 0.037 x 0.216 |
-| `FD_Fries_Clamshell_01` | a heap of fries in a clear takeaway box, its hinged lid standing open behind. | 560 | 0.188 x 0.166 x 0.227 |
+| `FD_Fries_Tray_01` | a heap of fries in a shallow paper boat with sloping sides and a red band. | 632 | 0.162 x 0.044 x 0.112 |
+| `FD_Fries_Plate_01` | a heap of fries in the middle of a round white plate. | 836 | 0.216 x 0.048 x 0.216 |
+| `FD_Fries_Clamshell_01` | a heap of fries in a clear takeaway box, its hinged lid standing open behind. | 1292 | 0.188 x 0.167 x 0.23 |
 
 ## Pet
 

@@ -58,7 +58,7 @@ FOODS = {
         ("Potato", food_produce.potato, (0.093, 0.064, 0.05)),
         ("Onion", food_produce.onion, (0.08, 0.08, 0.097)),
         ("Corn", food_produce.corn, None),
-        ("Lettuce", food_produce.lettuce, (0.175, 0.184, 0.126)),
+        ("Lettuce", food_produce.lettuce, (0.180, 0.180, 0.135)),
         ("Cabbage", food_produce.cabbage, (0.181, 0.176, 0.145)),
         ("Pumpkin", food_produce.pumpkin, (0.298, 0.268, 0.237)),
         ("Watermelon_Cut", food_produce.watermelon_cut, None),
@@ -277,6 +277,13 @@ def _rotten_lift(rotten):
     return 0.6 if rotten else 0.0
 
 
+def _stand(obj, at):
+    """Move a made item, and the option meshes that stand with its body, to `at`."""
+    for o in obj.users_collection[0].objects:
+        if o.parent is None:
+            o.location = at
+
+
 def run():
     props_lib.INTERACTIONS.clear()
     names = globals().get("CONTENT_LIST")
@@ -289,9 +296,7 @@ def run():
             row, x, y = group, 0.0, _row_start_y(row, y)
         for rotten in _versions(group):
             obj = _make_item(fn, group, folder, rotten)
-            for o in obj.users_collection[0].objects:                   # the option meshes stand with their body
-                if o.parent is None:
-                    o.location = (x, y + _rotten_lift(rotten), 0)
+            _stand(obj, (x, y + _rotten_lift(rotten), 0))
             count += 1
         x += max(0.3, obj.dimensions.x + 0.1)
     if props_lib.INTERACTIONS and globals().get("EXPORT", True):

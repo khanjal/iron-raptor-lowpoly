@@ -13,32 +13,56 @@ RED_CHECK = "label_red"
 
 # the clamshell: half width, half depth, the height of the base, and of the lid's inside above it
 BOX_X, BOX_Y, BOX_Z, LID_Z = 0.092, 0.066, 0.030, 0.040
+HINGE_Y, HINGE_Z, HINGE_R = BOX_Y + 0.0045, BOX_Z + 0.0014, 0.0036
 
 
-def _fry(f, rng, at, turn, lift):
-    """One fry: a square stick lying at a slant."""
-    x, y, z = at
-    half = rng.uniform(0.022, 0.031)
+FRY_R = 0.0056
+
+# how much floor a serving covers: half width, half depth, fries in each layer from the bottom up
+TRAY_PILE = (0.059, 0.039, (17, 14, 10, 5))
+BOX_PILE = (0.081, 0.056, (34, 26, 17, 9))
+PLATE_PILE = (0.047, 0.041, (16, 13, 9, 5))
+
+
+def _lay(f, rng, at, turn, floor, cap):
+    """One fry, a square stick, laid on whatever is under it but never above `cap`, so a heap settles instead of towering."""
+    x, y = at
+    half = rng.uniform(0.020, 0.028)
     dx, dy = half * math.cos(turn), half * math.sin(turn)
-    f.tube(FRY, [(x - dx, y - dy, z), (x + dx, y + dy, z + lift)], [0.0048, 0.0048], n=4)
+    tree = f.tree() if f.faces or getattr(f, "under", None) else None
+    ends = []
+    for side in (-1, 1):
+        ex, ey = x + side * dx, y + side * dy
+        under = floor if tree is None else max(_surface(tree, ex * k + x * (1 - k), ey * k + y * (1 - k), floor) for k in (0.2, 0.7, 1.0))
+        ends.append(V((ex, ey, min(under, cap) + FRY_R * 0.62 + rng.uniform(0.0, 0.0012))))      # no two tops in one plane
+    f.tube(FRY, ends, [FRY_R, FRY_R], n=4)
 
 
-def _heap(f, floor):
-    """A low heap of fries standing on `floor`: a bed of them flat, two looser layers crossing above."""
+def _scatter(f, rng, pile, count, layer, floor):
+    """`count` fries spread over the pile's floor, shrunk towards the middle for the upper layers, none reaching past its edge."""
+    hx, hy, _ = pile
+    shrink, cap = 1.0 - 0.17 * layer, floor + 1.45 * FRY_R * layer
+    for i in range(count):
+        a = i * 2.39996 + rng.uniform(-0.2, 0.2)
+        reach = math.sqrt((i + 0.5) / count) * shrink
+        turn = rng.uniform(-0.5, 0.5) + (math.pi / 2 if i % 3 == 2 else 0.0)
+        x = max(-1.0, min(1.0, 1.25 * reach * math.cos(a))) * max(hx - 0.026 * abs(math.cos(turn)) - 0.004, 0.0)
+        y = max(-1.0, min(1.0, 1.25 * reach * math.sin(a))) * max(hy - 0.026 * abs(math.sin(turn)) - 0.004, 0.0)
+        _lay(f, rng, (x, y), turn, floor, cap)
+
+
+def _heap(f, pile, floor):
+    """A heap of fries standing on `floor`, each layer narrower than the one below."""
     rng = Random(61)
-    for layer, (count, rx, ry) in enumerate(((13, 0.040, 0.027), (10, 0.030, 0.019), (6, 0.018, 0.012))):
-        for i in range(count):
-            a = TAU * i / count + layer
-            reach = 0.35 + 0.65 * ((i * 5) % count) / count
-            at = (rx * reach * math.cos(a), ry * reach * math.sin(a), floor + 0.0042 + 0.0062 * layer)
-            _fry(f, rng, at, rng.uniform(-0.55, 0.55) + (1.4 if (i + layer) % 4 == 0 else 0.0), rng.uniform(-0.001, 0.004))
+    for layer, count in enumerate(pile[2]):
+        _scatter(f, rng, pile, count, layer, floor)
 
 
-def _top_fries(f, floor):
-    """The last few on top: the choice called Plain, and part of every loaded one."""
+def _top_fries(f, pile, floor):
+    """The last few on top: the choice called Plain, and part of every loaded one. They lie on `f.under`."""
     rng = Random(67)
-    for x, y, turn in ((-0.012, 0.004, 0.5), (0.014, -0.006, 2.2), (0.002, 0.008, -0.3)):
-        _fry(f, rng, (x, y, floor + 0.0232), turn, 0.003)
+    for x, y, turn in ((-0.22, 0.12, 0.5), (0.24, -0.14, 2.2), (0.03, 0.18, -0.3)):
+        _lay(f, rng, (x * pile[0], y * pile[1]), turn, floor, floor + 1.45 * FRY_R * len(pile[2]))
 
 
 def _surface(tree, x, y, floor):
@@ -87,36 +111,40 @@ def _drips(f, colour, rim, tree, floor, spokes):
                [0.0045, 0.0052, 0.0042, 0.0058], n=5)
 
 
-def _sauce(f, colour, floor):
-    rim, tree = _drape(f, colour, (0.0, 0.0), (0.036, 0.022), 0.0075, floor)
+def _sauce(f, colour, pile, floor):
+    rim, tree = _drape(f, colour, (0.0, 0.0), (pile[0] * 0.64, pile[1] * 0.64), 0.0085, floor)
     _drips(f, colour, rim, tree, floor, (1, 5, 10, 12, 14))
 
 
-def _chili_cheese(f, floor):
-    _sauce(f, SAUCE_CHEESE, floor)
-    _drape(f, CHILI, (0.002, 0.000), (0.024, 0.015), 0.0095, floor)
+def _chili_cheese(f, pile, floor):
+    hx, hy, _ = pile
+    _sauce(f, SAUCE_CHEESE, pile, floor)
+    _drape(f, CHILI, (0.002, 0.000), (hx * 0.44, hy * 0.44), 0.0100, floor)
     tree = f.tree()
-    for i, (x, y) in enumerate(((-0.012, -0.006), (0.002, 0.005), (0.014, -0.004), (-0.002, -0.009), (0.010, 0.008), (-0.010, 0.006))):
-        f.ico(BEAN, (x, y, _surface(tree, x, y, floor) + 0.001), 0.0044, scale=(1.5, 1, 0.8), turn=i * 1.4)
+    spots = ((-0.22, -0.18), (0.04, 0.16), (0.26, -0.12), (-0.04, -0.28), (0.18, 0.24), (-0.18, 0.20), (0.30, 0.08), (-0.30, 0.02))
+    for i, (u, v) in enumerate(spots):
+        x, y = u * hx, v * hy
+        f.ico(BEAN, (x, y, _surface(tree, x, y, floor) + 0.001), 0.0048, scale=(1.5, 1, 0.8), turn=i * 1.4)
 
 
-def _served(f, floor):
+def _served(f, pile, floor):
     """The heap as the Fresh and Rotten choices, and what may be poured on it."""
-    f.condition(lambda q: _heap(q, floor), sag=0.0, mould=4, bruise=1, spore=WHITE_MOULD, seed=531)
+    f.condition(lambda q: _heap(q, pile, floor), sag=0.0, mould=4, bruise=1, spore=WHITE_MOULD, seed=531)
 
-    def loaded(pour):
+    def topped(pour=None):
         def build(q):
             under = Food()
-            _heap(under, floor)
+            _heap(under, pile, floor)
             q.under = under
-            _top_fries(q, floor)
-            pour(q, floor)
+            _top_fries(q, pile, floor)
+            if pour:
+                pour(q, pile, floor)
         return build
 
-    f.option(TOPPING, "Plain", lambda q: _top_fries(q, floor), default=True)
-    f.option(TOPPING, "Ketchup", loaded(lambda q, z: _sauce(q, KETCHUP, z)))
-    f.option(TOPPING, "Cheese sauce", loaded(lambda q, z: _sauce(q, SAUCE_CHEESE, z)))
-    f.option(TOPPING, "Chili cheese", loaded(_chili_cheese))
+    f.option(TOPPING, "Plain", topped(), default=True)
+    f.option(TOPPING, "Ketchup", topped(lambda q, p, z: _sauce(q, KETCHUP, p, z)))
+    f.option(TOPPING, "Cheese sauce", topped(lambda q, p, z: _sauce(q, SAUCE_CHEESE, p, z)))
+    f.option(TOPPING, "Chili cheese", topped(_chili_cheese))
 
 
 def _tray_ring(hx, hy, z):
@@ -127,13 +155,13 @@ def fries_tray(f):
     """Reads by: a heap of fries in a shallow paper boat with sloping sides and a red band."""
     rings = [_tray_ring(0.056, 0.038, 0.000), _tray_ring(0.078, 0.056, 0.026), _tray_ring(0.075, 0.053, 0.026), _tray_ring(0.054, 0.036, 0.003)]
     f.loft(lambda i, _k: RED_CHECK if i == 1 else KRAFT, rings, bottom=True, top=True)
-    _served(f, 0.0028)
+    _served(f, TRAY_PILE, 0.0028)
 
 
 def fries_plate(f):
     """Reads by: a heap of fries in the middle of a round white plate."""
     f.lathe(CHINA, [(0.000, 0.066), (0.004, 0.070), (0.012, 0.108), (0.015, 0.108), (0.008, 0.074), (0.007, 0.066)], n=24)
-    _served(f, 0.0068)
+    _served(f, PLATE_PILE, 0.0068)
 
 
 def _frame(f, z, thick):
@@ -154,6 +182,7 @@ def _lid(f):
     f.loft(CLEAR, [_ring(high - 0.0012, 0.94, 0.0012), _ring(low, 1.0, 0.0012), _ring(low, 1.0), _ring(high, 0.94)])
     _frame(f, BOX_Z + 0.0028, 0.0024)
     f.box(TRIM, (0, -BOX_Y - 0.0032, BOX_Z - 0.0015), (0.030, 0.0024, 0.011))
+    f.box(TRIM, (0, (BOX_Y + HINGE_Y) / 2 + 0.0006, HINGE_Z + 0.0010), (2 * BOX_X + 0.004, HINGE_Y - BOX_Y - 0.0012, 0.0020))      # into the fold
 
 
 def fries_clamshell(f):
@@ -161,6 +190,7 @@ def fries_clamshell(f):
     top = BOX_Z - 0.0016
     f.loft(CLEAR, [_ring(0.000, 0.90), _ring(top, 1.0), _ring(top, 1.0, 0.0012), _ring(0.0012, 0.90, 0.0012)])
     _frame(f, BOX_Z - 0.0004, 0.0024)
-    f.box(TRIM, (0, BOX_Y + 0.0031, BOX_Z + 0.0005), (1.6 * BOX_X, 0.0028, 0.0022))      # the hinge the lid turns on
-    _served(f, 0.0013)
-    f.part("Lid", (0, BOX_Y + 0.0045, BOX_Z + 0.0016), "x", -112.0, -112.0, _lid)
+    f.tube(TRIM, [(-BOX_X - 0.002, HINGE_Y, HINGE_Z), (BOX_X + 0.002, HINGE_Y, HINGE_Z)], [HINGE_R, HINGE_R], n=10)      # the fold the lid turns on
+    f.box(TRIM, (0, BOX_Y + 0.0024, BOX_Z - 0.0004), (2 * BOX_X + 0.004, 0.0030, 0.0024))
+    _served(f, BOX_PILE, 0.0013)
+    f.part("Lid", (0, HINGE_Y, HINGE_Z), "x", -112.0, -112.0, _lid)

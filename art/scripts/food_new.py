@@ -343,25 +343,49 @@ def croissant(f):
     f.condition(_croissant, sag=0.14, mould=4, spore=BLUE_MOULD, seed=511)
 
 
-def _fold(f, colour, hx, hy, z0, z1):
-    """One layer of the pastry: a rounded slab."""
-    f.loft(colour, [_pill(-hx, hy * 0.90, z0, z1), _pill(-hx * 0.86, hy, z0, z1), _pill(hx * 0.86, hy, z0, z1), _pill(hx, hy * 0.90, z0, z1)])
+def _roll_ring(x, hy, high, n=16):
+    """The cross-section of a flattened roll of pastry: flat underneath, rounded at the sides, domed on top."""
+    out = []
+    for k in range(n):
+        a = TAU * k / n
+        c, s = math.cos(a), math.sin(a)
+        out.append(V((x, math.copysign(hy * abs(c) ** 0.55, c), max(0.0, high * (0.42 + math.copysign(0.58 * abs(s) ** 0.75, s))))))
+    return out
+
+
+def _spiral(f, x, side):
+    """The rolled dough seen on a cut end: a browned coil on the pale crumb, and the two sticks of chocolate inside it."""
+    coil = []
+    for i in range(29):
+        a, r = i / 28 * TAU * 1.9 + 0.6, 0.20 + 0.66 * i / 28
+        coil.append((0.0330 * r * math.cos(a), 0.0180 + 0.0165 * r * math.sin(a)))
+    for i, ((y0, z0), (y1, z1)) in enumerate(zip(coil, coil[1:])):
+        across = V((0, z0 - z1, y1 - y0)).normalized() * 0.0016
+        quad = [V((x, y0, z0)) - across, V((x, y1, z1)) - across, V((x, y1, z1)) + across, V((x, y0, z0)) + across]
+        outward = (quad[1] - quad[0]).cross(quad[3] - quad[0]).x * side > 0
+        f.face(CRUST, quad if outward else quad[::-1])
+    for y in (-0.011, 0.011):
+        f.disc(ICING, (x, y, 0.018), (side, 0, 0), 0.0072, n=6, lift=0.0014)
 
 
 def _choc(f):
-    """Flat folded layers, crust and pale dough in turn, a domed top and two bars of chocolate out of each end."""
-    for colour, hx, hy, z0, z1 in ((CRUST, 0.052, 0.040, 0.000, 0.013), (DOUGH, 0.050, 0.037, 0.011, 0.018),
-                                   (CRUST, 0.053, 0.041, 0.016, 0.029), (DOUGH, 0.050, 0.037, 0.027, 0.034)):
-        _fold(f, colour, hx, hy, z0, z1)
-    f.loft(CRUST, [_pill(-0.050, 0.030, 0.032, 0.043), _pill(-0.034, 0.040, 0.031, 0.056), _pill(0.000, 0.034, 0.031, 0.050),
-                   _pill(0.034, 0.040, 0.031, 0.056), _pill(0.050, 0.030, 0.032, 0.043)])
-    for x in (-0.056, 0.056):
-        for y in (-0.017, 0.017):
-            f.box(ICING, (x, y, 0.022), (0.016, 0.017, 0.015))
+    """One flat roll, golden and domed, three straight ridges across its top."""
+    half = 0.048
+    stations = [(-half, 0.0360, 0.0350)]
+    for k in range(3):
+        x = -0.030 + k * 0.030
+        stations += [(x - 0.011, 0.0385, 0.0370), (x, 0.0390, 0.0415), (x + 0.007, 0.0385, 0.0372)]
+    stations.append((half, 0.0360, 0.0350))
+    rings = [_roll_ring(*at) for at in stations]
+    f.loft(lambda i, k: DOUGH if i in (3, 6, 9) and 2 <= k <= 5 else CRUST, rings, bottom=False, top=False)
+    f.face(DOUGH, rings[0][::-1])
+    f.face(DOUGH, rings[-1])
+    for x, side in ((-half - 0.0005, -1), (half + 0.0005, 1)):
+        _spiral(f, x, side)
 
 
 def chocolate_croissant(f):
-    """Reads by: a squared roll of flaky layers with two bars of dark chocolate out of each end."""
+    """Reads by: a flat ridged roll of pastry whose ends show the coil of dough and two dots of dark chocolate."""
     f.condition(_choc, sag=0.14, mould=4, seed=521)
 
 
