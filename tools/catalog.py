@@ -20,6 +20,7 @@ DEER_WINTER = "Winter gray-brown"
 DEER_PALE = "Underside and muzzle"
 DEER_MARKS = "Face and ear markings"
 CAT_TYPE = "animals/pet/cat"
+BLACK_CAT_MOUTH = {"rubber_b": "pink"}                # a dark mouth line does not show on a black coat
 BLACK_AND_WHITE, BLACK_AND_TAN, BROWN_AND_WHITE, RED_AND_WHITE = "Black and white", "Black and tan", "Brown and white", "Red and white"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
@@ -439,7 +440,7 @@ PAINTS = {
     # the solid cats of species_pets.CATS (black, orange, grey) are offered as the tabby with the stripes and the white blocks in the coat's colour (the generator's own black and grey cats hold their tails differently) (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
     "GN_CatTabby_faceted_01": {"base": "Orange tabby", "parts": {"Stripes": "rust", "Coat": "orange_cat", CAT_PALE: "paint_white"}, "presets": {
         "Gray tabby": {"set": {"Coat": "grey_cat", "Stripes": "grey_suit"}}, "Orange": {"set": {"Stripes": "orange_cat", CAT_PALE: "orange_cat"}},
-        "Black": {"set": {"Coat": "black", "Stripes": "black", CAT_PALE: "black"}},
+        "Black": {"set": {"Coat": "black", "Stripes": "black", CAT_PALE: "black"}, "also": BLACK_CAT_MOUTH},
         "Gray": {"set": {"Coat": "grey_cat", "Stripes": "grey_cat", CAT_PALE: "grey_cat"}}}},
     "GS_BaseballBat_Metal_01": {"base": "Metal", "parts": {"Barrel": "truck_blue", "Grip": "rubber"}, "presets": {
         "Wood": {"was": "GS_BaseballBat_Wood_01", "set": {"Barrel": "#C9A06A", "Grip": "#1B1B1E"}}}},
@@ -564,7 +565,7 @@ PAINTS = {
             "Orange tabby": (("orange_cat", "rust_dark", None),),
             "Gray tabby": (("grey_cat", "grey_suit", None),),
             "Brown tabby": (("fabric_brown", "dark_brown", None),),
-            "Black": (("hair_black", "black", "grey_suit"),),
+            "Black": (("hair_black", "black", "grey_suit"), BLACK_CAT_MOUTH),
         }),
     "GN_Horse_faceted_01": _coat_paints("Bay",
         {"Coat": "brown_coat", "Mane and tail": "black", "Lower legs": "black_b"},
