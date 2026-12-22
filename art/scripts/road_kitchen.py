@@ -314,7 +314,7 @@ def _pot_and_pan(p, z):
               [0.01, 0.014, 0.013], n=6)
 
 
-def range_cooker():
+def six_burner_range():
     """A six-burner range 1.5 x 0.8. Four legs; two ovens with racks and OvenDoor_1, OvenDoor_2; a knob rail; a drip tray with six
     burners under square grates at 0.9; a stock pot and a frying pan on two of them; a back riser with a shelf over, plates on it.
 
@@ -323,7 +323,7 @@ def range_cooker():
     handles; paper -> Knob pointers; tash_black -> Frying pan; food_orange -> Soup; orange_cat -> Carrots; meat_red -> Meat;
     plant_green -> Vegetables; porcelain -> Plates; siding_grey -> Drip tray; clear_glass -> Oven windows
     """
-    p = kit.prop("RS_RangeCooker_01")
+    p = kit.prop("RS_Range_01")
     for x in (-0.69, 0.0, 0.69):
         for y in (-0.3, 0.34):
             leg(p, CHROME, x, y, 0.135, 0.028)
@@ -481,7 +481,7 @@ def ticket_rail():
 
 
 MODELS = {
-    "RS_Griddle_01": griddle, "RS_DeepFryer_01": fryer, "RS_RangeHood_01": range_hood, "RS_RangeCooker_01": range_cooker,
+    "RS_Griddle_01": griddle, "RS_DeepFryer_01": fryer, "RS_RangeHood_01": range_hood, "RS_Range_01": six_burner_range,
     "RS_ToasterConveyor_01": toaster, "RS_WaffleIron_01": waffle_iron, "RS_TicketRail_01": ticket_rail, **cold.MODELS,
 }
 

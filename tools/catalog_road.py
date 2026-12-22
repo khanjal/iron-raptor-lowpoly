@@ -16,6 +16,9 @@ CONDITIONS = {"FuelPump_06": "damaged", "Billboard_03": "damaged", "TireStack_02
 HEX = dict(paints.palette_entries())
 
 # types, tags, variant groups, preset names and color lists written more than twice
+PUMP_TYPE = "fuel/pump"
+NEON_TYPE = "neon/sign"
+DARK_OAK = "Dark oak"
 BOOTH_TYPE = "seating/booth"
 DINER_TABLE = "diner-table"
 FRONT_COUNTER_TYPE = "counters/front"
@@ -71,12 +74,12 @@ def _group(name, script, tags, rows):
 # ----- models ----------------------------------------------------------------------------------------------------------------------
 
 _group("road_fuel", "road_fuel.py", "gas station fuel forecourt", (
-    ("FuelPump_01", "Gas pump, two-sided", "fuel/pump", "modern dispenser nozzle", "fuel-pump"),
-    ("FuelPump_02", "Gas pump, slim", "fuel/pump", "modern dispenser nozzle", "fuel-pump"),
-    ("FuelPump_03", "Gas pump, 1950s", "fuel/pump", "vintage retro globe nozzle", "fuel-pump"),
-    ("FuelPump_04", "Gas pump, 1920s visible", "fuel/pump", "vintage antique glass globe lever", "fuel-pump"),
-    ("FuelPump_05", "Diesel pump, truck", "fuel/pump", "modern high flow truck stop", "fuel-pump"),
-    ("FuelPump_06", "Gas pump, abandoned", "fuel/pump", "vintage rusty broken wreck", "fuel-pump"),
+    ("FuelPump_01", "Gas pump, two-sided", PUMP_TYPE, "modern dispenser nozzle", "fuel-pump"),
+    ("FuelPump_02", "Gas pump, slim", PUMP_TYPE, "modern dispenser nozzle", "fuel-pump"),
+    ("FuelPump_03", "Gas pump, 1950s", PUMP_TYPE, "vintage retro globe nozzle", "fuel-pump"),
+    ("FuelPump_04", "Gas pump, 1920s visible", PUMP_TYPE, "vintage antique glass globe lever", "fuel-pump"),
+    ("FuelPump_05", "Diesel pump, truck", PUMP_TYPE, "modern high flow truck stop", "fuel-pump"),
+    ("FuelPump_06", "Gas pump, abandoned", PUMP_TYPE, "vintage rusty broken wreck", "fuel-pump"),
     ("PumpIsland_01", "Pump island with guards", "fuel/island", "curb bollard hoop", None),
     ("FuelCanopy_01", "Gas station canopy, flat", "fuel/canopy", "modern roof lights", "fuel-canopy"),
     ("FuelCanopy_02", "Gas station canopy, butterfly", "fuel/canopy", "vintage retro 1950s roof wing", "fuel-canopy"),
@@ -90,28 +93,28 @@ _group("road_fuel", "road_fuel.py", "gas station fuel forecourt", (
 ))
 
 _group("road_shop", "road_shop.py", "gas station store outdoor", (
-    ("IceChest_01", "Ice merchandiser, two doors", "shopfront/ice", "freezer bags cold", "ice-chest"),
-    ("IceChest_02", "Ice merchandiser, slant front", "shopfront/ice", "freezer bags cold", "ice-chest"),
-    ("PropaneCage_01", "Propane exchange cage", "shopfront/propane", "tanks bottles gas rack", "propane-cage"),
-    ("PropaneCage_02", "Propane cage, small", "shopfront/propane", "tanks bottles gas rack", "propane-cage"),
-    ("SodaChest_01", "Soda chest cooler, 1950s", "shopfront/cooler", "vintage retro bottles ice drinks", None),
+    ("IceChest_01", "Ice merchandiser, two doors", "storefront/ice", "freezer bags cold", "ice-chest"),
+    ("IceChest_02", "Ice merchandiser, slant front", "storefront/ice", "freezer bags cold", "ice-chest"),
+    ("PropaneCage_01", "Propane exchange cage", "storefront/propane", "tanks bottles gas rack", "propane-cage"),
+    ("PropaneCage_02", "Propane cage, small", "storefront/propane", "tanks bottles gas rack", "propane-cage"),
+    ("SodaChest_01", "Soda chest cooler, 1950s", "storefront/cooler", "vintage retro bottles ice drinks", None),
 ))
 
 _group("road_vend", "road_vend.py", "vending machine coin", (
     ("SodaMachine_01", "Soda machine, 1950s", "vending/soda", "vintage retro bottles drinks", None),
     ("SnackMachine_01", "Snack vending machine", "vending/snack", "modern chips candy glass", None),
     ("CoffeeVendor_01", "Coffee vending machine", "vending/coffee", "hot drinks cup", None),
-    ("GumballMachine_01", "Gumball machine", "vending/candy", "globe stand sweets", "gumball"),
+    ("GumballMachine_01", "Gumball machine", "vending/candy", "globe stand candy", "gumball"),
     ("GumballMachine_02", "Candy machines, row of three", "vending/candy", "gumball capsules nuts stand", "gumball"),
 ))
 
-_group("road_street", "road_street.py", "shopfront sidewalk", (
+_group("road_street", "road_street.py", "storefront sidewalk", (
     ("NewsRack_01", "Newspaper boxes", "vending/newspaper", "paper rack stand news", None),
-    ("Atm_01", "Cash machine", "vending/atm", "bank money modern", None),
-    ("CoinRide_01", "Coin rocket ride", "shopfront/ride", "kiddie child vintage", None),
-    ("CoinViewer_01", "Coin scenic viewer", "shopfront/viewer", "binoculars overlook lookout", None),
-    ("PostcardRack_01", "Postcard rack", "shopfront/rack", "souvenir spinner cards", None),
-    ("FirewoodRack_01", "Firewood rack", "shopfront/rack", "bundles logs sale", None),
+    ("Atm_01", "ATM", "vending/atm", "bank money modern cash machine", None),
+    ("CoinRide_01", "Coin rocket ride", "storefront/ride", "kiddie child vintage", None),
+    ("CoinViewer_01", "Coin scenic viewer", "storefront/viewer", "binoculars overlook lookout", None),
+    ("PostcardRack_01", "Postcard rack", "storefront/rack", "souvenir spinner cards", None),
+    ("FirewoodRack_01", "Firewood rack", "storefront/rack", "bundles logs sale", None),
 ))
 
 _group("road_outside", "road_outside.py", "telephone payphone", (
@@ -163,8 +166,8 @@ _group("road_counter", "road_counter.py", "diner counter restaurant", (
     ("SodaFountain_01", "Soda fountain dispenser", "counter-machines/soda", "drinks levers modern", "soda-fountain"),
     ("SodaFountain_02", "Soda fountain, draft arms", "counter-machines/soda", "drinks marble vintage", "soda-fountain"),
     ("IceCreamFreezer_01", "Ice cream dipping cabinet", "counter-machines/ice-cream", "freezer tubs scoop", None),
-    ("CashRegister_01", "Cash register, 1950s", REGISTER_TYPE, "vintage till brass", "register"),
-    ("CashRegister_02", "Cash register, electronic", REGISTER_TYPE, "1980s till", "register"),
+    ("CashRegister_01", "Cash register, 1950s", REGISTER_TYPE, "vintage checkout brass", "register"),
+    ("CashRegister_02", "Cash register, electronic", REGISTER_TYPE, "1980s checkout", "register"),
     ("CardTerminal_01", "Card payment terminal", REGISTER_TYPE, "modern screen reader", "register"),
     ("TableJukebox_01", "Tabletop jukebox", "counter-machines/jukebox", "music selector retro chrome", None),
     ("ServiceBell_01", "Service bell", "tableware/bell", "call desk", None),
@@ -182,7 +185,7 @@ _group("road_tableware", "road_tableware.py", "diner tableware food", (
     ("SqueezeBottles_01", "Ketchup and mustard bottles", CONDIMENT_TYPE, "squeeze sauce", None),
     ("CondimentCaddy_01", "Condiment caddy", "tableware/caddy", "ketchup mustard salt sugar", "caddy"),
     ("CondimentCaddy_02", "Condiment caddy with menus", "tableware/caddy", "ketchup mustard salt napkins", "caddy"),
-    ("CakeStand_01", "Donut stand with dome", "tableware/stand", "cake glass donuts", None),
+    ("DonutStand_01", "Donut stand with dome", "tableware/stand", "cake glass donuts", None),
     ("TipJar_01", "Tip jar", "tableware/jar", "money coins bills glass", None),
     ("CoffeeCup_01", "Coffee cup and saucer", "tableware/cup", "mug spoon", None),
     ("DinerMenu_01", "Open diner menu", "tableware/menu", "laminated card", None),
@@ -191,14 +194,14 @@ _group("road_tableware", "road_tableware.py", "diner tableware food", (
     ("Breakfast_01", "Bacon and eggs plate", MEAL_TYPE, "breakfast toast", "breakfast"),
     ("Breakfast_02", "Pancake stack", MEAL_TYPE, "breakfast syrup butter", "breakfast"),
     ("Breakfast_03", "Waffle plate", MEAL_TYPE, "breakfast berries", "breakfast"),
-    ("BluePlate_01", "Meat loaf dinner plate", MEAL_TYPE, "special mash peas", None),
+    ("BluePlate_01", "Meatloaf dinner plate", MEAL_TYPE, "special mash peas", None),
 ))
 
 _group("road_kitchen", "road_kitchen.py", "diner kitchen commercial", (
     ("Griddle_01", "Flat top griddle", COOKING_TYPE, "grill stove", None),
     ("DeepFryer_01", "Deep fryer", COOKING_TYPE, "fries baskets", None),
     ("RangeHood_01", "Range hood", COOKING_TYPE, "exhaust vent", None),
-    ("RangeCooker_01", "Six-burner range", COOKING_TYPE, "stove oven", None),
+    ("Range_01", "Six-burner range", COOKING_TYPE, "stove oven", None),
     ("ToasterConveyor_01", "Conveyor toaster", COOKING_TYPE, "bread toast", None),
     ("WaffleIron_01", "Waffle iron", COOKING_TYPE, "maker", None),
     ("TicketRail_01", "Order ticket rail", "kitchen/orders", "slips wall", None),
@@ -208,16 +211,16 @@ _group("road_kitchen_cold", "road_kitchen_cold.py", "diner kitchen commercial", 
     ("PrepTable_01", "Steel prep table", "kitchen/prep", "work stainless", None),
     ("SandwichUnit_01", "Sandwich prep fridge", "kitchen/prep", "cold table pans", None),
     ("KitchenFridge_01", "Reach-in fridge", "kitchen/cold", "refrigerator stainless", None),
-    ("DishStation_01", "Three-bowl sink", "kitchen/wash", "dishwashing tap", None),
+    ("DishStation_01", "Three-bowl sink", "kitchen/wash", "dishwashing faucet", None),
     ("DishMachine_01", "Dish machine", "kitchen/wash", "dishwasher hood", None),
     ("WireShelf_01", "Wire storage shelf", "kitchen/storage", "rack cans sacks", None),
-    ("BusCart_01", "Bussing cart", "kitchen/storage", "dishes trolley", None),
+    ("BusCart_01", "Bussing cart", "kitchen/storage", "dishes cart", None),
 ))
 
 _group("road_garage", "road_garage.py", "garage repair shop auto", (
     ("CarLift_01", "Two-post car lift", "garage/lift", "hoist mechanic", None),
     ("TireChanger_01", "Tire changer", "garage/tire-machine", "wheel mechanic", None),
-    ("FloorJack_01", "Floor jack", "garage/jack", "trolley lift", "jack"),
+    ("FloorJack_01", "Floor jack", "garage/jack", "rolling lift", "jack"),
     ("JackStands_01", "Jack stands, pair", "garage/jack", "support ratchet", "jack"),
     ("EngineHoist_01", "Engine hoist", "garage/crane", "motor lift chain", None),
     ("AirCompressor_01", "Air compressor", "garage/compressor", "tank motor", None),
@@ -272,22 +275,22 @@ _group("road_signs", "road_signs.py", "sign advertising", (
     ("PriceSign_01", "Gas price sign, tall", "price-signs/pole", "station fuel", PRICE_SIGN),
     ("PriceSign_02", "Gas price sign, monument", "price-signs/monument", "station fuel brick", PRICE_SIGN),
     ("PriceSign_03", "Gas price sign, 1950s round", "price-signs/pole", "station fuel vintage", PRICE_SIGN),
-    ("NeonSign_01", "Neon arrow", "neon/sign", "glow night bulbs", "neon"),
-    ("NeonSign_02", "Neon coffee cup", "neon/sign", NEON_DINER_TAGS, "neon"),
-    ("NeonSign_03", "Neon burger", "neon/sign", NEON_DINER_TAGS, "neon"),
-    ("NeonSign_04", "Neon milkshake", "neon/sign", NEON_DINER_TAGS, "neon"),
-    ("NeonSign_05", "Neon star", "neon/sign", "glow night", "neon"),
-    ("NeonSign_06", "Neon cactus", "neon/sign", "glow night desert", "neon"),
+    ("NeonSign_01", "Neon arrow", NEON_TYPE, "glow night bulbs", "neon"),
+    ("NeonSign_02", "Neon coffee cup", NEON_TYPE, NEON_DINER_TAGS, "neon"),
+    ("NeonSign_03", "Neon burger", NEON_TYPE, NEON_DINER_TAGS, "neon"),
+    ("NeonSign_04", "Neon milkshake", NEON_TYPE, NEON_DINER_TAGS, "neon"),
+    ("NeonSign_05", "Neon star", NEON_TYPE, "glow night", "neon"),
+    ("NeonSign_06", "Neon cactus", NEON_TYPE, "glow night desert", "neon"),
     ("RoadsideSign_01", "Boomerang roadside sign", "billboards/pylon", "vintage retro arrow star", "roadside-sign"),
     ("RoadsideSign_02", "Motel roadside sign", "billboards/pylon", "vacancy vintage", "roadside-sign"),
 ))
 
 _group("road_highway", "road_highway.py", "road traffic", (
-    ("RouteMarker_01", "Route marker, shield", ROUTE_MARKER_TYPE, NUMBER_POST_TAGS, ROUTE_MARKER),
-    ("RouteMarker_02", "Route marker, state", ROUTE_MARKER_TYPE, NUMBER_POST_TAGS, ROUTE_MARKER),
+    ("RouteMarker_01", "Route marker, county", ROUTE_MARKER_TYPE, "number post county", ROUTE_MARKER),
+    ("RouteMarker_02", "Route marker, white shield", ROUTE_MARKER_TYPE, NUMBER_POST_TAGS, ROUTE_MARKER),
     ("RouteMarker_03", "Route marker, square", ROUTE_MARKER_TYPE, NUMBER_POST_TAGS, ROUTE_MARKER),
     ("RouteMarker_04", "Route junction marker", ROUTE_MARKER_TYPE, "number arrows post", ROUTE_MARKER),
-    ("ExitSign_01", "Exit sign", GUIDE_SIGN_TYPE, "ramp number arrow", None),
+    ("HighwayExitSign_01", "Highway exit sign", GUIDE_SIGN_TYPE, "ramp number arrow", None),
     ("OverheadSign_01", "Overhead sign gantry", GUIDE_SIGN_TYPE, "freeway lanes", None),
     ("GuideSign_01", "Distance guide sign", GUIDE_SIGN_TYPE, "miles places", None),
     ("ServiceSign_01", "Services sign", GUIDE_SIGN_TYPE, "gas food lodging", None),
@@ -412,7 +415,7 @@ _paint("TankVents_01", "Steel", "Vent pipes:metal_galv|Frame:metal_dark|Clamps:p
 _paint("AttendantBooth_01", RED_WHITE, "Color band:label_red:a|Walls and roof cap:label_white:l|Frames and tray:metal_galv|Counter top:laminate|Stool seat:cloth_red:a2",
        FUEL, aged=("Sun-faded",))
 
-# ----- shopfront, vending and phones ------------------------------------------------------------------------------------------------
+# ----- storefront, vending and phones ------------------------------------------------------------------------------------------------
 
 _paint("IceChest_01", WHITE_BLUE, "Icicle band:label_blue:a|Case and doors:enamel_white:l|Frost panels:egg_blue|Latches and hinges:metal_galv|Feet:metal_dark", FUEL,
        aged=("Sun-faded",))
@@ -443,7 +446,7 @@ _paint("FirewoodRack_01", "Black rack", "Rack:metal_dark|Straps:paint_yellow|Pri
 _paint("Payphone_01", "Blue", "Shell:label_blue:a|Hood:metal_dark|Case:black|Handset:shoe_black|Fittings and cord:metal_galv", PHONE)
 _paint("Payphone_02", "Blue", "Hood:label_blue:a|Hood cheeks:office_grey|Case:black|Handset:shoe_black|Post and cord:metal_galv", PHONE)
 _paint("PhoneBooth_01", "Blue", "Wall panels:label_blue:a|Door panels:truck_blue:a2|Frame:metal_galv|Roof:office_grey|Door frames:siding_grey", PHONE, aged=("Grimy",))
-_paint("PhoneBooth_02", "Dark oak", "Frame and rails:wood_dark:w2|Raised panels:wood_light:w|Panel grounds:brown_coat:w2|Seat cushion:fabric_red|Brass fittings:gold", WOOD)
+_paint("PhoneBooth_02", DARK_OAK, "Frame and rails:wood_dark:w2|Raised panels:wood_light:w|Panel grounds:brown_coat:w2|Seat cushion:fabric_red|Brass fittings:gold", WOOD)
 
 # ----- diner room -------------------------------------------------------------------------------------------------------------------
 
@@ -454,7 +457,7 @@ _paint("Booth_02", RED_CREAM, "Seats:cloth_red:a|Backrests:flannel:a2|Base panel
 _paint("Booth_04", RED_CREAM, "Seat:cloth_red:a|Backrest:flannel:a2|Base panel:enamel_cream:l|Table column:beard_grey|Back and tabletop:laminate:t", DINER, aged=("Sun-faded",))
 _paint("BoothSet_01", RED_CREAM, "Seats:cloth_red:a|Backrests:flannel:a2|Bases and wall:enamel_cream:l|End panels:barn_red:e|Backs and tabletop:laminate:t", DINER,
        aged=("Sun-faded",))
-_paint("Booth_05", "Dark oak", "End boards:wood_dark:w2|Back boards:wood_light:w|Seat planks:log:w|Rails:bark:w2|Coat hook:copper", WOOD)
+_paint("Booth_05", DARK_OAK, "End boards:wood_dark:w2|Back boards:wood_light:w|Seat planks:log:w|Rails:bark:w2|Coat hook:copper", WOOD)
 _paint("DinerTable_01", RED_CREAM, "Tabletop:laminate:t|Edge and leg:metal_galv|Leg foot:metal_dark|Wall bracket:office_grey", DINER)
 _paint("DinerTable_02", RED_CREAM, "Tabletop:laminate:t|Edge and column:metal_galv|Foot:metal_dark", DINER)
 _paint("DinerTable_03", RED_CREAM, "Tabletop:laminate:t|Edge and legs:metal_galv|Apron:office_grey|Glides:black", DINER)
@@ -464,7 +467,7 @@ _paint("DinerStool_01", RED_CREAM, "Seat cushion:cloth_red:a|Cushion piping:enam
        aged=("Sun-faded",))
 _paint("DinerStool_02", RED_CREAM, "Seat cushion:cloth_red:a|Back pad:flannel:a2|Column:office_grey|Base and stays:metal_galv|Foot ring:siding_grey", DINER,
        aged=("Sun-faded",))
-_paint("HighChair_01", "Dark oak", "Seat and back:wood_light:w|Legs and rails:wood_dark:w2|Safety straps:leather_brown", WOOD)
+_paint("HighChair_01", DARK_OAK, "Seat and back:wood_light:w|Legs and rails:wood_dark:w2|Safety straps:leather_brown", WOOD)
 _paint("WaitBench_01", RED_CREAM, "Cushion:cloth_red:a|Cushion piping:enamel_cream:l|Apron:wood_dark:e|Legs:metal_galv", DINER, aged=("Sun-faded",))
 _paint("DinerCounter_01 DinerCounter_02 DinerCounter_03", RED_CREAM,
        "Front band:cloth_red:a|Front panel:enamel_cream:l|Countertop:laminate:t|Kick plate:hair_grey|Edge and stripes:metal_galv", DINER)
@@ -518,7 +521,7 @@ _paint("SqueezeBottles_01", "Classic", "Ketchup bottle:label_red|Ketchup cap:cap
        Barbecue="rust_dark dark_brown -", Green_relish="- - tractor_green", White_mayo="- - #EBDDB5")
 _paint("CondimentCaddy_01", "Chrome wire", "Wire:metal_galv:a|Mustard:paint_yellow|Sweetener packets:pink|Middle packet:fabric_blue", DINER, Black_wire=BLACK_FIRST_OF_4)
 _paint("CondimentCaddy_02", "Chrome wire", "Wire:metal_galv:a|Front menu:navy:e|Mustard:paint_yellow|Napkins:paper", DINER, Black_wire=BLACK_FIRST_OF_4)
-_paint("CakeStand_01", "White china", "Rim band:cloth_red:a|Stand:porcelain:l|Knob:metal_galv|Strawberry icing:pink|Chocolate icing:fabric_brown", DINER)
+_paint("DonutStand_01", "White china", "Rim band:cloth_red:a|Stand:porcelain:l|Knob:metal_galv|Strawberry icing:pink|Chocolate icing:fabric_brown", DINER)
 _paint("TipJar_01", "Bills and coins", "Bills:fabric_green|Coins:gold", Blue_bills="#5A7A98 -", Silver_coins="- #B8BEC4")
 _paint("CoffeeCup_01", "Red stripes", "Stripes:cloth_red:a|Cup and saucer:porcelain:l|Coffee:hair_black|Spoon:metal_galv", DINER)
 _paint("DinerMenu_01", "Navy", "Covers:navy:a|Headings:label_red:a2|Pages:paper|Text lines:hair_grey", DINER, Black=BLACK_FIRST_OF_4)
@@ -533,7 +536,7 @@ _paint("Griddle_01", "Stainless", "Case and guard:metal_galv|Legs:office_grey|St
        Black_enamel="#2A2A2E #5C6066 - -", Red_knobs="- - - label_red", aged=("Grimy",))
 _paint("DeepFryer_01", "Stainless", "Cabinet and tank:metal_galv|Knobs and grips:black|Oil:golden", Black_enamel=BLACK_FIRST_OF_3, Red_grips="- label_red -", aged=("Grimy",))
 _paint("RangeHood_01", "Stainless", "Canopy:metal_galv|Filters:office_grey|Duct collar:fur_grey|Fire pipe:label_red", Copper="copper #8A5030", Black="#2A2A2E #5C6066", aged=("Grimy",))
-_paint("RangeCooker_01", "Stainless", "Body:metal_galv|Legs and hinges:office_grey|Door handles:hair_grey|Stock pot:grey_cat|Knobs and handles:black",
+_paint("Range_01", "Stainless", "Body:metal_galv|Legs and hinges:office_grey|Door handles:hair_grey|Stock pot:grey_cat|Knobs and handles:black",
        Black_enamel=BLACK_FIRST_OF_5, Red_enamel="label_red - - - -", Blue_enamel="truck_blue - - - -", aged=("Grimy",))
 _paint("ToasterConveyor_01", "Stainless", "Cheeks and cover:metal_galv|Belt and tray:office_grey+siding_grey|Knobs:black", Black=BLACK_FIRST_OF_3, Red=LABEL_RED_FIRST_OF_3,
        aged=("Grimy",))
@@ -631,11 +634,11 @@ _paint("RoadsideSign_02", "Blue and red", "Top panel:label_blue:a|Middle panel:c
 # ----- highway ---------------------------------------------------------------------------------------------------------------------
 
 _AGED = ("Sun-faded", "Grimy")
-_paint("RouteMarker_01", "Standard", "Shield field:label_blue|Shield head:label_red|Edge and number:label_white|Post:office_grey", aged=_AGED)
+_paint("RouteMarker_01", "Standard", "Marker face:label_blue|Rim and number:paint_yellow|Post:office_grey", aged=_AGED)
 _paint("RouteMarker_02", "Standard", "Square and number:black|Shield:label_white|Post:office_grey", aged=_AGED)
 _paint("RouteMarker_03", "Standard", "Face:label_white|Border and number:black|Post:office_grey", aged=_AGED)
-_paint("RouteMarker_04", "Standard", "Shield field:label_blue|Shield head:label_red|Edges and arrow plates:label_white|Square and arrows:black|Post:office_grey", aged=_AGED)
-_paint("ExitSign_01", "Standard", "Sign face:tractor_green|Border and lettering:label_white|Posts:office_grey", aged=_AGED)
+_paint("RouteMarker_04", "Standard", "County marker face:label_blue|Rim and county number:paint_yellow|Circle and arrow plates:label_white|Square and arrows:black|Post:office_grey", aged=_AGED)
+_paint("HighwayExitSign_01", "Standard", "Sign face:tractor_green|Border and lettering:label_white|Posts:office_grey", aged=_AGED)
 _paint("OverheadSign_01", "Standard", "Sign faces:tractor_green|Borders and arrows:label_white|Columns and truss:office_grey|Walk and rail:grey_suit", aged=_AGED)
 _paint("GuideSign_01", "Standard", "Sign face:tractor_green|Place lines:paper|Border and distances:label_white|Posts:office_grey", aged=_AGED)
 _paint("ServiceSign_01", "Standard", "Sign face:label_blue|Picture squares:label_white|Pictograms:black|Posts:office_grey", aged=_AGED)

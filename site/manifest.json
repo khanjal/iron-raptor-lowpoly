@@ -97951,6 +97951,7 @@
    "tags": [
     "black-enamel",
     "brass",
+    "checkout",
     "counter",
     "diner",
     "gilt",
@@ -97960,7 +97961,6 @@
     "nickel",
     "restaurant",
     "roadside",
-    "till",
     "vintage"
    ],
    "rigged": false,
@@ -98087,6 +98087,7 @@
    "tags": [
     "1980s",
     "black",
+    "checkout",
     "counter",
     "cream",
     "diner",
@@ -98096,7 +98097,6 @@
     "new",
     "restaurant",
     "roadside",
-    "till",
     "white"
    ],
    "rigged": false,
@@ -102815,8 +102815,8 @@
     "red",
     "repair",
     "roadside",
+    "rolling",
     "shop",
-    "trolley",
     "yellow"
    ],
    "rigged": false,
@@ -104326,79 +104326,6 @@
    ]
   },
   {
-   "id": "RS_ExitSign_01",
-   "name": "Exit sign",
-   "type": "roadside/highway/guide-sign",
-   "tags": [
-    "arrow",
-    "grimy",
-    "highway",
-    "new",
-    "number",
-    "ramp",
-    "road",
-    "roadside",
-    "standard",
-    "sun-faded",
-    "traffic"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 520,
-   "size": [
-    1.8,
-    3.05,
-    0.065
-   ],
-   "glb": "models/RS_ExitSign_01.glb",
-   "thumb": "thumbs/RS_ExitSign_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "paintable": [
-    {
-     "part": "Sign face",
-     "swatch": 39,
-     "hex": "#3F7D3A"
-    },
-    {
-     "part": "Border and lettering",
-     "swatch": 104,
-     "hex": "#F0EFE8"
-    },
-    {
-     "part": "Posts",
-     "swatch": 129,
-     "hex": "#B8BBBE"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Standard",
-     "hex": "#3F7D3A",
-     "swap": {}
-    },
-    {
-     "name": "Sun-faded",
-     "hex": "#759B69",
-     "swap": {
-      "39": "#759B69",
-      "104": "#E8E5DA",
-      "129": "#C3C3BF"
-     }
-    },
-    {
-     "name": "Grimy",
-     "hex": "#4A6E3D",
-     "swap": {
-      "39": "#4A6E3D",
-      "104": "#BDB8AE",
-      "129": "#999693"
-     }
-    }
-   ]
-  },
-  {
    "id": "RS_GuideSign_01",
    "name": "Distance guide sign",
    "type": "roadside/highway/guide-sign",
@@ -104471,6 +104398,79 @@
      "swap": {
       "39": "#4A6E3D",
       "77": "#BDB5A7",
+      "104": "#BDB8AE",
+      "129": "#999693"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RS_HighwayExitSign_01",
+   "name": "Highway exit sign",
+   "type": "roadside/highway/guide-sign",
+   "tags": [
+    "arrow",
+    "grimy",
+    "highway",
+    "new",
+    "number",
+    "ramp",
+    "road",
+    "roadside",
+    "standard",
+    "sun-faded",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 520,
+   "size": [
+    1.8,
+    3.05,
+    0.065
+   ],
+   "glb": "models/RS_HighwayExitSign_01.glb",
+   "thumb": "thumbs/RS_HighwayExitSign_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sign face",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Border and lettering",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Posts",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Standard",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#759B69",
+     "swap": {
+      "39": "#759B69",
+      "104": "#E8E5DA",
+      "129": "#C3C3BF"
+     }
+    },
+    {
+     "name": "Grimy",
+     "hex": "#4A6E3D",
+     "swap": {
+      "39": "#4A6E3D",
       "104": "#BDB8AE",
       "129": "#999693"
      }
@@ -104870,9 +104870,10 @@
   },
   {
    "id": "RS_RouteMarker_01",
-   "name": "Route marker, shield",
+   "name": "Route marker, county",
    "type": "roadside/highway/route-marker",
    "tags": [
+    "county",
     "grimy",
     "highway",
     "new",
@@ -104886,10 +104887,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 392,
+   "triangles": 268,
    "size": [
     0.68,
-    2.766,
+    2.78,
     0.046
    ],
    "glb": "models/RS_RouteMarker_01.glb",
@@ -104903,19 +104904,14 @@
    ],
    "paintable": [
     {
-     "part": "Shield field",
+     "part": "Marker face",
      "swatch": 103,
      "hex": "#2F6F9F"
     },
     {
-     "part": "Shield head",
-     "swatch": 102,
-     "hex": "#C0392B"
-    },
-    {
-     "part": "Edge and number",
-     "swatch": 104,
-     "hex": "#F0EFE8"
+     "part": "Rim and number",
+     "swatch": 42,
+     "hex": "#E0B83A"
     },
     {
      "part": "Post",
@@ -104934,8 +104930,7 @@
      "hex": "#6A92AB",
      "swap": {
       "103": "#6A92AB",
-      "102": "#C86F5F",
-      "104": "#E8E5DA",
+      "42": "#DDC169",
       "129": "#C3C3BF"
      }
     },
@@ -104944,8 +104939,7 @@
      "hex": "#40657E",
      "swap": {
       "103": "#40657E",
-      "102": "#9E4233",
-      "104": "#BDB8AE",
+      "42": "#B3943D",
       "129": "#999693"
      }
     }
@@ -104953,7 +104947,7 @@
   },
   {
    "id": "RS_RouteMarker_02",
-   "name": "Route marker, state",
+   "name": "Route marker, white shield",
    "type": "roadside/highway/route-marker",
    "tags": [
     "grimy",
@@ -105122,7 +105116,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 892,
+   "triangles": 716,
    "size": [
     1.26,
     3.12,
@@ -105139,17 +105133,17 @@
    ],
    "paintable": [
     {
-     "part": "Shield field",
+     "part": "County marker face",
      "swatch": 103,
      "hex": "#2F6F9F"
     },
     {
-     "part": "Shield head",
-     "swatch": 102,
-     "hex": "#C0392B"
+     "part": "Rim and county number",
+     "swatch": 42,
+     "hex": "#E0B83A"
     },
     {
-     "part": "Edges and arrow plates",
+     "part": "Circle and arrow plates",
      "swatch": 104,
      "hex": "#F0EFE8"
     },
@@ -105175,7 +105169,7 @@
      "hex": "#6A92AB",
      "swap": {
       "103": "#6A92AB",
-      "102": "#C86F5F",
+      "42": "#DDC169",
       "104": "#E8E5DA",
       "7": "#5D5B57",
       "129": "#C3C3BF"
@@ -105186,7 +105180,7 @@
      "hex": "#40657E",
      "swap": {
       "103": "#40657E",
-      "102": "#9E4233",
+      "42": "#B3943D",
       "104": "#BDB8AE",
       "7": "#332E2B",
       "129": "#999693"
@@ -105818,143 +105812,6 @@
    ]
   },
   {
-   "id": "RS_RangeCooker_01",
-   "name": "Six-burner range",
-   "type": "roadside/kitchen/cooking",
-   "tags": [
-    "black-enamel",
-    "blue-enamel",
-    "commercial",
-    "diner",
-    "grimy",
-    "highway",
-    "kitchen",
-    "new",
-    "oven",
-    "red-enamel",
-    "roadside",
-    "stainless",
-    "stove"
-   ],
-   "rigged": false,
-   "interactive": true,
-   "triangles": 5152,
-   "size": [
-    1.5,
-    1.429,
-    0.838
-   ],
-   "glb": "models/RS_RangeCooker_01.glb",
-   "thumb": "thumbs/RS_RangeCooker_01.png",
-   "parts": {
-    "OvenDoor_1": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.3745,
-      0.2,
-      0.374
-     ],
-     "limit": 90.0,
-     "rest": 0.0,
-     "label": "Oven door 1",
-     "short": "Oven 1",
-     "group": "Doors"
-    },
-    "OvenDoor_2": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.3745,
-      0.2,
-      0.374
-     ],
-     "limit": 90.0,
-     "rest": 0.0,
-     "label": "Oven door 2",
-     "short": "Oven 2",
-     "group": "Doors"
-    }
-   },
-   "clips": [],
-   "variants": [],
-   "interactions": "models/RS_RangeCooker_01.interactions.json",
-   "paintable": [
-    {
-     "part": "Body",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Legs and hinges",
-     "swatch": 129,
-     "hex": "#B8BBBE"
-    },
-    {
-     "part": "Door handles",
-     "swatch": 31,
-     "hex": "#B9B6B0"
-    },
-    {
-     "part": "Stock pot",
-     "swatch": 37,
-     "hex": "#7C8088"
-    },
-    {
-     "part": "Knobs and handles",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Stainless",
-     "hex": "#A9B4BC",
-     "swap": {}
-    },
-    {
-     "name": "Black enamel",
-     "hex": "#2A2A2E",
-     "swap": {
-      "2": "#2A2A2E"
-     }
-    },
-    {
-     "name": "Red enamel",
-     "hex": "#C0392B",
-     "swap": {
-      "2": "#C0392B"
-     }
-    },
-    {
-     "name": "Blue enamel",
-     "hex": "#2F5F8F",
-     "swap": {
-      "2": "#2F5F8F"
-     }
-    },
-    {
-     "name": "Grimy",
-     "hex": "#8F9291",
-     "swap": {
-      "2": "#8F9291",
-      "129": "#999693",
-      "31": "#9A938A",
-      "37": "#727070",
-      "7": "#332E2B"
-     }
-    }
-   ]
-  },
-  {
    "id": "RS_RangeHood_01",
    "name": "Range hood",
    "type": "roadside/kitchen/cooking",
@@ -106038,6 +105895,143 @@
       "129": "#999693",
       "19": "#7C7870",
       "102": "#9E4233"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RS_Range_01",
+   "name": "Six-burner range",
+   "type": "roadside/kitchen/cooking",
+   "tags": [
+    "black-enamel",
+    "blue-enamel",
+    "commercial",
+    "diner",
+    "grimy",
+    "highway",
+    "kitchen",
+    "new",
+    "oven",
+    "red-enamel",
+    "roadside",
+    "stainless",
+    "stove"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5152,
+   "size": [
+    1.5,
+    1.429,
+    0.838
+   ],
+   "glb": "models/RS_Range_01.glb",
+   "thumb": "thumbs/RS_Range_01.png",
+   "parts": {
+    "OvenDoor_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.3745,
+      0.2,
+      0.374
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Oven door 1",
+     "short": "Oven 1",
+     "group": "Doors"
+    },
+    "OvenDoor_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.3745,
+      0.2,
+      0.374
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Oven door 2",
+     "short": "Oven 2",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/RS_Range_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Legs and hinges",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Door handles",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Stock pot",
+     "swatch": 37,
+     "hex": "#7C8088"
+    },
+    {
+     "part": "Knobs and handles",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Stainless",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black enamel",
+     "hex": "#2A2A2E",
+     "swap": {
+      "2": "#2A2A2E"
+     }
+    },
+    {
+     "name": "Red enamel",
+     "hex": "#C0392B",
+     "swap": {
+      "2": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue enamel",
+     "hex": "#2F5F8F",
+     "swap": {
+      "2": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Grimy",
+     "hex": "#8F9291",
+     "swap": {
+      "2": "#8F9291",
+      "129": "#999693",
+      "31": "#9A938A",
+      "37": "#727070",
+      "7": "#332E2B"
      }
     }
    ]
@@ -106553,6 +106547,7 @@
     "black-tubs",
     "blue-tubs",
     "brown-tubs",
+    "cart",
     "commercial",
     "diner",
     "dishes",
@@ -106562,8 +106557,7 @@
     "kitchen",
     "new",
     "red-tubs",
-    "roadside",
-    "trolley"
+    "roadside"
    ],
    "rigged": false,
    "interactive": false,
@@ -106822,14 +106816,14 @@
     "commercial",
     "diner",
     "dishwashing",
+    "faucet",
     "grimy",
     "highway",
     "kitchen",
     "new",
     "roadside",
     "satin",
-    "stainless",
-    "tap"
+    "stainless"
    ],
    "rigged": false,
    "interactive": false,
@@ -109855,7 +109849,7 @@
   {
    "id": "RS_SodaChest_01",
    "name": "Soda chest cooler, 1950s",
-   "type": "roadside/shopfront/cooler",
+   "type": "roadside/storefront/cooler",
    "tags": [
     "bottles",
     "drinks",
@@ -110008,7 +110002,7 @@
   {
    "id": "RS_IceChest_01",
    "name": "Ice merchandiser, two doors",
-   "type": "roadside/shopfront/ice",
+   "type": "roadside/storefront/ice",
    "tags": [
     "bags",
     "blue-and-white",
@@ -110161,7 +110155,7 @@
   {
    "id": "RS_IceChest_02",
    "name": "Ice merchandiser, slant front",
-   "type": "roadside/shopfront/ice",
+   "type": "roadside/storefront/ice",
    "tags": [
     "bags",
     "blue-and-white",
@@ -110300,7 +110294,7 @@
   {
    "id": "RS_PropaneCage_01",
    "name": "Propane exchange cage",
-   "type": "roadside/shopfront/propane",
+   "type": "roadside/storefront/propane",
    "tags": [
     "blue-and-white",
     "bottles",
@@ -110454,7 +110448,7 @@
   {
    "id": "RS_PropaneCage_02",
    "name": "Propane cage, small",
-   "type": "roadside/shopfront/propane",
+   "type": "roadside/storefront/propane",
    "tags": [
     "blue-and-white",
     "bottles",
@@ -110590,7 +110584,7 @@
   {
    "id": "RS_FirewoodRack_01",
    "name": "Firewood rack",
-   "type": "roadside/shopfront/rack",
+   "type": "roadside/storefront/rack",
    "tags": [
     "birch",
     "black-rack",
@@ -110603,8 +110597,8 @@
     "red-rack",
     "roadside",
     "sale",
-    "shopfront",
-    "sidewalk"
+    "sidewalk",
+    "storefront"
    ],
    "rigged": false,
    "interactive": false,
@@ -110681,7 +110675,7 @@
   {
    "id": "RS_PostcardRack_01",
    "name": "Postcard rack",
-   "type": "roadside/shopfront/rack",
+   "type": "roadside/storefront/rack",
    "tags": [
     "black",
     "blue",
@@ -110691,10 +110685,10 @@
     "new",
     "red",
     "roadside",
-    "shopfront",
     "sidewalk",
     "souvenir",
     "spinner",
+    "storefront",
     "white"
    ],
    "rigged": false,
@@ -110787,7 +110781,7 @@
   {
    "id": "RS_CoinRide_01",
    "name": "Coin rocket ride",
-   "type": "roadside/shopfront/ride",
+   "type": "roadside/storefront/ride",
    "tags": [
     "blue-and-white",
     "child",
@@ -110798,8 +110792,8 @@
     "orange-and-cream",
     "red-and-white",
     "roadside",
-    "shopfront",
     "sidewalk",
+    "storefront",
     "sun-faded",
     "vintage"
    ],
@@ -110912,7 +110906,7 @@
   {
    "id": "RS_CoinViewer_01",
    "name": "Coin scenic viewer",
-   "type": "roadside/shopfront/viewer",
+   "type": "roadside/storefront/viewer",
    "tags": [
     "binoculars",
     "black",
@@ -110925,9 +110919,9 @@
     "overlook",
     "red",
     "roadside",
-    "shopfront",
     "sidewalk",
     "silver",
+    "storefront",
     "yellow"
    ],
    "rigged": false,
@@ -112515,7 +112509,7 @@
   },
   {
    "id": "RS_BluePlate_01",
-   "name": "Meat loaf dinner plate",
+   "name": "Meatloaf dinner plate",
    "type": "roadside/tableware/meal",
    "tags": [
     "blue-band",
@@ -113408,7 +113402,7 @@
    ]
   },
   {
-   "id": "RS_CakeStand_01",
+   "id": "RS_DonutStand_01",
    "name": "Donut stand with dome",
    "type": "roadside/tableware/stand",
    "tags": [
@@ -113436,8 +113430,8 @@
     0.306,
     0.317
    ],
-   "glb": "models/RS_CakeStand_01.glb",
-   "thumb": "thumbs/RS_CakeStand_01.png",
+   "glb": "models/RS_DonutStand_01.glb",
+   "thumb": "thumbs/RS_DonutStand_01.png",
    "parts": {
     "Dome": {
      "kind": "slide",
@@ -113460,7 +113454,7 @@
    },
    "clips": [],
    "variants": [],
-   "interactions": "models/RS_CakeStand_01.interactions.json",
+   "interactions": "models/RS_DonutStand_01.interactions.json",
    "paintable": [
     {
      "part": "Rim band",
@@ -115036,7 +115030,7 @@
    "glb": "models/RS_Trailer_Tanker_01.glb",
    "thumb": "thumbs/RS_Trailer_Tanker_01.png",
    "parts": {
-    "Lid1": {
+    "Lid_1": {
      "kind": "hinge",
      "axis": [
       1,
@@ -115054,7 +115048,7 @@
      "short": "1",
      "group": "Lids"
     },
-    "Lid2": {
+    "Lid_2": {
      "kind": "hinge",
      "axis": [
       1,
@@ -115072,7 +115066,7 @@
      "short": "2",
      "group": "Lids"
     },
-    "Lid3": {
+    "Lid_3": {
      "kind": "hinge",
      "axis": [
       1,
@@ -115090,7 +115084,7 @@
      "short": "3",
      "group": "Lids"
     },
-    "Lid4": {
+    "Lid_4": {
      "kind": "hinge",
      "axis": [
       1,
@@ -115342,7 +115336,7 @@
    "glb": "models/RS_Trailer_Tanker_02.glb",
    "thumb": "thumbs/RS_Trailer_Tanker_02.png",
    "parts": {
-    "Lid1": {
+    "Lid_1": {
      "kind": "hinge",
      "axis": [
       1,
@@ -117658,23 +117652,25 @@
   },
   {
    "id": "RS_Atm_01",
-   "name": "Cash machine",
+   "name": "ATM",
    "type": "roadside/vending/atm",
    "tags": [
     "bank",
     "black",
     "blue",
     "blue-and-white",
+    "cash",
     "green-and-yellow",
     "highway",
+    "machine",
     "modern",
     "money",
     "new",
     "orange-and-cream",
     "red-and-white",
     "roadside",
-    "shopfront",
-    "sidewalk"
+    "sidewalk",
+    "storefront"
    ],
    "rigged": false,
    "interactive": true,
@@ -117789,6 +117785,7 @@
    "type": "roadside/vending/candy",
    "tags": [
     "blue",
+    "candy",
     "coin",
     "globe",
     "highway",
@@ -117800,7 +117797,6 @@
     "red",
     "roadside",
     "stand",
-    "sweets",
     "turquoise-and-white",
     "vending",
     "yellow"
@@ -118311,9 +118307,9 @@
     "paper",
     "rack",
     "roadside",
-    "shopfront",
     "sidewalk",
     "stand",
+    "storefront",
     "sun-faded"
    ],
    "rigged": false,

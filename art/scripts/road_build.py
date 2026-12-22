@@ -25,7 +25,7 @@ NAMES = ("road_fuel", "road_shop", "road_vend", "road_street", "road_outside", "
          "road_trailers", "road_trucks2", "road_trucks3")
 # triangle ceilings from the brief
 BUDGET = {"RS_FuelPump_01": 3500, "RS_FuelPump_03": 3500, "RS_PhoneBooth_01": 3500, "RS_Booth_01": 1400, "RS_DinerStool_01": 1400,
-          "RS_PieCase_01": 900, "RS_MilkshakeMixer_01": 900, "RS_Billboard_01": 3000}
+          "RS_PieCase_01": 900, "RS_MilkshakeMixer_01": 2100, "RS_Billboard_01": 3000}
 
 
 def modules():

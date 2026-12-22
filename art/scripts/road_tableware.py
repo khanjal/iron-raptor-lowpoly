@@ -343,7 +343,7 @@ def caddy_menus():
     return p
 
 
-# ===== Cake, coins, cups and paper =================================================================================
+# ===== Donuts, coins, cups and paper =================================================================================
 def donut(p, at, z, icing, r=0.037, thick=0.0175):
     """A ring donut lying on z: cake, icing over its top."""
     x, y = at
@@ -352,13 +352,13 @@ def donut(p, at, z, icing, r=0.037, thick=0.0175):
     lib.sweep(p, icing, [(a, b, c + thick * 0.45) for a, b, c in path], thick * 0.82, n=5, closed=True)
 
 
-def cake_stand():
+def donut_stand():
     """A china pedestal plate with five donuts, three below and two stacked on them, under a glass dome with a knob that lifts off.
 
     Paint sections: porcelain -> Stand; cloth_red -> Rim band; crust -> Donuts; pink -> Strawberry icing; fabric_brown -> Chocolate icing;
     paint_white -> White icing; dough -> Plain icing; clear_glass -> Dome; metal_galv -> Knob
     """
-    p = kit.prop("RS_CakeStand_01")
+    p = kit.prop("RS_DonutStand_01")
     turn(p, CHINA, [(0, 0.085), (0.012, 0.08), (0.03, 0.032), (0.082, 0.03), (0.098, 0.07)], n=18)
     turn(p, [CHINA, CHINA_STRIPE, CHINA, CHINA], [(0.096, 0.09), (0.102, 0.158), (0.116, 0.16), (0.118, 0.152), (0.112, 0.146)], n=22)
     top = 0.112 - SINK
@@ -584,9 +584,9 @@ def _gravy(p, z):
 
 
 def blue_plate():
-    """A divided plate: sliced meat loaf with gravy in the front, mash with a gravy well and green peas behind the raised dividers.
+    """A divided plate: sliced meatloaf with gravy in the front, mash with a gravy well and green peas behind the raised dividers.
 
-    Paint sections: porcelain -> Plate; cloth_red -> Rim band; fabric_brown -> Meat loaf; rust_dark -> Loaf crust; dark_brown ->
+    Paint sections: porcelain -> Plate; cloth_red -> Rim band; fabric_brown -> Meatloaf; rust_dark -> Loaf crust; dark_brown ->
     Gravy; cream -> Mash; plant_green -> Peas
     """
     p = kit.prop("RS_BluePlate_01")
@@ -666,7 +666,7 @@ def serving_tray():
 MODELS = {
     "RS_Milkshake_01": milkshake_strawberry, "RS_Milkshake_02": milkshake_with_cup, "RS_SaltPepper_01": salt_pepper,
     "RS_SugarPourer_01": sugar_pourer, "RS_Creamer_01": creamer, "RS_StrawJar_01": straw_jar, "RS_SqueezeBottles_01": squeeze_bottles,
-    "RS_CondimentCaddy_01": caddy_plain, "RS_CondimentCaddy_02": caddy_menus, "RS_CakeStand_01": cake_stand, "RS_TipJar_01": tip_jar,
+    "RS_CondimentCaddy_01": caddy_plain, "RS_CondimentCaddy_02": caddy_menus, "RS_DonutStand_01": donut_stand, "RS_TipJar_01": tip_jar,
     "RS_CoffeeCup_01": coffee_cup, "RS_DinerMenu_01": diner_menu, "RS_GuestCheck_01": guest_check, "RS_ServingTray_01": serving_tray,
     "RS_Breakfast_01": breakfast_eggs, "RS_Breakfast_02": pancake_stack, "RS_Breakfast_03": waffle, "RS_BluePlate_01": blue_plate,
 }

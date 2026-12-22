@@ -49,10 +49,10 @@ SIZES = {
     "TableJukebox_01": (0.3, 0.18, 0.32), "ServiceBell_01": (0.09, 0.09, 0.07), "NapkinDispenser_01": (0.1, 0.15, 0.19), "NapkinDispenser_02": (0.19, 0.19, 0.08),
     "Milkshake_01": (0.1, 0.09, 0.25), "Milkshake_02": (0.2, 0.12, 0.25), "SaltPepper_01": (0.1, 0.045, 0.09), "SugarPourer_01": (0.08, 0.08, 0.15),
     "Creamer_01": (0.11, 0.07, 0.11), "StrawJar_01": (0.11, 0.11, 0.28), "SqueezeBottles_01": (0.14, 0.065, 0.2), "CondimentCaddy_01": (0.25, 0.18, 0.24),
-    "CondimentCaddy_02": (0.25, 0.18, 0.24), "CakeStand_01": (0.32, 0.32, 0.3), "TipJar_01": (0.12, 0.12, 0.18), "CoffeeCup_01": (0.15, 0.15, 0.08),
+    "CondimentCaddy_02": (0.25, 0.18, 0.24), "DonutStand_01": (0.32, 0.32, 0.3), "TipJar_01": (0.12, 0.12, 0.18), "CoffeeCup_01": (0.15, 0.15, 0.08),
     "DinerMenu_01": (0.45, 0.3, None), "GuestCheck_01": (0.2, 0.15, None), "ServingTray_01": (0.4, 0.4, None), "Breakfast_01": (0.27, 0.27, None),
     "Breakfast_02": (0.27, 0.27, None), "Breakfast_03": (0.27, 0.27, None), "BluePlate_01": (0.27, 0.27, None),
-    "Griddle_01": (0.95, 0.75, 1.0), "DeepFryer_01": (0.4, 0.85, 1.15), "RangeHood_01": (1.8, 1.0, 0.6), "RangeCooker_01": (1.5, 0.8, 1.45),
+    "Griddle_01": (0.95, 0.75, 1.0), "DeepFryer_01": (0.4, 0.85, 1.15), "RangeHood_01": (1.8, 1.0, 0.6), "Range_01": (1.5, 0.8, 1.45),
     "ToasterConveyor_01": (0.45, 0.55, 0.4), "WaffleIron_01": (0.3, 0.45, None), "TicketRail_01": (0.6, 0.04, 0.2), "PrepTable_01": (1.5, 0.7, None),
     "SandwichUnit_01": (1.2, 0.8, 1.1), "KitchenFridge_01": (1.35, 0.85, 2.05), "DishStation_01": (2.0, 0.7, 1.4), "DishMachine_01": (0.7, 0.75, 1.5),
     "WireShelf_01": (1.2, 0.45, 1.85), "BusCart_01": (0.9, 0.5, 0.95),
@@ -71,8 +71,8 @@ SIZES = {
     "PriceSign_01": (2.4, 0.5, 7.5), "PriceSign_02": (2.4, 0.6, 2.0), "PriceSign_03": (1.5, 0.66, 5.5),
     "NeonSign_01": (1.2, 0.11, None), "NeonSign_02": (0.95, 0.11, 1.05), "NeonSign_03": (1.1, 0.11, 0.9), "NeonSign_04": (0.8, 0.11, 1.2),
     "NeonSign_05": (1.15, 0.11, 1.1), "NeonSign_06": (0.95, 0.11, 1.2), "RoadsideSign_01": (3.0, 0.6, 7.0), "RoadsideSign_02": (1.8, 0.5, 5.5),
-    "RouteMarker_01": (0.68, None, 2.7), "RouteMarker_02": (0.66, None, 2.7), "RouteMarker_03": (0.62, None, 2.7), "RouteMarker_04": (1.26, None, 3.1),
-    "ExitSign_01": (1.8, None, 3.0), "OverheadSign_01": (11.5, None, 7.4), "GuideSign_01": (3.2, None, 3.4), "ServiceSign_01": (1.9, None, 2.7),
+    "RouteMarker_01": (0.68, None, 2.78), "RouteMarker_02": (0.66, None, 2.7), "RouteMarker_03": (0.62, None, 2.7), "RouteMarker_04": (1.26, None, 3.12),
+    "HighwayExitSign_01": (1.8, None, 3.0), "OverheadSign_01": (11.5, None, 7.4), "GuideSign_01": (3.2, None, 3.4), "ServiceSign_01": (1.9, None, 2.7),
     "MileMarker_01": (0.25, 0.046, 1.4), "MileMarker_02": (0.37, 0.27, 0.8), "GuardRailEnd_01": (1.9, 0.45, 0.76), "GuardRailEnd_02": (1.9, 0.46, 0.75),
     "CableRail_01": (3.8, 0.18, 0.85), "HistoryMarker_01": (1.05, None, 2.1), "CallBox_01": (0.4, 0.4, 2.6), "AnimalSign_01": (1.07, None, 3.1),
     "AnimalSign_02": (1.07, None, 3.1), "ArrowBoard_01": (2.4, 2.2, 3.0),
@@ -101,7 +101,7 @@ CEILINGS = {
     "Trailer_Tanker_02": 5500, "Trailer_Flatbed_01": 5500, "Trailer_Stock_01": 5500, "Billboard_01": 2730, "Billboard_02": 2000, "Billboard_03": 2670,
     "Billboard_04": 1040, "PriceSign_01": 1490, "PriceSign_02": 1280, "PriceSign_03": 1190, "NeonSign_01": 1080, "NeonSign_02": 1370,
     "NeonSign_03": 1500, "NeonSign_04": 1180, "NeonSign_05": 1330, "NeonSign_06": 1120, "RoadsideSign_01": 1390, "RoadsideSign_02": 820,
-    "RouteMarker_01": 420, "RouteMarker_02": 400, "RouteMarker_03": 270, "RouteMarker_04": 940, "ExitSign_01": 550, "OverheadSign_01": 2210,
+    "RouteMarker_01": 290, "RouteMarker_02": 400, "RouteMarker_03": 270, "RouteMarker_04": 760, "HighwayExitSign_01": 550, "OverheadSign_01": 2210,
     "GuideSign_01": 810, "ServiceSign_01": 580, "MileMarker_01": 330, "MileMarker_02": 170, "GuardRailEnd_01": 620, "GuardRailEnd_02": 440,
     "CableRail_01": 700, "HistoryMarker_01": 360, "CallBox_01": 1590, "AnimalSign_01": 310, "AnimalSign_02": 310, "ArrowBoard_01": 2900,
 }
@@ -109,8 +109,8 @@ CEILINGS = {
 CEILINGS |= {
     "BoothSet_01": 3255, "CoffeeBrewer_01": 2520, "CoffeeUrn_01": 2940, "EspressoMachine_01": 3570, "SodaFountain_01": 3465,
     "SodaFountain_02": 2415, "CashRegister_01": 2730, "Milkshake_02": 1260, "StrawJar_01": 1470, "CondimentCaddy_01": 2730,
-    "CondimentCaddy_02": 2625, "CakeStand_01": 1995, "TipJar_01": 1050, "ServingTray_01": 2625, "Breakfast_01": 1365,
-    "Breakfast_02": 1470, "Breakfast_03": 1890, "BluePlate_01": 1680, "Griddle_01": 3780, "RangeCooker_01": 5460,
+    "CondimentCaddy_02": 2625, "DonutStand_01": 1995, "TipJar_01": 1050, "ServingTray_01": 2625, "Breakfast_01": 1365,
+    "Breakfast_02": 1470, "Breakfast_03": 1890, "BluePlate_01": 1680, "Griddle_01": 3780, "Range_01": 5460,
     "TicketRail_01": 1155, "SandwichUnit_01": 3990, "KitchenFridge_01": 4410, "DishStation_01": 3780,
 }
 
@@ -135,16 +135,16 @@ MOVES = {
     "SodaFountain_02": "Lever_1 Lever_2 Lever_3", "EspressoMachine_01": "Lever_1 Lever_2", "KitchenFridge_01": "DoorLeft DoorRight",
     "DinerClock_01": "HourHand MinuteHand", "EngineHoist_01": "Boom Load Ram",
     "IceCreamFreezer_01": "Lid_1 Lid_2", "CashRegister_01": "Drawer Crank", "CashRegister_02": "Drawer", "TableJukebox_01": "Pages",
-    "ServiceBell_01": "Plunger", "SugarPourer_01": "Flap", "Creamer_01": "Lid", "StrawJar_01": "Lid", "CakeStand_01": "Dome",
-    "Griddle_01": "Drawer", "DeepFryer_01": "Basket_1 Basket_2 Door", "RangeCooker_01": "OvenDoor_1 OvenDoor_2", "PrepTable_01": "Drawer",
+    "ServiceBell_01": "Plunger", "SugarPourer_01": "Flap", "Creamer_01": "Lid", "StrawJar_01": "Lid", "DonutStand_01": "Dome",
+    "Griddle_01": "Drawer", "DeepFryer_01": "Basket_1 Basket_2 Door", "Range_01": "OvenDoor_1 OvenDoor_2", "PrepTable_01": "Drawer",
     "SandwichUnit_01": "Door_1 Door_2 Lid", "DishMachine_01": "Hood", "WaffleIron_01": "Lid", "CallBox_01": "Door", "ArrowBoard_01": "Board",
     "SemiTruck_01": TANDEMS + "Hood Door_FL Door_FR Hatch_L Hatch_R GloveBox CabinetDoor_1 CabinetDoor_2",
     "SemiTruck_02": TANDEMS + "Cab Door_FL Door_FR", "SemiTruck_03": WHEELS + "HoodLeft HoodRight Door_FL Door_FR",
     "TowTruck_01": WHEELS + "Hood Door_FL Door_FR ToolDoor_1 ToolDoor_2 ToolDoor_3 ToolDoor_4 Boom Hook",
     "FuelTruck_01": TANDEMS + "Hood Door_FL Door_FR HoseDoor HoseReel",
     "Trailer_Reefer_01": WHEELS + "DoorLeft DoorRight VentDoor ServiceDoor Load Legs", "Trailer_Dry_01": "Wheel_L Wheel_R Door Legs",
-    "Trailer_Cattle_01": WHEELS + "Ramp Door Gate Legs", "Trailer_Tanker_01": WHEELS + "Lid1 Lid2 Lid3 Lid4 ValveDoor Legs",
-    "Trailer_Tanker_02": WHEELS + "Lid1 DoorLeft DoorRight Legs", "Trailer_Flatbed_01": WHEELS + "Load Legs",
+    "Trailer_Cattle_01": WHEELS + "Ramp Door Gate Legs", "Trailer_Tanker_01": WHEELS + "Lid_1 Lid_2 Lid_3 Lid_4 ValveDoor Legs",
+    "Trailer_Tanker_02": WHEELS + "Lid_1 DoorLeft DoorRight Legs", "Trailer_Flatbed_01": WHEELS + "Load Legs",
     "Trailer_Stock_01": WHEELS + "Door SlideDoor Gate Legs",
 }
 # the models with no moving part
@@ -152,7 +152,7 @@ STILL = """
 AirCompressor_01 AnimalSign_01 AnimalSign_02 BatteryCharger_01 Billboard_01 Billboard_02 Billboard_03 Billboard_04 BluePlate_01
 BoothSet_01 Booth_01 Booth_02 Booth_03 Booth_04 Booth_05 Breakfast_01 Breakfast_02 Breakfast_03 BusCart_01 CableRail_01
 CardTerminal_01 CoffeeCup_01 CoffeePot_01 CondimentCaddy_01 CondimentCaddy_02 Creeper_01 DinerChair_01 DinerCounter_01
-DinerCounter_02 DinerCounter_03 DinerMenu_01 DinerTable_01 DinerTable_02 DinerTable_03 DishStation_01 ExitSign_01
+DinerCounter_02 DinerCounter_03 DinerMenu_01 DinerTable_01 DinerTable_02 DinerTable_03 DishStation_01 HighwayExitSign_01
 FirewoodRack_01 FuelCanopy_01 FuelCanopy_02 GuardRailEnd_01 GuardRailEnd_02 GuestCheck_01 GuideSign_01 HighChair_01
 HistoryMarker_01 MenuBoard_01 MileMarker_01 MileMarker_02 Milkshake_01 Milkshake_02 NapkinDispenser_01 NapkinDispenser_02
 NeonSign_01 NeonSign_02 NeonSign_03 NeonSign_04 NeonSign_05 NeonSign_06 OilRack_01 OilRack_02 OverheadSign_01 PriceSign_01
@@ -167,7 +167,7 @@ COMES_OFF = {
     "SqueegeeStand_01": (("Squeegee",), "the squeegee is lifted out of its bucket (brief)"),
     "CoffeeBrewer_01": (("Basket", "Pot_1", "Pot_2"), "the filter basket and the pots slide off (brief)"),
     "StrawJar_01": (("Lid",), "the lid is lifted off with the straws (brief)"),
-    "CakeStand_01": (("Dome",), "the glass dome is lifted off the cake"),
+    "DonutStand_01": (("Dome",), "the glass dome is lifted off the donuts"),
     "DeepFryer_01": (("Basket_1", "Basket_2"), "the baskets are lifted out of the wells (brief)"),
     "Trailer_Reefer_01": (("Load",), "the pallets are lifted off the floor"),
     "Trailer_Flatbed_01": (("Load",), "the pipe load is lifted off the deck"),

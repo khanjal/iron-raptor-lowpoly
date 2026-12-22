@@ -3,7 +3,7 @@
  "id": "RS_Trailer_Tanker_02",
  "space": "blender",
  "parts": {
-  "Lid1": {
+  "Lid_1": {
    "kind": "hinge",
    "axis": "x",
    "pivot": [

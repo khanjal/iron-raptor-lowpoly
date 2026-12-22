@@ -581,7 +581,7 @@ def manhole(p, number, y, z_top, radius=0.24):
         box(p, FRAME, s * 0.092, s * 0.112, y + radius - 0.06, py + 0.02, zc - 0.05, zc - 0.008)
         box(p, FRAME, s * 0.0925, s * 0.1115, py - 0.012, py + 0.019, zc - 0.01, pz + 0.012)
     rt.pin(p, (0.0, py, pz), "x", -0.095, 0.095)
-    with p.part(f"Lid{number}", pivot=(0.0, py, pz), kind=HINGE, axis="x", limit=-105.0):
+    with p.part(f"Lid_{number}", pivot=(0.0, py, pz), kind=HINGE, axis="x", limit=-105.0):
         rt.turned(p, HARD, "x", [(-0.090, 0.019), (0.090, 0.019)], (py, pz), n=8)
         box(p, HARD, -0.05, 0.05, y + radius - 0.05, py - 0.008, zc + 0.012, zc + 0.038)
         kit.skin(p, [kit.ring("z", zc - 0.0004, outer), kit.ring("z", zc + 0.035, outer),

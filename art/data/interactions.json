@@ -56410,22 +56410,6 @@
     }
    }
   },
-  "RS_CakeStand_01": {
-   "parts": {
-    "Dome": {
-     "kind": "slide",
-     "axis": "z",
-     "pivot": [
-      0.0,
-      0.0,
-      0.116
-     ],
-     "limit": 0.15,
-     "rest": 0.0
-    }
-   },
-   "slots": {}
-  },
   "RS_CallBox_01": {
    "parts": {
     "Door": {
@@ -56889,6 +56873,22 @@
     "noisy",
     "power"
    ]
+  },
+  "RS_DonutStand_01": {
+   "parts": {
+    "Dome": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.116
+     ],
+     "limit": 0.15,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   },
   "RS_EngineHoist_01": {
    "parts": {
@@ -58179,7 +58179,15 @@
    },
    "slots": {}
   },
-  "RS_RangeCooker_01": {
+  "RS_RangeHood_01": {
+   "parts": {},
+   "slots": {},
+   "traits": [
+    "noisy",
+    "power"
+   ]
+  },
+  "RS_Range_01": {
    "parts": {
     "OvenDoor_1": {
      "kind": "hinge",
@@ -58206,14 +58214,6 @@
    },
    "slots": {},
    "traits": [
-    "power"
-   ]
-  },
-  "RS_RangeHood_01": {
-   "parts": {},
-   "slots": {},
-   "traits": [
-    "noisy",
     "power"
    ]
   },
@@ -59952,7 +59952,7 @@
   },
   "RS_Trailer_Tanker_01": {
    "parts": {
-    "Lid1": {
+    "Lid_1": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
@@ -59963,7 +59963,7 @@
      "limit": -105.0,
      "rest": 0.0
     },
-    "Lid2": {
+    "Lid_2": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
@@ -59974,7 +59974,7 @@
      "limit": -105.0,
      "rest": 0.0
     },
-    "Lid3": {
+    "Lid_3": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
@@ -59985,7 +59985,7 @@
      "limit": -105.0,
      "rest": 0.0
     },
-    "Lid4": {
+    "Lid_4": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
@@ -60081,7 +60081,7 @@
   },
   "RS_Trailer_Tanker_02": {
    "parts": {
-    "Lid1": {
+    "Lid_1": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [

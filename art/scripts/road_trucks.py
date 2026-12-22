@@ -46,7 +46,7 @@ import props_lib  # noqa: E402
 
 BODY, STRIPE = "cloth_red", "paint_white"               # body and stripe
 CHROME, TANK, STACK = "metal_galv", "office_grey", "siding_grey"            # front bright-work, fuel tanks, stacks and cleaners
-RIM, HARDWARE, FITTING = "beard_grey", "hair_grey", "concrete"              # wheel discs; mirrors and handles; horns and intakes
+RIM, HARDWARE, FITTING = "beard_grey", "hair_grey", "concrete"              # for wheels, for mirrors with handles, for horns
 STORE, DARK, SPRING = "grey_cat", "metal_dark", "black_c"                   # boxes and deck plate; frame; springs and air tanks
 BLK, VOIDS, TIRE, RUBBER = "black", "shadow", "rubber", "rubber_b"         # seals; slots and holes; tires; hoses and flaps
 GLASS, MIRROR_GLASS = "clear_glass", "glass"
@@ -246,6 +246,8 @@ def tire(p, x0, x1, y, r, plain=False):
 
 def _bridge(bm, a, b):
     """The triangles between two concentric rings of unequal counts, both starting at the same angle."""
+    if not a or not b:
+        raise ValueError("a ring to bridge is empty")
     n, m, i, j = len(a), len(b), 0, 0
     faces = []
     while i < n or j < m:
@@ -336,9 +338,9 @@ def stack(p, x, y, z0, top, radius=0.075, guard=(1.85, 3.05)):
     n = 8
     round_ = [(math.cos(math.tau * k / n), math.sin(math.tau * k / n)) for k in range(n)]
     rings = [[V((x + radius * u, y + radius * v, z0)) for u, v in round_]]
-    rings.append([V((x + radius * u, y + radius * v, top + 0.09 * v)) for u, v in round_])
-    rings.append([V((x + 0.80 * radius * u, y + 0.80 * radius * v, top + 0.09 * v * 0.80)) for u, v in round_])
-    rings.append([V((x + 0.80 * radius * u, y + 0.80 * radius * v, top - 0.22)) for u, v in round_])
+    rings.extend([[V((x + radius * u, y + radius * v, top + 0.09 * v)) for u, v in round_],
+                  [V((x + 0.80 * radius * u, y + 0.80 * radius * v, top + 0.09 * v * 0.80)) for u, v in round_],
+                  [V((x + 0.80 * radius * u, y + 0.80 * radius * v, top - 0.22)) for u, v in round_]])
     kit.skin(p, rings, [STACK, STACK, VOIDS, STACK, VOIDS])
     _heat_guard(p, x, y, guard, radius + 0.03)
 

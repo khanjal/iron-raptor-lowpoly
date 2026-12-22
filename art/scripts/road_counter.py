@@ -678,9 +678,9 @@ def _page(p, colour, x0, x1, y, z0, side):
         v = z0 + 0.014 + 0.024 * i
         inner, outer = (x0 + 0.008, x0 + 0.026) if side < 0 else (x1 - 0.026, x1 - 0.008)
         line = (x0 + 0.032, x1 - 0.008) if side < 0 else (x0 + 0.008, x1 - 0.032)
-        marks.append((tab, road.rect(inner, v, outer, v + 0.013)))
-        marks.append(("hair_grey", road.rect(line[0], v + 0.002, line[1], v + 0.006)))
-        marks.append(("hair_grey", road.rect(line[0], v + 0.009, line[1] - 0.012, v + 0.012)))
+        marks.extend([(tab, road.rect(inner, v, outer, v + 0.013)),
+                      ("hair_grey", road.rect(line[0], v + 0.002, line[1], v + 0.006)),
+                      ("hair_grey", road.rect(line[0], v + 0.009, line[1] - 0.012, v + 0.012))])
     kit.painted(p, colour, road.rect(x0, z0, x1, 0.236), marks, road.face_front(y), (0, side, 0), depth=(0, -side * 0.0013, 0))
 
 

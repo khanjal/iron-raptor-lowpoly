@@ -3,7 +3,7 @@
  "id": "RS_Trailer_Tanker_01",
  "space": "blender",
  "parts": {
-  "Lid1": {
+  "Lid_1": {
    "kind": "hinge",
    "axis": "x",
    "pivot": [
@@ -14,7 +14,7 @@
    "limit": -105.0,
    "rest": 0.0
   },
-  "Lid2": {
+  "Lid_2": {
    "kind": "hinge",
    "axis": "x",
    "pivot": [
@@ -25,7 +25,7 @@
    "limit": -105.0,
    "rest": 0.0
   },
-  "Lid3": {
+  "Lid_3": {
    "kind": "hinge",
    "axis": "x",
    "pivot": [
@@ -36,7 +36,7 @@
    "limit": -105.0,
    "rest": 0.0
   },
-  "Lid4": {
+  "Lid_4": {
    "kind": "hinge",
    "axis": "x",
    "pivot": [

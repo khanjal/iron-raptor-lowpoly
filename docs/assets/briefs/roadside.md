@@ -65,7 +65,7 @@ Low-poly direction: general habits of the style, no single model followed; paid 
 | RS_GumballMachine_01 | on a stand | 0.35 x 0.35 x 1.25 | glass globe of colored balls, red cast base; *Knob*, *Chute* |
 | RS_GumballMachine_02 | row of three square heads | 0.75 x 0.3 x 1.15 | different contents in each; *Knob_1..3* |
 | RS_NewsRack_01 | three newspaper boxes on one stand | 1.35 x 0.45 x 1.25 | three colors, *Door_1..3* |
-| RS_Atm_01 | freestanding cash machine | 0.5 x 0.6 x 1.45 | hooded screen, keypad, cash slot, topper; *Door* (safe) |
+| RS_Atm_01 | freestanding ATM | 0.5 x 0.6 x 1.45 | hooded screen, keypad, cash slot, topper; *Door* (safe) |
 | RS_CoinRide_01 | coin rocket ride | 0.7 x 1.5 x 1.5 | rocket with a saddle on a plinth with a coin box; *Rocket* rocks |
 | RS_CoinViewer_01 | scenic viewer | 0.5 x 0.6 x 1.65 | twin-lens head on a post with a step; *Head* turns |
 | RS_Payphone_01 | wall payphone with side wings | 0.65 x 0.4 x 0.85 | armored cord, keypad, coin return; *Handset*, *CoinDoor* |
@@ -148,7 +148,7 @@ Low-poly direction: general habits of the style, no single model followed; paid 
 | RS_SugarPourer_01 | glass, *Flap* spout | 0.075 x 0.14 |
 | RS_Creamer_01 | small steel pitcher, *Lid* | 0.09 x 0.11 |
 | RS_StrawJar_01 | glass jar of striped straws, *Lid* lifts them | 0.11 x 0.28 |
-| RS_CakeStand_01 | glass dome over donuts, *Dome* | 0.32 x 0.3 |
+| RS_DonutStand_01 | glass dome over donuts, *Dome* | 0.32 x 0.3 |
 | RS_CashRegister_01 | 1950s: round shoulders, keys, *Drawer*, *Crank*, figures in a window | 0.42 x 0.45 x 0.5 |
 | RS_CashRegister_02 | 1980s electronic, *Drawer*, pole display | 0.42 x 0.45 x 0.42 |
 | RS_CardTerminal_01 | screen on a stand and card reader | 0.35 x 0.3 x 0.38 |
@@ -160,7 +160,7 @@ Low-poly direction: general habits of the style, no single model followed; paid 
 | RS_GuestCheck_01 | pad with a pen, and a check on a tray with mints | 0.2 x 0.15 |
 | RS_ServingTray_01 | round tray with a burger plate, shake and fries | 0.4 dia. |
 | RS_Breakfast_01, _02, _03 | eggs and bacon; pancake stack; waffle | 0.27 dia. |
-| RS_BluePlate_01 | meat loaf, mash, peas on a divided plate | 0.27 dia. |
+| RS_BluePlate_01 | meatloaf, mash, peas on a divided plate | 0.27 dia. |
 | RS_CoffeePot_01 | glass pot, orange or black handle | 0.2 x 0.16 x 0.18 |
 
 ### F. Kitchen (`road_kitchen.py`)
@@ -169,7 +169,7 @@ Low-poly direction: general habits of the style, no single model followed; paid 
 | RS_Griddle_01 | flat top with food, grease *Drawer*, knobs, on a stand | 0.95 x 0.75 x 1.0 |
 | RS_DeepFryer_01 | two wells, *Basket_1, Basket_2* lift, *Door* | 0.4 x 0.8 x 1.15 |
 | RS_RangeHood_01 | hood with filters and lamp (hung; origin at its back) | 1.8 x 1.0 x 0.6 |
-| RS_RangeCooker_01 | six burners, two *OvenDoor*, shelf over | 1.5 x 0.8 x 1.45 |
+| RS_Range_01 | six burners, two *OvenDoor*, shelf over | 1.5 x 0.8 x 1.45 |
 | RS_PrepTable_01 | steel table, under-shelf, *Drawer* | 1.5 x 0.7 x 0.9 |
 | RS_SandwichUnit_01 | cold table: pans of food under a *Lid*, *Door_1, Door_2* | 1.2 x 0.8 x 1.1 |
 | RS_KitchenFridge_01 | steel two-door reach-in | 1.35 x 0.8 x 2.05 |
@@ -213,9 +213,9 @@ Truck widths are of the body; mirrors add up to 0.6. Behind a tractor's cab or s
 | RS_NeonSign_01..06 | arrow with bulbs; coffee cup with steam; burger; milkshake; star; cactus | 0.8-1.2 | glass tube in stand-offs on a cut backing board, wired to a transformer box |
 | RS_RoadsideSign_01 | boomerang sign: arrow, star burst, blank panels | 3.0 x 0.6 x 7.0 | |
 | RS_RoadsideSign_02 | motel type: stacked blank panels and vacancy bar | 1.8 x 0.4 x 5.5 | |
-| RS_RouteMarker_01, _02, _03 | national shield, white shield, plain square, each with a number | 0.61-0.76 on a post, 2.6 high | |
-| RS_RouteMarker_04 | junction assembly: two shields and arrows | | |
-| RS_ExitSign_01 | EXIT gore sign with a number and an arrow | 1.8 x 0.15 x 2.9 | |
+| RS_RouteMarker_01, _02, _03 | blue county pentagon with a yellow rim, white shield, plain square, each with a number | 0.61-0.76 on a post, 2.6 high | |
+| RS_RouteMarker_04 | junction assembly: county pentagon and state circle on a square, arrow plates | | |
+| RS_HighwayExitSign_01 | EXIT gore sign with a number and an arrow | 1.8 x 0.15 x 2.9 | |
 | RS_OverheadSign_01 | gantry over two lanes, two green panels | 11 x 0.9 x 7.4 | clear height 5.3, catwalk, lamps |
 | RS_GuideSign_01 | green ground sign, gray lines for places and distances | 3.2 x 0.15 x 3.3 | |
 | RS_ServiceSign_01 | blue, pictograms: pump, fork and knife, bed | 1.9 x 0.12 x 2.6 | |

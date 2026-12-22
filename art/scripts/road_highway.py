@@ -73,20 +73,17 @@ def _arrow(cx, cz, length, shaft, head, heading):
 
 
 # ===== route markers ============================================================================================
-def _national_outline(cu, cv, s):
-    """The national route shield, 1 unit wide: scalloped head, sides that curve down to a point."""
-    half = [(0.0, -0.5), (0.17, -0.43), (0.33, -0.33), (0.45, -0.17), (0.49, 0.02), (0.45, 0.17), (0.43, 0.27), (0.5, 0.37),
-            (0.4, 0.46), (0.26, 0.43), (0.13, 0.48)]
-    pts = half + [(0.0, 0.46)] + [(-u, v) for u, v in half[:0:-1]]
+def _county_outline(cu, cv, s):
+    """The county route pentagon, 1 unit wide and high: a flat foot, sides leaning out, a point at the top."""
+    pts = [(-0.32, -0.5), (0.32, -0.5), (0.5, 0.17), (0.0, 0.5), (-0.5, 0.17)]
     return [(cu + u * s, cv + v * s) for u, v in pts]
 
 
-def _national_marks(cu, cv, s, number):
-    """White edge, red head with a white line under it, blue field and a white number."""
-    inner = lib.inset(_national_outline(cu, cv, s), 0.045 * s)
-    head = inlay.clip(inner, (cu - s, cv + 0.19 * s), (cu + s, cv + s))
-    field = inlay.clip(inner, (cu - s, cv - s), (cu + s, cv + 0.155 * s))
-    return [(RED, head), (BLUE, field)] + road.block_marks(WHITE, BLUE, number, cu, cv - 0.24 * s, 0.34 * s)
+def _county_marks(cu, cv, s, number):
+    """A yellow rim just inside the edge and a yellow number on the blue face."""
+    outline = _county_outline(cu, cv, s)
+    return ([(YELLOW, lib.inset(outline, 0.035 * s)), (BLUE, lib.inset(outline, 0.085 * s))]
+            + road.block_marks(YELLOW, BLUE, number, cu, cv - 0.2 * s, 0.36 * s))
 
 
 def _us_outline(cu, cv, s):
@@ -101,19 +98,18 @@ def _us_marks(cu, cv, s, number):
     return [(WHITE, _us_outline(cu, cv, s))] + road.block_marks(BLACK, WHITE, number, cu, cv - 0.21 * s, 0.42 * s)
 
 
-def national_marker():
-    """The national route shield on a post, cut to its outline.
+def county_marker():
+    """The county route marker on a post, a pentagon cut to its outline.
 
     Paint sections (swatch -> name):
     office_grey -> Post
     metal_dark -> Bolts
     metal_galv -> Sheet back
-    label_white -> Edge and number
-    label_red -> Shield head
-    label_blue -> Shield field
+    paint_yellow -> Rim and number
+    label_blue -> Marker face
     """
     cz = FOOT + 0.34
-    return signs.sheet_on_post("RS_RouteMarker_01", _national_outline(0, cz, 0.68), WHITE, _national_marks(0, cz, 0.68, "40"),
+    return signs.sheet_on_post("RS_RouteMarker_01", _county_outline(0, cz, 0.68), BLUE, _county_marks(0, cz, 0.68, "40"),
                                cz + 0.22, (cz - 0.19, cz + 0.17))
 
 
@@ -149,27 +145,28 @@ def square_marker():
 
 
 def junction_marker():
-    """Two shields side by side on one post, an arrow plate under each.
+    """A county and a state route marker side by side on one post, an arrow plate under each.
 
     Paint sections (swatch -> name):
     office_grey -> Post
     metal_dark -> Bolts and rails
     metal_galv -> Sheet backs
-    label_white -> Edges and arrow plates
-    label_red -> Shield head
-    label_blue -> Shield field
+    label_white -> Circle and arrow plates
+    paint_yellow -> Rim and county number
+    label_blue -> County marker face
     black -> Square and arrows
     """
     p = kit.prop("RS_RouteMarker_04")
     top = FOOT + 0.72
     _post(p, 0.0, top + 0.27)
-    for z in (FOOT + 0.29, top + 0.23):
-        kit.block(p, BOLT, (-0.52, -0.002, z - 0.025), (0.52, 0.02, z + 0.025), r=0.006, bev=0.004, axis="x")
-    _sheet(p, _national_outline(-0.33, top, 0.6), WHITE, _national_marks(-0.33, top, 0.6, "40"))
-    _sheet(p, _rounded(0.03, 0.63, top - 0.3, top + 0.3), BLACK, _us_marks(0.33, top, 0.62, "66"))
+    for z in (FOOT + 0.29, top + 0.16):
+        kit.block(p, BOLT, (-0.5, -0.002, z - 0.025), (0.5, 0.02, z + 0.025), r=0.006, bev=0.004, axis="x")
+    _sheet(p, _county_outline(-0.33, top, 0.6), BLUE, _county_marks(-0.33, top, 0.6, "40"))
+    state = [(WHITE, road.circle(0.33, top, 0.26, n=24))] + road.block_marks(BLACK, WHITE, "27", 0.33, top - 0.11, 0.22)
+    _sheet(p, _rounded(0.03, 0.63, top - 0.3, top + 0.3), BLACK, state)
     for x, heading in ((-0.33, 180), (0.33, 0)):
         _sheet(p, _rounded(x - 0.23, x + 0.23, FOOT, FOOT + 0.32), WHITE, [(BLACK, _arrow(x, FOOT + 0.16, 0.34, 0.07, 0.19, heading))])
-        _bolts(p, x, (FOOT + 0.29, top + 0.23))
+        _bolts(p, x, (FOOT + 0.29, top + 0.16))
     return p
 
 
@@ -188,7 +185,7 @@ def exit_sign():
     marks = _bordered(-0.9, 0.9, z0, z1, WHITE, GREEN) + road.block_marks(WHITE, GREEN, "EXIT", -0.14, z0 + 0.51, 0.3)
     marks += road.block_marks(WHITE, GREEN, "42", -0.14, z0 + 0.12, 0.3)
     marks.append((WHITE, _arrow(0.6, z0 + 0.45, 0.42, 0.09, 0.24, 55)))
-    return _wide_sign("RS_ExitSign_01", _rounded(-0.9, 0.9, z0, z1, 0.06), GREEN, marks, (-0.65, 0.65), (z0 + 0.09, z1 - 0.09), z1 - 0.04)
+    return _wide_sign("RS_HighwayExitSign_01", _rounded(-0.9, 0.9, z0, z1, 0.06), GREEN, marks, (-0.65, 0.65), (z0 + 0.09, z1 - 0.09), z1 - 0.04)
 
 
 def guide_sign():
@@ -696,8 +693,8 @@ def arrow_board():
     return p
 
 
-MODELS = {"RS_RouteMarker_01": national_marker, "RS_RouteMarker_02": white_marker, "RS_RouteMarker_03": square_marker,
-          "RS_RouteMarker_04": junction_marker, "RS_ExitSign_01": exit_sign, "RS_OverheadSign_01": overhead_sign,
+MODELS = {"RS_RouteMarker_01": county_marker, "RS_RouteMarker_02": white_marker, "RS_RouteMarker_03": square_marker,
+          "RS_RouteMarker_04": junction_marker, "RS_HighwayExitSign_01": exit_sign, "RS_OverheadSign_01": overhead_sign,
           "RS_GuideSign_01": guide_sign, "RS_ServiceSign_01": service_sign, "RS_MileMarker_01": steel_mile_marker,
           "RS_MileMarker_02": stone_mile_marker, "RS_GuardRailEnd_01": flared_end, "RS_GuardRailEnd_02": impact_end,
           "RS_CableRail_01": cable_rail, "RS_HistoryMarker_01": history_marker, "RS_CallBox_01": call_box,

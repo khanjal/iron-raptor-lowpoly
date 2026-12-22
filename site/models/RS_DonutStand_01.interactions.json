@@ -1,33 +1,19 @@
 {
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
- "id": "RS_RangeCooker_01",
+ "id": "RS_DonutStand_01",
  "space": "blender",
  "parts": {
-  "OvenDoor_1": {
-   "kind": "hinge",
-   "axis": "x",
+  "Dome": {
+   "kind": "slide",
+   "axis": "z",
    "pivot": [
-    -0.3745,
-    -0.374,
-    0.2
+    0.0,
+    0.0,
+    0.116
    ],
-   "limit": 90.0,
-   "rest": 0.0
-  },
-  "OvenDoor_2": {
-   "kind": "hinge",
-   "axis": "x",
-   "pivot": [
-    0.3745,
-    -0.374,
-    0.2
-   ],
-   "limit": 90.0,
+   "limit": 0.15,
    "rest": 0.0
   }
  },
- "slots": {},
- "traits": [
-  "power"
- ]
+ "slots": {}
 }
