@@ -59,7 +59,7 @@ def car_battery():
     block(p, BLACK, (-0.12, -0.085, 0.0), (0.12, 0.085, 0.02), cut=0.006)
     block(p, BLACK, (-0.116, -0.081, 0.018), (0.116, 0.081, 0.17), cut=0.01)
     block(p, IRON, (-0.12, -0.085, 0.166), (0.12, 0.085, 0.19), cut=0.008)
-    for z0, z1, colour in ((0.05, 0.06, "label_white"), (0.06, 0.078, "cloth_red"), (0.078, 0.135, "label_white")):
+    for z0, z1, colour in ((0.05, 0.056, "label_white"), (0.056, 0.086, "cloth_red"), (0.086, 0.135, "label_white")):
         block(p, colour, (-0.085, -0.0813, z0), (0.085, -0.079, z1))                 # printed bands, their edges sunk into the case
     for k in range(6):
         lathe(p, BLACK, [(0.188, 0.012), (0.196, 0.011)], centre=(-0.072 + k * 0.029, 0.035), n=8)

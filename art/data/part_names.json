@@ -779,7 +779,8 @@
  "GT_CarBattery_01": {
   "$main": "Case",
   "metal_dark": "Top cover",
-  "label_white": "Label"
+  "label_white": "Label",
+  "cloth_red": "Positive cap and stripe"
  },
  "GT_CordReel_01": {
   "$main": "Reel",

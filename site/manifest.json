@@ -21319,6 +21319,11 @@
      "part": "Label",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Positive cap and stripe",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ]
   },
