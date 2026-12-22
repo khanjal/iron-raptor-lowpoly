@@ -41,6 +41,13 @@ class Spells(unittest.TestCase):
         self.assertAlmostEqual(share, 0.5)
 
 
+class Tolerance(unittest.TestCase):
+    def test_it_scales_with_the_model_and_keeps_the_floor_for_props(self):
+        self.assertAlmostEqual(clip_check.contact_tolerance(0.004, 0.014), 0.000056)      # an ant: not its whole swing
+        self.assertAlmostEqual(clip_check.contact_tolerance(0.02, 0.2), 0.0003)
+        self.assertAlmostEqual(clip_check.contact_tolerance(1.6, 2.4), 0.0048)
+
+
 class Slide(unittest.TestCase):
     def test_even_steps_give_the_speed_and_no_slide(self):
         paths = clip_check.track(walk(0.02), TOL, True)

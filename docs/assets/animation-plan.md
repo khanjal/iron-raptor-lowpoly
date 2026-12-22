@@ -1,6 +1,6 @@
 # Animation plan: which clips each kind of body should have
 
-Status: a proposal with samples (issue #143). Nothing here is in `site/models/` yet, and existing clip names do not change.
+Status: a proposal with samples (issue #143). The walking insects and arachnids have their first round in `site/models/`; the other groups not yet. Existing clip names do not change.
 
 ## What there is now (from `site/manifest.json`)
 
@@ -43,12 +43,14 @@ What they showed:
 ### What the rigs need first
 | Rig | Missing | Needed for |
 |---|---|---|
-| Insects, spiders, scorpion | a knee (`Shin_`) and ankle (`Tip_`) bone in every leg; the spider sample adds them from the leg's own rings of vertices | Run, Attack, Death |
+| Insects, spiders, scorpion | done: `crawler_rig.py` adds a knee (`Shin_`) and ankle (`Tip_`) joint to every leg from the leg's own rings of vertices | Run, Attack, Death |
 | Flying insects (not the mosquito) | leg bones, an abdomen bone | Walk, Land, Death, sting |
-| Scorpion, mantis, stag beetle, spider | tail, claw, foreleg, jaw and fang bones | Attack |
+| Scorpion, mantis, stag beetle, spider | done for tail, claw, foreleg and jaw bones (`crawler_rig.py`; ant and earwig too); spider fangs still to do | Attack |
 | Four legs | hooves weighted to the foot bone only; later an elbow | kneeling, lying down |
 | Hens, turkeys | nothing: they only need clips | all |
 | Four legs, aliens | an ear bone each side (four legs); `Eye_L`, `Eye_R` where the eye is a part of its own | Look |
+
+The walking insects, spiders, scorpion and hoppers have their round: `art/scripts/clips_crawlers.py` gives Run (not the hoppers: Hop is theirs), Attack, Hit and Death (spiders also Threat), keyed by the normal site build (`tools/build_site_assets.py`).
 
 ## Rules for the new clips
 

@@ -441,3 +441,6 @@ Each model's panel links to the problem and suggestion issue forms, and the foot
 
 ## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
 `.viewer.max` sets a `display`, which beat `.viewer[hidden]`: Back closed an expanded model but left it on screen, and Esc then did nothing. Back and Esc now shrink an expanded viewer first and close a normal one (on a narrow screen, where both fill the page, they close at once); the home link and the browser's back button close it from either size.
+
+## Crawler clips, round one (2026-12-22, branch `anim/crawlers`, issue #143)
+`art/scripts/clips_crawlers.py` gives the 20 walking insects, spiders, scorpion and hoppers Attack, Hit and Death, all but the hoppers Run, and the spiders Threat. `crawler_rig.py` adds knee and ankle joints to their legs (and tail, claw, foreleg and jaw bones), so their GLBs grew by about 2.9 MB in all; rest pose, mesh, colours and the earlier clips are unchanged, so the thumbnails were not redrawn. The manifest rows' clip lists were updated from the build facts of these 20 only. Known weak spots: legs pass through each other while curled in Death; the centre of weight ends 1 to 3 mm outside what touches the floor on the ladybug, stag beetle, grasshopper and caterpillar; spider fangs do not move; the ant's stress-test figures in the README were measured before its new bones.

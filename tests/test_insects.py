@@ -2,10 +2,14 @@
 and caterpillar with the moving parts their GLBs carry."""
 import json
 import struct
+import sys
 import unittest
 from pathlib import Path
 
 from tests import glbrig
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import catalog
 
 MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
 
@@ -68,6 +72,16 @@ class Group(unittest.TestCase):
         for a in group():
             with self.subTest(a["id"]):
                 self.assertLessEqual(a["triangles"], 720)
+
+
+class Crawlers(unittest.TestCase):
+    def test_every_walker_and_hopper_has_its_clips(self):
+        clips = {a["id"]: a["clips"] for a in group()}
+        for name in catalog.CRAWLERS:
+            aid = catalog.BUILD["insects"]["critters"][name]
+            with self.subTest(name):
+                wanted = {"Attack", "Hit", "Death"} | (set() if name in catalog.HOPPERS else {"Run"})
+                self.assertEqual(wanted - set(clips[catalog.SITE_IDS.get(aid, aid)]), set())
 
 
 class Ant(unittest.TestCase):

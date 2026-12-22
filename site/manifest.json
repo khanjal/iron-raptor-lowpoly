@@ -227,7 +227,12 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death",
+    "Threat"
    ],
    "variants": [],
    "paintable": [
@@ -280,7 +285,12 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death",
+    "Threat"
    ],
    "variants": [],
    "paintable": [
@@ -322,7 +332,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -365,7 +379,12 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death",
+    "Threat"
    ],
    "variants": [],
    "paintable": [
@@ -407,7 +426,12 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death",
+    "Threat"
    ],
    "variants": [],
    "paintable": [
@@ -814,7 +838,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -855,7 +883,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -950,7 +982,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1051,7 +1087,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1101,7 +1141,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1142,7 +1186,10 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Hop"
+    "Hop",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1239,7 +1286,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1286,7 +1337,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1381,7 +1436,10 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Hop"
+    "Hop",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1434,7 +1492,11 @@
    "clips": [
     "Idle",
     "Walk",
-    "Open"
+    "Open",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1474,7 +1536,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1608,7 +1674,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1650,7 +1720,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1691,7 +1765,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -1780,7 +1858,11 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Attack",
+    "Hit",
+    "Death"
    ],
    "variants": [],
    "paintable": [
@@ -26365,5 +26447,13 @@
    ]
   }
  ],
- "themes": {}
+ "themes": {},
+ "one_shot_clips": [
+  "Attack",
+  "Hit",
+  "Death"
+ ],
+ "held_clips": [
+  "Death"
+ ]
 }

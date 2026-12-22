@@ -27,7 +27,8 @@ import catalog
 
 GROUNDED_EXEMPT = ("Run", "Trot", "Gallop", "Jump", "Fly", "Hop")      # clips that may leave the floor
 CONTACT_SHARE = 0.003                 # a sole within this share of the model's height of the floor is planted (1% counted a low swing as planted) ...
-CONTACT_MIN = 0.0003                  # ... or within this many metres (insects)
+CONTACT_MIN = 0.0003                  # ... or within this many metres (small props) ...
+CONTACT_MIN_SHARE = 0.004             # ... but for a model millimetres long, within this share of its length: 0.3 mm is its whole swing
 TRACK_SHARE = 0.33                    # slide follows the vertices within this share of the contact tolerance of the sole's lowest point
 CLOSE_DEG, CLOSE_MM = 0.5, 0.5        # closure and first/last pose of a one-shot: degrees, and the larger of this and CLOSE_SHARE of the length
 CLOSE_SHARE = 0.0005
@@ -50,6 +51,11 @@ WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 
 # ===== pure functions (no numpy) ==================================================================================
+
+def contact_tolerance(height, length):
+    """How close to the floor (m) a sole counts as planted, for a model this high and this long."""
+    return max(CONTACT_SHARE * height, min(CONTACT_MIN, CONTACT_MIN_SHARE * length))
+
 
 def contacts(heights, tol):
     """[bool] per sample: is the sole (its lowest height) on the floor."""
@@ -474,7 +480,7 @@ def check_feet(model, clip, feet):
     frames = foot_frames(model, clip, feet)
     if not frames:
         return {}, ["  feet: none found"]
-    tol = max(CONTACT_SHARE * model.height, CONTACT_MIN)
+    tol = contact_tolerance(model.height, model.length)
     down = {f: contacts([min(p[2] for p in s) for s in fr], tol) for f, fr in frames.items()}
     paths = {f: track(fr, tol, clip.loop) for f, fr in frames.items()}
     speed = speed_of([p for ps in paths.values() for p in ps], clip.dt) if clip.loop else 0.0
@@ -747,7 +753,7 @@ def check_falling(model, clip):
     """Info only: the fastest the centroid comes down, and the g of its arc while no vertex is on the floor."""
     heights = np.array([centroid(model, v)[UP] for v in clip.verts])
     speed = float(-(np.diff(heights) / np.diff(clip.times)).min()) if len(heights) > 1 else 0.0
-    tol = max(CONTACT_SHARE * model.height, CONTACT_MIN)
+    tol = contact_tolerance(model.height, model.length)
     flags = [bool(v[:, UP].min() > tol) for v in clip.verts]
     data, line = {"down_m_s": round(speed, 3)}, f"  centroid: fastest down {speed:.2f} m/s"
     spells = [r for r in runs(flags, False) if r[1] > 3]

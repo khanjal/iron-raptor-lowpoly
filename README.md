@@ -163,6 +163,7 @@ People share one rig: **65 bones**, the layout of Quaternius's Universal Animati
 - **Godot 4.x**: in the advanced import dialog set a `BoneMap` with the `SkeletonProfileHumanoid` profile; Godot auto-maps by name patterns and recommends common English bone names; the profile's reference pose is a T-pose facing +Z, which is how these models arrive (`docs.godotengine.org`, "Retargeting 3D skeletons"). The Retarget import options let clips from one model play on another. Untested here.
 - **Unreal**: create an IK Rig for the source and the target, define the retarget chains, and an IK Retargeter between them; match the retarget poses when the reference poses differ (`dev.epicgames.com`, "IK Rig Animation Retargeting"). Untested here.
 - Animals use a different, quadruped skeleton (`art/scripts/quadruped_rig.py`) with its own Idle / Walk (dogs also Trot / Run) clips; birds have a biped-bird rig and no clips yet. They are Generic rigs.
+- The walking insects, spiders, scorpion and hoppers have rigs of their own with Idle, Walk (hoppers: Hop), Run (not the hoppers), Attack, Hit and Death clips (spiders also Threat). Attack, Hit and Death play once; Death holds its last pose.
 
 ### Parts with choices (the buck's antlers)
 
