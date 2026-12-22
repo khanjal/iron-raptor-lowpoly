@@ -85,6 +85,51 @@ def _hip_points(x0, x1, y0, y1, half, high):
     return [(mx, y0 + half, high), (mx, y1 - half, high)], False
 
 
+def _hip_eave(body, corners, crosses, levels, colour):
+    """The soffit and the fascia of a hipped roof, broken on the front where the cross gables stand: corners = (the bottom ones, the top
+    ones), levels = (the soffit's height, the fascia's top, the front edge's y). Returns the vertices where the front fascia stops."""
+    (bottom, top), (low, eave, front) = corners, levels
+    breaks = [x for at, wide, _ in crosses for x in (at - wide, at + wide)]                  # where the front eave stops and starts
+    low_front = [body._verts([(x, front, low)]) for x in breaks]
+    top_front = [body._verts([(x, front, eave)]) for x in breaks]
+    soffit = [bottom[0]]
+    for i, x in enumerate(breaks):
+        wall = body._verts([(x, -OUT, low)])
+        soffit += [wall, low_front[i]] if i % 2 else [low_front[i], wall]
+    body._face((soffit + bottom[1:])[::-1], colour)
+    lows, tops = [bottom[0], *low_front, bottom[1]], [top[0], *top_front, top[1]]
+    for i in range(0, len(lows), 2):                                                        # the front fascia between the gables
+        body._face((lows[i], lows[i + 1], tops[i + 1], tops[i]), colour)
+    for k in range(1, 4):
+        m = (k + 1) % 4
+        body._face((bottom[k], bottom[m], top[m], top[k]), colour)
+    return top_front
+
+
+def _hip_valleys(body, crosses, top_front, slope_of):
+    """(the vertices the front slope runs through round its cross gables, the notches its courses stop at): slope_of = (the eave's height,
+    the front edge's y, the main roof's rise to run)."""
+    eave, front, slope = slope_of
+    valleys, notches = [], []
+    for i, (x, wide, pitch) in enumerate(crosses):
+        back = front + pitch * wide / slope
+        peak = body._verts([(x, back, eave + pitch * wide)])
+        valleys += [top_front[2 * i], peak, top_front[2 * i + 1]]
+        notches.append((x, wide, front, back))
+    return valleys, notches
+
+
+def _hip_faces(body, faces, gables, colour):
+    """The four slopes and their courses; gables = (valleys, notches) of the front one."""
+    valleys, notches = gables
+    for number, face in enumerate(faces):
+        idx = list(dict.fromkeys(face))
+        front = number == 0
+        body._face([idx[0], *valleys, *idx[1:]] if front else idx, colour)
+        p = [body.verts[i] for i in idx]
+        courses_on(body, (p[0], p[1]), (p[2], p[2]) if len(p) == 3 else (p[3], p[2]), colour, notches=notches if front else ())
+
+
 def hip(body, width, depth, z, spec, colours):
     """A hipped roof over the whole house, a pyramid where it is square. spec: {K_SLOPE, "over", "crosses": see cross_gable}. Where a cross
     gable stands on the front wall, the eave stops at it and the front slope is open up to the valleys."""
@@ -100,38 +145,15 @@ def hip(body, width, depth, z, spec, colours):
     point = (Vector(ends[0]) - Vector(ends[1])).length < 1e-3
     r1 = r0 if point else body._verts([ends[1]])
     crosses = sorted(spec.get("crosses", []))
-    breaks = [x for at, wide, _ in crosses for x in (at - wide, at + wide)]                  # where the front eave stops and starts
-    low_front = [body._verts([(x, y0, low)]) for x in breaks]
-    top_front = [body._verts([(x, y0, eave)]) for x in breaks]
-    soffit = [bottom[0]]
-    for i, x in enumerate(breaks):
-        wall = body._verts([(x, -OUT, low)])
-        soffit += [wall, low_front[i]] if i % 2 else [low_front[i], wall]
-    body._face((soffit + bottom[1:])[::-1], colours[K_TRIM])
-    lows, tops = [bottom[0], *low_front, bottom[1]], [top[0], *top_front, top[1]]
-    for i in range(0, len(lows), 2):                                                        # the front fascia between the gables
-        body._face((lows[i], lows[i + 1], tops[i + 1], tops[i]), colours[K_TRIM])
-    for k in range(1, 4):
-        m = (k + 1) % 4
-        body._face((bottom[k], bottom[m], top[m], top[k]), colours[K_TRIM])
+    top_front = _hip_eave(body, (bottom, top), crosses, (low, eave, y0), colours[K_TRIM])
     e0, e1, e2, e3 = top
     if long_x:
         faces = [(e0, e1, r1, r0), (e1, e2, r1), (e2, e3, r0, r1), (e3, e0, r0)]
     else:
         faces = [(e0, e1, r0), (e1, e2, r1, r0), (e2, e3, r1), (e3, e0, r0, r1)]
+    valleys, notches = _hip_valleys(body, crosses, top_front, (eave, y0, slope))
     roof = colours[K_ROOF]
-    valleys, notches = [], []
-    for i, (x, wide, pitch) in enumerate(crosses):
-        back = y0 + pitch * wide / slope
-        peak = body._verts([(x, back, eave + pitch * wide)])
-        valleys += [top_front[2 * i], peak, top_front[2 * i + 1]]
-        notches.append((x, wide, y0, back))
-    for number, face in enumerate(faces):
-        idx = list(dict.fromkeys(face))
-        front = number == 0
-        body._face([idx[0], *valleys, *idx[1:]] if front else idx, roof)
-        p = [body.verts[i] for i in idx]
-        courses_on(body, (p[0], p[1]), (p[2], p[2]) if len(p) == 3 else (p[3], p[2]), roof, notches=notches if front else ())
+    _hip_faces(body, faces, (valleys, notches), roof)
     lift = Vector((0.0, 0.0, 0.01))
     near = (ends[0], ends[1], ends[1], ends[0]) if long_x else (ends[0], ends[0], ends[1], ends[1])
     for (x, y), end in zip(corners, near):

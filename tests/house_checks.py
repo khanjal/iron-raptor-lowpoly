@@ -46,9 +46,9 @@ HOUSES = {
         "cuts": {"Storey1": 2.6, "Storey2": 1.5},
         "stair": {"x": (-1.05, 1.05), "y": (-1.36, 1.42), "z": (0.5, 3.25)},
         "corners": [((x, way * 4.62, 3.39), (0.0, -way, 0.0)) for x in (-5.945, 5.945) for way in (-1, 1)],
-        "stand": [(-3.225, -2.8, 3.24), (3.225, -2.8, 3.24), (0.5, 2.8, 3.24)],
+        "stand": [(-3.225, -2.8, 3.24), (3.225, -2.8, 3.24), (0.6, 2.8, 3.24)],
         "roof": {"eave": 3.89, "slope": 0.9, "inner": 0.1, "thick": 0.2, "depth": 8.0, "half": 0.75, "plate": 5.59, "pitch": 0.9, "slab": 0.1},
-        "dormers": [(-3.225, -1), (3.225, -1), (0.5, 1)],
+        "dormers": [(-3.225, -1), (3.225, -1), (0.6, 1)],
         "firebox": [(-1.6, 0.0, 0.41)],
         # newels: a place in each post. woodwork: a point 0.05 off a wall inside and the way to it, where a casing or a baseboard runs
         "newels": [(-0.1075, -1.35, 0.9), (-0.1075, 0.47, 2.3), (0.1075, 0.47, 2.3), (0.1075, -1.35, 3.74)],
@@ -101,8 +101,8 @@ HOUSES = {
         "woodwork": [((-0.135, -5.75, 2.4), (0.0, -1.0, 0.0)), ((2.3, -5.75, 0.95), (0.0, -1.0, 0.0))],
         "party": 3.0,
         "corners": NONE, "stand": NONE, "roof": NONE, "dormers": NONE, "firebox": NONE, "porch": NONE,
-        "newels": [(-1.918, -1.45, 1.82), (-1.918, 0.37, 3.08), (-1.643, 0.37, 3.26), (-1.643, -1.45, 4.52),
-                   (-1.918, -1.45, 4.7), (-1.918, 0.37, 5.96), (-1.643, 0.37, 6.14), (-1.643, -1.45, 7.4)],
+        "newels": [(-1.918, -1.35, 1.82), (-1.918, 0.47, 3.08), (-1.643, 0.47, 3.26), (-1.643, -1.35, 4.52),
+                   (-1.918, -1.35, 4.7), (-1.918, 0.47, 5.96), (-1.643, 0.47, 6.14), (-1.643, -1.35, 7.4)],
     },
 }
 TRIANGLES = {1: 12000, 2: 20000, 3: 20000}          # by the number of storeys
@@ -115,7 +115,7 @@ SURROUND, SILL, HEAD = 0.09, 0.07, 0.11     # a window's trim beside, under and 
 NEWEL, CAP = 0.09, 0.114                              # a newel post's width and its cap's
 BYTES = 1_500_000
 HEADROOM = 2.03
-CLEAR = 0.65
+CLEAR = 0.85
 LEAF = (0.915, 2.13)                                  # big_parts' leaf where the plan names no size
 DOOR_GAP, LINING, HEAD_GAP = 0.003, 0.04, 0.007        # and its gaps and lining (big_parts)
 STOP = 0.012                                           # how far a frame's stop stands into the opening, behind the leaf
@@ -221,6 +221,57 @@ def stair_areas(model):
     return out
 
 
+def halls_of(model):
+    """[(floor, rects, goals)] of the halls and landings of each storey, as building_checks.narrow_passages takes them: the goals are the
+    places before each door off them and at the foot and the head of each flight."""
+    plan = plan_of(model)
+    width, depth = plan["size"]
+    out = []
+    for k, (key, floor) in enumerate(zip(plan["storeys"], storey_floors(plan))):
+        level = plan["floors"][key]
+        rects = [room[2:] for room in level["rooms"] if room[1] in ("hall", "stair")]
+        goals = [*_door_goals(plan, level, rects), *_stair_goals(plan, k)]
+        shift = [((x0 - width / 2, x1 - width / 2), (y0 - depth / 2, y1 - depth / 2)) for x0, x1, y0, y1 in rects]
+        out.append((floor, shift, [(name, [(x - width / 2, y - depth / 2) for x, y in points]) for name, points in goals]))
+    return out
+
+
+def _spots(middle, half):
+    return [middle + half * k / 8 for k in range(-8, 9)]
+
+
+def _door_goals(plan, level, rects):
+    """(name, points) before every door and open doorway in a wall that bounds a hall, on the hall's side of it, in the plan's coordinates."""
+    width, depth = plan["size"]
+    lines = {"front": ("x", 0.0), "back": ("x", depth), "west": ("y", 0.0), "east": ("y", width)}
+    walls = [(axis, line, plan["inner_wall"], o) for axis, line, _, _, openings, *_ in level["walls"] for o in openings]
+    walls += [(*lines[side], plan["outer_wall"], o) for side, found in level.get("outer", {}).items() for o in found if o[0] != "window"]
+    for axis, line, thick, o in walls:
+        u, half, _ = _clear(plan, o)
+        off = thick / 2 + checks.PASSAGE / 2
+        points = []
+        for way in (-1, 1):
+            at = line + way * off
+            found = ((v, at) if axis == "x" else (at, v) for v in _spots(u, half))
+            points += [(x, y) for x, y in found if any(x0 < x < x1 and y0 < y < y1 for x0, x1, y0, y1 in rects)]
+        if points:
+            yield f"{axis} {line} at {u}", points
+
+
+def _stair_goals(plan, k):
+    """(name, points) on storey k where a flight starts or arrives."""
+    width, depth = plan["size"]
+    for stair in plan["stairs"]:
+        du, dv = CLIMB[stair["climb"]]
+        x0, x1, y0, y1 = stair["hall"]
+        us = [x * du[0] + y * du[1] for x in (x0, x1) for y in (y0, y1)]
+        v = stair["first"] * (dv[0] + dv[1]) - checks.PASSAGE / 2
+        half = stair["width"] / 2
+        starts = [("foot", min(us) + half)] if k < len(plan["storeys"]) - 1 else []
+        for name, u in starts + ([("head", max(us) - half)] if k else []):
+            yield f"{name} of {stair['name']}", [(a * du[0] + v * dv[0], a * du[1] + v * dv[1]) for a in _spots(u, 0.25)]
+
+
 def roof_rects(model):
     """[(rect, the lowest a roof may show there)]: over the walls, and out to the edge of the eaves."""
     plan = plan_of(model)
@@ -272,6 +323,24 @@ def squares(tris, size, up):
         if all(abs(high[k] - low[k] - size) < 0.001 for k in range(2)):
             found[tuple(round((low[k] + high[k]) / 2, 3) for k in range(2)) + (round(tri[0][2], 3),)] = tri
     return set(found)
+
+
+def off_axis(plan):
+    """The middles (along y) of the fireplaces that no chimney stands over, each with those of the chimneys on its side."""
+    def middle(spec):
+        return round(sum(spec["y"]) / 2, 3)
+
+    stacks = {}
+    for spec in plan.get("chimneys", []):
+        stacks.setdefault(spec["side"], []).append(middle(spec))
+    for spec in plan.get("stacks", []):
+        stacks.setdefault("east", []).append(middle(spec))
+    fires = [("west" if spec.get("west") else "east", middle(spec)) for spec in plan.get("fireplaces", [])]
+    if "chimney" in plan:
+        fires.append(("middle", middle(plan["chimney"]["breast"])))
+        stacks["middle"] = [middle(plan["chimney"]["shaft"])]
+    found = [(side, at, stacks.get(side)) for side, at in fires if at not in stacks.get(side, [])]
+    return found + [(side, None, at) for side, at in stacks.items() if side not in {side for side, _ in fires}]
 
 
 def listed(case, key):
@@ -365,6 +434,17 @@ class HouseChecks:
         for model, _ in self.houses():
             for rect, lowest in roof_rects(model):
                 self.assertEqual([], checks.roof_holes(model, rect, lowest)[:8], model)
+
+    def test_every_hall_and_landing_is_wide_enough(self):
+        for model, _ in self.houses():
+            for floor, rects, goals in halls_of(model):
+                with self.subTest(model=model, floor=round(floor, 2)):
+                    self.assertGreater(len(goals), 1, model)
+                    self.assertEqual([], checks.narrow_passages(model, floor, rects, goals))
+
+    def test_a_chimney_stands_on_its_fireplace_s_axis(self):
+        for model, _ in self.houses():
+            self.assertEqual([], off_axis(plan_of(model)), model)
 
     def test_every_flight_has_a_handrail(self):
         for model, case in self.houses():

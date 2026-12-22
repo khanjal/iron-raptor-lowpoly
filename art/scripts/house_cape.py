@@ -13,7 +13,7 @@ SLOPE, EAVE = 0.9, 0.65               # the roof's rise to run, and its undersid
 LOW = 1.5                             # the walls under the roof
 KNEE_FRONT = 0.1 + (LOW - EAVE) / SLOPE - 0.06     # the low wall's middle: its face to the room stands where the slope is LOW high
 KNEE_BACK = DEPTH - KNEE_FRONT
-HALL_END = 7.45                        # the upper floor's passage beside the stairwell
+HALL_END = 7.65                        # the upper floor's passage beside the stairwell
 BATH_DORMER = (LIVING_END + HALL_END) / 2     # the middle of the upper bath
 FLOOR = 0.36
 BREAST_END = LIVING_END - INNER / 2      # the chimney stands against the living room's inner wall
@@ -66,10 +66,10 @@ def cape_upper():
             ("EavesEB+", EAVES, HALL_END, WIDTH, KNEE_BACK, DEPTH),
         ],
         "walls": [
-            ("y", LIVING_END, KNEE_FRONT - face, wall_end, [door(2.18, -1, -1)]),
-            ("y", HALL_END, KNEE_FRONT - face, wall_end, [door(2.18, 1, -1)]),
+            ("y", LIVING_END, KNEE_FRONT - face, wall_end, [door(2.13, -1, 1, BATH_LEAF)]),
+            ("y", HALL_END, KNEE_FRONT - face, wall_end, [door(2.13, 1, 1, BATH_LEAF)]),
             ("y", DINING_START, 2.65, STAIR_BACK - face, []),
-            ("x", STAIR_BACK, LIVING_END + face, HALL_END - face, [door(6.9, 1, 1, BATH_LEAF)]),
+            ("x", STAIR_BACK, LIVING_END + face, HALL_END - face, [door(7.0, -1, 1, BATH_LEAF)]),
         ],
         "knee": [
             (KNEE_FRONT, [(0.1, 2.175 - 0.75), (2.175 + 0.75, LIVING_END - face), (LIVING_END + face, HALL_END - face),

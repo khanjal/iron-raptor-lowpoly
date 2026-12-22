@@ -30,15 +30,15 @@ def _ground():
 def _upper():
     return {
         "rooms": [
-            ("Bedroom{n}", ROOM, 0.0, 5.8, 0.0, 3.2), ("Landing{n}", STAIR, 0.0, 2.2, 3.2, 7.45), ("Landing{n}+", HALL, 2.2, 3.34, 3.2, 7.45),
-            ("Bath{n}", BATH, 3.34, 5.8, 3.2, 6.0), ("Bedroom{n}B+", ROOM, 3.34, 5.8, 6.0, 7.45), ("Bedroom{n}B", ROOM, 0.0, 5.8, 7.45, 11.8),
+            ("Bedroom{n}", ROOM, 0.0, 5.8, 0.0, 3.2), ("Landing{n}", STAIR, 0.0, 2.2, 3.2, 7.45), ("Landing{n}+", HALL, 2.2, 3.4, 3.2, 7.45),
+            ("Bath{n}", BATH, 3.4, 5.8, 3.2, 6.0), ("Bedroom{n}B+", ROOM, 3.4, 5.8, 6.0, 7.45), ("Bedroom{n}B", ROOM, 0.0, 5.8, 7.45, 11.8),
         ],
         "walls": [
             ("x", 3.2, 0.0, 5.8, [door(1.6, -1, 1)]),
-            ("y", 2.2, 4.05, 7.45, []),
-            ("y", 3.34, 3.2, 7.45, [door(4.6, 1, -1, BATH_LEAF)]),
-            ("x", 6.0, 3.34, 5.8, []),
-            ("x", 7.45, 0.0, 3.34, [door(2.77, 1, 1)]),
+            ("y", 2.2, 4.35, 7.45, []),
+            ("y", 3.4, 3.2, 7.45, [door(4.6, 1, -1, BATH_LEAF)]),
+            ("x", 6.0, 3.4, 5.8, []),
+            ("x", 7.45, 0.0, 3.4, [door(2.8, 1, 1)]),
         ],
         K_OUTER: {
             FRONT: [window(1.15, 0.9, 0.7, 1.6), window(2.9, 0.9, 0.7, 1.6), window(4.65, 0.9, 0.7, 1.6)],
@@ -49,6 +49,6 @@ def _upper():
 
 PLAN = plan((5.8, 11.8), FLOOR, {K_GROUND: _ground(), K_UPPER: _upper()}, [K_GROUND, K_UPPER, K_UPPER],
             {"kind": "flat", "front": 1.1, "back": 0.45, "sides": 0.45},
-            stairs=[stair("Entry", (0.0, 2.2, 3.2, 7.45), "+y", 4.45)],
+            stairs=[stair("Entry", (0.0, 2.2, 3.2, 7.45), "+y", 4.55)],
             porch_steps=[(FRONT, 1.1), (BACK, 1.3)], stoop=True, step_width=1.3, board=None, flush=True, belt=True, lintels=True, downspout=5.6)
 STYLE = style(FLOOR, {"wall": "brick", "trim": "stucco", "roof": "rubber", "front_door": "book_green", "plinth": "rock", "rail": "black"})

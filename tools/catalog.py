@@ -26,6 +26,8 @@ DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
 BOULDER_TYPE = "nature/rocks/boulder"
 CACTUS_TYPE = "nature/plants/cactus"
+TOWN_HOUSE = "building/town/house"
+RED_BRICK = "Red brick"
 
 LABEL_AND_CAP = "Label and cap"
 SPRINKLES_PART = "Sprinkles and drizzle"
@@ -407,12 +409,12 @@ PAINTS = {
     "GB_UniversityHall_01": {"base": "Pale stone", "parts": {OUTER_WALLS: "stucco", WALL_JOINTS: "wood_grey", COLUMNS_AND_TRIM: "paint_white",
                                                              "Base and steps": "fur_grey", "Roof": "shingle", EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light",
                                                              INSIDE_WALLS: "linen", WALL_BANDS: "tile_green", "Theater tiers": "fabric_brown"},
-                             "presets": {"Red brick": {"set": {OUTER_WALLS: "#A8553F", WALL_JOINTS: "#D9CDB5"}},
+                             "presets": {RED_BRICK: {"set": {OUTER_WALLS: "#A8553F", WALL_JOINTS: "#D9CDB5"}},
                                          "Gray granite": {"set": {OUTER_WALLS: "#A7ABAE", WALL_JOINTS: "#7D8286"}},
                                          "Warm sandstone": {"set": {OUTER_WALLS: "#D9B77E", WALL_JOINTS: "#B08C55"}},
                                          "White marble": {"set": {OUTER_WALLS: "#E9E8E2", WALL_JOINTS: "#BDBCB4", COLUMNS_AND_TRIM: "#F4F3EE"}},
                                          "Dark brownstone": {"set": {OUTER_WALLS: "#8A5A44", WALL_JOINTS: "#5E3A2C"}}}},
-    "GB_SchoolWing_01": {"base": "Red brick", "parts": {OUTER_WALLS: "brick", OUTER_TRIM: "stucco", EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light",
+    "GB_SchoolWing_01": {"base": RED_BRICK, "parts": {OUTER_WALLS: "brick", OUTER_TRIM: "stucco", EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light",
                                                        "Roof": "shingle", INSIDE_WALLS: "linen", WALL_BANDS: "tile_green", "Room floors": "tan",
                                                        "Hall floors": "siding_grey"},
                          "presets": {"Buff brick": {"set": {OUTER_WALLS: "#C9A66B"}}, "Brown brick": {"set": {OUTER_WALLS: "#7A5038"}},
@@ -678,16 +680,23 @@ SHUTTERS, PORCH_POSTS, GARAGE_DOOR = "Shutters", "Porch posts", "Garage door"
 DOOR_AND_SHUTTERS = "Front door and shutters"
 ROOM_FLOORS, WET_FLOORS = "Room floors", "Kitchen and bath floors"
 HOUSE_FLOOR = "egg_brown"
+TRIM_AND_FRAMES = "Trim and window frames"
+HOUSE_SECTIONS = 10                              # the most a walk-through building offers (tools/paints.py)
 
 
 def _house(base, own, inside, presets):
     """A house's paints: `own` [(section, swatch)] of its outside, then what every house has. presets: {name: (walls, trim, roof, door, {more})}."""
     parts = dict(own)
     door_part = next(section for section in parts if section.startswith(DOOR_PART))
-    parts.update({WINDOW_FRAMES: "label_white", INSIDE_WALLS: inside, ROOM_DOORS: "wood_light", ROOM_FLOORS: HOUSE_FLOOR})
+    parts.update({WINDOW_FRAMES: "label_white", INSIDE_WALLS: inside, ROOM_DOORS: "wood_light", ROOM_FLOORS: HOUSE_FLOOR, WET_FLOORS: "office_grey"})
+    trim_part = OUTER_TRIM
+    if len(parts) > HOUSE_SECTIONS:                  # one box for the trim and the window frames
+        trim_part = TRIM_AND_FRAMES
+        joined = (parts[OUTER_TRIM], parts.pop(WINDOW_FRAMES))
+        parts = {trim_part if name == OUTER_TRIM else name: joined if name == OUTER_TRIM else swatch for name, swatch in parts.items()}
     out = {}
     for name, (walls, trim, roof, door, *more) in presets.items():
-        colours = {OUTER_WALLS: walls, OUTER_TRIM: trim, ROOF: roof, door_part: door}
+        colours = {OUTER_WALLS: walls, trim_part: trim, ROOF: roof, door_part: door}
         colours.update(*more)
         out[name] = {"set": {section: hexes for section, hexes in colours.items() if hexes}}
     return {"base": base, "parts": parts, "presets": out}
@@ -725,7 +734,7 @@ PAINTS.update({
         "Powder blue": ("#A9C1D1", "#F4F3EE", "#4A4C52", "#2B3A55", {PORCH_POSTS: "#F4F3EE"}),
         "Terracotta": ("#C0785A", "#F0E4CF", "#3F4A38", "#2F5A3A", {PORCH_POSTS: "#F0E4CF"}),
         "Dove": ("#B9B5AA", "#FFFFFF", "#2E2E32", "#C9A23E", {PORCH_POSTS: "#FFFFFF", BASE_WALLS: "#7A5038"})}),
-    "GB_House_RowHouse_01": _house("Red brick", _outside("brick", "stucco", "rubber", "book_green", "rock") + [(WET_FLOORS, "office_grey")], "wallpaper", {
+    "GB_House_RowHouse_01": _house(RED_BRICK, _outside("brick", "stucco", "rubber", "book_green", "rock"), "wallpaper", {
         "Brownstone": ("#7A4E3C", "#C9A98A", "#2E2E32", "#2E2E32", {BASE_WALLS: "#5E3A2C"}),
         "Buff brick": ("#C9A66B", "#F1EDE2", "#4A4C52", "#8E2F2A"),
         "Painted white": ("#E9E6DC", "#A9A398", "#3A3F4A", "#2B3A55"),
@@ -1529,17 +1538,17 @@ _a("GB_Trailer_01", "Mobile home", "building/town/trailer", "trailer-park home s
 _a("GB_Trailer_Damaged_01", "Mobile home, wrecked", "building/town/trailer", "trailer-park home single-wide exterior damaged abandoned ruined", "trailer")
 _a("GB_Garage_01", "Garage", "building/town/garage", "suburban town car white exterior new", "garage")
 _a("GB_Garage_Damaged_01", "Garage, wrecked", "building/town/garage", "suburban town car exterior damaged abandoned ruined", "garage")
-_a("GB_TownHouse_01", "Town house", "building/town/house", "urban town brick two-storey exterior new", "town-house")
-_a("GB_TownHouse_Damaged_01", "Town house, wrecked", "building/town/house", "urban town two-storey exterior damaged abandoned ruined", "town-house")
+_a("GB_TownHouse_01", "Town house", TOWN_HOUSE, "urban town brick two-storey exterior new", "town-house")
+_a("GB_TownHouse_Damaged_01", "Town house, wrecked", TOWN_HOUSE, "urban town two-storey exterior damaged abandoned ruined", "town-house")
 _a("GB_Diner_01", "Diner", "building/town/diner", "retro town restaurant cream exterior new", "diner")
 _a("GB_Diner_Damaged_01", "Diner, wrecked", "building/town/diner", "retro town restaurant exterior damaged abandoned ruined", "diner")
 # building kit and nature
-_a("GB_House_Cape_01", "Cape Cod house", "building/town/house", "urban town suburban rural house home siding shutters dormers two-story interior enterable walk-through stairs new")
-_a("GB_House_Ranch_01", "Ranch house", "building/town/house", "suburban rural house home garage picture-window hipped one-story interior enterable walk-through new")
-_a("GB_House_Bungalow_01", "Bungalow", "building/town/house", "suburban urban craftsman house home porch gable one-story interior enterable walk-through new")
-_a("GB_House_Colonial_01", "Colonial house", "building/town/house", "suburban town house home siding shutters chimneys two-story interior enterable walk-through stairs new")
-_a("GB_House_Foursquare_01", "Foursquare house", "building/town/house", "suburban urban house home porch dormer pyramid-roof two-story interior enterable walk-through stairs new")
-_a("GB_House_RowHouse_01", "Row house", "building/town/house", "urban town house home brick stoop cornice terrace three-story interior enterable walk-through stairs new")
+_a("GB_House_Cape_01", "Cape Cod house", TOWN_HOUSE, "urban town suburban rural house home siding shutters dormers one-and-a-half-story interior enterable walk-through stairs new")
+_a("GB_House_Ranch_01", "Ranch house", TOWN_HOUSE, "suburban rural house home garage picture-window hipped one-story interior enterable walk-through new")
+_a("GB_House_Bungalow_01", "Bungalow", TOWN_HOUSE, "suburban urban craftsman house home porch gable one-story interior enterable walk-through new")
+_a("GB_House_Colonial_01", "Colonial house", TOWN_HOUSE, "suburban town house home siding shutters chimneys two-story interior enterable walk-through stairs new")
+_a("GB_House_Foursquare_01", "Foursquare house", TOWN_HOUSE, "suburban urban house home porch dormer pyramid-roof two-story interior enterable walk-through stairs new")
+_a("GB_House_RowHouse_01", "Row house", TOWN_HOUSE, "urban town house home brick stoop cornice terrace three-story interior enterable walk-through stairs new")
 _a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-story interior enterable walk-through stairs elevator new")
 _a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theater stone columns three-story interior enterable walk-through stairs elevator new")
 _a("GB_Skyscraper_01", "Glass tower", "building/civic/skyscraper", "urban office skyscraper tower glass twenty-four-story interior enterable walk-through stairs elevators terrace new")

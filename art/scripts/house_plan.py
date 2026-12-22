@@ -31,7 +31,7 @@ def plan(size, ground, floors, storeys, roof, **more):
         "inner_wall": INNER,
         "risers": 8,
         "step": (0.18, 0.26),
-        "inside_doors": {PANEL: (0.81, 2.03), BATH_LEAF: (0.76, 2.03)},
+        "inside_doors": {PANEL: (0.97, 2.03), BATH_LEAF: (0.93, 2.03)},
         "storeys": storeys,
         "floors": floors,
         "stairs": [],

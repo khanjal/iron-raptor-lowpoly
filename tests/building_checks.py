@@ -31,6 +31,9 @@ DROP = 0.6                  # an edge higher than this needs a guard
 GUARD = (0.35, 1.3)         # the heights at which one is met
 STAND = 0.08                # half the width of what one can stand on
 REACH = 0.22                # how far past an edge one looks down
+PASSAGE = 0.95              # the narrowest a hall or a landing may be on the way to anything off it
+CELL = 0.025                # of the plan a passage is looked for on
+BODY = (0.1, 1.8)           # the heights over the floor at which something is in the way
 
 
 def hit(tri, origin, direction, far):
@@ -222,6 +225,68 @@ def _unguarded(heights, near, at, way):
         if any(hit(t, start, (way[0], way[1], 0.0), REACH) is not None for t in near(start, REACH)):
             return False
     return True
+
+
+# ----- halls and landings ------------------------------------------------------------------------------------------------
+def _cell_of(x, y):
+    return int(x // CELL), int(y // CELL)
+
+
+def _outline(tris, low, high):
+    """The cells under what of the triangles lies between the heights low and high: its edges, and what a level face covers."""
+    out = set()
+    for tri in tris:
+        poly = walk._clip(walk._clip(list(tri), 2, low, True) or [], 2, high, False) if _meets(tri, low, high) else None
+        if not poly:
+            continue
+        for a, b in zip(poly, poly[1:] + poly[:1]):
+            steps = int(max(abs(b[0] - a[0]), abs(b[1] - a[1])) / CELL) * 2 + 1
+            out.update(_cell_of(a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps) for k in range(steps + 1))
+    return out
+
+
+def _meets(tri, low, high):
+    return min(p[2] for p in tri) < high and max(p[2] for p in tri) > low
+
+
+def _room_for(area, blocked, width):
+    """The cells of `area` where the middle of something `width` across can be: nothing blocked and nothing outside the area in reach."""
+    reach = int(width / 2 / CELL)
+    disk = [(i, j) for i in range(-reach, reach + 1) for j in range(-reach, reach + 1) if (i * i + j * j) * CELL * CELL < (width / 2) ** 2]
+    free = area - blocked
+    edge = {(i + a, j + b) for i, j in free for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))} - free
+    taken = {(i + a, j + b) for i, j in edge for a, b in disk}
+    return free - taken
+
+
+def _joined(cells, seeds):
+    """The cells of `cells` that are walked to from those of `seeds`."""
+    found = set(seeds) & cells
+    todo = list(found)
+    while todo:
+        i, j = todo.pop()
+        for at in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if at in cells and at not in found:
+                found.add(at)
+                todo.append(at)
+    return found
+
+
+def narrow_passages(model, floor, rects, goals, body=None):
+    """[the names of the goals not reached] in the hall made of rects [((x0, x1), (y0, y1))] on `floor`, from the first goal, keeping
+    PASSAGE wide all the way. goals [(name, [points (x, y) any of which will do])]."""
+    tris = body if body is not None else body_of(model)
+    area = set()
+    for (x0, x1), (y0, y1) in rects:
+        a, b = _cell_of(x0, y0), _cell_of(x1, y1)
+        area.update(itertools.product(range(a[0], b[0] + 1), range(a[1], b[1] + 1)))
+    low, high = floor + BODY[0], floor + BODY[1]
+    room = _room_for(area, _outline(tris, low, high), PASSAGE - CELL)
+    ways = [(name, {_cell_of(*p) for p in points} & room) for name, points in goals]
+    for _, seeds in ways[:1]:
+        found = _joined(room, seeds)
+        return [name for name, cells in ways if not cells & found]
+    return []
 
 
 # ----- windows, doorways and faces ---------------------------------------------------------------------------------------

@@ -21,6 +21,8 @@ An outer window may carry a sixth value: True for shutters, "picture" for a pict
 door that tips up.
 """
 
+import math
+
 import big_parts as bp
 import big_outline as bo
 import house_caps as hc
@@ -45,6 +47,7 @@ BASE_OUT = 0.04
 BRACE = (0.5, 0.66, 0.065)          # an eave brace: how far out, how far down, half its thickness
 SINK = 0.002
 OUTWARD = {K_FRONT: (0, -1), K_BACK: (0, 1), K_WEST: (-1, 0), K_EAST: (1, 0)}
+BATH_DOOR = "DoorBath"
 
 
 class House(Building):
@@ -185,22 +188,27 @@ class House(Building):
         if kind is True:
             hp.shutters(body, loc, (width, h), self.colours["shutter"])
 
+    def _outer_line(self, line):
+        """Whether a wall along x on this line is the front or the back wall."""
+        return math.isclose(line, 0.0) or math.isclose(line, self.depth)
+
     def _door_name(self, k, run, u, way):
         axis, line = run[:2]
-        if axis == "x" and line in (0.0, self.depth):
-            return "MainDoor" if line == 0.0 else "BackDoor"
-        return super()._door_name(k, run, u, way)
+        if axis == "x" and self._outer_line(line):
+            return "MainDoor" if math.isclose(line, 0.0) else "BackDoor"
+        name, behind = super()._door_name(k, run, u, way), super()._door_name(k, run, u, -way)
+        return behind if behind.startswith(BATH_DOOR) and not name.startswith(BATH_DOOR) else name     # a bath's door is the bath's, opening out too
 
     def _door(self, body, k, run, opening, z):
         axis, line = run[:2]
-        if axis != "x" or line not in (0.0, self.depth):
+        if axis != "x" or not self._outer_line(line):
             super()._door(body, k, run, opening, z)
             return
         inside = self.colours
         self.colours = dict(inside, frame=inside[K_TRIM])          # an outside door's lining is outside trim
         super()._door(body, k, run, opening, z)
         self.colours = inside
-        side = K_FRONT if line == 0.0 else K_BACK
+        side = K_FRONT if math.isclose(line, 0.0) else K_BACK
         face = self.face(side)
         loc = bp.Local(face.point(opening[2], 0.0), face.du, face.dv, z)
         half, height = self._door_half(opening), self.leaf_size(opening[1])[1] + bp.HEAD_GAP + bp.LINING
