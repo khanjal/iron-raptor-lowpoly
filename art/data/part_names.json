@@ -1903,5 +1903,25 @@
   "paint_white": "Sides, stripes, muzzle and beard",
   "dark_brown": "Hooves",
   "horn_cream": "Horns"
+ },
+ "NT_IceBlock_02": {
+  "$main": "Snow"
+ },
+ "NT_IceBlock_01": {
+  "$main": "Cloudy core"
+ },
+ "NT_Pebbles_01": {
+  "$main": "Brown pebbles",
+  "stucco": "Buff pebbles",
+  "shingle": "Slate pebbles",
+  "rock": "Grey pebbles",
+  "label_white": "Quartz band"
+ },
+ "NT_Pebbles_02": {
+  "$main": "Brown stone",
+  "rock": "Grey stones",
+  "stucco": "Buff stone",
+  "shingle": "Slate stone",
+  "hair_grey": "Weathered top"
  }
 }
