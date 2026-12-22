@@ -170,6 +170,10 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 
 63. **A face is one shape, not parts stuck on it.** A mouth built from lumps reads as paw toes, and a nose that overhangs the muzzle reads as a beak. Loft the muzzle as one blunt piece, cut the mouth into it as a line, keep the nose the foremost point by only a few mm with the lips and a soft chin just behind it, and seat each ear's foot inside the skull (`tests/test_cat_faces.py`). Judge it large, from the front and straight from the side.
 64. **A paint part paints what its name says.** Render each part alone in a loud colour and look: a swatch shared with another place (a holdfast's bark on three fronds, a foot line that is the whole underside, an "Upper half" on the bottom) makes the name a lie. Rename it or give the other faces their own swatch (`tests/test_sea_paints.py`, `misplaced`).
+65. **A tray or shelf reaches the ledges on both sides.** It bears on each runner by at least 5 mm, and does not hang between them (`tests/test_school.py`, `Fits`).
+66. **`decor_shapes.paint` does nothing on a surface made with `appliance_kit`** unless the colour is given as `common.swatch_index(name)`: look for the mark in the built model.
+67. **Nothing floats, shut or open.** Every separate piece touches something that leads to the floor, the wall or the ceiling, at rest and at both ends of each moving part: a basket hangs from its frame, a mirror stalk has a foot, a drawer keeps its back end on runners, a door keeps its knuckles on the pin, a pulled rod stays in its valve (`tests/test_school_contact.py`; its exemptions need a reason).
+68. **Fold a slanted leg and it goes through the floor.** Look at the whole travel, not only the two ends (`tests/test_school_moving.py`, `floor_faults`); keep the leg fixed when nothing needs it to fold.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

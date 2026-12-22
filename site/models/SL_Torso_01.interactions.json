@@ -1,0 +1,63 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SL_Torso_01",
+ "space": "blender",
+ "parts": {
+  "Lungs": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.04,
+    0.43
+   ],
+   "limit": -0.2,
+   "rest": 0.0
+  },
+  "Heart": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.04,
+    0.37
+   ],
+   "limit": -0.2,
+   "rest": 0.0
+  },
+  "Liver": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.04,
+    0.3
+   ],
+   "limit": -0.2,
+   "rest": 0.0
+  },
+  "Stomach": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.04,
+    0.29
+   ],
+   "limit": -0.2,
+   "rest": 0.0
+  },
+  "Intestines": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.04,
+    0.17
+   ],
+   "limit": -0.2,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

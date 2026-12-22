@@ -23,7 +23,7 @@ GAITS = {
     "Run": ({"HindFoot_L": 0.0, "HindFoot_R": 0.08, "FrontFoot_L": 0.40, "FrontFoot_R": 0.48}, {"Front": 0.20, "Hind": 0.22}),
 }
 LARGE = ("DogCollie", "DogCollieMerle", "DogCollieBrindle", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Sheep", "Cow", "Horse", "Pig", "Goat", "DeerBuck", "DeerDoe", "DeerFawn", "Bear")
-SMALL = ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Raccoon", "Opossum", "Skunk")
+SMALL = ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Raccoon", "Opossum", "Skunk", "Hamster")
 CATS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo")
 HELD = {**{n: 1.0 for n in LARGE}, **{n: 0.5 for n in SMALL}, **{n: 0.2 for n in CATS}}     # cm a planted paw may drift in X or Z
 BELOW = {**HELD, **{n: 0.1 for n in CATS}}                          # and dip under the floor
@@ -32,7 +32,7 @@ EVERY = (*LARGE, *SMALL, *CATS)
 
 
 def path_of(animal):
-    return MODELS / f"GN_{animal}_faceted_01.glb"
+    return MODELS / ("GN_Hamster_01.glb" if animal == "Hamster" else f"GN_{animal}_faceted_01.glb")
 
 
 class Skin:

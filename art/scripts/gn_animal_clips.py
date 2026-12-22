@@ -25,6 +25,7 @@ sys.path.insert(0, str(HERE))
 import common
 import species
 import species_pets
+import species_small
 
 REPO = HERE.parents[1]
 SPEED_FILE = common.out_dir() / "Assets" / "Art" / "Global" / "Animals" / "Anims" / "gait-speeds.json"
@@ -46,12 +47,12 @@ for style in styles:
             if clip in ("trot", "run") and not is_dog:
                 continue
             if clip == "idle":
-                runpy.run_path(str(HERE / "quadruped_idle.py"), init_globals=dict(init, EXPORT=export), run_name="__main__")
+                species_small.run_clip(HERE / "quadruped_idle.py", key, clip, dict(init, EXPORT=export))
                 continue
             gait = dict(init, GAIT=clip, REPORT=report, EXPORT=export)
             if clip == "walk" and is_dog:
                 gait["SHOULDER_SLIDE"] = DOG_SLIDE
-            runpy.run_path(str(HERE / "quadruped_walk.py"), init_globals=gait, run_name="__main__")
+            species_small.run_clip(HERE / "quadruped_walk.py", key, clip, gait)
 
 if report and export:
     # merge this run's gaits into the file: one entry per species and gait

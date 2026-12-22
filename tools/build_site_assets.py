@@ -138,6 +138,7 @@ def add_clip(rig, anim_prefix, clip, key, report):
     """Run the clip's script on the rig and stash its action under the clip's name."""
     import quadruped_rig
     import species_pets
+    import species_small
     init = {"RIG_NAME": rig.name, "ANIM_PREFIX": anim_prefix, "EXPORT": False, "KEEP": True, "REPORT": report, "TAIL_MOTION": "cat" if key in species_pets.CATS else ""}
     if clip == "Idle":
         runpy.run_path(str(SCRIPTS / "quadruped_idle.py"), init_globals=init, run_name="__main__")
@@ -147,6 +148,7 @@ def add_clip(rig, anim_prefix, clip, key, report):
         fps = 24
     else:
         init["GAIT"] = clip.lower()
+        init.update(species_small.GAIT.get(key, {}))
         if clip == "Walk" and key in species_pets.DOGS:
             init["SHOULDER_SLIDE"] = 0.45                          # as gn_animal_clips.py does for the dogs
         runpy.run_path(str(SCRIPTS / "quadruped_walk.py"), init_globals=init, run_name="__main__")
@@ -172,6 +174,8 @@ def build_animals(g):
             anim_prefix = prefix[len("GN_"):]                                  # Cow_faceted
             for clip in clips:
                 add_clip(rig, anim_prefix, clip, key, report)
+            import species_small
+            species_small.finish(key, rig, ns["mesh"])                        # a small one is drawn large, shrunk once its clips are keyed
             common.export_glb(coll, aid)
             purge_collection(coll)
         common.configure(reset=True)

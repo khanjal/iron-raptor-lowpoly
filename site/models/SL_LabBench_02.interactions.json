@@ -1,0 +1,85 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SL_LabBench_02",
+ "space": "blender",
+ "parts": {
+  "Door1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.864,
+    -0.291,
+    0.3815
+   ],
+   "limit": -105,
+   "rest": 0.0
+  },
+  "Drawer1": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.58,
+    -0.29,
+    0.769
+   ],
+   "limit": -0.36,
+   "rest": 0.0
+  },
+  "Door2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.284,
+    -0.291,
+    0.3815
+   ],
+   "limit": 105,
+   "rest": 0.0
+  },
+  "Drawer2": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.0,
+    -0.29,
+    0.769
+   ],
+   "limit": -0.36,
+   "rest": 0.0
+  },
+  "Drawer3": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.58,
+    -0.29,
+    0.265
+   ],
+   "limit": -0.36,
+   "rest": 0.0
+  },
+  "Drawer4": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.58,
+    -0.29,
+    0.5525
+   ],
+   "limit": -0.36,
+   "rest": 0.0
+  },
+  "Drawer5": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.58,
+    -0.29,
+    0.769
+   ],
+   "limit": -0.36,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}
