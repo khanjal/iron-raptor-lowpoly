@@ -167,20 +167,22 @@ def _breathe(pose, t, raised):
     stand(pose, LEGS)
 
 
-def _gait(stride, lift, duty, lean, drop, bob, arms, raised=0.0):
+def _gait(stride, lift, duty, lean, drop, bob, arms, raised=0.0, running=0.0):
     """`raised` lifts forearms that hang near the floor (degrees)."""
     def move(pose, t):
         pose.shift("Hips", (0.022 * wave(t, 1, 0.0), 0, -drop + bob * wave(t, 2, 0.25)))
         pose.turn("Hips", z=-4.0 * wave(t))
         pose.turn("Spine", x=lean + 1.5 * wave(t, 2), z=6.0 * wave(t))
         pose.turn("Head", x=-lean * 0.8, z=-3.0 * wave(t))
-        pose.turn("Abdomen", x=4.0 * wave(t, 2, 0.1) - lean * 0.3, z=6.0 * wave(t, 1, 0.15))
+        pose.turn("Abdomen", x=(4.0 + 5.0 * running) * wave(t, 2, 0.1) - lean * 0.3 + 9.0 * running, z=-(6.0 + 8.0 * running) * wave(t, 1, 0.05))
         for side, s in SIDES:
-            pose.turn(f"UpperArm_{side}", x=-arms * 0.5 * s * wave(t) - lean * 0.2 - raised)
-            pose.turn(f"Fore_{side}", x=-arms * 0.4 * s * wave(t, 1, 0.1) - raised)
+            pose.turn(f"UpperArm_{side}", x=-arms * 0.5 * s * wave(t) - lean * 0.2 - raised * (1.0 + 0.7 * running) - 24.0 * running, y=-s * running * (4.0 + 2.0 * raised))
+            pose.turn(f"Fore_{side}", x=-arms * 0.4 * s * wave(t, 1, 0.1) - raised * (1.0 + 0.7 * running))
             pose.turn(f"Arm2_{side}", x=arms * s * wave(t))
         _face(pose, t, 1)
-        plant(pose, LEGS, t, stride, lift, duty, toe=11.0)
+        for k, (side, _) in enumerate(SIDES):
+            pose.turn(f"Antenna_{side}", x=running * (-48.0 + 8.0 * wave(t, 2, 0.2 + 0.2 * k)))
+        plant(pose, LEGS, t, stride, lift, duty, toe=11.0 - 15.0 * running)
     return move
 
 
@@ -206,7 +208,7 @@ def _cradle(pose, t, upper, fore):
 
 
 def _clips(walk, run, raised=0.0, cradle=(-22.0, 62.0)):
-    return [("Idle", _idle(raised), 96), ("Walk", _gait(*walk, raised=raised), 32), ("Run", _gait(*run, raised=raised), 18), ("Carry", _carry(*cradle), 96)]
+    return [("Idle", _idle(raised), 96), ("Walk", _gait(*walk, raised=raised), 32), ("Run", _gait(*run, raised=raised, running=1.0), 16), ("Carry", _carry(*cradle), 96)]
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -228,7 +230,7 @@ def insectoid_1():
             flow(p, CLAW, ((s * 0.28, -0.5, 1.74), (s * 0.25, -0.62, 1.7), (s * 0.22, -0.66, 1.52), (s * 0.21, -0.63, 1.4)), (0.038, 0.032, 0.022, 0.003), n=7, steps=2)
         _small_arm(b, s, side, (s * 0.13, -0.08, 1.24), (s * 0.36, -0.16, 1.05), (s * 0.3, -0.36, 1.04), joint)
         _leg(b, s, side, 0.9, 0.3, shell, joint, 1.0)
-    return b, _clips((0.56, 0.13, 0.62, 4.0, 0.06, 0.02, 14.0), (0.82, 0.22, 0.42, 14.0, 0.1, 0.035, 30.0))
+    return b, _clips((0.56, 0.13, 0.62, 4.0, 0.06, 0.02, 14.0), (1.15, 0.34, 0.36, 18.0, 0.11, 0.06, 36.0))
 
 
 def insectoid_2():
@@ -250,7 +252,7 @@ def insectoid_2():
             flow(p, CLAW, ((s * 0.66, -0.55, 1.5), (s * 0.73, -0.8, 1.34), (s * 0.74, -0.9, 1.04), (s * 0.69, -0.86, 0.66)), ((0.03, 0.07), (0.028, 0.095), (0.02, 0.075), 0.003), n=6, steps=1)
         _small_arm(b, s, side, (s * 0.16, -0.12, 1.22), (s * 0.38, -0.2, 1.06), (s * 0.3, -0.38, 1.06), joint)
         _leg(b, s, side, 0.93, 0.38, shell, joint, 1.3)
-    return b, _clips((0.56, 0.13, 0.64, 3.0, 0.07, 0.022, 10.0), (0.78, 0.2, 0.45, 11.0, 0.11, 0.035, 22.0))
+    return b, _clips((0.56, 0.13, 0.64, 3.0, 0.07, 0.022, 10.0), (1.1, 0.32, 0.38, 15.0, 0.12, 0.055, 28.0))
 
 
 def insectoid_3():
@@ -276,7 +278,7 @@ def insectoid_3():
                 flow(p, CLAW, ((s * 0.46 + dx, -0.9, 0.13), (s * 0.46 + dx * 1.25, -1.04, 0.1), (s * 0.46 + dx * 1.4, -1.11, 0.012)), (0.04, 0.026, 0.005), n=6, steps=1)
         _small_arm(b, s, side, (s * 0.12, -0.28, 0.86), (s * 0.24, -0.4, 0.66), (s * 0.18, -0.55, 0.64), joint)
         _leg(b, s, side, 0.75, 0.36, shell, joint, 1.2)
-    return b, _clips((0.42, 0.11, 0.65, 2.0, 0.05, 0.016, 8.0), (0.58, 0.16, 0.48, 8.0, 0.08, 0.025, 16.0), raised=14.0, cradle=(-26.0, -34.0))
+    return b, _clips((0.42, 0.11, 0.65, 2.0, 0.05, 0.016, 8.0), (0.72, 0.13, 0.44, 6.0, 0.07, 0.035, 22.0), raised=14.0, cradle=(-26.0, -34.0))
 
 
 MODELS = {"insectoid_1": insectoid_1, "insectoid_2": insectoid_2, "insectoid_3": insectoid_3}

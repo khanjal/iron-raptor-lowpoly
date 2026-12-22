@@ -1,6 +1,8 @@
 """The alien races: three of each, rigged with their clips and within budget, told apart by their black shapes, nothing loose or under the floor,
-planted feet moving back at one speed, and the Signal Intelligences' rings clear of each other."""
+planted feet moving back at one speed, every
+way of moving really moving (and the fast one unlike the slow one), and the Signal Intelligences' rings clear of each other."""
 import json
+import math
 import unittest
 from itertools import combinations
 from pathlib import Path
@@ -16,6 +18,10 @@ FLOOR = 0.015                    # metres a claw or toe may dip below the floor 
 SAMPLES = 3                      # poses of each clip looked at for parts coming apart
 KEY_STEP = 4                     # every how many keys of a clip are looked at (the files have 60 a second)
 CELLS = 32                       # the grid a silhouette is drawn on
+STRIDE = 0.08                    # a walking foot travels at least this share of the body's largest measure
+FASTER = 1.25                    # a running foot travels at least this many times as far as a walking one
+STIR = 0.04                      # some part of a hovering model travels this share of its size against the rest of it
+DIFFERS = 0.03                   # and its dash holds its parts this share of its size away from where its hover has them
 ALIKE = 0.7                      # two silhouettes may not overlap more than this from both the front and the side
 OLD_BONES = {"Root", "Hips", "Spine", "Head", "Abdomen"} | {f"{n}_{s}" for n in ("UpperArm", "Fore", "Arm2", "Thigh", "Shin", "Foot") for s in "LR"}
 
@@ -77,6 +83,38 @@ def planted_steps(model, feet, clip):
     return steps
 
 
+def size(model):
+    boxes = glbrig.Posed(model, model.pose()).boxes
+    return max(max(b[1][k] for b in boxes) - min(b[0][k] for b in boxes) for k in range(3))
+
+
+def feet_of(model, kind):
+    start = "Hand" if kind == "crawler" else "Foot_"
+    return [i for i, name in enumerate(model.names) if name.startswith(start)]
+
+
+def travel(model, feet, clip):
+    """The furthest a foot gets from where it was, along the way the model faces."""
+    posed = [model.pose(clip, k) for k in range(model.keys(clip))]
+    spans = []
+    for foot in feet:
+        points = [p for part in model.parts if part.bone == foot for p in part.points]
+        at = [sum(glbrig.apply(pose[foot], p)[2] for p in points) / len(points) for pose in posed]
+        spans.append(max(at) - min(at))
+    return max(spans)
+
+
+def against_the_rest(model, clip, phases):
+    """For each phase (0..1) of the clip, every part's middle and far point measured from the middle of them all."""
+    out = []
+    for phase in phases:
+        pose = model.pose(clip, int(phase * model.keys(clip)) % model.keys(clip))
+        points = [glbrig.apply(pose[part.bone], p) for part in model.parts for p in (part.points[0], part.points[-1])]
+        middle = [sum(p[i] for p in points) / len(points) for i in range(3)]
+        out.append([[p[i] - middle[i] for i in range(3)] for p in points])
+    return out
+
+
 class Group(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -135,6 +173,33 @@ class Group(unittest.TestCase):
                 self.assertLess(middle, 0.0)
                 self.assertLess(forward[-quarter] - forward[quarter], 0.3 * -middle)
                 self.assertLess(sorted(s[1] for s in steps)[len(steps) * 9 // 10], 0.004)
+
+    def test_a_walk_and_a_run_stride_out_and_differ(self):
+        for a in self.assets:
+            if race(a) not in WALKERS:
+                continue
+            model = self.models[a["id"]]
+            feet, length = feet_of(model, race(a)), size(model)
+            walk, run = travel(model, feet, "Walk"), travel(model, feet, "Run")
+            with self.subTest(a["id"]):
+                self.assertGreater(walk, STRIDE * length)
+                self.assertGreater(run, FASTER * walk)
+                self.assertLess(model.keys("Run"), model.keys("Walk"))
+
+    def test_a_hover_and_a_dash_stir_the_parts_and_differ(self):
+        phases = [k / 12 for k in range(12)]
+        for a in self.assets:
+            if race(a) in WALKERS:
+                continue
+            model = self.models[a["id"]]
+            length, seen = size(model), {}
+            for clip in ("Hover", "Dash"):
+                seen[clip] = against_the_rest(model, clip, phases)
+                with self.subTest(a["id"], clip=clip):
+                    self.assertGreater(max(math.dist(a_, b_) for frame in seen[clip] for a_, b_ in zip(frame, seen[clip][0])), STIR * length)
+            with self.subTest(a["id"]):
+                apart = [math.dist(a_, b_) for one, two in zip(seen["Hover"], seen["Dash"]) for a_, b_ in zip(one, two)]
+                self.assertGreater(sum(apart) / len(apart), DIFFERS * length)
 
     def test_signal_rings_never_touch_each_other(self):
         for name, model in self.models.items():

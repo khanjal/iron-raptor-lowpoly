@@ -1,8 +1,8 @@
 """Crawler: low and long, belly near the floor, elbows cocked over its back, splayed long-fingered hands, a wide head with rows of red eyes."""
 
-from math import pi, sin
+from math import pi, radians, sin
 
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 from alien_rig import Body, plant, stand, wave
 from alien_shapes import ball, flow, path, skin, spike
@@ -95,38 +95,55 @@ def _head_moves(pose, t, times, jaws, jaw_open):
         pose.turn(name, x=a * axis[0] * s, z=a * axis[1] * s)
 
 
-def _tails(pose, t, tails, amp):
+def _tails(pose, t, tails, amp, raised=0.0):
     for k, name in enumerate(tails):
-        pose.turn(f"{name}1", z=amp * wave(t, 1, 0.3 * k), x=amp * 0.3 * wave(t, 2, 0.1 * k))
+        pose.turn(f"{name}1", z=amp * wave(t, 1, 0.3 * k), x=amp * 0.3 * wave(t, 2, 0.1 * k) + raised)
         pose.turn(f"{name}2", z=amp * 1.5 * wave(t, 1, 0.3 * k + 0.2))
 
 
-def _idle(legs, tails, jaws, breathe):
+def _idle(legs, tails, jaws, spine, breathe):
+    """The head sweeps from side to side while the front claws knead the floor, one and then the other."""
+    front = legs[:2]
+
     def move(pose, t):
-        pose.shift("Body", (0.02 * wave(t), 0, -breathe * (1.0 + wave(t, 2))))
-        pose.turn("Body", z=2.0 * wave(t))
-        pose.turn("Neck", x=2.0 * wave(t, 2), z=9.0 * wave(t, 1, 0.15))
-        pose.turn("Head", z=12.0 * wave(t, 2, 0.1), y=9.0 * wave(t, 1, 0.3))
+        pose.shift("Body", (0.03 * wave(t), 0, -breathe * (1.0 + wave(t, 2))))
+        pose.turn("Body", z=3.0 * wave(t))
+        for k, name in enumerate(spine):
+            pose.turn(name, z=-4.0 * wave(t, 1, 0.1 * k), x=1.5 * wave(t, 2, 0.2 * k))
+        pose.turn("Neck", x=3.0 * wave(t, 2), z=26.0 * wave(t, 1, 0.15))
+        pose.turn("Head", z=20.0 * wave(t, 1, 0.25), y=10.0 * wave(t, 2, 0.3))
         _head_moves(pose, t, 3, jaws, 9.0)
-        _tails(pose, t, tails, 10.0)
-        stand(pose, legs)
+        _tails(pose, t, tails, 14.0)
+        stand(pose, legs[2:])
+        for k, (upper, lower, hand, _) in enumerate(front):
+            up = max(0.0, wave(t, 3, 0.5 * k)) ** 2
+            pose.reach(upper, lower, hand, pose.bones[hand][1] + Vector((0, -0.08 * up, 0.13 * up)))
+            pose.aim(hand, Euler((radians(-22.0 * up), 0.0, 0.0), "XYZ").to_quaternion())
     return move
 
 
-def _gait(legs, tails, jaws, stride, lift, duty, drop, bob, weave):
+def _gait(legs, tails, jaws, spine, pace):
+    """`pace` = stride, lift, duty, drop, bob, weave (side to side), pitch (nose up and down), flex (the back arching)."""
+    stride, lift, duty, drop, bob, weave, pitch, flex = pace
+
     def move(pose, t):
-        pose.shift("Body", (0.025 * wave(t), 0, -drop + bob * wave(t, 2)))
-        pose.turn("Body", z=weave * wave(t), y=1.5 * wave(t, 1, 0.25))
-        pose.turn("Neck", z=-weave * 1.3 * wave(t), x=2.0 * wave(t, 2, 0.2))
+        pose.shift("Body", (0.035 * wave(t), 0, -drop + bob * wave(t, 2, 0.1)))
+        pose.turn("Body", z=weave * wave(t), y=2.5 * wave(t, 1, 0.25), x=pitch * wave(t, 1, 0.2))
+        for k, name in enumerate(spine):
+            pose.turn(name, z=-weave * 1.6 * wave(t, 1, 0.2 * (k + 1)), x=-pitch * wave(t, 1, 0.2) + flex * wave(t, 1, 0.45 + 0.5 * k))
+        pose.turn("Neck", z=-weave * 1.3 * wave(t), x=-2.0 * pitch * wave(t, 1, 0.2) + 3.0 * wave(t, 2, 0.2) - abs(pitch) * 0.6)
         pose.turn("Head", z=-weave * 0.5 * wave(t, 1, 0.1))
         _head_moves(pose, t, 2, jaws, 12.0)
-        _tails(pose, t, tails, 14.0)
-        plant(pose, legs, t, stride, lift, duty, toe=18.0)
+        _tails(pose, t, tails, 18.0, 0.9 * abs(pitch) + 0.6 * flex)
+        plant(pose, legs, t, stride, lift, duty, toe=5.0)
     return move
 
 
-def _clips(legs, tails, jaws, walk, run, breathe=0.014):
-    return [("Idle", _idle(legs, tails, jaws, breathe), 96), ("Walk", _gait(legs, tails, jaws, *walk), 28), ("Run", _gait(legs, tails, jaws, *run), 14)]
+def _clips(legs, tails, jaws, spine, walk, run, run_order, breathe=0.014):
+    """`run_order`: the phase of each leg when running (walking uses the phases in `legs`)."""
+    fast = [(u, low, hand, o) for (u, low, hand, _), o in zip(legs, run_order)]
+    return [("Idle", _idle(legs, tails, jaws, spine, breathe), 96), ("Walk", _gait(legs, tails, jaws, spine, walk), 36),
+            ("Run", _gait(fast, tails, jaws, spine, run), 20)]
 
 
 def _legs(limbs, offsets):
@@ -141,8 +158,12 @@ def crawler_1():
     """The hunter: four muscled limbs, a wide hammer of a head held just off the floor, a split tail."""
     b = Body("GA_Crawler_01", "Body", (0, 0.2, 0.36))
     hide, joint, ridge, belly = "grey_suit", "rubber", "shadow", "fur_grey"
-    _trunk(b.p, [(-0.55, 0.36, 0.15, 0.12), (-0.3, 0.42, 0.34, 0.22), (0.12, 0.32, 0.19, 0.14), (0.52, 0.37, 0.28, 0.19), (0.85, 0.33, 0.11, 0.1)], hide, ridge, belly)
-    _spines(b.p, [(-0.42, 0.55), (-0.25, 0.61), (-0.05, 0.5), (0.45, 0.53), (0.66, 0.47)], 0.18)
+    _trunk(b.p, [(-0.55, 0.36, 0.15, 0.12), (-0.3, 0.42, 0.34, 0.22), (0.12, 0.32, 0.19, 0.14)], hide, ridge, belly)
+    _spines(b.p, [(-0.42, 0.55), (-0.25, 0.61), (-0.05, 0.5)], 0.18)
+    with b.bone("Haunch", "Body", (0, 0.12, 0.32)) as p:
+        ball(p, hide, (0, 0.12, 0.32), 0.135, n=8, rings=4)
+        _trunk(p, [(0.12, 0.32, 0.19, 0.14), (0.52, 0.37, 0.28, 0.19), (0.85, 0.33, 0.11, 0.1)], hide, ridge, belly)
+        _spines(p, [(0.45, 0.53), (0.66, 0.47)], 0.18)
     with b.bone("Neck", "Body", (0, -0.5, 0.36)) as p:
         flow(p, hide, ((0, -0.48, 0.36), (0, -0.68, 0.28), (0, -0.86, 0.3)), (0.14, 0.11, 0.11), n=10, steps=2)
     with b.bone("Head", "Neck", (0, -0.82, 0.3)) as p:
@@ -154,11 +175,12 @@ def crawler_1():
         flow(p, MOUTH, ((0, -0.86, 0.225), (0, -1.0, 0.17), (0, -1.15, 0.13)), ((0.1, 0.035), (0.38, 0.03), (0.32, 0.012)), n=10, steps=1)
         _fangs(p, -1.145, 0.13, 0.28, 8, 1, 0.085)
     limbs = [_limb(b, f"F_{side}", s, "Body", (0.26, -0.3, 0.44), (0.7, -0.02, 0.8), (0.72, -0.6, 0.13), hide, joint, 1.15) for side, s in SIDES]
-    limbs += [_limb(b, f"H_{side}", s, "Body", (0.2, 0.55, 0.39), (0.58, 0.95, 0.72), (0.62, 0.55, 0.12), hide, joint) for side, s in SIDES]
+    limbs += [_limb(b, f"H_{side}", s, "Haunch", (0.2, 0.55, 0.39), (0.58, 0.95, 0.72), (0.62, 0.55, 0.12), hide, joint) for side, s in SIDES]
     for side, s in SIDES:
-        _tail(b, f"Tail_{side}", "Body", ((s * 0.05, 0.8, 0.33), (s * 0.2, 1.2, 0.31), (s * 0.34, 1.45, 0.26), (s * 0.52, 1.64, 0.2)), 0.09, hide)
+        _tail(b, f"Tail_{side}", "Haunch", ((s * 0.05, 0.8, 0.33), (s * 0.2, 1.2, 0.31), (s * 0.34, 1.45, 0.26), (s * 0.52, 1.64, 0.2)), 0.09, hide)
     legs = _legs(limbs, (0.0, 0.5, 0.5, 0.0))
-    return b, _clips(legs, ("Tail_L", "Tail_R"), [("Jaw", (0.8, 0), 1)], (0.34, 0.14, 0.65, 0.03, 0.012, 3.0), (0.52, 0.22, 0.45, 0.035, 0.022, 6.0))
+    return b, _clips(legs, ("Tail_L", "Tail_R"), [("Jaw", (0.8, 0), 1)], ("Haunch",), (0.72, 0.26, 0.62, 0.04, 0.035, 5.0, 3.0, 6.0),
+                     (0.91, 0.4, 0.36, -0.05, 0.085, 3.0, 7.0, 14.0), (0.0, 0.1, 0.46, 0.56))
 
 
 def _long_neck(b, hide, ridge, belly):
@@ -203,30 +225,44 @@ def crawler_2():
     for k, y in enumerate((-0.35, -0.02, 0.31, 0.64, 0.97, 1.3)):
         w = (0.3, 0.34, 0.33, 0.3, 0.26, 0.2)[k]
         rows += [(y - 0.13, 0.32, w * 0.62, 0.11), (y + 0.05, 0.36, w, 0.17)]
-    _trunk(b.p, rows + [(1.55, 0.3, 0.08, 0.07)], hide, ridge, belly)
-    _spines(b.p, [(-0.3, 0.5), (0.03, 0.51), (0.36, 0.51), (0.69, 0.5), (1.02, 0.49), (1.35, 0.47)], 0.11)
+    rows.append((1.55, 0.3, 0.08, 0.07))
+    spines = [(-0.3, 0.5), (0.03, 0.51), (0.36, 0.51), (0.69, 0.5), (1.02, 0.49), (1.35, 0.47)]
+    _trunk(b.p, rows[:6], hide, ridge, belly)
+    _spines(b.p, spines[:2], 0.11)
+    for name, parent, part, ridges in (("Mid", "Body", rows[5:10], spines[2:4]), ("Rear", "Mid", rows[9:], spines[4:])):
+        y, z, w, _ = part[0]
+        with b.bone(name, parent, (0, y, z)) as p:
+            ball(p, hide, (0, y, z), min(w * 0.75, 0.14), n=7, rings=4)
+            _trunk(p, part, hide, ridge, belly)
+            _spines(p, ridges, 0.11)
     _long_neck(b, hide, ridge, belly)
     jaws = _side_jaws(b, hide)
     limbs = []
     offsets = []
     for k, y in enumerate((-0.28, 0.18, 0.66, 1.16)):
         for side, s in SIDES:
-            limbs.append(_limb(b, f"{k + 1}_{side}", s, "Body", (0.17 if k == 3 else 0.24, y, 0.34), (0.52, y + 0.1, 0.5), (0.58, y - 0.04, 0.09), hide, joint, 0.76, fingers=3))
+            limbs.append(_limb(b, f"{k + 1}_{side}", s, ("Body", "Body", "Mid", "Rear")[k], (0.17 if k == 3 else 0.24, y, 0.34), (0.52, y + 0.1, 0.5), (0.58, y - 0.04, 0.09), hide, joint, 0.76, fingers=3))
             offsets.append((k * 0.27 + (0.0 if s > 0 else 0.5)) % 1.0)
-    _tail(b, "Tail", "Body", ((0, 1.5, 0.3), (0, 1.85, 0.22), (0, 2.05, 0.24), (0, 2.2, 0.36)), 0.1, hide)
+    _tail(b, "Tail", "Rear", ((0, 1.5, 0.3), (0, 1.85, 0.22), (0, 2.05, 0.24), (0, 2.2, 0.36)), 0.1, hide)
     legs = _legs(limbs, offsets)
-    return b, _clips(legs, ("Tail",), jaws, (0.22, 0.09, 0.68, 0.02, 0.008, 3.0), (0.3, 0.13, 0.5, 0.03, 0.015, 6.0), breathe=0.01)
+    run_order = [(k * 0.22 + (0.0 if s > 0 else 0.5)) % 1.0 for k in range(4) for _, s in SIDES]
+    return b, _clips(legs, ("Tail",), jaws, ("Mid", "Rear"), (0.36, 0.24, 0.64, 0.01, 0.028, 6.0, 1.5, 4.0),
+                     (0.52, 0.34, 0.4, -0.02, 0.07, 9.0, 3.0, 13.0), run_order, breathe=0.01)
 
 
 def crawler_3():
     """The dragger: two huge arms haul a heavy front and a tapering body; no hind legs."""
     b = Body("GA_Crawler_03", "Body", (0, 0.2, 0.3))
     hide, joint, ridge, belly = "fur_grey", "grey_suit", "metal_dark", "office_grey"
-    _trunk(b.p, [(-0.5, 0.44, 0.2, 0.16), (-0.2, 0.54, 0.44, 0.28), (0.22, 0.33, 0.28, 0.19), (0.62, 0.2, 0.19, 0.14), (0.95, 0.19, 0.12, 0.1)], hide, ridge, belly)
-    _spines(b.p, [(-0.38, 0.72), (-0.16, 0.79), (0.08, 0.6), (0.34, 0.4), (0.6, 0.3)], 0.2)
-    for side, s in SIDES:
-        for y, out in ((0.45, 0.5), (0.8, 0.4)):
-            flow(b.p, hide, ((s * 0.1, y, 0.15), (s * out * 0.7, y + 0.13, 0.11), (s * out, y + 0.27, 0.05)), (0.07, 0.045, 0.006), n=6, steps=1)
+    _trunk(b.p, [(-0.5, 0.44, 0.2, 0.16), (-0.2, 0.54, 0.44, 0.28), (0.22, 0.33, 0.28, 0.19)], hide, ridge, belly)
+    _spines(b.p, [(-0.38, 0.72), (-0.16, 0.79), (0.08, 0.6)], 0.2)
+    with b.bone("Haunch", "Body", (0, 0.22, 0.33)) as p:
+        ball(p, hide, (0, 0.22, 0.33), 0.18, n=8, rings=4)
+        _trunk(p, [(0.22, 0.33, 0.28, 0.19), (0.62, 0.2, 0.19, 0.14), (0.95, 0.19, 0.12, 0.1)], hide, ridge, belly)
+        _spines(p, [(0.34, 0.4), (0.6, 0.3)], 0.2)
+        for side, s in SIDES:
+            for y, out in ((0.45, 0.5), (0.8, 0.4)):
+                flow(p, hide, ((s * 0.1, y, 0.15), (s * out * 0.7, y + 0.13, 0.11), (s * out, y + 0.27, 0.05)), (0.07, 0.045, 0.006), n=6, steps=1)
     with b.bone("Neck", "Body", (0, -0.44, 0.44)) as p:
         flow(p, hide, ((0, -0.42, 0.45), (0, -0.58, 0.42), (0, -0.68, 0.42)), (0.19, 0.17, 0.18), n=10, steps=1)
     with b.bone("Head", "Neck", (0, -0.62, 0.42)) as p:
@@ -239,9 +275,10 @@ def crawler_3():
         flow(p, hide, ((0, -0.8, 0.27), (0, -0.93, 0.22), (0, -1.02, 0.22)), ((0.14, 0.05), (0.16, 0.045), (0.09, 0.02)), n=10, steps=1)
         _fangs(p, -1.0, 0.24, 0.11, 5, 1, 0.085)
     limbs = [_limb(b, f"F_{side}", s, "Body", (0.34, -0.22, 0.58), (0.94, 0.14, 0.98), (0.92, -0.7, 0.19), hide, joint, 1.6) for side, s in SIDES]
-    _tail(b, "Tail", "Body", ((0, 0.92, 0.19), (0, 1.25, 0.15), (0, 1.45, 0.14), (0, 1.72, 0.14)), 0.11, hide)
+    _tail(b, "Tail", "Haunch", ((0, 0.92, 0.19), (0, 1.25, 0.15), (0, 1.45, 0.14), (0, 1.72, 0.14)), 0.11, hide)
     legs = _legs(limbs, (0.0, 0.5))
-    return b, _clips(legs, ("Tail",), [("Jaw", (0.8, 0), 1)], (0.36, 0.2, 0.68, 0.01, 0.008, 3.0), (0.54, 0.3, 0.56, 0.012, 0.012, 6.0))
+    return b, _clips(legs, ("Tail",), [("Jaw", (0.8, 0), 1)], ("Haunch",), (0.7, 0.3, 0.6, -0.03, 0.035, 4.0, -3.0, 1.0),
+                     (1.0, 0.48, 0.42, -0.115, 0.12, 2.0, -12.0, 3.0), (0.0, 0.1))
 
 
 MODELS = {"crawler_1": crawler_1, "crawler_2": crawler_2, "crawler_3": crawler_3}

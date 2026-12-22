@@ -26,7 +26,8 @@ def _muscle(p, a, b, fat, spread=1.0, n=5):
         out2 = side * sin(ang + 1.0) + other * sin(ang + 1.0 + pi / 2)
         flow(p, MUSCLE, (a + out * fat * 0.28, mid + out2 * fat * 0.62 * spread, b + out2 * fat * 0.18), (fat * 0.22, fat * 0.48, fat * 0.12), n=4, steps=1)
     for end, toward in ((a, mid), (b, mid)):
-        path(p, BONE, (end, end.lerp(toward, 0.22)), (fat * 0.55, fat * 0.3), n=n)
+        cap = end - (toward - end).normalized() * 0.008          # proud of the flesh, so the two ends are not one face
+        path(p, BONE, (cap, end.lerp(toward, 0.22)), (fat * 0.55, fat * 0.3), n=n)
 
 
 def _knob(p, at, r, colour=BONE):
@@ -164,7 +165,7 @@ def _idle(weights):
     return move
 
 
-def _gait(weights, stride, lift, duty, lean, drop, bob, swing, raised):
+def _gait(weights, stride, lift, duty, lean, drop, bob, swing, raised, out):
     def move(pose, t):
         pose.shift("Hips", (0.03 * wave(t), 0, -drop + bob * wave(t, 2, 0.25)))
         pose.turn("Hips", z=-5.0 * wave(t))
@@ -172,12 +173,13 @@ def _gait(weights, stride, lift, duty, lean, drop, bob, swing, raised):
         pose.turn("Head", x=-lean * 0.8, z=-4.0 * wave(t))
         pose.turn("Jaw", x=12.0 * (0.5 - 0.5 * sin(2 * pi * 2 * t + 1.3)))
         _arms(pose, t, 1, swing, raised, weights)
+        pose.turn("UpperArm_R", y=out)          # a wide load is carried clear of the knees
         plant(pose, LEGS, t, stride, lift, duty)
     return move
 
 
-def _clips(weights, walk, run):
-    return [("Idle", _idle(weights), 96), ("Walk", _gait(weights, *walk), 36), ("Run", _gait(weights, *run), 20)]
+def _clips(weights, walk, run, out=0.0):
+    return [("Idle", _idle(weights), 96), ("Walk", _gait(weights, *walk, out), 36), ("Run", _gait(weights, *run, out), 20)]
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -251,7 +253,7 @@ def synth_2():
         _muscle(p, (-0.68, -0.02, 1.32), (-0.54, -0.28, 1.18), 0.09)
         _knob(p, (-0.53, -0.3, 1.17), 0.07, SKIN)
         _claws(p, (-0.53, -0.32, 1.17), 0.85)
-    return b, _clips({"L": (0.25, 0.2), "R": (1.0, 1.0)}, WALK, RUN)
+    return b, _clips({"L": (0.25, 0.2), "R": (1.0, 1.0)}, WALK, RUN, out=3.0)
 
 
 def synth_3():
@@ -285,7 +287,7 @@ def synth_3():
         _muscle(p, (0.7, 0.0, 1.24), (0.66, -0.24, 0.88), 0.14)
         _knob(p, (0.66, -0.26, 0.84), 0.11, SKIN)
         _claws(p, (0.66, -0.3, 0.83), 1.0)
-    return b, _clips({"L": (1.0, 1.0), "R": (0.3, 0.2)}, WALK, (0.7, 0.2, 0.46, 9.0, 0.11, 0.035, 18.0, -5.0))
+    return b, _clips({"L": (1.0, 1.0), "R": (0.3, 0.2)}, WALK, (0.7, 0.2, 0.46, 9.0, 0.11, 0.035, 18.0, -5.0), out=11.0)
 
 
 MODELS = {"synth_1": synth_1, "synth_2": synth_2, "synth_3": synth_3}

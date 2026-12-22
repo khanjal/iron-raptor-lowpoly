@@ -4,7 +4,7 @@ from math import cos, pi, radians, sin
 
 from mathutils import Vector
 
-from alien_rig import Body, wave
+from alien_rig import Body, smooth, wave
 from alien_shapes import ball, eye, path, ring, skin, spike
 
 SOLID, MID, VEIL, LIGHT, PUPIL = "alien_violet", "clear_violet", "clear_white", "glow_white", "black"
@@ -58,25 +58,27 @@ def _plate(p, y, at, size, colours):
         _chip(p, [(cx + u * w, cz + v * h + lift * abs(u) ** 2) for u, v in points], y, 0.045, colour, edge)
 
 
-def _jitter(t, k):
-    """A restless offset for slice k that still closes over the clip."""
-    return 0.6 * wave(t, 1, 0.31 * k) + 0.4 * wave(t, 3, 0.57 * k)
+def _drift(u):
+    """0 to 1 and back: the slice eases away for most of a cycle, then snaps home."""
+    u %= 1.0
+    return smooth(u / 0.82) if u < 0.82 else 1.0 - smooth((u - 0.82) / 0.18)
 
 
-def _mover(slices, lean, bob, stray, lag, times):
-    """`slices` is [(bone, direction it strays along)]; `lag` pushes each one back a little further while it dashes."""
+def _mover(slices, lean, bob, stray, spread, times):
+    """`slices` is [(bone, the way it slides aside, the way it pulls apart)]: each slides to one side or the other and pulls away from
+    its neighbours, a little after the one before, then snaps back."""
     def move(pose, t):
         pose.shift("Core", (0.02 * wave(t, 2, 0.2), 0, bob * wave(t, times)))
         pose.turn("Core", x=lean + 2.0 * wave(t, 1, 0.3), z=5.0 * wave(t, 1))
-        for k, (name, way) in enumerate(slices):
-            off = Vector(way) * (stray * _jitter(t, k))
-            pose.shift(name, (off.x, off.y + lag * k * (1.0 + 0.3 * wave(t, 2, 0.17 * k)), off.z))
+        for k, (name, aside, apart) in enumerate(slices):
+            far = _drift(times * t - 0.05 * k)
+            pose.shift(name, Vector(aside) * (stray * far * (1 if k % 2 else -1) * (0.7 + 0.1 * (k % 4))) + Vector(apart) * (spread * far))
     return move
 
 
-def _clips(slices, lean=14.0, lag=0.012):
-    return [("Idle", _mover(slices, 0.0, 0.03, 0.035, 0.0, 1), 72), ("Hover", _mover(slices, lean * 0.4, 0.05, 0.05, lag * 0.4, 2), 48),
-            ("Dash", _mover(slices, lean, 0.02, 0.07, lag, 3), 24)]
+def _clips(slices, lean=14.0, spread=1.0):
+    return [("Idle", _mover(slices, 0.0, 0.03, 0.09, 0.45 * spread, 1), 72), ("Hover", _mover(slices, lean * 0.4, 0.05, 0.17, spread, 1), 48),
+            ("Dash", _mover(slices, lean, 0.02, 0.24, 1.7 * spread, 1), 24)]
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -95,7 +97,7 @@ def phase_1():
         with b.bone(name, "Core", (0, 0, row[0])) as p:
             _level(p, row, off, (SOLID, MID, VEIL))
         if i != 4:
-            slices.append((name, (1.0, 0.0, 0.0)))
+            slices.append((name, (1.0, 0.0, 0.0), (0.0, 0.0, (i - 4) * 0.035)))
     with b.bone("Slice7", "", (0, 0, 0)) as p:
         for side in (-1, 1):
             x = 0.03 + side * 0.075
@@ -122,14 +124,14 @@ def phase_2():
             _plate(p, y, at, size, colours)
             path(p, LIGHT, ((at[0] - 0.05, y + 0.02, at[1]), (at[0] + 0.05, y + 0.02, at[1])), (0.02, 0.02), n=5)
         if i:
-            slices.append((name, (1.0, 0.0, 0.4)))
+            slices.append((name, (1.7, 0.0, 0.7), (0.0, i * 0.07, 0.0)))
     with b.bone("Iris", "Core", (0, -0.66, 1.37)) as p:
         eye(p, (0, -0.65, 1.37), 0.17, ball_colour=LIGHT, patch=PUPIL, size=0.87, n=14, rings=10, deep=0.55)
     with b.bone("Slice6", "", (0, 0, 0)) as p:
         for k in range(3):
             y = 0.73 + 0.17 * k
             ball(p, MID if k == 0 else VEIL, ((-0.04, 0.09, -0.02)[k], y, 1.36 - 0.05 * k), 0.06 - 0.013 * k, n=6, rings=2, squash=0.8)
-    return b, _clips(slices, 8.0, 0.02)
+    return b, _clips(slices, 8.0)
 
 
 def phase_3():
@@ -147,7 +149,7 @@ def phase_3():
         with b.bone(name, "Core", c) as p:
             _chip(p, [(q.x, q.z) for q in pts], c.y, 0.14 - i * 0.01, shade, EDGE if shade == SOLID else shade, cuts=(0.07, 0.28, 0.5, 0.72, 0.93))
         if i:
-            slices.append((name, out))
+            slices.append((name, (0.0, 1.0, 0.0), out * 0.26))
     hx, hz = cos(radians(58)) * 0.55, 1.3 + sin(radians(58)) * 0.55
     with b.bone("Head", "Core", (hx, 0.06, hz)) as p:
         spike(p, SOLID, (hx - 0.02, 0.06, hz), (hx + 0.42, -0.12, hz - 0.24), 0.17, n=6)
@@ -156,7 +158,7 @@ def phase_3():
         for k in (-1, 0, 1):
             ball(p, SOLID, (0.58, 0.05, 1.06 + k * 0.12), 0.042, n=6, rings=2)
             spike(p, SOLID, (0.58, 0.05, 1.06 + k * 0.12), (0.9, -0.05, 0.93 + k * 0.25), 0.04)
-    return b, _clips(slices, 10.0, 0.004)
+    return b, _clips(slices, 10.0)
 
 
 MODELS = {"phase_1": phase_1, "phase_2": phase_2, "phase_3": phase_3}

@@ -12,12 +12,12 @@ SIDES = (("L", 1), ("R", -1))
 FOLDS = 16
 
 
-def _sheet(p, colour, rows, folds=FOLDS, thick=0.022):
+def _sheet(p, colour, rows, folds=FOLDS, thick=0.022, cols=None):
     """A length of robe: rows of (z, cy, rx, ry, half-width of the front opening in radians, depth of the folds)."""
     grid = []
     for z, cy, rx, ry, gap, deep in rows:
         line = []
-        for i in range(folds + 1):
+        for i in cols or range(folds + 1):
             a = -pi / 2 + gap + (2 * pi - 2 * gap) * i / folds
             k = 1.0 + (deep if i % 2 else -deep)
             line.append((rx * k * cos(a), cy + ry * k * sin(a), z))
@@ -26,10 +26,21 @@ def _sheet(p, colour, rows, folds=FOLDS, thick=0.022):
 
 
 def _robe(body, colour, trim, under, rows, hem=0.09):
-    """The skirt (main bone): hem band, folded cloth open down the front, a darker under-robe inside."""
-    low = rows[0]
-    _sheet(body.p, trim, [low, (low[0] + hem, low[1], low[2] * 0.93, low[3] * 0.93, low[4] * 0.97, low[5])])
-    _sheet(body.p, colour, [(low[0] + hem, low[1], low[2] * 0.93, low[3] * 0.93, low[4] * 0.97, low[5])] + rows[1:])
+    """The skirt: hem band and folded cloth open down the front, a darker under-robe inside. Its back hangs on its own bone (Train), so it can
+    sway and stream; the front and sides stay on the main bone."""
+    low, waist = rows[0], rows[-2]
+    edge = (low[0] + hem, low[1], low[2] * 0.93, low[3] * 0.93, low[4] * 0.97, low[5])
+    hang = [edge] + rows[1:-1]
+
+    def panel(p, cols):
+        _sheet(p, trim, [low, edge], cols=cols)
+        _sheet(p, colour, hang, cols=cols)
+
+    for cols in (range(0, 5), range(12, FOLDS + 1)):
+        panel(body.p, cols)
+    _sheet(body.p, colour, rows[-2:])
+    with body.bone("Train", body.main, (0, waist[1], waist[0])) as p:
+        panel(p, range(4, 13))
     top = rows[-1]
     skin(body.p, [((0, rows[1][1] + 0.02, 0.46), (0, 0, 1), rows[1][2] * 0.5, rows[1][3] * 0.5), ((0, top[1], top[0] + 0.03), (0, 0, 1), top[2] * 0.88, top[3] * 0.88)],
          lambda i, j, d: under, n=10)
@@ -89,6 +100,7 @@ def _idle(eyes, hang):
     def move(pose, t):
         pose.turn("Torso", x=1.2 * wave(t))
         pose.turn("Head", z=16.0 * wave(t, 1, 0.1), x=1.5 * wave(t, 2))
+        pose.turn("Train", x=1.5 * (1.0 + wave(t, 1, 0.2)))
         _look(pose, t, eyes)
         for side, s in SIDES:
             pose.turn(f"Arm_{side}", x=1.0 * wave(t, 1, 0.1 * s), y=-s * hang)
@@ -97,22 +109,48 @@ def _idle(eyes, hang):
     return move
 
 
-def _gait(eyes, stride, lift, duty, lean, sway, arm, hang):
+def _crouch(pose, by):
+    """Drop the hips inside the robe, which stays where it is: the legs need the slack to stride."""
+    for name in ("Thigh_L", "Thigh_R"):
+        pose.shift(name, (0, 0, -by))
+
+
+def _walk(eyes, hang):
+    """A slow glide: the robe sways, the arms hang still."""
     def move(pose, t):
-        pose.shift("Body", (sway * wave(t), 0, -0.035 + 0.012 * wave(t, 2, 0.25)))
-        pose.turn("Torso", x=lean + 1.0 * wave(t, 2), z=3.0 * wave(t))
-        pose.turn("Head", x=-lean, z=-3.0 * wave(t))
+        pose.shift("Body", (0.05 * wave(t), 0, 0.008 * (1.0 + wave(t, 2, 0.25))))
+        _crouch(pose, 0.03)
+        pose.turn("Body", y=2.0 * wave(t, 1, 0.05), z=3.5 * wave(t, 1, 0.3))
+        pose.turn("Torso", x=2.0, y=-1.5 * wave(t, 1, 0.05), z=-3.0 * wave(t, 1, 0.3))
+        pose.turn("Train", x=7.0 + 3.0 * wave(t, 2, 0.1), z=7.0 * wave(t, 1, 0.55))
+        pose.turn("Head", x=-2.0, z=-2.0 * wave(t))
         _look(pose, t, eyes)
         for side, s in SIDES:
-            pose.turn(f"Arm_{side}", x=-lean * 0.5 + arm * s * wave(t), y=-s * hang)
-            pose.turn(f"Fore_{side}", x=arm * 0.6 * s * wave(t, 1, 0.15))
-        plant(pose, LEGS, t, stride, lift, duty, toe=16.0)
+            pose.turn(f"Arm_{side}", y=-s * hang)
+        plant(pose, LEGS, t, 0.36, 0.06, 0.68, toe=14.0)
+    return move
+
+
+def _run(eyes, hang):
+    """Leaning into it, the robe streaming out behind and the long hands reaching ahead."""
+    def move(pose, t):
+        pose.shift("Body", (0.02 * wave(t), 0, 0.022 * (1.0 + wave(t, 2, 0.25))))
+        _crouch(pose, 0.1)
+        pose.turn("Torso", x=22.0 + 3.0 * wave(t, 2), z=4.0 * wave(t))
+        pose.turn("Neck", x=-8.0)
+        pose.turn("Head", x=-12.0, z=-3.0 * wave(t))
+        pose.turn("Train", x=24.0 + 6.0 * wave(t, 2, 0.15), z=5.0 * wave(t, 1, 0.4))
+        _look(pose, t, eyes)
+        for side, s in SIDES:
+            pose.turn(f"Arm_{side}", x=-62.0 + 9.0 * s * wave(t), y=-s * hang)
+            pose.turn(f"Fore_{side}", x=-24.0 + 7.0 * wave(t, 2, 0.2 * s))
+            pose.turn(f"Hand_{side}", x=-10.0 + 14.0 * wave(t, 2, 0.35 + 0.1 * s))
+        plant(pose, LEGS, t, 0.66, 0.16, 0.45, toe=16.0)
     return move
 
 
 def _clips(eyes, hang=0.0):
-    return [("Idle", _idle(eyes, hang), 120), ("Walk", _gait(eyes, 0.3, 0.07, 0.68, 2.0, 0.018, 3.0, hang), 64),
-            ("Run", _gait(eyes, 0.5, 0.13, 0.52, 9.0, 0.025, 8.0, hang), 32)]
+    return [("Idle", _idle(eyes, hang), 120), ("Walk", _walk(eyes, hang), 80), ("Run", _run(eyes, hang), 26)]
 
 
 # ----------------------------------------------------------------------------------------------------------------------

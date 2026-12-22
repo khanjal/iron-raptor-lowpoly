@@ -20,6 +20,8 @@ import props_lib
 ROOT = "Root"
 FPS = 24
 
+HINGE = 0.8                 # a limb whose bending axis is this close to side-to-side swings as a hinge
+
 
 class Body:
     def __init__(self, name, main, head):
@@ -80,6 +82,17 @@ class Pose:
         """Where a point that rides on bone `name` is in this pose."""
         return self.head(name) + self.rot(name) @ (Vector(rest_point) - self.bones[name][1])
 
+    @staticmethod
+    def _bend(base, way, rest_way, rest_side):
+        """Which way the joint sticks out. A limb that bends fore and aft swings like a hinge, so it never flings out sideways when the
+        foot passes far in front or behind; a splayed limb keeps pointing its joint the way it did at rest."""
+        axis = rest_way.cross(rest_side)
+        if abs(axis.x) > HINGE:
+            axis = base @ axis
+            return (axis - way * axis.dot(way)).normalized().cross(way)
+        side = base @ rest_side
+        return (side - way * side.dot(way)).normalized()
+
     def reach(self, upper, lower, end, target):
         """Turn `upper` and `lower` so that the head of `end` lands on `target`; the joint keeps bending the way it does at rest."""
         a, b, c = (self.bones[n][1] for n in (upper, lower, end))
@@ -93,8 +106,7 @@ class Pose:
         rest_way = (c - a).normalized()
         rest_side = ((b - a) - rest_way * (b - a).dot(rest_way)).normalized()
         base = self.rot(self.bones[upper][0])
-        side = base @ rest_side
-        side = (side - way * side.dot(way)).normalized()
+        side = self._bend(base, way, rest_way, rest_side)
         x = (l1 * l1 - l2 * l2 + far * far) / (2.0 * far)
         knee = hip + way * x + side * sqrt(max(l1 * l1 - x * x, 0.0))
         normal, rest_normal = way.cross(side), rest_way.cross(rest_side)

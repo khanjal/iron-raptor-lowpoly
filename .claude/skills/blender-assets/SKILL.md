@@ -106,6 +106,8 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 7. **Several of them side by side do not look the same**: simple things get colour templates, others different shapes; damaged or rotten is a shape of its own, never only a colour.
 8. **Themed variants are models too.** Render them and run `audit.gaps` on the Damaged ones: a dropped part must not leave what hung from it (a broom's knob, an aerial's tip) or what is painted on it floating. `prop.supports_stay` keeps supports; `decor_shapes.paint` holds on to what it colours.
 
+9. **A clip that barely moves is a fault.** Look at eight frames of each clip from the side and the front: a walk strides, a run is faster, strides further and carries the body differently, a hover's parts stir against each other. `tests/test_aliens.py` holds the alien ones to a share of the body's size. A limb that bends fore and aft swings like a hinge (`Pose.reach`), or a long stride flings the knee out sideways.
+
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
 ## Markers and `interactions.json`
