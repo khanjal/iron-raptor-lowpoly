@@ -103,13 +103,16 @@ def skinned(pose, shares, p):
 
 
 class Part:
-    def __init__(self, shares, points, faces):
-        self.shares = shares                                    # per point, ((bone, weight), ...)
-        totals = {}
-        for bone, w in (s for point in shares for s in point):
-            totals[bone] = totals.get(bone, 0.0) + w
-        self.bone = max(totals, key=totals.get)                  # the bone it mostly follows
-        self.soft = any(len(s) > 1 or s[0][0] != self.bone for s in shares)
+    def __init__(self, bone, points, faces, shares=None):
+        """`shares`, per point ((bone, weight), ...), is for a part whose points bend between bones; then `bone` is not used."""
+        self.shares = shares or [((bone, 1.0),)] * len(points)
+        if shares:
+            totals = {}
+            for name, w in (s for point in shares for s in point):
+                totals[name] = totals.get(name, 0.0) + w
+            bone = max(totals, key=totals.get)                  # the bone it mostly follows
+        self.bone = bone
+        self.soft = bool(shares) and any(len(s) > 1 or s[0][0] != bone for s in shares)
         self.points = points
         self.faces = faces
         edges = {}
@@ -157,7 +160,7 @@ class Model:
         for shell in shells.values():
             used = sorted({i for f in shell for i in f})
             local = {v: i for i, v in enumerate(used)}
-            out.append(Part([bones[v] for v in used], [points[v] for v in used], [tuple(local[i] for i in f) for f in shell]))
+            out.append(Part(None, [points[v] for v in used], [tuple(local[i] for i in f) for f in shell], [bones[v] for v in used]))
         return out
 
     def _faces(self, prim, welded, points, bones):
