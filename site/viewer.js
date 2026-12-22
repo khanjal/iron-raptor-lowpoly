@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { fitDistance } from './framing.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
+const LEAF = 'GlobalPaletteLeaf'; // the double-sided one: single-face leaves
 const GLASS_ROUGHNESS = 0.08; // as the exporter writes it (common.py GLASS_ROUGHNESS)
 const GLASS_SHINE = 0.6; // how far the brightest reflection takes a pane towards white, seen square on (more at a slant, never all the way)
 const GRID = 16; // the palette is a 16 x 16 grid of flat swatches (art/scripts/common.py)
@@ -283,7 +284,7 @@ export class Viewer {
       m.flatShading = true;
       m.roughness = 1;
       m.metalness = 0;
-      m.side = THREE.FrontSide;
+      m.side = m.name === LEAF ? THREE.DoubleSide : THREE.FrontSide;
       if (m.name === GLASS) {
         glaze(o, this.renderer, asset);
         o.userData.glass = true;
