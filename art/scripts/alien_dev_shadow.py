@@ -309,6 +309,11 @@ SPURS = (
 )
 
 
+# the gateway's sheet as (x, z); it drops by its own height, to lie wholly under the sill
+SHEET = [(-0.55, 0.0), (0.55, 0.0), (0.55, 2.24), (0.16, 2.4), (0.0, 2.56), (-0.2, 2.38), (-0.55, 2.24)]
+SHEET_DROP = max(z for _, z in SHEET)
+
+
 def _gate_side(p, side):
     """One side of the gate: its bundle of thorns, the spurs and a broken plate with a slit on each face of the foot."""
     lift = 0.0 if side < 0 else -0.045
@@ -340,9 +345,8 @@ def gate():
         for x0, x1, lean in ((-0.78, -0.04, 0.06), (0.04, 0.74, 0.04)):       # parted where the thicker slit drops through
             outline = [(x0, low), (x1, low), (x1 + (lean if x1 > 0 else 0.0), high), (x0 + (lean if x0 < 0 else 0.0), high)]
             kit.prism(p, EDGE, outline, 0.001, 0.045, bevel=0.012)
-    with p.part("Field", pivot=(0.0, 0.0, 1.2), kind="slide", axis="z", limit=-2.4):
-        outline = [(-0.55, 0.0), (0.55, 0.0), (0.55, 2.24), (0.16, 2.4), (0.0, 2.56), (-0.2, 2.38), (-0.55, 2.24)]
-        kit.light_sheet(p, outline, 0.0, colour="clear_white")
+    with p.part("Field", pivot=(0.0, 0.0, 1.2), kind="slide", axis="z", limit=-SHEET_DROP):
+        kit.light_sheet(p, SHEET, 0.0, colour="clear_white")
         _slit(p, (0.0, 0.0, 1.27), 2.0, 0.055, 0.012)
     kit.lamp(p, "Field", (0.0, -0.035, 1.3))
     p.emit("sound", "Hum", pos=(0.0, 0.0, 1.2), event="gate_hum", loop=True, loudness=0.3, when="on")

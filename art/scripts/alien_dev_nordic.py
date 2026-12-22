@@ -14,7 +14,7 @@ from mathutils import Vector
 
 WHITE, GOLD, BLUE, LIGHT, CYAN = "enamel_white", "alien_gold", "siding_blue", "glow_white", "glow_cyan"
 
-WARM, COOL = "warm", "cool"
+COOL = "cool"            # the lamps beside white and cyan light
 
 PIECES, piece = kit.lib.registry()
 
@@ -129,7 +129,7 @@ def _harp(p):
     kit.sweep(p, GOLD, yoke, 0.022, n=5)
     for i in range(9):
         x = -0.36 + 0.09 * i
-        top = min(yoke, key=lambda q: abs(q.x - x))
+        top = min(yoke, key=lambda q, at=x: abs(q.x - at))
         kit.lib.rod(p, LIGHT, (x, 0.1, DESK_Z), (x, 0.1, top.z), 0.0048, n=4)
     kit.disc(p, GOLD, (0.0, 0.1, DESK_Z + 0.025), 0.022, 0.03, n=8)
     drop(p, (0.0, 0.1, 1.405), 0.055)
@@ -240,7 +240,7 @@ def lamp():
     kit.torus(p, GOLD, (0, 0, 0.45), 0.033, 0.016, n=12, m=6)
     drop(p, (0.0, 0.0, 1.31), 0.09, n=12, cap=False)
     stone(p, (0.0, -0.125, 0.026), 0.02)
-    kit.lamp(p, "Drop", (0.061, 0.057, 1.36), WARM)
+    kit.lamp(p, "Drop", (0.061, 0.057, 1.36), COOL)
     return p
 
 

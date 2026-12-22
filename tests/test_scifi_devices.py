@@ -5,15 +5,21 @@ each one should have, and every light by something that glows; for the alien dev
 A further family adds its id prefix to PREFIXES and its rows to SIZES, FITTINGS and, where it has them, GRIPS and SHUT; a new kind of
 type adds its ceiling to CEILINGS. The models are checked in a few worker processes, as the moving parts alone take half a minute.
 """
+import sys
 import unittest
 from concurrent.futures import ProcessPoolExecutor
 from math import cos, radians, sin
+from pathlib import Path
 
 from tests import glbflicker, inworkers, peoplerig, shut_lids
 from tests import test_camping as camp
 from tests import test_nature as nature
 from tests.test_attached import distance
-from tests.test_outdoor_doors import load
+from tests.test_outdoor_doors import load, posed
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import catalog  # noqa: E402
+import paints  # noqa: E402
 
 PREFIXES = ("SG_", "AD_")
 # width, depth, height in metres, as the briefs' tables have them (moving parts as built)
@@ -62,6 +68,9 @@ TECH_HAND, TECH_PIECE, TECH_GATEWAY = 1200, 2500, 3000
 # the opening a gateway leaves clear, and how high its sill may be
 OPENING = (1.0, 2.0)
 SILL = 0.3
+STOWED = 0.01          # m: how high a slid-away sheet of light may still reach, under every sill
+# swatches of the base look that no section paints, by family: screens and soot, a sleeper, eggs and flame
+LEFT = {"Grey": ("black", "shadow"), "Reptilian": ("black", "cream", "egg_brown", "food_orange")}
 # the grips: (a point inside, Blender axes, metres; the axis the grip runs along)
 THICK = (0.028, 0.042)
 LENGTH = 0.095
@@ -282,8 +291,51 @@ def overlaps(tri, low, high):
     return True
 
 
-def opening_faults(tris):
-    """Nothing when some OPENING above a low sill is empty from front to back; tris in Blender axes, the light sheet left out."""
+def section_swatches(spec):
+    """{swatch: section} of one model's paints."""
+    return {s: part for part, value in spec["parts"].items() for s in ((value,) if isinstance(value, str) else value)}
+
+
+def left_behind(shares, spec, kept):
+    """The body colors of the base look that no section paints; `shares` is {swatch: share of the surface}."""
+    painted = {*section_swatches(spec), *kept}
+    return [f"{name} covers {share:.0%} and no section paints it" for name, share in shares.items()
+            if share >= paints.MIN_SHARE and not name.startswith(LIT) and name not in painted]
+
+
+def lights_left_on(shares, spec):
+    """The glowing swatches with no section, and those the Unlit preset does not put out."""
+    sections = section_swatches(spec)
+    unlit = spec["presets"].get("Unlit")
+    out = []
+    for name in sorted(n for n in shares if n.startswith("glow_")):
+        if name not in sections:
+            out.append(f"{name} has no section")
+        elif not unlit:
+            out.append(f"no Unlit preset for {name}")
+        elif unlit.get("also", {}).get(name, unlit["set"].get(sections[name], name)).startswith("glow_"):
+            out.append(f"Unlit leaves {name} lit")
+    return out
+
+
+def paint_faults(asset):
+    """What an alien device's color sections and presets leave as built and should not."""
+    model = asset["id"]
+    if model not in catalog.PAINTS:
+        return ["has no paints"]
+    area = paints.surface_by_swatch(nature.ROOT / "site" / asset["glb"])
+    total = sum(area.values())
+    shares = {peoplerig.PALETTE[swatch]: size / total for swatch, size in area.items()}
+    family = next((name for name in LEFT if model.startswith(f"AD_{name}")), None)
+    return left_behind(shares, catalog.PAINTS[model], LEFT.get(family, ())) + lights_left_on(shares, catalog.PAINTS[model])
+
+
+def opening_faults(tris, opened=()):
+    """Nothing when the sheet, slid open (`opened`), is down under the sill and some OPENING above a low sill is empty from front to
+    back; `tris` are what stays put. Both in Blender axes."""
+    top = max((p[2] for t in opened for p in t), default=0.0)
+    if top > STOWED:
+        return [f"the open sheet still stands {top:.3f} m above the floor"]
     half, high = OPENING[0] / 2, OPENING[1]
     flat = [[(x, z) for x, _, z in t] for t in tris]
     for step in range(int(SILL / 0.005) + 1):
@@ -311,7 +363,8 @@ def check(asset):
         "sound": sound,
         "size": camp.size_and_count_faults(tris, SIZES.get(model, (None, None, None)), ceiling(kind)),
         "parts": part_faults(parts, MOVES.get(model, "")) if model.startswith("AD_") else [],
-        "opening": opening_faults(body) if gate else [],
+        "opening": opening_faults(body, [t for role in parts for t in posed(parts[role], spec[role], 1.0)]) if gate else [],
+        "paint": paint_faults(asset) if model.startswith("AD_") else [],
         "moving": camp.hinge_faults(parts, body, spec, lap=LAP.get(model, 0.0), ridden=RIDDEN.get(model, ())) if asset["parts"] else [],
         "lids": shut_lids.shut_faults(*load(model), SHUT[model]) if model in SHUT else [],
         "lights": light_faults(tris, colours, found),
@@ -351,6 +404,9 @@ class DeviceModels(unittest.TestCase):
 
     def test_a_way_through_each_gateway(self):
         self.rule("opening")
+
+    def test_no_preset_leaves_a_body_color_or_a_light(self):
+        self.rule("paint")
 
     def test_shut_lids_sit_on_their_rims(self):
         self.rule("lids")
@@ -428,6 +484,23 @@ class TheDeviceChecksFail(unittest.TestCase):
         self.assertEqual(opening_faults(post + nature.box((-0.8, -0.1, 0.0), (0.8, 0.1, 0.1))), [])
         self.assertTrue(opening_faults(post + nature.box((-0.8, -0.1, 1.0), (0.8, 0.1, 1.2))))
         self.assertTrue(opening_faults(nature.box((-0.2, -0.1, 0.0), (0.2, 0.1, 2.5))))
+
+    def test_a_sheet_that_stays_in_the_way(self):
+        def sheet(top):
+            return nature.box((-0.5, -0.01, top - 2.5), (0.5, 0.01, top))
+        self.assertEqual(opening_faults([], sheet(0.0)), [])
+        self.assertTrue(opening_faults([], sheet(0.16)))
+
+    def test_a_body_color_and_a_light_left_as_built(self):
+        shares = {"pine": 0.1, "black": 0.2, "glow_red": 0.3, "rust_dark": 0.01}
+        spec = {"parts": {"Hide": "leaf_dark"}, "presets": {}}
+        self.assertEqual(len(left_behind(shares, spec, ("black",))), 1)
+        self.assertEqual(left_behind(shares, {"parts": {"Hide": ("leaf_dark", "pine")}}, ("black",)), [])
+        self.assertEqual(len(lights_left_on(shares, spec)), 1)
+        lit = {"parts": {"Lights": "glow_red"}, "presets": {"Unlit": {"set": {"Lights": "glow_red"}}}}
+        self.assertEqual(len(lights_left_on(shares, lit)), 1)
+        lit["presets"]["Unlit"]["set"]["Lights"] = "screen"
+        self.assertEqual(lights_left_on(shares, lit), [])
 
     def test_a_kind_without_a_ceiling_takes_no_triangles(self):
         self.assertTrue(camp.size_and_count_faults(nature.box((0, 0, 0), (1, 1, 1)), (1, 1, 1), ceiling("gadget/new")))

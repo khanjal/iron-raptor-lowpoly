@@ -335,7 +335,7 @@ def _claw_guard(p):
 @piece("Blaster01")
 def blaster():
     """Claw-guard blaster, 0.14 x 0.52 x 0.26. Stand 0.14 x 0.39 with two gold fang cradles; wedge body y -0.19..0.17 at z 0.145-0.236 with
-    three scales, side power cells, fanged muzzle jaws; grip down to z 0.03 with a trigger that slides; guard of three claws."""
+    four scales, side power cells, fanged muzzle jaws; grip down to z 0.03 with a trigger that slides; guard of three claws."""
     p = kit.Prop("AD_ReptilianBlaster_01")
     _blaster_stand(p)
     _blaster_body(p)
@@ -408,7 +408,7 @@ def gate():
         half, top = 0.5645, 2.38 + kit.SEAT
         outline = [(-half, 0.004), (half, 0.004), (half, top), (-half, top)]
         kit.light_sheet(p, outline, 0.0, colour="clear_green")
-    kit.lamp(p, "Field", (0.0, -0.025, 1.3), "warm")
+    kit.lamp(p, "Field", (0.0, -0.025, 1.3), "green")
     p.emit("sound", "Hum", pos=(0.0, 0.0, 1.2), event="gate_hum", loop=True, loudness=0.3, when="on")
     return p
 

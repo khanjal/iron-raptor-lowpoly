@@ -145,17 +145,34 @@ for _aid, _shell, _pad in (("AD_GreyTable_01", "Shell", "Pad and feet"), ("AD_Gr
                            ("AD_GreyPod_01", "Shell", "Bed and feet")):
     _paint(_aid, "Sage", dict(zip((_shell, "Seams and legs", _pad, "Lights"), GREY_BUILT)), **GREY_HOUSES)
 
-# the family's houses: hide, scales, gold, fangs, footing
-REPTILIAN_BUILT = ("leaf_dark", "fabric_green", "alien_gold", "horn_cream", "rust_dark")
+# the family's houses: hide, scales, gold, fangs, then the darker hide, the footing and the two lights
 REPTILIAN_HOUSES = {
-    "Sand": ("tan", "fabric_brown", "copper", "egg_white", "dark_brown"),
-    "Black": ("alien_dark", "metal_dark", "copper", "horn_cream", "black"),
-    "Red": ("barn_red", "rust", "gold", "horn_cream", "dark_brown"),
-    "Teal": ("trailer_teal", "roof_green", "alien_gold", "linen", "navy"),
+    "Sand": ("tan", "fabric_brown", "copper", "egg_white", "fabric_brown", "dark_brown", "glow_amber", "glow_red"),
+    "Black": ("alien_dark", "metal_dark", "copper", "horn_cream", "metal_dark", "black", "glow_amber", "glow_red"),
+    "Red": ("barn_red", "rust", "gold", "horn_cream", "book_red", "dark_brown", "glow_amber", "glow_red"),
+    "Teal": ("trailer_teal", "roof_green", "alien_gold", "linen", "roof_green", "navy", "glow_amber", "glow_red"),
+    "Unlit": ("leaf_dark", "fabric_green", "alien_gold", "horn_cream", "pine", "rust_dark", "screen", "screen"),
 }
-for _aid in ("AD_ReptilianConsole_01", "AD_ReptilianBrazier_01", "AD_ReptilianIncubator_01", "AD_ReptilianBlaster_01",
-             "AD_ReptilianGate_01"):
-    _paint(_aid, "Green and gold", dict(zip(("Stonework", "Scales", "Bands", "Fangs", "Footing"), REPTILIAN_BUILT)), **REPTILIAN_HOUSES)
+# the stonework is one section: the hide, its darker blocks and the footing, which each house colors apart
+STONEWORK = ("leaf_dark", "pine", "rust_dark")
+
+
+def _paint_reptilian(aid, lights):
+    """The Reptilian sections; `lights` are the glow swatches this model has."""
+    parts = {"Stonework": STONEWORK, "Scales": "fabric_green", "Bands": "alien_gold", "Fangs": "horn_cream", "Lights": lights}
+    presets = {}
+    for name, (hide, scales, gold, fangs, deep, footing, amber, red) in REPTILIAN_HOUSES.items():
+        also = {"pine": deep, "rust_dark": footing}
+        if "glow_red" in lights:
+            also["glow_red"] = red
+        presets[name] = {"set": dict(zip(parts, (hide, scales, gold, fangs, amber))), "also": also}
+    PAINTS_ALIEN_TECH[aid] = {"base": "Green and gold", "parts": parts, "presets": presets}
+
+
+for _aid in ("AD_ReptilianConsole_01", "AD_ReptilianBrazier_01", "AD_ReptilianIncubator_01"):
+    _paint_reptilian(_aid, ("glow_amber", "glow_red"))
+for _aid in ("AD_ReptilianBlaster_01", "AD_ReptilianGate_01"):
+    _paint_reptilian(_aid, "glow_amber")
 
 # the family's houses: plates, thorns, edges, deep faces, slit
 SHADOW_BUILT = ("alien_dark", "shadow", "metal_dark", "black", "glow_white")

@@ -15,6 +15,7 @@ from mathutils import Vector
 
 SHELL, SEAM, PAD, EYE, GLOW = "alien_grey", "office_dark", "siding_grey", "black", "glow_green"
 SLEEPER, GLASS = "shadow", "clear_white"
+LAMP_COLOUR = "green"          # as the light beside each lamp
 X = Vector((1, 0, 0))
 
 PIECES, piece = kit.lib.registry()
@@ -132,7 +133,7 @@ def table():
         kit.disc(p, PAD, (ARM_PIVOT.x, y, ARM_PIVOT.z), 0.019, 0.01, axis=(0, 1, 0), n=10)
     with p.part("Arm", pivot=tuple(ARM_PIVOT), kind="hinge", axis="y", limit=50):
         _table_arm(p)
-    kit.lamp(p, "Lamp", (0.0, 0.1, 1.425))
+    kit.lamp(p, "Lamp", (0.0, 0.1, 1.425), LAMP_COLOUR)
     return p
 
 
@@ -174,7 +175,7 @@ def console():
         almond(p, EYE, back, (-1, 0, -side * 0.32), Vector((side * 0.32, 0, 0)) + HEAD_AXIS * 1.0, 0.15, 0.062, 0.012)
     front = mid - HEAD_UP * 0.208
     almond(p, GLOW, front, X, HEAD_AXIS, 0.12, 0.034, 0.008)
-    kit.lamp(p, "Pad", (0.0, -0.107, 0.912))
+    kit.lamp(p, "Pad", (0.0, -0.107, 0.912), LAMP_COLOUR)
     return p
 
 
@@ -201,7 +202,7 @@ def probe():
     stalk = [(0.0, -0.052, z), (0.0, -0.11, z + 0.002), (0.0, -0.15, z + 0.015), (0.0, -0.175, z + 0.036)]
     kit.sweep(p, SEAM, stalk, (0.006, 0.0048, 0.0042, 0.004), n=6)
     egg(p, GLOW, (0.0, -0.18, z + 0.043), 0.0125, 0.0125, 0.0145, n=10)
-    kit.lamp(p, "Bead", (0.0, -0.18, z + 0.043))
+    kit.lamp(p, "Bead", (0.0, -0.18, z + 0.043), LAMP_COLOUR)
     return p
 
 
@@ -351,13 +352,10 @@ def _on_bed(t, x, off=0.0):
 
 
 def _sleeper(p):
-    """A dark Grey asleep on the bed: a great head with closed eyes, a thin neck, a slight body and long limbs."""
+    """A sleeper on the bed as a plain dark shape, with no face: a great head, a thin neck, a slight body and long limbs."""
     head = _on_bed(1.1, 0.0, 0.02)
     kit.turned(p, [(-0.14, 0.035), (-0.1, 0.075), (-0.03, 0.12), (0.05, 0.128), (0.11, 0.095), (0.14, 0.04)], SLEEPER, origin=head,
                axis=POD_AXIS, n=12, squash=0.7)
-    for side in (-1, 1):
-        eye = head + X * (side * 0.052) - POD_BACK * 0.082 - POD_AXIS * 0.012
-        almond(p, EYE, eye, X * 1.0 + POD_AXIS * (side * 0.45), POD_AXIS * 1.0 - X * (side * 0.45), 0.085, 0.037, 0.008)
     kit.sweep(p, SLEEPER, [_on_bed(0.99, 0.0), _on_bed(0.9, 0.0)], 0.03, n=8)
     kit.sweep(p, SLEEPER, [_on_bed(0.93, 0.0), _on_bed(0.8, 0.0), _on_bed(0.63, 0.0)], (0.078, 0.06, 0.055), n=10)
     for side in (-1, 1):
@@ -409,7 +407,7 @@ def sleeping_egg():
         kit.sweep(p, SEAM, [_pod_at(TOP - 0.05, 90, 0.02) + X * x, hinge + X * x], 0.011, n=6)
     with p.part("Front", pivot=tuple(hinge), kind="hinge", axis="x", limit=-55):
         _pod_front(p, hinge)
-    kit.lamp(p, "Bed", tuple(_pod_at(1.0, 270, 0.04)))
+    kit.lamp(p, "Bed", tuple(_pod_at(1.0, 270, 0.04)), LAMP_COLOUR)
     p.emit("sound", "Hum", pos=(0.0, 0.0, 0.5), event="pod_hum", loop=True, loudness=0.2, when="on")
     return p
 
