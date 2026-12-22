@@ -47290,6 +47290,1527 @@
    },
    "slots": {}
   },
+  "GV_SchoolBus_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.03,
+      -3.7,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.04,
+      2.1,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.03,
+      -3.7,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.04,
+      2.1,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -4.53,
+      0.982
+     ],
+     "limit": 55.0,
+     "rest": 0.0
+    },
+    "Hatch1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.28,
+      3.372
+     ],
+     "limit": 40.0,
+     "rest": 0.0
+    },
+    "Hatch2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      2.2,
+      3.372
+     ],
+     "limit": 40.0,
+     "rest": 0.0
+    },
+    "EmergencyDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4,
+      4.632,
+      1.85
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.232,
+      -2.717,
+      1.55
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.232,
+      -1.823,
+      1.55
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.72,
+      -2.719,
+      1.569
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "StopArm": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.27,
+      -1.62,
+      1.55
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.72,
+      -2.824,
+      1.575
+     ],
+     "size": [
+      0.3,
+      0.188,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.72,
+      -2.13,
+      1.395
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      0.47,
+      -1.2,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_3": {
+     "position": [
+      0.91,
+      -1.2,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_4": {
+     "position": [
+      -0.47,
+      -1.2,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_5": {
+     "position": [
+      -0.91,
+      -1.2,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_6": {
+     "position": [
+      0.47,
+      -0.49,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_7": {
+     "position": [
+      0.91,
+      -0.49,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_8": {
+     "position": [
+      -0.47,
+      -0.49,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_9": {
+     "position": [
+      -0.91,
+      -0.49,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_10": {
+     "position": [
+      0.47,
+      0.22,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_11": {
+     "position": [
+      0.91,
+      0.22,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_12": {
+     "position": [
+      -0.47,
+      0.22,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_13": {
+     "position": [
+      -0.91,
+      0.22,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_14": {
+     "position": [
+      0.47,
+      0.93,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_15": {
+     "position": [
+      0.91,
+      0.93,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_16": {
+     "position": [
+      -0.47,
+      0.93,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_17": {
+     "position": [
+      -0.91,
+      0.93,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_18": {
+     "position": [
+      0.47,
+      1.64,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_19": {
+     "position": [
+      0.91,
+      1.64,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_20": {
+     "position": [
+      -0.47,
+      1.64,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_21": {
+     "position": [
+      -0.91,
+      1.64,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_22": {
+     "position": [
+      0.47,
+      2.35,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_23": {
+     "position": [
+      0.91,
+      2.35,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_24": {
+     "position": [
+      -0.47,
+      2.35,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_25": {
+     "position": [
+      -0.91,
+      2.35,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_26": {
+     "position": [
+      0.47,
+      3.06,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_27": {
+     "position": [
+      0.91,
+      3.06,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_28": {
+     "position": [
+      -0.47,
+      3.06,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_29": {
+     "position": [
+      -0.91,
+      3.06,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_30": {
+     "position": [
+      0.47,
+      3.77,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_31": {
+     "position": [
+      0.91,
+      3.77,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_32": {
+     "position": [
+      -0.47,
+      3.77,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_33": {
+     "position": [
+      -0.91,
+      3.77,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    }
+   }
+  },
+  "GV_SchoolBus_02": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.0,
+      -2.55,
+      0.4
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.0,
+      1.55,
+      0.4
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.0,
+      -2.55,
+      0.4
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.0,
+      1.55,
+      0.4
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -2.52,
+      1.603
+     ],
+     "limit": -55.0,
+     "rest": 0.0
+    },
+    "DriverDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.232,
+      -1.995,
+      1.66
+     ],
+     "limit": -75.0,
+     "rest": 0.0
+    },
+    "Hatch1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.13,
+      3.372
+     ],
+     "limit": 40.0,
+     "rest": 0.0
+    },
+    "Hatch2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      1.67,
+      3.372
+     ],
+     "limit": 40.0,
+     "rest": 0.0
+    },
+    "EmergencyDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4,
+      3.232,
+      1.85
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.232,
+      -1.997,
+      1.55
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.232,
+      -1.103,
+      1.55
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.72,
+      -2.186,
+      1.569
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "StopArm": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.27,
+      -0.85,
+      1.55
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.72,
+      -2.258,
+      1.575
+     ],
+     "size": [
+      0.3,
+      0.121,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.72,
+      -1.5,
+      1.395
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      0.47,
+      -0.45,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_3": {
+     "position": [
+      0.91,
+      -0.45,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_4": {
+     "position": [
+      -0.47,
+      -0.45,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_5": {
+     "position": [
+      -0.91,
+      -0.45,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_6": {
+     "position": [
+      0.47,
+      0.29,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_7": {
+     "position": [
+      0.91,
+      0.29,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_8": {
+     "position": [
+      -0.47,
+      0.29,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_9": {
+     "position": [
+      -0.91,
+      0.29,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_10": {
+     "position": [
+      0.47,
+      1.03,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_11": {
+     "position": [
+      0.91,
+      1.03,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_12": {
+     "position": [
+      -0.47,
+      1.03,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_13": {
+     "position": [
+      -0.91,
+      1.03,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_14": {
+     "position": [
+      0.47,
+      1.77,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_15": {
+     "position": [
+      0.91,
+      1.77,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_16": {
+     "position": [
+      -0.47,
+      1.77,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_17": {
+     "position": [
+      -0.91,
+      1.77,
+      1.47
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    }
+   }
+  },
+  "GV_SchoolBus_03": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.9854,
+      -3.7,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.7462,
+      2.1,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.0808,
+      -4.53,
+      0.8957
+     ],
+     "limit": 55.0,
+     "rest": 9.0
+    },
+    "Hatch1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.2773,
+      -0.28,
+      3.2776
+     ],
+     "limit": 40.0,
+     "rest": 0.0
+    },
+    "Hatch2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.2773,
+      2.2,
+      3.2776
+     ],
+     "limit": 40.0,
+     "rest": 0.0
+    },
+    "EmergencyDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.5508,
+      4.632,
+      1.7278
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.3553,
+      -2.717,
+      1.3604
+     ],
+     "limit": 95.0,
+     "rest": 48.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.3553,
+      -1.823,
+      1.3604
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.8466,
+      -2.719,
+      1.4215
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "StopArm": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.1382,
+      -1.62,
+      1.5662
+     ],
+     "limit": -90.0,
+     "rest": -22.0
+    }
+   },
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.72,
+      -2.824,
+      1.575
+     ],
+     "size": [
+      0.3,
+      0.188,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.6028,
+      -2.13,
+      1.3665
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_2": {
+     "position": [
+      0.3475,
+      -1.2,
+      1.4207
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_3": {
+     "position": [
+      0.786,
+      -1.2,
+      1.4568
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_4": {
+     "position": [
+      -0.5893,
+      -1.2,
+      1.3433
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_5": {
+     "position": [
+      -1.0278,
+      -1.2,
+      1.3072
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_6": {
+     "position": [
+      0.3475,
+      -0.49,
+      1.4207
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_7": {
+     "position": [
+      0.786,
+      -0.49,
+      1.4568
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_8": {
+     "position": [
+      -0.5893,
+      -0.49,
+      1.3433
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_9": {
+     "position": [
+      -1.0278,
+      -0.49,
+      1.3072
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_10": {
+     "position": [
+      0.3475,
+      0.22,
+      1.4207
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_11": {
+     "position": [
+      0.786,
+      0.22,
+      1.4568
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_12": {
+     "position": [
+      -0.5893,
+      0.22,
+      1.3433
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_13": {
+     "position": [
+      -1.0278,
+      0.22,
+      1.3072
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_14": {
+     "position": [
+      0.3475,
+      0.93,
+      1.4207
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_15": {
+     "position": [
+      0.786,
+      0.93,
+      1.4568
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_16": {
+     "position": [
+      -0.5893,
+      0.93,
+      1.3433
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_17": {
+     "position": [
+      -1.0278,
+      0.93,
+      1.3072
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_18": {
+     "position": [
+      0.3475,
+      1.64,
+      1.4207
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_19": {
+     "position": [
+      0.786,
+      1.64,
+      1.4568
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_20": {
+     "position": [
+      -0.5893,
+      1.64,
+      1.3433
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_21": {
+     "position": [
+      -1.0278,
+      1.64,
+      1.3072
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_22": {
+     "position": [
+      0.3475,
+      2.35,
+      1.4207
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_23": {
+     "position": [
+      0.786,
+      2.35,
+      1.4568
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_24": {
+     "position": [
+      -0.5893,
+      2.35,
+      1.3433
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_25": {
+     "position": [
+      -1.0278,
+      2.35,
+      1.3072
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_26": {
+     "position": [
+      0.3475,
+      3.06,
+      1.4207
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_27": {
+     "position": [
+      0.786,
+      3.06,
+      1.4568
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_28": {
+     "position": [
+      -0.5893,
+      3.06,
+      1.3433
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_29": {
+     "position": [
+      -1.0278,
+      3.06,
+      1.3072
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_30": {
+     "position": [
+      0.3475,
+      3.77,
+      1.4207
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_31": {
+     "position": [
+      0.786,
+      3.77,
+      1.4568
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_32": {
+     "position": [
+      -0.5893,
+      3.77,
+      1.3433
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    },
+    "Seat_33": {
+     "position": [
+      -1.0278,
+      3.77,
+      1.3072
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null
+    }
+   }
+  },
   "GV_Sedan_Black_01": {
    "parts": {
     "Hood": {
@@ -55340,6 +56861,2725 @@
      "part": null
     }
    }
+  },
+  "SL_ArtTable_01": {
+   "parts": {
+    "Top": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.355,
+      0.72
+     ],
+     "limit": 38,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Balance_01": {
+   "parts": {
+    "Rider1": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.09,
+      -0.02,
+      0.112
+     ],
+     "limit": 0.05,
+     "rest": 0.0
+    },
+    "Rider2": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.02,
+      0.0,
+      0.102
+     ],
+     "limit": 0.05,
+     "rest": 0.0
+    },
+    "Rider3": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.115,
+      0.02,
+      0.092
+     ],
+     "limit": 0.05,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Balance_02": {
+   "parts": {
+    "Beam": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.012,
+      0.27
+     ],
+     "limit": 12,
+     "rest": 0.0
+    },
+    "PanLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.155,
+      0.0,
+      0.268
+     ],
+     "limit": -12,
+     "rest": 0.0
+    },
+    "PanRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.155,
+      0.0,
+      0.268
+     ],
+     "limit": -12,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_BallCart_02": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.26,
+      0.928
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Bell_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Sound_Ring": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.07,
+      0.02
+     ],
+     "event": "school_bell",
+     "loop": false,
+     "loudness": 0.9,
+     "when": "trigger"
+    }
+   }
+  },
+  "SL_Bell_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Sound_Ring": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.05
+     ],
+     "event": "hand_bell",
+     "loop": false,
+     "loudness": 0.7,
+     "when": "trigger"
+    }
+   }
+  },
+  "SL_Binder_01": {
+   "parts": {
+    "Cover": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.13,
+      0.0,
+      0.046
+     ],
+     "limit": -135,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Blackboard_03": {
+   "parts": {
+    "Board": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      1.25
+     ],
+     "limit": 180,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Bleachers_01": {
+   "parts": {
+    "Row1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -1.54,
+      0.0
+     ],
+     "limit": 2.32,
+     "rest": 0.0
+    },
+    "Row2": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.96,
+      0.0
+     ],
+     "limit": 1.7399999999999998,
+     "rest": 0.0
+    },
+    "Row3": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.38,
+      0.0
+     ],
+     "limit": 1.16,
+     "rest": 0.0
+    },
+    "Row4": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.2,
+      0.0
+     ],
+     "limit": 0.58,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Bookshelf_03": {
+   "parts": {
+    "Bin1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.3933,
+      -0.21,
+      0.72
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    },
+    "Bin2": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.21,
+      0.72
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    },
+    "Bin3": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.3933,
+      -0.21,
+      0.72
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    },
+    "Bin4": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.3933,
+      -0.21,
+      0.44
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    },
+    "Bin5": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.21,
+      0.44
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    },
+    "Bin6": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.3933,
+      -0.21,
+      0.44
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    },
+    "Bin7": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.3933,
+      -0.21,
+      0.16
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    },
+    "Bin8": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.21,
+      0.16
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    },
+    "Bin9": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.3933,
+      -0.21,
+      0.16
+     ],
+     "limit": -0.24,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_BulletinBoard_01": {
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.606,
+      -0.061,
+      0.0
+     ],
+     "limit": -100,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.606,
+      -0.061,
+      0.0
+     ],
+     "limit": 100,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_BunsenBurner_01": {
+   "parts": {
+    "Collar": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.042
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_BunsenBurner_02": {
+   "parts": {
+    "Collar": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.042
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.173
+     ],
+     "colour": "flame",
+     "range": 1.2,
+     "intensity": 0.5,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SL_CardCatalog_01": {
+   "parts": {
+    "Drawer1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.156,
+      -0.21,
+      1.0075
+     ],
+     "limit": -0.27,
+     "rest": 0.0
+    },
+    "Drawer2": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.156,
+      -0.21,
+      0.8625
+     ],
+     "limit": -0.27,
+     "rest": 0.0
+    },
+    "Drawer3": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.312,
+      -0.21,
+      0.7175
+     ],
+     "limit": -0.27,
+     "rest": 0.0
+    },
+    "Drawer4": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.21,
+      1.1525
+     ],
+     "limit": -0.27,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Chair_04": {
+   "parts": {
+    "Tablet": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.3,
+      -0.08,
+      0.663
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_ChemCabinet_01": {
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.435,
+      -0.191,
+      1.295
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "LowerLeft": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.435,
+      -0.191,
+      0.435
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.435,
+      -0.191,
+      1.295
+     ],
+     "limit": 105,
+     "rest": 0.0
+    },
+    "LowerRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.435,
+      -0.191,
+      0.435
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_ClassTank_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.42
+     ],
+     "colour": "white",
+     "range": 0.8,
+     "intensity": 0.8,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SL_Clock_01": {
+   "parts": {
+    "HourHand": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.038,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "MinuteHand": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.045,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "SecondHand": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.052,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Crayons_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.015,
+      0.11
+     ],
+     "limit": -125,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Desk_02": {
+   "parts": {},
+   "slots": {
+    "Box": {
+     "position": [
+      0.0,
+      0.03,
+      0.585
+     ],
+     "size": [
+      0.5,
+      0.36,
+      0.11
+     ],
+     "part": null
+    }
+   }
+  },
+  "SL_Desk_03": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.148,
+      0.761
+     ],
+     "limit": 75,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Box": {
+     "position": [
+      0.0,
+      0.02,
+      0.615
+     ],
+     "size": [
+      0.5,
+      0.36,
+      0.07
+     ],
+     "part": null
+    }
+   }
+  },
+  "SL_Desk_06": {
+   "parts": {
+    "Seat": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.335,
+      0.432
+     ],
+     "limit": -82,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_DrinkingFountain_01": {
+   "parts": {
+    "Button": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.463,
+      0.11
+     ],
+     "limit": 0.012,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_DrinkingFountain_02": {
+   "parts": {
+    "ButtonLow": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.24,
+      -0.493,
+      0.802
+     ],
+     "limit": 0.012,
+     "rest": 0.0
+    },
+    "ButtonHigh": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.235,
+      -0.493,
+      0.947
+     ],
+     "limit": 0.012,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_DrinkingFountain_03": {
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.175,
+      0.0,
+      0.905
+     ],
+     "limit": 40,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_ExitSign_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Sign": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.0
+     ],
+     "colour": "red",
+     "range": 1.5,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "power"
+   ]
+  },
+  "SL_ExitSign_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_LampL": {
+     "kind": "light",
+     "position": [
+      -0.21,
+      -0.1312,
+      -0.1177
+     ],
+     "colour": "warm",
+     "range": 6.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot"
+    },
+    "Light_LampR": {
+     "kind": "light",
+     "position": [
+      0.21,
+      -0.1312,
+      -0.1177
+     ],
+     "colour": "warm",
+     "range": 6.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot"
+    },
+    "Light_Sign": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.0
+     ],
+     "colour": "red",
+     "range": 1.5,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "power"
+   ]
+  },
+  "SL_ExitSign_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Sign": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.0
+     ],
+     "colour": "green",
+     "range": 1.5,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "power"
+   ]
+  },
+  "SL_EyeWash_01": {
+   "parts": {
+    "Lever": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.185,
+      -0.17,
+      0.02
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_FireAlarm_01": {
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.053,
+      -0.055
+     ],
+     "limit": 40,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Sound_Alarm": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.05,
+      0.05
+     ],
+     "event": "fire_alarm",
+     "loop": true,
+     "loudness": 1.0,
+     "when": "trigger"
+    }
+   }
+  },
+  "SL_FireCabinet_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.178,
+      -0.211,
+      0.0
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_FireHose_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.358,
+      -0.242,
+      0.0
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_FloorPolisher_01": {
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.14,
+      0.18
+     ],
+     "limit": -38,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_FloorScrubber_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.292,
+      0.813
+     ],
+     "limit": -85,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_FoodWarmer_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.318,
+      -0.385,
+      0.88
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Inside": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.2,
+      1.5
+     ],
+     "colour": "warm",
+     "range": 1.0,
+     "intensity": 0.6,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SL_FumeHood_01": {
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.595,
+      -0.386,
+      0.4625
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.595,
+      -0.386,
+      0.4625
+     ],
+     "limit": 105,
+     "rest": 0.0
+    },
+    "Sash": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.38,
+      0.92
+     ],
+     "limit": 0.66,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.12,
+      1.62
+     ],
+     "colour": "white",
+     "range": 1.2,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_Switch": {
+     "kind": "switch",
+     "position": [
+      0.2,
+      -0.44,
+      1.77
+     ],
+     "controls": [
+      "Lamp"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "SL_Globe_01": {
+   "parts": {
+    "Globe": {
+     "kind": "spin",
+     "axis": [
+      0.39874911308288574,
+      0.0,
+      0.9170600771903992
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      0.245
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Globe_02": {
+   "parts": {
+    "Globe": {
+     "kind": "spin",
+     "axis": [
+      0.39874911308288574,
+      0.0,
+      0.9170600771903992
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      0.812
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_HamsterCage_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.11,
+      -0.213,
+      0.096
+     ],
+     "limit": 100,
+     "rest": 0.0
+    },
+    "Wheel": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.19,
+      0.08,
+      0.147
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_HamsterCage_02": {
+   "parts": {
+    "Wheel": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.14,
+      0.06,
+      0.147
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_InstrumentCase_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.132,
+      0.085
+     ],
+     "limit": -105,
+     "rest": -100
+    }
+   },
+   "slots": {}
+  },
+  "SL_InteractiveBoard_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.2,
+      -0.15
+     ],
+     "colour": "cool",
+     "range": 2.0,
+     "intensity": 0.6,
+     "flicker": false,
+     "when": "on",
+     "shape": "area"
+    }
+   }
+  },
+  "SL_KeyCabinet_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.1793,
+      -0.091,
+      0.0
+     ],
+     "limit": -115,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Kiln_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.4277,
+      0.842
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_LabBench_01": {
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.854,
+      -0.546,
+      0.3815
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "Drawer1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.655,
+      -0.545,
+      0.769
+     ],
+     "limit": -0.3375,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.854,
+      0.546,
+      0.3815
+     ],
+     "limit": 105,
+     "rest": 0.0
+    },
+    "Drawer2": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.655,
+      0.545,
+      0.769
+     ],
+     "limit": 0.3375,
+     "rest": 0.0
+    },
+    "Door3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.854,
+      -0.546,
+      0.3815
+     ],
+     "limit": 105,
+     "rest": 0.0
+    },
+    "Door4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.854,
+      0.546,
+      0.3815
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_LabBench_02": {
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.864,
+      -0.291,
+      0.3815
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "Drawer1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.58,
+      -0.29,
+      0.769
+     ],
+     "limit": -0.36,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.284,
+      -0.291,
+      0.3815
+     ],
+     "limit": 105,
+     "rest": 0.0
+    },
+    "Drawer2": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.0,
+      -0.29,
+      0.769
+     ],
+     "limit": -0.36,
+     "rest": 0.0
+    },
+    "Drawer3": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.58,
+      -0.29,
+      0.265
+     ],
+     "limit": -0.36,
+     "rest": 0.0
+    },
+    "Drawer4": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.58,
+      -0.29,
+      0.5525
+     ],
+     "limit": -0.36,
+     "rest": 0.0
+    },
+    "Drawer5": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.58,
+      -0.29,
+      0.769
+     ],
+     "limit": -0.36,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Locker_01": {
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.452,
+      -0.19,
+      0.965
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.1453,
+      -0.19,
+      0.965
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.1613,
+      -0.19,
+      0.965
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Locker_02": {
+   "parts": {
+    "Door4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.452,
+      -0.19,
+      0.5325
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.452,
+      -0.19,
+      1.3975
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door5": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.1453,
+      -0.19,
+      0.5325
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.1453,
+      -0.19,
+      1.3975
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door6": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.1613,
+      -0.19,
+      0.5325
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.1613,
+      -0.19,
+      1.3975
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Locker_03": {
+   "parts": {
+    "Door9": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.297,
+      -0.19,
+      0.273
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door7": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.297,
+      -0.19,
+      0.619
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door5": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.297,
+      -0.19,
+      0.965
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.297,
+      -0.19,
+      1.311
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.297,
+      -0.19,
+      1.657
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door10": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.008,
+      -0.19,
+      0.273
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door8": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.008,
+      -0.19,
+      0.619
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door6": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.008,
+      -0.19,
+      0.965
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.008,
+      -0.19,
+      1.311
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.008,
+      -0.19,
+      1.657
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Locker_04": {
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.1445,
+      -0.19,
+      0.965
+     ],
+     "limit": -150,
+     "rest": -145
+    }
+   },
+   "slots": {}
+  },
+  "SL_Locker_05": {
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.297,
+      -0.19,
+      0.965
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.008,
+      -0.207,
+      1.56
+     ],
+     "limit": 4,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Locker_06": {
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.1445,
+      -0.19,
+      0.965
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Loudspeaker_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Sound_Ring": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.11,
+      0.0
+     ],
+     "event": "announcement_chime",
+     "loop": false,
+     "loudness": 0.8,
+     "when": "trigger"
+    }
+   }
+  },
+  "SL_Metronome_01": {
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.0494,
+      0.05
+     ],
+     "limit": 30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Microscope_01": {
+   "parts": {
+    "KnobLeft": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.02,
+      0.068,
+      0.175
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "KnobRight": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.02,
+      0.068,
+      0.175
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.0049,
+      0.0687
+     ],
+     "colour": "warm",
+     "range": 1.0,
+     "intensity": 0.5,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "power"
+   ]
+  },
+  "SL_MilkCooler_01": {
+   "parts": {
+    "Lid1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.3,
+      0.365,
+      0.972
+     ],
+     "limit": -100,
+     "rest": -75
+    },
+    "Lid2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.3,
+      0.365,
+      0.972
+     ],
+     "limit": -100,
+     "rest": 0
+    }
+   },
+   "slots": {}
+  },
+  "SL_MopBucket_01": {
+   "parts": {
+    "Wringer": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.165,
+      0.0,
+      0.577
+     ],
+     "limit": 38,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_OverheadProjector_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.035,
+      0.622
+     ],
+     "limit": 30,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Stage": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.03,
+      0.21
+     ],
+     "colour": "cool",
+     "range": 1.2,
+     "intensity": 0.8,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SL_PaintBox_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.103,
+      0.029
+     ],
+     "limit": -112,
+     "rest": -100
+    }
+   },
+   "slots": {}
+  },
+  "SL_PaperCutter_01": {
+   "parts": {
+    "Blade": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.225,
+      0.205,
+      0.056
+     ],
+     "limit": -65,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_PencilCase_02": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0445,
+      0.0255
+     ],
+     "limit": -115,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_PencilSharpener_01": {
+   "parts": {
+    "Crank": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.036,
+      0.0,
+      0.068
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_PencilSharpener_02": {
+   "parts": {
+    "Drawer": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.048,
+      0.025
+     ],
+     "limit": -0.055,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Pendulum_01": {
+   "parts": {
+    "BallLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.0672,
+      0.0,
+      0.19
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "BallRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0672,
+      0.0,
+      0.19
+     ],
+     "limit": -40,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_PianoBench_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.176,
+      0.462
+     ],
+     "limit": -95,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_PianoStool_01": {
+   "parts": {
+    "Seat": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Piano_01": {
+   "parts": {
+    "KeyLid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.122,
+      0.732
+     ],
+     "limit": -105,
+     "rest": -105
+    }
+   },
+   "slots": {}
+  },
+  "SL_PlantLight_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.295
+     ],
+     "colour": "cool",
+     "range": 1.5,
+     "intensity": 0.8,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_Switch": {
+     "kind": "switch",
+     "position": [
+      0.272,
+      -0.01,
+      0.2
+     ],
+     "controls": [
+      "Lamp"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "SL_PotteryWheel_01": {
+   "parts": {
+    "Wheel": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.47
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_RingStand_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.173
+     ],
+     "colour": "flame",
+     "range": 1.2,
+     "intensity": 0.5,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SL_SafetyShower_01": {
+   "parts": {
+    "Handle": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.07,
+      -0.17,
+      2.29
+     ],
+     "limit": -0.055,
+     "rest": 0.0
+    },
+    "Lever": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.185,
+      -0.26,
+      1.06
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Scissors_01": {
+   "parts": {
+    "Blade": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.006
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Scoreboard_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Digits": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.1,
+      0.1
+     ],
+     "colour": "red",
+     "range": 1.5,
+     "intensity": 0.5,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SL_ServingCounter_03": {
+   "parts": {
+    "Drawer1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.22,
+      0.35,
+      0.95
+     ],
+     "limit": 0.22,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Skeleton_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.02,
+      1.6
+     ],
+     "limit": 60,
+     "rest": 0.0
+    },
+    "ArmL": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.188,
+      0.028,
+      1.42
+     ],
+     "limit": -90,
+     "rest": 0.0
+    },
+    "ArmR": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.188,
+      0.028,
+      1.42
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_SolarSystem_01": {
+   "parts": {
+    "Mercury": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Venus": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.278
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Earth": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.256
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Mars": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.234
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Jupiter": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.212
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Saturn": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.19
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Uranus": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.168
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Neptune": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.146
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_SoupKettle_01": {
+   "parts": {
+    "Kettle": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.74
+     ],
+     "limit": 60,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Stapler_01": {
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.067,
+      0.0,
+      0.04
+     ],
+     "limit": 75,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_StaticGlobe_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Switch_Switch": {
+     "kind": "switch",
+     "position": [
+      -0.056,
+      -0.103,
+      0.04
+     ],
+     "controls": [],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "SL_TeacherDesk_01": {
+   "parts": {
+    "Drawer1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.5,
+      0.332,
+      0.549
+     ],
+     "limit": 0.36,
+     "rest": 0.0
+    },
+    "Drawer2": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.5,
+      0.332,
+      0.226
+     ],
+     "limit": 0.36,
+     "rest": 0.0
+    },
+    "Drawer3": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.09,
+      0.332,
+      0.672
+     ],
+     "limit": 0.36,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Top": {
+     "position": [
+      0.25,
+      0.0,
+      0.752
+     ],
+     "size": [
+      0.8,
+      0.6,
+      0.3
+     ],
+     "part": null
+    }
+   }
+  },
+  "SL_TeacherDesk_02": {
+   "parts": {
+    "Drawer1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.5,
+      0.332,
+      0.549
+     ],
+     "limit": 0.36,
+     "rest": 0.0
+    },
+    "Drawer2": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.5,
+      0.332,
+      0.226
+     ],
+     "limit": 0.36,
+     "rest": 0.0
+    },
+    "Drawer3": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.09,
+      0.332,
+      0.672
+     ],
+     "limit": 0.36,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Top": {
+     "position": [
+      0.25,
+      0.0,
+      0.752
+     ],
+     "size": [
+      0.8,
+      0.6,
+      0.3
+     ],
+     "part": null
+    }
+   }
+  },
+  "SL_Telescope_01": {
+   "parts": {
+    "Tube": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "limit": -30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Torso_01": {
+   "parts": {
+    "Lungs": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.04,
+      0.43
+     ],
+     "limit": -0.2,
+     "rest": 0.0
+    },
+    "Heart": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.04,
+      0.37
+     ],
+     "limit": -0.2,
+     "rest": 0.0
+    },
+    "Liver": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.04,
+      0.3
+     ],
+     "limit": -0.2,
+     "rest": 0.0
+    },
+    "Stomach": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.04,
+      0.29
+     ],
+     "limit": -0.2,
+     "rest": 0.0
+    },
+    "Intestines": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.04,
+      0.17
+     ],
+     "limit": -0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_TrashCan_01": {
+   "parts": {
+    "Flap": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.13,
+      0.925
+     ],
+     "limit": -55,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_TrashCan_02": {
+   "parts": {
+    "Flap1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.34,
+      0.087,
+      0.922
+     ],
+     "limit": 82,
+     "rest": 80
+    },
+    "Flap2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.022,
+      0.922
+     ],
+     "limit": 82,
+     "rest": 80
+    },
+    "Flap3": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.34,
+      0.082,
+      0.922
+     ],
+     "limit": 82,
+     "rest": 80
+    }
+   },
+   "slots": {}
+  },
+  "SL_TrophyCase_01": {
+   "parts": {
+    "DoorLeft": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.422,
+      -0.195,
+      1.149
+     ],
+     "limit": 0.83,
+     "rest": 0.0
+    },
+    "DoorRight": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.422,
+      -0.175,
+      1.149
+     ],
+     "limit": -0.83,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Case": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.085,
+      1.76
+     ]
+    }
+   }
+  },
+  "SL_TrophyCase_02": {
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.585,
+      -0.292,
+      0.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.585,
+      -0.292,
+      0.0
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Case": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.19,
+      0.44
+     ]
+    }
+   }
+  },
+  "SL_VaultBox_01": {
+   "parts": {
+    "Section2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "limit": 0.38,
+     "rest": 0.0
+    },
+    "Section3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "limit": 0.45999999999999996,
+     "rest": 0.0
+    },
+    "Section4": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.6
+     ],
+     "limit": 0.54,
+     "rest": 0.0
+    },
+    "Section5": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "limit": 0.62,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Vent_01": {
+   "parts": {
+    "Cover": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.017,
+      0.319
+     ],
+     "limit": -95,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Vent_02": {
+   "parts": {
+    "Cover": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.018,
+      0.0
+     ],
+     "limit": -0.09,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Vent_03": {
+   "parts": {
+    "Cover": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.265,
+      -0.195
+     ],
+     "limit": 90,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_Vent_06": {
+   "parts": {
+    "Cover": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.762,
+      0.363
+     ],
+     "limit": -0.3,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_WallHoop_01": {
+   "parts": {
+    "Frame": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.22,
+      0.0
+     ],
+     "limit": 90,
+     "rest": 0.0
+    },
+    "Board": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -1.4,
+      0.0
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_WetFloorSign_01": {
+   "parts": {
+    "Leg": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.007,
+      0.604
+     ],
+     "limit": -31.5,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

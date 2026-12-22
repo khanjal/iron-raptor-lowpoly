@@ -7,7 +7,7 @@ from tests import glbrig
 ROOT = Path(__file__).resolve().parents[1]
 NEAR = 0.0003                              # metres: two shells no further apart touch
 ANIMALS = sorted(p.stem for p in (ROOT / "site" / "models").glob("GN_*_faceted_01.glb")
-                 if p.stem.split("_")[1].startswith(("Cat", "Dog", "Cow", "Horse", "Sheep", "Pig", "Goat", "Fox", "Deer", "Bear", "Raccoon", "Opossum", "Skunk", "Chicken", "Turkey")))
+                 if p.stem.split("_")[1].startswith(("Cat", "Dog", "Cow", "Horse", "Sheep", "Pig", "Goat", "Fox", "Deer", "Bear", "Raccoon", "Opossum", "Skunk", "Chicken", "Turkey"))) + ["GN_Hamster_01"]
 
 
 def shells(name):
