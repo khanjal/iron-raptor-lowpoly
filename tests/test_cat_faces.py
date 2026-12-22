@@ -1,0 +1,127 @@
+"""A cat's face reads as one: the nose is the foremost point of a blunt muzzle (muzzle pads once read as paw toes, and a nose standing out over them as a beak),
+the mouth is a line in the surface below it, and each ear grows out of the skull."""
+import collections
+import math
+import unittest
+
+from tests import glbrig
+from tests.test_paw_slide import Skin, path_of
+from tests.test_profile_and_stripes import swatches
+from tools import paints
+
+CATS = ("CatTabby", "CatTuxedo", "CatCalico", "CatSiamese", "CatKitten")
+INKS = ("rubber", "pink")
+# shares of the head's width
+PROUD = 0.005               # what may stand in front of the nose
+LIPS = 0.05                 # how far behind the nose's front the lips may be: a few mm
+AWRY = (0.5211, 0.8022, 0.2903)           # a slanted line, so it does not run along an edge
+
+
+def _key(p):
+    return tuple(round(c, 5) for c in p)
+
+
+def _shells(triangles):
+    """The triangles (points, colour, bone) in groups that share corners."""
+    root = {}
+
+    def find(a):
+        root.setdefault(a, a)
+        while root[a] != a:
+            root[a] = root[root[a]]
+            a = root[a]
+        return a
+
+    for points, _, _ in triangles:
+        first, *others = [_key(p) for p in points]
+        for other in others:
+            root[find(other)] = find(first)
+    out = collections.defaultdict(list)
+    for t in triangles:
+        out[find(_key(t[0][0]))].append(t)
+    return list(out.values())
+
+
+def _follows(shell, bone):
+    return sum(t[2].startswith(bone) for t in shell) > len(shell) / 2
+
+
+def _points(shell):
+    return list({_key(p): p for t in shell for p in t[0]}.values())
+
+
+class _Face:
+    """One cat's head: its skin, its nose pad and its ears, +Z forwards and +Y up."""
+
+    def __init__(self, name):
+        path = path_of(name)
+        skin = Skin(path)
+        names = [n for n, _ in paints.palette_entries()]
+        bones = [skin.bone_of(v) for v in skin.vertices]
+        self.triangles = [([skin.vertices[i][0] for i in t], names[sw], collections.Counter(bones[i] for i in t).most_common(1)[0][0])
+                          for t, sw in zip(skin.triangles, swatches(path))]
+        shells = _shells(self.triangles)
+        head = [s for s in shells if _follows(s, "Head")]
+        self.skull = max(head, key=len)
+        self.ears = [s for s in shells if _follows(s, "Ear")]
+        nose = max((s for s in head if s is not self.skull and {t[1] for t in s} == {"pink"}), key=lambda s: max(p[2] for p in _points(s)))
+        self.nose_front, self.nose_foot = max(p[2] for p in _points(nose)), min(p[1] for p in _points(nose))
+        xs = [p[0] for p in _points(self.skull)]
+        self.width = max(xs) - min(xs)
+        self.front = max(v[0][2] for v, bone in zip(skin.vertices, bones) if bone == "Head")
+
+    def behind(self, drop):
+        """How far behind the nose's front the face's middle is, `drop` head widths below the nose."""
+        origin = (0.0003, self.nose_foot - drop * self.width, 1.0)
+        hits = [h for t in self.skull if (h := glbrig.hit(origin, (0.0, 0.0, -1.0), t[0])) is not None]
+        return (self.nose_front - (1.0 - min(hits))) / self.width
+
+    def mouth(self):
+        """The area of ink low on the muzzle's front, left and right of the middle."""
+        sides = [0.0, 0.0]
+        for points, colour, _ in self.skull:
+            x, y, z = (sum(p[k] for p in points) / 3 for k in range(3))
+            if colour in INKS and y < self.nose_foot and z > self.nose_front - 0.2 * self.width and abs(x) < 0.35 * self.width:
+                cross = glbrig.cross(glbrig.sub(points[1], points[0]), glbrig.sub(points[2], points[0]))
+                sides[x > 0] += math.sqrt(glbrig.dot(cross, cross)) / 2
+        return sides
+
+    def inside_skull(self, point):
+        crossings = sum((h := glbrig.hit(point, AWRY, t[0])) is not None and h > 0 for t in self.skull)
+        return crossings % 2 == 1
+
+
+class CatFaces(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.faces = {name: _Face(name) for name in CATS}
+
+    def test_the_nose_is_the_foremost_point_and_the_lips_are_just_behind_it(self):
+        for name, face in self.faces.items():
+            with self.subTest(name):
+                self.assertLessEqual(face.front - face.nose_front, PROUD * face.width, "something stands in front of the nose: a lump of a mouth")
+                lips, chin = face.behind(0.03), face.behind(0.12)
+                self.assertGreaterEqual(lips, 0.0)
+                self.assertLessEqual(lips, LIPS, "the nose overhangs the lips: a beak")
+                self.assertGreaterEqual(chin, lips, "the chin stands in front of the lips")
+
+    def test_the_mouth_is_a_line_below_the_nose_the_same_on_both_sides(self):
+        for name, face in self.faces.items():
+            with self.subTest(name):
+                left, right = face.mouth()
+                self.assertGreater(min(left, right), 0.0, "no mouth line in the muzzle")
+                self.assertAlmostEqual(left, right, delta=0.1 * (left + right))
+
+    def test_each_ears_foot_is_inside_the_skull(self):
+        for name, face in self.faces.items():
+            self.assertEqual(len(face.ears), 2, name)
+            for ear in face.ears:
+                points = _points(ear)
+                tip = max(points, key=lambda p: p[1])
+                for corner in sorted(points, key=lambda p: -math.dist(p, tip))[:4]:
+                    with self.subTest(name, corner=corner):
+                        self.assertTrue(face.inside_skull(corner), "a corner of the ear's foot stands off the head")
+
+
+if __name__ == "__main__":
+    unittest.main()

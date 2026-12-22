@@ -5,10 +5,10 @@
 
 A cat is one drawing (`_cat_drawing`, in cm for a cat 0.27 m to the back) with a few build arguments (a kitten's big head and short legs, a siamese's wedge face and
 slim body) and a coat: tables of letters, one per plane of the model (pet_shapes.Painter), so every marking ends on an edge.
+The face is one loft from the crown to a blunt muzzle, with the eyes, the markings and the mouth's line cut into its faces: nothing of them is a part of its own.
 """
 
 import math
-import os
 from functools import partial
 from types import SimpleNamespace
 
@@ -29,7 +29,6 @@ DOG_SKINS = {
 
 
 # ===== Cats ====================================================================================================
-ROUNDS = set(os.environ.get("CAT_ROUNDS", "1,2,3,4,5,6,7").split(","))          # PROTOTYPE: which face changes are on
 # the tails: (behind the rump, above it, radius) in cm
 CAT_TAILS = {
     "curl": ((-2.6, 0.2, 2.1), (1.8, 2.2, 2.1), (5.0, 5.8, 2.0), (6.2, 10.4, 1.95), (5.4, 15.0, 1.85), (3.0, 18.8, 1.7), (0.2, 20.6, 1.0)),           # up, the tip over the back
@@ -39,16 +38,25 @@ CAT_TAILS = {
 }
 
 
-def _lips(end, head, up, line=0.28):
-    """The mouth on the muzzle's end `end`: a short stem from the nose and two soft arms (a flat omega), as one outline of (x, z) in cm."""
-    w = line * head
-    stem_top, mid = end.top - 0.55 * head * up, end.top - 1.45 * head * up
-    reach = end.w * 1.08
-    arm = [(reach * x, mid + head * up * z) for x, z in ((0.3, -0.34), (0.68, -0.42), (1.0, -0.10))]
-    left = [(-x, z) for x, z in arm[::-1]]
-    upper = [(x, z + w / 2) for x, z in left] + [(-w / 2, mid + w / 2), (-w / 2, stem_top), (w / 2, stem_top), (w / 2, mid + w / 2)] + [(x, z + w / 2) for x, z in arm]
-    lower = [(x, z - w / 2) for x, z in [*left, (0.0, mid), *arm]]
-    return {"outline": upper + lower[::-1], "width": w}
+# the faces a drawing can have besides the round one, and two of the coats
+_WEDGE, _KITTEN = "wedge", "kitten"
+_CALICO, _SIAMESE = "calico", "siamese"
+# the rings of a cat's head, from the back of the skull to the nose: which of a coat's four head rows each stretch between them takes, and where the crown (which
+# carries the ears), the brow and the muzzle's root are
+_HEAD_ROWS = (0, 1, 1, 2, 3, 3)
+_CROWN, _BROW, _ROOT = 1, 3, 4
+_EAR_TURN = math.radians(14)                                    # the ears look a little outwards
+
+
+def _turned(v):
+    """A direction turned outwards with the left ear."""
+    cos, sin = math.cos(_EAR_TURN), math.sin(_EAR_TURN)
+    return (v[0] * cos - v[1] * sin, v[0] * sin + v[1] * cos, v[2])
+
+
+def _box(at, wide, thick):
+    """The four corners of an ear's cross section about `at`: edge, back, edge, front."""
+    return [tuple(at[i] + sw * wide[i] + st * thick[i] for i in range(3)) for sw, st in ((1, -1), (1, 1), (-1, 1), (-1, -1))]
 
 
 def _inside(x, z, ring):
@@ -57,51 +65,126 @@ def _inside(x, z, ring):
     return ps._in_outline(SimpleNamespace(x=x, y=z), [SimpleNamespace(x=a, y=b) for a, b in o])
 
 
-def _cat_ears(skull, ex, ey, ez, e, turn, wide=1.0, thick=1.0, skew=0.5):
-    """The left ear turned `turn` degrees outwards, to a point, the four corners of its foot all drawn in until they are inside the skull."""
-    stations = [((ex, ey, ez), (3.0 * e * wide, skew * e, -2.1 * e * wide), (0.2 * e * thick, 1.0 * e * thick, 0)),
-                ((ex + 1.0 * e, ey + 0.1, ez + 4.0 * e), (1.95 * e * (1 + (wide - 1) * 0.7), 0.3 * e, -0.45 * e), (0.1, 0.6 * e, 0)),
-                ((ex + 1.9 * e, ey + 0.2, ez + 7.7 * e), (0.07 * e, 0.01 * e, 0), (0, 0.08 * e, 0))]
-    a = math.radians(turn)
-    out = []
-    for c, w, t in stations:
-        w, t = ((v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a), v[2]) for v in (w, t))
-        out.append([tuple(c[i] + sw * w[i] + st * t[i] for i in range(3)) for sw, st in ((1, -1), (1, 1), (-1, 1), (-1, -1))])
+def _seated(skull, corners, reach):
+    """An ear's foot drawn into the skull: each corner no further out than `reach` of the head's half width there and down until it is inside, so the ear keeps its
+    outline. The two ears' feet never meet on the middle line."""
     foot = []
-    for x, y, z in out[0]:
-        r = ps.ring_at(skull, y)                                     # straight down, so the ear keeps its outline; in from the side only if it must
-        x = math.copysign(min(abs(x), (0.8 if "6" in ROUNDS else 0.93) * r.w), x)
-        while z > r.bottom and not _inside(x, z + (0.3 if "6" in ROUNDS else 1.1), r):
-            z -= 0.1
-        foot.append((max(x, 0.5) if "6" in ROUNDS else x, y, z))                # the two ears' feet never meet on the middle line
-    return [foot, *out[1:]]
-
-
-def _wedge_ears(skull, ey, e, outer, inner, tip):
-    """A left ear that is one triangle, its edges straight from the foot to the point: outer and inner the foot's two ends (x, z), tip the point's; the outer end
-    carries on the face's wedge. The foot's corners are drawn down until they are inside the skull."""
-    a = math.radians(14)
-
-    def station(x, z, wx, wz, t):
-        w = (wx * math.cos(a), wx * math.sin(a), wz)
-        tv = (t[0] * math.cos(a) - t[1] * math.sin(a), t[0] * math.sin(a) + t[1] * math.cos(a), 0)
-        return [tuple((x, ey, z)[i] + sw * w[i] + st * tv[i] for i in range(3)) for sw, st in ((1, -1), (1, 1), (-1, 1), (-1, -1))]
-
-    base = station((outer[0] + inner[0]) / 2, (outer[1] + inner[1]) / 2, (outer[0] - inner[0]) / 2, (outer[1] - inner[1]) / 2, (0.2 * e, 1.05 * e))
-    foot = []
-    for x, y, z in base:
+    for x, y, z in corners:
         r = ps.ring_at(skull, y)
-        x = max(0.5, math.copysign(min(abs(x), 0.9 * r.w), x))
+        x = max(0.5, math.copysign(min(abs(x), reach * r.w), x))
         while z > r.bottom and not _inside(x, z + 0.3, r):
             z -= 0.1
         foot.append((x, y, z))
-    point = station(tip[0], tip[1], 0.07 * e, 0.0, (0.0, 0.08 * e))
+    return foot
+
+
+def _cat_ears(skull, ex, ey, ez, e):
+    """The left ear of most cats: three cross sections to a point."""
+    stations = [((ex, ey, ez), (3.0 * e, 0.05 * e, -2.1 * e), (0.2 * e * 0.72, e * 0.72, 0)),
+                ((ex + 1.0 * e, ey + 0.1, ez + 4.0 * e), (1.95 * e, 0.3 * e, -0.45 * e), (0.1, 0.6 * e, 0)),
+                ((ex + 1.9 * e, ey + 0.2, ez + 7.7 * e), (0.07 * e, 0.01 * e, 0), (0, 0.08 * e, 0))]
+    foot, *rest = [_box(at, _turned(wide), _turned(thick)) for at, wide, thick in stations]
+    return [_seated(skull, foot, 0.8), *rest]
+
+
+def _wedge_ears(skull, ey, e, outer, inner, tip):
+    """The siamese's left ear: one triangle, its edges straight from the foot to the point. outer and inner are the foot's two ends (x, z), tip is the point's; the
+    outer end carries on the face's wedge."""
+    def station(x, z, wide, thick):
+        return _box((x, ey, z), _turned((wide[0], 0.0, wide[1])), _turned((thick[0], thick[1], 0)))
+
+    base = station((outer[0] + inner[0]) / 2, (outer[1] + inner[1]) / 2, ((outer[0] - inner[0]) / 2, (outer[1] - inner[1]) / 2), (0.2 * e, 1.45 * e))
+    foot = _seated(skull, base, 0.9)
+    point = station(tip[0], tip[1], (0.07 * e, 0.0), (0.0, 0.14 * e))
     return [foot, [tuple(p + (q - p) * 0.52 for p, q in zip(one, two)) for one, two in zip(foot, point)], point]
+
+
+def _bone_skull(h, n, wedge):
+    """The skull and muzzle the cats' bones were placed on. The faces have been redrawn since, but the bones stay where they were (the clips and whatever is built on
+    them keep fitting): pet() takes the head's bones from these rings (`bones_head`) and from where the ears stood (`bones_ear`), not from the mesh."""
+    return [h(-4.4, 3.6, -2.6, 4.3 * n, tw=0.6, bw=0.6),
+            h(-0.6, 6.0, -4.0, 7.2 * n, tw=0.56, bw=0.56, up=0.66, lo=0.30),
+            h(3.8, 5.4, -4.7, 7.5 * n, tw=0.50, bw=0.50, up=0.62, lo=0.24),
+            h(6.7 + 0.7 * wedge, 0.7, -4.5, 3.5 * n, tw=0.42, bw=0.62, up=0.62, lo=0.30),
+            h(8.7 + 1.7 * wedge, -0.5, -4.1, 2.5 * n, tw=0.55, bw=0.6, up=0.66, lo=0.36)]
+
+
+def _upper_rings(h, n, face):
+    """The crown, the forehead and the brow. A siamese's are one straight-sided wedge, with one straight line down the nose."""
+    if face == _WEDGE:
+        return [h(-0.6, 6.0, -4.0, 7.2 * n, tw=0.46, bw=0.30, up=0.72, lo=0.60),
+                h(2.4, 5.4, -4.6, 7.45 * n, tw=0.46, bw=0.28, up=0.72, lo=0.60),
+                h(4.7, 3.7, -4.7, 6.5 * n, tw=0.46, bw=0.28, up=0.70, lo=0.56)]
+    kitten = face == _KITTEN
+    up = 0.4 if kitten else 0.0
+    return [h(-0.6, 6.0 + up, -4.0, 7.2 * n, tw=0.52, bw=0.50, up=0.65, lo=0.32),
+            h(2.4, 5.7 + up * 1.5, -4.6, 7.5 * n, tw=0.52, bw=0.40, up=0.65, lo=0.36),
+            h(4.5, 4.0 + up, -4.7 + up, (7.5 if kitten else 7.2) * n, tw=0.52, bw=0.40, up=0.60, lo=0.34 if kitten else 0.38)]
+
+
+def _muzzle(h, n, wedge, face):
+    """The muzzle's three rings, one blunt loft: its root (the step back to the cheeks is the eyes' plane), the lips and the end, where the bridge turns down into
+    the nose and the chin is a little back. A kitten's is shorter and smaller."""
+    kitten, siamese = face == _KITTEN, face == _WEDGE
+
+    def m(f, top, bottom, w, **kw):
+        short = 0.75 if kitten else 1.0
+        return h(3.8 + (f - 3.8) * short, top, bottom * (0.9 if kitten else 1.0), w * (0.86 if kitten else 1.0), **kw)
+
+    tops = (1.7, 0.3, -0.85) if siamese else (0.7, -0.3, -1.1)
+    widths = (3.15, 2.3, 1.65) if siamese else (3.6, 3.0, 1.9)
+    return [m(6.7 + 0.7 * wedge, tops[0], -4.5, widths[0] * n, tw=0.42, bw=0.50, up=0.62, lo=0.30),
+            m(8.1 + 1.2 * wedge, tops[1], -4.1, widths[1] * n, tw=0.50, bw=0.50, up=0.66, lo=0.36),
+            m(9.0 + 1.7 * wedge, tops[2], -3.45, widths[2] * n, tw=0.55, bw=0.55, up=0.66, lo=0.36)]
+
+
+def _lips(end, head, line):
+    """The mouth on the muzzle's end `end`: a short stem from the nose and two soft arms (a flat omega), as one outline of (x, z) in cm, `line` of the head's size wide."""
+    w = line * head
+    stem_top, mid = end.top - 0.55 * head * 0.8, end.top - 1.45 * head * 0.8
+    reach = end.w * 1.08
+    arm = [(reach * x, mid + head * 0.8 * z) for x, z in ((0.3, -0.34), (0.68, -0.42), (1.0, -0.10))]
+    left = [(-x, z) for x, z in arm[::-1]]
+    upper = [(x, z + w / 2) for x, z in left] + [(-w / 2, mid + w / 2), (-w / 2, stem_top), (w / 2, stem_top), (w / 2, mid + w / 2)] + [(x, z + w / 2) for x, z in arm]
+    lower = [(x, z - w / 2) for x, z in [*left, (0.0, mid), *arm]]
+    return {"outline": upper + lower[::-1], "width": w}
+
+
+def _nose_and_mouth(head, face, pads, end):
+    """The nose pad, lying on the muzzle's end with its top the end of the bridge's line, and the mouth cut below it (pink on a siamese, so it shows on every point
+    colour)."""
+    k = head * {_KITTEN: 0.86, _WEDGE: 0.92}.get(face, 1.0)
+    size = (0.95 * k, 1.0 * k, 0.5 * k) if face == _WEDGE else (1.1 * k, 1.05 * k, 0.5 * k)
+    if face == _WEDGE:
+        lips = {**_lips(end, head, 0.28), "letter": "P"}
+    else:
+        lips = _lips(end, head * 0.9 if face == _KITTEN else head, 0.28)
+    return {"nose": (*size, "P", 0.15), "nose_face": ((1, 0), (0.85, -0.3), (0.16, -1), (-0.16, -1), (-0.85, -0.3), (-1, 0)),
+            "nose_flat": (0.12, (pads.top - end.top) / (pads.y - end.y), 0.19 * head), "lips": lips}
+
+
+def _cat_eyes(at, head, n, eye, face):
+    """Almond eyes with upright slits, on the plane that steps back from the muzzle to the cheeks; a kitten's are rounder with wider pupils. at: the neck's end (y, z)."""
+    hy, hz = at
+    kitten, siamese = face == _KITTEN, face == _WEDGE
+    big = 1.08 if kitten else 1.0
+    w, h = 1.74 * head * eye * big, 1.56 * head * eye * big
+    if siamese:
+        h = 1.42 * head * eye
+    if not kitten:
+        h *= 0.88
+    eyes = {"y": hy - 4.4 * head, "out": 24, "up": 4, "lean": 0.25, "inlaid": True, "glint": 0.24, "pupil_slant": 0,
+            "x": 3.65 * head * n, "z": hz + 1.5 * head, "w": w, "h": h, "rim": 0.32 * head, "slant": 16, "sides": 14, "almond": 0.10, "pupil": (0.34, 0.86)}
+    if kitten:
+        eyes.update(z=hz + 1.0 * head, rim=0.40 * head, slant=15, sides=12, pupil=(0.58, 0.82))
+    elif siamese:
+        eyes.update(x=3.25 * head * n, z=hz + 1.4 * head, w=w * 1.25, h=h * 1.25, rim=0.34 * head, slant=21, almond=0.16)
+    return eyes
 
 
 def _cat_drawing(slim=1.0, head=1.06, wedge=0.0, leg=1.0, body_len=1.0, ear=1.0, eye=1.0, tail=1.0, tail_shape="curl", face="round"):
     """The cat, in cm. slim: the body's and legs' girth; head: the head's size about the end of the neck; wedge: 0 a round face, 1 a siamese's narrow one; leg: the
-    legs' length below the body; ear, eye, tail: their sizes; tail_shape: one of CAT_TAILS."""
+    legs' length below the body; ear, eye, tail: their sizes; tail_shape: one of CAT_TAILS; face: round, wedge (the siamese) or kitten."""
     drop = 11.0 * (1 - leg)                                                # the body comes down with shorter legs
 
     def b(y, top, bottom, w):
@@ -120,16 +203,17 @@ def _cat_drawing(slim=1.0, head=1.06, wedge=0.0, leg=1.0, body_len=1.0, ear=1.0,
         return ring(hy - f * head, hz + top * head, hz + bottom * head, w * head, **kw)
 
     n = 1 - 0.16 * wedge
-    skull = [h(-4.4, 3.6, -2.6, 4.3 * n, tw=0.6, bw=0.6),
-             h(-0.6, 6.0, -4.0, 7.2 * n, tw=0.56, bw=0.56, up=0.66, lo=0.30),            # the crown, which carries the ears
-             h(3.8, 5.4, -4.7, 7.5 * n, tw=0.50, bw=0.50, up=0.62, lo=0.24),             # the brow above and the cheeks below: the widest
-             h(6.7 + 0.7 * wedge, 0.7, -4.5, 3.5 * n, tw=0.42, bw=0.62, up=0.62, lo=0.30),            # the muzzle's root: the wide step back to the cheeks is the eyes' plane
-             h(8.7 + 1.7 * wedge, -0.5, -4.1, 2.5 * n, tw=0.55, bw=0.6, up=0.66, lo=0.36)]
-    crown = skull[1]
-    ex, ez, ey, e = crown.w * 0.62, crown.top - 2.1 * head, crown.y - 0.6 * head, head * ear
-    ears = [((ex, ey, ez), (2.75 * e, 0.5 * e, -1.9 * e), (0.2 * e, 1.0 * e, 0)),
-            ((ex + 1.0 * e, ey + 0.1, ez + 4.0 * e), (1.75 * e, 0.3 * e, -0.45 * e), (0.1, 0.6 * e, 0)),
-            ((ex + 1.9 * e, ey + 0.2, ez + 7.6 * e), (0.28 * e, 0.05, 0), (0, 0.2 * e, 0))]
+    old = _bone_skull(h, n, wedge)
+    ex, ez, e = old[1].w * 0.62, old[1].top - 2.1 * head, head * ear
+    muzzle = _muzzle(h, n, wedge, face)
+    skull = [old[0], *_upper_rings(h, n, face), *muzzle]
+    ears_y = old[1].y - 1.65 * head
+    if face == _WEDGE:
+        crown, forehead = skull[_CROWN], skull[_CROWN + 1]
+        tip = (forehead.w * 1.13, crown.top - 2.1 * head + 7.7 * e * 1.08 * 0.88)
+        ears = _wedge_ears(skull, ears_y, e, (forehead.w * 0.96, hz + 2.3 * head), (1.0 * head, crown.top - 0.4 * head), tip)
+    else:
+        ears = _cat_ears(skull, ex, ears_y, ez, e)
     front = {"x": 3.7 * slim, "y": yf, "joints": (3, 4),
              "profile": [(20.0 - drop, 0.8, 2.0, 3.4, -1.0), (14.0 - drop, 0.7, 2.3 * slim, 3.1), (9.0 * leg, 0.0, 1.8 * slim, 2.1), (4.8 * leg, -0.1, 1.65 * slim, 1.8),
                          (2.5, -0.5, 1.9, 2.2), (1.5, -1.3, 2.35, 3.2), (0.0, -1.4, 2.4, 3.4)]}
@@ -138,93 +222,9 @@ def _cat_drawing(slim=1.0, head=1.06, wedge=0.0, leg=1.0, body_len=1.0, ear=1.0,
                         (5.6 * leg, 3.2, 1.8 * slim, 2.1), (2.9, 2.7, 1.8, 2.1), (1.6, 1.4, 2.3, 3.2), (0.0, 1.6, 2.4, 3.5)]}
     ty, tz, t = body[-1].y, body[-1].top - 2.2, tail
     path = [(ty + y * t if y > 0 else ty + y, tz + z * t, r) for y, z, r in CAT_TAILS[tail_shape]]
-    eyes = {"x": 3.9 * head * n, "y": hy - 4.4 * head, "z": hz + 1.5 * head, "out": 30, "up": 4, "w": 1.55 * head * eye, "h": 1.65 * head * eye, "rim": 0.32 * head, "lean": 0.0, "inlaid": True,
-            "pupil": (0.42, 0.80), "slant": 14, "glint": 0.24}
-    d = {"body": body, "neck": neck, "head": skull, "ears": ears, "ear_inner": ("P", 0.66), "front": front, "hind": hind, "tail": path, "eyes": eyes,
-         "nose": (1.0 * head, 1.1 * head, 0.5 * head, "P", 0.15), "gait_leg": 20.0, "mouth": "pads", "bones_head": skull, "bones_ear": ears[0]}
-    face = face if "5" in ROUNDS else "round"
-    kitten, siamese = face == "kitten", face == "wedge"
-
-    # which of the four drawn stretches of coat each stretch of the head takes, and where the crown, the brow and the muzzle's root are
-    d["head_rows"], d["face_rings"] = (0, 1, 2, 3), (1, 2, 3)
-    if "1" in ROUNDS:
-        brow, muz = skull[2], 0.75 if kitten else 1.0
-
-        def m(f, top, bottom, w, **kw):                                    # a muzzle's ring: a kitten's is shorter and smaller
-            return h(3.8 + (f - 3.8) * muz, top, bottom * (0.9 if kitten else 1.0), w * (0.86 if kitten else 1.0), **kw)
-
-        tops = (1.7, 0.3, -0.5) if siamese else (0.7, -0.3, -0.6)
-        widths = (3.5, 2.6, 1.8) if siamese else (3.6, 3.0, 1.9)
-        if siamese and "6" in ROUNDS:
-            widths = (3.15, 2.3, 1.65)
-        if "7" in ROUNDS:                                                  # a blunt end: the bridge turns down into it, the chin a little back
-            tops = (*tops[:2], -0.85 if siamese else -1.1)
-        root = m(6.7 + 0.7 * wedge, tops[0], -4.5, widths[0] * n, tw=0.42, bw=0.50, up=0.62, lo=0.30)
-        pads = m(8.1 + 1.2 * wedge, tops[1], -4.1, widths[1] * n, tw=0.50, bw=0.50, up=0.66, lo=0.36)
-        end = m(9.0 + 1.7 * wedge, tops[2], -3.45 if "7" in ROUNDS else -3.1, widths[2] * n, tw=0.55, bw=0.55, up=0.66, lo=0.36)
-        upper, d["head_rows"] = [skull[0], crown, brow], (0, 1, 2, 3, 3)
-        if "2" in ROUNDS:
-            if siamese:                                                    # one straight-sided wedge, one straight line down the nose
-                upper = [skull[0], h(-0.6, 6.0, -4.0, 7.3 * n, tw=0.48, bw=0.50, up=0.64, lo=0.34),
-                         h(2.4, 5.4, -4.6, 6.7 * n, tw=0.48, bw=0.38, up=0.67, lo=0.40),
-                         h(4.7, 3.7, -4.7, 5.8 * n, tw=0.48, bw=0.38, up=0.66, lo=0.42)]
-                if "7" in ROUNDS:
-                    upper = [skull[0], h(-0.6, 6.0, -4.0, 7.2 * n, tw=0.46, bw=0.30, up=0.72, lo=0.60),
-                             h(2.4, 5.4, -4.6, 7.45 * n, tw=0.46, bw=0.28, up=0.72, lo=0.60),
-                             h(4.7, 3.7, -4.7, 6.5 * n, tw=0.46, bw=0.28, up=0.70, lo=0.56)]
-            else:
-                up = 0.4 if kitten else 0.0
-                upper = [skull[0], h(-0.6, 6.0 + up, -4.0, 7.2 * n, tw=0.52, bw=0.50, up=0.65, lo=0.32),
-                         h(2.4, 5.7 + up * 1.5, -4.6, 7.5 * n, tw=0.52, bw=0.40, up=0.65, lo=0.36),
-                         h(4.5, 4.0 + up, -4.7 + up, (7.5 if kitten else 7.2) * n, tw=0.52, bw=0.40, up=0.60, lo=0.34 if kitten else 0.38)]
-            d["head_rows"], d["face_rings"] = (0, 1, 1, 2, 3, 3), (1, 3, 4)
-        skull = [*upper, root, pads, end]
-        k = head * (0.86 if kitten else 1.0)
-        d.update(head=skull, head_fine=(0,), chin=0.30, mouth="cut", lips=_lips(end, head, 0.85 if kitten else 1.0),
-                 nose=(1.1 * k, 1.05 * k, 0.5 * k, "P", 0.15), nose_face=((1, 0), (0.85, -0.3), (0.16, -1), (-0.16, -1), (-0.85, -0.3), (-1, 0)))
-        if face == "kitten":
-            d["lips"] = _lips(end, head * 0.9, 0.9)
-        if "6" in ROUNDS:                                                  # the nose lies on the muzzle's end, its top the end of the bridge's line
-            if siamese:
-                k = head * 0.92
-                d["nose"] = (0.95 * k, 1.0 * k, 0.5 * k, "P", 0.15)
-            d["nose_flat"] = (0.30, (pads.top - end.top) / (pads.y - end.y), 0.14 * head)
-        if "7" in ROUNDS:
-            d["chin"] = 0.12
-            d["nose_flat"] = (0.12, d["nose_flat"][1], 0.19 * head, True)
-            d["lips"] = _lips(end, head * 0.9 if kitten else head, 0.8)
-            if siamese:                                                    # pink, so it shows on every point colour
-                d["lips"] = {**_lips(end, head, 0.8, 0.22), "letter": "P"}
-    if "3" in ROUNDS:
-        big = 1.08 if kitten else 1.0
-        eyes.update(x=3.65 * head * n, out=24, lean=0.25, w=1.74 * head * eye * big, h=1.56 * head * eye * big, rim=0.32 * head, slant=15, sides=14, almond=0.10,
-                    pupil=(0.34, 0.86), pupil_slant=0)
-        if kitten:
-            eyes.update(z=hz + 1.0 * head, rim=0.40 * head, sides=12)
-        if siamese:
-            eyes.update(slant=21, h=1.42 * head * eye, almond=0.16, z=hz + 1.6 * head)
-    if "6" in ROUNDS:
-        if kitten:
-            eyes["pupil"] = (0.58, 0.82)
-        else:                                                              # almonds, not rounds
-            eyes["h"] *= 0.88
-            if not siamese:
-                eyes["slant"] = 16
-    if "7" in ROUNDS and siamese:
-        eyes.update(x=3.25 * head * n, w=eyes["w"] * 1.25, h=eyes["h"] * 1.25, rim=0.34 * head, slant=21, z=hz + 1.4 * head)
-    if "4" in ROUNDS:
-        big = 1.08 if siamese else 1.0
-        ex4 = ex if not siamese else 4.6 * head * n
-        if "6" in ROUNDS:                                                  # the foot stands between the crown's ring and the forehead's: it meets one plane of the skull
-            d["ears"] = _cat_ears(skull, ex4, crown.y - 1.65 * head, ez, e * big, 14, wide=1.2 if siamese else 1.0, thick=0.72, skew=0.05)
-        else:
-            d["ears"] = _cat_ears(skull, ex4, crown.y - 1.7 * head, ez, e * big, 25)
-    if "7" in ROUNDS and siamese:
-        crown, forehead = skull[1], skull[2]
-        e = head * ear
-        tall = crown.top - 2.1 * head + 7.7 * e * 1.08 * 0.88
-        d["ears"] = _wedge_ears(skull, crown.y - 1.65 * head, e, (forehead.w * 0.96, hz + 2.3 * head), (1.0 * head, crown.top - 0.4 * head), (forehead.w * 1.13, tall))
-    return d
+    return {"body": body, "neck": neck, "head": skull, "head_fine": (0,), "chin": 0.12, "ears": ears, "ear_inner": ("P", 0.66), "front": front, "hind": hind,
+            "tail": path, "eyes": _cat_eyes((hy, hz), head, n, eye, face), "gait_leg": 20.0, **_nose_and_mouth(head, face, muzzle[1], muzzle[2]),
+            "bones_head": old, "bones_ear": ((ex, old[1].y - 0.6 * head, ez), (2.75 * e, 0.5 * e, -1.9 * e), (0.2 * e, e, 0))}
 
 
 # how each pattern paints the planes (rows: pet_shapes' text). Letters: A the coat, B the second colour (white), C the third (stripes, points)
@@ -238,11 +238,11 @@ _CAT_COATS = {
     "tuxedo": {"body": ["AABBB", "AAAAB", "AAAAB", "AAAAB", "AAAAA", "AAAAA"], "body_caps": "BA", "neck": ["AAABB", "AAABB"], "head": ["A", "AAAAB", "BAABB", "BBBBB"],
                "head_caps": "AB", "front": ["A", "A", "A", "B", "B", "B"], "hind": ["A", "A", "A", "A", "B", "B", "B"], "tail": ["A"] * 5 + ["B"], "ears": ["A"] * 2},
     # white with big ginger and black patches, a face half and half
-    "calico": {"body": ["BBBBBBBB", "AABBBBBB", "ABBBBCCB", "CBBBBCCC", "CCBBBBAC", "CCBBBAAA"], "body_caps": "BA", "neck": ["ABBBBBCB", "ABBBBBCB"],
+    _CALICO: {"body": ["BBBBBBBB", "AABBBBBB", "ABBBBCCB", "CBBBBCCC", "CCBBBBAC", "CCBBBAAA"], "body_caps": "BA", "neck": ["ABBBBBCB", "ABBBBBCB"],
                "head": ["AABBBCCB", "AAABBCCB", "AABBBBCB", "BBBBB"], "head_caps": "BB", "front": ["B"] * 6, "hind": ["A", "A", "B", "B", "B", "B", "B"],
                "tail": ["C", "C", "A", "A", "C", "C"], "ears": ["A"] * 2, "ears_right": ["C"] * 2},
     # a pale body with dark points: the mask, the ears, the legs and the tail
-    "siamese": {"body": ["A"] * 6, "body_caps": "AA", "neck": ["A"] * 2, "head": ["A", "AAAAA", "CCCCC", "CCCCC"], "head_caps": "AC", "front": ["A", "A", "C", "C", "C", "C"],
+    _SIAMESE: {"body": ["A"] * 6, "body_caps": "AA", "neck": ["A"] * 2, "head": ["A", "AAAAA", "CCCCC", "CCCCC"], "head_caps": "AC", "front": ["A", "A", "C", "C", "C", "C"],
                 "hind": ["A", "A", "C", "C", "C", "C", "C"], "tail": ["C"] * 6, "ears": ["C"] * 2},
 }
 _BANDS = ((-9.0, -6.2, 0.75), (-3.4, -0.4, 0.95), (2.4, 5.4, 0.95), (8.2, 11.2, 0.75), (13.6, 16.0, 0.6))
@@ -250,21 +250,32 @@ _BANDS = ((-9.0, -6.2, 0.75), (-3.4, -0.4, 0.95), (2.4, 5.4, 0.95), (8.2, 11.2, 
 
 def _on_profile(d, z):
     """Where the head's middle line, from the crown to the muzzle's root, stands at the height z, so a mark lands where it is drawn."""
-    profile = d["head"][d["face_rings"][0]:d["face_rings"][2] + 1]
+    profile = d["head"][_CROWN:_ROOT + 1]
     for above, below in zip(profile, profile[1:]):
         if z >= below.top:
             return below.y + (above.y - below.y) * min(1.0, (z - below.top) / (above.top - below.top))
     return profile[-1].y
 
 
+def _mark_scale(d):
+    """The size of the head the marks are drawn on, as a share of the drawing's (6.0 cm from the neck's end up to the crown, 0.7 to the muzzle's root)."""
+    return (d["head"][_CROWN].top - d["head"][_ROOT].top) / (6.0 - 0.7)
+
+
+def _on_face(d, points):
+    """Points (x, z) as drawn, laid on the head's middle line."""
+    k, z0 = _mark_scale(d), d["head"][_ROOT].top
+    return [(x * k, _on_profile(d, z0 + (z - 0.7) * k), z0 + (z - 0.7) * k) for x, z in points]
+
+
 def _letter_m(d):
     """The tabby's M: a middle bar coming to a point towards the nose, and one over each eye's inner corner leaning in at its foot, all running on over the crown."""
-    crown, brow, root = (d["head"][i] for i in d["face_rings"])
-    size = (crown.top - root.top) / (6.0 - 0.7)
+    crown, brow = d["head"][_CROWN], d["head"][_BROW]
+    size, root_top = _mark_scale(d), d["head"][_ROOT].top
     look, over = (0.0, -0.6, 0.8), (brow.y, brow.top)
 
     def at(x, z):
-        z = root.top + (z - 0.7) * size
+        z = root_top + (z - 0.7) * size
         return (x * size, _on_profile(d, z), z)
 
     def top(x):
@@ -272,29 +283,7 @@ def _letter_m(d):
 
     middle = [at(-0.1, 1.5), at(0.1, 1.5), (0.8 * size, *over), top(0.8), top(-0.8), (-0.8 * size, *over)]
     side = [at(1.8, 3.1), at(2.1, 3.1), (3.0 * size, *over), top(3.1), top(2.0), (1.9 * size, *over)]
-    return [(middle, look), (side, look)]
-
-
-def _forehead(d):
-    """The tabby's M: three bars up the forehead, over the brow's edge and on across the crown (a mark for each plane)."""
-    if "6" in ROUNDS:
-        return _letter_m(d)
-    crown, brow, root = (d["head"][i] for i in d["face_rings"])
-    front, above = (0.0, -1.0, 0.5), (0.0, -0.15, 1.0)
-    marks = []
-    if "2" in ROUNDS:                                                           # one outline a bar, seen from above and ahead: the forehead is a curve now
-        size = (crown.top - root.top) / (6.0 - 0.7)
-        for x0, x1, foot in ((-0.11, 0.11, 2.6), (0.24, 0.40, 3.9)):
-            lo, hi, z = brow.w * x0, brow.w * x1, root.top + (foot - 0.7) * size
-            marks.append(([(lo * 0.7, brow.y - 0.3, z), (hi * 0.8, brow.y - 0.3, z), (hi, brow.y, brow.top), (hi, crown.y - 0.3, crown.top),
-                           (lo, crown.y - 0.3, crown.top), (lo, brow.y, brow.top)], (0.0, -0.6, 0.8)))
-        return marks
-    for x0, x1, foot in ((-0.12, 0.12, 0.25), (0.26, 0.42, 0.62)):              # shares of the brow's half width, and how far up from the muzzle's root each starts
-        lo, hi = brow.w * x0, brow.w * x1
-        z = root.top + (brow.top - root.top) * foot
-        marks.append(([(lo * 0.8, brow.y, z), (hi * 0.8, brow.y, z), (hi, brow.y, brow.top - 0.1), (lo, brow.y, brow.top - 0.1)], front))
-        marks.append(([(lo, brow.y + 0.08, brow.top), (hi, brow.y + 0.08, brow.top), (hi, crown.y - 0.3, crown.top), (lo, crown.y - 0.3, crown.top)], above))
-    return marks
+    return [(middle, look, "C"), (side, look, "C")]
 
 
 def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white", c3="dark_brown", iris="corn_green", **build):
@@ -307,59 +296,44 @@ def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white",
         d["stripes" if ps.FINE else "bands"] = bands                      # cut into the body and legs (fine), or laid over the back
         if not ps.FINE:
             d["more"] = [partial(_laid_bands, d)]
-        d["face_marks"] = [(poly, look, "C") for poly, look in _forehead(d)]
+        d["face_marks"] = _letter_m(d)
     colours = {"A": c1, "B": c2, "C": c3, "K": "rubber", "H": "enamel_white", "P": "pink", "E": iris}
     if pattern == "solid" and c1 == "black" or pattern == "tuxedo":
         d["eyes"]["rim_c"] = "R"
     colours["R"] = "rubber"
     coat = dict(_CAT_COATS[pattern])
-    coat["head"] = [coat["head"][i] for i in d["head_rows"]]
-    if "5" in ROUNDS:
-        _cat_markings(d, coat, pattern)
+    coat["head"] = [coat["head"][i] for i in _HEAD_ROWS]
+    _cat_markings(d, coat["head"], pattern)
     return ps.pet(name, colours, d, coat)
 
 
-def _cat_markings(d, coat, pattern):
-    """The faces of the patterned cats: a narrow blaze for the tuxedo and the calico, a mask round the eyes and down the nose for the siamese."""
-    crown, brow, root = (d["head"][i] for i in d["face_rings"])
-    k, z0 = (crown.top - root.top) / (6.0 - 0.7), root.top
-    ahead = (0.0, -1.0, 0.5)
-
-    on_profile = partial(_on_profile, d)
-
-    def poly(points):
-        return [(x * k, on_profile(z0 + (z - 0.7) * k), z0 + (z - 0.7) * k) for x, z in points]
-
-    rows = coat["head"]
+def _cat_markings(d, rows, pattern):
+    """The faces of the patterned cats: a white blaze for the tuxedo and the calico, a mask round the eyes and down the nose for the siamese. rows: the head's coat."""
     if pattern == "tuxedo":
         rows[-3:] = ["AAABB", "BBBBB", "BBBBB"]
-        d["face_marks"] = [(poly(((-0.2, 3.5), (0.2, 3.5), (2.1, 0.55), (2.1, 0.1), (-2.1, 0.1), (-2.1, 0.55))), ahead, "B")]
-    elif pattern == "calico":
+        d["face_marks"] = [(_on_face(d, ((-0.2, 3.5), (0.2, 3.5), (2.1, 0.55), (2.1, 0.1), (-2.1, 0.1), (-2.1, 0.55))), (0.0, -1.0, 0.5), "B")]
+    elif pattern == _CALICO:
         # eight letters: upper bevel, side, lower bevel (left, orange), bottom, lower, side, upper bevel (right, black), top
         rows[:] = [rows[0], *(r[:7] + "A" for r in rows[1:-2]), *rows[-2:]]
         rows[-3] = "AABBBBCA"
-        half = [(-4.4, on_profile(root.top - 0.3), root.top - 0.3), (0.0, on_profile(root.top - 0.3), root.top - 0.3), (0.0, brow.y, brow.top),
-                (0.0, crown.y, crown.top), (-4.4, crown.y, crown.top), (-4.4, brow.y, brow.top)]
-        if "6" in ROUNDS:                                                  # no corners on the brow's crease: they left a sliver
-            half = [half[0], half[1], *half[3:5]]
-        d["face_marks"] = [(half, (0.0, -0.6, 0.8), "C"),
-                           (poly(((-0.2, 3.8), (0.25, 3.8), (2.0, 0.55), (2.0, 0.1), (-2.0, 0.1), (-2.0, 0.55))), ahead, "B")]
-        if "6" in ROUNDS:                                                  # the white runs on up as a narrow band between the black and the orange
-            band = 0.6 / k
-            blaze = [(-band * k, crown.y, crown.top), (band * k, crown.y, crown.top), (band * k, brow.y - 0.6 * k, brow.top - 0.7 * k),
-                     *poly(((2.0, 0.55), (2.0, 0.1), (-2.0, 0.1), (-2.0, 0.55))), (-band * k, brow.y - 0.6 * k, brow.top - 0.7 * k)]
-            d["face_marks"][1] = (blaze, (0.0, -0.6, 0.8), "B")
-    elif pattern == "siamese":
-        d["face_marks"] = [(poly(((-6.4, 0.2), (-6.2, 3.3), (-4.4, 4.3), (-2.0, 4.3), (0.0, 3.6), (2.0, 4.3), (4.4, 4.3), (6.2, 3.3), (6.4, 0.2))), ahead, "C")]
-        rows[-3] = "CCCCC"
-        if "6" in ROUNDS:                                                  # one plane a side: round the eyes and down the cheek
-            del d["face_marks"]
-            rows[-3] = "AAAAA"
-            f = brow.y
-            d["mask"] = ([((0.0, f + 0.3 * k, root.top - 0.7 * k), (0.2, -1.0, 0.3))], "C")
-            if "7" in ROUNDS:
-                widest = d["head"][2]
-                d["mask"] = ([((0.0, widest.y + 2.4 * k, widest.bottom + 0.65 * (widest.top - widest.bottom)), (0.0, -1.0, 0.25))], "C")
+        _calico_face(d)
+    elif pattern == _SIAMESE:
+        rows[-3] = "AAAAA"
+        forehead, k = d["head"][_CROWN + 1], _mark_scale(d)
+        at = (0.0, forehead.y + 2.4 * k, forehead.bottom + 0.65 * (forehead.top - forehead.bottom))
+        d["mask"] = ([(at, (0.0, -1.0, 0.25))], "C")                     # one plane a side: round the eyes and down the cheek
+
+
+def _calico_face(d):
+    """Half the face black, and the white running up from the muzzle as a narrow band between the black and the orange."""
+    crown, brow, root = d["head"][_CROWN], d["head"][_BROW], d["head"][_ROOT]
+    k, look = _mark_scale(d), (0.0, -0.6, 0.8)
+    low = root.top - 0.3
+    half = [(-4.4, _on_profile(d, low), low), (0.0, _on_profile(d, low), low), (0.0, crown.y, crown.top), (-4.4, crown.y, crown.top)]
+    band, waist = 0.6 / k, (brow.y - 0.6 * k, brow.top - 0.7 * k)
+    blaze = [(-band * k, crown.y, crown.top), (band * k, crown.y, crown.top), (band * k, *waist),
+             *_on_face(d, ((2.0, 0.55), (2.0, 0.1), (-2.0, 0.1), (-2.0, 0.55))), (-band * k, *waist)]
+    d["face_marks"] = [(half, look, "C"), (blaze, look, "B")]
 
 
 def _laid_bands(d, ctx, p, tree):
@@ -371,8 +345,8 @@ CATS = {
     "cat_black":   make_cat("CatBlack", c1="black", iris="paint_yellow", tail_shape="sweep"),
     "cat_orange":  make_cat("CatOrange", c1="orange_cat"),
     "cat_tuxedo":  make_cat("CatTuxedo", pattern="tuxedo", c1="black", iris="paint_yellow", tail_shape="question"),
-    "cat_calico":  make_cat("CatCalico", pattern="calico", c1="orange_cat", c3="black", tail_shape="sweep"),
-    "cat_siamese": make_cat("CatSiamese", face="wedge", pattern="siamese", c1="cream", c3="dark_brown", iris="tile_blue", size=1.05, slim=0.94, wedge=1.0, ear=1.10, tail_shape="straight"),
+    "cat_calico":  make_cat("CatCalico", pattern=_CALICO, c1="orange_cat", c3="black", tail_shape="sweep"),
+    "cat_siamese": make_cat("CatSiamese", face=_WEDGE, pattern=_SIAMESE, c1="cream", c3="dark_brown", iris="tile_blue", size=1.05, slim=0.94, wedge=1.0, ear=1.10, tail_shape="straight"),
     "cat_grey":    make_cat("CatGrey", c1="grey_cat", slim=1.08, iris="paint_yellow", tail_shape="question"),
-    "cat_kitten":  make_cat("CatKitten", face="kitten", pattern="tabby", c1="cream", c3="tan", iris="tile_blue", size=0.55, head=1.24, leg=0.86, body_len=0.88, eye=1.12, ear=0.82, tail=0.72, tail_shape="straight"),
+    "cat_kitten":  make_cat("CatKitten", face=_KITTEN, pattern="tabby", c1="cream", c3="tan", iris="tile_blue", size=0.55, head=1.24, leg=0.86, body_len=0.88, eye=1.12, ear=0.82, tail=0.72, tail_shape="straight"),
 }

@@ -184,21 +184,6 @@ def pebble(p, bm, centre, radius, letter, n=6):
     p.loft(bm, rings, [letter] * 3, letter * 2)
 
 
-def make_mouth(ctx, p, d, row):
-    """A cat's two lip pads and chin. row: the muzzle's coat row (five or eight letters)."""
-    tip = d["head"][-1]
-    row = row * 5 if len(row) == 1 else row
-    lip, under = (row[2], row[4]) if len(row) == 5 else (row[1], row[3])
-    w, h = tip.w, tip.top - tip.bottom
-
-    def pads(bm):
-        p.begin()
-        for s in (1, -1):
-            pebble(p, bm, (s * w * 0.42, tip.y - 0.02 * h, tip.bottom + h * 0.42), (w * 0.50, h * 0.36, h * 0.35), lip)
-        pebble(p, bm, (0, tip.y + h * 0.22, tip.bottom + h * 0.02), (w * 0.46, h * 0.38, h * 0.26), under)
-    ctx.make("mouth", pads, p.next, ["Head"], sub=0, smooth=False)
-
-
 def make_cheeks(ctx, p, d, letter):
     """A point of fur at each cheek, down and back from the widest ring of the face."""
     from mathutils import Vector
@@ -668,7 +653,7 @@ NOSE_FACE = ((1, 0), (0.95, -0.45), (0.35, -1), (-0.35, -1), (-0.95, -0.45), (-1
 
 def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4, shape=NOSE_FACE, flat=None):
     """The nose pad: a wedge on the top of the muzzle's end, wide above and narrow below; its front stands `out` of d in front of the muzzle. flat: (lean, rise, proud)
-    lays it on a muzzle's end that leans back by `lean`, its top running on from a bridge that climbs by `rise`, its front only `proud` cm in front."""
+    lays it, with a blunt front only `proud` cm forward, on a muzzle's end that leans back by `lean`, its top running on from a bridge that climbs by `rise`."""
     from mathutils import Vector
     top = tip.top + 0.25 - drop
 
@@ -679,11 +664,10 @@ def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4, shape=NOSE_FACE, 
         rings = [[Vector((x * f, y, top - h * 0.4 + (z + h * 0.4) * f)) * CM for x, z in face]
                  for y, f in ((tip.y + d, 1.0), (tip.y, 1.0), (tip.y - d * out * 0.65, 0.86), (tip.y - d * out, 0.55))]
         if flat:
-            lean, rise, proud, *rounded = flat
-            ahead = ((tip.y - proud * 0.6, 0.9), (tip.y - proud, 0.55)) if rounded else ((tip.y - proud, 0.85),)          # a blunt end
+            lean, rise, proud = flat
             rings = [[Vector((x * f, y + lean * (h * 0.4 - (z + h * 0.4) * f - 0.04),
                               tip.top + 0.04 - h * 0.4 + (z + h * 0.4) * f + rise * max(0.0, y - tip.y))) * CM for x, z in face]
-                     for y, f in ((tip.y + d, 1.0), *ahead)]
+                     for y, f in ((tip.y + d, 1.0), (tip.y - proud * 0.6, 0.9), (tip.y - proud, 0.55))]
         p.loft(bm, rings, [letter] * (len(rings) - 1), letter * 2)
     ctx.make("nose", build, p.next, ["Head"], sub=0, smooth=False)
 
@@ -916,9 +900,7 @@ def scaled(d, k):
         d["bones_head"] = [SimpleNamespace(**{**vars(r), "y": r.y * k, "top": r.top * k, "bottom": r.bottom * k, "w": r.w * k}) for r in d["bones_head"]]
         d["bones_ear"] = tuple(tuple(v * k for v in vec) for vec in d["bones_ear"])
     if "nose_flat" in d:
-        d["nose_flat"] = (*d["nose_flat"][:2], d["nose_flat"][2] * k, *d["nose_flat"][3:])
-    if "mask" in d:
-        d["mask"] = ([(tuple(v * k for v in at), normal) for at, normal in d["mask"][0]], d["mask"][1])
+        d["nose_flat"] = (*d["nose_flat"][:2], d["nose_flat"][2] * k)
     if "lips" in d:
         d["lips"] = {**d["lips"], "outline": [(x * k, z * k) for x, z in d["lips"]["outline"]], "width": d["lips"]["width"] * k}
     d["gait_leg"] = d["gait_leg"] * k
@@ -1014,7 +996,7 @@ def _fine_head(p, d, coat):
 
     def build(bm):
         rings, source = more_rings(d["head"], d.get("head_fine", (0, 3)))
-        sections = [fine_points(q, d.get("head_bulge", 0.03)) for q in rings]
+        sections = [fine_points(q, 0.03) for q in rings]
         for q in sections[-1]:                                       # the muzzle's end leans back under the nose, down to a chin (still flat)
             q.y += d.get("chin", 0.0) * (rings[-1].top * CM - q.z)
         p.begin()
@@ -1126,11 +1108,9 @@ def _plain_leg(p, d, coat):
 
 
 def _fine_face(ctx, p, d, coat):
-    """The mouth and the cheeks, which only the finer build has."""
+    """The cheeks, which only the finer build has."""
     if not FINE:
         return
-    if d["mouth"] == "pads":
-        make_mouth(ctx, p, d, coat["head"][-1])
     if d.get("cheeks"):
         make_cheeks(ctx, p, d, row_letters(coat["head"][2], 8)[2])
 

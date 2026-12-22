@@ -143,7 +143,7 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
     crown = face[1]
     out = {"body": trunk, "neck": collar, "head": face, "ears": _ears(ears, crown, ear_k * head), "ear_inner": ear_inner, "front": front, "hind": hind, "tail": path, "eyes": eyes,
            "nose": (mw * 0.56 * head * nose, 2.7 * head * nose, 1.5 * head, "K"), "gait_leg": leg + 3.0}
-    out.update(mane=mane, mouth="lips" if lips else "shut", cheeks=bool(mane))
+    out.update(mane=mane, cheeks=bool(mane))
     if not lips:
         out["lip"] = _mouth(face, head, out["nose"][1])
     if lips:
