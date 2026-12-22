@@ -241,16 +241,18 @@ export class Viewer {
     if (this.root) {
       this.scene.remove(this.root);
       const seen = new Set();
+      const textures = new Set(); // the originals too: a painted or faded material has copies in their place
       this.root.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
         const mats = Array.isArray(o.material) ? o.material : [o.material].filter(Boolean);
         for (const m of mats) {
           if (seen.has(m)) continue;
           seen.add(m);
-          for (const k of ['map', 'emissiveMap']) if (m[k]) m[k].dispose();
+          for (const t of [m.map, m.emissiveMap, m.userData.basePalette, m.userData.baseGlow]) if (t) textures.add(t);
           m.dispose();
         }
       });
+      for (const t of textures) t.dispose();
       this.root = null;
     }
   }
@@ -398,16 +400,20 @@ export class Viewer {
 
   setLights(on) { this.lightsOn = on; this._applyLights(); }
 
-  // Even light: as with the lights off, without changing the choice (the panel asks for it while colours are being picked).
+  // Even light: the room is not dimmed while colours are being picked. The model's lamps stay on, weaker, so that they do not bleach the colours beside them.
   setEvenLight(on) { this.evenLight = on; this._applyLights(); }
+
+  _lampShare() { return this.evenLight ? 0.2 : 1; }
 
   // Lights on: the room gets dim enough for them to show. Lights off: back to the even light the palette colours are judged in.
   _applyLights() {
-    const lit = this.lightsOn && !this.evenLight;
-    const dim = lit && this.lights.length ? 0.28 : 1;
+    const dim = this.lightsOn && !this.evenLight && this.lights.length ? 0.28 : 1;
     for (const [l, v] of this.ambient) l.intensity = v * dim;
     const open = Object.values(this.parts).some((p) => p.kind !== 'spin' && p.target > 0.5);
-    for (const l of this.lights) l.light.visible = lit && (l.when !== 'door_open' || open);
+    for (const l of this.lights) {
+      l.light.visible = this.lightsOn && (l.when !== 'door_open' || open);
+      l.light.intensity = l.base * this._lampShare();
+    }
   }
 
   // ---- options ---------------------------------------------------------------------------------------------------------------------------
@@ -514,15 +520,19 @@ export class Viewer {
       const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t;
       down = null;
       if (moved > 5 || dt > 500) return; // a drag, not a click
-      const hit = this._hitAt(e);
-      if (hit?.role) this.togglePart(hit.role);
-      if (hit && hit.swatch !== null) this.onPick(hit.swatch);
+      this._tap(this._hitAt(e));
     });
     this.canvas.addEventListener('pointermove', (e) => {
       if (e.buttons || e.pointerType === 'touch') return;
       this._hoverPending = e;
     });
     this.canvas.addEventListener('pointerleave', () => { this._hoverPending = null; this._setHover(null); });
+  }
+
+  // A tap does one thing: a moving part opens or closes, anything else picks its colour (a door's colour is picked in the list).
+  _tap(hit) {
+    if (hit?.role) this.togglePart(hit.role);
+    else if (hit && hit.swatch !== null) this.onPick(hit.swatch);
   }
 
   _setHover(hit) {
@@ -657,7 +667,7 @@ export class Viewer {
   _flickerLights() {
     if (!this.lights.length) return;
     const t = performance.now() / 1000;
-    for (const l of this.lights) if (l.flicker) l.light.intensity = l.base * (0.8 + 0.2 * Math.sin(t * 23 + l.phase) * Math.sin(t * 7.3 + l.phase * 2));
+    for (const l of this.lights) if (l.flicker) l.light.intensity = l.base * this._lampShare() * (0.8 + 0.2 * Math.sin(t * 23 + l.phase) * Math.sin(t * 7.3 + l.phase * 2));
   }
 
   _frame() {

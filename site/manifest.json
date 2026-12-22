@@ -499,7 +499,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Patches and head",
+     "part": "Markings",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -599,7 +599,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Sides and muzzle",
+     "part": "Markings",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -1124,7 +1124,7 @@
      "hex": "#7A4A2E"
     },
     {
-     "part": "Breast and back",
+     "part": "Breast to tail",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -1674,7 +1674,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Head and legs",
+     "part": "Both ends and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -2299,7 +2299,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Head and spots",
+     "part": "Body and spots",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -2473,7 +2473,7 @@
      "hex": "#2B3A55"
     },
     {
-     "part": "Head and legs",
+     "part": "Head end and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -2515,7 +2515,7 @@
      "hex": "#6B3A28"
     },
     {
-     "part": "Head and legs",
+     "part": "Front end and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -2645,7 +2645,7 @@
      "hex": "#4A3322"
     },
     {
-     "part": "Snout and legs",
+     "part": "Snout end and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -2978,7 +2978,7 @@
      "hex": "#E08A3C"
     },
     {
-     "part": "Chest and socks",
+     "part": "Patches and socks",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -3357,7 +3357,7 @@
      ]
     },
     {
-     "part": "Stripes and ears",
+     "part": "Stripes and head markings",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -3583,12 +3583,12 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "Ruff and blaze",
+     "part": "Ruff and markings",
      "swatch": 149,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Chest and feet",
+     "part": "Underside and feet",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -5579,7 +5579,7 @@
      "hex": "#E8DDBE"
     },
     {
-     "part": "Belly and throat",
+     "part": "Underside and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -5659,7 +5659,7 @@
      "hex": "#C49A5E"
     },
     {
-     "part": "Belly and throat",
+     "part": "Underside and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -5747,7 +5747,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Belly and throat",
+     "part": "Underside and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -5825,7 +5825,7 @@
      "hex": "#E08A3C"
     },
     {
-     "part": "Belly and muzzle",
+     "part": "Underside and markings",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -5926,7 +5926,7 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Tail and feet",
+     "part": "Bare skin",
      "swatch": 16,
      "hex": "#EFB3AC"
     }
@@ -5994,7 +5994,7 @@
      "hex": "#8C8C88"
     },
     {
-     "part": "Mask and tail rings",
+     "part": "Markings",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -6596,7 +6596,7 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Base and handles",
+     "part": "Trim and dispenser recess",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -6860,7 +6860,7 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "Inside and handle",
+     "part": "Inside and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -6945,7 +6945,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Stovetop and knobs",
+     "part": "Stovetop and fittings",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -7012,7 +7012,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Base and lever",
+     "part": "Trim and slots",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -7280,7 +7280,7 @@
      "hex": "#B8BBBE"
     },
     {
-     "part": "Insides and control panel",
+     "part": "Tray insides and controls",
      "swatch": 130,
      "hex": "#5C6066"
     },
@@ -7501,7 +7501,7 @@
      "hex": "#B8BBBE"
     },
     {
-     "part": "Base and faucet panel",
+     "part": "Base and panels",
      "swatch": 130,
      "hex": "#5C6066"
     },
@@ -8663,7 +8663,7 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Plinth and buttons",
+     "part": "Plinth and playing parts",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -9255,7 +9255,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Legs and gutter",
+     "part": "Frame and gutter",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -26442,7 +26442,7 @@
      "hex": "#A9784A"
     },
     {
-     "part": "Muzzle and belly",
+     "part": "Patches",
      "swatch": 17,
      "hex": "#E8DDBE"
     }
@@ -28502,7 +28502,7 @@
      "hex": "#B8443B"
     },
     {
-     "part": "Handle and latches",
+     "part": "Handle and hardware",
      "swatch": 3,
      "hex": "#4A525A"
     },
@@ -29469,7 +29469,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Meter ring and fittings",
+     "part": "Meter and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -29507,7 +29507,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Crossarms and cap",
+     "part": "Crossarms and pole ends",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -29551,7 +29551,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Crossarms and cap",
+     "part": "Crossarms and pole ends",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -29595,7 +29595,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Crossarms and cap",
+     "part": "Crossarms and pole ends",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -29701,12 +29701,12 @@
    "lights": 1,
    "paintable": [
     {
-     "part": "Top and base",
+     "part": "Plates and lining",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Body and legs",
+     "part": "Body and fittings",
      "swatch": 7,
      "hex": "#1B1B1E"
     }
@@ -37026,7 +37026,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Writing and pens",
+     "part": "Writing and small parts",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -38292,7 +38292,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Dial and handle",
+     "part": "Dial and fittings",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -76728,7 +76728,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Handles and rose",
+     "part": "Handles and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -81533,7 +81533,7 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Ring and legs",
+     "part": "Trim and legs",
      "swatch": 81,
      "hex": "#6E4FA0"
     },

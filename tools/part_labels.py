@@ -27,10 +27,12 @@ def _role_label(role):
     """The label of one role on its own."""
     if role in FIXED:
         return FIXED[role]
-    number = re.search(r"_?(\d+)$", role)
-    stem = role[:number.start()] if number else role
+    stem = role.rstrip("0123456789")
+    number = role[len(stem):]
+    if number:
+        stem = stem.removesuffix("_")
     if stem == "ShipLeg":
-        return f"Landing leg {number[1]}"
+        return f"Landing leg {number}"
     words = re.sub(r"([a-z])([A-Z])", r"\1 \2", stem.replace("_", " ")).split()
     side = SIDES.get(words[-1]) if len(words) > 1 else None
     if side:
@@ -40,7 +42,7 @@ def _role_label(role):
     label = " ".join(w.lower() for w in words)
     if side:
         label = f"{side} {label}"
-    return _sentence(f"{label} {number[1]}" if number else label)
+    return _sentence(f"{label} {number}" if number else label)
 
 
 def _group(label):

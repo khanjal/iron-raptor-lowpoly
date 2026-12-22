@@ -354,10 +354,9 @@ function closeViewer(updateHash = true) {
   for (const c of document.querySelectorAll('.card.current')) c.classList.remove('current');
 }
 
-// Where the settings are scrolled to: in the panel on a phone and in an expanded viewer, in the whole viewer beside the grid.
-const scrollers = () => [$('viewer'), document.querySelector('.panel')];
-const scrollPlace = () => scrollers().map((e) => e.scrollTop);
-const scrollTo = (place) => scrollers().forEach((e, i) => { e.scrollTop = place[i]; });
+// Where the settings are scrolled to: always in the panel, the model above or beside it stays put.
+const scrollPlace = () => document.querySelector('.panel').scrollTop;
+const scrollTo = (place) => { document.querySelector('.panel').scrollTop = place; };
 
 // What the buttons and the hint cover of a stage this high: the model is framed between them.
 function taken(height) {
@@ -372,7 +371,7 @@ async function showAsset(a) {
   $('viewer').hidden = false;
   $('layout').classList.add('has-viewer');
   setMax(state.max);
-  const place = sameFamily ? scrollPlace() : [0, 0]; // another version of the model keeps the place in the settings
+  const place = sameFamily ? scrollPlace() : 0; // another version of the model keeps the place in the settings
   if (matchMedia('(max-width: 62rem)').matches) document.body.style.overflow = 'hidden';
   $('filters').classList.remove('open');
   document.title = a.name + ' · Iron Raptor Lowpoly';

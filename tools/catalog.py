@@ -13,11 +13,11 @@ OFFICE_PY = "office.py"
 INSECT_BROWN_TAGS = "wild garden insect bug brown tiny"
 CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
 FRIDGE_TYPE = "appliances/kitchen/fridge"
-CAT_PALE = "Chest and socks"        # the tabby's pale part (art/data/part_names.json names it the same)
+CAT_PALE = "Patches and socks"        # the tabby's pale part (art/data/part_names.json names it the same)
 SOFA_TYPE = "furniture/seating/sofa"
 DEER_SUMMER = "Summer red-brown"
 DEER_WINTER = "Winter gray-brown"
-DEER_PALE = "Belly and throat"
+DEER_PALE = "Underside and muzzle"
 DEER_MARKS = "Face and ear markings"
 CAT_TYPE = "animals/pet/cat"
 BLACK_AND_WHITE, BLACK_AND_TAN, BROWN_AND_WHITE, RED_AND_WHITE = "Black and white", "Black and tan", "Brown and white", "Red and white"
@@ -401,12 +401,12 @@ PAINTS = {
     "GN_DeerBuck_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Antlers": "horn_cream", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
     "GN_DeerFawn_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Spots and tail": "paint_white", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
     "GN_Bear_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Muzzle": "tan", "Ear linings": "dark_brown"}, "presets": {"Cinnamon": {"set": {"Coat": "#8A4B2A"}}, "Blonde": {"set": {"Coat": "#C9A36A"}}}},
-    "GN_Raccoon_faceted_01": {"base": "Gray", "parts": {"Coat": "fur_grey", "Mask and tail rings": "black", "Face": "paint_white"}, "presets": {"Pale": {"set": {"Coat": "#C4BEB0"}}, "Dark": {"set": {"Coat": "#55534F"}}}},
-    "GN_Opossum_faceted_01": {"base": "Gray", "parts": {"Coat": "grey_cat", "Face": "paint_white", "Legs": "alien_dark", "Tail and feet": "pink"}, "presets": {"Pale": {"set": {"Coat": "#C9C6BE"}}, "Dark": {"set": {"Coat": "#4A4A4E"}}}},
+    "GN_Raccoon_faceted_01": {"base": "Gray", "parts": {"Coat": "fur_grey", "Markings": "black", "Face": "paint_white"}, "presets": {"Pale": {"set": {"Coat": "#C4BEB0"}}, "Dark": {"set": {"Coat": "#55534F"}}}},
+    "GN_Opossum_faceted_01": {"base": "Gray", "parts": {"Coat": "grey_cat", "Face": "paint_white", "Legs": "alien_dark", "Bare skin": "pink"}, "presets": {"Pale": {"set": {"Coat": "#C9C6BE"}}, "Dark": {"set": {"Coat": "#4A4A4E"}}}},
     "GN_Skunk_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Stripes and tail": "paint_white"}, "presets": {"Brown": {"set": {"Coat": "#5A3A28"}}, "Pale": {"set": {"Coat": "#9A8A72"}}}},
     # coats of the pets and the farm animals: real ones, palette swatches only (the game's export bakes them)
     "GN_DogCollie_faceted_01": _coat_paints("Tricolor",
-        {"Coat": ("black", "black_b", "black_c"), "Legs": "tan_b", "Ruff and blaze": "white_b", "Chest and feet": "paint_white", "Face points": ("tan", "tan_c", "tan_d")},
+        {"Coat": ("black", "black_b", "black_c"), "Legs": "tan_b", "Ruff and markings": "white_b", "Underside and feet": "paint_white", "Face points": ("tan", "tan_c", "tan_d")},
         {
             BLACK_AND_TAN: (("hair_black", "tan", "hair_black", "tan", "tan"),),
             BROWN_AND_WHITE: (("brown_coat", "paint_white", "paint_white", "paint_white", "paint_white"), {"tan_c": "brown_coat", "tan_d": "brown_coat", "rubber_b": "pink"}),
@@ -423,7 +423,7 @@ PAINTS = {
             "Light blue merle": (("hair_grey", "grey_suit", None, None), {"grey_suit": "fur_grey"}),
         }),
     "GN_DogCollieBrindle_faceted_01": _coat_paints("Tan brindle",
-        {"Coat": ("tan", "tan_b"), "Stripes and ears": "dark_brown", "Trim": "paint_white", "Belly": "cream"},
+        {"Coat": ("tan", "tan_b"), "Stripes and head markings": "dark_brown", "Trim": "paint_white", "Belly": "cream"},
         {
             "Dark brindle": (("dark_brown", "hair_black", None, "fabric_brown"), {"brown_coat": "dark_brown"}),
             "Red brindle": (("copper", "rust_dark", None, "tan"), {"brown_coat": "rust_dark"}),
@@ -529,7 +529,7 @@ PAINTS = {
             "Buckskin": (("tan", None, None), {"wood_dark": "teddy"}),
         }),
     "GN_Cow_faceted_01": _coat_paints(BLACK_AND_WHITE,
-        {"Coat": "paint_white", "Patches and head": "black", "Muzzle and udder": "pink"},
+        {"Coat": "paint_white", "Markings": "black", "Muzzle and udder": "pink"},
         {
             "Black": (("hair_black", "black", "rubber"),),
             RED_AND_WHITE: ((None, "rust_dark", None),),
@@ -546,7 +546,7 @@ PAINTS = {
             "White": (("linen", "pink"),),
         }),
     "GN_Goat_faceted_01": _coat_paints(BROWN_AND_WHITE,
-        {"Coat": "brown_coat", "Sides and muzzle": "paint_white"},
+        {"Coat": "brown_coat", "Markings": "paint_white"},
         {
             "White": (("enamel_white", "linen"),),
             BLACK_AND_WHITE: (("hair_black", None),),
@@ -572,7 +572,7 @@ PAINTS = {
             "Lavender": (("hair_grey", "fur_grey"),),
         }),
     "GN_Fox_faceted_01": _coat_paints("Red",
-        {"Coat": "orange_cat", "Belly and muzzle": "paint_white", "Stockings and ear tips": "black"},
+        {"Coat": "orange_cat", "Underside and markings": "paint_white", "Stockings and ear tips": "black"},
         {
             "Silver": (("alien_dark", "concrete", None),),
             "Cross": (("brown_coat", "tan", None),),
@@ -717,8 +717,9 @@ _NT_WINTER = _fungus("Straw", ("Gray", "Brown"), ("Straw", "straw", "wood_grey",
                      ("Plume tips", "wood_light", "hair_grey", "fabric_brown"),
                      ("Plumes", "fabric_brown", "wood_grey", "dark_brown"))
 OLD_WOOD = "Old wood"
+DARK_LEAVES = "Dark leaves"
 _NT_CATTAIL = [("Leaves", "plant_green", "golden", "tan"), ("Pale leaves and stems", "corn_leaf", "straw", "wood_light"),
-               ("Dark leaves", "leaf_dark", "tan", "dead_wood"), ("Spikes", "brown_coat", "dark_brown", "fabric_brown")]
+               (DARK_LEAVES, "leaf_dark", "tan", "dead_wood"), ("Spikes", "brown_coat", "dark_brown", "fabric_brown")]
 def _cattail_gone():
     """The cattail going to seed: its stripped heads have no box of their own, the templates darken them."""
     spec = _fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Seed fluff", "cream", "linen", "wallpaper"))
@@ -812,7 +813,7 @@ _NT_SEASON_SWAPS = {
               "fabric_green": "alien_grey", "siding_green": "label_white"},
 }
 _NT_PETALS, _NT_SHADE, _NT_CENTRE, _NT_SEEDS = "Petals", "Petal shade", "Flower centers", "Seed heads"
-_NT_PART_OF = {"grass": "Leaves", "corn_leaf": "Light leaves", "leaf_dark": "Dark leaves", "corn_green": "Stems",
+_NT_PART_OF = {"grass": "Leaves", "corn_leaf": "Light leaves", "leaf_dark": DARK_LEAVES, "corn_green": "Stems",
                "fabric_green": "Dusty leaves", "siding_green": "Pale leaves", "label_red": _NT_PETALS, "wing_blue": _NT_PETALS,
                "pink": _NT_PETALS, "alien_violet": _NT_PETALS, "label_white": _NT_PETALS, "paint_yellow": _NT_PETALS,
                "golden": _NT_SHADE, "cream": _NT_SHADE, "rust": _NT_SEEDS, "rust_dark": "Seed shade", "fabric_brown": _NT_SEEDS,
@@ -966,7 +967,7 @@ _NT_PART_OF.update({"pine": "Deep leaves", "rust_dark": "Canes", "berry_red": "U
                     "dirt": "Earth", "wood_dark": "Clods", "straw": "Dry blades", "rock": "Stones", "concrete": "Light stones",
                     "leather_brown": "Light needles", "dark_brown": "Cones"})
 _NT_PART_OF_KIND.update({
-    "LeafLitter": {"food_orange": "Light leaves", "rust": "Medium leaves", "fabric_brown": "Dark leaves"},
+    "LeafLitter": {"food_orange": "Light leaves", "rust": "Medium leaves", "fabric_brown": DARK_LEAVES},
     "Twigs": {"wood_grey": "Weathered sticks", "wood_light": "Broken ends"},
     "Gravel": {"tan": "Sandy stones", "dead_wood": "Dark stones"},
     "PineNeedles": {"fabric_brown": "Needles", "rust": "Rusty needles", "wood_dark": "Cone scales", "tan": "Cone tips"},

@@ -153,11 +153,12 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: .85rem
 .badge { font-size: .72rem; padding: 0 .4rem; border-radius: 4px; background: var(--chip); border: 1px solid var(--line); color: var(--muted); }
 
 /* viewer */
-.viewer { position: sticky; top: 3.7rem; max-height: calc(100vh - 3.7rem); overflow: auto; border-left: 1px solid var(--line); background: var(--panel); }
+/* the model stays in view and only the settings under it scroll */
+.viewer { position: sticky; top: 3.7rem; max-height: calc(100vh - 3.7rem); display: flex; flex-direction: column; overflow: hidden; border-left: 1px solid var(--line); background: var(--panel); }
 .viewer[hidden], .viewer.max[hidden] { display: none; }   /* .max sets a display of its own further down: without its own rule a closed viewer stayed on screen */
 .stage {
   position: relative;
-  aspect-ratio: 4 / 3; width: 100%;
+  aspect-ratio: 4 / 3; width: 100%; max-height: 50vh; flex: none;
   background: radial-gradient(circle at 50% 40%, var(--stage-a), var(--stage-b));
   touch-action: none;
 }
@@ -171,10 +172,10 @@ details.more > summary { cursor: pointer; color: var(--muted); font-size: .85rem
   background: color-mix(in srgb, var(--panel) 85%, transparent); color: var(--muted);
 }
 .status:empty { display: none; }
-.panel { padding: 1rem; }
+.panel { padding: 1rem; flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 /* maximised: the viewer covers the page under the header, the stage takes all the room and the details sit in a column beside it (below it on a phone) */
 .viewer.max { position: fixed; z-index: 35; top: 3.7rem; left: 0; right: 0; bottom: 0; max-height: none; border: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem); grid-template-rows: minmax(0, 1fr); overflow: hidden; }
-.viewer.max .stage { aspect-ratio: auto; height: 100%; }
+.viewer.max .stage { aspect-ratio: auto; height: 100%; max-height: none; }
 .viewer.max .panel { overflow: auto; border-left: 1px solid var(--line); }
 .panel h2#v-name { font-size: 1.3rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -280,7 +281,7 @@ footer { padding: 1rem; color: var(--muted); font-size: .85rem; border-top: 1px 
     position: fixed; z-index: 40; inset: 0 0 auto; height: 100vh; height: 100dvh; max-height: none; border: 0;
     display: flex; flex-direction: column; overflow: hidden;
   }
-  .stage, .viewer.max .stage { aspect-ratio: auto; height: auto; flex: 0 0 42%; min-width: 0; min-height: 0; }   /* min-height: else the canvas keeps an expanded stage big */
+  .stage, .viewer.max .stage { aspect-ratio: auto; height: auto; max-height: none; flex: 0 0 42%; min-width: 0; min-height: 0; }   /* min-height: else the canvas keeps an expanded stage big */
   .viewer.max .stage { flex-basis: 60%; }   /* expanded: a bigger model, still with room to use the settings */
   .panel, .viewer.max .panel { flex: 1; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; border-left: 0; }
   .top { gap: .5rem; padding: .5rem .7rem; }

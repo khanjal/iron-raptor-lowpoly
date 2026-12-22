@@ -6,7 +6,7 @@
  },
  "GN_Ladybug_01": {
   "$main": "Wing covers",
-  "black": "Head and spots"
+  "black": "Body and spots"
  },
  "GN_Grasshopper_01": {
   "$main": "Body",
@@ -37,7 +37,7 @@
   "leaf_dark": "Shell edges"
  },
  "GN_Ant_01": {
-  "$main": "Head and legs",
+  "$main": "Both ends and legs",
   "rust_dark": "Thorax and jaws"
  },
  "GN_Spider_01": {
@@ -81,7 +81,7 @@
  },
  "GI_Microwave_01": {
   "$main": "Body",
-  "metal_dark": "Inside and handle",
+  "metal_dark": "Inside and fittings",
   "metal_galv": "Turntable and control panel"
  },
  "GI_Washer_01": {
@@ -99,7 +99,7 @@
  "GI_Stove_01": {
   "$main": "Body",
   "metal_dark": "Burners and oven inside",
-  "black": "Stovetop and knobs",
+  "black": "Stovetop and fittings",
   "metal_galv": "Oven rack"
  },
  "GI_VendingMachine_01": {
@@ -130,7 +130,7 @@
  },
  "GH_Jukebox_01": {
   "$main": "Wooden case",
-  "black": "Plinth and buttons",
+  "black": "Plinth and playing parts",
   "metal_galv": "Chrome trim and grille",
   "fabric_mustard": "Speaker cloth",
   "metal_dark": "Window backing"
@@ -138,7 +138,7 @@
  "GO_Copier_01": {
   "$main": "Body",
   "office_grey": "Trays and scanner deck",
-  "office_dark": "Insides and control panel",
+  "office_dark": "Tray insides and controls",
   "glass": "Scanner glass"
  },
  "GH_Bed_Bunk_01": {
@@ -225,7 +225,7 @@
  },
  "GD_TeddyBear_01": {
   "$main": "Fur",
-  "horn_cream": "Muzzle and belly"
+  "horn_cream": "Patches"
  },
  "GH_Toilet_01": {
   "$main": "Bowl and tank"
@@ -336,16 +336,16 @@
  },
  "GN_Weevil_01": {
   "$main": "Body",
-  "black": "Snout and legs",
+  "black": "Snout end and legs",
   "rust_dark": "Head"
  },
  "GN_StagBeetle_01": {
   "$main": "Wing covers and jaws",
-  "black": "Head and legs"
+  "black": "Front end and legs"
  },
  "GN_Scarab_01": {
   "$main": "Shell",
-  "black": "Head and legs"
+  "black": "Head end and legs"
  },
  "GN_Scorpion_01": {
   "$main": "Body and legs",
@@ -446,23 +446,23 @@
  },
  "GL_UtilityPole_01": {
   "$main": "Pole",
-  "wood_dark": "Crossarms and cap",
+  "wood_dark": "Crossarms and pole ends",
   "metal_galv": "Braces"
  },
  "GL_UtilityPoleCorner_01": {
   "$main": "Pole",
-  "wood_dark": "Crossarms and cap",
+  "wood_dark": "Crossarms and pole ends",
   "metal_galv": "Braces"
  },
  "GL_UtilityPoleTransformer_01": {
   "$main": "Pole",
-  "wood_dark": "Crossarms and cap",
+  "wood_dark": "Crossarms and pole ends",
   "metal_galv": "Braces and transformer",
   "metal_dark": "Straps and racks"
  },
  "GL_ServiceEntry_01": {
   "$main": "Conduit and meter box",
-  "metal_dark": "Meter ring and fittings"
+  "metal_dark": "Meter and fittings"
  },
  "GL_FloodlightStand_01": {
   "$main": "Lamp housing",
@@ -502,7 +502,7 @@
  "GI_Fridge_Dispenser_01": {
   "$main": "Body and doors",
   "paint_white": "Liner and shelves",
-  "black": "Base and handles"
+  "black": "Trim and dispenser recess"
  },
  "GI_Fridge_Modern_01": {
   "$main": "Body and doors",
@@ -516,7 +516,7 @@
  "GI_Toaster_01": {
   "$main": "Body",
   "metal_dark": "End caps and dial",
-  "black": "Base and lever"
+  "black": "Trim and slots"
  },
  "GI_Cooler_01": {
   "$main": "Body",
@@ -537,7 +537,7 @@
  "GO_WaterCooler_01": {
   "$main": "Cabinet",
   "office_grey": "Door and inside",
-  "office_dark": "Base and faucet panel",
+  "office_dark": "Base and panels",
   "label_white": "Bottle label"
  },
  "GH_CoffeeMachine_01": {
@@ -548,7 +548,7 @@
  },
  "GN_TurkeyTom_faceted_01": {
   "$main": "Body feathers",
-  "dark_brown": "Breast and back",
+  "dark_brown": "Breast to tail",
   "tan": "Tail band",
   "pink": "Legs"
  },
@@ -629,7 +629,7 @@
  "GO_Whiteboard_Stand_01": {
   "$main": "Board",
   "metal_galv": "Stand and tray",
-  "metal_dark": "Writing and pens"
+  "metal_dark": "Writing and small parts"
  },
  "GH_Whiteboard_01": {
   "$main": "Easel frame",
@@ -739,7 +739,7 @@
  },
  "GI_Safe_01": {
   "$main": "Safe body",
-  "metal_galv": "Dial and handle",
+  "metal_galv": "Dial and fittings",
   "fabric_grey": "Door panel"
  },
  "GH_Shelf_Wall_01": {
@@ -840,7 +840,7 @@
  },
  "GI_Toolbox_01": {
   "$main": "Box and lid",
-  "metal_dark": "Handle and latches",
+  "metal_dark": "Handle and hardware",
   "metal_galv": "Tray"
  },
  "GT_Hoe_01": {
@@ -884,7 +884,7 @@
  },
  "GT_WateringCan_01": {
   "$main": "Can",
-  "metal_dark": "Handles and rose"
+  "metal_dark": "Handles and fittings"
  },
  "GT_Mallet_01": {
   "$main": "Handle",
@@ -1606,8 +1606,8 @@
   "wood_dark": "Mantel"
  },
  "GH_WoodStove_01": {
-  "$main": "Top and base",
-  "black": "Body and legs"
+  "$main": "Plates and lining",
+  "black": "Body and fittings"
  },
  "GH_Boiler_01": {
   "$main": "Casing",
@@ -1716,7 +1716,7 @@
   "$main": "Cabinet and cage",
   "label_blue": "Rails and head",
   "wood_light": "Lane",
-  "metal_dark": "Legs and gutter",
+  "metal_dark": "Frame and gutter",
   "paint_yellow": "Front panel"
  },
  "FD_Orange_01": {
@@ -2071,7 +2071,7 @@
  "GV_ShipEgg_01": {
   "$main": "Hull",
   "alien_dark": "Belly",
-  "alien_violet": "Ring and legs",
+  "alien_violet": "Trim and legs",
   "leather_brown": "Seats"
  },
  "SH_EscapePod_01": {

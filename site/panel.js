@@ -112,12 +112,13 @@ export function partOrder(named) {
 
 // ---- the panel ---------------------------------------------------------------------------------------------------------------------------
 export class Panel {
+  viewer = null;
+  asset = null;
+
   constructor({ onOpen, themes = () => ({}), common = () => [] }) {
     this.onOpen = onOpen;
     this.themes = themes;
     this.common = common;
-    this.viewer = null;
-    this.asset = null;
     this._reset();
     $('start-over').addEventListener('click', () => this.startOver());
     $('reset-colors').addEventListener('click', () => this.resetColors());
@@ -266,7 +267,7 @@ export class Panel {
 
   // Give a part (and the swatches that go with it) a color of its own; null puts back the model's own color.
   setColor(part, hex) {
-    const under = { ...(this.themes()[this.theme] || {}), ...this.presetSwaps() };
+    const under = { ...this.themes()[this.theme], ...this.presetSwaps() };
     for (const s of swatchesOf(part)) {
       if (hex) this.hand[s] = hex;
       else if (under[s]) this.hand[s] = null;
@@ -369,7 +370,7 @@ export class Panel {
     this.viewer.setHighlight(null);
   }
 
-  // While a part is being looked at, the model's own lamps do not tint the colors.
+  // While a part is being looked at, the room is not dimmed for the model's own lamps (they stay on).
   syncEven() {
     const on = !this.evenOff && !!(this.openRow || this.pointed);
     this.viewer.setEvenLight(on);
@@ -609,7 +610,7 @@ export class Panel {
   }
 }
 
-// Scroll whatever scrolls the panel (the panel on a phone, the whole viewer beside the grid) just far enough to show the node.
+// Scroll the settings (never the model above them) just far enough to show the node.
 function scrollWithin(node) {
   let box = node.parentElement;
   while (box && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
