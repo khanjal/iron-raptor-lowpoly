@@ -12,71 +12,80 @@ The race shows in **how** a ship is made (joints, surfaces, materials, how it op
 2. a bridge or cockpit with a view forward and down;
 3. a hatch and a ramp;
 4. landing gear that carries the weight and folds somewhere real;
-5. crew space (large ships: the shared envelope);
+5. crew space (large ships: the shared inner space);
 6. cargo or specimen space;
 7. sensors;
 8. the beam's place, with a free view downward;
 9. heat or exhaust;
 10. hull breaks where plates or sections meet.
 
-The race sections below describe the **first blockouts**, drawn before this rule; several are portraits of a body and will be redrawn under it, the Grey first (three shuttle ideas: ring lifter, pod carrier, lens and spine).
+The race sections below, except the Grey, describe the **first blockouts**, drawn before this rule; several are portraits of a body and will be redrawn under it, taking their outline from the reported shapes below.
 
 ## Large ships are shuttles for four
 
-Each crew has a home ship that stays in space (its own plan later) and lands in the large ship with four on board. It needs: clear height 2.2 m, or the race's height + 0.3 m if more; a door at least 1.2 m wide (the race's width + 0.4 m if more); a ramp under 40 degrees; room for four, a bank for finds and a launch panel. Small craft stay one- or two-seaters.
+Each crew has a home ship that stays in space (its own plan later) and lands in the large ship with four on board, with room for four, a bank for finds and a launch panel. Small craft stay one- or two-seaters.
 
-First blockouts, measured (clear = tallest free height inside the outer shell less 0.15 m walls; ramps and doors read from the blockout):
+## Shared inner space (hulls and interiors can be swapped)
 
-| Hull | Needs (clear, door) | As drawn | What would change |
-|---|---|---|---|
-| Grey Strand | 2.2, 1.2 | no: ramp 42 degrees, stem corridor 1.7 m | longer ramp (37), stem 2.6 m across, larger rear egg |
-| Nordic Harp | 2.41, 1.26 | no: 2.33 clear | hull 0.3 m deeper |
-| Reptilian Bastion | 2.31, 1.2 | yes | |
-| Insectoid Brood | 2.76, 1.21 | height and ramp yes; room short for four and a bank | longer thorax |
-| Energy Comet | 2.3, 2.4 | no: chamber too short, no deck or ramp | larger chamber, a deck and a short ramp |
-| Crawler Den | 2.2, 2.45 | no: 2.16 clear | segments 0.4 m taller |
-| Synthetic Ox | 2.24, 2.3 | no: ramp 1.8 m wide | ramp 2.4 m, body a little longer |
-| Signal Array | 2.28, 1.9 | no: pod far too small, no ramp | pod about 5.4 x 8 x 4.8 m, a ramp |
-| Watcher Vigil | 3.29, 1.7 | no: door 1.2 m | door 1.7 m; the lift disc is the way up |
-| Phase Hook | 2.25, 2.0 | no: 1.6 clear | thicker slices, wider opening |
-| Shadow Crown | 2.37, 1.26 | no: 2.21 clear | hull 0.2 m taller |
+Players may put one race's interior into another race's hull, so the shuttles share one inner space, set by what the game needs: four players carry things in.
 
-## Shared inner envelope (hulls and interiors can be swapped)
-
-Players may put one race's interior into another race's hull, so the shuttles share one inner box. One size class:
-
-| What | Size (m) | Place |
-|---|---|---|
-| Clear room | 6.0 long x 3.2 wide x 2.8 high | hidden inside the hull; flat floor |
-| Front window | 2.0 wide x 1.2 high | centered on the front wall, sill 1.0 |
-| Side windows | two a side, 1.0 x 0.7 | sill 1.2, centers 1.0 and 2.4 from the front |
-| Door | 2.4 wide x 2.6 high | centered in the rear wall |
-| Ramp | 2.4 wide, at most 35 degrees | hinged at the door sill |
-
-A window place may sit behind the race's own glass shape. **Races that fit:** all up to 2.46 m (Insectoid 2.76 with headroom). **Watchers do not** (they need 3.3): either their interiors stay in their own hulls, or a second, taller class. Four Crawlers (2.0 x 2.85 each) fit only as two tiers of resting ledges. Door and window places are not yet checked against the hulls, and the first blockouts' ramps are mostly elsewhere.
-
-Does the clear room, with 0.15 m walls, fit each first blockout? (Measured on the closed parts; "scaled" scales the whole hull, which also raises its floor and lengthens its ramp.)
-
-| Hull | Result |
+| What | Size (m) |
 |---|---|
-| Reptilian Bastion, Watcher Vigil | fits as drawn |
-| Nordic Harp, Energy Comet, Synthetic Ox | fits scaled x1.3 |
-| Grey Strand, Insectoid Brood | fits scaled x1.4 |
-| Shadow Crown | fits scaled x1.5 |
-| Crawler Den | needs x1.85: new shape |
-| Signal Array, Phase Hook | no fit even at x2: new shape |
+| Room | round, 8.0 across, at least 2.8 high (3.0 where the outline allows); flat floor |
+| Doorway | 2.0 wide x 2.3 high |
+| Ramp | 2.0 wide, at most 33 degrees; sill about 0.45 |
+| Path | 1.2 wide and clear from the door to the bank and launch terminals |
+| Fittings | console with bank and launch terminals, two seats, four crew |
+
+Floor, walls, door and ramp are real geometry with real openings. A saucer, bell or sphere hides the round room; where a shape cannot (triangle, V), a room of 8 x 5 m is allowed. A shuttle whose race stands over 2.5 m (Watcher) needs its own taller class. This replaces the earlier 6.0 x 3.2 x 2.8 m box.
+
+## Shapes people have reported
+
+The outline of a ship can come from what witnesses described; the inside and the parts come from what the ship must do. Accounts are summarized in our own words; several are disputed or explained, which does not matter for a shape. No pictures are kept and nothing is traced.
+
+| Shape | What was described | Where and when | Source | In the library |
+|---|---|---|---|---|
+| Domed disc | flat metal disc with a small off-center turret, silent, gliding and tilting | near McMinnville, Oregon, 1950 | Trent photographs (Wikipedia) | yes: SH_Scout_01, SH_AbductionUfo_01 |
+| Saturn or hat shape | dull disc with a ring round its middle, over 15 m, wobbling flight | Trindade Island, Brazil, 1958 | Brazilian Navy ship photographs (NOUFORS, NICAP) | no |
+| Bell on three round parts | bell body with portholes over three balls said to be retractable landing gear | California desert, 1952 | George Adamski (CIA reading room summary); widely thought a hoax | no |
+| Long cigar | long wingless rocket-like body in a glow, passing at speed | Alabama, 1948 | airline pilots Chiles and Whitted (Wikipedia, History) | yes: SH_Cigar_01 |
+| Egg on legs | white egg on legs, a red emblem, a roar and a flame at takeoff, four marks and burnt brush | Socorro, New Mexico, 1964 | police officer Lonnie Zamora (Black Vault) | no (Lander is a legged pod) |
+| Acorn with a band | car-sized acorn, a band of unreadable marks round its base, came down in woods | Kecksburg, Pennsylvania, 1965 | local witnesses (Wikipedia, W5WWW) | no |
+| Huge V or boomerang | silent V of lights, football field or larger, very slow | Hudson Valley, 1983-84; Arizona, 1997 | many residents (Wikipedia, Phoenix New Times) | no |
+| Black triangle | flat dark triangle, white light at each corner and a red one, hovering silently | Eupen, Belgium, 1989-90 | gendarmes and residents (Wikipedia) | yes: SH_Triangle_01 (agency) |
+| Small three-sided craft | glowing object among trees, three dents in the ground | Rendlesham Forest, England, 1980 | US Air Force personnel (Wikipedia) | no |
+| Glowing orb | balls of light that paced aircraft | Europe and Pacific, 1944-45 | night fighter crews (Wikipedia) | no |
+| Cube in a clear sphere | dark cube inside a clear ball, 1.5 to 4.5 m, holding still in wind | off Virginia Beach, 2014 | Navy pilot Ryan Graves, House hearing 2023 (Yahoo News) | no |
+| Smooth white capsule | white, about 12 m, no wings, rotors or exhaust, sudden acceleration | off Baja California, 2004 | Navy pilot David Fravor (History) | no |
+
+### Which race flies which
+
+| Race | Shape | Why |
+|---|---|---|
+| Grey | domed disc (chosen by the owner) | the most recognizable shape for the most recognized visitor |
+| Nordic | bell scout, long cigar carrier | rounded, bright and walk-in; the classic "friendly visitor" accounts |
+| Reptilian | huge V | a heavy hull with reaching arms reads as a hunter's |
+| Shadow | black triangle | flat, dark, silent, only its lights show |
+| Energy Being | orb (small), cube in a sphere (large) | light held in a shell |
+| Insectoid | acorn with a band | a seed case that buries its nose; the band is its sensor comb |
+| Crawler | small three-sided tripod craft | three low points of contact, made to sit among trees |
+| Synthetic Biologic | egg on legs | grown rather than built |
+| Watcher | Saturn or hat shape | a tall crown over a wide ring leaves room for their height |
+| Signal Intelligence | none reported that fits | keeps its rings and masts |
+| Phase Entity | none reported that fits | keeps its offset slices |
+| A later machine race | smooth white capsule | no features at all |
 
 ## Existing ships: who flies them
 
-They keep their ids and looks. The new ships are drawn so none of these is doubled.
+They keep their ids and looks. The new ships should not double these; the Grey saucer is wanted all the same, and must be clearly better than the first three.
 
 | Ship | Suits | Why, and what it leaves open |
 |---|---|---|
-| SH_AbductionUfo_01, SH_Scout_01, SH_Lander_01, SH_Mothership_01, SH_Cigar_01 | Grey | pale saucers and a spindle: the Grey already have saucers from scout to carrier, so their new ships are **not** discs |
+| SH_AbductionUfo_01, SH_Scout_01, SH_Lander_01, SH_Mothership_01, SH_Cigar_01 | Grey | pale saucers and a spindle: the Grey already have saucers from scout to carrier, the new Grey shuttle is a saucer you can walk into |
 | SH_ProbeDrone_01 | Grey | uncrewed eye |
 | GV_ShipEgg_01 | Nordic (their transport for guests) | upright seats for people-shaped riders |
 | SH_Dart_01, SH_DropShip_01, GV_ShipFreighter_01 | none (people and people-shaped races) | human layouts: stick, chairs, ladders |
-| SH_Triangle_01, SH_MIBCraft_01 | none (agency) | flat black wedges: the Shadow ships therefore use upright panes and splinters |
+| SH_Triangle_01, SH_MIBCraft_01 | none (agency) | flat black wedges: a Shadow triangle has to differ in thickness, lights and shuttle room |
 | SH_EscapePod_01 | any | |
 
 ## Rules for all
@@ -95,7 +104,7 @@ They keep their ids and looks. The new ships are drawn so none of these is doubl
 
 | Race (pilot) | Small craft | Large ship |
 |---|---|---|
-| Grey (1.40) | SH_Grey_Seed_01: 2.7 x 2.8 x 3.4 | SH_Grey_Strand_01: 15.8 x 6.7 x 5.7 |
+| Grey (1.40) | small saucer, 6 to 7 m, to be drawn | saucer, 18 x 18 x 8.3 |
 | Nordic (2.11) | SH_Nordic_Swan_01: 8.2 x 5.8 x 4.8 | SH_Nordic_Harp_01: 20.6 x 11.2 x 9.5 |
 | Reptilian (2.01, 1.29 deep with tail) | SH_Reptilian_Fang_01: 9.8 x 5.3 x 3.4 | SH_Reptilian_Bastion_01: 20.2 x 14.5 x 9.3 |
 | Insectoid (2.46; crouched 1.28) | SH_Insectoid_Skipper_01: 6.5 x 6.7 x 3.9 | SH_Insectoid_Brood_01: 20.6 x 12.1 x 11.1 |
@@ -107,22 +116,18 @@ They keep their ids and looks. The new ships are drawn so none of these is doubl
 | Phase Entity (1.95, 1.6 wide, 0.5 deep) | SH_PhaseEntity_Slip_01: 11.6 x 5.8 x 3.3 | SH_PhaseEntity_Hook_01: 11.7 x 5.0 x 12.1 |
 | Shadow (2.07) | SH_Shadow_Thorn_01: 11.0 x 4.0 x 4.8 | SH_Shadow_Crown_01: 12.4 x 6.1 x 12.8 |
 
-## Grey: smooth eggs on three thin legs
+## Grey: the saucer
 
-Colors `alien_grey`, `siding_grey`, `black`, `glow_green`. Presets: Survey (as listed), Pearl (`porcelain` hull, `glow_cyan`), Dusk (`grey_suit` hull, `alien_violet` lights). A Grey controls by laying a palm on a pad and reads a black almond screen.
+The owner chose the saucer as the Grey shuttle (2026-12-22); the earlier eggs, ring lifter, pod carrier and lens-and-spine ideas are closed. Colors `alien_grey`, `siding_grey`, `black`, `glow_green`, `porcelain`.
 
-**SH_Grey_Seed_01**: an upright egg standing on three stilts.
-- Features: black almond window; green waist seam; three thin legs with round feet; belly emitter cup.
-- Flies: rises straight up and drifts, always upright. One pilot, reclined in an egg couch facing the window, a palm pad on each side.
-- Boards: the lower front of the egg swings down as a short curved step-ramp (hinge at its bottom edge; shut, flush with the shell). Legs fold up into three seams.
-- Glass: the window, couch and pads behind it. Engine: belly emitter cup on a coil ring, fed by a capsule reactor under the couch.
-
-**SH_Grey_Strand_01**: two eggs, a big one and a small one, joined by a straight stem.
-- Features: front egg with a wide black brow; green equator ring; see-through bead on the stem; rear drive ring; three legs.
-- Flies: glides level, big end first. Two pilots at palm consoles, egg couches.
-- Boards: a narrow ramp from under the front egg (hinge at its aft edge, stows flush in the belly).
-- Rooms: front egg is bridge and examination room (table, sample eggs on a rack); the stem is a corridor 2.0 m across (bead: plant culture in a window); rear egg is sleeping eggs (`GV`-style pods, three) and the reactor behind a rail.
-- Engines: rear ring with nozzle cup; reactor, two feed lines.
+- Outline: thin rim 18 m across, shallow upper cone, clear dome (5.4 m), one smooth skin with one seam on the rim and few openings. It must read as a saucer from the side, from below and at 256 px.
+- Lift: the rim, with a coil ring under it; reactor in the space around the pod well.
+- Bridge: two couches and palm pads in the dome. The disc hides the ground from there, so lenses under the front rim feed the screens.
+- Crew room: the round middle section is a pod (8.0 m room, 3.0 m high) that lowers 2.75 m to the ground; doorway aft with a 2.0 m ramp. Beam from the center of the pod's floor, used with the pod up.
+- Gear: three legs under the rim that swing up sideways into flush wells.
+- Sensors: lenses under the front rim. Heat: a flush dark arc on the rear upper skin.
+- Size: 18 m, not 16, so that the 8.6 m round pod and a slim outline both fit; 8.3 m high landed, 5.4 m in flight.
+- Small craft: a saucer of 6 to 7 m with the same parts, to be drawn.
 
 ## Nordic: paired sweeping curves
 
