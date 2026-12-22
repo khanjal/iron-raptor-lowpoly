@@ -24,10 +24,17 @@ LENGTH = {"animals/fish/perch": 0.25, "animals/fish/trout": 0.40, "animals/fish/
           "animals/sea/octopus": 0.89, "animals/sea/jellyfish": 0.307, "animals/sea/crab": 0.18, STARFISH: 0.20}
 # these are measured across (the larger horizontal span: curled arms, bell, legs), the others nose to tail
 ACROSS = {"animals/sea/octopus", "animals/sea/jellyfish", "animals/sea/crab", STARFISH}
+# group 4, the fish
+LENGTH.update({"animals/fish/tuna": 2.0, "animals/fish/swordfish": 3.0, "animals/fish/whale-shark": 10.0, "animals/fish/goldfish": 0.15,
+               "animals/fish/pufferfish": 0.25, "animals/fish/flounder": 0.40, "animals/fish/moray-eel": 1.2, "animals/fish/seahorse": 0.15})
+# group 5, the large mammals; the sea lion sits up, so it spans less than it is long
+LENGTH.update({"animals/sea/blue-whale": 25.0, "animals/sea/sea-lion": 1.7, "animals/sea/walrus": 3.2, "animals/sea/manatee": 3.0})
+TALL = {"animals/fish/seahorse"}     # these are measured from the floor up
 # ids whose colours do not mirror left to right, and why
 OCTOPUS, CRAB = "GN_Octopus_01", "GN_ShoreCrab_01"
 ONE_SIDED = {OCTOPUS,                    # the funnel is on one side, as in life
              CRAB,                       # one claw is larger than the other
+             "GN_Flounder_01",           # both eyes and the twisted mouth are on the upper side, not mirrored, as in life
              "GN_Shell_Whelk_01", "GN_Shell_Conch_01",                        # spiral shells
              "GN_Coral_Branch_01", "GN_Coral_Brain_01", "GN_Coral_Fan_01"}    # corals grow irregularly
 TRIANGLES = 2700
@@ -61,7 +68,10 @@ def length_of(model):
 
 
 def span_of(a, model):
-    """The length the table gives: across the model for those in ACROSS, else nose to tail."""
+    """The length the table gives: across the model for those in ACROSS, its height for those in TALL, else nose to tail."""
+    if a["type"] in TALL:
+        ys = [p[1] for part in model.parts for p in part.points]
+        return max(ys) - min(ys)
     if a["type"] not in ACROSS:
         return length_of(model)
     return max(max(p[k] for part in model.parts for p in part.points) - min(p[k] for part in model.parts for p in part.points) for k in (0, 2))

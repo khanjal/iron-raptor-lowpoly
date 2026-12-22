@@ -1292,6 +1292,195 @@
    ]
   },
   {
+   "id": "GN_Flounder_01",
+   "name": "Flounder",
+   "type": "animals/fish/flounder",
+   "tags": [
+    "animal",
+    "bottom",
+    "brown",
+    "dark",
+    "fish",
+    "flatfish",
+    "grey",
+    "ocean",
+    "sandy",
+    "sea",
+    "spotted",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1314,
+   "size": [
+    0.225,
+    0.042,
+    0.4
+   ],
+   "glb": "models/GN_Flounder_01.glb",
+   "thumb": "thumbs/GN_Flounder_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Mottles",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Fringe and tail",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Underside",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Dark spots",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandy",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#6E5A40",
+     "swap": {
+      "35": "#6E5A40",
+      "9": "#4A3A28",
+      "58": "#3A2E20"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#9A9A8C",
+     "swap": {
+      "35": "#9A9A8C",
+      "9": "#6E6E64",
+      "58": "#55564E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Goldfish_01",
+   "name": "Fancy goldfish",
+   "type": "animals/fish/goldfish",
+   "tags": [
+    "animal",
+    "black-moor",
+    "calico",
+    "fish",
+    "freshwater",
+    "ocean",
+    "orange",
+    "pet",
+    "pond",
+    "sea",
+    "water",
+    "white-red",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1228,
+   "size": [
+    0.051,
+    0.092,
+    0.15
+   ],
+   "glb": "models/GN_Goldfish_01.glb",
+   "thumb": "thumbs/GN_Goldfish_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sides",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Back",
+     "swatch": 32,
+     "hex": "#E08A3C"
+    },
+    {
+     "part": "Belly",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Fin tips",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Blotches",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White-red",
+     "hex": "#EDEBE2",
+     "swap": {
+      "100": "#EDEBE2",
+      "32": "#C8302A",
+      "124": "#C8302A",
+      "33": "#F7F5EC"
+     }
+    },
+    {
+     "name": "Black moor",
+     "hex": "#2A2628",
+     "swap": {
+      "100": "#2A2628",
+      "32": "#1B1B1E",
+      "124": "#3A3438",
+      "33": "#3E383A",
+      "108": "#4A4448"
+     }
+    },
+    {
+     "name": "Calico",
+     "hex": "#E8E4DA",
+     "swap": {
+      "100": "#E8E4DA",
+      "32": "#E08A3C",
+      "124": "#2B2626",
+      "33": "#B9C2C4"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_GreatWhiteShark_01",
    "name": "Great white shark",
    "type": "animals/fish/great-white",
@@ -1488,6 +1677,95 @@
    ]
   },
   {
+   "id": "GN_MorayEel_01",
+   "name": "Moray eel",
+   "type": "animals/fish/moray-eel",
+   "tags": [
+    "animal",
+    "brown",
+    "eel",
+    "fish",
+    "green",
+    "ocean",
+    "reef",
+    "sea",
+    "teeth",
+    "water",
+    "wild",
+    "yellow"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1958,
+   "size": [
+    0.07,
+    0.191,
+    1.2
+   ],
+   "glb": "models/GN_MorayEel_01.glb",
+   "thumb": "thumbs/GN_MorayEel_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Belly",
+     "swatch": 118,
+     "hex": "#A3B24A"
+    },
+    {
+     "part": "Fin and dark mottles",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Pale mottles",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Yellow mottles",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6F7F4A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "101": "#7A5A44",
+      "118": "#A08060",
+      "50": "#4A3322"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#D9B240",
+     "swap": {
+      "101": "#D9B240",
+      "118": "#E8D48A",
+      "50": "#8A6A20",
+      "10": "#4A3322",
+      "42": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Perch_01",
    "name": "Yellow perch",
    "type": "animals/fish/perch",
@@ -1558,6 +1836,350 @@
       "42": "#8FA04A",
       "101": "#4F6A32",
       "100": "#C8762A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Pufferfish_01",
+   "name": "Pufferfish",
+   "type": "animals/fish/pufferfish",
+   "tags": [
+    "animal",
+    "fish",
+    "grey",
+    "ocean",
+    "olive",
+    "puffer",
+    "reef",
+    "sandy",
+    "sea",
+    "spotted",
+    "tropical",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1296,
+   "size": [
+    0.095,
+    0.073,
+    0.253
+   ],
+   "glb": "models/GN_Pufferfish_01.glb",
+   "thumb": "thumbs/GN_Pufferfish_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Belly",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Spots",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Fin tips",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Fins",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandy",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#8FA04A",
+     "swap": {
+      "10": "#8FA04A",
+      "18": "#3F4A24"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#9EA3A6",
+     "swap": {
+      "10": "#9EA3A6",
+      "18": "#33383C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Pufferfish_Puffed_01",
+   "name": "Pufferfish, puffed up",
+   "type": "animals/fish/pufferfish",
+   "tags": [
+    "animal",
+    "ball",
+    "fish",
+    "grey",
+    "ocean",
+    "olive",
+    "puffer",
+    "reef",
+    "sandy",
+    "sea",
+    "spines",
+    "spotted",
+    "tropical",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1752,
+   "size": [
+    0.2,
+    0.199,
+    0.238
+   ],
+   "glb": "models/GN_Pufferfish_Puffed_01.glb",
+   "thumb": "thumbs/GN_Pufferfish_Puffed_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Belly",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Spots",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Spines",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Fins",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandy",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#8FA04A",
+     "swap": {
+      "10": "#8FA04A",
+      "18": "#3F4A24"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#9EA3A6",
+     "swap": {
+      "10": "#9EA3A6",
+      "18": "#33383C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Seahorse_01",
+   "name": "Seahorse",
+   "type": "animals/fish/seahorse",
+   "tags": [
+    "animal",
+    "brown",
+    "fish",
+    "ocean",
+    "orange",
+    "reef",
+    "sea",
+    "small",
+    "tropical",
+    "violet",
+    "water",
+    "wild",
+    "yellow"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1278,
+   "size": [
+    0.032,
+    0.148,
+    0.086
+   ],
+   "glb": "models/GN_Seahorse_01.glb",
+   "thumb": "thumbs/GN_Seahorse_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Rings and crown",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Belly",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Fins",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8782A",
+     "swap": {
+      "42": "#E8782A",
+      "34": "#C25A1A",
+      "33": "#F2C088"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "42": "#7A5A44",
+      "34": "#4A3322",
+      "33": "#A89070"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#7A58A8",
+     "swap": {
+      "42": "#7A58A8",
+      "34": "#54367E",
+      "33": "#C0A8E0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Swordfish_01",
+   "name": "Swordfish",
+   "type": "animals/fish/swordfish",
+   "tags": [
+    "animal",
+    "big",
+    "bill",
+    "blue",
+    "bronze",
+    "dark",
+    "fish",
+    "ocean",
+    "sea",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.66,
+    1.089,
+    2.955
+   ],
+   "glb": "models/GN_Swordfish_01.glb",
+   "thumb": "thumbs/GN_Swordfish_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Sides",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Belly",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Eye rings",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B4C78",
+     "swap": {
+      "84": "#2B4C78"
+     }
+    },
+    {
+     "name": "Bronze",
+     "hex": "#5A4630",
+     "swap": {
+      "84": "#5A4630",
+      "2": "#B0A084"
      }
     }
    ]
@@ -1637,6 +2259,163 @@
       "35": "#D9909A",
       "33": "#E6E4DA",
       "13": "#33383C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Tuna_01",
+   "name": "Bluefin tuna",
+   "type": "animals/fish/tuna",
+   "tags": [
+    "animal",
+    "big",
+    "blue",
+    "bluefin",
+    "fish",
+    "ocean",
+    "sea",
+    "silver",
+    "water",
+    "wild",
+    "yellowfin"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1390,
+   "size": [
+    0.544,
+    0.916,
+    1.984
+   ],
+   "glb": "models/GN_Tuna_01.glb",
+   "thumb": "thumbs/GN_Tuna_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Sides",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Belly",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Finlets",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    },
+    {
+     "part": "Dark fins",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Bluefin",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Yellowfin",
+     "hex": "#23516B",
+     "swap": {
+      "20": "#23516B",
+      "111": "#F2D028",
+      "84": "#C9A43A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_WhaleShark_01",
+   "name": "Whale shark",
+   "type": "animals/fish/whale-shark",
+   "tags": [
+    "animal",
+    "big",
+    "blue",
+    "brown",
+    "fish",
+    "grey",
+    "ocean",
+    "sea",
+    "shark",
+    "spotted",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2676,
+   "size": [
+    4.44,
+    2.6,
+    10.0
+   ],
+   "glb": "models/GN_WhaleShark_01.glb",
+   "thumb": "thumbs/GN_WhaleShark_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Belly and spots",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Bars",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Gills",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#5A5F66",
+     "swap": {
+      "63": "#5A5F66",
+      "86": "#9A9EA4"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#6E5A48",
+     "swap": {
+      "63": "#6E5A48",
+      "86": "#B09A80"
      }
     }
    ]
@@ -4186,6 +4965,78 @@
    ]
   },
   {
+   "id": "GN_BlueWhale_01",
+   "name": "Blue whale",
+   "type": "animals/sea/blue-whale",
+   "tags": [
+    "animal",
+    "big",
+    "blue",
+    "mammal",
+    "mottled",
+    "ocean",
+    "sea",
+    "slate",
+    "water",
+    "whale",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2658,
+   "size": [
+    7.5,
+    3.92,
+    24.8
+   ],
+   "glb": "models/GN_BlueWhale_01.glb",
+   "thumb": "thumbs/GN_BlueWhale_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Belly and blotches",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Throat pleats",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Mouth line",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Slate",
+     "hex": "#4A515C",
+     "swap": {
+      "63": "#4A515C",
+      "86": "#8A929C",
+      "88": "#B4B7B8"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Coral_Brain_01",
    "name": "Brain coral",
    "type": "animals/sea/coral",
@@ -4662,6 +5513,95 @@
    ]
   },
   {
+   "id": "GN_Manatee_01",
+   "name": "Manatee",
+   "type": "animals/sea/manatee",
+   "tags": [
+    "algae",
+    "animal",
+    "big",
+    "brown",
+    "cow",
+    "gray",
+    "grey",
+    "mammal",
+    "ocean",
+    "river",
+    "sea",
+    "spring",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1882,
+   "size": [
+    1.283,
+    0.77,
+    3.042
+   ],
+   "glb": "models/GN_Manatee_01.glb",
+   "thumb": "thumbs/GN_Manatee_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Belly and muzzle",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Creases",
+     "swatch": 37,
+     "hex": "#7C8088"
+    },
+    {
+     "part": "Nails",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Mouth line",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Algae",
+     "hex": "#6E7A5A",
+     "swap": {
+      "53": "#6E7A5A",
+      "19": "#8A8E78",
+      "37": "#5A6248"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A6A5C",
+     "swap": {
+      "53": "#7A6A5C",
+      "19": "#948474",
+      "37": "#5E5046"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Octopus_01",
    "name": "Common octopus",
    "type": "animals/sea/octopus",
@@ -4796,6 +5736,96 @@
      "part": "Saddle",
      "swatch": 65,
      "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GN_SeaLion_01",
+   "name": "California sea lion",
+   "type": "animals/sea/sea-lion",
+   "tags": [
+    "animal",
+    "beach",
+    "big",
+    "brown",
+    "coast",
+    "lion",
+    "mammal",
+    "ocean",
+    "sea",
+    "seal",
+    "shore",
+    "tan-cow",
+    "water",
+    "wet",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1216,
+   "size": [
+    1.399,
+    1.385,
+    1.705
+   ],
+   "glb": "models/GN_SeaLion_01.glb",
+   "thumb": "thumbs/GN_SeaLion_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Muzzle, throat and ears",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Flippers",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Whiskers",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Nose and mouth",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7A4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Tan cow",
+     "hex": "#B08A5E",
+     "swap": {
+      "18": "#B08A5E",
+      "58": "#C9A87C",
+      "36": "#6E5238"
+     }
+    },
+    {
+     "name": "Wet",
+     "hex": "#3A2E2A",
+     "swap": {
+      "18": "#3A2E2A",
+      "58": "#4A3A32",
+      "36": "#221C1A"
+     }
     }
    ]
   },
@@ -5358,6 +6388,98 @@
       "1": "#22252B",
       "58": "#30343C",
       "33": "#C9C6BE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Walrus_01",
+   "name": "Walrus",
+   "type": "animals/sea/walrus",
+   "tags": [
+    "animal",
+    "arctic",
+    "big",
+    "brown",
+    "cinnamon",
+    "dark",
+    "ice",
+    "mammal",
+    "ocean",
+    "pale",
+    "sea",
+    "seal",
+    "tusks",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2266,
+   "size": [
+    2.291,
+    1.345,
+    3.231
+   ],
+   "glb": "models/GN_Walrus_01.glb",
+   "thumb": "thumbs/GN_Walrus_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hide",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Creases and flippers",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Muzzle pad",
+     "swatch": 24,
+     "hex": "#C58C65"
+    },
+    {
+     "part": "Rough patches",
+     "swatch": 23,
+     "hex": "#8D5A3B"
+    },
+    {
+     "part": "Tusks and whiskers",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cinnamon",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Pale",
+     "hex": "#C08A76",
+     "swap": {
+      "4": "#C08A76",
+      "47": "#96665A",
+      "24": "#D9B0A0",
+      "23": "#A87464"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5E4436",
+     "swap": {
+      "4": "#5E4436",
+      "47": "#402E26",
+      "24": "#8A6A56",
+      "23": "#4A362C"
      }
     }
    ]
