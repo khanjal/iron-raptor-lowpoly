@@ -104,6 +104,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 5. **A planted foot is measured sideways, along and in height**, on the exported GLB. A check along the walk only missed 11 cm of sideways slide.
 6. **The file is the script's.** Rebuild after the last edit and compare: a fix in the script that never reached the GLB is not a fix. A full `build_all.py` must not put old shapes or old `interactions.json` entries back.
 7. **Several of them side by side do not look the same**: simple things get colour templates, others different shapes; damaged or rotten is a shape of its own, never only a colour.
+8. **Themed variants are models too.** Render them and run `audit.gaps` on the Damaged ones: a dropped part must not leave what hung from it (a broom's knob, an aerial's tip) or what is painted on it floating. `prop.supports_stay` keeps supports; `decor_shapes.paint` holds on to what it colours.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 
@@ -127,3 +128,7 @@ Keep the counts in README and NOTES.md in step with the manifest (the count appe
 ## Review lessons
 
 Reviews of this pipeline found, repeatedly: grime and decals floating or buried; slot/pivot hierarchies that do not survive the axis conversion (hang empties off the body, not a part); sockets measured from stale bounds (call `view_layer.update()`); `.001` name suffixes from leftover objects; stale exports after a shared change. After a change to a shared helper, rebuild everything and check a few outputs by eye.
+
+Cutting markings into a surface and laying wing covers on a body (insects) left faults that passed the first tests (all in `tests/test_insect_markings.py` now): hairline cracks where a split point was put back from a face that was not quite flat, so it missed the neighbour's edge (every surface must stay closed, no sliver triangles); a body showing through a cover whose top was sampled along one diagonal only; cover fronts kicked up on the collar because it was part of the height they were laid on (build the cover before the part it tucks under); and a marking test with fixed limits that a small raised block, proud spots and moved spots all passed (scale limits to the model, compare mirrored places, and prove a new test on made-up bad cases).
+
+A later review found more: two covers that stop a hair short of the midline at their tips show the floor; a flat underside pokes through a top that dips between its edges; an ear-clipping step that assumed convex faces turned a moth's hind wing tops inside out (check that no underside is the topmost face).
