@@ -378,3 +378,12 @@ The owner chose one buck with several antler sets over a model per rack. `quadru
 
 ## Glossy glass (2026-12-21)
 See-through glass looked like frosted plastic: the exporter gave it roughness 0.85 and the site forced 1. `GLASS_ROUGHNESS` 0.08 now goes into the GLB's glass material (`common.py`), and the site (`viewer.js` `glaze`, used by the viewer and the stress page) gives the glass alone a generated sky of soft slanting windows (one per renderer, released by `Viewer.dispose`). A shader change draws the reflection itself: the pane keeps its colour under the lamps, bright sky mixes it towards a pale white (`GLASS_SHINE` 0.6, capped), dark sky shades it. Three's stock reflection was either too faint to see or washed the glass out. `material.clone()` drops `onBeforeCompile`, so copy glass materials with `copyMaterial`. Insect wings (`animals/insect/`) are left matte, as before. Solid parts render pixel for pixel as before (checked on nine models with the glass hidden). No GLB or thumbnail in `site/` was rebuilt: they still say 0.85 (the site sets its own value).
+
+## Tools and sports equipment drawn again from scratch (2026-12-21, branch `fresh/tools`)
+
+All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the goals and nets (52 models, 26 to 1,442 triangles) were drawn again in `art/scripts/fresh_*.py`; ids, names and origins are kept. The eight balls, the flashlight and the wheelbarrow belong to other branches. `hand_tools.py`, `tools_more.py` and `tools_extra.py` are gone (the batch notes above describe what they built).
+
+- Every paint part is named for what it colours (`art/data/part_names.json`); `"$main"` may now name the main part of a model with several colours, which moves it to the front (the colour the common presets repaint).
+- The toolbox has a five-knuckle piano hinge (0.21 mm from lid to hinge at its widest over the swing; a hairline can show under magnification). The golf club has a Head option (driver, iron). The bat's wooden look stays a paint preset.
+- The work light now tilts upwards (limit -35) and the bench vise travels 40 mm, so neither runs into itself. Wheels, drums and reels meet their axles only.
+- Not done: nothing was tried in a game engine; the old batch briefs in `docs/assets/briefs/` were not rewritten.
