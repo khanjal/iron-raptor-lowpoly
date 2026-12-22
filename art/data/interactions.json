@@ -33,6 +33,404 @@
    },
    "slots": {}
   },
+  "FM_Barn_Red_01": {
+   "parts": {
+    "DoorL": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": -4.0,
+     "rest": 0.0
+    },
+    "DoorR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "StallL1": {
+     "position": [
+      -9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL2": {
+     "position": [
+      -9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL3": {
+     "position": [
+      -9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL4": {
+     "position": [
+      -9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR1": {
+     "position": [
+      9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR2": {
+     "position": [
+      9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR3": {
+     "position": [
+      9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR4": {
+     "position": [
+      9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      11.0,
+      29.0,
+      4.6
+     ],
+     "part": null
+    },
+    "Loft": {
+     "position": [
+      0,
+      0,
+      5.1
+     ],
+     "size": [
+      18.0,
+      29.0,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Barn_Red_Damaged_01": {
+   "parts": {
+    "DoorR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "StallL1": {
+     "position": [
+      -9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL2": {
+     "position": [
+      -9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL3": {
+     "position": [
+      -9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallL4": {
+     "position": [
+      -9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR1": {
+     "position": [
+      9.6,
+      -9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR2": {
+     "position": [
+      9.6,
+      -3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR3": {
+     "position": [
+      9.6,
+      3.25,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "StallR4": {
+     "position": [
+      9.6,
+      9.75,
+      0.1
+     ],
+     "size": [
+      6.0,
+      6.2,
+      2.0
+     ],
+     "part": null
+    },
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      11.0,
+      29.0,
+      4.6
+     ],
+     "part": null
+    },
+    "Loft": {
+     "position": [
+      0,
+      0,
+      5.1
+     ],
+     "size": [
+      18.0,
+      29.0,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_ChickenCoop_Red_01": {
+   "parts": {
+    "Door": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.446,
+      1.0
+     ],
+     "limit": 0.42,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0.4,
+      0.49
+     ],
+     "size": [
+      2.2,
+      1.4,
+      1.0
+     ],
+     "part": null
+    },
+    "NestBox": {
+     "position": [
+      1.34,
+      0.4,
+      0.97
+     ],
+     "size": [
+      0.26,
+      0.74,
+      0.34
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_DogHouse_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      0.7,
+      0.9,
+      0.55
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Farmhouse_White_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.4985,
+      -8.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_Farmhouse_White_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.4985,
+      -8.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
   "FM_Generator_01": {
    "parts": {},
    "slots": {},
@@ -41,7 +439,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0,
+      -0.0006,
       0.6
      ],
      "event": "generator",
@@ -53,7 +451,7 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.4,
+      -0.4063,
       0.84
      ],
      "controls": [
@@ -77,12 +475,336 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.6,
-      -0.94,
+      -0.5985,
+      -0.868,
       0.0
      ],
      "limit": 100,
      "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      -0.2,
+      0.04
+     ],
+     "size": [
+      1.6,
+      1.1,
+      1.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Shed_Weathered_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.6985,
+      -1.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      2.9,
+      3.7,
+      2.3
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Shed_Weathered_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.6985,
+      -1.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      2.9,
+      3.7,
+      2.3
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Silo_Metal_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4598,
+      -2.3223,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_WaterTrough_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.16
+     ],
+     "size": [
+      1.4,
+      0.34,
+      0.38
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Workshop_Metal_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.4985,
+      -4.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      -0.6,
+      0.12
+     ],
+     "size": [
+      11.2,
+      8.0,
+      2.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "FM_Workshop_Metal_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.4985,
+      -4.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      -0.6,
+      0.12
+     ],
+     "size": [
+      11.2,
+      8.0,
+      2.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_Diner_Cream_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Diner_Cream_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Garage_White_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      -2.452,
+      1.81
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      6.0,
+      5.6,
+      2.7
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_Garage_White_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      -2.452,
+      1.81
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Floor": {
+     "position": [
+      0,
+      0,
+      0.1
+     ],
+     "size": [
+      6.0,
+      5.6,
+      2.7
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_TownHouse_Brick_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_TownHouse_Brick_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Trailer_Beige_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.9985,
+      -1.663,
+      0.5
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Trailer_Beige_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.9985,
+      -1.663,
+      0.5
+     ],
+     "limit": 100.0,
+     "rest": 22.0
     }
    },
    "slots": {}
@@ -398,7 +1120,7 @@
     "Light_Flame": {
      "kind": "light",
      "position": [
-      0.0,
+      0.0087,
       0.0,
       0.209
      ],
@@ -418,9 +1140,9 @@
     "Light_Flame": {
      "kind": "light",
      "position": [
-      -0.0029,
-      0.0045,
-      0.1908
+      0.0155,
+      -0.0001,
+      0.2038
      ],
      "colour": "flame",
      "range": 2.5,
@@ -439,7 +1161,7 @@
     "Light_Flame": {
      "kind": "light",
      "position": [
-      0.0,
+      0.0087,
       0.0,
       0.209
      ],
@@ -459,7 +1181,7 @@
     "Light_Flame": {
      "kind": "light",
      "position": [
-      0.0,
+      0.0087,
       0.0,
       0.209
      ],
@@ -481,7 +1203,7 @@
      "position": [
       0.0,
       0.0,
-      -0.413
+      -0.5369
      ],
      "colour": "warm",
      "range": 6,
@@ -503,9 +1225,9 @@
     "Light_Bulb": {
      "kind": "light",
      "position": [
-      -0.0307,
-      0.0496,
-      0.1822
+      -0.0077,
+      0.0024,
+      0.0538
      ],
      "colour": "warm",
      "range": 6,
@@ -530,7 +1252,7 @@
      "position": [
       0.0,
       0.0,
-      -0.413
+      -0.5369
      ],
      "colour": "warm",
      "range": 6,
@@ -554,7 +1276,7 @@
      "position": [
       0.0,
       0.0,
-      -0.413
+      -0.5369
      ],
      "colour": "warm",
      "range": 6,
@@ -578,7 +1300,7 @@
      "position": [
       0.0,
       0.0,
-      -0.36
+      -0.384
      ],
      "colour": "warm",
      "range": 8,
@@ -600,9 +1322,9 @@
     "Light_Bulbs": {
      "kind": "light",
      "position": [
-      0.0051,
-      -0.031,
-      0.2468
+      0.019,
+      0.0093,
+      0.2002
      ],
      "colour": "warm",
      "range": 8,
@@ -627,7 +1349,7 @@
      "position": [
       0.0,
       0.0,
-      -0.36
+      -0.384
      ],
      "colour": "warm",
      "range": 8,
@@ -651,7 +1373,7 @@
      "position": [
       0.0,
       0.0,
-      -0.36
+      -0.384
      ],
      "colour": "warm",
      "range": 8,
@@ -674,8 +1396,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.2345,
-      0.352
+      -0.2415,
+      0.264
      ],
      "colour": "green",
      "range": 0.5,
@@ -688,7 +1410,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0047,
+      -0.0083,
       0.22
      ],
      "event": "fan",
@@ -709,9 +1431,9 @@
     "Light_Led": {
      "kind": "light",
      "position": [
-      0.0121,
-      -0.2262,
-      0.388
+      -0.001,
+      -0.2368,
+      0.2782
      ],
      "colour": "green",
      "range": 0.5,
@@ -724,9 +1446,9 @@
     "Sound_Fan": {
      "kind": "sound",
      "position": [
-      0.0121,
-      0.0176,
-      0.2425
+      -0.001,
+      0.0081,
+      0.2318
      ],
      "event": "fan",
      "loop": true,
@@ -747,9 +1469,9 @@
     "Light_Led": {
      "kind": "light",
      "position": [
-      0.0,
-      -0.2345,
-      0.352
+      -0.0002,
+      -0.2415,
+      0.264
      ],
      "colour": "green",
      "range": 0.5,
@@ -761,8 +1483,8 @@
     "Sound_Fan": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0047,
+      -0.0002,
+      -0.0083,
       0.22
      ],
      "event": "fan",
@@ -783,9 +1505,9 @@
     "Light_Led": {
      "kind": "light",
      "position": [
-      0.0,
-      -0.2345,
-      0.352
+      -0.0002,
+      -0.2415,
+      0.264
      ],
      "colour": "green",
      "range": 0.5,
@@ -797,8 +1519,8 @@
     "Sound_Fan": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0047,
+      -0.0002,
+      -0.0083,
       0.22
      ],
      "event": "fan",
@@ -820,8 +1542,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.1237,
-      0.3462
+      -0.1425,
+      0.3559
      ],
      "colour": "warm",
      "range": 4,
@@ -834,8 +1556,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0626,
-      0.0407
+      -0.0637,
+      0.0404
      ],
      "controls": [
       "Bulb"
@@ -860,8 +1582,8 @@
      "kind": "light",
      "position": [
       0.0003,
-      -0.1221,
-      0.3485
+      -0.1465,
+      0.3519
      ],
      "colour": "warm",
      "range": 4,
@@ -875,8 +1597,8 @@
      "kind": "switch",
      "position": [
       0.0003,
-      -0.0615,
-      0.041
+      -0.0668,
+      0.04
      ],
      "controls": [
       "Bulb"
@@ -902,8 +1624,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.1237,
-      0.3462
+      -0.1425,
+      0.3559
      ],
      "colour": "warm",
      "range": 4,
@@ -916,8 +1638,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0626,
-      0.0407
+      -0.0637,
+      0.0404
      ],
      "controls": [
       "Bulb"
@@ -942,8 +1664,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.1237,
-      0.3462
+      -0.1425,
+      0.3559
      ],
      "colour": "warm",
      "range": 4,
@@ -956,8 +1678,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0626,
-      0.0407
+      -0.0637,
+      0.0404
      ],
      "controls": [
       "Bulb"
@@ -973,6 +1695,126 @@
     "blackout",
     "power"
    ]
+  },
+  "GD_FirstAidKit_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.13,
+      -0.012,
+      -0.012
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.012,
+      -0.092
+     ],
+     "size": [
+      0.22,
+      0.045,
+      0.13
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_FirstAidKit_Damaged_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.1296,
+      -0.0135,
+      0.0911
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.012,
+      -0.092
+     ],
+     "size": [
+      0.22,
+      0.045,
+      0.13
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_FirstAidKit_Modern_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.13,
+      -0.012,
+      -0.012
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.012,
+      -0.092
+     ],
+     "size": [
+      0.22,
+      0.045,
+      0.13
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_FirstAidKit_Retro_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.13,
+      -0.012,
+      -0.012
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.012,
+      -0.092
+     ],
+     "size": [
+      0.22,
+      0.045,
+      0.13
+     ],
+     "part": null
+    }
+   }
   },
   "GD_FloorLamp_01": {
    "parts": {},
@@ -1145,7 +1987,7 @@
      "position": [
       0.0,
       0.0,
-      -0.055
+      -0.046
      ],
      "colour": "cool",
      "range": 7,
@@ -1159,7 +2001,7 @@
      "position": [
       0.0,
       0.0,
-      -0.055
+      -0.046
      ],
      "event": "buzz",
      "loop": true,
@@ -1180,9 +2022,9 @@
     "Light_Tube": {
      "kind": "light",
      "position": [
-      0.0009,
-      0.0019,
-      0.0636
+      0.0021,
+      -0.0019,
+      0.0778
      ],
      "colour": "cool",
      "range": 7,
@@ -1195,9 +2037,9 @@
     "Sound_Buzz": {
      "kind": "sound",
      "position": [
-      0.0009,
-      0.0019,
-      0.0636
+      0.0021,
+      -0.0019,
+      0.0778
      ],
      "event": "buzz",
      "loop": true,
@@ -1221,7 +2063,7 @@
      "position": [
       0.0,
       0.0,
-      -0.055
+      -0.046
      ],
      "colour": "cool",
      "range": 7,
@@ -1235,7 +2077,7 @@
      "position": [
       0.0,
       0.0,
-      -0.055
+      -0.046
      ],
      "event": "buzz",
      "loop": true,
@@ -1258,7 +2100,7 @@
      "position": [
       0.0,
       0.0,
-      -0.055
+      -0.046
      ],
      "colour": "cool",
      "range": 7,
@@ -1272,7 +2114,7 @@
      "position": [
       0.0,
       0.0,
-      -0.055
+      -0.046
      ],
      "event": "buzz",
      "loop": true,
@@ -1294,7 +2136,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0245,
+      -0.023,
       0.0
      ],
      "event": "buzzer",
@@ -1306,8 +2148,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0245,
-      -0.04
+      -0.023,
+      -0.058
      ],
      "controls": [
       "Buzzer"
@@ -1332,9 +2174,9 @@
     "Sound_Buzzer": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0264,
-      0.1049
+      0.0002,
+      -0.0221,
+      0.1014
      ],
      "event": "buzzer",
      "loop": false,
@@ -1345,9 +2187,9 @@
     "Switch_Button": {
      "kind": "switch",
      "position": [
-      0.0,
-      -0.0264,
-      0.0629
+      0.0002,
+      -0.0221,
+      0.0426
      ],
      "controls": [
       "Buzzer"
@@ -1374,7 +2216,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0245,
+      -0.023,
       0.0
      ],
      "event": "buzzer",
@@ -1386,8 +2228,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0245,
-      -0.04
+      -0.023,
+      -0.058
      ],
      "controls": [
       "Buzzer"
@@ -1413,7 +2255,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.0245,
+      -0.023,
       0.0
      ],
      "event": "buzzer",
@@ -1425,8 +2267,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0245,
-      -0.04
+      -0.023,
+      -0.058
      ],
      "controls": [
       "Buzzer"
@@ -1453,7 +2295,7 @@
      "position": [
       0.0,
       0.0,
-      0.2112
+      0.1701
      ],
      "colour": "flame",
      "range": 4,
@@ -1471,9 +2313,9 @@
     "Light_Flame": {
      "kind": "light",
      "position": [
-      -0.0026,
-      -0.0004,
-      0.2166
+      -0.0043,
+      0.002,
+      0.1718
      ],
      "colour": "flame",
      "range": 4,
@@ -1494,7 +2336,7 @@
      "position": [
       0.0,
       0.0,
-      0.2112
+      0.1701
      ],
      "colour": "flame",
      "range": 4,
@@ -1514,7 +2356,7 @@
      "position": [
       0.0,
       0.0,
-      0.2112
+      0.1701
      ],
      "colour": "flame",
      "range": 4,
@@ -1533,7 +2375,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.097,
+      0.0968,
       0.1464
      ],
      "colour": "cool",
@@ -1556,9 +2398,9 @@
     "Light_Screen": {
      "kind": "light",
      "position": [
-      -0.0002,
-      0.0928,
-      0.1557
+      -0.0029,
+      0.0859,
+      0.1603
      ],
      "colour": "cool",
      "range": 3,
@@ -1582,7 +2424,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.097,
+      0.0968,
       0.1464
      ],
      "colour": "cool",
@@ -1606,7 +2448,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.097,
+      0.0968,
       0.1464
      ],
      "colour": "cool",
@@ -1630,7 +2472,7 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0091,
+      -0.009,
       0.0
      ],
      "controls": [
@@ -1656,8 +2498,8 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0074,
-      0.0615
+      -0.0079,
+      0.0605
      ],
      "controls": [
       "room_lights"
@@ -1683,7 +2525,7 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0091,
+      -0.009,
       0.0
      ],
      "controls": [
@@ -1709,7 +2551,7 @@
      "kind": "switch",
      "position": [
       0.0,
-      -0.0091,
+      -0.009,
       0.0
      ],
      "controls": [
@@ -1727,6 +2569,126 @@
     "power"
    ]
   },
+  "GD_Lunchbox_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.05,
+      0.144
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.0,
+      0.008
+     ],
+     "size": [
+      0.22,
+      0.08,
+      0.12
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_Lunchbox_Damaged_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.0132,
+      0.0479,
+      0.1545
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.0,
+      0.008
+     ],
+     "size": [
+      0.22,
+      0.08,
+      0.12
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_Lunchbox_Modern_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.05,
+      0.144
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.0,
+      0.008
+     ],
+     "size": [
+      0.22,
+      0.08,
+      0.12
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_Lunchbox_Retro_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.05,
+      0.144
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.0,
+      0.008
+     ],
+     "size": [
+      0.22,
+      0.08,
+      0.12
+     ],
+     "part": null
+    }
+   }
+  },
   "GD_MobilePhone_01": {
    "parts": {},
    "slots": {},
@@ -1734,9 +2696,9 @@
     "Sound_Ring": {
      "kind": "sound",
      "position": [
+      0.0007,
       0.0,
-      0.0,
-      0.0045
+      0.005
      ],
      "event": "mobile_ring",
      "loop": false,
@@ -1757,9 +2719,9 @@
     "Sound_Ring": {
      "kind": "sound",
      "position": [
-      -0.0002,
-      -0.0002,
-      0.011
+      0.0003,
+      0.0003,
+      0.0124
      ],
      "event": "mobile_ring",
      "loop": false,
@@ -1781,9 +2743,9 @@
     "Sound_Ring": {
      "kind": "sound",
      "position": [
+      0.0007,
       0.0,
-      0.0,
-      0.0045
+      0.005
      ],
      "event": "mobile_ring",
      "loop": false,
@@ -1804,9 +2766,9 @@
     "Sound_Ring": {
      "kind": "sound",
      "position": [
+      0.0007,
       0.0,
-      0.0,
-      0.0045
+      0.005
      ],
      "event": "mobile_ring",
      "loop": false,
@@ -1828,8 +2790,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.11,
-      0.326
+      -0.1,
+      0.273
      ],
      "colour": "cool",
      "range": 3,
@@ -1842,8 +2804,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.022,
-      0.188
+      0.02,
+      0.1365
      ],
      "event": "fan",
      "loop": true,
@@ -1863,9 +2825,9 @@
     "Light_Screen": {
      "kind": "light",
      "position": [
-      0.003,
-      -0.1094,
-      0.2882
+      0.0087,
+      -0.1035,
+      0.2835
      ],
      "colour": "cool",
      "range": 3,
@@ -1878,9 +2840,9 @@
     "Sound_Fan": {
      "kind": "sound",
      "position": [
-      0.003,
-      0.0306,
-      0.1441
+      0.0087,
+      0.0199,
+      0.1417
      ],
      "event": "fan",
      "loop": true,
@@ -1902,8 +2864,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.11,
-      0.326
+      -0.1,
+      0.273
      ],
      "colour": "cool",
      "range": 3,
@@ -1916,8 +2878,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.022,
-      0.188
+      0.02,
+      0.1365
      ],
      "event": "fan",
      "loop": true,
@@ -1938,8 +2900,8 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.11,
-      0.326
+      -0.1,
+      0.273
      ],
      "colour": "cool",
      "range": 3,
@@ -1952,8 +2914,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.022,
-      0.188
+      0.02,
+      0.1365
      ],
      "event": "fan",
      "loop": true,
@@ -1974,7 +2936,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.0075,
+      0.0111,
       0.0
      ],
      "colour": "pink",
@@ -1988,7 +2950,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0075,
+      0.0111,
       0.0
      ],
      "event": "neon_buzz",
@@ -2010,9 +2972,9 @@
     "Light_Glow": {
      "kind": "light",
      "position": [
-      0.0003,
-      0.0083,
-      0.1896
+      0.0006,
+      0.0141,
+      0.1777
      ],
      "colour": "pink",
      "range": 5,
@@ -2025,9 +2987,9 @@
     "Sound_Buzz": {
      "kind": "sound",
      "position": [
-      0.0003,
-      0.0083,
-      0.1896
+      0.0006,
+      0.0141,
+      0.1777
      ],
      "event": "neon_buzz",
      "loop": true,
@@ -2050,7 +3012,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.0075,
+      0.0113,
       0.0
      ],
      "colour": "pink",
@@ -2064,7 +3026,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0075,
+      0.0113,
       0.0
      ],
      "event": "neon_buzz",
@@ -2087,7 +3049,7 @@
      "kind": "light",
      "position": [
       0.0,
-      0.0075,
+      0.0113,
       0.0
      ],
      "colour": "pink",
@@ -2101,7 +3063,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0075,
+      0.0113,
       0.0
      ],
      "event": "neon_buzz",
@@ -2116,6 +3078,170 @@
     "power"
    ]
   },
+  "GD_PicnicBasket_01": {
+   "parts": {
+    "LidRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.02,
+      0.0,
+      0.215
+     ],
+     "limit": -65,
+     "rest": 0.0
+    },
+    "LidLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.02,
+      0.0,
+      0.215
+     ],
+     "limit": 65,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "size": [
+      0.36,
+      0.22,
+      0.16
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_PicnicBasket_Damaged_01": {
+   "parts": {
+    "LidRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0365,
+      -0.0068,
+      0.2316
+     ],
+     "limit": -65,
+     "rest": 0.0
+    },
+    "LidLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.0033,
+      -0.0077,
+      0.2347
+     ],
+     "limit": 65,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "size": [
+      0.36,
+      0.22,
+      0.16
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_PicnicBasket_Modern_01": {
+   "parts": {
+    "LidRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.02,
+      0.0,
+      0.215
+     ],
+     "limit": -65,
+     "rest": 0.0
+    },
+    "LidLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.02,
+      0.0,
+      0.215
+     ],
+     "limit": 65,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "size": [
+      0.36,
+      0.22,
+      0.16
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_PicnicBasket_Retro_01": {
+   "parts": {
+    "LidRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.02,
+      0.0,
+      0.215
+     ],
+     "limit": -65,
+     "rest": 0.0
+    },
+    "LidLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.02,
+      0.0,
+      0.215
+     ],
+     "limit": 65,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "size": [
+      0.36,
+      0.22,
+      0.16
+     ],
+     "part": null
+    }
+   }
+  },
   "GD_Radio_CB_01": {
    "parts": {},
    "slots": {},
@@ -2125,7 +3251,7 @@
      "position": [
       0.0,
       -0.0329,
-      0.04
+      0.0355
      ],
      "event": "cb_chatter",
      "loop": true,
@@ -2135,9 +3261,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.06,
+      0.022,
       -0.077,
-      0.04
+      0.0383
      ],
      "controls": [
       "Audio"
@@ -2163,9 +3289,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      0.0013,
-      -0.0334,
-      0.0434
+      -0.0074,
+      -0.0314,
+      0.0454
      ],
      "event": "cb_chatter",
      "loop": true,
@@ -2176,9 +3302,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.062,
-      -0.0777,
-      0.0434
+      0.0136,
+      -0.0796,
+      0.0491
      ],
      "controls": [
       "Audio"
@@ -2207,7 +3333,7 @@
      "position": [
       0.0,
       -0.0329,
-      0.04
+      0.0355
      ],
      "event": "cb_chatter",
      "loop": true,
@@ -2217,9 +3343,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.06,
+      0.022,
       -0.077,
-      0.04
+      0.0383
      ],
      "controls": [
       "Audio"
@@ -2247,7 +3373,7 @@
      "position": [
       0.0,
       -0.0329,
-      0.04
+      0.0355
      ],
      "event": "cb_chatter",
      "loop": true,
@@ -2257,9 +3383,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.06,
+      0.022,
       -0.077,
-      0.04
+      0.0383
      ],
      "controls": [
       "Audio"
@@ -2285,8 +3411,8 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0017,
+      -0.0018,
+      -0.0022,
       0.204
      ],
      "event": "radio",
@@ -2297,9 +3423,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.0,
-      -0.0017,
-      0.306
+      0.0141,
+      -0.0022,
+      0.204
      ],
      "controls": [
       "Audio"
@@ -2325,9 +3451,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      0.0137,
-      0.0043,
-      0.2044
+      0.0067,
+      -0.008,
+      0.2005
      ],
      "event": "radio",
      "loop": true,
@@ -2338,9 +3464,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.0137,
-      0.0043,
-      0.3067
+      0.0248,
+      -0.008,
+      0.2005
      ],
      "controls": [
       "Audio"
@@ -2367,8 +3493,8 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0017,
+      -0.0018,
+      -0.0022,
       0.204
      ],
      "event": "radio",
@@ -2379,9 +3505,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.0,
-      -0.0017,
-      0.306
+      0.0141,
+      -0.0022,
+      0.204
      ],
      "controls": [
       "Audio"
@@ -2407,8 +3533,8 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0017,
+      -0.0018,
+      -0.0022,
       0.204
      ],
      "event": "radio",
@@ -2419,9 +3545,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.0,
-      -0.0017,
-      0.306
+      0.0141,
+      -0.0022,
+      0.204
      ],
      "controls": [
       "Audio"
@@ -2447,9 +3573,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0445,
-      0.2596
+      -0.076,
+      -0.0888,
+      0.1401
      ],
      "event": "radio",
      "loop": true,
@@ -2459,9 +3585,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.12,
-      -0.1,
-      0.2596
+      0.14,
+      -0.098,
+      0.0779
      ],
      "controls": [
       "Audio"
@@ -2487,9 +3613,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      -0.0025,
-      -0.0442,
-      0.2632
+      -0.069,
+      -0.096,
+      0.1366
      ],
      "event": "radio",
      "loop": true,
@@ -2500,9 +3626,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.1218,
-      -0.1061,
-      0.2632
+      0.1577,
+      -0.1058,
+      0.0759
      ],
      "controls": [
       "Audio"
@@ -2529,9 +3655,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      0.0,
-      -0.0505,
-      0.271
+      -0.0855,
+      -0.1042,
+      0.1463
      ],
      "event": "radio",
      "loop": true,
@@ -2541,9 +3667,9 @@
     "Switch_Knob": {
      "kind": "switch",
      "position": [
-      0.135,
+      0.1575,
       -0.115,
-      0.271
+      0.0813
      ],
      "controls": [
       "Audio"
@@ -2570,8 +3696,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0,
-      0.1025
+      -0.001,
+      0.103
      ],
      "event": "bell_ring",
      "loop": false,
@@ -2592,9 +3718,9 @@
     "Sound_Ring": {
      "kind": "sound",
      "position": [
-      0.0059,
-      0.0,
-      0.1085
+      0.0028,
+      -0.001,
+      0.1055
      ],
      "event": "bell_ring",
      "loop": false,
@@ -2617,8 +3743,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0,
-      0.1025
+      -0.001,
+      0.103
      ],
      "event": "bell_ring",
      "loop": false,
@@ -2640,8 +3766,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0,
-      0.1025
+      -0.001,
+      0.103
      ],
      "event": "bell_ring",
      "loop": false,
@@ -2662,9 +3788,9 @@
     "Light_Led": {
      "kind": "light",
      "position": [
-      0.0,
-      -0.21,
-      -0.0125
+      0.0184,
+      -0.1859,
+      -0.0077
      ],
      "colour": "red",
      "range": 0.5,
@@ -2677,8 +3803,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.065,
-      -0.0125
+      -0.0557,
+      -0.0025
      ],
      "event": "servo",
      "loop": false,
@@ -2698,9 +3824,9 @@
     "Light_Led": {
      "kind": "light",
      "position": [
-      0.0036,
-      -0.2136,
-      0.0501
+      0.0209,
+      -0.1831,
+      0.0511
      ],
      "colour": "red",
      "range": 0.5,
@@ -2713,9 +3839,9 @@
     "Sound_Servo": {
      "kind": "sound",
      "position": [
-      0.0036,
-      -0.0653,
-      0.0501
+      0.0014,
+      -0.0525,
+      0.0568
      ],
      "event": "servo",
      "loop": false,
@@ -2736,9 +3862,9 @@
     "Light_Led": {
      "kind": "light",
      "position": [
-      0.0,
-      -0.21,
-      -0.0125
+      0.0184,
+      -0.1859,
+      -0.0077
      ],
      "colour": "red",
      "range": 0.5,
@@ -2751,8 +3877,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.065,
-      -0.0125
+      -0.0557,
+      -0.0025
      ],
      "event": "servo",
      "loop": false,
@@ -2772,9 +3898,9 @@
     "Light_Led": {
      "kind": "light",
      "position": [
-      0.0,
-      -0.21,
-      -0.0125
+      0.0184,
+      -0.1859,
+      -0.0077
      ],
      "colour": "red",
      "range": 0.5,
@@ -2787,8 +3913,8 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.065,
-      -0.0125
+      -0.0557,
+      -0.0025
      ],
      "event": "servo",
      "loop": false,
@@ -2801,6 +3927,126 @@
     "power"
    ]
   },
+  "GD_Suitcase_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.296,
+      0.0,
+      0.253
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.05,
+      0.02
+     ],
+     "size": [
+      0.52,
+      0.08,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_Suitcase_Damaged_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.2929,
+      -0.0357,
+      0.2632
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.05,
+      0.02
+     ],
+     "size": [
+      0.52,
+      0.08,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_Suitcase_Modern_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.296,
+      0.0,
+      0.253
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.05,
+      0.02
+     ],
+     "size": [
+      0.52,
+      0.08,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
+  "GD_Suitcase_Retro_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.296,
+      0.0,
+      0.253
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0.0,
+      0.05,
+      0.02
+     ],
+     "size": [
+      0.52,
+      0.08,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
   "GD_TV_CRT_01": {
    "parts": {},
    "slots": {},
@@ -2808,9 +4054,9 @@
     "Light_Screen": {
      "kind": "light",
      "position": [
-      -0.03,
-      -0.25,
-      0.462
+      -0.06,
+      -0.253,
+      0.5628
      ],
      "colour": "cool",
      "range": 4,
@@ -2822,9 +4068,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      -0.03,
-      -0.061,
-      0.42
+      0.198,
+      -0.2213,
+      0.4788
      ],
      "event": "tv",
      "loop": true,
@@ -2834,9 +4080,9 @@
     "Switch_Power": {
      "kind": "switch",
      "position": [
-      0.21,
-      -0.25,
-      0.126
+      0.198,
+      -0.253,
+      0.6804
      ],
      "controls": [
       "Screen",
@@ -2862,9 +4108,9 @@
     "Light_Screen": {
      "kind": "light",
      "position": [
-      -0.03,
-      -0.25,
-      0.462
+      -0.06,
+      -0.253,
+      0.5628
      ],
      "colour": "cool",
      "range": 4,
@@ -2876,9 +4122,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      -0.03,
-      -0.061,
-      0.42
+      0.198,
+      -0.2213,
+      0.4788
      ],
      "event": "tv",
      "loop": true,
@@ -2888,9 +4134,9 @@
     "Switch_Power": {
      "kind": "switch",
      "position": [
-      0.21,
-      -0.25,
-      0.126
+      0.198,
+      -0.253,
+      0.6804
      ],
      "controls": [
       "Screen",
@@ -2916,9 +4162,9 @@
     "Light_Screen": {
      "kind": "light",
      "position": [
-      -0.0425,
+      -0.085,
       -0.271,
-      0.5916
+      0.7207
      ],
      "colour": "cool",
      "range": 4,
@@ -2930,9 +4176,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      -0.0425,
-      -0.1147,
-      0.5379
+      0.2805,
+      -0.2449,
+      0.6132
      ],
      "event": "tv",
      "loop": true,
@@ -2942,9 +4188,9 @@
     "Switch_Power": {
      "kind": "switch",
      "position": [
-      0.2975,
+      0.2805,
       -0.271,
-      0.1614
+      0.8713
      ],
      "controls": [
       "Screen",
@@ -2970,9 +4216,9 @@
     "Light_Screen": {
      "kind": "light",
      "position": [
-      -0.0515,
+      -0.0841,
       -0.3937,
-      0.5044
+      0.6144
      ],
      "colour": "cool",
      "range": 4,
@@ -2985,9 +4231,9 @@
     "Sound_Audio": {
      "kind": "sound",
      "position": [
-      -0.0515,
-      -0.1513,
-      0.4585
+      0.1958,
+      -0.3533,
+      0.5227
      ],
      "event": "tv",
      "loop": true,
@@ -2998,9 +4244,9 @@
     "Switch_Power": {
      "kind": "switch",
      "position": [
-      0.2088,
+      0.1958,
       -0.3937,
-      0.1376
+      0.7428
      ],
      "controls": [
       "Screen",
@@ -3139,7 +4385,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.105,
+      -0.112,
       0.4975
      ],
      "colour": "cool",
@@ -3153,7 +4399,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      0.0165,
+      0.0116,
       0.4975
      ],
      "event": "tv",
@@ -3165,7 +4411,7 @@
      "kind": "switch",
      "position": [
       0.64,
-      -0.105,
+      -0.112,
       0.0498
      ],
      "controls": [
@@ -3288,7 +4534,7 @@
      "position": [
       0.0019,
       -0.0116,
-      0.3609
+      0.3584
      ],
      "colour": "warm",
      "range": 5,
@@ -3303,7 +4549,7 @@
      "position": [
       0.0298,
       -0.0116,
-      0.1128
+      0.112
      ],
      "controls": [
       "Bulb"
@@ -3408,9 +4654,9 @@
     "Sound_Ring": {
      "kind": "sound",
      "position": [
+      -0.0083,
       0.0,
-      -0.0025,
-      0.0775
+      0.0671
      ],
      "event": "bell_ring",
      "loop": false,
@@ -9911,17 +11157,17 @@
      "axis": "x",
      "pivot": [
       0.0,
-      -0.206,
-      1.05
+      -0.1995,
+      1.042
      ],
      "limit": 90,
      "rest": 0.0
     },
     "Flag": {
      "kind": "hinge",
-     "axis": "y",
+     "axis": "x",
      "pivot": [
-      0.1,
+      0.1045,
       0.0,
       1.2
      ],
@@ -9948,8 +11194,8 @@
     "Sound_Flag": {
      "kind": "sound",
      "position": [
-      0.06,
-      0.0,
+      0.0626,
+      -0.0036,
       1.0
      ],
      "event": "flag_clank",
@@ -13662,6 +14908,36 @@
    },
    "slots": {}
   },
+  "GT_Crate_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.272,
+      0.4644
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.037
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
   "GT_HandTruck_01": {
    "parts": {
     "Wheels": {
@@ -13769,6 +15045,24 @@
       0.15,
       0.13,
       0.23
+     ],
+     "part": null
+    }
+   }
+  },
+  "GT_Wheelbarrow_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0.03,
+      0.37
+     ],
+     "size": [
+      0.28,
+      0.42,
+      0.2
      ],
      "part": null
     }

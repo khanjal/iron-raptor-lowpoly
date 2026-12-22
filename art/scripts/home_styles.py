@@ -33,6 +33,10 @@ import household
 import decor
 for _m in (common, props_lib, furniture_shapes, furniture_home, furniture_storage, household, decor):
     importlib.reload(_m)
+from mathutils import Matrix, Vector
+from math import cos, radians, sin
+from props_lib import lathe
+from decor_shapes import (BLACK, COPPER, FLAME, SHADE, TRIM, WHITE, WOOD_DARK, YELLOW, blob, block, flat, paint, post, prism, shell, slab, tube, turned)  # noqa: E402
 Prop = props_lib.Prop
 
 THEMES = {
@@ -146,24 +150,38 @@ def desk_modern():
 
 @variant("TV_Flat", "Modern")
 def tv_modern():
+    """A wide thin screen on a splayed foot over a long low unit: two doors, an open shelf with a console."""
     p = Prop("GD_TV_Flat_Modern_01")
-    p.box("black", (0, 0, 0.62), (1.3, 0.04, 0.75))
-    p.box("screen", (0, -0.022, 0.62), (1.28, 0.01, 0.73))
-    p.box("wood_light", (0, 0.1, 0.18), (1.6, 0.4, 0.36))                      # the media unit
-    p.box("black", (0, -0.1, 0.18), (1.5, 0.01, 0.2))
-    p.box("black", (0, 0.1, 0.38), (0.4, 0.14, 0.03))
+    slab(p, "black", (0, 0.625), (1.30, 0.74), 0.014, -0.022, 0.020, 0.006)
+    prism(p, "screen", turned(0, 0.630, 1.262, 0.700), -0.026, -0.018)
+    block(p, "black", (0, 0.045), (0.09, 0.05), 0.012, 0.355, 0.300 + 0.160)
+    for sx in (-1, 1):
+        flat(p, "black", [(sx * 0.02, 0.030), (sx * 0.02, 0.075), (sx * 0.30, -0.040), (sx * 0.30, -0.070)], 0.359, 0.374)
+    block(p, "wood_light", (0, 0.10), (1.60, 0.40), 0.020, 0.095, 0.125)
+    block(p, "wood_light", (0, 0.10), (1.60, 0.40), 0.020, 0.330, 0.360)
+    p.box("wood_light", (0, 0.28, 0.228), (1.50, 0.03, 0.210))
+    for x in (-0.535, 0.535):
+        block(p, "wood_light", (x, 0.090), (0.530, 0.370), 0.012, 0.118, 0.337)
+        slab(p, "wood_light", (x, 0.228), (0.470, 0.180), 0.010, -0.105, -0.092, 0.005)
+        p.box("black", (x, -0.108, 0.290), (0.16, 0.008, 0.016))
+    p.box("black", (-0.16, 0.06, 0.160), (0.34, 0.24, 0.070))
+    p.box("black", (0.20, 0.06, 0.150), (0.12, 0.20, 0.050))
+    for x in (-0.73, 0.73):
+        for y in (-0.050, 0.250):
+            post(p, "black", (x * 1.03, y, 0.0), (x, y, 0.100), 0.013, 0.024)
     return p
 
 
 @variant("FloorLamp", "Modern")
-def floor_lamp_modern():
+def floor_lamp_modern():                                                       # an arc lamp: a heavy foot, one bent pole, a dome hung from its end
     p = Prop("GD_FloorLamp_Modern_01")
-    p.box("black", (0, 0, 0.03), (0.35, 0.35, 0.06))
-    p.cyl("black", (0, 0, 0.9), 0.015, 1.7, n=4)
-    for k in range(5):                                                         # an arc leaning out
-        a = math.radians(k * 17)
-        p.box("black", (0.0, -0.18 - 0.3 * math.sin(a) * 1.2, 1.7 + 0.12 * k), (0.02, 0.35, 0.02), rot=(-30 + k * 10, 0, 0))
-    p.cyl("paint_white", (0, -0.95, 1.95), 0.18, 0.2, n=8, top_radius=0.1)
+    lathe(p, BLACK, [(0.0, 0.215), (0.035, 0.215), (0.060, 0.170), (0.085, 0.030)], n=14)
+    arc = [(0, 0, 0.070), (0, 0, 1.450), (0, -0.070, 1.720), (0, -0.270, 1.930), (0, -0.560, 2.040), (0, -0.820, 2.010), (0, -0.950, 1.930), (0, -0.950, 1.855)]
+    tube(p, BLACK, arc, 0.022, n=6)
+    dome = [(1.660, 0.190), (1.770, 0.160), (1.845, 0.080), (1.875, 0.018), (1.858, 0.018), (1.830, 0.070), (1.760, 0.145), (1.660, 0.178)]
+    shell(p, WHITE, dome, n=14, cy=-0.950)
+    tube(p, BLACK, [(0, -0.950, 1.865), (0, -0.950, 1.765)], 0.016, n=6)
+    blob(p, FLAME, (0, -0.950, 1.740), (0.042, 0.042, 0.046), n=8, rings=2)
     return p
 
 
@@ -332,20 +350,39 @@ def tv_crt_retro():                                                            #
 @variant("FloorLamp", "Retro")
 def floor_lamp_retro():                                                        # a tripod lamp with a drum shade
     p = Prop("GD_FloorLamp_Retro_01")
-    for a in (90, 210, 330):
-        p.box("rust_dark", (0.14 * math.cos(math.radians(a)), 0.14 * math.sin(math.radians(a)), 0.45), (0.035, 0.035, 0.95),
-              rot=(math.sin(math.radians(a)) * 9, -math.cos(math.radians(a)) * 9, 0), taper=0.8)
-    p.cyl("rust_dark", (0, 0, 1.0), 0.05, 0.1, n=6)
-    p.cyl("paint_yellow", (0, 0, 1.2), 0.24, 0.3, n=8, top_radius=0.22)
+    for deg in (90, 210, 330):
+        x, y = cos(radians(deg)), sin(radians(deg))
+        post(p, TRIM, (0.270 * x, 0.270 * y, 0.0), (0.030 * x, 0.030 * y, 0.975), 0.017, 0.022)
+    lathe(p, TRIM, [(0.930, 0.040), (0.955, 0.058), (0.995, 0.058), (1.020, 0.030)], n=8)
+    post(p, TRIM, (0, 0, 1.000), (0, 0, 1.230), 0.016, 0.014, n=8)
+    shell(p, YELLOW, [(1.090, 0.245), (1.390, 0.200), (1.390, 0.188), (1.090, 0.233)], n=14)
+    for k in range(3):
+        a = radians(90 + 120 * k)
+        tube(p, TRIM, [(0, 0, 1.215), (0.214 * cos(a), 0.214 * sin(a), 1.215)], 0.006, n=4)
+    blob(p, FLAME, (0, 0, 1.255), (0.040, 0.040, 0.050), n=8, rings=2)
     return p
 
 
 @variant("TableLamp", "Retro")
-def table_lamp_retro():                                                        # a ceramic gourd lamp
+def table_lamp_retro():
     p = Prop("GD_TableLamp_Retro_01")
-    p.cyl("tractor_green", (0, 0, 0.12), 0.1, 0.24, n=8, top_radius=0.06)
-    p.cyl("rust_dark", (0, 0, 0.02), 0.09, 0.04, n=8)
-    p.cyl("paint_yellow", (0, 0, 0.34), 0.17, 0.22, n=8, top_radius=0.12)
+    green = "tractor_green"
+    lathe(p, TRIM, [(0, 0.088), (0.016, 0.092), (0.026, 0.078)], n=12)
+    gourd = [(0.022, 0.060), (0.050, 0.100), (0.092, 0.104), (0.140, 0.062), (0.178, 0.030), (0.212, 0.026), (0.232, 0.036)]
+    lathe(p, green, gourd, n=10)
+    lathe(p, TRIM, [(0.228, 0.018), (0.300, 0.012), (0.415, 0.008)], n=8)
+
+    def band(colour, rings, thick):
+        p.quads(colour, [common.ring_z(z, 0, 0, r, r, n=12) for z, r in rings], thick=thick, wrap=True, away_from=(0, 0, 0.34))
+
+    band(YELLOW, [(0.250, 0.166), (0.440, 0.114)], 0.005)
+    band(TRIM, [(0.248, 0.170), (0.266, 0.1652)], 0.012)
+    band(TRIM, [(0.424, 0.1218), (0.442, 0.117)], 0.012)
+    blob(p, SHADE, (0, 0, 0.350), (0.034, 0.034, 0.042))
+    for k in range(3):
+        a = radians(90 + 120 * k)
+        tube(p, TRIM, [(0, 0, 0.408), (0.114 * cos(a), 0.114 * sin(a), 0.433)], 0.003, n=4)
+    lathe(p, TRIM, [(0.412, 0.006), (0.437, 0.012), (0.450, 0.003)], n=6)
     return p
 
 
@@ -379,15 +416,37 @@ def stove_retro():
 
 
 @variant("Clock_Wall", "Retro")
-def clock_retro():                                                             # a sunburst clock
+def clock_retro():
     p = Prop("GD_Clock_Wall_Retro_01")
-    p.cyl("copper", (0, 0, 0), 0.1, 0.03, n=12, axis="y")
-    p.cyl("paint_white", (0, -0.017, 0), 0.085, 0.006, n=12, axis="y")
     for k in range(12):
-        a = k * 30
-        p.box("paint_yellow", (0.19 * math.sin(math.radians(a)), 0.0, 0.19 * math.cos(math.radians(a))), (0.025, 0.012, 0.18), rot=(0, a, 0), taper=0.5)
-    p.box("black", (0, -0.025, 0.035), (0.01, 0.004, 0.07))
-    p.box("black", (0.03, -0.025, 0.0), (0.06, 0.004, 0.01))
+        a = radians(30 * k)
+        reach, wide = (0.280, 0.026) if k % 3 == 0 else (0.215, 0.015)
+        d = Vector((cos(a), sin(a)))
+        side = Vector((-d.y, d.x))
+        pts = [d * 0.100 + side * 0.007, d * 0.100 - side * 0.007, d * (reach - 0.060) - side * wide,
+               d * reach, d * (reach - 0.060) + side * wide]
+        prism(p, YELLOW, [(v.x, v.y) for v in pts], -0.011, 0.011)
+    def disc(colour, rings):
+        p.loft_rings(colour, [common.ring_y(y, 0, 0, r, r, n=16, p=2.0) for y, r in rings])
+
+    disc(COPPER, [(0.015, 0.118), (-0.012, 0.124), (-0.021, 0.108)])
+    disc(WHITE, [(-0.010, 0.100), (-0.024, 0.096)])
+    marks = []
+    for k in range(12):
+        a = radians(30 * k)
+        long = 0.022 if k % 3 == 0 else 0.011
+        r = 0.086 - long / 2
+        marks.append((BLACK, turned(r * cos(a), r * sin(a), long, 0.007, 30 * k)))
+    paint(p, WHITE, marks, where=lambda c: abs(c.y + 0.024) < 0.0002)
+    for colour, deg, length, width, y in ((BLACK, 150, 0.052, 0.013, -0.0250), (BLACK, 60, 0.074, 0.008, -0.0265)):
+        a = radians(deg)
+        mid = length / 2 - 0.006
+        p.box(colour, (mid * cos(a), y, mid * sin(a)), (length, 0.003, width), rot=(0, -deg, 0))
+    p.cyl(COPPER, (0, -0.0270, 0), 0.012, 0.006, n=8, axis="y")
+    disc_y = ((-0.020, 0.108), (-0.034, 0.105), (-0.034, 0.101), (-0.020, 0.101))
+    rim = [common.ring_y(y, 0, 0, r, r, n=16, p=2.0) for y, r in disc_y]
+    p.loft_rings(COPPER, rim + rim[:1], cap=False)                                    # the bezel that holds the glass clear of the hands
+    p.poly("clear_glass", common.ring_y(-0.0325, 0, 0, 0.1002, 0.1002, n=16, p=2.0), facing=(0, -1, 0))
     return p
 
 
@@ -552,19 +611,32 @@ def table_dining_overturned():
     return p
 
 
+def _wrecked(piece, name, colours):
+    """A decor piece in the colours of a wreck, under its damaged name, to break further."""
+    props_lib.THEME = colours
+    try:
+        prop = decor.PIECES[piece][0]()
+    finally:
+        props_lib.THEME = {}
+    prop.name = name
+    return prop
+
+
 @variant("TV_CRT", "Damaged")
 def tv_crt_smashed():
-    p = Prop("GD_TV_CRT_Smashed_01")
-    p.box("wood_grey", (0, 0, 0.2), (0.6, 0.5, 0.4))
-    p.box("fabric_grey", (0, 0.0, 0.62), (0.56, 0.46, 0.44), taper=0.9)
-    p.box("black", (-0.04, -0.235, 0.62), (0.34, 0.02, 0.26))
-    for k, (x, z, r) in enumerate(((-0.16, 0.72, 30), (0.02, 0.5, -40), (0.1, 0.66, 70))):
-        p.box("glass", (x, -0.245, z), (0.14, 0.01, 0.03), rot=(0, r, 0))                      # crack lines
-    p.box("glass", (0.0, -0.3, 0.42), (0.07, 0.06, 0.003), rot=(0, 10, 25))                     # shards on the floor
-    p.box("glass", (-0.15, -0.35, 0.0), (0.08, 0.06, 0.004), rot=(0, 0, 40))
-    p.box("metal_dark", (0, 0.28, 0.62), (0.3, 0.2, 0.3), taper=0.5)
-    p.box("black", (0.22, -0.236, 0.62), (0.07, 0.02, 0.3))
-    p.post = _lean(7, 4)
+    """The classic set with its screen stove in: a hole and cracks in the glass, the pieces on the floor in front."""
+    colours = THEMES["Damaged"]
+    p = _wrecked("TV_CRT", "GD_TV_CRT_Smashed_01", colours)
+    hole = [(-0.130, 0.560), (-0.095, 0.505), (-0.040, 0.525), (-0.015, 0.590), (-0.075, 0.630), (-0.115, 0.610)]
+    marks = [(BLACK, hole)]
+    for (ax, az), (bx, bz) in (((-0.030, 0.600), (0.075, 0.665)), ((-0.030, 0.520), (0.050, 0.440)), ((-0.100, 0.620), (-0.180, 0.690)),
+                               ((-0.110, 0.515), (-0.200, 0.470))):
+        d = Vector((bx - ax, bz - az)).normalized() * 0.006
+        marks.append(("glass", [(ax - d.y, az + d.x), (ax + d.y, az - d.x), (bx, bz)]))
+    paint(p, colours.get("screen", "screen"), marks, where=lambda c: abs(c.y + 0.250) < 0.0002)
+    for shard in ([(-0.170, -0.330), (-0.080, -0.360), (-0.130, -0.290)], [(0.000, -0.400), (0.060, -0.350), (-0.020, -0.340)],
+                  [(0.090, -0.310), (0.150, -0.330), (0.120, -0.270)], [(-0.050, -0.300), (-0.010, -0.285), (-0.045, -0.265)]):
+        flat(p, "glass", shard, 0.0, 0.004)
     return p
 
 
@@ -597,12 +669,12 @@ def bed_single_damaged():                                                       
 
 @variant("FloorLamp", "Damaged")
 def floor_lamp_fallen():
-    p = Prop("GD_FloorLamp_Fallen_01")
-    p.cyl("metal_dark", (0, 0, 0.03), 0.17, 0.04, n=8, rot=(80, 0, 0))
-    p.cyl("metal_dark", (0, 0.8, 0.05), 0.02, 1.5, n=6, axis="y")
-    p.cyl("wood_grey", (0, 1.65, 0.12), 0.22, 0.28, n=8, top_radius=0.13, axis="y")
+    """The standard lamp knocked over, resting on the rims of its foot and its shade."""
+    p = _wrecked("FloorLamp", "GD_FloorLamp_Fallen_01", {SHADE: "wood_grey", FLAME: "horn_cream"})
 
     def lay(obj):
+        tilt = Matrix.Rotation(-radians(90) + math.atan2(0.221 - 0.170, 1.446), 4, "X") @ Matrix.Rotation(radians(90), 4, "Z")
+        obj.data.transform(tilt)
         low = min(v.co.z for v in obj.data.vertices)
         for v in obj.data.vertices:
             v.co.z -= low
@@ -640,13 +712,23 @@ def bookcase_tipped():                                                          
 
 @variant("Curtains_Closed", "Damaged")
 def curtains_torn():
+    """One curtain still up with a ragged hem, the other in a heap under the half of the rod that gave way."""
     p = Prop("GH_Curtains_Torn_01")
-    p.cyl("wood_grey", (0.15, 0, 2.0), 0.015, 1.4, n=4, axis="x", rot=(0, 0, 0))
-    p.box("wood_grey", (-0.65, 0, 1.95), (0.5, 0.02, 0.02), rot=(0, 35, 0))                       # the rod, snapped and hanging
-    for k in range(8):
-        h = 2.0 if k > 3 else 1.1 + 0.15 * k
-        p.box("fabric_brown", (0.1 + k * 0.1, (k % 2) * 0.04, 2.0 - h / 2), (0.1, 0.05, h))
-    p.box("fabric_brown", (-0.55, 0.0, 0.05), (0.45, 0.2, 0.1), rot=(0, 0, 25))                   # a heap on the floor
+    colour = "fabric_brown"
+    household._drape(p, 5, [(z, 0.418, half, depth) for z, half, depth in ((0.0, 0.416, 0.038), (0.9, 0.405, 0.034), (1.995, 0.414, 0.022))],
+                     colour=colour, hem=(0.55, 0.38, 0.72, 0.20, 0.46, 0.10, 0.34, 0.16))
+    for tip in ((-0.835, 0.012, 2.0), (0.835, 0.012, 2.0)):
+        blob(p, WOOD_DARK, tip, (0.015, 0.015, 0.015), n=6, rings=2)
+    for x in (-0.820, 0.820):
+        tube(p, WOOD_DARK, [(x, 0.012, 2.0), (x, 0.052, 2.0)], 0.008, n=6)
+        p.box(WOOD_DARK, (x, 0.055, 1.985), (0.030, 0.008, 0.070))
+    rod = [(-0.835, 0.012, 2.0), (-0.130, 0.012, 1.700), (0.000, 0.012, 2.0), (0.835, 0.012, 2.0)]
+    tube(p, WOOD_DARK, rod, 0.013, n=6)                        # still in both brackets, the empty half snapped down
+    outline = [(-0.800, -0.050), (-0.640, -0.170), (-0.470, -0.110), (-0.260, -0.150), (-0.170, 0.000), (-0.330, 0.090), (-0.520, 0.040), (-0.700, 0.100)]
+    for scale, z0, z1, turn in ((1.0, 0.0, 0.055, 0.0), (0.62, 0.050, 0.110, 0.3)):
+        cx, cy = -0.480, -0.030
+        flat(p, colour, [(cx + scale * ((x - cx) * cos(turn) - (y - cy) * sin(turn)), cy + scale * ((x - cx) * sin(turn) + (y - cy) * cos(turn)))
+                         for x, y in outline], z0, z1)
     return p
 
 
@@ -717,6 +799,7 @@ def _styled_piece(name, fn, folder, theme):
     if not var:
         prop = _named(prop, theme)
         if theme == "Damaged":
+            prop.supports_stay = not fn.__module__.startswith("furniture")     # nothing is left hanging where its support went missing
             prop.damage(seed=sum(ord(c) * (i + 1) for i, c in enumerate(name)) % 1000)
     obj, coll = prop.finish()
     common.export_fbx(coll, f"Assets/Art/Global/{folder}/{theme}/{prop.name}.fbx")
