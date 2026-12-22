@@ -17,7 +17,7 @@ Other insects (read in the script, not rendered): ladybug, beetle, firefly, hone
 A bee, wasp, housefly or mosquito beats its wings 200 or more times a second and a dragonfly a few dozen, and none of their bodies visibly bobs (the dragonfly's is very stable in flight), so their Fly clips move only the wings (and the dragonfly's hind wings against its fore wings); the body bone does not move. A butterfly or moth flaps slowly and does rise and fall, but gently: 3 mm (was 6 mm) for the butterfly, whose whole model is 25 mm tall with its wings up, and 2 mm (was 4 mm) for the moth, with 3 and about 2 degrees of pitch (the moth's 6-frame loop peaks a little under its 2.5). The wing beat is a stylised 3 to 6 Hz (8 to 4 frames at 24 fps: the butterfly 3 Hz, the moth and dragonfly 4 Hz, the bee, wasp, fly and mosquito 6 Hz; the GLB samples start one 60 fps step late, so the loops play about 10 % slower, 2.9 to 5.5 Hz), not the real rate, which aliases at 60 fps; the viewer draws the wings sharp, so the beat is not blurred.
 
 ## Redrawn from scratch (2026-12-21)
-All 27 insects and arachnids were drawn again: closed faceted bodies with colour on whole faces, bent tapered legs, eyes on every head, 340 to 700 triangles. Lengths are the ones the models already had (the real ones); widths and heights are pushed where the shape reads better. What makes each one recognisable at 256 px:
+All 27 insects and arachnids were drawn again: closed faceted bodies with colour in the surface, bent tapered legs, eyes on every head, 374 to 710 triangles. Lengths are the ones the models already had (the real ones); widths and heights are pushed where the shape reads better. What makes each one recognisable at 256 px:
 
 | Model | Length (mm) | Recognised by |
 |---|---|---|
@@ -45,8 +45,12 @@ All 27 insects and arachnids were drawn again: closed faceted bodies with colour
 | Stink bug | 20 | shield shape with a pale pointed shoulder and triangle |
 | House spider | 27 span | tiny body on very long thin legs |
 | Wolf spider | 44 span | stout, striped, two big front eyes |
-| Orb-weaver | 40 span | big round abdomen with an orange cross |
+| Orb-weaver | 40 span | big round abdomen with a cross of pale-orange spots |
 | Jumping spider | 11 span | stocky, two huge eyes, white palps and back patch |
 | Scorpion | 55 | two claws and a curled banded tail with a sting |
 
-Shapes: `art/scripts/insect_shapes.py` (shared parts and registry), `insects_beetles.py`, `insects_flyers.py`, `insects_crawlers.py`, `arachnids.py`. Looks checked against photographs viewed on Wikipedia and Wikimedia Commons; nothing was saved or copied.
+Shapes: `art/scripts/insect_shapes.py` (shared parts and registry), `insects_beetles.py`, `insects_flyers.py`, `insects_crawlers.py`, `arachnids.py`.
+
+**Markings are part of the surface.** A spot, stripe, vein or glint is never a piece standing on the body: it is a mark (`disc`, `facet`, `patch`) passed to the surface it is on, which is cut along its outline (`insect_marks.py`). Draw a mark inside one face where it can be: that costs a few triangles, crossing edges costs many. Patterns are the same left and right (`side(n, j)` counts faces from the top). Wing covers that lie on the back are built with `cover()`, which follows the body under it. Araneus diadematus: a line of pale spots down the middle of the abdomen with a bar across its widest part. `tests/test_insect_markings.py` holds both rules.
+
+Looks checked against photographs viewed on Wikipedia and Wikimedia Commons; nothing was saved or copied.
