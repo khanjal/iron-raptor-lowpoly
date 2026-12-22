@@ -574,7 +574,7 @@ def level_guard(solids, x0, x1, y, z, colours):
 def panel_guard(solids, x_wall, x_well, inward, flight, colours, risers=RISERS):
     """One flight's rails with a solid panel at the well instead of balusters: a fire stair's, and far fewer faces. As stair_rails."""
     y0, z0, way = flight
-    rail, run = colours[RAIL], run_of(risers)
+    run = run_of(risers)
     wall_rail(solids, x_wall, inward, flight, colours, run)
     sx = x_well - inward * 0.04
 

@@ -8,6 +8,7 @@ again on the others.
 import functools
 import json
 import math
+import re
 import types
 import unittest
 
@@ -39,6 +40,7 @@ RISER_MAX = 0.178
 TREAD_MIN = 0.279
 HEADROOM = 2.03
 SHUT = 0.0051
+LEVEL = 0.005             # how near a lift car stops to its landing
 CUT = 2.9                 # the ceiling over a storey's floor, where the storeys above are cut off
 ROOM = "Room_"
 GLASS_MATERIAL = "GlobalPaletteGlass"
@@ -200,6 +202,25 @@ class TheTestsSeeFaults(unittest.TestCase):
                 grid = walk.Grid(floor + box_tris((at, at + thick), (-2.0, 5.0), (0.0, 2.6))).plus([])
                 self.assertFalse(grid.stands(grid.column(at + thick / 2, 1.5), 0.0), (thick, at))
 
+    def test_a_wall_with_both_faces_on_grid_lines_is_not_walked_through(self):
+        floor = box_tris((-3.0, 3.0), (-3.0, 3.0), (-0.1, 0.0))
+        lines = walk.Grid(floor)
+        for thick in (0.1, 0.2):
+            for across in (0, 1):
+                at = (lines.x0, lines.y0)[across] + 60 * walk.CELL             # on a line, whatever ASIDE is
+                far = at + thick
+                # a room round the middle: the wall under test (its two faces only) on one side, plain ones on the other three
+                walls = []
+                for c in (at, far):
+                    for tri in (((c, -2.0, 0.0), (c, 2.0, 0.0), (c, 2.0, 2.5)), ((c, -2.0, 0.0), (c, 2.0, 2.5), (c, -2.0, 2.5))):
+                        walls.append(tri if across == 0 else tuple((v, u, z) for u, v, z in tri))
+                for u, v in (((-2.2, -2.03), (-2.0, 2.0)), ((-2.2, far), (-2.2, -2.03)), ((-2.2, far), (2.03, 2.2))):
+                    walls += box_tris(u, v, (0.0, 2.5)) if across == 0 else box_tris(v, u, (0.0, 2.5))
+                grid = walk.Grid(floor + walls).plus([])
+                found = grid.flood((0.0, 0.0, 0.0))
+                outside = (2.7, 0.0, 0.0) if across == 0 else (0.0, 2.7, 0.0)
+                self.assertFalse(grid.reaches(found, outside), (thick, across))
+
     def test_a_room_without_its_floor_is_not_reached(self):
         walls = box_tris((-3.0, -2.9), (-3.0, 3.0), (0.0, 2.5))
         room = (0.0, 0.0, 0.15)
@@ -216,7 +237,6 @@ class TheTestsSeeFaults(unittest.TestCase):
         self.assertEqual(["ExitEast"], dead_exits(building, building.still().plus(fence)))
 
     def test_a_door_kept_shut_keeps_its_room_out_of_reach(self):
-        # the faces lie within cells, not on their edges, where the grid does not see an upright face
         walls = box_tris((-2.0, -1.85), (-2.0, -0.55), (0.0, 2.5)) + box_tris((-2.0, -1.85), (0.55, 2.0), (0.0, 2.5))
         walls += box_tris((1.85, 2.0), (-2.0, 2.0), (0.0, 2.5)) + box_tris((-2.0, 2.0), (1.85, 2.0), (0.0, 2.5))
         walls += box_tris((-2.0, 2.0), (-2.0, -1.85), (0.0, 2.5))
@@ -443,7 +463,57 @@ class Doors(unittest.TestCase):
         moving = [t for r in riding for t in building.parts[r]]
         low, high = box([p for f in (0.0, 1.0) for t in posed(moving, entry, f) for p in t])
         rest = building.near([v - 0.3 for v in low], [v + 0.3 for v in high], tuple(riding))
-        self.assertEqual([], crossing_steps(moving, rest, entry), f"{building.model} {car}")
+        self.assertEqual([], once(crossing_steps, moving, rest, entry), f"{building.model} {car}")
+
+    def test_each_car_stops_level_at_every_floor_it_serves(self):
+        for model in self.IDS:
+            building = loaded(model)
+            for car in building.cars():
+                self.check_stops(building, car)
+
+    def check_stops(self, building, car):
+        """At each of its landings the car's floor is level with the landing's sill and its doors stand before the landing's."""
+        tag, name = car[len(CAR):], f"{building.model} {car}"
+        floors = landing_floors(building, tag)
+        self.assertEqual(list(range(1, len(floors) + 1)), sorted(floors), name)
+        entry = building.spec[car]
+        self.assertAlmostEqual(floors[len(floors)] - floors[1], entry["limit"], delta=LEVEL, msg=name)
+        low, high = box(points(building.parts[car]))
+        own_floor = max(upward_faces(building.parts[car], (low[0], low[1], low[2]), (high[0], high[1], low[2] + 0.2)))
+        leaves = {side: f"{CAR_DOOR}{tag}_{side}" for side in "LR"}
+        for k, z in floors.items():
+            travel = (z - floors[1]) / entry["limit"] if entry["limit"] else 0.0
+            risen = own_floor + travel * entry["limit"]
+            for side, leaf in leaves.items():
+                landing = f"Lift{tag}{k}_{side}"
+                their, own = building.spec[landing], building.spec[leaf]
+                self.assertEqual((their["axis"], their["limit"]), (own["axis"], own["limit"]), f"{name} {landing}")
+                a, b = box(points(building.shut[landing]))
+                c, d = box(points(posed(building.shut[leaf], entry, travel)))
+                u = "xyz".index(own["axis"])
+                for axis in (u, 2):
+                    self.assertAlmostEqual(a[axis], c[axis], delta=LEVEL, msg=f"{name} {landing}")
+                    self.assertAlmostEqual(b[axis], d[axis], delta=LEVEL, msg=f"{name} {landing}")
+                gap = max(c[1 - u] - b[1 - u], a[1 - u] - d[1 - u])
+                self.assertTrue(0.0 < gap < 0.15, f"{name} {landing} {gap}")
+            # the sill under this landing's doors, in the body
+            a, b = box(points([t for side in "LR" for t in building.shut[f"Lift{tag}{k}_{side}"]]))
+            sill = upward_faces(building.near((a[0] - 0.05, a[1] - 0.05, z - 0.1), (b[0] + 0.05, b[1] + 0.05, z + 0.1)),
+                                (a[0] - 0.05, a[1] - 0.05, z - 0.05), (b[0] + 0.05, b[1] + 0.05, z + 0.05))
+            self.assertTrue(sill, f"{name} floor {k}: no sill")
+            self.assertAlmostEqual(max(sill), risen, delta=LEVEL, msg=f"{name} floor {k}")
+
+    def test_nothing_stands_in_a_cars_way(self):
+        """The whole column a car passes through is empty: its box over its travel holds no triangle of the building or of a shut door."""
+        for model in self.IDS:
+            building = loaded(model)
+            for car in building.cars():
+                riding = [car, *[r for r in building.parts if stem(r) == CAR_DOOR + car[len(CAR):]]]
+                low, high = box(points([t for r in riding for t in building.parts[r]]))
+                low = [low[0] + LEVEL, low[1] + LEVEL, low[2] + LEVEL]
+                high = [high[0] - LEVEL, high[1] - LEVEL, high[2] + building.spec[car]["limit"] - LEVEL]
+                inside = [t for t in building.near(low, high, tuple(riding)) if in_box(t, low, high)]
+                self.assertEqual([], inside[:3], f"{model} {car}")
 
     def test_an_open_door_stays_below_the_ceiling_cut(self):
         """With the storeys above taken off, nothing of a door may stick up out of the storey it is in."""
@@ -466,6 +536,39 @@ class Doors(unittest.TestCase):
         for building in self.buildings:
             for name, roles in doors(building).items():
                 self.assertGreaterEqual(clear_width(building, roles), CLEAR, f"{building.model} {name}")
+
+
+def points(tris):
+    return [p for t in tris for p in t]
+
+
+def landing_floors(building, tag):
+    """{storey counted from 1: the floor's height} of every landing of lift `tag`, from its doors."""
+    out = {}
+    for role, entry in building.spec.items():
+        found = re.fullmatch(rf"Lift{tag}(\d+)_[LR]", role)
+        if found:
+            out[int(found[1])] = entry[K_PIVOT][2]
+    return out
+
+
+def upward_faces(tris, low, high):
+    """The heights of the level faces that look up within the box low..high of the plan and height."""
+    found = []
+    for tri in tris:
+        normal = walk._normal(tri)
+        a, b = tri_box(tri)
+        if normal and normal[2] > 0.99 and all(a[k] < high[k] and b[k] > low[k] for k in range(2)) and low[2] <= a[2] <= high[2]:
+            found.append(a[2])
+    return found
+
+
+def in_box(tri, low, high):
+    """Whether some of a triangle lies inside the box low..high."""
+    poly = list(tri)
+    for axis in range(3):
+        poly = clip_band(poly, axis, low[axis], high[axis]) if poly else poly
+    return bool(poly)
 
 
 def step_sized(tri, x, y, z):

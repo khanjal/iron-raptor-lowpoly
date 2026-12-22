@@ -192,7 +192,7 @@ class Portico:
         self._round(cap, x, y, [(slim, head), (slim + 0.03, head + 0.06), (radius + 0.07, head + 0.2)], trim)
         cap.box((x - radius - 0.1, x + radius + 0.1), (y - radius - 0.1, y + radius + 0.1), (head + 0.2, z1), trim)
 
-    def portico(self):
+    def build_portico(self):
         """The columns, the beam they carry and the pediment on it."""
         spec = self.plan[K_PORTICO]
         y, radius = spec["y"], spec["radius"]
@@ -221,16 +221,19 @@ class Portico:
         for seg in outline:
             across = tuple(sorted((seg.line + seg.out * (HALF - 0.02), seg.line + seg.out * (HALF + out))))
             if seg.axis == "x":
-                left = any(s.axis == "y" and abs(s.line - seg.a) < 1e-9 and s.a + 1e-9 < seg.line < s.b - 1e-9 for s in outline)
-                right = any(s.axis == "y" and abs(s.line - seg.b) < 1e-9 and s.a + 1e-9 < seg.line < s.b - 1e-9 for s in outline)
-                start = seg.a + HALF + out if left else seg.a - HALF - out
-                end = seg.b - HALF - out if right else seg.b + HALF + out
-                first = seg.a + HALF + out if bo.concave(seg, outline, seg.a) else start          # an inside corner
-                last = seg.b - HALF - out if bo.concave(seg, outline, seg.b) else end
-                along = (first, last)
-                body.box(along, across, rows, trim)
+                body.box(self._course_along_x(seg, outline, out), across, rows, trim)
             else:
                 body.box(across, (seg.a + HALF, seg.b - HALF), rows, trim)
+
+    def _course_along_x(self, seg, outline, out):
+        """Where the band of a wall along x starts and ends: over an outside corner, short of an inside one."""
+        left = any(s.axis == "y" and abs(s.line - seg.a) < 1e-9 and s.a + 1e-9 < seg.line < s.b - 1e-9 for s in outline)
+        right = any(s.axis == "y" and abs(s.line - seg.b) < 1e-9 and s.a + 1e-9 < seg.line < s.b - 1e-9 for s in outline)
+        start = seg.a + HALF + out if left else seg.a - HALF - out
+        end = seg.b - HALF - out if right else seg.b + HALF + out
+        first = seg.a + HALF + out if bo.concave(seg, outline, seg.a) else start          # an inside corner
+        last = seg.b - HALF - out if bo.concave(seg, outline, seg.b) else end
+        return first, last
 
     def strings(self):
         spec = self.style[K_STRINGS]
@@ -387,10 +390,10 @@ class Portico:
 
     def extras(self):
         """Whatever of the pieces above the plan and style ask for."""
-        if self.theatre():
+        if self.theatre_spec():
             self.rows()
         if K_PORTICO in self.plan:
-            self.portico()
+            self.build_portico()
         if K_STRINGS in self.style:
             self.strings()
         if "niches" in self.plan:

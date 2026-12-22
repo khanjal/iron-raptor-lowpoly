@@ -130,12 +130,7 @@ class CurtainBuilding(Building):
         for a, b in self._cut(self._span(side), skip):
             holes = [self._hole(o, z0) for o in openings if a < u_of(o) < b] + [h for h in on_stone if a < h[0] < b]
             places = [u for u in self._marks(self.side_length(side)) if a - 1e-3 <= u <= b + 1e-3]
-            if floor.get("louvres"):
-                self._louvres(solids, loc, (a, b), z)
-            else:
-                self._glass(solids, loc, (a, b), z, holes)
-                end = -RAIL_B[0] if side in ("west", "east") else EDGE          # the rails along x run through the corners
-                self._rails(solids, loc, (max(a, end), min(b, self.side_length(side) - end)), z, holes)
+            self._infill(k, floor, side, (a, b), holes)
             self._mullions(solids, loc, places, z, holes, low)
             for o in openings:
                 if a < u_of(o) < b:
@@ -143,6 +138,17 @@ class CurtainBuilding(Building):
         if opened and k:                                      # over an open side the slab's edge still has its mullions
             for u in (u for u in self._marks(self.side_length(side)) if opened[0] - 1e-3 <= u < opened[1] - 1e-3):
                 mullion(solids, loc, u, low, z0, self.colours[K_FRAME])
+
+    def _infill(self, k, floor, side, span, holes):
+        """What fills a stretch of storey k's side between the mullions: louvres, or glass and its rails."""
+        solids, loc = self.fit[k], self.side_loc(side)
+        z = (self.floor_z(k), self.floor_z(k) + CEILING)
+        if floor.get("louvres"):
+            self._louvres(solids, loc, span, z)
+            return
+        self._glass(solids, loc, span, z, holes)
+        end = -RAIL_B[0] if side in ("west", "east") else EDGE                  # the rails along x run through the corners
+        self._rails(solids, loc, (max(span[0], end), min(span[1], self.side_length(side) - end)), z, holes)
 
     def _louvres(self, solids, loc, span, z):
         """Slats that fall outwards, in front of the mullions' backs."""
@@ -394,9 +400,9 @@ class CurtainBuilding(Building):
             a, b = self._crown_heights(side, u - MULLION, u + MULLION)
             mullion(solids, loc, u, low, deck + a, rail, (0.0, b - a))
         self._sloped(solids, loc, span, (MULLION_B[0], MULLION_B[1]), ((deck + h0, deck + h1), (deck + h0 + 0.07, deck + h1 + 0.07)), rail)
-        self._frame_behind(side, loc, span, deck)
+        self._frame_behind(side, loc, deck)
 
-    def _frame_behind(self, side, loc, span, deck):
+    def _frame_behind(self, side, loc, deck):
         """Steel posts behind the screen, a rail half way up it and struts down to the deck."""
         solids, steel = self.levels[self.n], self.colours["rail"]
         length = self.side_length(side)

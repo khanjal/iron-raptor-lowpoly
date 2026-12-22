@@ -40,6 +40,17 @@ FRIES_TYPE = "food/prepared/fries"
 CEREAL_TYPE = "food/boxed/cereal"
 DONUT_TYPE = "food/bakery/donut"
 DONUT_TAGS = "baked dessert fresh diner"
+OUTER_WALLS = "Outer walls"
+WALL_JOINTS = "Wall joints"
+OUTER_TRIM = "Outer trim"
+INSIDE_WALLS = "Inside walls"
+ROOM_DOORS = "Room doors"
+EXIT_DOORS = "Exit doors"
+WALL_BANDS = "Wall bands"
+FLOOR_BANDS = "Floor bands"
+WINDOW_FRAMES = "Window frames"
+WINDOW_GLASS = "Window glass"
+COLUMNS_AND_TRIM = "Columns and trim"
 
 # ===== Ids ===========================================================================================================
 # The generators (art/scripts) name a model after its paint as built: GV_Tractor_Green_01. In the browser a colour is a paint, so a model whose colour is only
@@ -369,37 +380,37 @@ PAINTS = {
     "FD_Watermelon_Cut_01": {"base": "Original", "parts": {"Rind": "corn_leaf", "Stripes": "plant_green", "Flesh": "berry_red", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
     "FD_BreadSlices_01": {"base": "Original", "parts": {"Crumb": "dough", "Crust": "crust"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Crumb": "#B0844F"}}}},
     # A walk-through building has more parts than a box building: the inside is seen too (tests/test_paints.py allows it where there are storeys).
-    "GB_Hospital_01": {"base": "White", "parts": {"Outer walls": "paint_white", "Wall joints": "hair_grey", "Outer trim": "beard_grey",
-                                                  "Exit doors": "book_blue", "Room doors": "wood_light", "Roof": "shingle", "Inside walls": "linen",
-                                                  "Wall bands": "tile_blue", "Corridor floors": "siding_grey", "Ward floors": "laminate"},
-                       "presets": {"Sandstone": {"set": {"Outer walls": "#D9C8A4", "Wall joints": "#B7A078"}},
-                                   "Slate": {"set": {"Outer walls": "#8D99A6", "Wall joints": "#6C7885"}},
-                                   "Terracotta": {"set": {"Outer walls": "#C47A58", "Wall joints": "#A45C3E"}},
-                                   "Sage": {"set": {"Outer walls": "#AFC0A4", "Wall joints": "#8CA083"}},
-                                   "Sky blue": {"set": {"Outer walls": "#BCD3E3", "Wall joints": "#93B0C6"}}}},
-    "GB_Skyscraper_01": {"base": "Blue steel", "parts": {"Window glass": "clear_tint", "Floor bands": "curtain_dark", "Window frames": "metal_dark",
-                                                         "Solid walls": "stucco", "Columns and trim": "paint_white", "Inside walls": "linen",
-                                                         "Open office floors": "fabric_grey", "Room doors": "wood_light", "Exit doors": "book_blue",
+    "GB_Hospital_01": {"base": "White", "parts": {OUTER_WALLS: "paint_white", WALL_JOINTS: "hair_grey", OUTER_TRIM: "beard_grey",
+                                                  EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light", "Roof": "shingle", INSIDE_WALLS: "linen",
+                                                  WALL_BANDS: "tile_blue", "Corridor floors": "siding_grey", "Ward floors": "laminate"},
+                       "presets": {"Sandstone": {"set": {OUTER_WALLS: "#D9C8A4", WALL_JOINTS: "#B7A078"}},
+                                   "Slate": {"set": {OUTER_WALLS: "#8D99A6", WALL_JOINTS: "#6C7885"}},
+                                   "Terracotta": {"set": {OUTER_WALLS: "#C47A58", WALL_JOINTS: "#A45C3E"}},
+                                   "Sage": {"set": {OUTER_WALLS: "#AFC0A4", WALL_JOINTS: "#8CA083"}},
+                                   "Sky blue": {"set": {OUTER_WALLS: "#BCD3E3", WALL_JOINTS: "#93B0C6"}}}},
+    "GB_Skyscraper_01": {"base": "Blue steel", "parts": {WINDOW_GLASS: "clear_tint", FLOOR_BANDS: "curtain_dark", WINDOW_FRAMES: "metal_dark",
+                                                         "Solid walls": "stucco", COLUMNS_AND_TRIM: "paint_white", INSIDE_WALLS: "linen",
+                                                         "Open office floors": "fabric_grey", ROOM_DOORS: "wood_light", EXIT_DOORS: "book_blue",
                                                          "Stair guards": "hair_grey"},
-                         "presets": {"Green glass": {"set": {"Window glass": "#86BFA6", "Floor bands": "#2F5A4E", "Window frames": "#9DA6A8"}},
-                                     "Bronze": {"set": {"Window glass": "#B89468", "Floor bands": "#5A4534", "Window frames": "#6B4F3A"}},
-                                     "Silver": {"set": {"Window glass": "#D3E0E8", "Floor bands": "#7C8A94", "Window frames": "#D9DEE2"}},
-                                     "Black glass": {"set": {"Window glass": "#6B7C88", "Floor bands": "#1F2830", "Window frames": "#22262B"}},
-                                     "Gold": {"set": {"Window glass": "#D8BC72", "Floor bands": "#8A6A2C", "Window frames": "#C9B27A"}}}},
-    "GB_UniversityHall_01": {"base": "Pale stone", "parts": {"Outer walls": "stucco", "Wall joints": "wood_grey", "Columns and trim": "paint_white",
-                                                             "Base and steps": "fur_grey", "Roof": "shingle", "Exit doors": "book_blue", "Room doors": "wood_light",
-                                                             "Inside walls": "linen", "Wall bands": "tile_green", "Theater tiers": "fabric_brown"},
-                             "presets": {"Red brick": {"set": {"Outer walls": "#A8553F", "Wall joints": "#D9CDB5"}},
-                                         "Gray granite": {"set": {"Outer walls": "#A7ABAE", "Wall joints": "#7D8286"}},
-                                         "Warm sandstone": {"set": {"Outer walls": "#D9B77E", "Wall joints": "#B08C55"}},
-                                         "White marble": {"set": {"Outer walls": "#E9E8E2", "Wall joints": "#BDBCB4", "Columns and trim": "#F4F3EE"}},
-                                         "Dark brownstone": {"set": {"Outer walls": "#8A5A44", "Wall joints": "#5E3A2C"}}}},
-    "GB_SchoolWing_01": {"base": "Red brick", "parts": {"Outer walls": "brick", "Outer trim": "stucco", "Exit doors": "book_blue", "Room doors": "wood_light",
-                                                       "Roof": "shingle", "Inside walls": "linen", "Wall bands": "tile_green", "Room floors": "tan",
+                         "presets": {"Green glass": {"set": {WINDOW_GLASS: "#86BFA6", FLOOR_BANDS: "#2F5A4E", WINDOW_FRAMES: "#9DA6A8"}},
+                                     "Bronze": {"set": {WINDOW_GLASS: "#B89468", FLOOR_BANDS: "#5A4534", WINDOW_FRAMES: "#6B4F3A"}},
+                                     "Silver": {"set": {WINDOW_GLASS: "#D3E0E8", FLOOR_BANDS: "#7C8A94", WINDOW_FRAMES: "#D9DEE2"}},
+                                     "Black glass": {"set": {WINDOW_GLASS: "#6B7C88", FLOOR_BANDS: "#1F2830", WINDOW_FRAMES: "#22262B"}},
+                                     "Gold": {"set": {WINDOW_GLASS: "#D8BC72", FLOOR_BANDS: "#8A6A2C", WINDOW_FRAMES: "#C9B27A"}}}},
+    "GB_UniversityHall_01": {"base": "Pale stone", "parts": {OUTER_WALLS: "stucco", WALL_JOINTS: "wood_grey", COLUMNS_AND_TRIM: "paint_white",
+                                                             "Base and steps": "fur_grey", "Roof": "shingle", EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light",
+                                                             INSIDE_WALLS: "linen", WALL_BANDS: "tile_green", "Theater tiers": "fabric_brown"},
+                             "presets": {"Red brick": {"set": {OUTER_WALLS: "#A8553F", WALL_JOINTS: "#D9CDB5"}},
+                                         "Gray granite": {"set": {OUTER_WALLS: "#A7ABAE", WALL_JOINTS: "#7D8286"}},
+                                         "Warm sandstone": {"set": {OUTER_WALLS: "#D9B77E", WALL_JOINTS: "#B08C55"}},
+                                         "White marble": {"set": {OUTER_WALLS: "#E9E8E2", WALL_JOINTS: "#BDBCB4", COLUMNS_AND_TRIM: "#F4F3EE"}},
+                                         "Dark brownstone": {"set": {OUTER_WALLS: "#8A5A44", WALL_JOINTS: "#5E3A2C"}}}},
+    "GB_SchoolWing_01": {"base": "Red brick", "parts": {OUTER_WALLS: "brick", OUTER_TRIM: "stucco", EXIT_DOORS: "book_blue", ROOM_DOORS: "wood_light",
+                                                       "Roof": "shingle", INSIDE_WALLS: "linen", WALL_BANDS: "tile_green", "Room floors": "tan",
                                                        "Hall floors": "siding_grey"},
-                         "presets": {"Buff brick": {"set": {"Outer walls": "#C9A66B"}}, "Brown brick": {"set": {"Outer walls": "#7A5038"}},
-                                     "Painted white": {"set": {"Outer walls": "#E9E6DC", "Outer trim": "#A9A398"}},
-                                     "Blue-gray": {"set": {"Outer walls": "#7D8E9E"}}}},
+                         "presets": {"Buff brick": {"set": {OUTER_WALLS: "#C9A66B"}}, "Brown brick": {"set": {OUTER_WALLS: "#7A5038"}},
+                                     "Painted white": {"set": {OUTER_WALLS: "#E9E6DC", OUTER_TRIM: "#A9A398"}},
+                                     "Blue-gray": {"set": {OUTER_WALLS: "#7D8E9E"}}}},
     # The buildings' own paints: the walls come first (the floor is the biggest surface, so the automatic pick would offer it first).
     "FM_Farmhouse_01": {"base": AS_BUILT, "parts": {"Walls": "paint_white", DOOR_PART: "barn_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "porcelain"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
     "FM_Farmhouse_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "stucco", DOOR_PART: "fabric_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "linen"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},

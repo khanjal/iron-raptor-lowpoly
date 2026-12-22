@@ -474,18 +474,7 @@ export class Viewer {
       const axis = new THREE.Vector3(...d.axis).normalize();
       const rest = d.rest || 0;
       const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, under: d.under || [], meshes: [], s: 0, target: 0, storey: this._storeyOf(node) };
-      if (d.kind === 'spin') {
-        // a wheel: turns about its axis for as long as it is switched on (limit is one turn, 360, and does not matter here)
-        st.baseQuat = node.quaternion.clone();
-        st.angle = 0;
-        st.s = st.target = 0;
-      } else if (d.kind === 'hinge') {
-        // the exported pose may already be a little open (the Damaged styles); take that out to get the shut pose, then s runs 0 (shut) .. 1 (open by `limit`)
-        st.baseQuat = node.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(axis, THREE.MathUtils.degToRad(-rest)));
-      } else {
-        st.basePos = node.position.clone().addScaledVector(axis, -rest);
-      }
-      if (d.kind !== 'spin') st.s = st.target = d.limit ? rest / d.limit : 0;
+      this._shutPose(st);
       // what rides on a hinged or sliding part (a claw's prongs, a zip pull, a latch) lights with it; a car's doors are on their own
       const meshes = d.kind === 'lift' ? partMeshes(node, defs) : [];
       if (d.kind !== 'lift') node.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -496,6 +485,24 @@ export class Viewer {
       node.userData.part = role;
       this.parts[role] = st;
     }
+  }
+
+  // The pose a part's `s` is measured from, and where it is on the way from it now.
+  _shutPose(st) {
+    const { node, axis, rest, limit } = st;
+    if (st.kind === 'spin') {
+      // a wheel: turns about its axis for as long as it is switched on (limit is one turn, 360, and does not matter here)
+      st.baseQuat = node.quaternion.clone();
+      st.angle = 0;
+      return;
+    }
+    if (st.kind === 'hinge') {
+      // the exported pose may already be a little open (the Damaged styles); take that out to get the shut pose, then s runs 0 (shut) .. 1 (open by `limit`)
+      st.baseQuat = node.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(axis, THREE.MathUtils.degToRad(-rest)));
+    } else {
+      st.basePos = node.position.clone().addScaledVector(axis, -rest);
+    }
+    st.s = st.target = limit ? rest / limit : 0;
   }
 
   _applyPart(st) {

@@ -5,7 +5,7 @@ import unittest
 from tests import test_big_buildings as big
 from tests.test_big_tower import HIGH, LOW, NAME, storeys_of
 
-PARTS = ("LiftCarA", "LiftCarD")
+CARS = tuple(f"LiftCar{tag}" for tag in "ABCDEF")
 
 
 class Doors(big.Doors):
@@ -24,9 +24,8 @@ class Doors(big.Doors):
                     self.check_door(building, role)
 
     def test_the_lift_cars_and_their_doors_cross_nothing(self):
-        cars = [c for c in self.whole.cars() if c in PARTS]
-        self.assertEqual(len(PARTS), len(cars))
-        for car in cars:
+        self.assertEqual(sorted(CARS), sorted(self.whole.cars()))
+        for car in CARS:
             self.check_car(self.whole, car)
         for role in (r for r in self.whole.parts if r.startswith(big.CAR_DOOR)):
             own = self.whole.spec[role]

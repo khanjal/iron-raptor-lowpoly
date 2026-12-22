@@ -25,21 +25,21 @@ WELL_STEPS = 4
 class Theatre:
     """Uses the building's plan, style, colours, root, levels and floor_z."""
 
-    def theatre(self):
+    def theatre_spec(self):
         return self.plan.get(K_THEATRE)
 
     def sunk_drop(self):
-        t = self.theatre()
+        t = self.theatre_spec()
         return t["rows"] * t["step"]
 
     def pit(self):
-        t = self.theatre()
+        t = self.theatre_spec()
         return [t["rect"]] if t else []
 
     def _theatre_wall_paint(self):
         inside = self.style["inside"][K_THEATRE]
         outside = self.colours["plinth"]
-        x0, x1, y0, y1 = self.theatre()["rect"]
+        x0, x1, y0, y1 = self.theatre_spec()["rect"]
 
         def paint(normal, centre):
             x, y = centre[0] + normal[0] * 0.05, centre[1] + normal[1] * 0.05
@@ -48,7 +48,7 @@ class Theatre:
 
     def pit_walls(self):
         """The walls of the dug-in wing below floor 1, broken at the two doors down there."""
-        t = self.theatre()
+        t = self.theatre_spec()
         x0, x1, y0, y1 = t["rect"]
         top = self.floor_z(0)
         front = top - self.sunk_drop()
@@ -71,7 +71,7 @@ class Theatre:
 
     def rows(self):
         """The platforms, the two aisle ramps and the flat floor at the front."""
-        t = self.theatre()
+        t = self.theatre_spec()
         x0, x1, y0, y1 = t["rect"]
         half = WALL / 2
         inner = (x0 + half, x1 - half)
@@ -118,7 +118,7 @@ class Theatre:
 
     def theatre_slots(self, k):
         """The theatre's two places: the flat floor at the front and the level behind the last row."""
-        t = self.theatre()
+        t = self.theatre_spec()
         x0, x1, y0, y1 = t["rect"]
         half = WALL / 2
         foot = t["ramp"][1]

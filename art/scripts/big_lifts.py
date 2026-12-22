@@ -23,11 +23,11 @@ SIDES = {"-x": (0, (0, 1), (1, 0)), "+x": (1, (0, 1), (-1, 0)), "-y": (2, (1, 0)
 class Lifts:
     """Uses the building's plan, levels, moving parts and floor_z."""
 
-    def lifts(self):
+    def lift_specs(self):
         return self.plan.get(K_LIFTS, [])
 
     def lift_of(self, tag):
-        return next(lift for lift in self.lifts() if lift["tag"] == tag)
+        return next(lift for lift in self.lift_specs() if lift["tag"] == tag)
 
     def lift_local(self, lift, floor):
         index, du, dv = SIDES[lift["side"]]
@@ -106,7 +106,7 @@ class Lifts:
         """The shafts' walls run on up through the slab, to their centre lines; under a landing's sill they stop short of it."""
         body = self.levels[k]
         half = self.inner_thickness / 2
-        for lift in self.lifts():
+        for lift in self.lift_specs():
             if k > lift.get("top", self.n - 1):              # over the top storey a lift serves, its shaft has a floor
                 continue
             x0, x1, y0, y1 = lift["shaft"]

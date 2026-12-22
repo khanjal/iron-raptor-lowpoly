@@ -286,7 +286,10 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         window = self.style[K_WINDOW]
         frame = line + out * (thick / 2 - window[K_DEPTH])
         inner = thick - window[K_DEPTH] - window[K_FRAME]                        # what is left of the wall behind a frame
-        return (1 if axis == "x" else 0, frame - out * 0.001, out, line - out * 0.07), (frame, 0 if out > 0 else 1) if inner > 0.01 else None
+        cut = None
+        if inner > 0.01:
+            cut = (frame, 0 if out > 0 else 1)
+        return (1 if axis == "x" else 0, frame - out * 0.001, out, line - out * 0.07), cut
 
     def _wall(self, soup, k, run, span, z, holes, dado=True, skin=None, under=None, out=0):
         """A wall on run = (axis, line, thickness) over span along it and z, left open at holes [(u0, u1, z0, z1)]. under: the colour of its
@@ -456,7 +459,10 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         for n, (end, leaf, width) in enumerate(self._leaves(opening)):
             origin = at(axis, line, u + end * clear / 2, way * (thick / 2 + bp.KNUCKLE))
             loc = bp.Local(origin, (-end * along[0], -end * along[1]), dv, z, width)
-            self._hinged(body, k, leaf, loc, stem + ("" if opening[0] in (K_DOOR, K_SUNK) else "_L" if end < 0 else "_R"), level)
+            suffix = ""
+            if opening[0] not in (K_DOOR, K_SUNK):
+                suffix = "_L" if end < 0 else "_R"
+            self._hinged(body, k, leaf, loc, stem + suffix, level)
             if not n:
                 bp.door_frame(body, loc, clear, thick, self.colours)
         if sign:
@@ -895,7 +901,10 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         x0, x1, y0, y1 = frame.spec["hall"]
         inside = self.style[K_INSIDE][K_STAIR]
         axis = "x" if frame.dv[1] else "y"
-        line = (y0 if frame.dv[1] > 0 else y1) if axis == "x" else (x0 if frame.dv[0] > 0 else x1)
+        if axis == "x":
+            line = y0 if frame.dv[1] > 0 else y1
+        else:
+            line = x0 if frame.dv[0] > 0 else x1
 
         def paint(normal, centre):
             x, y = centre[0] + normal[0] * 0.05, centre[1] + normal[1] * 0.05
@@ -1004,7 +1013,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         area, outline = self.footprint(0), self.outline(0)
         for rect in self.footing_rects():
             self.root.box(*bo.shrink(rect, area, -half), (-FOUNDATION, 0.0), stone)
-        if self.theatre():
+        if self.theatre_spec():
             self.pit_walls()
         for seg in outline:
             if self.in_pit_wall(seg):
@@ -1126,7 +1135,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
             if name.endswith("+"):                                  # the rest of an L-shaped room, which has its slot already
                 continue
             x, y = bo.shrink((x0, x1, y0, y1), self.footprint(k), OUTER / 2)
-            if self.theatre() and kind == "theatre":
+            if self.theatre_spec() and kind == "theatre":
                 self.theatre_slots(k)
             elif kind == K_STAIR:
                 self.stair_slot(name, k, self.stair_at((x0 + x1) / 2, (y0 + y1) / 2))
@@ -1141,7 +1150,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
             if k:
                 self.band(k)
             self.storey(k)
-        for lift in self.lifts():
+        for lift in self.lift_specs():
             self.car(lift)
         self.lower_roofs()
         self.roof()

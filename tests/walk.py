@@ -9,7 +9,8 @@ import copy
 import math
 
 CELL = 0.1
-ASIDE = 0.0137            # the grid is set this far aside: a wall on round numbers never lies on the line between two cells, where it is in neither
+ASIDE = 0.0137            # the grid is set this far aside: walls on round numbers lie within cells, not on the line between two
+EDGE = 1e-4               # how near the line between two cells an upright face counts in both
 BIN = 0.05
 SIZE = 0.6
 TALL = 1.8
@@ -204,14 +205,13 @@ class Grid:
                     self.floors[n].add(round((offset - normal[0] * x - normal[1] * y) / normal[2], 3))
 
     def _wall(self, tri, across):
-        """A face standing exactly across one axis: its cells are those along it of the one line of cells it lies in, so nothing is cut."""
+        """A face standing exactly across one axis: its cells are those along it of the line of cells it lies in, so nothing is cut. A face on the
+        line between two lines of cells (within EDGE) is in both."""
         along = 1 - across
         origins, counts = (self.x0, self.y0), (self.nx, self.ny)
         c = tri[0][across]
-        lines = [k for k in self._reach(tri, across, origins[across], counts[across])
-                 if origins[across] + k * CELL + 1e-4 <= c < origins[across] + (k + 1) * CELL - 1e-4]
-        if not lines:
-            return
+        first, last = (int((c + by - origins[across]) / CELL) for by in (-EDGE, EDGE))
+        lines = range(max(0, first), min(counts[across] - 1, last) + 1)
         edges = [(tri[i - 1][along], tri[i - 1][2], tri[i][along], tri[i][2]) for i in range(3)]
         for k in self._reach(tri, along, origins[along], counts[along]):
             heights = _heights(edges, origins[along] + k * CELL + 1e-4, origins[along] + (k + 1) * CELL - 1e-4)

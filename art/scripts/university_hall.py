@@ -44,6 +44,7 @@ K_HEIGHT = "height"
 K_WIDTH = "width"
 K_GROUND = "ground"
 
+CORRIDOR_NAME = "Corridor{n}"
 # kinds of room
 CORRIDOR, STAIR, LIFT, TOILET, HALL, GALLERY, SEMINAR, OFFICE, FOYER, THEATRE, VOID, LOUNGE, PROJECTION, LAB, PREP, MEETING, UTILITY, GODS = (
     "corridor", K_STAIR, "lift", "toilet", "hall", "gallery", "seminar", "office", "foyer", "theatre", "void", "lounge", "projection", "lab",
@@ -137,7 +138,7 @@ def ground():
         ("EntranceHall", HALL, 19.0, 29.0, 0.0, FRONT_END),
         ("StudentOffice", OFFICE, 29.0, 38.5, 0.0, FRONT_END),
         ("SeminarC{n}", SEMINAR, 38.5, WIDTH, 0.0, FRONT_END),
-        ("Corridor{n}", CORRIDOR, 0.0, WIDTH, FRONT_END, BACK_START),
+        (CORRIDOR_NAME, CORRIDOR, 0.0, WIDTH, FRONT_END, BACK_START),
         *service_rooms(),
         ("SeminarD{n}", SEMINAR, 3.6, 13.0, BACK_START, BLOCK_DEPTH),
         ("Foyer", FOYER, *WING, BACK_START, BLOCK_DEPTH),
@@ -168,7 +169,7 @@ def upper_hall():
         ("EntranceVoid+", VOID, 19.0, 29.0, 0.0, 6.8),
         ("SeminarC{n}", SEMINAR, 29.0, 38.5, 0.0, FRONT_END),
         ("SeminarD{n}", SEMINAR, 38.5, WIDTH, 0.0, FRONT_END),
-        ("Corridor{n}", CORRIDOR, 0.0, WIDTH, FRONT_END, BACK_START),
+        (CORRIDOR_NAME, CORRIDOR, 0.0, WIDTH, FRONT_END, BACK_START),
         *service_rooms(),
         ("SeminarE{n}", SEMINAR, 3.6, 13.0, BACK_START, BLOCK_DEPTH),
         ("StudyLounge", LOUNGE, *WING, BACK_START, 17.6),
@@ -213,7 +214,7 @@ def top():
         ("LaboratoryB", LAB, PREP_WALLS[1], PREP_WALLS[2], 0.0, FRONT_END),
         ("MeetingA", MEETING, PREP_WALLS[2], PREP_WALLS[3], 0.0, FRONT_END),
         *[(f"Office{i + 1}", OFFICE, a, b, 0.0, FRONT_END) for i, (a, b) in enumerate(pairs(FRONT_OFFICES))],
-        ("Corridor{n}", CORRIDOR, 0.0, WIDTH, FRONT_END, BACK_START),
+        (CORRIDOR_NAME, CORRIDOR, 0.0, WIDTH, FRONT_END, BACK_START),
         *service_rooms(),
         *[(f"Office{i + 4}", OFFICE, a, b, BACK_START, BLOCK_DEPTH) for i, (a, b) in enumerate(pairs(LOW_OFFICES))],
         *[(f"Office{i + 7}", OFFICE, a, b, BACK_START, BLOCK_DEPTH) for i, (a, b) in enumerate(pairs(MID_OFFICES))],

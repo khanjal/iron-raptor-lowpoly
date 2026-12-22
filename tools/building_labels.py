@@ -53,38 +53,60 @@ def _door(stem, number):
     return f"{_room(stem)} door"
 
 
+def _named(name):
+    """(label, floor) of an elevator, a stair door or an office door, or None for another role."""
+    car = re.fullmatch(r"LiftCar(Door)?([A-Z])?", name)
+    if car:
+        return " ".join(x for x in ("Elevator", car[2], "car door" if car[1] else "") if x), ""
+    lift = re.fullmatch(r"Lift([A-Z])?(\d+)", name)
+    if lift:
+        return " ".join(x for x in ("Elevator", lift[1], "door") if x), lift[2]
+    stair = re.fullmatch(r"DoorStair(?:([WE])_|(\d+)_)(\d+)", name)
+    if stair:
+        return f"{STAIRS[stair[1]] if stair[1] else 'Stair ' + stair[2]} door", stair[3]
+    office = re.fullmatch(r"Door(Office|Corner)(\d+)_(\d+)", name)
+    if office:
+        return f"{_room(office[1])} {office[3]} door", office[2]
+    return None
+
+
+def _split_door(name):
+    """(stem, number, letter after the number) of "Door<stem><number><letter>", or None. Without a number, a last capital is the letter."""
+    door = re.fullmatch(r"Door([A-Za-z]*)(\d*)([A-Z]?)", name)
+    if not door:
+        return None
+    stem, number, again = door.groups()
+    if not number and stem[-1:].isupper():
+        stem, again = stem[:-1], stem[-1]
+    return stem, number, again
+
+
+def _numbered(stem, number, again):
+    """(label, floor) of an inside door from the pieces of its role."""
+    if number and stem == "" or stem == "Bath":
+        return _door(stem, number) + (f" {again}" if again else ""), ""
+    if not number:
+        return _door(stem + again, ""), ""
+    if stem in INDEXED:
+        return f"{_room(stem)} {number} door", ""
+    return _door(stem + again, ""), number                  # the number is the floor
+
+
+def _label_and_floor(name):
+    """(label, floor) of a role without its leaf."""
+    if name in FIXED:
+        return FIXED[name], ""
+    named = _named(name)
+    if named:
+        return named
+    door = _split_door(name)
+    return _numbered(*door) if door else (_words(name.replace("_", " ")), "")
+
+
 def building_label(role):
     """The label of one role of a walk-through building."""
     name, leaf = (role[:-2], LEAVES[role[-1]]) if role[-2:] in ("_L", "_R") else (role, "")
-    floor = ""
-    car = re.fullmatch(r"LiftCar(Door)?([A-Z])?", name)
-    lift = re.fullmatch(r"Lift([A-Z])?(\d+)", name)
-    stair = re.fullmatch(r"DoorStair(?:([WE])_|(\d+)_)(\d+)", name)
-    office = re.fullmatch(r"Door(Office|Corner)(\d+)_(\d+)", name)
-    door = re.fullmatch(r"Door([A-Za-z]*?)(\d*)([A-Z]?)", name)
-    if name in FIXED:
-        label = FIXED[name]
-    elif car:
-        label = " ".join(x for x in ("Elevator", car[2], "car door" if car[1] else "") if x)
-    elif lift:
-        label, floor = " ".join(x for x in ("Elevator", lift[1], "door") if x), lift[2]
-    elif stair:
-        label = f"{STAIRS[stair[1]] if stair[1] else 'Stair ' + stair[2]} door"
-        floor = stair[3]
-    elif office:
-        label, floor = f"{_room(office[1])} {office[3]} door", office[2]
-    elif door:
-        stem, number, again = door[1], door[2], door[3]
-        if number and stem == "" or stem == "Bath":
-            label = _door(stem, number) + (f" {again}" if again else "")
-        elif not number:
-            label = _door(stem + again, "")
-        elif stem in INDEXED:
-            label = f"{_room(stem)} {number} door"
-        else:                                              # the number is the floor
-            label, floor = _door(stem + again, ""), number
-    else:
-        label = _words(name.replace("_", " "))
+    label, floor = _label_and_floor(name)
     return ", ".join(x for x in (label, f"floor {floor}" if floor else "", leaf) if x)
 
 
