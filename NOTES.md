@@ -737,9 +737,26 @@ marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game 
 
 GB_RangerCabin_01 and GB_LookoutTower_01 (`docs/assets/briefs/campground-buildings.md`), the first buildings for a forest campground, on the houses' generator: `art/scripts/camp_ranger.py`, `camp_lookout.py`, shared pieces in `camp_build.py`. The site goes to 1,663 models. The cabin's fire is a part of its own, off by default, and its light marker names it (`option`), so the viewer's lamp goes with the flames. The tower is climbed by stairs only, no ladder; a hatch in the catwalk is drawn shut and does not open. Tests: `tests/test_camp_cabin.py`, `tests/test_camp_lookout.py`. **Looked at:** both headless in Blender, outside, inside and up the stairs; the fire and its lamp in the site's viewer. **Not done:** not tried in a game engine; no furniture; the bathhouse and the pavilion of the brief are not built yet.
 
+## Grey saucer (2026-12-22)
+
+SH_GreySaucer_01 (`art/scripts/saucer.py`, brief `docs/assets/briefs/alien-ships.md`), the first of the ships by alien kind: an 18 m saucer whose middle lowers as a crew room 8 m across, with a ramp, a lift disc to the bridge and three legs; the site goes to 1,662 models. The ramp and the lift are `under` the pod, so the viewer moves them only with the pod down. Its lamps are listed as `surfaces` in the interactions file, for a game to light. **Looked at:** headless renders from round it, below, from the seats and inside; `audit.py` clipping and contact; the moving parts in the site's viewer. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the desk, terminals, trophy case and camera are empty slots.
+
+## Alien ship inside pieces (2026-12-22)
+
+`docs/assets/briefs/ship-interior.md`. Trophies: a cow in a tractor beam, a tinfoil hat and a golden ear of corn
+(`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). With the cases and consoles the site goes
+to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
+
+Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
+tried in a game engine; the game's reach and camera were not tried at the case.
+
+Helm consoles: three styles with the same controls, screens and use point (`art/scripts/ship_helm.py`). Lamps and screens on these and on
+the trophy cases are meshes of their own listed as `surfaces` in `interactions.json`, so `tools/make_manifest.py` accepts them without
+offering them as moving parts. Not done: the reach of each control was chosen for crew from 1.4 to 2.1 tall and not tried with a posed rig.
+
 ## Small finds (2026-12-22)
 
 - Fifteen models (`art/scripts/small_finds.py`, brief `docs/assets/briefs/small-finds.md`): three garden gnomes, five US warning signs, 28 and 18 inch traffic cones, two cow bells with a swinging clapper, and three paint tins.
 - `RS_IceCreamFreezer_01`'s lids now lift from the server's side and hinge towards the sneeze guard (80 degrees, so they stay clear of it). The other serving counters and cases were checked and open the right way.
 - `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
-- The site goes to 1,684 models.
+- The site goes to 1,708 models.

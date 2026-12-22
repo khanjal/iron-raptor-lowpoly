@@ -32,11 +32,14 @@ def load(model):
     spec = json.loads((MODELS / (model + ".interactions.json")).read_text(encoding="utf-8"))
     roles = spec.get("parts", {})
     tris = []
+    over = spec["over"] = {}                                 # part -> the part it rides on (a door on a pod that lowers)
 
     def visit(index, above, role):
         node = doc["nodes"][index]
         here = times(above, compose(node.get("translation", (0, 0, 0)), node.get("rotation", (0, 0, 0, 1)), node.get("scale", (1, 1, 1))))
         name = node.get("name", "").split(".")[0]
+        if name in roles and role:
+            over[name] = role
         role = name if name in roles else role
         for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else ():
             material = doc["materials"][prim["material"]]
@@ -54,13 +57,23 @@ def load(model):
     return tris, spec
 
 
+def closed(tris, spec, role):
+    """A part's triangles shut, carried with whatever it rides on when that is shut too."""
+    parts = spec["parts"]
+    out = posed(tris, parts[role], 0.0)
+    while role in spec["over"]:
+        role = spec["over"][role]
+        out = posed(out, parts[role], 0.0)
+    return out
+
+
 def shut(tris, spec):
     """The triangles with every moving part at the start of its travel: doors, ramps, lids and canopies shut, legs stowed."""
     parts = spec.get("parts", {})
     out = [(tri, both) for role, tri, both, _ in tris if role is None]
     for name, entry in parts.items():
         mine = [(tri, both) for role, tri, both, _ in tris if role == name]
-        out.extend(zip(posed([t for t, _ in mine], entry, 0.0), [b for _, b in mine]))
+        out.extend(zip(closed([t for t, _ in mine], spec, name), [b for _, b in mine]))
     return out
 
 
@@ -119,6 +132,20 @@ def escapes(eye, tris, size=PIXELS):
     return out
 
 
+def first_above(tris, x, y):
+    """The height of the lowest face over (x, y), or -inf where nothing is over it."""
+    heights = []
+    for a, b, c in tris:
+        det = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(det) < 1e-9:
+            continue
+        u = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / det
+        v = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / det
+        if u >= -1e-6 and v >= -1e-6 and u + v <= 1 + 1e-6:
+            heights.append(u * a[2] + v * b[2] + (1 - u - v) * c[2])
+    return min(heights, default=-math.inf)
+
+
 def seats(spec):
     return {name: s["position"] for name, s in spec.get("slots", {}).items() if name.startswith("Seat")}
 
@@ -135,11 +162,11 @@ class ShipsShut(unittest.TestCase):
         for model, (tris, spec) in self.models.items():
             parts = spec.get("parts", {})
             for role, entry in parts.items():
-                if role.startswith("ShipLeg"):
+                if role.startswith("ShipLeg") or role == "LiftDisc":        # a leg and a lift are not doors
                     continue
-                mine = posed([t for r, t, _, _ in tris if r == role], entry, 0.0)
+                mine = closed([t for r, t, _, _ in tris if r == role], spec, role)
                 others = [t for r, t, _, _ in tris if r is None]
-                others += [t for name, e in parts.items() if name != role for t in posed([t for r, t, _, _ in tris if r == name], e, 0.0)]
+                others += [t for name in parts if name != role for t in closed([t for r, t, _, _ in tris if r == name], spec, name)]
                 with self.subTest(model=model, part=role):
                     self.assertTrue(mine, "interactions.json names a part the GLB does not have")
                     self.assertLessEqual(daylight(mine, own_cupboard(mine, others) if role.startswith("Locker") else others), SHUT)
@@ -154,6 +181,19 @@ class ShipsShut(unittest.TestCase):
                     out = escapes((at[0], at[1], at[2] + EYE), closed)
                     where = [round(sum(d[k] for d in out) / len(out), 2) for k in range(3)] if out else None
                     self.assertEqual(len(out), 0, f"lines of sight that get out, on average towards {where}")
+
+    def test_the_saucers_pod_is_not_cut_open_from_below(self):
+        """A room cut for a moving part's swing must not break through the pod's chamfered foot: from below, the first face is the foot."""
+        tris, spec = self.models["SH_GreySaucer_01"]
+        pod = closed([t for r, t, _, _ in tris if r == "ShipPod"], spec, "ShipPod")
+        foot = first_above(pod, 0.0, 2.0)                                 # the pod's flat underside, beside the beam emitter
+        deep = [(x / 20, y / 20) for x in range(-22, 23) for y in range(66, 84) if first_above(pod, x / 20, y / 20) > foot + 0.125]
+        self.assertEqual(deep, [], "open from below at these (x, y)")
+
+    def test_the_saucers_lift_and_ramp_move_only_with_the_pod_down(self):
+        parts = json.loads((MODELS / "SH_GreySaucer_01.interactions.json").read_text(encoding="utf-8"))["parts"]
+        for role in ("LiftDisc", "ShipRamp"):
+            self.assertEqual(["ShipPod"], parts[role].get("under"), role)
 
     def test_a_hole_in_a_box_is_caught(self):
         def wall(a, b, c, d):

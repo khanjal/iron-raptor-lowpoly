@@ -1,0 +1,166 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SF_TrophyCaseClean_01",
+ "space": "blender",
+ "parts": {
+  "Ring1": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    0.38
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Honor": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    1.782
+   ],
+   "limit": 360,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Plaque": {
+   "position": [
+    0,
+    -0.4278,
+    0.135
+   ],
+   "size": [
+    0.2444,
+    0.002,
+    0.08
+   ],
+   "part": null
+  },
+  "1_1": {
+   "position": [
+    0.0,
+    -0.315,
+    0.417
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_2": {
+   "position": [
+    0.2728,
+    -0.1575,
+    0.417
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_3": {
+   "position": [
+    0.2728,
+    0.1575,
+    0.417
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_4": {
+   "position": [
+    0.0,
+    0.315,
+    0.417
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_5": {
+   "position": [
+    -0.2728,
+    0.1575,
+    0.417
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_6": {
+   "position": [
+    -0.2728,
+    -0.1575,
+    0.417
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "Top": {
+   "position": [
+    0,
+    0,
+    1.802
+   ],
+   "size": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "part": "Honor"
+  }
+ },
+ "emitters": {
+  "Light_Ring1": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    0.78
+   ],
+   "colour": "cool",
+   "range": 1.2
+  },
+  "Light_Top": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    1.79
+   ],
+   "colour": "cool",
+   "range": 1.5
+  }
+ },
+ "surfaces": [
+  "Lamp_Niche_1_1",
+  "Lamp_Niche_1_2",
+  "Lamp_Niche_1_3",
+  "Lamp_Niche_1_4",
+  "Lamp_Niche_1_5",
+  "Lamp_Niche_1_6",
+  "Lamp_Top"
+ ]
+}
