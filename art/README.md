@@ -32,7 +32,7 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/biped_bird.py`, `gn_birds.py` | The same idea for birds on a shared biped-bird rig (18 bones); a chicken hen and the turkey tom and hen so far. No walk or idle clips yet (the tom has a **Display** clip: `turkey_display.py`, below) |
 | `scripts/humanoid_rig.py`, `gp_builder.py` | The humanoid rig and a person builder: palette outfit, hair, hat and extras (badge, tie, sunglasses, beard, vest); `mf=` gives the person a **build** (a belly, thighs, neck, arms and face of their own: `data/content/builds.json`, `builds.py`, [`docs/art/human-builds.md`](../docs/art/human-builds.md)) |
 | `data/content/builds.json`, `scripts/builds.py`, `dev/builds_check.py` | The body builds of the people (#269): each cast role's mass factor `mf`, the limits, the region factors at the anchors 0.8 to 1.6 that `gp_builder.py` interpolates, the design's gameplay hooks as data (nothing reads them yet). `builds.py` is the reader (no Blender), `builds_check.py` the checker `dev/check.py` runs |
-| `scripts/gp_humanoid.py`, `gp_cast.py` | The plain base person and the named cast: farmer, farmer's spouse, farmer's kid, sheriff, deputy, two FBI agents, Man in Black, worker, waitress, grandparent |
+| `scripts/fresh_people.py`, `fresh_mesh.py`, `kit_*.py` | The people: the base bodies and hands (`kit_body.py`, `kit_hands.py`), the wardrobe (`kit_wardrobe_*.py`), who wears what (`kit_cast.py`), the humanoid aliens (`fresh_people.py`); `gp_clips.py` moves them. `gp_humanoid.py` and `gp_cast.py` are the earlier cast |
 | `scripts/props_lib.py`, `props_farm.py` | A box-and-cylinder builder and 32 farm props (the FBI's tripod **floodlight stand** `GL_FloodlightStand_01` among them; tools, containers, fences, lamps, doghouse, generator, scarecrow, and the power line's **utility poles** (plain, corner with a second arm, transformer) and the **service entry** (meter box, riser, weatherhead: `GL_UtilityPole_01`, `GL_UtilityPoleCorner_01`, `GL_UtilityPoleTransformer_01`, `GL_ServiceEntry_01`; the wires are made in Unity, `FarmsteadPowerLines.cs`)...) |
 | `scripts/vehicles.py` | Sheriff cruiser, crashed ship and the pickup and tractor builders for `cars.py`'s paint jobs (importable: `cars.py` reuses it), and the road-vehicle helpers: `body_loft` (a shell skinned from cross-sections), `glasshouse`, `car_wheel`, `arch`, `mirror`. The pickup and tractor are about 1,700-1,800 tris (#344) |
 | `scripts/ship_props.py` | **Alien set dressing for the landed ship's inner wall ring** (four interior types, `LAYOUTS`): 15 pieces drawn with `ship_fittings.py`; the helm and the table have `Seat_n` slots |
@@ -134,9 +134,7 @@ quads, 2-3 flat colours). Everything builds faceted by default. A rounded `smoot
 
 ## Adding a person
 
-Add an entry to `CAST` in `scripts/gp_cast.py`: palette colours for skin, shirt, pants, shoes and hair, a hair style,
-a hat and extras, plus `scale` (height), `head_scale` and `shape` (neutral, masculine, feminine) for proportions, and, for a person, a role with an `mf` (build) in `data/content/builds.json` (an alien keeps `girth`). A new hat or extra is a few lines in `gp_builder.py`. The people share one rig, so the same
-clips play on every one of them.
+Add a recipe to `RECIPES` in `scripts/kit_cast.py`: a base body, a build, a skin and a list of pieces from the wardrobe (`kit_wardrobe_*.py`). Name its paint parts (at most six) in `data/part_names.json`, which also gives it the skin, hair and clothes presets. The people share one rig, so the same clips play on every one of them. `scripts/gp_people.py` (the `people` group of `build_all.py`) exports them.
 
 ## On the farm
 
