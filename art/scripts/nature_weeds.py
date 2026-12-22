@@ -561,6 +561,16 @@ def post_bindweed(seed):
     return shells
 
 
+def runner_leaves(path, angle, shares, k, n, rng):
+    """The arrow leaves of a creeping runner, to one side and the other; `n` counts them for the plant, to take turns in colour."""
+    shells = []
+    for m, share in enumerate(shares):
+        way = angle + (rng.uniform(1.0, 2.1) if (m + k) % 2 else -rng.uniform(1.0, 2.1))
+        shells.append(arrow_leaf(path.at(share), way, 0.085 * rng.uniform(0.75, 1.15), rng.uniform(10, 35), rng.uniform(-25, 0),
+                                 ((GREEN, DEEP), (LIGHT, GREEN))[(n + m) % 2]))
+    return shells
+
+
 def creeping_bindweed(seed):
     rng = Random(seed)
     shells = []
@@ -575,11 +585,9 @@ def creeping_bindweed(seed):
         points[-1].z = max(points[-1].z, 0.008)
         shells.append(stem(points, 0.006, taper=0.6))
         path = sc.Line(points)
-        for m, share in enumerate((0.4, 0.66, 0.96)[k in (0, 1, 3):]):
-            way = angle + (rng.uniform(1.0, 2.1) if (m + k) % 2 else -rng.uniform(1.0, 2.1))
-            shells.append(arrow_leaf(path.at(share), way, 0.085 * rng.uniform(0.75, 1.15), rng.uniform(10, 35), rng.uniform(-25, 0),
-                                     ((GREEN, DEEP), (LIGHT, GREEN))[n % 2]))
-            n += 1
+        leaves = runner_leaves(path, angle, (0.4, 0.66, 0.96)[k in (0, 1, 3):], k, n, rng)
+        shells += leaves
+        n += len(leaves)
         if k != 1:
             node = path.at(0.52 if k % 2 else 0.8)
             shells += white_trumpet(node, out(angle - 1.4 if sin(angle) > 0 else angle, 0.55, 1.0), 0.9)

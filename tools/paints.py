@@ -11,6 +11,8 @@ tools/catalog.PAINTS declares, per model, its paintable parts (a part = a palett
                         presets={"Green": dict(was="FD_Apple_Green_01", set={"Skin": "#8FBF3A"})})
 
 `was` is the id of the model that used to be built for the preset (old links keep working); `set` gives a swatch name or a hex per part.
+A preset may also recolour swatches that have no colour box, `also={swatch name: swatch name or hex}` (a season turns every green, not only
+the five that are parts); the manifest lists their indices in the paint's `also`.
 
     python tools/paints.py check [DIR]  # (DIR = a folder of GLBs instead of site/models; it must be inside the project) every preset with a `was` whose GLB is still around must equal the swap worked out from the two GLBs
     python tools/paints.py A B        # print the swap that turns GLB A into GLB B, or say why it is not a pure recolour
@@ -71,12 +73,19 @@ def resolve(spec, entries):
             if row is None:
                 raise ValueError(f"preset {name}: {part} is not a part of the model")
             swap[str(row["swatch"])] = colour(value, entries)
+        also = p.get("also", {})
+        for swatch, value in also.items():
+            if swatch not in names or any(x["swatch"] == names.index(swatch) for x in parts):
+                raise ValueError(f"preset {name}: {swatch} is not a swatch outside the parts")
+            swap[str(names.index(swatch))] = colour(value, entries)
         if not swap:
             raise ValueError(f"preset {name} sets nothing")
         chip = swap.get(str(parts[0]["swatch"]), parts[0]["hex"])
         entry = {"name": name, "hex": chip, "swap": swap}
         if p.get("was"):
             entry["was"] = p["was"]
+        if also:
+            entry["also"] = [names.index(swatch) for swatch in also]
         out.append(entry)
     return parts, out
 

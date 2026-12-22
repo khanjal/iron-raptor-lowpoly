@@ -53,6 +53,23 @@ class Paints(unittest.TestCase):
         with self.assertRaises(ValueError):
             paints.resolve({"base": "A", "parts": {"Body": "cloth_red"}, "presets": {"B": {"set": {"Body": "purple-ish"}}}}, ENTRIES)
 
+    def test_a_preset_may_recolour_a_swatch_without_a_box(self):
+        spec = {"base": "A", "parts": {"Body": "cloth_red"}, "presets": {"B": {"set": {"Body": "black"}, "also": {"grass": "tan"}}}}
+        _, ps = paints.resolve(spec, ENTRIES)
+        names = [n for n, _ in ENTRIES]
+        self.assertEqual(ps[1]["also"], [names.index("grass")])
+        self.assertEqual(ps[1]["swap"][str(names.index("grass"))], dict(ENTRIES)["tan"])
+        errs = []
+        parts, ps = paints.resolve(spec, ENTRIES)
+        check_site.check_paints({"paintable": parts, "paints": ps}, errs.append)
+        self.assertEqual(errs, [])
+
+    def test_also_refuses_an_unknown_swatch_or_a_part(self):
+        for swatch in ("no_such_swatch", "cloth_red"):
+            spec = {"base": "A", "parts": {"Body": "cloth_red"}, "presets": {"B": {"set": {}, "also": {swatch: "tan"}}}}
+            with self.assertRaises(ValueError, msg=swatch):
+                paints.resolve(spec, ENTRIES)
+
     def test_a_part_swatch_is_not_shared_with_another_part(self):
         for base, spec in catalog.PAINTS.items():
             sw = list(spec["parts"].values())
@@ -272,6 +289,53 @@ class CheckAgainstTheGlbs(unittest.TestCase):
         with self.assertRaises(ValueError) as caught:
             paints.surface_by_swatch(damaged)
         self.assertIn("do not fit the binary chunk", str(caught.exception))
+
+
+SEASONS = ("Spring", "Autumn", "Dry", "Frost")
+# nature models with a colour that has no box and that no season turns: fungi and rock colours and clear ice, which have no seasons
+UNPAINTED = {"NT_Stalactite_02", "NT_BracketFungus_01", "NT_BracketFungus_02", "NT_MushroomCluster_01", "NT_IceBlock_01",
+             "NT_IceBlock_02", "NT_Icicles_01", "NT_Icicles_02"}
+
+
+def green(hex_):
+    r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
+    return g > r + 5 and g > b + 5
+
+
+def season_faults(asset, shares):
+    """What of a model's colours (`shares`: {swatch: share of the surface}) a season leaves green, and what of 3 % or more has neither
+    a colour box nor a change in every season."""
+    boxed = {p["swatch"] for p in asset.get("paintable", [])}
+    seasons = [p for p in asset.get("paints", []) if p["name"] in SEASONS]
+
+    def turned(k):
+        return [p["swap"].get(str(k), ENTRIES[k][1]) != ENTRIES[k][1] for p in seasons]
+    out = [f"{ENTRIES[k][0]} stays green in a season" for k in shares if green(ENTRIES[k][1]) and not all(turned(k))]
+    return out + [f"{ENTRIES[k][0]} cannot be painted" for k, share in shares.items()
+                  if share >= paints.MIN_SHARE and k not in boxed and not (seasons and all(turned(k)))]
+
+
+class NatureColours(unittest.TestCase):
+    def test_every_colour_of_a_nature_model_can_be_changed(self):
+        outside = set()
+        for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]:
+            if a["id"].startswith("NT_"):
+                area = paints.surface_by_swatch(MODELS / f"{a['id']}.glb")
+                found = season_faults(a, {k: v / sum(area.values()) for k, v in area.items()})
+                if a["id"] in UNPAINTED:
+                    outside.update([a["id"]] if found else [])
+                else:
+                    self.assertEqual(found, [], a["id"])
+        self.assertEqual(outside, UNPAINTED, "take a model that passes now off the list")
+
+    def test_the_colour_check_fails(self):
+        names = [n for n, _ in ENTRIES]
+        grass, red, black = (names.index(n) for n in ("grass", "cloth_red", "black"))
+        asset = {"paintable": [{"swatch": red}], "paints": [{"name": "Dry", "swap": {str(grass): "#000000"}}]}
+        self.assertEqual(season_faults(asset, {grass: 0.5, red: 0.49, black: 0.01}), [])
+        self.assertEqual(season_faults(asset, {black: 0.5}), ["black cannot be painted"])
+        asset["paints"][0]["swap"] = {}
+        self.assertEqual(season_faults(asset, {grass: 0.02}), ["grass stays green in a season"])
 
 
 if __name__ == "__main__":

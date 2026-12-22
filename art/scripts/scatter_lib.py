@@ -274,8 +274,7 @@ def leaf(points, outline, width, colours, mids=(0.5,), fold=0.3, ribs=(), lobes=
     def spot(share, out, lift, sign):
         centre, way = _midrib_at(line, share)
         side = _side_of(way)
-        up = side.cross(way)
-        up = up if up.z >= 0 else -up
+        up = _upward(side.cross(way))
         return centre + side * sign * out * half + up * lift
 
     def raised(share):
@@ -297,7 +296,8 @@ def leaf(points, outline, width, colours, mids=(0.5,), fold=0.3, ribs=(), lobes=
     mid = midline(1.0)
     middle = sum(mids) / len(mids)
     sag = min([0.0] + [e[2] for e in outline if len(e) > 2]) * half       # under the deepest wave of the edge
-    below = chain([(middle, shell.vert(spot(middle, 0.0, sag - (1.4 if ribs or sag else 0.5) * raised(middle), 1)))]) if keel else None
+    swell = 1.4 if ribs or sag else 0.5
+    below = chain([(middle, shell.vert(spot(middle, 0.0, sag - swell * raised(middle), 1)))]) if keel else None
     sides = []
     for sign, colour in ((-1, colours[0]), (1, colours[1])):
         edge = chain([(e[0], shell.vert(spot(e[0], e[1], e[2] * half if len(e) > 2 else 0.0, sign))) for e in outline])
@@ -311,6 +311,11 @@ def leaf(points, outline, width, colours, mids=(0.5,), fold=0.3, ribs=(), lobes=
     if not below:
         _underside(shell, sides[0], sides[1], colours[2])
     return shell
+
+
+def _upward(way):
+    """`way`, or its opposite if it points down."""
+    return way if way.z >= 0 else -way
 
 
 def _underside(shell, left, right, colour):

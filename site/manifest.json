@@ -27495,11 +27495,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 702,
+   "triangles": 970,
    "size": [
-    0.6,
-    0.339,
-    0.523
+    0.548,
+    0.424,
+    0.6
    ],
    "glb": "models/NT_Bramble_01.glb",
    "thumb": "thumbs/NT_Bramble_01.png",
@@ -27611,11 +27611,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1124,
+   "triangles": 1462,
    "size": [
-    1.191,
-    0.62,
-    1.199
+    1.028,
+    0.734,
+    1.2
    ],
    "glb": "models/NT_Bramble_02.glb",
    "thumb": "thumbs/NT_Bramble_02.png",
@@ -27727,10 +27727,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1264,
+   "triangles": 1696,
    "size": [
     2.0,
-    0.59,
+    0.671,
     0.65
    ],
    "glb": "models/NT_Bramble_03.glb",
@@ -28519,11 +28519,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1134,
+   "triangles": 1156,
    "size": [
-    1.0,
+    0.993,
     1.254,
-    0.072
+    0.076
    ],
    "glb": "models/NT_Ivy_02.glb",
    "thumb": "thumbs/NT_Ivy_02.png",
@@ -28757,11 +28757,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1168,
+   "triangles": 1342,
    "size": [
-    0.827,
-    1.135,
-    0.704
+    0.85,
+    1.171,
+    0.71
    ],
    "glb": "models/NT_Ivy_04.glb",
    "thumb": "thumbs/NT_Ivy_04.png",
@@ -29141,10 +29141,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 682,
+   "triangles": 894,
    "size": [
     0.622,
-    0.289,
+    0.308,
     0.647
    ],
    "glb": "models/NT_LowShrub_01.glb",
@@ -29760,10 +29760,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 914,
+   "triangles": 798,
    "size": [
     1.0,
-    0.09,
+    0.087,
     0.17
    ],
    "glb": "models/NT_Moss_03.glb",
@@ -32838,11 +32838,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 284,
+   "triangles": 346,
    "size": [
-    0.278,
-    0.9,
-    0.287
+    0.533,
+    0.865,
+    0.495
    ],
    "glb": "models/NT_Goldenrod_02.glb",
    "thumb": "thumbs/NT_Goldenrod_02.png",
@@ -33553,11 +33553,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 774,
+   "triangles": 800,
    "size": [
-    0.76,
-    0.602,
-    0.658
+    0.712,
+    0.558,
+    0.564
    ],
    "glb": "models/NT_FlowerPatch_01.glb",
    "thumb": "thumbs/NT_FlowerPatch_01.png",
@@ -33580,19 +33580,19 @@
      "hex": "#F0EFE8"
     },
     {
+     "part": "Blue petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
@@ -33607,10 +33607,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -33618,10 +33624,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#D9A441",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -33629,10 +33641,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#C49A5E",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -33640,10 +33658,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     }
    ]
   },
@@ -33670,11 +33694,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 990,
+   "triangles": 996,
    "size": [
-    1.043,
-    0.597,
-    1.131
+    1.102,
+    0.599,
+    1.186
    ],
    "glb": "models/NT_FlowerPatch_02.glb",
    "thumb": "thumbs/NT_FlowerPatch_02.png",
@@ -33697,19 +33721,19 @@
      "hex": "#F0EFE8"
     },
     {
+     "part": "Blue petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
@@ -33724,10 +33748,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -33735,10 +33765,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#D9A441",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -33746,10 +33782,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#C49A5E",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -33757,10 +33799,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     }
    ]
   },
@@ -33787,11 +33835,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1584,
+   "triangles": 1594,
    "size": [
-    2.028,
-    0.648,
-    2.214
+    2.179,
+    0.625,
+    2.123
    ],
    "glb": "models/NT_FlowerPatch_03.glb",
    "thumb": "thumbs/NT_FlowerPatch_03.png",
@@ -33814,19 +33862,19 @@
      "hex": "#F0EFE8"
     },
     {
+     "part": "Blue petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
@@ -33841,10 +33889,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -33852,10 +33906,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#D9A441",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -33863,10 +33923,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#C49A5E",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -33874,10 +33940,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     }
    ]
   },
@@ -33931,9 +34003,9 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Leaves",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "part": "Petal shade",
+     "swatch": 34,
+     "hex": "#D9A441"
     },
     {
      "part": "Dark leaves",
@@ -33941,9 +34013,9 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
     }
    ],
    "paints": [
@@ -33958,10 +34030,14 @@
      "swap": {
       "104": "#F0EFE8",
       "42": "#E0B83A",
-      "8": "#8FBF3A",
+      "34": "#D9A441",
       "50": "#6E9A3E",
+      "8": "#8FBF3A",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -33969,10 +34045,14 @@
      "swap": {
       "104": "#F0EFE8",
       "42": "#E0B83A",
-      "8": "#D9A441",
+      "34": "#D9A441",
       "50": "#7A4A2E",
+      "8": "#D9A441",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -33980,10 +34060,14 @@
      "swap": {
       "104": "#F0EFE8",
       "42": "#E0B83A",
-      "8": "#C49A5E",
+      "34": "#D9A441",
       "50": "#B79A6A",
+      "8": "#C49A5E",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -33991,10 +34075,14 @@
      "swap": {
       "104": "#F0EFE8",
       "42": "#E0B83A",
-      "8": "#A8BDA0",
+      "34": "#D9A441",
       "50": "#A9B5A4",
+      "8": "#A8BDA0",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -36145,11 +36233,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.091,
+    1.375,
     0.442,
-    1.008
+    1.247
    ],
    "glb": "models/NT_GrassDry_Dense_02.glb",
    "thumb": "thumbs/NT_GrassDry_Dense_02.png",
@@ -36247,9 +36335,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    1.973,
+    2.375,
     0.535,
-    2.03
+    2.24
    ],
    "glb": "models/NT_GrassDry_Dense_03.glb",
    "thumb": "thumbs/NT_GrassDry_Dense_03.png",
@@ -36529,19 +36617,22 @@
   },
   {
    "id": "NT_GrassDry_Patch_03",
-   "name": "Dry grass, patch 2 m",
+   "name": "Dry grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/dry",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
@@ -36746,11 +36837,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 148,
    "size": [
-    0.109,
-    0.137,
-    0.079
+    0.122,
+    0.135,
+    0.106
    ],
    "glb": "models/NT_GrassLawn_01.glb",
    "thumb": "thumbs/NT_GrassLawn_01.png",
@@ -36848,11 +36939,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 148,
    "size": [
-    0.177,
-    0.124,
-    0.198
+    0.197,
+    0.134,
+    0.208
    ],
    "glb": "models/NT_GrassLawn_02.glb",
    "thumb": "thumbs/NT_GrassLawn_02.png",
@@ -36950,11 +37041,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 88,
+   "triangles": 96,
    "size": [
-    0.099,
-    0.116,
-    0.078
+    0.127,
+    0.136,
+    0.105
    ],
    "glb": "models/NT_GrassLawn_03.glb",
    "thumb": "thumbs/NT_GrassLawn_03.png",
@@ -37054,9 +37145,9 @@
    "interactive": false,
    "triangles": 798,
    "size": [
-    0.548,
-    0.161,
-    0.569
+    0.564,
+    0.174,
+    0.565
    ],
    "glb": "models/NT_GrassLawn_Dense_01.glb",
    "thumb": "thumbs/NT_GrassLawn_Dense_01.png",
@@ -37154,11 +37245,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 796,
+   "triangles": 798,
    "size": [
-    1.018,
-    0.165,
-    1.0
+    1.174,
+    0.174,
+    1.126
    ],
    "glb": "models/NT_GrassLawn_Dense_02.glb",
    "thumb": "thumbs/NT_GrassLawn_Dense_02.png",
@@ -37258,9 +37349,9 @@
    "interactive": false,
    "triangles": 1198,
    "size": [
-    1.98,
-    0.208,
-    1.97
+    2.2,
+    0.216,
+    2.211
    ],
    "glb": "models/NT_GrassLawn_Dense_03.glb",
    "thumb": "thumbs/NT_GrassLawn_Dense_03.png",
@@ -37358,11 +37449,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 518,
+   "triangles": 520,
    "size": [
-    0.5,
-    0.172,
-    0.5
+    0.531,
+    0.165,
+    0.555
    ],
    "glb": "models/NT_GrassLawn_Patch_01.glb",
    "thumb": "thumbs/NT_GrassLawn_Patch_01.png",
@@ -37460,11 +37551,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 698,
+   "triangles": 700,
    "size": [
-    1.0,
-    0.167,
-    1.0
+    1.022,
+    0.165,
+    1.063
    ],
    "glb": "models/NT_GrassLawn_Patch_02.glb",
    "thumb": "thumbs/NT_GrassLawn_Patch_02.png",
@@ -37545,28 +37636,31 @@
   },
   {
    "id": "NT_GrassLawn_Patch_03",
-   "name": "Lawn grass, patch 2 m",
+   "name": "Lawn grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/lawn",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "lawn",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 794,
+   "triangles": 796,
    "size": [
-    2.0,
-    0.218,
-    2.0
+    2.07,
+    0.205,
+    2.051
    ],
    "glb": "models/NT_GrassLawn_Patch_03.glb",
    "thumb": "thumbs/NT_GrassLawn_Patch_03.png",
@@ -37664,11 +37758,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 518,
+   "triangles": 520,
    "size": [
-    1.0,
-    0.191,
-    0.172
+    1.048,
+    0.206,
+    0.196
    ],
    "glb": "models/NT_GrassStrip_01.glb",
    "thumb": "thumbs/NT_GrassStrip_01.png",
@@ -37766,11 +37860,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 794,
+   "triangles": 796,
    "size": [
-    2.008,
-    0.204,
-    0.181
+    2.035,
+    0.206,
+    0.179
    ],
    "glb": "models/NT_GrassStrip_02.glb",
    "thumb": "thumbs/NT_GrassStrip_02.png",
@@ -37868,7 +37962,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 148,
+   "triangles": 182,
    "size": [
     0.566,
     0.879,
@@ -37968,7 +38062,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 148,
+   "triangles": 182,
    "size": [
     0.466,
     0.755,
@@ -38068,9 +38162,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 90,
+   "triangles": 114,
    "size": [
-    0.584,
+    0.601,
     0.68,
     0.545
    ],
@@ -38168,7 +38262,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 1134,
    "size": [
     0.965,
     0.872,
@@ -38268,11 +38362,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 1100,
    "size": [
-    1.436,
+    1.996,
     0.857,
-    1.415
+    1.621
    ],
    "glb": "models/NT_GrassMarsh_Dense_02.glb",
    "thumb": "thumbs/NT_GrassMarsh_Dense_02.png",
@@ -38368,11 +38462,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1192,
+   "triangles": 1636,
    "size": [
-    2.107,
-    0.993,
-    2.225
+    2.786,
+    0.96,
+    2.792
    ],
    "glb": "models/NT_GrassMarsh_Dense_03.glb",
    "thumb": "thumbs/NT_GrassMarsh_Dense_03.png",
@@ -38468,11 +38562,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 516,
+   "triangles": 714,
    "size": [
-    0.726,
+    0.698,
     0.916,
-    0.804
+    0.796
    ],
    "glb": "models/NT_GrassMarsh_Patch_01.glb",
    "thumb": "thumbs/NT_GrassMarsh_Patch_01.png",
@@ -38568,11 +38662,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 696,
+   "triangles": 964,
    "size": [
-    1.263,
+    1.214,
     0.852,
-    1.245
+    1.218
    ],
    "glb": "models/NT_GrassMarsh_Patch_02.glb",
    "thumb": "thumbs/NT_GrassMarsh_Patch_02.png",
@@ -38651,28 +38745,31 @@
   },
   {
    "id": "NT_GrassMarsh_Patch_03",
-   "name": "Marsh grass, patch 2 m",
+   "name": "Marsh grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/marsh",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "marsh",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 794,
+   "triangles": 1092,
    "size": [
-    2.243,
+    2.206,
     1.0,
-    2.148
+    2.094
    ],
    "glb": "models/NT_GrassMarsh_Patch_03.glb",
    "thumb": "thumbs/NT_GrassMarsh_Patch_03.png",
@@ -39203,11 +39300,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.158,
-    0.749,
-    1.284
+    1.529,
+    0.714,
+    1.825
    ],
    "glb": "models/NT_GrassMeadow_Dense_02.glb",
    "thumb": "thumbs/NT_GrassMeadow_Dense_02.png",
@@ -39316,9 +39413,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    2.277,
-    0.866,
-    2.289
+    2.675,
+    0.897,
+    2.776
    ],
    "glb": "models/NT_GrassMeadow_Dense_03.glb",
    "thumb": "thumbs/NT_GrassMeadow_Dense_03.png",
@@ -39648,20 +39745,23 @@
   },
   {
    "id": "NT_GrassMeadow_Patch_03",
-   "name": "Meadow grass, patch 2 m",
+   "name": "Meadow grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/meadow",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "meadow",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
@@ -40402,11 +40502,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    0.987,
+    1.208,
     0.319,
-    0.99
+    1.144
    ],
    "glb": "models/NT_GrassMedium_Dense_02.glb",
    "thumb": "thumbs/NT_GrassMedium_Dense_02.png",
@@ -40505,9 +40605,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    1.997,
+    2.23,
     0.423,
-    1.96
+    2.165
    ],
    "glb": "models/NT_GrassMedium_Dense_03.glb",
    "thumb": "thumbs/NT_GrassMedium_Dense_03.png",
@@ -40789,20 +40889,23 @@
   },
   {
    "id": "NT_GrassMedium_Patch_03",
-   "name": "Medium grass, patch 2 m",
+   "name": "Medium grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/medium",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "medium",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
@@ -41453,11 +41556,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.168,
-    0.804,
-    1.337
+    1.684,
+    0.794,
+    1.741
    ],
    "glb": "models/NT_GrassSeed_Dense_02.glb",
    "thumb": "thumbs/NT_GrassSeed_Dense_02.png",
@@ -41573,9 +41676,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    2.283,
-    0.887,
-    2.108
+    2.73,
+    0.897,
+    2.724
    ],
    "glb": "models/NT_GrassSeed_Dense_03.glb",
    "thumb": "thumbs/NT_GrassSeed_Dense_03.png",
@@ -41890,20 +41993,23 @@
   },
   {
    "id": "NT_GrassSeed_Patch_03",
-   "name": "Seed grass, patch 2 m",
+   "name": "Seed grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/seed",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
     "seed",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
@@ -42025,7 +42131,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 146,
+   "triangles": 182,
    "size": [
     0.769,
     0.535,
@@ -42052,14 +42158,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42073,36 +42189,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -42125,7 +42265,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 146,
+   "triangles": 182,
    "size": [
     0.747,
     0.462,
@@ -42152,14 +42292,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42173,36 +42323,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -42225,7 +42399,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 98,
+   "triangles": 134,
    "size": [
     0.679,
     0.419,
@@ -42252,14 +42426,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42273,36 +42457,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -42325,7 +42533,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 796,
+   "triangles": 904,
    "size": [
     0.84,
     0.573,
@@ -42352,14 +42560,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42373,36 +42591,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -42425,11 +42667,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 934,
    "size": [
-    1.113,
+    1.339,
     0.513,
-    1.128
+    1.507
    ],
    "glb": "models/NT_GrassTussock_Dense_02.glb",
    "thumb": "thumbs/NT_GrassTussock_Dense_02.png",
@@ -42452,14 +42694,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42473,36 +42725,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -42525,11 +42801,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1190,
+   "triangles": 1370,
    "size": [
-    2.118,
+    2.652,
     0.631,
-    1.992
+    2.467
    ],
    "glb": "models/NT_GrassTussock_Dense_03.glb",
    "thumb": "thumbs/NT_GrassTussock_Dense_03.png",
@@ -42552,14 +42828,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42573,36 +42859,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -42625,9 +42935,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 492,
+   "triangles": 600,
    "size": [
-    1.118,
+    1.092,
     0.524,
     0.882
    ],
@@ -42652,14 +42962,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42673,36 +42993,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -42725,11 +43069,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 646,
+   "triangles": 790,
    "size": [
     1.165,
     0.62,
-    1.315
+    1.308
    ],
    "glb": "models/NT_GrassTussock_Patch_02.glb",
    "thumb": "thumbs/NT_GrassTussock_Patch_02.png",
@@ -42752,14 +43096,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42773,59 +43127,86 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
   {
    "id": "NT_GrassTussock_Patch_03",
-   "name": "Tussock grass, patch 2 m",
+   "name": "Tussock grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/tussock",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
     "terrain",
+    "thin",
     "tussock"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 762,
+   "triangles": 942,
    "size": [
     2.305,
     0.66,
@@ -42852,14 +43233,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -42873,36 +43264,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -43316,11 +43731,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.352,
-    0.795,
-    1.51
+    1.927,
+    0.778,
+    1.71
    ],
    "glb": "models/NT_GrassWheat_Dense_02.glb",
    "thumb": "thumbs/NT_GrassWheat_Dense_02.png",
@@ -43418,9 +43833,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    2.181,
-    0.925,
-    2.044
+    2.83,
+    0.909,
+    2.685
    ],
    "glb": "models/NT_GrassWheat_Dense_03.glb",
    "thumb": "thumbs/NT_GrassWheat_Dense_03.png",
@@ -43699,19 +44114,22 @@
   },
   {
    "id": "NT_GrassWheat_Patch_03",
-   "name": "Wheat grass, patch 2 m",
+   "name": "Wheat grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/wheat",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
     "terrain",
+    "thin",
     "wheat"
    ],
    "rigged": false,
@@ -44207,11 +44625,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.072,
+    1.163,
     0.486,
-    0.99
+    1.06
    ],
    "glb": "models/NT_GrassWind_Dense_02.glb",
    "thumb": "thumbs/NT_GrassWind_Dense_02.png",
@@ -44309,9 +44727,9 @@
    "interactive": false,
    "triangles": 1192,
    "size": [
-    2.04,
+    2.226,
     0.559,
-    1.96
+    2.117
    ],
    "glb": "models/NT_GrassWind_Dense_03.glb",
    "thumb": "thumbs/NT_GrassWind_Dense_03.png",
@@ -44590,19 +45008,22 @@
   },
   {
    "id": "NT_GrassWind_Patch_03",
-   "name": "Wind-blown grass, patch 2 m",
+   "name": "Wind-blown grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/wind",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
     "terrain",
+    "thin",
     "wind"
    ],
    "rigged": false,
@@ -45294,8 +45715,12 @@
       "49": "#D9B957",
       "50": "#C49A5E",
       "18": "#4A3322",
-      "33": "#E6DFCF"
-     }
+      "33": "#E6DFCF",
+      "9": "#4A3322"
+     },
+     "also": [
+      9
+     ]
     },
     {
      "name": "Dry",
@@ -45305,8 +45730,12 @@
       "49": "#C9A06A",
       "50": "#7A7064",
       "18": "#7A5A44",
-      "33": "#D9C9A8"
-     }
+      "33": "#D9C9A8",
+      "9": "#B79A6A"
+     },
+     "also": [
+      9
+     ]
     }
    ]
   },
@@ -45740,6 +46169,11 @@
      "part": "Plume tips",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Plumes",
+     "swatch": 58,
+     "hex": "#7A5A44"
     }
    ],
    "paints": [
@@ -45754,7 +46188,8 @@
      "swap": {
       "10": "#8B8578",
       "35": "#7A7064",
-      "0": "#B9B6B0"
+      "0": "#B9B6B0",
+      "58": "#8B8578"
      }
     },
     {
@@ -45763,7 +46198,8 @@
      "swap": {
       "10": "#A9784A",
       "35": "#7A4A2E",
-      "0": "#7A5A44"
+      "0": "#7A5A44",
+      "58": "#4A3322"
      }
     }
    ]
@@ -46702,6 +47138,16 @@
      "hex": "#F0EFE8"
     },
     {
+     "part": "Petal shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Post",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
@@ -46710,16 +47156,6 @@
      "part": "Dark leaves",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
-    },
-    {
-     "part": "Post",
-     "swatch": 38,
-     "hex": "#8B8578"
     }
    ],
    "paints": [
@@ -46733,44 +47169,68 @@
      "hex": "#F0EFE8",
      "swap": {
       "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "38": "#8B8578",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
       "48": "#B5C24A",
-      "38": "#8B8578"
-     }
+      "49": "#A8C86A"
+     },
+     "also": [
+      48,
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#F0EFE8",
      "swap": {
       "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "38": "#8B8578",
       "8": "#D9A441",
       "50": "#7A4A2E",
       "48": "#C49A5E",
-      "38": "#8B8578"
-     }
+      "49": "#D9B957"
+     },
+     "also": [
+      48,
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#F0EFE8",
      "swap": {
       "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "38": "#8B8578",
       "8": "#C49A5E",
       "50": "#B79A6A",
       "48": "#8B8578",
-      "38": "#8B8578"
-     }
+      "49": "#C9A06A"
+     },
+     "also": [
+      48,
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#F0EFE8",
      "swap": {
       "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "38": "#8B8578",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "48": "#9EA3A6",
-      "38": "#8B8578"
-     }
+      "49": "#E6DFCF"
+     },
+     "also": [
+      48,
+      49
+     ]
     }
    ]
   },
@@ -46854,8 +47314,12 @@
       "33": "#E9DCC0",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
-      "48": "#B5C24A"
-     }
+      "48": "#B5C24A",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
@@ -46865,8 +47329,12 @@
       "33": "#E9DCC0",
       "8": "#D9A441",
       "50": "#7A4A2E",
-      "48": "#C49A5E"
-     }
+      "48": "#C49A5E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
@@ -46876,8 +47344,12 @@
       "33": "#E9DCC0",
       "8": "#C49A5E",
       "50": "#B79A6A",
-      "48": "#8B8578"
-     }
+      "48": "#8B8578",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
@@ -46887,8 +47359,12 @@
       "33": "#E9DCC0",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
-      "48": "#9EA3A6"
-     }
+      "48": "#9EA3A6",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -46931,9 +47407,14 @@
    ],
    "paintable": [
     {
-     "part": "Seed heads",
+     "part": "Burs",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Bur flowers",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     },
     {
      "part": "Leaves",
@@ -46941,19 +47422,14 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light leaves",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark leaves",
      "swatch": 50,
      "hex": "#4F7A32"
     },
     {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
     }
    ],
    "paints": [
@@ -46967,44 +47443,60 @@
      "hex": "#7A5A44",
      "swap": {
       "58": "#7A5A44",
+      "81": "#6E4FA0",
       "8": "#8FBF3A",
-      "49": "#A8C86A",
       "50": "#6E9A3E",
+      "49": "#A8C86A",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#7A5A44",
      "swap": {
       "58": "#7A5A44",
+      "81": "#6E4FA0",
       "8": "#D9A441",
-      "49": "#D9B957",
       "50": "#7A4A2E",
+      "49": "#D9B957",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
      "hex": "#7A5A44",
      "swap": {
       "58": "#7A5A44",
+      "81": "#6E4FA0",
       "8": "#C49A5E",
-      "49": "#C9A06A",
       "50": "#B79A6A",
+      "49": "#C9A06A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
      "hex": "#7A5A44",
      "swap": {
       "58": "#7A5A44",
+      "81": "#6E4FA0",
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
       "50": "#A9B5A4",
+      "49": "#E6DFCF",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -47712,6 +48204,11 @@
    "paintable": [
     {
      "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -47729,62 +48226,73 @@
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
     {
      "name": "Summer",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {}
     },
     {
      "name": "Spring",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#8FBF3A",
       "49": "#A8C86A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#D9A441",
       "49": "#D9B957",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#C49A5E",
       "49": "#C9A06A",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -47829,6 +48337,11 @@
    "paintable": [
     {
      "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -47846,62 +48359,73 @@
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
     {
      "name": "Summer",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {}
     },
     {
      "name": "Spring",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#8FBF3A",
       "49": "#A8C86A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#D9A441",
       "49": "#D9B957",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#C49A5E",
       "49": "#C9A06A",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -47986,8 +48510,12 @@
       "34": "#D9A441",
       "8": "#8FBF3A",
       "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -47997,8 +48525,12 @@
       "34": "#D9A441",
       "8": "#D9A441",
       "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -48008,8 +48540,12 @@
       "34": "#D9A441",
       "8": "#C49A5E",
       "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -48019,8 +48555,12 @@
       "34": "#D9A441",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -48076,6 +48616,11 @@
      "hex": "#E9DCC0"
     },
     {
+     "part": "Seed centres",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
@@ -48084,11 +48629,6 @@
      "part": "Light leaves",
      "swatch": 49,
      "hex": "#8DB752"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
     }
    ],
    "paints": [
@@ -48103,10 +48643,16 @@
      "swap": {
       "104": "#F0EFE8",
       "33": "#E9DCC0",
+      "58": "#7A5A44",
       "8": "#8FBF3A",
       "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -48114,10 +48660,16 @@
      "swap": {
       "104": "#F0EFE8",
       "33": "#E9DCC0",
+      "58": "#7A5A44",
       "8": "#D9A441",
       "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -48125,10 +48677,16 @@
      "swap": {
       "104": "#F0EFE8",
       "33": "#E9DCC0",
+      "58": "#7A5A44",
       "8": "#C49A5E",
       "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -48136,10 +48694,16 @@
      "swap": {
       "104": "#F0EFE8",
       "33": "#E9DCC0",
+      "58": "#7A5A44",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     },
+     "also": [
+      50,
+      48
+     ]
     }
    ]
   },
@@ -48195,19 +48759,19 @@
      "hex": "#D9A441"
     },
     {
+     "part": "Seed heads",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Seed shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
-    },
-    {
-     "part": "Light leaves",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
     }
    ],
    "paints": [
@@ -48222,10 +48786,18 @@
      "swap": {
       "42": "#E0B83A",
       "34": "#D9A441",
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
       "8": "#8FBF3A",
       "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     },
+     "also": [
+      49,
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -48233,10 +48805,18 @@
      "swap": {
       "42": "#E0B83A",
       "34": "#D9A441",
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
       "8": "#D9A441",
       "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     },
+     "also": [
+      49,
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -48244,10 +48824,18 @@
      "swap": {
       "42": "#E0B83A",
       "34": "#D9A441",
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
       "8": "#C49A5E",
       "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     },
+     "also": [
+      49,
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -48255,10 +48843,18 @@
      "swap": {
       "42": "#E0B83A",
       "34": "#D9A441",
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     },
+     "also": [
+      49,
+      50,
+      48
+     ]
     }
    ]
   },
@@ -48450,8 +49046,12 @@
       "47": "#6B3A28",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
-      "48": "#B5C24A"
-     }
+      "48": "#B5C24A",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
@@ -48461,8 +49061,12 @@
       "47": "#6B3A28",
       "8": "#D9A441",
       "50": "#7A4A2E",
-      "48": "#C49A5E"
-     }
+      "48": "#C49A5E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
@@ -48472,8 +49076,12 @@
       "47": "#6B3A28",
       "8": "#C49A5E",
       "50": "#B79A6A",
-      "48": "#8B8578"
-     }
+      "48": "#8B8578",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
@@ -48483,8 +49091,12 @@
       "47": "#6B3A28",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
-      "48": "#9EA3A6"
-     }
+      "48": "#9EA3A6",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -49276,14 +49888,14 @@
      "hex": "#6E4FA0"
     },
     {
-     "part": "Leaves",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "part": "Petal tips",
+     "swatch": 16,
+     "hex": "#EFB3AC"
     },
     {
-     "part": "Light leaves",
-     "swatch": 49,
-     "hex": "#8DB752"
+     "part": "Seed down",
+     "swatch": 45,
+     "hex": "#D8BE6A"
     },
     {
      "part": "Dark leaves",
@@ -49307,44 +49919,68 @@
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#8FBF3A",
-      "49": "#A8C86A",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#6E9A3E",
-      "48": "#B5C24A"
-     }
+      "48": "#B5C24A",
+      "49": "#A8C86A",
+      "8": "#8FBF3A"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#D9A441",
-      "49": "#D9B957",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#7A4A2E",
-      "48": "#C49A5E"
-     }
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "8": "#D9A441"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Dry",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#C49A5E",
-      "49": "#C9A06A",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#B79A6A",
-      "48": "#8B8578"
-     }
+      "48": "#8B8578",
+      "49": "#C9A06A",
+      "8": "#C49A5E"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Frost",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#A8BDA0",
-      "49": "#E6DFCF",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#A9B5A4",
-      "48": "#9EA3A6"
-     }
+      "48": "#9EA3A6",
+      "49": "#E6DFCF",
+      "8": "#A8BDA0"
+     },
+     "also": [
+      49,
+      8
+     ]
     }
    ]
   },
@@ -49393,14 +50029,14 @@
      "hex": "#6E4FA0"
     },
     {
-     "part": "Leaves",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "part": "Petal tips",
+     "swatch": 16,
+     "hex": "#EFB3AC"
     },
     {
-     "part": "Light leaves",
-     "swatch": 49,
-     "hex": "#8DB752"
+     "part": "Seed down",
+     "swatch": 45,
+     "hex": "#D8BE6A"
     },
     {
      "part": "Dark leaves",
@@ -49424,44 +50060,68 @@
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#8FBF3A",
-      "49": "#A8C86A",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#6E9A3E",
-      "48": "#B5C24A"
-     }
+      "48": "#B5C24A",
+      "49": "#A8C86A",
+      "8": "#8FBF3A"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#D9A441",
-      "49": "#D9B957",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#7A4A2E",
-      "48": "#C49A5E"
-     }
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "8": "#D9A441"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Dry",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#C49A5E",
-      "49": "#C9A06A",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#B79A6A",
-      "48": "#8B8578"
-     }
+      "48": "#8B8578",
+      "49": "#C9A06A",
+      "8": "#C49A5E"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Frost",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#A8BDA0",
-      "49": "#E6DFCF",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#A9B5A4",
-      "48": "#9EA3A6"
-     }
+      "48": "#9EA3A6",
+      "49": "#E6DFCF",
+      "8": "#A8BDA0"
+     },
+     "also": [
+      49,
+      8
+     ]
     }
    ]
   },
