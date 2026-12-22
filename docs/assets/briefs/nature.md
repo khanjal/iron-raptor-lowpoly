@@ -75,11 +75,11 @@ Sizes w x d x h in metres. Budget in triangles.
 ## Colour
 | Kind | Swatches | Templates (paint presets) |
 |---|---|---|
-| Boulders, clusters, flat stones | `rock` sides, `concrete` weathered top | Granite (as built), Sandstone, Slate, Mossy (the top green) |
-| Boulder 3 | `tan`, `stucco`, `terracotta` beds | Red rock, Grey limestone |
+| Boulders, clusters, flat stones | `rock` sides, `hair_grey` weathered top | Granite (as built), Sandstone, Slate, Mossy (the top green) |
+| Boulder 3 | `tan` and `tan_uniform` beds, one thin `terracotta` | Red rock, Grey limestone |
 | Pebbles | `rock`, `stucco`, `shingle`, `fabric_brown`; band `label_white` | none |
-| Cave | `stucco`, `cream`, `rust` bands | White calcite, Grey |
-| Ice | `clear_water`; `label_white` for snow and cloud | Green glacier ice |
+| Cave | `stucco`, `cream`, `laminate`; `rust` bands on the curtain only | White calcite, Grey |
+| Ice | `clear_water`; `label_white` for snow and cloud | none for the ice itself (a see-through swatch cannot be a paint part); the core and the snow |
 | Logs, stumps, branches | `bark`, ridges `log`, cut `wood_light`, rings `tan`, moss `grass` | Oak (as built), Birch, Pine |
 | Driftwood | `wood_grey`, `dead_wood` | Bleached, Dark |
 | Fly agaric | `label_red`, `label_white`, `linen` | Orange (var. guessowii is yellow: Yellow) |

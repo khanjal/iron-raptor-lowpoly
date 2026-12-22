@@ -180,6 +180,10 @@ BUILD = {
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
     "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"]},
                   "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
+    "nature_rocks": {"script": "nature_rocks.py", "ids": [
+        "NT_Boulder_01", "NT_Boulder_02", "NT_Boulder_03", "NT_RockCluster_01", "NT_RockCluster_02", "NT_FlatStone_01",
+        "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02", "NT_Stalagmite_01", "NT_Stalagmite_02", "NT_Stalactite_01",
+        "NT_Stalactite_02", "NT_IceBlock_01", "NT_IceBlock_02", "NT_Icicles_01", "NT_Icicles_02"]},
 }
 
 
@@ -239,6 +243,28 @@ PAINTS = {
     "GS_BaseballBat_Metal_01": {"base": "Metal", "parts": {"Barrel": "truck_blue", "Grip": "rubber"}, "presets": {
         "Wood": {"was": "GS_BaseballBat_Wood_01", "set": {"Barrel": "#C9A06A", "Grip": "#1B1B1E"}}}},
 }
+
+# nature: rocks, cave and ice (the colour table of docs/assets/briefs/nature.md)
+NT_STONE, NT_TOP, NT_WET, NT_LOW, NT_SHEET = "Stone", "Weathered top", "Wet top", "Lower part", "Cream bands"
+
+
+def _paints(base, parts, **presets):
+    """One entry of PAINTS: `presets` are {name: swatches in the order of `parts`}, underscores in a name read as spaces."""
+    return {"base": base, "parts": parts, "presets": {name.replace("_", " "): {"set": dict(zip(parts, swatches))} for name, swatches in presets.items()}}
+
+
+_NT_ROCK = _paints("Granite", {NT_STONE: "rock", NT_TOP: "hair_grey"}, Sandstone=("tan", "stucco"), Slate=("shingle", "fabric_grey"),
+                   Mossy=("rock", "grass"))
+_NT_BEDS = _paints("Sandstone", {"Beds": "tan", "Second beds": "tan_uniform", "Red band": "terracotta"},
+                   Red_rock=("terracotta", "rust", "stucco"), Grey_limestone=("concrete", "fabric_grey", "stucco"))
+_NT_CAVE = _paints("Cream", {NT_STONE: "stucco", NT_WET: "cream", NT_LOW: "laminate"}, White_calcite=("paint_white", "label_white", "linen"),
+                   Grey=("concrete", "hair_grey", "rock"))
+_NT_CURTAIN = _paints("Cream", {NT_STONE: "stucco", NT_SHEET: "cream", "Rust bands": "rust"}, White_calcite=("paint_white", "label_white", "linen"),
+                      Grey=("concrete", "hair_grey", "rock"))
+# (ice has no presets: a see-through swatch is never a paint part, tests/test_paints.py)
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_ROCK, ("Boulder_01", "Boulder_02", "RockCluster_01", "RockCluster_02", "FlatStone_01", "FlatStone_02")),
+    (_NT_BEDS, ("Boulder_03",)), (_NT_CAVE, ("Stalagmite_01", "Stalagmite_02", "Stalactite_01")), (_NT_CURTAIN, ("Stalactite_02",))) for kind in kinds})
 
 
 def _a(id, name, type, tags, group=None):
@@ -626,6 +652,24 @@ _a("GK_Wall_Window_Barn_01", "Window wall, siding", "building/kit/wall-window", 
 _a("GK_Door_Exterior_01", "Exterior door", "building/kit/door", "classic wood new modular")
 _a("FM_TreeOak_01", "Oak tree", "nature/trees/oak", "rural tree green plant big")
 _a("FM_TreePine_01", "Pine tree", "nature/trees/pine", "rural tree green plant conifer")
+# nature: rocks, wood, fungi and small plants (docs/assets/briefs/nature.md)
+_a("NT_Boulder_01", "Boulder, round", "nature/rocks/boulder", "rock stone boulder grey rounded erratic glacial outdoor terrain", "nt-boulder")
+_a("NT_Boulder_02", "Boulder, split", "nature/rocks/boulder", "rock stone boulder grey split cracked frost outdoor terrain", "nt-boulder")
+_a("NT_Boulder_03", "Boulder, layered sandstone", "nature/rocks/boulder", "rock stone boulder sandstone layered tan desert outdoor terrain", "nt-boulder")
+_a("NT_RockCluster_01", "Field stones", "nature/rocks/cluster", "rock stones cluster grey field pile outdoor terrain", "nt-cluster")
+_a("NT_RockCluster_02", "Rock outcrop", "nature/rocks/cluster", "rock outcrop slabs strata grey mountain outdoor terrain", "nt-cluster")
+_a("NT_FlatStone_01", "Stepping stone", "nature/rocks/flat-stone", "rock stone flat stepping path garden grey outdoor", "nt-flat-stone")
+_a("NT_FlatStone_02", "Flagstones, stacked", "nature/rocks/flat-stone", "rock stone flat flagstone stack paving grey outdoor", "nt-flat-stone")
+_a("NT_Pebbles_01", "River pebbles", "nature/rocks/pebbles", "rock stones pebbles river smooth small quartz outdoor", "nt-pebbles")
+_a("NT_Pebbles_02", "Stone cairn", "nature/rocks/pebbles", "rock stones cairn balanced stack trail marker outdoor", "nt-pebbles")
+_a("NT_Stalagmite_01", "Stalagmite", "nature/cave/stalagmite", "cave stalagmite calcite cream underground terrain", "nt-stalagmite")
+_a("NT_Stalagmite_02", "Stalagmites, group", "nature/cave/stalagmite", "cave stalagmite group flowstone calcite cream underground", "nt-stalagmite")
+_a("NT_Stalactite_01", "Stalactites, group", "nature/cave/stalactite", "cave stalactite ceiling hanging calcite cream underground", "nt-stalactite")
+_a("NT_Stalactite_02", "Stalactite curtain", "nature/cave/stalactite", "cave stalactite curtain bacon banded hanging rust underground", "nt-stalactite")
+_a("NT_IceBlock_01", "Ice block, sawn", "nature/ice/block", "ice block sawn clear glass cold winter icehouse", "nt-ice-block")
+_a("NT_IceBlock_02", "Ice chunk with snow", "nature/ice/block", "ice chunk snow clear glass cold winter frozen", "nt-ice-block")
+_a("NT_Icicles_01", "Icicles, eave row", "nature/ice/icicles", "ice icicles eave row hanging clear glass cold winter", "nt-icicles")
+_a("NT_Icicles_02", "Icicles, bunch", "nature/ice/icicles", "ice icicles bunch frozen drip hanging clear glass cold winter", "nt-icicles")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================

@@ -406,3 +406,6 @@ Each model's panel links to the problem and suggestion issue forms, and the foot
 
 ## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
 `.viewer.max` sets a `display`, which beat `.viewer[hidden]`: Back closed an expanded model but left it on screen, and Esc then did nothing. Back and Esc now shrink an expanded viewer first and close a normal one (on a narrow screen, where both fill the page, they close at once); the home link and the browser's back button close it from either size.
+
+## Nature and terrain (issue 139)
+The first group of `docs/assets/briefs/nature.md`: 17 models (boulders, rock clusters, flat stones, pebbles and a cairn, stalagmites, stalactites, ice blocks, icicles), `NT_` ids, in `art/scripts/nature_rocks.py` with shared shapes in `nature_lib.py`; the site goes to 521 models. Each stone is convex (points clipped by planes, then hulled); a face's colour is part of the surface, so weathered tops and bands have no thickness. Colour templates are paint presets in `tools/catalog.py` (the brief's Green glacier ice is not one: a see-through swatch may not be a paint part); `tests/test_nature.py` checks floor or mount, closed solids, loose solids and sizes on the GLBs. Not done: the wood, fungi and plants of the brief; nothing was tried in a game engine. `Pebbles_01` is 0.41 m across against the brief's 0.45.

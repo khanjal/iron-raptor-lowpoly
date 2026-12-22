@@ -1174,5 +1174,25 @@
  "GS_BowlingBall_01": {
   "$main": "Ball",
   "black": "Finger holes"
+ },
+ "NT_Pebbles_01": {
+  "$main": "Brown pebbles",
+  "stucco": "Buff pebbles",
+  "shingle": "Slate pebbles",
+  "rock": "Grey pebbles",
+  "label_white": "Quartz band"
+ },
+ "NT_Pebbles_02": {
+  "$main": "Brown stone",
+  "rock": "Grey stones",
+  "stucco": "Buff stone",
+  "shingle": "Slate stone",
+  "hair_grey": "Weathered top"
+ },
+ "NT_IceBlock_01": {
+  "$main": "Cloudy core"
+ },
+ "NT_IceBlock_02": {
+  "$main": "Snow"
  }
 }
