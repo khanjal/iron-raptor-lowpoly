@@ -89,31 +89,34 @@ def leader(p):
     shell.commit(p)
 
 
-# (height of the rim, radius, top, bottom, turn) of the three tiers that stand for the near tree's whorls at a distance
-TIERS = ((1.81, 2.12, 7.04, 2.54, -0.93), (3.99, 1.58, 8.7, 4.21, 1.3), (6.0, 1.11, HEIGHT, 6.32, -1.02))
+# (height of the base, radius to its corners, top, turn) of the five square pyramids that stand for the near tree's whorls far off,
+# each turned against the one below; fitted to the near tree's outline (tests/farlod.py)
+TIERS = ((1.9, 2.15, 4.06, 0.39), (2.95, 1.75, 7.59, 1.29), (5.03, 1.47, 6.9, 0.36), (6.01, 1.11, 9.71, 1.23),
+         (7.84, 0.63, HEIGHT, 0.15))
+# which side faces (tier, side) take the lighter green, so that the average colour is the near tree's
+LIT = ((0, 0), (0, 2), (1, 0), (1, 2), (1, 3), (2, 0), (2, 2), (2, 3), (3, 0), (3, 2), (4, 0), (4, 2), (4, 3))
 
 
-def tier(shell, spec, rng):
-    """A five-cornered bipyramid: its corners go in and out a little, so the outline is not a cone's."""
-    z, radius, top, under, turn = spec
-    rim = [shell.vert(point(turn + 2 * pi * k / 5, radius * rng.uniform(0.9, 1.08), z + rng.uniform(-0.12, 0.12))) for k in range(5)]
-    high, low = shell.vert((0, 0, top)), shell.vert((0, 0, under))
-    for k in range(5):
-        after = rim[(k + 1) % 5]
-        shell.face((high, rim[k], after), NEEDLES if k in (0, 2) else TIPS)
-        shell.face((low, after, rim[k]), NEEDLES)
+def tier(shell, index, spec):
+    """A square pyramid: four sides and a base of two triangles."""
+    z, radius, top, turn = spec
+    rim = [shell.vert(point(turn + pi * k / 2, radius, z)) for k in range(4)]
+    high = shell.vert((0, 0, top))
+    for k in range(4):
+        shell.face((high, rim[k], rim[(k + 1) % 4]), TIPS if (index, k) in LIT else NEEDLES)
+    shell.face((rim[0], rim[2], rim[1]), NEEDLES)
+    shell.face((rim[0], rim[3], rim[2]), NEEDLES)
 
 
 @piece("ConiferFar_01")
 def far_spruce():
     p = Prop("NT_ConiferFar_01")
-    rng = Random(2202)
     stem = nat.Shell()
-    trunk(stem, 3, ((-ROOT_DEPTH, 0.30), (2.9, 0.22)))
+    trunk(stem, 3, ((-ROOT_DEPTH, 0.30), (3.0, 0.22)))
     stem.commit(p)
-    for spec in TIERS:
+    for index, spec in enumerate(TIERS):
         shell = nat.Shell()
-        tier(shell, spec, rng)
+        tier(shell, index, spec)
         shell.commit(p)
     return p
 

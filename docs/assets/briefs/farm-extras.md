@@ -15,6 +15,9 @@ with the same outline and average colour. The distant one is its own id, `NT_Con
 end in `_01`, so a `_Far` suffix is not used. Origin on the ground at the trunk; the trunk runs 0.5 m below it for slopes. One
 mesh, one material, no moving parts, no transparent cards.
 
+**A distant version is held to three numbers** (`tests/farlod.py`, drawn from four sides at 30 m): mean colour and covered area
+within 5 % of the near model's, outlines overlapping by more than 85 %.
+
 **Colours:** `pine`, `plant_green` (the faces at the bough tips), `bark`.
 
 **Low-poly direction.** Each whorl is one closed star of tented boughs with deep notches, not a cone; bough length, droop and
@@ -26,4 +29,4 @@ spacing vary.
 | near | seven whorls of 7, 7, 6, 6, 5, 5, 4 boughs | radius 2.08 to 0.74, tips hang 0.6 to 0.3 | 2.45 to 8.15 up | pierced by the trunk, each top inside the whorl above |
 | near | leader, four-sided spire | 0.6 across, 1.25 high | 8.75 to 10.0 | over the trunk's top and the highest whorl |
 | distant | trunk, three sides | 0.6 across at -0.5 | z -0.5 to 2.9 | ground |
-| distant | three five-cornered tiers | radius 2.12, 1.58, 1.11 | rims at 1.8, 4.0, 6.0; top at 10.0 | each pierced by the trunk or the tier below |
+| distant | five square pyramids, each turned against the one below | radius 2.15, 1.75, 1.47, 1.11, 0.63 | bases at 1.9, 3.0, 5.0, 6.0, 7.8; top at 10.0 | each base inside the pyramid below, the lowest on the trunk |
