@@ -676,7 +676,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1812,
+   "triangles": 1766,
    "size": [
     0.576,
     0.889,
@@ -2137,7 +2137,7 @@
    "size": [
     0.211,
     0.554,
-    0.714
+    0.706
    ],
    "glb": "models/GN_DogBeagle_faceted_01.glb",
    "thumb": "thumbs/GN_DogBeagle_faceted_01.png",
@@ -2235,7 +2235,7 @@
    "size": [
     0.332,
     0.759,
-    1.139
+    1.129
    ],
    "glb": "models/GN_DogCollie_faceted_01.glb",
    "thumb": "thumbs/GN_DogCollie_faceted_01.png",
@@ -2285,7 +2285,7 @@
    "size": [
     0.146,
     0.297,
-    0.76
+    0.754
    ],
    "glb": "models/GN_DogDachshund_faceted_01.glb",
    "thumb": "thumbs/GN_DogDachshund_faceted_01.png",
@@ -2329,7 +2329,7 @@
    "size": [
     0.29,
     0.78,
-    0.96
+    0.949
    ],
    "glb": "models/GN_DogHusky_faceted_01.glb",
    "thumb": "thumbs/GN_DogHusky_faceted_01.png",
@@ -2373,7 +2373,7 @@
    "size": [
     0.317,
     0.742,
-    1.282
+    1.27
    ],
    "glb": "models/GN_DogRetriever_faceted_01.glb",
    "thumb": "thumbs/GN_DogRetriever_faceted_01.png",
@@ -2424,7 +2424,7 @@
    "size": [
     0.313,
     0.949,
-    1.252
+    1.24
    ],
    "glb": "models/GN_DogShepherd_faceted_01.glb",
    "thumb": "thumbs/GN_DogShepherd_faceted_01.png",
@@ -2471,7 +2471,7 @@
    "size": [
     0.222,
     0.702,
-    0.859
+    0.85
    ],
    "glb": "models/GN_DogStray_faceted_01.glb",
    "thumb": "thumbs/GN_DogStray_faceted_01.png",
@@ -2741,7 +2741,7 @@
    "size": [
     0.198,
     0.629,
-    1.018
+    1.009
    ],
    "glb": "models/GN_Fox_faceted_01.glb",
    "thumb": "thumbs/GN_Fox_faceted_01.png",

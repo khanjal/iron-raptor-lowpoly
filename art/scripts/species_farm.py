@@ -42,27 +42,6 @@ def _pebbles(name, places, letter, bones):
     return make
 
 
-def _nostrils(x, y, z, size):
-    return _pebbles("nostrils", [((s * x, y, z), (size, size * 1.2, size * 0.8)) for s in (1, -1)], "K", ["Head"])
-
-
-def _chin(half, top, depth, y0, y1, rise, letter):
-    """The lower lip under a dark line: half its width, top its height at the front (y0), rise how much higher it is at the back (y1)."""
-    def make(ctx, p, _tree):
-        from mathutils import Vector
-
-        def build(bm):
-            p.begin()
-            for colour, share, high, low in (("K", 1.0, 0.0, 0.7), (letter, 0.93, 0.42, 1.0)):
-                rings = []
-                for y, narrow, up in ((y1, 0.80, rise), (y0, 1.0, 0.0)):
-                    w, a, b = half * share * narrow, top + up - depth * high, top + up - depth * low
-                    rings.append([Vector(q) * ps.CM for q in ((w, y, a), (w * 0.8, y, b), (-w * 0.8, y, b), (-w, y, a))])
-                p.loft(bm, rings, [colour], colour * 2)
-        ctx.make("mouth", build, p.next, ["Head"], sub=0, smooth=False)
-    return make
-
-
 def _side_eyes(x, y, z, size, **more):
     """A grazing animal's eyes, on the sides of the head: a dark bead with a highlight."""
     return {"x": x, "y": y, "z": z, "out": 64, "up": 10, "w": size, "h": size, "rim": 0.0, "dome": size * 0.5, "iris": "K", "pupil": (0.0, 0.0), "glint": 0.34, **more}
@@ -127,14 +106,18 @@ def _sheep():
                  "hind": {"at": 9, "start": 4, "rings": [(30.5, 0.3, 4.1, 6.2, 1.4, 1.5, 1.5), (22, 4.5, 3.5, 4.2, 0, 0, 1)], "pull": (0.2, 0.45, 0.5, 0.5, 0.5, 0.55, 0.4, 0.15), "blend": (0.85,), "swell": 3.2}},
         "tail": [(40, 66, 4.0), (45, 63, 4.4), (48, 57, 4.4), (49, 50, 4.2), (49, 44, 3.8), (48.5, 38, 3.2), (48, 33, 1.2)],
         "eyes": _side_eyes(7, -59.5, 73, 1.6, iris="E", rim=0.35, rim_c="K", pupil=(0.78, 0.34), glint=0.24), "feet": "cloven", "mouth": "own", "gait_leg": 40.0, "wool": 0.11,
-        "more": [_pebbles("topknot", [((0, -49.5, 82.5), (7.8, 8.5, 6.4))], "A", ["Head"]), _pebbles("nostrils", [((s * 1.45, -76.0, 61.6), (0.6, 0.55, 0.3)) for s in (1, -1)], "K", ["Head"]),
-                 _chin(2.3, 55.4, 2.6, -74.2, -67, 1.6, "B")],
+        "more": [_pebbles("topknot", [((0, -49.5, 82.5), (7.8, 8.5, 6.4))], "A", ["Head"])],
+        # two slanted nostrils, the split of the upper lip and the mouth, and the mouth's line back along each side
+        "marks_on_nose": {"letter": "S", "lip": ((-76.5, 57.4), (-70.0, 59.0), 0.55),
+                          "cap": [[(s * x, z) for x, z in ((0.3, 59.8), (0.9, 59.2), (2.2, 61.0), (1.6, 61.8))] for s in (1, -1)]
+                                 + [[(-0.2, 59.0), (0.2, 59.0), (0.2, 57.5), (1.6, 56.75), (1.45, 56.3), (0.0, 57.05), (-1.45, 56.3), (-1.6, 56.75), (-0.2, 57.5)]]},
         **_legs(11, -24, [(50, 2, 5, 6, -4), (40, 1, 5.2, 6.4), (31, 0.4, 4.0, 4.8), (22, -0.2, 3.4, 3.9), (12, 0, 2.9, 3.3), (6.5, 0, 3.1, 3.5), (4.5, -0.3, 3.3, 3.8), (0, -0.7, 3.9, 4.6)],
                 11, 26, [(54, 0, 6, 8, -4), (44, -1, 7.0, 9.2), (32, -3, 4.6, 5.6), (21, 5, 3.3, 3.9), (11, 2.5, 2.9, 3.3), (6.5, 1.2, 3.1, 3.5), (4.5, 0.8, 3.3, 3.8), (0, 0, 3.9, 4.6)]),
     }
-    coat = {"body": ["A"] * 7, "neck": ["A"] * 2, "head": ["A", "ABBBB", "B", "B", "B", "B"], "head_caps": "AB", "front": ["A", "A", "B", "B", "B", "B", "F"],
+    coat = {"body": ["A"] * 7, "neck": ["A"] * 2, "head": ["A", "ABBBB", "CBBBB", "CBBBB", "CCBBB", "CCCBB"], "head_caps": "AC", "front": ["A", "A", "B", "B", "B", "B", "F"],
             "hind": ["A", "A", "B", "B", "B", "B", "F"], "tail": ["A"] * 6, "ears": ["B"] * 3}
-    return ps.pet("Sheep", {"A": W, "B": B, "F": "dark_brown", "K": "rubber", "P": "pink", "E": "paint_yellow", "H": "enamel_white"}, d, coat)
+    return ps.pet("Sheep", {"A": W, "B": B, "F": "dark_brown", "K": "rubber", "P": "pink", "E": "paint_yellow", "H": "enamel_white",
+                           "C": "metal_dark", "S": "shadow"}, d, coat)
 
 
 # ===== Pig (a market hog, 0.82 m): a long barrel, a flat snout, ears over the eyes and a curl of a tail =========

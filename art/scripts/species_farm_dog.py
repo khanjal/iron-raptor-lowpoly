@@ -129,6 +129,7 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
     out.update(mane=mane, mouth="lips" if lips else "jaw", cheeks=bool(mane))
     if lips:
         out["more"] = [lambda ctx, p, tree: _jowls(ctx, p, face[-1], head)]
+        out["nose_out"] = 1.0                          # the jowls stand in front of the muzzle's end
     if ears_right:
         out["ears_right"] = _ears(ears_right, crown, ear_k * head)
     return out
@@ -186,7 +187,7 @@ BREED_SKINS = {
                     ["AABBB", "CAABB", "CCABB", "CCCBB", "CCCAB", "CCAAB", "CAAAB"], ["AAABB", "AAABB"], ["A", "AAAAB", "BAABB", "BBBBB"], "ABBBBB", "AABBBBB",
                     ["C", "C", "C", "B", "B"], ["DDDD", "DDDD", "DDDD"], body_caps="BA", head_caps="AB"),
     "bulldog": _coat({"A": "tan", "B": W, "C": "pink", "D": "crust"},
-                     ["BBBBB", "ABBBBBBA", "ABBBBBBA", "BBBBBBBB", "BBBBBBAA", "ABBBBBAA", "ABBBBBBA"], ["AABBB", "AABBB"], ["A", "AAAAB", "BAABB", "BBBBB"], "BBBBBB", "BBBBBBB",
+                     ["BBBBB", "AABBB", "AABBB", "BBBBB", "AABBB", "AABBB", "AABBB"], ["AABBB", "AABBB"], ["A", "AAAAB", "BAABB", "BBBBB"], "BBBBBB", "ABBBBBB",
                      ["B", "B", "B", "B", "B"], ["AAAA", "AAAA"], body_caps="BB", head_caps="AK"),
     "dachshund": _coat({"A": "dark_brown", "B": "copper"},
                        ["AAABB", "AAAAB", "AAAAB", "AAAAA", "AAAAA", "AAAAA", "AAAAA"], ["AAAAB", "AAAAB"], ["A", "AAAAA", "ABAAB", "AABBB"], "AABBBB", "AABBBBB",

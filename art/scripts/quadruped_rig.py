@@ -60,7 +60,11 @@ def parent_of(name, hierarchy=None):
 
 def paw_limit(name):
     """How far (m) a planted paw of this species may drift or sink in a gait clip; 0 for the animals whose clips do not place their paws this way.
-    The dogs' other coats are named Dog... too."""
+
+    This is the switch: give a species a limit here (and add it to tests/test_paw_slide.py) and quadruped_builder.py marks its rig and pins its paws to the foot
+    bones, and quadruped_walk.py places its planted paws in every gait. It needs nothing else of the species. The dogs' other coats are named Dog... too."""
+    if name.startswith("Cat"):
+        return 0.001
     if name in ("DogBeagle", "DogBulldog", "DogDachshund", "Fox"):
         return 0.005
     return 0.01 if name.startswith("Dog") or name == "Sheep" else 0.0

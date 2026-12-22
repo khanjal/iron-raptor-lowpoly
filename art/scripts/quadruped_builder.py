@@ -207,7 +207,7 @@ def _eyes_and_nose(ctx, sp):
         ctx.make("eyes", lambda bm: [_ball(bm, (s * cx, cy, cz), r) for s in (-1, 1)], lambda c, n: sp.get("eye_colour", "paint_white"), ["Head"], sub=0, smooth=False)
         ctx.make("pupils", lambda bm: [_ball(bm, (s * (cx + dx * 0.62 * r), cy - dy * 0.62 * r, cz), 0.62 * r) for s in (-1, 1)],
                  lambda c, n: sp.get("pupil_colour", "black"), ["Head"], sub=0, smooth=False)
-    if "nose" not in have and "nostrils" not in have:
+    if "nose" not in have and "nostrils" not in have and not sp.get("painted_nose"):
         tip = head[-1]
 
         def nostrils(bm):

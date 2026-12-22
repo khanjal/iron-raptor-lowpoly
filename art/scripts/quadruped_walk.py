@@ -71,8 +71,8 @@ if GAIT == "walk" and globals().get("SHOULDER_SLIDE"):
 if GAIT == "walk" and bpy.data.objects[RIG_NAME].get("even_walk"):
     CFG["fps"] = 60                                              # the rate a GLB is sampled at: between keys further apart a placed hoof would leave its line
 PAW_LIMIT = bpy.data.objects[RIG_NAME].get("paw_limit", 0.0)     # the dogs, the fox and the sheep: how far a planted paw may drift (m)
-DOUBLED = 2 if PAW_LIMIT and CFG["fps"] == 24 else 1             # twice as many keys for a placed paw, and the same stride time
-CFG["fps"] *= DOUBLED
+FINER = 60 / 24 if PAW_LIMIT and CFG["fps"] == 24 else 1        # a placed paw is keyed at the rate a GLB is sampled at, over the same stride time
+CFG["fps"] = round(CFG["fps"] * FINER)
 FPS = CFG["fps"]
 OFFSET = CFG["offset"]
 STANCE = CFG["stance"]
@@ -446,7 +446,7 @@ for kind in ("Front", "Hind"):
 max_travel = 0.97 * min(t for _, t in reach.values())
 
 if GAIT == "walk" and math.isclose(CFG["slide"], 0.0, abs_tol=1e-9):
-    STRIDE_FRAMES = STRIDE_FRAMES or DOUBLED * max(round(FPS / DOUBLED * 2 / 3), round(FPS / DOUBLED * 1.5 * (LEG_LENGTH / 0.92) ** 0.5))   # small animals step faster
+    STRIDE_FRAMES = STRIDE_FRAMES or round(FINER * max(round(FPS / FINER * 2 / 3), round(FPS / FINER * 1.5 * (LEG_LENGTH / 0.92) ** 0.5)))   # small animals step faster
     if STRIDE_LENGTH is None:
         STRIDE_LENGTH = round(0.57 * LEG_LENGTH, 3)         # 0.52 m for the cow (leg 0.92 m)
 else:

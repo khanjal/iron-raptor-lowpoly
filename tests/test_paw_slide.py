@@ -22,10 +22,10 @@ GAITS = {
 }
 LARGE = ("DogCollie", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Sheep", "Cow", "Horse")
 SMALL = ("DogBeagle", "DogBulldog", "DogDachshund", "Fox")
-OTHERS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo", "Pig", "Goat", "DeerBuck", "DeerDoe", "DeerFawn", "Bear", "Raccoon",
-          "Opossum", "Skunk")
-HELD = {**{n: 1.0 for n in LARGE}, **{n: 0.5 for n in SMALL}}     # cm a planted paw may drift in X or Z
-BELOW = dict(HELD)                                                  # and dip under the floor
+CATS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo")
+OTHERS = ("Pig", "Goat", "DeerBuck", "DeerDoe", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")
+HELD = {**{n: 1.0 for n in LARGE}, **{n: 0.5 for n in SMALL}, **{n: 0.2 for n in CATS}}     # cm a planted paw may drift in X or Z
+BELOW = {**HELD, **{n: 0.1 for n in CATS}}                          # and dip under the floor
 
 
 def path_of(animal):
@@ -135,4 +135,4 @@ def report(names):
 
 
 if __name__ == "__main__":
-    report(sys.argv[1:] or [n for n in (*LARGE, *SMALL, *OTHERS) if path_of(n).exists()])
+    report(sys.argv[1:] or [n for n in (*LARGE, *SMALL, *CATS, *OTHERS) if path_of(n).exists()])

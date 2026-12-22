@@ -114,8 +114,8 @@ def nostrils(frame, aim, look, outline, letter="K"):
             side = Vector((0, 0, 1)).cross(nrm).normalized() * s
             up = (Vector((0, 0, 1)) - nrm * nrm.z).normalized()
             flat = [at + (side * a + up * b) * ps.CM for a, b in outline]
-            rim, foot = ([bm.verts.new(_drop(tree, q, nrm, lift)) for q in flat] for lift in (0.18, -0.6))
-            middle = bm.verts.new(_drop(tree, at, nrm, 0.30))
+            rim, foot = ([bm.verts.new(_drop(tree, q, nrm, lift)) for q in flat] for lift in (0.08, -0.6))
+            middle = bm.verts.new(_drop(tree, at, nrm, 0.02))
             first, n = len(bm.faces), len(flat)
             for i in range(n):
                 j = (i + 1) % n
@@ -164,7 +164,7 @@ def seam(name, frame, paths, letter):
         for i, (at, nrm) in enumerate(seats):
             run = (seats[min(i + 1, len(seats) - 1)][0] - seats[max(i - 1, 0)][0]).normalized()
             across, w = run.cross(nrm).normalized(), width * (0.45 if i == len(seats) - 1 else 1.0)
-            rings.append([at + Vector(across * a + nrm * b) * ps.CM for a, b in ((w / 2, -0.5), (w / 2, 0.3), (-w / 2, 0.3), (-w / 2, -0.5))])
+            rings.append([at + Vector(across * a + nrm * b) * ps.CM for a, b in ((w / 2, -0.5), (w / 2, 0.22), (-w / 2, 0.22), (-w / 2, -0.5))])
         p.loft(bm, rings, [colour] * (len(rings) - 1), colour * 2)
 
     def draw(p, bm, tree, colour):

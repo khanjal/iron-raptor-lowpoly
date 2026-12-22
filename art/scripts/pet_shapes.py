@@ -200,7 +200,7 @@ def make_mouth(ctx, p, d, row):
 
     def jaw(bm):
         p.begin()
-        for letter, share, z0, z1, short in (("K", 0.90, 0.24, 0.36, 0.10), (under, 0.84, 0.0, 0.25, 0.14)):
+        for letter, share, z0, z1, short in (("K", 0.90, 0.24, 0.42, 0.10), (under, 0.84, 0.0, 0.25, 0.14)):
             rings = []
             for r, back in ((root, 2.6), (tip, 0.0)):
                 hh, y = r.top - r.bottom, r.y + back + (0.0 if back else abs(tip.y - root.y) * short)
@@ -308,12 +308,14 @@ def make_eyes(ctx, p, tree, e):
         part("eye_rims", e.get("rim_c", "K"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] + rim, e["h"] + rim, -0.9, dome * 0.45, c, slant=s * slant, top=0.92))
     part("eyes", e.get("iris", "E"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"], e["h"], -0.6, dome, c, slant=s * slant, top=0.80 if pw else 0.45))      # an eye with no iris is a dark bead
     if pw:
-        part("pupils", "K", lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] * pw, e["h"] * ph, dome * 0.5, dome + 0.10, c, slant=s * slant, top=0.92))
+        part("pupils", "K", lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] * pw, e["h"] * ph, dome * 0.5, dome + 0.05, c, slant=s * slant, top=0.92))
 
     def glint(bm, s, at, n, c):
         side = Vector((0, 0, 1)).cross(n).normalized()
-        g = e.get("glint", 0.26) * e["h"]
-        disc(p, bm, at + (-side * 0.30 * e["w"] + n.cross(side) * 0.38 * e["h"]) * CM, n, g, g, dome * 0.5, dome + 0.20, c, n=4)
+        # a highlight in the eye's surface, not a block on it: it lies within the flat top of the iris (a bead's is small) and stands 0.3 to 0.8 mm proud
+        g = min(e.get("glint", 0.26), 0.26 if pw else 0.22) * e["h"]
+        x, z = (0.30, 0.38) if pw else (0.15, 0.18)
+        disc(p, bm, at + (-side * x * e["w"] + n.cross(side) * z * e["h"]) * CM, n, g, g, dome - 0.1, dome + (0.08 if pw else 0.03), c, n=4, top=1.0)
     part("glints", "H", glint)
 
 
@@ -357,15 +359,15 @@ def make_ears(ctx, p, stations, rows, inner=None, right=None, right_rows=None):
     ctx.make("ear_inner", plate, p.next, ["Ear_L", "Ear_R"], sub=0, smooth=False)
 
 
-def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0):
-    """The nose pad: a wedge on the top of the muzzle's end, wide above and narrow below."""
+def make_nose(ctx, p, tip, w, h, d, letter, drop=0.0, out=0.4):
+    """The nose pad: a wedge on the top of the muzzle's end, wide above and narrow below; its front stands `out` of d in front of the muzzle."""
     from mathutils import Vector
     top = tip.top + 0.25 - drop
 
     def build(bm):
         p.begin()
         rings = [[Vector((x * f, y, top + z)) * CM for x, z in ((w, 0), (w * 0.95, -h * 0.45), (w * 0.35, -h), (-w * 0.35, -h), (-w * 0.95, -h * 0.45), (-w, 0))]
-                 for y, f in ((tip.y + d, 1.0), (tip.y - d * 0.55, 0.95), (tip.y - d, 0.72))]
+                 for y, f in ((tip.y + d, 1.0), (tip.y - d * out * 0.4, 0.95), (tip.y - d * out, 0.72))]
         p.loft(bm, rings, [letter, letter], letter * 2)
     ctx.make("nose", build, p.next, ["Head"], sub=0, smooth=False)
 
@@ -591,7 +593,51 @@ def _fine_head(p, d, coat):
         rings, source = more_rings(rings, (0, 3))
         p.begin()
         p.loft(bm, [fine_points(q, 0.03) for q in rings], fine_rows(coat["head"], source), _caps(coat, "head"))
+        if d.get("marks_on_nose"):
+            mark_muzzle(p, bm, d["marks_on_nose"])
     return build
+
+
+def mark_muzzle(p, bm, marks):
+    """Colour drawn into a lofted head's end, which is its last face and faces -Y: faces are split, so nothing stands proud of the surface. marks: {"letter",
+    "cap": outlines of (x, z) on the end face in cm, "lip": ((y, z) at the front, (y, z) at the back, width) of a line along both sides of the muzzle}."""
+    import bmesh
+    from mathutils import Vector
+    from mathutils.geometry import tessellate_polygon
+    letters = bm.faces.layers.int.new("letter")
+    for face, letter in zip(bm.faces, p.queue):
+        face[letters] = ord(letter)
+    end = list(bm.faces)[-1]
+    y, colour = end.verts[0].co.y, end[letters]
+    edge = [v for v in end.verts]
+    outlines = [[Vector((x * CM, y, z * CM)) for x, z in outline] for outline in marks["cap"]]
+    bm.faces.remove(end)
+    holes = [[bm.verts.new(q) for q in outline] for outline in outlines]
+
+    def fill(loops, letter):
+        verts = [v for loop in loops for v in loop]
+        for triangle in tessellate_polygon([[v.co for v in loop] for loop in loops]):
+            face = bm.faces.new([verts[i] for i in triangle])
+            face[letters] = letter
+            face.normal_update()
+            if face.normal.y > 0:
+                face.normal_flip()
+
+    fill([edge, *holes], colour)
+    for hole in holes:
+        fill([hole], ord(marks["letter"]))
+    (y0, z0), (y1, z1), width = marks["lip"]
+    normal = Vector((0, z0 - z1, y1 - y0)).normalized()
+    low, high = Vector((0, y0, z0 - width / 2)) * CM, Vector((0, y0, z0 + width / 2)) * CM
+    for at in (low, high):
+        near = [f for f in bm.faces if min(v.co.y for v in f.verts) < y1 * CM and abs(f.normal.y) < 0.9]
+        geom = [*near, *{e for f in near for e in f.edges}, *{v for f in near for v in f.verts}]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=normal)
+    for face in bm.faces:
+        middle = face.calc_center_median()
+        if (low - middle).dot(normal) < 0 < (high - middle).dot(normal) and middle.y < y1 * CM and abs(face.normal.y) < 0.9 and abs(face.normal.x) > 0.3:
+            face[letters] = ord(marks["letter"])
+    p.queue = [chr(face[letters]) for face in bm.faces]
 
 
 def _leg_rings(leg, profile, s, n, p):
@@ -670,7 +716,7 @@ def _extras(p, d, coat):
             make_ears(ctx, p, d["ears"], coat["ears"], d.get("ear_inner"), d.get("ears_right"), coat.get("ears_right"))
         make_eyes(ctx, p, tree, d["eyes"])
         if d.get("nose"):
-            make_nose(ctx, p, head[-1], *d["nose"])
+            make_nose(ctx, p, head[-1], *d["nose"], out=d.get("nose_out", 0.4))
         for fn in d.get("more", ()):
             fn(ctx, p, tree)
         if FINE:
@@ -702,4 +748,5 @@ def pet(name, colours, d, coat):
             "front": _leg_metres(d["front"]), "hind": _leg_metres(d["hind"]), "tail": [(z * CM, y * CM, r * CM) for y, z, r in d["tail"]],
             "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8, "shapes": _shapes(p, d, coat),
             "body_bones": ["Hips", "Spine", "Chest", *(["Neck1", "Neck2"] if "hide" in d else [])], "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
-            "gait_leg": d["gait_leg"] * CM, "even_walk": "hide" in d, "weld": _weld(d), "extras": _extras(p, d, coat)}
+            "gait_leg": d["gait_leg"] * CM, "even_walk": "hide" in d, "weld": _weld(d), "extras": _extras(p, d, coat),
+            "painted_nose": "marks_on_nose" in d}
