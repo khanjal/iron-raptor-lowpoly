@@ -236,7 +236,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 430,
+   "triangles": 502,
    "size": [
     0.011,
     0.005,
@@ -289,10 +289,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 610,
+   "triangles": 690,
    "size": [
     0.04,
-    0.018,
+    0.017,
     0.029
    ],
    "glb": "models/GN_OrbWeaver_01.glb",
@@ -374,7 +374,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 387,
+   "triangles": 408,
    "size": [
     0.027,
     0.011,
@@ -416,7 +416,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 634,
+   "triangles": 666,
    "size": [
     0.044,
     0.013,
@@ -823,7 +823,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 514,
+   "triangles": 544,
    "size": [
     0.01,
     0.005,
@@ -864,7 +864,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 342,
+   "triangles": 374,
    "size": [
     0.004,
     0.003,
@@ -913,7 +913,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 612,
+   "triangles": 644,
    "size": [
     0.022,
     0.009,
@@ -959,10 +959,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 535,
+   "triangles": 602,
    "size": [
     0.027,
-    0.012,
+    0.011,
     0.03
    ],
    "glb": "models/GN_Beetle_01.glb",
@@ -1006,7 +1006,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 686,
+   "triangles": 710,
    "size": [
     0.081,
     0.021,
@@ -1060,7 +1060,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 684,
+   "triangles": 690,
    "size": [
     0.007,
     0.009,
@@ -1086,14 +1086,14 @@
      "hex": "#8DB752"
     },
     {
-     "part": "Spots",
-     "swatch": 42,
-     "hex": "#E0B83A"
-    },
-    {
      "part": "Head",
      "swatch": 13,
      "hex": "#B8443B"
+    },
+    {
+     "part": "Spots",
+     "swatch": 42,
+     "hex": "#E0B83A"
     }
    ]
   },
@@ -1110,7 +1110,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 494,
+   "triangles": 594,
    "size": [
     0.037,
     0.009,
@@ -1151,7 +1151,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 566,
+   "triangles": 638,
    "size": [
     0.028,
     0.019,
@@ -1197,7 +1197,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 666,
+   "triangles": 708,
    "size": [
     0.07,
     0.014,
@@ -1248,7 +1248,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 480,
+   "triangles": 540,
    "size": [
     0.012,
     0.004,
@@ -1295,7 +1295,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 462,
+   "triangles": 490,
    "size": [
     0.008,
     0.004,
@@ -1343,7 +1343,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 442,
+   "triangles": 474,
    "size": [
     0.009,
     0.004,
@@ -1390,7 +1390,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 662,
+   "triangles": 698,
    "size": [
     0.022,
     0.02,
@@ -1411,14 +1411,14 @@
      "hex": "#8DB752"
     },
     {
-     "part": "Back stripes",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
-    {
      "part": "Shins and eyes",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Back stripes",
+     "swatch": 50,
+     "hex": "#4F7A32"
     },
     {
      "part": "Antennae and pupils",
@@ -1442,7 +1442,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 634,
+   "triangles": 700,
    "size": [
     0.012,
     0.005,
@@ -1483,10 +1483,10 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 464,
+   "triangles": 564,
    "size": [
     0.034,
-    0.035,
+    0.036,
     0.062
    ],
    "glb": "models/GN_Mantis_01.glb",
@@ -1530,7 +1530,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 440,
+   "triangles": 472,
    "size": [
     0.008,
     0.004,
@@ -1571,7 +1571,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 662,
+   "triangles": 698,
    "size": [
     0.048,
     0.007,
@@ -1592,14 +1592,14 @@
      "hex": "#7A7064"
     },
     {
-     "part": "Pale markings",
-     "swatch": 62,
-     "hex": "#E6DFCF"
-    },
-    {
      "part": "Wing shading",
      "swatch": 38,
      "hex": "#8B8578"
+    },
+    {
+     "part": "Pale markings",
+     "swatch": 62,
+     "hex": "#E6DFCF"
     }
    ]
   },
@@ -1617,7 +1617,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 466,
+   "triangles": 498,
    "size": [
     0.029,
     0.01,
@@ -1659,7 +1659,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 530,
+   "triangles": 562,
    "size": [
     0.03,
     0.009,
@@ -1700,7 +1700,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 390,
+   "triangles": 480,
    "size": [
     0.019,
     0.006,
@@ -1748,7 +1748,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 608,
+   "triangles": 632,
    "size": [
     0.023,
     0.009,
@@ -1789,7 +1789,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 390,
+   "triangles": 422,
    "size": [
     0.007,
     0.004,
