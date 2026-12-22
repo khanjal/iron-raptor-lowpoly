@@ -2570,5 +2570,24 @@
   "metal_dark": "Rest and collar",
   "office_grey": "Stem",
   "black": "Fork"
+ },
+ "SP_Earth_Day_01": {
+  "$main": "Open sea",
+  "truck_blue": "Coastal shallows",
+  "porcelain": "Clouds",
+  "grass": "Grasslands",
+  "hay": "Deserts"
+ },
+ "SP_Earth_Night_01": {
+  "$main": "Sea",
+  "porcelain": "Clouds",
+  "roof_green": "Land",
+  "alien_dark": "Coasts and drylands"
+ },
+ "SP_Moon_01": {
+  "$main": "Dark seas",
+  "hair_grey": "Highlands",
+  "porcelain": "Crater rims",
+  "rock": "Crater floors"
  }
 }

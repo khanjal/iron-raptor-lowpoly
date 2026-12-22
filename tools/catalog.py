@@ -116,6 +116,7 @@ BUILD = {
     "ships_more": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Cigar", "Triangle", "EscapePod", "ProbeDrone", "DropShip", "MIBCraft", "Mothership"]},
                        "ids": ["SH_Cigar_01", "SH_Triangle_01", "SH_EscapePod_01", "SH_ProbeDrone_01", "SH_DropShip_01", "SH_MIBCraft_01", "SH_Mothership_01"]},
     "ship_ufo": {"script": "ufo.py", "ids": ["SH_AbductionUfo_01"]},
+    "planets": {"script": "planets.py", "ids": ["SP_Earth_Day_01", "SP_Earth_Night_01", "SP_Moon_01"]},
     "ship_saucer": {"script": "vehicles.py", "globals": {"VEHICLE_LIST": ["ship"]}, "ids": ["GV_CrashedShip_01"]},
     "ship_hulls": {"script": "ship_hulls.py", "ids": ["GV_ShipEgg_01", "GV_ShipFreighter_01"]},
     "ship_props": {"script": "ship_props.py", "ids": ["GV_ShipLockers_01", "GV_ShipPod_01", "GV_ShipJars_01", "GV_ShipConduit_01", "GV_ShipHoloTable_01", "GV_ShipCouch_01",
@@ -1120,6 +1121,9 @@ _a("SH_DropShip_01", "Drop ship", "vehicles/ship/drop-ship", "sci-fi alien ship 
 _a("SH_MIBCraft_01", "Agency craft", "vehicles/ship/agency-craft", "sci-fi ship government black agency craft new")
 _a("SH_Mothership_01", "Mothership", "vehicles/ship/mothership", "sci-fi alien ship huge orbiting carrier new")
 _a("SH_AbductionUfo_01", "Abduction UFO", "vehicles/ship/abduction-ufo", "sci-fi alien ship flying saucer ufo beam cyan small new")
+_a("SP_Earth_Day_01", "Earth by day", "space/planet/earth", "space planet earth globe world day continents clouds sky orbit blue new", "sp-earth")
+_a("SP_Earth_Night_01", "Earth at night", "space/planet/earth", "space planet earth globe world night city lights clouds orbit dark new", "sp-earth")
+_a("SP_Moon_01", "Moon", "space/moon/moon", "space moon lunar craters seas sky orbit grey new")
 _a("GV_CrashedShip_01", "Crashed saucer", "vehicles/ship/crashed-saucer", "sci-fi alien ship saucer landed crashed walkable interior ramp grey cyan damaged")
 _a("GV_ShipEgg_01", "Egg ship", "vehicles/ship/egg", "sci-fi alien ship egg gold violet landed walkable interior ramp legs new")
 _a("GV_ShipFreighter_01", "Freighter ship", "vehicles/ship/freighter", "sci-fi alien ship freighter cargo containers landed walkable interior ramp legs new")

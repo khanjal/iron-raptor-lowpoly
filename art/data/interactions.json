@@ -59580,6 +59580,38 @@
     }
    },
    "slots": {}
+  },
+  "SP_Earth_Day_01": {
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Earth_Night_01": {
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

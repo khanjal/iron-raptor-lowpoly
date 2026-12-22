@@ -126617,6 +126617,227 @@
    ]
   },
   {
+   "id": "SP_Moon_01",
+   "name": "Moon",
+   "type": "space/moon/moon",
+   "tags": [
+    "craters",
+    "grey",
+    "lunar",
+    "moon",
+    "new",
+    "orbit",
+    "seas",
+    "sky",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1922,
+   "size": [
+    0.54,
+    0.54,
+    0.54
+   ],
+   "glb": "models/SP_Moon_01.glb",
+   "thumb": "thumbs/SP_Moon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark seas",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Highlands",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Crater rims",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Crater floors",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "SP_Earth_Day_01",
+   "name": "Earth by day",
+   "type": "space/planet/earth",
+   "tags": [
+    "blue",
+    "clouds",
+    "continents",
+    "day",
+    "earth",
+    "globe",
+    "new",
+    "orbit",
+    "planet",
+    "sky",
+    "space",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3980,
+   "size": [
+    2.033,
+    2.017,
+    2.029
+   ],
+   "glb": "models/SP_Earth_Day_01.glb",
+   "thumb": "thumbs/SP_Earth_Day_01.png",
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds",
+     "short": "Clouds",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SP_Earth_Night_01"
+   ],
+   "interactions": "models/SP_Earth_Day_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Open sea",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Coastal shallows",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Clouds",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Grasslands",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Deserts",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ]
+  },
+  {
+   "id": "SP_Earth_Night_01",
+   "name": "Earth at night",
+   "type": "space/planet/earth",
+   "tags": [
+    "city",
+    "clouds",
+    "dark",
+    "earth",
+    "globe",
+    "lights",
+    "new",
+    "night",
+    "orbit",
+    "planet",
+    "space",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 4836,
+   "size": [
+    2.033,
+    2.017,
+    2.029
+   ],
+   "glb": "models/SP_Earth_Night_01.glb",
+   "thumb": "thumbs/SP_Earth_Night_01.png",
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Clouds",
+     "short": "Clouds",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "SP_Earth_Day_01"
+   ],
+   "options": [
+    {
+     "name": "City lights",
+     "default": "On",
+     "none": "Off",
+     "choices": [
+      {
+       "name": "On",
+       "node": "CityLights"
+      }
+     ]
+    }
+   ],
+   "interactions": "models/SP_Earth_Night_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Sea",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Clouds",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Land",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Coasts and drylands",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
    "id": "GS_Football_01",
    "name": "American football",
    "type": "sports/ball/american-football",

@@ -662,3 +662,7 @@ The furnishings of a school and the bus outside (`docs/assets/briefs/school.md`)
 Weak: many models are over the brief's triangle ceilings (the highest, the skeleton, has 3,940; `GV_SchoolBus_03` has 9,432 against 9,000); the ceiling diffuser is dim even seen from below.
 
 Not checked: no person model was walked through the bus or sat at the furniture; the colour presets were looked at only small, in contact sheets of 144 px cells; nothing was tried in a game engine; FBX files were not exported.
+
+## Earth and Moon (2026-12-22)
+
+Three models in a new `space` category (brief `docs/assets/briefs/earth.md`): the Earth by day and by night and the Moon, for a game's ship windows and menu; the site goes to 1,412 models. Their origin is at the centre, not on the floor. **Looked at:** headless Cycles renders at 900 px from the Americas, Europe and Africa, Asia and the north pole, and the Moon from four sides. **Not done:** the Blender MCP was not used (headless `bpy` only); the models were not opened in the site viewer or a game engine; `audit.py` was not run (closedness is tested instead). Weak: the coasts are simplified, the cloud patches look like cut paper at the limb, the climate areas follow whole triangles.
