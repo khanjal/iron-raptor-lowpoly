@@ -11,6 +11,8 @@ A leaf is two triangles with no back. A model with leaves therefore gets the dou
     spots = leaf.heap(p, lobes, rng, leaf.Foliage(count=60, length=0.36, width=0.23))
     leaf.blossoms(p, spots, rng, 9, ("alien_violet", "fabric_pink"))
     leaf.far_form(far_prop, lobes, leaf.mean_tone(leaf.TONES), leaf.Foliage())
+
+A tree's crown starts above the ground: give both calls a Foliage(base=6.0, stems=None).
 """
 
 from dataclasses import dataclass
@@ -30,6 +32,7 @@ class Foliage:
     leaves: int = 4             # in a tuft (some have one more)
     tones: tuple = TONES        # colours from dark (low) to light (high); the first is the core's
     floor: float = 0.015        # no leaf goes lower
+    base: float = 0.0           # where a crown starts: nothing of it goes lower, and its colours are counted from here
     top: float | None = None    # a flat top, for hedges: nothing goes higher
     half: float | None = None   # nothing passes |x| = half, so that pieces join end to end
     stems: str | None = "bark"  # the colour of the stems, or none (a tree's crown)
@@ -60,12 +63,16 @@ def mix(a, b, k):
     return plus((a[0] * k, a[1] * k, a[2] * k), b, 1.0)
 
 
+def lowest(style):
+    return max(style.floor, style.base)
+
+
 def kept(point, style):
-    """The point brought inside the floor, the flat top and the joining ends."""
+    """The point brought inside the floor or crown start, the flat top and the joining ends."""
     x, y, z = point
     if style.half is not None:
         x = max(-style.half, min(style.half, x))
-    z = max(style.floor, z)
+    z = max(lowest(style), z)
     if style.top is not None:
         z = min(style.top, z)
     return (x, y, z)
@@ -124,7 +131,7 @@ def core(lobe, style):
     rings = []
     for j, (high, share) in enumerate(((-0.62, 0.70), (0.1, 0.99), (0.70, 0.68))):
         ring = around((cx, cy), rx * share * 0.66, ry * share * 0.66, cz + high * rz * 0.70, style.core_sides, pi * (j % 2) / style.core_sides)
-        rings.append([kept((x, y, max(z, style.floor + 0.05)), style) for x, y, z in ring])
+        rings.append([kept((x, y, max(z, lowest(style) + 0.05)), style) for x, y, z in ring])
     return loft(rings, style.tones[0])
 
 
@@ -158,7 +165,7 @@ def leaf(base, way, out, size, colours, style):
 def tuft(spot, style, high, rng):
     """A rosette of leaves at a place on a lobe: (point, way out)."""
     at, out = spot
-    share = 0.10 + 0.62 * at[2] / high + 0.25 * max(0.0, out[2]) + rng.uniform(-0.12, 0.12)
+    share = 0.10 + 0.62 * (at[2] - style.base) / (high - style.base) + 0.25 * max(0.0, out[2]) + rng.uniform(-0.12, 0.12)
     tone = max(1, min(len(style.tones) - 1, int(share * (len(style.tones) - 0.5))))
     first = unit(cross(out, (0.0, 0.0, 1.0)))
     second = cross(out, first)
@@ -194,7 +201,7 @@ def places(lobes, style, rng):
             way = (cos(angle) * flat, sin(angle) * flat, z)
             reach = rng.uniform(0.88, 1.04)
             point = tuple(lobe[n] + way[n] * lobe[n + 3] * reach for n in range(3))
-            if point[2] < style.floor + 0.035 or any(inside(point, other) for j, other in enumerate(lobes) if j != i):
+            if point[2] < lowest(style) + 0.035 or any(inside(point, other) for j, other in enumerate(lobes) if j != i):
                 continue
             out.append((kept(point, style), unit(tuple(way[n] / lobe[n + 3] for n in range(3)))))
     return out
@@ -280,7 +287,8 @@ def outline(lobes, colour, style, sides=8):
     """One closed shell round the whole heap: 62 triangles with eight sides."""
     high = height(lobes, style)
     rings = []
-    for z in (style.floor, high * 0.32, high * 0.66, high * 0.9):
+    levels = [style.base + (high - style.base) * share for share in (0.32, 0.66, 0.9)]
+    for z in (lowest(style), *levels):
         ring = []
         for k in range(sides):
             angle = 2 * pi * (k + 0.5) / sides

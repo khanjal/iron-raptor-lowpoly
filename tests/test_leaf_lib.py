@@ -16,6 +16,15 @@ STYLE = leaf.Foliage(count=50, length=0.3, width=0.2, floor=0.02)
 FLAT = leaf.Foliage(count=80, length=0.24, width=0.16, top=1.25, half=1.0)
 
 
+CROWN = ((0.0, 0.0, 8.5, 2.6, 2.6, 3.0), (1.2, 0.4, 11.5, 2.2, 2.2, 2.6), (-0.6, -0.5, 13.2, 1.6, 1.6, 1.8))
+HIGH_UP = leaf.Foliage(count=90, length=0.9, width=0.6, base=6.0, stems=None)
+
+
+def area(points):
+    a, b, c = points
+    return leaf.length_of(leaf.cross(leaf.plus(b, a, -1.0), leaf.plus(c, a, -1.0))) / 2
+
+
 def y_up(faces):
     """The faces as test_nature reads triangles: (x, z, -y)."""
     return welded([tuple((x, z, -y) for x, y, z in points) for _, points in faces])
@@ -51,6 +60,21 @@ class LeafLib(unittest.TestCase):
             for part in solids(y_up(faces)):
                 self.assertTrue(closed(part) and one_way(part))
                 self.assertGreater(volume(part), 0)
+
+    def test_a_crown_starts_at_its_base(self):
+        shell = leaf.outline(CROWN, "leaf_dark", HIGH_UP) + [f for lobe in CROWN for f in leaf.core(lobe, HIGH_UP)]
+        foliage = leaves(CROWN, HIGH_UP)
+        for _, points in shell + foliage:
+            self.assertGreaterEqual(min(q[2] for q in points), 6.0 - 1e-9)
+            self.assertGreater(area(points), 1e-6)
+        third = 6.0 + (leaf.height(CROWN, HIGH_UP) - 6.0) / 3
+        low = {colour for colour, points in foliage if max(q[2] for q in points) < third}
+        self.assertLessEqual({"pine", "plant_green"}, low)
+
+    def test_a_base_of_nothing_changes_nothing(self):
+        plain = leaf.Foliage(count=50, length=0.3, width=0.2, floor=0.02, base=0.0)
+        self.assertEqual(leaves(LOBES, plain), leaves(LOBES, STYLE))
+        self.assertEqual([p[2] for _, pts in leaf.outline(LOBES, "a", STYLE)[:1] for p in pts][0], 0.02)
 
     def test_the_far_outline_is_one_closed_low_shape(self):
         for lobes, style, most in ((LOBES, STYLE, 80), (HEDGE, FLAT, 100)):
