@@ -24,7 +24,7 @@ FACE = {"width": 1.0, "eyes": 1.0, "apart": 1.0, "brow": 1.0, "tilt": 0.0, "nose
 
 # every person's eyes, as a factor about each eye's own centre: white, iris, catch light and both lids with their line, and how far the eye slides;
 # the brows come down with the upper lid, so the skin between them stays the same
-EYE_SIZE = 1.0
+EYE_SIZE = 0.8
 
 # head rings: (z above the chin, [seven (x, y, dz)] from the front centre to the back centre). The brow stands out only a little, so no shadow hides the eyes.
 FACE_HEAD = [
