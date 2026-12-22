@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BUDGET = 6000
 VEHICLES = ("GV_Sedan_01", "GV_Sedan_Damaged_01", "GV_Taxi_Yellow_01", "GV_Van_01", "GV_Police_Sheriff_01", "GV_Ambulance_White_01",
-            "GV_Motorcycle_01", "GV_Tractor_01", "GV_Pickup_01")
+            "GV_Motorcycle_01", "GV_Tractor_01", "GV_Pickup_01", "GV_Van_Fbi_01", "GV_Police_MIB_Sedan_01")
 CENTRED = ("GV_Motorcycle_01", "GV_Tractor_01")          # their driver sits on the middle line
 
 

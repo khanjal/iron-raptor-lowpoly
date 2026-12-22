@@ -45850,7 +45850,6 @@
     "lid",
     "new",
     "shed",
-    "shelf",
     "storage",
     "workshop"
    ],
@@ -48687,7 +48686,6 @@
     "hooks",
     "new",
     "shed",
-    "shelf",
     "storage",
     "tools",
     "wall",
@@ -48782,7 +48780,6 @@
     "horse",
     "new",
     "shed",
-    "shelf",
     "stable",
     "storage",
     "tack",
@@ -48872,7 +48869,6 @@
     "long-handled",
     "new",
     "shed",
-    "shelf",
     "storage",
     "tools",
     "wall",
@@ -54021,8 +54017,8 @@
    "triangles": 656,
    "size": [
     0.356,
-    0.449,
-    0.308
+    0.326,
+    0.331
    ],
    "glb": "models/GT_Bucket_01.glb",
    "thumb": "thumbs/GT_Bucket_01.png",
@@ -54039,7 +54035,7 @@
       0.265,
       -0.0
      ],
-     "limit": 100.0,
+     "limit": -74.0,
      "rest": 0.0,
      "label": "Handle",
      "short": "Handle",
@@ -138633,13 +138629,12 @@
    "type": "vehicles/road/van",
    "tags": [
     "agents",
-    "bar",
     "black",
     "emergency",
     "fbi",
     "government",
     "lettering",
-    "light",
+    "lightbar",
     "modern",
     "new",
     "urban"
