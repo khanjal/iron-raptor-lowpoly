@@ -11,7 +11,8 @@ fresh_drums, fresh_boxes, fresh_pallets, fresh_cases, fresh_container, fresh_roa
 fresh_tanks, fresh_cartons, fresh_baskets, fresh_bins,
 fresh_signs_more, fresh_lights,
 fresh_barriers, fresh_fences, fresh_posts, fresh_roads, fresh_walks, fresh_rail,
-nature_rocks, nature_wood, nature_fungi, nature_plants, nature_desert.
+nature_rocks, nature_wood, nature_fungi, nature_plants, nature_desert, nature_grass,
+nature_weeds, nature_flowers, nature_clutter.
 Not in any group (run each directly, they export their own FBX): insectoid.py (the Insectoid with its clips) and gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 
@@ -39,6 +40,9 @@ SCRIPTS = {
                                               "roads", "walks", "rail")},
     "nature_rocks": "nature_rocks.py", "nature_wood": "nature_wood.py",
     "nature_fungi": "nature_fungi.py", "nature_plants": "nature_plants.py", "nature_desert": "nature_desert.py",
+    "nature_grass": "nature_grass.py",
+    "nature_weeds": "nature_weeds.py", "nature_flowers": "nature_flowers.py",
+    "nature_clutter": "nature_clutter.py",
 }
 groups = globals().get("GROUPS") or list(SCRIPTS)
 if not globals().get("GROUPS"):

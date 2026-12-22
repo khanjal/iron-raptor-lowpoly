@@ -108,7 +108,7 @@ def paint_entries_ok(ps, swatches, err):
         if bool(p["swap"]) == (i == 0):
             err(f"paints[{i}]: only the first paint (the model as exported) has an empty swap")
         for k, v in p["swap"].items():
-            if k not in swatches or not HEX_RE.match(str(v)):
+            if k not in swatches | {str(i) for i in p.get("also", ())} or not HEX_RE.match(str(v)):
                 err(f"paints[{i}]: swap entry {k!r}: {v!r} should be a paintable swatch index and '#RRGGBB'")
     return True
 
@@ -260,6 +260,8 @@ def check_swatches_used(a, glb, err):
         for p in a["paintable"]:
             if isinstance(p, dict) and p.get("swatch") not in used:
                 err(f"paintable {p.get('part')}: swatch {p.get('swatch')} is not used by the GLB")
+        for swatch in sorted({i for p in a.get("paints", ()) for i in p.get("also", ())} - set(used)):
+            err(f"paints: swatch {swatch} of `also` is not used by the GLB")
 
 
 def check_files(a, site, err):

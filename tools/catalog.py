@@ -3,6 +3,8 @@
 Plain data, no Blender: tools/build_site_assets.py (in Blender) reads BUILD, tools/make_manifest.py reads ASSETS.
 """
 
+import re
+
 SHIPS_PY = "ships.py"
 INTERACTIVE_PY = "interactive.py"
 CONTENTS_PY = "contents.py"
@@ -220,6 +222,58 @@ BUILD = {
         "NT_Tumbleweed_01", "NT_Tumbleweed_02"]},
 }
 
+# nature: grass (docs/assets/briefs/nature-ground.md). Each kind has three tufts, three patches and three dense patches; then six strips
+GRASS_KINDS = ("Lawn", "Medium", "Meadow", "Dry", "Wind", "Tussock", "Seed", "Wheat", "Marsh")
+GRASS_TUFTS = ("narrow tuft", "wide tuft", "young tuft")
+GRASS_PATCHES = ("0.5 m", "1 m", "2 m")
+GRASS_STRIPS = (("Lawn", "1 m"), ("Lawn", "2 m"), ("Medium", "1 m"), ("Meadow", "2 m"), ("Dry", "2 m"), ("Meadow", "2 m, ridge"))
+GRASS_IDS = ([f"NT_Grass{kind}_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)]
+             + [f"NT_Grass{kind}_Patch_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)]
+             + [f"NT_GrassStrip_{n:02d}" for n in range(1, len(GRASS_STRIPS) + 1)]
+             + [f"NT_Grass{kind}_Dense_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)])
+BUILD["nature_grass"] = {"script": "nature_grass.py", "ids": GRASS_IDS}
+
+# nature: weeds (nature-ground.md, group 6): how many models of each kind, and their names in order
+WEEDS = {
+    "Dandelion": ("Dandelion in flower", "Dandelion clocks", "Dandelion with bud, flower and clock", "Dandelion rosette"),
+    "Thistle": ("Thistle, branched", "Thistle, single head", "Thistle, first-year rosette"),
+    "Dock": ("Curled dock in seed", "Dock leaves"),
+    "Plantain": ("Broadleaf plantain", "Narrowleaf plantain"),
+    "Nettle": ("Stinging nettle", "Nettle clump"),
+    "Burdock": ("Burdock with burs", "Burdock, first year"),
+    "Ragweed": ("Ragweed", "Ragweed, young"),
+    "Chickweed": ("Chickweed mat, small", "Chickweed mat, wide"),
+    "Bindweed": ("Bindweed up a post", "Bindweed, creeping"),
+    "Crabgrass": ("Crabgrass", "Crabgrass, spreading"),
+    "CrackWeeds": ("Crack weeds, grass", "Crack weeds, mixed", "Crack weeds, inside corner"),
+}
+BUILD["nature_weeds"] = {"script": "nature_weeds.py",
+                         "ids": [f"NT_{kind}_{n:02d}" for kind, names in WEEDS.items() for n in range(1, len(names) + 1)]}
+
+# nature: wildflowers (group 7): each kind has two single plants and a clump; then four mixed patches
+FLOWER_KINDS = ("Daisy", "Poppy", "Clover", "Cornflower", "Buttercup", "Lupin", "Goldenrod", "Yarrow")
+FLOWER_PATCHES = ("0.5 m, summer mix", "1 m, summer mix", "2 m, summer mix", "1 m, gold")
+FLOWER_IDS = ([f"NT_{kind}_{n:02d}" for kind in FLOWER_KINDS for n in (1, 2, 3)]
+              + [f"NT_FlowerPatch_{n:02d}" for n in range(1, len(FLOWER_PATCHES) + 1)])
+BUILD["nature_flowers"] = {"script": "nature_flowers.py", "ids": FLOWER_IDS}
+
+# nature: ground clutter (group 8): each kind's names in order, then the tags a search may use besides the kind's own
+CLUTTER = {
+    "LeafLitter": (("Leaf litter, small", "Leaf litter, wide", "Leaf heap"), "leaves fallen autumn brown forest floor"),
+    "Twigs": (("Twigs, small", "Twigs, wide"), "sticks dead wood forest floor"),
+    "Gravel": (("Gravel, small patch", "Gravel, wide patch"), "stones grey path road yard"),
+    "PineNeedles": (("Pine needles with cones, small", "Pine needles with cones, wide"), "needles cone brown forest floor"),
+    "SmallFern": (("Small fern, open", "Small fern, sparse", "Small fern, full"), "fronds green shade forest plant"),
+    "Moss": (("Moss cushion", "Moss cushion, wide", "Moss strip"), "green shade damp forest rock"),
+    "Ivy": (("Ivy mat", "Ivy on a wall", "Ivy up a post", "Ivy in a corner"), "climbing vine leaves green garden fence plant"),
+    "Bramble": (("Bramble, small", "Bramble bush", "Bramble, long strip"), "blackberry thorn berry hedge plant"),
+    "LowShrub": (("Heather cushion", "Juniper, spreading", "Leafy shrub, rounded", "Bare twig shrub"), "shrub bush garden heath plant"),
+    "DirtPatch": (("Bare earth, small", "Bare earth, medium", "Bare earth, large"), "dirt soil brown mud"),
+    "WornPath": (("Worn path, straight", "Worn path, bend", "Worn path, end"), "path trail track dirt trodden modular"),
+}
+BUILD["nature_clutter"] = {"script": "nature_clutter.py",
+                           "ids": [f"NT_{kind}_{n:02d}" for kind, (names, _) in CLUTTER.items() for n in range(1, len(names) + 1)]}
+
 
 # ===== How the browser describes each model =====================================================================
 # id -> name, type (ONE primary category path), tags (space separated: the setting, colour, condition, and whatever helps a search),
@@ -432,9 +486,19 @@ _NT_REED = _fungus("Green", ("Autumn", "Dry"), ("Leaves", "plant_green", "golden
                    ("Plumes", "fabric_brown", "terracotta", "dead_wood"), ("Plume shade", "brown_coat", "rust", "wood_grey"),
                    ("Straw", "straw", "tan", "hay"))
 _NT_WINTER = _fungus("Straw", ("Grey", "Brown"), ("Straw", "straw", "wood_grey", "teddy"), ("Dead stems", "tan", "dead_wood", "brown_coat"),
-                     ("Plume tips", "wood_light", "hair_grey", "fabric_brown"))
+                     ("Plume tips", "wood_light", "hair_grey", "fabric_brown"),
+                     ("Plumes", "fabric_brown", "wood_grey", "dark_brown"))
+OLD_WOOD = "Old wood"
 _NT_CATTAIL = [("Leaves", "plant_green", "golden", "tan"), ("Pale leaves and stems", "corn_leaf", "straw", "wood_light"),
                ("Dark leaves", "leaf_dark", "tan", "dead_wood"), ("Spikes", "brown_coat", "dark_brown", "fabric_brown")]
+def _cattail_gone():
+    """The cattail going to seed: its stripped heads have no box of their own, the templates darken them."""
+    spec = _fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Seed fluff", "cream", "linen", "wallpaper"))
+    spec["presets"]["Autumn"]["also"] = {"dirt": "dark_brown"}
+    spec["presets"]["Dry"]["also"] = {"dirt": "tan_uniform"}
+    return spec
+
+
 _NT_LILY = [("Pads", "plant_green", "golden"), ("Veins", "corn_leaf", "straw"), ("Edges", "terracotta", "rust"),
             ("Undersides", "brown_coat", "dark_brown")]
 _NT_SAGUARO = _fungus("Green", ("Blue_green", "Dry"), ("Ribs", "fabric_green", "tile_green", "tan_uniform"),
@@ -446,15 +510,277 @@ _NT_WEED = _fungus("Straw", ("Grey", "Brown"), ("Twigs", "straw", "hair_grey", "
 PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_NT_FERN, ("Fern_01", "Fern_02")), (_NT_REED, ("Reeds_01",)), (_NT_WINTER, ("Reeds_02",)),
     (_fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Male spikes", "tan", "wood_light", "wood_grey")), ("Cattail_01",)),
-    (_fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Seed fluff", "cream", "linen", "wallpaper")), ("Cattail_02",)),
+    (_cattail_gone(), ("Cattail_02",)),
     (_fungus("Green", ("Autumn",), *_NT_LILY), ("LilyPad_01",)),
     (_fungus("Green", ("Autumn",), *_NT_LILY, ("Young leaf shade", "leaf_dark", "tan")), ("LilyPad_02",)),
     (_NT_SAGUARO, ("Cactus_Saguaro_01", "Cactus_Saguaro_02")),
     (_fungus("Green", ("Blue_green", "Yellow_fruit"), *_NT_PADS, ("Fruit", "berry_red", "berry_red", "paint_yellow"),
-             ("Old wood", "fabric_brown", "fabric_brown", "fabric_brown")), ("Cactus_PricklyPear_01",)),
-    (_fungus("Green", ("Blue_green",), *(row[:3] for row in _NT_PADS), ("Old wood", "fabric_brown", "fabric_brown")),
+             (OLD_WOOD, "fabric_brown", "fabric_brown", "fabric_brown")), ("Cactus_PricklyPear_01",)),
+    (_fungus("Green", ("Blue_green",), *(row[:3] for row in _NT_PADS), (OLD_WOOD, "fabric_brown", "fabric_brown")),
      ("Cactus_PricklyPear_02",)),
     (_NT_WEED, ("Tumbleweed_01", "Tumbleweed_02"))) for kind in kinds})
+
+# nature: grass, by season (same form as the fungi, built in summer). The blade parts are called the same on every kind
+_NT_BLADES, _NT_PALE, _NT_DARK = "Blades", "Light blades", "Dark blades"
+_NT_SEASONS = ("Spring", "Autumn", "Dry", "Frost")
+MAX_PARTS = 5          # as tools/paints.py: a model offers at most this many colour boxes
+_NT_GREEN_ROWS = ((_NT_BLADES, "grass", "apple_green", "golden", "tan", "siding_green"),
+                  (_NT_PALE, "corn_leaf", "grape_green", "straw", "wood_light", "linen"),
+                  (_NT_DARK, "leaf_dark", "corn_green", "brown_coat", "tan_uniform", "alien_grey"))
+_NT_GOLD_ROWS = ((_NT_BLADES, "hay", "apple_green", "golden", "cream", "linen"),
+                 (_NT_PALE, "straw", "grape_green", "wood_light", "tan_uniform", "label_white"),
+                 (_NT_DARK, "tan", "corn_green", "brown_coat", "wood_grey", "siding_grey"))
+_NT_HAY_HEADS = ("Seed heads", "hay", "banana_green", "wood_light", "cream", "label_white")
+_NT_TAN_HEADS = ("Head shade", "tan", "pear_green", "terracotta", "tan_uniform", "siding_grey")
+_NT_BROWN_HEADS = ("Brown heads", "fabric_brown", "corn_green", "dark_brown", "wood_grey", "wood_grey")
+
+
+_NT_GRASS = dict.fromkeys(GRASS_KINDS, _NT_GREEN_ROWS)
+_NT_GRASS.update(dict.fromkeys(("Dry", "Wheat"), _NT_GOLD_ROWS))
+_NT_GRASS["Meadow"] = (*_NT_GREEN_ROWS, _NT_HAY_HEADS, _NT_TAN_HEADS)
+_NT_GRASS["Seed"] = (*_NT_GREEN_ROWS, _NT_HAY_HEADS, _NT_BROWN_HEADS)
+_NT_GRASS["Marsh"] = (_NT_GREEN_ROWS[0], _NT_GREEN_ROWS[2], _NT_BROWN_HEADS)
+# a tussock stands on a dead foot: it keeps its colour, but turns to straw with the dry blades. The sixth row has no colour box
+_NT_GRASS["Tussock"] = (_NT_GREEN_ROWS[0], _NT_GREEN_ROWS[2],
+                        ("Foot", "dark_brown", "dark_brown", "dark_brown", "straw", "dark_brown"),
+                        ("Dead stubs", "tan_uniform", "tan_uniform", "tan_uniform", "straw", "tan_uniform"),
+                        ("Foot shade", "wood_dark", "wood_dark", "wood_dark", "tan", "wood_dark"),
+                        _NT_GREEN_ROWS[1])
+# the colours of its kind that chance left out of a model (too few blades or heads to take them all)
+_NT_GRASS_WITHOUT = {"Medium_03": "corn_leaf", "Wind_03": "corn_leaf", "Wheat_03": "tan", "Meadow_01": "corn_leaf tan",
+                     "Meadow_02": "tan", "Meadow_03": "hay", "Meadow_Patch_01": "hay", "Seed_02": "hay",
+                     "Seed_03": "fabric_brown", "Seed_Patch_01": "fabric_brown", "Strip_04": "hay tan",
+                     "Meadow_Dense_01": "hay", "Meadow_Dense_02": "tan",
+                     "Seed_Dense_01": "fabric_brown", "Seed_Dense_03": "fabric_brown"}
+
+
+def _grass(kind, model):
+    """The season templates of the grass model NT_Grass<model>, with the colours of its `kind` that it has."""
+    without = _NT_GRASS_WITHOUT.get(model, "").split()
+    rows = [row for row in _NT_GRASS[kind] if row[1] not in without]
+    spec = _fungus("Summer", _NT_SEASONS, *rows[:MAX_PARTS])
+    for i, season in enumerate(_NT_SEASONS):
+        also = {row[1]: row[2 + i] for row in rows[MAX_PARTS:]}
+        if also:
+            spec["presets"][season]["also"] = also
+    return spec
+
+
+PAINTS.update({f"NT_Grass{kind}{form}_{n:02d}": _grass(kind, f"{kind}{form}_{n:02d}")
+               for kind in GRASS_KINDS for form in ("", "_Patch", "_Dense") for n in (1, 2, 3)})
+PAINTS.update({f"NT_GrassStrip_{n:02d}": _grass(kind, f"Strip_{n:02d}") for n, (kind, _) in enumerate(GRASS_STRIPS, 1)})
+
+
+# nature: weeds and wildflowers, built in summer. A model's line lists the (up to five) swatches that cover most of it; a part is
+# named after the swatch, unless the kind calls it something else
+_NT_SEASON_SWAPS = {
+    "Spring": {"grass": "apple_green", "corn_leaf": "grape_green", "leaf_dark": "corn_green", "corn_green": "pear_green",
+               "fabric_green": "corn_green", "siding_green": "grape_green"},
+    "Autumn": {"grass": "golden", "corn_leaf": "straw", "leaf_dark": "brown_coat", "corn_green": "tan",
+               "fabric_green": "brown_coat", "siding_green": "straw"},
+    "Dry": {"grass": "tan", "corn_leaf": "wood_light", "leaf_dark": "tan_uniform", "corn_green": "wood_grey",
+            "fabric_green": "wood_grey", "siding_green": "linen"},
+    "Frost": {"grass": "siding_green", "corn_leaf": "linen", "leaf_dark": "alien_grey", "corn_green": "siding_grey",
+              "fabric_green": "alien_grey", "siding_green": "label_white"},
+}
+_NT_PETALS, _NT_SHADE, _NT_CENTRE, _NT_SEEDS = "Petals", "Petal shade", "Flower centre", "Seed heads"
+_NT_PART_OF = {"grass": "Leaves", "corn_leaf": "Light leaves", "leaf_dark": "Dark leaves", "corn_green": "Stems",
+               "fabric_green": "Grey leaves", "siding_green": "Pale leaves", "label_red": _NT_PETALS, "wing_blue": _NT_PETALS,
+               "pink": _NT_PETALS, "alien_violet": _NT_PETALS, "label_white": _NT_PETALS, "paint_yellow": _NT_PETALS,
+               "golden": _NT_SHADE, "cream": _NT_SHADE, "rust": _NT_SEEDS, "rust_dark": "Seed shade", "fabric_brown": _NT_SEEDS,
+               "tan": _NT_SEEDS, "hay": "Light seed heads", "wood_grey": "Post", "black": _NT_CENTRE}
+_NT_BLADE_PARTS = {"grass": _NT_BLADES, "corn_leaf": _NT_PALE, "leaf_dark": _NT_DARK}
+_NT_PART_OF_KIND = {"Crabgrass": _NT_BLADE_PARTS, "CrackWeeds": _NT_BLADE_PARTS,
+                    "Dandelion": {"label_white": _NT_SEEDS, "cream": "Seed shade", "fabric_brown": "Seed centres"},
+                    "Burdock_01": {"fabric_brown": "Burs", "alien_violet": "Bur flowers"},
+                    "Thistle": {"pink": "Petal tips", "hay": "Seed down"}}
+# extra templates of one kind, beside the seasons: {name: {swatch as built: swatch}}
+_NT_PETAL_SWAPS = {}
+
+
+# the kinds whose templates are not the seasons, and what their own colours are called; the others are built in summer
+_NT_TEMPLATES, _NT_BUILT = {}, {}
+
+
+def _plant(models):
+    """PAINTS of the plant and ground models in `models`, one a line: the id without NT_, then its swatches, what a person would want to
+    paint first (petals, burs, seed heads, flower centres, then the main leaves). The first five are the parts; a template recolours the
+    others without a box."""
+    out = {}
+    for line in models.split("\n"):
+        model, *swatches = line.split()
+        kind = model.rsplit("_", 1)[0]
+        names = _NT_PART_OF | _NT_PART_OF_KIND.get(kind, {}) | _NT_PART_OF_KIND.get(model, {})
+        own = model.replace("_", "")
+        look = own if own in _NT_TEMPLATES else kind
+        templates = _NT_TEMPLATES.get(look, _NT_SEASON_SWAPS) | _NT_PETAL_SWAPS.get(kind, {})
+        boxed, rest = swatches[:MAX_PARTS], swatches[MAX_PARTS:]
+        spec = _paints(_NT_BUILT.get(look, "Summer"), {names[sw]: sw for sw in boxed},
+                       **{name: [swaps.get(sw, sw) for sw in boxed] for name, swaps in templates.items()})
+        for name, swaps in templates.items():
+            also = {sw: swaps[sw] for sw in rest if sw in swaps}
+            if also:
+                spec["presets"][name.replace("_", " ")]["also"] = also
+        out[f"NT_{model}"] = spec
+    return out
+
+
+PAINTS.update(_plant("""Dandelion_01 paint_yellow golden grass corn_leaf leaf_dark corn_green
+Dandelion_02 label_white cream fabric_brown grass corn_leaf leaf_dark corn_green
+Dandelion_03 paint_yellow golden label_white cream grass corn_leaf leaf_dark corn_green
+Dandelion_04 grass corn_leaf leaf_dark corn_green
+Thistle_01 alien_violet pink hay leaf_dark corn_green corn_leaf grass
+Thistle_02 alien_violet pink hay leaf_dark corn_green corn_leaf grass
+Thistle_03 grass corn_leaf leaf_dark corn_green
+Dock_01 rust rust_dark grass leaf_dark corn_green corn_leaf
+Dock_02 grass corn_leaf leaf_dark corn_green
+Plantain_01 tan grass corn_leaf leaf_dark corn_green
+Plantain_02 fabric_brown grass corn_leaf leaf_dark corn_green
+Nettle_01 grass leaf_dark corn_green
+Nettle_02 grass leaf_dark corn_green
+Burdock_01 fabric_brown alien_violet grass leaf_dark corn_leaf corn_green
+Burdock_02 grass corn_leaf leaf_dark
+Ragweed_01 grass corn_leaf leaf_dark corn_green
+Ragweed_02 grass corn_leaf leaf_dark corn_green
+Chickweed_01 label_white grass corn_leaf leaf_dark corn_green
+Chickweed_02 label_white grass corn_leaf leaf_dark corn_green
+Bindweed_01 label_white cream wood_grey grass leaf_dark corn_green corn_leaf
+Bindweed_02 label_white cream grass leaf_dark corn_green corn_leaf
+Crabgrass_01 tan hay grass corn_leaf corn_green
+Crabgrass_02 tan hay grass corn_leaf corn_green
+CrackWeeds_01 grass corn_leaf leaf_dark
+CrackWeeds_02 paint_yellow golden grass corn_leaf leaf_dark corn_green
+CrackWeeds_03 paint_yellow golden grass corn_leaf leaf_dark corn_green"""))
+
+_NT_PART_OF_KIND.update({"Daisy": {"paint_yellow": _NT_CENTRE}, "Clover": {"label_white": _NT_SHADE},
+                         "Buttercup": {"golden": _NT_CENTRE}, "Cornflower": {"alien_violet": _NT_CENTRE},
+                         "Lupin": {"grape_purple": _NT_SHADE},
+                         "FlowerPatch": {"label_white": "White petals", "paint_yellow": "Yellow petals"}})
+_NT_PART_OF_KIND.update({f"FlowerPatch_{n:02d}": {"wing_blue": "Blue petals", "paint_yellow": _NT_CENTRE} for n in (1, 2, 3)})
+_NT_PETAL_SWAPS.update({
+    "Daisy": {"Pink": {"label_white": "pink"}, "Yellow": {"label_white": "paint_yellow", "paint_yellow": "rust"}},
+    "Poppy": {"Orange": {"label_red": "food_orange"}, "Pink": {"label_red": "pink"}, "White": {"label_red": "label_white"}},
+    "Clover": {"Red": {"pink": "berry_red"}, "White": {"pink": "label_white", "label_white": "cream"}},
+    "Cornflower": {"Violet": {"wing_blue": "alien_violet", "alien_violet": "grape_purple"},
+                   "Pink": {"wing_blue": "pink", "alien_violet": "berry_red"},
+                   "White": {"wing_blue": "label_white", "alien_violet": "cream"}},
+    "Buttercup": {"Cream": {"paint_yellow": "cream"}, "White": {"paint_yellow": "label_white", "golden": "paint_yellow"}},
+    "Lupin": {"Blue": {"alien_violet": "wing_blue", "grape_purple": "alien_violet"},
+              "Pink": {"alien_violet": "pink", "grape_purple": "berry_red"},
+              "White": {"alien_violet": "label_white", "grape_purple": "cream"}},
+    "Goldenrod": {"Pale": {"paint_yellow": "cream", "golden": "paint_yellow"}},
+    "Yarrow": {"Yellow": {"label_white": "paint_yellow", "cream": "golden"},
+               "Pink": {"label_white": "pink", "cream": "berry_red"}},
+})
+PAINTS.update(_plant("""Daisy_01 label_white paint_yellow grass leaf_dark corn_green
+Daisy_02 label_white paint_yellow grass leaf_dark corn_green
+Daisy_03 label_white paint_yellow grass leaf_dark corn_green
+Poppy_01 label_red black grass leaf_dark corn_green
+Poppy_02 label_red black grass leaf_dark corn_green
+Poppy_03 label_red black grass leaf_dark corn_green
+Clover_01 pink label_white grass corn_leaf leaf_dark
+Clover_02 pink label_white grass corn_leaf leaf_dark
+Clover_03 pink label_white grass corn_leaf leaf_dark
+Cornflower_01 wing_blue alien_violet corn_green fabric_green siding_green
+Cornflower_02 wing_blue alien_violet corn_green fabric_green siding_green
+Cornflower_03 wing_blue alien_violet corn_green fabric_green siding_green
+Buttercup_01 paint_yellow golden grass leaf_dark corn_green
+Buttercup_02 paint_yellow golden grass leaf_dark corn_green
+Buttercup_03 paint_yellow golden grass leaf_dark corn_green
+Lupin_01 alien_violet grape_purple grass leaf_dark corn_green
+Lupin_02 alien_violet grape_purple grass leaf_dark corn_green
+Lupin_03 alien_violet grape_purple grass leaf_dark corn_green
+Goldenrod_01 paint_yellow golden grass leaf_dark corn_green
+Goldenrod_02 paint_yellow golden grass leaf_dark corn_green
+Goldenrod_03 paint_yellow golden grass leaf_dark corn_green
+Yarrow_01 label_white cream leaf_dark corn_green fabric_green
+Yarrow_02 label_white cream leaf_dark corn_green fabric_green
+Yarrow_03 label_white cream leaf_dark corn_green fabric_green
+FlowerPatch_01 label_red label_white wing_blue paint_yellow grass leaf_dark corn_green
+FlowerPatch_02 label_red label_white wing_blue paint_yellow grass leaf_dark corn_green
+FlowerPatch_03 label_red label_white wing_blue paint_yellow grass leaf_dark corn_green
+FlowerPatch_04 label_white paint_yellow golden leaf_dark grass corn_green"""))
+
+# nature: ground clutter. Evergreen swatches join the seasons; loose things, earth and stone have templates of their own
+for _season, _pine in (("Spring", "corn_green"), ("Autumn", "brown_coat"), ("Dry", "tan_uniform"), ("Frost", "alien_grey")):
+    _NT_SEASON_SWAPS[_season]["pine"] = _pine
+
+
+def _templates(names, *rows):
+    """{template: {swatch as built: swatch}} from rows of (swatch as built, its swatch in each of the templates `names`)."""
+    return {name: {row[0]: row[1 + i] for row in rows} for i, name in enumerate(names)}
+
+
+_NT_EARTH = _templates(("Dry earth", "Wet", "Sandy", "Red earth"),
+                       ("dirt", "tan", "dark_brown", "hay", "terracotta"),
+                       ("fabric_brown", "tan_uniform", "hair_black", "tan", "rust"),
+                       ("wood_dark", "brown_coat", "black", "wood_light", "rust_dark"),
+                       ("rock", "hair_grey", "shingle", "tan_uniform", "brick"))
+_NT_STONES = _templates(("Dry earth", "Wet", "Sandy", "Red earth"),
+                        ("rock", "hair_grey", "shingle", "tan_uniform", "terracotta"),
+                        ("concrete", "linen", "rock", "stucco", "brick"),
+                        ("tan", "cream", "brown_coat", "hay", "rust"),
+                        ("dead_wood", "wood_grey", "black", "wood_light", "rust_dark"))
+_NT_STICKS = _templates(("Bleached", "Dark"), ("bark", "linen", "dark_brown"), ("wood_grey", "wallpaper", "dead_wood"),
+                        ("dead_wood", "hair_grey", "black"), ("wood_light", "cream", "tan"))
+_NT_FALLEN = _templates(("Green", "Dry", "Frost"), ("food_orange", "grass", "tan", "linen"),
+                        ("rust", "leaf_dark", "brown_coat", "wood_grey"), ("fabric_brown", "corn_green", "wood_light", "siding_grey"))
+_NT_NEEDLES = _templates(("Fresh", "Old"), ("fabric_brown", "leaf_dark", "wood_grey"), ("leather_brown", "grass", "hair_grey"),
+                         ("rust", "pine", "dead_wood"), ("dark_brown", "fabric_brown", "black"), ("wood_dark", "rust", "dead_wood"),
+                         ("tan", "wood_light", "wallpaper"))
+# the path has both: earth under, grass along the edges
+_NT_PATH = {**_NT_EARTH, **{name: _NT_SEASON_SWAPS[name] for name in ("Spring", "Autumn", "Frost")}}
+_NT_TEMPLATES.update({"LeafLitter": _NT_FALLEN, "Twigs": _NT_STICKS, "Gravel": _NT_STONES, "PineNeedles": _NT_NEEDLES,
+                      "DirtPatch": _NT_EARTH, "WornPath": _NT_PATH, "LowShrub04": _NT_STICKS})
+_NT_BUILT.update({"LeafLitter": "Autumn", "Twigs": "Weathered", "Gravel": "Grey", "PineNeedles": "Fallen", "DirtPatch": "Earth",
+                  "WornPath": "Earth", "LowShrub04": "Weathered"})
+_NT_PART_OF.update({"pine": "Deep leaves", "rust_dark": "Canes", "berry_red": "Red berries", "bark": "Bark", "dead_wood": OLD_WOOD,
+                    "dirt": "Earth", "wood_dark": "Clods", "straw": "Dry blades", "rock": "Stones", "concrete": "Light stones",
+                    "leather_brown": "Light needles", "dark_brown": "Cones"})
+_NT_PART_OF_KIND.update({
+    "LeafLitter": {"food_orange": "Orange leaves", "rust": "Red leaves", "fabric_brown": "Brown leaves"},
+    "Twigs": {"wood_grey": "Grey sticks", "wood_light": "Broken ends"},
+    "Gravel": {"tan": "Sandy stones", "dead_wood": "Dark stones"},
+    "PineNeedles": {"fabric_brown": "Needles", "rust": "Red needles", "wood_dark": "Cone scales", "tan": "Cone tips"},
+    "SmallFern": {"fabric_brown": "Root crown"},
+    "Ivy": {"fabric_brown": "Runners", "wood_light": "Post top"},
+    "Bramble": {"black": "Black berries"},
+    "LowShrub": {"pink": "Blossom", "grape_purple": "Deep blossom", "alien_violet": "Violet blossom", "fabric_green": "Grey needles",
+                 "pine": "Needles", "fabric_brown": "Root", "bark": "Bark"},
+    "DirtPatch": {"fabric_brown": "Dark earth"},
+})
+PAINTS.update(_plant("""LeafLitter_01 food_orange rust fabric_brown
+LeafLitter_02 food_orange rust fabric_brown
+LeafLitter_03 food_orange rust fabric_brown
+Twigs_01 bark wood_grey dead_wood wood_light
+Twigs_02 bark wood_grey dead_wood wood_light
+Gravel_01 rock concrete tan dead_wood
+Gravel_02 rock concrete tan dead_wood
+PineNeedles_01 fabric_brown leather_brown rust dark_brown wood_dark
+PineNeedles_02 fabric_brown leather_brown rust dark_brown wood_dark
+SmallFern_01 grass corn_leaf leaf_dark corn_green fabric_brown
+SmallFern_02 grass corn_leaf leaf_dark corn_green fabric_brown
+SmallFern_03 grass corn_leaf leaf_dark corn_green fabric_brown
+Moss_01 grass corn_leaf leaf_dark corn_green
+Moss_02 grass corn_leaf leaf_dark corn_green
+Moss_03 grass corn_leaf leaf_dark corn_green
+Ivy_01 pine grass leaf_dark corn_green fabric_brown
+Ivy_02 pine grass leaf_dark corn_green fabric_brown
+Ivy_03 grass leaf_dark corn_green fabric_brown wood_grey
+Ivy_04 pine grass leaf_dark corn_green fabric_brown
+Bramble_01 berry_red black grass leaf_dark rust_dark
+Bramble_02 berry_red black grass leaf_dark rust_dark
+Bramble_03 berry_red black grass leaf_dark rust_dark
+LowShrub_01 pink alien_violet grape_purple leaf_dark corn_green
+LowShrub_02 pine fabric_green fabric_brown
+LowShrub_03 grass corn_leaf leaf_dark corn_green bark
+LowShrub_04 bark dead_wood
+DirtPatch_01 dirt fabric_brown wood_dark straw rock
+DirtPatch_02 dirt fabric_brown wood_dark straw rock
+DirtPatch_03 dirt fabric_brown wood_dark straw rock
+WornPath_01 dirt grass leaf_dark rock
+WornPath_02 dirt grass leaf_dark rock
+WornPath_03 dirt grass leaf_dark rock"""))
 
 
 def _a(id, name, type, tags, group=None):
@@ -922,6 +1248,64 @@ _a("NT_Cactus_PricklyPear_01", "Prickly pear", CACTUS_TYPE, "cactus prickly pear
 _a("NT_Cactus_PricklyPear_02", "Prickly pear, creeping", CACTUS_TYPE, "cactus prickly pear low pads desert plant outdoor", "nt-prickly-pear")
 _a("NT_Tumbleweed_01", "Tumbleweed", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs ball outdoor", "nt-tumbleweed")
 _a("NT_Tumbleweed_02", "Tumbleweed, flattened", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs flattened outdoor", "nt-tumbleweed")
+
+
+DENSE_STEP = ", lay 1.5 m apart"
+SPARSE = (", sparse, for thin ground", " sparse thin ground")
+
+
+def _grass_model(aid, name, kind, form, extra=""):
+    season = "" if kind == "Dry" else " summer"      # the dry kind already says its season
+    _a(aid, name, f"nature/grass/{kind.lower()}", f"grass plant outdoor terrain {form} {kind.lower()}{season}{extra}",
+       f"nt-grass-{kind.lower()}")
+
+
+for _kind in GRASS_KINDS:
+    _label = "Wind-blown grass" if _kind == "Wind" else f"{_kind} grass"
+    for _n, _tuft in enumerate(GRASS_TUFTS, 1):
+        _grass_model(f"NT_Grass{_kind}_{_n:02d}", f"{_label}, {_tuft}", _kind, "tuft")
+    for _n, _across in enumerate(GRASS_PATCHES, 1):
+        _note, _tags = SPARSE if _n == 3 else ("", "")        # the 2 m patches are clumps with bare ground between
+        _grass_model(f"NT_Grass{_kind}_Patch_{_n:02d}", f"{_label}, patch {_across}{_note}", _kind, "patch", _tags)
+        _grass_model(f"NT_Grass{_kind}_Dense_{_n:02d}", f"{_label}, dense patch {_across}{DENSE_STEP if _n == 3 else ''}", _kind, "dense")
+for _n, (_kind, _length) in enumerate(GRASS_STRIPS, 1):
+    _grass_model(f"NT_GrassStrip_{_n:02d}", f"{_kind} grass, strip {_length}", _kind, "strip")
+
+
+# the tags a search may use besides the kind's own name
+_WEED_TAGS = {"Dandelion": "yellow meadow lawn roadside flower", "Thistle": "purple spiny meadow roadside",
+              "Dock": "seed leaves roadside meadow", "Plantain": "rosette lawn path roadside", "Nettle": "stinging hedge garden",
+              "Burdock": "burr big leaf roadside", "Ragweed": "field roadside", "Chickweed": "mat ground cover white garden",
+              "Bindweed": "climbing vine trumpet white garden fence", "Crabgrass": "grass mat lawn path",
+              "CrackWeeds": "crack pavement road tufts"}
+
+
+def _plural_kind(kind):
+    return "-".join(re.findall("[A-Z][a-z]+", kind)).lower()
+
+
+for _kind, _names in WEEDS.items():
+    for _n, _name in enumerate(_names, 1):
+        _a(f"NT_{_kind}_{_n:02d}", _name, f"nature/weeds/{_plural_kind(_kind)}",
+           f"weed plant outdoor terrain patch clump {_kind.lower()} {_WEED_TAGS[_kind]}", f"nt-weed-{_plural_kind(_kind)}")
+
+_FLOWER_TAGS = {"Daisy": "white", "Poppy": "red", "Clover": "pink", "Cornflower": "blue", "Buttercup": "yellow",
+                "Lupin": "purple spire", "Goldenrod": "yellow plume", "Yarrow": "white flat head"}
+_FLOWER_FORMS = ("single", "second single", "clump")
+for _kind in FLOWER_KINDS:
+    for _n, _form in enumerate(_FLOWER_FORMS, 1):
+        _a(f"NT_{_kind}_{_n:02d}", f"{_kind}, {_form}", f"nature/flowers/{_kind.lower()}",
+           f"flower wildflower meadow roadside garden outdoor terrain {_kind.lower()} {_FLOWER_TAGS[_kind]} {_form.split()[-1]}",
+           f"nt-flower-{_kind.lower()}")
+for _n, _across in enumerate(FLOWER_PATCHES, 1):
+    _a(f"NT_FlowerPatch_{_n:02d}", f"Wildflower patch, {_across}", "nature/flowers/patch",
+       "flower wildflower meadow roadside garden outdoor terrain patch grass mixed", "nt-flower-patch")
+
+for _kind, (_names, _words) in CLUTTER.items():
+    for _n, _name in enumerate(_names, 1):
+        _a(f"NT_{_kind}_{_n:02d}", _name, f"nature/clutter/{_plural_kind(_kind)}",
+           " ".join(dict.fromkeys(f"clutter ground outdoor terrain {_words} {_plural_kind(_kind).replace('-', ' ')}".split())),
+           f"nt-clutter-{_plural_kind(_kind)}")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================
