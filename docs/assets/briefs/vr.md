@@ -2,13 +2,29 @@
 
 Which of the people (`GP_*`) and aliens (`GA_*`) can be worn in VR: the camera sits at the model's eyes, the player's hands and fingers drive its hands, and the player sees its chest, arms and hands. `tools/vr_check.py` measures it from the GLB; `python tools/vr_check.py [ids...] [--json PATH]`. No model changes come with this brief.
 
-## Levels (proposed)
+## Levels
 
-| Level (proposed) | Means | Needs |
+| Level | On the site | Means | Needs |
+|---|---|---|---|
+| `body` | VR body | a full body with tracked fingers | points 1-10 |
+| `no-fingers` | VR body, no fingers | a body with whole hands that hold things, driven by controllers: hands without fingers | points 1-5, 9 and 10; only `fingers`, `finger_roots` and `fist` are lacking, `fingers` among them |
+| none | nothing | not wearable yet | anything else; the failed points are in `missing` |
+
+A model that has fingers but a poor fist, a root that stands out or no `Fist` clip gets no level.
+
+## Two ways to play
+
+The models must serve both.
+
+| | Standing | Seated |
 |---|---|---|
-| `body` | a full body with tracked fingers | points 1-8 |
-| `no-fingers` | a body with whole hands that hold things, driven by controllers | points 1-5, 7 and 8 |
-| none | not wearable yet | anything else; the failed points are in `missing` |
+| Moving | the sticks, or point at a spot and jump there | the controllers are an ordinary gamepad |
+| Looking | the head; the whole body turns with the player | only the head looks around; the body stays as the game has it |
+| Hands | the player's own hands drive the arms (IK) and fingers | clips move them |
+| What must look right | own chest, arms, hands and feet from standing eye height | the neck and head turned and tilted far with the body still; looking down: chest, arms and the held item; the arms of every clip (idle, walk, run, carry, sit) seen from the eyes |
+| What it needs | "VR body" (or "VR body, no fingers" with controllers) | eyes, a head that hides and good clips; fingers only as the clips pose them |
+
+The seated view is judged on pictures, and those are not made yet.
 
 ## The points
 
@@ -22,15 +38,23 @@ Meters, glTF axes (+y up, +z forward). Each outfit is checked, and a point passe
 | 4 | `arms` | upper arm, lower arm and hand on both sides, in one chain | arm IK | joint names and chain; the shoulder is optional (noted, not failed); a front limb whose hand skin is within 0.15 m of the floor walks and is a leg | |
 | 5 | `wrist_twist` | the wrist does not pinch when the hand turns | players turn their hands | the hand is turned 90 degrees both ways about the forearm's axis (linear blend); blended points and edge middles of triangles that hold hand and forearm keep their distance from the axis. Separate shells pass if the hand reaches into the sleeve ("cuff N mm") | keeps 0.70; cuff at least 0 mm |
 | 6 | `fingers` | a thumb and two more fingers or claws, on both hands | tracked hands | digits with at least 2 joints (leaf tips excluded) that hold skin; pinch (the thumb and index chains together span the distance between their roots) is noted | thumb + 2, 2 joints |
-| 7 | `grip` | `HandSlot_L` and `HandSlot_R` below the hands | where a held thing sits | joints and chain; the distance to the palm is noted | |
-| 8 | `floor_scale` | stands (or floats) at real size | VR is 1:1 | lowest rest point, origin, height, evenness of the armature and mesh node scales. With no `foot_*` or `ball_*` joint the body may float, and its origin is under the head joint (else hips or core) | on the floor within 0.02 m, origin within 0.05 m of between the feet; floating up to 0.30 m, within 0.15 m in x and z; height 0.9-2.7 m; scale axes within 0.0001 of each other |
-| 9 | `rest_pose` | a T or A pose, mirrored (advice only) | retargeting starts from it; an engine can set the pose | upper arm to hand off level; left and right joints mirrored | 45 degrees; 5 mm |
+| 7 | `finger_roots` | every digit's root stays in the palm | a root that stands out shows as a spike or a step | at rest and with the three joints bent 70, 75 and 45 degrees toward the palm (side and axis from the joints), the digit's first ring and what is behind its first joint is measured from the palm and the ball of the thumb, where it is behind or above the knuckle. An open root ring outside them fails. Fingers in one mesh with the palm cannot stand out | at most 3 mm x hand size |
+| 8 | `fist` | the clip `Fist` closes the hand | a hollow fist or a hanging thumb | on the clip's last key: each fingertip against the palm; the thumb's tip segment against the index or middle finger, on their outer side. No clip fails | tip within 8 mm, at most 3 mm into the palm; thumb within 8 mm (all x hand size) |
+| 9 | `grip` | `HandSlot_L` and `HandSlot_R` below the hands | where a held thing sits | joints and chain; the distance to the palm is noted | |
+| 10 | `floor_scale` | stands (or floats) at real size | VR is 1:1 | lowest rest point, origin, height, evenness of the armature and mesh node scales. With no `foot_*` or `ball_*` joint the body may float, and its origin is under the head joint (else hips or core) | on the floor within 0.02 m, origin within 0.05 m of between the feet; floating up to 0.30 m, within 0.15 m in x and z; height 0.9-2.7 m; scale axes within 0.0001 of each other |
+| 11 | `rest_pose` | a T or A pose, mirrored (advice only) | retargeting starts from it; an engine can set the pose | upper arm to hand off level; left and right joints mirrored | 45 degrees; 5 mm |
 
 A half-and-half blended ring turned 90 degrees in one joint keeps 0.707, so it just passes; the edges between coarse rings can still fall below. A forearm twist joint that shares the turn does better, and a cuff avoids the matter.
 
-A uniform armature scale passes: the skin is in real meters and the scale is how each body's height is set. But a thing parented to a hand slot takes the scale, so give it the inverse.
+Hand size is the distance from the wrist joint to the middle knuckle against an adult's 0.11 m.
 
-10. By eye: from the eye point, look down at the chest, arms and hands held 30 cm ahead, and take pictures. No holes, no clipping, no blank inside of a sleeve.
+12. By eye: from the eye point, look down at the chest, arms and hands held 30 cm ahead, and take pictures. No holes, no clipping, no blank inside of a sleeve.
+
+## For whoever uses the models
+
+The people's armatures are scaled 0.66 to 1.17, the way each body's height is set; the skin itself is in real meters, so `floor_scale` passes. A thing put in a hand slot takes that scale, so undo the slot's scale: set the thing's local scale to 1 / the slot's world scale.
+
+Stage 2 will add these clips: `Open`, `Fist`, `Point`, `Pinch`, `Hold`.
 
 ## Facts
 
@@ -59,7 +83,7 @@ The rig has no palm joint and no finger metacarpals, so the tracked palm and met
 
 In the player's own view, scale the `Head` joint to 0.001 and leave the camera at the eye point. The neck then closes to a small cone. Do not drop the head's triangles instead: on the people (not the Grey) that leaves an open, jagged neck, and looking down one sees through the empty body. Keep the full head for other players, mirrors and shadows.
 
-## Seen from the eyes (point 10)
+## Seen from the eyes (point 12)
 
 Judged on pictures of the Farmer, Waitress, FBI agent (man), Grey and Insectoid: hands 32-35 cm from the eyes, wrists rolled 90 degrees both ways, fist, point, pinch, and looking down 70 degrees. The other models were not looked at.
 
@@ -71,7 +95,15 @@ Judged on pictures of the Farmer, Waitress, FBI agent (man), Grey and Insectoid:
 | Fist and point | the fist stays hollow, the thumb hangs below it, the finger roots stand out behind the knuckles as spikes | the same, more open | not possible |
 | Pinch | the tips meet (1-3 mm), the finger's root stands up | the tips meet | not possible |
 
-So a model can pass points 1-8 and still have a poor fist. Before a tag is given, the check needs two more measured points in stage 2: the closed fist (fingertips to the palm, thumb to the fingers) and finger roots that stay inside the palm in every hand pose.
+The fist and the finger roots seen here are now measured (points 7 and 8). Driven with the directions of the people kit's `fist` pose (`art/scripts/kit_hands.py`), today's hands fail both:
+
+| Model | Roots stand out (allowed) | Fingertips from the palm | Thumb from the fingers |
+|---|---|---|---|
+| Farmer | 12.1 mm (3.3), open ring | 32 mm | 25 mm |
+| Waitress | 11.9 mm (3.0), open ring | 33 mm | 24 mm |
+| Grey | 6.1 mm (2.3) | 26 mm | 23 mm |
+| Reptilian | 13.9 mm (3.5) | 47 mm | 32 mm |
+| Shadow | 7.1 mm (3.9) | 64 mm | 48 mm |
 
 ## Stage 2a: first-person hands (planned, before any change to the bodies)
 
@@ -95,46 +127,46 @@ To settle in the sample: the Grey's hand is 16 cm from wrist joint to the longes
 As the tool printed on 2026-12-22 (models on `main`):
 
 ```
-id                        neck  eyes  head_hides  arms  wrist_twist       fingers  grip  floor_scale                rest_pose  level
-GA_Crawler_01             ok    NO    NO          NO    NO no hand joint  NO 0     NO    NO origin,h 0.88           NO         -
-GA_Crawler_02             ok    NO    NO          NO    NO no hand joint  NO 0     NO    NO origin,h 0.70           NO         -
-GA_Crawler_03             ok    NO    NO          NO    NO no hand joint  NO 0     NO    NO origin                  NO         -
-GA_EnergyBeing_01         NO    NO    NO          NO    NO no hand joint  NO 0     NO    2.24m                      NO         -
-GA_EnergyBeing_02         NO    NO    NO          NO    NO no hand joint  NO 0     NO    2.61m                      NO         -
-GA_EnergyBeing_03         NO    NO    NO          NO    NO no hand joint  NO 0     NO    1.63m                      NO         -
-GA_Insectoid_01           NO    NO    NO          NO    NO no hand joint  NO 0     NO    2.46m                      NO         -
-GA_Insectoid_02           NO    NO    NO          NO    NO no hand joint  NO 0     NO    2.36m                      NO         -
-GA_Insectoid_03           NO    NO    NO          NO    NO no hand joint  NO 0     NO    1.43m                      NO         -
-GA_PhaseEntity_01         NO    NO    NO          NO    NO no hand joint  NO 0     NO    NO low 0.35                NO         -
-GA_PhaseEntity_02         NO    NO    NO          NO    NO no hand joint  NO 0     NO    NO low 1.10,origin,h 0.69  NO         -
-GA_PhaseEntity_03         NO    NO    NO          NO    NO no hand joint  NO 0     NO    NO low 0.60,origin         NO         -
-GA_SignalIntelligence_01  NO    NO    NO          NO    NO no hand joint  NO 0     NO    NO low 0.52                NO         -
-GA_SignalIntelligence_02  NO    NO    NO          NO    NO no hand joint  NO 0     NO    NO low 0.37                NO         -
-GA_SignalIntelligence_03  NO    NO    NO          NO    NO no hand joint  NO 0     NO    NO low 0.50                NO         -
-GA_SyntheticBiologic_01   NO    NO    NO          NO    NO no hand joint  NO 0     NO    1.94m                      NO         -
-GA_SyntheticBiologic_02   NO    NO    NO          NO    NO no hand joint  NO 0     NO    2.22m                      NO         -
-GA_SyntheticBiologic_03   NO    NO    NO          NO    NO no hand joint  NO 0     NO    2.15m                      NO         -
-GA_Watcher_01             ok    ok    0.17m       ok    cuff 42mm         NO 0     NO    NO origin,h 2.99           NO 77deg   -
-GA_Watcher_02             ok    NO    NO          ok    cuff 41mm         NO 0     NO    NO origin,h 2.81           NO 66deg   -
-GA_Watcher_03             ok    ok    0.17m       ok    cuff 37mm         NO 0     NO    NO origin,h 2.83           NO 64deg   -
-GP_Deputy_01              ok    ok    0.15m       ok    cuff 18mm         5        NO    1.84m                      0deg       -
-GP_FarmerKid_01           ok    ok    0.14m       ok    cuff 13mm         5        NO    1.38m                      0deg       -
-GP_FarmerSpouse_01        ok    ok    0.14m       ok    cuff 17mm         5        NO    1.69m                      0deg       -
-GP_Farmer_01              ok    ok    0.15m       ok    cuff 19mm         5        NO    1.93m                      0deg       -
-GP_FbiAgentF_01           ok    ok    0.14m       ok    cuff 17mm         5        NO    1.75m                      0deg       -
-GP_FbiAgent_01            ok    ok    0.15m       ok    cuff 18mm         5        NO    1.88m                      0deg       -
-GP_Grandparent_01         ok    ok    0.14m       ok    cuff 18mm         5        NO    1.80m                      0deg       -
-GP_Grey_01                ok    ok    0.11m       ok    cuff 9mm          4        NO    1.40m                      0deg       -
-GP_Mib_01                 ok    ok    0.15m       ok    cuff 19mm         5        NO    1.88m                      0deg       -
-GP_Nordic_01              ok    ok    0.17m       ok    cuff 21mm         5        NO    2.11m                      0deg       -
-GP_Reptilian_01           ok    ok    0.13m       ok    cuff 14mm         4        NO    2.01m                      0deg       -
-GP_Shadow_01              ok    ok    0.11m       ok    cuff 70mm         4        NO    2.07m                      0deg       -
-GP_Sheriff_01             ok    ok    0.16m       ok    cuff 20mm         5        NO    2.06m                      0deg       -
-GP_Waitress_01            ok    ok    0.14m       ok    cuff 17mm         5        NO    1.73m                      0deg       -
-GP_Worker_01              ok    ok    0.14m       ok    cuff 18mm         5        NO    1.92m                      0deg       -
+id                        neck  eyes  head_hides  arms  wrist_twist       fingers  finger_roots  fist     grip  floor_scale                rest_pose  level
+GA_Crawler_01             ok    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO origin,h 0.88           NO         -
+GA_Crawler_02             ok    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO origin,h 0.70           NO         -
+GA_Crawler_03             ok    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO origin                  NO         -
+GA_EnergyBeing_01         NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    2.24m                      NO         -
+GA_EnergyBeing_02         NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    2.61m                      NO         -
+GA_EnergyBeing_03         NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    1.63m                      NO         -
+GA_Insectoid_01           NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    2.46m                      NO         -
+GA_Insectoid_02           NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    2.36m                      NO         -
+GA_Insectoid_03           NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    1.43m                      NO         -
+GA_PhaseEntity_01         NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO low 0.35                NO         -
+GA_PhaseEntity_02         NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO low 1.10,origin,h 0.69  NO         -
+GA_PhaseEntity_03         NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO low 0.60,origin         NO         -
+GA_SignalIntelligence_01  NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO low 0.52                NO         -
+GA_SignalIntelligence_02  NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO low 0.37                NO         -
+GA_SignalIntelligence_03  NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    NO low 0.50                NO         -
+GA_SyntheticBiologic_01   NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    1.94m                      NO         -
+GA_SyntheticBiologic_02   NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    2.22m                      NO         -
+GA_SyntheticBiologic_03   NO    NO    NO          NO    NO no hand joint  NO 0     NO            NO clip  NO    2.15m                      NO         -
+GA_Watcher_01             ok    ok    0.17m       ok    cuff 42mm         NO 0     NO            NO clip  NO    NO origin,h 2.99           NO 77deg   -
+GA_Watcher_02             ok    NO    NO          ok    cuff 41mm         NO 0     NO            NO clip  NO    NO origin,h 2.81           NO 66deg   -
+GA_Watcher_03             ok    ok    0.17m       ok    cuff 37mm         NO 0     NO            NO clip  NO    NO origin,h 2.83           NO 64deg   -
+GP_Deputy_01              ok    ok    0.15m       ok    cuff 18mm         5        NO 12mm open  NO clip  NO    1.84m                      0deg       -
+GP_FarmerKid_01           ok    ok    0.14m       ok    cuff 13mm         5        NO 8mm open   NO clip  NO    1.38m                      0deg       -
+GP_FarmerSpouse_01        ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  NO    1.69m                      0deg       -
+GP_Farmer_01              ok    ok    0.15m       ok    cuff 19mm         5        NO 12mm open  NO clip  NO    1.93m                      0deg       -
+GP_FbiAgentF_01           ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  NO    1.75m                      0deg       -
+GP_FbiAgent_01            ok    ok    0.15m       ok    cuff 18mm         5        NO 12mm open  NO clip  NO    1.88m                      0deg       -
+GP_Grandparent_01         ok    ok    0.14m       ok    cuff 18mm         5        NO 13mm open  NO clip  NO    1.80m                      0deg       -
+GP_Grey_01                ok    ok    0.11m       ok    cuff 9mm          4        NO 6mm        NO clip  NO    1.40m                      0deg       -
+GP_Mib_01                 ok    ok    0.15m       ok    cuff 19mm         5        NO 12mm open  NO clip  NO    1.88m                      0deg       -
+GP_Nordic_01              ok    ok    0.17m       ok    cuff 21mm         5        NO 15mm open  NO clip  NO    2.11m                      0deg       -
+GP_Reptilian_01           ok    ok    0.13m       ok    cuff 14mm         4        NO 14mm       NO clip  NO    2.01m                      0deg       -
+GP_Shadow_01              ok    ok    0.11m       ok    cuff 70mm         4        NO 7mm        NO clip  NO    2.07m                      0deg       -
+GP_Sheriff_01             ok    ok    0.16m       ok    cuff 20mm         5        NO 13mm open  NO clip  NO    2.06m                      0deg       -
+GP_Waitress_01            ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  NO    1.73m                      0deg       -
+GP_Worker_01              ok    ok    0.14m       ok    cuff 18mm         5        NO 11mm open  NO clip  NO    1.92m                      0deg       -
 ```
 
-- On `main`, no model reaches a level yet. Every `GP_*` model waits for `grip` only (no `HandSlot` joints); all other required points pass.
-- With the GLBs of the branch that adds the slots (`models/people-moves` at 896e52ab), all 15 `GP_*` models reach `body`; `GP_Grey_01`'s slot is 55 mm from the palm.
-- The `GP_*` armature nodes carry a uniform scale (x0.66 to x1.17, noted by the tool); the skin itself is in real meters.
+- On `main`, no model reaches a level. Every `GP_*` model waits for `finger_roots`, `fist` (no clip) and `grip` (no `HandSlot` joints); all other required points pass.
+- With the GLBs of the branch that adds the slots (`models/people-moves`) the `GP_*` models pass `grip` but still wait for `finger_roots` and `fist`.
+- The tool notes each `GP_*` armature scale.
 - No alien has finger joints. The Watchers have arms and hands; the other aliens have no hand joints.

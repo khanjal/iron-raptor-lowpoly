@@ -1,4 +1,4 @@
-"""Which people and aliens can be worn as a VR body: nine measured points per GLB (docs/assets/briefs/vr.md). Standard library only; the GLB reading is
+"""Which people and aliens can be worn as a VR body: eleven measured points per GLB (docs/assets/briefs/vr.md). Standard library only; the GLB reading is
 tests/glbrig.py's.
 
     python tools/vr_check.py [ids...] [--json PATH]
@@ -51,10 +51,21 @@ FLOAT_MAX = 0.30             # m
 FLOAT_OFF = 0.15             # m, in x and in z
 CENTERS = ("Head", "Hips", "pelvis", "Core")
 SCALE_OFF = 1e-4
+# Finger roots and the fist. Lengths are for an adult's hand (wrist joint to middle knuckle ADULT_KNUCKLE) and scale with the model's.
+ADULT_KNUCKLE = 0.11         # m
+BEND = (70, 75, 45)          # degrees toward the palm at a digit's first, second and third joint
+ROOT_OUT = 0.003             # m: how far a finger's root may stand out of the hand's own surface
+OPEN_OUT = 0.0005            # m: an uncapped root ring this far out can be seen into
+RING = 0.003                 # m: points this close along the digit are one ring
+TIP_GAP = 0.008              # m: a closed fingertip's distance from the palm
+TIP_IN = 0.003               # m: and how far it may sink into it
+THUMB_GAP = 0.008            # m: the closed thumb's tip segment from the index or middle finger
+FIST_CLIP = "Fist"
 ARM_LEVEL = 45               # degrees from level
 MIRROR_OFF = 0.005           # m
-POINTS = ("neck", "eyes", "head_hides", "arms", "wrist_twist", "fingers", "grip", "floor_scale", "rest_pose")
+POINTS = ("neck", "eyes", "head_hides", "arms", "wrist_twist", "fingers", "finger_roots", "fist", "grip", "floor_scale", "rest_pose")
 ADVICE = ("rest_pose",)
+FINGERWORK = {"fingers", "finger_roots", "fist"}             # what the level for hands without fingers may lack
 
 
 @dataclass
@@ -67,6 +78,7 @@ class Rig:
     faces: list
     groups: list = field(default_factory=list)          # the points of each primitive
     scales: list = field(default_factory=list)          # [x, y, z] scales, not all 1, of the nodes above the skin
+    fist: dict = None                                   # joint -> skin matrix at the end of the Fist clip, if there is one
 
     def under(self, root, joint):
         """Whether `joint` is `root` or hangs from it."""
@@ -334,6 +346,284 @@ def fingers(rig):
     return result(ok, note, short if ok else "NO " + short, digits=counts, pinch=pinch)
 
 
+def unit(v):
+    length = math.sqrt(glbrig.dot(v, v))
+    return tuple(c / length for c in v) if length else (0.0, 0.0, 0.0)
+
+
+def mean(points):
+    return tuple(sum(c) / len(points) for c in zip(*points))
+
+
+def place(point):
+    return tuple(round(c, 5) for c in point)
+
+
+def shells(rig):
+    """The connected surfaces, as (point numbers, faces); points in one place are one."""
+    root = {}
+
+    def find(a):
+        while root.setdefault(a, a) != a:
+            root[a] = root[root[a]]
+            a = root[a]
+        return a
+
+    for f in rig.faces:
+        root[find(place(rig.points[f[1]]))] = find(place(rig.points[f[0]]))
+        root[find(place(rig.points[f[2]]))] = find(place(rig.points[f[0]]))
+    found = {}
+    for f in rig.faces:
+        points, faces = found.setdefault(find(place(rig.points[f[0]])), (set(), []))
+        points.update(f)
+        faces.append(f)
+    return list(found.values())
+
+
+def open_points(rig, faces):
+    """The points on an edge only one of the faces has."""
+    edges = {}
+    for f in faces:
+        for a, b in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])):
+            edges.setdefault(frozenset((place(rig.points[a]), place(rig.points[b]))), []).append((a, b))
+    return {i for found in edges.values() if len(found) == 1 for i in found[0]}
+
+
+def lead(rig, i):
+    """The joint that holds most of point i."""
+    return max(rig.shares[i], key=lambda s: s[1])[0]
+
+
+@dataclass
+class Hand:
+    """One hand's parts. A surface is (faces, closed)."""
+    chains: dict             # digit -> [(number, is leaf, joint)]
+    size: float              # against an adult's
+    palmar: tuple            # out of the palm
+    surface: list            # the hand's own surface: palm, ball of the thumb
+    tubes: dict              # digit -> (point numbers, faces) for a digit that is a shell of its own
+
+
+def hand_frame(rig, hand, chains):
+    """(size, palmar) from the joints: the thumb starts on the palm's side of the plane of the other digits' roots."""
+    roots = [rig.at[c[0][2]] for name, c in sorted(chains.items()) if name != "thumb"]
+    knuckle = rig.at[chains["middle"][0][2]] if "middle" in chains else mean(roots)
+    forward = unit(glbrig.sub(mean(roots), rig.at[hand]))
+    first = chains.get("index", chains.get("middle"))
+    last = chains.get("pinky", chains.get("ring", chains.get("middle")))
+    across = glbrig.sub(rig.at[last[0][2]], rig.at[first[0][2]]) if first and last and first != last else glbrig.sub(roots[-1], roots[0])
+    normal = unit(glbrig.cross(forward, across))
+    if glbrig.dot(glbrig.sub(rig.at[chains["thumb"][0][2]], rig.at[hand]), normal) < 0:
+        normal = tuple(-c for c in normal)
+    return math.dist(rig.at[hand], knuckle) / ADULT_KNUCKLE, normal
+
+
+def last_joint(rig, chain):
+    """The farthest joint of a digit that holds skin, its leaf tip aside."""
+    return next((joint for _n, leaf, joint in reversed(chain) if not leaf and rig.held(joint)), None)
+
+
+def parts_of_hand(rig, hand, chains, found):
+    """(surface, tubes): a shell with skin of one digit's last joint is that digit's own; the rest of the hand's shells are its surface."""
+    last = {name: last_joint(rig, chain) for name, chain in chains.items()}
+    under = rig.subtree(hand)
+    surface, tubes = [], {}
+    for points, faces in found:
+        joints = {j for i in points for j, _w in rig.shares[i]}
+        if not joints & under:
+            continue
+        holds = [name for name, joint in last.items() if joint in joints]
+        if len(holds) == 1:
+            tubes[holds[0]] = (points, faces)
+        elif holds:                               # digits and palm in one mesh: the faces the hand joint holds are the palm
+            surface.append(([f for f in faces if all(lead(rig, i) == hand for i in f)], False))
+        else:
+            surface.append((faces, not open_points(rig, faces)))
+    return surface, tubes
+
+
+def hand_of(rig, side, found):
+    """The Hand of one side, or None without a thumb and another digit."""
+    hand = arm(rig, side)["hand"]
+    chains = digits(rig, hand) if hand else {}
+    if "thumb" not in chains or len(chains) < 2 or any(len(c) < 2 for c in chains.values()):
+        return None
+    surface, tubes = parts_of_hand(rig, hand, chains, found)
+    return Hand(chains, *hand_frame(rig, hand, chains), surface, tubes)
+
+
+def hands_of(rig):
+    found = shells(rig)
+    return [hand_of(rig, side, found) for side in SIDES]
+
+
+def posed(rig, matrices):
+    """The points moved by the joints' skin matrices (joints without one stay)."""
+    out = []
+    for p, shares in zip(rig.points, rig.shares):
+        moved = [(glbrig.apply(matrices[j], p) if j in matrices else p, w) for j, w in shares]
+        total = sum(w for _m, w in moved)
+        out.append(tuple(sum(m[k] * w for m, w in moved) / total for k in range(3)))
+    return out
+
+
+def inside(point, triangles):
+    crossings = (glbrig.hit(point, glbrig.RAY, t) for t in triangles)
+    return sum(1 for t in crossings if t is not None and t > 0.0) % 2 == 1
+
+
+def stands_out(point, surfaces):
+    """The distance of a point from (triangles, closed) surfaces, negative inside a closed one."""
+    best = math.inf
+    for faces, closed in surfaces:
+        near = min((triangle_distance(point, t) for t in faces), default=math.inf)
+        best = min(best, -near if closed and inside(point, faces) else near)
+    return best
+
+
+def triangles(points, faces):
+    return [[points[i] for i in f] for f in faces]
+
+
+def turn_matrix(origin, axis, angle):
+    """Three rows of four: the turn by `angle` radians about the line through origin along `axis`."""
+    at = turned((0, 0, 0), origin, axis, angle)
+    columns = [glbrig.sub(turned(e, origin, axis, angle), at) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
+    return [[columns[0][i], columns[1][i], columns[2][i], at[i]] for i in range(3)]
+
+
+def direction(rig, chain):
+    return unit(glbrig.sub(rig.at[chain[1][2]], rig.at[chain[0][2]]))
+
+
+def bend(rig, hands):
+    """Every digit bent toward its palm by BEND."""
+    matrices = {}
+    for hand in hands:
+        for chain in hand.chains.values():
+            axis = unit(glbrig.cross(direction(rig, chain), hand.palmar))
+            matrix = [[1.0, 0, 0, 0], [0, 1.0, 0, 0], [0, 0, 1.0, 0]]
+            for k, (_n, leaf, joint) in enumerate(chain):
+                if not leaf and k < len(BEND):
+                    matrix = glbrig.times(matrix, turn_matrix(rig.at[joint], axis, math.radians(BEND[k])))
+                matrices[joint] = matrix
+    return matrices
+
+
+def along_digit(rig, chain, points):
+    """How far each point lies along the digit from its first joint."""
+    start, along = rig.at[chain[0][2]], direction(rig, chain)
+    return {i: glbrig.dot(glbrig.sub(rig.points[i], start), along) for i in points}
+
+
+def root_points(rig, chain, points):
+    """The digit's root ring and whatever is behind its first joint, held by the hand or that joint."""
+    where = along_digit(rig, chain, points)
+    reach = max(min(where.values()) + RING, -RING)          # the first ring, and all that is clearly behind the joint
+    beyond = {c[2] for c in chain[1:]}
+    return [i for i in points if where[i] <= reach and lead(rig, i) not in beyond]
+
+
+def root_out(rig, hand, name, moved):
+    """(how far the digit's root stands out behind or above its knuckle, whether an open ring shows) in one pose."""
+    chain, (points, faces) = hand.chains[name], hand.tubes[name]
+    start, along = rig.at[chain[0][2]], direction(rig, chain)
+    surfaces = [(triangles(moved, f), closed) for f, closed in hand.surface]
+    bare = open_points(rig, faces)
+    worst, seen = 0.0, False
+    for i in root_points(rig, chain, points):
+        off = glbrig.sub(moved[i], start)
+        if glbrig.dot(off, along) <= 0 or glbrig.dot(off, hand.palmar) < 0:          # else it is the finger itself leaving the palm
+            out = stands_out(moved[i], surfaces)
+            worst = max(worst, out)
+            seen = seen or (i in bare and out > OPEN_OUT)
+    return worst, seen
+
+
+def finger_roots(rig):
+    hands = hands_of(rig)
+    if not all(hands):
+        return result(False, "no fingers")
+    if any(h.tubes and not h.surface for h in hands):
+        return result(False, "no palm surface to hold the fingers", "NO palm")
+    poses = [rig.points, posed(rig, bend(rig, hands))]
+    measured = [(root_out(rig, h, name, moved), ROOT_OUT * h.size) for h in hands for name in h.tubes for moved in poses]
+    worst = max((out for (out, _s), _a in measured), default=0.0)
+    bare = any(seen for (_o, seen), _a in measured)
+    ok = not bare and all(out <= allowed for (out, _s), allowed in measured)
+    short = "%.0fmm%s" % (worst * 1000, " open" if bare else "")
+    note = "roots stand out %.1f mm of %.1f allowed%s" % (worst * 1000, ROOT_OUT * hands[0].size * 1000, "; an open root ring shows" if bare else "")
+    return result(ok, note, short if ok else "NO " + short, out_mm=round(worst * 1000, 1), open=bare)
+
+
+def digit_skin(rig, hand, name):
+    """(point numbers, faces) of one digit: its own shell, else what its joints hold."""
+    if name in hand.tubes:
+        return hand.tubes[name]
+    joints = {c[2] for c in hand.chains[name]}
+    faces = [f for f in rig.faces if any(lead(rig, i) in joints for i in f)]
+    return {i for f in faces for i in f if lead(rig, i) in joints}, faces
+
+
+def fingertips(rig, hand, moved):
+    """(the widest gap, the deepest sinking) of the closed fingertips against the palm."""
+    surfaces = [(triangles(moved, f), closed) for f, closed in hand.surface]
+    nearest = []
+    for name, chain in hand.chains.items():
+        points = digit_skin(rig, hand, name)[0]
+        if name == "thumb" or not points:
+            continue
+        where = along_digit(rig, chain, points)
+        tip = max(where.values()) - RING
+        nearest.append(min(stands_out(moved[i], surfaces) for i in points if where[i] >= tip))
+    return max(nearest, default=math.inf), max((-n for n in nearest), default=0.0)
+
+
+def thumb_lies(rig, hand, moved):
+    """(gap from the thumb's tip segment to the index or middle finger, whether it is outside them, away from the palm)."""
+    last = last_joint(rig, hand.chains["thumb"])
+    points, faces = digit_skin(rig, hand, "thumb")
+    segment = [i for i in points if lead(rig, i) == last]
+    thumb = [(triangles(moved, [f for f in faces if all(i in segment for i in f)]), False)]
+    others = [n for n in ("index", "middle") if n in hand.chains] or sorted(n for n in hand.chains if n != "thumb")[:1]
+    gap, under = math.inf, []
+    for name in others:
+        other_points, other_faces = digit_skin(rig, hand, name)
+        surface = [(triangles(moved, other_faces), False)]
+        near = [stands_out(moved[i], surface) for i in segment] + [stands_out(moved[i], thumb) for i in other_points if thumb[0][0]]
+        gap = min([gap] + near)
+        under += [moved[i] for i in other_points if lead(rig, i) == hand.chains[name][1][2]]
+    if not (segment and under):
+        return math.inf, False
+    outside = glbrig.dot(glbrig.sub(mean([moved[i] for i in segment]), mean(under)), hand.palmar) >= 0
+    return max(gap, 0.0), outside
+
+
+def closed_hand(rig, hand, moved):
+    """(gap, sinking, thumb gap, thumb outside, faults) of one hand in the Fist pose."""
+    gap, deep = fingertips(rig, hand, moved)
+    thumb, outside = thumb_lies(rig, hand, moved)
+    bad = (("tips", gap > TIP_GAP * hand.size), ("sunk", deep > TIP_IN * hand.size), ("thumb", thumb > THUMB_GAP * hand.size or not outside))
+    return gap, deep, thumb, outside, [word for word, wrong in bad if wrong]
+
+
+def fist(rig):
+    if rig.fist is None:
+        return result(False, "no Fist clip", "NO clip")
+    hands = hands_of(rig)
+    if not all(hands):
+        return result(False, "no fingers")
+    moved = posed(rig, rig.fist)
+    gaps, sinks, thumbs, outsides, faults = zip(*(closed_hand(rig, h, moved) for h in hands))
+    gap, sink, thumb, outside = max(gaps), max(0.0, *sinks), max(thumbs), all(outsides)
+    bad = sorted({word for words in faults for word in words})
+    short = "tips %.0f thumb %.0fmm" % (gap * 1000, thumb * 1000)
+    note = "fingertips %.1f mm from the palm, %.1f mm into it; thumb %.1f mm from the fingers, %s them" % (
+        gap * 1000, sink * 1000, thumb * 1000, "outside" if outside else "behind")
+    return result(not bad, note, "NO %s (%s)" % (",".join(bad), short) if bad else short, tip_mm=round(gap * 1000, 1),
+                  sink_mm=round(sink * 1000, 1), thumb_mm=round(thumb * 1000, 1), thumb_outside=outside, faults=bad)
+
+
 def palm(rig, hand):
     """The middle of the palm: between the hand joint and the middle of the fingers' first joints."""
     roots = [chain[0][2] for name, chain in digits(rig, hand).items() if name != "thumb"]
@@ -438,7 +728,7 @@ def rest_pose(rig):
 
 
 CHECKS = {"neck": neck, "eyes": eyes, "head_hides": head_hides, "arms": arms, "wrist_twist": wrist_twist, "fingers": fingers, "grip": grip,
-          "floor_scale": floor_scale, "rest_pose": rest_pose}
+          "floor_scale": floor_scale, "rest_pose": rest_pose, "finger_roots": finger_roots, "fist": fist}
 
 
 def level(points):
@@ -446,7 +736,7 @@ def level(points):
     missing = [n for n in POINTS if n not in ADVICE and not points[n]["pass"]]
     if not missing:
         return "body", missing
-    if missing == ["fingers"]:
+    if "fingers" in missing and set(missing) <= FINGERWORK:           # hands without fingers; with fingers, a poor fist is never tagged
         return "no-fingers", missing
     return None, missing
 
@@ -495,6 +785,9 @@ def load(path):
     """A Rig for every mesh of the GLB (each outfit is a mesh)."""
     model = glbrig.Model(Path(path))
     parent, at, scales = joint_parents(model), joint_positions(model), node_scales(model)
+    closed = None
+    if FIST_CLIP in model.clips:
+        closed = dict(zip(model.names, model.pose(FIST_CLIP, model.keys(FIST_CLIP) - 1)))
     rigs = []
     for mesh in model.doc["meshes"]:
         welded, points, shares, faces, groups = {}, [], [], [], []
@@ -503,7 +796,7 @@ def load(path):
             faces += made
             groups.append({i for f in made for i in f})
         named = [tuple((model.names[j], w) for j, w in s) for s in shares]
-        rigs.append(Rig(parent, at, points, named, faces, groups, scales))
+        rigs.append(Rig(parent, at, points, named, faces, groups, scales, closed))
     return rigs
 
 

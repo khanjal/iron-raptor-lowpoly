@@ -14,30 +14,56 @@ SKELETON = [("neck_01", None, (0, 1.45, 0)), ("Head", "neck_01", (0, 1.55, 0)), 
 for side, sign in (("l", 1), ("r", -1)):
     SKELETON += [("clavicle_" + side, None, (sign * 0.05, 1.4, 0)), ("upperarm_" + side, "clavicle_" + side, (sign * 0.2, 1.4, 0)),
                  ("lowerarm_" + side, "upperarm_" + side, (sign * 0.45, 1.4, 0)), ("hand_" + side, "lowerarm_" + side, (sign * 0.72, 1.4, 0))]
-    for k, digit in enumerate(("thumb", "index", "middle")):
+    for digit, (xs, y, z) in {"thumb": ((0.77, 0.80, 0.825), 1.39, 0.07), "index": ((0.83, 0.86, 0.885), 1.4, 0.03),
+                              "middle": ((0.83, 0.86, 0.885), 1.4, 0.0)}.items():
         above = "hand_" + side
-        for n in (1, 2, 3):
+        for n, x in enumerate(xs, 1):
             name = "%s_0%d_%s" % (digit, n, side)
-            SKELETON.append((name, above, (sign * (0.75 + 0.03 * n), 1.4, 0.03 - 0.03 * k)))
+            SKELETON.append((name, above, (sign * x, y, z)))
             above = name
+PLACES = {joint: at for joint, _above, at in SKELETON}
+END = 0.02                   # a digit's tip lies this far beyond its last joint
 
 
 class Build:
-    """A made-up body: a column that holds every joint, a head box, a hand and a sleeve on each side that overlap."""
+    """A made-up body: a head, a floor piece, and on each side a sleeve that overlaps a box of a palm with three digits, each a capped tube of its own
+    that starts inside the palm. `back`: how far behind its first joint a finger starts; `thick`: half its width."""
 
-    def __init__(self, sleeve_end=0.73, hand_start=0.71, head_reach=0.15, floor=0.0):
+    def __init__(self, sleeve_end=0.73, hand_start=0.71, head_reach=0.15, floor=0.0, back=0.015, thick=0.008, capped=True):
         self.points, self.shares, self.faces = [], [], []
-        for joint, _above, at in SKELETON:
-            if joint[0] not in "tim":
-                continue
-            self.triangle(joint, at, (at[0], at[1] + 0.01, at[2]), (at[0], at[1], at[2] + 0.01))
         self.triangle("neck_01", (-0.1, floor, -0.1), (0.1, floor, -0.1), (0, floor, 0.1))
         self.triangle("neck_01", (-0.1, 1.45, 0), (0.1, 1.45, 0), (0, 1.5, 0))
         z = 0.1 + head_reach
         self.triangle("Head", (-0.1, 1.55, z), (0.1, 1.55, z), (0, 1.85, z))
         for side, sign in (("l", 1), ("r", -1)):
             self.triangle("lowerarm_" + side, (sign * 0.5, 1.44, 0), (sign * sleeve_end, 1.44, 0), (sign * 0.5, 1.36, 0))
-            self.triangle("hand_" + side, (sign * hand_start, 1.42, 0), (sign * 0.78, 1.42, 0), (sign * 0.78, 1.38, 0))
+            self.palm = len(self.points)
+            self.loft([self.ring(sign * x, 1.4, 0.0175, 0.025, 0.0625) for x in (hand_start, 0.84)], [("hand_" + side, 1.0)] * 2, True)
+            for digit in ("thumb", "index", "middle"):
+                names = ["%s_0%d_%s" % (digit, n, side) for n in (1, 2, 3)]
+                (x1, y, z), x2, x3 = PLACES[names[0]], PLACES[names[1]][0], PLACES[names[2]][0]
+                behind = back if digit != "thumb" else 0.015
+                xs = (x1 - sign * behind, x2, x3, x3 + sign * END)
+                skins = [(names[0], 1.0), (names[0], names[1]), (names[1], names[2]), (names[2], 1.0)]
+                self.loft([self.ring(x, y, z, thick, thick) for x in xs], skins, capped)
+
+    @staticmethod
+    def ring(x, y, z, half_y, half_z):
+        return [(x, y + half_y, z - half_z), (x, y + half_y, z + half_z), (x, y - half_y, z + half_z), (x, y - half_y, z - half_z)]
+
+    def loft(self, rings, skins, capped):
+        """A square tube; a skin is (joint, 1.0) or two joints that share a ring half and half."""
+        first = len(self.points)
+        for ring, (a, b) in zip(rings, skins):
+            self.points += ring
+            self.shares += [((a, 1.0),) if b == 1.0 else ((a, 0.5), (b, 0.5))] * 4
+        quads = [(first + 4 * r + k, first + 4 * r + (k + 1) % 4, first + 4 * r + 4 + (k + 1) % 4, first + 4 * r + 4 + k)
+                 for r in range(len(rings) - 1) for k in range(4)]
+        if capped:
+            last = first + 4 * (len(rings) - 1)
+            quads += [tuple(range(first, first + 4)), tuple(range(last, last + 4))]
+        for a, b, c, d in quads:
+            self.faces += [(a, b, c), (a, c, d)]
 
     def triangle(self, joint, *corners):
         first = len(self.points)
@@ -60,6 +86,14 @@ def slots(parent="hand_"):
     return [("HandSlot_%s" % s, parent + s.lower(), (sign * 0.76, 1.37, 0)) for s, sign in (("L", 1), ("R", -1))]
 
 
+def closed_fist(rig, thumb_drop=0.0):
+    """`rig` with a Fist pose that lays the fingertips under the palm and the thumb's tip across the index finger."""
+    moves = {"thumb": (-0.065, -0.043 - thumb_drop, -0.04), "index": (-0.125, -0.035, 0), "middle": (-0.125, -0.035, 0)}
+    rig.fist = {"%s_03_%s" % (d, side): [[1, 0, 0, sign * x], [0, 1, 0, y], [0, 0, 1, z]]
+                for side, sign in (("l", 1), ("r", -1)) for d, (x, y, z) in moves.items()}
+    return rig
+
+
 def wrist_rig(weights, sides):
     """A tube along +x from the elbow to past the wrist; `weights` gives the hand's share of each ring."""
     points, shares, faces = [], [], []
@@ -78,7 +112,7 @@ def wrist_rig(weights, sides):
 
 class Points(unittest.TestCase):
     def setUp(self):
-        self.good = Build().rig(add=slots())
+        self.good = closed_fist(Build().rig(add=slots()))
 
     def test_a_good_body_is_ready(self):
         out = vr.measure([self.good])
@@ -144,6 +178,42 @@ class Points(unittest.TestCase):
         self.assertFalse(vr.fingers(Build().rig(drop=("thumb_01_l", "thumb_02_l", "thumb_03_l")))["pass"])
         self.assertFalse(vr.fingers(Build().rig(drop=("index_02_r", "index_03_r")))["pass"])
 
+    def test_finger_roots_that_stay_in_the_palm(self):
+        found = vr.finger_roots(self.good)
+        self.assertTrue(found["pass"], found["note"])
+
+    def test_finger_roots_that_stand_out(self):
+        for flaw in ({"back": 0.045}, {"thick": 0.03}):                      # a spike behind the knuckle when bent; a step at rest
+            found = vr.finger_roots(Build(**flaw).rig())
+            self.assertFalse(found["pass"], (flaw, found["note"]))
+            self.assertGreater(found["out_mm"], 3)
+        self.assertTrue(vr.finger_roots(Build(back=0.045, capped=False).rig())["open"])
+
+    def test_fingers_that_grow_out_of_the_palm_cannot_stand_out(self):
+        body = Build(back=0.045)
+        for side in ("l", "r"):                                            # a face from the hand's palm to each of its digits
+            palm = next(i for i, s in enumerate(body.shares) if s == (("hand_" + side, 1.0),) and abs(body.points[i][0]) == 0.84)
+            for digit in ("thumb", "index", "middle"):
+                tip = next(i for i, s in enumerate(body.shares) if s == (("%s_03_%s" % (digit, side), 1.0),))
+                body.faces.append((palm, tip, tip + 1))
+        found = vr.finger_roots(body.rig())
+        self.assertTrue(found["pass"], found["note"])
+
+    def test_the_fist_closes(self):
+        found = vr.fist(self.good)
+        self.assertTrue(found["pass"], found["note"])
+
+    def test_a_fist_that_is_missing_open_or_with_a_hanging_thumb(self):
+        self.assertEqual("no Fist clip", vr.fist(Build().rig())["note"])
+        still = Build().rig()
+        still.fist = {}
+        self.assertIn("tips", vr.fist(still)["faults"])
+        self.assertEqual(["thumb"], vr.fist(closed_fist(Build().rig(), thumb_drop=0.03))["faults"])
+
+    def test_without_a_fist_clip_there_is_no_level(self):
+        out = vr.measure([Build().rig(add=slots())])
+        self.assertEqual((None, ["fist"]), (out["level"], out["missing"]))
+
     def test_grip_slots_hang_from_the_hands(self):
         self.assertTrue(vr.grip(self.good)["pass"])
         self.assertFalse(vr.grip(Build().rig())["pass"])
@@ -188,6 +258,8 @@ class Levels(unittest.TestCase):
 
         self.assertEqual(("body", []), vr.level(points("rest_pose")))
         self.assertEqual(("no-fingers", ["fingers"]), vr.level(points("fingers")))
+        self.assertEqual(("no-fingers", ["fingers", "finger_roots", "fist"]), vr.level(points("fingers", "finger_roots", "fist")))
+        self.assertEqual((None, ["fist"]), vr.level(points("fist")))
         self.assertEqual((None, ["fingers", "grip"]), vr.level(points("fingers", "grip")))
 
 
