@@ -32,11 +32,14 @@ def load(model):
     spec = json.loads((MODELS / (model + ".interactions.json")).read_text(encoding="utf-8"))
     roles = spec.get("parts", {})
     tris = []
+    over = spec["over"] = {}                                 # part -> the part it rides on (a door on a pod that lowers)
 
     def visit(index, above, role):
         node = doc["nodes"][index]
         here = times(above, compose(node.get("translation", (0, 0, 0)), node.get("rotation", (0, 0, 0, 1)), node.get("scale", (1, 1, 1))))
         name = node.get("name", "").split(".")[0]
+        if name in roles and role:
+            over[name] = role
         role = name if name in roles else role
         for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node else ():
             material = doc["materials"][prim["material"]]
@@ -54,13 +57,23 @@ def load(model):
     return tris, spec
 
 
+def closed(tris, spec, role):
+    """A part's triangles shut, carried with whatever it rides on when that is shut too."""
+    parts = spec["parts"]
+    out = posed(tris, parts[role], 0.0)
+    while role in spec["over"]:
+        role = spec["over"][role]
+        out = posed(out, parts[role], 0.0)
+    return out
+
+
 def shut(tris, spec):
     """The triangles with every moving part at the start of its travel: doors, ramps, lids and canopies shut, legs stowed."""
     parts = spec.get("parts", {})
     out = [(tri, both) for role, tri, both, _ in tris if role is None]
     for name, entry in parts.items():
         mine = [(tri, both) for role, tri, both, _ in tris if role == name]
-        out.extend(zip(posed([t for t, _ in mine], entry, 0.0), [b for _, b in mine]))
+        out.extend(zip(closed([t for t, _ in mine], spec, name), [b for _, b in mine]))
     return out
 
 
@@ -135,11 +148,11 @@ class ShipsShut(unittest.TestCase):
         for model, (tris, spec) in self.models.items():
             parts = spec.get("parts", {})
             for role, entry in parts.items():
-                if role.startswith("ShipLeg"):
+                if role.startswith(("ShipLeg", "Lift")):        # a leg and a lift are not doors
                     continue
-                mine = posed([t for r, t, _, _ in tris if r == role], entry, 0.0)
+                mine = closed([t for r, t, _, _ in tris if r == role], spec, role)
                 others = [t for r, t, _, _ in tris if r is None]
-                others += [t for name, e in parts.items() if name != role for t in posed([t for r, t, _, _ in tris if r == name], e, 0.0)]
+                others += [t for name in parts if name != role for t in closed([t for r, t, _, _ in tris if r == name], spec, name)]
                 with self.subTest(model=model, part=role):
                     self.assertTrue(mine, "interactions.json names a part the GLB does not have")
                     self.assertLessEqual(daylight(mine, own_cupboard(mine, others) if role.startswith("Locker") else others), SHUT)

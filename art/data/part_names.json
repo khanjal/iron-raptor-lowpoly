@@ -2037,6 +2037,14 @@
   "alien_dark": "Belly",
   "leather_brown": "Seats"
  },
+ "SH_GreySaucer_01": {
+  "$main": "Hull",
+  "metal_dark": "Trim, legs and ribs",
+  "alien_dark": "Floors",
+  "alien_grey": "Room walls",
+  "porcelain": "Ceiling",
+  "black": "Vents and lenses"
+ },
  "SH_MIBCraft_01": {
   "$main": "Hull",
   "metal_dark": "Deck and frames",
