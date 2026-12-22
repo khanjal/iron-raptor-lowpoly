@@ -116,19 +116,21 @@ def inlay(p, base, outline, place, marks=(), holes=()):
     return points, tris
 
 
-def slab(p, base, outline, place, depth, marks=(), holes=()):
-    """A closed plate of `depth` behind an inlaid face: the face, a plain back and the walls round the outline and round any hole."""
+def slab(p, base, outline, place, depth, marks=(), holes=(), back_colour=None):
+    """A closed plate of `depth` behind an inlaid face: the face, a plain back and the walls round the outline and round any hole. The back
+    and walls take `back_colour`, or the base colour."""
     points, tris = inlay(p, base, outline, place, marks, holes)
     normal = (place(1, 0) - place(0, 0)).cross(place(0, 1) - place(0, 0)).normalized()
     back = [place(*q) - normal * depth for q in points]
     edges = {}
+    plain = back_colour or base
     for i, j, k, _ in tris:
-        face(p, base, [back[n] for n in (k, j, i)])
+        face(p, plain, [back[n] for n in (k, j, i)])
         for a, b in ((i, j), (j, k), (k, i)):
             edges[(a, b)] = True
     for a, b in edges:
         if (b, a) not in edges:
-            face(p, base, [place(*points[b]), place(*points[a]), back[a], back[b]])
+            face(p, plain, [place(*points[b]), place(*points[a]), back[a], back[b]])
 
 
 def ring(n, radius, z, cx=0.0, cy=0.0, turn=0.0):

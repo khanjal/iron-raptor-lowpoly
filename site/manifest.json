@@ -23324,6 +23324,980 @@
    ]
   },
   {
+   "id": "GR_Barricade_01",
+   "name": "Folding barricade",
+   "type": "street/barriers/barricade",
+   "tags": [
+    "barricade",
+    "closed",
+    "lamp",
+    "new",
+    "orange",
+    "red",
+    "road",
+    "stripes",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    0.91,
+    1.049,
+    0.604
+   ],
+   "glb": "models/GR_Barricade_01.glb",
+   "thumb": "thumbs/GR_Barricade_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "124": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Bollard_01",
+   "name": "Steel bollard",
+   "type": "street/barriers/bollard",
+   "tags": [
+    "black",
+    "bollard",
+    "grey",
+    "new",
+    "parking",
+    "pipe",
+    "post",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 392,
+   "size": [
+    0.26,
+    1.07,
+    0.26
+   ],
+   "glb": "models/GR_Bollard_01.glb",
+   "thumb": "thumbs/GR_Bollard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "42": "#E6E2D6",
+      "7": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E",
+      "7": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B",
+      "7": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "42": "#8A8D91",
+      "7": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficCone_01",
+   "name": "Traffic cone",
+   "type": "street/barriers/cone",
+   "tags": [
+    "cone",
+    "lime",
+    "new",
+    "orange",
+    "road",
+    "safety",
+    "traffic",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 300,
+   "size": [
+    0.36,
+    0.91,
+    0.36
+   ],
+   "glb": "models/GR_TrafficCone_01.glb",
+   "thumb": "thumbs/GR_TrafficCone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#D6E04A",
+     "swap": {
+      "124": "#D6E04A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_JerseyBarrier_01",
+   "name": "Concrete road barrier",
+   "type": "street/barriers/jersey",
+   "tags": [
+    "barrier",
+    "concrete",
+    "highway",
+    "jersey",
+    "orange",
+    "road",
+    "weathered",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 216,
+   "size": [
+    3.208,
+    0.81,
+    0.61
+   ],
+   "glb": "models/GR_JerseyBarrier_01.glb",
+   "thumb": "thumbs/GR_JerseyBarrier_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "46": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "46": "#D9702A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "46": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ParkBench_01",
+   "name": "Park bench",
+   "type": "street/furniture/bench",
+   "tags": [
+    "bench",
+    "cast",
+    "green",
+    "grey",
+    "iron",
+    "new",
+    "park",
+    "red",
+    "seat",
+    "slats",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 964,
+   "size": [
+    1.52,
+    0.825,
+    0.643
+   ],
+   "glb": "models/GR_ParkBench_01.glb",
+   "thumb": "thumbs/GR_ParkBench_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Slats",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "0": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "0": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "0": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BusShelter_01",
+   "name": "Bus stop shelter",
+   "type": "street/furniture/bus-shelter",
+   "tags": [
+    "bench",
+    "blue",
+    "bus",
+    "dark-grey",
+    "glass",
+    "green",
+    "grey",
+    "new",
+    "shelter",
+    "stop",
+    "transit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1318,
+   "size": [
+    3.05,
+    2.5,
+    1.45
+   ],
+   "glb": "models/GR_BusShelter_01.glb",
+   "thumb": "thumbs/GR_BusShelter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "3": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "3": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CollectionBox_01",
+   "name": "Mail collection box",
+   "type": "street/furniture/mail-box",
+   "tags": [
+    "blue",
+    "box",
+    "collection",
+    "green",
+    "grey",
+    "letter",
+    "mail",
+    "new",
+    "post",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 656,
+   "size": [
+    0.5,
+    1.27,
+    0.531
+   ],
+   "glb": "models/GR_CollectionBox_01.glb",
+   "thumb": "thumbs/GR_CollectionBox_01.png",
+   "parts": {
+    "Hopper": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.78,
+      0.25
+     ],
+     "limit": 45,
+     "rest": 0.0
+    },
+    "CollectionDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.18,
+      0.45,
+      0.25
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_CollectionBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ParkingMeter_01",
+   "name": "Parking meter",
+   "type": "street/furniture/parking-meter",
+   "tags": [
+    "blue",
+    "coin",
+    "dark-grey",
+    "green",
+    "grey",
+    "kerb",
+    "meter",
+    "new",
+    "parking",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 568,
+   "size": [
+    0.194,
+    1.48,
+    0.14
+   ],
+   "glb": "models/GR_ParkingMeter_01.glb",
+   "thumb": "thumbs/GR_ParkingMeter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark grey",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "3": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "3": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "3": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_01",
+   "name": "Lantern street lamp",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "black",
+    "brown",
+    "cast",
+    "green",
+    "grey",
+    "iron",
+    "lamp",
+    "lantern",
+    "light",
+    "new",
+    "post",
+    "street",
+    "victorian"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1048,
+   "size": [
+    0.476,
+    3.8,
+    0.43
+   ],
+   "glb": "models/GR_StreetLamp_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "7": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "7": "#8A8D91"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "7": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficLight_01",
+   "name": "Traffic light",
+   "type": "street/lights/traffic-light",
+   "tags": [
+    "amber-lit",
+    "black-head",
+    "crossing",
+    "green-head",
+    "green-lit",
+    "light",
+    "new",
+    "red-lit",
+    "road",
+    "signal",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1372,
+   "size": [
+    0.36,
+    4.05,
+    0.677
+   ],
+   "glb": "models/GR_TrafficLight_01.glb",
+   "thumb": "thumbs/GR_TrafficLight_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Red lens",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Amber lens",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Green lens",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Post",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lit",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Amber lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "70": "#FFB938"
+     }
+    },
+    {
+     "name": "Green lit",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#8A2E2E",
+      "76": "#5DF28A"
+     }
+    },
+    {
+     "name": "Black head",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green head",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Stop_01",
+   "name": "Stop sign",
+   "type": "street/signs/stop",
+   "tags": [
+    "green-post",
+    "metal-post",
+    "new",
+    "octagon",
+    "road",
+    "sign",
+    "stop",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 392,
+   "size": [
+    0.76,
+    2.89,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Stop_01.glb",
+   "thumb": "thumbs/GR_Sign_Stop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_Yield_01",
+    "GR_Sign_Curve_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Curve_01",
+   "name": "Curve warning sign",
+   "type": "street/signs/warning",
+   "tags": [
+    "bend",
+    "curve",
+    "diamond",
+    "green-post",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "traffic",
+    "warning"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    1.075,
+    3.205,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Curve_01.glb",
+   "thumb": "thumbs/GR_Sign_Curve_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_Stop_01",
+    "GR_Sign_Yield_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_Sign_Yield_01",
+   "name": "Yield sign",
+   "type": "street/signs/yield",
+   "tags": [
+    "give",
+    "green-post",
+    "metal-post",
+    "new",
+    "road",
+    "sign",
+    "traffic",
+    "triangle",
+    "way",
+    "yield"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 140,
+   "size": [
+    0.91,
+    2.918,
+    0.046
+   ],
+   "glb": "models/GR_Sign_Yield_01.glb",
+   "thumb": "thumbs/GR_Sign_Yield_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_Sign_Stop_01",
+    "GR_Sign_Curve_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Metal post",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green post",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FireHydrant_01",
+   "name": "Fire hydrant",
+   "type": "street/utilities/fire-hydrant",
+   "tags": [
+    "chains",
+    "fire",
+    "firefighting",
+    "green",
+    "hydrant",
+    "new",
+    "red",
+    "silver",
+    "water",
+    "white-with-blue-caps",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2736,
+   "size": [
+    0.472,
+    0.76,
+    0.394
+   ],
+   "glb": "models/GR_FireHydrant_01.glb",
+   "thumb": "thumbs/GR_FireHydrant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Caps",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A",
+      "64": "#E0B83A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "13": "#A9B4BC",
+      "64": "#A9B4BC"
+     }
+    },
+    {
+     "name": "White with blue caps",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6",
+      "64": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "64": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GT_Hoe_01",
    "name": "Hoe",
    "type": "tools/garden/hoe",

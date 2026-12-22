@@ -12,7 +12,7 @@ REACH = 0.005       # m: from the hinge line to the body and to the part
 TYPES = ("containers/", "street/")
 
 FLAPS = ("FlapLeft", "FlapRight", "FlapFront", "FlapBack")
-# The moving parts the brief names. A GR_ (street) model is checked once it is in the manifest.
+# The moving parts the brief names.
 PARTS = {
     "GC_Tote_01": ("LidFront", "LidBack"),
     "GC_Box_Small_Open_01": FLAPS,
@@ -63,8 +63,6 @@ class ContainersAndStreet(unittest.TestCase):
     def test_the_parts_the_brief_names_exist(self):
         found = pieces()
         for model, roles in PARTS.items():
-            if model.startswith("GR_") and model not in found:
-                continue
             with self.subTest(model=model):
                 self.assertIn(model, found)
                 self.assertLessEqual(set(roles), set(found[model].get("parts", {})))
