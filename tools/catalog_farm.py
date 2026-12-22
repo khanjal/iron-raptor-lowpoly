@@ -229,9 +229,11 @@ def _foliage(*names, flowers=()):
 _LILAC = ((_BLOOM, "alien_violet", "fabric_brown", "dead_wood", "egg_white"), (_BLOOM_TIPS, "fabric_pink", "tan", "tan_uniform", "white_b"))
 _FULL = _foliage(_DARK, _MID, _LIGHT, _NEW, _WOOD)
 _PAINTS_BUSHES = {
-    **{f"NT_{kind}_0{n}": _FULL for kind in ("Bush", "Hedge") for n in (1, 2)},
+    **{f"NT_Hedge_0{n}": _FULL for n in (1, 2)},
+    **{f"NT_Bush_0{n}": _foliage(_DARK, _MID, _LIGHT, _NEW) for n in (1, 2)},
     "NT_Bush_03": _foliage(_DARK, _MID, _LIGHT, flowers=_LILAC),
-    **{f"NT_{kind}Far_0{n}": _foliage(_DARK, _MID) for kind in ("Bush", "Hedge") for n in (1, 2)},
+    **{f"NT_HedgeFar_0{n}": _foliage(_DARK, _MID) for n in (1, 2)},
+    **{f"NT_BushFar_0{n}": _foliage(_MID, _LIGHT) for n in (1, 2)},
     "NT_BushFar_03": _foliage(_DARK, _MID, flowers=_LILAC[:1]),
 }
 

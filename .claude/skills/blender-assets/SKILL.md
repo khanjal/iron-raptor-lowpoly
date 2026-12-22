@@ -185,6 +185,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 77. **A size is measured from vertices, and an FBX is read back.** The corners of a turned mesh's own box reach past the mesh (17 sizes were too big, by up to 11 cm), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, which needs `bpy`).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
+78. **A bush or crown is leaves on an uneven form; no core shows, no ball clumps.** The form inside is dark, at least 8 sides, drawn in at the foot and 5-8 cm inside the leaves, with no flat face, straight upright edge or flat strip at the ground to be seen; a hedge's leaves reach down to the ground. Look from 1.5 m, 5 m and 15 m at eye height (`tests/test_bushes.py` counts how much of what is seen is form and not leaf).
 
 ## Markers and `interactions.json`
 

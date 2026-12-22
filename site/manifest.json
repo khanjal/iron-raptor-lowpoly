@@ -87292,9 +87292,9 @@
    "interactive": false,
    "triangles": 62,
    "size": [
-    1.661,
-    1.374,
-    1.627
+    1.666,
+    1.51,
+    1.731
    ],
    "glb": "models/NT_BushFar_01.glb",
    "thumb": "thumbs/NT_BushFar_01.png",
@@ -87309,36 +87309,36 @@
    ],
    "paintable": [
     {
-     "part": "Dark leaves",
-     "swatch": 52,
-     "hex": "#2F5A3A"
-    },
-    {
      "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
     }
    ],
    "paints": [
     {
      "name": "Green",
-     "hex": "#2F5A3A",
+     "hex": "#3F7A3A",
      "swap": {}
     },
     {
      "name": "Autumn",
-     "hex": "#6B3A28",
+     "hex": "#9A5A3A",
      "swap": {
-      "52": "#6B3A28",
-      "78": "#9A5A3A"
+      "78": "#9A5A3A",
+      "48": "#D9A441"
      }
     },
     {
      "name": "Dry",
-     "hex": "#B79A6A",
+     "hex": "#C49A5E",
      "swap": {
-      "52": "#B79A6A",
-      "78": "#C49A5E"
+      "78": "#C49A5E",
+      "48": "#D9B957"
      }
     }
    ]
@@ -87370,9 +87370,9 @@
    "interactive": false,
    "triangles": 62,
    "size": [
-    1.748,
-    1.346,
-    1.534
+    1.7,
+    1.45,
+    1.628
    ],
    "glb": "models/NT_BushFar_02.glb",
    "thumb": "thumbs/NT_BushFar_02.png",
@@ -87387,36 +87387,36 @@
    ],
    "paintable": [
     {
-     "part": "Dark leaves",
-     "swatch": 52,
-     "hex": "#2F5A3A"
-    },
-    {
      "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
     }
    ],
    "paints": [
     {
      "name": "Green",
-     "hex": "#2F5A3A",
+     "hex": "#3F7A3A",
      "swap": {}
     },
     {
      "name": "Autumn",
-     "hex": "#6B3A28",
+     "hex": "#9A5A3A",
      "swap": {
-      "52": "#6B3A28",
-      "78": "#9A5A3A"
+      "78": "#9A5A3A",
+      "48": "#D9A441"
      }
     },
     {
      "name": "Dry",
-     "hex": "#B79A6A",
+     "hex": "#C49A5E",
      "swap": {
-      "52": "#B79A6A",
-      "78": "#C49A5E"
+      "78": "#C49A5E",
+      "48": "#D9B957"
      }
     }
    ]
@@ -87450,9 +87450,9 @@
    "interactive": false,
    "triangles": 62,
    "size": [
-    1.512,
-    1.461,
-    1.545
+    1.623,
+    1.64,
+    1.571
    ],
    "glb": "models/NT_BushFar_03.glb",
    "thumb": "thumbs/NT_BushFar_03.png",
@@ -87537,11 +87537,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 560,
+   "triangles": 755,
    "size": [
-    1.702,
-    1.473,
-    1.546
+    1.67,
+    1.66,
+    1.794
    ],
    "glb": "models/NT_Bush_01.glb",
    "thumb": "thumbs/NT_Bush_01.png",
@@ -87574,11 +87574,6 @@
      "part": "New leaves",
      "swatch": 49,
      "hex": "#8DB752"
-    },
-    {
-     "part": "Stems",
-     "swatch": 51,
-     "hex": "#5A4630"
     }
    ],
    "paints": [
@@ -87594,8 +87589,7 @@
       "52": "#6B3A28",
       "78": "#9A5A3A",
       "48": "#D9A441",
-      "49": "#E8922A",
-      "51": "#5A4630"
+      "49": "#E8922A"
      }
     },
     {
@@ -87605,8 +87599,7 @@
       "52": "#B79A6A",
       "78": "#C49A5E",
       "48": "#D9B957",
-      "49": "#C9A06A",
-      "51": "#4A3322"
+      "49": "#C9A06A"
      }
     }
    ]
@@ -87634,11 +87627,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 608,
+   "triangles": 754,
    "size": [
-    1.749,
-    1.428,
-    1.499
+    1.721,
+    1.562,
+    1.65
    ],
    "glb": "models/NT_Bush_02.glb",
    "thumb": "thumbs/NT_Bush_02.png",
@@ -87671,11 +87664,6 @@
      "part": "New leaves",
      "swatch": 49,
      "hex": "#8DB752"
-    },
-    {
-     "part": "Stems",
-     "swatch": 51,
-     "hex": "#5A4630"
     }
    ],
    "paints": [
@@ -87691,8 +87679,7 @@
       "52": "#6B3A28",
       "78": "#9A5A3A",
       "48": "#D9A441",
-      "49": "#E8922A",
-      "51": "#5A4630"
+      "49": "#E8922A"
      }
     },
     {
@@ -87702,8 +87689,7 @@
       "52": "#B79A6A",
       "78": "#C49A5E",
       "48": "#D9B957",
-      "49": "#C9A06A",
-      "51": "#4A3322"
+      "49": "#C9A06A"
      }
     }
    ]
@@ -87733,11 +87719,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 612,
+   "triangles": 798,
    "size": [
-    1.561,
-    1.654,
-    1.536
+    1.697,
+    1.708,
+    1.696
    ],
    "glb": "models/NT_Bush_03.glb",
    "thumb": "thumbs/NT_Bush_03.png",
@@ -87927,7 +87913,7 @@
    "size": [
     2.0,
     2.0,
-    0.902
+    0.924
    ],
    "glb": "models/NT_HedgeFar_02.glb",
    "thumb": "thumbs/NT_HedgeFar_02.png",
@@ -88000,11 +87986,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 828,
+   "triangles": 848,
    "size": [
     2.0,
     1.25,
-    0.914
+    0.975
    ],
    "glb": "models/NT_Hedge_01.glb",
    "thumb": "thumbs/NT_Hedge_01.png",
@@ -88099,11 +88085,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 808,
+   "triangles": 877,
    "size": [
     2.0,
     2.0,
-    1.079
+    1.13
    ],
    "glb": "models/NT_Hedge_02.glb",
    "thumb": "thumbs/NT_Hedge_02.png",

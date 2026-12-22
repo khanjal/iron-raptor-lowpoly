@@ -110,15 +110,17 @@ their middle, seen from eight sides (`tests/test_garden.py`).
 
 ## Bushes and hedges of single leaves
 
-Built with `art/scripts/leaf_lib.py` by `art/scripts/farm_bushes.py`: soft lobes, each a dark closed core with rosettes of folded leaves
-(two triangles each, no back: the model wears the double-sided `GlobalPaletteLeaf`), three-sided stems, and thin dark sheets in the middle so
-that nothing shows through below 1 m. Each has a distant version: one closed outline.
+Built by `art/scripts/farm_bushes.py` with `art/scripts/leaf_lib.py`. The leaves have no back (the model wears the double-sided
+`GlobalPaletteLeaf`). A bush is one uneven dark form of ten sides, drawn in at the foot and wider a third of the way up, with tufts of small
+one-triangle leaves lying over it. A hedge is soft lobes, each a dark core with rosettes of folded leaves on three-sided stems, a thin dark
+sheet in the middle and leaves reaching the ground along both faces. Nothing shows through below 1 m. Each has a distant version: one closed
+outline.
 
 | id | parts | size (m) | triangles near / far |
 |---|---|---|---|
-| Bush_01, BushFar_01 | four lobes, leaves, stems, heart | about 1.7 x 1.5, 1.5 high | 650 / 80 |
-| Bush_02, BushFar_02 | five lobes, wilder outline | about 1.7 x 1.4, 1.4 high | 650 / 80 |
-| Bush_03, BushFar_03 | three lobes, nine lilac spikes | about 1.6 x 1.2, 1.65 high | 650 / 80 |
+| Bush_01, BushFar_01 | form, leaves | about 1.7 x 1.8, 1.65 high | 800 / 80 |
+| Bush_02, BushFar_02 | form leaning the other way, leaves | about 1.7 x 1.65, 1.55 high | 800 / 80 |
+| Bush_03, BushFar_03 | form, leaves, twelve small lilac spikes in twos and threes | about 1.7 x 1.7, 1.7 high | 800 / 80 |
 | Hedge_01, HedgeFar_01 | four columns, flat top, ends cut square to repeat | 2.0 long, 1.25 high | 900 / 100 |
 | Hedge_02, HedgeFar_02 | the same, taller | 2.0 long, 2.0 high | 900 / 100 |
 

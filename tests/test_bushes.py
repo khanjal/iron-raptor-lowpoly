@@ -2,11 +2,12 @@
 reach both ends, and distant versions that pass for the near ones."""
 import unittest
 from itertools import product
+from math import cos, pi, sin
 
 from tests import farlod
 from tests.glbrig import hit, read
 from tests.test_furniture_hinges import ROOT
-from tests.test_nature import coloured, has_leaves
+from tests.test_nature import closed, coloured, has_leaves, solids, welded
 
 BUSHES = ("Bush_01", "Bush_02", "Bush_03")
 HEDGES = {"Hedge_01": 1.25, "Hedge_02": 2.0}
@@ -40,15 +41,42 @@ def gaps(tris, ways):
     return found
 
 
+def showing(tris):
+    """The share of what is seen of a model below 1 m, from eight sides, that is one of its closed forms and not a leaf."""
+    faces = [(tri, closed(part)) for part in solids(welded(tris)) for tri in part]
+    inside = seen = 0
+    for turn, i, j in product(range(8), range(15), range(10)):
+        toward = (cos(turn * pi / 4), 0.0, sin(turn * pi / 4))
+        across = (-toward[2], 0.0, toward[0])
+        u, y = (i - 7) / 10, 0.08 + j / 10
+        origin = tuple(toward[k] * AWAY + across[k] * u + (y if k == 1 else 0.0) for k in range(3))
+        way = tuple(-v for v in toward)
+        hits = [(at, core) for tri, core in faces if (at := hit(origin, way, tri)) and at > 0]
+        if hits:
+            seen += 1
+            inside += min(hits)[1]
+    return inside / seen
+
+
 class Bushes(unittest.TestCase):
     def test_budgets_and_leaves(self):
         for name in NAMES:
             hedge = name in HEDGES
             with self.subTest(name):
-                self.assertLessEqual(len(triangles(f"NT_{name}")), 900 if hedge else 650)
+                self.assertLessEqual(len(triangles(f"NT_{name}")), 900 if hedge else 800)
                 self.assertLessEqual(len(triangles(far_of(name))), 100 if hedge else 80)
                 self.assertTrue(has_leaves(ROOT / "site" / "models" / f"NT_{name}.glb"))
                 self.assertEqual(len(read(ROOT / "site" / "models" / f"NT_{name}.glb")[0]["meshes"]), 1)
+
+    def test_leaves_cover_the_form_inside(self):
+        for name in NAMES:
+            with self.subTest(name):
+                self.assertLess(showing(triangles(f"NT_{name}")), 0.26 if name in HEDGES else 0.17)
+
+    def test_a_form_with_few_leaves_shows(self):
+        parts = solids(welded(triangles("NT_Bush_01")))
+        few = [tri for i, part in enumerate(parts) if closed(part) or i % 3 == 0 for tri in part]
+        self.assertGreater(showing(few), 0.17)
 
     def test_no_gap_to_look_through(self):
         for name in NAMES:
