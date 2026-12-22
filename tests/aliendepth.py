@@ -12,7 +12,10 @@ SOCKET = 0.3              # of a limb's length: the most of its root end that ma
 DEEP = 0.01               # metres one part may go into another
 # Overlaps that are meant: (the models' ids start, one bone's name starts, the other's, how deep in metres, why). Either way round.
 MEANT = (
-    ("GA_EnergyBeing_", "", "", 0.115, "bodies of light, which run into one another"),
+    ("GA_EnergyBeing_02", "Train_", "Core", 0.015, "the trains of light stream out of the core"),
+    ("GA_EnergyBeing_03", "Head", "Core", 0.115, "a body of light: its head dips into its core as it dashes"),
+    ("GA_EnergyBeing_03", "Flame1", "Core", 0.030, "the flames rise out of the core"),
+    ("GA_EnergyBeing_03", "Heart", "Head", 0.022, "the heart of light flares up into the head"),
     ("GA_SignalIntelligence_", "Iris", "Core", 0.055, "the iris is a lens set into the core and slides over it"),
     ("GA_SignalIntelligence_02", "Core", "Blade", 0.015, "the blades are rooted in the core, which swells and shrinks"),
     ("GA_SignalIntelligence_03", "Ring", "Core", 0.012, "the rings are threaded on the mast that runs through the core"),
@@ -22,6 +25,7 @@ MEANT = (
     ("GA_Watcher_03", "Head", "Neck", 0.030, "the hood hangs over the neck"),
 )
 SLOW = 150                # keys: a clip longer than this moves slowly
+SHORT = 40                # keys: a clip shorter than this is quick, and looked at at every key
 CELL = 0.00001            # a part that has not moved against another (its matrix rounded to this) is as deep in it as before
 
 
@@ -120,8 +124,11 @@ class _Solid:
 
 
 def step_of(model, clip):
-    """Every other key is looked at, or every fourth of a long (slow) clip."""
-    return 4 if model.keys(clip) > SLOW else 2
+    """Every key of a short (quick) clip is looked at, every other key of most, every fourth of a long (slow) one."""
+    keys = model.keys(clip)
+    if keys < SHORT:
+        return 1
+    return 4 if keys > SLOW else 2
 
 
 def last_of(model, clip):

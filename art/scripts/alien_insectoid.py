@@ -168,29 +168,34 @@ def _breathe(pose, t, raised):
     stand(pose, LEGS)
 
 
-def _gait(stride, lift, duty, lean, drop, bob, arms, raised=0.0, running=0.0, tail=0.0, reach=0.0, splay=0.0, dip=0.0, wide=0.0, small=0.0):
-    """`raised` lifts forearms that hang near the floor (degrees); `tail` sets the abdomen back, `reach` the small arms forward (metres) and
-    `splay` turns the knees out (degrees, negative), all to keep them out of the body; `dip` lowers the tip of an abdomen that would
-    curl into the back (degrees) and calms its bounce; `wide` holds the upper arms further out and `small` the small arms lower (degrees)."""
+# What a gait does to keep a body out of itself: `tail` sets the abdomen back and `reach` the small arms forward (metres), `splay` turns the
+# knees out (degrees, negative), `dip` lowers the tip of an abdomen that would curl into the back (degrees) and calms its bounce, `wide`
+# holds the upper arms further out and `small` the small arms lower (degrees).
+UNTOUCHED = {"tail": 0.0, "reach": 0.0, "splay": 0.0, "dip": 0.0, "wide": 0.0, "small": 0.0}
+
+
+def _gait(stride, lift, duty, lean, drop, bob, arms, raised=0.0, running=0.0, clear=UNTOUCHED):
+    """`raised` lifts forearms that hang near the floor (degrees); `clear` holds any of the values of UNTOUCHED."""
+    room = dict(UNTOUCHED, **clear)
     def move(pose, t):
         pose.shift("Hips", (0.022 * wave(t, 1, 0.0), 0, -drop + bob * wave(t, 2, 0.25)))
         pose.turn("Hips", z=-4.0 * wave(t))
         pose.turn("Spine", x=lean + 1.5 * wave(t, 2), z=6.0 * wave(t))
         pose.turn("Head", x=-lean * 0.8, z=-3.0 * wave(t))
-        pose.turn("Abdomen", x=(4.0 + 6.0 * running - 0.45 * dip) * wave(t, 2, 0.1) - lean * 0.3 + 8.0 + 14.0 * running - dip, z=-(3.0 + 3.0 * running) * wave(t, 1, 0.05))
-        pose.shift("Abdomen", (0, 0.03 + 0.02 * running + tail, 0.05 + 0.03 * running))          # clear of thighs swung back
+        pose.turn("Abdomen", x=(4.0 + 6.0 * running - 0.45 * room["dip"]) * wave(t, 2, 0.1) - lean * 0.3 + 8.0 + 14.0 * running - room["dip"], z=-(3.0 + 3.0 * running) * wave(t, 1, 0.05))
+        pose.shift("Abdomen", (0, 0.03 + 0.02 * running + room["tail"], 0.05 + 0.03 * running))          # clear of thighs swung back
         for side, s in SIDES:
-            pose.turn(f"UpperArm_{side}", x=-arms * 0.5 * s * wave(t) - lean * 0.2 - raised - (0.0 if raised else 24.0) * running, y=-s * (running * (4.0 + 2.0 * raised) + wide))
+            pose.turn(f"UpperArm_{side}", x=-arms * 0.5 * s * wave(t) - lean * 0.2 - raised - (0.0 if raised else 24.0) * running, y=-s * (running * (4.0 + 2.0 * raised) + room["wide"]))
             pose.turn(f"Fore_{side}", x=-arms * 0.4 * s * wave(t, 1, 0.1) - raised)
             pose.turn(f"Arm2_{side}", x=arms * s * wave(t) * (1.0 - 0.6 * running) - (0.0 if raised else 57.0) * running)          # held up out of the knees' way
-            pose.shift(f"Arm2_{side}", (0, -reach, 0))
-            pose.turn(f"Arm2_{side}", x=small)
+            pose.shift(f"Arm2_{side}", (0, -room["reach"], 0))
+            pose.turn(f"Arm2_{side}", x=room["small"])
         _face(pose, t, 1)
         for k, (side, _) in enumerate(SIDES):
             pose.turn(f"Antenna_{side}", x=running * (-48.0 + 8.0 * wave(t, 2, 0.2 + 0.2 * k)))
         plant(pose, LEGS, t, stride, lift, duty, toe=11.0 - 11.0 * running)
         for (upper, lower, foot, _), (_, s) in zip(LEGS, SIDES):
-            pose.flare(upper, lower, foot, s * splay)
+            pose.flare(upper, lower, foot, s * room["splay"])
     return move
 
 
@@ -217,13 +222,13 @@ def _held(bones, t, upper, fore, inward):
 
 
 def _hands(pose, cradle, height, room):
-    """The hand points HOLD forward and at `height`, turned as in `cradle`. `room` keeps the arms out of the body: each hand this far from
+    """The hand points at `height`, turned as in `cradle`. `room` keeps the arms out of the body: each hand this far forward and from
     the middle, the elbows swung out (degrees), the small arms turned (degrees) and set forward (metres)."""
     for side, s in SIDES:
         pose.turn(f"Arm2_{side}", x=room["small"])
         pose.shift(f"Arm2_{side}", (0, -room["reach"], 0))
         slot = f"HandSlot_{side}"
-        pose.reach(f"UpperArm_{side}", f"Fore_{side}", slot, Vector((s * room["apart"], -HOLD[0], height)))
+        pose.reach(f"UpperArm_{side}", f"Fore_{side}", slot, Vector((s * room["apart"], -room["forward"], height)))
         pose.flare(f"UpperArm_{side}", f"Fore_{side}", slot, s * room["flare"])
         pose.aim(slot, cradle.rot(slot))
 
@@ -246,13 +251,16 @@ def _cradle_arms(pose, t, upper, fore, inward):
 # the head turns back up, and the turns of the abdomen, upper arms, forearms and small arms (degrees).
 
 CRADLE = (-22.0, 62.0, 1.0)                  # Carry: upper arms, forearms (degrees), how far in
-HOLD = (0.67, 1.34)                          # the hand points of a held thing: forward of the middle and above the floor (metres)
+HOLD = (0.67, 1.34)                          # the hand points of a held thing standing: forward of the middle and above the floor (metres)
+STOOPED_HOLD = (0.9, 0.68)                   # and crouched: further out and low, below and before the mandibles
 # what keeps the arms out of the body while something is held (see _hands), standing and crouched
-CARRIED = {"apart": 0.16, "flare": 25.0, "small": 0.0, "reach": 0.0}
-STOOPED = {"apart": 0.2, "flare": 40.0, "small": 0.0, "reach": 0.0}
+CARRIED = {"forward": HOLD[0], "apart": 0.16, "flare": 25.0, "small": 0.0, "reach": 0.0}
+STOOPED = {"forward": STOOPED_HOLD[0], "apart": 0.2, "flare": 40.0, "small": 0.0, "reach": 0.0}
 SCUTTLE = {"drop": 0.20, "lean": 30.0, "head": -26.0, "abdomen": 18.0, "upper": -14.0, "fore": -12.0, "small": -45.0, "reach": 0.035, "feelers": -48.0}
 SPRINT = {"drop": 0.10, "lean": 36.0, "head": -30.0, "abdomen": 22.0, "upper": -48.0, "small": -35.0, "reach": 0.04, "fore": -20.0, "feelers": -58.0, "splay": -30.0, "wide": 0.05}
 CROUCH = {"drop": 0.36, "lean": 56.0, "head": -46.0, "abdomen": 20.0, "upper": -48.0, "fore": -14.0, "small": -35.0, "reach": 0.04, "feelers": -100.0}
+# crouched with something held: hips lower, thorax more upright and head drawn back and tipped up, to make room before the chest
+HUGGING = dict(CROUCH, drop=0.54, lean=42.0, head=-90.0, tuck=0.065, look=3.0, splay=-60.0)
 CREEP = dict(CROUCH, drop=0.29, lean=61.0, head=-50.0, splay=-35.0, wide=0.08, toe=0.0, rise=0.7)          # moving: a little higher, so the knees come up under the small arms
 
 
@@ -260,6 +268,7 @@ def _hold(pose, low, t, breath):
     """The body held as `low` says; `breath` (-1..1) stirs it."""
     pose.turn("Spine", x=low["lean"] + 1.2 * breath)
     pose.turn("Head", x=low["head"] - 0.8 * breath)
+    pose.shift("Head", (0, low.get("tuck", 0.0), 0))          # drawn back
     pose.turn("Abdomen", x=low["abdomen"] + breath)
     pose.shift("Abdomen", (0, 0.05, 0.06))          # clear of thighs swung back
     for side, s in SIDES:
@@ -295,25 +304,33 @@ def _hurry(low, stride, lift, duty, bob, sway):
     return move
 
 
+def _knees(pose, low):
+    """Each knee turned `splay` degrees out, when `low` says so, which keeps a deep squat off the floor."""
+    if "splay" in low:
+        for (upper, lower, foot, _), (_, s) in zip(LEGS, SIDES):
+            pose.flare(upper, lower, foot, s * low["splay"])
+
+
 def _crouched(low):
     """Low and still, breathing."""
     def move(pose, t):
         breath = wave(t, 2)
         pose.shift("Hips", (0.008 * wave(t), 0, -low["drop"] - 0.008 * (1.0 + breath)))
         _hold(pose, low, t, breath)
-        pose.turn("Head", z=14.0 * wave(t, 1, 0.06))
+        pose.turn("Head", z=low.get("look", 14.0) * wave(t, 1, 0.06))          # looking about
         _face(pose, t)
         stand(pose, LEGS)
+        _knees(pose, low)
     return move
 
 
 def _crouch_carry(low, cradle):
-    """Crouch, the arms holding as Carry does: the hand points as far forward, and as much lower as the hips are."""
+    """Crouch, the arms holding low: the hand points at STOOPED_HOLD, before and below the face."""
     crouch = _crouched(low)
 
     def move(pose, t):
         crouch(pose, t)
-        _hands(pose, _held(pose.bones, t, *cradle), HOLD[1] - low["drop"] - 0.008 * (1.0 + wave(t, 2)), STOOPED)
+        _hands(pose, _held(pose.bones, t, *cradle), STOOPED_HOLD[1] - 0.008 * (1.0 + wave(t, 2)), STOOPED)
     return move
 
 
@@ -323,16 +340,16 @@ def playable():
              "CrouchWalk": (CREEP, 0.605, 0.045, 0.55, 0.012, 0.016, 12)}
     clips = [(name, _hurry(low, stride, lift, duty, bob, sway), frames) for name, (low, stride, lift, duty, bob, sway, frames) in gaits.items()]
     clips.insert(2, ("Crouch", _crouched(CROUCH), 96))
-    clips.append(("CrouchCarry", _crouch_carry(CROUCH, CRADLE), 96))
+    clips.append(("CrouchCarry", _crouch_carry(HUGGING, CRADLE), 96))
     speeds = {name: round(stride / (duty * frames / FPS), 2) for name, (_, stride, _, duty, _, _, frames) in gaits.items()}
     return clips, speeds
 
 
-def _clips(walk, run, raised=0.0, cradle=CRADLE, tail=0.0, run_clear=(0.0, 0.0, 0.0, 0.0, 0.0), neck=0.0, tilt=0.0):
-    """`tail`: the abdomen set back in every clip but the run; `run_clear`: (reach, splay, dip, wide, small) of the run;
+def _clips(walk, run, raised=0.0, cradle=CRADLE, tail=0.0, run_clear=UNTOUCHED, neck=0.0, tilt=0.0):
+    """`tail`: the abdomen set back in every clip but the run; `run_clear`: the values of UNTOUCHED for the run;
     `neck`: the head set higher in every clip (metres); `tilt`: the abdomen turned (degrees) in every clip but the run."""
-    moves = walking((_idle(raised, tail), 96), (_gait(*walk, raised=raised, tail=tail), 32),
-                    (_gait(*run, raised=raised, running=1.0, reach=run_clear[0], splay=run_clear[1], dip=run_clear[2], wide=run_clear[3], small=run_clear[4]), 16))
+    moves = walking((_idle(raised, tail), 96), (_gait(*walk, raised=raised, clear={"tail": tail}), 32),
+                    (_gait(*run, raised=raised, running=1.0, clear=run_clear), 16))
     moves = moves + [("Carry", _carry(*cradle, tail), 96)]
     return [(name, _forward(move, neck, 0.0 if name == "Run" else tilt), frames) for name, move, frames in moves]
 
@@ -366,7 +383,7 @@ def insectoid_1():
         _leg(b, s, side, 0.9, 0.3, shell, joint, 1.0)
     for side, s in SIDES:          # the hand points: bones with nothing on them, kept last in the file's list of bones
         b.empty(f"HandSlot_{side}", f"Fore_{side}", (s * 0.28, -0.501, 1.782))
-    return b, _clips((0.56, 0.13, 0.62, 4.0, 0.06, 0.02, 14.0), (1.15, 0.34, 0.36, 18.0, 0.11, 0.06, 36.0), run_clear=(0.03, 0.0, 0.0, 0.0, 0.0)) + playable()[0]
+    return b, _clips((0.56, 0.13, 0.62, 4.0, 0.06, 0.02, 14.0), (1.15, 0.34, 0.36, 18.0, 0.11, 0.06, 36.0), run_clear={"reach": 0.03}) + playable()[0]
 
 
 def insectoid_2():
@@ -388,7 +405,7 @@ def insectoid_2():
             flow(p, CLAW, ((s * 0.66, -0.55, 1.5), (s * 0.73, -0.8, 1.34), (s * 0.74, -0.9, 1.04), (s * 0.69, -0.86, 0.66)), ((0.03, 0.07), (0.028, 0.095), (0.02, 0.075), 0.003), n=6, steps=1)
         _small_arm(b, s, side, (s * 0.16, -0.12, 1.22), (s * 0.2, -0.25, 1.07), (s * 0.085, -0.4, 1.08), joint)
         _leg(b, s, side, 0.93, 0.38, shell, joint, 1.3)
-    return b, _clips((0.56, 0.13, 0.64, 3.0, 0.07, 0.022, 10.0), (1.1, 0.32, 0.38, 15.0, 0.12, 0.055, 28.0), run_clear=(0.03, -12.0, 0.0, 0.0, 19.0))
+    return b, _clips((0.56, 0.13, 0.64, 3.0, 0.07, 0.022, 10.0), (1.1, 0.32, 0.38, 15.0, 0.12, 0.055, 28.0), run_clear={"reach": 0.03, "splay": -12.0, "small": 19.0})
 
 
 def insectoid_3():
@@ -415,7 +432,7 @@ def insectoid_3():
         _small_arm(b, s, side, (s * 0.12, -0.28, 0.86), (s * 0.09, -0.45, 0.66), (s * 0.06, -0.59, 0.64), joint)
         _leg(b, s, side, 0.75, 0.36, shell, joint, 1.2)
     return b, _clips((0.42, 0.11, 0.65, 2.0, 0.05, 0.016, 8.0), (0.66, 0.09, 0.44, 4.0, 0.04, 0.03, 22.0), raised=14.0, cradle=(-26.0, -34.0, 0.0), tail=0.03,
-                     run_clear=(0.0, -18.0, 14.0, 8.0, 0.0), neck=-0.005, tilt=-12.0)
+                     run_clear={"splay": -18.0, "dip": 14.0, "wide": 8.0}, neck=-0.005, tilt=-12.0)
 
 
 MODELS = {"insectoid_1": insectoid_1, "insectoid_2": insectoid_2, "insectoid_3": insectoid_3}
