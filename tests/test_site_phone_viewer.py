@@ -25,7 +25,8 @@ class PhoneViewer(unittest.TestCase):
         # .viewer.max too: the desktop rules for an expanded viewer are stronger than a plain .viewer here.
         for selector in (".viewer", ".viewer.max"):
             self.assertRegex(self.NARROW[selector], r"overflow:\s*hidden", selector)
-            self.assertRegex(self.NARROW[selector], r"height:\s*100dvh", selector)
+            self.assertRegex(self.NARROW[selector], r"height:\s*100vh;\s*height:\s*100dvh", selector)      # the first for browsers without dvh
+            self.assertRegex(self.NARROW[selector], r"display:\s*flex", selector)
         for selector in (".panel", ".viewer.max .panel"):
             self.assertRegex(self.NARROW[selector], r"overflow:\s*auto", selector)
             self.assertRegex(self.NARROW[selector], r"min-height:\s*0", selector)
@@ -34,6 +35,10 @@ class PhoneViewer(unittest.TestCase):
         for selector, most in ((".stage", 45), (".viewer.max .stage", 60)):
             share = re.findall(r"flex(?:-basis)?:\s*(?:0 0 )?(\d+)%", self.NARROW[selector])[-1]
             self.assertLessEqual(int(share), most, selector)
+
+    def test_the_model_shrinks_again_after_it_was_expanded(self):
+        for selector in (".stage", ".viewer.max .stage"):       # without it the canvas holds the stage at its bigger size
+            self.assertRegex(self.NARROW[selector], r"min-height:\s*0", selector)
 
     def test_a_phone_on_its_side_has_the_model_beside_the_settings(self):
         for selector in (".viewer", ".viewer.max"):
