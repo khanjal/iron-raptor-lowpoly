@@ -138,6 +138,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 36. **Planted feet are on the floor and still in every clip** (2 mm and 5 mm): solve the leg to the foot (`clip_kit.plant`), key linear, and check every mesh of every outfit.
 37. **A test reads every mesh.** A GLB with outfits has one mesh each; `meshes[0]` leaves the others unchecked.
 38. **Hanging hair stays on the back** when the head turns: weight it to the head only above the collar, and keep it clear of a collar.
+39. **A walk lands on a straight leg.** Keeping feet still with flat soles and low hips reads as creeping: heel strike, roll to the toes (the contact goes back with the floor, not the ankle), knees under 20 degrees at strike and mid-stance, hips rising over each foot (`gp_clips.walking`, `GAITS`).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

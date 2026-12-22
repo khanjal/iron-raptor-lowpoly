@@ -231,13 +231,21 @@ class PeopleJoints(unittest.TestCase):
                     shift = tuple(b - a for a, b in zip(start, keys[key]))
                     self.assertEqual(off_the_eye(model, own, rest, eye, shift), [], f"{name} {eye} key {key}")
 
+    def test_a_walk_lands_and_stands_on_a_straight_leg(self):
+        for name, model in self.models.items():
+            for side in "lr":
+                strikes, under = knees(model, side)
+                self.assertTrue(strikes, f"{name} {side}")
+                self.assertLess(max(*strikes, 0.0), 20.0, f"{name} {side} knee at heel strike")
+                self.assertLess(under, 20.0, f"{name} {side} knee at mid-stance")
+
     def test_the_drawn_details_are_seen(self):
         """Buttons, straps, lapels and pocket seams: what is seen from the front at each of these places is the detail, not what it lies on."""
         spots = {"GP_FbiAgentF_01#0": [("straw", 0.0, z) for z in (1.11, 1.22, 1.33)],
                  "GP_FarmerSpouse_01#0": [("wood_dark", x, z) for x in (.079, -.079) for z in (1.32, 1.40, 1.46)],
                  "GP_FbiAgent_01#0": [("rubber", x, z) for x in (.090, -.090) for z in (1.38, 1.42)],
                  "GP_Mib_01#0": [("rubber", x, z) for x in (.090, -.090) for z in (1.38, 1.42)],
-                 "GP_Deputy_01#0": [("leather_brown", x, z) for x in (.060, -.060) for z in (1.266, 1.345)]}
+                 "GP_Deputy_01#0": [("khaki_dark", x, z) for x in (.060, -.060) for z in (1.266, 1.345)]}
         for name, wanted in spots.items():
             for colour, x, z in wanted:
                 self.assertEqual(front_swatch(self.models[name], x, z), colour, f"{name} at {x}, {z}")
@@ -307,39 +315,61 @@ def off_the_eye(model, own, rest, eye, shift):
 
 
 def foot_faults(model, clip):
-    """(the lowest any foot point goes, the highest the lower foot's lowest point gets, how far a planted foot strays), in metres."""
+    """(the lowest any foot point goes, the highest the lower foot's lowest point gets, how far a planted foot's contact slides), in metres."""
     feet = {side: [i for i, bone in enumerate(model.lead) if bone in (f"foot_{side}", f"ball_{side}")] for side in "lr"}
     soles = {side: min(model.points[i][1] for i in own) for side, own in feet.items()}
     keys = model.model.keys(clip)
-    sunk, lifted, planted = 0.0, 0.0, {side: [] for side in "lr"}
+    sunk, lifted, down = 0.0, 0.0, {side: [] for side in "lr"}
     for key in range(keys - 1):
         matrices = model.model.pose(clip, key)
-        low = {side: model.lowest(matrices, own) - soles[side] for side, own in feet.items()}
+        points = model.skinned(matrices)
+        low = {side: min(points[i][1] for i in own) - soles[side] for side, own in feet.items()}
         sunk, lifted = min(sunk, *low.values()), max(lifted, min(low.values()))
         for side in "lr":
             if low[side] < .0015:
-                ankle = glbrig.apply(matrices[model.model.names.index(f"foot_{side}")], model.at(f"foot_{side}"))
-                planted[side].append((key, ankle[0], ankle[2]))
-    return sunk, lifted, max(strayed(run, clip == "Walk") for run in planted.values())
+                down[side].append((key, [(points[i][0], points[i][1] - soles[side], points[i][2]) for i in feet[side]]))
+    return sunk, lifted, max(slid(run, clip == "Walk") for run in down.values())
 
 
-def strayed(samples, walking):
-    """How far the (key, x, z) of one planted foot are from standing still, or, walking, from going back at one even speed."""
+def slid(samples, walking):
+    """How far the sole's contact with the floor moves over it, from [(key, the foot's points)] of the keys the foot is down. From one key to the next the
+    contact is the point nearest the floor at both; walking, the floor goes back at one even speed."""
     if not samples:
         return 1.0
-    sides = [x for _key, x, _z in samples]
-    worst = max(sides) - min(sides)
-    if not walking:
-        along = [z for _key, _x, z in samples]
-        return max(worst, max(along) - min(along))
-    steps = [(b[2] - a[2]) for a, b in zip(samples, samples[1:]) if b[0] == a[0] + 1]
-    speed = sorted(steps)[len(steps) // 2]
-    offs, start = [], None
-    for before, now in zip([None, *samples], samples):
-        if before is None or now[0] != before[0] + 1:
-            start = now
-        offs.append(now[2] - start[2] - speed * (now[0] - start[0]))
-    return max(worst, max(offs) - min(offs))
+    moves = []
+    for (before, was), (after, now) in zip(samples, samples[1:]):
+        if after != before + 1:
+            continue
+        at = min(range(len(was)), key=lambda i: max(was[i][1], now[i][1]))
+        moves.append((now[at][0] - was[at][0], now[at][2] - was[at][2], after))
+    speed = sorted(move[1] for move in moves)[len(moves) // 2] if walking else 0.0
+    worst, x, z, last = 0.0, 0.0, 0.0, None
+    for side_step, along, key in moves:
+        if last is None or key != last + 1:
+            x, z = 0.0, 0.0
+        x, z, last = x + side_step, z + along - speed, key
+        worst = max(worst, abs(x), abs(z))
+    return worst
+
+
+def knees(model, side):
+    """The knee's bend (degrees) at each heel strike and mid-stance of a walk."""
+    feet = [i for i, bone in enumerate(model.lead) if bone in (f"foot_{side}", f"ball_{side}")]
+    sole = min(model.points[i][1] for i in feet)
+    keys = model.model.keys("Walk") - 1
+    states = []
+    for key in range(keys):
+        matrices = model.model.pose("Walk", key)
+        joint = {name: glbrig.apply(matrices[model.model.names.index(f"{name}_{side}")], model.at(f"{name}_{side}")) for name in ("thigh", "calf", "foot")}
+        thigh = [b - a for a, b in zip(joint["thigh"], joint["calf"])]
+        shin = [b - a for a, b in zip(joint["calf"], joint["foot"])]
+        cos = sum(a * b for a, b in zip(thigh, shin)) / math.hypot(*thigh) / math.hypot(*shin)
+        down = model.lowest(matrices, feet) - sole < .004
+        states.append((down, joint["foot"][2] - joint["thigh"][2], math.degrees(math.acos(min(1.0, cos)))))
+    strikes = [bend for k, (down, ahead, bend) in enumerate(states) if down and ahead > 0 and not states[k - 1][0]]
+    stance = [state for state in states if state[0]]
+    under = min(stance, key=lambda state: abs(state[1]))[2]
+    return strikes, under
 
 
 def front_swatch(model, x, z):

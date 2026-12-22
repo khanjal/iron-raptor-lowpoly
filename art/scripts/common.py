@@ -234,6 +234,7 @@ PALETTE = [
     ("shoe_black",   "1B1B1E"),   # 140 black shoes (black's colour)
     ("beard_grey",   "B9B6B0"),   # 141 a grey beard, apart from the hair
     ("tash_black",   "1F1A17"),   # 142 a black moustache, apart from the hair
+    ("khaki_dark",   "9F8459"),   # 143 the seams and plackets of a khaki shirt
 ]
 GRID = 16
 SWATCH_PX = 4

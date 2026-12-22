@@ -86,7 +86,7 @@ def tie(colour="metal_dark"):
 def badge(colour="gold"):
     """A shield on the left of the chest."""
     def draw(f, _head):
-        laid(f, ((.060, 1.395), (.100, 1.395), (.098, 1.355), (.080, 1.335), (.062, 1.355)), .006, colour, "spine_03")
+        laid(f, ((.062, 1.420), (.102, 1.420), (.100, 1.388), (.082, 1.372), (.064, 1.388)), .006, colour, "spine_03")
 
     return Piece(draw, (), ("badge",), LAYERS["worn"])
 

@@ -26,7 +26,7 @@ def inlay_front(f, start, x0, x1, low, high, colour):
 
 
 # a swatch a little darker, for the flaps and plackets of a shirt that is all one colour
-SHADE = {"tan_uniform": "leather_brown", "denim": "navy", "flannel": "barn_red", "paint_white": "concrete", "linen": "concrete"}
+SHADE = {"tan_uniform": "khaki_dark", "denim": "navy", "flannel": "barn_red", "paint_white": "concrete", "linen": "concrete"}
 
 
 def shirt_front(f, start, trim):
