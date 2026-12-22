@@ -1,0 +1,112 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GC_Pegboard_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {
+  "Hook1": {
+   "position": [
+    -0.44,
+    -0.11,
+    0.22
+   ],
+   "size": [
+    0.18,
+    0.12,
+    0.3
+   ],
+   "part": null
+  },
+  "Hook2": {
+   "position": [
+    -0.22,
+    -0.11,
+    0.22
+   ],
+   "size": [
+    0.18,
+    0.12,
+    0.3
+   ],
+   "part": null
+  },
+  "Hook3": {
+   "position": [
+    0.0,
+    -0.11,
+    0.22
+   ],
+   "size": [
+    0.18,
+    0.12,
+    0.3
+   ],
+   "part": null
+  },
+  "Hook4": {
+   "position": [
+    0.22,
+    -0.11,
+    0.22
+   ],
+   "size": [
+    0.18,
+    0.12,
+    0.3
+   ],
+   "part": null
+  },
+  "Hook5": {
+   "position": [
+    0.44,
+    -0.11,
+    0.22
+   ],
+   "size": [
+    0.18,
+    0.12,
+    0.3
+   ],
+   "part": null
+  },
+  "Hook6": {
+   "position": [
+    -0.33,
+    -0.11,
+    -0.11
+   ],
+   "size": [
+    0.18,
+    0.12,
+    0.32
+   ],
+   "part": null
+  },
+  "Hook7": {
+   "position": [
+    0.11,
+    -0.11,
+    -0.11
+   ],
+   "size": [
+    0.18,
+    0.12,
+    0.32
+   ],
+   "part": null
+  },
+  "Hook8": {
+   "position": [
+    0.33,
+    -0.11,
+    -0.11
+   ],
+   "size": [
+    0.18,
+    0.12,
+    0.32
+   ],
+   "part": null
+  }
+ }
+}
