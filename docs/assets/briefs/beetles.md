@@ -8,9 +8,7 @@ Written for the leg and ladybug rework. US reference. Sizes are the ranges given
 
 Three legs a side, **all from the thorax**: a pair on each of the prothorax, mesothorax and metathorax, so they come out of the *underside* in a tight group
 under the front half of the body, not along the whole length. Each leg is a thigh (femur) that goes out and slightly up from the hip to the knee, and a
-shin (tibia) that goes down and out to the foot; the front pair reaches forward, the hind pair back. The numbers live in `art/scripts/insect_legs.py`
-(one place for the body shapes and the legs, plain Python so `tests/test_insect_legs.py` can check hips, knees and feet without Blender): each hip sits
-just inside the lowest body shape over it, each knee is clear of the body, each foot stands on z = 0.
+shin (tibia) that goes down and out to the foot; the front pair reaches forward, the hind pair back. The numbers live in `art/scripts/insects_beetles.py` (`walker_legs`); `tests/test_insects.py` checks that every model stands on the floor. Each hip is sunk into the body and each foot stands on z = 0.
 
 Before: the legs hung from points along the whole body (hip heights guessed, front legs under the head, hind legs under the abdomen), some hips floated
 below the shell (firefly) and the ladybug's six legs spread over the wing covers.

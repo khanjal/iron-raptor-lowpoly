@@ -91,9 +91,8 @@ def build_entry(aid, a, meta, inter, groups):
         if role not in meta["part_nodes"]:
             raise ValueError(f"{aid}: part {role} is in interactions.json but not in the GLB")
         parts[role] = convert_part(p)
-    chosen = {c["node"] for g in meta.get("options") or [] for c in g["choices"]}    # an option's meshes are shown or hidden, not moved
     for role in meta["part_nodes"]:
-        if role not in parts and role not in chosen:
+        if role not in parts:
             raise ValueError(f"{aid}: node {role} is a child mesh but interactions.json has no part for it")
     entry = {
         "id": aid, "name": a["name"], "type": a["type"], "tags": sorted(set(a["tags"])),
@@ -142,8 +141,7 @@ def apply_paints(assets, paint_specs, entries, models=None):
 
 def apply_part_names(assets, entries=None):
     """Name the paintable parts after the area they colour where art/data/part_names.json says so: a part whose swatch has an entry for its model gets that name
-    "$main" names the lone colour of a single-colour model, or says which of a model's named parts is its main one (moved to the front, the one the common
-    colours repaint); without either, the first part stays "Main". Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
+    (the first part, the model's main colour, stays "Main" unless the entry has a "$main" name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
     entries = entries or paints_tool.palette_entries()
     names = paints_tool.part_names()
     for a in assets:
@@ -155,16 +153,12 @@ def apply_part_names(assets, entries=None):
 
 def name_parts(a, mapping, entries):
     """Rename one model's paintable parts after `mapping` (see apply_part_names); ValueError when two parts end up with the same name."""
-    parts = a.get("paintable") or []
-    for p in parts:
+    for i, p in enumerate(a.get("paintable") or []):
         sw = entries[p["swatch"]][0]
-        if sw in mapping:
+        if i == 0 and "$main" in mapping:
+            p["part"] = mapping["$main"]
+        elif i > 0 and sw in mapping:
             p["part"] = mapping[sw]
-    main = mapping.get("$main")
-    if main and len(parts) == 1:
-        parts[0]["part"] = main
-    elif main:
-        parts.sort(key=lambda p: p["part"] != main)     # stable: the others keep their order
     labels = [p["part"] for p in a.get("paintable") or []]
     if len(labels) != len(set(labels)):
         raise ValueError(f"{a['id']}: two parts called the same after part_names.json: {labels}")
