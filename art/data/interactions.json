@@ -11597,7 +11597,7 @@
       0.14
      ],
      "limit": -110,
-     "rest": -0.0
+     "rest": 0.0
     }
    },
    "slots": {
@@ -11605,12 +11605,25 @@
      "position": [
       0,
       0,
-      0.02
+      0.052
      ],
      "size": [
-      0.44,
-      0.18,
-      0.1
+      0.46,
+      0.19,
+      0.082
+     ],
+     "part": null
+    },
+    "Tray": {
+     "position": [
+      -0.12,
+      0.054,
+      0.114
+     ],
+     "size": [
+      0.22,
+      0.07,
+      0.028
      ],
      "part": null
     }
@@ -13134,6 +13147,193 @@
       0.31
      ],
      "limit": 105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GS_Skateboard_01": {
+   "parts": {
+    "WheelsFront": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.23,
+      0.029
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "WheelsRear": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.23,
+      0.029
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GT_BenchVise_01": {
+   "parts": {
+    "MovingJaw": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.04,
+      0.056
+     ],
+     "limit": -0.04,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GT_CordReel_01": {
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.15
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GT_HandTruck_01": {
+   "parts": {
+    "Wheels": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.06,
+      0.0,
+      0.1
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GT_PaintCan_01": {
+   "parts": {
+    "Lid": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.176
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.145
+     ],
+     "size": [
+      0.13,
+      0.13,
+      0.05
+     ],
+     "part": null
+    }
+   }
+  },
+  "GT_PruningShears_01": {
+   "parts": {
+    "CuttingBlade": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0078
+     ],
+     "limit": 17,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GT_Sprinkler_01": {
+   "parts": {
+    "SprayBar": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.042
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GT_ToiletBrush_01": {
+   "parts": {
+    "Brush": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "limit": 0.28,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GT_WateringCan_01": {
+   "parts": {},
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.13
+     ],
+     "size": [
+      0.15,
+      0.13,
+      0.22
+     ],
+     "part": null
+    }
+   }
+  },
+  "GT_WorkLight_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.035,
+      0.14
+     ],
+     "limit": -35,
      "rest": 0.0
     }
    },

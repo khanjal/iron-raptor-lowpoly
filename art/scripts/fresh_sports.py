@@ -1,0 +1,327 @@
+"""Sports equipment drawn again from scratch (the balls are another file's work): puck, base, home plate, bats, glove, cone, dumbbell,
+frisbee, golf clubs, helmet, hockey stick, skateboard and tennis racket.
+
+Run through tools/build_site_assets.py, group "fresh_sports".
+"""
+
+from math import cos, pi, radians, sin
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fresh_lib as lib
+from fresh_lib import Prop, block, chamfered, common, frame, lathe, prism, skin, sweep, tube
+
+WOOD = "wood_light"
+STEEL = "metal_galv"
+IRON = "metal_dark"
+BLACK = "black"
+WHITE = "label_white"
+BLUE = "truck_blue"
+LEATHER = "leather_brown"
+SUEDE = "fabric_brown"
+ORANGE = "basket_orange"
+RED = "cloth_red"
+
+PIECES, piece = lib.registry()
+
+
+@piece("HockeyPuck")
+def hockey_puck():
+    p = Prop("GS_HockeyPuck_01")
+    lathe(p, BLACK, [(0.0, 0.0345), (0.003, 0.038), (0.0075, 0.038), (0.009, 0.0362), (0.0115, 0.038), (0.014, 0.0362), (0.0165, 0.038),
+                     (0.022, 0.038), (0.0254, 0.0345)], n=18)
+    return p
+
+
+@piece("BaseballBase")
+def baseball_base():
+    """A padded base: a soft square with sloping sides and a stitched top panel."""
+    p = Prop("GS_BaseballBase_01")
+    prism(p, WHITE, chamfered(0, 0, 0.19, 0.19, 0.025), 0.0, 0.032, bevel=0.006)
+    ring = lambda half, cut, z: [(u, v, z) for u, v in chamfered(0, 0, half, half, cut)]
+    skin(p, WHITE, [ring(0.175, 0.03, 0.028), ring(0.166, 0.034, 0.066), ring(0.14, 0.04, 0.08)])
+    frame(p, WHITE, chamfered(0, 0, 0.125, 0.125, 0.035), chamfered(0, 0, 0.11, 0.11, 0.03), 0.078, 0.0815, bevel=0.001)
+    return p
+
+
+@piece("HomePlate")
+def home_plate():
+    """The five-sided plate with a wide bevelled edge and a flat white face."""
+    p = Prop("GS_HomePlate_01")
+    pts = [(-0.216, -0.216), (0.216, -0.216), (0.216, 0.0), (0.0, 0.216), (-0.216, 0.0)]
+    skin(p, WHITE, [[(x * s, y * s, z) for x, y in pts] for s, z in ((1.0, 0.0), (1.0, 0.008), (0.9, 0.025))])
+    return p
+
+
+BAT = [(-0.43, 0.022), (-0.422, 0.028), (-0.404, 0.026), (-0.388, 0.0135), (-0.14, 0.0135), (0.06, 0.022), (0.2, 0.031), (0.4, 0.033),
+       (0.424, 0.029), (0.43, 0.018)]
+
+
+def option(p, group, choice, default, order, build):
+    """Add one choice of an option group as its own mesh (the viewer shows one at a time): build(p) draws it."""
+    role = f"{group}{choice}"
+    with p.part(role, kind="option", limit=0):
+        build(p)
+    p.choices[role] = (group, choice, default, order)
+
+
+class Chooser(Prop):
+    """A prop with option groups: the meshes made by `option` are tagged for common.option_groups and are not moving parts."""
+
+    def __init__(self, name):
+        super().__init__(name)
+        self.choices = {}
+
+    def finish(self, collection_name=None):
+        obj, coll = super().finish(collection_name)
+        for o in coll.all_objects:
+            tag = self.choices.get(common.plain(o.name))
+            if tag:
+                o["option_group"], o["option"], o["option_default"], o["option_order"] = tag
+        entry = lib.props_lib.INTERACTIONS.get(self.name, {})
+        for role in self.choices:
+            entry.get("parts", {}).pop(role, None)
+        if not any(entry.get(k) for k in ("parts", "slots", "emitters", "traits")):
+            lib.props_lib.INTERACTIONS.pop(self.name, None)
+        return obj, coll
+
+
+@piece("BaseballBat")
+def baseball_bat():
+    """A bat lying along X: flared knob, taped handle, long taper to the barrel; a bright end cap (the wooden bat is a paint preset)."""
+    p = Prop("GS_BaseballBat_Metal_01")
+    z = 0.0314
+
+    def turned(colour, stations):
+        lathe(p, colour, stations, centre=(0, z), axis="x", n=10)
+    turned("rubber", BAT[:4] + [(-0.386, 0.0142), (-0.17, 0.0142), (-0.165, 0.012)])
+    for k in range(4):                                                          # the spiral of the grip tape
+        x = -0.36 + k * 0.05
+        turned("rubber", [(x, 0.0138), (x + 0.008, 0.0154), (x + 0.016, 0.0138)])
+
+    turned(BLUE, [(-0.18, 0.0128)] + BAT[4:])
+    turned(STEEL, [(0.02, 0.0215), (0.045, 0.0234)])
+    turned(BLACK, [(0.424, 0.0295), (0.4305, 0.019)])
+    return p
+
+
+@piece("BaseballGlove")
+def baseball_glove():
+    """A fielder's glove lying palm up: four thick fingers fanned from a cupped palm, a long thumb, a laced web between them and a
+    wrist strap."""
+    p = Prop("GS_BaseballGlove_01")
+    palm = [(-0.085, -0.14), (0.05, -0.14), (0.094, -0.05), (0.09, 0.09), (-0.07, 0.095), (-0.105, 0.02), (-0.11, -0.07)]
+    prism(p, LEATHER, palm, 0.0, 0.03, bevel=0.01)
+    prism(p, SUEDE, [(-0.06, -0.085), (0.035, -0.085), (0.06, -0.01), (0.05, 0.055), (-0.04, 0.06), (-0.075, -0.01)], 0.027, 0.035, bevel=0.003)
+    fingers = [(0.066, 0.078, 0.222), (0.022, 0.024, 0.298), (-0.025, -0.038, 0.314), (-0.068, -0.103, 0.255)]
+    for x, tip_x, tip_y in fingers:
+        mid = ((x + tip_x) / 2, (0.05 + tip_y) / 2 + 0.01, 0.025)
+        sweep(p, LEATHER, [(x, 0.04, 0.022), mid, (tip_x, tip_y - 0.02, 0.033), (tip_x * 0.97, tip_y, 0.047)], [0.0235, 0.022, 0.02, 0.013], n=8)
+    for (x0, t0, y0), (x1, t1, y1) in zip(fingers, fingers[1:]):
+        y = min(y0, y1) - 0.055
+        sweep(p, WOOD, [((x0 + t0) / 2, y, 0.043), ((x1 + t1) / 2, y, 0.043)], 0.005, n=4)
+    sweep(p, LEATHER, [(-0.07, -0.1, 0.031), (-0.145, -0.04, 0.03), (-0.19, 0.06, 0.035), (-0.195, 0.14, 0.047)], [0.033, 0.03, 0.025, 0.017], n=8)
+    for k in range(4):                                                          # the web: laces from the thumb to the first finger
+        y = 0.045 + k * 0.038
+        sweep(p, SUEDE, [(-0.187, y, 0.04), (-0.085, y + 0.02, 0.033)], 0.008, n=4)
+    sweep(p, SUEDE, [(-0.19, 0.04, 0.045), (-0.19, 0.15, 0.052), (-0.14, 0.2, 0.05), (-0.09, 0.21, 0.04)], 0.009, n=4)
+    block(p, SUEDE, (-0.09, -0.175, 0.004), (0.055, -0.125, 0.052), cut=0.012)
+    block(p, "wood_dark", (-0.05, -0.172, 0.05), (0.015, -0.13, 0.058), cut=0.006)
+    return p
+
+
+@piece("TrainingCone")
+def training_cone():
+    """A marker cone: a square foot, a hollow cone and two reflective white bands."""
+    p = Prop("GS_TrainingCone_01")
+    prism(p, ORANGE, chamfered(0, 0, 0.12, 0.12, 0.025), 0.0, 0.02, bevel=0.004)
+    lathe(p, ORANGE, [(0.012, 0.085), (0.03, 0.078), (0.3, 0.022), (0.3, 0.014), (0.022, 0.0693)], n=14)
+    r = lambda z: 0.078 + (0.022 - 0.078) * (z - 0.03) / 0.27
+    for z0, z1 in ((0.12, 0.175), (0.205, 0.235)):
+        lathe(p, WHITE, [(z0, r(z0) + 0.0015), (z1, r(z1) + 0.0015), (z1, r(z1) - 0.002), (z0, r(z0) - 0.002)], n=14, wrap=True)
+    return p
+
+
+@piece("Dumbbell")
+def dumbbell():
+    """A hex dumbbell: two six-sided rubber heads resting on a flat, chrome collars and a grip swelling in the middle."""
+    p = Prop("GS_Dumbbell_01")
+    z = 0.052
+    for side in (-1, 1):
+        tube(p, BLACK, "x", [(side * 0.062, 0.05, 0.05, 0, z), (side * 0.072, 0.06, 0.06, 0, z), (side * 0.12, 0.06, 0.06, 0, z),
+                             (side * 0.13, 0.05, 0.05, 0, z)], n=6)
+        lathe(p, STEEL, [(side * 0.046, 0.022), (side * 0.064, 0.028)], centre=(0, z), axis="x", n=10)
+        lathe(p, STEEL, [(side * 0.128, 0.024), (side * 0.134, 0.018)], centre=(0, z), axis="x", n=6)
+    lathe(p, IRON, [(-0.05, 0.014), (-0.02, 0.0175), (0.02, 0.0175), (0.05, 0.014)], centre=(0, z), axis="x", n=10)
+    return p
+
+
+@piece("Frisbee")
+def frisbee():
+    """A flying disc: a domed top with a raised ring, a thick curved rim and a hollow underside."""
+    p = Prop("GS_Frisbee_01")
+    lathe(p, BLUE, [(0.0215, 0.004), (0.02, 0.092), (0.012, 0.114), (0.0, 0.119), (0.0, 0.125), (0.009, 0.13), (0.02, 0.126), (0.026, 0.112),
+                    (0.028, 0.09), (0.0318, 0.084), (0.0285, 0.076), (0.0305, 0.035), (0.031, 0.004)], n=22)
+    return p
+
+
+@piece("GolfClub")
+def golf_club():
+    """A golf club lying along X: grip, steel shaft and a hosel into a driver head or an angled iron."""
+    p = Chooser("GS_GolfClub_01")
+    sweep(p, BLACK, [(-0.575, 0, 0.0125), (-0.565, 0, 0.0125), (-0.31, 0, 0.0125)], [0.0125, 0.0115, 0.009], n=8)
+    sweep(p, STEEL, [(-0.32, 0, 0.0125), (0.47, 0, 0.016)], [0.0075, 0.006], n=6)
+
+    def driver(q):
+        sweep(q, IRON, [(0.455, 0, 0.016), (0.505, 0.008, 0.022)], 0.009, n=6)
+        rings = [(0.482, 0.022, 0.014, 0.018, 0.022), (0.498, 0.048, 0.029, 0.022, 0.03), (0.54, 0.052, 0.03, 0.022, 0.03),
+                 (0.566, 0.042, 0.027, 0.02, 0.029)]
+        tube(q, IRON, "x", rings, n=10)
+        block(q, STEEL, (0.562, -0.016, 0.009), (0.572, 0.056, 0.05), cut=0.004)
+        block(q, WHITE, (0.522, 0.015, 0.058), (0.534, 0.027, 0.0615))
+
+    def iron(q):
+        sweep(q, STEEL, [(0.455, 0, 0.016), (0.51, 0.006, 0.017)], 0.0085, n=6)
+        face = [(0.5, -0.006), (0.524, -0.012), (0.56, 0.04), (0.554, 0.075), (0.524, 0.062), (0.5, 0.012)]
+        prism(q, STEEL, face, 0.004, 0.024, bevel=0.004)
+        for k in range(3):
+            y = 0.016 + k * 0.013
+            sweep(q, IRON, [(0.515, y, 0.024), (0.546, y, 0.024)], 0.0026, n=4)
+    option(p, "Head", "Driver", True, 0, driver)
+    option(p, "Head", "Iron", False, 1, iron)
+    return p
+
+
+def helmet_point(azimuth, level, inner):
+    """A point on the helmet's shell: `azimuth` in degrees round from the front (-Y), `level` 0 (bottom rim) to 5 (crown)."""
+    z, hx, hy = [(0.0, 0.118, 0.122), (0.06, 0.14, 0.141), (0.115, 0.143, 0.147), (0.17, 0.138, 0.14), (0.218, 0.11, 0.112),
+                 (0.249, 0.045, 0.05)][level]
+    if inner:
+        z, hx, hy = min(z, 0.237), hx - 0.012, hy - 0.012
+    a = radians(azimuth)
+    return (hx * sin(a), 0.0 - hy * cos(a), z)
+
+
+OPEN_FACE = (-45.0, -22.5, 0.0, 22.5)
+
+
+def helmet_shell(p):
+    """A thick shell, open underneath and at the face; the same grid inside and out, joined along every open edge."""
+    azimuths = [-180 + k * 22.5 for k in range(16)]
+    cells = {(i, j) for i in range(16) for j in range(5) if not (j < 3 and azimuths[i] in OPEN_FACE)}
+    bm, lining = p._bm(BLUE), p._bm(BLACK)
+    made = {}
+
+    def vert(i, j, inner, mesh=None):
+        mesh = mesh or (lining if inner else bm)
+        key = (i % 16, j, inner, mesh is bm)
+        if key not in made:
+            made[key] = mesh.verts.new(helmet_point(azimuths[i % 16], j, inner))
+        return made[key]
+    for i, j in sorted(cells):
+        corners = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+        bm.faces.new([vert(a, b, False) for a, b in corners])
+        lining.faces.new([vert(a, b, True) for a, b in reversed(corners)])
+        neighbours = [(i, j - 1), ((i + 1) % 16, j), (i, j + 1), ((i - 1) % 16, j)]
+        for k, neighbour in enumerate(neighbours):
+            a, b = corners[k], corners[(k + 1) % 4]
+            if neighbour not in cells and neighbour[1] != 5:
+                bm.faces.new((vert(*b, False), vert(*a, False), vert(*a, True, bm), vert(*b, True, bm)))
+    for inner in (False, True):
+        ring = [vert(i, 5, inner) for i in range(16)]
+        (lining if inner else bm).faces.new(ring[::-1] if inner else ring)
+
+
+@piece("FootballHelmet")
+def football_helmet():
+    """A hollow football helmet sized to the people's heads: a round blue shell, a white crown stripe, ear holes and a bar face mask."""
+    p = Prop("GS_FootballHelmet_01")
+    helmet_shell(p)
+    stripe = [(0, -0.147, 0.17), (0, -0.114, 0.215), (0, -0.051, 0.243), (0, 0.04, 0.244), (0, 0.112, 0.214), (0, 0.141, 0.17),
+              (0, 0.148, 0.115)]
+    sweep(p, WHITE, stripe, 0.0085, n=4)
+    for side in (-1, 1):
+        lathe(p, BLACK, [(side * 0.135, 0.028), (side * 0.148, 0.024)], centre=(0.01, 0.09), axis="x", n=10)
+        lathe(p, STEEL, [(side * 0.148, 0.008), (side * 0.156, 0.006)], centre=(0.01, 0.09), axis="x", n=6)
+        sweep(p, STEEL, [(side * 0.128, -0.06, 0.115), (side * 0.105, -0.145, 0.098), (side * 0.06, -0.171, 0.094), (0, -0.173, 0.093)],
+              0.006, n=5)
+        sweep(p, STEEL, [(side * 0.115, -0.07, 0.045), (side * 0.092, -0.14, 0.046), (side * 0.052, -0.168, 0.046), (0, -0.171, 0.046)],
+              0.006, n=5)
+        sweep(p, STEEL, [(side * 0.055, -0.168, 0.045), (side * 0.062, -0.17, 0.095)], 0.0055, n=5)
+    sweep(p, STEEL, [(0, -0.171, 0.043), (0, -0.173, 0.096)], 0.0055, n=5)
+    return p
+
+
+@piece("HockeyStick")
+def hockey_stick():
+    """A stick lying on its side: taped butt end, long shaft, a heel and a curved blade with tape round it."""
+    p = Prop("GS_HockeyStick_01")
+    block(p, WOOD, (-0.76, -0.012, 0.002), (0.55, 0.018, 0.027), cut=0.004)
+    block(p, BLACK, (-0.55, -0.0126, 0.0015), (0.35, 0.0186, 0.0275), cut=0.0042)
+    block(p, WHITE, (-0.762, -0.015, 0.0), (-0.68, 0.021, 0.029), cut=0.006)
+    blade = [(0.54, 0.018), (0.54, -0.012), (0.62, -0.038), (0.72, -0.072), (0.81, -0.093), (0.873, -0.104), (0.868, -0.05), (0.79, -0.028),
+             (0.7, -0.004), (0.61, 0.022)]
+    prism(p, WOOD, blade, 0.004, 0.025, bevel=0.003)
+    for k in range(5):
+        x, y = 0.67 + k * 0.038, -0.056 - k * 0.0105
+        sweep(p, WHITE, [(x + 0.006, y - 0.0085, 0.0258), (x + 0.026, y + 0.0385, 0.0258)], 0.0065, n=4)
+    return p
+
+
+def deck_ring(y, half, z):
+    return [(u, y, z + v) for u, v in ((-half, 0.004), (-half * 0.6, -0.006), (half * 0.6, -0.006), (half, 0.004), (half, 0.011),
+                                       (half * 0.6, 0.003), (-half * 0.6, 0.003), (-half, 0.011))]
+
+
+@piece("Skateboard")
+def skateboard():
+    """A popsicle deck with rounded, kicked-up nose and tail and a concave middle, black grip tape, bright trucks and turning wheels."""
+    p = Prop("GS_Skateboard_01")
+    outline = [(-0.376, 0.048, 0.108), (-0.35, 0.095, 0.1), (-0.29, 0.113, 0.074), (-0.22, 0.113, 0.072), (0.22, 0.113, 0.072),
+               (0.29, 0.113, 0.074), (0.35, 0.095, 0.1), (0.376, 0.048, 0.108)]
+    skin(p, RED, [deck_ring(y, half, z) for y, half, z in outline])
+    top = [(y * 0.94, half * 0.88, z) for y, half, z in outline]
+    skin(p, BLACK, [[(u, y, z + v) for u, v in ((-h, 0.0095), (-h * 0.6, 0.0025), (h * 0.6, 0.0025), (h, 0.0095), (h, 0.0125),
+                                                (h * 0.6, 0.0055), (-h * 0.6, 0.0055), (-h, 0.0125))] for y, h, z in top])
+    for y, name in ((-0.23, "WheelsFront"), (0.23, "WheelsRear")):
+        block(p, STEEL, (-0.028, y - 0.035, 0.056), (0.028, y + 0.035, 0.068), cut=0.006)
+        sweep(p, STEEL, [(0, y, 0.062), (0, y, 0.03)], [0.016, 0.01], n=6)
+        lathe(p, STEEL, [(-0.092, 0.007), (0.092, 0.007)], centre=(y, 0.029), axis="x", n=6)
+        with p.part(name, pivot=(0, y, 0.029), kind="spin", axis="x", limit=360):
+            for side in (-1, 1):
+                lathe(p, WHITE, [(side * 0.076, 0.022), (side * 0.082, 0.029), (side * 0.106, 0.029), (side * 0.113, 0.02)], centre=(y, 0.029),
+                      axis="x", n=8)
+                lathe(p, IRON, [(side * 0.111, 0.009), (side * 0.116, 0.007)], centre=(y, 0.029), axis="x", n=6)
+    return p
+
+
+@piece("TennisRacket")
+def tennis_racket():
+    """A racket lying flat: an oval hoop, a grid of thin strings you can see through, a split throat and a wrapped eight-sided grip."""
+    p = Prop("GS_TennisRacket_01")
+    hx, hy, cy, z = 0.129, 0.169, 0.17, 0.0105
+    hoop = [(hx * cos(2 * pi * k / 20), cy + hy * sin(2 * pi * k / 20), z) for k in range(16)]
+    sweep(p, BLUE, hoop, 0.0105, n=4, closed=True)
+    sweep(p, BLACK, hoop[2:7], 0.0112, n=4)
+    for k in range(-4, 5):
+        x = k * 0.024
+        half = hy * (1 - (x / hx) ** 2) ** 0.5 * 0.97
+        sweep(p, WHITE, [(x, cy - half, z), (x, cy + half, z)], 0.0017, n=3)
+    for k in range(-6, 7):
+        dy = k * 0.0235
+        half = hx * (1 - (dy / hy) ** 2) ** 0.5 * 0.97
+        sweep(p, WHITE, [(-half, cy + dy, z + 0.0012), (half, cy + dy, z + 0.0012)], 0.0017, n=3)
+    for side in (-1, 1):
+        sweep(p, BLUE, [(side * 0.07, 0.028, z), (side * 0.035, -0.04, z), (side * 0.008, -0.11, z)], 0.01, n=4)
+    sweep(p, BLUE, [(0, -0.085, z), (0, -0.19, z)], [0.01, 0.0105], n=6)
+    tube(p, BLACK, "y", [(-0.385, 0.019, 0.013, 0, z), (-0.19, 0.017, 0.012, 0, z), (-0.17, 0.014, 0.01, 0, z)], n=8)
+    for k in range(3):
+        y = -0.34 + k * 0.05
+        tube(p, BLACK, "y", [(y, 0.0182, 0.013, 0, z), (y + 0.006, 0.02, 0.0135, 0, z), (y + 0.012, 0.0182, 0.013, 0, z)], n=8)
+    tube(p, "rubber", "y", [(-0.4, 0.022, 0.0135, 0, z), (-0.382, 0.022, 0.0135, 0, z)], n=8)
+    return p
+
+
+if __name__ == "__main__":
+    lib.run(PIECES, "Sports")
