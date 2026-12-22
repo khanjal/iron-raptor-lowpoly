@@ -11,6 +11,7 @@ import props_lib
 from furniture_shapes import hinge_body, hinge_door, lid_hinge, BLACK, BROWN, DARK, GALV, GREEN, GREY, IRON, WHITE, WOOD, ajar, arc, extrude, floor, octagon, pad, tube
 
 SHELF = "Shelf"
+BRASS = "gold"
 COPPER = "copper"
 BOX_HIDE = "leather_brown"
 OFFICE_DARK = "office_dark"
@@ -148,7 +149,7 @@ def _cover_strip(p, colour, y, z):
 def _wardrobe_case(p, colour, trim):
     _feet(p, trim, 0.44, -0.23, 0.22)
     _case(p, colour, 0.98, -0.2766, 0.275, 0.045, 1.80, t=0.035)
-    p.box(trim, (0, -0.2646, 0.099), (0.915, 0.024, 0.05))                                  # the rail under the doors
+    p.box(trim, (0, -0.2646, 0.099), (0.91, 0.024, 0.05))                                  # the rail under the doors
     pad(p, trim, (0, 0.004, 1.815), (1.0, 0.56, 0.036), c=0.012, e=0.008)
     extrude(p, colour, [(-0.46, 1.832), (0.46, 1.832), (0.34, 1.875), (0.14, 1.90), (-0.14, 1.90), (-0.34, 1.875)], "y", -0.255, -0.215, bevel=0.008)
     p.box(colour, (0, -0.02, 0.585), (0.92, 0.49, 0.022))                                   # the shelf, and the rail over it
@@ -164,7 +165,7 @@ def wardrobe(p, a=0.0):
             _leaves(p, side * 0.49, WARDROBE_FRONT, side, WARDROBE_HINGES)
             x0, x1 = sorted((side * 0.49, side * 0.001))
             _leaf(p, WOOD, DARK, x0, x1, z, -0.2875)
-            _knob(p, DARK, side * 0.07, 0.96, -0.2985)
+            _knob(p, BRASS, side * 0.07, 0.96, -0.2985)
             if side < 0:
                 _cover_strip(p, DARK, -0.2875, z)
     p.slot("Rail", (0, 0, 0.98), (0.9, 0.4, 0.72))
@@ -183,7 +184,7 @@ def wardrobe_damaged(p, a=1.0):
         _leaves(p, -0.49, WARDROBE_FRONT, -1, WARDROBE_HINGES)
         _leaf(p, body, trim, -0.49, -0.001, z, -0.2875)
         _cover_strip(p, trim, -0.2875, z)
-        _knob(p, trim, -0.07, 0.96, -0.2985)
+        _knob(p, BRASS, -0.07, 0.96, -0.2985)
         p.box(body, (-0.25, -0.307, 0.62), (0.40, 0.012, 0.075), rot=(0, 14, 0))         # a splintered board nailed askew
     with _door(p, "DoorR", 0.49, z, WARDROBE_FRONT, 110, a):
         _leaves(p, 0.49, WARDROBE_FRONT, 1, WARDROBE_HINGES)
@@ -205,7 +206,7 @@ def nightstand(p, a=0.0):
     _feet(p, DARK, 0.19, -0.15, 0.17, h=0.036)
     _case(p, WOOD, 0.45, -0.1975, 0.215, 0.016, 0.555, t=0.028)
     pad(p, WOOD, (0, -0.001, 0.572), (0.48, 0.45, 0.036), c=0.02, e=0.008)
-    p.box(DARK, (0, -0.175, 0.337), (0.398, 0.045, 0.025))
+    p.box(DARK, (0, -0.175, 0.337), (0.394, 0.045, 0.025))
     for sx in (-1, 1):
         p.box(GALV, (sx * 0.1855, 0.005, 0.372), (0.023, 0.39, 0.014))                # the case's runners
     with p.part(DRAWER1, pivot=(0, -0.2, 0.435), kind="slide", axis="y", limit=-0.27, rest=-0.27 * ajar(DRAWER1) * a):
@@ -275,13 +276,13 @@ def chest(p, a=0.0):
     for sx in (-1, 1):
         p.box(WOOD, (sx * 0.4375, 0, 0.23), (0.025, 0.45, 0.42))
         for sy in (-1, 1):
-            p.box(DARK, (sx * 0.405, sy * 0.21, 0.012), (0.09, 0.08, 0.024))
+            p.box(DARK, (sx * 0.40, sy * 0.205, 0.01), (0.09, 0.08, 0.02))     # inset, under the walls
     p.box(DARK, (0, 0, 0.032), (0.86, 0.46, 0.02))
     for x in (-0.28, 0.28):
         for sy in (-1, 1):
             h = 0.415 if sy < 0 else 0.36                                              # the back straps stop short of the hinged lid
-            p.box(IRON, (x, sy * 0.252, 0.022 + h / 2), (0.055, 0.008, h))
-    p.box(IRON, (0, -0.255, 0.40), (0.09, 0.012, 0.075))
+            p.box(IRON, (x, sy * 0.2515, 0.022 + h / 2), (0.055, 0.004, h))
+    p.box(IRON, (0, -0.2515, 0.40), (0.09, 0.004, 0.075))
     _lid_hinges(p, IRON, (0.25, 0.44), 0.16, 0)
     with p.part("Lid", pivot=(0, 0.25, 0.44), kind=HINGE, axis="x", limit=-110, rest=-110 * ajar("Lid") * a):
         _lid_hinges(p, IRON, (0.25, 0.44), 0.16, 1)
@@ -290,7 +291,7 @@ def chest(p, a=0.0):
         for x in (-0.28, 0.28):
             band = [(min(u * 1.03, 0.252), v + 0.006 if v > 0.45 else v + 0.0008) for u, v in arch]
             extrude(p, IRON, band, "x", x - 0.028, x + 0.028)
-        p.box(DARK, (0, -0.2565, 0.468), (0.07, 0.012, 0.05))
+        p.box(DARK, (0, -0.2515, 0.468), (0.07, 0.004, 0.05))
     p.slot(INSIDE, (0, 0, 0.04), (0.8, 0.4, 0.38))
 
 
@@ -312,9 +313,9 @@ def locker(p, a=0.0):
         p.box(green, (0.0015, -0.262, 0.885), (0.397, 0.022, 1.69))
         for top in (1.62, 0.40):
             for k in range(4):
-                p.box(IRON, (0, -0.276, top - k * 0.045), (0.24, 0.012, 0.018), rot=(20, 0, 0))
-        p.box(GALV, (0, -0.276, 1.30), (0.12, 0.008, 0.06))
-        p.box(GALV, (0, -0.2755, 0.13), (0.37, 0.008, 0.15))                       # kick plate
+                p.box(IRON, (0, -0.2737, top - k * 0.045), (0.24, 0.003, 0.018))
+        p.box(GALV, (0, -0.2737, 1.30), (0.12, 0.002, 0.06))
+        p.box(GALV, (0, -0.2737, 0.13), (0.37, 0.002, 0.15))                       # kick plate
         p.box(GALV, (-0.135, -0.283, 0.92), (0.035, 0.022, 0.15))
         p.box(IRON, (-0.135, -0.299, 0.92), (0.022, 0.018, 0.05))
     p.slot(SHELF, (0, 0, 1.41), (0.32, 0.4, 0.3))
@@ -358,7 +359,7 @@ def suitcase(p, a=0.0):
         for sy in (-1, 1):                                  # corner caps: plates on the two outer faces, nothing inside the case
             p.box(cap, (sx * 0.277, sy * 0.2015, 0.028), (0.054, 0.005, 0.056))
             p.box(cap, (sx * 0.3015, sy * 0.1745, 0.028), (0.005, 0.049, 0.056))
-        p.box(cap, (sx * 0.15, -0.204, 0.07), (0.045, 0.008, 0.135))
+        p.box(cap, (sx * 0.15, -0.2012, 0.07), (0.045, 0.003, 0.135))
         p.box(cap, (sx * 0.07, -0.21, 0.11), (0.022, 0.02, 0.022))
     tube(p, cap, [(-0.07, -0.21, 0.11), (-0.045, -0.214, 0.075), (0.045, -0.214, 0.075), (0.07, -0.21, 0.11)], 0.011, n=5)
     _lid_hinges(p, cap, (0.2, 0.14), 0.19, 0)
@@ -366,8 +367,8 @@ def suitcase(p, a=0.0):
         _lid_hinges(p, cap, (0.2, 0.14), 0.19, 1)
         p.box(leather, (0, 0, 0.1795), (0.60, 0.40, 0.079))
         for sx in (-1, 1):
-            p.box(cap, (sx * 0.15, -0.201, 0.175), (0.045, 0.008, 0.068))
-            p.box(cap, (sx * 0.15, 0, 0.2212), (0.045, 0.37, 0.005))
+            p.box(cap, (sx * 0.15, -0.2012, 0.175), (0.045, 0.003, 0.068))
+            p.box(cap, (sx * 0.15, 0, 0.2200), (0.045, 0.37, 0.003))
             for sy in (-1, 1):
                 p.box(cap, (sx * 0.272, sy * 0.172, 0.196), (0.058, 0.058, 0.052))
     p.slot(INSIDE, (0, 0, 0.02), (0.47, 0.29, 0.12))
@@ -384,8 +385,8 @@ def medicine_cabinet(p, a=0.0):
         _leaves(p, -0.2, -0.0695, -1, (-0.18, 0.16))
         p.box(WHITE, (-0.0015, -0.0795, -0.008), (0.397, 0.02, 0.51))
         extrude(p, "glass", octagon(0, -0.035, 0.31, 0.38, 0.04), "y", -0.088, -0.097, bevel=0.006)      # the mirror
-        for w, h in ((0.07, 0.022), (0.022, 0.07)):
-            p.box(RED, (0, -0.093 - h * 0.02, 0.205), (w, 0.008, h))
+        for w, h, y in ((0.07, 0.022, -0.0901), (0.022, 0.07, -0.0904)):               # printed flat on the door
+            p.box(RED, (0, y, 0.205), (w, 0.002, h))
         _knob(p, GREY, 0.165, -0.06, -0.095, r=0.016)
     p.slot("ShelfLow", (0, 0, -0.06), (0.34, 0.1, 0.15))
     p.slot("ShelfHigh", (0, 0, 0.11), (0.34, 0.1, 0.125))
@@ -459,7 +460,7 @@ def bookcase_04(p):
             colour = rng.choice(colours)  # NOSONAR
             p.box(colour, (x + w / 2, 0.03, z + h / 2), (w - 0.006, 0.21, h))
             if rng.random() < 0.7:  # NOSONAR
-                p.box("fabric_grey", (x + w / 2, -0.077, z + h * 0.66), (w * 0.55, 0.006, 0.08))
+                p.box("fabric_grey", (x + w / 2, -0.0757, z + h * 0.66), (w * 0.55, 0.002, 0.08))
             x += w
     p.box("navy", (0.26, 0.02, SHELF_Z[2] + 0.06), (0.19, 0.21, 0.12))
 
@@ -565,7 +566,7 @@ def shelf_wall_04(p):
     for x in (-0.30, 0.0, 0.30):
         p.box(GALV, (x, -0.099, 0.036), (0.014, 0.014, 0.018))
     for x in (-0.492, 0.492):
-        extrude(p, GALV, [(-0.11, -0.033), (0.109, -0.033), (0.109, 0.11), (0.075, 0.11), (-0.11, 0.052)], "x", x - 0.008, x + 0.008)
+        extrude(p, GALV, [(-0.112, -0.033), (0.111, -0.033), (0.111, 0.11), (0.075, 0.11), (-0.112, 0.052)], "x", x - 0.008, x + 0.008)
 
 
 def shelf_wall_05(p):

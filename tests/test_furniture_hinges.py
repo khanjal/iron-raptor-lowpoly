@@ -119,6 +119,21 @@ def on_line(tris, pivot, k):
     return {round(c[k], 3) for tri in tris for c in tri if all(abs(c[i] - pivot[i]) < ON_LINE for i in others)}
 
 
+def case_front(body, drawer):
+    """How far forward (+z) the body reaches around a drawer: its front face, or the lip of its opening."""
+    x0, x1 = min(c[0] for tri in drawer for c in tri) - 0.03, max(c[0] for tri in drawer for c in tri) + 0.03
+    y0, y1 = min(c[1] for tri in drawer for c in tri) + 0.02, max(c[1] for tri in drawer for c in tri) - 0.02
+    return max(c[2] for tri in body for c in tri
+               if min(v[0] for v in tri) < x1 and max(v[0] for v in tri) > x0 and min(v[1] for v in tri) < y1 and max(v[1] for v in tri) > y0)
+
+
+def drawer_kept(body, drawer, travel):
+    """The share of a drawer's run inside the case that is still inside when it is pulled out by `travel`."""
+    front = case_front(body, drawer)
+    back = min(c[2] for tri in drawer for c in tri)                      # drawers come out towards +z
+    return (front - (back + abs(travel))) / (front - back)
+
+
 class Hinges(unittest.TestCase):
     def test_doors_and_lids_hang_on_the_body(self):
         for asset in furniture():
@@ -147,9 +162,13 @@ class Hinges(unittest.TestCase):
                 if part["kind"] != "slide":
                     continue
                 with self.subTest(model=asset["id"], part=role):
-                    back = min(c[2] for tri in mesh[role] for c in tri)          # drawers come out towards +z
-                    depth = part["pivot"][2] - back
-                    self.assertGreaterEqual(1 - abs(part["limit"]) / depth, DRAWER_KEPT)
+                    self.assertGreaterEqual(drawer_kept(mesh[""], mesh[role], part["limit"]), DRAWER_KEPT)
+
+    def test_a_drawer_that_has_left_its_case_is_caught(self):
+        asset, role, part = next((a, r, p) for a in furniture() for r, p in a["parts"].items() if p["kind"] == "slide")
+        mesh = triangles(ROOT / "site" / "models" / f"{asset['id']}.glb", asset["parts"])
+        out = [[(x, y, z + abs(part["limit"])) for x, y, z in tri] for tri in mesh[role]]
+        self.assertLess(drawer_kept(mesh[""], out, part["limit"]), DRAWER_KEPT)
 
 
 if __name__ == "__main__":

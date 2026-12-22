@@ -37,7 +37,7 @@ Drawn from scratch by the scripts `art/scripts/furniture_shapes.py` (helpers), `
 | `GH_Sofa_Modern_01` | low slab arms, three pale seat cushions, two throw pillows, splayed metal legs |
 | `GH_Sofa_Retro_01` | channel-tufted back, rolled arms |
 | `GH_Bookcase_02` | mixed books, some leaning |
-| `GH_Bookcase_03` | books, pots and a plant |
+| `GH_Bookcase_03` | books, a vase, a box and a stack |
 | `GH_Bookcase_04` | rows of labelled binders |
 | `GH_Bookcase_05` | bright books and boxes |
 | `GH_Bookcase_Modern_01` | open black cubes with vases and boxes, splayed legs |

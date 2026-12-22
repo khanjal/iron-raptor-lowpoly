@@ -14943,8 +14943,8 @@
     },
     {
      "part": "Armrests and castors",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -15383,7 +15383,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 528,
+   "triangles": 536,
    "size": [
     1.24,
     1.906,
@@ -15401,12 +15401,12 @@
      "hex": "#F0EFE8"
     },
     {
-     "part": "Stand",
+     "part": "Stand and tray",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Writing, tray and castors",
+     "part": "Writing, pens and feet",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -15425,7 +15425,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 316,
+   "triangles": 356,
    "size": [
     1.502,
     1.883,
@@ -15469,7 +15469,7 @@
    "size": [
     1.14,
     1.25,
-    0.87
+    0.85
    ],
    "glb": "models/GH_Armchair_Retro_01.glb",
    "thumb": "thumbs/GH_Armchair_Retro_01.png",
@@ -15711,7 +15711,7 @@
    "triangles": 848,
    "size": [
     2.35,
-    0.882,
+    0.877,
     0.94
    ],
    "glb": "models/GH_Sofa_Modern_01.glb",
@@ -16185,7 +16185,7 @@
    "size": [
     0.9,
     0.568,
-    0.523
+    0.518
    ],
    "glb": "models/GI_Chest_01.glb",
    "thumb": "thumbs/GI_Chest_01.png",
@@ -16787,7 +16787,7 @@
    "size": [
     1.0,
     0.153,
-    0.219
+    0.223
    ],
    "glb": "models/GH_Shelf_Wall_04.glb",
    "thumb": "thumbs/GH_Shelf_Wall_04.png",
@@ -16869,7 +16869,7 @@
    "triangles": 476,
    "size": [
     0.608,
-    0.224,
+    0.222,
     0.436
    ],
    "glb": "models/GI_Suitcase_01.glb",
@@ -16924,7 +16924,7 @@
    "size": [
     0.83,
     0.587,
-    0.485
+    0.48
    ],
    "glb": "models/GH_ToyBox_01.glb",
    "thumb": "thumbs/GH_ToyBox_01.png",
@@ -17216,7 +17216,7 @@
    "triangles": 258,
    "size": [
     0.5,
-    0.564,
+    0.57,
     0.5
    ],
    "glb": "models/GH_Table_Side_01.glb",

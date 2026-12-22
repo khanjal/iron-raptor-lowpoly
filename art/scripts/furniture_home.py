@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 
 import props_lib
 from furniture_shapes import (BLACK, BROWN, RUBBER, DARK, GALV, GREEN, GREY, IRON, LINEN, RUST, STUFFING, WHITE, WOOD, arc, extrude, floor,
-                              move_since, octagon, pad, puffy, snapshot, tube, turn_about)
+                              move_since, octagon, pad, puffy, snapshot, stroke, tube, turn_about)
 
 GREY_WOOD = "wood_grey"
 CHARCOAL = "grey_suit"
@@ -35,8 +35,8 @@ def sofa_modern(p):
     extrude(p, GREY, [(0.27, 0.18), (0.43, 0.18), (0.475, 0.66), (0.36, 0.68)], "x", -1.04, 1.04, bevel=0.025)
     for k in (-1, 0, 1):                                              # back cushions leaning back
         pad(p, GREY, (k * 0.657, 0.29, 0.652), (0.65, 0.175, 0.34), c=0.05, e=0.05, rot=(-12, 0, 0), crown=0.01)
-    for sx, lean, tone in ((-1, 9, CREAM), (1, -12, CREAM)):           # scatter cushions leaning back against the back cushions
-        puffy(p, tone, (sx * 0.70, 0.135, 0.69), (0.36, 0.13, 0.32), rot=(-14, lean, sx * -6))
+    for sx in (-1, 1):                                                  # scatter cushions, a mirrored pair leaning on the back cushions
+        puffy(p, CREAM, (sx * 0.70, 0.135, 0.69), (0.36, 0.13, 0.32), rot=(-14, sx * -10, sx * -6))
     floor(p)
 
 
@@ -98,13 +98,13 @@ def sofa_damaged(p):
 def armchair(p):
     for sx in (-1, 1):
         for y, splay in ((-0.33, -0.05), (0.30, 0.07)):
-            tube(p, DARK, [(sx * 0.47, y + splay, 0.0), (sx * 0.43, y, 0.09), (sx * 0.42, y, 0.19)], 0.04, n=6, radii=[0.022, 0.03, 0.055])
+            tube(p, WOOD, [(sx * 0.47, y + splay, 0.0), (sx * 0.43, y, 0.09), (sx * 0.42, y, 0.19)], 0.04, n=6, radii=[0.022, 0.03, 0.055])
     pad(p, GREEN, (0, -0.01, 0.275), (0.96, 0.74, 0.19), c=0.03, e=0.025)
     pad(p, GREEN, (0, -0.075, 0.445), (0.66, 0.66, 0.16), c=0.07, e=0.055, crown=0.022)
     for sx in (-1, 1):
         rolled_arm(p, GREEN, sx, 0.405, -0.405, 0.32, 0.70, 0.13, base=0.20)
         button = [(sx * 0.44 + u, 0.57 + v) for u, v in arc(0, 0, 0.055, 0, 315, 7)]
-        extrude(p, RUST, button, "y", -0.428, -0.40, bevel=0.012)
+        extrude(p, RUST, button, "y", -0.408, -0.40, bevel=0.003)
         wing = [(0.33, 0.55), (0.10, 0.66), (0.06, 0.80), (0.09, 0.96), (0.16, 1.09), (0.34, 1.17), (0.40, 0.55)]
         before = snapshot(p)
         extrude(p, GREEN, wing, "x", sx * 0.33, sx * 0.43, bevel=0.028)
@@ -175,7 +175,7 @@ def dining_chair(p):
 
 def dining_table(p):
     for k in range(5):                                                # five planks and two cross-grain end caps
-        p.box(WOOD, (0, -0.36 + k * 0.18, 0.7425), (1.45, 0.174, 0.045))
+        p.box(WOOD, (0, -0.36 + k * 0.18, 0.7425), (1.448, 0.174, 0.045))
     for sx in (-1, 1):
         p.box(DARK, (sx * 0.762, 0, 0.7425), (0.076, 0.90, 0.045))
     for sy in (-1, 1):
@@ -333,7 +333,7 @@ def table_side(p):
     for k in range(3):
         a = 2 * pi * k / 3 - pi / 2
         ux, uy = cos(a), sin(a)
-        tube(p, DARK, [(0.03 * ux, 0.03 * uy, 0.15), (0.14 * ux, 0.14 * uy, 0.10), (0.22 * ux, 0.22 * uy, 0.02)], 0.028, n=5,
+        tube(p, DARK, [(0.03 * ux, 0.03 * uy, 0.15), (0.14 * ux, 0.14 * uy, 0.10), (0.22 * ux, 0.22 * uy, 0.012)], 0.028, n=5,
              radii=[0.032, 0.026, 0.02])
     floor(p)
 
@@ -468,7 +468,7 @@ def gurney(p):
     pad(p, LINEN, (0, 0.62, 0.78), (0.58, 0.54, 0.10), c=0.07, e=0.03, rot=(22, 0, 0))
     tube(p, GALV, [(0, 0.55, 0.63), (0, 0.72, 0.77)], 0.018, n=5)
     for y in (-0.62, -0.10):
-        p.box(IRON, (0, y, 0.768), (0.60, 0.07, 0.012))
+        p.box(IRON, (0, y, 0.766), (0.60, 0.07, 0.005))
 
 
 # ---------------------------------------------------------------- soft things and the office board
@@ -489,7 +489,7 @@ def toy_box(p):
         p.box(WOOD, (sx * 0.38, 0, 0.40), (0.07, 0.36, 0.035))
     star = [(0.14 * (1 if k % 2 == 0 else 0.45) * cos(pi / 2 + k * pi / 5), 0.22 + 0.14 * (1 if k % 2 == 0 else 0.45) * sin(pi / 2 + k * pi / 5))
             for k in range(10)]
-    extrude(p, "paint_yellow", star, "y", -0.232, -0.245)
+    extrude(p, "paint_yellow", star, "y", -0.234, -0.237)
     p.box(WOOD, (0, 0, 0.27), (0.70, 0.35, 0.05))                                  # what the heap lies on
     props_lib.ball(p, "tractor_green", (-0.17, -0.03, 0.40), 0.13, n=8, rings=3)
     p.box(RED, (0.12, -0.06, 0.37), (0.16, 0.16, 0.16), rot=(18, 25, 30))
@@ -527,9 +527,10 @@ def whiteboard_easel(p):
     p.box(GALV, (0, 0, 1.34), (1.46, 0.035, 1.00))
     p.box("enamel_white", (0, -0.022, 1.34), (1.36, 0.012, 0.90))
     for x, z, w, tilt in ((-0.35, 1.62, 0.42, 3), (-0.40, 1.50, 0.30, -2), (-0.31, 1.40, 0.46, 2), (0.30, 1.18, 0.30, 38), (0.44, 1.22, 0.24, -52)):
-        p.box(IRON, (x, -0.029 + min(tilt, 0) * 0.00004, z), (w, 0.006, 0.022), rot=(0, tilt, 0))
-    ring = [(0.33 + 0.16 * cos(2 * pi * k / 10), -0.029, 1.55 + 0.13 * sin(2 * pi * k / 10)) for k in range(11)]
-    tube(p, IRON, ring, 0.008, n=4)
+        p.box(IRON, (x, -0.0284 + min(tilt, 0) * 0.00004, z), (w, 0.002, 0.022), rot=(0, tilt, 0))      # drawn on the board
+    ring = [(0.33 + 0.16 * cos(2 * pi * k / 10), 1.55 + 0.13 * sin(2 * pi * k / 10)) for k in range(11)]
+    for k, (a, b) in enumerate(zip(ring, ring[1:])):
+        stroke(p, IRON, a, b, -0.0285 - 0.0008 * (k % 2))
     p.box(GALV, (0, -0.055, 0.83), (1.40, 0.09, 0.025))
     for x, w in ((-0.30, 0.13), (-0.12, 0.13), (0.34, 0.16)):
         p.box(IRON, (x, -0.06, 0.857), (w, 0.03, 0.03))

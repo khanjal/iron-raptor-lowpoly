@@ -4,7 +4,7 @@ side views, round bars, cushions and the small helpers that place them. Everythi
 Blender axes: x right, y back, z up, the front is -y; metres.
 """
 
-from math import cos, pi, radians, sin
+from math import atan2, cos, degrees, pi, radians, sin
 
 from mathutils import Matrix, Vector
 
@@ -135,6 +135,12 @@ def tube(p, colour, path, radius, n=5, radii=None):
 def arc(cx, cz, r, a0, a1, n):
     """(u, v) points on a circle from a0 to a1 degrees."""
     return [(cx + r * cos(radians(a0 + (a1 - a0) * k / n)), cz + r * sin(radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
+
+
+def stroke(p, colour, a, b, y, width=0.016, proud=0.002):
+    """A flat line drawn from a to b, (x, z) pairs, on a face that looks towards -y: a strip barely standing off it."""
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    p.box(colour, ((a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2), ((dx * dx + dz * dz) ** 0.5, proud, width), rot=(0, -degrees(atan2(dz, dx)), 0))
 
 
 def snapshot(p):

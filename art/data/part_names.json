@@ -828,7 +828,7 @@
  "GO_Chair_Office_01": {
   "$main": "Seat and back",
   "black": "Base and arm posts",
-  "rubber": "Armrests and castors"
+  "fabric_grey": "Armrests and castors"
  },
  "GO_ConferenceTable_01": {
   "$main": "Edge and beam",
@@ -863,8 +863,8 @@
  },
  "GO_Whiteboard_Stand_01": {
   "$main": "Board",
-  "metal_galv": "Stand",
-  "metal_dark": "Writing, tray and castors"
+  "metal_galv": "Stand and tray",
+  "metal_dark": "Writing, pens and feet"
  },
  "GH_Whiteboard_01": {
   "$main": "Easel frame",

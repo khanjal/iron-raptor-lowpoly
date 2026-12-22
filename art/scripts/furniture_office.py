@@ -8,9 +8,10 @@ from math import cos, pi, radians, sin
 from mathutils import Vector
 
 import props_lib
-from furniture_shapes import flap_hinge, BLACK, DARK, GALV, GREY, IRON, OFFICE, RUBBER, WHITE, ajar, extrude, pad, tube
+from furniture_shapes import flap_hinge, BLACK, DARK, GALV, GREY, IRON, OFFICE, WHITE, ajar, extrude, pad, stroke, tube
 
 LAMINATE = "laminate"
+PALE = "fabric_grey"                     # the chair's arm pads and casters, against its black base
 STEEL_GREY = "office_grey"
 DESKS = "desks"
 CUBICLE = "cubicle"
@@ -27,7 +28,7 @@ def caster(p, tip, out):
         for off in (0.006, 0.026):
             cx, cy = tip[0] - uy * side * off, tip[1] + ux * side * off
             rings.append([Vector((cx + ux * 0.033 * cos(pi * i / 4), cy + uy * 0.033 * cos(pi * i / 4), 0.033 + 0.033 * sin(pi * i / 4))) for i in range(8)])
-        p.loft_rings(RUBBER, rings)
+        p.loft_rings(PALE, rings)
 
 
 def office_chair(p):
@@ -39,7 +40,7 @@ def office_chair(p):
         tube(p, BLACK, [(hub[0], hub[1], 0.13), (tip[0], tip[1], 0.085)], 0.028, n=4, radii=[0.042, 0.024])
         caster(p, tip, (ux, uy))
     p.cyl(BLACK, (hub[0], hub[1], 0.135), 0.052, 0.075, n=8)
-    p.cyl(RUBBER, (hub[0], hub[1], 0.235), 0.040, 0.14, n=8)
+    p.cyl(BLACK, (hub[0], hub[1], 0.235), 0.040, 0.14, n=8)
     p.cyl(BLACK, (hub[0], hub[1], 0.355), 0.026, 0.12, n=8)
     pad(p, BLACK, (0, 0.0, 0.425), (0.26, 0.24, 0.05), c=0.05, e=0.012)
     seat = [(-0.19, -0.262), (0.19, -0.262), (0.235, -0.20), (0.235, 0.14), (0.19, 0.20), (-0.19, 0.20), (-0.235, 0.14), (-0.235, -0.20)]
@@ -55,7 +56,7 @@ def office_chair(p):
     p.loft_rings(OFFICE, rings)
     for sx in (-1, 1):                                                # loop arms with soft pads
         tube(p, BLACK, [(sx * 0.21, 0.05, 0.455), (sx * 0.285, 0.05, 0.47), (sx * 0.30, 0.04, 0.66)], 0.02, n=4)
-        pad(p, RUBBER, (sx * 0.30, -0.015, 0.677), (0.068, 0.27, 0.04), c=0.022, e=0.012)
+        pad(p, PALE, (sx * 0.30, -0.015, 0.677), (0.068, 0.27, 0.04), c=0.022, e=0.012)
 
 
 # ---------------------------------------------------------------- desks and tables
@@ -156,7 +157,7 @@ def filing_cabinet(p, a=0.0):
         with p.part(role, pivot=(0, -0.31, z), kind="slide", axis="y", limit=-0.43, rest=-0.43 * ajar(role) * a):
             pad(p, STEEL_GREY, (0, -0.323, z), (0.418, 0.024, 0.304), c=0.004, e=0)
             p.box(GREY, (0, -0.344, z + 0.075), (0.18, 0.02, 0.028))
-            p.box(GREY, (0, -0.339, z + 0.012), (0.10, 0.01, 0.055))
+            p.box(GREY, (0, -0.3356, z + 0.012), (0.10, 0.003, 0.055))
             p.box(GREY, (0, -0.02, z - 0.118), (0.38, 0.59, 0.01))
             for sx in (-1, 1):
                 p.box(GREY, (sx * 0.183, -0.02, z - 0.04), (0.012, 0.588, 0.15))
@@ -183,10 +184,12 @@ def whiteboard_stand(p):
     p.box(board, (0, -0.018, 1.40), (1.08, 0.012, 0.94))
     p.box(board, (0, 0.018, 1.40), (1.08, 0.012, 0.94))
     for x, z, w, tilt in ((-0.28, 1.70, 0.36, 0), (-0.32, 1.58, 0.24, 0), (-0.24, 1.47, 0.40, 0), (-0.30, 1.14, 0.09, 0)):
-        p.box(IRON, (x, -0.026, z), (w, 0.006, 0.022), rot=(0, tilt, 0))
+        p.box(IRON, (x, -0.0244, z), (w, 0.002, 0.022), rot=(0, tilt, 0))
     for k, h in enumerate((0.12, 0.20, 0.30)):
-        p.box(IRON, (0.18 + k * 0.10, -0.026, 1.10 + h / 2), (0.06, 0.006, h))
-    tube(p, IRON, [(0.12, -0.027, 1.34), (0.26, -0.027, 1.50), (0.34, -0.027, 1.44), (0.46, -0.027, 1.68)], 0.008, n=4)
+        p.box(IRON, (0.18 + k * 0.10, -0.0244, 1.10 + h / 2), (0.06, 0.002, h))
+    line = [(0.12, 1.34), (0.26, 1.50), (0.34, 1.44), (0.46, 1.68)]
+    for k, (a, b) in enumerate(zip(line, line[1:])):
+        stroke(p, IRON, a, b, -0.0245 - 0.0008 * (k % 2))
     p.box(GALV, (0, -0.05, 0.895), (0.90, 0.08, 0.022))
     for x in (-0.18, -0.02):
         p.box(IRON, (x, -0.055, 0.919), (0.12, 0.028, 0.028))
@@ -263,7 +266,7 @@ def _bin_case(p):
         pad(p, STEEL_GREY, (sx * 0.732, -0.18, 0.0), (0.036, 0.36, 0.40), c=0.006, e=0)
     p.box(STEEL_GREY, (0, -0.181, 0.181), (1.43, 0.358, 0.028))
     p.box(OFFICE, (0, -0.178, -0.182), (1.43, 0.35, 0.022))
-    p.box(OFFICE, (0, -0.011, 0.0), (1.43, 0.018, 0.35))
+    p.box(OFFICE, (0, -0.012, 0.0), (1.43, 0.018, 0.35))              # its back clear of the top board's
 
 
 def overhead_bin(p, a=0.0):
