@@ -289,7 +289,7 @@ function chosenWords(a) {
   if (state.loaded !== a.id) return '';
   const v = state.viewer;
   return reportWords({
-    options: state.optionWords(), look: state.lookWords(), clip: a.clips.length ? v.clip : '', startClip: a.clips.length ? panel.start.clip : '',
+    options: [...state.optionWords(), ...panel.storeyWords()], look: state.lookWords(), clip: a.clips.length ? v.clip : '', startClip: a.clips.length ? panel.start.clip : '',
     parts: v.partStates().map((p) => ({ ...p, role: panel.partLabel(p.role), atStart: panel.start.open.has(p.role) })),
   });
 }
@@ -429,7 +429,7 @@ function fillDetails(a) {
   $('v-tris').textContent = a.triangles.toLocaleString();
   $('v-size').textContent = `${fmt(a.size[0])} × ${fmt(a.size[2])} × ${fmt(a.size[1])} m (width × depth × height)`;
   $('v-id').textContent = a.id;
-  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? 'moving parts: ' + Object.keys(a.parts).map((r) => partNames(r, a.parts[r]).label).join(', ') : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
+  $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? movingText(Object.keys(a.parts).map((r) => partNames(r, a.parts[r]).label)) : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
   $('v-download').href = a.glb;
   $('v-download').setAttribute('download', a.id + '.glb');
   state.loaded = null;      // the panel still shows the last model until this one has loaded
@@ -440,6 +440,11 @@ function fillDetails(a) {
   $('v-about').open = false;
   $('hint').hidden = false;
   $('hint').textContent = 'Drag to turn, scroll to zoom.';
+}
+
+// The moving parts by name in the details; a building's run to hundreds, so those are only counted (its storeys list them as pills).
+function movingText(labels) {
+  return labels.length > 60 ? `${labels.length} moving parts` : 'moving parts: ' + labels.join(', ');
 }
 
 function fmt(n) {
