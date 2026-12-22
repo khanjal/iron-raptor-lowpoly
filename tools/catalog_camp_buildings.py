@@ -5,18 +5,24 @@ Plain data like catalog_camp.py; catalog.py merges BUILD_CAMP_BUILDINGS, ASSETS_
 
 CABIN = "GB_RangerCabin_01"
 TOWER = "GB_LookoutTower_01"
+BATHHOUSE = "GB_Bathhouse_01"
 BUILD_CAMP_BUILDINGS = {"camp_buildings": {"script": "camp_ranger.py", "ids": [CABIN]},
-                        "camp_lookout": {"script": "camp_lookout.py", "ids": [TOWER]}}
+                        "camp_lookout": {"script": "camp_lookout.py", "ids": [TOWER]},
+                        "camp_bathhouse": {"script": "camp_bathhouse.py", "ids": [BATHHOUSE]}}
 ASSETS_CAMP_BUILDINGS = {
     CABIN: {"name": "Ranger station", "type": "building/camp/ranger-station", "group": None,
             "tags": "camping campground park forest rural ranger station log cabin porch chimney fireplace one-story interior enterable walk-through new"},
     TOWER: {"name": "Fire lookout tower", "type": "building/camp/lookout", "group": None,
             "tags": "camping campground park forest rural fire lookout watchtower tower stairs catwalk cab enterable walk-through new"},
+    BATHHOUSE: {"name": "Campground bathhouse", "type": "building/camp/bathhouse", "group": None,
+                "tags": "camping campground park washhouse bathhouse restroom toilets showers stalls enterable walk-through new"},
 }
 
 LOGS, LOG_ENDS, ROOF = "Logs", "Log ends", "Roof"
 _DARK, _GRAY = ("#5A3E28", "#9A7A50"), ("#8B8578", "#B9B3A6")
 _BROWN, _RUST = "#5A4630", "#8A4A30"
+SIDING = "Siding"
+_DARK_SIDING, _GRAY_SIDING = ("#6B4A2E", "#5E4128"), ("#9EA3A6", "#94999C")
 
 
 _GRAY_TOWER = {"Timber": "#8B8578", "Braces": "#6E685E", "Stair treads": "#A8A196", "Deck and floor": "#77716A"}
@@ -27,6 +33,13 @@ def _preset(logs, roof=None):
     if roof:
         colours[ROOF] = roof
     return {"set": colours}
+
+
+def _sided(pair, roof=None):
+    """The washhouse's siding in a pair of close tones, the boards and the lines between them."""
+    preset = _preset(None, roof)
+    preset["set"][SIDING] = pair[0]
+    return {**preset, "also": {"tan": pair[1]}}
 
 
 PAINTS_CAMP_BUILDINGS = {
@@ -50,6 +63,16 @@ PAINTS_CAMP_BUILDINGS = {
             "Brown timber, brown roof": {"set": {ROOF: _BROWN}}, "Brown timber, rust roof": {"set": {ROOF: _RUST}},
             "Gray timber, green roof": {"set": _GRAY_TOWER}, "Gray timber, brown roof": {"set": {**_GRAY_TOWER, ROOF: _BROWN}},
             "Gray timber, rust roof": {"set": {**_GRAY_TOWER, ROOF: _RUST}},
+        },
+    },
+    BATHHOUSE: {
+        "base": "Honey siding, green roof",
+        "parts": {SIDING: ("wood_light", "tan"), ROOF: "roof_green", "Concrete blocks": ("concrete", "fur_grey"),
+                  "Trim": "dark_brown", "Stalls": "pine", "Doors": "fabric_green", "Inside walls": "cream", "Ceiling": ("horn_cream", "tan_b"), "Curtains": "denim"},
+        "presets": {
+            "Honey siding, brown roof": {"set": {ROOF: _BROWN}}, "Honey siding, rust roof": {"set": {ROOF: _RUST}},
+            "Dark siding, green roof": _sided(_DARK_SIDING), "Dark siding, rust roof": _sided(_DARK_SIDING, _RUST),
+            "Gray siding, green roof": _sided(_GRAY_SIDING), "Gray siding, brown roof": _sided(_GRAY_SIDING, _BROWN),
         },
     },
 }
