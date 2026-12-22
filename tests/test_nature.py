@@ -14,7 +14,8 @@ from tests.test_furniture_hinges import ROOT, add, rotate
 MOUNT = 0.002       # m: how near the floor, or a hanging model's mount, a model has to reach
 SHARE = 0.15        # how far a size may be from the brief's
 HANGING = ("nature/cave/stalactite", "nature/ice/icicles")
-SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01", "NT_LogPile_02")      # loose stones, pads or billets lying apart
+SCATTERED = ("NT_Pebbles_01", "NT_LilyPad_01", "NT_LogPile_02",     # loose stones, pads or billets lying apart
+             "NT_SteppingStones_01", "NT_SteppingStones_02")
 RAY = (0.3713, 0.5571, 0.7431)
 # width, depth, height in metres, as the brief's table has them; None where it gives no number
 SIZES = {
@@ -44,6 +45,12 @@ def assets(types):
     """The manifest's entries whose type starts with `types` (a string or a tuple of them)."""
     manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
     return [a for a in manifest["assets"] if a["type"].startswith(types)]
+
+
+def terrain_tables():
+    """The size tables of tests/test_terrain.py: the terrain pieces and the water's edge. Imported here, as that module imports this one."""
+    from tests import test_terrain
+    return test_terrain.SPEC, test_terrain.WATER_SPEC
 
 
 def models():
@@ -413,13 +420,16 @@ def box(lo, hi):
 
 class NatureModels(unittest.TestCase):
     def test_every_model_has_its_size(self):
-        self.assertEqual(sorted(a["id"] for a in models()), sorted(SIZES))
+        tabled = [aid for table in (SIZES, *terrain_tables()) for aid in table]
+        self.assertEqual(sorted(a["id"] for a in models()), sorted(tabled))          # each in exactly one table
 
     def test_models_are_sound(self):
+        elsewhere = {aid for table in terrain_tables() for aid in table}             # their sizes are checked there
         for a in models():
             with self.subTest(a["id"]):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
-                self.assertEqual(faults(tris, SIZES[a["id"]], a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
+                size = (None, None, None) if a["id"] in elsewhere else SIZES[a["id"]]
+                self.assertEqual(faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours), [])
                 self.assertEqual(slivers(welded(tris)), [])
                 if a["id"] in LOOSE:
                     self.assertEqual(heap_faults(tris), [])

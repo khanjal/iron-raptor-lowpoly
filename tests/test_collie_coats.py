@@ -157,6 +157,19 @@ class CollieCoats(unittest.TestCase):
                 self.assertGreater(len(corners), 100)
                 self.assertEqual(square, [])
 
+    def test_the_split_swatches_are_the_ones_meant(self):
+        """A GLB holds swatch numbers, not names: a palette that grew under a built model would give its faces other colours."""
+        names = [n for n, _ in paints.palette_entries()]
+        split = {"black_b", "black_c", "tan_b", "tan_c", "tan_d", "white_b", "rubber_b"}
+        meant = {COLLIE: split | {"black", "tan", "paint_white", "rubber", "hair_black", "enamel_white"},
+                 COATS[0][0]: {"grey_cat", "grey_suit", "black", "tan", "paint_white", "rubber", "hair_black", "enamel_white"},
+                 COATS[1][0]: {"tan", "tan_b", "cream", "dark_brown", "brown_coat", "paint_white", "rubber", "hair_black", "enamel_white"}}
+        for model, expected in meant.items():
+            with self.subTest(model):
+                used = {names[i] for i in paints.used_swatches(MODELS / f"{model}.glb")}
+                self.assertEqual(used - expected, set(), "a colour that was not meant")
+                self.assertEqual(used & split, expected & split)
+
     def test_each_pattern_is_on_the_coat(self):
         names = [n for n, _ in paints.palette_entries()]
         for model, _, mark in COATS:

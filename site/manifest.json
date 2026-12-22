@@ -3319,7 +3319,7 @@
     },
     {
      "part": "Tan b",
-     "swatch": 139,
+     "swatch": 146,
      "hex": "#C49A5E"
     }
    ]
@@ -3426,18 +3426,18 @@
      "swatch": 7,
      "hex": "#1B1B1E",
      "with": [
-      137,
-      138
+      144,
+      145
      ]
     },
     {
      "part": "Legs",
-     "swatch": 139,
+     "swatch": 146,
      "hex": "#C49A5E"
     },
     {
      "part": "Ruff, blaze and tail tip",
-     "swatch": 142,
+     "swatch": 149,
      "hex": "#E6E2D6"
     },
     {
@@ -3450,8 +3450,8 @@
      "swatch": 35,
      "hex": "#C49A5E",
      "with": [
-      140,
-      141
+      147,
+      148
      ]
     }
    ],
@@ -3466,14 +3466,14 @@
      "hex": "#1F1A17",
      "swap": {
       "7": "#1F1A17",
-      "137": "#1F1A17",
-      "138": "#1F1A17",
-      "139": "#C49A5E",
-      "142": "#1F1A17",
+      "144": "#1F1A17",
+      "145": "#1F1A17",
+      "146": "#C49A5E",
+      "149": "#1F1A17",
       "6": "#C49A5E",
       "35": "#C49A5E",
-      "140": "#C49A5E",
-      "141": "#C49A5E"
+      "147": "#C49A5E",
+      "148": "#C49A5E"
      }
     },
     {
@@ -3481,20 +3481,20 @@
      "hex": "#7A4A2E",
      "swap": {
       "7": "#7A4A2E",
-      "137": "#7A4A2E",
-      "138": "#7A4A2E",
-      "139": "#E6E2D6",
-      "142": "#E6E2D6",
+      "144": "#7A4A2E",
+      "145": "#7A4A2E",
+      "146": "#E6E2D6",
+      "149": "#E6E2D6",
       "6": "#E6E2D6",
       "35": "#E6E2D6",
-      "140": "#7A4A2E",
-      "141": "#7A4A2E",
-      "143": "#EFB3AC"
+      "147": "#7A4A2E",
+      "148": "#7A4A2E",
+      "150": "#EFB3AC"
      },
      "also": [
-      140,
-      141,
-      143
+      147,
+      148,
+      150
      ]
     },
     {
@@ -3502,20 +3502,20 @@
      "hex": "#D9A441",
      "swap": {
       "7": "#D9A441",
-      "137": "#D9A441",
-      "138": "#C49A5E",
-      "139": "#D9A441",
-      "142": "#D9A441",
+      "144": "#D9A441",
+      "145": "#C49A5E",
+      "146": "#D9A441",
+      "149": "#D9A441",
       "6": "#E9DCC0",
       "35": "#E9DCC0",
-      "140": "#E9DCC0",
-      "141": "#D9A441",
-      "143": "#C49A5E"
+      "147": "#E9DCC0",
+      "148": "#D9A441",
+      "150": "#C49A5E"
      },
      "also": [
-      138,
-      141,
-      143
+      145,
+      148,
+      150
      ]
     },
     {
@@ -3523,19 +3523,19 @@
      "hex": "#9A5530",
      "swap": {
       "7": "#9A5530",
-      "137": "#9A5530",
-      "138": "#4A3322",
-      "139": "#E6E2D6",
-      "142": "#E6E2D6",
+      "144": "#9A5530",
+      "145": "#4A3322",
+      "146": "#E6E2D6",
+      "149": "#E6E2D6",
       "6": "#E6E2D6",
       "35": "#D9A441",
-      "140": "#D9A441",
-      "141": "#D9A441",
-      "143": "#4A3322"
+      "147": "#D9A441",
+      "148": "#D9A441",
+      "150": "#4A3322"
      },
      "also": [
-      138,
-      143
+      145,
+      150
      ]
     },
     {
@@ -3543,14 +3543,14 @@
      "hex": "#4A3322",
      "swap": {
       "7": "#4A3322",
-      "137": "#4A3322",
-      "138": "#4A3322",
-      "139": "#C49A5E",
-      "142": "#E9DCC0",
+      "144": "#4A3322",
+      "145": "#4A3322",
+      "146": "#C49A5E",
+      "149": "#E9DCC0",
       "6": "#E9DCC0",
       "35": "#C49A5E",
-      "140": "#C49A5E",
-      "141": "#C49A5E"
+      "147": "#C49A5E",
+      "148": "#C49A5E"
      }
     },
     {
@@ -3558,19 +3558,19 @@
      "hex": "#E6E2D6",
      "swap": {
       "7": "#E6E2D6",
-      "137": "#9A5530",
-      "138": "#9A5530",
-      "139": "#E6E2D6",
-      "142": "#E6E2D6",
+      "144": "#9A5530",
+      "145": "#9A5530",
+      "146": "#E6E2D6",
+      "149": "#E6E2D6",
       "6": "#E6E2D6",
       "35": "#E6E2D6",
-      "140": "#E6E2D6",
-      "141": "#D9A441"
+      "147": "#E6E2D6",
+      "148": "#D9A441"
      },
      "also": [
-      137,
-      138,
-      141
+      144,
+      145,
+      148
      ]
     }
    ]
@@ -56003,6 +56003,311 @@
    ]
   },
   {
+   "id": "NT_Lichen_01",
+   "name": "Lichen on a flat rock",
+   "type": "nature/ground/lichen",
+   "tags": [
+    "dark-basalt",
+    "forest",
+    "grey-rock",
+    "ground",
+    "lichen",
+    "mountain",
+    "nature",
+    "rock",
+    "sandstone",
+    "stone"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 334,
+   "size": [
+    0.4,
+    0.12,
+    0.35
+   ],
+   "glb": "models/NT_Lichen_01.glb",
+   "thumb": "thumbs/NT_Lichen_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Shaded stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Grey-green lichen",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Ochre lichen",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "92": "#9A5530"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "92": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Lichen_02",
+   "name": "Lichen on a boulder",
+   "type": "nature/ground/lichen",
+   "tags": [
+    "boulder",
+    "dark-basalt",
+    "forest",
+    "grey-rock",
+    "ground",
+    "lichen",
+    "mountain",
+    "nature",
+    "rock",
+    "sandstone"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 330,
+   "size": [
+    0.55,
+    0.5,
+    0.45
+   ],
+   "glb": "models/NT_Lichen_02.glb",
+   "thumb": "thumbs/NT_Lichen_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Shaded stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Grey-green lichen",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Ochre lichen",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "92": "#9A5530"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "92": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SteppingStones_01",
+   "name": "Stepping stone path",
+   "type": "nature/ground/stepping-stones",
+   "tags": [
+    "dark-basalt",
+    "garden",
+    "grey-rock",
+    "nature",
+    "path",
+    "rock",
+    "sandstone",
+    "stepping",
+    "stones"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.5,
+    0.06,
+    2.4
+   ],
+   "glb": "models/NT_SteppingStones_01.glb",
+   "thumb": "thumbs/NT_SteppingStones_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Second stone",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Third stone",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#B79A6A",
+      "31": "#D6C6A5"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#5C6066",
+      "31": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SteppingStones_02",
+   "name": "Stepping stones across water",
+   "type": "nature/ground/stepping-stones",
+   "tags": [
+    "crossing",
+    "dark-basalt",
+    "grey-rock",
+    "nature",
+    "rock",
+    "sandstone",
+    "stepping",
+    "stones",
+    "stream",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 204,
+   "size": [
+    0.6,
+    0.3,
+    1.8
+   ],
+   "glb": "models/NT_SteppingStones_02.glb",
+   "thumb": "thumbs/NT_SteppingStones_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Second stone",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Shaded stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#B79A6A",
+      "31": "#D6C6A5",
+      "92": "#9A5530"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#5C6066",
+      "31": "#8A8D91",
+      "92": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_IceBlock_01",
    "name": "Ice block, sawn",
    "type": "nature/ice/block",
@@ -57098,6 +57403,191 @@
    ]
   },
   {
+   "id": "NT_Sapling_01",
+   "name": "Young sapling",
+   "type": "nature/plants/sapling",
+   "tags": [
+    "autumn",
+    "dry-summer",
+    "forest",
+    "leaves",
+    "nature",
+    "plant",
+    "sapling",
+    "spring",
+    "summer",
+    "tree",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 436,
+   "size": [
+    1.033,
+    1.6,
+    1.043
+   ],
+   "glb": "models/NT_Sapling_01.glb",
+   "thumb": "thumbs/NT_Sapling_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stem",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Pale leaf sides",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Green shoots",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#5A4630",
+     "swap": {
+      "78": "#8DB752",
+      "8": "#E2EDA0",
+      "49": "#E2EDA0",
+      "48": "#8DB752"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#5A4630",
+     "swap": {
+      "78": "#B06A3B",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry summer",
+     "hex": "#5A4630",
+     "swap": {
+      "78": "#B79A6A",
+      "8": "#D9B957",
+      "49": "#D8BE6A",
+      "48": "#D8BE6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Sapling_02",
+   "name": "Tree seedling",
+   "type": "nature/plants/sapling",
+   "tags": [
+    "autumn",
+    "dry-summer",
+    "forest",
+    "nature",
+    "plant",
+    "sapling",
+    "seedling",
+    "spring",
+    "sprout",
+    "summer",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 120,
+   "size": [
+    0.108,
+    0.25,
+    0.105
+   ],
+   "glb": "models/NT_Sapling_02.glb",
+   "thumb": "thumbs/NT_Sapling_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Pale leaf sides",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Green shoots",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#8DB752",
+     "swap": {
+      "78": "#8DB752",
+      "8": "#E2EDA0",
+      "49": "#E2EDA0",
+      "48": "#8DB752"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#B06A3B",
+     "swap": {
+      "78": "#B06A3B",
+      "8": "#D9A441",
+      "49": "#D9B957",
+      "48": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry summer",
+     "hex": "#B79A6A",
+     "swap": {
+      "78": "#B79A6A",
+      "8": "#D9B957",
+      "49": "#D8BE6A",
+      "48": "#D8BE6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_Tumbleweed_01",
    "name": "Tumbleweed",
    "type": "nature/plants/tumbleweed",
@@ -57902,6 +58392,1337 @@
    ]
   },
   {
+   "id": "NT_RockArch_01",
+   "name": "Sandstone arch",
+   "type": "nature/terrain/arch",
+   "tags": [
+    "arch",
+    "dark-basalt",
+    "desert",
+    "grey-rock",
+    "nature",
+    "rock",
+    "sandstone",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 312,
+   "size": [
+    5.0,
+    3.6,
+    1.6
+   ],
+   "glb": "models/NT_RockArch_01.glb",
+   "thumb": "thumbs/NT_RockArch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Beds",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Second beds",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Red band",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {
+      "35": "#8A8A85",
+      "21": "#9A9A94",
+      "79": "#5B5F66"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "35": "#5B5F66",
+      "21": "#5C6066",
+      "79": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_RockArch_02",
+   "name": "Sea stack arch",
+   "type": "nature/terrain/arch",
+   "tags": [
+    "arch",
+    "coast",
+    "dark-basalt",
+    "grey-rock",
+    "nature",
+    "rock",
+    "sandstone",
+    "stack",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 280,
+   "size": [
+    3.6,
+    4.2,
+    1.8
+   ],
+   "glb": "models/NT_RockArch_02.glb",
+   "thumb": "thumbs/NT_RockArch_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Shaded stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D6C6A5",
+      "92": "#9A5530"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91",
+      "92": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CaveMouth_01",
+   "name": "Cave mouth",
+   "type": "nature/terrain/cave",
+   "tags": [
+    "cave",
+    "dark",
+    "dark-basalt",
+    "entrance",
+    "grey-rock",
+    "nature",
+    "rock",
+    "sandstone",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 162,
+   "size": [
+    4.4,
+    3.3,
+    3.0
+   ],
+   "glb": "models/NT_CaveMouth_01.glb",
+   "thumb": "thumbs/NT_CaveMouth_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Shaded stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Inner wall",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Deep dark",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D6C6A5",
+      "92": "#9A5530"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91",
+      "92": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CaveMouth_02",
+   "name": "Rock shelter",
+   "type": "nature/terrain/cave",
+   "tags": [
+    "cave",
+    "dark-basalt",
+    "grey-rock",
+    "nature",
+    "overhang",
+    "rock",
+    "sandstone",
+    "shelter",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 214,
+   "size": [
+    4.0,
+    2.2,
+    2.2
+   ],
+   "glb": "models/NT_CaveMouth_02.glb",
+   "thumb": "thumbs/NT_CaveMouth_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Shaded stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Inner wall",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Deep dark",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D6C6A5",
+      "92": "#9A5530"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91",
+      "92": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cliff_01",
+   "name": "Cliff face",
+   "type": "nature/terrain/cliff",
+   "tags": [
+    "autumn-grass",
+    "cliff",
+    "dark-basalt",
+    "dry-grass",
+    "frost",
+    "grey-rock",
+    "modular",
+    "nature",
+    "rock",
+    "sandstone",
+    "terrain",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 334,
+   "size": [
+    3.0,
+    3.0,
+    1.2
+   ],
+   "glb": "models/NT_Cliff_01.glb",
+   "thumb": "thumbs/NT_Cliff_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Second stone",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Grass",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#B79A6A",
+      "31": "#D6C6A5"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#5C6066",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Autumn grass",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#B06A3B"
+     }
+    },
+    {
+     "name": "Dry grass",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#D9B957"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cliff_02",
+   "name": "Cliff face with overhang",
+   "type": "nature/terrain/cliff",
+   "tags": [
+    "autumn-grass",
+    "cliff",
+    "dark-basalt",
+    "dry-grass",
+    "frost",
+    "grey-rock",
+    "modular",
+    "nature",
+    "overhang",
+    "rock",
+    "sandstone",
+    "terrain",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    3.0,
+    3.0,
+    1.2
+   ],
+   "glb": "models/NT_Cliff_02.glb",
+   "thumb": "thumbs/NT_Cliff_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Second stone",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Grass",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#B79A6A",
+      "31": "#D6C6A5"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#5C6066",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Autumn grass",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#B06A3B"
+     }
+    },
+    {
+     "name": "Dry grass",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#D9B957"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cliff_Corner_01",
+   "name": "Cliff corner",
+   "type": "nature/terrain/cliff",
+   "tags": [
+    "autumn-grass",
+    "cliff",
+    "corner",
+    "dark-basalt",
+    "dry-grass",
+    "frost",
+    "grey-rock",
+    "modular",
+    "nature",
+    "rock",
+    "sandstone",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 236,
+   "size": [
+    1.2,
+    3.0,
+    1.2
+   ],
+   "glb": "models/NT_Cliff_Corner_01.glb",
+   "thumb": "thumbs/NT_Cliff_Corner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Second stone",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Grass",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#B79A6A",
+      "31": "#D6C6A5"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#5C6066",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Autumn grass",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#B06A3B"
+     }
+    },
+    {
+     "name": "Dry grass",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#D9B957"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#8A8A85",
+     "swap": {
+      "8": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Crater_01",
+   "name": "Impact crater",
+   "type": "nature/terrain/crater",
+   "tags": [
+    "crater",
+    "dark-basalt",
+    "dirt",
+    "grey-rock",
+    "meteor",
+    "nature",
+    "sandstone",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 416,
+   "size": [
+    5.0,
+    0.506,
+    5.0
+   ],
+   "glb": "models/NT_Crater_01.glb",
+   "thumb": "thumbs/NT_Crater_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Dark earth",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#7A5C3E",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#7A5C3E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D6C6A5"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#7A5C3E",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Crater_02",
+   "name": "Blast crater",
+   "type": "nature/terrain/crater",
+   "tags": [
+    "crater",
+    "dirt",
+    "explosion",
+    "nature",
+    "scorched",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 296,
+   "size": [
+    2.2,
+    0.286,
+    2.0
+   ],
+   "glb": "models/NT_Crater_02.glb",
+   "thumb": "thumbs/NT_Crater_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark earth",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Scorched middle",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "NT_Dune_01",
+   "name": "Crescent dune",
+   "type": "nature/terrain/dune",
+   "tags": [
+    "crescent",
+    "desert",
+    "dune",
+    "nature",
+    "pale-sand",
+    "red-sand",
+    "sand",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 168,
+   "size": [
+    6.0,
+    1.1,
+    4.463
+   ],
+   "glb": "models/NT_Dune_01.glb",
+   "thumb": "thumbs/NT_Dune_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sand",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Shaded sand",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale sand",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Red sand",
+     "hex": "#C0643A",
+     "swap": {
+      "93": "#C0643A",
+      "21": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Dune_02",
+   "name": "Ridge dune",
+   "type": "nature/terrain/dune",
+   "tags": [
+    "desert",
+    "dune",
+    "nature",
+    "pale-sand",
+    "red-sand",
+    "ridge",
+    "ripples",
+    "sand",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 240,
+   "size": [
+    6.0,
+    0.8,
+    2.6
+   ],
+   "glb": "models/NT_Dune_02.glb",
+   "thumb": "thumbs/NT_Dune_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sand",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Shaded sand",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale sand",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Red sand",
+     "hex": "#C0643A",
+     "swap": {
+      "93": "#C0643A",
+      "131": "#B06A3B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Hill_Corner_01",
+   "name": "Hill corner",
+   "type": "nature/terrain/hill",
+   "tags": [
+    "autumn-grass",
+    "corner",
+    "dry-grass",
+    "frost",
+    "grass",
+    "hill",
+    "modular",
+    "nature",
+    "summer-grass",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 56,
+   "size": [
+    3.0,
+    1.0,
+    3.0
+   ],
+   "glb": "models/NT_Hill_Corner_01.glb",
+   "thumb": "thumbs/NT_Hill_Corner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Grass",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer grass",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn grass",
+     "hex": "#B06A3B",
+     "swap": {
+      "8": "#B06A3B"
+     }
+    },
+    {
+     "name": "Dry grass",
+     "hex": "#D9B957",
+     "swap": {
+      "8": "#D9B957"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Hill_Mound_01",
+   "name": "Grassy knoll",
+   "type": "nature/terrain/hill",
+   "tags": [
+    "autumn-grass",
+    "dry-grass",
+    "frost",
+    "grass",
+    "hill",
+    "mound",
+    "nature",
+    "summer-grass",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 192,
+   "size": [
+    4.5,
+    1.0,
+    3.6
+   ],
+   "glb": "models/NT_Hill_Mound_01.glb",
+   "thumb": "thumbs/NT_Hill_Mound_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Grass",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Dark grass",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Ledge tops",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer grass",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn grass",
+     "hex": "#B06A3B",
+     "swap": {
+      "8": "#B06A3B",
+      "50": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Dry grass",
+     "hex": "#D9B957",
+     "swap": {
+      "8": "#D9B957",
+      "50": "#D9A441"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0",
+      "50": "#A9B5A4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Hill_Slope_01",
+   "name": "Hill slope",
+   "type": "nature/terrain/hill",
+   "tags": [
+    "autumn-grass",
+    "dry-grass",
+    "frost",
+    "grass",
+    "hill",
+    "modular",
+    "nature",
+    "slope",
+    "summer-grass",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 44,
+   "size": [
+    3.0,
+    1.0,
+    3.0
+   ],
+   "glb": "models/NT_Hill_Slope_01.glb",
+   "thumb": "thumbs/NT_Hill_Slope_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Grass",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Summer grass",
+     "hex": "#5E8C4A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn grass",
+     "hex": "#B06A3B",
+     "swap": {
+      "8": "#B06A3B"
+     }
+    },
+    {
+     "name": "Dry grass",
+     "hex": "#D9B957",
+     "swap": {
+      "8": "#D9B957"
+     }
+    },
+    {
+     "name": "Frost",
+     "hex": "#A8BDA0",
+     "swap": {
+      "8": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_MudPatch_01",
+   "name": "Muddy puddle",
+   "type": "nature/terrain/mud",
+   "tags": [
+    "boot",
+    "brown-mud",
+    "grey-mud",
+    "mud",
+    "nature",
+    "prints",
+    "puddle",
+    "red-clay",
+    "terrain",
+    "wet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 240,
+   "size": [
+    2.0,
+    0.05,
+    1.5
+   ],
+   "glb": "models/NT_MudPatch_01.glb",
+   "thumb": "thumbs/NT_MudPatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mud",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Rim",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Water",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Prints and ruts",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown mud",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Red clay",
+     "hex": "#6B3A28",
+     "swap": {
+      "36": "#6B3A28",
+      "9": "#9A5A3A",
+      "92": "#9A5530",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Grey mud",
+     "hex": "#5C6066",
+     "swap": {
+      "36": "#5C6066",
+      "9": "#7A7064",
+      "92": "#8A8D91",
+      "7": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_MudPatch_02",
+   "name": "Rutted mud track",
+   "type": "nature/terrain/mud",
+   "tags": [
+    "brown-mud",
+    "grey-mud",
+    "mud",
+    "nature",
+    "red-clay",
+    "ruts",
+    "terrain",
+    "track",
+    "tyre",
+    "wet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 242,
+   "size": [
+    2.4,
+    0.07,
+    1.0
+   ],
+   "glb": "models/NT_MudPatch_02.glb",
+   "thumb": "thumbs/NT_MudPatch_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mud",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Rim",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Water",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Prints and ruts",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown mud",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Red clay",
+     "hex": "#6B3A28",
+     "swap": {
+      "36": "#6B3A28",
+      "9": "#9A5A3A",
+      "92": "#9A5530",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Grey mud",
+     "hex": "#5C6066",
+     "swap": {
+      "36": "#5C6066",
+      "9": "#7A7064",
+      "92": "#8A8D91",
+      "7": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SnowDrift_01",
+   "name": "Wind drift",
+   "type": "nature/terrain/snow",
+   "tags": [
+    "blue-shade",
+    "clean-snow",
+    "dirty-snow",
+    "drift",
+    "nature",
+    "snow",
+    "terrain",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 120,
+   "size": [
+    3.0,
+    0.6,
+    1.8
+   ],
+   "glb": "models/NT_SnowDrift_01.glb",
+   "thumb": "thumbs/NT_SnowDrift_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Snow",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Snow shade",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Clean snow",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Dirty snow",
+     "hex": "#B9B6B0",
+     "swap": {
+      "104": "#B9B6B0",
+      "88": "#8B8578"
+     }
+    },
+    {
+     "name": "Blue shade",
+     "hex": "#BFE0EC",
+     "swap": {
+      "104": "#BFE0EC",
+      "88": "#8FAEC4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_SnowDrift_02",
+   "name": "Shovelled snow heap",
+   "type": "nature/terrain/snow",
+   "tags": [
+    "blue-shade",
+    "clean-snow",
+    "dirty-snow",
+    "heap",
+    "nature",
+    "shovelled",
+    "snow",
+    "terrain",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 278,
+   "size": [
+    1.8,
+    0.9,
+    1.4
+   ],
+   "glb": "models/NT_SnowDrift_02.glb",
+   "thumb": "thumbs/NT_SnowDrift_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Snow",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Clean snow",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Dirty snow",
+     "hex": "#B9B6B0",
+     "swap": {
+      "104": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Blue shade",
+     "hex": "#BFE0EC",
+     "swap": {
+      "104": "#BFE0EC"
+     }
+    }
+   ]
+  },
+  {
    "id": "FM_TreeOak_01",
    "name": "Oak tree",
    "type": "nature/trees/oak",
@@ -57982,6 +59803,499 @@
      "part": "Trunk",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "NT_BeaverDam_01",
+   "name": "Beaver dam",
+   "type": "nature/water/beaver-dam",
+   "tags": [
+    "beaver",
+    "brown-mud",
+    "dam",
+    "grey-silt",
+    "modular",
+    "mud",
+    "nature",
+    "pond",
+    "red-clay",
+    "river",
+    "sticks",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1112,
+   "size": [
+    3.0,
+    0.897,
+    1.385
+   ],
+   "glb": "models/NT_BeaverDam_01.glb",
+   "thumb": "thumbs/NT_BeaverDam_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mud",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Peeled wood",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    },
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Dark wood",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown mud",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Grey silt",
+     "hex": "#5C6066",
+     "swap": {
+      "36": "#5C6066",
+      "9": "#7A7064"
+     }
+    },
+    {
+     "name": "Red clay",
+     "hex": "#6B3A28",
+     "swap": {
+      "36": "#6B3A28",
+      "9": "#9A5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_BeaverDam_02",
+   "name": "Broken beaver dam end",
+   "type": "nature/water/beaver-dam",
+   "tags": [
+    "beaver",
+    "broken",
+    "brown-mud",
+    "dam",
+    "driftwood",
+    "end",
+    "grey-silt",
+    "mud",
+    "nature",
+    "red-clay",
+    "river",
+    "sticks"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 608,
+   "size": [
+    1.8,
+    0.727,
+    1.409
+   ],
+   "glb": "models/NT_BeaverDam_02.glb",
+   "thumb": "thumbs/NT_BeaverDam_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mud",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Earth",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Worn wood",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Dead wood",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown mud",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Grey silt",
+     "hex": "#5C6066",
+     "swap": {
+      "36": "#5C6066",
+      "9": "#7A7064"
+     }
+    },
+    {
+     "name": "Red clay",
+     "hex": "#6B3A28",
+     "swap": {
+      "36": "#6B3A28",
+      "9": "#9A5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_RockPool_01",
+   "name": "Tide pool",
+   "type": "nature/water/rock-pool",
+   "tags": [
+    "anemone",
+    "beach",
+    "coast",
+    "dark-basalt",
+    "grey-rock",
+    "nature",
+    "pool",
+    "red-sand",
+    "rock",
+    "sandstone",
+    "tide",
+    "water",
+    "weed"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 598,
+   "size": [
+    1.458,
+    0.35,
+    1.244
+   ],
+   "glb": "models/NT_RockPool_01.glb",
+   "thumb": "thumbs/NT_RockPool_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Second stone",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Shaded stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Sand",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "19": "#B79A6A",
+      "92": "#9A5530"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "19": "#5C6066",
+      "92": "#2E2E32"
+     }
+    },
+    {
+     "name": "Red sand",
+     "hex": "#8A8A85",
+     "swap": {
+      "93": "#C0643A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_RockPool_02",
+   "name": "Rock basin pool",
+   "type": "nature/water/rock-pool",
+   "tags": [
+    "anemone",
+    "coast",
+    "dark-basalt",
+    "grey-rock",
+    "limpet",
+    "nature",
+    "pool",
+    "red-sand",
+    "rock",
+    "sandstone",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 352,
+   "size": [
+    0.899,
+    0.2,
+    0.699
+   ],
+   "glb": "models/NT_RockPool_02.glb",
+   "thumb": "thumbs/NT_RockPool_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Second stone",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Shaded stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Sand",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey rock",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "19": "#B79A6A",
+      "92": "#9A5530"
+     }
+    },
+    {
+     "name": "Dark basalt",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "19": "#5C6066",
+      "92": "#2E2E32"
+     }
+    },
+    {
+     "name": "Red sand",
+     "hex": "#8A8A85",
+     "swap": {
+      "131": "#C0643A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Shore_Corner_01",
+   "name": "Shoreline corner",
+   "type": "nature/water/shore",
+   "tags": [
+    "beach",
+    "coast",
+    "corner",
+    "foam",
+    "grey-sand",
+    "modular",
+    "nature",
+    "pale-sand",
+    "red-sand",
+    "sand",
+    "shore",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 176,
+   "size": [
+    3.0,
+    0.3,
+    3.0
+   ],
+   "glb": "models/NT_Shore_Corner_01.glb",
+   "thumb": "thumbs/NT_Shore_Corner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sand",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Shaded sand",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Shallow floor",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Deep floor",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale sand",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Red sand",
+     "hex": "#C0643A",
+     "swap": {
+      "93": "#C0643A",
+      "21": "#A8553F",
+      "60": "#B06A3B"
+     }
+    },
+    {
+     "name": "Grey sand",
+     "hex": "#8A8D91",
+     "swap": {
+      "93": "#8A8D91",
+      "21": "#5A5F66",
+      "60": "#9A9A94"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Shore_Straight_01",
+   "name": "Shoreline",
+   "type": "nature/water/shore",
+   "tags": [
+    "beach",
+    "coast",
+    "foam",
+    "grey-sand",
+    "modular",
+    "nature",
+    "pale-sand",
+    "red-sand",
+    "sand",
+    "shore",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 180,
+   "size": [
+    3.0,
+    0.3,
+    3.0
+   ],
+   "glb": "models/NT_Shore_Straight_01.glb",
+   "thumb": "thumbs/NT_Shore_Straight_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sand",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Shaded sand",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Shallow floor",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Deep floor",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale sand",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Red sand",
+     "hex": "#C0643A",
+     "swap": {
+      "93": "#C0643A",
+      "21": "#A8553F",
+      "60": "#B06A3B"
+     }
+    },
+    {
+     "name": "Grey sand",
+     "hex": "#8A8D91",
+     "swap": {
+      "93": "#8A8D91",
+      "21": "#5A5F66",
+      "60": "#9A9A94"
+     }
     }
    ]
   },

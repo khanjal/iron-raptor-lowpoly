@@ -227,14 +227,22 @@ PALETTE = [
     ("clear_brown",  "7A4F2A"),   # 134 see-through beer bottles
     ("clear_green",  "3E8F55"),   # 135 see-through wine bottles
     ("clear_water",  "5DAEDC"),   # 136 see-through water: the level in a cooler jug
+    ("skin_deep",    "5C3A28"),   # 137 the deepest of the skin presets
+    # a garment on a person has a swatch of its own, so that repainting it leaves the others alone: the same colour as another swatch
+    ("cap_red",      "A8453A"),   # 138 the farmer's cap (flannel's colour)
+    ("hat_brown",    "6B4A2E"),   # 139 the sheriff's hat (wood_dark's colour)
+    ("shoe_black",   "1B1B1E"),   # 140 black shoes (black's colour)
+    ("beard_grey",   "B9B6B0"),   # 141 a grey beard, apart from the hair
+    ("tash_black",   "1F1A17"),   # 142 a black moustache, apart from the hair
+    ("khaki_dark",   "9F8459"),   # 143 the seams and plackets of a khaki shirt
     # the same colours again, so that two areas of a coat that look alike by default can be painted apart (tools/catalog.PAINTS, the collie)
-    ("black_b",      "1B1B1E"),   # 137
-    ("black_c",      "1B1B1E"),   # 138
-    ("tan_b",        "C49A5E"),   # 139
-    ("tan_c",        "C49A5E"),   # 140
-    ("tan_d",        "C49A5E"),   # 141
-    ("white_b",      "E6E2D6"),   # 142
-    ("rubber_b",     "2E2E32"),   # 143
+    ("black_b",      "1B1B1E"),   # 144
+    ("black_c",      "1B1B1E"),   # 145
+    ("tan_b",        "C49A5E"),   # 146
+    ("tan_c",        "C49A5E"),   # 147
+    ("tan_d",        "C49A5E"),   # 148
+    ("white_b",      "E6E2D6"),   # 149
+    ("rubber_b",     "2E2E32"),   # 150
 ]
 GRID = 16
 SWATCH_PX = 4
