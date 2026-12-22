@@ -7,6 +7,7 @@ import sea_rig
 import sea_shapes as S
 
 N = 16
+DORSAL, FLIPPER = "dorsal", "flipper"
 ORCA_L = 7.0
 ORCA_BLACK = "rubber"                # plain black shows no planes
 ORCA = [(0, .012, -.018, .014), (.025, .036, -.036, .040), (.06, .058, -.054, .060), (.11, .078, -.070, .078), (.18, .094, -.086, .092),
@@ -147,14 +148,14 @@ def orca(ident):
     S.eyes(sea, S.BODY, .108, -.001, .0075, S.BLACK, S.BLACK, head)
     dorsal = [(.400, .085, .528, .085, .020), (.424, .170, .532, .170, .013), (.452, .245, .537, .245, .008), (.476, .292, .539, .291, .005),
               (.494, .311, .537, .308, .0035), (.508, .320, .532, .318, .002)]
-    sea.add(midline(sea, "dorsal", dorsal, ORCA_BLACK), spine.skin)
+    sea.add(midline(sea, DORSAL, dorsal, ORCA_BLACK), spine.skin)
     left = [((.140, .984, -.002), (.134, .992, -.002), .002), ((.105, .945, -.002), (.100, .988, -.002), .005),
             ((.062, .905, -.002), (.056, .982, -.002), .008), ((.022, .886, -.001), (.018, .970, -.002), .010)]
     sea.add(flukes(sea, left, ((0, .882, 0), (0, .956, -.002), .011), ORCA_BLACK, S.IVORY), spine.skin)
     spec = [((.060, .215, -.048), (.060, .305, -.058), .022), ((.104, .228, -.068), (.098, .336, -.078), .017),
             ((.146, .255, -.088), (.132, .362, -.096), .013), ((.180, .295, -.102), (.162, .374, -.108), .009),
             ((.198, .340, -.110), (.188, .366, -.111), .004)]
-    fin = S.blade("flipper", rows(sea, spec), (.5, 0, 1), ORCA_BLACK)
+    fin = S.blade(FLIPPER, rows(sea, spec), (.5, 0, 1), ORCA_BLACK)
     S.pair(sea, fin, lambda tag: _side_skin(sea, spine, tag, (.075, .26, -.055), (.19, .35, -.108)))
     return _clips(sea, spine, .08, 48, 96)
 
@@ -229,7 +230,7 @@ def _hump_flipper(sea):
         middle = root + span * u
         lead = middle + ahead * (chord / 2 + bump)
         spec.append((lead, middle - ahead * (chord / 2), .020 * (1 - .82 * u)))
-    fin = S.blade("flipper", rows(sea, spec), (.45, 0, 1), HUMP_BACK, S.IVORY)
+    fin = S.blade(FLIPPER, rows(sea, spec), (.45, 0, 1), HUMP_BACK, S.IVORY)
     for i in range(len(spec) - 1):
         fin.colours[4 * i] = S.IVORY
     return fin, root, root + span
@@ -244,7 +245,7 @@ def _hump_flukes(sea):
 
 def _hump_back_fin(sea, spine):
     dorsal = [(.615, .055, .712, .040, .012), (.652, .074, .708, .062, .007), (.678, .085, .696, .083, .0025)]
-    sea.add(midline(sea, "dorsal", dorsal, HUMP_BACK), spine.skin)
+    sea.add(midline(sea, DORSAL, dorsal, HUMP_BACK), spine.skin)
     for i, s in enumerate((.735, .775, .815)):
         point, out = surface(sea, s, 0)
         sea.add(knob(f"knuckle{i}", S.BODY, point, out, .0085 * sea.length, .0045 * sea.length, HUMP_BACK), spine.skin)
@@ -265,3 +266,122 @@ def humpback(ident):
     fin, root, tip = _hump_flipper(sea)
     S.pair(sea, fin, lambda tag: _side_skin(sea, spine, tag, tuple(root), tuple(tip)))
     return _clips(sea, spine, .07, 72, 120)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Blue whale
+# ----------------------------------------------------------------------------------------------------------------------
+BLUE_L = 25.0
+BLUE_N = 24
+BLUE, BLUE_PALE, BLUE_UNDER, BLUE_LINE = "fabric_blue", "siding_blue", "siding_grey", "fabric_blue"
+# long and slim: a flat, broad U-shaped head; (s, top, bot, halfwidth)
+BLUEWHALE = [(0, .001, -.012, .012), (.012, .006, -.022, .030), (.035, .010, -.036, .047), (.075, .015, -.050, .058), (.13, .025, -.066, .067),
+             (.20, .043, -.080, .073), (.29, .058, -.086, .075), (.40, .062, -.080, .071), (.50, .060, -.068, .063), (.60, .052, -.052, .050),
+             (.70, .040, -.036, .035), (.80, .028, -.026, .020), (.88, .017, -.017, .012), (.93, .008, -.008, .007), (.955, .002, -.004, .0015)]
+BLUE_PLEATS = 8                      # the first band of the throat, counted from the top
+BLUE_TAPER_START = .29              # where the top of the pale throat starts to fall away
+BLUE_PLEAT_ENDS = (.36, .42, .47, .50, .52)
+BLUE_MOUTH = ((.008, -.008), (.050, -.015), (.100, -.022), (.150, -.031), (.185, -.043), (.200, -.058))
+RIDGE = ((.022, .0015), (.045, .0045), (.085, .0065), (.125, .007), (.160, .006), (.185, .002))      # (s, height) along the top of the head
+# mottles: (station s, band, share of the face, colour)
+BLUE_MOTTLES = ((.17, 3, .65, BLUE_PALE), (.19, 1, .5, BLUE_PALE), (.24, 2, .8, BLUE_PALE), (.24, 5, .6, BLUE_PALE), (.27, 4, .75, BLUE_PALE),
+                (.31, 1, .6, BLUE_PALE), (.31, 6, .8, BLUE_PALE), (.34, 3, .85, BLUE_PALE), (.38, 2, .55, BLUE_PALE), (.38, 5, .8, BLUE_PALE),
+                (.42, 1, .75, BLUE_PALE), (.42, 4, .85, BLUE_PALE), (.45, 3, .6, BLUE_PALE), (.45, 6, .75, BLUE_PALE), (.49, 2, .8, BLUE_PALE),
+                (.49, 5, .65, BLUE_PALE), (.53, 4, .7, BLUE_PALE), (.53, 7, .6, BLUE_PALE), (.56, 1, .8, BLUE_PALE), (.56, 3, .55, BLUE_PALE),
+                (.58, 6, .7, BLUE_PALE), (.62, 2, .65, BLUE_PALE), (.62, 4, .85, BLUE_PALE), (.66, 5, .75, BLUE_PALE), (.69, 1, .6, BLUE_PALE),
+                (.69, 3, .7, BLUE_PALE), (.74, 4, .65, BLUE_PALE), (.79, 2, .7, BLUE_PALE))
+
+
+def _blue_coat(s, band):
+    """Blue above, paler under the belly, and the throat striped with long pleats that stop on a slant."""
+    if band < BLUE_PLEATS:
+        return BLUE
+    k = band - BLUE_PLEATS
+    if s < BLUE_PLEAT_ENDS[min(k, len(BLUE_PLEAT_ENDS) - 1)]:
+        return BLUE_LINE if k % 2 else BLUE_UNDER
+    return BLUE_PALE if k > 1 else BLUE
+
+
+def _blue_warp(s, j):
+    """Draw the two edges of each dark pleat together."""
+    left = j < BLUE_N // 2
+    k = j if left else BLUE_N - 1 - j
+    if s > BLUE_PLEAT_ENDS[-1] + .001 or k < BLUE_PLEATS or k >= BLUE_N // 2:
+        return 0.0
+    turn = radians(LINE_IN if (k - BLUE_PLEATS) % 2 == 0 else -LINE_IN)
+    return turn if left else -turn
+
+
+def _mottles(sea, table):
+    body = sea.shell(S.BODY)
+    mids = [(a.s + b.s) / 2 for a, b in zip(table, table[1:])]
+    for s, band, size, colour in BLUE_MOTTLES:
+        i = min(range(len(mids)), key=lambda k, at=s: abs(mids[k] - at))
+        for j in ((band - 1) % BLUE_N, (BLUE_N - 1 - band) % BLUE_N):
+            S.patch(body, i * BLUE_N + j, colour, size, S.Y, (1.0, .7, 1.1, .8, 1.0, .9))
+
+
+def _taper(sea, table):
+    """Cut the last stretch of each side band of the throat on the slant, so the pale runs down to a point toward the navel."""
+    body = sea.shell(S.BODY)
+    ends = (BLUE_TAPER_START, *BLUE_PLEAT_ENDS)
+    for i, (a, b) in enumerate(zip(table, table[1:])):
+        s = (a.s + b.s) / 2
+        for j in range(BLUE_N):
+            k = S.band_of(j, BLUE_N) - BLUE_PLEATS
+            if 0 <= k < BLUE_N // 2 - BLUE_PLEATS and ends[min(k, len(ends) - 2)] < s < ends[min(k + 1, len(ends) - 1)]:
+                _slant(body, i * BLUE_N + j, _blue_coat(ends[min(k + 1, len(ends) - 1)], k + BLUE_PLEATS))
+
+
+def _slant(body, index, past):
+    """Split a side face from its upper front corner to its lower back one and give the upper half the colour `past`."""
+    face = body.faces[index]
+    by_y = sorted(face, key=lambda v: body.verts[v].y)
+    front, back = (sorted(half, key=lambda v: -body.verts[v].z) for half in (by_y[:2], by_y[2:]))
+    n = face.index(front[0])
+    turned = face[n:] + face[:n]
+    halves = ([turned[0], turned[1], turned[2]], [turned[0], turned[2], turned[3]])
+    upper, lower = halves if back[0] in halves[0] else halves[::-1]
+    body.faces[index] = upper
+    body.faces.append(lower)
+    body.colours.append(body.colours[index])
+    body.colours[index] = past
+
+
+def _ridge(sea, table):
+    """The one ridge along the middle of the flat head, ending at the blowholes."""
+    rings = []
+    for s, high in RIDGE:
+        top = S.at(table, s).top
+        rings.append([sea.pt(-.0055, s, top - .004), sea.pt(0, s, top + high), sea.pt(.0055, s, top - .004)])
+    return S.loft("ridge", rings, lambda i, j: BLUE, kind=S.FIN)
+
+
+def bluewhale(ident):
+    sea = S.Sea(ident, BLUE_L)
+    table = S.stations(BLUEWHALE, 2.3)
+    for st in table[:6]:
+        st.p = 3.2
+    spine = _spine(sea, table, [0, .22, .36, .49, .61, .72, .81, .89])
+    head = sea_rig.rigid(spine.names[0])
+    full = S.refine(table, [.022, .055, .10, .165, *BLUE_PLEAT_ENDS, .555, .65, .745, .775])
+    for st in full:
+        st.low = 2.3                 # the flat top is the head's only; the throat keeps one section so the pleats run straight
+    sea.add(S.body(sea, full, _blue_coat, BLUE_N, warp=_blue_warp, cap=BLUE), spine.skin)
+    _mottles(sea, full)
+    _taper(sea, full)
+    _mouth(sea, BLUE_MOUTH, .0040, S.METAL)
+    S.eyes(sea, S.BODY, .200, -.036, .0058, S.BLACK, S.BLACK, head)
+    sea.add(_ridge(sea, table), head)
+    point, out = surface(sea, .180, 0)
+    sea.add(knob("blowhole", S.BODY, point, out, .011 * sea.length, .006 * sea.length, BLUE), head)
+    dorsal = [(.735, .024, .790, .022, .007), (.765, .038, .792, .032, .004), (.782, .044, .794, .042, .0015)]
+    sea.add(midline(sea, DORSAL, dorsal, BLUE), spine.skin)
+    left = [((.128, .982, -.003), (.124, .990, -.003), .0016), ((.096, .950, -.003), (.092, .992, -.003), .004),
+            ((.058, .920, -.003), (.054, .985, -.003), .006), ((.022, .899, -.002), (.018, .974, -.003), .008)]
+    sea.add(flukes(sea, left, ((0, .892, -.001), (0, .958, -.003), .009), BLUE, BLUE_PALE), spine.skin)
+    spec = [((.058, .255, -.052), (.058, .300, -.058), .016), ((.094, .270, -.070), (.086, .318, -.074), .011),
+            ((.124, .298, -.084), (.114, .336, -.087), .007), ((.150, .338, -.094), (.144, .352, -.095), .002)]
+    fin = S.blade(FLIPPER, rows(sea, spec), (.5, 0, 1), BLUE, BLUE_PALE)
+    S.pair(sea, fin, lambda tag: _side_skin(sea, spine, tag, (.064, .275, -.055), (.150, .346, -.095)))
+    return _clips(sea, spine, .06, 96, 144)

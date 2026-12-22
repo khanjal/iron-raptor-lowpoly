@@ -504,9 +504,9 @@ def _paint_band(bm, side, quads, layer, index):
             face[layer] = index
 
 
-def line(sh, path, width, colour):
+def line(sh, path, width, colour, sides=(1, -1)):
     """A line in the skin of the shell (a mouth): the side faces are cut along a band of `width` round the path and the pieces inside it coloured,
-    with no height. path points are (y, z) in metres; both sides get it."""
+    with no height. path points are (y, z) in metres; both sides get it, or those of `sides` (+1 the +X one)."""
     bm = bmesh.new()
     layer = bm.faces.layers.int.new("colour")
     names = sorted(set(sh.colours) | {colour})
@@ -514,7 +514,7 @@ def line(sh, path, width, colour):
     for f, c in zip(sh.faces, sh.colours):
         bm.faces.new([verts[i] for i in f])[layer] = names.index(c)
     quads = _band(path, width)
-    for side in (1, -1):
+    for side in sides:
         _paint_band(bm, side, quads, layer, names.index(colour))
     bm.verts.index_update()
     sh.verts = [v.co.copy() for v in bm.verts]
