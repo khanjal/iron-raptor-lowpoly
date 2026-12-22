@@ -331,15 +331,17 @@ function setMax(on) {
   state.max = on;
   $('viewer').classList.toggle('max', on);
   $('maximize').textContent = on ? 'Shrink' : 'Expand';
-  $('close').title = on ? 'Shrink the preview' : 'Close the viewer';
+  $('close').title = shrinksFirst() ? 'Shrink the preview' : 'Close the viewer';
   document.body.style.overflow = on || matchMedia('(max-width: 62rem)').matches ? 'hidden' : '';   // the page behind a maximised viewer does not scroll
   try { localStorage.setItem('lowpoly-max', on ? '1' : ''); } catch (e) { /* private window: not remembered */ }
   if (state.viewer) state.viewer.resize();
 }
 
-// Back and Esc: one step at a time, an expanded viewer shrinks first and a normal one closes.
+// Back and Esc: one step at a time, an expanded viewer shrinks first and a normal one closes. On a narrow screen a normal viewer fills the page too
+// (css, max-width: 62rem), so shrinking would look like nothing happened: there it closes at once.
+const shrinksFirst = () => state.max && !matchMedia('(max-width: 62rem)').matches;
 function backOut() {
-  if (state.max) setMax(false); else closeViewer();
+  if (shrinksFirst()) setMax(false); else closeViewer();
 }
 
 function closeViewer(updateHash = true) {

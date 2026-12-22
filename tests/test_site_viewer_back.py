@@ -16,7 +16,9 @@ class ViewerBack(unittest.TestCase):
     def test_back_and_escape_shrink_before_they_close(self):
         body = re.search(r"function backOut\(\) \{(.*?)\n\}", APP, re.S)
         self.assertIsNotNone(body)
-        self.assertIn("if (state.max) setMax(false); else closeViewer();", body.group(1))
+        self.assertIn("if (shrinksFirst()) setMax(false); else closeViewer();", body.group(1))
+        self.assertIn("shrinksFirst = () => state.max && !matchMedia('(max-width: 62rem)').matches", APP)
+        self.assertIn("@media (max-width: 62rem)", CSS)
         self.assertIn("$('close').addEventListener('click', backOut)", APP)
         self.assertRegex(APP, r"'Escape' && state\.current\) backOut\(\)")
 
