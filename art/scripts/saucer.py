@@ -6,7 +6,7 @@ Exports Assets/Art/Global/Ships/SH_GreySaucer_01.fbx.
 Front -Y, doorway and ramp at +Y, origin on the ground under the middle. Exported landed: pod down, ramp down, legs out.
 Parts (size in m; what it hangs on):
   body             18 across: the disc with its bay, leg grooves and pad wells, a step ring and a seam ring, five finned vents, 16 portholes,
-                   the clear dome (5.4 across) over the bridge (two seats, a curved console), two down lenses
+                   the clear dome (5.4 across) over the bridge (two seats, a curved console), no belly openings
   ShipPod          8.64 across x 3.5, narrower at the floor: the round room with 12 ribs, four fold-down seats and two framed terminal niches; slides 2.75 down
   ShipRamp         2.4 x 2.3 x 0.12: the door, hinged at the floor's edge; lets down 100.5 degrees to a 3 cm lip (on ShipPod)
   LiftDisc         1.2 across x 0.08: from the room floor up to the dome floor (on ShipPod)
@@ -37,7 +37,7 @@ import props_lib
 import ship_kit
 for _m in (common, props_lib, ship_kit):
     importlib.reload(_m)
-from ship_kit import At, BLACK, box_bm, circle, dome, put, ring_solid, round_solid, yz_prism
+from ship_kit import At, box_bm, circle, dome, put, ring_solid, round_solid, yz_prism
 
 Prop = props_lib.Prop
 
@@ -256,10 +256,6 @@ def disc(p):
     dome(p, [circle(radius * cos(a), foot + rise * sin(a), SIDES) for a in (radians(90 * k / 6) for k in range(6))]
          + [circle(0.03, foot + rise, SIDES)], GLASS)
     ship_kit.ring(p, TRIM, (0, 0, rim), radius - 0.05, radius + 0.12, 0.07, n=SIDES)
-    half = 180 / SIDES
-    for deg in (44 * 2 * half + half, 51 * 2 * half + half):                        # down lenses, colour in the belly (mid-facet)
-        z = along(BOTTOM, 7.9 / cos(radians(half)))
-        ship_kit.inlay(p, SKIN, BLACK, tuple(polar(7.9, deg, z)), (0.42, 0.6, 0.02), rot=(belly_tilt(), 0, deg - 90))
     portholes(p)
     bridge(p)
 
@@ -278,6 +274,14 @@ def framed(bm, x, y, z, yaw):
     return placed(bm, Matrix.Translation((x, y, z)) @ Matrix.Rotation(radians(yaw), 4, "Z"))
 
 
+def seat_solids(half, front, rear, z0, z1, top):
+    """A seat's pan, its front edge rounded, and its back, narrowing in a curve to the top."""
+    pan = [(rear, z0), (rear, z1), (front + 0.06, z1), (front + 0.015, z1 - 0.012), (front, (z0 + z1) / 2), (front + 0.015, z0 + 0.012), (front + 0.06, z0)]
+    w = half - 0.02
+    back = [(-w, z0 + 0.04), (w, z0 + 0.04), (w - 0.02, top - 0.2), (w - 0.06, top - 0.07), (w - 0.14, top), (0.14 - w, top), (0.06 - w, top - 0.07), (0.02 - w, top - 0.2)]
+    return [yz_prism(pan, -half, half), ship_kit.solid([[(x, y, z) for x, z in back] for y in (rear - 0.06, rear + 0.02)])]
+
+
 def bridge(p):
     """What shows through the dome: a curved console with lit screens, two seats, the lit edge of the lift's opening."""
     section = [(1.55, 0.001), (2.1, 0.001), (2.1, 0.99), (2.02, 0.95), (1.66, 0.76), (1.55, 0.72)]
@@ -293,18 +297,17 @@ def bridge(p):
     put(p, ship_kit.solid([[polar(r, a, DECK + z) for r, z in section] for a in bearings]), colour)
     for a in (242, 298):
         post = round_solid([(0.001, 0.12), (0.43, 0.12)], 12)
-        boxes = [(-0.28, 0.28, -0.28, 0.28, 0.41, 0.51), (-0.26, 0.26, 0.22, 0.34, 0.47, 1.27), (-0.15, 0.15, 0.2, 0.34, 1.25, 1.43)]
-        boxes += [(x - 0.04, x + 0.04, -0.17, 0.27, 0.58, 0.66) for x in (-0.3, 0.3)]
+        boxes = [(x - 0.04, x + 0.04, -0.17, 0.27, 0.58, 0.66) for x in (-0.3, 0.3)]
         boxes += [(x - 0.03, x + 0.03, 0.16, 0.24, 0.44, 0.6) for x in (-0.29, 0.29)]
         at = polar(1.0, a, DECK)
-        put(p, framed(union([post] + [box_bm(*b) for b in boxes]), at.x, at.y, at.z, a + 90),
+        put(p, framed(union([post] + seat_solids(0.28, -0.28, 0.3, 0.41, 0.51, 1.43) + [box_bm(*b) for b in boxes]), at.x, at.y, at.z, a + 90),
             lambda c, n: SEAT if c.z > DECK + 0.4 and n.z > -0.5 else TRIM)
 
 
 def pod_colour(c, n):
     r = sqrt(c.x * c.x + c.y * c.y)
     z = c.z - TRAVEL
-    inside = r < ROOM_R + 0.2 and FLOOR - 0.04 <= z <= FLOOR + ROOM_H + 0.01
+    inside = r < ROOM_R + 0.2 and c.y < FACE - 0.001 and FLOOR - 0.04 <= z <= FLOOR + ROOM_H + 0.01
     if inside and (r < ROOM_R + 0.01 or (abs(c.x) < DOOR_W / 2 + 0.01 and c.y < HINGE_Y + 0.01) or z < FLOOR + 1.3):
         if n.z > 0.7:
             return TRIM if r > 3.99 and c.y > HINGE_Y - 0.27 else FLOORING
@@ -322,7 +325,7 @@ def pod_colour(c, n):
 
 def pod_body(p):
     z0, floor = POD_Z0 + TRAVEL, FLOOR + TRAVEL
-    shell = round_solid([(z0, 3.95), (z0 + 0.12, 4.2), (z0 + POD_H - 0.2, 4.32), (z0 + POD_H, 3.95)], SIDES)
+    shell = round_solid([(z0, 3.95), (z0 + 0.12, 4.235), (z0 + POD_H - 0.2, 4.32), (z0 + POD_H, 3.95)], SIDES)
     half = DOOR_W / 2
     cutters = [cylinder(ROOM_R, floor - 0.03, floor + ROOM_H),
                box_bm(-half - 0.16, half + 0.16, FACE, 6.0, 0.0, 12.0),                      # the flat face the door sits flush in
@@ -336,7 +339,7 @@ def pod_body(p):
     for deg in (225, 315):                                                           # niches: the terminals stand back in the wall
         cutters.append(turned(box_bm(3.7, 4.15, -0.7, 0.7, floor, floor + 1.2), deg))
         cutters.append(turned(box_bm(4.1, 4.158, -0.48, 0.48, floor + 0.52, floor + 1.04), deg))          # the screen, a shallow step in the niche's back
-    porch = box_bm(-half - 0.16, half + 0.16, 3.6, FACE + 0.02, z0 + 0.1, floor + DOOR_H + 0.16)   # fills the round wall out to the face
+    porch = box_bm(-half - 0.16, half + 0.16, 3.6, FACE + 0.02, z0 + 0.02, floor + DOOR_H + 0.16)   # fills the round wall out to the face
     put(p, ship_kit.cut(shell, [porch], "UNION"), pod_colour, cutters)
     floor_rings(p, floor)
     ceiling = floor + ROOM_H
@@ -352,8 +355,7 @@ def pod_body(p):
         bars.append(box_bm(3.855, 3.915, -0.8, 0.8, floor + 1.21, floor + 1.29))
         put(p, turned(union(bars), deg), TRIM)
     for deg in SEATS:                                                                # fold-down seats on the wall
-        boxes = [(-0.28, 0.28, -0.26, 0.23, 0.48, 0.56), (-0.26, 0.26, 0.17, 0.25, 0.53, 1.31), (-0.3, 0.3, 0.18, 0.24, 0.45, 0.59)]
-        solids = [box_bm(*b) for b in boxes]
+        solids = seat_solids(0.28, -0.26, 0.23, 0.48, 0.56, 1.31) + [box_bm(-0.3, 0.3, 0.18, 0.24, 0.45, 0.59)]
         solids += [rod_bm(Vector((x, -0.14, 0.5)), Vector((x, 0.22, 0.14)), 0.028, n=6) for x in (-0.22, 0.22)]
         solids += [box_bm(x - 0.05, x + 0.05, 0.18, 0.25, 0.08, 0.2) for x in (-0.22, 0.22)]
         at = polar(3.72, deg, floor)
