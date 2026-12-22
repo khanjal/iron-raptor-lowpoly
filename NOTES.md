@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Walk, Run, Sit, Look; the hen has no clips (the art scripts have none for birds). Carry / CarryOne and the turkey's Display clip are not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne; the hen has no clips (the art scripts have none for birds). The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -692,14 +692,32 @@ below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED
 `common.export_fbx` keeps a part hung on another part in its place (Blender's exporter only gets a baked child right when its parent has none) and writes only an option group's shown choice. `common._measure` takes sizes from vertices, not from the corners of each mesh's box: 17 manifest sizes changed, no GLB did. A person's manifest size is taken with the arms down while the GLB rests with them out, so `tests/test_model_sizes.py` compares only their height.
 A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.
 
+## Open on the people (branch `models/people-moves`)
+
+- Nordic, `Run`: at key 15 the back of the robe stretches into a tube round the kicked-up shin. To try on the night clips branch: the back hem follows the higher shin less and the stretch spreads over two rings.
+
+## Sci-fi gadgets
+
+**Hand gadgets** (`docs/assets/briefs/gadgets.md`): 47 models, `SG_` ids, type `sci-fi/gadget/<kind>`, built by `art/scripts/gadget_*.py` on `scifi_kit.py`; the site goes to 1,652 models. Scanners, trackers, communicators, translators, repair drones and their dock, projectors, wrist gear, tools and kits, power cells, implants, stunners, beam weapons, launchers, a shield, grenades, traps and a lure, all of our own design, with moving parts, lights, sounds and color sections. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut lids (`tests/shut_lids.py`), grips, lights and sounds; a further family adds its rows to it. Where a model was changed on purpose (multi-tool bits fanned out, the injector's longer grip, the wrist computer drawn open) the brief's size was brought in line with it.
+
+After the final review: the five lids that hovered a few millimeters now shut on their rims, the goggles can be looked through from behind, the forearm shield is a honeycomb field with no spokes and the fold-out multi-tool's arms lie in slots. Weak: the honeycomb is faint seen edge on; the fold-out multi-tool's slots hide the folded arms from the side; the thin trip beams and the baton's wire nearly vanish in a thumbnail; the snare is built snapped shut (its slanted hinges cannot have a rest pose), so the set, flat trap shows only when opened, and then reaches well past its shut footprint; the lamps are faint, so that the paint keeps its color. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only the snare trap, hover drone, pointer tracker, swing-arm communicator and globe projector were opened (moving parts and presets), the others as thumbnails.
+
+## The first house (2026-12-22)
+
+GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/small-buildings.md`): `art/scripts/houses.py` holds its plan, `house_building.py` / `house_roof.py` / `house_parts.py` build it on the large buildings' generator, which now takes ceiling height, wall thicknesses, inside door sizes and riser and tread from the plan (the four large buildings rebuild with the same geometry). Tests: `tests/house_checks.py`, one table row per house, run by a `tests/test_house_*.py` module each.
+
+## Five more houses (2026-12-22)
+
+GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs/assets/briefs/small-buildings.md`, which has their plans), one plan module each (`art/scripts/house_*.py`). New shared pieces: hipped and pyramid roofs, front and side gables, a dormer on a hip, porches with square or tapered posts, eave brackets, a tip-up garage door with its garage, end chimneys, a door pediment, a picture window, brick to sill height, a flat roof behind a parapet with a cornice, and a stoop with rails. The row house's side walls are blank and exactly 6.0 m apart, so copies stand side by side. With the six houses the site goes to 1,658 models. In every house, the Cape Cod rebuilt with them, the stairs' risers and stringers are pale and the treads wood. About 9,700 to 19,600 triangles. No baseboard crosses a doorway (open doorways have a frame), floors are a mid wood tone with gray tile in kitchens and baths. **Looked at:** each house headless in Blender: street, back, front, side, every story from above, stairs or living room, kitchen, a doorway, a bath and a close joint. **Not done:** batch 2 and 3 of the brief; no furniture, no ceiling lights.
+
 ## Alien ship inside pieces (2026-12-22)
 
 `docs/assets/briefs/ship-interior.md`. Trophies: a cow in a tractor beam, a tinfoil hat and a golden ear of corn
-(`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). The site goes
-to 1,628 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
+(`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). With the cases and consoles the site goes
+to 1,681 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
 
 Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
-tried in a game engine; the game's reach and camera were not tried at the case; the niche lamps are not separate parts.
+tried in a game engine; the game's reach and camera were not tried at the case.
 
 Helm consoles: three styles with the same controls, screens and use point (`art/scripts/ship_helm.py`). Lamps and screens on these and on
 the trophy cases are meshes of their own listed as `surfaces` in `interactions.json`, so `tools/make_manifest.py` accepts them without

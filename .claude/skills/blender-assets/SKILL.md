@@ -152,6 +152,8 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 
 47. **Cloth and limbs are checked at every key.** A robe split into panels opens at the seams: make it one closed skirt, share its points between the legs' bones, and give it rings enough to bend over a knee. No limb passes through another, at any key or half way to the next, for every pair (`tests/alienlimbs.py`). Key a fast clip at the file's own rate, or the guessed keys in between dip the feet.
 48. **A run is a run.** Land under the hips on a bent knee, sink in the support, push off and fly: never a drop into a split, never a foot under the floor between keys (key a fast clip finely), elbows bent, a shorter swing in a long skirt (`tests/test_people_run.py`).
+65. **Hands stay off the face, and arms are bent like arms.** A running or carrying hand comes no higher than the shoulder or chin, no hand comes within 5 cm of the head, and a crouch does not hold both arms straight out (`tests/test_people_arms.py`).
+66. **A leg through folded cloth can pass a radial check.** Count leg edges that cross the cloth, above the hem, at keys and between them; a long garment may need a shallower crouch than trousers (`tests/test_people_skirts.py`, `gp_clips.squat`).
 
 49. **A guard has balusters** (or panels) close enough that no child goes through; a rail on two posts is not a guard.
 50. **What stands, stands on something.** A canopy post or a step must not end in the grass beside its apron: the paving covers the whole footprint and runs on past it.
@@ -183,6 +185,8 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 75. **Open every hatch and look in.** Behind a hatch, box lid or cabinet door is a closed space with a floor, a ceiling and walls, never daylight through the body or the back of a face. Open both sides at once and look straight through (against a loud background).
 76. **An open door leaves the way free.** Judge a doorway with its leaves in their open pose, not taken away: a folded leaf must not stand in it (`test_a_tall_person_walks_into_the_booths`).
 77. **A size is measured from vertices, and an FBX is read back.** The corners of a turned mesh's own box reach past the mesh (17 sizes were too big, by up to 11 cm), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, which needs `bpy`).
+78. **No board runs across a doorway.** A baseboard (or rail) breaks at every doorway and open doorway, garage doors included, and ends against its frame; an open doorway has a frame like a door's. An open doorway's plan entry is ("open", middle, width, height), a door's is not: take each one's span from its own fields (`tests/house_checks.py`, `doorways`).
+79. **A gable on a front wall is that wall carried up**, not a prop on the roof: its face is flush with the wall and in the same siding, the eave board and soffit stop at it on both sides, its rake boards run down to meet them and its roof runs back in two valleys. A porch's roof keeps 0.10 m clear of window trims and shutters beside it (`tests/house_checks.py`).
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

@@ -7986,6 +7986,1451 @@
     }
    }
   },
+  "GB_House_Bungalow_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.7605,
+      -6.038,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.5395,
+      6.038,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.472,
+      -2.462,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.672,
+      -0.482,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.488,
+      0.222,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.112,
+      2.122,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -1.85,
+      -3.8,
+      0.54
+     ],
+     "size": [
+      4.38,
+      4.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      -1.85,
+      0.25,
+      0.54
+     ],
+     "size": [
+      4.38,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -1.85,
+      4.05,
+      0.54
+     ],
+     "size": [
+      4.38,
+      3.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      2.25,
+      -4.0,
+      0.54
+     ],
+     "size": [
+      3.58,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      1.0,
+      -0.9,
+      0.54
+     ],
+     "size": [
+      1.08,
+      1.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      2.85,
+      -0.9,
+      0.54
+     ],
+     "size": [
+      2.38,
+      1.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      2.25,
+      3.1,
+      0.54
+     ],
+     "size": [
+      3.58,
+      5.78,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Cape_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4605,
+      -3.888,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.8395,
+      3.888,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLiving": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.122,
+      -2.788,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.978,
+      3.068,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.122,
+      -2.788,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.712,
+      0.472,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.122,
+      -1.402,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.322,
+      -1.402,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.068,
+      1.428,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -3.175,
+      0.0,
+      0.36
+     ],
+     "size": [
+      4.13,
+      7.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Entry": {
+     "position": [
+      0.0,
+      -1.95,
+      0.36
+     ],
+     "size": [
+      1.98,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      0.0,
+      2.7,
+      0.36
+     ],
+     "size": [
+      1.98,
+      2.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      3.175,
+      -1.75,
+      0.36
+     ],
+     "size": [
+      4.13,
+      4.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      3.175,
+      2.15,
+      0.36
+     ],
+     "size": [
+      4.13,
+      3.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -3.175,
+      0.0,
+      3.24
+     ],
+     "size": [
+      4.13,
+      5.9111,
+      2.4
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      0.0,
+      -1.95,
+      3.24
+     ],
+     "size": [
+      1.98,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      0.6,
+      2.2578,
+      3.24
+     ],
+     "size": [
+      3.18,
+      1.3956,
+      2.4
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      3.775,
+      0.0,
+      3.24
+     ],
+     "size": [
+      2.93,
+      5.9111,
+      2.4
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Colonial_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4605,
+      -4.088,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.4395,
+      4.088,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLiving": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      -3.538,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.172,
+      -3.538,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.028,
+      2.468,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStudy": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.188,
+      0.872,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.812,
+      0.272,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      -3.538,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      1.888,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.468,
+      2.072,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      -3.718,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      -1.688,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      0.912,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -3.35,
+      -1.65,
+      0.36
+     ],
+     "size": [
+      4.38,
+      4.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Study": {
+     "position": [
+      -3.35,
+      2.45,
+      0.36
+     ],
+     "size": [
+      4.38,
+      3.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Entry": {
+     "position": [
+      -0.0,
+      -2.8,
+      0.36
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      -0.0,
+      2.45,
+      0.36
+     ],
+     "size": [
+      2.08,
+      3.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      3.35,
+      -1.95,
+      0.36
+     ],
+     "size": [
+      4.38,
+      4.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      3.35,
+      2.15,
+      0.36
+     ],
+     "size": [
+      4.38,
+      3.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -3.35,
+      -2.05,
+      3.24
+     ],
+     "size": [
+      4.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -3.35,
+      2.05,
+      3.24
+     ],
+     "size": [
+      4.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      -0.0,
+      -2.8,
+      3.24
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      0.56,
+      3.05,
+      3.24
+     ],
+     "size": [
+      3.2,
+      1.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath3": {
+     "position": [
+      3.91,
+      -3.2,
+      3.24
+     ],
+     "size": [
+      3.26,
+      1.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      3.91,
+      -0.8,
+      3.24
+     ],
+     "size": [
+      3.26,
+      2.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom4": {
+     "position": [
+      3.91,
+      2.4,
+      3.24
+     ],
+     "size": [
+      3.26,
+      3.28,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Foursquare_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.8395,
+      -4.288,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.7395,
+      4.288,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.088,
+      1.222,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.072,
+      2.112,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.088,
+      -1.222,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.088,
+      1.222,
+      3.42
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.088,
+      -0.972,
+      3.42
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.088,
+      0.972,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.272,
+      -0.468,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Entry": {
+     "position": [
+      -2.15,
+      -2.725,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      -0.8,
+      0.0,
+      0.54
+     ],
+     "size": [
+      1.2,
+      2.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      2.15,
+      -1.85,
+      0.54
+     ],
+     "size": [
+      4.18,
+      4.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      2.15,
+      2.45,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.58,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -2.15,
+      2.725,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -2.15,
+      -2.725,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      -0.8,
+      0.0,
+      3.42
+     ],
+     "size": [
+      1.2,
+      2.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -2.15,
+      2.725,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      2.15,
+      -2.6,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom4": {
+     "position": [
+      2.15,
+      2.6,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      2.75,
+      0.0,
+      3.42
+     ],
+     "size": [
+      2.98,
+      1.68,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Ranch_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.6105,
+      -4.088,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "GarageDoor": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      6.8,
+      -4.312,
+      2.284
+     ],
+     "limit": -88.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.9395,
+      4.088,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.512,
+      -0.572,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.088,
+      -0.572,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -6.112,
+      0.772,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.268,
+      0.772,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.468,
+      0.772,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorGarage": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.772,
+      1.712,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Bedroom1": {
+     "position": [
+      -7.05,
+      -2.3,
+      0.18
+     ],
+     "size": [
+      3.38,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -3.7,
+      -2.3,
+      0.18
+     ],
+     "size": [
+      3.08,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      -5.45,
+      0.1,
+      0.18
+     ],
+     "size": [
+      6.58,
+      1.08,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      -7.25,
+      2.4,
+      0.18
+     ],
+     "size": [
+      2.98,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      -4.8,
+      2.4,
+      0.18
+     ],
+     "size": [
+      1.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      -3.0,
+      2.4,
+      0.18
+     ],
+     "size": [
+      1.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      1.3,
+      -1.7,
+      0.18
+     ],
+     "size": [
+      6.68,
+      4.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      1.3,
+      2.4,
+      0.18
+     ],
+     "size": [
+      6.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Garage": {
+     "position": [
+      6.75,
+      0.0,
+      0.18
+     ],
+     "size": [
+      3.98,
+      8.08,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_RowHouse_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.2605,
+      -5.788,
+      0.9
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.0605,
+      5.788,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorParlor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.628,
+      -5.188,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.788,
+      2.372,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.812,
+      -2.772,
+      3.78
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.572,
+      -1.768,
+      3.78
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2B": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.388,
+      1.622,
+      3.78
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.812,
+      -2.772,
+      6.66
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.572,
+      -1.768,
+      6.66
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3B": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.388,
+      1.622,
+      6.66
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Entry": {
+     "position": [
+      -1.8,
+      -1.95,
+      0.9
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Parlor": {
+     "position": [
+      1.05,
+      -3.75,
+      0.9
+     ],
+     "size": [
+      3.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      1.05,
+      0.3,
+      0.9
+     ],
+     "size": [
+      3.38,
+      3.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      0.0,
+      4.05,
+      0.9
+     ],
+     "size": [
+      5.48,
+      3.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      0.0,
+      -4.25,
+      3.78
+     ],
+     "size": [
+      5.48,
+      2.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing2": {
+     "position": [
+      -1.8,
+      -1.95,
+      3.78
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      1.65,
+      -1.3,
+      3.78
+     ],
+     "size": [
+      2.18,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2B": {
+     "position": [
+      0.0,
+      3.675,
+      3.78
+     ],
+     "size": [
+      5.48,
+      4.13,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      0.0,
+      -4.25,
+      6.66
+     ],
+     "size": [
+      5.48,
+      2.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing3": {
+     "position": [
+      -1.8,
+      -1.95,
+      6.66
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath3": {
+     "position": [
+      1.65,
+      -1.3,
+      6.66
+     ],
+     "size": [
+      2.18,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3B": {
+     "position": [
+      0.0,
+      3.675,
+      6.66
+     ],
+     "size": [
+      5.48,
+      4.13,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
   "GB_SchoolWing_01": {
    "parts": {
     "MainDoor_L": {
@@ -66173,6 +67618,1624 @@
     "Lamp_Niche_3_6",
     "Lamp_Top"
    ]
+  },
+  "SG_BeamPistol_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.025,
+      0.102
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Crystal": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.03,
+      0.148
+     ],
+     "colour": "cool",
+     "range": 0.167,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_BeamRifle_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.034,
+      0.135
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    },
+    "Bipod": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.225,
+      0.138
+     ],
+     "limit": -78,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Core": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.228
+     ],
+     "colour": "cool",
+     "range": 0.494,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_BioScanner_01": {
+   "parts": {
+    "Probe": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.051
+     ],
+     "limit": -0.035,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lens": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.056,
+      0.053
+     ],
+     "colour": "cool",
+     "range": 0.07,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_BlockCell_01": {
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.018,
+      0.197
+     ],
+     "limit": -72,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Window": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.082,
+      0.1
+     ],
+     "colour": "cool",
+     "range": 0.159,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_CellCharger_01": {
+   "parts": {
+    "Cell1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.119,
+      0.012,
+      0.07
+     ],
+     "limit": 0.04,
+     "rest": 0.0
+    },
+    "Cell2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.043,
+      0.012,
+      0.07
+     ],
+     "limit": 0.04,
+     "rest": 0.0
+    },
+    "Cell3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.033,
+      0.012,
+      0.07
+     ],
+     "limit": 0.04,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamps": {
+     "kind": "light",
+     "position": [
+      0.033,
+      -0.07,
+      0.055
+     ],
+     "colour": "cool",
+     "range": 0.204,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Communicator_01": {
+   "parts": {
+    "MicArm": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.032,
+      0.0,
+      0.05
+     ],
+     "limit": 135,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.022,
+      0.098
+     ],
+     "colour": "cool",
+     "range": 0.106,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Communicator_02": {
+   "parts": {
+    "Knob": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.019,
+      0.0,
+      0.19
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Antenna": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.02,
+      0.0,
+      0.205
+     ],
+     "limit": -90,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.035,
+      0.098
+     ],
+     "colour": "cool",
+     "range": 0.204,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Communicator_03": {
+   "parts": {
+    "Jaw": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.006,
+      0.04
+     ],
+     "limit": 22,
+     "rest": 14
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bar": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.018,
+      0.0105
+     ],
+     "colour": "cool",
+     "range": 0.035,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_DroneDock_01": {
+   "parts": {
+    "ChargeArm": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.345,
+      0.292
+     ],
+     "limit": -60,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Status": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.31,
+      0.095
+     ],
+     "colour": "cool",
+     "range": 0.48,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_EarPiece_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Foot": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.032,
+      0.012
+     ],
+     "colour": "cool",
+     "range": 0.061,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_FieldKit_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.133,
+      0.074
+     ],
+     "limit": -96,
+     "rest": -96
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      -0.104,
+      0.158,
+      0.155
+     ],
+     "colour": "cool",
+     "range": 0.275,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Goggles_01": {
+   "parts": {
+    "Filter": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.042,
+      -0.098,
+      0.078
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lenses": {
+     "kind": "light",
+     "position": [
+      -0.04,
+      -0.095,
+      0.0396
+     ],
+     "colour": "cool",
+     "range": 0.126,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_GrappleLauncher_01": {
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.07,
+      0.045,
+      0.15
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SG_Grenade_01": {
+   "parts": {
+    "Lever": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.012,
+      0.0,
+      0.085
+     ],
+     "limit": 50,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Band": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.038,
+      0.038
+     ],
+     "colour": "warm",
+     "range": 0.056,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Grenade_02": {
+   "parts": {
+    "Top": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.128
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SG_Grenade_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Rim": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.041,
+      0.025
+     ],
+     "colour": "cool",
+     "range": 0.087,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_GripClamp_01": {
+   "parts": {
+    "ClawLeft": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.049,
+      -0.048,
+      0.117
+     ],
+     "limit": -25,
+     "rest": 0.0
+    },
+    "ClawRight": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.049,
+      -0.048,
+      0.117
+     ],
+     "limit": -25,
+     "rest": 0.0
+    },
+    "ClawBack": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.052,
+      0.117
+     ],
+     "limit": 25,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Ring": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.085,
+      0.173
+     ],
+     "colour": "cool",
+     "range": 0.18,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_HandCell_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Charge": {
+     "kind": "light",
+     "position": [
+      -0.034,
+      -0.032,
+      0.054
+     ],
+     "colour": "cool",
+     "range": 0.071,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_HoloProjector_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Globe": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.232
+     ],
+     "colour": "cool",
+     "range": 0.182,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_HoloProjector_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Map": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.045,
+      0.667
+     ],
+     "colour": "cool",
+     "range": 0.469,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Implant_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.032,
+      0.029
+     ],
+     "limit": -90,
+     "rest": -90
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Eye": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.005,
+      0.058
+     ],
+     "colour": "warm",
+     "range": 0.078,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Implant_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Iris": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.04,
+      0.087
+     ],
+     "colour": "cool",
+     "range": 0.071,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Injector_01": {
+   "parts": {
+    "Plunger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.055,
+      0.131
+     ],
+     "limit": -0.016,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Vial": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.004,
+      0.175
+     ],
+     "colour": "cool",
+     "range": 0.119,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Lure_01": {
+   "parts": {
+    "Horn": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.163
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Sound_Noise": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.11,
+      0.232
+     ],
+     "event": "mobile_ring",
+     "loop": true,
+     "loudness": 0.8,
+     "when": "on"
+    }
+   }
+  },
+  "SG_MultiTool_01": {
+   "parts": {
+    "Drum": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.186
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Torch": {
+     "kind": "light",
+     "position": [
+      -0.0287,
+      0.0395,
+      0.275
+     ],
+     "colour": "warm",
+     "range": 0.178,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_MultiTool_02": {
+   "parts": {
+    "Cutter": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.074,
+      -0.0135,
+      0.063
+     ],
+     "limit": -150,
+     "rest": -105
+    },
+    "Pincer": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.074,
+      0.0,
+      0.063
+     ],
+     "limit": -140,
+     "rest": -66
+    },
+    "Probe": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.074,
+      0.0145,
+      0.063
+     ],
+     "limit": 150,
+     "rest": 104
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Edge": {
+     "kind": "light",
+     "position": [
+      -0.11,
+      -0.0135,
+      0.14
+     ],
+     "colour": "warm",
+     "range": 0.109,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_NetLauncher_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.09,
+      0.132
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Sight": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.01,
+      0.252
+     ],
+     "colour": "warm",
+     "range": 0.299,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_PlasmaCutter_01": {
+   "parts": {
+    "Valve": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.075,
+      0.015,
+      0.268
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      -0.105,
+      -0.13,
+      0.14
+     ],
+     "colour": "cool",
+     "range": 0.198,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_RepairDrone_01": {
+   "parts": {
+    "Fan1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.2,
+      -0.2,
+      0.246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Fan2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.2,
+      -0.2,
+      0.246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Fan3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.2,
+      0.2,
+      0.246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Fan4": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.2,
+      0.2,
+      0.246
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "ArmLeft": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.045,
+      -0.035,
+      0.142
+     ],
+     "limit": -35,
+     "rest": 0.0
+    },
+    "ArmRight": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.045,
+      -0.035,
+      0.142
+     ],
+     "limit": -35,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Beacon": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.303
+     ],
+     "colour": "warm",
+     "range": 0.37,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Rotors": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.24
+     ],
+     "event": "drone_hum",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    }
+   }
+  },
+  "SG_RepairDrone_02": {
+   "parts": {
+    "Snout": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.136,
+      0.163
+     ],
+     "limit": -15,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Arc": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.23,
+      0.11
+     ],
+     "colour": "warm",
+     "range": 0.305,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Steps": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "drone_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "SG_RepairDrone_03": {
+   "parts": {
+    "Drawer": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.25,
+      0.27
+     ],
+     "limit": -0.12,
+     "rest": 0.0
+    },
+    "Arm": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.12,
+      0.43
+     ],
+     "limit": -30,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Mast": {
+     "kind": "light",
+     "position": [
+      0.165,
+      0.16,
+      0.667
+     ],
+     "colour": "cool",
+     "range": 0.42,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Tracks": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "drone_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "SG_SampleTubes_01": {
+   "parts": {
+    "Bail": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.128
+     ],
+     "limit": 80,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Readout": {
+     "kind": "light",
+     "position": [
+      -0.04,
+      -0.064,
+      0.018
+     ],
+     "colour": "cool",
+     "range": 0.161,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Scanner_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.026,
+      0.14
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Sensor": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.13,
+      0.178
+     ],
+     "colour": "cool",
+     "range": 0.15,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Scanner_02": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.052,
+      0.042
+     ],
+     "limit": -118,
+     "rest": -118
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.06,
+      0.1
+     ],
+     "colour": "cool",
+     "range": 0.086,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Scanner_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Pips": {
+     "kind": "light",
+     "position": [
+      0.031,
+      0.0,
+      0.308
+     ],
+     "colour": "cool",
+     "range": 0.254,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_ShieldEmitter_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Shield": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.06,
+      0.205
+     ],
+     "colour": "cool",
+     "range": 0.485,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_SnareRing_01": {
+   "parts": {
+    "Petal1": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "pivot": [
+      0.19,
+      0.0,
+      0.043
+     ],
+     "limit": -132,
+     "rest": 0.0
+    },
+    "Petal2": {
+     "kind": "hinge",
+     "axis": [
+      0.866025,
+      -0.5,
+      0.0
+     ],
+     "pivot": [
+      0.095,
+      0.1645,
+      0.043
+     ],
+     "limit": -132,
+     "rest": 0.0
+    },
+    "Petal3": {
+     "kind": "hinge",
+     "axis": [
+      0.866025,
+      0.5,
+      -0.0
+     ],
+     "pivot": [
+      -0.095,
+      0.1645,
+      0.043
+     ],
+     "limit": -132,
+     "rest": 0.0
+    },
+    "Petal4": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      -0.0
+     ],
+     "pivot": [
+      -0.19,
+      0.0,
+      0.043
+     ],
+     "limit": -132,
+     "rest": 0.0
+    },
+    "Petal5": {
+     "kind": "hinge",
+     "axis": [
+      -0.866025,
+      0.5,
+      0.0
+     ],
+     "pivot": [
+      -0.095,
+      -0.1645,
+      0.043
+     ],
+     "limit": -132,
+     "rest": 0.0
+    },
+    "Petal6": {
+     "kind": "hinge",
+     "axis": [
+      -0.866025,
+      -0.5,
+      0.0
+     ],
+     "pivot": [
+      0.095,
+      -0.1645,
+      0.043
+     ],
+     "limit": -132,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Floor": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.03
+     ],
+     "colour": "cool",
+     "range": 0.339,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_StunBaton_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Spark": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.53
+     ],
+     "colour": "cool",
+     "range": 0.331,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Buzz": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.53
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "SG_StunPistol_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.006,
+      0.098
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Forks": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.142,
+      0.14
+     ],
+     "colour": "cool",
+     "range": 0.152,
+     "intensity": 0.2,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_TrackerTags_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.05,
+      0.039
+     ],
+     "limit": -105,
+     "rest": -105
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Map": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.07,
+      0.105
+     ],
+     "colour": "cool",
+     "range": 0.122,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Tracker_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.012,
+      -0.045,
+      0.09
+     ],
+     "colour": "cool",
+     "range": 0.193,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Tracker_02": {
+   "parts": {
+    "Arrow": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.002,
+      0.046
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.04,
+      0.039
+     ],
+     "limit": -90,
+     "rest": -90
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Arrow": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.002,
+      0.047
+     ],
+     "colour": "warm",
+     "range": 0.057,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Translator_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.035,
+      0.108
+     ],
+     "colour": "cool",
+     "range": 0.097,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_Translator_02": {
+   "parts": {
+    "HalfRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.066,
+      0.017
+     ],
+     "limit": 35,
+     "rest": 14
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Line": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.083,
+      0.011
+     ],
+     "colour": "cool",
+     "range": 0.101,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_TripBeam_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Beams": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.43
+     ],
+     "colour": "warm",
+     "range": 0.912,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_WristUnit_01": {
+   "parts": {
+    "Screen": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.041,
+      0.0715
+     ],
+     "limit": -68,
+     "rest": -68
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.02,
+      0.1
+     ],
+     "colour": "cool",
+     "range": 0.06,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "SG_WristUnit_02": {
+   "parts": {
+    "Dish": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.094,
+      0.078
+     ],
+     "limit": 88,
+     "rest": 88
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Cells": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.02,
+      0.1068
+     ],
+     "colour": "cool",
+     "range": 0.144,
+     "intensity": 0.2,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
   },
   "SH_AbductionUfo_01": {
    "parts": {

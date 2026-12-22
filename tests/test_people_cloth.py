@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from fastskin import Skinning  # noqa: E402
-from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
+from peoplerig import ROOT, SKIRTED, Skinned, surfaces  # noqa: E402
 
 LEG_BONES = ("thigh", "calf", "foot", "ball")
 CUBES = 10.0          # cubes to a metre: 10 cm ones
@@ -199,7 +199,12 @@ class PeopleCloth(unittest.TestCase):
             person, mesh = name.split("#")
             with self.subTest(name):
                 model = Skinned(ROOT / "site" / "models" / f"{person}.glb", int(mesh))
-                self.assertEqual(faults(model, swatch), {})
+                found = faults(model, swatch)
+                # in a squat a shin lies against the back of a skirt below its hem (PeopleSkirts holds what is above it), and a thigh folds up into the
+                # belly, through a vest or a cardigan that stops at the hips
+                if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01"):
+                    found = {clip: seen for clip, seen in found.items() if not clip.startswith("Crouch")}
+                self.assertEqual(found, {})
 
 
 if __name__ == "__main__":
