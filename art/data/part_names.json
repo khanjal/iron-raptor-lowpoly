@@ -574,33 +574,9 @@
  "GN_Pig_faceted_01": {
   "dark_brown": "Hooves"
  },
- "GN_Bear_faceted_01": {
-  "$main": "Coat"
- },
- "GN_DeerDoe_faceted_01": {
-  "cream": "Belly, throat and muzzle"
- },
- "GN_DeerBuck_faceted_01": {
-  "cream": "Belly, throat and muzzle",
-  "horn_cream": "Antlers"
- },
- "GN_DeerFawn_faceted_01": {
-  "paint_white": "Spots and tail",
-  "cream": "Belly, throat and muzzle"
- },
  "GN_Fox_faceted_01": {
   "paint_white": "Chest, cheeks and tail tip",
   "black": "Stockings and ear tips"
- },
- "GN_Opossum_faceted_01": {
-  "paint_white": "Face",
-  "pink": "Nose, feet and tail"
- },
- "GN_Raccoon_faceted_01": {
-  "black": "Mask, feet and tail rings"
- },
- "GN_Skunk_faceted_01": {
-  "paint_white": "Stripes, blaze and tail"
  },
  "GN_TurkeyTom_faceted_01": {
   "dark_brown": "Breast, back and tail",
@@ -1606,6 +1582,21 @@
   "truck_blue": "First umbrella",
   "cloth_red": "Second umbrella",
   "copper": "Bands"
+ },
+ "GN_Hammerhead_01": {
+  "$main": "Back and fins",
+  "porcelain": "Belly"
+ },
+ "GN_Orca_01": {
+  "$main": "Black",
+  "label_white": "Eye patches and belly",
+  "fabric_grey": "Saddle"
+ },
+ "GN_HumpbackWhale_01": {
+  "$main": "Back",
+  "porcelain": "Throat and jaw",
+  "label_white": "Flippers and flukes",
+  "fabric_grey": "Throat grooves"
  },
  "GH_Sink_Kitchen_01": {
   "$main": "Cabinet",

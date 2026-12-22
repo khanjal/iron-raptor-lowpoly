@@ -17,10 +17,10 @@ Parts of each kind (part, size in m, what it rests on or attaches to):
   DirtPatch   thin irregular earth 1-2 cm proud (ground); clods and stones (earth); dry blades (rooted through the earth)
   WornPath    trodden earth 0.6-0.9 wide in tongues, hollow in the middle (ground); stones (earth); grass tufts standing on both
               edges (ground); 03: narrows to one blunt tip under grass
-  Ivy         runners (ground, wall or post); five-pointed leaves 0.08-0.11 (runners and the sheet of shaded leaves under them);
-              wall: that sheet on the plane y = 0; post: square post 0.1 x 1.1 with a winding stem; corner: two walls' inner faces
-  Bramble     arching canes rooted at both ends (ground); thorns (canes); three-part toothed leaves (canes); berry clusters (canes)
-  LowShrub    01 one flat lumpy cushion (ground), upper faces in blossom, with small upright spikes; 02 hidden root (ground) with ten flat
+  Ivy         runners (ground, wall or post); five-pointed leaves 0.08-0.11 (runners; on walls large dark leaves under them);
+              wall: flat on the plane y = 0; post: square post 0.1 x 1.1 with a winding stem; corner: two walls' inner faces
+  Bramble     arching canes rooted at both ends (ground); thorns (canes); three-part toothed leaves (canes and short side shoots); berry clusters (canes)
+  LowShrub    01 one flat lumpy cushion (ground), green at the foot, blossom on top, under a close stand of upright flower spikes; 02 hidden root (ground) with ten flat
               feathery boughs; 03 trunk and twigs (ground), shoots on the twig ends with leaf clusters; 04 forking bare twigs
 """
 
@@ -328,11 +328,12 @@ def ragged(radius, rng, depth=0.16):
 
 def stitched(shell, inner, outer, colour):
     """Triangles between two closed rings of (angle, vertex), both starting near angle 0; `colour(a, b, c)` paints each."""
-    a, b = len(inner), len(outer)
+    a, b = max(1, len(inner)), max(1, len(outer))
     i = j = 0
 
     def turn(ring, k):
-        return ring[k % len(ring)][0] + 2 * pi * (k // len(ring))
+        size = max(1, len(ring))
+        return ring[k % size][0] + 2 * pi * (k // size)
     while i < a or j < b:
         if j < b and (i >= a or turn(outer, j + 1) <= turn(inner, i + 1)):
             corners = (inner[i % a][1], outer[j % b][1], outer[(j + 1) % b][1])
@@ -680,14 +681,31 @@ def moss_patch(size, rings, spoke, domes, bumps, seed):
     return sized(moss(size / 2, rings, spoke, domes, bumps, seed), width=size, depth=0.035)
 
 
+def flat_underside(body):
+    """Close a sheet's underside with one face instead of the fan round its last point."""
+    bottom = len(body.verts) - 1
+    fan = [(loop, colour) for loop, colour in body.faces if bottom in loop]
+    body.faces = [(loop, colour) for loop, colour in body.faces if bottom not in loop]
+    body.faces.append(([loop[2] for loop, _ in fan][::-1], fan[0][1]))
+    body.verts.pop()
+
+
+def span(shell):
+    return max((a - b).length for a in shell.verts for b in shell.verts)
+
+
 def moss_strip(seed):
     """A run of small cushions of moss that grow into one another, as along the foot of a wall."""
-    shells = []
+    shells, cushions = [], []
     rng = Random(seed)
     for k in range(8):
         part = moss(rng.uniform(0.085, 0.11) * (1.0 - 0.25 * (k in (0, 7))), 4, 0.042, 3, 4, seed + 11 * k)
+        flat_underside(part[0])
+        cushions += part[1:]
         shells += moved(part, Matrix.Rotation(rng.uniform(0, 2 * pi), 3, "Z"), Vector((-0.42 + 0.12 * k, rng.uniform(-0.02, 0.02), 0)))
-    return unstacked(sized(shells, width=(1.0, 0.17), depth=0.035))
+    least = sorted(cushions, key=span)[:10]           # the smallest cushions are left out: they hardly show
+    kept = [s for s in shells if s not in least]
+    return unstacked(sized(kept, width=(1.0, 0.17), depth=0.035))
 
 
 # ---- earth ---------------------------------------------------------------------------------------------------------------------------------
@@ -869,6 +887,20 @@ def end_half(wave):
     return half
 
 
+def end_section(half, along, last, rng):
+    """The end piece's cross section at `along` metres from its joint: (across, height, 0) points."""
+    sink = min(1.0, max(0.0, (along - 0.4) / 1.1))
+    section = []
+    for v, z in JOINT:
+        wide = half(1 if v > 0 else -1, along) / -JOINT[0][0]
+        high = z * (1 - 0.69 * sink) if z > 0 else z * (1 - 0.85 * sink)
+        if last:
+            high = min(high, -0.002)
+        jitter = rng.uniform(-0.015, 0.015) * min(1.0, wide) if 0 < along and abs(v) < 0.2 else 0.0
+        section.append((v * wide + jitter, high, 0.0))
+    return section
+
+
 def end_earth(half, seed):
     """The earth of the end piece: JOINT at its joint, its sides sinking to the ground towards one blunt tip."""
     rng = Random(seed)
@@ -877,16 +909,7 @@ def end_earth(half, seed):
     rows = []
     for i, along in enumerate(alongs):
         centre, left = end_way(along / END_LENGTH)
-        sink = min(1.0, max(0.0, (along - 0.4) / 1.1))
-        section = []
-        for v, z in JOINT:
-            wide = half(1 if v > 0 else -1, along) / -JOINT[0][0]
-            high = z * (1 - 0.69 * sink) if z > 0 else z * (1 - 0.85 * sink)
-            if i == len(alongs) - 1:
-                high = min(high, -0.002)
-            jitter = rng.uniform(-0.015, 0.015) * min(1.0, wide) if 0 < i and abs(v) < 0.2 else 0.0
-            section.append((v * wide + jitter, high, 0.0))
-        rows.append(cross_row(shell, centre, left, section))
+        rows.append(cross_row(shell, centre, left, end_section(half, along, i == len(alongs) - 1, rng)))
     for a, b in zip(rows, rows[1:]):
         for k in range(len(a)):
             j = (k + 1) % len(a)
@@ -950,13 +973,17 @@ def worn_path(kind, seed):
 IVY = ((180, 0.4), (132, 0.86), (102, 0.7), (70, 1.02), (36, 0.7), (0, 1.25), (-36, 0.7), (-70, 1.02), (-102, 0.7), (-132, 0.86))
 
 
-def ivy_leaf(width, colour, rng, cup=0.22):
+# the plainer outline of the dark leaves underneath: fewer corners, broader
+SHADE = ((180, 0.4), (118, 0.88), (68, 1.0), (34, 0.76), (0, 1.2), (-34, 0.76), (-68, 1.0), (-118, 0.88))
+
+
+def ivy_leaf(width, colour, rng, cup=0.22, shape=IVY):
     """A five-pointed leaf in the x-y plane, its tip towards -y, raised in the middle (+z), flat underneath, its foot at the origin."""
     half = width / 2
     shell = sc.ThinShell()
     centre = Vector((0, -half * 0.4, 0))
     edge = []
-    for degrees, reach in IVY:
+    for degrees, reach in shape:
         a = radians(degrees)
         r = half * reach * rng.uniform(0.9, 1.1)
         edge.append(shell.vert(centre + Vector((sin(a) * r, -cos(a) * r, 0))))
@@ -1034,12 +1061,11 @@ def held(leaf, start, radius=0.004):
     return sc.stalk([start, (leaf.verts[-1] + under) / 2], radius, RUNNER)
 
 
-def hung_leaf(place, right, facing, spot, width, colour, lift, rng):
-    """A leaf against a wall: its foot at `spot`, `lift` out, the tip down and standing a little further out."""
-    leaf = ivy_leaf(width, colour, rng)
+def hung_leaf(place, right, facing, spot, leaf, lift, rng, stand=(6, 24)):
+    """Hang a leaf against a wall: its foot at `spot`, `lift` out, the tip down and standing `stand` degrees out."""
     basis = Matrix((right, UP, facing)).transposed()
     swing = Matrix.Rotation(rng.uniform(-0.8, 0.8), 3, "Z")
-    tip = Matrix.Rotation(radians(rng.uniform(6, 24)), 3, "X")
+    tip = Matrix.Rotation(radians(rng.uniform(*stand)), 3, "X")
     at = place(spot[0], spot[1], lift)
     moved([leaf], basis @ swing @ tip, at)
     deepest = min((v - place(0, 0, 0)).dot(facing) for v in leaf.verts)
@@ -1094,19 +1120,26 @@ def wall_runners(place, tops, rng):
     return shells
 
 
-def wall_of_leaves(place, right, facing, outline, count, tops, rng, width, inner=0.8, thick=0.012):
-    """Shaded sheet, runners and leaves hanging like tiles over one wall's outline."""
-    shrunk = [(u * inner, v * (inner + 0.1) - 0.02 * (v < 0.01)) for u, v in outline]
-    under = jagged_sheet(shrunk, thick, lambda u, v, lift: place(u, v, lift + 0.001), PINE)
-    shells = [under] + wall_runners(place, tops, rng)
-    sheet_tree = tree_of(under)
+def shade_leaves(place, right, facing, outline, count, rng, width):
+    """Large dark leaves flat against the wall, well inside the outline: what shows in the gaps between the others."""
+    middle = [sum(p[i] for p in outline) / max(1, len(outline)) for i in range(2)]
+    inner = [(middle[0] + (u - middle[0]) * 0.74, v * 0.78) for u, v in outline]
+    shells = []
+    for u, v in filled(inner, count, rng):
+        big = width * rng.uniform(0.9, 1.12)
+        leaf = ivy_leaf(big, PINE, rng, cup=0.1, shape=SHADE)
+        shells.append(hung_leaf(place, right, facing, (u, max(big * 0.9, v + big * 0.35)), leaf, 0.001, rng, stand=(1, 6)))
+    return shells
+
+
+def wall_of_leaves(place, right, facing, outline, count, under, tops, rng, width):
+    """Runners, `under` dark leaves and `count` leaves hanging like tiles over one wall's outline."""
+    shells = wall_runners(place, tops, rng) + shade_leaves(place, right, facing, outline, under, rng, width * 1.3)
     spots = sorted(filled(outline, count, rng), key=lambda s: s[1])
     for k, (u, v) in enumerate(spots):
         big = width * rng.uniform(0.82, 1.15)
         foot = (u, max(big * 0.95, v + big * 0.3))
-        leaf = hung_leaf(place, right, facing, foot, big, ivy_colour(k, rng), 0.002 + 0.00045 * (k % 9), rng)
-        if not tree_of(leaf).overlap(sheet_tree):
-            shells.append(held(leaf, place(foot[0] * 0.6, foot[1] * 0.9, 0.006)))
+        leaf = hung_leaf(place, right, facing, foot, ivy_leaf(big, ivy_colour(k, rng), rng), 0.004 + 0.0009 * (k % 9), rng)
         shells.append(leaf)
     return shells
 
@@ -1124,7 +1157,7 @@ def ivy_wall(seed):
     right, facing = Vector((1, 0, 0)), Vector((0, -1, 0))
     place = on_wall(Vector(), right, facing)
     tops = ((-0.2, 1.05), (0.14, 0.92), (-0.36, 0.52), (0.33, 0.45), (0.32, 0.15), (-0.33, 0.18))
-    shells = wall_of_leaves(place, right, facing, wall_ivy_outline(rng), 43, tops, rng, 0.15)
+    shells = wall_of_leaves(place, right, facing, wall_ivy_outline(rng), 42, 20, tops, rng, 0.165)
     points = verts_of(shells)
     lo_x, hi_x = min(p.x for p in points), max(p.x for p in points)
     top = max(p.z for p in points)
@@ -1190,7 +1223,7 @@ def reaching(place, right, facing, start, end, colour, rng):
     """A young runner that goes out past the rest, a small leaf at its end."""
     middle = ((start[0] + end[0]) / 2 + rng.uniform(-0.04, 0.04), (start[1] + end[1]) / 2 + 0.03)
     stem = runner([place(start[0], start[1], 0.008), place(middle[0], middle[1], 0.012), place(end[0], end[1], 0.01)], 0.006)
-    leaf = hung_leaf(place, right, facing, (end[0], end[1] + 0.03), 0.095, colour, 0.004, rng)
+    leaf = hung_leaf(place, right, facing, (end[0], end[1] + 0.03), ivy_leaf(0.095, colour, rng), 0.004, rng)
     return [stem, leaf, held(leaf, place(end[0], end[1], 0.01))]
 
 
@@ -1205,7 +1238,8 @@ def ivy_corner(seed):
             wall_edge = abs(u) < 0.01 and abs(s) < 0.01
             jag += [(u, v), ((u + s) / 2 * (1.0 if wall_edge else 0.82), (v + t) / 2)]
         place = on_wall(Vector(), right, facing)
-        shells += wall_of_leaves(place, right, facing, jag, 16, tops, rng, 0.155, inner=0.8, thick=0.003)
+        count, under = (31, 11) if outline is CORNER_BACK[0] else (17, 6)
+        shells += wall_of_leaves(place, right, facing, jag, count, under, tops, rng, 0.16)
         for n, (start, end) in enumerate(reaches):
             shells += reaching(place, right, facing, start, end, (SHOOT, GRASS)[n % 2], rng)
     pressed(shells, 1, -0.0008)
@@ -1214,62 +1248,24 @@ def ivy_corner(seed):
 
 # ---- bramble -------------------------------------------------------------------------------------------------------------------------------
 
-LEAFLET = ((0.3, 0.3), (0.52, 0.21), (0.68, 0.24))
+# one three-part toothed leaf as one outline, (forward, side) as shares of its size, its foot on the cane
+LOBES = ((-0.08, 0.0), (0.3, -0.72), (0.52, -0.2), (0.92, -0.34), (1.25, 0.0), (0.92, 0.34), (0.52, 0.2), (0.3, 0.72))
 
 
-def leaflet(start, way, length, colour, rng):
-    """A toothed leaflet from `start` along `way`, folded at the midrib."""
+def bramble_leaf(node, angle, size, rng, colour):
+    """A three-part leaf as one thin solid of 14 triangles, growing from `node`, tipped to any side."""
+    way, side = out(angle, 1.0), out(angle + pi / 2, 1.0)
+    roll, rise = rng.uniform(-0.6, 0.6), rng.uniform(-0.25, 0.55)
     shell = sc.ThinShell()
-    way = way.normalized()
-    side = way.cross(UP)
-    side = side.normalized() if side.length > 1e-6 else Vector((1, 0, 0))
-    up = side.cross(way).normalized()
-    roll = rng.uniform(-0.35, 0.35)
-    side, up = side * cos(roll) + up * sin(roll), up * cos(roll) - side * sin(roll)
 
-    def point(share, out_by, lift):
-        return start + way * share * length + side * out_by * length + up * lift * length
-    edge = [shell.vert(point(0, 0, 0))]
-    edge += [shell.vert(point(s, -w, 0.1)) for s, w in LEAFLET]
-    edge.append(shell.vert(point(1.0, 0, -0.06)))
-    edge += [shell.vert(point(s, w, 0.1)) for s, w in reversed(LEAFLET)]
-    top = shell.vert(point(0.45, 0, -0.02))
+    def point(forward, across, lift):
+        return node + (way * forward + side * across + UP * (across * roll + forward * rise + lift)) * size
+    edge = [shell.vert(point(f, a, 0.08 if a else 0.0)) for f, a in LOBES]
+    top = shell.vert(point(0.45, 0.0, -0.03))
     for k, a in enumerate(edge):
         shell.face((top, a, edge[(k + 1) % len(edge)]), colour)
     shell.face(edge[::-1], colour)
     return shell
-
-
-def three_part(node, angle, size, rng, colour):
-    """A short stalk with three leaflets."""
-    end = node + out(angle, size * 0.35, size * rng.uniform(0.1, 0.4))
-    shells = [sc.needle(node, end + (end - node) * 0.15, 0.009, CANE)]
-    for turn, share in ((0.0, 1.0), (1.15, 0.8), (-1.15, 0.8)):
-        way = out(angle + turn, 1.0, rng.uniform(-0.3, 0.25))
-        shells.append(leaflet(end, way, size * share, colour, rng))
-    return shells
-
-
-# the outline of three toothed leaflets in one, (forward, side) as shares of a leaflet's length
-TREFOIL = ((0.0, 0.0), (0.12, -0.52), (0.66, -0.74), (0.42, -0.1), (0.74, -0.3), (1.22, 0.0), (0.74, 0.3), (0.42, 0.1),
-           (0.66, 0.74), (0.12, 0.52))
-
-
-def three_lobed(node, angle, size, rng, colour):
-    """A short stalk with the three leaflets as one thin solid: 22 triangles for the whole leaf."""
-    end = node + out(angle, size * 0.35, size * rng.uniform(0.1, 0.4))
-    way, side = out(angle, 1.0), out(angle + pi / 2, 1.0)
-    roll, droop = rng.uniform(-0.35, 0.35), rng.uniform(-0.25, 0.2)
-    shell = sc.ThinShell()
-
-    def point(forward, across, lift):
-        return end + (way * forward + side * across + UP * (across * roll + forward * droop + lift)) * size
-    edge = [shell.vert(point(f, a, 0.07 if f else 0.0)) for f, a in TREFOIL]
-    top = shell.vert(point(0.4, 0.0, -0.02))
-    for k, a in enumerate(edge):
-        shell.face((top, a, edge[(k + 1) % len(edge)]), colour)
-    shell.face(edge[::-1], colour)
-    return [sc.needle(node, end + (end - node) * 0.15, 0.009, CANE), shell]
 
 
 def berries(node, colour, rng):
@@ -1307,17 +1303,26 @@ def cane(points, radius, rng, thorns):
     return shells
 
 
-def dressed(points, leaves, fruit, size, rng, shift, leafage=three_part):
-    """Three-part leaves along both sides of a cane, and berry clusters."""
+def side_shoot(node, angle, size, rng, colour):
+    """A short shoot off a cane with a leaf at its end and one half way."""
+    tip = node + out(angle, size * rng.uniform(0.3, 0.7), size * rng.uniform(0.45, 0.85))
+    return [sc.needle(node, tip, 0.011, CANE), bramble_leaf(tip.lerp(node, 0.08), angle + rng.uniform(-0.6, 0.6), size, rng, colour),
+            bramble_leaf(node.lerp(tip, 0.5), angle + pi / 2 + rng.uniform(-0.5, 0.5), size * 0.85, rng, colour)]
+
+
+def dressed(points, leaves, fruit, size, rng, shift):
+    """Leaves from end to end of a cane, out to both sides and across it, side shoots, and berry clusters."""
     line = sc.Line(points)
     way = points[-1] - points[0]
     heading = atan2(way.y, way.x)
     shells = []
     for k in range(leaves):
-        share = 0.08 + 0.84 * (k + rng.uniform(0.3, 0.7)) / leaves
-        angle = heading + (pi / 2 if (k + shift) % 2 else -pi / 2) + rng.uniform(-0.7, 0.7)
-        node = line.at(share)
-        shells += leafage(node, angle, size * rng.uniform(0.8, 1.15), rng, (DEEP, GRASS, DEEP)[(k + shift) % 3])
+        share = 0.04 + 0.92 * (k + rng.uniform(0.3, 0.7)) / leaves
+        angle = heading + (pi / 2 if (k + shift) % 2 else -pi / 2) + rng.uniform(-1.3, 1.3)
+        node, colour = line.at(share), (DEEP, GRASS, GRASS)[(k + shift) % 3]
+        shells.append(bramble_leaf(node, angle, size * rng.uniform(0.8, 1.15), rng, colour))
+        if k % 3 == 1:
+            shells += side_shoot(node, angle + pi + rng.uniform(-0.6, 0.6), size, rng, colour)
     for k in range(fruit):
         shells += berries(line.at(rng.uniform(0.3, 0.75)), (RED, BLACK)[(k + shift // 2) % 2], rng)
     return shells
@@ -1343,13 +1348,13 @@ def bramble_bush(radius, canes, leaves, fruit, high, size, seed, thorns):
     for k in range(3):
         node = out(k * 2.2 + rng.uniform(-0.4, 0.4), radius * 0.45, 0.03)
         shells.append(sc.needle(Vector((node.x * 0.9, node.y * 0.9, -0.05)), node + Vector((0, 0, 0.012)), 0.014, CANE))
-        shells += clear_of_ground(three_part(node, k * 2.2, size, rng, DEEP))
+        shells += clear_of_ground([bramble_leaf(node, k * 2.2 + turn, size, rng, DEEP) for turn in (0.0, 2.1, 4.2)])
     return shells
 
 
 def bramble(size, canes, leaves, fruit, high, leaf_size, thorns, seed):
     shells = bramble_bush(size * 0.42, canes, leaves, fruit, high, leaf_size, seed, thorns)
-    return snug(sized(shells, width=size, depth=0.07))
+    return unstacked(snug(sized(shells, width=size, depth=0.07)))
 
 
 def bramble_strip(seed):
@@ -1368,8 +1373,10 @@ def bramble_strip(seed):
         if k % 2 == 0:
             points[-1].z = high * rng.uniform(0.7, 1.2)
         shells += cane(points, 0.011, rng, 1)
-        shells += clear_of_ground(dressed(points, 3, 1 if k % 3 == 0 else 0, 0.15, rng, k, leafage=three_lobed))
-    return snug(sized(shells, width=(2.0, 0.65), depth=0.1))
+        shells += clear_of_ground(dressed(points, 4, 1 if k % 3 == 0 else 0, 0.19, rng, k))
+        low = sc.Line(points).at(rng.uniform(0.12, 0.3))
+        shells += clear_of_ground([bramble_leaf(low, rng.uniform(0, 2 * pi), 0.19, rng, DEEP)])
+    return unstacked(snug(sized(shells, width=(2.0, 0.65), depth=0.1)))
 
 
 # ---- low shrubs ----------------------------------------------------------------------------------------------------------------------------
@@ -1383,43 +1390,50 @@ def hump_height(x, y):
     return max(h * max(0.0, 1 - ((x - px) ** 2 + (y - py) ** 2) / (r * r * 1.7)) ** 0.55 for px, py, r, h in HUMPS)
 
 
-def heather_spikes(dome, count, rng):
-    """Small upright spikes rooted 1 cm inside the cushion, more of them on the humps."""
+def spread_on(dome, count, lowest, rng):
+    """`count` places on the dome from `lowest` up, each the farthest from the others of some random tries."""
+    spots = []
+    while len(spots) < count:
+        tries = []
+        while len(tries) < 24:
+            angle, reach = rng.uniform(0, 2 * pi), 0.31 * sqrt(rng.random())
+            hit = dome.ray_cast(Vector((cos(angle) * reach, sin(angle) * reach, 1.0)), DOWN)[0]
+            if hit is not None and hit.z >= lowest:
+                tries.append(hit)
+        spots.append(max(tries, key=lambda t, have=tuple(spots): min([(t - s).length_squared for s in have] or [1])))
+    return spots
+
+
+def heather_spikes(dome, count, clumps, rng):
+    """Upright flower spikes rooted 1 cm inside the cushion; their colours in loose clumps: 60 % violet, 20 % each purple and pink."""
+    spots = spread_on(dome, count, 0.22 * HEATHER_TOP, rng)
+    order = sorted(range(count), key=lambda i: clumps(spots[i].x, spots[i].y) + rng.uniform(-0.08, 0.08))
+    colours = dict.fromkeys(order, VIOLET)
+    fifth = count // 5
+    colours.update(dict.fromkeys(order[:fifth], PINK))
+    colours.update(dict.fromkeys(order[count - fifth:], GRAPE))
     shells = []
-    while len(shells) < count:
-        angle, reach = rng.uniform(0, 2 * pi), 0.28 * sqrt(rng.random())
-        x, y = cos(angle) * reach, sin(angle) * reach
-        hit = dome.ray_cast(Vector((x, y, 1.0)), DOWN)[0]
-        if hit is None or rng.random() > 0.15 + 0.85 * hump_height(x, y) ** 4:
-            continue
-        lean = radians(rng.uniform(0, 25))
+    for i, hit in enumerate(spots):
+        lean = radians(rng.uniform(5, 32))         # so that each shows its side from above too
         way = out(rng.uniform(0, 2 * pi), sin(lean), cos(lean))
         base = hit - Vector((0, 0, 0.01))
-        n = len(shells)
-        colour = (SHOOT, DEEP)[n % 2] if n % 3 == 0 else (VIOLET, GRAPE, PINK)[(n // 3 + n) % 3]
-        shells.append(sc.needle(base, base + way * rng.uniform(0.04, 0.07), rng.uniform(0.012, 0.018), colour))
+        shells.append(sc.needle(base, base + way * rng.uniform(0.065, 0.09), 0.034, colours[i]))
     return shells
 
 
 def heather(seed):
-    """A flat lumpy cushion, its upper faces in blossom, set over with small upright spikes."""
+    """A flat lumpy cushion, green at the foot and in flower on top, with a close stand of upright flower spikes over it."""
     rng = Random(seed)
-    clumps, mix = sc.noise(seed, 0.09), sc.noise(seed + 1, 0.13)
 
     def height(x, y, f):
         return HEATHER_TOP * max(0.3, hump_height(x, y)) * max(0.0, 1 - f ** 3) ** 0.7 + rng.uniform(-0.006, 0.006)
 
-    def colour(x, y, z):
-        if z < 0.4 * HEATHER_TOP:
+    def colour(_x, _y, z):
+        if z < 0.42 * HEATHER_TOP:
             return DEEP
-        if rng.random() < 0.2:
-            return SHOOT
-        value = clumps(x, y) + 0.4 * mix(x, y)
-        if value > 0.2:
-            return PINK
-        return VIOLET if value > -0.2 else GRAPE
-    cushion = sheet(ragged(0.29, rng, 0.17), 9, 0.062, height, colour, rng, edge=-0.025)
-    return [cushion] + heather_spikes(tree_of(cushion), 92, rng)
+        return rng.choice((GRAPE, VIOLET, VIOLET, SHOOT))       # blossom deep between the spikes
+    cushion = sheet(ragged(0.29, rng, 0.17), 5, 0.13, height, colour, rng, edge=-0.025)
+    return [cushion] + heather_spikes(tree_of(cushion), 195, sc.noise(seed, 0.11), rng)
 
 
 # a feathery spray: side twigs that point forward, both sides
@@ -1534,8 +1548,8 @@ MODELS = (
     ("Ivy02", "Ivy_02", ivy_wall, (179,)),
     ("Ivy03", "Ivy_03", ivy_post, (181,)),
     ("Ivy04", "Ivy_04", ivy_corner, (193,)),
-    ("Bramble01", "Bramble_01", bramble, (0.6, 4, 2, 1, 0.27, 0.12, 0, 211)),
-    ("Bramble02", "Bramble_02", bramble, (1.2, 5, 3, 1, 0.45, 0.18, 2, 223)),
+    ("Bramble01", "Bramble_01", bramble, (0.6, 4, 7, 1, 0.27, 0.11, 0, 211)),
+    ("Bramble02", "Bramble_02", bramble, (1.2, 5, 8, 1, 0.45, 0.18, 2, 223)),
     ("Bramble03", "Bramble_03", bramble_strip, (227,)),
     ("LowShrub01", "LowShrub_01", heather, (229,)),
     ("LowShrub02", "LowShrub_02", juniper, (233,)),

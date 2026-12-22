@@ -20,11 +20,13 @@ Parts of each kind (part, size in m, what it attaches to):
   Lupin      stem 0.5 (ground); spire core 0.3 (stem top); whorls of florets 0.05 round the core; wheels of 7 fingers 0.09
              (petiole tip); petioles 0.1-0.2 (ground)
   Goldenrod  stems 0.6-0.9 (ground); plume about 0.25 x 0.2: 6-10 lumpy sprays 0.06-0.15 long, 0.035 thick, shortest at the
-             top, arching out and drooping (stem); 8-18 narrow leaves 0.07-0.15, longest in the middle (stem)
+             top, arching out and drooping (stem); 02 bends over above the middle and forks into three smaller plumes; 8-18 narrow leaves 0.07-0.15, longest in the middle (stem)
   Yarrow     stem 0.45 (ground); forked stalks (stem top); 5-6 domed clusters 0.05 in one flat plate 0.14 (stalk tips);
              feathery leaves of a midrib and small points (ground, stem)
-  Patches    drifts of one kind on their own stems, clumps of grass blades between them; 02-04: overlapping drifts of 3-5 heads,
-             each head one solid of 16-20 triangles (a goldenrod plume three small sprays), grass in threes of single spikes
+  Patches    drifts of one kind on their own stems, clumps of grass blades between them; daisy: 8 separate white petals and a
+             small yellow pyramid (38-54 triangles); cornflower: 7 widening petals in a shallow bowl, violet middle (34); 02-04:
+             overlapping drifts of 3-5 heads, a poppy or buttercup one solid of 16-20 triangles (a goldenrod plume three
+             small sprays), grass in single spikes (02 and 03: uneven clumps of 2-7; 04: threes)
 """
 
 from math import atan2, cos, pi, radians, sin
@@ -355,13 +357,11 @@ def clover_head(tip, radius, rng, sides=5, studded=3):
     for n, (z, r) in enumerate(((-0.55, 0.8), (0.12, 0.98), (0.72, 0.68))):
         rows.append([shell.vert(centre + out(turn + (k + 0.5 * n) * 2 * pi / sides, r * radius, z * radius)) for k in range(sides)])
     low, top = shell.vert(centre - UP * radius * 0.9), shell.vert(centre + UP * radius)
-    faces = []
-    for k in range(sides):
-        j = (k + 1) % sides
-        faces.append((0, (low, rows[0][j], rows[0][k]), WHITE))
-        faces.append((1, (rows[0][k], rows[0][j], rows[1][j], rows[1][k]), WHITE))
-        faces.append((2, (rows[1][k], rows[1][j], rows[2][j], rows[2][k]), PINK))
-        faces.append((3, (rows[2][k], rows[2][j], top), PINK))
+    faces = [face for k, j in ((k, (k + 1) % sides) for k in range(sides))
+             for face in ((0, (low, rows[0][j], rows[0][k]), WHITE),
+                          (1, (rows[0][k], rows[0][j], rows[1][j], rows[1][k]), WHITE),
+                          (2, (rows[1][k], rows[1][j], rows[2][j], rows[2][k]), PINK),
+                          (3, (rows[2][k], rows[2][j], top), PINK))]
     for band, corners, colour in faces:
         if band < 4 - studded:
             shell.face(corners, colour)
@@ -779,10 +779,36 @@ def goldenrod_01(rng):
     return shells + rod_leaves(main, 0.84, 17, rng, 0.7)
 
 
+def nodding_plume(points, lean, sprays, size, rng):
+    """Sprays along the bent-over end of the stalk `points`, from its tip backwards, all swept towards `lean`."""
+    path = sc.Line(points)
+    shells = []
+    for k in range(sprays):
+        share = k / (sprays - 1)
+        start = path.at(1.0 - 0.34 * share) - UP * -0.0015
+        angle = lean + (1 if k % 2 else -1) * (0.35 + 0.7 * share) * (k > 0) + rng.uniform(-0.15, 0.15)
+        long = size * (0.075 + 0.07 * share) * rng.uniform(0.92, 1.08)
+        shells.append(spray(spray_arc(start, angle, long, 3 if sprays > 3 else 2), 0.025 * size * (0.85 + 0.3 * share),
+                            (YELLOW, GOLD) if k % 3 else (GOLD, YELLOW)))
+    return shells
+
+
 def goldenrod_02(rng):
-    """A younger stem: a smaller plume of fewer sprays over longer bare leaf."""
-    main, shells = goldenrod_stem(Vector((0, 0, 0)), 0.2, 0.78, 8, rng, size=0.9)
-    return shells + rod_leaves(main, 0.78, 18, rng, 2.1)
+    """A lower, leaning plant: the stem bends over above the middle and forks into three plumes of different size that all nod to
+    one side."""
+    lean = 0.2
+
+    def spot(far, high, turn=0.0):
+        return out(lean + turn, far, high)
+    main = [spot(0.0, -DEPTH), spot(0.0, 0.0), spot(0.05, 0.3), spot(0.12, 0.53), spot(0.22, 0.7), spot(0.3, 0.74),
+            spot(0.37, 0.7)]
+    shells = [stalk(main, 0.0072, taper=0.5)] + nodding_plume(main[3:], lean, 6, 1.0, rng)
+    for z, turn, far, high, sprays, size in ((0.36, 0.75, 0.2, 0.58, 4, 0.8), (0.5, -0.9, 0.17, 0.67, 3, 0.62)):
+        foot = on(main[:5], z)
+        branch = [foot, foot.lerp(spot(far * 0.6, high, turn), 0.75), spot(far, high, turn), spot(far * 1.35, high - 0.04, turn)]
+        shells.append(stalk(branch, 0.0048, taper=0.65))
+        shells += nodding_plume(branch[1:], lean + turn * 0.5, sprays, size, rng)
+    return shells + rod_leaves(main[:4], 0.62, 13, rng, 2.1)
 
 
 def goldenrod_03(rng):
@@ -875,16 +901,48 @@ def patch_head_axes(rng, lean):
     return frame(tipped(rng.uniform(3.6, 5.8), lean), rng.uniform(0, 6.3))
 
 
+def boss(centre, axes, radius, colour):
+    """A small raised middle: a four-sided pyramid, 6 triangles. A stem that ends at `centre` ends inside it."""
+    side, over, axis = axes
+    shell = sc.ThinShell()
+    base = [shell.vert(centre + way * radius - axis * radius * 0.25) for way in (side, over, -side, -over)]
+    top = shell.vert(centre + axis * radius * 0.7)
+    shell.face(base, colour)
+    for k in range(4):
+        shell.face((base[k], base[(k + 1) % 4], top), colour)
+    return shell
+
+
+def daisy_bloom(tip, axes, rng, rounded):
+    """Eight separate white petals, blunt (4 triangles each) or rounded (6), and a yellow middle under a third as wide."""
+    if rounded:
+        shape = ((0.06, 0.0), (0.86, 0.23), (1.05, 0.0), (0.86, -0.23))
+    else:
+        shape = ((0.06, 0.0), (1.0, 0.24), (1.0, -0.24))
+    shells = [boss(tip, axes, 0.019, YELLOW)]
+    for k in range(8):
+        angle = k * pi / 4 + rng.uniform(-0.07, 0.07)
+        rise = rng.uniform(0.12, 0.22)
+        shells.append(petal(tip, axes, angle, 0.048 * rng.uniform(0.94, 1.04), [(u, v, rise * u) for u, v in shape], WHITE,
+                            thick=0.1))
+    return shells
+
+
+def cornflower_bloom(tip, axes, rng):
+    """Seven narrow petals that widen to a slanted end, raised like a shallow bowl round a small violet middle."""
+    shape = ((0.06, 0.0), (1.1, 0.28), (0.8, -0.28))
+    shells = [boss(tip + axes[2] * 0.002, axes, 0.012, VIOLET)]
+    for k in range(7):
+        angle = k * 2 * pi / 7 + rng.uniform(-0.07, 0.07)
+        rise = rng.uniform(0.4, 0.52)
+        shells.append(petal(tip, axes, angle, 0.052 * rng.uniform(0.94, 1.06), [(u, v, rise * u) for u, v in shape], BLUE,
+                            thick=0.1))
+    return shells
+
+
 def patch_daisy(at, high, rng):
     points, stem = patch_stem(at, 8, high, rng)
-    axes = patch_head_axes(rng, 24)
-    tip = points[-1] + axes[2] * 0.004
-    shells = [stem]
-    for k in range(8):
-        shape = ((0.1, 0, 0), (1.0, 0.27, 0.14), (1.0, -0.27, 0.1))
-        shells.append(petal(tip, axes, k * pi / 4 + rng.uniform(-0.1, 0.1), 0.044, shape, WHITE, thick=0.1))
-    shells.append(dome(tip + axes[2] * 0.003, axes, 0.016, YELLOW, 0.015, sides=4, rings=False))
-    return shells
+    return [stem] + daisy_bloom(points[-1], patch_head_axes(rng, 24), rng, True)
 
 
 def patch_cup(at, high, rng, petals, radius, colour, heart):
@@ -908,13 +966,8 @@ def patch_poppy(at, high, rng):
 def patch_cornflower(at, high, rng):
     points, stem = patch_stem(at, 7, high, rng, 0.0045)
     axes = patch_head_axes(rng, 24)
-    tip = points[-1]
-    shells = [stem, sc.spindle(tip - axes[2] * 0.004, tip + axes[2] * 0.04, 0.014, STEM)]
-    centre = tip + axes[2] * 0.032
-    for k in range(7):
-        shape = ((0.02, 0, 0.0), (1.08, 0.33, 0.43), (0.62, 0.0, 0.25), (1.08, -0.31, 0.43))
-        shells.append(petal(centre, axes, k * 2 * pi / 7 + rng.uniform(-0.15, 0.15), 0.048, shape, BLUE, thick=0.13))
-    return shells
+    bulb_end = points[-1] + axes[2] * 0.004
+    return [stem, sc.spindle(points[-1] - axes[2] * 0.03, bulb_end, 0.012, STEM)] + cornflower_bloom(points[-1], axes, rng)
 
 
 def grass_clump(at, blades, high, depth, rng):
@@ -985,22 +1038,6 @@ def head_ring(shell, centre, axes, radii, rise, turn):
             for k, r in enumerate(radii)]
 
 
-def star_bloom(centre, axes, radius, colour, heart, notch, cup):
-    """Five pointed rays round a domed heart, one solid of 20 triangles: a daisy, or deeply notched and cupped a cornflower."""
-    shell = sc.ThinShell()
-    inner = head_ring(shell, centre, axes, [radius * notch] * 5, radius * 0.08, 0.0)
-    tips = head_ring(shell, centre, axes, [radius] * 5, radius * cup, pi / 5)
-    top = shell.vert(centre + axes[2] * radius * 0.42)
-    under = shell.vert(centre - axes[2] * radius * 0.24)
-    for k in range(5):
-        j = (k + 1) % 5
-        shell.face((inner[k], inner[j], top), heart)
-        shell.face((inner[k], tips[k], inner[j]), colour)
-        shell.face((under, tips[k], inner[k]), colour)
-        shell.face((under, inner[j], tips[k]), colour)
-    return shell
-
-
 def bowl_bloom(centre, axes, radius, colour, heart, corners):
     """A cupped bloom with a wavy rim round a sunk heart: a poppy (3 heart corners, 16 triangles) or a buttercup (5, 20 faces)."""
     shell = sc.ThinShell()
@@ -1035,20 +1072,24 @@ def short_stem(at, high, rng, radius=0.0045):
     return tip, stalk([foot, tip], radius)
 
 
+def spike_stem(at, high, rng):
+    """A leaning stem of 4 triangles that thins to a point inside the head's middle; its tip."""
+    tip = Vector((at.x, at.y, 0)) + out(rng.uniform(0, 2 * pi), high * rng.uniform(0.04, 0.2), high)
+    return tip, sc.needle(Vector((at.x, at.y, -DEPTH)), tip, 0.012, STEM)
+
+
 def bloom_daisy(at, high, rng):
-    tip, stem = short_stem(at, high, rng)
-    axes = patch_head_axes(rng, 24)
-    return [stem, star_bloom(tip, axes, 0.046, WHITE, YELLOW, 0.46, 0.14)]
+    tip, stem = spike_stem(at, high, rng)
+    return [stem] + daisy_bloom(tip, patch_head_axes(rng, 24), rng, False)
 
 
 def bloom_cornflower(at, high, rng):
-    tip, stem = short_stem(at, high, rng)
-    axes = patch_head_axes(rng, 24)
-    return [stem, star_bloom(tip, axes, 0.05, BLUE, BLACK, 0.34, 0.48)]
+    tip, stem = spike_stem(at, high, rng)
+    return [stem] + cornflower_bloom(tip, patch_head_axes(rng, 24), rng)
 
 
 def bloom_poppy(at, high, rng):
-    tip, stem = short_stem(at, high, rng)
+    tip, stem = spike_stem(at, high, rng)
     return [stem, bowl_bloom(tip, patch_head_axes(rng, 28), 0.058, RED, BLACK, 3)]
 
 
@@ -1085,9 +1126,8 @@ def spike_clump(at, blades, high, depth, rng):
     return shells
 
 
-def meadow(size, drifts, budget, depth, grass_high, seed):
-    """Overlapping drifts of (builder, height, flowers) over the whole patch, and clumps of three spikes in the rest of `budget`."""
-    rng = Random(seed)
+def flower_drifts(size, drifts, rng, seed):
+    """Overlapping drifts of (builder, height, flowers) over the whole patch."""
     spots = sc.patch_spots(len(drifts), size * 0.38, seed)
     rng.shuffle(spots)
     shells = []
@@ -1097,23 +1137,45 @@ def meadow(size, drifts, budget, depth, grass_high, seed):
             far = size * 0.13 * rng.uniform(0.25, 1.0)
             at = Vector((spot.x, spot.y, 0)) + out(turn + k * 2 * pi / count + rng.uniform(-0.4, 0.4), far)
             shells += make(at, high * rng.uniform(0.68, 1.0) * (1 - 0.2 * spot.t ** 2), rng)
+    return shells
+
+
+def meadow(size, drifts, budget, depth, grass_high, seed):
+    """Flower drifts, and clumps of three spikes in the rest of `budget`."""
+    rng = Random(seed)
+    shells = flower_drifts(size, drifts, rng, seed)
     clumps = max(1, (budget - spent(shells)) // 12)
     for spot in sc.patch_spots(clumps, size * 0.47, seed + 7):
         shells += spike_clump(Vector((spot.x, spot.y, 0)), 3, grass_high * (1.1 - 0.45 * spot.t ** 2), depth, rng)
     return deepen(shells, depth)
 
 
+def lush_meadow(size, drifts, budget, depth, grass_high, seed):
+    """Flower drifts in grass: all the rest of `budget` in single spikes, in clumps of 2 to 7 whose places spread raggedly."""
+    rng = Random(seed)
+    shells = flower_drifts(size, drifts, rng, seed)
+    left = (budget - spent(shells)) // 4
+    spots = sc.patch_spots(max(1, left // 4), size * 0.47, seed + 7)
+    counts = [2] * len(spots)
+    for _ in range(left - sum(counts)):
+        counts[rng.choice([k for k, n in enumerate(counts) if n < 7])] += 1
+    for spot, count in zip(spots, counts):
+        at = Vector((spot.x, spot.y, 0)) * rng.uniform(0.94, 1.06)
+        shells += spike_clump(at, count, grass_high * (1.15 - 0.45 * spot.t ** 2) * rng.uniform(0.85, 1.1), depth, rng)
+    return deepen(shells, depth)
+
+
 def patch_02():
-    drifts = ((bloom_daisy, 0.3, 5), (bloom_poppy, 0.45, 4), (bloom_cornflower, 0.54, 4), (bloom_daisy, 0.26, 4),
+    drifts = ((bloom_daisy, 0.3, 3), (bloom_poppy, 0.45, 4), (bloom_cornflower, 0.54, 4), (bloom_daisy, 0.26, 3),
               (bloom_poppy, 0.38, 3), (bloom_cornflower, 0.46, 3))
-    return meadow(1.0, drifts, 995, 0.08, 0.24, 2203)
+    return lush_meadow(1.0, drifts, 996, 0.08, 0.25, 2203)
 
 
 def patch_03():
-    drifts = ((bloom_daisy, 0.3, 5), (bloom_poppy, 0.46, 4), (bloom_cornflower, 0.55, 4), (bloom_daisy, 0.27, 5),
-              (bloom_poppy, 0.4, 4), (bloom_cornflower, 0.48, 4), (bloom_daisy, 0.24, 5), (bloom_poppy, 0.34, 4),
-              (bloom_daisy, 0.32, 4))
-    return meadow(2.0, drifts, 1595, 0.12, 0.28, 2307)
+    drifts = ((bloom_daisy, 0.3, 4), (bloom_poppy, 0.46, 4), (bloom_cornflower, 0.55, 4), (bloom_daisy, 0.27, 3),
+              (bloom_poppy, 0.4, 4), (bloom_cornflower, 0.48, 3), (bloom_daisy, 0.24, 4), (bloom_poppy, 0.34, 4),
+              (bloom_daisy, 0.32, 3))
+    return lush_meadow(2.0, drifts, 1596, 0.12, 0.3, 2307)
 
 
 def patch_04():
@@ -1169,7 +1231,7 @@ KINDS = (
     ("Cornflower", (0.55, 0.53, 0.55), (cornflower_01, cornflower_02, cornflower_03), 3400),
     ("Buttercup", (0.36, 0.33, 0.36), (buttercup_01, buttercup_02, buttercup_03), 3500),
     ("Lupin", (0.82, 0.74, 0.82), (lupin_01, lupin_02, lupin_03), 3600),
-    ("Goldenrod", (0.92, 0.85, 0.92), (goldenrod_01, goldenrod_02, goldenrod_03), 3700),
+    ("Goldenrod", (0.92, 0.815, 0.92), (goldenrod_01, goldenrod_02, goldenrod_03), 3700),
     ("Yarrow", (0.52, 0.5, 0.52), (yarrow_01, yarrow_02, yarrow_03), 3800),
 )
 PATCHES = ((patch_01, 0.5), (patch_02, 1.0), (patch_03, 2.0), (patch_04, 1.0))

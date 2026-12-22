@@ -835,6 +835,509 @@
    ]
   },
   {
+   "id": "GN_BlueTang_01",
+   "name": "Blue tang",
+   "type": "animals/fish/blue-tang",
+   "tags": [
+    "animal",
+    "blue",
+    "fish",
+    "ocean",
+    "reef",
+    "sea",
+    "surgeonfish",
+    "tropical",
+    "water",
+    "wild",
+    "yellow"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1124,
+   "size": [
+    0.057,
+    0.134,
+    0.25
+   ],
+   "glb": "models/GN_BlueTang_01.glb",
+   "thumb": "thumbs/GN_BlueTang_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Dark mark and fin edges",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Tail and fin ends",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#4A90E2",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F2D028",
+     "swap": {
+      "127": "#F2D028",
+      "7": "#D9AE14",
+      "111": "#F7E070",
+      "34": "#8A6A20"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Clownfish_01",
+   "name": "Clownfish",
+   "type": "animals/fish/clownfish",
+   "tags": [
+    "animal",
+    "black",
+    "fish",
+    "maroon",
+    "ocean",
+    "orange",
+    "reef",
+    "sea",
+    "striped",
+    "tropical",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1344,
+   "size": [
+    0.038,
+    0.053,
+    0.1
+   ],
+   "glb": "models/GN_Clownfish_01.glb",
+   "thumb": "thumbs/GN_Clownfish_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body and fins",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "White bands",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Edging",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Eye rings",
+     "swatch": 32,
+     "hex": "#E08A3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#2B2626",
+     "swap": {
+      "100": "#2B2626",
+      "32": "#4A3A30"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#7A2838",
+     "swap": {
+      "100": "#7A2838",
+      "32": "#A05040"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_GreatWhiteShark_01",
+   "name": "Great white shark",
+   "type": "animals/fish/great-white",
+   "tags": [
+    "animal",
+    "big",
+    "blue-grey",
+    "fish",
+    "grey",
+    "ocean",
+    "sea",
+    "shark",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1800,
+   "size": [
+    2.268,
+    1.539,
+    4.518
+   ],
+   "glb": "models/GN_GreatWhiteShark_01.glb",
+   "thumb": "thumbs/GN_GreatWhiteShark_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back",
+     "swatch": 37,
+     "hex": "#7C8088"
+    },
+    {
+     "part": "Belly",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Gills and fin tips",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 97,
+     "hex": "#B04848"
+    },
+    {
+     "part": "Teeth",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#7C8088",
+     "swap": {}
+    },
+    {
+     "name": "Blue-grey",
+     "hex": "#5E7388",
+     "swap": {
+      "37": "#5E7388",
+      "3": "#35475A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Hammerhead_01",
+   "name": "Hammerhead shark",
+   "type": "animals/fish/hammerhead",
+   "tags": [
+    "animal",
+    "big",
+    "fish",
+    "grey",
+    "ocean",
+    "sea",
+    "shark",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1480,
+   "size": [
+    1.308,
+    0.96,
+    3.0
+   ],
+   "glb": "models/GN_Hammerhead_01.glb",
+   "thumb": "thumbs/GN_Hammerhead_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back and fins",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Belly",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ]
+  },
+  {
+   "id": "GN_MantaRay_01",
+   "name": "Manta ray",
+   "type": "animals/fish/manta",
+   "tags": [
+    "animal",
+    "big",
+    "black",
+    "fish",
+    "ocean",
+    "ray",
+    "reef",
+    "sea",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1250,
+   "size": [
+    3.4,
+    0.354,
+    2.85
+   ],
+   "glb": "models/GN_MantaRay_01.glb",
+   "thumb": "thumbs/GN_MantaRay_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Belly",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Shoulder patches",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Gills and belly spots",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Mouth and eyes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Reef",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1E1F23",
+     "swap": {
+      "84": "#1E1F23",
+      "59": "#3B3D44",
+      "104": "#63666D",
+      "3": "#15171A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Perch_01",
+   "name": "Yellow perch",
+   "type": "animals/fish/perch",
+   "tags": [
+    "animal",
+    "fish",
+    "freshwater",
+    "lake",
+    "river",
+    "river-green",
+    "water",
+    "wild",
+    "yellow"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1540,
+   "size": [
+    0.048,
+    0.107,
+    0.25
+   ],
+   "glb": "models/GN_Perch_01.glb",
+   "thumb": "thumbs/GN_Perch_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sides",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Back",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Belly",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Bars",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Lower fins",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "River green",
+     "hex": "#8FA04A",
+     "swap": {
+      "42": "#8FA04A",
+      "101": "#4F6A32",
+      "100": "#C8762A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Trout_01",
+   "name": "Brown trout",
+   "type": "animals/fish/trout",
+   "tags": [
+    "animal",
+    "brown",
+    "fish",
+    "freshwater",
+    "lake",
+    "rainbow",
+    "river",
+    "spotted",
+    "stream",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1824,
+   "size": [
+    0.075,
+    0.107,
+    0.4
+   ],
+   "glb": "models/GN_Trout_01.glb",
+   "thumb": "thumbs/GN_Trout_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sides",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Back",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Lower flanks and fins",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Belly",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Red spots",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#D9A441",
+     "swap": {}
+    },
+    {
+     "name": "Rainbow",
+     "hex": "#B9C2C4",
+     "swap": {
+      "34": "#B9C2C4",
+      "58": "#3F6B5A",
+      "35": "#D9909A",
+      "33": "#E6E4DA",
+      "13": "#33383C"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Ant_01",
    "name": "Ant",
    "type": "animals/insect/ant",
@@ -2522,6 +3025,1236 @@
    ]
   },
   {
+   "id": "GN_Coral_Brain_01",
+   "name": "Brain coral",
+   "type": "animals/sea/coral",
+   "tags": [
+    "brown",
+    "coral",
+    "nature",
+    "ocean",
+    "reef",
+    "round",
+    "sea",
+    "tan",
+    "violet",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2992,
+   "size": [
+    0.406,
+    0.168,
+    0.375
+   ],
+   "glb": "models/GN_Coral_Brain_01.glb",
+   "thumb": "thumbs/GN_Coral_Brain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ridges",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Grooves",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#8A5A3A",
+     "swap": {
+      "35": "#8A5A3A",
+      "21": "#825536"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#7A58A8",
+     "swap": {
+      "35": "#7A58A8",
+      "21": "#72519E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Coral_Branch_01",
+   "name": "Staghorn coral",
+   "type": "animals/sea/coral",
+   "tags": [
+    "branching",
+    "coral",
+    "green",
+    "nature",
+    "ocean",
+    "pink",
+    "reef",
+    "sea",
+    "terracotta",
+    "violet",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1794,
+   "size": [
+    0.38,
+    0.353,
+    0.311
+   ],
+   "glb": "models/GN_Coral_Branch_01.glb",
+   "thumb": "thumbs/GN_Coral_Branch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Branches",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Tips",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Base",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#7A58A8",
+     "swap": {
+      "79": "#7A58A8",
+      "17": "#D0C0E8"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E8C4A",
+     "swap": {
+      "79": "#5E8C4A",
+      "17": "#D9E8A0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9788C",
+     "swap": {
+      "79": "#D9788C",
+      "17": "#F2D4CE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Coral_Fan_01",
+   "name": "Sea fan",
+   "type": "animals/sea/coral",
+   "tags": [
+    "coral",
+    "fan",
+    "nature",
+    "ocean",
+    "orange",
+    "purple",
+    "red",
+    "reef",
+    "sea",
+    "violet",
+    "water",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2164,
+   "size": [
+    0.586,
+    0.45,
+    0.104
+   ],
+   "glb": "models/GN_Coral_Fan_01.glb",
+   "thumb": "thumbs/GN_Coral_Fan_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Net",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "81": "#B8443B"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "81": "#E8922A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#D9B957",
+     "swap": {
+      "81": "#D9B957"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_ShoreCrab_01",
+   "name": "Shore crab",
+   "type": "animals/sea/crab",
+   "tags": [
+    "animal",
+    "beach",
+    "blue",
+    "claws",
+    "coast",
+    "crab",
+    "green",
+    "ocean",
+    "red",
+    "sea",
+    "shore",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1424,
+   "size": [
+    0.182,
+    0.031,
+    0.108
+   ],
+   "glb": "models/GN_ShoreCrab_01.glb",
+   "thumb": "thumbs/GN_ShoreCrab_01.png",
+   "parts": {},
+   "clips": [
+    "Walk",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Legs",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Shell relief",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Joints",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A6403A",
+     "swap": {
+      "56": "#A6403A",
+      "101": "#B45A40",
+      "50": "#7A2C2A",
+      "33": "#E0B090"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#3F6A9A",
+     "swap": {
+      "56": "#3F6A9A",
+      "101": "#5B88B8",
+      "50": "#2B4C78",
+      "33": "#B7C9DA"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Dolphin_01",
+   "name": "Bottlenose dolphin",
+   "type": "animals/sea/dolphin",
+   "tags": [
+    "animal",
+    "dark",
+    "dolphin",
+    "grey",
+    "mammal",
+    "ocean",
+    "river-pink",
+    "sea",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1540,
+   "size": [
+    0.848,
+    0.797,
+    2.59
+   ],
+   "glb": "models/GN_Dolphin_01.glb",
+   "thumb": "thumbs/GN_Dolphin_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sides",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Back and fins",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Belly",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Mouth line and blowhole",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Eye patches",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {}
+    },
+    {
+     "name": "River pink",
+     "hex": "#E0A9A6",
+     "swap": {
+      "65": "#E0A9A6",
+      "130": "#C98C8E",
+      "104": "#F2D4CE",
+      "3": "#8A5A60",
+      "46": "#EBC2BC"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#565B62",
+     "swap": {
+      "65": "#565B62",
+      "130": "#34383E",
+      "46": "#6E7276"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Jellyfish_01",
+   "name": "Moon jellyfish",
+   "type": "animals/sea/jellyfish",
+   "tags": [
+    "animal",
+    "blue",
+    "clear",
+    "jellyfish",
+    "ocean",
+    "pink",
+    "sea",
+    "see-through",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1716,
+   "size": [
+    0.301,
+    0.286,
+    0.301
+   ],
+   "glb": "models/GN_Jellyfish_01.glb",
+   "thumb": "thumbs/GN_Jellyfish_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bell",
+     "swatch": 136,
+     "hex": "#5DAEDC"
+    },
+    {
+     "part": "Rings",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Arms",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Tentacles",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Stomach",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Clear",
+     "hex": "#5DAEDC",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#E8A6B8",
+     "swap": {
+      "136": "#E8A6B8",
+      "66": "#C0486A",
+      "16": "#D9788C",
+      "33": "#E8A6B8"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FB0E0",
+     "swap": {
+      "136": "#8FB0E0",
+      "66": "#4A7FD0",
+      "16": "#8FB0E0",
+      "33": "#B7C9DA",
+      "81": "#2B4C78"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Octopus_01",
+   "name": "Common octopus",
+   "type": "animals/sea/octopus",
+   "tags": [
+    "animal",
+    "arms",
+    "blue",
+    "brown",
+    "eight",
+    "ocean",
+    "octopus",
+    "red",
+    "reef",
+    "sea",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2996,
+   "size": [
+    0.891,
+    0.245,
+    0.865
+   ],
+   "glb": "models/GN_Octopus_01.glb",
+   "thumb": "thumbs/GN_Octopus_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Underside",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Blotches",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Suckers",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "79": "#B8443B",
+      "4": "#D97A5A",
+      "16": "#E8B0A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A6A8C",
+     "swap": {
+      "79": "#4A6A8C",
+      "4": "#6F93B4",
+      "16": "#B7C9DA"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Orca_01",
+   "name": "Orca",
+   "type": "animals/sea/orca",
+   "tags": [
+    "animal",
+    "big",
+    "black",
+    "killer",
+    "mammal",
+    "ocean",
+    "sea",
+    "water",
+    "whale",
+    "white",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1788,
+   "size": [
+    2.772,
+    3.025,
+    6.944
+   ],
+   "glb": "models/GN_Orca_01.glb",
+   "thumb": "thumbs/GN_Orca_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Black",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Eye patches and belly",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Saddle",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GN_Seal_01",
+   "name": "Harbour seal",
+   "type": "animals/sea/seal",
+   "tags": [
+    "animal",
+    "coast",
+    "dark",
+    "grey",
+    "mammal",
+    "ocean",
+    "sea",
+    "seal",
+    "shore",
+    "silver",
+    "spotted",
+    "water",
+    "white-pup",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2120,
+   "size": [
+    0.618,
+    0.398,
+    1.79
+   ],
+   "glb": "models/GN_Seal_01.glb",
+   "thumb": "thumbs/GN_Seal_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Belly and muzzle",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Spots",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Nose and claws",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#B4B9BE",
+     "swap": {
+      "65": "#B4B9BE",
+      "31": "#DCDDDC",
+      "3": "#6A7077"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A4E55",
+     "swap": {
+      "65": "#4A4E55",
+      "31": "#73767B",
+      "3": "#262A30"
+     }
+    },
+    {
+     "name": "White pup",
+     "hex": "#EEEBE0",
+     "swap": {
+      "65": "#EEEBE0",
+      "31": "#F7F5EC",
+      "3": "#EEEBE0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Shell_Cockle_01",
+   "name": "Cockle shell",
+   "type": "animals/sea/shell",
+   "tags": [
+    "beach",
+    "cockle",
+    "grey",
+    "nature",
+    "ocean",
+    "rust",
+    "sandy",
+    "sea",
+    "shell",
+    "shore",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.054,
+    0.037,
+    0.048
+   ],
+   "glb": "models/GN_Shell_Cockle_01.glb",
+   "thumb": "thumbs/GN_Shell_Cockle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Bands",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandy",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#B4704A",
+     "swap": {
+      "35": "#B4704A",
+      "58": "#7A4A34"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8C8E92",
+     "swap": {
+      "35": "#8C8E92",
+      "58": "#55565A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Shell_Conch_01",
+   "name": "Conch shell",
+   "type": "animals/sea/shell",
+   "tags": [
+    "beach",
+    "brown",
+    "conch",
+    "cream",
+    "nature",
+    "ocean",
+    "peach",
+    "pink",
+    "sea",
+    "shell",
+    "shore",
+    "spiral",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1238,
+   "size": [
+    0.167,
+    0.149,
+    0.182
+   ],
+   "glb": "models/GN_Shell_Conch_01.glb",
+   "thumb": "thumbs/GN_Shell_Conch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Bands",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Lip",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Inside",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#E8DDBE",
+     "swap": {}
+    },
+    {
+     "name": "Peach",
+     "hex": "#EBC2A0",
+     "swap": {
+      "17": "#EBC2A0",
+      "16": "#E88A80",
+      "66": "#C8605C"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#C9A06A",
+     "swap": {
+      "17": "#C9A06A",
+      "35": "#7A4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Shell_Scallop_01",
+   "name": "Scallop shell",
+   "type": "animals/sea/shell",
+   "tags": [
+    "beach",
+    "nature",
+    "ocean",
+    "purple",
+    "rose",
+    "scallop",
+    "sea",
+    "shell",
+    "shore",
+    "water",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 968,
+   "size": [
+    0.08,
+    0.023,
+    0.052
+   ],
+   "glb": "models/GN_Shell_Scallop_01.glb",
+   "thumb": "thumbs/GN_Shell_Scallop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Inside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Rose",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#D9A93A",
+     "swap": {
+      "79": "#D9A93A",
+      "17": "#F0DCA0"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#7A4A7A",
+     "swap": {
+      "79": "#7A4A7A",
+      "17": "#C9A6C4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Shell_Whelk_01",
+   "name": "Whelk shell",
+   "type": "animals/sea/shell",
+   "tags": [
+    "beach",
+    "grey",
+    "nature",
+    "ocean",
+    "rust",
+    "sandy",
+    "sea",
+    "shell",
+    "shore",
+    "spiral",
+    "water",
+    "whelk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1198,
+   "size": [
+    0.058,
+    0.046,
+    0.083
+   ],
+   "glb": "models/GN_Shell_Whelk_01.glb",
+   "thumb": "thumbs/GN_Shell_Whelk_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Bands",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Lip",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Inside",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandy",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#9A9A94",
+     "swap": {
+      "35": "#9A9A94",
+      "58": "#62625E"
+     }
+    },
+    {
+     "name": "Rust",
+     "hex": "#B4704A",
+     "swap": {
+      "35": "#B4704A",
+      "58": "#7A3E2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_Starfish_01",
+   "name": "Starfish",
+   "type": "animals/sea/starfish",
+   "tags": [
+    "animal",
+    "ocean",
+    "orange",
+    "red",
+    "reef",
+    "sea",
+    "shore",
+    "starfish",
+    "violet",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1682,
+   "size": [
+    0.202,
+    0.019,
+    0.18
+   ],
+   "glb": "models/GN_Starfish_01.glb",
+   "thumb": "thumbs/GN_Starfish_01.png",
+   "parts": {},
+   "clips": [
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Knobs",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Grooves",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Madreporite",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Violet",
+     "hex": "#7A58A8",
+     "swap": {
+      "100": "#7A58A8",
+      "10": "#B79AD8"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "100": "#B8443B",
+      "10": "#E08A70"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_SeaTurtle_01",
+   "name": "Green sea turtle",
+   "type": "animals/sea/turtle",
+   "tags": [
+    "animal",
+    "dark",
+    "green",
+    "loggerhead",
+    "ocean",
+    "reptile",
+    "sea",
+    "turtle",
+    "water",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2434,
+   "size": [
+    1.603,
+    0.311,
+    1.332
+   ],
+   "glb": "models/GN_SeaTurtle_01.glb",
+   "thumb": "thumbs/GN_SeaTurtle_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell plates",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Alternate plates",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Shell rim",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Skin",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6F7F4A",
+     "swap": {}
+    },
+    {
+     "name": "Loggerhead",
+     "hex": "#9A5A30",
+     "swap": {
+      "101": "#9A5A30",
+      "50": "#B0703C",
+      "1": "#7A4422",
+      "58": "#C08A58",
+      "33": "#E8CF8A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#2C2F36",
+     "swap": {
+      "101": "#2C2F36",
+      "50": "#353941",
+      "1": "#22252B",
+      "58": "#30343C",
+      "33": "#C9C6BE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_HumpbackWhale_01",
+   "name": "Humpback whale",
+   "type": "animals/sea/whale",
+   "tags": [
+    "animal",
+    "big",
+    "mammal",
+    "ocean",
+    "sea",
+    "water",
+    "whale",
+    "wild"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2570,
+   "size": [
+    8.467,
+    3.005,
+    13.902
+   ],
+   "glb": "models/GN_HumpbackWhale_01.glb",
+   "thumb": "thumbs/GN_HumpbackWhale_01.png",
+   "parts": {},
+   "clips": [
+    "Swim",
+    "Idle"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Throat and jaw",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Flippers and flukes",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Throat grooves",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
    "id": "GN_Bear_faceted_01",
    "name": "Black bear",
    "type": "animals/wild/bear",
@@ -2530,6 +4263,8 @@
     "bear",
     "big",
     "black",
+    "blonde",
+    "cinnamon",
     "mountain",
     "quadruped",
     "wild",
@@ -2537,11 +4272,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 736,
+   "triangles": 1912,
    "size": [
-    0.653,
-    0.989,
-    1.928
+    0.591,
+    0.958,
+    1.584
    ],
    "glb": "models/GN_Bear_faceted_01.glb",
    "thumb": "thumbs/GN_Bear_faceted_01.png",
@@ -2554,8 +4289,39 @@
    "paintable": [
     {
      "part": "Coat",
-     "swatch": 29,
-     "hex": "#1F1A17"
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Muzzle",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Ear linings",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Cinnamon",
+     "hex": "#8A4B2A",
+     "swap": {
+      "7": "#8A4B2A"
+     }
+    },
+    {
+     "name": "Blonde",
+     "hex": "#C9A36A",
+     "swap": {
+      "7": "#C9A36A"
+     }
     }
    ]
   },
@@ -2571,17 +4337,19 @@
     "quadruped",
     "rural",
     "stag",
+    "summer-red-brown",
     "tan",
     "wild",
+    "winter-grey-brown",
     "woodland"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1056,
+   "triangles": 1884,
    "size": [
-    0.361,
-    1.763,
-    1.76
+    0.393,
+    1.69,
+    1.419
    ],
    "glb": "models/GN_DeerBuck_faceted_01.glb",
    "thumb": "thumbs/GN_DeerBuck_faceted_01.png",
@@ -2625,9 +4393,14 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Antlers",
+     "swatch": 17,
+     "hex": "#E8DDBE"
     },
     {
      "part": "Belly, throat and muzzle",
@@ -2635,9 +4408,35 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Antlers",
-     "swatch": 17,
-     "hex": "#E8DDBE"
+     "part": "Face and ear markings",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Summer red-brown",
+     "hex": "#B0602E",
+     "swap": {
+      "35": "#B0602E"
+     }
+    },
+    {
+     "name": "Winter grey-brown",
+     "hex": "#8A7A66",
+     "swap": {
+      "35": "#8A7A66"
+     }
     }
    ]
   },
@@ -2651,17 +4450,19 @@
     "doe",
     "quadruped",
     "rural",
+    "summer-red-brown",
     "tan",
     "wild",
+    "winter-grey-brown",
     "woodland"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 1652,
    "size": [
-    0.316,
-    1.425,
-    1.678
+    0.349,
+    1.364,
+    1.365
    ],
    "glb": "models/GN_DeerDoe_faceted_01.glb",
    "thumb": "thumbs/GN_DeerDoe_faceted_01.png",
@@ -2676,7 +4477,7 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
      "hex": "#C49A5E"
     },
@@ -2684,6 +4485,37 @@
      "part": "Belly, throat and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
+    },
+    {
+     "part": "Face and ear markings",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Summer red-brown",
+     "hex": "#B0602E",
+     "swap": {
+      "35": "#B0602E"
+     }
+    },
+    {
+     "name": "Winter grey-brown",
+     "hex": "#8A7A66",
+     "swap": {
+      "35": "#8A7A66"
+     }
     }
    ]
   },
@@ -2699,18 +4531,20 @@
     "rural",
     "small",
     "spotted",
+    "summer-red-brown",
     "tan",
     "wild",
+    "winter-grey-brown",
     "woodland",
     "young"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 804,
+   "triangles": 2100,
    "size": [
-    0.193,
-    0.869,
-    1.023
+    0.231,
+    0.927,
+    0.695
    ],
    "glb": "models/GN_DeerFawn_faceted_01.glb",
    "thumb": "thumbs/GN_DeerFawn_faceted_01.png",
@@ -2725,9 +4559,14 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Spots and tail",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
      "part": "Belly, throat and muzzle",
@@ -2735,9 +4574,35 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Spots and tail",
-     "swatch": 6,
-     "hex": "#E6E2D6"
+     "part": "Face and ear markings",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Summer red-brown",
+     "hex": "#B0602E",
+     "swap": {
+      "35": "#B0602E"
+     }
+    },
+    {
+     "name": "Winter grey-brown",
+     "hex": "#8A7A66",
+     "swap": {
+      "35": "#8A7A66"
+     }
     }
    ]
   },
@@ -2795,8 +4660,10 @@
    "type": "animals/wild/opossum",
    "tags": [
     "animal",
+    "dark",
     "grey",
     "opossum",
+    "pale",
     "pink",
     "possum",
     "quadruped",
@@ -2807,11 +4674,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 752,
+   "triangles": 1880,
    "size": [
-    0.136,
-    0.214,
-    0.696
+    0.15,
+    0.226,
+    0.749
    ],
    "glb": "models/GN_Opossum_faceted_01.glb",
    "thumb": "thumbs/GN_Opossum_faceted_01.png",
@@ -2823,7 +4690,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 37,
      "hex": "#7C8088"
     },
@@ -2833,9 +4700,35 @@
      "hex": "#E6E2D6"
     },
     {
+     "part": "Legs",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
      "part": "Nose, feet and tail",
      "swatch": 16,
      "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#7C8088",
+     "swap": {}
+    },
+    {
+     "name": "Pale",
+     "hex": "#C9C6BE",
+     "swap": {
+      "37": "#C9C6BE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A4A4E",
+     "swap": {
+      "37": "#4A4A4E"
+     }
     }
    ]
   },
@@ -2845,8 +4738,10 @@
    "type": "animals/wild/raccoon",
    "tags": [
     "animal",
+    "dark",
     "grey",
     "mask",
+    "pale",
     "quadruped",
     "raccoon",
     "ringed-tail",
@@ -2856,11 +4751,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 732,
+   "triangles": 1992,
    "size": [
-    0.216,
-    0.313,
-    0.803
+    0.234,
+    0.308,
+    0.822
    ],
    "glb": "models/GN_Raccoon_faceted_01.glb",
    "thumb": "thumbs/GN_Raccoon_faceted_01.png",
@@ -2872,7 +4767,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 19,
      "hex": "#8C8C88"
     },
@@ -2880,6 +4775,32 @@
      "part": "Mask, feet and tail rings",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Face",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#8C8C88",
+     "swap": {}
+    },
+    {
+     "name": "Pale",
+     "hex": "#C4BEB0",
+     "swap": {
+      "19": "#C4BEB0"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#55534F",
+     "swap": {
+      "19": "#55534F"
+     }
     }
    ]
   },
@@ -2890,6 +4811,8 @@
    "tags": [
     "animal",
     "black",
+    "brown",
+    "pale",
     "quadruped",
     "skunk",
     "striped",
@@ -2900,11 +4823,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 744,
+   "triangles": 1304,
    "size": [
-    0.16,
-    0.384,
-    0.621
+    0.161,
+    0.439,
+    0.528
    ],
    "glb": "models/GN_Skunk_faceted_01.glb",
    "thumb": "thumbs/GN_Skunk_faceted_01.png",
@@ -2916,7 +4839,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -2924,6 +4847,27 @@
      "part": "Stripes, blaze and tail",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#5A3A28",
+     "swap": {
+      "7": "#5A3A28"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#9A8A72",
+     "swap": {
+      "7": "#9A8A72"
+     }
     }
    ]
   },
@@ -35379,11 +37323,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 702,
+   "triangles": 970,
    "size": [
-    0.6,
-    0.339,
-    0.523
+    0.548,
+    0.424,
+    0.6
    ],
    "glb": "models/NT_Bramble_01.glb",
    "thumb": "thumbs/NT_Bramble_01.png",
@@ -35495,11 +37439,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1124,
+   "triangles": 1462,
    "size": [
-    1.191,
-    0.62,
-    1.199
+    1.028,
+    0.734,
+    1.2
    ],
    "glb": "models/NT_Bramble_02.glb",
    "thumb": "thumbs/NT_Bramble_02.png",
@@ -35611,10 +37555,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1264,
+   "triangles": 1696,
    "size": [
     2.0,
-    0.59,
+    0.671,
     0.65
    ],
    "glb": "models/NT_Bramble_03.glb",
@@ -36403,11 +38347,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1134,
+   "triangles": 1156,
    "size": [
-    1.0,
+    0.993,
     1.254,
-    0.072
+    0.076
    ],
    "glb": "models/NT_Ivy_02.glb",
    "thumb": "thumbs/NT_Ivy_02.png",
@@ -36641,11 +38585,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1168,
+   "triangles": 1342,
    "size": [
-    0.827,
-    1.135,
-    0.704
+    0.85,
+    1.171,
+    0.71
    ],
    "glb": "models/NT_Ivy_04.glb",
    "thumb": "thumbs/NT_Ivy_04.png",
@@ -37025,11 +38969,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 682,
+   "triangles": 874,
    "size": [
-    0.622,
-    0.289,
-    0.647
+    0.596,
+    0.308,
+    0.625
    ],
    "glb": "models/NT_LowShrub_01.glb",
    "thumb": "thumbs/NT_LowShrub_01.png",
@@ -37644,10 +39588,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 914,
+   "triangles": 798,
    "size": [
     1.0,
-    0.09,
+    0.087,
     0.17
    ],
    "glb": "models/NT_Moss_03.glb",
@@ -40722,11 +42666,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 284,
+   "triangles": 346,
    "size": [
-    0.278,
-    0.9,
-    0.287
+    0.533,
+    0.865,
+    0.495
    ],
    "glb": "models/NT_Goldenrod_02.glb",
    "thumb": "thumbs/NT_Goldenrod_02.png",
@@ -41437,11 +43381,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 774,
+   "triangles": 800,
    "size": [
-    0.76,
-    0.602,
-    0.658
+    0.712,
+    0.558,
+    0.564
    ],
    "glb": "models/NT_FlowerPatch_01.glb",
    "thumb": "thumbs/NT_FlowerPatch_01.png",
@@ -41464,19 +43408,19 @@
      "hex": "#F0EFE8"
     },
     {
+     "part": "Blue petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
@@ -41491,10 +43435,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -41502,10 +43452,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#D9A441",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -41513,10 +43469,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#C49A5E",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -41524,10 +43486,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     }
    ]
   },
@@ -41554,11 +43522,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 990,
+   "triangles": 996,
    "size": [
-    1.043,
-    0.597,
-    1.131
+    1.102,
+    0.599,
+    1.186
    ],
    "glb": "models/NT_FlowerPatch_02.glb",
    "thumb": "thumbs/NT_FlowerPatch_02.png",
@@ -41581,19 +43549,19 @@
      "hex": "#F0EFE8"
     },
     {
+     "part": "Blue petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
@@ -41608,10 +43576,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -41619,10 +43593,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#D9A441",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -41630,10 +43610,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#C49A5E",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -41641,10 +43627,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     }
    ]
   },
@@ -41671,11 +43663,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1584,
+   "triangles": 1594,
    "size": [
-    2.028,
-    0.648,
-    2.214
+    2.179,
+    0.625,
+    2.123
    ],
    "glb": "models/NT_FlowerPatch_03.glb",
    "thumb": "thumbs/NT_FlowerPatch_03.png",
@@ -41698,19 +43690,19 @@
      "hex": "#F0EFE8"
     },
     {
+     "part": "Blue petals",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Flower centre",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
@@ -41725,10 +43717,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -41736,10 +43734,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#D9A441",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -41747,10 +43751,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#C49A5E",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -41758,10 +43768,16 @@
      "swap": {
       "102": "#C0392B",
       "104": "#F0EFE8",
+      "127": "#4A90E2",
+      "42": "#E0B83A",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      50,
+      48
+     ]
     }
    ]
   },
@@ -41815,9 +43831,9 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Leaves",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "part": "Petal shade",
+     "swatch": 34,
+     "hex": "#D9A441"
     },
     {
      "part": "Dark leaves",
@@ -41825,9 +43841,9 @@
      "hex": "#4F7A32"
     },
     {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
+     "part": "Leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
     }
    ],
    "paints": [
@@ -41842,10 +43858,14 @@
      "swap": {
       "104": "#F0EFE8",
       "42": "#E0B83A",
-      "8": "#8FBF3A",
+      "34": "#D9A441",
       "50": "#6E9A3E",
+      "8": "#8FBF3A",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -41853,10 +43873,14 @@
      "swap": {
       "104": "#F0EFE8",
       "42": "#E0B83A",
-      "8": "#D9A441",
+      "34": "#D9A441",
       "50": "#7A4A2E",
+      "8": "#D9A441",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -41864,10 +43888,14 @@
      "swap": {
       "104": "#F0EFE8",
       "42": "#E0B83A",
-      "8": "#C49A5E",
+      "34": "#D9A441",
       "50": "#B79A6A",
+      "8": "#C49A5E",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -41875,10 +43903,14 @@
      "swap": {
       "104": "#F0EFE8",
       "42": "#E0B83A",
-      "8": "#A8BDA0",
+      "34": "#D9A441",
       "50": "#A9B5A4",
+      "8": "#A8BDA0",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -44029,11 +46061,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.091,
+    1.375,
     0.442,
-    1.008
+    1.247
    ],
    "glb": "models/NT_GrassDry_Dense_02.glb",
    "thumb": "thumbs/NT_GrassDry_Dense_02.png",
@@ -44113,7 +46145,7 @@
   },
   {
    "id": "NT_GrassDry_Dense_03",
-   "name": "Dry grass, dense patch 2 m",
+   "name": "Dry grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/dry",
    "tags": [
     "autumn",
@@ -44131,9 +46163,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    1.973,
+    2.375,
     0.535,
-    2.03
+    2.24
    ],
    "glb": "models/NT_GrassDry_Dense_03.glb",
    "thumb": "thumbs/NT_GrassDry_Dense_03.png",
@@ -44413,19 +46445,22 @@
   },
   {
    "id": "NT_GrassDry_Patch_03",
-   "name": "Dry grass, patch 2 m",
+   "name": "Dry grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/dry",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
@@ -44630,11 +46665,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 148,
    "size": [
-    0.109,
-    0.137,
-    0.079
+    0.122,
+    0.135,
+    0.106
    ],
    "glb": "models/NT_GrassLawn_01.glb",
    "thumb": "thumbs/NT_GrassLawn_01.png",
@@ -44732,11 +46767,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 144,
+   "triangles": 148,
    "size": [
-    0.177,
-    0.124,
-    0.198
+    0.197,
+    0.134,
+    0.208
    ],
    "glb": "models/NT_GrassLawn_02.glb",
    "thumb": "thumbs/NT_GrassLawn_02.png",
@@ -44834,11 +46869,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 88,
+   "triangles": 96,
    "size": [
-    0.099,
-    0.116,
-    0.078
+    0.127,
+    0.136,
+    0.105
    ],
    "glb": "models/NT_GrassLawn_03.glb",
    "thumb": "thumbs/NT_GrassLawn_03.png",
@@ -44938,9 +46973,9 @@
    "interactive": false,
    "triangles": 798,
    "size": [
-    0.548,
-    0.161,
-    0.569
+    0.564,
+    0.174,
+    0.565
    ],
    "glb": "models/NT_GrassLawn_Dense_01.glb",
    "thumb": "thumbs/NT_GrassLawn_Dense_01.png",
@@ -45038,11 +47073,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 796,
+   "triangles": 798,
    "size": [
-    1.018,
-    0.165,
-    1.0
+    1.174,
+    0.174,
+    1.126
    ],
    "glb": "models/NT_GrassLawn_Dense_02.glb",
    "thumb": "thumbs/NT_GrassLawn_Dense_02.png",
@@ -45123,7 +47158,7 @@
   },
   {
    "id": "NT_GrassLawn_Dense_03",
-   "name": "Lawn grass, dense patch 2 m",
+   "name": "Lawn grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/lawn",
    "tags": [
     "autumn",
@@ -45142,9 +47177,9 @@
    "interactive": false,
    "triangles": 1198,
    "size": [
-    1.98,
-    0.208,
-    1.97
+    2.2,
+    0.216,
+    2.211
    ],
    "glb": "models/NT_GrassLawn_Dense_03.glb",
    "thumb": "thumbs/NT_GrassLawn_Dense_03.png",
@@ -45242,11 +47277,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 518,
+   "triangles": 520,
    "size": [
-    0.5,
-    0.172,
-    0.5
+    0.531,
+    0.165,
+    0.555
    ],
    "glb": "models/NT_GrassLawn_Patch_01.glb",
    "thumb": "thumbs/NT_GrassLawn_Patch_01.png",
@@ -45344,11 +47379,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 698,
+   "triangles": 700,
    "size": [
-    1.0,
-    0.167,
-    1.0
+    1.022,
+    0.165,
+    1.063
    ],
    "glb": "models/NT_GrassLawn_Patch_02.glb",
    "thumb": "thumbs/NT_GrassLawn_Patch_02.png",
@@ -45429,28 +47464,31 @@
   },
   {
    "id": "NT_GrassLawn_Patch_03",
-   "name": "Lawn grass, patch 2 m",
+   "name": "Lawn grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/lawn",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "lawn",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 794,
+   "triangles": 796,
    "size": [
-    2.0,
-    0.218,
-    2.0
+    2.07,
+    0.205,
+    2.051
    ],
    "glb": "models/NT_GrassLawn_Patch_03.glb",
    "thumb": "thumbs/NT_GrassLawn_Patch_03.png",
@@ -45548,11 +47586,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 518,
+   "triangles": 520,
    "size": [
-    1.0,
-    0.191,
-    0.172
+    1.048,
+    0.206,
+    0.196
    ],
    "glb": "models/NT_GrassStrip_01.glb",
    "thumb": "thumbs/NT_GrassStrip_01.png",
@@ -45650,11 +47688,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 794,
+   "triangles": 796,
    "size": [
-    2.008,
-    0.204,
-    0.181
+    2.035,
+    0.206,
+    0.179
    ],
    "glb": "models/NT_GrassStrip_02.glb",
    "thumb": "thumbs/NT_GrassStrip_02.png",
@@ -45752,7 +47790,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 148,
+   "triangles": 182,
    "size": [
     0.566,
     0.879,
@@ -45852,7 +47890,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 148,
+   "triangles": 182,
    "size": [
     0.466,
     0.755,
@@ -45952,9 +47990,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 90,
+   "triangles": 114,
    "size": [
-    0.584,
+    0.601,
     0.68,
     0.545
    ],
@@ -46052,7 +48090,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 1134,
    "size": [
     0.965,
     0.872,
@@ -46152,11 +48190,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 1100,
    "size": [
-    1.436,
+    1.996,
     0.857,
-    1.415
+    1.621
    ],
    "glb": "models/NT_GrassMarsh_Dense_02.glb",
    "thumb": "thumbs/NT_GrassMarsh_Dense_02.png",
@@ -46235,7 +48273,7 @@
   },
   {
    "id": "NT_GrassMarsh_Dense_03",
-   "name": "Marsh grass, dense patch 2 m",
+   "name": "Marsh grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/marsh",
    "tags": [
     "autumn",
@@ -46252,11 +48290,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1192,
+   "triangles": 1636,
    "size": [
-    2.107,
-    0.993,
-    2.225
+    2.786,
+    0.96,
+    2.792
    ],
    "glb": "models/NT_GrassMarsh_Dense_03.glb",
    "thumb": "thumbs/NT_GrassMarsh_Dense_03.png",
@@ -46352,11 +48390,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 516,
+   "triangles": 714,
    "size": [
-    0.726,
+    0.698,
     0.916,
-    0.804
+    0.796
    ],
    "glb": "models/NT_GrassMarsh_Patch_01.glb",
    "thumb": "thumbs/NT_GrassMarsh_Patch_01.png",
@@ -46452,11 +48490,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 696,
+   "triangles": 964,
    "size": [
-    1.263,
+    1.214,
     0.852,
-    1.245
+    1.218
    ],
    "glb": "models/NT_GrassMarsh_Patch_02.glb",
    "thumb": "thumbs/NT_GrassMarsh_Patch_02.png",
@@ -46535,28 +48573,31 @@
   },
   {
    "id": "NT_GrassMarsh_Patch_03",
-   "name": "Marsh grass, patch 2 m",
+   "name": "Marsh grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/marsh",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "marsh",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 794,
+   "triangles": 1092,
    "size": [
-    2.243,
+    2.206,
     1.0,
-    2.148
+    2.094
    ],
    "glb": "models/NT_GrassMarsh_Patch_03.glb",
    "thumb": "thumbs/NT_GrassMarsh_Patch_03.png",
@@ -47087,11 +49128,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.158,
-    0.749,
-    1.284
+    1.529,
+    0.714,
+    1.825
    ],
    "glb": "models/NT_GrassMeadow_Dense_02.glb",
    "thumb": "thumbs/NT_GrassMeadow_Dense_02.png",
@@ -47181,7 +49222,7 @@
   },
   {
    "id": "NT_GrassMeadow_Dense_03",
-   "name": "Meadow grass, dense patch 2 m",
+   "name": "Meadow grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/meadow",
    "tags": [
     "autumn",
@@ -47200,9 +49241,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    2.277,
-    0.866,
-    2.289
+    2.675,
+    0.897,
+    2.776
    ],
    "glb": "models/NT_GrassMeadow_Dense_03.glb",
    "thumb": "thumbs/NT_GrassMeadow_Dense_03.png",
@@ -47532,20 +49573,23 @@
   },
   {
    "id": "NT_GrassMeadow_Patch_03",
-   "name": "Meadow grass, patch 2 m",
+   "name": "Meadow grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/meadow",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "meadow",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
@@ -48286,11 +50330,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    0.987,
+    1.208,
     0.319,
-    0.99
+    1.144
    ],
    "glb": "models/NT_GrassMedium_Dense_02.glb",
    "thumb": "thumbs/NT_GrassMedium_Dense_02.png",
@@ -48370,7 +50414,7 @@
   },
   {
    "id": "NT_GrassMedium_Dense_03",
-   "name": "Medium grass, dense patch 2 m",
+   "name": "Medium grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/medium",
    "tags": [
     "autumn",
@@ -48389,9 +50433,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    1.997,
+    2.23,
     0.423,
-    1.96
+    2.165
    ],
    "glb": "models/NT_GrassMedium_Dense_03.glb",
    "thumb": "thumbs/NT_GrassMedium_Dense_03.png",
@@ -48673,20 +50717,23 @@
   },
   {
    "id": "NT_GrassMedium_Patch_03",
-   "name": "Medium grass, patch 2 m",
+   "name": "Medium grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/medium",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "medium",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
@@ -49337,11 +51384,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.168,
-    0.804,
-    1.337
+    1.684,
+    0.794,
+    1.741
    ],
    "glb": "models/NT_GrassSeed_Dense_02.glb",
    "thumb": "thumbs/NT_GrassSeed_Dense_02.png",
@@ -49438,7 +51485,7 @@
   },
   {
    "id": "NT_GrassSeed_Dense_03",
-   "name": "Seed grass, dense patch 2 m",
+   "name": "Seed grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/seed",
    "tags": [
     "autumn",
@@ -49457,9 +51504,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    2.283,
-    0.887,
-    2.108
+    2.73,
+    0.897,
+    2.724
    ],
    "glb": "models/NT_GrassSeed_Dense_03.glb",
    "thumb": "thumbs/NT_GrassSeed_Dense_03.png",
@@ -49774,20 +51821,23 @@
   },
   {
    "id": "NT_GrassSeed_Patch_03",
-   "name": "Seed grass, patch 2 m",
+   "name": "Seed grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/seed",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
     "seed",
+    "sparse",
     "spring",
     "summer",
-    "terrain"
+    "terrain",
+    "thin"
    ],
    "rigged": false,
    "interactive": false,
@@ -49909,7 +51959,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 146,
+   "triangles": 182,
    "size": [
     0.769,
     0.535,
@@ -49936,14 +51986,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -49957,36 +52017,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -50009,7 +52093,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 146,
+   "triangles": 182,
    "size": [
     0.747,
     0.462,
@@ -50036,14 +52120,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -50057,36 +52151,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -50109,7 +52227,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 98,
+   "triangles": 134,
    "size": [
     0.679,
     0.419,
@@ -50136,14 +52254,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -50157,36 +52285,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -50209,7 +52361,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 796,
+   "triangles": 904,
    "size": [
     0.84,
     0.573,
@@ -50236,14 +52388,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -50257,36 +52419,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -50309,11 +52495,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 934,
    "size": [
-    1.113,
+    1.339,
     0.513,
-    1.128
+    1.507
    ],
    "glb": "models/NT_GrassTussock_Dense_02.glb",
    "thumb": "thumbs/NT_GrassTussock_Dense_02.png",
@@ -50336,14 +52522,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -50357,42 +52553,66 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
   {
    "id": "NT_GrassTussock_Dense_03",
-   "name": "Tussock grass, dense patch 2 m",
+   "name": "Tussock grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/tussock",
    "tags": [
     "autumn",
@@ -50409,11 +52629,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1190,
+   "triangles": 1370,
    "size": [
-    2.118,
+    2.652,
     0.631,
-    1.992
+    2.467
    ],
    "glb": "models/NT_GrassTussock_Dense_03.glb",
    "thumb": "thumbs/NT_GrassTussock_Dense_03.png",
@@ -50436,14 +52656,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -50457,36 +52687,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -50509,9 +52763,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 492,
+   "triangles": 600,
    "size": [
-    1.118,
+    1.092,
     0.524,
     0.882
    ],
@@ -50536,14 +52790,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -50557,36 +52821,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -50609,11 +52897,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 646,
+   "triangles": 790,
    "size": [
     1.165,
     0.62,
-    1.315
+    1.308
    ],
    "glb": "models/NT_GrassTussock_Patch_02.glb",
    "thumb": "thumbs/NT_GrassTussock_Patch_02.png",
@@ -50636,14 +52924,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -50657,59 +52955,86 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
   {
    "id": "NT_GrassTussock_Patch_03",
-   "name": "Tussock grass, patch 2 m",
+   "name": "Tussock grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/tussock",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
     "terrain",
+    "thin",
     "tussock"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 762,
+   "triangles": 942,
    "size": [
     2.305,
     0.66,
@@ -50736,14 +53061,24 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light blades",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Dead stubs",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Foot shade",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -50757,36 +53092,60 @@
      "hex": "#8FBF3A",
      "swap": {
       "8": "#8FBF3A",
-      "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#D9A441",
      "swap": {
       "8": "#D9A441",
-      "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#C49A5E",
      "swap": {
       "8": "#C49A5E",
-      "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "36": "#D9B957",
+      "21": "#D9B957",
+      "1": "#C49A5E",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#A8BDA0",
      "swap": {
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "36": "#4A3322",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -51200,11 +53559,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.352,
-    0.795,
-    1.51
+    1.927,
+    0.778,
+    1.71
    ],
    "glb": "models/NT_GrassWheat_Dense_02.glb",
    "thumb": "thumbs/NT_GrassWheat_Dense_02.png",
@@ -51283,7 +53642,7 @@
   },
   {
    "id": "NT_GrassWheat_Dense_03",
-   "name": "Wheat grass, dense patch 2 m",
+   "name": "Wheat grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/wheat",
    "tags": [
     "autumn",
@@ -51302,9 +53661,9 @@
    "interactive": false,
    "triangles": 1194,
    "size": [
-    2.181,
-    0.925,
-    2.044
+    2.83,
+    0.909,
+    2.685
    ],
    "glb": "models/NT_GrassWheat_Dense_03.glb",
    "thumb": "thumbs/NT_GrassWheat_Dense_03.png",
@@ -51583,19 +53942,22 @@
   },
   {
    "id": "NT_GrassWheat_Patch_03",
-   "name": "Wheat grass, patch 2 m",
+   "name": "Wheat grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/wheat",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
     "terrain",
+    "thin",
     "wheat"
    ],
    "rigged": false,
@@ -52091,11 +54453,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 792,
+   "triangles": 794,
    "size": [
-    1.072,
+    1.163,
     0.486,
-    0.99
+    1.06
    ],
    "glb": "models/NT_GrassWind_Dense_02.glb",
    "thumb": "thumbs/NT_GrassWind_Dense_02.png",
@@ -52174,7 +54536,7 @@
   },
   {
    "id": "NT_GrassWind_Dense_03",
-   "name": "Wind-blown grass, dense patch 2 m",
+   "name": "Wind-blown grass, dense patch 2 m, lay 1.5 m apart",
    "type": "nature/grass/wind",
    "tags": [
     "autumn",
@@ -52193,9 +54555,9 @@
    "interactive": false,
    "triangles": 1192,
    "size": [
-    2.04,
+    2.226,
     0.559,
-    1.96
+    2.117
    ],
    "glb": "models/NT_GrassWind_Dense_03.glb",
    "thumb": "thumbs/NT_GrassWind_Dense_03.png",
@@ -52474,19 +54836,22 @@
   },
   {
    "id": "NT_GrassWind_Patch_03",
-   "name": "Wind-blown grass, patch 2 m",
+   "name": "Wind-blown grass, patch 2 m, sparse, for thin ground",
    "type": "nature/grass/wind",
    "tags": [
     "autumn",
     "dry",
     "frost",
     "grass",
+    "ground",
     "outdoor",
     "patch",
     "plant",
+    "sparse",
     "spring",
     "summer",
     "terrain",
+    "thin",
     "wind"
    ],
    "rigged": false,
@@ -53178,8 +55543,12 @@
       "49": "#D9B957",
       "50": "#C49A5E",
       "18": "#4A3322",
-      "33": "#E6DFCF"
-     }
+      "33": "#E6DFCF",
+      "9": "#4A3322"
+     },
+     "also": [
+      9
+     ]
     },
     {
      "name": "Dry",
@@ -53189,8 +55558,12 @@
       "49": "#C9A06A",
       "50": "#7A7064",
       "18": "#7A5A44",
-      "33": "#D9C9A8"
-     }
+      "33": "#D9C9A8",
+      "9": "#B79A6A"
+     },
+     "also": [
+      9
+     ]
     }
    ]
   },
@@ -53624,6 +55997,11 @@
      "part": "Plume tips",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Plumes",
+     "swatch": 58,
+     "hex": "#7A5A44"
     }
    ],
    "paints": [
@@ -53638,7 +56016,8 @@
      "swap": {
       "10": "#8B8578",
       "35": "#7A7064",
-      "0": "#B9B6B0"
+      "0": "#B9B6B0",
+      "58": "#8B8578"
      }
     },
     {
@@ -53647,7 +56026,8 @@
      "swap": {
       "10": "#A9784A",
       "35": "#7A4A2E",
-      "0": "#7A5A44"
+      "0": "#7A5A44",
+      "58": "#4A3322"
      }
     }
    ]
@@ -54586,6 +56966,16 @@
      "hex": "#F0EFE8"
     },
     {
+     "part": "Petal shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Post",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
@@ -54594,16 +56984,6 @@
      "part": "Dark leaves",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
-    },
-    {
-     "part": "Post",
-     "swatch": 38,
-     "hex": "#8B8578"
     }
    ],
    "paints": [
@@ -54617,44 +56997,68 @@
      "hex": "#F0EFE8",
      "swap": {
       "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "38": "#8B8578",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
       "48": "#B5C24A",
-      "38": "#8B8578"
-     }
+      "49": "#A8C86A"
+     },
+     "also": [
+      48,
+      49
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#F0EFE8",
      "swap": {
       "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "38": "#8B8578",
       "8": "#D9A441",
       "50": "#7A4A2E",
       "48": "#C49A5E",
-      "38": "#8B8578"
-     }
+      "49": "#D9B957"
+     },
+     "also": [
+      48,
+      49
+     ]
     },
     {
      "name": "Dry",
      "hex": "#F0EFE8",
      "swap": {
       "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "38": "#8B8578",
       "8": "#C49A5E",
       "50": "#B79A6A",
       "48": "#8B8578",
-      "38": "#8B8578"
-     }
+      "49": "#C9A06A"
+     },
+     "also": [
+      48,
+      49
+     ]
     },
     {
      "name": "Frost",
      "hex": "#F0EFE8",
      "swap": {
       "104": "#F0EFE8",
+      "33": "#E9DCC0",
+      "38": "#8B8578",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
       "48": "#9EA3A6",
-      "38": "#8B8578"
-     }
+      "49": "#E6DFCF"
+     },
+     "also": [
+      48,
+      49
+     ]
     }
    ]
   },
@@ -54738,8 +57142,12 @@
       "33": "#E9DCC0",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
-      "48": "#B5C24A"
-     }
+      "48": "#B5C24A",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
@@ -54749,8 +57157,12 @@
       "33": "#E9DCC0",
       "8": "#D9A441",
       "50": "#7A4A2E",
-      "48": "#C49A5E"
-     }
+      "48": "#C49A5E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
@@ -54760,8 +57172,12 @@
       "33": "#E9DCC0",
       "8": "#C49A5E",
       "50": "#B79A6A",
-      "48": "#8B8578"
-     }
+      "48": "#8B8578",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
@@ -54771,8 +57187,12 @@
       "33": "#E9DCC0",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
-      "48": "#9EA3A6"
-     }
+      "48": "#9EA3A6",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -54815,9 +57235,14 @@
    ],
    "paintable": [
     {
-     "part": "Seed heads",
+     "part": "Burs",
      "swatch": 58,
      "hex": "#7A5A44"
+    },
+    {
+     "part": "Bur flowers",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     },
     {
      "part": "Leaves",
@@ -54825,19 +57250,14 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Light leaves",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
      "part": "Dark leaves",
      "swatch": 50,
      "hex": "#4F7A32"
     },
     {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
     }
    ],
    "paints": [
@@ -54851,44 +57271,60 @@
      "hex": "#7A5A44",
      "swap": {
       "58": "#7A5A44",
+      "81": "#6E4FA0",
       "8": "#8FBF3A",
-      "49": "#A8C86A",
       "50": "#6E9A3E",
+      "49": "#A8C86A",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#7A5A44",
      "swap": {
       "58": "#7A5A44",
+      "81": "#6E4FA0",
       "8": "#D9A441",
-      "49": "#D9B957",
       "50": "#7A4A2E",
+      "49": "#D9B957",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
      "hex": "#7A5A44",
      "swap": {
       "58": "#7A5A44",
+      "81": "#6E4FA0",
       "8": "#C49A5E",
-      "49": "#C9A06A",
       "50": "#B79A6A",
+      "49": "#C9A06A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
      "hex": "#7A5A44",
      "swap": {
       "58": "#7A5A44",
+      "81": "#6E4FA0",
       "8": "#A8BDA0",
-      "49": "#E6DFCF",
       "50": "#A9B5A4",
+      "49": "#E6DFCF",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -55596,6 +58032,11 @@
    "paintable": [
     {
      "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -55613,62 +58054,73 @@
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
     {
      "name": "Summer",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {}
     },
     {
      "name": "Spring",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#8FBF3A",
       "49": "#A8C86A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#D9A441",
       "49": "#D9B957",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#C49A5E",
       "49": "#C9A06A",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -55713,6 +58165,11 @@
    "paintable": [
     {
      "part": "Petals",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Petal shade",
      "swatch": 34,
      "hex": "#D9A441"
     },
@@ -55730,62 +58187,73 @@
      "part": "Dark blades",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Stems",
-     "swatch": 48,
-     "hex": "#6E9A3E"
     }
    ],
    "paints": [
     {
      "name": "Summer",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {}
     },
     {
      "name": "Spring",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#8FBF3A",
       "49": "#A8C86A",
       "50": "#6E9A3E",
       "48": "#B5C24A"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#D9A441",
       "49": "#D9B957",
       "50": "#7A4A2E",
       "48": "#C49A5E"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#C49A5E",
       "49": "#C9A06A",
       "50": "#B79A6A",
       "48": "#8B8578"
-     }
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
-     "hex": "#D9A441",
+     "hex": "#E0B83A",
      "swap": {
+      "42": "#E0B83A",
       "34": "#D9A441",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
       "50": "#A9B5A4",
       "48": "#9EA3A6"
-     }
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -55870,8 +58338,12 @@
       "34": "#D9A441",
       "8": "#8FBF3A",
       "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -55881,8 +58353,12 @@
       "34": "#D9A441",
       "8": "#D9A441",
       "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -55892,8 +58368,12 @@
       "34": "#D9A441",
       "8": "#C49A5E",
       "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     },
+     "also": [
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -55903,8 +58383,12 @@
       "34": "#D9A441",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     },
+     "also": [
+      48
+     ]
     }
    ]
   },
@@ -55960,6 +58444,11 @@
      "hex": "#E9DCC0"
     },
     {
+     "part": "Seed centres",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
@@ -55968,11 +58457,6 @@
      "part": "Light leaves",
      "swatch": 49,
      "hex": "#8DB752"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
     }
    ],
    "paints": [
@@ -55987,10 +58471,16 @@
      "swap": {
       "104": "#F0EFE8",
       "33": "#E9DCC0",
+      "58": "#7A5A44",
       "8": "#8FBF3A",
       "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -55998,10 +58488,16 @@
      "swap": {
       "104": "#F0EFE8",
       "33": "#E9DCC0",
+      "58": "#7A5A44",
       "8": "#D9A441",
       "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -56009,10 +58505,16 @@
      "swap": {
       "104": "#F0EFE8",
       "33": "#E9DCC0",
+      "58": "#7A5A44",
       "8": "#C49A5E",
       "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     },
+     "also": [
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -56020,10 +58522,16 @@
      "swap": {
       "104": "#F0EFE8",
       "33": "#E9DCC0",
+      "58": "#7A5A44",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     },
+     "also": [
+      50,
+      48
+     ]
     }
    ]
   },
@@ -56079,19 +58587,19 @@
      "hex": "#D9A441"
     },
     {
+     "part": "Seed heads",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Seed shade",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
      "part": "Leaves",
      "swatch": 8,
      "hex": "#5E8C4A"
-    },
-    {
-     "part": "Light leaves",
-     "swatch": 49,
-     "hex": "#8DB752"
-    },
-    {
-     "part": "Dark leaves",
-     "swatch": 50,
-     "hex": "#4F7A32"
     }
    ],
    "paints": [
@@ -56106,10 +58614,18 @@
      "swap": {
       "42": "#E0B83A",
       "34": "#D9A441",
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
       "8": "#8FBF3A",
       "49": "#A8C86A",
-      "50": "#6E9A3E"
-     }
+      "50": "#6E9A3E",
+      "48": "#B5C24A"
+     },
+     "also": [
+      49,
+      50,
+      48
+     ]
     },
     {
      "name": "Autumn",
@@ -56117,10 +58633,18 @@
      "swap": {
       "42": "#E0B83A",
       "34": "#D9A441",
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
       "8": "#D9A441",
       "49": "#D9B957",
-      "50": "#7A4A2E"
-     }
+      "50": "#7A4A2E",
+      "48": "#C49A5E"
+     },
+     "also": [
+      49,
+      50,
+      48
+     ]
     },
     {
      "name": "Dry",
@@ -56128,10 +58652,18 @@
      "swap": {
       "42": "#E0B83A",
       "34": "#D9A441",
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
       "8": "#C49A5E",
       "49": "#C9A06A",
-      "50": "#B79A6A"
-     }
+      "50": "#B79A6A",
+      "48": "#8B8578"
+     },
+     "also": [
+      49,
+      50,
+      48
+     ]
     },
     {
      "name": "Frost",
@@ -56139,10 +58671,18 @@
      "swap": {
       "42": "#E0B83A",
       "34": "#D9A441",
+      "104": "#F0EFE8",
+      "33": "#E9DCC0",
       "8": "#A8BDA0",
       "49": "#E6DFCF",
-      "50": "#A9B5A4"
-     }
+      "50": "#A9B5A4",
+      "48": "#9EA3A6"
+     },
+     "also": [
+      49,
+      50,
+      48
+     ]
     }
    ]
   },
@@ -56334,8 +58874,12 @@
       "47": "#6B3A28",
       "8": "#8FBF3A",
       "50": "#6E9A3E",
-      "48": "#B5C24A"
-     }
+      "48": "#B5C24A",
+      "49": "#A8C86A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Autumn",
@@ -56345,8 +58889,12 @@
       "47": "#6B3A28",
       "8": "#D9A441",
       "50": "#7A4A2E",
-      "48": "#C49A5E"
-     }
+      "48": "#C49A5E",
+      "49": "#D9B957"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Dry",
@@ -56356,8 +58904,12 @@
       "47": "#6B3A28",
       "8": "#C49A5E",
       "50": "#B79A6A",
-      "48": "#8B8578"
-     }
+      "48": "#8B8578",
+      "49": "#C9A06A"
+     },
+     "also": [
+      49
+     ]
     },
     {
      "name": "Frost",
@@ -56367,8 +58919,12 @@
       "47": "#6B3A28",
       "8": "#A8BDA0",
       "50": "#A9B5A4",
-      "48": "#9EA3A6"
-     }
+      "48": "#9EA3A6",
+      "49": "#E6DFCF"
+     },
+     "also": [
+      49
+     ]
     }
    ]
   },
@@ -56502,7 +59058,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 292,
+   "triangles": 296,
    "size": [
     0.307,
     0.85,
@@ -56599,7 +59155,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 580,
+   "triangles": 600,
    "size": [
     0.4,
     0.5,
@@ -57160,14 +59716,14 @@
      "hex": "#6E4FA0"
     },
     {
-     "part": "Leaves",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "part": "Petal tips",
+     "swatch": 16,
+     "hex": "#EFB3AC"
     },
     {
-     "part": "Light leaves",
-     "swatch": 49,
-     "hex": "#8DB752"
+     "part": "Seed down",
+     "swatch": 45,
+     "hex": "#D8BE6A"
     },
     {
      "part": "Dark leaves",
@@ -57191,44 +59747,68 @@
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#8FBF3A",
-      "49": "#A8C86A",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#6E9A3E",
-      "48": "#B5C24A"
-     }
+      "48": "#B5C24A",
+      "49": "#A8C86A",
+      "8": "#8FBF3A"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#D9A441",
-      "49": "#D9B957",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#7A4A2E",
-      "48": "#C49A5E"
-     }
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "8": "#D9A441"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Dry",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#C49A5E",
-      "49": "#C9A06A",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#B79A6A",
-      "48": "#8B8578"
-     }
+      "48": "#8B8578",
+      "49": "#C9A06A",
+      "8": "#C49A5E"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Frost",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#A8BDA0",
-      "49": "#E6DFCF",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#A9B5A4",
-      "48": "#9EA3A6"
-     }
+      "48": "#9EA3A6",
+      "49": "#E6DFCF",
+      "8": "#A8BDA0"
+     },
+     "also": [
+      49,
+      8
+     ]
     }
    ]
   },
@@ -57277,14 +59857,14 @@
      "hex": "#6E4FA0"
     },
     {
-     "part": "Leaves",
-     "swatch": 8,
-     "hex": "#5E8C4A"
+     "part": "Petal tips",
+     "swatch": 16,
+     "hex": "#EFB3AC"
     },
     {
-     "part": "Light leaves",
-     "swatch": 49,
-     "hex": "#8DB752"
+     "part": "Seed down",
+     "swatch": 45,
+     "hex": "#D8BE6A"
     },
     {
      "part": "Dark leaves",
@@ -57308,44 +59888,68 @@
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#8FBF3A",
-      "49": "#A8C86A",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#6E9A3E",
-      "48": "#B5C24A"
-     }
+      "48": "#B5C24A",
+      "49": "#A8C86A",
+      "8": "#8FBF3A"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Autumn",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#D9A441",
-      "49": "#D9B957",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#7A4A2E",
-      "48": "#C49A5E"
-     }
+      "48": "#C49A5E",
+      "49": "#D9B957",
+      "8": "#D9A441"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Dry",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#C49A5E",
-      "49": "#C9A06A",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#B79A6A",
-      "48": "#8B8578"
-     }
+      "48": "#8B8578",
+      "49": "#C9A06A",
+      "8": "#C49A5E"
+     },
+     "also": [
+      49,
+      8
+     ]
     },
     {
      "name": "Frost",
      "hex": "#6E4FA0",
      "swap": {
       "81": "#6E4FA0",
-      "8": "#A8BDA0",
-      "49": "#E6DFCF",
+      "16": "#EFB3AC",
+      "45": "#D8BE6A",
       "50": "#A9B5A4",
-      "48": "#9EA3A6"
-     }
+      "48": "#9EA3A6",
+      "49": "#E6DFCF",
+      "8": "#A8BDA0"
+     },
+     "also": [
+      49,
+      8
+     ]
     }
    ]
   },
