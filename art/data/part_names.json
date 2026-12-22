@@ -44,81 +44,6 @@
   "$main": "Body",
   "black": "Legs"
  },
- "GT_Hoe_01": {
-  "metal_dark": "Blade and neck"
- },
- "GT_HoseCoil_01": {
-  "leaf_dark": "Alternate coils",
-  "shadow": "Centre"
- },
- "GT_PruningShears_01": {
-  "metal_dark": "Frame and hook blade",
-  "metal_galv": "Cutting blade"
- },
- "GT_Spade_01": {
-  "metal_galv": "Blade",
-  "metal_dark": "Socket"
- },
- "GT_Sprinkler_01": {
-  "metal_galv": "Spray bar",
-  "copper": "Hose fitting"
- },
- "GT_WateringCan_01": {
-  "metal_dark": "Handle, rose and lid ring"
- },
- "GT_Axe_01": {
-  "metal_dark": "Head",
-  "metal_galv": "Edge"
- },
- "GT_Hammer_01": {
-  "metal_dark": "Head",
-  "rubber": "Grip",
-  "metal_galv": "Face"
- },
- "GT_HandSaw_01": {
-  "wood_dark": "Handle",
-  "black": "Hand hole"
- },
- "GT_Pliers_01": {
-  "metal_galv": "Jaws",
-  "rubber": "Grips"
- },
- "GT_Screwdriver_01": {
-  "metal_galv": "Shaft",
-  "black": "End cap",
-  "metal_dark": "Tip"
- },
- "GT_Sledgehammer_01": {
-  "metal_dark": "Head",
-  "rubber": "Grip",
-  "metal_galv": "Faces"
- },
- "GT_Wrench_01": {
-  "metal_dark": "Jaw openings"
- },
- "GT_Plunger_01": {
-  "rubber": "Cup",
-  "wood_dark": "Knob"
- },
- "GT_CordReel_01": {
-  "basket_orange": "Cord",
-  "black": "Frame"
- },
- "GT_HandTruck_01": {
-  "rubber": "Wheels",
-  "metal_galv": "Toe plate"
- },
- "GT_PaintCan_01": {
-  "label_red": "Label",
-  "paint_yellow": "Paint"
- },
- "GT_RopeCoil_01": {
-  "hay": "Middle layer",
-  "dark_brown": "Core"
- },
- "GT_Sawhorse_01": {
-  "wood_light": "Top beam"
- },
  "GV_Pickup_01": {
   "$main": "Body",
   "black": "Trim",
@@ -207,19 +132,29 @@
   "office_dark": "Tray insides and control panel"
  },
  "GH_Bed_Bunk_01": {
-  "linen": "Bedding"
+  "$main": "Boards and rails",
+  "linen": "Mattresses and pillows",
+  "fabric_blue": "Blankets",
+  "wood_dark": "Posts and ladder"
  },
  "GH_Bed_Child_01": {
-  "linen": "Pillow"
+  "$main": "Bed frame",
+  "linen": "Sheet and pillow",
+  "fabric_pink": "Quilt"
  },
  "GH_Bed_Single_01": {
-  "linen": "Mattress and pillow"
+  "$main": "Bed frame",
+  "linen": "Sheet and pillow",
+  "fabric_red": "Blanket"
  },
  "GH_Cot_01": {
+  "$main": "Cot frame",
   "linen": "Bedding"
  },
  "GH_Gurney_01": {
-  "linen": "Mattress"
+  "$main": "Frame",
+  "linen": "Mattress",
+  "metal_dark": "Straps and fittings"
  },
  "SH_Beacon_01": {
   "$main": "Casing"
@@ -293,65 +228,12 @@
  "GP_Shadow_01": {
   "$main": "Body"
  },
- "GS_GolfBall_01": {
-  "$main": "Ball"
- },
- "GS_HockeyPuck_01": {
-  "$main": "Puck"
- },
- "GS_BaseballBase_01": {
-  "$main": "Base"
- },
- "GS_Frisbee_01": {
-  "$main": "Disc"
- },
- "GS_HomePlate_01": {
-  "$main": "Plate"
- },
- "GT_FirePoker_01": {
-  "$main": "Poker"
- },
  "GV_Ambulance_White_01": {
   "$main": "Body",
   "black": "Trim",
   "metal_dark": "Floor and engine",
   "metal_galv": "Bumpers",
   "office_dark": "Cabin"
- },
- "GT_Mallet_01": {
-  "rubber": "Head"
- },
- "GT_ClothesIron_01": {
-  "metal_galv": "Sole plate",
-  "black": "Handle"
- },
- "GT_BathroomScale_01": {
-  "rubber": "Feet",
-  "screen": "Display"
- },
- "GT_CordlessDrill_01": {
-  "black": "Battery and trigger",
-  "metal_galv": "Chuck"
- },
- "GT_BenchVise_01": {
-  "metal_dark": "Screw"
- },
- "GT_SnowShovel_01": {
-  "wood_light": "Handle and grip"
- },
- "GT_CarBattery_01": {
-  "label_white": "Label"
- },
- "GT_BootScraper_01": {
-  "metal_dark": "Blade"
- },
- "GT_ToiletBrush_01": {
-  "black": "Handle",
-  "tan": "Bristles"
- },
- "GT_WorkLight_01": {
-  "black": "Clamp and arm",
-  "paint_yellow": "Bulb"
  },
  "FD_CookieJar_01": {
   "crust": "Cookies"
@@ -563,17 +445,6 @@
   "fabric_brown": "Abdomen",
   "paint_white": "Palps and patch"
  },
- "GT_Rake_01": {
-  "metal_dark": "Head and socket",
-  "metal_galv": "Teeth"
- },
- "GT_Shovel_01": {
-  "metal_galv": "Blade",
-  "metal_dark": "Socket"
- },
- "GT_Pitchfork_01": {
-  "metal_dark": "Tines and socket"
- },
  "GT_Crate_01": {
   "wood_dark": "Edge battens"
  },
@@ -783,5 +654,527 @@
  "GN_TurkeyHen_faceted_01": {
   "tan": "Tail band",
   "pink": "Legs"
+ },
+ "GH_Bed_Double_Modern_01": {
+  "$main": "Frame",
+  "paint_white": "Sheet and pillows",
+  "fabric_grey": "Blanket",
+  "grey_suit": "Headboard padding"
+ },
+ "GO_Cubicle_OverheadBin_01": {
+  "$main": "Body and flap",
+  "office_dark": "Inside and handle"
+ },
+ "GO_Cubicle_Panel_Glass_01": {
+  "$main": "Fabric",
+  "office_dark": "Frame and feet"
+ },
+ "GO_Cubicle_Panel_High_01": {
+  "$main": "Fabric",
+  "office_dark": "Frame and feet"
+ },
+ "GO_Cubicle_Panel_Low_01": {
+  "$main": "Fabric",
+  "office_dark": "Frame and feet"
+ },
+ "GO_Cubicle_Pod_01": {
+  "$main": "Panel fabric",
+  "office_dark": "Frames and monitor",
+  "laminate": "Desktop",
+  "wood_dark": "Desk edge"
+ },
+ "GO_Cubicle_Worksurface_01": {
+  "$main": "Top",
+  "metal_dark": "Supports",
+  "wood_dark": "Edge"
+ },
+ "GO_Chair_Office_01": {
+  "$main": "Seat and back",
+  "black": "Base and arm posts",
+  "fabric_grey": "Armrests and castors"
+ },
+ "GO_ConferenceTable_01": {
+  "$main": "Edge and beam",
+  "laminate": "Table top",
+  "office_dark": "Pedestals and cable port"
+ },
+ "GO_Desk_L_01": {
+  "$main": "Top and back panel",
+  "metal_dark": "Legs and rails"
+ },
+ "GO_Desk_Steel_01": {
+  "$main": "Body and legs",
+  "office_grey": "Top rim and handles",
+  "black": "Writing top and feet"
+ },
+ "GO_Desk_Wood_01": {
+  "$main": "Cabinet and side panel",
+  "laminate": "Top",
+  "office_grey": "Drawer boxes and handles",
+  "metal_galv": "Drawer runners"
+ },
+ "GO_FilingCabinet_01": {
+  "$main": "Cabinet",
+  "office_grey": "Drawer fronts and boxes",
+  "metal_galv": "Drawer runners"
+ },
+ "GO_Wastebasket_01": {
+  "$main": "Wire sides",
+  "paper": "Paper balls",
+  "black": "Top rim and bottom",
+  "metal_galv": "Middle band"
+ },
+ "GO_Whiteboard_Stand_01": {
+  "$main": "Board",
+  "metal_galv": "Stand and tray",
+  "metal_dark": "Writing, pens and feet"
+ },
+ "GH_Whiteboard_01": {
+  "$main": "Easel frame",
+  "enamel_white": "Board",
+  "metal_dark": "Writing and braces"
+ },
+ "GH_Armchair_Retro_01": {
+  "$main": "Upholstery",
+  "rust_dark": "Cushion and arm buttons"
+ },
+ "GH_BarStool_01": {
+  "$main": "Column and base",
+  "cloth_red": "Seat cushion"
+ },
+ "GH_Chair_Dining_01": {
+  "$main": "Chair frame",
+  "fabric_brown": "Seat cushion"
+ },
+ "GH_RockingChair_01": {
+  "$main": "Chair",
+  "wood_dark": "Rockers and arms"
+ },
+ "GH_Sofa_Modern_01": {
+  "$main": "Frame and back cushions",
+  "paint_white": "Seat cushions",
+  "cream": "Throw pillows"
+ },
+ "GH_Sofa_Retro_01": {
+  "$main": "Upholstery",
+  "rust_dark": "Legs and base trim",
+  "rust": "Throw pillows"
+ },
+ "GH_Bookcase_02": {
+  "$main": "Bookcase",
+  "cream": "Books, set A",
+  "fabric_mustard": "Books, set B",
+  "book_red": "Books, set C",
+  "book_green": "Books, set D"
+ },
+ "GH_Bookcase_03": {
+  "$main": "Bookcase",
+  "paper": "Books, set A",
+  "terracotta": "Books, set B",
+  "fabric_brown": "Books, set C",
+  "book_green": "Books, set D"
+ },
+ "GH_Bookcase_04": {
+  "$main": "Bookcase",
+  "navy": "Binders, set A",
+  "black": "Binders, set B",
+  "fabric_brown": "Binders, set C",
+  "fabric_grey": "Binders, set D and labels"
+ },
+ "GH_Bookcase_05": {
+  "$main": "Bookcase",
+  "pink": "Books, set A",
+  "cloth_red": "Books, set B",
+  "book_blue": "Books, set C",
+  "paint_yellow": "Books, set D"
+ },
+ "GH_Bookcase_Modern_01": {
+  "$main": "Shelving",
+  "paint_white": "Books, set A",
+  "fabric_grey": "Books, set B",
+  "office_dark": "Back panels",
+  "wood_light": "Books, set C"
+ },
+ "GI_Cabinet_01": {
+  "$main": "Cabinet",
+  "wood_dark": "Top and lower doors",
+  "paint_white": "Back panel",
+  "metal_dark": "Plinth and knobs"
+ },
+ "GI_Chest_01": {
+  "$main": "Chest and lid",
+  "wood_dark": "Floor and feet",
+  "metal_dark": "Iron straps"
+ },
+ "GH_CoatRack_01": {
+  "$main": "Stand",
+  "fabric_grey": "Coat",
+  "fabric_brown": "Hat"
+ },
+ "GI_Dresser_01": {
+  "$main": "Case",
+  "wood_light": "Top and drawer fronts"
+ },
+ "GH_JarShelf_01": {
+  "$main": "Shelf frame",
+  "wood_dark": "Top board and rails",
+  "cloth_red": "Jar fillings, set A",
+  "plant_green": "Jar fillings, set B",
+  "metal_galv": "Jar lids"
+ },
+ "GI_Locker_01": {
+  "$main": "Locker",
+  "metal_galv": "Shelf and hardware"
+ },
+ "GI_MedicineCabinet_01": {
+  "$main": "Cabinet",
+  "glass": "Mirror",
+  "fabric_grey": "Shelves and knob"
+ },
+ "GI_Nightstand_01": {
+  "$main": "Cabinet",
+  "wood_dark": "Front panels"
+ },
+ "GI_Safe_01": {
+  "$main": "Safe body",
+  "metal_galv": "Dial, handle and trim",
+  "fabric_grey": "Door panel"
+ },
+ "GH_Shelf_Wall_01": {
+  "$main": "Plank",
+  "metal_dark": "Iron brackets"
+ },
+ "GH_Shelf_Wall_02": {
+  "$main": "Board",
+  "black": "Pipe brackets and rail"
+ },
+ "GH_Shelf_Wall_03": {
+  "$main": "Shelf box",
+  "wood_dark": "Back panel"
+ },
+ "GH_Shelf_Wall_04": {
+  "$main": "Ledge",
+  "metal_galv": "Rod and end plates"
+ },
+ "GH_Shelf_Wall_05": {
+  "$main": "Slab",
+  "rust": "Brackets and apron"
+ },
+ "GI_Suitcase_01": {
+  "$main": "Case",
+  "fabric_mustard": "Straps and corners"
+ },
+ "GI_Wardrobe_01": {
+  "$main": "Cabinet and doors",
+  "wood_dark": "Door panels and trim"
+ },
+ "GI_Wardrobe_Damaged_01": {
+  "$main": "Cabinet and doors",
+  "wood_grey": "Boards and panels"
+ },
+ "GH_Counter_Bar_01": {
+  "$main": "Counter body",
+  "wood_light": "Top and front panels"
+ },
+ "GH_Table_Dining_01": {
+  "$main": "Table top",
+  "wood_dark": "Trestle and end boards"
+ },
+ "GH_Table_Side_01": {
+  "$main": "Top and pedestal",
+  "wood_dark": "Feet and base"
+ },
+ "GH_Workbench_01": {
+  "$main": "Frame and shelf",
+  "wood_light": "Worktop and top rail",
+  "metal_galv": "Tools and vice"
+ },
+ "GH_ToyBox_01": {
+  "$main": "Box",
+  "wood_light": "Rim and feet",
+  "cloth_red": "Block and rattle",
+  "tractor_green": "Ball"
+ },
+ "GT_Hammer_01": {
+  "$main": "Handle",
+  "metal_dark": "Head",
+  "rubber": "Grip",
+  "metal_galv": "Face and claw"
+ },
+ "GT_Wrench_01": {
+  "$main": "Body",
+  "metal_dark": "Panel"
+ },
+ "GT_Screwdriver_01": {
+  "$main": "Handle",
+  "metal_galv": "Shaft",
+  "black": "Butt cap",
+  "metal_dark": "Tip"
+ },
+ "GT_Pliers_01": {
+  "$main": "Body",
+  "metal_galv": "Jaws",
+  "rubber": "Grips"
+ },
+ "GT_HandSaw_01": {
+  "$main": "Blade",
+  "wood_dark": "Handle"
+ },
+ "GT_CordlessDrill_01": {
+  "$main": "Body",
+  "black": "Battery and trim",
+  "metal_dark": "Bit and collar",
+  "metal_galv": "Chuck"
+ },
+ "GT_Rake_01": {
+  "$main": "Handle",
+  "metal_dark": "Head",
+  "metal_galv": "Tines"
+ },
+ "GT_Axe_01": {
+  "$main": "Handle",
+  "metal_dark": "Head",
+  "metal_galv": "Cutting edge"
+ },
+ "GI_Toolbox_01": {
+  "$main": "Box and lid",
+  "metal_dark": "Handle, latches and hinges",
+  "metal_galv": "Tray"
+ },
+ "GT_Hoe_01": {
+  "$main": "Handle",
+  "metal_dark": "Blade and neck",
+  "rubber": "Grip"
+ },
+ "GT_HoseCoil_01": {
+  "$main": "Hose",
+  "leaf_dark": "Alternate turns"
+ },
+ "GT_Pitchfork_01": {
+  "$main": "Handle",
+  "metal_dark": "Tines"
+ },
+ "GT_PruningShears_01": {
+  "$main": "Grips",
+  "metal_dark": "Hook and arms",
+  "metal_galv": "Cutting blade"
+ },
+ "GT_Shovel_01": {
+  "$main": "Handle",
+  "metal_galv": "Blade",
+  "metal_dark": "Socket"
+ },
+ "GT_SnowShovel_01": {
+  "$main": "Scoop",
+  "wood_light": "Handle",
+  "metal_galv": "Wear strip"
+ },
+ "GT_Spade_01": {
+  "$main": "Handle",
+  "metal_galv": "Blade",
+  "metal_dark": "Socket"
+ },
+ "GT_Sprinkler_01": {
+  "$main": "Base",
+  "metal_galv": "Spray bar",
+  "copper": "Hose fitting",
+  "black": "Nozzles"
+ },
+ "GT_WateringCan_01": {
+  "$main": "Can",
+  "metal_dark": "Handles, rose and bands"
+ },
+ "GT_Mallet_01": {
+  "$main": "Handle",
+  "rubber": "Head"
+ },
+ "GT_Sledgehammer_01": {
+  "$main": "Handle",
+  "metal_dark": "Head",
+  "rubber": "Grip",
+  "metal_galv": "Striking faces"
+ },
+ "GT_BathroomScale_01": {
+  "$main": "Platform",
+  "metal_galv": "Treads",
+  "rubber": "Feet",
+  "metal_dark": "Display frame"
+ },
+ "GT_BootScraper_01": {
+  "$main": "Tray and posts",
+  "metal_dark": "Blade",
+  "metal_galv": "Blade edge"
+ },
+ "GT_ClothesIron_01": {
+  "$main": "Shell",
+  "metal_galv": "Sole plate",
+  "black": "Handle and cord"
+ },
+ "GT_FirePoker_01": {
+  "$main": "Poker"
+ },
+ "GT_Plunger_01": {
+  "$main": "Cup",
+  "wood_light": "Handle",
+  "wood_dark": "Knob"
+ },
+ "GT_ToiletBrush_01": {
+  "$main": "Holder",
+  "tan": "Bristles",
+  "black": "Handle"
+ },
+ "GT_BenchVise_01": {
+  "$main": "Vise body",
+  "metal_dark": "Screw and slide",
+  "metal_galv": "Jaw faces and bar"
+ },
+ "GT_CarBattery_01": {
+  "$main": "Case",
+  "metal_dark": "Top cover",
+  "label_white": "Label",
+  "cloth_red": "Positive cap and stripe"
+ },
+ "GT_CordReel_01": {
+  "$main": "Reel",
+  "basket_orange": "Cord",
+  "black": "Stand",
+  "metal_dark": "Axle and hubs"
+ },
+ "GT_HandTruck_01": {
+  "$main": "Frame",
+  "metal_galv": "Toe plate and hubs",
+  "rubber": "Tyres",
+  "metal_dark": "Axle"
+ },
+ "GT_PaintCan_01": {
+  "$main": "Can and lid",
+  "label_red": "Label",
+  "paint_yellow": "Paint"
+ },
+ "GT_RopeCoil_01": {
+  "$main": "Rope",
+  "hay": "Middle turn"
+ },
+ "GT_Sawhorse_01": {
+  "$main": "Legs",
+  "wood_light": "Top beam"
+ },
+ "GT_WorkLight_01": {
+  "$main": "Reflector",
+  "black": "Clamp and arm",
+  "paint_yellow": "Bulb",
+  "metal_dark": "Joint"
+ },
+ "GS_HockeyPuck_01": {
+  "$main": "Puck"
+ },
+ "GS_BaseballBase_01": {
+  "$main": "Base"
+ },
+ "GS_HomePlate_01": {
+  "$main": "Plate"
+ },
+ "GS_BaseballGlove_01": {
+  "$main": "Glove",
+  "fabric_brown": "Pocket and strap"
+ },
+ "GS_TrainingCone_01": {
+  "$main": "Cone",
+  "label_white": "Bands"
+ },
+ "GS_Dumbbell_01": {
+  "$main": "Weights",
+  "metal_galv": "Collars",
+  "metal_dark": "Grip"
+ },
+ "GS_Frisbee_01": {
+  "$main": "Disc"
+ },
+ "GS_GolfClub_01": {
+  "$main": "Driver head",
+  "metal_galv": "Shaft",
+  "black": "Grip",
+  "siding_grey": "Iron head"
+ },
+ "GS_FootballHelmet_01": {
+  "$main": "Shell",
+  "black": "Padding",
+  "metal_galv": "Face mask",
+  "label_white": "Stripe"
+ },
+ "GS_HockeyStick_01": {
+  "$main": "Shaft and blade",
+  "black": "Shaft wrap",
+  "label_white": "Tape"
+ },
+ "GS_Skateboard_01": {
+  "$main": "Deck",
+  "black": "Grip tape",
+  "metal_galv": "Trucks",
+  "label_white": "Wheels"
+ },
+ "GS_TennisRacket_01": {
+  "$main": "Frame",
+  "label_white": "Strings",
+  "black": "Grip and bumper"
+ },
+ "GS_SoccerGoal_01": {
+  "$main": "Posts",
+  "label_white": "Net"
+ },
+ "GS_HockeyGoal_01": {
+  "$main": "Posts",
+  "label_white": "Net"
+ },
+ "GS_TennisNet_01": {
+  "$main": "Headband and strap",
+  "black": "Net",
+  "metal_dark": "Posts"
+ },
+ "GS_VolleyballNet_01": {
+  "$main": "Tapes and antennae",
+  "black": "Net",
+  "metal_galv": "Posts",
+  "metal_dark": "Bases"
+ },
+ "GS_BasketballHoop_01": {
+  "$main": "Base",
+  "metal_dark": "Pole",
+  "label_white": "Backboard frame",
+  "paint_white": "Net"
+ },
+ "GS_Basketball_01": {
+  "$main": "Panels",
+  "black": "Seams"
+ },
+ "GS_Soccerball_01": {
+  "$main": "Panels",
+  "black": "Pentagons",
+  "fabric_grey": "Seams"
+ },
+ "GS_Baseball_01": {
+  "$main": "Panels",
+  "cloth_red": "Stitches"
+ },
+ "GS_TennisBall_01": {
+  "$main": "Panels",
+  "label_white": "Seams"
+ },
+ "GS_Football_01": {
+  "$main": "Panels",
+  "label_white": "Stripes and laces",
+  "wood_dark": "Seams"
+ },
+ "GS_Volleyball_01": {
+  "$main": "Panels",
+  "label_blue": "Middle panels",
+  "fabric_grey": "Seams"
+ },
+ "GS_GolfBall_01": {
+  "$main": "Ball"
+ },
+ "GS_BowlingBall_01": {
+  "$main": "Ball",
+  "black": "Finger holes"
  }
 }

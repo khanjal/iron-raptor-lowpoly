@@ -11,8 +11,8 @@ import engines
 import props_lib
 from fresh_vehicles import (AMBER, BLK, CABIN, CABIN_TAG, CARGO, CARGO_1, CEILING, DARK, DOOR_R, ENGINE, FACTS, FLOOR, FRONT_DOOR, GAP,
                             HINGE, LAMP, LID_R, RED, TRIM, WHITE, FOUR_SIZE, V8_SIZE, _hood_cowl, _rod, _roof_rails, bay_fittings, hinge_arm, hinge_bracket, under_frame, arch_lip, belt_strap, bench_seat, bucket_seat, bumper,
-                            crease, dashboard, disc, door, driveline, engine_bay, exhaust_run, fuel_flap, grille, hexa, hinge, interp, mark, pane, pedals, plate, prism, seat_mark,
-                            shoulder, side_body, slope, span, spare_wheel, steering_wheel, tag, wheel, wheel_liner)
+                            crease, dashboard, disc, door, driveline, engine_bay, exhaust_run, fuel_flap, grille, hexa, hinge, inlay, interp, mark, pane, pedals, plate, prism, rect, seat_mark,
+                            shoulder, side_body, slope, span, spare_wheel, steering_wheel, tag, wheel, wheel_liner, wheel_strap)
 
 FLOOR_Z = 0.20
 HIP = FLOOR_Z + 0.30
@@ -77,14 +77,19 @@ class Sedan:
         side_body(p, body, s * hw, 1.765, 2.40, 0.36, belt)
         for y in (-1.35, 1.35):
             arch_lip(p, s * hw, y, r, ARCH_R, 0.24)
-        if s > 0:
-            fuel_flap(p, body, s, hw, 2.02, 0.56)
         span(p, BLK, s * 0.80, s * (hw - 0.012), -0.93, 0.93, 0.18, 0.229)
         for ya, yb in ((-2.385, -1.765), (-1.765, F_DOOR - DOOR_R - GAP), (0.90, 1.765), (1.765, 2.385)):
             if self.shoulder_line:
                 crease(p, self.crease_colour or body, s, hw, shoulder(belt, ya, yb))
         self.doors(s, side)
         self.pillars(s)
+        marks = self.quarter_marks(s)
+        if marks:
+            inlay(p, s, hw, *marks)
+
+    def quarter_marks(self, s):
+        """What is painted on a rear quarter: the filler flap on the driver's side."""
+        return [fuel_flap(self.body, 2.02, 0.56)] if s > 0 else []
 
     def doors(self, s, side):
         p, hw, belt = self.p, self.hw, self.belt
@@ -228,8 +233,7 @@ class Sedan:
         span(p, body, -hw + 0.061, hw - 0.061, 2.345, 2.40, 0.40, 0.737)
         self.tail()
         spare_wheel(p, (-0.73, 2.06, 0.67), 0.25, 0.15, 1)           # upright against the right side, behind the wheel well
-        span(p, DARK, -hw + 0.059, -0.74, 2.04, 2.08, 0.86, 0.89)
-        span(p, DARK, -hw + 0.059, -hw + 0.085, 2.04, 2.08, 0.67, 0.88)
+        wheel_strap(p, (-0.73, 2.06, 0.67), 0.25, 0.15, -hw + 0.059)
         mark(p, CARGO, CARGO_1, (0, 1.76, 0.42), (1.26, 1.05, 0.50))
 
     def tail(self):
@@ -277,35 +281,37 @@ class Taxi(Sedan):
             plate(p, BLK, x - 0.025, x + 0.025, -2.421, 0.555, 0.775, -1)
         for s in (-1, 1):
             for x in (0.49, 0.69):
-                disc(p, TRIM, "y", (s * x, -2.41, 0.68), 0.094, 10, -1)
-                disc(p, WHITE, "y", (s * x, -2.418, 0.68), 0.066, 10, -1)
+                disc(p, TRIM, "y", (s * x, -2.41, 0.68), 0.094, 8, -1, deep=0.012)
+                disc(p, WHITE, "y", (s * x, -2.411, 0.68), 0.066, 8, -1)
             plate(p, AMBER, s * 0.45, s * 0.73, -2.408, 0.52, 0.56, -1)
         bumper(p, hw + 0.03, -2.395, -1, 0.36, 0.50)
         for s in (-1, 1):
             span(p, TRIM, s * 0.34, s * 0.42, -2.50, -2.46, 0.37, 0.55)
         span(p, BLK, -0.80, 0.80, -2.38, -2.33, 0.28, 0.42)
 
-    def checker(self, s, x_out, y0, y1):
-        """A band of black and white squares, two rows, on a side from y0 to y1."""
-        n = max(1, round((y1 - y0) / 0.11))
+    @staticmethod
+    def checker(y0, y1):
+        """The mark of a band of black and white squares, two rows, from y0 to y1."""
+        n = max(1, round((y1 - y0) / 0.15))
         step = (y1 - y0) / n
-        for k in range(n):
-            ya, yb, x = y0 + k * step, y0 + (k + 1) * step, s * (x_out + 0.005)
-            for row, z in enumerate((0.65, 0.72)):
-                self.p.poly(BLK if (k + row) % 2 else WHITE, [(x, ya, z), (x, yb, z), (x, yb, z + 0.07), (x, ya, z + 0.07)], facing=(s, 0, 0))
+        squares = [(BLK if (k + row) % 2 else WHITE, rect(y0 + k * step, y0 + (k + 1) * step, z, z + 0.07), [])
+                   for k in range(n) for row, z in enumerate((0.65, 0.72))]
+        return rect(y0, y1, 0.65, 0.79), squares
 
     def door_paint(self, front):
         base = super().door_paint(front)
 
         def paint(p, s, x_out, y0, y1):
             base(p, s, x_out, y0, y1)
-            self.checker(s, abs(x_out), y0 + 0.02, y1 - 0.02)
+            inlay(p, s, abs(x_out), self.checker(y0 + 0.02, y1 - 0.02))
         return paint
 
     def side(self, s):
         super().side(s)
-        self.checker(s, self.hw, -0.92, F_DOOR - DOOR_R - GAP - 0.005)
-        self.checker(s, self.hw, 1.77, 2.37)
+        inlay(self.p, s, self.hw, self.checker(-0.92, F_DOOR - DOOR_R - GAP - 0.005))
+
+    def quarter_marks(self, s):
+        return super().quarter_marks(s) + [self.checker(1.77, 2.37)]
 
     def fittings(self):
         p, top = self.p, self.roof_top
@@ -339,17 +345,16 @@ class Police(Sedan):
         def paint(p, s, x_out, y0, y1):
             base(p, s, x_out, y0, y1)
             if front:
-                self.star(s, abs(x_out), (y0 + y1) / 2 - 0.04, 0.60)
+                inlay(p, s, abs(x_out), self.star((y0 + y1) / 2 - 0.04, 0.60))
         return paint
 
-    def star(self, s, x, y, z):
-        """A plain five-pointed star in tan and dark, flat on the door."""
-        for r, proud, col in ((0.175, 0.004, DARK), (0.140, 0.008, "tan_uniform")):
-            pts = [(y + (r if k % 2 == 0 else r * 0.45) * math.sin(math.radians(36 * k)),
-                    z + (r if k % 2 == 0 else r * 0.45) * math.cos(math.radians(36 * k))) for k in range(10)]
-            for k in range(0, 10, 2):
-                tri = [pts[k], pts[(k + 1) % 10], (y, z), pts[(k - 1) % 10]]
-                self.p.poly(col, [(s * (x + proud), a, b) for a, b in tri], facing=(s, 0, 0))
+    @staticmethod
+    def star(y, z):
+        """The mark of a plain five-pointed star, tan inside a dark edge."""
+        outer, inner = ([(y + (r if k % 2 == 0 else r * 0.45) * math.sin(math.radians(36 * k)),
+                          z + (r if k % 2 == 0 else r * 0.45) * math.cos(math.radians(36 * k))) for k in range(10)]
+                        for r in (0.175, 0.140))
+        return outer, [(DARK, outer, [inner]), ("tan_uniform", inner, [])]
 
     def face(self):
         p, hw = self.p, self.hw
@@ -399,7 +404,7 @@ class Police(Sedan):
         p = self.p
         _rod(p, DARK, (0.84, -0.985, 0.97), (0.95, -1.0, 1.10), 0.03)
         p.cyl(TRIM, (0.97, -1.0, 1.12), 0.07, 0.11, n=10, axis="y")
-        disc(p, WHITE, "y", (0.97, -1.062, 1.12), 0.055, 10, -1)
+        disc(p, WHITE, "y", (0.97, -1.056, 1.12), 0.055, 10, -1)
 
     def partition(self):
         """A cage behind the front seats, above the rear passengers' knees: a panel from pillar to pillar, a top rail and bars with see-through."""
@@ -415,7 +420,7 @@ class Police(Sedan):
         p = self.p
         span(p, DARK, -0.12, 0.12, -0.80, -0.70, 0.60, 0.72)
         for x in (0.07, 0.0):
-            disc(p, TRIM, "y", (x, -0.696, 0.66), 0.018, 6, 1)
+            disc(p, TRIM, "y", (x, -0.699, 0.66), 0.018, 6, 1)
         span(p, AMBER, -0.10, -0.03, -0.702, -0.694, 0.64, 0.685)
         span(p, BLK, -0.17, -0.13, -0.77, -0.71, 0.62, 0.70)
         _rod(p, DARK, (0, -0.55, HIP - 0.10), (0, -0.50, 0.73), 0.035)

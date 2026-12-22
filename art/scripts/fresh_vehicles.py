@@ -18,6 +18,7 @@ sys.path.insert(0, str(_HERE))
 
 import bpy  # noqa: E402  (bpy before mathutils)
 from mathutils import Matrix, Vector as V  # noqa: E402
+from mathutils.geometry import tessellate_polygon  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import common  # noqa: E402
@@ -152,8 +153,10 @@ def seat_mark(p, n, hip, facing=0):
     FACTS[p.name]["seats"][-1]["facing"] = facing
 
 
-def disc(p, colour, axis, centre, radius, n, way):
-    """A flat n-sided face across `axis`, facing `way` (1 or -1) along it: a hub cap, a dial, a lamp's lens."""
+def disc(p, colour, axis, centre, radius, n, way, deep=0.0):
+    """A flat n-sided face across `axis`, facing `way` (1 or -1) along it: a hub cap, a dial, a lamp's lens.
+
+    deep: how far its sides run back into what carries it, so that a part standing proud is closed seen from the side."""
     k = "xyz".index(axis)
     pts = []
     for i in range(n):
@@ -164,11 +167,24 @@ def disc(p, colour, axis, centre, radius, n, way):
     facing = [0, 0, 0]
     facing[k] = way
     p.poly(colour, pts, facing=tuple(facing))
+    if deep:
+        _sides(p, colour, pts, k, way * deep, centre)
+
+
+def _sides(p, colour, rim, k, deep, middle):
+    """The walls from a face's rim back along axis k, turned away from the face's middle."""
+    back = [tuple(c - (deep if i == k else 0.0) for i, c in enumerate(q)) for q in rim]
+    for j in range(len(rim)):
+        quad = [rim[j - 1], rim[j], back[j], back[j - 1]]
+        away = [c - (deep if i == k else 0.0) / 2 for i, c in enumerate(middle)]
+        p.poly(colour, quad, away_from=away)
 
 
 def plate(p, colour, x0, x1, y, z0, z1, way):
-    """A thin flat detail lying just proud of the nose (way -1) or the tail (way 1): a lamp, a grille bar, a number plate."""
-    p.poly(colour, [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], facing=(0, way, 0))
+    """A shallow part standing proud of the nose (way -1) or the tail (way 1): a lamp, a grille bar, a number plate. Its face is at y."""
+    rim = [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]
+    p.poly(colour, rim, facing=(0, way, 0))
+    _sides(p, colour, rim, 1, way * 0.01, ((x0 + x1) / 2, y, (z0 + z1) / 2))
 
 
 # ===== wheels =====================================================================================================================
@@ -178,7 +194,7 @@ def wheel(p, role, x, y, r, w, hub=TRIM, n=10):
     with p.part(role, pivot=(x, y, r), kind="spin", axis="x", limit=360.0):
         p.loft_rings(TYRE, _tyre_rings(x, y, r, r, w, n))
         face = x + out * w / 2
-        for colour, proud, share, sides in ((hub, 0.008, 0.62, n), (BLK, 0.012, 0.40, 8), (hub, 0.016, 0.14, 6)):
+        for colour, proud, share, sides in ((hub, 0.001, 0.62, n), (BLK, 0.002, 0.40, 8), (hub, 0.003, 0.14, 6)):
             disc(p, colour, "x", (face + out * proud, y, r), r * share, sides, out)
 
 
@@ -196,30 +212,89 @@ def spare_wheel(p, centre, r, w, way):
     """A spare standing across X with its rim toward `way` (1 or -1)."""
     x, y, z = centre
     p.loft_rings(TYRE, _tyre_rings(x, y, z, r, w, 8))
-    disc(p, TRIM, "x", (x + way * (w / 2 + 0.0015), y, z), r * 0.6, 8, way)
-    disc(p, BLK, "x", (x + way * (w / 2 + 0.003), y, z), r * 0.3, 6, way)
+    disc(p, TRIM, "x", (x + way * (w / 2 + 0.001), y, z), r * 0.6, 8, way)
+    disc(p, BLK, "x", (x + way * (w / 2 + 0.002), y, z), r * 0.3, 6, way)
 
 
 def flat_spare(p, centre, r, w):
     """A spare lying flat, its rim downwards (under a truck's bed)."""
     x, y, z = centre
     p.loft_rings(TYRE, [common.ring_z(z + dz, x, y, rr, rr, n=10) for dz, rr in ((-w / 2, r - 0.04), (-w / 2 + 0.04, r), (w / 2 - 0.04, r), (w / 2, r - 0.04))])
-    disc(p, TRIM, "z", (x, y, z - w / 2 - 0.004), r * 0.6, 10, -1)
+    disc(p, TRIM, "z", (x, y, z - w / 2 - 0.001), r * 0.6, 10, -1)
 
 
-def fuel_flap(p, colour, s, x_out, y, z):
-    """A filler flap on a flank: a dark gap round a painted door with a small catch. x_out is the panel's face (unsigned)."""
-    for col, proud, hy, hz, dy in ((BLK, 0.001, 0.085, 0.075, 0.0), (colour, 0.0025, 0.07, 0.06, 0.0), (TRIM, 0.004, 0.012, 0.025, 0.05)):
-        x = s * (x_out + proud)
-        p.poly(col, [(x, y + dy - hy, z - hz), (x, y + dy + hy, z - hz), (x, y + dy + hy, z + hz), (x, y + dy - hy, z + hz)], facing=(s, 0, 0))
+def rect(y0, y1, z0, z1):
+    return [(y0, z0), (y1, z0), (y1, z1), (y0, z1)]
+
+
+def inlay(p, s, x_out, *marks):
+    """Paint markings into the flat side panel at x = s * x_out, so that they are its surface and nothing stands on it.
+
+    Each mark is (outline, fills): outline is a polygon of (y, z) points inside one face of the panel, fills are (colour, polygon, holes)
+    that cover the outline between them. All the marks of one face go in one call: the face is cut into triangles round them."""
+    x = s * x_out
+    faces = {}
+    for outline, fills in marks:
+        colour, bm, face = _panel_face(p, s, x, outline)
+        faces.setdefault(face, (colour, bm, []))[2].append((outline, fills))
+    for face, (colour, bm, found) in faces.items():
+        edge = [(v.co.y, v.co.z) for v in face.verts]
+        bm.faces.remove(face)
+        _cut(p, colour, s, x, [edge] + [outline for outline, _ in found])
+        for _, fills in found:
+            for fill, polygon, holes in fills:
+                _cut(p, fill, s, x, [polygon] + holes)
+
+
+def _cut(p, colour, s, x, rings):
+    """The triangles of a polygon in the plane x, with holes."""
+    points = [q for ring in rings for q in ring]
+    for tri in tessellate_polygon([[V((y, z, 0.0)) for y, z in ring] for ring in rings]):
+        p.poly(colour, [(x, *points[i]) for i in tri], facing=(s, 0, 0))
+
+
+def _holds(point, polygon):
+    y, z = point
+    crossings = sum(1 for (ya, za), (yb, zb) in zip(polygon, polygon[1:] + polygon[:1])
+                    if (za > z) != (zb > z) and y < ya + (z - za) / (zb - za) * (yb - ya))
+    return crossings % 2 == 1
+
+
+def _panel_face(p, s, x, outline):
+    """(colour, mesh, face) of the panel face that holds the whole outline, in the part being built."""
+    for colour, bm in (p._cur["parts"] if p._cur is not None else p.parts).items():
+        bm.normal_update()
+        for face in bm.faces:
+            if face.normal.x * s > 0.99 and all(abs(v.co.x - x) < 1e-4 for v in face.verts):
+                edge = [(v.co.y, v.co.z) for v in face.verts]
+                if all(_holds(q, edge) for q in outline):
+                    return colour, bm, face
+    raise ValueError(f"no panel face at x={x:.3f} holds {outline[0]}")
+
+
+def wheel_strap(p, centre, r, w, wall):
+    """The band that holds a spare wheel to the side of a load space: from the wall over the top of the wheel and down the middle of its face."""
+    x, y, z = centre
+    out = 1 if x > wall else -1
+    face = x + out * w / 2
+    low, high, front = z - r, z + r, face + out * 0.018
+    outline = [(wall, high + 0.03), (front, high + 0.03), (front, low + 0.05), (face, low + 0.05), (face, high), (wall, high)]
+    hexa(p, TRIM, *[[(a, y + dy, b) for a, b in outline] for dy in (-0.035, 0.035)])
+
+
+def fuel_flap(colour, y, z):
+    """The mark of a filler flap on a flank: a dark gap round a painted door with a small catch."""
+    gap, door_, catch = rect(y - 0.085, y + 0.085, z - 0.075, z + 0.075), rect(y - 0.07, y + 0.07, z - 0.06, z + 0.06), \
+        rect(y + 0.038, y + 0.062, z - 0.025, z + 0.025)
+    return gap, [(BLK, gap, [door_]), (colour, door_, [catch]), (TRIM, catch, [])]
 
 
 def belt_strap(p, s, low, high):
     """A front seat's belt at rest: the strap down the inside of the pillar from its guide, and the tongue on it. low, high are (x, y, z), x unsigned."""
     a, b = (s * low[0], low[1], low[2]), (s * high[0], high[1], high[2])
-    _rod(p, DARK, a, b, 0.012)
+    _rod(p, DARK, a, b, 0.004, 0.044)                                  # a flat webbing
     mid = V(a).lerp(V(b), 0.55)
-    x = mid.x - s * 0.008
+    x = mid.x - s * 0.0025
     p.poly(TRIM, [(x, mid.y - 0.02, mid.z - 0.03), (x, mid.y + 0.02, mid.z - 0.03), (x, mid.y + 0.02, mid.z + 0.03), (x, mid.y - 0.02, mid.z + 0.03)],
            facing=(-s, 0, 0))
 
@@ -264,7 +339,9 @@ def hinge(p, role, axis, centre, radius, length, collars, colour):
     for off in collars:
         at = list(centre)
         at[k] += off
-        _barrel(p, TRIM, at, radius + GAP - HUG, 0.07, axis, n=16 if radius < 0.035 else 24)
+        wide = radius < 0.035
+        knuckle = (radius + GAP - HUG) * (math.cos(math.pi / 16) / math.cos(math.pi / 14) if wide else 1.0)
+        _barrel(p, TRIM, at, knuckle, 0.07, axis, n=14 if wide else 24)
     FACTS[p.name].setdefault("hinges", []).append({"role": role, "axis": axis, "centre": list(centre), "radius": radius,
                                                    "length": length, "collars": list(collars)})
 
@@ -307,9 +384,9 @@ def bench_seat(p, hips, floor, top, head, half_w, base_from=-0.2):
     for k in range(len(hips)):
         mid = -half_w + each * (k + 0.5)
         seat_back(p, mid, y, z, each - 0.015, top, head)
-        lap_strap(p, mid + 0.09, mid + 0.125, y - 0.19, y + 0.14, seat + 0.003)
-        p.poly(BLK, [(mid - 0.13, y + 0.05, seat + 0.002), (mid - 0.09, y + 0.05, seat + 0.002), (mid - 0.09, y + 0.11, seat + 0.002),
-                     (mid - 0.13, y + 0.11, seat + 0.002)], facing=(0, 0, 1))
+        lap_strap(p, mid + 0.09, mid + 0.125, y - 0.19, y + 0.14, seat + 0.001)
+        p.poly(BLK, [(mid - 0.13, y + 0.05, seat + 0.001), (mid - 0.09, y + 0.05, seat + 0.001), (mid - 0.09, y + 0.11, seat + 0.001),
+                     (mid - 0.13, y + 0.11, seat + 0.001)], facing=(0, 0, 1))
 
 
 @contextmanager
@@ -352,7 +429,7 @@ def steering_wheel(p, centre, radius, column_to):
     lean = math.radians(25)
     across, up = V((1, 0, 0)), V((0, -math.sin(lean), math.cos(lean)))
     with tag(p, "wheel"):
-        closed_ring(p, BLK, centre, across, up, radius, 0.028, n=10)
+        closed_ring(p, BLK, centre, across, up, radius, 0.028, n=8)
         for way in (across, -across, -up):
             _rod(p, DARK, centre, tuple(V(centre) + way * (radius - 0.008)), 0.025)
         p.box(DARK, centre, (0.08, 0.04, 0.06), rot=(25, 0, 0))
@@ -364,8 +441,8 @@ def instruments(p, x, y_face, z_top):
     span(p, BLK, x - 0.14, x + 0.14, y_face - 0.01, y_face + 0.008, z_top - 0.115, z_top - 0.004)
     for dx, turn in ((-0.065, 55), (0.065, 125)):
         cx, cz = x + dx, z_top - 0.06
-        disc(p, TRIM, "y", (cx, y_face + 0.0095, cz), 0.05, 12, 1)
-        disc(p, "label_white", "y", (cx, y_face + 0.011, cz), 0.043, 12, 1)
+        disc(p, TRIM, "y", (cx, y_face + 0.0095, cz), 0.05, 8, 1, deep=0.01)
+        disc(p, "label_white", "y", (cx, y_face + 0.0105, cz), 0.043, 8, 1)
         a = math.radians(turn)
         tip = (cx + 0.037 * math.cos(a), cz + 0.037 * math.sin(a))
         side = (0.005 * math.sin(a), -0.005 * math.cos(a))
@@ -439,6 +516,39 @@ def door(p, role, s, colour, pivot, bottom, belt, window, limit=70.0, mirror_at=
             _window(p, s, window, belt)
         if mirror_at:
             mirror(p, mirror_at[0], s, *mirror_at[1:])
+    _jambs(p, s, abs(x_out), bottom, belt, window)
+
+
+def _jambs(p, s, x_out, bottom, belt, window):
+    """The body's returns behind a shut door's two upright seams, up the panel and beside the window: no daylight round the door."""
+    for end, way in ((0, -1), (-1, 1)):
+        y, z_low = bottom[end]
+        z_belt = interp(belt, y)
+        panel = [(x_out, y, z_low), (x_out, y, z_belt - 0.14), (x_out - 0.042, y, z_belt + 0.01)]
+        for a, b in zip(panel, panel[1:]):
+            _ribbon(p, s, way * 0.055, 0.064, 0.055, a, b, inner=False)
+    if window:
+        window_jambs(p, s, window, belt)
+
+
+def window_jambs(p, s, window, belt):
+    """The returns beside a side window's two upright edges, set a little towards the pillar, past the frame's own thickness."""
+    x_low, x_high, top, (fl, fh, bh, bl) = window
+    for way, low, high in ((-1, fl, fh), (1, bl, bh)):
+        lean = way * 0.02
+        a, b = V((x_low, low + lean, interp(belt, low) - 0.02)), V((x_high, high + lean, top + 0.03))
+        a = a.lerp(b, -0.14 / (b.z - a.z))                              # on down into the side panel
+        _ribbon(p, s, way * 0.062, 0.034, 0.03, a, b)
+
+
+def _ribbon(p, s, out, deep, shallow, a, b, inner=True):
+    """A strip behind the seam line a..b (x unsigned, the skin there): `deep` under the door's side of it, `shallow` on the body's.
+
+    With `inner` it is a thin wedge, seen from both sides: its two faces share the door's edge and part by 2 mm in the body."""
+    for proud, face in ((0.0, s), (0.002, -s))[:2 if inner else 1]:
+        quad = [(s * (x - depth - (proud if dy == out else 0.0)), y + dy, z) for (x, y, z), dy, depth in
+                ((a, -out, deep), (b, -out, deep), (b, out, shallow), (a, out, shallow))]
+        p.poly(BLK, quad, facing=(face, 0, 0))
 
 
 def _door_hinge(p, role, s, colour, pivot, z_low, belt):
@@ -452,11 +562,27 @@ def _door_hinge(p, role, s, colour, pivot, z_low, belt):
                           common.ring_z(z_top, x - s * DOOR_R, y, DOOR_R, DOOR_R, n=8)])
 
 
+def frame(p, colour, points, w):
+    """A square-sectioned seal round a window: one mitred loop through `points`, closed everywhere."""
+    pts = [V(q) for q in points]
+    middle = sum(pts, V((0.0, 0.0, 0.0))) / len(pts)
+    normal = sum(((a - middle).cross(b - middle) for a, b in zip(pts, pts[1:] + pts[:1])), V((0.0, 0.0, 0.0))).normalized()
+    inward = [normal.cross(b - a).normalized() for a, b in zip(pts, pts[1:] + pts[:1])]
+    rings = []
+    for k, at in enumerate(pts):
+        before, after = inward[k - 1], inward[k]
+        miter = (before + after) * (w / 2 / max(0.3, 1.0 + before.dot(after)))
+        rings.append([at + side * miter + lift * normal * (w / 2) for side, lift in ((1, 1), (-1, 1), (-1, -1), (1, -1))])
+    for k, (a, b) in enumerate(zip(rings, rings[1:] + rings[:1])):
+        core = (pts[k] + pts[(k + 1) % len(pts)]) / 2
+        for i in range(4):
+            p.poly(colour, [a[i - 1], a[i], b[i], b[i - 1]], away_from=core)
+
+
 def _window(p, s, window, belt):
     x_low, x_high, top, (fl, fh, bh, bl) = window
     quad = [(s * x_low, fl, interp(belt, fl)), (s * x_high, fh, top), (s * x_high, bh, top), (s * x_low, bl, interp(belt, bl))]
-    for a, b in zip(quad, quad[1:] + quad[:1]):
-        _rod(p, BLK, a, b, 0.045)
+    frame(p, BLK, quad, 0.045)
     p.poly(GLASS, [(x - s * 0.006, y, z) for x, y, z in quad], facing=(s, 0, 0))
 
 
@@ -467,8 +593,7 @@ def pane(p, x_low, x_high, low, high, facing_y):
     rows = [[(k * x, y + (sweep if abs(k) == 1 else 0.0), z) for k, x in ((-1, x_wide), (-0.5, x_wide), (0.5, x_wide), (1, x_wide))]
             for (y, z), x_wide in ((low, x_low), (high, x_high))]
     edge = rows[0] + rows[1][::-1]
-    for a, b in zip(edge, edge[1:] + edge[:1]):
-        _rod(p, BLK, a, b, 0.038)
+    frame(p, BLK, edge, 0.038)
     for k in range(3):
         p.poly(GLASS, [rows[0][k], rows[0][k + 1], rows[1][k + 1], rows[1][k]], facing=(0, facing_y, 0.5))
 
@@ -491,7 +616,7 @@ def arch_lip(p, x_out, yc, zc, r, zb):
     """A narrow dark lip standing just proud of the body round a wheel arch."""
     s = 1 if x_out > 0 else -1
     a = math.asin((zb - zc) / r)
-    angles = [math.pi - a + (2 * a - math.pi) * k / 6 for k in range(7)]
+    angles = [math.pi - a + (2 * a - math.pi) * k / 5 for k in range(6)]
     for t0, t1 in zip(angles, angles[1:]):
         inner = [(yc + r * math.cos(t), zc + r * math.sin(t)) for t in (t0, t1)]
         outer = [(yc + (r + 0.035) * math.cos(t), zc + (r + 0.035) * math.sin(t)) for t in (t0, t1)]
@@ -745,7 +870,7 @@ def _pickup_side(p, body, s, hw, belt):
     hexa(p, body, [(s * x, y, z) for x, y, z in post], [(s * (x - 0.06), y, z) for x, y, z in post])
     belt_strap(p, s, (0.783, 0.01, 0.62), (0.757, 0.01, 1.50))
     if s > 0:
-        fuel_flap(p, body, s, hw, 2.30, 0.92)
+        inlay(p, s, hw, fuel_flap(body, 2.30, 0.92))
 
 
 def _pickup_front(p, body, hw, belt):
@@ -860,14 +985,13 @@ def ambulance(body="paint_white", name="GV_Ambulance_White_01"):
     span(p, BLK, -0.45, 0.45, -2.6, 2.6, 0.33, 0.47)
     for s in (-1, 1):
         _ambulance_cab_side(p, body, s, hw, belt)
-        _cross(p, s, hw, 1.05, 1.45)
         _ambulance_box_side(p, body, s, hw)
+        _ambulance_paint(p, body, s, hw)
     _truck_front(p, body, hw, belt, _ambulance_face)
     _ambulance_cab(p, body, floor, hip_z)
     _ambulance_box(p, body)
     _ambulance_rear(p, body)
     FACTS[name][CEILING] = 2.38
-    fuel_flap(p, body, 1, hw, 2.45, 0.70)
     driveline(p, -1.60, 1.45, 1.75, 0.30, 0.36)
     return p
 
@@ -889,35 +1013,42 @@ def _cab_side(p, body, s, hw, belt, top=2.38, extra=None):
     span(p, body, s * 0.86, s * 0.94, -1.58, -0.89, 2.01, 2.13)
 
 
-def _cross(p, s, hw, y, z):
-    span(p, RED, s * hw, s * (hw + 0.012), y - 0.34, y + 0.34, z - 0.09, z + 0.09)
-    for a, b in ((z - 0.34, z - 0.09), (z + 0.09, z + 0.34)):
-        span(p, RED, s * hw, s * (hw + 0.012), y - 0.09, y + 0.09, a, b)
+def _ambulance_paint(p, body, s, hw):
+    """The stripe and the cross on a side of the box, and on the left the filler flap under them."""
+    stripe = rect(-0.85, 2.68, 0.82, 0.945)
+    marks = [(stripe, [(RED, stripe, [])])]
+    if s > 0:
+        marks.append(fuel_flap(body, 2.45, 0.70))
+    inlay(p, s, hw, *marks)
+    y, z, out, arm = 1.05, 1.335, 0.26, 0.075
+    cross = [(y + a, z + b) for a, b in ((-arm, -out), (arm, -out), (arm, -arm), (out, -arm), (out, arm), (arm, arm),
+                                         (arm, out), (-arm, out), (-arm, arm), (-out, arm), (-out, -arm), (-arm, -arm))]
+    inlay(p, s, hw, (cross, [(RED, cross, [])]))
 
 
 def _cab_stripe(p, s, x_out, y0, y1):
-    span(p, RED, x_out - s * 0.001, x_out + s * 0.008, y0 + 0.004, y1 - 0.004, 0.88, 1.02)
+    stripe = rect(y0 + 0.004, y1 - 0.004, 0.82, 0.945)
+    inlay(p, s, abs(x_out), (stripe, [(RED, stripe, [])]))
 
 
 def _ambulance_cab_side(p, body, s, hw, belt):
     """A cab side with the box's stripe carried on over the pillar, the door and the wing."""
     _cab_side(p, body, s, hw, belt, extra=_cab_stripe)
-    span(p, RED, s * 0.97, s * (hw + 0.008), -0.918, -0.855, 0.88, 1.02)
-    span(p, RED, s * (hw - 0.004), s * (hw + 0.008), -2.775, -1.874 - DOOR_R - GAP - 0.004, 0.88, 1.02)
+    for x, y0, y1 in ((0.975, -0.914, -0.864), (hw, -2.775, -1.874 - DOOR_R - GAP - 0.004)):
+        stripe = rect(y0, y1, 0.82, 0.945)
+        inlay(p, s, x, (stripe, [(RED, stripe, [])]))
 
 
 def _ambulance_box_side(p, body, s, hw):
     low = arch_points(1.75, 0.36, 0.45, 0.45, -0.858, 2.69)
     prism(p, body, low + [(2.69, 1.05), (-0.858, 1.05)], s * (hw - 0.06), s * hw)
-    span(p, RED, s * hw, s * (hw + 0.008), -0.85, 2.68, 0.88, 1.02)
     span(p, body, s * (hw - 0.06), s * hw, -0.858, 2.69, 1.05, 1.62)
     w0, w1 = (-0.25, 0.45) if s > 0 else (-0.80, -0.18)           # the kerb side's window is ahead of the seats' head pads
     span(p, body, s * (hw - 0.06), s * hw, -0.858, w0, 1.62, 2.02)
     span(p, body, s * (hw - 0.06), s * hw, w1, 2.69, 1.62, 2.02)
     span(p, body, s * (hw - 0.06), s * hw, -0.858, 2.69, 2.02, 2.38)
     quad = [(s * (hw - 0.03), y, z) for y, z in ((w0, 1.623), (w1, 1.623), (w1, 2.017), (w0, 2.017))]
-    for a, b in zip(quad, quad[1:] + quad[:1]):
-        _rod(p, BLK, a, b, 0.04)
+    frame(p, BLK, quad, 0.04)
     p.poly(GLASS, quad, facing=(s, 0, 0))
     span(p, DARK, s * 0.73, s * 0.925, 1.28, 2.22, BOX_FLOOR, 0.86)
     for y in (-0.4, 2.3):
@@ -1013,11 +1144,12 @@ def _ambulance_box(p, body):
         _stretcher(p, z)
         _cabinets(p, z)
         span(p, WHITE, -0.921, -0.66, 1.75, 2.55, 1.72, 2.20)
-        span(p, RED, -0.662, -0.652, 2.05, 2.25, 1.92, 1.99)
+        band = rect(2.05, 2.25, 1.92, 1.99)
+        inlay(p, 1, -0.66, (band, [(RED, band, [])]))
         span(p, TRIM, -0.02, 0.02, -0.5, 2.3, 2.33, 2.381)
     for n, y in ((3, 0.0), (4, 0.86)):
         seat_mark(p, n, (-0.72, y, hip_z), facing=90)
-        lap_strap(p, -0.86, -0.43, y + 0.09, y + 0.125, hip_z + 0.003)
+        lap_strap(p, -0.86, -0.43, y + 0.09, y + 0.125, hip_z + 0.001)
         span(p, BLK, -0.60, -0.54, y - 0.13, y - 0.09, hip_z - 0.002, hip_z + 0.022)
     mark(p, "slots", "Stretcher_1", (0.24, 0.70, 1.04), (0.55, 1.85, 0.5))
     mark(p, CARGO, CARGO_1, (-0.31, 2.02, z), (0.84, 1.30, 1.00))
@@ -1069,16 +1201,20 @@ def _ambulance_rear(p, body):
     for s in (-1, 1):
         side = "L" if s > 0 else "R"
         span(p, body, s * (0.935 + 0.021 + GAP), s * 0.98, 2.685, 2.734, z - 0.04, 2.39)
+        span(p, BLK, s * 0.90, s * 0.978, 2.688, 2.704, z - 0.04, 2.39)          # the return behind the hinge edge
         with p.part(f"RearDoor_{side}", pivot=(s * 0.935, 2.729, 1.45), kind=HINGE, axis="z", limit=-100.0 * s):
             hinge(p, f"RearDoor_{side}", "z", (s * 0.935, 2.729, (z - 0.01 + 2.375) / 2), 0.021, 2.385 - z, (-0.6, 0.0, 0.6), body)
-            span(p, body, s * 0.006, s * 0.935, 2.708, 2.75, z - 0.01, 1.62)
-            for x0, x1 in ((0.006, 0.22), (0.76, 0.935)):
+            span(p, BLK, 0.0, s * 0.008, 2.708, 2.75, z - 0.01, 2.375)           # the seals meet: shut is shut
+            span(p, body, s * 0.008, s * 0.935, 2.708, 2.75, z - 0.01, 0.82)     # the stripe is a band of the skin itself
+            span(p, RED, s * 0.008, s * 0.90, 2.708, 2.75, 0.82, 0.945)
+            span(p, body, s * 0.90, s * 0.935, 2.708, 2.75, 0.82, 0.945)
+            span(p, body, s * 0.008, s * 0.935, 2.708, 2.75, 0.945, 1.62)
+            for x0, x1 in ((0.008, 0.22), (0.76, 0.935)):
                 span(p, body, s * x0, s * x1, 2.708, 2.75, 1.62, 2.10)
-            span(p, body, s * 0.006, s * 0.935, 2.708, 2.75, 2.10, 2.375)
+            span(p, body, s * 0.008, s * 0.935, 2.708, 2.75, 2.10, 2.375)
             span(p, BLK, s * 0.215, s * 0.765, 2.712, 2.745, 1.612, 1.635)
             span(p, BLK, s * 0.215, s * 0.765, 2.712, 2.745, 2.085, 2.108)
             p.poly(GLASS, [(s * 0.22, 2.73, 1.63), (s * 0.76, 2.73, 1.63), (s * 0.76, 2.73, 2.09), (s * 0.22, 2.73, 2.09)], facing=(0, 1, 0))
-            span(p, RED, s * 0.006, s * 0.90, 2.748, 2.758, 0.88, 1.02)
             span(p, TRIM, s * 0.06, s * 0.10, 2.748, 2.775, 1.25, 1.45)
             span(p, RED, s * 0.68, s * 0.90, 2.748, 2.765, 1.14, 1.40)
     span(p, TRIM, -0.95, 0.95, 2.64, 2.88, 0.40, 0.52)
@@ -1120,8 +1256,8 @@ def _van_face(p):
     grille(p, 0.43, -2.80, 0.75, 1.01, bars=3)
     for s in (-1, 1):
         for x in (0.60, 0.79):
-            disc(p, TRIM, "y", (s * x, -2.787, 0.91), 0.085, 10, -1)
-            disc(p, LAMP, "y", (s * x, -2.789, 0.91), 0.062, 10, -1)
+            disc(p, TRIM, "y", (s * x, -2.787, 0.91), 0.085, 10, -1, deep=0.012)
+            disc(p, LAMP, "y", (s * x, -2.7885, 0.91), 0.062, 10, -1)
         span(p, AMBER, s * 0.60, s * 0.82, -2.79, -2.775, 0.74, 0.80)
 
 
@@ -1132,7 +1268,7 @@ def _van_left(p, body, hw):
     span(p, body, hw - 0.06, hw, -0.858, 2.69, 1.05, VAN_TOP + 0.02)
     for z in (0.93, 1.78):
         span(p, body, hw - 0.001, hw + 0.012, -0.80, 2.60, z, z + 0.05)
-    fuel_flap(p, body, 1, hw, 0.99, 1.21)
+    inlay(p, 1, hw, fuel_flap(body, 0.99, 1.21))
 
 
 def _van_right(p, body, hw):
@@ -1187,7 +1323,7 @@ def _van_cargo(p, body):
     for h in (1.62, 1.91):
         _rod(p, DARK, (-0.92, -0.882, h), (0.92, -0.882, h), 0.02)
     spare_wheel(p, (0.81, 1.75, 1.239), 0.34, 0.18, -1)                # standing on the wheel box, strapped to the wall
-    span(p, DARK, 0.70, 0.925, 1.72, 1.78, 1.55, 1.60)
+    wheel_strap(p, (0.81, 1.75, 1.239), 0.34, 0.18, 0.925)
     mark(p, CARGO, CARGO_1, (-0.30, 1.92, z + 0.008), (0.70, 1.40, 1.20))
     mark(p, CARGO, "Cargo_2", (0.33, 1.92, z + 0.008), (0.56, 1.40, 1.20))
     mark(p, CARGO, "Cargo_3", (0.20, 0.30, z + 0.008), (1.30, 1.70, 1.20))
@@ -1198,12 +1334,14 @@ def _van_rear(p, body):
     for s in (-1, 1):
         side = "L" if s > 0 else "R"
         span(p, body, s * (0.935 + 0.021 + GAP), s * 0.98, 2.685, 2.734, z - 0.04, top + 0.015)
+        span(p, BLK, s * 0.90, s * 0.978, 2.688, 2.704, z - 0.04, top + 0.015)          # the return behind the hinge edge
         with p.part(f"RearDoor_{side}", pivot=(s * 0.935, 2.729, 1.45), kind=HINGE, axis="z", limit=-100.0 * s):
             hinge(p, f"RearDoor_{side}", "z", (s * 0.935, 2.729, (z - 0.01 + top - 0.005) / 2), 0.021, top + 0.005 - z, (-0.55, 0.0, 0.55), body)
-            span(p, body, s * 0.006, s * 0.935, 2.708, 2.75, z - 0.01, 1.55)
-            for x0, x1 in ((0.006, 0.22), (0.76, 0.935)):
+            span(p, BLK, 0.0, s * 0.008, 2.708, 2.75, z - 0.01, top - 0.005)      # the seals meet: shut is shut
+            span(p, body, s * 0.008, s * 0.935, 2.708, 2.75, z - 0.01, 1.55)
+            for x0, x1 in ((0.008, 0.22), (0.76, 0.935)):
                 span(p, body, s * x0, s * x1, 2.708, 2.75, 1.55, 1.95)
-            span(p, body, s * 0.006, s * 0.935, 2.708, 2.75, 1.95, top - 0.005)
+            span(p, body, s * 0.008, s * 0.935, 2.708, 2.75, 1.95, top - 0.005)
             span(p, BLK, s * 0.215, s * 0.765, 2.712, 2.745, 1.542, 1.565)
             span(p, BLK, s * 0.215, s * 0.765, 2.712, 2.745, 1.935, 1.958)
             p.poly(GLASS, [(s * 0.22, 2.73, 1.56), (s * 0.76, 2.73, 1.56), (s * 0.76, 2.73, 1.94), (s * 0.22, 2.73, 1.94)], facing=(0, 1, 0))
@@ -1423,7 +1561,8 @@ def _tractor_panel(p, body, s):
         span(p, body, s * 0.47, s * 0.50, -1.84, -0.44, 1.02, z)
         for z in (1.11, 1.21, 1.31):
             span(p, BLK, s * 0.498, s * 0.512, -1.60, -0.95, z - 0.018, z + 0.018)
-        span(p, WHITE, s * 0.498, s * 0.508, -1.70, -0.60, 1.38, 1.43)
+        coach = rect(-1.70, -0.60, 1.38, 1.43)
+        inlay(p, s, 0.50, (coach, [(WHITE, coach, [])]))
 
 
 def _tractor_chassis(p, body):

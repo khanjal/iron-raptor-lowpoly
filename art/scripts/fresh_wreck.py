@@ -8,7 +8,7 @@ import math
 
 import fresh_sedans
 from fresh_sedans import F_DOOR, R_DOOR, Sedan
-from fresh_vehicles import BLK, DARK, DOOR_R, FRONT_DOOR, GAP, GLASS, LAMP, TRIM, AMBER, _rod, bumper, door, grille, plate, span
+from fresh_vehicles import BLK, DARK, DOOR_R, FRONT_DOOR, GAP, GLASS, LAMP, TRIM, AMBER, _rod, bumper, door, grille, inlay, plate, span, window_jambs
 
 FLAT_DROP = 0.09                 # how far the hub of the flat wheel has come down
 SAG = 0.055                      # how far the free end of the hanging door has dropped
@@ -126,6 +126,7 @@ class Wreck(Sedan):
                  None if role == broken else window,
                  mirror_at=(self.body, hw - 0.01, -0.74, 0.995) if mirrored and s < 0 else None, extra=self.dents(role))
             if role == broken:
+                window_jambs(p, s, window, belt)                     # the body's returns stay when the glass has gone
                 with p.part(role):
                     self.broken_window(s, window)
 
@@ -143,10 +144,10 @@ class Wreck(Sedan):
             if role == "Door_RR":
                 return
             y, z = y0 + (y1 - y0) * 0.55, 0.52
-            for colour, proud, pts in (
-                    (DARK, 0.004, ((-0.25, 0.0), (-0.05, 0.09), (0.22, 0.05), (0.12, -0.02), (0.26, -0.10), (-0.08, -0.05))),
-                    (TRIM, 0.008, ((-0.14, 0.01), (0.02, 0.05), (0.13, 0.02), (-0.02, -0.02)))):
-                p.poly(colour, [(x_out + s * proud, y + a, z + b) for a, b in pts], facing=(s, 0, 0))
+            scratch, primer = ([(y + 0.9 * a, z + b) for a, b in pts] for pts in (
+                ((-0.25, 0.0), (-0.05, 0.09), (0.22, 0.05), (0.12, -0.02), (0.26, -0.10), (-0.08, -0.05)),
+                ((-0.14, 0.01), (0.02, 0.05), (0.13, 0.02), (-0.02, -0.02))))
+            inlay(p, s, abs(x_out), (scratch, [(DARK, scratch, [primer]), (TRIM, primer, [])]))
         return paint
 
 
