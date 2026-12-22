@@ -114,17 +114,20 @@ def baseball_glove():
     palm = [(-0.085, -0.14), (0.05, -0.14), (0.094, -0.05), (0.09, 0.09), (-0.07, 0.095), (-0.105, 0.02), (-0.11, -0.07)]
     prism(p, LEATHER, palm, 0.0, 0.03, bevel=0.01)
     prism(p, SUEDE, [(-0.06, -0.085), (0.035, -0.085), (0.06, -0.01), (0.05, 0.055), (-0.04, 0.06), (-0.075, -0.01)], 0.027, 0.035, bevel=0.003)
-    fingers = [(0.066, 0.078, 0.222), (0.022, 0.024, 0.298), (-0.025, -0.038, 0.314), (-0.068, -0.103, 0.255)]
+    fingers = [(0.062, 0.072, 0.228), (0.018, 0.024, 0.282), (-0.028, -0.028, 0.296), (-0.072, -0.078, 0.254)]
+    joined = [(-0.092, 0.02), (0.088, 0.02), (0.086, 0.19), (0.028, 0.245), (-0.03, 0.26), (-0.088, 0.22)]     # no gaps between the fingers
+    prism(p, LEATHER, joined, 0.008, 0.028, bevel=0.004)
+    prism(p, SUEDE, [(-0.075, -0.11), (-0.185, 0.04), (-0.19, 0.15), (-0.14, 0.2), (-0.08, 0.2), (-0.06, 0.03)], 0.012, 0.024, bevel=0.003)
     for x, tip_x, tip_y in fingers:
         mid = ((x + tip_x) / 2, (0.05 + tip_y) / 2 + 0.01, 0.025)
-        sweep(p, LEATHER, [(x, 0.04, 0.022), mid, (tip_x, tip_y - 0.02, 0.033), (tip_x * 0.97, tip_y, 0.047)], [0.0235, 0.022, 0.02, 0.013], n=8)
+        sweep(p, LEATHER, [(x, 0.04, 0.0232), mid, (tip_x, tip_y - 0.022, 0.033), (tip_x * 0.97, tip_y, 0.047)], [0.025, 0.0245, 0.023, 0.016], n=8)
     for (x0, t0, y0), (x1, t1, y1) in zip(fingers, fingers[1:]):
         y = min(y0, y1) - 0.055
-        sweep(p, WOOD, [((x0 + t0) / 2, y, 0.043), ((x1 + t1) / 2, y, 0.043)], 0.005, n=4)
-    sweep(p, LEATHER, [(-0.07, -0.1, 0.031), (-0.145, -0.04, 0.03), (-0.19, 0.06, 0.035), (-0.195, 0.14, 0.047)], [0.033, 0.03, 0.025, 0.017], n=8)
+        sweep(p, WOOD, [((x0 + t0) / 2, y, 0.049), ((x1 + t1) / 2, y, 0.049)], 0.0045, n=4)
+    sweep(p, LEATHER, [(-0.07, -0.1, 0.0322), (-0.145, -0.04, 0.0312), (-0.19, 0.06, 0.035), (-0.195, 0.14, 0.047)], [0.033, 0.03, 0.025, 0.017], n=8)
     for k in range(4):                                                          # the web: laces from the thumb to the first finger
         y = 0.045 + k * 0.038
-        sweep(p, SUEDE, [(-0.187, y, 0.04), (-0.085, y + 0.02, 0.033)], 0.008, n=4)
+        sweep(p, WOOD, [(-0.187, y, 0.04), (-0.085, y + 0.02, 0.033)], 0.005, n=4)
     sweep(p, SUEDE, [(-0.19, 0.04, 0.045), (-0.19, 0.15, 0.052), (-0.14, 0.2, 0.05), (-0.09, 0.21, 0.04)], 0.009, n=4)
     block(p, SUEDE, (-0.09, -0.175, 0.004), (0.055, -0.125, 0.052), cut=0.012)
     block(p, "wood_dark", (-0.05, -0.172, 0.05), (0.015, -0.13, 0.058), cut=0.006)
@@ -174,12 +177,13 @@ def golf_club():
     sweep(p, STEEL, [(-0.32, 0, 0.0125), (0.47, 0, 0.016)], [0.0075, 0.006], n=6)
 
     def driver(q):
-        sweep(q, IRON, [(0.455, 0, 0.016), (0.505, 0.008, 0.022)], 0.009, n=6)
-        rings = [(0.482, 0.022, 0.014, 0.018, 0.022), (0.498, 0.048, 0.029, 0.022, 0.03), (0.54, 0.052, 0.03, 0.022, 0.03),
-                 (0.566, 0.042, 0.027, 0.02, 0.029)]
-        tube(q, IRON, "x", rings, n=10)
-        block(q, STEEL, (0.562, -0.016, 0.009), (0.572, 0.056, 0.05), cut=0.004)
-        block(q, WHITE, (0.522, 0.015, 0.058), (0.534, 0.027, 0.0615))
+        """Lying face up: the hosel at the heel and the head reaching out sideways to the toe."""
+        sweep(q, IRON, [(0.455, 0, 0.016), (0.49, 0.0, 0.022)], 0.009, n=6)
+        head = [(0.476, -0.014), (0.53, -0.014), (0.545, 0.02), (0.542, 0.078), (0.52, 0.106), (0.49, 0.1), (0.472, 0.066), (0.47, 0.016)]
+        prism(q, IRON, head, 0.0, 0.064, bevel=0.014)
+        prism(q, STEEL, [(0.488, 0.006), (0.524, 0.006), (0.528, 0.03), (0.524, 0.07), (0.492, 0.074), (0.484, 0.04)], 0.063, 0.066)
+        for y in (0.028, 0.04, 0.052):
+            sweep(q, IRON, [(0.494, y, 0.066), (0.518, y, 0.066)], 0.0018, n=4)
 
     def iron(q):
         sweep(q, STEEL, [(0.455, 0, 0.016), (0.51, 0.006, 0.017)], 0.0085, n=6)
@@ -206,6 +210,14 @@ def helmet_point(azimuth, level, inner):
 OPEN_FACE = (-45.0, -22.5, 0.0, 22.5)
 
 
+def _close_edges(bm, cells, corners, i, j, vert):
+    """Join the outside to the lining along every side of cell (i, j) that has no neighbouring cell (the crown's ring closes itself)."""
+    for k, neighbour in enumerate(((i, j - 1), ((i + 1) % 16, j), (i, j + 1), ((i - 1) % 16, j))):
+        a, b = corners[k], corners[(k + 1) % 4]
+        if neighbour not in cells and neighbour[1] != 5:
+            bm.faces.new((vert(*b, False), vert(*a, False), vert(*a, True, bm), vert(*b, True, bm)))
+
+
 def helmet_shell(p):
     """A thick shell, open underneath and at the face; the same grid inside and out, joined along every open edge."""
     azimuths = [-180 + k * 22.5 for k in range(16)]
@@ -223,11 +235,7 @@ def helmet_shell(p):
         corners = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
         bm.faces.new([vert(a, b, False) for a, b in corners])
         lining.faces.new([vert(a, b, True) for a, b in reversed(corners)])
-        neighbours = [(i, j - 1), ((i + 1) % 16, j), (i, j + 1), ((i - 1) % 16, j)]
-        for k, neighbour in enumerate(neighbours):
-            a, b = corners[k], corners[(k + 1) % 4]
-            if neighbour not in cells and neighbour[1] != 5:
-                bm.faces.new((vert(*b, False), vert(*a, False), vert(*a, True, bm), vert(*b, True, bm)))
+        _close_edges(bm, cells, corners, i, j, vert)
     for inner in (False, True):
         ring = [vert(i, 5, inner) for i in range(16)]
         (lining if inner else bm).faces.new(ring[::-1] if inner else ring)
@@ -238,9 +246,8 @@ def football_helmet():
     """A hollow football helmet sized to the people's heads: a round blue shell, a white crown stripe, ear holes and a bar face mask."""
     p = Prop("GS_FootballHelmet_01")
     helmet_shell(p)
-    stripe = [(0, -0.147, 0.17), (0, -0.114, 0.215), (0, -0.051, 0.243), (0, 0.04, 0.244), (0, 0.112, 0.214), (0, 0.141, 0.17),
-              (0, 0.148, 0.115)]
-    sweep(p, WHITE, stripe, 0.0085, n=4)
+    crown = [helmet_point(0, level, False) for level in (3, 4, 5)] + [helmet_point(180, level, False) for level in (5, 4, 3, 2)]
+    sweep(p, WHITE, [(x, y * 1.03, z + 0.004) for x, y, z in crown], 0.0085, n=4)     # along the shell's own middle ridge, just proud of it
     for side in (-1, 1):
         lathe(p, BLACK, [(side * 0.135, 0.028), (side * 0.148, 0.024)], centre=(0.01, 0.09), axis="x", n=10)
         lathe(p, STEEL, [(side * 0.148, 0.008), (side * 0.156, 0.006)], centre=(0.01, 0.09), axis="x", n=6)
@@ -260,12 +267,13 @@ def hockey_stick():
     block(p, WOOD, (-0.76, -0.012, 0.002), (0.55, 0.018, 0.027), cut=0.004)
     block(p, BLACK, (-0.55, -0.0126, 0.0015), (0.35, 0.0186, 0.0275), cut=0.0042)
     block(p, WHITE, (-0.762, -0.015, 0.0), (-0.68, 0.021, 0.029), cut=0.006)
-    blade = [(0.54, 0.018), (0.54, -0.012), (0.62, -0.038), (0.72, -0.072), (0.81, -0.093), (0.873, -0.104), (0.868, -0.05), (0.79, -0.028),
-             (0.7, -0.004), (0.61, 0.022)]
+    blade = [(0.54, 0.018), (0.54, -0.012), (0.584, -0.03), (0.596, -0.067), (0.675, -0.138), (0.777, -0.22), (0.815, -0.222), (0.822, -0.172),
+             (0.722, -0.085), (0.635, -0.022), (0.6, 0.018)]
     prism(p, WOOD, blade, 0.004, 0.025, bevel=0.003)
-    for k in range(5):
-        x, y = 0.67 + k * 0.038, -0.056 - k * 0.0105
-        sweep(p, WHITE, [(x + 0.006, y - 0.0085, 0.0258), (x + 0.026, y + 0.0385, 0.0258)], 0.0065, n=4)
+    for k in range(5):                                                          # tape wound round the blade, across it
+        x, y = 0.662 + k * 0.026, -0.078 - k * 0.023
+        band = [(x - 0.023, y - 0.026), (x - 0.0142, y - 0.0339), (x + 0.0262, y + 0.0211), (x + 0.0174, y + 0.029)]
+        prism(p, WHITE, band, 0.0246, 0.0262)
     return p
 
 
@@ -300,10 +308,10 @@ def skateboard():
 def tennis_racket():
     """A racket lying flat: an oval hoop, a grid of thin strings you can see through, a split throat and a wrapped eight-sided grip."""
     p = Prop("GS_TennisRacket_01")
-    hx, hy, cy, z = 0.129, 0.169, 0.17, 0.0105
-    hoop = [(hx * cos(2 * pi * k / 20), cy + hy * sin(2 * pi * k / 20), z) for k in range(16)]
+    hx, hy, cy, z = 0.129, 0.169, 0.17, 0.0135
+    hoop = [(hx * cos(2 * pi * k / 20), cy + hy * sin(2 * pi * k / 20), z) for k in range(20)]
     sweep(p, BLUE, hoop, 0.0105, n=4, closed=True)
-    sweep(p, BLACK, hoop[2:7], 0.0112, n=4)
+    sweep(p, BLACK, hoop[2:9], 0.0112, n=4)
     for k in range(-4, 5):
         x = k * 0.024
         half = hy * (1 - (x / hx) ** 2) ** 0.5 * 0.97

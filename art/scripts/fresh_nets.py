@@ -83,10 +83,37 @@ def soccer_goal():
     return p
 
 
+def arc(half, depth, z, steps=14):
+    """A rounded back line from one post to the other, `depth` behind the mouth: a flattened half oval."""
+    points = []
+    for k in range(steps + 1):
+        a = pi * k / steps
+        c, s = cos(a), sin(a)
+        points.append((-half * abs(c) ** 0.6 * (1 if c > 0 else -1), depth * s ** 0.6, z))
+    return points
+
+
 @piece("HockeyGoal")
 def hockey_goal():
+    """A hockey goal: red posts and crossbar, a rounded base and a shallower rounded top frame, the net hung between them."""
     p = Prop("GS_HockeyGoal_01")
-    goal(p, RED, 0.915, 1.22, 1.0, 0.55, 0.035, 0.15)
+    half, height, radius = 0.915, 1.22, 0.035
+    for s in (-1, 1):
+        sweep(p, RED, [(s * half, 0, 0), (s * half, 0, height)], radius, n=8)
+    sweep(p, RED, [(-half - radius, 0, height), (half + radius, 0, height)], radius, n=8)
+    ground, top = arc(half, 0.95, radius * 0.6), arc(half, 0.45, height)
+    sweep(p, RED, ground, radius * 0.6, n=6)
+    sweep(p, RED, top, radius * 0.6, n=6)
+    sweep(p, RED, [top[7], ground[7]], radius * 0.45, n=6)
+    for k in range(1, len(ground) - 1):
+        if k != 7:                                                          # the middle strut stands there
+            cord(p, WHITE, [top[k], ground[k]], 0.0045)
+        cord(p, WHITE, [(top[k][0], 0, height), top[k]], 0.0045)
+    for level in range(1, 7):
+        t = level / 7
+        cord(p, WHITE, [tuple(a + (b - a) * t for a, b in zip(low, high)) for low, high in zip(ground, top)], 0.0042)
+    for y in (0.15, 0.3):
+        cord(p, WHITE, [(-half * 0.93, y, height), (half * 0.93, y, height)], 0.0042)
     return p
 
 

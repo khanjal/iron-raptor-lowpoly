@@ -108,10 +108,11 @@ PLIER_GRIP = [(-0.04, -0.0075), (-0.062, -0.0155), (-0.097, -0.0305), (-0.1031, 
 @piece("Pliers")
 def pliers():
     p = Prop("GT_Pliers_01")
+    narrow = lambda x, y: (x, y * 0.7 if x < -0.01 else y)      # closed jaws, so the handles are nearly closed too
     for side, lift in ((1, 0.0), (-1, 0.002)):                   # the halves sit on two levels, as they do at the joint
-        half = [(x, side * y) for x, y in PLIER_HANDLE]
+        half = [narrow(x, side * y) for x, y in PLIER_HANDLE]
         jaw = [(x, side * y) for x, y in PLIER_JAW]
-        grip = [(x, side * y) for x, y in PLIER_GRIP]
+        grip = [narrow(x, side * y) for x, y in PLIER_GRIP]
         prism(p, IRON, half, 0.001 + lift, 0.012 + lift, bevel=0.0015)
         prism(p, STEEL, jaw, 0.0016 + lift, 0.0114 + lift, bevel=0.0012)
         prism(p, RUBBER, grip, 0.0, 0.0155 + lift / 4, bevel=0.0035)
@@ -120,15 +121,15 @@ def pliers():
     return p
 
 
-def saw_blade(teeth=12):
-    """The blade's outline: a straight back falling to the toe, and large teeth along the front edge."""
+def saw_blade(teeth=22):
+    """The blade's outline: a straight back falling to the toe, and teeth along the front edge, their cutting faces toward the toe."""
     heel, toe = -0.205, 0.31
     step = (toe - heel) / teeth
     pts = [(heel, 0.048), (toe - 0.012, 0.022), (toe, 0.008)]
     for k in range(teeth):
         x = toe - k * step
-        edge = -0.022 - 0.027 * k / teeth
-        pts += [(x, edge), (x - step * 0.3, edge - 0.022)]
+        edge = -0.031 - 0.027 * k / teeth
+        pts += [(x, edge), (x - step * 0.3, edge - 0.013)]
     pts.append((heel, -0.05))
     return pts
 
@@ -206,8 +207,8 @@ def rake():
 def axe():
     p = Prop("GT_Axe_01")
     z = 0.0225
-    tube(p, WOOD, "x", [(-0.43, 0.017, 0.016, -0.012, z), (-0.415, 0.022, 0.018, -0.008, z), (-0.385, 0.013, 0.013, 0.004, z),
-                        (-0.25, 0.015, 0.014, 0.01, z), (-0.02, 0.0125, 0.012, 0.0, z), (0.22, 0.013, 0.012, -0.008, z),
+    tube(p, WOOD, "x", [(-0.43, 0.017, 0.016, 0.012, z), (-0.415, 0.022, 0.018, 0.008, z), (-0.385, 0.013, 0.013, -0.004, z),
+                        (-0.25, 0.015, 0.014, -0.01, z), (-0.02, 0.0125, 0.012, 0.0, z), (0.22, 0.013, 0.012, 0.008, z),
                         (0.33, 0.016, 0.015, 0.0, z), (0.406, 0.015, 0.014, 0.0, z)])
     cheeks = [(-0.07, 0.342, 0.4, 0.019), (-0.062, 0.338, 0.403, 0.0225), (-0.022, 0.342, 0.4, 0.0225),
               (0.022, 0.344, 0.402, 0.0225), (0.052, 0.336, 0.414, 0.012), (0.09, 0.31, 0.436, 0.006)]
@@ -273,8 +274,8 @@ def toolbox():
     tray(p)
     with p.part("Lid", pivot=(0, 0.11, 0.14), kind="hinge", axis="x", limit=-110):
         lid(p)
-    p.slot("Inside", (0, 0, 0.052), (0.46, 0.19, 0.082))           # under the tray, the box's whole floor
-    p.slot("Tray", (-0.12, 0.054, 0.114), (0.22, 0.07, 0.028))     # one of the tray's two bays (the handle is over them)
+    p.slot("Inside", (0, 0, 0.01), (0.46, 0.19, 0.083))            # the box's floor, under the tray
+    p.slot("Tray", (-0.155, 0.054, 0.099), (0.15, 0.07, 0.028))    # the floor of the tray's left bay, clear of the handle's post
     return p
 
 

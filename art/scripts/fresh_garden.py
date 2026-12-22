@@ -39,14 +39,14 @@ def blade_ring(x, z, half):
 def hoe():
     """A draw hoe resting on its cutting edge and the end of its handle, so the blade shows its 75 degrees to the handle."""
     p = Prop("GT_Hoe_01")
-    rise = lambda x: 0.014 + 0.108 * (x + 0.75) / 1.42
+    rise = lambda x: 0.0149 + 0.1073 * (x + 0.75) / 1.42
     sweep(p, WOOD, [(-0.745, 0, rise(-0.745)), (0.67, 0, rise(0.67))], [0.0145, 0.0125], n=8)
     sweep(p, "rubber", [(-0.75, 0, rise(-0.75)), (-0.6, 0, rise(-0.6))], 0.0162, n=8)
     sweep(p, IRON, [(0.64, 0, rise(0.64)), (0.69, 0, rise(0.69))], 0.0165, n=8)
-    sweep(p, IRON, [(0.685, 0, rise(0.685)), (0.718, 0, 0.14), (0.735, 0, 0.115)], 0.009, n=6)
-    # the blade, 75 degrees down from the handle
-    top, edge = (0.732, 0.122), (0.753, 0.004)
-    skin(p, IRON, [blade_ring(*top, 0.041), blade_ring(0.741, 0.072, 0.075), blade_ring(*edge, 0.075)])
+    sweep(p, IRON, [(0.685, 0, rise(0.685)), (0.728, 0, 0.142), (0.752, 0, 0.117)], 0.009, n=6)
+    # the blade, about 75 degrees to the handle, its edge coming back toward the user as on a draw hoe
+    top, edge = (0.752, 0.122), (0.722, 0.0)
+    skin(p, IRON, [blade_ring(*top, 0.041), blade_ring(0.74, 0.072, 0.075), blade_ring(*edge, 0.075)])
     return p
 
 
@@ -55,11 +55,9 @@ def hose_coil():
     """A garden hose coiled flat in four turns, the colour alternating turn by turn, ending in a brass nozzle."""
     p = Prop("GT_HoseCoil_01")
     cx = -0.1
-    for k, (radius, z) in enumerate(((0.207, 0.0175), (0.196, 0.049), (0.202, 0.08), (0.175, 0.106))):
+    for k, (radius, z) in enumerate(((0.205, 0.0178), (0.197, 0.047), (0.202, 0.075), (0.192, 0.102))):
         points = [(cx + radius * cos(2 * pi * i / 12), radius * 1.03 * sin(2 * pi * i / 12), z + 0.002 * (i % 2)) for i in range(12)]
-        sweep(p, "leaf_dark" if k % 2 else "corn_green", points, 0.0178 if k < 3 else 0.0155, n=5, closed=True)
-    # the core the turns are wound round
-    lathe(p, "shadow", [(0.0, 0.13), (0.012, 0.155), (0.02, 0.155), (0.024, 0.1), (0.03, 0.001)], centre=(cx, 0), n=10)
+        sweep(p, "leaf_dark" if k % 2 else "corn_green", points, 0.0178, n=5, closed=True)
     sweep(p, "corn_green", [(cx + 0.14, -0.155, 0.018), (cx + 0.24, -0.11, 0.018), (cx + 0.29, -0.02, 0.018), (cx + 0.33, 0.0, 0.018)], 0.0145, n=6)
     tube(p, BRASS, "x", [(cx + 0.32, 0.0175, 0.0175, 0, 0.0182), (cx + 0.345, 0.018, 0.018, 0, 0.0182), (cx + 0.355, 0.012, 0.012, 0, 0.0182),
                          (cx + 0.4, 0.014, 0.014, 0, 0.0182), (cx + 0.425, 0.007, 0.007, 0, 0.0182)], n=8)
@@ -71,7 +69,7 @@ def pitchfork():
     """A four-tine pitchfork standing on its points, the tines curving forward."""
     p = Prop("GT_Pitchfork_01")
     for x in (-0.09, -0.03, 0.03, 0.09):
-        sweep(p, IRON, [(x, -0.017, 0.0018), (x, 0.004, 0.09), (x, 0.012, 0.2), (x, 0.0, 0.31)], [0.0025, 0.005, 0.0065, 0.007], n=5)
+        sweep(p, IRON, [(x, -0.017, 0.0005), (x, 0.004, 0.09), (x, 0.012, 0.2), (x, 0.0, 0.31)], [0.0025, 0.005, 0.0065, 0.007], n=5)
     tube(p, IRON, "x", [(-0.1, 0.009, 0.009, 0, 0.312), (0.1, 0.009, 0.009, 0, 0.312)], n=6)
     sweep(p, IRON, [(0, 0, 0.31), (0, 0, 0.37)], [0.012, 0.011], n=8)
     lathe(p, IRON, [(0.36, 0.013), (0.38, 0.018), (0.5, 0.0165)], n=8)
@@ -96,7 +94,7 @@ def pruning_shears():
         blade = [(-0.004, 0.006), (0.004, -0.012), (0.04, -0.018), (0.075, -0.015), (0.098, -0.003), (0.07, -0.001), (0.03, 0.006)]
         prism(p, IRON, arm, 0.0078, 0.0138, bevel=0.001)
         prism(p, STEEL, blade, 0.0084, 0.0126, bevel=0.001)
-        prism(p, RED, [(x, -y) for x, y in grip], 0.0078, 0.015, bevel=0.0028)
+        prism(p, RED, [(x, -y) for x, y in grip], 0.0092, 0.0156, bevel=0.0028)
         lathe(p, STEEL, [(0.0136, 0.0065), (0.0150, 0.0065)], n=8)
     return p
 
@@ -170,8 +168,8 @@ def sprinkler():
     block(p, YELLOW, (0.14, -0.016, 0.01), (0.19, 0.016, 0.05), cut=0.006)
     tube(p, BRASS, "x", [(-0.19, 0.016, 0.016, 0, 0.032), (-0.176, 0.019, 0.019, 0, 0.032), (-0.162, 0.013, 0.013, 0, 0.032)], n=8)
     with p.part("SprayBar", pivot=(0, 0, 0.042), kind="hinge", axis="x", limit=35):
-        tube(p, STEEL, "x", [(-0.119, 0.008, 0.008, 0, 0.042), (-0.07, 0.011, 0.011, 0, 0.044), (0.09, 0.011, 0.011, 0, 0.044),
-                             (0.139, 0.008, 0.008, 0, 0.042)], n=8)
+        tube(p, STEEL, "x", [(-0.1199, 0.008, 0.008, 0, 0.042), (-0.07, 0.011, 0.011, 0, 0.044), (0.09, 0.011, 0.011, 0, 0.044),
+                             (0.1399, 0.008, 0.008, 0, 0.042)], n=8)
         for k in range(8):
             x = -0.066 + k * 0.022
             lathe(p, "black", [(0.052, 0.0048), (0.069, 0.003)], centre=(x, 0), n=6)
@@ -195,7 +193,7 @@ def watering_can():
     sweep(p, IRON, [(0.358, 0, 0.279)] + face, [0.012, 0.016, 0.043, 0.046], n=10)
     sweep(p, IRON, [(-0.085, 0, 0.255), (-0.07, 0, 0.32), (-0.02, 0, 0.343), (0.05, 0, 0.32), (0.085, 0, 0.255)], 0.008, n=6)
     sweep(p, IRON, [(-0.1, 0, 0.23), (-0.165, 0, 0.21), (-0.174, 0, 0.11), (-0.11, 0, 0.055)], 0.01, n=6)
-    p.slot("Inside", (0, 0, 0.13), (0.15, 0.13, 0.22))
+    p.slot("Inside", (0, 0, 0.012), (0.15, 0.13, 0.23))
     return p
 
 

@@ -4,6 +4,7 @@ No globe with poles and no strips laid on top: each ball is built so its faces' 
 surface in another colour. Run through tools/build_site_assets.py, group "fresh_balls".
 """
 
+import itertools
 import math
 import sys
 from pathlib import Path
@@ -121,6 +122,35 @@ def _sphere_face(p, colour, directions, radius, centre):
     _face(p, colour, [centre + q * radius for q in directions], centre)
 
 
+def _bb_oval(th):
+    return math.radians(48 + 10 * math.cos(2 * th))                  # wide along the equator, narrow towards the top
+
+
+def _bb_corner(f, target, sx, sz, sw):
+    """A point of one quarter: f runs over the top from the front seam (0) to the back one (1); target(theta) is the angle from the side's middle."""
+    rho = 0.8
+    for _ in range(10):
+        lo = math.asin(min(1.0, sw / math.sin(rho)))
+        th = lo + f * (math.pi - 2 * lo)
+        rho = target(th)
+    return Vector((sx * math.cos(rho), math.sin(rho) * math.cos(th), sz * math.sin(rho) * math.sin(th)))
+
+
+def _bb_quarter(p, rows, corner, sx, sz, R, c, steps):
+    """The bands of one quarter of the ball, and its share of the equator seam at the front and back."""
+    g = [[corner(k / steps, row, sx, sz) for k in range(steps + 1)] for row in rows]
+    for n, (a, b) in enumerate(zip(g, g[1:])):
+        colour = "black" if n == 3 else "basket_orange"
+        for k in range(steps):
+            _sphere_face(p, colour, [a[k], a[k + 1], b[k + 1], b[k]], R, c)
+
+
+def _bb_equator(p, rows, corner, sx, R, c):
+    for f in (0, 1):                                                 # the equator seam, front and back
+        for a, b in zip(rows, rows[1:]):
+            _sphere_face(p, "black", [corner(f, a, sx, 1), corner(f, b, sx, 1), corner(f, b, sx, -1), corner(f, a, sx, -1)], R, c)
+
+
 @piece("Basketball")
 def basketball():
     """Eight orange panels: a seam round the equator, one round the middle from top to bottom, and on each side an oval seam that bows in at the front."""
@@ -129,29 +159,15 @@ def basketball():
     c = Vector((0, 0, R))
     w = 0.034                                                        # half a seam, as an angle
     sw, first, last = math.sin(w), w, math.pi / 2 - w
-    def oval(th):
-        return math.radians(48 + 10 * math.cos(2 * th))              # wide along the equator, narrow towards the top
     def corner(f, target, sx, sz):
-        """A point of one quarter: f runs over the top from the front seam (0) to the back one (1); target(theta) is the angle from the side's middle."""
-        rho = 0.8
-        for _ in range(10):
-            lo = math.asin(min(1.0, sw / math.sin(rho)))
-            th = lo + f * (math.pi - 2 * lo)
-            rho = target(th)
-        return Vector((sx * math.cos(rho), math.sin(rho) * math.cos(th), sz * math.sin(rho) * math.sin(th)))
-    rows = [lambda th, s=s: first + s * (oval(th) - w - first) for s in (0, 1 / 3, 2 / 3, 1)]
-    rows += [lambda th, s=s: oval(th) + w + s * (last - oval(th) - w) for s in (0, 1 / 3, 2 / 3, 1)]
+        return _bb_corner(f, target, sx, sz, sw)
+    rows = [lambda th, s=s: first + s * (_bb_oval(th) - w - first) for s in (0, 1 / 3, 2 / 3, 1)]
+    rows += [lambda th, s=s: _bb_oval(th) + w + s * (last - _bb_oval(th) - w) for s in (0, 1 / 3, 2 / 3, 1)]
     J = 8
     for sx in (1, -1):
         for sz in (1, -1):
-            g = [[corner(k / J, row, sx, sz) for k in range(J + 1)] for row in rows]
-            for n, (a, b) in enumerate(zip(g, g[1:])):
-                colour = "black" if n == 3 else "basket_orange"
-                for k in range(J):
-                    _sphere_face(p, colour, [a[k], a[k + 1], b[k + 1], b[k]], R, c)
-        for f in (0, 1):                                             # the equator seam, front and back
-            for a, b in zip(rows, rows[1:]):
-                _sphere_face(p, "black", [corner(f, a, sx, 1), corner(f, b, sx, 1), corner(f, b, sx, -1), corner(f, a, sx, -1)], R, c)
+            _bb_quarter(p, rows, corner, sx, sz, R, c, J)
+        _bb_equator(p, rows, corner, sx, R, c)
     top = lambda th: last
     for sz in (1, -1):                                               # the seam from top to bottom
         for k in range(J):
@@ -161,6 +177,18 @@ def basketball():
         _sphere_face(p, "black", [corner(f, top, 1, 1), corner(f, top, -1, 1), corner(f, top, -1, -1), corner(f, top, 1, -1)], R, c)
     exact(p, 0.245, 0.245, 0.245)
     return p
+
+
+def _soccer_panels(ico, near, third):
+    """The 12 pentagons and 20 hexagons as (colour, corner keys in order round the panel)."""
+    def ordered(keys, axis):
+        _, u, v = _basis(axis)
+        return sorted(keys, key=lambda k: math.atan2(third(*k).dot(v), third(*k).dot(u)))
+    panels = [("black", ordered([(i, j) for j in near[i]], ico[i])) for i in range(12)]
+    for i, j, k in itertools.combinations(range(12), 3):
+        if j in near[i] and k in near[i] and k in near[j]:
+            panels.append(("label_white", ordered([(i, j), (j, i), (j, k), (k, j), (k, i), (i, k)], ico[i] + ico[j] + ico[k])))
+    return panels
 
 
 @piece("Soccerball")
@@ -174,15 +202,7 @@ def soccerball():
     edge = min((ico[0] - q).length for q in ico[1:])
     near = [[j for j, q in enumerate(ico) if abs((v - q).length - edge) < 1e-4] for v in ico]
     third = lambda i, j: ((ico[i] * 2 + ico[j]) / 3).normalized()
-    def ordered(keys, axis):
-        _, u, v = _basis(axis)
-        return sorted(keys, key=lambda k: math.atan2(third(*k).dot(v), third(*k).dot(u)))
-    panels = [("black", ordered([(i, j) for j in near[i]], ico[i])) for i in range(12)]
-    for i in range(12):
-        for j in near[i]:
-            for k in near[i]:
-                if i < j < k and k in near[j]:
-                    panels.append(("label_white", ordered([(i, j), (j, i), (j, k), (k, j), (k, i), (i, k)], ico[i] + ico[j] + ico[k])))
+    panels = _soccer_panels(ico, near, third)
     at_corner, along_edge = {}, {}
     for colour, keys in panels:
         middle = sum((third(*k) for k in keys), Vector()).normalized()
@@ -232,6 +252,37 @@ def _one_seam(p, radius, leather, seam, halves, per_half, across):
             _sphere_face(p, leather, [turn(q) for q in quad], radius, c)
 
 
+def _by_length(point, samples=2000):
+    """on_curve(u): the closed curve `point` by its length, starting at one panel's end; also returns the whole length."""
+    fine = [point(-math.pi / 4 + math.tau * k / samples) for k in range(samples + 1)]
+    run = [0.0]
+    for q, r in zip(fine, fine[1:]):
+        run.append(run[-1] + (r - q).length)
+    length = run[-1]
+
+    def on_curve(u):
+        u %= length
+        lo, hi = 0, len(run) - 1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            lo, hi = (mid, hi) if run[mid] <= u else (lo, mid)
+        f = (u - run[lo]) / (run[hi] - run[lo])
+        return fine[lo].slerp(fine[hi], f)
+    return on_curve, length
+
+
+def _panel_strip(p, edge, first, pairs, count, across, R, c):
+    """One dogbone panel between its two stitched edges, running from one of its ends to the other."""
+    rows = [[edge[(first + 2 * k) % count].slerp(edge[(first - 2 * k) % count], j / across) for j in range(across + 1)] for k in range(pairs // 2 + 1)]
+    for k, (r0, r1) in enumerate(zip(rows, rows[1:])):
+        for j in range(1, across - 1):
+            _sphere_face(p, "label_white", [r0[j], r0[j + 1], r1[j + 1], r1[j]], R, c)
+        for j0, j1, mid in ((0, 1, edge[(first + 2 * k + 1) % count]), (across, across - 1, edge[(first - 2 * k - 1) % count])):
+            _sphere_face(p, "label_white", [r0[j0], mid, r0[j1]], R, c)
+            _sphere_face(p, "label_white", [mid, r1[j0], r1[j1]], R, c)
+            _sphere_face(p, "label_white", [mid, r1[j1], r0[j1]], R, c)
+
+
 @piece("Baseball")
 def baseball():
     """The two dogbone panels, a thin seam sunk along their one curve and pairs of short red stitches slanting across it in a V."""
@@ -242,19 +293,7 @@ def baseball():
     h = 2 * math.sqrt(a * b)
     def point(t):
         return Vector((a * math.cos(t) + b * math.cos(3 * t), a * math.sin(t) - b * math.sin(3 * t), h * math.sin(2 * t))).normalized()
-    fine = [point(-math.pi / 4 + math.tau * k / 2000) for k in range(2001)]       # the curve by its length, from one panel's end
-    run = [0.0]
-    for q, r in zip(fine, fine[1:]):
-        run.append(run[-1] + (r - q).length)
-    length = run[-1]
-    def on_curve(u):
-        u %= length
-        lo, hi = 0, len(run) - 1
-        while hi - lo > 1:
-            mid = (lo + hi) // 2
-            lo, hi = (mid, hi) if run[mid] <= u else (lo, mid)
-        f = (u - run[lo]) / (run[hi] - run[lo])
-        return fine[lo].slerp(fine[hi], f)
+    on_curve, length = _by_length(point)
     def beside(u, off):
         """The point `off` (an angle, signed) to one side of the curve at length u."""
         q = on_curve(u)
@@ -278,16 +317,8 @@ def baseball():
             _sphere_face(p, "cloth_red" if i % 2 == 0 else "label_white", [low[0], low[1], outer[side][(i + 1) % count], outer[side][i]], R, c)
     across = 6
     north = 1 if beside(length / 4, 0.1).z > on_curve(length / 4).z else -1     # at the top of the curve
-    for side, first in ((north, 0), (-north, count // 4)):           # each panel runs from one of its ends to the other
-        edge = outer[side]
-        rows = [[edge[(first + 2 * k) % count].slerp(edge[(first - 2 * k) % count], j / across) for j in range(across + 1)] for k in range(pairs // 2 + 1)]
-        for k, (r0, r1) in enumerate(zip(rows, rows[1:])):
-            for j in range(1, across - 1):
-                _sphere_face(p, "label_white", [r0[j], r0[j + 1], r1[j + 1], r1[j]], R, c)
-            for j0, j1, mid in ((0, 1, edge[(first + 2 * k + 1) % count]), (across, across - 1, edge[(first - 2 * k - 1) % count])):
-                _sphere_face(p, "label_white", [r0[j0], mid, r0[j1]], R, c)
-                _sphere_face(p, "label_white", [mid, r1[j0], r1[j1]], R, c)
-                _sphere_face(p, "label_white", [mid, r1[j1], r0[j1]], R, c)
+    for side, first in ((north, 0), (-north, count // 4)):
+        _panel_strip(p, outer[side], first, pairs, count, across, R, c)
     exact(p, 0.074, 0.074, 0.074)
     return p
 
@@ -306,7 +337,6 @@ def football():
     """An American football on its side: a pointed body of four leather panels, a white stripe near each end and laces seated on the top seam."""
     p = Prop("GS_Football_01")
     L, R, half = 0.28, 0.085, 0.0019
-    c = Vector((0, 0, R))
     def rad(x):
         return R * max(0.0, 1 - (2 * x / L) ** 2) ** 0.72
     def at(x, angle):
@@ -339,6 +369,33 @@ def football():
     return p
 
 
+def _volley_end(p, colour, face, strip, us, vs, at, R, c):
+    """The side that meets the next face's strip ends: it takes that face's corners, so the two faces share every point and nothing gapes."""
+    edge, inner = strip
+    a = b = 0
+    while a < len(us) - 1 or b < len(vs) - 1:
+        if b == len(vs) - 1 or (a < len(us) - 1 and us[a + 1] <= vs[b + 1]):
+            tri = [at(face, edge, us[a]), at(face, edge, us[a + 1]), at(face, inner, vs[b])]
+            a += 1
+        else:
+            tri = [at(face, edge, us[a]), at(face, inner, vs[b + 1]), at(face, inner, vs[b])]
+            b += 1
+        _sphere_face(p, colour, tri, R, c)
+
+
+def _volley_face(p, face, us, vs, at, R, c):
+    """One side of the cube: its three panels side by side, with the seam round each."""
+    for i, (u0, u1) in enumerate(zip(us, us[1:])):
+        panel = "label_blue" if i in (4, 5) else "paint_yellow"
+        colour = "fabric_grey" if i in (0, 3, 6, 9) else panel
+        if i in (0, len(us) - 2):
+            _volley_end(p, colour, face, (u0, u1) if i == 0 else (u1, u0), us, vs, at, R, c)
+            continue
+        for j, (v0, v1) in enumerate(zip(vs, vs[1:])):
+            _sphere_face(p, "fabric_grey" if j in (0, len(vs) - 2) else colour,
+                         [at(face, u0, v0), at(face, u1, v0), at(face, u1, v1), at(face, u0, v1)], R, c)
+
+
 @piece("Volleyball")
 def volleyball():
     """A cube blown round: each of the six sides is three parallel panels, and every side lies across its neighbours; a narrow seam round each panel."""
@@ -355,25 +412,7 @@ def volleyball():
         v[(axis + 2) % 3] = math.tan(b * math.pi / 4)
         return Vector(v).normalized()
     for face in range(6):
-        for i, (u0, u1) in enumerate(zip(us, us[1:])):
-            panel = "label_blue" if i in (4, 5) else "paint_yellow"
-            colour = "fabric_grey" if i in (0, 3, 6, 9) else panel
-            if i in (0, len(us) - 2):
-                # The side that meets the next face's strip ends: it takes that face's corners, so the two faces share every point and nothing gapes.
-                edge, inner = (u0, u1) if i == 0 else (u1, u0)
-                a = b = 0
-                while a < len(us) - 1 or b < len(vs) - 1:
-                    if b == len(vs) - 1 or (a < len(us) - 1 and us[a + 1] <= vs[b + 1]):
-                        tri = [at(face, edge, us[a]), at(face, edge, us[a + 1]), at(face, inner, vs[b])]
-                        a += 1
-                    else:
-                        tri = [at(face, edge, us[a]), at(face, inner, vs[b + 1]), at(face, inner, vs[b])]
-                        b += 1
-                    _sphere_face(p, colour, tri, R, c)
-                continue
-            for j, (v0, v1) in enumerate(zip(vs, vs[1:])):
-                _sphere_face(p, "fabric_grey" if j in (0, len(vs) - 2) else colour,
-                             [at(face, u0, v0), at(face, u1, v0), at(face, u1, v1), at(face, u0, v1)], R, c)
+        _volley_face(p, face, us, vs, at, R, c)
     exact(p, 0.213, 0.213, 0.213)
     return p
 
@@ -392,7 +431,7 @@ def golf_ball():
             cells.setdefault(tuple(round(v, 5) for v in q), []).append(mid)
     for key, corners in cells.items():
         axis, u, v = _basis(key)
-        corners.sort(key=lambda q: math.atan2(q.dot(v), q.dot(u)))
+        corners.sort(key=lambda q, u=u, v=v: math.atan2(q.dot(v), q.dot(u)))
         size = share * sum(axis.angle(q) for q in corners) / len(corners)
         rim = [axis * math.cos(size) + (q - axis * axis.dot(q)).normalized() * math.sin(size) for q in corners]
         for k in range(len(corners)):

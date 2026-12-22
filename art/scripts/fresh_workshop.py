@@ -74,10 +74,10 @@ def cord_reel():
     """A cord reel: a black tube stand with a carry handle, and a drum of orange cord between two spoked yellow discs that winds round."""
     p = Prop("GT_CordReel_01")
     for x in (-0.128, 0.128):
-        sweep(p, BLACK, [(x, -0.068, 0.012), (x, 0.068, 0.012)], 0.012, n=4)
+        sweep(p, BLACK, [(x, -0.068, 0.0085), (x, 0.068, 0.0085)], 0.012, n=4)
     for y in (-0.068, 0.068):
-        sweep(p, BLACK, [(-0.128, y, 0.012), (-0.045, y, 0.02), (0, y, 0.15), (0, y * 0.92, 0.3)], 0.009, n=4)
-        sweep(p, BLACK, [(0.128, y, 0.012), (0.045, y, 0.02), (0, y, 0.15)], 0.0085, n=4)
+        sweep(p, BLACK, [(-0.128, y, 0.0085), (-0.045, y, 0.02), (0, y, 0.15), (0, y * 0.92, 0.3)], 0.009, n=4)
+        sweep(p, BLACK, [(0.128, y, 0.0085), (0.045, y, 0.02), (0, y, 0.15)], 0.0085, n=4)
     tube(p, BLACK, "y", [(-0.072, 0.014, 0.014, 0, 0.315), (0.072, 0.014, 0.014, 0, 0.315)], n=8)
     for y in (-0.063, 0.063):
         sweep(p, BLACK, [(0, y, 0.29), (0, y, 0.318)], 0.009, n=6)
@@ -88,8 +88,13 @@ def cord_reel():
             lathe(p, IRON, [(y - 0.0085, 0.035), (y + 0.0085, 0.035)], centre=(0, 0.15), axis="y", n=8)
         wound = [(-0.043, 0.085), (-0.028, 0.101), (-0.014, 0.09), (0.0, 0.098), (0.014, 0.09), (0.028, 0.101), (0.043, 0.085)]
         lathe(p, CORD, wound, centre=(0, 0.15), axis="y", n=12)
-        sweep(p, CORD, [(0.02, 0.0, 0.249), (0.095, 0.01, 0.2), (0.11, 0.03, 0.12)], 0.007, n=5)
-        sweep(p, BLACK, [(0.075, -0.052, 0.19), (0.075, -0.058, 0.19)], 0.009, n=6)
+        sweep(p, CORD, [(0.02, 0.0, 0.249), (0.068, 0.008, 0.234), (0.092, 0.015, 0.208)], 0.007, n=5)
+        sweep(p, BLACK, [(0.088, 0.014, 0.213), (0.106, 0.018, 0.181)], 0.0125, n=8)                 # the plug, lying on the winding
+        sweep(p, BLACK, [(0.075, -0.054, 0.19), (0.075, -0.0565, 0.19)], 0.011, n=8)                # the winding knob
+        for x in (-0.042, 0.042):                                                                  # the sockets on the front face
+            lathe(p, BLACK, [(-0.0568, 0.019), (-0.054, 0.019)], centre=(x, 0.1), axis="y", n=10)
+            for dx in (-0.007, 0.007):
+                lathe(p, IRON, [(-0.0575, 0.003), (-0.056, 0.003)], centre=(x + dx, 0.1), axis="y", n=5)
     return p
 
 
@@ -99,7 +104,7 @@ def hand_truck():
     p = Prop("GT_HandTruck_01")
     for side in (-1, 1):
         y = side * 0.15
-        sweep(p, BLUE, [(-0.06, y, 0.02), (-0.06, y, 0.98), (-0.085, y, 1.06), (-0.14, y, 1.095)], 0.016, n=6)
+        sweep(p, BLUE, [(-0.06, y, 0.006), (-0.06, y, 0.98), (-0.085, y, 1.06), (-0.14, y, 1.095)], 0.016, n=6)
         sweep(p, BLACK, [(-0.1, y, 1.07), (-0.16, y, 1.1)], 0.019, n=8)
         sweep(p, BLUE, [(-0.06, y, 0.17), (-0.06, y * 0.95, 0.1)], 0.012, n=4)
     for z in (0.03, 0.37, 0.66, 0.95):
@@ -129,7 +134,7 @@ def paint_can():
           0.003, n=4)
     with p.part("Lid", pivot=(0, 0, 0.176), kind="slide", axis="z", limit=0.1):
         lathe(p, STEEL, [(0.1762, 0.083), (0.184, 0.083), (0.187, 0.072), (0.183, 0.066), (0.183, 0.045), (0.188, 0.04)], n=12)
-    p.slot("Inside", (0, 0, 0.145), (0.13, 0.13, 0.05))
+    p.slot("Inside", (0, 0, 0.12), (0.13, 0.13, 0.05))
     return p
 
 
@@ -141,7 +146,6 @@ def rope_coil():
     for k, colour in enumerate(("tan", "hay", "tan")):
         points = [(cx + 0.133 * cos(2 * pi * i / 16), 0.133 * sin(2 * pi * i / 16), 0.016 + 0.029 * k + 0.002 * ((i + k) % 2)) for i in range(16)]
         sweep(p, colour, points, [0.0168 if i % 2 else 0.0148 for i in range(16)], n=5, closed=True)
-    lathe(p, "dark_brown", [(0.0, 0.11), (0.014, 0.125), (0.02, 0.11), (0.022, 0.001)], centre=(cx, 0), n=10)
     sweep(p, "tan", [(cx + 0.11, -0.085, 0.015), (cx + 0.19, -0.065, 0.0135), (cx + 0.245, -0.02, 0.0135)], 0.0135, n=6)
     lathe(p, "dark_brown", [(cx + 0.238, 0.0142), (cx + 0.252, 0.0142)], centre=(-0.023, 0.0137), axis="x", n=6)
     sweep(p, "hay", [(cx + 0.248, -0.022, 0.0135), (cx + 0.27, -0.005, 0.006)], [0.01, 0.002], n=4)

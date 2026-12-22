@@ -124,6 +124,15 @@ def rod(p, colour, a, b, radius, n=6):
     sweep(p, colour, [a, b], radius, n=n)
 
 
+def _heading(pts, i, closed):
+    """The direction of a path at its point i: halfway between the segment in and the segment out."""
+    here, count = pts[i], len(pts)
+    before = pts[i - 1] if closed or i else here
+    after = pts[(i + 1) % count] if closed or i < count - 1 else here
+    units = [d.normalized() if d.length else Vector() for d in (here - before, after - here)]
+    return (units[0] + units[1]).normalized()
+
+
 def sweep(p, colour, points, radius, n=4, closed=False):
     """A bar of n sides along a path of points; `radius` is one number or one per point. closed joins the end to the start."""
     pts = [Vector(q) for q in points]
@@ -131,10 +140,7 @@ def sweep(p, colour, points, radius, n=4, closed=False):
     radii = radius if isinstance(radius, (list, tuple)) else [radius] * count
     rings, side = [], None
     for i, here in enumerate(pts):
-        before = pts[i - 1] if closed or i else here
-        after = pts[(i + 1) % count] if closed or i < count - 1 else here
-        d0, d1 = (here - before), (after - here)
-        d = ((d0.normalized() if d0.length else Vector()) + (d1.normalized() if d1.length else Vector())).normalized()
+        d = _heading(pts, i, closed)
         if side is None:
             ref = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))
             side = d.cross(ref)

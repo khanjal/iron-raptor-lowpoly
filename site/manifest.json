@@ -19482,11 +19482,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 628,
+   "triangles": 716,
    "size": [
-    0.31,
+    0.307,
     0.063,
-    0.496
+    0.479
    ],
    "glb": "models/GS_BaseballGlove_01.glb",
    "thumb": "thumbs/GS_BaseballGlove_01.png",
@@ -19631,11 +19631,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 232,
+   "triangles": 200,
    "size": [
-    1.147,
-    0.06,
-    0.104
+    1.12,
+    0.067,
+    0.12
    ],
    "glb": "models/GS_GolfClub_01.glb",
    "thumb": "thumbs/GS_GolfClub_01.png",
@@ -19694,8 +19694,8 @@
    "triangles": 700,
    "size": [
     0.312,
-    0.25,
-    0.333
+    0.259,
+    0.336
    ],
    "glb": "models/GS_FootballHelmet_01.glb",
    "thumb": "thumbs/GS_FootballHelmet_01.png",
@@ -19738,11 +19738,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 316,
+   "triangles": 324,
    "size": [
-    1.635,
-    0.03,
-    0.13
+    1.584,
+    0.029,
+    0.243
    ],
    "glb": "models/GS_HockeyStick_01.glb",
    "thumb": "thumbs/GS_HockeyStick_01.png",
@@ -19892,7 +19892,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 604,
+   "triangles": 652,
    "size": [
     0.273,
     0.027,
@@ -19984,11 +19984,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 800,
+   "triangles": 1188,
    "size": [
     1.9,
     1.252,
-    1.052
+    1.0
    ],
    "glb": "models/GS_HockeyGoal_01.glb",
    "thumb": "thumbs/GS_HockeyGoal_01.png",
@@ -20072,14 +20072,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Net",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
      "part": "Headband and strap",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Net",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     },
     {
      "part": "Posts",
@@ -20115,14 +20115,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Net",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
      "part": "Tapes and antennae",
      "swatch": 104,
      "hex": "#F0EFE8"
+    },
+    {
+     "part": "Net",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     },
     {
      "part": "Posts",
@@ -20152,8 +20152,8 @@
    "interactive": false,
    "triangles": 136,
    "size": [
-    1.508,
-    0.15,
+    1.51,
+    0.151,
     0.15
    ],
    "glb": "models/GT_Hoe_01.glb",
@@ -20194,11 +20194,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 696,
+   "triangles": 600,
    "size": [
-    0.646,
-    0.123,
-    0.455
+    0.644,
+    0.121,
+    0.451
    ],
    "glb": "models/GT_HoseCoil_01.glb",
    "thumb": "thumbs/GT_HoseCoil_01.png",
@@ -20215,11 +20215,6 @@
      "part": "Alternate turns",
      "swatch": 50,
      "hex": "#4F7A32"
-    },
-    {
-     "part": "Centre",
-     "swatch": 44,
-     "hex": "#15131A"
     }
    ]
   },
@@ -20241,7 +20236,7 @@
    "triangles": 308,
    "size": [
     0.2,
-    1.729,
+    1.73,
     0.037
    ],
    "glb": "models/GT_Pitchfork_01.glb",
@@ -20280,7 +20275,7 @@
    "triangles": 332,
    "size": [
     0.195,
-    0.015,
+    0.016,
     0.098
    ],
    "glb": "models/GT_PruningShears_01.glb",
@@ -20395,14 +20390,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Blade",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
      "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Blade",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Socket",
@@ -20482,14 +20477,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Blade",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
      "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Blade",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Socket",
@@ -20675,14 +20670,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Head",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
      "part": "Handle",
      "swatch": 0,
      "hex": "#C9A06A"
+    },
+    {
+     "part": "Head",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
      "part": "Grip",
@@ -20710,7 +20705,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 352,
+   "triangles": 432,
    "size": [
     0.62,
     0.025,
@@ -20790,7 +20785,7 @@
    "size": [
     0.194,
     0.017,
-    0.089
+    0.062
    ],
    "glb": "models/GT_Pliers_01.glb",
    "thumb": "thumbs/GT_Pliers_01.png",
@@ -20804,14 +20799,14 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Grips",
-     "swatch": 15,
-     "hex": "#2E2E32"
-    },
-    {
      "part": "Jaws",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Grips",
+     "swatch": 15,
+     "hex": "#2E2E32"
     }
    ]
   },
@@ -21342,10 +21337,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 618,
+   "triangles": 790,
    "size": [
     0.273,
-    0.326,
+    0.329,
     0.16
    ],
    "glb": "models/GT_CordReel_01.glb",
@@ -21584,7 +21579,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 620,
+   "triangles": 544,
    "size": [
     0.416,
     0.092,
@@ -21600,11 +21595,6 @@
      "part": "Rope",
      "swatch": 35,
      "hex": "#C49A5E"
-    },
-    {
-     "part": "Core and binding",
-     "swatch": 36,
-     "hex": "#4A3322"
     },
     {
      "part": "Middle turn",
