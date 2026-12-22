@@ -671,57 +671,57 @@ def _people_paints():
 # The walk-through houses (art/scripts/houses.py): the section names, the same on every house that has the part.
 ROOF, BASE_WALLS = "Roof", "Base walls"
 SHUTTERS, PORCH_POSTS, GARAGE_DOOR = "Shutters", "Porch posts", "Garage door"
-ROOM_FLOORS = "Room floors"
+DOOR_AND_SHUTTERS = "Front door and shutters"
+ROOM_FLOORS, WET_FLOORS = "Room floors", "Kitchen and bath floors"
+HOUSE_FLOOR = "egg_brown"
 
 
-def _house(base, own, inside, floors, presets):
+def _house(base, own, inside, presets):
     """A house's paints: `own` [(section, swatch)] of its outside, then what every house has. presets: {name: (walls, trim, roof, door, {more})}."""
     parts = dict(own)
-    parts.update({WINDOW_FRAMES: "label_white", INSIDE_WALLS: inside, ROOM_DOORS: "wood_light", ROOM_FLOORS: floors})
+    door_part = next(section for section in parts if section.startswith(DOOR_PART))
+    parts.update({WINDOW_FRAMES: "label_white", INSIDE_WALLS: inside, ROOM_DOORS: "wood_light", ROOM_FLOORS: HOUSE_FLOOR})
     out = {}
     for name, (walls, trim, roof, door, *more) in presets.items():
-        colours = {OUTER_WALLS: walls, OUTER_TRIM: trim, ROOF: roof, DOOR_PART: door}
+        colours = {OUTER_WALLS: walls, OUTER_TRIM: trim, ROOF: roof, door_part: door}
         colours.update(*more)
         out[name] = {"set": {section: hexes for section, hexes in colours.items() if hexes}}
     return {"base": base, "parts": parts, "presets": out}
 
 
-def _outside(walls, trim, roof, door, base="brick"):
-    return [(OUTER_WALLS, walls), (OUTER_TRIM, trim), (ROOF, roof), (DOOR_PART, door), (BASE_WALLS, base)]
+def _outside(walls, trim, roof, door, base="brick", door_part=DOOR_PART):
+    return [(OUTER_WALLS, walls), (OUTER_TRIM, trim), (ROOF, roof), (door_part, door), (BASE_WALLS, base)]
 
 
 PAINTS.update({
-    "GB_House_Cape_01": _house("Blue", _outside("siding_blue", "paint_white", "shingle", "book_red") + [(SHUTTERS, "roof_green")], "wallpaper", "tan", {
+    "GB_House_Cape_01": _house("Blue", _outside("siding_blue", "paint_white", "shingle", "book_red") + [(SHUTTERS, "roof_green")], "wallpaper", {
         "Yellow": ("#E3CF8A", None, None, "#2F5A3A", {SHUTTERS: "#2B3A55"}),
         "White": ("#E9E7DF", "#BFC3C4", None, "#2F5F8F", {SHUTTERS: "#2E2E32"}),
         "Sage": ("#A8BDA0", None, "#5A4630", "#6B4A2E", {SHUTTERS: "#E6E2D6"}),
         "Barn red": ("#8E2F2A", None, "#3A3F4A", "#2B3A55", {SHUTTERS: "#2E2E32"}),
         "Weathered": ("#8B8578", None, None, "#D9A441", {SHUTTERS: "#2F5F8F", BASE_WALLS: "#7A5038"})}),
-    "GB_House_Ranch_01": _house("Sage", _outside("siding_green", "paint_white", "fabric_brown", "book_blue") + [(GARAGE_DOOR, "enamel_cream")], "linen",
-                                "wood_dark", {
+    "GB_House_Ranch_01": _house("Sage", _outside("siding_green", "paint_white", "fabric_brown", "book_blue", door_part=DOOR_AND_SHUTTERS) + [(GARAGE_DOOR, "enamel_cream")], "linen", {
         "Sand": ("#D6C29A", "#F1EDE2", "#5B4636", "#8E2F2A", {BASE_WALLS: "#8A5A44"}),
         "Slate": ("#8C9AA5", "#E9E7DF", "#3A3F4A", "#C9A23E", {BASE_WALLS: "#6E6F73", GARAGE_DOOR: "#E9E7DF"}),
         "Adobe": ("#C98E6B", "#EAE0CC", "#7A4A3A", "#2F5A3A", {BASE_WALLS: "#A8765A", GARAGE_DOOR: "#EAE0CC"}),
         "Charcoal": ("#56595E", "#DCD8CE", "#2E2E32", "#D9A441", {BASE_WALLS: "#8E5B4A", GARAGE_DOOR: "#8B8578"})}),
-    "GB_House_Bungalow_01": _house("Green", _outside("fabric_green", "horn_cream", "brown_coat", "barn_red") + [(PORCH_POSTS, "cream")], "wallpaper",
-                                   "wood_dark", {
+    "GB_House_Bungalow_01": _house("Green", _outside("fabric_green", "horn_cream", "brown_coat", "barn_red") + [(PORCH_POSTS, "cream")], "wallpaper", {
         "Ochre": ("#B9863B", "#EFE3C2", "#4A3A2E", "#3F5A40", {PORCH_POSTS: "#EFE3C2"}),
         "Clay": ("#9C5A44", "#E8D9B8", "#3A3F4A", "#2B3A55", {PORCH_POSTS: "#E8D9B8"}),
         "Bluestone": ("#5F7488", "#E6E2D6", "#2E2E32", "#B0552F", {PORCH_POSTS: "#E6E2D6"}),
         "Walnut": ("#6B4F3A", "#D9C8A0", "#3F4A38", "#8E2F2A", {BASE_WALLS: "#8B8578", PORCH_POSTS: "#D9C8A0"})}),
-    "GB_House_Colonial_01": _house("White", _outside("enamel_white", "paint_white", "metal_dark", "navy") + [(SHUTTERS, "pine")], "wallpaper",
-                                   "wood_dark", {
+    "GB_House_Colonial_01": _house("White", _outside("enamel_white", "paint_white", "metal_dark", "navy") + [(SHUTTERS, "pine")], "wallpaper", {
         "Colonial blue": ("#6F87A0", "#F1EFE8", "#3A3F4A", "#8E2F2A", {SHUTTERS: "#2E2E32"}),
         "Butter": ("#EBD58F", "#F4F1E6", "#5B4636", "#2F5A3A", {SHUTTERS: "#2B3A55"}),
         "Brick red": ("#9A4436", "#EAE4D4", "#2E2E32", "#1F2A44", {SHUTTERS: "#1F2A44", BASE_WALLS: "#6E6F73"}),
         "Gray": ("#A7A9A6", "#F6F5F0", "#4A4C52", "#B23A33", {SHUTTERS: "#2F4F3A"})}),
     "GB_House_Foursquare_01": _house("Yellow", _outside("siding_yellow", "paint_white", "roof_red", "fabric_brown", "rock")
-                                     + [(PORCH_POSTS, "enamel_white")], "linen", "wood_dark", {
+                                     + [(PORCH_POSTS, "enamel_white")], "linen", {
         "Olive": ("#8E8F5A", "#EFEAD8", "#4A3A2E", "#7A3428", {PORCH_POSTS: "#EFEAD8"}),
         "Powder blue": ("#A9C1D1", "#F4F3EE", "#4A4C52", "#2B3A55", {PORCH_POSTS: "#F4F3EE"}),
         "Terracotta": ("#C0785A", "#F0E4CF", "#3F4A38", "#2F5A3A", {PORCH_POSTS: "#F0E4CF"}),
         "Dove": ("#B9B5AA", "#FFFFFF", "#2E2E32", "#C9A23E", {PORCH_POSTS: "#FFFFFF", BASE_WALLS: "#7A5038"})}),
-    "GB_House_RowHouse_01": _house("Red brick", _outside("brick", "stucco", "rubber", "book_green", "rock"), "wallpaper", "wood_dark", {
+    "GB_House_RowHouse_01": _house("Red brick", _outside("brick", "stucco", "rubber", "book_green", "rock") + [(WET_FLOORS, "office_grey")], "wallpaper", {
         "Brownstone": ("#7A4E3C", "#C9A98A", "#2E2E32", "#2E2E32", {BASE_WALLS: "#5E3A2C"}),
         "Buff brick": ("#C9A66B", "#F1EDE2", "#4A4C52", "#8E2F2A"),
         "Painted white": ("#E9E6DC", "#A9A398", "#3A3F4A", "#2B3A55"),

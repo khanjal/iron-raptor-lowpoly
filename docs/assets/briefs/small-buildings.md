@@ -70,12 +70,14 @@ Sizes are between wall faces, in metres, east-west by front-back; ceiling 2.6; s
 
 ### GB_House_Ranch_01, as built
 18.0 x 8.6 with the garage, floor 0.18, hipped roof rising 0.42 in 1 with 0.6 overhang, brick to 0.75. Outer walls pale green, brown roof.
+- Front: a low cross gable (3.8 wide) over the picture window, a small entry porch with two square posts and a gable of its own, shutters on the bedroom windows (painted with the front door), one chimney through the roof over a fireplace on the living room's east wall.
+- Its own triangle limit is 14,000 (the other one storey houses: 12,000).
 - Bedrooms 3.44 x 3.54, 3.08 x 3.54 and 3.04 x 3.34, off a hall 6.64 x 1.08; two baths 1.68 x 3.34 behind it, each with a window.
 - Living room 6.68 x 4.74 with the picture window; kitchen 6.68 x 3.34 with the back door, open to it through a 2.4 gap.
 - Garage 4.04 x 8.20 with a tip-up door 2.7 wide, a ramp outside and a door from the kitchen.
 
 ### GB_House_Bungalow_01, as built
-8.6 x 12.5, floor 0.54, front gable rising 0.5 in 1 with 0.55 overhang and brackets; porch 6.0 wide and 2.4 deep with two tapered posts on brick piers and a gable of its own.
+8.6 x 12.5, floor 0.54, front gable rising 0.5 in 1 with 0.55 overhang and brackets; porch 6.0 wide and 2.4 deep with two tapered posts on brick piers and a gable of its own; a small attic window (dark, nothing to see into) in the front gable.
 - Living room 4.44 x 4.44, dining room 4.44 x 3.48, kitchen 4.44 x 3.94 in a row on the west side, with the back door.
 - On the east side: bedroom 3.64 x 4.04, hall 1.08 x 1.98, bath 2.44 x 1.98, bedroom 3.64 x 5.84.
 
@@ -85,12 +87,12 @@ Sizes are between wall faces, in metres, east-west by front-back; ceiling 2.6; s
 - Upper: two bedrooms 4.44 x 4.04 to the west, a landing with a rail by the well, bath 3.20 x 2.09 behind it; to the east bath 3.32 x 1.74 and bedrooms 3.32 x 2.88 and 3.32 x 3.34.
 
 ### GB_House_Foursquare_01, as built
-9.0 x 9.0, floor 0.54, pyramid roof rising 0.62 in 1 with 0.5 overhang and one dormer in front; porch across the whole front, 2.3 deep, five square posts, a low hipped roof.
+9.0 x 9.0, floor 0.54, pyramid roof rising 0.62 in 1 with 0.5 overhang and one dormer in front; porch across the whole front, 2.3 deep, five square posts, a low hipped roof. Both floors' front windows are mirrored about the middle, the door mirrors a window, and the posts stand between them.
 - Ground: entry hall 4.24 x 3.09, stair hall 4.24 x 2.18 (the stair climbs west), kitchen 4.24 x 3.09 with the back door, living room 4.24 x 4.84, dining room 4.24 x 3.64.
 - Upper: two bedrooms 4.24 x 3.09 and the landing to the west; two bedrooms 4.24 x 3.34 and a bath 3.14 x 1.68 to the east.
 
 ### GB_House_RowHouse_01, as built
-6.0 x 12.0, floor 0.90, three storeys, flat roof behind a parapet with a cornice on brackets to the street, a stoop of five steps with rails. The side walls are flat, blank and exactly on the 6.0 m lines, so that copies stand side by side.
+6.0 x 12.0, floor 0.90, three storeys, flat roof behind a parapet with a cornice on brackets to the street, a stoop of five steps with rails, heavy lintels and sills and a downspout on the back. The side walls are flat, blank and exactly on the 6.0 m lines, so that copies stand side by side.
 - Ground: entry and stair 2.04 x 7.29 along the west wall, parlor 3.44 x 4.04, dining room 3.44 x 3.88, kitchen 5.60 x 3.44 with the back door.
 - Each upper floor: front room 5.60 x 3.04, landing, bath 2.30 x 2.68 with no window (it is on a party wall), rear room 5.60 x 4.19 with an arm beside the bath.
 
@@ -105,6 +107,7 @@ GB_House_Cape_01, 11.0 x 8.2 m, floor 0.36 above the ground, two steps front and
 - **Outside**: two dormers in front and one behind over the bath, two windows in each gable end, one chimney out at the ridge, shutters on the four front windows, shingle courses 0.45 apart on every slope.
 - **Inside woodwork**: casings 0.07 wide, 0.015 proud round the windows and outside doors; baseboards 0.10 high, 0.012 proud; a newel post at each end of both flights' rails. All take the room doors' color.
 - The stairs' risers and stringers are pale and the treads wood (all the houses).
+- Floors (all the houses): a mid wood tone; kitchens and baths a pale gray tile (a paint section of its own only on the row house, the one with a section to spare). No baseboard crosses a doorway; open doorways are framed like the doors.
 - The chimney and the brick base share a swatch, so they are one paint section, Base walls (ten sections; there are no porch posts).
 
 ## Small town buildings (batch 3)
@@ -153,7 +156,7 @@ New inputs, each with today's value when it is left out, so that the four large 
 One storey 12,000 triangles, two or three storeys 20,000, town buildings 25,000, a file under 1.5 MB. A door costs about the same as in the large buildings, and a house has a dozen.
 
 Colours by role, each with a swatch of its own so that it can be painted; at least four presets a house. The section names, the same on every house that has the part:
-Outer walls, Outer trim, Roof, Front door, Base walls, Shutters, Porch posts, Window frames, Inside walls, Room doors, Room floors (at most ten on one house). A name says the thing one can
+Outer walls, Outer trim, Roof, Front door (the ranch: Front door and shutters), Base walls, Shutters, Porch posts, Garage door, Window frames, Inside walls, Room doors, Room floors, Kitchen and bath floors (at most ten on one house). A name says the thing one can
 point at, in at most four words, without a hue or a bare material, in American spelling; one section is one part, or two that belong together.
 
 ## Order

@@ -34,6 +34,6 @@ def _ground():
 PORCH = {"x": (-0.1, 5.9), "depth": 2.4, "posts": [0.16, 5.64], "post": "tapered", "steps": (2.9, 1.6), "roof": "gable", "over": 0.35,
          "slope": 0.34, "beam": 2.5}
 PLAN = plan((8.4, 12.3), FLOOR, {K_GROUND: _ground()}, [K_GROUND], {"kind": "gable", "ridge": "y", "slope": 0.5, "over": 0.55},
-            porch_steps=[(BACK, 3.2)], porch=PORCH, brackets=True)
+            porch_steps=[(BACK, 3.2)], porch=PORCH, brackets=True, attic_window=(4.2, 0.9, 0.55, 0.65))
 STYLE = style(FLOOR, {"wall": "fabric_green", "trim": "horn_cream", "roof": "brown_coat", "front_door": "barn_red", "plinth": "brick",
                       "post": "cream", "deck": "wood_grey"})

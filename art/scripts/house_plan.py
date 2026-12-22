@@ -6,6 +6,7 @@ DOOR, PANEL, BATH_LEAF, FRONT_LEAF, OPEN = "door", "panel", "bath", "front", "op
 FRONT, BACK, WEST, EAST = "front", "back", "west", "east"
 K_GROUND, K_UPPER, K_ROOF, K_OUTER = "ground", "upper", "roof", "outer"
 INNER = 0.12
+WOOD, TILE = "egg_brown", "office_grey"          # the floors of rooms, and of kitchens and baths
 
 
 def door(u, way, hinge, leaf=PANEL):
@@ -45,7 +46,7 @@ def stair(name, hall, climb, first):
     return {"name": name, "hall": hall, "climb": climb, "first": first, K_ROOF: False, "width": 0.95}
 
 
-def style(ground, colours, inside="wallpaper", floor="wood_dark"):
+def style(ground, colours, inside="wallpaper", floor=WOOD):
     """A house's style: its colours by role, over those every house has."""
     every = {
         "sash": "label_white", "door": "wood_light", "frame": "wood_light", "ceiling": "porcelain", "glass": "clear_glass", "hardware": "metal_galv",
@@ -53,6 +54,7 @@ def style(ground, colours, inside="wallpaper", floor="wood_dark"):
         "shutter": "roof_green", "inside": inside,
     }
     floors = dict.fromkeys(KINDS, floor)
+    floors[BATH] = floors[KITCHEN] = TILE
     floors[GARAGE] = "concrete"
     return {
         "colours": dict(every, **colours),

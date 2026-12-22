@@ -3,13 +3,18 @@
 One row of HOUSES per house; tests/test_house_*.py run the checks, a module per house, so that the runner can run them side by side.
 Positions are in Blender space (X right, Y back, Z up), metres. Standard library only."""
 import functools
+import importlib
 import itertools
+import sys
+from pathlib import Path
 
 from tests import test_big_buildings as big
 from tests import test_big_cut as cut
 from tests import walk
 from tests.glbrig import accessor, apply, compose, read, times
 from tests.test_outdoor_doors import IDENTITY, MODELS, crossing_steps, daylight, posed
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / "art" / "scripts"))     # the plan modules are plain Python
 
 # behind: door -> the rooms nobody gets into while it alone is shut. cuts: storey node -> height of its cut above its floor.
 # stair: the plan box (x, y) over the flights and their landing, and the heights of its treads.
@@ -48,6 +53,8 @@ HOUSES = {
         "behind": rooms_behind("DoorBath", "DoorBath2", "DoorBedroom1", "DoorBedroom2", "DoorBedroom3"),
         "cuts": {"Storey1": 2.6},
         "woodwork": woodwork(8.9, (-2.935, 1.73), (-1.4, 0.23)),
+        "firebox": [(4.25, -1.8, 0.23)],
+        "porch": {"posts": [(x - 8.9, -5.35) for x in (6.85, 8.65)], "deck": 0.18, "beam": 2.48},
     },
     "GB_House_Bungalow_01": {
         "behind": rooms_behind("DoorBath", "DoorBedroom1", "DoorBedroom2"),
@@ -72,7 +79,7 @@ HOUSES = {
         "roof": None,
         "dormers": [(0.0, -1)],
         "woodwork": woodwork(4.4, (-3.285, 1.99), (-1.8, 0.59)),
-        "porch": {"posts": [(x - 4.4, -6.55) for x in (0.12, 2.0, 3.95, 6.35, 8.68)], "deck": 0.54, "beam": 2.77},
+        "porch": {"posts": [(x - 4.4, -6.55) for x in (0.12, 2.15, 4.4, 6.65, 8.68)], "deck": 0.54, "beam": 2.77},
     },
     "GB_House_RowHouse_01": {
         "behind": rooms_behind("DoorBath2", "DoorBath3", "DoorBedroom2", "DoorBedroom2B", "DoorBedroom3", "DoorBedroom3B"),
@@ -83,6 +90,8 @@ HOUSES = {
     },
 }
 TRIANGLES = {1: 12000, 2: 20000, 3: 20000}          # by the number of storeys
+LARGER = {"GB_House_Ranch_01": 14000}                # the ranch's own limit: its garage, porch, gable and chimney
+BOARD_AT = 0.05             # a height a baseboard would be met at
 # a dormer on the foursquare's hipped roof: its roof dict is as the Cape's
 HIP_DORMER = {"eave": 6.754, "slope": 0.62, "inner": 0.1, "thick": 0.1, "depth": 8.8, "half": 0.8, "plate": 8.38, "pitch": 0.55, "slab": 0.1}
 NEWEL, CAP = 0.09, 0.114                              # a newel post's width and its cap's
@@ -96,8 +105,59 @@ SEEN_THROUGH = 0.6          # the share of a model's pane samples with nothing s
 
 @functools.lru_cache(maxsize=None)
 def still(model):
-    # not a whole number of cells: a flat wall exactly on a cell's edge would be in neither cell
-    return walk.Grid(big.loaded(model).body, margin=1.53)
+    return walk.Grid(big.loaded(model).body).plus([]).index()
+
+
+def plan_of(model):
+    return importlib.import_module("house_" + model.split("_")[2].lower()).PLAN
+
+
+def inner_doorways(floor):
+    """(axis, line, middle, half the clear width) of the doorways and open doorways between rooms."""
+    for axis, line, _, _, openings, *_ in floor["walls"]:
+        for o in openings:
+            u, half = (o[1], o[2] / 2 - 0.07) if o[0] == "open" else (o[2], 0.33)
+            yield axis, line, u, half
+
+
+def outer_doorways(floor, size):
+    """The same of the outside doors, the garage's included."""
+    lines = {"front": ("x", 0.0), "back": ("x", size[1]), "west": ("y", 0.0), "east": ("y", size[0])}
+    for side, holes in floor.get("outer", {}).items():
+        axis, line = lines[side]
+        for o in (o for o in holes if o[0] != "window"):
+            u, half = (o[1], o[2] / 2 - 0.05) if o[0] == "garage" else (o[2], 0.4)
+            yield axis, line, u, half
+
+
+def doorways(model):
+    """[(axis, the wall's line, its thickness, from, to, floor)] in the plan's coordinates of every doorway and open doorway, shrunk to
+    what lies clear inside the frame."""
+    plan = plan_of(model)
+    out = []
+    for k, key in enumerate(plan["storeys"]):
+        floor, z = plan["floors"][key], plan["ground"] + k * 2 * plan["risers"] * plan["step"][0]
+        found = ((plan["inner_wall"], inner_doorways(floor)), (plan["outer_wall"], outer_doorways(floor, plan["size"])))
+        out.extend((axis, line, thick, u - half, u + half, z) for thick, holes in found for axis, line, u, half in holes)
+    return out
+
+
+def crossings(model, doorway):
+    """The places in a doorway where something crosses it low over the floor, in Blender space."""
+    axis, line, thick, u0, u1, z = doorway
+    width, depth = plan_of(model)["size"]
+    along, across = (0, 1) if axis == "x" else (1, 0)
+    centre = (width / 2, depth / 2)
+    reach = thick + 0.06
+    near = [t for t in big.loaded(model).body if min(p[2] for p in t) <= z + BOARD_AT <= max(p[2] for p in t)]
+    for k in range(5):
+        origin = [0.0, 0.0, z + BOARD_AT]
+        origin[along] = u0 + (u1 - u0) * k / 4 - centre[along]
+        origin[across] = line - reach / 2 - centre[across]
+        way = [0.0, 0.0, 0.0]
+        way[across] = 1.0
+        if any(hit(t, origin, way, reach) for t in near):
+            yield tuple(round(v, 2) for v in origin)
 
 
 def flood(model, is_open):
@@ -248,11 +308,19 @@ class HouseChecks:
             self.assertEqual(set(), rooms_reached(model, lambda role: False), model)
 
     def test_a_room_is_shut_off_by_its_own_door(self):
-        # all of a house's such doors at once: a flood each is too slow
         for model, case in self.houses():
-            behind = case["behind"]
-            reached = rooms_reached(model, lambda role, behind=behind: role not in behind)
-            self.assertEqual(set(big.loaded(model).rooms()) - {room for rooms in behind.values() for room in rooms}, reached, model)
+            for door, rooms in case["behind"].items():
+                with self.subTest(model=model, door=door):
+                    reached = rooms_reached(model, lambda role, door=door: role != door)
+                    self.assertEqual(set(big.loaded(model).rooms()) - set(rooms), reached)
+
+    def test_nothing_runs_through_a_doorway(self):
+        for model, _ in self.houses():
+            found = doorways(model)
+            self.assertGreater(len(found), 3, model)
+            for doorway in found:
+                with self.subTest(model=model, doorway=doorway):
+                    self.assertEqual([], list(crossings(model, doorway)))
 
     def test_the_stair_has_headroom(self):
         for model, case in self.houses():
@@ -395,5 +463,6 @@ class HouseChecks:
 
     def test_the_house_is_within_its_limits(self):
         for model, _ in self.houses():
-            self.assertLessEqual(big.manifest_entry(model)["triangles"], TRIANGLES[len(HOUSES[model]["cuts"])], model)
+            limit = LARGER.get(model, TRIANGLES[len(HOUSES[model]["cuts"])])
+            self.assertLessEqual(big.manifest_entry(model)["triangles"], limit, model)
             self.assertLessEqual((MODELS / (model + ".glb")).stat().st_size, BYTES, model)

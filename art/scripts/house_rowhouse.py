@@ -50,5 +50,5 @@ def _upper():
 PLAN = plan((5.8, 11.8), FLOOR, {K_GROUND: _ground(), K_UPPER: _upper()}, [K_GROUND, K_UPPER, K_UPPER],
             {"kind": "flat", "front": 1.1, "back": 0.45, "sides": 0.45},
             stairs=[stair("Entry", (0.0, 2.2, 3.2, 7.45), "+y", 4.45)],
-            porch_steps=[(FRONT, 1.1), (BACK, 1.3)], stoop=True, step_width=1.3, board=None, flush=True, belt=True)
+            porch_steps=[(FRONT, 1.1), (BACK, 1.3)], stoop=True, step_width=1.3, board=None, flush=True, belt=True, lintels=True, downspout=5.6)
 STYLE = style(FLOOR, {"wall": "brick", "trim": "stucco", "roof": "rubber", "front_door": "book_green", "plinth": "rock", "rail": "black"})

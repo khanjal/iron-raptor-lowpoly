@@ -23,17 +23,22 @@ def _ground():
             ("y", 13.6, 0.0, 8.4, [door(6.4, 1, -1)]),
         ],
         K_OUTER: {
-            FRONT: [window(1.8, 1.2, 0.95, 1.25), window(5.2, 1.2, 0.95, 1.25), door(7.75, 1, -1, FRONT_LEAF),
+            FRONT: [window(1.8, 1.2, 0.95, 1.25, True), window(5.2, 1.2, 0.95, 1.25, True), door(7.75, 1, -1, FRONT_LEAF),
                     window(10.9, 2.4, 0.9, 1.3, "picture"), ("garage", 15.7, 2.7, 2.1)],
-            BACK: [window(1.6, 1.0, 1.0, 1.1), window(4.1, 0.6, 1.4, 0.7), window(5.9, 0.6, 1.4, 0.7), window(8.4, 1.2, 1.1, 1.0),
+            BACK: [window(1.6, 1.0, 1.0, 1.1, True), window(4.1, 0.6, 1.4, 0.7), window(5.9, 0.6, 1.4, 0.7), window(8.4, 1.2, 1.1, 1.0),
                    door(10.3, -1, -1, FRONT_LEAF), window(12.3, 1.0, 1.0, 1.1)],
-            WEST: [window(1.8, 1.0, 0.95, 1.25), window(4.3, 0.6, 1.3, 0.8), window(6.6, 1.0, 0.95, 1.25)],
+            WEST: [window(1.8, 1.0, 0.95, 1.25, True), window(4.3, 0.6, 1.3, 0.8), window(6.6, 1.0, 0.95, 1.25, True)],
             EAST: [window(6.0, 0.8, 1.3, 0.8)],
         },
     }
 
 
-PLAN = plan((17.8, 8.4), FLOOR, {K_GROUND: _ground()}, [K_GROUND], {"kind": "hip", "slope": 0.42, "over": 0.6},
-            porch_steps=[(FRONT, 7.75), (BACK, 10.3)], wainscot=0.75)
+PORCH = {"x": (6.7, 8.8), "depth": 1.4, "posts": [6.85, 8.65], "post": "square", "steps": (7.75, 1.6), "roof": "gable", "over": 0.3,
+         "slope": 0.34, "beam": 2.3, "rail": False}
+# the fireplace stands on the living room's east wall, its chimney over it
+FIRE = {"x": (13.04, 13.54), "y": (1.6, 3.2), "niche": (2.0, 2.8, 0.8)}
+STACK = {"x": (13.05, 13.53), "y": (2.05, 2.75), "above": 0.45}
+PLAN = plan((17.8, 8.4), FLOOR, {K_GROUND: _ground()}, [K_GROUND], {"kind": "hip", "slope": 0.42, "over": 0.6, "crosses": [(10.9, 1.9)]},
+            porch_steps=[(BACK, 10.3)], wainscot=0.75, porch=PORCH, fireplaces=[FIRE], stacks=[STACK])
 STYLE = style(FLOOR, {"wall": "siding_green", "trim": "paint_white", "roof": "fabric_brown", "front_door": "book_blue", "plinth": "brick",
-                      "garage": "enamel_cream"}, inside="linen")
+                      "garage": "enamel_cream", "shutter": "book_blue", "post": "paint_white", "deck": "wood_grey"}, inside="linen")

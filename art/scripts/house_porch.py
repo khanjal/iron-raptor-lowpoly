@@ -128,7 +128,8 @@ def deck_and_posts(root, spec, floor, colours):
     under = floor + spec["beam"] - BEAM
     for x, y in posts_of(spec):
         _post(root, x, y, floor, under, spec, colours)
-    _rails(root, spec, floor, colours["post"])
+    if spec.get("rail", True):
+        _rails(root, spec, floor, colours["post"])
     if spec[STEPS]:
         u, width = spec[STEPS]
         y0 = -OUT - spec[K_DEPTH]

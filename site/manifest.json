@@ -36571,7 +36571,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9596,
+   "triangles": 9676,
    "size": [
     9.75,
     6.13,
@@ -36750,8 +36750,8 @@
     },
     {
      "part": "Room floors",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "swatch": 109,
+     "hex": "#B97C4B"
     }
    ],
    "paints": [
@@ -36836,7 +36836,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 17452,
+   "triangles": 17228,
    "size": [
     11.94,
     9.02,
@@ -37073,8 +37073,8 @@
     },
     {
      "part": "Room floors",
-     "swatch": 35,
-     "hex": "#C49A5E"
+     "swatch": 109,
+     "hex": "#B97C4B"
     }
    ],
    "paints": [
@@ -37161,7 +37161,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 19976,
+   "triangles": 19576,
    "size": [
     12.62,
     10.6,
@@ -37470,8 +37470,8 @@
     },
     {
      "part": "Room floors",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "swatch": 109,
+     "hex": "#B97C4B"
     }
    ],
    "paints": [
@@ -37553,7 +37553,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 17434,
+   "triangles": 17286,
    "size": [
     10.059,
     9.857,
@@ -37570,7 +37570,7 @@
       0
      ],
      "pivot": [
-      -0.9895,
+      -0.8395,
       0.54,
       4.288
      ],
@@ -37790,8 +37790,8 @@
     },
     {
      "part": "Room floors",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "swatch": 109,
+     "hex": "#B97C4B"
     }
    ],
    "paints": [
@@ -37872,11 +37872,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9588,
+   "triangles": 10900,
    "size": [
     19.255,
-    5.593,
-    11.06
+    6.258,
+    11.295
    ],
    "glb": "models/GB_House_Ranch_01.glb",
    "thumb": "thumbs/GB_House_Ranch_01.png",
@@ -38074,7 +38074,7 @@
      "hex": "#7A5A44"
     },
     {
-     "part": "Front door",
+     "part": "Front door and shutters",
      "swatch": 75,
      "hex": "#2E4A7A"
     },
@@ -38105,8 +38105,8 @@
     },
     {
      "part": "Room floors",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "swatch": 109,
+     "hex": "#B97C4B"
     }
    ],
    "paints": [
@@ -38191,7 +38191,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 10796,
+   "triangles": 11060,
    "size": [
     6.0,
     11.03,
@@ -38429,6 +38429,11 @@
      "hex": "#8A8A85"
     },
     {
+     "part": "Kitchen and bath floors",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
      "part": "Window frames",
      "swatch": 104,
      "hex": "#F0EFE8"
@@ -38445,8 +38450,8 @@
     },
     {
      "part": "Room floors",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "swatch": 109,
+     "hex": "#B97C4B"
     }
    ],
    "paints": [

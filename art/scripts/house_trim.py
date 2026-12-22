@@ -17,6 +17,9 @@ def casing(body, head, loc, face, size, colour, sill=True):
     z from the opening's foot. The head board goes into `head`, which is another node's soup for a window that reaches the cut."""
     width, height = size
     b = (face - CASE_T, face)
+    if sill and head is body:                  # one closed frame costs a third less than four boards
+        loc.ring(body, (-CASE, width + CASE, -CASE, height + CASE), (0.0, width, 0.0, height), b, colour)
+        return
     for a in ((-CASE, 0.0), (width, width + CASE)):
         loc.box(body, a, b, (0.0, height), colour)
     loc.box(head, (-CASE, width + CASE), b, (height, height + CASE), colour)

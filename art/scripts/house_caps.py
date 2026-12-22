@@ -145,11 +145,13 @@ def gable(body, roof, ridge, colours, inside):
     (swapped if ridge == "y" else _extend)(body, part)
 
 
-def brackets(body, face, places, colour, reach=0.38):
-    """Braces under an eave. face: a Local with a along the wall and b outwards; places [(a, the height they reach up to)]."""
+def brackets(body, face, places, colour, size=(0.38, 0.44, 0.045)):
+    """Braces under an eave. face: a Local with a along the wall and b outwards; places [(a, the height they reach up to)];
+    size: (how far out, how far down, half the thickness)."""
+    reach, drop, half = size
     for a, top in places:
-        section = [(-0.002, top), (reach, top), (reach, top - 0.08), (0.08, top - 0.44), (-0.002, top - 0.44)]
-        hp.solid(body, [[face.at(a + side, b, z) for b, z in section] for side in (-0.045, 0.045)], colour)
+        section = [(-0.002, top), (reach, top), (reach, top - 0.1), (0.1, top - drop), (-0.002, top - drop)]
+        hp.solid(body, [[face.at(a + side, b, z) for b, z in section] for side in (-half, half)], colour)
 
 
 def dormer(body, roof, d, colours, window_depth):
@@ -176,6 +178,15 @@ def dormer(body, roof, d, colours, window_depth):
     for side in (-1, 1):
         edge = d.x + side * d.half
         body.box(tuple(sorted((edge - side * 0.09, edge + side * 0.035))), (d.face - 0.035, d.face), (low, d.plate), trim)
+
+
+def cross_gable(body, roof, d, colours):
+    """A gable over a hipped roof's front slope with its face on the front wall: the wall under it, its two slopes and their courses."""
+    hp.prism_y(body, [(d.x - d.half, d.plate - 0.1), (d.x + d.half, d.plate - 0.1), (d.x + d.half, d.plate), (d.x, d.ridge),
+                      (d.x - d.half, d.plate)], (d.face, d.face + d.wall), colours[K_WALL])
+    paint = dict(colours, inside=colours[K_WALL])
+    hr.dormer_roof(body, d, paint)
+    hr.dormer_courses(body, d, paint)
 
 
 def parapet(body, width, depth, z, spec, colours):
