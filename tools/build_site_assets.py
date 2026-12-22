@@ -154,7 +154,7 @@ def add_clip(rig, anim_prefix, clip, key, report):
     """Run the clip's script on the rig and stash its action under the clip's name."""
     import quadruped_rig
     import species_pets
-    init = {"RIG_NAME": rig.name, "ANIM_PREFIX": anim_prefix, "EXPORT": False, "KEEP": True, "REPORT": report}
+    init = {"RIG_NAME": rig.name, "ANIM_PREFIX": anim_prefix, "EXPORT": False, "KEEP": True, "REPORT": report, "TAIL_MOTION": "cat" if key in species_pets.CATS else ""}
     if clip == "Idle":
         runpy.run_path(str(SCRIPTS / "quadruped_idle.py"), init_globals=init, run_name="__main__")
         fps = 24
@@ -232,6 +232,7 @@ if __name__ == "__main__":
     for name in wanted:
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
-        ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters}[kind](g)
-        ids = rename_glb.rename_group(ids, catalog.SITE_IDS)         # the generator's name -> the browser's id
+        with rename_glb.keeping(catalog.KEPT_OLD):
+            ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters}[kind](g)
+            ids = rename_glb.rename_group(ids, catalog.SITE_IDS, kept_ids=catalog.KEPT_OLD)  # the generator's name -> the browser's id
         print("built", name, len(ids), "models")

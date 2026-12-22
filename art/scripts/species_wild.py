@@ -10,6 +10,7 @@ side of the head); the parts audit (audit_animals.py) lists what each species mu
 import math
 
 import common
+import species_farm_dog
 import species as sp_mod                                           # for tube(): this module is imported at the end of species.py, after tube exists
 
 W, B = "paint_white", "black"
@@ -142,53 +143,14 @@ SKUNK = {
 
 
 # ===== Red fox: slim, long black legs, big ears, a white chest and a big bushy tail with a white tip ====================================
-def _fox_coat(c, n):
-    if c.z < 0.17:
-        return B                                                       # black stockings
-    if n.z < -0.45 and c.y < 0.05:
-        return W                                                       # the white chest
-    return "orange_cat"
-
-
-def _fox_head(c, n):
-    if c.y < -0.635:
-        return B                                                       # the nose
-    if c.z < 0.478 and c.y < -0.38:
-        return W                                                       # white cheeks and jaw
-    return "orange_cat"
-
-
-def _fox_extras(ctx):
-    c = ctx.common
-
-    def ears(bm):
-        for s in (-1, 1):
-            c.add_box(bm, (s * 0.05, -0.42, 0.62), (0.05, 0.016, 0.11), taper=0.3, rot_deg=(0, s * 6, 0))
-    ctx.make("ears", ears, lambda c_, n: "orange_cat", ["Ear_L", "Ear_R"], sub=0, smooth=False)
-
-    def ear_tips(bm):
-        for s in (-1, 1):
-            c.add_box(bm, (s * 0.05, -0.42, 0.665), (0.03, 0.017, 0.04), taper=0.2, rot_deg=(0, s * 6, 0))
-    ctx.make("ear_tips", ear_tips, lambda c_, n: B, ["Ear_L", "Ear_R"], sub=0, smooth=False)
-
-
-FOX = {
-    "name": "Fox", "scale": 0.88, "body_n": 10, "head_n": 8,    # real: 0.35-0.50 m at the shoulder, 0.45-0.90 m long
-    "body_keel": [0.25, 0.35, 0.3, 0.2, 0.1],
-    "body": [(-0.32, 0.40, 0.07, 0.10), (-0.20, 0.41, 0.10, 0.13), (0.00, 0.40, 0.11, 0.13), (0.20, 0.41, 0.10, 0.11), (0.34, 0.39, 0.07, 0.10)],
-    "head": [(-0.26, 0.47, 0.07, 0.09), (-0.34, 0.51, 0.065, 0.085), (-0.40, 0.53, 0.060, 0.08), (-0.44, 0.53, 0.065, 0.08),
-          (-0.52, 0.50, 0.045, 0.055), (-0.58, 0.48, 0.035, 0.04), (-0.62, 0.47, 0.028, 0.03), (-0.64, 0.47, 0.022, 0.024)],
-    "front": {"x": 0.05, "y": -0.20, "joints": (2, 4),
-               "profile": [(0.371, 0.0, 0.033, 0.05, -0.017), (0.3, 0.0, 0.035, 0.045), (0.2, 0.0, 0.025, 0.03), (0.12, 0.0, 0.02, 0.024), (0.05, 0.0, 0.02, 0.025), (0.0, -0.01, 0.022, 0.032)]},
-    "hind": {"x": 0.055, "y": 0.22, "joints": (3, 5),
-              "profile": [(0.363, 0.0, 0.043, 0.066, -0.019), (0.32, 0.0, 0.045, 0.06), (0.22, -0.038, 0.03, 0.04), (0.13, 0.05, 0.022, 0.028), (0.07, 0.03, 0.02, 0.026), (0.03, 0.01, 0.02, 0.028), (0.0, -0.01, 0.022, 0.032)]},
-    "tail": [(0.38, 0.35, 0.04), (0.33, 0.46, 0.07), (0.27, 0.58, 0.085), (0.20, 0.68, 0.075), (0.14, 0.74, 0.04)],
-    "ear_x": 0.05, "ear_y": -0.42, "ear_z": 0.62,
-    "coat": _fox_coat, "head_coat": _fox_head,
-    "tail_coat": lambda c, n: W if c.y > 0.66 else "orange_cat",
-    "eyes": {"gap": 0.14, "inset": 0.55, "up": 0.34, "forward": 0.6, "size": 0.15},
-    "extras": _fox_extras,
-}
+# drawn as the dogs are (species_farm_dog._dog_drawing): finer legs, a narrow muzzle under a broad brow, tall black-backed ears and the brush
+_FOX_COAT = species_farm_dog._coat(
+    {"A": "orange_cat", "B": W, "S": B, "E": "paint_yellow"},
+    ["AABBB", "AABBB", "AAABB", "AAAAB", "AAAAA", "AAAAA", "AAAAA"], ["AABBB", "AABBB"], ["A", "AAABB", "AABBB", "AABBB"], "AAASSS", "AAASSSS",
+    ["A", "A", "A", "B", "B"], ["ASAA", "SSSS"], body_caps="BA", head_caps="AB")
+FOX = species_farm_dog._dog("Fox", species_farm_dog._dog_drawing(
+    width=0.92, neck=(10.0, 13.0), neck_w=1.02, ruff=1.16, skull=(8.2, 12.6), muzzle=(9.6, 3.1, 5.8), stop=3.4, depth=(0.50, 0.25), cheek=1.10, ears="up", ear_k=1.05, ear_inner=("B", 0.60), tail="brush",
+    thick=0.84, eye=0.92, nose=0.75, iris=True, mane=(1.06, 6.0)), 0.80, _FOX_COAT["colours"], _FOX_COAT["table"])
 
 
 # ===== White-tailed deer: long legs, a long neck, a small head, big ears and a white flag of a tail (doe, buck with antlers, spotted fawn) =====

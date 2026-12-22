@@ -41,7 +41,7 @@ for style in styles:
             continue
         sp = species.SPECIES[key]
         is_dog = key in species_pets.DOGS
-        init = {"RIG_NAME": f"GN_{sp['name']}_{style}_Rig", "ANIM_PREFIX": f"{sp['name']}_{style}"}
+        init = {"RIG_NAME": f"GN_{sp['name']}_{style}_Rig", "ANIM_PREFIX": f"{sp['name']}_{style}", "TAIL_MOTION": "cat" if key in species_pets.CATS else ""}
         for clip in clips:
             if clip in ("trot", "run") and not is_dog:
                 continue

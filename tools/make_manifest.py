@@ -49,7 +49,8 @@ def glow_swatches():
 
 def convert_part(p):
     """One part of art/data/interactions.json (Blender space) as the manifest stores it (glTF space)."""
-    return {"kind": p["kind"], "axis": AXES[p["axis"]], "pivot": to_gltf(p["pivot"]), "limit": p["limit"], "rest": p["rest"]}
+    return {"kind": p["kind"], "axis": AXES[p["axis"]], "pivot": to_gltf(p["pivot"]), "limit": p["limit"], "rest": p["rest"],
+            **({"under": p["under"]} if p.get("under") else {})}
 
 
 def size_of(meta):
@@ -149,7 +150,7 @@ def apply_paints(assets, paint_specs, entries, models=None):
         spec = paint_specs.get(a["id"])
         if not spec:
             glb = models / f"{a['id']}.glb"
-            parts = paints_tool.auto_parts(glb, entries) if glb.is_file() else []
+            parts = paints_tool.auto_parts(glb, entries, paints_tool.part_names().get(a["id"], ())) if glb.is_file() else []
             if parts:
                 a["paintable"] = parts
             continue

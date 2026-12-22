@@ -11,9 +11,9 @@ Each entry gives, in metres:
     extras(ctx) optional hook that adds parts with ctx.make(name, build(bm), colour, bones)
 """
 
-import math
-
 import common
+import farm_heads
+import pet_shapes as ps
 
 B, W, K = "black", "paint_white", "pink"
 
@@ -42,259 +42,59 @@ def tube(bm, points, radii, n=6):
     common.loft(bm, rings)
 
 
-# ===== Cow (Holstein): the original hand-tuned numbers =======================================================
-COW_BLOBS = [
-    (0.36, -0.40, 1.10, 0.24), (0.34, 0.22, 0.88, 0.20), (-0.36, -0.05, 1.12, 0.26),
-    (-0.33, 0.52, 0.98, 0.19), (0.02, 0.18, 1.42, 0.20), (-0.30, -0.62, 0.86, 0.15),
-    (0.30, 0.68, 1.22, 0.13), (0.18, -1.00, 1.22, 0.14), (-0.20, -0.95, 1.05, 0.12),
-]
-
-
-def _cow_patch(c):
-    total = sum(math.exp(-((c.x - bx) ** 2 + (c.y - by) ** 2 + (c.z - bz) ** 2) / (2 * s * s)) for bx, by, bz, s in COW_BLOBS)
-    return total > 0.5
-
-
-def _cow_coat(c, n):
-    if c.z < 0.10:
-        return B
-    return B if _cow_patch(c) else W
-
-
-def _cow_head(c, n):
-    if c.y < -1.48:
-        return K
-    if c.y < -1.06:
-        return W if (abs(c.x) < 0.04 and n.z + n.y * -0.3 > 0.2) else B
-    return B if _cow_patch(c) else W
-
-
-def _cow_extras(ctx):
+# ===== Cow (Holstein), 1.45 m at the withers: drawn in cm on pet_shapes' planes ===============================
+def _cow_udder(ctx, _p, _tree):
     c = ctx.common
-    # the top ring is inside the belly (the belly's underside is at z 0.73 here), so the udder grows out of the body and does not hang under it
-    ctx.make("udder", lambda bm: c.loft(bm, [c.ring_z(0.80, 0, 0.64, 0.12, 0.15, n=8), c.ring_z(0.62, 0, 0.64, 0.14, 0.17, n=8),
-                                              c.ring_z(0.50, 0, 0.64, 0.12, 0.14, n=8), c.ring_z(0.43, 0, 0.64, 0.07, 0.08, n=8)]), lambda c_, n: K, ["Hips"])
+    # the top ring is inside the belly, so the udder grows out of the body and does not hang under it
+    ctx.make("udder", lambda bm: c.loft(bm, [c.ring_z(0.82, 0, 0.62, 0.12, 0.15, n=8), c.ring_z(0.64, 0, 0.62, 0.145, 0.18, n=8),
+                                              c.ring_z(0.52, 0, 0.62, 0.12, 0.14, n=8), c.ring_z(0.45, 0, 0.62, 0.07, 0.08, n=8)]), lambda c_, n: K, ["Hips"], sub=0, smooth=False)
 
     def teats(bm):
         for dx in (-0.06, 0.06):
-            for dy in (0.57, 0.71):
-                c.loft(bm, [c.ring_z(0.47, dx, dy, 0.02, 0.02, n=6), c.ring_z(0.37, dx, dy, 0.016, 0.016, n=6)])
-
-    ctx.make("teats", teats, lambda c_, n: K, ["Hips"], sub=0)
-
-    def ears(bm):
-        for s in (-1, 1):
-            c.add_box(bm, (s * 0.21, -1.15, 1.25), (0.22, 0.14, 0.04), rot_deg=(8, s * 20, s * -8))      # the base overlaps the head
-
-    ctx.make("ears", ears, lambda c_, n: B, ["Ear_L", "Ear_R"], sub=min(1, ctx.style["sub"]))
-
-    def horns(bm):
-        for s in (-1, 1):
-            c.loft(bm, [c.ring_z(1.30, s * 0.10, -1.14, 0.035, 0.035, n=6), c.ring_z(1.38, s * 0.13, -1.14, 0.028, 0.028, n=6),
-                        c.ring_z(1.44, s * 0.17, -1.14, 0.008, 0.008, n=6)])
-
-    ctx.make("horns", horns, lambda c_, n: "horn_cream", ["Head"], sub=0)
+            for dy in (0.55, 0.69):
+                c.loft(bm, [c.ring_z(0.49, dx, dy, 0.02, 0.02, n=6), c.ring_z(0.39, dx, dy, 0.016, 0.016, n=6)])
+    ctx.make("teats", teats, lambda c_, n: K, ["Hips"], sub=0, smooth=False)
 
 
-COW = {
-    "name": "Cow", "body_n": 10, "head_n": 8,
-    # a Holstein cow: 1.45 m at the withers, a deep barrel 0.82 m through the ribs, a long head carried level with the back and tipped down, the knee at 0.46 m (the elbow at 43 % of the height)
-    "body": [(-0.86, 1.03, 0.21, 0.30), (-0.62, 1.04, 0.30, 0.40), (-0.30, 1.04, 0.32, 0.41), (0.05, 1.01, 0.32, 0.40),
-          (0.38, 1.03, 0.31, 0.37), (0.66, 1.08, 0.30, 0.35), (0.88, 1.05, 0.22, 0.28)],
-    "head": [(-0.60, 1.14, 0.24, 0.31), (-0.84, 1.22, 0.20, 0.27), (-0.98, 1.21, 0.17, 0.23), (-1.12, 1.20, 0.145, 0.20),
-          (-1.20, 1.12, 0.145, 0.20), (-1.34, 1.02, 0.12, 0.17), (-1.46, 0.95, 0.11, 0.14), (-1.54, 0.90, 0.125, 0.11), (-1.58, 0.88, 0.115, 0.095)],
-    # the legs start inside the barrel at the shoulder and the hip (the first ring, set in by dx), the upper arm and the thigh a little proud of it; the stifle forward
-    "front": {"x": 0.20, "y": -0.50, "joints": (2, 4),
-               "profile": [(1.02, 0.04, 0.10, 0.15, -0.06), (0.86, 0.02, 0.112, 0.15), (0.46, 0.00, 0.074, 0.09), (0.28, 0.00, 0.060, 0.07),
-                        (0.12, 0.00, 0.062, 0.07), (0.0, -0.005, 0.072, 0.078)]},
-    "hind": {"x": 0.19, "y": 0.58, "joints": (3, 5),
-              "profile": [(1.10, 0.00, 0.12, 0.18, -0.06), (0.92, -0.02, 0.15, 0.21), (0.68, -0.07, 0.10, 0.13), (0.48, 0.08, 0.06, 0.09),
-                       (0.30, 0.06, 0.052, 0.07), (0.12, 0.02, 0.056, 0.064), (0.0, 0.0, 0.068, 0.078)]},
-    "body_keel": [0.20, 0.30, 0.30, 0.25, 0.15, 0.10, 0.10],
-    "tail": [(1.28, 0.88, 0.035), (1.00, 0.95, 0.028), (0.65, 0.98, 0.024), (0.48, 0.99, 0.04), (0.30, 0.99, 0.05), (0.26, 0.99, 0.012)],
-    "ear_x": 0.23, "ear_y": -1.12, "ear_z": 1.22,
-    "coat": _cow_coat, "head_coat": _cow_head, "tail_coat": lambda c, n: B if c.z < 0.5 else W,
-    "extras": _cow_extras,
-}
+def _cow():
+    def b(y, top, bottom, w):
+        return ps.ring(y, top, bottom, w, tw=0.42, bw=0.46, up=0.72, lo=0.32)
+
+    head = farm_heads.cow()
+    d = {
+        # a deep barrel, level along the back, the hip bones wide and square above the thighs
+        "body": [b(-88, 131, 76, 18), b(-66, 143, 66, 29), b(-34, 145, 63, 33), b(2, 141, 61, 35), b(36, 141, 66, 34), b(66, 144, 74, 32), b(86, 138, 86, 24), b(93, 126, 98, 11)],
+        # trunk and neck in one skin: a level back, a deep belly, the brisket low between the legs, hip bones wide and square
+        "hide": [((-109, 136), (-111, 106), 12, 0.50, 0.68, 0.32), ((-98, 137), (-102, 98), 13, 0.40, 0.66, 0.34), ((-84, 139), (-92, 86), 16.5, 0.32, 0.64, 0.34), ((-70, 143), (-80, 73), 22, 0.26, 0.62, 0.32),
+                 ((-52, 146), (-58, 63), 28, 0.24, 0.62, 0.32), ((-34, 144), (-34, 61), 32, 0.30, 0.62, 0.34), ((-4, 141), (-2, 58.5), 36, 0.36, 0.60, 0.36), ((28, 141.5), (36, 62), 36, 0.42, 0.64, 0.36),
+                 ((52, 146), (56, 70), 32.5, 0.62, 0.80, 0.32), ((74, 143.5), (82, 85), 25, 0.50, 0.76, 0.30), ((88, 139), (88, 98), 15, 0.44, 0.70, 0.32), ((93, 126), (91, 106), 7, 0.50, 0.66, 0.34)],
+        "muscles": ((32, 100, 10, 24, -2.5), (-28, 92, 10, 22, -1.5)),
+        "neck": [(-64, 110, 25, 33, 14), (-90, 116, 18.5, 26, 18), (-109, 121, 13.5, 18, 22)],
+        "net": head["net"], "head": head["net"].rings(), "ears": head["ears"], "eyes": head["eyes"],
+        "front": {"x": 20, "y": -50, "joints": (5, 7), "root": 1, "profile": [(128, 6, 4, 10, -5), (108, -2, 8, 18, 4.5), (88, -4, 11, 17, 3), (74, -1, 11, 14, 0.5), (60, 0, 8.6, 11.0), (46, -0.6, 7.6, 9.0),
+                                                                           (29, 0, 5.6, 6.6), (14, 0, 6.2, 7.3), (10, -0.6, 6.9, 8.1), (0, -1.6, 8.0, 9.8)]},
+        "hind": {"x": 19, "y": 58, "joints": (5, 7), "root": 1, "profile": [(123, 1, 5, 12.6, -6.8), (110, 4, 9, 22, 7), (94, 3, 12, 23.2, 7), (76, -4, 11.5, 16.5, 1.2), (61, 3, 8.4, 12.0), (48, 8, 6.6, 9.4),
+                                                                         (30, 6, 5.4, 6.8), (14, 2.4, 6.0, 7.1), (10, 1.4, 6.7, 7.9), (0, 0, 7.8, 9.8)]},
+        "weld": {"front": {"at": 3, "start": 5, "rings": [(70, -3, 9.5, 17, 3, 12, -2), (56, 0, 8.4, 10.6, 0.5, 2, 0)], "pull": (0.1, 0.15, 0.35, 0.45, 0.45, 0.4, 0.3, 0.1), "blend": (0.85, 1.0), "swell": 1.5},
+                 "hind": {"at": 7, "start": 5, "rings": [(76, 3, 10, 22, 3.8, 10, 14), (58, 4, 8.8, 12, 0, 2, 5)], "pull": (0.2, 0.45, 0.5, 0.5, 0.5, 0.55, 0.4, 0.15), "blend": (0.85, 1.0), "swell": 1.5}},
+        "tail": [(85, 131, 3.4), (95, 122, 3.6), (99, 100, 2.8), (100, 74, 2.5), (100, 60, 4.6), (100, 42, 5.4), (99, 27, 1.2)],
+        "feet": "cloven", "mouth": "own", "gait_leg": 86.0, "more": [_cow_udder, *head["more"]],
+    }
+    # eight letters: the patches differ left and right (pet_shapes); A white, B black, P pink
+    coat = {
+        # the Holstein's blotches, a row for each stretch of the skin: a black neck and shoulder, a white girth, a patch that starts sooner on the left, a black rump
+        "hide": ["BBBBBBBB", "BBBBBBBB", "BBBBBBBB", "BBBAABBB", "BBBAABBB", "BAAAAAAB", "AAAAAAAA", "BAAAAAAA", "BBAAABBB", "BBAAABBB", "AAAAAAAA"],
+        "head": head["coat"], "head_caps": head["caps"],
+        "front": ["BBAAAABB"] * 2 + ["A"] * 5 + ["F"], "hind": ["BBAAAAAA"] * 2 + ["A"] * 5 + ["F"], "tail": ["A", "A", "A", "B", "B", "B"],
+    }
+    return ps.pet("Cow", {"A": W, "B": B, "P": K, "E": "fabric_pink", "F": "dark_brown", "R": "bark", "K": "rubber", "H": "enamel_white"}, d, coat)
 
 
-# ===== Horse: long legs, a long neck carried high, a small head ==============================================
-def _horse_coat(c, n):
-    if c.z < 0.11:
-        return B
-    return B if c.z < 0.50 else "brown_coat"
+COW = _cow()
 
 
-def _horse_head(c, n):
-    return "black" if c.y < -1.45 else "brown_coat"
-
-
-def _horse_extras(ctx):
-    c = ctx.common
-
-    def mane(bm):                                      # a thick mane of hair down the crest of the neck, and a forelock between the ears
-        crest = ((-0.62, 1.78), (-0.72, 1.84), (-0.82, 1.90), (-0.92, 1.96), (-1.00, 2.00), (-1.06, 2.02))     # (y, z) of the top of the neck
-        for y, z in crest:
-            c.add_box(bm, (0, y + 0.03, z - 0.01), (0.08, 0.13, 0.26), rot_deg=(30, 0, 0))                   # hangs a little down the neck's far side
-        c.add_box(bm, (0, -1.12, 1.97), (0.07, 0.09, 0.14), rot_deg=(-10, 0, 0))                           # the forelock, its foot inside the forehead
-
-    ctx.make("mane", mane, lambda c_, n: B, ["Neck1", "Neck2", "Head"], sub=0, smooth=False)
-
-    def ears(bm):                                      # tall, pointed ears on the crown (they were 12 cm: a horse's are about 20)
-        for s in (-1, 1):
-            c.add_box(bm, (s * 0.075, -1.03, 2.08), (0.075, 0.045, 0.24), rot_deg=(0, s * 8, 0), taper=0.4)
-
-    ctx.make("ears", ears, lambda c_, n: "brown_coat", ["Ear_L", "Ear_R"], sub=0, smooth=False)
-
-
-HORSE = {
-    "name": "Horse", "body_n": 10, "head_n": 8,
-    # a riding horse of about 15.2 hands: 1.57 m at the withers, a body as deep as its legs are long, a long neck, a head 0.66 m long tipped 45 degrees
-    "body": [(-0.78, 1.15, 0.20, 0.30), (-0.58, 1.16, 0.27, 0.39), (-0.30, 1.18, 0.27, 0.39), (0.05, 1.15, 0.27, 0.37),
-          (0.38, 1.17, 0.27, 0.35), (0.66, 1.22, 0.27, 0.33), (0.84, 1.18, 0.20, 0.28)],
-    "head": [(-0.55, 1.30, 0.19, 0.27), (-0.78, 1.64, 0.15, 0.24), (-0.94, 1.76, 0.125, 0.21), (-1.04, 1.82, 0.11, 0.19),
-          (-1.14, 1.75, 0.115, 0.17), (-1.30, 1.55, 0.10, 0.14), (-1.43, 1.42, 0.09, 0.115), (-1.49, 1.38, 0.095, 0.095), (-1.52, 1.36, 0.085, 0.085)],
-    # the legs start inside the barrel at the shoulder and the hip (set in by dx), the forearm's and the gaskin's muscle above the knee and the hock, the stifle forward
-    "gait_leg": 1.00,                                              # the gait's leg length as before the rework (the leg's top under the barrel)
-    "front": {"x": 0.15, "y": -0.50, "joints": (2, 4),
-               "profile": [(1.12, 0.0, 0.085, 0.14, -0.05), (0.92, 0.0, 0.092, 0.13), (0.50, 0.00, 0.064, 0.08), (0.30, 0.00, 0.050, 0.058),
-                        (0.13, 0.00, 0.054, 0.062), (0.0, 0.00, 0.064, 0.076)]},
-    "hind": {"x": 0.14, "y": 0.58, "joints": (3, 5),
-              "profile": [(1.20, 0.00, 0.10, 0.16, -0.05), (1.02, -0.02, 0.13, 0.19), (0.80, -0.05, 0.08, 0.11), (0.54, 0.14, 0.05, 0.07),
-                       (0.30, 0.09, 0.045, 0.055), (0.13, 0.04, 0.05, 0.057), (0.0, 0.03, 0.062, 0.075)]},
-    "body_keel": [0.25, 0.35, 0.35, 0.25, 0.15, 0.10, 0.10],
-    "tail": [(1.40, 0.88, 0.035), (1.15, 0.97, 0.05), (0.85, 1.00, 0.06), (0.60, 1.02, 0.05), (0.42, 1.03, 0.03)],
-    "ear_x": 0.07, "ear_y": -1.04, "ear_z": 1.98,
-    "coat": _horse_coat, "head_coat": _horse_head, "tail_coat": lambda c, n: B,
-    "extras": _horse_extras,
-}
-
-
-# ===== Sheep: a woolly barrel on thin dark legs, a narrow dark face ===========================================
-def _sheep_coat(c, n):
-    return B if c.z < 0.30 else W
-
-
-def _sheep_extras(ctx):
-    c = ctx.common
-
-    def ears(bm):
-        for s in (-1, 1):
-            c.add_box(bm, (s * 0.13, -0.57, 0.74), (0.12, 0.06, 0.025), rot_deg=(0, s * 25, s * -8))
-
-    ctx.make("ears", ears, lambda c_, n: B, ["Ear_L", "Ear_R"], sub=0, smooth=False)
-
-    def topknot(bm):                                    # a tuft of wool on the crown, as a ewe has
-        c.add_box(bm, (0, -0.54, 0.86), (0.075, 0.085, 0.055), taper=0.6)
-
-    ctx.make("topknot", topknot, lambda c_, n: W, ["Head"], sub=0, smooth=False)
-
-
-SHEEP = {
-    "name": "Sheep", "body_n": 10, "head_n": 8,
-    # an adult ewe in full wool: 0.79 m at the withers, 0.44 m wide with the fleece, a head 0.27 m long, legs 0.35 m from the elbow
-    "body": [(-0.42, 0.56, 0.17, 0.19), (-0.26, 0.57, 0.22, 0.22), (0.00, 0.56, 0.22, 0.22), (0.26, 0.56, 0.22, 0.22),
-          (0.42, 0.55, 0.18, 0.19)],
-    "head": [(-0.30, 0.61, 0.14, 0.18), (-0.42, 0.70, 0.12, 0.16), (-0.52, 0.72, 0.09, 0.13), (-0.58, 0.72, 0.07, 0.12),
-          (-0.65, 0.66, 0.07, 0.105), (-0.73, 0.60, 0.058, 0.08), (-0.78, 0.57, 0.052, 0.065), (-0.80, 0.56, 0.048, 0.055)],
-    "front": {"x": 0.11, "y": -0.24, "joints": (2, 4),
-               "profile": [(0.50, 0.02, 0.05, 0.06, -0.04), (0.40, 0.01, 0.045, 0.055), (0.22, 0.00, 0.032, 0.038), (0.12, 0.00, 0.03, 0.034),
-                        (0.055, 0.00, 0.03, 0.034), (0.0, 0.00, 0.034, 0.042)]},
-    "hind": {"x": 0.11, "y": 0.26, "joints": (3, 5),
-              "profile": [(0.54, 0.00, 0.06, 0.08, -0.04), (0.44, -0.01, 0.065, 0.085), (0.32, -0.03, 0.04, 0.05), (0.21, 0.05, 0.032, 0.038),
-                       (0.11, 0.025, 0.03, 0.034), (0.05, 0.01, 0.03, 0.034), (0.0, 0.0, 0.034, 0.042)]},
-    "body_keel": [0.10, 0.12, 0.12, 0.08, 0.05],
-    "tail": [(0.52, 0.42, 0.04), (0.42, 0.46, 0.035), (0.32, 0.47, 0.03), (0.26, 0.47, 0.02)],
-    "ear_x": 0.13, "ear_y": -0.58, "ear_z": 0.74,
-    "coat": _sheep_coat, "head_coat": lambda c, n: W if c.y > -0.50 else B, "tail_coat": lambda c, n: W,
-    "extras": _sheep_extras,
-}
-
-
-# ===== Pig: low, barrel body, flat snout, floppy ears, curly tail ===============================================
-def _pig_extras(ctx):
-    c = ctx.common
-
-    def ears(bm):
-        for s in (-1, 1):
-            c.add_box(bm, (s * 0.12, -0.80, 0.70), (0.12, 0.10, 0.025), rot_deg=(25, s * 30, s * -10))
-
-    ctx.make("ears", ears, lambda c_, n: K, ["Ear_L", "Ear_R"], sub=0, smooth=False)
-
-
-PIG = {
-    "name": "Pig", "body_n": 10, "head_n": 8,
-    # a market hog: 0.81 m at the shoulder, 1.12 m of trunk, nearly as deep as it is wide, the chest 0.26 m off the ground, ham at the rear, a head 0.39 m long
-    "body": [(-0.52, 0.52, 0.21, 0.22), (-0.36, 0.54, 0.28, 0.27), (-0.10, 0.55, 0.30, 0.27), (0.18, 0.54, 0.30, 0.27),
-          (0.42, 0.52, 0.29, 0.26), (0.60, 0.48, 0.22, 0.22)],
-    "head": [(-0.45, 0.57, 0.21, 0.24), (-0.62, 0.59, 0.19, 0.22), (-0.70, 0.58, 0.16, 0.20), (-0.80, 0.56, 0.13, 0.19),
-          (-0.88, 0.50, 0.13, 0.17), (-0.99, 0.44, 0.115, 0.13), (-1.10, 0.40, 0.085, 0.085), (-1.15, 0.395, 0.09, 0.09)],
-    "front": {"x": 0.15, "y": -0.27, "joints": (2, 4),
-               "profile": [(0.52, 0.02, 0.08, 0.10, -0.06), (0.40, 0.01, 0.08, 0.095), (0.22, 0.00, 0.05, 0.056), (0.13, 0.00, 0.046, 0.05),
-                        (0.06, 0.00, 0.046, 0.05), (0.0, 0.00, 0.05, 0.054)]},
-    "hind": {"x": 0.14, "y": 0.31, "joints": (3, 5),
-              "profile": [(0.56, 0.00, 0.10, 0.13, -0.06), (0.42, -0.02, 0.11, 0.13), (0.30, -0.045, 0.065, 0.075), (0.20, 0.06, 0.048, 0.055),
-                       (0.11, 0.03, 0.044, 0.05), (0.05, 0.01, 0.044, 0.05), (0.0, 0.0, 0.05, 0.056)]},
-    "body_keel": [0.10, 0.12, 0.12, 0.10, 0.08, 0.05],
-    "tail": [(0.66, 0.59, 0.025), (0.72, 0.63, 0.02), (0.74, 0.67, 0.018), (0.69, 0.69, 0.015)],
-    "ear_x": 0.12, "ear_y": -0.80, "ear_z": 0.72,
-    "coat": lambda c, n: "black" if c.z < 0.05 else K, "head_coat": lambda c, n: K,
-    "tail_coat": lambda c, n: K,
-    "extras": _pig_extras,
-}
-
-
-# ===== Goat: slim, a little taller than a sheep, horns and a beard ==============================================
-def _goat_coat(c, n):
-    if c.z < 0.07:
-        return B
-    return "brown_coat" if (c.z > 0.62 and abs(c.x) < 0.12) or c.z < 0.28 else W
-
-
-def _goat_extras(ctx):
-    c = ctx.common
-
-    def horns(bm):                                     # scimitar horns: up from the crown, then sweeping back (+y is back) and out, the tips pointing down
-        for s in (-1, 1):
-            tube(bm, [(s * 0.050, -0.64, 0.89), (s * 0.056, -0.62, 1.00), (s * 0.066, -0.56, 1.11), (s * 0.078, -0.47, 1.17), (s * 0.090, -0.38, 1.16), (s * 0.096, -0.32, 1.11)],
-                 [0.030, 0.027, 0.022, 0.017, 0.011, 0.005], n=5)
-
-    ctx.make("horns", horns, lambda c_, n: "horn_cream", ["Head"], sub=0, smooth=False)
-
-    def beard(bm):
-        c.add_box(bm, (0, -0.84, 0.55), (0.035, 0.04, 0.09), taper=0.5, rot_deg=(180, 0, 0))
-
-    ctx.make("beard", beard, lambda c_, n: W, ["Head"], sub=0, smooth=False)
-
-    def ears(bm):
-        for s in (-1, 1):
-            c.add_box(bm, (s * 0.105, -0.68, 0.87), (0.13, 0.07, 0.02), rot_deg=(0, s * 20, s * -12))
-
-    ctx.make("ears", ears, lambda c_, n: "brown_coat", ["Ear_L", "Ear_R"], sub=0, smooth=False)
-
-
-GOAT = {
-    "name": "Goat", "body_n": 10, "head_n": 8,
-    # a dairy goat: 0.82 m at the withers, 0.92 m long, a straight back, a head 0.28 m long, legs 0.40 m from the elbow
-    "body": [(-0.46, 0.60, 0.13, 0.18), (-0.30, 0.61, 0.165, 0.21), (0.00, 0.60, 0.165, 0.20), (0.28, 0.60, 0.165, 0.20),
-          (0.46, 0.62, 0.12, 0.17)],
-    "head": [(-0.38, 0.67, 0.09, 0.15), (-0.52, 0.78, 0.075, 0.13), (-0.61, 0.81, 0.07, 0.12), (-0.66, 0.80, 0.07, 0.12),
-          (-0.72, 0.74, 0.065, 0.10), (-0.80, 0.67, 0.055, 0.075), (-0.86, 0.63, 0.05, 0.06), (-0.88, 0.62, 0.04, 0.05)],
-    "front": {"x": 0.09, "y": -0.30, "joints": (2, 4),
-               "profile": [(0.58, 0.03, 0.045, 0.065, -0.03), (0.46, 0.01, 0.048, 0.058), (0.26, 0.00, 0.03, 0.036), (0.14, 0.00, 0.026, 0.03),
-                        (0.06, 0.00, 0.026, 0.03), (0.0, 0.00, 0.032, 0.04)]},
-    "hind": {"x": 0.085, "y": 0.32, "joints": (3, 5),
-              "profile": [(0.62, 0.00, 0.055, 0.075, -0.03), (0.50, -0.01, 0.065, 0.085), (0.36, -0.03, 0.04, 0.048), (0.24, 0.06, 0.03, 0.034),
-                       (0.13, 0.03, 0.026, 0.03), (0.06, 0.01, 0.026, 0.03), (0.0, 0.0, 0.032, 0.04)]},
-    "body_keel": [0.25, 0.30, 0.28, 0.18, 0.10],
-    "tail": [(0.70, 0.45, 0.025), (0.76, 0.48, 0.022), (0.78, 0.50, 0.018), (0.78, 0.52, 0.01)],
-    "ear_x": 0.10, "ear_y": -0.68, "ear_z": 0.87,
-    "coat": _goat_coat, "head_coat": lambda c, n: "brown_coat" if c.y > -0.72 else W, "tail_coat": lambda c, n: W,
-    "extras": _goat_extras,
-}
-
-
-SPECIES = {"cow": COW, "horse": HORSE, "sheep": SHEEP, "pig": PIG, "goat": GOAT}
+import species_farm
+SPECIES = {"cow": COW, **species_farm.FARM}
 
 import species_pets
 SPECIES.update(species_pets.DOGS)

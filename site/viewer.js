@@ -107,6 +107,9 @@ export function paintedTexture(base, swap) {
   return t;
 }
 
+// How far open (0..1) a hinged part must be to clear the parts under it: past upright.
+const clearOf = (st) => Math.min(1, 100 / Math.abs(st.limit));
+
 export class Viewer {
   // `oneShot` names the clips that play once (the manifest's one_shot_clips), `held` those of them that stay on their last pose.
   constructor(canvas, { glow = [], transparent = true, oneShot = [], held = [] } = {}) {
@@ -348,7 +351,7 @@ export class Viewer {
       if (!node) continue;
       const axis = new THREE.Vector3(...d.axis).normalize();
       const rest = d.rest || 0;
-      const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, meshes: [], s: 0, target: 0 };
+      const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, under: d.under || [], meshes: [], s: 0, target: 0 };
       if (d.kind === 'spin') {
         // a wheel: turns about its axis for as long as it is switched on (limit is one turn, 360, and does not matter here)
         st.baseQuat = node.quaternion.clone();
@@ -562,11 +565,23 @@ export class Viewer {
         st.angle = (st.angle + dt * 6) % (Math.PI * 2); // about one turn a second, the way a wheel turns at walking pace
         this._applyPart(st);
       }
-    } else if (st.s !== st.target) {
-      const step = dt / 0.45; // a door takes about half a second
-      st.s = st.s < st.target ? Math.min(st.target, st.s + step) : Math.max(st.target, st.s - step);
-      this._applyPart(st);
+      return;
     }
+    const goal = this._goal(st);
+    if (st.s === goal || this._isCovered(st)) return;
+    const step = dt / 0.45; // a door takes about half a second
+    st.s = st.s < goal ? Math.min(goal, st.s + step) : Math.max(goal, st.s - step);
+    this._applyPart(st);
+  }
+
+  // A part with `under` (a box's short flaps) lies below others when shut: those swing out of the way first and wait until it has arrived.
+  _goal(st) {
+    const waited = Object.values(this.parts).some((p) => p.under.includes(st.role) && p.s !== p.target);
+    return waited ? Math.max(st.target, clearOf(st)) : st.target;
+  }
+
+  _isCovered(st) {
+    return st.s !== st.target && st.under.some((role) => this.parts[role] && this.parts[role].s < clearOf(this.parts[role]));
   }
 
   _flickerLights() {
