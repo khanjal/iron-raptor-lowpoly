@@ -63,12 +63,12 @@ class RunTests(unittest.TestCase):
     def test_a_persons_computer_is_not_filled_up(self):
         """GitHub gives every core; elsewhere a few processes must do, unless somebody asks for more."""
         with mock.patch("os.cpu_count", return_value=32):
-            self.assertEqual((3, 4), (run_tests.at_a_time({}), inworkers.workers({})))
-            self.assertEqual((32, 16), (run_tests.at_a_time({"GITHUB_ACTIONS": "true"}), inworkers.workers({"GITHUB_ACTIONS": "true"})))
-            self.assertEqual(7, inworkers.workers({"LOWPOLY_WORKERS": "7"}))
-            self.assertEqual(4, inworkers.workers({"LOWPOLY_WORKERS": "0"}))
+            self.assertEqual((run_tests.at_a_time({}), inworkers.workers({})), (3, 4))
+            self.assertEqual((run_tests.at_a_time({"GITHUB_ACTIONS": "true"}), inworkers.workers({"GITHUB_ACTIONS": "true"})), (32, 16))
+            self.assertEqual(inworkers.workers({"LOWPOLY_WORKERS": "7"}), 7)
+            self.assertEqual(inworkers.workers({"LOWPOLY_WORKERS": "0"}), 4)
         with mock.patch("os.cpu_count", return_value=2):
-            self.assertEqual((2, 2), (run_tests.at_a_time({}), inworkers.workers({})))
+            self.assertEqual((run_tests.at_a_time({}), inworkers.workers({})), (2, 2))
 
 
 if __name__ == "__main__":
