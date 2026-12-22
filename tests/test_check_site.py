@@ -35,7 +35,7 @@ class Damage(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
-        for name in ("index.html", "app.js", "report.js", "viewer.js", "panel.js", "framing.js", "style.css", "stress.html", "stress.js"):
+        for name in ("index.html", "app.js", "browse.js", "report.js", "viewer.js", "panel.js", "framing.js", "style.css", "stress.html", "stress.js"):
             shutil.copy(SITE / name, self.tmp / name)
         (self.tmp / "vendor").mkdir()
         shutil.copytree(SITE / "vendor" / "three", self.tmp / "vendor" / "three")
