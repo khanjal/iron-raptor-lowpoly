@@ -755,7 +755,7 @@ to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file h
 
 Twelve joke trophies (`art/scripts/trophies.py`, `docs/assets/briefs/trophies.md`), same four paints: eleven go in a niche (up to
 28 cm across, where the first three allow 20), and the stop sign goes on a stand of its own, `SF_TrophyStand<Style>_01` (one place up to 1.0 m high, four styles, `art/scripts/ship_case.py`).
-With these the site goes to 1,709 models. The other ideas in the brief are not built, and nothing was tried in a game engine.
+With these the site goes to 1,738 models. The other ideas in the brief are not built, and nothing was tried in a game engine.
 
 Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
 tried in a game engine; the game's reach and camera were not tried at the case.
