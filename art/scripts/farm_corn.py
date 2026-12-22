@@ -58,10 +58,10 @@ def leaf(root, angle, length, width, rise, droop):
     return diamond((root, middle - side - roll, middle + side + roll, middle + UP * 0.022, root + out * length + UP * (rise - droop)), LEAF)
 
 
-def ear(root, angle, long):
+def ear(root, angle, long, lift=1.0):
     """A husked ear standing off the stalk: two three-sided points base to base."""
     root, out = Vector(root), bearing(angle)
-    way = (out * 0.35 + UP).normalized()
+    way = (out * 0.35 + UP * lift).normalized()
     middle = root + out * 0.022 + way * long * 0.45
     side = way.cross(out).normalized()
     other = way.cross(side)
@@ -75,7 +75,7 @@ def ear(root, angle, long):
     return shell
 
 
-def spike(root, way, long, thick):
+def spike(root, way, long, thick, colour=TASSEL):
     """A thin four-faced point: a tassel branch."""
     root, way = Vector(root), Vector(way).normalized()
     side = way.cross(bearing(0.7)).normalized()
@@ -83,9 +83,9 @@ def spike(root, way, long, thick):
     shell = nat.Shell()
     ring = [shell.vert(root + (side * cos(2 * pi * k / 3) + other * sin(2 * pi * k / 3)) * thick) for k in range(3)]
     tip = shell.vert(root + way * long)
-    shell.face(ring, TASSEL)
+    shell.face(ring, colour)
     for k in range(3):
-        shell.face((ring[k], ring[(k + 1) % 3], tip), TASSEL)
+        shell.face((ring[k], ring[(k + 1) % 3], tip), colour)
     return shell
 
 
@@ -141,7 +141,11 @@ def stalk_three():
 
 @piece("CornStalk_Young_01")
 def young_stalk():
-    return commit(Prop("NT_CornStalk_Young_01"), plant((0, 0), 1.12, 0.6, 5, (), 3104, tassel=False))
+    shells = plant((0, 0), 1.12, 0.6, 5, (), 3104, tassel=False)
+    for k, lean in enumerate((0.12, 0.45, 0.6)):                  # the young leaves still rolled at the tip
+        way = bearing(0.6 + 2.3 * k) * lean + UP
+        shells.append(spike(UP * (1.06 - 0.02 * k), way, 0.19 - 0.035 * k, 0.019, LEAF))
+    return commit(Prop("NT_CornStalk_Young_01"), shells)
 
 
 @piece("CornRow_01")
@@ -175,19 +179,30 @@ def fallen(p, start, angle, length, seed):
     return commit(p, shells)
 
 
+def trodden(p, seed):
+    """The patch of soil: an uneven rim that runs out to nothing on the ground, a little higher further in."""
+    rng = Random(seed)
+    rim, inner = [], []
+    for k in range(16):
+        angle = 2 * pi * (k + rng.uniform(-0.3, 0.3)) / 16
+        reach = rng.uniform(0.82, 1.12)
+        rim.append(Vector((cos(angle) * 0.82 * reach, sin(angle) * 0.66 * reach, 0.0)))
+        inner.append(Vector((cos(angle) * 0.56, sin(angle) * 0.44, 0.012)))
+    nat.Shell().loft([rim, inner], SOIL).commit(p)
+
+
 @piece("CornFlat_01")
 def trampled():
     """Broken stalks lying every way on trodden soil, with two stumps left standing."""
     p = Prop("NT_CornFlat_01")
-    lib.prism(p, SOIL, lib.oval(11, 0.78, 0.62), 0.0, 0.008)
+    trodden(p, 3310)
     lays = (((-0.7, -0.22), 0.15, 1.15), ((-0.55, 0.3), -0.35, 1.0), ((0.62, 0.28), 3.5, 1.1), ((0.5, -0.4), 2.5, 0.95),
             ((-0.1, -0.55), 1.45, 0.9))
     for k, (start, angle, length) in enumerate(lays):
         fallen(p, start, angle, length, 3300 + k)
     for x, y, height in ((-0.32, 0.02, 0.24), (0.3, -0.05, 0.16)):
         commit(p, [stick((x, y, FOOT), (x + 0.02, y, height), 0.022, 0.016, STALK)])
-    ear_at = Vector((0.12, 0.3, 0.008))
-    commit(p, [ear(ear_at, 0.3, 0.22)])
+    commit(p, [ear(Vector((0.08, 0.3, 0.036)), 0.3, 0.24, lift=0.0)])     # an ear lying on its side
     return p
 
 

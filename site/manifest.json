@@ -69408,11 +69408,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 252,
+   "triangles": 272,
    "size": [
-    1.528,
+    1.735,
     0.241,
-    1.227
+    1.321
    ],
    "glb": "models/NT_CornFlat_01.glb",
    "thumb": "thumbs/NT_CornFlat_01.png",
@@ -69855,10 +69855,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 38,
+   "triangles": 50,
    "size": [
     0.742,
-    1.169,
+    1.249,
     0.777
    ],
    "glb": "models/NT_CornStalk_Young_01.glb",
@@ -85174,11 +85174,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 252,
+   "triangles": 342,
    "size": [
-    1.741,
-    1.469,
-    1.461
+    1.485,
+    1.381,
+    1.464
    ],
    "glb": "models/NT_Hedge_01.glb",
    "thumb": "thumbs/NT_Hedge_01.png",
@@ -85253,11 +85253,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 264,
+   "triangles": 340,
    "size": [
-    1.678,
-    1.574,
-    1.517
+    1.383,
+    1.427,
+    1.291
    ],
    "glb": "models/NT_Hedge_02.glb",
    "thumb": "thumbs/NT_Hedge_02.png",
@@ -85289,9 +85289,9 @@
      "hex": "#6E4FA0"
     },
     {
-     "part": "Stems",
-     "swatch": 51,
-     "hex": "#5A4630"
+     "part": "Shaded flower heads",
+     "swatch": 121,
+     "hex": "#5A2E6B"
     }
    ],
    "paints": [
@@ -85308,7 +85308,7 @@
       "78": "#D9A441",
       "49": "#D9B957",
       "81": "#7A5A44",
-      "51": "#5A4630"
+      "121": "#4A3322"
      }
     },
     {
@@ -85319,7 +85319,7 @@
       "78": "#C49A5E",
       "49": "#C9A06A",
       "81": "#7A7064",
-      "51": "#4A3322"
+      "121": "#8B8578"
      }
     }
    ]
@@ -85345,11 +85345,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 272,
+   "triangles": 346,
    "size": [
-    2.0,
-    1.316,
-    0.987
+    2.308,
+    1.357,
+    0.854
    ],
    "glb": "models/NT_Hedge_03.glb",
    "thumb": "thumbs/NT_Hedge_03.png",

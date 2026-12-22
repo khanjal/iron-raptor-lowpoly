@@ -58,9 +58,14 @@ branched tassel. Young plants are about 1.1 m with no ear. A plant is under 60 t
 
 ## Hedges (art/scripts/farm_hedges.py)
 
-Cover a crouching person (1.05 m) from every side: 1.2 to 1.6 m, closed to the ground, 150 to 300 triangles. Each is a solid
-body with leaf sprays sunk into it: a wild bush, a lilac in flower with stems at the foot, and a clipped piece 2.0 x 0.75 m whose
-two ends have the same plain cross-section.
+Cover a crouching person (1.05 m) from every side: 1.2 to 1.6 m, closed to the ground, up to 350 triangles. A bush is a heap of
+clumps: faceted blobs of 20 triangles, light on top and dark below, round a dark middle that fills the gaps.
+
+| Model | Parts |
+| --- | --- |
+| NT_Hedge_01 | middle, 11 clumps (5 low, 4 high, 2 on top), leaf tips at the rim, 3 stems |
+| NT_Hedge_02 | middle, 10 clumps, 12 loose cones of blossom in two purples over the upper half, leaf tips, 3 stems |
+| NT_Hedge_03 | narrow middle, 15 clumps in 5 stations (2 low, 1 top), 5 leaf tips; 2.0 m of rhythm, end clumps reach past the ends |
 
 ## Shed storage (art/scripts/farm_storage.py)
 

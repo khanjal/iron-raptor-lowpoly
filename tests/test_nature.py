@@ -40,8 +40,8 @@ SIZES = {
     "NT_Cactus_PricklyPear_02": (0.8, None, 0.35), "NT_Tumbleweed_01": (0.7, 0.7, 0.7), "NT_Tumbleweed_02": (0.82, 0.76, 0.62),
     "NT_Conifer_01": (4.0, 4.0, 10.5), "NT_ConiferFar_01": (4.0, 4.0, 10.5),
     "NT_CornStalk_01": (None, None, 2.35), "NT_CornStalk_02": (None, None, 2.23), "NT_CornStalk_03": (None, None, 2.47),
-    "NT_CornStalk_Young_01": (None, None, 1.2), "NT_CornRow_01": (3.8, None, 2.4), "NT_CornFlat_01": (1.5, 1.2, 0.25),
-    "NT_Hedge_01": (1.7, 1.45, 1.45), "NT_Hedge_02": (1.65, 1.5, 1.55), "NT_Hedge_03": (2.0, 0.95, 1.3),
+    "NT_CornStalk_Young_01": (None, None, 1.2), "NT_CornRow_01": (3.8, None, 2.4), "NT_CornFlat_01": (1.74, 1.32, 0.24),
+    "NT_Hedge_01": (1.49, 1.46, 1.38), "NT_Hedge_02": (1.38, 1.29, 1.43), "NT_Hedge_03": (2.31, 0.85, 1.36),
 }
 # how far a model that is planted in a slope reaches under its origin
 ROOTED = {"NT_Conifer_01": 0.5, "NT_ConiferFar_01": 0.5}

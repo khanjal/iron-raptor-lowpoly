@@ -79,7 +79,8 @@ def _corn(parts):
                   Ripe={part: table[part][1] for part in parts}, Dry={part: table[part][2] for part in parts})
 
 
-_DEEP_LEAVES, _NEW_LEAVES, _BLOSSOM, _STEMS = "Shaded leaves", "New growth", "Flower heads", "Stems"
+_DEEP_LEAVES, _NEW_LEAVES, _BLOSSOM = "Shaded leaves", "New growth", "Flower heads"
+_SHADED_BLOSSOM = "Shaded flower heads"
 
 
 def _hedge(extra=()):
@@ -102,5 +103,5 @@ PAINTS_FARM = {
     "NT_CornStalk_Young_01": _corn(("Stalks", _LEAVES)),
     "NT_CornRow_01": _corn((*_PLANT, "Soil")), "NT_CornFlat_01": _corn((*_PLANT[:3], "Soil")),
     "NT_Hedge_01": _hedge(), "NT_Hedge_03": _hedge(),
-    "NT_Hedge_02": _hedge(((_BLOSSOM, "alien_violet", "fabric_brown", "dead_wood"), (_STEMS, "bark", "bark", "dark_brown"))),
+    "NT_Hedge_02": _hedge(((_BLOSSOM, "alien_violet", "fabric_brown", "dead_wood"), (_SHADED_BLOSSOM, "grape_purple", "dark_brown", "wood_grey"))),
 }

@@ -187,7 +187,7 @@ class FarmModels(unittest.TestCase):
             self.assertLess(len(model(aid)[0]), 60, aid)
         self.assertLess(len(model("NT_CornRow_01")[0]), 600)
         for aid in HEDGES:
-            self.assertTrue(150 <= len(model(aid)[0]) <= 300, aid)
+            self.assertTrue(150 <= len(model(aid)[0]) <= 350, aid)
 
     def test_a_crouching_person_is_hidden(self):
         for aid in HEDGES:
@@ -196,11 +196,11 @@ class FarmModels(unittest.TestCase):
     def test_something_low_hides_nobody(self):
         self.assertTrue(holes("NT_CornFlat_01"))
 
-    def test_the_clipped_hedge_joins(self):
-        ends = [sorted({(round(y, 4), round(z, 4)) for x, y, z in points("NT_Hedge_03") if abs(x - side) < 1e-4})
-                for side in (-1.0, 1.0)]
-        self.assertEqual(ends[0], ends[1])
-        self.assertGreaterEqual(len(ends[0]), 9)
+    def test_two_clipped_hedges_join(self):
+        first = model("NT_Hedge_03")[0]
+        row = first + [tuple((x + 2.0, y, z) for x, y, z in tri) for tri in first]
+        for x, y in product((0.701 + 0.05 * i for i in range(13)), (0.05 + 0.1 * j for j in range(11))):
+            self.assertTrue(shown((x, y, -5.0), (0.0, 0.0, 1.0), row), (x, y))      # no gap where the two meet
 
     def test_the_corn_row_repeats(self):
         stalks = [s for s in solids(welded(model("NT_CornRow_01")[0]))
