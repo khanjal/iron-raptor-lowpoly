@@ -13,13 +13,14 @@ OFFICE_PY = "office.py"
 INSECT_BROWN_TAGS = "wild garden insect bug brown tiny"
 CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
 FRIDGE_TYPE = "appliances/kitchen/fridge"
-CAT_PALE = "Chest, belly, socks and muzzle"        # the tabby's pale part (art/data/part_names.json names it the same)
+CAT_PALE = "Patches and socks"        # the tabby's pale part (art/data/part_names.json names it the same)
 SOFA_TYPE = "furniture/seating/sofa"
 DEER_SUMMER = "Summer red-brown"
-DEER_WINTER = "Winter grey-brown"
-DEER_PALE = "Belly, throat and muzzle"
+DEER_WINTER = "Winter gray-brown"
+DEER_PALE = "Underside and muzzle"
 DEER_MARKS = "Face and ear markings"
 CAT_TYPE = "animals/pet/cat"
+BLACK_CAT_MOUTH = {"rubber_b": "pink"}                # a dark mouth line does not show on a black coat
 BLACK_AND_WHITE, BLACK_AND_TAN, BROWN_AND_WHITE, RED_AND_WHITE = "Black and white", "Black and tan", "Brown and white", "Red and white"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
@@ -28,7 +29,7 @@ CACTUS_TYPE = "nature/plants/cactus"
 
 LABEL_AND_CAP = "Label and cap"
 SPRINKLES_PART = "Sprinkles and drizzle"
-ORANGE_SLICE_PART = "Orange slice"
+ORANGE_SLICE_PART = "Fruit slice"
 LID_WELL = "Lid well"
 CLOTH_COVER = "Cloth cover"
 PEANUT_BUTTER_NAME = "Peanut butter"
@@ -187,7 +188,7 @@ BUILD = {
     "office_furniture": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["desks", "seating", "FilingCabinet", "Whiteboard_Stand"]}, "ids": ['GO_Desk_Wood_01', 'GO_Desk_Steel_01', 'GO_Desk_L_01', 'GO_ConferenceTable_01', 'GO_Chair_Office_01', 'GO_FilingCabinet_01', 'GO_Whiteboard_Stand_01']},
     "office_cubicle": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["cubicle"]}, "ids": ['GO_Cubicle_Panel_Low_01', 'GO_Cubicle_Panel_High_01', 'GO_Cubicle_Panel_Glass_01', 'GO_Cubicle_Worksurface_01', 'GO_Cubicle_OverheadBin_01', 'GO_Cubicle_Pod_01']},
     "office_equipment": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["Copier", "Printer_Desktop", "WaterCooler", "Shredder", "Wastebasket", "desktop"]}, "ids": ['GO_Copier_01', 'GO_Printer_Desktop_01', 'GO_WaterCooler_01', 'GO_Shredder_01', 'GO_Wastebasket_01', 'GO_Workstation_01', 'GO_Phone_01']},
-    "people": {"kind": "people", "clips": ["Idle", "Walk", "Run", "Sit"],
+    "people": {"kind": "people", "clips": ["Idle", "Walk", "Run", "Sit", "Look"],
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",
@@ -302,34 +303,34 @@ FLOOR_PART, FLOORS_PART = "Floor and foundation", "Floors and foundation"
 PAINTS = {
     "FD_Apple_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Blush": "berry_red", "Leaf": "plant_green", "Stalk": "bark"}, "presets": {"Green": {"was": "FD_Apple_Green_01", "set": {"Skin": "#8FBF3A"}}, "Yellow": {"was": "FD_Apple_Yellow_01", "set": {"Skin": "#E8D25A"}}}},
     "FD_Apple_Cut_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Flesh": "cream", "Core": "dough", "Pips and stalk": "bark"}, "presets": {"Green": {"set": {"Skin": "#8FBF3A"}}, "Yellow": {"set": {"Skin": "#E8D25A"}}}},
-    "FD_Orange_Cut_01": {"base": "Fresh", "parts": {"Skin": "food_orange", "Flesh": "basket_orange", "Pith": "paper"}, "presets": {"Blood": {"set": {"Flesh": "#9A2F3A"}}}},
-    "FD_WatermelonSlice_01": {"base": "Fresh", "parts": {"Flesh": "berry_red", "Rind": "grass", "Outer skin": "leaf_dark", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
+    "FD_Orange_Cut_01": {"base": "Original", "parts": {"Skin": "food_orange", "Flesh": "basket_orange", "Pith": "paper"}, "presets": {"Blood": {"set": {"Flesh": "#9A2F3A"}}}},
+    "FD_WatermelonSlice_01": {"base": "Original", "parts": {"Flesh": "berry_red", "Rind": "grass", "Outer skin": "leaf_dark", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
     "FD_Strawberry_01": {"base": "Red", "parts": {"Fruit": "berry_red", "Leaves": "plant_green", "Seeds": "golden"}, "presets": {"Unripe": {"set": {"Fruit": "#C9D27A"}}}},
     "FD_Lemon_01": {"base": "Yellow", "parts": {"Skin": "lemon", "Pores": "golden"}, "presets": {"Unripe": {"set": {"Skin": "#B8C94A"}}}},
     "FD_Croissant_01": {"base": "Golden", "parts": {"Crust": "crust", "Pale layers": "dough"}, "presets": {"Dark bake": {"set": {"Crust": "#8A5A2E"}}}},
     "FD_Jar_Pickles_01": {"base": "Dill", "parts": {"Pickles": "corn_green", "Lid": "metal_galv", "Label": "label_white"}, "presets": {"Red peppers": {"set": {"Pickles": "#B8443B"}}}},
     "FD_Ketchup_01": {"base": "Red", "parts": {"Bottle": "cloth_red", LABEL_AND_CAP: "label_white", "Tomato picture": "berry_red"}, "presets": {"Hot": {"set": {"Bottle": "#8A2A1A"}}}},
-    "FD_EggCarton_01": {"base": "Mixed", "parts": {"Carton": "stucco", "Brown eggs": "egg_brown", "White eggs": "egg_white", "Label": "label_red"}, "presets": {"Blue": {"set": {"Carton": "#8AA6B8"}}}},
+    "FD_EggCarton_01": {"base": "Mixed", "parts": {"Carton": "stucco", "Dark eggs": "egg_brown", "Light eggs": "egg_white", "Label": "label_red"}, "presets": {"Blue": {"set": {"Carton": "#8AA6B8"}}}},
     "FD_CookieJar_01": {"base": "Terracotta", "parts": {"Cookies": "crust", "Lid": "terracotta", "Chocolate chips": "dark_brown"}, "presets": {"Green": {"set": {"Lid": "#3F7A3A"}}}},
-    "FD_Lemon_Cut_01": {"base": "Fresh", "parts": {"Skin": "lemon", "Flesh": "banana_yellow", "Pith": "paper"}, "presets": {"Lime": {"set": {"Skin": "#7FA63A", "Flesh": "#A9C45A"}}}},
-    "FD_Pear_01": {"base": "Fresh", "parts": {"Skin": "pear_green", "Blush": "golden", "Leaf": "plant_green", "Stalk": "bark", "Speckles": "dead_wood"}, "presets": {"Yellow": {"set": {"Skin": "#E0C44A"}}}},
+    "FD_Lemon_Cut_01": {"base": "Original", "parts": {"Skin": "lemon", "Flesh": "banana_yellow", "Pith": "paper"}, "presets": {"Lime": {"set": {"Skin": "#7FA63A", "Flesh": "#A9C45A"}}}},
+    "FD_Pear_01": {"base": "Original", "parts": {"Skin": "pear_green", "Blush": "golden", "Leaf": "plant_green", "Stalk": "bark", "Speckles": "dead_wood"}, "presets": {"Yellow": {"set": {"Skin": "#E0C44A"}}}},
     "GN_Hamster_01": _coat_paints("Golden", {"Coat": "tan", "Belt": "tan_b", "Belly and muzzle": ("paint_white", "white_b"), "Cheek stripe": "dark_brown", "Ear backs": "teddy"}, {
         "Cream": (("#E8CB96", "#E8CB96", None, "#C79F6A", "#D2AE78"),), "Gray": (("#8F9196", "#8F9196", None, "#4A4C52", "#6E7076"),),
         "Black banded": (("#2C2A2C", "#E6E2D6", None, "#1B1B1E", "#2C2A2C"),), "Cinnamon": (("#C8733A", "#C8733A", None, "#8A4A2A", "#A85C2E"),)}),
     "FD_Grapes_01": {"base": "Green", "parts": {"Fruit": "grape_green", "Stem": "bark", "Leaf": "plant_green"}, "presets": {"Purple": {"was": "FD_Grapes_Purple_01", "set": {"Fruit": "#5A2E6B"}}, "Red": {"set": {"Fruit": "#A8384C"}}, "Black": {"set": {"Fruit": "#33284A"}}}},
     "FD_BellPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}, "Orange": {"set": {"Skin": "#D9741F"}}}},
     "FD_ChiliPepper_01": {"base": "Red", "parts": {"Skin": "cloth_red", "Stalk": "plant_green"}, "presets": {"Green": {"set": {"Skin": "#3F7A3A"}}, "Yellow": {"set": {"Skin": "#E0B83A"}}}},
-    "FD_BreadLoaf_01": {"base": "Fresh", "parts": {"Crust": "crust", "Slashes": "dough", "Browning": "rust_dark", "Flour": "label_white"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Slashes": "#B0844F"}}}},
-    "FD_Pie_01": {"base": "Fresh", "parts": {"Crust": "crust", "Filling": "berry_red", "Lattice": "dough", "Tin": "metal_galv"}, "presets": {"Apple": {"set": {"Filling": "#D9A420"}}}},
-    "FD_ChocolateCroissant_01": {"base": "Fresh", "parts": {"Pastry": "crust", "Pale layers": "dough", "Chocolate": "dark_brown"}, "presets": {"White chocolate": {"set": {"Chocolate": "#EBDDB5"}}}},
-    "FD_Donut_01": {"base": "Pink", "parts": {"Icing": "fabric_pink", "Dough": "crust", "Centre band": "dough", SPRINKLES_PART: "label_white"}, "presets": {"Chocolate": {"set": {"Icing": "#4A3322"}}, "Vanilla": {"set": {"Icing": "#F4E8C6", SPRINKLES_PART: "#B8443B"}}, "Maple": {"set": {"Icing": "#A8641E", SPRINKLES_PART: "#EBDDB5"}}}},
+    "FD_BreadLoaf_01": {"base": "Original", "parts": {"Crust": "crust", "Slashes": "dough", "Browning": "rust_dark", "Flour": "label_white"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Slashes": "#B0844F"}}}},
+    "FD_Pie_01": {"base": "Original", "parts": {"Crust": "crust", "Filling": "berry_red", "Lattice": "dough", "Tin": "metal_galv"}, "presets": {"Apple": {"set": {"Filling": "#D9A420"}}}},
+    "FD_ChocolateCroissant_01": {"base": "Original", "parts": {"Pastry": "crust", "Pale layers": "dough", "Chocolate": "dark_brown"}, "presets": {"White chocolate": {"set": {"Chocolate": "#EBDDB5"}}}},
+    "FD_Donut_01": {"base": "Pink", "parts": {"Icing": "fabric_pink", "Dough": "crust", "Center band": "dough", SPRINKLES_PART: "label_white"}, "presets": {"Chocolate": {"set": {"Icing": "#4A3322"}}, "Vanilla": {"set": {"Icing": "#F4E8C6", SPRINKLES_PART: "#B8443B"}}, "Maple": {"set": {"Icing": "#A8641E", SPRINKLES_PART: "#EBDDB5"}}}},
     "FD_Donut_Filled_01": {"base": "Raspberry", "parts": {"Dough": "crust", "Sugar": "label_white", "Filling": "berry_red", "Pale band": "dough"}, "presets": {"Lemon": {"set": {"Filling": "#E8D25A"}}, "Custard": {"set": {"Filling": "#F4E8C6"}}}},
     "FD_LongJohn_01": {"base": "Chocolate", "parts": {"Icing": "dark_brown", "Dough": "crust", "Pale band": "dough"}, "presets": {"Maple": {"set": {"Icing": "#A8641E"}}, "Pink": {"set": {"Icing": "#EFB3AC"}}}},
     "FD_Twist_01": {"base": "Sugar", "parts": {"Light rope": "dough", "Dark rope": "crust", "Sugar": "label_white"}, "presets": {"Cinnamon": {"set": {"Sugar": "#8A4A24"}}}},
     "FD_Cruller_01": {"base": "Glazed", "parts": {"Dough": "dough", "Ridges": "crust"}, "presets": {"Chocolate": {"set": {"Ridges": "#4A3322", "Dough": "#6B4A30"}}}},
-    "FD_DonutHoles_01": {"base": "Mixed", "parts": {"Pink glaze": "fabric_pink", "Chocolate": "dark_brown", "Sugar": "label_white", "Plain": "crust", "Pale glaze": "dough"}, "presets": {"All chocolate": {"set": {"Pink glaze": "#4A3322", "Plain": "#6B4A30"}}}},
-    "FD_DonutBox_01": {"base": "Pink", "parts": {"Box": "fabric_pink", "Donuts": "crust", "Red icing": "cloth_red", "White icing": "label_white", "Yellow icing": "paint_yellow"}, "presets": {"White": {"set": {"Box": "#F0EBDD"}}}},
-    "FD_CheeseWedge_01": {"base": "Fresh", "parts": {"Cheese": "cheese_cut", "Rind": "cheese_rind", "Holes": "cheese_hole"}, "presets": {"Cheddar": {"set": {"Cheese": "#E8912C", "Rind": "#C46A1C", "Holes": "#A85A14"}}, "Blue": {"set": {"Cheese": "#E9E4C8", "Rind": "#CFC7A0", "Holes": "#4F6F8A"}}}},
+    "FD_DonutHoles_01": {"base": "Mixed", "parts": {"Strawberry glaze": "fabric_pink", "Chocolate": "dark_brown", "Sugar": "label_white", "Plain": "crust", "Pale glaze": "dough"}, "presets": {"All chocolate": {"set": {"Strawberry glaze": "#4A3322", "Plain": "#6B4A30"}}}},
+    "FD_DonutBox_01": {"base": "Pink", "parts": {"Box": "fabric_pink", "Donuts": "crust", "Strawberry icing": "cloth_red", "Vanilla icing": "label_white", "Lemon icing": "paint_yellow"}, "presets": {"White": {"set": {"Box": "#F0EBDD"}}}},
+    "FD_CheeseWedge_01": {"base": "Original", "parts": {"Cheese": "cheese_cut", "Rind": "cheese_rind", "Holes": "cheese_hole"}, "presets": {"Cheddar": {"set": {"Cheese": "#E8912C", "Rind": "#C46A1C", "Holes": "#A85A14"}}, "Blue": {"set": {"Cheese": "#E9E4C8", "Rind": "#CFC7A0", "Holes": "#4F6F8A"}}}},
     "FD_MilkCarton_01": {"base": "Blue", "parts": {"Carton": "label_white", "Label": "label_blue"}, "presets": {"Red": {"set": {"Label": "#B8443B"}}, "Green": {"set": {"Label": "#3F7A3A"}}}},
     "FD_MilkBottle_01": {"base": "Whole", "parts": {"Milk": "label_white", "Cap": "metal_galv", "Mark": "label_blue"}, "presets": {"Chocolate": {"set": {"Milk": "#8A5A3A"}}}},
     "FD_JuiceBox_01": {"base": "Orange", "parts": {"Carton": "food_orange", "Label": "label_white", ORANGE_SLICE_PART: "paint_yellow", "Straw": "paper"}, "presets": {"Apple": {"set": {"Carton": "#7FA63A", ORANGE_SLICE_PART: "#B8443B"}}, "Grape": {"set": {"Carton": "#5A2E6B", ORANGE_SLICE_PART: "#A8384C"}}}},
@@ -343,7 +344,7 @@ PAINTS = {
     "FD_Can_Soup_01": {"base": "Tomato", "parts": {"Label": "label_red", "Can": "metal_galv", "Label band": "label_white", LID_WELL: "metal_dark", "Seal": "golden"}, "presets": {"Mushroom": {"set": {"Label": "#8A6A48"}}, "Vegetable": {"set": {"Label": "#3F7A3A"}}, "Chicken": {"set": {"Label": "#D9A420"}}}},
     "FD_Can_Beans_01": {"base": "Baked", "parts": {"Label": "tan", "Can": "metal_galv", "Picture panel": "label_white", LID_WELL: "metal_dark", "Beans picture": "fabric_brown"}, "presets": {"Green beans": {"set": {"Label": "#3F7A3A", "Beans picture": "#7FA63A"}}}},
     "FD_Jar_Jam_01": {"base": "Strawberry", "parts": {"Jam": "berry_red", CLOTH_COVER: "cloth_red", "Label": "paper", "String": "tan"}, "presets": {"Apricot": {"set": {"Jam": "#D98B2A", CLOTH_COVER: "#E0B83A"}}, "Blueberry": {"set": {"Jam": "#3B3566", CLOTH_COVER: "#2F6F9F"}}, "Lime": {"set": {"Jam": "#7FA63A", CLOTH_COVER: "#3F7A3A"}}}},
-    "FD_Mustard_01": {"base": "Yellow", "parts": {"Bottle": "paint_yellow", "Nozzle and badge": "cloth_red", "Badge centre": "label_white"}, "presets": {"Honey": {"set": {"Bottle": "#D9A420"}}}},
+    "FD_Mustard_01": {"base": "Yellow", "parts": {"Bottle": "paint_yellow", "Nozzle and badge": "cloth_red", "Badge center": "label_white"}, "presets": {"Honey": {"set": {"Bottle": "#D9A420"}}}},
     "FD_PeanutButter_01": {"base": "Smooth", "parts": {PEANUT_BUTTER_NAME: "rust", "Label": "label_white", "Lid": "cloth_red", "Peanut picture": "fabric_brown"}, "presets": {"Chocolate": {"set": {PEANUT_BUTTER_NAME: "#5A3A28"}}}},
     "FD_CerealBox_01": {"base": "Honey", "parts": {"Box": "food_orange", FRONT_PANEL: "paint_yellow", "Bowl": "cloth_red", CEREAL_PICTURE: "crust", TITLE_BAND: "label_blue"}, "presets": {"Berry": {"set": {"Box": "#9A2F55", FRONT_PANEL: "#EFB3AC", TITLE_BAND: "#5A2E6B", "Bowl": "#2F6F9F", CEREAL_PICTURE: "#B8443B"}}, "Chocolate": {"set": {"Box": "#4A3322", FRONT_PANEL: "#C49A5E", TITLE_BAND: "#B8443B", "Bowl": "#E0B83A", CEREAL_PICTURE: "#6B3A28"}}, "Bran": {"set": {"Box": "#5E7F5A", FRONT_PANEL: "#E9DCC0", TITLE_BAND: "#3F7A3A", "Bowl": "#C0643A", CEREAL_PICTURE: "#9A5A3A"}}}},
     "FD_CerealBowl_01": {"base": "Honey", "parts": {"Bowl": "cloth_red", "Cereal": "crust", "Milk": "label_white", "Spoon": "metal_galv"}, "presets": {"Berry": {"set": {"Cereal": "#B8443B", "Bowl": "#2F6F9F"}}, "Chocolate": {"set": {"Cereal": "#6B3A28", "Bowl": "#E0B83A"}}, "Bran": {"set": {"Cereal": "#9A5A3A", "Bowl": "#C0643A"}}}},
@@ -355,19 +356,19 @@ PAINTS = {
     "FD_SugarBag_01": {"base": "White", "parts": {"Bag": "paint_white", "Label": "label_blue", "Sugar cubes": "paper"}, "presets": {"Brown sugar": {"set": {"Bag": "#B0844F"}}}},
     "FD_ChipsBag_01": {"base": "Yellow", "parts": {"Bag": "paint_yellow", "Label": "cloth_red", "Large chip": "golden", "Small chip": "dough", "Lettering": "paper"}, "presets": {"Red": {"set": {"Bag": "#B8443B", "Label": "#2F6F9F"}}, "Green": {"set": {"Bag": "#3F7A3A"}}}},
     "FD_CandyBar_01": {"base": "Red", "parts": {"Chocolate": "fabric_brown", "Wrapper": "cloth_red", "Label": "paint_yellow", "Foil": "metal_galv"}, "presets": {"Blue": {"set": {"Wrapper": "#2F6F9F"}}, "Green": {"set": {"Wrapper": "#3F7A3A", "Label": "#E9DCC0"}}, "Purple": {"set": {"Wrapper": "#5A2E6B"}}}},
-    "FD_Hamburger_01": {"base": "Fresh", "parts": {"Bun": "crust", "Patty": "fabric_brown", "Cheese": "paint_yellow", "Lettuce": "plant_green", "Tomato": "berry_red"}, "presets": {"Brioche": {"set": {"Bun": "#D9952F"}}}},
+    "FD_Hamburger_01": {"base": "Original", "parts": {"Bun": "crust", "Patty": "fabric_brown", "Cheese": "paint_yellow", "Lettuce": "plant_green", "Tomato": "berry_red"}, "presets": {"Brioche": {"set": {"Bun": "#D9952F"}}}},
     "FD_PizzaBox_01": {"base": "Brown", "parts": {"Box": "fabric_brown", "Pepperoni": "roof_red", "Pizza crust": "crust", "Cheese": "cheese_cut", "Lid print": "barn_red"}, "presets": {"White": {"set": {"Box": "#F0EBDD"}}}},
-    "FD_TVDinner_01": {"base": "Fresh", "parts": {"Tray": "label_blue", "Foil rim": "metal_galv", "Meat": "crust", "Carrot cubes": "food_orange", "Peas": "plant_green"}, "presets": {"Red": {"set": {"Tray": "#B8443B"}}}},
+    "FD_TVDinner_01": {"base": "Original", "parts": {"Tray": "label_blue", "Foil rim": "metal_galv", "Meat": "crust", "Carrot cubes": "food_orange", "Peas": "plant_green"}, "presets": {"Red": {"set": {"Tray": "#B8443B"}}}},
     "FD_Fries_01": {"base": "Red", "parts": {"Fries": "corn_cob", "Carton": "cloth_red", "Band": "paper"}, "presets": {"Yellow": {"set": {"Carton": "#E0B83A"}}}},
     "FD_CatFoodTin_01": {"base": "Fish", "parts": {"Label": "fabric_pink", "Tin": "metal_galv", LID_WELL: "metal_dark", "Fish picture": "label_white"}, "presets": {"Chicken": {"set": {"Label": "#E0B83A"}}}},
     "FD_DogBone_01": {"base": "Bone", "parts": {"Bone": "label_white", "Spots": "tan"}, "presets": {"Chew": {"set": {"Bone": "#B0844F"}}}},
     "FD_HayFlake_01": {"base": "Hay", "parts": {"Hay": "hay", "Twine": "wood_dark", "Loose straws": "straw"}, "presets": {"Alfalfa": {"set": {"Hay": "#7F8A4A"}}}},
-    "FD_SeedBag_01": {"base": "Sunflower", "parts": {"Bag": "tan", "Label": "plant_green", "Sunflower": "paint_yellow", "Seed centre": "dark_brown"}, "presets": {"Blue": {"set": {"Label": "#2F6F9F"}}}},
+    "FD_SeedBag_01": {"base": "Sunflower", "parts": {"Bag": "tan", "Label": "plant_green", "Sunflower": "paint_yellow", "Seed center": "dark_brown"}, "presets": {"Blue": {"set": {"Label": "#2F6F9F"}}}},
     "FD_Fries_Tray_01": {"base": "Kraft", "parts": {"Fries": "corn_cob", "Tray": "tan", "Stripe": "label_red"}, "presets": {"White": {"set": {"Tray": "#F0EBDD"}}}},
     "FD_Fries_Plate_01": {"base": "White", "parts": {"Fries": "corn_cob", "Plate": "porcelain"}, "presets": {"Blue": {"set": {"Plate": "#7FB3C8"}}}},
-    "FD_Fries_Clamshell_01": {"base": "Grey rim", "parts": {"Fries": "corn_cob", "Box rim": "office_grey"}, "presets": {"Black rim": {"set": {"Box rim": "#33333A"}}}},
-    "FD_Watermelon_Cut_01": {"base": "Fresh", "parts": {"Rind": "corn_leaf", "Stripes": "plant_green", "Flesh": "berry_red", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
-    "FD_BreadSlices_01": {"base": "Fresh", "parts": {"Crumb": "dough", "Crust": "crust"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Crumb": "#B0844F"}}}},
+    "FD_Fries_Clamshell_01": {"base": "Gray rim", "parts": {"Fries": "corn_cob", "Box rim": "office_grey"}, "presets": {"Black rim": {"set": {"Box rim": "#33333A"}}}},
+    "FD_Watermelon_Cut_01": {"base": "Original", "parts": {"Rind": "corn_leaf", "Stripes": "plant_green", "Flesh": "berry_red", "Pith": "lettuce_heart", "Seeds": "black"}, "presets": {"Yellow": {"set": {"Flesh": "#E0B83A"}}}},
+    "FD_BreadSlices_01": {"base": "Original", "parts": {"Crumb": "dough", "Crust": "crust"}, "presets": {"Brown bread": {"set": {"Crust": "#6B3A28", "Crumb": "#B0844F"}}}},
     # The buildings' own paints: the walls come first (the floor is the biggest surface, so the automatic pick would offer it first).
     "FM_Farmhouse_01": {"base": AS_BUILT, "parts": {"Walls": "paint_white", DOOR_PART: "barn_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "porcelain"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
     "FM_Farmhouse_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "stucco", DOOR_PART: "fabric_red", "Roof": "metal_dark", FLOORS_PART: "concrete", "Trim": "linen"}, "presets": {"Yellow": {"set": {"Walls": "siding_yellow"}}, "Blue": {"set": {"Walls": "siding_blue"}}, "Green": {"set": {"Walls": "siding_green"}}}},
@@ -385,7 +386,7 @@ PAINTS = {
     "FM_Shed_Damaged_01": {"base": AS_BUILT, "parts": {"Walls": "wood_grey", "Door": "fabric_brown", "Roof": "rust", "Floor": "concrete", "Battens": "dead_wood"}, "presets": {"Red": {"set": {"Walls": "barn_red"}}, "Brown": {"set": {"Walls": "log"}}}},
     "GV_Sedan_01": {"base": "Blue", "parts": {"Body": "truck_blue"}, "presets": {
         "Red": {"was": "GV_Sedan_Red_01", "set": {"Body": "cloth_red"}}, "White": {"set": {"Body": "paint_white"}}, "Tan": {"set": {"Body": "tan"}},
-        "Grey": {"set": {"Body": "fabric_grey"}}, "Green": {"set": {"Body": "tractor_green"}}, "Black": {"set": {"Body": "black"}}}},
+        "Gray": {"set": {"Body": "fabric_grey"}}, "Green": {"set": {"Body": "tractor_green"}}, "Black": {"set": {"Body": "black"}}}},
     "GV_Tractor_01": {"base": "Green", "parts": {"Body": "tractor_green"}, "presets": {
         "Red": {"was": "GV_Tractor_Red_01", "set": {"Body": "cloth_red"}}, "Orange": {"set": {"Body": "orange_cat"}},
         "Blue": {"set": {"Body": "truck_blue"}}, "Yellow": {"set": {"Body": "paint_yellow"}}}},
@@ -395,9 +396,9 @@ PAINTS = {
     "GK_Wall_Window_Barn_01": {"base": "Barn red", "parts": {"Siding": "barn_red"}, "presets": {"Clapboard": {"was": "GK_Wall_Window_Clapboard_01", "set": {"Siding": "#E6E2D6"}}}},
     # the solid cats of species_pets.CATS (black, orange, grey) are offered as the tabby with the stripes and the white blocks in the coat's colour (the generator's own black and grey cats hold their tails differently) (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
     "GN_CatTabby_faceted_01": {"base": "Orange tabby", "parts": {"Stripes": "rust", "Coat": "orange_cat", CAT_PALE: "paint_white"}, "presets": {
-        "Grey tabby": {"set": {"Coat": "grey_cat", "Stripes": "grey_suit"}}, "Orange": {"set": {"Stripes": "orange_cat", CAT_PALE: "orange_cat"}},
-        "Black": {"set": {"Coat": "black", "Stripes": "black", CAT_PALE: "black"}},
-        "Grey": {"set": {"Coat": "grey_cat", "Stripes": "grey_cat", CAT_PALE: "grey_cat"}}}},
+        "Gray tabby": {"set": {"Coat": "grey_cat", "Stripes": "grey_suit"}}, "Orange": {"set": {"Stripes": "orange_cat", CAT_PALE: "orange_cat"}},
+        "Black": {"set": {"Coat": "black", "Stripes": "black", CAT_PALE: "black"}, "also": BLACK_CAT_MOUTH},
+        "Gray": {"set": {"Coat": "grey_cat", "Stripes": "grey_cat", CAT_PALE: "grey_cat"}}}},
     "GS_BaseballBat_Metal_01": {"base": "Metal", "parts": {"Barrel": "truck_blue", "Grip": "rubber"}, "presets": {
         "Wood": {"was": "GS_BaseballBat_Wood_01", "set": {"Barrel": "#C9A06A", "Grip": "#1B1B1E"}}}},
     # the wild animals: the coat is one swatch, so a preset or a colour of one's own takes all of it
@@ -405,12 +406,12 @@ PAINTS = {
     "GN_DeerBuck_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Antlers": "horn_cream", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
     "GN_DeerFawn_faceted_01": {"base": "Tan", "parts": {"Coat": "tan", "Spots and tail": "paint_white", DEER_PALE: "cream", DEER_MARKS: "brown_coat", "Hooves": "dark_brown"}, "presets": {DEER_SUMMER: {"set": {"Coat": "#B0602E"}}, DEER_WINTER: {"set": {"Coat": "#8A7A66"}}}},
     "GN_Bear_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Muzzle": "tan", "Ear linings": "dark_brown"}, "presets": {"Cinnamon": {"set": {"Coat": "#8A4B2A"}}, "Blonde": {"set": {"Coat": "#C9A36A"}}}},
-    "GN_Raccoon_faceted_01": {"base": "Grey", "parts": {"Coat": "fur_grey", "Mask, feet and tail rings": "black", "Face": "paint_white"}, "presets": {"Pale": {"set": {"Coat": "#C4BEB0"}}, "Dark": {"set": {"Coat": "#55534F"}}}},
-    "GN_Opossum_faceted_01": {"base": "Grey", "parts": {"Coat": "grey_cat", "Face": "paint_white", "Legs": "alien_dark", "Nose, feet and tail": "pink"}, "presets": {"Pale": {"set": {"Coat": "#C9C6BE"}}, "Dark": {"set": {"Coat": "#4A4A4E"}}}},
-    "GN_Skunk_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Stripes, blaze and tail": "paint_white"}, "presets": {"Brown": {"set": {"Coat": "#5A3A28"}}, "Pale": {"set": {"Coat": "#9A8A72"}}}},
+    "GN_Raccoon_faceted_01": {"base": "Gray", "parts": {"Coat": "fur_grey", "Markings": "black", "Face": "paint_white"}, "presets": {"Pale": {"set": {"Coat": "#C4BEB0"}}, "Dark": {"set": {"Coat": "#55534F"}}}},
+    "GN_Opossum_faceted_01": {"base": "Gray", "parts": {"Coat": "grey_cat", "Face": "paint_white", "Legs": "alien_dark", "Bare skin": "pink"}, "presets": {"Pale": {"set": {"Coat": "#C9C6BE"}}, "Dark": {"set": {"Coat": "#4A4A4E"}}}},
+    "GN_Skunk_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Stripes and tail": "paint_white"}, "presets": {"Brown": {"set": {"Coat": "#5A3A28"}}, "Pale": {"set": {"Coat": "#9A8A72"}}}},
     # coats of the pets and the farm animals: real ones, palette swatches only (the game's export bakes them)
     "GN_DogCollie_faceted_01": _coat_paints("Tricolor",
-        {"Coat": ("black", "black_b", "black_c"), "Legs": "tan_b", "Ruff, blaze and tail tip": "white_b", "Chest, feet and jaw": "paint_white", "Tan trim": ("tan", "tan_c", "tan_d")},
+        {"Coat": ("black", "black_b", "black_c"), "Legs": "tan_b", "Ruff and markings": "white_b", "Underside and feet": "paint_white", "Face points": ("tan", "tan_c", "tan_d")},
         {
             BLACK_AND_TAN: (("hair_black", "tan", "hair_black", "tan", "tan"),),
             BROWN_AND_WHITE: (("brown_coat", "paint_white", "paint_white", "paint_white", "paint_white"), {"tan_c": "brown_coat", "tan_d": "brown_coat", "rubber_b": "pink"}),
@@ -420,14 +421,14 @@ PAINTS = {
             "White with sable head": (("paint_white", "paint_white", "paint_white", "paint_white", "paint_white"), {"black_b": "leather_brown", "black_c": "leather_brown", "tan_d": "golden"}),
         }),
     "GN_DogCollieMerle_faceted_01": _coat_paints("Blue merle",
-        {"Coat": "grey_cat", "Patches and ears": "black", "White trim": "paint_white", "Tan points": "tan"},
+        {"Coat": "grey_cat", "Patches and ears": "black", "Trim": "paint_white", "Points": "tan"},
         {
             "Red merle": (("tan", "leather_brown", None, "golden"), {"grey_suit": "rust_dark"}),
             "Slate merle": (("office_dark", "hair_black", None, None),),
             "Light blue merle": (("hair_grey", "grey_suit", None, None), {"grey_suit": "fur_grey"}),
         }),
     "GN_DogCollieBrindle_faceted_01": _coat_paints("Tan brindle",
-        {"Coat": ("tan", "tan_b"), "Stripes, ears and muzzle": "dark_brown", "White trim": "paint_white", "Belly": "cream"},
+        {"Coat": ("tan", "tan_b"), "Stripes and head markings": "dark_brown", "Trim": "paint_white", "Belly": "cream"},
         {
             "Dark brindle": (("dark_brown", "hair_black", None, "fabric_brown"), {"brown_coat": "dark_brown"}),
             "Red brindle": (("copper", "rust_dark", None, "tan"), {"brown_coat": "rust_dark"}),
@@ -460,7 +461,7 @@ PAINTS = {
             "White": (("linen", "cream"),),
         }),
     "GN_DogBeagle_faceted_01": _coat_paints("Tricolor",
-        {"Saddle": "black", "Head": "tan", "Ears": "brown_coat", "White": "paint_white"},
+        {"Saddle": "black", "Head": "tan", "Ears": "brown_coat", "Chest and legs": "paint_white"},
         {
             "Lemon and white": (("golden", "golden", "hair_blond", None),),
             RED_AND_WHITE: (("copper", "copper", "rust_dark", None),),
@@ -468,7 +469,7 @@ PAINTS = {
             "Blue tri": (("grey_suit", None, None, None),),
         }),
     "GN_DogBulldog_faceted_01": _coat_paints("Fawn and white",
-        {"Patches": "tan", "White": "paint_white"},
+        {"Patches": "tan", "Coat": "paint_white"},
         {
             RED_AND_WHITE: (("copper", None),),
             "Brindle and white": (("dark_brown", None),),
@@ -477,7 +478,7 @@ PAINTS = {
             BLACK_AND_WHITE: (("hair_black", None),),
         }),
     "GN_DogDachshund_faceted_01": _coat_paints("Chocolate and tan",
-        {"Coat": "dark_brown", "Tan points": "copper"},
+        {"Coat": "dark_brown", "Points": "copper"},
         {
             BLACK_AND_TAN: (("hair_black", None),),
             "Red": (("copper", "leather_brown"),),
@@ -501,7 +502,7 @@ PAINTS = {
             "Lilac and white": (("wood_grey", None),),
         }),
     "GN_CatCalico_faceted_01": _coat_paints("Calico",
-        {"Orange patches": "orange_cat", "Black patches": "black", "White": "paint_white"},
+        {"Light patches": "orange_cat", "Dark patches": "black", "Coat": "paint_white"},
         {
             "Dilute calico": (("tan", "grey_cat", None),),
             "Chocolate calico": (("golden", "dark_brown", None),),
@@ -521,7 +522,7 @@ PAINTS = {
             "Orange tabby": (("orange_cat", "rust_dark", None),),
             "Gray tabby": (("grey_cat", "grey_suit", None),),
             "Brown tabby": (("fabric_brown", "dark_brown", None),),
-            "Black": (("hair_black", "black", "grey_suit"),),
+            "Black": (("hair_black", "black", "grey_suit"), BLACK_CAT_MOUTH),
         }),
     "GN_Horse_faceted_01": _coat_paints("Bay",
         {"Coat": "brown_coat", "Mane and tail": "black", "Lower legs": "black_b"},
@@ -533,7 +534,7 @@ PAINTS = {
             "Buckskin": (("tan", None, None), {"wood_dark": "teddy"}),
         }),
     "GN_Cow_faceted_01": _coat_paints(BLACK_AND_WHITE,
-        {"Coat": "paint_white", "Patches, head and tail tip": "black", "Muzzle and udder": "pink"},
+        {"Coat": "paint_white", "Markings": "black", "Muzzle and udder": "pink"},
         {
             "Black": (("hair_black", "black", "rubber"),),
             RED_AND_WHITE: ((None, "rust_dark", None),),
@@ -550,7 +551,7 @@ PAINTS = {
             "White": (("linen", "pink"),),
         }),
     "GN_Goat_faceted_01": _coat_paints(BROWN_AND_WHITE,
-        {"Coat": "brown_coat", "Sides, stripes, muzzle and beard": "paint_white"},
+        {"Coat": "brown_coat", "Markings": "paint_white"},
         {
             "White": (("enamel_white", "linen"),),
             BLACK_AND_WHITE: (("hair_black", None),),
@@ -576,7 +577,7 @@ PAINTS = {
             "Lavender": (("hair_grey", "fur_grey"),),
         }),
     "GN_Fox_faceted_01": _coat_paints("Red",
-        {"Coat": "orange_cat", "Belly, muzzle and tail tip": "paint_white", "Stockings and ear tips": "black"},
+        {"Coat": "orange_cat", "Underside and markings": "paint_white", "Stockings and ear tips": "black"},
         {
             "Silver": (("alien_dark", "concrete", None),),
             "Cross": (("brown_coat", "tan", None),),
@@ -585,8 +586,49 @@ PAINTS = {
         }),
 }
 
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+# The people's presets: a skin tone, a hair colour or a set of clothes, each on top of the person's own paint. Their parts are the ones part_names.json lists.
+SKIN_TONES = {"Pale skin": "skin_pale", "Fair skin": "skin", "Tan skin": "skin_tan", "Brown skin": "skin_dark", "Deep skin": "skin_deep"}
+HAIR_COLOURS = {"Black hair": "hair_black", "Brown hair": "dark_brown", "Blond hair": "hair_blond", "Red hair": "rust", "Gray hair": "hair_grey"}
+CLOTHES = {                                   # name -> (top, bottoms, shoes, the one more)
+    "Earth clothes": ("#7A6A42", "#4A3322", "#2E2420", "#C9A25A"),
+    "Blue clothes": ("#3F5F8C", "#2B3A55", "#1B1B1E", "#A9B5C4"),
+    "Dark clothes": ("#2E2E32", "#1B1B1E", "#1B1B1E", "#5A5F66"),
+    "Bright clothes": ("#B8443B", "#E9DCC0", "#4A3322", "#E0B83A"),
+}
+BOTTOMS, FOOTWEAR = ("Pants", "Bodice"), ("Shoes", "Boots")
+
+
+def _person_presets(parts):
+    """{preset name: {"set": {part: colour}}} for a person with these {part name: swatch}."""
+    out = {name: {"set": {"Skin": swatch}} for name, swatch in SKIN_TONES.items() if parts["Skin"] != swatch}
+    out.update({name: {"set": {"Hair": swatch}} for name, swatch in HAIR_COLOURS.items() if "Hair" in parts and parts["Hair"] != swatch})
+    clothes = [part for part in parts if part not in ("Skin", "Hair")]
+    for name, (top, bottoms, shoes, more) in CLOTHES.items():
+        colours = {part: bottoms if part in BOTTOMS else shoes if part in FOOTWEAR else more for part in clothes}
+        out[name] = {"set": {**colours, clothes[0]: top}}
+    return out
+
+
+def _people_paints():
+    listed = json.loads((Path(__file__).resolve().parent.parent / "art" / "data" / "part_names.json").read_text(encoding="utf-8"))
+    out = {}
+    for pid, names in listed.items():
+        if not pid.startswith("GP_") or "Skin" not in names.values() or "Hair" not in names.values():
+            continue                                                    # the aliens keep the common colours
+        parts = {names["$main"] if at == 0 else names[swatch]: swatch for at, swatch in enumerate(names["$parts"])}
+        out[pid] = {"base": "As drawn", "parts": parts, "presets": _person_presets(parts), "chip": "changed"}
+    return out
+
+
+PAINTS.update(_people_paints())
+
+
 # nature: rocks, cave and ice (the colour table of docs/assets/briefs/nature.md)
-NT_STONE, NT_TOP, NT_WET, NT_LOW, NT_SHEET = "Stone", "Weathered top", "Wet top", "Lower part", "Cream bands"
+NT_STONE, NT_TOP, NT_WET, NT_LOW, NT_SHEET = "Sides", "Weathered top", "Wet top", "Lower part", "Pale bands"
+NT_UPPER, NT_DRAPE = "Upper part", "Curtain"
 
 
 def _paints(base, parts, **presets):
@@ -596,12 +638,12 @@ def _paints(base, parts, **presets):
 
 _NT_ROCK = _paints("Granite", {NT_STONE: "rock", NT_TOP: "hair_grey"}, Sandstone=("tan", "stucco"), Slate=("shingle", "fabric_grey"),
                    Mossy=("rock", "grass"))
-_NT_BEDS = _paints("Sandstone", {"Beds": "tan", "Second beds": "tan_uniform", "Red band": "terracotta"},
-                   Red_rock=("terracotta", "rust", "stucco"), Grey_limestone=("concrete", "fabric_grey", "stucco"))
-_NT_CAVE = _paints("Cream", {NT_STONE: "stucco", NT_WET: "cream", NT_LOW: "laminate"}, White_calcite=("paint_white", "label_white", "linen"),
-                   Grey=("concrete", "hair_grey", "rock"))
-_NT_CURTAIN = _paints("Cream", {NT_STONE: "stucco", NT_SHEET: "cream", "Rust bands": "rust"}, White_calcite=("paint_white", "label_white", "linen"),
-                      Grey=("concrete", "hair_grey", "rock"))
+_NT_BEDS = _paints("Sandstone", {"Beds": "tan", "Second beds": "tan_uniform", "Thin band": "terracotta"},
+                   Red_rock=("terracotta", "rust", "stucco"), Gray_limestone=("concrete", "fabric_grey", "stucco"))
+_NT_CAVE = _paints("Cream", {NT_UPPER: "stucco", NT_WET: "cream", NT_LOW: "laminate"}, White_calcite=("paint_white", "label_white", "linen"),
+                   Gray=("concrete", "hair_grey", "rock"))
+_NT_CURTAIN = _paints("Cream", {NT_DRAPE: "stucco", NT_SHEET: "cream", "Rust bands": "rust"}, White_calcite=("paint_white", "label_white", "linen"),
+                      Gray=("concrete", "hair_grey", "rock"))
 # (ice has no presets: a see-through swatch is never a paint part, tests/test_paints.py)
 PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_NT_ROCK, ("Boulder_01", "Boulder_02", "RockCluster_01", "RockCluster_02", "FlatStone_01", "FlatStone_02")),
@@ -627,7 +669,7 @@ def _wood(*parts, mossy=False):
 
 _NT_SAWN = _wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS, _NT_HEART)
 _NT_TORN = _wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS)
-_NT_DRIFT = _paints("Silver", {"Wood": "wood_grey", "Grain": "dead_wood"}, Bleached=("hair_grey", "wood_grey"), Dark=("fabric_brown", "dark_brown"))
+_NT_DRIFT = _paints("Silver", {"Log": "wood_grey", "Grain": "dead_wood"}, Bleached=("hair_grey", "wood_grey"), Dark=("fabric_brown", "dark_brown"))
 PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_NT_SAWN, ("Log_01", "Stump_01", "LogPile_01")), (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS, mossy=True), ("Log_02",)),
     (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_HEART), ("HollowLog_01", "HollowLog_02")), (_NT_TORN, ("Stump_02",)),
@@ -645,14 +687,14 @@ def _fungus(base, presets, *rows):
 _NT_AGARIC = _fungus("Red", ("Yellow", "Orange"), ("Cap", "label_red", "paint_yellow", "food_orange"),
                      ("Warts and stem", "label_white", "cream", "label_white"), ("Skirt and bands", "linen", "lamp_shade", "linen"),
                      ("Gills", "siding_grey", "wallpaper", "siding_grey"))
-_NT_MOREL = _fungus("Yellow", ("Black", "Grey"), ("Ridges", "wood_light", "dark_brown", "wallpaper"),
+_NT_MOREL = _fungus("Yellow", ("Black", "Gray"), ("Ridges", "wood_light", "dark_brown", "wallpaper"),
                     ("Pits", "fabric_brown", "black", "wood_grey"), ("Pit shade", "brown_coat", "hair_black", "dead_wood"),
                     ("Stem", "cream", "wallpaper", "linen"))
-_NT_CONK = _fungus("Brown", ("Grey", "Red_belted"), ("Shelf centre", "dark_brown", "dead_wood", "black"),
+_NT_CONK = _fungus("Brown", ("Gray", "Red_belted"), ("Shelf center", "dark_brown", "dead_wood", "black"),
                    ("Shelf bands", "brown_coat", "wood_grey", "brick"), ("Light band", "tan", "hair_grey", "food_orange"),
                    ("Rim and underside", "label_white", "linen", "cream"), ("Bark", "bark", "dead_wood", "fabric_brown"))
-_NT_TAIL = _fungus("Brown", ("Grey", "Mossy"), ("Dark bands", "dark_brown", "rock", "leaf_dark"),
-                   ("Brown bands", "brown_coat", "shingle", "plant_green"), ("Tan bands", "tan", "hair_grey", "tan_uniform"),
+_NT_TAIL = _fungus("Brown", ("Gray", "Mossy"), ("Dark bands", "dark_brown", "rock", "leaf_dark"),
+                   ("Middle bands", "brown_coat", "shingle", "plant_green"), ("Light bands", "tan", "hair_grey", "tan_uniform"),
                    ("Pale bands", "linen", "linen", "corn_leaf"), ("Rim and underside", "cream", "label_white", "cream"))
 _NT_GIANT = _fungus("White", ("Cream", "Ripe"), ("Skin", "label_white", "cream", "tan"), ("Foot", "linen", "tan", "fabric_brown"),
                     ("Soil", "dirt", "dirt", "dark_brown"))
@@ -660,9 +702,9 @@ _NT_PUFFS = _fungus("Pale", ("Buff", "Old"), ("Big one", "label_white", "cream",
                     ("Small one", "linen", "wallpaper", "laminate"), ("Stalks", "stucco", "tan_uniform", "fabric_brown"),
                     ("Burst one", "brown_coat", "leather_brown", "dark_brown"))
 _NT_HONEY = _fungus("Honey", ("Dark_honey", "Sulphur_tuft"), ("Caps", "golden", "teddy", "lemon"),
-                    ("Tan caps and stems", "tan", "fabric_brown", "apple_yellow"), ("Cap centres", "brown_coat", "dark_brown", "food_orange"),
+                    ("Pale caps and stems", "tan", "fabric_brown", "apple_yellow"), ("Cap centers", "brown_coat", "dark_brown", "food_orange"),
                     ("Stems", "straw", "tan_uniform", "lamp_shade"), ("Gills", "linen", "wallpaper", "grape_green"))
-_NT_INK = _fungus("Pale", ("Grey", "Tawny"), ("Caps", "linen", "fabric_grey", "tan"), ("Stems", "label_white", "linen", "cream"),
+_NT_INK = _fungus("Pale", ("Gray", "Tawny"), ("Caps", "linen", "fabric_grey", "tan"), ("Stems", "label_white", "linen", "cream"),
                   ("Crowns and scales", "tan", "shingle", "teddy"), ("Ragged edge", "dark_brown", "black", "dark_brown"),
                   ("Gills", "fabric_brown", "rubber", "brown_coat"))
 PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
@@ -676,12 +718,13 @@ _NT_FERN = _fungus("Green", ("Autumn", "Dry"), ("Fronds", "plant_green", "golden
 _NT_REED = _fungus("Green", ("Autumn", "Dry"), ("Leaves", "plant_green", "golden", "tan"), ("Stems", "corn_leaf", "straw", "wood_light"),
                    ("Plumes", "fabric_brown", "terracotta", "dead_wood"), ("Plume shade", "brown_coat", "rust", "wood_grey"),
                    ("Straw", "straw", "tan", "hay"))
-_NT_WINTER = _fungus("Straw", ("Grey", "Brown"), ("Straw", "straw", "wood_grey", "teddy"), ("Dead stems", "tan", "dead_wood", "brown_coat"),
+_NT_WINTER = _fungus("Straw", ("Gray", "Brown"), ("Straw", "straw", "wood_grey", "teddy"), ("Dead stems", "tan", "dead_wood", "brown_coat"),
                      ("Plume tips", "wood_light", "hair_grey", "fabric_brown"),
                      ("Plumes", "fabric_brown", "wood_grey", "dark_brown"))
 OLD_WOOD = "Old wood"
+DARK_LEAVES = "Dark leaves"
 _NT_CATTAIL = [("Leaves", "plant_green", "golden", "tan"), ("Pale leaves and stems", "corn_leaf", "straw", "wood_light"),
-               ("Dark leaves", "leaf_dark", "tan", "dead_wood"), ("Spikes", "brown_coat", "dark_brown", "fabric_brown")]
+               (DARK_LEAVES, "leaf_dark", "tan", "dead_wood"), ("Spikes", "brown_coat", "dark_brown", "fabric_brown")]
 def _cattail_gone():
     """The cattail going to seed: its stripped heads have no box of their own, the templates darken them."""
     spec = _fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Seed fluff", "cream", "linen", "wallpaper"))
@@ -696,7 +739,7 @@ _NT_SAGUARO = _fungus("Green", ("Blue_green", "Dry"), ("Ribs", "fabric_green", "
                       ("Grooves", "leaf_dark", "fabric_green", "fabric_brown"), ("Spines", "straw", "cream", "cream"))
 _NT_PADS = [("Pads", "fabric_green", "tile_green", "fabric_green"), ("Pad edges", "leaf_dark", "fabric_green", "leaf_dark"),
             ("Spines", "straw", "cream", "straw")]
-_NT_WEED = _fungus("Straw", ("Grey", "Brown"), ("Twigs", "straw", "hair_grey", "teddy"), ("Branches", "tan", "wood_grey", "brown_coat"),
+_NT_WEED = _fungus("Straw", ("Gray", "Brown"), ("Twigs", "straw", "hair_grey", "teddy"), ("Branches", "tan", "wood_grey", "brown_coat"),
                    ("Old stems", "wood_grey", "dead_wood", "dark_brown"))
 PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_NT_FERN, ("Fern_01", "Fern_02")), (_NT_REED, ("Reeds_01",)), (_NT_WINTER, ("Reeds_02",)),
@@ -723,7 +766,7 @@ _NT_GOLD_ROWS = ((_NT_BLADES, "hay", "apple_green", "golden", "cream", "linen"),
                  (_NT_DARK, "tan", "corn_green", "brown_coat", "wood_grey", "siding_grey"))
 _NT_HAY_HEADS = ("Seed heads", "hay", "banana_green", "wood_light", "cream", "label_white")
 _NT_TAN_HEADS = ("Head shade", "tan", "pear_green", "terracotta", "tan_uniform", "siding_grey")
-_NT_BROWN_HEADS = ("Brown heads", "fabric_brown", "corn_green", "dark_brown", "wood_grey", "wood_grey")
+_NT_BROWN_HEADS = ("Dark seed heads", "fabric_brown", "corn_green", "dark_brown", "wood_grey", "wood_grey")
 
 
 _NT_GRASS = dict.fromkeys(GRASS_KINDS, _NT_GREEN_ROWS)
@@ -774,15 +817,15 @@ _NT_SEASON_SWAPS = {
     "Frost": {"grass": "siding_green", "corn_leaf": "linen", "leaf_dark": "alien_grey", "corn_green": "siding_grey",
               "fabric_green": "alien_grey", "siding_green": "label_white"},
 }
-_NT_PETALS, _NT_SHADE, _NT_CENTRE, _NT_SEEDS = "Petals", "Petal shade", "Flower centre", "Seed heads"
-_NT_PART_OF = {"grass": "Leaves", "corn_leaf": "Light leaves", "leaf_dark": "Dark leaves", "corn_green": "Stems",
-               "fabric_green": "Grey leaves", "siding_green": "Pale leaves", "label_red": _NT_PETALS, "wing_blue": _NT_PETALS,
+_NT_PETALS, _NT_SHADE, _NT_CENTRE, _NT_SEEDS = "Petals", "Petal shade", "Flower centers", "Seed heads"
+_NT_PART_OF = {"grass": "Leaves", "corn_leaf": "Light leaves", "leaf_dark": DARK_LEAVES, "corn_green": "Stems",
+               "fabric_green": "Dusty leaves", "siding_green": "Pale leaves", "label_red": _NT_PETALS, "wing_blue": _NT_PETALS,
                "pink": _NT_PETALS, "alien_violet": _NT_PETALS, "label_white": _NT_PETALS, "paint_yellow": _NT_PETALS,
                "golden": _NT_SHADE, "cream": _NT_SHADE, "rust": _NT_SEEDS, "rust_dark": "Seed shade", "fabric_brown": _NT_SEEDS,
                "tan": _NT_SEEDS, "hay": "Light seed heads", "wood_grey": "Post", "black": _NT_CENTRE}
 _NT_BLADE_PARTS = {"grass": _NT_BLADES, "corn_leaf": _NT_PALE, "leaf_dark": _NT_DARK}
 _NT_PART_OF_KIND = {"Crabgrass": _NT_BLADE_PARTS, "CrackWeeds": _NT_BLADE_PARTS,
-                    "Dandelion": {"label_white": _NT_SEEDS, "cream": "Seed shade", "fabric_brown": "Seed centres"},
+                    "Dandelion": {"label_white": _NT_SEEDS, "cream": "Seed shade", "fabric_brown": "Seed centers"},
                     "Burdock_01": {"fabric_brown": "Burs", "alien_violet": "Bur flowers"},
                     "Thistle": {"pink": "Petal tips", "hay": "Seed down"}}
 # extra templates of one kind, beside the seasons: {name: {swatch as built: swatch}}
@@ -846,8 +889,8 @@ CrackWeeds_03 paint_yellow golden grass corn_leaf leaf_dark corn_green"""))
 _NT_PART_OF_KIND.update({"Daisy": {"paint_yellow": _NT_CENTRE}, "Clover": {"label_white": _NT_SHADE},
                          "Buttercup": {"golden": _NT_CENTRE}, "Cornflower": {"alien_violet": _NT_CENTRE},
                          "Lupin": {"grape_purple": _NT_SHADE},
-                         "FlowerPatch": {"label_white": "White petals", "paint_yellow": "Yellow petals"}})
-_NT_PART_OF_KIND.update({f"FlowerPatch_{n:02d}": {"wing_blue": "Blue petals", "paint_yellow": _NT_CENTRE} for n in (1, 2, 3)})
+                         "FlowerPatch": {"label_white": "Pale petals", "paint_yellow": "Bright petals"}})
+_NT_PART_OF_KIND.update({f"FlowerPatch_{n:02d}": {"wing_blue": "Small petals", "paint_yellow": _NT_CENTRE} for n in (1, 2, 3)})
 _NT_PETAL_SWAPS.update({
     "Daisy": {"Pink": {"label_white": "pink"}, "Yellow": {"label_white": "paint_yellow", "paint_yellow": "rust"}},
     "Poppy": {"Orange": {"label_red": "food_orange"}, "Pink": {"label_red": "pink"}, "White": {"label_red": "label_white"}},
@@ -923,20 +966,20 @@ _NT_NEEDLES = _templates(("Fresh", "Old"), ("fabric_brown", "leaf_dark", "wood_g
 _NT_PATH = {**_NT_EARTH, **{name: _NT_SEASON_SWAPS[name] for name in ("Spring", "Autumn", "Frost")}}
 _NT_TEMPLATES.update({"LeafLitter": _NT_FALLEN, "Twigs": _NT_STICKS, "Gravel": _NT_STONES, "PineNeedles": _NT_NEEDLES,
                       "DirtPatch": _NT_EARTH, "WornPath": _NT_PATH, "LowShrub04": _NT_STICKS})
-_NT_BUILT.update({"LeafLitter": "Autumn", "Twigs": "Weathered", "Gravel": "Grey", "PineNeedles": "Fallen", "DirtPatch": "Earth",
+_NT_BUILT.update({"LeafLitter": "Autumn", "Twigs": "Weathered", "Gravel": "Gray", "PineNeedles": "Fallen", "DirtPatch": "Earth",
                   "WornPath": "Earth", "LowShrub04": "Weathered"})
-_NT_PART_OF.update({"pine": "Deep leaves", "rust_dark": "Canes", "berry_red": "Red berries", "bark": "Bark", "dead_wood": OLD_WOOD,
+_NT_PART_OF.update({"pine": "Deep leaves", "rust_dark": "Canes", "berry_red": "Unripe berries", "bark": "Bark", "dead_wood": OLD_WOOD,
                     "dirt": "Earth", "wood_dark": "Clods", "straw": "Dry blades", "rock": "Stones", "concrete": "Light stones",
                     "leather_brown": "Light needles", "dark_brown": "Cones"})
 _NT_PART_OF_KIND.update({
-    "LeafLitter": {"food_orange": "Orange leaves", "rust": "Red leaves", "fabric_brown": "Brown leaves"},
-    "Twigs": {"wood_grey": "Grey sticks", "wood_light": "Broken ends"},
+    "LeafLitter": {"food_orange": "Light leaves", "rust": "Medium leaves", "fabric_brown": DARK_LEAVES},
+    "Twigs": {"wood_grey": "Weathered sticks", "wood_light": "Broken ends"},
     "Gravel": {"tan": "Sandy stones", "dead_wood": "Dark stones"},
-    "PineNeedles": {"fabric_brown": "Needles", "rust": "Red needles", "wood_dark": "Cone scales", "tan": "Cone tips"},
+    "PineNeedles": {"fabric_brown": "Needles", "rust": "Rusty needles", "wood_dark": "Cone scales", "tan": "Cone tips"},
     "SmallFern": {"fabric_brown": "Root crown"},
     "Ivy": {"fabric_brown": "Runners", "wood_light": "Post top"},
-    "Bramble": {"black": "Black berries"},
-    "LowShrub": {"pink": "Blossom", "grape_purple": "Deep blossom", "alien_violet": "Violet blossom", "fabric_green": "Grey needles",
+    "Bramble": {"black": "Ripe berries"},
+    "LowShrub": {"pink": "Blossom", "grape_purple": "Deep blossom", "alien_violet": "Dense blossom", "fabric_green": "Dusty needles",
                  "pine": "Needles", "fabric_brown": "Root", "bark": "Bark"},
     "DirtPatch": {"fabric_brown": "Dark earth"},
 })

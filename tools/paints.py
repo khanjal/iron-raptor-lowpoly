@@ -105,7 +105,7 @@ def resolve(spec, entries):
         swap = {**part_swaps(name, p["set"], parts, entries), **also_swaps(name, p.get("also", {}), parts, entries)}
         if not swap:
             raise ValueError(f"preset {name} sets nothing")
-        chip = swap.get(str(parts[0]["swatch"]), parts[0]["hex"])
+        chip = next(iter(swap.values())) if spec.get("chip") == "changed" else swap.get(str(parts[0]["swatch"]), parts[0]["hex"])
         entry = {"name": name, "hex": chip, "swap": swap}
         if p.get("was"):
             entry["was"] = p["was"]
@@ -117,29 +117,35 @@ def resolve(spec, entries):
 
 # The colours every model offers when it has no presets of its own: name -> swatch name of the palette (so the colours stay the palette's)
 COMMON = [("Red", "cloth_red"), ("Orange", "basket_orange"), ("Yellow", "paint_yellow"), ("Green", "tractor_green"), ("Blue", "truck_blue"), ("Purple", "alien_violet"),
-          ("Pink", "pink"), ("Brown", "fabric_brown"), ("White", "paint_white"), ("Grey", "fabric_grey"), ("Black", "black")]
+          ("Pink", "pink"), ("Brown", "fabric_brown"), ("White", "paint_white"), ("Gray", "fabric_grey"), ("Black", "black")]
 # The colours a real one of these usually comes in, by top-level category (the viewer lists these first and hides the rest behind "More colours").
 REALISTIC = {
-    "vehicles": ["White", "Black", "Grey", "Red", "Blue", "Green", "Yellow"],
-    "furniture": ["Brown", "White", "Grey", "Black", "Blue", "Red"],
-    "appliances": ["White", "Grey", "Black", "Red"],
-    "fixtures": ["White", "Grey", "Black", "Brown"],
+    "vehicles": ["White", "Black", "Gray", "Red", "Blue", "Green", "Yellow"],
+    "furniture": ["Brown", "White", "Gray", "Black", "Blue", "Red"],
+    "appliances": ["White", "Gray", "Black", "Red"],
+    "fixtures": ["White", "Gray", "Black", "Brown"],
     "food": ["Red", "Orange", "Yellow", "Green", "Brown", "White"],
-    "animals": ["Brown", "Black", "White", "Grey", "Orange"],
-    "people": ["Black", "Brown", "White", "Grey", "Blue", "Red", "Green"],
-    "clothing": ["Blue", "Black", "Grey", "White", "Red", "Green", "Brown"],
-    "building": ["White", "Red", "Grey", "Brown", "Yellow", "Blue", "Green"],
+    "animals": ["Brown", "Black", "White", "Gray", "Orange"],
+    "people": ["Black", "Brown", "White", "Gray", "Blue", "Red", "Green"],
+    "clothing": ["Blue", "Black", "Gray", "White", "Red", "Green", "Brown"],
+    "building": ["White", "Red", "Gray", "Brown", "Yellow", "Blue", "Green"],
     "farm": ["Red", "Green", "Brown", "White", "Yellow", "Blue"],
-    "tools": ["Red", "Yellow", "Orange", "Blue", "Black", "Grey"],
+    "tools": ["Red", "Yellow", "Orange", "Blue", "Black", "Gray"],
     "sports": ["Red", "Blue", "White", "Orange", "Yellow", "Black", "Green"],
-    "decor": ["Brown", "White", "Grey", "Black", "Red", "Blue", "Green"],
-    "sci-fi": ["Grey", "White", "Blue", "Black", "Green", "Purple"],
-    "nature": ["Green", "Brown", "Grey", "Yellow"],
-    "equipment": ["Grey", "Black", "Red", "Yellow", "Blue"],
-    "containers": ["Blue", "Black", "Red", "Green", "Grey", "White", "Brown", "Orange", "Yellow"],
-    "street": ["Yellow", "Orange", "Red", "Black", "Green", "Grey", "White"],
+    "decor": ["Brown", "White", "Gray", "Black", "Red", "Blue", "Green"],
+    "sci-fi": ["Gray", "White", "Blue", "Black", "Green", "Purple"],
+    "nature": ["Green", "Brown", "Gray", "Yellow"],
+    "equipment": ["Gray", "Black", "Red", "Yellow", "Blue"],
+    "containers": ["Blue", "Black", "Red", "Green", "Gray", "White", "Brown", "Orange", "Yellow"],
+    "street": ["Yellow", "Orange", "Red", "Black", "Green", "Gray", "White"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
+MAX_PEOPLE_PARTS = 6   # a person (a GP_* model, its parts listed in part_names.json): skin, hair, top, bottoms, shoes and one more
+
+
+def max_parts(asset_id):
+    """The most colour boxes a model may offer."""
+    return MAX_PEOPLE_PARTS if asset_id.startswith("GP_") else MAX_PARTS
 MIN_SHARE = 0.03       # a swatch that covers less of the surface than this is not offered
 
 

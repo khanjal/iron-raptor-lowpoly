@@ -1,5 +1,6 @@
 """The green shore crab (metres). Sizes and recognisable details are in docs/assets/briefs/sea-life.md."""
 
+from dataclasses import dataclass
 from math import atan2, cos, pi, sin
 
 import sea_rig
@@ -81,7 +82,7 @@ def _marks(sh, n):
         S.inset(sh, first + (len(ROWS) + 1) * n + j, .8, FLAP)
 
 
-def _prism(name, a, b, ra, rb, colour, on, sides=4, joint=None, flat=1.0):
+def prism(name, a, b, ra, rb, colour, on, sides=4, joint=None, flat=1.0):
     """A tapered limb segment from a to b, its ends a little past them so it stays sunk in its neighbours; flat thins it, top to bottom on a sideways limb."""
     ahead = (b - a).normalized()
     u = ahead.cross(S.Y if abs(ahead.y) < .8 else S.X).normalized()
@@ -105,29 +106,50 @@ def _knee(hip, foot, a, b, lift):
     return hip + ahead * along + up * max(0.0, a * a - along * along) ** .5
 
 
+# per pair, front to back: (hip y, foot y, reach, hip x) of the shore crab
+_SPOTS_OF_LEGS = ((-.0098, -.0270, .083, .0282), (.0019, .0010, .091, .0260), (.0130, .0275, .089, .0252), (.0235, .0510, .073, .0215))
+
+
+@dataclass
+class LegSpec:
+    """A walking leg on the left side: its joints, the thicknesses (thigh root, knee, shin end of the upper part, tip end) and its colour."""
+    hip: tuple
+    knee: tuple
+    shin: tuple
+    foot: tuple
+    radii: tuple = (.0072, .0050, .0044, .0028)
+    colour: str = LEG
+    flat: tuple = (.45, .65)
+    toes: str = ""                                      # the colour of the last joint, when it differs
+
+
+def _shore_leg(i):
+    hip_y, foot_y, reach, hip_x = _SPOTS_OF_LEGS[i]
+    last = i == 3                                      # the last pair is a little flattened, as a shore crab's is
+    squash = .8 if last else 1.0
+    return LegSpec((hip_x, hip_y, .0125), (reach - .030, hip_y + (foot_y - hip_y) * .45, .0250 - .002 * last),
+                   (reach - .011, hip_y + (foot_y - hip_y) * .8, .0130), (reach, foot_y, 0.0),
+                   (.0072, .0050, .0044, .0034 if last else .0028), LEG, (.45 * squash, .65 * squash))
+
+
 class Leg:
-    def __init__(self, sea, tag, side, i):
-        hip_y, foot_y, reach, hip_x = ((-.0098, -.0270, .083, .0282), (.0019, .0010, .091, .0260), (.0130, .0275, .089, .0252),
-                                       (.0235, .0510, .073, .0215))[i]
+    def __init__(self, sea, tag, side, i, spec=None):
+        self.spec = spec or _shore_leg(i)
         self.tag, self.side, self.i = tag, side, i
-        self.hip = V((side * hip_x, hip_y, .0125))
-        self.knee = V((side * (reach - .030), hip_y + (foot_y - hip_y) * .45, .0250 - .002 * (i == 3)))
-        self.shin = V((side * (reach - .011), hip_y + (foot_y - hip_y) * .8, .0130))
-        self.foot = V((side * reach, foot_y, 0.0))
+        self.hip, self.knee, self.shin, self.foot = (V((side * p[0], p[1], p[2])) for p in
+                                                     (self.spec.hip, self.spec.knee, self.spec.shin, self.spec.foot))
         self.names = (f"Leg{tag}{i}a", f"Leg{tag}{i}b")
         sea.bones.append((self.names[0], self.hip, sea_rig.BODY_BONE))
         sea.bones.append((self.names[1], self.knee, self.names[0]))
 
     def build(self, sea):
-        last = self.i == 3                                  # the last pair is a little flattened, as a shore crab's is
-        flat = .0034 if last else .0028
-        squash = .8 if last else 1.0
-        tag = f"leg{self.tag}{self.i}"
-        thigh = _prism(f"{tag}_thigh", self.hip, self.knee, .0072, .0050, LEG, S.BODY, flat=.45 * squash)
+        root, knee, shin, tip = self.spec.radii
+        colour, tag = self.spec.colour, f"leg{self.tag}{self.i}"
+        thigh = prism(f"{tag}_thigh", self.hip, self.knee, root, knee, colour, S.BODY, flat=self.spec.flat[0])
         sea.add(thigh, sea_rig.rigid(self.names[0]))
         lower = sea_rig.rigid(self.names[1])
-        sea.add(_prism(f"{tag}_shin", self.knee, self.shin, .0044, flat, LEG, thigh.name, flat=.65 * squash), lower)
-        sea.add(_toe(f"{tag}_toe", self.shin, self.foot, flat, f"{tag}_shin"), lower)
+        sea.add(prism(f"{tag}_shin", self.knee, self.shin, shin, tip, colour, thigh.name, flat=self.spec.flat[1]), lower)
+        sea.add(toe(f"{tag}_toe", self.shin, self.foot, tip, f"{tag}_shin", self.spec.toes or colour), lower)
 
     def pose(self, p, foot, body=None):
         """Turn hip and knee so the foot is at `foot` (the body moved by `body`)."""
@@ -143,52 +165,79 @@ class Leg:
         p.rot[self.names[1]] = first.inverted() @ second
 
 
-def _toe(name, a, tip, r, on):
+def toe(name, a, tip, r, on, colour=LEG):
     """The pointed last joint: a four-sided spike whose tip is exactly the foot."""
     ahead = (tip - a).normalized()
     u = ahead.cross(S.Y).normalized()
     w = ahead.cross(u)
     base = [a - ahead * (r * .6) + u * (r * cos(TAU * (j + .5) / 4)) + w * (r * sin(TAU * (j + .5) / 4)) for j in range(4)]
-    faces = [(LEG, base)] + [(LEG, [base[j], base[(j + 1) % 4], tip]) for j in range(4)]
+    faces = [(colour, base)] + [(colour, [base[j], base[(j + 1) % 4], tip]) for j in range(4)]
     return S.make_shell(name, faces, S.BODY, on)
 
 
-# the right hand's line: wrist, the end of the palm and the fingers' tips (the left side mirrored), before the claw's size
+# the shore crab's right hand line: wrist, the end of the palm and the fingers' tips (the left side mirrored), before the claw's size
 WRIST, PALM_END, TIPS = (.0340, -.0385, .0140), (.0170, -.0505, .0150), (.0068, -.0545, .0145)
 
 
-def _claw(sea, tag, side, size):
-    """Short arm, a deep swollen hand and two curved fingers held a little open, forward in front of the face."""
-    def at(x, y, z):
-        return V((side * x, y, z))
+@dataclass
+class ClawSpec:
+    """A claw on the left side: the arm's joints, the hand's line, the radii and the colours."""
+    shoulder: tuple = (.022, -.019, .0125)
+    elbow: tuple = (.0410, -.0285, .0130)
+    wrist: tuple = WRIST
+    end: tuple = PALM_END
+    tips: tuple = TIPS
+    arm: tuple = (.0040, .0058, .0050)                  # at the shoulder, the elbow and the wrist
+    scale: float = 1.0                                  # of the hand's and fingers' thickness, on the shore crab's
+    shell: str = SHELL
+    under: str = LEG
+    joint: str = JOINT
+    tip: str = S.DARK
+    wide: float = 1.0                                   # of the hand's width
+    level: bool = False                                 # the fingers open sideways, as a lobster's do, not up and down
 
-    shoulder, elbow, wrist = at(.022, -.019, .0125), at(.0410, -.0285, .0130), at(*WRIST)
-    end = wrist + (at(*PALM_END) - wrist) * size
-    tip = wrist + (at(*TIPS) - wrist) * size
-    hinge = end + V((0, 0, .0048 * size))
+
+def claw(sea, tag, side, size, spec=None):
+    """Short arm, a deep swollen hand and two curved fingers held a little open, forward in front of the face."""
+    spec = spec or ClawSpec()
+
+    def at(p):
+        return V((side * p[0], p[1], p[2]))
+
+    shoulder, elbow, wrist = at(spec.shoulder), at(spec.elbow), at(spec.wrist)
+    end = wrist + (at(spec.end) - wrist) * size
+    tip = wrist + (at(spec.tips) - wrist) * size
+    thick = size * spec.scale
+    ahead = (end - wrist).normalized()
+    wide = S.Z.cross(ahead).normalized()
+    gap = S.Z                                                                      # from the fixed finger to the moving one
+    if spec.level:
+        gap = wide if wide.x * side < 0 else -wide
+    hinge = end + gap * (.0048 * thick * spec.wide)
     names = (f"Claw{tag}a", f"Claw{tag}h", f"Claw{tag}f")
     for name, head, parent in ((names[0], shoulder, sea_rig.BODY_BONE), (names[1], wrist, names[0]), (names[2], hinge, names[1])):
         sea.bones.append((name, head, parent))
     arm, hand, finger = (sea_rig.rigid(n) for n in names)
     key = f"claw{tag}"
-    upper = _prism(f"{key}_arm", shoulder, elbow, .0040, .0058, SHELL, S.BODY, sides=6)
+    at_shoulder, at_elbow, at_wrist = spec.arm
+    upper = prism(f"{key}_arm", shoulder, elbow, at_shoulder, at_elbow, spec.shell, S.BODY, sides=6)
     sea.add(upper, arm)
-    sea.add(_prism(f"{key}_fore", elbow, wrist, .0058, .0050, SHELL, upper.name, sides=6, joint=JOINT), arm)
-    ahead = (end - wrist).normalized()
-    wide = S.Z.cross(ahead).normalized()
-    rows = [(wrist - ahead * .002, .0050, .0042), (wrist.lerp(end, .30), .0098, .0062), (wrist.lerp(end, .66), .0108, .0065),
+    sea.add(prism(f"{key}_fore", elbow, wrist, at_elbow, at_wrist, spec.shell, upper.name, sides=6, joint=spec.joint), arm)
+    rows = [(wrist - ahead * .002 * spec.scale, .0050, .0042), (wrist.lerp(end, .30), .0098, .0062), (wrist.lerp(end, .66), .0108, .0065),
             (end, .0078, .0048)]
-    rings = [[p + S.Z * (h * size * cos(TAU * j / 8)) + wide * (w * size * sin(TAU * j / 8)) for j in range(8)] for p, h, w in rows]
-    palm = S.loft(f"{key}_hand", rings, lambda i, j: LEG if i >= 0 and j in (3, 4) else SHELL, on=f"{key}_fore")
+    if spec.level:
+        rows = [(p, w, h) for p, h, w in rows]
+    rings = [[p + S.Z * (h * thick * cos(TAU * j / 8)) + wide * (w * thick * spec.wide * sin(TAU * j / 8)) for j in range(8)] for p, h, w in rows]
+    palm = S.loft(f"{key}_hand", rings, lambda i, j: spec.under if i >= 0 and j in (3, 4) else spec.shell, on=f"{key}_fore")
     sea.add(palm, hand)
-    low = end - V((0, 0, .0048 * size))
-    fixed = (low, low.lerp(tip, .55) - V((0, 0, .0022)), tip - V((0, 0, .0030 * size)))
-    moving = (hinge, hinge.lerp(tip, .55) + V((0, 0, .0030)), tip + V((0, 0, .0030 * size)))
+    low = end - gap * (.0048 * thick * spec.wide)
+    fixed = (low, low.lerp(tip, .55) - gap * (.0022 * spec.scale), tip - gap * (.0030 * thick))
+    moving = (hinge, hinge.lerp(tip, .55) + gap * (.0030 * spec.scale), tip + gap * (.0030 * thick))
     for name, path, skin in ((f"{key}_fixed", fixed, hand), (f"{key}_move", moving, finger)):
-        sea.add(_finger(name, path, size, palm.name), skin)
+        sea.add(_finger(name, path, thick, palm.name, spec), skin)
 
 
-def _finger(name, path, size, on):
+def _finger(name, path, size, on, spec):
     ahead = (path[-1] - path[0]).normalized()
     u = S.Z.cross(ahead).normalized()
     start = path[0] - ahead * (.003 * size)
@@ -196,10 +245,10 @@ def _finger(name, path, size, on):
     for p, r, after, before in zip((start, path[1], path[2]), (.0038, .0028, .0006), (path[1], path[2], path[2]), (start, start, path[1])):
         w = (after - before).normalized().cross(u)
         rings.append([p + u * (r * size * cos(TAU * j / 4)) + w * (r * size * sin(TAU * j / 4)) for j in range(4)])
-    return S.loft(name, rings, lambda i, j: S.DARK if i >= 1 else LEG, on=on)
+    return S.loft(name, rings, lambda i, j: spec.tip if i >= 1 else spec.under, on=on)
 
 
-def _eyeball(name, a, b, rb, on):
+def eyeball(name, a, b, rb, on):
     """The glossy black cap over the whole end of the stalk from a to b: a little wider than the stalk, rounded, with one white glint facet on top."""
     ahead = (b - a).normalized()
     u = ahead.cross(S.Y if abs(ahead.y) < .8 else S.X).normalized()
@@ -222,9 +271,9 @@ def _face(sea):
         sea.bones.append((f"Eye{tag}", root, sea_rig.BODY_BONE))
         skin = sea_rig.rigid(f"Eye{tag}")
         if side > 0:
-            stalk = _prism("stalk_L", root, top, .0018, .0027, LEG, S.BODY, 8)
-            ball = _eyeball("eye_L", root, top, .0027, "stalk_L")
-            feeler = _prism("feeler_L", V((.0055, -.0280, .0150)), V((.0105, -.0425, .0165)), .0012, .0004, LEG, S.BODY, 3)
+            stalk = prism("stalk_L", root, top, .0018, .0027, LEG, S.BODY, 8)
+            ball = eyeball("eye_L", root, top, .0027, "stalk_L")
+            feeler = prism("feeler_L", V((.0055, -.0280, .0150)), V((.0105, -.0425, .0165)), .0012, .0004, LEG, S.BODY, 3)
         sea.add(stalk if side > 0 else S.mirrored(stalk, "stalk_R"), skin)
         other = ball if side > 0 else S.mirrored(ball, "eye_R")
         other.on = f"stalk_{tag}"
@@ -280,8 +329,8 @@ def crab(ident):
     legs = [Leg(sea, tag, side, i) for side, tag in ((1, "L"), (-1, "R")) for i in range(4)]
     for leg in legs:
         leg.build(sea)
-    _claw(sea, "L", 1, 1.12)
-    _claw(sea, "R", -1, .94)
+    claw(sea, "L", 1, 1.12)
+    claw(sea, "R", -1, .94)
     _face(sea)
     sea.clips = [("Walk", _walk(legs), 24, sea_rig.FPS), ("Idle", _idle(legs), 72, sea_rig.FPS)]
     return sea

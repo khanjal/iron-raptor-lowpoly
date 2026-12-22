@@ -1,11 +1,11 @@
 """Insectoid: a mantis-like biped on bent hind legs. Hunter, warrior and burrower share the bone names of the first Insectoid
 (Root > Hips > Spine > Head, UpperArm_x > Fore_x, Arm2_x; Hips > Abdomen, Thigh_x > Shin_x > Foot_x), with mandible and antenna bones added."""
 
-from math import pi, sin
+from math import pi, radians, sin
 
-from mathutils import Vector
+from mathutils import Euler, Quaternion, Vector
 
-from alien_rig import SIDES, Body, plant, stand, walking, wave
+from alien_rig import FPS, SIDES, Body, plant, stand, step, walking, wave
 from alien_shapes import ball, eye, flow, path, skin, spike
 
 CLAW, EYE = "horn_cream", "paint_yellow"
@@ -207,6 +207,77 @@ def _cradle(pose, t, upper, fore, inward):
     stand(pose, LEGS)
 
 
+# A playable alien's extra gaits and its crouch. `low` is how the body is held: how far the hips drop, how far the thorax leans, how much
+# the head turns back up, and the turns of the abdomen, upper arms, forearms and small arms (degrees).
+
+SCUTTLE = {"drop": 0.20, "lean": 30.0, "head": -26.0, "abdomen": 18.0, "upper": -14.0, "fore": -12.0, "small": -45.0, "reach": 0.035, "feelers": -48.0}
+SPRINT = {"drop": 0.10, "lean": 36.0, "head": -30.0, "abdomen": 22.0, "upper": -48.0, "small": -35.0, "reach": 0.04, "fore": -20.0, "feelers": -58.0, "splay": -30.0, "wide": 0.05}
+CROUCH = {"drop": 0.36, "lean": 56.0, "head": -46.0, "abdomen": 20.0, "upper": -48.0, "fore": -14.0, "small": -35.0, "reach": 0.04, "feelers": -100.0}
+CREEP = dict(CROUCH, drop=0.29, lean=61.0, head=-50.0, splay=-35.0, wide=0.08)          # moving: a little higher, so the knees come up under the small arms
+
+
+def _hold(pose, low, t, breath):
+    """The body held as `low` says; `breath` (-1..1) stirs it."""
+    pose.turn("Spine", x=low["lean"] + 1.2 * breath)
+    pose.turn("Head", x=low["head"] - 0.8 * breath)
+    pose.turn("Abdomen", x=low["abdomen"] + breath)
+    pose.shift("Abdomen", (0, 0.05, 0.06))          # clear of thighs swung back
+    for side, s in SIDES:
+        pose.turn(f"UpperArm_{side}", x=low["upper"] + breath, y=-s * 3.0)          # out, clear of the thorax
+        pose.turn(f"Fore_{side}", x=low["fore"] + breath)
+        pose.turn(f"Arm2_{side}", x=low["small"] + 4.0 * wave(t, 2, 0.2 * s))
+        pose.shift(f"Arm2_{side}", (0, -low["reach"], 0))          # forward, clear of the chest
+        pose.turn(f"Antenna_{side}", x=low["feelers"] + 4.0 * wave(t, 2, 0.2 * s))
+
+
+def _plant_apart(pose, low, t, stride, lift, duty):
+    """plant(), with the feet set `wide` of their rest places and each knee turned `splay` degrees out about the line from hip to ankle, so a
+    rising thigh passes beside the thorax and not through it. Neither moves a planted foot along the ground."""
+    for (upper, lower, foot, offset), (_, s) in zip(LEGS, SIDES):
+        by, u = step(t + offset, stride, lift, duty)
+        target = pose.bones[foot][1] + by + Vector((s * low.get("wide", 0.0), 0.0, 0.0))
+        pose.reach(upper, lower, foot, target)
+        out = Quaternion((target - pose.head(upper)).normalized(), radians(s * low.get("splay", 0.0)))
+        for bone in (upper, lower):
+            pose.aim(bone, out @ pose.rot(bone))
+        pose.aim(foot, Euler((radians(8.0 * sin(pi * u)), 0.0, 0.0), "XYZ").to_quaternion())
+
+
+def _hurry(low, stride, lift, duty, bob, sway):
+    """A gait of its own: `stride` metres of ground under a planted foot, `duty` of the cycle it stays down."""
+    def move(pose, t):
+        pose.shift("Hips", (sway * wave(t), 0, -low["drop"] + bob * wave(t, 2, 0.25)))
+        pose.turn("Hips", z=-3.0 * wave(t))
+        pose.turn("Spine", z=4.0 * wave(t))
+        pose.turn("Head", z=-1.5 * wave(t))
+        _hold(pose, low, t, wave(t, 2, 0.1))
+        _face(pose, t, 1)
+        _plant_apart(pose, low, t, stride, lift, duty)
+    return move
+
+
+def _crouched(low):
+    """Low and still, breathing."""
+    def move(pose, t):
+        breath = wave(t, 2)
+        pose.shift("Hips", (0.008 * wave(t), 0, -low["drop"] - 0.008 * (1.0 + breath)))
+        _hold(pose, low, t, breath)
+        pose.turn("Head", z=14.0 * wave(t, 1, 0.06))
+        _face(pose, t)
+        stand(pose, LEGS)
+    return move
+
+
+def playable():
+    """[(name, move, frames)] beyond the four every Insectoid has, and each gait's ground speed in m/s: stride / (duty * seconds)."""
+    gaits = {"Scuttle": (SCUTTLE, 0.564, 0.09, 0.30, 0.012, 0.012, 9.6), "Sprint": (SPRINT, 0.915, 0.30, 0.20, 0.022, 0.008, 12),
+             "CrouchWalk": (CREEP, 0.605, 0.06, 0.55, 0.012, 0.016, 12)}
+    clips = [(name, _hurry(low, stride, lift, duty, bob, sway), frames) for name, (low, stride, lift, duty, bob, sway, frames) in gaits.items()]
+    clips.insert(2, ("Crouch", _crouched(CROUCH), 96))
+    speeds = {name: round(stride / (duty * frames / FPS), 2) for name, (_, stride, _, duty, _, _, frames) in gaits.items()}
+    return clips, speeds
+
+
 def _clips(walk, run, raised=0.0, cradle=(-22.0, 62.0, 1.0)):
     moves = walking((_idle(raised), 96), (_gait(*walk, raised=raised), 32), (_gait(*run, raised=raised, running=1.0), 16))
     return moves + [("Carry", _carry(*cradle), 96)]
@@ -231,7 +302,9 @@ def insectoid_1():
             flow(p, CLAW, ((s * 0.28, -0.5, 1.74), (s * 0.25, -0.62, 1.7), (s * 0.22, -0.66, 1.52), (s * 0.21, -0.63, 1.4)), (0.038, 0.032, 0.022, 0.003), n=7, steps=2)
         _small_arm(b, s, side, (s * 0.13, -0.08, 1.24), (s * 0.2, -0.22, 1.05), (s * 0.09, -0.36, 1.04), joint)
         _leg(b, s, side, 0.9, 0.3, shell, joint, 1.0)
-    return b, _clips((0.56, 0.13, 0.62, 4.0, 0.06, 0.02, 14.0), (1.15, 0.34, 0.36, 18.0, 0.11, 0.06, 36.0))
+    for side, s in SIDES:          # the hand points: bones with nothing on them, kept last in the file's list of bones
+        b.empty(f"HandSlot_{side}", f"Fore_{side}", (s * 0.28, -0.501, 1.782))
+    return b, _clips((0.56, 0.13, 0.62, 4.0, 0.06, 0.02, 14.0), (1.15, 0.34, 0.36, 18.0, 0.11, 0.06, 36.0)) + playable()[0]
 
 
 def insectoid_2():

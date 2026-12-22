@@ -2,7 +2,7 @@
 
     python tools/make_manifest.py
     python tools/make_manifest.py --catalog-only    # no Blender: refresh names, tags, folded colour variants (paints) in the existing manifest
-    python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json (area names of the paintable parts, "$main" for a single-colour model)
+    python tools/make_manifest.py --part-names      # no Blender: only apply art/data/part_names.json and tools/part_labels.py (area names of the paintable parts, MAIN_KEY for a single-colour model)
 
 Plain Python, no Blender. Needs the models: run tools/build_site_assets.py in Blender first (see README.md).
 
@@ -28,8 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog
 import paints as paints_tool
+from part_labels import apply_part_labels
 
 AXES = {"x": [1, 0, 0], "y": [0, 0, -1], "z": [0, 1, 0]}
+GAITS = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))
 
 
 def to_gltf(v):
@@ -111,6 +113,8 @@ def build_entry(aid, a, meta, inter, groups):
         "parts": parts, "clips": list(meta["clips"]),
         "variants": [v for v in groups.get(a["group"], []) if v != aid] if a["group"] else [],
     }
+    if aid in GAITS:
+        entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
     if inter:
@@ -127,6 +131,12 @@ def variant_groups(assets):
         if a["group"]:
             groups.setdefault(a["group"], []).append(aid)
     return groups
+
+
+def paint_tags(name):
+    """The search tags of a preset name. An American "gray" keeps the "grey" tag too, so a search either way finds the model."""
+    tag = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return {tag, tag.replace("gray", "grey")}
 
 
 def apply_paints(assets, paint_specs, entries, models=None):
@@ -146,17 +156,23 @@ def apply_paints(assets, paint_specs, entries, models=None):
                 a["paintable"] = parts
             continue
         a["paintable"], a["paints"] = paints_tool.resolve(spec, entries)
-        a["tags"] = sorted(set(a["tags"]) | {re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-") for p in a["paints"]})
+        a["tags"] = sorted(set(a["tags"]) | {tag for p in a["paints"] for tag in paint_tags(p["name"])})
+
+
+MAIN_KEY = "$main"          # in part_names.json: the name of a model's first part
 
 
 def apply_part_names(assets, entries=None):
     """Name the paintable parts after the area they colour where art/data/part_names.json says so: a part whose swatch has an entry for its model gets that name
-    (the first part, the model's main colour, stays "Main" unless the entry has a "$main" name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
+    (the first part, the model's main colour, stays "Main" unless the entry has a MAIN_KEY name for it). Parts of models with their own authored names (catalog.PAINTS) are left alone. Raises if two parts of a model end up with the same name."""
     entries = entries or paints_tool.palette_entries()
     names = paints_tool.part_names()
     for a in assets:
         mapping = names.get(a["id"])
         if not mapping or a["id"] in catalog.PAINTS:
+            continue
+        if "$parts" in mapping:                                  # the parts are listed, not worked out from the areas (the people: skin, hair, each garment)
+            a["paintable"] = _listed_parts(mapping, entries)
             continue
         name_parts(a, mapping, entries)
 
@@ -165,13 +181,23 @@ def name_parts(a, mapping, entries):
     """Rename one model's paintable parts after `mapping` (see apply_part_names); ValueError when two parts end up with the same name."""
     for i, p in enumerate(a.get("paintable") or []):
         sw = entries[p["swatch"]][0]
-        if i == 0 and "$main" in mapping:
-            p["part"] = mapping["$main"]
+        if i == 0 and MAIN_KEY in mapping:
+            p["part"] = mapping[MAIN_KEY]
         elif i > 0 and sw in mapping:
             p["part"] = mapping[sw]
     labels = [p["part"] for p in a.get("paintable") or []]
     if len(labels) != len(set(labels)):
         raise ValueError(f"{a['id']}: two parts called the same after part_names.json: {labels}")
+
+
+def _listed_parts(mapping, entries):
+    """The paintable parts of a part_names.json entry with "$parts": those swatches in that order, MAIN_KEY naming the first."""
+    names = [name for name, _ in entries]
+    out = []
+    for i, swatch in enumerate(mapping["$parts"]):
+        index = names.index(swatch)
+        out.append({"part": mapping[MAIN_KEY] if i == 0 else mapping[swatch], "swatch": index, "hex": entries[index][1]})
+    return out
 
 
 def apply_aliases(assets):
@@ -231,6 +257,7 @@ def refreshed_from_catalog(doc):
     entries = paints_tool.palette_entries()
     apply_paints(assets, catalog.PAINTS, entries)
     apply_part_names(assets)
+    apply_part_labels(assets)
     apply_aliases(assets)
     apply_themes(doc, assets, entries)
     doc.setdefault("palette", {})["common"] = paints_tool.common_colours(entries)
@@ -239,7 +266,7 @@ def refreshed_from_catalog(doc):
     return doc
 
 
-BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "variants", "options", "interactions",
+BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "gaits", "variants", "options", "interactions",
                "lights", "paintable", "paints", "themes", "aliases")
 
 
@@ -259,6 +286,7 @@ def part_names_only():
             for i, p in enumerate(a.get("paintable") or []):
                 p["part"] = "Main" if i == 0 else paints_tool.part_label(entries[p["swatch"]][0])
     apply_part_names(doc["assets"], entries)
+    apply_part_labels(doc["assets"])
     path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     print("applied art/data/part_names.json to site/manifest.json")
 
@@ -286,6 +314,7 @@ def main():
     assets.sort(key=lambda x: (x["type"], x["id"]))
     apply_paints(assets, catalog.PAINTS, paints_tool.palette_entries())
     apply_part_names(assets)
+    apply_part_labels(assets)
     apply_aliases(assets)
     write_sidecars([x["id"] for x in assets], inter, ROOT / "site" / "models")
     doc = {"version": 1, "generated_from": "tools/make_manifest.py", "palette": {"glow": glow_swatches(), "common": paints_tool.common_colours(paints_tool.palette_entries()), "realistic": paints_tool.REALISTIC}, "assets": assets}

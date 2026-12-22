@@ -102,7 +102,7 @@ def render(targets, out, views, head, size):
                 cam.location = centre + d * (radius / math.sin(half_fov) * 1.05)
                 cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
                 path = out / f"{name}_{view}{'_head' if head else ''}.png"
-                scene.render.filepath = str(path)
+                scene.render.filepath = str(path.absolute())        # Blender reads a relative path from the top of the drive
                 bpy.ops.render.render(write_still=True)
                 written.append(path)
     finally:
