@@ -166002,7 +166002,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5640,
+   "triangles": 5678,
    "size": [
     2.09,
     2.52,
@@ -166163,7 +166163,7 @@
       0
      ],
      "pivot": [
-      -0.29,
+      -0.33,
       2.43,
       1.02
      ],
@@ -166181,7 +166181,7 @@
       0
      ],
      "pivot": [
-      0.29,
+      0.33,
       2.43,
       1.02
      ],
@@ -166189,6 +166189,78 @@
      "rest": 0.0,
      "label": "Left light",
      "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      1.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.61,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.61,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      -2.635
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
      "group": "Other"
     },
     "CabinetDoor_1": {
@@ -166267,7 +166339,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Ambulance_White_01.interactions.json",
-   "lights": 2,
+   "lights": 6,
    "paintable": [
     {
      "part": "Body",
@@ -166418,7 +166490,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5726,
+   "triangles": 5736,
    "size": [
     2.03,
     1.97,
@@ -166731,7 +166803,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5718,
+   "triangles": 5740,
    "size": [
     1.98,
     1.83,
@@ -167026,7 +167098,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5718,
+   "triangles": 5740,
    "size": [
     1.98,
     1.83,
@@ -167321,7 +167393,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5916,
+   "triangles": 5936,
    "size": [
     1.98,
     1.505,

@@ -18,7 +18,7 @@ light bar is 1.1 to 1.4 m wide with red on the driver's side and blue on the oth
 | GV_Police_StatePolice_01 | police sedan body | Light_L, Light_R, Light_C | roof bar |
 | GV_Police_FBI_SUV_01 | SUV body | Light_L, Light_R | grille and windshield, hidden |
 | GV_Police_Sheriff_01 | as it is | Light_L, Light_R, Light_C | its roof bar, split |
-| GV_Ambulance_White_01 | as it is | Light_L, Light_R | its roof lamps, split |
+| GV_Ambulance_White_01 | as it is | Light_L, Light_R, Light_C, Light_Rear_L, Light_Rear_R, Light_Rear_C | US ambulances run red, not red and blue: red, a small clear, red in front; red, amber, red along the roof's rear edge |
 | GV_Van_Fbi_01 | as it is | Light_L, Light_R, Light_C | its roof bar, split |
 | RS_TowTruck_01 | as it is | Light_L, Light_R, Light_C | its roof bar, split: amber, amber, a white middle |
 | Work lamp on a stand | new, about 1.0 m | one lamp head | tripod or post with a foot |

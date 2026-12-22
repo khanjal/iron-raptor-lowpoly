@@ -25,6 +25,7 @@ class SuvShape:
     wheel_r, wheel_w = 0.38, 0.28
     belt = [(-2.40, 1.01), (-2.05, 1.08), (-0.95, 1.14), (1.53, 1.14), (2.25, 1.13), (2.40, 1.12)]
     lift = 0.14
+    duct_z = 0.85                                # the air duct meets the filter, not the taller hood
     shelf = (2.24, 2.29, 1.66, 1.8015)           # the back lamps hang under the rear header
 
     def screen(self):
@@ -110,7 +111,7 @@ class Deputy(SuvShape, sedans.Police):
 
     def dark_bumper(self, y, way, half):
         """The plain car's face with the police car's bright bumper."""
-        fv.bumper(self.p, half, y, way, 0.37, 0.50)
+        fv.bumper(self.p, half, y, way, 0.36, 0.50)       # the irons stay below the body panel's foot
 
     def face(self):
         self.face_of()

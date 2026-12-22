@@ -712,5 +712,11 @@ marker that names its node (`docs/assets/briefs/emergency-lights.md`). The game 
 - Smoked windows are palette slot `clear_smoke` on their own material, `GlobalPaletteSmoke`.
 - A marker may be a spot with `aim` (model space) and `angle` (half angle, radians): the hidden lamps use it so that nothing
   behind a lamp is lit. The game has to honour it.
+- US ambulances run red, not red and blue: the ambulance has red lamps with a clear one in front and red, amber, red at the back.
 - The tow truck's amber bar is split the same way. The site lights a lamp's lens in the color of its marker.
 - The site goes to 1,658 models.
+- Known from `audit.py` with `AUDIT_CLIP`, in the car bodies these share with `main` (not changed here): the sheriff's car reports the
+  same 444 findings there and here, the ambulance's body the same 405. They are parts seated in each other by construction, and five
+  coplanar pairs: the quarter panels against the rear pillar (same color), the rear bumper irons against the tail panel's underside
+  (seen only from under the car) and the driveshaft in the differential (same color). The new cars built on those bodies add seating
+  of the same kind.

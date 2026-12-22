@@ -60,7 +60,7 @@ class Plain(sedans.Police):
         fv.span(self.p, CHROME_HELD, -half + 0.01, half - 0.01, start, end, 0.462, 0.484)
         for x in (-0.5, 0.5):
             start, end = sorted((y - way * 0.02, y + way * 0.026))
-            fv.span(self.p, HOUSING, x - 0.05, x + 0.05, start, end, 0.40, 0.47)
+            fv.span(self.p, HOUSING, x - 0.05, x + 0.05, start, end, 0.393, 0.47)     # below the body panel's foot
 
     def tail(self):
         p, hw = self.p, self.hw
