@@ -3,7 +3,8 @@
 Run through tools/build_site_assets.py, group "street_fences".
 
 Fence panels repeat along X with no gap: picket and privacy at a pitch of 2.4 m, chain link at 3.0 m. Each panel has two posts
-half a pitch apart, so a row of panels has evenly spaced posts and none doubled.
+half a pitch apart, so a row of panels has evenly spaced posts and none doubled. A gate is half a pitch wide over its posts (1.2 m, 1.5 m)
+and stands between two panel ends, whose rails run up to its posts.
 """
 
 from math import cos, pi, sin
@@ -56,6 +57,7 @@ def picket_fence():
 
 
 _PIVOT = (-0.495, -0.058)
+_GATE_POST = 0.6 - 0.045             # each gate post from the middle: its outer face is where a panel ends
 
 
 def _picket_hinge(p, z):
@@ -82,7 +84,7 @@ def picket_gate():
     """A braced picket gate on two strap hinges between its own posts. Its latch bar turns on a plate on the gate and drops behind the
     keeper's upstand, so it has to be lifted (the part `Latch`, riding on the gate) before the gate can swing."""
     p = Prop("GR_Fence_Picket_Gate_01")
-    for x in (-0.545, 0.545):
+    for x in (-_GATE_POST, _GATE_POST):
         _square_post(p, WHITE, x, 1.0, front=-0.045)
     px, py = _PIVOT
     with p.part(GATE, pivot=(px, py, 0.475), kind=HINGE, axis="z", limit=GATE_SWING, under=("Latch",)):
@@ -158,27 +160,28 @@ def chain_link_fence():
     return p
 
 
-_CHAIN_PIVOT = (-0.645, -0.04)
-_CHAIN_POST = 0.69                  # each gate post from the middle
+_CHAIN_POST = 0.725                 # each gate post from the middle: a panel, ending at 0.75, runs 1 cm into it
+_CHAIN_PIVOT = (-_CHAIN_POST + 0.045, -0.04)
+_LEAF = _CHAIN_POST - 0.095          # half the width of the gate frame between its pipes' middles
 
 
 def _chain_hinge(p, z):
     """A collar on the post carrying the pin, and the gate's arm turning on it."""
     px, py = _CHAIN_PIVOT
     lathe(p, IRON, [(z - 0.04, 0.042), (z, 0.042)], centre=(-_CHAIN_POST, 0.0), n=10)
-    inlay.bar(p, IRON, [(-0.672, -0.016, z - 0.02), (px, py, z - 0.02)], 0.011)
+    inlay.bar(p, IRON, [(-_CHAIN_POST + 0.018, -0.016, z - 0.02), (px, py, z - 0.02)], 0.011)
     lathe(p, IRON, [(z - 0.03, 0.01), (z, 0.01)], centre=(px, py), n=8)
     with p.part(GATE, pivot=(px, py, 0.92), kind=HINGE, axis="z", limit=GATE_SWING):
         lathe(p, IRON, [(z - 0.001, 0.012), (z + 0.04, 0.012)], centre=(px, py), n=8)
         lathe(p, IRON, [(z + 0.038, 0.0045), (z + 0.11, 0.0045)], centre=(px, py), n=8)      # the top of the hinge pin
-        inlay.bar(p, IRON, [(px, py, z + 0.02), (-0.595, 0.0, z + 0.02)], 0.011)
+        inlay.bar(p, IRON, [(px, py, z + 0.02), (-_LEAF, 0.0, z + 0.02)], 0.011)
 
 
 def _fork_latch(p, z):
     """A fork on the gate, one prong above and one below a catch tab on the latch post."""
     for z0 in (z - 0.02, z + 0.006):
-        block(p, IRON, (0.6, -0.012, z0), (0.646, 0.012, z0 + 0.014))
-    block(p, IRON, (0.575, -0.028, z - 0.03), (0.605, 0.028, z + 0.03), cut=0.004)
+        block(p, IRON, (_LEAF + 0.005, -0.012, z0), (_LEAF + 0.051, 0.012, z0 + 0.014))
+    block(p, IRON, (_LEAF - 0.02, -0.028, z - 0.03), (_LEAF + 0.01, 0.028, z + 0.03), cut=0.004)
 
 
 @piece("ChainLink_Gate")
@@ -187,7 +190,7 @@ def chain_link_gate():
     p = Prop("GR_Fence_ChainLink_Gate_01")
     for x in (-_CHAIN_POST, _CHAIN_POST):
         _pipe_post(p, x, 0.0, 1.8, 0.035)
-    x0, x1, z0, z1, cut = -0.595, 0.595, 0.1, 1.74, 0.07
+    x0, x1, z0, z1, cut = -_LEAF, _LEAF, 0.1, 1.74, 0.07
     outline = [(x0 + cut, z0), (x1 - cut, z0), (x1, z0 + cut), (x1, z1 - cut), (x1 - cut, z1), (x0 + cut, z1),
                (x0, z1 - cut), (x0, z0 + cut)]
     px, py = _CHAIN_PIVOT
@@ -195,7 +198,7 @@ def chain_link_gate():
         sweep(p, GALV, [(u, 0.0, v) for u, v in outline], 0.02, n=8, closed=True)
         _mesh(p, outline, 0.11)
         _fork_latch(p, 1.0)
-    block(p, IRON, (0.636, -0.01, 0.994), (0.665, 0.01, 1.006))
+    block(p, IRON, (_LEAF + 0.041, -0.01, 0.994), (_LEAF + 0.07, 0.01, 1.006))
     lathe(p, IRON, [(0.975, 0.041), (1.025, 0.041)], centre=(_CHAIN_POST, 0.0), n=10)
     for z in (0.38, 1.5):
         _chain_hinge(p, z)

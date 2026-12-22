@@ -15,13 +15,14 @@ TYPES = ("containers/", "street/")
 HUNG = ("GR_TrafficLight_Hanging_01",)
 # Road pieces have their origin at road level, so their slabs, shaft and chamber are below it: the lowest point of each.
 _SLABS = ("Road_Straight", "Road_Straight_Worn", "Road_Crosswalk", "Road_Corner", "Road_T", "Road_Crossroads", "Road_RailCrossing",
-          "Sidewalk", "Sidewalk_Ramp", "Sidewalk_Driveway", "Sidewalk_Inner", "Sidewalk_Outer", "Drive_Gravel")
+          "Sidewalk", "Sidewalk_Ramp", "Sidewalk_Driveway", "Sidewalk_RailCrossing", "Sidewalk_Inner", "Sidewalk_Outer", "Drive_Gravel")
 SUNK = {**{f"GR_{name}_01": -0.15 for name in _SLABS}, "GR_Road_Manhole_01": -1.6, "GR_Sidewalk_Drain_01": -0.83}
 
 # Fence and rail panels that repeat along X, and the pitch their scripts state.
 PITCHES = {"GR_Fence_Picket_01": 2.4, "GR_Fence_Privacy_01": 2.4, "GR_Fence_ChainLink_01": 3.0, "GR_GuardRail_01": 3.8}
 PICKET_GATE = "GR_Fence_Picket_Gate_01"
-GATES = (PICKET_GATE, "GR_Fence_ChainLink_Gate_01")
+CHAIN_GATE = "GR_Fence_ChainLink_Gate_01"
+GATES = (PICKET_GATE, CHAIN_GATE)
 RIDERS = {PICKET_GATE: {"Latch": "Gate"}}         # parts that ride on another part, and which
 TURNSTILE = "GR_Turnstile_01"
 GATE, ROTOR = "Gate", "Rotor"
@@ -42,7 +43,7 @@ PARTS = {
     "GC_ShippingContainer_01": ("DoorLeft", "DoorRight"),
     "GR_CollectionBox_01": ("Hopper", "CollectionDoor"),
     PICKET_GATE: (GATE, "Latch"),
-    "GR_Fence_ChainLink_Gate_01": (GATE,),
+    CHAIN_GATE: (GATE,),
     TURNSTILE: (ROTOR,),
     "GR_Road_Manhole_01": ("Cover",),
     "GR_RailGate_01": ("Arm",),

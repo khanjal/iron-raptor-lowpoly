@@ -11,13 +11,16 @@ from tests.test_containers_street import ROOT, mesh_of, pieces
 
 NEAR = 0.0015       # m: how far two corners may be apart and count as the same
 ROADS = ("GR_Road_Straight_01", "GR_Road_Straight_Worn_01", "GR_Road_Crosswalk_01", "GR_Road_Manhole_01", "GR_Road_RailCrossing_01")
-WALKS = ("GR_Sidewalk_Ramp_01", "GR_Sidewalk_Driveway_01", "GR_Sidewalk_Drain_01")
+WALKS = ("GR_Sidewalk_Ramp_01", "GR_Sidewalk_Driveway_01", "GR_Sidewalk_Drain_01", "GR_Sidewalk_RailCrossing_01")
 STRAIGHT, WALK, TRACK = ROADS[0], "GR_Sidewalk_01", "GR_RailTrack_01"
 CROSSING = "GR_Road_RailCrossing_01"
+WALK_CROSSING = "GR_Sidewalk_RailCrossing_01"
+LONG = ("GR_Sidewalk_Driveway_01", WALK_CROSSING)          # 6 m long, the others 3 m
 CORNER, TEE, CROSS = "GR_Road_Corner_01", "GR_Road_T_01", "GR_Road_Crossroads_01"
 INNER, OUTER = "GR_Sidewalk_Inner_01", "GR_Sidewalk_Outer_01"
 TRACK_TOP = 0.425       # fresh_rail.py: the rail heads of the track piece, which the crossing has level with the road
 RAIL_REACH = 0.82       # m: beyond the rails' feet
+PANEL_REACH = 1.2       # m: the outer edges of the rubber panels
 
 # (piece, axis of the joint's normal, where the joint plane is, the other coordinate of the road's or walk's middle there)
 OPENINGS = ((CORNER, 1, -4.5, -1.5), (CORNER, 0, 4.5, 1.5),
@@ -110,7 +113,7 @@ class RoadJoints(unittest.TestCase):
                 self.assertTrue(same(found, self.road), sorted(found))
 
     def test_sidewalks_join_the_plain_one(self):
-        for aid, length in [(w, 6.0 if "Driveway" in w else 3.0) for w in (WALK, *WALKS)]:
+        for aid, length in [(w, 6.0 if w in LONG else 3.0) for w in (WALK, *WALKS)]:
             for end in (-1, 1):
                 with self.subTest(model=aid, end=end):
                     found = section(self.points[aid], 1, end * length / 2)
@@ -162,6 +165,19 @@ class RoadJoints(unittest.TestCase):
                 self.assertTrue(rails)
                 missed = [c for c in rails if not any(abs(c[0] - u) <= NEAR and abs(c[1] - z) <= NEAR for u, z in found)]
                 self.assertEqual(missed, [], "corners of the track's rails that the crossing does not have")
+
+    def test_the_track_runs_on_level_through_the_sidewalk(self):
+        found = self.points[WALK_CROSSING]
+        road = section(self.points[CROSSING], 0, 3.0, width=PANEL_REACH)
+        for end in (-1, 1):
+            with self.subTest(end=end):
+                walk = section(found, 0, end * 0.75, width=PANEL_REACH)
+                self.assertTrue(same(walk, road), sorted(walk ^ road))
+        self.assertAlmostEqual(max(p[2] for p in found if abs(p[1]) <= PANEL_REACH + NEAR), 0.0, delta=NEAR)
+        rise = 0.15 / (3.0 - PANEL_REACH)
+        for x, y, z in found:
+            if z > NEAR:
+                self.assertLessEqual(z, (abs(y) - PANEL_REACH) * rise + NEAR, f"steeper than 1:12 at {x:.2f}, {y:.2f}")
 
     def test_a_piece_shifted_1_cm_is_caught(self):
         for shift in ((0.01, 0.0, 0.0), (0.0, 0.0, 0.01)):

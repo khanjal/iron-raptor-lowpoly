@@ -7,7 +7,7 @@ import json
 import math
 import unittest
 
-from tests.test_containers_street import HUNG, PICKET_GATE, RIDERS, SUNK, mesh_of, pieces
+from tests.test_containers_street import CHAIN_GATE, HUNG, PICKET_GATE, PITCHES, RIDERS, SUNK, mesh_of, pieces
 from tests.test_flush_marks import triangles as coloured
 from tests.test_furniture_hinges import ROOT, dot, near, sub
 from tests.test_outdoor_doors import THROUGH, meet, pierces, posed, prepared, shifted
@@ -250,6 +250,17 @@ class StreetJoints(unittest.TestCase):
     def test_a_gate_with_its_latch_down_is_caught(self):
         spec, meshes = spec_of(pieces()[PICKET_GATE]), self.meshes[PICKET_GATE]
         self.assertTrue(crossings(meshes["Gate"] + meshes["Latch"], meshes[""], spec["Gate"]), "the keeper does not hold the latch")
+
+    def test_gates_stand_between_two_panels(self):
+        for gate, panel, wide in ((PICKET_GATE, "GR_Fence_Picket_01", 1.2), (CHAIN_GATE, "GR_Fence_ChainLink_01", 1.5)):
+            half, posts = PITCHES[panel] / 2, self.meshes[gate][""]
+            for side in (-1, 1):
+                laid = shifted(self.meshes[panel][""], (side * (half + wide / 2), 0.0, 0.0))
+                ends = [s for s in shells(laid) if min(side * p[0] for t in s for p in t) < wide / 2 + TOUCH]
+                with self.subTest(gate=gate, side=side):
+                    self.assertGreaterEqual(len(ends), 2, "the panel's rails do not end here")
+                    apart = [span(s) for s in ends if not any(joined(s, post, (span(s), span(post))) for post in shells(posts))]
+                    self.assertEqual(apart, [], "rails or wires that stop short of the gate's post")
 
     def test_pickets_stand_evenly_across_the_joint(self):
         tris = self.meshes["GR_Fence_Picket_01"][""]

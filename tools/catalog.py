@@ -804,7 +804,7 @@ _a("GT_Screwdriver_01", "Screwdriver", "tools/hand/screwdriver", "screwdriver ye
 _a("GT_Pliers_01", "Pliers", "tools/hand/pliers", "pliers steel rubber new workshop garage")
 _a("GT_Hoe_01", "Hoe", "tools/garden/hoe", "hoe garden steel wood new farm")
 _a("GT_Spade_01", "Spade", "tools/garden/spade", "spade shovel garden steel wood new farm")
-_a("GT_WateringCan_01", "Watering can", "tools/garden/watering-can", "watering can galvanised garden new farm")
+_a("GT_WateringCan_01", "Watering can", "tools/garden/watering-can", "watering can galvanized garden new farm")
 _a("GT_Plunger_01", "Plunger", "tools/household/plunger", "plunger rubber wood new bathroom kitchen")
 _a("GT_RopeCoil_01", "Rope coil", "tools/workshop/rope-coil", "rope coil tan new barn farm")
 _a("GT_Sawhorse_01", "Sawhorse", "tools/workshop/sawhorse", "sawhorse wood new workshop garage")

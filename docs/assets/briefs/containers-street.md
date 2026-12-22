@@ -153,6 +153,7 @@ Checked first: `art/scripts/ground.py` has seven older road pieces (`GI_Road_*`,
 | `GR_Sidewalk_Driveway_01` | 1.5 x 6 | the walk dips to a 3 m wide driveway apron | - |
 | `GR_Sidewalk_Inner_01`, `GR_Sidewalk_Outer_01` | radius 1.5 to 3; 9 to 10.5 | quarter rings for the road corner, joints on the radius | - |
 | `GR_Sidewalk_Drain_01` | 1.5 x 3 | storm inlet: a real opening under the curb with a chamber behind, iron plate on top | - |
+| `GR_Sidewalk_RailCrossing_01` | 1.5 x 6 | the walk beside the road's rail crossing: down to the rails at 1:12 on both sides, a yellow panel of studs in each slope, the track with its rubber panels and flange gaps level through the middle | - |
 | `GR_Drive_Gravel_01` | 3 x 3 | gravel drive, two paler wheel tracks, grass down the middle | - |
 | `GR_SpeedBump_01` | 1.83 x 0.30 x 0.055 | rubber bump, black with yellow blocks, bolts | - |
 | `GR_WheelStop_01` | 1.83 x 0.15 x 0.10 | concrete wheel stop, chamfered, drain slots, two pins | - |

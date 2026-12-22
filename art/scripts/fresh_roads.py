@@ -11,7 +11,7 @@ Parts (size w x d x h m; where; what it sits on):
 - crossroads: one slab 12 x 12 less four corners; four corner sidewalks.
 - manhole: the slab with a 0.9 hole at (1.35, 0); iron frame ring in the hole, its ledge 0.04 down; brick shaft 0.61 inside x 1.45
   deep hung under the frame, a floor disc in its foot, rungs in its wall; the cover (part) on the ledge, hinged at its +Y edge.
-- rail crossing: asphalt slabs 6 x 1.75 either side of the track; rubber panels fitted to the rails' sides between and beside them,
+- rail crossing: asphalt slabs 6 x 1.8 either side of the track; rubber panels fitted to the rails' sides between and beside them,
   down to -0.15; two rails 6 long (the track's section), heads at z 0; a 0.06 flangeway inside each rail.
 """
 
@@ -281,57 +281,18 @@ def manhole():
 
 
 # ===== Rail crossing ============================================================================================
-PANEL = 1.25                                    # outer edge of the rubber panels from the track's middle
-FLANGE, FLANGE_DEPTH = 0.06, 0.05
-RAIL_BASE = -road.RAIL_HEIGHT
-
-
-def _fit(side):
-    """The side of the rail below its head as (off the rail's middle, z), from just under the head down to the panel's foot."""
-    top = RAIL_BASE
-    points = [(road.WEB_HALF, top + road.FOOT_TOP), (road.FOOT_HALF, top + road.FOOT_EDGE), (road.FOOT_HALF, RAIL_BASE)]
-    return [(side * u, z) for u, z in points]
-
-
-def _outer_panel(sign):
-    """The panel beside a rail, on the field side: against the head and the web, down to the foot."""
-    c = road.RAIL_CENTRE
-    chamfer = [(road.HEAD_HALF, 0.0), (road.HEAD_HALF, RAIL_BASE + road.HEAD_EDGE), (road.WEB_HALF, RAIL_BASE + road.HEAD_FOOT)]
-    profile = [(c + u, z) for u, z in chamfer + _fit(1)] + [(PANEL, RAIL_BASE), (PANEL, 0.0)]
-    return [(sign * u, z) for u, z in profile]
-
-
-def _inner_panel():
-    """The panel between the rails, short of each by the flangeway, its lips running under the flangeways to the webs."""
-    c = road.RAIL_CENTRE
-    edge = c - road.HEAD_HALF - FLANGE
-    half = [(edge, 0.0), (edge, -FLANGE_DEPTH)] + [(c + u, z) for u, z in [(-road.WEB_HALF, -FLANGE_DEPTH)] + _fit(-1)]
-    return half + [(-u, z) for u, z in reversed(half)]
-
-
-def _panel(p, profile):
-    """A row of rubber panels along the track, the joints between them as colour."""
-    xs = [-3.0]
-    for k in (-2, -1, 0, 1, 2):
-        xs += [k - 0.01, k + 0.01]
-    xs.append(3.0)
-    road.extrude(p, road.along_x(profile, xs), lambda i, k: road.BLACK if i % 2 else road.RUBBER)
-
-
 @piece("Road_RailCrossing")
 def rail_crossing():
     p = Prop("GR_Road_RailCrossing_01")
-    gap = PANEL + 0.6
+    gap = road.PANEL + 0.6
     for side in (-1, 1):
-        y0, y1 = sorted((side * PANEL, side * 3.0))
+        y0, y1 = sorted((side * road.PANEL, side * 3.0))
         marks = [(road.GUTTER_COLOUR, inlay.rect(a, y0, a + road.GUTTER, y1)) for a in (-road.ROAD_HALF, road.ASPHALT_HALF)]
         a, b = sorted((side * gap, side * (gap + road.STOP_WIDTH)))
         x0, x1 = sorted((0.0, -side * road.ASPHALT_HALF))
         marks.append((road.WHITE, inlay.rect(x0, a, x1, b)))
         road.road(p, inlay.rect(-road.ROAD_HALF, y0, road.ROAD_HALF, y1), marks)
-        _panel(p, _outer_panel(side))
-        road.straight_rail(p, "x", side * road.RAIL_CENTRE, RAIL_BASE, SIDE)
-    _panel(p, _inner_panel())
+    road.level_crossing(p, SIDE, (-2, -1, 0, 1, 2))
     return p
 
 

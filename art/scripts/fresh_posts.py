@@ -14,7 +14,7 @@ import fresh_lib as lib
 from fresh_lib import Prop, block, lathe, prism, sweep
 from mathutils import Vector
 
-POST, GALV, IRON, BLACK = "black", "metal_galv", "metal_dark", "black"
+POST, GALV, IRON = "black", "metal_galv", "metal_dark"
 CASE, PLATE, LAMP, WOOD, STONE = "office_grey", "screen", "glow_green", "wood_light", "concrete"
 
 PIECES, piece = lib.registry()

@@ -1990,6 +1990,13 @@
   "office_dark": "Chamber",
   "shadow": "Shadow"
  },
+ "GR_Sidewalk_RailCrossing_01": {
+  "$main": "Paving",
+  "office_grey": "Curb",
+  "paint_yellow": "Warning studs",
+  "rubber": "Panels",
+  "rust_dark": "Rails"
+ },
  "GR_Drive_Gravel_01": {
   "$main": "Gravel",
   "hair_grey": "Wheel tracks",

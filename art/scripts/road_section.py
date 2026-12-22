@@ -268,6 +268,48 @@ def straight_rail(p, axis, centre, base, length):
     extrude(p, rings, rail_colour)
 
 
+# ===== Track level with the road ================================================================================
+PANEL = 1.2                                     # outer edge of the rubber panels from the track's middle
+FLANGE, FLANGE_DEPTH = 0.06, 0.05
+RAIL_BASE = -RAIL_HEIGHT
+
+
+def _fit(side):
+    """The side of the rail below its head as (off the rail's middle, z), from just under the head down to the panel's foot."""
+    points = [(WEB_HALF, RAIL_BASE + FOOT_TOP), (FOOT_HALF, RAIL_BASE + FOOT_EDGE), (FOOT_HALF, RAIL_BASE)]
+    return [(side * u, z) for u, z in points]
+
+
+def _outer_panel(sign):
+    """The panel beside a rail, on the field side: against the head and the web, down to the foot."""
+    c = RAIL_CENTRE
+    chamfer = [(HEAD_HALF, 0.0), (HEAD_HALF, RAIL_BASE + HEAD_EDGE), (WEB_HALF, RAIL_BASE + HEAD_FOOT)]
+    profile = [(c + u, z) for u, z in chamfer + _fit(1)] + [(PANEL, RAIL_BASE), (PANEL, 0.0)]
+    return [(sign * u, z) for u, z in profile]
+
+
+def _inner_panel():
+    """The panel between the rails, short of each by the flangeway, its lips running under the flangeways to the webs."""
+    c = RAIL_CENTRE
+    edge = c - HEAD_HALF - FLANGE
+    half = [(edge, 0.0), (edge, -FLANGE_DEPTH)] + [(c + u, z) for u, z in [(-WEB_HALF, -FLANGE_DEPTH)] + _fit(-1)]
+    return half + [(-u, z) for u, z in reversed(half)]
+
+
+def _panel(p, profile, length, joints):
+    """A row of rubber panels along the track, the joints between them as colour."""
+    xs = [-length / 2, *(v for k in joints for v in (k - 0.01, k + 0.01)), length / 2]
+    extrude(p, along_x(profile, xs), lambda i, k: BLACK if i % 2 else RUBBER)
+
+
+def level_crossing(p, length, joints):
+    """A length of track along X with its rail heads at z 0, and the rubber panels between and beside the rails."""
+    for side in (-1, 1):
+        _panel(p, _outer_panel(side), length, joints)
+        straight_rail(p, "x", side * RAIL_CENTRE, RAIL_BASE, length)
+    _panel(p, _inner_panel(), length, joints)
+
+
 # ===== Manhole cover ============================================================================================
 COVER_TAPER = 0.008                             # how much smaller the cover's edge is underneath; the frame's seat matches
 COVER_FRAME, COVER_RING = "fabric_grey", "fur_grey"

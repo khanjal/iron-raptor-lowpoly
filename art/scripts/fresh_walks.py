@@ -9,6 +9,8 @@ Parts (size w x d x h m; where; what it sits on):
 - ramp: the same solid with its curb dropped to 0.01 over 1.2 along the road, rising to 0.15 in 1.2 across, flared sides 0.5 wide; a
   yellow panel of studs in the ramp's surface.
 - driveway: 1.5 x 6, dropped to 0.015 over 3.0 along the road, level again 0.9 back, flares 0.6 wide.
+- rail crossing: 1.5 x 6; the track and its rubber panels, level at z 0, are 1.2 to each side of the middle; from there the walk rises to
+  0.15 at both ends (1:12), a panel of studs in each slope.
 - rings: quarter rings 1.5 wide, radius 1.5..3 (curb outside) and 9..10.5 (curb inside).
 - drain: two ends of walk 0.9 long; between them a lintel (0.09..0.15) over a 0.09 high opening; behind the opening a chamber
   1.2 x 0.62 inside, 0.75 deep: walls and floor under the walk, a sill up to the gutter, fill behind; an iron plate drawn in the top.
@@ -97,6 +99,44 @@ def driveway():
     half, flare, run = 1.5, 0.6, 0.9
     road.straight_walk(p, CURB_FACE, 6.0, [-half, 0.0, half], extra=[side * (half + flare) for side in (-1, 1)],
                        ds=_stations_across(run), height=_dropped(half, flare, 0.015, run))
+    return p
+
+
+# ===== Rail crossing ============================================================================================
+WARN_D, WARN_S = (0.23, 1.43), (road.PANEL + 0.15, road.PANEL + 0.75)       # the studded panels: across the walk, and from the track
+
+
+def _warned(d, s):
+    return WARN_D[0] < d < WARN_D[1] and WARN_S[0] < abs(s) < WARN_S[1]
+
+
+def _warning_studs(d0, s0):
+    """The studs of a warning panel, given the corner of its cell nearest the curb and the near end."""
+    if not isclose(d0, WARN_D[0]) or not any(isclose(s0, v) for v in (WARN_S[0], -WARN_S[1])):
+        return []
+    return [(STUDS, inlay.regular(6, STUD, d0 + 0.06 + 0.12 * i, s0 + 0.06 + 0.12 * j)) for i in range(10) for j in range(5)]
+
+
+@piece("Sidewalk_RailCrossing")
+def rail_crossing():
+    """The walk beside the road's rail crossing: it comes down to the rails on both sides, and the track runs through it."""
+    p = Prop("GR_Sidewalk_RailCrossing_01")
+    half = 3.0
+    stations, is_joint = road.joint_stations(-half, half, [-2.1, 2.1], road.JOINT / 2)
+
+    def height(d, s):
+        return road.walk_height(d) * (abs(s) - road.PANEL) / (half - road.PANEL)
+
+    def colour(d, s):
+        if _warned(d, s):
+            return road.YELLOW
+        return road.SEAM if is_joint(s) else road.walk_colour(d)
+
+    path = road.straight_path((CURB_FACE, 0.0), (1.0, 0.0), (0.0, 1.0))
+    for side in (-1, 1):
+        ss = sorted({s for s in stations if s * side > 0} | {side * v for v in (road.PANEL, *WARN_S)})
+        road.Sweep(path, _stations_across(WARN_D[0], WARN_D[1]), ss, height=height, colour=colour, marks=_warning_studs).build(p)
+    road.level_crossing(p, road.WALK_WIDTH, (0,))
     return p
 
 
@@ -259,10 +299,10 @@ def wheel_stop():
 @piece("ManholeCover")
 def manhole_cover():
     p = Prop("GR_ManholeCover_01")
-    profile = ((0.0, 0.38), (0.022, 0.38), (0.035, 0.366), (0.035, 0.32), (0.034, 0.32), (0.0, 0.32 - road.COVER_TAPER))
+    profile = ((0.0, 0.38), (0.022, 0.38), (0.035, 0.366), (0.035, 0.32), (0.0, 0.32 - road.COVER_TAPER))
     rings = [inlay.ring(24, r, z) for z, r in profile]
     inlay.shell(p, rings + rings[:1], lambda i, k: road.COVER_FRAME)
-    road.cover_disc(p, (0.0, 0.0), 0.32, 0.0, 0.034)
+    road.cover_disc(p, (0.0, 0.0), 0.32, 0.0, 0.035)
     return p
 
 

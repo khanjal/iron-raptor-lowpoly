@@ -29,7 +29,7 @@ NEW_BEAM, OLD_BEAM = "teddy", "dead_wood"
 BLACK_NAME, BLUE_NAME, BROWN_NAME, GREEN_NAME, GREY_NAME, RED_NAME, WHITE_NAME = "Black", "Blue", "Brown", "Green", "Grey", "Red", "White"
 ORANGE_NAME, YELLOW_NAME, ORANGE = "Orange", "Yellow", "basket_orange"
 TAN_NAME = "Tan"
-LIME_NAME, HI_VIS, GALVANISED = "Lime", "hi_vis", "Galvanised"
+LIME_NAME, HI_VIS, GALVANIZED = "Lime", "hi_vis", "Galvanized"
 STRIPES, SLATS, BOARDS, FRAME = "Stripes", "Slats", "Boards", "Frame"
 BLACK, BLUE, RED, GREEN, WHITE, GREY = "black", "truck_blue", "cloth_red", "tractor_green", "paint_white", "fabric_grey"
 BROWN, YELLOW, GALV, TAN, NEW, OLD, TOTE = "fabric_brown", "paint_yellow", "metal_galv", "tan", "wood_light", "wood_grey", "office_grey"
@@ -143,7 +143,7 @@ BASKET_ROWS = {
 BIN_ROWS = {
     "GC_CompostBin_01": _row("Compost bin", "containers/bins/compost", "new compost bin slots lid hatch garden"),
     "GC_NewsBox_01": _row("Newspaper box", FURNITURE_TYPE + "news-box", "new newspaper box vending coin street"),
-    "GC_RecyclingTub_01": _row("Kerbside recycling tub", "containers/bins/recycling", "new recycling tub bottles cans curb waste"),
+    "GC_RecyclingTub_01": _row("Curbside recycling tub", "containers/bins/recycling", "new recycling tub bottles cans curb waste"),
     "GR_LitterBin_01": _row("Street litter bin", FURNITURE_TYPE + "litter-bin", "new litter trash bin street slats dome park"),
 }
 SIGN_MORE_ROWS = {
@@ -202,6 +202,7 @@ WALK_ROWS = {
     "GR_Sidewalk_Inner_01": _row("Sidewalk, inner corner", WALK_TYPE, "new sidewalk corner curve curb modular"),
     "GR_Sidewalk_Outer_01": _row("Sidewalk, outer corner", WALK_TYPE, "new sidewalk corner curve curb modular"),
     "GR_Sidewalk_Drain_01": _row("Sidewalk with storm inlet", WALK_TYPE, "new sidewalk drain storm inlet sewer curb modular"),
+    "GR_Sidewalk_RailCrossing_01": _row("Sidewalk with railroad crossing", WALK_TYPE, "new sidewalk rail railroad railway level crossing track modular"),
     "GR_Drive_Gravel_01": _row("Gravel drive", GROUND_TYPE + "drive", "weathered gravel drive driveway track rural modular"),
     "GR_SpeedBump_01": _row("Speed bump", GROUND_TYPE + "speed-bump", "new speed bump hump rubber parking road"),
     "GR_WheelStop_01": _row("Wheel stop", GROUND_TYPE + "wheel-stop", "new wheel stop parking concrete block"),
@@ -274,7 +275,7 @@ _SIGNAL_PRESETS = {"Amber lit": {RED_LENS: "book_red", AMBER_LENS: "glow_amber"}
                    "Black head": {BODY: BLACK}, "Green head": {BODY: GREEN}}
 _STREET_COLOURS = ((RED_NAME, RED), (GREEN_NAME, GREEN), (GREY_NAME, GREY))
 _PICKET = _paint(WHITE_NAME, {BODY: WHITE}, _bodies((BROWN_NAME, BROWN), (GREEN_NAME, GREEN), (GREY_NAME, GREY)))
-_WIRE = _paint(GALVANISED, {BODY: GALV}, _bodies((BLACK_NAME, BLACK), (GREEN_NAME, GREEN)))
+_WIRE = _paint(GALVANIZED, {BODY: GALV}, _bodies((BLACK_NAME, BLACK), (GREEN_NAME, GREEN)))
 _BOLLARD = _paint(BLACK_NAME, {BODY: BLACK}, _bodies((GREEN_NAME, GREEN), (GREY_NAME, GREY), (RED_NAME, RED)))
 
 PAINTS_STREET = {
@@ -304,7 +305,7 @@ PAINTS_STREET = {
                               _bodies((BLUE_NAME, BLUE), (RED_NAME, RED), (GREEN_NAME, GREEN), (GREY_NAME, GREY))),
     "GC_Drum_Dented_01": _paint(BLUE_NAME, {BODY: BLUE, "Rust": "rust"}, _bodies(*_DRUM_COLOURS)),
     "GC_PropaneTank_01": _paint(WHITE_NAME, {BODY: WHITE}, _bodies((GREY_NAME, GREY), (GREEN_NAME, GREEN))),
-    "GC_FuelCan_01": _paint("Petrol", {BODY: RED, "Spout cap": YELLOW},
+    "GC_FuelCan_01": _paint("Gasoline", {BODY: RED, "Spout cap": YELLOW},
                             {"Diesel": {BODY: YELLOW, "Spout cap": BLACK}, "Kerosene": {BODY: BLUE}}),
     "GC_RainBarrel_01": _paint(GREEN_NAME, {BODY: ROOF}, _bodies((BROWN_NAME, BROWN), (BLACK_NAME, BLACK), ("Terracotta", "terracotta"),
                                                                      (GREY_NAME, GREY))),
@@ -394,8 +395,8 @@ PAINTS_STREET = {
     "GR_Barricade_Wide_01": _paint(ORANGE_NAME, {STRIPES: ORANGE}, _bodies((RED_NAME, RED), (YELLOW_NAME, YELLOW), part=STRIPES)),
     "GR_Barrier_Plastic_01": _paint(ORANGE_NAME, {BODY: ORANGE}, _bodies((WHITE_NAME, WHITE), (RED_NAME, RED), (YELLOW_NAME, YELLOW))),
     "GR_Delineator_01": _paint(ORANGE_NAME, {BODY: ORANGE, BANDS: WHITE}, _bodies((LIME_NAME, HI_VIS), (YELLOW_NAME, YELLOW))),
-    "GR_CrowdBarrier_01": _paint(GALVANISED, {BODY: GALV}, _bodies((BLACK_NAME, BLACK), (YELLOW_NAME, YELLOW), (RED_NAME, RED))),
-    "GR_GuardRail_01": _paint(GALVANISED, {BODY: GALV, "Blocks": OLD}, {"Rusty": {BODY: "rust"}, "Wood blocks": {"Blocks": NEW}}),
+    "GR_CrowdBarrier_01": _paint(GALVANIZED, {BODY: GALV}, _bodies((BLACK_NAME, BLACK), (YELLOW_NAME, YELLOW), (RED_NAME, RED))),
+    "GR_GuardRail_01": _paint(GALVANIZED, {BODY: GALV, "Blocks": OLD}, {"Rusty": {BODY: "rust"}, "Wood blocks": {"Blocks": NEW}}),
     "GR_Fence_Picket_01": _PICKET, "GR_Fence_Picket_Gate_01": _PICKET,
     "GR_Fence_ChainLink_01": _WIRE, "GR_Fence_ChainLink_Gate_01": _WIRE,
     "GR_Fence_Privacy_01": _paint("Pine and dark posts", {BOARDS: NEW, FRAME: DARK_WOOD},

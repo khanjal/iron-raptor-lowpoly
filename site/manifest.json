@@ -8828,7 +8828,7 @@
   },
   {
    "id": "GC_RecyclingTub_01",
-   "name": "Kerbside recycling tub",
+   "name": "Curbside recycling tub",
    "type": "containers/bins/recycling",
    "tags": [
     "black",
@@ -11370,6 +11370,7 @@
     "fuel",
     "garage",
     "gas",
+    "gasoline",
     "jerry",
     "kerosene",
     "new",
@@ -11403,7 +11404,7 @@
    ],
    "paints": [
     {
-     "name": "Petrol",
+     "name": "Gasoline",
      "hex": "#B8443B",
      "swap": {}
     },
@@ -34465,7 +34466,7 @@
     "control",
     "crowd",
     "event",
-    "galvanised",
+    "galvanized",
     "new",
     "queue",
     "red",
@@ -34494,7 +34495,7 @@
    ],
    "paints": [
     {
-     "name": "Galvanised",
+     "name": "Galvanized",
      "hex": "#A9B4BC",
      "swap": {}
     },
@@ -34653,7 +34654,7 @@
    "type": "street/barriers/guard-rail",
    "tags": [
     "beam",
-    "galvanised",
+    "galvanized",
     "guard",
     "highway",
     "new",
@@ -34690,7 +34691,7 @@
    ],
    "paints": [
     {
-     "name": "Galvanised",
+     "name": "Galvanized",
      "hex": "#A9B4BC",
      "swap": {}
     },
@@ -34956,7 +34957,7 @@
     "black",
     "chain",
     "fence",
-    "galvanised",
+    "galvanized",
     "green",
     "link",
     "mesh",
@@ -34987,7 +34988,7 @@
    ],
    "paints": [
     {
-     "name": "Galvanised",
+     "name": "Galvanized",
      "hex": "#A9B4BC",
      "swap": {}
     },
@@ -35015,7 +35016,7 @@
     "black",
     "chain",
     "fence",
-    "galvanised",
+    "galvanized",
     "gate",
     "green",
     "latch",
@@ -35028,7 +35029,7 @@
    "interactive": true,
    "triangles": 1172,
    "size": [
-    1.463,
+    1.533,
     1.8,
     0.092
    ],
@@ -35043,7 +35044,7 @@
       0
      ],
      "pivot": [
-      -0.645,
+      -0.68,
       0.92,
       0.04
      ],
@@ -35063,7 +35064,7 @@
    ],
    "paints": [
     {
-     "name": "Galvanised",
+     "name": "Galvanized",
      "hex": "#A9B4BC",
      "swap": {}
     },
@@ -35170,7 +35171,7 @@
    "interactive": true,
    "triangles": 848,
    "size": [
-    1.2,
+    1.22,
     1.0,
     0.125
    ],
@@ -36245,7 +36246,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 654,
+   "triangles": 606,
    "size": [
     0.76,
     0.035,
@@ -37655,6 +37656,62 @@
    ]
   },
   {
+   "id": "GR_Sidewalk_RailCrossing_01",
+   "name": "Sidewalk with railroad crossing",
+   "type": "street/roads/sidewalk",
+   "tags": [
+    "crossing",
+    "level",
+    "modular",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "sidewalk",
+    "track"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1884,
+   "size": [
+    1.5,
+    0.3,
+    6.0
+   ],
+   "glb": "models/GR_Sidewalk_RailCrossing_01.glb",
+   "thumb": "thumbs/GR_Sidewalk_RailCrossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Paving",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Panels",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Rails",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Warning studs",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
    "id": "GR_Sidewalk_Ramp_01",
    "name": "Sidewalk with curb ramp",
    "type": "street/roads/sidewalk",
@@ -38995,7 +39052,7 @@
    "tags": [
     "can",
     "farm",
-    "galvanised",
+    "galvanized",
     "garden",
     "new",
     "watering"
