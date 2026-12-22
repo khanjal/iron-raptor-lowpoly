@@ -27139,6 +27139,3030 @@
    ]
   },
   {
+   "id": "NT_Stalactite_01",
+   "name": "Stalactites, group",
+   "type": "nature/cave/stalactite",
+   "tags": [
+    "calcite",
+    "cave",
+    "ceiling",
+    "cream",
+    "grey",
+    "hanging",
+    "stalactite",
+    "underground",
+    "white-calcite"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 298,
+   "size": [
+    0.859,
+    0.9,
+    0.515
+   ],
+   "glb": "models/NT_Stalactite_01.glb",
+   "thumb": "thumbs/NT_Stalactite_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Stalactite_02"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Wet top",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Lower part",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White calcite",
+     "hex": "#E6E2D6",
+     "swap": {
+      "93": "#E6E2D6",
+      "33": "#F0EFE8",
+      "131": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#9A9A94",
+     "swap": {
+      "93": "#9A9A94",
+      "33": "#B9B6B0",
+      "131": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Stalactite_02",
+   "name": "Stalactite curtain",
+   "type": "nature/cave/stalactite",
+   "tags": [
+    "bacon",
+    "banded",
+    "cave",
+    "cream",
+    "curtain",
+    "grey",
+    "hanging",
+    "rust",
+    "stalactite",
+    "underground",
+    "white-calcite"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 676,
+   "size": [
+    0.94,
+    0.62,
+    0.192
+   ],
+   "glb": "models/NT_Stalactite_02.glb",
+   "thumb": "thumbs/NT_Stalactite_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Stalactite_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Cream bands",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Rust bands",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White calcite",
+     "hex": "#E6E2D6",
+     "swap": {
+      "93": "#E6E2D6",
+      "33": "#F0EFE8",
+      "4": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#9A9A94",
+     "swap": {
+      "93": "#9A9A94",
+      "33": "#B9B6B0",
+      "4": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Stalagmite_01",
+   "name": "Stalagmite",
+   "type": "nature/cave/stalagmite",
+   "tags": [
+    "calcite",
+    "cave",
+    "cream",
+    "grey",
+    "stalagmite",
+    "terrain",
+    "underground",
+    "white-calcite"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 172,
+   "size": [
+    0.438,
+    1.1,
+    0.433
+   ],
+   "glb": "models/NT_Stalagmite_01.glb",
+   "thumb": "thumbs/NT_Stalagmite_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Stalagmite_02"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Wet top",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Lower part",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White calcite",
+     "hex": "#E6E2D6",
+     "swap": {
+      "93": "#E6E2D6",
+      "33": "#F0EFE8",
+      "131": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#9A9A94",
+     "swap": {
+      "93": "#9A9A94",
+      "33": "#B9B6B0",
+      "131": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Stalagmite_02",
+   "name": "Stalagmites, group",
+   "type": "nature/cave/stalagmite",
+   "tags": [
+    "calcite",
+    "cave",
+    "cream",
+    "flowstone",
+    "grey",
+    "group",
+    "stalagmite",
+    "underground",
+    "white-calcite"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 344,
+   "size": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "glb": "models/NT_Stalagmite_02.glb",
+   "thumb": "thumbs/NT_Stalagmite_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Stalagmite_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Wet top",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Lower part",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White calcite",
+     "hex": "#E6E2D6",
+     "swap": {
+      "93": "#E6E2D6",
+      "33": "#F0EFE8",
+      "131": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#9A9A94",
+     "swap": {
+      "93": "#9A9A94",
+      "33": "#B9B6B0",
+      "131": "#8A8A85"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_BracketFungus_01",
+   "name": "Bracket fungus on a log",
+   "type": "nature/fungi/bracket",
+   "tags": [
+    "bracket",
+    "brown",
+    "conk",
+    "forest",
+    "fungus",
+    "grey",
+    "log",
+    "mushroom",
+    "outdoor",
+    "red-belted",
+    "shelf",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 400,
+   "size": [
+    0.8,
+    0.175,
+    0.25
+   ],
+   "glb": "models/NT_BracketFungus_01.glb",
+   "thumb": "thumbs/NT_BracketFungus_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_BracketFungus_02"
+   ],
+   "paintable": [
+    {
+     "part": "Shelf centre",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Shelf bands",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Light band",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Rim and underside",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#7A7064",
+     "swap": {
+      "36": "#7A7064",
+      "18": "#8B8578",
+      "35": "#B9B6B0",
+      "104": "#E6DFCF",
+      "51": "#7A7064"
+     }
+    },
+    {
+     "name": "Red belted",
+     "hex": "#1B1B1E",
+     "swap": {
+      "36": "#1B1B1E",
+      "18": "#A8553F",
+      "35": "#E8922A",
+      "104": "#E9DCC0",
+      "51": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_BracketFungus_02",
+   "name": "Bracket fungus on a dead trunk",
+   "type": "nature/fungi/bracket",
+   "tags": [
+    "bracket",
+    "brown",
+    "forest",
+    "fungus",
+    "grey",
+    "mossy",
+    "mushroom",
+    "outdoor",
+    "shelf",
+    "tail",
+    "trunk",
+    "turkey",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 390,
+   "size": [
+    0.345,
+    0.8,
+    0.323
+   ],
+   "glb": "models/NT_BracketFungus_02.glb",
+   "thumb": "thumbs/NT_BracketFungus_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_BracketFungus_01"
+   ],
+   "paintable": [
+    {
+     "part": "Dark bands",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Brown bands",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Tan bands",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Pale bands",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Rim and underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8A85",
+     "swap": {
+      "36": "#8A8A85",
+      "18": "#5B5F66",
+      "35": "#B9B6B0",
+      "62": "#E6DFCF",
+      "33": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#4F7A32",
+     "swap": {
+      "36": "#4F7A32",
+      "18": "#3F7A3A",
+      "35": "#B79A6A",
+      "62": "#8DB752",
+      "33": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_MushroomCluster_01",
+   "name": "Honey fungus tuft",
+   "type": "nature/fungi/cluster",
+   "tags": [
+    "cluster",
+    "dark-honey",
+    "forest",
+    "fungus",
+    "honey",
+    "mushroom",
+    "outdoor",
+    "sulphur-tuft",
+    "tuft"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 896,
+   "size": [
+    0.2,
+    0.14,
+    0.137
+   ],
+   "glb": "models/NT_MushroomCluster_01.glb",
+   "thumb": "thumbs/NT_MushroomCluster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_MushroomCluster_02"
+   ],
+   "paintable": [
+    {
+     "part": "Caps",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Tan caps and stems",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Cap centres",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Stems",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Gills",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey",
+     "hex": "#D9A441",
+     "swap": {}
+    },
+    {
+     "name": "Dark honey",
+     "hex": "#A9784A",
+     "swap": {
+      "34": "#A9784A",
+      "35": "#7A5A44",
+      "18": "#4A3322",
+      "10": "#B79A6A",
+      "62": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Sulphur tuft",
+     "hex": "#F2DC3C",
+     "swap": {
+      "34": "#F2DC3C",
+      "35": "#E8D25A",
+      "18": "#E8922A",
+      "10": "#E8D9A0",
+      "62": "#A8C86A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_MushroomCluster_02",
+   "name": "Ink caps",
+   "type": "nature/fungi/cluster",
+   "tags": [
+    "bell",
+    "cap",
+    "cluster",
+    "forest",
+    "fungus",
+    "grey",
+    "ink",
+    "mushroom",
+    "outdoor",
+    "pale",
+    "tawny"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 574,
+   "size": [
+    0.16,
+    0.18,
+    0.125
+   ],
+   "glb": "models/NT_MushroomCluster_02.glb",
+   "thumb": "thumbs/NT_MushroomCluster_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_MushroomCluster_01"
+   ],
+   "paintable": [
+    {
+     "part": "Caps",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Stems",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Crowns and scales",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Ragged edge",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Gills",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "62": "#8A8D91",
+      "104": "#E6DFCF",
+      "35": "#5B5F66",
+      "36": "#1B1B1E",
+      "58": "#2E2E32"
+     }
+    },
+    {
+     "name": "Tawny",
+     "hex": "#C49A5E",
+     "swap": {
+      "62": "#C49A5E",
+      "104": "#E9DCC0",
+      "35": "#A9784A",
+      "36": "#4A3322",
+      "58": "#7A4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlyAgaric_01",
+   "name": "Fly agaric, grown",
+   "type": "nature/fungi/fly-agaric",
+   "tags": [
+    "agaric",
+    "cap",
+    "fly",
+    "forest",
+    "fungus",
+    "mushroom",
+    "orange",
+    "outdoor",
+    "red",
+    "toadstool",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 386,
+   "size": [
+    0.15,
+    0.17,
+    0.15
+   ],
+   "glb": "models/NT_FlyAgaric_01.glb",
+   "thumb": "thumbs/NT_FlyAgaric_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlyAgaric_02"
+   ],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Warts and stem",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Skirt and bands",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Gills",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A",
+      "104": "#E9DCC0",
+      "62": "#E8D9A0",
+      "88": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "102": "#E8922A",
+      "104": "#F0EFE8",
+      "62": "#E6DFCF",
+      "88": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlyAgaric_02",
+   "name": "Fly agaric, young pair",
+   "type": "nature/fungi/fly-agaric",
+   "tags": [
+    "agaric",
+    "button",
+    "fly",
+    "forest",
+    "fungus",
+    "mushroom",
+    "orange",
+    "outdoor",
+    "red",
+    "toadstool",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 500,
+   "size": [
+    0.115,
+    0.132,
+    0.086
+   ],
+   "glb": "models/NT_FlyAgaric_02.glb",
+   "thumb": "thumbs/NT_FlyAgaric_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlyAgaric_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Warts and stem",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Skirt and bands",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Gills",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A",
+      "104": "#E9DCC0",
+      "62": "#E8D9A0",
+      "88": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "102": "#E8922A",
+      "104": "#F0EFE8",
+      "62": "#E6DFCF",
+      "88": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Morel_01",
+   "name": "Morel",
+   "type": "nature/fungi/morel",
+   "tags": [
+    "black",
+    "edible",
+    "forest",
+    "fungus",
+    "grey",
+    "honeycomb",
+    "morel",
+    "mushroom",
+    "outdoor",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 398,
+   "size": [
+    0.046,
+    0.12,
+    0.046
+   ],
+   "glb": "models/NT_Morel_01.glb",
+   "thumb": "thumbs/NT_Morel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Morel_02"
+   ],
+   "paintable": [
+    {
+     "part": "Ridges",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Pits",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Pit shade",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Stem",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A3322",
+     "swap": {
+      "0": "#4A3322",
+      "58": "#1B1B1E",
+      "18": "#1F1A17",
+      "33": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#D9C9A8",
+     "swap": {
+      "0": "#D9C9A8",
+      "58": "#8B8578",
+      "18": "#7A7064",
+      "33": "#E6DFCF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Morel_02",
+   "name": "Morels, group of three",
+   "type": "nature/fungi/morel",
+   "tags": [
+    "black",
+    "edible",
+    "forest",
+    "fungus",
+    "grey",
+    "group",
+    "honeycomb",
+    "morel",
+    "mushroom",
+    "outdoor",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 784,
+   "size": [
+    0.121,
+    0.11,
+    0.063
+   ],
+   "glb": "models/NT_Morel_02.glb",
+   "thumb": "thumbs/NT_Morel_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Morel_01"
+   ],
+   "paintable": [
+    {
+     "part": "Ridges",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Pits",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Pit shade",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Stem",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A3322",
+     "swap": {
+      "0": "#4A3322",
+      "58": "#1B1B1E",
+      "18": "#1F1A17",
+      "33": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#D9C9A8",
+     "swap": {
+      "0": "#D9C9A8",
+      "58": "#8B8578",
+      "18": "#7A7064",
+      "33": "#E6DFCF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Puffball_01",
+   "name": "Giant puffball",
+   "type": "nature/fungi/puffball",
+   "tags": [
+    "cream",
+    "forest",
+    "fungus",
+    "giant",
+    "globe",
+    "meadow",
+    "mushroom",
+    "outdoor",
+    "puffball",
+    "ripe",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 292,
+   "size": [
+    0.32,
+    0.26,
+    0.32
+   ],
+   "glb": "models/NT_Puffball_01.glb",
+   "thumb": "thumbs/NT_Puffball_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Puffball_02"
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Foot",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "104": "#E9DCC0",
+      "62": "#C49A5E",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Ripe",
+     "hex": "#C49A5E",
+     "swap": {
+      "104": "#C49A5E",
+      "62": "#7A5A44",
+      "9": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Puffball_02",
+   "name": "Puffballs, common",
+   "type": "nature/fungi/puffball",
+   "tags": [
+    "buff",
+    "burst",
+    "forest",
+    "fungus",
+    "group",
+    "mushroom",
+    "old",
+    "outdoor",
+    "pale",
+    "puffball"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    0.095,
+    0.06,
+    0.086
+   ],
+   "glb": "models/NT_Puffball_02.glb",
+   "thumb": "thumbs/NT_Puffball_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Puffball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Big one",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Middle one",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Small one",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Stalks",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Burst one",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Buff",
+     "hex": "#E9DCC0",
+     "swap": {
+      "104": "#E9DCC0",
+      "33": "#D6C6A5",
+      "62": "#D9C9A8",
+      "93": "#B79A6A",
+      "18": "#9A5530"
+     }
+    },
+    {
+     "name": "Old",
+     "hex": "#C49A5E",
+     "swap": {
+      "104": "#C49A5E",
+      "33": "#B79A6A",
+      "62": "#D6C6A5",
+      "93": "#7A5A44",
+      "18": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_IceBlock_01",
+   "name": "Ice block, sawn",
+   "type": "nature/ice/block",
+   "tags": [
+    "block",
+    "clear",
+    "cold",
+    "glass",
+    "ice",
+    "icehouse",
+    "sawn",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 84,
+   "size": [
+    1.02,
+    0.25,
+    0.51
+   ],
+   "glb": "models/NT_IceBlock_01.glb",
+   "thumb": "thumbs/NT_IceBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_IceBlock_02"
+   ],
+   "paintable": [
+    {
+     "part": "Cloudy core",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ]
+  },
+  {
+   "id": "NT_IceBlock_02",
+   "name": "Ice chunk with snow",
+   "type": "nature/ice/block",
+   "tags": [
+    "chunk",
+    "clear",
+    "cold",
+    "frozen",
+    "glass",
+    "ice",
+    "snow",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 52,
+   "size": [
+    0.7,
+    0.45,
+    0.5
+   ],
+   "glb": "models/NT_IceBlock_02.glb",
+   "thumb": "thumbs/NT_IceBlock_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_IceBlock_01"
+   ],
+   "paintable": [
+    {
+     "part": "Snow",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ]
+  },
+  {
+   "id": "NT_Icicles_01",
+   "name": "Icicles, eave row",
+   "type": "nature/ice/icicles",
+   "tags": [
+    "clear",
+    "cold",
+    "eave",
+    "glass",
+    "hanging",
+    "ice",
+    "icicles",
+    "row",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 248,
+   "size": [
+    1.0,
+    0.55,
+    0.156
+   ],
+   "glb": "models/NT_Icicles_01.glb",
+   "thumb": "thumbs/NT_Icicles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Icicles_02"
+   ]
+  },
+  {
+   "id": "NT_Icicles_02",
+   "name": "Icicles, bunch",
+   "type": "nature/ice/icicles",
+   "tags": [
+    "bunch",
+    "clear",
+    "cold",
+    "drip",
+    "frozen",
+    "glass",
+    "hanging",
+    "ice",
+    "icicles",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 368,
+   "size": [
+    0.4,
+    0.8,
+    0.269
+   ],
+   "glb": "models/NT_Icicles_02.glb",
+   "thumb": "thumbs/NT_Icicles_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Icicles_01"
+   ]
+  },
+  {
+   "id": "NT_Cactus_PricklyPear_01",
+   "name": "Prickly pear",
+   "type": "nature/plants/cactus",
+   "tags": [
+    "blue-green",
+    "cactus",
+    "desert",
+    "fruit",
+    "green",
+    "outdoor",
+    "pads",
+    "pear",
+    "plant",
+    "prickly",
+    "yellow-fruit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1364,
+   "size": [
+    1.1,
+    0.9,
+    0.521
+   ],
+   "glb": "models/NT_Cactus_PricklyPear_01.glb",
+   "thumb": "thumbs/NT_Cactus_PricklyPear_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cactus_PricklyPear_02"
+   ],
+   "paintable": [
+    {
+     "part": "Pads",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pad edges",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spines",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Fruit",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue green",
+     "hex": "#7FA98A",
+     "swap": {
+      "56": "#7FA98A",
+      "50": "#5E7F5A",
+      "10": "#E9DCC0",
+      "123": "#C8243A",
+      "58": "#7A5A44"
+     }
+    },
+    {
+     "name": "Yellow fruit",
+     "hex": "#5E7F5A",
+     "swap": {
+      "56": "#5E7F5A",
+      "50": "#4F7A32",
+      "10": "#D9B957",
+      "123": "#E0B83A",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cactus_PricklyPear_02",
+   "name": "Prickly pear, creeping",
+   "type": "nature/plants/cactus",
+   "tags": [
+    "blue-green",
+    "cactus",
+    "desert",
+    "green",
+    "low",
+    "outdoor",
+    "pads",
+    "pear",
+    "plant",
+    "prickly"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 828,
+   "size": [
+    0.8,
+    0.35,
+    0.481
+   ],
+   "glb": "models/NT_Cactus_PricklyPear_02.glb",
+   "thumb": "thumbs/NT_Cactus_PricklyPear_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cactus_PricklyPear_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pads",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pad edges",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spines",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Old wood",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue green",
+     "hex": "#7FA98A",
+     "swap": {
+      "56": "#7FA98A",
+      "50": "#5E7F5A",
+      "10": "#E9DCC0",
+      "58": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cactus_Saguaro_01",
+   "name": "Saguaro, grown",
+   "type": "nature/plants/cactus",
+   "tags": [
+    "arms",
+    "blue-green",
+    "cactus",
+    "desert",
+    "dry",
+    "green",
+    "outdoor",
+    "plant",
+    "saguaro",
+    "west"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1758,
+   "size": [
+    1.36,
+    4.5,
+    0.869
+   ],
+   "glb": "models/NT_Cactus_Saguaro_01.glb",
+   "thumb": "thumbs/NT_Cactus_Saguaro_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cactus_Saguaro_02"
+   ],
+   "paintable": [
+    {
+     "part": "Ribs",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Grooves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spines",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue green",
+     "hex": "#7FA98A",
+     "swap": {
+      "56": "#7FA98A",
+      "50": "#5E7F5A",
+      "10": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "56": "#B79A6A",
+      "50": "#7A5A44",
+      "10": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cactus_Saguaro_02",
+   "name": "Saguaro, young",
+   "type": "nature/plants/cactus",
+   "tags": [
+    "blue-green",
+    "cactus",
+    "desert",
+    "dry",
+    "green",
+    "outdoor",
+    "plant",
+    "saguaro",
+    "west",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 610,
+   "size": [
+    0.455,
+    1.6,
+    0.455
+   ],
+   "glb": "models/NT_Cactus_Saguaro_02.glb",
+   "thumb": "thumbs/NT_Cactus_Saguaro_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cactus_Saguaro_01"
+   ],
+   "paintable": [
+    {
+     "part": "Ribs",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Grooves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spines",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue green",
+     "hex": "#7FA98A",
+     "swap": {
+      "56": "#7FA98A",
+      "50": "#5E7F5A",
+      "10": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#B79A6A",
+     "swap": {
+      "56": "#B79A6A",
+      "50": "#7A5A44",
+      "10": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cattail_01",
+   "name": "Cattails",
+   "type": "nature/plants/cattail",
+   "tags": [
+    "autumn",
+    "bulrush",
+    "cattail",
+    "dry",
+    "green",
+    "marsh",
+    "outdoor",
+    "plant",
+    "pond",
+    "water",
+    "wetland"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1060,
+   "size": [
+    1.05,
+    2.0,
+    0.688
+   ],
+   "glb": "models/NT_Cattail_01.glb",
+   "thumb": "thumbs/NT_Cattail_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cattail_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Pale leaves and stems",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spikes",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Male spikes",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "50": "#C49A5E",
+      "18": "#4A3322",
+      "35": "#C9A06A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#7A7064",
+      "18": "#7A5A44",
+      "35": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Cattail_02",
+   "name": "Cattails going to seed",
+   "type": "nature/plants/cattail",
+   "tags": [
+    "autumn",
+    "bulrush",
+    "cattail",
+    "dry",
+    "fluff",
+    "green",
+    "outdoor",
+    "pond",
+    "seed",
+    "wetland"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 868,
+   "size": [
+    1.041,
+    1.4,
+    0.731
+   ],
+   "glb": "models/NT_Cattail_02.glb",
+   "thumb": "thumbs/NT_Cattail_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Cattail_01"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Pale leaves and stems",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Spikes",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Seed fluff",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "50": "#C49A5E",
+      "18": "#4A3322",
+      "33": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "50": "#7A7064",
+      "18": "#7A5A44",
+      "33": "#D9C9A8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Fern_01",
+   "name": "Ostrich fern",
+   "type": "nature/plants/fern",
+   "tags": [
+    "autumn",
+    "dry",
+    "fern",
+    "forest",
+    "fronds",
+    "green",
+    "ostrich",
+    "outdoor",
+    "plant",
+    "shade"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1490,
+   "size": [
+    1.1,
+    0.9,
+    1.1
+   ],
+   "glb": "models/NT_Fern_01.glb",
+   "thumb": "thumbs/NT_Fern_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Fern_02"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Ribs and undersides",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Crown",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "18": "#4A3322"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "18": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Fern_02",
+   "name": "Young fern with fiddleheads",
+   "type": "nature/plants/fern",
+   "tags": [
+    "autumn",
+    "dry",
+    "fern",
+    "fiddlehead",
+    "forest",
+    "green",
+    "outdoor",
+    "plant",
+    "spring",
+    "young"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1064,
+   "size": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "glb": "models/NT_Fern_02.glb",
+   "thumb": "thumbs/NT_Fern_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Fern_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fronds",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Ribs and undersides",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Crown",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "18": "#4A3322"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "18": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LilyPad_01",
+   "name": "Lily pads",
+   "type": "nature/plants/lily-pad",
+   "tags": [
+    "autumn",
+    "floating",
+    "green",
+    "leaf",
+    "lily",
+    "outdoor",
+    "pad",
+    "pond",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 312,
+   "size": [
+    0.424,
+    0.006,
+    0.389
+   ],
+   "glb": "models/NT_LilyPad_01.glb",
+   "thumb": "thumbs/NT_LilyPad_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LilyPad_02"
+   ],
+   "paintable": [
+    {
+     "part": "Pads",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Veins",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Edges",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Undersides",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "79": "#9A5A3A",
+      "18": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LilyPad_02",
+   "name": "Lily pad, curled",
+   "type": "nature/plants/lily-pad",
+   "tags": [
+    "autumn",
+    "curled",
+    "floating",
+    "green",
+    "leaf",
+    "lily",
+    "outdoor",
+    "pad",
+    "pond",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 260,
+   "size": [
+    0.303,
+    0.123,
+    0.287
+   ],
+   "glb": "models/NT_LilyPad_02.glb",
+   "thumb": "thumbs/NT_LilyPad_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LilyPad_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pads",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Veins",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Edges",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Undersides",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Young leaf shade",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "79": "#9A5A3A",
+      "18": "#4A3322",
+      "50": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Reeds_01",
+   "name": "Common reed",
+   "type": "nature/plants/reeds",
+   "tags": [
+    "autumn",
+    "dry",
+    "grass",
+    "green",
+    "marsh",
+    "outdoor",
+    "plume",
+    "pond",
+    "reeds",
+    "water",
+    "wetland"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1694,
+   "size": [
+    0.993,
+    2.3,
+    0.993
+   ],
+   "glb": "models/NT_Reeds_01.glb",
+   "thumb": "thumbs/NT_Reeds_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Reeds_02"
+   ],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Stems",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Plumes",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Plume shade",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Straw",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#D9A441",
+     "swap": {
+      "78": "#D9A441",
+      "49": "#D9B957",
+      "58": "#C0643A",
+      "18": "#9A5A3A",
+      "10": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#C49A5E",
+     "swap": {
+      "78": "#C49A5E",
+      "49": "#C9A06A",
+      "58": "#7A7064",
+      "18": "#8B8578",
+      "10": "#D8BE6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Reeds_02",
+   "name": "Winter reeds",
+   "type": "nature/plants/reeds",
+   "tags": [
+    "brown",
+    "dry",
+    "grass",
+    "grey",
+    "marsh",
+    "outdoor",
+    "reeds",
+    "straw",
+    "wetland",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1402,
+   "size": [
+    1.216,
+    1.5,
+    0.871
+   ],
+   "glb": "models/NT_Reeds_02.glb",
+   "thumb": "thumbs/NT_Reeds_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Reeds_01"
+   ],
+   "paintable": [
+    {
+     "part": "Straw",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Dead stems",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Plume tips",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8B8578",
+     "swap": {
+      "10": "#8B8578",
+      "35": "#7A7064",
+      "0": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "10": "#A9784A",
+      "35": "#7A4A2E",
+      "0": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Tumbleweed_01",
+   "name": "Tumbleweed",
+   "type": "nature/plants/tumbleweed",
+   "tags": [
+    "ball",
+    "brown",
+    "desert",
+    "dry",
+    "grey",
+    "outdoor",
+    "straw",
+    "tumbleweed",
+    "twigs",
+    "west"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1970,
+   "size": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "glb": "models/NT_Tumbleweed_01.glb",
+   "thumb": "thumbs/NT_Tumbleweed_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Tumbleweed_02"
+   ],
+   "paintable": [
+    {
+     "part": "Twigs",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Branches",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Old stems",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "10": "#B9B6B0",
+      "35": "#8B8578",
+      "38": "#7A7064"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "10": "#A9784A",
+      "35": "#7A4A2E",
+      "38": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Tumbleweed_02",
+   "name": "Tumbleweed, flattened",
+   "type": "nature/plants/tumbleweed",
+   "tags": [
+    "brown",
+    "desert",
+    "dry",
+    "flattened",
+    "grey",
+    "outdoor",
+    "straw",
+    "tumbleweed",
+    "twigs",
+    "west"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1814,
+   "size": [
+    0.82,
+    0.62,
+    0.76
+   ],
+   "glb": "models/NT_Tumbleweed_02.glb",
+   "thumb": "thumbs/NT_Tumbleweed_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Tumbleweed_01"
+   ],
+   "paintable": [
+    {
+     "part": "Twigs",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Branches",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Old stems",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "10": "#B9B6B0",
+      "35": "#8B8578",
+      "38": "#7A7064"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "10": "#A9784A",
+      "35": "#7A4A2E",
+      "38": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Boulder_01",
+   "name": "Boulder, round",
+   "type": "nature/rocks/boulder",
+   "tags": [
+    "boulder",
+    "erratic",
+    "glacial",
+    "granite",
+    "grey",
+    "mossy",
+    "outdoor",
+    "rock",
+    "rounded",
+    "sandstone",
+    "slate",
+    "stone",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 96,
+   "size": [
+    1.497,
+    1.0,
+    1.2
+   ],
+   "glb": "models/NT_Boulder_01.glb",
+   "thumb": "thumbs/NT_Boulder_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Boulder_02",
+    "NT_Boulder_03"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Weathered top",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#8A8A85",
+     "swap": {
+      "53": "#8A8A85",
+      "31": "#5E8C4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Boulder_02",
+   "name": "Boulder, split",
+   "type": "nature/rocks/boulder",
+   "tags": [
+    "boulder",
+    "cracked",
+    "frost",
+    "granite",
+    "grey",
+    "mossy",
+    "outdoor",
+    "rock",
+    "sandstone",
+    "slate",
+    "split",
+    "stone",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 74,
+   "size": [
+    1.693,
+    1.288,
+    1.2
+   ],
+   "glb": "models/NT_Boulder_02.glb",
+   "thumb": "thumbs/NT_Boulder_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Boulder_01",
+    "NT_Boulder_03"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Weathered top",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#8A8A85",
+     "swap": {
+      "53": "#8A8A85",
+      "31": "#5E8C4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Boulder_03",
+   "name": "Boulder, layered sandstone",
+   "type": "nature/rocks/boulder",
+   "tags": [
+    "boulder",
+    "desert",
+    "grey-limestone",
+    "layered",
+    "outdoor",
+    "red-rock",
+    "rock",
+    "sandstone",
+    "stone",
+    "tan",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 178,
+   "size": [
+    1.995,
+    1.1,
+    1.296
+   ],
+   "glb": "models/NT_Boulder_03.glb",
+   "thumb": "thumbs/NT_Boulder_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Boulder_01",
+    "NT_Boulder_02"
+   ],
+   "paintable": [
+    {
+     "part": "Beds",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Second beds",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Red band",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Red rock",
+     "hex": "#C0643A",
+     "swap": {
+      "35": "#C0643A",
+      "21": "#9A5A3A",
+      "79": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Grey limestone",
+     "hex": "#9A9A94",
+     "swap": {
+      "35": "#9A9A94",
+      "21": "#8A8D91",
+      "79": "#D9CDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_RockCluster_01",
+   "name": "Field stones",
+   "type": "nature/rocks/cluster",
+   "tags": [
+    "cluster",
+    "field",
+    "granite",
+    "grey",
+    "mossy",
+    "outdoor",
+    "pile",
+    "rock",
+    "sandstone",
+    "slate",
+    "stones",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 332,
+   "size": [
+    1.8,
+    0.68,
+    1.4
+   ],
+   "glb": "models/NT_RockCluster_01.glb",
+   "thumb": "thumbs/NT_RockCluster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_RockCluster_02"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Weathered top",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#8A8A85",
+     "swap": {
+      "53": "#8A8A85",
+      "31": "#5E8C4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_RockCluster_02",
+   "name": "Rock outcrop",
+   "type": "nature/rocks/cluster",
+   "tags": [
+    "granite",
+    "grey",
+    "mossy",
+    "mountain",
+    "outcrop",
+    "outdoor",
+    "rock",
+    "sandstone",
+    "slabs",
+    "slate",
+    "strata",
+    "terrain"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 174,
+   "size": [
+    1.6,
+    1.3,
+    1.2
+   ],
+   "glb": "models/NT_RockCluster_02.glb",
+   "thumb": "thumbs/NT_RockCluster_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_RockCluster_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Weathered top",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#8A8A85",
+     "swap": {
+      "53": "#8A8A85",
+      "31": "#5E8C4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlatStone_01",
+   "name": "Stepping stone",
+   "type": "nature/rocks/flat-stone",
+   "tags": [
+    "flat",
+    "garden",
+    "granite",
+    "grey",
+    "mossy",
+    "outdoor",
+    "path",
+    "rock",
+    "sandstone",
+    "slate",
+    "stepping",
+    "stone"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 56,
+   "size": [
+    0.55,
+    0.07,
+    0.42
+   ],
+   "glb": "models/NT_FlatStone_01.glb",
+   "thumb": "thumbs/NT_FlatStone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlatStone_02"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Weathered top",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#8A8A85",
+     "swap": {
+      "53": "#8A8A85",
+      "31": "#5E8C4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlatStone_02",
+   "name": "Flagstones, stacked",
+   "type": "nature/rocks/flat-stone",
+   "tags": [
+    "flagstone",
+    "flat",
+    "granite",
+    "grey",
+    "mossy",
+    "outdoor",
+    "paving",
+    "rock",
+    "sandstone",
+    "slate",
+    "stack",
+    "stone"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 96,
+   "size": [
+    0.552,
+    0.2,
+    0.485
+   ],
+   "glb": "models/NT_FlatStone_02.glb",
+   "thumb": "thumbs/NT_FlatStone_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlatStone_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stone",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Weathered top",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "31": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "31": "#8A8D91"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#8A8A85",
+     "swap": {
+      "53": "#8A8A85",
+      "31": "#5E8C4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Pebbles_01",
+   "name": "River pebbles",
+   "type": "nature/rocks/pebbles",
+   "tags": [
+    "outdoor",
+    "pebbles",
+    "quartz",
+    "river",
+    "rock",
+    "small",
+    "smooth",
+    "stones"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    0.41,
+    0.042,
+    0.269
+   ],
+   "glb": "models/NT_Pebbles_01.glb",
+   "thumb": "thumbs/NT_Pebbles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Pebbles_02"
+   ],
+   "paintable": [
+    {
+     "part": "Brown pebbles",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Buff pebbles",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Slate pebbles",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Grey pebbles",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Quartz band",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ]
+  },
+  {
+   "id": "NT_Pebbles_02",
+   "name": "Stone cairn",
+   "type": "nature/rocks/pebbles",
+   "tags": [
+    "balanced",
+    "cairn",
+    "marker",
+    "outdoor",
+    "rock",
+    "stack",
+    "stones",
+    "trail"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 330,
+   "size": [
+    0.222,
+    0.367,
+    0.19
+   ],
+   "glb": "models/NT_Pebbles_02.glb",
+   "thumb": "thumbs/NT_Pebbles_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Pebbles_01"
+   ],
+   "paintable": [
+    {
+     "part": "Brown stone",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Grey stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Buff stone",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Slate stone",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Weathered top",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ]
+  },
+  {
    "id": "FM_TreeOak_01",
    "name": "Oak tree",
    "type": "nature/trees/oak",
@@ -27219,6 +30243,975 @@
      "part": "Trunk",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "NT_Branch_01",
+   "name": "Fallen limb",
+   "type": "nature/wood/branch",
+   "tags": [
+    "birch",
+    "branch",
+    "dead",
+    "fallen",
+    "forest",
+    "limb",
+    "oak",
+    "outdoor",
+    "pine",
+    "stick",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 224,
+   "size": [
+    1.5,
+    0.366,
+    0.852
+   ],
+   "glb": "models/NT_Branch_01.glb",
+   "thumb": "thumbs/NT_Branch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Branch_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Branch_02",
+   "name": "Forked branch",
+   "type": "nature/wood/branch",
+   "tags": [
+    "birch",
+    "branch",
+    "dead",
+    "forest",
+    "forked",
+    "oak",
+    "outdoor",
+    "pine",
+    "stick",
+    "twigs",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 242,
+   "size": [
+    1.0,
+    0.188,
+    0.758
+   ],
+   "glb": "models/NT_Branch_02.glb",
+   "thumb": "thumbs/NT_Branch_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Branch_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Driftwood_01",
+   "name": "Driftwood branch",
+   "type": "nature/wood/driftwood",
+   "tags": [
+    "beach",
+    "bleached",
+    "branch",
+    "dark",
+    "driftwood",
+    "grey",
+    "outdoor",
+    "shore",
+    "silver",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    1.3,
+    0.341,
+    0.459
+   ],
+   "glb": "models/NT_Driftwood_01.glb",
+   "thumb": "thumbs/NT_Driftwood_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Driftwood_02"
+   ],
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Grain",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver",
+     "hex": "#8B8578",
+     "swap": {}
+    },
+    {
+     "name": "Bleached",
+     "hex": "#B9B6B0",
+     "swap": {
+      "38": "#B9B6B0",
+      "55": "#8B8578"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "38": "#7A5A44",
+      "55": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Driftwood_02",
+   "name": "Driftwood root",
+   "type": "nature/wood/driftwood",
+   "tags": [
+    "beach",
+    "bleached",
+    "dark",
+    "driftwood",
+    "grey",
+    "outdoor",
+    "root",
+    "shore",
+    "silver",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 348,
+   "size": [
+    0.9,
+    0.65,
+    0.7
+   ],
+   "glb": "models/NT_Driftwood_02.glb",
+   "thumb": "thumbs/NT_Driftwood_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Driftwood_01"
+   ],
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Grain",
+     "swatch": 55,
+     "hex": "#7A7064"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver",
+     "hex": "#8B8578",
+     "swap": {}
+    },
+    {
+     "name": "Bleached",
+     "hex": "#B9B6B0",
+     "swap": {
+      "38": "#B9B6B0",
+      "55": "#8B8578"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A5A44",
+     "swap": {
+      "38": "#7A5A44",
+      "55": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_HollowLog_01",
+   "name": "Hollow log",
+   "type": "nature/wood/hollow-log",
+   "tags": [
+    "birch",
+    "den",
+    "forest",
+    "hollow",
+    "log",
+    "oak",
+    "outdoor",
+    "pine",
+    "trunk",
+    "tube",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 288,
+   "size": [
+    1.6,
+    0.525,
+    0.577
+   ],
+   "glb": "models/NT_HollowLog_01.glb",
+   "thumb": "thumbs/NT_HollowLog_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_HollowLog_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Inside",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0",
+      "36": "#7A5A44"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957",
+      "36": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_HollowLog_02",
+   "name": "Hollow log, broken",
+   "type": "nature/wood/hollow-log",
+   "tags": [
+    "birch",
+    "broken",
+    "forest",
+    "hollow",
+    "log",
+    "oak",
+    "outdoor",
+    "pine",
+    "trough",
+    "trunk",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 240,
+   "size": [
+    1.3,
+    0.551,
+    0.566
+   ],
+   "glb": "models/NT_HollowLog_02.glb",
+   "thumb": "thumbs/NT_HollowLog_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_HollowLog_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Inside",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0",
+      "36": "#7A5A44"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957",
+      "36": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Log_01",
+   "name": "Fallen log",
+   "type": "nature/wood/log",
+   "tags": [
+    "bark",
+    "birch",
+    "fallen",
+    "forest",
+    "log",
+    "oak",
+    "outdoor",
+    "pine",
+    "sawn",
+    "trunk",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 292,
+   "size": [
+    2.4,
+    0.403,
+    0.565
+   ],
+   "glb": "models/NT_Log_01.glb",
+   "thumb": "thumbs/NT_Log_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Log_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rings",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Inside",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0",
+      "80": "#C49A5E",
+      "36": "#7A5A44"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957",
+      "80": "#C0643A",
+      "36": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Log_02",
+   "name": "Rotting log",
+   "type": "nature/wood/log",
+   "tags": [
+    "bark",
+    "birch",
+    "forest",
+    "log",
+    "moss",
+    "mossy",
+    "oak",
+    "outdoor",
+    "pine",
+    "rotting",
+    "splintered",
+    "trunk",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 256,
+   "size": [
+    1.7,
+    0.477,
+    0.603
+   ],
+   "glb": "models/NT_Log_02.glb",
+   "thumb": "thumbs/NT_Log_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Log_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rings",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Moss",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0",
+      "80": "#C49A5E",
+      "8": "#5E8C4A"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957",
+      "80": "#C0643A",
+      "8": "#5E8C4A"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#5A4630",
+     "swap": {
+      "51": "#5A4630",
+      "94": "#5E8C4A",
+      "0": "#C9A06A",
+      "80": "#A9784A",
+      "8": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LogPile_01",
+   "name": "Firewood rounds, stacked",
+   "type": "nature/wood/log-pile",
+   "tags": [
+    "birch",
+    "camp",
+    "firewood",
+    "logs",
+    "oak",
+    "outdoor",
+    "pile",
+    "pine",
+    "rounds",
+    "stack",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 828,
+   "size": [
+    1.3,
+    0.75,
+    0.431
+   ],
+   "glb": "models/NT_LogPile_01.glb",
+   "thumb": "thumbs/NT_LogPile_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LogPile_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rings",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Inside",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0",
+      "80": "#C49A5E",
+      "36": "#7A5A44"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957",
+      "80": "#C0643A",
+      "36": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_LogPile_02",
+   "name": "Split firewood heap",
+   "type": "nature/wood/log-pile",
+   "tags": [
+    "birch",
+    "camp",
+    "fireplace",
+    "firewood",
+    "heap",
+    "logs",
+    "oak",
+    "outdoor",
+    "pile",
+    "pine",
+    "split",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 944,
+   "size": [
+    1.368,
+    0.509,
+    0.734
+   ],
+   "glb": "models/NT_LogPile_02.glb",
+   "thumb": "thumbs/NT_LogPile_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_LogPile_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "0": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "0": "#D9B957"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Stump_01",
+   "name": "Tree stump, felled",
+   "type": "nature/wood/stump",
+   "tags": [
+    "birch",
+    "felled",
+    "forest",
+    "oak",
+    "outdoor",
+    "pine",
+    "rings",
+    "roots",
+    "stump",
+    "tree",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 296,
+   "size": [
+    0.989,
+    0.42,
+    0.971
+   ],
+   "glb": "models/NT_Stump_01.glb",
+   "thumb": "thumbs/NT_Stump_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Stump_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rings",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Inside",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0",
+      "80": "#C49A5E",
+      "36": "#7A5A44"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957",
+      "80": "#C0643A",
+      "36": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Stump_02",
+   "name": "Tree stump, snapped",
+   "type": "nature/wood/stump",
+   "tags": [
+    "birch",
+    "forest",
+    "oak",
+    "outdoor",
+    "pine",
+    "roots",
+    "snapped",
+    "splinters",
+    "storm",
+    "stump",
+    "tree",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 238,
+   "size": [
+    0.854,
+    1.0,
+    0.759
+   ],
+   "glb": "models/NT_Stump_02.glb",
+   "thumb": "thumbs/NT_Stump_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Stump_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bark ridges",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rings",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#5A5F66",
+      "0": "#E9DCC0",
+      "80": "#C49A5E"
+     }
+    },
+    {
+     "name": "Pine",
+     "hex": "#7A4A2E",
+     "swap": {
+      "51": "#7A4A2E",
+      "94": "#9A5530",
+      "0": "#D9B957",
+      "80": "#C0643A"
+     }
     }
    ]
   },
