@@ -83,7 +83,7 @@ def triangle():
     """A flat black wedge with a notched tail and an antigravity emitter under each corner."""
     p = Prop("SH_Triangle_01")
     outline = mirrored([(0.3, -5.5), (5.22, 3.6), (4.3, 4.61), (1.6, 3.0)])
-    hull = solid([[(x * 0.8, y * 0.8, 0.9) for x, y in outline], [(x, y, 1.3) for x, y in outline], [(x * 0.45, y * 0.45, 1.75) for x, y in outline]])
+    hull = solid([[(x * 0.8, y * 0.8, 0.86) for x, y in outline], [(x, y, 1.3) for x, y in outline], [(x * 0.45, y * 0.45, 1.75) for x, y in outline]])
     boot = box_bm(-0.45, 0.45, 0.9, 1.6, 1.0, 3.0)
     cockpit_hull(p, hull, 0.0, 0.3, 0.9, SHADOW, extra=(boot,), open_degrees=48.0)
     fit_.station(p, (0.0, 0.3, 0.9))
@@ -303,9 +303,9 @@ def belly_ramp(p, hulls):
                 put(p, part, colour)
         put(p, box_bm(-RAMP_HALF, RAMP_HALF, RAMP_Y + 0.004, RAMP_Y + RAMP_LENGTH, WALK_TOP - 0.1, WALK_TOP), METAL)
         for k in range(1, 12):
-            p.box(DARK, (0, RAMP_Y + k * 0.4, WALK_TOP), (0.76, 0.08, 0.003))
+            p.box(DARK, (0, RAMP_Y + k * 0.4, WALK_TOP - 0.0012), (0.76, 0.08, 0.004))
         for sx in (-1, 1):
-            p.box(CYAN, (sx * 0.52, RAMP_Y + RAMP_LENGTH / 2 + 0.2, WALK_TOP), (0.05, RAMP_LENGTH - 0.5, 0.0025))
+            p.box(CYAN, (sx * 0.52, RAMP_Y + RAMP_LENGTH / 2 + 0.2, WALK_TOP - 0.0012), (0.05, RAMP_LENGTH - 0.5, 0.004))
             ship_kit.put(p, ship_kit.barrel_x(*sorted((sx * (RAMP_HALF - 0.24), sx * RAMP_HALF)), RAMP_Y, RAMP_PIVOT), METAL)
 
 
@@ -471,7 +471,7 @@ def sleep_pod(p, x, y):
     """A long-sleep capsule: a bed on a plinth under a clear lid."""
     p.box(METAL, (x, y, 2.35), (2.3, 1.1, 0.7))
     p.box(GREY, (x, y, 2.75), (2.0, 0.85, 0.12))
-    p.box(CYAN, (x, y - 0.56, 2.4), (1.2, 0.02, 0.14))
+    p.box(CYAN, (x, y - 0.5488, 2.4), (1.2, 0.004, 0.14))
     rings = [[(x + dx, y - 0.52, 2.7), (x + dx, y - 0.4, 3.15), (x + dx, y, 3.35), (x + dx, y + 0.4, 3.15), (x + dx, y + 0.52, 2.7)] for dx in (-1.1, 1.1)]
     for i in range(4):
         p.poly(CLEAR, [rings[0][i], rings[0][i + 1], rings[1][i + 1], rings[1][i]], away_from=(x, y, 2.7))
@@ -484,8 +484,8 @@ def console(p, x, y):
     """A standing console: a desk with a slanted screen, worked from its front (-Y)."""
     p.box(METAL, (x, y, 2.5), (1.4, 0.7, 1.0))
     p.box(DARK, (x, y + 0.05, 3.12), (1.3, 0.5, 0.24))
-    p.box(CYAN, (x, y - 0.02, 3.25), (0.9, 0.28, 0.02))
-    p.box(AMBER, (x, y - 0.36, 2.9), (1.0, 0.02, 0.1))
+    p.box(CYAN, (x, y - 0.02, 3.2388), (0.9, 0.28, 0.004))
+    p.box(AMBER, (x, y - 0.3488, 2.9), (1.0, 0.004, 0.1))
 
 
 def run():

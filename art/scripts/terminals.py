@@ -159,14 +159,14 @@ def bank_terminal(name="GV_ShipTerminalBank_01"):
     p = Prop(name)
     screen, face = _terminal_body(p, "plant_green", GREEN_GLOW)
     for k, h in enumerate((0.1, 0.16, 0.13, 0.22, 0.2, 0.3)):
-        screen.box(p, DARK_TRIM, -0.36 + 0.09 * k, 0.09 + h / 2, 0.018, (0.055, h, 0.008))
+        screen.box(p, DARK_TRIM, -0.36 + 0.09 * k, 0.09 + h / 2, 0.0128, (0.055, h, 0.004))
     for k in range(3):
-        screen.box(p, DARK_TRIM, 0.3, 0.14 + 0.09 * k, 0.018, (0.24, 0.03, 0.008))
+        screen.box(p, DARK_TRIM, 0.3, 0.14 + 0.09 * k, 0.0128, (0.24, 0.03, 0.004))
     face.box(p, TRIM, -0.3, 0.2, 0.02, (0.4, 0.14, 0.03))
     face.box(p, DARK_TRIM, -0.3, 0.2, 0.04, (0.32, 0.035, 0.012))
     for k in range(3):
         for sx in (-1, 1):
-            face.box(p, GREEN_GLOW, -0.3 + sx * 0.03, 0.04 + 0.04 * k, 0.012, (0.07, 0.015, 0.012), spin=sx * -30)
+            face.box(p, GREEN_GLOW, -0.3 + sx * 0.03, 0.04 + 0.04 * k, 0.0038, (0.07, 0.015, 0.004), spin=sx * -30)
     for row in range(3):
         for col in range(4):
             face.box(p, (GREEN_GLOW, "metal_galv", "alien_green")[(row + col) % 3], 0.12 + 0.09 * col, 0.09 + 0.09 * row, 0.022, (0.055, 0.055, 0.03))
@@ -183,11 +183,11 @@ def launch_terminal(name="GV_ShipTerminalLaunch_01"):
     screen, face = _terminal_body(p, "barn_red", "glow_red")
     corners = ((-0.17, 0.11), (0.17, 0.11), (0.0, 0.4))
     for a, b in zip(corners, corners[1:] + corners[:1]):
-        rod(p, DARK_TRIM, tuple(screen.at(*a, 0.02)), tuple(screen.at(*b, 0.02)), 0.035, 0.012)
-    screen.box(p, DARK_TRIM, 0.0, 0.25, 0.018, (0.04, 0.11, 0.01))
-    screen.box(p, DARK_TRIM, 0.0, 0.16, 0.018, (0.04, 0.035, 0.01))
+        rod(p, DARK_TRIM, tuple(screen.at(*a, 0.0138)), tuple(screen.at(*b, 0.0138)), 0.035, 0.002)
+    screen.box(p, DARK_TRIM, 0.0, 0.25, 0.0128, (0.04, 0.11, 0.004))
+    screen.box(p, DARK_TRIM, 0.0, 0.16, 0.0128, (0.04, 0.035, 0.004))
     for k in range(9):
-        face.box(p, "hi_vis" if k % 2 else DARK_TRIM, -0.48 + 0.12 * k, 0.385, 0.012, (0.12, 0.04, 0.014))
+        face.box(p, "hi_vis" if k % 2 else DARK_TRIM, -0.48 + 0.12 * k, 0.385, 0.0038, (0.12, 0.04, 0.004))
     face.box(p, TRIM, -0.32, 0.19, 0.02, (0.24, 0.22, 0.03))
     p.cyl(AMBER_GLOW, tuple(face.at(-0.32, 0.19, 0.055)), 0.065, 0.045, n=8, rot=(30, 0, 0))
     for sx in (-1, 1):

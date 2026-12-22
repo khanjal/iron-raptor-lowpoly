@@ -84,16 +84,23 @@ def write_sidecars(assets, inter, models):
     return have
 
 
-def build_entry(aid, a, meta, inter, groups):
-    """The manifest entry of one model: a = its catalog row, meta = out/meta/<id>.json, inter = its entry in interactions.json, groups = group -> ids."""
+def _entry_parts(aid, meta, inter):
+    """The moving parts of a model, checked against the child meshes of its GLB (ValueError when they disagree)."""
     parts = {}
     for role, p in ((inter or {}).get("parts") or {}).items():
         if role not in meta["part_nodes"]:
             raise ValueError(f"{aid}: part {role} is in interactions.json but not in the GLB")
         parts[role] = convert_part(p)
-    for role in meta["part_nodes"]:
+    chosen = {c["node"] for g in meta.get("options") or [] for c in g["choices"]}     # option meshes are shown, not moved
+    for role in meta["part_nodes"].keys() - chosen:
         if role not in parts:
             raise ValueError(f"{aid}: node {role} is a child mesh but interactions.json has no part for it")
+    return parts
+
+
+def build_entry(aid, a, meta, inter, groups):
+    """The manifest entry of one model: a = its catalog row, meta = out/meta/<id>.json, inter = its entry in interactions.json, groups = group -> ids."""
+    parts = _entry_parts(aid, meta, inter)
     entry = {
         "id": aid, "name": a["name"], "type": a["type"], "tags": sorted(set(a["tags"])),
         "rigged": meta["rigged"], "interactive": bool(parts), "triangles": meta["triangles"], "size": size_of(meta),
@@ -126,14 +133,12 @@ def apply_paints(assets, paint_specs, entries, models=None):
     (palette.common) for its first part and a colour box for each part. A GLB that is not there leaves the model without."""
     ids = {a["id"] for a in assets}
     models = Path(models or ROOT / "site" / "models")
-    names = paints_tool.part_names()
     for a in assets:
         a["variants"] = [v for v in a["variants"] if v in ids]
         spec = paint_specs.get(a["id"])
         if not spec:
             glb = models / f"{a['id']}.glb"
-            keep = [sw for sw, name in names.get(a["id"], {}).items() if name == "Seats"]        # seats can always be painted, however small
-            parts = paints_tool.auto_parts(glb, entries, keep) if glb.is_file() else []
+            parts = paints_tool.auto_parts(glb, entries, paints_tool.part_names().get(a["id"], ())) if glb.is_file() else []
             if parts:
                 a["paintable"] = parts
             continue

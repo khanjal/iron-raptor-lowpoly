@@ -75,7 +75,8 @@ def lockers(name="GV_ShipLockers_01"):
     p.box(METAL, (0, 0.02, 0.06), (2.1, 0.5, 0.12))
     for k in range(3):
         fit_.locker(p, ((k - 1) * 0.68, 0.0, 0.12), DARK, lit=CYAN if k != 1 else AMBER)
-        p.box(GREY, ((k - 1) * 0.68, -0.262, 1.0), (0.44, 0.012, 0.9))
+        x, face = (k - 1) * 0.68, lambda z: -0.25 * (1 - 0.04 * (z - 0.12) / 1.9) - 0.0008        # the locker's tapered front
+        p.poly(GREY, [(x + u, face(z), z) for u, z in ((-0.22, 0.55), (0.22, 0.55), (0.22, 1.45), (-0.22, 1.45))], facing=(0, -1, 0))
     p.box(METAL, (0, 0.05, 2.06), (2.16, 0.56, 0.08))
     return p
 
@@ -103,8 +104,8 @@ def jars(name="GV_ShipJars_01"):
     """A counter with three domed specimen jars."""
     p = made(name, (-1.02, -0.341, 0, 1.02, 0.33, 1.8))
     p.box(METAL, (0, 0.02, 0.4), (1.96, 0.56, 0.8))
-    p.box(DARK, (0, -0.265, 0.4), (1.8, 0.02, 0.5))
-    p.box(CYAN, (0, -0.265, 0.7), (1.8, 0.012, 0.04))
+    p.box(DARK, (0, -0.2588, 0.4), (1.8, 0.004, 0.5))
+    p.box(CYAN, (0, -0.2588, 0.7), (1.8, 0.004, 0.04))
     for k, (colour, tall) in enumerate(((ACID, 0.95), (VIOLET, 0.8), (ACID, 0.7))):
         x = (k - 1) * 0.66
         p.cyl(DARK, (x, 0, 0.85), 0.27, 0.1, n=8)
@@ -122,7 +123,7 @@ def cable_run(name="GV_ShipConduit_01"):
         for z in (0.3, 0.9, 1.5, 2.1, 2.6):
             p.cyl(DARK, (x, 0.0, z), r * 1.14, 0.09, n=8)
     p.box(DARK, (0.34, -0.1, 1.25), (0.42, 0.16, 0.36))
-    p.box(AMBER, (0.34, -0.19, 1.3), (0.26, 0.012, 0.06))
+    p.box(AMBER, (0.34, -0.1788, 1.3), (0.26, 0.004, 0.06))
     for z in (1.05, 1.75):
         chain(p, RUST, [(-0.42, -0.14, z + 0.2), (-0.1, -0.14, z), (0.34, -0.12, z + 0.25)], 0.04)
     return p
@@ -150,9 +151,9 @@ def couch(name="GV_ShipCouch_01"):
     p = made(name, (-1.02, -0.4, 0, 0.95, 0.7, 1.8))
     fit_.table(p, (0.0, 0.0, 0.0), top=GREY, frame=DARK, yaw=90.0)
     backplate(p, 1.9, 0.62, 1.8, DARK)
-    p.box(CYAN, (0.3, 0.57, 1.35), (0.6, 0.012, 0.3))
+    p.box(CYAN, (0.3, 0.5812, 1.35), (0.6, 0.004, 0.3))
     for k in range(5):
-        p.box(ACID, (0.1 + 0.1 * k, 0.562, 1.3 + 0.06 * (k % 3)), (0.07, 0.006, 0.02))
+        p.box(ACID, (0.1 + 0.1 * k, 0.5804, 1.3 + 0.06 * (k % 3)), (0.07, 0.004, 0.02))
     return p
 
 
@@ -202,9 +203,9 @@ def helm(name="GV_ShipHelm_01"):
         p.box(DARK, (sx * 0.66, -0.05, 0.4), (0.14, 0.6, 0.8))
         p.box(AMBER, (sx * 0.66, -0.05, 0.815), (0.08, 0.4, 0.03))
     p.box(DARK, (0, 0.26, 1.3), (1.4, 0.1, 0.66))
-    p.box("screen", (0, 0.2, 1.3), (1.24, 0.012, 0.52))
+    p.box("screen", (0, 0.2112, 1.3), (1.24, 0.004, 0.52))
     for x, z in ((-0.35, 1.4), (0.1, 1.22), (0.4, 1.36)):
-        p.box(CYAN, (x, 0.19, z), (0.18, 0.006, 0.04))
+        p.box(CYAN, (x, 0.2104, z), (0.18, 0.004, 0.04))
     return fit_.done(p)
 
 
@@ -214,8 +215,8 @@ def navscreen(name="GV_ShipNavScreen_01"):
     xs, ys = (-0.96, -0.5, 0.0, 0.5, 0.96), (-0.06, 0.08, 0.13, 0.08, -0.06)
     for i in range(4):
         a, b = (xs[i], ys[i]), (xs[i + 1], ys[i + 1])
-        put(p, solid([[(x, y + d, z) for x, y, z in ((*a, 0.9), (*b, 0.9), (*b, 2.1), (*a, 2.1))] for d in (0.0, 0.1)]), DARK)
-        p.poly("screen", [(x, y - 0.002, z) for x, y, z in ((*a, 1.0), (*b, 1.0), (*b, 2.0), (*a, 2.0))], facing=(0, -1, 0))   # just off its backing
+        rings = [[(*a, z), (*b, z), (b[0], b[1] + 0.1, z), (a[0], a[1] + 0.1, z)] for z in (0.9, 1.0, 2.0, 2.1)]       # the screen is the front face itself
+        put(p, solid(rings), lambda c, n: "screen" if n.y < -0.5 and 1.0 < c.z < 2.0 else DARK)
     course = [(-0.7, -0.055, 1.2), (-0.3, 0.045, 1.55), (0.15, 0.08, 1.4), (0.65, 0.0, 1.78)]
     chain(p, CYAN, course, 0.025)
     for q, colour in zip(course, (ACID, CYAN, CYAN, AMBER)):
@@ -298,7 +299,7 @@ def mess(name="GV_ShipMess_01"):
     p.cyl("copper", (0.0, 0.14, 0.82), 0.05, 0.12, n=6)
     p.box(METAL, (0, 0.32, 1.0), (0.1, 0.06, 0.5))
     p.box(DARK, (0, 0.29, 1.2), (0.9, 0.12, 0.3))
-    p.box(AMBER, (0, 0.22, 1.2), (0.5, 0.012, 0.04))
+    p.box(AMBER, (0, 0.2312, 1.2), (0.5, 0.004, 0.04))
     return fit_.done(p)
 
 

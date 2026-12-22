@@ -25,10 +25,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
+import furniture_home
+import furniture_shapes
+import furniture_storage
 import props_lib
 import household
 import decor
-for _m in (common, props_lib, household, decor):
+for _m in (common, props_lib, furniture_shapes, furniture_home, furniture_storage, household, decor):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
@@ -76,19 +79,6 @@ def _legs(p, colour, w, d, h, t=0.04, inset=0.04, splay=0.0, cx=0.0, cy=0.0):
 
 
 # ===== Modern ==================================================================================================
-@variant("Sofa", "Modern")
-def sofa_modern():
-    p = Prop("GH_Sofa_Modern_01")
-    p.box("fabric_grey", (0, 0, 0.28), (2.2, 0.95, 0.22))
-    for x in (-0.55, 0.55):
-        p.box("paint_white", (x, -0.05, 0.47), (1.0, 0.78, 0.18))
-        p.box("fabric_grey", (x, 0.36, 0.62), (1.0, 0.14, 0.42), rot=(-8, 0, 0))
-    p.box("fabric_grey", (-1.12, 0, 0.45), (0.12, 0.95, 0.4))
-    p.box("fabric_grey", (1.12, 0, 0.45), (0.12, 0.95, 0.4))
-    _legs(p, "black", 2.2, 0.95, 0.17, 0.04, 0.12)
-    return p
-
-
 @variant("Armchair", "Modern")
 def armchair_modern():
     p = Prop("GH_Armchair_Modern_01")
@@ -151,18 +141,6 @@ def desk_modern():
         p.box("black", (s * 0.7, 0, 0.02), (0.07, 0.65, 0.04))
     p.box("paint_white", (0.45, 0, 0.55), (0.45, 0.5, 0.35))                  # a drawer unit
     p.box("black", (0.45, -0.26, 0.55), (0.1, 0.02, 0.02))
-    return p
-
-
-@variant("Bed_Double", "Modern")
-def bed_double_modern():
-    p = Prop("GH_Bed_Double_Modern_01")
-    p.box("black", (0, 0, 0.14), (1.7, 2.1, 0.28))
-    p.box("paint_white", (0, 0, 0.36), (1.6, 1.95, 0.2))
-    p.box("fabric_grey", (0, -0.3, 0.48), (1.62, 1.3, 0.05))
-    for x in (-0.38, 0.38):
-        p.box("paint_white", (x, 0.82, 0.52), (0.62, 0.34, 0.12))
-    p.box("fabric_grey", (0, 1.07, 0.7), (1.76, 0.1, 0.9))
     return p
 
 
@@ -263,21 +241,6 @@ def dresser_modern():
     return p
 
 
-@variant("Bookcase", "Modern")
-def bookcase_modern():
-    p = Prop("GH_Bookcase_Modern_01")
-    for k in range(4):
-        p.box("black", (0, 0, 0.03 + k * 0.5), (1.2, 0.34, 0.03))
-    for k in range(4):
-        p.box("black", (-0.6 + k * 0.4, 0, 0.78), (0.03, 0.34, 1.5))
-    p.box("black", (0, 0.17, 0.78), (1.2, 0.02, 1.5))
-    cols = ["black", "paint_white", "fabric_grey", "wood_light"]
-    for row in range(3):
-        for k in range(6):
-            p.box(cols[(k + row) % 4], (-0.45 + k * 0.17, 0.0, 0.05 + row * 0.5 + 0.2), (0.07, 0.22, 0.34 - 0.03 * (k % 2)))
-    return p
-
-
 @variant("Nightstand", "Modern")
 def nightstand_modern():
     p = Prop("GH_Nightstand_Modern_01")
@@ -297,40 +260,6 @@ def rug_modern():
 
 
 # ===== Retro ===================================================================================================
-@variant("Sofa", "Retro")
-def sofa_retro():
-    p = Prop("GH_Sofa_Retro_01")
-    p.box("rust_dark", (0, 0.0, 0.36), (2.0, 0.9, 0.12))                       # wooden frame
-    p.box("orange_cat", (0, -0.02, 0.5), (1.9, 0.8, 0.2))
-    for x in (-0.46, 0.46):
-        p.box("orange_cat", (x, -0.06, 0.64), (0.9, 0.7, 0.12))
-    p.box("orange_cat", (0, 0.36, 0.78), (1.9, 0.18, 0.56))
-    for k in range(6):                                                         # button tufting
-        p.box("fabric_brown", (-0.8 + k * 0.32, 0.265, 0.82), (0.04, 0.02, 0.04))
-    for s in (-1, 1):
-        p.box("orange_cat", (s * 0.98, 0, 0.62), (0.18, 0.9, 0.34))
-        p.box("rust_dark", (s * 0.98, 0, 0.82), (0.2, 0.92, 0.04))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.box("rust_dark", (sx * 0.9, sy * 0.38, 0.14), (0.05, 0.05, 0.28), rot=(sy * 10, -sx * 10, 0), taper=0.7)
-    return p
-
-
-@variant("Armchair", "Retro")
-def armchair_retro():
-    p = Prop("GH_Armchair_Retro_01")
-    p.box("tractor_green", (0, 0, 0.42), (0.8, 0.8, 0.18))
-    p.box("tractor_green", (0, -0.03, 0.56), (0.62, 0.66, 0.12))
-    p.box("tractor_green", (0, 0.34, 0.85), (0.8, 0.16, 0.7), rot=(-6, 0, 0))
-    for s in (-1, 1):
-        p.box("tractor_green", (s * 0.37, 0, 0.62), (0.12, 0.8, 0.3))
-        p.box("tractor_green", (s * 0.52, 0.34, 1.0), (0.14, 0.14, 0.5), taper=0.8)          # the wings
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            p.box("rust_dark", (sx * 0.3, sy * 0.3, 0.17), (0.05, 0.05, 0.36), rot=(sy * 12, -sx * 12, 0), taper=0.6)
-    return p
-
-
 @variant("Chair_Kitchen", "Retro")
 def chair_kitchen_retro():                                                     # a diner chair: chrome tube, vinyl seat
     p = Prop("GH_Chair_Kitchen_Retro_01")
@@ -542,25 +471,6 @@ def radio_retro_style():                                                       #
 
 
 # ===== Damaged (bespoke wrecks) ===============================================================================
-@variant("Sofa", "Damaged")
-def sofa_damaged():
-    p = Prop("GH_Sofa_Damaged_01")
-    p.box("fabric_brown", (0, 0, 0.2), (2.0, 0.9, 0.3))
-    p.box("fabric_brown", (-0.46, -0.04, 0.46), (0.9, 0.7, 0.18), rot=(0, 0, 0))
-    p.box("fabric_brown", (0.46, -0.04, 0.38), (0.9, 0.7, 0.12), rot=(0, 8, 0))                   # a collapsed cushion
-    p.box("fabric_brown", (0, 0.36, 0.62), (2.0, 0.18, 0.5), rot=(-8, 0, 0))
-    p.box("fabric_brown", (-0.95, 0, 0.5), (0.2, 0.9, 0.5))
-    p.box("wood_grey", (0.95, 0.1, 0.3), (0.16, 0.7, 0.04), rot=(20, 0, 14))                       # the right arm torn off
-    p.box("black", (0.3, -0.34, 0.47), (0.5, 0.01, 0.04), rot=(0, 5, 0))                          # a slash
-    for k, (x, y, z, r) in enumerate(((0.35, -0.5, 0.5, 20), (0.5, -0.45, 0.45, -30), (0.2, -0.55, 0.42, 70))):
-        p.box("linen", (x, y, z), (0.16, 0.1, 0.05), rot=(10, 0, r))                              # stuffing spilling out
-    p.box("rust_dark", (-0.4, -0.04, 0.56), (0.3, 0.25, 0.005))                                   # a stain
-    for sx, sy in ((-0.9, -0.38), (0.9, -0.38), (-0.9, 0.38)):
-        p.box("wood_grey", (sx, sy, 0.04), (0.07, 0.07, 0.08))
-    p.post = _lean(6, 1)
-    return p
-
-
 def _lean(deg, seed):
     import random
 
@@ -778,6 +688,16 @@ def window_boarded():                                                           
         for x in (-0.4, 0.4):
             p.box("metal_dark", (x, -0.095, z), (0.03, 0.02, 0.03))
     return p
+
+
+# the themed furniture the asset browser lists has its own shapes: (piece, theme) -> (model id, builder)
+for _key, _id, _fn in ((("Sofa", "Modern"), "GH_Sofa_Modern_01", furniture_home.sofa_modern),
+                       (("Sofa", "Retro"), "GH_Sofa_Retro_01", furniture_home.sofa_retro),
+                       (("Sofa", "Damaged"), "GH_Sofa_Damaged_01", furniture_home.sofa_damaged),
+                       (("Armchair", "Retro"), "GH_Armchair_Retro_01", furniture_home.armchair),
+                       (("Bed_Double", "Modern"), "GH_Bed_Double_Modern_01", furniture_home.double_bed),
+                       (("Bookcase", "Modern"), "GH_Bookcase_Modern_01", furniture_storage.bookcase_modern)):
+    VARIANTS[_key] = furniture_shapes.maker(_id, _fn)
 
 
 def _named(prop, theme):

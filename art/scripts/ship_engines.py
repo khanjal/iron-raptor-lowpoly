@@ -103,7 +103,7 @@ def rocket(p, throat, size, axis="y"):
     tank = [loop(throat, size * f, -size * a, axis, 8) for f, a in ((0.3, 2.3), (0.82, 1.9), (0.82, 1.1), (0.3, 0.7))]
     for a, b in zip(tank, tank[1:]):
         band(p, RED, a, b)
-    disc(p, RED, tank[0], axis)
+    p.poly(RED, tank[0], facing=tuple(-w))                                                 # the far end: it looks away from the mouth
     chain(p, METAL, [tuple(o - w * size * 1.5 + v * size * 0.82), tuple(o - w * size * 0.35 + v * size * 0.95), tuple(o - w * size * 0.2 + v * size * 0.45)], size * 0.14)
     p.cyl(CYAN, tuple(o - w * size * 0.35 - v * size * 0.62), size * 0.14, size * 0.3, n=6)
 

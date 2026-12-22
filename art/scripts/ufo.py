@@ -29,7 +29,7 @@ import ship_engines as eng
 import ship_fittings as fit_
 for _m in (common, props_lib, ship_kit, eng, fit_):
     importlib.reload(_m)
-from ship_kit import CYAN, DARK, GREY, METAL, Entry, circle, dome, ngon, polar, prism, put, ring_solid, round_solid, solid
+from ship_kit import CYAN, DARK, GREY, METAL, Entry, circle, dome, ngon, polar, prism, put, round_solid, solid
 
 Prop = props_lib.Prop
 lathe = props_lib.lathe
@@ -60,6 +60,13 @@ def talon(p, deg):
     p.cyl(METAL, tuple(u * 3.55 + Vector((0, 0, 1.75))), 0.29, 0.6, n=8, axis="x", rot=(0, 0, deg + 90))
 
 
+def rim(p, entry):
+    """The glowing rim: the hull's own outline, running flat across the front, its two ends flush in the door housing's sides."""
+    band = round_solid([(1.4, 3.45), (1.56, 3.45)], 16, 11.25, front=-3.0)
+    hole = round_solid([(1.3, 3.3), (1.66, 3.3)], 16, 11.25, front=-2.87)
+    put(p, band, CYAN, [hole, entry.gate(0.7, 0.15 - 0.005)])
+
+
 def abduction_ufo():
     p = Prop(NAME)
     entry = Entry(-3.1, FLOOR, 1.1, 2.0)
@@ -70,7 +77,7 @@ def abduction_ufo():
     eng.antigrav(p, (0, 0, 0.3), 2.0, 10, coil_size=0.24)
     lathe(p, METAL, [(0.0, 1.05), (0.13, 0.95)], n=12)
     p.cyl(CYAN, (0, 0, 0.0), 0.8, 0.02, n=12)
-    put(p, ring_solid([(3.3, 1.4), (3.45, 1.4), (3.45, 1.56), (3.3, 1.56)], 16, phase=11.25), CYAN, entry.cutters(1.2))
+    rim(p, entry)
     for k in range(9):
         x, y = polar(2.9, k * 40 + 10)
         p.cyl(CYAN, (x, y, 0.76), 0.17, 0.3, n=6)

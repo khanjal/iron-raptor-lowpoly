@@ -106,7 +106,7 @@ def fuel_canister():
     put(p, round_solid([(0.0, 0.09), (0.05, 0.125), (0.41, 0.125), (0.47, 0.06)], 10), GREY)
     for z in (0.09, 0.37):
         ring(p, METAL, (0, 0, z), 0.12, 0.145, 0.03, n=10)
-    p.box(ACID, (0, -0.125, 0.23), (0.04, 0.012, 0.2))
+    p.box(ACID, (0, -0.1177, 0.23), (0.04, 0.004, 0.2))
     p.cyl(METAL, (0, 0, 0.49), 0.035, 0.05, n=6)
     p.box(YELLOW, (0, 0, 0.53), (0.11, 0.03, 0.02))
     return p
@@ -147,12 +147,10 @@ def black_box():
     """A chamfered yellow recorder with dark stripes, handles and a lamp."""
     p = made("SH_BlackBox_01", (-0.17, -0.116, 0, 0.17, 0.11, 0.24))
     body = [(-0.11, 0.03), (-0.08, 0.0), (0.08, 0.0), (0.11, 0.03), (0.11, 0.17), (0.08, 0.2), (-0.08, 0.2), (-0.11, 0.17)]
-    put(p, yz_prism(body, -0.15, 0.15), YELLOW)
-    for x in (-0.09, 0.09):
-        p.box(BLACK, (x, 0, 0.101), (0.04, 0.226, 0.206))
+    put(p, solid([[(x, y, z) for y, z in body] for x in (-0.15, -0.11, -0.07, 0.07, 0.11, 0.15)]), lambda c, n: BLACK if 0.07 < abs(c.x) < 0.11 else YELLOW)
     for x in (-0.16, 0.16):
         chain(p, METAL, [(x * 0.94, -0.05, 0.08), (x, -0.05, 0.12), (x, 0.05, 0.12), (x * 0.94, 0.05, 0.08)], 0.02)
-    p.box(METAL, (0, -0.112, 0.1), (0.1, 0.012, 0.08))
+    p.box(METAL, (0, -0.1088, 0.1), (0.1, 0.004, 0.08))
     p.cyl(AMBER, (0, 0, 0.22), 0.028, 0.04, n=6)
     return p
 
@@ -241,7 +239,7 @@ def specimen_jar():
     p.cyl(METAL, (0, 0, 0.312), 0.045, 0.026, n=6)
     ring(p, CYAN, (0, 0, 0.05), 0.07, 0.095, 0.008, n=8)
     specimen(p, 0.07, 0.14)
-    dome(p, [circle(0.108, z, 8) for z in (0.05, 0.26)])
+    dome(p, [circle(0.108, z, 8) for z in (0.046, 0.26)])
     return p
 
 
@@ -258,8 +256,8 @@ def containment_pod():
     for z in (0.22, 0.975):
         ring(p, CYAN, (0, 0, z), 0.2, 0.245, 0.006, n=10)
     specimen(p, 0.3, 0.45)
-    dome(p, [circle(0.25, z, 10) for z in (0.22, 0.98)])
-    p.box(AMBER, (0, -0.318, 0.09), (0.12, 0.012, 0.05))
+    dome(p, [circle(0.25, z, 10) for z in (0.216, 0.984)])              # its edges sunk in base and head
+    p.box(AMBER, (0, -0.3079, 0.09), (0.12, 0.004, 0.05))
     return p
 
 
@@ -285,7 +283,7 @@ def scanner():
     p = made("SH_Scanner_01", (-0.07, -0.024, 0, 0.07, 0.02, 0.28))
     put(p, yz_prism([(-0.02, 0.0), (0.02, 0.0), (0.02, 0.09), (-0.02, 0.09)], -0.032, 0.032), METAL)
     p.box(GREY, (0, 0, 0.15), (0.14, 0.038, 0.14))
-    p.box(CYAN, (0, -0.02, 0.165), (0.1, 0.006, 0.075))
+    p.box(CYAN, (0, -0.0178, 0.165), (0.1, 0.004, 0.075))
     for k, colour in enumerate((AMBER, ACID, DARK)):
         p.box(colour, (-0.03 + 0.03 * k, -0.021, 0.105), (0.018, 0.006, 0.018))
     for x in (-0.045, 0.045):
@@ -365,7 +363,7 @@ def scorched_ground():
     reach = (1.5, 0.85, 1.25, 0.8, 1.45, 0.95, 1.15, 0.75, 1.5, 0.9, 1.3, 0.8, 1.4, 0.95, 1.1, 0.85)
     star = [polar(r, k * 22.5) for k, r in enumerate(reach)]
     put(p, solid([[(x, y, 0.0) for x, y in star], [(x, y, 0.006) for x, y in star]]), DARK)
-    put(p, round_solid([(0.004, 0.72), (0.013, 0.66)], 9), BLACK)
+    put(p, round_solid([(0.004, 0.72), (0.0068, 0.66)], 9), BLACK)
     for k in range(6):
         x, y = polar(0.35 + 0.13 * (k % 3), k * 61)
         p.box(AMBER, (x, y, 0.014), (0.07, 0.04, 0.006), rot=(0, 0, k * 40))

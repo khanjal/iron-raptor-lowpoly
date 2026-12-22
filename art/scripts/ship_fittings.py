@@ -29,7 +29,7 @@ def controls(p, where, frame=METAL, glow=CYAN, yaw=180.0):
     a = At(p, *where, yaw=yaw)
     a.box(frame, (0, -0.76, 0.38), (0.34, 0.08, 0.76))
     a.box(DARK, (0, -0.76, 0.86), (0.86, 0.12, 0.2))
-    a.box(glow, (0, -0.696, 0.88), (0.6, 0.012, 0.08))
+    a.box(glow, (0, -0.7012, 0.88), (0.6, 0.004, 0.08))                                 # print: 0.8 mm proud, its edges sunk
     for sx in (-1, 1):
         a.box(frame, (sx * 0.5, -0.24, 0.32), (0.1, 0.12, 0.64))
         a.rod(frame, (sx * 0.5, -0.27, 0.6), (sx * 0.36, -0.27, 0.6), 0.05)
@@ -56,15 +56,15 @@ def viewscreen(p, where, width=1.3, yaw=0.0, reach=0.98, frame=METAL, broken=Fal
 
     inner = half - 0.03
     if broken:
-        patch(SCREEN, -inner, inner, low + 0.04, high - 0.04, 0.018)
+        patch(SCREEN, -inner, inner, low + 0.04, high - 0.04, 0.0158)
         for x0, z0, x1, z1 in ((-0.3, 1.2, 0.02, 1.45), (0.02, 1.45, 0.3, 1.68), (0.02, 1.45, -0.18, 1.7)):
-            a.rod(GREY, (x0 * width / 1.3, y + 0.024, z0), (x1 * width / 1.3, y + 0.024, z1), 0.008)
+            a.rod(GREY, (x0 * width / 1.3, y + 0.014, z0), (x1 * width / 1.3, y + 0.014, z1), 0.004)
     else:
-        patch(SCREEN, -inner, inner, 1.38, high - 0.04, 0.018)
-        patch(BLUE, -inner, inner, low + 0.04, 1.34, 0.018)
-        patch(CYAN, -inner, inner, 1.34, 1.38, 0.018)
+        patch(SCREEN, -inner, inner, 1.38, high - 0.04, 0.0158)
+        patch(BLUE, -inner, inner, low + 0.04, 1.34, 0.0158)
+        patch(CYAN, -inner, inner, 1.34, 1.38, 0.0158)
         for dx, z in ((-0.7, 1.62), (-0.35, 1.5), (0.1, 1.68), (0.45, 1.55), (0.72, 1.66)):
-            patch(GREY, dx * inner - 0.012, dx * inner + 0.012, z, z + 0.024, 0.02)
+            patch(GREY, dx * inner - 0.012, dx * inner + 0.012, z, z + 0.024, 0.0166)
     patch(CLEAR, -inner, inner, low + 0.04, high - 0.04, 0.045)
 
 
@@ -90,7 +90,7 @@ def station(p, where, frame=METAL, glow=CYAN, yaw=0.0):
     seat_at(At(p, *where, yaw=yaw))
 
 
-def mess(p, where, colour, top=GREY, frame=METAL):
+def mess(p, where, top=GREY, frame=METAL):
     """A small table on one post with a crew chair each side of it, facing each other."""
     x, y, z = where
     p.box(frame, (x, y, z + 0.34), (0.12, 0.12, 0.68))
@@ -286,7 +286,7 @@ def rack(p, where, width=0.9, height=1.6, frame=METAL, yaw=0.0):
 def locker(p, where, colour, yaw=0.0, lit=CYAN, height=1.9):
     a = At(p, *where, yaw=yaw)
     a.box(colour, (0, 0, height / 2), (0.6, 0.5, height), taper=0.96)
-    a.box(lit, (0, -0.255, height * 0.78), (0.3, 0.012, 0.05))
+    a.box(lit, (0, -0.241, height * 0.78), (0.3, 0.004, 0.05))
     a.box(METAL, (0.2, -0.265, height * 0.5), (0.05, 0.04, 0.3))
 
 
