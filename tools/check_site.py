@@ -313,12 +313,17 @@ def check_materials(doc, err):
 def check_part_nodes(a, doc, err):
     """Every part names a node of the GLB, and the node sits at the part's pivot."""
     nodes = {n.get("name"): n for n in doc.get("nodes", [])}
+    parents = {c: node for node in doc.get("nodes", []) for c in node.get("children", [])}
+    index = {n.get("name"): i for i, n in enumerate(doc.get("nodes", []))}
     for role, p in a["parts"].items():
         n = nodes.get(role)
         if n is None:
             err(f"part {role} has no node of that name in the GLB")
             continue
         pos = list(n.get("translation", [0, 0, 0]))
+        above = parents.get(index[role])
+        if above is not None and above.get("name") in a["parts"]:           # a part that rides on another: its node is relative to that one
+            pos = [pos[i] + above.get("translation", [0, 0, 0])[i] for i in range(3)]
         if p.get("kind") == "slide":
             pos = [pos[i] - p["axis"][i] * p.get("rest", 0) for i in range(3)]   # the node is already `rest` along its axis
         if any(abs(pos[i] - p["pivot"][i]) > 1e-3 for i in range(3)):

@@ -229,7 +229,7 @@ def stove(a=0.0):
 def microwave(a=0.0):
     p = prop("GI_Microwave_01")
     body = rrect(-0.25, 0.25, 0.015, 0.3, 0.025, seg=1)
-    shell(p, WHITE, DARK, body, rrect(-0.23, 0.095, 0.03, 0.27, 0.012, seg=1), -0.2025, 0.1955, 0.155, bev=0.012)
+    shell(p, WHITE, DARK, body, rrect(-0.23, 0.095, 0.03, 0.27, 0.022, seg=1), -0.2025, 0.1955, 0.155, bev=0.012)
     disc(p, CHROME, (-0.07, -0.02, 0.034), 0.13, 0.012, n=12, axis="z")                   # turntable
     block(p, CHROME, (0.122, -0.215, 0.028), (0.242, -0.199, 0.285), r=0.012, bev=0.004)  # control panel
     p.box(BLACK, (0.182, -0.217, 0.25), (0.09, 0.006, 0.036))
@@ -365,8 +365,8 @@ def sink_kitchen():
     top = rrect(-0.62, 0.62, -0.32, 0.32, 0.015, seg=1)
     bowl = rrect(-0.45, 0.05, -0.2, 0.2, 0.05, seg=1)
     frame(p, "concrete", top, bowl, "z", 0.89, 0.83, bev=0.008)
-    skin(p, [ring("z", 0.9, inset(bowl, -0.02)), ring("z", 0.9, inset(bowl, 0.012)), ring("z", 0.835, inset(bowl, 0.03))],
-         [STEEL, STEEL, STEEL, DARK])
+    skin(p, [ring("z", 0.831, inset(bowl, 0.02)), ring("z", 0.9, inset(bowl, -0.02)), ring("z", 0.9, inset(bowl, 0.012)), ring("z", 0.838, inset(bowl, 0.03))],
+         [STEEL, STEEL, STEEL, DARK, DARK])                                                               # an open bowl with a floor
     for x0, x1, knob in ((-0.585, -0.003, -0.07), (0.003, 0.585, 0.07)):
         frame(p, TEAK, rrect(x0, x1, 0.09, 0.81, 0.012, seg=1), rrect(x0 + 0.07, x1 - 0.07, 0.16, 0.74, 0.01, seg=1), "y", -0.322, -0.298)
         p.box(TEAK, ((x0 + x1) / 2, -0.303, 0.45), (x1 - x0 - 0.12, 0.012, 0.6))
@@ -378,7 +378,7 @@ def sink_kitchen():
     block(p, STEEL, (-0.216, 0.08, 1.085), (-0.184, 0.266, 1.12), r=0.01)
     disc(p, STEEL, (-0.2, 0.095, 1.065), 0.013, 0.05, n=6, axis="z")
     p.box(STEEL, (-0.13, 0.25, 0.93), (0.11, 0.022, 0.018))                                             # lever
-    disc(p, CHROME, (-0.2, 0.0, 0.837), 0.03, 0.006, axis="z")
+    disc(p, CHROME, (-0.2, 0.0, 0.8395), 0.03, 0.006, axis="z")
     p.slot("Plug", (-0.2, 0.0, 0.84), (0.06, 0.06, 0.02))
     return p
 

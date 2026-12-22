@@ -27,8 +27,8 @@ def _art(p, half, layers):
     """Side art on both sides: each layer is a list of (colour, outline) a hair proud of the one before."""
     for s in (-1, 1):
         for k, layer in enumerate(layers):
-            for colour, outline in layer:
-                _prism(p, colour, outline, s * (half - 0.0005 + 0.0025 * k), s * (half + 0.0025 * (k + 1)))
+            for n, (colour, outline) in enumerate(layer):
+                _prism(p, colour, outline, s * (half - 0.0005 + 0.0025 * k), s * (half + 0.0025 * (k + 1) + 0.0005 * n))
 
 
 def _face(low, high):
@@ -217,7 +217,7 @@ def _seat(p):
 def arcade_racer():
     """A sit-down racing cabinet: bucket seat, wheel, two pedals, a gear shifter and a wide screen."""
     p = prop("GH_ArcadeRacer_01")
-    block(p, BLACK, (-0.4, -0.95, 0.0), (0.4, 0.3, 0.08), r=0.03, axis="z")
+    block(p, BLACK, (-0.415, -0.95, 0.0), (0.415, 0.3, 0.08), r=0.03, axis="z")
     _seat(p)
     side = [(0.06, 0.0), (0.72, 0.0), (0.72, 1.5), (0.6, 1.68), (0.14, 1.68), (0.06, 1.54), (0.28, 1.46), (0.18, 0.98), (0.02, 0.9), (0.06, 0.6)]
     core = [(0.1, 0.02), (0.71, 0.02), (0.71, 1.49), (0.59, 1.66), (0.15, 1.66), (0.1, 1.55), (0.38, 1.44), (0.27, 0.96), (0.08, 0.88), (0.1, 0.6)]

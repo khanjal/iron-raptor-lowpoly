@@ -168,8 +168,8 @@ def lab_bench():
     p.box(DARK, (0, 0.36, 0.5), (0.74, 0.03, 0.7))
     frame(p, "fabric_grey", rrect(-1.02, 1.02, -0.42, 0.42, 0.02), rrect(0.46, 0.8, -0.2, 0.22, 0.05), "z", 0.91, 0.845, bev=0.01)
     bowl = rrect(0.46, 0.8, -0.2, 0.22, 0.05)
-    skin(p, [ring("z", 0.905, inset(bowl, -0.012)), ring("z", 0.905, inset(bowl, 0.012)), ring("z", 0.76, inset(bowl, 0.035))],
-         [CHROME, CHROME, CHROME, DARK])
+    skin(p, [ring("z", 0.852, inset(bowl, 0.02)), ring("z", 0.905, inset(bowl, -0.012)), ring("z", 0.905, inset(bowl, 0.012)), ring("z", 0.856, inset(bowl, 0.035))],
+         [CHROME, CHROME, CHROME, DARK, DARK])                                                            # an open bowl with a floor
     disc(p, CHROME, (0.63, 0.29, 0.93), 0.035, 0.05, axis="z")
     disc(p, CHROME, (0.63, 0.29, 1.11), 0.018, 0.34, n=6, axis="z")
     block(p, CHROME, (0.612, 0.1, 1.265), (0.648, 0.31, 1.3), r=0.012)
@@ -285,7 +285,7 @@ def copier():
 
 def printer_desktop():
     p = prop("GO_Printer_Desktop_01")
-    shell(p, OFFICE, BLACK, rrect(-0.21, 0.21, 0.0, 0.22, 0.02), rrect(-0.19, 0.19, 0.012, 0.085, 0.006), -0.19, 0.19, 0.17, bev=0.012)
+    shell(p, OFFICE, BLACK, rrect(-0.21, 0.21, 0.0, 0.22, 0.02), rrect(-0.19, 0.19, 0.016, 0.085, 0.012), -0.19, 0.19, 0.17, bev=0.012)
     _paper_tray(p, "Tray", 0.014, 0.083, 0.3, -0.14, 0.372, -0.19, 0.03)
     p.box(BLACK, (-0.06, -0.192, 0.125), (0.22, 0.006, 0.016))
     p.box(SCREEN, (0.12, -0.192, 0.155), (0.11, 0.008, 0.055))

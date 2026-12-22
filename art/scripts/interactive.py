@@ -65,8 +65,16 @@ for _group, _name, _fn in (("utilities", "FuseBox", appliance_service.fuse_box),
                            ("service", "Cooler", appliance_service.cooler), ("outdoor", "Dumpster", appliance_outdoor.dumpster),
                            ("outdoor", "TrashCan", appliance_outdoor.trash_can)):
     item(_group, _name)(_fn)
-variant("Fridge", "Retro")(appliance_kitchen.fridge_retro)
-variant("Fridge", "Modern")(appliance_kitchen.fridge_modern)
+
+
+@variant("Fridge", "Retro")
+def fridge_retro():
+    return appliance_kitchen.fridge_retro()
+
+
+@variant("Fridge", "Modern")
+def fridge_modern():
+    return appliance_kitchen.fridge_modern()
 
 
 # ===== Building blocks ==========================================================================================

@@ -149,8 +149,8 @@ def _cabinet(p, look, side_art):
     side = [(-0.69, 0.62), (-0.69, top(-0.69)), (0.55, top(0.55)), (0.55, 0.74)]
     for s in (-1, 1):
         skin(p, [ring("x", s * 0.315, side), ring("x", s * 0.34, side)], look["body"])
-        for colour, outline in side_art:
-            skin(p, [ring("x", s * 0.3395, outline), ring("x", s * 0.344, outline)], colour)
+        for k, (colour, outline) in enumerate(side_art):                        # each a hair further out: overlaps never share a plane
+            skin(p, [ring("x", s * 0.3395, outline), ring("x", s * (0.3425 + 0.0005 * k), outline)], colour)
         props_lib.rod(p, CHROME, (s * 0.328, -0.69, top(-0.69) + 0.012), (s * 0.328, 0.37, top(0.37) + 0.012), w=0.04, h=0.026)
         disc(p, look["button"], (s * 0.347, -0.6, 0.86), 0.022, 0.016, n=6, axis="x")                   # flipper buttons
     for y in (-0.672, 0.532):
@@ -163,9 +163,10 @@ def _backbox(p, look, layers):
     p.box(BLACK, (0, 0.4, 1.05), (0.5, 0.06, 0.14))
     frame(p, CHROME, rrect(-0.335, 0.335, 1.36, 1.9, 0.025, seg=1), rrect(-0.305, 0.305, 1.39, 1.87, 0.015, seg=1), "y", 0.352, 0.375, bev=0.004)
     p.box(look["glow"], (0, 0.366, 1.63), (0.614, 0.012, 0.484))
-    for k, layer in enumerate(layers):
-        for colour, outline in layer:
-            skin(p, [ring("y", 0.355 - 0.004 * k, outline), ring("y", 0.362 - 0.004 * k, outline)], colour)
+    pieces = [(k, colour, outline) for k, layer in enumerate(layers) for colour, outline in layer]
+    for n, (k, colour, outline) in enumerate(pieces):
+        front = 0.355 - 0.004 * k - 0.0005 * n
+        skin(p, [ring("y", front, outline), ring("y", 0.362 - 0.004 * k, outline)], colour)
     block(p, DARK, (-0.33, 0.355, 1.15), (0.33, 0.375, 1.34), r=0.02)
     for x in (-0.23, 0.23):
         disc(p, BLACK, (x, 0.352, 1.245), 0.068, 0.012, n=8)

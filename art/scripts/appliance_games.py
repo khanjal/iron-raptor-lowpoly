@@ -173,8 +173,8 @@ def _side_art(p, x0, x1):
         ((YELLOW, [(-0.22, 0.43), (0.37, 0.95), (0.37, 1.04), (-0.22, 0.52)]), (WHITE, star(0.12, 0.42, 0.13, 0.055)), (RED, disc_outline(0.1, 1.34, 0.08))),
     )
     for k, layer in enumerate(layers):
-        for colour, outline in layer:
-            skin(p, [ring("x", x0 + step * k, outline), ring("x", x0 + step * (k + 1), outline)], colour)
+        for n, (colour, outline) in enumerate(layer):
+            skin(p, [ring("x", x0 + step * k, outline), ring("x", x0 + step * (k + 1) + n * step / 4, outline)], colour)
 
 
 def _marquee(p):
