@@ -1,13 +1,12 @@
 """The farm extras (docs/assets/briefs/farm-extras.md), read from their committed GLBs.
 
 The spruce: the near model within its triangle budget, rooted half a metre into the ground, and a far one of 40 triangles or fewer
-whose outline and average colour match it. The rest: sizes and budgets, hedges that hide someone crouching, a corn row that
+whose outline and average colour match it. The rest: sizes and budgets, a corn row that
 repeats, moving parts that stay clear at both ends, slots with nothing in them, and letters that read from outside.
 """
 import json
 import unittest
-from itertools import product
-from math import cos, pi, radians, sin
+from math import cos, radians, sin
 
 from tests import farlod
 from tests.glbrig import accessor, hit, read
@@ -69,12 +68,10 @@ class FarVersions(unittest.TestCase):
         self.assertLess(got["overlap"], OVERLAP)
 
 
-HEDGES = ("NT_Hedge_01", "NT_Hedge_02", "NT_Hedge_03")
 PLANTS = ("NT_CornStalk_01", "NT_CornStalk_02", "NT_CornStalk_03", "NT_CornStalk_Young_01")
 HEIGHTS = {"GT_Bucket_01": (0.40, 0.48), "NT_CornStalk_01": (2.1, 2.5), "NT_CornStalk_02": (2.1, 2.5),
-           "NT_CornStalk_03": (2.1, 2.5), "NT_CornStalk_Young_01": (1.1, 1.3), "NT_Hedge_01": (1.2, 1.6), "NT_Hedge_02": (1.2, 1.6),
-           "NT_Hedge_03": (1.2, 1.6), "GL_ServicePole_01": (5.0, 6.0), "GR_PlankBridge_01": (0.25, 0.4)}
-CROUCH, SHOULDERS = 1.05, 0.6                   # someone crouching behind a hedge
+           "NT_CornStalk_03": (2.1, 2.5), "NT_CornStalk_Young_01": (1.1, 1.3),
+           "GL_ServicePole_01": (5.0, 6.0), "GR_PlankBridge_01": (0.25, 0.4)}
 MOVING = ("GT_Bucket_01", "GC_FeedBin_01", "GL_PhoneBox_01")
 HINGE_ROOM = 0.06                               # m: this near its axis a part may run into what carries it
 HANGING_SLOTS = ("Hook", "Tool")                # their clear height is below the point, not above it
@@ -83,23 +80,6 @@ SHARED = {"GC_MilkCanStand_01": ("Can1", "GT_MilkCan_01"), "GC_FeedBin_01": ("Bi
 
 def points(aid):
     return [p for tri in model(aid)[0] for p in tri]
-
-
-def shown(origin, way, tris):
-    return any((hit(origin, way, tri) or -1) > 0 for tri in tris)
-
-
-def holes(aid):
-    """The places behind a hedge that show through it, seen from eight sides."""
-    tris, found = model(aid)[0], []
-    widths = [i * SHOULDERS / 12 - SHOULDERS / 2 for i in range(13)]
-    heights = [0.03 + j * (CROUCH - 0.03) / 14 for j in range(15)]
-    for k, u, y in product(range(8), widths, heights):
-        way = (cos(k * pi / 4), 0.0, sin(k * pi / 4))
-        origin = (-way[2] * u - way[0] * 5, y, way[0] * u - way[2] * 5)
-        if not shown(origin, way, tris):
-            found.append((k * 45, round(u, 2), round(y, 2)))
-    return found
 
 
 def pieces_of(aid):
@@ -186,21 +166,6 @@ class FarmModels(unittest.TestCase):
         for aid in PLANTS:
             self.assertLess(len(model(aid)[0]), 60, aid)
         self.assertLess(len(model("NT_CornRow_01")[0]), 600)
-        for aid in HEDGES:
-            self.assertTrue(150 <= len(model(aid)[0]) <= 300, aid)
-
-    def test_a_crouching_person_is_hidden(self):
-        for aid in HEDGES:
-            self.assertEqual(holes(aid), [], aid)
-
-    def test_something_low_hides_nobody(self):
-        self.assertTrue(holes("NT_CornFlat_01"))
-
-    def test_the_clipped_hedge_joins(self):
-        ends = [sorted({(round(y, 4), round(z, 4)) for x, y, z in points("NT_Hedge_03") if abs(x - side) < 1e-4})
-                for side in (-1.0, 1.0)]
-        self.assertEqual(ends[0], ends[1])
-        self.assertGreaterEqual(len(ends[0]), 9)
 
     def test_the_corn_row_repeats(self):
         stalks = [s for s in solids(welded(model("NT_CornRow_01")[0]))

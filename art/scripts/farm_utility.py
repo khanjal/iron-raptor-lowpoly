@@ -102,6 +102,7 @@ def phone_box():
 
 
 DECK, HALF_LONG, HALF_WIDE = 0.32, 1.5, 0.55
+WEATHERED = (1, 4, 5, 10, 14, 16)      # the planks gone grey, in no pattern
 
 
 @piece("PlankBridge_01")
@@ -118,7 +119,7 @@ def plank_bridge():
     for k in range(count):
         y = -HALF_LONG + pitch * k
         over, lift = rng.uniform(-0.035, 0.035), rng.uniform(-0.004, 0.004)
-        colour = OLD if k % 4 == 1 else BOARD
+        colour = OLD if k in WEATHERED else BOARD
         span(p, colour, -HALF_WIDE + over, HALF_WIDE + over, y + 0.004, y + pitch - 0.004, DECK - 0.05, DECK + lift)
     return p
 

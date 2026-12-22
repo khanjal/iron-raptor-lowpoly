@@ -66,6 +66,7 @@ def grass_clump(p, seed, colours, radius, tall):
 @piece("CoverGrass_01")
 def hay_clump():
     p = Prop("NT_CoverGrass_01")
+    p.post = kit.centre
     grass_clump(p, 6101, (HAY, STRAW, HAY), 0.62, 1.24)
     return p
 
@@ -73,6 +74,7 @@ def hay_clump():
 @piece("CoverGrass_02")
 def meadow_clump():
     p = Prop("NT_CoverGrass_02")
+    p.post = kit.centre
     grass_clump(p, 6102, (GRASS, PALE_GRASS, GRASS), 0.6, 1.23)
     return p
 
@@ -104,12 +106,13 @@ def weeds(p, seed, stems, radius, tall):
         at, angle = ring_spot(k, docks, radius * 0.7, rng)
         high = tall * (0.42 + 0.52 * ((k * 7) % docks) / (docks - 1))
         end = at + bearing(angle + rng.uniform(-0.6, 0.6)) * rng.uniform(0.08, 0.26) + UP * high
-        kit.tip(p, at, end, rng.uniform(0.4, 0.52), WEED_DARK if k % 2 else WEED, cup=0.3, roll=rng.uniform(-0.9, 0.9))
+        kit.tip(p, at, end, rng.uniform(0.42, 0.54), WEED_DARK if k % 2 else WEED, cup=0.3, roll=rng.uniform(-0.9, 0.9))
 
 
 @piece("CoverWeeds_01")
 def corner_weeds():
     p = Prop("NT_CoverWeeds_01")
+    p.post = kit.centre
     weeds(p, 6201, 2, 0.52, 1.24)
     return p
 
@@ -117,6 +120,7 @@ def corner_weeds():
 @piece("CoverWeeds_02")
 def rank_weeds():
     p = Prop("NT_CoverWeeds_02")
+    p.post = kit.centre
     weeds(p, 6202, 2, 0.6, 1.24)
     return p
 
@@ -155,12 +159,13 @@ def bracken(p, seed, radius, tall):
         frond(p, at, angle + rng.uniform(-0.3, 0.3), radius * rng.uniform(0.75, 0.95), high, FERN if k % 3 else FERN_DARK, rng)
     for k in range(5):
         at, angle = ring_spot(k, 5, radius * 0.5, rng)
-        sheaf(p, at, angle, tall * rng.uniform(0.68, 0.92), 0.34, 0.12, FERN_DARK)
+        sheaf(p, at, angle, tall * rng.uniform(0.68, 0.92), 0.39, 0.12, FERN_DARK)
 
 
 @piece("CoverBracken_01")
 def bracken_tall():
     p = Prop("NT_CoverBracken_01")
+    p.post = kit.centre
     bracken(p, 6301, 0.6, 1.22)
     return p
 
@@ -168,6 +173,7 @@ def bracken_tall():
 @piece("CoverBracken_02")
 def bracken_wide():
     p = Prop("NT_CoverBracken_02")
+    p.post = kit.centre
     bracken(p, 6302, 0.62, 1.18)
     return p
 
@@ -190,6 +196,7 @@ def stubble():
 def reeds():
     """About 2 m of reeds for planting in numbers: thin stems, a leaf or two on each and drooping plumes."""
     p = Prop("NT_ReedsLight_01")
+    p.post = kit.centre
     rng = Random(6601)
     roots = []
     for k in range(14):

@@ -1,6 +1,6 @@
 # Farm extras
 
-Models for a farm map: a spruce for a forest, a bucket, corn, hedges, shed storage, a service pole and phone box, a plank bridge.
+Models for a farm map: a spruce for a forest, a bucket, corn, shed storage, a service pole and phone box, a plank bridge.
 This brief grows with the set; each part is added here before it is built.
 
 ## Spruce (art/scripts/farm_conifer.py)
@@ -56,12 +56,6 @@ branched tassel. Young plants are about 1.1 m with no ear. A plant is under 60 t
 | CornRow_01 | ridge of soil 3.0 long, 10 plants 0.3 apart (first at -1.35) | 3 m strip |
 | CornFlat_01 | trodden soil, 5 fallen stalks with their leaves flat, 2 stumps, a dropped ear | 1.5 x 1.2 |
 
-## Hedges (art/scripts/farm_hedges.py)
-
-Cover a crouching person (1.05 m) from every side: 1.2 to 1.6 m, closed to the ground, 150 to 300 triangles. Each is a solid
-body with leaf sprays sunk into it: a wild bush, a lilac in flower with stems at the foot, and a clipped piece 2.0 x 0.75 m whose
-two ends have the same plain cross-section.
-
 ## Shed storage (art/scripts/farm_storage.py)
 
 All empty. A slot's z size is the clear height above a shelf, or below a hook.
@@ -106,6 +100,7 @@ shared in `farm_garden_kit.py`). Repeating strips run along x, end flat at half 
 | CoverGrass_01, _02 | uncut hay; meadow grass: broad blades and seed heads | 1.25 high, 1.3 wide | 200 |
 | CoverWeeds_01, _02 | broad upright leaves and docks, seed stems | 1.25 high, 1.1 to 1.3 wide | 200 |
 | CoverBracken_01, _02 | stems with notched triangular fronds, leaves at the foot | 1.2 to 1.25 high | 200 |
+| FlowerBed_01 | soil ridge, 14 plants: two broad leaves, an upright leaf, a four-petal bloom; three color mixes | 2.0 x 0.5, 0.4 to 0.6 high | 300 |
 | HayStubble_01 | straw-littered strip with three drill rows of cut stalks | 4.0 x 1.0, 0.18 high | 200 |
 | ReedsLight_01 | 14 stems, leaves, plumes | 2.0 high | 400 |
 | GC_ShippingContainer_RustyLight_01 | the rusty 20 ft container, coarser folds, doors shut and fixed | 2.44 x 6.06 x 2.59 | 2000 |

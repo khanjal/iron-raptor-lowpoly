@@ -1,12 +1,15 @@
 """The garden set (docs/assets/briefs/farm-extras.md), read from its committed GLBs: triangle budgets, one mesh each, rows that join end
 to end, cover that hides someone crouching, and a light container the size of the full one."""
 import unittest
+from itertools import product
+from math import cos, pi, sin
 
-from tests.glbrig import read
-from tests.test_farm_extras import entry, holes, model, points
+from tests.glbrig import hit, read
+from tests.test_farm_extras import entry, model, points
 from tests.test_furniture_hinges import ROOT
 
-LOOKS = 8 * 13 * 15                 # the rays of test_farm_extras.holes
+CROUCH, SHOULDERS = 1.05, 0.6                   # someone crouching behind a hedge
+LOOKS = 8 * 13 * 15                 # the rays of holes()
 HIDDEN = 0.9
 # id: (most triangles, length it repeats at or None)
 MODELS = {
@@ -16,6 +19,7 @@ MODELS = {
     "NT_PumpkinPatch_01": (600, 4.0),
     **{f"NT_Cover{kind}_0{n}": (200, None) for kind in ("Grass", "Weeds", "Bracken") for n in (1, 2)},
     "NT_HayStubble_01": (200, 4.0),
+    "NT_FlowerBed_01": (300, 2.0),
     "NT_ReedsLight_01": (400, None),
     "GC_ShippingContainer_RustyLight_01": (2000, None),
 }
@@ -23,8 +27,25 @@ COVER = tuple(aid for aid in MODELS if aid.startswith("NT_Cover"))
 TALL = ("NT_TomatoRow_01", "NT_BeanRow_01")
 HEIGHTS = {**dict.fromkeys(COVER, (1.15, 1.32)), **dict.fromkeys(("NT_Tomato_01", "NT_TomatoRow_01", "NT_Beans_01",
                                                                    "NT_BeanRow_01"), (1.5, 1.85)),
-           "NT_HayStubble_01": (0.1, 0.2), "NT_ReedsLight_01": (1.8, 2.2)}
+           "NT_HayStubble_01": (0.1, 0.2), "NT_FlowerBed_01": (0.4, 0.6), "NT_ReedsLight_01": (1.8, 2.2)}
 LIGHT, FULL = "GC_ShippingContainer_RustyLight_01", "GC_ShippingContainer_Rusty_01"
+
+
+def shown(origin, way, tris):
+    return any((hit(origin, way, tri) or -1) > 0 for tri in tris)
+
+
+def holes(aid):
+    """The places behind a plant that show through it, seen from eight sides."""
+    tris, found = model(aid)[0], []
+    widths = [i * SHOULDERS / 12 - SHOULDERS / 2 for i in range(13)]
+    heights = [0.03 + j * (CROUCH - 0.03) / 14 for j in range(15)]
+    for k, u, y in product(range(8), widths, heights):
+        way = (cos(k * pi / 4), 0.0, sin(k * pi / 4))
+        origin = (-way[2] * u - way[0] * 5, y, way[0] * u - way[2] * 5)
+        if not shown(origin, way, tris):
+            found.append((k * 45, round(u, 2), round(y, 2)))
+    return found
 
 
 def hidden(aid):

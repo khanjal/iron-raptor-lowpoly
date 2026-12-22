@@ -81,6 +81,16 @@ def mound(p, radius, high=SOIL_HIGH, colour=SOIL, centre=(0.0, 0.0), sides=8):
     shell.loft(rings, colour).commit(p)
 
 
+def centre(obj):
+    """A Prop's `post` hook: move the finished mesh so that it stands centred on its origin."""
+    verts = obj.data.vertices
+    for axis in (0, 1):
+        values = [v.co[axis] for v in verts]
+        off = (min(values) + max(values)) / 2
+        for v in verts:
+            v.co[axis] -= off
+
+
 def spots(count, length):
     """The x of `count` plants evenly along a strip of `length`, half a spacing in from each end."""
     step = length / count

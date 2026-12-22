@@ -197,6 +197,7 @@ def carrot_field():
 @piece("PumpkinVine_01")
 def pumpkin_vine():
     p = Prop("NT_PumpkinVine_01")
+    p.post = kit.centre
     rng = Random(5401)
     kit.mound(p, 0.2)
     pumpkin(p, (0.24, -0.16), 0.17, rng)
@@ -216,7 +217,7 @@ def pumpkin_row():
     pumpkins = (((-0.62, -0.1), 0.17), ((0.08, 0.12), 0.2), ((0.68, -0.08), 0.14))
     for at, radius in pumpkins:
         pumpkin(p, at, radius, rng)
-    vine(p, ((-1.0, 0.0), (-0.62, 0.14), (-0.3, -0.06), (0.08, 0.0), (0.4, -0.12), (0.7, 0.1), (0.97, 0.0)), rng, 22,
+    vine(p, ((-0.98, 0.0), (-0.62, 0.14), (-0.3, -0.06), (0.08, 0.0), (0.4, -0.12), (0.7, 0.1), (0.97, 0.0)), rng, 22,
          low=[at for at, _ in pumpkins], ends=1.0)
     return p
 
