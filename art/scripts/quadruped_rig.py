@@ -67,6 +67,11 @@ def stride_share(name):
     return 0.8 if name == "Sheep" or (name.startswith("Dog") and name not in apart) else 1.0
 
 
+def walk_drop(name):
+    """The share of its leg length a species' body sits low in the walk, so that its legs need not reach as far."""
+    return 0.035 if name == "Bear" else 0.098
+
+
 def idle_trunk(name):
     """The share of the trunk's sway and breathing a species takes at rest: its legs hang from the trunk, and a hoof a long way out sinks into the floor with it."""
     if name in ("Cow", "Horse", "Pig", "Goat", "Sheep", "Bear") or name.startswith("Deer"):

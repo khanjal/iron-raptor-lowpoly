@@ -123,7 +123,7 @@ The deer and the bear (`species_wild._adult`, `_fawn`, `_bear`) and the three sm
 | Doe | upright neck, withers 93 cm, rump 96 | long, fine; nose set in the muzzle | ears 20 cm; a white flag | cloven; pale eye ring, muzzle band, throat and belly |
 | Buck | the doe's, neck 38 % and chest 13 % wider, scale 1.04 | the doe's, with the antler sets set into the crown | as the doe | as the doe |
 | Fawn | short body on long thin legs | short muzzle, domed forehead, big eyes | big ears; short tail | three rows of white spots a side |
-| Black bear | level back, rump the highest, no shoulder hump | broad, tan muzzle, round ears | stub tail | flat paws, three short claws; black in three swatches by plane |
+| Black bear | level back, rump the highest, no shoulder hump | broad, tan muzzle, round ears | stub tail | flat paws, three short claws; one black all over, so that a recolour takes the whole coat |
 | Raccoon | hunched back | black mask under pale brows | ringed bushy tail | four-fingered black hands |
 | Opossum | low, grizzled | long pointed white face | small round black ears; long bare tail | pink four-fingered hands |
 | Skunk | arched back, two white stripes | small, white blaze on the face and nape | a plume curled over the back | pale digging claws |

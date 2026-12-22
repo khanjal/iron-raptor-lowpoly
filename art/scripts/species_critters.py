@@ -12,7 +12,6 @@ import pet_shapes as ps
 import species_farm as farm
 
 W, K = "paint_white", "rubber"
-DARK_TOP = "grey_suit"
 # the eight planes of a leg are all one letter; a trunk row has five: top, upper bevel, side, lower bevel, bottom
 PAW = ["A"] * 4 + ["B"] * 5
 
@@ -148,9 +147,9 @@ def _skunk_head():
         [(0, 9.2, 1.0), (0.35, 9.2, 0.98), (0.85, 9.2, 0.65), (1.0, 9.2, 0), (1.0, 9.2, -0.7), (0.65, 9.2, -1.1), (0, 9.2, -1.2)]],
         (0, 0.3, 3.2))
     look, eye, gaze = (0.75, 0.62, 0.25), (1.95, 4.6, 1.3), (0.75, 0.68)
-    ear = [((2.6, -15.6, 16.5), (1.4, 0, -0.8), (0, 0.7, 0)), ((3.8, -15.5, 19.0), (1.2, 0, -0.7), (0, 0.6, 0)), ((4.3, -15.4, 20.4), (0.4, 0, -0.2), (0, 0.3, 0))]
-    more = [fh.ears(ear, ["AK", "WK"]),
-            farm._pebbles("nostrils", [((0, -23.6, 12.6), (0.8, 0.8, 0.65))], "P", ["Head"])]
+    ear = [((2.6, -15.6, 16.3), (1.3, 0, -0.75), (0, 0.7, 0)), ((3.4, -15.55, 17.7), (1.2, 0, -0.7), (0, 0.6, 0)), ((3.75, -15.5, 18.5), (0.7, 0, -0.4), (0, 0.35, 0))]
+    more = [fh.ears(ear, ["AA", "AA"]),
+            farm._pebbles("nostrils", [((0, -23.6, 12.6), (0.8, 0.8, 0.65))], "K", ["Head"])]
     return {"net": net, "ears": ear, "more": more,
             "eyes": fh.eyes(f, eye, look, gaze, rim=0.24, rim_c="K", dome=0.41, iris="E", pupil=(0.0, 0.0), glint=0.36),
             "coat": ["WAAAAA"] * 4, "caps": "AK"}
@@ -171,9 +170,9 @@ def _skunk():
         **farm._legs(4.3, -7, [(11.5, 1, 1.0, 2, -1.5), (9.2, 0, 2.1, 2.8, 0.6), (7.2, 0, 1.9, 2.4, 0.3), (5.5, 0, 1.6, 1.9), (4.4, 0.2, 1.4, 1.65), (3.3, 0, 1.3, 1.5), (2.4, 0, 1.25, 1.45), (1.6, -0.2, 1.3, 1.55), (0.8, -0.9, 1.5, 2.1), (0, -0.9, 1.6, 2.4)],
                      4.8, 9, [(13.5, 0, 1.2, 2.8, -1.5), (10.8, -0.7, 2.6, 4, 0.8), (8.2, -1.3, 2.6, 3.6, 0.4), (6.2, -1.5, 2.0, 2.6), (4.7, -0.7, 1.5, 1.9), (3.2, 1.3, 1.3, 1.55), (2.3, 1.3, 1.25, 1.45), (1.5, 0.6, 1.3, 1.55), (0.7, -0.9, 1.6, 2.3), (0, -0.9, 1.7, 2.6)], roots=(1, 1)),
     }
-    coat = {"hide": ["KWAAA"] * 7, "body": ["A"] * 5, "neck": ["A"] * 2, "front": ["A"] * 9, "hind": ["A"] * 8,
+    coat = {"hide": ["AWAAA"] * 7, "body": ["A"] * 5, "neck": ["A"] * 2, "front": ["A"] * 9, "hind": ["A"] * 8,
             "tail": ["AAWAAW", "AAWAAW", "AAWWWW", "WAWWWW", "W", "W"]}
-    return _animal("Skunk", {"A": "black", "K": "rubber", "E": "dark_brown", "C": "tan", "N": "horn_cream", "P": "pink", "W": W, "H": "enamel_white"}, d, _skunk_head(), coat)
+    return _animal("Skunk", {"A": "black", "K": "rubber", "E": "dark_brown", "N": "horn_cream", "P": "pink", "W": W, "H": "enamel_white"}, d, _skunk_head(), coat)
 
 
 CRITTERS = {"raccoon": _raccoon(), "opossum": _opossum(), "skunk": _skunk()}

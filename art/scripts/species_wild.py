@@ -169,7 +169,7 @@ def _fawn():
         "ear_inner": ("P", 0.62),
         "weld": leg_weld.spec((4, [(31, 0, 2.3, 3.0, 0.5, 3, -1), (26, 0.4, 1.7, 2.0, 0, 1, 0)], 5), (8, [(36, -4, 2.7, 4.4, 0.8, 3, 4), (29, 1, 1.8, 2.8, 0, 0.5, 2)], 6), swell=0.5),
         "tail": [(21.3, 54, 1.7), (24.3, 52, 2.4), (26, 47, 2.6), (26.4, 43, 1.9), (26, 40, 0.6)],
-        "eyes": farm._side_eyes(5.5, -32, 73.5, 2.5, rim=0.28, rim_c="D", out=58, dome=1.7, iris="E", clear=True),
+        "eyes": farm._side_eyes(5.5, -32, 73.5, 2.3, rim=0.4, rim_c="D", out=58, iris="E", pupil=(0.55, 0.55), inlaid=True),
         "feet": "cloven", "mouth": "own", "gait_leg": 37.0,
         "more": [_nostrils(0.6, -40.5, 66.5, 0.42), _chin(1.4, 63.7, 1.3, -39, -34, 1.0, "C")],
         "spots": (rows, 1.7, "W", 47),          # flat white spots, cut into the skin
