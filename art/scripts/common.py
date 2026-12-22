@@ -227,6 +227,14 @@ PALETTE = [
     ("clear_brown",  "7A4F2A"),   # 134 see-through beer bottles
     ("clear_green",  "3E8F55"),   # 135 see-through wine bottles
     ("clear_water",  "5DAEDC"),   # 136 see-through water: the level in a cooler jug
+    # the same colours again, so that two areas of a coat that look alike by default can be painted apart (tools/catalog.PAINTS, the collie)
+    ("black_b",      "1B1B1E"),   # 137
+    ("black_c",      "1B1B1E"),   # 138
+    ("tan_b",        "C49A5E"),   # 139
+    ("tan_c",        "C49A5E"),   # 140
+    ("tan_d",        "C49A5E"),   # 141
+    ("white_b",      "E6E2D6"),   # 142
+    ("rubber_b",     "2E2E32"),   # 143
 ]
 GRID = 16
 SWATCH_PX = 4

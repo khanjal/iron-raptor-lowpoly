@@ -455,9 +455,14 @@
    "tags": [
     "animal",
     "black",
+    "black-and-white",
+    "brown",
+    "cream",
     "farm",
     "livestock",
     "quadruped",
+    "red",
+    "red-and-white",
     "rural",
     "white"
    ],
@@ -489,14 +494,57 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Hooves",
-     "swatch": 36,
-     "hex": "#4A3322"
-    },
-    {
      "part": "Muzzle and udder",
      "swatch": 16,
      "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and white",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "6": "#1F1A17",
+      "7": "#1B1B1E",
+      "16": "#2E2E32"
+     }
+    },
+    {
+     "name": "Red and white",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#6B3A28"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#9A5530",
+     "swap": {
+      "6": "#9A5530",
+      "7": "#6B3A28"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "6": "#7A5A44",
+      "7": "#4A3322",
+      "16": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "6": "#E9DCC0",
+      "7": "#E6DFCF"
+     }
     }
    ]
   },
@@ -506,11 +554,17 @@
    "type": "animals/farm/goat",
    "tags": [
     "animal",
+    "black",
+    "black-and-white",
+    "brown-and-white",
+    "chocolate",
     "farm",
+    "golden",
     "horns",
     "livestock",
     "quadruped",
-    "rural"
+    "rural",
+    "white"
    ],
    "rigged": true,
    "interactive": false,
@@ -538,16 +592,52 @@
      "part": "Sides, stripes, muzzle and beard",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown and white",
+     "hex": "#7A4A2E",
+     "swap": {}
     },
     {
-     "part": "Hooves",
-     "swatch": 36,
-     "hex": "#4A3322"
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "18": "#F2F2EE",
+      "6": "#E6DFCF"
+     }
     },
     {
-     "part": "Horns",
-     "swatch": 17,
-     "hex": "#E8DDBE"
+     "name": "Black and white",
+     "hex": "#1F1A17",
+     "swap": {
+      "18": "#1F1A17"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "18": "#1F1A17",
+      "6": "#2E2E32"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "18": "#4A3322",
+      "6": "#C49A5E"
+     }
+    },
+    {
+     "name": "Golden",
+     "hex": "#D9A441",
+     "swap": {
+      "18": "#D9A441",
+      "6": "#E9DCC0"
+     }
     }
    ]
   },
@@ -558,10 +648,16 @@
    "tags": [
     "animal",
     "bird",
+    "black",
+    "brown",
+    "buff",
     "chicken",
     "farm",
+    "lavender",
     "poultry",
-    "rural"
+    "red",
+    "rural",
+    "white"
    ],
    "rigged": true,
    "interactive": false,
@@ -578,19 +674,59 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
     {
-     "part": "Black",
+     "part": "Tail",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7A4A2E",
+     "swap": {}
     },
     {
-     "part": "Straw",
-     "swatch": 10,
-     "hex": "#D9B957"
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "18": "#E6E2D6",
+      "7": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "18": "#1F1A17"
+     }
+    },
+    {
+     "name": "Buff",
+     "hex": "#C49A5E",
+     "swap": {
+      "18": "#C49A5E",
+      "7": "#9A5530"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#6B3A28",
+     "swap": {
+      "18": "#6B3A28"
+     }
+    },
+    {
+     "name": "Lavender",
+     "hex": "#B9B6B0",
+     "swap": {
+      "18": "#B9B6B0",
+      "7": "#8C8C88"
+     }
     }
    ]
   },
@@ -600,9 +736,15 @@
    "type": "animals/farm/horse",
    "tags": [
     "animal",
+    "bay",
+    "black",
     "brown",
+    "buckskin",
+    "chestnut",
     "farm",
+    "gray",
     "livestock",
+    "palomino",
     "quadruped",
     "rural"
    ],
@@ -624,7 +766,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 18,
      "hex": "#7A4A2E"
     },
@@ -632,11 +774,52 @@
      "part": "Mane, tail and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Bay",
+     "hex": "#7A4A2E",
+     "swap": {}
     },
     {
-     "part": "Hooves",
-     "swatch": 36,
-     "hex": "#4A3322"
+     "name": "Chestnut",
+     "hex": "#9A5530",
+     "swap": {
+      "18": "#9A5530",
+      "7": "#6B3A28"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "18": "#1F1A17",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B9B6B0",
+     "swap": {
+      "18": "#B9B6B0",
+      "7": "#8C8C88"
+     }
+    },
+    {
+     "name": "Palomino",
+     "hex": "#D9A441",
+     "swap": {
+      "18": "#D9A441",
+      "7": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Buckskin",
+     "hex": "#C49A5E",
+     "swap": {
+      "18": "#C49A5E"
+     }
     }
    ]
   },
@@ -646,11 +829,15 @@
    "type": "animals/farm/pig",
    "tags": [
     "animal",
+    "black",
     "farm",
     "livestock",
     "pink",
     "quadruped",
-    "rural"
+    "red",
+    "rural",
+    "sandy",
+    "white"
    ],
    "rigged": true,
    "interactive": false,
@@ -670,14 +857,53 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 16,
      "hex": "#EFB3AC"
     },
     {
-     "part": "Hooves",
-     "swatch": 36,
-     "hex": "#4A3322"
+     "part": "Ears and snout",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#2E2E32",
+     "swap": {
+      "16": "#2E2E32",
+      "66": "#5A5F66"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B06A3B",
+     "swap": {
+      "16": "#B06A3B",
+      "66": "#6B3A28"
+     }
+    },
+    {
+     "name": "Sandy",
+     "hex": "#C49A5E",
+     "swap": {
+      "16": "#C49A5E",
+      "66": "#7A5A44"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6DFCF",
+     "swap": {
+      "16": "#E6DFCF",
+      "66": "#EFB3AC"
+     }
     }
    ]
   },
@@ -687,11 +913,16 @@
    "type": "animals/farm/sheep",
    "tags": [
     "animal",
+    "black",
+    "brown",
     "farm",
+    "gray",
     "livestock",
     "quadruped",
     "rural",
     "white",
+    "white-face",
+    "white-with-black-face",
     "wool"
    ],
    "rigged": true,
@@ -712,19 +943,53 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Wool",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Face, ears and legs",
+     "part": "Face and legs",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White with black face",
+     "hex": "#E6E2D6",
+     "swap": {}
     },
     {
-     "part": "Hooves",
-     "swatch": 36,
-     "hex": "#4A3322"
+     "name": "White face",
+     "hex": "#E6DFCF",
+     "swap": {
+      "6": "#E6DFCF",
+      "7": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#2E2E32",
+     "swap": {
+      "6": "#2E2E32",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "6": "#7A5A44",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "6": "#8C8C88",
+      "7": "#1B1B1E"
+     }
     }
    ]
   },
@@ -2356,8 +2621,11 @@
    "tags": [
     "animal",
     "black",
+    "black-and-white",
     "calico",
     "cat",
+    "chocolate-calico",
+    "dilute-calico",
     "orange",
     "pet",
     "quadruped",
@@ -2385,11 +2653,6 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
      "part": "Orange patches",
      "swatch": 32,
      "hex": "#E08A3C"
@@ -2398,6 +2661,42 @@
      "part": "Black patches",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "White",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Calico",
+     "hex": "#E08A3C",
+     "swap": {}
+    },
+    {
+     "name": "Dilute calico",
+     "hex": "#C49A5E",
+     "swap": {
+      "32": "#C49A5E",
+      "7": "#7C8088"
+     }
+    },
+    {
+     "name": "Chocolate calico",
+     "hex": "#D9A441",
+     "swap": {
+      "32": "#D9A441",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {
+      "32": "#1B1B1E",
+      "7": "#1B1B1E"
+     }
     }
    ]
   },
@@ -2407,9 +2706,14 @@
    "type": "animals/pet/cat",
    "tags": [
     "animal",
+    "black",
+    "brown-tabby",
     "cat",
     "cream",
+    "cream-tabby",
+    "gray-tabby",
     "kitten",
+    "orange-tabby",
     "pet",
     "quadruped",
     "small",
@@ -2434,19 +2738,59 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 33,
      "hex": "#E9DCC0"
-    },
-    {
-     "part": "Chest, belly, socks and muzzle",
-     "swatch": 6,
-     "hex": "#E6E2D6"
     },
     {
      "part": "Stripes",
      "swatch": 35,
      "hex": "#C49A5E"
+    },
+    {
+     "part": "Belly and paws",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream tabby",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "Orange tabby",
+     "hex": "#E08A3C",
+     "swap": {
+      "33": "#E08A3C",
+      "35": "#6B3A28"
+     }
+    },
+    {
+     "name": "Gray tabby",
+     "hex": "#7C8088",
+     "swap": {
+      "33": "#7C8088",
+      "35": "#5A5F66"
+     }
+    },
+    {
+     "name": "Brown tabby",
+     "hex": "#7A5A44",
+     "swap": {
+      "33": "#7A5A44",
+      "35": "#4A3322"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "33": "#1F1A17",
+      "35": "#1B1B1E",
+      "6": "#5A5F66"
+     }
     }
    ]
   },
@@ -2456,12 +2800,17 @@
    "type": "animals/pet/cat",
    "tags": [
     "animal",
+    "blue-point",
     "brown",
     "cat",
+    "chocolate-point",
     "cream",
+    "flame-point",
+    "lilac-point",
     "pet",
     "points",
     "quadruped",
+    "seal-point",
     "siamese"
    ],
    "rigged": true,
@@ -2486,14 +2835,53 @@
    ],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 33,
-     "hex": "#E9DCC0"
-    },
-    {
      "part": "Points",
      "swatch": 36,
      "hex": "#4A3322"
+    },
+    {
+     "part": "Coat",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Seal point",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate point",
+     "hex": "#7A4A2E",
+     "swap": {
+      "36": "#7A4A2E",
+      "33": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Blue point",
+     "hex": "#7C8088",
+     "swap": {
+      "36": "#7C8088",
+      "33": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Lilac point",
+     "hex": "#8B8578",
+     "swap": {
+      "36": "#8B8578",
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Flame point",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C",
+      "33": "#E6DFCF"
+     }
     }
    ]
   },
@@ -2599,7 +2987,12 @@
    "tags": [
     "animal",
     "black",
+    "black-and-white",
+    "brown-and-white",
     "cat",
+    "gray-and-white",
+    "lilac-and-white",
+    "orange-and-white",
     "pet",
     "quadruped",
     "tuxedo",
@@ -2627,14 +3020,49 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Chest, belly, paws and muzzle",
+     "part": "Bib and paws",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Gray and white",
+     "hex": "#7C8088",
+     "swap": {
+      "7": "#7C8088"
+     }
+    },
+    {
+     "name": "Orange and white",
+     "hex": "#E08A3C",
+     "swap": {
+      "7": "#E08A3C"
+     }
+    },
+    {
+     "name": "Brown and white",
+     "hex": "#7A4A2E",
+     "swap": {
+      "7": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Lilac and white",
+     "hex": "#8B8578",
+     "swap": {
+      "7": "#8B8578"
+     }
     }
    ]
   },
@@ -2646,11 +3074,16 @@
     "animal",
     "beagle",
     "black",
+    "blue-tri",
+    "chocolate-tri",
     "dog",
     "hound",
+    "lemon-and-white",
     "pet",
     "quadruped",
+    "red-and-white",
     "tan",
+    "tricolor",
     "tricolour",
     "white"
    ],
@@ -2674,24 +3107,64 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 35,
-     "hex": "#C49A5E"
-    },
-    {
-     "part": "White markings",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
      "part": "Saddle",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
+     "part": "Head",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
      "part": "Ears",
      "swatch": 18,
      "hex": "#7A4A2E"
+    },
+    {
+     "part": "White",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tricolor",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Lemon and white",
+     "hex": "#D9A441",
+     "swap": {
+      "7": "#D9A441",
+      "35": "#D9A441",
+      "18": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red and white",
+     "hex": "#B06A3B",
+     "swap": {
+      "7": "#B06A3B",
+      "35": "#B06A3B",
+      "18": "#6B3A28"
+     }
+    },
+    {
+     "name": "Chocolate tri",
+     "hex": "#4A3322",
+     "swap": {
+      "7": "#4A3322",
+      "18": "#7A5A44"
+     }
+    },
+    {
+     "name": "Blue tri",
+     "hex": "#5A5F66",
+     "swap": {
+      "7": "#5A5F66"
+     }
     }
    ]
   },
@@ -2701,11 +3174,15 @@
    "type": "animals/pet/dog",
    "tags": [
     "animal",
+    "black-and-white",
+    "brindle-and-white",
     "bulldog",
     "dog",
     "fawn",
+    "fawn-and-white",
     "pet",
     "quadruped",
+    "red-and-white",
     "white"
    ],
    "rigged": true,
@@ -2728,14 +3205,177 @@
    "variants": [],
    "paintable": [
     {
+     "part": "Patches",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "White",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fawn and white",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Red and white",
+     "hex": "#B06A3B",
+     "swap": {
+      "35": "#B06A3B"
+     }
+    },
+    {
+     "name": "Brindle and white",
+     "hex": "#4A3322",
+     "swap": {
+      "35": "#4A3322"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "35": "#F2F2EE",
+      "6": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Fawn",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "6": "#C49A5E"
+     }
+    },
+    {
+     "name": "Black and white",
+     "hex": "#1F1A17",
+     "swap": {
+      "35": "#1F1A17"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GN_DogCollieBrindle_faceted_01",
+   "name": "Dog, collie, brindle",
+   "type": "animals/pet/dog",
+   "tags": [
+    "animal",
+    "brindle",
+    "collie",
+    "dog",
+    "farm",
+    "pet",
+    "quadruped",
+    "rural",
+    "striped"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2094,
+   "size": [
+    0.332,
+    0.759,
+    1.126
+   ],
+   "glb": "models/GN_DogCollieBrindle_faceted_01.glb",
+   "thumb": "thumbs/GN_DogCollieBrindle_faceted_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Trot",
+    "Run"
+   ],
+   "variants": [
+    "GN_DogCollie_faceted_01",
+    "GN_DogCollieMerle_faceted_01"
+   ],
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Dark brown",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Paint white",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Cream",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Tan b",
+     "swatch": 139,
+     "hex": "#C49A5E"
+    }
+   ]
+  },
+  {
+   "id": "GN_DogCollieMerle_faceted_01",
+   "name": "Dog, collie, blue merle",
+   "type": "animals/pet/dog",
+   "tags": [
+    "animal",
+    "blotched",
+    "collie",
+    "dog",
+    "farm",
+    "grey",
+    "merle",
+    "pet",
+    "quadruped",
+    "rural"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2094,
+   "size": [
+    0.332,
+    0.759,
+    1.126
+   ],
+   "glb": "models/GN_DogCollieMerle_faceted_01.glb",
+   "thumb": "thumbs/GN_DogCollieMerle_faceted_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Trot",
+    "Run"
+   ],
+   "variants": [
+    "GN_DogCollie_faceted_01",
+    "GN_DogCollieBrindle_faceted_01"
+   ],
+   "paintable": [
+    {
      "part": "Main",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Patches and ears",
-     "swatch": 35,
-     "hex": "#C49A5E"
+     "part": "Grey cat",
+     "swatch": 37,
+     "hex": "#7C8088"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -2745,12 +3385,19 @@
    "type": "animals/pet/dog",
    "tags": [
     "animal",
+    "black-and-tan",
+    "brown-and-white",
     "collie",
+    "dark-sable",
     "dog",
     "farm",
+    "golden",
     "pet",
     "quadruped",
-    "rural"
+    "rural",
+    "sable",
+    "tricolor",
+    "white-with-sable-head"
    ],
    "rigged": true,
    "interactive": false,
@@ -2769,22 +3416,162 @@
     "Trot",
     "Run"
    ],
-   "variants": [],
+   "variants": [
+    "GN_DogCollieMerle_faceted_01",
+    "GN_DogCollieBrindle_faceted_01"
+   ],
    "paintable": [
     {
-     "part": "Collar, chest and paws",
+     "part": "Coat",
+     "swatch": 7,
+     "hex": "#1B1B1E",
+     "with": [
+      137,
+      138
+     ]
+    },
+    {
+     "part": "Legs",
+     "swatch": 139,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Ruff, blaze and tail tip",
+     "swatch": 142,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Chest, feet and jaw",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Coat",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Tan trim",
+     "swatch": 35,
+     "hex": "#C49A5E",
+     "with": [
+      140,
+      141
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tricolor",
+     "hex": "#1B1B1E",
+     "swap": {}
     },
     {
-     "part": "Tan",
-     "swatch": 35,
-     "hex": "#C49A5E"
+     "name": "Black and tan",
+     "hex": "#1F1A17",
+     "swap": {
+      "7": "#1F1A17",
+      "137": "#1F1A17",
+      "138": "#1F1A17",
+      "139": "#C49A5E",
+      "142": "#1F1A17",
+      "6": "#C49A5E",
+      "35": "#C49A5E",
+      "140": "#C49A5E",
+      "141": "#C49A5E"
+     }
+    },
+    {
+     "name": "Brown and white",
+     "hex": "#7A4A2E",
+     "swap": {
+      "7": "#7A4A2E",
+      "137": "#7A4A2E",
+      "138": "#7A4A2E",
+      "139": "#E6E2D6",
+      "142": "#E6E2D6",
+      "6": "#E6E2D6",
+      "35": "#E6E2D6",
+      "140": "#7A4A2E",
+      "141": "#7A4A2E",
+      "143": "#EFB3AC"
+     },
+     "also": [
+      140,
+      141,
+      143
+     ]
+    },
+    {
+     "name": "Golden",
+     "hex": "#D9A441",
+     "swap": {
+      "7": "#D9A441",
+      "137": "#D9A441",
+      "138": "#C49A5E",
+      "139": "#D9A441",
+      "142": "#D9A441",
+      "6": "#E9DCC0",
+      "35": "#E9DCC0",
+      "140": "#E9DCC0",
+      "141": "#D9A441",
+      "143": "#C49A5E"
+     },
+     "also": [
+      138,
+      141,
+      143
+     ]
+    },
+    {
+     "name": "Sable",
+     "hex": "#9A5530",
+     "swap": {
+      "7": "#9A5530",
+      "137": "#9A5530",
+      "138": "#4A3322",
+      "139": "#E6E2D6",
+      "142": "#E6E2D6",
+      "6": "#E6E2D6",
+      "35": "#D9A441",
+      "140": "#D9A441",
+      "141": "#D9A441",
+      "143": "#4A3322"
+     },
+     "also": [
+      138,
+      143
+     ]
+    },
+    {
+     "name": "Dark sable",
+     "hex": "#4A3322",
+     "swap": {
+      "7": "#4A3322",
+      "137": "#4A3322",
+      "138": "#4A3322",
+      "139": "#C49A5E",
+      "142": "#E9DCC0",
+      "6": "#E9DCC0",
+      "35": "#C49A5E",
+      "140": "#C49A5E",
+      "141": "#C49A5E"
+     }
+    },
+    {
+     "name": "White with sable head",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "137": "#9A5530",
+      "138": "#9A5530",
+      "139": "#E6E2D6",
+      "142": "#E6E2D6",
+      "6": "#E6E2D6",
+      "35": "#E6E2D6",
+      "140": "#E6E2D6",
+      "141": "#D9A441"
+     },
+     "also": [
+      137,
+      138,
+      141
+     ]
     }
    ]
   },
@@ -2794,11 +3581,16 @@
    "type": "animals/pet/dog",
    "tags": [
     "animal",
+    "black-and-tan",
+    "blue-and-tan",
     "brown",
+    "chocolate-and-tan",
+    "cream",
     "dachshund",
     "dog",
     "pet",
     "quadruped",
+    "red",
     "sausage-dog",
     "small"
    ],
@@ -2822,7 +3614,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -2831,6 +3623,44 @@
      "swatch": 70,
      "hex": "#B06A3B"
     }
+   ],
+   "paints": [
+    {
+     "name": "Chocolate and tan",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black and tan",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B06A3B",
+     "swap": {
+      "36": "#B06A3B",
+      "70": "#9A5530"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "36": "#E9DCC0",
+      "70": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Blue and tan",
+     "hex": "#5A5F66",
+     "swap": {
+      "36": "#5A5F66",
+      "70": "#C49A5E"
+     }
+    }
    ]
   },
   {
@@ -2838,12 +3668,17 @@
    "name": "Dog, husky",
    "type": "animals/pet/dog",
    "tags": [
+    "agouti",
     "animal",
+    "black-and-white",
     "dog",
+    "gray-and-white",
     "grey",
     "husky",
     "pet",
     "quadruped",
+    "red-and-white",
+    "sable-and-white",
     "white"
    ],
    "rigged": true,
@@ -2866,14 +3701,59 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
-     "part": "Coat",
+     "part": "Back and mask",
      "swatch": 26,
      "hex": "#5A5F66"
+    },
+    {
+     "part": "Face and underside",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray and white",
+     "hex": "#5A5F66",
+     "swap": {}
+    },
+    {
+     "name": "Black and white",
+     "hex": "#1F1A17",
+     "swap": {
+      "26": "#1F1A17"
+     }
+    },
+    {
+     "name": "Red and white",
+     "hex": "#B06A3B",
+     "swap": {
+      "26": "#B06A3B"
+     }
+    },
+    {
+     "name": "Sable and white",
+     "hex": "#7A4A2E",
+     "swap": {
+      "26": "#7A4A2E",
+      "6": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Agouti",
+     "hex": "#8B8578",
+     "swap": {
+      "26": "#8B8578",
+      "6": "#E6DFCF"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "26": "#E6E2D6",
+      "6": "#F2F2EE"
+     }
     }
    ]
   },
@@ -2883,10 +3763,15 @@
    "type": "animals/pet/dog",
    "tags": [
     "animal",
+    "black",
+    "chocolate",
+    "dark-gold",
     "dog",
     "golden",
+    "light-cream",
     "pet",
     "quadruped",
+    "red",
     "retriever",
     "yellow"
    ],
@@ -2910,12 +3795,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 34,
      "hex": "#D9A441"
     },
     {
-     "part": "Chest and muzzle",
+     "part": "Belly and chest",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
@@ -2923,6 +3808,58 @@
      "part": "Ears",
      "swatch": 35,
      "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Golden",
+     "hex": "#D9A441",
+     "swap": {}
+    },
+    {
+     "name": "Light cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "34": "#E9DCC0",
+      "33": "#E6DFCF",
+      "35": "#C9A25A"
+     }
+    },
+    {
+     "name": "Dark gold",
+     "hex": "#C98A4B",
+     "swap": {
+      "34": "#C98A4B",
+      "33": "#D9A441",
+      "35": "#9A5530"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B06A3B",
+     "swap": {
+      "34": "#B06A3B",
+      "33": "#C98A4B",
+      "35": "#6B3A28"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "34": "#1F1A17",
+      "33": "#1F1A17",
+      "35": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "34": "#4A3322",
+      "33": "#4A3322",
+      "35": "#1F1A17"
+     }
     }
    ]
   },
@@ -2933,13 +3870,17 @@
    "tags": [
     "animal",
     "black",
+    "black-and-red",
+    "black-and-tan",
     "dog",
     "guard",
     "pet",
     "police",
     "quadruped",
+    "sable",
     "shepherd",
-    "tan"
+    "tan",
+    "white"
    ],
    "rigged": true,
    "interactive": false,
@@ -2961,14 +3902,52 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
      "hex": "#C49A5E"
     },
     {
-     "part": "Saddle, mask and ears",
+     "part": "Saddle and muzzle",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Black and red",
+     "hex": "#B06A3B",
+     "swap": {
+      "35": "#B06A3B"
+     }
+    },
+    {
+     "name": "Sable",
+     "hex": "#8B8578",
+     "swap": {
+      "35": "#8B8578",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "35": "#1F1A17",
+      "7": "#1F1A17"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6DFCF",
+     "swap": {
+      "35": "#E6DFCF",
+      "7": "#E9DCC0"
+     }
     }
    ]
   },
@@ -2978,15 +3957,18 @@
    "type": "animals/pet/dog",
    "tags": [
     "animal",
+    "black",
     "brown",
     "dog",
+    "gray",
     "mongrel",
     "mutt",
     "quadruped",
     "rural",
     "stray",
     "tan",
-    "urban"
+    "urban",
+    "yellow"
    ],
    "rigged": true,
    "interactive": false,
@@ -3008,19 +3990,59 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 35,
      "hex": "#C49A5E"
     },
     {
-     "part": "Chest, belly, socks and tail tip",
+     "part": "Belly and muzzle",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Patches and ears",
+     "part": "Patches",
      "swatch": 36,
      "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "35": "#1F1A17",
+      "33": "#4A3322",
+      "36": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A4A2E",
+     "swap": {
+      "35": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "35": "#8C8C88",
+      "33": "#E6DFCF",
+      "36": "#5A5F66"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#D9A441",
+     "swap": {
+      "35": "#D9A441",
+      "36": "#C49A5E"
+     }
     }
    ]
   },
@@ -4612,11 +5634,15 @@
    "type": "animals/wild/fox",
    "tags": [
     "animal",
+    "cross",
     "fox",
+    "marble",
     "orange",
+    "platinum",
     "quadruped",
     "red",
     "rural",
+    "silver",
     "wild",
     "woodland"
    ],
@@ -4638,12 +5664,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Coat",
      "swatch": 32,
      "hex": "#E08A3C"
     },
     {
-     "part": "Chest, cheeks and tail tip",
+     "part": "Belly, muzzle and tail tip",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
@@ -4651,6 +5677,44 @@
      "part": "Stockings and ear tips",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#E08A3C",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#3A3F4A",
+     "swap": {
+      "32": "#3A3F4A",
+      "6": "#9A9A94"
+     }
+    },
+    {
+     "name": "Cross",
+     "hex": "#7A4A2E",
+     "swap": {
+      "32": "#7A4A2E",
+      "6": "#C49A5E"
+     }
+    },
+    {
+     "name": "Platinum",
+     "hex": "#B9B6B0",
+     "swap": {
+      "32": "#B9B6B0",
+      "7": "#5A5F66"
+     }
+    },
+    {
+     "name": "Marble",
+     "hex": "#E6DFCF",
+     "swap": {
+      "32": "#E6DFCF"
+     }
     }
    ]
   },

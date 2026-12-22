@@ -464,7 +464,7 @@ function setupLook(a) {
   for (const t of [{ name: '' }, ...themes]) themeChips.set(t.name, el('button', { class: 'pill', type: 'button', onclick: () => chooseTheme(t.name) }, t.name || 'Classic'));
   for (const p of paints) paintChips.set(p.name, el('button', { class: 'pill paint', type: 'button', onclick: () => choosePaint(p) }, el('i', { style: 'background:' + p.hex }), p.name));
   for (const part of parts) {
-    inputs.set(part.swatch, el('input', { type: 'color', value: part.hex.toLowerCase(), 'aria-label': part.part + ' colour', oninput: (e) => { overrides[part.swatch] = e.target.value.toUpperCase(); paint = ''; apply(); press(paintChips, ''); } }));
+    inputs.set(part.swatch, el('input', { type: 'color', value: part.hex.toLowerCase(), 'aria-label': part.part + ' colour', oninput: (e) => { for (const s of [part.swatch, ...(part.with || [])]) overrides[s] = e.target.value.toUpperCase(); paint = ''; apply(); press(paintChips, ''); } }));
   }
   $('v-theme-list').replaceChildren(...themeChips.values());
   const more = el('button', { class: 'pill', type: 'button', 'aria-expanded': 'false', onclick: () => { showWeird = !showWeird; syncMore(); } });

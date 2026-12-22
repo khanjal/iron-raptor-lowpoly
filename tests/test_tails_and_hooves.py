@@ -6,7 +6,7 @@ from tests.test_paw_slide import Skin, _boxes_meet, _crossed, path_of
 FARM = ("Sheep", "Cow", "Horse", "Pig", "Goat")
 WILD = ("DeerBuck", "DeerDoe", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")
 CATS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo")
-DOGS = ("DogBeagle", "DogBulldog", "DogCollie", "DogDachshund", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Fox")
+DOGS = ("DogBeagle", "DogBulldog", "DogCollie", "DogCollieMerle", "DogCollieBrindle", "DogDachshund", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Fox")
 
 
 def frames(skin, clip, used):

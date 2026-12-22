@@ -64,6 +64,18 @@ class Paints(unittest.TestCase):
         check_site.check_paints({"paintable": parts, "paints": ps}, errs.append)
         self.assertEqual(errs, [])
 
+    def test_a_part_of_several_swatches_paints_them_all_unless_also_says_otherwise(self):
+        spec = {"base": "A", "parts": {"Coat": ("black", "black_b")}, "presets": {"B": {"set": {"Coat": "tan"}}, "C": {"set": {"Coat": "tan"}, "also": {"black_b": "cream"}}}}
+        parts, ps = paints.resolve(spec, ENTRIES)
+        names = [n for n, _ in ENTRIES]
+        first, other = str(names.index("black")), str(names.index("black_b"))
+        self.assertEqual(parts[0]["with"], [names.index("black_b")])
+        self.assertEqual(ps[1]["swap"], {first: dict(ENTRIES)["tan"], other: dict(ENTRIES)["tan"]})
+        self.assertEqual(ps[2]["swap"][other], dict(ENTRIES)["cream"])
+        errs = []
+        check_site.check_paints({"paintable": parts, "paints": ps}, errs.append)
+        self.assertEqual(errs, [])
+
     def test_also_refuses_an_unknown_swatch_or_a_part(self):
         for swatch in ("no_such_swatch", "cloth_red"):
             spec = {"base": "A", "parts": {"Body": "cloth_red"}, "presets": {"B": {"set": {}, "also": {swatch: "tan"}}}}
@@ -72,7 +84,7 @@ class Paints(unittest.TestCase):
 
     def test_a_part_swatch_is_not_shared_with_another_part(self):
         for base, spec in catalog.PAINTS.items():
-            sw = list(spec["parts"].values())
+            sw = [s for v in spec["parts"].values() for s in ((v,) if isinstance(v, str) else v)]
             self.assertEqual(len(set(sw)), len(sw), base)
 
     def test_themes_come_from_home_styles_and_only_name_real_swatches(self):

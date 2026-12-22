@@ -22,7 +22,7 @@ GAITS = {
     "Trot": ({"HindFoot_L": 0.0, "FrontFoot_R": 0.0, "HindFoot_R": 0.5, "FrontFoot_L": 0.5}, {"Front": 0.46, "Hind": 0.46}),
     "Run": ({"HindFoot_L": 0.0, "HindFoot_R": 0.08, "FrontFoot_L": 0.40, "FrontFoot_R": 0.48}, {"Front": 0.20, "Hind": 0.22}),
 }
-LARGE = ("DogCollie", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Sheep", "Cow", "Horse", "Pig", "Goat", "DeerBuck", "DeerDoe", "DeerFawn", "Bear")
+LARGE = ("DogCollie", "DogCollieMerle", "DogCollieBrindle", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Sheep", "Cow", "Horse", "Pig", "Goat", "DeerBuck", "DeerDoe", "DeerFawn", "Bear")
 SMALL = ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Raccoon", "Opossum", "Skunk")
 CATS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo")
 HELD = {**{n: 1.0 for n in LARGE}, **{n: 0.5 for n in SMALL}, **{n: 0.2 for n in CATS}}     # cm a planted paw may drift in X or Z

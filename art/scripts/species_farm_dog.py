@@ -160,28 +160,32 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
 #   Z blaze   W brow planes   M sides of the muzzle   J jaw   E ears   F the ears' front   T tail   D its underside   I its tip
 AREAS = {
     "body": ["RRCCCRRR", "RRCCCRRR", "XACCCAYA", "AYUUUAXA", "XAUUUYAA", "AXUUUAYA", "AAUUUXAA"], "body_caps": "CA",
-    "neck": ["RRRCC", "RRRCC"], "head": ["A", "AAAAJ", "ZWMMJ", "ZMMJJ"], "head_caps": "AJ",
+    "neck": ["RRRCC", "RRRCC"], "head": ["V", "VVVVJ", "ZWMMJ", "ZMMJJ"], "head_caps": "AJ",
     "front": ["A", "A", "L", "L", "S", "S"], "hind": ["A", "A", "L", "L", "S", "S", "S"],
     "tail": ["TTTTTT", "TTTDDT", "TTTDDT", "TTTDDT", "I"], "ears": ["EEEF", "EEEF", "EEEE"],
 }
 SKINS = {
-    "black_tan":   {"body": "black", "under": "tan", "legs": "tan", "sock": W, "ruff": W, "chest": W, "blaze": W, "brows": "tan", "muzzle": "tan", "jaw": W,
-                    "ears": "black", "ear_front": "rubber", "tail_under": "tan", "tip": W, "label": "a tricolour collie: black and tan with a white collar, chest, paws and tail tip"},
+    # every area that another coat colours differently has a swatch of its own, several of them alike (see PALETTE's end)
+    "black_tan":   {"body": "black", "head": "black_b", "under": "tan", "legs": "tan_b", "sock": W, "ruff": "white_b", "chest": W, "blaze": "white_b", "brows": "tan_d", "muzzle": "tan_d",
+                    "jaw": W, "ears": "black_c", "ear_front": "rubber_b", "tail_under": "tan_c", "tip": "white_b", "label": "a tricolour collie: black and tan with a white collar, chest, paws and tail tip"},
     "brown_white": {"body": "brown_coat", "under": W, "legs": W, "sock": W, "ruff": W, "chest": W, "blaze": W, "brows": "brown_coat", "muzzle": W, "jaw": W,
                     "ears": "brown_coat", "ear_front": "pink", "tail_under": "brown_coat", "tip": W, "label": "a brown and white collie"},
     "grey_merle":  {"body": "grey_cat", "pattern": ("black", "grey_suit"), "under": W, "legs": "tan", "sock": W, "ruff": W, "chest": W, "blaze": W, "brows": "tan", "muzzle": "grey_cat", "jaw": W,
                     "ears": "black", "ear_front": "grey_suit", "tail_under": "grey_cat", "tip": W, "label": "a blue merle collie"},
     "yellow":      {"body": "golden", "under": "cream", "legs": "golden", "sock": "cream", "ruff": "golden", "chest": "cream", "blaze": "golden", "brows": "golden", "muzzle": "cream", "jaw": "cream",
                     "ears": "tan", "ear_front": "tan", "tail_under": "cream", "tip": "cream", "label": "a plain yellow farm dog"},
-    "brindle":     {"body": "tan", "pattern": ("dark_brown", "brown_coat"), "under": "cream", "legs": "tan", "sock": W, "ruff": "tan", "chest": W, "blaze": "dark_brown", "brows": "tan",
-                    "muzzle": "dark_brown", "jaw": "dark_brown", "ears": "dark_brown", "ear_front": "brown_coat", "tail_under": "tan", "tip": "dark_brown", "label": "a brindle cattle dog"},
+    "brindle":     {"body": "tan", "head": "tan_b", "under": "cream", "legs": "tan", "sock": W, "ruff": "tan", "chest": W, "blaze": "tan_b", "brows": "tan_b", "muzzle": "dark_brown",
+                    "jaw": "dark_brown", "ears": "dark_brown", "ear_front": "brown_coat", "tail_under": "tan", "tip": "tan", "marks": ("tan", "dark_brown", "stripes"), "label": "a brindle collie"},
+    # the blue merle of the site: black blotches, no two sides alike
+    "merle":       {"body": "grey_cat", "under": W, "legs": "grey_cat", "sock": W, "ruff": W, "chest": W, "blaze": W, "brows": "tan", "muzzle": "grey_cat", "jaw": W,
+                    "ears": "black", "ear_front": "grey_suit", "tail_under": "grey_cat", "tip": W, "marks": ("grey_cat", "black", "blotches"), "label": "a blue merle collie with white trim"},
 }
 DEFAULT_SKIN = "black_tan"
 
 
 def _farm_colours(sk):
     x, y = sk.get("pattern", (sk["body"], sk["body"]))
-    return {"A": sk["body"], "X": x, "Y": y, "U": sk["under"], "R": sk["ruff"], "C": sk["chest"], "L": sk["legs"], "S": sk["sock"], "Z": sk["blaze"], "W": sk["brows"], "M": sk["muzzle"],
+    return {"A": sk["body"], "V": sk.get("head", sk["body"]), "X": x, "Y": y, "U": sk["under"], "R": sk["ruff"], "C": sk["chest"], "L": sk["legs"], "S": sk["sock"], "Z": sk["blaze"], "W": sk["brows"], "M": sk["muzzle"],
             "J": sk["jaw"], "E": sk["ears"], "F": sk["ear_front"], "T": sk["body"], "D": sk["tail_under"], "I": sk["tip"]}
 
 
@@ -231,7 +235,11 @@ FARM_DOG = {"ears": "fold", "ear_k": 1.05, "ruff": 1.30, "neck_w": 1.10, "muzzle
 
 def make_farm_dog(name, skin=DEFAULT_SKIN):
     """The farm dog, a collie / shepherd cross, in one of SKINS' coats."""
-    return _dog(name, _dog_drawing(**FARM_DOG), 1.0, _farm_colours(SKINS[skin]), AREAS)
+    sp = _dog(name, _dog_drawing(**FARM_DOG), 1.0, _farm_colours(SKINS[skin]), AREAS)
+    sp["uv_jitter"] = "every face"                                   # the collie's coats swap meshes
+    if "marks" in SKINS[skin]:
+        sp["marks"] = SKINS[skin]["marks"]                           # (the coat's swatch, the marking's, its shape): quadruped_builder paints the chosen faces
+    return sp
 
 
 def make_breed(name, skin, size, **build):
