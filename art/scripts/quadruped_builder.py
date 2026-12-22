@@ -24,6 +24,7 @@ import bmesh
 import bpy
 
 import common
+import leg_weld
 import quadruped_rig
 
 LAST_PARTS = {}                  # the parts of the last animal built (see the end of build)
@@ -96,7 +97,7 @@ def skeleton(sp):
     }
     for kind, leg in (("Front", sp["front"]), ("Hind", sp["hind"])):
         p, (knee, ankle), x, y0 = leg["profile"], leg["joints"], leg["x"], leg["y"]
-        bones[f"{kind}Upper_L"] = (_leg_point(leg, 0), _leg_point(leg, knee))
+        bones[f"{kind}Upper_L"] = (_leg_point(leg, leg.get("root", 0)), _leg_point(leg, knee))        # root: the ring the leg swings from, when the shoulder blade is drawn above it
         bones[f"{kind}Lower_L"] = (_leg_point(leg, knee), _leg_point(leg, ankle))
         bones[f"{kind}Foot_L"] = (_leg_point(leg, ankle), (x, y0 + p[-1][1], 0.0))
     t = [(0, y, z) for z, y, _ in tail]
@@ -202,11 +203,11 @@ def _eyes_and_nose(ctx, sp):
     dx, dy = 1.0 - pos["forward"], pos["forward"]                      # the way the eyes look: out to the side and forward
     norm = hypot(dx, dy)
     dx, dy = dx / norm, dy / norm
-    if "eyes" not in have:
+    if "eyes" not in have and not sp.get("painted_eyes"):
         ctx.make("eyes", lambda bm: [_ball(bm, (s * cx, cy, cz), r) for s in (-1, 1)], lambda c, n: sp.get("eye_colour", "paint_white"), ["Head"], sub=0, smooth=False)
         ctx.make("pupils", lambda bm: [_ball(bm, (s * (cx + dx * 0.62 * r), cy - dy * 0.62 * r, cz), 0.62 * r) for s in (-1, 1)],
                  lambda c, n: sp.get("pupil_colour", "black"), ["Head"], sub=0, smooth=False)
-    if "nose" not in have and "nostrils" not in have:
+    if "nose" not in have and "nostrils" not in have and not sp.get("painted_nose"):
         tip = head[-1]
 
         def nostrils(bm):
@@ -228,6 +229,63 @@ def _jitter_uvs(mesh):
             uv[li].uv = (uv[li].uv[0] + du, uv[li].uv[1] + dv)
 
 
+def _leg_shape(sp, st, kind, s):
+    """The function that builds one leg's mesh: the species' own, or a loft of its profile."""
+    own = sp.get("shapes", {}).get("leg")
+    if own:
+        return lambda bm: own(bm, kind, s)
+    leg, n = sp[kind], sp.get("leg_n", st["leg_n"])
+    return lambda bm: common.loft(bm, [common.ring_z(r[0], s * (leg["x"] + _leg_dx(r)), leg["y"] + r[1], r[2], r[3], n=n) for r in leg["profile"]])
+
+
+def _record_parts(name, objects):
+    """What the parts were, for audit_animals.py: name -> (world vertices, triangles), taken before they are joined into one mesh."""
+    LAST_PARTS.clear()
+    LAST_OPTIONS.clear()
+    for o in objects:
+        o.data.calc_loop_triangles()
+        key = o.name[len(name) + 1:].split(".")[0]
+        LAST_PARTS[key] = ([o.matrix_world @ v.co for v in o.data.vertices], [tuple(t.vertices) for t in o.data.loop_triangles])
+        if "option_group" in o:
+            LAST_OPTIONS[key] = (o["option_group"], o["option"], bool(o["option_default"]))
+
+
+def _pin_leg_top(obj, z, trunk):
+    """The top of a leg drawn up the flank stays in the trunk: weighted by distance it rocks with the leg and comes out of the skin as a slab."""
+    for v in obj.data.vertices:
+        if v.co.z > z:
+            for g in obj.vertex_groups:
+                g.remove([v.index])
+            obj.vertex_groups[trunk].add([v.index], 1.0, "REPLACE")
+
+
+def _pin_paw(obj, below, foot):
+    """The paw follows its foot bone alone, so that it stays flat on the floor however the joints above it bend."""
+    group = obj.vertex_groups[foot]
+    for v in obj.data.vertices:
+        if v.co.z < below:
+            for g in obj.vertex_groups:
+                g.remove([v.index])
+            group.add([v.index], 1.0, "REPLACE")
+
+
+def _make_leg(ctx, sp, st, kind, s):
+    """One leg, weighted to its three bones; a leg drawn up the flank (`root`) also follows the trunk bone it lies on."""
+    K, side = kind.capitalize(), "R" if s < 0 else "L"
+    bones = [f"{K}{p}_{side}" for p in ("Upper", "Lower", "Foot")]
+    root, trunk = sp[kind].get("root"), "Chest" if kind == "front" else "Hips"
+    weld = sp.get("weld", {}).get(kind)
+    if root and not weld:
+        bones.append(trunk)
+    obj = ctx.make(f"leg_{kind}_{side.lower()}", _leg_shape(sp, st, kind, s), sp.get("leg_coat", sp["coat"]), bones)
+    if weld:
+        leg_weld.skin(next(o for o in ctx._parts if o.name.endswith("_body")), obj, weld, bones[0])
+    elif root:
+        _pin_leg_top(obj, sp[kind]["profile"][root][0] + 0.01, trunk)
+    if quadruped_rig.paw_limit(sp["name"]):
+        _pin_paw(obj, max(0.6 * sp[kind]["profile"][sp[kind]["joints"][1]][0], 0.022 / sp.get("scale", 1.0)), bones[2])
+
+
 def build(sp, style="smooth", rig_name=None):
     """Build the species in the given style; returns (mesh object, rig object). Exports nothing."""
     st = STYLES[style]
@@ -235,43 +293,37 @@ def build(sp, style="smooth", rig_name=None):
     common.setup_scene()
     coll = common.fresh_collection(name)
     rig = quadruped_rig.build(rig_name or f"{name}_Rig", skeleton(sp), coll)
+    rig["paw_limit"] = quadruped_rig.paw_limit(sp["name"])
+    rig["stride_share"] = quadruped_rig.stride_share(sp["name"])           # read by quadruped_walk.py
+    rig["idle_trunk"] = quadruped_rig.idle_trunk(sp["name"])
+    rig["tail_swing"], rig["tail_lift"] = quadruped_rig.tail_carry(sp["name"])          # the same
     rig["gait_leg"] = gait_leg(sp)                                   # read by quadruped_walk.py
+    rig["even_walk"] = int(sp.get("even_walk", False))               # the same
     parts, options = [], []
     ctx = Context(name, coll, rig, st, parts, options)
-    side = lambda s: "R" if s < 0 else "L"
 
     # a species can ask for its own number of sides, whatever the style (the farm dog's head and tail need theirs to read as a dog's; they do not follow the style's)
     body_n = sp.get("body_n", st["body_n"])
     head_n, tail_n = sp.get("head_n", st["head_n"]), sp.get("tail_n", st["tail_n"])
-    ctx.make("body", lambda bm: common.loft(bm, _sections(sp, "body", body_n)),
-             sp["coat"], ["Hips", "Spine", "Chest"], sub=st["sub_body"])
-    ctx.make("head", lambda bm: common.loft(bm, _sections(sp, "head", head_n)),
-             sp.get("head_coat", sp["coat"]), ["Chest", "Neck1", "Neck2", "Head"])
+    shapes = sp.get("shapes", {})                                    # a species may build a part's mesh itself (the pets, pet_shapes.py): {"body": build(bm), "head", "tail", "leg": build(bm, kind, side sign)}
+    ctx.make("body", shapes.get("body") or (lambda bm: common.loft(bm, _sections(sp, "body", body_n))),
+             sp["coat"], sp.get("body_bones", ["Hips", "Spine", "Chest"]), sub=st["sub_body"])
+    ctx.make("head", shapes.get("head") or (lambda bm: common.loft(bm, _sections(sp, "head", head_n))),
+             sp.get("head_coat", sp["coat"]), sp.get("head_bones", ["Chest", "Neck1", "Neck2", "Head"]))
     for s in (-1, 1):
         for kind in ("front", "hind"):
-            leg = sp[kind]
-            K = kind.capitalize()
-            ctx.make(f"leg_{kind}_{side(s).lower()}",
-                     lambda bm, l=leg, s=s: common.loft(
-                         bm, [common.ring_z(r[0], s * (l["x"] + _leg_dx(r)), l["y"] + r[1], r[2], r[3], n=sp.get("leg_n", st["leg_n"])) for r in l["profile"]]),
-                     sp.get("leg_coat", sp["coat"]), [f"{K}{p}_{side(s)}" for p in ("Upper", "Lower", "Foot")])
-    ctx.make("tail", lambda bm: common.loft(bm, [common.ring_z(z, 0, y, r, r, n=tail_n) for z, y, r in sp["tail"]]),
+            _make_leg(ctx, sp, st, kind, s)
+    ctx.make("tail", shapes.get("tail") or (lambda bm: common.loft(bm, [common.ring_z(z, 0, y, r, r, n=tail_n) for z, y, r in sp["tail"]])),
              sp.get("tail_coat", sp["coat"]), ["Tail1", "Tail2", "Tail3"], sub=0)
     if "extras" in sp:
         sp["extras"](ctx)
     _eyes_and_nose(ctx, sp)
 
-    # what the parts were, for audit_animals.py: name -> (world vertices, triangles), taken before they are joined into one mesh
-    LAST_PARTS.clear()
-    LAST_OPTIONS.clear()
-    for o in parts + options:
-        o.data.calc_loop_triangles()
-        key = o.name[len(name) + 1:].split(".")[0]
-        LAST_PARTS[key] = ([o.matrix_world @ v.co for v in o.data.vertices], [tuple(t.vertices) for t in o.data.loop_triangles])
-        if "option_group" in o:
-            LAST_OPTIONS[key] = (o["option_group"], o["option"], bool(o["option_default"]))
-
+    _record_parts(name, parts + options)
+    seam = [v.co.copy() for o in parts if sp.get("weld") and "_leg_" in o.name for v in o.data.vertices[:8]]
     mesh = common.join(parts, name)
+    if seam:
+        leg_weld.close_seams(mesh, seam)
     mesh.location = (0, 0, 0)
     if sp.get("uv_jitter"):
         _jitter_uvs(mesh)

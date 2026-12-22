@@ -16,6 +16,8 @@ SOFA_TYPE = "furniture/seating/sofa"
 CAT_TYPE = "animals/pet/cat"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
+BOULDER_TYPE = "nature/rocks/boulder"
+CACTUS_TYPE = "nature/plants/cactus"
 
 LABEL_AND_CAP = "Label and cap"
 SPRINKLES_PART = "Sprinkles and drizzle"
@@ -85,7 +87,7 @@ BUILD = {
     "cars_fresh": {"script": "fresh_site.py",
                    "ids": ["GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01", "GV_Taxi_Yellow_01", "GV_Van_Brown_01", "GV_Police_Sheriff_01", "GV_Ambulance_White_01",
                            "GV_Motorcycle_Red_01", "GV_Tractor_Green_01", "GV_Pickup_Blue_01"]},
-    "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Dart"]}, "ids": ["SH_Scout_01", "SH_Dart_01"]},
+    "ships": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["Scout", "Lander", "Dart"]}, "ids": ["SH_Scout_01", "SH_Lander_01", "SH_Dart_01"]},
     "ship_parts": {"script": SHIPS_PY, "globals": {"SHIP_LIST": ["parts"]},
                        "ids": ["SH_PowerCell_01", "SH_HullPanel_01", "SH_NavCrystal_01", "SH_EngineCoil_01", "SH_ThrusterNozzle_01", "SH_FuelCanister_01", "SH_ShieldEmitter_01",
                             "SH_CommsArray_01", "SH_BlackBox_01", "SH_WarpRingSegment_01", "SH_LandingLeg_01", "SH_ConsoleModule_01", "SH_Beacon_01", "SH_SpecimenJar_01",
@@ -196,6 +198,22 @@ BUILD = {
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
     "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"]},
                   "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
+    "nature_rocks": {"script": "nature_rocks.py", "ids": [
+        "NT_Boulder_01", "NT_Boulder_02", "NT_Boulder_03", "NT_RockCluster_01", "NT_RockCluster_02", "NT_FlatStone_01",
+        "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02", "NT_Stalagmite_01", "NT_Stalagmite_02", "NT_Stalactite_01",
+        "NT_Stalactite_02", "NT_IceBlock_01", "NT_IceBlock_02", "NT_Icicles_01", "NT_Icicles_02"]},
+    "nature_wood": {"script": "nature_wood.py", "ids": [
+        "NT_Log_01", "NT_Log_02", "NT_HollowLog_01", "NT_HollowLog_02", "NT_Stump_01", "NT_Stump_02", "NT_Branch_01",
+        "NT_Branch_02", "NT_LogPile_01", "NT_LogPile_02", "NT_Driftwood_01", "NT_Driftwood_02"]},
+    "nature_fungi": {"script": "nature_fungi.py", "ids": [
+        "NT_FlyAgaric_01", "NT_FlyAgaric_02", "NT_Morel_01", "NT_Morel_02", "NT_BracketFungus_01", "NT_BracketFungus_02",
+        "NT_Puffball_01", "NT_Puffball_02", "NT_MushroomCluster_01", "NT_MushroomCluster_02"]},
+    "nature_plants": {"script": "nature_plants.py", "ids": [
+        "NT_Fern_01", "NT_Fern_02", "NT_Reeds_01", "NT_Reeds_02", "NT_Cattail_01", "NT_Cattail_02", "NT_LilyPad_01",
+        "NT_LilyPad_02"]},
+    "nature_desert": {"script": "nature_desert.py", "ids": [
+        "NT_Cactus_Saguaro_01", "NT_Cactus_Saguaro_02", "NT_Cactus_PricklyPear_01", "NT_Cactus_PricklyPear_02",
+        "NT_Tumbleweed_01", "NT_Tumbleweed_02"]},
 }
 
 
@@ -301,7 +319,7 @@ PAINTS = {
         "Blue": {"set": {"Body": "truck_blue"}}, "Black": {"set": {"Body": "black"}}, "Green": {"set": {"Body": "tractor_green"}}}},
     "GN_Butterfly_01": {"base": "Blue", "parts": {"Wings": "wing_blue"}, "presets": {"Monarch": {"was": "GN_Butterfly_Monarch_01", "set": {"Wings": "#E8922A"}}}},
     "GK_Wall_Window_Barn_01": {"base": "Barn red", "parts": {"Siding": "barn_red"}, "presets": {"Clapboard": {"was": "GK_Wall_Window_Clapboard_01", "set": {"Siding": "#E6E2D6"}}}},
-    # the solid cats of species_pets.CATS (black, orange, grey) are the tabby's mesh with the stripes and the white blocks in the coat's colour (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
+    # the solid cats of species_pets.CATS (black, orange, grey) are offered as the tabby with the stripes and the white blocks in the coat's colour (the generator's own black and grey cats hold their tails differently) (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
     "GN_CatTabby_faceted_01": {"base": "Orange tabby", "parts": {"Stripes": "rust", "Coat": "orange_cat", CAT_PALE: "paint_white"}, "presets": {
         "Grey tabby": {"set": {"Coat": "grey_cat", "Stripes": "grey_suit"}}, "Orange": {"set": {"Stripes": "orange_cat", CAT_PALE: "orange_cat"}},
         "Black": {"set": {"Coat": "black", "Stripes": "black", CAT_PALE: "black"}},
@@ -350,6 +368,123 @@ def _people_paints():
 PAINTS.update(_people_paints())
 
 
+# nature: rocks, cave and ice (the colour table of docs/assets/briefs/nature.md)
+NT_STONE, NT_TOP, NT_WET, NT_LOW, NT_SHEET = "Stone", "Weathered top", "Wet top", "Lower part", "Cream bands"
+
+
+def _paints(base, parts, **presets):
+    """One entry of PAINTS: `presets` are {name: swatches in the order of `parts`}, underscores in a name read as spaces."""
+    return {"base": base, "parts": parts, "presets": {name.replace("_", " "): {"set": dict(zip(parts, swatches))} for name, swatches in presets.items()}}
+
+
+_NT_ROCK = _paints("Granite", {NT_STONE: "rock", NT_TOP: "hair_grey"}, Sandstone=("tan", "stucco"), Slate=("shingle", "fabric_grey"),
+                   Mossy=("rock", "grass"))
+_NT_BEDS = _paints("Sandstone", {"Beds": "tan", "Second beds": "tan_uniform", "Red band": "terracotta"},
+                   Red_rock=("terracotta", "rust", "stucco"), Grey_limestone=("concrete", "fabric_grey", "stucco"))
+_NT_CAVE = _paints("Cream", {NT_STONE: "stucco", NT_WET: "cream", NT_LOW: "laminate"}, White_calcite=("paint_white", "label_white", "linen"),
+                   Grey=("concrete", "hair_grey", "rock"))
+_NT_CURTAIN = _paints("Cream", {NT_STONE: "stucco", NT_SHEET: "cream", "Rust bands": "rust"}, White_calcite=("paint_white", "label_white", "linen"),
+                      Grey=("concrete", "hair_grey", "rock"))
+# (ice has no presets: a see-through swatch is never a paint part, tests/test_paints.py)
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_ROCK, ("Boulder_01", "Boulder_02", "RockCluster_01", "RockCluster_02", "FlatStone_01", "FlatStone_02")),
+    (_NT_BEDS, ("Boulder_03",)), (_NT_CAVE, ("Stalagmite_01", "Stalagmite_02", "Stalactite_01")), (_NT_CURTAIN, ("Stalactite_02",))) for kind in kinds})
+
+# nature: dead wood. Each part is (name, swatch as built, Birch, Pine); a model lists the ones it has
+_NT_BARK = ("Bark", "bark", "linen", "brown_coat")
+_NT_RIDGE = ("Bark ridges", "log", "grey_suit", "leather_brown")
+_NT_CUT = ("Cut wood", "wood_light", "cream", "straw")
+_NT_RINGS = ("Rings", "teddy", "tan", "terracotta")
+_NT_HEART = ("Inside", "dark_brown", "fabric_brown", "wood_dark")
+
+
+def _wood(*parts, mossy=False):
+    """The dead wood templates for the `parts` a model has; `mossy` adds the moss part and a preset overgrown with it."""
+    moss = [("Moss", "grass", "grass", "grass")] if mossy else []
+    rows = [*parts, *moss]
+    presets = {"Birch": [row[2] for row in rows], "Pine": [row[3] for row in rows]}
+    if mossy:
+        presets["Mossy"] = ["grass" if row[0] == "Bark ridges" else "leaf_dark" if row[0] == "Moss" else row[1] for row in rows]
+    return _paints("Oak", {row[0]: row[1] for row in rows}, **presets)
+
+
+_NT_SAWN = _wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS, _NT_HEART)
+_NT_TORN = _wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS)
+_NT_DRIFT = _paints("Silver", {"Wood": "wood_grey", "Grain": "dead_wood"}, Bleached=("hair_grey", "wood_grey"), Dark=("fabric_brown", "dark_brown"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_SAWN, ("Log_01", "Stump_01", "LogPile_01")), (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_RINGS, mossy=True), ("Log_02",)),
+    (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_HEART), ("HollowLog_01", "HollowLog_02")), (_NT_TORN, ("Stump_02",)),
+    (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT), ("Branch_01", "Branch_02")), (_wood(_NT_BARK, _NT_CUT), ("LogPile_02",)),
+    (_NT_DRIFT, ("Driftwood_01", "Driftwood_02"))) for kind in kinds})
+
+# nature: fungi. Each part is (name, swatch as built, then one swatch per preset)
+
+
+def _fungus(base, presets, *rows):
+    """The templates of one fungus: `presets` are the preset names, `rows` (part, swatch as built, swatch in each preset)."""
+    return _paints(base, {row[0]: row[1] for row in rows}, **{name: [row[2 + i] for row in rows] for i, name in enumerate(presets)})
+
+
+_NT_AGARIC = _fungus("Red", ("Yellow", "Orange"), ("Cap", "label_red", "paint_yellow", "food_orange"),
+                     ("Warts and stem", "label_white", "cream", "label_white"), ("Skirt and bands", "linen", "lamp_shade", "linen"),
+                     ("Gills", "siding_grey", "wallpaper", "siding_grey"))
+_NT_MOREL = _fungus("Yellow", ("Black", "Grey"), ("Ridges", "wood_light", "dark_brown", "wallpaper"),
+                    ("Pits", "fabric_brown", "black", "wood_grey"), ("Pit shade", "brown_coat", "hair_black", "dead_wood"),
+                    ("Stem", "cream", "wallpaper", "linen"))
+_NT_CONK = _fungus("Brown", ("Grey", "Red_belted"), ("Shelf centre", "dark_brown", "dead_wood", "black"),
+                   ("Shelf bands", "brown_coat", "wood_grey", "brick"), ("Light band", "tan", "hair_grey", "food_orange"),
+                   ("Rim and underside", "label_white", "linen", "cream"), ("Bark", "bark", "dead_wood", "fabric_brown"))
+_NT_TAIL = _fungus("Brown", ("Grey", "Mossy"), ("Dark bands", "dark_brown", "rock", "leaf_dark"),
+                   ("Brown bands", "brown_coat", "shingle", "plant_green"), ("Tan bands", "tan", "hair_grey", "tan_uniform"),
+                   ("Pale bands", "linen", "linen", "corn_leaf"), ("Rim and underside", "cream", "label_white", "cream"))
+_NT_GIANT = _fungus("White", ("Cream", "Ripe"), ("Skin", "label_white", "cream", "tan"), ("Foot", "linen", "tan", "fabric_brown"),
+                    ("Soil", "dirt", "dirt", "dark_brown"))
+_NT_PUFFS = _fungus("Pale", ("Buff", "Old"), ("Big one", "label_white", "cream", "tan"), ("Middle one", "cream", "laminate", "tan_uniform"),
+                    ("Small one", "linen", "wallpaper", "laminate"), ("Stalks", "stucco", "tan_uniform", "fabric_brown"),
+                    ("Burst one", "brown_coat", "leather_brown", "dark_brown"))
+_NT_HONEY = _fungus("Honey", ("Dark_honey", "Sulphur_tuft"), ("Caps", "golden", "teddy", "lemon"),
+                    ("Tan caps and stems", "tan", "fabric_brown", "apple_yellow"), ("Cap centres", "brown_coat", "dark_brown", "food_orange"),
+                    ("Stems", "straw", "tan_uniform", "lamp_shade"), ("Gills", "linen", "wallpaper", "grape_green"))
+_NT_INK = _fungus("Pale", ("Grey", "Tawny"), ("Caps", "linen", "fabric_grey", "tan"), ("Stems", "label_white", "linen", "cream"),
+                  ("Crowns and scales", "tan", "shingle", "teddy"), ("Ragged edge", "dark_brown", "black", "dark_brown"),
+                  ("Gills", "fabric_brown", "rubber", "brown_coat"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_AGARIC, ("FlyAgaric_01", "FlyAgaric_02")), (_NT_MOREL, ("Morel_01", "Morel_02")), (_NT_CONK, ("BracketFungus_01",)),
+    (_NT_TAIL, ("BracketFungus_02",)), (_NT_GIANT, ("Puffball_01",)), (_NT_PUFFS, ("Puffball_02",)),
+    (_NT_HONEY, ("MushroomCluster_01",)), (_NT_INK, ("MushroomCluster_02",))) for kind in kinds})
+
+# nature: wild plants, cacti and tumbleweeds (same form as the fungi)
+_NT_FERN = _fungus("Green", ("Autumn", "Dry"), ("Fronds", "plant_green", "golden", "tan"),
+                   ("Ribs and undersides", "corn_leaf", "straw", "wood_light"), ("Crown", "brown_coat", "dark_brown", "fabric_brown"))
+_NT_REED = _fungus("Green", ("Autumn", "Dry"), ("Leaves", "plant_green", "golden", "tan"), ("Stems", "corn_leaf", "straw", "wood_light"),
+                   ("Plumes", "fabric_brown", "terracotta", "dead_wood"), ("Plume shade", "brown_coat", "rust", "wood_grey"),
+                   ("Straw", "straw", "tan", "hay"))
+_NT_WINTER = _fungus("Straw", ("Grey", "Brown"), ("Straw", "straw", "wood_grey", "teddy"), ("Dead stems", "tan", "dead_wood", "brown_coat"),
+                     ("Plume tips", "wood_light", "hair_grey", "fabric_brown"))
+_NT_CATTAIL = [("Leaves", "plant_green", "golden", "tan"), ("Pale leaves and stems", "corn_leaf", "straw", "wood_light"),
+               ("Dark leaves", "leaf_dark", "tan", "dead_wood"), ("Spikes", "brown_coat", "dark_brown", "fabric_brown")]
+_NT_LILY = [("Pads", "plant_green", "golden"), ("Veins", "corn_leaf", "straw"), ("Edges", "terracotta", "rust"),
+            ("Undersides", "brown_coat", "dark_brown")]
+_NT_SAGUARO = _fungus("Green", ("Blue_green", "Dry"), ("Ribs", "fabric_green", "tile_green", "tan_uniform"),
+                      ("Grooves", "leaf_dark", "fabric_green", "fabric_brown"), ("Spines", "straw", "cream", "cream"))
+_NT_PADS = [("Pads", "fabric_green", "tile_green", "fabric_green"), ("Pad edges", "leaf_dark", "fabric_green", "leaf_dark"),
+            ("Spines", "straw", "cream", "straw")]
+_NT_WEED = _fungus("Straw", ("Grey", "Brown"), ("Twigs", "straw", "hair_grey", "teddy"), ("Branches", "tan", "wood_grey", "brown_coat"),
+                   ("Old stems", "wood_grey", "dead_wood", "dark_brown"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_FERN, ("Fern_01", "Fern_02")), (_NT_REED, ("Reeds_01",)), (_NT_WINTER, ("Reeds_02",)),
+    (_fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Male spikes", "tan", "wood_light", "wood_grey")), ("Cattail_01",)),
+    (_fungus("Green", ("Autumn", "Dry"), *_NT_CATTAIL, ("Seed fluff", "cream", "linen", "wallpaper")), ("Cattail_02",)),
+    (_fungus("Green", ("Autumn",), *_NT_LILY), ("LilyPad_01",)),
+    (_fungus("Green", ("Autumn",), *_NT_LILY, ("Young leaf shade", "leaf_dark", "tan")), ("LilyPad_02",)),
+    (_NT_SAGUARO, ("Cactus_Saguaro_01", "Cactus_Saguaro_02")),
+    (_fungus("Green", ("Blue_green", "Yellow_fruit"), *_NT_PADS, ("Fruit", "berry_red", "berry_red", "paint_yellow"),
+             ("Old wood", "fabric_brown", "fabric_brown", "fabric_brown")), ("Cactus_PricklyPear_01",)),
+    (_fungus("Green", ("Blue_green",), *(row[:3] for row in _NT_PADS), ("Old wood", "fabric_brown", "fabric_brown")),
+     ("Cactus_PricklyPear_02",)),
+    (_NT_WEED, ("Tumbleweed_01", "Tumbleweed_02"))) for kind in kinds})
+
+
 def _a(id, name, type, tags, group=None):
     ASSETS[id] = {"name": name, "type": type, "tags": tags.split(), "group": group}
     if id[3:-3] in ROTTEN_FOODS and id.startswith("FD_"):
@@ -372,6 +507,7 @@ _a("GV_Motorcycle_01", "Motorcycle", "vehicles/road/motorcycle", "modern red new
 _a("GV_Tractor_01", "Tractor", "vehicles/farm/tractor", "rural farm green red new machine")
 _a("GV_Pickup_01", "Farm pickup", "vehicles/farm/pickup", "rural farm truck blue new")
 _a("SH_Scout_01", "Scout ship", "vehicles/ship/scout", "sci-fi alien ship flying saucer ufo violet glow new")
+_a("SH_Lander_01", "Lander", "vehicles/ship/lander", "sci-fi alien ship lander four legs walk-in new")
 _a("SH_Dart_01", "Dart ship", "vehicles/ship/dart", "sci-fi alien ship flyer fast glow new")
 # sci-fi: alien ship parts, devices and wreckage (the landed ship's interior and its terminals are under vehicles)
 _a("SH_PowerCell_01", "Power cell", "sci-fi/ship-part/power-cell", "glow cylinder energy carriable sci-fi alien ship new")
@@ -709,7 +845,7 @@ _a("GT_Screwdriver_01", "Screwdriver", "tools/hand/screwdriver", "screwdriver ye
 _a("GT_Pliers_01", "Pliers", "tools/hand/pliers", "pliers steel rubber new workshop garage")
 _a("GT_Hoe_01", "Hoe", "tools/garden/hoe", "hoe garden steel wood new farm")
 _a("GT_Spade_01", "Spade", "tools/garden/spade", "spade shovel garden steel wood new farm")
-_a("GT_WateringCan_01", "Watering can", "tools/garden/watering-can", "watering can galvanised garden new farm")
+_a("GT_WateringCan_01", "Watering can", "tools/garden/watering-can", "watering can galvanized garden new farm")
 _a("GT_Plunger_01", "Plunger", "tools/household/plunger", "plunger rubber wood new bathroom kitchen")
 _a("GT_RopeCoil_01", "Rope coil", "tools/workshop/rope-coil", "rope coil tan new barn farm")
 _a("GT_Sawhorse_01", "Sawhorse", "tools/workshop/sawhorse", "sawhorse wood new workshop garage")
@@ -760,6 +896,60 @@ _a("GK_Wall_Window_Barn_01", "Window wall, siding", "building/kit/wall-window", 
 _a("GK_Door_Exterior_01", "Exterior door", "building/kit/door", "classic wood new modular")
 _a("FM_TreeOak_01", "Oak tree", "nature/trees/oak", "rural tree green plant big")
 _a("FM_TreePine_01", "Pine tree", "nature/trees/pine", "rural tree green plant conifer")
+# nature: rocks, wood, fungi and small plants (docs/assets/briefs/nature.md)
+_a("NT_Boulder_01", "Boulder, round", BOULDER_TYPE, "rock stone boulder grey rounded erratic glacial outdoor terrain", "nt-boulder")
+_a("NT_Boulder_02", "Boulder, split", BOULDER_TYPE, "rock stone boulder grey split cracked frost outdoor terrain", "nt-boulder")
+_a("NT_Boulder_03", "Boulder, layered sandstone", BOULDER_TYPE, "rock stone boulder sandstone layered tan desert outdoor terrain", "nt-boulder")
+_a("NT_RockCluster_01", "Field stones", "nature/rocks/cluster", "rock stones cluster grey field pile outdoor terrain", "nt-cluster")
+_a("NT_RockCluster_02", "Rock outcrop", "nature/rocks/cluster", "rock outcrop slabs strata grey mountain outdoor terrain", "nt-cluster")
+_a("NT_FlatStone_01", "Stepping stone", "nature/rocks/flat-stone", "rock stone flat stepping path garden grey outdoor", "nt-flat-stone")
+_a("NT_FlatStone_02", "Flagstones, stacked", "nature/rocks/flat-stone", "rock stone flat flagstone stack paving grey outdoor", "nt-flat-stone")
+_a("NT_Pebbles_01", "River pebbles", "nature/rocks/pebbles", "rock stones pebbles river smooth small quartz outdoor", "nt-pebbles")
+_a("NT_Pebbles_02", "Stone cairn", "nature/rocks/pebbles", "rock stones cairn balanced stack trail marker outdoor", "nt-pebbles")
+_a("NT_Stalagmite_01", "Stalagmite", "nature/cave/stalagmite", "cave stalagmite calcite cream underground terrain", "nt-stalagmite")
+_a("NT_Stalagmite_02", "Stalagmites, group", "nature/cave/stalagmite", "cave stalagmite group flowstone calcite cream underground", "nt-stalagmite")
+_a("NT_Stalactite_01", "Stalactites, group", "nature/cave/stalactite", "cave stalactite ceiling hanging calcite cream underground", "nt-stalactite")
+_a("NT_Stalactite_02", "Stalactite curtain", "nature/cave/stalactite", "cave stalactite curtain bacon banded hanging rust underground", "nt-stalactite")
+_a("NT_IceBlock_01", "Ice block, sawn", "nature/ice/block", "ice block sawn clear glass cold winter icehouse", "nt-ice-block")
+_a("NT_IceBlock_02", "Ice chunk with snow", "nature/ice/block", "ice chunk snow clear glass cold winter frozen", "nt-ice-block")
+_a("NT_Icicles_01", "Icicles, eave row", "nature/ice/icicles", "ice icicles eave row hanging clear glass cold winter", "nt-icicles")
+_a("NT_Icicles_02", "Icicles, bunch", "nature/ice/icicles", "ice icicles bunch frozen drip hanging clear glass cold winter", "nt-icicles")
+_a("NT_Log_01", "Fallen log", "nature/wood/log", "log wood trunk fallen sawn bark forest outdoor", "nt-log")
+_a("NT_Log_02", "Rotting log", "nature/wood/log", "log wood trunk rotting moss splintered bark forest outdoor", "nt-log")
+_a("NT_HollowLog_01", "Hollow log", "nature/wood/hollow-log", "log wood hollow trunk tube den forest outdoor", "nt-hollow-log")
+_a("NT_HollowLog_02", "Hollow log, broken", "nature/wood/hollow-log", "log wood hollow broken trough trunk forest outdoor", "nt-hollow-log")
+_a("NT_Stump_01", "Tree stump, felled", "nature/wood/stump", "stump wood tree felled roots rings forest outdoor", "nt-stump")
+_a("NT_Stump_02", "Tree stump, snapped", "nature/wood/stump", "stump wood tree snapped storm splinters roots forest outdoor", "nt-stump")
+_a("NT_Branch_01", "Fallen limb", "nature/wood/branch", "branch wood limb dead stick fallen forest outdoor", "nt-branch")
+_a("NT_Branch_02", "Forked branch", "nature/wood/branch", "branch wood forked twigs dead stick forest outdoor", "nt-branch")
+_a("NT_LogPile_01", "Firewood rounds, stacked", "nature/wood/log-pile", "firewood wood logs pile stack rounds camp outdoor", "nt-log-pile")
+_a("NT_LogPile_02", "Split firewood heap", "nature/wood/log-pile", "firewood wood split logs heap pile camp fireplace outdoor", "nt-log-pile")
+_a("NT_Driftwood_01", "Driftwood branch", "nature/wood/driftwood", "driftwood wood beach bleached branch grey shore outdoor", "nt-driftwood")
+_a("NT_Driftwood_02", "Driftwood root", "nature/wood/driftwood", "driftwood wood beach bleached root grey shore outdoor", "nt-driftwood")
+_a("NT_FlyAgaric_01", "Fly agaric, grown", "nature/fungi/fly-agaric", "mushroom fungus fly agaric toadstool red cap forest outdoor", "nt-fly-agaric")
+_a("NT_FlyAgaric_02", "Fly agaric, young pair", "nature/fungi/fly-agaric", "mushroom fungus fly agaric toadstool button red forest outdoor", "nt-fly-agaric")
+_a("NT_Morel_01", "Morel", "nature/fungi/morel", "mushroom fungus morel edible honeycomb forest outdoor", "nt-morel")
+_a("NT_Morel_02", "Morels, group of three", "nature/fungi/morel", "mushroom fungus morel edible honeycomb group forest outdoor", "nt-morel")
+_a("NT_BracketFungus_01", "Bracket fungus on a log", "nature/fungi/bracket", "mushroom fungus bracket conk shelf log wood forest outdoor", "nt-bracket")
+_a("NT_BracketFungus_02", "Bracket fungus on a dead trunk", "nature/fungi/bracket", "mushroom fungus bracket turkey tail shelf trunk wood forest outdoor", "nt-bracket")
+_a("NT_Puffball_01", "Giant puffball", "nature/fungi/puffball", "mushroom fungus puffball giant white globe meadow forest outdoor", "nt-puffball")
+_a("NT_Puffball_02", "Puffballs, common", "nature/fungi/puffball", "mushroom fungus puffball group burst forest outdoor", "nt-puffball")
+_a("NT_MushroomCluster_01", "Honey fungus tuft", "nature/fungi/cluster", "mushroom fungus honey cluster tuft forest outdoor", "nt-mushroom-cluster")
+_a("NT_MushroomCluster_02", "Ink caps", "nature/fungi/cluster", "mushroom fungus ink cap cluster bell forest outdoor", "nt-mushroom-cluster")
+_a("NT_Fern_01", "Ostrich fern", "nature/plants/fern", "fern ostrich plant fronds green forest shade outdoor", "nt-fern")
+_a("NT_Fern_02", "Young fern with fiddleheads", "nature/plants/fern", "fern young fiddlehead plant green forest spring outdoor", "nt-fern")
+_a("NT_Reeds_01", "Common reed", "nature/plants/reeds", "reeds grass plume wetland pond marsh water outdoor", "nt-reeds")
+_a("NT_Reeds_02", "Winter reeds", "nature/plants/reeds", "reeds grass dry straw winter wetland marsh outdoor", "nt-reeds")
+_a("NT_Cattail_01", "Cattails", "nature/plants/cattail", "cattail bulrush plant wetland pond marsh water outdoor", "nt-cattail")
+_a("NT_Cattail_02", "Cattails going to seed", "nature/plants/cattail", "cattail bulrush seed fluff wetland pond autumn outdoor", "nt-cattail")
+_a("NT_LilyPad_01", "Lily pads", "nature/plants/lily-pad", "lily pad water pond leaf floating outdoor", "nt-lily-pad")
+_a("NT_LilyPad_02", "Lily pad, curled", "nature/plants/lily-pad", "lily pad water pond leaf floating curled outdoor", "nt-lily-pad")
+_a("NT_Cactus_Saguaro_01", "Saguaro, grown", CACTUS_TYPE, "cactus saguaro desert arms plant west outdoor", "nt-saguaro")
+_a("NT_Cactus_Saguaro_02", "Saguaro, young", CACTUS_TYPE, "cactus saguaro young desert plant west outdoor", "nt-saguaro")
+_a("NT_Cactus_PricklyPear_01", "Prickly pear", CACTUS_TYPE, "cactus prickly pear fruit pads desert plant outdoor", "nt-prickly-pear")
+_a("NT_Cactus_PricklyPear_02", "Prickly pear, creeping", CACTUS_TYPE, "cactus prickly pear low pads desert plant outdoor", "nt-prickly-pear")
+_a("NT_Tumbleweed_01", "Tumbleweed", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs ball outdoor", "nt-tumbleweed")
+_a("NT_Tumbleweed_02", "Tumbleweed, flattened", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs flattened outdoor", "nt-tumbleweed")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================

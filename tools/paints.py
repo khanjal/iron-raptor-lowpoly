@@ -201,24 +201,27 @@ def surface_by_swatch(path):
     return out
 
 
-def auto_parts(path, entries):
+def auto_parts(path, entries, named=()):
     """The colours of a model as `paintable` parts [{part, swatch, hex}], without a catalog entry: the swatches that cover the most surface (not the glowing or
-    see-through ones, not slivers), at most MAX_PARTS, or those art/data/part_lists.json lists for it. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
+    see-through ones, not slivers unless art/data/part_names.json names the area: `named`, swatch names), at most MAX_PARTS, or those art/data/part_lists.json lists for it. The first is the main colour, the one the common presets repaint: the biggest swatch (not skin or hair), unless that is
     black, white or grey and a coloured one covers at least half as much. Recolouring a swatch recolours every face that uses it, which is what a part is here."""
     listed = part_lists().get(Path(path).stem)
     if listed:
         names = [name for name, _ in entries]
         return [{"part": "Main" if i == 0 else part_label(sw), "swatch": names.index(sw), "hex": entries[names.index(sw)][1]} for i, sw in enumerate(listed)]
     area = surface_by_swatch(path)
-    named = part_names().get(Path(path).stem, {})          # a colour part_names.json names is offered however little it covers
+    kept = {*named, *part_names().get(Path(path).stem, {})}          # a colour part_names.json names is offered however little it covers
     total = sum(area.values()) or 1.0
     rows = [(sw, a / total) for sw, a in sorted(area.items(), key=lambda x: -x[1])
-            if sw < len(entries) and not entries[sw][0].startswith(("glow_", "clear_")) and (a / total >= MIN_SHARE or entries[sw][0] in named)]
+            if sw < len(entries) and not entries[sw][0].startswith(("glow_", "clear_")) and (a / total >= MIN_SHARE or entries[sw][0] in kept)]
     if not rows:
         return []
     body = [r for r in rows if not entries[r[0]][0].startswith(("skin", "hair"))] or rows      # a person's main colour is their clothes, not their skin
     main = next((r for r in body if not neutral(entries[r[0]][1]) and r[1] >= body[0][1] / 2), body[0])
-    rows = ([main] + [r for r in rows if r is not main])[:MAX_PARTS]
+    rows = [main] + [r for r in rows if r is not main]
+    names = part_names().get(Path(path).stem, {})
+    seats = [r for r in rows[MAX_PARTS:] if names.get(entries[r[0]][0]) == "Seats"]      # seats can always be painted
+    rows = rows[:MAX_PARTS - len(seats)] + seats
     parts = [{"part": "Main" if i == 0 else part_label(entries[sw][0]), "swatch": sw, "hex": entries[sw][1]} for i, (sw, _) in enumerate(rows)]
     return parts
 
