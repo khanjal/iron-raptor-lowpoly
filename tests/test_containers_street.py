@@ -20,7 +20,9 @@ SUNK = {**{f"GR_{name}_01": -0.15 for name in _SLABS}, "GR_Road_Manhole_01": -1.
 
 # Fence and rail panels that repeat along X, and the pitch their scripts state.
 PITCHES = {"GR_Fence_Picket_01": 2.4, "GR_Fence_Privacy_01": 2.4, "GR_Fence_ChainLink_01": 3.0, "GR_GuardRail_01": 3.8}
-GATES = ("GR_Fence_Picket_Gate_01", "GR_Fence_ChainLink_Gate_01")
+PICKET_GATE = "GR_Fence_Picket_Gate_01"
+GATES = (PICKET_GATE, "GR_Fence_ChainLink_Gate_01")
+RIDERS = {PICKET_GATE: {"Latch": "Gate"}}         # parts that ride on another part, and which
 TURNSTILE = "GR_Turnstile_01"
 GATE, ROTOR = "Gate", "Rotor"
 
@@ -39,7 +41,7 @@ PARTS = {
     "GC_RecyclingBin_01": ("Lid",),
     "GC_ShippingContainer_01": ("DoorLeft", "DoorRight"),
     "GR_CollectionBox_01": ("Hopper", "CollectionDoor"),
-    "GR_Fence_Picket_Gate_01": (GATE,),
+    PICKET_GATE: (GATE, "Latch"),
     "GR_Fence_ChainLink_Gate_01": (GATE,),
     TURNSTILE: (ROTOR,),
     "GR_Road_Manhole_01": ("Cover",),
@@ -111,7 +113,8 @@ class ContainersAndStreet(unittest.TestCase):
         for asset, role, part in moving("hinge"):
             with self.subTest(model=asset["id"], part=role):
                 mesh = mesh_of(asset)
-                self.assertLessEqual(closest_on_line(mesh[""], mesh[role], part), REACH, "the body misses the hinge line")
+                carrier = RIDERS.get(asset["id"], {}).get(role, "")
+                self.assertLessEqual(closest_on_line(mesh[carrier], mesh[role], part), REACH, "what carries it misses the hinge line")
                 self.assertLessEqual(closest_on_line(mesh[role], mesh[role], part), REACH, "the part misses the hinge line")
 
     def test_a_boxs_short_flaps_wait_for_the_long_ones(self):

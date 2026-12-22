@@ -1880,32 +1880,36 @@
  },
  "GR_Road_Straight_01": {
   "$main": "Asphalt",
-  "concrete": "Gutters"
+  "rock": "Gutters"
  },
  "GR_Road_Straight_Worn_01": {
   "$main": "Asphalt",
-  "concrete": "Gutters"
+  "rock": "Gutters"
  },
  "GR_Road_Crosswalk_01": {
   "$main": "Asphalt",
-  "concrete": "Gutters",
+  "rock": "Gutters",
   "paint_white": "Crosswalk bars"
  },
  "GR_Road_Corner_01": {
   "$main": "Asphalt",
-  "concrete": "Gutters"
+  "rock": "Gutters"
  },
  "GR_Road_T_01": {
   "$main": "Asphalt",
-  "concrete": "Gutters"
+  "rock": "Gutters",
+  "concrete": "Paving",
+  "office_grey": "Curb"
  },
  "GR_Road_Crossroads_01": {
   "$main": "Asphalt",
-  "concrete": "Gutters"
+  "rock": "Gutters",
+  "concrete": "Paving",
+  "office_grey": "Curb"
  },
  "GR_Road_Manhole_01": {
   "$main": "Asphalt",
-  "concrete": "Gutters",
+  "rock": "Gutters",
   "brick": "Shaft brick",
   "fabric_grey": "Cover frame"
  },

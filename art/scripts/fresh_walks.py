@@ -21,7 +21,6 @@ Parts (size w x d x h m; where; what it sits on):
 
 from math import cos, isclose, pi, sin
 from pathlib import Path
-import random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -174,10 +173,9 @@ GRAVEL, TRACK, GRASS, BLADE = "wood_grey", "hair_grey", "grass", "leaf_dark"
 def _stones(rng, marks, count):
     """Stray stones as colour, clear of the slab's ends."""
     for _ in range(count):
-        # seeded modelling variation, not security
-        x, y = rng.uniform(-1.44, 1.44), rng.uniform(-1.44, 1.44)  # NOSONAR
-        colour = rng.choice(("rock", "concrete", "fur_grey", "tan_uniform"))  # NOSONAR
-        marks.append((colour, inlay.regular(3 + rng.randrange(3), rng.uniform(0.018, 0.045), x, y, turn=rng.uniform(0, 120))))  # NOSONAR
+        x, y = rng.uniform(-1.44, 1.44), rng.uniform(-1.44, 1.44)
+        colour = rng.choice(("rock", "concrete", "fur_grey", "tan_uniform"))
+        marks.append((colour, inlay.regular(3 + rng.below(3), rng.uniform(0.018, 0.045), x, y, turn=rng.uniform(0, 120))))
 
 
 def _ragged(rng, x, half):
@@ -185,8 +183,7 @@ def _ragged(rng, x, half):
     ys = [-1.5 + 0.25 * k for k in range(13)]
     edges = []
     for side in (-1, 1):
-        # seeded modelling variation, not security
-        edges.append([(x + side * half + (rng.uniform(-0.05, 0.05) if 0 < k < 12 else 0.0), y) for k, y in enumerate(ys)])  # NOSONAR
+        edges.append([(x + side * half + (rng.uniform(-0.05, 0.05) if 0 < k < 12 else 0.0), y) for k, y in enumerate(ys)])
     return edges[1] + edges[0][::-1]
 
 
@@ -206,15 +203,14 @@ def _tuft(p, x, y, size, turn):
 @piece("Drive_Gravel")
 def gravel():
     p = Prop("GR_Drive_Gravel_01")
-    rng = random.Random(7)  # NOSONAR: seeded modelling variation
+    rng = road.Scatter(7)
     marks = [(TRACK, _ragged(rng, x, 0.28)) for x in (-0.8, 0.8)]
     marks.append((GRASS, _ragged(rng, 0.0, 0.27)))
     _stones(rng, marks, 90)
     inlay.slab(p, GRAVEL, inlay.rect(-1.5, -1.5, 1.5, 1.5), lambda x, y: Vector((x, y, 0.0)), road.SLAB, marks=marks)
     for k in range(30):
-        # seeded modelling variation, not security
-        x, y = rng.uniform(-0.2, 0.2), -1.4 + 2.8 * (k + rng.uniform(0.2, 0.8)) / 30  # NOSONAR
-        _tuft(p, x, y, rng.uniform(0.07, 0.11), rng.uniform(0.0, 2.0))  # NOSONAR
+        x, y = rng.uniform(-0.2, 0.2), -1.4 + 2.8 * (k + rng.uniform(0.2, 0.8)) / 30
+        _tuft(p, x, y, rng.uniform(0.07, 0.11), rng.uniform(0.0, 2.0))
     return p
 
 

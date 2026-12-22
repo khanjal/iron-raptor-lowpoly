@@ -19,7 +19,6 @@ Parts (size w x d x h m; where; what it sits on):
 """
 
 from pathlib import Path
-import random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -47,11 +46,10 @@ STONE_COUNT, TIE_WIDE = 94, 0.23
 
 def _pebble(p, rng, x, y, radius):
     """A low rounded stone of five or six sides with a flat top, its foot sunk into the bed."""
-    # seeded modelling variation, not security
-    sides = 5 + rng.randrange(2)  # NOSONAR
-    turn = rng.uniform(0.0, 360.0)  # NOSONAR
-    high = radius * rng.uniform(0.3, 0.45)  # NOSONAR
-    colour = rng.choice(STONES)  # NOSONAR
+    sides = 5 + rng.below(2)
+    turn = rng.uniform(0.0, 360.0)
+    high = radius * rng.uniform(0.3, 0.45)
+    colour = rng.choice(STONES)
     foot = inlay.ring(sides, radius, BALLAST_TOP - 0.008, x, y, turn)
     top = inlay.ring(sides, radius * 0.62, BALLAST_TOP + high, x, y, turn)
     inlay.shell(p, [foot, top], lambda i, k: colour)
@@ -69,13 +67,12 @@ def _clear(x, y, radius, placed):
 def _ballast(p):
     bed = [(-BALLAST_FOOT, 0.0), (BALLAST_FOOT, 0.0), (BALLAST_HEAD, BALLAST_TOP), (-BALLAST_HEAD, BALLAST_TOP)]
     road.extrude(p, road.along_y(bed, (-TRACK_HALF, TRACK_HALF)), lambda i, k: BED)
-    rng = random.Random(11)  # NOSONAR: seeded modelling variation
+    rng = road.Scatter(11)
     placed = []
     while len(placed) < STONE_COUNT:
-        # seeded modelling variation, not security
-        radius = rng.uniform(0.04, 0.07)  # NOSONAR
-        x = rng.uniform(radius - 1.5, 1.5 - radius)  # NOSONAR
-        y = rng.uniform(radius - TRACK_HALF, TRACK_HALF - radius)  # NOSONAR
+        radius = rng.uniform(0.04, 0.07)
+        x = rng.uniform(radius - 1.5, 1.5 - radius)
+        y = rng.uniform(radius - TRACK_HALF, TRACK_HALF - radius)
         if _clear(x, y, radius, placed):
             placed.append((x, y, radius))
             _pebble(p, rng, x, y, radius)

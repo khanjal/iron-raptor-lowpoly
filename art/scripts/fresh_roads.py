@@ -126,8 +126,8 @@ def _curve_dash(start):
 def corner():
     p = Prop("GR_Road_Corner_01")
     length = (INNER + OUTER) / 2 * pi / 2
-    marks = [(road.CONCRETE, _sector(INNER, INNER + road.GUTTER, 90, 180, road.ARC_STEPS)),
-             (road.CONCRETE, _sector(OUTER - road.GUTTER, OUTER, 90, 180, road.ARC_STEPS)),
+    marks = [(road.GUTTER_COLOUR, _sector(INNER, INNER + road.GUTTER, 90, 180, road.ARC_STEPS)),
+             (road.GUTTER_COLOUR, _sector(OUTER - road.GUTTER, OUTER, 90, 180, road.ARC_STEPS)),
              _curve_dash(END_GAP), _curve_dash(length - END_GAP - DASH_ON_CURVE)]
     road.road(p, _sector(INNER, OUTER, 90, 180, road.ARC_STEPS), marks)
     return p
@@ -154,7 +154,7 @@ class Corner:
         return points
 
     def gutter(self):
-        return (road.CONCRETE, self.line(0.0) + self.line(road.GUTTER)[::-1])
+        return (road.GUTTER_COLOUR, self.line(0.0) + self.line(road.GUTTER)[::-1])
 
     def walk(self, p):
         """The sidewalk round the corner, against the curb line."""
@@ -188,7 +188,7 @@ def t_junction():
     west, east = [Corner(sx, -1, -1.5, -4.5, sx * 6.0) for sx in (-1, 1)]
     outline = east.line(0.0) + [(6.0, 4.5), (-6.0, 4.5)] + west.line(0.0)[::-1]
     middle = 1.5
-    marks = [east.gutter(), west.gutter(), (road.CONCRETE, inlay.rect(-6.0, 4.5 - road.GUTTER, 6.0, 4.5))]
+    marks = [east.gutter(), west.gutter(), (road.GUTTER_COLOUR, inlay.rect(-6.0, 4.5 - road.GUTTER, 6.0, 4.5))]
     marks += [(road.YELLOW, inlay.rect(x - road.DASH_LENGTH / 2, middle - road.DASH_WIDTH / 2,
                                        x + road.DASH_LENGTH / 2, middle + road.DASH_WIDTH / 2)) for x in (-3.0, 3.0)]
     marks.append((road.WHITE, inlay.rect(0.0, -2.1, road.ASPHALT_HALF, -2.1 + road.STOP_WIDTH)))
@@ -324,7 +324,7 @@ def rail_crossing():
     gap = PANEL + 0.6
     for side in (-1, 1):
         y0, y1 = sorted((side * PANEL, side * 3.0))
-        marks = [(road.CONCRETE, inlay.rect(a, y0, a + road.GUTTER, y1)) for a in (-road.ROAD_HALF, road.ASPHALT_HALF)]
+        marks = [(road.GUTTER_COLOUR, inlay.rect(a, y0, a + road.GUTTER, y1)) for a in (-road.ROAD_HALF, road.ASPHALT_HALF)]
         a, b = sorted((side * gap, side * (gap + road.STOP_WIDTH)))
         x0, x1 = sorted((0.0, -side * road.ASPHALT_HALF))
         marks.append((road.WHITE, inlay.rect(x0, a, x1, b)))

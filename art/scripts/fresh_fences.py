@@ -18,7 +18,7 @@ from mathutils import Vector
 
 WHITE, IRON, GALV, BOARD, RAIL, DARK = "paint_white", "metal_dark", "metal_galv", "wood_light", "wood_dark", "shadow"
 HINGE = "hinge"
-GATE, LATCH_SWING = "Gate", -90
+GATE, GATE_SWING = "Gate", -90
 
 PIECES, piece = lib.registry()
 
@@ -43,10 +43,11 @@ def picket_fence():
     """Pointed pickets in front of two rails let into two capped posts (pitch 2.4 m)."""
     p = Prop("GR_Fence_Picket_01")
     posts = (-0.6, 0.6)
-    for k in range(20):
-        x = -1.14 + 0.12 * k
-        if all(abs(x - at) > 0.08 for at in posts):     # no picket across a post: it stands in a gap of the row
-            _picket(p, x, -0.038, -0.02)
+    gap = (1.2 - 0.09 - 8 * 0.07) / 9                   # eight pickets between two posts, the same gap between any two uprights
+    for k in range(8):
+        x = 0.6 + 0.045 + gap + 0.035 + (0.07 + gap) * k                # the bay across the joint: half of it at either end
+        _picket(p, x if x < 1.2 else x - 2.4, -0.038, -0.02)
+        _picket(p, x - 1.2, -0.038, -0.02)
     for z in (0.25, 0.7):
         block(p, WHITE, (-1.2, -0.022, z - 0.045), (1.2, 0.022, z + 0.045))
     for x in posts:
@@ -62,7 +63,7 @@ def _picket_hinge(p, z):
     px, py = _PIVOT
     lathe(p, IRON, [(z - 0.03, 0.009), (z, 0.009)], centre=(px, py), n=8)
     block(p, IRON, (px - 0.03, py + 0.002, z - 0.03), (px - 0.004, -0.043, z - 0.006))
-    with p.part(GATE, pivot=(px, py, 0.475), kind=HINGE, axis="z", limit=LATCH_SWING):
+    with p.part(GATE, pivot=(px, py, 0.475), kind=HINGE, axis="z", limit=GATE_SWING):
         lathe(p, IRON, [(z - 0.001, 0.009), (z + 0.04, 0.009)], centre=(px, py), n=8)
         block(p, IRON, (px, -0.054, z), (-0.19, -0.047, z + 0.038), cut=0.002)
 
@@ -78,19 +79,22 @@ def _picket_leaf(p):
 
 @piece("Picket_Gate")
 def picket_gate():
-    """A braced picket gate on two strap hinges between its own posts, a latch bar dropping onto a keeper."""
+    """A braced picket gate on two strap hinges between its own posts. Its latch bar turns on a plate on the gate and drops behind the
+    keeper's upstand, so it has to be lifted (the part `Latch`, riding on the gate) before the gate can swing."""
     p = Prop("GR_Fence_Picket_Gate_01")
     for x in (-0.545, 0.545):
         _square_post(p, WHITE, x, 1.0, front=-0.045)
     px, py = _PIVOT
-    with p.part(GATE, pivot=(px, py, 0.475), kind=HINGE, axis="z", limit=LATCH_SWING):
+    with p.part(GATE, pivot=(px, py, 0.475), kind=HINGE, axis="z", limit=GATE_SWING, under=("Latch",)):
         _picket_leaf(p)
-        block(p, IRON, (0.38, -0.057, 0.745), (0.525, -0.047, 0.77), cut=0.002)
-        block(p, IRON, (0.4, -0.063, 0.735), (0.43, -0.047, 0.78), cut=0.003)
+        block(p, IRON, (0.39, -0.052, 0.73), (0.44, -0.047, 0.785), cut=0.002)
+    with p.part("Latch", pivot=(0.415, -0.056, 0.7575), kind=HINGE, axis="y", limit=-35, on=GATE):
+        block(p, IRON, (0.35, -0.06, 0.746), (0.535, -0.052, 0.769), cut=0.002)
+        lib.tube(p, IRON, "y", [(-0.064, 0.009, 0.009, 0.415, 0.7575), (-0.0515, 0.009, 0.009, 0.415, 0.7575)], n=8)
     for z in (0.22, 0.68):
         _picket_hinge(p, z)
-    block(p, IRON, (0.503, -0.062, 0.72), (0.53, -0.043, 0.745), cut=0.002)
-    block(p, IRON, (0.515, -0.062, 0.74), (0.53, -0.055, 0.79))
+    block(p, IRON, (0.51, -0.07, 0.72), (0.54, -0.043, 0.745), cut=0.002)
+    block(p, IRON, (0.51, -0.07, 0.74), (0.54, -0.062, 0.785), cut=0.002)
     return p
 
 
@@ -164,7 +168,7 @@ def _chain_hinge(p, z):
     lathe(p, IRON, [(z - 0.04, 0.042), (z, 0.042)], centre=(-_CHAIN_POST, 0.0), n=10)
     inlay.bar(p, IRON, [(-0.672, -0.016, z - 0.02), (px, py, z - 0.02)], 0.011)
     lathe(p, IRON, [(z - 0.03, 0.01), (z, 0.01)], centre=(px, py), n=8)
-    with p.part(GATE, pivot=(px, py, 0.92), kind=HINGE, axis="z", limit=LATCH_SWING):
+    with p.part(GATE, pivot=(px, py, 0.92), kind=HINGE, axis="z", limit=GATE_SWING):
         lathe(p, IRON, [(z - 0.001, 0.012), (z + 0.04, 0.012)], centre=(px, py), n=8)
         lathe(p, IRON, [(z + 0.038, 0.0045), (z + 0.11, 0.0045)], centre=(px, py), n=8)      # the top of the hinge pin
         inlay.bar(p, IRON, [(px, py, z + 0.02), (-0.595, 0.0, z + 0.02)], 0.011)
@@ -173,7 +177,7 @@ def _chain_hinge(p, z):
 def _fork_latch(p, z):
     """A fork on the gate, one prong above and one below a catch tab on the latch post."""
     for z0 in (z - 0.02, z + 0.006):
-        block(p, IRON, (0.6, -0.012, z0), (0.652, 0.012, z0 + 0.014))
+        block(p, IRON, (0.6, -0.012, z0), (0.646, 0.012, z0 + 0.014))
     block(p, IRON, (0.575, -0.028, z - 0.03), (0.605, 0.028, z + 0.03), cut=0.004)
 
 
@@ -187,7 +191,7 @@ def chain_link_gate():
     outline = [(x0 + cut, z0), (x1 - cut, z0), (x1, z0 + cut), (x1, z1 - cut), (x1 - cut, z1), (x0 + cut, z1),
                (x0, z1 - cut), (x0, z0 + cut)]
     px, py = _CHAIN_PIVOT
-    with p.part(GATE, pivot=(px, py, 0.92), kind=HINGE, axis="z", limit=LATCH_SWING):
+    with p.part(GATE, pivot=(px, py, 0.92), kind=HINGE, axis="z", limit=GATE_SWING):
         sweep(p, GALV, [(u, 0.0, v) for u, v in outline], 0.02, n=8, closed=True)
         _mesh(p, outline, 0.11)
         _fork_latch(p, 1.0)

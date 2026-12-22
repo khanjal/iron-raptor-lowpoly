@@ -7,7 +7,7 @@ import json
 import math
 import unittest
 
-from tests.test_containers_street import HUNG, SUNK, mesh_of, pieces
+from tests.test_containers_street import HUNG, PICKET_GATE, RIDERS, SUNK, mesh_of, pieces
 from tests.test_flush_marks import triangles as coloured
 from tests.test_furniture_hinges import ROOT, dot, near, sub
 from tests.test_outdoor_doors import THROUGH, meet, pierces, posed, prepared, shifted
@@ -15,6 +15,7 @@ from tools import paints
 
 TOUCH = 0.001                       # m: pieces nearer than this are joined, and so is what is this near the floor
 STEPS = (0.025, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 0.75, 1.0)
+MOVES = (0.0, 0.002, 0.006, 0.012, 0.024)       # m: how far the part's far edge has moved; a latch or a catch is passed within these
 KNUCKLE = 0.02                      # m: round its hinge line a part turns inside the knuckles, and a cardboard flap bends
 NAMES = [name for name, _ in paints.palette_entries()]
 # Each sign: the height of its middle, and a point beside and above it with the colour there, which is another one where that point lands
@@ -123,10 +124,25 @@ def spec_of(asset):
     return json.loads(path.read_text(encoding="utf-8"))["parts"]
 
 
-def surroundings(meshes, spec, role):
+def surroundings(meshes, spec, role, riders=()):
     """The body and the other parts as they are while `role` moves: shut, except those lying over it, which are open."""
     over = spec[role].get("under", ())
-    return meshes[""] + [t for other, tris in meshes.items() if other not in ("", role) for t in posed(tris, spec[other], float(other in over))]
+    return meshes[""] + [t for other, tris in meshes.items() if other not in ("", role, *riders)
+                         for t in posed(tris, spec[other], float(other in over))]
+
+
+def riding(meshes, spec, role, riders):
+    """The part with what rides on it, each rider open if the part has to wait for it."""
+    over = spec[role].get("under", ())
+    return meshes[role] + [t for other in riders for t in posed(meshes[other], spec[other], float(other in over))]
+
+
+def early(part, entry):
+    """The shares of its travel at which the part's far edge has moved by each of MOVES."""
+    travel = abs(entry["limit"])
+    if entry["kind"] == "hinge":
+        travel = math.radians(travel) * max(off_hinge(p, entry) for tri in part for p in tri)
+    return [move / travel for move in MOVES if move < travel]
 
 
 def cuts(one, other):
@@ -154,7 +170,7 @@ def off_hinge(point, entry):
 def crossings(part, others, entry):
     """How far along its travel (0..1) the part goes through what is round it, its knuckles about their own pin aside."""
     found = []
-    for step in STEPS:
+    for step in (*early(part, entry), *STEPS):
         mine = [t for t in map(prepared, posed(part, entry, step)) if t]
         zone = [tuple(pick(t[side][k] for t in mine) for k in range(3)) for side, pick in enumerate((min, max))]
         theirs = [t for t in map(prepared, beside(others, zone)) if t]
@@ -205,7 +221,9 @@ class StreetJoints(unittest.TestCase):
                 if entry["kind"] == "spin":
                     continue                        # a rotor has no travel; its own test turns it all the way round
                 with self.subTest(model=aid, part=role):
-                    self.assertEqual(crossings(meshes[role], surroundings(meshes, spec, role), entry), [], "shares of its travel at which it crosses")
+                    riders = [r for r, carrier in RIDERS.get(aid, {}).items() if carrier == role]
+                    mine, others = riding(meshes, spec, role, riders), surroundings(meshes, spec, role, riders)
+                    self.assertEqual(crossings(mine, others, entry), [], "shares of its travel at which it crosses")
 
     def test_signs_are_the_right_way_up_and_round(self):
         for model, (axis_height, x, up, colour) in SIGNS.items():
@@ -228,6 +246,19 @@ class StreetJoints(unittest.TestCase):
         spec = spec_of(pieces()["GC_RecyclingBin_01"])
         cart = self.meshes["GC_RecyclingBin_01"]
         self.assertEqual(crossings(cart["Lid"], cart[""], dict(spec["Lid"], limit=-235)), [1.0])
+
+    def test_a_gate_with_its_latch_down_is_caught(self):
+        spec, meshes = spec_of(pieces()[PICKET_GATE]), self.meshes[PICKET_GATE]
+        self.assertTrue(crossings(meshes["Gate"] + meshes["Latch"], meshes[""], spec["Gate"]), "the keeper does not hold the latch")
+
+    def test_pickets_stand_evenly_across_the_joint(self):
+        tris = self.meshes["GR_Fence_Picket_01"][""]
+        spans = sorted((min(p[0] for t in s for p in t), max(p[0] for t in s for p in t)) for s in shells(tris)
+                       if max(p[2] for t in s for p in t) - min(p[2] for t in s for p in t) > 0.8)
+        spans.append((spans[0][0] + 2.4, spans[0][1] + 2.4))
+        gaps = [b[0] - a[1] for a, b in zip(spans, spans[1:])]
+        self.assertEqual(len(gaps), 18)
+        self.assertLess(max(gaps) - min(gaps), 0.001)
 
 
 if __name__ == "__main__":

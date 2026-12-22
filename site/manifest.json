@@ -31135,11 +31135,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 772,
+   "triangles": 848,
    "size": [
     1.2,
     1.0,
-    0.122
+    0.125
    ],
    "glb": "models/GR_Fence_Picket_Gate_01.glb",
    "thumb": "thumbs/GR_Fence_Picket_Gate_01.png",
@@ -31157,6 +31157,24 @@
       0.058
      ],
      "limit": -90,
+     "rest": 0.0,
+     "under": [
+      "Latch"
+     ]
+    },
+    "Latch": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.415,
+      0.7575,
+      0.056
+     ],
+     "limit": -35,
      "rest": 0.0
     }
    },
@@ -32151,10 +32169,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2192,
+   "triangles": 2296,
    "size": [
     3.0,
-    0.26,
+    0.259,
     3.0
    ],
    "glb": "models/GR_Drive_Gravel_01.glb",
@@ -32995,7 +33013,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1871,
+   "triangles": 1874,
    "size": [
     3.6,
     0.425,
@@ -33068,8 +33086,8 @@
     },
     {
      "part": "Gutters",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "swatch": 53,
+     "hex": "#8A8A85"
     }
    ]
   },
@@ -33106,9 +33124,19 @@
      "hex": "#5B5F66"
     },
     {
-     "part": "Gutters",
+     "part": "Paving",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
     }
    ]
   },
@@ -33152,8 +33180,8 @@
     },
     {
      "part": "Gutters",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "swatch": 53,
+     "hex": "#8A8A85"
     }
    ]
   },
@@ -33214,8 +33242,8 @@
     },
     {
      "part": "Gutters",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "swatch": 53,
+     "hex": "#8A8A85"
     },
     {
      "part": "Cover frame",
@@ -33303,8 +33331,8 @@
     },
     {
      "part": "Gutters",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "swatch": 53,
+     "hex": "#8A8A85"
     }
    ]
   },
@@ -33342,8 +33370,8 @@
     },
     {
      "part": "Gutters",
-     "swatch": 46,
-     "hex": "#9A9A94"
+     "swatch": 53,
+     "hex": "#8A8A85"
     }
    ]
   },
@@ -33380,9 +33408,19 @@
      "hex": "#5B5F66"
     },
     {
-     "part": "Gutters",
+     "part": "Paving",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Gutters",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Curb",
+     "swatch": 129,
+     "hex": "#B8BBBE"
     }
    ]
   },

@@ -16,6 +16,7 @@ from mathutils import Vector
 
 ASPHALT, CONCRETE, CURB, SEAM, WHITE, YELLOW = "shingle", "concrete", "office_grey", "grey_suit", "paint_white", "paint_yellow"
 RUBBER, IRON, BLACK = "rubber", "metal_dark", "black"
+GUTTER_COLOUR = "rock"          # a shade darker than the paving, and a swatch of its own: the two are painted apart
 RAIL_SIDE, RAIL_TOP_COLOUR = "rust_dark", "metal_galv"
 
 SLAB = 0.15                     # thickness of the road and depth of a sidewalk below the road's top
@@ -43,11 +44,30 @@ def walk_colour(d):
     return SEAM if d < CURB_WIDTH + JOINT else CONCRETE
 
 
+# ===== Repeatable variation =====================================================================================
+class Scatter:
+    """Numbers that look scattered and are the same in every build (a linear congruential sequence): for stones and ragged edges."""
+
+    def __init__(self, seed):
+        self.state = seed
+
+    def uniform(self, low, high):
+        self.state = (self.state * 1664525 + 1013904223) % 2 ** 32
+        return low + (high - low) * self.state / 2 ** 32
+
+    def below(self, count):
+        """A whole number from 0 to count - 1."""
+        return int(self.uniform(0, count))
+
+    def choice(self, options):
+        return options[self.below(len(options))]
+
+
 # ===== Road lines and slab ======================================================================================
 def gutters(length):
     """The two gutter strips of a straight road along Y."""
-    return [(CONCRETE, inlay.rect(side * ASPHALT_HALF if side > 0 else -ROAD_HALF, -length / 2,
-                                  ROAD_HALF if side > 0 else -ASPHALT_HALF, length / 2)) for side in (-1, 1)]
+    return [(GUTTER_COLOUR, inlay.rect(side * ASPHALT_HALF if side > 0 else -ROAD_HALF, -length / 2,
+                                       ROAD_HALF if side > 0 else -ASPHALT_HALF, length / 2)) for side in (-1, 1)]
 
 
 def dash(y0=-DASH_LENGTH / 2, y1=DASH_LENGTH / 2, x=0.0):

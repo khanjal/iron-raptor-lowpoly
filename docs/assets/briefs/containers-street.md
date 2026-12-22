@@ -121,7 +121,7 @@ The owner asked for more of both issues (2026-12-21). The same rules hold. Built
 | `GR_CrowdBarrier_01` | 2.3 x 0.6 x 1.1 | bent-tube frame, thin uprights, flat feet, hooks at the ends | - |
 | `GR_Bollard_Classic_01` | 0.28 dia x 1.0 | turned iron bollard with a ball top and a ring for a chain | - |
 | `GR_Bollards_Chain_01` | 2.2 long | two posts with a sagging chain of real links | - |
-| `GR_Fence_Picket_01`, `_Picket_Gate_01` | 2.4 x 1.0; 1.0 | pointed pickets on two rails, posts with caps; braced gate | `Gate` hinge |
+| `GR_Fence_Picket_01`, `_Picket_Gate_01` | 2.4 x 1.0; 1.0 | pointed pickets on two rails, evenly spaced between the posts and across the joint, posts with caps; braced gate, its latch bar lifting out of a keeper before it can swing | `Gate` hinge, `Latch` hinge riding on it |
 | `GR_Fence_ChainLink_01`, `_ChainLink_Gate_01` | 3.0 x 1.8; 1.2 | see-through diamond wire in a pipe frame | `Gate` hinge |
 | `GR_Fence_Privacy_01` | 2.4 x 1.8 | boards on rails, capped posts, slightly uneven tops | - |
 | `GR_GuardRail_01` | 3.8 x 0.35 x 0.75 | two-wave steel beam bolted to blocks on posts | - |
@@ -149,7 +149,7 @@ Checked first: `art/scripts/ground.py` has seven older road pieces (`GI_Road_*`,
 | `GR_Road_Manhole_01` | 6 x 6 | straight road with a round brick shaft 0.61 wide and 1.5 deep, iron rungs, hinged cover | `Cover` hinge |
 | `GR_Road_RailCrossing_01` | 6 x 6 | road over a track along X: rail heads level with the road, slots beside them, rubber panels, a stop line each side | - |
 | `GR_Sidewalk_01` | 1.5 x 3 | curb, two slabs with joints | - |
-| `GR_Sidewalk_Ramp_01` | 1.5 x 3 | dropped curb: 1.2 m ramp with sloped sides and a yellow panel of studs drawn in the surface | - |
+| `GR_Sidewalk_Ramp_01` | 1.5 x 3 | dropped curb: 1.2 m ramp with sloped sides and a yellow panel of studs drawn in the surface. It rises 1:8.6, steeper than the 1:12 of a new ramp: 0.14 m at 1:12 takes 1.68 m, more than the 1.5 m walk is deep, and a level strip has to stay behind it | - |
 | `GR_Sidewalk_Driveway_01` | 1.5 x 6 | the walk dips to a 3 m wide driveway apron | - |
 | `GR_Sidewalk_Inner_01`, `GR_Sidewalk_Outer_01` | radius 1.5 to 3; 9 to 10.5 | quarter rings for the road corner, joints on the radius | - |
 | `GR_Sidewalk_Drain_01` | 1.5 x 3 | storm inlet: a real opening under the curb with a chamber behind, iron plate on top | - |
