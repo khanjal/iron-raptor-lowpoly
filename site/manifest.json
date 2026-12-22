@@ -87141,6 +87141,152 @@
    ]
   },
   {
+   "id": "NT_ConiferFar_01",
+   "name": "Spruce, distant",
+   "type": "nature/trees/spruce",
+   "tags": [
+    "blue-spruce",
+    "conifer",
+    "distant",
+    "dry",
+    "evergreen",
+    "forest",
+    "green",
+    "lod",
+    "nature",
+    "outdoor",
+    "spruce",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 38,
+   "size": [
+    3.69,
+    10.5,
+    3.605
+   ],
+   "glb": "models/NT_ConiferFar_01.glb",
+   "thumb": "thumbs/NT_ConiferFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Conifer_01"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue spruce",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "78": "#7FA98A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#7A5A44",
+     "swap": {
+      "52": "#7A5A44",
+      "78": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Conifer_01",
+   "name": "Spruce",
+   "type": "nature/trees/spruce",
+   "tags": [
+    "blue-spruce",
+    "conifer",
+    "dry",
+    "evergreen",
+    "forest",
+    "green",
+    "nature",
+    "outdoor",
+    "spruce",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 358,
+   "size": [
+    3.99,
+    10.5,
+    4.021
+   ],
+   "glb": "models/NT_Conifer_01.glb",
+   "thumb": "thumbs/NT_Conifer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_ConiferFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Needle tips",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue spruce",
+     "hex": "#5E7F5A",
+     "swap": {
+      "52": "#5E7F5A",
+      "78": "#7FA98A"
+     }
+    },
+    {
+     "name": "Dry",
+     "hex": "#7A5A44",
+     "swap": {
+      "52": "#7A5A44",
+      "78": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_BeaverDam_01",
    "name": "Beaver dam",
    "type": "nature/water/beaver-dam",

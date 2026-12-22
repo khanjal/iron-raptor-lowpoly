@@ -1640,3 +1640,12 @@ BUILD.update(catalog_terrain.BUILD_TERRAIN)
 PAINTS.update(catalog_terrain.PAINTS_TERRAIN)
 for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Farm extras (tools/catalog_farm.py) =============================================================================
+import catalog_farm  # noqa: E402
+
+BUILD.update(catalog_farm.BUILD_FARM)
+PAINTS.update(catalog_farm.PAINTS_FARM)
+for _id, _r in catalog_farm.ASSETS_FARM.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
