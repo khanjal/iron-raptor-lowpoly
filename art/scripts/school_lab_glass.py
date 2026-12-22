@@ -100,7 +100,7 @@ def beaker_single():
 
 @piece("Flask01")
 def flask_conical():
-    """A conical flask with yellow liquid, a short neck and a rolled rim."""
+    """An Erlenmeyer flask with yellow liquid, a short neck and a rolled rim."""
     p = Prop("SL_Flask_01")
     vessel(p, [(0.0, 0.048), (0.006, 0.054), (0.108, 0.0175), (0.138, 0.0175), (0.142, 0.021), (0.146, 0.019), (0.141, 0.0148),
                (0.108, 0.0148), (0.01, 0.05), (0.006, 0.047), (0.006, 0.0006)])
@@ -234,7 +234,7 @@ def bunsen_lit():
 
 
 def stand(p, x, y, height):
-    """A retort stand: a flat heavy foot and its rod at (x, y)."""
+    """A ring stand: a flat heavy foot and its rod at (x, y)."""
     block(p, IRON, (x - 0.065, y - 0.075, 0.0), (x + 0.065, y + 0.045, 0.014), cut=0.006)
     lib.rod(p, STEEL, (x, y + 0.02, 0.013), (x, y + 0.02, height), 0.0055, n=8)
     lib.pin(p, IRON, (x, y + 0.02), 0.009, 0.0125, 0.022, n=6)
@@ -272,10 +272,10 @@ def gauze_ring(p, rod_at, centre, z, radius):
         block(p, STEEL, (x - half, y + u - 0.0009, z + 0.0042), (x + half, y + u + 0.0009, z + 0.006))
 
 
-@piece("RetortStand01")
-def retort_stand():
-    """A retort stand holding a round flask by its neck over a lit burner, the flask resting on a gauze on its ring."""
-    p = Prop("SL_RetortStand_01")
+@piece("RingStand01")
+def ring_stand():
+    """A ring stand holding a round flask by its neck over a lit burner, the flask resting on a gauze on its ring."""
+    p = Prop("SL_RingStand_01")
     stand(p, 0.0, 0.075, 0.46)
     mouth = burner(p, (0.0, 0.0), (0.17, -0.02), part=False)
     flame(p, (0.0, 0.0), mouth)

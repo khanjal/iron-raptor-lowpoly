@@ -1,5 +1,5 @@
 """School fittings: bookcases, library cart, card catalog, clocks, bells, exit signs, class pictures, pennants, room sign, crossing
-paddle, fire alarm, hose reel, extinguisher cabinet and notice boards (docs/assets/briefs/school.md, Groups 1 and 3).
+paddle, fire alarm, hose reel, extinguisher cabinet and bulletin boards (docs/assets/briefs/school.md, Groups 1 and 3).
 
 Run:  blender --python art/scripts/school_fittings.py
 Front is -Y. Wall pieces have their back at y = 0 and the middle of the mount at the origin; floor pieces stand on z = 0.
@@ -52,6 +52,7 @@ SILVER = "hair_grey"
 
 AXIS_Y = "y"
 FRONT = (0, -1, 0)
+SIGN_FACE, EXIT_RED = "paint_white", "label_red"
 PAGES = "paper"
 GLASS_DOOR = "Door"
 BOOK_COLOURS = ("book_red", BLUE, LEAF, MUSTARD, SKY, MAROON, ORANGE, "fabric_brown",
@@ -505,10 +506,10 @@ def _slant_y(z):
     return -0.082 - (z + 0.15) / 0.30 * 0.038
 
 
-@piece("Bell02")
+@piece("Loudspeaker01")
 def loudspeaker():
     """A slanted wooden loudspeaker box with grille cloth and screws."""
-    p = Prop("SL_Bell_02")
+    p = Prop("SL_Loudspeaker_01")
     lib.prism(p, WALNUT, [(0.0, -0.15), (0.0, 0.15), (-0.12, 0.15), (-0.082, -0.15)], -0.15, 0.15, bevel=0.008, plane="x")
     outline = kit.rrect(-0.112, 0.112, -0.112, 0.112, 0.03, seg=2)
     marks = [("fabric_brown", kit.rrect(-0.095, 0.095, z - 0.007, z + 0.007, 0.006, seg=1))
@@ -521,10 +522,10 @@ def loudspeaker():
     return p
 
 
-@piece("Bell03")
+@piece("Bell02")
 def hand_bell():
     """A brass hand bell (0.13 x 0.25): hollow flared bell, clapper hanging inside, ferrule and turned wooden handle."""
-    p = Prop("SL_Bell_03")
+    p = Prop("SL_Bell_02")
     brass, wood = GOLD, WALNUT
     lib.lathe(p, brass, [(0.0, 0.065), (0.008, 0.063), (0.022, 0.050), (0.055, 0.042), (0.090, 0.037), (0.108, 0.024),
                          (0.114, 0.004), (0.102, 0.004), (0.096, 0.022), (0.085, 0.031), (0.052, 0.036), (0.022, 0.044),
@@ -562,10 +563,54 @@ def _runner_marks(scale, colour):
     return [(colour, outline) for outline in shapes]
 
 
-def _sign_box(p, half_x, half_z, face, scale):
+CAP, STEM = 0.0575, 0.018  # half the letter height, and the width of a stroke
+LETTER_WIDTHS = (0.048, 0.060, STEM, 0.052)  # E, X, I, T
+LETTER_GAP = 0.016
+ARROW_GAP, ARROW_REACH = 0.012, 0.028
+
+
+def _letter_e(x0, width):
+    x1, mid = x0 + width, STEM / 2
+    return [(x0, -CAP), (x1, -CAP), (x1, -CAP + STEM), (x0 + STEM, -CAP + STEM), (x0 + STEM, -mid), (x1 - 0.008, -mid),
+            (x1 - 0.008, mid), (x0 + STEM, mid), (x0 + STEM, CAP - STEM), (x1, CAP - STEM), (x1, CAP), (x0, CAP)]
+
+
+def _letter_x(x0, width):
+    """Two crossed bars as one outline: the notches sit where the bars' edges cross."""
+    x1, mid, arm = x0 + width, x0 + width / 2, STEM * 1.15
+    notch_x, notch_z = arm / 2, CAP * arm / (width - arm)
+    return [(x0, -CAP), (x0 + arm, -CAP), (mid, -notch_z), (x1 - arm, -CAP), (x1, -CAP), (mid + notch_x, 0.0),
+            (x1, CAP), (x1 - arm, CAP), (mid, notch_z), (x0 + arm, CAP), (x0, CAP), (mid - notch_x, 0.0)]
+
+
+def _letter_i(x0, width):
+    return [(x0, -CAP), (x0 + width, -CAP), (x0 + width, CAP), (x0, CAP)]
+
+
+def _letter_t(x0, width):
+    x1, a, b = x0 + width, x0 + (width - STEM) / 2, x0 + (width + STEM) / 2
+    return [(a, -CAP), (b, -CAP), (b, CAP - STEM), (x1, CAP - STEM), (x1, CAP), (x0, CAP), (x0, CAP - STEM), (a, CAP - STEM)]
+
+
+def _exit_marks(colour, arrow=False):
+    """The word EXIT, centered, with a chevron pointing right after it when `arrow` is set."""
+    total = sum(LETTER_WIDTHS) + 3 * LETTER_GAP
+    left = -(total + (ARROW_GAP + ARROW_REACH if arrow else 0.0)) / 2
+    shapes = []
+    for make, width in zip((_letter_e, _letter_x, _letter_i, _letter_t), LETTER_WIDTHS):
+        shapes.append(make(left, width))
+        left += width + LETTER_GAP
+    if arrow:
+        x = left - LETTER_GAP + ARROW_GAP
+        shapes.append([(x, -0.036), (x + 0.013, -0.036), (x + ARROW_REACH, 0.0), (x + 0.013, 0.036), (x, 0.036),
+                       (x + ARROW_REACH - 0.013, 0.0)])
+    return [(colour, outline) for outline in shapes]
+
+
+def _sign_box(p, half_x, half_z, face, marks):
     kit.block(p, ENAMEL, (-half_x, -0.048, -half_z), (half_x, 0.0, half_z), r=0.012, bev=0.006)
     outline = kit.rrect(-half_x + 0.014, half_x - 0.014, -half_z + 0.014, half_z - 0.014, 0.006, seg=1)
-    kit.painted(p, face, outline, _runner_marks(scale, WHITE), lambda u, v: (u, -0.0495, v), FRONT, depth=(0, 0.004, 0))
+    kit.painted(p, face, outline, marks, lambda u, v: (u, -0.0495, v), FRONT, depth=(0, 0.004, 0))
 
 
 def _sign_light(p, colour, pos):
@@ -574,10 +619,10 @@ def _sign_light(p, colour, pos):
 
 @piece("ExitSign01")
 def exit_sign():
-    """A lit exit box (0.32 x 0.05 x 0.20) with the running figure, door and arrow."""
+    """A US exit box (0.32 x 0.05 x 0.20): white face, red EXIT and a chevron to the right."""
     p = Prop("SL_ExitSign_01")
-    _sign_box(p, 0.16, 0.10, "glow_green", 1.0)
-    _sign_light(p, "green", (0, -0.07, 0))
+    _sign_box(p, 0.16, 0.10, SIGN_FACE, _exit_marks(EXIT_RED, arrow=True))
+    _sign_light(p, "red", (0, -0.07, 0))
     p.trait("power")
     return p
 
@@ -596,13 +641,23 @@ def _lamp_head(p, x):
 
 @piece("ExitSign02")
 def exit_sign_lamps():
-    """A red exit box over a wall bar that carries two emergency lamp heads (0.50 x 0.12 x 0.24)."""
+    """A red-lettered EXIT box over a wall bar that carries two emergency lamp heads (0.50 x 0.12 x 0.24)."""
     p = Prop("SL_ExitSign_02")
-    _sign_box(p, 0.15, 0.09, "glow_red", 0.95)
+    _sign_box(p, 0.15, 0.09, SIGN_FACE, _exit_marks(EXIT_RED))
     kit.block(p, GALV, (-0.25, -0.022, -0.105), (0.25, 0.0, -0.075), r=0.006, bev=0.003, axis="x")
     for s in (-1, 1):
         _lamp_head(p, s * 0.21)
     _sign_light(p, "red", (0, -0.07, 0))
+    p.trait("power")
+    return p
+
+
+@piece("ExitSign03")
+def exit_sign_runner():
+    """A lit exit box (0.32 x 0.05 x 0.20) with the running figure, door and arrow."""
+    p = Prop("SL_ExitSign_03")
+    _sign_box(p, 0.16, 0.10, "tractor_green", _runner_marks(1.0, WHITE))
+    _sign_light(p, "green", (0, -0.07, 0))
     p.trait("power")
     return p
 
@@ -972,7 +1027,7 @@ def fire_cabinet():
     return p
 
 
-# ---- notice boards ------------------------------------------------------------------------------------------------------------
+# ---- bulletin boards ------------------------------------------------------------------------------------------------------------
 
 def _sheet(cx, cz, w, h, degrees):
     turn = _turned((cx, cz), degrees)
@@ -1015,10 +1070,10 @@ def _pinned(p, papers, face_y):
     return marks
 
 
-@piece("NoticeBoard01")
+@piece("BulletinBoard01")
 def glazed_board():
-    """A glazed notice board (1.2 x 0.9): aluminum case, cork with pinned papers, two locking glass doors (Door1, Door2)."""
-    p = Prop("SL_NoticeBoard_01")
+    """A bulletin board (1.2 x 0.9): aluminum case, cork with pinned papers, two locking glass doors (Door1, Door2)."""
+    p = Prop("SL_BulletinBoard_01")
     school.carcass(p, GALV, TAN, (-0.6, -0.052, -0.45), (0.6, 0.0, 0.45), wall=0.028)
     face = -0.029
     papers = ((-0.40, 0.14, 0.21, 0.29, 3, PAGES, 0), (-0.14, 0.18, 0.18, 0.22, -5, YELLOW, 1),
@@ -1057,10 +1112,10 @@ def _leaf_marks(x, z, degrees, colour, long):
     return [(colour, leaf), ("dark_brown", rib)]
 
 
-@piece("NoticeBoard02")
+@piece("BulletinBoard02")
 def long_board():
     """A long cork board (2.4 x 1.2) with a scalloped paper border, pinned work and cut-out leaves."""
-    p = Prop("SL_NoticeBoard_02")
+    p = Prop("SL_BulletinBoard_02")
     face = -0.022
     papers = ((-0.90, 0.17, 0.26, 0.34, 4, WHITE, 2), (-0.56, -0.17, 0.30, 0.24, -5, YELLOW, 1),
               (-0.24, 0.16, 0.26, 0.34, -2, PAGES, 0), (0.12, -0.13, 0.28, 0.36, 3, WHITE, 1),
@@ -1086,10 +1141,10 @@ def _easel_y(z):
     return -0.2 + 0.25 * z / 1.5
 
 
-@piece("NoticeBoard03")
+@piece("EaselSign01")
 def easel_sign():
     """An easel sign (0.65 x 0.6 x 1.5): three legs under a cap, a ledge, and a leaning poster board with a sun and an arrow."""
-    p = Prop("SL_NoticeBoard_03")
+    p = Prop("SL_EaselSign_01")
     wood = OAK
     for s in (-1, 1):
         _leg(p, wood, (s * 0.31, -0.2, 0.0), (s * 0.04, 0.05, 1.5), 0.018)

@@ -96233,7 +96233,7 @@
   },
   {
    "id": "SL_BrushJar_01",
-   "name": "Jar of water with paint brushes",
+   "name": "Jar of paint brushes",
    "type": "school/art/brush-jar",
    "tags": [
     "art",
@@ -96241,21 +96241,21 @@
     "brushes",
     "classroom",
     "clear",
-    "green",
+    "green-glass",
     "jar",
-    "murky",
     "new",
+    "paint",
     "school",
     "studio",
-    "water"
+    "wood-handles"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 568,
+   "triangles": 524,
    "size": [
-    0.244,
-    0.28,
-    0.255
+    0.236,
+    0.278,
+    0.243
    ],
    "glb": "models/SL_BrushJar_01.glb",
    "thumb": "thumbs/SL_BrushJar_01.png",
@@ -96267,11 +96267,6 @@
      "part": "Jar",
      "swatch": 133,
      "hex": "#BFE0EC"
-    },
-    {
-     "part": "Water",
-     "swatch": 136,
-     "hex": "#5DAEDC"
     },
     {
      "part": "First handle",
@@ -96296,25 +96291,23 @@
      "swap": {}
     },
     {
-     "name": "Murky",
-     "hex": "#BFE0EC",
-     "swap": {
-      "133": "#BFE0EC",
-      "136": "#7A4F2A",
-      "102": "#C0392B",
-      "103": "#2F6F9F",
-      "42": "#E0B83A"
-     }
-    },
-    {
-     "name": "Green",
+     "name": "Green glass",
      "hex": "#3E8F55",
      "swap": {
       "133": "#3E8F55",
-      "136": "#5DAEDC",
       "102": "#C9A06A",
       "103": "#6B4A2E",
       "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Wood handles",
+     "hex": "#BFE0EC",
+     "swap": {
+      "133": "#BFE0EC",
+      "102": "#C9A06A",
+      "103": "#6B4A2E",
+      "42": "#C49A5E"
      }
     }
    ]
@@ -97328,7 +97321,7 @@
   },
   {
    "id": "SL_PaperCutter_01",
-   "name": "Guillotine paper cutter",
+   "name": "Swing-arm paper cutter",
    "type": "school/art/paper-cutter",
    "tags": [
     "art",
@@ -97528,7 +97521,7 @@
   },
   {
    "id": "SL_PlasterBust_01",
-   "name": "Plaster bust on a socle",
+   "name": "Plaster bust on a base",
    "type": "school/art/plaster-bust",
    "tags": [
     "art",
@@ -98974,7 +98967,7 @@
      "hex": "#D6C6A5"
     },
     {
-     "part": "Cutlery cups",
+     "part": "Silverware cups",
      "swatch": 71,
      "hex": "#7FB3C8"
     }
@@ -99025,8 +99018,7 @@
     "lunchroom",
     "new",
     "return",
-    "school",
-    "trolley"
+    "school"
    ],
    "rigged": false,
    "interactive": false,
@@ -100597,7 +100589,7 @@
   },
   {
    "id": "SL_ServingCounter_03",
-   "name": "Cashier counter with till",
+   "name": "Cashier counter with cash register",
    "type": "school/cafeteria/serving-counter",
    "tags": [
     "cafeteria",
@@ -100902,11 +100894,10 @@
    ]
   },
   {
-   "id": "SL_CanteenBin_01",
+   "id": "SL_LunchTrash_01",
    "name": "Cafeteria trash can on a dolly",
    "type": "school/cafeteria/trash-can",
    "tags": [
-    "bin",
     "blue",
     "cafeteria",
     "can",
@@ -100930,14 +100921,14 @@
     0.965,
     0.611
    ],
-   "glb": "models/SL_CanteenBin_01.glb",
-   "thumb": "thumbs/SL_CanteenBin_01.png",
+   "glb": "models/SL_LunchTrash_01.glb",
+   "thumb": "thumbs/SL_LunchTrash_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
    "paintable": [
     {
-     "part": "Bin",
+     "part": "Can",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
@@ -101070,17 +101061,17 @@
   },
   {
    "id": "SL_TrayStand_01",
-   "name": "Tray and cutlery stand",
+   "name": "Tray and silverware stand",
    "type": "school/cafeteria/tray-stand",
    "tags": [
     "cafeteria",
     "classic",
     "classroom",
-    "cutlery",
     "forks",
     "lunchroom",
     "new",
     "school",
+    "silverware",
     "spoons",
     "stand",
     "tray",
@@ -101102,7 +101093,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Shelves and cutlery",
+     "part": "Shelves and silverware",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
@@ -101122,7 +101113,7 @@
      "hex": "#5E7F5A"
     },
     {
-     "part": "Cutlery bins",
+     "part": "Silverware bins",
      "swatch": 129,
      "hex": "#B8BBBE"
     }
@@ -103696,107 +103687,6 @@
    ]
   },
   {
-   "id": "SL_Bibs_01",
-   "name": "Team bibs on hooks",
-   "type": "school/gym/bibs",
-   "tags": [
-    "bibs",
-    "bright",
-    "classroom",
-    "cool",
-    "dark",
-    "gym",
-    "new",
-    "physical-education",
-    "pinnies",
-    "school",
-    "sport",
-    "standard",
-    "team",
-    "vests"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 1860,
-   "size": [
-    1.81,
-    0.648,
-    0.109
-   ],
-   "glb": "models/SL_Bibs_01.glb",
-   "thumb": "thumbs/SL_Bibs_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "paintable": [
-    {
-     "part": "Outer bibs",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
-     "part": "Second bib",
-     "swatch": 42,
-     "hex": "#E0B83A"
-    },
-    {
-     "part": "Third bib",
-     "swatch": 39,
-     "hex": "#3F7D3A"
-    },
-    {
-     "part": "Rail",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Hooks",
-     "swatch": 3,
-     "hex": "#4A525A"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Standard",
-     "hex": "#B8443B",
-     "swap": {}
-    },
-    {
-     "name": "Cool",
-     "hex": "#2F5F8F",
-     "swap": {
-      "13": "#2F5F8F",
-      "42": "#5FA5A0",
-      "39": "#6E4FA0",
-      "0": "#C9A06A",
-      "3": "#4A525A"
-     }
-    },
-    {
-     "name": "Bright",
-     "hex": "#E8922A",
-     "swap": {
-      "13": "#E8922A",
-      "42": "#D6E04A",
-      "39": "#EFB3AC",
-      "0": "#C9A06A",
-      "3": "#4A525A"
-     }
-    },
-    {
-     "name": "Dark",
-     "hex": "#2B3A55",
-     "swap": {
-      "13": "#2B3A55",
-      "42": "#8E2F2A",
-      "39": "#4F7A32",
-      "0": "#6B4A2E",
-      "3": "#A9B4BC"
-     }
-    }
-   ]
-  },
-  {
    "id": "SL_Bleachers_01",
    "name": "Folding gym bleachers, open",
    "type": "school/gym/bleachers",
@@ -105622,6 +105512,107 @@
    ]
   },
   {
+   "id": "SL_Pinnies_01",
+   "name": "Team pinnies on hooks",
+   "type": "school/gym/pinnies",
+   "tags": [
+    "bright",
+    "classroom",
+    "cool",
+    "dark",
+    "gym",
+    "new",
+    "physical-education",
+    "pinnies",
+    "school",
+    "scrimmage",
+    "sport",
+    "standard",
+    "team",
+    "vests"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1860,
+   "size": [
+    1.81,
+    0.648,
+    0.109
+   ],
+   "glb": "models/SL_Pinnies_01.glb",
+   "thumb": "thumbs/SL_Pinnies_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Outer pinnies",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Second pinny",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Third pinny",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Rail",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Hooks",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Standard",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Cool",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F",
+      "42": "#5FA5A0",
+      "39": "#6E4FA0",
+      "0": "#C9A06A",
+      "3": "#4A525A"
+     }
+    },
+    {
+     "name": "Bright",
+     "hex": "#E8922A",
+     "swap": {
+      "13": "#E8922A",
+      "42": "#D6E04A",
+      "39": "#EFB3AC",
+      "0": "#C9A06A",
+      "3": "#4A525A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#2B3A55",
+     "swap": {
+      "13": "#2B3A55",
+      "42": "#8E2F2A",
+      "39": "#4F7A32",
+      "0": "#6B4A2E",
+      "3": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
    "id": "SL_PommelHorse_01",
    "name": "Pommel horse",
    "type": "school/gym/pommel-horse",
@@ -105932,7 +105923,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2304,
+   "triangles": 2256,
    "size": [
     2.4,
     1.2,
@@ -106219,6 +106210,214 @@
    ]
   },
   {
+   "id": "SL_StallBars_01",
+   "name": "Stall bars",
+   "type": "school/gym/stall-bars",
+   "tags": [
+    "bars",
+    "blue",
+    "classroom",
+    "gym",
+    "ladder",
+    "new",
+    "physical-education",
+    "red",
+    "school",
+    "sport",
+    "stall",
+    "standard",
+    "swedish",
+    "wall",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1376,
+   "size": [
+    0.99,
+    2.6,
+    0.21
+   ],
+   "glb": "models/SL_StallBars_01.glb",
+   "thumb": "thumbs/SL_StallBars_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SL_StallBars_02"
+   ],
+   "paintable": [
+    {
+     "part": "Uprights",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rungs",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Brackets",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Feet",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Screws",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Standard",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "35": "#C49A5E",
+      "3": "#4A525A",
+      "15": "#2E2E32",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "0": "#2F5F8F",
+      "35": "#C9A06A",
+      "3": "#4A525A",
+      "15": "#2E2E32",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "0": "#B8443B",
+      "35": "#C9A06A",
+      "3": "#1B1B1E",
+      "15": "#2E2E32",
+      "2": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SL_StallBars_02",
+   "name": "Double stall bars",
+   "type": "school/gym/stall-bars",
+   "tags": [
+    "bars",
+    "blue",
+    "classroom",
+    "double",
+    "gym",
+    "ladder",
+    "new",
+    "physical-education",
+    "red",
+    "school",
+    "sport",
+    "stall",
+    "standard",
+    "wall",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2260,
+   "size": [
+    1.89,
+    2.6,
+    0.21
+   ],
+   "glb": "models/SL_StallBars_02.glb",
+   "thumb": "thumbs/SL_StallBars_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SL_StallBars_01"
+   ],
+   "paintable": [
+    {
+     "part": "Uprights",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rungs",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Brackets",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Feet",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Screws",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Standard",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "35": "#C49A5E",
+      "3": "#4A525A",
+      "15": "#2E2E32",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "0": "#2F5F8F",
+      "35": "#C9A06A",
+      "3": "#4A525A",
+      "15": "#2E2E32",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "0": "#B8443B",
+      "35": "#C9A06A",
+      "3": "#1B1B1E",
+      "15": "#2E2E32",
+      "2": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
    "id": "SL_Trampoline_01",
    "name": "Mini trampoline",
    "type": "school/gym/trampoline",
@@ -106483,212 +106682,6 @@
       "35": "#2F5F8F",
       "1": "#6B4A2E",
       "126": "#2B3A55"
-     }
-    }
-   ]
-  },
-  {
-   "id": "SL_WallBars_01",
-   "name": "Wall bars",
-   "type": "school/gym/wall-bars",
-   "tags": [
-    "bars",
-    "blue",
-    "classroom",
-    "gym",
-    "ladder",
-    "new",
-    "physical-education",
-    "red",
-    "school",
-    "sport",
-    "standard",
-    "swedish",
-    "wall",
-    "walnut"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 1376,
-   "size": [
-    0.99,
-    2.6,
-    0.21
-   ],
-   "glb": "models/SL_WallBars_01.glb",
-   "thumb": "thumbs/SL_WallBars_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "SL_WallBars_02"
-   ],
-   "paintable": [
-    {
-     "part": "Uprights",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Rungs",
-     "swatch": 35,
-     "hex": "#C49A5E"
-    },
-    {
-     "part": "Brackets",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Feet",
-     "swatch": 15,
-     "hex": "#2E2E32"
-    },
-    {
-     "part": "Screws",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Standard",
-     "hex": "#C9A06A",
-     "swap": {}
-    },
-    {
-     "name": "Walnut",
-     "hex": "#6B4A2E",
-     "swap": {
-      "0": "#6B4A2E",
-      "35": "#C49A5E",
-      "3": "#4A525A",
-      "15": "#2E2E32",
-      "2": "#A9B4BC"
-     }
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F5F8F",
-     "swap": {
-      "0": "#2F5F8F",
-      "35": "#C9A06A",
-      "3": "#4A525A",
-      "15": "#2E2E32",
-      "2": "#A9B4BC"
-     }
-    },
-    {
-     "name": "Red",
-     "hex": "#B8443B",
-     "swap": {
-      "0": "#B8443B",
-      "35": "#C9A06A",
-      "3": "#1B1B1E",
-      "15": "#2E2E32",
-      "2": "#A9B4BC"
-     }
-    }
-   ]
-  },
-  {
-   "id": "SL_WallBars_02",
-   "name": "Double wall bars",
-   "type": "school/gym/wall-bars",
-   "tags": [
-    "bars",
-    "blue",
-    "classroom",
-    "double",
-    "gym",
-    "ladder",
-    "new",
-    "physical-education",
-    "red",
-    "school",
-    "sport",
-    "standard",
-    "wall",
-    "walnut"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 2260,
-   "size": [
-    1.89,
-    2.6,
-    0.21
-   ],
-   "glb": "models/SL_WallBars_02.glb",
-   "thumb": "thumbs/SL_WallBars_02.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "SL_WallBars_01"
-   ],
-   "paintable": [
-    {
-     "part": "Uprights",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Rungs",
-     "swatch": 35,
-     "hex": "#C49A5E"
-    },
-    {
-     "part": "Brackets",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Feet",
-     "swatch": 15,
-     "hex": "#2E2E32"
-    },
-    {
-     "part": "Screws",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Standard",
-     "hex": "#C9A06A",
-     "swap": {}
-    },
-    {
-     "name": "Walnut",
-     "hex": "#6B4A2E",
-     "swap": {
-      "0": "#6B4A2E",
-      "35": "#C49A5E",
-      "3": "#4A525A",
-      "15": "#2E2E32",
-      "2": "#A9B4BC"
-     }
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F5F8F",
-     "swap": {
-      "0": "#2F5F8F",
-      "35": "#C9A06A",
-      "3": "#4A525A",
-      "15": "#2E2E32",
-      "2": "#A9B4BC"
-     }
-    },
-    {
-     "name": "Red",
-     "hex": "#B8443B",
-     "swap": {
-      "0": "#B8443B",
-      "35": "#C9A06A",
-      "3": "#1B1B1E",
-      "15": "#2E2E32",
-      "2": "#A9B4BC"
      }
     }
    ]
@@ -107304,6 +107297,94 @@
      "swap": {
       "59": "#7FA98A",
       "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SL_EaselSign_01",
+   "name": "Easel sign",
+   "type": "school/hall/easel-sign",
+   "tags": [
+    "arrow",
+    "classroom",
+    "dark",
+    "easel",
+    "fittings",
+    "new",
+    "oak",
+    "school",
+    "sign",
+    "stand",
+    "steel",
+    "welcome"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    0.656,
+    1.515,
+    0.626
+   ],
+   "glb": "models/SL_EaselSign_01.glb",
+   "thumb": "thumbs/SL_EaselSign_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Legs",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Board",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Poster edge",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Poster",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Arrow",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "1": "#1B1B1E",
+      "75": "#3F7D3A",
+      "6": "#E9DCC0",
+      "13": "#E8922A"
+     }
+    },
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {
+      "0": "#A9B4BC",
+      "1": "#4A525A",
+      "75": "#8E2F2A",
+      "6": "#E6E2D6",
+      "13": "#2B3A55"
      }
     }
    ]
@@ -108644,7 +108725,7 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Clothes heap",
+     "part": "Clothes pile",
      "swatch": 65,
      "hex": "#8A8D91"
     },
@@ -108837,7 +108918,7 @@
    "interactions": "models/SL_TrashCan_01.interactions.json",
    "paintable": [
     {
-     "part": "Bin",
+     "part": "Can",
      "swatch": 71,
      "hex": "#7FB3C8"
     },
@@ -109033,7 +109114,7 @@
   },
   {
    "id": "SL_Trophy_01",
-   "name": "Two handled cup trophy",
+   "name": "Two-handled cup trophy",
    "type": "school/hall/trophy",
    "tags": [
     "award",
@@ -109872,7 +109953,7 @@
   },
   {
    "id": "SL_PushBroom_01",
-   "name": "Push broom",
+   "name": "Push broom, leaning",
    "type": "school/janitor/broom",
    "tags": [
     "blue",
@@ -109892,8 +109973,8 @@
    "triangles": 380,
    "size": [
     0.636,
-    1.32,
-    0.663
+    1.377,
+    0.525
    ],
    "glb": "models/SL_PushBroom_01.glb",
    "thumb": "thumbs/SL_PushBroom_01.png",
@@ -110707,7 +110788,7 @@
   },
   {
    "id": "SL_Mop_01",
-   "name": "String mop",
+   "name": "String mop, leaning",
    "type": "school/janitor/mop",
    "tags": [
     "blue",
@@ -110727,8 +110808,8 @@
    "triangles": 840,
    "size": [
     0.486,
-    1.488,
-    0.482
+    1.456,
+    0.555
    ],
    "glb": "models/SL_Mop_01.glb",
    "thumb": "thumbs/SL_Mop_01.png",
@@ -114078,7 +114159,7 @@
   },
   {
    "id": "SL_ExitSign_01",
-   "name": "Lit exit sign",
+   "name": "Exit sign",
    "type": "school/safety/exit-sign",
    "tags": [
     "classroom",
@@ -114086,18 +114167,17 @@
     "emergency",
     "exit",
     "fittings",
-    "green",
+    "green-letters",
+    "letters",
     "light",
-    "man",
     "new",
     "red",
-    "running",
     "school",
     "sign"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 364,
+   "triangles": 256,
    "size": [
     0.32,
     0.2,
@@ -114108,7 +114188,8 @@
    "parts": {},
    "clips": [],
    "variants": [
-    "SL_ExitSign_02"
+    "SL_ExitSign_02",
+    "SL_ExitSign_03"
    ],
    "interactions": "models/SL_ExitSign_01.interactions.json",
    "lights": 1,
@@ -114120,28 +114201,28 @@
     },
     {
      "part": "Sign face",
-     "swatch": 105,
-     "hex": "#5DF28A"
-    },
-    {
-     "part": "Figure",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Letters",
+     "swatch": 102,
+     "hex": "#C0392B"
     }
    ],
    "paints": [
     {
-     "name": "Green",
+     "name": "Red",
      "hex": "#F2F2EE",
      "swap": {}
     },
     {
-     "name": "Red",
+     "name": "Green letters",
      "hex": "#F2F2EE",
      "swap": {
       "68": "#F2F2EE",
-      "105": "#FF4B3E",
-      "6": "#E6E2D6"
+      "6": "#E6E2D6",
+      "102": "#3F7D3A"
      }
     },
     {
@@ -114149,8 +114230,8 @@
      "hex": "#4A525A",
      "swap": {
       "68": "#4A525A",
-      "105": "#5DF28A",
-      "6": "#E6E2D6"
+      "6": "#E6E2D6",
+      "102": "#C0392B"
      }
     }
    ]
@@ -114165,7 +114246,7 @@
     "emergency",
     "exit",
     "fittings",
-    "green",
+    "green-letters",
     "lamps",
     "light",
     "new",
@@ -114175,7 +114256,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 688,
+   "triangles": 556,
    "size": [
     0.517,
     0.248,
@@ -114186,7 +114267,8 @@
    "parts": {},
    "clips": [],
    "variants": [
-    "SL_ExitSign_01"
+    "SL_ExitSign_01",
+    "SL_ExitSign_03"
    ],
    "interactions": "models/SL_ExitSign_02.interactions.json",
    "lights": 3,
@@ -114198,13 +114280,13 @@
     },
     {
      "part": "Sign face",
-     "swatch": 106,
-     "hex": "#FF4B3E"
-    },
-    {
-     "part": "Figure",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Letters",
+     "swatch": 102,
+     "hex": "#C0392B"
     },
     {
      "part": "Lamps",
@@ -114224,12 +114306,12 @@
      "swap": {}
     },
     {
-     "name": "Green",
+     "name": "Green letters",
      "hex": "#F2F2EE",
      "swap": {
       "68": "#F2F2EE",
-      "106": "#5DF28A",
       "6": "#E6E2D6",
+      "102": "#3F7D3A",
       "107": "#FFB938",
       "2": "#A9B4BC"
      }
@@ -114239,10 +114321,100 @@
      "hex": "#4A525A",
      "swap": {
       "68": "#4A525A",
-      "106": "#FF4B3E",
       "6": "#E6E2D6",
+      "102": "#C0392B",
       "107": "#FFB938",
       "2": "#5A5F66"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SL_ExitSign_03",
+   "name": "Running man exit sign",
+   "type": "school/safety/exit-sign",
+   "tags": [
+    "classroom",
+    "dark-case",
+    "exit",
+    "fittings",
+    "green",
+    "light",
+    "man",
+    "new",
+    "pictogram",
+    "red",
+    "running",
+    "school",
+    "sign",
+    "white-face"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    0.32,
+    0.2,
+    0.05
+   ],
+   "glb": "models/SL_ExitSign_03.glb",
+   "thumb": "thumbs/SL_ExitSign_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SL_ExitSign_01",
+    "SL_ExitSign_02"
+   ],
+   "interactions": "models/SL_ExitSign_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Housing",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Sign face",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Figure",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#F2F2EE",
+     "swap": {
+      "68": "#F2F2EE",
+      "39": "#C0392B",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Dark case",
+     "hex": "#4A525A",
+     "swap": {
+      "68": "#4A525A",
+      "39": "#3F7D3A",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "White face",
+     "hex": "#F2F2EE",
+     "swap": {
+      "68": "#F2F2EE",
+      "39": "#E6E2D6",
+      "6": "#3F7D3A"
      }
     }
    ]
@@ -116224,7 +116396,7 @@
   },
   {
    "id": "SL_FairBoard_01",
-   "name": "Three-fold science fair board",
+   "name": "Trifold science fair board",
    "type": "school/science/fair-board",
    "tags": [
     "black",
@@ -116338,7 +116510,7 @@
   },
   {
    "id": "SL_Flask_01",
-   "name": "Conical flask",
+   "name": "Erlenmeyer flask",
    "type": "school/science/flask",
    "tags": [
     "blue",
@@ -116620,7 +116792,7 @@
    ]
   },
   {
-   "id": "SL_FumeCupboard_01",
+   "id": "SL_FumeHood_01",
    "name": "Fume hood with sliding sash",
    "type": "school/science/fume-hood",
    "tags": [
@@ -116645,8 +116817,8 @@
     2.46,
     0.869
    ],
-   "glb": "models/SL_FumeCupboard_01.glb",
-   "thumb": "thumbs/SL_FumeCupboard_01.png",
+   "glb": "models/SL_FumeHood_01.glb",
+   "thumb": "thumbs/SL_FumeHood_01.png",
    "parts": {
     "DoorLeft": {
      "kind": "hinge",
@@ -116705,7 +116877,7 @@
    },
    "clips": [],
    "variants": [],
-   "interactions": "models/SL_FumeCupboard_01.interactions.json",
+   "interactions": "models/SL_FumeHood_01.interactions.json",
    "lights": 1,
    "paintable": [
     {
@@ -118567,9 +118739,9 @@
    ]
   },
   {
-   "id": "SL_RetortStand_01",
-   "name": "Retort stand with a flask over a burner",
-   "type": "school/science/retort-stand",
+   "id": "SL_RingStand_01",
+   "name": "Ring stand with a flask over a burner",
+   "type": "school/science/ring-stand",
    "tags": [
     "burner",
     "clamp",
@@ -118582,6 +118754,7 @@
     "painted-stand",
     "red-fill",
     "retort",
+    "ring",
     "school",
     "science",
     "stand",
@@ -118595,12 +118768,12 @@
     0.46,
     0.168
    ],
-   "glb": "models/SL_RetortStand_01.glb",
-   "thumb": "thumbs/SL_RetortStand_01.png",
+   "glb": "models/SL_RingStand_01.glb",
+   "thumb": "thumbs/SL_RingStand_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
-   "interactions": "models/SL_RetortStand_01.interactions.json",
+   "interactions": "models/SL_RingStand_01.interactions.json",
    "lights": 1,
    "paintable": [
     {
@@ -122525,7 +122698,7 @@
   },
   {
    "id": "SL_PencilCase_01",
-   "name": "Zipped pencil case",
+   "name": "Zippered pencil case",
    "type": "school/supplies/pencil-case",
    "tags": [
     "blue",
@@ -122824,7 +122997,7 @@
   },
   {
    "id": "SL_Ruler_01",
-   "name": "Ruler, set square and protractor",
+   "name": "Ruler, triangle and protractor",
    "type": "school/supplies/ruler",
    "tags": [
     "brown-set",
@@ -122861,7 +123034,7 @@
      "hex": "#C9A06A"
     },
     {
-     "part": "Set square",
+     "part": "Triangle",
      "swatch": 153,
      "hex": "#4FD6D0"
     },
@@ -124373,8 +124546,7 @@
    "parts": {},
    "clips": [],
    "variants": [
-    "SL_Bell_02",
-    "SL_Bell_03"
+    "SL_Bell_02"
    ],
    "interactions": "models/SL_Bell_01.interactions.json",
    "paintable": [
@@ -124421,7 +124593,7 @@
    ]
   },
   {
-   "id": "SL_Bell_03",
+   "id": "SL_Bell_02",
    "name": "Brass hand bell",
    "type": "school/wall/bell",
    "tags": [
@@ -124445,15 +124617,14 @@
     0.25,
     0.13
    ],
-   "glb": "models/SL_Bell_03.glb",
-   "thumb": "thumbs/SL_Bell_03.png",
+   "glb": "models/SL_Bell_02.glb",
+   "thumb": "thumbs/SL_Bell_02.png",
    "parts": {},
    "clips": [],
    "variants": [
-    "SL_Bell_01",
-    "SL_Bell_02"
+    "SL_Bell_01"
    ],
-   "interactions": "models/SL_Bell_03.interactions.json",
+   "interactions": "models/SL_Bell_02.interactions.json",
    "paintable": [
     {
      "part": "Bell",
@@ -124498,8 +124669,8 @@
    ]
   },
   {
-   "id": "SL_NoticeBoard_01",
-   "name": "Glazed bulletin board",
+   "id": "SL_BulletinBoard_01",
+   "name": "Bulletin board with glass doors",
    "type": "school/wall/bulletin-board",
    "tags": [
     "aluminum",
@@ -124524,8 +124695,8 @@
     0.9,
     0.087
    ],
-   "glb": "models/SL_NoticeBoard_01.glb",
-   "thumb": "thumbs/SL_NoticeBoard_01.png",
+   "glb": "models/SL_BulletinBoard_01.glb",
+   "thumb": "thumbs/SL_BulletinBoard_01.png",
    "parts": {
     "Door1": {
      "kind": "hinge",
@@ -124566,10 +124737,9 @@
    },
    "clips": [],
    "variants": [
-    "SL_NoticeBoard_02",
-    "SL_NoticeBoard_03"
+    "SL_BulletinBoard_02"
    ],
-   "interactions": "models/SL_NoticeBoard_01.interactions.json",
+   "interactions": "models/SL_BulletinBoard_01.interactions.json",
    "paintable": [
     {
      "part": "Case",
@@ -124614,8 +124784,8 @@
    ]
   },
   {
-   "id": "SL_NoticeBoard_02",
-   "name": "Long decorated cork board",
+   "id": "SL_BulletinBoard_02",
+   "name": "Long decorated bulletin board",
    "type": "school/wall/bulletin-board",
    "tags": [
     "autumn",
@@ -124639,13 +124809,12 @@
     1.2,
     0.03
    ],
-   "glb": "models/SL_NoticeBoard_02.glb",
-   "thumb": "thumbs/SL_NoticeBoard_02.png",
+   "glb": "models/SL_BulletinBoard_02.glb",
+   "thumb": "thumbs/SL_BulletinBoard_02.png",
    "parts": {},
    "clips": [],
    "variants": [
-    "SL_NoticeBoard_01",
-    "SL_NoticeBoard_03"
+    "SL_BulletinBoard_01"
    ],
    "paintable": [
     {
@@ -124693,97 +124862,6 @@
       "89": "#E6E2D6",
       "6": "#E6E2D6",
       "76": "#7FB3C8"
-     }
-    }
-   ]
-  },
-  {
-   "id": "SL_NoticeBoard_03",
-   "name": "Easel sign",
-   "type": "school/wall/bulletin-board",
-   "tags": [
-    "arrow",
-    "classroom",
-    "dark",
-    "easel",
-    "fittings",
-    "new",
-    "oak",
-    "school",
-    "sign",
-    "stand",
-    "steel",
-    "welcome"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 428,
-   "size": [
-    0.656,
-    1.515,
-    0.626
-   ],
-   "glb": "models/SL_NoticeBoard_03.glb",
-   "thumb": "thumbs/SL_NoticeBoard_03.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "SL_NoticeBoard_01",
-    "SL_NoticeBoard_02"
-   ],
-   "paintable": [
-    {
-     "part": "Legs",
-     "swatch": 0,
-     "hex": "#C9A06A"
-    },
-    {
-     "part": "Board",
-     "swatch": 1,
-     "hex": "#6B4A2E"
-    },
-    {
-     "part": "Poster edge",
-     "swatch": 75,
-     "hex": "#2E4A7A"
-    },
-    {
-     "part": "Poster",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
-     "part": "Arrow",
-     "swatch": 13,
-     "hex": "#B8443B"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Oak",
-     "hex": "#C9A06A",
-     "swap": {}
-    },
-    {
-     "name": "Dark",
-     "hex": "#6B4A2E",
-     "swap": {
-      "0": "#6B4A2E",
-      "1": "#1B1B1E",
-      "75": "#3F7D3A",
-      "6": "#E9DCC0",
-      "13": "#E8922A"
-     }
-    },
-    {
-     "name": "Steel",
-     "hex": "#A9B4BC",
-     "swap": {
-      "0": "#A9B4BC",
-      "1": "#4A525A",
-      "75": "#8E2F2A",
-      "6": "#E6E2D6",
-      "13": "#2B3A55"
      }
     }
    ]
@@ -125537,7 +125615,7 @@
    ]
   },
   {
-   "id": "SL_Bell_02",
+   "id": "SL_Loudspeaker_01",
    "name": "Loudspeaker box",
    "type": "school/wall/speaker",
    "tags": [
@@ -125561,15 +125639,12 @@
     0.3,
     0.121
    ],
-   "glb": "models/SL_Bell_02.glb",
-   "thumb": "thumbs/SL_Bell_02.png",
+   "glb": "models/SL_Loudspeaker_01.glb",
+   "thumb": "thumbs/SL_Loudspeaker_01.png",
    "parts": {},
    "clips": [],
-   "variants": [
-    "SL_Bell_01",
-    "SL_Bell_03"
-   ],
-   "interactions": "models/SL_Bell_02.interactions.json",
+   "variants": [],
+   "interactions": "models/SL_Loudspeaker_01.interactions.json",
    "paintable": [
     {
      "part": "Cabinet",

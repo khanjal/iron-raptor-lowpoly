@@ -657,8 +657,8 @@ Names: 267 color sections in 197 models renamed by the rules in `tools/color_nam
 
 ## School (issue 136)
 
-The furnishings of a school and the bus outside (`docs/assets/briefs/school.md`): 292 models (289 `SL_`, 3 `GV_SchoolBus_`) plus a hamster for the cages (`GN_Hamster_01`); the site goes to 1,408 models. Sources are `art/scripts/school_*.py`; names, tags and colour presets are in `tools/catalog_school.py`; `tests/test_school.py` holds sizes, triangle ceilings, mounting, hinge lines, glass, seat heights and a few fits (counters join, duct flanges match, trays rest on their ledges, the hamster fits the wheels).
+The furnishings of a school and the bus outside (`docs/assets/briefs/school.md`): 293 models (290 `SL_`, 3 `GV_SchoolBus_`) plus a hamster for the cages (`GN_Hamster_01`); the site goes to 1,409 models. Sources are `art/scripts/school_*.py`; names, tags and colour presets are in `tools/catalog_school.py`; `tests/test_school.py` holds sizes, triangle ceilings, mounting, glass, seat heights and a few fits (counters join, duct flanges match, trays rest on their ledges, the hamster fits the wheels); `tests/test_school_moving.py` holds hinge lines and moving parts against the floor; `tests/test_school_contact.py` finds pieces that touch nothing, at rest and at both ends of travel. The A-frame wet floor sign dips about 2.5 cm under the floor half way through folding: lift it while it folds.
 
-Weak: many models are over the brief's triangle ceilings (the highest, the skeleton, has 3,968; `GV_SchoolBus_03` has 9,482 against 9,000); the ceiling diffuser is dim even seen from below.
+Weak: many models are over the brief's triangle ceilings (the highest, the skeleton, has 3,940; `GV_SchoolBus_03` has 9,432 against 9,000); the ceiling diffuser is dim even seen from below.
 
 Not checked: no person model was walked through the bus or sat at the furniture; the colour presets were looked at only small, in contact sheets of 144 px cells; nothing was tried in a game engine; FBX files were not exported.

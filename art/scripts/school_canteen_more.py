@@ -387,7 +387,7 @@ def cold_counter():
 
 
 def _register(p):
-    """The till on the countertop: a drawer that slides to the cashier, keys and a screen on a neck."""
+    """The register on the countertop: a drawer that slides to the cashier, keys and a screen on a neck."""
     x0, x1 = -0.45, 0.01
     _box(p, DARK, (x0, -0.04, TOP_Z), (x0 + 0.02, 0.35, TOP_Z + 0.1))
     _box(p, DARK, (x1 - 0.02, -0.04, TOP_Z), (x1, 0.35, TOP_Z + 0.1))
@@ -415,7 +415,7 @@ def _register(p):
 
 @piece("ServingCounter03")
 def cashier_counter():
-    """SL_ServingCounter_03 (1.50 x 0.85 x 1.25): the shared section with a till (keys, two-sided screen, `Drawer1` sliding to the
+    """SL_ServingCounter_03 (1.50 x 0.85 x 1.25): the shared section with a register (keys, two-sided screen, `Drawer1` sliding to the
     cashier), a keypad on a post for the customer and a basket of apples."""
     p = school.Prop("SL_ServingCounter_03")
     _section_body(p)
@@ -550,10 +550,18 @@ def tray_rack():
     return p
 
 
+def _tray_stack(p, colour, x):
+    """Six trays on one another: plain slabs, and a real tray on top."""
+    for k in range(5):
+        z = 0.845 + 0.0285 * k
+        _box(p, colour, (x - TRAY_W / 2, -0.06 - TRAY_D / 2, z), (x + TRAY_W / 2, -0.06 + TRAY_D / 2, z + TRAY_H), cut=0.03)
+    _tray(p, colour, (x, -0.06, 0.845 + 0.0285 * 5), seg=1)
+
+
 @piece("TrayStand01")
 def tray_stand():
     """SL_TrayStand_01 (1.00 x 0.50 x 1.12): a steel stand with a lower shelf on glides; two stacks of trays on its top, three
-    cutlery bins with forks and spoons standing in them on a raised step behind."""
+    silverware bins with forks and spoons standing in them on a raised step behind."""
     p = school.Prop("SL_TrayStand_01")
     for x in (-0.47, 0.47):
         for y in (-0.22, 0.22):
@@ -561,14 +569,8 @@ def tray_stand():
             school.glide(p, x, y, 0.026, 0.032)
     for z in (0.22, 0.81):
         _box(p, STEEL, (-0.5, -0.25, z), (0.5, 0.25, z + 0.035), cut=0.008)
-    for x in (-0.25, 0.23):
-        for k in range(6):
-            z = 0.845 + 0.0285 * k
-            colour = BLUE if x < 0 else "fabric_green"
-            if k < 5:
-                _box(p, colour, (x - TRAY_W / 2, -0.06 - TRAY_D / 2, z), (x + TRAY_W / 2, -0.06 + TRAY_D / 2, z + TRAY_H), cut=0.03)
-            else:
-                _tray(p, colour, (x, -0.06, z), seg=1)
+    _tray_stack(p, BLUE, -0.25)
+    _tray_stack(p, "fabric_green", 0.23)
     for x in (-0.3, 0.0, 0.3):
         _box(p, STEEL, (x - 0.12, 0.11, 0.843), (x + 0.12, 0.25, 0.97))
         _box(p, C_OFFICE_GREY, (x - 0.11, 0.12, 0.968), (x + 0.11, 0.24, 1.04), cut=0.012)
@@ -709,7 +711,7 @@ def dish_return():
 
 
 def _juice_tank(p, x, juice):
-    """One clear tank on the base: glass sides and lid, the juice inside, a tap with a lever in front."""
+    """One clear tank on the base: glass sides and lid, the juice inside, a faucet with a lever in front."""
     a, z0, z1 = 0.11, 0.2, 0.55
     glass = _rect(x - a, x + a, -a, a, 0.035, 2)
     for i, (u, v) in enumerate(glass):
@@ -729,7 +731,7 @@ def _juice_tank(p, x, juice):
 @piece("JuiceDispenser01")
 def juice_dispenser():
     """SL_JuiceDispenser_01 (0.52 x 0.36 x 0.62): a base on four feet with a drip tray and grille; two clear tanks of juice on it,
-    each with a lid, knob, tap and lever."""
+    each with a lid, knob, faucet and lever."""
     p = school.Prop("SL_JuiceDispenser_01")
     for x in (-0.22, 0.22):
         for y in (-0.09, 0.11):
@@ -881,11 +883,11 @@ def soup_kettle():
     return p
 
 
-@piece("CanteenBin01")
+@piece("LunchTrash01")
 def canteen_bin():
-    """SL_CanteenBin_01 (0.62 x 0.62 x 1.00): a tall round bin, hollow, with a rim, two handles and rubbish in it, sitting on a
+    """SL_LunchTrash_01 (0.62 x 0.62 x 1.00): a tall round bin, hollow, with a rim, two handles and trash in it, sitting on a
     five-caster dolly."""
-    p = school.Prop("SL_CanteenBin_01")
+    p = school.Prop("SL_LunchTrash_01")
     _disc(p, BLACK, (0, 0, 0.13), 0.27, 0.035, n=16)
     for k in range(5):
         a = 2 * pi * k / 5 + 0.3

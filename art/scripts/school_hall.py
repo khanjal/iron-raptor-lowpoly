@@ -18,7 +18,7 @@ The others (parts, and what they touch):
   benches          boards or a cushion on pedestals, cast ends or tapered legs.
   trophies         stepped base, turned stem, cup / figure / star / shield / medal. Cases: lined box, glass shelves on brackets,
                    trophies standing on them; 01 has two sliding doors in separate tracks, 02 two hinged doors.
-  fountains        basin with a hollow and drain, spout inside its guard, push bar or tap; back panel or pedestal under it.
+  fountains        basin with a hollow and drain, spout inside its guard, push bar or faucet; back panel or pedestal under it.
   lost and found   01: slat bin, a heap of clothes and what lies on it. 02: rail on two end frames, coats on S hooks, low shelf.
   coat hooks       wall rail, six pegs; coats and a bag hang by their loops.
   bins             hollow with a liner edge; a swing flap in the hood (01), a flap in each of three lid openings (02).
@@ -711,7 +711,7 @@ def _sliding_door(p, role, x0, x1, y, z0, z1, travel):
 
 
 def _case_body(p):
-    """Plinth, the closed cupboard below, the lined display box above it and the crown with its lamp."""
+    """Plinth, the closed cabinet below, the lined display box above it and the crown with its lamp."""
     school.block(p, BASE, (-0.89, -0.17, 0.0), (0.89, 0.19, 0.085), cut=0.01)
     front = school.kit.rrect(-0.915, 0.915, 0.08, 0.50, 0.008, seg=1)
     marks = []
@@ -905,7 +905,7 @@ def _filler(p, x):
 
 @piece("DrinkingFountain03")
 def old_fountain():
-    """0.36 x 0.36 x 0.98: porcelain pedestal with a fluted stem and a hollow round bowl, brass spout and side tap."""
+    """0.36 x 0.36 x 0.98: porcelain pedestal with a fluted stem and a hollow round bowl, brass spout and side faucet."""
     p = school.Prop("SL_DrinkingFountain_03")
     school.lib.lathe(p, CHINA, [(0.0, 0.16), (0.04, 0.16), (0.065, 0.12), (0.1, 0.1)], n=16)
     school.lib.tube(p, CHINA, "z", [(z, r, r, 0.0, 0.0) for z, r in ((0.095, 0.09), (0.45, 0.07), (0.79, 0.075))], n=16, flute=0.9)
@@ -1000,7 +1000,7 @@ def _bin_body(p):
     for x, way in ((-0.39, -1), (0.39, 1)):
         side = school.kit.rrect(-0.23, 0.23, 0.08, 0.55, 0.006, seg=1)
         lines = [(WOOD, school.kit.rrect(-0.225, 0.225, z, z + 0.008, 0.002, seg=1)) for z in seams]
-        school.kit.painted(p, OAK, side, lines, lambda u, v: (x, u, v), (way, 0, 0), depth=(-way * 0.022, 0, 0))
+        school.kit.painted(p, OAK, side, lines, lambda u, v, x=x: (x, u, v), (way, 0, 0), depth=(-way * 0.022, 0, 0))
 
 
 def _heap(p):

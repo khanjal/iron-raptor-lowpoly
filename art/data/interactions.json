@@ -56996,24 +56996,6 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.11,
-      0.0
-     ],
-     "event": "announcement_chime",
-     "loop": false,
-     "loudness": 0.8,
-     "when": "trigger"
-    }
-   }
-  },
-  "SL_Bell_03": {
-   "parts": {},
-   "slots": {},
-   "emitters": {
-    "Sound_Ring": {
-     "kind": "sound",
-     "position": [
-      0.0,
       0.0,
       0.05
      ],
@@ -57204,6 +57186,33 @@
       0.16
      ],
      "limit": -0.24,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SL_BulletinBoard_01": {
+   "parts": {
+    "Door1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.606,
+      -0.061,
+      0.0
+     ],
+     "limit": -100,
+     "rest": 0.0
+    },
+    "Door2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.606,
+      -0.061,
+      0.0
+     ],
+     "limit": 100,
      "rest": 0.0
     }
    },
@@ -57579,7 +57588,7 @@
       -0.07,
       0.0
      ],
-     "colour": "green",
+     "colour": "red",
      "range": 1.5,
      "intensity": 0.4,
      "flicker": false,
@@ -57631,6 +57640,29 @@
       0.0
      ],
      "colour": "red",
+     "range": 1.5,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "power"
+   ]
+  },
+  "SL_ExitSign_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Sign": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.0
+     ],
+     "colour": "green",
      "range": 1.5,
      "intensity": 0.4,
      "flicker": false,
@@ -57784,7 +57816,7 @@
     }
    }
   },
-  "SL_FumeCupboard_01": {
+  "SL_FumeHood_01": {
    "parts": {
     "DoorLeft": {
      "kind": "hinge",
@@ -58441,6 +58473,24 @@
    },
    "slots": {}
   },
+  "SL_Loudspeaker_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Sound_Ring": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.11,
+      0.0
+     ],
+     "event": "announcement_chime",
+     "loop": false,
+     "loudness": 0.8,
+     "when": "trigger"
+    }
+   }
+  },
   "SL_Metronome_01": {
    "parts": {
     "Arm": {
@@ -58541,33 +58591,6 @@
       0.577
      ],
      "limit": 38,
-     "rest": 0.0
-    }
-   },
-   "slots": {}
-  },
-  "SL_NoticeBoard_01": {
-   "parts": {
-    "Door1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.606,
-      -0.061,
-      0.0
-     ],
-     "limit": -100,
-     "rest": 0.0
-    },
-    "Door2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.606,
-      -0.061,
-      0.0
-     ],
-     "limit": 100,
      "rest": 0.0
     }
    },
@@ -58812,7 +58835,7 @@
    },
    "slots": {}
   },
-  "SL_RetortStand_01": {
+  "SL_RingStand_01": {
    "parts": {},
    "slots": {},
    "emitters": {

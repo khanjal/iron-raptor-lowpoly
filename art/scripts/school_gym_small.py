@@ -1,4 +1,4 @@
-"""Gym mats, ball carts and racks, and the small things: hoops, jump ropes, whistle, cones, hurdles' neighbors, bibs, balls.
+"""Gym mats, ball carts and racks, and the small things: hoops, jump ropes, whistle, cones, hurdles' neighbors, pinnies, balls.
 
 Run:  blender --python art/scripts/school_gym_small.py
 Sizes are in docs/assets/briefs/school.md. Front is -Y, floor z = 0; wall pieces have their back at y = 0 and the middle of the mount
@@ -159,7 +159,8 @@ def _rest_height(x, y, radius, floor, placed, sink):
 
 def pile(radii, half_x, half_y, floor, seed=3, sink=0.0):
     """Where balls of these radii come to rest, dropped one after another into a box: [(middle, radius)], none inside another."""
-    rng = random.Random(seed)          # NOSONAR: seeded modeling variation, not security
+    # seeded modeling variation, not security
+    rng = random.Random(seed)  # NOSONAR
     placed = []
     for radius in radii:
         best = None
@@ -201,7 +202,7 @@ def folding_mat():
     p = school.Prop("SL_GymMat_01")
     for i in range(4):
         x0 = -1.2 + 0.6 * i
-        strips = [-1.14] if i == 0 else [1.14] if i == 3 else []
+        strips = {0: [-1.14], 3: [1.14]}.get(i, [])
         _panel(p, BLUE, x0 + 0.004, x0 + 0.596, 0.0, strips)
     for x in (-0.6, 0.0, 0.6):
         slab(p, "navy", (x - 0.012, -0.585, 0.012), (x + 0.012, 0.585, 0.04), axis="y", r=0.006, bev=0.004)
@@ -418,7 +419,7 @@ def ball_rack():
     return p
 
 
-# ---- peg racks: hoops, jump ropes, bibs ---------------------------------------------------------------------------------------
+# ---- peg racks: hoops, jump ropes, pinnies ---------------------------------------------------------------------------------------
 
 def _peg_rail(p, half, z, pegs, reach):
     """A screwed wooden wall rail with pegs that end in a knob; returns nothing, the pegs' tops are at z + 0.012."""
@@ -487,10 +488,10 @@ def _bib(p, colour, x, peg_z, y):
                 depth=(0, 0.007, 0))
 
 
-@piece("Bibs01")
-def bibs():
-    """A peg rail with four team bibs hung by their neck openings."""
-    p = school.Prop("SL_Bibs_01")
+@piece("Pinnies01")
+def pinnies():
+    """A peg rail with four team pinnies hung by their neck openings."""
+    p = school.Prop("SL_Pinnies_01")
     pegs, rail_z = (-0.69, -0.23, 0.23, 0.69), 0.30
     _peg_rail(p, 0.9, rail_z, pegs, 0.10)
     for x, colour in zip(pegs, (RED, YELLOW, GREEN, RED)):

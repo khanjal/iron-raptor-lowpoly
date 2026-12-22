@@ -1,8 +1,8 @@
-"""Gym apparatus: stand, ropes, net, wall bars, scoreboards, wall hoop, horse, vaulting box, springboard, beams, bars, trampoline.
+"""Gym apparatus: stand, ropes, net, stall bars, scoreboards, wall hoop, horse, vaulting box, springboard, beams, bars, trampoline.
 
 Run:  blender --python art/scripts/school_gym_more.py
 Sizes are in docs/assets/briefs/school.md. Front is -Y, floor z = 0; wall pieces have their back at y = 0; ceiling pieces hang from
-z = 0 down. The small things (mats, ball carts, hoops, bibs ...) are in school_gym_small.py. Each builder's docstring lists its parts.
+z = 0 down. The small things (mats, ball carts, hoops, pinnies ...) are in school_gym_small.py. Each builder's docstring lists its parts.
 """
 
 import sys
@@ -23,6 +23,7 @@ NET, ROPE, WHIP = "label_white", "hay", "cloth_red"
 HIDE = "leather_brown"
 AMBER = "glow_amber"
 DIM = "office_dark"
+UNLIT = "rubber"  # the bars and lamps of the wall scoreboard that are off
 DARK_WOOD = "wood_dark"
 WHITE = "paint_white"
 ORANGE = "basket_orange"
@@ -237,7 +238,7 @@ def cargo_net():
     return p
 
 
-# ---- wall bars ------------------------------------------------------------------------------------------------------------------
+# ---- stall bars ------------------------------------------------------------------------------------------------------------------
 
 BAR_RUNGS, BAR_FIRST, BAR_PITCH = 14, 0.20, 0.163
 UP_Y = -0.085
@@ -275,16 +276,16 @@ def _wall_bars(name, uprights):
     return p
 
 
-@piece("WallBars01")
+@piece("StallBars01")
 def wall_bars():
     """One bay: two uprights (rubber feet, forward top), thirteen oval rungs through them and one standing out, four wall brackets."""
-    return _wall_bars("SL_WallBars_01", (-0.45, 0.45))
+    return _wall_bars("SL_StallBars_01", (-0.45, 0.45))
 
 
-@piece("WallBars02")
+@piece("StallBars02")
 def wall_bars_double():
     """Two bays sharing the middle upright."""
-    return _wall_bars("SL_WallBars_02", (-0.90, 0.0, 0.90))
+    return _wall_bars("SL_StallBars_02", (-0.90, 0.0, 0.90))
 
 
 # ---- scoreboards --------------------------------------------------------------------------------------------------------------
@@ -318,18 +319,18 @@ def _score_marks():
     marks = []
     for colour, side, values in (("glow_red", -1, (4, 2)), (AMBER, 1, (3, 8))):
         for k, value in enumerate(values):
-            marks += digit(colour, value, side * 0.76 + (k - 0.5) * 0.24, 0.02, 0.15, 0.30, 0.036, DIM)
+            marks += digit(colour, value, side * 0.76 + (k - 0.5) * 0.24, 0.02, 0.15, 0.30, 0.036, UNLIT)
     for k, value in enumerate((0, 5, 2, 7)):
         cu = (-0.25, -0.11, 0.11, 0.25)[k]
-        marks += digit(CLOCK, value, cu, 0.32, 0.085, 0.17, 0.022, DIM)
+        marks += digit(CLOCK, value, cu, 0.32, 0.085, 0.17, 0.022, UNLIT)
     marks += [(CLOCK, school.dot(0.0, v, 0.014, n=4)) for v in (0.285, 0.355)]
-    marks += digit(AMBER, 2, 0.0, -0.08, 0.09, 0.18, 0.024, DIM)
+    marks += digit(AMBER, 2, 0.0, -0.07, 0.11, 0.22, 0.032)
     for colour, side in (("glow_red", -1), (AMBER, 1)):
         for k in range(5):
-            lit = colour if k < 3 else DIM
+            lit = colour if k < 3 else UNLIT
             marks.append((lit, school.dot(side * 0.76 + (k - 2) * 0.09, -0.29, 0.027, n=6)))
     for k in range(9):
-        marks.append((CLOCK if k < 4 else DIM, school.dot((k - 4) * 0.09, -0.35, 0.02, n=6)))
+        marks.append((CLOCK if k < 4 else UNLIT, school.dot((k - 4) * 0.09, -0.35, 0.02, n=6)))
     return marks
 
 

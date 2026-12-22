@@ -10,12 +10,12 @@ carries the wringer; the signs' two boards hang from one hinge rod.
 """
 
 import sys
-from math import cos, pi, sin
+from math import cos, pi, radians, sin
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import school_lib as lib
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 kit, cloth, fl = lib.kit, lib.cloth, lib.lib
 block, prism, lathe, sweep = lib.block, fl.prism, fl.lathe, fl.sweep
@@ -380,30 +380,47 @@ def _strand(p, k, count):
     sweep(p, "linen" if k % 4 else "cream", path, [0.018, 0.0165, 0.0155, 0.014], n=4)
 
 
+def _tip(p, degrees, pivot):
+    """Turn everything built so far about the X axis through `pivot`, so that its top moves toward +Y (the wall)."""
+    move = Matrix.Translation(pivot) @ Matrix.Rotation(radians(-degrees), 4, "X") @ Matrix.Translation([-c for c in pivot])
+    for bm in p.parts.values():
+        bm.transform(move)
+
+
+def _to_wall(p):
+    """Slide the whole piece along Y until its rearmost point, the handle's top, touches the wall plane y = 0."""
+    back = max(v.co.y for bm in p.parts.values() for v in bm.verts)
+    for bm in p.parts.values():
+        bm.transform(Matrix.Translation((0, -back, 0)))
+
+
 @piece("Mop01")
 def mop():
+    """A string mop, strands spread on the floor; lean it on a wall: the handle's top touches y = 0."""
     p = lib.Prop("SL_Mop_01")
-    count = 22
-    for k in range(count):
-        _strand(p, k, count)
     lathe(p, "linen", [(0.075, 0.02), (0.1, 0.05), (0.145, 0.036)], n=10)
     lathe(p, BLUE, [(0.128, 0.045), (0.14, 0.052), (0.175, 0.052), (0.215, 0.022), (0.25, 0.019)], n=10)
     sweep(p, WOOD, [(0, 0, 0.23), (0, 0, 1.44)], 0.0165, n=8)
     lathe(p, BLUE, [(1.39, 0.0185), (1.47, 0.0185), (1.49, 0.01)], n=8)
+    _tip(p, 13.0, (0.0, 0.0, 0.135))
+    count = 22
+    for k in range(count):
+        _strand(p, k, count)
+    _to_wall(p)
     return p
 
 
 @piece("PushBroom01")
 def push_broom():
-    """A wide push broom standing on its bristles, the handle leaning back with two braces."""
+    """A wide push broom on its bristles, two braces on the handle; lean it on a wall: the handle's top touches y = 0."""
     p = lib.Prop("SL_PushBroom_01")
     for k in range(14):
         x = -0.291 + k * 0.0448
         d = 0.038 if k % 2 else 0.033
         prism(p, BRISTLE, [(x - 0.024, 0.0), (x + 0.024, 0.0), (x + 0.0226, 0.062), (x - 0.0226, 0.062)], -d, d, plane="y")
     block(p, GREEN, (-0.318, -0.04, 0.055), (0.318, 0.04, 0.105), cut=0.014)
-    top = Vector((0, 0.6, 1.3))
     base = Vector((0, 0.0, 0.09))
+    top = base + Vector((0, sin(radians(20)), cos(radians(20)))) * 1.35
     way = (top - base).normalized()
     cloth.tube(p, DARK, [base, base + way * 0.13], 0.026, n=8)
     cloth.tube(p, WOOD, [base + way * 0.08, top], 0.017, n=8)
@@ -412,6 +429,7 @@ def push_broom():
     for s in (-1, 1):
         sweep(p, STEEL, [(s * 0.16, 0.012, 0.098), joint], 0.0075, n=6)
     cloth.tube(p, DARK, [joint - way * 0.022, joint + way * 0.022], 0.024, n=8)
+    _to_wall(p)
     return p
 
 

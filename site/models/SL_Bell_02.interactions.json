@@ -9,12 +9,12 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.11,
-    0.0
+    0.0,
+    0.05
    ],
-   "event": "announcement_chime",
+   "event": "hand_bell",
    "loop": false,
-   "loudness": 0.8,
+   "loudness": 0.7,
    "when": "trigger"
   }
  }

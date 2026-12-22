@@ -1,5 +1,6 @@
 """Nothing floats on a school model: every separate piece (triangles joined by shared corners) touches, within TOL surface to surface,
-something that leads through other touching pieces to what holds the model: the floor, the wall or the ceiling. It is asked at rest and
+something that leads through other touching pieces to what holds the model: the floor, the wall or the ceiling. A piece lying within a
+closed one without crossing it counts only for the models in INSIDE. It is asked at rest and
 with each moving part, one at a time, at the far ends of its travel (a spinning one a quarter and half a turn on). Standard library only.
 
 Positions are Blender space (X right, Y back, Z up), metres, like interactions.json.
@@ -19,6 +20,8 @@ FLOOR, WALL, CEILING = (2, -1), (1, 1), (2, 1)      # (axis, side): the model me
 SPIN_STEPS = (0.25, 0.5)
 # pieces that touch nothing on purpose, by model id: (the largest such piece in m, why)
 EXEMPT = {"SL_ClassTank_01": (0.07, "fish swim in the water")}
+# models where a piece lying within a closed one is held by it, by model id: why
+INSIDE = {"SL_SpecimenJars_01": "the specimens sit in the liquid inside the jars"}
 # parts whose travel is coming off the model, by model id: (the parts, why); they are still looked at where they are shipped
 COMES_OFF = {
     "SL_VaultBox_01": (("Section2", "Section3", "Section4", "Section5"), "the sections lift off (brief)"),
@@ -120,7 +123,8 @@ def inside(piece, shell):
     return sum(1 for t in hits if t is not None and t > 0.0) % 2 == 1
 
 
-def touching(a, b):
+def touching(a, b, enclosed=False):
+    """Whether the surfaces meet; with `enclosed`, one lying within the other counts too."""
     near = sorted((f for f in b.faces if meet(f.box, a.box)), key=lambda f: f.box[0][0])
     lows = [f.box[0][0] - TOL for f in near]
     for face in a.faces if near else ():
@@ -128,7 +132,7 @@ def touching(a, b):
             for other in near[:bisect_right(lows, face.box[1][0])]:       # those that do not start beyond it
                 if meet(face.box, other.box) and faces_touch(face, other):
                     return True
-    return inside(a, b) or inside(b, a)
+    return enclosed and (inside(a, b) or inside(b, a))
 
 
 def anchored(piece, mount):
@@ -139,8 +143,8 @@ def anchored(piece, mount):
 class Walk:
     """The pieces joined to the mount so far, and those not yet."""
 
-    def __init__(self, all_pieces, mount, moved, seen):
-        self.pieces, self.moved, self.seen = all_pieces, moved, seen
+    def __init__(self, all_pieces, mount, moved, seen, enclosed):
+        self.pieces, self.moved, self.seen, self.enclosed = all_pieces, moved, seen, enclosed
         self.joined = [i for i, piece in enumerate(all_pieces) if anchored(piece, mount)]
         self.rest = set(range(len(all_pieces))) - set(self.joined)
         self.links = defaultdict(list)                  # the pairs already known to touch, which cost nothing to follow
@@ -164,15 +168,15 @@ class Walk:
         pair = (min(i, j), max(i, j))
         answer = self.seen.get(pair) if still else None
         if answer is None:
-            answer = meet(self.pieces[i].box, self.pieces[j].box) and touching(self.pieces[i], self.pieces[j])
+            answer = meet(self.pieces[i].box, self.pieces[j].box) and touching(self.pieces[i], self.pieces[j], self.enclosed)
             if still:
                 self.seen[pair] = answer
         return answer
 
 
-def loose(all_pieces, mount, moved=frozenset(), seen=None):
+def loose(all_pieces, mount, moved=frozenset(), seen=None, enclosed=False):
     """The indices of the pieces that nothing joins to the mount. `seen` keeps the answers for pairs that stay as they are to each other."""
-    walk = Walk(all_pieces, mount, moved, {} if seen is None else seen)
+    walk = Walk(all_pieces, mount, moved, {} if seen is None else seen, enclosed)
     for i in list(walk.joined):
         for j in walk.links.get(i, ()):
             walk.join(j)
@@ -230,8 +234,8 @@ def floating(asset):
     what floats there and did not at rest."""
     groups, spec = read_model(asset)
     base = [piece for group, tris in groups.items() for piece in split(group, tris)]
-    mount, seen = mount_of(asset["id"]), {}
-    at_rest = loose(base, mount, seen=seen)
+    mount, seen, enclosed = mount_of(asset["id"]), {}, asset["id"] in INSIDE
+    at_rest = loose(base, mount, seen=seen, enclosed=enclosed)
     out = [("rest", base, at_rest)] if at_rest else []
     under = descendants(asset["id"], spec) if spec else {}
     for name, entry in spec.items():
@@ -240,7 +244,7 @@ def floating(asset):
             now = list(base)
             for i in moved:
                 now[i] = Piece(base[i].group, posed([f.tri for f in base[i].faces], entry, fraction))
-            new = [i for i in loose(now, mount, moved, seen) if i not in at_rest]
+            new = [i for i in loose(now, mount, moved, seen, enclosed) if i not in at_rest]
             if new:
                 out.append((f"{name} {label}", now, new))
     return out
@@ -275,9 +279,9 @@ def cube(low, high):
 class Synthetic(unittest.TestCase):
     TABLE = cube((0.0, 0.0, 0.0), (0.4, 0.4, 0.5))
 
-    def floats(self, *boxes):
+    def floats(self, *boxes, enclosed=False):
         built = [p for tris in (self.TABLE, *boxes) for p in split("", tris)]
-        return len(loose(built, FLOOR))
+        return len(loose(built, FLOOR, enclosed=enclosed))
 
     def test_a_floating_box_is_caught_and_a_resting_one_passes(self):
         self.assertEqual(self.floats(cube((0.1, 0.1, 0.56), (0.2, 0.2, 0.6))), 1)
@@ -289,8 +293,10 @@ class Synthetic(unittest.TestCase):
         self.assertEqual(self.floats(plate, cube((0.55, 0.14, 0.2), (0.56, 0.15, 0.4))), 0)
         self.assertLess(segment_gap((0, 0, 0), (1, 0, 0), (0.5, -1, 0.001), (0.5, 1, 0.001)), TOL)
 
-    def test_a_piece_inside_a_closed_one_touches(self):
-        self.assertEqual(self.floats(cube((0.1, 0.1, 0.1), (0.2, 0.2, 0.2))), 0)
+    def test_a_piece_inside_a_closed_one_touches_only_where_allowed(self):
+        within_the_table = cube((0.1, 0.1, 0.1), (0.2, 0.2, 0.2))
+        self.assertEqual(self.floats(within_the_table, enclosed=True), 0)
+        self.assertEqual(self.floats(within_the_table), 1)
 
     def test_a_part_that_leaves_its_guide_is_caught(self):
         guide = split("", self.TABLE)

@@ -154,6 +154,11 @@ def _busier_idle(rig, action):
     rig.animation_data.action = None
 
 
+def _moves(actions):
+    """Every key of the clips that moves a bone (its location curves)."""
+    return [key for action in actions for curve in _curves(action) if curve.data_path.endswith(".location") for key in curve.keyframe_points]
+
+
 def _resize(rig, mesh, actions, factor):
     """Skin, bones and the clips' moves at `factor` times their size (mesh None: the bones and clips only)."""
     import bpy
@@ -162,12 +167,9 @@ def _resize(rig, mesh, actions, factor):
     if mesh is not None:
         mesh.data.transform(scale)
     rig.data.transform(scale)
-    for action in actions:
-        for curve in _curves(action):
-            if curve.data_path.endswith(".location"):
-                for key in curve.keyframe_points:
-                    for point in (key.co, key.handle_left, key.handle_right):
-                        point.y *= factor
+    for key in _moves(actions):
+        for point in (key.co, key.handle_left, key.handle_right):
+            point.y *= factor
     rig.data.update_tag()                       # the pose still holds the old rest bones until the file is re-evaluated: an export would write those
     bpy.context.view_layer.update()
 

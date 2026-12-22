@@ -306,16 +306,15 @@ def palette():
 
 @piece("BrushJar01")
 def brush_jar():
-    """A clear jar of water with brushes standing in it, hair up, leaning on its rim."""
+    """A clear dry storage jar: brushes stand handle down on its floor, bristles up, leaning on its rim."""
     p = lib.Prop("SL_BrushJar_01")
     lathe(p, "clear_glass", [(0.0, 0.052), (0.008, 0.06), (0.135, 0.06), (0.142, 0.064), (0.15, 0.064), (0.15, 0.056),
                              (0.012, 0.055)], n=12)
-    lathe(p, "clear_water", [(0.01, 0.054), (0.065, 0.054)], n=12)
     brushes = ((0.2, RED, BROWN, 0.29), (1.45, BLUE, BLACK, 0.31), (2.5, YELLOW, BROWN, 0.265), (3.7, GREEN, "straw", 0.3),
                (5.0, ORANGE, BLACK, 0.275))
-    for i, (turn, handle, hair, length) in enumerate(brushes):
+    for turn, handle, hair, length in brushes:
         out = Vector((cos(turn), sin(turn), 0))
-        foot = -out * 0.032 + Vector((-out.y * 0.011, out.x * 0.011, 0.018 + 0.0017 * i))
+        foot = -out * 0.032 + Vector((-out.y * 0.011, out.x * 0.011, 0.0152))
         rim = out * 0.051 + Vector((0, 0, 0.148))
         _brush(p, foot, foot + (rim - foot).normalized() * length, handle, hair=hair)
     return p

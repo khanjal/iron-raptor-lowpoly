@@ -1,15 +1,15 @@
-"""Science room furniture: lab benches, stools, the fume cupboard, safety fittings, the chemical cabinet and two wall charts.
+"""Science room furniture: lab benches, stools, the fume hood, safety fittings, the chemical cabinet and two wall charts.
 
 Run:  blender --python art/scripts/school_lab.py
 Sizes are in docs/assets/briefs/school.md. Front is -Y. Floor pieces stand on z = 0; wall pieces have their back at y = 0 and
 the middle of the mount at the origin.
 
-LabBench_01 (1.80 x 1.20 x 1.25)  island: black top with a raised drip edge, a bowl with a drain and a tall tap, two double gas
-                                  taps, a socket riser, knee space for four stools, drawers (Drawer1, 2) and cupboards (Door1-4)
-LabBench_02 (1.80 x 0.66 x 1.08)  wall bench: upstand with sockets, a gas tap, drawers (Drawer1-5) and two cupboards (Door1, 2)
-LabBench_03 (1.50 x 0.75 x 1.22)  student table: steel legs, a trough sink with a tap, one double gas tap
+LabBench_01 (1.80 x 1.20 x 1.25)  island: black top with a raised drip edge, a bowl with a drain and a tall faucet, two double gas
+                                  faucets, a socket riser, knee space for four stools, drawers (Drawer1, 2) and cabinets (Door1-4)
+LabBench_02 (1.80 x 0.66 x 1.08)  wall bench: upstand with sockets, a gas faucet, drawers (Drawer1-5) and two cabinets (Door1, 2)
+LabBench_03 (1.50 x 0.75 x 1.22)  student table: steel legs, a trough sink with a faucet, one double gas faucet
 LabStool_01, _02                  round steel stool, and one with a back
-FumeCupboard_01 (1.22 x 0.83 x 2.45)  base cupboard (DoorLeft, DoorRight), lined chamber with a baffle and lamp, airfoil sill,
+FumeHood_01 (1.22 x 0.83 x 2.45)  base cabinet (DoorLeft, DoorRight), lined chamber with a baffle and lamp, airfoil sill,
                                   a sash that slides up into the head (Sash), controls, duct stub
 EyeWash_01                        wall bowl with two spray heads and a push paddle (Lever)
 SafetyShower_01 (2.30 high)       standing pipe, rain head, pull handle (Handle), eyewash bowl
@@ -43,7 +43,7 @@ SAFETY, PIPE = GREEN, YELLOW
 PIECES, piece = school.registry()
 
 
-# ---- shared: trays, tops, taps and cupboards ------------------------------------------------------------------------------------
+# ---- shared: trays, tops, faucets and cabinets ------------------------------------------------------------------------------------
 
 def tray(p, outer, inner, lo, hi, wall=0.01, round_by=0.02):
     """A box open at the top with rounded upright corners: a drawer, a sink bowl, a cage base."""
@@ -88,7 +88,7 @@ def nozzle(p, tip, way, colour=STEEL, radius=0.008):
 
 
 def gooseneck(p, at, reach, height=0.32):
-    """A tall tap standing at `at` whose swan neck reaches `reach` (negative: toward -Y) with a serrated nozzle."""
+    """A tall faucet standing at `at` whose swan neck reaches `reach` (negative: toward -Y) with a serrated nozzle."""
     x, y, z = at
     lib.lathe(p, STEEL, [(z - 0.004, 0.032), (z + 0.03, 0.026), (z + 0.055, 0.018)], centre=(x, y), n=8)
     path = [(x, y, z + 0.04), (x, y, z + height), (x, y + reach, z + height), (x, y + reach, z + height - 0.09)]
@@ -99,7 +99,7 @@ def gooseneck(p, at, reach, height=0.32):
 
 
 def gas_tap(p, at):
-    """A double gas tap: a pillar, two nozzles to the sides and two yellow lever handles."""
+    """A double gas faucet: a pillar, two nozzles to the sides and two yellow lever handles."""
     x, y, z = at
     lib.lathe(p, STEEL, [(z - 0.004, 0.028), (z + 0.012, 0.022), (z + 0.016, 0.014), (z + 0.075, 0.014)], centre=(x, y), n=8)
     kit.disc(p, STEEL, (x, y, z + 0.075), 0.016, 0.07, n=8, axis="x")
@@ -117,7 +117,7 @@ def socket_plate(p, x, y, z, out):
     kit.painted(p, WHITE, outline, holes, lambda u, v: (u, y + out * 0.007, v), (0, out, 0), depth=(0, -out * 0.009, 0))
 
 
-def cupboard(p, colour, x0, x1, z0, z1, front, out, depth):
+def cabinet(p, colour, x0, x1, z0, z1, front, out, depth):
     """An open carcass whose mouth is at y = `front` and looks `out` (-1 or 1) along Y."""
     back = front - out * depth
     floor = back + out * 0.016
@@ -131,7 +131,7 @@ def cupboard(p, colour, x0, x1, z0, z1, front, out, depth):
 
 
 def door(p, role, colour, x0, x1, z0, z1, front, out, hinge_left, glazed=False):
-    """A door before the mouth of a cupboard, swinging out; its knob by the free edge. A glazed one is a frame round a pane."""
+    """A door before the mouth of a cabinet, swinging out; its knob by the free edge. A glazed one is a frame round a pane."""
     hinge_x = x0 if hinge_left else x1
     free = x1 - 0.035 if hinge_left else x0 + 0.035
     face = front + out * 0.019
@@ -151,7 +151,7 @@ def door(p, role, colour, x0, x1, z0, z1, front, out, hinge_left, glazed=False):
 
 
 def drawer(p, role, colour, x0, x1, z0, z1, front, out, depth):
-    """A drawer in the mouth of a cupboard: its face, an open lined box behind it, its sides running on the carcass walls, and a bar pull."""
+    """A drawer in the mouth of a cabinet: its face, an open lined box behind it, its sides running on the carcass walls, and a bar pull."""
     face = front + out * 0.019
     back = front - out * depth
     lo, hi = sorted((front + out * 0.001, face))
@@ -168,10 +168,10 @@ def drawer(p, role, colour, x0, x1, z0, z1, front, out, depth):
 # ---- the benches ----------------------------------------------------------------------------------------------------------------
 
 def _island_end(p, side, out):
-    """One cupboard of the island: at the -x end a drawer over a door, at the sink end a fixed panel over a door."""
+    """One cabinet of the island: at the -x end a drawer over a door, at the sink end a fixed panel over a door."""
     x0, x1 = sorted((side * 0.45, side * 0.86))
     front = out * 0.545
-    cupboard(p, BLUE, x0, x1, 0.09, 0.884 if side < 0 else 0.69, front, out, 0.53)
+    cabinet(p, BLUE, x0, x1, 0.09, 0.884 if side < 0 else 0.69, front, out, 0.53)
     number = (1 if side < 0 else 3) + (0 if out < 0 else 1)
     door(p, f"Door{number}", BLUE, x0 + 0.006, x1 - 0.006, 0.098, 0.665, front, out, hinge_left=side < 0)
     if side < 0:
@@ -181,7 +181,7 @@ def _island_end(p, side, out):
 
 
 def _sink_apron(p, x0, x1, front, out):
-    """The boards round the sink bowl, over the lower cupboard: a fixed front and both sides."""
+    """The boards round the sink bowl, over the lower cabinet: a fixed front and both sides."""
     lo, hi = sorted((front - out * 0.014, front + out * 0.012))
     kit.block(p, BLUE, (x0, lo, 0.682), (x1, hi, 0.884), r=0.006, bev=0.004)
     y0, y1 = sorted((out * 0.001, front - out * 0.008))
@@ -215,7 +215,7 @@ def island():
 
 def _wall_bay(p, k, x0, x1):
     front = -0.29
-    cupboard(p, OAK, x0, x1, 0.09, 0.884, front, -1, 0.56)
+    cabinet(p, OAK, x0, x1, 0.09, 0.884, front, -1, 0.56)
     if k < 2:
         door(p, f"Door{k + 1}", OAK, x0 + 0.006, x1 - 0.006, 0.098, 0.665, front, -1, hinge_left=k == 0)
         drawer(p, f"Drawer{k + 1}", OAK, x0 + 0.006, x1 - 0.006, 0.676, 0.862, front, -1, 0.48)
@@ -299,11 +299,11 @@ def stool_with_back():
     return p
 
 
-# ---- the fume cupboard --------------------------------------------------------------------------------------------------------
+# ---- the fume hood --------------------------------------------------------------------------------------------------------
 
 def _fume_base(p):
     block(p, DARK, (-0.57, -0.33, 0.0), (0.57, 0.38, 0.09))
-    cupboard(p, TEAL, -0.61, 0.61, 0.085, 0.84, -0.385, -1, 0.79)
+    cabinet(p, TEAL, -0.61, 0.61, 0.085, 0.84, -0.385, -1, 0.79)
     door(p, "DoorLeft", TEAL, -0.595, -0.003, 0.10, 0.825, -0.385, -1, hinge_left=True)
     door(p, "DoorRight", TEAL, 0.003, 0.595, 0.10, 0.825, -0.385, -1, hinge_left=False)
     bench_top(p, (-0.61, -0.415), (0.61, 0.415), 0.875)
@@ -361,9 +361,9 @@ def _sash(p):
         kit.block(p, DARK, (-0.30, -0.414, 0.925), (0.30, -0.388, 0.947), r=0.008, bev=0.003)
 
 
-@piece("FumeCupboard01")
-def fume_cupboard():
-    p = school.Prop("SL_FumeCupboard_01")
+@piece("FumeHood01")
+def fume_hood():
+    p = school.Prop("SL_FumeHood_01")
     _fume_base(p)
     _fume_walls(p)
     _fume_inside(p)
@@ -450,7 +450,7 @@ def chem_cabinet():
     p = school.Prop("SL_ChemCabinet_01")
     wood = "wood_dark"
     block(p, DARK, (-0.43, -0.17, 0.0), (0.43, 0.19, 0.08))
-    cupboard(p, wood, -0.45, 0.45, 0.075, 1.82, -0.19, -1, 0.40)
+    cabinet(p, wood, -0.45, 0.45, 0.075, 1.82, -0.19, -1, 0.40)
     kit.block(p, wood, (-0.465, -0.215, 1.81), (0.465, 0.215, 1.85), r=0.008, bev=0.004)
     for z in (0.78, 1.14, 1.48):
         block(p, OAK, (-0.437, -0.185, z - 0.018), (0.437, 0.196, z))

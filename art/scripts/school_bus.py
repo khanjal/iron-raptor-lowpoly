@@ -1,7 +1,7 @@
 """School buses, built from one set of shapes and the shared vehicle parts of fresh_vehicles.py.
 
   GV_SchoolBus_01  conventional long-hood bus, 9.4 x 2.44 x 3.35, 8 rows, dual rear wheels, hood tips forward
-  GV_SchoolBus_02  short bus on a van front, 6.6 long, 4 rows, raked one-piece windscreen, the driver's own door, single rear wheels
+  GV_SchoolBus_02  short bus on a van front, 6.6 long, 4 rows, raked one-piece windshield, the driver's own door, single rear wheels
   GV_SchoolBus_03  the first bus abandoned for years: two flat tires (it leans), broken panes, rust and moss, litter, things hanging off
 
 All face -Y, wheels on the ground, driver at +X, entry door on the -X side.
@@ -11,7 +11,7 @@ Parts (size in m, what each sits on):
   wheels r 0.50 (0.40 on the short bus), spin parts on their axles
   bumpers 2.44 wide, z 0.54..0.85, on irons to the rails
   nose: long bus has fenders over the front wheels and a tipping Hood; the short one a van nose with arches and a lifting Hood
-  cowl wall closes the cabin from the engine bay; windscreen on it, header (8 warning lamps with those at the back) and roof above
+  cowl wall closes the cabin from the engine bay; windshield on it, header (8 warning lamps with those at the back) and roof above
   side walls x +-1.17..1.22 with inner lining, sash windows; roof crown 3.345, lining 2.32 over the floor at z 0.95
   floor z 0.90..0.95 with ribs, three treads down to the door; humps over the long bus's rear wheels
   Door1, Door2: two outward leaves; EmergencyDoor in the back wall; DriverDoor (short bus); Hatch1, Hatch2 on the roof
@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib  # noqa: E402
 import engines  # noqa: E402
 import fresh_vehicles as fv  # noqa: E402
-from mathutils import Matrix, Vector as V  # noqa: E402  (after bpy, which fresh_lib imports)
+from mathutils import Matrix, Vector as V  # noqa: E402
 from mathutils.geometry import tessellate_polygon  # noqa: E402
 
 PIECES, piece = lib.registry()
@@ -59,7 +59,7 @@ SKIRT = 0.55                  # the bottom of the body
 FLOOR_Z = 0.95
 SILL, HEAD_Z = 1.80, 2.62     # the side windows
 BAND_TOP = 2.95               # where the roof starts to curve
-CAP_Z = 2.755                 # the underside of the headers over the windscreen and the emergency door
+CAP_Z = 2.755                 # the underside of the headers over the windshield and the emergency door
 HW = 1.22                     # half the body's width
 SKIN_IN = 1.17                # inside face of the outer skin
 LINE_IN = 1.15                # inside face of the lining
@@ -94,8 +94,8 @@ class Layout:
     door: tuple                 # the entry door's opening
     windows: tuple              # the side windows behind the doors, as (y0, y1)
     side_from: tuple            # where the plain side walls start on the right and left
-    screen: tuple               # the windscreen's (y, z) foot and head
-    header: tuple               # the wall over the windscreen; the roof starts at its back
+    screen: tuple               # the windshield's (y, z) foot and head
+    header: tuple               # the wall over the windshield; the roof starts at its back
     benches: tuple              # (first hip y, pitch, rows)
     driver: tuple               # (hip y, dash face y, steering wheel y)
     stop_y: float
@@ -226,22 +226,22 @@ def _turned(p, pivot, axis, deg):
             _turn(bm.verts[before.get(colour, 0):], pivot, axis, deg)
 
 
-def _moving(p, L, role, pivot, axis, limit):
-    return p.part(role, pivot=pivot, kind=fv.HINGE, axis=axis, limit=limit, rest=REST.get(role, 0.0) if L.wrecked else 0.0)
+def _moving(p, bus, role, pivot, axis, limit):
+    return p.part(role, pivot=pivot, kind=fv.HINGE, axis=axis, limit=limit, rest=REST.get(role, 0.0) if bus.wrecked else 0.0)
 
 
 # ===== chassis and running gear ===================================================================================================
-def _chassis(p, L):
-    y0, y1 = L.bumpers[0] + 0.15, L.bumpers[1] - 0.15
+def _chassis(p, bus):
+    y0, y1 = bus.bumpers[0] + 0.15, bus.bumpers[1] - 0.15
     for s in (-1, 1):
         fv.span(p, fv.DARK, s * 0.39, s * 0.51, y0, y1, 0.56, 0.701)
-        for y in (L.front_axle, L.rear_axle):                                     # leaf springs between axle and rail
-            fv.span(p, fv.DARK, s * 0.41, s * 0.49, y - 0.55, y + 0.55, L.wheel_r, 0.56)
-    for y in (y0 + 0.13, L.door[1] - 0.5, L.rear_axle - 0.9, y1 - 0.1):
+        for y in (bus.front_axle, bus.rear_axle):                                     # leaf springs between axle and rail
+            fv.span(p, fv.DARK, s * 0.41, s * 0.49, y - 0.55, y + 0.55, bus.wheel_r, 0.56)
+    for y in (y0 + 0.13, bus.door[1] - 0.5, bus.rear_axle - 0.9, y1 - 0.1):
         fv.span(p, fv.DARK, -0.40, 0.40, y - 0.04, y + 0.04, 0.58, 0.67)
-    for y in (L.front_axle, L.rear_axle):
-        p.cyl(fv.BLK, (0, y, L.wheel_r), 0.06, 2 * L.front_wheel[0] - 0.06, n=6, axis="x")
-    fv.driveline(p, L.front_axle + 0.45, L.rear_axle - 0.9, L.rear_axle, 0.585, L.wheel_r)
+    for y in (bus.front_axle, bus.rear_axle):
+        p.cyl(fv.BLK, (0, y, bus.wheel_r), 0.06, 2 * bus.front_wheel[0] - 0.06, n=6, axis="x")
+    fv.driveline(p, bus.front_axle + 0.45, bus.rear_axle - 0.9, bus.rear_axle, 0.585, bus.wheel_r)
 
 
 def _flat_rings(x, y, z, r, w, ground, n=9):
@@ -276,35 +276,35 @@ def _take_back(bms, built):
             v.co = _unleant(v.co)
 
 
-def _leaning_wheel(p, L, role, s, y, size):
+def _leaning_wheel(p, bus, role, s, y, size):
     """A wheel of the abandoned bus: built where it ends up, then taken back through the lean that the whole model gets."""
     x, w = size
-    at = _leant((s * x, y, L.wheel_r))
+    at = _leant((s * x, y, bus.wheel_r))
     if s < 0:
         built = {colour: len(bm.verts) for colour, bm in p.parts.items()}
-        _flat_wheel(p, (at.x, at.y, at.z), L.wheel_r, w)
+        _flat_wheel(p, (at.x, at.y, at.z), bus.wheel_r, w)
         _take_back(p.parts, built)
         return
     built = {colour: len(bm.verts) for colour, bm in p.groups[role]["parts"].items()} if role in p.groups else {}
-    fv.wheel(p, role, at.x, y, L.wheel_r, w, n=8)
+    fv.wheel(p, role, at.x, y, bus.wheel_r, w, n=8)
     group = p.groups[role]
     _take_back(group["parts"], built)
-    group["pivot"] = _unleant((at.x, y, L.wheel_r))          # its axle, so that it turns true
+    group["pivot"] = _unleant((at.x, y, bus.wheel_r))          # its axle, so that it turns true
 
 
-def _wheels(p, L):
+def _wheels(p, bus):
     for s, side in ((1, "L"), (-1, "R")):
-        for role, y, sizes in ((f"Wheel_F{side}", L.front_axle, (L.front_wheel,)), (f"Wheel_R{side}", L.rear_axle, L.rear_wheels)):
+        for role, y, sizes in ((f"Wheel_F{side}", bus.front_axle, (bus.front_wheel,)), (f"Wheel_R{side}", bus.rear_axle, bus.rear_wheels)):
             for size in sizes:
-                if L.wrecked:
-                    _leaning_wheel(p, L, role, s, y, size)
+                if bus.wrecked:
+                    _leaning_wheel(p, bus, role, s, y, size)
                 else:
-                    fv.wheel(p, role, s * size[0], y, L.wheel_r, size[1])
+                    fv.wheel(p, role, s * size[0], y, bus.wheel_r, size[1])
 
 
-def _tank_and_boxes(p, L):
+def _tank_and_boxes(p, bus):
     """Fuel tank under the right side, a battery box under the left, mud flaps behind the rear wheels."""
-    y0, y1 = L.door[1] + 1.0, L.rear_axle - L.arch_r - 0.3
+    y0, y1 = bus.door[1] + 1.0, bus.rear_axle - bus.arch_r - 0.3
     lib.tube(p, fv.DARK, "y", [(y0, 0.19, 0.18, -0.90, 0.64), (y0 + 0.04, 0.24, 0.22, -0.90, 0.64), (y1 - 0.04, 0.24, 0.22, -0.90, 0.64),
                                (y1, 0.19, 0.18, -0.90, 0.64)], n=10)
     for y in (y0 + 0.22, y1 - 0.22):
@@ -312,20 +312,20 @@ def _tank_and_boxes(p, L):
         fv.span(p, fv.DARK, -0.70, -0.50, y - 0.03, y + 0.03, 0.60, 0.66)
     fv.span(p, fv.BLK, 0.62, 1.16, y0, y1 - 0.3, 0.52, 0.905)
     fv.span(p, fv.DARK, 0.50, 0.63, y0 + 0.3, y0 + 0.4, 0.60, 0.68)
-    flap = L.rear_axle + L.wheel_r + 0.18
+    flap = bus.rear_axle + bus.wheel_r + 0.18
     for s in (-1, 1):
         fv.span(p, fv.TYRE, s * 0.66, s * 1.17, flap, flap + 0.025, 0.20, 0.76)
         fv.span(p, fv.DARK, s * 0.68, s * 1.14, flap - 0.005, flap + 0.03, 0.74, 0.905)
 
 
-def _exhaust(p, L, at, size):
-    fv.exhaust_run(p, engines.outlet(engines.DIESEL, at, scale=size), 0.44, L.bumpers[1] - 0.04, 0.56)
-    for y in (L.door[1] + 0.2, L.rear_axle - 1.0, L.bumpers[1] - 0.8):
+def _exhaust(p, bus, at, size):
+    fv.exhaust_run(p, engines.outlet(engines.DIESEL, at, scale=size), 0.44, bus.bumpers[1] - 0.04, 0.56)
+    for y in (bus.door[1] + 0.2, bus.rear_axle - 1.0, bus.bumpers[1] - 0.8):
         fv.span(p, fv.DARK, 0.48, 0.57, y - 0.02, y + 0.02, 0.47, 0.57)
 
 
-def _bumpers(p, L):
-    for way, face in zip((-1, 1), L.bumpers):
+def _bumpers(p, bus):
+    for way, face in zip((-1, 1), bus.bumpers):
         inner = face - way * 0.11
         fv.span(p, BUMPER, -HW - 0.012, HW + 0.012, face, inner, 0.54, 0.85)
         for x in (-0.45, 0.45):
@@ -340,8 +340,8 @@ def _hood_section(top, shrink=0.0):
     return [(-u, z) for u, z in half] + half[::-1]
 
 
-def _hood_shell(p, L):
-    y0, y1 = L.bumpers[0] + 0.15, L.cowl - 0.005
+def _hood_shell(p, bus):
+    y0, y1 = bus.bumpers[0] + 0.15, bus.cowl - 0.005
     ends = [(y0 + 0.055, HOOD_TOP[0]), (y1, HOOD_TOP[1])]
     outer = [[(x, y, z) for x, z in _hood_section(top)] for y, top in ends]
     inner = [[(x, y, z) for x, z in _hood_section(top, 0.028)] for y, top in ends]
@@ -351,54 +351,54 @@ def _hood_shell(p, L):
     lib.prism(p, BODY, _hood_section(HOOD_TOP[0] + 0.004), y0, y0 + 0.055, plane="y")
 
 
-def _hood_marks(p, L):
+def _hood_marks(p, bus):
     """Four louvers cut into each side of the hood, and on the abandoned bus its rust."""
     for s in (-1, 1):
         marks = []
         for k in range(4):
             slot = fv.rect(-4.02 + 0.15 * k, -3.95 + 0.15 * k, 1.17, 1.44)
             marks.append((slot, [(fv.BLK, slot, [])]))
-        if L.wrecked:
+        if bus.wrecked:
             foot = _up(HOOD_FOOT)
             marks += [_creep((-4.48, -3.95), 0.16, 3 + s, foot, ORANGE), _creep((-3.42, -3.02), 0.24, 7 + s, foot, ORANGE)]
         fv.inlay(p, s, HOOD_HW, *marks)
 
 
-def _nose_face(p, L):
+def _nose_face(p, bus):
     """The black grille and two round headlamps with a turn lamp outboard."""
-    y = L.bumpers[0] + 0.15
+    y = bus.bumpers[0] + 0.15
     fv.grille(p, 0.36, y - 0.004, 1.08, 1.52, bars=5)
     for s in (-1, 1):
         _set_lens(p, (s * 0.53, y - 0.014, 1.30), (0.11, 0.082), 8, -1, (fv.TRIM, HEADLAMP), 0.02)
         fv.span(p, LAMP_AMBER, s * 0.46, s * 0.60, y - 0.012, y + 0.01, 1.09, 1.15)
 
 
-def _long_hood(p, L):
-    pivot = (0.0, L.bumpers[0] + 0.17, 0.982)
-    with _moving(p, L, "Hood", pivot, "x", 55.0):
-        knuckles = (0.0,) if L.wrecked else (-0.45, 0.45)       # leaning, only the middle of the line stays put as it swings
+def _long_hood(p, bus):
+    pivot = (0.0, bus.bumpers[0] + 0.17, 0.982)
+    with _moving(p, bus, "Hood", pivot, "x", 55.0):
+        knuckles = (0.0,) if bus.wrecked else (-0.45, 0.45)       # leaning, only the middle of the line stays put as it swings
         fv.hinge(p, "Hood", "x", pivot, fv.LID_R, 1.20, knuckles, BODY)
-        _hood_shell(p, L)
-        _nose_face(p, L)
-        _hood_marks(p, L)
+        _hood_shell(p, bus)
+        _nose_face(p, bus)
+        _hood_marks(p, bus)
 
 
-def _fender(p, L, s):
+def _fender(p, bus, s):
     angles = [math.radians(5 + 170 * k / 10) for k in range(11)]
     rings = []
     for a in angles:
-        cy, cz = L.front_axle, L.wheel_r
+        cy, cz = bus.front_axle, bus.wheel_r
         inner = (cy + 0.60 * math.cos(a), cz + 0.60 * math.sin(a))
         outer = (cy + 0.72 * math.cos(a), cz + 0.72 * math.sin(a))
         rings.append([(s * 0.726, *inner), (s * HW, *inner), (s * HW, *outer), (s * 0.726, *outer)])
     lib.skin(p, BODY, rings)
-    fv.arch_lip(p, s * HW, L.front_axle, L.wheel_r, 0.60, SKIRT)
-    fv.span(p, fv.DARK, s * 0.63, s * 0.74, L.front_axle - 0.06, L.front_axle + 0.06, 1.105, 1.16)
+    fv.arch_lip(p, s * HW, bus.front_axle, bus.wheel_r, 0.60, SKIRT)
+    fv.span(p, fv.DARK, s * 0.63, s * 0.74, bus.front_axle - 0.06, bus.front_axle + 0.06, 1.105, 1.16)
 
 
-def _fender_foot(p, L, s):
+def _fender_foot(p, bus, s):
     """The mirror stalk's foot plate, lying on the fender's slope outboard of the hood."""
-    cy, cz = L.front_axle, L.wheel_r
+    cy, cz = bus.front_axle, bus.wheel_r
     a, b = ((cy + 0.72 * math.cos(math.radians(d)), cz + 0.72 * math.sin(math.radians(d))) for d in (107, 124))
 
     def on(y, lift):
@@ -421,10 +421,10 @@ def _crossing_mirror(p, s, foot, head):
     _set_lens(p, (at[0], at[1] + 0.035, at[2]), (0.11, 0.09), 7, 1, (fv.BLK, fv.TRIM), 0.07, back=True)
 
 
-def _long_engine(p, L):
-    at, size = (0.0, L.front_axle - 0.02, 0.72), (1.30, 1.45, 1.20)
-    fire = L.cowl - 0.03
-    fv.engine_bay(p, fv.DARK, 0.62, L.bumpers[0] + 0.24, fire, 0.72, [(-4.55, 1.14), (fire, 1.14)])      # low walls: the diesel shows
+def _long_engine(p, bus):
+    at, size = (0.0, bus.front_axle - 0.02, 0.72), (1.30, 1.45, 1.20)
+    fire = bus.cowl - 0.03
+    fv.engine_bay(p, fv.DARK, 0.62, bus.bumpers[0] + 0.24, fire, 0.72, [(-4.55, 1.14), (fire, 1.14)])      # low walls: the diesel shows
     with fv.tag(p, fv.ENGINE):
         engines.place(p, engines.DIESEL, at, scale=size)
         engines.radiator(p, (0, -4.40, 0.718), 0.90, 0.74)
@@ -433,22 +433,22 @@ def _long_engine(p, L):
         engines.hose(p, [(-0.27, -4.38, 1.42), (-0.14, -4.22, 1.48), (0.0, -4.05, 1.40)], 0.07)
         engines.hose(p, [(0.22, -4.38, 0.85), (0.22, -4.20, 0.90), (0.12, -4.05, 0.95)], 0.07)
         fv._barrel(p, fv.DARK, (-0.45, -3.45, 1.40), 0.14, 0.40, "y")             # the air cleaner, on the firewall
-        fv.span(p, fv.DARK, -0.49, -0.41, -3.27, L.cowl + 0.005, 1.37, 1.43)
+        fv.span(p, fv.DARK, -0.49, -0.41, -3.27, bus.cowl + 0.005, 1.37, 1.43)
         fv._rod(p, fv.BLK, (-0.45, -3.60, 1.40), (-0.20, -3.80, 1.30), 0.09)
-        fv.span(p, fv.BLK, 0.36, 0.60, -3.20, L.cowl + 0.005, 1.24, 1.46)          # the fuse box
-    _exhaust(p, L, at, size)
+        fv.span(p, fv.BLK, 0.36, 0.60, -3.20, bus.cowl + 0.005, 1.24, 1.46)          # the fuse box
+    _exhaust(p, bus, at, size)
 
 
-def _long_nose(p, L):
-    _long_engine(p, L)
-    _long_hood(p, L)
+def _long_nose(p, bus):
+    _long_engine(p, bus)
+    _long_hood(p, bus)
     fv.span(p, BODY, -0.64, 0.64, -4.52, -4.46, 0.70, 0.969)                        # the apron that carries the hood's hinge
     for s in (-1, 1):
-        _fender(p, L, s)
-        _fender_foot(p, L, s)
+        _fender(p, bus, s)
+        _fender_foot(p, bus, s)
         _crossing_mirror(p, s, (0.97, -4.05, 1.14), (1.10, -4.50, 1.72))
-    _lined_box(p, BODY, (-HW, L.cowl, SKIRT), (HW, L.front, SILL + 0.035), 1, 1)
-    fv.span(p, LINER, -1.15, 1.15, -2.956, L.front + 0.001, SILL + 0.034, SILL + 0.038)       # the cowl's top inside the glass
+    _lined_box(p, BODY, (-HW, bus.cowl, SKIRT), (HW, bus.front, SILL + 0.035), 1, 1)
+    fv.span(p, LINER, -1.15, 1.15, -2.956, bus.front + 0.001, SILL + 0.034, SILL + 0.038)       # the cowl's top inside the glass
 
 
 # ===== the short bus's van nose ===================================================================================================
@@ -461,13 +461,13 @@ def _van_top(y):
     return 1.25 + (1.62 - 1.25) * (y + 3.18) / 0.68
 
 
-def _van_side(p, L, s):
+def _van_side(p, bus, s):
     """A front wing: the panel under the hood with the wheel arch cut from it."""
-    low = _under(-3.15, L.cowl, L.front_axle, L.wheel_r, L.arch_r, SKIRT)
-    top = [(y, _van_top(y) - 0.031) for y in (L.cowl, -2.68, -3.15)]
+    low = _under(-3.15, bus.cowl, bus.front_axle, bus.wheel_r, bus.arch_r, SKIRT)
+    top = [(y, _van_top(y) - 0.031) for y in (bus.cowl, -2.68, -3.15)]
     outline = low + top
     lib.skin(p, BODY, [[(s * (_van_half(y) - d), y, z) for y, z in outline] for d in (0.07, 0.0)])
-    fv.arch_lip(p, s * _van_half(L.front_axle), L.front_axle, L.wheel_r, L.arch_r, SKIRT)
+    fv.arch_lip(p, s * _van_half(bus.front_axle), bus.front_axle, bus.wheel_r, bus.arch_r, SKIRT)
 
 
 def _van_face(p):
@@ -480,21 +480,21 @@ def _van_face(p):
         fv.span(p, LAMP_AMBER, s * 0.87, s * 0.95, -3.203, -3.19, 0.91, 1.11)
 
 
-def _van_hood(p, L):
-    """A short sloping hood, hinged at the windscreen: its front lifts."""
-    pivot = (0.0, L.cowl - 0.02, 1.603)
-    with _moving(p, L, "Hood", pivot, "x", -55.0):
+def _van_hood(p, bus):
+    """A short sloping hood, hinged at the windshield: its front lifts."""
+    pivot = (0.0, bus.cowl - 0.02, 1.603)
+    with _moving(p, bus, "Hood", pivot, "x", -55.0):
         fv.hinge(p, "Hood", "x", pivot, fv.LID_R, 2.0, (-0.7, 0.7), BODY)
         rings = []
-        for y in (-3.19, -2.68, L.cowl - 0.02):
+        for y in (-3.19, -2.68, bus.cowl - 0.02):
             w, z = _van_half(y), _van_top(y)
             rings.append([(-w, y, z), (-0.55, y, z + 0.035), (0.55, y, z + 0.035), (w, y, z), (w, y, z - 0.03), (-w, y, z - 0.03)])
         lib.skin(p, BODY, rings)
 
 
-def _van_engine(p, L):
+def _van_engine(p, bus):
     at, size = (0.0, -2.76, 0.62), (1.0, 0.85, 0.85)
-    fire = L.cowl - 0.03
+    fire = bus.cowl - 0.03
     fv.engine_bay(p, fv.DARK, 0.62, -3.10, fire, 0.62, [(-3.2, 1.14), (fire, 1.14)])
     with fv.tag(p, fv.ENGINE):
         engines.place(p, engines.DIESEL, at, scale=size)
@@ -502,24 +502,24 @@ def _van_engine(p, L):
         engines.battery(p, (0.46, -2.76, 0.82))
         fv.span(p, fv.DARK, 0.33, 0.625, -2.88, -2.64, 0.79, 0.822)
         engines.hose(p, [(-0.24, -3.02, 1.08), (-0.12, -2.92, 1.14), (0.0, -2.84, 1.08)], 0.07)
-    _exhaust(p, L, at, size)
+    _exhaust(p, bus, at, size)
 
 
-def _van_nose(p, L):
-    _van_engine(p, L)
+def _van_nose(p, bus):
+    _van_engine(p, bus)
     _van_face(p)
-    _van_hood(p, L)
+    _van_hood(p, bus)
     for s in (-1, 1):
-        _van_side(p, L, s)
+        _van_side(p, bus, s)
         _wing_foot(p, s)
         _crossing_mirror(p, s, (_van_half(-2.96) + 0.012, -2.96, 1.15), (1.24, -3.14, 1.68))
-    fv.span(p, BODY, -0.84, 0.84, L.cowl, L.front, SKIRT, 0.93)
-    _lined_box(p, BODY, (-1.21, L.cowl, 0.93), (1.21, L.front, 1.62), 1, 1)
+    fv.span(p, BODY, -0.84, 0.84, bus.cowl, bus.front, SKIRT, 0.93)
+    _lined_box(p, BODY, (-1.21, bus.cowl, 0.93), (1.21, bus.front, 1.62), 1, 1)
 
 
-# ===== windscreen and headers =====================================================================================================
+# ===== windshield and headers =====================================================================================================
 def _pillar(p, x0, x1, side, lining_x):
-    """A windscreen post with the side-view outline `side` (front foot, rear foot, rear head, front head), lined behind and inside."""
+    """A windshield post with the side-view outline `side` (front foot, rear foot, rear head, front head), lined behind and inside."""
     a = [(x0, y, z) for y, z in side]
     b = [(x1, y, z) for y, z in side]
     middle = sum((V(q) for q in a + b), V((0.0, 0.0, 0.0))) / 8
@@ -529,14 +529,14 @@ def _pillar(p, x0, x1, side, lining_x):
         p.poly(LINER if abs(x - lining_x) < 1e-6 else BODY, ring, away_from=middle)
 
 
-def _posts(p, L):
-    (y0, z0), (y1, z1) = L.screen
+def _posts(p, bus):
+    (y0, z0), (y1, z1) = bus.screen
     foot, head = (z0 - 0.04, z1 + 0.005)
-    deep = 0.09 if L.van else 0.075
+    deep = 0.09 if bus.van else 0.075
     side = [(y0 - 0.018, foot), (y0 - 0.018 + deep, foot), (y1 - 0.013 + deep, head), (y1 - 0.013, head)]
     for s in (-1, 1):
         _pillar(p, s * 1.105, s * 1.216, side, s * 1.105)
-    if not L.van:
+    if not bus.van:
         _pillar(p, -0.025, 0.025, side, 9.0)
 
 
@@ -561,20 +561,20 @@ def _screen_pane(p, x0, x1, screen, state):
         p.poly(fv.GLASS, quad, facing=(0, -1, 0.3))
 
 
-def _windscreen(p, L):
-    (y0, z0), (y1, _) = L.screen
-    if L.van:
-        _screen_pane(p, -1.10, 1.10, L.screen, "whole")
+def _windshield(p, bus):
+    (y0, z0), (y1, _) = bus.screen
+    if bus.van:
+        _screen_pane(p, -1.10, 1.10, bus.screen, "whole")
     else:
         for s in (-1, 1):
-            _screen_pane(p, s * 0.045, s * 1.10, L.screen, "jagged" if L.wrecked and s < 0 else "whole")
-    slope = (y1 - y0) / (L.screen[1][1] - z0)
+            _screen_pane(p, s * 0.045, s * 1.10, bus.screen, "jagged" if bus.wrecked and s < 0 else "whole")
+    slope = (y1 - y0) / (bus.screen[1][1] - z0)
     for s in (-1, 1):
         a = (s * 0.55, y0 - 0.035, z0 - 0.02)
         b = (s * 0.20, y0 + slope * 0.46 - 0.035, z0 + 0.46)
         fv._rod(p, fv.BLK, a, b, 0.018)                                               # a wiper
         fv.span(p, fv.BLK, s * 0.52, s * 0.58, y0 - 0.047, y0 + 0.013, z0 - 0.053, z0 - 0.003)
-    _posts(p, L)
+    _posts(p, bus)
 
 
 def _cap(p, y_out, y_in):
@@ -598,16 +598,16 @@ def _warning_lamps(p, y_face, way, missing=None):
     fv.span(p, fv.BLK, -0.52, 0.52, y_face, y_face + way * 0.012, 2.91, 3.11)
 
 
-def _interior_mirror(p, L):
-    y = L.header[1]
+def _interior_mirror(p, bus):
+    y = bus.header[1]
     fv.span(p, fv.BLK, -0.40, 0.40, y + 0.015, y + 0.045, 2.62, 2.79)
     fv.plate(p, fv.TRIM, -0.37, 0.37, y + 0.047, 2.64, 2.77, 1)
     fv.span(p, fv.DARK, -0.03, 0.03, y - 0.005, y + 0.02, 2.75, 2.78)
 
 
-def _side_mirror(p, L, s):
-    y = L.mirror_y
-    broken = L.wrecked and s > 0
+def _side_mirror(p, bus, s):
+    y = bus.mirror_y
+    broken = bus.wrecked and s > 0
     for z in (1.82, 2.34):
         fv._rod(p, fv.BLK, (s * 1.19, y, z), (s * (1.30 if broken else 1.44), y - 0.08, z), 0.035)
     if broken:                                                                    # the head is gone: two bent arms are left
@@ -616,13 +616,13 @@ def _side_mirror(p, L, s):
     fv.plate(p, fv.TRIM, min(s * 1.415, s * 1.515), max(s * 1.415, s * 1.515), y - 0.058, 1.79, 2.37, 1)
 
 
-def _front(p, L):
-    _windscreen(p, L)
-    _cap(p, L.header[0], L.header[1])
-    _warning_lamps(p, L.header[0], -1, (-1, 0.98) if L.wrecked else None)
-    _interior_mirror(p, L)
+def _front(p, bus):
+    _windshield(p, bus)
+    _cap(p, bus.header[0], bus.header[1])
+    _warning_lamps(p, bus.header[0], -1, (-1, 0.98) if bus.wrecked else None)
+    _interior_mirror(p, bus)
     for s in (-1, 1):
-        _side_mirror(p, L, s)
+        _side_mirror(p, bus, s)
 
 
 # ===== side walls =================================================================================================================
@@ -658,11 +658,11 @@ def _streak(y, top, wide, long):
     return outline, [(RUST, outline, [inner]), (RUST_DEEP, inner, [])]
 
 
-def _arch_rust(L, start, end, thick, seed):
+def _arch_rust(bus, start, end, thick, seed):
     """Rust round a wheel arch's lip, from angle `start` to `end` over the wheel."""
     def place(deg, d):
-        a, out = math.radians(deg), L.arch_r + 0.012 + d
-        return L.rear_axle + out * math.cos(a), L.wheel_r + out * math.sin(a)
+        a, out = math.radians(deg), bus.arch_r + 0.012 + d
+        return bus.rear_axle + out * math.cos(a), bus.wheel_r + out * math.sin(a)
     n = 3
     degs = [start + (end - start) * k / n for k in range(n + 1)]
     deep = [thick * (0.35 + 0.65 * abs(math.sin(seed + k * 2.2))) for k in range(n + 1)]
@@ -686,13 +686,13 @@ GUTTER_RUST = {-1: [(-0.55, 0.05, 0.22), (2.15, 2.85, 0.27)],
                1: [(-1.10, -0.55, 0.25), (4.20, 4.52, 0.27)]}
 
 
-def _wall_stains(p, L, s):
+def _wall_stains(p, bus, s):
     """Rust along the skirt, round the arch and under the window corners; moss under the windows and along the gutter."""
     skirt, sill, gutter = _up(SKIRT), _down(SILL - 0.012), _down(BAND_TOP)
     low = [_creep((a, b), d, a, skirt, ORANGE) for a, b, d in SKIRT_RUST[s]]
     low += [_creep((a, b), d, a + s, sill, GREEN) for a, b, d in SILL_MOSS[s]]
     low += [_streak(y, SILL - 0.012, wide, long) for y, wide, long in STREAKS[s]]
-    low += [_arch_rust(L, 24, 96, 0.20, 1.0 + s), _arch_rust(L, 118, 158, 0.11, 2.5 + s)]
+    low += [_arch_rust(bus, 24, 96, 0.20, 1.0 + s), _arch_rust(bus, 118, 158, 0.11, 2.5 + s)]
     fv.inlay(p, s, HW, *low)
     band = [_creep((a, b), d, b, gutter, GREEN) for a, b, d in GUTTER_MOSS[s]]
     band += [_creep((a, b), d, a, gutter, ORANGE) for a, b, d in GUTTER_RUST[s]]
@@ -716,7 +716,7 @@ def _fender_end(cs):
     return all(abs(c.x) > 0.72 and c.y < -3.0 and c.z < 0.80 for c in cs)
 
 
-def _weather(p, L):
+def _weather(p, bus):
     """Sun-bleached panels, then the rust and moss. Done after the cull: a cut panel is no longer a closed solid."""
     for role in ("Hood", "EmergencyDoor"):
         parts = p.groups[role]["parts"]
@@ -727,19 +727,19 @@ def _weather(p, L):
     _repaint(p, FADED, _side_face(-1, HEAD_Z, BAND_TOP))
     _repaint(p, RUST, _fender_end)
     for s in (-1, 1):
-        _wall_stains(p, L, s)
+        _wall_stains(p, bus, s)
 
 
-def _lower_wall(p, L, s, y0):
+def _lower_wall(p, bus, s, y0):
     """The wall under the windows with the rear wheel's arch cut out of it."""
-    pts = fv.arch_points(L.rear_axle, L.wheel_r, L.arch_r, SKIRT, y0, L.back)
+    pts = fv.arch_points(bus.rear_axle, bus.wheel_r, bus.arch_r, SKIRT, y0, bus.back)
     top = SILL - 0.012                                                            # the sill on top of it is lining
-    outline = pts + [(L.back, top), (y0, top)]
+    outline = pts + [(bus.back, top), (y0, top)]
     fv.prism(p, BODY, outline, s * SKIN_IN, s * HW)
-    low = fv.arch_points(L.rear_axle, L.wheel_r, L.arch_r, FLOOR_Z - 0.06, y0, L.back)
-    fv.prism(p, LINER, low + [(L.back, top), (y0, top)], s * LINE_IN, s * SKIN_IN)
-    fv.span(p, LINER, s * LINE_IN, s * 1.21, y0, L.back, top, SILL)
-    fv.arch_lip(p, s * HW, L.rear_axle, L.wheel_r, L.arch_r, SKIRT)
+    low = fv.arch_points(bus.rear_axle, bus.wheel_r, bus.arch_r, FLOOR_Z - 0.06, y0, bus.back)
+    fv.prism(p, LINER, low + [(bus.back, top), (y0, top)], s * LINE_IN, s * SKIN_IN)
+    fv.span(p, LINER, s * LINE_IN, s * 1.21, y0, bus.back, top, SILL)
+    fv.arch_lip(p, s * HW, bus.rear_axle, bus.wheel_r, bus.arch_r, SKIRT)
 
 
 def _seal(p, s, run, half):
@@ -781,67 +781,67 @@ def _driver_window(p, s, y0, y1):
     p.poly(fv.GLASS, [(x - s * 0.005, y, z) for _, y, z in quad], facing=(s, 0, 0))
 
 
-def _pillars(p, L, s, y0):
-    driver = (DRIVER_WINDOW,) if s > 0 and not L.van else ()
-    edges = [y0] + [y for pair in driver + L.windows for y in pair] + [L.back]
+def _pillars(p, bus, s, y0):
+    driver = (DRIVER_WINDOW,) if s > 0 and not bus.van else ()
+    edges = [y0] + [y for pair in driver + bus.windows for y in pair] + [bus.back]
     for a, b in zip(edges[::2], edges[1::2]):
         _wall(p, s, a, b, SILL, HEAD_Z)
     for a, b in driver:
         _driver_window(p, s, a, b)
-    for n, (a, b) in enumerate(L.windows):
-        _sash(p, s, a, b, PANES.get((s, n), "whole") if L.wrecked else "whole")
+    for n, (a, b) in enumerate(bus.windows):
+        _sash(p, s, a, b, PANES.get((s, n), "whole") if bus.wrecked else "whole")
 
 
-def _rails(p, L, s, y0, y1):
+def _rails(p, bus, s, y0, y1):
     """Black rub rails at floor, seat and window line; the floor one breaks at a tall wheel arch."""
     x0, x1 = s * (HW - 0.002), s * (HW + 0.025)
     runs = [(y0, y1)]
-    if L.wheel_r + L.arch_r > 0.91:
-        half = math.sqrt((L.arch_r + 0.04) ** 2 - (0.90 - L.wheel_r) ** 2)
-        runs = [(y0, L.rear_axle - half), (L.rear_axle + half, y1)]
+    if bus.wheel_r + bus.arch_r > 0.91:
+        half = math.sqrt((bus.arch_r + 0.04) ** 2 - (0.90 - bus.wheel_r) ** 2)
+        runs = [(y0, bus.rear_axle - half), (bus.rear_axle + half, y1)]
     for a, b in runs:
         fv.span(p, RAIL, x0, x1, a, b, 0.90, 0.98)
     for z in (1.34, 1.70):
         fv.span(p, RAIL, x0, x1, y0, y1, z, z + 0.07)
 
 
-def _side(p, L, s):
+def _side(p, bus, s):
     """The long walls behind the doors and the letter board over the windows."""
-    y0 = L.side_from[0] if s < 0 else L.side_from[1]
-    _lower_wall(p, L, s, y0)
-    _pillars(p, L, s, y0)
-    _wall(p, s, max(y0, L.header[1]), L.back, HEAD_Z, BAND_TOP)
-    _rails(p, L, s, y0 + (0.02 if s < 0 else 0.0), L.back + 0.06)
+    y0 = bus.side_from[0] if s < 0 else bus.side_from[1]
+    _lower_wall(p, bus, s, y0)
+    _pillars(p, bus, s, y0)
+    _wall(p, s, max(y0, bus.header[1]), bus.back, HEAD_Z, BAND_TOP)
+    _rails(p, bus, s, y0 + (0.02 if s < 0 else 0.0), bus.back + 0.06)
 
 
-def _long_front_walls(p, L):
+def _long_front_walls(p, bus):
     """Beside the long bus's doors: the driver's window on the left, the post ahead of the entry door on the right."""
-    y0, y1 = L.door
-    _wall(p, -1, L.front, y0, DOOR_Z0, SILL)
-    _wall(p, -1, L.front, y0, SILL, HEAD_Z)
-    _wall(p, -1, L.header[1], y0, HEAD_Z, BAND_TOP)
+    y0, y1 = bus.door
+    _wall(p, -1, bus.front, y0, DOOR_Z0, SILL)
+    _wall(p, -1, bus.front, y0, SILL, HEAD_Z)
+    _wall(p, -1, bus.header[1], y0, HEAD_Z, BAND_TOP)
     _wall(p, -1, y0, y1, DOOR_Z1 + 0.005, BAND_TOP)
-    fv.span(p, RAIL, -HW - 0.025, -HW + 0.002, L.front, y0 - 0.02, 1.34, 1.41)
+    fv.span(p, RAIL, -HW - 0.025, -HW + 0.002, bus.front, y0 - 0.02, 1.34, 1.41)
 
 
-def _van_front_walls(p, L):
-    """The short bus's corner posts under the raked windscreen, and the walls round both doors."""
-    y0, y1 = L.door
-    (sy, sz), (ty, tz) = L.screen
+def _van_front_walls(p, bus):
+    """The short bus's corner posts under the raked windshield, and the walls round both doors."""
+    y0, y1 = bus.door
+    (_, sz), (ty, tz) = bus.screen
     for s in (-1, 1):
-        low = _under(L.front, y0, L.front_axle, L.wheel_r, L.arch_r, 0.93, n=5)
-        _across(p, s, low + [(y0, CAP_Z), (ty + 0.01, tz), (L.front, sz)])
-        fv.span(p, RAIL, s * (HW - 0.002), s * (HW + 0.025), L.front, y0 - 0.02, 1.34, 1.41)
+        low = _under(bus.front, y0, bus.front_axle, bus.wheel_r, bus.arch_r, 0.93, n=5)
+        _across(p, s, low + [(y0, CAP_Z), (ty + 0.01, tz), (bus.front, sz)])
+        fv.span(p, RAIL, s * (HW - 0.002), s * (HW + 0.025), bus.front, y0 - 0.02, 1.34, 1.41)
     _wall(p, -1, y0, y1, DOOR_Z1 + 0.005, BAND_TOP)
-    _wall(p, -1, L.header[1], y0, CAP_Z, BAND_TOP)
-    _wall(p, 1, y0, L.side_from[1], 2.705, BAND_TOP)
-    _wall(p, 1, L.header[1], y0, CAP_Z, BAND_TOP)
-    _wall(p, 1, y0, L.side_from[1], SKIRT, 0.615)
+    _wall(p, -1, bus.header[1], y0, CAP_Z, BAND_TOP)
+    _wall(p, 1, y0, bus.side_from[1], 2.705, BAND_TOP)
+    _wall(p, 1, bus.header[1], y0, CAP_Z, BAND_TOP)
+    _wall(p, 1, y0, bus.side_from[1], SKIRT, 0.615)
 
 
-def _driver_door(p, L):
+def _driver_door(p, bus):
     """The short bus driver's own door, hinged at its front edge."""
-    y0, y1 = L.door[0] + 0.005, L.side_from[1] - 0.005
+    y0, y1 = bus.door[0] + 0.005, bus.side_from[1] - 0.005
     role, pivot = "DriverDoor", (HW + 0.012, y0, 1.66)
     with p.part(role, pivot=pivot, kind=fv.HINGE, axis="z", limit=-75.0):
         fv.hinge(p, role, "z", pivot, 0.012, 1.90, (-0.7, 0.7), BODY)
@@ -901,32 +901,32 @@ def _rib(p, outer, raised, y0, y1):
                    facing=(0, way, 0))
 
 
-def _ceiling(p, L, lining):
+def _ceiling(p, bus, lining):
     """The ceiling: its lining, a rib or two across it and two lamp panels on the crown."""
-    y0, y1 = L.header[1], L.back
+    y0, y1 = bus.header[1], bus.back
     for (xa, za), (xb, zb) in zip(lining, lining[1:]):
         p.poly(CEIL, [(xa, y0, za), (xb, y0, zb), (xb, y1, zb), (xa, y1, za)], toward=(0.0, 0.0, 2.0))
     low = [(x * 0.99, z - 0.018) for x, z in lining]
-    for y in L.ribs[1:2] if L.wrecked else L.ribs[1:3]:
+    for y in bus.ribs[1:2] if bus.wrecked else bus.ribs[1:3]:
         for i in range(len(low) - 1):
             (xa, za), (xb, zb) = low[i], low[i + 1]
             p.poly(LINER, [(xa, y - 0.04, za), (xb, y - 0.04, zb), (xb, y + 0.04, zb), (xa, y + 0.04, za)], toward=(0.0, y, 2.0))
             for side, way in ((y - 0.04, -1), (y + 0.04, 1)):
                 p.poly(LINER, [(xa, side, za), (xb, side, zb), (lining[i + 1][0], side, lining[i + 1][1]),
                                (lining[i][0], side, lining[i][1])], facing=(0, way, 0))
-    for y in L.lamps:
+    for y in bus.lamps:
         _lined_box(p, fv.TRIM, (-0.17, y - 0.28, CEIL_Z - 0.022), (0.17, y + 0.28, CEIL_Z + 0.006), 2, -1, lining=CEIL_LAMP)
 
 
-def _roof(p, L):
+def _roof(p, bus):
     outer, inner = _both(ROOF_OUT), _both(ROOF_IN)
     count = len(outer) - 1
-    run = (L.header[1], L.back)
+    run = (bus.header[1], bus.back)
     for i in range(count):
-        _face_marks(p, _roof_paint(i, count), outer[i], outer[i + 1], run, _roof_patches(i, count) if L.wrecked else [])
-    _ceiling(p, L, [(x * 0.995, z - 0.008) for x, z in inner])
+        _face_marks(p, _roof_paint(i, count), outer[i], outer[i + 1], run, _roof_patches(i, count) if bus.wrecked else [])
+    _ceiling(p, bus, [(x * 0.995, z - 0.008) for x, z in inner])
     raised = [(x * 1.008, z + 0.012) for x, z in outer]
-    for y in () if L.wrecked else L.ribs:                     # the pressed ribs are lost under the grime
+    for y in () if bus.wrecked else bus.ribs:                     # the pressed ribs are lost under the grime
         _rib(p, outer, raised, y - 0.025, y + 0.025)
 
 
@@ -943,34 +943,34 @@ def _hatch(p, n, y):
 
 
 # ===== back =======================================================================================================================
-def _back_piece(p, L, x0, x1, z0, z1):
-    _lined_box(p, BODY, (min(x0, x1), L.back, z0), (max(x0, x1), L.back + 0.06, z1), 1, -1)
+def _back_piece(p, bus, x0, x1, z0, z1):
+    _lined_box(p, BODY, (min(x0, x1), bus.back, z0), (max(x0, x1), bus.back + 0.06, z1), 1, -1)
 
 
-def _back_wall(p, L):
-    end = L.back + 0.06
-    fv.span(p, BODY, -HW, HW, L.back, end, SKIRT, FLOOR_Z - 0.001)
+def _back_wall(p, bus):
+    end = bus.back + 0.06
+    fv.span(p, BODY, -HW, HW, bus.back, end, SKIRT, FLOOR_Z - 0.001)
     for s in (-1, 1):
-        _back_piece(p, L, s * 0.40, s * 0.52, FLOOR_Z - 0.001, CAP_Z)
-        _back_piece(p, L, s * 1.08, s * HW, FLOOR_Z - 0.001, CAP_Z)
+        _back_piece(p, bus, s * 0.40, s * 0.52, FLOOR_Z - 0.001, CAP_Z)
+        _back_piece(p, bus, s * 1.08, s * HW, FLOOR_Z - 0.001, CAP_Z)
         for z0, z1 in ((FLOOR_Z - 0.001, SILL), (HEAD_Z, CAP_Z)):
-            _back_piece(p, L, s * 0.52, s * 1.08, z0, z1)
+            _back_piece(p, bus, s * 0.52, s * 1.08, z0, z1)
         quad = [(s * 0.52, end - 0.025, SILL), (s * 1.08, end - 0.025, SILL), (s * 1.08, end - 0.025, HEAD_Z),
                 (s * 0.52, end - 0.025, HEAD_Z)]
         fv.frame(p, fv.BLK, quad, 0.04)
-        if not (L.wrecked and s > 0):
+        if not (bus.wrecked and s > 0):
             p.poly(fv.GLASS, quad, facing=(0, 1, 0))
-        fv.span(p, fv.BLK, s * 0.375, s * 0.43, L.back - 0.01, L.back + 0.001, FLOOR_Z, 2.77)          # jambs behind the door's seams
+        fv.span(p, fv.BLK, s * 0.375, s * 0.43, bus.back - 0.01, bus.back + 0.001, FLOOR_Z, 2.77)          # jambs behind the door's seams
         for x, colour, z in ((0.95, LAMP_RED, 1.22), (0.70, LAMP_AMBER, 1.22), (0.95, fv.TRIM, 1.02)):
             fv.disc(p, colour, "y", (s * x, end + 0.014, z), 0.085, 6, 1, deep=0.02)
         fv.span(p, RAIL, s * 0.43, s * HW, end - 0.001, end + 0.022, 1.34, 1.41)
-    fv.span(p, fv.BLK, -0.43, 0.43, L.back - 0.01, L.back + 0.001, 2.72, 2.77)
-    _cap(p, end, L.back)
+    fv.span(p, fv.BLK, -0.43, 0.43, bus.back - 0.01, bus.back + 0.001, 2.72, 2.77)
+    _cap(p, end, bus.back)
     _warning_lamps(p, end, 1)
 
 
-def _emergency_door(p, L):
-    y0, y1 = L.back + 0.002, L.back + 0.06
+def _emergency_door(p, bus):
+    y0, y1 = bus.back + 0.002, bus.back + 0.06
     role, pivot = "EmergencyDoor", (-0.40, y1 + 0.012, 1.85)
     with p.part(role, pivot=pivot, kind=fv.HINGE, axis="z", limit=95.0):
         fv.hinge(p, role, "z", pivot, 0.012, 1.60, (0.0,), BODY)
@@ -986,16 +986,16 @@ def _emergency_door(p, L):
 
 
 # ===== entry door and steps =======================================================================================================
-def _leaf(p, L, role, hinge_y, other_y, limit):
+def _leaf(p, bus, role, hinge_y, other_y, limit):
     """One leaf of the entry door: yellow frame round two tall panes, hinged at its outer edge, lined inside."""
     pivot = (-HW - 0.012, hinge_y, (DOOR_Z0 + DOOR_Z1) / 2)
     lo, hi = sorted((hinge_y, other_y))
     x0, x1 = -HW, -HW + 0.038
-    with _moving(p, L, role, pivot, "z", limit):
-        sag = -5.0 if L.wrecked and role == "Door1" else 0.0                     # the free edge has dropped off its lower hinge
+    with _moving(p, bus, role, pivot, "z", limit):
+        sag = -5.0 if bus.wrecked and role == "Door1" else 0.0                     # the free edge has dropped off its lower hinge
         fv.hinge(p, role, "z", pivot, 0.012, 2.10, (0.85,), BODY)
         with _turned(p, (x0, hinge_y, DOOR_Z1), "X", sag):
-            _leaf_panel(p, x0, x1, lo, hi, L.wrecked and role == "Door1")
+            _leaf_panel(p, x0, x1, lo, hi, bus.wrecked and role == "Door1")
             inward = math.copysign(1.0, hinge_y - other_y)                             # the rubber seal along the free edge
             fv.span(p, fv.BLK, x1 - 0.001, x1 + 0.007, other_y + 0.004 * inward, other_y + 0.026 * inward, DOOR_Z0 + 0.02,
                     DOOR_Z1 - 0.04)
@@ -1016,20 +1016,20 @@ def _leaf_panel(p, x0, x1, lo, hi, broken):
             p.poly(fv.GLASS, quad, facing=(-1, 0, 0))
 
 
-def _entry_door(p, L):
-    y0, y1 = L.door
+def _entry_door(p, bus):
+    y0, y1 = bus.door
     mid = (y0 + y1) / 2
-    _leaf(p, L, "Door1", y0 + 0.003, mid - 0.002, 95.0)
-    _leaf(p, L, "Door2", y1 - 0.003, mid + 0.002, -95.0)
+    _leaf(p, bus, "Door1", y0 + 0.003, mid - 0.002, 95.0)
+    _leaf(p, bus, "Door2", y1 - 0.003, mid + 0.002, -95.0)
     for y in (y0, y1):
         fv.span(p, fv.BLK, -1.178, -1.166, y - 0.018, y + 0.018, DOOR_Z0 + 0.008, DOOR_Z1 + 0.017)
     fv.span(p, fv.BLK, -1.178, -1.166, y0, y1, DOOR_Z1 - 0.012, DOOR_Z1 + 0.016)
     fv.span(p, fv.BLK, -HW - 0.02, -1.16, y0 + 0.004, y1 - 0.004, 0.30, 0.368)
 
 
-def _steps(p, L):
+def _steps(p, bus):
     """Three treads from the door up to the floor, with their risers and the two sides of the well."""
-    a, b = L.door
+    a, b = bus.door
     for x0, x1, z in ((-1.172, -0.94, 0.40), (-0.94, -0.72, 0.58), (-0.72, -0.50, 0.76)):
         fv.span(p, FLOOR, x0, x1, a, b, z - 0.045, z)
         fv.span(p, NOSING, x0 - 0.004, x0 + 0.035, a + 0.02, b - 0.02, z - 0.02, z + 0.004)
@@ -1039,38 +1039,38 @@ def _steps(p, L):
         fv.span(p, LINER, -1.168, -0.49, y0, y1, 0.36, 0.94)
 
 
-def _grab_rails(p, L):
+def _grab_rails(p, bus):
     """A rail up the step's rear side, from a post on the well's wall to the stanchion at the top step."""
-    y = L.door[1] + 0.01
+    y = bus.door[1] + 0.01
     fv._rod(p, fv.TRIM, (-1.10, y, 0.92), (-1.10, y, 1.12), 0.035)
     fv._rod(p, fv.TRIM, (-1.10, y, 1.10), (-0.50, y, 1.95), 0.035)
     fv._rod(p, fv.TRIM, (-0.50, y, FLOOR_Z - 0.004), (-0.50, y, 3.26), 0.04)
 
 
 # ===== cabin ======================================================================================================================
-def _humped(L):
-    return L.wheel_r + L.arch_r > 0.91
+def _humped(bus):
+    return bus.wheel_r + bus.arch_r > 0.91
 
 
-def _well(L):
-    return L.rear_axle - 0.65, L.rear_axle + 0.65
+def _well(bus):
+    return bus.rear_axle - 0.65, bus.rear_axle + 0.65
 
 
-def _floor(p, L):
-    a, b = _well(L)
-    d0, d1 = L.door
-    y0, y1 = L.front, L.back
-    outer = [(y0, a), (b, y1)] if _humped(L) else [(y0, y1)]
-    right = [(y0, d0), (d1, a), (b, y1)] if _humped(L) else [(y0, d0), (d1, y1)]
+def _floor(p, bus):
+    a, b = _well(bus)
+    d0, d1 = bus.door
+    y0, y1 = bus.front, bus.back
+    outer = [(y0, a), (b, y1)] if _humped(bus) else [(y0, y1)]
+    right = [(y0, d0), (d1, a), (b, y1)] if _humped(bus) else [(y0, d0), (d1, y1)]
     for x0, x1, runs in ((-0.50, 0.62, [(y0, y1)]), (0.62, LINE_IN, outer), (-0.62, -0.50, [(y0, d0), (d1, y1)]), (-LINE_IN, -0.62, right)):
         for c, e in runs:
             fv.span(p, FLOOR, x0, x1, c, e, 0.90, FLOOR_Z)
     for x in (-0.15, -0.05, 0.05, 0.15):
-        fv.span(p, RIB, x - 0.018, x + 0.018, L.benches[0] - 0.4, L.back - 0.02, FLOOR_Z - 0.002, FLOOR_Z + 0.008)
+        fv.span(p, RIB, x - 0.018, x + 0.018, bus.benches[0] - 0.4, bus.back - 0.02, FLOOR_Z - 0.002, FLOOR_Z + 0.008)
 
 
-def _wheel_humps(p, L):
-    a, b = _well(L)
+def _wheel_humps(p, bus):
+    a, b = _well(bus)
     for s in (-1, 1):
         fv.span(p, FLOOR, s * 0.62, s * LINE_IN, a, b, 1.125, 1.155)
         fv.span(p, FLOOR, s * 0.62, s * 0.645, a, b, 0.90, 1.126)
@@ -1078,23 +1078,23 @@ def _wheel_humps(p, L):
             fv.span(p, FLOOR, s * 0.645, s * LINE_IN, y, y + 0.025, 0.90, 1.126)
 
 
-def _driver(p, L):
-    y, dash, wheel_y = L.driver
+def _driver(p, bus):
+    y, dash, wheel_y = bus.driver
     hip = (0.72, y, FLOOR_Z + fv.SEAT_DROP)
     with fv.tag(p, fv.CABIN_TAG):
-        wall = L.front
-        if L.van:                                             # the raked glass needs a shelf between the cowl and the dash
-            wall = L.front + 0.11
-            fv.span(p, LINER, -LINE_IN, LINE_IN, L.front - 0.001, wall + 0.005, 1.60, 1.621)
-        fv.dashboard(p, LINE_IN, wall, dash, hip[2], -hip[0], L.screen)
+        wall = bus.front
+        if bus.van:                                             # the raked glass needs a shelf between the cowl and the dash
+            wall = bus.front + 0.11
+            fv.span(p, LINER, -LINE_IN, LINE_IN, bus.front - 0.001, wall + 0.005, 1.60, 1.621)
+        fv.dashboard(p, LINE_IN, wall, dash, hip[2], -hip[0], bus.screen)
         fv.steering_wheel(p, (hip[0], wheel_y, hip[2] + 0.33), 0.23, (hip[0], dash - 0.02, hip[2] + 0.17))
-        fv.pedals(p, hip[0], L.front, FLOOR_Z)
+        fv.pedals(p, hip[0], bus.front, FLOOR_Z)
         fv.bucket_seat(p, hip, FLOOR_Z, 0.60, 0.92, width=0.50)
-    _seat_mark(p, L, 1, hip)
+    _seat_mark(p, bus, 1, hip)
 
 
-def _seat_mark(p, L, n, hip):
-    fv.seat_mark(p, n, tuple(_leant(hip)) if L.wrecked else hip)
+def _seat_mark(p, bus, n, hip):
+    fv.seat_mark(p, n, tuple(_leant(hip)) if bus.wrecked else hip)
 
 
 def _barrier(p, x0, x1, y):
@@ -1150,20 +1150,20 @@ def _bench(p, s, y, state=""):
     fv.span(p, fv.DARK, s * (AISLE_HALF + 0.03), s * (BENCH_END + 0.01), y - 0.02, y + 0.03, seat - 0.15, seat - 0.108)
 
 
-def _bench_at(p, L, row, s, y):
+def _bench_at(p, bus, row, s, y):
     state = ""
-    if L.wrecked and (row, s) == TIPPED:
+    if bus.wrecked and (row, s) == TIPPED:
         with _turned(p, (0.0, y + 0.17, FLOOR_Z), "X", -19.0):
             _bench(p, s, y)
         return
-    if L.wrecked:
+    if bus.wrecked:
         state = {TORN_SEAT: "seatless", TORN_BACK: "torn"}.get((row, s), "")
     _bench(p, s, y, state)
 
 
-def _benches(p, L):
+def _benches(p, bus):
     number = 2
-    first, pitch, rows = L.benches
+    first, pitch, rows = bus.benches
     seat = HIP_Z - fv.CUSHION_DROP
     for s in (-1, 1):                                                             # the rail along each wall that the benches bolt to
         fv.span(p, fv.DARK, s * (BENCH_END - 0.008), s * (LINE_IN + 0.002), first - 0.15, first + pitch * (rows - 1) + 0.22,
@@ -1171,48 +1171,48 @@ def _benches(p, L):
     for k in range(rows):
         y = first + pitch * k
         for s in (1, -1):
-            _bench_at(p, L, k, s, y)
+            _bench_at(p, bus, k, s, y)
             for x in (AISLE_HALF + 0.22, AISLE_HALF + 0.66):
-                _seat_mark(p, L, number, (s * x, y, HIP_Z))
+                _seat_mark(p, bus, number, (s * x, y, HIP_Z))
                 number += 1
 
 
-def _litter(p, L):
+def _litter(p, bus):
     """The torn-off cushion in the aisle, dead leaves and dirt on the floor and the steps."""
-    y = L.benches[0] + L.benches[1] * 4 + 0.35
+    y = bus.benches[0] + bus.benches[1] * 4 + 0.35
     with _turned(p, (0.0, y, FLOOR_Z + 0.06), "Y", 7.0):
         lib.block(p, SEAT, (-0.20, y - 0.42, FLOOR_Z + 0.012), (0.20, y + 0.42, FLOOR_Z + 0.11), cut=0.03)
     for k in range(14):
         x = 0.95 * math.sin(k * 7.3 + 1.0)
         if abs(x) < 0.24:                                        # clear of the floor's ribs, so that it lies on the floor
             x += math.copysign(0.27, x)
-        at_y = L.front + 0.5 + (L.back - L.front - 0.7) * ((k * 0.381) % 1.0)
-        if x < -0.45 and at_y < L.door[1] + 0.05:
+        at_y = bus.front + 0.5 + (bus.back - bus.front - 0.7) * ((k * 0.381) % 1.0)
+        if x < -0.45 and at_y < bus.door[1] + 0.05:
             x = -x
-        if abs(x) > 0.55 and _humped(L) and abs(at_y - L.rear_axle) < 0.75:
+        if abs(x) > 0.55 and _humped(bus) and abs(at_y - bus.rear_axle) < 0.75:
             x *= 0.55                                            # not under a wheel hump
         a, r = k * 1.9, 0.045 + 0.02 * (k % 3)
         corners = ((0.0, 1.0), (2.4, 0.6), (3.9, 0.6))
         leaf = [(x + r * math.cos(a + turn) * long, at_y + r * math.sin(a + turn) * long) for turn, long in corners]
         p.poly((RUST_DEEP, DIRT, MOSS)[k % 3], [(u, v, FLOOR_Z + 0.0015) for u, v in leaf], facing=(0, 0, 1))
     for n, z in enumerate((0.4015, 0.5815, 0.7615)):
-        cx, cy = -1.04 + 0.22 * n, L.door[0] + 0.25 + 0.2 * n
+        cx, cy = -1.04 + 0.22 * n, bus.door[0] + 0.25 + 0.2 * n
         p.poly(DIRT, [(cx + 0.09 * math.cos(k), cy + 0.16 * math.sin(k), z) for k in (0.0, 1.1, 2.2, 3.3, 4.4, 5.4)], facing=(0, 0, 1))
 
 
-def _cabin(p, L):
-    _floor(p, L)
-    if _humped(L):
-        _wheel_humps(p, L)
-    _steps(p, L)
-    _grab_rails(p, L)
-    _driver(p, L)
-    screen_y = L.benches[0] - 0.42
+def _cabin(p, bus):
+    _floor(p, bus)
+    if _humped(bus):
+        _wheel_humps(p, bus)
+    _steps(p, bus)
+    _grab_rails(p, bus)
+    _driver(p, bus)
+    screen_y = bus.benches[0] - 0.42
     _barrier(p, 0.28, LINE_IN, screen_y)
     _barrier(p, -LINE_IN, -0.50, screen_y - 0.02)
-    _benches(p, L)
-    if L.wrecked:
-        _litter(p, L)
+    _benches(p, bus)
+    if bus.wrecked:
+        _litter(p, bus)
 
 
 # ===== stop arm ===================================================================================================================
@@ -1237,47 +1237,47 @@ def _stop_sign(p, x0, x1, y, z):
         p.poly(STOP_WHITE, [(x0, ya, za), (x0, yb, zb), (x1, yb, zb), (x1, ya, za)], away_from=((x0 + x1) / 2, y, z))
 
 
-def _stop_arm(p, L):
-    y, z = L.stop_y, 1.55
+def _stop_arm(p, bus):
+    y, z = bus.stop_y, 1.55
     pivot = (HW + 0.05, y, z)
     for dz in (-0.14, 0.14):
         fv.span(p, fv.BLK, HW - 0.002, HW + 0.05, y - 0.04, y + 0.02, z + dz - 0.025, z + dz + 0.025)
-    with _moving(p, L, "StopArm", pivot, "z", -90.0):
-        fv.hinge(p, "StopArm", "z", pivot, 0.012, 0.38, (0.14,) if L.wrecked else (-0.14, 0.14), fv.DARK)
-        with _turned(p, pivot, "X", -20.0 if L.wrecked else 0.0):                 # it sags on its arms
+    with _moving(p, bus, "StopArm", pivot, "z", -90.0):
+        fv.hinge(p, "StopArm", "z", pivot, 0.012, 0.38, (0.14,) if bus.wrecked else (-0.14, 0.14), fv.DARK)
+        with _turned(p, pivot, "X", -20.0 if bus.wrecked else 0.0):                 # it sags on its arms
             for dz in (-0.09, 0.09):
                 fv.span(p, fv.BLK, HW + 0.042, HW + 0.056, y, y + 0.22, z + dz - 0.018, z + dz + 0.018)
             _stop_sign(p, HW + 0.04, HW + 0.058, y + 0.43, z)
 
 
 # ===== the buses ==================================================================================================================
-def _build(L):
-    p = lib.Prop(L.name)
-    fv.FACTS.setdefault(L.name, {})
-    _chassis(p, L)
-    _wheels(p, L)
-    _tank_and_boxes(p, L)
-    _bumpers(p, L)
-    (_van_nose if L.van else _long_nose)(p, L)
-    _front(p, L)
-    (_van_front_walls if L.van else _long_front_walls)(p, L)
+def _build(bus):
+    p = lib.Prop(bus.name)
+    fv.FACTS.setdefault(bus.name, {})
+    _chassis(p, bus)
+    _wheels(p, bus)
+    _tank_and_boxes(p, bus)
+    _bumpers(p, bus)
+    (_van_nose if bus.van else _long_nose)(p, bus)
+    _front(p, bus)
+    (_van_front_walls if bus.van else _long_front_walls)(p, bus)
     for s in (-1, 1):
-        _side(p, L, s)
-    if L.van:
-        _driver_door(p, L)
-    _roof(p, L)
-    for n, y in enumerate(L.hatches, 1):
+        _side(p, bus, s)
+    if bus.van:
+        _driver_door(p, bus)
+    _roof(p, bus)
+    for n, y in enumerate(bus.hatches, 1):
         _hatch(p, n, y)
-    _back_wall(p, L)
-    _emergency_door(p, L)
-    _entry_door(p, L)
-    _cabin(p, L)
-    _stop_arm(p, L)
+    _back_wall(p, bus)
+    _emergency_door(p, bus)
+    _entry_door(p, bus)
+    _cabin(p, bus)
+    _stop_arm(p, bus)
     fv.cull_buried(p)
-    if L.wrecked:
-        _weather(p, L)
+    if bus.wrecked:
+        _weather(p, bus)
         _settle(p)
-    fv.FACTS[L.name][fv.CEILING] = CEIL_Z
+    fv.FACTS[bus.name][fv.CEILING] = CEIL_Z
     return p
 
 

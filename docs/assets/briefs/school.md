@@ -16,7 +16,7 @@ Looked up in December 2026 in makers' and dealers' listings unless marked "typic
 | School bus, conventional | 47 seats 362.9 in long (9.2 m), 71 seats 476.2 in (12.1); 116.5 in over mirrors; 118-121 in high | 9.4 x 2.44 (body) x 3.35; higher than real so that a 2.3 m alien stands in the aisle |
 | Vaulting box | sections, 0.70-1.40 high in steps | 1.10, five sections |
 | Pommel horse | 1.60 x 0.40, about 1.15-1.30 high | 1.60 x 0.36 x 1.15 |
-| Wall bars | about 2.5-3.0 high, double bay 1.5-1.8 | 2.60 x 0.95, double 1.85 |
+| Stall bars | about 2.5-3.0 high, double bay 1.5-1.8 | 2.60 x 0.95, double 1.85 |
 | Hall locker | 12 in wide, 12-15 in deep, 60-72 in high on a 4-6 in base (typical) | 0.305 x 0.38 x 1.83 with a 0.10 base |
 | Blackboard | 4 ft high, 8-16 ft long, tray about 0.9 from the floor (typical) | 1.22 x 2.44 and 3.66 |
 | Drinking fountain | spout at most 36 in for wheelchairs, 38-43 in for standing adults (typical) | 0.90 and 1.05 |
@@ -82,10 +82,11 @@ Pushed past the real thing: tube radius (12-14 mm instead of 11), sheet edges (1
 | Clock_01 | Wall clock | 0.33 across x 0.06 | ticks, hands at ten past ten, red second hand, `clear_glass` not needed |
 | Clock_02 | Hall clock, two faces | 0.40 x 0.30 x 0.45 | on a wall arm |
 | Bell_01 | School bell | 0.26 x 0.10 x 0.30 | red gong, striker and box. Sound marker |
-| Bell_02 | Loudspeaker box | 0.30 x 0.12 x 0.30 | slanted wood or steel box with grille cloth |
-| Bell_03 | Hand bell | 0.13 x 0.13 x 0.25 | brass, turned handle, clapper seen from below |
-| ExitSign_01 | Exit sign, wall | 0.32 x 0.05 x 0.20 | lit box with the running figure and arrow as shapes. Light |
-| ExitSign_02 | Exit sign with lamps | 0.50 x 0.12 x 0.24 | arrow, two emergency lamp heads |
+| Loudspeaker_01 | Loudspeaker box | 0.30 x 0.12 x 0.30 | slanted wood or steel box with grille cloth |
+| Bell_02 | Hand bell | 0.13 x 0.13 x 0.25 | brass, turned handle, clapper seen from below |
+| ExitSign_01 | Exit sign, wall | 0.32 x 0.05 x 0.20 | lit box, red EXIT letters. Light |
+| ExitSign_02 | Exit sign with lamps | 0.50 x 0.12 x 0.24 | red EXIT letters, two emergency lamp heads |
+| ExitSign_03 | Running man exit sign | 0.32 x 0.05 x 0.20 | the international green sign, figure, door and arrow as shapes. Light |
 | ClassPicture_01 | Class picture | 0.60 x 0.03 x 0.45 | three rows of heads and shoulders in simple blocks |
 | ClassPicture_02 | Portrait grid | 0.70 x 0.03 x 0.90 | 4 x 5 small portraits, one blank |
 | ClassPicture_03 | Portrait of a principal | 0.50 x 0.04 x 0.62 | gilt frame |
@@ -118,9 +119,9 @@ Bags: Backpack_01 day pack, _02 roll-top, _03 small child's with an animal face,
 | DrinkingFountain_01 | Wall fountain | 0.46 x 0.48 x 0.55 | steel basin with real hollow, spout, push bar, wall box, drain |
 | DrinkingFountain_02 | Two heights with bottle filler | 0.95 x 0.48 x 1.35 | |
 | DrinkingFountain_03 | Old porcelain pedestal | 0.36 x 0.36 x 0.98 | |
-| NoticeBoard_01 | Glazed bulletin board | 1.2 x 0.07 x 0.9 | two locking glass doors (hinge), papers and pins inside |
-| NoticeBoard_02 | Long cork board with paper border | 2.4 x 0.03 x 1.2 | scalloped color border, papers, cut-out leaves |
-| NoticeBoard_03 | Easel sign | 0.65 x 0.6 x 1.5 | |
+| BulletinBoard_01 | Bulletin board with glass doors | 1.2 x 0.07 x 0.9 | two locking glass doors (hinge), papers and pins inside |
+| BulletinBoard_02 | Long bulletin board with paper border | 2.4 x 0.03 x 1.2 | scalloped color border, papers, cut-out leaves |
+| EaselSign_01 | Easel sign | 0.65 x 0.6 x 1.5 | |
 | Vent_01 | Wall vent, crawl size | 0.80 x 0.45 deep x 0.65 | sheet duct open at the back, lined, `Cover` louvered with four corner screws, hinged at the top |
 | Vent_02 | Small wall grille | 0.45 x 0.12 x 0.30 | `Cover` slides out |
 | Vent_03 | Ceiling diffuser | 0.60 x 0.60 x 0.25 | stepped square, `Cover` hinged down |
@@ -146,7 +147,7 @@ Janitor (`school_clean.py`): JanitorCart_01 (1.25 x 0.55 x 1.0: two shelves, yel
 | GymMat_01.._05 | folding panel mat open 2.4 x 1.2 x 0.05; folded; thick crash mat 2.4 x 1.5 x 0.3; wall pad 0.6 x 0.05 x 1.8; rolled wrestling mat on the floor | | seams and hook strips are color |
 | ClimbingRope_01, _02 | rope with ceiling clamp, 5.0 long with a knot and leather end; the same tied up out of reach | | origin at the ceiling |
 | CargoNet_01 | climbing net on a beam | 2.4 x 0.1 x 4.0 | |
-| WallBars_01, _02 | single and double bay | 0.95 / 1.85 x 0.15 x 2.60 | 14 oval rungs, the top one stands out |
+| StallBars_01, _02 | single and double bay | 0.95 / 1.85 x 0.15 x 2.60 | 14 oval rungs, the top one stands out |
 | Scoreboard_01 | Wall scoreboard | 2.4 x 0.15 x 1.2 | lit seven-bar digits, dots, `glow_*` |
 | Scoreboard_02 | Table flip scoreboard | 0.4 x 0.2 x 0.25 | digit bars on rings |
 | WallHoop_01 | Wall hoop, folds up | 1.83 x 2.4 x 1.9 | glass board, padded edge, `Frame` hinge swings to the side; ring at 3.05 when hung with the origin at 3.0 |
@@ -155,15 +156,15 @@ Janitor (`school_clean.py`): JanitorCart_01 (1.25 x 0.55 x 1.0: two shelves, yel
 | Springboard_01, BalanceBeam_01 (5.0 x 0.10, 1.25 high; the low one _02), ParallelBars_01, Trampoline_01 mini | | | |
 | BallCart_01, _02 | cart with 9 mixed balls; caged cart with a lid | 1.1 x 0.5 x 1.0 | balls held by the rails; `Lid` |
 | BallRack_01 | wall rack with basketballs | | |
-| Hoops_01, JumpRopes_01, Whistle_01, Cones_01 stack, Hurdle_01, ScooterBoard_01, MedicineBall_01, Bibs_01 hung, Dodgeballs_01 net bag, PullUpBar_01 | | | |
+| Hoops_01, JumpRopes_01, Whistle_01, Cones_01 stack, Hurdle_01, ScooterBoard_01, MedicineBall_01, Pinnies_01 hung, Dodgeballs_01 net bag, PullUpBar_01 | | | |
 
 ## Group 5: cafeteria (`school_canteen.py`)
 
-LunchTable_01 12 ft table with 12 stools, open; _02 the same folded upright on its casters; _03 round table with 8 stools; _04 table with attached benches, 1.8 m; ServingCounter_01 hot section (1.5 x 0.85 x 0.9 + guard to 1.35: four hollow wells with food, clear sneeze guard, tray rail), _02 cold section with fruit, bowls and ice, _03 cashier end with a register (drawer slides) and keypad, _04 plain corner; all four share one height, depth and rail so they join; TrayRack_01 rolling rack of trays (0.55 x 0.65 x 1.7, trays on real runners), TrayStand_01 stacks of trays with cutlery bins; LunchTray_01 five-compartment, empty, _02 with a meal, _03 stack; MilkCooler_01 chest (1.2 x 0.75 x 1.0, two `Lid`s, cartons in crates inside), MilkCrate_01, _02 with cartons; DishReturn_01 tray return cart with dirty trays; JuiceDispenser_01 (two clear tanks); FoodWarmer_01 tall cabinet (`Door`, glass, pans on runners); FloorMixer_01 (bowl hollow, hook, guard); SoupKettle_01 tilting kettle on a stand; CanteenBin_01 on a dolly; MenuBoard_01 with food pictures; CondimentStand_01; LadleRack_01.
+LunchTable_01 12 ft table with 12 stools, open; _02 the same folded upright on its casters; _03 round table with 8 stools; _04 table with attached benches, 1.8 m; ServingCounter_01 hot section (1.5 x 0.85 x 0.9 + guard to 1.35: four hollow wells with food, clear sneeze guard, tray rail), _02 cold section with fruit, bowls and ice, _03 cashier end with a register (drawer slides) and keypad, _04 plain corner; all four share one height, depth and rail so they join; TrayRack_01 rolling rack of trays (0.55 x 0.65 x 1.7, trays on real runners), TrayStand_01 stacks of trays with silverware bins; LunchTray_01 five-compartment, empty, _02 with a meal, _03 stack; MilkCooler_01 chest (1.2 x 0.75 x 1.0, two `Lid`s, cartons in crates inside), MilkCrate_01, _02 with cartons; DishReturn_01 tray return cart with dirty trays; JuiceDispenser_01 (two clear tanks); FoodWarmer_01 tall cabinet (`Door`, glass, pans on runners); FloorMixer_01 (bowl hollow, hook, guard); SoupKettle_01 tilting kettle on a stand; LunchTrash_01 on a dolly; MenuBoard_01 with food pictures; CondimentStand_01; LadleRack_01.
 
 ## Group 6: science (`school_lab.py`, `school_lab_glass.py`, `school_models.py`)
 
-LabBench_01 island for four (1.8 x 1.2 x 0.92 black top, sink with real bowl and tall faucet, two double gas faucets, outlets, cabinet `Door`s, drawers); _02 wall bench with drawers and cabinets; _03 plain student lab table with sink trough; LabStool_01 round steel, _02 with back; FumeCupboard_01 (`Sash` slides up, lined, baffle, lamp, gas faucet, base cabinet doors, duct stub); Beaker_01 set of three sizes with colored water, _02 single; Flask_01 conical, _02 round-bottomed on a cork ring, _03 volumetric; TestTubes_01 wooden rack of six; Cylinder_01 graduated; BunsenBurner_01 (hose), _02 lit; RetortStand_01 with clamp, flask over a burner; Distillation_01; Microscope_01 student's, simpler than `GH_Microscope_01`; Balance_01 triple beam, _02 two-pan (`Beam` hinge); Goggles_01; EyeWash_01 (wall bowl); SafetyShower_01 (2.3 m, pull handle, eyewash); ChemCabinet_01 (glass doors, bottles); SpecimenJars_01 three jars; PeriodicTable_01 poster of color blocks; BodyChart_01; Skeleton_01 on a rolling stand 1.75 high (skull with sockets and jaw, spine of single vertebrae, 10 rib pairs, pelvis, hands and feet; hung from a hook, arms and head on hinges); Torso_01 (organs lift out: `Heart`, `Lungs`, `Stomach` slide); SolarSystem_01 orrery on a table stand (eight planets on arms, each arm spins, Saturn's ring); _02 paper planets hung from a bar; Planets are ordered and sized by eye; HamsterCage_01 (0.75 x 0.45 x 0.40: tray, wire bars, `Door`, `Wheel` spins, bottle, house, bedding), _02 plastic tank; `GN_Hamster_01` (0.12 long, rigged, Idle and Walk); ClassTank_01 aquarium with two fish and plants (static); Volcano_01 fair volcano on a board; FairBoard_01 three-fold display; DNA_01, Molecule_01, Atom_01, StaticGlobe_01 (metal dome on a column), Magnet_01, PrismStand_01, Pendulum_01 (five steel balls), Telescope_01 on a tripod, PlantLight_01 rack of seedlings, Skull_01 on a base.
+LabBench_01 island for four (1.8 x 1.2 x 0.92 black top, sink with real bowl and tall faucet, two double gas faucets, outlets, cabinet `Door`s, drawers); _02 wall bench with drawers and cabinets; _03 plain student lab table with sink trough; LabStool_01 round steel, _02 with back; FumeHood_01 (`Sash` slides up, lined, baffle, lamp, gas faucet, base cabinet doors, duct stub); Beaker_01 set of three sizes with colored water, _02 single; Flask_01 Erlenmeyer, _02 round-bottomed on a cork ring, _03 volumetric; TestTubes_01 wooden rack of six; Cylinder_01 graduated; BunsenBurner_01 (hose), _02 lit; RingStand_01 with clamp, flask over a burner; Distillation_01; Microscope_01 student's, simpler than `GH_Microscope_01`; Balance_01 triple beam, _02 two-pan (`Beam` hinge); Goggles_01; EyeWash_01 (wall bowl); SafetyShower_01 (2.3 m, pull handle, eyewash); ChemCabinet_01 (glass doors, bottles); SpecimenJars_01 three jars; PeriodicTable_01 poster of color blocks; BodyChart_01; Skeleton_01 on a rolling stand 1.75 high (skull with sockets and jaw, spine of single vertebrae, 10 rib pairs, pelvis, hands and feet; hung from a hook, arms and head on hinges); Torso_01 (organs lift out: `Heart`, `Lungs`, `Stomach` slide); SolarSystem_01 orrery on a table stand (eight planets on arms, each arm spins, Saturn's ring); _02 paper planets hung from a bar; Planets are ordered and sized by eye; HamsterCage_01 (0.75 x 0.45 x 0.40: tray, wire bars, `Door`, `Wheel` spins, bottle, house, bedding), _02 plastic tank; `GN_Hamster_01` (0.12 long, rigged, Idle and Walk); ClassTank_01 aquarium with two fish and plants (static); Volcano_01 fair volcano on a board; FairBoard_01 trifold display; DNA_01, Molecule_01, Atom_01, StaticGlobe_01 (metal dome on a column), Magnet_01, PrismStand_01, Pendulum_01 (five steel balls), Telescope_01 on a tripod, PlantLight_01 rack of seedlings, Skull_01 on a base.
 
 ## Group 7: music, art, bus (`school_music.py`, `school_art.py`, `school_bus.py`)
 

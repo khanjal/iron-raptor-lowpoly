@@ -382,7 +382,7 @@ def _ruler_ticks():
 
 @piece("Ruler01")
 def ruler_set():
-    """A ruler with a hanging hole, a see-through set square with its triangle cut out, and a protractor with its window cut out."""
+    """A ruler with a hanging hole, a see-through triangle with its triangle cut out, and a protractor with its window cut out."""
     p = Prop("SL_Ruler_01")
     flat_slab(p, WOOD, rect(0.0, -0.045, 0.305, 0.032), 0.0, 0.004, marks=_ruler_ticks(), holes=[lib.circle(8, 0.004, 0.138, -0.052)])
     square = [(-0.15, -0.012), (-0.01, -0.012), (-0.15, 0.128)]
