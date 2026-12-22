@@ -26347,103 +26347,43 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2060,
+   "triangles": 5674,
    "size": [
-    2.16,
-    1.68,
-    5.88
+    2.086,
+    1.845,
+    5.862
    ],
    "glb": "models/GV_Pickup_01.glb",
    "thumb": "thumbs/GV_Pickup_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.97,
-      1.05
+      0.9,
+      0.38,
+      1.75
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.96,
-      0.89,
-      0.93
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.96,
-      0.89,
-      0.11
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.96,
-      0.89,
-      0.93
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.96,
-      0.89,
-      0.11
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Tailgate": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.75,
-      -2.7
+      0.9,
+      0.38,
+      -1.7
      ],
-     "limit": -88.0,
+     "limit": 360.0,
      "rest": 0.0
     },
     "Wheel_FR": {
@@ -26476,34 +26416,109 @@
      "limit": 360.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Door_FR": {
+     "kind": "hinge",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
-      0.9,
-      0.38,
-      1.75
+      -0.94,
+      0.89,
+      0.93
      ],
-     "limit": 360.0,
+     "limit": 70.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.94,
+      0.89,
+      -0.06
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.94,
+      0.89,
+      0.93
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.94,
+      0.89,
+      -0.06
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.9,
-      0.38,
-      -1.7
+      0.0,
+      1.2046,
+      1.075
      ],
-     "limit": 360.0,
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.45,
+      0.994,
+      0.881
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Tailgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.79,
+      -2.66
+     ],
+     "limit": -88.0,
      "rest": 0.0
     }
    },
@@ -26512,29 +26527,29 @@
    "interactions": "models/GV_Pickup_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 40,
      "hex": "#2F5F8F"
     },
     {
-     "part": "Frame and trim",
+     "part": "Trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Frame and engine",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
-     "part": "Bumpers and chrome",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
     },
     {
      "part": "Seats",
-     "swatch": 130,
-     "hex": "#5C6066"
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ],
    "aliases": [
@@ -26558,43 +26573,43 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1988,
+   "triangles": 3728,
    "size": [
-    2.92,
+    2.902,
     2.93,
-    3.92
+    3.91
    ],
    "glb": "models/GV_Tractor_01.glb",
    "thumb": "thumbs/GV_Tractor_01.png",
    "parts": {
-    "Engine_R": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
+      1,
       0,
-      0,
-      -1
+      0
      ],
      "pivot": [
-      -0.5,
-      1.5,
-      1.1
+      1.12,
+      0.85,
+      -0.5
      ],
-     "limit": 55.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Engine_L": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
+      1,
       0,
-      0,
-      -1
+      0
      ],
      "pivot": [
+      0.85,
       0.5,
-      1.5,
-      1.1
+      1.55
      ],
-     "limit": -55.0,
+     "limit": 360.0,
      "rest": 0.0
     },
     "Wheel_RR": {
@@ -26627,34 +26642,49 @@
      "limit": 360.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "Engine_R": {
+     "kind": "hinge",
      "axis": [
-      1,
       0,
-      0
+      0,
+      -1
      ],
      "pivot": [
-      1.12,
-      0.85,
-      -0.5
+      -0.485,
+      1.482,
+      1.1
      ],
-     "limit": 360.0,
+     "limit": 95.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Engine_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.485,
+      1.482,
+      1.1
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "ToolLid": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.85,
-      0.5,
-      1.55
+      -0.61,
+      1.398,
+      -0.791
      ],
-     "limit": 360.0,
+     "limit": -100.0,
      "rest": 0.0
     }
    },
@@ -26723,43 +26753,43 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2020,
+   "triangles": 5632,
    "size": [
-    2.12,
+    2.09,
     2.52,
-    5.73
+    5.81
    ],
    "glb": "models/GV_Ambulance_White_01.glb",
    "thumb": "thumbs/GV_Ambulance_White_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.93,
-      2.0
+      0.9,
+      0.36,
+      1.75
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Door_FR": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
-      0,
       1,
+      0,
       0
      ],
      "pivot": [
-      -0.98,
-      0.755,
-      1.874
+      0.9,
+      0.36,
+      -1.75
      ],
-     "limit": 70.0,
+     "limit": 360.0,
      "rest": 0.0
     },
     "Wheel_FR": {
@@ -26792,6 +26822,21 @@
      "limit": 360.0,
      "rest": 0.0
     },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.95,
+      0.755,
+      1.874
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
     "Door_FL": {
      "kind": "hinge",
      "axis": [
@@ -26800,41 +26845,71 @@
       0
      ],
      "pivot": [
-      0.98,
+      0.95,
       0.755,
       1.874
      ],
      "limit": -70.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Hood": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.9,
-      0.36,
-      1.75
+      0.0,
+      1.2819,
+      2.015
      ],
-     "limit": 360.0,
+     "limit": -60.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "GloveBox": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.9,
-      0.36,
-      -1.75
+      -0.46,
+      1.169,
+      1.831
      ],
-     "limit": 360.0,
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "CabinetDoor_1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.64,
+      1.94,
+      -0.55
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "CabinetDoor_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.64,
+      1.94,
+      -1.95
+     ],
+     "limit": -95.0,
      "rest": 0.0
     },
     "RearDoor_R": {
@@ -26845,9 +26920,9 @@
       0
      ],
      "pivot": [
-      -0.98,
+      -0.935,
       1.45,
-      -2.7
+      -2.729
      ],
      "limit": 100.0,
      "rest": 0.0
@@ -26860,9 +26935,9 @@
       0
      ],
      "pivot": [
-      0.98,
+      0.935,
       1.45,
-      -2.7
+      -2.729
      ],
      "limit": -100.0,
      "rest": 0.0
@@ -26873,27 +26948,27 @@
    "interactions": "models/GV_Ambulance_White_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Underbody and trim",
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Stripe and cross",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
-     "part": "Engine, cargo floor and exhaust",
+     "part": "Floor and engine",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Bumpers and chrome",
+     "part": "Bumpers",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -26905,6 +26980,9 @@
    "type": "vehicles/road/motorcycle",
    "tags": [
     "bike",
+    "black",
+    "blue",
+    "green",
     "modern",
     "new",
     "red",
@@ -26912,11 +26990,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1120,
+   "triangles": 2714,
    "size": [
     0.9,
-    1.335,
-    2.04
+    1.36,
+    2.046
    ],
    "glb": "models/GV_Motorcycle_01.glb",
    "thumb": "thumbs/GV_Motorcycle_01.png",
@@ -26957,29 +27035,37 @@
    "interactions": "models/GV_Motorcycle_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 13,
      "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
     },
     {
-     "part": "Forks, rims and exhaust",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
     },
     {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
     },
     {
-     "part": "Engine and mechanics",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Frame and seat",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
     }
    ],
    "aliases": [
@@ -26991,6 +27077,7 @@
    "name": "Sheriff's cruiser",
    "type": "vehicles/road/police",
    "tags": [
+    "black",
     "car",
     "emergency",
     "enforcement",
@@ -27002,43 +27089,73 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2088,
+   "triangles": 5978,
    "size": [
-    1.92,
-    1.47,
-    4.93
+    2.03,
+    1.645,
+    5.045
    ],
    "glb": "models/GV_Police_Sheriff_01.glb",
    "thumb": "thumbs/GV_Police_Sheriff_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.68,
-      0.95
+      0.82,
+      0.345,
+      1.35
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Trunk": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.71,
-      -0.95
+      0.82,
+      0.345,
+      -1.35
      ],
-     "limit": 60.0,
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
      "rest": 0.0
     },
     "Door_FR": {
@@ -27049,7 +27166,7 @@
       0
      ],
      "pivot": [
-      -0.88,
+      -0.895,
       0.63,
       0.824
      ],
@@ -27064,41 +27181,11 @@
       0
      ],
      "pivot": [
-      -0.88,
+      -0.895,
       0.63,
-      0.024
+      -0.3
      ],
      "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      -1.35
-     ],
-     "limit": 360.0,
      "rest": 0.0
     },
     "Door_FL": {
@@ -27109,7 +27196,7 @@
       0
      ],
      "pivot": [
-      0.88,
+      0.895,
       0.63,
       0.824
      ],
@@ -27124,41 +27211,56 @@
       0
      ],
      "pivot": [
-      0.88,
+      0.895,
       0.63,
-      0.024
+      -0.3
      ],
      "limit": -70.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Hood": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.8,
-      0.33,
-      1.35
+      0.0,
+      0.9739,
+      0.975
      ],
-     "limit": 360.0,
+     "limit": -60.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "GloveBox": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.8,
-      0.33,
-      -1.35
+      -0.43,
+      0.674,
+      0.769
      ],
-     "limit": 360.0,
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
      "rest": 0.0
     }
    },
@@ -27167,29 +27269,29 @@
    "interactions": "models/GV_Police_Sheriff_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Body",
+     "part": "Engine and trim",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Doors and roof",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Stripe",
-     "swatch": 21,
-     "hex": "#B79A6A"
-    },
-    {
-     "part": "Bumpers and chrome",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -27214,135 +27316,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2052,
+   "triangles": 5584,
    "size": [
-    1.92,
-    1.38,
-    4.93
+    1.96,
+    1.505,
+    4.94
    ],
    "glb": "models/GV_Sedan_01.glb",
    "thumb": "thumbs/GV_Sedan_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.68,
-      0.95
-     ],
-     "limit": -60.0,
-     "rest": 0.0
-    },
-    "Trunk": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.71,
-      -0.95
-     ],
-     "limit": 60.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.88,
-      0.63,
-      0.824
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.88,
-      0.63,
-      0.024
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      -1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.88,
-      0.63,
-      0.824
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.88,
-      0.63,
-      0.024
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
     "Wheel_FL": {
      "kind": "spin",
      "axis": [
@@ -27351,7 +27333,7 @@
       0
      ],
      "pivot": [
-      0.8,
+      0.82,
       0.33,
       1.35
      ],
@@ -27366,11 +27348,146 @@
       0
      ],
      "pivot": [
-      0.8,
+      0.82,
       0.33,
       -1.35
      ],
      "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9736,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
      "rest": 0.0
     }
    },
@@ -27447,144 +27564,25 @@
    "tags": [
     "abandoned",
     "car",
+    "crashed",
     "damaged",
     "modern",
-    "rusty",
+    "red",
     "suburban",
     "urban",
     "wreck"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1736,
+   "triangles": 5798,
    "size": [
-    2.402,
-    1.417,
-    4.98
+    2.675,
+    1.973,
+    4.852
    ],
    "glb": "models/GV_Sedan_Damaged_01.glb",
    "thumb": "thumbs/GV_Sedan_Damaged_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.0292,
-      0.7008,
-      0.9502
-     ],
-     "limit": -60.0,
-     "rest": -13.3
-    },
-    "Trunk": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0603,
-      0.7323,
-      -0.9476
-     ],
-     "limit": 60.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.9033,
-      0.6706,
-      0.7832
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.8659,
-      0.6712,
-      -0.016
-     ],
-     "limit": 70.0,
-     "rest": 23.4
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8546,
-      0.3685,
-      1.3118
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.7285,
-      0.3706,
-      -1.3853
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.8544,
-      0.6312,
-      0.8654
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.8918,
-      0.6318,
-      0.0662
-     ],
-     "limit": -70.0,
-     "rest": -17.1
-    },
     "Wheel_FL": {
      "kind": "spin",
      "axis": [
@@ -27593,9 +27591,9 @@
       0
      ],
      "pivot": [
-      0.7432,
-      0.3326,
-      1.3865
+      0.82,
+      0.24,
+      1.35
      ],
      "limit": 360.0,
      "rest": 0.0
@@ -27608,12 +27606,147 @@
       0
      ],
      "pivot": [
-      0.8694,
-      0.3348,
-      -1.3106
+      0.82,
+      0.33,
+      -1.35
      ],
      "limit": 360.0,
      "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 16.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": -38.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9736,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": -46.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
+     "rest": 11.0
     }
    },
    "clips": [],
@@ -27623,24 +27756,29 @@
    "interactions": "models/GV_Sedan_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 47,
-     "hex": "#6B3A28"
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
     },
     {
-     "part": "Windows",
-     "swatch": 61,
-     "hex": "#1E2A33"
+     "part": "Engine",
+     "swatch": 3,
+     "hex": "#4A525A"
     },
     {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
     },
     {
-     "part": "Bumpers and trim",
-     "swatch": 4,
-     "hex": "#9A5A3A"
+     "part": "Trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ],
    "aliases": [
@@ -27662,135 +27800,15 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2076,
+   "triangles": 5990,
    "size": [
-    1.92,
-    1.53,
-    4.93
+    1.96,
+    1.735,
+    4.97
    ],
    "glb": "models/GV_Taxi_Yellow_01.glb",
    "thumb": "thumbs/GV_Taxi_Yellow_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.68,
-      0.95
-     ],
-     "limit": -60.0,
-     "rest": 0.0
-    },
-    "Trunk": {
-     "kind": "hinge",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.0,
-      0.71,
-      -0.95
-     ],
-     "limit": 60.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.88,
-      0.63,
-      0.824
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      -0.88,
-      0.63,
-      0.024
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.8,
-      0.33,
-      -1.35
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.88,
-      0.63,
-      0.824
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "pivot": [
-      0.88,
-      0.63,
-      0.024
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
     "Wheel_FL": {
      "kind": "spin",
      "axis": [
@@ -27799,7 +27817,7 @@
       0
      ],
      "pivot": [
-      0.8,
+      0.82,
       0.33,
       1.35
      ],
@@ -27814,11 +27832,146 @@
       0
      ],
      "pivot": [
-      0.8,
+      0.82,
       0.33,
       -1.35
      ],
      "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.33,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9739,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
      "rest": 0.0
     }
    },
@@ -27827,24 +27980,29 @@
    "interactions": "models/GV_Taxi_Yellow_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Underbody and trim",
+     "part": "Engine",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Bumpers and chrome",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "part": "Seats",
+     "swatch": 65,
+     "hex": "#8A8D91"
     }
    ]
   },
@@ -27862,43 +28020,43 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1960,
+   "triangles": 5004,
    "size": [
-    2.12,
-    2.43,
-    5.73
+    2.09,
+    2.272,
+    5.81
    ],
    "glb": "models/GV_Van_01.glb",
    "thumb": "thumbs/GV_Van_01.png",
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      0.93,
-      2.0
+      0.9,
+      0.36,
+      1.75
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Door_FR": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": [
-      0,
       1,
+      0,
       0
      ],
      "pivot": [
-      -0.98,
-      0.755,
-      1.874
+      0.9,
+      0.36,
+      -1.75
      ],
-     "limit": 70.0,
+     "limit": 360.0,
      "rest": 0.0
     },
     "Wheel_FR": {
@@ -27931,6 +28089,21 @@
      "limit": 360.0,
      "rest": 0.0
     },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.95,
+      0.755,
+      1.874
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
     "Door_FL": {
      "kind": "hinge",
      "axis": [
@@ -27939,41 +28112,56 @@
       0
      ],
      "pivot": [
-      0.98,
+      0.95,
       0.755,
       1.874
      ],
      "limit": -70.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "SideDoor": {
+     "kind": "slide",
      "axis": [
-      1,
       0,
-      0
+      0,
+      -1
      ],
      "pivot": [
-      0.9,
-      0.36,
-      1.75
+      -0.986,
+      0.5,
+      0.81
      ],
-     "limit": 360.0,
+     "limit": 0.85,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "Hood": {
+     "kind": "hinge",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.9,
-      0.36,
-      -1.75
+      0.0,
+      1.2819,
+      2.015
      ],
-     "limit": 360.0,
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.46,
+      1.169,
+      1.831
+     ],
+     "limit": -80.0,
      "rest": 0.0
     },
     "RearDoor_R": {
@@ -27984,9 +28172,9 @@
       0
      ],
      "pivot": [
-      -0.98,
+      -0.935,
       1.45,
-      -2.7
+      -2.729
      ],
      "limit": 100.0,
      "rest": 0.0
@@ -27999,9 +28187,9 @@
       0
      ],
      "pivot": [
-      0.98,
+      0.935,
       1.45,
-      -2.7
+      -2.729
      ],
      "limit": -100.0,
      "rest": 0.0
@@ -28012,29 +28200,29 @@
    "interactions": "models/GV_Van_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 58,
      "hex": "#7A5A44"
     },
     {
-     "part": "Underbody and trim",
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Engine, cargo floor and exhaust",
+     "part": "Floor and engine",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Bumpers and chrome",
+     "part": "Bumpers",
      "swatch": 2,
      "hex": "#A9B4BC"
-    },
-    {
-     "part": "Tyres",
-     "swatch": 15,
-     "hex": "#2E2E32"
     }
    ],
    "aliases": [

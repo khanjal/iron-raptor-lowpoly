@@ -67,7 +67,7 @@ def can_soup(f):
 def can_beans(f):
     """Reads by: a can with a pile of beans pictured on the label."""
     _can(f, TAN, 0.041, 0.114)
-    f.lathe(LABEL_WHITE, [(0.030, 0.0399), (0.082, 0.0399)], n=14, bottom=False, top=False)
+    f.lathe(LABEL_WHITE, [(0.030, 0.0401), (0.082, 0.0401)], n=14, bottom=False, top=False)
     for x, z in ((-0.016, 0.043), (0.002, 0.041), (0.019, 0.046), (-0.009, 0.056), (0.010, 0.059), (-0.019, 0.069), (0.001, 0.072)):
         _round_front(f, BROWN, x, z, 0.0078, -0.0395, n=8, squash=0.7)
 
