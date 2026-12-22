@@ -78,7 +78,7 @@ class Stairs:
         if up:
             here, above = bp.Solids(), bp.Solids()
             solid = self.style.get("stair_guard") == "solid"
-            bp.stair(here, above, u0, u1, first, z, back, width, self.colours, self.risers, solid)
+            bp.stair(here, above, u0, u1, first, z, back, width, self.colours, self.risers, solid, self.step_size)
             frame.turn(self.steps[k], here)
             frame.turn(self.steps[k + 1], above)
         if k:
