@@ -31,6 +31,13 @@ class ReportLinks(unittest.TestCase):
             self.assertTrue(keys, template)
             self.assertLessEqual(keys, text_fields(template), template)
 
+    def test_the_report_says_what_was_chosen_from_the_pages_state_not_the_address(self):
+        body = re.search(r"function chosenWords\(a\) \{(.*?)\n\}", APP.replace("\r", ""), re.S).group(1)
+        for source in ("state.optionWords()", "state.lookWords()", "v.clip", "v.partStates()"):
+            self.assertIn(source, body)
+        self.assertNotIn("location", body)
+        self.assertRegex(APP, r"state\.loaded = null;")     # no words from the last model while the next one loads
+
     def test_new_tab_links_do_not_hand_over_the_opener(self):
         for link in ("v-report", "v-suggest", "site-report"):
             self.assertRegex(HTML, rf'<a id="{link}" [^>]*target="_blank" rel="noopener"')

@@ -276,27 +276,26 @@ function writeUrlState() {
 // Links to the issue forms in .github/ISSUE_TEMPLATE. GitHub fills a form's text fields from the query by field id (tests/test_site_report_links.py).
 // Only the model and the page's address go in: nothing about the person's browser or device.
 const NEW_ISSUE = 'https://github.com/khanjal/iron-raptor-lowpoly/issues/new';
-const FILTER_KEYS = ['q', 'cat', 'tags', 'f'];
-
 function issueUrl(template, fields) {
   const url = new URL(NEW_ISSUE);
   url.search = new URLSearchParams({ template, ...fields }).toString();
   return url.href;
 }
 
-// The id alone, unless the address says more about what is on screen than the model and the filters (chosen options or colours).
-function reportedModel(a) {
-  const extra = new URL(location.href).searchParams;
-  for (const key of FILTER_KEYS) extra.delete(key);
-  const plain = !extra.toString() && decodeURIComponent(location.hash.slice(1)) === a.id;
-  return plain ? a.id : `${a.id} ${location.href}`;
+// What the person changed or has open, in the panel's words; nothing until the model has loaded. The colour and option words come from
+// setupLook and setupOptions, so a redesigned panel only has to keep those two.
+function chosenWords(a) {
+  if (state.loaded !== a.id) return '';
+  const v = state.viewer, open = v.partStates().filter((p) => p.open).map((p) => p.role);
+  return [...state.optionWords(), ...state.lookWords(), a.clips.length ? 'Clip: ' + v.clip : '', open.length ? 'Open: ' + open.join(', ') : ''].filter(Boolean).join('; ');
 }
 
 function updateReportLinks() {
   $('site-report').href = issueUrl('site_problem.yml', { url: location.href });
   const a = state.byId.get(state.current);
   if (!a) return;
-  const title = `${a.name}: `, model = reportedModel(a), what = `For ${a.name} (${a.id}): `;
+  const title = `${a.name}: `, words = chosenWords(a);
+  const model = words ? `${a.id} (${words})` : a.id, what = `For ${a.name} (${a.id}): ` + (words ? `with ${words}. ` : '');
   $('v-report').href = issueUrl('model_problem.yml', { title, model });
   $('v-suggest').href = issueUrl('model_request.yml', { title, what });
 }
@@ -402,6 +401,7 @@ function fillDetails(a) {
   $('v-traits').textContent = [a.rigged ? 'rigged' : 'static', a.interactive ? 'moving parts: ' + Object.keys(a.parts).join(', ') : null, lightsText(a.lights), a.clips.length ? 'clips: ' + a.clips.join(', ') : null].filter(Boolean).join('; ');
   $('v-download').href = a.glb;
   $('v-download').setAttribute('download', a.id + '.glb');
+  state.loaded = null;      // the panel still shows the last model until this one has loaded
   updateReportLinks();
   const tags = $('v-tags');
   tags.replaceChildren(...a.tags.map((t) => el('button', { class: 'chip small-chip', type: 'button', onclick: () => { state.tags.add(t); writeUrlState(); render(); $('filters').classList.add('open'); closeViewer(); } }, t)));
@@ -426,19 +426,25 @@ function setupLook(a) {
   const isWeird = (p) => !!real && p.name !== 'Original' && !real.includes(p.name);
   let showWeird = false;
   $('v-themes').hidden = themes.length === 0;
+  state.lookWords = () => [];
   $('v-paints').hidden = paints.length === 0 && parts.length === 0;
   if (!themes.length && !paints.length && !parts.length) return;
-  let themeSwap = {}, overrides = {};
+  let themeSwap = {}, overrides = {}, theme = '', paint = '';      // paint is '' once a part has a colour of its own
+  state.lookWords = () => [
+    theme && 'Style: ' + theme,
+    paint && paint !== paints[0].name ? 'Colour: ' + paint : '',
+    ...(paint ? [] : parts.filter((p) => overrides[p.swatch] && overrides[p.swatch] !== p.hex.toUpperCase()).map((p) => `${p.part}: ${overrides[p.swatch]}`)),
+  ];
   const themeChips = new Map(), paintChips = new Map(), inputs = new Map();
   const press = (chips, name) => { for (const [n, b] of chips) b.setAttribute('aria-pressed', n === name ? 'true' : 'false'); };
   const apply = () => state.viewer.setPaint({ ...themeSwap, ...overrides });
   const syncInputs = () => { for (const part of parts) inputs.get(part.swatch).value = (overrides[part.swatch] || themeSwap[part.swatch] || part.hex).toLowerCase(); };
-  const chooseTheme = (name) => { themeSwap = (name && state.themes[name]) || {}; syncInputs(); apply(); press(themeChips, name || ''); };
-  const choosePaint = (p) => { if (isWeird(p) && !showWeird) { showWeird = true; syncMore(); } overrides = { ...p.swap }; syncInputs(); apply(); press(paintChips, p.name); };
+  const chooseTheme = (name) => { theme = name; themeSwap = (name && state.themes[name]) || {}; syncInputs(); apply(); press(themeChips, name || ''); };
+  const choosePaint = (p) => { if (isWeird(p) && !showWeird) { showWeird = true; syncMore(); } overrides = { ...p.swap }; paint = p.name; syncInputs(); apply(); press(paintChips, p.name); };
   for (const t of [{ name: '' }, ...themes]) themeChips.set(t.name, el('button', { class: 'pill', type: 'button', onclick: () => chooseTheme(t.name) }, t.name || 'Classic'));
   for (const p of paints) paintChips.set(p.name, el('button', { class: 'pill paint', type: 'button', onclick: () => choosePaint(p) }, el('i', { style: 'background:' + p.hex }), p.name));
   for (const part of parts) {
-    inputs.set(part.swatch, el('input', { type: 'color', value: part.hex.toLowerCase(), 'aria-label': part.part + ' colour', oninput: (e) => { overrides[part.swatch] = e.target.value.toUpperCase(); apply(); press(paintChips, ''); } }));
+    inputs.set(part.swatch, el('input', { type: 'color', value: part.hex.toLowerCase(), 'aria-label': part.part + ' colour', oninput: (e) => { overrides[part.swatch] = e.target.value.toUpperCase(); paint = ''; apply(); press(paintChips, ''); } }));
   }
   $('v-theme-list').replaceChildren(...themeChips.values());
   const more = el('button', { class: 'pill', type: 'button', 'aria-expanded': 'false', onclick: () => { showWeird = !showWeird; syncMore(); } });
@@ -459,11 +465,14 @@ function setupLook(a) {
 function setupOptions(a) {
   const groups = a.options || [];
   $('v-options').hidden = groups.length === 0;
+  const picked = new Map();
+  state.optionWords = () => groups.filter((g) => picked.has(g.name) && picked.get(g.name) !== g.default).map((g) => `${g.name}: ${picked.get(g.name) ?? g.none}`);
   $('v-options').replaceChildren(...groups.map((g) => {
     const pills = [...g.choices.map((c) => c.name), ...(g.none ? [null] : [])].map((name) => {
       const b = el('button', { class: 'pill', type: 'button', 'aria-pressed': name === g.default ? 'true' : 'false' }, name ?? g.none);
       b.onclick = () => {
         state.viewer.setOption(g.name, name);
+        picked.set(g.name, name);
         for (const other of pills) other.setAttribute('aria-pressed', other === b ? 'true' : 'false');
       };
       return b;
@@ -502,6 +511,8 @@ function setupControls(a, info) {
   $('speed').value = v.speed;
   $('speed-out').textContent = v.speed.toFixed(1) + '×';
   $('play').textContent = v.playing ? 'Pause' : 'Play';
+  state.loaded = a.id;
+  updateReportLinks();
 }
 
 function setLightsButton(on) {
