@@ -1,0 +1,458 @@
+"""Grass: nine kinds, each as three single tufts and patches 0.5, 1 and 2 m across, and six strips (docs/assets/briefs/nature-ground.md).
+
+Run:  blender --python art/scripts/nature_grass.py
+One row of `KINDS` describes a kind; the builders make every model from it: pointed single blades (straight spikes and bent ones,
+widest at the foot) in uneven clumps of 3 to 14, and seed heads on stems. Blades and stems go below z = 0 (tufts to 5 cm, patches of 0.5 and 1 m to 8 cm, of 2 m
+and strips to 12 cm); heads are on the tips of their stems.
+"""
+
+from collections import namedtuple
+from math import atan2, cos, pi, radians, sin, sqrt
+from pathlib import Path
+from random import Random
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fresh_lib as lib
+import nature_lib as nat
+import scatter_lib as sc
+from fresh_lib import Prop
+from mathutils import Vector
+
+GREEN, DEEP, LIGHT = "grass", "leaf_dark", "corn_leaf"
+STRAW, HAY, TAN, BROWN = "straw", "hay", "tan", "fabric_brown"
+WIND = 0.0                                  # azimuth the wind blows to: +x
+TUFT_DEPTH = 0.05
+LAWN, MEDIUM, MEADOW, DRY, WIND_BENT = "Lawn", "Medium", "Meadow", "Dry", "Wind"
+TUSSOCK, SEED, WHEAT, MARSH = "Tussock", "Seed", "Wheat", "Marsh"
+SPIKE, PANICLE, EAR, BEADS = "spike", "panicle", "ear", "beads"              # seed heads
+
+PIECES, piece = lib.registry()
+
+# lo, hi: height; width: of a blade's foot, in a tuft and in a 2 m patch; lean: of a clump's middle and rim blades (degrees); bend:
+# how far a bent blade's tip part turns from its lower part (at most 40); head: seed head; under: how high the blades stand
+# against the stems
+Kind = namedtuple("Kind", "name lo hi width lean bend colours head under")
+
+SOFT = (GREEN, LIGHT, DEEP)
+GOLD = (HAY, STRAW, TAN)
+KINDS = (
+    Kind(LAWN, 0.06, 0.09, (0.015, 0.018), (5, 20), (10, 25), (GREEN, LIGHT, DEEP), None, 1.0),
+    Kind(MEDIUM, 0.18, 0.28, (0.023, 0.028), (6, 36), (25, 40), SOFT, None, 1.0),
+    Kind(MEADOW, 0.45, 0.7, (0.021, 0.026), (4, 22), (20, 40), SOFT, SPIKE, 0.82),
+    Kind(DRY, 0.25, 0.4, (0.016, 0.02), (8, 38), (30, 40), GOLD, None, 1.0),
+    Kind(WIND_BENT, 0.3, 0.45, (0.021, 0.026), (24, 40), (30, 40), (GREEN, LIGHT, DEEP), None, 1.0),
+    Kind(TUSSOCK, 0.35, 0.5, (0.02, 0.024), (4, 20), (35, 40), (GREEN, DEEP, LIGHT), None, 1.0),
+    Kind(SEED, 0.5, 0.8, (0.018, 0.022), (6, 34), (25, 40), SOFT, PANICLE, 0.45),
+    Kind(WHEAT, 0.6, 0.8, (0.016, 0.02), (4, 20), (20, 40), GOLD, EAR, 0.65),
+    Kind(MARSH, 0.6, 0.9, (0.022, 0.026), (3, 18), (20, 40), (DEEP, GREEN, DEEP), BEADS, 0.95),
+)
+BY_NAME = {kind.name: kind for kind in KINDS}
+SPIKE_TRIS, BENT_TRIS, CLUMP = 4, 10, 6
+WIND_PATCH_BENT, WIND_CLUMP = 0.3, 5.5      # wind-bent patches: smaller clumps, so twice as many of them
+PATCH_BENT = 0.1                            # share of a patch's blades that are bent; the rest are spikes
+
+# a tuft: triangles, spread of the fan, height, radius of a clump's foot, clumps, extra lean to +x, seed stems
+Tuft = namedtuple("Tuft", "tris spread height root clumps extra stems")
+TUFTS = (Tuft(150, 0.7, 1.0, 0.03, 2, 0, 2),        # narrow and upright
+         Tuft(150, 1.5, 0.85, 0.048, 3, 0, 2),      # wide, spreading
+         Tuft(96, 1.0, 0.76, 0.028, 1, 16, 1))      # young, leaning
+
+
+# ---- blades and clumps -------------------------------------------------------------------------------------------------------------
+
+def tris(shells):
+    return sum(len(loop) - 2 for shell in shells for loop, _ in shell.faces)
+
+
+def one_blade(kind, foot, azimuth, lean, height, width, bent, depth, colour, rng):
+    """A spike, or a blade whose tip part turns gently outward."""
+    if bent:
+        thetas, shares = [lean, lean + radians(rng.uniform(*kind.bend))], [0.52, 0.48]
+    else:
+        thetas, shares = [lean], [1.0]
+    points = sc.path_points(foot, azimuth, thetas, shares, max(height, foot.z + 0.03))
+    return sc.blade(points, width * rng.uniform(0.9, 1.1), depth, colour)
+
+
+def clump(kind, centre, flags, radius, height, width, depth, rng, spread=1.0, extra=0.0, aim=None):
+    """An irregular tuft: feet scattered over a circle of `radius`, each blade leaning away from the middle, taller there; one for
+    each of `flags` (True: bent). The clump leans to one green."""
+    out = []
+    turn = rng.uniform(0, 2 * pi)
+    main = rng.choice(kind.colours)
+    for k, bent in enumerate(flags):
+        share = min(1.0, sqrt((k + 0.5) / len(flags)) * rng.uniform(0.6, 1.3))
+        angle = turn + k * sc.GOLDEN + rng.uniform(-0.7, 0.7)
+        step = sc.bearing(angle) * radius * share
+        if kind.name == WIND_BENT:          # feet drawn out along the wind
+            step = Vector((step.x * 1.8, step.y * 0.7, 0))
+        foot = Vector(centre) + step
+        low, high = kind.lean
+        lean = radians(low + (high - low) * share * rng.uniform(0.6, 1.4)) * spread
+        lean = min(lean, sc.MAX_LEAN)
+        if kind.name == WIND_BENT:
+            azimuth = WIND + radians(rng.uniform(-12, 12))
+        else:
+            away = angle + rng.uniform(-0.5, 0.5)
+            azimuth, lean = sc.tilt(((aim(away) if aim else away, lean), (WIND, radians(extra) + radians(4))))
+        tall = height * (1.0 if k == 0 else (1 - 0.35 * share) * rng.uniform(0.72, 1.12))
+        colour = main if rng.random() < 0.7 else rng.choice(kind.colours)
+        out.append(one_blade(kind, foot, azimuth, lean, min(tall, height), width, bent, depth, colour, rng))
+    return out
+
+
+def mixed(total, share, rng):
+    """True and False for bent blades and spikes, `share` of them bent, shuffled, filling `total` triangles."""
+    cost = BENT_TRIS * share + SPIKE_TRIS * (1 - share)
+    count = max(0, int(total / cost))
+    bent = min(count, int(round(count * share)))
+    while bent * BENT_TRIS + (count - bent) * SPIKE_TRIS > total:
+        count -= 1
+        bent = min(bent, count)
+    flags = [True] * bent + [False] * (count - bent)
+    rng.shuffle(flags)
+    return flags
+
+
+def shared_out(flags, weights, least=3, most=14):
+    """The blades shared among clumps in proportion to `weights`, each between `least` and `most`."""
+    whole = sum(weights)
+    sizes = [max(least, min(most, int(round(len(flags) * w / whole)))) for w in weights]
+    order = sorted(range(len(sizes)), key=lambda i: weights[i])
+    k = 0
+    while sum(sizes) != len(flags) and k < 40 * len(sizes):
+        i = order[k % len(order)]
+        if sum(sizes) > len(flags):
+            sizes[i] -= sizes[i] > least
+        else:
+            sizes[i] += sizes[i] < most
+        k += 1
+    out, at = [], 0
+    for size in sizes:
+        out.append(flags[at:at + size])
+        at += size
+    return out
+
+
+def shift(shells, axis, move):
+    for shell in shells:
+        for v in shell.verts:
+            v[axis] += move
+
+
+def spread_out(groups, wanted):
+    """Move whole clumps outwards (or in) from the middle until their footprint at the ground is `wanted` (x, y; None: as it is).
+    `groups` is [(centre, shells)]."""
+    centres = [Vector((c.x, c.y, 0)) for c, _ in groups]
+    for _ in range(3):
+        for axis, size in enumerate(wanted):
+            low = [v[axis] for _, shells in groups for shell in shells for v in shell.verts if v.z < 0.05]
+            span = max(c[axis] for c in centres) - min(c[axis] for c in centres)
+            if size is None or span < 1e-3:
+                continue
+            grow = max(0.3, 1 + (size - (max(low) - min(low))) / span)
+            middle = (max(low) + min(low)) / 2
+            for centre, (_, shells) in zip(centres, groups):
+                move = (centre[axis] - middle) * (grow - 1) - middle
+                centre[axis] += move
+                shift(shells, axis, move)
+    return [shell for _, shells in groups for shell in shells]
+
+
+# ---- seed heads --------------------------------------------------------------------------------------------------------------------
+
+def stem(kind, foot, azimuth, thetas, shares, height, width, depth):
+    """A seed stem: the solid and the line its head sits on."""
+    colour = STRAW if kind.head == EAR else LIGHT if kind.head == PANICLE else GREEN
+    points = sc.path_points(foot, azimuth, thetas, shares, height)
+    way = (points[1] - points[0]).normalized()
+    across = way.cross(sc.UP)
+    across = across.normalized() if across.length > 1e-6 else Vector((1, 0, 0))
+    out = across.cross(way)
+    # the middle of the stem's section (not its flat face, where the points lie), so that a head on it touches it
+    middle = [pt + out * width * 0.29 * (1 - 0.12 * i) for i, pt in enumerate(points[:-1])] + [points[-1]]
+    return sc.blade(points, width, depth, colour, keel=0.87, taper=0.12), sc.Line(middle)
+
+
+def spike(line, size, rng):
+    """A slim head on the tip of a meadow stem."""
+    low, tip = line.at(0.88), line.at(1.0)
+    way = (tip - low).normalized()
+    return [sc.spindle(low, tip + way * 0.07 * size, 0.0085 * size, rng.choice((HAY, TAN)), sides=4)]
+
+
+def panicle(line, size, rng):
+    """A loose head on the top third of a stem: drops to the left, the right and the front in turn, at differing heights."""
+    out = []
+    colour = rng.choice((HAY, BROWN, HAY))     # two seed colours: with the blades that is five paint parts
+    turn = rng.uniform(0, 2 * pi)
+    for k in range(6):
+        at = line.at(0.68 + 0.052 * k + rng.uniform(-0.012, 0.012))
+        side = sc.bearing(turn + (0.0, pi, pi / 2)[k % 3] + rng.uniform(-0.3, 0.3))
+        drop = (side * rng.uniform(0.7, 1.0) - sc.UP * rng.uniform(0.35, 0.8)).normalized()
+        out.append(sc.spindle(at, at + drop * 0.06 * size * rng.uniform(0.8, 1.2), 0.0095 * size, colour, waists=(0.68,)))
+    return out
+
+
+def ear(line, size, rng):
+    """An upright ear of wild wheat with three bristles."""
+    low, tip = line.at(0.86), line.at(1.0)
+    way = (tip - low).normalized()
+    top = low + way * 0.11 * size
+    colour = rng.choice((HAY, STRAW))
+    out = [sc.spindle(low, top, 0.0125 * size, colour, sides=4, waists=(0.25, 0.68))]
+    side = way.cross(Vector((0, 1, 0))).normalized()
+    for k in (-1, 0, 1):
+        base = low.lerp(top, 0.68 + 0.06 * (k == 0))
+        lean = (way + side * k * 0.34 + Vector((0, 0.12 * (k == 0), 0))).normalized()
+        out.append(sc.needle(base, base + lean * (0.085 - 0.01 * abs(k)) * size, 0.007 * size, TAN if colour == HAY else HAY))
+    return out
+
+
+def beads(line, size, rng):
+    """A tight cluster of brown beads on the stem of a sedge."""
+    out = []
+    turn = rng.uniform(0, 2 * pi)
+    for k in range(3):
+        at = line.at(0.8 + 0.035 * k)
+        way = (sc.bearing(turn + k * 2.1) * 0.55 - sc.UP * (0.35 - 0.3 * k)).normalized()
+        out.append(sc.spindle(at - way * 0.006, at + way * 0.036 * size, 0.015 * size, BROWN, waists=(0.55,)))
+    return out
+
+
+HEADS = {SPIKE: spike, PANICLE: panicle, EAR: ear, BEADS: beads}
+
+
+def head_stem(kind, foot, out, height, size, depth, rng):
+    """One stem, at least 5 mm thick, with its seed head, the whole reaching about `height`."""
+    azimuth, lean = out, radians(rng.uniform(4, 18))
+    if kind.name == WIND_BENT:
+        azimuth = WIND
+    width = 0.0065 * max(1.0, size)
+    shares = [0.4, 0.34, 0.26]
+    if kind.head == PANICLE:
+        thetas, top = [lean, lean + radians(14), lean + radians(rng.uniform(40, 55))], height
+    else:
+        droop = radians(10 if kind.head == SPIKE else 2)
+        thetas = [lean * 0.7, lean * 0.7 + droop / 2, lean * 0.7 + droop]
+        top = height * {EAR: 0.89, SPIKE: 0.93}.get(kind.head, 0.92)
+    solid, line = stem(kind, foot, azimuth, thetas, shares, top, width, depth)
+    return [solid] + HEADS[kind.head](line, size, rng)
+
+
+# ---- tussocks ----------------------------------------------------------------------------------------------------------------------
+
+def tussock(kind, centre, height, radius, upright, between, arching, width, depth, rng):
+    """A fountain: upright spikes in the middle, half-height spikes leaning a little round them and wide bent blades arching out in
+    an uneven ring."""
+    out = []
+    turn = rng.uniform(0, 2 * pi)
+    centre = Vector(centre)
+    for k in range(upright):
+        angle = turn + k * sc.GOLDEN
+        share = sqrt((k + 0.5) / upright)
+        foot = centre + sc.bearing(angle) * radius * 0.65 * share
+        tall = height * (1.0 if k == 0 else rng.uniform(0.6, 0.98))
+        lean = radians(rng.uniform(*kind.lean)) + radians(10) * share
+        out.append(one_blade(kind, foot, angle, lean, tall, width, False, depth, rng.choice(kind.colours), rng))
+    for k in range(between):
+        angle = turn + (k + rng.uniform(-0.3, 0.3)) * 2 * pi / between + 0.4
+        foot = centre + sc.bearing(angle) * radius * 0.8
+        out.append(one_blade(kind, foot, angle, radians(rng.uniform(15, 35)), height * rng.uniform(0.4, 0.6), width, False, depth,
+                             rng.choice(kind.colours), rng))
+    for k in range(arching):
+        angle = turn + (k + rng.uniform(-0.35, 0.35)) * 2 * pi / arching
+        foot = centre + sc.bearing(angle) * radius * rng.uniform(0.6, 1.1)
+        lean = radians(rng.uniform(30, 50))
+        points = sc.path_points(foot, angle, [lean, radians(rng.uniform(60, 95))], [0.55, 0.45],
+                                height * 0.62 * rng.uniform(0.75, 1.25))
+        out.append(sc.blade(points, width * 1.1, depth, rng.choice(kind.colours)))
+    return out
+
+
+# ---- tufts -------------------------------------------------------------------------------------------------------------------------
+
+def tuft_shells(kind, variant, seed):
+    tuft = TUFTS[variant]
+    rng = Random(seed)
+    height = kind.hi * tuft.height * 0.97
+    width = kind.width[0]
+    if kind.name == TUSSOCK:
+        upright, between, arching = (14, 5, 7) if variant < 2 else (9, 3, 5)
+        return tussock(kind, (0, 0, 0), height, (0.04, 0.055, 0.035)[variant], upright, between, arching, width, TUFT_DEPTH, rng)
+    shells = []
+    for k in range(tuft.stems if kind.head else 0):
+        angle = seed + k * 2.6 + rng.uniform(-0.4, 0.4)
+        tall = height * (1.0 if k == 0 else rng.uniform(0.8, 0.93))
+        size = 1.1 if variant < 2 else 0.9
+        shells += head_stem(kind, sc.bearing(angle) * tuft.root * 0.6, angle, tall, size, TUFT_DEPTH, rng)
+    share = 1.0 if kind.name == WIND_BENT else 0.5
+    flags = mixed(tuft.tris - tris(shells), share, rng)
+    count = max(1, min(tuft.clumps, len(flags) // 4))
+    for k in range(count):
+        part = flags[k * len(flags) // count:(k + 1) * len(flags) // count]
+        angle = seed + k * 2 * pi / count
+        centre = sc.bearing(angle) * (tuft.root * 0.8 if count > 1 else 0.0)
+        tall = height * kind.under * (1.0 if k == 0 else 0.82)
+        shells += clump(kind, centre, part, tuft.root, tall, width, TUFT_DEPTH, rng, spread=tuft.spread, extra=tuft.extra)
+    return shells
+
+
+# ---- patches -----------------------------------------------------------------------------------------------------------------------
+
+# root depth, triangles, share of the way from a tuft's blade width to a 2 m patch's, how much taller, seed stems, tussocks
+Patch = namedtuple("Patch", "depth tris wider taller stems tussocks")
+PATCHES = {0.5: Patch(0.08, 520, 0.0, 1.0, 3, 3), 1.0: Patch(0.08, 700, 0.5, 1.05, 4, 4), 2.0: Patch(0.12, 796, 1.0, 1.12, 5, 5)}
+
+
+def patch_height(kind, across, seed):
+    field = sc.noise(seed + 5, across * 0.45)
+    taller = PATCHES[across].taller
+
+    def height_of(spot):
+        return kind.hi * 0.97 * taller * max(0.45, 1 - 0.4 * spot.t ** 2 + 0.18 * field(spot.x, spot.y) * (spot.t > 0.3))
+    return height_of
+
+
+def patch_width(kind, across):
+    low, high = kind.width
+    return low + (high - low) * PATCHES[across].wider
+
+
+def emptiest(centres, radius):
+    """The point of the round patch furthest from every one of `centres`."""
+    grid = [Vector((i, j, 0)) * (radius / 8) for i in range(-8, 9) for j in range(-8, 9) if i * i + j * j <= 64]
+    return max(grid, key=lambda pt: min((pt - c).length_squared for c in centres))
+
+
+def tussock_patch(kind, across, seed):
+    """Tussocks of differing sizes with small spikes between them."""
+    patch = PATCHES[across]
+    rng = Random(seed)
+    height_of = patch_height(kind, across, seed)
+    width = patch_width(kind, across)
+    sizes = [1.1, 0.75, 0.95, 0.65, 0.85][:patch.tussocks]
+    between = 6 if across < 1 else 12
+    unit = (patch.tris - between * SPIKE_TRIS) / sum(sizes)
+    groups = []
+    for spot, size in zip(sc.patch_spots(patch.tussocks, across * 0.36, seed), sizes):
+        each = min(168, int(unit * size))
+        arching = max(4, int(each * 0.48 / BENT_TRIS))
+        spikes = (each - arching * BENT_TRIS) // SPIKE_TRIS
+        height = min(kind.hi * 1.08, height_of(spot) * (0.45 + 0.55 * size))
+        centre = Vector((spot.x, spot.y, 0))
+        groups.append((centre, tussock(kind, centre, height, 0.05 * size, spikes - spikes // 4, spikes // 4, arching, width, patch.depth, rng)))
+    spare = min(between, (patch.tris - sum(tris(shells) for _, shells in groups)) // SPIKE_TRIS)
+    for _ in range(spare // 3):
+        centre = emptiest([c for c, _ in groups], across * 0.4)
+        groups.append((centre, clump(kind, centre, [False] * 3, 0.04, kind.lo * 0.5, width * 0.8, patch.depth, rng)))
+    return spread_out(groups, (across, across))
+
+
+def patch_shells(kind, across, seed):
+    """Uneven clumps of 3 to 14 blades over the whole patch, denser and thinner by a slow noise, with seed stems among them."""
+    if kind.name == TUSSOCK:
+        return tussock_patch(kind, across, seed)
+    patch = PATCHES[across]
+    rng = Random(seed)
+    height_of = patch_height(kind, across, seed)
+    radius = across * 0.46
+    windy = kind.name == WIND_BENT
+    share = WIND_PATCH_BENT if windy else PATCH_BENT
+    stemmed = []
+    stems = patch.stems if kind.head else 0
+    for spot in sc.patch_spots(stems, radius * 0.8, seed + 3, tries=5) if stems else []:
+        centre = Vector((spot.x, spot.y, 0))
+        stemmed.append((centre, head_stem(kind, centre, rng.uniform(0, 2 * pi), height_of(spot) * rng.uniform(0.86, 0.95),
+                                          1.0 if across < 2 else 1.25, patch.depth, rng)))
+    flags = mixed(patch.tris - sum(tris(shells) for _, shells in stemmed), share, rng)
+    spots = sc.patch_spots(max(4, round(len(flags) / (WIND_CLUMP if windy else CLUMP))), radius, seed)
+    density = sc.noise(seed + 9, across * 0.4)
+    weights = [max(0.3, 1.0 + 1.3 * density(s.x, s.y) - 0.45 * s.t + rng.uniform(-0.25, 0.25)) for s in spots]
+    width = patch_width(kind, across)
+    groups = []
+    for spot, part in zip(spots, shared_out(flags, weights, *((4, 7) if windy else (3, 14)))):
+        tall = height_of(spot) * kind.under * rng.uniform(0.75, 1.0)
+        foot = 0.02 + 0.03 * min(1.0, len(part) / 12) * rng.uniform(0.8, 1.2)
+        centre = Vector((spot.x, spot.y, 0))
+        groups.append((centre, clump(kind, centre, part, min(0.05, foot), tall, width, patch.depth, rng)))
+    return spread_out(groups + stemmed, (across, across))
+
+
+# ---- strips ------------------------------------------------------------------------------------------------------------------------
+
+# kind, length, depth of the strip, straight back (+y), taller along the middle, triangles, seed stems, height
+Strip = namedtuple("Strip", "kind length width flat ridge tris stems top")
+STRIPS = (
+    Strip(LAWN, 1.0, 0.12, True, False, 520, 0, 0.09),
+    Strip(LAWN, 2.0, 0.12, True, False, 796, 0, 0.09),
+    Strip(MEDIUM, 1.0, 0.2, True, False, 640, 0, 0.27),
+    Strip(MEADOW, 2.0, 0.24, True, False, 796, 0, 0.68),
+    Strip(DRY, 2.0, 0.3, False, False, 796, 0, 0.39),
+    Strip(MEADOW, 2.0, 0.36, False, True, 796, 5, 0.69),
+)
+STRIP_DEPTH = 0.12
+
+
+def forward(angle):
+    """A bearing turned so that it never points to the back."""
+    return atan2(-abs(sin(angle)) - 0.35, cos(angle))
+
+
+def strip_shells(strip, seed):
+    kind = BY_NAME[strip.kind]
+    rng = Random(seed)
+    field = sc.noise(seed + 5, 0.5)
+
+    def height_of(spot):
+        ridge = 1 - 0.4 * (spot.t ** 2) if strip.ridge else 1.0
+        return strip.top * ridge * (0.84 + 0.16 * field(spot.x, spot.y * 6))
+    stemmed = []
+    for k in range(strip.stems):
+        x = strip.length * ((k + rng.uniform(0.3, 0.7)) / strip.stems - 0.5)
+        centre = Vector((x, 0, 0))
+        stemmed.append((centre, head_stem(kind, centre, rng.uniform(0, 2 * pi), strip.top, 1.2, STRIP_DEPTH, rng)))
+    flags = mixed(strip.tris - sum(tris(shells) for _, shells in stemmed), PATCH_BENT, rng)
+    clumps = max(4, round(len(flags) / CLUMP))
+    rows = 1 if strip.width < 0.2 else 2
+    spots = sc.strip_spots(strip.length * 0.94 * rows / clumps, strip.length * 0.94, strip.width * 0.6, seed)
+    if rows == 1:
+        spots = [sc.Spot(s.x, s.y, 0.3) for s in spots]
+    weights = [max(0.4, 1.0 + 1.2 * field(s.x * 1.7, s.y) + rng.uniform(-0.25, 0.25)) for s in spots]
+    aim = forward if strip.flat else None
+    groups = []
+    for spot, part in zip(spots, shared_out(flags, weights)):
+        under = 0.8 if strip.stems else 1.0
+        centre = Vector((spot.x, spot.y, 0))
+        tall = height_of(spot) * under * rng.uniform(0.75, 1.0)
+        groups.append((centre, clump(kind, centre, part, rng.uniform(0.025, 0.045), tall, kind.width[1], STRIP_DEPTH, rng,
+                                     aim=aim)))
+    return spread_out(groups + stemmed, (strip.length, None))
+
+
+# ---- the models --------------------------------------------------------------------------------------------------------------------
+
+def built(name, shells):
+    p = Prop(name)
+    for shell in shells:
+        shell.commit(p)
+    return p
+
+
+def add(key, name, make, *args):
+    piece(key)(lambda: built(name, make(*args)))
+
+
+for _i, _kind in enumerate(KINDS):
+    for _v in range(3):
+        add(f"Grass{_kind.name}{_v + 1:02d}", f"NT_Grass{_kind.name}_{_v + 1:02d}", tuft_shells, _kind, _v, 700 + _i * 31 + _v * 7)
+    for _n, _across in enumerate(PATCHES):
+        add(f"Grass{_kind.name}Patch{_n + 1:02d}", f"NT_Grass{_kind.name}_Patch_{_n + 1:02d}", patch_shells, _kind, _across,
+            1100 + _i * 37 + _n * 11)
+for _n, _strip in enumerate(STRIPS):
+    add(f"GrassStrip{_n + 1:02d}", f"NT_GrassStrip_{_n + 1:02d}", strip_shells, _strip, 1700 + _n * 13)
+
+
+if __name__ == "__main__":
+    lib.run(PIECES, "Nature")

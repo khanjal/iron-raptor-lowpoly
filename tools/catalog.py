@@ -200,6 +200,16 @@ BUILD = {
         "NT_Tumbleweed_01", "NT_Tumbleweed_02"]},
 }
 
+# nature: grass (docs/assets/briefs/nature-ground.md). Each kind has three tufts and three patches; then six strips
+GRASS_KINDS = ("Lawn", "Medium", "Meadow", "Dry", "Wind", "Tussock", "Seed", "Wheat", "Marsh")
+GRASS_TUFTS = ("narrow tuft", "wide tuft", "young tuft")
+GRASS_PATCHES = ("0.5 m", "1 m", "2 m")
+GRASS_STRIPS = (("Lawn", "1 m"), ("Lawn", "2 m"), ("Medium", "1 m"), ("Meadow", "2 m"), ("Dry", "2 m"), ("Meadow", "2 m, ridge"))
+GRASS_IDS = ([f"NT_Grass{kind}_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)]
+             + [f"NT_Grass{kind}_Patch_{n:02d}" for kind in GRASS_KINDS for n in (1, 2, 3)]
+             + [f"NT_GrassStrip_{n:02d}" for n in range(1, len(GRASS_STRIPS) + 1)])
+BUILD["nature_grass"] = {"script": "nature_grass.py", "ids": GRASS_IDS}
+
 
 # ===== How the browser describes each model =====================================================================
 # id -> name, type (ONE primary category path), tags (space separated: the setting, colour, condition, and whatever helps a search),
@@ -390,6 +400,41 @@ PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_fungus("Green", ("Blue_green",), *(row[:3] for row in _NT_PADS), ("Old wood", "fabric_brown", "fabric_brown")),
      ("Cactus_PricklyPear_02",)),
     (_NT_WEED, ("Tumbleweed_01", "Tumbleweed_02"))) for kind in kinds})
+
+# nature: grass, by season (same form as the fungi, built in summer). The blade parts are called the same on every kind
+_NT_BLADES, _NT_PALE, _NT_DARK = "Blades", "Light blades", "Dark blades"
+_NT_SEASONS = ("Spring", "Autumn", "Dry", "Frost")
+_NT_GREEN_ROWS = ((_NT_BLADES, "grass", "apple_green", "golden", "tan", "siding_green"),
+                  (_NT_PALE, "corn_leaf", "grape_green", "straw", "wood_light", "linen"),
+                  (_NT_DARK, "leaf_dark", "corn_green", "brown_coat", "tan_uniform", "alien_grey"))
+_NT_GOLD_ROWS = ((_NT_BLADES, "hay", "apple_green", "golden", "cream", "linen"),
+                 (_NT_PALE, "straw", "grape_green", "wood_light", "tan_uniform", "label_white"),
+                 (_NT_DARK, "tan", "corn_green", "brown_coat", "wood_grey", "siding_grey"))
+_NT_HAY_HEADS = ("Seed heads", "hay", "banana_green", "wood_light", "cream", "label_white")
+_NT_TAN_HEADS = ("Head shade", "tan", "pear_green", "terracotta", "tan_uniform", "siding_grey")
+_NT_BROWN_HEADS = ("Brown heads", "fabric_brown", "corn_green", "dark_brown", "wood_grey", "wood_grey")
+
+
+_NT_GRASS = dict.fromkeys(GRASS_KINDS, _NT_GREEN_ROWS)
+_NT_GRASS.update(dict.fromkeys(("Dry", "Wheat"), _NT_GOLD_ROWS))
+_NT_GRASS["Meadow"] = (*_NT_GREEN_ROWS, _NT_HAY_HEADS, _NT_TAN_HEADS)
+_NT_GRASS["Seed"] = (*_NT_GREEN_ROWS, _NT_HAY_HEADS, _NT_BROWN_HEADS)
+_NT_GRASS["Marsh"] = (_NT_GREEN_ROWS[0], _NT_GREEN_ROWS[2], _NT_BROWN_HEADS)
+# the colours of its kind that chance left out of a model (too few blades or heads to take them all)
+_NT_GRASS_WITHOUT = {"Medium_03": "corn_leaf", "Wind_03": "corn_leaf", "Wheat_03": "tan", "Meadow_01": "corn_leaf tan",
+                     "Meadow_02": "tan", "Meadow_03": "hay", "Meadow_Patch_01": "hay", "Seed_02": "hay",
+                     "Seed_03": "fabric_brown", "Seed_Patch_01": "fabric_brown", "Strip_04": "hay tan"}
+
+
+def _grass(kind, model):
+    """The season templates of the grass model NT_Grass<model>, with the colours of its `kind` that it has."""
+    without = _NT_GRASS_WITHOUT.get(model, "").split()
+    return _fungus("Summer", _NT_SEASONS, *(row for row in _NT_GRASS[kind] if row[1] not in without))
+
+
+PAINTS.update({f"NT_Grass{kind}{form}_{n:02d}": _grass(kind, f"{kind}{form}_{n:02d}")
+               for kind in GRASS_KINDS for form in ("", "_Patch") for n in (1, 2, 3)})
+PAINTS.update({f"NT_GrassStrip_{n:02d}": _grass(kind, f"Strip_{n:02d}") for n, (kind, _) in enumerate(GRASS_STRIPS, 1)})
 
 
 def _a(id, name, type, tags, group=None):
@@ -831,6 +876,22 @@ _a("NT_Cactus_PricklyPear_01", "Prickly pear", CACTUS_TYPE, "cactus prickly pear
 _a("NT_Cactus_PricklyPear_02", "Prickly pear, creeping", CACTUS_TYPE, "cactus prickly pear low pads desert plant outdoor", "nt-prickly-pear")
 _a("NT_Tumbleweed_01", "Tumbleweed", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs ball outdoor", "nt-tumbleweed")
 _a("NT_Tumbleweed_02", "Tumbleweed, flattened", "nature/plants/tumbleweed", "tumbleweed dry desert west twigs flattened outdoor", "nt-tumbleweed")
+
+
+def _grass_model(aid, name, kind, form):
+    season = "" if kind == "Dry" else " summer"      # the dry kind already says its season
+    _a(aid, name, f"nature/grass/{kind.lower()}", f"grass plant outdoor terrain {form} {kind.lower()}{season}",
+       f"nt-grass-{kind.lower()}")
+
+
+for _kind in GRASS_KINDS:
+    _label = "Wind-blown grass" if _kind == "Wind" else f"{_kind} grass"
+    for _n, _tuft in enumerate(GRASS_TUFTS, 1):
+        _grass_model(f"NT_Grass{_kind}_{_n:02d}", f"{_label}, {_tuft}", _kind, "tuft")
+    for _n, _across in enumerate(GRASS_PATCHES, 1):
+        _grass_model(f"NT_Grass{_kind}_Patch_{_n:02d}", f"{_label}, patch {_across}", _kind, "patch")
+for _n, (_kind, _length) in enumerate(GRASS_STRIPS, 1):
+    _grass_model(f"NT_GrassStrip_{_n:02d}", f"{_kind} grass, strip {_length}", _kind, "strip")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================

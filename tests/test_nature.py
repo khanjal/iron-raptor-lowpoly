@@ -37,7 +37,7 @@ SIZES = {
 
 def models():
     manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-    return [a for a in manifest["assets"] if a["type"].startswith("nature/") and a["id"].startswith("NT_")]
+    return [a for a in manifest["assets"] if a["type"].startswith("nature/") and not a["type"].startswith(GRASS) and a["id"].startswith("NT_")]
 
 
 def welded(tris):
@@ -224,6 +224,80 @@ class TheCheckFails(unittest.TestCase):
 
     def test_wrong_size(self):
         self.check(box((-0.5, 0, -0.5), (0.5, 2, 0.5)), "h is")
+
+
+# ---- grass (docs/assets/briefs/nature-ground.md): many blades that go into the ground, so it has rules of its own
+GRASS = "nature/grass/"
+GRASS_HEIGHTS = {"lawn": (0.06, 0.09), "medium": (0.18, 0.28), "meadow": (0.45, 0.7), "dry": (0.25, 0.4), "wind": (0.3, 0.45),
+                 "tussock": (0.35, 0.5), "seed": (0.5, 0.8), "wheat": (0.6, 0.8), "marsh": (0.6, 0.9)}
+PATCHES = {"01": (0.5, 0.08), "02": (1.0, 0.08), "03": (2.0, 0.12)}        # nominal size across, depth of the roots
+STRIPS = {"01": 1.0, "02": 2.0, "03": 1.0, "04": 2.0, "05": 2.0, "06": 2.0}  # length
+TUFT_ROOTS, STRIP_ROOTS = 0.05, 0.12
+SHORTEST, TALLEST = 0.85, 1.12        # how far a height may be from the kind's range
+FOOTPRINT, GROUND = 0.1, 0.05         # a patch's or strip's size is its extent below GROUND, within this share of the nominal size
+
+
+def grass_rules(aid):
+    """(roots' depth, most triangles, footprint (width, depth; None where free)) of a grass model."""
+    number = aid[-2:]
+    if "Strip" in aid:
+        return STRIP_ROOTS, 800, (STRIPS[number], None)
+    if "Patch" in aid:
+        across, depth = PATCHES[number]
+        return depth, 800, (across, across)
+    return TUFT_ROOTS, 150, (None, None)
+
+
+def grass_faults(tris, depth, most, footprint, height):
+    """What is wrong with a grass model made of `tris` (glTF axes). A blade that touches nothing is held by the ground: its foot
+    has to be below it."""
+    tris = welded(tris)
+    low, top = min(heights(tris)), max(heights(tris))
+    out = [] if abs(low + depth) <= MOUNT else [f"the roots are at {low:.3f}, not {-depth}"]
+    if len(tris) > most:
+        out.append(f"{len(tris)} triangles")
+    if not height[0] * SHORTEST <= top <= height[1] * TALLEST:
+        out.append(f"h is {top:.3f}, not {height}")
+    near = [p for tri in tris for p in tri if p[1] < GROUND]
+    for axis, k, want in (("w", 0, footprint[0]), ("d", 2, footprint[1])):
+        got = max(p[k] for p in near) - min(p[k] for p in near)
+        if want and abs(got - want) > FOOTPRINT * want:
+            out.append(f"{axis} at the ground is {got:.3f}, not {want}")
+    parts = solids(tris)
+    out += [f"solid {i} is open" for i, part in enumerate(parts) if not closed(part)]
+    out += [f"solid {i} is inside out or flat" for i, part in enumerate(parts) if volume(part) <= 0]
+    boxed = [Solid(part) for part in parts]
+    for i, part in enumerate(parts):
+        if min(heights(part)) >= 0 and not any(touches(boxed[i], other) for j, other in enumerate(boxed) if j != i):
+            out.append(f"solid {i} touches nothing")
+    return out
+
+
+class GrassModels(unittest.TestCase):
+    def test_every_grass_is_there(self):
+        manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(sum(a["type"].startswith(GRASS) for a in manifest["assets"]), 60)
+
+    def test_grass_is_sound(self):
+        manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
+        for a in (a for a in manifest["assets"] if a["type"].startswith(GRASS)):
+            with self.subTest(a["id"]):
+                low, high = GRASS_HEIGHTS[a["type"].removeprefix(GRASS)]
+                if "Strip" in a["id"]:
+                    low = 0.0                     # a strip's edge may be all short blades
+                tris = triangles(ROOT / "site" / a["glb"], {})[""]
+                self.assertEqual(grass_faults(tris, *grass_rules(a["id"]), (low, high)), [])
+
+    def test_the_grass_check_fails(self):
+        blade = box((-0.01, -0.05, -0.01), (0.01, 0.3, 0.01))
+        rules = (0.05, 150, (None, None), (0.25, 0.4))
+        self.assertEqual(grass_faults(blade, *rules), [])
+        head = box((0.1, 0.2, 0), (0.12, 0.25, 0.02))
+        self.assertTrue(any("touches nothing" in f for f in grass_faults(blade + head, *rules)))
+        self.assertTrue(any("open" in f for f in grass_faults(blade[1:], *rules)))
+        self.assertTrue(any("roots" in f for f in grass_faults(blade, 0.08, *rules[1:])))
+        self.assertTrue(any("triangles" in f for f in grass_faults(blade, 0.05, 6, *rules[2:])))
+        self.assertTrue(any("at the ground" in f for f in grass_faults(blade, 0.05, 150, (0.5, None), rules[3])))
 
 
 if __name__ == "__main__":
