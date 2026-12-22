@@ -187,6 +187,9 @@ BUILD = {
     "nature_wood": {"script": "nature_wood.py", "ids": [
         "NT_Log_01", "NT_Log_02", "NT_HollowLog_01", "NT_HollowLog_02", "NT_Stump_01", "NT_Stump_02", "NT_Branch_01",
         "NT_Branch_02", "NT_LogPile_01", "NT_LogPile_02", "NT_Driftwood_01", "NT_Driftwood_02"]},
+    "nature_fungi": {"script": "nature_fungi.py", "ids": [
+        "NT_FlyAgaric_01", "NT_FlyAgaric_02", "NT_Morel_01", "NT_Morel_02", "NT_BracketFungus_01", "NT_BracketFungus_02",
+        "NT_Puffball_01", "NT_Puffball_02", "NT_MushroomCluster_01", "NT_MushroomCluster_02"]},
 }
 
 
@@ -295,6 +298,42 @@ PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT, _NT_HEART), ("HollowLog_01", "HollowLog_02")), (_NT_TORN, ("Stump_02",)),
     (_wood(_NT_BARK, _NT_RIDGE, _NT_CUT), ("Branch_01", "Branch_02")), (_wood(_NT_BARK, _NT_CUT), ("LogPile_02",)),
     (_NT_DRIFT, ("Driftwood_01", "Driftwood_02"))) for kind in kinds})
+
+# nature: fungi. Each part is (name, swatch as built, then one swatch per preset)
+
+
+def _fungus(base, presets, *rows):
+    """The templates of one fungus: `presets` are the preset names, `rows` (part, swatch as built, swatch in each preset)."""
+    return _paints(base, {row[0]: row[1] for row in rows}, **{name: [row[2 + i] for row in rows] for i, name in enumerate(presets)})
+
+
+_NT_AGARIC = _fungus("Red", ("Yellow", "Orange"), ("Cap", "label_red", "paint_yellow", "food_orange"),
+                     ("Warts and stem", "label_white", "cream", "label_white"), ("Skirt and bands", "linen", "lamp_shade", "linen"),
+                     ("Gills", "siding_grey", "wallpaper", "siding_grey"))
+_NT_MOREL = _fungus("Yellow", ("Black", "Grey"), ("Ridges", "wood_light", "dark_brown", "wallpaper"),
+                    ("Pits", "fabric_brown", "black", "wood_grey"), ("Pit shade", "brown_coat", "hair_black", "dead_wood"),
+                    ("Stem", "cream", "wallpaper", "linen"))
+_NT_CONK = _fungus("Brown", ("Grey", "Red_belted"), ("Shelf centre", "dark_brown", "dead_wood", "black"),
+                   ("Shelf bands", "brown_coat", "wood_grey", "brick"), ("Light band", "tan", "hair_grey", "food_orange"),
+                   ("Rim and underside", "label_white", "linen", "cream"), ("Bark", "bark", "dead_wood", "fabric_brown"))
+_NT_TAIL = _fungus("Brown", ("Grey", "Mossy"), ("Dark bands", "dark_brown", "rock", "leaf_dark"),
+                   ("Brown bands", "brown_coat", "shingle", "plant_green"), ("Tan bands", "tan", "hair_grey", "tan_uniform"),
+                   ("Pale bands", "linen", "linen", "corn_leaf"), ("Rim and underside", "cream", "label_white", "cream"))
+_NT_GIANT = _fungus("White", ("Cream", "Ripe"), ("Skin", "label_white", "cream", "tan"), ("Foot", "linen", "tan", "fabric_brown"),
+                    ("Soil", "dirt", "dirt", "dark_brown"))
+_NT_PUFFS = _fungus("Pale", ("Buff", "Old"), ("Big one", "label_white", "cream", "tan"), ("Middle one", "cream", "laminate", "tan_uniform"),
+                    ("Small one", "linen", "wallpaper", "laminate"), ("Stalks", "stucco", "tan_uniform", "fabric_brown"),
+                    ("Burst one", "brown_coat", "leather_brown", "dark_brown"))
+_NT_HONEY = _fungus("Honey", ("Dark_honey", "Sulphur_tuft"), ("Caps", "golden", "teddy", "lemon"),
+                    ("Tan caps and stems", "tan", "fabric_brown", "apple_yellow"), ("Cap centres", "brown_coat", "dark_brown", "food_orange"),
+                    ("Stems", "straw", "tan_uniform", "lamp_shade"), ("Gills", "linen", "wallpaper", "grape_green"))
+_NT_INK = _fungus("Pale", ("Grey", "Tawny"), ("Caps", "linen", "fabric_grey", "tan"), ("Stems", "label_white", "linen", "cream"),
+                  ("Crowns and scales", "tan", "shingle", "teddy"), ("Ragged edge", "dark_brown", "black", "dark_brown"),
+                  ("Gills", "fabric_brown", "rubber", "brown_coat"))
+PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
+    (_NT_AGARIC, ("FlyAgaric_01", "FlyAgaric_02")), (_NT_MOREL, ("Morel_01", "Morel_02")), (_NT_CONK, ("BracketFungus_01",)),
+    (_NT_TAIL, ("BracketFungus_02",)), (_NT_GIANT, ("Puffball_01",)), (_NT_PUFFS, ("Puffball_02",)),
+    (_NT_HONEY, ("MushroomCluster_01",)), (_NT_INK, ("MushroomCluster_02",))) for kind in kinds})
 
 
 def _a(id, name, type, tags, group=None):
@@ -712,6 +751,16 @@ _a("NT_LogPile_01", "Firewood rounds, stacked", "nature/wood/log-pile", "firewoo
 _a("NT_LogPile_02", "Split firewood heap", "nature/wood/log-pile", "firewood wood split logs heap pile camp fireplace outdoor", "nt-log-pile")
 _a("NT_Driftwood_01", "Driftwood branch", "nature/wood/driftwood", "driftwood wood beach bleached branch grey shore outdoor", "nt-driftwood")
 _a("NT_Driftwood_02", "Driftwood root", "nature/wood/driftwood", "driftwood wood beach bleached root grey shore outdoor", "nt-driftwood")
+_a("NT_FlyAgaric_01", "Fly agaric, grown", "nature/fungi/fly-agaric", "mushroom fungus fly agaric toadstool red cap forest outdoor", "nt-fly-agaric")
+_a("NT_FlyAgaric_02", "Fly agaric, young pair", "nature/fungi/fly-agaric", "mushroom fungus fly agaric toadstool button red forest outdoor", "nt-fly-agaric")
+_a("NT_Morel_01", "Morel", "nature/fungi/morel", "mushroom fungus morel edible honeycomb forest outdoor", "nt-morel")
+_a("NT_Morel_02", "Morels, group of three", "nature/fungi/morel", "mushroom fungus morel edible honeycomb group forest outdoor", "nt-morel")
+_a("NT_BracketFungus_01", "Bracket fungus on a log", "nature/fungi/bracket", "mushroom fungus bracket conk shelf log wood forest outdoor", "nt-bracket")
+_a("NT_BracketFungus_02", "Bracket fungus on a dead trunk", "nature/fungi/bracket", "mushroom fungus bracket turkey tail shelf trunk wood forest outdoor", "nt-bracket")
+_a("NT_Puffball_01", "Giant puffball", "nature/fungi/puffball", "mushroom fungus puffball giant white globe meadow forest outdoor", "nt-puffball")
+_a("NT_Puffball_02", "Puffballs, common", "nature/fungi/puffball", "mushroom fungus puffball group burst forest outdoor", "nt-puffball")
+_a("NT_MushroomCluster_01", "Honey fungus tuft", "nature/fungi/cluster", "mushroom fungus honey cluster tuft forest outdoor", "nt-mushroom-cluster")
+_a("NT_MushroomCluster_02", "Ink caps", "nature/fungi/cluster", "mushroom fungus ink cap cluster bell forest outdoor", "nt-mushroom-cluster")
 
 
 # ===== Room and interior assets (tools/catalog_rooms.py) =============================================================

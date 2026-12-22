@@ -45,14 +45,14 @@ Sizes w x d x h in metres. Budget in triangles.
 | `NT_LogPile_02` | split firewood, 1.2 x 0.74 x 0.6 with one piece leaning in front | wedges split from rounds, point up and point down in turn, pale faces, bark backs, a heap sloping in at both ends | 950 |
 | `NT_Driftwood_01` | bleached branch, 1.3 long | silver, tapered worn points, a long S curve, no bark | 200 |
 | `NT_Driftwood_02` | root end, 0.9 x 0.7 x 0.65 | worn root wad, arms reaching up and out from a short trunk | 350 |
-| `NT_FlyAgaric_01` | grown, cap 0.15, 0.17 high | flat red cap with white patches, white gills below, skirt ring, bulb with rings | 400 |
+| `NT_FlyAgaric_01` | grown, cap 0.15, 0.17 high | flat red cap with white patches, white and grey gills below, skirt ring, bulb with rings | 400 |
 | `NT_FlyAgaric_02` | young pair, caps 0.09 and 0.05 | one domed cap on a stem, one round button still closed | 500 |
 | `NT_Morel_01` | yellow morel, 0.12 high, cap 0.045 wide | cone cap of deep pits between pale ridges, stout cream stem | 400 |
 | `NT_Morel_02` | group of three, 0.07-0.11 | round, cone and leaning caps | 800 |
 | `NT_BracketFungus_01` | artist's conk on a log, log 0.8 long, brackets 0.18-0.26 | three half-round shelves, level, brown with a white rim and white below | 400 |
-| `NT_BracketFungus_02` | tiers on a standing dead trunk, 0.8 high | five thin shelves overlapping up one side, banded (turkey tail) | 400 |
-| `NT_Puffball_01` | giant puffball, 0.32 | a white, slightly squashed globe, a creased foot | 150 |
-| `NT_Puffball_02` | common puffballs, 0.05-0.07 high | four pear shapes, one ripe and brown with a torn hole on top | 400 |
+| `NT_BracketFungus_02` | tiers on a standing dead trunk, 0.8 high | six thin shelves, 0.18-0.28 wide, in an overlapping staircase up one side, banded (turkey tail) | 400 |
+| `NT_Puffball_01` | giant puffball, 0.32 x 0.32 x 0.26 | a white, squashed globe, a folded foot with soil on it | 150 |
+| `NT_Puffball_02` | common puffballs, 0.04-0.06 high | four squat pear shapes, one ripe and brown with a torn hole on top | 400 |
 | `NT_MushroomCluster_01` | honey fungus tuft, 0.2 wide, 0.14 high | nine honey caps on thin stems from one foot | 900 |
 | `NT_MushroomCluster_02` | ink caps, 0.16 wide, 0.18 high | five tall bell caps, pale, dark lower edge | 600 |
 | `NT_Fern_01` | ostrich fern, 1.1 wide, 0.9 high | a vase of eleven arching fronds, widest above the middle, toothed edge | 1100 |
@@ -82,8 +82,8 @@ Sizes w x d x h in metres. Budget in triangles.
 | Ice | `clear_water`; `label_white` for snow and cloud | none for the ice itself (a see-through swatch cannot be a paint part); the core and the snow |
 | Logs, stumps, branches | `bark`, ridges `log`, cut `wood_light`, rings `teddy`, moss `grass` | Oak (as built), Birch, Pine |
 | Driftwood | `wood_grey`, `dead_wood` | Bleached, Dark |
-| Fly agaric | `label_red`, `label_white`, `linen` | Orange (var. guessowii is yellow: Yellow) |
-| Other fungi | `tan`, `cream`, `brown_coat`, `linen` | per kind |
+| Fly agaric | `label_red`, `label_white`, `linen`, gills `siding_grey` | Orange (var. guessowii is yellow: Yellow) |
+| Other fungi | `tan`, `cream`, `brown_coat`, `linen`, `wood_light`, `golden`, `straw`, `dark_brown`, `fabric_brown` | per kind |
 | Plants | `plant_green`, `leaf_dark`, `corn_leaf`, `straw`, `brown_coat` | Autumn |
 | Cacti | `fabric_green` ribs, `leaf_dark` grooves, `straw` spines, `berry_red` fruit | Blue-green |
 

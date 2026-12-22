@@ -17577,6 +17577,853 @@
    ]
   },
   {
+   "id": "NT_BracketFungus_01",
+   "name": "Bracket fungus on a log",
+   "type": "nature/fungi/bracket",
+   "tags": [
+    "bracket",
+    "brown",
+    "conk",
+    "forest",
+    "fungus",
+    "grey",
+    "log",
+    "mushroom",
+    "outdoor",
+    "red-belted",
+    "shelf",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 400,
+   "size": [
+    0.8,
+    0.175,
+    0.25
+   ],
+   "glb": "models/NT_BracketFungus_01.glb",
+   "thumb": "thumbs/NT_BracketFungus_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_BracketFungus_02"
+   ],
+   "paintable": [
+    {
+     "part": "Shelf centre",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Shelf bands",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Light band",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Rim and underside",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#7A7064",
+     "swap": {
+      "36": "#7A7064",
+      "18": "#8B8578",
+      "35": "#B9B6B0",
+      "104": "#E6DFCF",
+      "51": "#7A7064"
+     }
+    },
+    {
+     "name": "Red belted",
+     "hex": "#1B1B1E",
+     "swap": {
+      "36": "#1B1B1E",
+      "18": "#A8553F",
+      "35": "#E8922A",
+      "104": "#E9DCC0",
+      "51": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_BracketFungus_02",
+   "name": "Bracket fungus on a dead trunk",
+   "type": "nature/fungi/bracket",
+   "tags": [
+    "bracket",
+    "brown",
+    "forest",
+    "fungus",
+    "grey",
+    "mossy",
+    "mushroom",
+    "outdoor",
+    "shelf",
+    "tail",
+    "trunk",
+    "turkey",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 390,
+   "size": [
+    0.345,
+    0.8,
+    0.323
+   ],
+   "glb": "models/NT_BracketFungus_02.glb",
+   "thumb": "thumbs/NT_BracketFungus_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_BracketFungus_01"
+   ],
+   "paintable": [
+    {
+     "part": "Dark bands",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Brown bands",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Tan bands",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Pale bands",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Rim and underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8A85",
+     "swap": {
+      "36": "#8A8A85",
+      "18": "#5B5F66",
+      "35": "#B9B6B0",
+      "62": "#E6DFCF",
+      "33": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Mossy",
+     "hex": "#4F7A32",
+     "swap": {
+      "36": "#4F7A32",
+      "18": "#3F7A3A",
+      "35": "#B79A6A",
+      "62": "#8DB752",
+      "33": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_MushroomCluster_01",
+   "name": "Honey fungus tuft",
+   "type": "nature/fungi/cluster",
+   "tags": [
+    "cluster",
+    "dark-honey",
+    "forest",
+    "fungus",
+    "honey",
+    "mushroom",
+    "outdoor",
+    "sulphur-tuft",
+    "tuft"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 896,
+   "size": [
+    0.2,
+    0.14,
+    0.137
+   ],
+   "glb": "models/NT_MushroomCluster_01.glb",
+   "thumb": "thumbs/NT_MushroomCluster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_MushroomCluster_02"
+   ],
+   "paintable": [
+    {
+     "part": "Caps",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Tan caps and stems",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Cap centres",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Stems",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Gills",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Honey",
+     "hex": "#D9A441",
+     "swap": {}
+    },
+    {
+     "name": "Dark honey",
+     "hex": "#A9784A",
+     "swap": {
+      "34": "#A9784A",
+      "35": "#7A5A44",
+      "18": "#4A3322",
+      "10": "#B79A6A",
+      "62": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Sulphur tuft",
+     "hex": "#F2DC3C",
+     "swap": {
+      "34": "#F2DC3C",
+      "35": "#E8D25A",
+      "18": "#E8922A",
+      "10": "#E8D9A0",
+      "62": "#A8C86A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_MushroomCluster_02",
+   "name": "Ink caps",
+   "type": "nature/fungi/cluster",
+   "tags": [
+    "bell",
+    "cap",
+    "cluster",
+    "forest",
+    "fungus",
+    "grey",
+    "ink",
+    "mushroom",
+    "outdoor",
+    "pale",
+    "tawny"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 574,
+   "size": [
+    0.16,
+    0.18,
+    0.125
+   ],
+   "glb": "models/NT_MushroomCluster_02.glb",
+   "thumb": "thumbs/NT_MushroomCluster_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_MushroomCluster_01"
+   ],
+   "paintable": [
+    {
+     "part": "Caps",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Stems",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Crowns and scales",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Ragged edge",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Gills",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "62": "#8A8D91",
+      "104": "#E6DFCF",
+      "35": "#5B5F66",
+      "36": "#1B1B1E",
+      "58": "#2E2E32"
+     }
+    },
+    {
+     "name": "Tawny",
+     "hex": "#C49A5E",
+     "swap": {
+      "62": "#C49A5E",
+      "104": "#E9DCC0",
+      "35": "#A9784A",
+      "36": "#4A3322",
+      "58": "#7A4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlyAgaric_01",
+   "name": "Fly agaric, grown",
+   "type": "nature/fungi/fly-agaric",
+   "tags": [
+    "agaric",
+    "cap",
+    "fly",
+    "forest",
+    "fungus",
+    "mushroom",
+    "orange",
+    "outdoor",
+    "red",
+    "toadstool",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 386,
+   "size": [
+    0.15,
+    0.17,
+    0.15
+   ],
+   "glb": "models/NT_FlyAgaric_01.glb",
+   "thumb": "thumbs/NT_FlyAgaric_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlyAgaric_02"
+   ],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Warts and stem",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Skirt and bands",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Gills",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A",
+      "104": "#E9DCC0",
+      "62": "#E8D9A0",
+      "88": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "102": "#E8922A",
+      "104": "#F0EFE8",
+      "62": "#E6DFCF",
+      "88": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_FlyAgaric_02",
+   "name": "Fly agaric, young pair",
+   "type": "nature/fungi/fly-agaric",
+   "tags": [
+    "agaric",
+    "button",
+    "fly",
+    "forest",
+    "fungus",
+    "mushroom",
+    "orange",
+    "outdoor",
+    "red",
+    "toadstool",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 500,
+   "size": [
+    0.115,
+    0.132,
+    0.086
+   ],
+   "glb": "models/NT_FlyAgaric_02.glb",
+   "thumb": "thumbs/NT_FlyAgaric_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_FlyAgaric_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Warts and stem",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Skirt and bands",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Gills",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A",
+      "104": "#E9DCC0",
+      "62": "#E8D9A0",
+      "88": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "102": "#E8922A",
+      "104": "#F0EFE8",
+      "62": "#E6DFCF",
+      "88": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Morel_01",
+   "name": "Morel",
+   "type": "nature/fungi/morel",
+   "tags": [
+    "black",
+    "edible",
+    "forest",
+    "fungus",
+    "grey",
+    "honeycomb",
+    "morel",
+    "mushroom",
+    "outdoor",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 398,
+   "size": [
+    0.046,
+    0.12,
+    0.046
+   ],
+   "glb": "models/NT_Morel_01.glb",
+   "thumb": "thumbs/NT_Morel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Morel_02"
+   ],
+   "paintable": [
+    {
+     "part": "Ridges",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Pits",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Pit shade",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Stem",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A3322",
+     "swap": {
+      "0": "#4A3322",
+      "58": "#1B1B1E",
+      "18": "#1F1A17",
+      "33": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#D9C9A8",
+     "swap": {
+      "0": "#D9C9A8",
+      "58": "#8B8578",
+      "18": "#7A7064",
+      "33": "#E6DFCF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Morel_02",
+   "name": "Morels, group of three",
+   "type": "nature/fungi/morel",
+   "tags": [
+    "black",
+    "edible",
+    "forest",
+    "fungus",
+    "grey",
+    "group",
+    "honeycomb",
+    "morel",
+    "mushroom",
+    "outdoor",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 784,
+   "size": [
+    0.121,
+    0.11,
+    0.063
+   ],
+   "glb": "models/NT_Morel_02.glb",
+   "thumb": "thumbs/NT_Morel_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Morel_01"
+   ],
+   "paintable": [
+    {
+     "part": "Ridges",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Pits",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Pit shade",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Stem",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A3322",
+     "swap": {
+      "0": "#4A3322",
+      "58": "#1B1B1E",
+      "18": "#1F1A17",
+      "33": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#D9C9A8",
+     "swap": {
+      "0": "#D9C9A8",
+      "58": "#8B8578",
+      "18": "#7A7064",
+      "33": "#E6DFCF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Puffball_01",
+   "name": "Giant puffball",
+   "type": "nature/fungi/puffball",
+   "tags": [
+    "cream",
+    "forest",
+    "fungus",
+    "giant",
+    "globe",
+    "meadow",
+    "mushroom",
+    "outdoor",
+    "puffball",
+    "ripe",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 142,
+   "size": [
+    0.32,
+    0.26,
+    0.32
+   ],
+   "glb": "models/NT_Puffball_01.glb",
+   "thumb": "thumbs/NT_Puffball_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Puffball_02"
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Foot",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "104": "#E9DCC0",
+      "62": "#C49A5E",
+      "9": "#7A5C3E"
+     }
+    },
+    {
+     "name": "Ripe",
+     "hex": "#C49A5E",
+     "swap": {
+      "104": "#C49A5E",
+      "62": "#7A5A44",
+      "9": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_Puffball_02",
+   "name": "Puffballs, common",
+   "type": "nature/fungi/puffball",
+   "tags": [
+    "buff",
+    "burst",
+    "forest",
+    "fungus",
+    "group",
+    "mushroom",
+    "old",
+    "outdoor",
+    "pale",
+    "puffball"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    0.095,
+    0.06,
+    0.086
+   ],
+   "glb": "models/NT_Puffball_02.glb",
+   "thumb": "thumbs/NT_Puffball_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_Puffball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Big one",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Middle one",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Small one",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Stalks",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Burst one",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Buff",
+     "hex": "#E9DCC0",
+     "swap": {
+      "104": "#E9DCC0",
+      "33": "#D6C6A5",
+      "62": "#D9C9A8",
+      "93": "#B79A6A",
+      "18": "#9A5530"
+     }
+    },
+    {
+     "name": "Old",
+     "hex": "#C49A5E",
+     "swap": {
+      "104": "#C49A5E",
+      "33": "#B79A6A",
+      "62": "#D6C6A5",
+      "93": "#7A5A44",
+      "18": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_IceBlock_01",
    "name": "Ice block, sawn",
    "type": "nature/ice/block",

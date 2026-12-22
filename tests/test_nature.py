@@ -23,6 +23,10 @@ SIZES = {
     "NT_HollowLog_02": (1.3, 0.55, 0.55), "NT_Stump_01": (None, None, 0.42), "NT_Stump_02": (None, None, 1.0),
     "NT_Branch_01": (1.5, None, None), "NT_Branch_02": (1.0, None, None), "NT_LogPile_01": (1.3, 0.42, 0.75),
     "NT_LogPile_02": (1.2, 0.74, 0.6), "NT_Driftwood_01": (1.3, None, None), "NT_Driftwood_02": (0.9, 0.7, 0.65),
+    "NT_FlyAgaric_01": (0.15, 0.15, 0.17), "NT_FlyAgaric_02": (None, None, None), "NT_Morel_01": (0.045, 0.045, 0.12),
+    "NT_Morel_02": (None, None, 0.11), "NT_BracketFungus_01": (0.8, None, None), "NT_BracketFungus_02": (None, None, 0.8),
+    "NT_Puffball_01": (0.32, 0.32, 0.26), "NT_Puffball_02": (None, None, 0.06), "NT_MushroomCluster_01": (0.2, None, 0.14),
+    "NT_MushroomCluster_02": (0.16, None, 0.18),
 }
 
 
@@ -169,6 +173,16 @@ class TheCheckFails(unittest.TestCase):
 
     def test_loose_solid(self):
         self.check(box((-0.5, 0, -0.5), (0.2, 1, 0.5)) + box((0.3, 0.4, 0), (0.5, 0.6, 0.2)), "touches nothing")
+
+    def test_open_and_loose_at_a_centimetre(self):
+        """The fungi are centimetres across: the rounding of `welded` must not hide a fault of that size."""
+        stem = box((-0.005, 0, -0.005), (0.005, 0.02, 0.005))
+        cap = box((-0.01, 0.019, -0.01), (0.01, 0.028, 0.01))
+        size = (None, None, None)
+        self.assertEqual(faults(stem + cap, size), [])
+        self.assertTrue(any("open" in f for f in faults(stem + cap[1:], size)))
+        apart = box((-0.01, 0.0201, -0.01), (0.01, 0.028, 0.01))                                  # 0.1 mm over the stem
+        self.assertTrue(any("touches nothing" in f for f in faults(stem + apart, size)))
 
     def test_wrong_size(self):
         self.check(box((-0.5, 0, -0.5), (0.5, 2, 0.5)), "h is")
