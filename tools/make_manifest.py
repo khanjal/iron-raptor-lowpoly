@@ -100,7 +100,7 @@ def _entry_parts(aid, meta, inter):
         if role not in meta["part_nodes"]:
             raise ValueError(f"{aid}: part {role} is in interactions.json but not in the GLB")
         parts[role] = convert_part(p)
-    chosen = {c["node"] for g in meta.get("options") or [] for c in g["choices"]}     # option meshes are shown, not moved
+    chosen = {n for g in meta.get("options") or [] for c in g["choices"] for n in (c["node"], *c.get("with", ()))}     # option meshes need not move
     for role in meta["part_nodes"].keys() - chosen:
         if role not in parts and not role.endswith("Light"):       # a lamp on a moving part is its own node and rides with it
             raise ValueError(f"{aid}: node {role} is a child mesh but interactions.json has no part for it")
