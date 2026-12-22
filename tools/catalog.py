@@ -207,7 +207,7 @@ BUILD = {
     "office_furniture": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["desks", "seating", "FilingCabinet", "Whiteboard_Stand"]}, "ids": ['GO_Desk_Wood_01', 'GO_Desk_Steel_01', 'GO_Desk_L_01', 'GO_ConferenceTable_01', 'GO_Chair_Office_01', 'GO_FilingCabinet_01', 'GO_Whiteboard_Stand_01']},
     "office_cubicle": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["cubicle"]}, "ids": ['GO_Cubicle_Panel_Low_01', 'GO_Cubicle_Panel_High_01', 'GO_Cubicle_Panel_Glass_01', 'GO_Cubicle_Worksurface_01', 'GO_Cubicle_OverheadBin_01', 'GO_Cubicle_Pod_01']},
     "office_equipment": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["Copier", "Printer_Desktop", "WaterCooler", "Shredder", "Wastebasket", "desktop"]}, "ids": ['GO_Copier_01', 'GO_Printer_Desktop_01', 'GO_WaterCooler_01', 'GO_Shredder_01', 'GO_Wastebasket_01', 'GO_Workstation_01', 'GO_Phone_01']},
-    "people": {"kind": "people", "clips": ["Idle", "Walk", "Run", "Sit", "Look"],
+    "people": {"kind": "people", "clips": ["Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne"],
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",
@@ -1714,6 +1714,15 @@ for _id, _r in catalog_camp.ASSETS_CAMP.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 
+# ===== Roadside (tools/catalog_road.py) ===============================================================================
+import catalog_road  # noqa: E402
+
+BUILD.update(catalog_road.BUILD_ROAD)
+PAINTS.update(catalog_road.PAINTS_ROAD)
+for _id, _r in catalog_road.ASSETS_ROAD.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
 # ===== Terrain and water (tools/catalog_terrain.py) ====================================================================
 import catalog_terrain  # noqa: E402
 
@@ -1723,10 +1732,28 @@ for _id, _r in catalog_terrain.ASSETS_TERRAIN.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 
+# ===== Hand gadgets (tools/catalog_gadgets.py) =======================================================================
+import catalog_gadgets  # noqa: E402
+
+BUILD.update(catalog_gadgets.BUILD_GADGET)
+PAINTS.update(catalog_gadgets.PAINTS_GADGET)
+for _id, _r in catalog_gadgets.ASSETS_GADGET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
 # ===== School (tools/catalog_school.py) ===============================================================================
 import catalog_school  # noqa: E402
 
 BUILD.update(catalog_school.BUILD_SCHOOL)
 PAINTS.update(catalog_school.PAINTS_SCHOOL)
 for _id, _r in catalog_school.ASSETS_SCHOOL.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Farm extras (tools/catalog_farm.py) =============================================================================
+import catalog_farm  # noqa: E402
+
+BUILD.update(catalog_farm.BUILD_FARM)
+PAINTS.update(catalog_farm.PAINTS_FARM)
+for _id, _r in catalog_farm.ASSETS_FARM.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

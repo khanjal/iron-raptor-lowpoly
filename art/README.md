@@ -73,6 +73,15 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/nature_clutter.py` | Ground clutter (32 models, `docs/assets/briefs/nature-ground.md`): leaf litter, twigs, gravel, pine needles, small ferns, moss, ivy, bramble, low shrubs, bare earth and a modular worn path. `NT_` prefix |
 | `scripts/nature_terrain.py` | Terrain pieces (18 models, `docs/assets/briefs/nature-terrain.md`): modular cliffs and hill slopes, rock arches, cave mouths, dunes, snow, craters and mud. `NT_` prefix |
 | `scripts/nature_water.py` | Ground cover and the water's edge (12 models, same brief): lichen, saplings, stepping stones, rock pools, modular shore and beaver dam. `NT_` prefix |
+| `scripts/scifi_kit.py` | Shapes shared by the sci-fi gadgets: turned solids about any axis, painted faces, crystals, sparks, glass with fluid, grips, fins, cables, bolts and coils |
+| `scripts/gadget_sense.py` | Sensing gadgets (8 models, `docs/assets/briefs/gadgets.md`): three scanners, a medical scanner, two trackers, a tag case and goggles. `SG_` prefix |
+| `scripts/gadget_talk.py` | Talking gadgets (6 models, same brief): communicators, an ear hook on its stand and two translators. `SG_` prefix |
+| `scripts/gadget_drones.py` | Repair drones and their dock (4 models, same brief). `SG_` prefix |
+| `scripts/gadget_wear.py` | Projectors and wrist gear (4 models, same brief). `SG_` prefix |
+| `scripts/gadget_tools.py` | Gadget tools and kits (6 models, same brief): multi-tools, plasma cutter, lifting clamp, field kit and sample tubes. `SG_` prefix |
+| `scripts/gadget_power.py` | Power cells, charger, injector and implants (6 models, same brief). `SG_` prefix |
+| `scripts/gadget_beams.py` | Stunners, beam weapons, launchers and the forearm shield (7 models, same brief; own designs). `SG_` prefix |
+| `scripts/gadget_traps.py` | Thrown and set devices (6 models, same brief): grenades, snare, trip beam posts and noise lure. `SG_` prefix |
 | `scripts/camp_fire.py` | Camping fires (12 models, `docs/assets/briefs/camping.md`): stone rings laid, burning, in embers, cold and empty, three fire lays, a tripod with a pot, a folding grill, a park ring and marshmallow sticks. `CP_` prefix |
 | `scripts/camp_cook.py` | Camp cooking (14 models, same brief): stoves, gas canisters, kettle, pots, pans, mess kit, enamelware and a water jug. `CP_` prefix |
 | `scripts/camp_gear.py` | Camp light and gear (18 models): lanterns, headlamp, hatchet, folding saw, canteens, compass, maps, binoculars, poles, bear canister, clothesline, carabiner and tent pegs. `CP_` prefix |
@@ -81,6 +90,25 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/camp_fishing.py` | Camp fishing (11 models): three rods, a tackle box with a lifting tray, landing net, bait pail, creel, rod rest, lures, paddle and life jacket. `CP_` prefix |
 | `scripts/camp_shelter.py` | Camp shelter (14 models): dome, ridge, tunnel, cabin and wall tents, a fallen and a torn one, two tarps, a screen house, a canopy and two hammocks. `CP_` prefix |
 | `scripts/camp_site.py` | Campsite fixtures (11 models): pitch posts, trail signs, an information board, a food locker, a gravel tent pad, a trail marker, a water tap and a trail camera. `CP_` prefix |
+| `scripts/road_fuel.py` | Roadside fuel and forecourt (16 models, `docs/assets/briefs/roadside.md`): pumps of five ages, the island, two canopies, air machines, vacuum, window-wash stand, tank covers and vents, attendant booth (`road_forecourt.py` holds the fixtures). `RS_` prefix |
+| `scripts/road_shop.py` | Roadside shopfront (5 models): ice merchandisers, propane exchange cages and a soda chest. `RS_` prefix |
+| `scripts/road_vend.py` | Roadside vending (5 models): soda, snack and coffee machines and gumball stands. `RS_` prefix |
+| `scripts/road_street.py` | Roadside sidewalk pieces (6 models): newspaper boxes, cash machine, coin ride, scenic viewer, postcard and firewood racks. `RS_` prefix |
+| `scripts/road_outside.py` | Roadside telephones (4 models): two payphones and two booths. `RS_` prefix |
+| `scripts/road_diner.py` | Diner room (18 models): booths, tables, chair, stools, high chair, bench and counter sections. `RS_` prefix |
+| `scripts/road_display.py` | Diner wall and display pieces (8 models): back counter, pass window, pie cases, menu boards, host stand and clock. `RS_` prefix |
+| `scripts/road_garage.py` | Garage bay (12 models): lift, tire changer, jacks, hoist, compressor, tool cabinet, creeper, oil drain and racks, charger. `RS_` prefix |
+| `scripts/road_counter.py` | Diner counter machines (16 models): coffee brewers, mixers, soda fountains, ice cream cabinet, registers, card terminal, table jukebox, bell and napkin dispensers. `RS_` prefix |
+| `scripts/road_tableware.py` | Diner tableware and food (19 models): shakes, condiments, cups, menus, plates of food and a serving tray. `RS_` prefix |
+| `scripts/road_kitchen.py` | Diner kitchen, cooking side (7 models): griddle, fryer, hood, range, toaster, waffle iron and ticket rail. `RS_` prefix |
+| `scripts/road_kitchen_cold.py` | Diner kitchen, cold and wash side (7 models): prep table, sandwich unit, fridge, sinks, dish machine, shelf and bussing cart; shared kitchen shapes. `RS_` prefix |
+| `scripts/road_trucks.py` | Long-nose sleeper tractor (1 model) and the running gear the other trucks share. `RS_` prefix |
+| `scripts/road_trucks2.py` | Tractors (2 models): a flat-nose cab-over and a 1950s day cab, cabs from `road_cabs.py`. `RS_` prefix |
+| `scripts/road_trucks3.py` | Working trucks (2 models): a wrecker and a fuel delivery tanker. `RS_` prefix |
+| `scripts/road_trailers.py` | Trailers (7 models): refrigerated, box, livestock, two tankers, flatbed and a gooseneck stock trailer. `RS_` prefix |
+| `scripts/road_tires.py` | Tires (8 models): tires and wheels, a stack, a heap, a rack and wheel chocks. `RS_` prefix |
+| `scripts/road_signs.py` | Billboards and signs (15 models): billboards, price signs, neon signs and big roadside signs. `RS_` prefix |
+| `scripts/road_highway.py` | Highway furniture (18 models): route markers, guide signs, mile markers, guard rail ends, cable rail, plaque, call box and arrow board. `RS_` prefix |
 | `scripts/school_desks.py`, `scripts/school_lib.py` | School: desks, chairs, teachers' desks and a lectern (17 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_boards.py` | School: blackboards, whiteboards, projectors, a TV cart, globes and maps (15 models, `docs/assets/briefs/school.md`). `SL_` prefix |
 | `scripts/school_supply.py` | School: pencils, notebooks, tools of the desk and lunch bag (32 models, `docs/assets/briefs/school.md`). `SL_` prefix |
@@ -119,7 +147,7 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/render_views.py` | Renders models (or a reference model imported to compare with) from the standard views, the same way each: the site's thumbnail angle, front, side and the other three-quarter, the whole model or `HEAD=True`, into `out/compare`, for `tools/compare_sheet.py` to lay beside the reference pictures. It puts the scene's camera, engine, resolution and render visibility back |
 | `scripts/audit_props.py` | The prop audit (skill `layout-audit`): builds every prop in `props_farm.py`, `household.py`, `decor.py`, `interactive.py`, `office.py`, `ship_props.py` and `ship_hulls.py` and the bespoke variants of `home_styles.py` part by part without touching the Blender scene, and checks origin on the floor, real sizes, the front facing -Y, floating parts (1 cm), gaps between parts that should touch (1 mm to 1 cm), coplanar faces of different colours that flicker, open slots round doors, drawers and lids, parts running through each other (the handle through the head, the wheelbarrow beams) and pipes ending in the air; `WRITE=True` writes `data/prop_geometry.json` (sizes and the heights of the tops things stand on) |
 | `scripts/audit_layout.py` | The layout audit (skill `layout-audit`): plain Python on `Logs/farmstead_layout.json`, which `FarmsteadLayoutDump.Run` writes from Unity: people sunk in floors, lamps off their tables, things facing or too close to walls, duplicated appliances and a washer without a dryer, pipes in the air, doors that cannot swing, empty rooms, twins, identical bookshelves. `dev/check.py` runs it when the JSON exists |
-| `scripts/gp_clips.py` | Six hand-made Humanoid loops for the people, `People/Anims/GP_Humanoid@Idle.fbx` (relaxed standing, breathing, a slow weight shift), `@Sit.fbx` (seated, hands in the lap), `@Carry.fbx` and `@CarryOne.fbx` (carrying), `@Walk.fbx` and `@Run.fbx` (in place, no root motion: the game moves the player and the Animator blends the loops), because the people are exported in a T-pose and the Universal Animation Library's own clips are not in the repo. They play on every person and humanoid alien |
+| `scripts/gp_clips.py` | The hand-made loops every person shares (standing, looking, sitting, the six gaits, crouching, carrying), in place, with no root motion, because the Universal Animation Library's own clips are not in the repo. The speeds at scale 1 are `_people` in `data/gaits.json`; each person's own (times its size) is in the manifest. Run it directly for the Unity FBX clips `People/Anims/GP_Humanoid@<Clip>.fbx` |
 | `data/ual_skeleton.json` | The 65-bone humanoid skeleton of Quaternius's Universal Animation Library (CC0), so the rig rebuilds without the download |
 
 ## Quality bar and brief

@@ -16,7 +16,8 @@ HUNG = ("GR_TrafficLight_Hanging_01",)
 # Road pieces have their origin at road level, so their slabs, shaft and chamber are below it: the lowest point of each.
 _SLABS = ("Road_Straight", "Road_Straight_Worn", "Road_Crosswalk", "Road_Corner", "Road_T", "Road_Crossroads", "Road_RailCrossing",
           "Sidewalk", "Sidewalk_Ramp", "Sidewalk_Driveway", "Sidewalk_RailCrossing", "Sidewalk_Inner", "Sidewalk_Outer", "Drive_Gravel")
-SUNK = {**{f"GR_{name}_01": -0.15 for name in _SLABS}, "GR_Road_Manhole_01": -1.6, "GR_Sidewalk_Drain_01": -0.83}
+SUNK = {**{f"GR_{name}_01": -0.15 for name in _SLABS}, "GR_Road_Manhole_01": -1.6, "GR_Sidewalk_Drain_01": -0.83,
+        "GC_Pegboard_01": -0.45, "GC_ToolRack_01": -0.06}     # hung on a wall, the origin at the mount's middle
 
 # Fence and rail panels that repeat along X, and the pitch their scripts state.
 PITCHES = {"GR_Fence_Picket_01": 2.4, "GR_Fence_Privacy_01": 2.4, "GR_Fence_ChainLink_01": 3.0, "GR_GuardRail_01": 3.8}

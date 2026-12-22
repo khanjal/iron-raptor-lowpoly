@@ -1,0 +1,66 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "RS_Trailer_Dry_01",
+ "space": "blender",
+ "parts": {
+  "Door": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    4.205,
+    3.86
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  },
+  "Legs": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    -0.74,
+    0.5
+   ],
+   "limit": 0.3,
+   "rest": 0.0
+  },
+  "Wheel_R": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.915,
+    2.8,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_L": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.915,
+    2.8,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Kingpin": {
+   "position": [
+    0.0,
+    -3.34,
+    1.19
+   ],
+   "size": [
+    0.96,
+    0.96,
+    0.1
+   ],
+   "part": null
+  }
+ }
+}

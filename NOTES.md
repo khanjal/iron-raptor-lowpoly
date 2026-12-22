@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Walk, Run, Sit, Look; the hen has no clips (the art scripts have none for birds). Carry / CarryOne and the turkey's Display clip are not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne; the hen has no clips (the art scripts have none for birds). The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -614,7 +614,7 @@ Weak: the cliff corner reads as a pillar from its front quarter and the crescent
 
 ## Playable alien: Insectoid_01
 
-Scuttle, Sprint, Crouch, CrouchWalk and the hand points `HandSlot_L` / `HandSlot_R` (`docs/assets/briefs/aliens.md`, "Playable aliens"); the earlier clips and bones are as they were. The hand points are where the game measured them (Fore bone +-0.06, 0.662, 0.071): on top of the wrist, at the root of the hooked claw, not inside the hook. After the final review the knees turn out in Sprint and CrouchWalk and the small arms are held forward, so no limb sinks more than 0.9 cm into the thorax, head or abdomen (`tests/test_alien_playable_clear.py`, measured by `tests/aliendepth.py`). **Looked at:** eight frames of the four new clips from the side and three-quarter. **Not done:** tried in an engine; Attack, Hit and Death; the other aliens.
+Scuttle, Sprint, Crouch, CrouchWalk and the hand points `HandSlot_L` / `HandSlot_R` (`docs/assets/briefs/aliens.md`, "Playable aliens"); Idle, Walk and the bones are as they were (Run and Carry were redone later, see "Alien clips" below). The hand points are where the game measured them (Fore bone +-0.06, 0.662, 0.071): on top of the wrist, at the root of the hooked claw, not inside the hook. After the final review the knees turn out in Sprint and CrouchWalk and the small arms are held forward, so no limb sinks more than 0.9 cm into the thorax, head or abdomen (`tests/aliencheck.py`, measured by `tests/aliendepth.py`). **Looked at:** eight frames of the four new clips from the side and three-quarter. **Not done:** tried in an engine; Attack, Hit and Death; the other aliens.
 
 ## Alien races (2026-12-21, branch `fresh/aliens`)
 
@@ -642,6 +642,20 @@ Every dog, cat, the horse, cow, pig, goat, sheep, hen and fox has colour presets
 ## The model stays in view on a phone (2026-12-22)
 Up to 62 rem wide the viewer sheet does not scroll any more: the model keeps the top 42 % of the visible height (60 % when expanded) and only the settings under it scroll. On a phone on its side the model stands beside the settings (half and half, 60 % when expanded). CSS only (`site/style.css`), desktop rules unchanged; `tests/test_site_phone_viewer.py` holds the rules in place. **Looked at** in headless Chrome at 360 x 740, 390 x 844, 412 x 915, 844 x 390 and 768 x 1024, light and dark, with emulated touch (dragging the settings leaves the model alone, one finger turns it, two fingers zoom) and Tab through the controls. **Not checked:** a real phone, Safari, Firefox.
 
+## Alien clips: nothing sinks into anything (2026-12-22)
+
+Every clip of all 21 aliens is measured on the exported GLB: no part goes more than 1 cm into another limb or the body (`tests/aliendepth.py`, run per race by `tests/aliencheck.py`, in worker processes: `tests/inworkers.py`). Not counted: what is already inside at rest, and the socket round a limb's first joint. Overlaps that are meant are listed with their reason and depth in `aliendepth.MEANT`: energy beings (light), the signal iris, blade roots and threaded rings, one phasing body, the synthetic biologics' hoses, one watcher's hood.
+
+Clips changed to pass: crawler 1 and 2 (walk or run), the three insectoids, the three synthetic biologics (idle turn smaller, head 1 cm forward, the brute's run arm out; `SyntheticBiologic_01`'s Walk changed too), watcher 1 (head held forward). Stride and stance times are untouched, so travel speeds are the same. Insectoid_01 also: Carry brought down to chest height, CrouchWalk lifts its feet about 4.5 cm, new CrouchCarry: deeper than Crouch, the thorax more upright and the head drawn back and up, the hands low and 0.9 m forward, with room for a thing 35 cm a side between them in Carry and CrouchCarry. Clips under 40 keys are measured at every key. **Looked at:** the worst frame before and after, front and side. **Not done:** tried in an engine.
+
+## Roadside: diner, gas station, trucks and highway signs
+
+A stop on a two-lane highway: a forecourt with pumps of five ages under a canopy, the shop's outdoor machines and telephones, a garage bay with tires, a diner's room, counter, tableware and kitchen, tractors with trailers that couple at 1.19 m, billboards, neon and road signs. Sizes and parts are in `docs/assets/briefs/roadside.md`; the models are under Roadside in the browser, ids `RS_`, generators `art/scripts/road_*.py` with shared shapes in `road_lib.py`, catalog rows and paints in `tools/catalog_road.py`. They are 176 new models; with them, the school below and the groups before, the site has 1,585 models. `tests/test_roadside.py` holds sizes, triangle ceilings, hinges, wall pieces, coupling, counter joints, seat heights and doorways.
+
+One diner, station, garage or truck can be painted as a set: the diner schemes (red and cream, mint and cream, turquoise and white, pink and black, mustard and brown), fuel liveries (red and white, blue and white, green and yellow, orange and cream), shop colors and truck liveries are each defined once and applied by role. Moving parts are doors, lids, drawers, nozzles with their hoses, shelves and levers. No brands or words beyond figures and plain sign words.
+
+Weak: the kitchen steel is one tone; tires are dark in thumbnails; the ladder brackets on the milk tanker are hard to see; 24 models have their own triangle ceilings above their class limit (`CEILINGS` in `tests/test_roadside.py`). Not checked: nothing was tried in a game engine or set in a scene; the paint templates were not looked at one by one; no person model was sat in a booth or a cab.
+
 ## The cats' faces drawn again (2026-12-22)
 
 The owner's look at the cats: the mouths read as paw toes and the noses as beaks. The five cats' heads are redrawn (`species_pets.py`): one blunt muzzle with the mouth cut into it as a line, the nose flat on its end, almond eyes, new ears seated in the skull, a blaze on the tuxedo and the calico and a mask on the Siamese. `pet_shapes.make_mouth` (the lip pads) is gone. Triangles: tabby 2,602, tuxedo 2,106, calico 2,146, Siamese 2,194, kitten 2,650. The skeleton is unchanged: it is still taken from the old skull rings and ear foot (`bones_head`, `bones_ear`), so the clips fit as before. `tests/test_cat_faces.py` holds the nose, the lips, the mouth line and the ears' feet. After the final review: the neck ends and the ears' feet stay inside the skull in every clip, the eye rims mirror exactly, and the mouth line has its own swatch, pink on the black coats.
@@ -663,10 +677,35 @@ Weak: many models are over the brief's triangle ceilings (the highest, the skele
 
 Not checked: no person model was walked through the bus or sat at the furniture; the colour presets were looked at only small, in contact sheets of 144 px cells; nothing was tried in a game engine; FBX files were not exported.
 
+## Farm extras (2026-12-22)
+
+Twenty models (`docs/assets/briefs/farm-extras.md`): a spruce with a distant version for planting by the hundred, a bucket,
+corn (plants, a repeating row, a trampled patch), empty shed storage with slots, a
+service pole, a phone box, a plank bridge and a black agents' van. The site goes to 1,605 models.
+
+A distant version is a model of its own (`NT_ConiferFar_01`), held to the near one by `tests/farlod.py`: seen from four sides at
+30 m, mean colour and covered area within 5 % and outlines overlapping by more than 85 %. The spruce is the one model that reaches
+below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED`.
+
+## FBX nested parts and options, sizes from vertices (branch `fix/fbx-export`)
+
+`common.export_fbx` keeps a part hung on another part in its place (Blender's exporter only gets a baked child right when its parent has none) and writes only an option group's shown choice. `common._measure` takes sizes from vertices, not from the corners of each mesh's box: 17 manifest sizes changed, no GLB did. A person's manifest size is taken with the arms down while the GLB rests with them out, so `tests/test_model_sizes.py` compares only their height.
+A branch whose models were measured the old way: `python tools/make_manifest.py --sizes` sets each static entry from its GLB's vertices, without Blender.
+
+## Open on the people (branch `models/people-moves`)
+
+- Nordic, `Run`: at key 15 the back of the robe stretches into a tube round the kicked-up shin. To try on the night clips branch: the back hem follows the higher shin less and the stretch spreads over two rings.
+
+## Sci-fi gadgets
+
+**Hand gadgets** (`docs/assets/briefs/gadgets.md`): 47 models, `SG_` ids, type `sci-fi/gadget/<kind>`, built by `art/scripts/gadget_*.py` on `scifi_kit.py`; the site goes to 1,652 models. Scanners, trackers, communicators, translators, repair drones and their dock, projectors, wrist gear, tools and kits, power cells, implants, stunners, beam weapons, launchers, a shield, grenades, traps and a lure, all of our own design, with moving parts, lights, sounds and color sections. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut lids (`tests/shut_lids.py`), grips, lights and sounds; a further family adds its rows to it. Where a model was changed on purpose (multi-tool bits fanned out, the injector's longer grip, the wrist computer drawn open) the brief's size was brought in line with it.
+
+After the final review: the five lids that hovered a few millimeters now shut on their rims, the goggles can be looked through from behind, the forearm shield is a honeycomb field with no spokes and the fold-out multi-tool's arms lie in slots. Weak: the honeycomb is faint seen edge on; the fold-out multi-tool's slots hide the folded arms from the side; the thin trip beams and the baton's wire nearly vanish in a thumbnail; the snare is built snapped shut (its slanted hinges cannot have a rest pose), so the set, flat trap shows only when opened, and then reaches well past its shut footprint; the lamps are faint, so that the paint keeps its color. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only the snare trap, hover drone, pointer tracker, swing-arm communicator and globe projector were opened (moving parts and presets), the others as thumbnails.
+
 ## The first house (2026-12-22)
 
 GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/small-buildings.md`): `art/scripts/houses.py` holds its plan, `house_building.py` / `house_roof.py` / `house_parts.py` build it on the large buildings' generator, which now takes ceiling height, wall thicknesses, inside door sizes and riser and tread from the plan (the four large buildings rebuild with the same geometry). Tests: `tests/house_checks.py`, one table row per house, run by a `tests/test_house_*.py` module each.
 
 ## Five more houses (2026-12-22)
 
-GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs/assets/briefs/small-buildings.md`, which has their plans), one plan module each (`art/scripts/house_*.py`). New shared pieces: hipped and pyramid roofs, front and side gables, a dormer on a hip, porches with square or tapered posts, eave brackets, a tip-up garage door with its garage, end chimneys, a door pediment, a picture window, brick to sill height, a flat roof behind a parapet with a cornice, and a stoop with rails. The row house's side walls are blank and exactly 6.0 m apart, so copies stand side by side. The site goes to 1,415 models. In every house, the Cape Cod rebuilt with them, the stairs' risers and stringers are pale and the treads wood. About 9,700 to 19,600 triangles. No baseboard crosses a doorway (open doorways have a frame), floors are a mid wood tone with gray tile in kitchens and baths. **Looked at:** each house headless in Blender: street, back, front, side, every story from above, stairs or living room, kitchen, a doorway, a bath and a close joint. **Not done:** batch 2 and 3 of the brief; no furniture, no ceiling lights.
+GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs/assets/briefs/small-buildings.md`, which has their plans), one plan module each (`art/scripts/house_*.py`). New shared pieces: hipped and pyramid roofs, front and side gables, a dormer on a hip, porches with square or tapered posts, eave brackets, a tip-up garage door with its garage, end chimneys, a door pediment, a picture window, brick to sill height, a flat roof behind a parapet with a cornice, and a stoop with rails. The row house's side walls are blank and exactly 6.0 m apart, so copies stand side by side. With the six houses the site goes to 1,658 models. In every house, the Cape Cod rebuilt with them, the stairs' risers and stringers are pale and the treads wood. About 9,700 to 19,600 triangles. No baseboard crosses a doorway (open doorways have a frame), floors are a mid wood tone with gray tile in kitchens and baths. **Looked at:** each house headless in Blender: street, back, front, side, every story from above, stairs or living room, kitchen, a doorway, a bath and a close joint. **Not done:** batch 2 and 3 of the brief; no furniture, no ceiling lights.
