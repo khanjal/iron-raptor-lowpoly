@@ -199,6 +199,8 @@ def feed_bin():
         span(p, DARK_WOOD, x - 0.03, x + 0.03, -BIN_Y - 0.012, -BIN_Y + 0.004, 0.02, FRONT_TOP - 0.03)
     for x, name in ((-0.303, "BinLeft"), (0.303, "BinRight")):
         p.slot(name, (x, 0.0, 0.09), (0.56, 0.55, 0.68))
+    for x in (-0.4, 0.4):                                       # the hinges' fixed leaves, up to the lid's turning line
+        span(p, IRON, x - 0.035, x + 0.035, BIN_Y - 0.004, BIN_Y + 0.018, BACK_TOP - 0.08, BACK_TOP + 0.018)
     feed_lid(p)
     return p
 

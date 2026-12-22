@@ -45856,11 +45856,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 172,
+   "triangles": 196,
    "size": [
     1.27,
     1.016,
-    0.698
+    0.7
    ],
    "glb": "models/GC_FeedBin_01.glb",
    "thumb": "thumbs/GC_FeedBin_01.png",
