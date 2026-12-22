@@ -107,6 +107,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 8. **A digit, strap or lapel is joined, not parked beside.** A thumb grows out of the palm (one skin from the hand to the thumb's middle joint, `tests/test_people_thumbs.py`), a strap runs from where it is held to where it is held, and hair that shows below a hat joins the hair under it.
 9. **Cloth lies on cloth.** Pockets, collars, plackets and aprons follow the surface under them, corner by corner, with the same bone weights (and, on a skirt, the same columns and diagonals), or they stand off as boards when the body bends.
 10. **A haircut is a shape**: a hairline that rises and falls, volume on one side, something tied or hanging. One smooth dome with a straight rim reads as a swim cap, and two of the cast must not share a cut.
+11. **Themed variants are models too.** Render them and run `audit.gaps` on the Damaged ones: a dropped part must not leave what hung from it (a broom's knob, an aerial's tip) or what is painted on it floating. `prop.supports_stay` keeps supports; `decor_shapes.paint` holds on to what it colours.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

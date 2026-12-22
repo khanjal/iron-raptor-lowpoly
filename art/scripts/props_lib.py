@@ -48,6 +48,63 @@ def _island_verts(bm):
     return list(islands.values())
 
 
+def _over(trees, point):
+    """Whether something lies just under a point."""
+    return any(t.ray_cast(point, Vector((0.0, 0.0, -1.0)), 0.003)[0] is not None for t in trees)
+
+
+def _loose_parts(meshes):
+    """Every island of the meshes: its corners, their positions and a tree of its faces."""
+    from mathutils.bvhtree import BVHTree
+    for bm in meshes:
+        for verts in _island_verts(bm):
+            index = {v: i for i, v in enumerate(verts)}
+            points = [v.co.copy() for v in verts]
+            faces = {f for v in verts for f in v.link_faces}
+            yield verts, points, BVHTree.FromPolygons(points, [[index[v] for v in f.verts] for f in faces])
+
+
+def _touch(a, b):
+    """Whether two parts (corners, positions, tree) cross or come within 2 mm."""
+    pairs = ((a[1], b[2]), (b[1], a[2]))
+    return bool(a[2].overlap(b[2])) or any(tree.find_nearest(c, 0.002)[0] is not None for points, tree in pairs for c in points)
+
+
+class _Contacts:
+    """Which loose parts touch which (2 mm), so damage() can leave in place a part that others hang from."""
+    def __init__(self, meshes):
+        parts = list(_loose_parts(meshes))
+        self.of = {v: i for i, (verts, _, _) in enumerate(parts) for v in verts}           # vert -> island number
+        self.near = {i: set() for i in range(len(parts))}
+        for i, a in enumerate(parts):
+            for j in range(i + 1, len(parts)):
+                if _touch(a, parts[j]):
+                    self.near[i].add(j)
+                    self.near[j].add(i)
+
+    def _reach(self, start):
+        seen, todo = {start}, [start]
+        while todo:
+            for j in self.near[todo.pop()] - seen:
+                seen.add(j)
+                todo.append(j)
+        return seen
+
+    def drop(self, vert):
+        """Take the island of `vert` away, unless that would leave another part hanging in the air. True when it went."""
+        gone = self.of[vert]
+        others = self._reach(gone) - {gone}
+        links = self.near.pop(gone)
+        for j in links:
+            self.near[j].discard(gone)
+        if others and self._reach(next(iter(others))) != others:     # it was the only way from one of them to the rest
+            self.near[gone] = links
+            for j in links:
+                self.near[j].add(gone)
+            return False
+        return True
+
+
 class Prop:
     def __init__(self, name):
         self.name = name
@@ -217,12 +274,22 @@ class Prop:
 
     def _drop_small_parts(self, rng, drop, max_part):
         """The first half of damage(): each small loose part has a chance `drop` of going missing."""
+        holds = _Contacts(self.parts.values()) if getattr(self, "supports_stay", False) else None
         for colour, bm in self.parts.items():
             kill = []
             for verts in _island_verts(bm):
-                kill.extend(self._doomed(verts, rng, drop, max_part))
+                doomed = self._doomed(verts, rng, drop, max_part)
+                if doomed and (holds is None or holds.drop(doomed[0])):
+                    kill.extend(doomed)
             if kill:
                 bmesh.ops.delete(bm, geom=kill, context="VERTS")
+
+    def _grime_patch(self, trees, at, size):
+        """One dark patch; on a piece that keeps its supports, only where the whole of it has something under it (not off a round or cut-up face)."""
+        (cx, cy, z), (sx, sy) = at, size
+        corners = [Vector((cx + i * sx / 2, cy + j * sy / 2, z + 0.001)) for i in (-1, 1) for j in (-1, 1)]
+        if not getattr(self, "supports_stay", False) or all(_over(trees, c) for c in corners):
+            self.box("rust_dark", (cx, cy, z + 0.002), (sx, sy, 0.004))
 
     def _splash_grime(self, rng, grime, grime_scale):
         """The second half of damage(): `grime` dark patches on the flat upward-facing surfaces nothing covers."""
@@ -247,7 +314,7 @@ class Prop:
                 sx = min(rng.uniform(0.06, 0.18) * grime_scale, (x1 - x0) * 0.9)
                 sy = min(rng.uniform(0.05, 0.14) * grime_scale, (y1 - y0) * 0.9)
                 cx = rng.uniform(x0 + sx / 2, x1 - sx / 2); cy = rng.uniform(y0 + sy / 2, y1 - sy / 2)
-                self.box("rust_dark", (cx, cy, z + 0.002), (sx, sy, 0.004))
+                self._grime_patch(trees, (cx, cy, z), (sx, sy))
 
     def _settler(self, rng, tilt):
         """The `post` step of a damaged prop: tilt it by up to `tilt` degrees and re-seat it on the floor."""

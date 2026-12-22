@@ -444,13 +444,10 @@ def loft(bm, rings, cap=True):
     """Skin consecutive rings (equal point counts) with quads, optionally closing both ends."""
     vr = [[bm.verts.new(p) for p in ring] for ring in rings]
     n = len(vr[0])
-    for a, b in zip(vr, vr[1:]):
-        for k in range(n):
-            bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
+    faces = [bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k])) for a, b in zip(vr, vr[1:]) for k in range(n)]
     if cap:
-        bm.faces.new(vr[0])
-        bm.faces.new(vr[-1][::-1])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        faces += [bm.faces.new(vr[0]), bm.faces.new(vr[-1][::-1])]
+    bmesh.ops.recalc_face_normals(bm, faces=faces)       # these only: a one-sided face drawn earlier in the same colour would be turned over
 
 
 def subsurf(obj, levels=1):

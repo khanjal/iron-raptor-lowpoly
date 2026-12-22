@@ -44,6 +44,8 @@ Contents: [How a model is made](#how-a-model-is-made) · [Categories and tags](#
 4. **Variants are data, not copies.** Modern / Retro / Damaged furniture, paint jobs, building skins and Rotten food are one definition with a colour remap and, where the shape differs, its own function (`art/README.md`, "Variants").
 5. **Conventions** (units, axes, origin): see [Using the models in your engine](#using-the-models-in-your-engine). Details of the pipeline, the checks (`audit.py`, `audit_props.py`) and the traps: `art/README.md`.
 
+The decor models and what each is recognised by are listed in `docs/assets/briefs/decor.md`.
+
 ## Categories and tags
 
 Every model in the browser has one **type**, a three-level lowercase path, `category/group/kind`, for example `vehicles/road/sedan`, `furniture/seating/sofa`, `appliances/kitchen/fridge`. The top-level categories in the first slice are `vehicles`, `animals`, `people`, `furniture`, `appliances`, `decor`, `food`, `farm`, `building`, `nature`, `sports`, `fixtures`, `equipment`, `clothing`, `tools` (hand, garden, household and workshop tools) and `sci-fi` (alien ship parts, devices and wreckage). It also has many **tags** (lowercase words): the setting (`modern`, `retro`, `classic`, `rural`, `urban`, `suburban`, `sci-fi`, `diner`), the condition (`new`, `damaged`, `rotten`, `abandoned`, `fresh`, `weathered`), colours (`red`, `blue`...) and anything that helps a search (`kitchen`, `emergency`, `livestock`...). Models that are the same shape in another skin, style or colour are listed as each other's **variants**. The table that holds all this is `tools/catalog.py`; the rules for it are tested (`tests/test_catalog.py`).
