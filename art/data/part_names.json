@@ -2586,7 +2586,7 @@
   "$main": "Coastal shallows", "book_blue": "Open sea",
   "porcelain": "Clouds",
   "grass": "Grasslands",
-  "hay": "Deserts", "pine": "Forests"
+  "pine": "Forests"
  },
  "SP_Earth_Night_01": {
   "$main": "Sea",

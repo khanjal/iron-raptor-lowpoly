@@ -36,4 +36,4 @@ Coastlines are hand-typed from general knowledge (no map data was used), about 4
 
 ## Triangles
 
-Earth by day about 4,200, by night about 4,950 (body 2,920, clouds 1,250, lights 780); the Moon about 1,950.
+Earth by day about 4,200, by night about 4,900 (body 2,920, clouds 1,250, lights 720); the Moon about 1,950.

@@ -266,7 +266,7 @@ def _scatter(faces, city, spots, rng):
         a = rng.uniform(0, 6.283)  # NOSONAR
         at = _surface(faces, mesh.direction(lat + off * sin(a), lon + off * cos(a) / max(0.3, cos(radians(lat)))))
         size = 0.026 if great and placed == 0 else 0.0105
-        if at is not None and all((at - q).length >= 0.6 * (size + other) + 0.004 for q, other in spots):
+        if at is not None and all((at - q).length >= size + other + 0.001 for q, other in spots):
             spots.append((at, size))
             placed += 1
 
