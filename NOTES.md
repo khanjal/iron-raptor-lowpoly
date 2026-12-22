@@ -395,6 +395,23 @@ See-through glass looked like frosted plastic: the exporter gave it roughness 0.
 ## Insect markings are colour in the surface (2026-12-21)
 The orb-weaver's cross and other markings were separate cones and blocks standing on the body, and several per-face patterns landed on one side only (the top face of an n-sided ring is n-1, not 0). All 27 were rebuilt: marks are cut into the surface (`insect_marks.py`), per-side patterns use `side(n, j)`, wing covers lie on the back (`cover()`), the fuzz of furry bodies is mirrored, and the moth got the third pair of legs it never had (its foot count had been met by body parts). `tests/test_insect_markings.py` checks mirrored colour areas and places, that no marking stands off a body (as its own piece or as part of the skin) and that every surface is closed; it fails on the models before and on bad copies of the orb-weaver and ladybug that it makes itself. Looked at from above, three-quarter and side in headless Blender Workbench, the orb-weaver also in the site's viewer. Not done: clips were not watched one by one (the tests sample them); ladybug spots are facet-shaped rather than round; grasshopper (698), moth (698) and scorpion (698) are close to the 720-triangle limit.
 
+## Decor redrawn from scratch (2026-12-21, branch `fresh/decor`)
+All 85 decor models were drawn again without reference to the old shapes (brief with sizes and parts: `docs/assets/briefs/decor.md`); the old builders they replace are gone. Ids, origins, facing and main colours are kept, and sizes except the ones listed below; markers were moved to the new knobs, lamps and lenses. The vase, lantern chimney and wall clock have see-through glass; all see-through models were rebuilt for the glossy glass material. **Looked at:** an old-against-new sheet per batch, `audit.py` gaps and clipping (its clip reports are the joints where parts plug into each other). **Not looked at:** every model in the site viewer, real photo references for most of them. The first aid kit, lunchbox, picnic basket and suitcase open (`decor_hinge.py`). `common.loft` now recalculates only its own faces (it turned over one-sided faces drawn earlier in the same colour), and a slab's bevel is held under half its thickness. After the first review, pieces were reworked for how the real one is held, hung and used (coats by their loops, wheels on axles, hollow boots and hamper, a picture behind its frame's lip, phones with cords), and `decor_shapes.tube` carries its cross-section along the path. **Left:** the monitor, flashlight and a few others now rest on the floor where the old ones floated; the themed builds of models numbered `_02` and `_03` write under the base name (as before).
+
+Print, paint and labels are colour in the surface (`decor_shapes.paint` cuts the face, at zero height), and newspaper cuttings are under 1 mm of paper; `tests/test_flush_marks.py` reads the GLBs and holds it. Grilles, keys, buttons, pins, latches and straps are real parts and stand proud.
+
+Sizes that differ by more than 15 % on an axis from before the redraw, all kept:
+
+- Candle: an 8.6 cm dish with a finger loop (depth 100 to 82 mm).
+- Retro wall clock: a glass in a bezel. Open curtains: rod brackets standing off the wall. Poster, calendar, clippings: push pins and nails. Sign: 3 cm planks on battens.
+- Children's drawings, mail pile, doormat: thinner, as paper and print have no thickness of their own.
+- Hanging plant: trailing stems, 34 cm across. Doll: the skirt flares to 14 cm.
+- Toy blocks: 6 cm blocks in one row (depth 78 mm).
+- Boots: lace-up work boots with an 8 in shaft, side by side (316 x 263 mm, 296 mm high).
+- Broom: an 8 cm thick head. Flashlight: a 7 cm head. Ironing board: a 33 cm (13 in) board.
+- Lunchbox: latches and hinge, 118 mm deep. Picnic basket: the handle runs outside the basket, 39 cm.
+- Thermos: a side handle (131 mm wide). Umbrella stand: the umbrellas' crooks reach past the stand (306 mm).
+
 ## Outdoor redraw (farm props, structures, buildings, trees, kit pieces)
 48 models redrawn from scratch in place (same ids, footprints and slot names; see `docs/assets/briefs/outdoors.md` and `buildings.md`). The code is in `art/scripts/shapes.py`, `yard_props.py`, `trees.py`, `farm_buildings.py`, `town_buildings.py` and `bldg_parts.py`. The pine is the design from the other outdoor draft. The toolbox and hay flake are left to the tools and food redraws.
 
@@ -413,6 +430,8 @@ Weak or unchecked: the barn's cupolas are small at thumbnail size, because the h
 All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the goals and nets (52 models) were drawn again in `art/scripts/fresh_*.py`; ids, names and origins are kept. The flashlight and the wheelbarrow belong to other branches. The eight balls (`fresh_balls.py`, 420 to 1,620 triangles, seams following the real patterns) came over unchanged in shape from the earlier refresh; `sports.py` is gone too. `hand_tools.py`, `tools_more.py` and `tools_extra.py` are gone (the batch notes above describe what they built).
 
 - Every paint part is named for what it colours (`art/data/part_names.json`); `"$main"` names the first paint part, whatever its swatch, and the other entries go by swatch.
+- A secondary swatch that `part_names.json` names for a model is offered as a paint part however little it covers (a first-aid cross, a lunchbox label), within the five-part limit.
+- Decor and household `Damaged` variants keep a part that others hang from (`supports_stay`); the other groups' `damage()` is unchanged.
 - The toolbox has a five-knuckle piano hinge (0.21 mm from lid to hinge at its widest over the swing; a hairline can show under magnification). The golf club has a Head option (driver, iron); `make_manifest.py` allows option meshes without a moving part. The bat's wooden look stays a paint preset.
 - The work light now tilts upwards (limit -35) and the bench vise travels 40 mm, so neither runs into itself. Wheels, drums and reels meet their axles only.
 - Not done: nothing was tried in a game engine; the old batch briefs in `docs/assets/briefs/` were not rewritten; `.claude/skills/blender-assets` still names `sports.py`.
