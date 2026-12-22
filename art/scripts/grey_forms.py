@@ -277,7 +277,7 @@ class Head:
 
 
 # ------------------------------------------------------------------------------------------------ neck, limbs, hands, feet
-def neck(skin, rows, colour, n=7, folds=None):
+def neck(skin, rows, colour, n=6, folds=None):
     """rows: (z, y, half width, half depth) from inside the chest to inside the skull."""
     skin.loft([ellipse((0, y, z), rx, ry, n, X, Y) for z, y, rx, ry in rows],
               lambda band, _s: folds if folds and band % 2 else colour, lambda p, _i: blend(p.z, NECK_STOPS))
@@ -344,14 +344,14 @@ def hands(skin, form, colour, tip=None):
 
 
 def arm_table(form, ease=0.0, end=None):
-    """The rings of an arm, (x, y, half depth, half height), with a shoulder that slopes out of the chest; `end` cuts it short of the wrist."""
+    """The rings of an arm, (x, y, z, half depth, half height), with a shoulder that grows out of the chest; `end` cuts it short of the wrist."""
     s, rest = form["arm"][0], form["arm"][1:]
     ry, rz = s[1:]
-    table = [(.055, .024, ry * 1.00, rz * 1.02), (.135, .050, ry * 1.12, rz * 1.24), (.190, .064, ry * 1.08, rz * 1.14), (.245, .067, ry * .96, rz * .95),
-             *((x, .067, a, b) for x, a, b in rest if x != .30)]
+    table = [(.055, .024, 1.430, ry * 1.00, rz * 1.20), (.130, .046, 1.420, ry * 1.16, rz * 1.75), (.190, .062, 1.434, ry * 1.12, rz * 1.32), (.245, .067, 1.440, ry * .98, rz * .98),
+             *((x, .067, 1.441, a, b) for x, a, b in rest if x != .30)]
     if end:
         table = [row for row in table if row[0] < end - .01] + [(end, *table_at(table, end))]
-    return [(x, y, a + ease, b + ease) for x, y, a, b in table]
+    return [(x, y, z, a + ease, b + ease) for x, y, z, a, b in table]
 
 
 def arm_weights(side):
@@ -362,7 +362,7 @@ def arm_weights(side):
 def arms(skin, table, colour):
     """Both arms from arm_table's rings; colour: a name, or fn(band, side)."""
     for side, sgn in SIDES:
-        skin.loft([ellipse((sgn * x, y, 1.441), ry, rz, 7, Y, Z) for x, y, ry, rz in table], colour, arm_weights(side))
+        skin.loft([ellipse((sgn * x, y, z), ry, rz, 7, Y, Z) for x, y, z, ry, rz in table], colour, arm_weights(side))
 
 
 def foot_bones(side):

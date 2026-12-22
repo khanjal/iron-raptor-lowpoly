@@ -1,7 +1,7 @@
 """Draws the Greys' concept pictures: each design from the front, side, back and close on the head, and the row beside GP_Grey_01 and GP_Farmer_01, in day
 light, as black outlines and by night, all standing as the shared Idle clip has them.
 
-    python art/scripts/grey_sheets.py [out folder] [worker,elder...|row] [scheme 0 or 1] [bare]"""
+    python art/scripts/grey_sheets.py [out folder] [worker,elder...|row|moves] [scheme 0 or 1] [bare]"""
 
 import math
 import sys
@@ -47,8 +47,8 @@ def stage(night=False):
     back = next(n for n in world.node_tree.nodes if n.type == "BACKGROUND")
     if night:
         back.inputs[0].default_value, back.inputs[1].default_value = (.010, .016, .034, 1), 1.0
-        light("Moon", "SUN", 1.1, (.6, .7, 1.0), (.45, .62, 1.0))
-        light("Sky", "SUN", .22, (-.4, -1.0, .9), (.45, .60, 1.0))
+        light("Moon", "SUN", 1.6, (.6, .7, 1.0), (.45, .62, 1.0))
+        light("Sky", "SUN", .34, (-.4, -1.0, .9), (.45, .60, 1.0))
         light("Window", "SUN", .55, (-1.0, -.35, .12), (1.0, .62, .28))
     else:
         back.inputs[0].default_value, back.inputs[1].default_value = (.30, .32, .35, 1), 1.0
@@ -160,15 +160,32 @@ def row(out, scheme):
         bpy.context.view_layer.update()
         groups[key] = [o for o in coll.all_objects if o.type == "MESH"]
     everyone = [m for ms in groups.values() for m in ms]
-    ways = {"day": VIEWS["three"], "night": (-.42, -1.0, .30)}
+    ways = {"day": (-.50, -1.0, .10), "night": (-.42, -1.0, .10)}
     for name, way in ways.items():
         stage(night=name == "night")
-        shoot(out / f"row_{scheme}_{name}.png", drawn(everyone), way, None, TALL)
+        shoot(out / f"row_{scheme}_{name}.png", drawn(everyone), way, None, 1300)
         singles(out, groups, everyone, f"{scheme}_{name}", way)
     black(everyone)
     back = next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == "BACKGROUND")
     back.inputs[0].default_value = (1, 1, 1, 1)
     singles(out, groups, everyone, f"{scheme}_ink", ways["day"])
+
+
+def moves(out, scheme):
+    """How the shared clips sit on them: a stride, a run, a load in both arms, a seat."""
+    for clip, t in (("Walk", .0), ("Run", .25), ("Carry", .0), ("Sit", .0)):
+        fresh()
+        meshes, x = [], 0.0
+        for key in grey_cast.FORMS:
+            coll = common.fresh_collection(key)
+            rig, made, _facts = grey_cast.assemble(key, coll, scheme)
+            pose(rig, clip, t)
+            rig.location.x = x
+            x += 1.0
+            meshes += made
+        bpy.context.view_layer.update()
+        stage()
+        shoot(out / f"moves_{clip}.png", drawn(meshes), (-.75, -1.0, .16), None, TALL)
 
 
 def singles(out, groups, everyone, tag, way):
@@ -191,5 +208,7 @@ if __name__ == "__main__":
     for name in who:
         if name == "row":
             row(folder, number)
+        elif name == "moves":
+            moves(folder, number)
         else:
             one(folder, name, number, "bare" not in sys.argv)

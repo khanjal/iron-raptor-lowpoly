@@ -23,7 +23,7 @@ What people who say they met Greys describe, from written summaries only ([Grey 
 
 | Id | Who | Height | Head | Eyes | Body and posture | Hands | Clothes | Outline |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `GP_GreyWorker_01` | the small one who carries everything and is glad to | 1.15 m | a great round bulb, over a quarter of its height | huge, round, low in the face | pot belly, short neck, thick knees | three thick fingers | bare; tool harness: belt, two pouches, straps, sample canister on the back | a balloon on a small body, a canister behind |
+| `GP_GreyWorker_01` | the small one who carries everything and is glad to | 1.15 m | a great round bulb, 30% of its height | huge, round, low in the face | pot belly, short neck, thick knees | three thick fingers | bare; tool harness: belt, two pouches, straps, a sample tank lying across the back | a balloon on a small body, the tank and pouches sticking out at both sides |
 | `GP_GreyLeader_01` | the tall one who decides, and never hurries | 1.75 m | long, narrow, swept up and back | narrow, steep, under a straight lid | long neck, narrow waist, upright | four long thin fingers | seamless suit, boots; mantle: pointed shoulders, a high collar in two leaves, a stole | a swept egg between two points |
 | `GP_GreyElder_01` | the old one who has been here before | 1.34 m | broad and heavy, overhanging a small lined face, carried forward and low | small, half shut under heavy lids | bent back, thin arms | three fingers | floor-length robe with bell sleeves, sash, shawl, cowl | a bell with a mushroom leaning out of it |
 | `GP_GreyScout_01` | the first out of the door and the last seen | 1.45 m | low and wide, a wedge | the longest, reaching round the sides | wide shoulders, sturdy legs | three fingers, gloved | seamless suit with boots and gloves; hood that runs back into a drooping point, short cape | a pointed hood on a caped, booted figure |
@@ -55,4 +55,10 @@ Missing from the palette (nothing was added): a Grey's shadow tone one step dark
 - **Elder:** the head hangs 10 cm in front of its joint, so a turn swings it sideways; the bent back is in the mesh, not the pose. The robe needs the cloth checks of the walk and run.
 - **Scout:** the hood turns with the head and its lower edge with the chest; look at the ends of the turn.
 - **Medic and Leader:** fingers run 4-6 cm past the last joint; a fist needs its own curl angles.
-- **All:** long cloth, pouches and canister have not been checked against moving arms and legs.
+- **All:** looked at in one key each of Walk, Run, Carry and Sit (`grey_sheets.py ... moves`), not measured. Seen there: the Elder's toes come through the hem in a run and on a seat; the shawl's lining shows at one shoulder in a walk; the Leader's stole is cut by the leading leg. The worker's tank has to be tried against arms swinging back.
+
+## Triangles (body shown, clothes, all)
+
+| Worker | Leader | Elder | Scout | Medic |
+| --- | --- | --- | --- | --- |
+| 1,902 + 476 = 2,378 | 1,138 + 1,255 = 2,393 | 1,567 + 810 = 2,377 | 582 + 1,797 = 2,379 | 1,482 + 907 = 2,389 |

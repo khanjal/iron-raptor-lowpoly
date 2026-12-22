@@ -92,7 +92,7 @@ def ring_cape(piece, tables, colour, lining, weights):
     s = piece.skin
     rings = [grey_forms.both([Vector(p) for p in half]) for half in tables]
     under = [p + Vector((-p.x * .05, 0, -.012 if k else 0)) for k, p in enumerate(rings[-1])]
-    inner = [p.lerp(q, .55) - Vector((0, 0, .022)) for p, q in zip(rings[-1], rings[-2])]
+    inner = [p.lerp(q, .5) - Vector((p.x * .06, .020 if p.y > .06 else -.020 if p.y < 0 else 0, .020)) for p, q in zip(rings[-1], rings[-2])]
     n = len(rings)
     first = len(s.faces)
     s.loft([*rings, under, inner], lambda band, _k: lining if band >= n - 1 else colour, lambda p, _i: weights(p), caps=(True, False))
@@ -151,7 +151,7 @@ def pouch(s, centre, size, out, colour, flap, bone="pelvis"):
 
 
 def worker_harness(form, body, c):
-    """A belt with pouches, two shoulder straps and a sample canister on the back."""
+    """A belt with pouches, two shoulder straps and a sample tank across the back."""
     piece = Piece("Harness")
     s = piece.skin
     faces = [f for f, colour in zip(body.s.faces, body.s.colours)]
@@ -166,11 +166,11 @@ def worker_harness(form, body, c):
     webbing(s, tree, belt, .022, c["strap"], lambda _p: "pelvis", closed=True)
     for sgn in (1, -1):
         webbing(s, tree, [(sgn * x, y, z) for x, y, z in ((.060, -.14, 1.000), (.066, -.14, 1.17), (.082, -.09, 1.35), (.090, -.02, 1.475), (.088, .055, 1.480), (.070, .11, 1.32), (.050, .09, 1.000))], .015, c["strap"], spine)
-        pouch(s, (sgn * (w + .000), .010, .955), (.095, .055, .105), (sgn, 0, 0), c["pouch"], c["strap"])
-    # the canister: steel ends, a lit window round its middle, held by two hoops on the straps
-    centre = Vector((0, .142, 1.265))
-    rows = [(-.175, .022, "metal"), (-.150, .054, "metal"), (-.095, .054, "lit"), (.020, .054, "strap"), (.050, .054, "metal"), (.130, .054, "metal"), (.172, .026, "metal")]
-    s.loft([ellipse(centre + Vector((0, 0, z)), r, r, 8, X, Y) for z, r, _k in rows], lambda band, _k: c[rows[band][2]], "spine_02")
+        pouch(s, (sgn * (w + .000), .010, .955), (.112, .072, .128), (sgn, 0, 0), c["pouch"], c["strap"])
+    # the sample tank: a drum lying across the small of the back, wider than the back is, with a lit window near each end
+    centre = Vector((0, .125, 1.190))
+    rows = [(-.225, .030, "metal"), (-.205, .062, "metal"), (-.165, .062, "lit"), (-.080, .062, "metal"), (.080, .062, "lit"), (.165, .062, "metal"), (.205, .062, "metal"), (.225, .030, "metal")]
+    s.loft([ellipse(centre + Vector((x, 0, 0)), r, r, 8, Y, Z) for x, r, _k in rows], lambda band, _k: c[rows[band][2]], "spine_01")
     return piece
 
 
@@ -184,8 +184,8 @@ def suit(form, c, boot=True, glove=None, panel=None):
     table = grey_forms.arm_table(form, EASE)
     grey_forms.arms(s, table, c["suit"])
     for side, sgn in SIDES:                                # a turned cuff
-        _x, _y, ry, rz = table[-1]
-        s.loft([ellipse((sgn * x, .066, 1.441), ry + e, rz + e, 7, Y, Z) for x, e in ((.690, .010), (.740, .008))], c["trim"] if not glove else c["boot"], f"lowerarm_{side}")
+        ry, rz = table[-1][3:]
+        s.loft([ellipse((sgn * x, .066, 1.441), ry + e, rz + e, 6, Y, Z) for x, e in ((.690, .010), (.740, .008))], c["trim"] if not glove else c["boot"], f"lowerarm_{side}")
     if boot:
         boots(piece, form, c.get("boot", c["suit"]), "rubber")
     if glove:
@@ -224,7 +224,7 @@ def leader_mantle(form, _body, c):
     s.face(rows[0], c["trim"])
     s.face(rows[-1][::-1], c["trim"])
     for ahead in (True, False):                            # the stole: narrow enough to hang between the legs
-        table = [(1.39, .040), (1.18, .043), (.95, .047), (.70, .053), (.44, .058), (.36, .000)]
+        table = [(1.34, .040), (1.22, .042), (1.12, .043), (.95, .047), (.70, .053), (.44, .058), (.36, .000)]
         rings = []
         for z, half in table:
             _w, front, back = grey_forms.table_at(form["torso"], max(z, .95))
@@ -242,10 +242,10 @@ def elder_robe(form, _body, c):
     piece = Piece("Robe", ("trunk", "thighs", "shins", "arms"))
     s = piece.skin
     rows = [(1.475, .092, -.066, .124, 0), (1.42, .142, -.078, .152, 0), (1.34, .136, -.100, .150, 0), (1.22, .124, -.106, .118, 0), (1.11, .116, -.098, .092, .02),
-            (.98, .150, -.104, .116, .06), (.80, .184, -.128, .150, .10), (.56, .212, -.152, .178, .13), (.055, .262, -.196, .232, .17), (.010, .266, -.200, .236, .17), (.060, .200, -.140, .176, .10)]
+            (.98, .150, -.108, .116, .06), (.66, .200, -.158, .168, .12), (.060, .262, -.236, .232, .15), (.010, .266, -.242, .236, .15), (.060, .200, -.200, .176, .10)]
     s.loft([pleated(*r) for r in rows], lambda band, k: "shadow" if band == len(rows) - 2 else c["trim"] if band == len(rows) - 3 else c["fold"] if band > 4 and k % 4 == 0 else c["robe"],
            lambda p, _i: skirt_weights(p))
-    s.loft([pleated(z, w, f, b, n=12) for z, w, f, b in ((1.072, .112, -.092, .084), (1.082, .134, -.116, .108), (1.128, .110, -.094, .088))], c["trim"],
+    s.loft([pleated(z, w, f, b) for z, w, f, b in ((1.072, .112, -.092, .084), (1.082, .134, -.116, .108), (1.128, .110, -.094, .088))], c["trim"],
            lambda p, _i: blend(p.z, TORSO_STOPS))
     for side, sgn in SIDES:                                # bell sleeves, longer behind (which hangs down when the elbow bends)
         table = [(.065, .056, .056, .040), (.150, .060, .060, .050), (.225, .056, .058, .052), (.440, .058, .072, .054), (.660, .088, .140, .080),
@@ -257,7 +257,7 @@ def elder_robe(form, _body, c):
                 dy = p.y - .067
                 ring.append(Vector((p.x, .067 + dy * (ahead if dy < 0 else behind), p.z)))
             rings.append(ring)
-        s.loft(rings, lambda band, _k: "shadow" if band > 5 else c["trim"] if band == 5 else c["robe"], grey_forms.arm_weights(side))
+        s.loft(rings, lambda band, _k: "shadow" if band > 4 else c["trim"] if band == 4 else c["robe"], grey_forms.arm_weights(side))
     ring_cape(piece, [
         [(0, -.070, 1.470), (.030, -.066, 1.474), (.060, -.046, 1.482), (.078, -.010, 1.492), (.082, .034, 1.498), (.076, .076, 1.500), (.056, .108, 1.500), (.030, .126, 1.500), (0, .130, 1.500)],
         [(0, -.104, 1.410), (.058, -.098, 1.420), (.110, -.076, 1.450), (.158, -.020, 1.500), (.182, .062, 1.512), (.160, .134, 1.504), (.112, .164, 1.480), (.058, .174, 1.466), (0, .176, 1.460)],
@@ -320,7 +320,7 @@ def medic_coat(form, body, c):
     piece = Piece("Coat", ("trunk", "thighs", "arms"))
     s = piece.skin
     first = len(s.faces)
-    rows = [(1.500, .062, -.046, .062, 0), (1.470, .112, -.056, .098, 0), (1.43, .158, -.064, .110, 0), (1.33, .134, -.096, .100, 0), (1.17, .104, -.086, .072, 0),
+    rows = [(1.507, .060, -.044, .060, 0), (1.475, .130, -.052, .094, 0), (1.412, .166, -.078, .112, 0), (1.33, .134, -.096, .100, 0), (1.17, .104, -.086, .072, 0),
             (1.02, .134, -.094, .096, .0), (.90, .178, -.122, .134, .03), (.72, .212, -.150, .166, .06), (.525, .250, -.182, .200, .09), (.490, .254, -.186, .204, .09), (.545, .200, -.140, .156, .06)]
     s.loft([pleated(*r) for r in rows], lambda band, _k: c["panel"] if band == len(rows) - 3 else "shadow" if band == len(rows) - 2 else c["coat"], lambda p, _i: skirt_weights(p))
     s.inlay(first, [(-.062, .500), (.062, .500), (.034, 1.445), (-.034, 1.445)], c["panel"], lambda p: p.y < -.02 and p.z > .50)
@@ -331,7 +331,7 @@ def medic_coat(form, body, c):
     table = grey_forms.arm_table(form, .010, .600)
     grey_forms.arms(s, table, c["coat"])
     for side, sgn in SIDES:
-        _x, _y, ry, rz = table[-1]
+        ry, rz = table[-1][3:]
         s.loft([ellipse((sgn * x, .067, 1.441), ry + e, rz + e, 7, Y, Z) for x, e in ((.548, .012), (.614, .018))], c["panel"], f"lowerarm_{side}")
     mirror(s, body, form, c)
     return piece
@@ -363,4 +363,4 @@ def mirror(s, body, form, c):
     up = Vector((0, .22, 1)).normalized()
     centre = front + Vector((0, 0, .012))
     rows = [(-.004, .022), (.010, .030), (.024, .052), (.026, .042), (.014, .012)]
-    s.loft([ellipse(centre + axis * d, r, r, 9, X, up) for d, r in rows], lambda band, _k: c["lit"] if band > 2 else c["metal"], HEAD)
+    s.loft([ellipse(centre + axis * d, r, r, 8, X, up) for d, r in rows], lambda band, _k: c["lit"] if band > 2 else c["metal"], HEAD)
